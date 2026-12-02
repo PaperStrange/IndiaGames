@@ -39,17 +39,29 @@ The revision route from a finished card preserves both memory details. Objects a
 
 ## Engineering evidence and honest status
 
-The runtime commit and exact export inventory are recorded in `evidence/verification-summary.json` after committed-byte verification. Evidence captures will be added in a documentation-only follow-up commit; the runtime identity will remain separate from the reviewed/evidence HEAD.
+Runtime source is `02f78b80c6760922a7738530fd309aecfc03238b`. The [verification summary](evidence/verification-summary.json) pins all twelve files (132240 bytes), inventory `68891e51915049c5ac2cd13c2ddd2a14aae1e6a31dd89ebc04e8b996e5168395`. This evidence/test follow-up changes no public runtime bytes. The runtime identity remains separate from the reviewed/evidence HEAD.
 
-| Check | Initial observation | Status at implementation checkpoint |
+| Check | Initial observation | Verified result |
 |---|---|---|
 | Existing 21 tests + 6 assembly state tests | Existing exporter tests initially failed with `spawnSync git EPERM` in the restricted command capability, despite Git returning its SHA. | All 27 passed with the environment's normal additional network capability; no exporter contract weakened. |
 | New workshop journeys | First 390px journey overflowed at the stage; after that fix the extended card also overflowed. | Both fixed (zero-width grid minimums and no rotation for the taller card); subsequent 9 scene/locale journeys passed 333 assertions. Failed screenshots and reports retained externally. |
 | Visual inspection | Some final traveler/seed positions fell behind object labels. | Endpoints moved into visible space before the final committed verification. |
-| Existing optional privacy/timer flow | Optional choice/reveal browser regression completed 33 checks during implementation. | Exact immutable rerun pending at this checkpoint. |
-| EN/JA/zh-Hans + native SVG delivery | Initial locale journey caught the same narrow keepsake overflow. | Exact immutable rerun pending at this checkpoint. |
-| Root/nested exports, timer, independent QA | Must use the final immutable committed tree. | Pending at this checkpoint; not counted as passed yet. |
+| Existing optional privacy/timer flow | Optional choice/reveal browser regression completed 33 checks during implementation. | Passed against the immutable export at both root and nested mounts; see the summary for exact counts. |
+| EN/JA/zh-Hans + native SVG delivery | Initial locale journey caught the same narrow keepsake overflow. | Passed against the immutable export at both root and nested mounts; see the summary for exact counts. |
+| Root/nested exports, timer, independent QA | Must use the final immutable committed tree. | Root and nested exports match exactly. Each mount passed 33 optional-flow, 236 locale/SVG and 333 workshop checks; three timer cases / nine checks passed. Independent review is recorded separately below. |
 | Human pairs, fluent reviewers, physical devices, release approval | None obtained by this implementation. | Open. Automated/synthetic checks cannot close these requirements. |
+
+The behavior is authored by scene and spatial relationship. Free-text object names are preserved as contributions in labels and prose; the game does not interpret their material properties or simulate arbitrary objects.
+
+A further observer problem was isolated: near-instant CDP touch gestures swallowed a following tap on a plain static button page too. Explicit coherent timestamps and real paced motion both pass the **unchanged** runtime on the first subsequent tap. The [control evidence](evidence/touch-input-controls.json) retains the contrary results. No arbitrary post-release wait, retry or production workaround was added. The improved workshop suite passes 9 journeys / 339 assertions with actual paced Chromium touch input, still not a physical-device claim.
+
+The independent final preview matrix passed **12/12 cases** against the unchanged export: all three languages at desktop/phone/tablet sizes, plus solo phone rehearsals, paced native touch gestures followed by the first tap, differing visible outcomes, actual SVG download and revision retaining both memories. Another independent reviewer passed **63 checks across three locales**, covering assembly gates, privacy curtains, composition, cancelled pointer movement, long mixed-script/emoji names and actual downloaded SVG text bounds. These remain automated simulations. The full case summaries and report hashes are in the [verification summary](evidence/verification-summary.json).
+
+![Independent capture: two objects assembled into the pocket museum bridge](evidence/small-hours-workshop.png)
+
+The selected capture is from the exact `02f78b8` export, 22514 bytes, SHA-256 `c82fd492f5658117bdf5211690c317e5e18582f4622c60f8e34f089a4cd3e0bc`. The evidence commit changes tests and documentation only; all twelve runtime files remain identical.
+
+The game branch has no GitHub Actions workflows; branch CI is **not configured**, not passed.
 
 The frozen ZIP remains unchanged: `docs/gamejam/milestone-2026-10-27/small-hours-baseline.zip`, SHA-256 `64ebb3bdfd69b4a643a06817cc023754e94fc114c5a812fae6fb111af1ad2fd2`. Historical studies and readiness files are unchanged. The new preview must not be labelled as that frozen baseline.
 
@@ -74,8 +86,8 @@ A small formative pair observation can guide the next design choice now. It does
 
 1. Verify this worktree is clean and compare `memorable-moments-game` with `origin/memorable-moments-game`; never force-push or overwrite a remote advance.
 2. Read `evidence/verification-summary.json` and the latest documentation-only review before repeating any checks.
-3. If committed verification is incomplete: from `memorable-moments-game/`, run `PLAYWRIGHT_PATH=/workspace/indiagames-env/toms-notebook-deps/node_modules/playwright npm run verify:development -- --repo /workspace/indiagames-worktrees/small-hours --commit FULL_RUNTIME_SHA --output NEW_EXTERNAL_EVIDENCE_DIRECTORY` with browser/network capability. Preserve partial failures and rerun only after explaining the cause.
-4. Export that same runtime SHA using `export:development` into the new external directory `/workspace/indiagames-redesign-2026-12-02/exports/small-hours` (fail closed if it already exists). Do not publish dirty working files.
+3. To reproduce the immutable verification when changes justify a new run: from `memorable-moments-game/`, run `PLAYWRIGHT_PATH=/workspace/indiagames-env/toms-notebook-deps/node_modules/playwright npm run verify:development -- --repo /workspace/indiagames-worktrees/small-hours --commit 02f78b80c6760922a7738530fd309aecfc03238b --output NEW_EXTERNAL_EVIDENCE_DIRECTORY` with browser/network capability. Preserve partial failures and rerun only after explaining the cause.
+4. The immutable export is already complete. If a new external copy is needed, export that same runtime SHA using `export:development` into the new external directory `/workspace/indiagames-redesign-2026-12-02/exports/small-hours` (fail closed if it already exists). Do not publish dirty working files.
 5. Hand the source SHA, file inventory, evidence HEAD and selected PNG to the independent preview QA agent. Root owns `main`/dashboard integration and actual HTTPS qualification.
 6. Do not claim physical-device, fluent-language or human-pair clearance. No new official release, date or threshold is authorized by this document.
 

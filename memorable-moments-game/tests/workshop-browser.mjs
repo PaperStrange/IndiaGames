@@ -14,7 +14,7 @@ try {
   for (const locale of LOCALES) for (const [sceneIndex,scene] of ['museum','postcard','weather'].entries()) {
     const width=[1365,390,768][sceneIndex], mode=sceneIndex===1?'solo':'pair';
     const row={locale,scene,width,mode,actions:[]}; report.cases.push(row);
-    const context=await browser.newContext({viewport:{width,height:1000},hasTouch:sceneIndex!==0,reducedMotion:'reduce',acceptDownloads:true});
+    const context=await browser.newContext({viewport:{width,height:1000},hasTouch:sceneIndex!==0,isMobile:sceneIndex===1,reducedMotion:'reduce',acceptDownloads:true});
     const page=await context.newPage();page.setDefaultTimeout(8000);
     page.on('pageerror',e=>report.errors.push(e.message));
     page.on('response',r=>{if(r.status()>=400)(r.url().endsWith('/favicon.ico')?report.knownDiagnostics:report.errors).push({url:r.url(),status:r.status()});});
@@ -47,6 +47,26 @@ try {
         await page.mouse.move(to.x+to.width/2,to.y+to.height/2,{steps:8});await page.mouse.up();
         check(await page.locator('.workshop-stage').getAttribute('data-position')==='beside','actual pointer drag selects target');
         row.actions.push('mouse drag B onto beside');
+      } else if (sceneIndex===1) {
+        await page.locator('#moving-object').scrollIntoViewIfNeeded();
+        const from=await page.locator('#moving-object').boundingBox(),to=await page.locator('[data-position="beside"].drop-spot').boundingBox();
+        const start=[from.x+from.width/2,from.y+from.height/2],end=[to.x+to.width/2,to.y+to.height/2];
+        const cdp=await context.newCDPSession(page);
+        // Pace the motion itself (at least400ms), using real/default timestamps.
+        // An effectively instantaneous CDP stroke suppresses the next tap even
+        // on a plain static control. There is NO post-release delay or retry.
+        await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:start[0],y:start[1],id:1}]});
+        for (let step=1;step<=10;step++) {
+          await new Promise(resolve=>setTimeout(resolve,40));
+          await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:start[0]+(end[0]-start[0])*step/10,y:start[1]+(end[1]-start[1])*step/10,id:1}]});
+        }
+        await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cdp.detach();
+        check(await page.locator('.workshop-stage').getAttribute('data-position')==='beside','Chromium touch drag places B');
+        // First subsequent tap: no retry or arbitrary pause in the observer.
+        await page.locator('[data-action="test-invention"]').tap();
+        check((await page.locator('#invention-result').innerText())===message(locale,`workshop.${scene}.beside.result`,{a,b}),'first tap after touch drag tests the invention');
+        check(await page.locator('[data-action="seal-invention"]').isEnabled(),'touch drag followed by one test tap enables agreement');
+        row.actions.push('Chromium touchStart/move/end, then first Test tap without retry');
       } else {
         await page.locator('[data-position="beside"].drop-spot').tap();
         check(await page.locator('.workshop-stage').getAttribute('data-position')==='beside','touch tap target selects relationship');

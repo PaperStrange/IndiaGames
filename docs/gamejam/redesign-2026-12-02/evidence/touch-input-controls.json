@@ -1,0 +1,299 @@
+{
+  "scope": "Static HTML pad and native onclick button; no game code or DOM mutation. Separates observer timing from a product defect.",
+  "timestamped_controls": {
+    "browser": "151.0.7922.173",
+    "method": "Static HTML control with no game code; native onclick. No timers/retries inserted.",
+    "cases": [
+      {
+        "variant": "baseline",
+        "result": "WORKED",
+        "events": [
+          {
+            "kind": "touchstart",
+            "id": "test",
+            "time": 378.10000000009313,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchend",
+            "id": "test",
+            "time": 378.10000000009313,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "click",
+            "id": "test",
+            "time": 378.10000000009313,
+            "defaultPrevented": false
+          }
+        ]
+      },
+      {
+        "variant": "default",
+        "result": "Test",
+        "events": [
+          {
+            "kind": "touchstart",
+            "id": "pad",
+            "time": 166.59999999962747,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchend",
+            "id": "pad",
+            "time": 365.89999999990687,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchstart",
+            "id": "test",
+            "time": 475.29999999981374,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchend",
+            "id": "test",
+            "time": 475.39999999990687,
+            "defaultPrevented": false
+          }
+        ]
+      },
+      {
+        "variant": "timestamped",
+        "result": "WORKED",
+        "events": [
+          {
+            "kind": "touchstart",
+            "id": "pad",
+            "time": 0,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchend",
+            "id": "pad",
+            "time": 0,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchstart",
+            "id": "test",
+            "time": 458.39999999990687,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchend",
+            "id": "test",
+            "time": 458.5,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "click",
+            "id": "test",
+            "time": 458.5,
+            "defaultPrevented": false
+          }
+        ]
+      },
+      {
+        "variant": "timestamped-same",
+        "result": "WORKED",
+        "events": [
+          {
+            "kind": "touchstart",
+            "id": "pad",
+            "time": 0,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchend",
+            "id": "pad",
+            "time": 0,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchstart",
+            "id": "test",
+            "time": 0,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchend",
+            "id": "test",
+            "time": 0,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "click",
+            "id": "test",
+            "time": 0,
+            "defaultPrevented": false
+          }
+        ]
+      },
+      {
+        "variant": "no-force",
+        "result": "Test",
+        "events": [
+          {
+            "kind": "touchstart",
+            "id": "pad",
+            "time": 162.60000000009313,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchend",
+            "id": "pad",
+            "time": 365.60000000009313,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchstart",
+            "id": "test",
+            "time": 459.10000000009313,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchend",
+            "id": "test",
+            "time": 459.10000000009313,
+            "defaultPrevented": false
+          }
+        ]
+      },
+      {
+        "variant": "zero-force",
+        "result": "Test",
+        "events": [
+          {
+            "kind": "touchstart",
+            "id": "pad",
+            "time": 125.89999999990687,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchend",
+            "id": "pad",
+            "time": 328.89999999990687,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchstart",
+            "id": "test",
+            "time": 417.5,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchend",
+            "id": "test",
+            "time": 417.79999999981374,
+            "defaultPrevented": false
+          }
+        ]
+      },
+      {
+        "variant": "stationary",
+        "result": "WORKED",
+        "events": [
+          {
+            "kind": "touchstart",
+            "id": "pad",
+            "time": 112,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchend",
+            "id": "pad",
+            "time": 133.3000000002794,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "click",
+            "id": "pad",
+            "time": 133.3000000002794,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchstart",
+            "id": "test",
+            "time": 229.8000000002794,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchend",
+            "id": "test",
+            "time": 229.8000000002794,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "click",
+            "id": "test",
+            "time": 229.8000000002794,
+            "defaultPrevented": false
+          }
+        ]
+      },
+      {
+        "variant": "nonmobile",
+        "result": "Test",
+        "events": [
+          {
+            "kind": "touchstart",
+            "id": "pad",
+            "time": 129.89999999990687,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchend",
+            "id": "pad",
+            "time": 321.89999999990687,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchstart",
+            "id": "test",
+            "time": 432.1999999997206,
+            "defaultPrevented": false
+          },
+          {
+            "kind": "touchend",
+            "id": "test",
+            "time": 432.1999999997206,
+            "defaultPrevented": false
+          }
+        ]
+      }
+    ]
+  },
+  "paced_control": {
+    "browser": "151.0.7922.173",
+    "method": "Plain static control. Only gesture motion paced40ms between moves; no delay after release, no retry, default real input timestamps.",
+    "result": "WORKED",
+    "events": [
+      {
+        "kind": "touchstart",
+        "id": "pad",
+        "time": 236.3000000002794
+      },
+      {
+        "kind": "touchend",
+        "id": "pad",
+        "time": 755.3999999999069
+      },
+      {
+        "kind": "touchstart",
+        "id": "test",
+        "time": 854.2000000001863
+      },
+      {
+        "kind": "touchend",
+        "id": "test",
+        "time": 854.3000000002794
+      },
+      {
+        "kind": "click",
+        "id": "test",
+        "time": 854.3000000002794
+      }
+    ]
+  }
+}

@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "game": "small-hours",
+  "version": "0.3.0",
+  "development_only": true,
+  "runtime_source_commit": "02f78b80c6760922a7738530fd309aecfc03238b",
+  "source_path": "memorable-moments-game/play",
+  "export": {
+    "files": {
+      "README.md": "d6330dd8829c7cb6d71b6c65b84fd94c80242c2ac97a9f79865d964afaa8964b",
+      "content.js": "c4f31dd514c1407b780fcab57a5edfdcc63d821db8223cf207a027fdcd767c1d",
+      "countdown.js": "91083a0e752e8c0e81a9b3adc7ef54c15ea17df0cb8e902ced0780b0fbd86b48",
+      "game.js": "93bfd4ae04d8306049d7b5f46d0b4301bbb9854a25acbf93cc80c4f652b4dcda",
+      "icons.js": "7c05b43160356b9697665ae9cf0f0eb759441830aae030c2dfa867e28f61e2dd",
+      "index.html": "0668273b8c83db200c214bbd66fcc18ab02865ad07b18e73d9c1c77dc6f728fd",
+      "locale-catalog.json": "23de08f4fb3b73d3b8afff79f25af1c36125dda0d9461a91776b5dffd9bf8964",
+      "locales.js": "4fa94aece5283f6aa37aa180ce4e768978c057164460015eda6f678a6374eb53",
+      "messages.js": "677d34956a5a2097ade5c34889781d68909a7178076f228af49015fdec94fea1",
+      "state.js": "25ebf8a38e66fd14235934167b4c3f3ab53b030c0fa07faab43c5280d77f4f50",
+      "style.css": "8e5c85382b97003f86c374ceed5a4ad452b61e78ad57a77b6eb7e23499e20cd7",
+      "views.js": "6e5b3aeb47cfc44550941dcf55c710abe45746a1f318af0f05227ab99618b9fa"
+    },
+    "file_count": 12,
+    "bytes": 132240,
+    "inventory_sha256": "68891e51915049c5ac2cd13c2ddd2a14aae1e6a31dd89ebc04e8b996e5168395"
+  },
+  "exact_verification": {
+    "status": "pass",
+    "completed_at": "2026-12-02T04:55:27.957Z",
+    "mounts": [
+      "/",
+      "/IndiaGames/development/small-hours/"
+    ],
+    "commands": [
+      {
+        "label": "browser-root",
+        "runner_sha256": "7f9f42e7e75d3aee0be79c800c22d304ae231f16cfce1ecb199c8260a83e0e90",
+        "exit_code": 0,
+        "log": "browser-root.log"
+      },
+      {
+        "label": "locales-root",
+        "runner_sha256": "1dbc3bb699eb12d3b12394e99854d5b2183936e07e2a2d372dfa3f5b36ad62e1",
+        "exit_code": 0,
+        "log": "locales-root.log"
+      },
+      {
+        "label": "workshop-root",
+        "runner_sha256": "f33b5b0fb6c6deea91eda74c71859e825c0688ed2fa5d4a85194d03ea78e2523",
+        "exit_code": 0,
+        "log": "workshop-root.log"
+      },
+      {
+        "label": "browser-nested",
+        "runner_sha256": "7f9f42e7e75d3aee0be79c800c22d304ae231f16cfce1ecb199c8260a83e0e90",
+        "exit_code": 0,
+        "log": "browser-nested.log"
+      },
+      {
+        "label": "locales-nested",
+        "runner_sha256": "1dbc3bb699eb12d3b12394e99854d5b2183936e07e2a2d372dfa3f5b36ad62e1",
+        "exit_code": 0,
+        "log": "locales-nested.log"
+      },
+      {
+        "label": "workshop-nested",
+        "runner_sha256": "f33b5b0fb6c6deea91eda74c71859e825c0688ed2fa5d4a85194d03ea78e2523",
+        "exit_code": 0,
+        "log": "workshop-nested.log"
+      },
+      {
+        "label": "timer",
+        "runner_sha256": "0cdfeec26a025b7486a1800f7605a9be529ea8de87faa5e8b694f522c3e59344",
+        "exit_code": 0,
+        "log": "timer.log"
+      }
+    ],
+    "unexpected_errors": [],
+    "unit_checks": 27,
+    "root": {
+      "optional_flow": 33,
+      "locale_and_svg": 236,
+      "workshop": 333
+    },
+    "nested": {
+      "optional_flow": 33,
+      "locale_and_svg": 236,
+      "workshop": 333
+    },
+    "timer": {
+      "cases": 3,
+      "checks": 9
+    }
+  },
+  "additional_workshop_regression": {
+    "status": "pass",
+    "cases": 9,
+    "checks": 339,
+    "method": "Original runtime. Browser touch motion paced40ms between each of10moves, default real timestamps, then first native Test tap without a post-release wait or retry; phone isMobile+hasTouch. Keyboard, pointer and tap-target routes also observed.",
+    "runner_sha256": "6064df1a6dda67470f7c281ac0beb82dea79f3d20e39aec61593b34ca9852678"
+  },
+  "branch_ci": {
+    "status": "not-configured",
+    "detail": "The game source branch has no .github/workflows. No GitHub CI success claimed."
+  },
+  "frozen_baseline_sha256": "64ebb3bdfd69b4a643a06817cc023754e94fc114c5a812fae6fb111af1ad2fd2",
+  "human_sessions": 0,
+  "physical_devices": 0,
+  "approval": false,
+  "limits": [
+    "Automation is one operator enacting both roles, not human pair evidence.",
+    "Scene and spatial relationship select authored behavior. Object nouns are labels and text contributions, not semantic material simulation.",
+    "EN/JA/zh-Hans render and technical input coverage do not replace fluent review.",
+    "Physical desktop, phone and tablet qualification remains open.",
+    "The global public HTTPS route is root publication work; local nested verification is not a public deployment claim."
+  ],
+  "failed_attempts_preserved": [
+    "Initial restricted-capability exporter EPERM; unchanged export suite passed with required environment capability.",
+    "Stage grid width overflow at390px; corrected grid minimums.",
+    "Extended keepsake overflow/rotation at390px; corrected grid minimums and removed card rotation.",
+    "Default-timestamp near-instant CDP drag consumed the next tap even in a static plain-control page. Coherent timestamps and real paced movement pass original runtime. Tentative runtime reconciliation change was discarded."
+  ],
+  "independent_preview": {
+    "status": "pass",
+    "case_count": 12,
+    "method": "Independent Chromium visible-control QA: nine paired-role simulations and three solo rehearsals. Gesture motion paced with real/default timestamps; first native tap after release without extra wait or retry. Local nested route, not public HTTPS or physical-device approval.",
+    "report_sha256": "278884e6da1337fc9ee1648bece4616b643fdf697161d42298178113b43af6ba",
+    "cases": [
+      {
+        "id": "memorable-en-desktop-?qa=pair",
+        "locale": "en",
+        "viewport": "desktop",
+        "mode": "pair",
+        "input": "keyboard",
+        "status": "pass",
+        "observations": [
+          "Two typed contributions remained visible; relocating B changed the testable stage outcome and invalidated the prior test.",
+          "Completed the keepsake and real SVG download; later revision retained both memory lines. The offline shared exercise was not performed by human participants."
+        ]
+      },
+      {
+        "id": "memorable-en-phone-?qa=pair",
+        "locale": "en",
+        "viewport": "phone",
+        "mode": "pair",
+        "input": "touch",
+        "status": "pass",
+        "observations": [
+          "Two typed contributions remained visible; relocating B changed the testable stage outcome and invalidated the prior test.",
+          "Completed the keepsake and real SVG download; later revision retained both memory lines. The offline shared exercise was not performed by human participants."
+        ]
+      },
+      {
+        "id": "memorable-en-tablet-?qa=pair",
+        "locale": "en",
+        "viewport": "tablet",
+        "mode": "pair",
+        "input": "pointer",
+        "status": "pass",
+        "observations": [
+          "Two typed contributions remained visible; relocating B changed the testable stage outcome and invalidated the prior test.",
+          "Completed the keepsake and real SVG download; later revision retained both memory lines. The offline shared exercise was not performed by human participants."
+        ]
+      },
+      {
+        "id": "memorable-en-phone-?qa=solo",
+        "locale": "en",
+        "viewport": "phone",
+        "mode": "solo",
+        "input": "touch",
+        "status": "pass",
+        "observations": [
+          "Two typed contributions remained visible; relocating B changed the testable stage outcome and invalidated the prior test.",
+          "Completed the keepsake and real SVG download; later revision retained both memory lines. The offline shared exercise was not performed by human participants.",
+          "Selected solo rehearsal explicitly; both authored roles are supplied by this same automation, not a human partner."
+        ]
+      },
+      {
+        "id": "memorable-ja-desktop-?qa=pair",
+        "locale": "ja",
+        "viewport": "desktop",
+        "mode": "pair",
+        "input": "keyboard",
+        "status": "pass",
+        "observations": [
+          "Two typed contributions remained visible; relocating B changed the testable stage outcome and invalidated the prior test.",
+          "Completed the keepsake and real SVG download; later revision retained both memory lines. The offline shared exercise was not performed by human participants."
+        ]
+      },
+      {
+        "id": "memorable-ja-phone-?qa=pair",
+        "locale": "ja",
+        "viewport": "phone",
+        "mode": "pair",
+        "input": "touch",
+        "status": "pass",
+        "observations": [
+          "Two typed contributions remained visible; relocating B changed the testable stage outcome and invalidated the prior test.",
+          "Completed the keepsake and real SVG download; later revision retained both memory lines. The offline shared exercise was not performed by human participants."
+        ]
+      },
+      {
+        "id": "memorable-ja-tablet-?qa=pair",
+        "locale": "ja",
+        "viewport": "tablet",
+        "mode": "pair",
+        "input": "pointer",
+        "status": "pass",
+        "observations": [
+          "Two typed contributions remained visible; relocating B changed the testable stage outcome and invalidated the prior test.",
+          "Completed the keepsake and real SVG download; later revision retained both memory lines. The offline shared exercise was not performed by human participants."
+        ]
+      },
+      {
+        "id": "memorable-ja-phone-?qa=solo",
+        "locale": "ja",
+        "viewport": "phone",
+        "mode": "solo",
+        "input": "touch",
+        "status": "pass",
+        "observations": [
+          "Two typed contributions remained visible; relocating B changed the testable stage outcome and invalidated the prior test.",
+          "Completed the keepsake and real SVG download; later revision retained both memory lines. The offline shared exercise was not performed by human participants.",
+          "Selected solo rehearsal explicitly; both authored roles are supplied by this same automation, not a human partner."
+        ]
+      },
+      {
+        "id": "memorable-zh-Hans-desktop-?qa=pair",
+        "locale": "zh-Hans",
+        "viewport": "desktop",
+        "mode": "pair",
+        "input": "keyboard",
+        "status": "pass",
+        "observations": [
+          "Two typed contributions remained visible; relocating B changed the testable stage outcome and invalidated the prior test.",
+          "Completed the keepsake and real SVG download; later revision retained both memory lines. The offline shared exercise was not performed by human participants."
+        ]
+      },
+      {
+        "id": "memorable-zh-Hans-phone-?qa=pair",
+        "locale": "zh-Hans",
+        "viewport": "phone",
+        "mode": "pair",
+        "input": "touch",
+        "status": "pass",
+        "observations": [
+          "Two typed contributions remained visible; relocating B changed the testable stage outcome and invalidated the prior test.",
+          "Completed the keepsake and real SVG download; later revision retained both memory lines. The offline shared exercise was not performed by human participants."
+        ]
+      },
+      {
+        "id": "memorable-zh-Hans-tablet-?qa=pair",
+        "locale": "zh-Hans",
+        "viewport": "tablet",
+        "mode": "pair",
+        "input": "pointer",
+        "status": "pass",
+        "observations": [
+          "Two typed contributions remained visible; relocating B changed the testable stage outcome and invalidated the prior test.",
+          "Completed the keepsake and real SVG download; later revision retained both memory lines. The offline shared exercise was not performed by human participants."
+        ]
+      },
+      {
+        "id": "memorable-zh-Hans-phone-?qa=solo",
+        "locale": "zh-Hans",
+        "viewport": "phone",
+        "mode": "solo",
+        "input": "touch",
+        "status": "pass",
+        "observations": [
+          "Two typed contributions remained visible; relocating B changed the testable stage outcome and invalidated the prior test.",
+          "Completed the keepsake and real SVG download; later revision retained both memory lines. The offline shared exercise was not performed by human participants.",
+          "Selected solo rehearsal explicitly; both authored roles are supplied by this same automation, not a human partner."
+        ]
+      }
+    ],
+    "unexpected_errors": []
+  },
+  "selected_capture": {
+    "path": "docs/gamejam/redesign-2026-12-02/evidence/small-hours-workshop.png",
+    "runtime_source_commit": "02f78b80c6760922a7738530fd309aecfc03238b",
+    "sha256": "c82fd492f5658117bdf5211690c317e5e18582f4622c60f8e34f089a4cd3e0bc",
+    "bytes": 22514,
+    "method": "Independent QA screenshot of the assembled museum bridge in the exact export, after actual visible controls. No external or generated art substitution."
+  },
+  "independent_rule_privacy_ime_review": {
+    "status": "pass",
+    "case_count": 3,
+    "checks": 63,
+    "report_sha256": "638efc9f0d7e4157eddf120070f4f914e983907465a7fa76becd3dc2a44db39f",
+    "cases": [
+      {
+        "locale": "en",
+        "checks": [
+          "blank A contribution blocked",
+          "active IME composition cannot submit",
+          "active IME text not truncated",
+          "handoff curtain excludes authored A DOM",
+          "B intentionally receives shared A contribution",
+          "unplaced assembly cannot test",
+          "untested assembly cannot seal",
+          "rendered consequence includes both full 40-grapheme names",
+          "synthetic pointercancel preserves previous relationship",
+          "cancelled drag retains prior tested result",
+          "cancelled drag clears transient transform",
+          "new keyboard arrangement invalidates prior test",
+          "private A prediction absent from pass curtain DOM",
+          "B starts with no selected A prediction markers",
+          "joint curtain withholds private guesses until explicit reveal",
+          "joint reveal shows both consenting roles",
+          "A memory absent from B curtain DOM",
+          "revision from keepsake retains both memory lines",
+          "keepsake DOM excludes optional prediction UI/roles",
+          "long-name keepsake has no horizontal document overflow",
+          "actual SVG keeps full wrapped contributions and both authored memories",
+          "actual SVG contains no prediction state or controls",
+          "downloaded SVG text fits viewBox with actual fonts"
+        ],
+        "status": "pass"
+      },
+      {
+        "locale": "ja",
+        "checks": [
+          "blank A contribution blocked",
+          "active IME composition cannot submit",
+          "active IME text not truncated",
+          "handoff curtain excludes authored A DOM",
+          "B intentionally receives shared A contribution",
+          "unplaced assembly cannot test",
+          "untested assembly cannot seal",
+          "rendered consequence includes both full 40-grapheme names",
+          "new keyboard arrangement invalidates prior test",
+          "private A prediction absent from pass curtain DOM",
+          "B starts with no selected A prediction markers",
+          "joint curtain withholds private guesses until explicit reveal",
+          "joint reveal shows both consenting roles",
+          "A memory absent from B curtain DOM",
+          "revision from keepsake retains both memory lines",
+          "keepsake DOM excludes optional prediction UI/roles",
+          "long-name keepsake has no horizontal document overflow",
+          "actual SVG keeps full wrapped contributions and both authored memories",
+          "actual SVG contains no prediction state or controls",
+          "downloaded SVG text fits viewBox with actual fonts"
+        ],
+        "status": "pass"
+      },
+      {
+        "locale": "zh-Hans",
+        "checks": [
+          "blank A contribution blocked",
+          "active IME composition cannot submit",
+          "active IME text not truncated",
+          "handoff curtain excludes authored A DOM",
+          "B intentionally receives shared A contribution",
+          "unplaced assembly cannot test",
+          "untested assembly cannot seal",
+          "rendered consequence includes both full 40-grapheme names",
+          "new keyboard arrangement invalidates prior test",
+          "private A prediction absent from pass curtain DOM",
+          "B starts with no selected A prediction markers",
+          "joint curtain withholds private guesses until explicit reveal",
+          "joint reveal shows both consenting roles",
+          "A memory absent from B curtain DOM",
+          "revision from keepsake retains both memory lines",
+          "keepsake DOM excludes optional prediction UI/roles",
+          "long-name keepsake has no horizontal document overflow",
+          "actual SVG keeps full wrapped contributions and both authored memories",
+          "actual SVG contains no prediction state or controls",
+          "downloaded SVG text fits viewBox with actual fonts"
+        ],
+        "status": "pass"
+      }
+    ],
+    "unexpected_errors": [],
+    "limits": "Synthetic IME and pointercancel events, browser-emulated viewports and exact downloaded-SVG font bounds; not real keyboards, fluent review, physical devices or human pair evidence."
+  }
+}
