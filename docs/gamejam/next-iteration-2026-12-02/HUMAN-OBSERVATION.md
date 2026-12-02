@@ -8,7 +8,8 @@
 | --- | --- |
 | Participant / observer code, date, consent | |
 | Exact entry URL, visible build, runtime source/export identity | |
-| Story / language: Iona or Mara; en / ja / zh-Hans | |
+| Story / game UI language: Iona or Mara; en / ja / zh-Hans | |
+| Facilitator / prompt language; who translated any prompts and how | |
 | Actual device/model, OS/browser version, input, orientation | |
 | Fresh / returning save, prior version/story exposure, similar-game familiarity | |
 | Motion/flat mode / assistive technology | |
@@ -51,5 +52,7 @@ If help is requested, record the exact request, answer and timestamp. Offer the 
 After play: “What mattered to you?”, “Which action felt most or least worthwhile?”, “What would you change?”, “What did you expect that never happened?” Record negative or indifferent answers verbatim. Only after both encounters, if applicable: “How did the things you did in these stories differ?” Do not ask whether a predefined mechanic was creative, satisfying or better.
 
 For fluent language review, separately record the exact string/screen and suggested wording, implied intention, tone, ambiguity and line breaking. For physical device review, record direct-stage versus equivalent action-list use, focus/keyboard reach where applicable, touch accuracy, rotation and return. Emulation and agent translation checks do not fill these cells.
+
+Use the [shared session packet](https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/session-pack/README.md) and its [short session form](https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/session-pack/SESSION.md) once the coordinator publishes the prepared packet to main. Record game UI locale separately from facilitator language and any translated wording; an English prompt supplied during a Japanese session changes the evidence.
 
 Handoff each private session with identity fields, a chronological event table, assistance log, actual endpoint/abandonment, redacted captures and unresolved questions. Keep observed facts, quotes and interpretation distinct. A summary such as “fun, passed” is insufficient. This sheet introduces no new percentage/time gate and grants no release approval; use the existing [release handoff](https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/HUMAN-HANDOFF.md) for qualification.
