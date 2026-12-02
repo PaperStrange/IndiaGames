@@ -1,4 +1,4 @@
-# Small Hours · development 0.3.0
+# Small Hours · development 0.3.1
 
 A cooperative browser toy for two people sharing one screen. A brings a real or imagined object. B adds another and moves it around A's object to give the pair an impossible job. Test three arrangements, revise either contribution, then agree on an invention. Act it out together and keep a card recording both objects, the chosen arrangement, its consequence and one optional memory from each person.
 
@@ -19,7 +19,7 @@ The pocket museum, impossible postcard and pocket weather remain separate author
 
 Objects are intentionally shared with the other role; private predictions and private memory turns are hidden until their reveal. Handoff curtains are courtesy screens, not a security boundary. Answers, objects and writing stay in tab memory. Only the language preference (`small-hours.locale.v1`) enters local storage. Downloads contain shared objects, agreement and memory details, never private predictions.
 
-Object names allow 40 grapheme clusters; memory lines allow 120. Active IME composition is never truncated or submitted. Committed text uses `Intl.Segmenter` with a conservative fallback. SVG text is escaped, wraps and grows with content. Fonts use installed CJK families; no network font ships. Browser checks cannot establish actual OS IME behavior, physical touch, font coverage, translation tone, native file opening or enjoyment.
+Object names allow 40 grapheme clusters; memory lines allow 120. Active IME composition is never truncated or submitted. Committed text uses `Intl.Segmenter` with a conservative fallback. SVG text is escaped, wraps and grows with content. XML-invalid clipboard characters are omitted only when serializing the download; ordinary Unicode writing remains intact. Fonts use installed CJK families; no network font ships. Browser checks cannot establish actual OS IME behavior, physical touch, font coverage, translation tone, native file opening or enjoyment.
 
 ## Run the source
 
@@ -38,6 +38,6 @@ npm test
 PLAY_URL=http://127.0.0.1:8111/ EVIDENCE_DIR=/new/external/directory PLAYWRIGHT_PATH=/path/to/playwright npm run test:workshop
 ```
 
-The browser suites need an installed Playwright and Chromium, neither of which ships to players. Each evidence directory must be new. `test:browser` checks optional prediction/privacy routes; `test:locales` checks all languages, writing, composition and actual SVG delivery/reopening. `verify:development -- --repo PATH --commit FULL_SHA --output NEW_EXTERNAL_DIRECTORY` builds two immutable exports and exercises root and nested mounts, workshop, language, privacy and timer checks. It pins committed blobs, not a dirty checkout.
+The browser suites need an installed Playwright and Chromium, neither of which ships to players. Each evidence directory must be new. `test:browser` checks optional prediction/privacy routes; `test:locales` checks all languages, writing, composition and actual SVG delivery/reopening; `test:xml` checks actual downloads with synthetic XML-invalid clipboard input. `verify:development -- --repo PATH --commit FULL_SHA --output NEW_EXTERNAL_DIRECTORY` builds two immutable exports and exercises root and nested mounts, workshop, language, privacy, XML export and timer checks. It pins committed blobs, not a dirty checkout.
 
 The twelve-file public export is separate from the frozen human-study ZIP. See the [redesign and honest progress record](https://github.com/PaperStrange/IndiaGames/blob/memorable-moments-game/docs/gamejam/redesign-2026-12-02/README.md), [existing frozen-baseline guide](https://github.com/PaperStrange/IndiaGames/blob/memorable-moments-game/docs/gamejam/readiness-2026-11-05/FACILITATOR-SETUP.md), and [module ownership](https://github.com/PaperStrange/IndiaGames/blob/memorable-moments-game/memorable-moments-game/docs/COLLABORATION.md). Earlier baselines and research records are unchanged.

@@ -6,6 +6,7 @@
     "test": "node --test tests/countdown.test.mjs tests/development-export.test.mjs tests/locales.test.mjs tests/workshop.test.mjs",
     "test:browser": "node tests/browser.mjs",
     "test:locales": "node tests/locales-browser.mjs",
+    "test:xml": "node tests/svg-export-browser.mjs",
     "test:workshop": "node tests/workshop-browser.mjs",
     "export:development": "node scripts/development-export.mjs",
     "verify:development": "node scripts/verify-development-export.mjs"

@@ -55,7 +55,11 @@ export function sealLine(state, value, locale = 'en') {
 export function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
-export function xmlText(value) { return escapeHtml(value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')); }
+export function xmlText(value) {
+  // XML 1.0 permits these code points. Unicode matching keeps valid surrogate
+  // pairs intact while removing lone surrogates and invalid clipboard controls.
+  return escapeHtml(value.replace(/[^\u0009\u000A\u000D\u0020-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu, ''));
+}
 // Width is in CSS pixels when a font-measuring callback is supplied. The
 // conservative default treats every grapheme as a full em, including CJK.
 export function wrappedLines(value, width = 39, measure = text => graphemes(text).length) {

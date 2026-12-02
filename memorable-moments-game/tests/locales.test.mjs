@@ -3,7 +3,7 @@ import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { catalogs, validateCatalogs, message, supportedLocale, resolveLocale, readPreference, savePreference, LOCALE_KEY, LOCALES, localeCatalog, graphemes, limitText } from '../play/locales.js';
 import { scenesFor } from '../play/content.js';
-import { fresh, begin, choose, seal, sealLine, keepsakeSvg, wrappedLines } from '../play/state.js';
+import { fresh, begin, choose, seal, sealLine, keepsakeSvg, wrappedLines, xmlText } from '../play/state.js';
 import { view } from '../play/views.js';
 
 test('all required messages, placeholders and exact exported scope agree', async () => {
@@ -90,4 +90,15 @@ test('long CJK contributions grow the SVG instead of overlapping the next person
   assert(Number(svg.match(/height="(\d+)"/)[1]) > 850);
   const ys=[...svg.matchAll(/<text x="60" y="(\d+)"/g)].map(match=>Number(match[1]));
   assert(ys.every((y,i)=>i===0 || y>ys[i-1]));
+});
+
+test('XML serialization rejects invalid code points without damaging valid Unicode or escaping', () => {
+  const valid = '\t\n\r \uD7FF\uE000\uFFFD\u{10000}\u{10FFFF}\u{1FFFE} 日本語 中文 か\u3099 👩🏽‍🚀 🇯🇵';
+  assert.equal(xmlText(valid), valid, 'XML 1.0 boundary characters and complete graphemes survive');
+  const forbiddenControls = Array.from({length:32}, (_, code) => code).filter(code => ![9,10,13].includes(code));
+  for (const code of [...forbiddenControls, 0xFFFE, 0xFFFF, 0xD800, 0xDBFF, 0xDC00, 0xDFFF]) {
+    assert.equal(xmlText(`before${String.fromCharCode(code)}after`), 'beforeafter', `illegal U+${code.toString(16)} is omitted`);
+  }
+  assert.equal(xmlText('A\uD800X\uDC00B\uD800\uDC00C'), 'AXB\u{10000}C', 'unpaired code units are omitted while a valid pair survives');
+  assert.equal(xmlText('<&>"\'\uFFFE'), '&lt;&amp;&gt;&quot;&#39;', 'markup stays escaped after character filtering');
 });
