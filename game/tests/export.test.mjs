@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const scratch = await mkdtemp(path.join(os.tmpdir(), 'notebook-export-'));
-const run = (output, version = '0.2.0') => execFileSync(process.execPath, ['scripts/export.mjs', '--version', version, '--out', output, '--allow-dirty'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+const run = (output, version = '0.2.1') => execFileSync(process.execPath, ['scripts/export.mjs', '--version', version, '--out', output, '--allow-dirty'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 
 test('two development exports retain byte-identical build inventories', async () => {
   run(path.join(scratch, 'one')); run(path.join(scratch, 'two'));

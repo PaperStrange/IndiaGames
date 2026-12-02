@@ -1,8 +1,10 @@
-# The Margin Garden · Notebook game 0.2.0
+# The Margin Garden · Notebook game 0.2.1
 
 Three short spatial ink experiments share one notebook: draw a waterway around a thirsty blot, enclose two shoots against ash, then erase openings through brambles to admit a paper moth while preserving a seed bank. The marks themselves determine the result. These are exploratory mechanics, not a validated core or an official release.
 
 English, Japanese and Simplified Chinese are included as draft translations. Pointer, browser touch and keyboard operate the same material grid; stylus pressure changes the nib's appearance without granting a gameplay advantage. No account, API, OCR, backend or remote runtime dependency is used. The Enchanted Notebook private product is unchanged. Its five-second fade is deliberately deferred: causal marks remain visible and editable while the player thinks.
+
+Version 0.2.1 keeps keyboard focus on controls after choosing a tool or changing preferences. Last-mark Undo returns to the page; page turns and gallery navigation have explicit focus targets. Keyboard transitions bring the target into view while pointer changes retain their scroll position. The [repair plan](../docs/gamejam/interaction-repairs-2026-12-02/PLAN.md) records the reproduced 0.2.0 defect and scope.
 
 ## Run and verify
 
@@ -13,13 +15,13 @@ npm ci
 npm test
 npm run build
 npm run test:export
-npm run test:browser -- --engine chromium --mount /IndiaGames/development/toms-notebook/0.2.0/ --out /absolute/private/qa
-npm run export -- --version 0.2.0 --out /absolute/new/export
+npm run test:browser -- --engine chromium --mount /IndiaGames/development/toms-notebook/0.2.1/ --out /absolute/private/qa
+npm run export -- --version 0.2.1 --out /absolute/new/export
 ```
 
-The browser harness starts its own local server and exercises all three folios, failures, erasure, repair, undo, gallery, local resume and language switching across three locales and desktop/phone/tablet viewports. Its additional keyboard journey and Tab-commit regression check alternate input. Chromium phone/tablet cases send browser touch events; these are not physical-device tests. `NOTEBOOK_PLAYWRIGHT_MODULE` and `NOTEBOOK_CHROMIUM_EXECUTABLE` can point at installed Playwright/system Chromium. Evidence is written outside the repo unless deliberately filed after review.
+The browser harness starts its own local server and exercises all three folios, failures, erasure, repair, undo, gallery, local resume and language switching across three locales and desktop/phone/tablet viewports. Additional keyboard cases check native toolbar/preference navigation across that matrix, all-folio focus transitions at all three viewport sizes, and Tab-commit behavior. Chromium phone/tablet pointer cases send browser touch events; these are not physical-device tests. `NOTEBOOK_PLAYWRIGHT_MODULE` and `NOTEBOOK_CHROMIUM_EXECUTABLE` can point at installed Playwright/system Chromium. Evidence is written outside the repo unless deliberately filed after review.
 
-The exporter retains the ten-file allowlist, deterministic input fingerprint, copy hash verification and refusal to overwrite destinations, export private product files or accept stale builds. Commit before immutable export; `--allow-dirty` explicitly labels an iterative development export. The 0.1.0 hosted baseline remains separate and byte-unchanged.
+The exporter retains the ten-file allowlist, deterministic input fingerprint, copy hash verification and refusal to overwrite destinations, export private product files or accept stale builds. Commit before immutable export; `--allow-dirty` explicitly labels an iterative development export. The 0.1.0 and 0.2.0 hosted baselines remain separate and byte-unchanged.
 
 ## Cooperative structure
 

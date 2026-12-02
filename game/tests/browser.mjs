@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { LOCALES, CATALOGS } from '../src/ink/content.ts';
 const root = fileURLToPath(new URL('../', import.meta.url)), args = process.argv.slice(2);
 const arg = (name, fallback) => args.includes(name) ? args[args.indexOf(name) + 1] : fallback;
-const out = arg('--out', null), mount = arg('--mount', '/IndiaGames/development/toms-notebook/0.2.0/'), engine = arg('--engine','chromium');
+const out = arg('--out', null), mount = arg('--mount', '/IndiaGames/development/toms-notebook/0.2.1/'), engine = arg('--engine','chromium');
 if (!out || !mount.startsWith('/') || !mount.endsWith('/')) throw Error('Use --out /private/path and --mount /path/');
 await mkdir(out, { recursive: true });
 const pw = await import(process.env.NOTEBOOK_PLAYWRIGHT_MODULE || 'playwright');
@@ -23,6 +23,10 @@ const browser=await pw[engine].launch({headless:true,...(engine==='chromium'&&pr
 const check=(value,message)=>{report.assertions++;assert.ok(value,message);};
 const views=[{id:'desktop',width:1440,height:1050},{id:'phone',width:390,height:844},{id:'tablet',width:820,height:1180}];
 const click=async(page,action)=>{ const target=page.locator(`[data-action="${action}"]`); if(await page.evaluate(()=>navigator.maxTouchPoints>0)) await target.tap(); else await target.click(); };
+const focused=async(page,selector)=>page.locator(selector).evaluate(el=>document.activeElement===el);
+// Browser focus scrolling rounds to CSS pixels; allow one pixel of subpixel edge rounding.
+const focusVisible=async(page,selector)=>page.locator(selector).evaluate(el=>{const r=el.getBoundingClientRect();return document.activeElement===el&&r.top>=-1&&r.bottom<=innerHeight+1&&r.left>=-1&&r.right<=innerWidth+1;});
+async function tabTo(page,selector){for(let i=0;i<30;i++){if(await focused(page,selector))return;await page.keyboard.press('Tab');}throw Error(`Tab did not reach ${selector}`);}
 async function result(page,expected){await click(page,'run');check(await page.locator('.result').getAttribute('data-result')===expected,`Expected ${expected}: ${await page.locator('.result').textContent()}`);}
 async function stroke(page,points,touch=false){
   await page.locator('#ink').scrollIntoViewIfNeeded();const r=await page.locator('#ink').boundingBox();
@@ -45,6 +49,31 @@ async function stroke(page,points,touch=false){
 let currentPage;
 try{
   for(const locale of LOCALES.filter(l=>!arg('--locale',null)||l===arg('--locale',null)))for(const viewport of views.filter(v=>!arg('--viewport',null)||v.id===arg('--viewport',null))){
+    const context=await browser.newContext({viewport,reducedMotion:'reduce'}),page=await context.newPage();currentPage=page;
+    page.on('pageerror',e=>report.errors.push(e.message));
+    const id=`${locale}-${viewport.id}-keyboard-control-focus`;
+    await page.goto(`${origin}${mount}?lang=${locale}`);
+    await tabTo(page,'[data-action=erase]');await page.keyboard.press('Enter');
+    check(await focused(page,'[data-action=erase]'),`${id}: selected toolbar tool retains keyboard focus`);
+    check(await page.locator('[data-action=erase]').getAttribute('aria-pressed')==='true',`${id}: Eraser selected`);
+    await page.keyboard.press('Tab');check(await focused(page,'[data-action=reset]'),`${id}: next Tab follows local toolbar order`);
+    await tabTo(page,'#ink');await page.keyboard.press('Space');await page.keyboard.press('ArrowRight');await page.keyboard.press('Space');
+    await tabTo(page,'[data-action=undo]');await page.keyboard.press('Enter');
+    check(await page.locator('[data-action=undo]').isDisabled(),`${id}: last Undo disables empty history`);
+    check(await focusVisible(page,'#ink'),`${id}: last Undo returns visible focus to editable page`);
+    await tabTo(page,'#save');await page.keyboard.press('Space');
+    check(await focused(page,'#save')&&await page.locator('#save').isChecked(),`${id}: Save toggle keeps focus and state`);
+    await page.keyboard.press('Tab');check(await focused(page,'#motion'),`${id}: Save continues to motion preference`);
+    await page.keyboard.press('Space');check(await focused(page,'#motion')&&!await page.locator('#motion').isChecked(),`${id}: motion toggle keeps focus and state`);
+    if(id==='en-desktop-keyboard-control-focus'){
+      await page.evaluate(()=>localStorage.setItem('toms-notebook.margin-garden.v2','{"schema":99}'));
+      await tabTo(page,'#save');await page.keyboard.press('Space');await page.keyboard.press('Space');
+      check(await page.locator('#save').isDisabled()&&await focusVisible(page,'#ink'),'new protected save uses visible available canvas fallback');
+      check(await page.evaluate(()=>localStorage.getItem('toms-notebook.margin-garden.v2'))==='{"schema":99}','focus repair does not overwrite newer save');
+    }
+    report.cases.push({id,input:'native browser keyboard events',status:'passed'});await context.close();
+  }
+  for(const locale of LOCALES.filter(l=>!arg('--locale',null)||l===arg('--locale',null)))for(const viewport of views.filter(v=>!arg('--viewport',null)||v.id===arg('--viewport',null))){
     const context=await browser.newContext({viewport,hasTouch:viewport.id!=='desktop',reducedMotion:'reduce'}),page=await context.newPage();currentPage=page;
     page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});page.on('request',r=>{if(!r.url().startsWith(origin))report.external_requests.push(r.url());});
     const id=`${locale}-${viewport.id}`,touch=viewport.id!=='desktop';await page.goto(`${origin}${mount}?lang=${locale}`,{waitUntil:'networkidle'});
@@ -64,11 +93,20 @@ try{
     const before=await page.evaluate(()=>localStorage.getItem('toms-notebook.margin-garden.v2'));await page.locator('#language').selectOption(locale==='en'?'ja':'en');check(await page.evaluate(()=>localStorage.getItem('toms-notebook.margin-garden.v2'))===before,`${id}: translation does not rewrite marks`);
     report.cases.push({id,input:touch&&engine==='chromium'?'browser touch events':'mouse',journey:['dry','spill','erase','watered','exposed','sheltered','gap','repair','closed','erase two walls','free','bank damaged','undo','free','gallery','resume','locale switch'],status:'passed'});await context.close();
   }
-  const context=await browser.newContext({viewport:views[0],reducedMotion:'reduce'}),page=await context.newPage();currentPage=page;await page.goto(`${origin}${mount}?lang=en`);
+  for(const viewport of views){
+  const context=await browser.newContext({viewport,reducedMotion:'reduce'}),page=await context.newPage();currentPage=page;await page.goto(`${origin}${mount}?lang=en`);
   async function keys(moves){await page.locator('#ink').focus();await page.keyboard.press('Space');for(const[key,count]of moves)for(let i=0;i<count;i++)await page.keyboard.press(key);await page.keyboard.press('Space');await page.keyboard.press('Enter');}
-  await keys([['ArrowUp',14],['ArrowRight',67],['ArrowDown',14]]);check(await page.locator('.result').getAttribute('data-result')==='watered','keyboard water');await click(page,'next');
-  await keys([['ArrowRight',29],['ArrowDown',24],['ArrowLeft',29],['ArrowUp',24]]);check(await page.locator('.result').getAttribute('data-result')==='sheltered','keyboard shelter');await click(page,'next');
-  await keys([['ArrowRight',68]]);check(await page.locator('.result').getAttribute('data-result')==='free','keyboard erasure');report.cases.push({id:'keyboard-all-folios',status:'passed'});await context.close();
+  async function turnPage(expectedFocus){check(await focusVisible(page,'[data-action=run]'),'Test preserves explicit visible run focus');await page.keyboard.press('Tab');check(await focused(page,'[data-action=next]'),'Next follows Test in keyboard order');await page.keyboard.press('Enter');check(await focusVisible(page,expectedFocus),`${viewport.id}: page transition visibly focuses ${expectedFocus}`);}
+  await keys([['ArrowUp',14],['ArrowRight',67],['ArrowDown',14]]);check(await page.locator('.result').getAttribute('data-result')==='watered','keyboard water');await turnPage('#ink');
+  await keys([['ArrowRight',29],['ArrowDown',24],['ArrowLeft',29],['ArrowUp',24]]);check(await page.locator('.result').getAttribute('data-result')==='sheltered','keyboard shelter');await turnPage('#ink');
+  await keys([['ArrowRight',68]]);check(await page.locator('.result').getAttribute('data-result')==='free','keyboard erasure');await turnPage('#gallery-title');
+  await page.keyboard.press('Tab');check(await focused(page,'.gallery-pages [data-page="0"]'),'gallery heading continues to first gallery folio, not duplicate navigation tab');
+  await page.keyboard.press('Enter');check(await focusVisible(page,'#ink'),'gallery revisit returns visible focus to page');check(await page.locator('[data-page="0"]').getAttribute('aria-current')==='page','gallery revisit opens selected folio');
+  await tabTo(page,'.folios [data-page="2"]');await page.keyboard.press('Enter');check(await focused(page,'#ink'),'folio navigation focuses selected page');await page.keyboard.press('Enter');await turnPage('#gallery-title');
+  await page.screenshot({path:path.join(out,`${viewport.id}-keyboard-gallery-focus.png`)});
+  await tabTo(page,'[data-action=return]');await page.keyboard.press('Enter');check(await focusVisible(page,'#ink'),'gallery return visibly focuses current page');
+  report.cases.push({id:`keyboard-all-folios-${viewport.id}`,status:'passed'});await context.close();
+  }
   const tabContext=await browser.newContext(),tabPage=await tabContext.newPage();currentPage=tabPage;await tabPage.goto(origin+mount);await tabPage.locator('#save').check();await tabPage.locator('#ink').focus();await tabPage.keyboard.press('Space');await tabPage.keyboard.press('ArrowRight');await tabPage.keyboard.press('Tab');check(await tabPage.locator('[data-action=undo]').isEnabled(),'Tab commit updates Undo');check((await tabPage.locator('.page-actions>span').textContent()).startsWith('1 '),'Tab commit updates mark count');check(await tabPage.locator('[data-action=run]').evaluate(el=>document.activeElement===el),'Tab keeps focus on run');await tabContext.close();report.cases.push({id:'keyboard-tab-commit',status:'passed'});
   const protectedContext=await browser.newContext();await protectedContext.addInitScript(()=>{localStorage.setItem('toms-notebook.margin-garden.v2','{"schema":99}');localStorage.setItem('toms-notebook.borrowed-words.save.v1','old-version-fixture');});const protectedPage=await protectedContext.newPage();currentPage=protectedPage;await protectedPage.goto(origin+mount);check(await protectedPage.locator('#save').isDisabled(),'future save protected');await stroke(protectedPage,[[80,260],[240,120],[630,120],[750,260]]);await result(protectedPage,'watered');check(await protectedPage.evaluate(()=>localStorage.getItem('toms-notebook.margin-garden.v2'))==='{"schema":99}','future save unchanged');check(await protectedPage.evaluate(()=>localStorage.getItem('toms-notebook.borrowed-words.save.v1'))==='old-version-fixture','legacy save untouched');await protectedContext.close();report.cases.push({id:'future-save-and-legacy-isolation',status:'passed'});
   check(report.errors.length===0,`Console errors: ${report.errors.join(';')}`);check(report.external_requests.length===0,'Standalone runtime makes no external requests');report.status='passed';

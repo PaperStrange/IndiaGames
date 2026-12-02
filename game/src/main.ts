@@ -32,16 +32,29 @@ function scene() {
   if (garden.page === 1) return common + `${plant(370, 270, !!success)}${plant(470, 270, !!success)}${label(420, 344, 'shoots')}${label(420, 64, 'ash')}${Array.from({ length: 32 }, (_, i) => `<circle cx="${56 + (i * 73) % 744}" cy="${i % 2 ? 90 + (i * 11) % 38 : 439 + i % 23}" r="${i % 3 + 1}" fill="#a08b72" opacity=".55"/>`).join('')}`;
   return common + `${moth(success ? 724 : 80, success ? 188 : 230)}${label(80, 292, 'moth')}${plant(760, 251, true, !!success)}${label(760, 314, 'flower')}<circle cx="720" cy="410" r="37" fill="#d7c590" opacity=".32"/>${[[-15, 0], [10, -13], [13, 13]].map(([x, y]) => `<ellipse cx="${720 + x}" cy="${410 + y}" rx="8" ry="5" transform="rotate(-30 ${720 + x} ${410 + y})" fill="#936a41"/>`).join('')}${label(720, 493, 'bankLabel')}<text x="720" y="445" text-anchor="middle" fill="#936a41">${evaluate(2, marks()).integrity}% / ≥85%</text>`;
 }
-function render() {
+function currentFocusTarget(): string | null {
+  const focused = document.activeElement as HTMLElement | null;
+  if (!focused || !app.contains(focused)) return null;
+  if (focused.id) return `#${CSS.escape(focused.id)}`;
+  if (focused.dataset.action) return `[data-action="${CSS.escape(focused.dataset.action)}"]`;
+  if (focused.dataset.page) return `${focused.closest('.gallery-pages') ? '.gallery-pages' : '.folios'} [data-page="${CSS.escape(focused.dataset.page)}"]`;
+  return null;
+}
+function render(focusTarget = currentFocusTarget(), revealFocus = false) {
   document.documentElement.lang = locale; document.title = `${t('title')} — ${t('brand')}`; document.documentElement.dataset.motion = reduceMotion ? 'reduce' : 'full';
   const completed = garden.folios.map((folio, i) => evaluate(i, folio.marks).ok);
   app.innerHTML = header() + `<main><section class="intro"><p class="eyebrow">${esc(t('subtitle'))}</p><h1>${esc(t('title'))}</h1><p>${esc(t('premise'))}</p></section><nav class="folios" aria-label="${esc(t('kept'))}">${SCENARIOS.map((_, i) => `<button data-page="${i}" ${i > garden.unlocked ? 'disabled' : ''} ${i === garden.page ? 'aria-current="page"' : ''}><span class="folio-dot ${completed[i] ? 'done' : ''}" aria-hidden="true">${completed[i] ? '✓' : i + 1}</span>${esc(t(('page' + i) as Key))}</button>`).join('')}</nav>${gallery ? galleryMarkup() : `<section class="workspace"><aside class="margin"><span class="leaf" aria-hidden="true">✧</span><h2>${esc(t(dynamic('page')))}</h2><p class="story">${esc(t(dynamic('story')))}</p><p class="task" id="task">${esc(t(dynamic('task')))}</p><div class="toolbox" role="group" aria-label="${esc(t('canvas'))}">${btn('draw', 'draw', `aria-pressed="${tool === 'draw'}"`)}${btn('erase', 'erase', `aria-pressed="${tool === 'erase'}"`)}${btn('undo', 'undo', marks().length ? '' : 'disabled')}${btn('reset', 'reset', 'class="text-button"')}</div><p class="nib-info" id="nib">${esc(t('cursor'))}: ${Math.round(cursor.x)}, ${Math.round(cursor.y)} · ${esc(t(keyboardDown ? 'down' : 'up'))}</p></aside><div class="folio-surface"><div class="paper"><svg class="illustration" viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="none" aria-hidden="true">${scene()}</svg><canvas id="ink" width="${WIDTH}" height="${HEIGHT}" tabindex="0" aria-label="${esc(t('canvas'))}" aria-describedby="task keyboard-summary"></canvas><svg id="feedback" viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="none" aria-hidden="true"></svg><svg id="cursor-layer" viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="none" aria-hidden="true"></svg></div><div class="result" data-result="${result?.reason || 'ready'}" role="status" aria-live="polite"><span class="result-icon" aria-hidden="true">${result?.ok ? '✦' : '↳'}</span><p>${esc(t((notice === 'limit' || notice === 'strokeLimit') ? notice : result?.reason || (marks().length ? 'revised' : 'ready')))}</p></div><div class="page-actions">${btn('run', dynamic('run'), 'class="primary"')}${result?.ok ? btn('next', garden.page === 2 ? 'finish' : 'next', 'class="next"') : ''}<span>${marks().length} ${esc(t('markCount'))}</span></div><p class="keyboard-summary" id="keyboard-summary">${esc(t('keyboard'))}</p></div></section>`}</main>` + footer();
   if (!gallery) { paint(); paintResult(); bindCanvas(); }
   document.querySelector('#language')!.addEventListener('change', event => { finishMark(); locale = (event.target as HTMLSelectElement).value as Locale; render(); (document.querySelector('#language') as HTMLElement).focus(); });
-  document.querySelector('#save')!.addEventListener('change', event => { saveEnabled = (event.target as HTMLInputElement).checked; if (saveEnabled) persist(); render(); });
+  document.querySelector('#save')!.addEventListener('change', event => { const input = event.target as HTMLInputElement; const revealFocus = input.matches(':focus-visible'); saveEnabled = input.checked; if (saveEnabled) persist(); render(undefined, revealFocus); });
   document.querySelector('#motion')!.addEventListener('change', event => { reduceMotion = (event.target as HTMLInputElement).checked; render(); });
+  if (focusTarget) {
+    const replacement = document.querySelector<HTMLElement>(focusTarget);
+    const target = replacement && !replacement.matches(':disabled') ? replacement : document.querySelector<HTMLElement>(gallery ? '#gallery-title' : '#ink');
+    target?.focus({ preventScroll: !revealFocus });
+  }
 }
-function galleryMarkup() { return `<section class="gallery"><p class="eyebrow">✦</p><h2>${esc(t('gallery'))}</h2><p>${esc(t('ending'))}</p><div class="gallery-pages">${garden.folios.map((folio, i) => `<button data-page="${i}"><svg viewBox="0 0 840 520" aria-hidden="true"><rect width="840" height="520" fill="#efe5cb"/>${thumbnail(i, folio.marks)}</svg><strong>${esc(t(('page' + i) as Key))}</strong><span>${folio.marks.length} ${esc(t('markCount'))} · ${esc(t('replay'))}</span></button>`).join('')}</div>${btn('return', 'return', 'class="primary"')}</section>`; }
+function galleryMarkup() { return `<section class="gallery"><p class="eyebrow">✦</p><h2 id="gallery-title" tabindex="-1">${esc(t('gallery'))}</h2><p>${esc(t('ending'))}</p><div class="gallery-pages">${garden.folios.map((folio, i) => `<button data-page="${i}"><svg viewBox="0 0 840 520" aria-hidden="true"><rect width="840" height="520" fill="#efe5cb"/>${thumbnail(i, folio.marks)}</svg><strong>${esc(t(('page' + i) as Key))}</strong><span>${folio.marks.length} ${esc(t('markCount'))} · ${esc(t('replay'))}</span></button>`).join('')}</div>${btn('return', 'return', 'class="primary"')}</section>`; }
 function thumbnail(page: number, source: Mark[]) {
   let current = initialMarks(page).map(mark => pathMarkup(mark)).join('');
   source.forEach((mark, i) => { current = mark.tool === 'draw' ? current + pathMarkup(mark) : `<defs><mask id="erase-${page}-${i}"><rect width="840" height="520" fill="white"/>${pathMarkup(mark, 'black')}</mask></defs><g mask="url(#erase-${page}-${i})">${current}</g>`; });
@@ -99,7 +112,7 @@ function bindCanvas() {
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 'Enter', 'd', 'D', 'e', 'E'].includes(event.key)) return;
     event.preventDefault(); keyboardVisible = true;
     if (event.key.toLowerCase() === 'd' || event.key.toLowerCase() === 'e') { finishMark(); tool = event.key.toLowerCase() === 'e' ? 'erase' : 'draw'; render(); document.querySelector<HTMLElement>('#ink')?.focus(); return; }
-    if (event.key === 'Enter') { finishMark(); run(); return; }
+    if (event.key === 'Enter') { finishMark(); run(true); return; }
     if (event.key === ' ') { if (event.repeat) return; if (keyboardDown) { finishMark(); render(); document.querySelector<HTMLElement>('#ink')?.focus(); } else { if (!hasCapacity()) { notice = 'limit'; render(); return; } keyboardDown = true; active = { tool, points: [cursor] }; result = null; paintResult(); } paint(); return; }
     const step = event.shiftKey ? 50 : 10;
     cursor = point(cursor.x + (event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : 0), cursor.y + (event.key === 'ArrowDown' ? step : event.key === 'ArrowUp' ? -step : 0));
@@ -107,21 +120,21 @@ function bindCanvas() {
   });
   canvas.addEventListener('blur', () => { if (keyboardDown) { finishMark(); refreshCommittedState(); } });
 }
-function run() { finishMark(); result = evaluate(garden.page, marks()); if (!saveEnabled) notice = result.reason; if (result.ok) garden.unlocked = Math.min(2, Math.max(garden.unlocked, garden.page + 1)); persist(); render(); document.querySelector<HTMLElement>('[data-action="run"]')?.focus({ preventScroll: true }); }
+function run(revealFocus = false) { finishMark(); result = evaluate(garden.page, marks()); if (!saveEnabled) notice = result.reason; if (result.ok) garden.unlocked = Math.min(2, Math.max(garden.unlocked, garden.page + 1)); persist(); render('[data-action="run"]', revealFocus); }
 document.addEventListener('click', event => {
   const target = (event.target as Element).closest<HTMLElement>('[data-action],[data-page]'); if (!target || target.hasAttribute('disabled')) return;
   event.preventDefault(); finishMark();
-  if (target.dataset.page !== undefined) { garden.page = Number(target.dataset.page); gallery = false; tool = garden.page === 2 ? 'erase' : 'draw'; startCursor(); result = null; persist(); render(); return; }
+  if (target.dataset.page !== undefined) { garden.page = Number(target.dataset.page); gallery = false; tool = garden.page === 2 ? 'erase' : 'draw'; startCursor(); result = null; persist(); render('#ink', event.detail === 0); return; }
   switch (target.dataset.action) {
     case 'draw': tool = 'draw'; break; case 'erase': tool = 'erase'; break;
     case 'undo': marks().pop(); result = null; notice = 'revised'; persist(); break;
     case 'reset': if (confirm(t('confirmReset'))) { garden.folios[garden.page].marks = []; result = null; notice = 'ready'; persist(); } break;
-    case 'run': run(); return;
-    case 'next': if (!result?.ok) return; if (garden.page === 2) gallery = true; else { garden.page++; tool = garden.page === 2 ? 'erase' : 'draw'; startCursor(); result = null; } persist(); break;
-    case 'return': case 'home': gallery = false; break;
+    case 'run': run(event.detail === 0); return;
+    case 'next': if (!result?.ok) return; if (garden.page === 2) gallery = true; else { garden.page++; tool = garden.page === 2 ? 'erase' : 'draw'; startCursor(); result = null; } persist(); render(gallery ? '#gallery-title' : '#ink', event.detail === 0); return;
+    case 'return': case 'home': gallery = false; render('#ink', event.detail === 0); return;
     case 'forget': if (confirm(t('confirmForget'))) { try { storage.removeItem(SAVE_KEY); saveEnabled = false; protectedSave = false; notice = 'forgotten'; } catch { notice = 'unavailable'; } } break;
   }
-  render();
+  render(undefined, event.detail === 0);
 });
 window.addEventListener('pagehide', () => { finishMark(); persist(); });
 render();

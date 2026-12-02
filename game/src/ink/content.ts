@@ -2,7 +2,7 @@ export const LOCALES = ['en', 'ja', 'zh-Hans'] as const;
 export type Locale = typeof LOCALES[number];
 export const STORY = { id: 'margin-garden', version: 1, cast: { keeper: 'the gardener', visitor: 'paper moth' } };
 const en = {
-  brand: 'Tom’s Notebook', title: 'The Margin Garden', subtitle: 'A small world, made by your hand.', preview: 'Ink experiment · 0.2.0', language: 'Language',
+  brand: 'Tom’s Notebook', title: 'The Margin Garden', subtitle: 'A small world, made by your hand.', preview: 'Ink experiment · 0.2.1', language: 'Language',
   premise: 'A garden is fading in the margins. Give it water, shelter its new shoots, then open a way for its first visitor. Your marks become the world.',
   page0: '01 / A way for water', page1: '02 / A little shelter', page2: '03 / An open invitation',
   story0: 'One drop remains. The thirsty seed waits on the other side of an ink blot.',
@@ -41,7 +41,7 @@ const en = {
 } as const;
 type Messages = { [K in keyof typeof en]: string };
 const ja: Messages = {
-  brand: 'トムのノート', title: '余白の庭', subtitle: 'あなたの手から、小さな世界が生まれる。', preview: 'インクの実験 · 0.2.0', language: '言語',
+  brand: 'トムのノート', title: '余白の庭', subtitle: 'あなたの手から、小さな世界が生まれる。', preview: 'インクの実験 · 0.2.1', language: '言語',
   premise: '余白の庭が消えかけています。水を届け、芽を守り、最初のお客さんを迎えましょう。あなたの線が世界になります。',
   page0: '01 / 水の通り道', page1: '02 / 小さな囲い', page2: '03 / お客さんを迎える',
   story0: '残る水は一滴。インクのしみの向こうで、種が水を待っています。', story1: '二つの芽が開きました。ページの端から灰が入ってきます。育つ場所を守りましょう。', story2: '紙の蛾が庭を見つけました。古いいばらの線が道をふさいでいます。明日のために、種の囲いは残しましょう。',
@@ -61,7 +61,7 @@ const ja: Messages = {
   confirmReset: 'このページを最初の状態に戻しますか？ほかのページはそのまま残ります。', confirmForget: 'このブラウザーから、このゲームの庭の保存だけを削除しますか？', replay: 'もう一度見る', origin: '線はいつでも直せます。考えている間に消えることはありません。',
 };
 const zh: Messages = {
-  brand: '汤姆的笔记本', title: '页边花园', subtitle: '一个由你的手创造的小世界。', preview: '墨迹实验 · 0.2.0', language: '语言',
+  brand: '汤姆的笔记本', title: '页边花园', subtitle: '一个由你的手创造的小世界。', preview: '墨迹实验 · 0.2.1', language: '语言',
   premise: '页边的花园正在褪去。送去水，保护新芽，再为第一位访客打开道路。你的笔迹会成为这个世界。',
   page0: '01 / 水的道路', page1: '02 / 小小庇护所', page2: '03 / 欢迎来访',
   story0: '只剩一滴水。干渴的种子正在墨斑的另一边等待。', story1: '两株嫩芽舒展开了。灰尘从纸页边缘飘进来。为它们留一片生长的地方吧。', story2: '一只纸蛾发现了花园。旧荆棘挡住了去路。请保留圆形种子围栏，给明天留些希望。',
