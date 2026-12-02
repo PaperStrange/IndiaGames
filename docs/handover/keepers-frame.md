@@ -9,7 +9,7 @@ You are continuing **Vivid / Keeper’s Frame**, one game lane in [`PaperStrange
 - Source package: `vivid-2.5d-photo-game/play`, technical game ID `keepers-frame`, development version **0.3.0**.
 - Tested runtime commit: **`8eb9aa5622f9c0cbd7bbcb18d68546e0ace77b2c`**.
 - Reviewed documentation/evidence HEAD: **`41c6835fdb78b5aee17a14b52c0f8724afdf9d73`**. Both commits were pushed normally; their runtime subtree diff is empty.
-- Intended public entry: **https://paperstrange.github.io/IndiaGames/development/keepers-frame/0.3.0/**. Append `#iona` or `#mara` for an individual story; `?lang=ja#iona`, `?lang=zh-Hans#mara`, and `?flat=1#iona` select a language or flat mode. Verify the live response and visible version yourself; the coordinator records final publication separately.
+- Verified public entry (December 2): **https://paperstrange.github.io/IndiaGames/development/keepers-frame/0.3.0/**. Append `#iona` or `#mara` for an individual story; `?lang=ja#iona`, `?lang=zh-Hans#mara`, and `?flat=1#iona` select a language or flat mode. The dated verification below proves this version was live; recheck the response and visible version before a later iteration.
 - Export inventory SHA256: **`7e9455efc12fbf5e8da04a54e5cefe4bb67a7e0ce3d8823e83ef9a7b3f61b7a6`**. There are **16 files / 1,471,860 bytes**.
 - Export `index.html` SHA256: **`e1c7dddf13b6e8602bdcdec099142b746fbba983a045a6188aebbb6e2e92ac21`**.
 - Historical **0.1.4** candidate remains frozen on `master`, with its existing human gates. Version 0.3.0 is a development experiment, not an approved official release. Do not overwrite any previous candidate or preview version.
@@ -118,4 +118,10 @@ Allowance may be unavailable to an agent. Say so rather than guessing. If a visi
 
 Read the current default-main [release policy](../RELEASE-POLICY.md), [development delivery record](../redesign-2026-12-02/README.md) and [human handoff](../redesign-2026-12-02/HUMAN-HANDOFF.md). [PR #17](https://github.com/PaperStrange/IndiaGames/pull/17) remains a draft, not adopted policy. This prompt and public development availability do not waive human criteria or adopt that draft. Effective main protection was still absent in the December 2 API readback; administrative release preparation remains open.
 
-The coordinator will record post-deployment verification in the delivery record. Do not treat a prepared path or local browser pass as proof of the live site.
+### Actual public verification · December 2, 2026
+
+PR35 was independently reviewed at `2fcdcd50270fbbddaf22e787433c11fa42634650`, merged as main `4b68132d32920edeab8216298d87b6e844036aaa` and deployed successfully. **9 public gameplay cases passed for this game**, with no page/network errors, using the actual HTTPS entry above. All three locales and desktop/phone/tablet viewport/input groups were exercised; Vivid’s nine cases each cover both stories. The entire four-game publication passed 51 cases and 61 deployed-file hash comparisons, including the preserved Notebook 0.1.0 preview.
+
+[This game's public result](../redesign-2026-12-02/evidence/public-vivid-pr35.json) · [Publication identity and independent review](../redesign-2026-12-02/PUBLICATION.md). These are scripted known-route observations, not unaided human play, fluent-language approval or physical-device certification. Local screenshot paths in raw reports identify retained diagnostics; do not assume those paths exist in a fresh checkout. Public source captures and inventories remain linked above. The final progress-only dashboard readback is recorded in its delivery PR; gameplay bytes are unchanged.
+
+Continue with the unfinished work in this prompt. Before changing code, fetch the remote, inspect newer commits and confirm the actual hosted version; do not overwrite published version bytes. Preserve all human gates and open research questions.

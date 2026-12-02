@@ -1,0 +1,396 @@
+{
+  "at": "2026-12-02T05:26:58.772Z",
+  "source_commit": "4b68132d32920edeab8216298d87b6e844036aaa",
+  "base": "https://paperstrange.github.io/IndiaGames/",
+  "method": "Actual HTTPS dashboard and complete deployed-byte verification. Separate UI journey reports verify game interactions. No human/device/translation-approval claim.",
+  "checks": [
+    {
+      "width": 1440,
+      "words": 636,
+      "four_play_links": true,
+      "dates": true,
+      "empty_release_registry": true,
+      "new_task_status": "In progress",
+      "research_incomplete": true
+    },
+    {
+      "width": 390,
+      "words": 630,
+      "four_play_links": true,
+      "dates": true,
+      "empty_release_registry": true,
+      "new_task_status": "In progress",
+      "research_incomplete": true
+    }
+  ],
+  "files": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "bytes": 16492,
+      "sha256": "c639390c271d67ba24c992b77e4b0cf6700d14caab550e0b9aca899f2f3a098f"
+    },
+    {
+      "file": "app.js",
+      "status": 200,
+      "bytes": 32224,
+      "sha256": "95527fc4300891145a95bf402793203051186695036a992b989a46171635dbde"
+    },
+    {
+      "file": "styles.css",
+      "status": 200,
+      "bytes": 26234,
+      "sha256": "219f5a8a8830e9c643cef5587de9c1b5767696f04f49f3ec5426362901199d10"
+    },
+    {
+      "file": "data/tasks.json",
+      "status": 200,
+      "bytes": 224329,
+      "sha256": "7f4e28c26422e60ba9dedfab63f2dfab72125c5c8ecd33ea13a4511205baed48"
+    },
+    {
+      "file": "data/source-manifest.json",
+      "status": 200,
+      "bytes": 113042,
+      "sha256": "3c3dbcab37eb3c7ef0b47b2a0bc7a714252d08a689015e3ce5e7c6daa9c094ed"
+    },
+    {
+      "file": "data/releases.json",
+      "status": 200,
+      "bytes": 44,
+      "sha256": "18d5edaf86d40b0838d5d38e8b3445a29a7a7592986e782bcc8a23d5b2ebe2d4"
+    },
+    {
+      "file": "data/hub-presentation.json",
+      "status": 200,
+      "bytes": 6542,
+      "sha256": "b8d0f5e0cbed5c0e6b74802c7220bb303e9ccf28236c232de7546e83f8da5d68"
+    },
+    {
+      "file": "assets/hub/small-hours-redesign-0-3-0.png",
+      "status": 200,
+      "bytes": 22514,
+      "sha256": "c82fd492f5658117bdf5211690c317e5e18582f4622c60f8e34f089a4cd3e0bc"
+    },
+    {
+      "file": "assets/hub/vivid-redesign-0-3-0.png",
+      "status": 200,
+      "bytes": 274686,
+      "sha256": "d1966b42d521f801ef21993ef9c394eee43409fabf8ba73a3be3e9a56169bcad"
+    },
+    {
+      "file": "assets/hub/bell-redesign-0-3-0.png",
+      "status": 200,
+      "bytes": 165966,
+      "sha256": "c148109cd4353dd7cdec4a84beb1374832104c7792f0d6d4be49798e258a3633"
+    },
+    {
+      "file": "assets/hub/toms-notebook-redesign-0-2-0.png",
+      "status": 200,
+      "bytes": 49654,
+      "sha256": "b9d7fa1252899e58dc03cd116988af467210eae175c62e5eb507564b05377464"
+    },
+    {
+      "file": "development/small-hours/0.3.0/README.md",
+      "status": 200,
+      "bytes": 4570,
+      "sha256": "d6330dd8829c7cb6d71b6c65b84fd94c80242c2ac97a9f79865d964afaa8964b"
+    },
+    {
+      "file": "development/small-hours/0.3.0/content.js",
+      "status": 200,
+      "bytes": 1408,
+      "sha256": "c4f31dd514c1407b780fcab57a5edfdcc63d821db8223cf207a027fdcd767c1d"
+    },
+    {
+      "file": "development/small-hours/0.3.0/countdown.js",
+      "status": 200,
+      "bytes": 1082,
+      "sha256": "91083a0e752e8c0e81a9b3adc7ef54c15ea17df0cb8e902ced0780b0fbd86b48"
+    },
+    {
+      "file": "development/small-hours/0.3.0/game.js",
+      "status": 200,
+      "bytes": 11027,
+      "sha256": "93bfd4ae04d8306049d7b5f46d0b4301bbb9854a25acbf93cc80c4f652b4dcda"
+    },
+    {
+      "file": "development/small-hours/0.3.0/icons.js",
+      "status": 200,
+      "bytes": 1587,
+      "sha256": "7c05b43160356b9697665ae9cf0f0eb759441830aae030c2dfa867e28f61e2dd"
+    },
+    {
+      "file": "development/small-hours/0.3.0/index.html",
+      "status": 200,
+      "bytes": 2735,
+      "sha256": "0668273b8c83db200c214bbd66fcc18ab02865ad07b18e73d9c1c77dc6f728fd"
+    },
+    {
+      "file": "development/small-hours/0.3.0/locale-catalog.json",
+      "status": 200,
+      "bytes": 195,
+      "sha256": "23de08f4fb3b73d3b8afff79f25af1c36125dda0d9461a91776b5dffd9bf8964"
+    },
+    {
+      "file": "development/small-hours/0.3.0/locales.js",
+      "status": 200,
+      "bytes": 4058,
+      "sha256": "4fa94aece5283f6aa37aa180ce4e768978c057164460015eda6f678a6374eb53"
+    },
+    {
+      "file": "development/small-hours/0.3.0/messages.js",
+      "status": 200,
+      "bytes": 44198,
+      "sha256": "677d34956a5a2097ade5c34889781d68909a7178076f228af49015fdec94fea1"
+    },
+    {
+      "file": "development/small-hours/0.3.0/state.js",
+      "status": 200,
+      "bytes": 8271,
+      "sha256": "25ebf8a38e66fd14235934167b4c3f3ab53b030c0fa07faab43c5280d77f4f50"
+    },
+    {
+      "file": "development/small-hours/0.3.0/style.css",
+      "status": 200,
+      "bytes": 31691,
+      "sha256": "8e5c85382b97003f86c374ceed5a4ad452b61e78ad57a77b6eb7e23499e20cd7"
+    },
+    {
+      "file": "development/small-hours/0.3.0/views.js",
+      "status": 200,
+      "bytes": 21418,
+      "sha256": "6e5b3aeb47cfc44550941dcf55c710abe45746a1f318af0f05227ab99618b9fa"
+    },
+    {
+      "file": "development/keepers-frame/0.3.0/art/frame.glb",
+      "status": 200,
+      "bytes": 386964,
+      "sha256": "f58216181104f2ebb9babd7d6fb536db66b3af178fc472beabdbbfb90bec244a"
+    },
+    {
+      "file": "development/keepers-frame/0.3.0/art/keeper-portrait.svg",
+      "status": 200,
+      "bytes": 8000,
+      "sha256": "ce2e5ad30f0c2327d4874cb6d3f51f7d6ea2d94754237b0a5eaa5f4b39a9535f"
+    },
+    {
+      "file": "development/keepers-frame/0.3.0/art/model-metrics.json",
+      "status": 200,
+      "bytes": 397,
+      "sha256": "596f3b694e0782b28602789675e5b034eba841b887e4422aac8a02192f91d63a"
+    },
+    {
+      "file": "development/keepers-frame/0.3.0/art/postcard.svg",
+      "status": 200,
+      "bytes": 2884,
+      "sha256": "fc8e7b8152cf01b09506bdc852a7d0ded509d64ac5c355a91e07e66848afefb3"
+    },
+    {
+      "file": "development/keepers-frame/0.3.0/art/sketch-overlay.svg",
+      "status": 200,
+      "bytes": 1314,
+      "sha256": "2d1e247b3424e2d35ad6ef7493bdfd9711d5505e881267b4f4238c6985f901a9"
+    },
+    {
+      "file": "development/keepers-frame/0.3.0/art/sketch-underlay.svg",
+      "status": 200,
+      "bytes": 1483,
+      "sha256": "9b489cddd713563f5a6a4f17856d6b8fb7cc996d84c32786718bc7d607d40b25"
+    },
+    {
+      "file": "development/keepers-frame/0.3.0/art/workbench.glb",
+      "status": 200,
+      "bytes": 307144,
+      "sha256": "0da0115735a527aa6afb2276dceb58754a5fdd5118206ee94c4ae830cbc24446"
+    },
+    {
+      "file": "development/keepers-frame/0.3.0/assets/index-DyuCh9Z4.css",
+      "status": 200,
+      "bytes": 19007,
+      "sha256": "ca6348f64f85daf015c8ffcad3464817fa66f7d974a695a9272ee8056e80c13a"
+    },
+    {
+      "file": "development/keepers-frame/0.3.0/assets/index-Dz90B_xb.js",
+      "status": 200,
+      "bytes": 94405,
+      "sha256": "c5cd767b1fa6b70ce33abd29980d79c159cb61e5bd610780d2d67ef34da4207b"
+    },
+    {
+      "file": "development/keepers-frame/0.3.0/assets/iona-4q5OD9On.js",
+      "status": 200,
+      "bytes": 13786,
+      "sha256": "a817facb17c3d9329b630ea572268b182d0e3dd103c45da35656653bcd1b108c"
+    },
+    {
+      "file": "development/keepers-frame/0.3.0/assets/mara-DOSH1B9N.js",
+      "status": 200,
+      "bytes": 8668,
+      "sha256": "6a73d44bfa2619e67ddb8876b5426f03e87b4ce988e0652cc3a0547dedaecd80"
+    },
+    {
+      "file": "development/keepers-frame/0.3.0/assets/world-BIfCt15a.js",
+      "status": 200,
+      "bytes": 617410,
+      "sha256": "b6841fa12456a7ac9910e56100638b63ef8f399398b912852ee4c88f4d3f6719"
+    },
+    {
+      "file": "development/keepers-frame/0.3.0/index.html",
+      "status": 200,
+      "bytes": 7274,
+      "sha256": "e1c7dddf13b6e8602bdcdec099142b746fbba983a045a6188aebbb6e2e92ac21"
+    },
+    {
+      "file": "development/keepers-frame/0.3.0/locale-catalog.json",
+      "status": 200,
+      "bytes": 362,
+      "sha256": "8db1450962f1041c21963f9ec3aad4e31c0bff8e0458423a1da542b197b5a34a"
+    },
+    {
+      "file": "development/keepers-frame/0.3.0/story-catalog.json",
+      "status": 200,
+      "bytes": 348,
+      "sha256": "9601df80b68200929123c4fdaf2cdbf44526253d6c7889f8c480006b00db2854"
+    },
+    {
+      "file": "development/keepers-frame/0.3.0/third-party-notices.txt",
+      "status": 200,
+      "bytes": 2414,
+      "sha256": "b9229f490630a80cb4968dea0483aea95706b1e8dd5645ece366a7cea3c4f560"
+    },
+    {
+      "file": "development/thirteenth-bell/0.3.0/index.html",
+      "status": 200,
+      "bytes": 308848,
+      "sha256": "62487e813a4afd5ef2750ea7527446d291e3fe9072bcb8f543248b92693cbd3b"
+    },
+    {
+      "file": "development/thirteenth-bell/0.3.0/locale-catalog.json",
+      "status": 200,
+      "bytes": 269,
+      "sha256": "577e3e0827c16557aa0fdf93101b33013fc973d992f94692853d0a28e25fbbda"
+    },
+    {
+      "file": "development/toms-notebook/0.2.0/assets/index-D58Tz2R7.js",
+      "status": 200,
+      "bytes": 33486,
+      "sha256": "0df478bcf3016f9a5367c48b3e4e7a1b690f6276abc32453a82b8495e43049e7"
+    },
+    {
+      "file": "development/toms-notebook/0.2.0/assets/index-D8-Ke2le.css",
+      "status": 200,
+      "bytes": 8046,
+      "sha256": "94c2516331489f235f8632215ecfbb957ffdd73bb6ee0eeca9c2df552a7dfa36"
+    },
+    {
+      "file": "development/toms-notebook/0.2.0/build-info.json",
+      "status": 200,
+      "bytes": 445,
+      "sha256": "15502e591fe1f1046cbe25b36921baa6d36a8293f19e785adbe4529b2e89b910"
+    },
+    {
+      "file": "development/toms-notebook/0.2.0/favicon.svg",
+      "status": 200,
+      "bytes": 298,
+      "sha256": "0e9e5cc3f3c34e7256fc146d4e78fbf6148e79d7259f785f3caf7355eda7355d"
+    },
+    {
+      "file": "development/toms-notebook/0.2.0/fonts/OFL.txt",
+      "status": 200,
+      "bytes": 4385,
+      "sha256": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b"
+    },
+    {
+      "file": "development/toms-notebook/0.2.0/fonts/caveat.ttf",
+      "status": 200,
+      "bytes": 403648,
+      "sha256": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988"
+    },
+    {
+      "file": "development/toms-notebook/0.2.0/index.html",
+      "status": 200,
+      "bytes": 739,
+      "sha256": "c9fe3a6e7d468b87575df89d6419f10e6efc7f620527b3f307f0aaf8d030fc14"
+    },
+    {
+      "file": "development/toms-notebook/0.2.0/locale-catalog.json",
+      "status": 200,
+      "bytes": 265,
+      "sha256": "6c4cf73ffa1be09c7e4697ac2901bb2b889d98469d5f1d37cc4639355b77d683"
+    },
+    {
+      "file": "development/toms-notebook/0.2.0/materials/leather-alpha-02.webp",
+      "status": 200,
+      "bytes": 421368,
+      "sha256": "87584839901a314788780e79bc0d8be3b6fec0ab8d43245cb85701ee3253a596"
+    },
+    {
+      "file": "development/toms-notebook/0.2.0/materials/vellum-alpha-02.webp",
+      "status": 200,
+      "bytes": 227826,
+      "sha256": "527f3fa49aa6a69a112b4962655ae41b1146e4f05e978811de992aabaf8cf17f"
+    },
+    {
+      "file": "development/toms-notebook/0.1.0/assets/index-CieFw0qD.css",
+      "status": 200,
+      "bytes": 15087,
+      "sha256": "1cd5780db68e09c4210be6dff981fb0a814620fa484b5142cee196a5a4685e5b"
+    },
+    {
+      "file": "development/toms-notebook/0.1.0/assets/index-fCLrQG-e.js",
+      "status": 200,
+      "bytes": 79053,
+      "sha256": "2dff0d4740dce3736791c89ac3b041315524bc225e40b1bd1ef7ef78c8916477"
+    },
+    {
+      "file": "development/toms-notebook/0.1.0/build-info.json",
+      "status": 200,
+      "bytes": 446,
+      "sha256": "5536816b4e18c3e0c55c7548b17d562684b9829230181cf461898e6691486816"
+    },
+    {
+      "file": "development/toms-notebook/0.1.0/favicon.svg",
+      "status": 200,
+      "bytes": 298,
+      "sha256": "0e9e5cc3f3c34e7256fc146d4e78fbf6148e79d7259f785f3caf7355eda7355d"
+    },
+    {
+      "file": "development/toms-notebook/0.1.0/fonts/OFL.txt",
+      "status": 200,
+      "bytes": 4385,
+      "sha256": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b"
+    },
+    {
+      "file": "development/toms-notebook/0.1.0/fonts/caveat.ttf",
+      "status": 200,
+      "bytes": 403648,
+      "sha256": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988"
+    },
+    {
+      "file": "development/toms-notebook/0.1.0/index.html",
+      "status": 200,
+      "bytes": 706,
+      "sha256": "01631b2ffcb78d714b38d7925b001e587d24bc61a10e2e2d4f62d1df877d4480"
+    },
+    {
+      "file": "development/toms-notebook/0.1.0/locale-catalog.json",
+      "status": 200,
+      "bytes": 265,
+      "sha256": "6c4cf73ffa1be09c7e4697ac2901bb2b889d98469d5f1d37cc4639355b77d683"
+    },
+    {
+      "file": "development/toms-notebook/0.1.0/materials/leather-alpha-02.webp",
+      "status": 200,
+      "bytes": 421368,
+      "sha256": "87584839901a314788780e79bc0d8be3b6fec0ab8d43245cb85701ee3253a596"
+    },
+    {
+      "file": "development/toms-notebook/0.1.0/materials/vellum-alpha-02.webp",
+      "status": 200,
+      "bytes": 227826,
+      "sha256": "527f3fa49aa6a69a112b4962655ae41b1146e4f05e978811de992aabaf8cf17f"
+    }
+  ],
+  "errors": [],
+  "status": "pass"
+}

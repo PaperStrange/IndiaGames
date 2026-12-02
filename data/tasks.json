@@ -18,12 +18,12 @@
       "qa_status": "redesign_export_chromium_verified_human_pending",
       "candidate_version": null,
       "candidate_status": "not_staged_pilot_decision_required",
-      "milestone_status_label": "Redesigned export verified · publication next",
+      "milestone_status_label": "Live preview · verified",
       "pilot_packet": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/README.md",
       "human_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/e94aa04273e581d1a27ade1988fe6d422b6111ec/docs/gamejam/launch-2026-11-20/README.md",
       "human_staffing": "Accepted handoff/results, fluent reviewers, physical-device configurations and session appointments remain pending.",
       "current_readiness_document": "https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/README.md",
-      "technical_readiness_label": "Verified export; human review pending",
+      "technical_readiness_label": "Public checks passed; human review pending",
       "official_release": false
     },
     "vivid": {
@@ -32,12 +32,12 @@
       "qa_status": "redesign_export_chromium_verified_human_pending",
       "candidate_version": "0.1.4",
       "candidate_status": "staged_awaiting_human_validation",
-      "milestone_status_label": "Redesigned export verified · publication next",
+      "milestone_status_label": "Live preview · verified",
       "pilot_packet": "https://github.com/PaperStrange/IndiaGames/blob/3d64c918f070f65fc7aa0d9d5ca444ca7928bb2c/docs/gamejam/maintenance-2026-11-06/HUMAN-HANDOFF.md",
       "human_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/3d64c918f070f65fc7aa0d9d5ca444ca7928bb2c/docs/gamejam/maintenance-2026-11-06/HUMAN-HANDOFF.md",
       "human_staffing": "Accepted handoff/results, fluent reviewers, physical-device configurations and session appointments remain pending.",
       "current_readiness_document": "https://github.com/PaperStrange/IndiaGames/blob/41c6835fdb78b5aee17a14b52c0f8724afdf9d73/docs/gamejam/redesign-2026-12-02/README.md",
-      "technical_readiness_label": "Verified export; human review pending",
+      "technical_readiness_label": "Public checks passed; human review pending",
       "official_release": false
     },
     "bell": {
@@ -46,12 +46,12 @@
       "qa_status": "redesign_export_chromium_verified_human_pending",
       "candidate_version": "0.1.0",
       "candidate_status": "staged_awaiting_human_validation",
-      "milestone_status_label": "Redesigned export verified · publication next",
+      "milestone_status_label": "Live preview · verified",
       "pilot_packet": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/README.md",
       "human_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/56eec3e7d96410492ad70bf39b5eb5ae003feec8/docs/gamejam/launch-2026-11-20/README.md",
       "human_staffing": "Accepted handoff/results, fluent reviewers, physical-device configurations and session appointments remain pending.",
       "current_readiness_document": "https://github.com/PaperStrange/IndiaGames/blob/83e62fc417b6263660374ec3dded7a73a69c648e/docs/gamejam/redesign-2026-12-02/README.md",
-      "technical_readiness_label": "Verified export; human review pending",
+      "technical_readiness_label": "Public checks passed; human review pending",
       "official_release": false
     },
     "notebook": {
@@ -60,19 +60,19 @@
       "qa_status": "redesign_export_chromium_verified_human_pending",
       "candidate_version": null,
       "candidate_status": "not_staged_protocol_review_required",
-      "milestone_status_label": "Redesigned export verified · publication next",
+      "milestone_status_label": "Live preview · verified",
       "pilot_packet": null,
       "human_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/four-game-release-2026-11-14/HUMAN-HANDOFF.md",
       "human_staffing": "Six additional fresh solo players remain proposed. Redesign requires a fitting reviewed protocol and new exact-build evidence; 0.1.0 draft criteria are not automatically transferable.",
       "current_readiness_document": "https://github.com/PaperStrange/IndiaGames/blob/bcfecea8ab0a48daed3bd6275bf38daf3099c464/docs/gamejam/redesign-2026-12-02/README.md",
-      "technical_readiness_label": "Verified export; human review pending",
+      "technical_readiness_label": "Public checks passed; human review pending",
       "official_release": false
     }
   },
   "source_manifest": "source-manifest.json",
   "readiness": {
     "date_utc": "2026-12-02",
-    "status": "four_redesign_exports_verified_publication_pending",
+    "status": "four_development_previews_live_human_qualification_pending",
     "document": "docs/redesign-2026-12-02/README.md",
     "issues_document": "docs/iteration-2026-11-06/README.md#issue-dispositions",
     "shared_blockers": [
@@ -218,9 +218,19 @@
         "reviewed_head": "abb98ab2d1e5871bf51137a2eb71f75b205951ea",
         "review_comment": "https://github.com/PaperStrange/IndiaGames/pull/34#issuecomment-7335101550",
         "review_document": "docs/redesign-2026-12-02/PR34-REVIEW.md"
+      },
+      {
+        "number": 35,
+        "status": "merged",
+        "reviewed_head": "2fcdcd50270fbbddaf22e787433c11fa42634650",
+        "merge_commit": "4b68132d32920edeab8216298d87b6e844036aaa",
+        "ci_conclusion": "success",
+        "ci_run": 46816832898,
+        "pages_run": 46817008461,
+        "publication_evidence": "docs/redesign-2026-12-02/PUBLICATION.md"
       }
     ],
-    "delivery_note": "Four development exports verified; public deployment check pending.",
+    "delivery_note": "Four previews live and verified; human release gates remain open.",
     "status_checked_at": "2026-11-14T09:46:45.289050+00:00",
     "dashboard_publication_authorization": {
       "date_utc": "2026-11-06",
@@ -270,7 +280,7 @@
     "staffing_status": "unbooked_recruitment_needs_more_time",
     "human_sessions_completed": 0,
     "readiness_document": "docs/four-game-release-2026-11-14/README.md",
-    "schedule_note": "December 2: November 20 target passed without an official release. Four new development previews are in preparation; no new launch date is inferred. All three languages, actual devices and independent human approval remain required.",
+    "schedule_note": "December 2: four development previews are live and verified. The November 20 official-release target passed; no replacement date is inferred. All three languages, actual devices and independent human approval remain required.",
     "timeline": [
       [
         "6 November",
@@ -1066,7 +1076,7 @@
       "lane": "memorable",
       "perspective": "Gameplay / interaction / delivery",
       "priority": "P0",
-      "status": "active",
+      "status": "done",
       "owner_role": "Game integrator + independent preview QA",
       "title": "Build and publish contribution-driven Small Hours",
       "deliverable": "Contribute, transform, test, revise and seal a scene-specific assembly; preserve privacy and solo rehearsal.",
@@ -1079,14 +1089,20 @@
       "depends_on": [],
       "source_plan": "docs/games/small-hours/TODO.md",
       "human_participants_required": false,
-      "completion_evidence": [],
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PUBLICATION.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/evidence/public-small-hours-pr35.json",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/small-hours.md",
+        "https://github.com/PaperStrange/IndiaGames/pull/35"
+      ],
       "technical_implementation_authorized": true,
       "authorization_date_utc": "2026-12-02",
       "plan_settled": true,
-      "progress_summary": "Exact source/export and independent gameplay checks passed. Standalone handover prepared; dashboard publication and actual HTTPS checks remain before completion.",
+      "progress_summary": "Published on main via PR35; 12 public UI cases and complete inventory passed, independently reviewed. Standalone handover stored on main. Development delivery complete; human qualification and official release remain pending.",
       "progress_evidence": [
         "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/README.md"
-      ]
+      ],
+      "completed_date_utc": "2026-12-02"
     },
     {
       "id": "KF-01",
@@ -2046,7 +2062,7 @@
       "lane": "vivid",
       "perspective": "Gameplay / interaction / delivery",
       "priority": "P0",
-      "status": "active",
+      "status": "done",
       "owner_role": "Game integrator + independent preview QA",
       "title": "Build and publish causal Vivid scenes",
       "deliverable": "Signal a visible harbour consequence and arrange a workshop with recoverable blocked paths and retained outcomes.",
@@ -2059,14 +2075,20 @@
       "depends_on": [],
       "source_plan": "docs/games/keepers-frame/TODO.md",
       "human_participants_required": false,
-      "completion_evidence": [],
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PUBLICATION.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/evidence/public-vivid-pr35.json",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/keepers-frame.md",
+        "https://github.com/PaperStrange/IndiaGames/pull/35"
+      ],
       "technical_implementation_authorized": true,
       "authorization_date_utc": "2026-12-02",
       "plan_settled": true,
-      "progress_summary": "Exact source/export and independent gameplay checks passed. Standalone handover prepared; dashboard publication and actual HTTPS checks remain before completion.",
+      "progress_summary": "Published on main via PR35; 9 public UI cases and complete inventory passed, independently reviewed. Standalone handover stored on main. Development delivery complete; human qualification and official release remain pending.",
       "progress_evidence": [
         "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/README.md"
-      ]
+      ],
+      "completed_date_utc": "2026-12-02"
     },
     {
       "id": "TB-01",
@@ -2841,7 +2863,7 @@
       "lane": "bell",
       "perspective": "Gameplay / interaction / delivery",
       "priority": "P0",
-      "status": "active",
+      "status": "done",
       "owner_role": "Game integrator + independent preview QA",
       "title": "Build and publish readable causal planning",
       "deliverable": "Preview and revise Contrast costs, then commit; surface the witnessed crossing and next-loop intervention, preserving Original.",
@@ -2854,14 +2876,20 @@
       "depends_on": [],
       "source_plan": "docs/games/thirteenth-bell/TODO.md",
       "human_participants_required": false,
-      "completion_evidence": [],
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PUBLICATION.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/evidence/public-bell-pr35.json",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/thirteenth-bell.md",
+        "https://github.com/PaperStrange/IndiaGames/pull/35"
+      ],
       "technical_implementation_authorized": true,
       "authorization_date_utc": "2026-12-02",
       "plan_settled": true,
-      "progress_summary": "Exact source/export and independent gameplay checks passed. Standalone handover prepared; dashboard publication and actual HTTPS checks remain before completion.",
+      "progress_summary": "Published on main via PR35; 18 public UI cases and complete inventory passed, independently reviewed. Standalone handover stored on main. Development delivery complete; human qualification and official release remain pending.",
       "progress_evidence": [
         "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/README.md"
-      ]
+      ],
+      "completed_date_utc": "2026-12-02"
     },
     {
       "id": "TN-01",
@@ -3251,7 +3279,7 @@
       "lane": "notebook",
       "perspective": "Gameplay / interaction / delivery",
       "priority": "P0",
-      "status": "active",
+      "status": "done",
       "owner_role": "Game integrator + independent preview QA",
       "title": "Build and publish an exploratory ink game",
       "deliverable": "Use freehand geometry to route water, protect a sprout and erase a moth passage; preserve recovery and original private product.",
@@ -3264,14 +3292,20 @@
       "depends_on": [],
       "source_plan": "docs/games/toms-notebook/TODO.md",
       "human_participants_required": false,
-      "completion_evidence": [],
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PUBLICATION.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/evidence/public-notebook-pr35.json",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/toms-notebook.md",
+        "https://github.com/PaperStrange/IndiaGames/pull/35"
+      ],
       "technical_implementation_authorized": true,
       "authorization_date_utc": "2026-12-02",
       "plan_settled": true,
-      "progress_summary": "Exact source/export and independent gameplay checks passed. Standalone handover prepared; dashboard publication and actual HTTPS checks remain before completion.",
+      "progress_summary": "Published on main via PR35; 12 public UI cases and complete inventory passed, independently reviewed. Standalone handover stored on main. Development delivery complete; human qualification and official release remain pending.",
       "progress_evidence": [
         "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/README.md"
-      ]
+      ],
+      "completed_date_utc": "2026-12-02"
     }
   ]
 }

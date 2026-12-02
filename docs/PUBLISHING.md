@@ -2,6 +2,12 @@
 
 **The hub is live at [paperstrange.github.io/IndiaGames](https://paperstrange.github.io/IndiaGames/), served from `main` / root. The repository owner manually made that Pages switch.** A dashboard deployment is separate from an official game release; the release registry remains empty.
 
+## Current development delivery · December 2
+
+[PR35](https://github.com/PaperStrange/IndiaGames/pull/35) published four distinct redesigned games and [four standalone handover prompts](handover/README.md) on default main. Deployed main `4b68132d32920edeab8216298d87b6e844036aaa` passed **51 public gameplay cases and 61 complete file comparisons**, independently reviewed. [Publication proof and playable links](redesign-2026-12-02/PUBLICATION.md) bind the results to that commit. This progress-only follow-up marks four delivery cards done; its final dashboard readback is filed in its delivery PR. Gameplay bytes are unchanged.
+
+Human qualification, all three fluent language reviews, physical devices, administrative protection and official approval remain open. Draft PR17 is not adopted. Older publication records below retain their dates and scope.
+
 ## Human-feedback reconciliation delivery
 
 The [November 15 Notebook ink review and research plan](notebook-ink-redesign-2026-11-15/README.md) updates dashboard presentation and task tracking. The 0.1.0 development preview is retained byte-for-byte as a comparison baseline. The delivery PR records independent review, CI and the subsequent exact-commit Pages check; source publication alone is not deployment verification. No game release, candidate or policy adoption is part of this update.

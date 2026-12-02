@@ -2,7 +2,7 @@
 
 ## Current iteration · December 2
 
-**KF-34 is active:** Signal a visible harbour consequence and arrange a workshop with recoverable blocked paths and retained outcomes. [The settled four-game plan](../../redesign-2026-12-02/PLAN.md) records the owner’s implementation authorization and [PR34’s review](../../redesign-2026-12-02/PR34-REVIEW.md) separates useful observations from unsupported conclusions. This development iteration proceeds in parallel with human preparation. Historical completed cards retain their original scope; they do not verify this changed build.
+**KF-34 is complete:** Signal a visible harbour consequence and arrange a workshop with recoverable blocked paths and retained outcomes. [The settled four-game plan](../../redesign-2026-12-02/PLAN.md) records the owner’s implementation authorization and [PR34’s review](../../redesign-2026-12-02/PR34-REVIEW.md) separates useful observations from unsupported conclusions. The development preview is live: 9 public UI cases and complete file verification passed. [Publication evidence](../../redesign-2026-12-02/PUBLICATION.md) and the [standalone handover](../../handover/keepers-frame.md) are on default main. Historical completed cards retain their original scope; they do not verify this changed build.
 
 The source integrator owns rules, narrative and accessible interaction; independent QA owns complete exported-build journeys and recovery; the dashboard integrator owns pinned inventories and public links. Human players/reviewers assess motivation, understandable consequences, language quality and actual devices. [The new handoff](../../redesign-2026-12-02/HUMAN-HANDOFF.md) separates formative feedback from official qualification.
 

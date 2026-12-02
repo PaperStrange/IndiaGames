@@ -1,0 +1,46 @@
+{
+  "verified_at": "2026-12-02T05:31:06.804280+00:00",
+  "public_source_commit": "4b68132d32920edeab8216298d87b6e844036aaa",
+  "base": "https://paperstrange.github.io/IndiaGames/",
+  "dashboard_and_assets": "61 actual HTTPS files passed root verification; independently cross-matched all40 new playable files",
+  "games": [
+    {
+      "game": "bell",
+      "cases": 18,
+      "status": "pass",
+      "report": "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-27-12.982Z-bell/report.json",
+      "inventory_sha256": "8777c9a4f5d1a0f6b0738cd6e6499397c8f83268624a89d5dc899bae9544a66e",
+      "public_url": "https://paperstrange.github.io/IndiaGames/development/thirteenth-bell/0.3.0/?mode=contrast"
+    },
+    {
+      "game": "vivid",
+      "cases": 9,
+      "status": "pass",
+      "report": "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-27-12.984Z-vivid/report.json",
+      "inventory_sha256": "7e9455efc12fbf5e8da04a54e5cefe4bb67a7e0ce3d8823e83ef9a7b3f61b7a6",
+      "public_url": "https://paperstrange.github.io/IndiaGames/development/keepers-frame/0.3.0/"
+    },
+    {
+      "game": "small-hours",
+      "cases": 12,
+      "status": "pass",
+      "report": "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-27-12.991Z-small-hours/report.json",
+      "inventory_sha256": "68891e51915049c5ac2cd13c2ddd2a14aae1e6a31dd89ebc04e8b996e5168395",
+      "public_url": "https://paperstrange.github.io/IndiaGames/development/small-hours/0.3.0/"
+    },
+    {
+      "game": "notebook",
+      "cases": 12,
+      "status": "pass",
+      "report": "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-27-12.972Z-notebook/report.json",
+      "inventory_sha256": "546ca7e382396f68b9da6b09fc05e62fa932be7679f3badcd71659099b01ab7a",
+      "public_url": "https://paperstrange.github.io/IndiaGames/development/toms-notebook/0.2.0/"
+    }
+  ],
+  "limits": [
+    "Known-route automated browser runs, not uncoached human play",
+    "Draft language and physical-device qualification remain pending",
+    "No official release approval"
+  ],
+  "total_public_cases": 51
+}

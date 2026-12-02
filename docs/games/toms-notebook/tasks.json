@@ -387,7 +387,7 @@
     "lane": "notebook",
     "perspective": "Gameplay / interaction / delivery",
     "priority": "P0",
-    "status": "active",
+    "status": "done",
     "owner_role": "Game integrator + independent preview QA",
     "title": "Build and publish an exploratory ink game",
     "deliverable": "Use freehand geometry to route water, protect a sprout and erase a moth passage; preserve recovery and original private product.",
@@ -400,13 +400,19 @@
     "depends_on": [],
     "source_plan": "docs/games/toms-notebook/TODO.md",
     "human_participants_required": false,
-    "completion_evidence": [],
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PUBLICATION.md",
+      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/evidence/public-notebook-pr35.json",
+      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/toms-notebook.md",
+      "https://github.com/PaperStrange/IndiaGames/pull/35"
+    ],
     "technical_implementation_authorized": true,
     "authorization_date_utc": "2026-12-02",
     "plan_settled": true,
-    "progress_summary": "Exact source/export and independent gameplay checks passed. Standalone handover prepared; dashboard publication and actual HTTPS checks remain before completion.",
+    "progress_summary": "Published on main via PR35; 12 public UI cases and complete inventory passed, independently reviewed. Standalone handover stored on main. Development delivery complete; human qualification and official release remain pending.",
     "progress_evidence": [
       "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/README.md"
-    ]
+    ],
+    "completed_date_utc": "2026-12-02"
   }
 ]
