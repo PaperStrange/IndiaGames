@@ -1,0 +1,396 @@
+{
+  "observed_at": "2026-12-02T04:47:00.411Z",
+  "method": "Independent Chromium visible-UI automation, not human enjoyment, fluent review or physical-device qualification",
+  "base": "local nested /IndiaGames/ route",
+  "builds": {
+    "bell": {
+      "directory": "/workspace/indiagames-redesign-2026-12-02/exports/bell",
+      "files": {
+        "index.html": "62487e813a4afd5ef2750ea7527446d291e3fe9072bcb8f543248b92693cbd3b",
+        "locale-catalog.json": "577e3e0827c16557aa0fdf93101b33013fc973d992f94692853d0a28e25fbbda"
+      },
+      "inventory_sha256": "8777c9a4f5d1a0f6b0738cd6e6499397c8f83268624a89d5dc899bae9544a66e"
+    }
+  },
+  "cases": [
+    {
+      "id": "bell-en-desktop-?mode=contrast",
+      "lane": "bell",
+      "locale": "en",
+      "viewport": "desktop",
+      "touch": false,
+      "observations": [
+        "A committed Bell Square visit witnessed the crossing; no forecast reward was required.",
+        "Next-loop action visibly changed Mina crossing to safe.",
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-desktop-_mode_contrast-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-desktop-_mode_contrast-changed-crossing.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-desktop-_mode_contrast-ending.png"
+      ],
+      "input": "keyboard",
+      "status": "pass"
+    },
+    {
+      "id": "bell-en-desktop-?mode=original",
+      "lane": "bell",
+      "locale": "en",
+      "viewport": "desktop",
+      "touch": false,
+      "observations": [
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-desktop-_mode_original-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-desktop-_mode_original-original-loop-two.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-desktop-_mode_original-ending.png"
+      ],
+      "input": "keyboard",
+      "status": "pass"
+    },
+    {
+      "id": "bell-en-phone-?mode=contrast",
+      "lane": "bell",
+      "locale": "en",
+      "viewport": "phone",
+      "touch": true,
+      "observations": [
+        "A committed Bell Square visit witnessed the crossing; no forecast reward was required.",
+        "Next-loop action visibly changed Mina crossing to safe.",
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-phone-_mode_contrast-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-phone-_mode_contrast-changed-crossing.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-phone-_mode_contrast-ending.png"
+      ],
+      "input": "touch",
+      "status": "pass"
+    },
+    {
+      "id": "bell-en-phone-?mode=original",
+      "lane": "bell",
+      "locale": "en",
+      "viewport": "phone",
+      "touch": true,
+      "observations": [
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-phone-_mode_original-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-phone-_mode_original-original-loop-two.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-phone-_mode_original-ending.png"
+      ],
+      "input": "touch",
+      "status": "pass"
+    },
+    {
+      "id": "bell-en-tablet-?mode=contrast",
+      "lane": "bell",
+      "locale": "en",
+      "viewport": "tablet",
+      "touch": true,
+      "observations": [
+        "A committed Bell Square visit witnessed the crossing; no forecast reward was required.",
+        "Next-loop action visibly changed Mina crossing to safe.",
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-tablet-_mode_contrast-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-tablet-_mode_contrast-changed-crossing.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-tablet-_mode_contrast-ending.png"
+      ],
+      "input": "pointer",
+      "status": "pass"
+    },
+    {
+      "id": "bell-en-tablet-?mode=original",
+      "lane": "bell",
+      "locale": "en",
+      "viewport": "tablet",
+      "touch": true,
+      "observations": [
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-tablet-_mode_original-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-tablet-_mode_original-original-loop-two.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-en-tablet-_mode_original-ending.png"
+      ],
+      "input": "pointer",
+      "status": "pass"
+    },
+    {
+      "id": "bell-ja-desktop-?mode=contrast",
+      "lane": "bell",
+      "locale": "ja",
+      "viewport": "desktop",
+      "touch": false,
+      "observations": [
+        "A committed Bell Square visit witnessed the crossing; no forecast reward was required.",
+        "Next-loop action visibly changed Mina crossing to safe.",
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-desktop-_mode_contrast-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-desktop-_mode_contrast-changed-crossing.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-desktop-_mode_contrast-ending.png"
+      ],
+      "input": "keyboard",
+      "status": "pass"
+    },
+    {
+      "id": "bell-ja-desktop-?mode=original",
+      "lane": "bell",
+      "locale": "ja",
+      "viewport": "desktop",
+      "touch": false,
+      "observations": [
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-desktop-_mode_original-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-desktop-_mode_original-original-loop-two.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-desktop-_mode_original-ending.png"
+      ],
+      "input": "keyboard",
+      "status": "pass"
+    },
+    {
+      "id": "bell-ja-phone-?mode=contrast",
+      "lane": "bell",
+      "locale": "ja",
+      "viewport": "phone",
+      "touch": true,
+      "observations": [
+        "A committed Bell Square visit witnessed the crossing; no forecast reward was required.",
+        "Next-loop action visibly changed Mina crossing to safe.",
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-phone-_mode_contrast-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-phone-_mode_contrast-changed-crossing.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-phone-_mode_contrast-ending.png"
+      ],
+      "input": "touch",
+      "status": "pass"
+    },
+    {
+      "id": "bell-ja-phone-?mode=original",
+      "lane": "bell",
+      "locale": "ja",
+      "viewport": "phone",
+      "touch": true,
+      "observations": [
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-phone-_mode_original-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-phone-_mode_original-original-loop-two.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-phone-_mode_original-ending.png"
+      ],
+      "input": "touch",
+      "status": "pass"
+    },
+    {
+      "id": "bell-ja-tablet-?mode=contrast",
+      "lane": "bell",
+      "locale": "ja",
+      "viewport": "tablet",
+      "touch": true,
+      "observations": [
+        "A committed Bell Square visit witnessed the crossing; no forecast reward was required.",
+        "Next-loop action visibly changed Mina crossing to safe.",
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-tablet-_mode_contrast-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-tablet-_mode_contrast-changed-crossing.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-tablet-_mode_contrast-ending.png"
+      ],
+      "input": "pointer",
+      "status": "pass"
+    },
+    {
+      "id": "bell-ja-tablet-?mode=original",
+      "lane": "bell",
+      "locale": "ja",
+      "viewport": "tablet",
+      "touch": true,
+      "observations": [
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-tablet-_mode_original-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-tablet-_mode_original-original-loop-two.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-ja-tablet-_mode_original-ending.png"
+      ],
+      "input": "pointer",
+      "status": "pass"
+    },
+    {
+      "id": "bell-zh-Hans-desktop-?mode=contrast",
+      "lane": "bell",
+      "locale": "zh-Hans",
+      "viewport": "desktop",
+      "touch": false,
+      "observations": [
+        "A committed Bell Square visit witnessed the crossing; no forecast reward was required.",
+        "Next-loop action visibly changed Mina crossing to safe.",
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-desktop-_mode_contrast-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-desktop-_mode_contrast-changed-crossing.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-desktop-_mode_contrast-ending.png"
+      ],
+      "input": "keyboard",
+      "status": "pass"
+    },
+    {
+      "id": "bell-zh-Hans-desktop-?mode=original",
+      "lane": "bell",
+      "locale": "zh-Hans",
+      "viewport": "desktop",
+      "touch": false,
+      "observations": [
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-desktop-_mode_original-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-desktop-_mode_original-original-loop-two.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-desktop-_mode_original-ending.png"
+      ],
+      "input": "keyboard",
+      "status": "pass"
+    },
+    {
+      "id": "bell-zh-Hans-phone-?mode=contrast",
+      "lane": "bell",
+      "locale": "zh-Hans",
+      "viewport": "phone",
+      "touch": true,
+      "observations": [
+        "A committed Bell Square visit witnessed the crossing; no forecast reward was required.",
+        "Next-loop action visibly changed Mina crossing to safe.",
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-phone-_mode_contrast-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-phone-_mode_contrast-changed-crossing.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-phone-_mode_contrast-ending.png"
+      ],
+      "input": "touch",
+      "status": "pass"
+    },
+    {
+      "id": "bell-zh-Hans-phone-?mode=original",
+      "lane": "bell",
+      "locale": "zh-Hans",
+      "viewport": "phone",
+      "touch": true,
+      "observations": [
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-phone-_mode_original-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-phone-_mode_original-original-loop-two.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-phone-_mode_original-ending.png"
+      ],
+      "input": "touch",
+      "status": "pass"
+    },
+    {
+      "id": "bell-zh-Hans-tablet-?mode=contrast",
+      "lane": "bell",
+      "locale": "zh-Hans",
+      "viewport": "tablet",
+      "touch": true,
+      "observations": [
+        "A committed Bell Square visit witnessed the crossing; no forecast reward was required.",
+        "Next-loop action visibly changed Mina crossing to safe.",
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-tablet-_mode_contrast-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-tablet-_mode_contrast-changed-crossing.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-tablet-_mode_contrast-ending.png"
+      ],
+      "input": "pointer",
+      "status": "pass"
+    },
+    {
+      "id": "bell-zh-Hans-tablet-?mode=original",
+      "lane": "bell",
+      "locale": "zh-Hans",
+      "viewport": "tablet",
+      "touch": true,
+      "observations": [
+        "Completed three-loop ending through visible controls.",
+        "Explicit restart returned to loop one."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-tablet-_mode_original-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-tablet-_mode_original-original-loop-two.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-47-00.406Z-bell/bell-zh-Hans-tablet-_mode_original-ending.png"
+      ],
+      "input": "pointer",
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

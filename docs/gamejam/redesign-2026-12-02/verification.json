@@ -9,14 +9,32 @@
     "unit_build_locale_contracts": "35 passed",
     "reproducibility_python_contracts": "13 passed",
     "static_assets_syntax_build": "passed",
-    "contrast_square_boundaries": "17 passed before final wording/harness corrections; exact final rerun pending",
-    "en_ja_zh_Hans_original_and_contrast": "all passed before final wording corrections; exact final rerun pending"
+    "contrast_square_boundaries": "17/17 passed on exact committed runtime; source/artifact inventories unchanged during run",
+    "en_ja_zh_Hans_original_and_contrast": "3/3 locale journeys passed; each includes complete Original and Contrast ending/restart",
+    "independent_browser_matrix": "18/18 passed: Original and Contrast × en/ja/zh-Hans × desktop/phone/tablet emulation; keyboard, touch and pointer; ending/restart; exact export inventory unchanged"
   },
   "limitations": [
     "Known-route automated Chromium journeys are not uncoached player research.",
     "Touch and viewport checks use emulation, not physical hardware.",
     "Fun, motivation, return intent and translation quality remain human questions.",
     "Initial environment launch was blocked before gameplay; retried with scoped permissions.",
-    "Visual inspection exposed a legacy test-server SVG MIME defect; fixed fixture and final recapture required."
-  ]
+    "Visual inspection exposed a legacy test-server SVG MIME defect; corrected fixture and final recapture passed.",
+    "One earlier replay was invalidated by source edits during execution; it is not final evidence."
+  ],
+  "source_commit": "35a44619be7c0bc3df304bdf08de9d2c1788c74f",
+  "export": {
+    "index.html": {
+      "bytes": 308848,
+      "sha256": "62487e813a4afd5ef2750ea7527446d291e3fe9072bcb8f543248b92693cbd3b"
+    },
+    "locale-catalog.json": {
+      "sha256": "577e3e0827c16557aa0fdf93101b33013fc973d992f94692853d0a28e25fbbda"
+    }
+  },
+  "independent_report": "evidence/independent-matrix.json",
+  "screenshots": {
+    "dashboard": "evidence/bell-map.png",
+    "consequence": "evidence/bell-consequence.png",
+    "provenance": "evidence/capture-provenance.json"
+  }
 }

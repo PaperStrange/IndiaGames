@@ -1,0 +1,208 @@
+{
+  "kind": "automated-known-route-locale-journeys",
+  "human_approval": false,
+  "physical_device": false,
+  "fluent_review": "pending",
+  "source_commit": "35a44619be7c0bc3df304bdf08de9d2c1788c74f",
+  "uncommitted_development": false,
+  "source_files": {
+    "index.html": "8632deea8fc730cba0193e0f2f3d5b3cfa389a315c061d40e9d33face27a87d3",
+    "css/main.css": "2ff47468744cce8d591aef6c321b15fd2c2fdf78abc0d645274f2afa7d3b7515",
+    "assets/images/town-map.svg": "b9157e4af8c71d17a1626751e2ae45fe6642bf860e9e277743b269b0aa4e7a43",
+    "js/actions.js": "b79da595af27473e6b1632d91d2508032b817a8974df899d74aeb1fe22b34b34",
+    "js/data.js": "232c1623d7e253ad45d7d676eed39cd62b63a16c9576c24ba32a9cc3634f4411",
+    "js/echo-time.js": "15e29252a6c156f5b4d94940853ec8d265b3f906e271c69dacc08325a2b7a97f",
+    "js/engine.js": "5c1ef855f247b08638c87f0c5c67645f5962126890c2241c543b70c38bb929c9",
+    "js/i18n.js": "96a8a9e8602fdb75729ee15964816d8067b9164cb39913ce9cac14a14152e4b4",
+    "js/messages.js": "f08c992ee590fab917eb4e603b95613eabfceba619d248a97598fc3f214a67cb",
+    "js/square-event.js": "ba313b38bd226de8b2571784eae2a4f96af6ead49cb19e917dce7eee4fab227a",
+    "js/story-locales.js": "6bf8a7eec292c6a955a28226952b600debc7bac1076f195b04e678c3721ef176",
+    "js/ui-locales.js": "1e808a05039dca8f33952bc467c0ec84485781111cdda7efdbfafc93b3d9cce5",
+    "js/visit-plan.js": "49fbd27e4b73b726ed03dc01e1813bb88b36cffd6c2d1d50dfe738df81681ce6",
+    "tests/localized-journey.cjs": "b6d14cf86656c008a339dea2b3302ed95a46be22cda613c16da8f62c8cbac476"
+  },
+  "build_files": {
+    "index.html": "62487e813a4afd5ef2750ea7527446d291e3fe9072bcb8f543248b92693cbd3b",
+    "locale-catalog.json": "577e3e0827c16557aa0fdf93101b33013fc973d992f94692853d0a28e25fbbda"
+  },
+  "results": [
+    {
+      "engine": "chromium",
+      "browser": "151.0.7922.173",
+      "locale": "en",
+      "viewport": {
+        "width": 1280,
+        "height": 1000
+      },
+      "emulated": true,
+      "steps": [
+        "entry",
+        "blank forecast → witnessed clue → three ordinary actions → anchor confirmation → Loop 2",
+        "safe language switch preserves IDs/resources/history and re-renders",
+        "ordinary next-loop intervention without Momentum → visibly changed Mina outcome",
+        "three anchors → complete ending",
+        "explicit restart clears run",
+        "borrow spends once, holds Dawn/forecast, later boundary resolves prepared report",
+        "reload preserves locale preference only; game starts fresh",
+        "Fracture 4 reaches midnight without forecast reward",
+        "split-source Original mode: native Tab/Enter entry → scene action → next phase",
+        "Original full three-loop ending and restart",
+        "150% text-size reflow proxy",
+        "denied preference storage still allows language choice and play"
+      ],
+      "errors": [],
+      "layout": {
+        "overflow": false,
+        "language": "en",
+        "font": true,
+        "buttons": [
+          {
+            "width": 142,
+            "height": 78.0625
+          },
+          {
+            "width": 137.703125,
+            "height": 67.328125
+          },
+          {
+            "width": 118.09375,
+            "height": 67.328125
+          },
+          {
+            "width": 142,
+            "height": 95.65625
+          },
+          {
+            "width": 118.6875,
+            "height": 67.328125
+          },
+          {
+            "width": 142,
+            "height": 78.0625
+          }
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "engine": "chromium",
+      "browser": "151.0.7922.173",
+      "locale": "ja",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "emulated": true,
+      "steps": [
+        "entry",
+        "blank forecast → witnessed clue → three ordinary actions → anchor confirmation → Loop 2",
+        "safe language switch preserves IDs/resources/history and re-renders",
+        "ordinary next-loop intervention without Momentum → visibly changed Mina outcome",
+        "three anchors → complete ending",
+        "explicit restart clears run",
+        "borrow spends once, holds Dawn/forecast, later boundary resolves prepared report",
+        "reload preserves locale preference only; game starts fresh",
+        "Fracture 4 reaches midnight without forecast reward",
+        "split-source Original mode: native Tab/Enter entry → scene action → next phase",
+        "Original full three-loop ending and restart",
+        "emulated touch: visible-control witnessed clue",
+        "rotation and narrow split-view reflow",
+        "150% text-size reflow proxy",
+        "denied preference storage still allows language choice and play"
+      ],
+      "errors": [],
+      "layout": {
+        "overflow": false,
+        "language": "ja",
+        "font": true,
+        "buttons": [
+          {
+            "width": 68,
+            "height": 44.796875
+          },
+          {
+            "width": 68,
+            "height": 44.796875
+          },
+          {
+            "width": 70.3125,
+            "height": 61.59375
+          },
+          {
+            "width": 70.3125,
+            "height": 61.59375
+          },
+          {
+            "width": 81.40625,
+            "height": 61.59375
+          },
+          {
+            "width": 68,
+            "height": 44.796875
+          }
+        ]
+      },
+      "status": "pass"
+    },
+    {
+      "engine": "chromium",
+      "browser": "151.0.7922.173",
+      "locale": "zh-Hans",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "emulated": true,
+      "steps": [
+        "entry",
+        "blank forecast → witnessed clue → three ordinary actions → anchor confirmation → Loop 2",
+        "safe language switch preserves IDs/resources/history and re-renders",
+        "ordinary next-loop intervention without Momentum → visibly changed Mina outcome",
+        "three anchors → complete ending",
+        "explicit restart clears run",
+        "borrow spends once, holds Dawn/forecast, later boundary resolves prepared report",
+        "reload preserves locale preference only; game starts fresh",
+        "Fracture 4 reaches midnight without forecast reward",
+        "split-source Original mode: native Tab/Enter entry → scene action → next phase",
+        "Original full three-loop ending and restart",
+        "emulated touch: visible-control witnessed clue",
+        "rotation and narrow split-view reflow",
+        "150% text-size reflow proxy",
+        "denied preference storage still allows language choice and play"
+      ],
+      "errors": [],
+      "layout": {
+        "overflow": false,
+        "language": "zh-Hans",
+        "font": true,
+        "buttons": [
+          {
+            "width": 142,
+            "height": 80.171875
+          },
+          {
+            "width": 108,
+            "height": 69.4375
+          },
+          {
+            "width": 108,
+            "height": 69.4375
+          },
+          {
+            "width": 108,
+            "height": 69.4375
+          },
+          {
+            "width": 108,
+            "height": 69.4375
+          },
+          {
+            "width": 108,
+            "height": 69.4375
+          }
+        ]
+      },
+      "status": "pass"
+    }
+  ]
+}

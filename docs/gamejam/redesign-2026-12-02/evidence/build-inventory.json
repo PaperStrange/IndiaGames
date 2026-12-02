@@ -1,0 +1,23 @@
+{
+  "kind": "automated-portable-build-inventory",
+  "status": "pass",
+  "source_commit": null,
+  "build_count": 2,
+  "inventories_equal": true,
+  "files": [
+    {
+      "path": "locale-catalog.json",
+      "bytes": 269,
+      "sha256": "577e3e0827c16557aa0fdf93101b33013fc973d992f94692853d0a28e25fbbda"
+    },
+    {
+      "path": "thirteenth-bell-playable-demo.html",
+      "bytes": 308848,
+      "sha256": "62487e813a4afd5ef2750ea7527446d291e3fe9072bcb8f543248b92693cbd3b"
+    }
+  ],
+  "node": "v24.19.0",
+  "python": "3.12.14",
+  "human_approval": false,
+  "deployment": false
+}

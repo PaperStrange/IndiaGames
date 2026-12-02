@@ -1,0 +1,36 @@
+{
+  "observed_at": "2026-12-02T04:48:44.355Z",
+  "method": "Independent Chromium visible-UI automation, not human enjoyment, fluent review or physical-device qualification",
+  "base": "local nested /IndiaGames/ route",
+  "builds": {
+    "bell": {
+      "directory": "/workspace/indiagames-redesign-2026-12-02/exports/bell",
+      "files": {
+        "index.html": "62487e813a4afd5ef2750ea7527446d291e3fe9072bcb8f543248b92693cbd3b",
+        "locale-catalog.json": "577e3e0827c16557aa0fdf93101b33013fc973d992f94692853d0a28e25fbbda"
+      },
+      "inventory_sha256": "8777c9a4f5d1a0f6b0738cd6e6499397c8f83268624a89d5dc899bae9544a66e"
+    }
+  },
+  "cases": [
+    {
+      "id": "bell-en-desktop-?mode=contrast",
+      "lane": "bell",
+      "locale": "en",
+      "viewport": "desktop",
+      "touch": false,
+      "observations": [
+        "Element screenshots captured from actual Loop 2 Noon after a witnessed clue and committed changed crossing; no image composition or state injection."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-48-44.354Z-bell-capture/bell-map.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-48-44.354Z-bell-capture/bell-consequence.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T04-48-44.354Z-bell-capture/bell-goal.png"
+      ],
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}

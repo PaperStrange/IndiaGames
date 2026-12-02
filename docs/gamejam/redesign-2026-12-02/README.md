@@ -31,9 +31,9 @@ The new read-only helper is [visit-plan.js](../../../js/visit-plan.js). [Engine]
 
 ## Verification and honest progress
 
-See [verification.json](verification.json) and final evidence after verification. Known-route automated checks are distinct from uncoached play. Original and Contrast are separate journeys; every language must complete both before the engineering claim is marked done.
+See [verification.json](verification.json), [exact-build locale journeys](evidence/locale-journeys.json), [17-case Square replay](evidence/square-journey.json), and [complete build inventory](evidence/build-inventory.json). Known-route automated checks are distinct from uncoached play. Original and Contrast are separate journeys; every language must complete both before the engineering claim is marked done.
 
-An initial browser launch without the required environment permissions failed before gameplay (`spawnSync EPERM`). The retried permission-scoped run executed normally. Visual inspection also caught that the older Square test server served SVG as `application/octet-stream`, producing a missing map in split-source screenshots despite passing action checks. The test server now sends `image/svg+xml`; this was a harness defect, while the inlined portable export already displayed the map. Retain the initial capture locally and re-capture against the corrected fixture. No failure is relabelled as human play.
+An initial browser launch without the required environment permissions failed before gameplay (`spawnSync EPERM`). The retried permission-scoped run executed normally. Visual inspection also caught that the older Square test server served SVG as `application/octet-stream`, producing a missing map in split-source screenshots despite passing action checks. The test server now sends `image/svg+xml`; this was a harness defect, while the inlined portable export already displayed the map. The initial capture is retained locally; the final corrected-fixture capture visibly restores the map. A later replay detected source edits during its execution and correctly returned FAIL despite its 17 scenario assertions passing; it is invalidated, not counted as final proof. The subsequent frozen 35a4461 run passed all 17 and verified unchanged source/artifact inventories. No failure is relabelled as human play.
 
 ## Next human handoff
 
@@ -49,3 +49,15 @@ Use the exact hosted build identity from the dashboard and preserve original not
 | Locale / device | Fluent reviewer explains the same rule on actual desktop, phone and tablet. | Correct rendering with unclear wording; touch, focus, rotation or text enlargement prevents use. |
 
 No release claim is made for November 20: that date has passed. All three required languages, physical desktop/phone/tablet coverage and exact-build human release approval remain mandatory; incomplete games defer.
+
+## Exact-build visual evidence
+
+These are screenshots of visible play, captured by a separate QA agent against the frozen portable export; no game state was injected and the images are not composed mockups. [Capture provenance](evidence/capture-provenance.json) records the runtime hash and journey.
+
+![Mina reaches the sheltered market well after the learned intervention](evidence/bell-map.png)
+
+![A resolved consequence after committing the learned route](evidence/bell-consequence.png)
+
+The [independent matrix](evidence/independent-matrix.json) passed **18/18** complete journeys: both modes × all three languages × desktop/phone/tablet emulation. The QA operator used real Tab/Enter navigation, taps and pointer input, inspected desktop, Japanese phone and Chinese tablet captures, and found no current-build page/network errors or horizontal overflow. Long phone scrolling remains a design tradeoff to test with humans; automated elapsed times are not human timing evidence.
+
+The screenshots show successful engineering paths. They do not establish spontaneous motivation or a fun verdict.
