@@ -1,0 +1,98 @@
+{
+  "actor": "Codex agent; assisted continuation, not human session",
+  "date_utc": "2026-12-02",
+  "edition": "official HTML5 conversion credited to Laurent Vaucher; fixed local snapshot",
+  "source_url": "https://www.desktopdungeons.net/HTML5/",
+  "played_url": "http://127.0.0.1:37297/ (private fixed snapshot; not a durable public link)",
+  "browser": "Chromium 151.0.7922.173 headless through Playwright",
+  "viewport": [
+    820,
+    600
+  ],
+  "narrow_inspection_only": [
+    390,
+    844
+  ],
+  "session_start_utc": "2026-12-02T06:07:51.121Z",
+  "bounded_endpoint_utc": "2026-12-02T06:18:45.793Z",
+  "same_day_reentry_utc": "2026-12-02T06:19:25.543Z",
+  "timing_limit": "Wall clock includes agent reading, screenshots and tool delays; not human play duration.",
+  "screenshots": [
+    {
+      "at": "2026-12-02T06:02:15.758Z",
+      "capture": "01-entry.png",
+      "sha256": "3976bfcf84a64e5415467d38812ad682b0ffe34a3d6b430d613ed68801206b36",
+      "url": "chrome-error://chromewebdata/",
+      "bytes": 35046
+    },
+    {
+      "at": "2026-12-02T06:08:46.945Z",
+      "capture": "08-goblin-forecast.png",
+      "sha256": "ed1802a1376c622d5de206f083bb16e3f7dc83cf09a3b4efd458b86169ce27c8",
+      "url": "http://127.0.0.1:37297/",
+      "bytes": 33349
+    },
+    {
+      "at": "2026-12-02T06:09:42.365Z",
+      "capture": "12-known-versus-new-floor.png",
+      "sha256": "5bc8d0242c8cdf4355f679b1f63faf8e2e38ea366dd2655861a14fb8a501a711",
+      "url": "http://127.0.0.1:37297/",
+      "bytes": 36165
+    },
+    {
+      "at": "2026-12-02T06:14:01.349Z",
+      "capture": "17-south-path.png",
+      "sha256": "2c629df5a0e740ff52aeb2b1c186c976c9cb67a72fabc964e4a4d17ec31f64dd",
+      "url": "http://127.0.0.1:37297/",
+      "bytes": 36619
+    },
+    {
+      "at": "2026-12-02T06:15:18.467Z",
+      "capture": "20-level-up-recovery.png",
+      "sha256": "a3cb847986ad3a713d42d40b16d81312357b0fc087dbcce332e7a1e40d8cbade",
+      "url": "http://127.0.0.1:37297/",
+      "bytes": 38539
+    },
+    {
+      "at": "2026-12-02T06:16:22.394Z",
+      "capture": "24-tutorial-endpoint.png",
+      "sha256": "ce27bc2169ad108e8e306ff5948019647618ecfe689c235300987543be69540f",
+      "url": "http://127.0.0.1:37297/",
+      "bytes": 54106
+    },
+    {
+      "at": "2026-12-02T06:18:24.108Z",
+      "capture": "31-fireball-first-cast.png",
+      "sha256": "e8267144c08cfbad839f0d96bbce3a87bfa390d510ee1793fb0bd79ef2b98dd2",
+      "url": "http://127.0.0.1:37297/",
+      "bytes": 34438
+    },
+    {
+      "at": "2026-12-02T06:18:45.793Z",
+      "capture": "32-fireball-complete.png",
+      "sha256": "a8f6a6ed9d6c5066e73d687a69985f5cf6827fdd8578c2ee5e3967204aaeab77",
+      "url": "http://127.0.0.1:37297/",
+      "bytes": 35788
+    },
+    {
+      "at": "2026-12-02T06:19:03.807Z",
+      "capture": "33-narrow-viewport.png",
+      "sha256": "12dceec35295d4aaff8f6af80ca00c755b7b1290f622a3b4a1264f72c5dad25a",
+      "url": "http://127.0.0.1:37297/",
+      "bytes": 9026
+    },
+    {
+      "at": "2026-12-02T06:19:25.543Z",
+      "capture": "35-reentry-tutorial-reset.png",
+      "sha256": "bd2cea5a5892702e6b1a43f63cab67c9e6c11592c179f71d84232b43323b8540",
+      "url": "http://127.0.0.1:37297/",
+      "bytes": 54441
+    }
+  ],
+  "private_journal_sha256": "bd84d372f6ced6e13484d425cdb94c30313dbd56b5d72d2c579a19dbc3dd565c",
+  "private_journal_events": 237,
+  "snapshot_inventory_sha256": "3acc85df14f780c7d1602ee4e991d1efd7541f6f1ceaf12d8f6343915cbbb12b",
+  "runtime_modified": false,
+  "coverage": "Tutorial Fighter through scripted Goat death, Wizard first Goo via two fireballs, narrow viewport visual check, reload and restart; no full tutorial/normal dungeon/ending/human/physical-device/audio/retention evaluation",
+  "failures": "Initial normal Chromium TLS failed. Initial snapshot missing files/503s repaired before run. Audio request aborts and a post-reload autoplay rejection retained; no audio assessment."
+}

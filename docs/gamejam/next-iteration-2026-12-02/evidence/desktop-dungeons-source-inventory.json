@@ -1,0 +1,1120 @@
+{
+  "edition": "official HTML5 conversion credited to Laurent Vaucher; fixed local snapshot",
+  "origin": "https://www.desktopdungeons.net/HTML5/",
+  "transport": "curl system TLS verification enabled; no insecure flags; ordinary Chromium online entry failed certificate validation",
+  "files": [
+    {
+      "path": "images/blue_orb.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/blue_orb.png",
+      "downloaded_at": "2026-12-02T06:06:15.314784+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 266,
+      "sha256": "bd915969de0ffe031c7ab2d82fbda6342d96fc83a5f5453aeba0b8dfc07b311d"
+    },
+    {
+      "path": "images/glyph_active.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/glyph_active.png",
+      "downloaded_at": "2026-12-02T06:06:15.176829+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2913,
+      "sha256": "ae725864707a6f97c62791f0f66c1e1da126e3145d78dc64bb7b2224e7bcd592"
+    },
+    {
+      "path": "images/green_orb.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/green_orb.png",
+      "downloaded_at": "2026-12-02T06:06:15.171288+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 336,
+      "sha256": "4cf8b5a929aeff90f2289af25099b6252d31b6f26ee46e3975d71b3d63080b20"
+    },
+    {
+      "path": "images/mask.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/mask.png",
+      "downloaded_at": "2026-12-02T06:06:15.171822+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2876,
+      "sha256": "ee20022c33ecf06508b203952c058e0abab3fc57017f70aa7eb9c97eab9bc078"
+    },
+    {
+      "path": "images/n1.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/n1.png",
+      "downloaded_at": "2026-12-02T06:06:15.318732+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 215,
+      "sha256": "d56a42316004328395002e7d86fa55321e0c79a2f16ee93c77222d3b5f125abb"
+    },
+    {
+      "path": "images/n10.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/n10.png",
+      "downloaded_at": "2026-12-02T06:06:15.319263+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 235,
+      "sha256": "8c33978fb0c20a1ae6c91650935f219e9afa91cbcb6931fd7d482532788bb305"
+    },
+    {
+      "path": "images/n2.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/n2.png",
+      "downloaded_at": "2026-12-02T06:06:15.327361+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 214,
+      "sha256": "dea16786120d1c1fba43b568bd63d80a3c993ebf71bdc933ff11e285aaf2ee48"
+    },
+    {
+      "path": "images/n3.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/n3.png",
+      "downloaded_at": "2026-12-02T06:06:15.321385+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 214,
+      "sha256": "8c65e508e795f46b1f54f88b58fe380b9c3f2600c4240a8d9958f95979ffb5ea"
+    },
+    {
+      "path": "images/n4.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/n4.png",
+      "downloaded_at": "2026-12-02T06:06:15.643250+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 236,
+      "sha256": "0fbd0fc95fdc87c9650916fa6af2da6ac82fdcc4e869f5e9c0c3a89128934481"
+    },
+    {
+      "path": "images/n5.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/n5.png",
+      "downloaded_at": "2026-12-02T06:06:15.521675+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 214,
+      "sha256": "f2a2f9b6fa7fca8859cd43eb2f080f592c7c35caf7d88a702bdeb55c77841e8c"
+    },
+    {
+      "path": "images/n6.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/n6.png",
+      "downloaded_at": "2026-12-02T06:06:15.641749+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 220,
+      "sha256": "8eeb035d529ddcadcdd6a1d48c96b03f1c541bd442a4815a7734ab4c73f81b50"
+    },
+    {
+      "path": "images/n7.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/n7.png",
+      "downloaded_at": "2026-12-02T06:06:15.642690+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 232,
+      "sha256": "9b5ad273ad7b1903ea712566f41ec1e43aee2d3b598674291509a5a45a9321cb"
+    },
+    {
+      "path": "images/n8.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/n8.png",
+      "downloaded_at": "2026-12-02T06:06:15.953734+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 209,
+      "sha256": "3c498bd1bb55ace791a8ed53cebc3fde58f9e2168edb2cc41ba23261ae8d2612"
+    },
+    {
+      "path": "images/n9.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/n9.png",
+      "downloaded_at": "2026-12-02T06:06:15.661217+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 218,
+      "sha256": "210ec197f7049f3111b958e225558946bdf5ba7aae028003567d3f2e62c7beb3"
+    },
+    {
+      "path": "images/red_orb.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/red_orb.png",
+      "downloaded_at": "2026-12-02T06:06:15.814881+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 258,
+      "sha256": "a9b6e607101af75808ed35f670931e4d60511abc4c4c1d9e09de3986cacda2e0"
+    },
+    {
+      "path": "images/ripples1.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/ripples1.png",
+      "downloaded_at": "2026-12-02T06:06:15.821652+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 247,
+      "sha256": "700c05bf276e0fc88c28f8b2366b9ed1d25223888559c831f620e27f034b90de"
+    },
+    {
+      "path": "images/ripples2.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/ripples2.png",
+      "downloaded_at": "2026-12-02T06:06:16.109420+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 255,
+      "sha256": "df7f458409e13b9636faab0e456f5887040b3f167c40649b9927ad0bea90a86d"
+    },
+    {
+      "path": "images/ripples3.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/ripples3.png",
+      "downloaded_at": "2026-12-02T06:06:15.956511+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 266,
+      "sha256": "8ed29153da883cecba0c6c226f57abe2cf4bcac0873b4411186e79c8736fa166"
+    },
+    {
+      "path": "images/ripples4.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/ripples4.png",
+      "downloaded_at": "2026-12-02T06:06:16.111508+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 272,
+      "sha256": "8326172600cfb6e52155d60fb8e2e361daa009f80c587e30392573a1cda2c3a6"
+    },
+    {
+      "path": "images/ripples5.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/ripples5.png",
+      "downloaded_at": "2026-12-02T06:06:15.955356+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 287,
+      "sha256": "4353c4573435c27d513b8739c0de45ed5948902d448ab606cd48a4060b67fe19"
+    },
+    {
+      "path": "images/ripples6.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/ripples6.png",
+      "downloaded_at": "2026-12-02T06:06:15.959358+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 311,
+      "sha256": "8ba1500e0caf8066d94e9602168fbfa839c8b736c63f474f8585e5e56dbe4a33"
+    },
+    {
+      "path": "images/ripples7.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/ripples7.png",
+      "downloaded_at": "2026-12-02T06:06:16.256627+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 327,
+      "sha256": "a83c74b3bd31c42aa17cc53ed1a15543e9c64a69ab513e3704363c96f5d8c9ea"
+    },
+    {
+      "path": "images/ripples8.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/ripples8.png",
+      "downloaded_at": "2026-12-02T06:06:16.255837+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 359,
+      "sha256": "e40adc141a4c3c040aacb0484190cec9a80983040311548a8ba80d1b647047d3"
+    },
+    {
+      "path": "images/ripples9.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/ripples9.png",
+      "downloaded_at": "2026-12-02T06:06:16.358464+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 376,
+      "sha256": "cd028763c246bcaa37ad960dcf500cdea1fee7311f3800bee3d6339987829165"
+    },
+    {
+      "path": "images/splash.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/splash.png",
+      "downloaded_at": "2026-12-02T06:06:16.804117+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 267082,
+      "sha256": "dfc564a477703e07b1ee85dbb6c627197d9736676b1498363dc0ea796b3f7952"
+    },
+    {
+      "path": "images/steps_e.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/steps_e.png",
+      "downloaded_at": "2026-12-02T06:06:16.357918+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 253,
+      "sha256": "196144a38378b8bb450ef42b5fe384357723f403d5ab5bb4b2a36b97034fa8ae"
+    },
+    {
+      "path": "images/steps_n.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/steps_n.png",
+      "downloaded_at": "2026-12-02T06:06:16.273742+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 244,
+      "sha256": "b3c909388fd4c6a5068ba794586de5dc076341a7c277c1dddd2c593d7abbd18d"
+    },
+    {
+      "path": "images/steps_ne.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/steps_ne.png",
+      "downloaded_at": "2026-12-02T06:06:16.813915+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 277,
+      "sha256": "0a32ae320b840acfac52f8519f4d6418160f2c0380b4581c42b503e2ec90d9bb"
+    },
+    {
+      "path": "images/steps_nw.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/steps_nw.png",
+      "downloaded_at": "2026-12-02T06:06:16.815588+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 279,
+      "sha256": "95e5841923e0ade557f1fd6b42cf7038b16a527edc545d4a4efcb3f5fe4c04a7"
+    },
+    {
+      "path": "images/steps_s.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/steps_s.png",
+      "downloaded_at": "2026-12-02T06:06:16.805338+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 241,
+      "sha256": "781e3d0f0c7bf5145e253c716c58ffed72201814fee278d2fea769b25204889d"
+    },
+    {
+      "path": "images/steps_se.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/steps_se.png",
+      "downloaded_at": "2026-12-02T06:06:16.805977+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 267,
+      "sha256": "9a1ecb7654b4571977aca12ff66c18290ad34ebdd77ca4611875ff6493494041"
+    },
+    {
+      "path": "images/steps_sw.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/steps_sw.png",
+      "downloaded_at": "2026-12-02T06:06:16.819203+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 273,
+      "sha256": "f323102fdf0bc4cb7647263c5c895eb614dd49a747013c266adbf657657e11ab"
+    },
+    {
+      "path": "images/steps_w.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/steps_w.png",
+      "downloaded_at": "2026-12-02T06:06:16.800485+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 253,
+      "sha256": "47496d7a3a15b0e5349cca5564995eb8a2f2237612d4f4ba29aa2ee3f5958795"
+    },
+    {
+      "path": "images/yellow_orb.png",
+      "url": "https://www.desktopdungeons.net/HTML5/images/yellow_orb.png",
+      "downloaded_at": "2026-12-02T06:06:16.813684+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 334,
+      "sha256": "55498971e96a40bd08960747cd9028009593123600df4130424817bf052eece5"
+    },
+    {
+      "path": "sounds/boss_find.mp3",
+      "url": "https://www.desktopdungeons.net/HTML5/sounds/boss_find.mp3",
+      "downloaded_at": "2026-12-02T06:06:17.325693+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 26474,
+      "sha256": "c20249a7065494a847c7adf44bf2d9c5fb72cebd288cc0a1644c41b92583c37c"
+    },
+    {
+      "path": "sounds/boss_kill.mp3",
+      "url": "https://www.desktopdungeons.net/HTML5/sounds/boss_kill.mp3",
+      "downloaded_at": "2026-12-02T06:06:17.338268+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 77011,
+      "sha256": "7f374b4f32c4a80e7aac7b022c4d588c3a23704f443fd6bdf873ebbd9230df50"
+    },
+    {
+      "path": "sounds/death.mp3",
+      "url": "https://www.desktopdungeons.net/HTML5/sounds/death.mp3",
+      "downloaded_at": "2026-12-02T06:06:17.342391+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 53113,
+      "sha256": "29e3401eedc4ba413275706386b5279135fab09be034423ffc8362c1f0531419"
+    },
+    {
+      "path": "sounds/dungeon_enter.mp3",
+      "url": "https://www.desktopdungeons.net/HTML5/sounds/dungeon_enter.mp3",
+      "downloaded_at": "2026-12-02T06:06:17.336901+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 64370,
+      "sha256": "3d39086d330ea3d7bebe455cc2b3dc33ed1fc2ddbb632fafd433c4841b97abd8"
+    },
+    {
+      "path": "sounds/fight.mp3",
+      "url": "https://www.desktopdungeons.net/HTML5/sounds/fight.mp3",
+      "downloaded_at": "2026-12-02T06:06:17.181423+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 11283,
+      "sha256": "a9667021926e3f15206f8a8b0451c38882292f6dea053c9f7eb642c39ec8d322"
+    },
+    {
+      "path": "sounds/general.mp3",
+      "url": "https://www.desktopdungeons.net/HTML5/sounds/general.mp3",
+      "downloaded_at": "2026-12-02T06:06:17.183325+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2967,
+      "sha256": "f4d6e06b3d4d59d634b2dedf9ed8c98117a8119c103c0c56b5ee2347a83f63b1"
+    },
+    {
+      "path": "sounds/spell.mp3",
+      "url": "https://www.desktopdungeons.net/HTML5/sounds/spell.mp3",
+      "downloaded_at": "2026-12-02T06:06:17.116122+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 11058,
+      "sha256": "d1f3da1217ddd029fb65683a9e66145e41f44eeb7990f639249c4b2ed1bb2059"
+    },
+    {
+      "path": "sounds/startup.mp3",
+      "url": "https://www.desktopdungeons.net/HTML5/sounds/startup.mp3",
+      "downloaded_at": "2026-12-02T06:06:17.335573+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 84962,
+      "sha256": "cfbb892fdc57fcd4054099bff12aa87b53811f5e3132df136f2d43c1acdaa419"
+    },
+    {
+      "path": "tilesets/default/Altar.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Altar.png",
+      "downloaded_at": "2026-12-02T06:06:17.419786+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 358,
+      "sha256": "1f985141bbef8d08936627fd50a06660b9a1d7b4502a21815776db10858b2921"
+    },
+    {
+      "path": "tilesets/default/AltarWorship.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/AltarWorship.png",
+      "downloaded_at": "2026-12-02T06:06:17.561755+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 433,
+      "sha256": "d42ad95fae023f3fa77d5d2c553ecb64bd98bcf4bfa95948b2287bcd265ec857"
+    },
+    {
+      "path": "tilesets/default/AniArmour.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/AniArmour.png",
+      "downloaded_at": "2026-12-02T06:06:17.560216+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3220,
+      "sha256": "2c652eeb6f5618f480c1e7c28508de5141fcbb3b39783e0090bf077c22051995"
+    },
+    {
+      "path": "tilesets/default/Attackboost.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Attackboost.png",
+      "downloaded_at": "2026-12-02T06:06:17.673203+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2937,
+      "sha256": "93c9de503968e4fe079a56d0bb91c4c0edd46c153d2adee5c1b06797b2d2e6be"
+    },
+    {
+      "path": "tilesets/default/Bandit.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Bandit.png",
+      "downloaded_at": "2026-12-02T06:06:17.674336+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3252,
+      "sha256": "4f1504fd4a277a0161b4f363cf9b6e526a15ffb24d60dafd8ac61335c519615a"
+    },
+    {
+      "path": "tilesets/default/Bang.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Bang.png",
+      "downloaded_at": "2026-12-02T06:06:17.672933+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3042,
+      "sha256": "cc76e8130812c1d92c12c427f4febcb9f04daf3aa0396f18b1ce660c3d52e2bf"
+    },
+    {
+      "path": "tilesets/default/Blood.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Blood.png",
+      "downloaded_at": "2026-12-02T06:06:17.717215+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3153,
+      "sha256": "9164e5f19d229f9f3dd717e9a3aaa8626b3240079c4bc7f047a50485ef520ec3"
+    },
+    {
+      "path": "tilesets/default/Dirt.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Dirt.png",
+      "downloaded_at": "2026-12-02T06:06:17.707827+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2861,
+      "sha256": "5cce4f18b336b981b6c0019eae9bf53808d29312a06a939bd10d0bcfacf3990f"
+    },
+    {
+      "path": "tilesets/default/Dirt_crypt.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Dirt_crypt.png",
+      "downloaded_at": "2026-12-02T06:06:17.706558+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2932,
+      "sha256": "4041ee143a65422fbffd06d28baa7659526d3f1c59fa0d7e8a384954a1e9fb43"
+    },
+    {
+      "path": "tilesets/default/Dirt_forest.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Dirt_forest.png",
+      "downloaded_at": "2026-12-02T06:06:17.853515+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2979,
+      "sha256": "a6e708cf70556dfd4a0f17bd384a0aaa8dd243a1646bedd91cd5eacef82c777a"
+    },
+    {
+      "path": "tilesets/default/Dirt_industrial.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Dirt_industrial.png",
+      "downloaded_at": "2026-12-02T06:06:17.852260+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2855,
+      "sha256": "4ba9827f85ba3a7bad99884e15507077dfbc1ae70ae1a78a4f5cc73199fead87"
+    },
+    {
+      "path": "tilesets/default/Dirt_library.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Dirt_library.png",
+      "downloaded_at": "2026-12-02T06:06:18.001282+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2929,
+      "sha256": "82b5e50d6accaa1ad04ea20bd9baac490b52ab465f03f8122b77ab704b11dc4c"
+    },
+    {
+      "path": "tilesets/default/Dirt_snakepit.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Dirt_snakepit.png",
+      "downloaded_at": "2026-12-02T06:06:18.003250+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2901,
+      "sha256": "833b8d45fcd1210ed11c01b9eba2c3ef610bbc74d041bb8389421223bc9cda25"
+    },
+    {
+      "path": "tilesets/default/Dragon.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Dragon.png",
+      "downloaded_at": "2026-12-02T06:06:18.006651+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3200,
+      "sha256": "8b90c3d9901e7859797741f7e8b9b98c792a361b93e6b6396fe53f9fbe320c91"
+    },
+    {
+      "path": "tilesets/default/EnemyGeneric.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/EnemyGeneric.png",
+      "downloaded_at": "2026-12-02T06:06:18.104332+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2947,
+      "sha256": "510934fe8e5537c4c826b6f3ff1e4f83cd4de05555ed6f221fb3ef1dbb9afcdd"
+    },
+    {
+      "path": "tilesets/default/G_Blood.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/G_Blood.png",
+      "downloaded_at": "2026-12-02T06:06:18.107714+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2974,
+      "sha256": "adf884d21e9e27196a409bb255c3fa22ca45df073391ab77efced188664a8c86"
+    },
+    {
+      "path": "tilesets/default/G_Converter.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/G_Converter.png",
+      "downloaded_at": "2026-12-02T06:06:18.105108+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2996,
+      "sha256": "9b5be59fe3ad507ad4447624747c206678afb279bdd211c683d5ca5406b97d52"
+    },
+    {
+      "path": "tilesets/default/G_Empty.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/G_Empty.png",
+      "downloaded_at": "2026-12-02T06:06:18.142519+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2932,
+      "sha256": "0b6f96dab5d264213aa67009d4db550d76bb636a80f53dc955c1f37187394765"
+    },
+    {
+      "path": "tilesets/default/G_Endwall.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/G_Endwall.png",
+      "downloaded_at": "2026-12-02T06:06:18.151211+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3022,
+      "sha256": "8b21827ced96e9d87ff60ff2b1bd8746daea7f40033310ee5d50d5e5e557ecf7"
+    },
+    {
+      "path": "tilesets/default/G_Fireball.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/G_Fireball.png",
+      "downloaded_at": "2026-12-02T06:06:18.395808+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3040,
+      "sha256": "5de5fc7fa0b0848327ba85b543a319aea9d8157256d1c89e288e324967747618"
+    },
+    {
+      "path": "tilesets/default/G_FirstStrike.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/G_FirstStrike.png",
+      "downloaded_at": "2026-12-02T06:06:18.396395+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3033,
+      "sha256": "4bd1ab5039b1b295e7a0d482497c849ce0a0495029bd927427af3b7e3c9372a8"
+    },
+    {
+      "path": "tilesets/default/G_Generic.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/G_Generic.png",
+      "downloaded_at": "2026-12-02T06:06:18.299163+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3010,
+      "sha256": "fc7316be8de9eb9c005e9cc5d1fda1b3e04d0e9e650b8d252517a03bacf1519a"
+    },
+    {
+      "path": "tilesets/default/G_Heal.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/G_Heal.png",
+      "downloaded_at": "2026-12-02T06:06:18.447069+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2980,
+      "sha256": "f5e5f0c863899915c99758ccb278407748fce882b74f3ce2b262843e952c1291"
+    },
+    {
+      "path": "tilesets/default/G_KillProtect.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/G_KillProtect.png",
+      "downloaded_at": "2026-12-02T06:06:18.403067+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3021,
+      "sha256": "5325358b2935b6608828230921749fd467b05eb4439477bb9c36bf0093ceba3f"
+    },
+    {
+      "path": "tilesets/default/G_Might.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/G_Might.png",
+      "downloaded_at": "2026-12-02T06:06:18.554400+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3002,
+      "sha256": "959c018a99271b41ce3d63be7ba43fd2e8ea4b85aa5c056ce1750b0758280bde"
+    },
+    {
+      "path": "tilesets/default/G_Petrify.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/G_Petrify.png",
+      "downloaded_at": "2026-12-02T06:06:18.555820+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3012,
+      "sha256": "d580f751a8b5c2511f87cbd349dbc9337ffa56747b9fbe00f25757747e695f52"
+    },
+    {
+      "path": "tilesets/default/G_Poison.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/G_Poison.png",
+      "downloaded_at": "2026-12-02T06:06:18.551339+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2985,
+      "sha256": "d645b8796555dfd4e22facddba26145175642acf0f6edbd2d10df617eae78430"
+    },
+    {
+      "path": "tilesets/default/G_Reveal.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/G_Reveal.png",
+      "downloaded_at": "2026-12-02T06:06:18.587099+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3003,
+      "sha256": "d997c1f3b7eec5a05026ef60937ce0aac223b590b42f3ec95a27752d59614221"
+    },
+    {
+      "path": "tilesets/default/G_Summon.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/G_Summon.png",
+      "downloaded_at": "2026-12-02T06:06:18.701387+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3005,
+      "sha256": "b7b844d0057c1c8442fe4a662ef2650569473c0bcab94da101e9977bdc67694c"
+    },
+    {
+      "path": "tilesets/default/G_TeleMonster.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/G_TeleMonster.png",
+      "downloaded_at": "2026-12-02T06:06:18.703673+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3007,
+      "sha256": "5b11a50a0d9e16610ea765e7de110c334575acaf480147ae721455b88409464f"
+    },
+    {
+      "path": "tilesets/default/G_TeleSelf.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/G_TeleSelf.png",
+      "downloaded_at": "2026-12-02T06:06:18.702614+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2982,
+      "sha256": "13d777efa8e36da2071caf72e4354e77d53fd9e22eb985a2029d27b764864ac0"
+    },
+    {
+      "path": "tilesets/default/GlyphSelector.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/GlyphSelector.png",
+      "downloaded_at": "2026-12-02T06:06:18.730475+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2916,
+      "sha256": "c7e68725609f894929e248bd4c46b72bce9332658e688f97397b38b821ec9753"
+    },
+    {
+      "path": "tilesets/default/Goat.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Goat.png",
+      "downloaded_at": "2026-12-02T06:06:18.866787+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3031,
+      "sha256": "0dd1e474c40aa39901a155e80f68e408945f7973ae528815c9965b247c42051d"
+    },
+    {
+      "path": "tilesets/default/Goblin.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Goblin.png",
+      "downloaded_at": "2026-12-02T06:06:18.868450+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3285,
+      "sha256": "961cf3d076d0a6ac86b3b8a2416911a7d851f45e60d65779c70f85a2905d9075"
+    },
+    {
+      "path": "tilesets/default/Gold.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Gold.png",
+      "downloaded_at": "2026-12-02T06:06:18.869039+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3131,
+      "sha256": "d06d0c2b40552c118216e03ccbc5c8d9d9e9e52babbf1a1084525128a4f8bc87"
+    },
+    {
+      "path": "tilesets/default/Golem.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Golem.png",
+      "downloaded_at": "2026-12-02T06:06:18.880769+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3180,
+      "sha256": "cc7c5fea08f1771519b448b554e2566f8cf5113cb23a6b0ebd298809b8944987"
+    },
+    {
+      "path": "tilesets/default/Goo.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Goo.png",
+      "downloaded_at": "2026-12-02T06:06:18.992964+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2960,
+      "sha256": "013b89940b9d23c5bceda6f93527f5d6613eeed2c3730ddcbdfc524346e9217d"
+    },
+    {
+      "path": "tilesets/default/Gorgon.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Gorgon.png",
+      "downloaded_at": "2026-12-02T06:06:18.993672+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3313,
+      "sha256": "2b1254cb19e518541c03fee2a7a4e0e48a435315c7f7e35e8020b899a1b1a8ed"
+    },
+    {
+      "path": "tilesets/default/HPBoost.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HPBoost.png",
+      "downloaded_at": "2026-12-02T06:06:19.026487+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2934,
+      "sha256": "df11b719f8f930e7301e0233aa334b2d8f9f37eb26ca00300e310e9e8fb7431b"
+    },
+    {
+      "path": "tilesets/default/HealthPotion.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HealthPotion.png",
+      "downloaded_at": "2026-12-02T06:06:19.026863+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3068,
+      "sha256": "77b4d8459866dd6d62d5c1dc4c470d71fa9dd4410c469c51191895532408256f"
+    },
+    {
+      "path": "tilesets/default/HeroAssassin.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroAssassin.png",
+      "downloaded_at": "2026-12-02T06:06:19.174574+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3143,
+      "sha256": "72d87518add1940df7dc4d1194bc0b50f9f90468ada390c6128bfa28f5a7c897"
+    },
+    {
+      "path": "tilesets/default/HeroBase.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroBase.png",
+      "downloaded_at": "2026-12-02T06:06:19.177175+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3253,
+      "sha256": "2fcfbc899216b65ab10ac24a925bf9d934f03df9d020c48dccaf3addb625d029"
+    },
+    {
+      "path": "tilesets/default/HeroBerserker.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroBerserker.png",
+      "downloaded_at": "2026-12-02T06:06:19.281028+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3167,
+      "sha256": "5a88bbefdfdfeb2d9b17693fb48369fe82ed5f76693faaf3915723e27bad025b"
+    },
+    {
+      "path": "tilesets/default/HeroBloodmage.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroBloodmage.png",
+      "downloaded_at": "2026-12-02T06:06:19.278040+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3287,
+      "sha256": "a18432a478c8f5641fbfa04e1e31eba5dcec21bea7aaf4392ee822ba438248ce"
+    },
+    {
+      "path": "tilesets/default/HeroCrusader.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroCrusader.png",
+      "downloaded_at": "2026-12-02T06:06:19.322246+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3298,
+      "sha256": "f47a6ec7d875a4c1045007109beaaed3b221d61485b624f69bd430f4886d29ec"
+    },
+    {
+      "path": "tilesets/default/HeroDragon.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroDragon.png",
+      "downloaded_at": "2026-12-02T06:06:19.278542+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3247,
+      "sha256": "e498524f72609bb393a369d1b49d9c928caf81379c90b15a8d94b55a0b22fdb6"
+    },
+    {
+      "path": "tilesets/default/HeroGorgon.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroGorgon.png",
+      "downloaded_at": "2026-12-02T06:06:19.322984+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3332,
+      "sha256": "2ecfac40c1ed55533c8e8ec4d568dbd76f372d7d68e7dbf4342d70a5d5436621"
+    },
+    {
+      "path": "tilesets/default/HeroMonk.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroMonk.png",
+      "downloaded_at": "2026-12-02T06:06:19.328145+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3144,
+      "sha256": "b275df3bf0851036697a8ba84afe616d83f879b0860d188da94d2855784ada54"
+    },
+    {
+      "path": "tilesets/default/HeroPaladin.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroPaladin.png",
+      "downloaded_at": "2026-12-02T06:06:19.597279+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3197,
+      "sha256": "86b744a40d7c5eccbad40535f0e645065526465f94d4f9c8b63ad7a5c56b4b22"
+    },
+    {
+      "path": "tilesets/default/HeroPriest.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroPriest.png",
+      "downloaded_at": "2026-12-02T06:06:19.467461+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3138,
+      "sha256": "d7018c2c7ce97e78fbb2feced54faa4fb105d08718ffe562b228b5d0d038dc06"
+    },
+    {
+      "path": "tilesets/default/HeroRogue.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroRogue.png",
+      "downloaded_at": "2026-12-02T06:06:19.615132+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3169,
+      "sha256": "48144d0ef83b2c6a3db6b02aade0aea506a6963b9e0e74770ca56251f73fbf9a"
+    },
+    {
+      "path": "tilesets/default/HeroSorcerer.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroSorcerer.png",
+      "downloaded_at": "2026-12-02T06:06:19.598095+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3217,
+      "sha256": "3e51563943ec64ed70c87a95673060dac5b450922204edaeed034bbff96aae2a"
+    },
+    {
+      "path": "tilesets/default/HeroThief.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroThief.png",
+      "downloaded_at": "2026-12-02T06:06:19.599458+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3111,
+      "sha256": "213d02d172ed4bf23d24b83202b41d6e97e169f783f10846e59191cc7e9ed571"
+    },
+    {
+      "path": "tilesets/default/HeroTinker.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroTinker.png",
+      "downloaded_at": "2026-12-02T06:06:19.741455+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3184,
+      "sha256": "6818a514f2fc047199693da42e02ab4df42871edb24d31850816c8f4f2b0db0b"
+    },
+    {
+      "path": "tilesets/default/HeroTransmuter.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroTransmuter.png",
+      "downloaded_at": "2026-12-02T06:06:19.720631+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3282,
+      "sha256": "937320ef5ec80d9069b8d6307258d647291e778ff5af76c079bbae31eea36d19"
+    },
+    {
+      "path": "tilesets/default/HeroVampire.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroVampire.png",
+      "downloaded_at": "2026-12-02T06:06:19.721154+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3137,
+      "sha256": "691cbc27f495f7a7efeb5e7adfcbfc5bbc3fd64f04677df5abb42c6537c1311c"
+    },
+    {
+      "path": "tilesets/default/HeroWarlord.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroWarlord.png",
+      "downloaded_at": "2026-12-02T06:06:19.763746+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3244,
+      "sha256": "bc1aeb4c2e69676844ddcd2460d6dfc76916251b271ccb6a4ad8fe72b59bfe78"
+    },
+    {
+      "path": "tilesets/default/HeroWizard.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/HeroWizard.png",
+      "downloaded_at": "2026-12-02T06:06:52.217702+00:00",
+      "status": "downloaded-retry",
+      "error": null,
+      "initial_error": "curl: (22) The requested URL returned error: 503\n",
+      "bytes": 3284,
+      "sha256": "b7be5fee4563a8abca94208729279a80abf2e348f10c790ebb0267a0f8e4028d"
+    },
+    {
+      "path": "tilesets/default/Imp.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Imp.png",
+      "downloaded_at": "2026-12-02T06:06:52.513926+00:00",
+      "status": "downloaded-retry",
+      "error": null,
+      "initial_error": "curl: (22) The requested URL returned error: 503\n",
+      "bytes": 3245,
+      "sha256": "e72b78a842578d24f41489821e4b461a854399ba9545a4394e31dfbc0ceccb43"
+    },
+    {
+      "path": "tilesets/default/MPBoost.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/MPBoost.png",
+      "downloaded_at": "2026-12-02T06:06:19.918333+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2983,
+      "sha256": "bb373d9883a9da47155fbce448ff638bad2769a5004fd911a8620ae621de931d"
+    },
+    {
+      "path": "tilesets/default/ManaPotion.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/ManaPotion.png",
+      "downloaded_at": "2026-12-02T06:06:52.777593+00:00",
+      "status": "downloaded-retry",
+      "error": null,
+      "initial_error": "curl: (22) The requested URL returned error: 503\n",
+      "bytes": 3075,
+      "sha256": "8b976512392e5c8f196edaa55e61750f1cdf03de74b9d971b5fcd466132e7b8d"
+    },
+    {
+      "path": "tilesets/default/MeatMan.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/MeatMan.png",
+      "downloaded_at": "2026-12-02T06:06:53.024140+00:00",
+      "status": "downloaded-retry",
+      "error": null,
+      "initial_error": "curl: (22) The requested URL returned error: 503\n",
+      "bytes": 3118,
+      "sha256": "6cf924308e86a8dce9e6a7abd73cd4818dac9c47eb2a146baf3c4f1297e3ef1b"
+    },
+    {
+      "path": "tilesets/default/Naga.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Naga.png",
+      "downloaded_at": "2026-12-02T06:06:53.306681+00:00",
+      "status": "downloaded-retry",
+      "error": null,
+      "initial_error": "curl: (22) The requested URL returned error: 503\n",
+      "bytes": 3267,
+      "sha256": "52cb5c4cdbaf9c68b6325dbf8054e1502ef58938f99136c94fad3eeb2b1cbf14"
+    },
+    {
+      "path": "tilesets/default/Piety.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Piety.png",
+      "downloaded_at": "2026-12-02T06:06:53.559082+00:00",
+      "status": "downloaded-retry",
+      "error": null,
+      "initial_error": "curl: (22) The requested URL returned error: 503\n",
+      "bytes": 3208,
+      "sha256": "aafa7c3259b609119be6ce2bed3b13946c67c5f16c1193f0216a103677bf8bb7"
+    },
+    {
+      "path": "tilesets/default/Plant.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Plant.png",
+      "downloaded_at": "2026-12-02T06:06:53.800254+00:00",
+      "status": "downloaded-retry",
+      "error": null,
+      "initial_error": "curl: (22) The requested URL returned error: 503\n",
+      "bytes": 3166,
+      "sha256": "4d933e07075b7cdc806ae5d3ac33c636b322bd5f2aa64fa919a4d0d923bfca85"
+    },
+    {
+      "path": "tilesets/default/PowerupGeneric.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/PowerupGeneric.png",
+      "downloaded_at": "2026-12-02T06:06:20.637160+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2948,
+      "sha256": "953efaa18fda72b85205f81c188bbd18535bb49847bdc94b88dcb93128fbcdba"
+    },
+    {
+      "path": "tilesets/default/Serpent.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Serpent.png",
+      "downloaded_at": "2026-12-02T06:06:20.789144+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3177,
+      "sha256": "af1f9a9a4952745f1df10c5a1ef8ed065e23a5eddff80f16b7ea14a4fd2c119b"
+    },
+    {
+      "path": "tilesets/default/Shop.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Shop.png",
+      "downloaded_at": "2026-12-02T06:06:20.787908+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3016,
+      "sha256": "07e7110c8241d81f5546004f1c13c74bb857eb4bac19de20ef4dc22a49470cf9"
+    },
+    {
+      "path": "tilesets/default/Vampire.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Vampire.png",
+      "downloaded_at": "2026-12-02T06:06:20.788837+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3110,
+      "sha256": "60dcaeaab5826e804fdf08240679918757c9b2daef61039ee2d907111d6ca3c7"
+    },
+    {
+      "path": "tilesets/default/Wall.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Wall.png",
+      "downloaded_at": "2026-12-02T06:06:20.799301+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2900,
+      "sha256": "18d94f0a93a8648e6951fe51d7b65702d173ffb49495334d63210bd15b7c3e8f"
+    },
+    {
+      "path": "tilesets/default/Wall2.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Wall2.png",
+      "downloaded_at": "2026-12-02T06:06:20.799118+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3406,
+      "sha256": "572472200d785c9f4d88afd852468a0c6323b1404b4b6bb29a4431646dc458d7"
+    },
+    {
+      "path": "tilesets/default/Wall_crypt.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Wall_crypt.png",
+      "downloaded_at": "2026-12-02T06:06:20.786994+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 2956,
+      "sha256": "a6b255bcd2bfb9255d287b59027b6981576e4a24baa0ae5bc4a6cb25d14de821"
+    },
+    {
+      "path": "tilesets/default/Wall_forest.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Wall_forest.png",
+      "downloaded_at": "2026-12-02T06:06:20.631643+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3153,
+      "sha256": "c734b14fd39043ec574ab85fd5a7fe337ca722482058b8db66cb45c40b6e856d"
+    },
+    {
+      "path": "tilesets/default/Wall_industrial.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Wall_industrial.png",
+      "downloaded_at": "2026-12-02T06:06:20.987072+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3205,
+      "sha256": "35991b040e7615975a1e1b35e4b927731afea8ab170bd61fe5d749ce6900e5f8"
+    },
+    {
+      "path": "tilesets/default/Wall_library.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Wall_library.png",
+      "downloaded_at": "2026-12-02T06:06:20.986090+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3181,
+      "sha256": "67e77c86e6a63ffcd3deb5498e5ebf377e5bd80d66b051ad5522f25b12e3bfc9"
+    },
+    {
+      "path": "tilesets/default/Wall_snakepit.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Wall_snakepit.png",
+      "downloaded_at": "2026-12-02T06:06:21.138734+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3075,
+      "sha256": "a04d041f4e89b842d5538d8b1c2ecc959dd273078074170c092d0a12d6ec0fd8"
+    },
+    {
+      "path": "tilesets/default/Warlock.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Warlock.png",
+      "downloaded_at": "2026-12-02T06:06:21.114475+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3261,
+      "sha256": "d05e10fd8480a69968ca276a9f7508eaa2ca67f08eabd9f5ac1d9b1b4a45d953"
+    },
+    {
+      "path": "tilesets/default/Wraith.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Wraith.png",
+      "downloaded_at": "2026-12-02T06:06:21.110298+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3176,
+      "sha256": "d6b8a7a5e2cb5e37354af545ce34ee61c55e4e6bc8844a19cda16fa8102470e3"
+    },
+    {
+      "path": "tilesets/default/Zombie.png",
+      "url": "https://www.desktopdungeons.net/HTML5/tilesets/default/Zombie.png",
+      "downloaded_at": "2026-12-02T06:06:21.112759+00:00",
+      "status": "downloaded",
+      "error": null,
+      "bytes": 3177,
+      "sha256": "e3fe3949690a18594b20a31bb1c768d536c230cf311b9366631cac6b1ead6764"
+    },
+    {
+      "path": "index.html",
+      "url": "https://www.desktopdungeons.net/HTML5/",
+      "status": "downloaded-initial",
+      "downloaded_at": "2026-12-02T06:04:08.646389+00:00",
+      "bytes": 2710,
+      "sha256": "6164edb48529b3402784a243a99340e2730155407d2732d7a2339e00ce5bcbba"
+    },
+    {
+      "path": "compiled/webdungeon_compiled.js",
+      "url": "https://www.desktopdungeons.net/HTML5/compiled/webdungeon_compiled.js",
+      "status": "downloaded-initial",
+      "downloaded_at": "2026-12-02T06:04:35.272000+00:00",
+      "bytes": 236213,
+      "sha256": "61f663b10f9db1127d32693164a7941f07aba253424246f70383cd4935bfe6c2"
+    }
+  ],
+  "failed": []
+}
