@@ -110,7 +110,26 @@
         "development_file_count": 9
       },
       "development_build_bytes": 103624,
-      "previous_evidence_reviewed_head": "6e09d4ff7315ea8848f5f792002c78af709c4c8f"
+      "previous_evidence_reviewed_head": "6e09d4ff7315ea8848f5f792002c78af709c4c8f",
+      "pre_redesign_engineering": {
+        "reviewed_head": "f6dd30f636dec50c80bbc405a5b820a49693c297",
+        "qa_source_commit": "1e118acb5ff1c0669d36962bc40b9c0c86edda95",
+        "qa_date_utc": "2026-11-06",
+        "qa_status": "three_engine_localized_journeys_pass_human_pending",
+        "qa_scope": "Small Hours now has complete en/ja/zh-Hans pair and rehearsal journeys, safe private-session language boundaries, grapheme/IME handling and readable CJK keepsakes. 21 unit/export tests, 1,416 localized assertions across Chromium/Firefox/WebKit and root/nested mounts, 66 English checks and timer verification passed. The committed exporter reproduced the exact 12-file/103,624-byte inventory and repeated 472 localized assertions plus English/timer checks; only known favicon diagnostics remained. Frozen study bytes are unchanged; fluent review, actual devices, real IME and pilot-first staging remain pending.",
+        "qa_evidence": [
+          "https://github.com/PaperStrange/IndiaGames/blob/6e09d4ff7315ea8848f5f792002c78af709c4c8f/docs/gamejam/localization-2026-11-06/README.md",
+          "https://github.com/PaperStrange/IndiaGames/blob/6e09d4ff7315ea8848f5f792002c78af709c4c8f/docs/gamejam/localization-2026-11-06/committed-export.json"
+        ],
+        "qa_evidence_commit": "6e09d4ff7315ea8848f5f792002c78af709c4c8f",
+        "development_build_sha256": "7743c91f718190e4f8328789cc583fea1e390348aba42075783936d6c6bf5ada",
+        "development_build_bytes": 103624,
+        "development_file_count": 12,
+        "milestone_summary": "Small Hours now has complete en/ja/zh-Hans pair and rehearsal journeys, safe private-session language boundaries, grapheme/IME handling and readable CJK keepsakes. 21 unit/export tests, 1,416 localized assertions across Chromium/Firefox/WebKit and root/nested mounts, 66 English checks and timer verification passed. The committed exporter reproduced the exact 12-file/103,624-byte inventory and repeated 472 localized assertions plus English/timer checks; only known favicon diagnostics remained. Frozen study bytes are unchanged; fluent review, actual devices, real IME and pilot-first staging remain pending.",
+        "technical_readiness_label": "12-file language development verified; frozen study baseline retained"
+      },
+      "current_design_plan": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PLAN.md",
+      "current_design_status": "authorized_experiment_implementation_in_progress"
     },
     {
       "lane": "vivid",
@@ -297,7 +316,28 @@
       "development_build_sha256": "1c440d1a1bcbb0b8470949aeb8a2f590e9ab2278eac1ed384198acfbaeb9ca63",
       "development_file_count": 16,
       "development_build_bytes": 1450016,
-      "development_version": "0.2.0"
+      "development_version": "0.2.0",
+      "pre_redesign_engineering": {
+        "reviewed_head": "83c76dc2a2744e38298f38aa5b3ec0a734f4ed1f",
+        "qa_source_commit": "7ee0e78a2e01ad8bdad9d2471676281d92ecad6b",
+        "qa_date_utc": "2026-11-06",
+        "qa_status": "three_engine_localized_journeys_pass_human_pending",
+        "qa_scope": "Vivid 0.2.0 development covers both stories in en/ja/zh-Hans with stable saves and replaceable casts. 69 unit tests, seven version guards, 39 localized Chromium/Firefox/WebKit cases and ten app-edge cases passed. Nonempty active controls were measured at 44×44 or larger; the repeated 16-file build matches the tested inventory. Recast grammar and a vacuous geometry assertion were corrected during independent review. Existing staged 0.1.4 remains unchanged; fluent, physical-device and human release qualification are pending.",
+        "qa_evidence": [
+          "https://github.com/PaperStrange/IndiaGames/blob/83c76dc2a2744e38298f38aa5b3ec0a734f4ed1f/docs/gamejam/localization-2026-11-06/README.md",
+          "https://github.com/PaperStrange/IndiaGames/blob/83c76dc2a2744e38298f38aa5b3ec0a734f4ed1f/docs/gamejam/localization-2026-11-06/verification.json",
+          "https://github.com/PaperStrange/IndiaGames/actions/runs/42196165998"
+        ],
+        "qa_evidence_commit": "83c76dc2a2744e38298f38aa5b3ec0a734f4ed1f",
+        "development_version": "0.2.0",
+        "development_build_sha256": "1c440d1a1bcbb0b8470949aeb8a2f590e9ab2278eac1ed384198acfbaeb9ca63",
+        "development_build_bytes": 1450016,
+        "development_file_count": 16,
+        "milestone_summary": "Vivid 0.2.0 development covers both stories in en/ja/zh-Hans with stable saves and replaceable casts. 69 unit tests, seven version guards, 39 localized Chromium/Firefox/WebKit cases and ten app-edge cases passed. Nonempty active controls were measured at 44×44 or larger; the repeated 16-file build matches the tested inventory. Recast grammar and a vacuous geometry assertion were corrected during independent review. Existing staged 0.1.4 remains unchanged; fluent, physical-device and human release qualification are pending.",
+        "technical_readiness_label": "0.2.0 language development verified; frozen 0.1.4 retained"
+      },
+      "current_design_plan": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PLAN.md",
+      "current_design_status": "authorized_experiment_implementation_in_progress"
     },
     {
       "lane": "bell",
@@ -401,7 +441,28 @@
       "development_file_count": 2,
       "development_build_bytes": 284548,
       "development_version": "0.2.0",
-      "previous_evidence_reviewed_head": "58e5cf15ac6920b6a25df0b656d843e69217fafd"
+      "previous_evidence_reviewed_head": "58e5cf15ac6920b6a25df0b656d843e69217fafd",
+      "pre_redesign_engineering": {
+        "reviewed_head": "9e9a884ecd037d780f64e0fa74bc1058bc313d5d",
+        "qa_source_commit": "579d56691fa2b72e92d03939cd4023bd61c40ae7",
+        "qa_date_utc": "2026-11-06",
+        "qa_status": "three_engine_localized_journeys_pass_human_pending",
+        "qa_scope": "Bell now separates all 43 action identities/costs and inventory/history identities from translated labels. A single en/ja/zh-Hans development bundle covers Original and Contrast with localized map access and keyboard behavior. 32 Node tests, 30 static checks, 13 inventory/exporter tests and nine Chromium/Firefox/WebKit locale journeys passed. Independent review corrected regenerated English onboarding and confirmed 172 original inventory comparisons plus four focused final-artifact cases. The committed two-file development export matches the tested HTML/catalog; frozen 0.1.0 and reference bytes remain unchanged. Fluent, physical-device and human qualification are pending.",
+        "qa_evidence": [
+          "https://github.com/PaperStrange/IndiaGames/blob/58e5cf15ac6920b6a25df0b656d843e69217fafd/docs/gamejam/localization-2026-11-06/README.md",
+          "https://github.com/PaperStrange/IndiaGames/blob/58e5cf15ac6920b6a25df0b656d843e69217fafd/docs/gamejam/localization-2026-11-06/committed-export.json",
+          "https://github.com/PaperStrange/IndiaGames/actions/runs/42197649192"
+        ],
+        "qa_evidence_commit": "58e5cf15ac6920b6a25df0b656d843e69217fafd",
+        "development_version": "0.2.0",
+        "development_build_sha256": "f88951e363e0bb739661eafb91e59b7ab778bca9cc8f8dc01cdbe16d860c646a",
+        "development_build_bytes": 284548,
+        "development_file_count": 2,
+        "milestone_summary": "Bell now separates all 43 action identities/costs and inventory/history identities from translated labels. A single en/ja/zh-Hans development bundle covers Original and Contrast with localized map access and keyboard behavior. 32 Node tests, 30 static checks, 13 inventory/exporter tests and nine Chromium/Firefox/WebKit locale journeys passed. Independent review corrected regenerated English onboarding and confirmed 172 original inventory comparisons plus four focused final-artifact cases. The committed two-file development export matches the tested HTML/catalog; frozen 0.1.0 and reference bytes remain unchanged. Fluent, physical-device and human qualification are pending.",
+        "technical_readiness_label": "0.2.0 language development verified; frozen 0.1.0 retained"
+      },
+      "current_design_plan": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PLAN.md",
+      "current_design_status": "authorized_experiment_implementation_in_progress"
     },
     {
       "lane": "notebook",
@@ -471,8 +532,39 @@
       },
       "development_status_label": "Baseline 0.1.0",
       "development_preview_label": "Play 0.1.0 baseline ↗",
-      "current_design_plan": "https://github.com/PaperStrange/IndiaGames/blob/b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3/docs/gamejam/ink-redesign-2026-11-15/README.md",
-      "current_design_status": "market_attempts_recorded_seven_title_scope_incomplete"
+      "current_design_plan": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PLAN.md",
+      "current_design_status": "authorized_experiment_implementation_in_progress",
+      "pre_redesign_engineering": {
+        "reviewed_head": "b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3",
+        "qa_source_commit": "5ef5ab4b40c2839c9ce6394e4561c658ca5866cc",
+        "qa_date_utc": "2026-11-14",
+        "qa_status": "source_bound_three_engine_verification_passed",
+        "qa_scope": "54 authored browser cases / 2,166 assertions across three engines; 26 independent cases / 147 assertions; 16 unit tests including 192 complete semantic paths and six exporter tests. All language text is draft; physical devices and fluent/human review remain unverified.",
+        "qa_evidence": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/verification.json",
+        "qa_evidence_commit": "9330f88fd9960ce30f9de1490ccf4870e10cac1e",
+        "development_version": "0.1.0",
+        "development_build_sha256": "b91bc1f841ac6e9910a8be0ca8c6663e0253d7d41c0aab4a09088e3f7bd2dc9a",
+        "development_build_bytes": 1153082,
+        "development_file_count": 10,
+        "development_build_files": {
+          "assets/index-CieFw0qD.css": "1cd5780db68e09c4210be6dff981fb0a814620fa484b5142cee196a5a4685e5b",
+          "assets/index-fCLrQG-e.js": "2dff0d4740dce3736791c89ac3b041315524bc225e40b1bd1ef7ef78c8916477",
+          "build-info.json": "5536816b4e18c3e0c55c7548b17d562684b9829230181cf461898e6691486816",
+          "favicon.svg": "0e9e5cc3f3c34e7256fc146d4e78fbf6148e79d7259f785f3caf7355eda7355d",
+          "fonts/OFL.txt": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b",
+          "fonts/caveat.ttf": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
+          "index.html": "01631b2ffcb78d714b38d7925b001e587d24bc61a10e2e2d4f62d1df877d4480",
+          "locale-catalog.json": "6c4cf73ffa1be09c7e4697ac2901bb2b889d98469d5f1d37cc4639355b77d683",
+          "materials/leather-alpha-02.webp": "87584839901a314788780e79bc0d8be3b6fec0ab8d43245cb85701ee3253a596",
+          "materials/vellum-alpha-02.webp": "527f3fa49aa6a69a112b4962655ae41b1146e4f05e978811de992aabaf8cf17f"
+        },
+        "development_source_inputs_sha256": "d99ce0af9ec9ff63016a27f87e18b29d3ddeea784238033ee6bc8c4970e7c1a6",
+        "development_source_commit": "5ef5ab4b40c2839c9ce6394e4561c658ca5866cc",
+        "development_manifest": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/committed-export.json",
+        "development_preview_path": "development/toms-notebook/0.1.0/",
+        "milestone_summary": "Original freehand, erasure, fading and recovery remain design requirements. Four of seven planned titles have attempt records, with partial scopes disclosed. No comparative experiment or redesigned core built; 0.1.0 remains the comparison baseline.",
+        "technical_readiness_label": "Three-engine technical pass"
+      }
     }
   ],
   "research": {
@@ -712,7 +804,7 @@
   "evidence_intake_date_utc": "2026-11-04",
   "publication_branch": "main",
   "historical_review_commit": "e0a3b13bcc8eb212a0f9b61a0f2d909a34fadaee",
-  "dashboard_date_utc": "2026-11-25",
+  "dashboard_date_utc": "2026-12-02",
   "historical_coordination_branch": "gamejam-next-iteration-2026-10-20",
   "historical_coordination_base": "0b35e3fb23bef222f3f3cae72d2b78f6ab72d18b",
   "historical_review_methods": [
@@ -724,12 +816,12 @@
     "October21 read-only intake of new Small Hours and Bell text records; runtime diffs checked; no new gameplay or human tests"
   ],
   "milestone": {
-    "id": "competitor-learning-2026-11-25",
-    "title": "Firsthand competitor learning and honest progress review",
-    "status": "agent_market_attempts_recorded_no_redesign",
+    "id": "redesign-2026-12-02",
+    "title": "Four distinct playable development previews",
+    "status": "implementation_and_export_qa_in_progress",
     "plan_settled": true,
-    "document": "docs/competitor-learning-2026-11-25/README.md",
-    "summary": "Six agent attempt records and contrasting public opinions filed: five substantive gameplay journeys and one limited rhythm-game entry/menu attempt. Four of seven Notebook planned titles attempted, with gaps retained. Historical engineering task credit remains 62/98; no new human qualification or official release.",
+    "document": "docs/redesign-2026-12-02/PLAN.md",
+    "summary": "PR34 independently reviewed and closed without merging. Four canonical branches implement bounded gameplay experiments before exact-export and deployed checks. No new human qualification or official release is claimed.",
     "human_staffing": "Accepted handoff/results, fluent reviewers, actual device configurations and session appointments remain pending.",
     "allowance_visibility": "unavailable",
     "stop_rule": "If the user reports allowance below 5%, stop new work at a safe boundary, save completed work, unfinished checks and exact restart steps, then wait."
@@ -804,7 +896,7 @@
     "staffing_status": "unbooked_recruitment_needs_more_time",
     "human_sessions_completed": 0,
     "readiness_document": "docs/four-game-release-2026-11-14/README.md",
-    "schedule_note": "November 25: November 20 target has passed with no official release recorded. Agent competitor observations and newly filed evidence inform revision; no new target or completed go/defer meeting is inferred. All three languages, physical devices and independent human approval remain required.",
+    "schedule_note": "December 2: November 20 target passed without an official release. Four new development previews are in preparation; no new launch date is inferred. All three languages, actual devices and independent human approval remain required.",
     "timeline": [
       [
         "6 November",
@@ -841,8 +933,8 @@
   },
   "historical_manifest_review_date_utc": "2026-10-27",
   "readiness": {
-    "date_utc": "2026-11-25",
-    "status": "target_passed_partial_research_recorded_human_qualification_pending",
+    "date_utc": "2026-12-02",
+    "status": "redesign_implementation_human_qualification_pending",
     "document": "docs/four-game-release-2026-11-14/README.md",
     "issues_document": "docs/iteration-2026-11-06/README.md#issue-dispositions",
     "shared_blockers": [
@@ -981,6 +1073,13 @@
         "ci_conclusion": "success",
         "ci_run": 43582803596,
         "publication_evidence": "https://github.com/PaperStrange/IndiaGames/pull/19#issuecomment-6875593290"
+      },
+      {
+        "number": 34,
+        "status": "closed_without_merge",
+        "reviewed_head": "abb98ab2d1e5871bf51137a2eb71f75b205951ea",
+        "review_comment": "https://github.com/PaperStrange/IndiaGames/pull/34#issuecomment-7335101550",
+        "review_document": "docs/redesign-2026-12-02/PR34-REVIEW.md"
       }
     ],
     "delivery_note": "1/4 development previews; no official release.",
@@ -992,7 +1091,7 @@
       "human_game_release_gate_waived": false,
       "standing_policy_changed": false
     },
-    "planning_document": "docs/notebook-ink-redesign-2026-11-15/README.md",
+    "planning_document": "docs/redesign-2026-12-02/PLAN.md",
     "locale_device_policy_draft": {
       "pr": 17,
       "url": "https://github.com/PaperStrange/IndiaGames/pull/17",
@@ -1016,7 +1115,12 @@
         "adopted": false
       }
     },
-    "status_check_scope": "November 25 source/evidence intake and agent research. Administrative checks retain November 14 dates; no refreshed branch-protection or human qualification claim."
+    "status_check_scope": "December 2 PR34 review and redesign work. Main branch API returned protected:false; draft PR17 remains open and unadopted. No human qualification claim.",
+    "main_protection_check": {
+      "date_utc": "2026-12-02",
+      "protected": false,
+      "required_contexts": []
+    }
   },
   "governance": {
     "issue": "https://github.com/PaperStrange/IndiaGames/issues/2",
@@ -1056,7 +1160,7 @@
     "stop_rule": "If the user reports allowance below 5%, stop new work at a safe boundary, save completed work, unfinished checks and exact restart steps, then wait."
   },
   "release_preparation": {
-    "status": "baseline_engineering_retained_notebook_redesign_research_pending",
+    "status": "redesign_engineering_in_progress_human_qualification_pending",
     "plan_settled": true,
     "scope_confirmed": true,
     "target_locales": [
@@ -1235,8 +1339,8 @@
     "stop_rule": "If the user reports allowance below 5%, stop new work at a safe boundary, save completed work, unfinished checks and exact restart steps, then wait."
   },
   "notebook_redesign": {
-    "date_utc": "2026-11-25",
-    "status": "partial_market_attempts_recorded_seven_title_scope_incomplete",
+    "date_utc": "2026-12-02",
+    "status": "authorized_exploratory_ink_build_in_progress_research_incomplete",
     "source_review_url": "https://github.com/PaperStrange/IndiaGames/blob/b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3/docs/gamejam/ink-redesign-2026-11-15/README.md",
     "market_plan_url": "https://github.com/PaperStrange/IndiaGames/blob/b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3/docs/gamejam/ink-redesign-2026-11-15/MARKET-PLAN.md",
     "observation_template_url": "https://github.com/PaperStrange/IndiaGames/blob/b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3/docs/gamejam/ink-redesign-2026-11-15/OBSERVATION-TEMPLATE.md",
@@ -1262,11 +1366,13 @@
       "Source inspection confirms ink behavior; it does not establish enjoyment or demand.",
       "The 0.1.0 authored-choice study proposal must be reconsidered for any redesigned core.",
       "All released games require English, Japanese and Simplified Chinese plus actual declared device and human approval evidence.",
-      "New attempted journeys are recorded separately from full-game completion, audio assessment and human research. Four of seven planned titles are in this batch; remaining titles and coverage gaps keep TN-12 unfinished."
+      "Five of seven planned titles have bounded attempts; Line Rider and Universal Paperclips remain unplayed. The captured web Draw a Stickman Episode 2 is not paid EPIC 2. This exploratory build does not complete TN-12, the TN-13 comparative study or core selection."
     ],
     "historical_november_15_completed_sessions": 0,
-    "current_research_document": "docs/competitor-learning-2026-11-25/README.md",
-    "documented_planned_title_attempts": 4
+    "current_research_document": "docs/redesign-2026-12-02/PR34-REVIEW.md",
+    "documented_planned_title_attempts": 5,
+    "experimental_build_status": "Implementation underway",
+    "experimental_build_authorized_date_utc": "2026-12-02"
   },
   "progress_audit": {
     "date_utc": "2026-11-25",
@@ -1289,5 +1395,16 @@
       "Sandspiel: no matched-condition comparison",
       "Notebook roster: Line Rider, Universal Paperclips with next-day return, Draw a Stickman not attempted in this round"
     ]
+  },
+  "historical_competitor_learning_milestone": {
+    "id": "competitor-learning-2026-11-25",
+    "title": "Firsthand competitor learning and honest progress review",
+    "status": "agent_market_attempts_recorded_no_redesign",
+    "plan_settled": true,
+    "document": "docs/competitor-learning-2026-11-25/README.md",
+    "summary": "Six agent attempt records and contrasting public opinions filed: five substantive gameplay journeys and one limited rhythm-game entry/menu attempt. Four of seven Notebook planned titles attempted, with gaps retained. Historical engineering task credit remains 62/98; no new human qualification or official release.",
+    "human_staffing": "Accepted handoff/results, fluent reviewers, actual device configurations and session appointments remain pending.",
+    "allowance_visibility": "unavailable",
+    "stop_rule": "If the user reports allowance below 5%, stop new work at a safe boundary, save completed work, unfinished checks and exact restart steps, then wait."
   }
 }

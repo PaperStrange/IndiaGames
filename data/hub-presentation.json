@@ -5,8 +5,8 @@
   "projects": [
     {
       "lane": "memorable",
-      "promise": "Make a small shared memory, together.",
-      "next_action": "Study shared creation, surprise and a reason to keep the result.",
+      "promise": "Two objects. One surprising shared scene.",
+      "next_action": "Try a real pair; watch who changes the result.",
       "image": {
         "src": "assets/hub/small-hours-opening.png",
         "alt": "Small Hours opening screen with a moonlit window, two cups and a shared postcard.",
@@ -24,15 +24,15 @@
         "preservation": "Byte-for-byte copy of the pinned repository file; no image edits."
       },
       "questions": {
-        "why_play": "A short shared ritual may offer curiosity, mutual contribution and a keepsake.",
-        "differentiation": "Test whether each person recognizes their contribution in the shared result.",
-        "unique_experience": "A reveal leads into an activity both people create and may choose to keep."
+        "why_play": "A short shared making activity may offer mutual authorship and a keepsake.",
+        "differentiation": "A partner’s contribution changes the arrangement before a shared result is sealed.",
+        "unique_experience": "Test whether two people recognize their own contributions and value the resulting transformation."
       }
     },
     {
       "lane": "vivid",
-      "promise": "Two small worlds. Two ways to care.",
-      "next_action": "Study action-driven stories before revising the character loop.",
+      "promise": "Guide a ferry. Make room for a visitor.",
+      "next_action": "Compare the two stories’ actions and consequences.",
       "image": {
         "src": "assets/hub/vivid-iona-opening.png",
         "alt": "Vivid opening scene with harbour keeper Iona beside a lamp inside a wooden frame.",
@@ -50,15 +50,15 @@
         "preservation": "Byte-for-byte copy of the pinned repository file; no image edits."
       },
       "questions": {
-        "why_play": "Caring for a small world may make an authored consequence feel personal.",
-        "differentiation": "Test whether each character calls for a meaningfully different action and consequence.",
-        "unique_experience": "A remembered promise and aligned sketches are candidate hooks; owner-reported feedback says the character-reading loop still feels flat."
+        "why_play": "Changing a small world may make care feel tangible.",
+        "differentiation": "The harbour signal and movable workshop ask for different interventions.",
+        "unique_experience": "Test whether the changed world and remembered arrangement feel personal enough to revisit."
       }
     },
     {
       "lane": "bell",
-      "promise": "Learn the town. Change an outcome.",
-      "next_action": "Study readable goals, learning from failure and consequential planning.",
+      "promise": "Remember the crossing. Change tomorrow.",
+      "next_action": "Observe an unaided return and intervention.",
       "image": {
         "src": "assets/hub/bell-town-map.webp",
         "alt": "Illustrated town map with six districts surrounding a clock marked Dawn, Noon, Dusk and Midnight.",
@@ -76,15 +76,15 @@
         "preservation": "Byte-for-byte copy of the pinned repository file; no image edits."
       },
       "questions": {
-        "why_play": "Recognizing a repeated event may turn uncertainty into an achievable plan.",
-        "differentiation": "Test whether learned causes support new actions with readable costs and consequences.",
-        "unique_experience": "Knowledge survives the loop and makes a later intervention possible."
+        "why_play": "Understanding a repeated event may create anticipation and a plan.",
+        "differentiation": "Revisable costs and remembered causes support deliberate time-loop decisions.",
+        "unique_experience": "Test whether witnessing Mina’s crossing makes a later intervention feel earned."
       }
     },
     {
       "lane": "notebook",
-      "promise": "Make a mark. Discover what the ink can do.",
-      "next_action": "Finish remaining comparisons; resolve partial scopes.",
+      "promise": "Your ink carries water, shelters and opens paths.",
+      "next_action": "Observe finger drawing and repair without coaching.",
       "image": {
         "src": "assets/hub/toms-notebook-opening.jpg",
         "alt": "Borrowed Words opening exchange: a notebook asks which words the Keeper will send to the Correspondent.",
@@ -102,9 +102,9 @@
         "preservation": "Byte-for-byte copy of the pinned Chromium151 capture; no image edits. Not human, physical-device or fluent-review evidence."
       },
       "questions": {
-        "why_play": "Hypothesis: making, changing and recovering your own marks may support discovery, expression and growing skill.",
-        "differentiation": "Test whether stroke shape, placement, connections, timing or meaning creates understandable consequences beyond selecting an authored phrase.",
-        "unique_experience": "A persistent page absorbs and responds to the player’s own ink. Eight possible game systems remain alternatives; none is selected or verified."
+        "why_play": "Making and repairing marks may support discovery and expressive mastery.",
+        "differentiation": "Freehand geometry drives three distinct page rules, with recoverable edits.",
+        "unique_experience": "Test whether routing, enclosure and erasure feel like authorship rather than prescribed tracing."
       }
     }
   ]

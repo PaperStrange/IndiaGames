@@ -15,6 +15,7 @@ const observedAt = new Date().toISOString();
 const out = resolve(process.env.HUB_EVIDENCE_DIR || join(tmpdir(), 'indiagames-hub-' + observedAt.replaceAll(':', '-')));
 const githubRoot = 'https://github.com/PaperStrange/IndiaGames/';
 const laneIds = ['memorable', 'vivid', 'bell', 'notebook'];
+const gameIds = { memorable: 'small-hours', vivid: 'keepers-frame', bell: 'thirteenth-bell', notebook: 'toms-notebook' };
 const gameFolders = ['small-hours', 'keepers-frame', 'thirteenth-bell', 'toms-notebook'];
 const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const blob = object => execFileSync('git', ['show', object], { cwd: root, maxBuffer: 16 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -47,7 +48,8 @@ async function verifyIdentity(tasks, manifest, presentation, releases) {
   const authored = (await Promise.all(gameFolders.map(folder => readFile(join(root, 'docs/games', folder, 'tasks.json'), 'utf8').then(JSON.parse)))).flat();
   const previous = JSON.parse(blob('f73d95d3874e9c1c2a2f1a8b307cbcc47498f971:data/tasks.json')).tasks;
   assert.equal(previous.length, 84);
-  assert.deepEqual(authored.filter(task => task.lane !== 'notebook'), previous, 'Existing 84 task contracts or statuses changed');
+  const historicalIds = new Set(previous.map(task => task.id));
+  assert.deepEqual(authored.filter(task => historicalIds.has(task.id)), previous, 'Existing 84 task contracts or statuses changed');
   assert.deepEqual(manifest.sources.map(source => source.lane), laneIds);
   assert.deepEqual(tasks.tasks, authored);
   assert.equal(tasks.tasks.length, authored.length);
@@ -104,9 +106,15 @@ async function verifyIdentity(tasks, manifest, presentation, releases) {
   }
   assert.ok(imageBytes <= 4 * 1024 * 1024, 'Original hub images exceed the 4 MiB budget');
   pass('genuine-images', `${report.images.length} displayed assets are byte-identical to pinned game captures/art; total ${imageBytes} bytes. Missing captures are explicitly pending, never substituted as game evidence.`);
+  git(['diff', '--exit-code', 'f7bf48fdb2737e685c895190b52b5ab421672753', '--', 'development/toms-notebook/0.1.0', 'data/releases.json']);
+  pass('preserved-notebook-baseline', 'Notebook 0.1.0 and official registry remain byte-identical to the pre-redesign main snapshot.');
+  assert.deepEqual(manifest.sources.filter(source => source.development_preview_path).map(source => source.lane), laneIds, 'The four-preview milestone requires all four playable routes');
   report.development_previews = [];
   for (const source of manifest.sources.filter(source => source.development_preview_path)) {
-    assert.match(source.development_preview_path, /^development\/toms-notebook\/\d+\.\d+\.\d+\/$/);
+    const prefix = 'development/' + gameIds[source.lane] + '/';
+    assert.ok(source.development_preview_path.startsWith(prefix));
+    assert.match(source.development_preview_path.slice(prefix.length), /^\d+\.\d+\.\d+\/$/);
+    assert.equal(source.development_preview_query || '', source.lane === 'bell' ? '?mode=contrast' : '');
     const directory = join(root, source.development_preview_path);
     const names = [];
     async function walk(path = '') {
@@ -122,10 +130,19 @@ async function verifyIdentity(tasks, manifest, presentation, releases) {
     assert.deepEqual(names.sort(), Object.keys(expected).sort(), 'Preview inventory differs, including extra files');
     const sorted = Object.fromEntries(Object.entries(expected).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
     assert.equal(digest(JSON.stringify(sorted)), source.development_build_sha256);
-    for (const name of names) assert.equal(digest(await readFile(join(directory, name))), expected[name], name);
+    let totalBytes = 0;
+    for (const name of names) {
+      const bytes = await readFile(join(directory, name));
+      assert.equal(digest(bytes), expected[name], name);
+      totalBytes += bytes.byteLength;
+    }
+    assert.equal(names.length, source.development_file_count);
+    assert.equal(totalBytes, source.development_build_bytes);
     const catalog = JSON.parse(await readFile(join(directory, 'locale-catalog.json'), 'utf8'));
-    assert.equal(catalog.game, 'toms-notebook');
-    report.development_previews.push({ path: source.development_preview_path, source_commit: source.reviewed_head, files: names.length, build_sha256: source.development_build_sha256 });
+    assert.equal(catalog.game, gameIds[source.lane]);
+    assert.equal(source.development_preview_path, prefix + source.development_version + '/');
+    assert.deepEqual([...catalog.locales].sort(), ['en', 'ja', 'zh-Hans'].sort());
+    report.development_previews.push({ path: source.development_preview_path, source_commit: source.development_source_commit, reviewed_head: source.reviewed_head, files: names.length, build_sha256: source.development_build_sha256 });
   }
   pass('development-preview-identity', `${report.development_previews.length} linked previews match complete inventories, hashes and game catalogs; official registry remains separate.`);
 }
@@ -327,6 +344,7 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       for (const source of manifest.sources) {
         const hrefs = await page.locator('#project-grid a').evaluateAll(nodes => nodes.map(node => node.href));
         assert.ok(hrefs.includes(source.human_playtest_packet), source.lane + ' human packet link');
+        if (source.development_preview_path) assert.ok(hrefs.includes(base + mount + source.development_preview_path + (source.development_preview_query || '')), source.lane + ' playable development link');
       }
       await collectLinks(page);
       await revealImages(page);

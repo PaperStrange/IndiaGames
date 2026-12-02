@@ -766,5 +766,28 @@
     "plan_settled": false,
     "completion_note": "Weekend handoff is planned by the owner. Accepted reviewers, exact physical configurations and supplemental language protocol remain pending; no observed session or approval is supplied.",
     "technical_implementation_authorized": true
+  },
+  {
+    "id": "TB-26",
+    "lane": "bell",
+    "perspective": "Gameplay / interaction / delivery",
+    "priority": "P0",
+    "status": "active",
+    "owner_role": "Game integrator + independent preview QA",
+    "title": "Build and publish readable causal planning",
+    "deliverable": "Preview and revise Contrast costs, then commit; surface the witnessed crossing and next-loop intervention, preserving Original.",
+    "acceptance_criteria": [
+      "Preview and revise Contrast costs, then commit; surface the witnessed crossing and next-loop intervention, preserving Original.",
+      "Complete meaningful visible journeys and failure/recovery checks in en/ja/zh-Hans; test keyboard, touch and desktop/phone/tablet viewports without claiming physical-device qualification.",
+      "Publish exact committed build under a versioned development route; verify full inventory and deployed gameplay; preserve frozen baselines and human release gates."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/games/thirteenth-bell/TODO.md",
+    "human_participants_required": false,
+    "completion_evidence": [],
+    "technical_implementation_authorized": true,
+    "authorization_date_utc": "2026-12-02",
+    "plan_settled": true,
+    "progress_summary": "Implementation started after independent PR34 review. No public availability or gameplay success claimed yet."
   }
 ]

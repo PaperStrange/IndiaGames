@@ -1,5 +1,12 @@
 # Small Hours — unchanged-baseline pilot
 
+## Current iteration · December 2
+
+**SH-27 is active:** Contribute, transform, test, revise and seal a scene-specific assembly; preserve privacy and solo rehearsal. [The settled four-game plan](../../redesign-2026-12-02/PLAN.md) records the owner’s implementation authorization and [PR34’s review](../../redesign-2026-12-02/PR34-REVIEW.md) separates useful observations from unsupported conclusions. This development iteration proceeds in parallel with human preparation. Historical completed cards retain their original scope; they do not verify this changed build.
+
+The source integrator owns rules, narrative and accessible interaction; independent QA owns complete exported-build journeys and recovery; the dashboard integrator owns pinned inventories and public links. Human players/reviewers assess motivation, understandable consequences, language quality and actual devices. [The new handoff](../../redesign-2026-12-02/HUMAN-HANDOFF.md) separates formative feedback from official qualification.
+
+
 **Current milestone · SH-24/25 completed:** Three-language development and browser verification are complete. [Current evidence and weekend handoff](../../multilingual-engineering-2026-11-06/README.md). Fluent review, physical devices and human release qualification remain pending.
 
 **Previous engineering milestone · November 6:** **SH-23 completed.** Exact nine-file development exports, HTTP bytes, existing flows and timer checks are verified; the frozen eight-file study baseline remains separate and unstaged. [Acceptance and evidence](../../technical-freeze-2026-11-06/README.md) retain known favicon diagnostics. Candidate freeze and human/design/release gates remain separate.
