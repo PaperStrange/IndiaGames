@@ -2,3 +2,6 @@ node_modules/
 dist/
 .cache/
 exports/
+
+# Also exclude a dependency-cache symlink, not only a directory.
+/node_modules

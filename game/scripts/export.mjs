@@ -9,7 +9,7 @@ const root = path.resolve(fileURLToPath(new URL('../', import.meta.url)));
 const args = process.argv.slice(2);
 const argument = flag => { const index = args.indexOf(flag); return index < 0 ? null : args[index + 1]; };
 const outArgument = argument('--out'), version = argument('--version');
-if (!outArgument || !version) throw new Error('Usage: npm run export -- --version 0.1.0 --out /new/path [--allow-dirty]');
+if (!outArgument || !version) throw new Error('Usage: npm run export -- --version 0.2.0 --out /new/path [--allow-dirty]');
 const out = path.resolve(outArgument);
 if (out === root || out.startsWith(root + path.sep)) throw new Error('Export must be outside the game source directory');
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));

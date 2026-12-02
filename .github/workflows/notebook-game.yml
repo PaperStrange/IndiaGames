@@ -32,8 +32,8 @@ jobs:
       - run: npm run build
       - run: npm run test:export
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser -- --engine chromium --mount /IndiaGames/development/toms-notebook/0.1.0/ --out "$RUNNER_TEMP/notebook-game-qa"
-      - run: npm run export -- --version 0.1.0 --out "$RUNNER_TEMP/notebook-game-export"
+      - run: npm run test:browser -- --engine chromium --mount /IndiaGames/development/toms-notebook/0.2.0/ --out "$RUNNER_TEMP/notebook-game-qa"
+      - run: npm run export -- --version 0.2.0 --out "$RUNNER_TEMP/notebook-game-export"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:

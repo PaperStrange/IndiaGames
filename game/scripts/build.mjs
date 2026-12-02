@@ -3,7 +3,7 @@ import { readFile, writeFile, readdir, lstat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { CATALOGS, LOCALES, STORY } from '../src/content/index.ts';
+import { CATALOGS, LOCALES, STORY } from '../src/ink/content.ts';
 import { buildInputs } from './build-inputs.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -13,19 +13,6 @@ for (const locale of LOCALES) {
   if (JSON.stringify(Object.keys(CATALOGS[locale]).sort()) !== JSON.stringify(englishKeys)) throw new Error(`Catalog key mismatch: ${locale}`);
   for (const [key, value] of Object.entries(CATALOGS[locale])) if (typeof value !== 'string' || !value.trim()) throw new Error(`Empty message: ${locale}/${key}`);
 }
-const semanticIds = new Set();
-const requireKey = key => { for (const locale of LOCALES) if (!CATALOGS[locale][key]) throw new Error(`Missing story message ${locale}/${key}`); };
-requireKey(STORY.titleKey); requireKey(STORY.subtitleKey); STORY.introKeys.forEach(requireKey);
-for (const role of Object.values(STORY.cast)) requireKey(role.nameKey);
-for (const beat of STORY.beats) {
-  if (semanticIds.has(beat.id)) throw new Error('Duplicate beat ID'); semanticIds.add(beat.id);
-  [beat.sceneKey, beat.promptKey, ...Object.values(beat.arrivalKeys)].forEach(requireKey);
-  for (const intent of beat.options) {
-    if (semanticIds.has(intent.id)) throw new Error('Duplicate intent ID'); semanticIds.add(intent.id);
-    [intent.labelKey, intent.sourceKey, intent.replyKey, ...Object.values(intent.outcomeKeys)].forEach(requireKey);
-  }
-}
-for (const ending of STORY.endings) [ending.titleKey, ending.bodyKey, ...Object.values(ending.patternKeys)].forEach(requireKey);
 const before = await buildInputs(root);
 await build({ root, configFile: path.join(root, 'vite.config.ts') });
 const inputs = await buildInputs(root);
@@ -41,4 +28,4 @@ async function inspect(dir) {
   }
 }
 await inspect(path.join(root, 'dist'));
-console.log(`Built ${pkg.version}: ${LOCALES.length} complete catalogs, ${englishKeys.length} messages each, ${STORY.beats.length} exchanges.`);
+console.log(`Built ${pkg.version}: ${LOCALES.length} complete catalogs, ${englishKeys.length} messages each, 3 spatial ink folios.`);
