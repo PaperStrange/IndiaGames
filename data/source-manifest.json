@@ -945,15 +945,15 @@
     "October21 read-only intake of new Small Hours and Bell text records; runtime diffs checked; no new gameplay or human tests"
   ],
   "milestone": {
-    "id": "redesign-2026-12-02",
-    "title": "Four distinct playable development previews",
-    "status": "four_development_previews_live_verified",
+    "id": "evidence-led-iteration-2026-12-02",
+    "title": "Understand the goal, act meaningfully, choose to continue",
+    "status": "targeted_research_and_formative_preparation_active",
     "plan_settled": true,
-    "document": "docs/redesign-2026-12-02/PLAN.md",
-    "summary": "Four distinct development previews and standalone handovers are published on main. All 51 public gameplay cases and 61 deployed file comparisons passed. PR34 is closed without merge. Human qualification, comparative research and official release remain pending.",
-    "human_staffing": "Accepted handoff/results, fluent reviewers, actual device configurations and session appointments remain pending.",
+    "document": "docs/next-iteration-2026-12-02/PLAN.md",
+    "summary": "Four live previews remain verified. Parallel targeted competitor investigations and neutral formative-session preparation have started; fresh-player outcomes, the next selected change per game and a replacement launch date remain TBD.",
+    "human_staffing": "No accepted new facilitator, participant, device or date is inferred; all fresh session slots are unbooked.",
     "allowance_visibility": "unavailable",
-    "stop_rule": "If the user reports allowance below 5%, stop new work at a safe boundary, save completed work, unfinished checks and exact restart steps, then wait."
+    "stop_rule": "If allowance is reported below 5%, stop new work at a safe boundary, save completed work, unfinished checks and exact restart steps, then wait."
   },
   "publication": {
     "checked_date_utc": "2026-12-02",
@@ -963,19 +963,19 @@
     "expected_url": "https://paperstrange.github.io/IndiaGames/",
     "expected_url_http_status": 200,
     "live_deployment_verified": true,
-    "observed_page": "PR35: four live redesigned development previews and standalone prompts; 102 tasks / 62 done at observation. This follow-up records four delivery completions; its final dashboard readback is filed in the delivery PR.",
-    "required_action": "Verify this progress-only follow-up after deployment and file its exact-commit readback in the delivery PR. PR35 gameplay evidence remains tied to its unchanged playable bytes.",
+    "observed_page": "PR36 final four-preview dashboard: 102 tasks / 66 complete, 61 actual files verified. Historical evidence for the prior deployment; this new iteration update needs its own check.",
+    "required_action": "Independently review this next-iteration update, run appropriate checks, publish, and record final deployed bytes. Preserve actual browser access limitations separately.",
     "branch_protection_enforcement_verified": false,
     "pages_update_http_status": 403,
     "pages_update_error": "Resource not accessible by integration",
-    "deployed_commit": "4b68132d32920edeab8216298d87b6e844036aaa",
+    "deployed_commit": "14cabd62ba8dca134f07a37048a414eb68fc4ab6",
     "verified_assets": 61,
-    "verification_document": "docs/redesign-2026-12-02/PUBLICATION.md",
+    "verification_document": "https://github.com/PaperStrange/IndiaGames/pull/36#issuecomment-7336212754",
     "settings_change_attribution": "The repository owner confirmed manually switching Pages to main/root; the earlier integration PUT returned 403.",
-    "verification_scope": "PR35 actual HTTPS: 61 complete file hashes match deployed main; 51 visible-UI gameplay cases passed, independently reviewed. English/Japanese/Simplified Chinese and emulated desktop/phone/tablet groups; no human qualification claim.",
-    "current_iteration_deployment_verified": true,
-    "verification_stage": "pr35_gameplay_and_assets_verified_progress_followup_pending",
-    "postmerge_verification_record": "docs/redesign-2026-12-02/PUBLICATION.md",
+    "verification_scope": "PR36 actual HTTPS61file parity and desktop/phone dashboard Done status passed; all40 game files unchanged from PR35 whose51 public cases remain recorded.",
+    "current_iteration_deployment_verified": false,
+    "verification_stage": "next_iteration_update_pending_deployment",
+    "postmerge_verification_record": "https://github.com/PaperStrange/IndiaGames/pull/36#issuecomment-7336212754",
     "historical_october_28_deployment": {
       "deployed_commit": "1dd23301fdd3046a0c7f5403bcd25957e2176562",
       "verified_assets": 6,
@@ -1021,6 +1021,13 @@
       "verification_document": "https://github.com/PaperStrange/IndiaGames/pull/19#issuecomment-6875593290",
       "verification_scope": "PR19 actual HTTPS and Chromium browser verification: 22 served files match 06e8fd3; desktop/phone dashboard and both Notebook endings passed, with TLS verification enabled. Automated evidence only.",
       "observed_page": "Verified four-game dashboard and Notebook 0.1.0 development preview; 94 tasks / 60 done at observation. Progress-only follow-up records TN-08 completion."
+    },
+    "historical_pr35_deployment": {
+      "deployed_commit": "4b68132d32920edeab8216298d87b6e844036aaa",
+      "verified_assets": 61,
+      "verification_document": "docs/redesign-2026-12-02/PUBLICATION.md",
+      "verification_scope": "PR35 actual HTTPS: 61 complete file hashes match deployed main; 51 visible-UI gameplay cases passed, independently reviewed. English/Japanese/Simplified Chinese and emulated desktop/phone/tablet groups; no human qualification claim.",
+      "observed_page": "PR35: four live redesigned development previews and standalone prompts; 102 tasks / 62 done at observation. This follow-up records four delivery completions; its final dashboard readback is filed in the delivery PR."
     }
   },
   "launch": {
@@ -1229,7 +1236,7 @@
         "publication_evidence": "docs/redesign-2026-12-02/PUBLICATION.md"
       }
     ],
-    "delivery_note": "Four previews live and verified; human release gates remain open.",
+    "delivery_note": "Four previews live; next investigations underway. Human gates remain open.",
     "status_checked_at": "2026-11-14T09:46:45.289050+00:00",
     "dashboard_publication_authorization": {
       "date_utc": "2026-11-06",
@@ -1554,5 +1561,70 @@
     "human_staffing": "Accepted handoff/results, fluent reviewers, actual device configurations and session appointments remain pending.",
     "allowance_visibility": "unavailable",
     "stop_rule": "If the user reports allowance below 5%, stop new work at a safe boundary, save completed work, unfinished checks and exact restart steps, then wait."
+  },
+  "historical_redesign_delivery_milestone": {
+    "id": "redesign-2026-12-02",
+    "title": "Four distinct playable development previews",
+    "status": "four_development_previews_live_verified",
+    "plan_settled": true,
+    "document": "docs/redesign-2026-12-02/PLAN.md",
+    "summary": "Four distinct development previews and standalone handovers are published on main. All 51 public gameplay cases and 61 deployed file comparisons passed. PR34 is closed without merge. Human qualification, comparative research and official release remain pending.",
+    "human_staffing": "Accepted handoff/results, fluent reviewers, actual device configurations and session appointments remain pending.",
+    "allowance_visibility": "unavailable",
+    "stop_rule": "If the user reports allowance below 5%, stop new work at a safe boundary, save completed work, unfinished checks and exact restart steps, then wait."
+  },
+  "next_iteration": {
+    "date_utc": "2026-12-02",
+    "document": "docs/next-iteration-2026-12-02/PLAN.md",
+    "authorization": "Owner asked to add the proposed sequence as TBD in each handover, then start.",
+    "status": "investigation_active",
+    "new_human_sessions_received": 0,
+    "new_human_bookings_confirmed": 0,
+    "new_gameplay_change_selected": false,
+    "replacement_launch_date": null,
+    "formative_sessions_per_game_planning_range": [
+      3,
+      5
+    ],
+    "range_is_release_gate": false,
+    "source_playable_bytes_changed": false,
+    "lanes": [
+      {
+        "lane": "memorable",
+        "preparation_task": "SH-28",
+        "human_observation_task": "SH-29",
+        "agent_status": "active",
+        "human_status": "unbooked",
+        "selection": "TBD",
+        "focus": "shared authorship and keepsake value"
+      },
+      {
+        "lane": "vivid",
+        "preparation_task": "KF-35",
+        "human_observation_task": "KF-36",
+        "agent_status": "active",
+        "human_status": "unbooked",
+        "selection": "TBD",
+        "focus": "different story actions and visible consequences"
+      },
+      {
+        "lane": "bell",
+        "preparation_task": "TB-27",
+        "human_observation_task": "TB-28",
+        "agent_status": "active",
+        "human_status": "unbooked",
+        "selection": "TBD",
+        "focus": "causal learning and deliberate planning"
+      },
+      {
+        "lane": "notebook",
+        "preparation_task": "TN-16",
+        "human_observation_task": "TN-17",
+        "agent_status": "active",
+        "human_status": "unbooked",
+        "selection": "TBD",
+        "focus": "expressive drawing, multiple solutions and repair"
+      }
+    ]
   }
 }

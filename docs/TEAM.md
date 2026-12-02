@@ -1,5 +1,10 @@
 # Team workflow
 
+## Next iteration · December 2
+
+The owner authorized the [evidence-led plan](next-iteration-2026-12-02/PLAN.md) after all four public previews and standalone handovers were delivered. Agents investigate targeted competitor journeys and prepare neutral formative sessions in parallel; human sessions, next-change selection and a revised launch date remain TBD. Source research stays on one branch per game, with one integrator per branch. Main carries the updated handovers, shared packet and honest dashboard status. Preserve playable versions and all official release gates. A reproducible defect can support a bounded fix; agent gameplay does not establish human enjoyment or replace consented sessions.
+
+
 ## Current iteration · December 2
 
 The owner authorized four gameplay redesigns and persistent public development previews after closing PR34 without merging. Follow the [settled plan](redesign-2026-12-02/PLAN.md). Four integrators own separate canonical game worktrees; independent QA tests exact exports; the dashboard integrator publishes pinned development builds after review and checks. The earlier “pilot before Small Hours implementation” and research-first sequencing below describe historical plans; the current instruction authorizes bounded engineering trials while those human/research questions stay open. No official release gate is waived.
