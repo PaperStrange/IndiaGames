@@ -5,6 +5,7 @@ const REPOSITORY = 'https://github.com/PaperStrange/IndiaGames/';
 const MAIN_ROOT = REPOSITORY + 'blob/main/';
 const REVIEW_ROOT = REPOSITORY + 'blob/e0a3b13bcc8eb212a0f9b61a0f2d909a34fadaee/docs/gamejam/iteration-2026-10-20/';
 const LANES = ['memorable', 'vivid', 'bell', 'notebook'];
+const GAME_IDS = { memorable: 'small-hours', vivid: 'keepers-frame', bell: 'thirteenth-bell', notebook: 'toms-notebook' };
 const LANE_NAMES = { memorable: 'Small Hours', vivid: 'Vivid', bell: 'The Thirteenth Bell', notebook: 'Tom’s Notebook', shared: 'Shared team' };
 const STATUS_NAMES = { active: 'In progress', done: 'Done', not_selected: 'Not selected', proposed: 'Proposed', conditional: 'Conditional', waiting_for_records: 'Awaiting records', blocked_human: 'Needs people' };
 const TODO_PATHS = { memorable: 'docs/games/small-hours/TODO.md', vivid: 'docs/games/keepers-frame/TODO.md', bell: 'docs/games/thirteenth-bell/TODO.md', notebook: 'docs/games/toms-notebook/TODO.md' };
@@ -82,6 +83,9 @@ function setViewFromHash({ focus = false } = {}) {
 }
 
 function renderProjects() {
+  const previews = manifest.sources.filter(source => source.development_preview_path).length;
+  el('preview-count').textContent = previews + '/4 development previews.';
+  el('ink-build-status').textContent = manifest.notebook_redesign?.experimental_build_status || 'Implementation underway';
   el('project-grid').replaceChildren(...LANES.map((lane, index) => {
     const source = manifest.sources.find(item => item.lane === lane);
     const display = presentation.projects.find(item => item.lane === lane);
@@ -106,13 +110,13 @@ function renderProjects() {
     const next = node('p', 'project-next');
     next.append(node('strong', '', 'Next: '), document.createTextNode(display.next_action));
     const links = node('div', 'project-links');
-    const setup = link('Study setup ↗', source.human_playtest_packet);
-    setup.setAttribute('aria-label', `${LANE_NAMES[lane]} study setup and recording forms`);
+    const setup = link(source.development_playtest_packet ? 'Give feedback ↗' : 'Study setup ↗', source.development_playtest_packet || source.human_playtest_packet);
+    setup.setAttribute('aria-label', source.development_playtest_packet ? `${LANE_NAMES[lane]}: give feedback and record a development playtest` : `${LANE_NAMES[lane]} study setup and recording forms`);
     const code = link('View source ↗', REPOSITORY + 'tree/' + source.reviewed_head);
     code.setAttribute('aria-label', `View source for ${LANE_NAMES[lane]} on GitHub`);
     links.append(setup, code);
     if (source.development_preview_path) {
-      const play = link(source.development_preview_label || 'Play development ↗', './' + source.development_preview_path);
+      const play = link(source.development_preview_label || 'Play development ↗', './' + source.development_preview_path + (source.development_preview_query || ''), 'play-link');
       play.setAttribute('aria-label', `${LANE_NAMES[lane]}: ${source.development_preview_label || 'Play development'}, not an official release`);
       links.prepend(play);
     }
@@ -375,8 +379,13 @@ function validateData(tasks, sources, visuals) {
     const source = sources.sources.find(item => item.lane === lane);
     if (!source || !/^[0-9a-f]{40}$/.test(source.reviewed_head) || !Number.isInteger(source.human_participant_rows) || source.human_participant_rows < 0) throw new Error('Invalid project metadata');
     ['human_playtest_packet', 'latest_research_readme', 'current_readiness_document'].forEach(field => { if (!githubUrl(source[field])) throw new Error('Missing project evidence link'); });
-    ['pilot_packet', 'candidate_manifest'].forEach(field => { if (source[field] !== undefined && !githubUrl(source[field])) throw new Error('Invalid project evidence link'); });
-    if (source.development_preview_path !== undefined && (!/^development\/toms-notebook\/\d+\.\d+\.\d+\/$/.test(source.development_preview_path) || !/^[0-9a-f]{64}$/.test(source.development_build_sha256))) throw new Error('Invalid development preview');
+    ['pilot_packet', 'candidate_manifest', 'development_playtest_packet'].forEach(field => { if (source[field] !== undefined && !githubUrl(source[field])) throw new Error('Invalid project evidence link'); });
+    if (source.development_preview_path !== undefined) {
+      const prefix = 'development/' + GAME_IDS[lane] + '/';
+      const version = source.development_preview_path.slice(prefix.length);
+      if (!source.development_preview_path.startsWith(prefix) || !/^\d+\.\d+\.\d+\/$/.test(version) || !/^[0-9a-f]{64}$/.test(source.development_build_sha256)) throw new Error('Invalid development preview');
+    }
+    if (source.development_preview_query !== undefined && (lane !== 'bell' || source.development_preview_query !== '?mode=contrast')) throw new Error('Invalid preview entry mode');
   });
   const engineering = sources.release_preparation?.engineering;
   if (!Array.isArray(engineering) || engineering.length !== LANES.length || new Set(engineering.map(item => item.lane)).size !== LANES.length) throw new Error('Missing language build progress');

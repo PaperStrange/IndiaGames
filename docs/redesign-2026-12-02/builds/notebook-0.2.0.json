@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "kind": "development-preview",
+  "official_release": false,
+  "game": "toms-notebook",
+  "version": "0.2.0",
+  "source_commit": "28768ca864b07967871ad5a78a3633e92778e5d9",
+  "source_dirty": false,
+  "source_inputs_sha256": "3cf4fb7dd5b9da0d8a96a454208c8d7d2813216b7586b7f9413ff1aa9b39f5c0",
+  "build_inventory_sha256": "546ca7e382396f68b9da6b09fc05e62fa932be7679f3badcd71659099b01ab7a",
+  "build_files": {
+    "assets/index-D58Tz2R7.js": "0df478bcf3016f9a5367c48b3e4e7a1b690f6276abc32453a82b8495e43049e7",
+    "assets/index-D8-Ke2le.css": "94c2516331489f235f8632215ecfbb957ffdd73bb6ee0eeca9c2df552a7dfa36",
+    "build-info.json": "15502e591fe1f1046cbe25b36921baa6d36a8293f19e785adbe4529b2e89b910",
+    "favicon.svg": "0e9e5cc3f3c34e7256fc146d4e78fbf6148e79d7259f785f3caf7355eda7355d",
+    "fonts/OFL.txt": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b",
+    "fonts/caveat.ttf": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
+    "index.html": "c9fe3a6e7d468b87575df89d6419f10e6efc7f620527b3f307f0aaf8d030fc14",
+    "locale-catalog.json": "6c4cf73ffa1be09c7e4697ac2901bb2b889d98469d5f1d37cc4639355b77d683",
+    "materials/leather-alpha-02.webp": "87584839901a314788780e79bc0d8be3b6fec0ab8d43245cb85701ee3253a596",
+    "materials/vellum-alpha-02.webp": "527f3fa49aa6a69a112b4962655ae41b1146e4f05e978811de992aabaf8cf17f"
+  },
+  "build_bytes": 1100506,
+  "files": [
+    {
+      "path": "assets/index-D58Tz2R7.js",
+      "bytes": 33486,
+      "sha256": "0df478bcf3016f9a5367c48b3e4e7a1b690f6276abc32453a82b8495e43049e7"
+    },
+    {
+      "path": "assets/index-D8-Ke2le.css",
+      "bytes": 8046,
+      "sha256": "94c2516331489f235f8632215ecfbb957ffdd73bb6ee0eeca9c2df552a7dfa36"
+    },
+    {
+      "path": "build-info.json",
+      "bytes": 445,
+      "sha256": "15502e591fe1f1046cbe25b36921baa6d36a8293f19e785adbe4529b2e89b910"
+    },
+    {
+      "path": "favicon.svg",
+      "bytes": 298,
+      "sha256": "0e9e5cc3f3c34e7256fc146d4e78fbf6148e79d7259f785f3caf7355eda7355d"
+    },
+    {
+      "path": "fonts/OFL.txt",
+      "bytes": 4385,
+      "sha256": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b"
+    },
+    {
+      "path": "fonts/caveat.ttf",
+      "bytes": 403648,
+      "sha256": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988"
+    },
+    {
+      "path": "index.html",
+      "bytes": 739,
+      "sha256": "c9fe3a6e7d468b87575df89d6419f10e6efc7f620527b3f307f0aaf8d030fc14"
+    },
+    {
+      "path": "locale-catalog.json",
+      "bytes": 265,
+      "sha256": "6c4cf73ffa1be09c7e4697ac2901bb2b889d98469d5f1d37cc4639355b77d683"
+    },
+    {
+      "path": "materials/leather-alpha-02.webp",
+      "bytes": 421368,
+      "sha256": "87584839901a314788780e79bc0d8be3b6fec0ab8d43245cb85701ee3253a596"
+    },
+    {
+      "path": "materials/vellum-alpha-02.webp",
+      "bytes": 227826,
+      "sha256": "527f3fa49aa6a69a112b4962655ae41b1146e4f05e978811de992aabaf8cf17f"
+    }
+  ]
+}

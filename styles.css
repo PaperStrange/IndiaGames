@@ -345,3 +345,8 @@ button, a, td, th { overflow-wrap: anywhere; }
 .ink-plan-links { display: flex; gap: 8px 22px; flex-wrap: wrap; }
 .ink-plan-links a { display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; font-weight: 600; }
 @media (max-width: 560px) { .ink-redesign { padding: 18px; } }
+
+/* The playable build is the primary action on each development card. */
+.project-links a.play-link { display: flex; align-items: center; justify-content: space-between; flex-basis: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--accent); background: var(--accent); color: #fff; text-decoration: none; }
+.project-links a.play-link:hover { filter: brightness(.92); }
+.project-links a.play-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }

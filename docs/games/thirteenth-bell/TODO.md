@@ -1,5 +1,12 @@
 # The Thirteenth Bell — Mina-route experiment and human handoff
 
+## Current iteration · December 2
+
+**TB-26 is active:** Preview and revise Contrast costs, then commit; surface the witnessed crossing and next-loop intervention, preserving Original. [The settled four-game plan](../../redesign-2026-12-02/PLAN.md) records the owner’s implementation authorization and [PR34’s review](../../redesign-2026-12-02/PR34-REVIEW.md) separates useful observations from unsupported conclusions. This development iteration proceeds in parallel with human preparation. Historical completed cards retain their original scope; they do not verify this changed build.
+
+The source integrator owns rules, narrative and accessible interaction; independent QA owns complete exported-build journeys and recovery; the dashboard integrator owns pinned inventories and public links. Human players/reviewers assess motivation, understandable consequences, language quality and actual devices. [The new handoff](../../redesign-2026-12-02/HUMAN-HANDOFF.md) separates formative feedback from official qualification.
+
+
 **Current milestone · TB-23/24 completed:** Three-language development and browser verification are complete. [Current evidence and weekend handoff](../../multilingual-engineering-2026-11-06/README.md). Fluent review, physical devices and human release qualification remain pending.
 
 **Previous engineering milestone · November 6:** **TB-22 completed.** Branch CI passed; 0.1.0 unchanged. [Acceptance and evidence](../../technical-freeze-2026-11-06/README.md) bind the actual workflow to reviewed source. Candidate freeze and human/design/release gates remain separate.

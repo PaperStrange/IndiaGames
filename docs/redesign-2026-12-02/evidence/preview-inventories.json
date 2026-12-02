@@ -1,0 +1,65 @@
+{
+  "observed_at": "2026-12-02T05:19:39.120Z",
+  "method": "Independent complete byte inventories and metadata parity; no gameplay or human claim",
+  "public_base": null,
+  "preserved": [
+    "data/releases.json",
+    "development/toms-notebook/0.1.0/favicon.svg",
+    "development/toms-notebook/0.1.0/build-info.json",
+    "development/toms-notebook/0.1.0/index.html",
+    "development/toms-notebook/0.1.0/locale-catalog.json",
+    "development/toms-notebook/0.1.0/assets/index-CieFw0qD.css",
+    "development/toms-notebook/0.1.0/assets/index-fCLrQG-e.js",
+    "development/toms-notebook/0.1.0/fonts/OFL.txt",
+    "development/toms-notebook/0.1.0/fonts/caveat.ttf",
+    "development/toms-notebook/0.1.0/materials/vellum-alpha-02.webp",
+    "development/toms-notebook/0.1.0/materials/leather-alpha-02.webp"
+  ],
+  "games": [
+    {
+      "lane": "memorable",
+      "game": "small-hours",
+      "version": "0.3.0",
+      "path": "development/small-hours/0.3.0/",
+      "source_commit": "c84f3c0e9d5644536bac3f2bdce416db73dd8d16",
+      "files": 12,
+      "bytes": 132240,
+      "inventory_sha256": "68891e51915049c5ac2cd13c2ddd2a14aae1e6a31dd89ebc04e8b996e5168395",
+      "public_verified": []
+    },
+    {
+      "lane": "vivid",
+      "game": "keepers-frame",
+      "version": "0.3.0",
+      "path": "development/keepers-frame/0.3.0/",
+      "source_commit": "41c6835fdb78b5aee17a14b52c0f8724afdf9d73",
+      "files": 16,
+      "bytes": 1471860,
+      "inventory_sha256": "7e9455efc12fbf5e8da04a54e5cefe4bb67a7e0ce3d8823e83ef9a7b3f61b7a6",
+      "public_verified": []
+    },
+    {
+      "lane": "bell",
+      "game": "thirteenth-bell",
+      "version": "0.3.0",
+      "path": "development/thirteenth-bell/0.3.0/",
+      "source_commit": "83e62fc417b6263660374ec3dded7a73a69c648e",
+      "files": 2,
+      "bytes": 309117,
+      "inventory_sha256": "8777c9a4f5d1a0f6b0738cd6e6499397c8f83268624a89d5dc899bae9544a66e",
+      "public_verified": []
+    },
+    {
+      "lane": "notebook",
+      "game": "toms-notebook",
+      "version": "0.2.0",
+      "path": "development/toms-notebook/0.2.0/",
+      "source_commit": "bcfecea8ab0a48daed3bd6275bf38daf3099c464",
+      "files": 10,
+      "bytes": 1100506,
+      "inventory_sha256": "546ca7e382396f68b9da6b09fc05e62fa932be7679f3badcd71659099b01ab7a",
+      "public_verified": []
+    }
+  ],
+  "errors": []
+}

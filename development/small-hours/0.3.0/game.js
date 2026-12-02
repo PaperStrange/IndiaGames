@@ -1,0 +1,147 @@
+import { fresh, begin, choose, seal, sealLine, keepsakeSvg, escapeHtml as h, contribute, arrange, testAssembly, sealAssembly, editObject } from './state.js';
+import { view, pageParts } from './views.js';
+import { createCountdown } from './countdown.js';
+import { message, readPreference, savePreference, resolveLocale, LOCALES, limitText, graphemes } from './locales.js';
+let state = fresh();
+const app = document.querySelector('#app');
+const preference = readPreference(() => window.localStorage);
+let locale = resolveLocale({ saved: preference.locale, languages: navigator.languages });
+let preferenceAvailable = preference.available;
+let composing = false;
+const date = new Date();
+const dateLabel = () => new Intl.DateTimeFormat(locale, { month: 'long', day: 'numeric', year: 'numeric' }).format(date);
+const t = (key, values) => message(locale, key, values);
+const countdown = createCountdown({
+  onTick: remaining => { app.querySelector('#timer').textContent = `0:${String(remaining).padStart(2, '0')}`; },
+  onFinish: () => { app.querySelector('#timer-status').textContent = t('timer.finished'); },
+});
+function renderPage() {
+  document.documentElement.lang = locale;
+  document.title = t('page.title');
+  document.querySelector('meta[name="description"]').content = t('page.description');
+  const parts = pageParts(locale);
+  document.querySelector('.topbar').innerHTML = parts.header;
+  document.querySelector('.site-footer').innerHTML = parts.footer;
+  document.querySelector('#about').innerHTML = parts.about;
+  document.querySelector('#about-button').addEventListener('click', () => document.querySelector('#about').showModal());
+}
+function render(focus = true) {
+  countdown.cancel();
+  composing = false;
+  app.innerHTML = view(state, dateLabel(), locale, preferenceAvailable);
+  if (focus) {
+    const heading = app.querySelector('h1');
+    heading?.setAttribute('tabindex', '-1');
+    heading?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+}
+function go(step) { state = { ...state, step }; render(); }
+function erase() { state = fresh(); render(); }
+function confirmEnd() {
+  // The dialog covers the current step. Cancel leaves it untouched.
+  const dialog = document.createElement('dialog');
+  dialog.innerHTML = `<p class="eyebrow">${h(t('end.tag'))}</p><h2>${h(t('end.title'))}</h2><p>${h(t('end.explain'))}</p><div class="dialog-actions"><button class="secondary" data-cancel>${h(t('end.cancel'))}</button><button class="primary" data-confirm>${h(t('end.button'))}</button></div>`;
+  document.body.append(dialog);
+  dialog.addEventListener('close', () => dialog.remove());
+  dialog.querySelector('[data-cancel]').onclick = () => dialog.close();
+  dialog.querySelector('[data-confirm]').onclick = () => { dialog.close(); erase(); };
+  dialog.showModal();
+}
+function startTimer(button) {
+  if (!countdown.start()) return;
+  button.disabled = true;
+  button.textContent = t('timer.running');
+}
+function download() {
+  const context = document.createElement('canvas').getContext('2d');
+  const measure = context ? (text, size, font) => { context.font = `${size}px ${font}`; return context.measureText(text).width; } : undefined;
+  const blob = new Blob([keepsakeSvg(state, dateLabel(), locale, measure)], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url; link.download = `small-hours-${state.mode === 'solo' ? 'rehearsal-' : ''}keepsake.svg`;
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  document.querySelector('#download-status').textContent = t('keepsake.downloaded');
+}
+app.addEventListener('click', event => {
+  const button = event.target.closest('[data-action]');
+  if (!button || button.disabled) return;
+  const action = button.dataset.action;
+  if (action === 'end') return confirmEnd();
+  if (action.startsWith('start-') && ['start-pair','start-solo'].includes(action)) { state = begin(state, action === 'start-solo' ? 'solo' : 'pair'); return render(); }
+  if (action === 'scene' && state.step === 'scene') { state = { ...state, sceneIndex: Number(button.dataset.index) }; render(false); app.querySelector(`[data-index="${state.sceneIndex}"]`).focus({preventScroll:true}); return; }
+  const transitions = { 'start-scene': ['scene','build-a'], 'ready-build-b': ['pass-build-b','build-b'], 'ready-a': ['pass-a','choose-a'], 'ready-b': ['pass-b','choose-b'], 'reveal': ['together','reveal'], 'action': ['reveal','action'], 'write': ['action','pass-write-a'], 'ready-write-a': ['pass-write-a','write-a'], 'ready-write-b': ['pass-write-b','write-b'] };
+  if (transitions[action] && state.step === transitions[action][0]) return go(transitions[action][1]);
+  if (action === 'example-object' && ['build-a','build-b'].includes(state.step) && !composing) { const field = app.querySelector('#object-name'); field.value = t(`workshop.object.${state.step === 'build-a' ? 'a' : 'b'}`); updateWriting(field); field.focus(); return; }
+  if (action === 'contribute' && !composing) { const next = contribute(state, app.querySelector('#object-name')?.value || ''); if (next !== state) { state = next; render(); } return; }
+  if (action === 'edit-object') { state = editObject(state, Number(button.dataset.person)); return render(); }
+  if (action === 'cancel-object' && state.editing && !composing) { state = { ...state, step: 'assemble', editing: false }; return render(); }
+  if (action === 'arrange') return positionObject(button.dataset.position, `[data-action="arrange"][data-position="${button.dataset.position}"]`);
+  if (action === 'test-invention') { state = testAssembly(state); render(false); app.querySelector('[data-action="test-invention"]')?.focus({preventScroll:true}); return; }
+  if (action === 'seal-invention') { const next = sealAssembly(state); if (next !== state) { state = next; render(); } return; }
+  if (action === 'revise-invention' && ['action','keepsake'].includes(state.step)) { state = { ...state, assemblyReturn: state.step, step: 'assemble', assembled: false, tested: false }; return render(); }
+  if (action === 'start-mystery' && state.step === 'action') { state = { ...state, step: 'pass-a', answers: [null,null], choice: null, guess: null }; return render(); }
+  if (['choose','guess'].includes(action)) {
+    state = choose(state, action === 'choose' ? 'choice' : 'guess', button.dataset.id);
+    const selector = `[data-action="${action}"][data-id="${button.dataset.id}"]`;
+    render(false); app.querySelector(selector)?.focus({ preventScroll: true }); return;
+  }
+  if (action === 'seal') { const next = seal(state); if (next !== state) { state = next; render(); } return; }
+  if (action === 'seal-line') { if (composing) return; state = sealLine(state, app.querySelector('#memory')?.value || '', locale); return render(); }
+  if (action === 'timer' && state.step === 'action') return startTimer(button);
+  if (action === 'download' && state.step === 'keepsake') return download();
+  if (action === 'swap' && state.step === 'action') { state = begin(state, state.mode); return render(); }
+  if (action === 'again' && state.step === 'keepsake') { const mode = state.mode; const nextScene = (state.sceneIndex + 1) % 3; state = { ...begin(state, mode), sceneIndex: nextScene }; render(); }
+});
+function updateWriting(field) {
+  const object = field.id === 'object-name', maximum = object ? 40 : 120;
+  if (!composing) {
+    const limited = limitText(field.value, maximum);
+    if (limited !== field.value) { const start = field.selectionStart, end = field.selectionEnd; field.value = limited; field.setSelectionRange(Math.min(start, limited.length), Math.min(end, limited.length)); }
+  }
+  document.querySelector(object ? '#object-count' : '#char-count').textContent = t(object ? 'workshop.counter' : 'write.counter', {count: graphemes(field.value).length});
+  if (object) app.querySelector('[data-action="contribute"]').disabled = composing || !field.value.trim();
+}
+const writingField = element => ['memory','object-name'].includes(element.id);
+app.addEventListener('compositionstart', event => { if (writingField(event.target)) { composing = true; app.querySelector(event.target.id === 'memory' ? '[data-action="seal-line"]' : '[data-action="contribute"]').disabled = true; } });
+app.addEventListener('compositionend', event => { if (writingField(event.target)) { composing = false; updateWriting(event.target); if (event.target.id === 'memory') app.querySelector('[data-action="seal-line"]').disabled = false; } });
+app.addEventListener('input', event => { if (writingField(event.target)) updateWriting(event.target); });
+function positionObject(position, selector = '#moving-object') {
+  state = arrange(state, position); render(false); app.querySelector(selector)?.focus({preventScroll:true});
+}
+app.addEventListener('keydown', event => {
+  if (event.target.id !== 'moving-object') return;
+  const positions = {ArrowUp:'over',ArrowRight:'beside',ArrowDown:'under',ArrowLeft:'over',Home:'over',End:'under'};
+  if (positions[event.key]) { event.preventDefault(); positionObject(positions[event.key]); }
+});
+let drag = null;
+app.addEventListener('pointerdown', event => {
+  const token = event.target.closest('#moving-object');
+  if (!token || (event.pointerType === 'mouse' && event.button !== 0)) return;
+  drag = {id:event.pointerId, token, x:event.clientX, y:event.clientY}; token.setPointerCapture(event.pointerId); token.classList.add('dragging');
+});
+app.addEventListener('pointermove', event => {
+  if (drag?.id !== event.pointerId) return;
+  drag.token.style.translate = `${event.clientX - drag.x}px ${event.clientY - drag.y}px`;
+});
+function finishDrag(event) {
+  if (drag?.id !== event.pointerId) return;
+  const token = drag.token; token.style.translate = ''; token.classList.remove('dragging'); drag = null;
+  if (token.hasPointerCapture(event.pointerId)) token.releasePointerCapture(event.pointerId);
+  if (event.type === 'pointercancel') return;
+  const target = [...app.querySelectorAll('.drop-spot')].find(spot => { const r = spot.getBoundingClientRect(); return event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom; });
+  if (target) positionObject(target.dataset.position);
+}
+app.addEventListener('pointerup', finishDrag);
+app.addEventListener('pointercancel', finishDrag);
+app.addEventListener('change', event => {
+  if (event.target.id !== 'language' || state.step !== 'home' || !LOCALES.includes(event.target.value)) return;
+  locale = event.target.value;
+  preferenceAvailable = savePreference(() => window.localStorage, locale);
+  renderPage(); render(false); app.querySelector('#language').focus();
+});
+// Never retain private DOM in the browser's back-forward cache.
+window.addEventListener('pagehide', () => { state = fresh(); countdown.cancel(); app.replaceChildren(); });
+window.addEventListener('pageshow', event => { if (event.persisted) render(); });
+renderPage(); render(false);

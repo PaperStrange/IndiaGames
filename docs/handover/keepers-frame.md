@@ -1,0 +1,121 @@
+# Vivid — standalone next-agent handover prompt
+
+You are continuing **Vivid / Keeper’s Frame**, one game lane in [`PaperStrange/IndiaGames`](https://github.com/PaperStrange/IndiaGames). Read this prompt and the pinned repository evidence before making changes. Do not infer human approval, a deployed route, or current branch state from an earlier success report.
+
+## Ownership and current identity
+
+- Default branch `main`: studio dashboard, versioned development previews, shared handover and release records.
+- Canonical game branch: `vivid-2.5d-photo-game`. Keep Vivid source work here or in an isolated review branch/worktree derived from its latest remote tip. Other games have separate owners/branches.
+- Source package: `vivid-2.5d-photo-game/play`, technical game ID `keepers-frame`, development version **0.3.0**.
+- Tested runtime commit: **`8eb9aa5622f9c0cbd7bbcb18d68546e0ace77b2c`**.
+- Reviewed documentation/evidence HEAD: **`41c6835fdb78b5aee17a14b52c0f8724afdf9d73`**. Both commits were pushed normally; their runtime subtree diff is empty.
+- Intended public entry: **https://paperstrange.github.io/IndiaGames/development/keepers-frame/0.3.0/**. Append `#iona` or `#mara` for an individual story; `?lang=ja#iona`, `?lang=zh-Hans#mara`, and `?flat=1#iona` select a language or flat mode. Verify the live response and visible version yourself; the coordinator records final publication separately.
+- Export inventory SHA256: **`7e9455efc12fbf5e8da04a54e5cefe4bb67a7e0ce3d8823e83ef9a7b3f61b7a6`**. There are **16 files / 1,471,860 bytes**.
+- Export `index.html` SHA256: **`e1c7dddf13b6e8602bdcdec099142b746fbba983a045a6188aebbb6e2e92ac21`**.
+- Historical **0.1.4** candidate remains frozen on `master`, with its existing human gates. Version 0.3.0 is a development experiment, not an approved official release. Do not overwrite any previous candidate or preview version.
+
+First inspect status, existing worktrees and remote changes. Fetch current `main`, `master` and `vivid-2.5d-photo-game`; compare the remote tip with the pinned commits above. Preserve unrelated work and newer commits. Do not force-push, hard-reset a shared checkout or assume the named evidence HEAD is still the latest branch tip. Inspect all applicable `AGENTS.md` instructions before editing.
+
+## What this build actually does
+
+**Iona — A Place for the Promise:** the harbour is a live diagram connected to the story reducer. The player reads route/signal marks, aims the lamp and sends a signal. A wrong western bearing moves the ferry towards the shoals, where it anchors safely; an unrecognised rhythm leaves it holding at a buoy. Re-aiming changes the beam without retroactively changing the previously sent signal or ferry position. Correct signalling brings the ferry home. A clearly labelled earlier-watch recollection shows the lamp repair; it does not move today’s ferry backwards through time. Existing private letter/public dedication decisions, permission history, return placement and old legacy publication truth remain intact.
+
+**Mara — The Unfinished Postcard:** inspect three objects and align the drawings, then arrange the resulting workshop. Select the worktable or tea bench and a destination; occupied positions swap. Rehearse visitor access. A blocked doorway or a stored worktable prevents opening. Changing the plan invalidates the earlier rehearsal. A window worktable prompts chair repair; a window tea bench supports gathering; setting the bench aside permits a larger pram repair. Open the viable rehearsed room, return later, and revise without erasing the story. This replaces the old interpretation-only ending with consequential spatial decisions.
+
+The complete action list and direct diagram buttons express the same semantic events. No required drag, sound, simultaneous input, timer or fine motor precision was added. The live diagram is available with flat illustration, reduced motion and WebGL fallback. English, Japanese and Simplified Chinese share semantic rules and saves; new translations remain drafts.
+
+## Architecture and extension constraints
+
+Read these paths on the canonical game branch (`src/` paths are relative to `vivid-2.5d-photo-game/play`):
+
+- `vivid-2.5d-photo-game/play/src/stories/README.md`: flexible story/cast contract and live stage extension.
+- `src/stories/iona/index.js` and `src/stories/iona/stage.js`: Iona rules, saved last signal and pack-authored harbour geometry.
+- `src/stories/mara/index.js` and `src/stories/mara/room.js`: furniture rules, visitor outcomes, viability and pack-authored workshop geometry.
+- Each pack’s `catalogs.js` and `content.js`: complete-message resources and replaceable cast metadata.
+- `src/renderers/tableau.js`: generic presentation adapter, locally authored SVG silhouettes and accessible spatial buttons. It must not infer outcomes or know character names.
+- `src/app.js`, `src/runtime/validate.js`, `src/runtime/session.js`: shared input, schema validation and independent story/profile storage.
+
+Both stories now use content revision 2/save version 2. Migration accepts validated version 1 saves. Older Mara endings preserve the prior interpretation without pretending the player already arranged the workshop; they can begin a new arrangement visit. Iona legacy archive saves still acknowledge that the old original letter was published. Damaged/future saves remain protected until explicit recovery; blocked storage allows temporary play. Keep these guarantees, protagonist replacement and locale equivalence when extending mechanics. The historical `src/rules.js`/`src/content.js` are not the shipped story engine.
+
+## Reproduce engineering checks
+
+Use Node≥22.12 (the checked environment and branch CI used Node24.19.0), npm and installed Chromium. Install dependencies with the committed lockfile; never commit `node_modules`, browser profiles or caches. Linux browser harnesses expect Chromium at `/usr/bin/chromium`; most accept `CHROMIUM_PATH`, while `test/tableau-browser.mjs` currently uses that explicit Linux executable path. Adapt only the harness executable configuration when using another machine, recording the change.
+
+From `vivid-2.5d-photo-game/play`:
+
+```sh
+npm ci
+npm test
+npm run build
+node --test scripts/check-build-version.test.mjs
+```
+
+In a separate terminal, serve the exact built artifact:
+
+```sh
+npm run preview
+```
+
+Then run visible browser journeys against its normal port:
+
+```sh
+GAME_URL=http://127.0.0.1:8112/ npm run test:browser
+GAME_URL=http://127.0.0.1:8112/ npm run test:browser:tableau
+npm run test:browser:locales
+```
+
+The locale harness serves its own exact `dist`, including nested routes. `EVIDENCE_DIR` redirects iteration/tableau evidence; `VIVID_QA_ROOT` redirects locale evidence. Give each attempt a new output directory and preserve failures. Test a changed export again; do not transfer prior-build passes to new bytes. Do not open the Vite source with `file://`, and do not claim a push is necessary to build or play locally.
+
+## Evidence already established
+
+At the pinned runtime, local checks passed **73 unit cases**, **7 version-guard cases**, **16 broad browser observations**, **13 locale/device/storage/fallback cases**, and **3 direct-diagram touch/revision journeys**. Independent QA passed **9 full Iona+Mara journeys** across three locales and desktop/phone/tablet viewport forms, plus **1 direct-stage counterfactual/reload case**. Independent reducer review passed **366 additional migration checkpoints**. These are automated engineering observations, not participant evidence.
+
+Dedicated Vivid branch CI passed on the exact runtime: https://github.com/PaperStrange/IndiaGames/actions/runs/46812746738. It checks locked install, rules, localized build and invalid-version guards; it does not run the browser journeys or qualify physical devices.
+
+Failures and corrections matter:
+
+- First Japanese 390px workshop captures showed destination/furniture labels overlapping. Target-size assertions alone missed it. Separate rows, a taller stage and direct spatial touch journeys fixed and rechecked this.
+- Old test assertions expected the interpretation-only ending and save version 1. They were replaced with actual layout/rehearsal/opening, migration and revision assertions; malformed and impossible states remain rejected.
+- Incomplete offline dependency cache and sandbox socket/subprocess denials were environment failures. Locked online installation and appropriately scoped execution succeeded; TLS was not disabled.
+- A review of main integration found dotted version image filenames rejected by the dashboard’s strict image validator. The coordinator renamed hub assets with hyphens. It also separated current development feedback links from historical frozen-candidate study packets. These were hub corrections, not runtime changes.
+
+Authoritative game-branch evidence, relative to repository root:
+
+- `docs/gamejam/redesign-2026-12-02/README.md` — design, actual sequence, criticism and limits.
+- `docs/gamejam/redesign-2026-12-02/QA.md` — independent checks, CI and screenshot provenance.
+- `docs/gamejam/redesign-2026-12-02/export-inventory.json` — every exported file hash, runtime identity and inventory digest.
+- `docs/gamejam/redesign-2026-12-02/HUMAN-PLAY-RECORD.md` — blank private-session template.
+- `docs/gamejam/redesign-2026-12-02/evidence/vivid-harbour.png` — actual exported harbour capture.
+- `docs/gamejam/redesign-2026-12-02/evidence/vivid-workshop.png` — actual exported workshop capture.
+
+Find shared coordination on `main` under `docs/redesign-2026-12-02/`, `docs/games/keepers-frame/`, `data/source-manifest.json` and `data/hub-presentation.json`. Preserve dated earlier records. PR34 was reviewed and closed without merge; its suggestions are hypotheses, not accepted research facts.
+
+## Next design work and human handoff
+
+Do not add more prose, daily retention features or extra characters merely to expand scope. First inspect new feedback and personally exercise the current visible UI, distinguishing engineering play from a fresh participant’s experience. Plan the next bounded change before implementing it.
+
+The three original product questions remain hypotheses:
+
+1. **Why play?** Changing a small person’s world may make care tangible. Observe whether a player states a reason to help, forms an intention and wants another turn.
+2. **How differentiate?** The signal/recollection/private-memory sequence and movable/rehearsed workshop should require different judgments. Observe actual differences in play, not only distinct story prose.
+3. **What distinctive experience?** A portrait/place responds visibly and remembers the player’s consequential intervention. Ask what changed, what they would revise and what the returning world remembers. Do not infer attachment or retention from completion.
+
+The owner cited *What Remains of Edith Finch* as a narrative-method reference. Keep mechanics tied to character intent and the flexible cast/story packs; distinguish firsthand play, criticism and design inference when using that reference.
+
+Remaining questions include whether Mara’s alignment prelude is still too mechanical, whether the live diagrams feel like inhabited worlds rather than abstract boxes, whether visible failures support discovery without instructions giving away the answer, and whether Iona’s timeline/privacy decisions remain clear. Test these through recorded journeys and criticism from player, designer, artist/narrative, operator, accessibility and localization perspectives.
+
+For human sessions, collect a consented anonymous participant code, exact URL/version/hash, locale, actual device/model, OS/browser/version, input, prior familiarity and assistance. Record expectation → action → visible consequence → reaction, including confusion, abandonment and reload. Keep raw participant data private. Do not seed solved saves or coach before recording an unprompted attempt. Separate Iona and Mara evidence. Fluent review for en/ja/zh-Hans and physical desktop web/phone/tablet checks remain outstanding; automation does not fill these cells.
+
+## Sync, publication and release boundaries
+
+Commit coherent Vivid source/test/documentation changes, push at reviewable milestones and verify the remote SHA. Notify the main integrator of the exact runtime SHA, evidence HEAD, full export inventory, failed/passed checks and selected genuine screenshots. Use a new version for changed published bytes. Update the per-game main TODO and dashboard through the coordinator; do not overwrite another agent’s lane or copy source into a frozen candidate.
+
+`master` is the human playtest staging branch. Official promotion to `main` requires the repository’s exact-build human protocol and independent human approval. All three languages are required for a released game; incomplete games defer. Preserve the existing separate Iona/Mara cohort requirements and do not adopt unmerged draft policy through game content or metadata. November 20 has passed; do not claim a retroactive launch or invent an approved new date.
+
+Allowance may be unavailable to an agent. Say so rather than guessing. If a visible allowance meter or the user reports remaining allowance below 5%, stop new work at a safe boundary, save completed work, unfinished checks, branch/commit state, remote verification and exact restart commands, then wait.
+
+## Shared policy and publication record
+
+Read the current default-main [release policy](../RELEASE-POLICY.md), [development delivery record](../redesign-2026-12-02/README.md) and [human handoff](../redesign-2026-12-02/HUMAN-HANDOFF.md). [PR #17](https://github.com/PaperStrange/IndiaGames/pull/17) remains a draft, not adopted policy. This prompt and public development availability do not waive human criteria or adopt that draft. Effective main protection was still absent in the December 2 API readback; administrative release preparation remains open.
+
+The coordinator will record post-deployment verification in the delivery record. Do not treat a prepared path or local browser pass as proof of the live site.

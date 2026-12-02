@@ -5,106 +5,106 @@
   "projects": [
     {
       "lane": "memorable",
-      "promise": "Make a small shared memory, together.",
-      "next_action": "Study shared creation, surprise and a reason to keep the result.",
+      "promise": "Two objects. One surprising shared scene.",
+      "next_action": "Try a real pair; watch who changes the result.",
       "image": {
-        "src": "assets/hub/small-hours-opening.png",
-        "alt": "Small Hours opening screen with a moonlit window, two cups and a shared postcard.",
-        "caption": "Opening screen · automated capture, 5 Oct 2026",
+        "src": "assets/hub/small-hours-redesign-0-3-0.png",
+        "alt": "A shared Small Hours scene with Blue umbrella and Red kite contributions joined into a bridge after a tested spatial arrangement.",
+        "caption": "0.3.0 · actual scripted play · 2 Dec 2026",
         "kind": "automated_game_capture",
-        "width": 1440,
-        "height": 1062,
-        "bytes": 131915,
-        "source_commit": "b9953cd01e95a32c631f8fb6bce9eb72c176d1e4",
-        "source_path": "memorable-moments-game/docs/evidence/01-desktop-home.png",
-        "source_url": "https://github.com/PaperStrange/IndiaGames/blob/b9953cd01e95a32c631f8fb6bce9eb72c176d1e4/memorable-moments-game/docs/evidence/01-desktop-home.png",
-        "sha256": "b88ae8d49eb69f173ec333c3cad8b6365118481c861a3c182e4ee37d7592b2a6",
+        "width": 633,
+        "height": 444,
+        "bytes": 22514,
+        "source_commit": "c84f3c0e9d5644536bac3f2bdce416db73dd8d16",
+        "source_path": "docs/gamejam/redesign-2026-12-02/evidence/small-hours-workshop.png",
+        "source_url": "https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/evidence/small-hours-workshop.png",
+        "sha256": "c82fd492f5658117bdf5211690c317e5e18582f4622c60f8e34f089a4cd3e0bc",
         "captured_at": null,
-        "evidence_date_utc": "2026-10-05",
-        "preservation": "Byte-for-byte copy of the pinned repository file; no image edits."
+        "evidence_date_utc": "2026-12-02",
+        "preservation": "Byte-for-byte independent export capture; exact observation time in source evidence. Not human or physical-device evidence."
       },
       "questions": {
-        "why_play": "A short shared ritual may offer curiosity, mutual contribution and a keepsake.",
-        "differentiation": "Test whether each person recognizes their contribution in the shared result.",
-        "unique_experience": "A reveal leads into an activity both people create and may choose to keep."
+        "why_play": "A short shared making activity may offer mutual authorship and a keepsake.",
+        "differentiation": "A partner’s contribution changes the arrangement before a shared result is sealed.",
+        "unique_experience": "Test whether two people recognize their own contributions and value the resulting transformation."
       }
     },
     {
       "lane": "vivid",
-      "promise": "Two small worlds. Two ways to care.",
-      "next_action": "Study action-driven stories before revising the character loop.",
+      "promise": "Guide a ferry. Make room for a visitor.",
+      "next_action": "Compare the two stories’ actions and consequences.",
       "image": {
-        "src": "assets/hub/vivid-iona-opening.png",
-        "alt": "Vivid opening scene with harbour keeper Iona beside a lamp inside a wooden frame.",
-        "caption": "Iona’s opening scene · automated capture, 27 Oct 2026",
+        "src": "assets/hub/vivid-redesign-0-3-0.png",
+        "alt": "Mara’s workshop after moving the worktable beside the window: the entrance is clear, a visitor repairs a chair and tea remains along the wall.",
+        "caption": "0.3.0 · a revised workshop after actual scripted play · 2 Dec 2026",
         "kind": "automated_game_capture",
-        "width": 1280,
-        "height": 1165,
-        "bytes": 897287,
-        "source_commit": "a63834557de0a8132ce5355c0d50858e200a3914",
-        "source_path": "docs/gamejam/milestone-2026-10-27/launch-evidence/iona-nested-launch.png",
-        "source_url": "https://github.com/PaperStrange/IndiaGames/blob/a63834557de0a8132ce5355c0d50858e200a3914/docs/gamejam/milestone-2026-10-27/launch-evidence/iona-nested-launch.png",
-        "sha256": "befb61b8eaff29115ee1b8447f4ffc8646edf883ad6af23e2abcee4b678da75b",
+        "width": 739,
+        "height": 478,
+        "bytes": 274686,
+        "source_commit": "41c6835fdb78b5aee17a14b52c0f8724afdf9d73",
+        "source_path": "docs/gamejam/redesign-2026-12-02/evidence/vivid-workshop.png",
+        "source_url": "https://github.com/PaperStrange/IndiaGames/blob/41c6835fdb78b5aee17a14b52c0f8724afdf9d73/docs/gamejam/redesign-2026-12-02/evidence/vivid-workshop.png",
+        "sha256": "d1966b42d521f801ef21993ef9c394eee43409fabf8ba73a3be3e9a56169bcad",
         "captured_at": null,
-        "evidence_date_utc": "2026-10-27",
-        "preservation": "Byte-for-byte copy of the pinned repository file; no image edits."
+        "evidence_date_utc": "2026-12-02",
+        "preservation": "Byte-for-byte independent export capture; exact observation time in source provenance report. Not human or physical-device evidence."
       },
       "questions": {
-        "why_play": "Caring for a small world may make an authored consequence feel personal.",
-        "differentiation": "Test whether each character calls for a meaningfully different action and consequence.",
-        "unique_experience": "A remembered promise and aligned sketches are candidate hooks; owner-reported feedback says the character-reading loop still feels flat."
+        "why_play": "Changing a small world may make care feel tangible.",
+        "differentiation": "The harbour signal and movable workshop ask for different interventions.",
+        "unique_experience": "Test whether the changed world and remembered arrangement feel personal enough to revisit."
       }
     },
     {
       "lane": "bell",
-      "promise": "Learn the town. Change an outcome.",
-      "next_action": "Study readable goals, learning from failure and consequential planning.",
+      "promise": "Remember the crossing. Change tomorrow.",
+      "next_action": "Observe an unaided return and intervention.",
       "image": {
-        "src": "assets/hub/bell-town-map.webp",
-        "alt": "Illustrated town map with six districts surrounding a clock marked Dawn, Noon, Dusk and Midnight.",
-        "caption": "Original in-game town map",
-        "kind": "in_game_artwork",
-        "width": 1920,
-        "height": 1280,
-        "bytes": 1012200,
-        "source_commit": "fce070bd9ee3006f0a017b9c33ee11f5b5133657",
-        "source_path": "assets/images/town-map.webp",
-        "source_url": "https://github.com/PaperStrange/IndiaGames/blob/fce070bd9ee3006f0a017b9c33ee11f5b5133657/assets/images/town-map.webp",
-        "sha256": "7a45fe2d201ef823702840983a76c20b743a1b98d9624fa2aa3b7098c3eead45",
-        "captured_at": null,
-        "evidence_date_utc": null,
-        "preservation": "Byte-for-byte copy of the pinned repository file; no image edits."
+        "src": "assets/hub/bell-redesign-0-3-0.png",
+        "alt": "Bell’s Loop 2 town at Noon, with Mina and her crate sheltered after the player prepared a side passage.",
+        "caption": "0.3.0 · changed crossing after actual scripted play · 2 Dec 2026",
+        "kind": "automated_game_capture",
+        "width": 804,
+        "height": 536,
+        "bytes": 165966,
+        "source_commit": "83e62fc417b6263660374ec3dded7a73a69c648e",
+        "source_path": "docs/gamejam/redesign-2026-12-02/evidence/bell-map.png",
+        "source_url": "https://github.com/PaperStrange/IndiaGames/blob/83e62fc417b6263660374ec3dded7a73a69c648e/docs/gamejam/redesign-2026-12-02/evidence/bell-map.png",
+        "sha256": "c148109cd4353dd7cdec4a84beb1374832104c7792f0d6d4be49798e258a3633",
+        "captured_at": "2026-12-02T04:48:44.355Z",
+        "evidence_date_utc": "2026-12-02",
+        "preservation": "Byte-for-byte capture of exact exported runtime; not human or physical-device evidence."
       },
       "questions": {
-        "why_play": "Recognizing a repeated event may turn uncertainty into an achievable plan.",
-        "differentiation": "Test whether learned causes support new actions with readable costs and consequences.",
-        "unique_experience": "Knowledge survives the loop and makes a later intervention possible."
+        "why_play": "Understanding a repeated event may create anticipation and a plan.",
+        "differentiation": "Revisable costs and remembered causes support deliberate time-loop decisions.",
+        "unique_experience": "Test whether witnessing Mina’s crossing makes a later intervention feel earned."
       }
     },
     {
       "lane": "notebook",
-      "promise": "Make a mark. Discover what the ink can do.",
-      "next_action": "Finish remaining comparisons; resolve partial scopes.",
+      "promise": "Your ink carries water, shelters and opens paths.",
+      "next_action": "Observe finger drawing and repair without coaching.",
       "image": {
-        "src": "assets/hub/toms-notebook-opening.jpg",
-        "alt": "Borrowed Words opening exchange: a notebook asks which words the Keeper will send to the Correspondent.",
-        "caption": "0.1.0 comparison baseline · automated capture, 14 Nov 2026; not a redesigned build",
+        "src": "assets/hub/toms-notebook-redesign-0-2-0.png",
+        "alt": "Notebook ink routes water around a dark blot to a dry seed; the visible water path follows the player’s actual drawing.",
+        "caption": "0.2.0 · actual scripted play · 2 Dec 2026",
         "kind": "automated_game_capture",
-        "width": 1440,
-        "height": 1144,
-        "bytes": 222101,
-        "source_commit": "9330f88fd9960ce30f9de1490ccf4870e10cac1e",
-        "source_path": "docs/gamejam/notebook-game-2026-11-14/captures/en-desktop-opening.jpg",
-        "source_url": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/captures/en-desktop-opening.jpg",
-        "sha256": "cabf77668c3e6e4e8d2481c34e8c7eacd89f8cc37585486fea1bf3bf2e3ce307",
-        "captured_at": "2026-11-14T09:29:52.584Z",
-        "evidence_date_utc": "2026-11-14",
-        "preservation": "Byte-for-byte copy of the pinned Chromium151 capture; no image edits. Not human, physical-device or fluent-review evidence."
+        "width": 966,
+        "height": 599,
+        "bytes": 49654,
+        "source_commit": "bcfecea8ab0a48daed3bd6275bf38daf3099c464",
+        "source_path": "docs/gamejam/redesign-2026-12-02/evidence/notebook-water.png",
+        "source_url": "https://github.com/PaperStrange/IndiaGames/blob/bcfecea8ab0a48daed3bd6275bf38daf3099c464/docs/gamejam/redesign-2026-12-02/evidence/notebook-water.png",
+        "sha256": "b9d7fa1252899e58dc03cd116988af467210eae175c62e5eb507564b05377464",
+        "captured_at": null,
+        "evidence_date_utc": "2026-12-02",
+        "preservation": "Byte-for-byte independent export capture; exact observation time in source evidence. Not human or physical-device evidence."
       },
       "questions": {
-        "why_play": "Hypothesis: making, changing and recovering your own marks may support discovery, expression and growing skill.",
-        "differentiation": "Test whether stroke shape, placement, connections, timing or meaning creates understandable consequences beyond selecting an authored phrase.",
-        "unique_experience": "A persistent page absorbs and responds to the player’s own ink. Eight possible game systems remain alternatives; none is selected or verified."
+        "why_play": "Making and repairing marks may support discovery and expressive mastery.",
+        "differentiation": "Freehand geometry drives three distinct page rules, with recoverable edits.",
+        "unique_experience": "Test whether routing, enclosure and erasure feel like authorship rather than prescribed tracing."
       }
     }
   ]

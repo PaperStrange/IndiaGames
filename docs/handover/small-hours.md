@@ -1,0 +1,128 @@
+# Small Hours — standalone next-agent handover
+
+You are continuing **Small Hours / Memorable Moments** in `PaperStrange/IndiaGames`. Work from the repository and the evidence linked here; no previous chat or machine state is required. First inspect the current remote, read repository instructions, and present a bounded iteration plan before implementing new gameplay. Preserve other agents' work and do not force-push, delete branches or overwrite immutable evidence.
+
+## Exact baseline and ownership
+
+| Item | Pinned identity |
+|---|---|
+| Repository | https://github.com/PaperStrange/IndiaGames |
+| Canonical game branch | `memorable-moments-game` |
+| Game source | `memorable-moments-game/play/` |
+| Public preview route | https://paperstrange.github.io/IndiaGames/development/small-hours/0.3.0/ |
+| Development version | `0.3.0`; not an official release |
+| Runtime source commit | `02f78b80c6760922a7738530fd309aecfc03238b` |
+| Reviewed evidence/test HEAD | `c84f3c0e9d5644536bac3f2bdce416db73dd8d16` |
+| Export contract | Exactly 12 flat public files, 132240 bytes |
+| Export inventory SHA-256 | `68891e51915049c5ac2cd13c2ddd2a14aae1e6a31dd89ebc04e8b996e5168395` |
+| Selected capture | `docs/gamejam/redesign-2026-12-02/evidence/small-hours-workshop.png`; SHA-256 `c82fd492f5658117bdf5211690c317e5e18582f4622c60f8e34f089a4cd3e0bc` |
+| Frozen original study ZIP | `docs/gamejam/milestone-2026-10-27/small-hours-baseline.zip`; SHA-256 `64ebb3bdfd69b4a643a06817cc023754e94fc114c5a812fae6fb111af1ad2fd2` |
+
+The evidence/test HEAD changes no files under `memorable-moments-game/play/` relative to the runtime SHA. It adds reviewed documentation, the selected independent screenshot and a stronger touch-input observer. The canonical branch was pushed by fast-forward; verify its current remote tip before continuing because later work may exist.
+
+Authoritative records, pinned to the evidence commit:
+
+- [Design, evidence, human handoff and restart record](https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/README.md)
+- [Per-file export inventory and verification summary](https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/evidence/verification-summary.json)
+- [Touch-input negative controls and correction](https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/evidence/touch-input-controls.json)
+- [Preserved competitor synthesis](https://github.com/PaperStrange/IndiaGames/blob/main/docs/competitor-learning-2026-11-25/SYNTHESIS.md)
+- [PR #34, reviewed and closed without merge](https://github.com/PaperStrange/IndiaGames/pull/34)
+
+The preview route belongs to `main`/GitHub Pages. Inspect the latest dashboard's public verification record and visit the actual URL; local nested-mount success is not by itself public deployment proof. Root publication adds that final hosted evidence separately. Do not overwrite an already-published version's bytes for a new iteration.
+
+## Product and implemented loop
+
+This is a short, private, **local pass-and-play** browser toy for two people sharing one screen. No account, network room, remote partner, AI partner, camera or runtime dependency is supplied.
+
+A chooses a scene and contributes a real or imagined object. B adds another, then moves it above, beside or below A's object. The pair tests an authored consequence, revises either object/arrangement, and agrees on an invention. They can act it out together, add one optional memory each, and explicitly download a keepsake. The optional private choice/prediction/reveal route comes after the first shared construction. Revising the final invention preserves both memory lines.
+
+The existing scenes remain: pocket museum (lantern/bridge/lift), impossible postcard (signal/ferry/harbour), and pocket weather (canopy/windbreak/cradle). Their visible geometry, route and next activity vary. All three use the same placement grammar; do not overstate them as three independently validated interaction systems.
+
+**Behavior is selected by the scene and spatial relationship. Arbitrary object names affect labels and result prose, not material physics or semantic interpretation.** Both contributions are real authored input, but one operator can supply both. The complete solo rehearsal is correctly labelled and deliberately not punished with an incomplete card. Automation does not establish two-person cooperation, intimacy or enjoyment.
+
+Hypotheses to investigate: players might enjoy transforming another person's mundane object into a shared invention; a very short browser setup and a reversible joint decision may differentiate it; a keepsake that points to their actual decision may feel worth retaining. None is a proven market-exclusive experience or retention result. No daily streak/return mechanic was added.
+
+## Structure and invariants
+
+- `state.js`: contribution, placement, test and agreement rules; immutable transitions; escaped/grapheme-aware SVG.
+- `views.js`: scene stage, forms, courtesy curtains and keepsake; semantic IDs stay stable across locales.
+- `game.js`: delegated visible controls, keyboard/pointer/touch, composition lifecycle, download and memory-only session.
+- `messages.js`, `locales.js`, `locale-catalog.json`: complete EN/JA/zh-Hans catalogs. Japanese/Chinese copy is draft until fluent review.
+- `content.js`: existing scene definitions. `countdown.js`: independent optional timer. `style.css`: responsive normal-document layout.
+- `scripts/development-export.mjs`: strict 12-file committed-blob export. `verify-development-export.mjs`: two independent inventories and real HTTP root/nested checks.
+- `tests/`: pure rules/export/locale/timer tests, optional-flow browser suite, locale/SVG suite and workshop journeys. Keep test tools out of the shipped public directory.
+
+Objects are intentionally shared, capped at 40 grapheme clusters; memories at 120. Active IME composition must neither truncate nor submit. Private predictions never enter the SVG. Courtesy curtains are not secure storage. Only the language preference enters localStorage; writing/choices/objects are memory-only. Reload/End & forget clears the session. Revisions must invalidate a stale tested arrangement without discarding existing memories. Downloads need explicit agreement; never auto-upload player writing.
+
+## Reproduce from a clean environment
+
+Use an isolated checkout/worktree after inspecting existing worktrees and local edits. Fetch and compare the current remote; never reset a newer branch to this handover. For a standalone baseline reproduction, a separate clone is sufficient:
+
+```sh
+git clone --branch memorable-moments-game https://github.com/PaperStrange/IndiaGames.git indiagames-small-hours
+cd indiagames-small-hours
+git checkout --detach c84f3c0e9d5644536bac3f2bdce416db73dd8d16
+cd memorable-moments-game
+npm test
+```
+
+Requirements: the game package declares Node 18+, but the pinned Playwright 1.62.1 tooling requires Node 20+; use Node 24 for this complete verification setup (the recorded version). Python 3 and an installed Chromium are also needed. The recorded browser was Chromium 151.0.7922.173; a newly installed managed browser may differ, so record the actual version. Use user-owned tooling; no runtime dependencies or global installation is necessary. Set `PLAYWRIGHT_PATH` to that tooling's `node_modules/playwright` and `CHROMIUM_PATH` to the real installed executable. If using Playwright's managed browser, obtain its path with `chromium.executablePath()` from that tooling and set the environment variable. Preserve browser installation, TLS or network failures; do not disable certificate verification.
+
+One portable Bash setup for separate, user-owned browser tooling is:
+
+```sh
+small_hours_tools="$(mktemp -d)"
+npm install --prefix "$small_hours_tools" playwright@1.62.1
+export PLAYWRIGHT_PATH="$small_hours_tools/node_modules/playwright"
+"$small_hours_tools/node_modules/.bin/playwright" install chromium
+export CHROMIUM_PATH="$(node -e 'process.stdout.write(require(process.env.PLAYWRIGHT_PATH).chromium.executablePath())')"
+```
+
+Use a compatible installed browser instead when one is already available. If browser installation or system libraries are unavailable, retain the failed check and follow the environment's documented setup; do not invent a pass or silently weaken TLS/sandbox policy.
+
+From the repository root, serve **only** the public directory:
+
+```sh
+python3 -m http.server 8111 --bind 127.0.0.1 --directory memorable-moments-game/play
+```
+
+Open `http://127.0.0.1:8111/`. Do not use `file://` or expose private study records. From the game directory, point `PLAY_URL` at that URL and `EVIDENCE_DIR` at a **new external directory**, then run `npm run test:workshop`, `npm run test:locales` or `npm run test:browser` as appropriate. Do not reuse evidence directories.
+
+For exact committed-byte reproduction:
+
+```sh
+npm run verify:development -- --repo /absolute/path/to/indiagames-small-hours --commit 02f78b80c6760922a7738530fd309aecfc03238b --output /new/external/evidence-directory
+npm run export:development -- --repo /absolute/path/to/indiagames-small-hours --commit 02f78b80c6760922a7738530fd309aecfc03238b --output /new/external/export-directory
+```
+
+The source commit pins runtime bytes; runners come from the reviewed checkout. The updated workshop observer has 339 checks; the original full exact suite recorded 333 before the additional touch observer. Record runner hashes instead of silently treating those counts as the same run. A managed sandbox may require network/browser process capability even for local tests. The initial `spawnSync git EPERM` was environmental: the unchanged export tests passed with the normal capability. Do not weaken fail-closed export rules to hide it.
+
+Visible control path for independent checks: `start-pair` / `start-solo` → `start-scene` → `#object-name` and `contribute` (or `example-object`) → `ready-build-b` → second object and `contribute` → drag/tap `.drop-spot[data-position=over|beside|under]` or focus `#moving-object` and press arrow keys → `test-invention` → `seal-invention` → `write` → `ready-write-a` / `seal-line` → `ready-write-b` / `seal-line` → `download`. `revise-invention` works from the activity or final card; `edit-object[data-person=0|1]` edits either input. `start-mystery` is optional.
+
+## Recorded results, failures and boundaries
+
+- 27 pure/unit/export checks passed.
+- Immutable runtime: root and nested mounts each passed 33 optional-flow,236 locale/SVG and333 workshop checks. Three timer cases/nine checks passed, including actual 45-second expiry. Two independent export inventories and served-file hashes matched.
+- Added paced-touch workshop observer passed 9 journeys/339 checks against unchanged runtime. It paces motion itself 40ms between moves with normal timestamps, then uses the first subsequent native tap with no post-release delay or retry.
+- Independent preview matrix passed 12/12: nine paired-role simulations over three locales and three viewport classes, plus three phone solo rehearsals. Another reviewer passed 63 checks over three locales for gates, privacy, synthetic IME/cancel, long mixed-script/emoji input, revision and actual SVG geometry.
+- Real defects found and corrected: narrow stage intrinsic-width overflow, extended keepsake overflow/rotation, and final traveler/seed paths hidden behind labels. Their original failed attempts were retained.
+- **Do not report a repaired gameplay touch bug.** The first rapid-CDP gesture observer consumed a subsequent tap even on a static plain button with no game code. Coherent timestamps and paced real motion passed the original build. The tentative production change was discarded. This is an observer/browser emulation finding, with negative-control evidence retained.
+- No source-branch GitHub Actions workflows exist, so branch CI is not configured. Do not label it green. Main publication checks are separate.
+- No physical-device, real OS IME, fluent translation, distinct-human pair, enjoyment, retention or official release approval was established by this automation.
+
+## Next plan and human handoff
+
+1. Verify the hosted exact version and review new issues/human submissions before deciding a change. Preserve the old runtime and study ZIP. Criticize evidence separately as player, systems/narrative designer, art/interaction designer and operator.
+2. Observe fresh actual pairs now; do not wait for a large recruitment cohort before formative design learning. Note first purposeful action, the player's reason in their own words, who initiates/changes/vetoes, whether the consequence is understood, whether they revise and whether they freely want to retain or replay. Offer a genuine stop. One person enacting both roles cannot close these questions.
+3. Test whether the arbitrary names feel like mere decoration. If so, plan a bounded comparison in which A chooses an explicit object affordance and B must transform it, or compare a different shared construction. Do not claim NLP/physics or add accounts, daily prompts or decorative buttons as a substitute for this evidence. Preserve easy recovery and nonpunitive rehearsal.
+4. Get fluent EN/JA/zh-Hans review and actual desktop-web/phone/tablet input, layout, orientation, IME and SVG-opening observations. All three languages are mandatory for each officially released game; incomplete games defer.
+5. For each human result, retain exact URL/version/source SHA, locale, date, pseudonymous participant roles, actual hardware/OS/browser, original actions, assistance, stop point, issues/reproduction and optional consented artifacts. Separate raw observations from interpretation and separate pair sessions from rehearsal. Do not silently rewrite historical provenance.
+6. Update this game's branch and main dashboard through the coordinated team. Human game release remains `master` staging → manual human playtest against the current approved criteria → explicit approval → official `main` version/release-note link. Development preview publication does not bypass those gates. November20 has passed; do not invent a new release deadline or denominator.
+
+The owner's allowance rule persists: if a visible Codex allowance drops below 5%, stop new work at a safe boundary, checkpoint completed work/unfinished checks/exact restart steps and wait. If allowance is not visible, say so rather than infer it. The last agent could not see allowance.
+
+## Shared policy and publication record
+
+Read the current default-main [release policy](../RELEASE-POLICY.md), [development delivery record](../redesign-2026-12-02/README.md) and [human handoff](../redesign-2026-12-02/HUMAN-HANDOFF.md). [PR #17](https://github.com/PaperStrange/IndiaGames/pull/17) remains a draft, not adopted policy. This prompt and public development availability do not waive human criteria or adopt that draft. Effective main protection was still absent in the December 2 API readback; administrative release preparation remains open.
+
+The coordinator will record post-deployment verification in the delivery record. Do not treat a prepared path or local browser pass as proof of the live site.

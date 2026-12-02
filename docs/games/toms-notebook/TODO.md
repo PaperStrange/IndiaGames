@@ -1,5 +1,14 @@
 # Tom’s Notebook — ink redesign and preserved baseline
 
+## Current iteration · December 2
+
+**TN-15 is active:** Use freehand geometry to route water, protect a sprout and erase a moth passage; preserve recovery and original private product. [The settled four-game plan](../../redesign-2026-12-02/PLAN.md) records the owner’s implementation authorization and [PR34’s review](../../redesign-2026-12-02/PR34-REVIEW.md) separates useful observations from unsupported conclusions. This development iteration proceeds in parallel with human preparation. Historical completed cards retain their original scope; they do not verify this changed build.
+
+The source integrator owns rules, narrative and accessible interaction; independent QA owns complete exported-build journeys and recovery; the dashboard integrator owns pinned inventories and public links. Human players/reviewers assess motivation, understandable consequences, language quality and actual devices. [The new handoff](../../redesign-2026-12-02/HUMAN-HANDOFF.md) separates formative feedback from official qualification.
+
+TN-15 is an explicitly authorized exploratory build. It does not complete TN-12 research, TN-13 controlled comparison or TN-14 core selection. The eight-family matrix and missing comparisons remain open; the three folios are hypotheses to test.
+
+
 ## Current direction · updated November 25
 
 Keep the original product’s freehand writing, pressure-aware strokes, erasing, fading and recoverable originals. Build gameplay around consequences of the player’s marks. The existing phrase-selection game remains **0.1.0, a comparison baseline**; it is not the selected future design. The private product remains separate.

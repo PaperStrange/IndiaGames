@@ -329,9 +329,10 @@
     "technical_implementation_authorized": false,
     "plan_settled": true,
     "progress_evidence": [
-      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/competitor-learning-2026-11-25/README.md"
+      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/competitor-learning-2026-11-25/README.md",
+      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PR34-REVIEW.md"
     ],
-    "progress_summary": "November 25: four of seven planned titles attempted; partial Sandspiel/ADOFAI scopes and three remaining titles keep this task incomplete."
+    "progress_summary": "December 2: five of seven planned titles have bounded attempts after reviewing PR34; Draw a Stickman web Episode 2 is distinct from paid EPIC 2. Line Rider and Universal Paperclips remain unplayed; partial scopes remain incomplete."
   },
   {
     "id": "TN-13",
@@ -380,5 +381,32 @@
     "focus": "Ink redesign / evidence before selection",
     "technical_implementation_authorized": false,
     "plan_settled": true
+  },
+  {
+    "id": "TN-15",
+    "lane": "notebook",
+    "perspective": "Gameplay / interaction / delivery",
+    "priority": "P0",
+    "status": "active",
+    "owner_role": "Game integrator + independent preview QA",
+    "title": "Build and publish an exploratory ink game",
+    "deliverable": "Use freehand geometry to route water, protect a sprout and erase a moth passage; preserve recovery and original private product.",
+    "acceptance_criteria": [
+      "Use freehand geometry to route water, protect a sprout and erase a moth passage; preserve recovery and original private product.",
+      "Complete meaningful visible journeys and failure/recovery checks in en/ja/zh-Hans; test keyboard, touch and desktop/phone/tablet viewports without claiming physical-device qualification.",
+      "Publish exact committed build under a versioned development route; verify full inventory and deployed gameplay; preserve frozen baselines and human release gates.",
+      "Store a standalone next-agent handover prompt for this game on default main, including exact identities, tested scope, commands, unfinished work and release boundaries."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/games/toms-notebook/TODO.md",
+    "human_participants_required": false,
+    "completion_evidence": [],
+    "technical_implementation_authorized": true,
+    "authorization_date_utc": "2026-12-02",
+    "plan_settled": true,
+    "progress_summary": "Exact source/export and independent gameplay checks passed. Standalone handover prepared; dashboard publication and actual HTTPS checks remain before completion.",
+    "progress_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/README.md"
+    ]
   }
 ]
