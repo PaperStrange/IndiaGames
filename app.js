@@ -116,7 +116,7 @@ function renderProjects() {
     code.setAttribute('aria-label', `View source for ${LANE_NAMES[lane]} on GitHub`);
     links.append(setup, code);
     if (source.development_preview_path) {
-      const play = link(source.development_preview_label || 'Play development ↗', './' + source.development_preview_path + (source.development_preview_query || ''));
+      const play = link(source.development_preview_label || 'Play development ↗', './' + source.development_preview_path + (source.development_preview_query || ''), 'play-link');
       play.setAttribute('aria-label', `${LANE_NAMES[lane]}: ${source.development_preview_label || 'Play development'}, not an official release`);
       links.prepend(play);
     }

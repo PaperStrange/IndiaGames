@@ -1,5 +1,10 @@
 # Team workflow
 
+## Current iteration · December 2
+
+The owner authorized four gameplay redesigns and persistent public development previews after closing PR34 without merging. Follow the [settled plan](redesign-2026-12-02/PLAN.md). Four integrators own separate canonical game worktrees; independent QA tests exact exports; the dashboard integrator publishes pinned development builds after review and checks. The earlier “pilot before Small Hours implementation” and research-first sequencing below describe historical plans; the current instruction authorizes bounded engineering trials while those human/research questions stay open. No official release gate is waived.
+
+
 ## Current engineering milestone · November 6
 
 The selected export and branch-CI engineering milestone is complete; the owner instructed the team to finish it without waiting for recruitment. [The current milestone](technical-freeze-2026-11-06/README.md) separates engineering acceptance, candidate freeze and human release gates; the [completed cleanup](iteration-2026-11-06/README.md) remains historical evidence. One integrator owns each game’s changes; independent review and appropriate actual checks precede integration. Frozen study artifacts and historical evidence remain preserved.

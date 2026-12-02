@@ -465,7 +465,7 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
   }
 
   // Invalid new-lane metadata must fail visibly before links or coverage are rendered.
-  for (const fault of ['missing-notebook-language-row', 'unsafe-preview-path']) {
+  for (const fault of ['missing-notebook-language-row', 'unsafe-preview-path', 'wrong-game-preview', 'unsafe-preview-query']) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
     const page = await context.newPage(); activePage = page; watch(page, fault);
     let malformed = true;
@@ -473,6 +473,8 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       if (!malformed) { await route.continue(); return; }
       const broken = structuredClone(manifest);
       if (fault === 'missing-notebook-language-row') broken.release_preparation.engineering = broken.release_preparation.engineering.filter(row => row.lane !== 'notebook');
+      else if (fault === 'wrong-game-preview') broken.sources.find(source => source.lane === 'vivid').development_preview_path = 'development/small-hours/0.3.0/';
+      else if (fault === 'unsafe-preview-query') broken.sources.find(source => source.lane === 'bell').development_preview_query = '?redirect=https://example.com';
       else {
         const notebook = broken.sources.find(source => source.lane === 'notebook');
         notebook.development_preview_path = 'development/toms-notebook/../../other/';
@@ -489,7 +491,7 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
     await ready(page);
     assert.equal(await page.locator('#project-grid .project-card').count(), laneIds.length);
     assert.equal(await page.locator('#localization-rows tr').count(), laneIds.length);
-    report.extra_scenarios.push({ id: fault, status: 'pass', result: 'Invalid fourth-game metadata was rejected before rendering; retry restored all four lanes.' });
+    report.extra_scenarios.push({ id: fault, status: 'pass', result: 'Invalid language or preview metadata was rejected before rendering; retry restored all four lanes.' });
     await context.close(); activePage = null;
   }
 

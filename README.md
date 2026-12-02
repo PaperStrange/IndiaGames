@@ -4,20 +4,20 @@
 
 The **Overview** combines real game images, playtest readiness and the November timeline. The **Team board** keeps the historical tasks and dated readiness follow-ups, filters and acceptance details available without a long wall of cards. These are development views; no game has an approved official release yet.
 
-| Game | Experience being tested | Current artifact | Human work still required |
+| Game | New interaction | Development version | Human follow-up |
 |---|---|---|---|
-| **Small Hours** · Memorable Moments | Two people make a brief shared activity their own. | Three-language development export verified; frozen study baseline retained | Six pairs |
-| **Vivid** · formerly Keeper’s Frame | Two stories express meaning through different actions. | 0.2.0 multilingual development verified; frozen 0.1.4 retained | Six people per story, in separate cohorts |
-| **The Thirteenth Bell** | Understanding a repeated event enables a meaningful intervention. | 0.2.0 multilingual development verified; frozen 0.1.0 retained | Six people, balanced comparison order |
-| **Tom’s Notebook · ink redesign** | Preserve original ink and discover gameplay through the player’s own marks; research in progress. | [0.1.0 comparison baseline](https://paperstrange.github.io/IndiaGames/development/toms-notebook/0.1.0/) retained; redesign not built | Revised core needs fitting study criteria and new exact-build evidence |
+| **Small Hours** · Memorable Moments | Contribute objects, transform an arrangement together, retain the shared result. | 0.3.0 · build and verification underway | Independent pair contributions, comfort and keepsake value |
+| **Vivid** · Keeper’s Frame | Guide Iona’s ferry; arrange Mara’s workshop and repair blocked visitor paths. | 0.3.0 · build and verification underway | Motivation, different story actions, understandable consequences |
+| **The Thirteenth Bell** | Preview/revise costs; remember a crossing and change a later outcome. | 0.3.0 · build and verification underway | Unaided causal learning, timing and deliberate choices |
+| **Tom’s Notebook** · The Margin Garden | Draw water routes and shelters; erase a passage for a moth. | 0.2.0 · build and verification underway | Finger drawing, expressive freedom, readable failures and recovery |
 
-[Per-game checklists, recording templates and launch plans](docs/launch/2026-11-20/README.md#game-packets) include exact-artifact setup. **Development previews on main: 1/4 — Notebook 0.1.0.** Frozen candidates and repository source links are separate artifacts; a source link is not a browser play button.
+The [December 2 plan](docs/redesign-2026-12-02/PLAN.md) follows the independent [PR34 review](docs/redesign-2026-12-02/PR34-REVIEW.md). PR34 was **closed without merging**. Its useful captured observations inform bounded experiments; unsupported cooperation, coverage and retention conclusions are not adopted. New source work stays in one canonical branch per game; main hosts exact versioned development exports after verification.
 
-The [November 14 engineering baseline](docs/four-game-release-2026-11-14/README.md) completed 61 of 94 cards. The [November 15 ink review and plan](docs/notebook-ink-redesign-2026-11-15/README.md) adds four separate tasks: **62 of 98 historical task deliverables remain complete**. This is not a measure of fun or release readiness. TN-11 records the completed review and planning package; TN-12 research remains unfinished and three experiments remain conditional. The original 84 task contracts remain unchanged; TN-01–08 retain their completed evidence, including [verified 0.1.0 publication](https://github.com/PaperStrange/IndiaGames/pull/20#issuecomment-6879729181).
+[Human handoff and recording template](docs/redesign-2026-12-02/HUMAN-HANDOFF.md) cover formative journeys, fluent review and actual devices. The [older Notebook 0.1.0](https://paperstrange.github.io/IndiaGames/development/toms-notebook/0.1.0/) and frozen candidates remain preserved. Draft translations and automated viewport tests do not establish human qualification. All three languages and independent approval remain mandatory for any official release; incomplete games defer.
 
-[Your four-game result handoff](docs/four-game-release-2026-11-14/HUMAN-HANDOFF.md) covers original sessions, reviewers, actual hardware and protocol decisions. Fluent review and physical-device qualification remain pending; the old phrase-choice protocol does not automatically qualify an ink redesign. [Draft PR #17](https://github.com/PaperStrange/IndiaGames/pull/17) is not adopted policy. Each release still requires all three languages and independent human approval; incomplete games defer.
+The board retains the historical 98 cards and adds four implementation/publication cards. The original 84 task contracts are unchanged. TN-12 research remains unfinished; the new ink game is an authorized experiment, not completed TN-13 comparison or validated core selection. [Draft PR17](https://github.com/PaperStrange/IndiaGames/pull/17) remains unadopted.
 
-## Research before the next redesign · November 25
+## Earlier firsthand research · November 25
 
 The [six-title research round](docs/competitor-learning-2026-11-25/README.md) has **six filed attempts** (five substantive gameplay journeys; ADOFAI calibration/menu only): Townscaper, Sandspiel, shapez, Celeste Classic, A Dance of Fire and Ice and Sort the Court. The records compare actual journeys with user reviews and discussions before revised game implementation. Ratings guide selection; incomplete routes and repeated studies keep their limits.
 
@@ -27,7 +27,7 @@ The [six-title research round](docs/competitor-learning-2026-11-25/README.md) ha
 | Repetitive story loop, especially Vivid’s character reading | How does the player's action change the situation and invite another turn? |
 | Ordinary interactions and insufficient online previews | Which actions create distinctive consequences, and how easily can a player reach the build? |
 
-These complaints are reported by the owner; they are not a quantified participant survey. No new game implementation or release qualification is claimed by this research update.
+These complaints are reported by the owner; they are not a quantified participant survey. That dated research update made no implementation or release-qualification claim; December 2 development work is tracked separately above.
 
 ## November 20 target — passed, qualification pending
 
