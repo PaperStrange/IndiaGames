@@ -140,7 +140,7 @@
       },
       "current_design_plan": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PLAN.md",
       "current_design_status": "development_preview_live_verified",
-      "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/HUMAN-HANDOFF.md",
+      "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/session-pack/README.md",
       "development_version": "0.3.0",
       "development_preview_path": "development/small-hours/0.3.0/",
       "development_preview_label": "Play 0.3.0 development ↗",
@@ -173,7 +173,8 @@
         "report": "docs/redesign-2026-12-02/evidence/public-small-hours-pr35.json",
         "publication_document": "docs/redesign-2026-12-02/PUBLICATION.md",
         "human_qualification": false
-      }
+      },
+      "prior_development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/HUMAN-HANDOFF.md"
     },
     {
       "lane": "vivid",
@@ -411,7 +412,7 @@
         "conclusion": "success",
         "scope": "Vivid units, build and version guards; browser/human checks separate."
       },
-      "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/HUMAN-HANDOFF.md",
+      "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/session-pack/README.md",
       "development_publication": {
         "verified_date_utc": "2026-12-02",
         "main_commit": "4b68132d32920edeab8216298d87b6e844036aaa",
@@ -419,7 +420,8 @@
         "report": "docs/redesign-2026-12-02/evidence/public-vivid-pr35.json",
         "publication_document": "docs/redesign-2026-12-02/PUBLICATION.md",
         "human_qualification": false
-      }
+      },
+      "prior_development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/HUMAN-HANDOFF.md"
     },
     {
       "lane": "bell",
@@ -562,7 +564,7 @@
         "conclusion": "success",
         "scope": "Bell engineering checks; browser and human qualification are separate."
       },
-      "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/HUMAN-HANDOFF.md",
+      "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/session-pack/README.md",
       "development_publication": {
         "verified_date_utc": "2026-12-02",
         "main_commit": "4b68132d32920edeab8216298d87b6e844036aaa",
@@ -570,7 +572,8 @@
         "report": "docs/redesign-2026-12-02/evidence/public-bell-pr35.json",
         "publication_document": "docs/redesign-2026-12-02/PUBLICATION.md",
         "human_qualification": false
-      }
+      },
+      "prior_development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/HUMAN-HANDOFF.md"
     },
     {
       "lane": "notebook",
@@ -677,7 +680,7 @@
         "milestone_summary": "Original freehand, erasure, fading and recovery remain design requirements. Four of seven planned titles have attempt records, with partial scopes disclosed. No comparative experiment or redesigned core built; 0.1.0 remains the comparison baseline.",
         "technical_readiness_label": "Three-engine technical pass"
       },
-      "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/HUMAN-HANDOFF.md",
+      "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/session-pack/README.md",
       "implementation_commit": "aef25380a6730d7b2aa9e447c9b6ddbf78e11ec8",
       "branch_ci": {
         "runtime_run": "https://github.com/PaperStrange/IndiaGames/actions/runs/46815421838",
@@ -693,7 +696,8 @@
         "report": "docs/redesign-2026-12-02/evidence/public-notebook-pr35.json",
         "publication_document": "docs/redesign-2026-12-02/PUBLICATION.md",
         "human_qualification": false
-      }
+      },
+      "prior_development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/HUMAN-HANDOFF.md"
     }
   ],
   "research": {
@@ -1625,6 +1629,8 @@
         "selection": "TBD",
         "focus": "expressive drawing, multiple solutions and repair"
       }
-    ]
+    ],
+    "human_packet": "docs/next-iteration-2026-12-02/session-pack/README.md",
+    "packet_status": "prepared_independently_reviewed_unbooked"
   }
 }

@@ -1,6 +1,6 @@
 # Evidence-led next iteration · December 2
 
-[Authorized plan / TBD](PLAN.md) · [Four standalone handovers](../handover/README.md) · [Current playable dashboard](https://paperstrange.github.io/IndiaGames/)
+[First-session packet](session-pack/README.md) · [Owner’s short list](session-pack/OWNER-TODO.md) · [Download templates](human-session-pack.zip) · [Authorized plan / TBD](PLAN.md) · [Four standalone handovers](../handover/README.md) · [Current playable dashboard](https://paperstrange.github.io/IndiaGames/)
 
 The four previous development previews remain published and byte-preserved. This iteration investigates comprehension, meaningful action and voluntary continuation through targeted agent play and a small fresh-human formative batch. Agent investigations are active; no new human session, booking or next gameplay selection is claimed.
 
@@ -10,6 +10,10 @@ The four previous development previews remain published and byte-preserved. This
 | Vivid | Varied narrative verbs / legible consequences | Does each character feel different to play? | Agent investigation active; fresh sessions unbooked |
 | Bell | Cause learning / readable planning | Does remembered information guide deliberate action? | Agent investigation active; fresh sessions unbooked |
 | Notebook | Line Rider / Universal Paperclips and ink alternatives | Do marks support expressive discovery and satisfying repair? | Agent investigation active; fresh sessions unbooked |
+
+## Ready for the first human record
+
+The independently reviewed packet contains one short observer form, optional language/device addendum,20 unbooked planning slots,36 unobserved coverage cells and the four exact published build identities. Start with one available session; people do not need to compute hashes or fill release JSON. Keep identifying originals restricted and share only consented deidentified summaries publicly. [Packet verification](evidence/packet-review.json).
 
 ## Boundaries and open decisions
 
