@@ -1,5 +1,6 @@
 # Tom’s Notebook · ink redesign review and research plan
 
+**December 2 update:** the owner authorized an exploratory ink-first implementation after reviewing PR #34. See [Margin Garden 0.2.0](../redesign-2026-12-02/README.md). The research below remains an incomplete historical plan; the build does not complete TN-12 or validate a final core.
 **Status: source review complete; research plan prepared; seven new market sessions and three experiments not started.** This is a planning delivery dated November 15, 2026. No redesigned game, human qualification or new gameplay result is claimed.
 
 The owner’s revised brief is to **preserve the original product’s ink interaction and develop richer play through it**. Authored phrase selection is no longer the foundation for the next game. Explore several mechanical directions before choosing one; a change of story alone does not satisfy the brief.

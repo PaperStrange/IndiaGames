@@ -2,7 +2,7 @@
 
 [Review](README.md) · [Market plan](MARKET-PLAN.md) · [Observation template](OBSERVATION-TEMPLATE.md)
 
-**All eight directions are untested hypotheses. No favorite or implementation is selected.** These are alternatives for comparison, not eight features for one game. The shared foundation is authored ink, material response and recoverable originals.
+**Original November 15 planning baseline:** all eight directions were untested hypotheses; none was selected then. The December 2 exploratory update is below. These are alternatives for comparison, not eight features for one game. The shared foundation is authored ink, material response and recoverable originals.
 
 | Family | Dominant player action and proposed goal | Why ink matters | Experiment that could reject it |
 |---|---|---|---|
@@ -61,3 +61,29 @@ Complete this after market observation. Choose different dominant actions and pr
 An experiment should remain worth manipulating when explanatory story text is removed, while allowing narrative to enrich its actions. This is a question to test, not a universal rule that text cannot be gameplay. Compare observed comprehension and voluntary experimentation with the intended experience; human enjoyment requires human evidence. Select, combine cautiously, revise or reject only after recording contrary results.
 
 Selection does not authorize official release. A changed mechanic needs an appropriate adopted human protocol and exact-build language/device qualification. The earlier 0.1.0 proposed ≥4/6 completion-and-causal-explanation criterion is not silently transferred to the redesigned game.
+
+
+## December 2 exploratory update
+
+The owner authorized a bounded ink-first build after review and closure of PR #34 without merge. This is a selected **experiment**, not a selected/validated final core. Remaining TN-12 comparisons and fresh human baselines stay open.
+
+| Family | Current evidence judgment | Scope and contrary evidence | Build decision |
+|---|---|---|---|
+| Material experimentation | Supported for a bounded trial; player understanding unresolved | Nov25 Sandspiel showed material response and repair, but unmatched conditions and slow rendering limit comparison | Folio1: connected ink carries water; a connected blot diverts it |
+| Construction and motion | Supported for a bounded trial; expressive value unresolved | Nov25 Townscaper erasure changed structure, with targeting errors. PR34 Draw a Stickman web EP2 is not paid EPIC | Folio3: remove ink to open space; preserve/repair the seed bank |
+| Living page ecology | Unresolved | Shapez supports changing causal problems, not attachment, return or ecology; no next-day Notebook observation | Retained folios are persistence only, not an ecology or retention claim |
+| Graphic programming | Supported analogy, unresolved Notebook fit | Shapez levels1–3 offered learned routing; later repetition is a counterpoint in reviews | No operator graph implemented |
+| Rhythm and choreography | Unresolved/challenged by input uncertainty | ADOFAI entry/partial evidence and absent audio assessment cannot select a rhythm system | Deferred; no audio or latency claim |
+| Restoration and investigation | Unresolved inference suitable for testing | Repair in Sandspiel/Townscaper informs a revision hypothesis, not a tested restoration genre conclusion | Folio2: close an enclosure, observe leaks and repair; it is not semantic reconstruction |
+| Learning companion | Unresolved | No tested shared mark vocabulary or reliable semantic recognition | No OCR/provider or keyword puzzles |
+| Ink workshop/economy | Unresolved | Universal Paperclips including next-day return remains unfinished | No economy or daily-retention loop |
+
+The actual earlier attempts are filed in [the pinned Nov25 synthesis](https://github.com/PaperStrange/IndiaGames/blob/f7bf48fdb2737e685c895190b52b5ab421672753/docs/competitor-learning-2026-11-25/SYNTHESIS.md). Draw a Stickman observations were reviewed from PR #34; its proposal was not merged or treated as acceptance evidence.
+
+| Experiment | Observable uncertainty | Small complete activity | Human contrary evidence to seek |
+|---|---|---|---|
+| Material | Can a player predict where water will go from their own line? | Draw → release → see stop/spill → erase/re-route → seed grows | Moves randomly, cannot explain why a blot diverts, follows facilitator route |
+| Enclosure/restoration | Does the same ink gesture support a different spatial intention? | Enclose both shoots → inspect leak → repair → protect them | Repeats channel action, perceives arbitrary precision or dislikes enclosing |
+| Constructive erasure | Does deletion feel like making a new possibility? | Cut both bramble walls → preserve bank → observe moth path → revise | Erases indiscriminately, cannot explain consequence, bank rule feels punitive |
+
+No human pass/kill threshold is retroactively invented. The [new handoff](../redesign-2026-12-02/HUMAN-HANDOFF.md) collects formative evidence; existing exact-build language/device and human release gates remain separate. Original product fade is deferred, with marks always visible during causal reasoning. Lines, enclosures and erasure remain experimental until people use and criticize them.

@@ -1,0 +1,286 @@
+{
+  "observed_at": "2026-12-02T05:09:13.593Z",
+  "method": "Independent Chromium visible-UI automation, not human enjoyment, fluent review or physical-device qualification",
+  "base": "local nested /IndiaGames/ route",
+  "builds": {
+    "notebook": {
+      "directory": "/workspace/indiagames-redesign-2026-12-02/exports/notebook/build",
+      "files": {
+        "assets/index-D58Tz2R7.js": "0df478bcf3016f9a5367c48b3e4e7a1b690f6276abc32453a82b8495e43049e7",
+        "assets/index-D8-Ke2le.css": "94c2516331489f235f8632215ecfbb957ffdd73bb6ee0eeca9c2df552a7dfa36",
+        "build-info.json": "15502e591fe1f1046cbe25b36921baa6d36a8293f19e785adbe4529b2e89b910",
+        "favicon.svg": "0e9e5cc3f3c34e7256fc146d4e78fbf6148e79d7259f785f3caf7355eda7355d",
+        "fonts/OFL.txt": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b",
+        "fonts/caveat.ttf": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
+        "index.html": "c9fe3a6e7d468b87575df89d6419f10e6efc7f620527b3f307f0aaf8d030fc14",
+        "locale-catalog.json": "6c4cf73ffa1be09c7e4697ac2901bb2b889d98469d5f1d37cc4639355b77d683",
+        "materials/leather-alpha-02.webp": "87584839901a314788780e79bc0d8be3b6fec0ab8d43245cb85701ee3253a596",
+        "materials/vellum-alpha-02.webp": "527f3fa49aa6a69a112b4962655ae41b1146e4f05e978811de992aabaf8cf17f"
+      },
+      "inventory_sha256": "546ca7e382396f68b9da6b09fc05e62fa932be7679f3badcd71659099b01ab7a"
+    }
+  },
+  "cases": [
+    {
+      "id": "notebook-en-desktop",
+      "lane": "notebook",
+      "locale": "en",
+      "viewport": "desktop",
+      "touch": false,
+      "observations": [
+        "A drawn straight channel reaches the blot; first Test activation reports spill.",
+        "An open ink boundary leaves the sprouts exposed; closing it shelters them. Erasing a gap breaks protection; drawing a repair restores it.",
+        "Erased two bramble corridors to free the moth. Damaging the bank produces distinct failure; Undo restores the usable corridor.",
+        "Completed and retained three actual marked folios; opted-in save restores the last page and its solvable marks."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-en-desktop-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-en-desktop-water-recovered.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-water.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-en-desktop-shelter-repaired.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-en-desktop-moth-free.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-ink-page.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-en-desktop-three-page-ending.png"
+      ],
+      "input": "mouse strokes and pointer buttons",
+      "status": "pass"
+    },
+    {
+      "id": "notebook-en-phone",
+      "lane": "notebook",
+      "locale": "en",
+      "viewport": "phone",
+      "touch": true,
+      "observations": [
+        "A drawn straight channel reaches the blot; first Test activation reports spill.",
+        "An open ink boundary leaves the sprouts exposed; closing it shelters them. Erasing a gap breaks protection; drawing a repair restores it.",
+        "Erased two bramble corridors to free the moth. Damaging the bank produces distinct failure; Undo restores the usable corridor.",
+        "Completed and retained three actual marked folios; opted-in save restores the last page and its solvable marks."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-en-phone-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-en-phone-water-recovered.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-en-phone-shelter-repaired.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-en-phone-moth-free.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-en-phone-three-page-ending.png"
+      ],
+      "input": "genuine touch strokes plus first tap",
+      "status": "pass"
+    },
+    {
+      "id": "notebook-en-tablet",
+      "lane": "notebook",
+      "locale": "en",
+      "viewport": "tablet",
+      "touch": true,
+      "observations": [
+        "A drawn straight channel reaches the blot; first Test activation reports spill.",
+        "An open ink boundary leaves the sprouts exposed; closing it shelters them. Erasing a gap breaks protection; drawing a repair restores it.",
+        "Erased two bramble corridors to free the moth. Damaging the bank produces distinct failure; Undo restores the usable corridor.",
+        "Completed and retained three actual marked folios; opted-in save restores the last page and its solvable marks."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-en-tablet-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-en-tablet-water-recovered.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-en-tablet-shelter-repaired.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-en-tablet-moth-free.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-en-tablet-three-page-ending.png"
+      ],
+      "input": "mouse strokes and pointer buttons",
+      "status": "pass"
+    },
+    {
+      "id": "notebook-ja-desktop",
+      "lane": "notebook",
+      "locale": "ja",
+      "viewport": "desktop",
+      "touch": false,
+      "observations": [
+        "A drawn straight channel reaches the blot; first Test activation reports spill.",
+        "An open ink boundary leaves the sprouts exposed; closing it shelters them. Erasing a gap breaks protection; drawing a repair restores it.",
+        "Erased two bramble corridors to free the moth. Damaging the bank produces distinct failure; Undo restores the usable corridor.",
+        "Completed and retained three actual marked folios; opted-in save restores the last page and its solvable marks."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-ja-desktop-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-ja-desktop-water-recovered.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-ja-desktop-shelter-repaired.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-ja-desktop-moth-free.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-ja-desktop-three-page-ending.png"
+      ],
+      "input": "mouse strokes and pointer buttons",
+      "status": "pass"
+    },
+    {
+      "id": "notebook-ja-phone",
+      "lane": "notebook",
+      "locale": "ja",
+      "viewport": "phone",
+      "touch": true,
+      "observations": [
+        "A drawn straight channel reaches the blot; first Test activation reports spill.",
+        "An open ink boundary leaves the sprouts exposed; closing it shelters them. Erasing a gap breaks protection; drawing a repair restores it.",
+        "Erased two bramble corridors to free the moth. Damaging the bank produces distinct failure; Undo restores the usable corridor.",
+        "Completed and retained three actual marked folios; opted-in save restores the last page and its solvable marks."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-ja-phone-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-ja-phone-water-recovered.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-ja-phone-shelter-repaired.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-ja-phone-moth-free.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-ja-phone-three-page-ending.png"
+      ],
+      "input": "genuine touch strokes plus first tap",
+      "status": "pass"
+    },
+    {
+      "id": "notebook-ja-tablet",
+      "lane": "notebook",
+      "locale": "ja",
+      "viewport": "tablet",
+      "touch": true,
+      "observations": [
+        "A drawn straight channel reaches the blot; first Test activation reports spill.",
+        "An open ink boundary leaves the sprouts exposed; closing it shelters them. Erasing a gap breaks protection; drawing a repair restores it.",
+        "Erased two bramble corridors to free the moth. Damaging the bank produces distinct failure; Undo restores the usable corridor.",
+        "Completed and retained three actual marked folios; opted-in save restores the last page and its solvable marks."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-ja-tablet-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-ja-tablet-water-recovered.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-ja-tablet-shelter-repaired.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-ja-tablet-moth-free.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-ja-tablet-three-page-ending.png"
+      ],
+      "input": "mouse strokes and pointer buttons",
+      "status": "pass"
+    },
+    {
+      "id": "notebook-zh-Hans-desktop",
+      "lane": "notebook",
+      "locale": "zh-Hans",
+      "viewport": "desktop",
+      "touch": false,
+      "observations": [
+        "A drawn straight channel reaches the blot; first Test activation reports spill.",
+        "An open ink boundary leaves the sprouts exposed; closing it shelters them. Erasing a gap breaks protection; drawing a repair restores it.",
+        "Erased two bramble corridors to free the moth. Damaging the bank produces distinct failure; Undo restores the usable corridor.",
+        "Completed and retained three actual marked folios; opted-in save restores the last page and its solvable marks."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-zh-Hans-desktop-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-zh-Hans-desktop-water-recovered.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-zh-Hans-desktop-shelter-repaired.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-zh-Hans-desktop-moth-free.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-zh-Hans-desktop-three-page-ending.png"
+      ],
+      "input": "mouse strokes and pointer buttons",
+      "status": "pass"
+    },
+    {
+      "id": "notebook-zh-Hans-phone",
+      "lane": "notebook",
+      "locale": "zh-Hans",
+      "viewport": "phone",
+      "touch": true,
+      "observations": [
+        "A drawn straight channel reaches the blot; first Test activation reports spill.",
+        "An open ink boundary leaves the sprouts exposed; closing it shelters them. Erasing a gap breaks protection; drawing a repair restores it.",
+        "Erased two bramble corridors to free the moth. Damaging the bank produces distinct failure; Undo restores the usable corridor.",
+        "Completed and retained three actual marked folios; opted-in save restores the last page and its solvable marks."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-zh-Hans-phone-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-zh-Hans-phone-water-recovered.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-zh-Hans-phone-shelter-repaired.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-zh-Hans-phone-moth-free.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-zh-Hans-phone-three-page-ending.png"
+      ],
+      "input": "genuine touch strokes plus first tap",
+      "status": "pass"
+    },
+    {
+      "id": "notebook-zh-Hans-tablet",
+      "lane": "notebook",
+      "locale": "zh-Hans",
+      "viewport": "tablet",
+      "touch": true,
+      "observations": [
+        "A drawn straight channel reaches the blot; first Test activation reports spill.",
+        "An open ink boundary leaves the sprouts exposed; closing it shelters them. Erasing a gap breaks protection; drawing a repair restores it.",
+        "Erased two bramble corridors to free the moth. Damaging the bank produces distinct failure; Undo restores the usable corridor.",
+        "Completed and retained three actual marked folios; opted-in save restores the last page and its solvable marks."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-zh-Hans-tablet-entry.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-zh-Hans-tablet-water-recovered.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-zh-Hans-tablet-shelter-repaired.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-zh-Hans-tablet-moth-free.png",
+        "/workspace/indiagames-redesign-2026-12-02/qa/runs/2026-12-02T05-09-13.591Z-notebook/notebook-zh-Hans-tablet-three-page-ending.png"
+      ],
+      "input": "mouse strokes and pointer buttons",
+      "status": "pass"
+    },
+    {
+      "id": "notebook-en-desktop-?qa=keyboard",
+      "lane": "notebook",
+      "locale": "en",
+      "viewport": "desktop",
+      "touch": false,
+      "observations": [
+        "Actual Tab, arrows, Space and Enter complete all three geometry rules without choice-menu replacement."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [],
+      "status": "pass"
+    },
+    {
+      "id": "notebook-ja-desktop-?qa=keyboard",
+      "lane": "notebook",
+      "locale": "ja",
+      "viewport": "desktop",
+      "touch": false,
+      "observations": [
+        "Actual Tab, arrows, Space and Enter complete all three geometry rules without choice-menu replacement."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [],
+      "status": "pass"
+    },
+    {
+      "id": "notebook-zh-Hans-desktop-?qa=keyboard",
+      "lane": "notebook",
+      "locale": "zh-Hans",
+      "viewport": "desktop",
+      "touch": false,
+      "observations": [
+        "Actual Tab, arrows, Space and Enter complete all three geometry rules without choice-menu replacement."
+      ],
+      "network_errors": [],
+      "page_errors": [],
+      "screenshots": [],
+      "status": "pass"
+    }
+  ],
+  "errors": []
+}
