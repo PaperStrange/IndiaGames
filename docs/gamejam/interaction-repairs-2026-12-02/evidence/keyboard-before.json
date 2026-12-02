@@ -1,0 +1,320 @@
+{
+  "browser": "151.0.7922.173",
+  "cases": [
+    {
+      "mode": "original",
+      "lang": "en",
+      "steps": [
+        {
+          "target": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true,
+            "phase": "Original · Loop 1 · Dawn"
+          }
+        },
+        {
+          "target": "[data-place=\"bell-square\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true,
+            "phase": "Original · Loop 1 · Dawn"
+          }
+        },
+        {
+          "target": "[data-action=\"world-0-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "",
+            "tag": "BODY",
+            "visible": true,
+            "phase": "Original · Loop 1 · Dawn"
+          }
+        },
+        {
+          "target": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "continueBtn",
+            "tag": "BUTTON",
+            "visible": false,
+            "disabled": false,
+            "phase": "Original · Loop 1 · Noon"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "lang": "ja",
+      "steps": [
+        {
+          "target": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true,
+            "phase": "オリジナル・ループ1・夜明け"
+          }
+        },
+        {
+          "target": "[data-place=\"bell-square\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true,
+            "phase": "オリジナル・ループ1・夜明け"
+          }
+        },
+        {
+          "target": "[data-action=\"world-0-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "",
+            "tag": "BODY",
+            "visible": true,
+            "phase": "オリジナル・ループ1・夜明け"
+          }
+        },
+        {
+          "target": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "continueBtn",
+            "tag": "BUTTON",
+            "visible": false,
+            "disabled": false,
+            "phase": "オリジナル・ループ1・正午"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "original",
+      "lang": "zh-Hans",
+      "steps": [
+        {
+          "target": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true,
+            "phase": "原始 · 循环1 · 黎明"
+          }
+        },
+        {
+          "target": "[data-place=\"bell-square\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true,
+            "phase": "原始 · 循环1 · 黎明"
+          }
+        },
+        {
+          "target": "[data-action=\"world-0-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "",
+            "tag": "BODY",
+            "visible": true,
+            "phase": "原始 · 循环1 · 黎明"
+          }
+        },
+        {
+          "target": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "continueBtn",
+            "tag": "BUTTON",
+            "visible": false,
+            "disabled": false,
+            "phase": "原始 · 循环1 · 正午"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "contrast",
+      "lang": "en",
+      "steps": [
+        {
+          "target": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true,
+            "phase": "Contrast · Loop 1 · Dawn"
+          }
+        },
+        {
+          "target": "[data-place=\"bell-square\"]",
+          "tabs": 5,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true,
+            "phase": "Contrast · Loop 1 · Dawn"
+          }
+        },
+        {
+          "target": "[data-action=\"square-deliveries\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true,
+            "disabled": false,
+            "phase": "Contrast · Loop 1 · Dawn"
+          }
+        },
+        {
+          "target": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true,
+            "phase": "Contrast · Loop 1 · Dawn"
+          }
+        },
+        {
+          "target": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true,
+            "disabled": false,
+            "phase": "Contrast · Loop 1 · Noon"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "contrast",
+      "lang": "ja",
+      "steps": [
+        {
+          "target": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true,
+            "phase": "コントラスト・ループ1・夜明け"
+          }
+        },
+        {
+          "target": "[data-place=\"bell-square\"]",
+          "tabs": 5,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true,
+            "phase": "コントラスト・ループ1・夜明け"
+          }
+        },
+        {
+          "target": "[data-action=\"square-deliveries\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true,
+            "disabled": false,
+            "phase": "コントラスト・ループ1・夜明け"
+          }
+        },
+        {
+          "target": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true,
+            "phase": "コントラスト・ループ1・夜明け"
+          }
+        },
+        {
+          "target": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true,
+            "disabled": false,
+            "phase": "コントラスト・ループ1・正午"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "contrast",
+      "lang": "zh-Hans",
+      "steps": [
+        {
+          "target": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true,
+            "phase": "对照 · 循环1 · 黎明"
+          }
+        },
+        {
+          "target": "[data-place=\"bell-square\"]",
+          "tabs": 5,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true,
+            "phase": "对照 · 循环1 · 黎明"
+          }
+        },
+        {
+          "target": "[data-action=\"square-deliveries\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true,
+            "disabled": false,
+            "phase": "对照 · 循环1 · 黎明"
+          }
+        },
+        {
+          "target": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true,
+            "phase": "对照 · 循环1 · 黎明"
+          }
+        },
+        {
+          "target": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true,
+            "disabled": false,
+            "phase": "对照 · 循环1 · 正午"
+          }
+        }
+      ]
+    }
+  ]
+}
