@@ -29,7 +29,7 @@ async function command(label, script, env) {
   assert.equal(code, 0, `${label} failed; inspect retained log and evidence.`);
 }
 try {
-  for (const name of ['scripts/development-export.mjs', 'scripts/verify-development-export.mjs', 'tests/browser.mjs', 'tests/timer-browser.mjs', 'tests/locales-browser.mjs']) {
+  for (const name of ['scripts/development-export.mjs', 'scripts/verify-development-export.mjs', 'tests/browser.mjs', 'tests/timer-browser.mjs', 'tests/locales-browser.mjs', 'tests/workshop-browser.mjs', 'tests/workshop-journey.mjs']) {
     report.tooling_sha256['memorable-moments-game/' + name] = hash(await readFile(path.join(gameDirectory, name)));
   }
   const first = path.join(output, 'export-a'), second = path.join(output, 'export-b');
@@ -59,6 +59,7 @@ try {
     }
     await command('browser-' + label, path.join(gameDirectory, 'tests/browser.mjs'), { PLAY_URL: base + mount, EVIDENCE_DIR: path.join(output, 'browser-' + label) });
     await command('locales-' + label, path.join(gameDirectory, 'tests/locales-browser.mjs'), { PLAY_URL: base + mount, EVIDENCE_DIR: path.join(output, 'locales-' + label), BROWSER_ENGINE: 'chromium' });
+    await command('workshop-' + label, path.join(gameDirectory, 'tests/workshop-browser.mjs'), { PLAY_URL: base + mount, EVIDENCE_DIR: path.join(output, 'workshop-' + label) });
   }
   await command('timer', path.join(gameDirectory, 'tests/timer-browser.mjs'), { PLAY_URL: base + '/', NESTED_PLAY_URL: base + prefix, EVIDENCE_DIR: path.join(output, 'timer') });
   report.first_after = await inventory(first); report.second_after = await inventory(second);

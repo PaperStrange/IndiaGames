@@ -1,3 +1,4 @@
+import { completeWorkshop } from './workshop-journey.mjs';
 import { createRequire } from 'node:module';
 import { mkdir, mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -22,6 +23,7 @@ async function check(label, fn) { await fn(); checks += 1; trace.push({ check: l
 async function click(page, action, id) {
   const locator = page.locator(`[data-action="${action}"]${id ? `[data-id="${id}"]` : ''}`);
   await locator.click(); trace.push({ action: action + (id ? `:${id}` : ''), heading: await page.locator('h1').textContent() });
+  if (action === 'start-scene') { await completeWorkshop(page, {optionalMystery:true}); trace.push({action:'assemble two objects, test, agree, then opt into private mystery'}); }
 }
 async function fits(page, label) {
   await check(`${label}: no horizontal overflow`, async () => assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)));

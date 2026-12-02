@@ -1,3 +1,4 @@
+import { completeWorkshop } from './workshop-journey.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
@@ -53,7 +54,7 @@ try {
       await page.screenshot({path:path.join(out,`${locale}-${mode}-home.png`),fullPage:true});
       await page.locator(`[data-action="start-${mode}"]`).focus(); await page.keyboard.press('Enter');
       check(await page.locator('#language').count()===0,'language switching absent from active private journey');
-      await page.locator(`[data-index="${index}"]`).click(); await click(page,'start-scene'); await click(page,'ready-a');
+      await page.locator(`[data-index="${index}"]`).click(); await click(page,'start-scene'); await completeWorkshop(page,{optionalMystery:true}); await click(page,'ready-a');
       const choices=scenesFor(locale)[index].choices;
       check(await page.locator('[data-action="seal"]').isDisabled(),'both choices required');
       await page.locator(`[data-action="choose"][data-id="${choices[0].id}"]`).click();

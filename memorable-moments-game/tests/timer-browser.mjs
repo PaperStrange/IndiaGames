@@ -1,3 +1,4 @@
+import { completeWorkshop } from './workshop-journey.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -15,14 +16,10 @@ const report = { started_at: new Date().toISOString(), method: 'Automated exact-
 let browser;
 const action = (page, id) => page.locator(`[data-action="${id}"]`).click();
 async function toAction(page) {
-  for (const id of ['start-pair', 'start-scene', 'ready-a']) await action(page, id);
-  await page.locator('[data-action="choose"]').first().click();
-  await page.locator('[data-action="guess"]').nth(1).click();
-  await action(page, 'seal'); await action(page, 'ready-b');
-  await page.locator('[data-action="choose"]').nth(1).click();
-  await page.locator('[data-action="guess"]').first().click();
-  for (const id of ['seal', 'reveal', 'action']) await action(page, id);
+  for (const id of ['start-pair','start-scene']) await action(page,id);
+  await completeWorkshop(page);
 }
+
 async function run(id, url, width, fn) {
   const row = { id, url: url.href, width, checks: [] }; report.cases.push(row);
   const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
