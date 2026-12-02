@@ -15,7 +15,7 @@ English, Japanese and Simplified Chinese are development translations. Tests of 
 
 ## Verification and publication
 
-All four exact source exports and independent gameplay journeys passed. [Verification](VERIFICATION.md) identifies source commits, complete inventories, failed attempts and limits. Combined dashboard and complete inventory checks passed. Actual HTTPS verification remains the next publication step. The existing Notebook 0.1.0 public baseline and all frozen candidates remain preserved. The official release registry remains empty.
+All four exact source exports and independent gameplay journeys passed. [Verification](VERIFICATION.md) identifies source commits, complete inventories, failed attempts and limits. Combined dashboard and complete inventory checks passed. [Actual HTTPS verification](PUBLICATION.md) passed all 51 gameplay cases and all 61 file hashes on deployed main `4b68132`. The four standalone prompts are on main; all four delivery cards are complete (66/102 total). Human and research gates retain their prior status. The existing Notebook 0.1.0 public baseline and all frozen candidates remain preserved. The official release registry remains empty.
 
 ## Next human decisions
 

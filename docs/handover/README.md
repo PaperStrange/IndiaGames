@@ -10,3 +10,5 @@ These documents are stored on the repository’s default **main** branch. Copy o
 | Tom’s Notebook / The Margin Garden | `toms_notebook` | [Notebook](toms-notebook.md) |
 
 [Development delivery evidence](../redesign-2026-12-02/README.md) and [human result handoff](../redesign-2026-12-02/HUMAN-HANDOFF.md) serve different purposes. An agent prompt transfers engineering context; a human session record provides observations. Neither grants official release approval.
+
+All four prompts include the December 2 actual HTTPS verification, exact source/build identities and next-agent steps. [Public delivery proof](../redesign-2026-12-02/PUBLICATION.md): 51 gameplay cases and 61 deployed files passed.

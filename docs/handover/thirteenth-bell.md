@@ -132,4 +132,10 @@ The owner requested a safe checkpoint if Codex allowance falls below 5%. If allo
 
 Read the current default-main [release policy](../RELEASE-POLICY.md), [development delivery record](../redesign-2026-12-02/README.md) and [human handoff](../redesign-2026-12-02/HUMAN-HANDOFF.md). [PR #17](https://github.com/PaperStrange/IndiaGames/pull/17) remains a draft, not adopted policy. This prompt and public development availability do not waive human criteria or adopt that draft. Effective main protection was still absent in the December 2 API readback; administrative release preparation remains open.
 
-The coordinator will record post-deployment verification in the delivery record. Do not treat a prepared path or local browser pass as proof of the live site.
+### Actual public verification · December 2, 2026
+
+PR35 was independently reviewed at `2fcdcd50270fbbddaf22e787433c11fa42634650`, merged as main `4b68132d32920edeab8216298d87b6e844036aaa` and deployed successfully. **18 public gameplay cases passed for this game**, with no page/network errors, using the actual HTTPS entry above. All three locales and desktop/phone/tablet viewport/input groups were exercised; Vivid’s nine cases each cover both stories. The entire four-game publication passed 51 cases and 61 deployed-file hash comparisons, including the preserved Notebook 0.1.0 preview.
+
+[This game's public result](../redesign-2026-12-02/evidence/public-bell-pr35.json) · [Publication identity and independent review](../redesign-2026-12-02/PUBLICATION.md). These are scripted known-route observations, not unaided human play, fluent-language approval or physical-device certification. Local screenshot paths in raw reports identify retained diagnostics; do not assume those paths exist in a fresh checkout. Public source captures and inventories remain linked above. The final progress-only dashboard readback is recorded in its delivery PR; gameplay bytes are unchanged.
+
+Continue with the unfinished work in this prompt. Before changing code, fetch the remote, inspect newer commits and confirm the actual hosted version; do not overwrite published version bytes. Preserve all human gates and open research questions.

@@ -6,16 +6,16 @@ The **Overview** combines real game images, playtest readiness and the November 
 
 | Game | New interaction | Development version | Human follow-up |
 |---|---|---|---|
-| **Small Hours** · Memorable Moments | Contribute objects, transform an arrangement together, retain the shared result. | 0.3.0 · export verified; publication pending | Independent pair contributions, comfort and keepsake value |
-| **Vivid** · Keeper’s Frame | Guide Iona’s ferry; arrange Mara’s workshop and repair blocked visitor paths. | 0.3.0 · export verified; publication pending | Motivation, different story actions, understandable consequences |
-| **The Thirteenth Bell** | Preview/revise costs; remember a crossing and change a later outcome. | 0.3.0 · export verified; publication pending | Unaided causal learning, timing and deliberate choices |
-| **Tom’s Notebook** · The Margin Garden | Draw water routes and shelters; erase a passage for a moth. | 0.2.0 · export verified; publication pending | Finger drawing, expressive freedom, readable failures and recovery |
+| **Small Hours** · Memorable Moments | Contribute objects, transform an arrangement together, retain the shared result. | [0.3.0 · Play](https://paperstrange.github.io/IndiaGames/development/small-hours/0.3.0/) | Independent pair contributions, comfort and keepsake value |
+| **Vivid** · Keeper’s Frame | Guide Iona’s ferry; arrange Mara’s workshop and repair blocked visitor paths. | [0.3.0 · Play](https://paperstrange.github.io/IndiaGames/development/keepers-frame/0.3.0/) | Motivation, different story actions, understandable consequences |
+| **The Thirteenth Bell** | Preview/revise costs; remember a crossing and change a later outcome. | [0.3.0 · Play](https://paperstrange.github.io/IndiaGames/development/thirteenth-bell/0.3.0/?mode=contrast) | Unaided causal learning, timing and deliberate choices |
+| **Tom’s Notebook** · The Margin Garden | Draw water routes and shelters; erase a passage for a moth. | [0.2.0 · Play](https://paperstrange.github.io/IndiaGames/development/toms-notebook/0.2.0/) | Finger drawing, expressive freedom, readable failures and recovery |
 
 The [December 2 plan](docs/redesign-2026-12-02/PLAN.md) follows the independent [PR34 review](docs/redesign-2026-12-02/PR34-REVIEW.md). PR34 was **closed without merging**. Its useful captured observations inform bounded experiments; unsupported cooperation, coverage and retention conclusions are not adopted. New source work stays in one canonical branch per game; main hosts exact versioned development exports after verification.
 
 [Human handoff and recording template](docs/redesign-2026-12-02/HUMAN-HANDOFF.md) cover formative journeys, fluent review and actual devices. The [older Notebook 0.1.0](https://paperstrange.github.io/IndiaGames/development/toms-notebook/0.1.0/) and frozen candidates remain preserved. Draft translations and automated viewport tests do not establish human qualification. All three languages and independent approval remain mandatory for any official release; incomplete games defer.
 
-The board retains the historical 98 cards and adds four implementation/publication cards. The original 84 task contracts are unchanged. TN-12 research remains unfinished; the new ink game is an authorized experiment, not completed TN-13 comparison or validated core selection. [Draft PR17](https://github.com/PaperStrange/IndiaGames/pull/17) remains unadopted.
+The board contains **102 cards / 66 complete**, including all four new implementation/publication cards. [Actual public verification](docs/redesign-2026-12-02/PUBLICATION.md) passed 51 gameplay cases and 61 file comparisons. The original 84 task contracts are unchanged. TN-12 research remains unfinished; the new ink game is an authorized experiment, not completed TN-13 comparison or validated core selection. [Draft PR17](https://github.com/PaperStrange/IndiaGames/pull/17) remains unadopted.
 
 ## Earlier firsthand research · November 25
 
@@ -39,7 +39,7 @@ Actual observations, physical-device checks and independent approval determine w
 
 ## Work and evidence
 
-[Notebook ink review and next research milestone](docs/notebook-ink-redesign-2026-11-15/README.md): source review complete; **4/7 titles attempted · coverage incomplete**; three experiments conditional, no redesign selected. Earlier technical passes and six narrative-game studies remain baseline evidence. Sort the Court is a repeated title, not a new unique competitor.
+[Notebook ink review and next research milestone](docs/notebook-ink-redesign-2026-11-15/README.md): source review complete; **5/7 titles attempted · coverage incomplete** (updated by PR34 review); three experiments conditional, no redesign selected. Earlier technical passes and six narrative-game studies remain baseline evidence. Sort the Court is a repeated title, not a new unique competitor.
 
 
 - [Requests, completed work and remaining evidence](docs/hub/requirements-and-evidence.md)
