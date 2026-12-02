@@ -12,3 +12,5 @@ These documents are stored on the repository’s default **main** branch. Copy o
 [Development delivery evidence](../redesign-2026-12-02/README.md) and [human result handoff](../redesign-2026-12-02/HUMAN-HANDOFF.md) serve different purposes. An agent prompt transfers engineering context; a human session record provides observations. Neither grants official release approval.
 
 All four prompts include the December 2 actual HTTPS verification, exact source/build identities and next-agent steps. [Public delivery proof](../redesign-2026-12-02/PUBLICATION.md): 51 gameplay cases and 61 deployed files passed.
+
+The owner has authorized the [next evidence-led iteration](../next-iteration-2026-12-02/PLAN.md). Each prompt includes its TBD questions, parallel investigation, formative-session preparation and conditions for choosing the next change.
