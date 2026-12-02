@@ -15,10 +15,10 @@
     "memorable": {
       "implementation_started": true,
       "qa_date_utc": "2026-12-02",
-      "qa_status": "redesign_export_chromium_verified_human_pending",
+      "qa_status": "patch_export_chromium_verified_human_pending",
       "candidate_version": null,
       "candidate_status": "not_staged_pilot_decision_required",
-      "milestone_status_label": "Live preview · verified",
+      "milestone_status_label": "Patch checked locally · publication pending",
       "pilot_packet": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/README.md",
       "human_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/e94aa04273e581d1a27ade1988fe6d422b6111ec/docs/gamejam/launch-2026-11-20/README.md",
       "human_staffing": "Accepted handoff/results, fluent reviewers, physical-device configurations and session appointments remain pending.",
@@ -29,10 +29,10 @@
     "vivid": {
       "implementation_started": true,
       "qa_date_utc": "2026-12-02",
-      "qa_status": "redesign_export_chromium_verified_human_pending",
+      "qa_status": "patch_export_chromium_verified_human_pending",
       "candidate_version": "0.1.4",
       "candidate_status": "staged_awaiting_human_validation",
-      "milestone_status_label": "Live preview · verified",
+      "milestone_status_label": "Patch checked locally · publication pending",
       "pilot_packet": "https://github.com/PaperStrange/IndiaGames/blob/3d64c918f070f65fc7aa0d9d5ca444ca7928bb2c/docs/gamejam/maintenance-2026-11-06/HUMAN-HANDOFF.md",
       "human_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/3d64c918f070f65fc7aa0d9d5ca444ca7928bb2c/docs/gamejam/maintenance-2026-11-06/HUMAN-HANDOFF.md",
       "human_staffing": "Accepted handoff/results, fluent reviewers, physical-device configurations and session appointments remain pending.",
@@ -43,10 +43,10 @@
     "bell": {
       "implementation_started": true,
       "qa_date_utc": "2026-12-02",
-      "qa_status": "redesign_export_chromium_verified_human_pending",
+      "qa_status": "patch_export_chromium_verified_human_pending",
       "candidate_version": "0.1.0",
       "candidate_status": "staged_awaiting_human_validation",
-      "milestone_status_label": "Live preview · verified",
+      "milestone_status_label": "Patch checked locally · publication pending",
       "pilot_packet": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/README.md",
       "human_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/56eec3e7d96410492ad70bf39b5eb5ae003feec8/docs/gamejam/launch-2026-11-20/README.md",
       "human_staffing": "Accepted handoff/results, fluent reviewers, physical-device configurations and session appointments remain pending.",
@@ -57,10 +57,10 @@
     "notebook": {
       "implementation_started": true,
       "qa_date_utc": "2026-12-02",
-      "qa_status": "redesign_export_chromium_verified_human_pending",
+      "qa_status": "patch_export_chromium_verified_human_pending",
       "candidate_version": null,
       "candidate_status": "not_staged_protocol_review_required",
-      "milestone_status_label": "Live preview · verified",
+      "milestone_status_label": "Patch checked locally · publication pending",
       "pilot_packet": null,
       "human_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/four-game-release-2026-11-14/HUMAN-HANDOFF.md",
       "human_staffing": "Six additional fresh solo players remain proposed. Redesign requires a fitting reviewed protocol and new exact-build evidence; 0.1.0 draft criteria are not automatically transferable.",
@@ -72,7 +72,7 @@
   "source_manifest": "source-manifest.json",
   "readiness": {
     "date_utc": "2026-12-02",
-    "status": "four_previews_live_formative_preparation_ready",
+    "status": "interaction_patches_locally_verified_public_readback_pending",
     "document": "docs/interaction-repairs-2026-12-02/README.md",
     "issues_document": "docs/iteration-2026-11-06/README.md#issue-dispositions",
     "shared_blockers": [
@@ -124,10 +124,10 @@
       "review_report": "docs/iteration-2026-11-04/PR-REVIEW.md"
     },
     "technical_reports": {
-      "memorable": "https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/README.md",
-      "vivid": "https://github.com/PaperStrange/IndiaGames/blob/41c6835fdb78b5aee17a14b52c0f8724afdf9d73/docs/gamejam/redesign-2026-12-02/README.md",
-      "bell": "https://github.com/PaperStrange/IndiaGames/blob/83e62fc417b6263660374ec3dded7a73a69c648e/docs/gamejam/redesign-2026-12-02/README.md",
-      "notebook": "https://github.com/PaperStrange/IndiaGames/blob/bcfecea8ab0a48daed3bd6275bf38daf3099c464/docs/gamejam/redesign-2026-12-02/README.md"
+      "memorable": "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/docs/gamejam/interaction-repairs-2026-12-02/README.md",
+      "vivid": "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/docs/gamejam/interaction-repairs-2026-12-02/README.md",
+      "bell": "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/docs/gamejam/interaction-repairs-2026-12-02/README.md",
+      "notebook": "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/docs/gamejam/interaction-repairs-2026-12-02/README.md"
     },
     "candidate_staging_pr": "https://github.com/PaperStrange/IndiaGames/pull/11",
     "pull_requests": [
@@ -268,6 +268,12 @@
       "date_utc": "2026-12-02",
       "protected": false,
       "required_contexts": []
+    },
+    "pre_interaction_repairs_technical_reports": {
+      "memorable": "https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/README.md",
+      "vivid": "https://github.com/PaperStrange/IndiaGames/blob/41c6835fdb78b5aee17a14b52c0f8724afdf9d73/docs/gamejam/redesign-2026-12-02/README.md",
+      "bell": "https://github.com/PaperStrange/IndiaGames/blob/83e62fc417b6263660374ec3dded7a73a69c648e/docs/gamejam/redesign-2026-12-02/README.md",
+      "notebook": "https://github.com/PaperStrange/IndiaGames/blob/bcfecea8ab0a48daed3bd6275bf38daf3099c464/docs/gamejam/redesign-2026-12-02/README.md"
     }
   },
   "launch": {
