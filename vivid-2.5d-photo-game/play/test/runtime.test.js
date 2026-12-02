@@ -129,6 +129,21 @@ test('shipped story captions and accessible labels remain authored in their pack
   assert.equal(workbench.scene.descriptionLabel, 'A station workbench and lightbox');
 });
 
+test('stage annotations preserve readable labels and cannot hide an interactive action', () => {
+  const state = mara.validationStates().find(state => state.previewed);
+  const vm = mara.getViewModel(state);
+  assert.doesNotThrow(() => validateViewModel(vm, mara.manifest));
+  const visitor = vm.scene.tableau.nodes.find(node => node.id === 'visitor');
+  assert.equal(visitor.annotation, true);
+  for (const replacement of [{ ...visitor, annotation: 'yes' },
+    { ...visitor, event: { type: 'MOVE_PIECE', zone: 'window' } },
+    { ...visitor, label: '' }]) {
+    const invalid = structuredClone(vm);
+    invalid.scene.tableau.nodes = invalid.scene.tableau.nodes.map(node => node.id === 'visitor' ? replacement : node);
+    assert.throws(() => validateViewModel(invalid, mara.manifest));
+  }
+});
+
 test('future save schema, content revision, and story version are preserved during play', () => {
   for (const field of ['schemaVersion', 'contentRevision', 'storySaveVersion']) {
     const original = record(undefined, { [field]: 7 });

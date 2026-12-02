@@ -126,6 +126,7 @@ export function validateViewModel(viewModel, manifest) {
       ids.add(node.id);
       require(nonempty(node.label) && [node.x,node.y].every(value => Number.isFinite(value) && value >= 0 && value <= 100), 'Live stage nodes need readable labels and bounded positions');
       if (node.event !== undefined) require(plainObject(node.event) && nonempty(node.event.type), 'Spatial actions need semantic events');
+      if (node.annotation !== undefined) require(typeof node.annotation === 'boolean' && !(node.annotation && node.event), 'Stage annotations are noninteractive labelled markers');
     }
     for (const route of board.routes) require(plainObject(route) && nonempty(route.path), 'Live stage routes need vector paths');
   }

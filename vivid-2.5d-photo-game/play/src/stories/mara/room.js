@@ -20,7 +20,7 @@ export function roomStage(s, t) {
   if(s.previewed || s.opened){
     const target=outcome==='blocked'?[50,95]:positions[s.layout.table];
     paths.push({path:`M40 99 L40 60 L${target[0]} ${outcome==='blocked'?83:target[1]+15}`,kind:viable(s.layout)?'safe':'blocked'});
-    nodes.push({id:'visitor',x:outcome==='blocked'?55:50,y:outcome==='blocked'?82:18,art:viable(s.layout)?outcome:'person',icon:'',label:tr(viable(s.layout)?`activity${outcome[0].toUpperCase()}${outcome.slice(1)}`:'visitor'),kind:'person'});
+    nodes.push({id:'visitor',x:outcome==='blocked'?55:50,y:outcome==='blocked'?82:18,art:viable(s.layout)?outcome:'person',icon:'',label:tr(viable(s.layout)?`activity${outcome[0].toUpperCase()}${outcome.slice(1)}`:'visitor'),kind:'person',annotation:true});
   }
   return {theme:'workshop',label:tr('title'),nodes,routes:paths,status:tr(s.previewed || s.opened ? outcome : s.moves ? 'pending':'first')};
 }

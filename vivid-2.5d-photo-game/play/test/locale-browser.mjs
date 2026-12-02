@@ -9,6 +9,7 @@ import { LOCALES } from '../src/i18n/core.js';
 import { createUiTranslator } from '../src/i18n/ui.js';
 
 const build=path.resolve(process.env.VIVID_BUILD || 'dist');
+const {version}=JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url),'utf8'));
 const output=path.resolve(process.env.VIVID_QA_ROOT || '/tmp/vivid-locale-qa');
 fs.mkdirSync(output,{recursive:true});
 const inventory=dir=>Object.fromEntries(fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(entry=>entry.isDirectory()?Object.entries(inventory(path.join(dir,entry.name))).map(([p,h])=>[`${entry.name}/${p}`,h]):[[entry.name,createHash('sha256').update(fs.readFileSync(path.join(dir,entry.name))).digest('hex')]]));
@@ -117,7 +118,7 @@ try{
           await page.locator('[data-story="iona"]').waitFor();
           const t=createUiTranslator(locale);assert.equal(await page.locator('html').getAttribute('lang'),locale);
           assert.equal(await page.locator('#gallery-title').innerText(),t('headline'));
-          assert.equal(await page.locator('#build-version').innerText(),t('version',{version:'0.3.0'}));
+          assert.equal(await page.locator('#build-version').innerText(),t('version',{version}));
           record.galleryLayout=await layout(page);
           const controls=actions(page,input);await controls.use('[data-story="iona"]');
           assert.equal(await page.locator('#language').isVisible(),false);

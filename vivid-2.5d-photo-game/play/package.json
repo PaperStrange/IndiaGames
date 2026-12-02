@@ -1,6 +1,6 @@
 {
   "name": "keepers-frame",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,7 +15,8 @@
     "preview": "vite preview --host 127.0.0.1 --port 8112",
     "test:browser": "node test/iteration-browser.mjs",
     "test:browser:locales": "node test/locale-browser.mjs",
-    "test:browser:tableau": "node test/tableau-browser.mjs"
+    "test:browser:tableau": "node test/tableau-browser.mjs",
+    "test:browser:stage-layout": "node test/stage-layout-browser.mjs"
   },
   "dependencies": {
     "three": "0.186.1"
