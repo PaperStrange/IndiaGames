@@ -1,0 +1,58 @@
+{
+  "date_utc": "2026-12-02",
+  "status": "paused_at_owner_request",
+  "reason": "Owner requested checkpoint and new PR due token limit",
+  "allowance_visibility": "unavailable",
+  "main_base": "d2d8ce7d9b24eb281456d6014e1c8e237b843387",
+  "reviewed_integration_head": "ab7f3f48db8e53d022da5c26368d7710caf23ea3",
+  "checkpoint_branch": "checkpoint/interaction-repairs-2026-12-02",
+  "superseded_draft_pr": 38,
+  "main_or_master_changed": false,
+  "patch_previews_published": false,
+  "new_human_records": 0,
+  "sources": {
+    "small-hours": {
+      "source_commit": "9e8f4cabd04535ceaa0369ac15098ea852cc0123",
+      "qa_head": "86be3df4f1a1f436329dd0b07c22aa7e2707eb8a",
+      "version": "0.3.1",
+      "build_inventory_sha256": "1a7390606e524c2e08f707fd9b24cb07d34f48c1a954323e52726ca16c90337b",
+      "build_bytes": 132643
+    },
+    "vivid": {
+      "source_commit": "22b203de7d708506ad8a94f3ecd3f99795076b99",
+      "qa_head": "dc39de8fa3ba175acc067a4c4e09820eee2f2d03",
+      "version": "0.3.1",
+      "build_inventory_sha256": "7629e49e0bdfe7f80ad6395233bf487d2d4fa6ac0608dc9bb556d9e5a2e36c14",
+      "build_bytes": 1473475
+    },
+    "bell": {
+      "source_commit": "5f05eb7a9d07803c0773b9531359f17d924552e2",
+      "qa_head": "5f05eb7a9d07803c0773b9531359f17d924552e2",
+      "version": "0.3.1",
+      "build_inventory_sha256": "9131d10bf945bf3945f4d952f5fd6aa9ab5e2c4c772248241a6b0390495a6045",
+      "build_bytes": 309280
+    },
+    "notebook": {
+      "source_commit": "1e5bfc24a625e2ae71ae1c1a43c72f053577739c",
+      "qa_head": "a7382336eb6f749268a71b065e4cf30f0190dbe0",
+      "version": "0.2.1",
+      "build_inventory_sha256": "69c231eca8241443af7afa838a375369614b6e6a60fa9810cf68671910a5f58d",
+      "build_bytes": 1101108
+    }
+  },
+  "unfinished": [
+    "Confirm CI on checkpoint PR exact head",
+    "Review checkpoint-only delta and immutable final head before any merge",
+    "Owner resumes sprint; then publish approved development integration to main",
+    "Verify Pages exact merged source, normal-TLS full public bytes and report browser TLS limitation",
+    "Update/close issues only after verified delivery",
+    "Record final publication, sync and refresh backup"
+  ],
+  "evidence_sha256": {
+    "MAIN-INDEPENDENT-REVIEW.md": "da44d40bf08de7202c2863f3b09feab2a13104102c404697373d5a978bbb41be",
+    "browser-access.json": "642bc224684693ae4e3b14299cdda727c0bbfc9cd9ae0d0b5d8aeac59bf8ee7c",
+    "hub-reviewed.json": "b0a4f4b99fa7480b3d26a0c608163ef7cf9a5171ec4ffb1fadbfb59be9d6cba1",
+    "links.json": "20175ce34d58454d247b874c60eec9e7f2d707db9e2462590cab2642040b5f31",
+    "main-review.json": "5482014313243b8051ac1111f156948691b4c4fb746970b4d2f09f65592b18a9"
+  }
+}

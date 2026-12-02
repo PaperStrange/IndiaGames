@@ -1,0 +1,90 @@
+{
+  "base": "d2d8ce7d9b24eb281456d6014e1c8e237b843387",
+  "head": "ab7f3f48db8e53d022da5c26368d7710caf23ea3",
+  "method": "Independent immutable main-tree consistency review; source/runtime reviews and local/public browser methods remain separate.",
+  "checks": [
+    {
+      "name": "task-contracts-and-mirrors",
+      "status": "pass",
+      "detail": {
+        "previous_objects_unchanged": 110,
+        "new": [
+          "KF-37",
+          "SH-30",
+          "TB-29",
+          "TN-18"
+        ],
+        "total": 114,
+        "done": 74
+      }
+    },
+    {
+      "name": "all-historical-previews-and-packet",
+      "status": "pass",
+      "detail": {
+        "unchanged_files": 65
+      }
+    },
+    {
+      "name": "human-governance-boundaries",
+      "status": "pass",
+      "detail": "Governed files, launch target, gates, human counts, device/approval flags and draft policy are unchanged."
+    },
+    {
+      "name": "build-memorable",
+      "status": "pass",
+      "detail": {
+        "game": "small-hours",
+        "files": 12,
+        "bytes": 132643,
+        "inventory": "1a7390606e524c2e08f707fd9b24cb07d34f48c1a954323e52726ca16c90337b",
+        "runtime": "9e8f4cabd04535ceaa0369ac15098ea852cc0123",
+        "reviewed": "86be3df4f1a1f436329dd0b07c22aa7e2707eb8a"
+      }
+    },
+    {
+      "name": "build-vivid",
+      "status": "pass",
+      "detail": {
+        "game": "keepers-frame",
+        "files": 16,
+        "bytes": 1473475,
+        "inventory": "7629e49e0bdfe7f80ad6395233bf487d2d4fa6ac0608dc9bb556d9e5a2e36c14",
+        "runtime": "22b203de7d708506ad8a94f3ecd3f99795076b99",
+        "reviewed": "dc39de8fa3ba175acc067a4c4e09820eee2f2d03"
+      }
+    },
+    {
+      "name": "build-bell",
+      "status": "pass",
+      "detail": {
+        "game": "thirteenth-bell",
+        "files": 2,
+        "bytes": 309280,
+        "inventory": "9131d10bf945bf3945f4d952f5fd6aa9ab5e2c4c772248241a6b0390495a6045",
+        "runtime": "5f05eb7a9d07803c0773b9531359f17d924552e2",
+        "reviewed": "5f05eb7a9d07803c0773b9531359f17d924552e2"
+      }
+    },
+    {
+      "name": "build-notebook",
+      "status": "pass",
+      "detail": {
+        "game": "toms-notebook",
+        "files": 10,
+        "bytes": 1101108,
+        "inventory": "69c231eca8241443af7afa838a375369614b6e6a60fa9810cf68671910a5f58d",
+        "runtime": "1e5bfc24a625e2ae71ae1c1a43c72f053577739c",
+        "reviewed": "a7382336eb6f749268a71b065e4cf30f0190dbe0"
+      }
+    },
+    {
+      "name": "notebook-input-fingerprint",
+      "status": "pass",
+      "detail": "f3fe8cb5d11ee0df34b8be873db60e92c72e5c6a1a7b829bdfe5f388cd37418e"
+    }
+  ],
+  "findings": [],
+  "new_preview_files": 40,
+  "status": "pass"
+}
