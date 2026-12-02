@@ -2,6 +2,10 @@
 
 **The hub is live at [paperstrange.github.io/IndiaGames](https://paperstrange.github.io/IndiaGames/), served from `main` / root. The repository owner manually made that Pages switch.** A dashboard deployment is separate from an official game release; the release registry remains empty.
 
+## Next-iteration documentation and dashboard · December 2
+
+[PR37](https://github.com/PaperStrange/IndiaGames/pull/37) adds the authorized next milestone/TBDs to all four standalone prompts, links five independently reviewed targeted studies, and provides the neutral [human-session packet](next-iteration-2026-12-02/session-pack/README.md). The four published game versions remain unchanged. Final independent review, CI and exact deployed-file readback will be recorded in that PR. Current Chromium public navigation fails certificate validation; this update will distinguish normal-TLS system-client byte checks and local browser checks from the earlier successful public gameplay matrices. No trust bypass or human approval is implied.
+
 ## Current development delivery · December 2
 
 [PR35](https://github.com/PaperStrange/IndiaGames/pull/35) published four distinct redesigned games and [four standalone handover prompts](handover/README.md) on default main. Deployed main `4b68132d32920edeab8216298d87b6e844036aaa` passed **51 public gameplay cases and 61 complete file comparisons**, independently reviewed. [Publication proof and playable links](redesign-2026-12-02/PUBLICATION.md) bind the results to that commit. This progress-only follow-up marks four delivery cards done; its final dashboard readback is filed in its delivery PR. Gameplay bytes are unchanged.

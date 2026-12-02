@@ -72,7 +72,7 @@
   "source_manifest": "source-manifest.json",
   "readiness": {
     "date_utc": "2026-12-02",
-    "status": "four_development_previews_live_human_qualification_pending",
+    "status": "four_previews_live_formative_preparation_ready",
     "document": "docs/redesign-2026-12-02/README.md",
     "issues_document": "docs/iteration-2026-11-06/README.md#issue-dispositions",
     "shared_blockers": [
@@ -230,7 +230,7 @@
         "publication_evidence": "docs/redesign-2026-12-02/PUBLICATION.md"
       }
     ],
-    "delivery_note": "Four previews live and verified; human release gates remain open.",
+    "delivery_note": "Four previews live; formative packets ready. Human sessions remain unbooked.",
     "status_checked_at": "2026-11-14T09:46:45.289050+00:00",
     "dashboard_publication_authorization": {
       "date_utc": "2026-11-06",
@@ -1103,6 +1103,65 @@
         "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/README.md"
       ],
       "completed_date_utc": "2026-12-02"
+    },
+    {
+      "id": "SH-28",
+      "lane": "memorable",
+      "perspective": "Research / design / playtest preparation",
+      "priority": "P1",
+      "status": "done",
+      "owner_role": "Game research agent + independent evidence reviewer",
+      "title": "Prepare Small Hours evidence-led next iteration",
+      "deliverable": "Investigate shared authorship and keepsake value; file targeted competitor journeys, multi-perspective criticism and a neutral formative-session packet.",
+      "acceptance_criteria": [
+        "File a bounded actual competitor journey, or an explicit access/edition limitation with attempted steps; retain assistance, failure/recovery, stopping and contrary evidence.",
+        "Compare observed actions with cited player reviews/discussions through player, systems/narrative, art/accessibility and operator perspectives.",
+        "Present at least three plausible design alternatives, a recommended bounded experiment and a falsifying observation; no human outcomes or final selection invented.",
+        "Prepare 3–5 fresh formative session slots and English/Japanese/Simplified Chinese plus actual desktop/phone/tablet coverage tracking; mark unbooked and missing evidence explicitly.",
+        "Update this game’s standalone default-main handover and dashboard with pinned source evidence; preserve current playable bytes, original tasks and official release gates."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/games/small-hours/TODO.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/a75bce911bb6d02cf948ef8b3912a2c8ab82f832/docs/gamejam/next-iteration-2026-12-02/README.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/a75bce911bb6d02cf948ef8b3912a2c8ab82f832/docs/gamejam/next-iteration-2026-12-02/DECISION.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/session-pack/README.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/evidence/RESEARCH-ADMISSION-REVIEW.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/small-hours.md"
+      ],
+      "authorization_date_utc": "2026-12-02",
+      "plan_settled": true,
+      "progress_summary": "Targeted agent investigation and neutral formative packet prepared, independently reviewed and filed. A second gesture changed the composite while the earlier contour stayed recognizable. Undo and a generated picture do not establish another person’s authorship or a wish to keep it. Fresh sessions and gameplay selection remain TBD.",
+      "progress_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/a75bce911bb6d02cf948ef8b3912a2c8ab82f832/docs/gamejam/next-iteration-2026-12-02/README.md"
+      ],
+      "completed_date_utc": "2026-12-02"
+    },
+    {
+      "id": "SH-29",
+      "lane": "memorable",
+      "perspective": "Player observation / design decision",
+      "priority": "P1",
+      "status": "blocked_human",
+      "owner_role": "Consenting players + facilitator + game designer",
+      "title": "Observe Small Hours players and select the next change",
+      "deliverable": "Review current-build formative observations of shared authorship and keepsake value and choose one bounded change, retain, or stop decision.",
+      "acceptance_criteria": [
+        "Collect available consenting fresh-player observations against the recorded current build, keeping actor, prior exposure, assistance, locale and actual device distinct. Begin with the first available result; 3–5 sessions is a planning range, not an official release cohort or mandatory threshold.",
+        "Record first action, goal in the player’s words, prediction, feedback, confusion/help, recovery and continue/stop reason; preserve negative findings and separate elicited quotes from spontaneous behavior.",
+        "Triangulate human findings with the preparation packet, record alternatives and disconfirming evidence, and choose one change, retain, or stop with exact scope and acceptance checks.",
+        "Keep language/device gaps and official release eligibility explicit; do not fill missing cells from browser emulation or agent roleplay."
+      ],
+      "depends_on": [
+        "SH-28"
+      ],
+      "source_plan": "docs/games/small-hours/TODO.md",
+      "human_participants_required": true,
+      "completion_evidence": [],
+      "authorization_date_utc": "2026-12-02",
+      "plan_settled": true,
+      "progress_summary": "Unbooked. Participants, facilitator, dates and fresh results remain TBD; no replacement launch date assigned."
     },
     {
       "id": "KF-01",
@@ -2091,6 +2150,65 @@
       "completed_date_utc": "2026-12-02"
     },
     {
+      "id": "KF-35",
+      "lane": "vivid",
+      "perspective": "Research / design / playtest preparation",
+      "priority": "P1",
+      "status": "done",
+      "owner_role": "Game research agent + independent evidence reviewer",
+      "title": "Prepare Vivid evidence-led next iteration",
+      "deliverable": "Investigate different story actions and visible consequences; file targeted competitor journeys, multi-perspective criticism and a neutral formative-session packet.",
+      "acceptance_criteria": [
+        "File a bounded actual competitor journey, or an explicit access/edition limitation with attempted steps; retain assistance, failure/recovery, stopping and contrary evidence.",
+        "Compare observed actions with cited player reviews/discussions through player, systems/narrative, art/accessibility and operator perspectives.",
+        "Present at least three plausible design alternatives, a recommended bounded experiment and a falsifying observation; no human outcomes or final selection invented.",
+        "Prepare 3–5 fresh formative session slots and English/Japanese/Simplified Chinese plus actual desktop/phone/tablet coverage tracking; mark unbooked and missing evidence explicitly.",
+        "Update this game’s standalone default-main handover and dashboard with pinned source evidence; preserve current playable bytes, original tasks and official release gates."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/games/keepers-frame/TODO.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/223e1da1eb087946f0a53bf8583027bb2312e916/docs/gamejam/next-iteration-2026-12-02/README.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/223e1da1eb087946f0a53bf8583027bb2312e916/docs/gamejam/next-iteration-2026-12-02/DESIGN-OPTIONS.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/session-pack/README.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/evidence/RESEARCH-ADMISSION-REVIEW.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/keepers-frame.md"
+      ],
+      "authorization_date_utc": "2026-12-02",
+      "plan_settled": true,
+      "progress_summary": "Targeted agent investigation and neutral formative packet prepared, independently reviewed and filed. One assisted rescue reached credits and restart. Character traits and changed object roles carried the causal chain; help and small-target/input failures remained visible. Fresh sessions and gameplay selection remain TBD.",
+      "progress_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/223e1da1eb087946f0a53bf8583027bb2312e916/docs/gamejam/next-iteration-2026-12-02/README.md"
+      ],
+      "completed_date_utc": "2026-12-02"
+    },
+    {
+      "id": "KF-36",
+      "lane": "vivid",
+      "perspective": "Player observation / design decision",
+      "priority": "P1",
+      "status": "blocked_human",
+      "owner_role": "Consenting players + facilitator + game designer",
+      "title": "Observe Vivid players and select the next change",
+      "deliverable": "Review current-build formative observations of different story actions and visible consequences and choose one bounded change, retain, or stop decision.",
+      "acceptance_criteria": [
+        "Collect available consenting fresh-player observations against the recorded current build, keeping actor, prior exposure, assistance, locale and actual device distinct. Begin with the first available result; 3–5 sessions is a planning range, not an official release cohort or mandatory threshold.",
+        "Record first action, goal in the player’s words, prediction, feedback, confusion/help, recovery and continue/stop reason; preserve negative findings and separate elicited quotes from spontaneous behavior.",
+        "Triangulate human findings with the preparation packet, record alternatives and disconfirming evidence, and choose one change, retain, or stop with exact scope and acceptance checks.",
+        "Keep language/device gaps and official release eligibility explicit; do not fill missing cells from browser emulation or agent roleplay."
+      ],
+      "depends_on": [
+        "KF-35"
+      ],
+      "source_plan": "docs/games/keepers-frame/TODO.md",
+      "human_participants_required": true,
+      "completion_evidence": [],
+      "authorization_date_utc": "2026-12-02",
+      "plan_settled": true,
+      "progress_summary": "Unbooked. Participants, facilitator, dates and fresh results remain TBD; no replacement launch date assigned."
+    },
+    {
       "id": "TB-01",
       "lane": "bell",
       "perspective": "Research",
@@ -2892,6 +3010,65 @@
       "completed_date_utc": "2026-12-02"
     },
     {
+      "id": "TB-27",
+      "lane": "bell",
+      "perspective": "Research / design / playtest preparation",
+      "priority": "P1",
+      "status": "done",
+      "owner_role": "Game research agent + independent evidence reviewer",
+      "title": "Prepare Bell evidence-led next iteration",
+      "deliverable": "Investigate causal learning and deliberate planning; file targeted competitor journeys, multi-perspective criticism and a neutral formative-session packet.",
+      "acceptance_criteria": [
+        "File a bounded actual competitor journey, or an explicit access/edition limitation with attempted steps; retain assistance, failure/recovery, stopping and contrary evidence.",
+        "Compare observed actions with cited player reviews/discussions through player, systems/narrative, art/accessibility and operator perspectives.",
+        "Present at least three plausible design alternatives, a recommended bounded experiment and a falsifying observation; no human outcomes or final selection invented.",
+        "Prepare 3–5 fresh formative session slots and English/Japanese/Simplified Chinese plus actual desktop/phone/tablet coverage tracking; mark unbooked and missing evidence explicitly.",
+        "Update this game’s standalone default-main handover and dashboard with pinned source evidence; preserve current playable bytes, original tasks and official release gates."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/games/thirteenth-bell/TODO.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/868bcfbd939a24740b2817e6da46138bcfc6884f/docs/gamejam/next-iteration-2026-12-02/README.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/868bcfbd939a24740b2817e6da46138bcfc6884f/docs/gamejam/next-iteration-2026-12-02/DECISION.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/session-pack/README.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/evidence/RESEARCH-ADMISSION-REVIEW.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/thirteenth-bell.md"
+      ],
+      "authorization_date_utc": "2026-12-02",
+      "plan_settled": true,
+      "progress_summary": "Targeted agent investigation and neutral formative packet prepared, independently reviewed and filed. The agent revised an incorrect cost interpretation, took a weaker route, returned to the same enemy and completed a first spell kill. The October edition is unpinned; its observed confusion and actor attribution remain intact. Fresh sessions and gameplay selection remain TBD.",
+      "progress_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/868bcfbd939a24740b2817e6da46138bcfc6884f/docs/gamejam/next-iteration-2026-12-02/README.md"
+      ],
+      "completed_date_utc": "2026-12-02"
+    },
+    {
+      "id": "TB-28",
+      "lane": "bell",
+      "perspective": "Player observation / design decision",
+      "priority": "P1",
+      "status": "blocked_human",
+      "owner_role": "Consenting players + facilitator + game designer",
+      "title": "Observe Bell players and select the next change",
+      "deliverable": "Review current-build formative observations of causal learning and deliberate planning and choose one bounded change, retain, or stop decision.",
+      "acceptance_criteria": [
+        "Collect available consenting fresh-player observations against the recorded current build, keeping actor, prior exposure, assistance, locale and actual device distinct. Begin with the first available result; 3–5 sessions is a planning range, not an official release cohort or mandatory threshold.",
+        "Record first action, goal in the player’s words, prediction, feedback, confusion/help, recovery and continue/stop reason; preserve negative findings and separate elicited quotes from spontaneous behavior.",
+        "Triangulate human findings with the preparation packet, record alternatives and disconfirming evidence, and choose one change, retain, or stop with exact scope and acceptance checks.",
+        "Keep language/device gaps and official release eligibility explicit; do not fill missing cells from browser emulation or agent roleplay."
+      ],
+      "depends_on": [
+        "TB-27"
+      ],
+      "source_plan": "docs/games/thirteenth-bell/TODO.md",
+      "human_participants_required": true,
+      "completion_evidence": [],
+      "authorization_date_utc": "2026-12-02",
+      "plan_settled": true,
+      "progress_summary": "Unbooked. Participants, facilitator, dates and fresh results remain TBD; no replacement launch date assigned."
+    },
+    {
       "id": "TN-01",
       "lane": "notebook",
       "perspective": "Research",
@@ -3222,9 +3399,10 @@
       "plan_settled": true,
       "progress_evidence": [
         "https://github.com/PaperStrange/IndiaGames/blob/main/docs/competitor-learning-2026-11-25/README.md",
-        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PR34-REVIEW.md"
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PR34-REVIEW.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/18b4ab092988029582044e79473eeeac724a78e2/docs/gamejam/next-iteration-2026-12-02/README.md"
       ],
-      "progress_summary": "December 2: five of seven planned titles have bounded attempts after reviewing PR34; Draw a Stickman web Episode 2 is distinct from paid EPIC 2. Line Rider and Universal Paperclips remain unplayed; partial scopes remain incomplete."
+      "progress_summary": "December 2 follow-up: all seven planned titles now have attempted records, including assisted Line Rider and Universal Paperclips official local-snapshot studies. Live-browser access, incomplete earlier endpoints/audio and delayed-return/comparison gaps remain; this is not seven completed games or human validation. Draw a Stickman web Episode 2 remains distinct from paid EPIC 2. TN-12 stays active."
     },
     {
       "id": "TN-13",
@@ -3306,6 +3484,65 @@
         "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/README.md"
       ],
       "completed_date_utc": "2026-12-02"
+    },
+    {
+      "id": "TN-16",
+      "lane": "notebook",
+      "perspective": "Research / design / playtest preparation",
+      "priority": "P1",
+      "status": "done",
+      "owner_role": "Game research agent + independent evidence reviewer",
+      "title": "Prepare Notebook evidence-led next iteration",
+      "deliverable": "Investigate expressive drawing, multiple solutions and repair; file targeted competitor journeys, multi-perspective criticism and a neutral formative-session packet.",
+      "acceptance_criteria": [
+        "File a bounded actual competitor journey, or an explicit access/edition limitation with attempted steps; retain assistance, failure/recovery, stopping and contrary evidence.",
+        "Compare observed actions with cited player reviews/discussions through player, systems/narrative, art/accessibility and operator perspectives.",
+        "Present at least three plausible design alternatives, a recommended bounded experiment and a falsifying observation; no human outcomes or final selection invented.",
+        "Prepare 3–5 fresh formative session slots and English/Japanese/Simplified Chinese plus actual desktop/phone/tablet coverage tracking; mark unbooked and missing evidence explicitly.",
+        "Update this game’s standalone default-main handover and dashboard with pinned source evidence; preserve current playable bytes, original tasks and official release gates."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/games/toms-notebook/TODO.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/18b4ab092988029582044e79473eeeac724a78e2/docs/gamejam/next-iteration-2026-12-02/README.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/18b4ab092988029582044e79473eeeac724a78e2/docs/gamejam/next-iteration-2026-12-02/CANDIDATES.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/session-pack/README.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/evidence/RESEARCH-ADMISSION-REVIEW.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/toms-notebook.md"
+      ],
+      "authorization_date_utc": "2026-12-02",
+      "plan_settled": true,
+      "progress_summary": "Targeted agent investigation and neutral formative packet prepared, independently reviewed and filed. Line Rider demonstrated authored motion, same-frame repair and file re-import. Paperclips opened new resource decisions and exposed rollback plus an unresolved restored-screen inconsistency in the snapshot. Fresh sessions and gameplay selection remain TBD.",
+      "progress_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/18b4ab092988029582044e79473eeeac724a78e2/docs/gamejam/next-iteration-2026-12-02/README.md"
+      ],
+      "completed_date_utc": "2026-12-02"
+    },
+    {
+      "id": "TN-17",
+      "lane": "notebook",
+      "perspective": "Player observation / design decision",
+      "priority": "P1",
+      "status": "blocked_human",
+      "owner_role": "Consenting players + facilitator + game designer",
+      "title": "Observe Notebook players and select the next change",
+      "deliverable": "Review current-build formative observations of expressive drawing, multiple solutions and repair and choose one bounded change, retain, or stop decision.",
+      "acceptance_criteria": [
+        "Collect available consenting fresh-player observations against the recorded current build, keeping actor, prior exposure, assistance, locale and actual device distinct. Begin with the first available result; 3–5 sessions is a planning range, not an official release cohort or mandatory threshold.",
+        "Record first action, goal in the player’s words, prediction, feedback, confusion/help, recovery and continue/stop reason; preserve negative findings and separate elicited quotes from spontaneous behavior.",
+        "Triangulate human findings with the preparation packet, record alternatives and disconfirming evidence, and choose one change, retain, or stop with exact scope and acceptance checks.",
+        "Keep language/device gaps and official release eligibility explicit; do not fill missing cells from browser emulation or agent roleplay."
+      ],
+      "depends_on": [
+        "TN-16"
+      ],
+      "source_plan": "docs/games/toms-notebook/TODO.md",
+      "human_participants_required": true,
+      "completion_evidence": [],
+      "authorization_date_utc": "2026-12-02",
+      "plan_settled": true,
+      "progress_summary": "Unbooked. Participants, facilitator, dates and fresh results remain TBD; no replacement launch date assigned."
     }
   ]
 }

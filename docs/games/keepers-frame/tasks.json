@@ -984,5 +984,64 @@
       "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/README.md"
     ],
     "completed_date_utc": "2026-12-02"
+  },
+  {
+    "id": "KF-35",
+    "lane": "vivid",
+    "perspective": "Research / design / playtest preparation",
+    "priority": "P1",
+    "status": "done",
+    "owner_role": "Game research agent + independent evidence reviewer",
+    "title": "Prepare Vivid evidence-led next iteration",
+    "deliverable": "Investigate different story actions and visible consequences; file targeted competitor journeys, multi-perspective criticism and a neutral formative-session packet.",
+    "acceptance_criteria": [
+      "File a bounded actual competitor journey, or an explicit access/edition limitation with attempted steps; retain assistance, failure/recovery, stopping and contrary evidence.",
+      "Compare observed actions with cited player reviews/discussions through player, systems/narrative, art/accessibility and operator perspectives.",
+      "Present at least three plausible design alternatives, a recommended bounded experiment and a falsifying observation; no human outcomes or final selection invented.",
+      "Prepare 3–5 fresh formative session slots and English/Japanese/Simplified Chinese plus actual desktop/phone/tablet coverage tracking; mark unbooked and missing evidence explicitly.",
+      "Update this game’s standalone default-main handover and dashboard with pinned source evidence; preserve current playable bytes, original tasks and official release gates."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/games/keepers-frame/TODO.md",
+    "human_participants_required": false,
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/blob/223e1da1eb087946f0a53bf8583027bb2312e916/docs/gamejam/next-iteration-2026-12-02/README.md",
+      "https://github.com/PaperStrange/IndiaGames/blob/223e1da1eb087946f0a53bf8583027bb2312e916/docs/gamejam/next-iteration-2026-12-02/DESIGN-OPTIONS.md",
+      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/session-pack/README.md",
+      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/evidence/RESEARCH-ADMISSION-REVIEW.md",
+      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/keepers-frame.md"
+    ],
+    "authorization_date_utc": "2026-12-02",
+    "plan_settled": true,
+    "progress_summary": "Targeted agent investigation and neutral formative packet prepared, independently reviewed and filed. One assisted rescue reached credits and restart. Character traits and changed object roles carried the causal chain; help and small-target/input failures remained visible. Fresh sessions and gameplay selection remain TBD.",
+    "progress_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/blob/223e1da1eb087946f0a53bf8583027bb2312e916/docs/gamejam/next-iteration-2026-12-02/README.md"
+    ],
+    "completed_date_utc": "2026-12-02"
+  },
+  {
+    "id": "KF-36",
+    "lane": "vivid",
+    "perspective": "Player observation / design decision",
+    "priority": "P1",
+    "status": "blocked_human",
+    "owner_role": "Consenting players + facilitator + game designer",
+    "title": "Observe Vivid players and select the next change",
+    "deliverable": "Review current-build formative observations of different story actions and visible consequences and choose one bounded change, retain, or stop decision.",
+    "acceptance_criteria": [
+      "Collect available consenting fresh-player observations against the recorded current build, keeping actor, prior exposure, assistance, locale and actual device distinct. Begin with the first available result; 3–5 sessions is a planning range, not an official release cohort or mandatory threshold.",
+      "Record first action, goal in the player’s words, prediction, feedback, confusion/help, recovery and continue/stop reason; preserve negative findings and separate elicited quotes from spontaneous behavior.",
+      "Triangulate human findings with the preparation packet, record alternatives and disconfirming evidence, and choose one change, retain, or stop with exact scope and acceptance checks.",
+      "Keep language/device gaps and official release eligibility explicit; do not fill missing cells from browser emulation or agent roleplay."
+    ],
+    "depends_on": [
+      "KF-35"
+    ],
+    "source_plan": "docs/games/keepers-frame/TODO.md",
+    "human_participants_required": true,
+    "completion_evidence": [],
+    "authorization_date_utc": "2026-12-02",
+    "plan_settled": true,
+    "progress_summary": "Unbooked. Participants, facilitator, dates and fresh results remain TBD; no replacement launch date assigned."
   }
 ]

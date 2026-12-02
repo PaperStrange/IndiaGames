@@ -1,0 +1,92 @@
+{
+  "actor": "agent assisted continuation",
+  "scope": "Fighter tutorial south route and changed Warlock decision; instructed Goat death; first Wizard fireball kill; same-day tutorial reset; official fixed HTML5 snapshot, not live host",
+  "sources_verified": 123,
+  "captures_verified": 10,
+  "key_captures_visually_reviewed": [
+    "17-south-path",
+    "24-tutorial-endpoint",
+    "32-fireball-complete"
+  ],
+  "draft_refinements_confirmed": [
+    "94df plan source identity",
+    "private-originals/public-summary routing",
+    "UI and prompt-language separation"
+  ],
+  "selected_gameplay": "TBD; compact-layout comparison recommended conditional on current-build baseline observation",
+  "not_admitted": [
+    "October edition equivalence or cause of historical spell difficulty",
+    "human causal comprehension/motivation",
+    "full tutorial/normal dungeon/ending",
+    "live host/physical device/audio/retention qualification"
+  ],
+  "files": [
+    {
+      "path": "DECISION.md",
+      "sha256": "4ee59f4773d33b197328ce64c49745843bf237ae8ab069d6525bcfa21278c920"
+    },
+    {
+      "path": "DESKTOP-DUNGEONS.md",
+      "sha256": "5847c42888dc9d20badd091b436cfb74aeb0c5a1c2914aee87c79afe8c0b5692"
+    },
+    {
+      "path": "HUMAN-TASKS.md",
+      "sha256": "3dae6075bcda85d535ea08af9afea3bd9b8c6d48362d9de47b8a6f9419f7aa9a"
+    },
+    {
+      "path": "README.md",
+      "sha256": "6f93781dc8a72416050fb29878cf4365342601452501f7edbf47ab6fb805f7ee"
+    },
+    {
+      "path": "evidence/01-entry.png",
+      "sha256": "3976bfcf84a64e5415467d38812ad682b0ffe34a3d6b430d613ed68801206b36"
+    },
+    {
+      "path": "evidence/08-goblin-forecast.png",
+      "sha256": "ed1802a1376c622d5de206f083bb16e3f7dc83cf09a3b4efd458b86169ce27c8"
+    },
+    {
+      "path": "evidence/12-known-versus-new-floor.png",
+      "sha256": "5bc8d0242c8cdf4355f679b1f63faf8e2e38ea366dd2655861a14fb8a501a711"
+    },
+    {
+      "path": "evidence/17-south-path.png",
+      "sha256": "2c629df5a0e740ff52aeb2b1c186c976c9cb67a72fabc964e4a4d17ec31f64dd"
+    },
+    {
+      "path": "evidence/20-level-up-recovery.png",
+      "sha256": "a3cb847986ad3a713d42d40b16d81312357b0fc087dbcce332e7a1e40d8cbade"
+    },
+    {
+      "path": "evidence/24-tutorial-endpoint.png",
+      "sha256": "ce27bc2169ad108e8e306ff5948019647618ecfe689c235300987543be69540f"
+    },
+    {
+      "path": "evidence/31-fireball-first-cast.png",
+      "sha256": "e8267144c08cfbad839f0d96bbce3a87bfa390d510ee1793fb0bd79ef2b98dd2"
+    },
+    {
+      "path": "evidence/32-fireball-complete.png",
+      "sha256": "a8f6a6ed9d6c5066e73d687a69985f5cf6827fdd8578c2ee5e3967204aaeab77"
+    },
+    {
+      "path": "evidence/33-narrow-viewport.png",
+      "sha256": "12dceec35295d4aaff8f6af80ca00c755b7b1290f622a3b4a1264f72c5dad25a"
+    },
+    {
+      "path": "evidence/35-reentry-tutorial-reset.png",
+      "sha256": "bd2cea5a5892702e6b1a43f63cab67c9e6c11592c179f71d84232b43323b8540"
+    },
+    {
+      "path": "evidence/desktop-dungeons-source-inventory.json",
+      "sha256": "3acc85df14f780c7d1602ee4e991d1efd7541f6f1ceaf12d8f6343915cbbb12b"
+    },
+    {
+      "path": "evidence/provenance.json",
+      "sha256": "00d1bfa7a1b86854650c4833166381748eec7a8d0050f74ea12a4aac94e2de8c"
+    }
+  ],
+  "errors": [],
+  "final_source_commit": "868bcfbd939a24740b2817e6da46138bcfc6884f",
+  "final_commit_byte_equivalence": true
+}

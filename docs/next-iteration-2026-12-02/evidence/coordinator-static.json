@@ -1,0 +1,13 @@
+{
+  "status": "pass",
+  "prior_task_contracts_and_statuses": 102,
+  "only_existing_progress_update": "TN-12: progress_summary/progress_evidence",
+  "new_task_count": 8,
+  "total_tasks": 110,
+  "done_tasks": 70,
+  "local_markdown_links": 260,
+  "packet_files": 14,
+  "packet_zip_sha256": "ed7ddae61745161d8c80a5f4ca09dd2e7c912611e580708319c6357582656a7d",
+  "new_task_source_plan": "Existing validated lane TODO paths; each points to central iteration plan",
+  "whitespace_scope": "Passed with standard CSV CRLF line endings allowed; other whitespace checks retained."
+}

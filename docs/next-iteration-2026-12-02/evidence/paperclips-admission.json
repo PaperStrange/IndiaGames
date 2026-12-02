@@ -1,0 +1,69 @@
+{
+  "actor": "assisted agent; UI-only actions; 80 manual-production UI clicks in known batches",
+  "scope": "bounded opening; official unmodified snapshot hosted on loopback; 2 same-day return observations",
+  "admitted": "mechanic observation and explicitly limited hypothesis generation",
+  "not_admitted": [
+    "human first-use/motivation/enjoyment",
+    "live browser parity",
+    "physical phone/tablet or locale qualification",
+    "next-day voluntary return/retention",
+    "unperformed late-game upgrade or ending"
+  ],
+  "original_source_files_verified": 9,
+  "files": [
+    {
+      "path": "PAPERCLIPS-JOURNEY.md",
+      "bytes": 13721,
+      "sha256": "2f77401a68b07b21b6d19e7cfa41a5dc266d84e363f2018ba40bd06f7f0b9577"
+    },
+    {
+      "path": "PAPERCLIPS-PROVENANCE.md",
+      "bytes": 3977,
+      "sha256": "2602ed08e913236fd90bf04e2f920f432a5fdf69fc8a402567d04990807c2641"
+    },
+    {
+      "path": "PAPERCLIPS-SOURCES.md",
+      "bytes": 4949,
+      "sha256": "34d7665d242513854be7ca35cb838c9e1eef9a04bcedb90133eec910e350d661"
+    },
+    {
+      "path": "evidence/paperclips-memory-before-close.png",
+      "bytes": 87621,
+      "sha256": "f2f579d3bdce2f5c79dc72f171efc2e68e5533dc4a9966004dde2e9521ded8fb"
+    },
+    {
+      "path": "evidence/paperclips-opening.png",
+      "bytes": 37455,
+      "sha256": "425a4b6b96b4efb4485b95f95de0721f884101c32796d17e7167339b8467b105"
+    },
+    {
+      "path": "evidence/paperclips-reentry-recovered.png",
+      "bytes": 75064,
+      "sha256": "ea6d0294f2edb3f9b256dcceed039661d0277667a27a8330117964bc2d21aeb3"
+    },
+    {
+      "path": "evidence/paperclips-reentry-rollback.png",
+      "bytes": 69064,
+      "sha256": "50c369bab79983cac5ed0bd5307bc33b08456548fc7c0519069f92919369ba6b"
+    },
+    {
+      "path": "evidence/paperclips-revtracker.png",
+      "bytes": 78516,
+      "sha256": "8187d6dcee012de028ef816fe6ee61fea33697d8f54eac158180641505e68673"
+    },
+    {
+      "path": "evidence/paperclips-wire-and-computation.png",
+      "bytes": 77864,
+      "sha256": "36c23c962ed6b5f4637c87aa877a4a1cec3ed3a4ef925018ba105808257867f3"
+    }
+  ],
+  "errors": [],
+  "reviewed_visuals": [
+    "18-wire-exhausted-and-computation",
+    "24-same-day-reentry",
+    "28-second-reentry-settled"
+  ],
+  "final_correction_confirmed": "Second reopen preserves memory2 but displays wire1000 with production0 and disabledMake; cause not asserted.",
+  "final_provenance_update": "Read back public six-capture checksum table in copied final bundle; existing receipt file hashes and all six capture bytes unchanged.",
+  "public_capture_manifest_entries_verified": 6
+}

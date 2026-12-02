@@ -1,5 +1,10 @@
 # Small Hours — unchanged-baseline pilot
 
+## Next iteration / TBD · December 2
+
+**SH-28: preparation complete. SH-29: fresh human observations unbooked.** The [authorized plan](../../next-iteration-2026-12-02/PLAN.md) now focuses on shared authorship and keepsake value. Prepare 3–5 formative sessions, start with the first available record, and keep official cohorts separate. [Pinned findings](https://github.com/PaperStrange/IndiaGames/blob/a75bce911bb6d02cf948ef8b3912a2c8ab82f832/docs/gamejam/next-iteration-2026-12-02/README.md) and [alternatives](https://github.com/PaperStrange/IndiaGames/blob/a75bce911bb6d02cf948ef8b3912a2c8ab82f832/docs/gamejam/next-iteration-2026-12-02/DECISION.md) are reviewed. The next gameplay change, accepted human owners/dates and a revised launch date remain TBD. See the [standalone handover](../../handover/small-hours.md) for the complete sequence. The development delivery below remains completed; its current version is preserved for comparison.
+
+
 ## Current iteration · December 2
 
 **SH-27 is complete:** Contribute, transform, test, revise and seal a scene-specific assembly; preserve privacy and solo rehearsal. [The settled four-game plan](../../redesign-2026-12-02/PLAN.md) records the owner’s implementation authorization and [PR34’s review](../../redesign-2026-12-02/PR34-REVIEW.md) separates useful observations from unsupported conclusions. The development preview is live: 12 public UI cases and complete file verification passed. [Publication evidence](../../redesign-2026-12-02/PUBLICATION.md) and the [standalone handover](../../handover/small-hours.md) are on default main. Historical completed cards retain their original scope; they do not verify this changed build.
