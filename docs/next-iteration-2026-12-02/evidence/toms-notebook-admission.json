@@ -1,0 +1,118 @@
+{
+  "actor": "agent with prior historical review and in-game Quick Start assistance; not fresh human",
+  "scope": "Line Rider official2262.0 local snapshot: authored return route, deliberate gap, same-frame Undo, file save/reload/import/replay; Paperclips separately admitted bounded opening and two same-day reentries",
+  "line_rider_source_files_verified": 7,
+  "line_rider_captures_verified": 7,
+  "line_rider_visuals_reviewed": [
+    "04-erased-gap",
+    "05-same-frame-repair",
+    "06-save-boundary",
+    "07-restored-playback"
+  ],
+  "paperclips_copy_files_verified": 9,
+  "local_links_verified": 46,
+  "selection": "TBD; A waterway order is provisional investigation priority; B ecology and C causal layers remain alternatives; baseline features not claimed as novelty",
+  "not_admitted": [
+    "live-host gameplay/parity",
+    "uncoached first-use motivation or human enjoyment",
+    "physical devices/stylus/accessibility/locale qualification",
+    "new-day return/retention",
+    "full mastery or completed TN-12/eight-family comparison"
+  ],
+  "files": [
+    {
+      "path": "CANDIDATES.md",
+      "sha256": "dbd6151e3e2e7bff032e793702061ae5303b53b09ceb7ee030100b9cf5b27abf"
+    },
+    {
+      "path": "README.md",
+      "sha256": "154b39540e9bd640ccab66483d13f12747633d95a086492b7e596d0986fdf01a"
+    },
+    {
+      "path": "SOURCE-PROVENANCE.md",
+      "sha256": "ddf6b90b60f7d0036d7cd2f42a6e0bf610c37542be19e46024fc71e02ac82417"
+    },
+    {
+      "path": "evidence/line-rider/01-onboarding.png",
+      "sha256": "9b3e659f047ac051ba0adf5ae81bce557be4e8787edc5da6886877e16fde94eb"
+    },
+    {
+      "path": "evidence/line-rider/02-detached-ramp.png",
+      "sha256": "c4881211a7588691de3beb17bc75fe534c52e34a21eec68c0d4d1629c77ecc41"
+    },
+    {
+      "path": "evidence/line-rider/03-return-ride.png",
+      "sha256": "0862c5b977675ca5f605daece0ed2e6cc810a9ca933e30a44b69f35a9954502b"
+    },
+    {
+      "path": "evidence/line-rider/04-erased-gap.png",
+      "sha256": "30bb6ed8aa0571676826eff2c5156c36315412b6962110af4fc39a795f87316c"
+    },
+    {
+      "path": "evidence/line-rider/05-same-frame-repair.png",
+      "sha256": "1013c79d47f8a9fc3761ddc78c0e0c76c5897fedfee9be18cb90b10bc9beab38"
+    },
+    {
+      "path": "evidence/line-rider/06-save-boundary.png",
+      "sha256": "a1e598afac3c1f1ac456a6a9fc537a31c300d05e37852423b1c81a92d85d9903"
+    },
+    {
+      "path": "evidence/line-rider/07-restored-playback.png",
+      "sha256": "88e00a3d69569d7fc6705e541359315426d3085fc0740d60f0c5d2bbe7d8abcf"
+    },
+    {
+      "path": "evidence/line-rider/README.md",
+      "sha256": "95c32d8323386f6a62dc970ba747974d3557186204b11470b3c3b4bfee5a6ab0"
+    },
+    {
+      "path": "paperclips/PAPERCLIPS-JOURNEY.md",
+      "sha256": "2f77401a68b07b21b6d19e7cfa41a5dc266d84e363f2018ba40bd06f7f0b9577"
+    },
+    {
+      "path": "paperclips/PAPERCLIPS-PROVENANCE.md",
+      "sha256": "2602ed08e913236fd90bf04e2f920f432a5fdf69fc8a402567d04990807c2641"
+    },
+    {
+      "path": "paperclips/PAPERCLIPS-SOURCES.md",
+      "sha256": "34d7665d242513854be7ca35cb838c9e1eef9a04bcedb90133eec910e350d661"
+    },
+    {
+      "path": "paperclips/evidence/paperclips-memory-before-close.png",
+      "sha256": "f2f579d3bdce2f5c79dc72f171efc2e68e5533dc4a9966004dde2e9521ded8fb"
+    },
+    {
+      "path": "paperclips/evidence/paperclips-opening.png",
+      "sha256": "425a4b6b96b4efb4485b95f95de0721f884101c32796d17e7167339b8467b105"
+    },
+    {
+      "path": "paperclips/evidence/paperclips-reentry-recovered.png",
+      "sha256": "ea6d0294f2edb3f9b256dcceed039661d0277667a27a8330117964bc2d21aeb3"
+    },
+    {
+      "path": "paperclips/evidence/paperclips-reentry-rollback.png",
+      "sha256": "50c369bab79983cac5ed0bd5307bc33b08456548fc7c0519069f92919369ba6b"
+    },
+    {
+      "path": "paperclips/evidence/paperclips-revtracker.png",
+      "sha256": "8187d6dcee012de028ef816fe6ee61fea33697d8f54eac158180641505e68673"
+    },
+    {
+      "path": "paperclips/evidence/paperclips-wire-and-computation.png",
+      "sha256": "36c23c962ed6b5f4637c87aa877a4a1cec3ed3a4ef925018ba105808257867f3"
+    },
+    {
+      "path": "records/line-rider-agent-2026-12-02.md",
+      "sha256": "226fbb0c8c4aca0fc5863d8069256c98d7fdff7e2c963ee5eb3041e4ec1ef2c5"
+    }
+  ],
+  "errors": [],
+  "refinements_confirmed": [
+    "new human-session packet and short form linked",
+    "Paperclips six-capture manifest now verified"
+  ],
+  "final_source_commit": "18b4ab092988029582044e79473eeeac724a78e2",
+  "final_accuracy_refinement": "Line Rider TLS failure is retained in tool output, not the later local-session journal. Narrower trace claim read back.",
+  "final_changed_files_since_initial_admission": [
+    "records/line-rider-agent-2026-12-02.md"
+  ]
+}

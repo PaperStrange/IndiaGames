@@ -330,9 +330,10 @@
     "plan_settled": true,
     "progress_evidence": [
       "https://github.com/PaperStrange/IndiaGames/blob/main/docs/competitor-learning-2026-11-25/README.md",
-      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PR34-REVIEW.md"
+      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PR34-REVIEW.md",
+      "https://github.com/PaperStrange/IndiaGames/blob/18b4ab092988029582044e79473eeeac724a78e2/docs/gamejam/next-iteration-2026-12-02/README.md"
     ],
-    "progress_summary": "December 2: five of seven planned titles have bounded attempts after reviewing PR34; Draw a Stickman web Episode 2 is distinct from paid EPIC 2. Line Rider and Universal Paperclips remain unplayed; partial scopes remain incomplete."
+    "progress_summary": "December 2 follow-up: all seven planned titles now have attempted records, including assisted Line Rider and Universal Paperclips official local-snapshot studies. Live-browser access, incomplete earlier endpoints/audio and delayed-return/comparison gaps remain; this is not seven completed games or human validation. Draw a Stickman web Episode 2 remains distinct from paid EPIC 2. TN-12 stays active."
   },
   {
     "id": "TN-13",
@@ -420,7 +421,7 @@
     "lane": "notebook",
     "perspective": "Research / design / playtest preparation",
     "priority": "P1",
-    "status": "active",
+    "status": "done",
     "owner_role": "Game research agent + independent evidence reviewer",
     "title": "Prepare Notebook evidence-led next iteration",
     "deliverable": "Investigate expressive drawing, multiple solutions and repair; file targeted competitor journeys, multi-perspective criticism and a neutral formative-session packet.",
@@ -432,15 +433,22 @@
       "Update this game’s standalone default-main handover and dashboard with pinned source evidence; preserve current playable bytes, original tasks and official release gates."
     ],
     "depends_on": [],
-    "source_plan": "docs/next-iteration-2026-12-02/PLAN.md",
+    "source_plan": "docs/games/toms-notebook/TODO.md",
     "human_participants_required": false,
-    "completion_evidence": [],
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/blob/18b4ab092988029582044e79473eeeac724a78e2/docs/gamejam/next-iteration-2026-12-02/README.md",
+      "https://github.com/PaperStrange/IndiaGames/blob/18b4ab092988029582044e79473eeeac724a78e2/docs/gamejam/next-iteration-2026-12-02/CANDIDATES.md",
+      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/session-pack/README.md",
+      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/evidence/RESEARCH-ADMISSION-REVIEW.md",
+      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/toms-notebook.md"
+    ],
     "authorization_date_utc": "2026-12-02",
     "plan_settled": true,
-    "progress_summary": "Authorized investigation and packet preparation underway; no fresh human sessions received.",
+    "progress_summary": "Targeted agent investigation and neutral formative packet prepared, independently reviewed and filed. Line Rider demonstrated authored motion, same-frame repair and file re-import. Paperclips opened new resource decisions and exposed rollback plus an unresolved restored-screen inconsistency in the snapshot. Fresh sessions and gameplay selection remain TBD.",
     "progress_evidence": [
-      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/PLAN.md"
-    ]
+      "https://github.com/PaperStrange/IndiaGames/blob/18b4ab092988029582044e79473eeeac724a78e2/docs/gamejam/next-iteration-2026-12-02/README.md"
+    ],
+    "completed_date_utc": "2026-12-02"
   },
   {
     "id": "TN-17",
@@ -460,7 +468,7 @@
     "depends_on": [
       "TN-16"
     ],
-    "source_plan": "docs/next-iteration-2026-12-02/PLAN.md",
+    "source_plan": "docs/games/toms-notebook/TODO.md",
     "human_participants_required": true,
     "completion_evidence": [],
     "authorization_date_utc": "2026-12-02",

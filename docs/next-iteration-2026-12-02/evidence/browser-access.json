@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-02T06:23:36.126Z",
+  "method": "Ordinary Chromium navigation, no certificate/trust modification and no ignoreHTTPSErrors",
+  "url": "https://paperstrange.github.io/IndiaGames/",
+  "browser": "151.0.7922.173",
+  "status": "browser_access_failed",
+  "error": "Error: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://paperstrange.github.io/IndiaGames/\nCall log:\n\u001b[2m  - navigating to \"https://paperstrange.github.io/IndiaGames/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+}

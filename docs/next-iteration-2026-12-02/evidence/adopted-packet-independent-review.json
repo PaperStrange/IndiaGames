@@ -1,0 +1,21 @@
+{
+  "reviewed_commit": "6023d5f7355b9d3eb843fff7a991854c6d416366",
+  "zip_sha256": "ed7ddae61745161d8c80a5f4ca09dd2e7c912611e580708319c6357582656a7d",
+  "bytes": 16478,
+  "files": 14,
+  "adoption_delta": [
+    "LANGUAGE-DEVICE.md",
+    "SESSION.md",
+    "SHA256SUMS.txt"
+  ],
+  "csv_rows": {
+    "roster": 20,
+    "batch-index": 0,
+    "coverage": 36,
+    "evidence-register": 0,
+    "builds": 4,
+    "decision-ledger": 0
+  },
+  "errors": [],
+  "scope": "Independent adopted ZIP byte parity, inventory/checksum completeness, source/adopted content delta, local links; no session or qualification claim."
+}

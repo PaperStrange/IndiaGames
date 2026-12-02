@@ -2,7 +2,7 @@
 
 ## Next iteration / TBD · December 2
 
-**SH-28: agent investigation active. SH-29: fresh human observations unbooked.** The [authorized plan](../../next-iteration-2026-12-02/PLAN.md) now focuses on shared authorship and keepsake value. Prepare 3–5 formative sessions, start with the first available record, and keep official cohorts separate. The next gameplay change, accepted human owners/dates and a revised launch date remain TBD. See the [standalone handover](../../handover/small-hours.md) for the complete sequence. The development delivery below remains completed; its current version is preserved for comparison.
+**SH-28: preparation complete. SH-29: fresh human observations unbooked.** The [authorized plan](../../next-iteration-2026-12-02/PLAN.md) now focuses on shared authorship and keepsake value. Prepare 3–5 formative sessions, start with the first available record, and keep official cohorts separate. [Pinned findings](https://github.com/PaperStrange/IndiaGames/blob/a75bce911bb6d02cf948ef8b3912a2c8ab82f832/docs/gamejam/next-iteration-2026-12-02/README.md) and [alternatives](https://github.com/PaperStrange/IndiaGames/blob/a75bce911bb6d02cf948ef8b3912a2c8ab82f832/docs/gamejam/next-iteration-2026-12-02/DECISION.md) are reviewed. The next gameplay change, accepted human owners/dates and a revised launch date remain TBD. See the [standalone handover](../../handover/small-hours.md) for the complete sequence. The development delivery below remains completed; its current version is preserved for comparison.
 
 
 ## Current iteration · December 2

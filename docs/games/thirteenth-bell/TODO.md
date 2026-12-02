@@ -2,7 +2,7 @@
 
 ## Next iteration / TBD · December 2
 
-**TB-27: agent investigation active. TB-28: fresh human observations unbooked.** The [authorized plan](../../next-iteration-2026-12-02/PLAN.md) now focuses on causal learning and deliberate planning. Prepare 3–5 formative sessions, start with the first available record, and keep official cohorts separate. The next gameplay change, accepted human owners/dates and a revised launch date remain TBD. See the [standalone handover](../../handover/thirteenth-bell.md) for the complete sequence. The development delivery below remains completed; its current version is preserved for comparison.
+**TB-27: preparation complete. TB-28: fresh human observations unbooked.** The [authorized plan](../../next-iteration-2026-12-02/PLAN.md) now focuses on causal learning and deliberate planning. Prepare 3–5 formative sessions, start with the first available record, and keep official cohorts separate. [Pinned findings](https://github.com/PaperStrange/IndiaGames/blob/868bcfbd939a24740b2817e6da46138bcfc6884f/docs/gamejam/next-iteration-2026-12-02/README.md) and [alternatives](https://github.com/PaperStrange/IndiaGames/blob/868bcfbd939a24740b2817e6da46138bcfc6884f/docs/gamejam/next-iteration-2026-12-02/DECISION.md) are reviewed. The next gameplay change, accepted human owners/dates and a revised launch date remain TBD. See the [standalone handover](../../handover/thirteenth-bell.md) for the complete sequence. The development delivery below remains completed; its current version is preserved for comparison.
 
 
 ## Current iteration · December 2

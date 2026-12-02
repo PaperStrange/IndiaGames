@@ -1,0 +1,103 @@
+{
+  "final_source_commit": "223e1da1eb087946f0a53bf8583027bb2312e916",
+  "actor": "agent with prior October assisted record/search spoilers; explicit towel/sink guide then second ornament hint; all later progress assisted",
+  "scope": "Six Cats Under official HTML5 1.0/Unity2019.2.6f1 local snapshot: rescue and credits, post-ending title/reload/new opening; no second full run",
+  "source_files_verified": 7,
+  "capture_hashes_verified": 13,
+  "relative_links_verified": 38,
+  "visuals_reviewed": [
+    "42-fish-consequence (unopened bag)",
+    "46-heart-upper-string",
+    "50-fan-delivers",
+    "51-rescue-ending",
+    "56-reentry-new-opening"
+  ],
+  "refinements_confirmed": [
+    "UI versus prompt/translation language",
+    "adopted session pack and form linked with publication qualifier"
+  ],
+  "selection": "TBD; current baseline first; visitor rehearsal, composed signal and repair prelude are competing alternatives",
+  "not_admitted": [
+    "unassisted first-use motivation/discovery",
+    "historical blocker cause or build equivalence",
+    "human enjoyment or attachment",
+    "live browser delivery/audio/physical-device/accessibility/locale qualification",
+    "delayed return/retention"
+  ],
+  "only_research_directory_changed": true,
+  "files": [
+    {
+      "path": "DESIGN-OPTIONS.md",
+      "sha256": "53c58bad3cd712985c43926d270f41244300004f8e95674c7a18cd491ab25cbc"
+    },
+    {
+      "path": "HUMAN-OBSERVATION.md",
+      "sha256": "c18a3727e81a18484a705dc387d6cde7b51fc0f032eebeb936e7e751a3ecb933"
+    },
+    {
+      "path": "PROVENANCE.md",
+      "sha256": "99a01ee4a08e2097c803d9b9554ae1974355ed7c1463a99edc69b3e47f0631c2"
+    },
+    {
+      "path": "README.md",
+      "sha256": "c2c98cc3a08e60e9a9112b19cc5adb8c120c69f63afed3b289b04246b9d21273"
+    },
+    {
+      "path": "SIX-CATS-UNDER.md",
+      "sha256": "51a4c23f358bd71ceba0f55569d26461fc5b007e2155f48f6627e9882773b574"
+    },
+    {
+      "path": "evidence/01-creator-arrival.png",
+      "sha256": "22e993bdad7419b7a084a1708825a8a77afef0d8d87be6b882383cc4b2bc76e7"
+    },
+    {
+      "path": "evidence/06-cats-goal.png",
+      "sha256": "a9967f8545b95e0544bfb06b4ffea19ad44439c3a491e455417804149b85cb43"
+    },
+    {
+      "path": "evidence/13-clock-startles.png",
+      "sha256": "e913959647d2da1e2b42723721c467ab44fa3806884a4f7cc4f2e1fcfea35980"
+    },
+    {
+      "path": "evidence/22-remote-visible.png",
+      "sha256": "75229115727d50fe851883480aa29a7188e63e6d6145ce9eedd1bd321f8fa0aa"
+    },
+    {
+      "path": "evidence/24-remote-changes.png",
+      "sha256": "9ba9592190714e1cda22fe43387632292d1aaef3ae5619fb941b6c058a0ff2a5"
+    },
+    {
+      "path": "evidence/28-yarn-lure.png",
+      "sha256": "a905d6c9a26ab2ed0fd7f3d127ab3bdb850851e055fd18a1d2321bc177763921"
+    },
+    {
+      "path": "evidence/35-towel-after-hint.png",
+      "sha256": "5e5da7b85cb3887f898a2ac666e4f4ea3d4e957f88ecf2fae1afd8439a16d303"
+    },
+    {
+      "path": "evidence/42-fish-consequence.png",
+      "sha256": "135ada782fe7c4321b1ff0e8c2b3d505221c5b93e6fd9ba80d630d7d4ed0f55e"
+    },
+    {
+      "path": "evidence/46-heart-upper-string.png",
+      "sha256": "8ebbe8894ff855b1835c820cfddbcc32039db04a81c6907eddd541a1541e1983"
+    },
+    {
+      "path": "evidence/50-fan-delivers.png",
+      "sha256": "607d1f049bc1f6048f1a822482bd21276e21644a5f6159621e32ed0d09dfc54c"
+    },
+    {
+      "path": "evidence/51-rescue-ending.png",
+      "sha256": "e8626bfe66cb2325b9bc85de3265589e052f4e747f87410b31fcf65437cbfc5c"
+    },
+    {
+      "path": "evidence/55-reentry-title.png",
+      "sha256": "852312bc431c6cff955fa4df736b128af4160b5761381002b6182fcf0b1f7290"
+    },
+    {
+      "path": "evidence/56-reentry-new-opening.png",
+      "sha256": "bf1bfbb541396865bfb30400e778138fd9ab53768de2e6bf2cb18987c860fa04"
+    }
+  ],
+  "errors": []
+}

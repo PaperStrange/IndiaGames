@@ -1,0 +1,18 @@
+{
+  "comparison": "94df71a coordinator plan baseline to final main worktree",
+  "historical_task_count": 102,
+  "historical_statuses_preserved": true,
+  "whole_objects_preserved": 101,
+  "narrow_exception": {
+    "TN-12": [
+      "progress_evidence",
+      "progress_summary"
+    ]
+  },
+  "total_tasks": 110,
+  "done_cards": 70,
+  "per_game_mirrors_match": true,
+  "human_cards_remain_blocked": true,
+  "preparation_cards_done": true,
+  "release_and_preview_path_delta": []
+}

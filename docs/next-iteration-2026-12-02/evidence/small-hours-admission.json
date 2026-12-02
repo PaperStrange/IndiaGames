@@ -1,0 +1,91 @@
+{
+  "actor": "single agent, no human or partner",
+  "scope": "Silk official private local snapshot: two gestures, mirror/color settings, undo/redo, observer retrieval of generated PNG, same-session reload",
+  "source_manifest_rows_verified": 26,
+  "missing_asset_retained": "resources.svg 404",
+  "captures_verified": 8,
+  "relative_links_verified": 26,
+  "raw_journal_hash_verified": true,
+  "visuals_reviewed": [
+    "silk-before-second",
+    "silk-after-second",
+    "silk-save-panel"
+  ],
+  "refinements_confirmed": [
+    "restricted originals and reviewed deidentified public summaries",
+    "prompt language separated",
+    "neutral change question"
+  ],
+  "selection": "TBD; observe existing pair experience first; four alternatives retained",
+  "not_admitted": [
+    "human or distinct-pair cooperation",
+    "native Save As or direct browser image reopen",
+    "online share/live host",
+    "retention or multilingual/physical-device qualification"
+  ],
+  "files": [
+    {
+      "path": "CHECKPOINT.md",
+      "sha256": "bc254e36f451659bfb634d70602cc3c9a6ab13884bc86f1f82448e71b8448434"
+    },
+    {
+      "path": "CRITIQUE.md",
+      "sha256": "0bba232a1ac132b6f4c16761e7aa4f3254c80a46764b830ff3e945b89e735f4d"
+    },
+    {
+      "path": "DECISION.md",
+      "sha256": "05d3a16d70d5b2bbb281a5780763b0528067d7ec0d0b63355086854998a0e00c"
+    },
+    {
+      "path": "PAIR-OBSERVATION.md",
+      "sha256": "5ca606b749d7d7707e8b4aba471b87a6f4f573cf61a71d28bdf6d0a2968934a7"
+    },
+    {
+      "path": "README.md",
+      "sha256": "5f5396fc8b4cd1391e8b913f1ca4cadd067669a15f93e637d18763296ba675e8"
+    },
+    {
+      "path": "SESSION-SILK.md",
+      "sha256": "9c37d2e94911193a917ceb2022a11c16b847202c35c1658186fe7cbddbb0301c"
+    },
+    {
+      "path": "evidence/gartic-access-block.png",
+      "sha256": "dc35aaf45fd9573e7681901be228b397ab20c2e5ce620a4c7062a0af96d9c8c9"
+    },
+    {
+      "path": "evidence/provenance.json",
+      "sha256": "2c45715ea897969f346d1bc3115034d08340a87cd94a687e8e73c3538304fe19"
+    },
+    {
+      "path": "evidence/silk-after-second.png",
+      "sha256": "a104ee13cab087dfc3389f9c5562883805794a391e92e8847fba11ce561069c7"
+    },
+    {
+      "path": "evidence/silk-before-second.png",
+      "sha256": "12638c28373912a9351a9cafcdaa0ce8e95e3d705d7fedbe802c5d8434c16451"
+    },
+    {
+      "path": "evidence/silk-created-image.png",
+      "sha256": "2336f542d8ac49882306b7e95014eff33da1e463c5c707acb39557149b1720bf"
+    },
+    {
+      "path": "evidence/silk-live-shell.png",
+      "sha256": "e4e8029e22c4ab191236c21212439b643e29f75077651949de9c956d0b6a0cce"
+    },
+    {
+      "path": "evidence/silk-reentry.png",
+      "sha256": "24a2164d2d23336f4a3b3a2bd1200844c2b1720347d42cbeff4f78451dc114fa"
+    },
+    {
+      "path": "evidence/silk-save-panel.png",
+      "sha256": "ba2920cbc7912884016d68a1846463f15499bae11874b2b98263d7367e40d2d8"
+    },
+    {
+      "path": "evidence/silk-undo.png",
+      "sha256": "8d83957151d979362173a64e0087b1c5209a899f72227c34c2142b3c41faf529"
+    }
+  ],
+  "errors": [],
+  "final_source_commit": "a75bce911bb6d02cf948ef8b3912a2c8ab82f832",
+  "final_commit_byte_equivalence": true
+}

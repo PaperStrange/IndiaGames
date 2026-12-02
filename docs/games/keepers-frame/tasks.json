@@ -990,7 +990,7 @@
     "lane": "vivid",
     "perspective": "Research / design / playtest preparation",
     "priority": "P1",
-    "status": "active",
+    "status": "done",
     "owner_role": "Game research agent + independent evidence reviewer",
     "title": "Prepare Vivid evidence-led next iteration",
     "deliverable": "Investigate different story actions and visible consequences; file targeted competitor journeys, multi-perspective criticism and a neutral formative-session packet.",
@@ -1002,15 +1002,22 @@
       "Update this game’s standalone default-main handover and dashboard with pinned source evidence; preserve current playable bytes, original tasks and official release gates."
     ],
     "depends_on": [],
-    "source_plan": "docs/next-iteration-2026-12-02/PLAN.md",
+    "source_plan": "docs/games/keepers-frame/TODO.md",
     "human_participants_required": false,
-    "completion_evidence": [],
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/blob/223e1da1eb087946f0a53bf8583027bb2312e916/docs/gamejam/next-iteration-2026-12-02/README.md",
+      "https://github.com/PaperStrange/IndiaGames/blob/223e1da1eb087946f0a53bf8583027bb2312e916/docs/gamejam/next-iteration-2026-12-02/DESIGN-OPTIONS.md",
+      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/session-pack/README.md",
+      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/evidence/RESEARCH-ADMISSION-REVIEW.md",
+      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/keepers-frame.md"
+    ],
     "authorization_date_utc": "2026-12-02",
     "plan_settled": true,
-    "progress_summary": "Authorized investigation and packet preparation underway; no fresh human sessions received.",
+    "progress_summary": "Targeted agent investigation and neutral formative packet prepared, independently reviewed and filed. One assisted rescue reached credits and restart. Character traits and changed object roles carried the causal chain; help and small-target/input failures remained visible. Fresh sessions and gameplay selection remain TBD.",
     "progress_evidence": [
-      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/PLAN.md"
-    ]
+      "https://github.com/PaperStrange/IndiaGames/blob/223e1da1eb087946f0a53bf8583027bb2312e916/docs/gamejam/next-iteration-2026-12-02/README.md"
+    ],
+    "completed_date_utc": "2026-12-02"
   },
   {
     "id": "KF-36",
@@ -1030,7 +1037,7 @@
     "depends_on": [
       "KF-35"
     ],
-    "source_plan": "docs/next-iteration-2026-12-02/PLAN.md",
+    "source_plan": "docs/games/keepers-frame/TODO.md",
     "human_participants_required": true,
     "completion_evidence": [],
     "authorization_date_utc": "2026-12-02",

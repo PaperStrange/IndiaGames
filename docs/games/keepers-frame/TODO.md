@@ -2,7 +2,7 @@
 
 ## Next iteration / TBD · December 2
 
-**KF-35: agent investigation active. KF-36: fresh human observations unbooked.** The [authorized plan](../../next-iteration-2026-12-02/PLAN.md) now focuses on different story actions and visible consequences. Prepare 3–5 formative sessions, start with the first available record, and keep official cohorts separate. The next gameplay change, accepted human owners/dates and a revised launch date remain TBD. See the [standalone handover](../../handover/keepers-frame.md) for the complete sequence. The development delivery below remains completed; its current version is preserved for comparison.
+**KF-35: preparation complete. KF-36: fresh human observations unbooked.** The [authorized plan](../../next-iteration-2026-12-02/PLAN.md) now focuses on different story actions and visible consequences. Prepare 3–5 formative sessions, start with the first available record, and keep official cohorts separate. [Pinned findings](https://github.com/PaperStrange/IndiaGames/blob/223e1da1eb087946f0a53bf8583027bb2312e916/docs/gamejam/next-iteration-2026-12-02/README.md) and [alternatives](https://github.com/PaperStrange/IndiaGames/blob/223e1da1eb087946f0a53bf8583027bb2312e916/docs/gamejam/next-iteration-2026-12-02/DESIGN-OPTIONS.md) are reviewed. The next gameplay change, accepted human owners/dates and a revised launch date remain TBD. See the [standalone handover](../../handover/keepers-frame.md) for the complete sequence. The development delivery below remains completed; its current version is preserved for comparison.
 
 
 ## Current iteration · December 2

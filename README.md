@@ -15,11 +15,11 @@ The [December 2 plan](docs/redesign-2026-12-02/PLAN.md) follows the independent 
 
 [Human handoff and recording template](docs/redesign-2026-12-02/HUMAN-HANDOFF.md) cover formative journeys, fluent review and actual devices. The [older Notebook 0.1.0](https://paperstrange.github.io/IndiaGames/development/toms-notebook/0.1.0/) and frozen candidates remain preserved. Draft translations and automated viewport tests do not establish human qualification. All three languages and independent approval remain mandatory for any official release; incomplete games defer.
 
-The completed development delivery has **66 of 102 historical cards complete**, including all four implementation/publication cards. The next iteration adds eight preparation/observation cards with separate statuses. [Actual public verification](docs/redesign-2026-12-02/PUBLICATION.md) passed 51 gameplay cases and 61 file comparisons. The original 84 task contracts are unchanged. TN-12 research remains unfinished; the new ink game is an authorized experiment, not completed TN-13 comparison or validated core selection. [Draft PR17](https://github.com/PaperStrange/IndiaGames/pull/17) remains unadopted.
+The completed development delivery has **66 of 102 historical cards complete**, including all four implementation/publication cards. The next iteration adds eight preparation/observation cards: all four preparation cards are complete, while four fresh-observation cards remain unbooked (**70/110 total complete**). [Actual public verification](docs/redesign-2026-12-02/PUBLICATION.md) passed 51 gameplay cases and 61 file comparisons. The original 84 task contracts are unchanged. TN-12 research remains unfinished; the new ink game is an authorized experiment, not completed TN-13 comparison or validated core selection. [Draft PR17](https://github.com/PaperStrange/IndiaGames/pull/17) remains unadopted.
 
 ## Next iteration started · December 2
 
-The owner approved the [evidence-led next plan](docs/next-iteration-2026-12-02/PLAN.md), now included as **TBD** in all four standalone handovers. Parallel agents investigate targeted competitor journeys and prepare neutral first-session packets. We will observe goal comprehension, meaningful action, repair and voluntary continuation before selecting the next substantial change per game. Human sessions are unbooked; 3–5 per game is a formative planning range, not a new release gate. [Current work and findings](docs/next-iteration-2026-12-02/README.md).
+The owner approved the [evidence-led next plan](docs/next-iteration-2026-12-02/PLAN.md), now included as **TBD** in all four standalone handovers. Five bounded agent studies and independently reviewed first-session packets are now filed. We will observe goal comprehension, meaningful action, repair and voluntary continuation before selecting the next substantial change per game. Human sessions are unbooked; 3–5 per game is a formative planning range, not a new release gate. [Current work and findings](docs/next-iteration-2026-12-02/README.md).
 
 
 ## Earlier firsthand research · November 25
@@ -44,7 +44,7 @@ Actual observations, physical-device checks and independent approval determine w
 
 ## Work and evidence
 
-[Notebook ink review and next research milestone](docs/notebook-ink-redesign-2026-11-15/README.md): source review complete; **5/7 titles attempted · coverage incomplete** (updated by PR34 review); three experiments conditional, no redesign selected. Earlier technical passes and six narrative-game studies remain baseline evidence. Sort the Court is a repeated title, not a new unique competitor.
+[Notebook ink review and next research milestone](docs/notebook-ink-redesign-2026-11-15/README.md): source review complete; **7 titles attempted · coverage incomplete** (latest two use official local snapshots); three experiments conditional, no redesign selected. Earlier technical passes and six narrative-game studies remain baseline evidence. Sort the Court is a repeated title, not a new unique competitor.
 
 
 - [Requests, completed work and remaining evidence](docs/hub/requirements-and-evidence.md)
