@@ -1,5 +1,19 @@
 # Continue Tom’s Notebook: The Margin Garden
 
+## Current patch checkpoint · December 2, 2026
+
+Rerendering after toolbar and preference actions dropped keyboard focus. Semantic restoration and visible navigation targets preserve continuity through Undo, folios and the gallery.
+
+- Current development version: **0.2.1**; [play](https://paperstrange.github.io/IndiaGames/development/toms-notebook/0.2.1/).
+- Canonical branch: `toms_notebook`; runtime source `1e5bfc24a625e2ae71ae1c1a43c72f053577739c`; reviewed source/evidence head `a7382336eb6f749268a71b065e4cf30f0190dbe0`.
+- Export: 10 files, 1101108 bytes; inventory SHA-256 `69c231eca8241443af7afa838a375369614b6e6a60fa9810cf68671910a5f58d`.
+- [Source reproduction, commands and checks](https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/docs/gamejam/interaction-repairs-2026-12-02/README.md) · [portable build manifest](../interaction-repairs-2026-12-02/builds/toms-notebook-0.2.1.json) · [independent review and publication record](../interaction-repairs-2026-12-02/README.md).
+- Use the [patch build registry and human handoff](../interaction-repairs-2026-12-02/HUMAN-HANDOFF.md). The previous downloadable packet still identifies older comparison bytes; do not transfer results silently.
+
+Fetch and inspect newer remote changes first. Resume from this checkpoint for current code; use the dated baseline instructions below only when reproducing the previous version. The runtime change is a demonstrated defect repair, not selection of the larger gameplay alternatives. Fresh player observations, fluent en/ja/zh-Hans review, actual devices and independent official approval remain pending. Final public verification is recorded in [PR38](https://github.com/PaperStrange/IndiaGames/pull/38).
+
+## Preserved baseline delivery and research handover
+
 You are taking over the fourth game in `PaperStrange/IndiaGames`. Work on canonical branch `toms_notebook`, one game per branch. First inspect local changes, fetch the remote and compare ahead/behind; preserve other people's work and never force-push. Read branch documentation before editing.
 
 ## Verified development identity

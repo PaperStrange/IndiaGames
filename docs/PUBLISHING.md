@@ -2,6 +2,10 @@
 
 **The hub is live at [paperstrange.github.io/IndiaGames](https://paperstrange.github.io/IndiaGames/), served from `main` / root. The repository owner manually made that Pages switch.** A dashboard deployment is separate from an official game release; the release registry remains empty.
 
+## Interaction repair previews · December 2
+
+[PR38](https://github.com/PaperStrange/IndiaGames/pull/38) delivers three 0.3.1 patches and Notebook 0.2.1, the accessibility filter repair and updated standalone handovers. [Sprint evidence](interaction-repairs-2026-12-02/README.md) separates local browser checks from actual public byte verification. The final reviewed head, CI, Pages source and readback are recorded in PR38. Existing development previews and the prior human packet retain their bytes; no official release or governance policy is promoted.
+
 ## Next-iteration documentation and dashboard · December 2
 
 [PR37](https://github.com/PaperStrange/IndiaGames/pull/37) adds the authorized next milestone/TBDs to all four standalone prompts, links five independently reviewed targeted studies, and provides the neutral [human-session packet](next-iteration-2026-12-02/session-pack/README.md). The four published game versions remain unchanged. Final independent review, CI and exact deployed-file readback will be recorded in that PR. Current Chromium public navigation fails certificate validation; this update will distinguish normal-TLS system-client byte checks and local browser checks from the earlier successful public gameplay matrices. No trust bypass or human approval is implied.

@@ -474,5 +474,29 @@
     "authorization_date_utc": "2026-12-02",
     "plan_settled": true,
     "progress_summary": "Unbooked. Participants, facilitator, dates and fresh results remain TBD; no replacement launch date assigned."
+  },
+  {
+    "id": "TN-18",
+    "lane": "notebook",
+    "perspective": "Engineering",
+    "priority": "P1",
+    "status": "done",
+    "owner_role": "Game implementation agent + independent reviewer",
+    "title": "Preserve keyboard focus across ink tools and page changes",
+    "deliverable": "Immutable 0.2.1 development patch, before/after evidence and updated handover.",
+    "acceptance_criteria": [
+      "Reproduce the baseline defect without treating scripted operation as human evidence.",
+      "Apply the bounded repair and verify relevant regressions, exact source/export identity and independent review.",
+      "Retain previous preview bytes and session identities; record deployment verification in the delivery PR."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/games/toms-notebook/TODO.md",
+    "human_participants_required": false,
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/docs/gamejam/interaction-repairs-2026-12-02/README.md",
+      "https://github.com/PaperStrange/IndiaGames/pull/38"
+    ],
+    "focus": "Reproducible interaction repairs before fresh observations",
+    "completion_note": "Rerendering after toolbar and preference actions dropped keyboard focus. Semantic restoration and visible navigation targets preserve continuity through Undo, folios and the gallery. Human-observation tasks remain unchanged."
   }
 ]

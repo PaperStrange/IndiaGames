@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "kind": "development-preview",
+  "game": "toms-notebook",
+  "version": "0.2.1",
+  "story": {
+    "id": "margin-garden",
+    "version": 1
+  },
+  "source_inputs_sha256": "f3fe8cb5d11ee0df34b8be873db60e92c72e5c6a1a7b829bdfe5f388cd37418e",
+  "catalogs_sha256": "0f1270f79c805d964f8d59d90c9fc8203954e2136e1688954e37dae69d5a1f9b",
+  "translation_status": {
+    "en": "draft",
+    "ja": "draft",
+    "zh-Hans": "draft"
+  }
+}

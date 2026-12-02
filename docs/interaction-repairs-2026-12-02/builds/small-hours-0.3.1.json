@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "development-preview",
+  "official_release": false,
+  "game": "small-hours",
+  "version": "0.3.1",
+  "source_commit": "9e8f4cabd04535ceaa0369ac15098ea852cc0123",
+  "reviewed_head": "86be3df4f1a1f436329dd0b07c22aa7e2707eb8a",
+  "build_inventory_sha256": "1a7390606e524c2e08f707fd9b24cb07d34f48c1a954323e52726ca16c90337b",
+  "build_files": {
+    "README.md": "bc567fbab59fa7f6277b829493ae100518542252cf3d1cf7c0d9b170dfddca4e",
+    "content.js": "c4f31dd514c1407b780fcab57a5edfdcc63d821db8223cf207a027fdcd767c1d",
+    "countdown.js": "91083a0e752e8c0e81a9b3adc7ef54c15ea17df0cb8e902ced0780b0fbd86b48",
+    "game.js": "93bfd4ae04d8306049d7b5f46d0b4301bbb9854a25acbf93cc80c4f652b4dcda",
+    "icons.js": "7c05b43160356b9697665ae9cf0f0eb759441830aae030c2dfa867e28f61e2dd",
+    "index.html": "0668273b8c83db200c214bbd66fcc18ab02865ad07b18e73d9c1c77dc6f728fd",
+    "locale-catalog.json": "23de08f4fb3b73d3b8afff79f25af1c36125dda0d9461a91776b5dffd9bf8964",
+    "locales.js": "4fa94aece5283f6aa37aa180ce4e768978c057164460015eda6f678a6374eb53",
+    "messages.js": "677d34956a5a2097ade5c34889781d68909a7178076f228af49015fdec94fea1",
+    "state.js": "3ecbed63f3baf3558566bfbed28acbb3288f1a6ac40653d49eab82449e69892b",
+    "style.css": "8e5c85382b97003f86c374ceed5a4ad452b61e78ad57a77b6eb7e23499e20cd7",
+    "views.js": "6e5b3aeb47cfc44550941dcf55c710abe45746a1f318af0f05227ab99618b9fa"
+  },
+  "build_bytes": 132643,
+  "public_path": "development/small-hours/0.3.1/",
+  "publication_pr": "https://github.com/PaperStrange/IndiaGames/pull/38"
+}

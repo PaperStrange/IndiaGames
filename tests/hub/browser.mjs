@@ -16,7 +16,7 @@ const out = resolve(process.env.HUB_EVIDENCE_DIR || join(tmpdir(), 'indiagames-h
 const githubRoot = 'https://github.com/PaperStrange/IndiaGames/';
 const laneIds = ['memorable', 'vivid', 'bell', 'notebook'];
 const gameIds = { memorable: 'small-hours', vivid: 'keepers-frame', bell: 'thirteenth-bell', notebook: 'toms-notebook' };
-const previewVersions = { memorable: '0.3.0', vivid: '0.3.0', bell: '0.3.0', notebook: '0.2.0' };
+const previewVersions = { memorable: '0.3.1', vivid: '0.3.1', bell: '0.3.1', notebook: '0.2.1' };
 const gameFolders = ['small-hours', 'keepers-frame', 'thirteenth-bell', 'toms-notebook'];
 const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const blob = object => execFileSync('git', ['show', object], { cwd: root, maxBuffer: 16 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -109,10 +109,13 @@ async function verifyIdentity(tasks, manifest, presentation, releases) {
   pass('genuine-images', `${report.images.length} displayed assets are byte-identical to pinned game captures/art; total ${imageBytes} bytes. Missing captures are explicitly pending, never substituted as game evidence.`);
   git(['diff', '--exit-code', 'f7bf48fdb2737e685c895190b52b5ab421672753', '--', 'development/toms-notebook/0.1.0', 'data/releases.json']);
   pass('preserved-notebook-baseline', 'Notebook 0.1.0 and official registry remain byte-identical to the pre-redesign main snapshot.');
+  const previousPreviews = ['development/small-hours/0.3.0', 'development/keepers-frame/0.3.0', 'development/thirteenth-bell/0.3.0', 'development/toms-notebook/0.2.0'];
+  git(['diff', '--exit-code', 'd2d8ce7d9b24eb281456d6014e1c8e237b843387', '--', ...previousPreviews, 'docs/next-iteration-2026-12-02/session-pack', 'docs/next-iteration-2026-12-02/human-session-pack.zip']);
+  pass('preserved-comparison-builds-and-session-packet', 'All four previous development previews and the earlier human packet remain byte-identical to PR37 main.');
   assert.deepEqual(manifest.sources.filter(source => source.development_preview_path).map(source => source.lane), laneIds, 'The four-preview milestone requires all four playable routes');
   report.development_previews = [];
   for (const source of manifest.sources.filter(source => source.development_preview_path)) {
-    assert.equal(source.development_version, previewVersions[source.lane], 'December redesign version required');
+    assert.equal(source.development_version, previewVersions[source.lane], 'Current interaction-repair version required');
     const prefix = 'development/' + gameIds[source.lane] + '/';
     assert.ok(source.development_preview_path.startsWith(prefix));
     assert.match(source.development_preview_path.slice(prefix.length), /^\d+\.\d+\.\d+\/$/);
