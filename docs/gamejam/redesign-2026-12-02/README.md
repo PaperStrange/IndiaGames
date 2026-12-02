@@ -10,7 +10,7 @@ Status: development source and local engineering verification; publication is ow
 | Character stories feel like the same reading loop | Iona communicates with a ferry, handles private memory and repairs a lamp in an earlier watch. Mara inspects objects then builds and rehearses a room arrangement with different feasible uses. | Whether both stories feel distinct and worth finishing. |
 | Ordinary interaction, weak consequence | Wrong signal consequences persist separately from the next aim. Mara furniture moves change a visible visitor path and repair/gathering activity; blocked access can be corrected, saved and revised. | Whether this causal legibility creates care rather than merely solves a diagram. |
 
-PR34 supplied a useful hypothesis about causal feedback. Its claim that0.2.0 required a remote push before play was incorrect: the locked local build and existing16 browser journeys completed before editing. Its retention proposal is not evidence for daily tasks; no daily loop, analytics or account system was added. No agent test is presented as human enjoyment research.
+PR34 supplied a useful hypothesis about causal feedback. Its claim that 0.2.0 required a remote push before play was incorrect: the locked local build and existing 16 browser journeys completed before editing. Its retention proposal is not evidence for daily tasks; no daily loop, analytics or account system was added. No agent test is presented as human enjoyment research.
 
 ## Actual player-facing sequence
 
@@ -21,18 +21,20 @@ PR34 supplied a useful hypothesis about causal feedback. Its claim that0.2.0 req
 
 There is no timer, sound requirement, score pressure or forced drag. Direct diagram buttons and the complete list of controls express the same reducer events.
 
+Read the [exact-build QA and capture provenance](QA.md).
+
 ## Engineering observations and honest limits
 
-- Baseline0.2.0: local build and16 existing Chromium journeys passed, including independent saves, keyboard/touch, blocked storage, corrupt/future saves and WebGL fallback. Baseline Mara ended with prose after an interpretation; its workbench stayed static.
+- Baseline 0.2.0: local build and16 existing Chromium journeys passed, including independent saves, keyboard/touch, blocked storage, corrupt/future saves and WebGL fallback. Baseline Mara ended with prose after an interpretation; its workbench stayed static.
 - Initial redesign: state tests failed because tests still assumed the old ending and save version. Those journeys were updated to exercise the actual new opening conditions; meaningful collision, rehearsal, revision, migration and signal-history cases were added.
-- Visual failure caught: the first390px Japanese workshop screenshot overlapped destination and furniture labels. Merely checking target dimensions did not catch this. The room now has separate rows; direct spatial taps and screenshots verify the corrected arrangement in all three locales.
+- Visual failure caught: the first 390px Japanese workshop screenshot overlapped destination and furniture labels. Merely checking target dimensions did not catch this. The room now has separate rows; direct spatial taps and screenshots verify the corrected arrangement in all three locales.
 - Environment failures retained locally: offline package cache was incomplete; scoped online locked install succeeded. Default sandbox denied local server sockets and guard-fixture subprocesses; scoped network-enabled execution succeeded. These were not product failures.
-- Validation:73 unit cases,7 version-guard cases,6 localized packs/87 representative views,16 broad browser observations,13 locale/device/storage/fallback cases, and a new3-locale direct spatial/revision journey. Final QA report/commit identifies the exact export; do not transfer an older pass to changed bytes.
+- Validation: 73 unit cases, 7 version-guard cases, 6 localized packs / 87 representative views, 16 broad browser observations, 13 locale/device/storage/fallback cases, and a new 3-locale direct spatial/revision journey. Final QA report/commit identifies the exact export; do not transfer an older pass to changed bytes.
 - Chromium emulation is not physical-device testing. New Japanese and Simplified Chinese prose is draft translation, not fluent approval. No new external human participants or retention results were claimed.
 
 ## Human handoff for this iteration
 
-Use separate fresh browser profiles for the two stories and retain exact URL/version, locale, device/browser, date and consented anonymous participant ID. Do not reveal the solution or prefill saves.
+Start with the [blank human play record](HUMAN-PLAY-RECORD.md). Use separate fresh browser profiles for the two stories and retain exact URL/version, locale, device/browser, date and consented anonymous participant ID. Do not reveal the solution or prefill saves.
 
 1. Before intervention, ask the player to state what they think is happening and why they would help. Record first action, hesitation, what they expected and the visible result.
 2. Iona: record whether they notice that aiming and sending are distinct; whether a failed signal suggests a meaningful revision; whether the recollection timeline and private/public distinction are clear.
