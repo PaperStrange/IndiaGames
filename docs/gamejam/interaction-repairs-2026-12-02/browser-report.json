@@ -1,0 +1,324 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-02T09:44:34.955Z",
+  "engine": "chromium",
+  "mount": "/IndiaGames/development/toms-notebook/0.2.1/",
+  "browser_version": "151.0.7922.173",
+  "assertions": 332,
+  "cases": [
+    {
+      "id": "en-desktop-keyboard-control-focus",
+      "input": "native browser keyboard events",
+      "status": "passed"
+    },
+    {
+      "id": "en-phone-keyboard-control-focus",
+      "input": "native browser keyboard events",
+      "status": "passed"
+    },
+    {
+      "id": "en-tablet-keyboard-control-focus",
+      "input": "native browser keyboard events",
+      "status": "passed"
+    },
+    {
+      "id": "ja-desktop-keyboard-control-focus",
+      "input": "native browser keyboard events",
+      "status": "passed"
+    },
+    {
+      "id": "ja-phone-keyboard-control-focus",
+      "input": "native browser keyboard events",
+      "status": "passed"
+    },
+    {
+      "id": "ja-tablet-keyboard-control-focus",
+      "input": "native browser keyboard events",
+      "status": "passed"
+    },
+    {
+      "id": "zh-Hans-desktop-keyboard-control-focus",
+      "input": "native browser keyboard events",
+      "status": "passed"
+    },
+    {
+      "id": "zh-Hans-phone-keyboard-control-focus",
+      "input": "native browser keyboard events",
+      "status": "passed"
+    },
+    {
+      "id": "zh-Hans-tablet-keyboard-control-focus",
+      "input": "native browser keyboard events",
+      "status": "passed"
+    },
+    {
+      "id": "en-desktop",
+      "input": "mouse",
+      "journey": [
+        "dry",
+        "spill",
+        "erase",
+        "watered",
+        "exposed",
+        "sheltered",
+        "gap",
+        "repair",
+        "closed",
+        "erase two walls",
+        "free",
+        "bank damaged",
+        "undo",
+        "free",
+        "gallery",
+        "resume",
+        "locale switch"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "en-phone",
+      "input": "browser touch events",
+      "journey": [
+        "dry",
+        "spill",
+        "erase",
+        "watered",
+        "exposed",
+        "sheltered",
+        "gap",
+        "repair",
+        "closed",
+        "erase two walls",
+        "free",
+        "bank damaged",
+        "undo",
+        "free",
+        "gallery",
+        "resume",
+        "locale switch"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "en-tablet",
+      "input": "browser touch events",
+      "journey": [
+        "dry",
+        "spill",
+        "erase",
+        "watered",
+        "exposed",
+        "sheltered",
+        "gap",
+        "repair",
+        "closed",
+        "erase two walls",
+        "free",
+        "bank damaged",
+        "undo",
+        "free",
+        "gallery",
+        "resume",
+        "locale switch"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "ja-desktop",
+      "input": "mouse",
+      "journey": [
+        "dry",
+        "spill",
+        "erase",
+        "watered",
+        "exposed",
+        "sheltered",
+        "gap",
+        "repair",
+        "closed",
+        "erase two walls",
+        "free",
+        "bank damaged",
+        "undo",
+        "free",
+        "gallery",
+        "resume",
+        "locale switch"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "ja-phone",
+      "input": "browser touch events",
+      "journey": [
+        "dry",
+        "spill",
+        "erase",
+        "watered",
+        "exposed",
+        "sheltered",
+        "gap",
+        "repair",
+        "closed",
+        "erase two walls",
+        "free",
+        "bank damaged",
+        "undo",
+        "free",
+        "gallery",
+        "resume",
+        "locale switch"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "ja-tablet",
+      "input": "browser touch events",
+      "journey": [
+        "dry",
+        "spill",
+        "erase",
+        "watered",
+        "exposed",
+        "sheltered",
+        "gap",
+        "repair",
+        "closed",
+        "erase two walls",
+        "free",
+        "bank damaged",
+        "undo",
+        "free",
+        "gallery",
+        "resume",
+        "locale switch"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "zh-Hans-desktop",
+      "input": "mouse",
+      "journey": [
+        "dry",
+        "spill",
+        "erase",
+        "watered",
+        "exposed",
+        "sheltered",
+        "gap",
+        "repair",
+        "closed",
+        "erase two walls",
+        "free",
+        "bank damaged",
+        "undo",
+        "free",
+        "gallery",
+        "resume",
+        "locale switch"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "zh-Hans-phone",
+      "input": "browser touch events",
+      "journey": [
+        "dry",
+        "spill",
+        "erase",
+        "watered",
+        "exposed",
+        "sheltered",
+        "gap",
+        "repair",
+        "closed",
+        "erase two walls",
+        "free",
+        "bank damaged",
+        "undo",
+        "free",
+        "gallery",
+        "resume",
+        "locale switch"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "zh-Hans-tablet",
+      "input": "browser touch events",
+      "journey": [
+        "dry",
+        "spill",
+        "erase",
+        "watered",
+        "exposed",
+        "sheltered",
+        "gap",
+        "repair",
+        "closed",
+        "erase two walls",
+        "free",
+        "bank damaged",
+        "undo",
+        "free",
+        "gallery",
+        "resume",
+        "locale switch"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "keyboard-all-folios-desktop",
+      "status": "passed"
+    },
+    {
+      "id": "keyboard-all-folios-phone",
+      "status": "passed"
+    },
+    {
+      "id": "keyboard-all-folios-tablet",
+      "status": "passed"
+    },
+    {
+      "id": "keyboard-tab-commit",
+      "status": "passed"
+    },
+    {
+      "id": "future-save-and-legacy-isolation",
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "external_requests": [],
+  "limitation": "Agent-operated and automated browser observations; not human enjoyment, fluent-language review, physical device or release qualification.",
+  "build_files": {
+    "assets/index-B2voMHIf.js": "844e495e0da9adf69ff170d536a5ce20cb15b856556a9a8892150f656d06bb4e",
+    "assets/index-D8-Ke2le.css": "94c2516331489f235f8632215ecfbb957ffdd73bb6ee0eeca9c2df552a7dfa36",
+    "build-info.json": "1aac4f60b42ff6290b500a7f0c06cea7454c3cee3a9d32bb14d29512e4cdeeab",
+    "favicon.svg": "0e9e5cc3f3c34e7256fc146d4e78fbf6148e79d7259f785f3caf7355eda7355d",
+    "fonts/caveat.ttf": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
+    "fonts/OFL.txt": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b",
+    "index.html": "d325080a62930c2cf0544f83b50245825a69780791fa1fa158dd8d669dcc9ff7",
+    "locale-catalog.json": "6c4cf73ffa1be09c7e4697ac2901bb2b889d98469d5f1d37cc4639355b77d683",
+    "materials/leather-alpha-02.webp": "87584839901a314788780e79bc0d8be3b6fec0ab8d43245cb85701ee3253a596",
+    "materials/vellum-alpha-02.webp": "527f3fa49aa6a69a112b4962655ae41b1146e4f05e978811de992aabaf8cf17f"
+  },
+  "build_info": {
+    "schema_version": 1,
+    "kind": "development-preview",
+    "game": "toms-notebook",
+    "version": "0.2.1",
+    "story": {
+      "id": "margin-garden",
+      "version": 1
+    },
+    "source_inputs_sha256": "f3fe8cb5d11ee0df34b8be873db60e92c72e5c6a1a7b829bdfe5f388cd37418e",
+    "catalogs_sha256": "0f1270f79c805d964f8d59d90c9fc8203954e2136e1688954e37dae69d5a1f9b",
+    "translation_status": {
+      "en": "draft",
+      "ja": "draft",
+      "zh-Hans": "draft"
+    }
+  },
+  "finished_at": "2026-12-02T09:48:05.467Z"
+}

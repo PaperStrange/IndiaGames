@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "runtime_source_commit": "1e5bfc24a625e2ae71ae1c1a43c72f053577739c",
+  "version": "0.2.1",
+  "source_inputs_sha256": "f3fe8cb5d11ee0df34b8be873db60e92c72e5c6a1a7b829bdfe5f388cd37418e",
+  "build_inventory_sha256": "69c231eca8241443af7afa838a375369614b6e6a60fa9810cf68671910a5f58d",
+  "unit_tests": {
+    "passed": 7,
+    "failed": 0
+  },
+  "export_tests": {
+    "passed": 6,
+    "failed": 0
+  },
+  "browser": {
+    "cases": 23,
+    "assertions": 332,
+    "errors": [],
+    "external_requests": []
+  },
+  "before_after_keyboard_probe": {
+    "baseline_cases_with_focus_loss": 9,
+    "repaired_cases": 9
+  },
+  "build_and_export_files_match": 10,
+  "limitations": [
+    "Agent-operated local browser checks, not human enjoyment or fluent-language approval.",
+    "Desktop/phone/tablet browser viewports are not physical-device qualification.",
+    "Independent review and actual public deployment remain pending."
+  ],
+  "retained_failures": [
+    {
+      "kind": "environment",
+      "detail": "Default sandbox nested git spawn returned EPERM; same export tests passed with allowed environment capability without guard changes."
+    },
+    {
+      "kind": "assertion_precision",
+      "detail": "First browser check rejected canvas top=-0.125 CSSpx after correct focus scroll. Diagnostic preserved; viewport-boundary tolerance changed to1CSSpx, then full suite passed."
+    }
+  ]
+}

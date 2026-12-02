@@ -1,0 +1,559 @@
+{
+  "baseline": {
+    "actor": "agent scripted keyboard reproduction",
+    "date": "2026-12-02T09:36:01.212Z",
+    "browser": "151.0.7922.173",
+    "build": {
+      "schema_version": 1,
+      "kind": "development-preview",
+      "game": "toms-notebook",
+      "version": "0.2.0",
+      "story": {
+        "id": "margin-garden",
+        "version": 1
+      },
+      "source_inputs_sha256": "3cf4fb7dd5b9da0d8a96a454208c8d7d2813216b7586b7f9413ff1aa9b39f5c0",
+      "catalogs_sha256": "7abed03ae57e9038c2326a5313ae2c77443bfdeb0242a685b29bbba72ad68813",
+      "translation_status": {
+        "en": "draft",
+        "ja": "draft",
+        "zh-Hans": "draft"
+      }
+    },
+    "cases": [
+      {
+        "lang": "en",
+        "viewport": "desktop",
+        "after": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "nextTab": {
+          "tag": "A",
+          "id": "",
+          "action": "home",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        }
+      },
+      {
+        "lang": "en",
+        "viewport": "phone",
+        "after": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "nextTab": {
+          "tag": "A",
+          "id": "",
+          "action": "home",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        }
+      },
+      {
+        "lang": "en",
+        "viewport": "tablet",
+        "after": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "nextTab": {
+          "tag": "A",
+          "id": "",
+          "action": "home",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        }
+      },
+      {
+        "lang": "ja",
+        "viewport": "desktop",
+        "after": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "nextTab": {
+          "tag": "A",
+          "id": "",
+          "action": "home",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        }
+      },
+      {
+        "lang": "ja",
+        "viewport": "phone",
+        "after": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "nextTab": {
+          "tag": "A",
+          "id": "",
+          "action": "home",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        }
+      },
+      {
+        "lang": "ja",
+        "viewport": "tablet",
+        "after": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "nextTab": {
+          "tag": "A",
+          "id": "",
+          "action": "home",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        }
+      },
+      {
+        "lang": "zh-Hans",
+        "viewport": "desktop",
+        "after": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "nextTab": {
+          "tag": "A",
+          "id": "",
+          "action": "home",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        }
+      },
+      {
+        "lang": "zh-Hans",
+        "viewport": "phone",
+        "after": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "nextTab": {
+          "tag": "A",
+          "id": "",
+          "action": "home",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        }
+      },
+      {
+        "lang": "zh-Hans",
+        "viewport": "tablet",
+        "after": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "nextTab": {
+          "tag": "A",
+          "id": "",
+          "action": "home",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "BODY",
+          "id": "",
+          "action": null,
+          "page": null
+        }
+      }
+    ],
+    "errors": [],
+    "limitations": "Browser emulation, not actual devices, fluent language review, human comprehension or enjoyment."
+  },
+  "repaired": {
+    "actor": "agent scripted keyboard reproduction",
+    "date": "2026-12-02T09:45:18.263Z",
+    "browser": "151.0.7922.173",
+    "build": {
+      "schema_version": 1,
+      "kind": "development-preview",
+      "game": "toms-notebook",
+      "version": "0.2.1",
+      "story": {
+        "id": "margin-garden",
+        "version": 1
+      },
+      "source_inputs_sha256": "f3fe8cb5d11ee0df34b8be873db60e92c72e5c6a1a7b829bdfe5f388cd37418e",
+      "catalogs_sha256": "0f1270f79c805d964f8d59d90c9fc8203954e2136e1688954e37dae69d5a1f9b",
+      "translation_status": {
+        "en": "draft",
+        "ja": "draft",
+        "zh-Hans": "draft"
+      }
+    },
+    "cases": [
+      {
+        "lang": "en",
+        "viewport": "desktop",
+        "after": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "erase",
+          "page": null
+        },
+        "nextTab": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "reset",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "INPUT",
+          "id": "motion",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "INPUT",
+          "id": "save",
+          "action": null,
+          "page": null
+        }
+      },
+      {
+        "lang": "en",
+        "viewport": "phone",
+        "after": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "erase",
+          "page": null
+        },
+        "nextTab": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "reset",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "INPUT",
+          "id": "motion",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "INPUT",
+          "id": "save",
+          "action": null,
+          "page": null
+        }
+      },
+      {
+        "lang": "en",
+        "viewport": "tablet",
+        "after": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "erase",
+          "page": null
+        },
+        "nextTab": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "reset",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "INPUT",
+          "id": "motion",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "INPUT",
+          "id": "save",
+          "action": null,
+          "page": null
+        }
+      },
+      {
+        "lang": "ja",
+        "viewport": "desktop",
+        "after": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "erase",
+          "page": null
+        },
+        "nextTab": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "reset",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "INPUT",
+          "id": "motion",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "INPUT",
+          "id": "save",
+          "action": null,
+          "page": null
+        }
+      },
+      {
+        "lang": "ja",
+        "viewport": "phone",
+        "after": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "erase",
+          "page": null
+        },
+        "nextTab": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "reset",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "INPUT",
+          "id": "motion",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "INPUT",
+          "id": "save",
+          "action": null,
+          "page": null
+        }
+      },
+      {
+        "lang": "ja",
+        "viewport": "tablet",
+        "after": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "erase",
+          "page": null
+        },
+        "nextTab": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "reset",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "INPUT",
+          "id": "motion",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "INPUT",
+          "id": "save",
+          "action": null,
+          "page": null
+        }
+      },
+      {
+        "lang": "zh-Hans",
+        "viewport": "desktop",
+        "after": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "erase",
+          "page": null
+        },
+        "nextTab": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "reset",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "INPUT",
+          "id": "motion",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "INPUT",
+          "id": "save",
+          "action": null,
+          "page": null
+        }
+      },
+      {
+        "lang": "zh-Hans",
+        "viewport": "phone",
+        "after": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "erase",
+          "page": null
+        },
+        "nextTab": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "reset",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "INPUT",
+          "id": "motion",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "INPUT",
+          "id": "save",
+          "action": null,
+          "page": null
+        }
+      },
+      {
+        "lang": "zh-Hans",
+        "viewport": "tablet",
+        "after": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "erase",
+          "page": null
+        },
+        "nextTab": {
+          "tag": "BUTTON",
+          "id": "",
+          "action": "reset",
+          "page": null
+        },
+        "motionAfter": {
+          "tag": "INPUT",
+          "id": "motion",
+          "action": null,
+          "page": null
+        },
+        "saveAfter": {
+          "tag": "INPUT",
+          "id": "save",
+          "action": null,
+          "page": null
+        }
+      }
+    ],
+    "errors": [],
+    "limitations": "Browser emulation, not actual devices, fluent language review, human comprehension or enjoyment."
+  },
+  "status": "Original observed focus-loss sequence repaired in all nine corresponding cases. Full suite and independent review tracked separately."
+}
