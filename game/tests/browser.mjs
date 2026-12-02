@@ -30,13 +30,15 @@ async function stroke(page,points,touch=false){
   const expanded=[coords[0]];for(let i=1;i<coords.length;i++){const a=coords[i-1],b=coords[i],n=Math.max(1,Math.ceil(Math.hypot(a.x-b.x,a.y-b.y)/10));for(let j=1;j<=n;j++)expanded.push({x:a.x+(b.x-a.x)*j/n,y:a.y+(b.y-a.y)*j/n});}
   if(touch&&engine==='chromium'){
     const cdp=await page.context().newCDPSession(page);
-    // Plausible ordered gesture samples with release timestamped NOW.
-    // Default near-instant CDP moves suppress the next tap even in a static
-    // browser fixture. This adds no post-release wait and never retries a tap.
-    const count=expanded.length;
-    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',timestamp:Date.now()/1000-count*.04,touchPoints:[{...expanded[0],radiusX:4,radiusY:4,force:.5,id:1}]});
-    for(let i=1;i<count;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',timestamp:Date.now()/1000-(count-i)*.04,touchPoints:[{...expanded[i],radiusX:4,radiusY:4,force:.5,id:1}]});
-    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',timestamp:Date.now()/1000,touchPoints:[]});await cdp.detach();
+    // Pace the actual motion like a finger: 10px steps at40ms (~250px/s).
+    // An instant CDP move stream suppresses the next tap even in a static
+    // handler-free browser fixture. Never delay after release or retry Test.
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...expanded[0],radiusX:4,radiusY:4,force:.5,id:1}]});
+    for(const p of expanded.slice(1)){
+      await new Promise(resolve=>setTimeout(resolve,40));
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{...p,radiusX:4,radiusY:4,force:.5,id:1}]});
+    }
+    await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cdp.detach();
   }
   else{await page.mouse.move(expanded[0].x,expanded[0].y);await page.mouse.down();for(const p of expanded.slice(1))await page.mouse.move(p.x,p.y);await page.mouse.up();}
 }
