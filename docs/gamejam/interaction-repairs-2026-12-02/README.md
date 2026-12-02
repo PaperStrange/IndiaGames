@@ -20,4 +20,25 @@ Private original reproduction and 320px diagnostic journeys are retained by the 
 
 ## Result
 
-Implementation and validation pending at this plan commit.
+Runtime source: **`9e8f4cabd04535ceaa0369ac15098ea852cc0123`**. The only public-file changes are `state.js` and the development README. The serializer now omits code points excluded by XML 1.0, with Unicode-aware matching that keeps complete valid surrogate pairs. In-page writing and rules remain unchanged. Plan commit: `f2e3482`.
+
+| Verification | Observed result |
+| --- | --- |
+| Pure rules/export/locale checks | 28 passed, including every illegal low-control boundary, U+FFFE/U+FFFF, lone surrogates and preserved valid BMP/astral/combined text |
+| Two strict committed exports | Identical 12-file inventories; 132643 bytes; inventory SHA-256 `1a7390606e524c2e08f707fd9b24cb07d34f48c1a954323e52726ca16c90337b` |
+| Root and nested HTTP mounts | Each passed 33 optional-flow, 236 locale/SVG, 339 workshop and 30 new XML-clipboard checks |
+| Optional timer | Three cases / nine checks passed, including actual 45-second expiry |
+| Negative control | The new actual-download test failed against preserved `0.3.0` exactly when reopening the malformed SVG, after three input-preservation checks |
+| Independent review | Exact runtime/export reviewed; 12 boundary cases and three actual downloads passed, including image decode |
+
+[Inventory and verification summary](evidence/verification-summary.json) · [Root download records](evidence/xml-root.json) · [Nested download records](evidence/xml-nested.json). Original reproduction files, failed-test logs, complete drivers, exports and diagnostics remain private. Published synthetic input code points contain no player data. The independent reviewer used a separate harness; this implementation's own test result is not presented as independent review.
+
+Reproduce from this checkout with Node 24, Python 3, Playwright 1.62.1 and installed Chromium (recorded 151.0.7922.173):
+
+```sh
+cd memorable-moments-game
+npm test
+PLAYWRIGHT_PATH=/path/to/playwright CHROMIUM_PATH=/path/to/chromium npm run verify:development -- --repo /absolute/path/to/checkout --commit 9e8f4cabd04535ceaa0369ac15098ea852cc0123 --output /new/external/evidence-directory
+```
+
+Keep `0.3.0` immutable. The proposed public route is `/IndiaGames/development/small-hours/0.3.1/`; actual deployment is the coordinator's next step and is not established by these local checks. Human formative records may use either version if they record it accurately; this patch changes no loop, copy or input semantics. New mechanic selection, accepted human bookings, fluent review and actual device observations remain pending.

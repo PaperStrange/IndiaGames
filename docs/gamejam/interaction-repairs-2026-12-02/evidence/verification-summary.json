@@ -1,0 +1,128 @@
+{
+  "status": "pass",
+  "source_commit": "9e8f4cabd04535ceaa0369ac15098ea852cc0123",
+  "version": "0.3.1",
+  "development_only": true,
+  "method": "Automated local committed-artifact checks; no human-pair, fluent-language, physical-device, OS-viewer, enjoyment or official-release claim.",
+  "unit_checks": 28,
+  "inventory": {
+    "files": {
+      "README.md": "bc567fbab59fa7f6277b829493ae100518542252cf3d1cf7c0d9b170dfddca4e",
+      "content.js": "c4f31dd514c1407b780fcab57a5edfdcc63d821db8223cf207a027fdcd767c1d",
+      "countdown.js": "91083a0e752e8c0e81a9b3adc7ef54c15ea17df0cb8e902ced0780b0fbd86b48",
+      "game.js": "93bfd4ae04d8306049d7b5f46d0b4301bbb9854a25acbf93cc80c4f652b4dcda",
+      "icons.js": "7c05b43160356b9697665ae9cf0f0eb759441830aae030c2dfa867e28f61e2dd",
+      "index.html": "0668273b8c83db200c214bbd66fcc18ab02865ad07b18e73d9c1c77dc6f728fd",
+      "locale-catalog.json": "23de08f4fb3b73d3b8afff79f25af1c36125dda0d9461a91776b5dffd9bf8964",
+      "locales.js": "4fa94aece5283f6aa37aa180ce4e768978c057164460015eda6f678a6374eb53",
+      "messages.js": "677d34956a5a2097ade5c34889781d68909a7178076f228af49015fdec94fea1",
+      "state.js": "3ecbed63f3baf3558566bfbed28acbb3288f1a6ac40653d49eab82449e69892b",
+      "style.css": "8e5c85382b97003f86c374ceed5a4ad452b61e78ad57a77b6eb7e23499e20cd7",
+      "views.js": "6e5b3aeb47cfc44550941dcf55c710abe45746a1f318af0f05227ab99618b9fa"
+    },
+    "file_count": 12,
+    "bytes": 132643,
+    "inventory_sha256": "1a7390606e524c2e08f707fd9b24cb07d34f48c1a954323e52726ca16c90337b"
+  },
+  "second_export_matches": true,
+  "inventory_unchanged_after_checks": true,
+  "mounts": [
+    "/",
+    "/IndiaGames/development/small-hours/"
+  ],
+  "checks_per_mount": {
+    "optional_flow": 33,
+    "locale_svg": 236,
+    "workshop": 339,
+    "xml_clipboard": 30
+  },
+  "timer": {
+    "cases": 3,
+    "checks": 9,
+    "real_expiry": true
+  },
+  "tooling_sha256": {
+    "memorable-moments-game/scripts/development-export.mjs": "e129281b627449120b6f9e5a330522fc47ae4ccd564a92de534065c6c13f524e",
+    "memorable-moments-game/scripts/verify-development-export.mjs": "1f12b04ce63cbed06635665f7049a10ac80ce7ccd1d4383addaf436bda1bfde0",
+    "memorable-moments-game/tests/browser.mjs": "7f9f42e7e75d3aee0be79c800c22d304ae231f16cfce1ecb199c8260a83e0e90",
+    "memorable-moments-game/tests/timer-browser.mjs": "0cdfeec26a025b7486a1800f7605a9be529ea8de87faa5e8b694f522c3e59344",
+    "memorable-moments-game/tests/locales-browser.mjs": "1dbc3bb699eb12d3b12394e99854d5b2183936e07e2a2d372dfa3f5b36ad62e1",
+    "memorable-moments-game/tests/workshop-browser.mjs": "6064df1a6dda67470f7c281ac0beb82dea79f3d20e39aec61593b34ca9852678",
+    "memorable-moments-game/tests/workshop-journey.mjs": "246c59cbd176c69a1bfce43a4ec2fa5caf7714f47de6d28ba1d6d40728325708",
+    "memorable-moments-game/tests/svg-export-browser.mjs": "be476fb022d9f87f8efc09a1cd886e35db6617d2dc01a933c7ff4dbe99234db7"
+  },
+  "commands": [
+    {
+      "label": "browser-root",
+      "runner_sha256": "7f9f42e7e75d3aee0be79c800c22d304ae231f16cfce1ecb199c8260a83e0e90",
+      "exit_code": 0,
+      "log": "browser-root.log"
+    },
+    {
+      "label": "locales-root",
+      "runner_sha256": "1dbc3bb699eb12d3b12394e99854d5b2183936e07e2a2d372dfa3f5b36ad62e1",
+      "exit_code": 0,
+      "log": "locales-root.log"
+    },
+    {
+      "label": "xml-root",
+      "runner_sha256": "be476fb022d9f87f8efc09a1cd886e35db6617d2dc01a933c7ff4dbe99234db7",
+      "exit_code": 0,
+      "log": "xml-root.log"
+    },
+    {
+      "label": "workshop-root",
+      "runner_sha256": "6064df1a6dda67470f7c281ac0beb82dea79f3d20e39aec61593b34ca9852678",
+      "exit_code": 0,
+      "log": "workshop-root.log"
+    },
+    {
+      "label": "browser-nested",
+      "runner_sha256": "7f9f42e7e75d3aee0be79c800c22d304ae231f16cfce1ecb199c8260a83e0e90",
+      "exit_code": 0,
+      "log": "browser-nested.log"
+    },
+    {
+      "label": "locales-nested",
+      "runner_sha256": "1dbc3bb699eb12d3b12394e99854d5b2183936e07e2a2d372dfa3f5b36ad62e1",
+      "exit_code": 0,
+      "log": "locales-nested.log"
+    },
+    {
+      "label": "xml-nested",
+      "runner_sha256": "be476fb022d9f87f8efc09a1cd886e35db6617d2dc01a933c7ff4dbe99234db7",
+      "exit_code": 0,
+      "log": "xml-nested.log"
+    },
+    {
+      "label": "workshop-nested",
+      "runner_sha256": "6064df1a6dda67470f7c281ac0beb82dea79f3d20e39aec61593b34ca9852678",
+      "exit_code": 0,
+      "log": "workshop-nested.log"
+    },
+    {
+      "label": "timer",
+      "runner_sha256": "0cdfeec26a025b7486a1800f7605a9be529ea8de87faa5e8b694f522c3e59344",
+      "exit_code": 0,
+      "log": "timer.log"
+    }
+  ],
+  "errors": [],
+  "started_at": "2026-12-02T09:43:27.984Z",
+  "completed_at": "2026-12-02T09:47:16.147Z",
+  "independent_review": {
+    "reviewed_commit": "9e8f4cabd04535ceaa0369ac15098ea852cc0123",
+    "result": "pass",
+    "boundary_cases": 12,
+    "actual_download_cases": 3
+  },
+  "negative_control": {
+    "source": "preserved development/small-hours/0.3.0",
+    "runtime_source_commit": "02f78b80c6760922a7738530fd309aecfc03238b",
+    "result": "expected_failure",
+    "completed_prechecks": 3,
+    "reason": "Actual downloaded artifact fails XML parsing; U+FFFE/U+FFFF input is retained by the old serializer.",
+    "original_reproduction_sha256": "8692921248b25afd9ef439deb935ce8b01381ba613f2464a3370444de57c8e85"
+  },
+  "public_deployment": "pending coordinator publication and verification"
+}

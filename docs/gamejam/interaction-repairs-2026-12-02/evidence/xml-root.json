@@ -1,0 +1,93 @@
+{
+  "method": "One-agent scripted actual-download regression with synthetic clipboard boundaries. Local Chromium, not human-pair, physical-device, OS-viewer or fluent-language evidence.",
+  "cases": [
+    {
+      "locale": "en",
+      "status": "pass",
+      "filename": "en-xml-safe.svg",
+      "bytes": 3418,
+      "acceptedMemoryCodepoints": [
+        "41",
+        "1",
+        "b",
+        "fffe",
+        "ffff",
+        "fffd",
+        "58",
+        "fffd",
+        "42",
+        "20",
+        "10000",
+        "20",
+        "1f468",
+        "200d",
+        "1f469",
+        "200d",
+        "1f467",
+        "200d",
+        "1f466"
+      ],
+      "reopened": "Actual downloaded bytes served as SVG over same-machine HTTP"
+    },
+    {
+      "locale": "ja",
+      "status": "pass",
+      "filename": "ja-xml-safe.svg",
+      "bytes": 3518,
+      "acceptedMemoryCodepoints": [
+        "41",
+        "1",
+        "b",
+        "fffe",
+        "ffff",
+        "fffd",
+        "58",
+        "fffd",
+        "42",
+        "20",
+        "10000",
+        "20",
+        "1f468",
+        "200d",
+        "1f469",
+        "200d",
+        "1f467",
+        "200d",
+        "1f466"
+      ],
+      "reopened": "Actual downloaded bytes served as SVG over same-machine HTTP"
+    },
+    {
+      "locale": "zh-Hans",
+      "status": "pass",
+      "filename": "zh-Hans-xml-safe.svg",
+      "bytes": 3226,
+      "acceptedMemoryCodepoints": [
+        "41",
+        "1",
+        "b",
+        "fffe",
+        "ffff",
+        "fffd",
+        "58",
+        "fffd",
+        "42",
+        "20",
+        "10000",
+        "20",
+        "1f468",
+        "200d",
+        "1f469",
+        "200d",
+        "1f467",
+        "200d",
+        "1f466"
+      ],
+      "reopened": "Actual downloaded bytes served as SVG over same-machine HTTP"
+    }
+  ],
+  "checks": 30,
+  "errors": [],
+  "browser": "151.0.7922.173",
+  "status": "pass"
+}
