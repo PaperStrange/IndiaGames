@@ -24,10 +24,10 @@ December 2, 2026. The owner asked to continue the ongoing sprint. Remote `main` 
 
 | Lane | Initial investigation | Change selection |
 | --- | --- | --- |
-| Small Hours | Contribution, revision, keepsake and input recovery | Pending reproduction |
-| Vivid | Both story flows, language changes and input/state continuity | Pending reproduction |
-| Bell | Action/cost/phase affordances and current applicability of #29–31 | Pending reproduction |
-| Notebook | Drawing, repair, Undo and keyboard focus continuity | Pending reproduction |
-| Dashboard | Perspective aliases (#32), current entry/images versus historical issues | Pending reproduction |
+| Small Hours | Contribution, revision, keepsake and input recovery | Repair invalid XML characters in downloaded SVG; synthetic clipboard edge, no common-user incidence claim. Patch 0.3.1. |
+| Vivid | Both story flows, language changes and input/state continuity | Prevent Mara's visitor marker obscuring/intercepting arrangement controls at narrow board widths. Patch 0.3.1. |
+| Bell | Action/cost/phase affordances and current applicability of #29–31 | Repair native keyboard focus after Original actions and ordinary advances. Patch 0.3.1. |
+| Notebook | Drawing, repair, Undo and keyboard focus continuity | Preserve meaningful keyboard focus through toolbar, preference and page rerenders. Patch 0.2.1. |
+| Dashboard | Perspective aliases (#32), current entry/images versus historical issues | Group the explicit UX/accessibility spelling aliases without changing raw task records. |
 
 Human-observation cards SH-29, KF-36, TB-28 and TN-17 remain pending; this engineering pass does not complete them.
