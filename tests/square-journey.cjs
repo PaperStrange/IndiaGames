@@ -23,7 +23,7 @@ const report = {
   limitations: 'Automated Chromium; mobile and iframe dimensions are emulated. No human participants, physical device, screen-reader or fun assessment.',
   scenarios: [], notRunScenarios: [], pageErrors: [], consoleErrors: [], failedRequests: []
 };
-const sourceFiles = ['index.html', 'css/main.css', 'js/data.js', 'js/echo-time.js', 'js/square-event.js', 'js/engine.js', 'build.mjs'];
+const sourceFiles = ['index.html', 'css/main.css', 'js/data.js', 'js/echo-time.js', 'js/visit-plan.js', 'js/square-event.js', 'js/engine.js', 'build.mjs'];
 function inventory() {
   return sourceFiles.map(file => ({file, sha256: crypto.createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex')}));
 }
@@ -42,7 +42,7 @@ function serve() {
       if (!target.startsWith(root + path.sep)) { res.writeHead(403); res.end(); return; }
       fs.readFile(target, (error, body) => {
         if (error) { res.writeHead(404); res.end(); return; }
-        const types = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.webp':'image/webp'};
+        const types = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.webp':'image/webp', '.svg':'image/svg+xml', '.json':'application/json'};
         res.writeHead(200, {'Content-Type': types[path.extname(target)] || 'application/octet-stream'}); res.end(body);
       });
     });
@@ -164,6 +164,23 @@ async function run(name, fn, options = {}) {
     await photo('immutable-previous-contrast');
   });
 
+  await run('Contrast draft revises costs and cancels without spending', async () => {
+    await page.goto(base + '?mode=contrast'); await click('#startBtn');
+    assert.equal(await page.locator('#contrastMode').getAttribute('aria-pressed'), 'true');
+    await visit('Glassworks'); await page.locator('#choices button').first().click();
+    assert.match(await text('#planFracture'), /0 → 2\/4/);
+    assert.equal(await text('#actionMetric'), '0');
+    await page.locator('#choices button').nth(1).click();
+    assert.match(await text('#planFracture'), /0 → 1\/4/);
+    await click('#closeEncounter'); assert.equal(await text('#actionMetric'), '0');
+    assert.equal(await page.locator('#fractureTrack').getAttribute('aria-label'), 'Fracture 0 of 4');
+    await visit('Bell Square'); await page.locator('#choices button').first().click();
+    assert.match(await text('#planClock'), /Dawn → Noon/); await photo('draft-before-commit');
+    await click('#continueBtn'); assert.equal(await text('#actionMetric'), '1');
+    assert.equal(await page.locator('#batchModal').isVisible(), true); await finish();
+    await known(true); await observe('Draft revisions and cancellation cost nothing; commit settles once');
+  });
+
   await run('cancel and late arrival never manufacture eyewitness knowledge', async () => {
     await boot(); await visit('Bell Square'); await known(false);
     assert.equal(await page.locator(prep).isDisabled(), true);
@@ -209,14 +226,21 @@ async function run(name, fn, options = {}) {
     assert.equal(await text('#momentum'), '3'); await click('#closeEncounter');
     await visit('Bell Square'); assert.equal(await page.locator('#borrowMinute').getAttribute('aria-pressed'), 'false');
     await click('#borrowMinute'); await repeatActivation(prep);
-    assert.equal(await text('#momentum'), '2'); assert.equal(await text('#actionMetric'), '4');
+    assert.equal(await text('#momentum'), '3'); assert.equal(await text('#actionMetric'), '3');
+    assert.equal(await page.locator('#fractureTrack').getAttribute('aria-label'), 'Fracture 0 of 4');
+    assert.equal(await page.locator('#originalMode').isDisabled(), false);
+    assert.equal(await page.locator('#closeEncounter').isDisabled(), false);
+    assert.match(await text('#planClock'), /Dawn → Dawn/);
+    await repeatActivation('#continueBtn');
+    assert.equal(await text('#actionMetric'), '4');
     assert.equal(await page.locator('#fractureTrack').getAttribute('aria-label'), 'Fracture 1 of 4');
     assert.equal(await page.locator('#originalMode').isDisabled(), true);
     assert.equal(await page.locator('#closeEncounter').isDisabled(), true);
-    await repeatActivation('#continueBtn');
     assert.match(await text('#batchList'), /forecast stays locked and unresolved/);
     assert.equal(await text('#momentum'), '2'); await status('pending');
     await repeatActivation('#batchContinue'); assert.match(await text('#runLabel'), /Loop 2 · Dawn/);
+    assert.match(await text('#minaThreadText'), /side passage is ready.*ordinary visit.*Mina has not crossed/);
+    assert.equal(await page.locator('#followMina').isVisible(), false);
     assert.equal(await page.locator('#predictionChoices button:enabled').count(), 0);
     await visit('Bell Square'); assert.equal(await page.locator('#borrowMinute').isDisabled(), true);
     assert.equal(await page.locator(prep).isDisabled(), true); await click('#closeEncounter');

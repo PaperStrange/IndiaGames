@@ -18,7 +18,7 @@ const read = (p) => readFileSync(join(root, p), 'utf8');
 
 let html = read('index.html');
 const css = read('css/main.css');
-const scriptPaths = ['js/actions.js','js/echo-time.js','js/square-event.js','js/story-locales.js','js/ui-locales.js','js/messages.js','js/i18n.js','js/data.js','js/engine.js'];
+const scriptPaths = ['js/actions.js','js/echo-time.js','js/visit-plan.js','js/square-event.js','js/story-locales.js','js/ui-locales.js','js/messages.js','js/i18n.js','js/data.js','js/engine.js'];
 const scripts = Object.fromEntries(scriptPaths.map(path => [path, read(path)]));
 // Validate the entire translation contract before writing either output file.
 const context = {window:{}};

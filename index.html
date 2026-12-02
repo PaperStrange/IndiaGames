@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="game-version" content="0.3.0-development">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="data:," />
@@ -31,6 +32,11 @@
           <div class="phase" data-phase="3"><strong>Midnight</strong>13th bell</div>
         </div>
         <div class="brief"><span class="sigil">13</span><div><b id="objectiveTitle">Find what the tower is pulling from the town.</b><span id="objectiveText">Choose a district. Each visit advances the clock; at midnight, the town returns changed.</span></div></div>
+        <section class="mina-thread contrast-only" id="minaThread" hidden aria-labelledby="minaThreadTitle">
+          <div class="thread-head"><b id="minaThreadTitle">One flower. A different morning.</b><span class="development-label">Development 0.3.0</span></div>
+          <ol class="memory-trail"><li id="threadWitness"><span>01</span><b>Witness</b></li><li id="threadRemember"><span>02</span><b>Remember</b></li><li id="threadIntervene"><span>03</span><b>Intervene</b></li></ol>
+          <p id="minaThreadText"></p><button class="text-btn" id="followMina" type="button">Visit Bell Square</button>
+        </section>
         <div class="companion-note contrast-only" hidden><b>Companion layer</b><span>The screen handles schedules, compression, and consequences. The tabletop kit keeps the clue cards, hidden envelopes, and debate at the table.</span></div>
         <section class="schedule-panel contrast-only" id="schedulePanel" hidden aria-labelledby="scheduleTitle"><div class="schedule-head"><h3 id="scheduleTitle">People × phase ledger</h3><span>Plan from patterns, not waypoints.</span></div><div class="schedule-grid" id="scheduleGrid"></div></section>
         <section class="forecast" aria-labelledby="forecastTitle"><div class="forecast-head"><div><div class="forecast-label" id="forecastLabel">Prediction · before the next bell</div><h3 id="forecastTitle">What changes by noon?</h3><p id="forecastClue">Read the schedule, then commit before you travel.</p></div><div class="forecast-state" id="forecastState">Undeclared</div></div><p class="forecast-memory" id="forecastMemory" hidden></p><div class="prediction-choices" id="predictionChoices"></div></section>
@@ -66,7 +72,7 @@
         </section>
         <section class="encounter-panel" id="eventModal" aria-labelledby="eventTitle">
           <div class="event-art"><div id="eventIcon"></div><div class="weather" id="eventWeather"></div></div>
-          <div class="event-body"><div class="encounter-top"><div><div class="event-label" id="eventLabel"></div><h2 id="eventTitle"></h2></div><button class="close-encounter" id="closeEncounter" type="button">Choose elsewhere</button></div><p id="eventText"></p><div class="borrow-minute" id="borrowPanel" hidden><p id="borrowCopy"></p><button class="skip-scene" id="borrowMinute" type="button" aria-pressed="false">Borrow a minute · 1 Momentum</button></div><button class="skip-scene" id="skipScene" type="button" hidden>Skip mastered scene · Spend 1 Momentum</button><div class="choices" id="choices"></div><div id="result" hidden><p class="result-note" id="resultText"></p><button class="primary" id="continueBtn" type="button">Continue the day</button></div></div>
+          <div class="event-body"><div class="encounter-top"><div><div class="event-label" id="eventLabel"></div><h2 id="eventTitle"></h2></div><button class="close-encounter" id="closeEncounter" type="button">Choose elsewhere</button></div><p id="eventText"></p><div class="borrow-minute" id="borrowPanel" hidden><p id="borrowCopy"></p><button class="skip-scene" id="borrowMinute" type="button" aria-pressed="false">Borrow a minute · 1 Momentum</button></div><button class="skip-scene" id="skipScene" type="button" hidden>Skip mastered scene · Spend 1 Momentum</button><p class="plan-instruction" id="planInstruction" hidden>Choose a plan. Change your mind freely before you commit.</p><div class="choices" id="choices"></div><section id="visitPlan" class="visit-plan" hidden aria-labelledby="planTitle" aria-live="polite"><h3 id="planTitle"></h3><div class="plan-metrics"><div><span>Clock</span><b id="planClock"></b></div><div><span>Fracture</span><b id="planFracture"></b></div><div><span>Momentum cost</span><b id="planMomentum"></b></div></div><p id="planOutcome"></p></section><div id="result" hidden><p class="result-note" id="resultText"></p><button class="primary" id="continueBtn" type="button">Continue the day</button></div></div>
         </section>
       </section>
       <aside class="side">
@@ -115,7 +121,7 @@
       <div class="event-body">
         <div class="event-label" id="startLabel">A 4–8 minute solo adventure</div><h2 id="startTitle">Walk a day that refuses to repeat.</h2>
         <p id="startText">You have three visits before the thirteenth bell—unless Fracture reaches 4 and catastrophe arrives early. Predict scheduled events to gain Momentum, then carry one bond and one object through midnight. Scars never reset.</p>
-        <p class="locale-help">Forecasts are optional. A scene action records a visit; resolve its receipt to continue. At midnight, choose one bond and one object, then confirm.</p>
+        <p class="locale-help" id="startFlowHelp">Forecasts are optional. A scene action records a visit; resolve its receipt to continue. At midnight, choose one bond and one object, then confirm.</p>
         <div class="how" id="startHow"><div><b>1 · Predict</b>Commit before the next bell.</div><div><b>2 · Travel & act</b>Every choice strains the town.</div><div><b>3 · Spend Momentum</b>Skip scenes you have mastered.</div><div><b>4 · Anchor</b>Choose what tomorrow remembers.</div></div>
         <label class="locale-field"><span>Language</span><select class="locale-choice" aria-label="Language" data-no-i18n><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh-Hans" lang="zh-Hans">简体中文</option></select></label><p class="locale-help">Change language at the map between visits. Your run stays in this tab; reloading starts over.</p>
         <button class="primary" id="startBtn" type="button">Step into Bellweather</button>
@@ -135,6 +141,7 @@
 
   <script src="js/actions.js"></script>
   <script src="js/echo-time.js"></script>
+  <script src="js/visit-plan.js"></script>
   <script src="js/square-event.js"></script>
   <script src="js/story-locales.js"></script>
   <script src="js/ui-locales.js"></script>

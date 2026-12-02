@@ -158,3 +158,10 @@ body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto San
 @media(max-width:390px){.place{min-width:68px;max-width:90px}.place b{font-size:.75rem}}
 
 @media(max-width:620px){.map-caption{font-size:.7rem;line-height:1.3}.map-clock span{font-size:.6rem}}
+
+/* Development 0.3: knowledge has a visible path; action drafts cost nothing. */
+.mina-thread{margin:12px 0;padding:16px;border:1px solid var(--teal);border-radius:10px;background:var(--paper)}
+.thread-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.development-label{font-size:.7rem;color:var(--muted)}
+.memory-trail{display:flex;gap:8px;list-style:none;padding:0;margin:14px 0}.memory-trail li{flex:1;min-width:0;border-bottom:3px solid var(--line);padding:7px 3px;display:flex;gap:8px;align-items:center;font-size:.8rem;overflow-wrap:anywhere}.memory-trail span{color:var(--muted)}.memory-trail .complete{border-color:var(--teal);color:var(--teal)}.memory-trail [aria-current="step"]{border-color:var(--brass);background:var(--paper-2)}.mina-thread p{font-size:.9rem;margin:8px 0;line-height:1.6}.mina-thread button{min-height:44px}
+.plan-instruction{font-size:.85rem;color:var(--teal);font-weight:700}.choice[aria-pressed="true"]{border:2px solid var(--teal);background:color-mix(in srgb,var(--teal) 9%,var(--paper))}.visit-plan{padding:14px;border:2px solid var(--teal);border-radius:8px;margin-top:14px;background:var(--paper-2)}.visit-plan h3{font-size:1rem;margin:0 0 10px}.visit-plan p{font-size:.85rem;line-height:1.5;margin:12px 0 0}.plan-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.plan-metrics div{display:flex;flex-direction:column;gap:5px;min-width:0}.plan-metrics span{font-size:.72rem;color:var(--muted)}.plan-metrics b{font-size:.9rem;overflow-wrap:anywhere}.visit-plan[data-danger="true"]{border-color:var(--danger)}.visit-plan[hidden],.plan-instruction[hidden],.mina-thread[hidden]{display:none}
+@media(max-width:450px){.plan-metrics{grid-template-columns:1fr 1fr}.plan-metrics div:first-child{grid-column:1/-1}.memory-trail li{flex-direction:column;align-items:flex-start}}

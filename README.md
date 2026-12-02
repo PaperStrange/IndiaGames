@@ -4,7 +4,7 @@ A time-loop mystery adventure that plays in the browser. One town, one cracked
 bell, three loops to understand what the thirteenth chime is pulling out of the
 day — then break it.
 
-Current development milestone: [English, Japanese and Simplified Chinese](docs/gamejam/localization-2026-11-06/README.md), with semantic action IDs, localized narrative/UI and device preparation. This is a new development build, not an approved release. The staged **0.1.0** package and previous Contrast study reference remain unchanged; use the frozen study package for its registered protocol.
+Current development milestone: [0.3.0 · a different morning](docs/gamejam/redesign-2026-12-02/README.md). Contrast now opens with Mina’s crossing, makes action plans freely revisable before commitment, and projects clock/Fracture costs where the decision happens. The existing witnessed-clue intervention and all district choices remain. English, Japanese and Simplified Chinese are implemented; fluent human review and physical-device approval remain pending. The frozen **0.1.0** package and previous Contrast study reference are unchanged.
 
 For actual studies, use the [verified facilitator setup](docs/gamejam/readiness-2026-11-05/FACILITATOR-SETUP.md) and its linked blank records. The [November 20 plan](docs/gamejam/launch-2026-11-20/README.md) retains the human release criteria.
 
@@ -33,6 +33,7 @@ node build.mjs --output /tmp/bell-review/index.html
 
 ## How to play
 
+- In Contrast, choose a district and select an action plan. Revise or leave freely; **Commit** spends the shown cost and reveals the result, then **Continue** advances. Use `?mode=contrast` for the redesigned entry; default and `?mode=original` retain Original.
 - Travel the six districts of the town map as the clock moves Dawn → Noon → Dusk → Midnight.
 - Optionally **predict** before committing an action. Correct forecasts earn **Momentum**; in Contrast, a prior-loop familiar route can use one Momentum to borrow a visit while Fracture still counts.
 - At the **Midnight Anchor Board**, choose one bond and one object, then confirm. Learned route, song, lens and eyewitness knowledge persist independently.
@@ -53,6 +54,7 @@ js/i18n.js            strict locale negotiation and presentation, without game r
 js/messages.js        required complete English UI messages
 js/*-locales.js       Japanese / Simplified Chinese UI and story drafts
 js/echo-time.js       pure borrowed-minute rules (no DOM or state mutation)
+js/visit-plan.js      pure clock/resource projection; no effects or evidence awarded
 js/square-event.js    pure witnessed-clue, preparation and Mina-route rules
 js/engine.js          game systems + UI copy: loop, clock, scenes, predictions, journal, meters
                       (story data lives in js/data.js; engine.js keeps narrative UI copy with the

@@ -1,0 +1,22 @@
+{
+  "version": "0.3.0-development",
+  "date": "2026-12-02",
+  "human_approval": false,
+  "physical_device_evidence": false,
+  "fluent_locale_review": "pending",
+  "hosted_verification": "main-branch integration owns final HTTPS verification",
+  "checks": {
+    "unit_build_locale_contracts": "35 passed",
+    "reproducibility_python_contracts": "13 passed",
+    "static_assets_syntax_build": "passed",
+    "contrast_square_boundaries": "17 passed before final wording/harness corrections; exact final rerun pending",
+    "en_ja_zh_Hans_original_and_contrast": "all passed before final wording corrections; exact final rerun pending"
+  },
+  "limitations": [
+    "Known-route automated Chromium journeys are not uncoached player research.",
+    "Touch and viewport checks use emulation, not physical hardware.",
+    "Fun, motivation, return intent and translation quality remain human questions.",
+    "Initial environment launch was blocked before gameplay; retried with scoped permissions.",
+    "Visual inspection exposed a legacy test-server SVG MIME defect; fixed fixture and final recapture required."
+  ]
+}
