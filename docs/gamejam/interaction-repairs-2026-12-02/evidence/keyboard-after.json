@@ -1,0 +1,4202 @@
+{
+  "kind": "automated-native-keyboard-regression",
+  "human": false,
+  "physical_device": false,
+  "screen_reader_tested": false,
+  "source": "74cf5f4cdcfb8fa15fd1556d8d0ba1a4464e9031",
+  "source_files": [
+    {
+      "file": "index.html",
+      "sha256": "64ef8cd86db16caffd4b5dba714b86eb04462e95b394220a513a1f458870b34a"
+    },
+    {
+      "file": "css/main.css",
+      "sha256": "2ff47468744cce8d591aef6c321b15fd2c2fdf78abc0d645274f2afa7d3b7515"
+    },
+    {
+      "file": "js/actions.js",
+      "sha256": "b79da595af27473e6b1632d91d2508032b817a8974df899d74aeb1fe22b34b34"
+    },
+    {
+      "file": "js/data.js",
+      "sha256": "232c1623d7e253ad45d7d676eed39cd62b63a16c9576c24ba32a9cc3634f4411"
+    },
+    {
+      "file": "js/echo-time.js",
+      "sha256": "15e29252a6c156f5b4d94940853ec8d265b3f906e271c69dacc08325a2b7a97f"
+    },
+    {
+      "file": "js/engine.js",
+      "sha256": "f6bc259049c5713957ba011ff82dd0a2f97b4ac9deed3b968b16ba0abaec45ea"
+    },
+    {
+      "file": "js/i18n.js",
+      "sha256": "96a8a9e8602fdb75729ee15964816d8067b9164cb39913ce9cac14a14152e4b4"
+    },
+    {
+      "file": "js/messages.js",
+      "sha256": "d0a24b88b67622fe46b537f465c98566a53ae1679474e672e501ce01afa88bf8"
+    },
+    {
+      "file": "js/square-event.js",
+      "sha256": "ba313b38bd226de8b2571784eae2a4f96af6ead49cb19e917dce7eee4fab227a"
+    },
+    {
+      "file": "js/story-locales.js",
+      "sha256": "6bf8a7eec292c6a955a28226952b600debc7bac1076f195b04e678c3721ef176"
+    },
+    {
+      "file": "js/ui-locales.js",
+      "sha256": "9e9a7864479f051910fc21c0d48cb2cbfc4a38ba8b92fe47c3fb12ac8ae8e884"
+    },
+    {
+      "file": "js/visit-plan.js",
+      "sha256": "49fbd27e4b73b726ed03dc01e1813bb88b36cffd6c2d1d50dfe738df81681ce6"
+    }
+  ],
+  "cases": [
+    {
+      "mode": "original",
+      "locale": "en",
+      "steps": [
+        {
+          "control": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#predictionChoices button:first-child",
+          "tabs": 1,
+          "focus": {
+            "id": "forecastState",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": ".place[data-place=\"bell-square\"]",
+          "tabs": 1,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "[data-action=\"world-0-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 1,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": ".place[data-place=\"flooded-archive\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "[data-action=\"world-0-floodedArchive-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 2,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "flooded-archive",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 2,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 14,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 2,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-1\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 3,
+          "continue_label": "Face the thirteenth bell",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "Face the thirteenth bell",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "Face the thirteenth bell",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "Face the thirteenth bell",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 3,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 3,
+          "continue_label": "Face the thirteenth bell",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 3,
+          "continue_label": "Face the thirteenth bell",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#skipScene",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 4,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-1",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 4,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 4,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "[data-action=\"world-1-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 5,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-1",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 5,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 5,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "[data-action=\"world-1-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 6,
+          "continue_label": "Face the thirteenth bell",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "Face the thirteenth bell",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "Face the thirteenth bell",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "Face the thirteenth bell",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 6,
+          "continue_label": "Face the thirteenth bell",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 6,
+          "continue_label": "Face the thirteenth bell",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "[data-action=\"world-2-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 7,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-2",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 7,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 7,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "[data-action=\"world-2-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 8,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-2",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 8,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 8,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "[data-action=\"world-2-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 9,
+          "continue_label": "Face the thirteenth bell",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "wakeBtn",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 9,
+          "continue_label": "Face the thirteenth bell",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 0,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "Face the thirteenth bell",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 6,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 1,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "glassworks",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 2,
+          "continue_label": "Face the early catastrophe",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "Face the early catastrophe",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "Face the early catastrophe",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "Face the early catastrophe",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 2,
+          "continue_label": "Face the early catastrophe",
+          "batch_label": "Enter the next phase"
+        }
+      ],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "mode": "original",
+      "locale": "ja",
+      "steps": [
+        {
+          "control": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#predictionChoices button:first-child",
+          "tabs": 1,
+          "focus": {
+            "id": "forecastState",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": ".place[data-place=\"bell-square\"]",
+          "tabs": 1,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "[data-action=\"world-0-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 1,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": ".place[data-place=\"flooded-archive\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "[data-action=\"world-0-floodedArchive-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 2,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "flooded-archive",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 2,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 14,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 2,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-1\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 3,
+          "continue_label": "十三番目の鐘に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "十三番目の鐘に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "十三番目の鐘に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "十三番目の鐘に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 3,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 3,
+          "continue_label": "十三番目の鐘に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 3,
+          "continue_label": "十三番目の鐘に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#skipScene",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 4,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-1",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 4,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 4,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "[data-action=\"world-1-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 5,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-1",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 5,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 5,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "[data-action=\"world-1-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 6,
+          "continue_label": "十三番目の鐘に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "十三番目の鐘に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "十三番目の鐘に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "十三番目の鐘に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 6,
+          "continue_label": "十三番目の鐘に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 6,
+          "continue_label": "十三番目の鐘に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "[data-action=\"world-2-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 7,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-2",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 7,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 7,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "[data-action=\"world-2-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 8,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-2",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 8,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 8,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "[data-action=\"world-2-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 9,
+          "continue_label": "十三番目の鐘に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "wakeBtn",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 9,
+          "continue_label": "十三番目の鐘に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 0,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "十三番目の鐘に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 6,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 1,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "glassworks",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 2,
+          "continue_label": "早まった破局に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "早まった破局に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "早まった破局に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "早まった破局に向き合う",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 2,
+          "continue_label": "早まった破局に向き合う",
+          "batch_label": "次の時間帯へ"
+        }
+      ],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "mode": "original",
+      "locale": "zh-Hans",
+      "steps": [
+        {
+          "control": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#predictionChoices button:first-child",
+          "tabs": 1,
+          "focus": {
+            "id": "forecastState",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": ".place[data-place=\"bell-square\"]",
+          "tabs": 1,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "[data-action=\"world-0-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 1,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": ".place[data-place=\"flooded-archive\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "[data-action=\"world-0-floodedArchive-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 2,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "flooded-archive",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 2,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 14,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 2,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-1\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 3,
+          "continue_label": "面对第十三声钟",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "面对第十三声钟",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "面对第十三声钟",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "面对第十三声钟",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 3,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 3,
+          "continue_label": "面对第十三声钟",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 3,
+          "continue_label": "面对第十三声钟",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#skipScene",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 4,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-1",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 4,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 4,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "[data-action=\"world-1-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 5,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-1",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 5,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 5,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "[data-action=\"world-1-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 6,
+          "continue_label": "面对第十三声钟",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "面对第十三声钟",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "面对第十三声钟",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "面对第十三声钟",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 6,
+          "continue_label": "面对第十三声钟",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 6,
+          "continue_label": "面对第十三声钟",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "[data-action=\"world-2-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 7,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-2",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 7,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 7,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "[data-action=\"world-2-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 8,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-2",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 8,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 8,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "[data-action=\"world-2-square-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 9,
+          "continue_label": "面对第十三声钟",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "wakeBtn",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 9,
+          "continue_label": "面对第十三声钟",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 0,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "面对第十三声钟",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 6,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 1,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "glassworks",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "resultText",
+            "tag": "P",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 2,
+          "continue_label": "面对提前到来的灾变",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "面对提前到来的灾变",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "面对提前到来的灾变",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "面对提前到来的灾变",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 2,
+          "continue_label": "面对提前到来的灾变",
+          "batch_label": "进入下一时段"
+        }
+      ],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "mode": "contrast",
+      "locale": "en",
+      "steps": [
+        {
+          "control": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#predictionChoices button:first-child",
+          "tabs": 2,
+          "focus": {
+            "id": "forecastState",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": ".place[data-place=\"bell-square\"]",
+          "tabs": 1,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "[data-action=\"square-deliveries\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-deliveries",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "Commit · ring Noon",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 1,
+          "continue_label": "Commit · ring Noon",
+          "batch_label": "Enter Noon"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "Commit · ring Noon",
+          "batch_label": "Enter Noon"
+        },
+        {
+          "control": ".place[data-place=\"flooded-archive\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "Commit · ring Noon",
+          "batch_label": "Enter Noon"
+        },
+        {
+          "control": "[data-action=\"world-0-floodedArchive-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "",
+            "action": "world-0-floodedArchive-0",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "Commit · ring Dusk",
+          "batch_label": "Enter Noon"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 2,
+          "continue_label": "Commit · ring Dusk",
+          "batch_label": "Enter Dusk"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "flooded-archive",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 2,
+          "continue_label": "Commit · ring Dusk",
+          "batch_label": "Enter Dusk"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 16,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 2,
+          "continue_label": "Commit · ring Dusk",
+          "batch_label": "Enter Dusk"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-1\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "world-0-glassworks-1",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 2,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Enter Dusk"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 3,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 3,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 3,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 3,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "[data-action=\"prepare-mina-route\"]",
+          "tabs": 5,
+          "focus": {
+            "id": "",
+            "action": "prepare-mina-route",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 3,
+          "continue_label": "Commit · ring Noon",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 4,
+          "continue_label": "Commit · ring Noon",
+          "batch_label": "Enter Noon"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-1",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 4,
+          "continue_label": "Commit · ring Noon",
+          "batch_label": "Enter Noon"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 4,
+          "continue_label": "Commit · ring Noon",
+          "batch_label": "Enter Noon"
+        },
+        {
+          "control": "[data-action=\"square-thread\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-thread",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 4,
+          "continue_label": "Commit · ring Dusk",
+          "batch_label": "Enter Noon"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 5,
+          "continue_label": "Commit · ring Dusk",
+          "batch_label": "Enter Dusk"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-1",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 5,
+          "continue_label": "Commit · ring Dusk",
+          "batch_label": "Enter Dusk"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 5,
+          "continue_label": "Commit · ring Dusk",
+          "batch_label": "Enter Dusk"
+        },
+        {
+          "control": "[data-action=\"square-thread\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-thread",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 5,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Enter Dusk"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 6,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 6,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 6,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "[data-action=\"square-memories\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-memories",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 6,
+          "continue_label": "Commit · ring Noon",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 3,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 7,
+          "continue_label": "Commit · ring Noon",
+          "batch_label": "Enter Noon"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-2",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 7,
+          "continue_label": "Commit · ring Noon",
+          "batch_label": "Enter Noon"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 7,
+          "continue_label": "Commit · ring Noon",
+          "batch_label": "Enter Noon"
+        },
+        {
+          "control": "[data-action=\"square-memories\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-memories",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 7,
+          "continue_label": "Commit · ring Dusk",
+          "batch_label": "Enter Noon"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 8,
+          "continue_label": "Commit · ring Dusk",
+          "batch_label": "Enter Dusk"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-2",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 8,
+          "continue_label": "Commit · ring Dusk",
+          "batch_label": "Enter Dusk"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 8,
+          "continue_label": "Commit · ring Dusk",
+          "batch_label": "Enter Dusk"
+        },
+        {
+          "control": "[data-action=\"square-memories\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-memories",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 8,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Enter Dusk"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 9,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "wakeBtn",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 9,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 0,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "Commit · ring Midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 7,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "Continue the day",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "",
+            "action": "world-0-glassworks-0",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "Commit · ring Noon",
+          "batch_label": "Enter the next phase"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 1,
+          "continue_label": "Commit · ring Noon",
+          "batch_label": "Enter Noon"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "glassworks",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "Commit · ring Noon",
+          "batch_label": "Enter Noon"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "Commit · ring Noon",
+          "batch_label": "Enter Noon"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "",
+            "action": "world-0-glassworks-0",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "Commit · face midnight",
+          "batch_label": "Enter Noon"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 2,
+          "continue_label": "Commit · face midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "Commit · face midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "Commit · face midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "Commit · face midnight",
+          "batch_label": "Face the thirteenth bell"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 2,
+          "continue_label": "Commit · face midnight",
+          "batch_label": "Face the thirteenth bell"
+        }
+      ],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "mode": "contrast",
+      "locale": "ja",
+      "steps": [
+        {
+          "control": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#predictionChoices button:first-child",
+          "tabs": 2,
+          "focus": {
+            "id": "forecastState",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": ".place[data-place=\"bell-square\"]",
+          "tabs": 1,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "[data-action=\"square-deliveries\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-deliveries",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "実行 · 正午の鐘を鳴らす",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 1,
+          "continue_label": "実行 · 正午の鐘を鳴らす",
+          "batch_label": "正午へ進む"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "実行 · 正午の鐘を鳴らす",
+          "batch_label": "正午へ進む"
+        },
+        {
+          "control": ".place[data-place=\"flooded-archive\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "実行 · 正午の鐘を鳴らす",
+          "batch_label": "正午へ進む"
+        },
+        {
+          "control": "[data-action=\"world-0-floodedArchive-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "",
+            "action": "world-0-floodedArchive-0",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "実行 · 夕暮れの鐘を鳴らす",
+          "batch_label": "正午へ進む"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 2,
+          "continue_label": "実行 · 夕暮れの鐘を鳴らす",
+          "batch_label": "夕暮れへ進む"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "flooded-archive",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 2,
+          "continue_label": "実行 · 夕暮れの鐘を鳴らす",
+          "batch_label": "夕暮れへ進む"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 16,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 2,
+          "continue_label": "実行 · 夕暮れの鐘を鳴らす",
+          "batch_label": "夕暮れへ進む"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-1\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "world-0-glassworks-1",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 2,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "夕暮れへ進む"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 3,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 3,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 3,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 3,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "[data-action=\"prepare-mina-route\"]",
+          "tabs": 5,
+          "focus": {
+            "id": "",
+            "action": "prepare-mina-route",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 3,
+          "continue_label": "実行 · 正午の鐘を鳴らす",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 4,
+          "continue_label": "実行 · 正午の鐘を鳴らす",
+          "batch_label": "正午へ進む"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-1",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 4,
+          "continue_label": "実行 · 正午の鐘を鳴らす",
+          "batch_label": "正午へ進む"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 4,
+          "continue_label": "実行 · 正午の鐘を鳴らす",
+          "batch_label": "正午へ進む"
+        },
+        {
+          "control": "[data-action=\"square-thread\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-thread",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 4,
+          "continue_label": "実行 · 夕暮れの鐘を鳴らす",
+          "batch_label": "正午へ進む"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 5,
+          "continue_label": "実行 · 夕暮れの鐘を鳴らす",
+          "batch_label": "夕暮れへ進む"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-1",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 5,
+          "continue_label": "実行 · 夕暮れの鐘を鳴らす",
+          "batch_label": "夕暮れへ進む"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 5,
+          "continue_label": "実行 · 夕暮れの鐘を鳴らす",
+          "batch_label": "夕暮れへ進む"
+        },
+        {
+          "control": "[data-action=\"square-thread\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-thread",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 5,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "夕暮れへ進む"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 6,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 6,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 6,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "[data-action=\"square-memories\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-memories",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 6,
+          "continue_label": "実行 · 正午の鐘を鳴らす",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 3,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 7,
+          "continue_label": "実行 · 正午の鐘を鳴らす",
+          "batch_label": "正午へ進む"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-2",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 7,
+          "continue_label": "実行 · 正午の鐘を鳴らす",
+          "batch_label": "正午へ進む"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 7,
+          "continue_label": "実行 · 正午の鐘を鳴らす",
+          "batch_label": "正午へ進む"
+        },
+        {
+          "control": "[data-action=\"square-memories\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-memories",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 7,
+          "continue_label": "実行 · 夕暮れの鐘を鳴らす",
+          "batch_label": "正午へ進む"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 8,
+          "continue_label": "実行 · 夕暮れの鐘を鳴らす",
+          "batch_label": "夕暮れへ進む"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-2",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 8,
+          "continue_label": "実行 · 夕暮れの鐘を鳴らす",
+          "batch_label": "夕暮れへ進む"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 8,
+          "continue_label": "実行 · 夕暮れの鐘を鳴らす",
+          "batch_label": "夕暮れへ進む"
+        },
+        {
+          "control": "[data-action=\"square-memories\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-memories",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 8,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "夕暮れへ進む"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 9,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "wakeBtn",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 9,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 0,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "実行 · 真夜中の鐘を鳴らす",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 7,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "一日を続ける",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "",
+            "action": "world-0-glassworks-0",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "実行 · 正午の鐘を鳴らす",
+          "batch_label": "次の時間帯へ"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 1,
+          "continue_label": "実行 · 正午の鐘を鳴らす",
+          "batch_label": "正午へ進む"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "glassworks",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "実行 · 正午の鐘を鳴らす",
+          "batch_label": "正午へ進む"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "実行 · 正午の鐘を鳴らす",
+          "batch_label": "正午へ進む"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "",
+            "action": "world-0-glassworks-0",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "実行 · 真夜中へ",
+          "batch_label": "正午へ進む"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 2,
+          "continue_label": "実行 · 真夜中へ",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "実行 · 真夜中へ",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "実行 · 真夜中へ",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "実行 · 真夜中へ",
+          "batch_label": "十三番目の鐘に向き合う"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 2,
+          "continue_label": "実行 · 真夜中へ",
+          "batch_label": "十三番目の鐘に向き合う"
+        }
+      ],
+      "errors": [],
+      "status": "pass"
+    },
+    {
+      "mode": "contrast",
+      "locale": "zh-Hans",
+      "steps": [
+        {
+          "control": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#predictionChoices button:first-child",
+          "tabs": 2,
+          "focus": {
+            "id": "forecastState",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": ".place[data-place=\"bell-square\"]",
+          "tabs": 1,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "[data-action=\"square-deliveries\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-deliveries",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "确认 · 敲响正午的钟",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 1,
+          "continue_label": "确认 · 敲响正午的钟",
+          "batch_label": "进入正午"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "确认 · 敲响正午的钟",
+          "batch_label": "进入正午"
+        },
+        {
+          "control": ".place[data-place=\"flooded-archive\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "确认 · 敲响正午的钟",
+          "batch_label": "进入正午"
+        },
+        {
+          "control": "[data-action=\"world-0-floodedArchive-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "",
+            "action": "world-0-floodedArchive-0",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "确认 · 敲响黄昏的钟",
+          "batch_label": "进入正午"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 2,
+          "continue_label": "确认 · 敲响黄昏的钟",
+          "batch_label": "进入黄昏"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "flooded-archive",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 2,
+          "continue_label": "确认 · 敲响黄昏的钟",
+          "batch_label": "进入黄昏"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 16,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 2,
+          "continue_label": "确认 · 敲响黄昏的钟",
+          "batch_label": "进入黄昏"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-1\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "world-0-glassworks-1",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 2,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "进入黄昏"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 3,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 3,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 3,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 3,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 3,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "[data-action=\"prepare-mina-route\"]",
+          "tabs": 5,
+          "focus": {
+            "id": "",
+            "action": "prepare-mina-route",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 3,
+          "continue_label": "确认 · 敲响正午的钟",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 4,
+          "continue_label": "确认 · 敲响正午的钟",
+          "batch_label": "进入正午"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-1",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 4,
+          "continue_label": "确认 · 敲响正午的钟",
+          "batch_label": "进入正午"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 4,
+          "continue_label": "确认 · 敲响正午的钟",
+          "batch_label": "进入正午"
+        },
+        {
+          "control": "[data-action=\"square-thread\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-thread",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 4,
+          "continue_label": "确认 · 敲响黄昏的钟",
+          "batch_label": "进入正午"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 5,
+          "continue_label": "确认 · 敲响黄昏的钟",
+          "batch_label": "进入黄昏"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-1",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 5,
+          "continue_label": "确认 · 敲响黄昏的钟",
+          "batch_label": "进入黄昏"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-1\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 5,
+          "continue_label": "确认 · 敲响黄昏的钟",
+          "batch_label": "进入黄昏"
+        },
+        {
+          "control": "[data-action=\"square-thread\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-thread",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 5,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "进入黄昏"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 6,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 6,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 6,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 4,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 6,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "[data-action=\"square-memories\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-memories",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 6,
+          "continue_label": "确认 · 敲响正午的钟",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 3,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 7,
+          "continue_label": "确认 · 敲响正午的钟",
+          "batch_label": "进入正午"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-2",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 7,
+          "continue_label": "确认 · 敲响正午的钟",
+          "batch_label": "进入正午"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 7,
+          "continue_label": "确认 · 敲响正午的钟",
+          "batch_label": "进入正午"
+        },
+        {
+          "control": "[data-action=\"square-memories\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-memories",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 7,
+          "continue_label": "确认 · 敲响黄昏的钟",
+          "batch_label": "进入正午"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 8,
+          "continue_label": "确认 · 敲响黄昏的钟",
+          "batch_label": "进入黄昏"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "bell-square-2",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 8,
+          "continue_label": "确认 · 敲响黄昏的钟",
+          "batch_label": "进入黄昏"
+        },
+        {
+          "control": ".place[data-place=\"bell-square-2\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 8,
+          "continue_label": "确认 · 敲响黄昏的钟",
+          "batch_label": "进入黄昏"
+        },
+        {
+          "control": "[data-action=\"square-memories\"]",
+          "tabs": 3,
+          "focus": {
+            "id": "",
+            "action": "square-memories",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 8,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "进入黄昏"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "2",
+          "actions": 9,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "wakeBtn",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 9,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 0,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "确认 · 敲响午夜的钟",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "#startBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "objectiveTitle",
+            "tag": "B",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 7,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "继续这一天",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "",
+            "action": "world-0-glassworks-0",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 0,
+          "continue_label": "确认 · 敲响正午的钟",
+          "batch_label": "进入下一时段"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 1,
+          "continue_label": "确认 · 敲响正午的钟",
+          "batch_label": "进入正午"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "place": "glassworks",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "确认 · 敲响正午的钟",
+          "batch_label": "进入正午"
+        },
+        {
+          "control": ".place[data-place=\"glassworks\"]",
+          "tabs": 0,
+          "focus": {
+            "id": "eventTitle",
+            "tag": "H2",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "确认 · 敲响正午的钟",
+          "batch_label": "进入正午"
+        },
+        {
+          "control": "[data-action=\"world-0-glassworks-0\"]",
+          "tabs": 2,
+          "focus": {
+            "id": "",
+            "action": "world-0-glassworks-0",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 1,
+          "continue_label": "确认 · 面对午夜",
+          "batch_label": "进入正午"
+        },
+        {
+          "control": "#continueBtn",
+          "tabs": 2,
+          "focus": {
+            "id": "batchLabel",
+            "tag": "DIV",
+            "visible": true
+          },
+          "phase": "1",
+          "actions": 2,
+          "continue_label": "确认 · 面对午夜",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "#batchContinue",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "确认 · 面对午夜",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "#bondOptions button:first-child",
+          "tabs": 0,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "确认 · 面对午夜",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "#objectOptions button:first-child",
+          "tabs": 1,
+          "focus": {
+            "id": "",
+            "tag": "BUTTON",
+            "visible": true
+          },
+          "phase": "3",
+          "actions": 2,
+          "continue_label": "确认 · 面对午夜",
+          "batch_label": "面对第十三声钟"
+        },
+        {
+          "control": "#wakeBtn",
+          "tabs": 1,
+          "focus": {
+            "id": "forecastTitle",
+            "tag": "H3",
+            "visible": true
+          },
+          "phase": "0",
+          "actions": 2,
+          "continue_label": "确认 · 面对午夜",
+          "batch_label": "面对第十三声钟"
+        }
+      ],
+      "errors": [],
+      "status": "pass"
+    }
+  ],
+  "url": "http://127.0.0.1:45019/",
+  "browser": "151.0.7922.173",
+  "status": "pass"
+}
