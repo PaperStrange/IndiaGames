@@ -1,0 +1,30 @@
+{
+  "url": "http://127.0.0.1:8173/?flat=1&lang=en#mara",
+  "scope": "Agent headless Chromium touch simulation. No human or physical-device assertion.",
+  "viewport": {
+    "width": 320,
+    "height": 844
+  },
+  "target": {
+    "x": 40.2890625,
+    "y": 244.796875,
+    "width": 79.796875,
+    "height": 61.5625
+  },
+  "visitor": {
+    "x": 110,
+    "y": 241.796875,
+    "width": 100,
+    "height": 67.5625
+  },
+  "point": {
+    "x": 115.04296875,
+    "y": 275.578125
+  },
+  "hit": "visitor",
+  "before": "left: 80%; top: 42%;",
+  "after": "left: 80%; top: 42%;",
+  "centerTap": "left: 20%; top: 42%;",
+  "coveredTapChanged": false,
+  "centerTapChanged": true
+}

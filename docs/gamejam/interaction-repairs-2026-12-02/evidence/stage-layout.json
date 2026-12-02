@@ -1,0 +1,2170 @@
+{
+  "scope": "Known-route Chromium geometry, touch and keyboard regression at emulated dimensions. Enlarged text doubles computed diagram text; it is not physical browser zoom or fluent-language review.",
+  "build": "/workspace/indiagames-worktrees/vivid/vivid-2.5d-photo-game/play/dist",
+  "inventory": {
+    "art/frame.glb": "f58216181104f2ebb9babd7d6fb536db66b3af178fc472beabdbbfb90bec244a",
+    "art/keeper-portrait.svg": "ce2e5ad30f0c2327d4874cb6d3f51f7d6ea2d94754237b0a5eaa5f4b39a9535f",
+    "art/model-metrics.json": "596f3b694e0782b28602789675e5b034eba841b887e4422aac8a02192f91d63a",
+    "art/postcard.svg": "fc8e7b8152cf01b09506bdc852a7d0ded509d64ac5c355a91e07e66848afefb3",
+    "art/sketch-overlay.svg": "2d1e247b3424e2d35ad6ef7493bdfd9711d5505e881267b4f4238c6985f901a9",
+    "art/sketch-underlay.svg": "9b489cddd713563f5a6a4f17856d6b8fb7cc996d84c32786718bc7d607d40b25",
+    "art/workbench.glb": "0da0115735a527aa6afb2276dceb58754a5fdd5118206ee94c4ae830cbc24446",
+    "assets/index-lS6lexcG.js": "76f5812883de4d805c1cb15d9982252041e5882ec5f394149c35b7b3ecf83abf",
+    "assets/index-zctywr6H.css": "4497eba854e2bfdfc6dfa13e0d55fa7a05e8cc855ac783c5cefeab12b1675d4a",
+    "assets/iona-D7lTqJom.js": "5d2110efefcfc93c5ee0b7dd0eb8167363d73241782775cbb9cfd8820e91734c",
+    "assets/mara-DIQd6zFQ.js": "dd3b9e9e9b05a6e2480e32aa4fd8dea8873833057c7c4e7343dae013d238df8d",
+    "assets/world-BIfCt15a.js": "b6841fa12456a7ac9910e56100638b63ef8f399398b912852ee4c88f4d3f6719",
+    "index.html": "04da1e16de71e445dfc3ef6d19c68b6bf87a4645fbd68cec6441810bf57f8a09",
+    "locale-catalog.json": "8db1450962f1041c21963f9ec3aad4e31c0bff8e0458423a1da542b197b5a34a",
+    "story-catalog.json": "9601df80b68200929123c4fdaf2cdbf44526253d6c7889f8c480006b00db2854",
+    "third-party-notices.txt": "b9229f490630a80cb4968dea0483aea95706b1e8dd5645ece366a7cea3c4f560"
+  },
+  "cases": [
+    {
+      "id": "en-320-text1",
+      "lang": "en",
+      "width": 320,
+      "textScale": 1,
+      "states": [
+        {
+          "name": "initial",
+          "height": 380,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 367,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 325,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 325,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 325,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 325,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "en-320-text2",
+      "lang": "en",
+      "width": 320,
+      "textScale": 2,
+      "states": [
+        {
+          "name": "initial",
+          "height": 771,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 786,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 786,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 786,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 786,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 786,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 771,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 706,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 786,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 771,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 706,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 786,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 786,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 786,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 831,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 786,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 754,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 754,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 766,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 757,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "en-390-text1",
+      "lang": "en",
+      "width": 390,
+      "textScale": 1,
+      "states": [
+        {
+          "name": "initial",
+          "height": 380,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 367,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 325,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 325,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 325,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 325,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "en-390-text2",
+      "lang": "en",
+      "width": 390,
+      "textScale": 2,
+      "states": [
+        {
+          "name": "initial",
+          "height": 646,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 646,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 646,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 646,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 621,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 646,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 621,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 831,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 754,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 754,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 754,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 757,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "en-768-text1",
+      "lang": "en",
+      "width": 768,
+      "textScale": 1,
+      "states": [
+        {
+          "name": "initial",
+          "height": 360,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 367,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 367,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 367,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 367,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 367,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 367,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 367,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 367,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 367,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 367,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 337,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 337,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 337,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 337,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "en-768-text2",
+      "lang": "en",
+      "width": 768,
+      "textScale": 2,
+      "states": [
+        {
+          "name": "initial",
+          "height": 674,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 831,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 831,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 831,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 771,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 674,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 674,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 771,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 674,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 651,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 771,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 743,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 743,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 831,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 771,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 831,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 831,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 795,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 795,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 795,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 799,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ja-320-text1",
+      "lang": "ja",
+      "width": 320,
+      "textScale": 1,
+      "states": [
+        {
+          "name": "initial",
+          "height": 380,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 363,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 326,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 326,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 348,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 326,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ja-320-text2",
+      "lang": "ja",
+      "width": 320,
+      "textScale": 2,
+      "states": [
+        {
+          "name": "initial",
+          "height": 605,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 897,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 897,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 909,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 897,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 605,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 909,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 897,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 605,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 909,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 909,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 909,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 909,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 897,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 897,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 897,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 1154,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 897,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 887,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 887,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 962,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 887,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ja-390-text1",
+      "lang": "ja",
+      "width": 390,
+      "textScale": 1,
+      "states": [
+        {
+          "name": "initial",
+          "height": 380,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 363,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 324,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 324,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 324,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 324,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ja-390-text2",
+      "lang": "ja",
+      "width": 390,
+      "textScale": 2,
+      "states": [
+        {
+          "name": "initial",
+          "height": 520,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 520,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 621,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 520,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 621,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 621,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 621,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 1154,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 657,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 657,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 766,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 814,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ja-768-text1",
+      "lang": "ja",
+      "width": 768,
+      "textScale": 1,
+      "states": [
+        {
+          "name": "initial",
+          "height": 360,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 363,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 363,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 363,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 363,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 363,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 363,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 363,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 363,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 363,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 363,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 337,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 337,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 357,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 337,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "ja-768-text2",
+      "lang": "ja",
+      "width": 768,
+      "textScale": 2,
+      "states": [
+        {
+          "name": "initial",
+          "height": 537,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 1154,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 1154,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 1154,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 1154,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 537,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 1011,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 1154,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 537,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 1011,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 1154,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 1011,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 1011,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 1154,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 1154,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 1154,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 708,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 1154,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 1035,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 1035,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 1035,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 1049,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "zh-Hans-320-text1",
+      "lang": "zh-Hans",
+      "width": 320,
+      "textScale": 1,
+      "states": [
+        {
+          "name": "initial",
+          "height": 380,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 324,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 324,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 377,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 324,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "zh-Hans-320-text2",
+      "lang": "zh-Hans",
+      "width": 320,
+      "textScale": 2,
+      "states": [
+        {
+          "name": "initial",
+          "height": 520,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 646,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 646,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 646,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 583,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 583,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 583,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 583,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 520,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 511,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 605,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 605,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 605,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 646,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 583,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 646,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 811,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 646,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 707,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 707,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 893,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 707,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "zh-Hans-390-text1",
+      "lang": "zh-Hans",
+      "width": 390,
+      "textScale": 1,
+      "states": [
+        {
+          "name": "initial",
+          "height": 380,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 324,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 324,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 324,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 324,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "zh-Hans-390-text2",
+      "lang": "zh-Hans",
+      "width": 390,
+      "textScale": 2,
+      "states": [
+        {
+          "name": "initial",
+          "height": 457,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 583,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 583,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 583,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 520,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 457,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 457,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 520,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 457,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 456,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 520,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 511,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 511,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 583,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 520,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 583,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 811,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 583,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 647,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 647,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 823,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 647,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "zh-Hans-768-text1",
+      "lang": "zh-Hans",
+      "width": 768,
+      "textScale": 1,
+      "states": [
+        {
+          "name": "initial",
+          "height": 360,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 380,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 360,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 334,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 334,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 334,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 334,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "zh-Hans-768-text2",
+      "lang": "zh-Hans",
+      "width": 768,
+      "textScale": 2,
+      "states": [
+        {
+          "name": "initial",
+          "height": 469,
+          "nodes": 6
+        },
+        {
+          "name": "table-window-tea-wall",
+          "height": 811,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-door",
+          "height": 811,
+          "nodes": 7
+        },
+        {
+          "name": "table-window-tea-shelf",
+          "height": 811,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-window",
+          "height": 743,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-door",
+          "height": 469,
+          "nodes": 7
+        },
+        {
+          "name": "table-wall-tea-shelf",
+          "height": 651,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-window",
+          "height": 743,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-wall",
+          "height": 469,
+          "nodes": 7
+        },
+        {
+          "name": "table-door-tea-shelf",
+          "height": 651,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-window",
+          "height": 743,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-wall",
+          "height": 711,
+          "nodes": 7
+        },
+        {
+          "name": "table-shelf-tea-door",
+          "height": 711,
+          "nodes": 7
+        },
+        {
+          "name": "repair",
+          "height": 811,
+          "nodes": 7
+        },
+        {
+          "name": "edge-tap-moved",
+          "height": 743,
+          "nodes": 7
+        },
+        {
+          "name": "revised",
+          "height": 811,
+          "nodes": 7
+        },
+        {
+          "name": "resized",
+          "height": 583,
+          "nodes": 7
+        },
+        {
+          "name": "resized-back",
+          "height": 811,
+          "nodes": 7
+        },
+        {
+          "name": "harbour",
+          "height": 795,
+          "nodes": 7
+        },
+        {
+          "name": "shoals",
+          "height": 795,
+          "nodes": 7
+        },
+        {
+          "name": "holding",
+          "height": 918,
+          "nodes": 7
+        },
+        {
+          "name": "rescued",
+          "height": 799,
+          "nodes": 7
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "browser": "151.0.7922.173",
+  "buildUnchanged": true,
+  "result": "PASS"
+}

@@ -5,7 +5,7 @@ A browser anthology with two playable stories:
 - **A Place for the Promise:** help Iona bring a ferry home, repair a lamp in an earlier memory, then choose where a private letter or approved public dedication belongs on a later visit.
 - **The Unfinished Postcard:** uncover Mara’s workshop plan, move its table and tea bench, rehearse visitor routes, and open a layout you can revise on a later visit.
 
-The technical package/release ID is `keepers-frame`. This source package is `0.3.0` (development preview); its visible version is derived from `package.json` in development and production builds. Human playtests and official release approval are pending. Approximate story durations in the collection are content estimates.
+The technical package/release ID is `keepers-frame`. This source package is `0.3.1` (development preview); its visible version is derived from `package.json` in development and production builds. Human playtests and official release approval are pending. Approximate story durations in the collection are content estimates.
 
 ## Run and verify
 
@@ -19,6 +19,7 @@ npm run preview
 npm run test:browser
 npm run test:browser:locales
 npm run test:browser:tableau
+npm run test:browser:stage-layout
 ```
 
 The Vite server uses `http://127.0.0.1:8112/`. Set `GAME_URL=http://127.0.0.1:8112/` for the tableau test (its independent static-server default is port 8131). `GAME_URL` can point browser checks at a separately served **built** candidate, including a nested path. `CHROMIUM_PATH` defaults to `/usr/bin/chromium`. Every browser run writes a new timestamped evidence folder; historical October 5 captures are preserved. Do not open index.html directly with file://.
@@ -66,3 +67,7 @@ The live harbour answers bearing and rhythm with a visible ferry position and sp
 The common `scene.tableau` adapter displays pack-authored geometry and semantic events in both flat and 3D modes. It does not decide outcomes. All three locales have draft copy and identical semantic events; fluent approval is pending. Story save version2 migrates version1: old Mara endings preserve their interpretation without inventing a played room layout; old Iona privacy history remains intact. Historical0.1.4 candidates are unchanged.
 
 See [redesign, evidence and human handoff](../../docs/gamejam/redesign-2026-12-02/README.md). A development preview does not count as human release approval.
+
+## Workshop target repair · 0.3.1
+
+The activity marker keeps its authored room position while its full localized label appears below the diagram. It can no longer cover a furniture/destination control. The generic stage expands vertically when translated or enlarged labels need more room. Rules, story outcomes, cast data and save schemas are unchanged. The stage-layout regression checks both stories across three locales, narrow phone/tablet widths, enlarged text, all twelve room arrangements and direct target hit tests. Set `STAGE_BUILD` and `STAGE_EVIDENCE` to test a separate exact export and retain a fresh report. See the [reproduction, validation and remaining limits](../../docs/gamejam/interaction-repairs-2026-12-02/README.md).

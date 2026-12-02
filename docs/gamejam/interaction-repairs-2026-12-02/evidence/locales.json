@@ -1,0 +1,2126 @@
+{
+  "startedAt": "2026-12-02T09:48:15.828Z",
+  "scope": "Automated browser-engine checks with emulated viewports/input. No fluent-language approval, physical-device result or human study evidence.",
+  "build": "/workspace/indiagames-worktrees/vivid/vivid-2.5d-photo-game/play/dist",
+  "inventory": {
+    "art/frame.glb": "f58216181104f2ebb9babd7d6fb536db66b3af178fc472beabdbbfb90bec244a",
+    "art/keeper-portrait.svg": "ce2e5ad30f0c2327d4874cb6d3f51f7d6ea2d94754237b0a5eaa5f4b39a9535f",
+    "art/model-metrics.json": "596f3b694e0782b28602789675e5b034eba841b887e4422aac8a02192f91d63a",
+    "art/postcard.svg": "fc8e7b8152cf01b09506bdc852a7d0ded509d64ac5c355a91e07e66848afefb3",
+    "art/sketch-overlay.svg": "2d1e247b3424e2d35ad6ef7493bdfd9711d5505e881267b4f4238c6985f901a9",
+    "art/sketch-underlay.svg": "9b489cddd713563f5a6a4f17856d6b8fb7cc996d84c32786718bc7d607d40b25",
+    "art/workbench.glb": "0da0115735a527aa6afb2276dceb58754a5fdd5118206ee94c4ae830cbc24446",
+    "assets/index-lS6lexcG.js": "76f5812883de4d805c1cb15d9982252041e5882ec5f394149c35b7b3ecf83abf",
+    "assets/index-zctywr6H.css": "4497eba854e2bfdfc6dfa13e0d55fa7a05e8cc855ac783c5cefeab12b1675d4a",
+    "assets/iona-D7lTqJom.js": "5d2110efefcfc93c5ee0b7dd0eb8167363d73241782775cbb9cfd8820e91734c",
+    "assets/mara-DIQd6zFQ.js": "dd3b9e9e9b05a6e2480e32aa4fd8dea8873833057c7c4e7343dae013d238df8d",
+    "assets/world-BIfCt15a.js": "b6841fa12456a7ac9910e56100638b63ef8f399398b912852ee4c88f4d3f6719",
+    "index.html": "04da1e16de71e445dfc3ef6d19c68b6bf87a4645fbd68cec6441810bf57f8a09",
+    "locale-catalog.json": "8db1450962f1041c21963f9ec3aad4e31c0bff8e0458423a1da542b197b5a34a",
+    "story-catalog.json": "9601df80b68200929123c4fdaf2cdbf44526253d6c7889f8c480006b00db2854",
+    "third-party-notices.txt": "b9229f490630a80cb4968dea0483aea95706b1e8dd5645ece366a7cea3c4f560"
+  },
+  "cases": [
+    {
+      "id": "chromium-en-desktop",
+      "galleryLayout": {
+        "viewport": 1440,
+        "document": 1440,
+        "buttons": []
+      },
+      "ionaActiveLayouts": [
+        {
+          "phase": "braced-placement",
+          "viewport": 1440,
+          "document": 1440,
+          "buttons": [
+            {
+              "id": "wedge",
+              "width": 228.734375,
+              "height": 44
+            },
+            {
+              "id": "wedge",
+              "width": 228.75,
+              "height": 44
+            }
+          ]
+        },
+        {
+          "phase": "permission-choice",
+          "viewport": 1440,
+          "document": 1440,
+          "buttons": [
+            {
+              "id": "read-offered-letter",
+              "width": 158.828125,
+              "height": 139
+            },
+            {
+              "id": "private",
+              "width": 158.828125,
+              "height": 139
+            },
+            {
+              "id": "archive",
+              "width": 158.828125,
+              "height": 139
+            }
+          ]
+        },
+        {
+          "phase": "return-placement",
+          "viewport": 1440,
+          "document": 1440,
+          "buttons": [
+            {
+              "id": "place-memory",
+              "width": 228.734375,
+              "height": 44
+            },
+            {
+              "id": "place-memory",
+              "width": 228.75,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "ionaLayout": {
+        "viewport": 1440,
+        "document": 1440,
+        "buttons": []
+      },
+      "maraActiveLayouts": [
+        {
+          "phase": "alignment",
+          "viewport": 1440,
+          "document": 1440,
+          "buttons": [
+            {
+              "id": "timetable",
+              "width": 158.828125,
+              "height": 109
+            },
+            {
+              "id": "postcard",
+              "width": 158.828125,
+              "height": 109
+            },
+            {
+              "id": "sketches",
+              "width": 158.828125,
+              "height": 109
+            },
+            {
+              "id": "align-minus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "align",
+              "width": 386.484375,
+              "height": 44
+            },
+            {
+              "id": "align-plus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "reveal",
+              "width": 492.484375,
+              "height": 61
+            }
+          ]
+        },
+        {
+          "phase": "workshop",
+          "viewport": 1440,
+          "document": 1440,
+          "buttons": [
+            {
+              "width": 104.203125,
+              "height": 49.578125
+            },
+            {
+              "width": 102.125,
+              "height": 49.578125
+            },
+            {
+              "width": 108.765625,
+              "height": 49.578125
+            },
+            {
+              "width": 69.59375,
+              "height": 49.578125
+            },
+            {
+              "width": 78.5,
+              "height": 55.578125
+            },
+            {
+              "width": 76.203125,
+              "height": 55.578125
+            },
+            {
+              "id": "select-table",
+              "width": 242.234375,
+              "height": 44
+            },
+            {
+              "id": "select-tea",
+              "width": 242.25,
+              "height": 44
+            },
+            {
+              "id": "move-window",
+              "width": 117.109375,
+              "height": 60
+            },
+            {
+              "id": "move-wall",
+              "width": 117.125,
+              "height": 60
+            },
+            {
+              "id": "move-door",
+              "width": 117.125,
+              "height": 60
+            },
+            {
+              "id": "move-shelf",
+              "width": 117.125,
+              "height": 60
+            },
+            {
+              "id": "preview-room",
+              "width": 242.234375,
+              "height": 44
+            },
+            {
+              "id": "open-room",
+              "width": 242.25,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "maraLayout": {
+        "viewport": 1440,
+        "document": 1440,
+        "buttons": [
+          {
+            "id": "revise-room",
+            "width": 492.484375,
+            "height": 44
+          }
+        ]
+      },
+      "skipLink": {
+        "top": -80,
+        "bottom": -30.40625,
+        "focused": false
+      },
+      "browser": "151.0.7922.173",
+      "input": "keyboard",
+      "locale": "en",
+      "fullEndpoints": [
+        "iona-return-placement",
+        "mara-interpretation"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "chromium-en-phone",
+      "galleryLayout": {
+        "viewport": 390,
+        "document": 390,
+        "buttons": []
+      },
+      "ionaActiveLayouts": [
+        {
+          "phase": "braced-placement",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "wedge",
+              "width": 158,
+              "height": 44
+            },
+            {
+              "id": "wedge",
+              "width": 158,
+              "height": 44
+            }
+          ]
+        },
+        {
+          "phase": "permission-choice",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "read-offered-letter",
+              "width": 111.65625,
+              "height": 202
+            },
+            {
+              "id": "private",
+              "width": 111.671875,
+              "height": 202
+            },
+            {
+              "id": "archive",
+              "width": 111.671875,
+              "height": 202
+            }
+          ]
+        },
+        {
+          "phase": "return-placement",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "place-memory",
+              "width": 158,
+              "height": 44
+            },
+            {
+              "id": "place-memory",
+              "width": 158,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "ionaLayout": {
+        "viewport": 390,
+        "document": 390,
+        "buttons": []
+      },
+      "maraActiveLayouts": [
+        {
+          "phase": "alignment",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "timetable",
+              "width": 111.65625,
+              "height": 157
+            },
+            {
+              "id": "postcard",
+              "width": 111.671875,
+              "height": 157
+            },
+            {
+              "id": "sketches",
+              "width": 111.671875,
+              "height": 157
+            },
+            {
+              "id": "align-minus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "align",
+              "width": 245,
+              "height": 44
+            },
+            {
+              "id": "align-plus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "reveal",
+              "width": 351,
+              "height": 61
+            }
+          ]
+        },
+        {
+          "phase": "workshop",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "width": 65.8125,
+              "height": 61.5625
+            },
+            {
+              "width": 94.9375,
+              "height": 48.375
+            },
+            {
+              "width": 98.6875,
+              "height": 61.5625
+            },
+            {
+              "width": 65.140625,
+              "height": 48.375
+            },
+            {
+              "width": 73.28125,
+              "height": 54.375
+            },
+            {
+              "width": 71.1875,
+              "height": 54.375
+            },
+            {
+              "id": "select-table",
+              "width": 171.5,
+              "height": 44
+            },
+            {
+              "id": "select-tea",
+              "width": 171.5,
+              "height": 44
+            },
+            {
+              "id": "move-window",
+              "width": 111.65625,
+              "height": 60
+            },
+            {
+              "id": "move-wall",
+              "width": 111.671875,
+              "height": 60
+            },
+            {
+              "id": "move-door",
+              "width": 111.671875,
+              "height": 60
+            },
+            {
+              "id": "move-shelf",
+              "width": 351,
+              "height": 44
+            },
+            {
+              "id": "preview-room",
+              "width": 171.5,
+              "height": 60
+            },
+            {
+              "id": "open-room",
+              "width": 171.5,
+              "height": 60
+            }
+          ]
+        }
+      ],
+      "maraLayout": {
+        "viewport": 390,
+        "document": 390,
+        "buttons": [
+          {
+            "id": "revise-room",
+            "width": 351,
+            "height": 44
+          }
+        ]
+      },
+      "skipLink": {
+        "top": -80,
+        "bottom": -32,
+        "focused": false
+      },
+      "browser": "151.0.7922.173",
+      "input": "touch",
+      "locale": "en",
+      "fullEndpoints": [
+        "iona-return-placement",
+        "mara-interpretation"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "chromium-en-tablet",
+      "galleryLayout": {
+        "viewport": 768,
+        "document": 768,
+        "buttons": []
+      },
+      "ionaActiveLayouts": [
+        {
+          "phase": "braced-placement",
+          "viewport": 768,
+          "document": 768,
+          "buttons": [
+            {
+              "id": "wedge",
+              "width": 149.046875,
+              "height": 44
+            },
+            {
+              "id": "wedge",
+              "width": 149.0625,
+              "height": 44
+            }
+          ]
+        },
+        {
+          "phase": "permission-choice",
+          "viewport": 768,
+          "document": 768,
+          "buttons": [
+            {
+              "id": "read-offered-letter",
+              "width": 162.546875,
+              "height": 60
+            },
+            {
+              "id": "private",
+              "width": 162.5625,
+              "height": 60
+            },
+            {
+              "id": "archive",
+              "width": 333.109375,
+              "height": 76
+            }
+          ]
+        },
+        {
+          "phase": "return-placement",
+          "viewport": 768,
+          "document": 768,
+          "buttons": [
+            {
+              "id": "place-memory",
+              "width": 149.046875,
+              "height": 44
+            },
+            {
+              "id": "place-memory",
+              "width": 149.0625,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "ionaLayout": {
+        "viewport": 768,
+        "document": 768,
+        "buttons": []
+      },
+      "maraActiveLayouts": [
+        {
+          "phase": "alignment",
+          "viewport": 768,
+          "document": 768,
+          "buttons": [
+            {
+              "id": "timetable",
+              "width": 162.546875,
+              "height": 109
+            },
+            {
+              "id": "postcard",
+              "width": 162.5625,
+              "height": 109
+            },
+            {
+              "id": "sketches",
+              "width": 333.109375,
+              "height": 61
+            },
+            {
+              "id": "align-minus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "align",
+              "width": 227.109375,
+              "height": 44
+            },
+            {
+              "id": "align-plus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "reveal",
+              "width": 333.109375,
+              "height": 61
+            }
+          ]
+        },
+        {
+          "phase": "workshop",
+          "viewport": 768,
+          "document": 768,
+          "buttons": [
+            {
+              "width": 62.234375,
+              "height": 78.359375
+            },
+            {
+              "width": 90.21875,
+              "height": 63.96875
+            },
+            {
+              "width": 90.21875,
+              "height": 63.96875
+            },
+            {
+              "width": 62.234375,
+              "height": 63.96875
+            },
+            {
+              "width": 78.5,
+              "height": 55.578125
+            },
+            {
+              "width": 76.203125,
+              "height": 55.578125
+            },
+            {
+              "id": "select-table",
+              "width": 162.546875,
+              "height": 44
+            },
+            {
+              "id": "select-tea",
+              "width": 162.5625,
+              "height": 44
+            },
+            {
+              "id": "move-window",
+              "width": 162.546875,
+              "height": 44
+            },
+            {
+              "id": "move-wall",
+              "width": 162.5625,
+              "height": 44
+            },
+            {
+              "id": "move-door",
+              "width": 162.546875,
+              "height": 44
+            },
+            {
+              "id": "move-shelf",
+              "width": 162.5625,
+              "height": 44
+            },
+            {
+              "id": "preview-room",
+              "width": 162.546875,
+              "height": 60
+            },
+            {
+              "id": "open-room",
+              "width": 162.5625,
+              "height": 60
+            }
+          ]
+        }
+      ],
+      "maraLayout": {
+        "viewport": 768,
+        "document": 768,
+        "buttons": [
+          {
+            "id": "revise-room",
+            "width": 333.109375,
+            "height": 44
+          }
+        ]
+      },
+      "skipLink": {
+        "top": -80,
+        "bottom": -30.40625,
+        "focused": false
+      },
+      "browser": "151.0.7922.173",
+      "input": "pointer",
+      "locale": "en",
+      "fullEndpoints": [
+        "iona-return-placement",
+        "mara-interpretation"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "chromium-ja-desktop",
+      "galleryLayout": {
+        "viewport": 1440,
+        "document": 1440,
+        "buttons": []
+      },
+      "ionaActiveLayouts": [
+        {
+          "phase": "braced-placement",
+          "viewport": 1440,
+          "document": 1440,
+          "buttons": [
+            {
+              "id": "wedge",
+              "width": 228.734375,
+              "height": 44
+            },
+            {
+              "id": "wedge",
+              "width": 228.75,
+              "height": 44
+            }
+          ]
+        },
+        {
+          "phase": "permission-choice",
+          "viewport": 1440,
+          "document": 1440,
+          "buttons": [
+            {
+              "id": "read-offered-letter",
+              "width": 158.828125,
+              "height": 106
+            },
+            {
+              "id": "private",
+              "width": 158.828125,
+              "height": 106
+            },
+            {
+              "id": "archive",
+              "width": 158.828125,
+              "height": 106
+            }
+          ]
+        },
+        {
+          "phase": "return-placement",
+          "viewport": 1440,
+          "document": 1440,
+          "buttons": [
+            {
+              "id": "place-memory",
+              "width": 228.734375,
+              "height": 44
+            },
+            {
+              "id": "place-memory",
+              "width": 228.75,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "ionaLayout": {
+        "viewport": 1440,
+        "document": 1440,
+        "buttons": []
+      },
+      "maraActiveLayouts": [
+        {
+          "phase": "alignment",
+          "viewport": 1440,
+          "document": 1440,
+          "buttons": [
+            {
+              "id": "timetable",
+              "width": 158.828125,
+              "height": 94
+            },
+            {
+              "id": "postcard",
+              "width": 158.828125,
+              "height": 94
+            },
+            {
+              "id": "sketches",
+              "width": 158.828125,
+              "height": 94
+            },
+            {
+              "id": "align-minus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "align",
+              "width": 386.484375,
+              "height": 44
+            },
+            {
+              "id": "align-plus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "reveal",
+              "width": 492.484375,
+              "height": 61
+            }
+          ]
+        },
+        {
+          "phase": "workshop",
+          "viewport": 1440,
+          "document": 1440,
+          "buttons": [
+            {
+              "width": 54,
+              "height": 49.578125
+            },
+            {
+              "width": 54,
+              "height": 49.578125
+            },
+            {
+              "width": 54,
+              "height": 49.578125
+            },
+            {
+              "width": 88.015625,
+              "height": 49.578125
+            },
+            {
+              "width": 87.28125,
+              "height": 53.578125
+            },
+            {
+              "width": 88.015625,
+              "height": 53.578125
+            },
+            {
+              "id": "select-table",
+              "width": 242.234375,
+              "height": 44
+            },
+            {
+              "id": "select-tea",
+              "width": 242.25,
+              "height": 44
+            },
+            {
+              "id": "move-window",
+              "width": 117.109375,
+              "height": 44
+            },
+            {
+              "id": "move-wall",
+              "width": 117.125,
+              "height": 44
+            },
+            {
+              "id": "move-door",
+              "width": 117.125,
+              "height": 44
+            },
+            {
+              "id": "move-shelf",
+              "width": 117.125,
+              "height": 44
+            },
+            {
+              "id": "preview-room",
+              "width": 242.234375,
+              "height": 44
+            },
+            {
+              "id": "open-room",
+              "width": 242.25,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "maraLayout": {
+        "viewport": 1440,
+        "document": 1440,
+        "buttons": [
+          {
+            "id": "revise-room",
+            "width": 492.484375,
+            "height": 44
+          }
+        ]
+      },
+      "skipLink": {
+        "top": -80,
+        "bottom": -30.40625,
+        "focused": false
+      },
+      "browser": "151.0.7922.173",
+      "input": "keyboard",
+      "locale": "ja",
+      "fullEndpoints": [
+        "iona-return-placement",
+        "mara-interpretation"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "chromium-ja-phone",
+      "galleryLayout": {
+        "viewport": 390,
+        "document": 390,
+        "buttons": []
+      },
+      "ionaActiveLayouts": [
+        {
+          "phase": "braced-placement",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "wedge",
+              "width": 158,
+              "height": 44
+            },
+            {
+              "id": "wedge",
+              "width": 158,
+              "height": 44
+            }
+          ]
+        },
+        {
+          "phase": "permission-choice",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "read-offered-letter",
+              "width": 111.65625,
+              "height": 154
+            },
+            {
+              "id": "private",
+              "width": 111.671875,
+              "height": 154
+            },
+            {
+              "id": "archive",
+              "width": 111.671875,
+              "height": 154
+            }
+          ]
+        },
+        {
+          "phase": "return-placement",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "place-memory",
+              "width": 158,
+              "height": 44
+            },
+            {
+              "id": "place-memory",
+              "width": 158,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "ionaLayout": {
+        "viewport": 390,
+        "document": 390,
+        "buttons": []
+      },
+      "maraActiveLayouts": [
+        {
+          "phase": "alignment",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "timetable",
+              "width": 111.65625,
+              "height": 127
+            },
+            {
+              "id": "postcard",
+              "width": 111.671875,
+              "height": 127
+            },
+            {
+              "id": "sketches",
+              "width": 111.671875,
+              "height": 127
+            },
+            {
+              "id": "align-minus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "align",
+              "width": 245,
+              "height": 44
+            },
+            {
+              "id": "align-plus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "reveal",
+              "width": 351,
+              "height": 61
+            }
+          ]
+        },
+        {
+          "phase": "workshop",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "width": 54,
+              "height": 48.375
+            },
+            {
+              "width": 54,
+              "height": 48.375
+            },
+            {
+              "width": 54,
+              "height": 48.375
+            },
+            {
+              "width": 65.8125,
+              "height": 61.5625
+            },
+            {
+              "width": 81.34375,
+              "height": 52.375
+            },
+            {
+              "width": 82,
+              "height": 52.375
+            },
+            {
+              "id": "select-table",
+              "width": 171.5,
+              "height": 44
+            },
+            {
+              "id": "select-tea",
+              "width": 171.5,
+              "height": 44
+            },
+            {
+              "id": "move-window",
+              "width": 111.65625,
+              "height": 44
+            },
+            {
+              "id": "move-wall",
+              "width": 111.671875,
+              "height": 44
+            },
+            {
+              "id": "move-door",
+              "width": 111.671875,
+              "height": 44
+            },
+            {
+              "id": "move-shelf",
+              "width": 351,
+              "height": 44
+            },
+            {
+              "id": "preview-room",
+              "width": 171.5,
+              "height": 44
+            },
+            {
+              "id": "open-room",
+              "width": 171.5,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "maraLayout": {
+        "viewport": 390,
+        "document": 390,
+        "buttons": [
+          {
+            "id": "revise-room",
+            "width": 351,
+            "height": 44
+          }
+        ]
+      },
+      "skipLink": {
+        "top": -80,
+        "bottom": -32,
+        "focused": false
+      },
+      "browser": "151.0.7922.173",
+      "input": "touch",
+      "locale": "ja",
+      "fullEndpoints": [
+        "iona-return-placement",
+        "mara-interpretation"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "chromium-ja-tablet",
+      "galleryLayout": {
+        "viewport": 768,
+        "document": 768,
+        "buttons": []
+      },
+      "ionaActiveLayouts": [
+        {
+          "phase": "braced-placement",
+          "viewport": 768,
+          "document": 768,
+          "buttons": [
+            {
+              "id": "wedge",
+              "width": 149.046875,
+              "height": 60
+            },
+            {
+              "id": "wedge",
+              "width": 149.0625,
+              "height": 60
+            }
+          ]
+        },
+        {
+          "phase": "permission-choice",
+          "viewport": 768,
+          "document": 768,
+          "buttons": [
+            {
+              "id": "read-offered-letter",
+              "width": 162.546875,
+              "height": 60
+            },
+            {
+              "id": "private",
+              "width": 162.5625,
+              "height": 60
+            },
+            {
+              "id": "archive",
+              "width": 333.109375,
+              "height": 76
+            }
+          ]
+        },
+        {
+          "phase": "return-placement",
+          "viewport": 768,
+          "document": 768,
+          "buttons": [
+            {
+              "id": "place-memory",
+              "width": 149.046875,
+              "height": 60
+            },
+            {
+              "id": "place-memory",
+              "width": 149.0625,
+              "height": 60
+            }
+          ]
+        }
+      ],
+      "ionaLayout": {
+        "viewport": 768,
+        "document": 768,
+        "buttons": []
+      },
+      "maraActiveLayouts": [
+        {
+          "phase": "alignment",
+          "viewport": 768,
+          "document": 768,
+          "buttons": [
+            {
+              "id": "timetable",
+              "width": 162.546875,
+              "height": 94
+            },
+            {
+              "id": "postcard",
+              "width": 162.5625,
+              "height": 94
+            },
+            {
+              "id": "sketches",
+              "width": 333.109375,
+              "height": 61
+            },
+            {
+              "id": "align-minus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "align",
+              "width": 227.109375,
+              "height": 44
+            },
+            {
+              "id": "align-plus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "reveal",
+              "width": 333.109375,
+              "height": 61
+            }
+          ]
+        },
+        {
+          "phase": "workshop",
+          "viewport": 768,
+          "document": 768,
+          "buttons": [
+            {
+              "width": 54,
+              "height": 49.578125
+            },
+            {
+              "width": 54,
+              "height": 49.578125
+            },
+            {
+              "width": 54,
+              "height": 49.578125
+            },
+            {
+              "width": 62.234375,
+              "height": 63.96875
+            },
+            {
+              "width": 87.28125,
+              "height": 53.578125
+            },
+            {
+              "width": 88.015625,
+              "height": 53.578125
+            },
+            {
+              "id": "select-table",
+              "width": 162.546875,
+              "height": 44
+            },
+            {
+              "id": "select-tea",
+              "width": 162.5625,
+              "height": 44
+            },
+            {
+              "id": "move-window",
+              "width": 162.546875,
+              "height": 44
+            },
+            {
+              "id": "move-wall",
+              "width": 162.5625,
+              "height": 44
+            },
+            {
+              "id": "move-door",
+              "width": 162.546875,
+              "height": 44
+            },
+            {
+              "id": "move-shelf",
+              "width": 162.5625,
+              "height": 44
+            },
+            {
+              "id": "preview-room",
+              "width": 162.546875,
+              "height": 44
+            },
+            {
+              "id": "open-room",
+              "width": 162.5625,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "maraLayout": {
+        "viewport": 768,
+        "document": 768,
+        "buttons": [
+          {
+            "id": "revise-room",
+            "width": 333.109375,
+            "height": 44
+          }
+        ]
+      },
+      "skipLink": {
+        "top": -80,
+        "bottom": -30.40625,
+        "focused": false
+      },
+      "browser": "151.0.7922.173",
+      "input": "pointer",
+      "locale": "ja",
+      "fullEndpoints": [
+        "iona-return-placement",
+        "mara-interpretation"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "chromium-zh-Hans-desktop",
+      "galleryLayout": {
+        "viewport": 1440,
+        "document": 1440,
+        "buttons": []
+      },
+      "ionaActiveLayouts": [
+        {
+          "phase": "braced-placement",
+          "viewport": 1440,
+          "document": 1440,
+          "buttons": [
+            {
+              "id": "wedge",
+              "width": 228.734375,
+              "height": 44
+            },
+            {
+              "id": "wedge",
+              "width": 228.75,
+              "height": 44
+            }
+          ]
+        },
+        {
+          "phase": "permission-choice",
+          "viewport": 1440,
+          "document": 1440,
+          "buttons": [
+            {
+              "id": "read-offered-letter",
+              "width": 158.828125,
+              "height": 91
+            },
+            {
+              "id": "private",
+              "width": 158.828125,
+              "height": 91
+            },
+            {
+              "id": "archive",
+              "width": 158.828125,
+              "height": 91
+            }
+          ]
+        },
+        {
+          "phase": "return-placement",
+          "viewport": 1440,
+          "document": 1440,
+          "buttons": [
+            {
+              "id": "place-memory",
+              "width": 228.734375,
+              "height": 44
+            },
+            {
+              "id": "place-memory",
+              "width": 228.75,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "ionaLayout": {
+        "viewport": 1440,
+        "document": 1440,
+        "buttons": []
+      },
+      "maraActiveLayouts": [
+        {
+          "phase": "alignment",
+          "viewport": 1440,
+          "document": 1440,
+          "buttons": [
+            {
+              "id": "timetable",
+              "width": 158.828125,
+              "height": 76
+            },
+            {
+              "id": "postcard",
+              "width": 158.828125,
+              "height": 76
+            },
+            {
+              "id": "sketches",
+              "width": 158.828125,
+              "height": 76
+            },
+            {
+              "id": "align-minus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "align",
+              "width": 386.484375,
+              "height": 44
+            },
+            {
+              "id": "align-plus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "reveal",
+              "width": 492.484375,
+              "height": 61
+            }
+          ]
+        },
+        {
+          "phase": "workshop",
+          "viewport": 1440,
+          "document": 1440,
+          "buttons": [
+            {
+              "width": 54,
+              "height": 49.578125
+            },
+            {
+              "width": 54,
+              "height": 49.578125
+            },
+            {
+              "width": 54,
+              "height": 49.578125
+            },
+            {
+              "width": 64.015625,
+              "height": 49.578125
+            },
+            {
+              "width": 54,
+              "height": 53.578125
+            },
+            {
+              "width": 54,
+              "height": 53.578125
+            },
+            {
+              "id": "select-table",
+              "width": 242.234375,
+              "height": 44
+            },
+            {
+              "id": "select-tea",
+              "width": 242.25,
+              "height": 44
+            },
+            {
+              "id": "move-window",
+              "width": 117.109375,
+              "height": 44
+            },
+            {
+              "id": "move-wall",
+              "width": 117.125,
+              "height": 44
+            },
+            {
+              "id": "move-door",
+              "width": 117.125,
+              "height": 44
+            },
+            {
+              "id": "move-shelf",
+              "width": 117.125,
+              "height": 44
+            },
+            {
+              "id": "preview-room",
+              "width": 242.234375,
+              "height": 44
+            },
+            {
+              "id": "open-room",
+              "width": 242.25,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "maraLayout": {
+        "viewport": 1440,
+        "document": 1440,
+        "buttons": [
+          {
+            "id": "revise-room",
+            "width": 492.484375,
+            "height": 44
+          }
+        ]
+      },
+      "skipLink": {
+        "top": -80,
+        "bottom": -30.40625,
+        "focused": false
+      },
+      "browser": "151.0.7922.173",
+      "input": "keyboard",
+      "locale": "zh-Hans",
+      "fullEndpoints": [
+        "iona-return-placement",
+        "mara-interpretation"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "chromium-zh-Hans-phone",
+      "galleryLayout": {
+        "viewport": 390,
+        "document": 390,
+        "buttons": []
+      },
+      "ionaActiveLayouts": [
+        {
+          "phase": "braced-placement",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "wedge",
+              "width": 158,
+              "height": 44
+            },
+            {
+              "id": "wedge",
+              "width": 158,
+              "height": 44
+            }
+          ]
+        },
+        {
+          "phase": "permission-choice",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "read-offered-letter",
+              "width": 111.65625,
+              "height": 154
+            },
+            {
+              "id": "private",
+              "width": 111.671875,
+              "height": 154
+            },
+            {
+              "id": "archive",
+              "width": 111.671875,
+              "height": 154
+            }
+          ]
+        },
+        {
+          "phase": "return-placement",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "place-memory",
+              "width": 158,
+              "height": 44
+            },
+            {
+              "id": "place-memory",
+              "width": 158,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "ionaLayout": {
+        "viewport": 390,
+        "document": 390,
+        "buttons": []
+      },
+      "maraActiveLayouts": [
+        {
+          "phase": "alignment",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "timetable",
+              "width": 111.65625,
+              "height": 94
+            },
+            {
+              "id": "postcard",
+              "width": 111.671875,
+              "height": 94
+            },
+            {
+              "id": "sketches",
+              "width": 111.671875,
+              "height": 94
+            },
+            {
+              "id": "align-minus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "align",
+              "width": 245,
+              "height": 44
+            },
+            {
+              "id": "align-plus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "reveal",
+              "width": 351,
+              "height": 61
+            }
+          ]
+        },
+        {
+          "phase": "workshop",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "width": 54,
+              "height": 48.375
+            },
+            {
+              "width": 54,
+              "height": 48.375
+            },
+            {
+              "width": 54,
+              "height": 48.375
+            },
+            {
+              "width": 60,
+              "height": 48.375
+            },
+            {
+              "width": 54,
+              "height": 52.375
+            },
+            {
+              "width": 54,
+              "height": 52.375
+            },
+            {
+              "id": "select-table",
+              "width": 171.5,
+              "height": 44
+            },
+            {
+              "id": "select-tea",
+              "width": 171.5,
+              "height": 44
+            },
+            {
+              "id": "move-window",
+              "width": 111.65625,
+              "height": 44
+            },
+            {
+              "id": "move-wall",
+              "width": 111.671875,
+              "height": 44
+            },
+            {
+              "id": "move-door",
+              "width": 111.671875,
+              "height": 44
+            },
+            {
+              "id": "move-shelf",
+              "width": 351,
+              "height": 44
+            },
+            {
+              "id": "preview-room",
+              "width": 171.5,
+              "height": 44
+            },
+            {
+              "id": "open-room",
+              "width": 171.5,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "maraLayout": {
+        "viewport": 390,
+        "document": 390,
+        "buttons": [
+          {
+            "id": "revise-room",
+            "width": 351,
+            "height": 44
+          }
+        ]
+      },
+      "skipLink": {
+        "top": -80,
+        "bottom": -32,
+        "focused": false
+      },
+      "browser": "151.0.7922.173",
+      "input": "touch",
+      "locale": "zh-Hans",
+      "fullEndpoints": [
+        "iona-return-placement",
+        "mara-interpretation"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "chromium-zh-Hans-tablet",
+      "galleryLayout": {
+        "viewport": 768,
+        "document": 768,
+        "buttons": []
+      },
+      "ionaActiveLayouts": [
+        {
+          "phase": "braced-placement",
+          "viewport": 768,
+          "document": 768,
+          "buttons": [
+            {
+              "id": "wedge",
+              "width": 149.046875,
+              "height": 44
+            },
+            {
+              "id": "wedge",
+              "width": 149.0625,
+              "height": 44
+            }
+          ]
+        },
+        {
+          "phase": "permission-choice",
+          "viewport": 768,
+          "document": 768,
+          "buttons": [
+            {
+              "id": "read-offered-letter",
+              "width": 162.546875,
+              "height": 44
+            },
+            {
+              "id": "private",
+              "width": 162.5625,
+              "height": 44
+            },
+            {
+              "id": "archive",
+              "width": 333.109375,
+              "height": 76
+            }
+          ]
+        },
+        {
+          "phase": "return-placement",
+          "viewport": 768,
+          "document": 768,
+          "buttons": [
+            {
+              "id": "place-memory",
+              "width": 149.046875,
+              "height": 44
+            },
+            {
+              "id": "place-memory",
+              "width": 149.0625,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "ionaLayout": {
+        "viewport": 768,
+        "document": 768,
+        "buttons": []
+      },
+      "maraActiveLayouts": [
+        {
+          "phase": "alignment",
+          "viewport": 768,
+          "document": 768,
+          "buttons": [
+            {
+              "id": "timetable",
+              "width": 162.546875,
+              "height": 61
+            },
+            {
+              "id": "postcard",
+              "width": 162.5625,
+              "height": 61
+            },
+            {
+              "id": "sketches",
+              "width": 333.109375,
+              "height": 61
+            },
+            {
+              "id": "align-minus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "align",
+              "width": 227.109375,
+              "height": 44
+            },
+            {
+              "id": "align-plus",
+              "width": 44,
+              "height": 44
+            },
+            {
+              "id": "reveal",
+              "width": 333.109375,
+              "height": 61
+            }
+          ]
+        },
+        {
+          "phase": "workshop",
+          "viewport": 768,
+          "document": 768,
+          "buttons": [
+            {
+              "width": 54,
+              "height": 49.578125
+            },
+            {
+              "width": 54,
+              "height": 49.578125
+            },
+            {
+              "width": 54,
+              "height": 49.578125
+            },
+            {
+              "width": 62.234375,
+              "height": 63.96875
+            },
+            {
+              "width": 54,
+              "height": 53.578125
+            },
+            {
+              "width": 54,
+              "height": 53.578125
+            },
+            {
+              "id": "select-table",
+              "width": 162.546875,
+              "height": 44
+            },
+            {
+              "id": "select-tea",
+              "width": 162.5625,
+              "height": 44
+            },
+            {
+              "id": "move-window",
+              "width": 162.546875,
+              "height": 44
+            },
+            {
+              "id": "move-wall",
+              "width": 162.5625,
+              "height": 44
+            },
+            {
+              "id": "move-door",
+              "width": 162.546875,
+              "height": 44
+            },
+            {
+              "id": "move-shelf",
+              "width": 162.5625,
+              "height": 44
+            },
+            {
+              "id": "preview-room",
+              "width": 162.546875,
+              "height": 44
+            },
+            {
+              "id": "open-room",
+              "width": 162.5625,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "maraLayout": {
+        "viewport": 768,
+        "document": 768,
+        "buttons": [
+          {
+            "id": "revise-room",
+            "width": 333.109375,
+            "height": 44
+          }
+        ]
+      },
+      "skipLink": {
+        "top": -80,
+        "bottom": -30.40625,
+        "focused": false
+      },
+      "browser": "151.0.7922.173",
+      "input": "pointer",
+      "locale": "zh-Hans",
+      "fullEndpoints": [
+        "iona-return-placement",
+        "mara-interpretation"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "chromium-en-neutral-and-fallback",
+      "ionaActiveLayouts": [
+        {
+          "phase": "braced-placement",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "wedge",
+              "width": 158,
+              "height": 44
+            },
+            {
+              "id": "wedge",
+              "width": 158,
+              "height": 44
+            }
+          ]
+        },
+        {
+          "phase": "permission-choice",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "read-offered-letter",
+              "width": 111.65625,
+              "height": 202
+            },
+            {
+              "id": "private",
+              "width": 111.671875,
+              "height": 202
+            },
+            {
+              "id": "archive",
+              "width": 111.671875,
+              "height": 202
+            }
+          ]
+        },
+        {
+          "phase": "return-placement",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "place-memory",
+              "width": 158,
+              "height": 44
+            },
+            {
+              "id": "place-memory",
+              "width": 158,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "layout": {
+        "viewport": 390,
+        "document": 390,
+        "buttons": []
+      },
+      "fallback": "3D asset request deliberately failed; full flat path completed",
+      "status": "passed"
+    },
+    {
+      "id": "chromium-ja-neutral-and-fallback",
+      "ionaActiveLayouts": [
+        {
+          "phase": "braced-placement",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "wedge",
+              "width": 158,
+              "height": 44
+            },
+            {
+              "id": "wedge",
+              "width": 158,
+              "height": 44
+            }
+          ]
+        },
+        {
+          "phase": "permission-choice",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "read-offered-letter",
+              "width": 111.65625,
+              "height": 154
+            },
+            {
+              "id": "private",
+              "width": 111.671875,
+              "height": 154
+            },
+            {
+              "id": "archive",
+              "width": 111.671875,
+              "height": 154
+            }
+          ]
+        },
+        {
+          "phase": "return-placement",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "place-memory",
+              "width": 158,
+              "height": 44
+            },
+            {
+              "id": "place-memory",
+              "width": 158,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "layout": {
+        "viewport": 390,
+        "document": 390,
+        "buttons": []
+      },
+      "fallback": "3D asset request deliberately failed; full flat path completed",
+      "status": "passed"
+    },
+    {
+      "id": "chromium-zh-Hans-neutral-and-fallback",
+      "ionaActiveLayouts": [
+        {
+          "phase": "braced-placement",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "wedge",
+              "width": 158,
+              "height": 44
+            },
+            {
+              "id": "wedge",
+              "width": 158,
+              "height": 44
+            }
+          ]
+        },
+        {
+          "phase": "permission-choice",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "read-offered-letter",
+              "width": 111.65625,
+              "height": 154
+            },
+            {
+              "id": "private",
+              "width": 111.671875,
+              "height": 154
+            },
+            {
+              "id": "archive",
+              "width": 111.671875,
+              "height": 154
+            }
+          ]
+        },
+        {
+          "phase": "return-placement",
+          "viewport": 390,
+          "document": 390,
+          "buttons": [
+            {
+              "id": "place-memory",
+              "width": 158,
+              "height": 44
+            },
+            {
+              "id": "place-memory",
+              "width": 158,
+              "height": 44
+            }
+          ]
+        }
+      ],
+      "layout": {
+        "viewport": 390,
+        "document": 390,
+        "buttons": []
+      },
+      "fallback": "3D asset request deliberately failed; full flat path completed",
+      "status": "passed"
+    },
+    {
+      "id": "chromium-switch-storage-recovery",
+      "result": "Blocked storage preserves in-page semantic progress across en→ja→zh-Hans; gesture not committed by language switch; reset still explicit.",
+      "status": "passed"
+    }
+  ],
+  "failures": [],
+  "finishedAt": "2026-12-02T09:49:04.903Z"
+}

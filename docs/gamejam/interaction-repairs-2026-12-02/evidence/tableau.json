@@ -1,0 +1,24 @@
+{
+  "scope": "Visible-control agent engineering play, not a human enjoyment or language approval.",
+  "cases": [
+    {
+      "lang": "en",
+      "passed": true,
+      "firstOutcome": "The entrance is clear. At the window, a neighbour can see the loose chair joint and begins a repair. Someone brings tea to the bench.",
+      "revisedOutcome": "The entrance is clear. People settle on the sunlit tea bench; the worktable by the wall gives their conversation a shared project."
+    },
+    {
+      "lang": "ja",
+      "passed": true,
+      "firstOutcome": "入口は通れます。窓際では、椅子の緩んだ継ぎ目がよく見え、修理が始まります。ベンチにお茶を運ぶ人も。",
+      "revisedOutcome": "入口は通れます。日当たりのよいベンチで人々が話し、壁際の作業テーブルで一緒に手を動かします。"
+    },
+    {
+      "lang": "zh-Hans",
+      "passed": true,
+      "firstOutcome": "入口畅通。邻居在窗边看清松动的椅子榫头，开始修理。另一个人把茶送到茶座。",
+      "revisedOutcome": "入口畅通。大家坐在阳光下的茶座聊天，靠墙的工作桌让他们有了一起动手的事情。"
+    }
+  ],
+  "errors": []
+}
