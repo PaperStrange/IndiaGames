@@ -19,7 +19,12 @@ const placementEvent = (choice, profile = 'remembered') => profile === 'neutral'
   { type: 'PLACE_MEMORY', object: 'cloth', destination: 'peg' } : choice === 'private' ?
     { type: 'PLACE_MEMORY', object: 'letter', destination: 'recess' } :
     { type: 'PLACE_MEMORY', object: 'dedication', destination: 'harbour-edge' };
-const restore = (pack, state) => pack.migrate({ version: 1, state: JSON.parse(JSON.stringify(pack.serialize(state))) });
+const restore = (pack, state) => pack.migrate({ version: pack.manifest.saveVersion, state: JSON.parse(JSON.stringify(pack.serialize(state))) });
+const workshopEvents = outcome => [
+  {type:'MOVE_PIECE',piece:'table',zone:outcome==='meet'?'wall':'window'},
+  {type:'MOVE_PIECE',piece:'tea',zone:outcome==='unfinished'?'shelf':outcome==='meet'?'window':'wall'},
+  {type:'PREVIEW_ROOM'}, {type:'OPEN_ROOM'},
+];
 const inspectMara = order => [{ type: 'START' }, ...order.map(id => ({ type: 'INSPECT', id }))];
 
 test('catalog ships two stories, never the recast fixture', async () => {
@@ -125,14 +130,14 @@ test('only semantic fields survive saves; malformed and future Iona checkpoints 
   const saved = iona.serialize({ ...s, view: -1, feedback: 'transient', cameraPixels: 123 });
   for (const key of ['view', 'feedback', 'inspection', 'cameraPixels']) assert.equal(Object.hasOwn(saved, key), false);
   for (const bad of [null, {}, { ...saved, clues: ['ledger', 'ledger'] }, { ...saved, phase: 'choice' }, { ...saved, attempts: NaN }, { ...saved, placement: 'cloth' }, { ...saved, letterPublished: true }]) {
-    assert.throws(() => iona.migrate({ version: 1, state: bad }));
+    assert.throws(() => iona.migrate({ version: iona.manifest.saveVersion, state: bad }));
   }
-  assert.throws(() => iona.migrate({ version: 2, state: saved }));
+  assert.throws(() => iona.migrate({ version: 99, state: saved }));
   assert.throws(() => iona.migrateLegacy({ version: 1, choice: 'public' }));
   const initial = iona.serialize(iona.createState());
-  assert.throws(() => iona.migrate({ version: 1, state: { ...initial, choice: 'private' } }));
+  assert.throws(() => iona.migrate({ version: iona.manifest.saveVersion, state: { ...initial, choice: 'private' } }));
   const ended = iona.serialize(run(iona, iona.createState(), [...rescueEvents, ...recollectEvents, { type: 'REMEMBER', value: 'archive' }]));
-  assert.throws(() => iona.migrate({ version: 1, state: { ...ended, recollectionStage: 'unseen' } }));
+  assert.throws(() => iona.migrate({ version: iona.manifest.saveVersion, state: { ...ended, recollectionStage: 'unseen' } }));
 });
 
 const orders = [
@@ -148,7 +153,7 @@ for (const order of orders) test(`Mara objects in any order: ${order.join(', ')}
   assert.equal(s.phase, 'reveal');
   assert.match(mara.getViewModel(s).text, /community workshop/);
   for (const interpretation of ['repair', 'meet', 'unfinished']) {
-    const end = mara.reduce(s, { type: 'INTERPRET', value: interpretation });
+    const end = run(mara, s, workshopEvents(interpretation));
     assert.equal(mara.getViewModel(end).complete, true);
     assert.equal(restore(mara, end).interpretation, interpretation);
   }
@@ -177,10 +182,10 @@ test('Mara malformed checkpoint rejected; reload retains facts without transient
   const saved = mara.serialize({ ...s, cameraPixels: 120 });
   assert.equal(Object.hasOwn(saved, 'cameraPixels'), false);
   for (const bad of [null, {}, { ...saved, inspected: ['sketches', 'sketches'] }, { ...saved, phase: 'end' }, { ...saved, interpretation: 'repair' }, { ...saved, alignment: -1 }]) {
-    assert.throws(() => mara.migrate({ version: 1, state: bad }));
+    assert.throws(() => mara.migrate({ version: mara.manifest.saveVersion, state: bad }));
   }
   assert.throws(() => mara.migrate({ version: 99, state: saved }));
-  assert.throws(() => mara.migrate({ version: 1, state: { ...mara.serialize(mara.createState()), inspected: ['sketches'] } }));
+  assert.throws(() => mara.migrate({ version: mara.manifest.saveVersion, state: { ...mara.serialize(mara.createState()), inspected: ['sketches'] } }));
 });
 
 test('replacement actor changes prose and accessible portrait description without shared-engine changes', () => {
@@ -208,4 +213,60 @@ test('story reducers and save round-trips do not mutate source state', () => {
       assert.equal(JSON.stringify(state), before);
     }
   }
+});
+
+
+test('Mara visitors expose a blocked entrance; changes invalidate preview; both viable layouts and revisions persist', () => {
+  let s = run(mara, mara.createState(), [...inspectMara(orders[0]), {type:'ALIGN',value:3},{type:'REVEAL'}]);
+  s = mara.reduce(s, {type:'PREVIEW_ROOM'});
+  assert.match(mara.getViewModel(s).scene.tableau.status, /entrance is blocked/);
+  assert.equal(mara.reduce(s,{type:'OPEN_ROOM'}),s);
+  const blocked = s;
+  s = mara.reduce(s,{type:'MOVE_PIECE',piece:'table',zone:'window'});
+  assert.equal(blocked.layout.table, 'door');
+  assert.equal(s.previewed,false);
+  assert.equal(mara.reduce(s,{type:'OPEN_ROOM'}),s);
+  s = run(mara,s,[{type:'PREVIEW_ROOM'},{type:'OPEN_ROOM'}]);
+  assert.equal(s.interpretation,'repair');
+  assert.equal(restore(mara,s).opened,true);
+  s = mara.reduce(s,{type:'REVISE_ROOM'});
+  s = mara.reduce(s,{type:'MOVE_PIECE',piece:'table',zone:'wall'});
+  assert.deepEqual(s.layout,{table:'wall',tea:'window'},'occupied room zones swap pieces');
+  s=run(mara,s,[{type:'PREVIEW_ROOM'},{type:'OPEN_ROOM'}]);
+  assert.equal(s.interpretation,'meet');
+  assert.equal(restore(mara,s).interpretation,'meet');
+});
+
+test('Mara current saves reject impossible collisions, untested openings and bad piece IDs', () => {
+  const s=run(mara,mara.createState(),[...inspectMara(orders[0]),{type:'ALIGN',value:3},{type:'REVEAL'},...workshopEvents('repair')]);
+  const saved=mara.serialize(s);
+  for(const bad of [{...saved,layout:{table:'window',tea:'window'}},{...saved,previewed:false},{...saved,moves:0},{...saved,layout:{table:'shelf',tea:'wall'}},{...saved,interpretation:'meet'},{...saved,layout:{table:'window',tea:'wall',extra:'door'}}]) assert.throws(()=>mara.migrate({version:2,state:bad}));
+  const editable=mara.reduce(s,{type:'REVISE_ROOM'});
+  for(const event of [{type:'MOVE_PIECE',piece:'ghost',zone:'wall'},{type:'MOVE_PIECE',zone:'roof'},{type:'SELECT_PIECE',piece:'ghost'}]) assert.equal(mara.reduce(editable,event),editable);
+});
+
+test('v1 Mara completion keeps its interpretation without inventing workshop play; new visit is playable', () => {
+  const old={profile:'remembered',phase:'end',inspected:[...orders[0]],alignment:3,interpretation:'unfinished'};
+  let s=mara.migrate({version:1,state:old});
+  assert.equal(s.legacyEnding,true);assert.equal(s.opened,false);assert.equal(s.moves,0);
+  assert.match(mara.getViewModel(s).text,/earlier interpretation is preserved/);
+  s=mara.reduce(s,{type:'REVISE_ROOM'});
+  s=run(mara,s,workshopEvents('repair'));
+  assert.equal(s.legacyEnding,false);assert.equal(s.opened,true);
+});
+
+test('Iona last signal is a saved consequence, independent of the next aim; v1 checkpoints migrate', () => {
+  let s=run(iona,iona.createState(),rescueEvents.slice(0,5));
+  s=run(iona,s,[{type:'SET_BEARING',value:'west'},{type:'SET_RHYTHM',value:'sls'},{type:'SIGNAL'}]);
+  assert.equal(s.lastSignal,'shoals');
+  s=iona.reduce(s,{type:'SET_BEARING',value:'east'});
+  assert.equal(restore(iona,s).lastSignal,'shoals');
+  assert.match(iona.getViewModel(s).scene.tableau.status,/anchors safely/);
+  s=run(iona,s,[{type:'SET_RHYTHM',value:'sss'},{type:'SIGNAL'}]);
+  assert.equal(s.lastSignal,'holding');
+  s=run(iona,s,[{type:'SET_RHYTHM',value:'sls'},{type:'SIGNAL'}]);
+  assert.equal(s.lastSignal,'safe');
+  const old=iona.serialize(s);delete old.lastSignal;
+  assert.equal(iona.migrate({version:1,state:old}).lastSignal,'safe');
+  assert.throws(()=>iona.migrate({version:2,state:{...iona.serialize(s),lastSignal:'shoals'}}));
 });

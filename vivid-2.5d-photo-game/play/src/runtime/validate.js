@@ -115,6 +115,20 @@ export function validateViewModel(viewModel, manifest) {
   for (const key of ['caption', 'descriptionLabel']) {
     if (scene[key] !== undefined) require(nonempty(scene[key]), `Scene ${key} must provide readable text`);
   }
+  if (scene.tableau !== undefined) {
+    const board = scene.tableau;
+    require(plainObject(board) && ['harbour','workshop'].includes(board.theme), 'Unsupported live stage theme');
+    require(nonempty(board.label) && nonempty(board.status), 'Live stage needs a label and text consequence');
+    require(Array.isArray(board.nodes) && Array.isArray(board.routes), 'Live stage needs nodes and routes');
+    const ids = new Set();
+    for (const node of board.nodes) {
+      require(plainObject(node) && identifier(node.id) && !ids.has(node.id), 'Live stage node IDs must be unique');
+      ids.add(node.id);
+      require(nonempty(node.label) && [node.x,node.y].every(value => Number.isFinite(value) && value >= 0 && value <= 100), 'Live stage nodes need readable labels and bounded positions');
+      if (node.event !== undefined) require(plainObject(node.event) && nonempty(node.event.type), 'Spatial actions need semantic events');
+    }
+    for (const route of board.routes) require(plainObject(route) && nonempty(route.path), 'Live stage routes need vector paths');
+  }
   const assetIds = new Set(manifest.assets.map(asset => asset.id));
   for (const id of [...(scene.assetIds || []), ...(scene.portraitAssetId ? [scene.portraitAssetId] : [])]) {
     require(assetIds.has(id), `Scene references unknown asset ${id}`);

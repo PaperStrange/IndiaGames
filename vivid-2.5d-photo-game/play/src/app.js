@@ -1,3 +1,4 @@
+import { renderTableau } from "./renderers/tableau.js";
 import { getCatalog } from "./stories/catalog.js";
 import { resolveLocale, readLocalePreference, rememberLocale } from "./i18n/core.js";
 import { createUiTranslator } from "./i18n/ui.js";
@@ -454,6 +455,8 @@ function render() {
   controls = new AbortController();
   selectedObject = null;
   vm = current.getViewModel(session.getState());
+  renderTableau($("tableau"), vm.scene.tableau, dispatch);
+  $("world").classList.toggle("has-tableau", !!vm.scene.tableau);
   for (const [id, value] of Object.entries({
     "story-title": vm.title,
     "story-kicker": vm.kicker,

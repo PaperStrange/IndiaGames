@@ -76,7 +76,9 @@ async function finishMara(p) {
   for (const id of ["sketches", "postcard", "timetable"]) await press(p, id);
   for (let i = 0; i < 3; i++) await press(p, "align-plus");
   await press(p, "reveal");
-  await press(p, "repair");
+  await press(p, "move-window");
+  await press(p, "preview-room");
+  await press(p, "open-room");
 }
 try {
   const p = await page({ viewport: { width: 1440, height: 1000 } });
@@ -96,7 +98,7 @@ try {
   await press(p, "letter");
   await press(p, "bearing-west");
   await press(p, "signal");
-  assert.match(await p.locator("#narration").innerText(), /No answering light/);
+  assert.match(await p.locator("#narration").innerText(), /anchors safely/);
   await press(p, "bearing-east");
   await press(p, "signal");
   await record(
@@ -166,7 +168,7 @@ try {
     "mara-ending",
   );
   await p.reload();
-  await p.locator("#narration").filter({ hasText: "loose leg" }).waitFor();
+  await p.locator("#narration").filter({ hasText: "loose chair joint" }).waitFor();
   assert.equal(await a(p, "start").count(), 0);
   await record(
     p,
@@ -266,7 +268,7 @@ try {
     "align-plus",
     "align-plus",
     "reveal",
-    "unfinished",
+    "move-window", "select-tea", "move-shelf", "preview-room", "open-room",
   ])
     await key(`[data-action="${id}"]`);
   await record(

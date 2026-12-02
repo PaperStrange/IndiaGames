@@ -1,3 +1,4 @@
+import { ZONES, PIECES, initialLayout, roomOutcome, roomStage, viable } from './room.js';
 import { defaultCast, makeContent, localizeCast } from './content.js';
 import { catalogs } from './catalogs.js';
 import { createTranslator } from '../../i18n/core.js';
@@ -11,7 +12,7 @@ export function createMaraPack({ id = 'mara', cast = defaultCast, locale = 'en' 
   cast = localizeCast(cast, locale);
   const content = makeContent(cast, locale);
   const manifest = {
-    id, revision: 1, saveVersion: 1, title: content.title, subtitle: content.subtitle,
+    id, revision: 2, saveVersion: 2, title: content.title, subtitle: content.subtitle,
     description: content.description, duration: t('duration'), cast,
     assets: [
       { id: 'workbench', src: 'art/workbench.glb', alt: t('assets.workbench') },
@@ -23,11 +24,11 @@ export function createMaraPack({ id = 'mara', cast = defaultCast, locale = 'en' 
   };
   function createState({ profile = 'remembered' } = {}) {
     if (!['remembered', 'neutral'].includes(profile)) throw new Error('Unknown study profile');
-    return { profile, phase: 'intro', inspected: [], alignment: 0, inspection: null, interpretation: null, feedback: '' };
+    return { profile, phase: 'intro', inspected: [], alignment: 0, inspection: null, interpretation: null, feedback: '', layout: initialLayout(), selectedPiece: 'table', previewed: false, opened: false, moves: 0, legacyEnding: false };
   }
   function reduce(state, event) {
     if (!event || typeof event !== 'object') return state;
-    const s = { ...state, inspected: [...state.inspected] };
+    const s = { ...state, inspected: [...state.inspected], layout: {...state.layout} };
     switch (event.type) {
       case 'START':
         if (s.phase !== 'intro') return state;
@@ -43,9 +44,28 @@ export function createMaraPack({ id = 'mara', cast = defaultCast, locale = 'en' 
         if (s.phase !== 'investigate') return state;
         if (s.inspected.length !== 3 || s.alignment !== 3) { s.feedback = content.notYet; break; }
         s.phase = 'reveal'; s.inspection = null; s.feedback = ''; break;
-      case 'INTERPRET':
-        if (s.phase !== 'reveal' || !INTERPRETATIONS.includes(event.value)) return state;
-        s.interpretation = event.value; s.phase = 'end'; break;
+      case 'SELECT_PIECE':
+        if (s.phase !== 'reveal' || !PIECES.includes(event.piece)) return state;
+        s.selectedPiece = event.piece; break;
+      case 'MOVE_PIECE': {
+        if (s.phase !== 'reveal' || !ZONES.includes(event.zone)) return state;
+        const piece = event.piece || s.selectedPiece;
+        if (!PIECES.includes(piece) || s.layout[piece] === event.zone) return state;
+        const other = PIECES.find(id => id !== piece);
+        // Occupied positions swap, keeping every piece and destination reachable.
+        if (s.layout[other] === event.zone) s.layout[other] = s.layout[piece];
+        s.layout[piece] = event.zone; s.moves = Math.min(s.moves + 1, 9999);
+        s.previewed = false; s.opened = false; s.feedback = ''; break;
+      }
+      case 'PREVIEW_ROOM':
+        if (s.phase !== 'reveal') return state;
+        s.previewed = true; s.feedback = t(`ui.room.${roomOutcome(s.layout)}`); break;
+      case 'OPEN_ROOM':
+        if (s.phase !== 'reveal' || !s.previewed || !viable(s.layout) || !s.moves) return state;
+        s.opened = true; s.legacyEnding = false; s.interpretation = roomOutcome(s.layout); s.phase = 'end'; break;
+      case 'REVISE_ROOM':
+        if (s.phase !== 'end') return state;
+        s.phase = 'reveal'; s.opened = false; s.previewed = false; s.feedback = ''; break;
       default: return state;
     }
     return s;
@@ -69,16 +89,21 @@ export function createMaraPack({ id = 'mara', cast = defaultCast, locale = 'en' 
       }));
     }
     if (s.phase === 'reveal') {
-      text = content.reveal; progress = t('ui.progress.reveal');
-      for (const option of content.interpretations) actions.push(action(option.id, option.label, 'choose', { type: 'INTERPRET', value: option.id }, { group: t('ui.interpretation'), hint: t('ui.interpretationHint') }));
+      text = s.feedback || `${content.reveal} ${t('ui.room.intro')}`; progress = t('ui.room.progress');
+      for (const piece of PIECES) actions.push(action(`select-${piece}`, t(`ui.room.${piece}`), 'choose', {type:'SELECT_PIECE',piece}, {group:t('ui.room.select'),selected:s.selectedPiece===piece}));
+      for (const zone of ZONES) actions.push(action(`move-${zone}`, t(`ui.room.${zone}`), 'choose', {type:'MOVE_PIECE',zone}, {group:t('ui.room.move')}));
+      actions.push(action('preview-room', t('ui.room.preview'), 'choose', {type:'PREVIEW_ROOM'}));
+      actions.push(action('open-room', t('ui.room.open'), 'choose', {type:'OPEN_ROOM'}, {disabled:!s.previewed || !viable(s.layout) || !s.moves}));
     }
     if (s.phase === 'end') {
-      text = `${content.interpretations.find(option => option.id === s.interpretation).ending} ${content.closing}`;
-      progress = t('ui.progress.end');
+      text = s.legacyEnding ? `${content.interpretations.find(option => option.id === s.interpretation).ending} ${t('ui.room.legacy')}` : `${t(`ui.room.${roomOutcome(s.layout)}`)} ${t('ui.room.saved')}`;
+      progress = t(s.legacyEnding ? 'ui.progress.end' : 'ui.room.complete');
+      actions.push(action('revise-room', t('ui.room.revise'), 'choose', {type:'REVISE_ROOM'}));
     }
     return {
       title: content.title, kicker: content.subtitle, speaker: '', text, phase: s.phase, progress, actions,
       scene: {
+        ...(['reveal','end'].includes(s.phase) && !(s.phase === 'end' && s.legacyEnding) ? {tableau:roomStage(s,t)} : {}),
         kind: 'workbench', view: 0, actorId: null, light: s.phase === 'intro' ? 'low' : 'steady', placement: null,
         caption: content.subtitle, descriptionLabel: content.sceneLabels.description,
         details: s.inspected.map(id => content.objects[id].short),
@@ -90,11 +115,11 @@ export function createMaraPack({ id = 'mara', cast = defaultCast, locale = 'en' 
     };
   }
   function serialize(s) {
-    return { profile: s.profile, phase: s.phase, inspected: [...s.inspected], alignment: s.alignment, interpretation: s.interpretation };
+    return { profile: s.profile, phase: s.phase, inspected: [...s.inspected], alignment: s.alignment, interpretation: s.interpretation, layout:{...s.layout}, moves:s.moves, previewed:s.previewed, opened:s.opened, legacyEnding:s.legacyEnding };
   }
   function migrate({ version, state }) {
-    if (version !== 1 || !state || typeof state !== 'object' || Array.isArray(state)) throw new Error('Unsupported Mara save');
-    const s = state;
+    if (![1,2].includes(version) || !state || typeof state !== 'object' || Array.isArray(state)) throw new Error('Unsupported Mara save');
+    const s = version === 1 ? {...state,layout:initialLayout(),moves:0,previewed:false,opened:false,legacyEnding:state.phase==='end'} : state;
     const fail = () => { throw new Error('Malformed Mara checkpoint'); };
     if (!['remembered', 'neutral'].includes(s.profile) || !['intro', 'investigate', 'reveal', 'end'].includes(s.phase)) fail();
     if (!Array.isArray(s.inspected) || s.inspected.some(id => !OBJECTS.includes(id)) || new Set(s.inspected).size !== s.inspected.length) fail();
@@ -102,7 +127,16 @@ export function createMaraPack({ id = 'mara', cast = defaultCast, locale = 'en' 
     if (s.alignment !== 0 && !s.inspected.includes('sketches')) fail();
     if (![null, ...INTERPRETATIONS].includes(s.interpretation)) fail();
     if (['reveal', 'end'].includes(s.phase) && (s.inspected.length !== 3 || s.alignment !== 3)) fail();
-    if ((s.phase === 'end') !== Boolean(s.interpretation)) fail();
+    if (s.phase === 'end' && !s.interpretation) fail();
+    if (['intro','investigate'].includes(s.phase) && s.interpretation) fail();
+    if (!s.layout || typeof s.layout !== 'object' || Array.isArray(s.layout) || Object.keys(s.layout).length !== 2 || PIECES.some(id => !ZONES.includes(s.layout[id]))) fail();
+    if (s.layout.table === s.layout.tea) fail();
+    if (!Number.isSafeInteger(s.moves) || s.moves < 0 || s.moves > 9999) fail();
+    for (const key of ['previewed','opened','legacyEnding']) if (typeof s[key] !== 'boolean') fail();
+    if (s.opened && (s.phase !== 'end' || !s.previewed || !s.moves || !viable(s.layout) || s.interpretation !== roomOutcome(s.layout))) fail();
+    if (s.phase === 'end' && !s.opened && !s.legacyEnding) fail();
+    if (s.legacyEnding && (!s.interpretation || s.opened)) fail();
+    if (['intro','investigate'].includes(s.phase) && (s.moves || s.previewed || s.opened || s.legacyEnding || s.layout.table !== 'door' || s.layout.tea !== 'wall')) fail();
     if (s.phase === 'intro' && (s.inspected.length || s.alignment !== 0)) fail();
     return { ...createState({ profile: s.profile }), ...serialize(s), inspection: null, feedback: '' };
   }
@@ -112,7 +146,7 @@ export function createMaraPack({ id = 'mara', cast = defaultCast, locale = 'en' 
     for (const event of [
       { type: 'START' }, { type: 'INSPECT', id: 'sketches' }, { type: 'ALIGN', value: 3 },
       { type: 'INSPECT', id: 'postcard' }, { type: 'INSPECT', id: 'timetable' }, { type: 'REVEAL' },
-      { type: 'INTERPRET', value: 'repair' },
+      {type:'PREVIEW_ROOM'}, {type:'MOVE_PIECE',piece:'table',zone:'window'}, {type:'PREVIEW_ROOM'}, {type:'OPEN_ROOM'}, {type:'REVISE_ROOM'},
     ]) { s = reduce(s, event); states.push(s); }
     return states;
   };

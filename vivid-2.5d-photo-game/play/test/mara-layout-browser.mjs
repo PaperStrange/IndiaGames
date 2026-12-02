@@ -98,8 +98,10 @@ try {
       }
       result.keyboard = { tabs, finalValue: await slider.inputValue(), retainedFocus: true };
       await page.locator('[data-action="reveal"]').click();
-      await page.locator('[data-action="repair"]').click();
-      assert.match(await page.locator('#narration').innerText(), /loose leg/);
+      await page.locator('[data-action="move-window"]').click();
+      await page.locator('[data-action="preview-room"]').click();
+      await page.locator('[data-action="open-room"]').click();
+      assert.match(await page.locator('#narration').innerText(), /loose chair joint/);
       result.status = 'PASS';
     } catch (error) {
       result.status = 'FAIL'; result.error = error.stack;

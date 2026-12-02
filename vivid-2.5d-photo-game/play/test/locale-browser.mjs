@@ -44,8 +44,10 @@ function actions(page,mode){
 }
 const checkpoint=(page,story,profile='remembered')=>page.evaluate(([story,profile])=>JSON.parse(localStorage.getItem(`vivid:save:${story}:${profile}`))?.state,[story,profile]);
 async function layout(page,required=[]){
-  const measured=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,buttons:[...document.querySelectorAll('#actions button,#actions input')].filter(el=>el.getClientRects().length).map(el=>({id:el.dataset.action||el.dataset.destination,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height}))}));
+  const measured=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,buttons:[...document.querySelectorAll('#actions button,#actions input,#tableau button')].filter(el=>el.getClientRects().length).map(el=>({id:el.dataset.action||el.dataset.destination,width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height}))}));
   assert.ok(measured.document<=measured.viewport+1,`Horizontal overflow ${JSON.stringify(measured)}`);
+  const blocked=await page.locator('#tableau button').evaluateAll(nodes=>nodes.filter(el=>{const r=el.getBoundingClientRect(); const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return r.y>=0&&r.bottom<=innerHeight&&(!hit||!(hit===el||el.contains(hit)));}).map(el=>el.dataset.tableau));
+  assert.deepEqual(blocked,[],`Occluded spatial controls: ${blocked.join(', ')}`);
   for(const id of required) assert.ok(measured.buttons.some(button=>button.id===id),`Expected active control ${id}: ${JSON.stringify(measured)}`);
   if(required.length) assert.ok(measured.buttons.length>0,'Active target measurements must not be empty');
   assert.ok(measured.buttons.every(button=>button.height>=43.9&&button.width>=43.9),`Action target smaller than44×44px ${JSON.stringify(measured)}`);
@@ -91,8 +93,12 @@ async function mara(page,controls){
   assert.equal(await page.locator('[data-action="reveal"]').isDisabled(),true);
   await controls.press('align-plus');await controls.press('reveal');
   assert.equal((await checkpoint(page,'mara')).phase,'reveal');
-  activeLayouts.push({phase:'interpretation',...await layout(page,['repair','meet','unfinished'])});
-  await controls.press('unfinished');
+  activeLayouts.push({phase:'workshop',...await layout(page,['select-table','move-window','preview-room','open-room'])});
+  await controls.press('preview-room');
+  assert.equal(await page.locator('[data-action="open-room"]').isDisabled(),true);
+  await controls.press('select-table');await controls.press('move-window');
+  await controls.press('select-tea');await controls.press('move-shelf');
+  await controls.press('preview-room');await controls.press('open-room');
   const state=await checkpoint(page,'mara');assert.equal(state.phase,'end');assert.equal(state.interpretation,'unfinished');
   return activeLayouts;
 }
@@ -111,7 +117,7 @@ try{
           await page.locator('[data-story="iona"]').waitFor();
           const t=createUiTranslator(locale);assert.equal(await page.locator('html').getAttribute('lang'),locale);
           assert.equal(await page.locator('#gallery-title').innerText(),t('headline'));
-          assert.equal(await page.locator('#build-version').innerText(),t('version',{version:'0.2.0'}));
+          assert.equal(await page.locator('#build-version').innerText(),t('version',{version:'0.3.0'}));
           record.galleryLayout=await layout(page);
           const controls=actions(page,input);await controls.use('[data-story="iona"]');
           assert.equal(await page.locator('#language').isVisible(),false);

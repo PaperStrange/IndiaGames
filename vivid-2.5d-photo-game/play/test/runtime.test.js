@@ -349,7 +349,7 @@ test('Mara keeps independent investigation and completed-image checkpoints throu
   assert.deepEqual(session.getState().inspected, ['sketches']);
   assert.equal(session.getState().alignment, 2);
   for (const event of [{ type: 'INSPECT', id: 'postcard' }, { type: 'INSPECT', id: 'timetable' },
-    { type: 'ALIGN', value: 3 }, { type: 'REVEAL' }, { type: 'INTERPRET', value: 'meet' }]) session.dispatch(event);
+    { type: 'ALIGN', value: 3 }, { type: 'REVEAL' }, {type:'MOVE_PIECE',piece:'table',zone:'wall'}, {type:'MOVE_PIECE',piece:'tea',zone:'window'}, {type:'PREVIEW_ROOM'}, {type:'OPEN_ROOM'}]) session.dispatch(event);
   session.dispose();
   session = createSession({ pack: mara, storage });
   assert.equal(session.getState().phase, 'end');

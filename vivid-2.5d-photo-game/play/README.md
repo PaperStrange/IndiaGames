@@ -3,9 +3,9 @@
 A browser anthology with two playable stories:
 
 - **A Place for the Promise:** help Iona bring a ferry home, repair a lamp in an earlier memory, then choose where a private letter or approved public dedication belongs on a later visit.
-- **The Unfinished Postcard:** examine Mara's workbench in any order and align the drawings to discover a community workshop inside a closed station.
+- **The Unfinished Postcard:** uncover Mara’s workshop plan, move its table and tea bench, rehearse visitor routes, and open a layout you can revise on a later visit.
 
-The technical package/release ID is `keepers-frame`. This source package is `0.1.4`; its visible version is derived from `package.json` in development and production builds. Human playtests and official release approval are pending. Approximate story durations in the collection are content estimates.
+The technical package/release ID is `keepers-frame`. This source package is `0.3.0` (development preview); its visible version is derived from `package.json` in development and production builds. Human playtests and official release approval are pending. Approximate story durations in the collection are content estimates.
 
 ## Run and verify
 
@@ -17,9 +17,11 @@ npm test
 npm run build
 npm run preview
 npm run test:browser
+npm run test:browser:locales
+npm run test:browser:tableau
 ```
 
-The server uses `http://127.0.0.1:8112/`. `GAME_URL` can point browser checks at a separately served **built** candidate, including a nested path. `CHROMIUM_PATH` defaults to `/usr/bin/chromium`. Every browser run writes a new timestamped evidence folder; historical October 5 captures are preserved. Do not open index.html directly with file://.
+The Vite server uses `http://127.0.0.1:8112/`. Set `GAME_URL=http://127.0.0.1:8112/` for the tableau test (its independent static-server default is port 8131). `GAME_URL` can point browser checks at a separately served **built** candidate, including a nested path. `CHROMIUM_PATH` defaults to `/usr/bin/chromium`. Every browser run writes a new timestamped evidence folder; historical October 5 captures are preserved. Do not open index.html directly with file://.
 
 `npm run build` also verifies that the emitted HTML badge agrees with the package and lockfile. To verify the same contract on an exported build, run `node scripts/check-build-version.mjs /path/to/export/build`. Keep the version in `package.json` and its generated lockfile; do not replace the HTML's `%PACKAGE_VERSION%` placeholder with another manually maintained version. The badge identifies a package version, while the candidate inventory still establishes exact shipped bytes.
 
@@ -55,3 +57,12 @@ Builds use relative URLs and bundle all required runtime dependencies. Serve the
 [Iteration decision and research](../../docs/gamejam/vivid-iteration-2026-10-21/DECISION.md) · [human-study preparation](../../docs/gamejam/vivid-iteration-2026-10-21/human-study/README.md)
 
 The portable build includes `third-party-notices.txt` for bundled Three.js and Vite code. Candidates 0.1.0–0.1.3 remain immutable on master. Version 0.1.1 added these notices; 0.1.2 added story-owned scene captions and accessible illustration labels; 0.1.3 corrected the shared alignment-helper layout. Version 0.1.4 derives and checks the gallery's package badge and adds a small inline collection icon; story reducers, save schemas, rendering bundles and art are unchanged from 0.1.3. Read the [November 6 verification and staging handoff](../../docs/gamejam/maintenance-2026-11-06/README.md) for actual test scope and remaining human work.
+
+
+## December 2 development redesign
+
+The live harbour answers bearing and rhythm with a visible ferry position and specific safe recovery. Recollection remains explicitly in the past. The new workshop lets the player select furniture directly in the plan, choose destinations, test visitor access, and revise an opening without resetting the story. Three viable arrangements have different activities; a blocked doorway or missing worktable prevents opening. Changing a plan invalidates its earlier rehearsal.
+
+The common `scene.tableau` adapter displays pack-authored geometry and semantic events in both flat and 3D modes. It does not decide outcomes. All three locales have draft copy and identical semantic events; fluent approval is pending. Story save version2 migrates version1: old Mara endings preserve their interpretation without inventing a played room layout; old Iona privacy history remains intact. Historical0.1.4 candidates are unchanged.
+
+See [redesign, evidence and human handoff](../../docs/gamejam/redesign-2026-12-02/README.md). A development preview does not count as human release approval.

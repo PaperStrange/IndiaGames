@@ -40,7 +40,7 @@ function compareJourney(factory, profile, events) {
       assert.deepEqual(pack.serialize(states[i]), reference, `${LOCALES[i]} semantic state after ${JSON.stringify(event)}`);
       assert.deepEqual(semanticActions(view), semanticActions(referenceView), `${LOCALES[i]} actions after ${JSON.stringify(event)}`);
       assert.equal(view.complete, referenceView.complete);
-      assert.deepEqual(pack.serialize(pack.migrate({ version: 1, state: reference })), packs[0].serialize(packs[0].migrate({ version: 1, state: reference })));
+      assert.deepEqual(pack.serialize(pack.migrate({ version: pack.manifest.saveVersion, state: reference })), packs[0].serialize(packs[0].migrate({ version: packs[0].manifest.saveVersion, state: reference })));
       assert.doesNotMatch(JSON.stringify(reference), /[\u3040-\u30ff\u3400-\u9fff]/, 'translations must not enter semantic saves');
     });
   }
@@ -112,7 +112,7 @@ for (const profile of ['remembered', 'neutral']) for (const interpretation of ['
     ];
     const before = compareJourney(createMaraPack, profile, events);
     before.packs.forEach((pack, i) => assert.equal(pack.getViewModel(before.states[i]).complete, false));
-    const after = compareJourney(createMaraPack, profile, [...events, { type: 'INTERPRET', value: interpretation }]);
+    const after = compareJourney(createMaraPack, profile, [...events, {type:'MOVE_PIECE',piece:'table',zone:interpretation==='meet'?'wall':'window'}, {type:'MOVE_PIECE',piece:'tea',zone:interpretation==='unfinished'?'shelf':interpretation==='meet'?'window':'wall'}, {type:'PREVIEW_ROOM'}, {type:'OPEN_ROOM'}]);
     after.packs.forEach((pack, i) => assert.equal(pack.getViewModel(after.states[i]).complete, true));
   });
 }
@@ -123,7 +123,7 @@ test('checkpoints reopen under another language without translating identity or 
     const to = createIonaPack({ locale: toLocale });
     const entered = [...rescue, ...recollect.slice(0, 3)].reduce((state, event) => from.reduce(state, event), from.createState());
     assert.equal(entered.recollectionStage, 'braced');
-    const restored = to.migrate({ version: 1, state: from.serialize(entered) });
+    const restored = to.migrate({ version: to.manifest.saveVersion, state: from.serialize(entered) });
     assert.equal(restored.recollectionStage, 'braced');
     assert.deepEqual(to.serialize(restored), from.serialize(entered));
     assert.equal(to.getViewModel(restored).actions[0].id, 'wedge');

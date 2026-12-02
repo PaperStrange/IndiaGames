@@ -1108,3 +1108,27 @@ html:not([lang="en"]) details ol { font-family: inherit; line-height: 1.8; }
   .visit-footer { flex-wrap: wrap; gap: 12px; }
   .visit-footer button { white-space: normal; }
 }
+
+/* The same live consequences remain visible with or without WebGL. */
+.world.has-tableau { height: 270px; min-height: 220px; }
+.tableau { margin: 10px 0 20px; border: 1px solid #bac7b9; border-radius: 10px; overflow: hidden; background: #e8e5d7; }
+.tableau h2 { font: 600 14px/1.4 system-ui; margin: 0; padding: 12px 16px; color: #f0f0da; background: #294e55; }
+.tableau-board { position: relative; height: 300px; background: repeating-linear-gradient(174deg, #c3d5d2 0 26px, #b8ceca 27px 29px); }
+.tableau-workshop .tableau-board { background: repeating-linear-gradient(90deg, #e8ddbc 0 38px, #d8cca8 39px 40px); border: 10px solid #8e9c85; border-bottom: 0; }
+.tableau-board svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.tableau-route { fill: none; stroke: #537a78; stroke-width: 1.2; stroke-dasharray: 2 2; }
+.tableau-route.beam { stroke: #ddab39; stroke-width: 5; stroke-dasharray: none; opacity: .55; }
+.tableau-route.safe { stroke: #237865; stroke-width: 2; }
+.tableau-route.blocked { stroke: #a64c37; stroke-width: 2; }
+.tableau-node { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 54px; min-height: 48px; max-width: 29%; padding: 4px 7px; color: #243b3d; text-align: center; font: 600 12px/1.2 system-ui; border: 1px solid #8d9f91; background: #fff9e9; border-radius: 7px; box-shadow: 0 2px 0 #31544b24; }
+.tableau-node.landmark, .tableau-node.destination { border-style: dashed; background: #f7f3e4dd; }
+.tableau-node.ferry { background: #365d65; color: #fff; border: 2px solid #e9c87b; }
+.tableau-node.person { min-width: 44px; max-width: 100px; background: #fff5d1; }
+.tableau-node.selected { outline: 3px solid #b76d30; outline-offset: 2px; }
+.tableau-icon { font: 22px/1.1 Georgia, serif; }
+.tableau-status { padding: 12px 16px; margin: 0; min-height: 72px; font-size: 14px; line-height: 1.5; border-top: 1px solid #bac7b9; }
+@media(max-width:650px) { .world.has-tableau { height: 185px; min-height: 185px; } .tableau-board { height: 285px; } .tableau-node { font-size: 11px; max-width: 30%; } }
+
+.tableau-icon svg { position: static; width: 35px; height: 25px; fill: currentColor; }
+.tableau-workshop .tableau-board { height: 360px; }
+@media(max-width:650px) { .tableau-workshop .tableau-board { height: 380px; } }

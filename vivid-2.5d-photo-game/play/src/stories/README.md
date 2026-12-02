@@ -1,6 +1,6 @@
 # Authoring a story pack
 
-The two shipped stories demonstrate different structures. Iona uses a linear rescue, a short recollection, a personal choice and a remembered return. Mara lets players inspect three objects in any order, align two drawings and choose an interpretation. Their shared runtime does not interpret those plots.
+The two shipped stories demonstrate different structures. Iona uses a linear rescue, a short recollection, a personal choice and a remembered return. Mara lets players inspect three objects in any order, align two drawings, arrange a workshop, rehearse access and revise the saved layout. Their shared runtime does not interpret those plots.
 
 `catalog.js` registers the shipping stories with lazy module imports. To add a story, add its module and catalog entry; do not add a story-name branch to the runtime or UI. Titles, subtitles, descriptions and duration labels must match the manifest. Durations are **content estimates**, not measured player completion times.
 
@@ -33,3 +33,10 @@ The original `keepers-frame:v1` save imported only into Iona's remembered profil
 `node --test test/stories.test.js` covers both Iona choices × intrusion/no intrusion × both study profiles; recollection checkpoint recovery; legacy privacy continuity; invalid, repeated and out-of-order actions; all six Mara inspection orders; every interpretation; malformed saves; pure transitions; and actor replacement.
 
 New mechanics can use a new reviewed action kind through the same contract. They must define an equivalent accessible action and pure success rules before a renderer is added. Do not introduce shared-engine conditions for a particular actor or plot. Changes to a save shape need a new save version and an explicit migration. Changes to shipping stories or release thresholds require the separate release policy and human evidence workflow; a story author cannot weaken acceptance criteria through content metadata.
+
+
+## Live stage contract (0.3.0)
+
+`scene.tableau` is optional presentation data: `theme`, localized `label` and `status`, `nodes` with unique IDs, localized labels, bounded percentage coordinates and optional semantic events, and vector `routes`. The shared adapter renders these as an accessible HTML diagram; a story owns all coordinates, copy, state rules and consequences. Current presentation themes are harbour and workshop. Optional node `art` chooses a locally authored silhouette. The same stage remains visible in flat mode, reduced motion and WebGL failure. It never runs a simulation clock or awards success.
+
+Iona saves the last sent signal separately from the next selected bearing. Re-aiming cannot retroactively move the ferry. Its lamp recollection has an explicitly past stage. Mara `room.js` owns piece positions, mutually exclusive slots, visitor outcomes and viability. Changing furniture invalidates rehearsal; opening requires a viable tested plan. Selecting pieces is transient; room positions and opening persist. Both pack manifests now declare content revision2/save version2. Migration preserves older completed interpretations and privacy decisions without claiming the old build had the new interaction.

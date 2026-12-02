@@ -1,3 +1,4 @@
+import { harbourStage } from './stage.js';
 import { defaultCast, makeContent, localizeCast } from './content.js';
 import { catalogs } from './catalogs.js';
 import { createTranslator } from '../../i18n/core.js';
@@ -16,7 +17,7 @@ export function createIonaPack({ id = 'iona', cast = defaultCast, locale = 'en' 
   const content = makeContent(cast, locale);
   const viewAction = (value, label) => action(`view-${value}`, label, 'choose', { type: 'VIEW', value }, { group: t('ui.look') });
   const manifest = {
-    id, revision: 1, saveVersion: 1, title: content.title, subtitle: content.subtitle,
+    id, revision: 2, saveVersion: 2, title: content.title, subtitle: content.subtitle,
     description: content.description, duration: t('duration'),
     cast, assets: [
       { id: 'portrait', src: cast.keeper.portrait || 'art/keeper-portrait.svg', alt: cast.keeper.description },
@@ -28,7 +29,7 @@ export function createIonaPack({ id = 'iona', cast = defaultCast, locale = 'en' 
     if (!PROFILES.includes(profile)) throw new Error('Unknown study profile');
     return {
       profile, phase: 'intro', view: 0, clues: [], peeked: false, notchNoticed: false,
-      inspection: null, bearing: null, rhythm: null, attempts: 0, feedback: '',
+      lastSignal: null, inspection: null, bearing: null, rhythm: null, attempts: 0, feedback: '',
       recollectionStage: 'unseen', recollectionFromReturn: false, choice: null,
       letterPublished: false, placement: null, legacy: false,
     };
@@ -48,6 +49,10 @@ export function createIonaPack({ id = 'iona', cast = defaultCast, locale = 'en' 
       case 'VIEW':
         if (s.phase !== 'explore' || ![-1, 0, 1].includes(event.value)) return state;
         s.view = event.value; s.inspection = null; break;
+      case 'SURVEY':
+        if (s.phase !== 'explore' || !CLUES.includes(event.id)) return state;
+        s.view = event.id === 'ledger' ? -1 : 1;
+        return reduce(s, {type:'INSPECT', id:event.id});
       case 'INSPECT': {
         if (s.phase === 'explore') {
           const requiredView = { ledger: -1, plate: 1, letter: 1, notch: 0 }[event.id];
@@ -73,8 +78,11 @@ export function createIonaPack({ id = 'iona', cast = defaultCast, locale = 'en' 
         s.attempts = Math.min(s.attempts + 1, 9999);
         if (s.clues.length !== 2) s.feedback = content.noEvidence;
         else if (!s.bearing || !s.rhythm) s.feedback = content.incompleteSignal;
-        else if (s.bearing !== 'east' || s.rhythm !== 'sls') s.feedback = content.wrongSignal;
-        else { s.phase = 'rescued'; s.feedback = ''; s.inspection = null; s.view = 0; }
+        else if (s.bearing !== 'east' || s.rhythm !== 'sls') {
+          s.lastSignal = s.bearing !== 'east' ? 'shoals' : 'holding';
+          s.feedback = t(s.lastSignal === 'shoals' ? 'ui.harbour.wrongWest' : 'ui.harbour.wrongRhythm');
+        }
+        else { s.lastSignal = 'safe'; s.phase = 'rescued'; s.feedback = ''; s.inspection = null; s.view = 0; }
         break;
       case 'BEGIN_RECOLLECTION':
         if (!(s.phase === 'rescued' || (s.phase === 'return' && s.recollectionStage === 'unseen'))) return state;
@@ -173,6 +181,7 @@ export function createIonaPack({ id = 'iona', cast = defaultCast, locale = 'en' 
     return {
       title: content.title, kicker, speaker, text, phase: s.phase, progress, actions,
       scene: {
+        tableau: harbourStage(s, t),
         kind: 'portrait', view: s.view, actorId: 'keeper', light: hasLight ? 'steady' : 'low',
         caption: s.phase === 'recollection' ? content.sceneLabels.recollection : content.subtitle,
         descriptionLabel: content.sceneLabels.description,
@@ -189,7 +198,7 @@ export function createIonaPack({ id = 'iona', cast = defaultCast, locale = 'en' 
 
   function serialize(s) {
     return {
-      profile: s.profile, phase: s.phase, clues: [...s.clues], peeked: s.peeked,
+      lastSignal: s.lastSignal, profile: s.profile, phase: s.phase, clues: [...s.clues], peeked: s.peeked,
       notchNoticed: s.notchNoticed, bearing: s.bearing, rhythm: s.rhythm, attempts: s.attempts,
       recollectionStage: s.recollectionStage, recollectionFromReturn: s.recollectionFromReturn,
       choice: s.choice, letterPublished: s.letterPublished, placement: s.placement, legacy: s.legacy,
@@ -197,9 +206,13 @@ export function createIonaPack({ id = 'iona', cast = defaultCast, locale = 'en' 
   }
 
   function migrate({ version, state }) {
-    if (version !== 1 || !state || typeof state !== 'object' || Array.isArray(state)) throw new Error('Unsupported Iona save');
-    const s = state;
+    if (![1, 2].includes(version) || !state || typeof state !== 'object' || Array.isArray(state)) throw new Error('Unsupported Iona save');
+    const s = version === 1 ? {...state, lastSignal: !['intro', 'explore'].includes(state.phase) ? 'safe' : null} : state;
     const fail = () => { throw new Error('Malformed Iona checkpoint'); };
+    if (![null, 'shoals', 'holding', 'safe'].includes(s.lastSignal)) fail();
+    if (s.phase === 'intro' && s.lastSignal !== null) fail();
+    if (['shoals', 'holding'].includes(s.lastSignal) && (s.phase !== 'explore' || s.attempts < 1 || s.clues?.length !== 2)) fail();
+    if (s.phase === 'explore' && s.lastSignal === 'safe') fail();
     if (!PROFILES.includes(s.profile) || !PHASES.includes(s.phase) || !STAGES.includes(s.recollectionStage)) fail();
     if (!Array.isArray(s.clues) || s.clues.some(v => !CLUES.includes(v)) || new Set(s.clues).size !== s.clues.length) fail();
     for (const key of ['peeked', 'notchNoticed', 'recollectionFromReturn', 'letterPublished', 'legacy']) if (typeof s[key] !== 'boolean') fail();
