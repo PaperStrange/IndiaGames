@@ -166,7 +166,7 @@
         "scope": "Current exact source checked locally and independently; previous branch CI is preserved under pre_interaction_repairs. Main publication CI is separate."
       },
       "development_publication": {
-        "status": "exact_public_readback_recorded_in_delivery_pr",
+        "status": "public_readback_pending_at_premerge_snapshot",
         "delivery_pr": "https://github.com/PaperStrange/IndiaGames/pull/38",
         "verification_document": "docs/interaction-repairs-2026-12-02/README.md",
         "human_qualification": false
@@ -491,7 +491,7 @@
       },
       "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/HUMAN-HANDOFF.md",
       "development_publication": {
-        "status": "exact_public_readback_recorded_in_delivery_pr",
+        "status": "public_readback_pending_at_premerge_snapshot",
         "delivery_pr": "https://github.com/PaperStrange/IndiaGames/pull/38",
         "verification_document": "docs/interaction-repairs-2026-12-02/README.md",
         "human_qualification": false
@@ -729,7 +729,7 @@
       },
       "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/HUMAN-HANDOFF.md",
       "development_publication": {
-        "status": "exact_public_readback_recorded_in_delivery_pr",
+        "status": "public_readback_pending_at_premerge_snapshot",
         "delivery_pr": "https://github.com/PaperStrange/IndiaGames/pull/38",
         "verification_document": "docs/interaction-repairs-2026-12-02/README.md",
         "human_qualification": false
@@ -870,7 +870,7 @@
       "development_build_sha256": "69c231eca8241443af7afa838a375369614b6e6a60fa9810cf68671910a5f58d",
       "development_build_bytes": 1101108,
       "development_file_count": 10,
-      "development_source_inputs_sha256": "3cf4fb7dd5b9da0d8a96a454208c8d7d2813216b7586b7f9413ff1aa9b39f5c0",
+      "development_source_inputs_sha256": "f3fe8cb5d11ee0df34b8be873db60e92c72e5c6a1a7b829bdfe5f388cd37418e",
       "development_source_commit": "1e5bfc24a625e2ae71ae1c1a43c72f053577739c",
       "development_manifest": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/builds/toms-notebook-0.2.1.json",
       "independent_review": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/INDEPENDENT-REVIEW.md",
@@ -926,7 +926,7 @@
         "scope": "Dedicated game engineering workflow on the reviewed source head. Local browser/independent checks and human qualification remain separate."
       },
       "development_publication": {
-        "status": "exact_public_readback_recorded_in_delivery_pr",
+        "status": "public_readback_pending_at_premerge_snapshot",
         "delivery_pr": "https://github.com/PaperStrange/IndiaGames/pull/38",
         "verification_document": "docs/interaction-repairs-2026-12-02/README.md",
         "human_qualification": false

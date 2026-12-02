@@ -27,7 +27,7 @@ The ordinary Chromium public navigation check failed with `ERR_CERT_AUTHORITY_IN
 
 ## Publication and next step
 
-[PR38](https://github.com/PaperStrange/IndiaGames/pull/38) records the exact reviewed head, CI, merged revision, Pages deployment and subsequent public-file readback. Those dated results are authoritative for publication; a local pass or source push alone is not a hosted gameplay check. Source manifests preserve the previous public verification under `pre_interaction_repairs`, rather than carrying old gameplay results onto new bytes.
+This is a premerge snapshot; public readback is pending. [PR38](https://github.com/PaperStrange/IndiaGames/pull/38) is the record for the exact reviewed head, CI, merged revision, Pages deployment and subsequent public-file readback. Those dated results are authoritative for publication; a local pass or source push alone is not a hosted gameplay check. Source manifests preserve the previous public verification under `pre_interaction_repairs`, rather than carrying old gameplay results onto new bytes.
 
 Use the [current-build human handoff](HUMAN-HANDOFF.md) and [build registry](builds.csv) with the existing short session form. The old downloadable packet remains byte-identical and identifies the old comparison builds. Start with one available record; all four substantial gameplay choices and fresh-observation tasks remain open. Official release still requires all three fluent language reviews, actual desktop/phone/tablet evidence, applicable human criteria and independent approval. No replacement launch date is assigned.
 

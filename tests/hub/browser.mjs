@@ -147,6 +147,10 @@ async function verifyIdentity(tasks, manifest, presentation, releases) {
     assert.equal(catalog.game, gameIds[source.lane]);
     assert.equal(source.development_preview_path, prefix + source.development_version + '/');
     assert.deepEqual([...catalog.locales].sort(), ['en', 'ja', 'zh-Hans'].sort());
+    if (source.lane === 'notebook') {
+      const info = JSON.parse(await readFile(join(directory, 'build-info.json'), 'utf8'));
+      assert.equal(source.development_source_inputs_sha256, info.source_inputs_sha256, 'Current Notebook compiled-input fingerprint must match shipped build-info');
+    }
     report.development_previews.push({ path: source.development_preview_path, source_commit: source.development_source_commit, reviewed_head: source.reviewed_head, files: names.length, build_sha256: source.development_build_sha256 });
   }
   pass('development-preview-identity', `${report.development_previews.length} linked previews match complete inventories, hashes and game catalogs; official registry remains separate.`);

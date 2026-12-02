@@ -21,5 +21,6 @@
   },
   "build_bytes": 1101108,
   "public_path": "development/toms-notebook/0.2.1/",
-  "publication_pr": "https://github.com/PaperStrange/IndiaGames/pull/38"
+  "publication_pr": "https://github.com/PaperStrange/IndiaGames/pull/38",
+  "source_inputs_sha256": "f3fe8cb5d11ee0df34b8be873db60e92c72e5c6a1a7b829bdfe5f388cd37418e"
 }
