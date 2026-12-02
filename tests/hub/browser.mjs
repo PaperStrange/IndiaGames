@@ -393,6 +393,24 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       await page.locator('#perspective-filter').selectOption(perspective);
       assert.deepEqual((await allTaskIds(page)).sort(), tasks.tasks.filter(task => task.perspective === perspective).map(task => task.id).sort());
       await page.locator('#clear-filters').click();
+      const uxIds = ['SH-07', 'SH-10', 'KF-06', 'KF-25', 'TB-07', 'TB-09'].sort();
+      const perspectiveOptions = await page.locator('#perspective-filter option').allTextContents();
+      assert.deepEqual(perspectiveOptions.filter(label => label.startsWith('UX')), ['UX & accessibility'], 'One filter must include both authored UX/accessibility labels');
+      for (const label of ['Design / engineering', 'Design / operations', 'Gameplay / interaction / delivery']) {
+        assert.ok(perspectiveOptions.includes(label), 'Other compound disciplines must remain distinct: ' + label);
+      }
+      await page.locator('#perspective-filter').selectOption('UX & accessibility');
+      assert.deepEqual((await allTaskIds(page)).sort(), uxIds, 'The grouped filter must not omit the one differently labelled task');
+      assert.equal(await page.locator('#task-KF-25 .task-perspective').innerText(), 'UX / accessibility', 'The original authored label remains visible');
+      await page.locator('#lane-filter').selectOption('vivid');
+      assert.deepEqual((await allTaskIds(page)).sort(), ['KF-06', 'KF-25']);
+      await page.locator('#lane-filter').selectOption('all');
+      await page.locator('#status-filter').selectOption('blocked_human');
+      assert.deepEqual(await allTaskIds(page), ['SH-10'], 'Grouping still intersects with status');
+      await page.locator('#clear-filters').click();
+      await page.locator('#task-search').fill('UX & accessibility');
+      assert.deepEqual((await allTaskIds(page)).sort(), uxIds, 'The displayed category is also searchable across both authored labels');
+      await page.locator('#clear-filters').click();
       await page.locator('#task-search').fill('SH-17');
       // A dependency search should also expose the downstream task that names this ID.
       assert.deepEqual(await taskIds(page), ['SH-17', 'SH-18']);
@@ -406,7 +424,7 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       const boardShot = id + '-board.jpg';
       await page.screenshot({ path: join(out, boardShot), type: 'jpeg', quality: 78, fullPage: true });
       report.screenshots.push(boardShot);
-      group.checks.push('All authored tasks reachable in 12-row pages; previous/next boundaries, each lane/status/perspective filter, ID/dependency search, empty recovery, and keyboard detail open/close.');
+      group.checks.push('All authored tasks reachable in 12-row pages; previous/next boundaries, lane/status/perspective filters, grouped UX aliases with raw labels retained and lane/status intersections, ID/dependency search, empty recovery, and keyboard detail open/close.');
 
       await page.locator('#overview-link').click();
       await page.locator('#overview-view').waitFor({ state: 'visible' });
@@ -450,6 +468,26 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       group.status = 'pass';
       await context.close(); activePage = null;
     }
+  }
+
+  // Exercise the historical spelling without changing source data. A different
+  // UX discipline must not be swallowed by punctuation-wide normalization.
+  {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const page = await context.newPage(); activePage = page; watch(page, 'perspective-alias-fixture');
+    const fixture = structuredClone(tasks);
+    fixture.tasks.find(task => task.id === 'SH-07').perspective = 'UX and accessibility';
+    fixture.tasks.find(task => task.id === 'SH-09').perspective = 'UX / research';
+    await page.route('**/data/tasks.json', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture) }));
+    await page.goto(base + '/IndiaGames/#tasks', { waitUntil: 'networkidle' }); await ready(page);
+    assert.deepEqual((await page.locator('#perspective-filter option').allTextContents()).filter(label => label.startsWith('UX')), ['UX & accessibility', 'UX / research']);
+    await page.locator('#perspective-filter').selectOption('UX & accessibility');
+    assert.deepEqual((await allTaskIds(page)).sort(), ['SH-07', 'SH-10', 'KF-06', 'KF-25', 'TB-07', 'TB-09'].sort());
+    assert.equal(await page.locator('#task-SH-07 .task-perspective').innerText(), 'UX and accessibility');
+    await page.locator('#perspective-filter').selectOption('UX / research');
+    assert.deepEqual(await allTaskIds(page), ['SH-09']);
+    report.extra_scenarios.push({ id: 'perspective-alias-fixture', status: 'pass', result: 'Historical and/slash/& accessibility spellings share one category; raw authored labels remain visible and unrelated UX / research stays separate. Synthetic labels, not changes to task records.' });
+    await context.close(); activePage = null;
   }
 
   // A separate context proves a visible loading failure can be recovered without a reload.

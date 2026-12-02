@@ -10,6 +10,13 @@ const LANE_NAMES = { memorable: 'Small Hours', vivid: 'Vivid', bell: 'The Thirte
 const STATUS_NAMES = { active: 'In progress', done: 'Done', not_selected: 'Not selected', proposed: 'Proposed', conditional: 'Conditional', waiting_for_records: 'Awaiting records', blocked_human: 'Needs people' };
 const TODO_PATHS = { memorable: 'docs/games/small-hours/TODO.md', vivid: 'docs/games/keepers-frame/TODO.md', bell: 'docs/games/thirteenth-bell/TODO.md', notebook: 'docs/games/toms-notebook/TODO.md' };
 const PAGE_SIZE = 12;
+// These authored labels name the same discipline. Keep task records and their
+// displayed labels intact; group only the known aliases in the board controls.
+const PERSPECTIVE_ALIASES = new Map([
+  ['UX / accessibility', 'UX & accessibility'],
+  ['UX and accessibility', 'UX & accessibility']
+]);
+const perspectiveLabel = value => PERSPECTIVE_ALIASES.get(value) || value;
 const el = id => document.getElementById(id);
 let snapshot = null;
 let manifest = null;
@@ -315,8 +322,8 @@ function filteredTasks() {
   const status = el('status-filter').value;
   const perspective = el('perspective-filter').value;
   return snapshot.tasks.filter(task => {
-    const searchable = [task.id, task.title || '', task.deliverable, task.acceptance_criteria, task.owner_role, task.assigned_person_or_agent || '', task.assigned_agents || [], task.focus || '', task.remaining_manual_checks || '', task.priority, task.perspective || '', LANE_NAMES[task.lane], STATUS_NAMES[task.status], ...task.depends_on].join(' ').toLocaleLowerCase();
-    return (lane === 'all' || task.lane === lane) && (status === 'all' || task.status === status) && (perspective === 'all' || task.perspective === perspective) && (!query || searchable.includes(query));
+    const searchable = [task.id, task.title || '', task.deliverable, task.acceptance_criteria, task.owner_role, task.assigned_person_or_agent || '', task.assigned_agents || [], task.focus || '', task.remaining_manual_checks || '', task.priority, task.perspective || '', perspectiveLabel(task.perspective) || '', LANE_NAMES[task.lane], STATUS_NAMES[task.status], ...task.depends_on].join(' ').toLocaleLowerCase();
+    return (lane === 'all' || task.lane === lane) && (status === 'all' || task.status === status) && (perspective === 'all' || perspectiveLabel(task.perspective) === perspective) && (!query || searchable.includes(query));
   });
 }
 function renderTasks({ resetPage = false } = {}) {
@@ -357,7 +364,7 @@ function renderPlanningMetadata() {
   const date = snapshot.snapshot_date_utc || snapshot.plan_date_utc;
   el('plan-date').dateTime = date;
   el('plan-date').textContent = shortDate(date, true);
-  const perspectives = [...new Set(snapshot.tasks.map(task => task.perspective).filter(Boolean))].sort();
+  const perspectives = [...new Set(snapshot.tasks.map(task => perspectiveLabel(task.perspective)).filter(Boolean))].sort();
   const firstPerspective = node('option', '', 'All perspectives'); firstPerspective.value = 'all';
   el('perspective-filter').replaceChildren(firstPerspective, ...perspectives.map(value => { const option = node('option', '', value); option.value = value; return option; }));
   const firstStatus = node('option', '', 'All statuses'); firstStatus.value = 'all';
