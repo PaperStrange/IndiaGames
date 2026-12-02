@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "date": "2026-12-02",
+  "actor": "one agent, no human or partner",
+  "small_hours_runtime": "02f78b80c6760922a7738530fd309aecfc03238b",
+  "pre_research_head": "c84f3c0e9d5644536bac3f2bdce416db73dd8d16",
+  "browser": "Chromium 151.0.7922.173 headless",
+  "viewport": {
+    "width": 1365,
+    "height": 1000
+  },
+  "source_snapshot": {
+    "source_html": "http://weavesilk.com/",
+    "html_sha256": "7b3fa05aef6d328432c54bcd8ba06978cbb8961c9b520d0e27085f612ca24c83",
+    "retrieved_utc": "2026-12-02",
+    "method": "curl normal TLS verification, official first-party static bytes; no runtime source alteration; public network functions not mirrored",
+    "files": [
+      {
+        "url": "http://weavesilk.com/img/silk_thumb.png",
+        "path": "img/silk_thumb.png",
+        "returncode": 0,
+        "error": "",
+        "bytes": 206624,
+        "sha256": "1ef44fc252e99720c9640443ad5a7c9798d64ebc4206db50be533c7c3ee82e96"
+      },
+      {
+        "url": "https://weavesilk.com/css/font-awesome.css",
+        "path": "css/font-awesome.css",
+        "returncode": 0,
+        "error": "",
+        "bytes": 21596,
+        "sha256": "4f883d874909799a58c93bf9e4919b6d2e0f6c7044a0f01f49c2d55988dc7198"
+      },
+      {
+        "url": "https://weavesilk.com/css/normalize.css",
+        "path": "css/normalize.css",
+        "returncode": 0,
+        "error": "",
+        "bytes": 6874,
+        "sha256": "c692ad1a7d71e6ca9d152375bd143133ba4f67583efc8112f03eef1a1cd5daf2"
+      },
+      {
+        "url": "https://weavesilk.com/css/site.css?v=20260926c",
+        "path": "css/site.css",
+        "returncode": 0,
+        "error": "",
+        "bytes": 30132,
+        "sha256": "218be51f657b441ef5b8e629dab99f3e9ac1e525c00b9ac7c0ada38a33620730"
+      },
+      {
+        "url": "https://weavesilk.com/favicon.ico",
+        "path": "favicon.ico",
+        "returncode": 0,
+        "error": "",
+        "bytes": 6518,
+        "sha256": "440a4ee721ccf5e07a2e471d1419988be2bab7e8d6f1363b1375ff50995acf31"
+      },
+      {
+        "url": "https://weavesilk.com/img/draw_something.png",
+        "path": "img/draw_something.png",
+        "returncode": 0,
+        "error": "",
+        "bytes": 13629,
+        "sha256": "8f1a63978ae849794f95b9488aa1440b98f0495ab44888e92578d4e26d84d134"
+      },
+      {
+        "url": "https://weavesilk.com/img/silk_text.png",
+        "path": "img/silk_text.png",
+        "returncode": 0,
+        "error": "",
+        "bytes": 25288,
+        "sha256": "34fcb2295688de3346e0e0d3b8931762ed7d71f4ba7b8c6a15e71d71bef565b7"
+      },
+      {
+        "url": "https://weavesilk.com/js/d3.v3.min.js",
+        "path": "js/d3.v3.min.js",
+        "returncode": 0,
+        "error": "",
+        "bytes": 137488,
+        "sha256": "06764322f5b28082fa0b264fe76106886376a86d2ccdc3682117cfa0b6ade382"
+      },
+      {
+        "url": "https://weavesilk.com/js/detect.js",
+        "path": "js/detect.js",
+        "returncode": 0,
+        "error": "",
+        "bytes": 2930,
+        "sha256": "fdf2878bc21c34e9c8122f895c8868e3215283ea64b805e446d4cfc15c6f10ae"
+      },
+      {
+        "url": "https://weavesilk.com/js/jquery-1.8.1.min.js",
+        "path": "js/jquery-1.8.1.min.js",
+        "returncode": 0,
+        "error": "",
+        "bytes": 92791,
+        "sha256": "36d635600376463647a6f84da4525c3f9ed3e112429a7b313fae147f97258d18"
+      },
+      {
+        "url": "https://weavesilk.com/js/jquery.fullscreen.js",
+        "path": "js/jquery.fullscreen.js",
+        "returncode": 0,
+        "error": "",
+        "bytes": 1439,
+        "sha256": "cadcb3cfafde13fa01533f10110771bdabc17730d8d1e44a649681558d20ec1e"
+      },
+      {
+        "url": "https://weavesilk.com/js/keymaster.js",
+        "path": "js/keymaster.js",
+        "returncode": 0,
+        "error": "",
+        "bytes": 7050,
+        "sha256": "e169b7440a71bbb1327ca6036d0cefa9fe2a53f9e3eb5619b4c2f04e3d8a2dac"
+      },
+      {
+        "url": "https://weavesilk.com/js/knockout-2.2.0.min.js",
+        "path": "js/knockout-2.2.0.min.js",
+        "returncode": 0,
+        "error": "",
+        "bytes": 40870,
+        "sha256": "2fef029e374c423bbfe9245d63dd1152a3522799dc129e8eec3ded990ffc564b"
+      },
+      {
+        "url": "https://weavesilk.com/js/noise.js",
+        "path": "js/noise.js",
+        "returncode": 0,
+        "error": "",
+        "bytes": 8599,
+        "sha256": "1443d14e2bd586f2d7286c060020010b29bf87ba4c30623cb3b2c8c2948ee881"
+      },
+      {
+        "url": "https://weavesilk.com/js/site.js?v=20260926d",
+        "path": "js/site.js",
+        "returncode": 0,
+        "error": "",
+        "bytes": 95921,
+        "sha256": "03c11b52970599ed0aa65773a38a2d8f656eba48426bdfae36c372dcde1a64dd"
+      },
+      {
+        "url": "https://weavesilk.com/js/underscore.min.js",
+        "path": "js/underscore.min.js",
+        "returncode": 0,
+        "error": "",
+        "bytes": 13450,
+        "sha256": "27829b1d29e3fb532d761987d4057275d1e9ecdd3eaf4b4c40a29382590b820e"
+      },
+      {
+        "url": "https://weavesilk.com/css/resources.svg#desaturate",
+        "path": "css/resources.svg",
+        "returncode": 22,
+        "error": "curl: (22) The requested URL returned error: 404",
+        "bytes": null,
+        "sha256": null
+      },
+      {
+        "url": "https://weavesilk.com/font/DINWeb.eot",
+        "path": "font/DINWeb.eot",
+        "returncode": 0,
+        "error": "",
+        "bytes": 59104,
+        "sha256": "b9c1d214089dfca0d29074138b939749f21ea11eb1f4946b8c6a7cc62249dda4"
+      },
+      {
+        "url": "https://weavesilk.com/font/DINWeb.woff",
+        "path": "font/DINWeb.woff",
+        "returncode": 0,
+        "error": "",
+        "bytes": 30972,
+        "sha256": "d2fb59a64d9e550d348d6ca91a5344fac56f67fc6f165dda33df18ca5f61d74d"
+      },
+      {
+        "url": "https://weavesilk.com/font/fontawesome-webfont.eot#iefix&v=3.0.1",
+        "path": "font/fontawesome-webfont.eot",
+        "returncode": 0,
+        "error": "",
+        "bytes": 25395,
+        "sha256": "e07d3b0225ad8e9438927341d63485e01c767edf1e2930b16f0a0bf907ae0d82"
+      },
+      {
+        "url": "https://weavesilk.com/font/fontawesome-webfont.eot?v=3.0.1",
+        "path": "font/fontawesome-webfont.eot",
+        "returncode": 0,
+        "error": "",
+        "bytes": 25395,
+        "sha256": "e07d3b0225ad8e9438927341d63485e01c767edf1e2930b16f0a0bf907ae0d82"
+      },
+      {
+        "url": "https://weavesilk.com/font/fontawesome-webfont.ttf?v=3.0.1",
+        "path": "font/fontawesome-webfont.ttf",
+        "returncode": 0,
+        "error": "",
+        "bytes": 55096,
+        "sha256": "1eb7466293db9378858da3694dd11620ec9c351fb7cefef1a94a3802803e1fa3"
+      },
+      {
+        "url": "https://weavesilk.com/font/fontawesome-webfont.woff?v=3.0.1",
+        "path": "font/fontawesome-webfont.woff",
+        "returncode": 0,
+        "error": "",
+        "bytes": 29380,
+        "sha256": "a6fb906942932de53852ee244ee3fec27bca0bf63a96421672aa4784851b8d4b"
+      },
+      {
+        "url": "https://weavesilk.com/font/glyphs/silk-glyphs.ttf",
+        "path": "font/glyphs/silk-glyphs.ttf",
+        "returncode": 0,
+        "error": "",
+        "bytes": 14688,
+        "sha256": "cc32f36c8a7ddf034524130c98ea44eeddee2ff736f5734ef7f6771485a14456"
+      },
+      {
+        "url": "https://weavesilk.com/font/glyphs/silk-glyphs.woff",
+        "path": "font/glyphs/silk-glyphs.woff",
+        "returncode": 0,
+        "error": "",
+        "bytes": 9764,
+        "sha256": "8a52847ca8a02f96a4cb60d648cf89eb8cd624236eca89b50fd18136427b38c4"
+      },
+      {
+        "url": "https://weavesilk.com/img/iphone-horizontal.jpg",
+        "path": "img/iphone-horizontal.jpg",
+        "returncode": 0,
+        "error": "",
+        "bytes": 61098,
+        "sha256": "20fecc3121192a263caf580fec5c4a4f14758deb795bbbe48df4c9d4997e9fdc"
+      },
+      {
+        "url": "https://weavesilk.com/img/iphone-vertical.jpg",
+        "path": "img/iphone-vertical.jpg",
+        "returncode": 0,
+        "error": "",
+        "bytes": 74442,
+        "sha256": "6961012f377e16b28d36d0e3ff741b8f716ded87e527a3df5cc92cc7b4238f33"
+      }
+    ]
+  },
+  "https_html_recheck": {
+    "url": "https://weavesilk.com/",
+    "sha256": "7b3fa05aef6d328432c54bcd8ba06978cbb8961c9b520d0e27085f612ca24c83",
+    "identical_to_played_html": true,
+    "method": "curl normal TLS verification"
+  },
+  "scope": {
+    "live_gartic_gameplay": false,
+    "live_silk_gameplay": false,
+    "offline_silk_actual_ui": true,
+    "third_party_code_modified": false,
+    "tls_verification_disabled": false,
+    "trust_store_modified": false,
+    "native_save_as_tested": false,
+    "online_share_tested": false,
+    "human_pair_tested": false,
+    "next_day_return_tested": false,
+    "runtime_changed": false
+  },
+  "representative_evidence": [
+    {
+      "path": "gartic-access-block.png",
+      "bytes": 33766,
+      "sha256": "dc35aaf45fd9573e7681901be228b397ab20c2e5ce620a4c7062a0af96d9c8c9",
+      "source_capture": "01-gartic-tls-block.png",
+      "actor": "single Codex agent",
+      "edition": "blocked live browser attempt"
+    },
+    {
+      "path": "silk-live-shell.png",
+      "bytes": 65013,
+      "sha256": "e4e8029e22c4ab191236c21212439b643e29f75077651949de9c956d0b6a0cce",
+      "source_capture": "03-silk-shell-reload.png",
+      "actor": "single Codex agent",
+      "edition": "blocked live browser attempt"
+    },
+    {
+      "path": "silk-before-second.png",
+      "bytes": 106595,
+      "sha256": "12638c28373912a9351a9cafcdaa0ce8e95e3d705d7fedbe802c5d8434c16451",
+      "source_capture": "08-color-and-mirror-only.png",
+      "actor": "single Codex agent",
+      "edition": "offline official Silk web snapshot"
+    },
+    {
+      "path": "silk-after-second.png",
+      "bytes": 148022,
+      "sha256": "a104ee13cab087dfc3389f9c5562883805794a391e92e8847fba11ce561069c7",
+      "source_capture": "09-second-contribution.png",
+      "actor": "single Codex agent",
+      "edition": "offline official Silk web snapshot"
+    },
+    {
+      "path": "silk-undo.png",
+      "bytes": 106558,
+      "sha256": "8d83957151d979362173a64e0087b1c5209a899f72227c34c2142b3c41faf529",
+      "source_capture": "11-undo-settled.png",
+      "actor": "single Codex agent",
+      "edition": "offline official Silk web snapshot"
+    },
+    {
+      "path": "silk-save-panel.png",
+      "bytes": 140069,
+      "sha256": "ba2920cbc7912884016d68a1846463f15499bae11874b2b98263d7367e40d2d8",
+      "source_capture": "14-save-panel-visible.png",
+      "actor": "single Codex agent",
+      "edition": "offline official Silk web snapshot"
+    },
+    {
+      "path": "silk-reentry.png",
+      "bytes": 58500,
+      "sha256": "24a2164d2d23336f4a3b3a2bd1200844c2b1720347d42cbeff4f78451dc114fa",
+      "source_capture": "16-reentry-settled.png",
+      "actor": "single Codex agent",
+      "edition": "offline official Silk web snapshot"
+    },
+    {
+      "path": "silk-created-image.png",
+      "bytes": 156321,
+      "sha256": "2336f542d8ac49882306b7e95014eff33da1e463c5c707acb39557149b1720bf",
+      "source_capture": "silk-created-image.png",
+      "actor": "single Codex agent",
+      "edition": "offline official Silk web snapshot"
+    }
+  ],
+  "private_raw_log": {
+    "basename": "journey.jsonl",
+    "sha256": "b8f8eca4c8d6e7009d000cc8bb62add0ec1e1fcb4e627891195a62023c60c15c",
+    "publicly_committed": false
+  },
+  "limits": [
+    "Offline external requests blocked; social/analytics/backend not represented.",
+    "CSS resources.svg#desaturate retrieval returned404.",
+    "First undo screenshot caught transition; settled capture used for result.",
+    "Direct PNG data-URI navigation blocked by browser policy; local file inspection succeeded.",
+    "Raw browser error contains generated-image data; only concise failure conclusion published."
+  ]
+}
