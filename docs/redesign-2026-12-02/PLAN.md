@@ -15,7 +15,7 @@ The owner requests implementation after critical review of [PR #34](https://gith
 2. Four source agents implement in their canonical branches, one isolated worktree per game. Root integrates the dashboard separately. Preserve old candidates and source history.
 3. Source tests and browser journeys verify changed rules, recovery and saved-state behavior. Independent QA exercises exact exports in English, Japanese and Simplified Chinese on desktop, phone and tablet viewports, with touch and keyboard checks. Emulation is not physical-device qualification.
 4. Commit and push tested game sources; record exact commits and complete SHA-256 inventories. Publish versioned development routes on the main GitHub Pages dashboard. Keep historical previews immutable.
-5. Check deployed asset parity and visible play on every public route, then document remaining human questions and exact handoff requirements.
+5. Check deployed asset parity and visible play on every public route, then document remaining human questions and exact handoff requirements. Finally publish four self-contained agent handover prompts on the default `main` branch, with exact source/build identities, verification commands, unfinished work and restart steps (owner’s additional December 2 instruction).
 
 ## Evidence and release boundaries
 

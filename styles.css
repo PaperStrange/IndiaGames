@@ -347,6 +347,6 @@ button, a, td, th { overflow-wrap: anywhere; }
 @media (max-width: 560px) { .ink-redesign { padding: 18px; } }
 
 /* The playable build is the primary action on each development card. */
-.project-links .play-link { display: flex; align-items: center; justify-content: space-between; flex-basis: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--accent); background: var(--accent); color: #fff; text-decoration: none; }
-.project-links .play-link:hover { filter: brightness(.92); }
-.project-links .play-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.project-links a.play-link { display: flex; align-items: center; justify-content: space-between; flex-basis: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--accent); background: var(--accent); color: #fff; text-decoration: none; }
+.project-links a.play-link:hover { filter: brightness(.92); }
+.project-links a.play-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }

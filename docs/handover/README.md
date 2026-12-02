@@ -1,0 +1,12 @@
+# Standalone game handover prompts
+
+These documents are stored on the repository’s default **main** branch. Copy one complete prompt into a new agent session for the game you want to continue. Each names its canonical source branch, exact tested version, build identity, commands, completed work, unfinished checks and release boundaries. Fetch and inspect newer remote changes before relying on a recorded HEAD.
+
+| Game | Source branch | Standalone prompt |
+| --- | --- | --- |
+| Small Hours / Memorable Moments | `memorable-moments-game` | [Small Hours](small-hours.md) |
+| Vivid / Keeper’s Frame | `vivid-2.5d-photo-game` | [Vivid](keepers-frame.md) |
+| The Thirteenth Bell | `the-thirteenth-bell` | [Bell](thirteenth-bell.md) |
+| Tom’s Notebook / The Margin Garden | `toms_notebook` | [Notebook](toms-notebook.md) |
+
+[Development delivery evidence](../redesign-2026-12-02/README.md) and [human result handoff](../redesign-2026-12-02/HUMAN-HANDOFF.md) serve different purposes. An agent prompt transfers engineering context; a human session record provides observations. Neither grants official release approval.

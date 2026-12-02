@@ -1,0 +1,93 @@
+# Continue Tom’s Notebook: The Margin Garden
+
+You are taking over the fourth game in `PaperStrange/IndiaGames`. Work on canonical branch `toms_notebook`, one game per branch. First inspect local changes, fetch the remote and compare ahead/behind; preserve other people's work and never force-push. Read branch documentation before editing.
+
+## Verified development identity
+
+- Repository: <https://github.com/PaperStrange/IndiaGames>
+- Canonical game branch: `toms_notebook`
+- Runtime source commit: 28768ca864b07967871ad5a78a3633e92778e5d9
+- Evidence/source-branch head: bcfecea8ab0a48daed3bd6275bf38daf3099c464
+- Game version: `0.2.0`, story `margin-garden` version `1`
+- Build input SHA256: 3cf4fb7dd5b9da0d8a96a454208c8d7d2813216b7586b7f9413ff1aa9b39f5c0
+- Export inventory SHA256: 546ca7e382396f68b9da6b09fc05e62fa932be7679f3badcd71659099b01ab7a
+- Intended development entry: <https://paperstrange.github.io/IndiaGames/development/toms-notebook/0.2.0/>
+- Historical phrase-choice comparison: <https://paperstrange.github.io/IndiaGames/development/toms-notebook/0.1.0/>
+
+Read main's current deployment/hosted-verification record to establish which URL and bytes are actually published. A prepared export is not proof of a working public link. Keep the old 0.1.0 preview byte-unchanged.
+
+## Boundaries and intent
+
+The original Enchanted Notebook private product is separate. Do not alter its app/backend, OCR, provider configuration, private notebooks, keys or acceptance process when working on this game. Standalone game source and allowlisted assets are under `game/`. The old authored phrase-choice source/tests are archived byte-for-byte in `game/legacy/0.1.0/`; they are not the new mechanic.
+
+The owner wanted meaningful original ink, clear motivation and differentiated play, not another dialogue-choice game. Margin Garden is a small exploratory ink-first game:
+
+1. **Waterway:** freehand ink connects a blue drop to a seed. Any connected thirsty blot drinks the water first. Draw, test, inspect the visible path, erase or reroute.
+2. **Shelter:** a closed ink boundary protects both shoots against ash entering through open paper from all edges. Covered centers fail; gaps leak visibly; repair changes the outcome.
+3. **Invitation:** erase gaps through two bramble walls so a paper moth can travel on clear paper. Preserve at least 85% of the round seed bank; integrity and missing ink cells are shown. Undo or redraw repairs damage.
+
+All three folios retain ordered player marks in a gallery. Original marks remain visible and editable. The original product's automatic five-second fade is **deferred**, not shipped or implied. No live AI, semantic handwriting, physical fluid simulation, economy or daily-retention system is implemented.
+
+## Reproduce the implementation
+
+Use Node `24.19.0` or the repository's supported Node24 runtime. In a fresh clone of the branch:
+
+```sh
+cd game
+npm ci
+npm test
+npm run build
+npm run test:export
+npx playwright install --with-deps chromium
+npm run test:browser -- --engine chromium --mount /IndiaGames/development/toms-notebook/0.2.0/ --out /absolute/private/notebook-qa
+npm run dev
+```
+
+Use a new private output directory for each run; retain failures. A matched installed Playwright/system Chromium can be selected through `NOTEBOOK_PLAYWRIGHT_MODULE` and `NOTEBOOK_CHROMIUM_EXECUTABLE`. Do not disable TLS to reach external sites. Follow the active environment's network/sandbox guidance; nested Git reads in export checks may need environment permission even when they have no network side effect.
+
+After committing tested source:
+
+```sh
+npm run export -- --version 0.2.0 --out /absolute/new/notebook-export
+```
+
+The export contains `build/` plus `development-manifest.json`. Preserve allowlist, input-fingerprint, wrong-version, dirty-source and overwrite guards. Publish through the main dashboard's established development-preview workflow. Do not treat this export as a release-candidate approval.
+
+## Architecture and input
+
+- `game/src/ink/engine.ts`: deterministic geometry, bounded mark data, failure/recovery, save validation. A 10-pixel grid uses fixed pen radius 13 and eraser radius 25; pressure is visual only.
+- `game/src/ink/content.ts`: complete English, Japanese and Simplified Chinese catalogs and story identity. New wording/cast is data; a new physical rule needs an explicit engine change and tests.
+- `game/src/main.ts`: pointer/touch and keyboard input, focus, scene rendering, gallery and preferences. Arrows move the cursor, Space lowers/lifts the nib, D/E choose tool, Enter tests, Shift+arrow moves 50 pixels.
+- `game/tests/`: geometric counterexamples, persistence/export protections and actual browser input journeys.
+
+Saving is opt-in under `toms-notebook.margin-garden.v2`; other game/product keys are untouched. Unknown/future/corrupt saves are protected; denied storage leaves memory play. Limits: 120 marks per folio, 1,200 points per stroke, 30,000 total points. Stroke caps preserve collected ink and explain starting another stroke; Undo/Reset clear capacity notices.
+
+## Verification and known limitations
+
+Final evidence is filed under `docs/gamejam/redesign-2026-12-02/`; read `AGENT-JOURNEY.md`, `browser-report.json` and the independent review/capture record before making claims. The development checks cover geometry, input, save isolation, locale completeness, desktop/phone/tablet browser viewports and export identities. They are not human enjoyment, retention, fluent reading or physical-device release evidence.
+
+Fixed review findings include stale Undo/count after a keyboard Tab commit, single-point marks missing in gallery masks, misleading stroke-limit wording and a stale CI export version. The active canvas is retained during stroke completion. Native touch diagnostics also found a first-tap issue in a minimal static browser fixture; read the final diagnostic disposition and input helper rather than calling it a proved game defect or hiding it with retries.
+
+Notebook's TN-12 market work remains incomplete: Line Rider and Universal Paperclips, including a separate next-day return, were not finished. ADOFAI audio/scope and unmatched Sandspiel conditions remain limited. Shapez is not evidence of Notebook retention; browser Draw a Stickman EP2 is not the paid EPIC game. The eight-family matrix remains open. Three experimental folios do not establish a validated core or market uniqueness.
+
+## Next priorities and human handoff
+
+1. Verify exact hosted bytes and meaningful native mouse/touch/keyboard flows before reporting a public build as working. Keep source/evidence/deployment commits distinct.
+2. Collect fresh formative observations using `docs/gamejam/redesign-2026-12-02/HUMAN-HANDOFF.md`: first action, player-stated motivation, predictions, confusion, recovery, changed intent between folios and voluntary continuation. Preserve contrary findings.
+3. Seek alternative freehand shapes, taps, imprecise finger paths, interruptions, orientation/zoom and blocked storage. Decide what to revise, deepen or drop; do not expand from only passing scripted routes.
+4. Finish missing market comparisons honestly, then revisit the eight-family matrix. Current experimentation was owner-authorized despite incomplete research; it did not complete that research.
+5. Official release requires all three languages, fluent human review, exact-build human evidence and physical desktop/phone/tablet qualification. Incomplete games defer. Human-tested candidates go through `master` before an approved version reaches `main`; the November 20 deadline is past and no replacement date has been assumed.
+
+Ask humans to supply an exact-build session file, original notes and consented captures via GitHub issue or dated branch directory, including participant pseudonym, locale/fluency, device/OS/browser/input, actual assistance, timestamped journey, direct quotes, failures and separate interpretation. Engineering can proceed without waiting for a thirty-person recruitment cohort; formative observations do not replace the official release gates.
+
+If remaining Codex allowance is visible and falls below 5%, stop new work at a safe boundary and save completed work, unfinished checks and exact restart commands. If it is not visible, say so; do not guess.
+
+Final authored matrix: 7 geometry/persistence/catalog tests, 6 export checks, 12 browser cases and 201 assertions. Permanent touch regression sends real chronological 40 ms motion samples, releases normally, then activates the first native Test tap without a post-release wait or retry. Instant synthetic motion failures were reproduced on a static no-handler control and retained as driver diagnostics.
+
+Independent QA passed 12/12 separate cases (nine locale/viewport journeys plus three locale-specific keyboard completions) against the same ten runtime files. Evidence/source-branch head `bcfecea8ab0a48daed3bd6275bf38daf3099c464` changes only documentation after source `28768ca864b07967871ad5a78a3633e92778e5d9`. Both are pushed to the canonical remote branch; local and remote were equal at handoff. Root publication must add final hosted verification rather than assuming it from these local results.
+
+## Shared policy and publication record
+
+Read the current default-main [release policy](../RELEASE-POLICY.md), [development delivery record](../redesign-2026-12-02/README.md) and [human handoff](../redesign-2026-12-02/HUMAN-HANDOFF.md). [PR #17](https://github.com/PaperStrange/IndiaGames/pull/17) remains a draft, not adopted policy. This prompt and public development availability do not waive human criteria or adopt that draft. Effective main protection was still absent in the December 2 API readback; administrative release preparation remains open.
+
+The coordinator will record post-deployment verification in the delivery record. Do not treat a prepared path or local browser pass as proof of the live site.

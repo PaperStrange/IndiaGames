@@ -1,15 +1,15 @@
 # IndiaGames · Four browser experiments
 
-[Open the game dashboard](https://paperstrange.github.io/IndiaGames/) · [Team board](https://paperstrange.github.io/IndiaGames/#tasks) · [Design templates](templates/game-demo/README.md)
+[Open the game dashboard](https://paperstrange.github.io/IndiaGames/) · [Team board](https://paperstrange.github.io/IndiaGames/#tasks) · [Design templates](templates/game-demo/README.md) · [Four standalone agent handover prompts](docs/handover/README.md)
 
 The **Overview** combines real game images, playtest readiness and the November timeline. The **Team board** keeps the historical tasks and dated readiness follow-ups, filters and acceptance details available without a long wall of cards. These are development views; no game has an approved official release yet.
 
 | Game | New interaction | Development version | Human follow-up |
 |---|---|---|---|
-| **Small Hours** · Memorable Moments | Contribute objects, transform an arrangement together, retain the shared result. | 0.3.0 · build and verification underway | Independent pair contributions, comfort and keepsake value |
-| **Vivid** · Keeper’s Frame | Guide Iona’s ferry; arrange Mara’s workshop and repair blocked visitor paths. | 0.3.0 · build and verification underway | Motivation, different story actions, understandable consequences |
-| **The Thirteenth Bell** | Preview/revise costs; remember a crossing and change a later outcome. | 0.3.0 · build and verification underway | Unaided causal learning, timing and deliberate choices |
-| **Tom’s Notebook** · The Margin Garden | Draw water routes and shelters; erase a passage for a moth. | 0.2.0 · build and verification underway | Finger drawing, expressive freedom, readable failures and recovery |
+| **Small Hours** · Memorable Moments | Contribute objects, transform an arrangement together, retain the shared result. | 0.3.0 · export verified; publication pending | Independent pair contributions, comfort and keepsake value |
+| **Vivid** · Keeper’s Frame | Guide Iona’s ferry; arrange Mara’s workshop and repair blocked visitor paths. | 0.3.0 · export verified; publication pending | Motivation, different story actions, understandable consequences |
+| **The Thirteenth Bell** | Preview/revise costs; remember a crossing and change a later outcome. | 0.3.0 · export verified; publication pending | Unaided causal learning, timing and deliberate choices |
+| **Tom’s Notebook** · The Margin Garden | Draw water routes and shelters; erase a passage for a moth. | 0.2.0 · export verified; publication pending | Finger drawing, expressive freedom, readable failures and recovery |
 
 The [December 2 plan](docs/redesign-2026-12-02/PLAN.md) follows the independent [PR34 review](docs/redesign-2026-12-02/PR34-REVIEW.md). PR34 was **closed without merging**. Its useful captured observations inform bounded experiments; unsupported cooperation, coverage and retention conclusions are not adopted. New source work stays in one canonical branch per game; main hosts exact versioned development exports after verification.
 

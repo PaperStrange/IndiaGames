@@ -1,0 +1,21 @@
+{
+  "verified_at": "2026-12-02T05:20:01.865563+00:00",
+  "tested_source": "02f78b80c6760922a7738530fd309aecfc03238b",
+  "qa_source": "c84f3c0e9d5644536bac3f2bdce416db73dd8d16",
+  "reviewed_head": "c84f3c0e9d5644536bac3f2bdce416db73dd8d16",
+  "files": {
+    "README.md": "d6330dd8829c7cb6d71b6c65b84fd94c80242c2ac97a9f79865d964afaa8964b",
+    "content.js": "c4f31dd514c1407b780fcab57a5edfdcc63d821db8223cf207a027fdcd767c1d",
+    "countdown.js": "91083a0e752e8c0e81a9b3adc7ef54c15ea17df0cb8e902ced0780b0fbd86b48",
+    "game.js": "93bfd4ae04d8306049d7b5f46d0b4301bbb9854a25acbf93cc80c4f652b4dcda",
+    "icons.js": "7c05b43160356b9697665ae9cf0f0eb759441830aae030c2dfa867e28f61e2dd",
+    "index.html": "0668273b8c83db200c214bbd66fcc18ab02865ad07b18e73d9c1c77dc6f728fd",
+    "locale-catalog.json": "23de08f4fb3b73d3b8afff79f25af1c36125dda0d9461a91776b5dffd9bf8964",
+    "locales.js": "4fa94aece5283f6aa37aa180ce4e768978c057164460015eda6f678a6374eb53",
+    "messages.js": "677d34956a5a2097ade5c34889781d68909a7178076f228af49015fdec94fea1",
+    "state.js": "25ebf8a38e66fd14235934167b4c3f3ab53b030c0fa07faab43c5280d77f4f50",
+    "style.css": "8e5c85382b97003f86c374ceed5a4ad452b61e78ad57a77b6eb7e23499e20cd7",
+    "views.js": "6e5b3aeb47cfc44550941dcf55c710abe45746a1f318af0f05227ab99618b9fa"
+  },
+  "result": "All12 tested/staged bytes match the exact final QA source Git blobs; play subtree unchanged."
+}

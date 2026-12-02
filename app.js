@@ -110,8 +110,8 @@ function renderProjects() {
     const next = node('p', 'project-next');
     next.append(node('strong', '', 'Next: '), document.createTextNode(display.next_action));
     const links = node('div', 'project-links');
-    const setup = link('Study setup ↗', source.human_playtest_packet);
-    setup.setAttribute('aria-label', `${LANE_NAMES[lane]} study setup and recording forms`);
+    const setup = link(source.development_playtest_packet ? 'Give feedback ↗' : 'Study setup ↗', source.development_playtest_packet || source.human_playtest_packet);
+    setup.setAttribute('aria-label', source.development_playtest_packet ? `${LANE_NAMES[lane]}: give feedback and record a development playtest` : `${LANE_NAMES[lane]} study setup and recording forms`);
     const code = link('View source ↗', REPOSITORY + 'tree/' + source.reviewed_head);
     code.setAttribute('aria-label', `View source for ${LANE_NAMES[lane]} on GitHub`);
     links.append(setup, code);
@@ -379,7 +379,7 @@ function validateData(tasks, sources, visuals) {
     const source = sources.sources.find(item => item.lane === lane);
     if (!source || !/^[0-9a-f]{40}$/.test(source.reviewed_head) || !Number.isInteger(source.human_participant_rows) || source.human_participant_rows < 0) throw new Error('Invalid project metadata');
     ['human_playtest_packet', 'latest_research_readme', 'current_readiness_document'].forEach(field => { if (!githubUrl(source[field])) throw new Error('Missing project evidence link'); });
-    ['pilot_packet', 'candidate_manifest'].forEach(field => { if (source[field] !== undefined && !githubUrl(source[field])) throw new Error('Invalid project evidence link'); });
+    ['pilot_packet', 'candidate_manifest', 'development_playtest_packet'].forEach(field => { if (source[field] !== undefined && !githubUrl(source[field])) throw new Error('Invalid project evidence link'); });
     if (source.development_preview_path !== undefined) {
       const prefix = 'development/' + GAME_IDS[lane] + '/';
       const version = source.development_preview_path.slice(prefix.length);

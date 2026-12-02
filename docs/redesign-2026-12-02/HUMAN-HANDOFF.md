@@ -1,6 +1,6 @@
 # Try the revised games and return useful evidence
 
-These sessions are formative feedback on new development versions. They cannot reuse the older versions’ results or automatically count as official release qualification. Start from the exact version link on the [dashboard](https://paperstrange.github.io/IndiaGames/); record the version, build inventory and date. The [existing human handoff](../four-game-release-2026-11-14/HUMAN-HANDOFF.md) remains the release reference; its draft Notebook consequence metric needs review for the new ink core.
+These sessions are formative feedback on new development versions. They cannot reuse the older versions’ results or automatically count as official release qualification. Start from the exact version link on the [dashboard](https://paperstrange.github.io/IndiaGames/); record the version, build inventory and date. The [existing human handoff](../four-game-release-2026-11-14/HUMAN-HANDOFF.md) remains the release reference; its draft Notebook consequence metric needs review for the new ink core. Review the changed Small Hours assembly, Mara workshop and Bell planning tasks before qualification too; older task criteria and results do not automatically validate these new interactions.
 
 ## Before a session
 

@@ -1,6 +1,6 @@
 # Four gameplay redesigns — development delivery
 
-[Settled plan](PLAN.md) · [PR34 review](PR34-REVIEW.md) · [Human handoff](HUMAN-HANDOFF.md) · [Session form](SESSION-TEMPLATE.md)
+[Settled plan](PLAN.md) · [PR34 review](PR34-REVIEW.md) · [Human handoff](HUMAN-HANDOFF.md) · [Session form](SESSION-TEMPLATE.md) · [Four standalone agent prompts](../handover/README.md) · [Verification](VERIFICATION.md) · [Observed journeys](OBSERVED-JOURNEYS.md)
 
 PR #34 was reviewed at `abb98ab2d1e5871bf51137a2eb71f75b205951ea` and [closed without merging](https://github.com/PaperStrange/IndiaGames/pull/34#issuecomment-7335101550). Its source branch remains available. This iteration follows the owner’s instruction to implement distinct gameplay and supply four working online previews. It does not promote an official release.
 
@@ -15,7 +15,7 @@ English, Japanese and Simplified Chinese are development translations. Tests of 
 
 ## Verification and publication
 
-Implementation and verification are in progress. The final delivery will record exact source commits, complete build inventories, independent journeys and post-deployment evidence here. The existing Notebook 0.1.0 public baseline and all frozen candidates remain preserved. The official release registry remains empty.
+All four exact source exports and independent gameplay journeys passed. [Verification](VERIFICATION.md) identifies source commits, complete inventories, failed attempts and limits. Combined dashboard and complete inventory checks passed. Actual HTTPS verification remains the next publication step. The existing Notebook 0.1.0 public baseline and all frozen candidates remain preserved. The official release registry remains empty.
 
 ## Next human decisions
 

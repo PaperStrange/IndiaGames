@@ -16,6 +16,7 @@ const out = resolve(process.env.HUB_EVIDENCE_DIR || join(tmpdir(), 'indiagames-h
 const githubRoot = 'https://github.com/PaperStrange/IndiaGames/';
 const laneIds = ['memorable', 'vivid', 'bell', 'notebook'];
 const gameIds = { memorable: 'small-hours', vivid: 'keepers-frame', bell: 'thirteenth-bell', notebook: 'toms-notebook' };
+const previewVersions = { memorable: '0.3.0', vivid: '0.3.0', bell: '0.3.0', notebook: '0.2.0' };
 const gameFolders = ['small-hours', 'keepers-frame', 'thirteenth-bell', 'toms-notebook'];
 const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const blob = object => execFileSync('git', ['show', object], { cwd: root, maxBuffer: 16 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -111,6 +112,7 @@ async function verifyIdentity(tasks, manifest, presentation, releases) {
   assert.deepEqual(manifest.sources.filter(source => source.development_preview_path).map(source => source.lane), laneIds, 'The four-preview milestone requires all four playable routes');
   report.development_previews = [];
   for (const source of manifest.sources.filter(source => source.development_preview_path)) {
+    assert.equal(source.development_version, previewVersions[source.lane], 'December redesign version required');
     const prefix = 'development/' + gameIds[source.lane] + '/';
     assert.ok(source.development_preview_path.startsWith(prefix));
     assert.match(source.development_preview_path.slice(prefix.length), /^\d+\.\d+\.\d+\/$/);
@@ -295,6 +297,14 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       for (const setup of await page.locator('.project-links a[aria-label]').all()) {
         assert.ok((await setup.getAttribute('aria-label')).toLowerCase().includes((await setup.innerText()).trim().toLowerCase()), 'Accessible project-link name includes its visible label');
       }
+      const playStyles = await page.locator('.project-links a.play-link').evaluateAll(links => links.map(link => ({ color: getComputedStyle(link).color, background: getComputedStyle(link).backgroundColor, height: link.getBoundingClientRect().height })));
+      assert.equal(playStyles.length, 4);
+      const luminance = css => css.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => value / 255).map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4).reduce((sum, value, index) => sum + value * [.2126, .7152, .0722][index], 0);
+      for (const style of playStyles) {
+        const values = [luminance(style.color), luminance(style.background)].sort((a, b) => b - a);
+        assert.ok((values[0] + .05) / (values[1] + .05) >= 4.5, 'Play-link text needs readable contrast against its computed background');
+        assert.ok(style.height >= 44, 'Play link must retain a usable target height');
+      }
       assert.equal(await page.locator('#localization-rows tr').count(), laneIds.length);
       for (const progress of manifest.release_preparation.engineering) {
         const row = page.locator(`#localization-rows tr[data-lane="${progress.lane}"]`);
@@ -343,7 +353,7 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       assert.deepEqual(served, { tasks, 'source-manifest': manifest, releases, 'hub-presentation': presentation });
       for (const source of manifest.sources) {
         const hrefs = await page.locator('#project-grid a').evaluateAll(nodes => nodes.map(node => node.href));
-        assert.ok(hrefs.includes(source.human_playtest_packet), source.lane + ' human packet link');
+        assert.ok(hrefs.includes(source.development_playtest_packet || source.human_playtest_packet), source.lane + ' current playtest packet link');
         if (source.development_preview_path) assert.ok(hrefs.includes(base + mount + source.development_preview_path + (source.development_preview_query || '')), source.lane + ' playable development link');
       }
       await collectLinks(page);

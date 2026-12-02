@@ -1,0 +1,135 @@
+# Agent handover prompt — The Thirteenth Bell
+
+You are continuing **The Thirteenth Bell**, one of four browser-game development previews in `PaperStrange/IndiaGames`. Work on the canonical **`the-thirteenth-bell`** branch. The repository's default **`main`** branch owns the public dashboard and development-preview hosting. **`master`** is the human playtest/release-candidate branch. Keep one game per source branch; do not merge another game's source into Bell.
+
+Repository: https://github.com/PaperStrange/IndiaGames
+
+Public development entry: **https://paperstrange.github.io/IndiaGames/development/thirteenth-bell/0.3.0/?mode=contrast**. Append `&lang=en`, `&lang=ja` or `&lang=zh-Hans`. Without `mode=contrast`, the entry retains Original; `?mode=original&lang=ja` is also explicit. The final main-branch publication/HTTPS verification addendum supplied with this prompt is authoritative for hosted status. A planned URL alone is not deployment evidence.
+
+## Establish the exact starting point
+
+| Identity | Value |
+|---|---|
+| Tested runtime | `35a44619be7c0bc3df304bdf08de9d2c1788c74f` |
+| Evidence/source branch HEAD at handoff | `83e62fc417b6263660374ec3dded7a73a69c648e` |
+| Difference above runtime | Documentation and evidence only; runtime bytes unchanged |
+| Development version | `0.3.0-development`; public directory `0.3.0` |
+| Export `index.html` | 308848 bytes; SHA256 `62487e813a4afd5ef2750ea7527446d291e3fe9072bcb8f543248b92693cbd3b` |
+| Export `locale-catalog.json` | SHA256 `577e3e0827c16557aa0fdf93101b33013fc973d992f94692853d0a28e25fbbda` |
+| Dashboard screenshot | `docs/gamejam/redesign-2026-12-02/evidence/bell-map.png`; SHA256 `c148109cd4353dd7cdec4a84beb1374832104c7792f0d6d4be49798e258a3633` |
+
+Both commits were pushed and the remote branch was confirmed at the evidence HEAD. GitHub Bell engineering checks passed for the [runtime](https://github.com/PaperStrange/IndiaGames/actions/runs/46812580080) and [evidence HEAD](https://github.com/PaperStrange/IndiaGames/actions/runs/46812718362). Inspect newer remote commits before deciding these identities are still latest. Preserve user edits; never reset, delete a worktree or force-push merely to match this prompt.
+
+## What changed, and what already existed
+
+The owner's complaints were unclear purpose, a flat narrative loop and ordinary interaction. PR34 was critically reviewed and closed **without merging**; do not reopen/merge it as an implementation shortcut.
+
+The earlier Bell runtime already contained a meaningful re-encounter: personally witnessing the Dawn→Noon blocked crossing in Bell Square earns a clue, and a later Dawn unlocks `prepare-mina-route`. Preparing the side passage changes Mina's destination to the sheltered well. Reports and arriving late do not earn the clue. PR34's assertion that repeated events changed only text was therefore inaccurate for this mechanic. Preserve it and its normal, borrowed, interrupted and late-arrival distinctions.
+
+Version 0.3 adds:
+
+- An immediate personal stake in Mina's crate of redflowers, a Dawn district shortcut, and a witness → remember → intervene trail. A successful intervention remains acknowledged across later loops.
+- Freely revisable **Contrast action drafts**. Choosing another action, cancelling a borrowed minute or leaving a district costs nothing before commitment.
+- Local clock, Fracture and Momentum-cost projection. A single commit button applies the cost and opens the existing consequence batch directly; it replaces the former intermediate commitment receipt, so total click count does not increase.
+- Clear prepared-but-unresolved guidance: after borrowed preparation, take an ordinary visit to ring Noon; Mina has not crossed yet. The already-used Square shortcut is hidden.
+- Complete implementation strings in English, Japanese and Simplified Chinese. These are translation drafts, not fluent-human approval.
+- Explicit `?mode=contrast` entry. Original behavior and all existing district choices remain. Frozen 0.1.0 and the historical Contrast study reference were not changed.
+
+The pure `js/visit-plan.js` helper projects costs only. It never awards clues, forecasts or outcomes. `js/square-event.js` owns the existing causal event; `js/actions.js` owns semantic action IDs, explicit costs and inventory contracts. `js/engine.js` owns UI drafts, commitment, chronology and the trail. Narrative/world data remains in `js/data.js`; locale contracts live in `js/messages.js`, `js/ui-locales.js`, `js/story-locales.js` and `js/i18n.js`. Keep game identity independent of translated display labels.
+
+## Read these source-branch records first
+
+- `README.md`
+- `docs/gamejam/redesign-2026-12-02/README.md`
+- `docs/gamejam/redesign-2026-12-02/verification.json`
+- `docs/gamejam/redesign-2026-12-02/evidence/build-inventory.json`
+- `docs/gamejam/redesign-2026-12-02/evidence/square-journey.json`
+- `docs/gamejam/redesign-2026-12-02/evidence/locale-journeys.json`
+- `docs/gamejam/redesign-2026-12-02/evidence/independent-matrix.json`
+- `docs/gamejam/redesign-2026-12-02/evidence/capture-provenance.json`
+- Existing human-release criteria under `docs/gamejam/launch-2026-11-20/` and the main-branch release governance.
+
+The main-branch `docs/competitor-learning-2026-11-25/SYNTHESIS.md` separates observations, hypotheses and unsupported market claims. Consult the archived competitor-playing records rather than interpreting automated route completion as player motivation.
+
+## Actual verification and its limits
+
+The exact runtime passed 35 Node rule/build/locale contracts, 13 Python inventory contracts, static syntax/assets and reproducible build checks, 17 local visible-control Square scenarios, and complete Original plus Contrast ending/restart journeys in all three locales. A separate QA agent passed **18/18** combinations: both modes × three locales × desktop/phone/tablet viewport emulation, using genuine Tab/Enter navigation, pointer input and taps. Export inventories remained unchanged. Current-build page, console and request errors were zero. Screenshots were taken from visible play, without game-state injection or composed mockups.
+
+Retain these qualifications:
+
+- Tests are known-route automated Chromium journeys; touch and hardware sizes are emulated. They are not human-pair studies, fresh-player observation, physical-device evidence, screen-reader certification, fluent-language approval or proof of enjoyment.
+- Long phone scrolling remains a design tradeoff to investigate. Automated elapsed times are not human timing evidence.
+- The immutable historical reference has an optional Google Fonts certificate failure in this environment; fallback fonts render it. This does not describe the self-contained current export.
+- An early browser launch failed before gameplay because execution permissions were insufficient. A scoped-permission retry ran successfully.
+- Visual inspection found that the old Square test server served SVG as `application/octet-stream`; its fixture now uses `image/svg+xml`. The portable export already rendered correctly.
+- One replay correctly invalidated itself because source changed while it ran. It is not final evidence. The frozen `35a4461` rerun passed with unchanged source/artifact inventories.
+- Independent review found and fixed the stale “new action ready” guidance after borrowed route preparation. The final runtime, all final reports and hosted artifact identity include that fix.
+
+## Reproduce without depending on a prior local workspace
+
+Use an existing suitable checkout/worktree when available. Otherwise:
+
+```sh
+git clone https://github.com/PaperStrange/IndiaGames.git IndiaGames
+cd IndiaGames
+git fetch --prune origin
+git switch the-thirteenth-bell
+git status --short
+git log -5 --oneline
+```
+
+Only fast-forward a clean branch after inspecting remote changes. CI uses Node **24.19.0** and Python **3.12.14**. Run from the Bell repository root:
+
+```sh
+node --test tests/*.test.cjs
+python3 tests/check_static.py
+python3 -B -m unittest discover -s tests -p 'test_reproducible.py' -v
+mkdir -p tests/.tmp
+python3 tests/check_reproducible.py --report "tests/.tmp/build-inventory-$(date -u +%Y%m%dT%H%M%SZ).json"
+node build.mjs
+```
+
+The static check deliberately detects an existing stale `dist/` file rather than replacing it. Regenerate deliberately with `node build.mjs`. Export review bytes to a new directory, never silently replace an already published version:
+
+```sh
+node build.mjs --output ../bell-review-export/index.html
+```
+
+Keep both `index.html` and its emitted `locale-catalog.json`. The export contains inline JavaScript/CSS and the embedded town map, and requires no external fonts.
+
+The independent environment used Playwright 1.62.1 and system Chromium 151. A downloaded browser may have a different version; record it rather than claiming an exact environment match. For browser checks, reuse an installed Playwright/Chromium if available; otherwise install local ignored tools:
+
+```sh
+npm install --prefix tests/.tmp/browser-tools --no-save playwright@1.62.1
+tests/.tmp/browser-tools/node_modules/.bin/playwright install chromium
+export PLAYWRIGHT_MODULE="$PWD/tests/.tmp/browser-tools/node_modules/playwright"
+export CHROME_BIN="$(node -e 'process.stdout.write(require(process.env.PLAYWRIGHT_MODULE).chromium.executablePath())')"
+node tests/square-journey.cjs
+node tests/localized-journey.cjs
+```
+
+The suites start their own HTTP servers. Never treat `file://` opening as equivalent to hosted gameplay. If the managed environment blocks process launch or local browser networking, follow its runtime guidance and request only the needed scope; do not disable TLS validation. Freeze source during inventory-bound runs, preserve failures, and rerun affected checks after a real change.
+
+A useful visible route: start Contrast → Bell Square at Dawn → choose an ordinary plan → commit → continue → complete two further visits → choose one bond and object at midnight → confirm → revisit Bell Square at next Dawn → prepare the side passage → commit → continue. Mina should reach the well. Repeat with a reserved borrowed minute: she remains pending at Dawn until an ordinary visit rings Noon. Forecasts are optional throughout.
+
+## Next iteration priorities
+
+1. Observe a fresh player before teaching the route. Can they explain whom they want to help, why and when a plan becomes a committed cost? Record assistance and actual stopping points.
+2. Observe the second encounter. Do they notice the earned new action and attribute Mina's changed destination to the route, rather than to a forecast or flower sorting? Keep contrary evidence.
+3. Compare the cognitive benefit of the plan preview with its scrolling/reading cost on phones. Any simplification must preserve explicit commitment, cancellation, native-button keyboard/touch paths and truthful catastrophe/borrowing feedback.
+4. Test voluntary continuation after saving Mina. Does the remaining route/song/lens expedition offer a new intention, or feel like a checklist? Do not add daily retention features or changing borrowing prices based on one-shot sessions.
+5. Obtain fluent English/Japanese/Simplified Chinese meaning-and-tone review and actual desktop/phone/tablet hardware results for the exact next candidate. Rendering success is insufficient.
+
+## Synchronization, dashboard and release boundaries
+
+Keep game implementation on `the-thirteenth-bell`, main dashboard/hosting on `main`, and human-tested candidate staging on `master`. Fetch before working, inspect all dirty worktrees, preserve unrelated edits, commit small coherent checkpoints and push normally at safe boundaries. Use a new versioned development directory for changed published bytes. Update dashboard version, source SHA, build hashes, current playable URL and screenshot provenance together; verify the real HTTPS entry, meaningful interaction and recovery after deployment.
+
+The previous November 20 target has passed. Do not invent a replacement date or turn development-preview publication into an official release. Official release still requires **all three languages**, human approval on the exact build, and declared physical desktop/phone/tablet testing; defer incomplete games. Agent code review and browser automation cannot substitute for these human gates.
+
+The owner requested a safe checkpoint if Codex allowance falls below 5%. If allowance is not visible, say so rather than assuming it. At a safe stop, save completed work, current SHAs, export identities, failures, unfinished checks and exact restart steps, sync authorized work, then wait for the owner.
+
+## Shared policy and publication record
+
+Read the current default-main [release policy](../RELEASE-POLICY.md), [development delivery record](../redesign-2026-12-02/README.md) and [human handoff](../redesign-2026-12-02/HUMAN-HANDOFF.md). [PR #17](https://github.com/PaperStrange/IndiaGames/pull/17) remains a draft, not adopted policy. This prompt and public development availability do not waive human criteria or adopt that draft. Effective main protection was still absent in the December 2 API readback; administrative release preparation remains open.
+
+The coordinator will record post-deployment verification in the delivery record. Do not treat a prepared path or local browser pass as proof of the live site.

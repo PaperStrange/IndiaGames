@@ -28,6 +28,15 @@
       ],
       "classification": "source-described single-operator sessions, distinct from owner-confirmed October 28 human records",
       "document": "docs/competitor-learning-2026-11-25/PROGRESS-AUDIT.md"
+    },
+    "critical_review_intake": {
+      "date_utc": "2026-12-02",
+      "pr": 34,
+      "reviewed_head": "abb98ab2d1e5871bf51137a2eb71f75b205951ea",
+      "status": "reviewed_and_closed_without_merge",
+      "document": "docs/redesign-2026-12-02/PR34-REVIEW.md",
+      "classification": "source-described agent observations; bounded captured activities adopted, coverage/cooperation/retention overclaims rejected",
+      "new_human_qualification_rows": 0
     }
   },
   "sources": [
@@ -35,30 +44,30 @@
       "lane": "memorable",
       "name": "Small Hours",
       "branch": "memorable-moments-game",
-      "reviewed_head": "f6dd30f636dec50c80bbc405a5b820a49693c297",
+      "reviewed_head": "c84f3c0e9d5644536bac3f2bdce416db73dd8d16",
       "prior_manifest_source": "f8b725d2ce3038a38c0b49dce564bc0c7b0856d0",
       "runtime_scope": [
         "memorable-moments-game/play",
         "memorable-moments-game/tests"
       ],
       "runtime_diff_empty": false,
-      "qa_source_commit": "1e118acb5ff1c0669d36962bc40b9c0c86edda95",
-      "qa_date_utc": "2026-11-06",
+      "qa_source_commit": "c84f3c0e9d5644536bac3f2bdce416db73dd8d16",
+      "qa_date_utc": "2026-12-02",
       "latest_runtime_unchanged_from_qa": true,
       "planning_document": "docs/games/small-hours/TODO.md",
       "research_evidence_commit": "f6dd30f636dec50c80bbc405a5b820a49693c297",
       "latest_research_readme": "https://github.com/PaperStrange/IndiaGames/blob/f6dd30f636dec50c80bbc405a5b820a49693c297/docs/gamejam/competitor-plays-2026-11-17/README.md",
       "pilot_packet": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/README.md",
-      "milestone_status_label": "Three-language engineering verified · human qualification pending",
-      "milestone_summary": "Small Hours now has complete en/ja/zh-Hans pair and rehearsal journeys, safe private-session language boundaries, grapheme/IME handling and readable CJK keepsakes. 21 unit/export tests, 1,416 localized assertions across Chromium/Firefox/WebKit and root/nested mounts, 66 English checks and timer verification passed. The committed exporter reproduced the exact 12-file/103,624-byte inventory and repeated 472 localized assertions plus English/timer checks; only known favicon diagnostics remained. Frozen study bytes are unchanged; fluent review, actual devices, real IME and pilot-first staging remain pending.",
+      "milestone_status_label": "Redesigned export verified · publication next",
+      "milestone_summary": "Small Hours 0.3.0 introduces early contributions, a draggable or keyboard-positioned shared arrangement, rehearsal, revision and a keepsake that retains both objects and the chosen transformation. Exact root/nested lifecycle, locale/SVG, workshop and timer suites passed; independent QA completed 12 locale/mode/viewport journeys and a separate 63-check privacy/IME/SVG review. A swallowed-tap diagnostic was reproduced without game code and resolved by realistic input pacing; no gameplay touch fix is claimed. Behavior depends on authored scene and spatial relation; arbitrary names change text, not a semantic material simulation. Real pairs, fluent review and physical devices remain pending.",
       "human_participant_rows": 0,
       "human_staffing": "Accepted handoff/results, fluent reviewers, physical-device configurations and session appointments remain pending.",
       "official_release": false,
       "implementation_started": true,
-      "implementation_status": "multilingual_engineering_verified_human_qualification_pending",
-      "qa_status": "three_engine_localized_journeys_pass_human_pending",
+      "implementation_status": "redesigned_development_verified_human_pending",
+      "qa_status": "redesign_export_chromium_verified_human_pending",
       "candidate_status": "not_staged_pilot_decision_required",
-      "qa_scope": "Small Hours now has complete en/ja/zh-Hans pair and rehearsal journeys, safe private-session language boundaries, grapheme/IME handling and readable CJK keepsakes. 21 unit/export tests, 1,416 localized assertions across Chromium/Firefox/WebKit and root/nested mounts, 66 English checks and timer verification passed. The committed exporter reproduced the exact 12-file/103,624-byte inventory and repeated 472 localized assertions plus English/timer checks; only known favicon diagnostics remained. Frozen study bytes are unchanged; fluent review, actual devices, real IME and pilot-first staging remain pending.",
+      "qa_scope": "Small Hours 0.3.0 introduces early contributions, a draggable or keyboard-positioned shared arrangement, rehearsal, revision and a keepsake that retains both objects and the chosen transformation. Exact root/nested lifecycle, locale/SVG, workshop and timer suites passed; independent QA completed 12 locale/mode/viewport journeys and a separate 63-check privacy/IME/SVG review. A swallowed-tap diagnostic was reproduced without game code and resolved by realistic input pacing; no gameplay touch fix is claimed. Behavior depends on authored scene and spatial relation; arbitrary names change text, not a semantic material simulation. Real pairs, fluent review and physical devices remain pending.",
       "baseline_source_commit": "ca7fb8ea0fa7ceb1a9fd1c8ab238a71a47e9c649",
       "baseline_build_sha256": "fa4ca1930fc1964d929bca9704c5f0bba89dc9cc46208d34294a1e1ae5c458e3",
       "baseline_build_bytes": 58313,
@@ -74,16 +83,17 @@
       },
       "human_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/e94aa04273e581d1a27ade1988fe6d422b6111ec/docs/gamejam/launch-2026-11-20/README.md",
       "prior_manifest_reviewed_head": "b9953cd01e95a32c631f8fb6bce9eb72c176d1e4",
-      "current_readiness_document": "https://github.com/PaperStrange/IndiaGames/blob/6e09d4ff7315ea8848f5f792002c78af709c4c8f/docs/gamejam/localization-2026-11-06/README.md",
+      "current_readiness_document": "https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/README.md",
       "research_adjudication_summary": "Mode-specific labels express different states; a solo operator does not establish two-person comfort or voluntary keepsake use. Gartic Solo does not complete the social telephone chain. November 25 intake: November 17 single-operator bundle reviewed; no new competitor sessions or accepted human qualification rows. Full scope and broken evidence embeds are recorded in the progress audit.",
       "historical_qa_scope": "Runtime unchanged from the 20 October verification at 822366ad (33 historical behavioral assertions). On 27 October, two targeted root/nested launch groups passed with keyboard entry, private-choice controls, reload reset, no overflow and no JavaScript/HTTP errors. Human and physical-device validation remain pending. 4 November: 8 supported-HTTP lifecycle cases passed across root/nested mounts, 1280/390px and pair/rehearsal modes; actual SVG contents and replay/reset/reload checked, zero reported errors, frozen baseline unchanged. Keyboard/focus, blank/maximum-length details, timer expiry, physical devices and real pair experience were not tested in this pass. 5 November: four targeted groups and 64 assertions passed, including full keyboard/focus, blank/maximum-length details, actual SVG contents, real 45,060 ms timer expiry and a separate clock-assisted interruption. Zero observed browser/network errors; eight-file baseline unchanged. Physical devices and real pair experience remain untested. 6 November: development cleanup passed 5 countdown unit tests, 33 browser checks, 3 focused timer groups/9 assertions and 2 runner-failure cases. Real expiry measured 45,045 ms; simulated lifecycle checks are separate. Development has nine playable files; the frozen eight-file study baseline remains unchanged and unstaged.",
-      "technical_readiness_label": "12-file language development verified; frozen study baseline retained",
+      "technical_readiness_label": "Verified export; human review pending",
       "reviewed_archive_upload": "45042578e549d0aba3ee10702384d0a86c780aa9",
       "human_readiness_handoff": "https://github.com/PaperStrange/IndiaGames/blob/7f4a7f26418b61632acf4e02634a636da5e08da0/docs/gamejam/readiness-2026-11-05/FACILITATOR-SETUP.md",
-      "qa_evidence_commit": "6e09d4ff7315ea8848f5f792002c78af709c4c8f",
+      "qa_evidence_commit": "c84f3c0e9d5644536bac3f2bdce416db73dd8d16",
       "qa_evidence": [
-        "https://github.com/PaperStrange/IndiaGames/blob/6e09d4ff7315ea8848f5f792002c78af709c4c8f/docs/gamejam/localization-2026-11-06/README.md",
-        "https://github.com/PaperStrange/IndiaGames/blob/6e09d4ff7315ea8848f5f792002c78af709c4c8f/docs/gamejam/localization-2026-11-06/committed-export.json"
+        "https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/README.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/evidence/verification-summary.json",
+        "https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/evidence/touch-input-controls.json"
       ],
       "historical_qa_evidence": [
         "https://github.com/PaperStrange/IndiaGames/blob/e94aa04273e581d1a27ade1988fe6d422b6111ec/docs/gamejam/readiness-2026-11-04/TECHNICAL-QA.md",
@@ -93,8 +103,8 @@
         "https://github.com/PaperStrange/IndiaGames/blob/4905ae84cb29ff0e1bb0bdfff19795fdd2d1f500/docs/gamejam/maintenance-2026-11-06/VERIFICATION.md",
         "https://github.com/PaperStrange/IndiaGames/blob/4905ae84cb29ff0e1bb0bdfff19795fdd2d1f500/docs/gamejam/maintenance-2026-11-06/verification.json"
       ],
-      "implementation_readme": "https://github.com/PaperStrange/IndiaGames/blob/6e09d4ff7315ea8848f5f792002c78af709c4c8f/docs/gamejam/localization-2026-11-06/README.md",
-      "development_build_sha256": "7743c91f718190e4f8328789cc583fea1e390348aba42075783936d6c6bf5ada",
+      "implementation_readme": "https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/README.md",
+      "development_build_sha256": "68891e51915049c5ac2cd13c2ddd2a14aae1e6a31dd89ebc04e8b996e5168395",
       "development_file_count": 12,
       "pre_localization_engineering": {
         "reviewed_head": "c9b98b025e0b7ea38254648058146fceddeb9d1a",
@@ -109,7 +119,7 @@
         "development_build_sha256": "6be6da63685f88eb5b4a12d0be34c56b6774b2fc04e9ed22dc4c0ba0d28ff0cb",
         "development_file_count": 9
       },
-      "development_build_bytes": 103624,
+      "development_build_bytes": 132240,
       "previous_evidence_reviewed_head": "6e09d4ff7315ea8848f5f792002c78af709c4c8f",
       "pre_redesign_engineering": {
         "reviewed_head": "f6dd30f636dec50c80bbc405a5b820a49693c297",
@@ -129,7 +139,33 @@
         "technical_readiness_label": "12-file language development verified; frozen study baseline retained"
       },
       "current_design_plan": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PLAN.md",
-      "current_design_status": "authorized_experiment_implementation_in_progress"
+      "current_design_status": "export_verified_publication_pending",
+      "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/HUMAN-HANDOFF.md",
+      "development_version": "0.3.0",
+      "development_preview_path": "development/small-hours/0.3.0/",
+      "development_preview_label": "Play 0.3.0 development ↗",
+      "development_status_label": "Development 0.3.0",
+      "development_source_commit": "02f78b80c6760922a7738530fd309aecfc03238b",
+      "development_build_files": {
+        "README.md": "d6330dd8829c7cb6d71b6c65b84fd94c80242c2ac97a9f79865d964afaa8964b",
+        "content.js": "c4f31dd514c1407b780fcab57a5edfdcc63d821db8223cf207a027fdcd767c1d",
+        "countdown.js": "91083a0e752e8c0e81a9b3adc7ef54c15ea17df0cb8e902ced0780b0fbd86b48",
+        "game.js": "93bfd4ae04d8306049d7b5f46d0b4301bbb9854a25acbf93cc80c4f652b4dcda",
+        "icons.js": "7c05b43160356b9697665ae9cf0f0eb759441830aae030c2dfa867e28f61e2dd",
+        "index.html": "0668273b8c83db200c214bbd66fcc18ab02865ad07b18e73d9c1c77dc6f728fd",
+        "locale-catalog.json": "23de08f4fb3b73d3b8afff79f25af1c36125dda0d9461a91776b5dffd9bf8964",
+        "locales.js": "4fa94aece5283f6aa37aa180ce4e768978c057164460015eda6f678a6374eb53",
+        "messages.js": "677d34956a5a2097ade5c34889781d68909a7178076f228af49015fdec94fea1",
+        "state.js": "25ebf8a38e66fd14235934167b4c3f3ab53b030c0fa07faab43c5280d77f4f50",
+        "style.css": "8e5c85382b97003f86c374ceed5a4ad452b61e78ad57a77b6eb7e23499e20cd7",
+        "views.js": "6e5b3aeb47cfc44550941dcf55c710abe45746a1f318af0f05227ab99618b9fa"
+      },
+      "readiness_build_label": "Development 0.3.0",
+      "development_manifest": "https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/evidence/verification-summary.json",
+      "branch_ci": {
+        "status": "not_configured",
+        "scope": "No workflow on this branch. Exact-source/export suites and independent browser reports are separate from main release-gate CI."
+      }
     },
     {
       "lane": "vivid",
@@ -207,7 +243,7 @@
       "current_readiness_document": "https://github.com/PaperStrange/IndiaGames/blob/41c6835fdb78b5aee17a14b52c0f8724afdf9d73/docs/gamejam/redesign-2026-12-02/README.md",
       "research_adjudication_summary": "Rescue/reveal captures are not full canonical endpoints; early letter availability is not permission. Mara alignment is expressive, not a harder deduction puzzle. The shared helper layout is the bounded technical target.",
       "historical_qa_scope": "51 unit tests and 16 browser scenarios passed on 0.1.2 on 21 October; earlier lifecycle/art checks retain their own dates. On 27 October the exact 15-file artifact passed six direct/nested launch checks, not a new full story suite. Physical-device and human validation pending. 4 November: 20 distinct semantic cases functionally passed across retained attempts, with disclosed harness corrections and one aborted asset request followed by an error-free targeted retry; 8 layout cases and 51 unit tests passed, and two clean builds matched. Canonical Iona return placement and Mara interpretation were exercised. Neutral profile, migration/recovery, forced WebGL failure, physical devices and humans were not retested in this pass. The exact verified 0.1.3 inventory is staged on master via PR #6; human validation remains pending. 5 November: 26 distinct migration, storage and graphics-fault conditions passed across retained attempts (16 initial passes, 10 harness failures, then 10 targeted passes; 36 executions total). Eight expected injected-fault diagnostics in the retry, zero unexpected errors. All 15 frozen 0.1.3 files unchanged. The visible 0.1.2 badge is a documented metadata limitation; neutral study, physical devices and humans remain pending. 6 November: 51 unit tests, eight final canonical story conditions and fresh development badge checks passed. Two clean builds from committed source matched; four exact-export root/nested journeys passed with zero unexpected errors. Only built index.html differs from 0.1.3 (version badge and inline favicon). Earlier failed attempts remain disclosed; human/device evidence remains pending.",
-      "technical_readiness_label": "0.3.0 development verified; human qualification pending",
+      "technical_readiness_label": "Verified export; human review pending",
       "reviewed_archive_upload": "b9e1560cc641691bc8d48b4254cab0bac73fe64c",
       "human_readiness_handoff": "https://github.com/PaperStrange/IndiaGames/blob/3d64c918f070f65fc7aa0d9d5ca444ca7928bb2c/docs/gamejam/maintenance-2026-11-06/HUMAN-HANDOFF.md",
       "historical_qa_evidence": [
@@ -366,7 +402,8 @@
         "runtime_run": "https://github.com/PaperStrange/IndiaGames/actions/runs/46812746738",
         "conclusion": "success",
         "scope": "Vivid units, build and version guards; browser/human checks separate."
-      }
+      },
+      "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/HUMAN-HANDOFF.md"
     },
     {
       "lane": "bell",
@@ -419,7 +456,7 @@
       "current_readiness_document": "https://github.com/PaperStrange/IndiaGames/blob/83e62fc417b6263660374ec3dded7a73a69c648e/docs/gamejam/redesign-2026-12-02/README.md",
       "research_adjudication_summary": "Predictions are optional, map places are buttons, and existing rules describe borrowing/Fracture. Operator stalls motivate diagnosis, not a proven one-line remedy or five independent human failures. November 25 intake: November 17 single-operator bundle reviewed; no new competitor sessions or accepted human qualification rows. Full scope and broken evidence embeds are recorded in the progress audit.",
       "historical_qa_scope": "15 pure tests (unchanged rule-file identity), 19 final static checks, 16 browser scenario groups, 19 legacy journey steps and 19 HTTP smoke assertions passed. Candidate browser/resource errors: 0. Physical devices and human approval pending. 4 November: 33 scenario executions passed (16 root, 16 nested, one nested desktop ending/restart) on unchanged 0.1.0. Candidate resources had no failures. The frozen historical reference used fallback fonts after its optional Google Fonts certificate failure. Known-route and race-regression checks are not fresh-player comprehension, recall or physical-device evidence. 5 November: four facilitator-setup journeys and 24 checks passed for frozen candidate/reference across desktop/narrow HTTP origins. Candidate/reference inventories and served HTML matched; no candidate failures. Four optional reference Google Fonts certificate failures remain disclosed. These setup checks do not rerun all November 4 causal scenarios or establish human recall/physical-device results. 6 November: 25 Node tests, 21 static checks and four split/bundled browser journeys/20 checks passed, with zero unexpected browser errors. Two clean builds equal frozen 0.1.0 byte-for-byte. Validation preserves absent, valid and stale developer output. These checks are not a rerun of all historical causal scenarios or human observations.",
-      "technical_readiness_label": "0.3.0 development verified; human qualification pending",
+      "technical_readiness_label": "Verified export; human review pending",
       "reviewed_archive_upload": "3d4e205c417272f00b87c76c00532f4456d31e38",
       "human_readiness_handoff": "https://github.com/PaperStrange/IndiaGames/blob/70824713a09684de9b232a35e71f46840fe04d07/docs/gamejam/readiness-2026-11-05/FACILITATOR-SETUP.md",
       "historical_qa_evidence": [
@@ -508,66 +545,71 @@
         "evidence_run": "https://github.com/PaperStrange/IndiaGames/actions/runs/46812718362",
         "conclusion": "success",
         "scope": "Bell engineering checks; browser and human qualification are separate."
-      }
+      },
+      "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/HUMAN-HANDOFF.md"
     },
     {
       "lane": "notebook",
       "name": "Tom’s Notebook · ink redesign",
       "branch": "toms_notebook",
-      "reviewed_head": "b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3",
+      "reviewed_head": "bcfecea8ab0a48daed3bd6275bf38daf3099c464",
       "runtime_scope": [
         "game"
       ],
-      "qa_source_commit": "5ef5ab4b40c2839c9ce6394e4561c658ca5866cc",
-      "qa_date_utc": "2026-11-14",
-      "qa_status": "source_bound_three_engine_verification_passed",
+      "qa_source_commit": "28768ca864b07967871ad5a78a3633e92778e5d9",
+      "qa_date_utc": "2026-12-02",
+      "qa_status": "redesign_export_chromium_verified_human_pending",
       "planning_document": "docs/games/toms-notebook/TODO.md",
       "latest_research_readme": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/competitor-plays-2026-11-14/README.md",
-      "milestone_status_label": "Ink review and partial market observations recorded",
-      "milestone_summary": "Original freehand, erasure, fading and recovery remain design requirements. Four of seven planned titles have attempt records, with partial scopes disclosed. No comparative experiment or redesigned core built; 0.1.0 remains the comparison baseline.",
+      "milestone_status_label": "Redesigned export verified · publication next",
+      "milestone_summary": "Notebook 0.2.0 replaces phrase choices with three ink folios: route water, enclose a sprout and erase a moth passage while preserving its bank. Undo, repair, equivalent keyboard marks and optional isolated saves are implemented. Seven engine/catalog/save tests, six export tests, 12 authored cases/201 assertions and 12 independent locale/input journeys passed. Tab feedback, dot thumbnails, limit guidance and CI version were corrected. Final driver-only commit has identical ten build files and input fingerprint. Fade is deferred; comparative research, human enjoyment, fluent review and physical devices remain open. Original product and 0.1.0 are preserved.",
       "human_participant_rows": 0,
       "human_staffing": "Six additional fresh solo players remain proposed. Redesign requires a fitting reviewed protocol and new exact-build evidence; 0.1.0 draft criteria are not automatically transferable.",
       "official_release": false,
       "implementation_started": true,
-      "implementation_status": "multilingual_engineering_verified_human_qualification_pending",
+      "implementation_status": "redesigned_development_verified_human_pending",
       "candidate_status": "not_staged_protocol_review_required",
-      "qa_scope": "54 authored browser cases / 2,166 assertions across three engines; 26 independent cases / 147 assertions; 16 unit tests including 192 complete semantic paths and six exporter tests. All language text is draft; physical devices and fluent/human review remain unverified.",
+      "qa_scope": "Notebook 0.2.0 replaces phrase choices with three ink folios: route water, enclose a sprout and erase a moth passage while preserving its bank. Undo, repair, equivalent keyboard marks and optional isolated saves are implemented. Seven engine/catalog/save tests, six export tests, 12 authored cases/201 assertions and 12 independent locale/input journeys passed. Tab feedback, dot thumbnails, limit guidance and CI version were corrected. Final driver-only commit has identical ten build files and input fingerprint. Fade is deferred; comparative research, human enjoyment, fluent review and physical devices remain open. Original product and 0.1.0 are preserved.",
       "human_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/four-game-release-2026-11-14/HUMAN-HANDOFF.md",
-      "current_readiness_document": "https://github.com/PaperStrange/IndiaGames/blob/b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3/docs/gamejam/ink-redesign-2026-11-15/README.md",
+      "current_readiness_document": "https://github.com/PaperStrange/IndiaGames/blob/bcfecea8ab0a48daed3bd6275bf38daf3099c464/docs/gamejam/redesign-2026-12-02/README.md",
       "research_adjudication_summary": "Six agent-operated public-game observations with critic comparisons and bounded endpoints; one Seedship mission completed, other games partial. WBWWB success followed disclosed pixel targeting assistance. No human or six-complete-game claim.",
-      "technical_readiness_label": "Three-engine technical pass",
-      "readiness_build_label": "0.1.0 baseline · redesign not built",
-      "development_version": "0.1.0",
+      "technical_readiness_label": "Verified export; human review pending",
+      "readiness_build_label": "Development 0.2.0",
+      "development_version": "0.2.0",
       "product_version_preserved": "0.4.0-alpha.0",
       "release_policy_review": {
         "url": "https://github.com/PaperStrange/IndiaGames/pull/17",
         "status": "draft_human_review_required"
       },
-      "qa_evidence_commit": "9330f88fd9960ce30f9de1490ccf4870e10cac1e",
+      "qa_evidence_commit": "bcfecea8ab0a48daed3bd6275bf38daf3099c464",
       "research_evidence_commit": "9330f88fd9960ce30f9de1490ccf4870e10cac1e",
       "latest_runtime_unchanged_from_qa": true,
       "runtime_diff_empty": true,
-      "implementation_readme": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/README.md",
-      "qa_evidence": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/verification.json",
-      "development_preview_path": "development/toms-notebook/0.1.0/",
+      "implementation_readme": "https://github.com/PaperStrange/IndiaGames/blob/bcfecea8ab0a48daed3bd6275bf38daf3099c464/docs/gamejam/redesign-2026-12-02/README.md",
+      "qa_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/bcfecea8ab0a48daed3bd6275bf38daf3099c464/docs/gamejam/redesign-2026-12-02/README.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/bcfecea8ab0a48daed3bd6275bf38daf3099c464/docs/gamejam/redesign-2026-12-02/browser-report.json",
+        "https://github.com/PaperStrange/IndiaGames/blob/bcfecea8ab0a48daed3bd6275bf38daf3099c464/docs/gamejam/redesign-2026-12-02/evidence/independent-browser-report.json"
+      ],
+      "development_preview_path": "development/toms-notebook/0.2.0/",
       "development_build_files": {
-        "assets/index-CieFw0qD.css": "1cd5780db68e09c4210be6dff981fb0a814620fa484b5142cee196a5a4685e5b",
-        "assets/index-fCLrQG-e.js": "2dff0d4740dce3736791c89ac3b041315524bc225e40b1bd1ef7ef78c8916477",
-        "build-info.json": "5536816b4e18c3e0c55c7548b17d562684b9829230181cf461898e6691486816",
+        "assets/index-D58Tz2R7.js": "0df478bcf3016f9a5367c48b3e4e7a1b690f6276abc32453a82b8495e43049e7",
+        "assets/index-D8-Ke2le.css": "94c2516331489f235f8632215ecfbb957ffdd73bb6ee0eeca9c2df552a7dfa36",
+        "build-info.json": "15502e591fe1f1046cbe25b36921baa6d36a8293f19e785adbe4529b2e89b910",
         "favicon.svg": "0e9e5cc3f3c34e7256fc146d4e78fbf6148e79d7259f785f3caf7355eda7355d",
         "fonts/OFL.txt": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b",
         "fonts/caveat.ttf": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
-        "index.html": "01631b2ffcb78d714b38d7925b001e587d24bc61a10e2e2d4f62d1df877d4480",
+        "index.html": "c9fe3a6e7d468b87575df89d6419f10e6efc7f620527b3f307f0aaf8d030fc14",
         "locale-catalog.json": "6c4cf73ffa1be09c7e4697ac2901bb2b889d98469d5f1d37cc4639355b77d683",
         "materials/leather-alpha-02.webp": "87584839901a314788780e79bc0d8be3b6fec0ab8d43245cb85701ee3253a596",
         "materials/vellum-alpha-02.webp": "527f3fa49aa6a69a112b4962655ae41b1146e4f05e978811de992aabaf8cf17f"
       },
-      "development_build_sha256": "b91bc1f841ac6e9910a8be0ca8c6663e0253d7d41c0aab4a09088e3f7bd2dc9a",
-      "development_build_bytes": 1153082,
+      "development_build_sha256": "546ca7e382396f68b9da6b09fc05e62fa932be7679f3badcd71659099b01ab7a",
+      "development_build_bytes": 1100506,
       "development_file_count": 10,
-      "development_source_inputs_sha256": "d99ce0af9ec9ff63016a27f87e18b29d3ddeea784238033ee6bc8c4970e7c1a6",
-      "development_source_commit": "5ef5ab4b40c2839c9ce6394e4561c658ca5866cc",
-      "development_manifest": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/committed-export.json",
+      "development_source_inputs_sha256": "3cf4fb7dd5b9da0d8a96a454208c8d7d2813216b7586b7f9413ff1aa9b39f5c0",
+      "development_source_commit": "28768ca864b07967871ad5a78a3633e92778e5d9",
+      "development_manifest": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/builds/notebook-0.2.0.json",
       "independent_review": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/INDEPENDENT-REVIEW.md",
       "ci": {
         "run": 43581634137,
@@ -576,10 +618,10 @@
         "conclusion": "success",
         "scope": "CI log reports matching build inventory. Artifact download returned 403; no downloaded artifact byte-verification claim."
       },
-      "development_status_label": "Baseline 0.1.0",
-      "development_preview_label": "Play 0.1.0 baseline ↗",
+      "development_status_label": "Development 0.2.0",
+      "development_preview_label": "Play 0.2.0 development ↗",
       "current_design_plan": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PLAN.md",
-      "current_design_status": "authorized_experiment_implementation_in_progress",
+      "current_design_status": "export_verified_publication_pending",
       "pre_redesign_engineering": {
         "reviewed_head": "b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3",
         "qa_source_commit": "5ef5ab4b40c2839c9ce6394e4561c658ca5866cc",
@@ -610,6 +652,15 @@
         "development_preview_path": "development/toms-notebook/0.1.0/",
         "milestone_summary": "Original freehand, erasure, fading and recovery remain design requirements. Four of seven planned titles have attempt records, with partial scopes disclosed. No comparative experiment or redesigned core built; 0.1.0 remains the comparison baseline.",
         "technical_readiness_label": "Three-engine technical pass"
+      },
+      "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/HUMAN-HANDOFF.md",
+      "implementation_commit": "aef25380a6730d7b2aa9e447c9b6ddbf78e11ec8",
+      "branch_ci": {
+        "runtime_run": "https://github.com/PaperStrange/IndiaGames/actions/runs/46815421838",
+        "conclusion": "success",
+        "implementation_run": "https://github.com/PaperStrange/IndiaGames/actions/runs/46815083879",
+        "implementation_conclusion": "success",
+        "scope": "Dedicated Notebook game workflow passed on final driver-inclusive source; human qualification remains separate."
       }
     }
   ],
@@ -864,10 +915,10 @@
   "milestone": {
     "id": "redesign-2026-12-02",
     "title": "Four distinct playable development previews",
-    "status": "implementation_and_export_qa_in_progress",
+    "status": "four_exports_verified_publication_pending",
     "plan_settled": true,
     "document": "docs/redesign-2026-12-02/PLAN.md",
-    "summary": "PR34 independently reviewed and closed without merging. Four canonical branches implement bounded gameplay experiments before exact-export and deployed checks. No new human qualification or official release is claimed.",
+    "summary": "All four redesigned exact exports passed source and independent Chromium journeys; dashboard integration, publication and actual HTTPS verification are next. PR34 is closed without merge. Human qualification and official release remain pending.",
     "human_staffing": "Accepted handoff/results, fluent reviewers, actual device configurations and session appointments remain pending.",
     "allowance_visibility": "unavailable",
     "stop_rule": "If the user reports allowance below 5%, stop new work at a safe boundary, save completed work, unfinished checks and exact restart steps, then wait."
@@ -980,8 +1031,8 @@
   "historical_manifest_review_date_utc": "2026-10-27",
   "readiness": {
     "date_utc": "2026-12-02",
-    "status": "redesign_implementation_human_qualification_pending",
-    "document": "docs/four-game-release-2026-11-14/README.md",
+    "status": "four_redesign_exports_verified_publication_pending",
+    "document": "docs/redesign-2026-12-02/README.md",
     "issues_document": "docs/iteration-2026-11-06/README.md#issue-dispositions",
     "shared_blockers": [
       {
@@ -1032,10 +1083,10 @@
       "review_report": "docs/iteration-2026-11-04/PR-REVIEW.md"
     },
     "technical_reports": {
-      "memorable": "https://github.com/PaperStrange/IndiaGames/blob/6e09d4ff7315ea8848f5f792002c78af709c4c8f/docs/gamejam/localization-2026-11-06/README.md",
-      "vivid": "https://github.com/PaperStrange/IndiaGames/blob/83c76dc2a2744e38298f38aa5b3ec0a734f4ed1f/docs/gamejam/localization-2026-11-06/README.md",
-      "bell": "https://github.com/PaperStrange/IndiaGames/blob/58e5cf15ac6920b6a25df0b656d843e69217fafd/docs/gamejam/localization-2026-11-06/README.md",
-      "notebook": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/README.md"
+      "memorable": "https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/README.md",
+      "vivid": "https://github.com/PaperStrange/IndiaGames/blob/41c6835fdb78b5aee17a14b52c0f8724afdf9d73/docs/gamejam/redesign-2026-12-02/README.md",
+      "bell": "https://github.com/PaperStrange/IndiaGames/blob/83e62fc417b6263660374ec3dded7a73a69c648e/docs/gamejam/redesign-2026-12-02/README.md",
+      "notebook": "https://github.com/PaperStrange/IndiaGames/blob/bcfecea8ab0a48daed3bd6275bf38daf3099c464/docs/gamejam/redesign-2026-12-02/README.md"
     },
     "candidate_staging_pr": "https://github.com/PaperStrange/IndiaGames/pull/11",
     "pull_requests": [
@@ -1128,7 +1179,7 @@
         "review_document": "docs/redesign-2026-12-02/PR34-REVIEW.md"
       }
     ],
-    "delivery_note": "1/4 development previews; no official release.",
+    "delivery_note": "Four development exports verified; public deployment check pending.",
     "status_checked_at": "2026-11-14T09:46:45.289050+00:00",
     "dashboard_publication_authorization": {
       "date_utc": "2026-11-06",
@@ -1206,7 +1257,7 @@
     "stop_rule": "If the user reports allowance below 5%, stop new work at a safe boundary, save completed work, unfinished checks and exact restart steps, then wait."
   },
   "release_preparation": {
-    "status": "redesign_engineering_in_progress_human_qualification_pending",
+    "status": "four_redesign_exports_verified_human_qualification_pending",
     "plan_settled": true,
     "scope_confirmed": true,
     "target_locales": [
@@ -1239,15 +1290,15 @@
       {
         "lane": "memorable",
         "locales": {
-          "en": "Technical pass",
+          "en": "Draft · technical pass",
           "ja": "Draft · technical pass",
           "zh-Hans": "Draft · technical pass"
         },
-        "checks_label": "1,416 checks · 3 engines",
-        "evidence_url": "https://github.com/PaperStrange/IndiaGames/blob/6e09d4ff7315ea8848f5f792002c78af709c4c8f/docs/gamejam/localization-2026-11-06/README.md",
+        "checks_label": "12 independent journeys",
+        "evidence_url": "https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/README.md",
         "human_status": "Fluent/physical review pending",
-        "source_commit": "6e09d4ff7315ea8848f5f792002c78af709c4c8f",
-        "build_inventory_sha256": "7743c91f718190e4f8328789cc583fea1e390348aba42075783936d6c6bf5ada"
+        "source_commit": "c84f3c0e9d5644536bac3f2bdce416db73dd8d16",
+        "build_inventory_sha256": "68891e51915049c5ac2cd13c2ddd2a14aae1e6a31dd89ebc04e8b996e5168395"
       },
       {
         "lane": "vivid",
@@ -1282,11 +1333,11 @@
           "ja": "Draft · technical pass",
           "zh-Hans": "Draft · technical pass"
         },
-        "checks_label": "0.1.0 baseline · 3 engines",
-        "evidence_url": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/README.md",
-        "human_status": "Baseline only; redesign and human qualification pending",
-        "source_commit": "9330f88fd9960ce30f9de1490ccf4870e10cac1e",
-        "build_inventory_sha256": "b91bc1f841ac6e9910a8be0ca8c6663e0253d7d41c0aab4a09088e3f7bd2dc9a"
+        "checks_label": "12 independent journeys",
+        "evidence_url": "https://github.com/PaperStrange/IndiaGames/blob/bcfecea8ab0a48daed3bd6275bf38daf3099c464/docs/gamejam/redesign-2026-12-02/README.md",
+        "human_status": "Fluent/physical review pending",
+        "source_commit": "28768ca864b07967871ad5a78a3633e92778e5d9",
+        "build_inventory_sha256": "546ca7e382396f68b9da6b09fc05e62fa932be7679f3badcd71659099b01ab7a"
       }
     ],
     "release_policy_pr": "https://github.com/PaperStrange/IndiaGames/pull/17",
@@ -1386,7 +1437,7 @@
   },
   "notebook_redesign": {
     "date_utc": "2026-12-02",
-    "status": "authorized_exploratory_ink_build_in_progress_research_incomplete",
+    "status": "three_folio_ink_trial_verified_comparative_research_pending",
     "source_review_url": "https://github.com/PaperStrange/IndiaGames/blob/b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3/docs/gamejam/ink-redesign-2026-11-15/README.md",
     "market_plan_url": "https://github.com/PaperStrange/IndiaGames/blob/b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3/docs/gamejam/ink-redesign-2026-11-15/MARKET-PLAN.md",
     "observation_template_url": "https://github.com/PaperStrange/IndiaGames/blob/b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3/docs/gamejam/ink-redesign-2026-11-15/OBSERVATION-TEMPLATE.md",
@@ -1417,8 +1468,9 @@
     "historical_november_15_completed_sessions": 0,
     "current_research_document": "docs/redesign-2026-12-02/PR34-REVIEW.md",
     "documented_planned_title_attempts": 5,
-    "experimental_build_status": "Implementation underway",
-    "experimental_build_authorized_date_utc": "2026-12-02"
+    "experimental_build_status": "3 folios built",
+    "experimental_build_authorized_date_utc": "2026-12-02",
+    "experimental_ink_folios_built": 3
   },
   "progress_audit": {
     "date_utc": "2026-11-25",

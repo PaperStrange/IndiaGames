@@ -394,7 +394,8 @@
     "acceptance_criteria": [
       "Use freehand geometry to route water, protect a sprout and erase a moth passage; preserve recovery and original private product.",
       "Complete meaningful visible journeys and failure/recovery checks in en/ja/zh-Hans; test keyboard, touch and desktop/phone/tablet viewports without claiming physical-device qualification.",
-      "Publish exact committed build under a versioned development route; verify full inventory and deployed gameplay; preserve frozen baselines and human release gates."
+      "Publish exact committed build under a versioned development route; verify full inventory and deployed gameplay; preserve frozen baselines and human release gates.",
+      "Store a standalone next-agent handover prompt for this game on default main, including exact identities, tested scope, commands, unfinished work and release boundaries."
     ],
     "depends_on": [],
     "source_plan": "docs/games/toms-notebook/TODO.md",
@@ -403,6 +404,9 @@
     "technical_implementation_authorized": true,
     "authorization_date_utc": "2026-12-02",
     "plan_settled": true,
-    "progress_summary": "Implementation started after independent PR34 review. No public availability or gameplay success claimed yet."
+    "progress_summary": "Exact source/export and independent gameplay checks passed. Standalone handover prepared; dashboard publication and actual HTTPS checks remain before completion.",
+    "progress_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/README.md"
+    ]
   }
 ]
