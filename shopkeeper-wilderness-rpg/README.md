@@ -4,7 +4,9 @@ A little shop. A wild world. A complete single-player browser RPG demo: choose a
 
 **Source branch:** `shopkeeper-wilderness-rpg` · **Version:** 0.1.0 · **Audience:** private owner preview.
 
-The [approved implementation plan](docs/PLAN.md), [reference studies and video links](docs/RESEARCH.md), [art direction](docs/ART-DIRECTION.md), [systems contract](docs/CONTRACT.md), and [exact gameplay rules](docs/ENGINE-NOTES.md) accompany the source. [Verification](docs/VERIFICATION.md) records automated results and remaining delivery prerequisites. The [task ledger](tasks.json) distinguishes implementation from online availability.
+**Current preview status (December 3, 2026): stopped at the owner's request.** Port 3000 has no listening server. The Cloud preview port remains configured, but the game is unavailable there until the server is deliberately restarted.
+
+The [approved implementation plan](docs/PLAN.md), [reference studies and video links](docs/RESEARCH.md), [art direction](docs/ART-DIRECTION.md), [systems contract](docs/CONTRACT.md), and [exact gameplay rules](docs/ENGINE-NOTES.md) accompany the source. [Verification](docs/VERIFICATION.md) records automated results, delivery history, and remaining evaluation. The [task ledger](tasks.json) distinguishes implementation from online availability.
 
 ## Play locally or on the Cloud computer
 

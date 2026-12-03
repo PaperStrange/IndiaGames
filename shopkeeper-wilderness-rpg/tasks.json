@@ -5,7 +5,7 @@
   "approved_on": "2026-12-03",
   "updated_on": "2026-12-03",
   "audience": "owner-only private development demo",
-  "status_note": "Implementation, verification, approved plan upload and remote source-revision check complete. Private portal is configured and backing game serves; owner-authenticated playback is not independently observed.",
+  "status_note": "Implementation, automated verification baseline and approved plan upload complete. Preview stopped at the owner's request on 2026-12-03; port 3000 has no listener. HTTP preview configuration remains in place. Historical delivery checks, remaining coverage and unperformed human testing are recorded in docs/VERIFICATION.md and docs/PLAYTEST.md.",
   "tasks": [
     {
       "id": "BB01",
@@ -57,7 +57,7 @@
     {
       "id": "BB04",
       "title": "Verify rules, saves, complete journeys, and visual interaction",
-      "status": "completed",
+      "status": "automated_baseline_complete",
       "owner": "QA + root",
       "acceptance": [
         "Meaningful rule tests cover conservation, prices, consumption, seeds, gear, duplicate actions, return, defeat, and saves.",
@@ -67,12 +67,13 @@
       "evidence": [
         "docs/PLAYTEST.md",
         "docs/VERIFICATION.md"
-      ]
+      ],
+      "remaining": "The recorded 24 unit tests and 11 browser checks establish the automated baseline. PLAYTEST.md identifies acceptance criteria with partial coverage, further focused scenarios, and unperformed human and physical-device evaluation."
     },
     {
       "id": "BB05",
       "title": "Verify owner-only online preview",
-      "status": "configured_and_serving",
+      "status": "stopped_by_owner",
       "owner": "root",
       "acceptance": [
         "Server responds on 0.0.0.0:3000 at /shopkeeper-wilderness-rpg/.",
@@ -82,7 +83,7 @@
       "evidence": [
         "docs/VERIFICATION.md"
       ],
-      "dependency": "Owner enabled HTTP preview port 3000; backing app responds. Authenticated owner playback has not been observed."
+      "dependency": "Owner enabled HTTP preview port 3000 and the backing app previously responded. Server is now stopped at the owner's request; deliberate restart is required for playback. Authenticated owner playback has not been observed."
     },
     {
       "id": "BB06",

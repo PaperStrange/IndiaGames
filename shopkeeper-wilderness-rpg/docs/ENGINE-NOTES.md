@@ -27,8 +27,8 @@ The guardian appears after the third stage from day three onward. Its repeating 
 
 ## Persistence and determinism
 
-The current seed and Xorshift RNG value are both saved. Routes and blessing choices reproduce after save/resume. The action reducer is pure, clones only accepted commands, and rejects a stale `expectedRevision`. Rejected price offers are accepted commands with feedback but no resource transfer.
+The current seed and Xorshift RNG value are both saved. Routes and blessing choices reproduce after save/resume. The action reducer is pure, returns a new state only for accepted commands, and rejects a stale `expectedRevision`. Rejected price offers are accepted commands with feedback but no resource transfer.
 
-Every runtime enemy includes a shield count. Encounter metadata (`kind`, `resource`, `danger`, `counter`) and the reward's `guardian` flag are internal extensions to the minimal state contract. `validateState` checks both known IDs and nested numeric bounds. Equipment is permanent shop-bought equipment in this slice; expedition rewards are sale goods and temporary blessings.
+Every runtime enemy includes a shield count. Encounter metadata (`kind`, `resource`, `danger`, `counter`) and the reward's `guardian` flag are documented in [CONTRACT.md](CONTRACT.md). `validateState` checks known IDs, safe generated identifier syntax, and nested numeric bounds. Equipment is permanent shop-bought equipment in this slice; expedition rewards are sale goods and temporary blessings.
 
-An official release or enjoyment claim is outside the automated rule tests. The three-day goal and short-session duration remain playtest targets.
+The rule tests demonstrate a legal day-three victory for each profession with selected loadouts, and the [browser report](verification/browser-report.json) records an Apothecary UI victory on day three. These establish reachability for the tested journeys. Human difficulty, the 15–20-minute duration, enjoyment and official-release approval remain unverified; [PLAYTEST.md](PLAYTEST.md) records the remaining acceptance gaps.

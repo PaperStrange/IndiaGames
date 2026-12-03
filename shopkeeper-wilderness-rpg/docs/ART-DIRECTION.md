@@ -43,7 +43,9 @@ Ship only original SVG illustrations and original UI styling produced for this d
 
 The art library uses accessible SVG titles/labels and unique gradient/clip identifiers. The selected palette is parchment `#f0e6c6`, timber `#aa7148`, forest ink `#263f36`, leaf `#548461`, jade `#87b5a4`, brass `#d6ab5b`, terracotta `#a85132`, and plum `#6d6987`.
 
-**Executed art-side checks:** the illustration owner reported `node --check` passed and visually inspected four Chromium renders: shop with healer, forest, broker portrait, and Guardian. Temporary capture paths are `/tmp/briar-art-shop.png`, `/tmp/briar-art-forest.png`, `/tmp/briar-art-broker.png`, and `/tmp/briar-art-guardian.png`; these are local working evidence, not durable repository links. Full rendered-game integration, contrast checks, physical-device use, and human comprehension remain separate verification work.
+**Executed art-side checks:** the illustration owner reported `node --check` passed and visually inspected four Chromium renders: shop with healer, forest, broker portrait, and Guardian. Temporary capture paths are `/tmp/briar-art-shop.png`, `/tmp/briar-art-forest.png`, `/tmp/briar-art-broker.png`, and `/tmp/briar-art-guardian.png`; these are local working evidence, not durable repository links.
+
+**Rendered-game integration, December 3:** the full interface was inspected and the [browser suite passed 11 checks](verification/browser-report.json). Durable frames show [profession selection](verification/desktop-landing.png), [battle](verification/desktop-battle.png), [victory](verification/desktop-victory.png), and [900px trading](verification/touch-900-shop.png). The report separately records a 390px emulated-touch sale. These observations establish working rendering and the tested viewport flows; a systematic contrast/target-size audit, physical-device use and human visual comprehension remain unperformed. See [VERIFICATION.md](VERIFICATION.md) for integration corrections and [PLAYTEST.md](PLAYTEST.md) for coverage limits.
 
 ## Desktop, tablet, and readability
 
@@ -54,8 +56,8 @@ The art library uses accessible SVG titles/labels and unique gradient/clip ident
 - Support reduced motion; keep messages, HP/AP changes, and inventory totals available after transitions. Restoring a save or moving to the next customer should not leave focus on a removed element.
 - Use self-contained assets so a private preview remains functional without third-party image or font requests. Show loading/error feedback only when it helps the player act.
 
-## Acceptance evidence to capture
+## Acceptance evidence and remaining review
 
-Capture a real implementation frame for profession selection, a shop offer, a route choice, battle intentions, defeat recovery, and victory. Record viewport/input and whether each frame is from implementation or research. Confirm labels are legible, controls fit, and the primary action remains clear without motion. Record automated viewport results separately from a human's ability to understand the scene.
+The retained implementation frames above cover profession selection, a shop offer, battle intentions and victory. Route and defeat-recovery frames are not part of the committed screenshot selection. Future review should retain those states, record viewport/input, and verify the intended 44-pixel targets and contrast systematically. Keep implementation frames distinct from competitor research and automated viewport results distinct from a human's ability to understand the scene.
 
-Final visual delivery is assessed against the actual game, the implementation contract, and the owner's chosen style. “Illustrated,” “bright,” and “expressive” are design intentions until the assets and interface are reviewed; they are not proof of enjoyment or broad accessibility.
+Visual delivery is assessed against the actual game, the implementation contract, and the owner's chosen style. The original illustrations and integrated interface have received agent review; that review does not establish enjoyment, broad accessibility or human comprehension.

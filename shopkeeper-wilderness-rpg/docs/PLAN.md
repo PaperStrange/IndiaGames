@@ -2,6 +2,8 @@
 
 **Implementation approved: December 3, 2026.** This is the durable plan accompanying the demo source. Approval authorizes implementation and a private development preview; it is not a claim that the implementation, tests, human playtest, or publication is complete. See [tasks.json](../tasks.json) for delivery status, [CONTRACT.md](CONTRACT.md) for the implementation interface, and [PLAYTEST.md](PLAYTEST.md) for verification.
 
+**Current implementation record, December 3:** the prototype and automated baseline are uploaded; see [VERIFICATION.md](VERIFICATION.md) for the tested source and retained evidence, and [PLAYTEST.md](PLAYTEST.md) for precise coverage gaps. The owner has requested that the local preview server stop, and it is stopped. The approved scope below is preserved; human playtesting and official-release approval remain unperformed.
+
 ## Goal and approved decisions
 
 Build an original, single-player browser RPG that connects shop management with roguelike outdoor adventures. The first playable slice targets **15–20 minutes**, **desktop and tablet**, and **private access for the owner**. Use a bright illustrated fantasy world, expressive characters, and a counter-centered shop presentation. Probably Stolen informs the importance of customer interactions and occupations; its setting, characters, art, and assets are not game assets for this project.
