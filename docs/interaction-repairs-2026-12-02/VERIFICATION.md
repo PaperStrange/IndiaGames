@@ -1,6 +1,14 @@
 # Integrated verification
 
-The integrated runtime/data patch is `b368298aa97837d7d7aca9c8835c2686ecc98853`. All twelve inputs in the final local hub report match that commit exactly. This document records those results; it does not change the tested inputs.
+## Final December 2 checkpoint and December 3 resumption
+
+The final pre-pause integrated source was `ab7f3f48db8e53d022da5c26368d7710caf23ea3`. Its [independent review](../checkpoints/interaction-repairs-2026-12-02/MAIN-INDEPENDENT-REVIEW.md) and [hub report](../checkpoints/interaction-repairs-2026-12-02/hub-reviewed.json) supersede the earlier metadata check below. All twelve report inputs match that exact head. The result remains 4 viewport/mount groups, 8 additional scenarios and 7 static checks, with zero unexpected errors. Report SHA-256: `b0a4f4b99fa7480b3d26a0c608163ef7cf9a5171ec4ffb1fadbfb59be9d6cba1`.
+
+Corrections included the current Notebook input fingerprint, current milestone/README metadata, Vivid's tree identity and explicit premerge publication wording. Game export bytes did not change. Checkpoint-only commit `23ed1daddc02c5657fbd62ccc34058f1a2fdcb04` added seven evidence/restart files; its CI run 46857960267 passed. Independent restart review confirmed the saved identities before the [December 3 resumption](RESUME.md). Current PR references and dashboard metadata receive their own final delta review and hub verification; the exact reviewed head and subsequent deployment results are filed in [PR39](https://github.com/PaperStrange/IndiaGames/pull/39).
+
+## Earlier integrated check, preserved as history
+
+The earlier integrated runtime/data patch was `b368298aa97837d7d7aca9c8835c2686ecc98853`. All twelve inputs in that local hub report match that commit exactly. Its hashes do not cover the later metadata corrections or resumed publication references.
 
 | Check | Actual result |
 | --- | --- |
@@ -22,4 +30,4 @@ The first integrated overview exceeded the unchanged word budget (740 words). Mo
 
 A full-tree whitespace check flags existing shader whitespace in the exported Three.js chunk and a trailing space in Notebook's font license. Those files retain the exact tested upstream bytes. The authored-source/document check passes with standard CSV CRLF recognized; exports are checked through their complete hashes instead of being reformatted.
 
-Ordinary Chromium public navigation still fails certificate validation. No browser-security setting was changed. Final Pages/merged-source identity and normal-TLS public response verification are recorded in [PR38](https://github.com/PaperStrange/IndiaGames/pull/38) after deployment. Local gameplay plus public byte identity does not imply a newly observed live-browser or human journey.
+Ordinary Chromium public navigation failed certificate validation at the checkpoint. No browser-security setting was changed. Final Pages/merged-source identity and normal-TLS public response verification belong to the active [PR39](https://github.com/PaperStrange/IndiaGames/pull/39). Local gameplay plus public byte identity does not imply a newly observed live-browser or human journey.

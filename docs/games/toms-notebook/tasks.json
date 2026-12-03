@@ -494,7 +494,7 @@
     "human_participants_required": false,
     "completion_evidence": [
       "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/docs/gamejam/interaction-repairs-2026-12-02/README.md",
-      "https://github.com/PaperStrange/IndiaGames/pull/38"
+      "https://github.com/PaperStrange/IndiaGames/pull/39"
     ],
     "focus": "Reproducible interaction repairs before fresh observations",
     "completion_note": "Rerendering after toolbar and preference actions dropped keyboard focus. Semantic restoration and visible navigation targets preserve continuity through Undo, folios and the gallery. Human-observation tasks remain unchanged."

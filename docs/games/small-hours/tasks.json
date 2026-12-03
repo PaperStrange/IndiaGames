@@ -805,7 +805,7 @@
     "human_participants_required": false,
     "completion_evidence": [
       "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/docs/gamejam/interaction-repairs-2026-12-02/README.md",
-      "https://github.com/PaperStrange/IndiaGames/pull/38"
+      "https://github.com/PaperStrange/IndiaGames/pull/39"
     ],
     "focus": "Reproducible interaction repairs before fresh observations",
     "completion_note": "A rare synthetic clipboard input could create an SVG that an XML parser rejected. Serialization now removes XML-invalid code points while preserving valid Unicode and the visible writing. Human-observation tasks remain unchanged."

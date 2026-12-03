@@ -10,7 +10,7 @@ Original lost keyboard focus after an action or left it on a hidden Continue con
 - [Source reproduction, commands and checks](https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/docs/gamejam/interaction-repairs-2026-12-02/README.md) · [portable build manifest](../interaction-repairs-2026-12-02/builds/thirteenth-bell-0.3.1.json) · [independent review and publication record](../interaction-repairs-2026-12-02/README.md).
 - Use the [patch build registry and human handoff](../interaction-repairs-2026-12-02/HUMAN-HANDOFF.md). The previous downloadable packet still identifies older comparison bytes; do not transfer results silently.
 
-Fetch and inspect newer remote changes first. Resume from this checkpoint for current code; use the dated baseline instructions below only when reproducing the previous version. The runtime change is a demonstrated defect repair, not selection of the larger gameplay alternatives. Fresh player observations, fluent en/ja/zh-Hans review, actual devices and independent official approval remain pending. See [PR38](https://github.com/PaperStrange/IndiaGames/pull/38).
+Fetch and inspect newer remote changes first. Resume from this checkpoint for current code; use the dated baseline instructions below only when reproducing the previous version. The runtime change is a demonstrated defect repair, not selection of the larger gameplay alternatives. Fresh player observations, fluent en/ja/zh-Hans review, actual devices and independent official approval remain pending. See [PR39](https://github.com/PaperStrange/IndiaGames/pull/39).
 
 ## Preserved baseline delivery and research handover
 

@@ -4,7 +4,7 @@
 
 ## Interaction repair previews · December 2
 
-[PR38](https://github.com/PaperStrange/IndiaGames/pull/38) delivers three 0.3.1 patches and Notebook 0.2.1, the accessibility filter repair and updated standalone handovers. [Sprint evidence](interaction-repairs-2026-12-02/README.md) separates local browser checks from actual public byte verification. The final reviewed head, CI, Pages source and readback are recorded in PR38. Existing development previews and the prior human packet retain their bytes; no official release or governance policy is promoted.
+[PR39](https://github.com/PaperStrange/IndiaGames/pull/39) delivers three 0.3.1 patches and Notebook 0.2.1, the accessibility filter repair and updated standalone handovers. [Sprint evidence](interaction-repairs-2026-12-02/README.md) separates local browser checks from actual public byte verification. The final reviewed head, CI, Pages source and readback are recorded in PR39. Existing development previews and the prior human packet retain their bytes; no official release or governance policy is promoted.
 
 ## Next-iteration documentation and dashboard · December 2
 

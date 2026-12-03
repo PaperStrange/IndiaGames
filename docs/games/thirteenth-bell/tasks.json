@@ -878,7 +878,7 @@
     "human_participants_required": false,
     "completion_evidence": [
       "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/docs/gamejam/interaction-repairs-2026-12-02/README.md",
-      "https://github.com/PaperStrange/IndiaGames/pull/38"
+      "https://github.com/PaperStrange/IndiaGames/pull/39"
     ],
     "focus": "Reproducible interaction repairs before fresh observations",
     "completion_note": "Original lost keyboard focus after an action or left it on a hidden Continue control. Results and ordinary map returns now receive logical focus. Human-observation tasks remain unchanged."

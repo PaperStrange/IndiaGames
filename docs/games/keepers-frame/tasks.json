@@ -1063,7 +1063,7 @@
     "human_participants_required": false,
     "completion_evidence": [
       "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/docs/gamejam/interaction-repairs-2026-12-02/README.md",
-      "https://github.com/PaperStrange/IndiaGames/pull/38"
+      "https://github.com/PaperStrange/IndiaGames/pull/39"
     ],
     "focus": "Reproducible interaction repairs before fresh observations",
     "completion_note": "Mara’s visitor marker could obscure and intercept a placement button at narrow widths. Its labelled annotation and stage layout now leave controls reachable. Human-observation tasks remain unchanged."

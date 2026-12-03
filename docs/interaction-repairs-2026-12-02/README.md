@@ -17,7 +17,7 @@ The [settled sprint plan](PLAN.md) permits bounded fixes for directly reproduced
 | Vivid | 74 unit, 7 export/version guards, 16 broad, 3 stage and 13 locale journeys; 18 layout groups / 396 observations | [Old-build failure plus 6 locale/width cases, revision/reload/resize and visual inspection](VIVID-INDEPENDENT-REVIEW.md) |
 | Bell | Node/Python contracts, 6 keyboard locale/mode journeys, 17 Square scenarios and localized ending/restart groups | [6 additional narrow keyboard journeys and independent rebuild](BELL-INDEPENDENT-REVIEW.md) |
 | Notebook | 7 unit, 6 export tests and 23 browser cases / 332 assertions | [3 additional localized keyboard journeys and independent compile](NOTEBOOK-INDEPENDENT-REVIEW.md) |
-| Dashboard | Explicit alias grouping retains raw task labels and unrelated disciplines | [Reproduction and first full hub suite](HUB-QA.md); final integrated checks recorded in PR38 |
+| Dashboard | Explicit alias grouping retains raw task labels and unrelated disciplines | [Reproduction and first full hub suite](HUB-QA.md); final integrated checks recorded in PR39 |
 
 Negative controls on the old builds retain the demonstrated failures. Initial observer failures and environment limitations remain in the owning evidence, including an ambiguous hidden-button selector, a subpixel visibility assertion, a stale expected-version assertion and restricted subprocess execution. They are not silently counted as passing game checks.
 
@@ -27,7 +27,7 @@ The ordinary Chromium public navigation check failed with `ERR_CERT_AUTHORITY_IN
 
 ## Publication and next step
 
-This is a premerge snapshot; public readback is pending. [PR38](https://github.com/PaperStrange/IndiaGames/pull/38) is the record for the exact reviewed head, CI, merged revision, Pages deployment and subsequent public-file readback. Those dated results are authoritative for publication; a local pass or source push alone is not a hosted gameplay check. Source manifests preserve the previous public verification under `pre_interaction_repairs`, rather than carrying old gameplay results onto new bytes.
+This is a premerge snapshot; public readback is pending. [PR39](https://github.com/PaperStrange/IndiaGames/pull/39) is the record for the exact reviewed head, CI, merged revision, Pages deployment and subsequent public-file readback. Those dated results are authoritative for publication; a local pass or source push alone is not a hosted gameplay check. Source manifests preserve the previous public verification under `pre_interaction_repairs`, rather than carrying old gameplay results onto new bytes.
 
 Use the [current-build human handoff](HUMAN-HANDOFF.md) and [build registry](builds.csv) with the existing short session form. The old downloadable packet remains byte-identical and identifies the old comparison builds. Start with one available record; all four substantial gameplay choices and fresh-observation tasks remain open. Official release still requires all three fluent language reviews, actual desktop/phone/tablet evidence, applicable human criteria and independent approval. No replacement launch date is assigned.
 

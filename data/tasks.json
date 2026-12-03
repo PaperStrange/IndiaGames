@@ -18,7 +18,7 @@
       "qa_status": "patch_export_chromium_verified_human_pending",
       "candidate_version": null,
       "candidate_status": "not_staged_pilot_decision_required",
-      "milestone_status_label": "Patch checked locally · publication pending",
+      "milestone_status_label": "Patch checks complete",
       "pilot_packet": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/README.md",
       "human_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/e94aa04273e581d1a27ade1988fe6d422b6111ec/docs/gamejam/launch-2026-11-20/README.md",
       "human_staffing": "Accepted handoff/results, fluent reviewers, physical-device configurations and session appointments remain pending.",
@@ -32,7 +32,7 @@
       "qa_status": "patch_export_chromium_verified_human_pending",
       "candidate_version": "0.1.4",
       "candidate_status": "staged_awaiting_human_validation",
-      "milestone_status_label": "Patch checked locally · publication pending",
+      "milestone_status_label": "Patch checks complete",
       "pilot_packet": "https://github.com/PaperStrange/IndiaGames/blob/3d64c918f070f65fc7aa0d9d5ca444ca7928bb2c/docs/gamejam/maintenance-2026-11-06/HUMAN-HANDOFF.md",
       "human_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/3d64c918f070f65fc7aa0d9d5ca444ca7928bb2c/docs/gamejam/maintenance-2026-11-06/HUMAN-HANDOFF.md",
       "human_staffing": "Accepted handoff/results, fluent reviewers, physical-device configurations and session appointments remain pending.",
@@ -46,7 +46,7 @@
       "qa_status": "patch_export_chromium_verified_human_pending",
       "candidate_version": "0.1.0",
       "candidate_status": "staged_awaiting_human_validation",
-      "milestone_status_label": "Patch checked locally · publication pending",
+      "milestone_status_label": "Patch checks complete",
       "pilot_packet": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/README.md",
       "human_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/56eec3e7d96410492ad70bf39b5eb5ae003feec8/docs/gamejam/launch-2026-11-20/README.md",
       "human_staffing": "Accepted handoff/results, fluent reviewers, physical-device configurations and session appointments remain pending.",
@@ -60,7 +60,7 @@
       "qa_status": "patch_export_chromium_verified_human_pending",
       "candidate_version": null,
       "candidate_status": "not_staged_protocol_review_required",
-      "milestone_status_label": "Patch checked locally · publication pending",
+      "milestone_status_label": "Patch checks complete",
       "pilot_packet": null,
       "human_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/four-game-release-2026-11-14/HUMAN-HANDOFF.md",
       "human_staffing": "Six additional fresh solo players remain proposed. Redesign requires a fitting reviewed protocol and new exact-build evidence; 0.1.0 draft criteria are not automatically transferable.",
@@ -72,7 +72,7 @@
   "source_manifest": "source-manifest.json",
   "readiness": {
     "date_utc": "2026-12-02",
-    "status": "interaction_patches_locally_verified_public_readback_pending",
+    "status": "four_patch_previews_prepared_human_pending",
     "document": "docs/interaction-repairs-2026-12-02/README.md",
     "issues_document": "docs/iteration-2026-11-06/README.md#issue-dispositions",
     "shared_blockers": [
@@ -230,7 +230,7 @@
         "publication_evidence": "docs/redesign-2026-12-02/PUBLICATION.md"
       }
     ],
-    "delivery_note": "Public verification: PR38. Human observations pending.",
+    "delivery_note": "Public verification: PR39. Human observations pending.",
     "status_checked_at": "2026-11-14T09:46:45.289050+00:00",
     "dashboard_publication_authorization": {
       "date_utc": "2026-11-06",
@@ -1188,7 +1188,7 @@
       "human_participants_required": false,
       "completion_evidence": [
         "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/docs/gamejam/interaction-repairs-2026-12-02/README.md",
-        "https://github.com/PaperStrange/IndiaGames/pull/38"
+        "https://github.com/PaperStrange/IndiaGames/pull/39"
       ],
       "focus": "Reproducible interaction repairs before fresh observations",
       "completion_note": "A rare synthetic clipboard input could create an SVG that an XML parser rejected. Serialization now removes XML-invalid code points while preserving valid Unicode and the visible writing. Human-observation tasks remain unchanged."
@@ -2257,7 +2257,7 @@
       "human_participants_required": false,
       "completion_evidence": [
         "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/docs/gamejam/interaction-repairs-2026-12-02/README.md",
-        "https://github.com/PaperStrange/IndiaGames/pull/38"
+        "https://github.com/PaperStrange/IndiaGames/pull/39"
       ],
       "focus": "Reproducible interaction repairs before fresh observations",
       "completion_note": "Mara’s visitor marker could obscure and intercept a placement button at narrow widths. Its labelled annotation and stage layout now leave controls reachable. Human-observation tasks remain unchanged."
@@ -3141,7 +3141,7 @@
       "human_participants_required": false,
       "completion_evidence": [
         "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/docs/gamejam/interaction-repairs-2026-12-02/README.md",
-        "https://github.com/PaperStrange/IndiaGames/pull/38"
+        "https://github.com/PaperStrange/IndiaGames/pull/39"
       ],
       "focus": "Reproducible interaction repairs before fresh observations",
       "completion_note": "Original lost keyboard focus after an action or left it on a hidden Continue control. Results and ordinary map returns now receive logical focus. Human-observation tasks remain unchanged."
@@ -3641,7 +3641,7 @@
       "human_participants_required": false,
       "completion_evidence": [
         "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/docs/gamejam/interaction-repairs-2026-12-02/README.md",
-        "https://github.com/PaperStrange/IndiaGames/pull/38"
+        "https://github.com/PaperStrange/IndiaGames/pull/39"
       ],
       "focus": "Reproducible interaction repairs before fresh observations",
       "completion_note": "Rerendering after toolbar and preference actions dropped keyboard focus. Semantic restoration and visible navigation targets preserve continuity through Undo, folios and the gallery. Human-observation tasks remain unchanged."
