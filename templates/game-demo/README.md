@@ -10,6 +10,7 @@ Copy this folder into a new game's documentation, keep one implementation branch
 | [02 · Player journey](02-PLAYER-JOURNEY.md) | What a person actually does, understands and experiences from entry through stopping/return |
 | [03 · Systems contract](03-SYSTEMS-CONTRACT.md) | State, choices, consequences, persistence and interfaces the team can build independently |
 | [04 · Art and UX](04-ART-UX.md) | How composition, objects, motion and sound communicate playable information |
+| [Art resource record](ART-ASSET-RECORD.json) | Source, rights, editable master, derivatives, export cost and state coverage for each resource |
 | [05 · Evidence and competitors](05-EVIDENCE.md) | What was tested, what remains a hypothesis and whether comparisons cover different experiences |
 | [06 · Playtest protocol](06-PLAYTEST.md) | A neutral session that can contradict the design hypothesis |
 | [06A · Human session record](06A-HUMAN-SESSION.md) | Blank firsthand journey, assistance, metric evidence and device record; copy privately for each actual session |

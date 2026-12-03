@@ -1067,5 +1067,30 @@
     ],
     "focus": "Reproducible interaction repairs before fresh observations",
     "completion_note": "Mara’s visitor marker could obscure and intercept a placement button at narrow widths. Its labelled annotation and stage layout now leave controls reachable. Human-observation tasks remain unchanged."
+  },
+  {
+    "id": "KF-38",
+    "lane": "vivid",
+    "perspective": "UI / art / accessibility",
+    "priority": "P1",
+    "status": "proposed",
+    "owner_role": "Game UI/art designer + asset curator + integrator; independent QA",
+    "title": "Build one evidence-led Vivid UI and art slice",
+    "deliverable": "Two state-board alternatives, a justified selection, tracked editable assets and one verified immutable visual slice.",
+    "acceptance_criteria": [
+      "Use the December 3 audit and compare inhabited dioramas or character-specific working surfaces; prepare goal/action/consequence/recovery states before runtime coding.",
+      "Keep stage labels readable and distinguish aim/send, arrange/rehearse/open and each character’s consequence.",
+      "Catalog introduced and modified assets with source/rights evidence, derivative hashes, ownership roles and export mappings; unresolved new third-party assets stay out of the build.",
+      "Use findings from KF-36 to select a larger direction; preparation and reproduced defect investigation may proceed earlier. Record competing explanations and reject/retain options.",
+      "Verify en/ja/zh-Hans, narrow/tablet/desktop layouts, enlarged text, keyboard/touch, non-color and reduced-motion feedback, and declared performance costs; keep actual-device and fluent-human findings separate.",
+      "Independently review and publish a new immutable development version with current capture provenance and handover. Preserve previous versions, current human gates and master staging."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/games/keepers-frame/TODO.md",
+    "human_participants_required": true,
+    "completion_evidence": [],
+    "authorization_date_utc": "2026-12-03",
+    "plan_settled": true,
+    "progress_summary": "Audit and sourcing plan filed. Design boards, direction selection and implementation remain pending; KF-36 continues to own fresh human observations."
   }
 ]

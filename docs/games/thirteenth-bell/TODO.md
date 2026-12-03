@@ -1,5 +1,9 @@
 # The Thirteenth Bell — Mina-route experiment and human handoff
 
+## UI and art milestone · December 3
+
+**TB-30: proposed; audit delivered, visual slice not implemented.** [Per-game brief](../../ui-art-2026-12-03/thirteenth-bell.md) compares **town instrument or witnessed crossing**. Make planned costs, remembered causes and changed states readable without spoiling unwitnessed results. Prepare two state boards and collect traceable assets now; select a larger direction against fresh evidence before runtime implementation. [Sequence and checks](../../ui-art-2026-12-03/PLAN.md) · [Asset catalog and governance](../../ui-art-2026-12-03/ASSETS.md). Existing human card TB-28 and official release gates remain open; no new launch date or completed art production is claimed.
+
 ## Next iteration / TBD · December 2
 
 **TB-27: preparation complete. TB-28: fresh human observations unbooked.** The [authorized plan](../../next-iteration-2026-12-02/PLAN.md) now focuses on causal learning and deliberate planning. Prepare 3–5 formative sessions, start with the first available record, and keep official cohorts separate. [Pinned findings](https://github.com/PaperStrange/IndiaGames/blob/868bcfbd939a24740b2817e6da46138bcfc6884f/docs/gamejam/next-iteration-2026-12-02/README.md) and [alternatives](https://github.com/PaperStrange/IndiaGames/blob/868bcfbd939a24740b2817e6da46138bcfc6884f/docs/gamejam/next-iteration-2026-12-02/DECISION.md) are reviewed. The next gameplay change, accepted human owners/dates and a revised launch date remain TBD. See the [standalone handover](../../handover/thirteenth-bell.md) for the complete sequence. The development delivery below remains completed; its current version is preserved for comparison.

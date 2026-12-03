@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "type": "versioned development snapshot; coding-agent assignments are explicit, human staffing is not implied",
-  "snapshot_date_utc": "2026-12-02",
+  "snapshot_date_utc": "2026-12-03",
   "plan_date_utc": "2026-11-15",
   "demo_qa_date_utc_by_lane": {
     "memorable": "2026-12-02",
@@ -1194,6 +1194,31 @@
       "completion_note": "A rare synthetic clipboard input could create an SVG that an XML parser rejected. Serialization now removes XML-invalid code points while preserving valid Unicode and the visible writing. Human-observation tasks remain unchanged."
     },
     {
+      "id": "SH-31",
+      "lane": "memorable",
+      "perspective": "UI / art / accessibility",
+      "priority": "P1",
+      "status": "proposed",
+      "owner_role": "Game UI/art designer + asset curator + integrator; independent QA",
+      "title": "Build one evidence-led Small Hours UI and art slice",
+      "deliverable": "Two state-board alternatives, a justified selection, tracked editable assets and one verified immutable visual slice.",
+      "acceptance_criteria": [
+        "Use the December 3 audit and compare paired paper construction or miniature exhibit; prepare goal/action/consequence/recovery states before runtime coding.",
+        "Preserve both contributions through test, revision and the shared keepsake.",
+        "Catalog introduced and modified assets with source/rights evidence, derivative hashes, ownership roles and export mappings; unresolved new third-party assets stay out of the build.",
+        "Use findings from SH-29 to select a larger direction; preparation and reproduced defect investigation may proceed earlier. Record competing explanations and reject/retain options.",
+        "Verify en/ja/zh-Hans, narrow/tablet/desktop layouts, enlarged text, keyboard/touch, non-color and reduced-motion feedback, and declared performance costs; keep actual-device and fluent-human findings separate.",
+        "Independently review and publish a new immutable development version with current capture provenance and handover. Preserve previous versions, current human gates and master staging."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/games/small-hours/TODO.md",
+      "human_participants_required": true,
+      "completion_evidence": [],
+      "authorization_date_utc": "2026-12-03",
+      "plan_settled": true,
+      "progress_summary": "Audit and sourcing plan filed. Design boards, direction selection and implementation remain pending; SH-29 continues to own fresh human observations."
+    },
+    {
       "id": "KF-01",
       "perspective": "Game design",
       "priority": "P0",
@@ -2263,6 +2288,31 @@
       "completion_note": "Mara’s visitor marker could obscure and intercept a placement button at narrow widths. Its labelled annotation and stage layout now leave controls reachable. Human-observation tasks remain unchanged."
     },
     {
+      "id": "KF-38",
+      "lane": "vivid",
+      "perspective": "UI / art / accessibility",
+      "priority": "P1",
+      "status": "proposed",
+      "owner_role": "Game UI/art designer + asset curator + integrator; independent QA",
+      "title": "Build one evidence-led Vivid UI and art slice",
+      "deliverable": "Two state-board alternatives, a justified selection, tracked editable assets and one verified immutable visual slice.",
+      "acceptance_criteria": [
+        "Use the December 3 audit and compare inhabited dioramas or character-specific working surfaces; prepare goal/action/consequence/recovery states before runtime coding.",
+        "Keep stage labels readable and distinguish aim/send, arrange/rehearse/open and each character’s consequence.",
+        "Catalog introduced and modified assets with source/rights evidence, derivative hashes, ownership roles and export mappings; unresolved new third-party assets stay out of the build.",
+        "Use findings from KF-36 to select a larger direction; preparation and reproduced defect investigation may proceed earlier. Record competing explanations and reject/retain options.",
+        "Verify en/ja/zh-Hans, narrow/tablet/desktop layouts, enlarged text, keyboard/touch, non-color and reduced-motion feedback, and declared performance costs; keep actual-device and fluent-human findings separate.",
+        "Independently review and publish a new immutable development version with current capture provenance and handover. Preserve previous versions, current human gates and master staging."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/games/keepers-frame/TODO.md",
+      "human_participants_required": true,
+      "completion_evidence": [],
+      "authorization_date_utc": "2026-12-03",
+      "plan_settled": true,
+      "progress_summary": "Audit and sourcing plan filed. Design boards, direction selection and implementation remain pending; KF-36 continues to own fresh human observations."
+    },
+    {
       "id": "TB-01",
       "lane": "bell",
       "perspective": "Research",
@@ -3147,6 +3197,31 @@
       "completion_note": "Original lost keyboard focus after an action or left it on a hidden Continue control. Results and ordinary map returns now receive logical focus. Human-observation tasks remain unchanged."
     },
     {
+      "id": "TB-30",
+      "lane": "bell",
+      "perspective": "UI / art / accessibility",
+      "priority": "P1",
+      "status": "proposed",
+      "owner_role": "Game UI/art designer + asset curator + integrator; independent QA",
+      "title": "Build one evidence-led Bell UI and art slice",
+      "deliverable": "Two state-board alternatives, a justified selection, tracked editable assets and one verified immutable visual slice.",
+      "acceptance_criteria": [
+        "Use the December 3 audit and compare town instrument or witnessed crossing; prepare goal/action/consequence/recovery states before runtime coding.",
+        "Make planned costs, remembered causes and changed states readable without spoiling unwitnessed results.",
+        "Catalog introduced and modified assets with source/rights evidence, derivative hashes, ownership roles and export mappings; unresolved new third-party assets stay out of the build.",
+        "Use findings from TB-28 to select a larger direction; preparation and reproduced defect investigation may proceed earlier. Record competing explanations and reject/retain options.",
+        "Verify en/ja/zh-Hans, narrow/tablet/desktop layouts, enlarged text, keyboard/touch, non-color and reduced-motion feedback, and declared performance costs; keep actual-device and fluent-human findings separate.",
+        "Independently review and publish a new immutable development version with current capture provenance and handover. Preserve previous versions, current human gates and master staging."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/games/thirteenth-bell/TODO.md",
+      "human_participants_required": true,
+      "completion_evidence": [],
+      "authorization_date_utc": "2026-12-03",
+      "plan_settled": true,
+      "progress_summary": "Audit and sourcing plan filed. Design boards, direction selection and implementation remain pending; TB-28 continues to own fresh human observations."
+    },
+    {
       "id": "TN-01",
       "lane": "notebook",
       "perspective": "Research",
@@ -3645,6 +3720,31 @@
       ],
       "focus": "Reproducible interaction repairs before fresh observations",
       "completion_note": "Rerendering after toolbar and preference actions dropped keyboard focus. Semantic restoration and visible navigation targets preserve continuity through Undo, folios and the gallery. Human-observation tasks remain unchanged."
+    },
+    {
+      "id": "TN-19",
+      "lane": "notebook",
+      "perspective": "UI / art / accessibility",
+      "priority": "P1",
+      "status": "proposed",
+      "owner_role": "Game UI/art designer + asset curator + integrator; independent QA",
+      "title": "Build one evidence-led Notebook UI and art slice",
+      "deliverable": "Two state-board alternatives, a justified selection, tracked editable assets and one verified immutable visual slice.",
+      "acceptance_criteria": [
+        "Use the December 3 audit and compare living field sheet or conservation sheet; prepare goal/action/consequence/recovery states before runtime coding.",
+        "Keep ink, failure contact and local repair legible; separate the game from the original notebook product.",
+        "Catalog introduced and modified assets with source/rights evidence, derivative hashes, ownership roles and export mappings; unresolved new third-party assets stay out of the build.",
+        "Use findings from TN-17 to select a larger direction; preparation and reproduced defect investigation may proceed earlier. Record competing explanations and reject/retain options.",
+        "Verify en/ja/zh-Hans, narrow/tablet/desktop layouts, enlarged text, keyboard/touch, non-color and reduced-motion feedback, and declared performance costs; keep actual-device and fluent-human findings separate.",
+        "Independently review and publish a new immutable development version with current capture provenance and handover. Preserve previous versions, current human gates and master staging."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/games/toms-notebook/TODO.md",
+      "human_participants_required": true,
+      "completion_evidence": [],
+      "authorization_date_utc": "2026-12-03",
+      "plan_settled": true,
+      "progress_summary": "Audit and sourcing plan filed. Design boards, direction selection and implementation remain pending; TN-17 continues to own fresh human observations."
     }
   ]
 }

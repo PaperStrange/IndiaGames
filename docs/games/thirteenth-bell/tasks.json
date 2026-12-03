@@ -882,5 +882,30 @@
     ],
     "focus": "Reproducible interaction repairs before fresh observations",
     "completion_note": "Original lost keyboard focus after an action or left it on a hidden Continue control. Results and ordinary map returns now receive logical focus. Human-observation tasks remain unchanged."
+  },
+  {
+    "id": "TB-30",
+    "lane": "bell",
+    "perspective": "UI / art / accessibility",
+    "priority": "P1",
+    "status": "proposed",
+    "owner_role": "Game UI/art designer + asset curator + integrator; independent QA",
+    "title": "Build one evidence-led Bell UI and art slice",
+    "deliverable": "Two state-board alternatives, a justified selection, tracked editable assets and one verified immutable visual slice.",
+    "acceptance_criteria": [
+      "Use the December 3 audit and compare town instrument or witnessed crossing; prepare goal/action/consequence/recovery states before runtime coding.",
+      "Make planned costs, remembered causes and changed states readable without spoiling unwitnessed results.",
+      "Catalog introduced and modified assets with source/rights evidence, derivative hashes, ownership roles and export mappings; unresolved new third-party assets stay out of the build.",
+      "Use findings from TB-28 to select a larger direction; preparation and reproduced defect investigation may proceed earlier. Record competing explanations and reject/retain options.",
+      "Verify en/ja/zh-Hans, narrow/tablet/desktop layouts, enlarged text, keyboard/touch, non-color and reduced-motion feedback, and declared performance costs; keep actual-device and fluent-human findings separate.",
+      "Independently review and publish a new immutable development version with current capture provenance and handover. Preserve previous versions, current human gates and master staging."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/games/thirteenth-bell/TODO.md",
+    "human_participants_required": true,
+    "completion_evidence": [],
+    "authorization_date_utc": "2026-12-03",
+    "plan_settled": true,
+    "progress_summary": "Audit and sourcing plan filed. Design boards, direction selection and implementation remain pending; TB-28 continues to own fresh human observations."
   }
 ]

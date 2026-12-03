@@ -1,5 +1,11 @@
 # Continue Tom’s Notebook: The Margin Garden
 
+## Next milestone: UI and art · December 3, 2026
+
+Read the [game-specific brief](../ui-art-2026-12-03/toms-notebook.md), [execution sequence](../ui-art-2026-12-03/PLAN.md) and [asset catalog](../ui-art-2026-12-03/ASSETS.md) before further design work. The source/capture audit is complete; **TN-19 is proposed**, with design boards, selection and runtime work still pending. Compare **living field sheet or conservation sheet**. Keep ink, failure contact and local repair legible; separate the game from the original notebook product.
+
+Prepare the alternatives and resource records on this game's owning branch; keep shared plans/catalog indexes on main. Each resource needs an editable source, origin/rights evidence, owner role, derivative/export hash and actual state usage. Distinguish references from shipping assets. Select one bounded visual slice against current observations, then verify all three languages, enlarged/narrow layouts, keyboard/touch, fallback and measured art cost. Publish only a new immutable version after independent review. TN-17 still owns fresh human observations; no appearance, fun, fluent-language, actual-device or official-release approval is inferred from this audit. Current playable identity follows below.
+
 ## Current patch checkpoint · December 2, 2026
 
 Rerendering after toolbar and preference actions dropped keyboard focus. Semantic restoration and visible navigation targets preserve continuity through Undo, folios and the gallery.

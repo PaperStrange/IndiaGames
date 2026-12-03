@@ -1,5 +1,11 @@
 # Vivid — standalone next-agent handover prompt
 
+## Next milestone: UI and art · December 3, 2026
+
+Read the [game-specific brief](../ui-art-2026-12-03/keepers-frame.md), [execution sequence](../ui-art-2026-12-03/PLAN.md) and [asset catalog](../ui-art-2026-12-03/ASSETS.md) before further design work. The source/capture audit is complete; **KF-38 is proposed**, with design boards, selection and runtime work still pending. Compare **inhabited dioramas or character-specific working surfaces**. Keep stage labels readable and distinguish aim/send, arrange/rehearse/open and each character’s consequence.
+
+Prepare the alternatives and resource records on this game's owning branch; keep shared plans/catalog indexes on main. Each resource needs an editable source, origin/rights evidence, owner role, derivative/export hash and actual state usage. Distinguish references from shipping assets. Select one bounded visual slice against current observations, then verify all three languages, enlarged/narrow layouts, keyboard/touch, fallback and measured art cost. Publish only a new immutable version after independent review. KF-36 still owns fresh human observations; no appearance, fun, fluent-language, actual-device or official-release approval is inferred from this audit. Current playable identity follows below.
+
 ## Current patch checkpoint · December 2, 2026
 
 Mara’s visitor marker could obscure and intercept a placement button at narrow widths. Its labelled annotation and stage layout now leave controls reachable.
