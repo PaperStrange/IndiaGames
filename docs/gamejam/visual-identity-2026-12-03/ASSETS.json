@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-03",
+  "game": "small-hours",
+  "study_kind": "scripted_visual_identity_study_not_game_build",
+  "source_branch": "memorable-moments-game",
+  "source_directory": "docs/gamejam/visual-identity-2026-12-03",
+  "source_commit": null,
+  "baseline_ref": "9e8f4cabd04535ceaa0369ac15098ea852cc0123",
+  "baseline_version": "0.3.1",
+  "derived_from_study_ref": "2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa",
+  "baseline_semantic_sources": [
+    "https://github.com/PaperStrange/IndiaGames/blob/9e8f4cabd04535ceaa0369ac15098ea852cc0123/memorable-moments-game/play/state.js",
+    "https://github.com/PaperStrange/IndiaGames/blob/9e8f4cabd04535ceaa0369ac15098ea852cc0123/memorable-moments-game/play/messages.js",
+    "https://github.com/PaperStrange/IndiaGames/blob/9e8f4cabd04535ceaa0369ac15098ea852cc0123/memorable-moments-game/play/views.js"
+  ],
+  "creator": "Codex coding agent /root/boards_small_hours; not a named human artist",
+  "owner_role": "Small Hours game UI/art maintainer; human custodian not assigned",
+  "files": {
+    "index.html": {
+      "path": "index.html",
+      "bytes": 4982,
+      "sha256": "2bb662aa8cbc696d75779ac9cc40b6f862c6ecd4f2b018999b66357ff92918e0"
+    },
+    "styles.css": {
+      "path": "styles.css",
+      "bytes": 8788,
+      "sha256": "c52f3fa43d9b094bc48dc01c68b1103e0f80be2e37a95f7d299f9f27ee8ca210"
+    },
+    "board.js": {
+      "path": "board.js",
+      "bytes": 21376,
+      "sha256": "029bd569b975f07e8243d2451c5f3d5c99440351908f0a0dc47bccaf57e67900"
+    },
+    "favicon.svg": {
+      "path": "favicon.svg",
+      "bytes": 301,
+      "sha256": "3cc11fe38f0f7294deeff290a39651beeb56af60b2d66f1b4e868cf0e0607658"
+    }
+  },
+  "critical_path_bytes": 35447,
+  "critical_path_scope": "Complete HTML/CSS/JS/favicon bytes including code and draft copy; not network-compressed or decoded-memory measurement.",
+  "additional_external_resources": [],
+  "resources": [
+    {
+      "id": "sh-identity-museum-scene",
+      "kind": "authored_svg_group",
+      "source_path": "board.js",
+      "editable_entry": "artwork()",
+      "view_box": "0 0 800 400",
+      "role": "Equal blue/coral paper contributions, visitor, lantern light and bridge proposal/retest; six prepared states",
+      "origin": "New geometry authored as source code by the Small Hours study agent on 2026-12-03. No image-generation service, external image or game screenshot used.",
+      "derivation": "Museum over/beside semantics and localized state copy derive from existing source and the old concept study; newly authored geometry does not depict arbitrary free-text objects.",
+      "rights_status": "Owner-authorized project-authored work. No new general external-reuse license granted.",
+      "critical_labels": "State, actor, object and outcome meaning is repeated in localized HTML. A/B letters in decorative SVG are redundant.",
+      "per_file_hash": "See files.board.js; group has no independent asset file."
+    },
+    {
+      "id": "sh-identity-paired-material",
+      "kind": "authored_css_and_svg_group",
+      "source_path": "styles.css + board.js",
+      "role": "White construction surface, saturated clear blue and poppy coral, equal contribution strips, distinct paper edges, bold joins, heavy sans hierarchy",
+      "origin": "New CSS/SVG presentation replacing previous serif/cream/green/cabinet directions. No imported texture, photo or font.",
+      "rights_status": "Owner-authorized project-authored work; external reuse terms unspecified.",
+      "per_file_hash": "See files.styles.css and files.board.js."
+    },
+    {
+      "id": "sh-identity-favicon",
+      "kind": "file",
+      "source_path": "favicon.svg",
+      "role": "Two saturated paper parts meet on white",
+      "origin": "New source-authored vector, 2026-12-03",
+      "rights_status": "Project-authored; external reuse terms unspecified.",
+      "dimensions_or_view_box": "0 0 64 64",
+      "bytes": 301,
+      "sha256": "3cc11fe38f0f7294deeff290a39651beeb56af60b2d66f1b4e868cf0e0607658"
+    },
+    {
+      "id": "sh-identity-typography",
+      "kind": "system_font_stack",
+      "source_path": "styles.css",
+      "role": "Live en/ja/zh-Hans text; sans headings, body and controls",
+      "origin": "System font fallback declarations only; no font binary downloaded, bundled or embedded.",
+      "rights_status": "System availability is not a redistribution license; no font file distributed.",
+      "bytes": null,
+      "sha256": null,
+      "physical_or_fluent_review": "Pending. CSS fallback names do not establish glyph metrics on actual devices."
+    }
+  ],
+  "motion_and_audio": "No animation or audio. State meaning is static and repeated in HTML.",
+  "human_validation": "None. All three locales draft; real pair, physical-device and fluent review pending.",
+  "release_status": "Concept only. Existing runtime and published 0.3.1 unchanged.",
+  "source_binding": "The publication inventory pins the owning commit containing this manifest; null avoids a self-referential commit hash."
+}
