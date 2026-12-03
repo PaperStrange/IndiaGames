@@ -20,8 +20,8 @@
     {
       "path": "styles.css",
       "kind": "two original authored layout and visual treatments",
-      "bytes": 12323,
-      "sha256": "64acd2a43a4de35f76f2fbe5041778a5020d01768b4a78ca41cd8be977e18e26",
+      "bytes": 12388,
+      "sha256": "675d2a05bb432508c5761cd0f118fc81930262a4663634dc260273cdc8452d32",
       "origin": "Authored by the Codex game-design agent for this project on 2026-12-03. No external illustration or generated imagery acquired.",
       "source_basis": "Bell Square story and rules at 5f05eb7a9d07803c0773b9531359f17d924552e2; no runtime code imported.",
       "rights": "Project-authored study material in docs/. Branch LICENSE reserves creative content/art/docs rights; no MIT license or third-party redistribution grant is asserted.",
@@ -38,7 +38,7 @@
       "status": "design-study-only; not a game export"
     }
   ],
-  "critical_bytes": 48343,
+  "critical_bytes": 48408,
   "working_budget_bytes": 262144,
   "resources": [
     {
