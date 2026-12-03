@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "game": "keepers-frame",
+  "kind": "scripted_visual_design_study",
+  "created_date_utc": "2026-12-03",
+  "baseline_source_commit": "dc39de8fa3ba175acc067a4c4e09820eee2f2d03",
+  "baseline_game_version": "0.3.1",
+  "author": "Codex agent for PaperStrange/IndiaGames; authored December 3, 2026",
+  "rights": "Original project-authored CSS/SVG and study text for authorized project use. No general public artwork reuse license is declared by this manifest.",
+  "external_assets": [],
+  "generated_images": [],
+  "telemetry": false,
+  "persistent_player_storage": false,
+  "fonts": {
+    "type": "installed system-font stacks only",
+    "bundled_files": [],
+    "note": "Family names are fallback requests, not bundled font licenses or a guarantee of glyph availability."
+  },
+  "groups": [
+    {
+      "id": "vivid-study-icon",
+      "files": [
+        "index.html"
+      ],
+      "master": "head link[rel=icon] inline data SVG",
+      "content": "Original double-diamond motif on cream square, authored for this study",
+      "format": "SVG data URI, 32 by 32 viewBox",
+      "derivation": "Self-contained original vector; no external icon or network dependency"
+    },
+    {
+      "id": "vivid-study-shell",
+      "files": [
+        "index.html",
+        "styles.css"
+      ],
+      "content": "Responsive study composition, native navigation, localized HTML labels, focus states, paper and console treatments",
+      "master": "Editable HTML/CSS"
+    },
+    {
+      "id": "iona-a-harbor",
+      "files": [
+        "board.js"
+      ],
+      "master": "harborA(), boat(), lamp(), person()",
+      "content": "Original layered harbor vectors with offshore, shoals and quay positions; selected beam separated from last sent consequence",
+      "format": "inline SVG, 900 by 540 viewBox",
+      "derivation": "New authored concept; no captured pixels or third-party artwork"
+    },
+    {
+      "id": "iona-b-route-console",
+      "files": [
+        "board.js"
+      ],
+      "master": "harborB(), boat(), lamp()",
+      "content": "Original instrument-map vectors with route, bearing and boat position",
+      "format": "inline SVG, 640 by 480 viewBox",
+      "derivation": "New authored concept; same narrative states as Iona A"
+    },
+    {
+      "id": "mara-a-cutaway",
+      "files": [
+        "board.js"
+      ],
+      "master": "workshopA(), table(), tea(), chair(), person()",
+      "content": "Original cutaway room, door/window, furniture, visitor and repaired chair",
+      "format": "inline SVG, 900 by 540 viewBox",
+      "derivation": "New authored concept; no captured pixels or third-party artwork"
+    },
+    {
+      "id": "mara-b-room-plan",
+      "files": [
+        "board.js"
+      ],
+      "master": "workshopB()",
+      "content": "Original overhead graph-paper room plan, furniture positions and blocked/clear paths",
+      "format": "inline SVG, 640 by 480 viewBox",
+      "derivation": "New authored concept; same narrative states as Mara A"
+    },
+    {
+      "id": "localized-state-copy",
+      "files": [
+        "board.js"
+      ],
+      "master": "COPY",
+      "content": "Six states per story, complete English/Japanese/Simplified Chinese descriptions and labels",
+      "status": "Draft translations; fluent review pending"
+    }
+  ],
+  "semantic_references": [
+    "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/src/stories/iona/index.js",
+    "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/src/stories/iona/stage.js",
+    "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/src/stories/mara/room.js"
+  ],
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 4551,
+      "sha256": "60dc44d5118d03db909b72e23ebf73998a801e1b8a213c308e638b586288fc10",
+      "role": "critical-path study source"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 9271,
+      "sha256": "54a86ac66465981fa67d21d9b787223d1ca81f705e633cae4923530f8c4aaf69",
+      "role": "critical-path study source"
+    },
+    {
+      "path": "board.js",
+      "bytes": 34217,
+      "sha256": "7c7d7bb20c3773b170ce99e626eff3f9e175f022fb9d9a30cc3d8f37683133e5",
+      "role": "critical-path study source"
+    },
+    {
+      "path": "README.md",
+      "bytes": 10525,
+      "sha256": "59c85731245246e2287af54a6e5b35f463679708ff4ff979b55a3700a16e5149",
+      "role": "study documentation"
+    }
+  ],
+  "critical_path_bytes": 48039,
+  "working_art_budget_bytes": 262144,
+  "provenance_limits": [
+    "Manifest is not a license for existing unrelated repository artwork.",
+    "No human preference, fluent review, physical device or official release approval is implied.",
+    "Study art depicts scripted states; it is not a gameplay screenshot."
+  ],
+  "self_hash_note": "ASSETS.json is excluded from its own file hashes."
+}

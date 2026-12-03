@@ -1,6 +1,8 @@
 # Standalone game handover prompts
 
-The December 3 [UI/art workstream](../ui-art-2026-12-03/README.md) now leads every prompt: two distinct candidates per game, a current-asset inventory and collection/governance plan. Audit delivered; design boards, selection and runtime work pending.
+**Current · December 3, visual compositions:** [Eight browsable directions](https://paperstrange.github.io/IndiaGames/design-studies/ui-art-2026-12-03/) now make the proposed UI/art treatments concrete: two per game, with both Vivid stories, six scripted states and draft English/Japanese/Simplified Chinese. These are design studies, not new playable game versions. Use the [study handover](../ui-art-boards-2026-12-03/README.md), [review guide](../ui-art-boards-2026-12-03/REVIEW-GUIDE.md), [source catalog](../ui-art-boards-2026-12-03/catalog.json) and [verification record](../ui-art-boards-2026-12-03/VERIFICATION.md) before continuing. Composition is delivered; runtime selection and human preference/language/device evidence remain pending. SH-31/KF-38/TB-30/TN-19 are active; the board remains 74/118 done, with the earlier 114 task records unchanged. Publication proof is recorded separately from source and local checks.
+
+**Earlier December 3 audit:** The [UI/art workstream](../ui-art-2026-12-03/README.md) introduced two distinct candidates per game, a current-asset inventory and collection/governance plan. At that checkpoint, the audit was delivered and design boards, selection and runtime work were pending.
 
 These documents are stored on the repository’s default **main** branch. Copy one complete prompt into a new agent session for the game you want to continue. Each names its canonical source branch, exact tested version, build identity, commands, completed work, unfinished checks and release boundaries. Fetch and inspect newer remote changes before relying on a recorded HEAD.
 

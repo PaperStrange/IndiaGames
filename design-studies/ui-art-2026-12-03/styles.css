@@ -1,0 +1,204 @@
+:root{
+  color-scheme:light;
+  --ink:#24332d;
+  --muted:#536159;
+  --paper:#f4f1e9;
+  --line:#bfc6b8;
+  --accent:#315749;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  font-synthesis:none}
+*{
+  box-sizing:border-box}
+body{
+  margin:0;
+  font-size:1.05rem;
+  line-height:1.55;
+  overflow-wrap:anywhere}
+.hero > *, .study-heading > *, .review > *{
+  min-width:0}
+a{
+  color:inherit;
+  text-underline-offset:.2em}
+a:focus-visible{
+  outline:3px solid #9b401f;
+  outline-offset:5px}
+img{
+  max-width:100%;
+  height:auto;
+  display:block}
+.wrap{
+  width:min(1240px,calc(100% - 3rem));
+  margin-inline:auto}
+.skip{
+  position:absolute;
+  left:1rem;
+  top:-8rem;
+  padding:.8rem;
+  background:white;
+  z-index:10}
+.skip:focus{
+  top:1rem}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:1.2rem 0;
+  border-bottom:1px solid var(--line)}
+.brand{
+  font-weight:750;
+  text-decoration:none}
+.topbar a{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px}
+.eyebrow{
+  text-transform:uppercase;
+  letter-spacing:.11em;
+  font-size:.85rem;
+  font-weight:700;
+  color:var(--muted)}
+.hero{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:3rem;
+  padding:4rem 0 2rem;
+  align-items:end}
+h1,h2,h3,p{
+  margin:0}
+h1{
+  font:clamp(2.5rem,5.3vw,4.9rem)/1.05 Georgia,serif;
+  letter-spacing:-.04em;
+  max-width:18ch}
+.hero .eyebrow{
+  margin-bottom:1rem}
+.intro p+p{
+  margin-top:1rem}
+.boundary{
+  padding:.8rem 1rem;
+  border-left:4px solid var(--accent);
+  background:#e7ebdf;
+  font-size:.95rem}
+.game-nav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem;
+  padding:1.5rem 0 3rem}
+.game-nav a{
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  padding:.5rem 1rem;
+  border:1px solid var(--line);
+  border-radius:3px;
+  text-decoration:none}
+.game-nav a:hover{
+  background:white}
+.study{
+  padding:2rem 0 3.5rem;
+  border-top:1px solid var(--line);
+  scroll-margin-top:1rem}
+.study-heading{
+  display:grid;
+  grid-template-columns:1fr 1.15fr;
+  gap:2rem;
+  align-items:end;
+  margin-bottom:1.5rem}
+.study h2{
+  font:2.2rem/1.15 Georgia,serif}
+.study-heading .eyebrow{
+  margin-bottom:.5rem}
+.question{
+  max-width:52ch;
+  color:var(--muted)}
+.pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.4rem}
+.direction{
+  margin:0;
+  background:#fffdf7;
+  border:1px solid var(--line);
+  min-width:0}
+.direction img{
+  width:100%;
+  height:auto;
+  background:#ebece3;
+  border-bottom:1px solid var(--line)}
+.direction figcaption{
+  padding:1.2rem}
+.direction h3{
+  font-size:1.15rem;
+  line-height:1.4;
+  margin-bottom:.6rem}
+.direction .state-caption{
+  font-size:.9rem;
+  color:var(--muted);
+  margin-bottom:1rem}
+.study-link{
+  display:inline-flex;
+  min-height:44px;
+  align-items:center;
+  padding:.6rem 1rem;
+  background:var(--accent);
+  color:white;
+  text-decoration:none;
+  font-weight:650;
+  border-radius:2px}
+.study-link:hover{
+  background:#203d32}
+.study-footer{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1rem 2rem;
+  margin-top:1rem;
+  font-size:.95rem}
+.study-footer a{
+  min-height:44px;
+  display:inline-flex;
+  align-items:center}
+.review{
+  border-top:1px solid var(--line);
+  padding:2.4rem 0;
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:2rem}
+.review h2{
+  font:2rem/1.15 Georgia,serif}
+.review p+p{
+  margin-top:1rem}
+footer{
+  border-top:1px solid var(--line);
+  padding:1.5rem 0 2.5rem;
+  font-size:.9rem;
+  color:var(--muted)}
+@media(max-width:700px){
+  .wrap{
+    width:calc(100% - 2rem)}
+  .hero{
+    grid-template-columns:1fr;
+    gap:1.5rem;
+    padding-top:2.5rem}
+  h1{
+    max-width:16ch}
+  .study-heading,.pair,.review{
+    grid-template-columns:1fr;
+    gap:1rem}
+  .game-nav{
+    padding-bottom:2rem}
+  .study{
+    padding-bottom:2.5rem}
+  .topbar{
+    align-items:flex-start;
+    flex-wrap:wrap}
+  .direction figcaption{
+    padding:1rem}
+  .study h2{
+    font-size:1.9rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *{
+    scroll-behavior:auto!important}
+}

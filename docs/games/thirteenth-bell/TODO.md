@@ -1,8 +1,12 @@
 # The Thirteenth Bell — Mina-route experiment and human handoff
 
-## UI and art milestone · December 3
+## Visual composition delivered · December 3
 
-**TB-30: proposed; audit delivered, visual slice not implemented.** [Per-game brief](../../ui-art-2026-12-03/thirteenth-bell.md) compares **town instrument or witnessed crossing**. Make planned costs, remembered causes and changed states readable without spoiling unwitnessed results. Prepare two state boards and collect traceable assets now; select a larger direction against fresh evidence before runtime implementation. [Sequence and checks](../../ui-art-2026-12-03/PLAN.md) · [Asset catalog and governance](../../ui-art-2026-12-03/ASSETS.md). Existing human card TB-28 and official release gates remain open; no new launch date or completed art production is claimed.
+**TB-30: active; runtime selection still pending.** Two directions are available in the [scripted state study](https://paperstrange.github.io/IndiaGames/design-studies/ui-art-2026-12-03/thirteenth-bell/). [Pinned source](https://github.com/PaperStrange/IndiaGames/blob/8cfde431c74ab8882336f80e915f5883c52a5360/docs/gamejam/ui-art-boards-2026-12-03/README.md) · [catalog](../../ui-art-boards-2026-12-03/catalog.json) · [review guide](../../ui-art-boards-2026-12-03/REVIEW-GUIDE.md). These concepts do not replace the current playable game or fresh human observations. Earlier planning entries below retain their dated scope.
+
+## Earlier UI/art audit plan · December 3
+
+**At this earlier checkpoint, TB-30 was proposed; the audit was delivered and boards were pending.** The current composition entry above supersedes that planning status. [Per-game brief](../../ui-art-2026-12-03/thirteenth-bell.md) compares **town instrument or witnessed crossing**. Make planned costs, remembered causes and changed states readable without spoiling unwitnessed results. Prepare two state boards and collect traceable assets now; select a larger direction against fresh evidence before runtime implementation. [Sequence and checks](../../ui-art-2026-12-03/PLAN.md) · [Asset catalog and governance](../../ui-art-2026-12-03/ASSETS.md). Existing human card TB-28 and official release gates remain open; no new launch date or completed art production is claimed.
 
 ## Next iteration / TBD · December 2
 

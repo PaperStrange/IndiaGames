@@ -1,8 +1,12 @@
 # Vivid — implemented stories and remaining release work
 
-## UI and art milestone · December 3
+## Visual composition delivered · December 3
 
-**KF-38: proposed; audit delivered, visual slice not implemented.** [Per-game brief](../../ui-art-2026-12-03/keepers-frame.md) compares **inhabited dioramas or character-specific working surfaces**. Keep stage labels readable and distinguish aim/send, arrange/rehearse/open and each character’s consequence. Prepare two state boards and collect traceable assets now; select a larger direction against fresh evidence before runtime implementation. [Sequence and checks](../../ui-art-2026-12-03/PLAN.md) · [Asset catalog and governance](../../ui-art-2026-12-03/ASSETS.md). Existing human card KF-36 and official release gates remain open; no new launch date or completed art production is claimed.
+**KF-38: active; runtime selection still pending.** Two directions are available in the [scripted state study](https://paperstrange.github.io/IndiaGames/design-studies/ui-art-2026-12-03/keepers-frame/). [Pinned source](https://github.com/PaperStrange/IndiaGames/blob/04980b79d400add08ba74c718bf700bbe46f39c9/docs/gamejam/ui-art-boards-2026-12-03/README.md) · [catalog](../../ui-art-boards-2026-12-03/catalog.json) · [review guide](../../ui-art-boards-2026-12-03/REVIEW-GUIDE.md). These concepts do not replace the current playable game or fresh human observations. Earlier planning entries below retain their dated scope.
+
+## Earlier UI/art audit plan · December 3
+
+**At this earlier checkpoint, KF-38 was proposed; the audit was delivered and boards were pending.** The current composition entry above supersedes that planning status. [Per-game brief](../../ui-art-2026-12-03/keepers-frame.md) compares **inhabited dioramas or character-specific working surfaces**. Keep stage labels readable and distinguish aim/send, arrange/rehearse/open and each character’s consequence. Prepare two state boards and collect traceable assets now; select a larger direction against fresh evidence before runtime implementation. [Sequence and checks](../../ui-art-2026-12-03/PLAN.md) · [Asset catalog and governance](../../ui-art-2026-12-03/ASSETS.md). Existing human card KF-36 and official release gates remain open; no new launch date or completed art production is claimed.
 
 ## Next iteration / TBD · December 2
 

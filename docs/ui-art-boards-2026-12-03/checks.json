@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-03T17:09:47.262487+00:00",
+  "status": "pass",
+  "scope": "Independent scripted design-study layout and navigation verification against immutable final game-branch snapshots. No game runtime or release qualification.",
+  "browser": "151.0.7922.173",
+  "matrix": {
+    "total_cases": 720,
+    "widths_css_px": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "directions": [
+      "a",
+      "b"
+    ],
+    "steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "languages": [
+      "en",
+      "ja",
+      "zh-Hans"
+    ],
+    "vivid_stories": [
+      "iona",
+      "mara"
+    ],
+    "mount": "project path"
+  },
+  "supplementary": {
+    "root_navigation_groups": 30,
+    "root_group_method": "Each direction/locale/story visits all six states with Next, returns with Previous, then reloads.",
+    "query_cases": 22,
+    "keyboard_control_groups": 10,
+    "boundary_focus_cases": 40,
+    "boundary_focus_method": "Native Enter at step4→5 and step1→0, both directions, all stories, English, 390/1440px. Focus must remain on an enabled useful target, match :focus-visible and keep the full target in the viewport.",
+    "boundary_report_sha256": "8b0d9427b0d75520fe08c0d3933b179f17ec016ccb721fc503aad84c18a18c3e",
+    "actual_text_200_cases": 60,
+    "text_200_method": "Double every computed HTML font size and numeric line height; step4, both directions/all stories, all three locales at320/390px.",
+    "reduced_motion_cases": 10,
+    "reduced_motion_method": "390px, step4, English, both directions/all stories; static content preserves normal state information."
+  },
+  "lanes": [
+    {
+      "game": "small-hours",
+      "final_source_commit": "2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa",
+      "matrix_tested_source_commit": "2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa",
+      "critical_files": {
+        "board.js": {
+          "sha256": "fd64de39467c53ee05826790a9b2cc94d5aefb41d7b410eae55d1c7ab57e23a8",
+          "bytes": 20087
+        },
+        "favicon.svg": {
+          "sha256": "2d8574761a11a9c35b7dab8de8ee3a217832a9b67f7c72c1a58ddacabf7d82c3",
+          "bytes": 313
+        },
+        "index.html": {
+          "sha256": "b878b29dda093b75b50c7e5f7d55f2f444bb2db85b84afd745e89a3a0fd71a5a",
+          "bytes": 5440
+        },
+        "styles.css": {
+          "sha256": "258b0096f969116976abf7db24f739e95cc8561908adb113a3bd31c630b1becf",
+          "bytes": 12532
+        }
+      },
+      "matrix_cases": 144,
+      "root_mount_groups": 6,
+      "query_cases": 5,
+      "keyboard_control_groups": 2,
+      "text_200_cases": 12,
+      "reduced_motion_cases": 2,
+      "capture_count": 8,
+      "browser": "151.0.7922.173",
+      "raw_report_sha256": "07c2e8fa2f8155ddbbc5d8f69dced1354b81b9cc084cf469eb3b4744752e3ef0",
+      "failures": 0,
+      "console_errors": 0,
+      "request_errors": 0,
+      "focused_boundary_cases": 8
+    },
+    {
+      "game": "keepers-frame",
+      "final_source_commit": "04980b79d400add08ba74c718bf700bbe46f39c9",
+      "matrix_tested_source_commit": "04980b79d400add08ba74c718bf700bbe46f39c9",
+      "critical_files": {
+        "board.js": {
+          "sha256": "7c7d7bb20c3773b170ce99e626eff3f9e175f022fb9d9a30cc3d8f37683133e5",
+          "bytes": 34217
+        },
+        "index.html": {
+          "sha256": "60dc44d5118d03db909b72e23ebf73998a801e1b8a213c308e638b586288fc10",
+          "bytes": 4551
+        },
+        "styles.css": {
+          "sha256": "54a86ac66465981fa67d21d9b787223d1ca81f705e633cae4923530f8c4aaf69",
+          "bytes": 9271
+        }
+      },
+      "matrix_cases": 288,
+      "root_mount_groups": 12,
+      "query_cases": 7,
+      "keyboard_control_groups": 4,
+      "text_200_cases": 24,
+      "reduced_motion_cases": 4,
+      "capture_count": 8,
+      "browser": "151.0.7922.173",
+      "raw_report_sha256": "defe278556eeb29707acae029b094428eee969ac14a27478f94ce6c289c1370d",
+      "failures": 0,
+      "console_errors": 0,
+      "request_errors": 0,
+      "focused_boundary_cases": 16
+    },
+    {
+      "game": "thirteenth-bell",
+      "final_source_commit": "8cfde431c74ab8882336f80e915f5883c52a5360",
+      "matrix_tested_source_commit": "8cfde431c74ab8882336f80e915f5883c52a5360",
+      "critical_files": {
+        "board.js": {
+          "sha256": "4f5431354c6bd96e804a7d4f1adc4abcaf1dc976bdf460647513d727bb52f901",
+          "bytes": 31512
+        },
+        "index.html": {
+          "sha256": "038f034a1776e5ff0a519dd7df652ca4847a7c402448d47ca1ad1d0ed84948bd",
+          "bytes": 4508
+        },
+        "styles.css": {
+          "sha256": "fe317d7377728a46021004e0dedf04788f0f251eaf0b5e270b8b7432c01c0687",
+          "bytes": 12468
+        }
+      },
+      "matrix_cases": 144,
+      "root_mount_groups": 6,
+      "query_cases": 5,
+      "keyboard_control_groups": 2,
+      "text_200_cases": 12,
+      "reduced_motion_cases": 2,
+      "capture_count": 8,
+      "browser": "151.0.7922.173",
+      "raw_report_sha256": "43417bf4beab0ab34d07c50289914cb8e2b83739fe20cc24fae59d09b5a54f76",
+      "failures": 0,
+      "console_errors": 0,
+      "request_errors": 0,
+      "focused_boundary_cases": 8
+    },
+    {
+      "game": "toms-notebook",
+      "final_source_commit": "1eb5c6a7e2fd9a7973983b8addd1bcea4682c961",
+      "matrix_tested_source_commit": "1eb5c6a7e2fd9a7973983b8addd1bcea4682c961",
+      "critical_files": {
+        "board.js": {
+          "sha256": "43d980fef27f171072623e8bea31afbe0d1eb1d3ad669b832c656d0ee41cc348",
+          "bytes": 27332
+        },
+        "index.html": {
+          "sha256": "f96bb933e7210fa16a4a12f844b324c92f3cbd70ecb49d45a43ecd7be5b30a13",
+          "bytes": 5771
+        },
+        "styles.css": {
+          "sha256": "093b8a9141aa6b6d5145e46c030811c1e4b65a66f14a93229e9883a33140855f",
+          "bytes": 11340
+        }
+      },
+      "matrix_cases": 144,
+      "root_mount_groups": 6,
+      "query_cases": 5,
+      "keyboard_control_groups": 2,
+      "text_200_cases": 12,
+      "reduced_motion_cases": 2,
+      "capture_count": 8,
+      "browser": "151.0.7922.173",
+      "raw_report_sha256": "d17f1e2a2b89965974b196779c3e3339c12bd3090e24a00f0318cd79384095d8",
+      "failures": 0,
+      "console_errors": 0,
+      "request_errors": 0,
+      "focused_boundary_cases": 8
+    }
+  ],
+  "captures": {
+    "count": 32,
+    "gallery_scenes": 8,
+    "method": "Unmodified #scene and full-page screenshots at390px/1440px widths, English, step4; VividMara. Tall scene captures use a larger viewport height to avoid Chromium offscreen fixed-layer artifacts; exact viewport and intrinsic image dimensions retained in provenance. No DOM/CSS or image editing for capture."
+  },
+  "resolved_findings": [
+    {
+      "game": "thirteenth-bell",
+      "finding": "Actual doubled English text at320px overflowed to326px because the heading flex item could not shrink.",
+      "resolution": "Stack mobile heading and allow its text block to shrink; final text checks pass."
+    },
+    {
+      "game": "thirteenth-bell",
+      "finding": "Selected-step keyboard ring was pale gold on gold.",
+      "resolution": "Dark selected-state outline; unselected gold outline preserved; final visual/focus checks pass."
+    },
+    {
+      "game": "keepers-frame",
+      "finding": "Reaching disabled Next/Previous by Enter lost keyboard focus.",
+      "resolution": "Focus transfers to visibly outlined, scrolled heading at boundaries."
+    },
+    {
+      "game": "small-hours",
+      "finding": "Both disabled navigation endpoints lost keyboard focus to BODY.",
+      "resolution": "Transfer focus only when the currently focused nav control becomes disabled; final endpoints remain visible."
+    },
+    {
+      "game": "keepers-frame",
+      "finding": "Opening the study without a declared icon made a fresh browser request missing origin favicon.ico.",
+      "resolution": "Self-contained inline SVG icon added with provenance; fresh gallery resource verification is recorded separately."
+    },
+    {
+      "game": "toms-notebook",
+      "finding": "Doubled Japanese text made a fixed-offset hidden skip link partially overlap the header.",
+      "resolution": "Use a clipped1px unfocused link and restore full dimensions on focus; independent viewport/hit-test checks and final enlarged-text cases pass."
+    },
+    {
+      "game": "toms-notebook",
+      "finding": "Boundary heading received focus with preventScroll and remained below phone viewport.",
+      "resolution": "Boundary focus scrolls the heading into view; active target and viewport geometry explicitly verified."
+    }
+  ],
+  "limits": [
+    "All studies are authored scripted diagrams, not new playable game versions or measured player behavior.",
+    "Chromium and CSS viewport checks are not actual desktop/phone/tablet hardware qualification, other-browser coverage, fluent language review, accessibility certification or fun/preference evidence.",
+    "Text enlargement is the explicitly described targeted step4 subset, not every state at200%.",
+    "Static bytes and no external dependencies are separate from production performance measurements.",
+    "Human direction selection, fluent EN/JA/zh-Hans review and physical-device/gameplay release gates remain open.",
+    "Gallery integration and exact public Pages publication are verified separately; this report does not claim deployment."
+  ]
+}
