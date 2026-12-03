@@ -19,11 +19,11 @@
       "sha256": "579d82754308f0c5d33cc0b854491d11d927484005935a7082642588208eba87"
     },
     "board.js": {
-      "bytes": 26885,
-      "sha256": "f63a16a5a8c5e5763306f117e6d1642f61d5c0a8ad0ed218894e6d13515fab9d"
+      "bytes": 26944,
+      "sha256": "65f4194a9b54e732336a334bba4863c169c858099850680d84078fb5dd5ae439"
     }
   },
-  "critical_path_bytes": 39075,
+  "critical_path_bytes": 39134,
   "budget_note": "HTML/CSS/JS combined; no downloaded art or font media. Below the 256 KiB provisional art budget; not a measured device performance claim.",
   "resources": [
     {
@@ -41,7 +41,7 @@
         "ja",
         "zh-Hans"
       ],
-      "accessibility": "Localized scene description and HTML state explanations; cross and dotted line supplement color; no animation or intercepted drawing input."
+      "accessibility": "Localized scene description and HTML state explanations; cross and dotted line supplement color; no animation or intercepted drawing input. A white contour preserves the dry seed silhouette against black ink; this is visual separation, not a gameplay gap."
     },
     {
       "id": "notebook-ink-sheet-layout",
