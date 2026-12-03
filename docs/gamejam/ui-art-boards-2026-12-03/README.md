@@ -31,7 +31,7 @@ Use an available unreserved port if 8769 is occupied. Open `http://127.0.0.1:876
 | 4 · Repair | The middle connection is erased and an upper bypass joins the useful ends; no fresh response yet | A keeps a correctly positioned rust reference segment; B shows the previous failed sheet separately. Neither calls the revision a success |
 | 5 · Result | The authored tested bypass reaches the seed; a sprout appears | The route remains recognizable and revisable; no actual progress is saved by this viewer |
 
-The concept route uses `(80,260) → (280,260) → (280,120) → (560,120) → (560,260) → (750,260)`. The static trace is a simplified diagram of the authored route, not a recorded grid-search animation. Direction B uses the unmarked reference before repair and the failed test as reference after repair. Reference labels remain valid when the two sheets stack on phones.
+The concept route uses `(80,260) → (280,260) → (280,120) → (560,120) → (560,260) → (750,260)`. The static trace is a simplified diagram of the authored route, not a recorded grid-search animation. Direction B shows the unmarked state-0 reference at study steps 0–3; at steps 4–5 it shows the previous failed state-3 test. The current sheet always shows the selected study step. Reference labels remain valid when the two sheets stack on phones.
 
 ## Source and provenance
 
