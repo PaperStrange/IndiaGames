@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-03",
+  "game": "small-hours",
+  "study_kind": "scripted_concept_board_not_game_build",
+  "source_branch": "memorable-moments-game",
+  "source_directory": "docs/gamejam/ui-art-boards-2026-12-03",
+  "source_commit": null,
+  "baseline_ref": "86be3df4f1a1f436329dd0b07c22aa7e2707eb8a",
+  "baseline_version": "0.3.1",
+  "baseline_semantic_sources": [
+    "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/memorable-moments-game/play/state.js",
+    "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/memorable-moments-game/play/messages.js",
+    "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/memorable-moments-game/play/views.js"
+  ],
+  "creator": "Codex coding agent /root/boards_small_hours; not a named human artist",
+  "owner_role": "Small Hours game UI/art maintainer; human custodian not assigned",
+  "files": {
+    "index.html": {
+      "bytes": 5440,
+      "sha256": "b878b29dda093b75b50c7e5f7d55f2f444bb2db85b84afd745e89a3a0fd71a5a",
+      "path": "index.html"
+    },
+    "styles.css": {
+      "bytes": 12532,
+      "sha256": "258b0096f969116976abf7db24f739e95cc8561908adb113a3bd31c630b1becf",
+      "path": "styles.css"
+    },
+    "board.js": {
+      "bytes": 20014,
+      "sha256": "95a4c44bd30aabcdc2a6f9ff111b0596bbb91baaa6541835c7c57248c9717295",
+      "path": "board.js"
+    },
+    "favicon.svg": {
+      "bytes": 313,
+      "sha256": "2d8574761a11a9c35b7dab8de8ee3a217832a9b67f7c72c1a58ddacabf7d82c3",
+      "path": "favicon.svg"
+    }
+  },
+  "critical_path_bytes": 38299,
+  "critical_path_scope": "Complete HTML/CSS/JS/favicon bytes, conservative total including code and draft copy; not network-compressed or decoded-memory measurement.",
+  "additional_external_resources": [],
+  "resources": [
+    {
+      "id": "sh-study-museum-scene",
+      "kind": "authored_svg_group",
+      "source_path": "board.js",
+      "editable_entry": "artwork()",
+      "view_box": "0 0 600 400",
+      "role": "Visitor, shelves, arrangement tokens and causal route; six scripted states",
+      "origin": "New SVG paths authored as source code by the Small Hours board agent on 2026-12-03. No image-generation service, external image or gameplay screenshot used.",
+      "derivation": "Scene meanings reference the museum over/beside results in the existing source; geometry is newly authored for this concept study.",
+      "rights_status": "Project-authored study under the owner-authorized project work; no new general external-reuse license granted.",
+      "critical_labels": "All state, actor, object and outcome meaning is repeated as localized HTML; A/B inside SVG is decorative/redundant.",
+      "per_file_hash": "See files.board.js; group has no independent file hash."
+    },
+    {
+      "id": "sh-study-paper-material",
+      "kind": "authored_css_and_svg_group",
+      "source_path": "styles.css + board.js",
+      "role": "Direction A workbench/grid, differently edged paper pieces and visible join",
+      "origin": "New authored CSS and SVG in this study, no external texture.",
+      "rights_status": "Project-authored; external reuse terms unspecified.",
+      "per_file_hash": "See files.styles.css and files.board.js; no separate asset file."
+    },
+    {
+      "id": "sh-study-cabinet-material",
+      "kind": "authored_css_and_svg_group",
+      "source_path": "styles.css + board.js",
+      "role": "Direction B cabinet frame, curved window, exhibit plaque and signed contribution tabs",
+      "origin": "New authored CSS and SVG in this study, no imported wood/photo texture.",
+      "rights_status": "Project-authored; external reuse terms unspecified.",
+      "per_file_hash": "See files.styles.css and files.board.js; no separate asset file."
+    },
+    {
+      "id": "sh-study-favicon",
+      "kind": "file",
+      "source_path": "favicon.svg",
+      "role": "Two contribution pieces joined",
+      "origin": "New authored vector, 2026-12-03",
+      "rights_status": "Project-authored; external reuse terms unspecified.",
+      "dimensions_or_view_box": "0 0 64 64",
+      "bytes": 313,
+      "sha256": "2d8574761a11a9c35b7dab8de8ee3a217832a9b67f7c72c1a58ddacabf7d82c3"
+    },
+    {
+      "id": "sh-study-typography",
+      "kind": "system_font_stack",
+      "source_path": "styles.css",
+      "role": "Live en/ja/zh-Hans interface text and serif display headings",
+      "origin": "System font fallback declarations; no font binary downloaded or bundled.",
+      "rights_status": "System availability is not an embedding license; no font file distributed.",
+      "bytes": null,
+      "sha256": null,
+      "physical_or_fluent_review": "Pending; CSS fallback names do not establish glyph metrics on actual hardware."
+    }
+  ],
+  "motion_and_audio": "No animation or audio; static state cues and real HTML labels.",
+  "human_validation": "None. en/ja/zh-Hans draft; real pair, physical-device and fluent review pending.",
+  "release_status": "Not a game release; current runtime and published0.3.1 unchanged.",
+  "source_binding": "The publication inventory pins the owning commit containing this manifest."
+}
