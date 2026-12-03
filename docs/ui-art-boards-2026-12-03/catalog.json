@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-03",
+  "kind": "visual-state-board-publication",
+  "base_main": "90fe179418e7d9eab248636f3b18cb556b3741af",
+  "scope": "Two directions per game, five scenarios total, six states per scenario; concept navigation only. No game runtime changes or human validation.",
+  "immutability": "Future study revisions use a new publication directory; preserve these source and capture identities.",
+  "studies": [
+    {
+      "game": "small-hours",
+      "lane": "memorable",
+      "kind": "scripted-design-study",
+      "source_commit": "2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa",
+      "source_path": "docs/gamejam/ui-art-boards-2026-12-03/",
+      "runtime_unchanged_against": "86be3df4f1a1f436329dd0b07c22aa7e2707eb8a",
+      "source_readme": "https://github.com/PaperStrange/IndiaGames/blob/2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa/docs/gamejam/ui-art-boards-2026-12-03/README.md",
+      "publication_path": "design-studies/ui-art-2026-12-03/small-hours/",
+      "directions": [
+        "a",
+        "b"
+      ],
+      "stories": [
+        "default"
+      ],
+      "states_per_story": 6,
+      "locales": [
+        "en",
+        "ja",
+        "zh-Hans"
+      ],
+      "translation_status": "draft_unreviewed",
+      "human_validation": false,
+      "files": {
+        "ASSETS.json": "63424c447562055c1824a5bda4d5156929befe362fcb4b3f094a0f386a9a2413",
+        "QA.md": "5b9c9937cfd725593b02b4dbdaaa4fb45b7e31b9bdaadb054fb2fdc33fe06d7a",
+        "README.md": "98394e0ebd958e6a1ba7016b926b72038540f062db5ea691fda09e14aecd822f",
+        "board.js": "fd64de39467c53ee05826790a9b2cc94d5aefb41d7b410eae55d1c7ab57e23a8",
+        "favicon.svg": "2d8574761a11a9c35b7dab8de8ee3a217832a9b67f7c72c1a58ddacabf7d82c3",
+        "index.html": "b878b29dda093b75b50c7e5f7d55f2f444bb2db85b84afd745e89a3a0fd71a5a",
+        "styles.css": "258b0096f969116976abf7db24f739e95cc8561908adb113a3bd31c630b1becf"
+      },
+      "file_count": 7,
+      "bytes": 51512,
+      "inventory_sha256": "8a94bcee51c6827decb7a5e890e78bdc4503ecffb267c0388828b4b83abbf4f7"
+    },
+    {
+      "game": "keepers-frame",
+      "lane": "vivid",
+      "kind": "scripted-design-study",
+      "source_commit": "04980b79d400add08ba74c718bf700bbe46f39c9",
+      "source_path": "docs/gamejam/ui-art-boards-2026-12-03/",
+      "runtime_unchanged_against": "dc39de8fa3ba175acc067a4c4e09820eee2f2d03",
+      "source_readme": "https://github.com/PaperStrange/IndiaGames/blob/04980b79d400add08ba74c718bf700bbe46f39c9/docs/gamejam/ui-art-boards-2026-12-03/README.md",
+      "publication_path": "design-studies/ui-art-2026-12-03/keepers-frame/",
+      "directions": [
+        "a",
+        "b"
+      ],
+      "stories": [
+        "iona",
+        "mara"
+      ],
+      "states_per_story": 6,
+      "locales": [
+        "en",
+        "ja",
+        "zh-Hans"
+      ],
+      "translation_status": "draft_unreviewed",
+      "human_validation": false,
+      "files": {
+        "ASSETS.json": "bb70c6ac3b87ee3b321626af3b11abefb9ad412094d5a81a09e77148430e7b69",
+        "README.md": "59c85731245246e2287af54a6e5b35f463679708ff4ff979b55a3700a16e5149",
+        "board.js": "7c7d7bb20c3773b170ce99e626eff3f9e175f022fb9d9a30cc3d8f37683133e5",
+        "index.html": "60dc44d5118d03db909b72e23ebf73998a801e1b8a213c308e638b586288fc10",
+        "styles.css": "54a86ac66465981fa67d21d9b787223d1ca81f705e633cae4923530f8c4aaf69"
+      },
+      "file_count": 5,
+      "bytes": 63517,
+      "inventory_sha256": "476f710636af4d97cdf8689abe9505a71e8afc290c43071522c60f9c1a90ebdb"
+    },
+    {
+      "game": "thirteenth-bell",
+      "lane": "bell",
+      "kind": "scripted-design-study",
+      "source_commit": "8cfde431c74ab8882336f80e915f5883c52a5360",
+      "source_path": "docs/gamejam/ui-art-boards-2026-12-03/",
+      "runtime_unchanged_against": "5f05eb7a9d07803c0773b9531359f17d924552e2",
+      "source_readme": "https://github.com/PaperStrange/IndiaGames/blob/8cfde431c74ab8882336f80e915f5883c52a5360/docs/gamejam/ui-art-boards-2026-12-03/README.md",
+      "publication_path": "design-studies/ui-art-2026-12-03/thirteenth-bell/",
+      "directions": [
+        "a",
+        "b"
+      ],
+      "stories": [
+        "default"
+      ],
+      "states_per_story": 6,
+      "locales": [
+        "en",
+        "ja",
+        "zh-Hans"
+      ],
+      "translation_status": "draft_unreviewed",
+      "human_validation": false,
+      "files": {
+        "ASSETS.json": "24eae927b98ff04b4d4198801b9a6ef8944625b820575871c91a91c04e78c7bc",
+        "README.md": "da5a9212fbe68f575bca2767a3047e8d5e3b85b9368d3cae4328b3ffbf51c7c8",
+        "board.js": "4f5431354c6bd96e804a7d4f1adc4abcaf1dc976bdf460647513d727bb52f901",
+        "index.html": "038f034a1776e5ff0a519dd7df652ca4847a7c402448d47ca1ad1d0ed84948bd",
+        "styles.css": "fe317d7377728a46021004e0dedf04788f0f251eaf0b5e270b8b7432c01c0687"
+      },
+      "file_count": 5,
+      "bytes": 60605,
+      "inventory_sha256": "7e018cf28318a69a472983264232488b3360b3cf546a34dfc22e2ece4b42e7f1"
+    },
+    {
+      "game": "toms-notebook",
+      "lane": "notebook",
+      "kind": "scripted-design-study",
+      "source_commit": "1eb5c6a7e2fd9a7973983b8addd1bcea4682c961",
+      "source_path": "docs/gamejam/ui-art-boards-2026-12-03/",
+      "runtime_unchanged_against": "a7382336eb6f749268a71b065e4cf30f0190dbe0",
+      "source_readme": "https://github.com/PaperStrange/IndiaGames/blob/1eb5c6a7e2fd9a7973983b8addd1bcea4682c961/docs/gamejam/ui-art-boards-2026-12-03/README.md",
+      "publication_path": "design-studies/ui-art-2026-12-03/toms-notebook/",
+      "directions": [
+        "a",
+        "b"
+      ],
+      "stories": [
+        "default"
+      ],
+      "states_per_story": 6,
+      "locales": [
+        "en",
+        "ja",
+        "zh-Hans"
+      ],
+      "translation_status": "draft_unreviewed",
+      "human_validation": false,
+      "files": {
+        "ASSETS.json": "1c04c02c01a24cc7bcb1bae5398898cc7f4de17fe3385d238911085555fea40d",
+        "README.md": "9cc1196b12145682bb5ad8b3254ff771d0431a220d0e92e7a9b85bf31079d160",
+        "board.js": "43d980fef27f171072623e8bea31afbe0d1eb1d3ad669b832c656d0ee41cc348",
+        "index.html": "f96bb933e7210fa16a4a12f844b324c92f3cbd70ecb49d45a43ecd7be5b30a13",
+        "styles.css": "093b8a9141aa6b6d5145e46c030811c1e4b65a66f14a93229e9883a33140855f"
+      },
+      "file_count": 5,
+      "bytes": 57165,
+      "inventory_sha256": "925ba7b217722279a848459d599c589717f3bb79469cf1d156bb26ed8f2531c9"
+    }
+  ]
+}

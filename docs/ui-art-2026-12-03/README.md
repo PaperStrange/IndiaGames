@@ -1,5 +1,7 @@
 # UI and art — make the action worth noticing
 
+**Composition follow-up · December 3:** the [visual state-board packet](../ui-art-boards-2026-12-03/README.md) carries the next milestone: two directions per game, six states per scenario, and both Vivid stories. [Compare the concepts](https://paperstrange.github.io/IndiaGames/design-studies/ui-art-2026-12-03/). These studies extend the audit below; larger runtime selection and human validation remain pending.
+
 **December 3, 2026 · audit and next-milestone plan.** The owner asked for more attention to UI design and art collection/governance. Four interaction-repair previews are published ([PR39 verification](https://github.com/PaperStrange/IndiaGames/pull/39#issuecomment-7383950080)). This work adds an art/UI lane to the [evidence-led iteration](../next-iteration-2026-12-02/PLAN.md); it does not select a new game mechanic or certify appeal.
 
 | Game | Visual promise to investigate | First UI/art slice | Team card |

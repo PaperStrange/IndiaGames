@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Two visual state-board concepts for Tom’s Notebook: a living field sheet and a conservation sheet.">
+  <title>Notebook — visual state boards</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173e36'/%3E%3Cpath d='M16 25V10M16 18Q4 17 7 8Q17 8 16 18M16 15Q28 13 25 5Q15 6 16 15' fill='%23d5e4ad' stroke='%23d5e4ad'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./board.js" defer></script>
+</head>
+<body data-direction="a">
+  <a class="skip" href="#study" id="skip">Skip to the study</a>
+  <header class="topbar wrap">
+    <a href="https://paperstrange.github.io/IndiaGames/" id="studio">IndiaGames · studio</a>
+    <label class="language-label"><span id="language-label">Language</span><select id="language"><option value="en">English</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option></select></label>
+  </header>
+  <main class="wrap" id="study">
+    <section class="intro" aria-labelledby="title">
+      <div><p class="eyebrow" id="study-label">Design study · scripted states · not a game build</p><h1 id="title">The Margin Garden</h1><p class="lede" id="premise">A line can carry a little life.</p></div>
+      <aside class="edition"><span id="baseline">Based on Notebook 0.2.1</span><strong id="draft">EN / 日本語 / 简体中文 · draft translations</strong><a id="play" href="https://paperstrange.github.io/IndiaGames/development/toms-notebook/0.2.1/">Play the current game</a></aside>
+    </section>
+    <section class="directions" aria-labelledby="compare-title">
+      <div class="section-heading"><h2 id="compare-title">One waterway. Two ways to read it.</h2><span id="direction-note">The example and its rules stay the same.</span></div>
+      <div class="direction-buttons" role="group" aria-label="Visual direction" id="direction-group">
+        <button type="button" id="direction-a" aria-pressed="true"><span class="letter" aria-hidden="true">A</span><span><strong id="a-title">Living field sheet</strong><span id="a-detail">Ink, flow and contact share one surface.</span></span></button>
+        <button type="button" id="direction-b" aria-pressed="false"><span class="letter" aria-hidden="true">B</span><span><strong id="b-title">Conservation sheet</strong><span id="b-detail">Inspect the last test beside the current sheet.</span></span></button>
+      </div>
+    </section>
+    <nav class="state-nav" aria-label="Six scripted states" id="state-nav">
+      <button type="button" data-step="0" aria-current="step"><span aria-hidden="true">01</span><strong></strong></button>
+      <button type="button" data-step="1"><span aria-hidden="true">02</span><strong></strong></button>
+      <button type="button" data-step="2"><span aria-hidden="true">03</span><strong></strong></button>
+      <button type="button" data-step="3"><span aria-hidden="true">04</span><strong></strong></button>
+      <button type="button" data-step="4"><span aria-hidden="true">05</span><strong></strong></button>
+      <button type="button" data-step="5"><span aria-hidden="true">06</span><strong></strong></button>
+    </nav>
+    <div class="pager"><button type="button" id="previous-state">Previous state</button><p id="state-position">State 1 / 6</p><button type="button" id="next-state">Next state</button></div>
+    <section class="board-layout" aria-labelledby="state-title">
+      <div class="scene-wrap">
+        <div class="scene-heading"><p id="surface-label">WATER FOLIO / FIELD SHEET</p><span class="state-stamp" id="state-stamp">Need</span></div>
+        <div id="scene" role="img" aria-label="A water drop and a dry seed are separated by a dark blot."></div>
+        <ul class="material-key" aria-label="Scene key" id="material-key"><li><i class="key-water" aria-hidden="true"></i><span id="key-water">Water</span></li><li><i class="key-ink" aria-hidden="true"></i><span id="key-ink">Authored example mark</span></li><li><i class="key-blot" aria-hidden="true"></i><span id="key-blot">Water-absorbing blot</span></li><li><i class="key-seed" aria-hidden="true"></i><span id="key-seed">Waiting seed</span></li></ul>
+      </div>
+      <aside class="reading-card">
+        <p class="eyebrow" id="read-label">Read the page</p>
+        <h2 id="state-title" tabindex="-1"></h2>
+        <p id="state-description"></p>
+        <div class="observation"><h3 id="notice-title">What should be noticed</h3><p id="notice"></p></div>
+        <div class="repair-note"><span class="pencil" aria-hidden="true"></span><p id="repair-note"></p></div>
+      </aside>
+    </section>
+    <section class="boundary" aria-labelledby="question-title"><div><p class="eyebrow" id="question-label">A question for the next observation</p><h2 id="question-title"></h2></div><p id="question-limit"></p></section>
+    <p class="study-limit" id="study-limit">This viewer changes scripted illustrations only. Draw, test and save in the current game; no player result is recorded here.</p>
+    <noscript><p>This design study requires JavaScript to select states. The current game and source documentation remain linked below.</p></noscript>
+  </main>
+  <footer class="wrap"><a id="notes" href="https://github.com/PaperStrange/IndiaGames/blob/main/docs/ui-art-2026-12-03/toms-notebook.md">Design brief and open questions</a><span id="footer-note">Concept comparison · December 2026</span></footer>
+  <p class="sr-only" aria-live="polite" aria-atomic="true" id="announcement"></p>
+</body>
+</html>

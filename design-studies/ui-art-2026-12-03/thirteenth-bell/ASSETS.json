@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "game": "thirteenth-bell",
+  "concept_version": "1",
+  "baseline_version": "0.3.1",
+  "baseline_source_commit": "5f05eb7a9d07803c0773b9531359f17d924552e2",
+  "created_utc": "2026-12-03",
+  "scope": "Two original scripted visual directions; active study files only. No external illustration, font file, map bitmap, user data or telemetry. This register does not hash itself.",
+  "critical_files": [
+    {
+      "path": "index.html",
+      "kind": "study shell and accessible HTML labels",
+      "bytes": 4508,
+      "sha256": "038f034a1776e5ff0a519dd7df652ca4847a7c402448d47ca1ad1d0ed84948bd",
+      "origin": "Authored by the Codex game-design agent for this project on 2026-12-03. No external illustration or generated imagery acquired.",
+      "source_basis": "Bell Square story and rules at 5f05eb7a9d07803c0773b9531359f17d924552e2; no runtime code imported.",
+      "rights": "Project-authored study material in docs/. Branch LICENSE reserves creative content/art/docs rights; no MIT license or third-party redistribution grant is asserted.",
+      "status": "design-study-only; not a game export"
+    },
+    {
+      "path": "styles.css",
+      "kind": "two original authored layout and visual treatments",
+      "bytes": 12468,
+      "sha256": "fe317d7377728a46021004e0dedf04788f0f251eaf0b5e270b8b7432c01c0687",
+      "origin": "Authored by the Codex game-design agent for this project on 2026-12-03. No external illustration or generated imagery acquired.",
+      "source_basis": "Bell Square story and rules at 5f05eb7a9d07803c0773b9531359f17d924552e2; no runtime code imported.",
+      "rights": "Project-authored study material in docs/. Branch LICENSE reserves creative content/art/docs rights; no MIT license or third-party redistribution grant is asserted.",
+      "status": "design-study-only; not a game export"
+    },
+    {
+      "path": "board.js",
+      "kind": "original authored geometric SVG, scripted state diagrams, draft locale copy",
+      "bytes": 31512,
+      "sha256": "4f5431354c6bd96e804a7d4f1adc4abcaf1dc976bdf460647513d727bb52f901",
+      "origin": "Authored by the Codex game-design agent for this project on 2026-12-03. No external illustration or generated imagery acquired.",
+      "source_basis": "Bell Square story and rules at 5f05eb7a9d07803c0773b9531359f17d924552e2; no runtime code imported.",
+      "rights": "Project-authored study material in docs/. Branch LICENSE reserves creative content/art/docs rights; no MIT license or third-party redistribution grant is asserted.",
+      "status": "design-study-only; not a game export"
+    }
+  ],
+  "critical_bytes": 48488,
+  "working_budget_bytes": 262144,
+  "resources": [
+    {
+      "id": "bell-study-diagrams",
+      "contained_in": "board.js",
+      "origin": "New code-authored SVG geometry: stalls, sheltered well, crowd silhouettes, Mina/crate/redflowers, route and clock. Causal scene motifs refer to existing Bell project story. No copied map/capture bytes.",
+      "rights_evidence": "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/LICENSE",
+      "review_status": "Independent review pending; no human preference approval."
+    },
+    {
+      "id": "system-fonts",
+      "contained_in": "styles.css",
+      "origin": "CSS names installed system sans/serif stacks and Japanese/Chinese fallbacks. No font file shipped or downloaded.",
+      "rights_evidence": "No font is redistributed by this study; actual installed fonts depend on the device.",
+      "review_status": "Fluent language and physical-device review pending."
+    },
+    {
+      "id": "source-semantics",
+      "contained_in": "board.js",
+      "origin": "Scenario descriptions derive from js/square-event.js, js/visit-plan.js, js/data.js squareAction and js/engine.js renderMinaThread at the pinned baseline.",
+      "rights_evidence": "Project content remains reserved under the branch LICENSE.",
+      "review_status": "Ordinary example only; borrowing, catastrophic interruption, reports and late arrival not simulated."
+    }
+  ],
+  "provenance_owner_role": "UI/game-design agent; human asset curator assignment TBD",
+  "excluded_resources": [
+    "assets/images/town-map.svg",
+    "assets/images/town-map.webp",
+    "All gameplay screenshots",
+    "All competitor and franchise art",
+    "All original Notebook product assets"
+  ],
+  "limits": [
+    "No gameplay or physics is implemented.",
+    "No proof of human comprehension, attraction, fun or device comfort.",
+    "All three language catalogs are draft study translations.",
+    "An inventory is not release approval or a new external reuse license."
+  ]
+}

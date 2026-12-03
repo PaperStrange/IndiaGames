@@ -1,5 +1,7 @@
 # UI/art workstream — execution plan
 
+**December 3 continuation:** stage 2 is now documented in the [visual state-board packet](../ui-art-boards-2026-12-03/README.md), with [verification and limitations](../ui-art-boards-2026-12-03/VERIFICATION.md). SH-31/KF-38/TB-30/TN-19 advance to **active** for composition delivery; none is complete. The table below preserves the original planning state. Stages 3–5 still require a supported direction decision, new runtime work and human observations; current game versions are unchanged.
+
 This December 3 addition is authorized planning and asset inspection. It complements the settled research sequence: inspect evidence, prepare alternatives, select a bounded change, build and observe it. Do not wait for thirty participants to organize assets, compare layouts or reproduce defects. A larger gameplay/art direction remains a decision supported by fresh observations; retain or stop is valid.
 
 ## Sequence and ownership

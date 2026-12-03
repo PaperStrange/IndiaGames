@@ -2,8 +2,8 @@
   "schema_version": 2,
   "review_date_utc": "2026-11-04",
   "repository": "https://github.com/PaperStrange/IndiaGames",
-  "coordination_branch": "plan/ui-art-milestone-2026-12-03",
-  "coordination_base": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+  "coordination_branch": "design/ui-art-state-boards-2026-12-03",
+  "coordination_base": "90fe179418e7d9eab248636f3b18cb556b3741af",
   "implementation_started": true,
   "incoming_evidence": {
     "status": "november_6_owner_confirmed_human_feedback_reconciled",
@@ -44,7 +44,7 @@
       "lane": "memorable",
       "name": "Small Hours",
       "branch": "memorable-moments-game",
-      "reviewed_head": "86be3df4f1a1f436329dd0b07c22aa7e2707eb8a",
+      "reviewed_head": "2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa",
       "prior_manifest_source": "f8b725d2ce3038a38c0b49dce564bc0c7b0856d0",
       "runtime_scope": [
         "memorable-moments-game/play",
@@ -255,13 +255,35 @@
         "independent_review_document": "docs/interaction-repairs-2026-12-02/README.md"
       },
       "current_decision_document": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/PLAN.md",
-      "independent_review": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/SMALL-HOURS-INDEPENDENT-REVIEW.md"
+      "independent_review": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/SMALL-HOURS-INDEPENDENT-REVIEW.md",
+      "ui_art_study": {
+        "kind": "scripted-design-study",
+        "source_commit": "2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa",
+        "source_path": "docs/gamejam/ui-art-boards-2026-12-03/",
+        "publication_path": "design-studies/ui-art-2026-12-03/small-hours/",
+        "directions": [
+          "a",
+          "b"
+        ],
+        "stories": [
+          "default"
+        ],
+        "states_per_story": 6,
+        "locales": [
+          "en",
+          "ja",
+          "zh-Hans"
+        ],
+        "translation_status": "draft_unreviewed",
+        "human_validation": false,
+        "inventory_sha256": "8a94bcee51c6827decb7a5e890e78bdc4503ecffb267c0388828b4b83abbf4f7"
+      }
     },
     {
       "lane": "vivid",
       "name": "Vivid — small worlds, lasting traces",
       "branch": "vivid-2.5d-photo-game",
-      "reviewed_head": "dc39de8fa3ba175acc067a4c4e09820eee2f2d03",
+      "reviewed_head": "04980b79d400add08ba74c718bf700bbe46f39c9",
       "prior_manifest_source": "0b35e3fb23bef222f3f3cae72d2b78f6ab72d18b",
       "runtime_scope": [
         "vivid-2.5d-photo-game/play"
@@ -597,13 +619,36 @@
         "version": "0.3.1",
         "independent_review_document": "docs/interaction-repairs-2026-12-02/README.md"
       },
-      "independent_review": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/VIVID-INDEPENDENT-REVIEW.md"
+      "independent_review": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/VIVID-INDEPENDENT-REVIEW.md",
+      "ui_art_study": {
+        "kind": "scripted-design-study",
+        "source_commit": "04980b79d400add08ba74c718bf700bbe46f39c9",
+        "source_path": "docs/gamejam/ui-art-boards-2026-12-03/",
+        "publication_path": "design-studies/ui-art-2026-12-03/keepers-frame/",
+        "directions": [
+          "a",
+          "b"
+        ],
+        "stories": [
+          "iona",
+          "mara"
+        ],
+        "states_per_story": 6,
+        "locales": [
+          "en",
+          "ja",
+          "zh-Hans"
+        ],
+        "translation_status": "draft_unreviewed",
+        "human_validation": false,
+        "inventory_sha256": "476f710636af4d97cdf8689abe9505a71e8afc290c43071522c60f9c1a90ebdb"
+      }
     },
     {
       "lane": "bell",
       "name": "The Thirteenth Bell",
       "branch": "the-thirteenth-bell",
-      "reviewed_head": "5f05eb7a9d07803c0773b9531359f17d924552e2",
+      "reviewed_head": "8cfde431c74ab8882336f80e915f5883c52a5360",
       "prior_manifest_source": "c2a0a3e385be5b75324f978e84eb273b7d23e404",
       "runtime_scope": [
         "index.html",
@@ -832,13 +877,35 @@
         "version": "0.3.1",
         "independent_review_document": "docs/interaction-repairs-2026-12-02/README.md"
       },
-      "independent_review": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/BELL-INDEPENDENT-REVIEW.md"
+      "independent_review": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/BELL-INDEPENDENT-REVIEW.md",
+      "ui_art_study": {
+        "kind": "scripted-design-study",
+        "source_commit": "8cfde431c74ab8882336f80e915f5883c52a5360",
+        "source_path": "docs/gamejam/ui-art-boards-2026-12-03/",
+        "publication_path": "design-studies/ui-art-2026-12-03/thirteenth-bell/",
+        "directions": [
+          "a",
+          "b"
+        ],
+        "stories": [
+          "default"
+        ],
+        "states_per_story": 6,
+        "locales": [
+          "en",
+          "ja",
+          "zh-Hans"
+        ],
+        "translation_status": "draft_unreviewed",
+        "human_validation": false,
+        "inventory_sha256": "7e018cf28318a69a472983264232488b3360b3cf546a34dfc22e2ece4b42e7f1"
+      }
     },
     {
       "lane": "notebook",
       "name": "Tom’s Notebook · ink redesign",
       "branch": "toms_notebook",
-      "reviewed_head": "a7382336eb6f749268a71b065e4cf30f0190dbe0",
+      "reviewed_head": "1eb5c6a7e2fd9a7973983b8addd1bcea4682c961",
       "runtime_scope": [
         "game"
       ],
@@ -1046,7 +1113,29 @@
         "version": "0.2.1",
         "independent_review_document": "docs/interaction-repairs-2026-12-02/README.md"
       },
-      "current_decision_document": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/PLAN.md"
+      "current_decision_document": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/PLAN.md",
+      "ui_art_study": {
+        "kind": "scripted-design-study",
+        "source_commit": "1eb5c6a7e2fd9a7973983b8addd1bcea4682c961",
+        "source_path": "docs/gamejam/ui-art-boards-2026-12-03/",
+        "publication_path": "design-studies/ui-art-2026-12-03/toms-notebook/",
+        "directions": [
+          "a",
+          "b"
+        ],
+        "stories": [
+          "default"
+        ],
+        "states_per_story": 6,
+        "locales": [
+          "en",
+          "ja",
+          "zh-Hans"
+        ],
+        "translation_status": "draft_unreviewed",
+        "human_validation": false,
+        "inventory_sha256": "925ba7b217722279a848459d599c589717f3bb79469cf1d156bb26ed8f2531c9"
+      }
     }
   ],
   "research": {
@@ -1284,7 +1373,7 @@
   },
   "plan_date_utc": "2026-11-15",
   "evidence_intake_date_utc": "2026-11-04",
-  "publication_branch": "plan/ui-art-milestone-2026-12-03",
+  "publication_branch": "design/ui-art-state-boards-2026-12-03",
   "historical_review_commit": "e0a3b13bcc8eb212a0f9b61a0f2d909a34fadaee",
   "dashboard_date_utc": "2026-12-03",
   "historical_coordination_branch": "gamejam-next-iteration-2026-10-20",
@@ -2113,7 +2202,7 @@
   },
   "ui_art_iteration": {
     "date_utc": "2026-12-03",
-    "status": "audit_filed_design_and_runtime_pending",
+    "status": "boards_reviewed_runtime_and_human_selection_pending",
     "plan_document": "docs/ui-art-2026-12-03/PLAN.md",
     "catalog_document": "docs/ui-art-2026-12-03/ASSETS.md",
     "tasks": [
@@ -2124,6 +2213,15 @@
     ],
     "runtime_changed": false,
     "human_validation": false,
-    "previous_publication_proof": "https://github.com/PaperStrange/IndiaGames/pull/39#issuecomment-7383950080"
+    "previous_publication_proof": "https://github.com/PaperStrange/IndiaGames/pull/39#issuecomment-7383950080",
+    "visual_boards": {
+      "catalog": "docs/ui-art-boards-2026-12-03/catalog.json",
+      "gallery_path": "design-studies/ui-art-2026-12-03/",
+      "directions": 8,
+      "scenarios": 5,
+      "states_per_scenario": 6,
+      "human_validation": false,
+      "game_runtime_changed": false
+    }
   }
 }

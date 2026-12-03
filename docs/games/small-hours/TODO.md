@@ -1,8 +1,12 @@
 # Small Hours — unchanged-baseline pilot
 
-## UI and art milestone · December 3
+## Visual composition delivered · December 3
 
-**SH-31: proposed; audit delivered, visual slice not implemented.** [Per-game brief](../../ui-art-2026-12-03/small-hours.md) compares **paired paper construction or miniature exhibit**. Preserve both contributions through test, revision and the shared keepsake. Prepare two state boards and collect traceable assets now; select a larger direction against fresh evidence before runtime implementation. [Sequence and checks](../../ui-art-2026-12-03/PLAN.md) · [Asset catalog and governance](../../ui-art-2026-12-03/ASSETS.md). Existing human card SH-29 and official release gates remain open; no new launch date or completed art production is claimed.
+**SH-31: active; runtime selection still pending.** Two directions are available in the [scripted state study](https://paperstrange.github.io/IndiaGames/design-studies/ui-art-2026-12-03/small-hours/). [Pinned source](https://github.com/PaperStrange/IndiaGames/blob/2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa/docs/gamejam/ui-art-boards-2026-12-03/README.md) · [catalog](../../ui-art-boards-2026-12-03/catalog.json) · [review guide](../../ui-art-boards-2026-12-03/REVIEW-GUIDE.md). These concepts do not replace the current playable game or fresh human observations. Earlier planning entries below retain their dated scope.
+
+## Earlier UI/art audit plan · December 3
+
+**At this earlier checkpoint, SH-31 was proposed; the audit was delivered and boards were pending.** The current composition entry above supersedes that planning status. [Per-game brief](../../ui-art-2026-12-03/small-hours.md) compares **paired paper construction or miniature exhibit**. Preserve both contributions through test, revision and the shared keepsake. Prepare two state boards and collect traceable assets now; select a larger direction against fresh evidence before runtime implementation. [Sequence and checks](../../ui-art-2026-12-03/PLAN.md) · [Asset catalog and governance](../../ui-art-2026-12-03/ASSETS.md). Existing human card SH-29 and official release gates remain open; no new launch date or completed art production is claimed.
 
 ## Next iteration / TBD · December 2
 

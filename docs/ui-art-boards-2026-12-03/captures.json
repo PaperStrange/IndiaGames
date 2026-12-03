@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "kind": "concept-capture-provenance",
+  "entries": [
+    {
+      "game": "small-hours",
+      "direction": "a",
+      "step": 4,
+      "lang": "en",
+      "title": "Try a different relationship.",
+      "source_commit": "2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa",
+      "sha256": "d6661632fe03aba6849629efb9dcba6d054cf6cbc0511ce736da082096cd319c",
+      "width": 699,
+      "height": 552,
+      "captured_at": "2026-12-03T16:53:39.815Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scene_selector": "#scene",
+      "path": "captures/small-hours-a.png",
+      "bytes": 28665,
+      "kind": "scripted_design_study_capture",
+      "transform": "none; exact scene-element screenshot; not a game capture"
+    },
+    {
+      "game": "small-hours",
+      "direction": "b",
+      "step": 4,
+      "lang": "en",
+      "title": "Try a different relationship.",
+      "source_commit": "2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa",
+      "sha256": "928e4553eab0fab8d3c6d60cd827bfa3a7d33fa8b74764639add9d18497ab992",
+      "width": 729,
+      "height": 583,
+      "captured_at": "2026-12-03T16:53:41.823Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scene_selector": "#scene",
+      "path": "captures/small-hours-b.png",
+      "bytes": 40160,
+      "kind": "scripted_design_study_capture",
+      "transform": "none; exact scene-element screenshot; not a game capture"
+    },
+    {
+      "game": "keepers-frame",
+      "direction": "a",
+      "story": "mara",
+      "step": 4,
+      "lang": "en",
+      "title": "A new place needs a new test",
+      "source_commit": "04980b79d400add08ba74c718bf700bbe46f39c9",
+      "sha256": "a7af20908fdfad23a5f9bcaf60c5ad8db7fd40a72c66a0b0801849da3842d637",
+      "width": 1148,
+      "height": 1019,
+      "captured_at": "2026-12-03T17:04:28.305Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1179
+      },
+      "scene_selector": "#scene",
+      "path": "captures/keepers-frame-a.png",
+      "bytes": 135982,
+      "kind": "scripted_design_study_capture",
+      "transform": "none; exact scene-element screenshot; not a game capture"
+    },
+    {
+      "game": "keepers-frame",
+      "direction": "b",
+      "story": "mara",
+      "step": 4,
+      "lang": "en",
+      "title": "A new place needs a new test",
+      "source_commit": "04980b79d400add08ba74c718bf700bbe46f39c9",
+      "sha256": "5034bd23c1e4bc586923cb43566b19d0fc808474778c6fde0c7848adc13db828",
+      "width": 1148,
+      "height": 660,
+      "captured_at": "2026-12-03T17:04:30.463Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scene_selector": "#scene",
+      "path": "captures/keepers-frame-b.png",
+      "bytes": 56027,
+      "kind": "scripted_design_study_capture",
+      "transform": "none; exact scene-element screenshot; not a game capture"
+    },
+    {
+      "game": "thirteenth-bell",
+      "direction": "a",
+      "step": 4,
+      "lang": "en",
+      "title": "One uncrushed flower reaches the well.",
+      "source_commit": "8cfde431c74ab8882336f80e915f5883c52a5360",
+      "sha256": "22848031f90a3099777dfa15a49bd232e83812dfa2294445d6071d9f9a0c1cb0",
+      "width": 1256,
+      "height": 749,
+      "captured_at": "2026-12-03T16:49:02.506Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scene_selector": "#scene",
+      "path": "captures/thirteenth-bell-a.png",
+      "bytes": 87330,
+      "kind": "scripted_design_study_capture",
+      "transform": "none; exact scene-element screenshot; not a game capture"
+    },
+    {
+      "game": "thirteenth-bell",
+      "direction": "b",
+      "step": 4,
+      "lang": "en",
+      "title": "One uncrushed flower reaches the well.",
+      "source_commit": "8cfde431c74ab8882336f80e915f5883c52a5360",
+      "sha256": "018c67cbaa994eb723007b193b54555aa8d16b04cdbf7cfbad23521b6595866f",
+      "width": 1256,
+      "height": 920,
+      "captured_at": "2026-12-03T16:49:06.413Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scene_selector": "#scene",
+      "path": "captures/thirteenth-bell-b.png",
+      "bytes": 103570,
+      "kind": "scripted_design_study_capture",
+      "transform": "none; exact scene-element screenshot; not a game capture"
+    },
+    {
+      "game": "toms-notebook",
+      "direction": "a",
+      "step": 4,
+      "lang": "en",
+      "title": "Keep the useful ends. Change the middle.",
+      "source_commit": "1eb5c6a7e2fd9a7973983b8addd1bcea4682c961",
+      "sha256": "d6887ee924d2ca99d105cec5453e49a73073fb6644d0ed5884cc18d881464193",
+      "width": 819,
+      "height": 496,
+      "captured_at": "2026-12-03T17:08:09.713Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scene_selector": "#scene",
+      "path": "captures/toms-notebook-a.png",
+      "bytes": 30147,
+      "kind": "scripted_design_study_capture",
+      "transform": "none; exact scene-element screenshot; not a game capture"
+    },
+    {
+      "game": "toms-notebook",
+      "direction": "b",
+      "step": 4,
+      "lang": "en",
+      "title": "Keep the useful ends. Change the middle.",
+      "source_commit": "1eb5c6a7e2fd9a7973983b8addd1bcea4682c961",
+      "sha256": "d68da8fa173f776c116160aed6c4238c1e6a8191211a5612ef8c15de60485fcc",
+      "width": 819,
+      "height": 440,
+      "captured_at": "2026-12-03T17:08:11.847Z",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "scene_selector": "#scene",
+      "path": "captures/toms-notebook-b.png",
+      "bytes": 41610,
+      "kind": "scripted_design_study_capture",
+      "transform": "none; exact scene-element screenshot; not a game capture"
+    }
+  ]
+}

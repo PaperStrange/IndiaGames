@@ -1198,7 +1198,7 @@
       "lane": "memorable",
       "perspective": "UI / art / accessibility",
       "priority": "P1",
-      "status": "proposed",
+      "status": "active",
       "owner_role": "Game UI/art designer + asset curator + integrator; independent QA",
       "title": "Build one evidence-led Small Hours UI and art slice",
       "deliverable": "Two state-board alternatives, a justified selection, tracked editable assets and one verified immutable visual slice.",
@@ -1216,7 +1216,11 @@
       "completion_evidence": [],
       "authorization_date_utc": "2026-12-03",
       "plan_settled": true,
-      "progress_summary": "Audit and sourcing plan filed. Design boards, direction selection and implementation remain pending; SH-29 continues to own fresh human observations."
+      "progress_summary": "Two visual directions and six-state scripted boards composed, technically checked and independently reviewed. Larger direction selection, runtime implementation and fresh human observations remain pending; no art/gameplay approval is inferred.",
+      "progress_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa/docs/gamejam/ui-art-boards-2026-12-03/README.md",
+        "https://github.com/PaperStrange/IndiaGames/tree/main/docs/ui-art-boards-2026-12-03"
+      ]
     },
     {
       "id": "KF-01",
@@ -2292,7 +2296,7 @@
       "lane": "vivid",
       "perspective": "UI / art / accessibility",
       "priority": "P1",
-      "status": "proposed",
+      "status": "active",
       "owner_role": "Game UI/art designer + asset curator + integrator; independent QA",
       "title": "Build one evidence-led Vivid UI and art slice",
       "deliverable": "Two state-board alternatives, a justified selection, tracked editable assets and one verified immutable visual slice.",
@@ -2310,7 +2314,11 @@
       "completion_evidence": [],
       "authorization_date_utc": "2026-12-03",
       "plan_settled": true,
-      "progress_summary": "Audit and sourcing plan filed. Design boards, direction selection and implementation remain pending; KF-36 continues to own fresh human observations."
+      "progress_summary": "Two visual directions and six-state scripted boards composed, technically checked and independently reviewed. Larger direction selection, runtime implementation and fresh human observations remain pending; no art/gameplay approval is inferred.",
+      "progress_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/04980b79d400add08ba74c718bf700bbe46f39c9/docs/gamejam/ui-art-boards-2026-12-03/README.md",
+        "https://github.com/PaperStrange/IndiaGames/tree/main/docs/ui-art-boards-2026-12-03"
+      ]
     },
     {
       "id": "TB-01",
@@ -3201,7 +3209,7 @@
       "lane": "bell",
       "perspective": "UI / art / accessibility",
       "priority": "P1",
-      "status": "proposed",
+      "status": "active",
       "owner_role": "Game UI/art designer + asset curator + integrator; independent QA",
       "title": "Build one evidence-led Bell UI and art slice",
       "deliverable": "Two state-board alternatives, a justified selection, tracked editable assets and one verified immutable visual slice.",
@@ -3219,7 +3227,11 @@
       "completion_evidence": [],
       "authorization_date_utc": "2026-12-03",
       "plan_settled": true,
-      "progress_summary": "Audit and sourcing plan filed. Design boards, direction selection and implementation remain pending; TB-28 continues to own fresh human observations."
+      "progress_summary": "Two visual directions and six-state scripted boards composed, technically checked and independently reviewed. Larger direction selection, runtime implementation and fresh human observations remain pending; no art/gameplay approval is inferred.",
+      "progress_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/8cfde431c74ab8882336f80e915f5883c52a5360/docs/gamejam/ui-art-boards-2026-12-03/README.md",
+        "https://github.com/PaperStrange/IndiaGames/tree/main/docs/ui-art-boards-2026-12-03"
+      ]
     },
     {
       "id": "TN-01",
@@ -3726,7 +3738,7 @@
       "lane": "notebook",
       "perspective": "UI / art / accessibility",
       "priority": "P1",
-      "status": "proposed",
+      "status": "active",
       "owner_role": "Game UI/art designer + asset curator + integrator; independent QA",
       "title": "Build one evidence-led Notebook UI and art slice",
       "deliverable": "Two state-board alternatives, a justified selection, tracked editable assets and one verified immutable visual slice.",
@@ -3744,7 +3756,11 @@
       "completion_evidence": [],
       "authorization_date_utc": "2026-12-03",
       "plan_settled": true,
-      "progress_summary": "Audit and sourcing plan filed. Design boards, direction selection and implementation remain pending; TN-17 continues to own fresh human observations."
+      "progress_summary": "Two visual directions and six-state scripted boards composed, technically checked and independently reviewed. Larger direction selection, runtime implementation and fresh human observations remain pending; no art/gameplay approval is inferred.",
+      "progress_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/1eb5c6a7e2fd9a7973983b8addd1bcea4682c961/docs/gamejam/ui-art-boards-2026-12-03/README.md",
+        "https://github.com/PaperStrange/IndiaGames/tree/main/docs/ui-art-boards-2026-12-03"
+      ]
     }
   ]
 }

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-03",
+  "kind": "gallery-interface-and-concept-capture-resource-record",
+  "interface": {
+    "origin": "Original project HTML/CSS authored by the coordinator agent for this milestone; no third-party template or artwork import.",
+    "editable_source": [
+      "index.html",
+      "styles.css"
+    ],
+    "files": {
+      "index.html": {
+        "path": "design-studies/ui-art-2026-12-03/index.html",
+        "bytes": 8396,
+        "sha256": "5a9f1f988a8cfdf59bc306dbfbc98312ed138b5285f5be08884ec152a8a71ab1"
+      },
+      "styles.css": {
+        "path": "design-studies/ui-art-2026-12-03/styles.css",
+        "bytes": 4038,
+        "sha256": "214cae9f6d8422b6241ce0caf4bd5d395147f247bbd807b8a025437e1cbb362e"
+      }
+    },
+    "visual_groups": [
+      "Responsive comparison layout with natural image ratios",
+      "System-font heading and control typography",
+      "CSS rules, color fields and keyboard-focus outlines"
+    ],
+    "fonts": "Local system-ui and Georgia/serif fallbacks; no font file shipped or external font requested.",
+    "owner_role": "Dashboard/publication integrator",
+    "rights_note": "Project-authored interface provenance; this record does not expand rights to existing game art or provide a separate artwork license."
+  },
+  "inherited_favicon": {
+    "path": "assets/hub/favicon.svg",
+    "source_commit": "90fe179418e7d9eab248636f3b18cb556b3741af",
+    "bytes": 293,
+    "sha256": "8c8d7a2f1b4b3107be407adb59f3547d56abb9fe389f0461ae9610673960e44b",
+    "usage": "Same existing repository hub icon, copied zero times and unchanged.",
+    "rights_record": "docs/ui-art-2026-12-03/catalog.json; retain its existing provenance/rights status."
+  },
+  "captures": {
+    "registry": "docs/ui-art-boards-2026-12-03/captures.json",
+    "registry_sha256": "17d1ae8aec27e4ddfc3b6161d33a1bfecd45dbc40dcd57483d32185184a6bd8a",
+    "count": 8,
+    "bytes": 523491,
+    "origin": "Direct Chromium scene-element screenshots of the four authored scripted studies, two each. Not game captures or human records.",
+    "modifications": "None; original captured PNG bytes are served unchanged. CSS displays natural aspect ratio.",
+    "rights_note": "Derived from the exact source study, inheriting its ASSETS.json provenance and rights boundaries. No third-party reference screenshots used."
+  },
+  "performance_note": "Recorded source/capture file sizes are byte budgets, not a cold-load or physical-device performance result. Images use lazy loading and asynchronous decoding.",
+  "new_external_acquisitions": 0,
+  "storage_or_telemetry": false
+}
