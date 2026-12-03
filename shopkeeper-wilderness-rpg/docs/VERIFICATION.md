@@ -31,6 +31,6 @@ The owner enabled HTTP preview port 3000 on December 3. Cloud returned an owner-
 
 ## Upload and remaining evaluation
 
-The standalone branch contains the approved plan, source, tests, attributed research, original art and selected verification artifacts. The delivery commit and remote SHA are recorded in the originating chat after the actual push.
+The standalone branch contains the approved plan, source, tests, attributed research, original art and selected verification artifacts. The game and evidence were pushed at [`feeb609b37485aa97470417d695dd5b7ac281bea`](https://github.com/PaperStrange/IndiaGames/commit/feeb609b37485aa97470417d695dd5b7ac281bea); `git ls-remote` confirmed the same full SHA. The following delivery-record commit changes documentation only, with runtime hashes unchanged.
 
 The owner can now play through the demo and use [PLAYTEST.md](PLAYTEST.md) to record whether route decisions, build choices and customer demand feel connected. Human testing, physical-device checks, additional languages and official-release approval remain unperformed.

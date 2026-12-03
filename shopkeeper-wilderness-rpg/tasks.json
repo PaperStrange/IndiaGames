@@ -5,7 +5,7 @@
   "approved_on": "2026-12-03",
   "updated_on": "2026-12-03",
   "audience": "owner-only private development demo",
-  "status_note": "Implementation and local browser verification complete; owner-only portal configured and backing game serving. Git upload result is recorded in the delivery chat after push.",
+  "status_note": "Implementation, verification, approved plan upload and remote source-revision check complete. Private portal is configured and backing game serves; owner-authenticated playback is not independently observed.",
   "tasks": [
     {
       "id": "BB01",
@@ -87,7 +87,7 @@
     {
       "id": "BB06",
       "title": "Commit and push code, approved plan, and evidence",
-      "status": "ready_to_push",
+      "status": "completed",
       "owner": "root",
       "acceptance": [
         "Commit the isolated implementation, approved plan, research, art record, verification results, and task ledger.",
@@ -96,7 +96,8 @@
       ],
       "evidence": [
         "docs/PLAN.md",
-        "docs/VERIFICATION.md"
+        "docs/VERIFICATION.md",
+        "https://github.com/PaperStrange/IndiaGames/commit/feeb609b37485aa97470417d695dd5b7ac281bea"
       ]
     }
   ]
