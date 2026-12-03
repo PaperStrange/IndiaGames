@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="game-version" content="0.3.1-development">
+  <meta name="game-version" content="0.4.0-development">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="data:," />
@@ -33,7 +33,7 @@
         </div>
         <div class="brief"><span class="sigil">13</span><div><b id="objectiveTitle">Find what the tower is pulling from the town.</b><span id="objectiveText">Choose a district. Each visit advances the clock; at midnight, the town returns changed.</span></div></div>
         <section class="mina-thread contrast-only" id="minaThread" hidden aria-labelledby="minaThreadTitle">
-          <div class="thread-head"><b id="minaThreadTitle">One flower. A different morning.</b><span class="development-label">Development 0.3.1</span></div>
+          <div class="thread-head"><b id="minaThreadTitle">One flower. A different morning.</b><span class="development-label">Development 0.4.0</span></div>
           <ol class="memory-trail"><li id="threadWitness"><span>01</span><b>Witness</b></li><li id="threadRemember"><span>02</span><b>Remember</b></li><li id="threadIntervene"><span>03</span><b>Intervene</b></li></ol>
           <p id="minaThreadText"></p><button class="text-btn" id="followMina" type="button">Visit Bell Square</button>
         </section>
@@ -42,9 +42,13 @@
         <section class="forecast" aria-labelledby="forecastTitle"><div class="forecast-head"><div><div class="forecast-label" id="forecastLabel">Prediction · before the next bell</div><h3 id="forecastTitle">What changes by noon?</h3><p id="forecastClue">Read the schedule, then commit before you travel.</p></div><div class="forecast-state" id="forecastState">Undeclared</div></div><p class="forecast-memory" id="forecastMemory" hidden></p><div class="prediction-choices" id="predictionChoices"></div></section>
         <div class="map-head"><h2>Where do you go?</h2><p id="mapPace">Each district holds an activity, not an answer.<br>Three visits before midnight.</p></div>
         <div class="town-map" id="townMap" aria-label="Map of Bellweather with six district buttons">
-          <img class="map-art" src="assets/images/town-map.svg" alt="" aria-hidden="true" />
+          <div class="map-canvas">
+          <img class="map-art original-map-art" src="assets/images/town-map.svg" alt="" aria-hidden="true" />
+          <img class="map-art nocturne-map-art" src="assets/images/town-map-nocturne.svg" alt="" aria-hidden="true" hidden />
+          <div class="map-landmarks" aria-hidden="true" hidden><i class="p-square">01</i><i class="p-gate">02</i><i class="p-glass">03</i><i class="p-hospice">04</i><i class="p-archive">05</i><i class="p-underbell">06</i></div>
           <div class="map-caption" id="mapCaption">Loop I · The ordinary morning</div>
           <div class="map-clock" id="mapClock" aria-hidden="true"><i class="clock-hand hour" id="hourHand"></i><i class="clock-hand minute" id="minuteHand"></i><i class="clock-pin"></i><span id="mapClockPhase">Dawn · 7:00</span></div>
+          </div>
           <div id="mapPlaces"></div>
           <div class="legend">Red: new activity · Green: visited this loop</div>
         </div>
@@ -72,7 +76,7 @@
         </section>
         <section class="encounter-panel" id="eventModal" aria-labelledby="eventTitle">
           <div class="event-art"><div id="eventIcon"></div><div class="weather" id="eventWeather"></div></div>
-          <div class="event-body"><div class="encounter-top"><div><div class="event-label" id="eventLabel"></div><h2 id="eventTitle"></h2></div><button class="close-encounter" id="closeEncounter" type="button">Choose elsewhere</button></div><p id="eventText"></p><div class="borrow-minute" id="borrowPanel" hidden><p id="borrowCopy"></p><button class="skip-scene" id="borrowMinute" type="button" aria-pressed="false">Borrow a minute · 1 Momentum</button></div><button class="skip-scene" id="skipScene" type="button" hidden>Skip mastered scene · Spend 1 Momentum</button><p class="plan-instruction" id="planInstruction" hidden>Choose a plan. Change your mind freely before you commit.</p><div class="choices" id="choices"></div><section id="visitPlan" class="visit-plan" hidden aria-labelledby="planTitle" aria-live="polite"><h3 id="planTitle"></h3><div class="plan-metrics"><div><span>Clock</span><b id="planClock"></b></div><div><span>Fracture</span><b id="planFracture"></b></div><div><span>Momentum cost</span><b id="planMomentum"></b></div></div><p id="planOutcome"></p></section><div id="result" hidden><p class="result-note" id="resultText"></p><button class="primary" id="continueBtn" type="button">Continue the day</button></div></div>
+          <div class="event-body"><div class="encounter-top"><div><div class="event-label" id="eventLabel"></div><h2 id="eventTitle"></h2></div><button class="close-encounter" id="closeEncounter" type="button">Choose elsewhere</button></div><p id="eventText"></p><div class="borrow-minute" id="borrowPanel" hidden><p id="borrowCopy"></p><button class="skip-scene" id="borrowMinute" type="button" aria-pressed="false">Borrow a minute · 1 Momentum</button></div><button class="skip-scene" id="skipScene" type="button" hidden>Skip mastered scene · Spend 1 Momentum</button><p class="plan-instruction" id="planInstruction" hidden>Choose a plan. Change your mind freely before you commit.</p><div class="choices" id="choices"></div><div id="planDock"><section id="visitPlan" class="visit-plan" hidden aria-labelledby="planTitle" aria-live="polite"><h3 id="planTitle"></h3><div class="plan-metrics"><div><span>Clock</span><b id="planClock"></b></div><div><span>Fracture</span><b id="planFracture"></b></div><div><span>Momentum cost</span><b id="planMomentum"></b></div></div><p id="planOutcome"></p></section><div id="result" hidden><p class="result-note" id="resultText"></p><button class="primary" id="continueBtn" type="button">Continue the day</button></div><button id="revisePlan" class="text-btn contrast-only" type="button" hidden>Revise this plan</button></div></div>
         </section>
       </section>
       <aside class="side">
@@ -132,7 +136,7 @@
 
   <section class="event" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle"><div class="event-card"><div class="event-body"><div class="event-label">How to play</div><h2 id="rulesTitle">Read the schedule. Risk the town.</h2><p id="rulesText">Before each bell, declare a prediction about the scheduled event. A correct call earns Momentum; spend 1 Momentum to skip a district scene you mastered in an earlier loop. Every action adds 1 Fracture, while dangerous actions add 2. At 4, catastrophe advances and midnight arrives early. At the Anchor Board, choose one bond and one object to survive the reset. Route, song, lens, and every Scar persist automatically.</p><button class="primary" id="closeRules" type="button">Back to the map</button></div></div></section>
 
-  <section class="event" id="batchModal" role="dialog" aria-modal="true" aria-labelledby="batchTitle"><div class="event-card"><div class="event-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 13h38v38H13zM13 31h38M31 13v38"/><path d="m20 23 4 4 8-9M38 41l8-8M46 41l-8-8"/></svg><div class="weather">The bell answers<br>all at once.</div></div><div class="event-body"><div class="event-label" id="batchLabel">Phase boundary · commitments resolve</div><h2 id="batchTitle">The town reveals what changed.</h2><p id="batchIntro">No theory is confirmed while you act. At the bell, prediction and consequence arrive together.</p><div class="batch-list" id="batchList"></div><button class="primary" id="batchContinue" type="button">Enter the next phase</button></div></div></section>
+  <section class="event" id="batchModal" role="dialog" aria-modal="true" aria-labelledby="batchTitle"><div class="event-card"><div class="event-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 13h38v38H13zM13 31h38M31 13v38"/><path d="m20 23 4 4 8-9M38 41l8-8M46 41l-8-8"/></svg><div class="weather">The bell answers<br>all at once.</div></div><div class="event-body"><div class="event-label" id="batchLabel">Phase boundary · commitments resolve</div><h2 id="batchTitle">The town reveals what changed.</h2><p id="batchIntro">No theory is confirmed while you act. At the bell, prediction and consequence arrive together.</p><figure id="batchSquareScene" hidden aria-labelledby="batchSquareProvenance"><figcaption id="batchSquareProvenance"></figcaption><div id="batchSquareArt"></div><p id="batchSquareCaption"></p></figure><div class="batch-list" id="batchList"></div><button class="primary" id="batchContinue" type="button">Enter the next phase</button></div></div></section>
 
   <section class="event" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle"><div class="event-card"><div class="event-art"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M15 20A23 23 0 1 1 10 37M15 20V8M15 20h12"/><path d="M32 19v14l10 6"/></svg><div class="weather">The streets return.<br>The story does not.</div></div><div class="event-body"><div class="event-label">Anchor Board · the thirteenth bell</div><h2 id="resetTitle">What must tomorrow remember?</h2><p id="resetText"></p><div class="anchor-board" id="anchorBoard"><div class="anchor-column"><h3>One bond</h3><div class="anchor-options" id="bondOptions"></div></div><div class="anchor-column"><h3>One object</h3><div class="anchor-options" id="objectOptions"></div></div></div><button class="primary" id="wakeBtn" type="button" disabled>Choose a bond and an object</button></div></div></section>
 

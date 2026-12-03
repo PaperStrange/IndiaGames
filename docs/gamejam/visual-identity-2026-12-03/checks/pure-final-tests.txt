@@ -1,0 +1,13 @@
+✔ tests/build.test.cjs (2339.79295ms)
+✔ tests/echo-time.test.cjs (72.469675ms)
+✔ tests/locales.test.cjs (108.598374ms)
+✔ tests/square-event.test.cjs (103.365194ms)
+✔ tests/visit-plan.test.cjs (72.511424ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2353.52055

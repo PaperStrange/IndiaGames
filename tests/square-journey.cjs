@@ -59,7 +59,7 @@ async function observe(label) {
     square: await text('#squareStatus'), clue: await text('#squareClue')});
 }
 async function boot(url = base) { await page.goto(url); await click('#tryContrastBtn'); await click('#startBtn'); }
-async function predict(index) { if (index !== undefined) await page.locator('#predictionChoices button').nth(index).click(); }
+async function predict(index) { if (index !== undefined) { if (await page.locator('#forecastDisclosure').count() && !await page.locator('#forecastDisclosure').evaluate(el => el.open)) await click('#forecastSummary'); await page.locator('#predictionChoices button').nth(index).click(); } }
 async function visit(name) { await page.locator('.place').filter({hasText: name}).click(); }
 async function choose(index) { await page.locator('#choices button').nth(index).click(); await click('#continueBtn'); }
 async function finish() { await click('#batchContinue'); }
@@ -86,6 +86,7 @@ async function repeatActivation(selector) {
   await page.locator(selector).evaluate(button => { button.click(); button.click(); });
 }
 async function keyActivate(selector) {
+  if (selector.startsWith('#predictionChoices') && await page.locator('#forecastDisclosure').count() && !await page.locator('#forecastDisclosure').evaluate(el => el.open)) await keyActivate('#forecastSummary');
   assert.equal(await page.locator(selector).isVisible(), true, selector + ' must be visible');
   assert.equal(await page.locator(selector).isEnabled(), true, selector + ' must be enabled');
   let tabs = 0;
@@ -201,7 +202,7 @@ async function run(name, fn, options = {}) {
     await run(label + ' forecast does not gate witnessing or ordinary preparation', async () => {
       await boot(); await act('Bell Square', 0, forecast);
       await status('blocked'); await known(true); assert.equal(await text('#momentum'), String(expectedMomentum));
-      assert.match(await text('#squareClue'), /loop 1/i); assert.match(await text('#squareClue'), /Dawn|Noon/);
+      if (!await page.locator('#journalDisclosure').evaluate(el => el.open)) await page.locator('#journalSummary').click(); assert.match(await text('#squareClue'), /loop 1/i); assert.match(await text('#squareClue'), /Dawn|Noon/);
       if (label === 'correct') {
         await photo('witnessed-blockage-before');
         await page.locator('#squareStatus').screenshot({path:path.join(evidence,'witnessed-blockage-before-outcome.png')});
@@ -281,7 +282,7 @@ async function run(name, fn, options = {}) {
     await visit('Bell Square'); assert.equal(await page.locator(prep).isDisabled(), true);
     assert.match(await text('#squareActionHint'), /Noon|late|passed/i); await click('#closeEncounter');
     await act('Glassworks', 0); await act('Flooded Archive', 1); await wake();
-    await status('pending'); await known(true); assert.match(await text('#squareClue'), /loop 1/i);
+    await status('pending'); await known(true); if (!await page.locator('#journalDisclosure').evaluate(el => el.open)) await page.locator('#journalSummary').click(); assert.match(await text('#squareClue'), /loop 1/i);
     await visit('Bell Square'); assert.equal(await page.locator(prep).isDisabled(), false);
     await observe('Missing the window costs this day, while the original sourced clue still permits a later attempt');
   });

@@ -1,0 +1,88 @@
+PASS immutable comparison retains Original and previous Contrast
+PASS Contrast draft revises costs and cancels without spending
+PASS cancel and late arrival never manufacture eyewitness knowledge
+PASS correct forecast does not gate witnessing or ordinary preparation
+PASS wrong forecast does not gate witnessing or ordinary preparation
+PASS blank forecast does not gate witnessing or ordinary preparation
+PASS borrowed preparation is atomic and preserves an expedition action
+FAIL Fracture four before Noon interrupts the event and its forecast
+locator.click: Timeout 8000ms exceeded.
+Call log:
+[2m  - waiting for locator('#journalSummary')[22m
+[2m    - locator resolved to <summary id="journalSummary">Clues and theories</summary>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <section role="dialog" id="resetModal" aria-modal="true" class="event show" aria-labelledby="resetTitle">…</section> intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <section role="dialog" id="resetModal" aria-modal="true" class="event show" aria-labelledby="resetTitle">…</section> intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    14 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <section role="dialog" id="resetModal" aria-modal="true" class="event show" aria-labelledby="resetTitle">…</section> intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at text (/workspace/indiagames-worktrees/bell/tests/square-journey.cjs:54:225)
+    at async observe (/workspace/indiagames-worktrees/bell/tests/square-journey.cjs:59:48)
+    at async /workspace/indiagames-worktrees/bell/tests/square-journey.cjs:268:5
+    at async run (/workspace/indiagames-worktrees/bell/tests/square-journey.cjs:124:9)
+    at async /workspace/indiagames-worktrees/bell/tests/square-journey.cjs:259:3
+FAIL catastrophe after Noon preserves the already observed outcome
+locator.click: Timeout 8000ms exceeded.
+Call log:
+[2m  - waiting for locator('#journalSummary')[22m
+[2m    - locator resolved to <summary id="journalSummary">Clues and theories</summary>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <section role="dialog" id="resetModal" aria-modal="true" class="event show" aria-labelledby="resetTitle">…</section> intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <section role="dialog" id="resetModal" aria-modal="true" class="event show" aria-labelledby="resetTitle">…</section> intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    14 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <section role="dialog" id="resetModal" aria-modal="true" class="event show" aria-labelledby="resetTitle">…</section> intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at text (/workspace/indiagames-worktrees/bell/tests/square-journey.cjs:54:225)
+    at async observe (/workspace/indiagames-worktrees/bell/tests/square-journey.cjs:59:48)
+    at async /workspace/indiagames-worktrees/bell/tests/square-journey.cjs:277:5
+    at async run (/workspace/indiagames-worktrees/bell/tests/square-journey.cjs:124:9)
+    at async /workspace/indiagames-worktrees/bell/tests/square-journey.cjs:272:3
+PASS missed intervention is legible and daily state resets while knowledge remains
+PASS mode isolation and reload clear only their intended run state
+PASS Mina intervention retains the complete ending and restart
+PASS complete keyboard journey witnesses remembers prepares and sees the outcome
+PASS 390px touch emulation exposes the same causal outcome
+PASS 200 percent text enlargement reflows at a 390px viewport
+PASS 821x462 embedded candidate supports a full boundary
+PASS portable single-file distribution carries the causal scene
+{
+  "result": "FAIL",
+  "passed": 15,
+  "failed": 2,
+  "pageErrors": [],
+  "evidence": "/workspace/visual-identity-bell-2026-12-03/bell-candidate/square-rerun"
+}

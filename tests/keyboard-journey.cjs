@@ -48,6 +48,7 @@ async function serve() {
       assert.equal(await page.locator(selector).evaluate(el => el === document.activeElement && !!el.getClientRects().length), true, 'visible focus at ' + selector);
     }
     async function key(selector, expected) {
+      if (selector.startsWith('#predictionChoices') && await page.locator('#forecastDisclosure').count() && !await page.locator('#forecastDisclosure').evaluate(el => el.open)) await key('#forecastSummary');
       const control = page.locator(selector);
       assert.equal(await control.isVisible(), true, selector + ' visible');
       assert.equal(await control.isEnabled(), true, selector + ' enabled');
@@ -83,7 +84,7 @@ async function serve() {
     async function wake() {
       await key('#bondOptions button:first-child');
       await key('#objectOptions button:first-child');
-      await key('#wakeBtn', '#forecastTitle');
+      await key('#wakeBtn', mode === 'contrast' ? '#objectiveTitle' : '#forecastTitle');
       assert.equal(await phase(), '0');
     }
     try {

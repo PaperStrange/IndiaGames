@@ -1,0 +1,36 @@
+PASS js files found
+PASS node --check js/actions.js
+PASS node --check js/data.js
+PASS node --check js/echo-time.js
+PASS node --check js/engine.js
+PASS node --check js/i18n.js
+PASS node --check js/messages.js
+PASS node --check js/square-event.js
+PASS node --check js/story-locales.js
+PASS node --check js/ui-locales.js
+PASS node --check js/visit-plan.js
+PASS data.js declares keys
+PASS engine refs resolve in data.js
+PASS engine declares no extracted story-data vars
+PASS data.js has no functions/DOM access
+PASS asset refs resolve on disk
+PASS case-exact assets/images/town-map-nocturne.svg
+PASS case-exact assets/images/town-map.svg
+PASS case-exact css/main.css
+PASS case-exact js/actions.js
+PASS case-exact js/data.js
+PASS case-exact js/echo-time.js
+PASS case-exact js/engine.js
+PASS case-exact js/i18n.js
+PASS case-exact js/messages.js
+PASS case-exact js/square-event.js
+PASS case-exact js/story-locales.js
+PASS case-exact js/ui-locales.js
+PASS case-exact js/visit-plan.js
+PASS isolated build 1 succeeds
+PASS isolated build 2 succeeds
+PASS isolated builds are byte-identical
+PASS local dist matches fresh build
+PASS static validation preserves local dist
+
+all static checks green

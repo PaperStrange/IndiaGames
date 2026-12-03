@@ -1,0 +1,49 @@
+{
+  "kind": "automated-known-route-locale-journeys",
+  "human_approval": false,
+  "physical_device": false,
+  "fluent_review": "pending",
+  "source_commit": "8cfde431c74ab8882336f80e915f5883c52a5360",
+  "uncommitted_development": true,
+  "source_files": {
+    "index.html": "2d2f7832705d7bc2a9cdeb226b7a5995f045aa3160b44db7da979bb6d67f6952",
+    "css/main.css": "587ae6988472da19299f52d2bb2a75f15b9045be933aa8378304cf89ed056ac0",
+    "assets/images/town-map.svg": "b9157e4af8c71d17a1626751e2ae45fe6642bf860e9e277743b269b0aa4e7a43",
+    "assets/images/town-map-nocturne.svg": "6515cb8647cc5154aef594a7971d6e1f23fbb3bccbe04567d6e9971409357d08",
+    "js/actions.js": "b79da595af27473e6b1632d91d2508032b817a8974df899d74aeb1fe22b34b34",
+    "js/data.js": "232c1623d7e253ad45d7d676eed39cd62b63a16c9576c24ba32a9cc3634f4411",
+    "js/echo-time.js": "15e29252a6c156f5b4d94940853ec8d265b3f906e271c69dacc08325a2b7a97f",
+    "js/engine.js": "b433563bb24107cb6afa7af5f829448cf8095d7dc13c47befa5319b8cb7e1f58",
+    "js/i18n.js": "96a8a9e8602fdb75729ee15964816d8067b9164cb39913ce9cac14a14152e4b4",
+    "js/messages.js": "24e53290217e4c0693221c991d72d30031d33a3d2cce93fb561bdcdb5be486c4",
+    "js/square-event.js": "ba313b38bd226de8b2571784eae2a4f96af6ead49cb19e917dce7eee4fab227a",
+    "js/story-locales.js": "6bf8a7eec292c6a955a28226952b600debc7bac1076f195b04e678c3721ef176",
+    "js/ui-locales.js": "7deae38ea94cee57bfc00c51797ca3e184bf369fa84b0bdaecfdd48a747ff82a",
+    "js/visit-plan.js": "49fbd27e4b73b726ed03dc01e1813bb88b36cffd6c2d1d50dfe738df81681ce6",
+    "tests/localized-journey.cjs": "0dc979e940319650a8e651c13e31552f8375d34109cd06e6644c6c30db6e78d1"
+  },
+  "build_files": {
+    "index.html": "40d0f346672b0c8b43d17b3c73a40471fbd29b12c8e3842140bc9ff028dc7e0b",
+    "locale-catalog.json": "577e3e0827c16557aa0fdf93101b33013fc973d992f94692853d0a28e25fbbda"
+  },
+  "results": [
+    {
+      "engine": "chromium",
+      "browser": "151.0.7922.173",
+      "locale": "en",
+      "viewport": {
+        "width": 1280,
+        "height": 1000
+      },
+      "emulated": true,
+      "steps": [
+        "entry",
+        "blank forecast → witnessed clue → three ordinary actions → anchor confirmation → Loop 2"
+      ],
+      "errors": [],
+      "status": "fail",
+      "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok((await page.locator('#placeJournal').innerText()).includes(other==='ja'?'ループ':'循环'))\n\n    at /workspace/indiagames-worktrees/bell/tests/localized-journey.cjs:40:398"
+    }
+  ],
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok((await page.locator('#placeJournal').innerText()).includes(other==='ja'?'ループ':'循环'))\n\n    at /workspace/indiagames-worktrees/bell/tests/localized-journey.cjs:40:398"
+}

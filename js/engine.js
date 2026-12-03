@@ -8,9 +8,34 @@
   (function(){
     TTB_I18N.configure(TTB_DATA);
     var t=TTB_I18N.t;
-    var state,clockTimer,currentPlace,mode=new URL(location.href).searchParams.get('mode')==='contrast'?'contrast':'original',modeStates={},borrowRequested=false,draftChoice=null;
+    var lastBellToken=null,presentationMode=null,clockHome,disclosures=[],state,clockTimer,currentPlace,mode=new URL(location.href).searchParams.get('mode')==='contrast'?'contrast':'original',modeStates={},borrowRequested=false,draftChoice=null;
     var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
     TTB_ACTIONS.validate(TTB_DATA);
+    // Presentation bookkeeping is deliberately separate from saved game state.
+    function setupPresentation(){
+      [['forecastDisclosure',['.forecast'],'Optional forecast'],['scheduleDisclosure',['#schedulePanel','.companion-note'],'People and schedules'],['memoryDisclosure',['.side .panel:nth-child(2)','.side .panel:nth-child(3)'],'Memories and belongings'],['journalDisclosure',['#contrastJournalPanel'],'Clues and theories']].forEach(function(spec){
+        var detail=document.createElement('details'),summary=document.createElement('summary');detail.id=spec[0];detail.className='contrast-disclosure';summary.id=spec[0].replace('Disclosure','Summary');detail.appendChild(summary);
+        var slots=spec[1].map(function(selector){var node=$(selector),marker=document.createComment(spec[0]);node.before(marker);return{node:node,marker:marker}});
+        disclosures.push({detail:detail,summary:summary,key:spec[2],slots:slots});
+      });
+      var note=document.createElement('p');note.id='mapInspectHelp';note.className='map-inspect-help contrast-only';$('.map-head').appendChild(note);
+      clockHome=document.createComment('Original clock position');$('#mapClock').before(clockHome);
+    }
+    function renderPresentation(){
+      var contrast=mode==='contrast';document.body.dataset.mode=mode;
+      if(presentationMode!==mode){
+        disclosures.forEach(function(item){if(contrast){item.slots[0].marker.after(item.detail);item.slots.forEach(function(slot){item.detail.appendChild(slot.node)})}else{item.slots.forEach(function(slot){slot.marker.after(slot.node)});item.detail.remove()}});
+        if(contrast)$('.map-head').appendChild($('#mapClock'));else clockHome.after($('#mapClock'));
+        presentationMode=mode;
+      }
+      disclosures.forEach(function(item){item.summary.textContent=t(item.key)+(item.detail.id==='forecastDisclosure'?' · '+$('#forecastState').textContent:'')});
+      disclosures[0].detail.hidden=state.phase>=3;
+      $('.original-map-art').hidden=contrast;$('.nocturne-map-art').hidden=!contrast;$('.map-landmarks').hidden=!contrast;
+      $('#mapInspectHelp').textContent=t('Inspect any district freely. Only Commit spends the shown cost.');
+      $('#townMap').dataset.phase=String(state.phase);$('#townMap').dataset.loop=String(state.loop);
+      if(contrast){$('#mapPace').textContent=t('Time moves with your actions, not while you read.');$('.legend').textContent=t('01–06: inspect a district · Filled mark: visited this loop')}
+      else $('.legend').textContent=t('Red: new activity · Green: visited this loop');
+    }
     function actionById(id){return TTB_ACTIONS.find(TTB_DATA,id)}
     function itemLabel(id){return id.indexOf('keepsake:')===0?TTB_DATA.keepsakes[id.slice(9)]:TTB_DATA.itemNames[id]}
     function bondLabel(id){return id==='town'?t('The town itself'):TTB_DATA.bonds[id]}
@@ -34,7 +59,7 @@
     function allAnchors(){return state.anchors.route&&state.anchors.song&&state.anchors.lens}
     function phaseName(){return['Dawn','Noon','Dusk','Midnight'][state.phase]}
     function phaseClock(){return['Dawn · 7:00','Noon · 12:00','Dusk · 18:20','Midnight · 13th bell'][state.phase]}
-    function animateClock(){var hour=[210,360,550,720][state.phase],minute=[0,0,120,0][state.phase];$('#hourHand').style.transform='rotate('+hour+'deg)';$('#minuteHand').style.transform='rotate('+minute+'deg)';var c=$('#mapClock');c.classList.remove('chime');void c.offsetWidth;c.classList.add('chime')}
+    function animateClock(){var hour=[210,360,550,720][state.phase],minute=[0,0,120,0][state.phase];$('#hourHand').style.transform='rotate('+hour+'deg)';$('#minuteHand').style.transform='rotate('+minute+'deg)';var c=$('#mapClock'),batch=state.pendingBatch,token=batch&&!batch.hold?state.loop+':'+batch.commitmentId:null;var chime=mode==='original'||token&&token!==lastBellToken;if(mode==='contrast'&&token)lastBellToken=token;if(chime){c.classList.remove('chime');if(mode==='original'||!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden){void c.offsetWidth;c.classList.add('chime')}}}
     function predictionKey(){return state.loop+':'+state.phase}
     function declarePrediction(index){if(state.phase>=3||state.pendingAdvance||state.predictions[predictionKey()]!==undefined)return;state.predictions[predictionKey()]=index;render();focusContrast('#forecastState');toast(t('Prediction locked until the next bell'))}
     function predictionResult(){var picked=state.predictions[predictionKey()],scheduled=TTB_DATA.schedules[Math.min(2,state.phase)];return{picked:picked,scheduled:scheduled,correct:picked===scheduled.answer}}
@@ -61,9 +86,9 @@
     function renderMode(){var contrast=mode==='contrast';$('#originalMode').setAttribute('aria-pressed',!contrast);$('#contrastMode').setAttribute('aria-pressed',contrast);$$('.contrast-only').forEach(function(el){el.hidden=!contrast});$$('.original-only').forEach(function(el){el.hidden=contrast});$('#originalMode').disabled=state.pendingAdvance;$('#contrastMode').disabled=state.pendingAdvance;$('#closeEncounter').disabled=state.pendingAdvance;$('#mapPace').textContent=contrast?t('Three bells before midnight. Memory can buy one extra visit.'):t('Each district holds an activity, not an answer. Three visits before midnight.');$('#chapter').textContent=contrast?t('Contrast demo · consequence-led'):t('A solo time-loop adventure');$('#startLabel').textContent=contrast?t('Contrast version · 4–8 minute solo adventure'):t('Original version · 4–8 minute solo adventure');$('#startTitle').textContent=contrast?t('One flower. A different morning.'):t('Walk a day that refuses to repeat.');$('#startText').textContent=contrast?t('Mina is trying to keep her redflowers out of the procession. Visit Bell Square before Noon. What you witness today can let you change her next morning. The tower mystery continues beyond her crossing.'):t('You have three visits before the thirteenth bell—unless Fracture reaches 4 and catastrophe arrives early. Predict scheduled events to gain Momentum, then carry one bond and one object through midnight. Scars never reset.');$('#startHow').innerHTML=contrast?t('<div><b>1 · Arrive</b>Meet someone in a district.</div><div><b>2 · Plan</b>Compare actions without spending.</div><div><b>3 · Commit</b>Ring the bell and see what changed.</div><div><b>4 · Remember</b>Use a witnessed clue next morning.</div>'):t('<div><b>1 · Predict</b>Commit before the next bell.</div><div><b>2 · Travel & act</b>Every choice strains the town.</div><div><b>3 · Spend Momentum</b>Skip scenes you have mastered.</div><div><b>4 · Anchor</b>Choose what tomorrow remembers.</div>');$('#startFlowHelp').textContent=contrast?t('Selecting a plan spends nothing. Commit to resolve it, then continue from the result. At midnight, choose one bond and one object, then confirm.'):t('Forecasts are optional. A scene action records a visit; resolve its receipt to continue. At midnight, choose one bond and one object, then confirm.');$('#startBtn').textContent=contrast?t('Begin Contrast run'):t('Begin Original run');$('#tryContrastBtn').hidden=contrast;$('#rulesTitle').textContent=contrast?t('Plan first. Learn at the bell.'):t('Read the schedule. Risk the town.');$('#rulesText').textContent=contrast?t('Choose a district, then select a plan. You can change actions, cancel a borrowed minute or leave without spending. Commit to apply the shown cost and reveal the consequence; continue from that result to advance. Forecasts are optional. A familiar route can borrow one visit for 1 Momentum per loop. Fracture still rises; at 4, midnight interrupts even a borrowed visit. Arrive before Noon and witness Mina’s blocked crossing to unlock a different route next loop. At midnight, choose a bond and an object, then confirm. Anchored discoveries and witnessed clues persist.'):t('Before each bell, declare a prediction about the scheduled event. A correct call earns Momentum; spend 1 Momentum to skip a district scene you mastered in an earlier loop. Every action adds 1 Fracture, while dangerous actions add 2. At 4, catastrophe advances and midnight arrives early. At the Anchor Board, choose one bond and one object to survive the reset. Route, song, lens, and every Scar persist automatically.');renderSchedule();renderJournalViews();renderSquare()}
     function drawPlaces(){
       var box=$('#mapPlaces');box.innerHTML='';
-      roster().forEach(function(p){
+      roster().forEach(function(p,index){
         var b=document.createElement('button');b.className='place '+p.slot+(state.visited[p.id]?' known':'')+(currentPlace&&currentPlace.id===p.id?' current':'');b.type='button';b.dataset.place=p.id;b.dataset.currentLabel=t('You are here');b.setAttribute('aria-label',t(p.name)+' · '+t(state.visited[p.id]?'visited this loop':'new activity'));b.disabled=state.phase>=3||state.pendingAdvance;
-        b.innerHTML='<span class="mark">'+TTB_DATA.icons[p.root]+'<i class="spark"></i></span><b>'+t(p.name)+'</b><small>'+t(sceneFor(p).hint)+'</small>';
+        b.innerHTML=(mode==='contrast'?'<span class="district-number" aria-hidden="true">'+String(index+1).padStart(2,'0')+'</span>':'')+'<span class="mark">'+TTB_DATA.icons[p.root]+'<i class="spark"></i></span><b>'+t(p.name)+'</b><small>'+t(sceneFor(p).hint)+'</small>';if(mode==='contrast')b.setAttribute('aria-label',t('{place} · {status}',{place:p.name,status:state.visited[p.id]?t('Visited'):t('Inspect')}));
         b.addEventListener('click',function(){visit(p)});box.appendChild(b);
       });
     }
@@ -79,7 +104,7 @@
     }
     function renderPlan(){
       var visible=mode==='contrast'&&!!draftChoice&&!state.pendingAdvance;
-      $('#visitPlan').hidden=!visible;$('#planInstruction').hidden=mode!=='contrast'||state.pendingAdvance;
+      $('#visitPlan').hidden=!visible;$('#revisePlan').hidden=!visible;$('#planInstruction').hidden=mode!=='contrast'||state.pendingAdvance;
       if(!visible)return;
       var choice=draftChoice.choice,projection=TTB_PLAN.project(state,choice.fracture,borrowRequested),phase=t(phaseName()),next=t(['Dawn','Noon','Dusk','Midnight'][projection.nextPhase]),release=choice.effect==='final'&&allAnchors();
       $('#planTitle').textContent=t('Your plan · {action}',{action:choice.label});
@@ -95,9 +120,10 @@
       if(mode!=='contrast'){resolveChoice(choice,place,choice.fracture);return}
       if(state.pendingAdvance||!currentPlace||currentPlace.id!==place.id)return;
       if(choice.id===TTB_SQUARE.ACTION&&!TTB_SQUARE.eligibility(state).ok)return;
-      draftChoice={choice:choice,place:place};$$('#choices .choice').forEach(function(button){button.setAttribute('aria-pressed',button.dataset.action===choice.id)});renderPlan();
+      draftChoice={choice:choice,place:place};$$('#choices .choice').forEach(function(button){button.setAttribute('aria-pressed',button.dataset.action===choice.id)});renderPlan();focusContrast('#planTitle');$('#planDock').scrollIntoView({block:'start',behavior:'auto'});
     }
     function render(){
+      renderPresentation();
       var localeLocked=!!currentPlace||state.pendingAdvance||state.phase===3||$('#winModal').classList.contains('show');
       $$('.locale-choice').forEach(function(el){el.disabled=localeLocked;el.title=t('Language can be changed at the map between visits.')});
       if(state.understood!==null)$('#understandBtn').textContent=t('Clarity marked at {time}',{time:fmt(state.understood)});
@@ -107,7 +133,7 @@
       $$('.anchor').forEach(function(el){el.classList.toggle('found',!!state.anchors[el.dataset.anchor])});
       $('#carried').innerHTML=state.carryBond||state.carryObject?(state.carryBond?'<span class="carry-chip">'+t('Bond · {bond}',{bond:bondLabel(state.carryBond)})+'</span>':'')+(state.carryObject?'<span class="carry-chip">'+t('Object · {item}',{item:itemLabel(state.carryObject)})+'</span>':''):t('<span class="empty-note">Nothing chosen yet.</span>');
       $('#scars').innerHTML=state.scars.length?state.scars.map(function(x){return '<span class="scar-chip">'+scarLabel(x)+'</span>'}).join(''):t('<span class="empty-note">The first loop has left no scar.</span>');
-      $('#journal').innerHTML=state.journal.length?state.journal.map(function(x){return '<li>'+t(x.message,x.values)+'</li>'}).join(''):t('<li>Your first morning has not happened yet.</li>');renderMode();renderMinaThread();renderPlan();
+      $('#journal').innerHTML=state.journal.length?state.journal.map(function(x){return '<li>'+t(x.message,x.values)+'</li>'}).join(''):t('<li>Your first morning has not happened yet.</li>');renderMode();renderMinaThread();renderPlan();renderPresentation();
     }
     function consequenceLead(root,world){
       var scarLead=state.scars.length?t('The scar of {scar} tightens as you arrive.',{scar:scarLabel(state.scars[state.scars.length-1])})+' ':'';
@@ -142,10 +168,24 @@
       $('#squareWell').classList.toggle('occupied',day.status==='safe');
       $('#squareMinaMarker').setAttribute('transform',day.status==='safe'?'translate(346 69)':'translate(72 69)');
       $('#squareMinaMarker').style.opacity=day.status==='interrupted'?'.25':'1';
-      $('#squareCrowd').style.opacity=day.status==='blocked'||day.status==='safe'?'1':'.15';
+      $('#squareCrowd').style.opacity=day.status==='blocked'||day.status==='safe'?'1':'0';
       $('#squareSideRoute').classList.toggle('prepared',!!day.preparation);
       $('#squareClue').dataset.known=state.squareClue?'true':'false';
       $('#squareClue').textContent=state.squareClue?t('Eyewitness clue · Loop {loop} · Noon · Bell Square: you saw the masked crowd close the main alley and strand Mina’s crate. This clue survives midnight.',{loop:state.squareClue.loop}):t('No eyewitness clue about the alley. Town reports and arriving after Noon do not supply one.');
+    }
+    function renderReceiptScene(square,commit){
+      var box=$('#batchSquareScene'),day=state.squareDay;
+      box.hidden=mode!=='contrast'||(!square.event&&commit.place.root!=='square');
+      if(box.hidden){$('#batchSquareArt').replaceChildren();return}
+      var knowledge=day.resolvedAt?day.resolvedAt.knowledge:null;
+      var label=square.event?(knowledge==='witnessed'?'Committed crossing · witnessed at Noon':knowledge==='reported'?'Town report · not eyewitness knowledge':'Interrupted crossing · no safe arrival'):day.status==='pending'&&day.preparation?'Prepared passage · crossing still pending':'Arrival recorded · no new crossing';
+      box.dataset.status=day.status;box.dataset.provenance=knowledge||'pending';box.dataset.transition=state.loop+':'+commit.id;
+      $('#batchSquareProvenance').textContent=t(label);$('#batchSquareCaption').textContent=$('#squareStatusText').textContent;
+      var svg=$('#squareStatus .square-map').cloneNode(true);
+      svg.querySelectorAll('[id]').forEach(function(el){el.id='receipt-'+el.id});
+      $('#batchSquareArt').replaceChildren(svg);
+      box.classList.remove('crossing-safe','crossing-blocked');
+      if(square.event&&knowledge==='witnessed'&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){void box.offsetWidth;box.classList.add(day.status==='safe'?'crossing-safe':'crossing-blocked')}
     }
     function choiceData(choice){return TTB_ACTIONS.choice(choice,state.squareDay.status)}
     function visit(place){
@@ -205,7 +245,7 @@
       var square=TTB_SQUARE.settle(state,commit),hold=square.hold,catastrophe=square.interrupted;
       state.squareDay=square.day;state.squareClue=square.clue;if(square.event&&square.event.status==='safe'&&!state.squareRescueLoop)state.squareRescueLoop=state.loop;
       modal('#eventModal',false);currentPlace=null;
-      applyCommitment(commit);items.push('<div class="batch-item cost"><b>'+t('{action} · Fracture {value}/4',{action:commit.choice,value:state.fracture})+'</b><span>'+t(commit.result)+'</span></div>');
+      applyCommitment(commit);items.push('<div class="batch-item cost"><b>'+t('Your action before the bell · {action} · Fracture {value}/4',{action:commit.choice,value:state.fracture})+'</b><span>'+t(commit.result)+'</span></div>');
       if(square.event){var source=square.event.provenance.knowledge;var label=source==='witnessed'?'Witnessed in Bell Square':source==='reported'?'Town report · you were elsewhere':'The crossing was interrupted';var outcome=TTB_DATA.squareOutcomes[square.event.status];items.push('<div class="batch-item square-outcome"><b>'+t(label)+'</b><span>'+t(outcome)+'</span></div>');note('{source} · Loop {loop}: {outcome}',{source:label,loop:state.loop,outcome:outcome})}
       if(hold){items.push(t('<div class="batch-item good"><b>A minute borrowed · 1 Momentum spent</b><span>Your remembered route leaves room for one more visit in this phase. The bell has not rung: your forecast stays locked and unresolved.</span></div>'))}
       else if(!state.resolvedPredictions[predictionKey()]){
@@ -217,7 +257,7 @@
       state.pendingBatch={commitmentId:commit.id,placeId:commit.place.id,hold:hold,winReady:winReady,catastrophe:catastrophe,nextPhase:catastrophe?3:hold?state.phase:state.phase+1};
       $('#batchLabel').textContent=catastrophe?t('Catastrophe · the scheduled bell is interrupted'):hold?t('Borrowed minute · the bell waits'):t('Phase boundary · commitments resolve');
       $('#batchIntro').textContent=catastrophe?t('Fracture reaches four. The day ends before its next scheduled event.'):hold?t('Your action changes the town. Its schedule has not moved yet.'):t('At the bell, prediction and consequence arrive together.');
-      $('#batchList').innerHTML=items.join('');$('#batchContinue').textContent=winReady?t('Release the day'):hold?t('Use your extra visit · {phase}',{phase:phaseName()}):(state.phase===2||catastrophe?t('Face the thirteenth bell'):t('Enter {phase}',{phase:[t('Noon'),t('Dusk'),t('Midnight')][state.phase]}));render();modal('#batchModal',true);focusContrast('#batchLabel')
+      $('#batchList').innerHTML=items.join('');$('#batchContinue').textContent=winReady?t('Release the day'):hold?t('Use your extra visit · {phase}',{phase:phaseName()}):(state.phase===2||catastrophe?t('Face the thirteenth bell'):t('Enter {phase}',{phase:[t('Noon'),t('Dusk'),t('Midnight')][state.phase]}));render();renderReceiptScene(square,commit);modal('#batchModal',true);focusContrast('#batchLabel')
     }
     function finishBatch(){
       var batch=state.pendingBatch;if(mode!=='contrast'||!state.pendingAdvance||!batch)return;
@@ -230,12 +270,13 @@
       if(!state.pendingAdvance)return;if(mode==='contrast'){showBatch();return}var placeId=currentPlace&&currentPlace.id;state.pendingAdvance=false;if($('#continueBtn').dataset.win==='yes'){win();return}modal('#eventModal',false);currentPlace=null;resolvePrediction();if($('#continueBtn').dataset.catastrophe==='yes')state.phase=3;else state.phase++;
       if(state.phase===3)showReset();else{render();if(placeId)focusContrast('[data-place="'+placeId+'"]')}
     }
-    function wake(){if(state.phase!==3)return;if($('#wakeBtn').dataset.restart==='yes'){modal('#resetModal',false);begin();return}state.carryBond=state.pendingBond;state.carryObject=state.pendingObject;modal('#resetModal',false);state.loop++;state.phase=0;state.squareDay=TTB_SQUARE.day(state.loop);state.pendingBatch=null;state.pendingCommitment=null;state.echoUsed=false;borrowRequested=false;state.satchel=[state.carryObject];state.bonds=[state.carryBond];state.fracture=0;state.visited={};currentPlace=null;render();focusContrast('#forecastTitle')}
+    function wake(){if(state.phase!==3)return;if($('#wakeBtn').dataset.restart==='yes'){modal('#resetModal',false);begin();return}state.carryBond=state.pendingBond;state.carryObject=state.pendingObject;modal('#resetModal',false);state.loop++;state.phase=0;state.squareDay=TTB_SQUARE.day(state.loop);state.pendingBatch=null;state.pendingCommitment=null;state.echoUsed=false;borrowRequested=false;state.satchel=[state.carryObject];state.bonds=[state.carryBond];state.fracture=0;state.visited={};currentPlace=null;render();focusContrast(mode==='contrast'?'#objectiveTitle':'#forecastTitle')}
     function win(){modal('#eventModal',false);clearInterval(clockTimer);var elapsed=Date.now()-state.startTime;$('#debrief').innerHTML='<div><strong>'+fmt(elapsed)+'</strong><span>'+t('time to finish')+'</span></div><div><strong>'+state.loop+'</strong><span>'+t('loops lived')+'</span></div><div><strong>'+state.actions+'</strong><span>'+t('adventure visits')+'</span></div><div><strong>'+(state.understood===null?t('Not marked'):fmt(state.understood))+'</strong><span>'+t('rules felt clear')+'</span></div>';modal('#winModal',true);focusContrast('#restartBtn')}
-    function begin(){borrowRequested=false;draftChoice=null;state=fresh();modeStates[mode]=state;currentPlace=null;['#startModal','#winModal','#eventModal','#batchModal','#resetModal'].forEach(function(id){modal(id,false)});$('#understandBtn').disabled=false;$('#understandBtn').textContent=t('I know how to play');clearInterval(clockTimer);clockTimer=setInterval(tick,250);render();tick();focusContrast('#objectiveTitle')}
+    function begin(){lastBellToken=null;disclosures.forEach(function(item){item.detail.open=false});borrowRequested=false;draftChoice=null;state=fresh();modeStates[mode]=state;currentPlace=null;['#startModal','#winModal','#eventModal','#batchModal','#resetModal'].forEach(function(id){modal(id,false)});$('#understandBtn').disabled=false;$('#understandBtn').textContent=t('I know how to play');clearInterval(clockTimer);clockTimer=setInterval(tick,250);render();tick();focusContrast('#objectiveTitle')}
     function switchMode(next){if(next===mode||state.pendingAdvance)return;borrowRequested=false;draftChoice=null;modeStates[mode]=state;mode=next;state=modeStates[mode];currentPlace=null;['#eventModal','#batchModal','#resetModal','#winModal','#rulesModal','#startModal'].forEach(function(id){modal(id,false)});render();if(!state.started)modal('#startModal',true);focusContrast(state.started?'#runLabel':'#startBtn');toast(next==='contrast'?t('Contrast version loaded'):t('Original version loaded'))}
     $$('.locale-choice').forEach(function(el){el.addEventListener('change',function(){if(currentPlace||state.pendingAdvance||state.phase===3||$('#winModal').classList.contains('show')){el.value=TTB_I18N.getLocale();return}TTB_I18N.setLocale(el.value);render();toast(t('Language changed. Your journey is unchanged.'))})});
     $('#borrowMinute').addEventListener('click',function(){if(currentPlace&&!state.pendingAdvance&&TTB_ECHO.canBorrow(state,currentPlace.root)){borrowRequested=!borrowRequested;renderBorrow();renderPlan()}});
+    $('#revisePlan').addEventListener('click',function(){if(draftChoice)focusContrast('[data-action="'+draftChoice.choice.id+'"]')});
     $('#followMina').addEventListener('click',function(){visit(roster().find(function(place){return place.root==='square'}))});
     $('#tryContrastBtn').addEventListener('click',function(){switchMode('contrast')});
     $('#startBtn').addEventListener('click',begin);$('#continueBtn').addEventListener('click',advance);$('#batchContinue').addEventListener('click',finishBatch);$('#wakeBtn').addEventListener('click',wake);$('#restartBtn').addEventListener('click',begin);$('#skipScene').addEventListener('click',skipMastered);
@@ -244,5 +285,6 @@
     document.addEventListener('keydown',function(event){var dialog=$$('.event.show').pop();if(!dialog)return;if(event.key==='Escape'&&dialog.id==='rulesModal'){modal('#rulesModal',false);$('#rulesBtn').focus();return}if(event.key!=='Tab')return;var focusable=Array.prototype.filter.call(dialog.querySelectorAll('button:not([disabled]),select:not([disabled]),a[href],[tabindex="0"]'),function(el){return el.getClientRects().length});if(!focusable.length)return;var first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&(document.activeElement===first||!dialog.contains(document.activeElement))){event.preventDefault();last.focus()}else if(!event.shiftKey&&(document.activeElement===last||!dialog.contains(document.activeElement))){event.preventDefault();first.focus()}});
     $('#rulesBtn').addEventListener('click',function(){modal('#rulesModal',true);$('#closeRules').focus()});$('#closeRules').addEventListener('click',function(){modal('#rulesModal',false);$('#rulesBtn').focus()});
     $('#understandBtn').addEventListener('click',function(){if(state&&state.understood===null){state.understood=Date.now()-state.startTime;this.textContent=t('Clarity marked at {time}',{time:fmt(state.understood)});this.disabled=true;toast(t('Learning time recorded'))}});
+    setupPresentation();
     modeStates.original=fresh();modeStates.original.started=false;modeStates.original.startTime=0;modeStates.contrast=fresh();modeStates.contrast.started=false;modeStates.contrast.startTime=0;state=modeStates[mode];render();
   })();

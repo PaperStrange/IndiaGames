@@ -1,0 +1,18 @@
+test_complete_export_keeps_catalog_bytes_and_renames_entry (test_reproducible.CompleteExport.test_complete_export_keeps_catalog_bytes_and_renames_entry) ... ok
+test_extra_file_rejected (test_reproducible.CompleteExport.test_extra_file_rejected) ... ok
+test_missing_catalog_rejected_for_localized_source (test_reproducible.CompleteExport.test_missing_catalog_rejected_for_localized_source) ... ok
+test_pinned_historical_one_file_export_still_supported (test_reproducible.CompleteExport.test_pinned_historical_one_file_export_still_supported) ... ok
+test_symlink_rejected (test_reproducible.CompleteExport.test_symlink_rejected) ... ok
+test_wrong_locale_scope_rejected (test_reproducible.CompleteExport.test_wrong_locale_scope_rejected) ... ok
+test_complete_file_records_hash_and_size (test_reproducible.InventoryContract.test_complete_file_records_hash_and_size) ... ok
+test_empty_extra_directory_fails (test_reproducible.InventoryContract.test_empty_extra_directory_fails) ... ok
+test_incomplete_locale_scope_fails (test_reproducible.InventoryContract.test_incomplete_locale_scope_fails) ... ok
+test_missing_artifact_fails (test_reproducible.InventoryContract.test_missing_artifact_fails) ... ok
+test_missing_catalog_fails (test_reproducible.InventoryContract.test_missing_catalog_fails) ... ok
+test_symlink_fails (test_reproducible.InventoryContract.test_symlink_fails) ... ok
+test_unlisted_hidden_file_fails (test_reproducible.InventoryContract.test_unlisted_hidden_file_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.006s
+
+OK

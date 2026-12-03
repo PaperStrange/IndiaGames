@@ -1,0 +1,38 @@
+{
+  "kind": "automated-export-presentation",
+  "human": false,
+  "physical_device": false,
+  "source": "8cfde431c74ab8882336f80e915f5883c52a5360",
+  "export_sha256": "40d0f346672b0c8b43d17b3c73a40471fbd29b12c8e3842140bc9ff028dc7e0b",
+  "cases": [
+    {
+      "locale": "en",
+      "width": 1365,
+      "height": 900,
+      "motion": "no-preference",
+      "errors": [],
+      "plan": {
+        "top": 511.890625,
+        "bottom": 535.078125,
+        "left": 129.5,
+        "right": 866.90625,
+        "width": 737.40625,
+        "height": 23.1875,
+        "focused": true,
+        "inViewport": true
+      },
+      "commit": {
+        "top": 669.375,
+        "bottom": 717.375,
+        "left": 129.5,
+        "right": 866.90625,
+        "width": 737.40625,
+        "height": 48,
+        "focused": false,
+        "inViewport": true
+      }
+    }
+  ],
+  "browser": "151.0.7922.173",
+  "failure": "AssertionError [ERR_ASSERTION]: only committed bell chimes once\n\n0 !== 1\n\n    at /workspace/indiagames-worktrees/bell/tests/presentation-journey.cjs:27:41"
+}

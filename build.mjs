@@ -26,6 +26,7 @@ for (const path of ['js/messages.js','js/story-locales.js','js/ui-locales.js','j
 context.window.TTB_I18N.validate(context.window.TTB_DATA);
 const localeCatalog = {schema_version:1,game:'thirteenth-bell',default_locale:'en',locales:['en','ja','zh-Hans'],units:[{id:'thirteenth-bell',locales:['en','ja','zh-Hans']}]};
 const mapB64 = readFileSync(join(root, 'assets/images/town-map.svg')).toString('base64');
+const nocturneB64 = readFileSync(join(root, 'assets/images/town-map-nocturne.svg')).toString('base64');
 
 function replaceOrThrow(haystack, needle, replacer, label) {
   const count = haystack.split(needle).length - 1;
@@ -43,6 +44,7 @@ for (const path of scriptPaths) {
 }
 html = replaceOrThrow(html, '<link rel="stylesheet" href="css/main.css">', () => `<style>\n${css}\n</style>`, 'css link');
 html = replaceOrThrow(html, 'assets/images/town-map.svg', () => `data:image/svg+xml;base64,${mapB64}`, 'town map');
+html = replaceOrThrow(html, 'assets/images/town-map-nocturne.svg', () => `data:image/svg+xml;base64,${nocturneB64}`, 'Contrast town map');
 
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, html);

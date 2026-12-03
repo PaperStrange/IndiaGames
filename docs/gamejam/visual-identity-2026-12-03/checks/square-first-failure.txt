@@ -1,0 +1,52 @@
+PASS immutable comparison retains Original and previous Contrast
+PASS Contrast draft revises costs and cancels without spending
+PASS cancel and late arrival never manufacture eyewitness knowledge
+FAIL correct forecast does not gate witnessing or ordinary preparation
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /loop 1/i. Input:
+
+''
+
+    at /workspace/indiagames-worktrees/bell/tests/square-journey.cjs:205:14
+    at async run (/workspace/indiagames-worktrees/bell/tests/square-journey.cjs:124:9)
+    at async /workspace/indiagames-worktrees/bell/tests/square-journey.cjs:202:5
+FAIL wrong forecast does not gate witnessing or ordinary preparation
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /loop 1/i. Input:
+
+''
+
+    at /workspace/indiagames-worktrees/bell/tests/square-journey.cjs:205:14
+    at async run (/workspace/indiagames-worktrees/bell/tests/square-journey.cjs:124:9)
+    at async /workspace/indiagames-worktrees/bell/tests/square-journey.cjs:202:5
+FAIL blank forecast does not gate witnessing or ordinary preparation
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /loop 1/i. Input:
+
+''
+
+    at /workspace/indiagames-worktrees/bell/tests/square-journey.cjs:205:14
+    at async run (/workspace/indiagames-worktrees/bell/tests/square-journey.cjs:124:9)
+    at async /workspace/indiagames-worktrees/bell/tests/square-journey.cjs:202:5
+PASS borrowed preparation is atomic and preserves an expedition action
+PASS Fracture four before Noon interrupts the event and its forecast
+PASS catastrophe after Noon preserves the already observed outcome
+FAIL missed intervention is legible and daily state resets while knowledge remains
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /loop 1/i. Input:
+
+''
+
+    at /workspace/indiagames-worktrees/bell/tests/square-journey.cjs:285:56
+    at async run (/workspace/indiagames-worktrees/bell/tests/square-journey.cjs:124:9)
+    at async /workspace/indiagames-worktrees/bell/tests/square-journey.cjs:280:3
+PASS mode isolation and reload clear only their intended run state
+PASS Mina intervention retains the complete ending and restart
+PASS complete keyboard journey witnesses remembers prepares and sees the outcome
+PASS 390px touch emulation exposes the same causal outcome
+PASS 200 percent text enlargement reflows at a 390px viewport
+PASS 821x462 embedded candidate supports a full boundary
+PASS portable single-file distribution carries the causal scene
+{
+  "result": "FAIL",
+  "passed": 13,
+  "failed": 4,
+  "pageErrors": [],
+  "evidence": "/workspace/visual-identity-bell-2026-12-03/bell-candidate/square"
+}

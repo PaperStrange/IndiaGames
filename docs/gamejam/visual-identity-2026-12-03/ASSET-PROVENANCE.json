@@ -1,0 +1,76 @@
+{
+  "asset": "assets/images/town-map-nocturne.svg",
+  "bytes": 27633,
+  "sha256": "6515cb8647cc5154aef594a7971d6e1f23fbb3bccbe04567d6e9971409357d08",
+  "width": 1200,
+  "height": 900,
+  "viewBox": "0 0 1200 900",
+  "authored_utc": "2026-12-03",
+  "author": "Codex project art agent",
+  "method": "Original manually authored SVG geometry, gradients and internal symbols. No image-generation output, external illustrations, copied gameplay capture pixels or external fonts.",
+  "source_basis": {
+    "branch": "the-thirteenth-bell",
+    "reviewed_head": "8cfde431c74ab8882336f80e915f5883c52a5360",
+    "canonical_scenario_files": [
+      "js/data.js",
+      "js/engine.js",
+      "docs/work-package-readme.md"
+    ],
+    "existing_art_replaced": false
+  },
+  "rights": "Original project artwork. Bell assets/story/docs remain reserved under the owning branch LICENSE; this asset is not assigned the software MIT license. External reuse is not granted by this receipt.",
+  "resources": {
+    "external_resources": 0,
+    "embedded_raster_images": 0,
+    "rendered_text_elements": 0,
+    "scripts": 0,
+    "animations": 0,
+    "district_groups": 6
+  },
+  "coordinate_contract": {
+    "bell-square": [
+      570,
+      425
+    ],
+    "north-gate": [
+      420,
+      175
+    ],
+    "glassworks": [
+      920,
+      245
+    ],
+    "saint-orra-hospice": [
+      970,
+      520
+    ],
+    "flooded-archive": [
+      865,
+      755
+    ],
+    "underbell": [
+      310,
+      665
+    ]
+  },
+  "integration_notes": [
+    "Contrast only; Original asset unchanged.",
+    "Use uncropped4:3 art; phone controls below artwork at readable size.",
+    "Functional clock, actor/visit/state overlays and labels remain runtime-owned.",
+    "One central bell tower belongs to Bell Square; Underbell is a low descent portal.",
+    "No actor, procession, future geometry or successful outcome is painted."
+  ],
+  "checks": [
+    "XML parse passed",
+    "Explicit dimensions match viewBox",
+    "All SVG use href references are internal",
+    "No text/image/script/foreignObject/animation elements",
+    "No event-handler attributes",
+    "All six district groups present"
+  ],
+  "limits": [
+    "Art-only render, not gameplay or complete integrated-layout evidence.",
+    "No human preference, newcomer comprehension, fluent translation or physical-device approval.",
+    "Initial image rendered but intrinsic-size assertion failed because viewBox-only SVG used browser default intrinsic dimensions; final root now declares matching1200x900 dimensions. Initial receipt retained privately."
+  ]
+}

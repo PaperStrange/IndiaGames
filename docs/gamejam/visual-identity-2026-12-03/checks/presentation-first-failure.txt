@@ -1,0 +1,18 @@
+{
+  "kind": "automated-export-presentation",
+  "human": false,
+  "physical_device": false,
+  "source": "8cfde431c74ab8882336f80e915f5883c52a5360",
+  "export_sha256": "40d0f346672b0c8b43d17b3c73a40471fbd29b12c8e3842140bc9ff028dc7e0b",
+  "cases": [
+    {
+      "locale": "en",
+      "width": 1365,
+      "height": 900,
+      "motion": "no-preference",
+      "errors": []
+    }
+  ],
+  "browser": "151.0.7922.173",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nnull !== '0'\n\n    at /workspace/indiagames-worktrees/bell/tests/presentation-journey.cjs:19:92"
+}

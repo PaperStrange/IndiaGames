@@ -1,0 +1,24 @@
+PASS immutable comparison retains Original and previous Contrast
+PASS Contrast draft revises costs and cancels without spending
+PASS cancel and late arrival never manufacture eyewitness knowledge
+PASS correct forecast does not gate witnessing or ordinary preparation
+PASS wrong forecast does not gate witnessing or ordinary preparation
+PASS blank forecast does not gate witnessing or ordinary preparation
+PASS borrowed preparation is atomic and preserves an expedition action
+PASS Fracture four before Noon interrupts the event and its forecast
+PASS catastrophe after Noon preserves the already observed outcome
+PASS missed intervention is legible and daily state resets while knowledge remains
+PASS mode isolation and reload clear only their intended run state
+PASS Mina intervention retains the complete ending and restart
+PASS complete keyboard journey witnesses remembers prepares and sees the outcome
+PASS 390px touch emulation exposes the same causal outcome
+PASS 200 percent text enlargement reflows at a 390px viewport
+PASS 821x462 embedded candidate supports a full boundary
+PASS portable single-file distribution carries the causal scene
+{
+  "result": "PASS",
+  "passed": 17,
+  "failed": 0,
+  "pageErrors": [],
+  "evidence": "/workspace/visual-identity-bell-2026-12-03/bell-candidate/square-final"
+}

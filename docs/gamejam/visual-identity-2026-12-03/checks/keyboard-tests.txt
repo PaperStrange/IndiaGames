@@ -1,0 +1,1 @@
+PASS: six native-keyboard locale/mode journeys, including skip, early midnight and terminal restart.

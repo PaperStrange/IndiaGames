@@ -1,0 +1,38 @@
+{
+  "kind": "automated-export-presentation",
+  "human": false,
+  "physical_device": false,
+  "source": "8cfde431c74ab8882336f80e915f5883c52a5360",
+  "export_sha256": "40d0f346672b0c8b43d17b3c73a40471fbd29b12c8e3842140bc9ff028dc7e0b",
+  "cases": [
+    {
+      "locale": "en",
+      "width": 1365,
+      "height": 900,
+      "motion": "no-preference",
+      "errors": [],
+      "plan": {
+        "top": 511.890625,
+        "bottom": 535.078125,
+        "left": 129.5,
+        "right": 866.90625,
+        "width": 737.40625,
+        "height": 23.1875,
+        "focused": true,
+        "inViewport": true
+      },
+      "commit": {
+        "top": 669.375,
+        "bottom": 717.375,
+        "left": 129.5,
+        "right": 866.90625,
+        "width": 737.40625,
+        "height": 48,
+        "focused": false,
+        "inViewport": true
+      }
+    }
+  ],
+  "browser": "151.0.7922.173",
+  "failure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#contrastMode')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" id=\"contrastMode\" aria-pressed=\"false\">Contrast</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <section role=\"dialog\" id=\"startModal\" aria-modal=\"true\" class=\"event start show\" aria-labelledby=\"startTitle\">…</section> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <section role=\"dialog\" id=\"startModal\" aria-modal=\"true\" class=\"event start show\" aria-labelledby=\"startTitle\">…</section> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    42 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <section role=\"dialog\" id=\"startModal\" aria-modal=\"true\" class=\"event start show\" aria-labelledby=\"startTitle\">…</section> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /workspace/indiagames-worktrees/bell/tests/presentation-journey.cjs:32:39"
+}
