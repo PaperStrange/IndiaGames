@@ -4,10 +4,10 @@
 
 | Game | Visual promise to investigate | First UI/art slice | Team card |
 | --- | --- | --- | --- |
-| [Small Hours](small-hours.md) | Two people leave recognizable traces in one shared object | Contribution → transformation → keepsake | [SH-31](../../index.html#task-SH-31) |
-| [Vivid](keepers-frame.md) | Care changes a small, inhabited world | Readable harbour signals / workshop consequences | [KF-38](../../index.html#task-KF-38) |
-| [Bell](thirteenth-bell.md) | The town visibly remembers an intervention | Remembered cause → plan → changed crossing | [TB-30](../../index.html#task-TB-30) |
-| [Notebook](toms-notebook.md) | The player's ink becomes a working material | Mark → response → local repair | [TN-19](../../index.html#task-TN-19) |
+| [Small Hours](small-hours.md) | Two people leave recognizable traces in one shared object | Contribution → transformation → keepsake | [SH-31](https://paperstrange.github.io/IndiaGames/#task-SH-31) |
+| [Vivid](keepers-frame.md) | Care changes a small, inhabited world | Readable harbour signals / workshop consequences | [KF-38](https://paperstrange.github.io/IndiaGames/#task-KF-38) |
+| [Bell](thirteenth-bell.md) | The town visibly remembers an intervention | Remembered cause → plan → changed crossing | [TB-30](https://paperstrange.github.io/IndiaGames/#task-TB-30) |
+| [Notebook](toms-notebook.md) | The player's ink becomes a working material | Mark → response → local repair | [TN-19](https://paperstrange.github.io/IndiaGames/#task-TN-19) |
 
 [Execution sequence](PLAN.md) · [Asset inventory and governance](ASSETS.md) · [Collection shortlist](COLLECTION.md) · [Human observation addendum](OBSERVATION.md) · [Verification](VERIFICATION.md) · [Four standalone handovers](../handover/README.md)
 
