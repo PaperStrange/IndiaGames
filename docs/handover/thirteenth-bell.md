@@ -1,5 +1,15 @@
 # Agent handover prompt — The Thirteenth Bell
 
+## Current handoff — distinct worlds, December 3
+
+**Playable Contrast 0.4.0 development:** an illustrated ultramarine town and event-driven causal motion. The town and immediate stake come first; optional planning detail is disclosed progressively. Drafts are free, commitment costs remain visible, and receipt motion follows actual outcomes. Original remains available, with the documented reduced-motion repair; older0.3.1 stays immutable.
+
+[Current playable 0.4.0](https://paperstrange.github.io/IndiaGames/development/thirteenth-bell/0.4.0/?mode=contrast) · [four-world comparison](https://paperstrange.github.io/IndiaGames/design-studies/visual-identity-2026-12-03/) · [settled scope](../distinct-worlds-2026-12-03/PLAN.md) · [source/build checks](../distinct-worlds-2026-12-03/VERIFICATION.md) · [human result template](../distinct-worlds-2026-12-03/HUMAN-HANDOFF.md). Reviewed branch head: `12cd2a24bb659ec49a81920ae64e2a7915c5f426`. Executable source: `d6fb104a956d532084b74015e9b9e06316af1f7d`.
+
+**Next / TB-30 remains active:** Observe an uncoached first visit and natural return before showing the solution. Distinguish current state, free plan, town report, eyewitness memory, prepared-but-pending borrowing and resolved outcome. Record physical-device/fluent review separately. Keep or revise the new presentation from those observations; do not mark the wider human-dependent art card complete.
+
+Release still needs all three verified languages, real desktop/phone/tablet evidence and independent human approval through master. No new cohort, release eligibility or replacement launch date is inferred. Earlier entries below are dated history, not the latest build registry.
+
 ## Visual state-board milestone · December 3, 2026
 
 The [two-direction study](https://paperstrange.github.io/IndiaGames/design-studies/ui-art-2026-12-03/thirteenth-bell/) is a scripted concept, not a new game build. [Source and state mapping](https://github.com/PaperStrange/IndiaGames/blob/8cfde431c74ab8882336f80e915f5883c52a5360/docs/gamejam/ui-art-boards-2026-12-03/README.md) at `8cfde431c74ab8882336f80e915f5883c52a5360`; [publication catalog](../ui-art-boards-2026-12-03/catalog.json) pins all files. The game runtime is unchanged from `5f05eb7a9d07803c0773b9531359f17d924552e2`. Current playable identity remains in the patch checkpoint below.

@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "game": "keepers-frame",
+  "kind": "scripted_visual_identity_study",
+  "created_date_utc": "2026-12-03",
+  "prior_study_commit": "04980b79d400add08ba74c718bf700bbe46f39c9",
+  "baseline_game_version": "0.3.1",
+  "baseline_game_runtime_commit": "22b203de7d708506ad8a94f3ecd3f99795076b99",
+  "author": "Codex agent for PaperStrange/IndiaGames; original vectors/CSS authored December 3, 2026",
+  "rights": "Original project-authored SVG/CSS and study text for authorized project use; inherited narrative copy is attributed to the pinned project study. This manifest grants no general public artwork reuse license.",
+  "external_assets": [],
+  "generated_images": [],
+  "photographs": [],
+  "telemetry": false,
+  "persistent_player_storage": false,
+  "fonts": {
+    "type": "Installed system-font stacks only",
+    "bundled_files": [],
+    "note": "Family requests do not bundle fonts, grant new font licenses or verify physical-device glyph quality."
+  },
+  "groups": [
+    {
+      "id": "vivid-identity-shell",
+      "files": [
+        "index.html",
+        "styles.css"
+      ],
+      "master": "Editable HTML/CSS",
+      "content": "Blue-white open composition, flowing captions, native controls and visible keyboard focus; no parchment cards",
+      "derivation": "New composition; state navigation behavior adapted from pinned prior study"
+    },
+    {
+      "id": "vivid-identity-icon",
+      "files": [
+        "index.html"
+      ],
+      "master": "head link[rel=icon] original inline SVG data URI",
+      "format": "32 by 32 SVG",
+      "content": "Original horizon triangle and pale light circle; self-contained, no external image"
+    },
+    {
+      "id": "iona-atmospheric-harbor",
+      "files": [
+        "board.js"
+      ],
+      "master": "harbor(step), ferry(x,y)",
+      "format": "Inline SVG, 1200 by 720 viewBox",
+      "content": "Original layered sky/sea, hills, shoals, quay, ferry, keeper arm/lamp gesture, light and silhouettes",
+      "derivation": "New hand-authored vector geometry, gradients and bounded Gaussian haze; no captured pixels, photographs, image generation or third-party art"
+    },
+    {
+      "id": "mara-window-workshop",
+      "files": [
+        "board.js"
+      ],
+      "master": "workshop(step), worktable(x,y)",
+      "format": "Inline SVG, 1200 by 720 viewBox",
+      "content": "Original recessed doorway, window/plaster, furniture, rehearsal reference and neighbor repairing a chair; opened doorway only at final state",
+      "derivation": "New hand-authored vector geometry, gradients and bounded Gaussian haze; no captured pixels, photographs, image generation or third-party art"
+    },
+    {
+      "id": "localized-narrative",
+      "files": [
+        "board.js"
+      ],
+      "master": "COPY; EDITION",
+      "content": "Both stories retain six original semantic entries in English/Japanese/Simplified Chinese; new study framing is localized",
+      "derivation": "COPY story sequences retained exactly from prior_study_commit; EDITION framing newly authored",
+      "status": "Draft translations; fluent review pending"
+    },
+    {
+      "id": "study-brief",
+      "files": [
+        "README.md"
+      ],
+      "master": "Editable Markdown",
+      "content": "Plan, semantic map, provenance boundary and actual bounded author QA with limitations"
+    }
+  ],
+  "source_references": [
+    "https://github.com/PaperStrange/IndiaGames/blob/04980b79d400add08ba74c718bf700bbe46f39c9/docs/gamejam/ui-art-boards-2026-12-03/board.js",
+    "https://github.com/PaperStrange/IndiaGames/blob/196d3dc/docs/distinct-worlds-2026-12-03/PLAN.md"
+  ],
+  "critical_path_files": [
+    "index.html",
+    "styles.css",
+    "board.js"
+  ],
+  "working_critical_art_budget_bytes": 262144,
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 3985,
+      "sha256": "138d674c16cb27f7233948e364cc690461441e28e8b9349619914f94083da442",
+      "critical_path": true
+    },
+    {
+      "path": "styles.css",
+      "bytes": 7561,
+      "sha256": "7244493a49e2ad19567f1e9f7bf43b0b1835376e6a6cbde0784ae36bd8e412ee",
+      "critical_path": true
+    },
+    {
+      "path": "board.js",
+      "bytes": 36948,
+      "sha256": "d4de480cb611162021de843b3184e0dbdaba1f6d4e5f3709d515b6ad132b054e",
+      "critical_path": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 9192,
+      "sha256": "5588d137cf1b56443bb02af72c28dfbcf42683106ea2de9150e525cd8e55125e",
+      "critical_path": false
+    }
+  ],
+  "critical_path_bytes": 48494,
+  "scope_limits": [
+    "Scripted illustration, not game runtime or player session",
+    "One unvalidated visual hypothesis, no selected human preference",
+    "No game engine, external fonts, network services or persistent progress",
+    "No general reuse grant for artwork implied by software notices"
+  ]
+}

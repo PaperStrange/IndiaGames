@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "kind": "development-preview",
+  "official_release": false,
+  "game": "thirteenth-bell",
+  "version": "0.4.0",
+  "source_commit": "d6fb104a956d532084b74015e9b9e06316af1f7d",
+  "reviewed_head": "12cd2a24bb659ec49a81920ae64e2a7915c5f426",
+  "build_inventory_sha256": "21c7a724af0d6c0480926e197334b904d6c99a9e7260480743e760bf9d846d14",
+  "build_files": {
+    "index.html": "88da8f9ca682817b3b7a3a87d0396a9e8a7ae58d012b3e0e71201db127733eaa",
+    "locale-catalog.json": "577e3e0827c16557aa0fdf93101b33013fc973d992f94692853d0a28e25fbbda"
+  },
+  "build_bytes": 369669,
+  "public_path": "development/thirteenth-bell/0.4.0/",
+  "publication_pr": "https://github.com/PaperStrange/IndiaGames/pull/43"
+}

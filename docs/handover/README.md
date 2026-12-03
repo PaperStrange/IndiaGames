@@ -22,3 +22,7 @@ The owner has authorized the [next evidence-led iteration](../next-iteration-202
 The first investigation pass is filed: [five bounded studies, criticism and alternatives](../next-iteration-2026-12-02/SYNTHESIS.md). Each prompt now pins its owning research commit and next decision. [Human session packet](../next-iteration-2026-12-02/session-pack/README.md); all participant slots remain unbooked.
 
 The [interaction-repair checkpoint](../interaction-repairs-2026-12-02/README.md) now leads each standalone prompt: three 0.3.1 patches and Notebook 0.2.1, exact source/build identities and independent review. Use its [human build registry](../interaction-repairs-2026-12-02/builds.csv) for patch sessions. Prior prompt sections remain dated baseline instructions. See [PR39](https://github.com/PaperStrange/IndiaGames/pull/39) for final publication proof.
+
+## Additional project: Briar & Barter
+
+[Standalone Shopkeeper handover](shopkeeper-wilderness-rpg.md) · [project overview](https://paperstrange.github.io/IndiaGames/projects/shopkeeper-wilderness-rpg/). Private prototype, preview stopped; not an additional verified public playable lane. The all-three-language and actual desktop/phone/tablet release requirements apply.

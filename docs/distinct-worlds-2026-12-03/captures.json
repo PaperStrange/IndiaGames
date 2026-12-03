@@ -1,0 +1,92 @@
+{
+  "kind": "mixed-study-and-actual-game-captures",
+  "captures": [
+    {
+      "game": "small-hours",
+      "story": "default",
+      "step": 4,
+      "lang": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "selector": "#scene-art",
+      "file": "small-hours.png",
+      "url": "http://127.0.0.1:42367/IndiaGames/design-studies/visual-identity-2026-12-03/small-hours/?step=4&lang=en",
+      "sha256": "ba4ae7212dee9adb6bbc0ba578fdefe37d88fe510dbe0157dd4dd5d0bb0e060a",
+      "kind": "scripted-study-capture",
+      "publication_path": "design-studies/visual-identity-2026-12-03/captures/small-hours.png",
+      "source_commit": "b6f55ad92f01241e5b9bba8f5246d1f49823c7b5",
+      "bytes": 15024,
+      "width": 1200,
+      "height": 561,
+      "retouching": false
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "step": 4,
+      "lang": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "selector": "#scene .art-window",
+      "file": "keepers-frame-mara.png",
+      "url": "http://127.0.0.1:42367/IndiaGames/design-studies/visual-identity-2026-12-03/keepers-frame/?step=4&lang=en&story=mara",
+      "sha256": "563e59ab33a0357e83ef0c30c796d27b9e79c4dd78d30e366153172cab5e436f",
+      "kind": "scripted-study-capture",
+      "publication_path": "design-studies/visual-identity-2026-12-03/captures/keepers-frame.png",
+      "source_commit": "6b5efe874fcfc09966aa02225a0a009606656032",
+      "bytes": 275234,
+      "width": 1280,
+      "height": 769,
+      "retouching": false
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "step": 4,
+      "lang": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "selector": "#scene svg",
+      "file": "toms-notebook.png",
+      "url": "http://127.0.0.1:42367/IndiaGames/design-studies/visual-identity-2026-12-03/toms-notebook/?step=4&lang=en",
+      "sha256": "988d3d2eefac386d3fc8f29d0d3dcdea3649d347994abeffa3962b42847b630b",
+      "kind": "scripted-study-capture",
+      "publication_path": "design-studies/visual-identity-2026-12-03/captures/toms-notebook.png",
+      "source_commit": "6c1636759a1b3bec2202deed33f547840af96b92",
+      "bytes": 16922,
+      "width": 907,
+      "height": 465,
+      "retouching": false
+    },
+    {
+      "path": "captures/bell-map.png",
+      "sha256": "b5bb10b8d5e95a340552f4c0fda35ee6b1b604958caa624d7aadccecde9c2c14",
+      "bytes": 359850,
+      "width": 804,
+      "height": 644,
+      "runtime_source": "d6fb104a956d532084b74015e9b9e06316af1f7d",
+      "export_sha256": "88da8f9ca682817b3b7a3a87d0396a9e8a7ae58d012b3e0e71201db127733eaa",
+      "locale": "en",
+      "viewport": {
+        "width": 1365,
+        "height": 900
+      },
+      "reduced_motion": "reduce",
+      "kind": "automated_game_capture",
+      "selector": "#townMap",
+      "state": "Loop1 Dawn, before a committed visit",
+      "captured_at": "2026-12-03T17:59:29.687Z",
+      "method": "Direct unretouched Playwright element capture from exact exported HTML after native-control operations; no state injection or human/physical-device claim.",
+      "publication_path": "design-studies/visual-identity-2026-12-03/captures/thirteenth-bell.png",
+      "source_commit": "12cd2a24bb659ec49a81920ae64e2a7915c5f426",
+      "source_path": "docs/gamejam/visual-identity-2026-12-03/captures/bell-map.png",
+      "retouching": false
+    }
+  ]
+}

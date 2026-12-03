@@ -1,0 +1,22 @@
+{
+  "kind": "original-interface-source",
+  "authorship": "Project coordinator-authored HTML/CSS; system fonts, no external assets or generated-image claim. Game art/captures have separate source records.",
+  "files": {
+    "design-studies/visual-identity-2026-12-03/index.html": {
+      "sha256": "4ed5c650d537e381088dd32b03bb3fb63a60e70170b4749c1b1cd363770ce5a7",
+      "bytes": 6221
+    },
+    "design-studies/visual-identity-2026-12-03/styles.css": {
+      "sha256": "01551b2b718ee8041279f6e429773badb81b3c0bcbc413ce5a00285064f56ef6",
+      "bytes": 3700
+    },
+    "projects/shopkeeper-wilderness-rpg/index.html": {
+      "sha256": "dea0ff887b355ee806ecebdcb3bb22374cfcd32b80b5f810d2a6ab7576d207a1",
+      "bytes": 3138
+    },
+    "projects/shopkeeper-wilderness-rpg/styles.css": {
+      "sha256": "e956fa3f737c4906df6509229a81d6230e58deb2b8a18a051933885d0700141a",
+      "bytes": 1792
+    }
+  }
+}

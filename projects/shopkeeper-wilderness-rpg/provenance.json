@@ -1,0 +1,13 @@
+{
+  "project": "Briar & Barter",
+  "kind": "historical-source-game-capture",
+  "source_commit": "f563311e99be5dacaefc8d8dcaf5a9b8deb37caf",
+  "source_path": "shopkeeper-wilderness-rpg/docs/verification/desktop-landing.png",
+  "file": "landing.png",
+  "sha256": "005e6756a8321520705fbd718e69843eb74004ca947374b87b1ec2386f9484ae",
+  "bytes": 320146,
+  "width": 1440,
+  "height": 1033,
+  "retouching": false,
+  "limits": "Exact source screenshot; no new play, public runtime, human or physical-device claim. Overview only; private preview remains stopped."
+}

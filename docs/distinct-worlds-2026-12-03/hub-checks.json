@@ -1,0 +1,2191 @@
+{
+  "observed_at": "2026-12-03T18:03:38.838Z",
+  "method": "Local Chromium dashboard integration, direct/project mounts, responsive layouts, keyboard and navigation, immutable asset/source checks. No human session, game regression, physical-device or deployed-site claim.",
+  "viewport_groups": [
+    {
+      "id": "root-1440",
+      "mount": "/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": "pass",
+      "checks": [
+        "Default overview has four projects with genuine loaded images or explicit pending capture states, correct human denominators, empty release registry, launch timeline, exact served data and <=650 visible words.",
+        "All authored tasks reachable in 12-row pages; previous/next boundaries, lane/status/perspective filters, grouped UX aliases with raw labels retained and lane/status intersections, ID/dependency search, empty recovery, and keyboard detail open/close.",
+        "Browser back/forward preserves the selected view; legacy anchors remain reachable; sources opens evidence; late-task deep links select and open the task; malformed hashes do not crash."
+      ],
+      "visible_words": 646,
+      "overview_height_px": 4901
+    },
+    {
+      "id": "root-390",
+      "mount": "/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "pass",
+      "checks": [
+        "Default overview has four projects with genuine loaded images or explicit pending capture states, correct human denominators, empty release registry, launch timeline, exact served data and <=650 visible words.",
+        "All authored tasks reachable in 12-row pages; previous/next boundaries, lane/status/perspective filters, grouped UX aliases with raw labels retained and lane/status intersections, ID/dependency search, empty recovery, and keyboard detail open/close.",
+        "Browser back/forward preserves the selected view; legacy anchors remain reachable; sources opens evidence; late-task deep links select and open the task; malformed hashes do not crash."
+      ],
+      "visible_words": 640,
+      "overview_height_px": 8594
+    },
+    {
+      "id": "project-1440",
+      "mount": "/IndiaGames/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "status": "pass",
+      "checks": [
+        "Default overview has four projects with genuine loaded images or explicit pending capture states, correct human denominators, empty release registry, launch timeline, exact served data and <=650 visible words.",
+        "All authored tasks reachable in 12-row pages; previous/next boundaries, lane/status/perspective filters, grouped UX aliases with raw labels retained and lane/status intersections, ID/dependency search, empty recovery, and keyboard detail open/close.",
+        "Browser back/forward preserves the selected view; legacy anchors remain reachable; sources opens evidence; late-task deep links select and open the task; malformed hashes do not crash."
+      ],
+      "visible_words": 646,
+      "overview_height_px": 4901
+    },
+    {
+      "id": "project-390",
+      "mount": "/IndiaGames/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "pass",
+      "checks": [
+        "Default overview has four projects with genuine loaded images or explicit pending capture states, correct human denominators, empty release registry, launch timeline, exact served data and <=650 visible words.",
+        "All authored tasks reachable in 12-row pages; previous/next boundaries, lane/status/perspective filters, grouped UX aliases with raw labels retained and lane/status intersections, ID/dependency search, empty recovery, and keyboard detail open/close.",
+        "Browser back/forward preserves the selected view; legacy anchors remain reachable; sources opens evidence; late-task deep links select and open the task; malformed hashes do not crash."
+      ],
+      "visible_words": 640,
+      "overview_height_px": 8594
+    }
+  ],
+  "extra_scenarios": [
+    {
+      "id": "perspective-alias-fixture",
+      "status": "pass",
+      "result": "Historical and/slash/& accessibility spellings share one category; raw authored labels remain visible and unrelated UX / research stays separate. Synthetic labels, not changes to task records."
+    },
+    {
+      "id": "load-failure-retry",
+      "status": "pass",
+      "expected_fault": "one 503 response for tasks.json",
+      "result": "Visible error recovered through keyboard activation of Retry; four projects and the task board load."
+    },
+    {
+      "id": "missing-notebook-language-row",
+      "status": "pass",
+      "result": "Invalid language or preview metadata was rejected before rendering; retry restored all four lanes."
+    },
+    {
+      "id": "unsafe-preview-path",
+      "status": "pass",
+      "result": "Invalid language or preview metadata was rejected before rendering; retry restored all four lanes."
+    },
+    {
+      "id": "wrong-game-preview",
+      "status": "pass",
+      "result": "Invalid language or preview metadata was rejected before rendering; retry restored all four lanes."
+    },
+    {
+      "id": "unsafe-preview-query",
+      "status": "pass",
+      "result": "Invalid language or preview metadata was rejected before rendering; retry restored all four lanes."
+    },
+    {
+      "id": "tablet-layout",
+      "status": "pass",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "result": "Images loaded, overview and board have no horizontal overflow, keyboard detail works. Browser viewport only; no physical-device claim."
+    },
+    {
+      "id": "enlarged-text",
+      "status": "pass",
+      "before": 43,
+      "after": 86,
+      "method": "Doubled computed CSS font sizes at 390 CSS px; not browser zoom.",
+      "result": "Overview and board reflow without horizontal overflow; keyboard task detail remains operable."
+    }
+  ],
+  "static_checks": [
+    {
+      "id": "human-and-runtime-boundaries",
+      "status": "pass",
+      "detail": "All four authored lanes match the snapshot; previous 84 tasks unchanged; human counts zero; registry empty; fetched remote heads equal review. Verified runtime scopes match QA sources; missing new-game QA remains explicitly pending."
+    },
+    {
+      "id": "candidate-identity",
+      "status": "pass",
+      "detail": "Current master candidate trees and file hashes equal their pinned packets; no human report populated or approval granted."
+    },
+    {
+      "id": "genuine-images",
+      "status": "pass",
+      "detail": "4 displayed assets are byte-identical to pinned game captures/art; total 706704 bytes. Missing captures are explicitly pending, never substituted as game evidence."
+    },
+    {
+      "id": "preserved-notebook-baseline",
+      "status": "pass",
+      "detail": "Notebook 0.1.0 and official registry remain byte-identical to the pre-redesign main snapshot."
+    },
+    {
+      "id": "preserved-comparison-builds-and-session-packet",
+      "status": "pass",
+      "detail": "All four previous development previews and the earlier human packet remain byte-identical to PR37 main."
+    },
+    {
+      "id": "development-preview-identity",
+      "status": "pass",
+      "detail": "4 linked previews match complete inventories, hashes and game catalogs; official registry remains separate."
+    },
+    {
+      "id": "navigation-targets",
+      "status": "pass",
+      "detail": "267 unique rendered destinations classified; local anchors/files and GitHub source targets resolve. The paused candidate URL is not repaired or claimed successful."
+    }
+  ],
+  "images": [
+    {
+      "lane": "memorable",
+      "path": "assets/hub/small-hours-redesign-0-3-0.png",
+      "sha256": "c82fd492f5658117bdf5211690c317e5e18582f4622c60f8e34f089a4cd3e0bc",
+      "bytes": 22514,
+      "source_commit": "c84f3c0e9d5644536bac3f2bdce416db73dd8d16",
+      "source_path": "docs/gamejam/redesign-2026-12-02/evidence/small-hours-workshop.png",
+      "kind": "automated_game_capture"
+    },
+    {
+      "lane": "vivid",
+      "path": "assets/hub/vivid-redesign-0-3-0.png",
+      "sha256": "d1966b42d521f801ef21993ef9c394eee43409fabf8ba73a3be3e9a56169bcad",
+      "bytes": 274686,
+      "source_commit": "41c6835fdb78b5aee17a14b52c0f8724afdf9d73",
+      "source_path": "docs/gamejam/redesign-2026-12-02/evidence/vivid-workshop.png",
+      "kind": "automated_game_capture"
+    },
+    {
+      "lane": "bell",
+      "path": "assets/hub/bell-town-0-4-0.png",
+      "sha256": "b5bb10b8d5e95a340552f4c0fda35ee6b1b604958caa624d7aadccecde9c2c14",
+      "bytes": 359850,
+      "source_commit": "12cd2a24bb659ec49a81920ae64e2a7915c5f426",
+      "source_path": "docs/gamejam/visual-identity-2026-12-03/captures/bell-map.png",
+      "kind": "automated_game_capture"
+    },
+    {
+      "lane": "notebook",
+      "path": "assets/hub/toms-notebook-redesign-0-2-0.png",
+      "sha256": "b9d7fa1252899e58dc03cd116988af467210eae175c62e5eb507564b05377464",
+      "bytes": 49654,
+      "source_commit": "bcfecea8ab0a48daed3bd6275bf38daf3099c464",
+      "source_path": "docs/gamejam/redesign-2026-12-02/evidence/notebook-water.png",
+      "kind": "automated_game_capture"
+    }
+  ],
+  "links": [
+    {
+      "href": "#main",
+      "text": "Skip to dashboard",
+      "url": "http://127.0.0.1:32833/#main",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#overview",
+      "text": "IndiaGames\nA game studio notebook",
+      "url": "http://127.0.0.1:32833/#overview",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#tasks",
+      "text": "Team board\n118",
+      "url": "http://127.0.0.1:32833/#tasks",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/launch/2026-11-20/README.md",
+      "text": "launch plan and game packets",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/launch/2026-11-20/README.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/HUMAN-HANDOFF.md",
+      "text": "Hand over results",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/HUMAN-HANDOFF.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/issues/2",
+      "text": "branch rules",
+      "url": "https://github.com/PaperStrange/IndiaGames/issues/2",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/four-game-release-2026-11-14/README.md",
+      "text": "Milestone evidence",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/four-game-release-2026-11-14/README.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "./assets/hub/small-hours-redesign-0-3-0.png",
+      "text": "",
+      "url": "http://127.0.0.1:32833/assets/hub/small-hours-redesign-0-3-0.png",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./development/small-hours/0.3.1/",
+      "text": "Play 0.3.1 development",
+      "url": "http://127.0.0.1:32833/development/small-hours/0.3.1/",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/HUMAN-HANDOFF.md",
+      "text": "Give feedback",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/HUMAN-HANDOFF.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/tree/b6f55ad92f01241e5b9bba8f5246d1f49823c7b5",
+      "text": "View source",
+      "url": "https://github.com/PaperStrange/IndiaGames/tree/b6f55ad92f01241e5b9bba8f5246d1f49823c7b5",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/docs/gamejam/interaction-repairs-2026-12-02/README.md",
+      "text": "Readiness notes",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/docs/gamejam/interaction-repairs-2026-12-02/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/evidence/small-hours-workshop.png",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/evidence/small-hours-workshop.png",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "./assets/hub/vivid-redesign-0-3-0.png",
+      "text": "",
+      "url": "http://127.0.0.1:32833/assets/hub/vivid-redesign-0-3-0.png",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./development/keepers-frame/0.3.1/",
+      "text": "Play 0.3.1 development",
+      "url": "http://127.0.0.1:32833/development/keepers-frame/0.3.1/",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/tree/6b5efe874fcfc09966aa02225a0a009606656032",
+      "text": "View source",
+      "url": "https://github.com/PaperStrange/IndiaGames/tree/6b5efe874fcfc09966aa02225a0a009606656032",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/docs/gamejam/interaction-repairs-2026-12-02/README.md",
+      "text": "Readiness notes",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/docs/gamejam/interaction-repairs-2026-12-02/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/41c6835fdb78b5aee17a14b52c0f8724afdf9d73/docs/gamejam/redesign-2026-12-02/evidence/vivid-workshop.png",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/41c6835fdb78b5aee17a14b52c0f8724afdf9d73/docs/gamejam/redesign-2026-12-02/evidence/vivid-workshop.png",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "./assets/hub/bell-town-0-4-0.png",
+      "text": "",
+      "url": "http://127.0.0.1:32833/assets/hub/bell-town-0-4-0.png",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./development/thirteenth-bell/0.4.0/?mode=contrast",
+      "text": "Play 0.4.0 development",
+      "url": "http://127.0.0.1:32833/development/thirteenth-bell/0.4.0/?mode=contrast",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/HUMAN-HANDOFF.md",
+      "text": "Give feedback",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/HUMAN-HANDOFF.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/tree/12cd2a24bb659ec49a81920ae64e2a7915c5f426",
+      "text": "View source",
+      "url": "https://github.com/PaperStrange/IndiaGames/tree/12cd2a24bb659ec49a81920ae64e2a7915c5f426",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/docs/gamejam/interaction-repairs-2026-12-02/README.md",
+      "text": "Readiness notes",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/docs/gamejam/interaction-repairs-2026-12-02/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/12cd2a24bb659ec49a81920ae64e2a7915c5f426/docs/gamejam/visual-identity-2026-12-03/captures/bell-map.png",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/12cd2a24bb659ec49a81920ae64e2a7915c5f426/docs/gamejam/visual-identity-2026-12-03/captures/bell-map.png",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "./assets/hub/toms-notebook-redesign-0-2-0.png",
+      "text": "",
+      "url": "http://127.0.0.1:32833/assets/hub/toms-notebook-redesign-0-2-0.png",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./development/toms-notebook/0.2.1/",
+      "text": "Play 0.2.1 development",
+      "url": "http://127.0.0.1:32833/development/toms-notebook/0.2.1/",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/tree/6c1636759a1b3bec2202deed33f547840af96b92",
+      "text": "View source",
+      "url": "https://github.com/PaperStrange/IndiaGames/tree/6c1636759a1b3bec2202deed33f547840af96b92",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/docs/gamejam/interaction-repairs-2026-12-02/README.md",
+      "text": "Readiness notes",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/docs/gamejam/interaction-repairs-2026-12-02/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/bcfecea8ab0a48daed3bd6275bf38daf3099c464/docs/gamejam/redesign-2026-12-02/evidence/notebook-water.png",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/bcfecea8ab0a48daed3bd6275bf38daf3099c464/docs/gamejam/redesign-2026-12-02/evidence/notebook-water.png",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "./projects/shopkeeper-wilderness-rpg/",
+      "text": "New project overview",
+      "url": "http://127.0.0.1:32833/projects/shopkeeper-wilderness-rpg/",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/README.md",
+      "text": "Checks & changes",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/README.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "#task-SH-30",
+      "text": "",
+      "url": "http://127.0.0.1:32833/#task-SH-30",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-KF-37",
+      "text": "",
+      "url": "http://127.0.0.1:32833/#task-KF-37",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-TB-29",
+      "text": "",
+      "url": "http://127.0.0.1:32833/#task-TB-29",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-TN-18",
+      "text": "",
+      "url": "http://127.0.0.1:32833/#task-TN-18",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./design-studies/visual-identity-2026-12-03/",
+      "text": "Compare worlds",
+      "url": "http://127.0.0.1:32833/design-studies/visual-identity-2026-12-03/",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-SH-28",
+      "text": "",
+      "url": "http://127.0.0.1:32833/#task-SH-28",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-KF-35",
+      "text": "",
+      "url": "http://127.0.0.1:32833/#task-KF-35",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-TB-27",
+      "text": "",
+      "url": "http://127.0.0.1:32833/#task-TB-27",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-TN-16",
+      "text": "",
+      "url": "http://127.0.0.1:32833/#task-TN-16",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-SH-31",
+      "text": "",
+      "url": "http://127.0.0.1:32833/#task-SH-31",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./design-studies/visual-identity-2026-12-03/small-hours/?step=0&lang=en",
+      "text": "",
+      "url": "http://127.0.0.1:32833/design-studies/visual-identity-2026-12-03/small-hours/?step=0&lang=en",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-KF-38",
+      "text": "",
+      "url": "http://127.0.0.1:32833/#task-KF-38",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./design-studies/visual-identity-2026-12-03/keepers-frame/?step=0&lang=en&story=mara",
+      "text": "",
+      "url": "http://127.0.0.1:32833/design-studies/visual-identity-2026-12-03/keepers-frame/?step=0&lang=en&story=mara",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-TB-30",
+      "text": "",
+      "url": "http://127.0.0.1:32833/#task-TB-30",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-TN-19",
+      "text": "",
+      "url": "http://127.0.0.1:32833/#task-TN-19",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./design-studies/visual-identity-2026-12-03/toms-notebook/?step=0&lang=en",
+      "text": "",
+      "url": "http://127.0.0.1:32833/design-studies/visual-identity-2026-12-03/toms-notebook/?step=0&lang=en",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/README.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/README.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "./design-studies/ui-art-2026-12-03/",
+      "text": "",
+      "url": "http://127.0.0.1:32833/design-studies/ui-art-2026-12-03/",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/PLAN.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/PLAN.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PR34-REVIEW.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PR34-REVIEW.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/competitor-learning-2026-11-25/README.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/competitor-learning-2026-11-25/README.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PLAN.md",
+      "text": "Ink experiment",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PLAN.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3/docs/gamejam/ink-redesign-2026-11-15/MARKET-PLAN.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3/docs/gamejam/ink-redesign-2026-11-15/MARKET-PLAN.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3/docs/gamejam/ink-redesign-2026-11-15/OBSERVATION-TEMPLATE.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3/docs/gamejam/ink-redesign-2026-11-15/OBSERVATION-TEMPLATE.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3/docs/gamejam/ink-redesign-2026-11-15/DECISION-MATRIX.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3/docs/gamejam/ink-redesign-2026-11-15/DECISION-MATRIX.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "#task-TN-12",
+      "text": "",
+      "url": "http://127.0.0.1:32833/#task-TN-12",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./development/toms-notebook/0.1.0/",
+      "text": "",
+      "url": "http://127.0.0.1:32833/development/toms-notebook/0.1.0/",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/RELEASE-POLICY.md",
+      "text": "Read the criteria",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/RELEASE-POLICY.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/four-game-release-2026-11-14/HUMAN-HANDOFF.md",
+      "text": "Result checklist",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/four-game-release-2026-11-14/HUMAN-HANDOFF.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/tree/main/templates/game-demo",
+      "text": "Open the design kit",
+      "url": "https://github.com/PaperStrange/IndiaGames/tree/main/templates/game-demo",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/README.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/a75bce911bb6d02cf948ef8b3912a2c8ab82f832/docs/gamejam/next-iteration-2026-12-02/README.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/a75bce911bb6d02cf948ef8b3912a2c8ab82f832/docs/gamejam/next-iteration-2026-12-02/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/games/small-hours/TODO.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/games/small-hours/TODO.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/3d64c918f070f65fc7aa0d9d5ca444ca7928bb2c/docs/gamejam/maintenance-2026-11-06/HUMAN-HANDOFF.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/3d64c918f070f65fc7aa0d9d5ca444ca7928bb2c/docs/gamejam/maintenance-2026-11-06/HUMAN-HANDOFF.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/223e1da1eb087946f0a53bf8583027bb2312e916/docs/gamejam/next-iteration-2026-12-02/README.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/223e1da1eb087946f0a53bf8583027bb2312e916/docs/gamejam/next-iteration-2026-12-02/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/games/keepers-frame/TODO.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/games/keepers-frame/TODO.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/ac931cde281e9483f6f693289cad2d99038d5bc0/release-candidates/keepers-frame/0.1.4/candidate.json",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/ac931cde281e9483f6f693289cad2d99038d5bc0/release-candidates/keepers-frame/0.1.4/candidate.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/pull/1",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/pull/1",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/README.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/868bcfbd939a24740b2817e6da46138bcfc6884f/docs/gamejam/next-iteration-2026-12-02/README.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/868bcfbd939a24740b2817e6da46138bcfc6884f/docs/gamejam/next-iteration-2026-12-02/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/games/thirteenth-bell/TODO.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/games/thirteenth-bell/TODO.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/02c78ad9739622fb447850fbecb5f46e7dec8de8/release-candidates/thirteenth-bell/0.1.0/candidate.json",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/02c78ad9739622fb447850fbecb5f46e7dec8de8/release-candidates/thirteenth-bell/0.1.0/candidate.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/18b4ab092988029582044e79473eeeac724a78e2/docs/gamejam/next-iteration-2026-12-02/README.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/18b4ab092988029582044e79473eeeac724a78e2/docs/gamejam/next-iteration-2026-12-02/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/games/toms-notebook/TODO.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/games/toms-notebook/TODO.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/pull/17",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/pull/17",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/README.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/README.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/hub/requirements-and-evidence.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/hub/requirements-and-evidence.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/TEAM.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/TEAM.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/PUBLISHING.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/PUBLISHING.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/iteration-2026-11-04/README.md",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/iteration-2026-11-04/README.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/issues/5",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/issues/5",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/issues/10",
+      "text": "",
+      "url": "https://github.com/PaperStrange/IndiaGames/issues/10",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "./data/source-manifest.json",
+      "text": "",
+      "url": "http://127.0.0.1:32833/data/source-manifest.json",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./data/tasks.json",
+      "text": "",
+      "url": "http://127.0.0.1:32833/data/tasks.json",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/protocol.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/protocol.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/session.template.json",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/session.template.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/study-registration.template.json",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/study-registration.template.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/observation-template.md",
+      "text": "Evidence 4",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/observation-template.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/package-baseline.py",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/package-baseline.py",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/baseline-inventory.json",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/baseline-inventory.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/packet-verification.json",
+      "text": "Evidence 4",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/packet-verification.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/launch-evidence/report.json",
+      "text": "Evidence 5",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/launch-evidence/report.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/check-pilot-launch.cjs",
+      "text": "Evidence 6",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/check-pilot-launch.cjs",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/launch.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/launch.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/handoff.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/cc0b9ddd777d5772358df272bec69fe5c7ba8daf/docs/gamejam/milestone-2026-10-27/handoff.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/e94aa04273e581d1a27ade1988fe6d422b6111ec/docs/gamejam/readiness-2026-11-04/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/e94aa04273e581d1a27ade1988fe6d422b6111ec/docs/gamejam/readiness-2026-11-04/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/e94aa04273e581d1a27ade1988fe6d422b6111ec/docs/gamejam/readiness-2026-11-04/TECHNICAL-QA.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/e94aa04273e581d1a27ade1988fe6d422b6111ec/docs/gamejam/readiness-2026-11-04/TECHNICAL-QA.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/e94aa04273e581d1a27ade1988fe6d422b6111ec/docs/gamejam/readiness-2026-11-04/technical-qa.json",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/e94aa04273e581d1a27ade1988fe6d422b6111ec/docs/gamejam/readiness-2026-11-04/technical-qa.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/7f4a7f26418b61632acf4e02634a636da5e08da0/docs/gamejam/readiness-2026-11-05/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/7f4a7f26418b61632acf4e02634a636da5e08da0/docs/gamejam/readiness-2026-11-05/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/7f4a7f26418b61632acf4e02634a636da5e08da0/docs/gamejam/readiness-2026-11-05/TECHNICAL-QA.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/7f4a7f26418b61632acf4e02634a636da5e08da0/docs/gamejam/readiness-2026-11-05/TECHNICAL-QA.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/7f4a7f26418b61632acf4e02634a636da5e08da0/docs/gamejam/readiness-2026-11-05/FACILITATOR-SETUP.md",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/7f4a7f26418b61632acf4e02634a636da5e08da0/docs/gamejam/readiness-2026-11-05/FACILITATOR-SETUP.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/4905ae84cb29ff0e1bb0bdfff19795fdd2d1f500/docs/gamejam/maintenance-2026-11-06/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/4905ae84cb29ff0e1bb0bdfff19795fdd2d1f500/docs/gamejam/maintenance-2026-11-06/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/4905ae84cb29ff0e1bb0bdfff19795fdd2d1f500/docs/gamejam/maintenance-2026-11-06/VERIFICATION.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/4905ae84cb29ff0e1bb0bdfff19795fdd2d1f500/docs/gamejam/maintenance-2026-11-06/VERIFICATION.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/c9b98b025e0b7ea38254648058146fceddeb9d1a/docs/gamejam/technical-freeze-2026-11-06/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/c9b98b025e0b7ea38254648058146fceddeb9d1a/docs/gamejam/technical-freeze-2026-11-06/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/c9b98b025e0b7ea38254648058146fceddeb9d1a/docs/gamejam/technical-freeze-2026-11-06/VERIFICATION.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/c9b98b025e0b7ea38254648058146fceddeb9d1a/docs/gamejam/technical-freeze-2026-11-06/VERIFICATION.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/c9b98b025e0b7ea38254648058146fceddeb9d1a/docs/gamejam/technical-freeze-2026-11-06/verification.json",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/c9b98b025e0b7ea38254648058146fceddeb9d1a/docs/gamejam/technical-freeze-2026-11-06/verification.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/6e09d4ff7315ea8848f5f792002c78af709c4c8f/docs/gamejam/localization-2026-11-06/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/6e09d4ff7315ea8848f5f792002c78af709c4c8f/docs/gamejam/localization-2026-11-06/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/6e09d4ff7315ea8848f5f792002c78af709c4c8f/docs/gamejam/localization-2026-11-06/committed-export.json",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/6e09d4ff7315ea8848f5f792002c78af709c4c8f/docs/gamejam/localization-2026-11-06/committed-export.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PUBLICATION.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/PUBLICATION.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/evidence/public-small-hours-pr35.json",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/evidence/public-small-hours-pr35.json",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/small-hours.md",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/small-hours.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/pull/35",
+      "text": "Evidence 4",
+      "url": "https://github.com/PaperStrange/IndiaGames/pull/35",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/a75bce911bb6d02cf948ef8b3912a2c8ab82f832/docs/gamejam/next-iteration-2026-12-02/DECISION.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/a75bce911bb6d02cf948ef8b3912a2c8ab82f832/docs/gamejam/next-iteration-2026-12-02/DECISION.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/session-pack/README.md",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/session-pack/README.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/evidence/RESEARCH-ADMISSION-REVIEW.md",
+      "text": "Evidence 4",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/next-iteration-2026-12-02/evidence/RESEARCH-ADMISSION-REVIEW.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/pull/39",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/pull/39",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/docs/gamejam/vivid-iteration-2026-10-21/DECISION.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/docs/gamejam/vivid-iteration-2026-10-21/DECISION.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/931118f19f22cee53d82a0248e0e073aa1551252/docs/gamejam/vivid-iteration-2026-10-21/research/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/931118f19f22cee53d82a0248e0e073aa1551252/docs/gamejam/vivid-iteration-2026-10-21/research/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/931118f19f22cee53d82a0248e0e073aa1551252/docs/gamejam/vivid-iteration-2026-10-21/research/coverage.json",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/931118f19f22cee53d82a0248e0e073aa1551252/docs/gamejam/vivid-iteration-2026-10-21/research/coverage.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/931118f19f22cee53d82a0248e0e073aa1551252/docs/gamejam/vivid-iteration-2026-10-21/research/SYNTHESIS.md",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/931118f19f22cee53d82a0248e0e073aa1551252/docs/gamejam/vivid-iteration-2026-10-21/research/SYNTHESIS.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/research-and-product-questions.md",
+      "text": "Evidence 4",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/research-and-product-questions.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/stories/iona/index.js",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/stories/iona/index.js",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/test/stories.test.js",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/test/stories.test.js",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/stories/iona/content.js",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/stories/iona/content.js",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/stories/mara/content.js",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/stories/mara/content.js",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/stories/fixtures/recast.js",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/stories/fixtures/recast.js",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/art/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/art/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/art/build_models.py",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/art/build_models.py",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/art/verification-2026-10-21/renderer-verification.json",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/art/verification-2026-10-21/renderer-verification.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/app.js",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/app.js",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/renderers/world.js",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/renderers/world.js",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/test/app-edge-browser.mjs",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/test/app-edge-browser.mjs",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/runtime/session.js",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/runtime/session.js",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/test/runtime.test.js",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/test/runtime.test.js",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/runtime/validate.js",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/runtime/validate.js",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/76eb93eacb001808a0fc66c9bdb25f740d76c441/vivid-2.5d-photo-game/play/evidence/ITERATION-2026-10-21.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/76eb93eacb001808a0fc66c9bdb25f740d76c441/vivid-2.5d-photo-game/play/evidence/ITERATION-2026-10-21.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/76eb93eacb001808a0fc66c9bdb25f740d76c441/vivid-2.5d-photo-game/play/evidence/iteration-2026-10-21T08-12-07-932Z/browser-observations.json",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/76eb93eacb001808a0fc66c9bdb25f740d76c441/vivid-2.5d-photo-game/play/evidence/iteration-2026-10-21T08-12-07-932Z/browser-observations.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/76eb93eacb001808a0fc66c9bdb25f740d76c441/vivid-2.5d-photo-game/play/evidence/edge-2026-10-21/report.json",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/76eb93eacb001808a0fc66c9bdb25f740d76c441/vivid-2.5d-photo-game/play/evidence/edge-2026-10-21/report.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/76eb93eacb001808a0fc66c9bdb25f740d76c441/vivid-2.5d-photo-game/play/evidence/iteration-2026-10-21T08-12-07-932Z/artifact-verification.json",
+      "text": "Evidence 4",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/76eb93eacb001808a0fc66c9bdb25f740d76c441/vivid-2.5d-photo-game/play/evidence/iteration-2026-10-21T08-12-07-932Z/artifact-verification.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/launch-evidence/report.json",
+      "text": "Evidence 5",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/launch-evidence/report.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/check-pilot-launch.cjs",
+      "text": "Evidence 6",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/check-pilot-launch.cjs",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/docs/gamejam/vivid-iteration-2026-10-21/human-study/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/docs/gamejam/vivid-iteration-2026-10-21/human-study/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/docs/gamejam/vivid-iteration-2026-10-21/human-study/protocol.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/docs/gamejam/vivid-iteration-2026-10-21/human-study/protocol.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/docs/gamejam/vivid-iteration-2026-10-21/human-study/recruitment.md",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/docs/gamejam/vivid-iteration-2026-10-21/human-study/recruitment.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/docs/gamejam/vivid-iteration-2026-10-21/human-study/observation-sheet.md",
+      "text": "Evidence 4",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/docs/gamejam/vivid-iteration-2026-10-21/human-study/observation-sheet.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/README.md",
+      "text": "Evidence 5",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/launch-and-session-setup.md",
+      "text": "Evidence 6",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/launch-and-session-setup.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/session-iona-blank.json",
+      "text": "Evidence 7",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/session-iona-blank.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/session-mara-blank.json",
+      "text": "Evidence 8",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/session-mara-blank.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/docs/gamejam/vivid-iteration-2026-10-21/TEAM-CONTRACT.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/docs/gamejam/vivid-iteration-2026-10-21/TEAM-CONTRACT.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/f9488e5079d1d193caef560d1fe72936add6cba3/release-candidates/keepers-frame/0.1.2/candidate.json",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/f9488e5079d1d193caef560d1fe72936add6cba3/release-candidates/keepers-frame/0.1.2/candidate.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/f9488e5079d1d193caef560d1fe72936add6cba3/release-candidates/keepers-frame/0.1.2/build/third-party-notices.txt",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/f9488e5079d1d193caef560d1fe72936add6cba3/release-candidates/keepers-frame/0.1.2/build/third-party-notices.txt",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/f9488e5079d1d193caef560d1fe72936add6cba3/release-candidates/keepers-frame/0.1.2/notes.md",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/f9488e5079d1d193caef560d1fe72936add6cba3/release-candidates/keepers-frame/0.1.2/notes.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/prepare-vivid-pilot.py",
+      "text": "Evidence 4",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/prepare-vivid-pilot.py",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/packet-verification.json",
+      "text": "Evidence 5",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/packet-verification.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/f9488e5079d1d193caef560d1fe72936add6cba3/release-candidates/keepers-frame/0.1.2/human-playtest.json",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/f9488e5079d1d193caef560d1fe72936add6cba3/release-candidates/keepers-frame/0.1.2/human-playtest.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/stories/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/stories/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/stories/catalog.js",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/stories/catalog.js",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/stories/mara/index.js",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/vivid-2.5d-photo-game/play/src/stories/mara/index.js",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/docs/gamejam/vivid-iteration-2026-10-21/human-study/devices-and-recall.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/0c72da97994d9f2d315e6aba1afba5219936b78b/docs/gamejam/vivid-iteration-2026-10-21/human-study/devices-and-recall.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/journey-and-device-form.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/545a867fe0d6b1fe2555526e2b48278b96372f9a/docs/gamejam/milestone-2026-10-27/journey-and-device-form.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/23d19663c78935e70307dca33acc8f1ce07bcf48/docs/gamejam/readiness-2026-11-04/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/23d19663c78935e70307dca33acc8f1ce07bcf48/docs/gamejam/readiness-2026-11-04/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/23d19663c78935e70307dca33acc8f1ce07bcf48/docs/gamejam/readiness-2026-11-04/TECHNICAL-QA.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/23d19663c78935e70307dca33acc8f1ce07bcf48/docs/gamejam/readiness-2026-11-04/TECHNICAL-QA.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/23d19663c78935e70307dca33acc8f1ce07bcf48/docs/gamejam/readiness-2026-11-04/technical-qa.json",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/23d19663c78935e70307dca33acc8f1ce07bcf48/docs/gamejam/readiness-2026-11-04/technical-qa.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/commit/813f264400bfc01d7e3e5f668de29bb835f5a70d",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/commit/813f264400bfc01d7e3e5f668de29bb835f5a70d",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/23d19663c78935e70307dca33acc8f1ce07bcf48/docs/gamejam/readiness-2026-11-04/CANDIDATE-EXPORT.md",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/23d19663c78935e70307dca33acc8f1ce07bcf48/docs/gamejam/readiness-2026-11-04/CANDIDATE-EXPORT.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/pull/6",
+      "text": "Evidence 4",
+      "url": "https://github.com/PaperStrange/IndiaGames/pull/6",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/commit/2be5f3648fed5422eb4459486661385df73c91be",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/commit/2be5f3648fed5422eb4459486661385df73c91be",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/2be5f3648fed5422eb4459486661385df73c91be/release-candidates/keepers-frame/0.1.3/candidate.json",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/2be5f3648fed5422eb4459486661385df73c91be/release-candidates/keepers-frame/0.1.3/candidate.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/2be5f3648fed5422eb4459486661385df73c91be/release-candidates/keepers-frame/0.1.3/build/story-catalog.json",
+      "text": "Evidence 4",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/2be5f3648fed5422eb4459486661385df73c91be/release-candidates/keepers-frame/0.1.3/build/story-catalog.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/2be5f3648fed5422eb4459486661385df73c91be/release-candidates/keepers-frame/0.1.3/human-playtest.json",
+      "text": "Evidence 5",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/2be5f3648fed5422eb4459486661385df73c91be/release-candidates/keepers-frame/0.1.3/human-playtest.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/2070902d7b5ea0da59ab07d35d218f9a66f7791f/docs/gamejam/readiness-2026-11-05/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/2070902d7b5ea0da59ab07d35d218f9a66f7791f/docs/gamejam/readiness-2026-11-05/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/2070902d7b5ea0da59ab07d35d218f9a66f7791f/docs/gamejam/readiness-2026-11-05/TECHNICAL-QA.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/2070902d7b5ea0da59ab07d35d218f9a66f7791f/docs/gamejam/readiness-2026-11-05/TECHNICAL-QA.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/2070902d7b5ea0da59ab07d35d218f9a66f7791f/docs/gamejam/readiness-2026-11-05/FACILITATOR-SETUP.md",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/2070902d7b5ea0da59ab07d35d218f9a66f7791f/docs/gamejam/readiness-2026-11-05/FACILITATOR-SETUP.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/3d64c918f070f65fc7aa0d9d5ca444ca7928bb2c/docs/gamejam/maintenance-2026-11-06/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/3d64c918f070f65fc7aa0d9d5ca444ca7928bb2c/docs/gamejam/maintenance-2026-11-06/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/3d64c918f070f65fc7aa0d9d5ca444ca7928bb2c/docs/gamejam/maintenance-2026-11-06/VERIFICATION.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/3d64c918f070f65fc7aa0d9d5ca444ca7928bb2c/docs/gamejam/maintenance-2026-11-06/VERIFICATION.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/3d64c918f070f65fc7aa0d9d5ca444ca7928bb2c/docs/gamejam/maintenance-2026-11-06/EXPORT-QA.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/3d64c918f070f65fc7aa0d9d5ca444ca7928bb2c/docs/gamejam/maintenance-2026-11-06/EXPORT-QA.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/3d64c918f070f65fc7aa0d9d5ca444ca7928bb2c/docs/gamejam/maintenance-2026-11-06/staging-record.json",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/3d64c918f070f65fc7aa0d9d5ca444ca7928bb2c/docs/gamejam/maintenance-2026-11-06/staging-record.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/pull/11",
+      "text": "Evidence 4",
+      "url": "https://github.com/PaperStrange/IndiaGames/pull/11",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/2130e5523dbf9ba27af268f0ba8cccb86aef56e2/docs/gamejam/technical-freeze-2026-11-06/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/2130e5523dbf9ba27af268f0ba8cccb86aef56e2/docs/gamejam/technical-freeze-2026-11-06/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/2130e5523dbf9ba27af268f0ba8cccb86aef56e2/docs/gamejam/technical-freeze-2026-11-06/verification.json",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/2130e5523dbf9ba27af268f0ba8cccb86aef56e2/docs/gamejam/technical-freeze-2026-11-06/verification.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/actions/runs/42175237179",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/actions/runs/42175237179",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/2130e5523dbf9ba27af268f0ba8cccb86aef56e2/docs/gamejam/technical-freeze-2026-11-06/remote-ci.json",
+      "text": "Evidence 4",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/2130e5523dbf9ba27af268f0ba8cccb86aef56e2/docs/gamejam/technical-freeze-2026-11-06/remote-ci.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/actions/runs/42175791282",
+      "text": "Evidence 5",
+      "url": "https://github.com/PaperStrange/IndiaGames/actions/runs/42175791282",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/83c76dc2a2744e38298f38aa5b3ec0a734f4ed1f/docs/gamejam/localization-2026-11-06/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/83c76dc2a2744e38298f38aa5b3ec0a734f4ed1f/docs/gamejam/localization-2026-11-06/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/83c76dc2a2744e38298f38aa5b3ec0a734f4ed1f/docs/gamejam/localization-2026-11-06/verification.json",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/83c76dc2a2744e38298f38aa5b3ec0a734f4ed1f/docs/gamejam/localization-2026-11-06/verification.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/actions/runs/42196165998",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/actions/runs/42196165998",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/evidence/public-vivid-pr35.json",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/evidence/public-vivid-pr35.json",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/keepers-frame.md",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/keepers-frame.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/223e1da1eb087946f0a53bf8583027bb2312e916/docs/gamejam/next-iteration-2026-12-02/DESIGN-OPTIONS.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/223e1da1eb087946f0a53bf8583027bb2312e916/docs/gamejam/next-iteration-2026-12-02/DESIGN-OPTIONS.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/verification.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/verification.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/verification/browser-final/witnessed-blockage-before-outcome.png",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/verification/browser-final/witnessed-blockage-before-outcome.png",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/verification/browser-final/borrowed-route-visible-outcome.png",
+      "text": "Evidence 4",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/verification/browser-final/borrowed-route-visible-outcome.png",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/verification/browser-final/mina-route-keyboard-complete.png",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/verification/browser-final/mina-route-keyboard-complete.png",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/verification/browser-final/mina-route-text-200-percent-outcome.png",
+      "text": "Evidence 4",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/verification/browser-final/mina-route-text-200-percent-outcome.png",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/protocol.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/protocol.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/session-template.json",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/session-template.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/56eec3e7d96410492ad70bf39b5eb5ae003feec8/docs/gamejam/readiness-2026-11-04/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/56eec3e7d96410492ad70bf39b5eb5ae003feec8/docs/gamejam/readiness-2026-11-04/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/56eec3e7d96410492ad70bf39b5eb5ae003feec8/docs/gamejam/readiness-2026-11-04/TECHNICAL-QA.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/56eec3e7d96410492ad70bf39b5eb5ae003feec8/docs/gamejam/readiness-2026-11-04/TECHNICAL-QA.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/56eec3e7d96410492ad70bf39b5eb5ae003feec8/docs/gamejam/readiness-2026-11-04/technical-qa.json",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/56eec3e7d96410492ad70bf39b5eb5ae003feec8/docs/gamejam/readiness-2026-11-04/technical-qa.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/70824713a09684de9b232a35e71f46840fe04d07/docs/gamejam/readiness-2026-11-05/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/70824713a09684de9b232a35e71f46840fe04d07/docs/gamejam/readiness-2026-11-05/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/70824713a09684de9b232a35e71f46840fe04d07/docs/gamejam/readiness-2026-11-05/TECHNICAL-QA.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/70824713a09684de9b232a35e71f46840fe04d07/docs/gamejam/readiness-2026-11-05/TECHNICAL-QA.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/70824713a09684de9b232a35e71f46840fe04d07/docs/gamejam/readiness-2026-11-05/FACILITATOR-SETUP.md",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/70824713a09684de9b232a35e71f46840fe04d07/docs/gamejam/readiness-2026-11-05/FACILITATOR-SETUP.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/473ba38333e665b250d459e5d74bb496521c3e19/docs/gamejam/maintenance-2026-11-06/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/473ba38333e665b250d459e5d74bb496521c3e19/docs/gamejam/maintenance-2026-11-06/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/473ba38333e665b250d459e5d74bb496521c3e19/docs/gamejam/maintenance-2026-11-06/VERIFICATION.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/473ba38333e665b250d459e5d74bb496521c3e19/docs/gamejam/maintenance-2026-11-06/VERIFICATION.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/b451f5dd90294b8713dfdf6518b5d43baf47e948/docs/gamejam/technical-freeze-2026-11-06/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/b451f5dd90294b8713dfdf6518b5d43baf47e948/docs/gamejam/technical-freeze-2026-11-06/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/b451f5dd90294b8713dfdf6518b5d43baf47e948/docs/gamejam/technical-freeze-2026-11-06/verification.json",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/b451f5dd90294b8713dfdf6518b5d43baf47e948/docs/gamejam/technical-freeze-2026-11-06/verification.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/actions/runs/42175335194",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/actions/runs/42175335194",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/actions/runs/42175791241",
+      "text": "Evidence 4",
+      "url": "https://github.com/PaperStrange/IndiaGames/actions/runs/42175791241",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/58e5cf15ac6920b6a25df0b656d843e69217fafd/docs/gamejam/localization-2026-11-06/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/58e5cf15ac6920b6a25df0b656d843e69217fafd/docs/gamejam/localization-2026-11-06/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/58e5cf15ac6920b6a25df0b656d843e69217fafd/docs/gamejam/localization-2026-11-06/committed-export.json",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/58e5cf15ac6920b6a25df0b656d843e69217fafd/docs/gamejam/localization-2026-11-06/committed-export.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/actions/runs/42197649192",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/actions/runs/42197649192",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/evidence/public-bell-pr35.json",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/evidence/public-bell-pr35.json",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/thirteenth-bell.md",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/thirteenth-bell.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/868bcfbd939a24740b2817e6da46138bcfc6884f/docs/gamejam/next-iteration-2026-12-02/DECISION.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/868bcfbd939a24740b2817e6da46138bcfc6884f/docs/gamejam/next-iteration-2026-12-02/DECISION.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/competitor-plays-2026-11-14/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/competitor-plays-2026-11-14/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/story.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/story.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/localization.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/localization.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/verification.json",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/verification.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/INDEPENDENT-REVIEW.md",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/INDEPENDENT-REVIEW.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/committed-export.json",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/9330f88fd9960ce30f9de1490ccf4870e10cac1e/docs/gamejam/notebook-game-2026-11-14/committed-export.json",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/actions/runs/43581634137",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/actions/runs/43581634137",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/f2a90c242350ea1a3d9d9ffdd9cccf9d777a286c/docs/governance/locale-device-evidence-2026-11-06/NOTEBOOK-PROTOCOL.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/f2a90c242350ea1a3d9d9ffdd9cccf9d777a286c/docs/governance/locale-device-evidence-2026-11-06/NOTEBOOK-PROTOCOL.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/f2a90c242350ea1a3d9d9ffdd9cccf9d777a286c/docs/governance/locale-device-evidence-2026-11-06/NOTEBOOK-INDEPENDENT-REVIEW.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/f2a90c242350ea1a3d9d9ffdd9cccf9d777a286c/docs/governance/locale-device-evidence-2026-11-06/NOTEBOOK-INDEPENDENT-REVIEW.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/f2a90c242350ea1a3d9d9ffdd9cccf9d777a286c/docs/governance/locale-device-evidence-2026-11-06/VERIFICATION.md",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/f2a90c242350ea1a3d9d9ffdd9cccf9d777a286c/docs/governance/locale-device-evidence-2026-11-06/VERIFICATION.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/f2a90c242350ea1a3d9d9ffdd9cccf9d777a286c/docs/governance/locale-device-evidence-2026-11-06/NOTEBOOK-HUMAN-SESSION.md",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/f2a90c242350ea1a3d9d9ffdd9cccf9d777a286c/docs/governance/locale-device-evidence-2026-11-06/NOTEBOOK-HUMAN-SESSION.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/pull/19#issuecomment-6875593290",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/pull/19#issuecomment-6875593290",
+      "validation": "repository service link; no remote HTTP claim"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/four-game-release-2026-11-14/publication-pr19.json",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/four-game-release-2026-11-14/publication-pr19.json",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3/docs/gamejam/ink-redesign-2026-11-15/README.md",
+      "text": "Evidence 1",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/b395ca7a4c332c43a48e47ff9cb61b0f10ce45c3/docs/gamejam/ink-redesign-2026-11-15/README.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/evidence/public-notebook-pr35.json",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/evidence/public-notebook-pr35.json",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/toms-notebook.md",
+      "text": "Evidence 3",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/toms-notebook.md",
+      "validation": "intended main publication working-tree target (not yet a live HTTP assertion)"
+    },
+    {
+      "href": "https://github.com/PaperStrange/IndiaGames/blob/18b4ab092988029582044e79473eeeac724a78e2/docs/gamejam/next-iteration-2026-12-02/CANDIDATES.md",
+      "text": "Evidence 2",
+      "url": "https://github.com/PaperStrange/IndiaGames/blob/18b4ab092988029582044e79473eeeac724a78e2/docs/gamejam/next-iteration-2026-12-02/CANDIDATES.md",
+      "validation": "existing Git object and link type"
+    },
+    {
+      "href": "#main",
+      "text": "Skip to dashboard",
+      "url": "http://127.0.0.1:32833/IndiaGames/#main",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#overview",
+      "text": "IndiaGames\nA game studio notebook",
+      "url": "http://127.0.0.1:32833/IndiaGames/#overview",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#tasks",
+      "text": "Team board\n118",
+      "url": "http://127.0.0.1:32833/IndiaGames/#tasks",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./assets/hub/small-hours-redesign-0-3-0.png",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/assets/hub/small-hours-redesign-0-3-0.png",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./development/small-hours/0.3.1/",
+      "text": "Play 0.3.1 development",
+      "url": "http://127.0.0.1:32833/IndiaGames/development/small-hours/0.3.1/",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./assets/hub/vivid-redesign-0-3-0.png",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/assets/hub/vivid-redesign-0-3-0.png",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./development/keepers-frame/0.3.1/",
+      "text": "Play 0.3.1 development",
+      "url": "http://127.0.0.1:32833/IndiaGames/development/keepers-frame/0.3.1/",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./assets/hub/bell-town-0-4-0.png",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/assets/hub/bell-town-0-4-0.png",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./development/thirteenth-bell/0.4.0/?mode=contrast",
+      "text": "Play 0.4.0 development",
+      "url": "http://127.0.0.1:32833/IndiaGames/development/thirteenth-bell/0.4.0/?mode=contrast",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./assets/hub/toms-notebook-redesign-0-2-0.png",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/assets/hub/toms-notebook-redesign-0-2-0.png",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./development/toms-notebook/0.2.1/",
+      "text": "Play 0.2.1 development",
+      "url": "http://127.0.0.1:32833/IndiaGames/development/toms-notebook/0.2.1/",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./projects/shopkeeper-wilderness-rpg/",
+      "text": "New project overview",
+      "url": "http://127.0.0.1:32833/IndiaGames/projects/shopkeeper-wilderness-rpg/",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-SH-30",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/#task-SH-30",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-KF-37",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/#task-KF-37",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-TB-29",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/#task-TB-29",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-TN-18",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/#task-TN-18",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./design-studies/visual-identity-2026-12-03/",
+      "text": "Compare worlds",
+      "url": "http://127.0.0.1:32833/IndiaGames/design-studies/visual-identity-2026-12-03/",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-SH-28",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/#task-SH-28",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-KF-35",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/#task-KF-35",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-TB-27",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/#task-TB-27",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-TN-16",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/#task-TN-16",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-SH-31",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/#task-SH-31",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./design-studies/visual-identity-2026-12-03/small-hours/?step=0&lang=en",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/design-studies/visual-identity-2026-12-03/small-hours/?step=0&lang=en",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-KF-38",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/#task-KF-38",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./design-studies/visual-identity-2026-12-03/keepers-frame/?step=0&lang=en&story=mara",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/design-studies/visual-identity-2026-12-03/keepers-frame/?step=0&lang=en&story=mara",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-TB-30",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/#task-TB-30",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-TN-19",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/#task-TN-19",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./design-studies/visual-identity-2026-12-03/toms-notebook/?step=0&lang=en",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/design-studies/visual-identity-2026-12-03/toms-notebook/?step=0&lang=en",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./design-studies/ui-art-2026-12-03/",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/design-studies/ui-art-2026-12-03/",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "#task-TN-12",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/#task-TN-12",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./development/toms-notebook/0.1.0/",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/development/toms-notebook/0.1.0/",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./data/source-manifest.json",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/data/source-manifest.json",
+      "validation": "local file / document anchor"
+    },
+    {
+      "href": "./data/tasks.json",
+      "text": "",
+      "url": "http://127.0.0.1:32833/IndiaGames/data/tasks.json",
+      "validation": "local file / document anchor"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "root-1440-overview.jpg",
+    "root-1440-board.jpg",
+    "root-390-overview.jpg",
+    "root-390-board.jpg",
+    "project-1440-overview.jpg",
+    "project-1440-board.jpg",
+    "project-390-overview.jpg",
+    "project-390-board.jpg",
+    "project-768-overview.jpg",
+    "project-390-enlarged-text.jpg"
+  ],
+  "input_sha256": {
+    "index.html": "a5cf1a3f4ca4c72e144fda05fb74e7c83fb175c461d2a9edba71c6dd933e1e7e",
+    "app.js": "95ac05823fc58a3a645d0e4cb7a91bf8c8ae936dace172a824214e3d482a36e8",
+    "styles.css": "219f5a8a8830e9c643cef5587de9c1b5767696f04f49f3ec5426362901199d10",
+    "data/hub-presentation.json": "36bfb7667ec22c580f4653f05dd68ee8c7c3102ecc8564931a78b77d0e9977e0",
+    "data/tasks.json": "059111261e321e66cab807d954c2843f5d3177b9d2e742bb7367fae013d722f3",
+    "data/source-manifest.json": "44720e641ae8b070792664cb638b9ec3629c38830b72360f59fabf958ba56a18",
+    "data/releases.json": "18d5edaf86d40b0838d5d38e8b3445a29a7a7592986e782bcc8a23d5b2ebe2d4",
+    "tests/hub/browser.mjs": "c35026d8dc21c54505724021493eaa7218b8fb02747d66b0247cf6018303cf9c",
+    "docs/games/small-hours/tasks.json": "1bad3a72d40c78d68074083f95ac58c320747c351ea4474f8cadea4d8cb499e6",
+    "docs/games/keepers-frame/tasks.json": "2abf6b0fffcdd4320a37b32b0497369ae0b3ccdf4a0a7fb1519dc8d74f9a577c",
+    "docs/games/thirteenth-bell/tasks.json": "8c60378004c8da349dbf9461b573dba8e08b93359663c5997e6152ea4f62f7b4",
+    "docs/games/toms-notebook/tasks.json": "fc4fabc6bff439be1b91814098aa529b7c5f30bed27be402a6cfd3e9031b6a2a"
+  },
+  "checkout_before": {
+    "commit": "c715d5ae5bef03ad643992d58c88f6ff9e1aa39d",
+    "branch": "design/distinct-worlds-bell-2026-12-03",
+    "status": "M data/hub-presentation.json\n M data/source-manifest.json\n M data/tasks.json\n M docs/games/keepers-frame/TODO.md\n M docs/games/small-hours/TODO.md\n M docs/games/thirteenth-bell/TODO.md\n M docs/games/thirteenth-bell/tasks.json\n M docs/games/toms-notebook/TODO.md\n M docs/handover/README.md\n M docs/handover/keepers-frame.md\n M docs/handover/shopkeeper-wilderness-rpg.md\n M docs/handover/small-hours.md\n M docs/handover/thirteenth-bell.md\n M docs/handover/toms-notebook.md\n M index.html\n M projects/shopkeeper-wilderness-rpg/index.html\n?? assets/hub/bell-town-0-4-0.png\n?? design-studies/visual-identity-2026-12-03/captures/keepers-frame.png\n?? design-studies/visual-identity-2026-12-03/captures/small-hours.png\n?? design-studies/visual-identity-2026-12-03/captures/thirteenth-bell.png\n?? design-studies/visual-identity-2026-12-03/captures/toms-notebook.png\n?? design-studies/visual-identity-2026-12-03/index.html\n?? development/thirteenth-bell/0.4.0/index.html\n?? development/thirteenth-bell/0.4.0/locale-catalog.json\n?? docs/distinct-worlds-2026-12-03/bell-final-checks.json\n?? docs/distinct-worlds-2026-12-03/builds/thirteenth-bell-0.4.0.json\n?? docs/distinct-worlds-2026-12-03/captures.json\n?? docs/distinct-worlds-2026-12-03/study-checks.json\n?? projects/shopkeeper-wilderness-rpg/landing.png\n?? projects/shopkeeper-wilderness-rpg/provenance.json\n?? projects/shopkeeper-wilderness-rpg/styles.css"
+  },
+  "candidates": [
+    {
+      "game": "keepers-frame",
+      "version": "0.1.4",
+      "build_sha256": "a511fbcf55fc94fe344f1a6d4eb1bebb509291ee5f31fb6f2889fcd85f67dbb1",
+      "files": 15,
+      "source_commit": "f4e6034a87944f30a28ac5ede9968fd59d07cc1d"
+    },
+    {
+      "game": "thirteenth-bell",
+      "version": "0.1.0",
+      "build_sha256": "fa7e9a4f5cc66a9798c6e3cb2c418a240bdbc2a11367d6f54ed2c1989bdfd51e",
+      "files": 1,
+      "source_commit": "700dcea61eaedc704ddce5adc98d5a6bd5d42a06"
+    }
+  ],
+  "development_previews": [
+    {
+      "path": "development/small-hours/0.3.1/",
+      "source_commit": "9e8f4cabd04535ceaa0369ac15098ea852cc0123",
+      "reviewed_head": "b6f55ad92f01241e5b9bba8f5246d1f49823c7b5",
+      "files": 12,
+      "build_sha256": "1a7390606e524c2e08f707fd9b24cb07d34f48c1a954323e52726ca16c90337b"
+    },
+    {
+      "path": "development/keepers-frame/0.3.1/",
+      "source_commit": "22b203de7d708506ad8a94f3ecd3f99795076b99",
+      "reviewed_head": "6b5efe874fcfc09966aa02225a0a009606656032",
+      "files": 16,
+      "build_sha256": "7629e49e0bdfe7f80ad6395233bf487d2d4fa6ac0608dc9bb556d9e5a2e36c14"
+    },
+    {
+      "path": "development/thirteenth-bell/0.4.0/",
+      "source_commit": "d6fb104a956d532084b74015e9b9e06316af1f7d",
+      "reviewed_head": "12cd2a24bb659ec49a81920ae64e2a7915c5f426",
+      "files": 2,
+      "build_sha256": "21c7a724af0d6c0480926e197334b904d6c99a9e7260480743e760bf9d846d14"
+    },
+    {
+      "path": "development/toms-notebook/0.2.1/",
+      "source_commit": "1e5bfc24a625e2ae71ae1c1a43c72f053577739c",
+      "reviewed_head": "6c1636759a1b3bec2202deed33f547840af96b92",
+      "files": 10,
+      "build_sha256": "69c231eca8241443af7afa838a375369614b6e6a60fa9810cf68671910a5f58d"
+    }
+  ],
+  "playwright_module": "file:///workspace/indiagames-env/toms-notebook-deps/node_modules/playwright/index.js",
+  "browser_version": "151.0.7922.173",
+  "document_ids": [
+    "overview-link",
+    "board-link",
+    "task-count",
+    "main",
+    "load-error",
+    "retry-load",
+    "overview-view",
+    "overview",
+    "project-count",
+    "page-title",
+    "launch-date",
+    "launch-year",
+    "launch-plan-link",
+    "launch-readiness",
+    "risk-date",
+    "launch-readiness-title",
+    "days-to-freeze",
+    "days-to-launch",
+    "human-sessions-filed",
+    "projects",
+    "projects-title",
+    "preview-count",
+    "project-grid",
+    "shopkeeper-title",
+    "repair-sprint",
+    "repair-sprint-title",
+    "market-learning",
+    "market-learning-title",
+    "notebook-redesign",
+    "ink-redesign-title",
+    "ink-build-status",
+    "readiness",
+    "readiness-title",
+    "readiness-note",
+    "readiness-rows",
+    "delivery-note",
+    "localization",
+    "localization-title",
+    "localization-rows",
+    "localization-gate-note",
+    "milestones",
+    "milestones-title",
+    "timeline",
+    "releases",
+    "releases-title",
+    "release-grid",
+    "design-kit",
+    "design-kit-title",
+    "evidence",
+    "evidence-details",
+    "evidence-title",
+    "question-grid",
+    "source-ledger",
+    "sources",
+    "tasks",
+    "tasks-title",
+    "board-summary",
+    "task-search",
+    "lane-filter",
+    "status-filter",
+    "perspective-filter",
+    "result-count",
+    "clear-filters",
+    "task-grid",
+    "task-SH-01",
+    "details-SH-01",
+    "task-SH-02",
+    "details-SH-02",
+    "task-SH-03",
+    "details-SH-03",
+    "task-SH-04",
+    "details-SH-04",
+    "task-SH-05",
+    "details-SH-05",
+    "task-SH-06",
+    "details-SH-06",
+    "task-SH-07",
+    "details-SH-07",
+    "task-SH-08",
+    "details-SH-08",
+    "task-SH-09",
+    "details-SH-09",
+    "task-SH-10",
+    "details-SH-10",
+    "task-SH-11",
+    "details-SH-11",
+    "task-SH-12",
+    "details-SH-12",
+    "empty-state",
+    "empty-clear",
+    "pagination",
+    "page-previous",
+    "page-status",
+    "page-next",
+    "status-definitions",
+    "plan-date",
+    "task-SH-13",
+    "details-SH-13",
+    "task-SH-14",
+    "details-SH-14",
+    "task-SH-15",
+    "details-SH-15",
+    "task-SH-16",
+    "details-SH-16",
+    "task-SH-17",
+    "details-SH-17",
+    "task-SH-18",
+    "details-SH-18",
+    "task-SH-19",
+    "details-SH-19",
+    "task-SH-20",
+    "details-SH-20",
+    "task-SH-21",
+    "details-SH-21",
+    "task-SH-22",
+    "details-SH-22",
+    "task-SH-23",
+    "details-SH-23",
+    "task-SH-24",
+    "details-SH-24",
+    "task-SH-25",
+    "details-SH-25",
+    "task-SH-26",
+    "details-SH-26",
+    "task-SH-27",
+    "details-SH-27",
+    "task-SH-28",
+    "details-SH-28",
+    "task-SH-29",
+    "details-SH-29",
+    "task-SH-30",
+    "details-SH-30",
+    "task-SH-31",
+    "details-SH-31",
+    "task-KF-01",
+    "details-KF-01",
+    "task-KF-02",
+    "details-KF-02",
+    "task-KF-03",
+    "details-KF-03",
+    "task-KF-04",
+    "details-KF-04",
+    "task-KF-05",
+    "details-KF-05",
+    "task-KF-06",
+    "details-KF-06",
+    "task-KF-07",
+    "details-KF-07",
+    "task-KF-08",
+    "details-KF-08",
+    "task-KF-09",
+    "details-KF-09",
+    "task-KF-10",
+    "details-KF-10",
+    "task-KF-11",
+    "details-KF-11",
+    "task-KF-12",
+    "details-KF-12",
+    "task-KF-13",
+    "details-KF-13",
+    "task-KF-14",
+    "details-KF-14",
+    "task-KF-15",
+    "details-KF-15",
+    "task-KF-16",
+    "details-KF-16",
+    "task-KF-17",
+    "details-KF-17",
+    "task-KF-18",
+    "details-KF-18",
+    "task-KF-19",
+    "details-KF-19",
+    "task-KF-20",
+    "details-KF-20",
+    "task-KF-21",
+    "details-KF-21",
+    "task-KF-22",
+    "details-KF-22",
+    "task-KF-23",
+    "details-KF-23",
+    "task-KF-24",
+    "details-KF-24",
+    "task-KF-25",
+    "details-KF-25",
+    "task-KF-26",
+    "details-KF-26",
+    "task-KF-27",
+    "details-KF-27",
+    "task-KF-28",
+    "details-KF-28",
+    "task-KF-29",
+    "details-KF-29",
+    "task-KF-30",
+    "details-KF-30",
+    "task-KF-31",
+    "details-KF-31",
+    "task-KF-32",
+    "details-KF-32",
+    "task-KF-33",
+    "details-KF-33",
+    "task-KF-34",
+    "details-KF-34",
+    "task-KF-35",
+    "details-KF-35",
+    "task-KF-36",
+    "details-KF-36",
+    "task-KF-37",
+    "details-KF-37",
+    "task-KF-38",
+    "details-KF-38",
+    "task-TB-01",
+    "details-TB-01",
+    "task-TB-02",
+    "details-TB-02",
+    "task-TB-03",
+    "details-TB-03",
+    "task-TB-04",
+    "details-TB-04",
+    "task-TB-05",
+    "details-TB-05",
+    "task-TB-06",
+    "details-TB-06",
+    "task-TB-07",
+    "details-TB-07",
+    "task-TB-08",
+    "details-TB-08",
+    "task-TB-09",
+    "details-TB-09",
+    "task-TB-10",
+    "details-TB-10",
+    "task-TB-11",
+    "details-TB-11",
+    "task-TB-12",
+    "details-TB-12",
+    "task-TB-13",
+    "details-TB-13",
+    "task-TB-14",
+    "details-TB-14",
+    "task-TB-15",
+    "details-TB-15",
+    "task-TB-16",
+    "details-TB-16",
+    "task-TB-17",
+    "details-TB-17",
+    "task-TB-18",
+    "details-TB-18",
+    "task-TB-19",
+    "details-TB-19",
+    "task-TB-20",
+    "details-TB-20",
+    "task-TB-21",
+    "details-TB-21",
+    "task-TB-22",
+    "details-TB-22",
+    "task-TB-23",
+    "details-TB-23",
+    "task-TB-24",
+    "details-TB-24",
+    "task-TB-25",
+    "details-TB-25",
+    "task-TB-26",
+    "details-TB-26",
+    "task-TB-27",
+    "details-TB-27",
+    "task-TB-28",
+    "details-TB-28",
+    "task-TB-29",
+    "details-TB-29",
+    "task-TB-30",
+    "details-TB-30",
+    "task-TN-01",
+    "details-TN-01",
+    "task-TN-02",
+    "details-TN-02",
+    "task-TN-03",
+    "details-TN-03",
+    "task-TN-04",
+    "details-TN-04",
+    "task-TN-05",
+    "details-TN-05",
+    "task-TN-06",
+    "details-TN-06",
+    "task-TN-07",
+    "details-TN-07",
+    "task-TN-08",
+    "details-TN-08",
+    "task-TN-09",
+    "details-TN-09",
+    "task-TN-10",
+    "details-TN-10",
+    "task-TN-11",
+    "details-TN-11",
+    "task-TN-12",
+    "details-TN-12",
+    "task-TN-13",
+    "details-TN-13",
+    "task-TN-14",
+    "details-TN-14",
+    "task-TN-15",
+    "details-TN-15",
+    "task-TN-16",
+    "details-TN-16",
+    "task-TN-17",
+    "details-TN-17",
+    "task-TN-18",
+    "details-TN-18",
+    "task-TN-19",
+    "details-TN-19"
+  ],
+  "status": "pass",
+  "completed_at": "2026-12-03T18:04:13.871Z"
+}

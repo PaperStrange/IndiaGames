@@ -2,8 +2,8 @@
   "schema_version": 2,
   "review_date_utc": "2026-11-04",
   "repository": "https://github.com/PaperStrange/IndiaGames",
-  "coordination_branch": "design/ui-art-state-boards-2026-12-03",
-  "coordination_base": "90fe179418e7d9eab248636f3b18cb556b3741af",
+  "coordination_branch": "design/distinct-worlds-bell-2026-12-03",
+  "coordination_base": "2f6a8ef75c1c807e3f75e8b865a3286d8e7fbe04",
   "implementation_started": true,
   "incoming_evidence": {
     "status": "november_6_owner_confirmed_human_feedback_reconciled",
@@ -44,7 +44,7 @@
       "lane": "memorable",
       "name": "Small Hours",
       "branch": "memorable-moments-game",
-      "reviewed_head": "2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa",
+      "reviewed_head": "b6f55ad92f01241e5b9bba8f5246d1f49823c7b5",
       "prior_manifest_source": "f8b725d2ce3038a38c0b49dce564bc0c7b0856d0",
       "runtime_scope": [
         "memorable-moments-game/play",
@@ -277,13 +277,34 @@
         "translation_status": "draft_unreviewed",
         "human_validation": false,
         "inventory_sha256": "8a94bcee51c6827decb7a5e890e78bdc4503ecffb267c0388828b4b83abbf4f7"
+      },
+      "visual_identity_study": {
+        "kind": "scripted-design-study",
+        "source_commit": "b6f55ad92f01241e5b9bba8f5246d1f49823c7b5",
+        "source_path": "docs/gamejam/visual-identity-2026-12-03/",
+        "publication_path": "design-studies/visual-identity-2026-12-03/small-hours/",
+        "directions": [
+          "identity"
+        ],
+        "stories": [
+          "default"
+        ],
+        "states_per_story": 6,
+        "locales": [
+          "en",
+          "ja",
+          "zh-Hans"
+        ],
+        "translation_status": "draft_unreviewed",
+        "human_validation": false,
+        "inventory_sha256": "9688f2af7eca28382436ead90295766d24c7b486b00ab174ebcd19fe3bdffd47"
       }
     },
     {
       "lane": "vivid",
       "name": "Vivid — small worlds, lasting traces",
       "branch": "vivid-2.5d-photo-game",
-      "reviewed_head": "04980b79d400add08ba74c718bf700bbe46f39c9",
+      "reviewed_head": "6b5efe874fcfc09966aa02225a0a009606656032",
       "prior_manifest_source": "0b35e3fb23bef222f3f3cae72d2b78f6ab72d18b",
       "runtime_scope": [
         "vivid-2.5d-photo-game/play"
@@ -642,13 +663,35 @@
         "translation_status": "draft_unreviewed",
         "human_validation": false,
         "inventory_sha256": "476f710636af4d97cdf8689abe9505a71e8afc290c43071522c60f9c1a90ebdb"
+      },
+      "visual_identity_study": {
+        "kind": "scripted-design-study",
+        "source_commit": "6b5efe874fcfc09966aa02225a0a009606656032",
+        "source_path": "docs/gamejam/visual-identity-2026-12-03/",
+        "publication_path": "design-studies/visual-identity-2026-12-03/keepers-frame/",
+        "directions": [
+          "identity"
+        ],
+        "stories": [
+          "iona",
+          "mara"
+        ],
+        "states_per_story": 6,
+        "locales": [
+          "en",
+          "ja",
+          "zh-Hans"
+        ],
+        "translation_status": "draft_unreviewed",
+        "human_validation": false,
+        "inventory_sha256": "d8c69a34b88e10f7859c75589dad577384e74019f60e31e8e28831eb33bc0393"
       }
     },
     {
       "lane": "bell",
       "name": "The Thirteenth Bell",
       "branch": "the-thirteenth-bell",
-      "reviewed_head": "8cfde431c74ab8882336f80e915f5883c52a5360",
+      "reviewed_head": "12cd2a24bb659ec49a81920ae64e2a7915c5f426",
       "prior_manifest_source": "c2a0a3e385be5b75324f978e84eb273b7d23e404",
       "runtime_scope": [
         "index.html",
@@ -659,23 +702,23 @@
         "tests"
       ],
       "runtime_diff_empty": true,
-      "qa_source_commit": "5f05eb7a9d07803c0773b9531359f17d924552e2",
-      "qa_date_utc": "2026-12-02",
+      "qa_source_commit": "d6fb104a956d532084b74015e9b9e06316af1f7d",
+      "qa_date_utc": "2026-12-03",
       "latest_runtime_unchanged_from_qa": true,
       "planning_document": "docs/games/thirteenth-bell/TODO.md",
       "research_evidence_commit": "868bcfbd939a24740b2817e6da46138bcfc6884f",
       "latest_research_readme": "https://github.com/PaperStrange/IndiaGames/blob/868bcfbd939a24740b2817e6da46138bcfc6884f/docs/gamejam/next-iteration-2026-12-02/README.md",
       "pilot_packet": "https://github.com/PaperStrange/IndiaGames/blob/1f0fe0798ca991a05686e17c08f043d2c225f162/docs/gamejam/milestone-2026-10-27/README.md",
-      "milestone_status_label": "Patch checks complete",
-      "milestone_summary": "Original lost keyboard focus after an action or left it on a hidden Continue control. Results and ordinary map returns now receive logical focus.",
+      "milestone_status_label": "Town presentation verified",
+      "milestone_summary": "An illustrated six-district town leads the Contrast experience. Optional detail is disclosed progressively; drafted costs and committed outcomes are visible. Motion follows real events, with reduced motion respected.",
       "human_participant_rows": 0,
       "human_staffing": "Accepted handoff/results, fluent reviewers, physical-device configurations and session appointments remain pending.",
       "official_release": false,
       "implementation_started": true,
-      "implementation_status": "interaction_patch_verified_human_pending",
-      "qa_status": "patch_export_chromium_verified_human_pending",
+      "implementation_status": "visual_identity_development_verified_human_pending",
+      "qa_status": "final_export_and_narrow_heading_verified_human_pending",
       "candidate_status": "staged_awaiting_human_validation",
-      "qa_scope": "Original lost keyboard focus after an action or left it on a hidden Continue control. Results and ordinary map returns now receive logical focus. All 5 Node contract files, 13 Python inventory tests, static/reproducible checks, 6 native keyboard mode/locale journeys (309 activations), 17 Square scenarios and 3 locale groups with both modes full ending/restart passed. Independent review is recorded in the sprint packet. Browser/emulated-input engineering only; fresh humans, fluent review and physical devices remain pending.",
+      "qa_scope": "Final source: five pure test files, static checks,17Square and6presentation cases passed. Earlier independent17scenarios/3motion probes,6keyboard and6localized journeys apply before the final heading-only delta. Coordinator verified final heading and real two-loop path in all3locales, final source hashes and two identical isolated exports. No new independent-agent approval, human or physical-device evidence.",
       "implementation_readme": "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/docs/gamejam/interaction-repairs-2026-12-02/README.md",
       "current_decision_document": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/PLAN.md",
       "candidate_version": "0.1.0",
@@ -686,12 +729,7 @@
       "candidate_manifest": "https://github.com/PaperStrange/IndiaGames/blob/02c78ad9739622fb447850fbecb5f46e7dec8de8/release-candidates/thirteenth-bell/0.1.0/candidate.json",
       "qa_evidence_commit": "5f05eb7a9d07803c0773b9531359f17d924552e2",
       "qa_evidence": [
-        "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/docs/gamejam/interaction-repairs-2026-12-02/README.md",
-        "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/docs/gamejam/interaction-repairs-2026-12-02/ISSUE-APPLICABILITY.md",
-        "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/docs/gamejam/interaction-repairs-2026-12-02/evidence/keyboard-before.json",
-        "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/docs/gamejam/interaction-repairs-2026-12-02/evidence/keyboard-after.json",
-        "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/docs/gamejam/interaction-repairs-2026-12-02/evidence/square-journey.json",
-        "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/docs/gamejam/interaction-repairs-2026-12-02/evidence/locale-journeys.json"
+        "https://github.com/PaperStrange/IndiaGames/blob/12cd2a24bb659ec49a81920ae64e2a7915c5f426/docs/gamejam/visual-identity-2026-12-03/VERIFICATION.md"
       ],
       "human_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/56eec3e7d96410492ad70bf39b5eb5ae003feec8/docs/gamejam/launch-2026-11-20/README.md",
       "prior_manifest_reviewed_head": "fce070bd9ee3006f0a017b9c33ee11f5b5133657",
@@ -745,10 +783,10 @@
           }
         }
       },
-      "development_build_sha256": "9131d10bf945bf3945f4d952f5fd6aa9ab5e2c4c772248241a6b0390495a6045",
+      "development_build_sha256": "21c7a724af0d6c0480926e197334b904d6c99a9e7260480743e760bf9d846d14",
       "development_file_count": 2,
-      "development_build_bytes": 309280,
-      "development_version": "0.3.1",
+      "development_build_bytes": 369669,
+      "development_version": "0.4.0",
       "previous_evidence_reviewed_head": "58e5cf15ac6920b6a25df0b656d843e69217fafd",
       "pre_redesign_engineering": {
         "reviewed_head": "9e9a884ecd037d780f64e0fa74bc1058bc313d5d",
@@ -769,18 +807,18 @@
         "milestone_summary": "Bell now separates all 43 action identities/costs and inventory/history identities from translated labels. A single en/ja/zh-Hans development bundle covers Original and Contrast with localized map access and keyboard behavior. 32 Node tests, 30 static checks, 13 inventory/exporter tests and nine Chromium/Firefox/WebKit locale journeys passed. Independent review corrected regenerated English onboarding and confirmed 172 original inventory comparisons plus four focused final-artifact cases. The committed two-file development export matches the tested HTML/catalog; frozen 0.1.0 and reference bytes remain unchanged. Fluent, physical-device and human qualification are pending.",
         "technical_readiness_label": "0.2.0 language development verified; frozen 0.1.0 retained"
       },
-      "current_design_plan": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/PLAN.md",
-      "current_design_status": "development_patch_verified_public_readback_in_delivery_pr",
-      "development_preview_path": "development/thirteenth-bell/0.3.1/",
+      "current_design_plan": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/PLAN.md",
+      "current_design_status": "development_verified_public_readback_in_delivery_pr",
+      "development_preview_path": "development/thirteenth-bell/0.4.0/",
       "development_preview_query": "?mode=contrast",
-      "development_preview_label": "Play 0.3.1 development",
-      "development_status_label": "Development 0.3.1",
-      "development_source_commit": "5f05eb7a9d07803c0773b9531359f17d924552e2",
+      "development_preview_label": "Play 0.4.0 development",
+      "development_status_label": "Development 0.4.0",
+      "development_source_commit": "d6fb104a956d532084b74015e9b9e06316af1f7d",
       "development_build_files": {
-        "index.html": "2dd6fcea2878dec1115527efa0387676c4d52e4230d48189816e0416b479b369",
+        "index.html": "88da8f9ca682817b3b7a3a87d0396a9e8a7ae58d012b3e0e71201db127733eaa",
         "locale-catalog.json": "577e3e0827c16557aa0fdf93101b33013fc973d992f94692853d0a28e25fbbda"
       },
-      "development_manifest": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/builds/thirteenth-bell-0.3.1.json",
+      "development_manifest": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/builds/thirteenth-bell-0.4.0.json",
       "readiness_build_label": "Development 0.3.1",
       "branch_ci": {
         "status": "completed",
@@ -789,11 +827,11 @@
         "runtime_run": "https://github.com/PaperStrange/IndiaGames/actions/runs/46854857657",
         "scope": "Dedicated game engineering workflow on the reviewed source head. Local browser/independent checks and human qualification remain separate."
       },
-      "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/HUMAN-HANDOFF.md",
+      "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/HUMAN-HANDOFF.md",
       "development_publication": {
         "status": "public_readback_pending_at_premerge_snapshot",
-        "delivery_pr": "https://github.com/PaperStrange/IndiaGames/pull/39",
-        "verification_document": "docs/interaction-repairs-2026-12-02/README.md",
+        "delivery_pr": "https://github.com/PaperStrange/IndiaGames/pull/43",
+        "verification_document": "docs/distinct-worlds-2026-12-03/VERIFICATION.md",
         "human_qualification": false
       },
       "prior_development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/redesign-2026-12-02/HUMAN-HANDOFF.md",
@@ -899,13 +937,36 @@
         "translation_status": "draft_unreviewed",
         "human_validation": false,
         "inventory_sha256": "7e018cf28318a69a472983264232488b3360b3cf546a34dfc22e2ece4b42e7f1"
+      },
+      "pre_visual_identity_development": {
+        "development_build_sha256": "9131d10bf945bf3945f4d952f5fd6aa9ab5e2c4c772248241a6b0390495a6045",
+        "development_file_count": 2,
+        "development_build_bytes": 309280,
+        "development_version": "0.3.1",
+        "development_preview_path": "development/thirteenth-bell/0.3.1/",
+        "development_preview_query": "?mode=contrast",
+        "development_preview_label": "Play 0.3.1 development",
+        "development_status_label": "Development 0.3.1",
+        "development_source_commit": "5f05eb7a9d07803c0773b9531359f17d924552e2",
+        "development_build_files": {
+          "index.html": "2dd6fcea2878dec1115527efa0387676c4d52e4230d48189816e0416b479b369",
+          "locale-catalog.json": "577e3e0827c16557aa0fdf93101b33013fc973d992f94692853d0a28e25fbbda"
+        },
+        "development_manifest": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/builds/thirteenth-bell-0.3.1.json",
+        "development_playtest_packet": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/HUMAN-HANDOFF.md",
+        "development_publication": {
+          "status": "public_readback_pending_at_premerge_snapshot",
+          "delivery_pr": "https://github.com/PaperStrange/IndiaGames/pull/39",
+          "verification_document": "docs/interaction-repairs-2026-12-02/README.md",
+          "human_qualification": false
+        }
       }
     },
     {
       "lane": "notebook",
       "name": "Tom’s Notebook · ink redesign",
       "branch": "toms_notebook",
-      "reviewed_head": "1eb5c6a7e2fd9a7973983b8addd1bcea4682c961",
+      "reviewed_head": "6c1636759a1b3bec2202deed33f547840af96b92",
       "runtime_scope": [
         "game"
       ],
@@ -1135,6 +1196,27 @@
         "translation_status": "draft_unreviewed",
         "human_validation": false,
         "inventory_sha256": "925ba7b217722279a848459d599c589717f3bb79469cf1d156bb26ed8f2531c9"
+      },
+      "visual_identity_study": {
+        "kind": "scripted-design-study",
+        "source_commit": "6c1636759a1b3bec2202deed33f547840af96b92",
+        "source_path": "docs/gamejam/visual-identity-2026-12-03/",
+        "publication_path": "design-studies/visual-identity-2026-12-03/toms-notebook/",
+        "directions": [
+          "identity"
+        ],
+        "stories": [
+          "default"
+        ],
+        "states_per_story": 6,
+        "locales": [
+          "en",
+          "ja",
+          "zh-Hans"
+        ],
+        "translation_status": "draft_unreviewed",
+        "human_validation": false,
+        "inventory_sha256": "fca470792bbfc21f8d6ce38e1253709b8da122c1925cda86ba94e68e39b18be8"
       }
     }
   ],
@@ -1373,7 +1455,7 @@
   },
   "plan_date_utc": "2026-11-15",
   "evidence_intake_date_utc": "2026-11-04",
-  "publication_branch": "design/ui-art-state-boards-2026-12-03",
+  "publication_branch": "design/distinct-worlds-bell-2026-12-03",
   "historical_review_commit": "e0a3b13bcc8eb212a0f9b61a0f2d909a34fadaee",
   "dashboard_date_utc": "2026-12-03",
   "historical_coordination_branch": "gamejam-next-iteration-2026-10-20",
@@ -1387,15 +1469,14 @@
     "October21 read-only intake of new Small Hours and Bell text records; runtime diffs checked; no new gameplay or human tests"
   ],
   "milestone": {
-    "id": "interaction-repairs-2026-12-02",
-    "title": "Repair reproducible barriers before fresh playtests",
-    "status": "independently_verified_patch_previews_publication_in_delivery_pr",
+    "id": "distinct-worlds-2026-12-03",
+    "title": "Distinct visual worlds and a legible Bell town",
+    "status": "development_verified_publication_in_delivery_pr",
     "plan_settled": true,
-    "document": "docs/interaction-repairs-2026-12-02/README.md",
-    "summary": "Four bounded engineering repairs and dashboard filter correction; fresh observations and substantial gameplay choices remain pending.",
-    "human_staffing": "No accepted new facilitator, participant, device or date is inferred; all fresh session slots are unbooked.",
+    "document": "docs/distinct-worlds-2026-12-03/README.md",
+    "summary": "Three revised scripted visual studies, Bell0.4.0 development and a separately labelled Shopkeeper overview. Human evaluation remains pending.",
     "allowance_visibility": "unavailable",
-    "stop_rule": "If allowance is reported below 5%, stop new work at a safe boundary, save completed work, unfinished checks and exact restart steps, then wait."
+    "stop_rule": "If owner reports allowance below5%, stop new work at a safe boundary and checkpoint."
   },
   "publication": {
     "checked_date_utc": "2026-12-02",
@@ -2223,5 +2304,58 @@
       "human_validation": false,
       "game_runtime_changed": false
     }
-  }
+  },
+  "visual_identity_iteration": {
+    "date_utc": "2026-12-03",
+    "plan_document": "docs/distinct-worlds-2026-12-03/PLAN.md",
+    "status": "technical_checks_complete_publication_in_delivery_pr",
+    "gallery_path": "design-studies/visual-identity-2026-12-03/",
+    "studies_catalog": "docs/distinct-worlds-2026-12-03/studies.json",
+    "study_games": [
+      "small-hours",
+      "keepers-frame",
+      "toms-notebook"
+    ],
+    "playable_game": "thirteenth-bell",
+    "playable_version": "0.4.0",
+    "human_validation": false,
+    "official_release": false,
+    "bell_source_commit": "d6fb104a956d532084b74015e9b9e06316af1f7d",
+    "bell_evidence_commit": "12cd2a24bb659ec49a81920ae64e2a7915c5f426"
+  },
+  "pre_distinct_worlds_milestone": {
+    "id": "interaction-repairs-2026-12-02",
+    "title": "Repair reproducible barriers before fresh playtests",
+    "status": "independently_verified_patch_previews_publication_in_delivery_pr",
+    "plan_settled": true,
+    "document": "docs/interaction-repairs-2026-12-02/README.md",
+    "summary": "Four bounded engineering repairs and dashboard filter correction; fresh observations and substantial gameplay choices remain pending.",
+    "human_staffing": "No accepted new facilitator, participant, device or date is inferred; all fresh session slots are unbooked.",
+    "allowance_visibility": "unavailable",
+    "stop_rule": "If allowance is reported below 5%, stop new work at a safe boundary, save completed work, unfinished checks and exact restart steps, then wait."
+  },
+  "additional_projects": [
+    {
+      "id": "shopkeeper-wilderness-rpg",
+      "name": "Briar & Barter",
+      "branch": "shopkeeper-wilderness-rpg",
+      "reviewed_head": "f563311e99be5dacaefc8d8dcaf5a9b8deb37caf",
+      "version": "0.1.0",
+      "kind": "private-development-prototype",
+      "overview_path": "projects/shopkeeper-wilderness-rpg/",
+      "preview_status": "stopped_at_owner_request",
+      "public_playable_url": null,
+      "official_release": false,
+      "human_validation": false,
+      "languages_implemented": [
+        "en"
+      ],
+      "required_release_languages": [
+        "en",
+        "ja",
+        "zh-Hans"
+      ],
+      "source_verification": "historical24unit/11browserchecks, not rerun during overview intake"
+    }
+  ]
 }

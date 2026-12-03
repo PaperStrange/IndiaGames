@@ -1,5 +1,15 @@
 # Small Hours — standalone next-agent handover
 
+## Current handoff — distinct worlds, December 3
+
+**[Revised visual study](https://paperstrange.github.io/IndiaGames/design-studies/visual-identity-2026-12-03/small-hours/):** bright white, coral/blue paired paper constructions. Six scripted states with draft en/ja/zh-Hans; Vivid includes both stories. This is a study, not a new game version: the playable0.3.1 runtime is unchanged. The earlier two-direction gallery remains immutable.
+
+[Current playable 0.3.1](https://paperstrange.github.io/IndiaGames/development/small-hours/0.3.1/) · [four-world comparison](https://paperstrange.github.io/IndiaGames/design-studies/visual-identity-2026-12-03/) · [settled scope](../distinct-worlds-2026-12-03/PLAN.md) · [source/build checks](../distinct-worlds-2026-12-03/VERIFICATION.md) · [human result template](../distinct-worlds-2026-12-03/HUMAN-HANDOFF.md). Reviewed branch head: `b6f55ad92f01241e5b9bba8f5246d1f49823c7b5`. Executable source: `9e8f4cabd04535ceaa0369ac15098ea852cc0123`.
+
+**Next / SH-31 remains active:** Review this distinct material/composition hypothesis, then settle a bounded runtime adoption, revision or rejection with the owner. Keep genuine first-use game observations separate from study navigation and preference. Do not claim runtime integration, physical-device comfort or human approval from the concept checks.
+
+Release still needs all three verified languages, real desktop/phone/tablet evidence and independent human approval through master. No new cohort, release eligibility or replacement launch date is inferred. Earlier entries below are dated history, not the latest build registry.
+
 ## Visual state-board milestone · December 3, 2026
 
 The [two-direction study](https://paperstrange.github.io/IndiaGames/design-studies/ui-art-2026-12-03/small-hours/) is a scripted concept, not a new game build. [Source and state mapping](https://github.com/PaperStrange/IndiaGames/blob/2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa/docs/gamejam/ui-art-boards-2026-12-03/README.md) at `2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa`; [publication catalog](../ui-art-boards-2026-12-03/catalog.json) pins all files. The game runtime is unchanged from `86be3df4f1a1f436329dd0b07c22aa7e2707eb8a`. Current playable identity remains in the patch checkpoint below.

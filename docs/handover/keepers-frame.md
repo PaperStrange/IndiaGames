@@ -1,5 +1,15 @@
 # Vivid — standalone next-agent handover prompt
 
+## Current handoff — distinct worlds, December 3
+
+**[Revised visual study](https://paperstrange.github.io/IndiaGames/design-studies/visual-identity-2026-12-03/keepers-frame/):** atmospheric layered light, with separate Iona and Mara scenes. Six scripted states with draft en/ja/zh-Hans; Vivid includes both stories. This is a study, not a new game version: the playable0.3.1 runtime is unchanged. The earlier two-direction gallery remains immutable.
+
+[Current playable 0.3.1](https://paperstrange.github.io/IndiaGames/development/keepers-frame/0.3.1/) · [four-world comparison](https://paperstrange.github.io/IndiaGames/design-studies/visual-identity-2026-12-03/) · [settled scope](../distinct-worlds-2026-12-03/PLAN.md) · [source/build checks](../distinct-worlds-2026-12-03/VERIFICATION.md) · [human result template](../distinct-worlds-2026-12-03/HUMAN-HANDOFF.md). Reviewed branch head: `6b5efe874fcfc09966aa02225a0a009606656032`. Executable source: `22b203de7d708506ad8a94f3ecd3f99795076b99`.
+
+**Next / KF-38 remains active:** Review this distinct material/composition hypothesis, then settle a bounded runtime adoption, revision or rejection with the owner. Keep genuine first-use game observations separate from study navigation and preference. Do not claim runtime integration, physical-device comfort or human approval from the concept checks.
+
+Release still needs all three verified languages, real desktop/phone/tablet evidence and independent human approval through master. No new cohort, release eligibility or replacement launch date is inferred. Earlier entries below are dated history, not the latest build registry.
+
 ## Visual state-board milestone · December 3, 2026
 
 The [two-direction study](https://paperstrange.github.io/IndiaGames/design-studies/ui-art-2026-12-03/keepers-frame/) is a scripted concept, not a new game build. [Source and state mapping](https://github.com/PaperStrange/IndiaGames/blob/04980b79d400add08ba74c718bf700bbe46f39c9/docs/gamejam/ui-art-boards-2026-12-03/README.md) at `04980b79d400add08ba74c718bf700bbe46f39c9`; [publication catalog](../ui-art-boards-2026-12-03/catalog.json) pins all files. The game runtime is unchanged from `dc39de8fa3ba175acc067a4c4e09820eee2f2d03`. Current playable identity remains in the patch checkpoint below.

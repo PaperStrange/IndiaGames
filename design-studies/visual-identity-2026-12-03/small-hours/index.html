@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Small Hours paired construction identity: a six-state scripted visual study, separate from the playable game.">
+  <title>Small Hours · paired construction study</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./board.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#state-title" data-copy="skip">Skip to the state</a>
+  <header class="masthead">
+    <a href="https://paperstrange.github.io/IndiaGames/" class="studio" data-copy="studio">IndiaGames · design studies</a>
+    <div class="language-field"><label for="language" data-copy="language">Language</label><select id="language"><option value="en">English</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option></select></div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow" data-copy="edition">Small Hours / paired construction</p>
+      <h1 id="page-title" data-copy="title">Your part. My part.<br>Our impossible little thing.</h1>
+      <div class="scope"><p class="study-label" data-copy="study">Design study · scripted states · not a game build</p><p data-copy="scope">Follow one museum scene through six states. These buttons inspect a prepared sequence.</p><p class="draft" data-copy="draft">Baseline 0.3.1 · all translations are drafts</p></div>
+    </section>
+    <nav class="state-strip" id="state-strip" aria-label="Six storyboard states">
+      <button type="button" data-step="0"><span class="beat-mark" aria-hidden="true">01</span><span class="beat-label"></span></button>
+      <button type="button" data-step="1"><span class="beat-mark" aria-hidden="true">02</span><span class="beat-label"></span></button>
+      <button type="button" data-step="2"><span class="beat-mark" aria-hidden="true">03</span><span class="beat-label"></span></button>
+      <button type="button" data-step="3"><span class="beat-mark" aria-hidden="true">04</span><span class="beat-label"></span></button>
+      <button type="button" data-step="4"><span class="beat-mark" aria-hidden="true">05</span><span class="beat-label"></span></button>
+      <button type="button" data-step="5"><span class="beat-mark" aria-hidden="true">06</span><span class="beat-label"></span></button>
+    </nav>
+    <section class="board" aria-labelledby="state-title">
+      <div class="board-heading"><div><p class="eyebrow" id="beat-count"></p><h2 id="state-title" tabindex="-1"></h2></div><span id="state-status" class="status"></span></div>
+      <div class="contributions" aria-label="The two contributions" id="contributions">
+        <div class="contribution person-a"><span class="person-id">A</span><div><span class="contributor" data-copy="personA">Person A</span><strong id="object-a"></strong></div></div>
+        <span class="shared-join" aria-hidden="true">+</span>
+        <div class="contribution person-b"><span class="person-id">B</span><div><span class="contributor" data-copy="personB">Person B</span><strong id="object-b"></strong></div></div>
+      </div>
+      <figure id="scene" class="scene"><div class="scene-window" id="scene-art" aria-hidden="true"></div><figcaption id="scene-caption"></figcaption></figure>
+      <div class="inspector" aria-label="State meaning" id="inspector">
+        <div class="intention"><p class="eyebrow" data-copy="currentActor">Whose turn / intention</p><h3 id="actor"></h3><p id="state-description" aria-live="polite"></p></div>
+        <div class="result"><span class="eyebrow" id="result-label"></span><p id="result-text"></p></div>
+      </div>
+      <div class="board-nav"><button type="button" id="previous-state" data-copy="previous">Previous state</button><p id="step-indicator" aria-live="polite"></p><button type="button" id="next-state" data-copy="next">Next state</button></div>
+    </section>
+    <section class="question" aria-labelledby="question-title"><p class="eyebrow" data-copy="questionTag">The question for players</p><h2 id="question-title" data-copy="question">Can both people see what they changed?</h2><p id="hypothesis"></p><p class="boundary" data-copy="boundary">The names are an authored example. A study cannot establish collaboration, enjoyment or a wish to keep the result.</p></section>
+    <footer><a class="play-link" href="https://paperstrange.github.io/IndiaGames/development/small-hours/0.3.1/" data-copy="play">Play the current game · 0.3.1</a><a href="./README.md" data-copy="notes">Study notes and limits</a><a href="./ASSETS.json" data-copy="assets">Resource provenance</a></footer>
+  </main>
+  <noscript><p>This design study needs JavaScript to switch authored states. <a href="./README.md">Read the six-state sequence</a>.</p></noscript>
+</body>
+</html>

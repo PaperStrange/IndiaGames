@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "study": "notebook-black-ink-open-paper",
+  "date_utc": "2026-12-03",
+  "kind": "scripted_design_study_not_gameplay_capture",
+  "source_baseline": "a7382336eb6f749268a71b065e4cf30f0190dbe0",
+  "prior_study_baseline": "1eb5c6a7e2fd9a7973983b8addd1bcea4682c961",
+  "plan_baseline": "196d3dcdc1cb4c19e07b185b4de33828bb4ea9b4",
+  "runtime_baseline": "1e5bfc24a625e2ae71ae1c1a43c72f053577739c",
+  "existing_game_version": "0.2.1",
+  "new_game_version": null,
+  "files": {
+    "index.html": {
+      "bytes": 4672,
+      "sha256": "4f0aa383d2eae5699a718fd6c50485ffd508503358e390b762f10e435abaf5eb"
+    },
+    "styles.css": {
+      "bytes": 7518,
+      "sha256": "579d82754308f0c5d33cc0b854491d11d927484005935a7082642588208eba87"
+    },
+    "board.js": {
+      "bytes": 26944,
+      "sha256": "65f4194a9b54e732336a334bba4863c169c858099850680d84078fb5dd5ae439"
+    }
+  },
+  "critical_path_bytes": 39134,
+  "budget_note": "HTML/CSS/JS combined; no downloaded art or font media. Below the 256 KiB provisional art budget; not a measured device performance claim.",
+  "resources": [
+    {
+      "id": "notebook-ink-sheet-scene",
+      "kind": "agent_authored_inline_svg",
+      "container": "board.js",
+      "role": "Expressive black ink, source/seed/blot, cobalt tested response and carmine old-failure reference across six scripted states",
+      "source": "New drawing and single-sheet presentation authored by Codex boards_notebook for the authorized project study. Rule coordinates preserved from the cited engine. No external image or image-generation tool.",
+      "dimensions": "SVG viewBox 0 0 840 430; baseline world is 840x520; source(80,260), seed(750,260), blot(420,260) radius76; old failed contact(345,260).",
+      "rights_status": "project_authored_for_authorized_project_study; no new external reuse license granted",
+      "editable_master": "board.js drawing() and sceneMarkup()",
+      "owner_role": "Notebook UI/art agent; project custodian assignment pending",
+      "locales": [
+        "en",
+        "ja",
+        "zh-Hans"
+      ],
+      "accessibility": "Localized scene description and HTML state explanations; cross and dotted line supplement color; no animation or intercepted drawing input. A white contour preserves the dry seed silhouette against black ink; this is visual separation, not a gameplay gap."
+    },
+    {
+      "id": "notebook-ink-sheet-layout",
+      "kind": "agent_authored_css",
+      "container": "styles.css",
+      "role": "Almost-white open paper, large heavy sans heading, margin notes and linear state strip",
+      "source": "Original CSS layout, rules and color; no imported texture or font file.",
+      "rights_status": "project_authored_for_authorized_project_study; no new external reuse license granted",
+      "editable_master": "styles.css",
+      "owner_role": "Notebook UI/art agent; project custodian assignment pending",
+      "accessibility": "Wrapping controls, visible focus, robust clipped skip link and responsive layout; bounded enlarged Japanese checks documented in README."
+    },
+    {
+      "id": "notebook-mark-tab-icon",
+      "kind": "agent_authored_inline_svg",
+      "container": "index.html",
+      "role": "Black ink-like geometric zigzag on a white tab icon",
+      "dimensions": "viewBox 0 0 32 32",
+      "source": "New inline SVG data URL authored for this study",
+      "rights_status": "project_authored_for_authorized_project_study; no new external reuse license granted",
+      "editable_master": "index.html icon link"
+    },
+    {
+      "id": "notebook-study-state-copy-navigation",
+      "kind": "project_derived_text_and_code",
+      "container": "board.js",
+      "role": "Three draft locale catalogs, scripted six-state selection and keyboard/query behavior",
+      "source": "Adapted from docs/gamejam/ui-art-boards-2026-12-03/ at 1eb5c6a7e2fd9a7973983b8addd1bcea4682c961; original state copy and new single-identity text are project study work.",
+      "rights_status": "existing_project_source; no external text or new reuse license introduced",
+      "editable_master": "board.js CATALOGS, IDENTITY and render()",
+      "locales": [
+        "en",
+        "ja",
+        "zh-Hans"
+      ],
+      "translation_validation": "draft; fluent human review pending"
+    },
+    {
+      "id": "notebook-system-type",
+      "kind": "system_font_stack_not_bundled",
+      "container": "styles.css",
+      "role": "Heavy sans Latin headings, readable Japanese/Chinese fallback and monospaced marginal metadata",
+      "source": "Resolved by browser/operating system; no font binaries redistributed",
+      "rights_status": "not_bundled; no embedding license inferred",
+      "bytes": null,
+      "sha256": null,
+      "accessibility": "Actual device glyph availability and fluent reading comfort remain human checks."
+    }
+  ],
+  "exclusions": [
+    "No textures, stock media, competitor captures, player records or generated images redistributed.",
+    "No game runtime imports, live simulation, drawing input, player save or analytics.",
+    "Existing old study and game source remain unchanged."
+  ],
+  "human_validation": "pending",
+  "direction_selection": "author_hypothesis_not_player_selected",
+  "publication": "coordinator_pending"
+}

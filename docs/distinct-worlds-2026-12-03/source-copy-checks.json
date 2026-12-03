@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "reviewer": "coordinator; prior independent asset review is separate",
+  "studies": [
+    {
+      "game": "small-hours",
+      "head": "b6f55ad92f01241e5b9bba8f5246d1f49823c7b5",
+      "files": 7,
+      "pass": true
+    },
+    {
+      "game": "keepers-frame",
+      "head": "6b5efe874fcfc09966aa02225a0a009606656032",
+      "files": 5,
+      "pass": true
+    },
+    {
+      "game": "toms-notebook",
+      "head": "6c1636759a1b3bec2202deed33f547840af96b92",
+      "files": 5,
+      "pass": true
+    }
+  ],
+  "vivid_final_delta": "CSS min-width only plus README/ASSETS metadata; HTML/JS/art unchanged. Exact source delta verified on resumption."
+}
