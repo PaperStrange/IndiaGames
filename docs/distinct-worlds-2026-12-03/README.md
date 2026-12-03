@@ -1,6 +1,6 @@
 # Four distinct worlds / Bell 0.4.0
 
-**Paused at the owner-reported allowance below 5%. This branch is an unfinished checkpoint, not a deployable publication. Read [RESTART.md](RESTART.md) before continuing.**
+**Resumed delivery for [PR43](https://github.com/PaperStrange/IndiaGames/pull/43).** [Compare the worlds](../../design-studies/visual-identity-2026-12-03/) · [play Bell 0.4.0](../../development/thirteenth-bell/0.4.0/?mode=contrast) · [Briar & Barter overview](../../projects/shopkeeper-wilderness-rpg/). Public deployment is verified in the PR after merge.
 
 The owner identified a shared visual vocabulary across the games and a Bell map that was too schematic. This iteration separates material, silhouette, light, composition and color, and brings Bell's town and actual consequences into its playable interface. [Settled plan](PLAN.md) · [Human handoff](HUMAN-HANDOFF.md).
 
@@ -11,7 +11,7 @@ The owner identified a shared visual vocabulary across the games and a Bell map 
 | The Thirteenth Bell | An etched ultramarine town, clear landmarks and visible causes | New Contrast 0.4.0 development; Original remains available |
 | Tom's Notebook | White working paper, expressive black ink and sparse material response | Scripted six-state study; playable 0.2.1 stays unchanged |
 
-Implementation and verification are in progress at this checkpoint. Final source identities, captures, technical checks and publication evidence will be recorded before delivery. The earlier [eight-direction studies](../../design-studies/ui-art-2026-12-03/) and all earlier playable exports remain comparison references.
+Implementation and source verification are recorded in [VERIFICATION.md](VERIFICATION.md), [study inventories](studies.json), [capture provenance](captures.json) and [Bell build identity](builds/thirteenth-bell-0.4.0.json). The earlier allowance stop is preserved as a historical checkpoint. The earlier [eight-direction studies](../../design-studies/ui-art-2026-12-03/) and all earlier playable exports remain comparison references.
 
 ## Why Bell changes first
 

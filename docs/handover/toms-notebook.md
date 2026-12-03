@@ -1,8 +1,14 @@
 # Continue Tom’s Notebook: The Margin Garden
 
-## Safe-stop checkpoint · December3
+## Current handoff — distinct worlds, December 3
 
-Owner reported allowance below3%. Source backup `6c1636759a1b3bec2202deed33f547840af96b92` is pushed. [Restart checklist](../distinct-worlds-2026-12-03/RESTART.md) lists completed and unfinished checks. New visual work is **unpublished**; current public playable version below remains valid. Resume final verification and publication before claiming this iteration delivered.
+**[Revised visual study](https://paperstrange.github.io/IndiaGames/design-studies/visual-identity-2026-12-03/toms-notebook/):** an open white working sheet dominated by expressive black ink. Six scripted states with draft en/ja/zh-Hans; Vivid includes both stories. This is a study, not a new game version: the playable0.2.1 runtime is unchanged. The earlier two-direction gallery remains immutable.
+
+[Current playable 0.2.1](https://paperstrange.github.io/IndiaGames/development/toms-notebook/0.2.1/) · [four-world comparison](https://paperstrange.github.io/IndiaGames/design-studies/visual-identity-2026-12-03/) · [settled scope](../distinct-worlds-2026-12-03/PLAN.md) · [source/build checks](../distinct-worlds-2026-12-03/VERIFICATION.md) · [human result template](../distinct-worlds-2026-12-03/HUMAN-HANDOFF.md). Reviewed branch head: `6c1636759a1b3bec2202deed33f547840af96b92`. Executable source: `1e5bfc24a625e2ae71ae1c1a43c72f053577739c`.
+
+**Next / TN-19 remains active:** Review this distinct material/composition hypothesis, then settle a bounded runtime adoption, revision or rejection with the owner. Keep genuine first-use game observations separate from study navigation and preference. Do not claim runtime integration, physical-device comfort or human approval from the concept checks.
+
+Release still needs all three verified languages, real desktop/phone/tablet evidence and independent human approval through master. No new cohort, release eligibility or replacement launch date is inferred. Earlier entries below are dated history, not the latest build registry.
 
 ## Visual state-board milestone · December 3, 2026
 

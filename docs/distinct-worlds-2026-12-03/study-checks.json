@@ -1,0 +1,3131 @@
+{
+  "method": "Local Chromium exact integrated studies; CSS viewport and enlarged HTML text tests, not physical-device or human evidence.",
+  "cases": [
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "en",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "en",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "en",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "en",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "en",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "en",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "ja",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "ja",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "ja",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "ja",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "ja",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "ja",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "en",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "en",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "en",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "en",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "en",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "en",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "ja",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "ja",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "ja",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "ja",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "ja",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "ja",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "en",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "en",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "en",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "en",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "en",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "en",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "ja",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "ja",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "ja",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "ja",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "ja",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "ja",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "en",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "en",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "en",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "en",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "en",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "en",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "ja",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "ja",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "ja",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "ja",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "ja",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "ja",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "en",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "en",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "en",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "en",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "en",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "en",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "ja",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "ja",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "ja",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "ja",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "ja",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "ja",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "en",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "en",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "en",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "en",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "en",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "en",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "ja",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "ja",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "ja",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "ja",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "ja",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "ja",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "en",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "en",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "en",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "en",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "en",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "en",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "ja",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "ja",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "ja",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "ja",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "ja",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "ja",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "en",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "en",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "en",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "en",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "en",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "en",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "ja",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "ja",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "ja",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "ja",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "ja",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "ja",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "en",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "en",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "en",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "en",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "en",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "en",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "ja",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "ja",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "ja",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "ja",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "ja",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "ja",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "en",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "en",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "en",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "en",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "en",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "en",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "ja",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "ja",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "ja",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "ja",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "ja",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "ja",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "en",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "en",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "en",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "en",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "en",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "en",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "ja",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "ja",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "ja",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "ja",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "ja",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "ja",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "en",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "en",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "en",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "en",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "en",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "en",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "ja",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "ja",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "ja",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "ja",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "ja",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "ja",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "en",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "en",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "en",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "en",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "en",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "en",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "ja",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "ja",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "ja",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "ja",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "ja",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "ja",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "en",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "en",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "en",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "en",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "en",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "en",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "ja",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "ja",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "ja",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "ja",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "ja",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "ja",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "en",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "en",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "en",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "en",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "en",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "en",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "ja",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "ja",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "ja",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "ja",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "ja",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "ja",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 768,
+      "lang": "zh-Hans",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "en",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "en",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "en",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "en",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "en",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "en",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "ja",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "ja",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "ja",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "ja",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "ja",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "ja",
+      "step": 5,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 0,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 1,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 2,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 3,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 4,
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "lang": "zh-Hans",
+      "step": 5,
+      "status": "pass"
+    }
+  ],
+  "enlarged": [
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "en",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 12,
+          "y": 393.296875,
+          "w": 296,
+          "h": 112.625
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "ja",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 12,
+          "y": 365.609375,
+          "w": 296,
+          "h": 168.9375
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 12,
+          "y": 365.890625,
+          "w": 296,
+          "h": 168.9375
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "en",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 12,
+          "y": 393.359375,
+          "w": 366,
+          "h": 112.625
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "ja",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 12,
+          "y": 365.078125,
+          "w": 366,
+          "h": 168.9375
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 12,
+          "y": 393.234375,
+          "w": 366,
+          "h": 112.625
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "en",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 18,
+          "y": 24.375,
+          "w": 284,
+          "h": 203.90625
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "ja",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 18,
+          "y": 23.703125,
+          "w": 284,
+          "h": 203.90625
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 18,
+          "y": 23.96875,
+          "w": 284,
+          "h": 135.9375
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "en",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 18,
+          "y": 23.953125,
+          "w": 354,
+          "h": 203.90625
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "ja",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 18,
+          "y": 24.171875,
+          "w": 354,
+          "h": 203.90625
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 18,
+          "y": 24.25,
+          "w": 354,
+          "h": 135.9375
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "en",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 18,
+          "y": 23.578125,
+          "w": 284,
+          "h": 271.875
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "ja",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 18,
+          "y": 23.90625,
+          "w": 284,
+          "h": 203.90625
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 18,
+          "y": 24.171875,
+          "w": 284,
+          "h": 203.90625
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "en",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 18,
+          "y": 23.953125,
+          "w": 354,
+          "h": 271.875
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "ja",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 18,
+          "y": 24.171875,
+          "w": 354,
+          "h": 203.90625
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 18,
+          "y": 24.25,
+          "w": 354,
+          "h": 135.9375
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "en",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 16,
+          "y": 320.96875,
+          "w": 288,
+          "h": 257.625
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "ja",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 16,
+          "y": 353.203125,
+          "w": 288,
+          "h": 193.21875
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 320,
+      "lang": "zh-Hans",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 16,
+          "y": 352.90625,
+          "w": 288,
+          "h": 193.21875
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "en",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 16,
+          "y": 353.375,
+          "w": 358,
+          "h": 193.21875
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "ja",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 16,
+          "y": 353.5625,
+          "w": 358,
+          "h": 193.21875
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "lang": "zh-Hans",
+      "step": "4→5",
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 16,
+          "y": 385.75,
+          "w": 358,
+          "h": 128.8125
+        },
+        "visible": true
+      },
+      "status": "pass"
+    }
+  ],
+  "focus": [
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "end": 0,
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 12,
+          "y": 435.515625,
+          "w": 366,
+          "h": 28.140625
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 390,
+      "end": 5,
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 12,
+          "y": 435.515625,
+          "w": 366,
+          "h": 28.140625
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "end": 0,
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 120,
+          "y": 427.890625,
+          "w": 560.921875,
+          "h": 44
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "small-hours",
+      "story": "default",
+      "width": 1440,
+      "end": 5,
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 120,
+          "y": 427.890625,
+          "w": 414.671875,
+          "h": 44
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "end": 0,
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 18,
+          "y": 23.8125,
+          "w": 354,
+          "h": 33.96875
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 390,
+      "end": 5,
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 18,
+          "y": 23.8125,
+          "w": 354,
+          "h": 67.9375
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "end": 0,
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 80,
+          "y": 24.453125,
+          "w": 616,
+          "h": 47.5625
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "width": 1440,
+      "end": 5,
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 80,
+          "y": 24.453125,
+          "w": 616,
+          "h": 47.5625
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "end": 0,
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 18,
+          "y": 23.8125,
+          "w": 354,
+          "h": 33.96875
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 390,
+      "end": 5,
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 18,
+          "y": 23.8125,
+          "w": 354,
+          "h": 67.9375
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "end": 0,
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 80,
+          "y": 24.078125,
+          "w": 616,
+          "h": 47.5625
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "width": 1440,
+      "end": 5,
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 80,
+          "y": 24.078125,
+          "w": 616,
+          "h": 47.5625
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "end": 0,
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 16,
+          "y": 417.484375,
+          "w": 358,
+          "h": 64.375
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 390,
+      "end": 5,
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 16,
+          "y": 418.078125,
+          "w": 358,
+          "h": 64.375
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "end": 0,
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 1018.984375,
+          "y": 632.234375,
+          "w": 343.015625,
+          "h": 64.375
+        },
+        "visible": true
+      },
+      "status": "pass"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "width": 1440,
+      "end": 5,
+      "focus": {
+        "id": "state-title",
+        "tag": "H2",
+        "rect": {
+          "x": 1018.984375,
+          "y": 632.234375,
+          "w": 343.015625,
+          "h": 64.375
+        },
+        "visible": true
+      },
+      "status": "pass"
+    }
+  ],
+  "captures": [
+    {
+      "game": "small-hours",
+      "story": "default",
+      "step": 4,
+      "lang": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "selector": "#scene-art",
+      "file": "small-hours.png",
+      "url": "http://127.0.0.1:42367/IndiaGames/design-studies/visual-identity-2026-12-03/small-hours/?step=4&lang=en",
+      "sha256": "ba4ae7212dee9adb6bbc0ba578fdefe37d88fe510dbe0157dd4dd5d0bb0e060a"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "iona",
+      "step": 4,
+      "lang": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "selector": "#scene .art-window",
+      "file": "keepers-frame-iona.png",
+      "url": "http://127.0.0.1:42367/IndiaGames/design-studies/visual-identity-2026-12-03/keepers-frame/?step=4&lang=en&story=iona",
+      "sha256": "621f0041087dbce2822e556d59f458a30b73c6ea1139cb305de1bb15929d39fd"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "step": 4,
+      "lang": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "selector": "#scene .art-window",
+      "file": "keepers-frame-mara.png",
+      "url": "http://127.0.0.1:42367/IndiaGames/design-studies/visual-identity-2026-12-03/keepers-frame/?step=4&lang=en&story=mara",
+      "sha256": "563e59ab33a0357e83ef0c30c796d27b9e79c4dd78d30e366153172cab5e436f"
+    },
+    {
+      "game": "keepers-frame",
+      "story": "mara",
+      "step": 5,
+      "lang": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "selector": "#scene .art-window",
+      "file": "keepers-frame-mara-open.png",
+      "url": "http://127.0.0.1:42367/IndiaGames/design-studies/visual-identity-2026-12-03/keepers-frame/?step=5&lang=en&story=mara",
+      "sha256": "795d54660ec369dbab67987b2a87b1d3fa9ca60fddfb8c68fc9ae32909e2c3a2"
+    },
+    {
+      "game": "toms-notebook",
+      "story": "default",
+      "step": 4,
+      "lang": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "selector": "#scene svg",
+      "file": "toms-notebook.png",
+      "url": "http://127.0.0.1:42367/IndiaGames/design-studies/visual-identity-2026-12-03/toms-notebook/?step=4&lang=en",
+      "sha256": "988d3d2eefac386d3fc8f29d0d3dcdea3649d347994abeffa3962b42847b630b"
+    }
+  ],
+  "errors": [],
+  "status": "pass"
+}

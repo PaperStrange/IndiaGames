@@ -1,0 +1,111 @@
+{
+  "started_at": "2026-12-03T17:59:29.687Z",
+  "kind": "coordinator-final-heading-and-capture-check",
+  "limits": "Actual local Chromium operations of immutable exported bytes. No game-state injection, human or physical-device claims. Three-locale actual two-loop witness/preparation journeys, final chronology label and source-bound captures. Earlier independent review is separate.",
+  "artifacts": {
+    "candidate": {
+      "path": "/workspace/visual-identity-bell-2026-12-03/resumed/export-a/index.html",
+      "sha256": "88da8f9ca682817b3b7a3a87d0396a9e8a7ae58d012b3e0e71201db127733eaa",
+      "bytes": 369400
+    },
+    "baseline": {
+      "path": "/workspace/IndiaGames/development/thirteenth-bell/0.3.1/index.html",
+      "sha256": "2dd6fcea2878dec1115527efa0387676c4d52e4230d48189816e0416b479b369",
+      "bytes": 309011
+    }
+  },
+  "cases": [
+    {
+      "name": "final-label-and-real-journey-en",
+      "trace": [
+        {
+          "capture": "bell-map.png",
+          "selector": "#townMap",
+          "url": "http://127.0.0.1:34111/candidate/?mode=contrast&lang=en",
+          "state": {
+            "run": "Contrast · Loop 1 · Dawn",
+            "phase": "0",
+            "actions": 0,
+            "momentum": 0,
+            "fracture": "Fracture 0 of 4",
+            "square": "pending",
+            "clue": "false",
+            "mina": "translate(72 69)",
+            "route": false
+          },
+          "viewport": {
+            "width": 1365,
+            "height": 900
+          },
+          "motion": "reduce"
+        },
+        {
+          "heading": "Your action before the bell · Prepare the side passage · Fracture 1/4",
+          "provenance": "Committed crossing · witnessed at Noon",
+          "caption": "The masked crowd closes the main alley. Mina and her crate reach the sheltered market well through the side passage you prepared. One uncrushed redflower rests on the well stones.",
+          "state": {
+            "run": "Contrast · Loop 2 · Dawn",
+            "phase": "0",
+            "actions": 4,
+            "momentum": 3,
+            "fracture": "Fracture 1 of 4",
+            "square": "safe",
+            "clue": "true",
+            "mina": "translate(346 69)",
+            "route": true
+          }
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "final-label-and-real-journey-ja",
+      "trace": [
+        {
+          "heading": "鐘が鳴る前の行動 · 脇道を整える · 亀裂 1/4",
+          "provenance": "確定した渡り道・正午に目撃",
+          "caption": "仮面の群衆が大きな路地をふさぐ。ミナと木箱は、あなたが整えた脇道を通って市場の井戸の避難場所へ着く。井戸の石には、つぶれていない赤い花が一輪置かれている。",
+          "state": {
+            "run": "コントラスト・ループ2・夜明け",
+            "phase": "0",
+            "actions": 4,
+            "momentum": 3,
+            "fracture": "亀裂1／4",
+            "square": "safe",
+            "clue": "true",
+            "mina": "translate(346 69)",
+            "route": true
+          }
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "name": "final-label-and-real-journey-zh-Hans",
+      "trace": [
+        {
+          "heading": "钟响前的行动 · 清理侧道 · 裂痕 1/4",
+          "provenance": "已发生的穿行 · 正午亲眼所见",
+          "caption": "戴面具的人群堵住了主巷。米娜和木箱沿你准备的侧道到达集市水井旁的避风处。井沿石上放着一朵完好的红花。",
+          "state": {
+            "run": "对照 · 循环2 · 黎明",
+            "phase": "0",
+            "actions": 4,
+            "momentum": 3,
+            "fracture": "裂痕1／4",
+            "square": "safe",
+            "clue": "true",
+            "mina": "translate(346 69)",
+            "route": true
+          }
+        }
+      ],
+      "status": "pass"
+    }
+  ],
+  "errors": [],
+  "browser": "151.0.7922.173",
+  "status": "pass",
+  "finished_at": "2026-12-03T17:59:38.199Z",
+  "artifacts_unchanged": true
+}

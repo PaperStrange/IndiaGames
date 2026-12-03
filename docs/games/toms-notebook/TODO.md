@@ -1,5 +1,11 @@
 # Tom’s Notebook — ink redesign and preserved baseline
 
+## Distinct worlds follow-up · December 3
+
+**TN-19: active.** **[Revised visual study](https://paperstrange.github.io/IndiaGames/design-studies/visual-identity-2026-12-03/toms-notebook/):** an open white working sheet dominated by expressive black ink. Six scripted states with draft en/ja/zh-Hans; Vivid includes both stories. This is a study, not a new game version: the playable0.2.1 runtime is unchanged. The earlier two-direction gallery remains immutable. [Current handoff](../../handover/toms-notebook.md) · [verification](../../distinct-worlds-2026-12-03/VERIFICATION.md).
+
+Next: Review this distinct material/composition hypothesis, then settle a bounded runtime adoption, revision or rejection with the owner. Keep genuine first-use game observations separate from study navigation and preference. Do not claim runtime integration, physical-device comfort or human approval from the concept checks.
+
 ## Visual composition delivered · December 3
 
 **TN-19: active; runtime selection still pending.** Two directions are available in the [scripted state study](https://paperstrange.github.io/IndiaGames/design-studies/ui-art-2026-12-03/toms-notebook/). [Pinned source](https://github.com/PaperStrange/IndiaGames/blob/1eb5c6a7e2fd9a7973983b8addd1bcea4682c961/docs/gamejam/ui-art-boards-2026-12-03/README.md) · [catalog](../../ui-art-boards-2026-12-03/catalog.json) · [review guide](../../ui-art-boards-2026-12-03/REVIEW-GUIDE.md). These concepts do not replace the current playable game or fresh human observations. Earlier planning entries below retain their dated scope.

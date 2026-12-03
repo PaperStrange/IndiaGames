@@ -1,0 +1,2168 @@
+{
+  "source_files": {
+    "index.html": {
+      "bytes": 20908,
+      "sha256": "a5cf1a3f4ca4c72e144fda05fb74e7c83fb175c461d2a9edba71c6dd933e1e7e"
+    },
+    "design-studies/visual-identity-2026-12-03/index.html": {
+      "bytes": 6221,
+      "sha256": "4ed5c650d537e381088dd32b03bb3fb63a60e70170b4749c1b1cd363770ce5a7"
+    },
+    "design-studies/visual-identity-2026-12-03/styles.css": {
+      "bytes": 3700,
+      "sha256": "01551b2b718ee8041279f6e429773badb81b3c0bcbc413ce5a00285064f56ef6"
+    },
+    "projects/shopkeeper-wilderness-rpg/index.html": {
+      "bytes": 3138,
+      "sha256": "dea0ff887b355ee806ecebdcb3bb22374cfcd32b80b5f810d2a6ab7576d207a1"
+    },
+    "projects/shopkeeper-wilderness-rpg/styles.css": {
+      "bytes": 1792,
+      "sha256": "e956fa3f737c4906df6509229a81d6230e58deb2b8a18a051933885d0700141a"
+    }
+  },
+  "checks": [
+    {
+      "name": "/IndiaGames/design-studies/visual-identity-2026-12-03/normal-320",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bodyWidth": 320,
+      "images": [
+        {
+          "src": "./captures/small-hours.png",
+          "loaded": true,
+          "width": 278,
+          "height": 131.953125,
+          "alt": "Small Hours — scripted visual study. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/keepers-frame.png",
+          "loaded": true,
+          "width": 278,
+          "height": 169.015625,
+          "alt": "Vivid — scripted visual study · two stories. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/thirteenth-bell.png",
+          "loaded": true,
+          "width": 278,
+          "height": 224.671875,
+          "alt": "The Thirteenth Bell — actual development-game capture. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/toms-notebook.png",
+          "loaded": true,
+          "width": 278,
+          "height": 144.515625,
+          "alt": "Tom’s Notebook — scripted visual study. Open the linked experience for readable controls and context."
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to worlds",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#main",
+          "rect": {
+            "width": 1,
+            "height": 1
+          }
+        },
+        {
+          "text": "IndiaGames / design studio",
+          "href": "http://127.0.0.1:39739/IndiaGames/",
+          "rect": {
+            "width": 218.25,
+            "height": 44
+          }
+        },
+        {
+          "text": "Plan & evidence",
+          "href": "https://github.com/PaperStrange/IndiaGames/tree/main/docs/distinct-worlds-2026-12-03",
+          "rect": {
+            "width": 119.125,
+            "height": 44
+          }
+        },
+        {
+          "text": "Small Hours",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#small-hours",
+          "rect": {
+            "width": 136,
+            "height": 46
+          }
+        },
+        {
+          "text": "Vivid",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#keepers-frame",
+          "rect": {
+            "width": 136,
+            "height": 46
+          }
+        },
+        {
+          "text": "Bell",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#thirteenth-bell",
+          "rect": {
+            "width": 136,
+            "height": 46
+          }
+        },
+        {
+          "text": "Notebook",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#toms-notebook",
+          "rect": {
+            "width": 136,
+            "height": 46
+          }
+        },
+        {
+          "text": "Explore the study",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/small-hours/?step=0&lang=en",
+          "rect": {
+            "width": 173.40625,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/small-hours/0.3.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Explore both stories",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/keepers-frame/?step=0&lang=en&story=mara",
+          "rect": {
+            "width": 193.6875,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/keepers-frame/0.3.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Play Bell 0.4.0",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/thirteenth-bell/0.4.0/?mode=contrast",
+          "rect": {
+            "width": 142.5625,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Compare earlier 0.3.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/thirteenth-bell/0.3.1/?mode=contrast",
+          "rect": {
+            "width": 161.734375,
+            "height": 44
+          }
+        },
+        {
+          "text": "Explore the ink study",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/toms-notebook/?step=0&lang=en",
+          "rect": {
+            "width": 202.875,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.2.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/toms-notebook/0.2.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Earlier eight-direction gallery",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/ui-art-2026-12-03/",
+          "rect": {
+            "width": 217.796875,
+            "height": 22
+          }
+        },
+        {
+          "text": "Record a human observation",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/HUMAN-HANDOFF.md",
+          "rect": {
+            "width": 216.921875,
+            "height": 22
+          }
+        },
+        {
+          "text": "Technical checks & asset provenance",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/VERIFICATION.md",
+          "rect": {
+            "width": 275.203125,
+            "height": 22
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "/IndiaGames/design-studies/visual-identity-2026-12-03/text-200-320",
+      "width": 320,
+      "document": 320,
+      "body": 320,
+      "pass": true
+    },
+    {
+      "name": "/IndiaGames/design-studies/visual-identity-2026-12-03/normal-390",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "images": [
+        {
+          "src": "./captures/small-hours.png",
+          "loaded": true,
+          "width": 348,
+          "height": 164.6875,
+          "alt": "Small Hours — scripted visual study. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/keepers-frame.png",
+          "loaded": true,
+          "width": 348,
+          "height": 211.0625,
+          "alt": "Vivid — scripted visual study · two stories. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/thirteenth-bell.png",
+          "loaded": true,
+          "width": 348,
+          "height": 280.734375,
+          "alt": "The Thirteenth Bell — actual development-game capture. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/toms-notebook.png",
+          "loaded": true,
+          "width": 348,
+          "height": 180.40625,
+          "alt": "Tom’s Notebook — scripted visual study. Open the linked experience for readable controls and context."
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to worlds",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#main",
+          "rect": {
+            "width": 1,
+            "height": 1
+          }
+        },
+        {
+          "text": "IndiaGames / design studio",
+          "href": "http://127.0.0.1:39739/IndiaGames/",
+          "rect": {
+            "width": 218.25,
+            "height": 44
+          }
+        },
+        {
+          "text": "Plan & evidence",
+          "href": "https://github.com/PaperStrange/IndiaGames/tree/main/docs/distinct-worlds-2026-12-03",
+          "rect": {
+            "width": 119.125,
+            "height": 44
+          }
+        },
+        {
+          "text": "Small Hours",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#small-hours",
+          "rect": {
+            "width": 171,
+            "height": 46
+          }
+        },
+        {
+          "text": "Vivid",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#keepers-frame",
+          "rect": {
+            "width": 171,
+            "height": 46
+          }
+        },
+        {
+          "text": "Bell",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#thirteenth-bell",
+          "rect": {
+            "width": 171,
+            "height": 46
+          }
+        },
+        {
+          "text": "Notebook",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#toms-notebook",
+          "rect": {
+            "width": 171,
+            "height": 46
+          }
+        },
+        {
+          "text": "Explore the study",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/small-hours/?step=0&lang=en",
+          "rect": {
+            "width": 173.40625,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/small-hours/0.3.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Explore both stories",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/keepers-frame/?step=0&lang=en&story=mara",
+          "rect": {
+            "width": 193.6875,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/keepers-frame/0.3.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Play Bell 0.4.0",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/thirteenth-bell/0.4.0/?mode=contrast",
+          "rect": {
+            "width": 142.5625,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Compare earlier 0.3.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/thirteenth-bell/0.3.1/?mode=contrast",
+          "rect": {
+            "width": 161.734375,
+            "height": 44
+          }
+        },
+        {
+          "text": "Explore the ink study",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/toms-notebook/?step=0&lang=en",
+          "rect": {
+            "width": 202.875,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.2.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/toms-notebook/0.2.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Earlier eight-direction gallery",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/ui-art-2026-12-03/",
+          "rect": {
+            "width": 217.796875,
+            "height": 22
+          }
+        },
+        {
+          "text": "Record a human observation",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/HUMAN-HANDOFF.md",
+          "rect": {
+            "width": 296.015625,
+            "height": 46
+          }
+        },
+        {
+          "text": "Technical checks & asset provenance",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/VERIFICATION.md",
+          "rect": {
+            "width": 342.71875,
+            "height": 46
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "/IndiaGames/design-studies/visual-identity-2026-12-03/keyboard-focus",
+      "pass": true,
+      "focused": [
+        {
+          "text": "Skip to worlds",
+          "visible": true
+        },
+        {
+          "text": "IndiaGames / design studio",
+          "visible": true
+        },
+        {
+          "text": "Plan & evidence",
+          "visible": true
+        },
+        {
+          "text": "Small Hours",
+          "visible": true
+        },
+        {
+          "text": "Vivid",
+          "visible": true
+        },
+        {
+          "text": "Bell",
+          "visible": true
+        },
+        {
+          "text": "Notebook",
+          "visible": true
+        },
+        {
+          "text": "Explore the study",
+          "visible": true
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "visible": true
+        },
+        {
+          "text": "Explore both stories",
+          "visible": true
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "visible": true
+        },
+        {
+          "text": "Play Bell 0.4.0",
+          "visible": true
+        },
+        {
+          "text": "Compare earlier 0.3.1",
+          "visible": true
+        },
+        {
+          "text": "Explore the ink study",
+          "visible": true
+        },
+        {
+          "text": "Play existing 0.2.1",
+          "visible": true
+        },
+        {
+          "text": "Earlier eight-direction gallery",
+          "visible": true
+        },
+        {
+          "text": "Record a human observation",
+          "visible": true
+        },
+        {
+          "text": "Technical checks & asset provenance",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "name": "/IndiaGames/design-studies/visual-identity-2026-12-03/local-links",
+      "links": [
+        {
+          "text": "Skip to worlds",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#main",
+          "exists": true
+        },
+        {
+          "text": "IndiaGames / design studio",
+          "href": "http://127.0.0.1:39739/IndiaGames/",
+          "exists": true
+        },
+        {
+          "text": "Small Hours",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#small-hours",
+          "exists": true
+        },
+        {
+          "text": "Vivid",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#keepers-frame",
+          "exists": true
+        },
+        {
+          "text": "Bell",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#thirteenth-bell",
+          "exists": true
+        },
+        {
+          "text": "Notebook",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#toms-notebook",
+          "exists": true
+        },
+        {
+          "text": "Explore the study",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/small-hours/?step=0&lang=en",
+          "exists": true
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/small-hours/0.3.1/",
+          "exists": true
+        },
+        {
+          "text": "Explore both stories",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/keepers-frame/?step=0&lang=en&story=mara",
+          "exists": true
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/keepers-frame/0.3.1/",
+          "exists": true
+        },
+        {
+          "text": "Play Bell 0.4.0",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/thirteenth-bell/0.4.0/?mode=contrast",
+          "exists": true
+        },
+        {
+          "text": "Compare earlier 0.3.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/thirteenth-bell/0.3.1/?mode=contrast",
+          "exists": true
+        },
+        {
+          "text": "Explore the ink study",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/toms-notebook/?step=0&lang=en",
+          "exists": true
+        },
+        {
+          "text": "Play existing 0.2.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/toms-notebook/0.2.1/",
+          "exists": true
+        },
+        {
+          "text": "Earlier eight-direction gallery",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/ui-art-2026-12-03/",
+          "exists": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "/IndiaGames/design-studies/visual-identity-2026-12-03/text-200-390",
+      "width": 390,
+      "document": 390,
+      "body": 390,
+      "pass": true
+    },
+    {
+      "name": "/IndiaGames/design-studies/visual-identity-2026-12-03/normal-768",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bodyWidth": 768,
+      "images": [
+        {
+          "src": "./captures/small-hours.png",
+          "loaded": true,
+          "width": 328.609375,
+          "height": 155.609375,
+          "alt": "Small Hours — scripted visual study. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/keepers-frame.png",
+          "loaded": true,
+          "width": 328.609375,
+          "height": 199.421875,
+          "alt": "Vivid — scripted visual study · two stories. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/thirteenth-bell.png",
+          "loaded": true,
+          "width": 328.609375,
+          "height": 265.203125,
+          "alt": "The Thirteenth Bell — actual development-game capture. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/toms-notebook.png",
+          "loaded": true,
+          "width": 328.609375,
+          "height": 170.46875,
+          "alt": "Tom’s Notebook — scripted visual study. Open the linked experience for readable controls and context."
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to worlds",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#main",
+          "rect": {
+            "width": 1,
+            "height": 1
+          }
+        },
+        {
+          "text": "IndiaGames / design studio",
+          "href": "http://127.0.0.1:39739/IndiaGames/",
+          "rect": {
+            "width": 218.25,
+            "height": 44
+          }
+        },
+        {
+          "text": "Plan & evidence",
+          "href": "https://github.com/PaperStrange/IndiaGames/tree/main/docs/distinct-worlds-2026-12-03",
+          "rect": {
+            "width": 119.125,
+            "height": 44
+          }
+        },
+        {
+          "text": "Small Hours",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#small-hours",
+          "rect": {
+            "width": 124.84375,
+            "height": 46
+          }
+        },
+        {
+          "text": "Vivid",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#keepers-frame",
+          "rect": {
+            "width": 69.828125,
+            "height": 46
+          }
+        },
+        {
+          "text": "Bell",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#thirteenth-bell",
+          "rect": {
+            "width": 61.6875,
+            "height": 46
+          }
+        },
+        {
+          "text": "Notebook",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#toms-notebook",
+          "rect": {
+            "width": 108.390625,
+            "height": 46
+          }
+        },
+        {
+          "text": "Explore the study",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/small-hours/?step=0&lang=en",
+          "rect": {
+            "width": 173.40625,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/small-hours/0.3.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Explore both stories",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/keepers-frame/?step=0&lang=en&story=mara",
+          "rect": {
+            "width": 193.6875,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/keepers-frame/0.3.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Play Bell 0.4.0",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/thirteenth-bell/0.4.0/?mode=contrast",
+          "rect": {
+            "width": 142.5625,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Compare earlier 0.3.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/thirteenth-bell/0.3.1/?mode=contrast",
+          "rect": {
+            "width": 161.734375,
+            "height": 44
+          }
+        },
+        {
+          "text": "Explore the ink study",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/toms-notebook/?step=0&lang=en",
+          "rect": {
+            "width": 202.875,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.2.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/toms-notebook/0.2.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Earlier eight-direction gallery",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/ui-art-2026-12-03/",
+          "rect": {
+            "width": 217.796875,
+            "height": 22
+          }
+        },
+        {
+          "text": "Record a human observation",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/HUMAN-HANDOFF.md",
+          "rect": {
+            "width": 216.921875,
+            "height": 22
+          }
+        },
+        {
+          "text": "Technical checks & asset provenance",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/VERIFICATION.md",
+          "rect": {
+            "width": 642.890625,
+            "height": 46
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "/IndiaGames/design-studies/visual-identity-2026-12-03/normal-1440",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bodyWidth": 1440,
+      "images": [
+        {
+          "src": "./captures/small-hours.png",
+          "loaded": true,
+          "width": 621,
+          "height": 292.3125,
+          "alt": "Small Hours — scripted visual study. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/keepers-frame.png",
+          "loaded": true,
+          "width": 621,
+          "height": 375.078125,
+          "alt": "Vivid — scripted visual study · two stories. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/thirteenth-bell.png",
+          "loaded": true,
+          "width": 621,
+          "height": 499.40625,
+          "alt": "The Thirteenth Bell — actual development-game capture. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/toms-notebook.png",
+          "loaded": true,
+          "width": 621,
+          "height": 320.359375,
+          "alt": "Tom’s Notebook — scripted visual study. Open the linked experience for readable controls and context."
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to worlds",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#main",
+          "rect": {
+            "width": 1,
+            "height": 1
+          }
+        },
+        {
+          "text": "IndiaGames / design studio",
+          "href": "http://127.0.0.1:39739/IndiaGames/",
+          "rect": {
+            "width": 218.25,
+            "height": 44
+          }
+        },
+        {
+          "text": "Plan & evidence",
+          "href": "https://github.com/PaperStrange/IndiaGames/tree/main/docs/distinct-worlds-2026-12-03",
+          "rect": {
+            "width": 119.125,
+            "height": 44
+          }
+        },
+        {
+          "text": "Small Hours",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#small-hours",
+          "rect": {
+            "width": 124.84375,
+            "height": 46
+          }
+        },
+        {
+          "text": "Vivid",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#keepers-frame",
+          "rect": {
+            "width": 69.828125,
+            "height": 46
+          }
+        },
+        {
+          "text": "Bell",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#thirteenth-bell",
+          "rect": {
+            "width": 61.6875,
+            "height": 46
+          }
+        },
+        {
+          "text": "Notebook",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/#toms-notebook",
+          "rect": {
+            "width": 108.390625,
+            "height": 46
+          }
+        },
+        {
+          "text": "Explore the study",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/small-hours/?step=0&lang=en",
+          "rect": {
+            "width": 173.40625,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/small-hours/0.3.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Explore both stories",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/keepers-frame/?step=0&lang=en&story=mara",
+          "rect": {
+            "width": 193.6875,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/keepers-frame/0.3.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Play Bell 0.4.0",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/thirteenth-bell/0.4.0/?mode=contrast",
+          "rect": {
+            "width": 142.5625,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Compare earlier 0.3.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/thirteenth-bell/0.3.1/?mode=contrast",
+          "rect": {
+            "width": 161.734375,
+            "height": 44
+          }
+        },
+        {
+          "text": "Explore the ink study",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/visual-identity-2026-12-03/toms-notebook/?step=0&lang=en",
+          "rect": {
+            "width": 202.875,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.2.1",
+          "href": "http://127.0.0.1:39739/IndiaGames/development/toms-notebook/0.2.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Earlier eight-direction gallery",
+          "href": "http://127.0.0.1:39739/IndiaGames/design-studies/ui-art-2026-12-03/",
+          "rect": {
+            "width": 217.796875,
+            "height": 22
+          }
+        },
+        {
+          "text": "Record a human observation",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/HUMAN-HANDOFF.md",
+          "rect": {
+            "width": 216.921875,
+            "height": 22
+          }
+        },
+        {
+          "text": "Technical checks & asset provenance",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/VERIFICATION.md",
+          "rect": {
+            "width": 275.203125,
+            "height": 22
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "/design-studies/visual-identity-2026-12-03/normal-320",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bodyWidth": 320,
+      "images": [
+        {
+          "src": "./captures/small-hours.png",
+          "loaded": true,
+          "width": 278,
+          "height": 131.953125,
+          "alt": "Small Hours — scripted visual study. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/keepers-frame.png",
+          "loaded": true,
+          "width": 278,
+          "height": 169.015625,
+          "alt": "Vivid — scripted visual study · two stories. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/thirteenth-bell.png",
+          "loaded": true,
+          "width": 278,
+          "height": 224.671875,
+          "alt": "The Thirteenth Bell — actual development-game capture. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/toms-notebook.png",
+          "loaded": true,
+          "width": 278,
+          "height": 144.515625,
+          "alt": "Tom’s Notebook — scripted visual study. Open the linked experience for readable controls and context."
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to worlds",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#main",
+          "rect": {
+            "width": 1,
+            "height": 1
+          }
+        },
+        {
+          "text": "IndiaGames / design studio",
+          "href": "http://127.0.0.1:39739/",
+          "rect": {
+            "width": 218.25,
+            "height": 44
+          }
+        },
+        {
+          "text": "Plan & evidence",
+          "href": "https://github.com/PaperStrange/IndiaGames/tree/main/docs/distinct-worlds-2026-12-03",
+          "rect": {
+            "width": 119.125,
+            "height": 44
+          }
+        },
+        {
+          "text": "Small Hours",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#small-hours",
+          "rect": {
+            "width": 136,
+            "height": 46
+          }
+        },
+        {
+          "text": "Vivid",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#keepers-frame",
+          "rect": {
+            "width": 136,
+            "height": 46
+          }
+        },
+        {
+          "text": "Bell",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#thirteenth-bell",
+          "rect": {
+            "width": 136,
+            "height": 46
+          }
+        },
+        {
+          "text": "Notebook",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#toms-notebook",
+          "rect": {
+            "width": 136,
+            "height": 46
+          }
+        },
+        {
+          "text": "Explore the study",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/small-hours/?step=0&lang=en",
+          "rect": {
+            "width": 173.40625,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/development/small-hours/0.3.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Explore both stories",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/keepers-frame/?step=0&lang=en&story=mara",
+          "rect": {
+            "width": 193.6875,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/development/keepers-frame/0.3.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Play Bell 0.4.0",
+          "href": "http://127.0.0.1:39739/development/thirteenth-bell/0.4.0/?mode=contrast",
+          "rect": {
+            "width": 142.5625,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Compare earlier 0.3.1",
+          "href": "http://127.0.0.1:39739/development/thirteenth-bell/0.3.1/?mode=contrast",
+          "rect": {
+            "width": 161.734375,
+            "height": 44
+          }
+        },
+        {
+          "text": "Explore the ink study",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/toms-notebook/?step=0&lang=en",
+          "rect": {
+            "width": 202.875,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.2.1",
+          "href": "http://127.0.0.1:39739/development/toms-notebook/0.2.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Earlier eight-direction gallery",
+          "href": "http://127.0.0.1:39739/design-studies/ui-art-2026-12-03/",
+          "rect": {
+            "width": 217.796875,
+            "height": 22
+          }
+        },
+        {
+          "text": "Record a human observation",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/HUMAN-HANDOFF.md",
+          "rect": {
+            "width": 216.921875,
+            "height": 22
+          }
+        },
+        {
+          "text": "Technical checks & asset provenance",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/VERIFICATION.md",
+          "rect": {
+            "width": 275.203125,
+            "height": 22
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "/design-studies/visual-identity-2026-12-03/text-200-320",
+      "width": 320,
+      "document": 320,
+      "body": 320,
+      "pass": true
+    },
+    {
+      "name": "/design-studies/visual-identity-2026-12-03/normal-390",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "images": [
+        {
+          "src": "./captures/small-hours.png",
+          "loaded": true,
+          "width": 348,
+          "height": 164.6875,
+          "alt": "Small Hours — scripted visual study. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/keepers-frame.png",
+          "loaded": true,
+          "width": 348,
+          "height": 211.0625,
+          "alt": "Vivid — scripted visual study · two stories. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/thirteenth-bell.png",
+          "loaded": true,
+          "width": 348,
+          "height": 280.734375,
+          "alt": "The Thirteenth Bell — actual development-game capture. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/toms-notebook.png",
+          "loaded": true,
+          "width": 348,
+          "height": 180.40625,
+          "alt": "Tom’s Notebook — scripted visual study. Open the linked experience for readable controls and context."
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to worlds",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#main",
+          "rect": {
+            "width": 1,
+            "height": 1
+          }
+        },
+        {
+          "text": "IndiaGames / design studio",
+          "href": "http://127.0.0.1:39739/",
+          "rect": {
+            "width": 218.25,
+            "height": 44
+          }
+        },
+        {
+          "text": "Plan & evidence",
+          "href": "https://github.com/PaperStrange/IndiaGames/tree/main/docs/distinct-worlds-2026-12-03",
+          "rect": {
+            "width": 119.125,
+            "height": 44
+          }
+        },
+        {
+          "text": "Small Hours",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#small-hours",
+          "rect": {
+            "width": 171,
+            "height": 46
+          }
+        },
+        {
+          "text": "Vivid",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#keepers-frame",
+          "rect": {
+            "width": 171,
+            "height": 46
+          }
+        },
+        {
+          "text": "Bell",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#thirteenth-bell",
+          "rect": {
+            "width": 171,
+            "height": 46
+          }
+        },
+        {
+          "text": "Notebook",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#toms-notebook",
+          "rect": {
+            "width": 171,
+            "height": 46
+          }
+        },
+        {
+          "text": "Explore the study",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/small-hours/?step=0&lang=en",
+          "rect": {
+            "width": 173.40625,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/development/small-hours/0.3.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Explore both stories",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/keepers-frame/?step=0&lang=en&story=mara",
+          "rect": {
+            "width": 193.6875,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/development/keepers-frame/0.3.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Play Bell 0.4.0",
+          "href": "http://127.0.0.1:39739/development/thirteenth-bell/0.4.0/?mode=contrast",
+          "rect": {
+            "width": 142.5625,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Compare earlier 0.3.1",
+          "href": "http://127.0.0.1:39739/development/thirteenth-bell/0.3.1/?mode=contrast",
+          "rect": {
+            "width": 161.734375,
+            "height": 44
+          }
+        },
+        {
+          "text": "Explore the ink study",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/toms-notebook/?step=0&lang=en",
+          "rect": {
+            "width": 202.875,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.2.1",
+          "href": "http://127.0.0.1:39739/development/toms-notebook/0.2.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Earlier eight-direction gallery",
+          "href": "http://127.0.0.1:39739/design-studies/ui-art-2026-12-03/",
+          "rect": {
+            "width": 217.796875,
+            "height": 22
+          }
+        },
+        {
+          "text": "Record a human observation",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/HUMAN-HANDOFF.md",
+          "rect": {
+            "width": 296.015625,
+            "height": 46
+          }
+        },
+        {
+          "text": "Technical checks & asset provenance",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/VERIFICATION.md",
+          "rect": {
+            "width": 342.71875,
+            "height": 46
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "/design-studies/visual-identity-2026-12-03/keyboard-focus",
+      "pass": true,
+      "focused": [
+        {
+          "text": "Skip to worlds",
+          "visible": true
+        },
+        {
+          "text": "IndiaGames / design studio",
+          "visible": true
+        },
+        {
+          "text": "Plan & evidence",
+          "visible": true
+        },
+        {
+          "text": "Small Hours",
+          "visible": true
+        },
+        {
+          "text": "Vivid",
+          "visible": true
+        },
+        {
+          "text": "Bell",
+          "visible": true
+        },
+        {
+          "text": "Notebook",
+          "visible": true
+        },
+        {
+          "text": "Explore the study",
+          "visible": true
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "visible": true
+        },
+        {
+          "text": "Explore both stories",
+          "visible": true
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "visible": true
+        },
+        {
+          "text": "Play Bell 0.4.0",
+          "visible": true
+        },
+        {
+          "text": "Compare earlier 0.3.1",
+          "visible": true
+        },
+        {
+          "text": "Explore the ink study",
+          "visible": true
+        },
+        {
+          "text": "Play existing 0.2.1",
+          "visible": true
+        },
+        {
+          "text": "Earlier eight-direction gallery",
+          "visible": true
+        },
+        {
+          "text": "Record a human observation",
+          "visible": true
+        },
+        {
+          "text": "Technical checks & asset provenance",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "name": "/design-studies/visual-identity-2026-12-03/local-links",
+      "links": [
+        {
+          "text": "Skip to worlds",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#main",
+          "exists": true
+        },
+        {
+          "text": "IndiaGames / design studio",
+          "href": "http://127.0.0.1:39739/",
+          "exists": true
+        },
+        {
+          "text": "Small Hours",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#small-hours",
+          "exists": true
+        },
+        {
+          "text": "Vivid",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#keepers-frame",
+          "exists": true
+        },
+        {
+          "text": "Bell",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#thirteenth-bell",
+          "exists": true
+        },
+        {
+          "text": "Notebook",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#toms-notebook",
+          "exists": true
+        },
+        {
+          "text": "Explore the study",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/small-hours/?step=0&lang=en",
+          "exists": true
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/development/small-hours/0.3.1/",
+          "exists": true
+        },
+        {
+          "text": "Explore both stories",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/keepers-frame/?step=0&lang=en&story=mara",
+          "exists": true
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/development/keepers-frame/0.3.1/",
+          "exists": true
+        },
+        {
+          "text": "Play Bell 0.4.0",
+          "href": "http://127.0.0.1:39739/development/thirteenth-bell/0.4.0/?mode=contrast",
+          "exists": true
+        },
+        {
+          "text": "Compare earlier 0.3.1",
+          "href": "http://127.0.0.1:39739/development/thirteenth-bell/0.3.1/?mode=contrast",
+          "exists": true
+        },
+        {
+          "text": "Explore the ink study",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/toms-notebook/?step=0&lang=en",
+          "exists": true
+        },
+        {
+          "text": "Play existing 0.2.1",
+          "href": "http://127.0.0.1:39739/development/toms-notebook/0.2.1/",
+          "exists": true
+        },
+        {
+          "text": "Earlier eight-direction gallery",
+          "href": "http://127.0.0.1:39739/design-studies/ui-art-2026-12-03/",
+          "exists": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "/design-studies/visual-identity-2026-12-03/text-200-390",
+      "width": 390,
+      "document": 390,
+      "body": 390,
+      "pass": true
+    },
+    {
+      "name": "/design-studies/visual-identity-2026-12-03/normal-768",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bodyWidth": 768,
+      "images": [
+        {
+          "src": "./captures/small-hours.png",
+          "loaded": true,
+          "width": 328.609375,
+          "height": 155.609375,
+          "alt": "Small Hours — scripted visual study. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/keepers-frame.png",
+          "loaded": true,
+          "width": 328.609375,
+          "height": 199.421875,
+          "alt": "Vivid — scripted visual study · two stories. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/thirteenth-bell.png",
+          "loaded": true,
+          "width": 328.609375,
+          "height": 265.203125,
+          "alt": "The Thirteenth Bell — actual development-game capture. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/toms-notebook.png",
+          "loaded": true,
+          "width": 328.609375,
+          "height": 170.46875,
+          "alt": "Tom’s Notebook — scripted visual study. Open the linked experience for readable controls and context."
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to worlds",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#main",
+          "rect": {
+            "width": 1,
+            "height": 1
+          }
+        },
+        {
+          "text": "IndiaGames / design studio",
+          "href": "http://127.0.0.1:39739/",
+          "rect": {
+            "width": 218.25,
+            "height": 44
+          }
+        },
+        {
+          "text": "Plan & evidence",
+          "href": "https://github.com/PaperStrange/IndiaGames/tree/main/docs/distinct-worlds-2026-12-03",
+          "rect": {
+            "width": 119.125,
+            "height": 44
+          }
+        },
+        {
+          "text": "Small Hours",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#small-hours",
+          "rect": {
+            "width": 124.84375,
+            "height": 46
+          }
+        },
+        {
+          "text": "Vivid",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#keepers-frame",
+          "rect": {
+            "width": 69.828125,
+            "height": 46
+          }
+        },
+        {
+          "text": "Bell",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#thirteenth-bell",
+          "rect": {
+            "width": 61.6875,
+            "height": 46
+          }
+        },
+        {
+          "text": "Notebook",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#toms-notebook",
+          "rect": {
+            "width": 108.390625,
+            "height": 46
+          }
+        },
+        {
+          "text": "Explore the study",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/small-hours/?step=0&lang=en",
+          "rect": {
+            "width": 173.40625,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/development/small-hours/0.3.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Explore both stories",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/keepers-frame/?step=0&lang=en&story=mara",
+          "rect": {
+            "width": 193.6875,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/development/keepers-frame/0.3.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Play Bell 0.4.0",
+          "href": "http://127.0.0.1:39739/development/thirteenth-bell/0.4.0/?mode=contrast",
+          "rect": {
+            "width": 142.5625,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Compare earlier 0.3.1",
+          "href": "http://127.0.0.1:39739/development/thirteenth-bell/0.3.1/?mode=contrast",
+          "rect": {
+            "width": 161.734375,
+            "height": 44
+          }
+        },
+        {
+          "text": "Explore the ink study",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/toms-notebook/?step=0&lang=en",
+          "rect": {
+            "width": 202.875,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.2.1",
+          "href": "http://127.0.0.1:39739/development/toms-notebook/0.2.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Earlier eight-direction gallery",
+          "href": "http://127.0.0.1:39739/design-studies/ui-art-2026-12-03/",
+          "rect": {
+            "width": 217.796875,
+            "height": 22
+          }
+        },
+        {
+          "text": "Record a human observation",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/HUMAN-HANDOFF.md",
+          "rect": {
+            "width": 216.921875,
+            "height": 22
+          }
+        },
+        {
+          "text": "Technical checks & asset provenance",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/VERIFICATION.md",
+          "rect": {
+            "width": 642.890625,
+            "height": 46
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "/design-studies/visual-identity-2026-12-03/normal-1440",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bodyWidth": 1440,
+      "images": [
+        {
+          "src": "./captures/small-hours.png",
+          "loaded": true,
+          "width": 621,
+          "height": 292.3125,
+          "alt": "Small Hours — scripted visual study. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/keepers-frame.png",
+          "loaded": true,
+          "width": 621,
+          "height": 375.078125,
+          "alt": "Vivid — scripted visual study · two stories. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/thirteenth-bell.png",
+          "loaded": true,
+          "width": 621,
+          "height": 499.40625,
+          "alt": "The Thirteenth Bell — actual development-game capture. Open the linked experience for readable controls and context."
+        },
+        {
+          "src": "./captures/toms-notebook.png",
+          "loaded": true,
+          "width": 621,
+          "height": 320.359375,
+          "alt": "Tom’s Notebook — scripted visual study. Open the linked experience for readable controls and context."
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to worlds",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#main",
+          "rect": {
+            "width": 1,
+            "height": 1
+          }
+        },
+        {
+          "text": "IndiaGames / design studio",
+          "href": "http://127.0.0.1:39739/",
+          "rect": {
+            "width": 218.25,
+            "height": 44
+          }
+        },
+        {
+          "text": "Plan & evidence",
+          "href": "https://github.com/PaperStrange/IndiaGames/tree/main/docs/distinct-worlds-2026-12-03",
+          "rect": {
+            "width": 119.125,
+            "height": 44
+          }
+        },
+        {
+          "text": "Small Hours",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#small-hours",
+          "rect": {
+            "width": 124.84375,
+            "height": 46
+          }
+        },
+        {
+          "text": "Vivid",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#keepers-frame",
+          "rect": {
+            "width": 69.828125,
+            "height": 46
+          }
+        },
+        {
+          "text": "Bell",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#thirteenth-bell",
+          "rect": {
+            "width": 61.6875,
+            "height": 46
+          }
+        },
+        {
+          "text": "Notebook",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/#toms-notebook",
+          "rect": {
+            "width": 108.390625,
+            "height": 46
+          }
+        },
+        {
+          "text": "Explore the study",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/small-hours/?step=0&lang=en",
+          "rect": {
+            "width": 173.40625,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/development/small-hours/0.3.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Explore both stories",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/keepers-frame/?step=0&lang=en&story=mara",
+          "rect": {
+            "width": 193.6875,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.3.1",
+          "href": "http://127.0.0.1:39739/development/keepers-frame/0.3.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Play Bell 0.4.0",
+          "href": "http://127.0.0.1:39739/development/thirteenth-bell/0.4.0/?mode=contrast",
+          "rect": {
+            "width": 142.5625,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Compare earlier 0.3.1",
+          "href": "http://127.0.0.1:39739/development/thirteenth-bell/0.3.1/?mode=contrast",
+          "rect": {
+            "width": 161.734375,
+            "height": 44
+          }
+        },
+        {
+          "text": "Explore the ink study",
+          "href": "http://127.0.0.1:39739/design-studies/visual-identity-2026-12-03/toms-notebook/?step=0&lang=en",
+          "rect": {
+            "width": 202.875,
+            "height": 47.59375
+          }
+        },
+        {
+          "text": "Play existing 0.2.1",
+          "href": "http://127.0.0.1:39739/development/toms-notebook/0.2.1/",
+          "rect": {
+            "width": 133.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Earlier eight-direction gallery",
+          "href": "http://127.0.0.1:39739/design-studies/ui-art-2026-12-03/",
+          "rect": {
+            "width": 217.796875,
+            "height": 22
+          }
+        },
+        {
+          "text": "Record a human observation",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/HUMAN-HANDOFF.md",
+          "rect": {
+            "width": 216.921875,
+            "height": 22
+          }
+        },
+        {
+          "text": "Technical checks & asset provenance",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/VERIFICATION.md",
+          "rect": {
+            "width": 275.203125,
+            "height": 22
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "/IndiaGames/projects/shopkeeper-wilderness-rpg/normal-320",
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bodyWidth": 320,
+      "images": [
+        {
+          "src": "./landing.png",
+          "loaded": true,
+          "width": 282,
+          "height": 202.28125,
+          "alt": "Briar and Barter’s existing profession-selection screen, captured on its source branch."
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to overview",
+          "href": "http://127.0.0.1:39739/IndiaGames/projects/shopkeeper-wilderness-rpg/#main",
+          "rect": {
+            "width": 1,
+            "height": 1
+          }
+        },
+        {
+          "text": "IndiaGames / projects",
+          "href": "http://127.0.0.1:39739/IndiaGames/",
+          "rect": {
+            "width": 164.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Source branch",
+          "href": "https://github.com/PaperStrange/IndiaGames/tree/shopkeeper-wilderness-rpg/shopkeeper-wilderness-rpg",
+          "rect": {
+            "width": 108.078125,
+            "height": 44
+          }
+        },
+        {
+          "text": "Capture provenance",
+          "href": "http://127.0.0.1:39739/IndiaGames/projects/shopkeeper-wilderness-rpg/provenance.json",
+          "rect": {
+            "width": 181.8125,
+            "height": 42.046875
+          }
+        },
+        {
+          "text": "Human playtest protocol",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/f563311e99be5dacaefc8d8dcaf5a9b8deb37caf/shopkeeper-wilderness-rpg/docs/PLAYTEST.md",
+          "rect": {
+            "width": 186,
+            "height": 22
+          }
+        },
+        {
+          "text": "Agent handover",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/shopkeeper-wilderness-rpg.md",
+          "rect": {
+            "width": 243.375,
+            "height": 47.59375
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "/IndiaGames/projects/shopkeeper-wilderness-rpg/text-200-320",
+      "width": 320,
+      "document": 320,
+      "body": 320,
+      "pass": true
+    },
+    {
+      "name": "/IndiaGames/projects/shopkeeper-wilderness-rpg/normal-390",
+      "viewport": 390,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "images": [
+        {
+          "src": "./landing.png",
+          "loaded": true,
+          "width": 352,
+          "height": 252.5,
+          "alt": "Briar and Barter’s existing profession-selection screen, captured on its source branch."
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to overview",
+          "href": "http://127.0.0.1:39739/IndiaGames/projects/shopkeeper-wilderness-rpg/#main",
+          "rect": {
+            "width": 1,
+            "height": 1
+          }
+        },
+        {
+          "text": "IndiaGames / projects",
+          "href": "http://127.0.0.1:39739/IndiaGames/",
+          "rect": {
+            "width": 164.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Source branch",
+          "href": "https://github.com/PaperStrange/IndiaGames/tree/shopkeeper-wilderness-rpg/shopkeeper-wilderness-rpg",
+          "rect": {
+            "width": 108.078125,
+            "height": 44
+          }
+        },
+        {
+          "text": "Capture provenance",
+          "href": "http://127.0.0.1:39739/IndiaGames/projects/shopkeeper-wilderness-rpg/provenance.json",
+          "rect": {
+            "width": 136.859375,
+            "height": 19
+          }
+        },
+        {
+          "text": "Human playtest protocol",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/f563311e99be5dacaefc8d8dcaf5a9b8deb37caf/shopkeeper-wilderness-rpg/docs/PLAYTEST.md",
+          "rect": {
+            "width": 186,
+            "height": 22
+          }
+        },
+        {
+          "text": "Agent handover",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/shopkeeper-wilderness-rpg.md",
+          "rect": {
+            "width": 120.625,
+            "height": 22
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "/IndiaGames/projects/shopkeeper-wilderness-rpg/keyboard-focus",
+      "pass": true,
+      "focused": [
+        {
+          "text": "Skip to overview",
+          "visible": true
+        },
+        {
+          "text": "IndiaGames / projects",
+          "visible": true
+        },
+        {
+          "text": "Source branch",
+          "visible": true
+        },
+        {
+          "text": "Capture provenance",
+          "visible": true
+        },
+        {
+          "text": "Human playtest protocol",
+          "visible": true
+        },
+        {
+          "text": "Agent handover",
+          "visible": true
+        }
+      ]
+    },
+    {
+      "name": "/IndiaGames/projects/shopkeeper-wilderness-rpg/local-links",
+      "links": [
+        {
+          "text": "Skip to overview",
+          "href": "http://127.0.0.1:39739/IndiaGames/projects/shopkeeper-wilderness-rpg/#main",
+          "exists": true
+        },
+        {
+          "text": "IndiaGames / projects",
+          "href": "http://127.0.0.1:39739/IndiaGames/",
+          "exists": true
+        },
+        {
+          "text": "Capture provenance",
+          "href": "http://127.0.0.1:39739/IndiaGames/projects/shopkeeper-wilderness-rpg/provenance.json",
+          "exists": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "/IndiaGames/projects/shopkeeper-wilderness-rpg/text-200-390",
+      "width": 390,
+      "document": 390,
+      "body": 390,
+      "pass": true
+    },
+    {
+      "name": "/IndiaGames/projects/shopkeeper-wilderness-rpg/normal-768",
+      "viewport": 768,
+      "scrollWidth": 768,
+      "bodyWidth": 768,
+      "images": [
+        {
+          "src": "./landing.png",
+          "loaded": true,
+          "width": 718,
+          "height": 515.0625,
+          "alt": "Briar and Barter’s existing profession-selection screen, captured on its source branch."
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to overview",
+          "href": "http://127.0.0.1:39739/IndiaGames/projects/shopkeeper-wilderness-rpg/#main",
+          "rect": {
+            "width": 1,
+            "height": 1
+          }
+        },
+        {
+          "text": "IndiaGames / projects",
+          "href": "http://127.0.0.1:39739/IndiaGames/",
+          "rect": {
+            "width": 164.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Source branch",
+          "href": "https://github.com/PaperStrange/IndiaGames/tree/shopkeeper-wilderness-rpg/shopkeeper-wilderness-rpg",
+          "rect": {
+            "width": 108.078125,
+            "height": 44
+          }
+        },
+        {
+          "text": "Capture provenance",
+          "href": "http://127.0.0.1:39739/IndiaGames/projects/shopkeeper-wilderness-rpg/provenance.json",
+          "rect": {
+            "width": 136.859375,
+            "height": 19
+          }
+        },
+        {
+          "text": "Human playtest protocol",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/f563311e99be5dacaefc8d8dcaf5a9b8deb37caf/shopkeeper-wilderness-rpg/docs/PLAYTEST.md",
+          "rect": {
+            "width": 186,
+            "height": 22
+          }
+        },
+        {
+          "text": "Agent handover",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/shopkeeper-wilderness-rpg.md",
+          "rect": {
+            "width": 120.625,
+            "height": 22
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "/IndiaGames/projects/shopkeeper-wilderness-rpg/normal-1440",
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "bodyWidth": 1440,
+      "images": [
+        {
+          "src": "./landing.png",
+          "loaded": true,
+          "width": 1050,
+          "height": 753.21875,
+          "alt": "Briar and Barter’s existing profession-selection screen, captured on its source branch."
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to overview",
+          "href": "http://127.0.0.1:39739/IndiaGames/projects/shopkeeper-wilderness-rpg/#main",
+          "rect": {
+            "width": 1,
+            "height": 1
+          }
+        },
+        {
+          "text": "IndiaGames / projects",
+          "href": "http://127.0.0.1:39739/IndiaGames/",
+          "rect": {
+            "width": 164.890625,
+            "height": 44
+          }
+        },
+        {
+          "text": "Source branch",
+          "href": "https://github.com/PaperStrange/IndiaGames/tree/shopkeeper-wilderness-rpg/shopkeeper-wilderness-rpg",
+          "rect": {
+            "width": 108.078125,
+            "height": 44
+          }
+        },
+        {
+          "text": "Capture provenance",
+          "href": "http://127.0.0.1:39739/IndiaGames/projects/shopkeeper-wilderness-rpg/provenance.json",
+          "rect": {
+            "width": 136.859375,
+            "height": 19
+          }
+        },
+        {
+          "text": "Human playtest protocol",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/f563311e99be5dacaefc8d8dcaf5a9b8deb37caf/shopkeeper-wilderness-rpg/docs/PLAYTEST.md",
+          "rect": {
+            "width": 186,
+            "height": 22
+          }
+        },
+        {
+          "text": "Agent handover",
+          "href": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/handover/shopkeeper-wilderness-rpg.md",
+          "rect": {
+            "width": 120.625,
+            "height": 22
+          }
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "requests": [],
+  "errors": [],
+  "status": "pass"
+}

@@ -1,0 +1,113 @@
+{
+  "status": "pass",
+  "observed_at": "2026-12-03T18:07:05.610572+00:00",
+  "base": "2f6a8ef75c1c807e3f75e8b865a3286d8e7fbe04",
+  "authored_files": 54,
+  "checked_links": 1721,
+  "unique_targets": 524,
+  "pinned_git_targets": 1083,
+  "invariants": [
+    {
+      "name": "old_114_tasks_unchanged",
+      "status": "pass",
+      "detail": {
+        "old_count": 114,
+        "changed_ids": []
+      }
+    },
+    {
+      "name": "same_118_task_ids",
+      "status": "pass",
+      "detail": {
+        "total": 118,
+        "unique": 118
+      }
+    },
+    {
+      "name": "74_done",
+      "status": "pass",
+      "detail": {
+        "done": 74
+      }
+    },
+    {
+      "name": "SH-31_active_not_completed",
+      "status": "pass",
+      "detail": {
+        "lane": "memorable",
+        "status": "active",
+        "human_participants_required": true,
+        "completion_evidence": []
+      }
+    },
+    {
+      "name": "SH-31_dashboard_anchor",
+      "status": "pass",
+      "detail": "Main index links the actual generated task ID"
+    },
+    {
+      "name": "KF-38_active_not_completed",
+      "status": "pass",
+      "detail": {
+        "lane": "vivid",
+        "status": "active",
+        "human_participants_required": true,
+        "completion_evidence": []
+      }
+    },
+    {
+      "name": "KF-38_dashboard_anchor",
+      "status": "pass",
+      "detail": "Main index links the actual generated task ID"
+    },
+    {
+      "name": "TB-30_active_not_completed",
+      "status": "pass",
+      "detail": {
+        "lane": "bell",
+        "status": "active",
+        "human_participants_required": true,
+        "completion_evidence": []
+      }
+    },
+    {
+      "name": "TB-30_dashboard_anchor",
+      "status": "pass",
+      "detail": "Main index links the actual generated task ID"
+    },
+    {
+      "name": "TN-19_active_not_completed",
+      "status": "pass",
+      "detail": {
+        "lane": "notebook",
+        "status": "active",
+        "human_participants_required": true,
+        "completion_evidence": []
+      }
+    },
+    {
+      "name": "TN-19_dashboard_anchor",
+      "status": "pass",
+      "detail": "Main index links the actual generated task ID"
+    },
+    {
+      "name": "generated_authored_task_parity",
+      "status": "pass",
+      "detail": "Generated snapshot matches all authored lane task objects"
+    },
+    {
+      "name": "release_registry_unchanged",
+      "status": "pass",
+      "detail": "No official release row or qualification added"
+    },
+    {
+      "name": "historical_exports_unchanged",
+      "status": "pass",
+      "detail": {
+        "compared": 122,
+        "changed": []
+      }
+    }
+  ],
+  "issues": []
+}

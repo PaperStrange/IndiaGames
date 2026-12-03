@@ -1,5 +1,11 @@
 # The Thirteenth Bell — Mina-route experiment and human handoff
 
+## Distinct worlds follow-up · December 3
+
+**TB-30: active.** **Playable Contrast 0.4.0 development:** an illustrated ultramarine town and event-driven causal motion. The town and immediate stake come first; optional planning detail is disclosed progressively. Drafts are free, commitment costs remain visible, and receipt motion follows actual outcomes. Original remains available, with the documented reduced-motion repair; older0.3.1 stays immutable. [Current handoff](../../handover/thirteenth-bell.md) · [verification](../../distinct-worlds-2026-12-03/VERIFICATION.md).
+
+Next: Observe an uncoached first visit and natural return before showing the solution. Distinguish current state, free plan, town report, eyewitness memory, prepared-but-pending borrowing and resolved outcome. Record physical-device/fluent review separately. Keep or revise the new presentation from those observations; do not mark the wider human-dependent art card complete.
+
 ## Visual composition delivered · December 3
 
 **TB-30: active; runtime selection still pending.** Two directions are available in the [scripted state study](https://paperstrange.github.io/IndiaGames/design-studies/ui-art-2026-12-03/thirteenth-bell/). [Pinned source](https://github.com/PaperStrange/IndiaGames/blob/8cfde431c74ab8882336f80e915f5883c52a5360/docs/gamejam/ui-art-boards-2026-12-03/README.md) · [catalog](../../ui-art-boards-2026-12-03/catalog.json) · [review guide](../../ui-art-boards-2026-12-03/REVIEW-GUIDE.md). These concepts do not replace the current playable game or fresh human observations. Earlier planning entries below retain their dated scope.
