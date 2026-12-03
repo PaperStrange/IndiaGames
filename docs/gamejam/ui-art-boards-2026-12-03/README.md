@@ -77,3 +77,9 @@ Targeted Chromium checks passed **24 combinations / 192 assertions** across two 
 Targeted report SHA256: `8fdbb1ca2df29b7244346c289341ee7287b1746ab82103b4ed3bb85c1dc84d33`.
 
 Current critical-path HTML/CSS/JS totals **47,673 bytes**. `ASSETS.json` hashes were refreshed after this correction. The prior 576-state matrix is historical evidence for the initial commit; independent QA owns the final changed-head matrix. Human, fluent-language, actual zoom, physical-device and assistive-technology observations remain pending.
+
+## Integrated-gallery correction: explicit study icon
+
+Gallery QA observed an implicit `/favicon.ico` request returning 404 because this page had no icon declaration. The HTML head now contains an original, self-contained double-diamond SVG data icon, registered in `ASSETS.json`; no external file is fetched. A fresh Chromium context decoded the explicit 32×32 icon and made only the three expected HTML/CSS/JS requests, with no page/request errors or `/favicon.ico` entry in the local server log. The decode check prompted explicit intrinsic dimensions before the final pass.
+
+The page body, state code, CSS and game source are byte-for-byte unchanged from `f955e694`. Current critical-path size is **48,039 bytes**. Targeted local report SHA256: `7be00773be8edba83977b75ac598d2ea986aff02d5616a65e34907176d04f945`. Full layout evidence can be rebound to these unchanged body/style/script inputs; public publication and human qualifications remain separate.

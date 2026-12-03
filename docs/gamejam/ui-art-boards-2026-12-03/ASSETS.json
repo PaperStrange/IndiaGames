@@ -18,6 +18,16 @@
   },
   "groups": [
     {
+      "id": "vivid-study-icon",
+      "files": [
+        "index.html"
+      ],
+      "master": "head link[rel=icon] inline data SVG",
+      "content": "Original double-diamond motif on cream square, authored for this study",
+      "format": "SVG data URI, 32 by 32 viewBox",
+      "derivation": "Self-contained original vector; no external icon or network dependency"
+    },
+    {
       "id": "vivid-study-shell",
       "files": [
         "index.html",
@@ -84,8 +94,8 @@
   "files": [
     {
       "path": "index.html",
-      "bytes": 4185,
-      "sha256": "ac5e2320959882c5c17093f860ff03478932437c45d3d3e9544453ecdd01fde7",
+      "bytes": 4551,
+      "sha256": "60dc44d5118d03db909b72e23ebf73998a801e1b8a213c308e638b586288fc10",
       "role": "critical-path study source"
     },
     {
@@ -102,12 +112,12 @@
     },
     {
       "path": "README.md",
-      "bytes": 9564,
-      "sha256": "9f1946111f2c0412fd6e9c72f69c32ec202a2afc7f18795317a14aa7b44d1d1f",
+      "bytes": 10525,
+      "sha256": "59c85731245246e2287af54a6e5b35f463679708ff4ff979b55a3700a16e5149",
       "role": "study documentation"
     }
   ],
-  "critical_path_bytes": 47673,
+  "critical_path_bytes": 48039,
   "working_art_budget_bytes": 262144,
   "provenance_limits": [
     "Manifest is not a license for existing unrelated repository artwork.",
