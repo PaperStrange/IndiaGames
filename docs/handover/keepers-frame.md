@@ -1,5 +1,19 @@
 # Vivid — standalone next-agent handover prompt
 
+## Current patch checkpoint · December 2, 2026
+
+Mara’s visitor marker could obscure and intercept a placement button at narrow widths. Its labelled annotation and stage layout now leave controls reachable.
+
+- Current development version: **0.3.1**; [play](https://paperstrange.github.io/IndiaGames/development/keepers-frame/0.3.1/).
+- Canonical branch: `vivid-2.5d-photo-game`; runtime source `22b203de7d708506ad8a94f3ecd3f99795076b99`; reviewed source/evidence head `dc39de8fa3ba175acc067a4c4e09820eee2f2d03`.
+- Export: 16 files, 1473475 bytes; inventory SHA-256 `7629e49e0bdfe7f80ad6395233bf487d2d4fa6ac0608dc9bb556d9e5a2e36c14`.
+- [Source reproduction, commands and checks](https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/docs/gamejam/interaction-repairs-2026-12-02/README.md) · [portable build manifest](../interaction-repairs-2026-12-02/builds/keepers-frame-0.3.1.json) · [independent review and publication record](../interaction-repairs-2026-12-02/README.md).
+- Use the [patch build registry and human handoff](../interaction-repairs-2026-12-02/HUMAN-HANDOFF.md). The previous downloadable packet still identifies older comparison bytes; do not transfer results silently.
+
+Fetch and inspect newer remote changes first. Resume from this checkpoint for current code; use the dated baseline instructions below only when reproducing the previous version. The runtime change is a demonstrated defect repair, not selection of the larger gameplay alternatives. Fresh player observations, fluent en/ja/zh-Hans review, actual devices and independent official approval remain pending. See [PR39](https://github.com/PaperStrange/IndiaGames/pull/39).
+
+## Preserved baseline delivery and research handover
+
 You are continuing **Vivid / Keeper’s Frame**, one game lane in [`PaperStrange/IndiaGames`](https://github.com/PaperStrange/IndiaGames). Read this prompt and the pinned repository evidence before making changes. Do not infer human approval, a deployed route, or current branch state from an earlier success report.
 
 ## Ownership and current identity

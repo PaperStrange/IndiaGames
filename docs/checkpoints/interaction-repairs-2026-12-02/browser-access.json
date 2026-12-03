@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-02T09:43:31.991Z",
+  "url": "https://paperstrange.github.io/IndiaGames/",
+  "browser": "151.0.7922.173",
+  "tlsVerification": true,
+  "outcome": "failed",
+  "error": "page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://paperstrange.github.io/IndiaGames/\nCall log:\n\u001b[2m  - navigating to \"https://paperstrange.github.io/IndiaGames/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+}

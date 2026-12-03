@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "development-preview",
+  "official_release": false,
+  "game": "toms-notebook",
+  "version": "0.2.1",
+  "source_commit": "1e5bfc24a625e2ae71ae1c1a43c72f053577739c",
+  "reviewed_head": "a7382336eb6f749268a71b065e4cf30f0190dbe0",
+  "build_inventory_sha256": "69c231eca8241443af7afa838a375369614b6e6a60fa9810cf68671910a5f58d",
+  "build_files": {
+    "assets/index-B2voMHIf.js": "844e495e0da9adf69ff170d536a5ce20cb15b856556a9a8892150f656d06bb4e",
+    "assets/index-D8-Ke2le.css": "94c2516331489f235f8632215ecfbb957ffdd73bb6ee0eeca9c2df552a7dfa36",
+    "build-info.json": "1aac4f60b42ff6290b500a7f0c06cea7454c3cee3a9d32bb14d29512e4cdeeab",
+    "favicon.svg": "0e9e5cc3f3c34e7256fc146d4e78fbf6148e79d7259f785f3caf7355eda7355d",
+    "fonts/OFL.txt": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b",
+    "fonts/caveat.ttf": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
+    "index.html": "d325080a62930c2cf0544f83b50245825a69780791fa1fa158dd8d669dcc9ff7",
+    "locale-catalog.json": "6c4cf73ffa1be09c7e4697ac2901bb2b889d98469d5f1d37cc4639355b77d683",
+    "materials/leather-alpha-02.webp": "87584839901a314788780e79bc0d8be3b6fec0ab8d43245cb85701ee3253a596",
+    "materials/vellum-alpha-02.webp": "527f3fa49aa6a69a112b4962655ae41b1146e4f05e978811de992aabaf8cf17f"
+  },
+  "build_bytes": 1101108,
+  "public_path": "development/toms-notebook/0.2.1/",
+  "publication_pr": "https://github.com/PaperStrange/IndiaGames/pull/39",
+  "source_inputs_sha256": "f3fe8cb5d11ee0df34b8be873db60e92c72e5c6a1a7b829bdfe5f388cd37418e"
+}

@@ -1,5 +1,19 @@
 # Small Hours — standalone next-agent handover
 
+## Current patch checkpoint · December 2, 2026
+
+A rare synthetic clipboard input could create an SVG that an XML parser rejected. Serialization now removes XML-invalid code points while preserving valid Unicode and the visible writing.
+
+- Current development version: **0.3.1**; [play](https://paperstrange.github.io/IndiaGames/development/small-hours/0.3.1/).
+- Canonical branch: `memorable-moments-game`; runtime source `9e8f4cabd04535ceaa0369ac15098ea852cc0123`; reviewed source/evidence head `86be3df4f1a1f436329dd0b07c22aa7e2707eb8a`.
+- Export: 12 files, 132643 bytes; inventory SHA-256 `1a7390606e524c2e08f707fd9b24cb07d34f48c1a954323e52726ca16c90337b`.
+- [Source reproduction, commands and checks](https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/docs/gamejam/interaction-repairs-2026-12-02/README.md) · [portable build manifest](../interaction-repairs-2026-12-02/builds/small-hours-0.3.1.json) · [independent review and publication record](../interaction-repairs-2026-12-02/README.md).
+- Use the [patch build registry and human handoff](../interaction-repairs-2026-12-02/HUMAN-HANDOFF.md). The previous downloadable packet still identifies older comparison bytes; do not transfer results silently.
+
+Fetch and inspect newer remote changes first. Resume from this checkpoint for current code; use the dated baseline instructions below only when reproducing the previous version. The runtime change is a demonstrated defect repair, not selection of the larger gameplay alternatives. Fresh player observations, fluent en/ja/zh-Hans review, actual devices and independent official approval remain pending. See [PR39](https://github.com/PaperStrange/IndiaGames/pull/39).
+
+## Preserved baseline delivery and research handover
+
 You are continuing **Small Hours / Memorable Moments** in `PaperStrange/IndiaGames`. Work from the repository and the evidence linked here; no previous chat or machine state is required. First inspect the current remote, read repository instructions, and present a bounded iteration plan before implementing new gameplay. Preserve other agents' work and do not force-push, delete branches or overwrite immutable evidence.
 
 ## Exact baseline and ownership

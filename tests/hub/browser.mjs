@@ -16,7 +16,7 @@ const out = resolve(process.env.HUB_EVIDENCE_DIR || join(tmpdir(), 'indiagames-h
 const githubRoot = 'https://github.com/PaperStrange/IndiaGames/';
 const laneIds = ['memorable', 'vivid', 'bell', 'notebook'];
 const gameIds = { memorable: 'small-hours', vivid: 'keepers-frame', bell: 'thirteenth-bell', notebook: 'toms-notebook' };
-const previewVersions = { memorable: '0.3.0', vivid: '0.3.0', bell: '0.3.0', notebook: '0.2.0' };
+const previewVersions = { memorable: '0.3.1', vivid: '0.3.1', bell: '0.3.1', notebook: '0.2.1' };
 const gameFolders = ['small-hours', 'keepers-frame', 'thirteenth-bell', 'toms-notebook'];
 const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const blob = object => execFileSync('git', ['show', object], { cwd: root, maxBuffer: 16 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -109,10 +109,13 @@ async function verifyIdentity(tasks, manifest, presentation, releases) {
   pass('genuine-images', `${report.images.length} displayed assets are byte-identical to pinned game captures/art; total ${imageBytes} bytes. Missing captures are explicitly pending, never substituted as game evidence.`);
   git(['diff', '--exit-code', 'f7bf48fdb2737e685c895190b52b5ab421672753', '--', 'development/toms-notebook/0.1.0', 'data/releases.json']);
   pass('preserved-notebook-baseline', 'Notebook 0.1.0 and official registry remain byte-identical to the pre-redesign main snapshot.');
+  const previousPreviews = ['development/small-hours/0.3.0', 'development/keepers-frame/0.3.0', 'development/thirteenth-bell/0.3.0', 'development/toms-notebook/0.2.0'];
+  git(['diff', '--exit-code', 'd2d8ce7d9b24eb281456d6014e1c8e237b843387', '--', ...previousPreviews, 'docs/next-iteration-2026-12-02/session-pack', 'docs/next-iteration-2026-12-02/human-session-pack.zip']);
+  pass('preserved-comparison-builds-and-session-packet', 'All four previous development previews and the earlier human packet remain byte-identical to PR37 main.');
   assert.deepEqual(manifest.sources.filter(source => source.development_preview_path).map(source => source.lane), laneIds, 'The four-preview milestone requires all four playable routes');
   report.development_previews = [];
   for (const source of manifest.sources.filter(source => source.development_preview_path)) {
-    assert.equal(source.development_version, previewVersions[source.lane], 'December redesign version required');
+    assert.equal(source.development_version, previewVersions[source.lane], 'Current interaction-repair version required');
     const prefix = 'development/' + gameIds[source.lane] + '/';
     assert.ok(source.development_preview_path.startsWith(prefix));
     assert.match(source.development_preview_path.slice(prefix.length), /^\d+\.\d+\.\d+\/$/);
@@ -144,6 +147,10 @@ async function verifyIdentity(tasks, manifest, presentation, releases) {
     assert.equal(catalog.game, gameIds[source.lane]);
     assert.equal(source.development_preview_path, prefix + source.development_version + '/');
     assert.deepEqual([...catalog.locales].sort(), ['en', 'ja', 'zh-Hans'].sort());
+    if (source.lane === 'notebook') {
+      const info = JSON.parse(await readFile(join(directory, 'build-info.json'), 'utf8'));
+      assert.equal(source.development_source_inputs_sha256, info.source_inputs_sha256, 'Current Notebook compiled-input fingerprint must match shipped build-info');
+    }
     report.development_previews.push({ path: source.development_preview_path, source_commit: source.development_source_commit, reviewed_head: source.reviewed_head, files: names.length, build_sha256: source.development_build_sha256 });
   }
   pass('development-preview-identity', `${report.development_previews.length} linked previews match complete inventories, hashes and game catalogs; official registry remains separate.`);
@@ -393,6 +400,24 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       await page.locator('#perspective-filter').selectOption(perspective);
       assert.deepEqual((await allTaskIds(page)).sort(), tasks.tasks.filter(task => task.perspective === perspective).map(task => task.id).sort());
       await page.locator('#clear-filters').click();
+      const uxIds = ['SH-07', 'SH-10', 'KF-06', 'KF-25', 'TB-07', 'TB-09'].sort();
+      const perspectiveOptions = await page.locator('#perspective-filter option').allTextContents();
+      assert.deepEqual(perspectiveOptions.filter(label => label.startsWith('UX')), ['UX & accessibility'], 'One filter must include both authored UX/accessibility labels');
+      for (const label of ['Design / engineering', 'Design / operations', 'Gameplay / interaction / delivery']) {
+        assert.ok(perspectiveOptions.includes(label), 'Other compound disciplines must remain distinct: ' + label);
+      }
+      await page.locator('#perspective-filter').selectOption('UX & accessibility');
+      assert.deepEqual((await allTaskIds(page)).sort(), uxIds, 'The grouped filter must not omit the one differently labelled task');
+      assert.equal(await page.locator('#task-KF-25 .task-perspective').innerText(), 'UX / accessibility', 'The original authored label remains visible');
+      await page.locator('#lane-filter').selectOption('vivid');
+      assert.deepEqual((await allTaskIds(page)).sort(), ['KF-06', 'KF-25']);
+      await page.locator('#lane-filter').selectOption('all');
+      await page.locator('#status-filter').selectOption('blocked_human');
+      assert.deepEqual(await allTaskIds(page), ['SH-10'], 'Grouping still intersects with status');
+      await page.locator('#clear-filters').click();
+      await page.locator('#task-search').fill('UX & accessibility');
+      assert.deepEqual((await allTaskIds(page)).sort(), uxIds, 'The displayed category is also searchable across both authored labels');
+      await page.locator('#clear-filters').click();
       await page.locator('#task-search').fill('SH-17');
       // A dependency search should also expose the downstream task that names this ID.
       assert.deepEqual(await taskIds(page), ['SH-17', 'SH-18']);
@@ -406,7 +431,7 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       const boardShot = id + '-board.jpg';
       await page.screenshot({ path: join(out, boardShot), type: 'jpeg', quality: 78, fullPage: true });
       report.screenshots.push(boardShot);
-      group.checks.push('All authored tasks reachable in 12-row pages; previous/next boundaries, each lane/status/perspective filter, ID/dependency search, empty recovery, and keyboard detail open/close.');
+      group.checks.push('All authored tasks reachable in 12-row pages; previous/next boundaries, lane/status/perspective filters, grouped UX aliases with raw labels retained and lane/status intersections, ID/dependency search, empty recovery, and keyboard detail open/close.');
 
       await page.locator('#overview-link').click();
       await page.locator('#overview-view').waitFor({ state: 'visible' });
@@ -450,6 +475,26 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       group.status = 'pass';
       await context.close(); activePage = null;
     }
+  }
+
+  // Exercise the historical spelling without changing source data. A different
+  // UX discipline must not be swallowed by punctuation-wide normalization.
+  {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+    const page = await context.newPage(); activePage = page; watch(page, 'perspective-alias-fixture');
+    const fixture = structuredClone(tasks);
+    fixture.tasks.find(task => task.id === 'SH-07').perspective = 'UX and accessibility';
+    fixture.tasks.find(task => task.id === 'SH-09').perspective = 'UX / research';
+    await page.route('**/data/tasks.json', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fixture) }));
+    await page.goto(base + '/IndiaGames/#tasks', { waitUntil: 'networkidle' }); await ready(page);
+    assert.deepEqual((await page.locator('#perspective-filter option').allTextContents()).filter(label => label.startsWith('UX')), ['UX & accessibility', 'UX / research']);
+    await page.locator('#perspective-filter').selectOption('UX & accessibility');
+    assert.deepEqual((await allTaskIds(page)).sort(), ['SH-07', 'SH-10', 'KF-06', 'KF-25', 'TB-07', 'TB-09'].sort());
+    assert.equal(await page.locator('#task-SH-07 .task-perspective').innerText(), 'UX and accessibility');
+    await page.locator('#perspective-filter').selectOption('UX / research');
+    assert.deepEqual(await allTaskIds(page), ['SH-09']);
+    report.extra_scenarios.push({ id: 'perspective-alias-fixture', status: 'pass', result: 'Historical and/slash/& accessibility spellings share one category; raw authored labels remain visible and unrelated UX / research stays separate. Synthetic labels, not changes to task records.' });
+    await context.close(); activePage = null;
   }
 
   // A separate context proves a visible loading failure can be recovered without a reload.

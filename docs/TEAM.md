@@ -81,3 +81,7 @@ Remaining Codex allowance is not visible to the agent. If the user reports it be
 ## Dated code-review exception · 4 November 2026
 
 For this readiness and existing-PR batch, the user authorized independent agent code review. The batch record must identify each reviewed head, checks, reviewer findings and actual merge result. This is a dated execution exception, not a standing relaxation of branch protection, code-owner enforcement or the human playtest/release gate. Physical-device evidence and independent human game approval remain required. See [current readiness](iteration-2026-11-04/README.md) and [issue dispositions](iteration-2026-11-04/issues.md).
+
+## Current interaction-repair checkpoint · December 2
+
+Four owning game agents repaired reproduced barriers; independent reviewers checked the exact source/export identities. The coordinator publishes immutable patch previews, four handovers and a version-specific human addendum together. [Sprint record](interaction-repairs-2026-12-02/README.md). Human-observation and substantial-design decisions stay open; no new recruitment or release approval is implied.

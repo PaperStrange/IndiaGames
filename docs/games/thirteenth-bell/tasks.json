@@ -858,5 +858,29 @@
     "authorization_date_utc": "2026-12-02",
     "plan_settled": true,
     "progress_summary": "Unbooked. Participants, facilitator, dates and fresh results remain TBD; no replacement launch date assigned."
+  },
+  {
+    "id": "TB-29",
+    "lane": "bell",
+    "perspective": "Engineering",
+    "priority": "P1",
+    "status": "done",
+    "owner_role": "Game implementation agent + independent reviewer",
+    "title": "Restore Original keyboard focus after actions and map returns",
+    "deliverable": "Immutable 0.3.1 development patch, before/after evidence and updated handover.",
+    "acceptance_criteria": [
+      "Reproduce the baseline defect without treating scripted operation as human evidence.",
+      "Apply the bounded repair and verify relevant regressions, exact source/export identity and independent review.",
+      "Retain previous preview bytes and session identities; record deployment verification in the delivery PR."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/games/thirteenth-bell/TODO.md",
+    "human_participants_required": false,
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/docs/gamejam/interaction-repairs-2026-12-02/README.md",
+      "https://github.com/PaperStrange/IndiaGames/pull/39"
+    ],
+    "focus": "Reproducible interaction repairs before fresh observations",
+    "completion_note": "Original lost keyboard focus after an action or left it on a hidden Continue control. Results and ordinary map returns now receive logical focus. Human-observation tasks remain unchanged."
   }
 ]

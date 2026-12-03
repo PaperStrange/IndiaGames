@@ -1,5 +1,19 @@
 # Agent handover prompt — The Thirteenth Bell
 
+## Current patch checkpoint · December 2, 2026
+
+Original lost keyboard focus after an action or left it on a hidden Continue control. Results and ordinary map returns now receive logical focus.
+
+- Current development version: **0.3.1**; [play](https://paperstrange.github.io/IndiaGames/development/thirteenth-bell/0.3.1/?mode=contrast).
+- Canonical branch: `the-thirteenth-bell`; runtime source `5f05eb7a9d07803c0773b9531359f17d924552e2`; reviewed source/evidence head `5f05eb7a9d07803c0773b9531359f17d924552e2`.
+- Export: 2 files, 309280 bytes; inventory SHA-256 `9131d10bf945bf3945f4d952f5fd6aa9ab5e2c4c772248241a6b0390495a6045`.
+- [Source reproduction, commands and checks](https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/docs/gamejam/interaction-repairs-2026-12-02/README.md) · [portable build manifest](../interaction-repairs-2026-12-02/builds/thirteenth-bell-0.3.1.json) · [independent review and publication record](../interaction-repairs-2026-12-02/README.md).
+- Use the [patch build registry and human handoff](../interaction-repairs-2026-12-02/HUMAN-HANDOFF.md). The previous downloadable packet still identifies older comparison bytes; do not transfer results silently.
+
+Fetch and inspect newer remote changes first. Resume from this checkpoint for current code; use the dated baseline instructions below only when reproducing the previous version. The runtime change is a demonstrated defect repair, not selection of the larger gameplay alternatives. Fresh player observations, fluent en/ja/zh-Hans review, actual devices and independent official approval remain pending. See [PR39](https://github.com/PaperStrange/IndiaGames/pull/39).
+
+## Preserved baseline delivery and research handover
+
 You are continuing **The Thirteenth Bell**, one of four browser-game development previews in `PaperStrange/IndiaGames`. Work on the canonical **`the-thirteenth-bell`** branch. The repository's default **`main`** branch owns the public dashboard and development-preview hosting. **`master`** is the human playtest/release-candidate branch. Keep one game per source branch; do not merge another game's source into Bell.
 
 Repository: https://github.com/PaperStrange/IndiaGames

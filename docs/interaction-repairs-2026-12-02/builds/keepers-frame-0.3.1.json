@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "development-preview",
+  "official_release": false,
+  "game": "keepers-frame",
+  "version": "0.3.1",
+  "source_commit": "22b203de7d708506ad8a94f3ecd3f99795076b99",
+  "reviewed_head": "dc39de8fa3ba175acc067a4c4e09820eee2f2d03",
+  "build_inventory_sha256": "7629e49e0bdfe7f80ad6395233bf487d2d4fa6ac0608dc9bb556d9e5a2e36c14",
+  "build_files": {
+    "art/frame.glb": "f58216181104f2ebb9babd7d6fb536db66b3af178fc472beabdbbfb90bec244a",
+    "art/keeper-portrait.svg": "ce2e5ad30f0c2327d4874cb6d3f51f7d6ea2d94754237b0a5eaa5f4b39a9535f",
+    "art/model-metrics.json": "596f3b694e0782b28602789675e5b034eba841b887e4422aac8a02192f91d63a",
+    "art/postcard.svg": "fc8e7b8152cf01b09506bdc852a7d0ded509d64ac5c355a91e07e66848afefb3",
+    "art/sketch-overlay.svg": "2d1e247b3424e2d35ad6ef7493bdfd9711d5505e881267b4f4238c6985f901a9",
+    "art/sketch-underlay.svg": "9b489cddd713563f5a6a4f17856d6b8fb7cc996d84c32786718bc7d607d40b25",
+    "art/workbench.glb": "0da0115735a527aa6afb2276dceb58754a5fdd5118206ee94c4ae830cbc24446",
+    "assets/index-lS6lexcG.js": "76f5812883de4d805c1cb15d9982252041e5882ec5f394149c35b7b3ecf83abf",
+    "assets/index-zctywr6H.css": "4497eba854e2bfdfc6dfa13e0d55fa7a05e8cc855ac783c5cefeab12b1675d4a",
+    "assets/iona-D7lTqJom.js": "5d2110efefcfc93c5ee0b7dd0eb8167363d73241782775cbb9cfd8820e91734c",
+    "assets/mara-DIQd6zFQ.js": "dd3b9e9e9b05a6e2480e32aa4fd8dea8873833057c7c4e7343dae013d238df8d",
+    "assets/world-BIfCt15a.js": "b6841fa12456a7ac9910e56100638b63ef8f399398b912852ee4c88f4d3f6719",
+    "index.html": "04da1e16de71e445dfc3ef6d19c68b6bf87a4645fbd68cec6441810bf57f8a09",
+    "locale-catalog.json": "8db1450962f1041c21963f9ec3aad4e31c0bff8e0458423a1da542b197b5a34a",
+    "story-catalog.json": "9601df80b68200929123c4fdaf2cdbf44526253d6c7889f8c480006b00db2854",
+    "third-party-notices.txt": "b9229f490630a80cb4968dea0483aea95706b1e8dd5645ece366a7cea3c4f560"
+  },
+  "build_bytes": 1473475,
+  "public_path": "development/keepers-frame/0.3.1/",
+  "publication_pr": "https://github.com/PaperStrange/IndiaGames/pull/39"
+}
