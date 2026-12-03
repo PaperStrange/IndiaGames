@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Two scripted visual directions for The Thirteenth Bell. A design study, not a game build.">
+  <link rel="icon" href="data:,">
+  <title>The Thirteenth Bell · Visual state study</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="board.js" defer></script>
+</head>
+<body data-direction="a">
+  <a class="skip-link" href="#state-title" data-copy="skip">Skip to the current state</a>
+  <header class="site-header">
+    <a class="home-link" href="https://paperstrange.github.io/IndiaGames/" data-copy="dashboard">Game studio</a>
+    <p class="study-label" data-copy="study">Design study / scripted states / not a game build</p>
+    <label class="language-label"><span data-copy="language">Language</span>
+      <select id="language"><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh-Hans" lang="zh-Hans">简体中文</option></select>
+    </label>
+  </header>
+  <main>
+    <section class="introduction" aria-labelledby="page-title">
+      <div><p class="eyebrow" data-copy="series">Bellweather / one crossing / two visual directions</p>
+        <h1 id="page-title" data-copy="title">The Thirteenth Bell</h1>
+        <p class="lead" data-copy="premise">One crate of redflowers. A town that repeats. What will you do with what you witnessed?</p>
+      </div>
+      <a class="real-preview" href="https://paperstrange.github.io/IndiaGames/development/thirteenth-bell/0.3.1/?mode=contrast" data-copy="play">Play the real preview · 0.3.1 ↗</a>
+    </section>
+    <section class="comparison-controls" aria-labelledby="comparison-title">
+      <h2 id="comparison-title" class="sr-only" data-copy="compare">Compare visual directions</h2>
+      <div class="directions">
+        <button type="button" id="direction-a" aria-pressed="true"><span class="direction-letter">A</span><span><strong data-copy="directionA">Town instrument</strong><small data-copy="directionAHint">Keep plan, cost and commitment together.</small></span></button>
+        <button type="button" id="direction-b" aria-pressed="false"><span class="direction-letter">B</span><span><strong data-copy="directionB">Witnessed crossing</strong><small data-copy="directionBHint">Read the change through the place.</small></span></button>
+      </div>
+      <p class="comparison-note" data-copy="comparisonNote">Same six facts and costs. Different visual hierarchy. Neither direction is selected.</p>
+    </section>
+    <nav id="state-navigation" class="state-navigation" aria-label="Scripted states"></nav>
+    <section class="state-heading" aria-labelledby="state-title">
+      <div class="state-number" aria-hidden="true" id="state-number">01</div>
+      <div><p id="state-tag" class="eyebrow"></p><h2 id="state-title" tabindex="-1"></h2><p id="state-description"></p></div>
+    </section>
+    <section id="scene" aria-labelledby="state-title"></section>
+    <div class="journey-controls">
+      <button type="button" id="previous-state" data-copy="previous">← Previous state</button>
+      <p id="position" aria-live="polite" aria-atomic="true"></p>
+      <button type="button" id="next-state" data-copy="next">Next state →</button>
+    </div>
+    <aside class="scope-note"><strong data-copy="scopeTitle">What this board does</strong><p data-copy="scope">Navigation changes an authored diagram. It does not commit a game action, simulate a crossing or save progress. The real game resolves an ordinary visit and its consequence together; panels 4 and 5 separate those facts for inspection.</p></aside>
+  </main>
+  <footer>
+    <p data-copy="baseline">Concept v1 · Contrast baseline 0.3.1 · English / Japanese / Simplified Chinese are draft study translations.</p>
+    <p data-copy="limits">Source and art inspection only. No human appeal, fluent-language or physical-device approval is claimed. Original mode and all playable versions remain unchanged.</p>
+    <div><a href="README.md" data-copy="plan">Plan and source semantics</a><a href="ASSETS.json" data-copy="assets">Asset provenance</a></div>
+  </footer>
+  <noscript><p>This design study needs JavaScript for scripted navigation. / このデザイン資料の操作には JavaScript が必要です。 / 此设计研究需要 JavaScript 才能切换预设状态。</p></noscript>
+</body>
+</html>
