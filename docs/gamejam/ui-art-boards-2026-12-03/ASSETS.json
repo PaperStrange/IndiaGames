@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "study": "notebook-ui-art-state-boards",
+  "date_utc": "2026-12-03",
+  "kind": "scripted_design_concepts_not_gameplay_capture",
+  "source_baseline": "a7382336eb6f749268a71b065e4cf30f0190dbe0",
+  "runtime_baseline": "1e5bfc24a625e2ae71ae1c1a43c72f053577739c",
+  "game_version": "0.2.1",
+  "files": {
+    "index.html": {
+      "bytes": 5771,
+      "sha256": "f96bb933e7210fa16a4a12f844b324c92f3cbd70ecb49d45a43ecd7be5b30a13"
+    },
+    "styles.css": {
+      "bytes": 11229,
+      "sha256": "dbc57c1de4e3627218cc811bb958652b055bf39f03badd827198ddea3193ebc5"
+    },
+    "board.js": {
+      "bytes": 27355,
+      "sha256": "abbcea9314711fc880d2ad5be59fa8174bc0a1ffd5fdff39b5b4226ca8216f17"
+    }
+  },
+  "critical_path_bytes": 44355,
+  "budget_note": "Below the provisional 256 KiB added critical-path-art working budget; count includes HTML/CSS/JS, not measured network compression or device cost.",
+  "resources": [
+    {
+      "id": "notebook-board-geometric-scene",
+      "kind": "agent_authored_inline_svg",
+      "container": "board.js",
+      "role": "Water/seed/blot, example ink and static response/contact/revision in two concept compositions",
+      "source": "New CSS/SVG code authored for this study by Codex agent boards_notebook; existing game semantics cited in README. No image generation tool or external image used.",
+      "dimensions": "Scene viewBox 0 0 840 430; world coordinates preserve source start/goal/blot; static illustrated route, not recorded grid animation.",
+      "rights_status": "project_authored_for_authorized_project_study; no new external reuse license granted",
+      "editable_master": "board.js drawing() and sceneMarkup()",
+      "owner_role": "Notebook UI/art agent; project custodian assignment pending",
+      "locales": [
+        "en",
+        "ja",
+        "zh-Hans"
+      ],
+      "accessibility": "Decorative SVG does not intercept input; scene description and full state explanation are localized HTML; failure ring/cross and labels supplement color. No animation."
+    },
+    {
+      "id": "notebook-board-surface-layout",
+      "kind": "agent_authored_css",
+      "container": "styles.css",
+      "role": "A: one botanical field sheet. B: conservation workbench with separate reference and current sheets.",
+      "source": "Original CSS gradients, rules and layout; no raster texture or font media.",
+      "rights_status": "project_authored_for_authorized_project_study; no new external reuse license granted",
+      "editable_master": "styles.css",
+      "owner_role": "Notebook UI/art agent; project custodian assignment pending",
+      "accessibility": "Responsive composition, wrapping controls, relative text sizes and visible focus; reduced motion remains static."
+    },
+    {
+      "id": "notebook-board-tab-icon",
+      "kind": "agent_authored_inline_svg",
+      "container": "index.html",
+      "role": "Small geometric botanical tab icon",
+      "dimensions": "viewBox 0 0 32 32",
+      "source": "New inline SVG data URL authored for this study",
+      "rights_status": "project_authored_for_authorized_project_study; no new external reuse license granted",
+      "editable_master": "index.html icon link"
+    },
+    {
+      "id": "notebook-board-system-type",
+      "kind": "system_font_stack_not_bundled",
+      "container": "styles.css",
+      "role": "Readable Latin/Japanese/Simplified Chinese labels and serif headings",
+      "source": "Fonts resolved from each browser/operating system; no font files redistributed",
+      "rights_status": "not_bundled; no font embedding license inferred",
+      "bytes": null,
+      "sha256": null,
+      "accessibility": "Actual OS glyph availability, language fluency and reading comfort remain human/device checks."
+    }
+  ],
+  "exclusions": [
+    "Existing large vellum/leather textures and Caveat font are not imported.",
+    "No reference movie, portrait, competitor capture, human text or stock art is redistributed.",
+    "No gameplay runtime or state is imported; no user input is saved."
+  ],
+  "human_validation": "pending",
+  "direction_selection": "pending",
+  "publication": "coordinator_pending"
+}
