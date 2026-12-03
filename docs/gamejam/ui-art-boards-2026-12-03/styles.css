@@ -5,3 +5,5 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 .state-strip button span{min-width:0}
+#state-title{scroll-margin-top:24px}
+#state-title:focus{outline:3px solid #ba4b29;outline-offset:6px}

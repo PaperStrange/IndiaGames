@@ -84,30 +84,30 @@
   "files": [
     {
       "path": "index.html",
-      "bytes": 4171,
-      "sha256": "b0c1f85d58589e29d1d9e1b01941a74aa56fc8e54fed2f1580259d0bbd689bc0",
+      "bytes": 4185,
+      "sha256": "ac5e2320959882c5c17093f860ff03478932437c45d3d3e9544453ecdd01fde7",
       "role": "critical-path study source"
     },
     {
       "path": "styles.css",
-      "bytes": 9169,
-      "sha256": "51b411a3d5f053f503cc0f59d21fe8e26c27bc0654dd65ce45ade5e30d121a42",
+      "bytes": 9271,
+      "sha256": "54a86ac66465981fa67d21d9b787223d1ca81f705e633cae4923530f8c4aaf69",
       "role": "critical-path study source"
     },
     {
       "path": "board.js",
-      "bytes": 33760,
-      "sha256": "4aa194f09422606fb7a09993d538a3a1d8cd2faff083e96bfb2d0a2d204e40d8",
+      "bytes": 34217,
+      "sha256": "7c7d7bb20c3773b170ce99e626eff3f9e175f022fb9d9a30cc3d8f37683133e5",
       "role": "critical-path study source"
     },
     {
       "path": "README.md",
-      "bytes": 7703,
-      "sha256": "5b3c10d6e5ece3c880a2c41c9b9fe577a24b2e1ed82094d4bdfd57e8c6c4245a",
+      "bytes": 9564,
+      "sha256": "9f1946111f2c0412fd6e9c72f69c32ec202a2afc7f18795317a14aa7b44d1d1f",
       "role": "study documentation"
     }
   ],
-  "critical_path_bytes": 47100,
+  "critical_path_bytes": 47673,
   "working_art_budget_bytes": 262144,
   "provenance_limits": [
     "Manifest is not a license for existing unrelated repository artwork.",

@@ -47,11 +47,11 @@ Planned checks: syntax; every state/story/direction/locale; 320/390/768/1440px g
 
 Publication is owned by the main-branch coordinator. This directory is not public until exact Pages verification; the real game remains [Vivid 0.3.1](https://paperstrange.github.io/IndiaGames/development/keepers-frame/0.3.1/).
 
-## Implementation and local check result
+## Initial implementation and local check result
 
 The two complete authored directions are implemented for both stories. The six-state navigation, draft languages and native selectors use the same text data in A/B; only composition and illustration differ. Art remains noninteractive and all state explanations are live HTML. The current game's source/export files have no diff from the pinned baseline.
 
-| Local check on the final study files | Observed result |
+| Local check at initial study commit `a3c67f6` | Observed result |
 | --- | --- |
 | JavaScript syntax | `node --check board.js` passed |
 | Layout/navigation matrix | **576 measured states passed**: 2 stories × 2 directions × 3 locales × 4 viewport widths × normal/doubled computed text × 6 states; no page overflow, measured paragraph/control overflow or sub-44px control heights |
@@ -64,3 +64,16 @@ The final local report used Chromium `151.0.7922.173`; SHA256 `e75ebed2eb6e5d762
 Retained failures: an initial text-scaling harness compounded inherited sizes after rerender, so that run was rejected. After correcting the harness, fixed-column navigation overflowed with enlarged English labels. Text-relative auto-fitting columns resolved that demonstrated issue. A later pass overlapped a header-localization edit and was discarded; the final run above used frozen files in a fresh browser. No failed/intermediate pass is counted as acceptance.
 
 Reading comfort is still unknown. Narrow screens require vertical scrolling, and small static figures remain illustrative rather than independently readable controls. Doubled computed fonts are not actual browser zoom. These measurements do not establish physical device performance, screen-reader usability, fluent translations, motivation, preference or enjoyment. The study has not selected either direction for the game.
+
+
+## Independent-review correction: focus at the first and last states
+
+The independent reviewer found a case the initial local suite missed: pressing Enter on Next from step 4 to 5 disabled the focused button, leaving focus on the page body. Previous from step 1 to 0 had the same problem. Initial checks tested non-boundary activation and disabled boundaries separately, so they did not establish this transition.
+
+The narrow correction remembers the active control before rendering. Only when that Previous/Next control becomes disabled does focus move to the new state heading, which has a visible outline and scrolls into view. Direction, language, story and numbered-state controls retain their own focus. No scenario, illustration, locale text, game source or release rule changes.
+
+Targeted Chromium checks passed **24 combinations / 192 assertions** across two viewport widths (320/1440), both stories, both directions and all three locales. They exercise both boundary transitions, visible heading focus, subsequent Tab order, and selector/direction/numbered-step focus preservation. Zero page or request errors. The checks wait for native focus scrolling to settle before measuring visibility; an immediate measurement of the next Tab target was premature. A stale local server returned an empty response before a fresh local server was used; that attempt supplies no acceptance evidence.
+
+Targeted report SHA256: `8fdbb1ca2df29b7244346c289341ee7287b1746ab82103b4ed3bb85c1dc84d33`.
+
+Current critical-path HTML/CSS/JS totals **47,673 bytes**. `ASSETS.json` hashes were refreshed after this correction. The prior 576-state matrix is historical evidence for the initial commit; independent QA owns the final changed-head matrix. Human, fluent-language, actual zoom, physical-device and assistive-technology observations remain pending.

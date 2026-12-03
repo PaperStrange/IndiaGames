@@ -103,6 +103,7 @@ function renderScene(copy,entry) {
   return `<article class="working ${state.story}">${caption}<div class="surface-layout"><div class="surface-art"><p class="instrument-label">${esc(copy.instrument[state.story])}</p><div class="art-window">${art}</div><div class="signal-band">${band}</div></div><section class="surface-ledger" aria-label="${esc(copy.ledger)}"><h3 class="ledger-title">${esc(copy.ledger)}</h3><dl><div class="ledger-row"><dt>${esc(copy.intention)}</dt><dd>${esc(intention)}</dd></div><div class="ledger-row"><dt>${esc(copy.actual)}</dt><dd>${esc(actual)}</dd></div><div class="ledger-row next"><dt>${esc(copy.cue)}</dt><dd>${esc(cue)}</dd></div></dl></section></div></article>`;
 }
 function render() {
+  const previouslyFocused = document.activeElement;
   const copy=COPY[state.lang], entry=copy[state.story][state.step];
   document.documentElement.lang=state.lang;
   $('dashboard-link').setAttribute('aria-label',copy.dashboard);
@@ -117,6 +118,12 @@ function render() {
   $('actor-label').textContent=copy.actors[state.story]; $('state-title').textContent=entry[0]; $('state-description').textContent=entry[1]; $('scene').innerHTML=renderScene(copy,entry);
   $('previous-state').disabled=state.step===0; $('next-state').disabled=state.step===5; $('progress').textContent=`${state.step+1} / 6`;
   const query=new URLSearchParams({direction:state.direction,step:String(state.step),lang:state.lang,story:state.story});history.replaceState(null,'',`${location.pathname}?${query}`);
+  // A disabled boundary button cannot retain keyboard focus. Move to the new
+  // state heading only in that case; selectors and numbered steps keep focus.
+  if ((previouslyFocused === $('previous-state') || previouslyFocused === $('next-state')) && previouslyFocused.disabled) {
+    $('state-title').focus({preventScroll:true});
+    $('state-title').scrollIntoView({block:'start',behavior:'auto'});
+  }
 }
 $('direction-a').addEventListener('click',()=>{state.direction='a';render();});
 $('direction-b').addEventListener('click',()=>{state.direction='b';render();});
