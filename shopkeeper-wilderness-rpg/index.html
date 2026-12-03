@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193d34">
+  <meta name="description" content="A little shop. A wild world. A turn-based merchant adventure in Briar Hollow.">
+  <title>Briar &amp; Barter · A merchant's adventure</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to game</a>
+  <div id="app"></div>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <button class="dialog-close" data-close="help-dialog" aria-label="Close field guide">×</button>
+    <p class="eyebrow">The merchant's field guide</p><h2 id="help-title">A little courage.<br>A good eye for a bargain.</h2>
+    <ol class="guide-steps"><li><strong>Read the town.</strong> Today's demand tells you what villagers will pay more for. Prepare equipment and pack healing supplies before leaving.</li><li><strong>Choose your trail.</strong> Gather safely, battle for better finds, or explore a curious event. You can return between encounters. Your pack has limited room.</li><li><strong>Read your opponent.</strong> Each turn gives you 2 action points. Attack and Guard cost 1; your profession skill costs 2. Enemy intentions show what happens when you End Turn.</li><li><strong>Bring it home.</strong> Returning banks your haul. Defeat loses carried goods and temporary boons; your shop, coins, and purchased equipment remain.</li><li><strong>Make your living.</strong> Stock three displays, set prices, and serve six customers. Use earnings for equipment or a bigger pack.</li></ol>
+    <div class="note"><strong>Your goal</strong><p>Earn 150 coins in total sales and bring home the Briar Guardian's seed. The guardian appears after the third clearing, from day three onward. Take as many days as you need.</p></div>
+    <p class="small">Mouse, keyboard, and touch work throughout. Tab moves between controls; Enter or Space activates a button. In battle, 1 attacks the selected enemy, 2 guards, 3 uses your skill, and E ends your turn. Press ? for this guide.</p>
+    <p class="small">Progress saves in this browser after each action. Clearing browser data clears your save. This is a development demo; playtime and enjoyment are still being tested.</p>
+    <button class="btn primary" data-close="help-dialog">Back to the adventure</button>
+  </dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <p class="eyebrow">A fresh beginning</p><h2 id="reset-title">Start a new shop?</h2><p>This replaces the adventure saved in this browser. Your current stock, gold, and progress will be cleared.</p>
+    <div class="button-row"><button class="btn ghost" data-close="reset-dialog">Keep my shop</button><button class="btn danger" id="confirm-reset">Start again</button></div>
+  </dialog>
+  <noscript><main class="noscript"><h1>Briar &amp; Barter</h1><p>This browser game needs JavaScript enabled to run.</p></main></noscript>
+</body>
+</html>

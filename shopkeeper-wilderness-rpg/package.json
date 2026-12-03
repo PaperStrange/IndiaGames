@@ -1,0 +1,11 @@
+{
+  "name": "briar-and-barter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-isolation=none tests/*.test.mjs",
+    "check": "node --check src/app.js && node --check src/engine.js && node --check src/content.js",
+    "serve": "python3 scripts/serve.py --port 3000 --host 0.0.0.0"
+  }
+}

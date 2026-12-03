@@ -1,0 +1,103 @@
+{
+  "project": "Briar & Barter",
+  "branch": "shopkeeper-wilderness-rpg",
+  "base_commit": "90fe179418e7",
+  "approved_on": "2026-12-03",
+  "updated_on": "2026-12-03",
+  "audience": "owner-only private development demo",
+  "status_note": "Implementation and local browser verification complete; owner-only portal configured and backing game serving. Git upload result is recorded in the delivery chat after push.",
+  "tasks": [
+    {
+      "id": "BB01",
+      "title": "Create standalone branch and persist approved plan and research",
+      "status": "completed",
+      "owner": "root + research",
+      "acceptance": [
+        "Branch is based on refreshed origin/main and work stays in the isolated game folder.",
+        "PLAN, RESEARCH, ART-DIRECTION, PLAYTEST, and this ledger accompany the source.",
+        "Research distinguishes two hands-on browser endpoints from source-only titles and sampled footage."
+      ],
+      "evidence": [
+        "docs/PLAN.md",
+        "docs/RESEARCH.md",
+        "docs/ART-DIRECTION.md",
+        "docs/PLAYTEST.md"
+      ]
+    },
+    {
+      "id": "BB02",
+      "title": "Implement the complete shop and expedition systems",
+      "status": "completed",
+      "owner": "systems + root",
+      "acceptance": [
+        "Three professions, seeded routes, two-AP command battles, six boons, six gear pieces, and three displays form a complete loop.",
+        "Defeat loses haul and boons only; safe return banks once; recovery and both victory goals work.",
+        "Versioned validated saves and stale-action protection preserve coherent state."
+      ],
+      "evidence": [
+        "docs/CONTRACT.md",
+        "docs/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "BB03",
+      "title": "Deliver original illustrated art and desktop/tablet interface",
+      "status": "completed",
+      "owner": "illustration + root",
+      "acceptance": [
+        "Original bright fantasy assets support counter encounters, route decisions, and battle intentions.",
+        "Mouse, keyboard, and touch actions have stable targets, clear outcomes, and readable layouts.",
+        "Research images are excluded from runtime assets and provenance is recorded."
+      ],
+      "evidence": [
+        "docs/ART-DIRECTION.md",
+        "docs/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "BB04",
+      "title": "Verify rules, saves, complete journeys, and visual interaction",
+      "status": "completed",
+      "owner": "QA + root",
+      "acceptance": [
+        "Meaningful rule tests cover conservation, prices, consumption, seeds, gear, duplicate actions, return, defeat, and saves.",
+        "Each profession completes a journey; recovery, rejection, full-pack, and victory scenarios are exercised.",
+        "Desktop/tablet browser evidence and limitations are recorded without inventing human playtests."
+      ],
+      "evidence": [
+        "docs/PLAYTEST.md",
+        "docs/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "BB05",
+      "title": "Verify owner-only online preview",
+      "status": "configured_and_serving",
+      "owner": "root",
+      "acceptance": [
+        "Server responds on 0.0.0.0:3000 at /shopkeeper-wilderness-rpg/.",
+        "An authenticated HTTP preview for port 3000 is configured and its exact returned URL is tested.",
+        "Access remains private to the owner; no public publication substitutes for a missing portal."
+      ],
+      "evidence": [
+        "docs/VERIFICATION.md"
+      ],
+      "dependency": "Owner enabled HTTP preview port 3000; backing app responds. Authenticated owner playback has not been observed."
+    },
+    {
+      "id": "BB06",
+      "title": "Commit and push code, approved plan, and evidence",
+      "status": "ready_to_push",
+      "owner": "root",
+      "acceptance": [
+        "Commit the isolated implementation, approved plan, research, art record, verification results, and task ledger.",
+        "Push the standalone branch and report the actual revision and result.",
+        "Deliver the private preview status and distinguish technical completion from unrun human validation."
+      ],
+      "evidence": [
+        "docs/PLAN.md",
+        "docs/VERIFICATION.md"
+      ]
+    }
+  ]
+}
