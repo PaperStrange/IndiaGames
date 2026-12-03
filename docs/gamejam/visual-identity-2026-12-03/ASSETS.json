@@ -96,8 +96,8 @@
     },
     {
       "path": "styles.css",
-      "bytes": 7530,
-      "sha256": "7b25177a254530121bc7c2ce36bbea39ecedb05f3d51485d5e8601a011207d04",
+      "bytes": 7561,
+      "sha256": "7244493a49e2ad19567f1e9f7bf43b0b1835376e6a6cbde0784ae36bd8e412ee",
       "critical_path": true
     },
     {
@@ -108,12 +108,12 @@
     },
     {
       "path": "README.md",
-      "bytes": 8208,
-      "sha256": "e0ba5b0c2926bc25395026aa462735ffec435de19be5c18f809f1e8517bef447",
+      "bytes": 9192,
+      "sha256": "5588d137cf1b56443bb02af72c28dfbcf42683106ea2de9150e525cd8e55125e",
       "critical_path": false
     }
   ],
-  "critical_path_bytes": 48463,
+  "critical_path_bytes": 48494,
   "scope_limits": [
     "Scripted illustration, not game runtime or player session",
     "One unvalidated visual hypothesis, no selected human preference",
