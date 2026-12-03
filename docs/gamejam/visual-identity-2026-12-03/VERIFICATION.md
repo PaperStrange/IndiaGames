@@ -1,5 +1,13 @@
 # Verification at allowance stop
 
+## Resumed delivery verification · December 3
+
+The owner resumed PR43. The coordinator completed the remaining final chronology-label check by native controls in English, Japanese and Simplified Chinese: first witnessed blockage, midnight, next-loop ordinary preparation, safe witnessed receipt and continuation. All3 passed with zero browser errors. Two isolated builds reproduce the final88da8f9c HTML and unchanged locale catalog from runtime commit `d6fb104a956d532084b74015e9b9e06316af1f7d`. No runtime files changed during this completion.
+
+[Final check](checks/final-heading-and-capture-check.json), [source/build identity](checks/resumed-build-identity.json) and [actual capture inventory](checks/final-captures.json) bind the evidence. The first resumed harness used a nonexistent caption selector; that failed receipt is retained privately, and correcting the selector required no game change. The earlier independent17-scenario/3-motion review remains bound to40d0f346; today's narrow final check is coordinator verification, not a new independent-agent approval. Agent workers could not restart because their configured model was unsupported.
+
+Publication is handled by [PR43](https://github.com/PaperStrange/IndiaGames/pull/43). Source checks and captures do not themselves establish public deployment. Human comprehension, fluent review, actual devices and official release remain pending. The earlier stop record below is historical.
+
 This is a development checkpoint, not public0.4.0, human evidence or release approval. All browser work is informed agent/native-control automation in Chromium151.0.7922.173, with CSS viewport/touch/motion emulation.
 
 | Check | Result and scope |

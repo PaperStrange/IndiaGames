@@ -1,0 +1,129 @@
+{
+  "runtime_source": "d6fb104a956d532084b74015e9b9e06316af1f7d",
+  "export_files": {
+    "index.html": "88da8f9ca682817b3b7a3a87d0396a9e8a7ae58d012b3e0e71201db127733eaa",
+    "locale-catalog.json": "577e3e0827c16557aa0fdf93101b33013fc973d992f94692853d0a28e25fbbda"
+  },
+  "captures": [
+    {
+      "path": "captures/bell-map.png",
+      "sha256": "b5bb10b8d5e95a340552f4c0fda35ee6b1b604958caa624d7aadccecde9c2c14",
+      "bytes": 359850,
+      "width": 804,
+      "height": 644,
+      "runtime_source": "d6fb104a956d532084b74015e9b9e06316af1f7d",
+      "export_sha256": "88da8f9ca682817b3b7a3a87d0396a9e8a7ae58d012b3e0e71201db127733eaa",
+      "locale": "en",
+      "viewport": {
+        "width": 1365,
+        "height": 900
+      },
+      "reduced_motion": "reduce",
+      "kind": "automated_game_capture",
+      "selector": "#townMap",
+      "state": "Loop1 Dawn, before a committed visit",
+      "captured_at": "2026-12-03T17:59:29.687Z",
+      "method": "Direct unretouched Playwright element capture from exact exported HTML after native-control operations; no state injection or human/physical-device claim."
+    },
+    {
+      "path": "captures/bell-blocked-receipt.png",
+      "sha256": "4706f5c8f0d502a27430567eb9d6d7525f7f67ca86eaa799be18dd00bee905aa",
+      "bytes": 27068,
+      "width": 553,
+      "height": 277,
+      "runtime_source": "d6fb104a956d532084b74015e9b9e06316af1f7d",
+      "export_sha256": "88da8f9ca682817b3b7a3a87d0396a9e8a7ae58d012b3e0e71201db127733eaa",
+      "locale": "en",
+      "viewport": {
+        "width": 1365,
+        "height": 900
+      },
+      "reduced_motion": "reduce",
+      "kind": "automated_game_capture",
+      "selector": "#batchSquareScene",
+      "state": "Loop1 Noon boundary, witnessed blocked crossing",
+      "captured_at": "2026-12-03T17:59:29.687Z",
+      "method": "Direct unretouched Playwright element capture from exact exported HTML after native-control operations; no state injection or human/physical-device claim."
+    },
+    {
+      "path": "captures/bell-safe-en.png",
+      "sha256": "0766a9fa5629bcfdc79dea2ce5656e25c1f322c9ff0d2de80f587195181b61e9",
+      "bytes": 27969,
+      "width": 553,
+      "height": 298,
+      "runtime_source": "d6fb104a956d532084b74015e9b9e06316af1f7d",
+      "export_sha256": "88da8f9ca682817b3b7a3a87d0396a9e8a7ae58d012b3e0e71201db127733eaa",
+      "locale": "en",
+      "viewport": {
+        "width": 1365,
+        "height": 900
+      },
+      "reduced_motion": "reduce",
+      "kind": "automated_game_capture",
+      "selector": "#batchSquareScene",
+      "state": "Loop2 Noon boundary, witnessed safe prepared crossing",
+      "captured_at": "2026-12-03T17:59:29.687Z",
+      "method": "Direct unretouched Playwright element capture from exact exported HTML after native-control operations; no state injection or human/physical-device claim."
+    },
+    {
+      "path": "captures/bell-safe-ja.png",
+      "sha256": "f222197cd7d5063d8dbc10aa6b4f41280d69da0a5beca43d0fb44d3a50e3e5ae",
+      "bytes": 27452,
+      "width": 336,
+      "height": 253,
+      "runtime_source": "d6fb104a956d532084b74015e9b9e06316af1f7d",
+      "export_sha256": "88da8f9ca682817b3b7a3a87d0396a9e8a7ae58d012b3e0e71201db127733eaa",
+      "locale": "ja",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reduced_motion": "reduce",
+      "kind": "automated_game_capture",
+      "selector": "#batchSquareScene",
+      "state": "Loop2 Noon boundary, witnessed safe prepared crossing",
+      "captured_at": "2026-12-03T17:59:29.687Z",
+      "method": "Direct unretouched Playwright element capture from exact exported HTML after native-control operations; no state injection or human/physical-device claim."
+    },
+    {
+      "path": "captures/bell-safe-zh-Hans.png",
+      "sha256": "fbba56a998a3fb7628962d58f5060f489ca8f85fdd05f7017c262a0a4083fa63",
+      "bytes": 27274,
+      "width": 552,
+      "height": 277,
+      "runtime_source": "d6fb104a956d532084b74015e9b9e06316af1f7d",
+      "export_sha256": "88da8f9ca682817b3b7a3a87d0396a9e8a7ae58d012b3e0e71201db127733eaa",
+      "locale": "zh-Hans",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "reduced_motion": "reduce",
+      "kind": "automated_game_capture",
+      "selector": "#batchSquareScene",
+      "state": "Loop2 Noon boundary, witnessed safe prepared crossing",
+      "captured_at": "2026-12-03T17:59:29.687Z",
+      "method": "Direct unretouched Playwright element capture from exact exported HTML after native-control operations; no state injection or human/physical-device claim."
+    },
+    {
+      "path": "captures/bell-receipt-ja.png",
+      "sha256": "8427d40fe5f90337935c513fc29cb057f29ada6dcb475368c7dbfaa37b4ed72e",
+      "bytes": 95858,
+      "width": 366,
+      "height": 794,
+      "runtime_source": "d6fb104a956d532084b74015e9b9e06316af1f7d",
+      "export_sha256": "88da8f9ca682817b3b7a3a87d0396a9e8a7ae58d012b3e0e71201db127733eaa",
+      "locale": "ja",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "reduced_motion": "reduce",
+      "kind": "automated_game_capture",
+      "selector": "#batchModal .event-card",
+      "state": "Loop2 Noon boundary, witnessed safe prepared crossing",
+      "captured_at": "2026-12-03T17:59:29.687Z",
+      "method": "Direct unretouched Playwright element capture from exact exported HTML after native-control operations; no state injection or human/physical-device claim."
+    }
+  ]
+}
