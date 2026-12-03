@@ -1,5 +1,7 @@
 # Next iteration — understand, act, choose to continue
 
+December 3 extension: the owner asked to prioritize UI design and art collection/governance. The [UI/art plan](../ui-art-2026-12-03/PLAN.md) adds four design lanes and an asset curator, with candidate briefs and state-based checks. This extends the sequence below; it does not select larger gameplay changes or replace human gates. Current patch versions are 0.3.1 / Notebook 0.2.1; the 0.3.0 / 0.2.0 references below remain preserved comparison builds.
+
 Authorized December 2, 2026: the owner asked to add this TBD to each standalone handover and start the proposed plan. The previous four-preview delivery is complete. This iteration tests whether players understand the goal, enjoy meaningful actions and choose to continue; it does not assume those outcomes from passing automation.
 
 ## Settled sequence

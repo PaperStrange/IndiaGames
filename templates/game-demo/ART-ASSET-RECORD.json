@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "TBD-game-role-variant",
+  "game_branch": "TBD",
+  "use_class": "reference | runtime | presentation | evidence | player_output",
+  "lifecycle": "reference_only | candidate | technical_review | accepted_for_specific_build | retired",
+  "player_job": "What this resource helps the player understand or do",
+  "semantic_role": "TBD; keep behavior and localized labels separate from decoration",
+  "owner_role": "TBD",
+  "accepted_owner": null,
+  "origin": {
+    "kind": "project_authored | generated | third_party | player_authored",
+    "creator": null,
+    "source_url": null,
+    "source_commit": null,
+    "source_path": null,
+    "retrieved_or_created_at": null,
+    "tool_and_version": null,
+    "generation_brief_or_receipt": null,
+    "input_rights_evidence": null
+  },
+  "rights": {
+    "status": "unknown | project_provenance_recorded | licensed | restricted",
+    "license_name": null,
+    "license_text_path_or_url": null,
+    "permission_evidence": null,
+    "allowed_use": null,
+    "attribution_text": null,
+    "attribution_location_in_build": null,
+    "restrictions": [],
+    "reviewer": null,
+    "reviewed_at": null
+  },
+  "source": {
+    "editable_path": null,
+    "sha256": null,
+    "bytes": null,
+    "dimensions_or_viewbox": null,
+    "generator_command": null,
+    "parent_asset_id": null
+  },
+  "export": {
+    "path": null,
+    "format": null,
+    "sha256": null,
+    "bytes": null,
+    "dimensions_or_viewbox": null,
+    "transform_recipe": null,
+    "build_version": null,
+    "source_commit": null,
+    "active_or_unused": "TBD",
+    "first_load_or_lazy": "TBD"
+  },
+  "accessibility": {
+    "decorative": null,
+    "alt_keys": {"en": null, "ja": null, "zh-Hans": null},
+    "text_in_image": "none | decorative_only | review_required",
+    "fallback": null,
+    "reduced_motion_or_muted_equivalent": null
+  },
+  "validation": {
+    "technical_receipts": [],
+    "human_observations": [],
+    "physical_devices_observed": [],
+    "fluent_locales_reviewed": [],
+    "unresolved_questions": [],
+    "publication_readback": null
+  }
+}

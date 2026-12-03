@@ -1,5 +1,11 @@
 # Agent handover prompt — The Thirteenth Bell
 
+## Next milestone: UI and art · December 3, 2026
+
+Read the [game-specific brief](../ui-art-2026-12-03/thirteenth-bell.md), [execution sequence](../ui-art-2026-12-03/PLAN.md) and [asset catalog](../ui-art-2026-12-03/ASSETS.md) before further design work. The source/capture audit is complete; **TB-30 is proposed**, with design boards, selection and runtime work still pending. Compare **town instrument or witnessed crossing**. Make planned costs, remembered causes and changed states readable without spoiling unwitnessed results.
+
+Prepare the alternatives and resource records on this game's owning branch; keep shared plans/catalog indexes on main. Each resource needs an editable source, origin/rights evidence, owner role, derivative/export hash and actual state usage. Distinguish references from shipping assets. Select one bounded visual slice against current observations, then verify all three languages, enlarged/narrow layouts, keyboard/touch, fallback and measured art cost. Publish only a new immutable version after independent review. TB-28 still owns fresh human observations; no appearance, fun, fluent-language, actual-device or official-release approval is inferred from this audit. Current playable identity follows below.
+
 ## Current patch checkpoint · December 2, 2026
 
 Original lost keyboard focus after an action or left it on a hidden Continue control. Results and ordinary map returns now receive logical focus.

@@ -1,5 +1,7 @@
 # Evidence-led next iteration · December 2
 
+December 3 continuation: [UI/art milestone](../ui-art-2026-12-03/README.md), current-asset audit and sourcing plan filed. New design cards are proposed; current interaction-repair previews are 0.3.1 / Notebook 0.2.1 ([publication proof](https://github.com/PaperStrange/IndiaGames/pull/39#issuecomment-7383950080)). The counts and build descriptions below are the dated December 2 research delivery, not the current board.
+
 [Verification](VERIFICATION.md) · [Observed findings and alternatives](SYNTHESIS.md) · [First-session packet](session-pack/README.md) · [Owner’s short list](session-pack/OWNER-TODO.md) · [Download templates](human-session-pack.zip) · [Authorized plan / TBD](PLAN.md) · [Four standalone handovers](../handover/README.md) · [Current playable dashboard](https://paperstrange.github.io/IndiaGames/)
 
 The four previous development previews remain published and byte-preserved. This iteration investigates comprehension, meaningful action and voluntary continuation through targeted agent play and a small fresh-human formative batch. Agent investigations and the shared packet are prepared and independently reviewed; no new human session, booking or next gameplay selection is claimed.

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "review_date_utc": "2026-11-04",
   "repository": "https://github.com/PaperStrange/IndiaGames",
-  "coordination_branch": "checkpoint/interaction-repairs-2026-12-02",
-  "coordination_base": "d2d8ce7d9b24eb281456d6014e1c8e237b843387",
+  "coordination_branch": "plan/ui-art-milestone-2026-12-03",
+  "coordination_base": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
   "implementation_started": true,
   "incoming_evidence": {
     "status": "november_6_owner_confirmed_human_feedback_reconciled",
@@ -1284,9 +1284,9 @@
   },
   "plan_date_utc": "2026-11-15",
   "evidence_intake_date_utc": "2026-11-04",
-  "publication_branch": "checkpoint/interaction-repairs-2026-12-02",
+  "publication_branch": "plan/ui-art-milestone-2026-12-03",
   "historical_review_commit": "e0a3b13bcc8eb212a0f9b61a0f2d909a34fadaee",
-  "dashboard_date_utc": "2026-12-02",
+  "dashboard_date_utc": "2026-12-03",
   "historical_coordination_branch": "gamejam-next-iteration-2026-10-20",
   "historical_coordination_base": "0b35e3fb23bef222f3f3cae72d2b78f6ab72d18b",
   "historical_review_methods": [
@@ -2110,5 +2110,20 @@
     "publication_verification": "See exact merged revision and actual public readback in PR39.",
     "resume_date_utc": "2026-12-03",
     "resume_record": "docs/interaction-repairs-2026-12-02/RESUME.md"
+  },
+  "ui_art_iteration": {
+    "date_utc": "2026-12-03",
+    "status": "audit_filed_design_and_runtime_pending",
+    "plan_document": "docs/ui-art-2026-12-03/PLAN.md",
+    "catalog_document": "docs/ui-art-2026-12-03/ASSETS.md",
+    "tasks": [
+      "SH-31",
+      "KF-38",
+      "TB-30",
+      "TN-19"
+    ],
+    "runtime_changed": false,
+    "human_validation": false,
+    "previous_publication_proof": "https://github.com/PaperStrange/IndiaGames/pull/39#issuecomment-7383950080"
   }
 }

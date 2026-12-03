@@ -1,5 +1,9 @@
 # Tom’s Notebook — ink redesign and preserved baseline
 
+## UI and art milestone · December 3
+
+**TN-19: proposed; audit delivered, visual slice not implemented.** [Per-game brief](../../ui-art-2026-12-03/toms-notebook.md) compares **living field sheet or conservation sheet**. Keep ink, failure contact and local repair legible; separate the game from the original notebook product. Prepare two state boards and collect traceable assets now; select a larger direction against fresh evidence before runtime implementation. [Sequence and checks](../../ui-art-2026-12-03/PLAN.md) · [Asset catalog and governance](../../ui-art-2026-12-03/ASSETS.md). Existing human card TN-17 and official release gates remain open; no new launch date or completed art production is claimed.
+
 ## Next iteration / TBD · December 2
 
 **TN-16: preparation complete. TN-17: fresh human observations unbooked.** The [authorized plan](../../next-iteration-2026-12-02/PLAN.md) now focuses on expressive drawing, multiple solutions and repair. Prepare 3–5 formative sessions, start with the first available record, and keep official cohorts separate. [Pinned findings](https://github.com/PaperStrange/IndiaGames/blob/18b4ab092988029582044e79473eeeac724a78e2/docs/gamejam/next-iteration-2026-12-02/README.md) and [alternatives](https://github.com/PaperStrange/IndiaGames/blob/18b4ab092988029582044e79473eeeac724a78e2/docs/gamejam/next-iteration-2026-12-02/CANDIDATES.md) are reviewed. The next gameplay change, accepted human owners/dates and a revised launch date remain TBD. See the [standalone handover](../../handover/toms-notebook.md) for the complete sequence. The development delivery below remains completed; its current version is preserved for comparison.

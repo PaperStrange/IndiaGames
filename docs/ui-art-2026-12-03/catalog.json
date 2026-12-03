@@ -1,0 +1,829 @@
+{
+  "schema_version": 1,
+  "audit_date_utc": "2026-12-03",
+  "repository": "PaperStrange/IndiaGames",
+  "main_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+  "source_refs": {
+    "small-hours": {
+      "branch": "memorable-moments-game",
+      "reviewed_ref": "86be3df4f1a1f436329dd0b07c22aa7e2707eb8a",
+      "runtime_ref": "9e8f4cabd04535ceaa0369ac15098ea852cc0123",
+      "published_dir": "development/small-hours/0.3.1"
+    },
+    "vivid": {
+      "branch": "vivid-2.5d-photo-game",
+      "reviewed_ref": "dc39de8fa3ba175acc067a4c4e09820eee2f2d03",
+      "runtime_ref": "22b203de7d708506ad8a94f3ecd3f99795076b99",
+      "published_dir": "development/keepers-frame/0.3.1"
+    },
+    "bell": {
+      "branch": "the-thirteenth-bell",
+      "reviewed_ref": "5f05eb7a9d07803c0773b9531359f17d924552e2",
+      "runtime_ref": "5f05eb7a9d07803c0773b9531359f17d924552e2",
+      "published_dir": "development/thirteenth-bell/0.3.1"
+    },
+    "notebook": {
+      "branch": "toms_notebook",
+      "reviewed_ref": "a7382336eb6f749268a71b065e4cf30f0190dbe0",
+      "runtime_ref": "1e5bfc24a625e2ae71ae1c1a43c72f053577739c",
+      "published_dir": "development/toms-notebook/0.2.1"
+    }
+  },
+  "scope": "Current four development previews and active dashboard presentation. Read-only inventory; no rights or human qualification newly granted. File hashes refer to original asset bytes, not a generated container. Embedded groups and system fonts deliberately have null bytes/hash.",
+  "exclusions": [
+    "Historical preview versions and unused old hub captures remain preserved and are not re-catalogued here.",
+    "Historical competitor captures, supplied reference videos, Notebook product portraits/reply media, renderer harness captures and research PDFs are reference/evidence materials, not permission-cleared runtime art.",
+    "model-metrics.json and software third-party notices are supporting metadata, not visual assets. Caveat OFL is included because it must accompany the font."
+  ],
+  "audio_observation": "No standalone audio file exists in these four exported directories. No authored AudioContext/new Audio/<audio usage found in the inspected game source paths. Dependency internals are not a playback feature; audio direction remains an unimplemented proposal.",
+  "entries": [
+    {
+      "id": "vivid-keeper-portrait",
+      "game": "vivid",
+      "kind": "file",
+      "role": "Character portrait",
+      "source_ref": "dc39de8fa3ba175acc067a4c4e09820eee2f2d03",
+      "source_path": "vivid-2.5d-photo-game/play/public/art/keeper-portrait.svg",
+      "source_url": "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/public/art/keeper-portrait.svg",
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/keepers-frame/0.3.1/art/keeper-portrait.svg",
+      "bytes": 8000,
+      "sha256": "ce2e5ad30f0c2327d4874cb6d3f51f7d6ea2d94754237b0a5eaa5f4b39a9535f",
+      "format": "svg",
+      "dimensions": {
+        "view_box": "0 0 720 930"
+      },
+      "origin": "Project-authored; editable SVG or Blender generator recorded.",
+      "rights": "No general art-reuse license stated; software MIT notices do not grant art rights.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/art/README.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/art/source/keeper-portrait.svg"
+      ],
+      "missing_evidence": "Named art custodian and explicit reuse terms not recorded.",
+      "status": "existing_project_preview; external_reuse_unconfirmed",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "vivid-postcard",
+      "game": "vivid",
+      "kind": "file",
+      "role": "Waiting room illustration",
+      "source_ref": "dc39de8fa3ba175acc067a4c4e09820eee2f2d03",
+      "source_path": "vivid-2.5d-photo-game/play/public/art/postcard.svg",
+      "source_url": "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/public/art/postcard.svg",
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/keepers-frame/0.3.1/art/postcard.svg",
+      "bytes": 2884,
+      "sha256": "fc8e7b8152cf01b09506bdc852a7d0ded509d64ac5c355a91e07e66848afefb3",
+      "format": "svg",
+      "dimensions": {
+        "view_box": "0 0 800 560"
+      },
+      "origin": "Project-authored; editable SVG or Blender generator recorded.",
+      "rights": "No general art-reuse license stated; software MIT notices do not grant art rights.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/art/README.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/art/source/postcard.svg"
+      ],
+      "missing_evidence": "Named art custodian and explicit reuse terms not recorded.",
+      "status": "existing_project_preview; external_reuse_unconfirmed",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "vivid-sketch-underlay",
+      "game": "vivid",
+      "kind": "file",
+      "role": "Editable underlay",
+      "source_ref": "dc39de8fa3ba175acc067a4c4e09820eee2f2d03",
+      "source_path": "vivid-2.5d-photo-game/play/public/art/sketch-underlay.svg",
+      "source_url": "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/public/art/sketch-underlay.svg",
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/keepers-frame/0.3.1/art/sketch-underlay.svg",
+      "bytes": 1483,
+      "sha256": "9b489cddd713563f5a6a4f17856d6b8fb7cc996d84c32786718bc7d607d40b25",
+      "format": "svg",
+      "dimensions": {
+        "view_box": "0 0 800 560"
+      },
+      "origin": "Project-authored; editable SVG or Blender generator recorded.",
+      "rights": "No general art-reuse license stated; software MIT notices do not grant art rights.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/art/README.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/art/source/sketch-underlay.svg"
+      ],
+      "missing_evidence": "Named art custodian and explicit reuse terms not recorded.",
+      "status": "existing_project_preview; external_reuse_unconfirmed",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "vivid-sketch-overlay",
+      "game": "vivid",
+      "kind": "file",
+      "role": "Editable overlay",
+      "source_ref": "dc39de8fa3ba175acc067a4c4e09820eee2f2d03",
+      "source_path": "vivid-2.5d-photo-game/play/public/art/sketch-overlay.svg",
+      "source_url": "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/public/art/sketch-overlay.svg",
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/keepers-frame/0.3.1/art/sketch-overlay.svg",
+      "bytes": 1314,
+      "sha256": "2d1e247b3424e2d35ad6ef7493bdfd9711d5505e881267b4f4238c6985f901a9",
+      "format": "svg",
+      "dimensions": {
+        "view_box": "0 0 800 560"
+      },
+      "origin": "Project-authored; editable SVG or Blender generator recorded.",
+      "rights": "No general art-reuse license stated; software MIT notices do not grant art rights.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/art/README.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/art/source/sketch-overlay.svg"
+      ],
+      "missing_evidence": "Named art custodian and explicit reuse terms not recorded.",
+      "status": "existing_project_preview; external_reuse_unconfirmed",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "vivid-frame",
+      "game": "vivid",
+      "kind": "file",
+      "role": "3D frame and movable props",
+      "source_ref": "dc39de8fa3ba175acc067a4c4e09820eee2f2d03",
+      "source_path": "vivid-2.5d-photo-game/play/public/art/frame.glb",
+      "source_url": "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/public/art/frame.glb",
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/keepers-frame/0.3.1/art/frame.glb",
+      "bytes": 386964,
+      "sha256": "f58216181104f2ebb9babd7d6fb536db66b3af178fc472beabdbbfb90bec244a",
+      "format": "glb",
+      "dimensions": {
+        "generator": "Khronos glTF Blender I/O v4.3.47",
+        "meshes": 14
+      },
+      "origin": "Project-authored; editable SVG or Blender generator recorded.",
+      "rights": "No general art-reuse license stated; software MIT notices do not grant art rights.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/art/README.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/art/build_models.py"
+      ],
+      "missing_evidence": "Named art custodian and explicit reuse terms not recorded.",
+      "status": "existing_project_preview; external_reuse_unconfirmed",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "vivid-workbench",
+      "game": "vivid",
+      "kind": "file",
+      "role": "3D workbench and props",
+      "source_ref": "dc39de8fa3ba175acc067a4c4e09820eee2f2d03",
+      "source_path": "vivid-2.5d-photo-game/play/public/art/workbench.glb",
+      "source_url": "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/public/art/workbench.glb",
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/keepers-frame/0.3.1/art/workbench.glb",
+      "bytes": 307144,
+      "sha256": "0da0115735a527aa6afb2276dceb58754a5fdd5118206ee94c4ae830cbc24446",
+      "format": "glb",
+      "dimensions": {
+        "generator": "Khronos glTF Blender I/O v4.3.47",
+        "meshes": 11
+      },
+      "origin": "Project-authored; editable SVG or Blender generator recorded.",
+      "rights": "No general art-reuse license stated; software MIT notices do not grant art rights.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/art/README.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/art/build_models.py"
+      ],
+      "missing_evidence": "Named art custodian and explicit reuse terms not recorded.",
+      "status": "existing_project_preview; external_reuse_unconfirmed",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "notebook-vellum-alpha-02",
+      "game": "notebook",
+      "kind": "file",
+      "role": "Active paper surface",
+      "source_ref": "a7382336eb6f749268a71b065e4cf30f0190dbe0",
+      "source_path": "game/public/materials/vellum-alpha-02.webp",
+      "source_url": "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/game/public/materials/vellum-alpha-02.webp",
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/toms-notebook/0.2.1/materials/vellum-alpha-02.webp",
+      "bytes": 227826,
+      "sha256": "527f3fa49aa6a69a112b4962655ae41b1146e4f05e978811de992aabaf8cf17f",
+      "format": "webp",
+      "dimensions": {
+        "width": 1024,
+        "height": 1536
+      },
+      "origin": "Project image-generation brief dated 2026-09-08; WebP encodes generated PNG without content edits.",
+      "rights": "Project provenance recorded; no general redistribution license supplied.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/game/ASSETS.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/docs/art-design/materials/GENERATION-BRIEFS.md"
+      ],
+      "missing_evidence": "Named custodian, retained original PNG/tool receipt, and external-reuse terms not linked by generation brief.",
+      "status": "existing_project_preview; external_reuse_unconfirmed",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "notebook-leather-alpha-02",
+      "game": "notebook",
+      "kind": "file",
+      "role": "Packaged historical cover; documented unused by game edition",
+      "source_ref": "a7382336eb6f749268a71b065e4cf30f0190dbe0",
+      "source_path": "game/public/materials/leather-alpha-02.webp",
+      "source_url": "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/game/public/materials/leather-alpha-02.webp",
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/toms-notebook/0.2.1/materials/leather-alpha-02.webp",
+      "bytes": 421368,
+      "sha256": "87584839901a314788780e79bc0d8be3b6fec0ab8d43245cb85701ee3253a596",
+      "format": "webp",
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "origin": "Project image-generation brief dated 2026-09-08; WebP encodes generated PNG without content edits.",
+      "rights": "Project provenance recorded; no general redistribution license supplied.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/game/ASSETS.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/docs/art-design/materials/GENERATION-BRIEFS.md"
+      ],
+      "missing_evidence": "Named custodian, retained original PNG/tool receipt, and external-reuse terms not linked by generation brief.",
+      "status": "existing_project_preview; external_reuse_unconfirmed; unused_payload_candidate",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "notebook-caveat",
+      "game": "notebook",
+      "kind": "file",
+      "role": "Latin display font",
+      "source_ref": "a7382336eb6f749268a71b065e4cf30f0190dbe0",
+      "source_path": "game/public/fonts/caveat.ttf",
+      "source_url": "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/game/public/fonts/caveat.ttf",
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/toms-notebook/0.2.1/fonts/caveat.ttf",
+      "bytes": 403648,
+      "sha256": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
+      "format": "ttf",
+      "dimensions": null,
+      "origin": "The Caveat Project Authors; inherited unchanged from parent product assets.",
+      "rights": "SIL Open Font License 1.1; retain copyright and OFL with redistribution; review naming terms before modification.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/game/public/fonts/OFL.txt",
+        "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/game/ASSETS.md"
+      ],
+      "missing_evidence": "Upstream font revision/download receipt is not pinned in current asset note.",
+      "status": "existing_project_preview; license_present",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "notebook-caveat-license",
+      "game": "notebook",
+      "kind": "file",
+      "role": "Required font license notice",
+      "source_ref": "a7382336eb6f749268a71b065e4cf30f0190dbe0",
+      "source_path": "game/public/fonts/OFL.txt",
+      "source_url": "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/game/public/fonts/OFL.txt",
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/toms-notebook/0.2.1/fonts/OFL.txt",
+      "bytes": 4385,
+      "sha256": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b",
+      "format": "txt",
+      "dimensions": null,
+      "origin": "The Caveat Project Authors, 2014.",
+      "rights": "OFL notice accompanies font.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/game/public/fonts/OFL.txt"
+      ],
+      "missing_evidence": "None for byte-preserved notice.",
+      "status": "required_notice",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "notebook-favicon",
+      "game": "notebook",
+      "kind": "file",
+      "role": "Game tab icon",
+      "source_ref": "a7382336eb6f749268a71b065e4cf30f0190dbe0",
+      "source_path": "game/public/favicon.svg",
+      "source_url": "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/game/public/favicon.svg",
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/toms-notebook/0.2.1/favicon.svg",
+      "bytes": 298,
+      "sha256": "0e9e5cc3f3c34e7256fc146d4e78fbf6148e79d7259f785f3caf7355eda7355d",
+      "format": "svg",
+      "dimensions": {
+        "view_box": "0 0 64 64"
+      },
+      "origin": "Newly authored geometric book icon per game ASSETS.md.",
+      "rights": "No general reuse grant recorded.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/game/ASSETS.md"
+      ],
+      "missing_evidence": "Named custodian and external-reuse terms.",
+      "status": "existing_project_preview; external_reuse_unconfirmed",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "bell-town-map",
+      "game": "bell",
+      "kind": "embedded_file",
+      "role": "Label-free map embedded as data URI",
+      "source_ref": "5f05eb7a9d07803c0773b9531359f17d924552e2",
+      "source_path": "assets/images/town-map.svg",
+      "source_url": "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/assets/images/town-map.svg",
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/thirteenth-bell/0.3.1/index.html",
+      "bytes": 1960,
+      "sha256": "b9157e4af8c71d17a1626751e2ae45fe6642bf860e9e277743b269b0aa4e7a43",
+      "format": "svg",
+      "dimensions": {
+        "view_box": "0 0 900 600"
+      },
+      "origin": "Repository-authored vector map; source first recorded in 579d56691fa2b72e92d03939cd4023bd61c40ae7.",
+      "rights": "All rights reserved for assets/; written permission required for reuse/redistribution outside authorized project publication.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/LICENSE",
+        "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/README.md",
+        "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/build.mjs"
+      ],
+      "missing_evidence": "Named art custodian and per-asset creation record.",
+      "status": "existing_project_preview; restricted_reuse",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "hub-memorable-capture",
+      "game": "hub",
+      "kind": "file",
+      "role": "Active dashboard screenshot; presentation evidence only",
+      "source_ref": "c84f3c0e9d5644536bac3f2bdce416db73dd8d16",
+      "source_path": "docs/gamejam/redesign-2026-12-02/evidence/small-hours-workshop.png",
+      "source_url": "https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/evidence/small-hours-workshop.png",
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "assets/hub/small-hours-redesign-0-3-0.png",
+      "bytes": 22514,
+      "sha256": "c82fd492f5658117bdf5211690c317e5e18582f4622c60f8e34f089a4cd3e0bc",
+      "format": "png",
+      "dimensions": {
+        "width": 633,
+        "height": 444
+      },
+      "origin": "Agent-operated byte-preserved capture; evidence run 2026-12-02. Not human evidence.",
+      "rights": "Underlying game content/art rights apply; screenshot grants no new license.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/278d21504f3f050d9ceeaa64feb790dfbd5829f5/data/hub-presentation.json",
+        "https://github.com/PaperStrange/IndiaGames/blob/c84f3c0e9d5644536bac3f2bdce416db73dd8d16/docs/gamejam/redesign-2026-12-02/evidence/small-hours-workshop.png"
+      ],
+      "missing_evidence": "Source build is visible historical 0.3.0/0.2.0 capture, not a new 0.3.1/0.2.1 capture; re-capture only when visually material.",
+      "status": "presentation_only; no_runtime_reuse",
+      "owner_role": "Hub presentation maintainer; assignment TBD"
+    },
+    {
+      "id": "hub-vivid-capture",
+      "game": "hub",
+      "kind": "file",
+      "role": "Active dashboard screenshot; presentation evidence only",
+      "source_ref": "41c6835fdb78b5aee17a14b52c0f8724afdf9d73",
+      "source_path": "docs/gamejam/redesign-2026-12-02/evidence/vivid-workshop.png",
+      "source_url": "https://github.com/PaperStrange/IndiaGames/blob/41c6835fdb78b5aee17a14b52c0f8724afdf9d73/docs/gamejam/redesign-2026-12-02/evidence/vivid-workshop.png",
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "assets/hub/vivid-redesign-0-3-0.png",
+      "bytes": 274686,
+      "sha256": "d1966b42d521f801ef21993ef9c394eee43409fabf8ba73a3be3e9a56169bcad",
+      "format": "png",
+      "dimensions": {
+        "width": 739,
+        "height": 478
+      },
+      "origin": "Agent-operated byte-preserved capture; evidence run 2026-12-02. Not human evidence.",
+      "rights": "Underlying game content/art rights apply; screenshot grants no new license.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/278d21504f3f050d9ceeaa64feb790dfbd5829f5/data/hub-presentation.json",
+        "https://github.com/PaperStrange/IndiaGames/blob/41c6835fdb78b5aee17a14b52c0f8724afdf9d73/docs/gamejam/redesign-2026-12-02/evidence/vivid-workshop.png"
+      ],
+      "missing_evidence": "Source build is visible historical 0.3.0/0.2.0 capture, not a new 0.3.1/0.2.1 capture; re-capture only when visually material.",
+      "status": "presentation_only; no_runtime_reuse",
+      "owner_role": "Hub presentation maintainer; assignment TBD"
+    },
+    {
+      "id": "hub-bell-capture",
+      "game": "hub",
+      "kind": "file",
+      "role": "Active dashboard screenshot; presentation evidence only",
+      "source_ref": "83e62fc417b6263660374ec3dded7a73a69c648e",
+      "source_path": "docs/gamejam/redesign-2026-12-02/evidence/bell-map.png",
+      "source_url": "https://github.com/PaperStrange/IndiaGames/blob/83e62fc417b6263660374ec3dded7a73a69c648e/docs/gamejam/redesign-2026-12-02/evidence/bell-map.png",
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "assets/hub/bell-redesign-0-3-0.png",
+      "bytes": 165966,
+      "sha256": "c148109cd4353dd7cdec4a84beb1374832104c7792f0d6d4be49798e258a3633",
+      "format": "png",
+      "dimensions": {
+        "width": 804,
+        "height": 536
+      },
+      "origin": "Agent-operated byte-preserved capture; evidence run 2026-12-02. Not human evidence.",
+      "rights": "Underlying game content/art rights apply; screenshot grants no new license.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/278d21504f3f050d9ceeaa64feb790dfbd5829f5/data/hub-presentation.json",
+        "https://github.com/PaperStrange/IndiaGames/blob/83e62fc417b6263660374ec3dded7a73a69c648e/docs/gamejam/redesign-2026-12-02/evidence/bell-map.png"
+      ],
+      "missing_evidence": "Source build is visible historical 0.3.0/0.2.0 capture, not a new 0.3.1/0.2.1 capture; re-capture only when visually material.",
+      "status": "presentation_only; no_runtime_reuse",
+      "owner_role": "Hub presentation maintainer; assignment TBD"
+    },
+    {
+      "id": "hub-notebook-capture",
+      "game": "hub",
+      "kind": "file",
+      "role": "Active dashboard screenshot; presentation evidence only",
+      "source_ref": "bcfecea8ab0a48daed3bd6275bf38daf3099c464",
+      "source_path": "docs/gamejam/redesign-2026-12-02/evidence/notebook-water.png",
+      "source_url": "https://github.com/PaperStrange/IndiaGames/blob/bcfecea8ab0a48daed3bd6275bf38daf3099c464/docs/gamejam/redesign-2026-12-02/evidence/notebook-water.png",
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "assets/hub/toms-notebook-redesign-0-2-0.png",
+      "bytes": 49654,
+      "sha256": "b9d7fa1252899e58dc03cd116988af467210eae175c62e5eb507564b05377464",
+      "format": "png",
+      "dimensions": {
+        "width": 966,
+        "height": 599
+      },
+      "origin": "Agent-operated byte-preserved capture; evidence run 2026-12-02. Not human evidence.",
+      "rights": "Underlying game content/art rights apply; screenshot grants no new license.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/278d21504f3f050d9ceeaa64feb790dfbd5829f5/data/hub-presentation.json",
+        "https://github.com/PaperStrange/IndiaGames/blob/bcfecea8ab0a48daed3bd6275bf38daf3099c464/docs/gamejam/redesign-2026-12-02/evidence/notebook-water.png"
+      ],
+      "missing_evidence": "Source build is visible historical 0.3.0/0.2.0 capture, not a new 0.3.1/0.2.1 capture; re-capture only when visually material.",
+      "status": "presentation_only; no_runtime_reuse",
+      "owner_role": "Hub presentation maintainer; assignment TBD"
+    },
+    {
+      "id": "hub-favicon",
+      "game": "hub",
+      "kind": "file",
+      "role": "Hub tab icon",
+      "source_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "source_path": "assets/hub/favicon.svg",
+      "source_url": "https://github.com/PaperStrange/IndiaGames/blob/278d21504f3f050d9ceeaa64feb790dfbd5829f5/assets/hub/favicon.svg",
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "assets/hub/favicon.svg",
+      "bytes": 293,
+      "sha256": "8c8d7a2f1b4b3107be407adb59f3547d56abb9fe389f0461ae9610673960e44b",
+      "format": "svg",
+      "dimensions": {
+        "view_box": "0 0 32 32"
+      },
+      "origin": "Repository-local geometric SVG first recorded in 3d829db85afbd85d58dbcd81e23f99ea4fcd1c3e.",
+      "rights": "No general asset-reuse grant recorded.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/3d829db85afbd85d58dbcd81e23f99ea4fcd1c3e/assets/hub/favicon.svg"
+      ],
+      "missing_evidence": "Named creator/custodian and external-reuse terms.",
+      "status": "existing_project_preview; external_reuse_unconfirmed",
+      "owner_role": "Hub presentation maintainer; assignment TBD"
+    },
+    {
+      "id": "small-hours-room-and-workshop",
+      "game": "small-hours",
+      "kind": "embedded_group",
+      "role": "Hero room, three scene consequences, moving contribution tokens and traveler",
+      "source_ref": "86be3df4f1a1f436329dd0b07c22aa7e2707eb8a",
+      "source_paths": [
+        "memorable-moments-game/play/views.js",
+        "memorable-moments-game/play/style.css"
+      ],
+      "source_urls": [
+        "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/memorable-moments-game/play/views.js",
+        "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/memorable-moments-game/play/style.css"
+      ],
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/small-hours/0.3.1/views.js + style.css",
+      "bytes": null,
+      "sha256": null,
+      "format": "generated SVG/CSS/canvas",
+      "dimensions": null,
+      "origin": "Inline vector/CSS source; redesign record calls scene consequences authored.",
+      "rights": "No standalone art license found in audited source.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/docs/gamejam/redesign-2026-12-02/README.md"
+      ],
+      "missing_evidence": "Explicit creator/provenance entry and external-reuse terms.",
+      "status": "existing_project_preview; component_scope_not_file_inventory",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "small-hours-icons",
+      "game": "small-hours",
+      "kind": "embedded_group",
+      "role": "Inline action icons",
+      "source_ref": "86be3df4f1a1f436329dd0b07c22aa7e2707eb8a",
+      "source_paths": [
+        "memorable-moments-game/play/icons.js"
+      ],
+      "source_urls": [
+        "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/memorable-moments-game/play/icons.js"
+      ],
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/small-hours/0.3.1/icons.js",
+      "bytes": null,
+      "sha256": null,
+      "format": "generated SVG/CSS/canvas",
+      "dimensions": null,
+      "origin": "Geometry is present in source; no per-icon origin statement found.",
+      "rights": "Unknown external-reuse terms; do not infer an icon-pack license.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/memorable-moments-game/play/icons.js"
+      ],
+      "missing_evidence": "Confirm whether shapes were authored or adapted; add source/author record.",
+      "status": "existing_project_preview; component_scope_not_file_inventory",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "small-hours-keepsake",
+      "game": "small-hours",
+      "kind": "embedded_group",
+      "role": "Runtime-generated private keepsake SVG incorporating player text",
+      "source_ref": "86be3df4f1a1f436329dd0b07c22aa7e2707eb8a",
+      "source_paths": [
+        "memorable-moments-game/play/state.js"
+      ],
+      "source_urls": [
+        "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/memorable-moments-game/play/state.js"
+      ],
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/small-hours/0.3.1/state.js",
+      "bytes": null,
+      "sha256": null,
+      "format": "generated SVG/CSS/canvas",
+      "dimensions": null,
+      "origin": "Source-defined composition; participant-authored input is transient/private.",
+      "rights": "Project art grant unspecified; participant input is not an asset for marketing reuse.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/memorable-moments-game/play/state.js"
+      ],
+      "missing_evidence": "Named art custodian; any public player-art use needs explicit consent and content review.",
+      "status": "existing_project_preview; component_scope_not_file_inventory",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "vivid-tableaux",
+      "game": "vivid",
+      "kind": "embedded_group",
+      "role": "Procedural harbour/workshop silhouettes and causal paths",
+      "source_ref": "dc39de8fa3ba175acc067a4c4e09820eee2f2d03",
+      "source_paths": [
+        "vivid-2.5d-photo-game/play/src/renderers/tableau.js",
+        "vivid-2.5d-photo-game/play/src/stories/iona/stage.js",
+        "vivid-2.5d-photo-game/play/src/stories/mara/room.js"
+      ],
+      "source_urls": [
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/src/renderers/tableau.js",
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/src/stories/iona/stage.js",
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/src/stories/mara/room.js"
+      ],
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/keepers-frame/0.3.1/assets/*.js",
+      "bytes": null,
+      "sha256": null,
+      "format": "generated SVG/CSS/canvas",
+      "dimensions": null,
+      "origin": "Locally authored silhouettes and story-owned geometry documented by story contract.",
+      "rights": "No general art-reuse grant recorded.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/src/stories/README.md"
+      ],
+      "missing_evidence": "Named custodian; semantics must remain story-owned when reskinned.",
+      "status": "existing_project_preview; component_scope_not_file_inventory",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "vivid-styles-and-grain",
+      "game": "vivid",
+      "kind": "embedded_group",
+      "role": "Surface, frame, UI geometry and inline SVG grain",
+      "source_ref": "dc39de8fa3ba175acc067a4c4e09820eee2f2d03",
+      "source_paths": [
+        "vivid-2.5d-photo-game/play/styles.css"
+      ],
+      "source_urls": [
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/styles.css"
+      ],
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/keepers-frame/0.3.1/assets/index-zctywr6H.css",
+      "bytes": null,
+      "sha256": null,
+      "format": "generated SVG/CSS/canvas",
+      "dimensions": null,
+      "origin": "CSS and embedded decorative SVG in authored stylesheet.",
+      "rights": "No general art-reuse grant recorded.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/styles.css"
+      ],
+      "missing_evidence": "Named custodian and decorative-source attribution if any shape was adapted.",
+      "status": "existing_project_preview; component_scope_not_file_inventory",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "bell-inline-visuals",
+      "game": "bell",
+      "kind": "embedded_group",
+      "role": "Skyline, event icons, location icons, Square scene and causal board",
+      "source_ref": "5f05eb7a9d07803c0773b9531359f17d924552e2",
+      "source_paths": [
+        "index.html",
+        "js/data.js",
+        "css/main.css"
+      ],
+      "source_urls": [
+        "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/index.html",
+        "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/js/data.js",
+        "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/css/main.css"
+      ],
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/thirteenth-bell/0.3.1/index.html",
+      "bytes": null,
+      "sha256": null,
+      "format": "generated SVG/CSS/canvas",
+      "dimensions": null,
+      "origin": "Inline SVG/CSS definitions in repository source.",
+      "rights": "LICENSE scopes software separately; js/data.js and creative content/art are all rights reserved. Do not assume HTML MIT grants all embedded creative content.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/LICENSE"
+      ],
+      "missing_evidence": "Separate authored visual-component record from software license scope.",
+      "status": "existing_project_preview; component_scope_not_file_inventory",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "notebook-ink-world",
+      "game": "notebook",
+      "kind": "embedded_group",
+      "role": "Plants, moth, blot, water, bank, ink and feedback paths",
+      "source_ref": "a7382336eb6f749268a71b065e4cf30f0190dbe0",
+      "source_paths": [
+        "game/src/main.ts",
+        "game/src/ink/engine.ts",
+        "game/src/style.css"
+      ],
+      "source_urls": [
+        "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/game/src/main.ts",
+        "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/game/src/ink/engine.ts",
+        "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/game/src/style.css"
+      ],
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/toms-notebook/0.2.1/assets/index-B2voMHIf.js + index-D8-Ke2le.css",
+      "bytes": null,
+      "sha256": null,
+      "format": "generated SVG/CSS/canvas",
+      "dimensions": null,
+      "origin": "game/ASSETS.md explicitly records original geometric SVG/canvas drawings.",
+      "rights": "No general art-reuse grant recorded; preserve player-generated marks as private.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/game/ASSETS.md"
+      ],
+      "missing_evidence": "Named custodian; do not collect/export player drawings as public assets without consent.",
+      "status": "existing_project_preview; component_scope_not_file_inventory",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "small-hours-system-fonts",
+      "game": "small-hours",
+      "kind": "system_font_group",
+      "role": "Arial/Helvetica, Georgia/Times; JA and zh-Hans platform CJK sans fallbacks",
+      "source_ref": "86be3df4f1a1f436329dd0b07c22aa7e2707eb8a",
+      "source_paths": [
+        "memorable-moments-game/play/style.css"
+      ],
+      "source_urls": [
+        "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/memorable-moments-game/play/style.css"
+      ],
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/small-hours/0.3.1/style.css",
+      "bytes": null,
+      "sha256": null,
+      "format": "system font fallback",
+      "dimensions": null,
+      "origin": "Font names are CSS requests, not distributed files. Actual selected fonts depend on OS/browser.",
+      "rights": "No font binaries redistributed by these declarations.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/memorable-moments-game/play/style.css"
+      ],
+      "missing_evidence": "Actual desktop/phone/tablet glyph coverage and fluent JA/zh-Hans readability remain unobserved.",
+      "status": "not_bundled; physical_device_review_pending",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "vivid-system-fonts",
+      "game": "vivid",
+      "kind": "system_font_group",
+      "role": "System serif/sans and locale-specific Japanese/Chinese fallbacks",
+      "source_ref": "dc39de8fa3ba175acc067a4c4e09820eee2f2d03",
+      "source_paths": [
+        "vivid-2.5d-photo-game/play/styles.css"
+      ],
+      "source_urls": [
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/styles.css"
+      ],
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/keepers-frame/0.3.1/assets/index-zctywr6H.css",
+      "bytes": null,
+      "sha256": null,
+      "format": "system font fallback",
+      "dimensions": null,
+      "origin": "Font names are CSS requests, not distributed files. Actual selected fonts depend on OS/browser.",
+      "rights": "No font binaries redistributed by these declarations.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/styles.css"
+      ],
+      "missing_evidence": "Actual desktop/phone/tablet glyph coverage and fluent JA/zh-Hans readability remain unobserved.",
+      "status": "not_bundled; physical_device_review_pending",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "bell-system-fonts",
+      "game": "bell",
+      "kind": "system_font_group",
+      "role": "System-ui, Georgia/Times and locale-specific CJK fallbacks; no font download",
+      "source_ref": "5f05eb7a9d07803c0773b9531359f17d924552e2",
+      "source_paths": [
+        "css/main.css"
+      ],
+      "source_urls": [
+        "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/css/main.css"
+      ],
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/thirteenth-bell/0.3.1/index.html",
+      "bytes": null,
+      "sha256": null,
+      "format": "system font fallback",
+      "dimensions": null,
+      "origin": "Font names are CSS requests, not distributed files. Actual selected fonts depend on OS/browser.",
+      "rights": "No font binaries redistributed by these declarations.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/css/main.css"
+      ],
+      "missing_evidence": "Actual desktop/phone/tablet glyph coverage and fluent JA/zh-Hans readability remain unobserved.",
+      "status": "not_bundled; physical_device_review_pending",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "notebook-system-fonts",
+      "game": "notebook",
+      "kind": "system_font_group",
+      "role": "Georgia/Noto Serif JP/SC/serif and system-ui; Caveat separately inventoried",
+      "source_ref": "a7382336eb6f749268a71b065e4cf30f0190dbe0",
+      "source_paths": [
+        "game/src/style.css"
+      ],
+      "source_urls": [
+        "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/game/src/style.css"
+      ],
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "development/toms-notebook/0.2.1/assets/index-D8-Ke2le.css",
+      "bytes": null,
+      "sha256": null,
+      "format": "system font fallback",
+      "dimensions": null,
+      "origin": "Font names are CSS requests, not distributed files. Actual selected fonts depend on OS/browser.",
+      "rights": "No font binaries redistributed by these declarations.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/a7382336eb6f749268a71b065e4cf30f0190dbe0/game/src/style.css"
+      ],
+      "missing_evidence": "Actual desktop/phone/tablet glyph coverage and fluent JA/zh-Hans readability remain unobserved.",
+      "status": "not_bundled; physical_device_review_pending",
+      "owner_role": "Game art maintainer; assignment TBD"
+    },
+    {
+      "id": "hub-system-fonts",
+      "game": "hub",
+      "kind": "system_font_group",
+      "role": "Arial/Helvetica, Georgia/Times and system monospace",
+      "source_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "source_paths": [
+        "styles.css"
+      ],
+      "source_urls": [
+        "https://github.com/PaperStrange/IndiaGames/blob/278d21504f3f050d9ceeaa64feb790dfbd5829f5/styles.css"
+      ],
+      "published_ref": "278d21504f3f050d9ceeaa64feb790dfbd5829f5",
+      "published_path": "styles.css",
+      "bytes": null,
+      "sha256": null,
+      "format": "system font fallback",
+      "dimensions": null,
+      "origin": "Font names are CSS requests, not distributed files. Actual selected fonts depend on OS/browser.",
+      "rights": "No font binaries redistributed by these declarations.",
+      "evidence": [
+        "https://github.com/PaperStrange/IndiaGames/blob/278d21504f3f050d9ceeaa64feb790dfbd5829f5/styles.css"
+      ],
+      "missing_evidence": "Actual desktop/phone/tablet glyph coverage and fluent JA/zh-Hans readability remain unobserved.",
+      "status": "not_bundled; physical_device_review_pending",
+      "owner_role": "Hub presentation maintainer; assignment TBD"
+    }
+  ],
+  "summary": {
+    "entries": 29,
+    "file_entries": 17,
+    "active_hub_capture_bytes": 512820,
+    "notebook_unused_leather_bytes": 421368
+  }
+}

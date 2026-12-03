@@ -1,5 +1,7 @@
 # Standalone game handover prompts
 
+The December 3 [UI/art workstream](../ui-art-2026-12-03/README.md) now leads every prompt: two distinct candidates per game, a current-asset inventory and collection/governance plan. Audit delivered; design boards, selection and runtime work pending.
+
 These documents are stored on the repository’s default **main** branch. Copy one complete prompt into a new agent session for the game you want to continue. Each names its canonical source branch, exact tested version, build identity, commands, completed work, unfinished checks and release boundaries. Fetch and inspect newer remote changes before relying on a recorded HEAD.
 
 | Game | Source branch | Standalone prompt |
