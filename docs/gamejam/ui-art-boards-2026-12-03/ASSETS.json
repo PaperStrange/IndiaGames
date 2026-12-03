@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "game": "keepers-frame",
+  "kind": "scripted_visual_design_study",
+  "created_date_utc": "2026-12-03",
+  "baseline_source_commit": "dc39de8fa3ba175acc067a4c4e09820eee2f2d03",
+  "baseline_game_version": "0.3.1",
+  "author": "Codex agent for PaperStrange/IndiaGames; authored December 3, 2026",
+  "rights": "Original project-authored CSS/SVG and study text for authorized project use. No general public artwork reuse license is declared by this manifest.",
+  "external_assets": [],
+  "generated_images": [],
+  "telemetry": false,
+  "persistent_player_storage": false,
+  "fonts": {
+    "type": "installed system-font stacks only",
+    "bundled_files": [],
+    "note": "Family names are fallback requests, not bundled font licenses or a guarantee of glyph availability."
+  },
+  "groups": [
+    {
+      "id": "vivid-study-shell",
+      "files": [
+        "index.html",
+        "styles.css"
+      ],
+      "content": "Responsive study composition, native navigation, localized HTML labels, focus states, paper and console treatments",
+      "master": "Editable HTML/CSS"
+    },
+    {
+      "id": "iona-a-harbor",
+      "files": [
+        "board.js"
+      ],
+      "master": "harborA(), boat(), lamp(), person()",
+      "content": "Original layered harbor vectors with offshore, shoals and quay positions; selected beam separated from last sent consequence",
+      "format": "inline SVG, 900 by 540 viewBox",
+      "derivation": "New authored concept; no captured pixels or third-party artwork"
+    },
+    {
+      "id": "iona-b-route-console",
+      "files": [
+        "board.js"
+      ],
+      "master": "harborB(), boat(), lamp()",
+      "content": "Original instrument-map vectors with route, bearing and boat position",
+      "format": "inline SVG, 640 by 480 viewBox",
+      "derivation": "New authored concept; same narrative states as Iona A"
+    },
+    {
+      "id": "mara-a-cutaway",
+      "files": [
+        "board.js"
+      ],
+      "master": "workshopA(), table(), tea(), chair(), person()",
+      "content": "Original cutaway room, door/window, furniture, visitor and repaired chair",
+      "format": "inline SVG, 900 by 540 viewBox",
+      "derivation": "New authored concept; no captured pixels or third-party artwork"
+    },
+    {
+      "id": "mara-b-room-plan",
+      "files": [
+        "board.js"
+      ],
+      "master": "workshopB()",
+      "content": "Original overhead graph-paper room plan, furniture positions and blocked/clear paths",
+      "format": "inline SVG, 640 by 480 viewBox",
+      "derivation": "New authored concept; same narrative states as Mara A"
+    },
+    {
+      "id": "localized-state-copy",
+      "files": [
+        "board.js"
+      ],
+      "master": "COPY",
+      "content": "Six states per story, complete English/Japanese/Simplified Chinese descriptions and labels",
+      "status": "Draft translations; fluent review pending"
+    }
+  ],
+  "semantic_references": [
+    "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/src/stories/iona/index.js",
+    "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/src/stories/iona/stage.js",
+    "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/vivid-2.5d-photo-game/play/src/stories/mara/room.js"
+  ],
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 4171,
+      "sha256": "b0c1f85d58589e29d1d9e1b01941a74aa56fc8e54fed2f1580259d0bbd689bc0",
+      "role": "critical-path study source"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 9169,
+      "sha256": "51b411a3d5f053f503cc0f59d21fe8e26c27bc0654dd65ce45ade5e30d121a42",
+      "role": "critical-path study source"
+    },
+    {
+      "path": "board.js",
+      "bytes": 33760,
+      "sha256": "4aa194f09422606fb7a09993d538a3a1d8cd2faff083e96bfb2d0a2d204e40d8",
+      "role": "critical-path study source"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7703,
+      "sha256": "5b3c10d6e5ece3c880a2c41c9b9fe577a24b2e1ed82094d4bdfd57e8c6c4245a",
+      "role": "study documentation"
+    }
+  ],
+  "critical_path_bytes": 47100,
+  "working_art_budget_bytes": 262144,
+  "provenance_limits": [
+    "Manifest is not a license for existing unrelated repository artwork.",
+    "No human preference, fluent review, physical device or official release approval is implied.",
+    "Study art depicts scripted states; it is not a gameplay screenshot."
+  ],
+  "self_hash_note": "ASSETS.json is excluded from its own file hashes."
+}
