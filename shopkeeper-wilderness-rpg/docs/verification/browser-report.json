@@ -1,0 +1,78 @@
+{
+  "started_at": "2026-12-03T17:12:58.016Z",
+  "url": "http://127.0.0.1:3000/shopkeeper-wilderness-rpg/",
+  "checks": [
+    {
+      "name": "desktop landing",
+      "detail": "Three selectable merchant backgrounds; no horizontal overflow."
+    },
+    {
+      "name": "keyboard start and field guide",
+      "detail": "Guide opens/closes and Enter starts the selected background."
+    },
+    {
+      "name": "reset cancellation",
+      "detail": "Cancel preserves the entire saved adventure."
+    },
+    {
+      "name": "battle save and resume",
+      "detail": "A partially played encounter survives reload; saved state and rendered AP/enemy HP both match."
+    },
+    {
+      "name": "day 1 visible journey",
+      "detail": {
+        "phase": "night",
+        "revenue": 94,
+        "battles": 1
+      }
+    },
+    {
+      "name": "day 2 visible journey",
+      "detail": {
+        "phase": "night",
+        "revenue": 164,
+        "battles": 1
+      }
+    },
+    {
+      "name": "day 3 visible journey",
+      "detail": {
+        "phase": "victory",
+        "revenue": 164,
+        "battles": 2
+      }
+    },
+    {
+      "name": "full UI victory",
+      "detail": {
+        "role": "apothecary",
+        "day": 3,
+        "revenue": 164,
+        "seed": 4252412812,
+        "actions": 71
+      }
+    },
+    {
+      "name": "900px emulated touch journey",
+      "detail": "Tap through background, gathering and return, select display goods and complete a sale without horizontal overflow. This is browser emulation, not a physical-device test."
+    },
+    {
+      "name": "390px emulated touch journey",
+      "detail": "Tap through background, gathering and return, select display goods and complete a sale without horizontal overflow. This is browser emulation, not a physical-device test."
+    },
+    {
+      "name": "runtime cleanliness",
+      "detail": "No JavaScript exceptions, error-level console messages or failed resource requests."
+    }
+  ],
+  "failures": [],
+  "screenshots": [
+    "desktop-landing.png",
+    "desktop-battle.png",
+    "desktop-victory.png",
+    "touch-900-shop.png"
+  ],
+  "gameplay_actions": 83,
+  "finished_at": "2026-12-03T17:13:11.415Z",
+  "note": "Selected screenshots copied from the final complete browser run. All gameplay inputs used visible controls; save state was read only."
+}

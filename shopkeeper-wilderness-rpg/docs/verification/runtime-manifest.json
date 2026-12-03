@@ -1,0 +1,24 @@
+{
+  "version": "0.1.0",
+  "browser_finished_at": "2026-12-03T17:13:11.415Z",
+  "checks": {
+    "unit_tests": 24,
+    "browser_checks": 11,
+    "preview_path_checks": 10
+  },
+  "files": {
+    "index.html": "4511a250331d472bdb852871122417f3c1b221c59b2f9b198ab7e3c1091c249f",
+    "styles.css": "16bd1e7d01fe1666e6b6c71fc6340051d2d05214548f9d7b18f89fa321544c82",
+    "package.json": "d45ff6a2013a88eba8fc7128a580eb5ce847830096d36ade88be26ef0d1db344",
+    "scripts/serve.py": "094a26840d956a5bc6addf7a598fed58ad70ce9fc5ef167e6dbcc7b1dc0224ff",
+    "src/app.js": "ab96f7ab13610c6760f49d3ca0865c912f061423e19d2d76ce9c6b897f2bed18",
+    "src/art.js": "70ddf490405290e2a53e007823c4e8291e196f6d9fdcac607d2ee029063ec179",
+    "src/content.js": "2e84471801b8f5534f5725809fb373bf0f84270916334d3164c66fc9a4c9fd63",
+    "src/engine.js": "2fc4fdea8c9ba2f98efcf75b197ed2670e461e86dc6a667d7a246c450a7e4463",
+    "src/storage.js": "b5c32d491a821aca11cd6b3c07c9910d06f112b2cdc6f8d6020040f5287641a9",
+    "assets/favicon.svg": "f1908c1e3f7796888868609c88fa73f7772ec1203ceda2dac5eace98566637e8",
+    "tests/browser.mjs": "9b3fd32082e5f6c3d0107873d51c4c5c10b8eb0a305eba813f0abb247a4ed447",
+    "tests/engine.test.mjs": "db91ac2d84ff08a5fd2cf054a75dc5899ad7c20cbd84e68cdcace100e42198b7",
+    "tests/storage.test.mjs": "79a2477b59096f593fbc4e91c11e245ea722f250ed5416e0377d3fd597091c5d"
+  }
+}
