@@ -172,7 +172,7 @@ function render(announce = false) {
   url.search = new URLSearchParams({ direction, step: String(step), lang: language }).toString();
   history.replaceState(null, '', url);
   if (announce) $('announcement').textContent = `${direction === 'a' ? c.aTitle : c.bTitle}. ${c.position(step + 1)}. ${current.title}`;
-  if (previouslyFocused instanceof HTMLButtonElement && previouslyFocused.disabled) $('state-title').focus({ preventScroll: true });
+  if (previouslyFocused instanceof HTMLButtonElement && previouslyFocused.disabled) $('state-title').focus();
 }
 
 $('direction-a').addEventListener('click', () => { direction = 'a'; render(true); });

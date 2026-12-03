@@ -16,11 +16,11 @@
       "sha256": "dbc57c1de4e3627218cc811bb958652b055bf39f03badd827198ddea3193ebc5"
     },
     "board.js": {
-      "bytes": 27355,
-      "sha256": "abbcea9314711fc880d2ad5be59fa8174bc0a1ffd5fdff39b5b4226ca8216f17"
+      "bytes": 27332,
+      "sha256": "43d980fef27f171072623e8bea31afbe0d1eb1d3ad669b832c656d0ee41cc348"
     }
   },
-  "critical_path_bytes": 44355,
+  "critical_path_bytes": 44332,
   "budget_note": "Below the provisional 256 KiB added critical-path-art working budget; count includes HTML/CSS/JS, not measured network compression or device cost.",
   "resources": [
     {
