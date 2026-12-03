@@ -1,5 +1,9 @@
 # Agent handover prompt — The Thirteenth Bell
 
+## Safe-stop checkpoint · December3
+
+Owner reported allowance below3%. Source backup `d6fb104a956d532084b74015e9b9e06316af1f7d` is pushed. [Restart checklist](../distinct-worlds-2026-12-03/RESTART.md) lists completed and unfinished checks. New visual work is **unpublished**; current public playable version below remains valid. Resume final verification and publication before claiming this iteration delivered.
+
 ## Visual state-board milestone · December 3, 2026
 
 The [two-direction study](https://paperstrange.github.io/IndiaGames/design-studies/ui-art-2026-12-03/thirteenth-bell/) is a scripted concept, not a new game build. [Source and state mapping](https://github.com/PaperStrange/IndiaGames/blob/8cfde431c74ab8882336f80e915f5883c52a5360/docs/gamejam/ui-art-boards-2026-12-03/README.md) at `8cfde431c74ab8882336f80e915f5883c52a5360`; [publication catalog](../ui-art-boards-2026-12-03/catalog.json) pins all files. The game runtime is unchanged from `5f05eb7a9d07803c0773b9531359f17d924552e2`. Current playable identity remains in the patch checkpoint below.

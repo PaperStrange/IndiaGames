@@ -16,7 +16,7 @@ const out = resolve(process.env.HUB_EVIDENCE_DIR || join(tmpdir(), 'indiagames-h
 const githubRoot = 'https://github.com/PaperStrange/IndiaGames/';
 const laneIds = ['memorable', 'vivid', 'bell', 'notebook'];
 const gameIds = { memorable: 'small-hours', vivid: 'keepers-frame', bell: 'thirteenth-bell', notebook: 'toms-notebook' };
-const previewVersions = { memorable: '0.3.1', vivid: '0.3.1', bell: '0.3.1', notebook: '0.2.1' };
+const previewVersions = { memorable: '0.3.1', vivid: '0.3.1', bell: '0.4.0', notebook: '0.2.1' };
 const gameFolders = ['small-hours', 'keepers-frame', 'thirteenth-bell', 'toms-notebook'];
 const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const blob = object => execFileSync('git', ['show', object], { cwd: root, maxBuffer: 16 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -115,7 +115,7 @@ async function verifyIdentity(tasks, manifest, presentation, releases) {
   assert.deepEqual(manifest.sources.filter(source => source.development_preview_path).map(source => source.lane), laneIds, 'The four-preview milestone requires all four playable routes');
   report.development_previews = [];
   for (const source of manifest.sources.filter(source => source.development_preview_path)) {
-    assert.equal(source.development_version, previewVersions[source.lane], 'Current interaction-repair version required');
+    assert.equal(source.development_version, previewVersions[source.lane], 'Current published development version required');
     const prefix = 'development/' + gameIds[source.lane] + '/';
     assert.ok(source.development_preview_path.startsWith(prefix));
     assert.match(source.development_preview_path.slice(prefix.length), /^\d+\.\d+\.\d+\/$/);

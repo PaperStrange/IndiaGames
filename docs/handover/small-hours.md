@@ -1,5 +1,9 @@
 # Small Hours — standalone next-agent handover
 
+## Safe-stop checkpoint · December3
+
+Owner reported allowance below3%. Source backup `b6f55ad92f01241e5b9bba8f5246d1f49823c7b5` is pushed. [Restart checklist](../distinct-worlds-2026-12-03/RESTART.md) lists completed and unfinished checks. New visual work is **unpublished**; current public playable version below remains valid. Resume final verification and publication before claiming this iteration delivered.
+
 ## Visual state-board milestone · December 3, 2026
 
 The [two-direction study](https://paperstrange.github.io/IndiaGames/design-studies/ui-art-2026-12-03/small-hours/) is a scripted concept, not a new game build. [Source and state mapping](https://github.com/PaperStrange/IndiaGames/blob/2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa/docs/gamejam/ui-art-boards-2026-12-03/README.md) at `2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa`; [publication catalog](../ui-art-boards-2026-12-03/catalog.json) pins all files. The game runtime is unchanged from `86be3df4f1a1f436329dd0b07c22aa7e2707eb8a`. Current playable identity remains in the patch checkpoint below.

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Notebook visual identity study: expressive black ink, open white paper, cobalt water and carmine repair feedback.">
+  <title>Notebook — black ink, open paper</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='white'/%3E%3Cpath d='M5 24L11 7L17 24L23 7L27 24' fill='none' stroke='%23111111' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./board.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#study" id="skip">Skip to the study</a>
+  <header class="topbar wrap"><a id="studio" href="https://paperstrange.github.io/IndiaGames/">IndiaGames · studio</a><label class="language-label"><span id="language-label">Language</span><select id="language"><option value="en">English</option><option value="ja">日本語</option><option value="zh-Hans">简体中文</option></select></label></header>
+  <main id="study" class="wrap" tabindex="-1">
+    <section class="intro" aria-labelledby="title"><div><p class="eyebrow" id="study-label">Design study · scripted states · not a game build</p><h1 id="title">The Margin Garden</h1><p class="lede" id="premise">A line can carry a little life.</p></div><div class="edition"><span id="baseline">Based on Notebook 0.2.1</span><span id="draft">EN / 日本語 / 简体中文 · draft translations</span><a id="play" href="https://paperstrange.github.io/IndiaGames/development/toms-notebook/0.2.1/">Play the current game</a></div></section>
+    <nav class="state-nav" id="state-nav" aria-label="Six scripted states">
+      <button type="button" data-step="0" aria-current="step"><span aria-hidden="true">01</span><strong></strong></button>
+      <button type="button" data-step="1"><span aria-hidden="true">02</span><strong></strong></button>
+      <button type="button" data-step="2"><span aria-hidden="true">03</span><strong></strong></button>
+      <button type="button" data-step="3"><span aria-hidden="true">04</span><strong></strong></button>
+      <button type="button" data-step="4"><span aria-hidden="true">05</span><strong></strong></button>
+      <button type="button" data-step="5"><span aria-hidden="true">06</span><strong></strong></button>
+    </nav>
+    <div class="pager"><button type="button" id="previous-state">Previous state</button><p id="state-position">State 1 / 6</p><button type="button" id="next-state">Next state</button></div>
+    <section class="working-spread" aria-labelledby="state-title">
+      <div id="scene" role="img" aria-label="A blue drop and a dry seed separated by a black blot."></div>
+      <aside class="margin-notes"><p class="eyebrow" id="read-label">Read the page</p><h2 id="state-title" tabindex="-1"></h2><p id="state-description"></p><div class="notice"><h3 id="notice-title">What should be noticed</h3><p id="notice"></p></div><p class="repair-note" id="repair-note"></p></aside>
+    </section>
+    <ul class="material-key" id="material-key" aria-label="Scene key"><li><i class="key-ink" aria-hidden="true"></i><span id="key-ink">Authored example mark</span></li><li><i class="key-water" aria-hidden="true"></i><span id="key-water">Water</span></li><li><i class="key-contact" aria-hidden="true"></i><span id="key-contact">Contact / previous test</span></li><li><i class="key-blot" aria-hidden="true"></i><span id="key-blot">Water-absorbing blot</span></li></ul>
+    <section class="question" aria-labelledby="question-title"><p class="eyebrow" id="question-label">A question for the next observation</p><h2 id="question-title"></h2><p id="question-limit"></p></section>
+    <p class="study-limit" id="study-limit">This viewer changes scripted illustrations only. Draw, test and optionally save in the current game; no player result is recorded here.</p>
+    <noscript><p>This design study needs JavaScript to select states. The current game and design notes remain linked.</p></noscript>
+  </main>
+  <footer class="wrap"><a id="previous-study" href="https://paperstrange.github.io/IndiaGames/design-studies/ui-art-2026-12-03/toms-notebook/">Earlier A/B study</a><a id="notes" href="https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/PLAN.md">Design plan and open questions</a><span id="footer-note">Visual identity study · December 2026</span></footer>
+  <p class="sr-only" aria-live="polite" aria-atomic="true" id="announcement"></p>
+</body>
+</html>

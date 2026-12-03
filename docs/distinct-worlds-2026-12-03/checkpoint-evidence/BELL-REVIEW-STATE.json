@@ -1,0 +1,58 @@
+{
+  "status": "paused_at_user_allowance_boundary",
+  "reason": "User reports allowance below5%; coordinator ordered no new QA. Account allowance was not independently visible to reviewer.",
+  "reviewer": "/root/resume_review",
+  "owned_processes_running": false,
+  "settled_plan_commit": "196d3dcdc1cb4c19e07b185b4de33828bb4ea9b4",
+  "bell_checkout_head_at_checkpoint": "d6fb104a956d532084b74015e9b9e06316af1f7d",
+  "tested_candidate": {
+    "html_sha256": "40d0f346672b0c8b43d17b3c73a40471fbd29b12c8e3842140bc9ff028dc7e0b",
+    "bytes": 369050,
+    "retained_export": "reviewed-export-01/",
+    "independent_browser_scenarios": 17,
+    "targeted_motion_probes": 3,
+    "browser_errors": 0,
+    "artifact_changed_during_checks": false
+  },
+  "latest_candidate": {
+    "html_sha256": "88da8f9ca682817b3b7a3a87d0396a9e8a7ae58d012b3e0e71201db127733eaa",
+    "bytes": 369400,
+    "retained_export": "reviewed-export-final-unverified/",
+    "static_delta_review": "Only chronology action heading, its English registry entry and Japanese/Simplified Chinese translations changed; same locale catalog and all other source hashes.",
+    "new_browser_checks_run": false,
+    "independent_final_source_approval": false
+  },
+  "completed": [
+    "Baseline motion failures independently reproduced and retained",
+    "Read-only source architecture and acceptance contract",
+    "Frozen40d0f346 independent17 scenarios and3 probes pass",
+    "Original normal-motion6-stage baseline snapshot parity passes",
+    "New Bell SVG parsed, source hash/provenance checked and desktop art inspected",
+    "Actual candidate desktop/phone town and safe receipt visually inspected",
+    "Final88da8f9c heading-only static delta read"
+  ],
+  "remaining": [
+    "Read author final source commit and completed in-flight suite reports",
+    "Run narrow final chronology-label browser probe in EN/JA/zh-Hans; not started",
+    "Bind source files to committed final source and isolated reproducible export",
+    "Review main integration and final source/catalog/capture/check identities",
+    "CI and public deployment/readback, only when user resumes"
+  ],
+  "reports": {
+    "CANDIDATE-REVIEW.md": {
+      "sha256": "5b7767c4095297b3986234fb7947de6a05e5feb6d7a4a6ce01770ef00dd00e8b"
+    },
+    "TEST-RECEIPTS.json": {
+      "sha256": "748faf104624c1847b2315d4f8cd8cc0084707414fa50a7dc15be1c244bb7668"
+    },
+    "candidate-regression-01/report.json": {
+      "sha256": "8c8157afa3225d43ae468f3334a88a94a8c90c9b92855745fa2617e7899e4da9"
+    },
+    "candidate-probe-01/report.json": {
+      "sha256": "a77907714f6e36300868a9c328528959adc19826ccee070069f1184b3c7f3712"
+    },
+    "baseline-probe-both-modes/report.json": {
+      "sha256": "aaa82e438515835e46e73e523d435734e738b21d23e6f90dc53060754bffcb47"
+    }
+  }
+}

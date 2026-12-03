@@ -2,8 +2,8 @@
   "schema_version": 2,
   "review_date_utc": "2026-11-04",
   "repository": "https://github.com/PaperStrange/IndiaGames",
-  "coordination_branch": "design/ui-art-state-boards-2026-12-03",
-  "coordination_base": "90fe179418e7d9eab248636f3b18cb556b3741af",
+  "coordination_branch": "design/distinct-worlds-bell-2026-12-03",
+  "coordination_base": "2f6a8ef75c1c807e3f75e8b865a3286d8e7fbe04",
   "implementation_started": true,
   "incoming_evidence": {
     "status": "november_6_owner_confirmed_human_feedback_reconciled",
@@ -44,7 +44,7 @@
       "lane": "memorable",
       "name": "Small Hours",
       "branch": "memorable-moments-game",
-      "reviewed_head": "2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa",
+      "reviewed_head": "b6f55ad92f01241e5b9bba8f5246d1f49823c7b5",
       "prior_manifest_source": "f8b725d2ce3038a38c0b49dce564bc0c7b0856d0",
       "runtime_scope": [
         "memorable-moments-game/play",
@@ -277,13 +277,34 @@
         "translation_status": "draft_unreviewed",
         "human_validation": false,
         "inventory_sha256": "8a94bcee51c6827decb7a5e890e78bdc4503ecffb267c0388828b4b83abbf4f7"
+      },
+      "visual_identity_study": {
+        "kind": "scripted-design-study",
+        "source_commit": "b6f55ad92f01241e5b9bba8f5246d1f49823c7b5",
+        "source_path": "docs/gamejam/visual-identity-2026-12-03/",
+        "publication_path": "design-studies/visual-identity-2026-12-03/small-hours/",
+        "directions": [
+          "identity"
+        ],
+        "stories": [
+          "default"
+        ],
+        "states_per_story": 6,
+        "locales": [
+          "en",
+          "ja",
+          "zh-Hans"
+        ],
+        "translation_status": "draft_unreviewed",
+        "human_validation": false,
+        "inventory_sha256": "9688f2af7eca28382436ead90295766d24c7b486b00ab174ebcd19fe3bdffd47"
       }
     },
     {
       "lane": "vivid",
       "name": "Vivid — small worlds, lasting traces",
       "branch": "vivid-2.5d-photo-game",
-      "reviewed_head": "04980b79d400add08ba74c718bf700bbe46f39c9",
+      "reviewed_head": "6b5efe874fcfc09966aa02225a0a009606656032",
       "prior_manifest_source": "0b35e3fb23bef222f3f3cae72d2b78f6ab72d18b",
       "runtime_scope": [
         "vivid-2.5d-photo-game/play"
@@ -642,6 +663,28 @@
         "translation_status": "draft_unreviewed",
         "human_validation": false,
         "inventory_sha256": "476f710636af4d97cdf8689abe9505a71e8afc290c43071522c60f9c1a90ebdb"
+      },
+      "visual_identity_study": {
+        "kind": "scripted-design-study",
+        "source_commit": "6b5efe874fcfc09966aa02225a0a009606656032",
+        "source_path": "docs/gamejam/visual-identity-2026-12-03/",
+        "publication_path": "design-studies/visual-identity-2026-12-03/keepers-frame/",
+        "directions": [
+          "identity"
+        ],
+        "stories": [
+          "iona",
+          "mara"
+        ],
+        "states_per_story": 6,
+        "locales": [
+          "en",
+          "ja",
+          "zh-Hans"
+        ],
+        "translation_status": "draft_unreviewed",
+        "human_validation": false,
+        "inventory_sha256": "d8c69a34b88e10f7859c75589dad577384e74019f60e31e8e28831eb33bc0393"
       }
     },
     {
@@ -905,7 +948,7 @@
       "lane": "notebook",
       "name": "Tom’s Notebook · ink redesign",
       "branch": "toms_notebook",
-      "reviewed_head": "1eb5c6a7e2fd9a7973983b8addd1bcea4682c961",
+      "reviewed_head": "6c1636759a1b3bec2202deed33f547840af96b92",
       "runtime_scope": [
         "game"
       ],
@@ -1135,6 +1178,27 @@
         "translation_status": "draft_unreviewed",
         "human_validation": false,
         "inventory_sha256": "925ba7b217722279a848459d599c589717f3bb79469cf1d156bb26ed8f2531c9"
+      },
+      "visual_identity_study": {
+        "kind": "scripted-design-study",
+        "source_commit": "6c1636759a1b3bec2202deed33f547840af96b92",
+        "source_path": "docs/gamejam/visual-identity-2026-12-03/",
+        "publication_path": "design-studies/visual-identity-2026-12-03/toms-notebook/",
+        "directions": [
+          "identity"
+        ],
+        "stories": [
+          "default"
+        ],
+        "states_per_story": 6,
+        "locales": [
+          "en",
+          "ja",
+          "zh-Hans"
+        ],
+        "translation_status": "draft_unreviewed",
+        "human_validation": false,
+        "inventory_sha256": "fca470792bbfc21f8d6ce38e1253709b8da122c1925cda86ba94e68e39b18be8"
       }
     }
   ],
@@ -1373,7 +1437,7 @@
   },
   "plan_date_utc": "2026-11-15",
   "evidence_intake_date_utc": "2026-11-04",
-  "publication_branch": "design/ui-art-state-boards-2026-12-03",
+  "publication_branch": "design/distinct-worlds-bell-2026-12-03",
   "historical_review_commit": "e0a3b13bcc8eb212a0f9b61a0f2d909a34fadaee",
   "dashboard_date_utc": "2026-12-03",
   "historical_coordination_branch": "gamejam-next-iteration-2026-10-20",
@@ -2223,5 +2287,21 @@
       "human_validation": false,
       "game_runtime_changed": false
     }
+  },
+  "visual_identity_iteration": {
+    "date_utc": "2026-12-03",
+    "plan_document": "docs/distinct-worlds-2026-12-03/PLAN.md",
+    "status": "source_integrated_final_verification_pending",
+    "gallery_path": "design-studies/visual-identity-2026-12-03/",
+    "studies_catalog": "docs/distinct-worlds-2026-12-03/studies.json",
+    "study_games": [
+      "small-hours",
+      "keepers-frame",
+      "toms-notebook"
+    ],
+    "playable_game": "thirteenth-bell",
+    "playable_version": "0.4.0",
+    "human_validation": false,
+    "official_release": false
   }
 }

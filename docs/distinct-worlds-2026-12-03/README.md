@@ -1,5 +1,7 @@
 # Four distinct worlds / Bell 0.4.0
 
+**Paused at the owner-reported allowance below 5%. This branch is an unfinished checkpoint, not a deployable publication. Read [RESTART.md](RESTART.md) before continuing.**
+
 The owner identified a shared visual vocabulary across the games and a Bell map that was too schematic. This iteration separates material, silhouette, light, composition and color, and brings Bell's town and actual consequences into its playable interface. [Settled plan](PLAN.md) · [Human handoff](HUMAN-HANDOFF.md).
 
 | Game | Visual hypothesis | Product boundary |

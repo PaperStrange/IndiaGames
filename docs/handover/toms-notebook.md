@@ -1,5 +1,9 @@
 # Continue Tom’s Notebook: The Margin Garden
 
+## Safe-stop checkpoint · December3
+
+Owner reported allowance below3%. Source backup `6c1636759a1b3bec2202deed33f547840af96b92` is pushed. [Restart checklist](../distinct-worlds-2026-12-03/RESTART.md) lists completed and unfinished checks. New visual work is **unpublished**; current public playable version below remains valid. Resume final verification and publication before claiming this iteration delivered.
+
 ## Visual state-board milestone · December 3, 2026
 
 The [two-direction study](https://paperstrange.github.io/IndiaGames/design-studies/ui-art-2026-12-03/toms-notebook/) is a scripted concept, not a new game build. [Source and state mapping](https://github.com/PaperStrange/IndiaGames/blob/1eb5c6a7e2fd9a7973983b8addd1bcea4682c961/docs/gamejam/ui-art-boards-2026-12-03/README.md) at `1eb5c6a7e2fd9a7973983b8addd1bcea4682c961`; [publication catalog](../ui-art-boards-2026-12-03/catalog.json) pins all files. The game runtime is unchanged from `a7382336eb6f749268a71b065e4cf30f0190dbe0`. Current playable identity remains in the patch checkpoint below.

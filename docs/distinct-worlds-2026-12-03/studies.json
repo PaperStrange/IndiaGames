@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-03",
+  "main_base": "2f6a8ef75c1c807e3f75e8b865a3286d8e7fbe04",
+  "scope": "Three revised visual studies; Bell is separately published as an actual0.4.0 development game. No new human evidence.",
+  "studies": [
+    {
+      "game": "small-hours",
+      "lane": "memorable",
+      "kind": "scripted-design-study",
+      "source_commit": "b6f55ad92f01241e5b9bba8f5246d1f49823c7b5",
+      "source_path": "docs/gamejam/visual-identity-2026-12-03/",
+      "runtime_unchanged_against": "2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa",
+      "source_readme": "https://github.com/PaperStrange/IndiaGames/blob/b6f55ad92f01241e5b9bba8f5246d1f49823c7b5/docs/gamejam/visual-identity-2026-12-03/README.md",
+      "publication_path": "design-studies/visual-identity-2026-12-03/small-hours/",
+      "directions": [
+        "identity"
+      ],
+      "stories": [
+        "default"
+      ],
+      "states_per_story": 6,
+      "locales": [
+        "en",
+        "ja",
+        "zh-Hans"
+      ],
+      "translation_status": "draft_unreviewed",
+      "human_validation": false,
+      "files": {
+        "ASSETS.json": "664a0cb5921cd9898a37102aee55e6d71d5654b9514068a80826395fd8b503c7",
+        "QA.md": "6102b00734611e61fcab0652ad018fc7400c263a7a0bb50c9becf925600a75f8",
+        "README.md": "a2bb76aa0f1bfade7677e2b8e3f5ce41a836eb69012d1f2b8f0c03664dba16bc",
+        "board.js": "029bd569b975f07e8243d2451c5f3d5c99440351908f0a0dc47bccaf57e67900",
+        "favicon.svg": "3cc11fe38f0f7294deeff290a39651beeb56af60b2d66f1b4e868cf0e0607658",
+        "index.html": "2bb662aa8cbc696d75779ac9cc40b6f862c6ecd4f2b018999b66357ff92918e0",
+        "styles.css": "c52f3fa43d9b094bc48dc01c68b1103e0f80be2e37a95f7d299f9f27ee8ca210"
+      },
+      "file_count": 7,
+      "bytes": 47553,
+      "inventory_sha256": "9688f2af7eca28382436ead90295766d24c7b486b00ab174ebcd19fe3bdffd47"
+    },
+    {
+      "game": "keepers-frame",
+      "lane": "vivid",
+      "kind": "scripted-design-study",
+      "source_commit": "6b5efe874fcfc09966aa02225a0a009606656032",
+      "source_path": "docs/gamejam/visual-identity-2026-12-03/",
+      "runtime_unchanged_against": "04980b79d400add08ba74c718bf700bbe46f39c9",
+      "source_readme": "https://github.com/PaperStrange/IndiaGames/blob/6b5efe874fcfc09966aa02225a0a009606656032/docs/gamejam/visual-identity-2026-12-03/README.md",
+      "publication_path": "design-studies/visual-identity-2026-12-03/keepers-frame/",
+      "directions": [
+        "identity"
+      ],
+      "stories": [
+        "iona",
+        "mara"
+      ],
+      "states_per_story": 6,
+      "locales": [
+        "en",
+        "ja",
+        "zh-Hans"
+      ],
+      "translation_status": "draft_unreviewed",
+      "human_validation": false,
+      "files": {
+        "ASSETS.json": "c7a787f714b3ed9b3d70ee58db1f19b52c10504b4c7ab318ddf49f173ce832c6",
+        "README.md": "5588d137cf1b56443bb02af72c28dfbcf42683106ea2de9150e525cd8e55125e",
+        "board.js": "d4de480cb611162021de843b3184e0dbdaba1f6d4e5f3709d515b6ad132b054e",
+        "index.html": "138d674c16cb27f7233948e364cc690461441e28e8b9349619914f94083da442",
+        "styles.css": "7244493a49e2ad19567f1e9f7bf43b0b1835376e6a6cbde0784ae36bd8e412ee"
+      },
+      "file_count": 5,
+      "bytes": 62488,
+      "inventory_sha256": "d8c69a34b88e10f7859c75589dad577384e74019f60e31e8e28831eb33bc0393"
+    },
+    {
+      "game": "toms-notebook",
+      "lane": "notebook",
+      "kind": "scripted-design-study",
+      "source_commit": "6c1636759a1b3bec2202deed33f547840af96b92",
+      "source_path": "docs/gamejam/visual-identity-2026-12-03/",
+      "runtime_unchanged_against": "1eb5c6a7e2fd9a7973983b8addd1bcea4682c961",
+      "source_readme": "https://github.com/PaperStrange/IndiaGames/blob/6c1636759a1b3bec2202deed33f547840af96b92/docs/gamejam/visual-identity-2026-12-03/README.md",
+      "publication_path": "design-studies/visual-identity-2026-12-03/toms-notebook/",
+      "directions": [
+        "identity"
+      ],
+      "stories": [
+        "default"
+      ],
+      "states_per_story": 6,
+      "locales": [
+        "en",
+        "ja",
+        "zh-Hans"
+      ],
+      "translation_status": "draft_unreviewed",
+      "human_validation": false,
+      "files": {
+        "ASSETS.json": "2b32d7d7295e23e7682d161806272cf53a0a4e00143c279636919aabc8a0ffd2",
+        "README.md": "ee8e055e0758dc967237991b0a4c950a583f957ed68136ef0e16e79e6d07138f",
+        "board.js": "65f4194a9b54e732336a334bba4863c169c858099850680d84078fb5dd5ae439",
+        "index.html": "4f0aa383d2eae5699a718fd6c50485ffd508503358e390b762f10e435abaf5eb",
+        "styles.css": "579d82754308f0c5d33cc0b854491d11d927484005935a7082642588208eba87"
+      },
+      "file_count": 5,
+      "bytes": 52496,
+      "inventory_sha256": "fca470792bbfc21f8d6ce38e1253709b8da122c1925cda86ba94e68e39b18be8"
+    }
+  ]
+}

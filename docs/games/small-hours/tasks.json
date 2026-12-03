@@ -833,10 +833,10 @@
     "completion_evidence": [],
     "authorization_date_utc": "2026-12-03",
     "plan_settled": true,
-    "progress_summary": "Two visual directions and six-state scripted boards composed, technically checked and independently reviewed. Larger direction selection, runtime implementation and fresh human observations remain pending; no art/gameplay approval is inferred.",
+    "progress_summary": "Distinct material, value, silhouette and composition study delivered in a new immutable directory. Earlier A/B concepts remain available. Runtime adoption and fresh human comprehension/preference remain pending.",
     "progress_evidence": [
-      "https://github.com/PaperStrange/IndiaGames/blob/2bee2304d27bad0daeb80bcb86582ad7ebbfdcfa/docs/gamejam/ui-art-boards-2026-12-03/README.md",
-      "https://github.com/PaperStrange/IndiaGames/tree/main/docs/ui-art-boards-2026-12-03"
+      "https://github.com/PaperStrange/IndiaGames/blob/b6f55ad92f01241e5b9bba8f5246d1f49823c7b5/docs/gamejam/visual-identity-2026-12-03/README.md",
+      "https://github.com/PaperStrange/IndiaGames/tree/main/docs/distinct-worlds-2026-12-03"
     ]
   }
 ]

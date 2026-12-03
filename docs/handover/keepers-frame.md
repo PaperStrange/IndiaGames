@@ -1,5 +1,9 @@
 # Vivid — standalone next-agent handover prompt
 
+## Safe-stop checkpoint · December3
+
+Owner reported allowance below3%. Source backup `6b5efe874fcfc09966aa02225a0a009606656032` is pushed. [Restart checklist](../distinct-worlds-2026-12-03/RESTART.md) lists completed and unfinished checks. New visual work is **unpublished**; current public playable version below remains valid. Resume final verification and publication before claiming this iteration delivered.
+
 ## Visual state-board milestone · December 3, 2026
 
 The [two-direction study](https://paperstrange.github.io/IndiaGames/design-studies/ui-art-2026-12-03/keepers-frame/) is a scripted concept, not a new game build. [Source and state mapping](https://github.com/PaperStrange/IndiaGames/blob/04980b79d400add08ba74c718bf700bbe46f39c9/docs/gamejam/ui-art-boards-2026-12-03/README.md) at `04980b79d400add08ba74c718bf700bbe46f39c9`; [publication catalog](../ui-art-boards-2026-12-03/catalog.json) pins all files. The game runtime is unchanged from `dc39de8fa3ba175acc067a4c4e09820eee2f2d03`. Current playable identity remains in the patch checkpoint below.
