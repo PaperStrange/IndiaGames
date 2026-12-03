@@ -27,8 +27,8 @@
       "path": "styles.css"
     },
     "board.js": {
-      "bytes": 20014,
-      "sha256": "95a4c44bd30aabcdc2a6f9ff111b0596bbb91baaa6541835c7c57248c9717295",
+      "bytes": 20087,
+      "sha256": "fd64de39467c53ee05826790a9b2cc94d5aefb41d7b410eae55d1c7ab57e23a8",
       "path": "board.js"
     },
     "favicon.svg": {
@@ -37,7 +37,7 @@
       "path": "favicon.svg"
     }
   },
-  "critical_path_bytes": 38299,
+  "critical_path_bytes": 38372,
   "critical_path_scope": "Complete HTML/CSS/JS/favicon bytes, conservative total including code and draft copy; not network-compressed or decoded-memory measurement.",
   "additional_external_resources": [],
   "resources": [

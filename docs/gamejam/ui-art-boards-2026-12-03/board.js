@@ -53,6 +53,7 @@ function artwork(){
   return `<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="400" class="paper-background" fill="#eee8d6"/><g class="paper-tools" fill="none" stroke="#b9bea1" stroke-width="1"><path d="M0 50h600M0 100h600M0 150h600M0 200h600M0 250h600M0 300h600M0 350h600M50 0v400M100 0v400M150 0v400M200 0v400M250 0v400M300 0v400M350 0v400M400 0v400M450 0v400M500 0v400M550 0v400" opacity=".35"/></g><path d="M90 325V132Q90 45 300 45t210 87v193" fill="none" stroke="#c8cbb0" stroke-width="12"/><path class="cabinet-arch" d="M59 342V150Q59 27 300 27t241 123v192" fill="none" stroke="#997343" stroke-width="15"/><path class="cabinet-light" d="M135 15 55 351h490L465 15z" fill="#fff3c3" opacity=".2"/><path d="M28 325h172v15H28zm385 0h158v15H413zM425 145h145v12H425z" fill="#8d9a78"/><path class="cabinet-shelf" d="M16 337h196v12H16zm385 0h183v12H401zM414 156h170v12H414z" fill="#7c532e"/><path class="workbench-guide" d="M105 220h181v105H105zM309 220h181v105H309z"/>${lit}${link}${route}${aPiece}${bPiece}${join}${visitor}<g class="paper-tools" transform="translate(492 41) rotate(12)"><path d="M0 0h54v13H0z" fill="#d8a57b"/><path d="M8 0v6m8-6v6m8-6v6m8-6v6m8-6v6" stroke="#815c3e" stroke-width="2"/></g>${step===5?'<g transform="translate(50 43) rotate(-10)"><path d="M0 0h91v33H0z" fill="#fff9e9" stroke="#8c9d7b" stroke-width="2"/><path d="m15 16 7 7 17-17m14 10 7 7 17-17" fill="none" stroke="#315e4c" stroke-width="3"/></g>':''}</svg>`;
 }
 function render(){
+  const focusBefore=document.activeElement;
   const t=copy[locale],s=t.states[step];
   document.documentElement.lang=locale;document.body.dataset.direction=direction;
   document.querySelectorAll('[data-copy]').forEach(el=>{el.textContent=t[el.dataset.copy];});
@@ -67,7 +68,7 @@ function render(){
   $('previous-state').disabled=step===0;$('next-state').disabled=step===5;
   document.querySelectorAll('[data-step]').forEach(button=>{const n=Number(button.dataset.step);button.querySelector('.beat-label').textContent=t.states[n].short;if(n===step)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');});
   const next=new URLSearchParams({direction,step:String(step),lang:locale});history.replaceState(null,'',`${location.pathname}?${next}${location.hash}`);
-  if(document.activeElement?.disabled)$('state-title').focus({preventScroll:true});
+  if(focusBefore?.disabled && ['previous-state','next-state'].includes(focusBefore.id))$('state-title').focus();
 }
 $('direction-a').addEventListener('click',()=>{direction='a';render();});$('direction-b').addEventListener('click',()=>{direction='b';render();});
 $('previous-state').addEventListener('click',()=>{step=Math.max(0,step-1);render();});$('next-state').addEventListener('click',()=>{step=Math.min(5,step+1);render();});

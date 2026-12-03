@@ -32,4 +32,4 @@ From this directory, use a local static HTTP server on an available non-system p
 
 Asset provenance, hashes and scope are in `ASSETS.json`. Production direction selection, new runtime artwork, physical-device comfort, actual pair experience and official release approval remain pending. Do not relabel these concept boards as gameplay captures or infer enjoyment from a successful scripted layout check.
 
-[Local technical verification](QA.md) records the implemented checks and their limitations. The tested design study uses 38,299 critical-path bytes before compression; no physical-device or public-browser performance result is inferred.
+[Local technical verification](QA.md) records the implemented checks and their limitations. The tested design study uses 38,372 critical-path bytes before compression; no physical-device or public-browser performance result is inferred.
