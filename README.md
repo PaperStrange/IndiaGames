@@ -1,5 +1,7 @@
 # IndiaGames · Four browser experiments
 
+**Now preparing for Global Game Jam 2027:** [jam kit, starter and 48-hour playbook](jam/README.md) · [project map and agent team](CLAUDE.md).
+
 Current design delivery: [four distinct visual worlds](https://paperstrange.github.io/IndiaGames/design-studies/visual-identity-2026-12-03/), [Bell0.4.0 development](https://paperstrange.github.io/IndiaGames/development/thirteenth-bell/0.4.0/?mode=contrast), and the [Briar & Barter project overview](https://paperstrange.github.io/IndiaGames/projects/shopkeeper-wilderness-rpg/). Three visual studies are scripted; Shopkeeper’s private preview is stopped. [Verification and human boundaries](docs/distinct-worlds-2026-12-03/VERIFICATION.md).
 
 [Open the game dashboard](https://paperstrange.github.io/IndiaGames/) · [Team board](https://paperstrange.github.io/IndiaGames/#tasks) · [Design templates](templates/game-demo/README.md) · [Four standalone agent handover prompts](docs/handover/README.md)

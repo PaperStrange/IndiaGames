@@ -142,3 +142,8 @@ node_modules/
 test-results/
 playwright-report/
 playtest-private/
+
+# Jam kit
+node_modules/
+jam/**/tests/out/
+jam/out/
