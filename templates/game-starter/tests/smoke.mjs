@@ -121,6 +121,43 @@ await page.waitForTimeout(200);
 const box = await page.locator('canvas').boundingBox();
 check(box.width <= 390 && box.height <= 844 && box.width > 300, `canvas fits a phone viewport (${Math.round(box.width)}x${Math.round(box.height)})`);
 
+// Touch: the first finger steers and must not fire the action; a second finger
+// or a quick tap does. Real touch events through the browser, not the test hook.
+const tctx = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
+const tpage = await tctx.newPage();
+tpage.on('pageerror', (e) => problems.push(`pageerror (touch): ${e.message}`));
+tpage.on('console', (m) => m.type() === 'error' && problems.push(`console (touch): ${m.text()}`));
+await tpage.goto(`${base}?seed=7&mute`);
+await tpage.waitForFunction(() => window.__jam && window.__jam.frame() > 5, null, { timeout: 5000 }).catch(() => {});
+const cdp = await tctx.newCDPSession(tpage);
+const fingers = (type, points) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+const tstate = () => tpage.evaluate(() => window.__jam.state());
+await tpage.waitForTimeout(350);
+await fingers('touchStart', [{ x: 420, y: 200, id: 1 }]);
+await fingers('touchEnd', []);
+await tpage.waitForFunction(() => window.__jam.scene() === 'play', null, { timeout: 3000 }).catch(() => {});
+check((await tpage.evaluate(() => window.__jam.scene())) === 'play', 'a tap starts play');
+await tpage.waitForTimeout(300);
+const t0 = await tstate();
+await fingers('touchStart', [{ x: 300, y: 200, id: 1 }]);
+await fingers('touchMove', [{ x: 390, y: 200, id: 1 }]);
+await tpage.waitForTimeout(500);
+const t1 = await tstate();
+check(t1.player.x > t0.player.x + 20 && t1.dashes === t0.dashes, `a touch drag steers without firing the action (dashes ${t0.dashes} -> ${t1.dashes})`);
+await fingers('touchStart', [{ x: 390, y: 200, id: 1 }, { x: 700, y: 300, id: 2 }]);
+await tpage.waitForTimeout(150);
+const t2 = await tstate();
+check(t2.dashes === t1.dashes + 1, 'a second finger fires the action while steering');
+await fingers('touchEnd', []);
+await tpage.waitForTimeout(900);
+await fingers('touchStart', [{ x: 420, y: 200, id: 1 }]);
+await fingers('touchEnd', []);
+await tpage.waitForTimeout(150);
+const t3 = await tstate();
+check(t3.dashes === t2.dashes + 1, 'a quick tap fires the action');
+check((await tpage.evaluate(() => window.__jam.errors.length)) === 0, 'no errors in the touch session');
+await tctx.close();
+
 check((await jam(() => window.__jam.errors.length)) === 0 && problems.length === 0, `no errors (${problems.join('; ') || 'none'})`);
 
 await browser.close();

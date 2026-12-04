@@ -49,33 +49,78 @@ export function createInput(screen, { onFirstGesture } = {}) {
     for (const action of [...held]) release(action);
     pointer.down = false;
     stick.active = false;
+    stick.x = stick.y = 0;
+    touchReset();
   });
 
+  // Pointer rules. Mouse and pen: button down = "a". Touch: the first finger is a
+  // virtual stick and only counts as "a" if it turns out to be a quick tap; any
+  // further finger is the "a" button. A finger that lands to steer never fires "a".
   const c = screen.canvas;
+  const TAP_MS = 300;
+  const TAP_TRAVEL = 12; // logical units
+  const touch = { stickId: null, t0: 0, travel: 0, buttons: new Set() };
+  const pulses = new Set(); // actions pressed by a tap; released after one update step
+  function touchReset() {
+    touch.stickId = null;
+    touch.buttons.clear();
+    pulses.clear();
+  }
+
   c.addEventListener('pointerdown', (e) => {
     gesture();
-    c.setPointerCapture?.(e.pointerId);
-    Object.assign(pointer, screen.toLogical(e.clientX, e.clientY), { down: true, pressed: true, type: e.pointerType });
-    if (e.pointerType === 'touch') Object.assign(stick, { active: true, ox: pointer.x, oy: pointer.y, x: 0, y: 0 });
-    press('a');
+    try {
+      c.setPointerCapture(e.pointerId);
+    } catch {
+      // synthetic or already-released pointer: capture is a nicety, not a need
+    }
+    if (e.pointerType !== 'touch') {
+      Object.assign(pointer, screen.toLogical(e.clientX, e.clientY), { down: true, pressed: true, type: e.pointerType });
+      press('a');
+      return;
+    }
+    if (touch.stickId === null) {
+      Object.assign(pointer, screen.toLogical(e.clientX, e.clientY), { down: true, pressed: true, type: 'touch' });
+      Object.assign(touch, { stickId: e.pointerId, t0: e.timeStamp, travel: 0 });
+      Object.assign(stick, { active: true, ox: pointer.x, oy: pointer.y, x: 0, y: 0 });
+    } else {
+      touch.buttons.add(e.pointerId);
+      press('a');
+    }
   });
   c.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch' && e.pointerId !== touch.stickId) return;
     Object.assign(pointer, screen.toLogical(e.clientX, e.clientY));
     if (stick.active) {
       const dx = pointer.x - stick.ox;
       const dy = pointer.y - stick.oy;
       const len = Math.hypot(dx, dy);
+      touch.travel = Math.max(touch.travel, len);
       const max = 40;
       const k = len > max ? max / len : 1;
       stick.x = (dx * k) / max;
       stick.y = (dy * k) / max;
     }
   });
-  const up = () => {
-    pointer.down = false;
-    stick.active = false;
-    stick.x = stick.y = 0;
-    release('a');
+  const up = (e) => {
+    if (e.pointerType !== 'touch') {
+      pointer.down = false;
+      release('a');
+      return;
+    }
+    if (e.pointerId === touch.stickId) {
+      const tap = e.type === 'pointerup' && e.timeStamp - touch.t0 <= TAP_MS && touch.travel <= TAP_TRAVEL;
+      touch.stickId = null;
+      pointer.down = false;
+      stick.active = false;
+      stick.x = stick.y = 0;
+      if (tap && !held.has('a')) {
+        press('a');
+        pulses.add('a');
+      }
+    } else if (touch.buttons.delete(e.pointerId) && touch.buttons.size === 0) {
+      release('a');
+    }
   };
   c.addEventListener('pointerup', up);
   c.addEventListener('pointercancel', up);
@@ -128,6 +173,8 @@ export function createInput(screen, { onFirstGesture } = {}) {
       pressed.clear();
       released.clear();
       pointer.pressed = false;
+      for (const action of pulses) release(action); // a tap lasts one update step
+      pulses.clear();
     },
     // For tests and bots.
     sim: { press, release },
