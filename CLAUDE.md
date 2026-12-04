@@ -1,6 +1,6 @@
 # IndiaGames
 
-Indie game side project owned by PaperStrange: five browser games in development, a public dashboard, and a human-gated release workflow. It began on 5 October 2026 as an internal "GameJam" prototyping effort and was built by a Codex agent team until 3 December 2026. Claude took over on 4 December 2026. The owner's current goal is to prepare for an upcoming game jam ("GGJ"); see `docs/ggj-2027/README.md` for what is known and what is still to be confirmed.
+Indie game side project owned by PaperStrange: five browser games in development, a public dashboard, and a human-gated release workflow. It began on 5 October 2026 as an internal "GameJam" prototyping effort and was built by a Codex agent team until 3 December 2026. Claude took over on 4 December 2026. The owner's current goal is to prepare for Global Game Jam 2027 — a new game from a surprise theme in 48 hours — as a solo developer working with this agent team on a web / canvas stack; see `docs/ggj-2027/README.md` for what is confirmed, what is still open, and the rehearsal plan.
 
 **Before working on any game, read its handover.** The previous team left a standalone prompt per game and it is the source of truth for identities, commands, invariants and open questions.
 

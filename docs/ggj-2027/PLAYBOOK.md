@@ -67,11 +67,14 @@ Sleep is on the schedule. Agents can keep building overnight from a written task
 - After a parallel round the lead runs `npm run check`, then the owner plays. Agent reports are claims until the check and the owner's hands agree.
 - The playtester never sees the design record first. A cold read is the whole point.
 
+## Decided (owner, 2026-12-04)
+
+- **"GGJ" is Global Game Jam**: a new game from a surprise theme in 48 hours.
+- **Team:** the owner, solo, with the agent team.
+- **Stack:** web / canvas with the starter. Godot or Unity may be reconsidered on market feedback and iteration speed; not during a jam (rule 6).
+
 ## Open decisions (the owner's)
 
-- **What "GGJ" is** — Global Game Jam with a new game, or a competition for existing work (see `README.md`).
-- **Jam site** and its rule on AI tools; on-site or online.
-- **Team:** the owner with agents, or other people too? Their roles change which agents matter.
-- **Stack:** the starter is web / canvas because agents can build, run and test it end to end and it deploys as a folder, like the existing games. If Godot or Unity is preferred, say so before the first rehearsal.
+- **Jam site**, on-site or online, and that site's own rule on AI tools.
 - **Where a jam game is shown:** an itch.io upload by the owner (simplest), and / or a development preview on this project's dashboard.
-- **Whether the starter itself may live on `main`:** GitHub Pages serves everything on `main`, so `templates/game-starter/` would be publicly playable at its path once merged.
+- **Whether the team files and the starter go to `main`:** until they do, a session started from `main` has no `CLAUDE.md`, agents or starter. GitHub Pages serves everything on `main`, so `templates/game-starter/` would be publicly playable at its path once merged.

@@ -41,6 +41,14 @@ The verb (what the player's hands do every second):
 - Agent checks (what was run, on which commit):
 - Human sessions (who watched whom, on which build): none yet
 
+## Iteration speed (fill after each working session; feeds the engine decision)
+- Brief or theme received -> first playable:
+- Typical time from "change requested" to "change checked in a browser":
+- Hours lost to tooling rather than the game, and on what:
+- What a player or visitor asked for that a browser canvas does not give well:
+
+## Lessons (five lines after a rehearsal)
+
 ## Credits and tools
 - People:
 - AI tools used and for what:
