@@ -1,21 +1,20 @@
 ---
 name: jam-kickoff
-description: Start a jam game from a theme - three pitches, the owner picks one, scaffold from the starter, and drive to a first playable. Use when the owner gives a jam or rehearsal theme, says "kickoff", or asks to start a new jam game.
+description: Start a new game from a theme or brief - three pitches, the owner picks one, scaffold from the game starter on the game's own branch, and drive to a first playable. Use when the owner gives a jam or rehearsal theme, says "kickoff", or asks to start a new game.
 ---
 
 # Jam kickoff
 
-Input: the theme (and optionally a time budget, e.g. "4 hour rehearsal"). If no theme was given, ask for one; for a rehearsal, offer to draw one at random from the practice list in `jam/README.md`.
+Input: the theme or brief (and optionally a time budget, e.g. "4 hour rehearsal"). If none was given, ask for one; for a rehearsal, offer to draw one from the practice list in `docs/ggj-2027/README.md`.
 
-You are the lead. Read `jam/PLAYBOOK.md` first and keep its schedule and rules.
+You are the lead. Read `docs/ggj-2027/PLAYBOOK.md` first and keep its schedule and rules. A new game follows the project's standing rules in `CLAUDE.md`: one game per branch, original designs only, three languages before anything is released, honest evidence classes.
 
-1. **Pitch (aim: 20 minutes).** Launch three `game-designer` agents in parallel, each told the theme and a different lens — literal reading, emotional reading, mechanical twist — and each asked for exactly one pitch in the designer's pitch format. Do not let them see each other's work. Collect the three, add your own one-line risk note to each, and present them to the owner side by side with your recommendation. **The owner chooses.** Do not proceed without that choice.
-2. **Scaffold.** Pick a short slug with the owner. Run `jam/new-game.sh <slug> "<Title>"`. Have `game-designer` fill `jam/games/<slug>/DESIGN.md` (hook, verb, Must / Should / Could, cut first).
-3. **First playable.** Give `gameplay-engineer` the Must tier only: replace the sample rules in `src/game/` with a grey-box of the verb — start, play, end, restart — keeping `window.__jam`, `snapshot()` and a bot in `tests/smoke.mjs` that finishes a round. Exit test: `npm run check` passes.
-4. **Verify yourself.** Run `npm run check` in the game folder and look at a screenshot (`npm run smoke:shots`) before telling the owner anything. Then give the owner the exact command and URL to play it, and ask the one question that matters: is the verb fun with no art?
-5. **Fan out** only after the owner says yes: `game-artist` on `art.js`, `audio-designer` on `sounds.js`, `writer-localizer` on `strings.js`, in parallel, while the engineer continues on rules. One owner per file. Re-run `npm run check` after integrating each round.
-6. **Commit** on the working branch whenever the check passes. Keep the "AI tools used" line in `DESIGN.md` current.
+1. **Pitch.** Launch `game-designer` with the theme and time budget. It returns three pitches from different readings, each with the three product questions answered as hypotheses. Show them to the owner, compactly, with the designer's recommendation. **Wait for the owner's pick.** Do not choose for them.
+2. **Branch and scaffold.** Agree a short slug with the owner. The game lives on its own branch named after the slug, in a folder of the same name (as Briar & Barter does); if this session may only push to an assigned branch, work there and tell the owner which branch holds the game. Run `scripts/new-game.sh <slug> "<Title>"`, then `npm run check` inside `<slug>/`. Have `game-designer` fill `<slug>/DESIGN.md` (product questions, verb, Must / Should / Could, cut first).
+3. **Grey-box the verb.** Launch `gameplay-engineer` to replace the sample rules in `src/game/play.js` with the chosen verb only, using plain shapes, keeping the title → play → over → restart chain and the smoke bot working. Exit test: `npm run check` passes.
+4. **Owner plays.** Serve the game, send a capture, and ask the owner to play for a few minutes and answer one question: is the verb worth building on? If not, go back to step 3 with a changed verb. This is cheap now and expensive later.
+5. **Parallel build.** Once the verb is approved, launch in one message, each on its own file: `game-artist` (`art.js`), `audio-designer` (`sounds.js`), `writer-localizer` (`strings.js`), `game-designer` (`config.js` tuning) and `gameplay-engineer` (the rest of the Must list). Give each an exit test.
+6. **Integrate.** Run `npm run check` yourself, look at the captures, fix seams between owners, commit on the game's branch and push.
+7. Hand over to `/playtest <slug>`.
 
-If the owner says the verb is not fun, go back to the designer for a different verb on the same theme rather than adding features to a loop that does not work.
-
-Report at each stop: where we are on the playbook clock, what is playable, what the owner should try, and what you would cut next.
+Report to the owner after each step in a few lines: what exists now, how to play it, what you need from them. Agent play is automated demo QA; only the owner's hands and real players can say whether it is fun.

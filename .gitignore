@@ -143,7 +143,6 @@ test-results/
 playwright-report/
 playtest-private/
 
-# Jam kit
+# Game starter and games made from it
 node_modules/
-jam/**/tests/out/
-jam/out/
+**/tests/out/

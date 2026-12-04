@@ -13,7 +13,7 @@ import { createTitle } from './game/title.js';
 import { createPlay } from './game/play.js';
 import { createOver } from './game/over.js';
 
-const GAME_ID = 'jam-starter'; // change per game: it namespaces saved data
+const GAME_ID = 'game-starter'; // change per game: it namespaces saved data
 const params = new URLSearchParams(location.search);
 const errors = [];
 window.addEventListener('error', (e) => errors.push(String(e.message)));

@@ -1,6 +1,6 @@
-# Jam starter
+# Game starter
 
-A playable game on minute one: plain JavaScript modules and a `<canvas>`, no build step, no dependencies, no asset files. Copy it with `jam/new-game.sh <slug> "Title"` and replace the sample game.
+A playable game on minute one: plain JavaScript modules and a `<canvas>`, no build step, no dependencies, no asset files. It is the runnable companion to the design prompts in `templates/game-demo/`. On a new branch named after the game, copy it with `scripts/new-game.sh <slug> "Title"` and replace the sample game; `scripts/export-development.sh` turns the result into a versioned `development/<slug>/<version>/` export with a build manifest.
 
 ```sh
 python3 -m http.server 8200     # then open http://127.0.0.1:8200/?debug
@@ -15,7 +15,7 @@ URL switches: `?debug` overlay, `?seed=123` repeatable run, `?mute`, `?lang=en|j
 
 ## What is here
 
-| File | What it is | Who owns it in a jam |
+| File | What it is | Owner (agent role) |
 |---|---|---|
 | `src/game/config.js` | Every tuning number | game-designer |
 | `src/game/play.js`, `title.js`, `over.js` | Rules and scenes | gameplay-engineer |
@@ -42,4 +42,8 @@ One owner per file is what lets several agents work at once without overwriting 
 
 `window.__jam` (`scene()`, `state()`, `advance(n)`, `press/release(action)`, `sounds()`, `errors`) is how the smoke test, bots and the playtester agent see the game. When you replace the sample, keep each scene's `snapshot()` returning the facts a test needs, and update the bot in `tests/smoke.mjs` so it still finishes a round. A game the bot cannot finish is a game nobody has verified end to end.
 
-The sample game (collect motes, dash through shades, 45 seconds) exists to prove the kit and to show the feel bar: every action has a sound, a particle and a number. Delete it without regret.
+The sample game (collect motes, dash through shades, 45 seconds) exists to prove the kit and to show the intended level of feedback: every action has a sound, a particle and a number. Delete it without regret.
+
+## What has and has not been checked
+
+The starter passes its own unit tests and browser bot (automated demo QA by an agent, 2026-12-04). No person has played it, nobody has listened to its audio, and its Japanese and Simplified Chinese strings are unreviewed agent drafts. Touch and gamepad paths were exercised only through emulation or not at all.
