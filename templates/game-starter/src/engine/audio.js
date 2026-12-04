@@ -63,7 +63,7 @@ export const audio = {
     return played;
   },
   unlock() {
-    if (ensure() && ctx.state === 'suspended') ctx.resume();
+    if (ensure() && ctx.state === 'suspended') ctx.resume().catch(() => {});
   },
   toggleMute() {
     muted = !muted;
