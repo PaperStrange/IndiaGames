@@ -12,6 +12,7 @@ The owner's goal is Global Game Jam 2027: a new game made from a surprise theme 
 
 - **4 December 2026.** "GGJ" is Global Game Jam. The team is the owner, solo, with AI agents. The browser was chosen because the team has no professional human developer; Godot or Unity can be considered, judged by market feedback on the games and by iteration speed. The jam's website is https://globalgamejam.org, and it sets no regulations on AI usage so far.
 - **Between 4 and 14 December 2026.** The choice of a pitch waits until the jam has been studied: recent award winners, playable demos and design topics. That study is `RESEARCH.md`.
+- **14 December 2026.** Rehearsal 1 runs on the pitch "With Interest". The team files, the starter and these documents go to `main` through a pull request from the branch `plan/ggj-preparation-2026-12-14`.
 
 ## The jam
 
@@ -58,7 +59,7 @@ Facts from the study that bear on the question: among jam entries that declare a
 
 1. **The owner chooses a jam site and registers**, after reading that site's rule on AI tools.
 2. **The owner plays the demos** listed in `RESEARCH.md` and notes what the list there asks.
-3. **Rehearsal 1, about four hours**, on the practice theme "Borrowed". Purpose: run the whole pipeline once, from pitch to a checked build. It starts when the owner picks one of the three pitches in `REHEARSAL-1.md`.
+3. **Rehearsal 1, about four hours**, on the practice theme "Borrowed" with the pitch "With Interest" (`REHEARSAL-1.md`). Purpose: run the whole pipeline once, from pitch to a checked build.
 4. **The starter gains two players at one device**: a second set of keys, a second gamepad and two touch areas, covered by its browser suite.
 5. **Rehearsal 2, one day**, with a game for two players at one device. Purpose: a game a stranger finishes without help. One real person or pair plays it cold while the owner watches in silence and films it. That session is also the project's first recorded human observation of any build.
 6. **Rehearsal 3, half length**, with the export, the submission package, a practice upload and a mock booth: the owner sets the build on a table and a visitor plays with no explanation.

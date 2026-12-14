@@ -107,7 +107,7 @@ Checks on `main`: `python3 -m unittest discover -s tests -p 'test_release_gate.p
 - **Per game**: one "evidence-led UI and art slice" card is active for each of the four dashboard games (SH-31, KF-38, TB-30, TN-19). Bell has a playable 0.4.0 with the new town presentation. The other three have scripted visual studies awaiting the owner's adopt / revise / reject. The next gameplay change per game stays unselected until a first human observation arrives.
 - **Research cards still open**: SH-02, KF-02, TB-02, TN-12.
 - **Admin**: `main` and `master` are unprotected (issue #2); draft PR #17 ("Draft: qualify four games with exact language and physical-device evidence") is unadopted; issues #22–#31 are open.
-- **Jam** (2026-12-14): the first rehearsal is waiting for the owner's choice among three pitches (`docs/ggj-2027/REHEARSAL-1.md`); the owner has still to choose a jam site and read its rule on AI tools; the starter is to gain two players at one device before the second rehearsal.
+- **Jam** (2026-12-14): rehearsal 1 runs on the pitch "With Interest", game id `with-interest` (`docs/ggj-2027/REHEARSAL-1.md`); the owner has still to choose a jam site and read its rule on AI tools; the starter is to gain two players at one device before the second rehearsal.
 
 ## Running things here
 

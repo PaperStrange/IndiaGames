@@ -5,7 +5,7 @@
 | Purpose | Run the whole pipeline once in about four hours: pitch, scaffold, grey-box, owner plays, parallel build, checks |
 | Theme | "Borrowed", drawn at random from the practice list on 4 December 2026 |
 | Pitches | Three, by `game-designer` on 4 December 2026 |
-| State on 14 December 2026 | The owner's pick is open. The owner asked for the study in `RESEARCH.md` before choosing. |
+| Pick | The owner picked **With Interest** on 14 December 2026, after the study in `RESEARCH.md`. The game id is `with-interest`. |
 
 Evidence class: design text by an agent. The product answers are hypotheses, and nobody has played any of the three.
 
@@ -54,6 +54,6 @@ Web searches on 4 December 2026 found no well-known game with any of the three t
 
 ## Recommendation
 
-**With Interest**, from the designer and the lead. Rehearsal 1 exists to test the pipeline, and this pitch changes one block of the sample's rules. The theme is the rule itself, the consequence of each action stays on screen, and a round gives a reason for another. The question of two players at one device belongs to rehearsal 2 (`README.md`).
+**With Interest**, from the designer and the lead, and the owner's pick. Rehearsal 1 exists to test the pipeline, and this pitch changes one block of the sample's rules. The theme is the rule itself, the consequence of each action stays on screen, and a round gives a reason for another. The question of two players at one device belongs to rehearsal 2 (`README.md`).
 
 For the owner's hands, once it is built: borrow three times from the same shade, then try to outrun it. Does a loan feel like a decision with a price?

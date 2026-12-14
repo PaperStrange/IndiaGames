@@ -2,6 +2,10 @@
 
 **The hub is live at [paperstrange.github.io/IndiaGames](https://paperstrange.github.io/IndiaGames/), served from `main` / root. The repository owner manually made that Pages switch.** A dashboard deployment is separate from an official game release; the release registry remains empty.
 
+## Agent team, game starter and jam preparation · December 14
+
+The pull request from the branch `plan/ggj-preparation-2026-12-14` adds the owner's rules for agents, the project map, the agent definitions, a game starter with its scaffold and export tools, and the Global Game Jam 2027 preparation documents. Every published game build, design study, task card and release record keeps its bytes. The independent review, the CI result and the readback of the deployed files are recorded in that pull request. The change is governed and waits for the owner's approval.
+
 ## Interaction repair previews · December 2
 
 [PR39](https://github.com/PaperStrange/IndiaGames/pull/39) delivers three 0.3.1 patches and Notebook 0.2.1, the accessibility filter repair and updated standalone handovers. [Sprint evidence](interaction-repairs-2026-12-02/README.md) separates local browser checks from actual public byte verification. The final reviewed head, CI, Pages source and readback are recorded in PR39. Existing development previews and the prior human packet retain their bytes; no official release or governance policy is promoted.

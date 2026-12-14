@@ -77,9 +77,9 @@ Sleep is on the schedule. Agents continue overnight from a written task list tha
 - The jam is Global Game Jam; the entry is a new game from the surprise theme.
 - The team is the owner, solo, with the agent team.
 - The game runs in the browser, built on the starter. Godot and Unity are judged after the rehearsals by market feedback and iteration speed (`README.md`).
+- The team files, the starter and the jam documents go to `main` through a pull request. GitHub Pages serves every file on `main`, so `templates/game-starter/` is publicly readable there.
 
 ## Open, for the owner
 
 - **Which jam site**, on-site or online, and that site's rule on AI tools.
 - **Where the jam game is shown beyond the jam's own page**: an itch.io upload by the owner, a development preview on this project's dashboard, or both.
-- **When the team files and the starter go to `main`.** Until then, a session started from `main` has no `CLAUDE.md`, agents or starter. GitHub Pages serves every file on `main`, so `templates/game-starter/` becomes publicly readable once merged.
