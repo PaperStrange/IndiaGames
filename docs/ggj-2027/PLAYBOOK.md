@@ -1,80 +1,85 @@
 # 48-hour playbook
 
-For a new game made from a theme in one weekend. It keeps the project's standing rules (`CLAUDE.md`) and shortens only the cycle time.
+For a new game made from a theme in one weekend at a jam site. It keeps the project's standing rules (`AGENTS.md`, `CLAUDE.md`) and shortens the cycle time. The findings it rests on are in [`RESEARCH.md`](RESEARCH.md).
 
 ## Roles
 
-| Who | Does | Never delegated |
+| Who | Does | Reserved |
 |---|---|---|
-| **Owner (human)** | Taste and final calls: which pitch, what to cut, when it is done. Plays every build with their own hands and ears. Talks to other jammers. Presents. | Whether it is fun. Whether the audio sounds right. The submission itself. |
-| **Lead (main Claude session)** | Runs the schedule, splits work by file owner, launches agents in parallel, integrates, keeps the build passing, says "cut it". | — |
-| `game-designer` | Pitches, the three product questions, the one verb, scope tiers, tuning in `config.js`. | |
-| `gameplay-engineer` | Rules, scenes, engine, tests. Owner of "it runs and can be finished". | |
-| `game-artist` | Palette, every draw function, HUD, title, captures. | |
-| `audio-designer` | Sounds and music as code. Cannot hear: the owner approves the mix. | |
-| `writer-localizer` | Title, description, every on-screen word, ja / zh-Hans drafts. | |
-| `playtester` | Plays cold in a real browser, reports what a first-timer hits. Does not fix. | |
-| `independent-reviewer` | Reads the exact diff, export and claims before anything is published. Does not fix. | |
-| `release-integrator` | Export, build manifest, submission package, credits, AI disclosure. | |
+| **Owner (human)** | Taste and final calls: which pitch, what to cut, when it is done. Plays every build with their own hands and ears. Talks to other jammers. Presents at the showcase. | Whether it is fun. Whether the audio sounds right. Registration and the submission. |
+| **Lead (main Claude session)** | Runs the schedule, assigns each file to one agent, launches agents in parallel, integrates, keeps the build passing, calls the cuts. | |
+| `game-designer` | Theme meanings, three pitches, the three product questions, the one verb, scope tiers, tuning in `src/tuning.js`. | |
+| `gameplay-engineer` | Rules, scenes, tests. Owner of "it runs and a round can be finished". | |
+| `game-artist` | Palette, textures, HUD, title and end screens in `src/art.js`. | |
+| `audio-designer` | Sounds and music as code in `src/sounds.js`. The owner approves the mix by ear. | |
+| `writer-localizer` | Title, description, every on-screen word in `src/locales.js`, ja and zh-Hans drafts. | |
+| `playtester` | Plays cold in a real browser and reports what a newcomer meets. | |
+| `independent-reviewer` | Reads the exact diff, export and claims before anything is published. | |
+| `release-integrator` | Export, build manifest, submission package, credits, statement of AI use. | |
 
-Agents can show that a game runs, can be finished and throws no errors: automated demo QA. They cannot tell anyone that it is fun. Only a person playing can.
+Agents can show that a game runs, that a round can be finished and that no error appears: automated demo QA. Whether the game is fun is known when a person plays it.
 
 ## Schedule
 
+Hours count from the theme announcement at the site. Sites in the study announced the theme on Friday evening and stopped development between 15:00 and 17:00 on Sunday, which is hour 45 to 47. The site's own schedule replaces the last three rows.
+
 | Hour | Goal | Exit test |
 |---|---|---|
-| 0–1 | Theme lands. `/jam-kickoff <theme>`: three pitches from different readings. **The owner picks one.** | One sentence a stranger understands. One verb. |
-| 1–2 | Branch, scaffold, grey-box the verb with plain shapes. | The owner can do the verb and it responds. |
+| 0–1 | `/jam-kickoff <theme>`: the theme's meanings, three pitches from different readings, each with the four pitch questions answered. **The owner picks one.** | One sentence a stranger understands. One verb. |
+| 1–2 | Branch, scaffold, grey-box the verb with plain shapes. | The owner performs the verb and the game answers. |
 | 2–6 | **First playable**: start → play → lose or win → restart. | `npm run check` passes. The owner plays one full round. |
-| 6–8 | The owner plays for ten minutes. Is the verb worth building on with no art? If not, change the verb **now**. | A yes, said out loud. |
-| 8–20 | Parallel build: rules, art, sound, text — one owner per file. `/playtest` every few hours. | Still worth playing. Still passes. |
-| 20–24 | Second full playtest; one outside person if possible. Cut list applied. | A stranger finishes a round without help. |
-| 24–36 | Content and feel: more situations, not more systems. Feedback on every action. | Nothing new that is not on the Should list. |
-| 36–42 | **Feature freeze at 36.** Defects, first thirty seconds, title, end screen, credits, three languages complete. | The opening explains itself. |
-| 42–46 | `/jam-ship`: review, export, package, captures, description, disclosure. The owner uploads and tests the uploaded build in a clean browser. | The uploaded link plays. |
-| 46–48 | Buffer. It will be needed. | — |
+| 6–8 | The owner plays for ten minutes. Is the verb worth building on with no art? A "no" changes the verb at this point. | A yes, said out loud. |
+| 8–20 | Parallel build: rules, art, sound, text, one owner per file. `/playtest` every few hours. | Still worth playing. Still passes. |
+| 20–24 | Second full playtest, with one outside person where the site allows. The cut list is applied. | A stranger finishes a round without help. |
+| 24–36 | Content and feel: more situations within the same systems. A response to every action. | Every addition is on the Should list. |
+| 36–42 | **Feature freeze at 36.** Defects, the opening thirty seconds, title, end screen, credits, three languages complete. | The opening explains itself. |
+| 42–44 | `/jam-ship`: review, export, package, captures, description, statement of AI use. The owner uploads and plays the uploaded build in a clean browser. | The uploaded build plays. |
+| 44–45 | Booth set-up: the build on the owner's laptop, full screen, sound on, a restart that needs no explanation. The owner films one visitor playing. | A visitor starts and restarts alone. |
+| 45–48 | The site's showcase and vote. | |
 
-Sleep is on the schedule. Agents can keep building overnight from a written task list; leave them only work that the automated checks can judge, and review it all in the morning.
+Sleep is on the schedule. Agents continue overnight from a written task list that holds work the automated checks can judge. The owner reviews all of it in the morning.
 
-## Rules that save jams
+## Rules
 
-1. **Playable every hour.** If the build is broken for more than an hour, stop adding and fix.
-2. **One verb.** A second mechanic is allowed only when the first is worth playing.
-3. **Scope in three tiers** — Must, Should, Could — written at hour 1 in `DESIGN.md`. Cut from the bottom without discussion.
-4. **Feel before content.** Sound, a visible response and a number on every action before a second level exists.
-5. **No tutorial screens.** Teach with one line that disappears once the player has done the thing.
-6. **No new technology during the jam.** Anything not in the starter by the freeze does not get learned at 3 a.m.
-7. **Commit whenever it works**, on the game's branch; never force-push.
-8. **Third-party assets need a source and licence line in `DESIGN.md` before they enter the repo**, or they do not enter.
-9. **Say what the AI did.** Keep the "AI tools used" line in `DESIGN.md` current; it becomes the disclosure text.
-10. **Original designs only.** Borrow structures from other games, never their characters, levels or look.
+1. **Playable every hour.** When the build has been broken for an hour, additions stop until it runs.
+2. **One verb.** A second mechanic enters once the first is worth playing.
+3. **Scope in three tiers**: Must, Should, Could, written at hour 1 in `DESIGN.md`. Cuts start from the bottom.
+4. **Feel before content.** Sound, a visible response and a number on every action come before a second level.
+5. **Teaching happens on the game screen.** One line that disappears once the player has done the thing.
+6. **The theme is the rule.** The pitch names the meaning of the theme that the mechanic is built on.
+7. **Built for the booth.** A visitor understands the game from one sentence and from ten seconds of watching, and the screen reads from two metres.
+8. **The technology is the starter's.** Anything the game needs beyond it is added and checked before the jam.
+9. **Commit whenever it works**, on the game's branch, and push normally.
+10. **Third-party assets enter the repository with a source and licence line in `DESIGN.md`.**
+11. **State what the AI did.** The "AI tools used" line in `DESIGN.md` stays current; it becomes the statement for the submission and the answer at the site.
+12. **Original designs only.** Structures may be borrowed from other games; characters, levels and looks stay with their games.
 
-## What a jam shortens, and what it does not
+## Project rules during a jam
 
 | Project rule | During a jam |
 |---|---|
-| Six-competitor research before design | Replaced by three pitches and the owner's pick; record what inspired the idea. |
-| Task cards and dashboard records | `DESIGN.md` is the record until the game is kept; then it gets a handover and, if the owner wants it shown, a dashboard entry. |
-| Independent review before publication | Kept: one pass on the final commit before export. |
-| Three languages | Kept: the starter carries en / ja / zh-Hans from the first minute; agent ja / zh-Hans stays labelled as draft. |
-| Honest evidence | Kept, always. Agent play is not a playtest; a jam entry is not an official release. |
+| Six-competitor research before design | `RESEARCH.md` and three pitches take its place; `DESIGN.md` records what inspired the idea. |
+| Task cards and dashboard records | `DESIGN.md` is the record until the game is kept. A kept game gets a handover and, when the owner wants it shown, a dashboard entry. |
+| Independent review before publication | Kept: one review of the final commit before export. |
+| Three languages | Kept: the starter carries en, ja and zh-Hans from the opening minute; agent-written ja and zh-Hans stay labelled as drafts. |
+| Labelled evidence | Kept. Agent play is automated demo QA, and a jam entry is a development build. |
 | Immutable published versions | Kept: every export is a new version. |
 
 ## Working with the agents
 
-- Give each agent one file-owned task with an exit test ("`npm run check` passes and the player can now …"). Launch independent ones together.
-- The engineer goes first on any change to what `snapshot()` exposes or which `g.sfx` / `g.t` names exist; art, audio and text follow those names.
-- After a parallel round the lead runs `npm run check`, then the owner plays. Agent reports are claims until the check and the owner's hands agree.
-- The playtester never sees the design record first. A cold read is the whole point.
+- Each agent gets one task on its own files with an exit test ("`npm run check` passes and the player can now …"). Independent tasks are launched together.
+- The engineer goes ahead of the others on any change to the round's state object, the texture names, the sound names passed to `playSound`, or the text keys passed to `t`. Art, audio and text follow those names.
+- After a parallel round the lead runs `npm run check`, and then the owner plays. An agent's report counts once the check and the owner's hands agree with it.
+- The playtester receives the build and no design record. The value of a cold play is what a newcomer works out alone.
 
-## Decided (owner, 2026-12-04)
+## Decided by the owner
 
-- **"GGJ" is Global Game Jam**: a new game from a surprise theme in 48 hours.
-- **Team:** the owner, solo, with the agent team.
-- **Stack:** web / canvas with the starter. Godot or Unity may be reconsidered on market feedback and iteration speed; not during a jam (rule 6).
+- The jam is Global Game Jam; the entry is a new game from the surprise theme.
+- The team is the owner, solo, with the agent team.
+- The game runs in the browser, built on the starter. Godot and Unity are judged after the rehearsals by market feedback and iteration speed (`README.md`).
 
-## Open decisions (the owner's)
+## Open, for the owner
 
-- **Jam site**, on-site or online, and that site's own rule on AI tools.
-- **Where a jam game is shown:** an itch.io upload by the owner (simplest), and / or a development preview on this project's dashboard.
-- **Whether the team files and the starter go to `main`:** until they do, a session started from `main` has no `CLAUDE.md`, agents or starter. GitHub Pages serves everything on `main`, so `templates/game-starter/` would be publicly playable at its path once merged.
+- **Which jam site**, on-site or online, and that site's rule on AI tools.
+- **Where the jam game is shown beyond the jam's own page**: an itch.io upload by the owner, a development preview on this project's dashboard, or both.
+- **When the team files and the starter go to `main`.** Until then, a session started from `main` has no `CLAUDE.md`, agents or starter. GitHub Pages serves every file on `main`, so `templates/game-starter/` becomes publicly readable once merged.

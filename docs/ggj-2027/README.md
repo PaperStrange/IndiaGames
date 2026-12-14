@@ -1,66 +1,73 @@
-# Preparing for the game jam ("GGJ")
+# Preparing for Global Game Jam 2027
 
-Written 2026-12-04 by the agent that took over the project. The owner's goal is to prepare for an upcoming "GGJ" competition together. This folder holds what is known, what is assumed, and the plan. It sits beside the existing project rather than replacing any of it: the five games, their handovers, the dashboard and the release workflow stay as they are (see `CLAUDE.md`).
+The owner's goal is Global Game Jam 2027: a new game made from a surprise theme in 48 hours, by the owner working solo with this project's agent team, playable in the browser. The five existing games, their handovers, the dashboard and the release workflow stay as they are (`CLAUDE.md`); they are the practice ground and a source of ideas.
 
-## Confirmed by the owner (2026-12-04)
+| File | Holds |
+|---|---|
+| [`RESEARCH.md`](RESEARCH.md) | The study of 14 December 2026: jam facts, how site awards work, 42 awarded games from 2024 to 2026, what all jammers build, themes, AI rules, demos to play, and what the study changes in the preparation |
+| [`PLAYBOOK.md`](PLAYBOOK.md) | The 48 hours: roles, schedule, rules |
+| [`REHEARSAL-1.md`](REHEARSAL-1.md) | The first rehearsal: theme, three pitches, state |
 
-- **"GGJ" is Global Game Jam**: a new game made from a surprise theme in 48 hours. The five existing games are practice ground and a source of ideas, not entries.
-- **The competition facts and the reading of the AI policy below match the owner's understanding.** No agent has read them on the official site, and the rules of the particular jam site still have to be read once a site is chosen.
-- **Team:** one developer — the owner — working with AI agents. No professional human developer so far.
-- **Stack:** web / canvas, chosen for that reason. Godot or Unity remain possible; the owner will judge by market feedback on the games and by iteration speed (see "Engine" below).
+## From the owner
 
-## What is reported about Global Game Jam 2027
+- **4 December 2026.** "GGJ" is Global Game Jam. The team is the owner, solo, with AI agents. The browser was chosen because the team has no professional human developer; Godot or Unity can be considered, judged by market feedback on the games and by iteration speed. The jam's website is https://globalgamejam.org, and it sets no regulations on AI usage so far.
+- **Between 4 and 14 December 2026.** The choice of a pitch waits until the jam has been studied: recent award winners, playable demos and design topics. That study is `RESEARCH.md`.
 
-Found by web search on 2026-12-04; the owner confirmed the same day that it matches their understanding. globalgamejam.org refused automated reading, so none of it was read on the official site by an agent.
+## The jam
 
-- **When:** the jam week is reported as 25–31 January 2027; each site picks its own 48 hours inside it. Jammer registration is reported open since 1 December 2026.
-- **AI tools:** GGJ's central policy is reported not to restrict AI use and to suggest disclosing how it was used. **Individual jam sites can ban it** — at least one 2026 site listed "No generative AI". This team is mostly AI agents, so the chosen site's own rule matters. Read it before registering.
-- **Submission:** historically, games are uploaded to globalgamejam.org with source under a Creative Commons non-commercial share-alike licence, and jammers register at a site. Not re-checked for 2027.
+- Jam week: 25–31 January 2027. Each site runs its own 48 hours inside the week. Prep Week with online sessions: 18–22 January 2027.
+- Registration has been open since 1 December 2026 on globalgamejam.org.
+- Global Game Jam calls itself non-competitive. Awards are given by jam sites and sponsors, usually at a showcase where everyone plays the games.
+- Games are uploaded to globalgamejam.org under a Creative Commons non-commercial share-alike licence.
+- The central policy allows AI tools. A jam site can set its own rule, and at least one site prohibits generative AI for 2027.
 
-Sources: [GGJ AI policy](https://globalgamejam.org/news/global-game-jam-artificial-intelligence-policy) · [GGJ policies](https://globalgamejam.org/policies) · [GGJ diversifiers](https://globalgamejam.org/diversifiers) · [PocketGamer.biz event listing](https://www.pocketgamer.biz/events/global-game-jam-2027/)
+Sources and details are in `RESEARCH.md`. globalgamejam.org refuses automated requests from this environment, so the owner reads the official pages.
 
-## What the project already gives a jam
+## What the project gives a jam
 
 - **A working process**: one game per branch, small commits, independent review, immutable versioned exports with hashes, a dashboard, handovers, restart checkpoints.
-- **Design prompts**: `templates/game-demo/` (concept, journey, systems contract, art and audio records, playtest, release handoff, task card).
-- **Standards**: three languages, keyboard and touch, reduced motion, no external requests, honest evidence labels.
+- **Design prompts**: `templates/game-demo/` (concept, journey, systems, art and audio records, playtest, release handoff, task card).
+- **Standards**: three languages, keyboard and touch, reduced motion, no external requests, labelled evidence classes.
 - **Ideas already prototyped**: Notebook's "the line you draw becomes the level", Bell's "witness, remember, change the next loop", Small Hours' "two people build one keepsake", Vivid's "frame the detail that completes the story", Briar & Barter's "gather, price, sell".
 
-## What it did not have, and what was added
+## What was added for the jam
 
-The owner's own feedback on the existing games is that it is unclear how to play, loops feel repetitive and interactions ordinary; all five are turn-based or page-like, and four are silent. A jam game is usually judged in its first half-minute. So the additions aim at immediacy:
+The owner's feedback on the existing games: it is unclear how to play, loops repeat, interactions are ordinary. All five are turn-based or page-like, and four are silent. The additions aim at a game that answers the player's hands within seconds.
 
 | Added | What it is |
 |---|---|
-| `templates/game-starter/` | A playable skeleton: canvas, fixed-step real-time loop, keyboard / pointer / touch / gamepad input, procedural sound and music, particles and shake, three languages, unit tests and a browser bot that plays a full round. No build step, no asset files. It complements `templates/game-demo/`, which holds the design prompts. |
-| `scripts/new-game.sh` | Copies the starter into `<slug>/` on the game's branch with a `DESIGN.md` built around the three product questions. |
-| `scripts/export-development.sh` | Exports a starter-based game as `development/<slug>/<version>/` with a build manifest in the existing format. |
-| `.claude/agents/`, `.claude/skills/` | The team (mapped onto `docs/TEAM.md`) and four routines: `/jam-kickoff`, `/playtest`, `/jam-ship`, `/checkpoint`. |
-| [`PLAYBOOK.md`](PLAYBOOK.md) | The 48 hours: roles, schedule, scope rules. |
+| `templates/game-starter/` | A playable real-time game to start from, built on Phaser, Tone.js, i18next and Vite: keyboard, pointer, touch and gamepad input; sound and music generated in code; three languages; unit tests; a browser suite that plays a full round with real key and touch events. The sample game is "Spark". No image or audio files. |
+| `scripts/new-game.sh` | Copies the starter to `<slug>/` on the game's branch and lists the places to edit by hand. |
+| `scripts/export-development.sh`, `scripts/write-build-manifest.py` | Run a starter-based game's checks and write `development/<game-id>/<version>/` with a build manifest in the existing format. |
+| `scripts/summarize-ggj-entries.py` | Prints the dataset numbers cited in `RESEARCH.md`. |
+| `.claude/agents/`, `.claude/skills/` | The team, mapped onto `docs/TEAM.md`, and four routines: `/jam-kickoff`, `/playtest`, `/jam-ship`, `/checkpoint`. |
+| `AGENTS.md` | The owner's mandatory rules for every agent. |
 
-The starter has been run by its own tests and bot only. No person has played a game made from it, and nobody has listened to its audio.
+The starter has been run by its own tests and browser suite. No person has played a game made from it, and nobody has listened to its audio.
 
-## Engine: web / canvas now, revisit on evidence
+## Game technology
 
-The owner's position (2026-12-04): web / canvas because there is no professional human developer and agents can build, run and test it end to end; Godot or Unity are worth considering, judged by **market feedback** and **iteration speed**. To make that judgement possible later, the rehearsals record:
+The jam game runs in the browser, built on the starter. The owner will judge Godot and Unity by two measures, and the rehearsals record both in each game's `DESIGN.md`:
 
-- **Iteration speed** — for each rehearsal, in the game's `DESIGN.md`: time from theme to first playable, typical time from "change requested" to "change checked in a browser", and hours lost to tooling rather than the game.
-- **Market feedback** — what real players, jam visitors or a storefront ask for that a browser canvas does not give well: a downloadable or store build, controller-first play, heavier 2D or 3D, performance on phones.
+- **Iteration speed**: time from theme to the first playable build, typical time from a requested change to that change checked in a browser, and hours spent on tools.
+- **Market feedback**: what real players, jam visitors or a storefront ask for that a browser build serves poorly, such as a store download, play built around a gamepad, demanding 3D, or performance on phones.
 
-Neither exists yet: no rehearsal has been run and no person has played a build. Whether this agent team can build, run and test a Godot or Unity project in this environment has also **not been tried**. Godot would be the cheaper one to probe (its project files are text and it can be driven from the command line); that probe is a possible task for after the first rehearsal, not something to learn during a jam.
+Facts from the study that bear on the question: among jam entries that declare an engine, Unity holds 57.0% and Godot grew from 16.0% to 25.6% between 2024 and 2026. Web builds grew from 15.2% to 27.6% of declared platforms, and Unity and Godot exports make up most of them. Whether this agent team can build, run and test a Godot project in this environment is untested; a trial of that belongs after the first rehearsal.
 
-## Between now and the jam (proposal)
+## Between now and the jam
 
-1. **Choose a site and register** (the owner): which jam site, on-site or online, and its own rule on AI tools. See the open decisions in `PLAYBOOK.md`.
-2. **Rehearsal 1 — about 4 hours.** `/jam-kickoff <theme>` with a surprise theme. Goal: find where the pipeline breaks, not make a good game.
-3. **Rehearsal 2 — a day.** Goal: a game a stranger can finish without help. One real person plays it cold while you watch silently; that would also be the project's first recorded human observation of any build.
-4. **Rehearsal 3 — a full dry run** at half length, including the export, the submission package and a practice upload.
-5. **Final week:** fold each lesson into the starter and the agent definitions, then freeze them. Check laptop, charger, headphones, gamepad, browser. Sleep.
+1. **The owner chooses a jam site and registers**, after reading that site's rule on AI tools.
+2. **The owner plays the demos** listed in `RESEARCH.md` and notes what the list there asks.
+3. **Rehearsal 1, about four hours**, on the practice theme "Borrowed". Purpose: run the whole pipeline once, from pitch to a checked build. It starts when the owner picks one of the three pitches in `REHEARSAL-1.md`.
+4. **The starter gains two players at one device**: a second set of keys, a second gamepad and two touch areas, covered by its browser suite.
+5. **Rehearsal 2, one day**, with a game for two players at one device. Purpose: a game a stranger finishes without help. One real person or pair plays it cold while the owner watches in silence and films it. That session is also the project's first recorded human observation of any build.
+6. **Rehearsal 3, half length**, with the export, the submission package, a practice upload and a mock booth: the owner sets the build on a table and a visitor plays with no explanation.
+7. **Prep Week, 18–22 January 2027**: lessons from the rehearsals go into the starter, the playbook and the agent definitions, which then stay unchanged until the jam. Laptop, charger, headphones, gamepads and browser are checked.
 
-No dates are attached to these steps; they are the owner's to set. After each rehearsal, five lines go into the game's `DESIGN.md`: what cost the most time, what the agents got wrong, what to change in the starter.
+After each rehearsal five lines go into the "Lessons" section of the game's `DESIGN.md`: what cost the most time, where the agents went wrong, what to change in the starter.
 
-Practice themes (single evocative words): *Echo · Borrowed · Thaw · Threshold · Too Many · Unfold · Second Wind · Leftovers*.
+Practice themes, each a word or phrase with several meanings like the jam's own themes: *Echo · Borrowed · Thaw · Threshold · Too Many · Unfold · Second Wind · Leftovers*.
 
 ## A rehearsal game and the dashboard
 
-A rehearsal game is a private experiment on its own branch until the owner says otherwise. If the owner wants one shown, it joins the dashboard the way Briar & Barter did (overview under `projects/`, `additional_projects` entry, handover) and its build is published as a development preview — never as an official release, which stays human-gated.
+A rehearsal game is a private experiment on its own branch until the owner decides to show it. A game that is shown joins the dashboard the way Briar & Barter did (an overview under `projects/`, an entry in `additional_projects`, a handover), and its build is published as a development preview. An official release stays on the separate human-gated path.
