@@ -6,8 +6,8 @@ Written by the lead agent. The owner set a stop line at 95% of the 5-hour usage 
 
 | Branch | Remote commit | State |
 |---|---|---|
-| `plan/ggj-preparation-2026-12-14` | `63518a2` | Work in progress: the starter repairs from the review. Unchecked. |
-| `with-interest` (mirrored on `ccr-b5f9f96b-8jmijd`) | `3ee8a7c` | Work in progress: the borrow rule. Unchecked. |
+| `plan/ggj-preparation-2026-12-14` | `7e6c421` | Work in progress: the starter repairs from the review. Unchecked. |
+| `with-interest` (mirrored on `ccr-b5f9f96b-8jmijd`) | the commit that holds this file | Work in progress: the borrow rule. Unchecked. |
 | `main` | `c48e9a2` | Unchanged. No pull request is open. |
 
 ## Done, with the check that shows it
