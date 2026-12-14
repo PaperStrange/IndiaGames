@@ -1,14 +1,29 @@
 import * as Phaser from 'phaser';
-import { TEXT_COLORS, textStyle } from '../art.js';
+import { PALETTE, TEXT_COLORS, textStyle } from '../art.js';
 import { t } from '../i18n.js';
-import { comboMultiplier, isTap, pickupScore, shadeSpawnDelay, shadeSpeed, smashScore } from '../rules.js';
+import {
+  chooseLender,
+  comboMultiplier,
+  isTap,
+  pickupScore,
+  playerAcceleration,
+  playerMaxSpeed,
+  shadeSpawnDelay,
+  shadeSpeed,
+} from '../rules.js';
 import { playSound, toggleMuted } from '../sounds.js';
 import { TUNING } from '../tuning.js';
 
 const HUD_DEPTH = 10;
+// loan 圆环、interest 记号与飘起的文字的摆放尺寸，单位是 world 像素；角度单位是度，-90 是正上方
+const LOAN_RING_RADIUS = TUNING.player.radius + 12;
+const LOAN_RING_START_DEGREES = -90;
+const MARK_SPACING = 14;
+const MARK_LIFT = TUNING.shade.radius + 12;
+const FLOATING_TEXT_RISE = 48;
 
-// 样例游戏：收集 mote，用 dash 撞碎 shade，坚持到时间结束。
-// 换成新游戏时，替换这个文件里的规则；输入、HUD、结算的写法可以沿用。
+// 收集 mote，躲开 shade，坚持到时间结束。
+// player 唯一的动作是向最近的 shade 借速度；loan 到期后，那个 shade 带着 interest 追得更快。
 export class PlayScene extends Phaser.Scene {
   constructor() {
     super('play');
@@ -26,18 +41,25 @@ export class PlayScene extends Phaser.Scene {
       secondsLeft: TUNING.roundSeconds,
       elapsedSeconds: 0,
       collected: 0,
-      smashed: 0,
-      dashes: 0,
-      dashSecondsLeft: 0,
-      dashCooldownSecondsLeft: 0,
+      loans: 0,
+      loanSecondsLeft: 0,
       safeSecondsLeft: 0,
       spawnSecondsLeft: TUNING.shade.firstSpawnSeconds,
       moved: false,
       finished: false,
     };
-    this.facing = new Phaser.Math.Vector2(1, 0);
+    // 正在出借速度的 shade；没有 loan 时是 null
+    this.lender = null;
     this.steerPointer = null;
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // tether 连接 lender 与 player，圆环显示 loan 的剩余时间；两者只在 loan 期间显示
+    this.tether = this.add.line(0, 0, 0, 0, 0, 0, PALETTE.tether).setOrigin(0).setLineWidth(3).setVisible(false);
+    this.loanRing = this.add
+      .arc(0, 0, LOAN_RING_RADIUS, LOAN_RING_START_DEGREES, LOAN_RING_START_DEGREES + 360)
+      .setStrokeStyle(5, PALETTE.loanTimer)
+      .setClosePath(false)
+      .setVisible(false);
 
     this.player = this.physics.add.image(width / 2, height / 2, 'player');
     this.player.body.setCircle(TUNING.player.radius);
@@ -88,7 +110,7 @@ export class PlayScene extends Phaser.Scene {
     this.keys = this.input.keyboard.addKeys('W,A,S,D');
     // 一次性的动作用 keydown 事件触发；event.repeat 为 true 表示按住不放产生的重复事件
     this.input.keyboard.on('keydown-SPACE', (event) => {
-      if (!event.repeat) this.dash(this.facing);
+      if (!event.repeat) this.borrow();
     });
     this.input.keyboard.on('keydown-P', (event) => {
       if (!event.repeat) this.pauseRound();
@@ -100,27 +122,25 @@ export class PlayScene extends Phaser.Scene {
     this.input.on('pointerup', (pointer) => this.onPointerUp(pointer));
     // gamepad 的 0 号按钮是 A（Xbox）或 ×（PlayStation）
     this.input.gamepad.on('down', (pad, button) => {
-      if (button.index === 0) this.dash(this.facing);
+      if (button.index === 0) this.borrow();
     });
   }
 
-  // 第一个按下的 pointer 负责转向；它按住期间，其他 pointer 按下就是 dash
+  // 第一个按下的 pointer 负责转向；它按住期间，其他 pointer 按下就是 borrow
   onPointerDown(pointer, currentlyOver) {
     if (currentlyOver.length > 0) return;
     if (this.steerPointer && this.steerPointer.isDown && pointer !== this.steerPointer) {
-      this.dash(this.facing);
+      this.borrow();
       return;
     }
     this.steerPointer = pointer;
   }
 
-  // 转向的 pointer 如果只是一次 tap，就朝 tap 的位置 dash
+  // 转向的 pointer 如果只是一次 tap，这次 tap 就是 borrow
   onPointerUp(pointer) {
     if (pointer !== this.steerPointer) return;
     this.steerPointer = null;
-    if (!isTap(pointer.getDuration(), pointer.getDistance(), TUNING)) return;
-    const toPointer = new Phaser.Math.Vector2(pointer.worldX - this.player.x, pointer.worldY - this.player.y);
-    this.dash(toPointer.lengthSq() > 0 ? toPointer.normalize() : this.facing);
+    if (isTap(pointer.getDuration(), pointer.getDistance(), TUNING)) this.borrow();
   }
 
   // 把键盘、gamepad 摇杆、转向 pointer 合成一个长度不超过 1 的移动向量
@@ -149,31 +169,30 @@ export class PlayScene extends Phaser.Scene {
     const seconds = delta / 1000;
     state.elapsedSeconds += seconds;
     state.secondsLeft = Math.max(0, state.secondsLeft - seconds);
-    state.dashCooldownSecondsLeft = Math.max(0, state.dashCooldownSecondsLeft - seconds);
     state.safeSecondsLeft = Math.max(0, state.safeSecondsLeft - seconds);
+    if (this.lender) {
+      state.loanSecondsLeft = Math.max(0, state.loanSecondsLeft - seconds);
+      if (state.loanSecondsLeft === 0) this.repay();
+    }
 
     const move = this.readMove();
-    if (move.lengthSq() > 0) {
-      this.facing.copy(move).normalize();
-      if (!state.moved) {
-        state.moved = true;
-        this.hintText.setText(t('hintDash'));
-      }
+    if (move.lengthSq() > 0 && !state.moved) {
+      state.moved = true;
+      this.hintText.setText(t('hintBorrow'));
     }
-    if (state.dashSecondsLeft > 0) {
-      state.dashSecondsLeft -= seconds;
-      if (state.dashSecondsLeft <= 0) this.endDash();
-    } else {
-      this.player.setAcceleration(move.x * TUNING.player.acceleration, move.y * TUNING.player.acceleration);
-    }
-
-    const speed = shadeSpeed(state.elapsedSeconds, TUNING);
-    for (const shade of this.shades.getChildren()) this.physics.moveToObject(shade, this.player, speed);
+    const acceleration = playerAcceleration(this.lender !== null, TUNING);
+    this.player.setAcceleration(move.x * acceleration, move.y * acceleration);
 
     state.spawnSecondsLeft -= seconds;
     if (state.spawnSecondsLeft <= 0) {
       this.spawnShade();
       state.spawnSecondsLeft = shadeSpawnDelay(state.elapsedSeconds, TUNING);
+    }
+    for (const shade of this.shades.getChildren()) {
+      if (shade !== this.lender) {
+        this.physics.moveToObject(shade, this.player, shadeSpeed(shade.getData('loansGiven'), TUNING));
+      }
+      this.placeInterestMarks(shade);
     }
 
     if (state.combo > 0) {
@@ -182,29 +201,79 @@ export class PlayScene extends Phaser.Scene {
     }
 
     this.player.setAlpha(state.safeSecondsLeft > 0 ? 0.5 : 1);
+    this.refreshLoanDisplay();
     this.refreshHud();
     if (state.secondsLeft === 0) this.finishRound('timeUp');
   }
 
-  // dash 期间 player 无敌，碰到的 shade 会被撞碎
-  dash(direction) {
+  // 同一时间只有一笔 loan。loan 还没到期，或者场上没有 shade 时，请求被拒绝，局面不变。
+  borrow() {
     const state = this.state;
-    if (state.finished || state.dashCooldownSecondsLeft > 0) return;
-    state.dashSecondsLeft = TUNING.dash.seconds;
-    state.dashCooldownSecondsLeft = TUNING.dash.cooldownSeconds;
-    state.dashes += 1;
+    if (state.finished) return;
+    if (this.lender) {
+      this.refuseLoan('refusedOnLoan');
+      return;
+    }
+    const lender = chooseLender(this.player, this.shades.getChildren());
+    if (!lender) {
+      this.refuseLoan('refusedNoShade');
+      return;
+    }
+
+    this.lender = lender;
+    state.loans += 1;
+    state.loanSecondsLeft = TUNING.loan.seconds;
     this.hintText.setVisible(false);
-    this.player.body.setMaxSpeed(TUNING.dash.speed);
-    this.player.setAcceleration(0, 0);
-    this.player.setVelocity(direction.x * TUNING.dash.speed, direction.y * TUNING.dash.speed);
-    this.player.setScale(1.25);
-    playSound('dash');
+    lender.setTexture('shade-lending').setVelocity(0, 0);
+    this.player.body.setMaxSpeed(playerMaxSpeed(true, TUNING));
+    this.tether.setVisible(true);
+    this.loanRing.setVisible(true);
+    this.refreshLoanDisplay();
+    playSound('borrow');
     this.sparks.explode(12, this.player.x, this.player.y);
   }
 
-  endDash() {
-    this.player.body.setMaxSpeed(TUNING.player.maxSpeed);
-    this.player.setScale(1);
+  refuseLoan(reasonKey) {
+    playSound('refuse');
+    this.showFloatingText(this.player.x, this.player.y - LOAN_RING_RADIUS, t(reasonKey), TEXT_COLORS.dim);
+  }
+
+  // loan 到期：player 的速度复原，lender 多收一份 interest，带着新的记号继续追
+  repay() {
+    const lender = this.lender;
+    this.lender = null;
+    lender.incData('loansGiven');
+    lender.setTexture('shade');
+    lender.getData('marks').push(this.add.image(lender.x, lender.y, 'interest-mark'));
+    this.player.body.setMaxSpeed(playerMaxSpeed(false, TUNING));
+    this.tether.setVisible(false);
+    this.loanRing.setVisible(false);
+    playSound('repay');
+    this.sparks.explode(10, lender.x, lender.y);
+    const speed = shadeSpeed(lender.getData('loansGiven'), TUNING);
+    this.showFloatingText(lender.x, lender.y - MARK_LIFT, t('lenderSpeed', { speed }), TEXT_COLORS.danger);
+    if (!this.reducedMotion) this.cameras.main.shake(100, 0.004);
+  }
+
+  // physics 在 scene 的 update 之前已经推进了这一帧，body.center 是这一帧要显示的位置
+  refreshLoanDisplay() {
+    if (!this.lender) return;
+    const playerCenter = this.player.body.center;
+    const lenderCenter = this.lender.body.center;
+    this.tether.setTo(lenderCenter.x, lenderCenter.y, playerCenter.x, playerCenter.y);
+    this.loanRing.setPosition(playerCenter.x, playerCenter.y);
+    const fractionLeft = this.state.loanSecondsLeft / TUNING.loan.seconds;
+    this.loanRing.setEndAngle(LOAN_RING_START_DEGREES + 360 * fractionLeft);
+  }
+
+  // interest 记号排成一行，浮在 shade 的头顶；shade 贴着 world 上边缘时，记号留在 view 以内
+  placeInterestMarks(shade) {
+    const marks = shade.getData('marks');
+    const center = shade.body.center;
+    const firstX = center.x - ((marks.length - 1) * MARK_SPACING) / 2;
+    marks.forEach((mark, index) => {
+      mark.setPosition(firstX + index * MARK_SPACING, Math.max(center.y - MARK_LIFT, mark.height / 2));
+    });
   }
 
   spawnMote() {
@@ -227,6 +296,8 @@ export class PlayScene extends Phaser.Scene {
     const y = side === 2 ? radius : side === 3 ? height - radius : Phaser.Math.RND.between(radius, height - radius);
     const shade = this.shades.create(x, y, 'shade');
     shade.body.setCircle(radius);
+    // loansGiven 是这个 shade 借出过的 loan 次数；marks 是它头顶的 interest 记号，每次 loan 一个
+    shade.setData({ loansGiven: 0, marks: [] });
   }
 
   collectMote(mote) {
@@ -234,7 +305,7 @@ export class PlayScene extends Phaser.Scene {
     state.combo += 1;
     state.comboSecondsLeft = TUNING.combo.windowSeconds;
     state.collected += 1;
-    const gained = pickupScore(state.combo, TUNING);
+    const gained = pickupScore(state.combo, this.lender !== null, TUNING);
     state.score += gained;
     playSound('pickup', state.combo);
     this.sparks.explode(8, mote.x, mote.y);
@@ -243,20 +314,10 @@ export class PlayScene extends Phaser.Scene {
     this.spawnMote();
   }
 
+  // 正在出借速度的 shade 伤不到 player
   touchShade(shade) {
     const state = this.state;
-    if (state.dashSecondsLeft > 0) {
-      state.smashed += 1;
-      const gained = smashScore(state.combo, TUNING);
-      state.score += gained;
-      playSound('smash');
-      this.sparks.explode(16, shade.x, shade.y);
-      this.showFloatingText(shade.x, shade.y, `+${gained}`);
-      if (!this.reducedMotion) this.cameras.main.shake(120, 0.006);
-      shade.destroy();
-      return;
-    }
-    if (state.safeSecondsLeft > 0) return;
+    if (shade === this.lender || state.safeSecondsLeft > 0) return;
 
     state.lives -= 1;
     state.combo = 0;
@@ -267,13 +328,25 @@ export class PlayScene extends Phaser.Scene {
       this.cameras.main.shake(200, 0.01);
       this.cameras.main.flash(120, 239, 71, 111);
     }
+    for (const mark of shade.getData('marks')) mark.destroy();
     shade.destroy();
     if (state.lives === 0) this.finishRound('caught');
   }
 
-  showFloatingText(x, y, content) {
-    const floating = this.add.text(x, y, content, textStyle(24, TEXT_COLORS.accent)).setOrigin(0.5).setDepth(HUD_DEPTH);
-    this.tweens.add({ targets: floating, y: y - 48, alpha: 0, duration: 600, onComplete: () => floating.destroy() });
+  // 文字从 (x, y) 向上飘走。起点收在 view 以内，贴着边缘出现的文字也能完整显示。
+  showFloatingText(x, y, content, color = TEXT_COLORS.accent) {
+    const floating = this.add.text(x, y, content, textStyle(24, color)).setOrigin(0.5).setDepth(HUD_DEPTH);
+    floating.setPosition(
+      Phaser.Math.Clamp(x, floating.width / 2, TUNING.view.width - floating.width / 2),
+      Math.max(y, FLOATING_TEXT_RISE + floating.height / 2),
+    );
+    this.tweens.add({
+      targets: floating,
+      y: floating.y - FLOATING_TEXT_RISE,
+      alpha: 0,
+      duration: 600,
+      onComplete: () => floating.destroy(),
+    });
   }
 
   refreshHud() {
@@ -294,7 +367,7 @@ export class PlayScene extends Phaser.Scene {
     state.finished = true;
     this.physics.pause();
     playSound('over');
-    const result = { reason, score: state.score, collected: state.collected, smashed: state.smashed };
+    const result = { reason, score: state.score, collected: state.collected, loans: state.loans };
     this.time.delayedCall(700, () => this.scene.start('over', result));
   }
 }

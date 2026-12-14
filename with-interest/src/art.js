@@ -9,6 +9,9 @@ export const PALETTE = {
   mote: 0x7bdff2,
   shade: 0x9b5de5,
   shadeEye: 0x0d0f14,
+  interestMark: 0xef476f,
+  tether: 0xfff3b0,
+  loanTimer: 0xffd166,
   spark: 0xfff3b0,
   heart: 0xef476f,
   dim: 0x000000,
@@ -45,6 +48,19 @@ export function createTextures(scene) {
   graphics.fillCircle(shadeRadius * 0.6, shadeRadius * 0.8, 3.5);
   graphics.fillCircle(shadeRadius * 1.4, shadeRadius * 0.8, 3.5);
   graphics.generateTexture('shade', shadeRadius * 2, shadeRadius * 2);
+  graphics.clear();
+
+  // 正在出借速度的 shade 只剩轮廓
+  graphics.lineStyle(3, PALETTE.shade).strokeRoundedRect(1.5, 1.5, shadeRadius * 2 - 3, shadeRadius * 2 - 3, 6);
+  graphics.fillStyle(PALETTE.shade);
+  graphics.fillCircle(shadeRadius * 0.6, shadeRadius * 0.8, 3.5);
+  graphics.fillCircle(shadeRadius * 1.4, shadeRadius * 0.8, 3.5);
+  graphics.generateTexture('shade-lending', shadeRadius * 2, shadeRadius * 2);
+  graphics.clear();
+
+  // 收过 interest 的 shade 头顶的小圆环，每借出一次 loan 多一个
+  graphics.lineStyle(2, PALETTE.interestMark).strokeCircle(6, 6, 4.5);
+  graphics.generateTexture('interest-mark', 12, 12);
   graphics.clear();
 
   graphics.fillStyle(PALETTE.spark).fillCircle(4, 4, 4);

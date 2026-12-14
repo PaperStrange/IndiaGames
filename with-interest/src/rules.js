@@ -4,16 +4,37 @@ export function comboMultiplier(combo, tuning) {
   return Math.min(tuning.combo.maxMultiplier, 1 + Math.floor(combo / tuning.combo.step));
 }
 
-export function pickupScore(combo, tuning) {
-  return tuning.mote.score * comboMultiplier(combo, tuning);
+// loan 期间收集的 mote 得分翻倍
+export function pickupScore(combo, onLoan, tuning) {
+  const loanMultiplier = onLoan ? tuning.loan.moteScoreMultiplier : 1;
+  return tuning.mote.score * comboMultiplier(combo, tuning) * loanMultiplier;
 }
 
-export function smashScore(combo, tuning) {
-  return tuning.shade.smashScore * comboMultiplier(combo, tuning);
+export function playerMaxSpeed(onLoan, tuning) {
+  return tuning.player.maxSpeed * (onLoan ? tuning.loan.maxSpeedMultiplier : 1);
 }
 
-export function shadeSpeed(elapsedSeconds, tuning) {
-  return Math.min(tuning.shade.maxSpeed, tuning.shade.speed + tuning.shade.speedGain * elapsedSeconds);
+export function playerAcceleration(onLoan, tuning) {
+  return tuning.player.acceleration * (onLoan ? tuning.loan.accelerationMultiplier : 1);
+}
+
+// lender 是离 borrower 最近的 shade；shades 为空时没有 lender，返回 null
+export function chooseLender(borrower, shades) {
+  let lender = null;
+  let lenderDistance = Infinity;
+  for (const shade of shades) {
+    const distance = Math.hypot(shade.x - borrower.x, shade.y - borrower.y);
+    if (distance < lenderDistance) {
+      lender = shade;
+      lenderDistance = distance;
+    }
+  }
+  return lender;
+}
+
+// shade 的速度只取决于它借出过几次 loan：每次加一份 interest，到 maxSpeed 为止
+export function shadeSpeed(loansGiven, tuning) {
+  return Math.min(tuning.shade.maxSpeed, tuning.shade.baseSpeed + tuning.shade.interestSpeedPerLoan * loansGiven);
 }
 
 export function shadeSpawnDelay(elapsedSeconds, tuning) {

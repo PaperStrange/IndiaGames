@@ -66,11 +66,16 @@ const SOUNDS = {
     const note = PICKUP_NOTES[Math.min(PICKUP_NOTES.length - 1, combo - 1)];
     instruments.blip.triggerAttackRelease(note, '32n', now);
   },
-  dash: (now) => instruments.whoosh.triggerAttackRelease('16n', now),
-  smash: (now) => {
-    instruments.thump.triggerAttackRelease('C2', '8n', now);
-    instruments.blip.triggerAttackRelease('C6', '32n', now);
+  borrow: (now) => {
+    instruments.whoosh.triggerAttackRelease('16n', now);
+    instruments.blip.triggerAttackRelease('E5', '32n', now);
+    instruments.blip.triggerAttackRelease('B5', '32n', now + 0.06);
   },
+  repay: (now) => {
+    instruments.thump.triggerAttackRelease('C2', '8n', now);
+    instruments.buzz.triggerAttackRelease('G2', '16n', now + 0.05);
+  },
+  refuse: (now) => instruments.buzz.triggerAttackRelease('D3', '32n', now),
   hurt: (now) => {
     instruments.buzz.triggerAttackRelease('A2', '8n', now);
     instruments.buzz.triggerAttackRelease('E2', '8n', now + 0.12);

@@ -1,8 +1,8 @@
 // 全部可调数值。规则与 scene 只读取这里的值。
-// 长度单位是 world 像素（world 为 1280×720），时间单位是秒。
+// 长度单位是 world 像素（world 为 1280×720），时间单位是秒，速度单位是像素每秒。
 export const TUNING = {
   view: { width: 1280, height: 720 },
-  roundSeconds: 30,
+  roundSeconds: 45,
   player: {
     radius: 18,
     acceleration: 3000,
@@ -11,7 +11,13 @@ export const TUNING = {
     lives: 3,
     safeSeconds: 1.2,
   },
-  dash: { speed: 1240, seconds: 0.16, cooldownSeconds: 0.7 },
+  // 一次 loan：player 借走 lender 的速度，持续 seconds 秒
+  loan: {
+    seconds: 3,
+    maxSpeedMultiplier: 1.6,
+    accelerationMultiplier: 1.6,
+    moteScoreMultiplier: 2,
+  },
   mote: { radius: 9, count: 6, score: 10, edgeMargin: 60 },
   combo: { windowSeconds: 1.6, step: 3, maxMultiplier: 5 },
   shade: {
@@ -20,10 +26,10 @@ export const TUNING = {
     spawnSeconds: 2.4,
     minSpawnSeconds: 0.9,
     spawnSpeedup: 0.05,
-    speed: 110,
-    speedGain: 4,
-    maxSpeed: 260,
-    smashScore: 50,
+    baseSpeed: 110,
+    // 每借出一次 loan，这个 shade 增加的速度，一直保留到这一局结束
+    interestSpeedPerLoan: 35,
+    maxSpeed: 320,
   },
   input: { tapMilliseconds: 250, tapTravel: 24, steerDeadZone: 24, stickDeadZone: 0.25, resultHoldSeconds: 0.6 },
 };

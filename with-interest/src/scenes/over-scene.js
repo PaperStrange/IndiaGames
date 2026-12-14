@@ -3,7 +3,7 @@ import { TEXT_COLORS, textStyle } from '../art.js';
 import { t } from '../i18n.js';
 import { TUNING } from '../tuning.js';
 
-// 结算画面。result 由 play scene 传入：{ reason, score, collected, smashed }
+// 结算画面。result 由 play scene 传入：{ reason, score, collected, loans }
 export class OverScene extends Phaser.Scene {
   constructor() {
     super('over');
