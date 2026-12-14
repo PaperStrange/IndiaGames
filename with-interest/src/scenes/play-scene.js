@@ -314,7 +314,8 @@ export class PlayScene extends Phaser.Scene {
     this.spawnMote();
   }
 
-  // 正在出借速度的 shade 伤不到 player
+  // 正在出借速度的 shade 伤不到 player。夺走一条 life 的 shade 带着它的速度与记号留在场上，
+  // safeSeconds 是 player 逃开或者再借一次速度的时间。
   touchShade(shade) {
     const state = this.state;
     if (shade === this.lender || state.safeSecondsLeft > 0) return;
@@ -324,12 +325,11 @@ export class PlayScene extends Phaser.Scene {
     state.safeSecondsLeft = TUNING.player.safeSeconds;
     this.hearts[state.lives].setVisible(false);
     playSound('hurt');
+    this.sparks.explode(14, shade.x, shade.y);
     if (!this.reducedMotion) {
       this.cameras.main.shake(200, 0.01);
       this.cameras.main.flash(120, 239, 71, 111);
     }
-    for (const mark of shade.getData('marks')) mark.destroy();
-    shade.destroy();
     if (state.lives === 0) this.finishRound('caught');
   }
 

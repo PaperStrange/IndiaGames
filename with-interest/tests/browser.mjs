@@ -55,6 +55,9 @@ const position = (object) => ({ x: object.x, y: object.y });
 
 const lenderOf = (round) => round.shades.find((shade) => shade.lending);
 
+// 借出过 loan 的 shade；用到它的那几步检查进行时，全场只有一个
+const collectorOf = (round) => round.shades.find((shade) => shade.loansGiven > 0);
+
 // 任何时刻都成立：正在出借的 shade 停在原地，其余 shade 的速度只由它借出过几次 loan 决定，
 // 每个 shade 头顶的记号数等于它借出过的 loan 次数
 function checkShades(round) {
@@ -173,14 +176,10 @@ try {
   assert.equal(nearLender.state.safeSecondsLeft, 0, 'touching the lender starts no safe time');
   passed(`the lender stands still and cannot hurt the player, who ran at ${Math.round(fastestSpeed)} on borrowed speed`);
 
-  // loan 到期之前躲到离 lender 最远的角落，等它醒来
-  const refuge = {
-    x: lender.x < TUNING.view.width / 2 ? TUNING.view.width - 120 : 120,
-    y: lender.y < TUNING.view.height / 2 ? TUNING.view.height - 120 : 120,
-  };
+  // 留在 lender 身上，直到 loan 到期
   let repaid = nearLender;
   while (lenderOf(repaid)) {
-    await hold(keysToward(repaid.player, refuge));
+    await hold(keysToward(repaid.player, lender));
     await page.waitForTimeout(30);
     repaid = await readRound(page);
   }
@@ -191,24 +190,52 @@ try {
   );
   assert.equal(repaid.player.maxSpeed, playerMaxSpeed(false, TUNING), 'the top speed returns to normal after the loan');
   assert.ok(!repaid.tetherVisible && !repaid.loanRingVisible, 'the tether and the loan ring are hidden after the loan');
-  const collector = repaid.shades.find((shade) => shade.loansGiven === 1);
-  assert.ok(collector, 'the lender has given one loan');
-  assert.ok(collector.speed > TUNING.shade.baseSpeed, 'the lender wakes up faster than the base speed');
-  assert.equal(collector.marks.length, 1, 'the lender carries one mark after one loan');
-  assert.ok(distance(collector.marks[0], collector) < TUNING.shade.radius * 3, 'the mark sits next to its shade');
+  const woken = collectorOf(repaid);
+  assert.ok(woken, 'the lender has given one loan');
+  assert.ok(woken.speed > TUNING.shade.baseSpeed, 'the lender wakes up faster than the base speed');
+  assert.equal(woken.marks.length, 1, 'the lender carries one mark after one loan');
+  assert.ok(distance(woken.marks[0], woken) < TUNING.shade.radius * 3, 'the mark sits next to its shade');
   checkShades(repaid);
-  passed(`the loan ends after ${loanLastedSeconds.toFixed(2)} seconds: the lender chases at ${Math.round(collector.speed)} and carries one mark`);
+  passed(`the loan ends after ${loanLastedSeconds.toFixed(2)} seconds: the lender chases at ${Math.round(woken.speed)} and carries one mark`);
 
-  // 朝 world 更宽的一侧一直跑，读出 loan 之后 player 自己的最高速度
-  await hold(new Set([repaid.player.x < TUNING.view.width / 2 ? 'ArrowRight' : 'ArrowLeft']));
-  await page.waitForTimeout(500);
-  const afterLoan = await readRound(page);
+  // player 还在醒来的 lender 身上：它夺走一条 life
+  const biteDeadline = Date.now() + 3000;
+  let bitten = repaid;
+  while (bitten.state.lives === TUNING.player.lives) {
+    assert.ok(Date.now() < biteDeadline, 'the woken lender reaches the player');
+    await hold(keysToward(bitten.player, collectorOf(bitten)));
+    await page.waitForTimeout(30);
+    bitten = await readRound(page);
+  }
+  assert.equal(bitten.state.lives, TUNING.player.lives - 1, 'a shade that is not lending costs one life');
+  assert.ok(bitten.state.safeSecondsLeft > 0, 'the safe time starts with the lost life');
+  assert.ok(distance(bitten.player, collectorOf(bitten)) < TOUCH_DISTANCE + drift, 'the woken lender is the shade that took the life');
+
+  // 在 safe time 之内朝最远的角落跑开：夺走 life 的 shade 留在场上，带着记号与速度继续追
+  const refuge = {
+    x: lender.x < TUNING.view.width / 2 ? TUNING.view.width - 120 : 120,
+    y: lender.y < TUNING.view.height / 2 ? TUNING.view.height - 120 : 120,
+  };
+  await hold(keysToward(bitten.player, refuge));
+  await page.waitForTimeout(800);
+  const escaped = await readRound(page);
+  const chaser = collectorOf(escaped);
+  assert.ok(escaped.shades.length >= bitten.shades.length, 'no shade leaves the round after taking a life');
+  assert.ok(chaser, 'the shade that took the life is still in the round');
+  assert.equal(chaser.marks.length, 1, 'the shade that took the life keeps its mark');
+  assert.ok(distance(chaser, lender) > 50, 'the shade that took the life keeps chasing');
+  checkShades(escaped);
+  assert.equal(escaped.state.lives, TUNING.player.lives - 1, 'getting away inside the safe time costs no second life');
+  assert.ok(distance(escaped.player, chaser) > TOUCH_DISTANCE, 'the player gets away inside the safe time');
   assert.ok(
-    Math.abs(afterLoan.player.speed - playerMaxSpeed(false, TUNING)) < SPEED_TOLERANCE,
-    `the player runs at its own top speed after the loan, read ${afterLoan.player.speed}`,
+    Math.abs(escaped.player.speed - playerMaxSpeed(false, TUNING)) < SPEED_TOLERANCE,
+    `the player runs at its own top speed after the loan, read ${escaped.player.speed}`,
   );
   await hold(new Set());
-  passed(`after the loan the player runs at ${Math.round(afterLoan.player.speed)}, its own top speed`);
+  passed(
+    `a shade that takes a life stays in the round with its mark and its speed of ${Math.round(chaser.speed)}; ` +
+      `the player gets away at ${Math.round(escaped.player.speed)}, its own top speed`,
+  );
 
   // ---------- bot 打完这一局 ----------
   await playRound(page, 'always-borrow', checkShades);
@@ -258,31 +285,38 @@ try {
   await waitForScene(touchPage, 'play');
   passed('a tap starts a round');
 
+  // 场上有了 shade 才借得到速度，所以触摸的检查从第一个 shade 出现以后开始
+  await waitForShade(touchPage);
   const beforeSteer = await readRound(touchPage);
   const steerPoint = toPagePoint(beforeSteer.player.x + 400, beforeSteer.player.y, 1);
   await fingers('touchStart', [steerPoint]);
   await touchPage.waitForTimeout(600);
   const afterSteer = await readRound(touchPage);
   assert.ok(afterSteer.player.x > beforeSteer.player.x + 40, 'a held finger steers the player toward it');
-  assert.equal(afterSteer.state.dashes, beforeSteer.state.dashes, 'a held finger does not dash');
-  passed('a held finger steers without dashing');
+  assert.equal(afterSteer.state.loans, 0, 'a held finger does not borrow');
+  passed('a held finger steers without borrowing');
 
   await fingers('touchStart', [steerPoint, toPagePoint(200, 500, 2)]);
   await touchPage.waitForTimeout(150);
   const afterSecondFinger = await readRound(touchPage);
-  assert.equal(afterSecondFinger.state.dashes, afterSteer.state.dashes + 1, 'a second finger dashes');
+  assert.equal(afterSecondFinger.state.loans, 1, 'a second finger borrows');
+  assert.ok(lenderOf(afterSecondFinger), 'a second finger makes a shade the lender');
+  assert.equal(afterSecondFinger.player.maxSpeed, playerMaxSpeed(true, TUNING), 'a second finger raises the top speed');
+  assert.ok(afterSecondFinger.player.x > afterSteer.player.x, 'the first finger keeps steering');
   await fingers('touchEnd', []);
-  passed('a second finger dashes while the first one steers');
+  passed('a second finger borrows while the first one steers');
 
-  await touchPage.waitForTimeout((TUNING.dash.cooldownSeconds + 0.2) * 1000);
+  // 等这笔 loan 到期，再用一次 tap 借速度
+  await touchPage.waitForFunction(() => window.game.scene.getScene('play').lender === null, null, { timeout: 10000 });
   const beforeTap = await readRound(touchPage);
   // tap 的位置选在 player 朝向 world 中心的一侧，保证它在 canvas 以内
   const towardCenter = beforeTap.player.x > TUNING.view.width / 2 ? -200 : 200;
   await tap(beforeTap.player.x + towardCenter, beforeTap.player.y);
   await touchPage.waitForTimeout(150);
   const afterTap = await readRound(touchPage);
-  assert.equal(afterTap.state.dashes, beforeTap.state.dashes + 1, 'a quick tap dashes');
-  passed('a quick tap dashes');
+  assert.equal(afterTap.state.loans, beforeTap.state.loans + 1, 'a quick tap borrows');
+  assert.ok(lenderOf(afterTap), 'a quick tap makes a shade the lender');
+  passed('a quick tap borrows');
 
   await tap(TUNING.view.width - 44, 30);
   await waitForScene(touchPage, 'pause');
