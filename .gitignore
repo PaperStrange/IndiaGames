@@ -144,5 +144,7 @@ playwright-report/
 playtest-private/
 
 # Game starter and games made from it
-node_modules/
 **/tests/out/
+
+# Intermediate results of agent sessions (AGENTS.md: nothing goes under /tmp)
+.scratch/
