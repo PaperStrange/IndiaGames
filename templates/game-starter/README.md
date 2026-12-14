@@ -1,49 +1,51 @@
 # Game starter
 
-A playable game on minute one: plain JavaScript modules and a `<canvas>`, no build step, no dependencies, no asset files. It is the runnable companion to the design prompts in `templates/game-demo/`. On a new branch named after the game, copy it with `scripts/new-game.sh <slug> "Title"` and replace the sample game; `scripts/export-development.sh` turns the result into a versioned `development/<slug>/<version>/` export with a build manifest.
+A playable browser game to start a new game from: Phaser for scenes, physics, input, particles and scaling, Tone.js for synthesized sound and music, i18next for English, Japanese and Simplified Chinese, and Vite for the build. Versions are pinned in `package.json`. The project holds no image or audio files. It is the runnable companion to the design prompts in `templates/game-demo/`.
+
+Start a game on a branch named after it with `scripts/new-game.sh <slug>`, then replace the sample game. `scripts/export-development.sh` turns the result into a versioned `development/<game-id>/<version>/` export with a build manifest.
+
+## Commands
 
 ```sh
-python3 -m http.server 8200     # then open http://127.0.0.1:8200/?debug
-npm test                        # unit checks, no browser
-npm run smoke                   # boots the game in Chromium and plays a full round with a bot
-npm run smoke:shots             # same, and saves screenshots to tests/out/
+npm install
+npm run dev            # http://127.0.0.1:8200/ with live reload
+npm test               # unit tests: rules and locales
+npm run build          # writes dist/
+npm run test:browser   # plays the build in Chromium with real key and touch events
+npm run check          # all of the above, in that order
 ```
 
-It must be served over HTTP (ES modules do not load from `file://`). `npm run smoke` needs Playwright (`npm install` once; already present in Claude cloud sessions).
+URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable random sequence, `?debug` to draw the physics bodies.
 
-URL switches: `?debug` overlay, `?seed=123` repeatable run, `?mute`, `?lang=en|ja|zh-Hans`, `?scene=play` skip the title.
+## Files and their owners
 
-## What is here
+Each file has one owning role, so several agents can work at the same time.
 
-| File | What it is | Owner (agent role) |
+| File | Holds | Owner |
 |---|---|---|
-| `src/game/config.js` | Every tuning number | game-designer |
-| `src/game/play.js`, `title.js`, `over.js` | Rules and scenes | gameplay-engineer |
-| `src/game/art.js` | Palette and every draw function | game-artist |
-| `src/game/sounds.js` | Sound effects and music patterns | audio-designer |
-| `src/game/strings.js` | All player-facing text, three languages | writer-localizer |
-| `src/main.js` | Wiring, pause, debug overlay, `window.__jam` | gameplay-engineer |
-| `src/engine/` | Loop, screen, input, audio, effects, scenes, helpers | gameplay-engineer |
-| `tests/` | Unit checks and the browser smoke test | gameplay-engineer |
+| `src/tuning.js` | Every tuning number | game-designer |
+| `src/rules.js` | Pure rule functions, tested in Node | gameplay-engineer |
+| `src/scenes/*.js` | Scenes: boot, title, play, pause, over | gameplay-engineer |
+| `src/main.js`, `src/i18n.js`, `vite.config.js`, `tests/` | Game setup, language setup, build, tests | gameplay-engineer |
+| `src/art.js` | Palette, text styles, every texture | game-artist |
+| `src/sounds.js` | Instruments, sound effects, music | audio-designer |
+| `src/locales.js` | All player-facing text in three languages | writer-localizer |
+| `DESIGN.md` | The design record | game-designer |
 
-One owner per file is what lets several agents work at once without overwriting each other. Rules never draw; art never changes rules.
+## How the pieces work
 
-## What the engine gives you
+- **Scenes** are Phaser scenes. `play-scene.js` keeps the whole state of a round in `this.state`, which is rebuilt each time the scene starts.
+- **Input**: arrow keys or WASD, a gamepad stick, or a held finger or mouse button steer; Space, a quick tap, a second finger or gamepad button A dash; P or the on-screen button pauses; M mutes; L changes language on the title screen.
+- **Sound** starts on the first key press or tap of the title screen, which is when browsers allow audio.
+- **Focus**: inside another page's frame, such as an itch.io game page, the player's first click gives the game keyboard focus. The game itself never calls `window.focus()`.
+- **Tests** read the running game through `window.game`, the Phaser game instance. `tests/browser.mjs` drives the build with real keyboard and touch events for a full round.
 
-- **Loop** (`loop.js`): fixed 60 Hz update, `hitstop(seconds)`, `advance(frames)` for deterministic tests.
-- **Screen** (`screen.js`): 640×360 logical units, letterboxed and sharp on any display; `text()` helper with CJK-capable fonts.
-- **Input** (`input.js`): actions (`left right up down a b pause mute restart`) from keyboard, mouse, touch (drag = stick, tap = `a`) and gamepad; `pressed/held/released`, `axis()`, `pointer`.
-- **Audio** (`audio.js`): layered procedural sounds, a 16-step music sequencer, mute that persists.
-- **Effects** (`fx.js`): `shake`, `flash`, `burst` particles, `tween`; respects reduced-motion.
-- **Scenes** (`scenes.js`): `go(name, data)` with a short fade.
-- **Helpers** (`util.js`): seeded RNG, collisions, easing, safe storage.
+## The sample game
 
-## The contract to keep
+Spark: gather motes, dash through shades, last thirty seconds. It shows the intended level of feedback, where every action has a sound, a particle burst and a number.
 
-`window.__jam` (`scene()`, `state()`, `advance(n)`, `press/release(action)`, `sounds()`, `errors`) is how the smoke test, bots and the playtester agent see the game. When you replace the sample, keep each scene's `snapshot()` returning the facts a test needs, and update the bot in `tests/smoke.mjs` so it still finishes a round. A game the bot cannot finish is a game nobody has verified end to end.
+## What has been checked
 
-The sample game (collect motes, dash through shades, 45 seconds) exists to prove the kit and to show the intended level of feedback: every action has a sound, a particle and a number. Delete it without regret.
+By an agent on 2026-12-14, as automated demo QA: 8 unit tests pass, the build succeeds, and the browser checks pass in headless Chromium (keyboard round to the result screen, language switch, pause, touch steering, tap and two-finger dash, portrait fit). Inside a sandboxed frame the build started and logged no console error on load and after one click; WebGL was unavailable in that check.
 
-## What has and has not been checked
-
-The starter passes its own unit tests and browser bot (automated demo QA by an agent, 2026-12-04). No person has played it, nobody has listened to its audio, and its Japanese and Simplified Chinese strings are unreviewed agent drafts. Touch and gamepad paths were exercised only through emulation or not at all.
+Still open: play by a person, listening to the sound, fluent review of the Japanese and Simplified Chinese text, physical phones and tablets, a physical gamepad, browsers other than Chromium.

@@ -1,98 +1,34 @@
-// Wiring only. Engine pieces in, scenes registered, loop started.
-import { createLoop } from './engine/loop.js';
-import { createScreen, text } from './engine/screen.js';
-import { createInput } from './engine/input.js';
-import { createFx } from './engine/fx.js';
-import { createScenes } from './engine/scenes.js';
-import { audio } from './engine/audio.js';
-import { createRng, store } from './engine/util.js';
-import { t, locale } from './game/strings.js';
-import { SOUNDS, MUSIC } from './game/sounds.js';
-import { PALETTE } from './game/art.js';
-import { createTitle } from './game/title.js';
-import { createPlay } from './game/play.js';
-import { createOver } from './game/over.js';
+import * as Phaser from 'phaser';
+import { PALETTE } from './art.js';
+import { initI18n } from './i18n.js';
+import { BootScene } from './scenes/boot-scene.js';
+import { OverScene } from './scenes/over-scene.js';
+import { PauseScene } from './scenes/pause-scene.js';
+import { PlayScene } from './scenes/play-scene.js';
+import { TitleScene } from './scenes/title-scene.js';
+import { TUNING } from './tuning.js';
 
-const GAME_ID = 'game-starter'; // change per game: it namespaces saved data
-const params = new URLSearchParams(location.search);
-const errors = [];
-window.addEventListener('error', (e) => errors.push(String(e.message)));
-window.addEventListener('unhandledrejection', (e) => errors.push(String(e.reason)));
+// URL 开关：?lang=en|ja|zh-Hans 指定语言，?seed=7 让随机序列可以重现，?debug 显示 physics body
+const params = new URLSearchParams(window.location.search);
 
-document.documentElement.lang = locale;
-const screen = createScreen(document.getElementById('game'));
-const fx = createFx();
-const scenes = createScenes();
-const input = createInput(screen, { onFirstGesture: () => audio.unlock() });
-const seed = Number(params.get('seed')) || Math.floor(Math.random() * 1e9);
+await initI18n();
 
-const g = {
-  screen, input, audio, fx, scenes, t, MUSIC, seed,
-  rng: createRng(seed),
-  debug: params.has('debug'),
-  bestKey: `${GAME_ID}.best`,
-  best: store.get(`${GAME_ID}.best`, 0),
-  sfx: (name, opts) => audio.play(name, SOUNDS[name] || [], opts),
-  hitstop: (seconds) => loop.hitstop(seconds),
-};
+const game = new Phaser.Game({
+  type: Phaser.AUTO,
+  parent: 'game',
+  width: TUNING.view.width,
+  height: TUNING.view.height,
+  backgroundColor: PALETTE.background,
+  // 游戏嵌在别的页面的 frame 里时，由玩家的点击带来键盘焦点；游戏自己不调用 window.focus()
+  autoFocus: false,
+  seed: [params.get('seed') ?? String(Date.now())],
+  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+  physics: { default: 'arcade', arcade: { debug: params.has('debug') } },
+  input: { gamepad: true, activePointers: 2 },
+  // 声音全部由 Tone.js 负责（见 sounds.js），Phaser 自带的 sound manager 不启动
+  audio: { noAudio: true },
+  scene: [BootScene, TitleScene, PlayScene, PauseScene, OverScene],
+});
 
-scenes.add('title', createTitle(g));
-scenes.add('play', createPlay(g));
-scenes.add('over', createOver(g));
-
-let paused = false;
-const setPaused = (value) => {
-  paused = value && scenes.name === 'play';
-};
-document.addEventListener('visibilitychange', () => document.hidden && setPaused(true));
-
-function update(dt) {
-  input.beginFrame();
-  if (input.pressed('mute')) audio.toggleMute();
-  if (input.pressed('pause')) setPaused(!paused);
-  if (!paused) {
-    scenes.update(dt);
-    fx.update(dt);
-  }
-  input.endFrame();
-}
-
-let fps = 60;
-let lastRender = performance.now();
-function render(clock) {
-  const { ctx, W, H } = screen;
-  screen.begin(PALETTE.bg);
-  scenes.draw(ctx, W, H);
-  fx.drawFlash(ctx, W, H);
-  if (paused) {
-    ctx.fillStyle = 'rgba(8,10,16,0.7)';
-    ctx.fillRect(0, 0, W, H);
-    text(ctx, t('paused'), W / 2, H / 2 - 6, { size: 32, align: 'center', color: PALETTE.ink });
-    text(ctx, t('resume'), W / 2, H / 2 + 24, { size: 14, align: 'center', color: PALETTE.dim });
-  }
-  if (audio.muted) text(ctx, 'M', W - 12, H - 10, { size: 11, align: 'right', color: PALETTE.dim });
-  if (g.debug) {
-    const now = performance.now();
-    fps += (1000 / Math.max(1, now - lastRender) - fps) * 0.1;
-    lastRender = now;
-    text(ctx, `${scenes.name} f${clock.frame} ${fps.toFixed(0)}fps p${fx.particles.length} seed ${seed}`, 8, H - 8, { size: 10, color: '#9f9', weight: 400 });
-  }
-}
-
-const loop = createLoop({ update, render });
-scenes.go(params.get('scene') || 'title');
-loop.start();
-
-// The contract with tests, bots and the playtester agent. Keep it working.
-window.__jam = {
-  seed,
-  errors,
-  scene: () => scenes.name,
-  state: () => scenes.current?.snapshot?.() ?? {},
-  frame: () => loop.clock.frame,
-  paused: () => paused,
-  advance: (frames) => loop.advance(frames),
-  press: (action) => input.sim.press(action),
-  release: (action) => input.sim.release(action),
-  sounds: () => [...audio.played],
-};
+// 调试与浏览器测试都通过这个实例读取 scene 与状态
+window.game = game;
