@@ -125,12 +125,12 @@ NYU's Audience Choice winner, Skilamalink, is absent from the dataset.
 
 ## What all jammers build
 
-From the dataset. Shares of engines and platforms are taken among the entries that declare one.
+From the dataset. Shares of engines are taken among the entries that declare a technology (an engine or a development tool), and shares of platforms among the entries that declare a platform.
 
 | | 2024 | 2025 | 2026 |
 |---|---|---|---|
 | Entries | 9,969 | 12,076 | 9,873 |
-| Entries that declare an engine | 5,822 | 6,210 | 6,431 |
+| Entries that declare a technology | 5,822 | 6,210 | 6,431 |
 | Unity | 62.9% | 61.6% | 57.0% |
 | Godot | 16.0% | 19.6% | 25.6% |
 | Unreal | 13.4% | 11.6% | 10.5% |
@@ -139,9 +139,9 @@ From the dataset. Shares of engines and platforms are taken among the entries th
 | Windows | 83.8% | 80.1% | 78.7% |
 | Web | 15.2% | 25.5% | 27.6% |
 | Web entries | 954 | 1,686 | 1,923 |
-| Web entries with no declared engine | 192 | 296 | 363 |
+| Web entries with no declared technology | 192 | 296 | 363 |
 
-The submission form's technology list holds engines and sponsor tools. It has no entry for browser libraries, so a game written with Phaser appears among the web entries with no declared engine. Of the 1,923 web entries of 2026, 793 came from Unity and 600 from Godot.
+The submission form's technology list holds engines, development tools and sponsor tools. It has no entry for browser libraries, so a game written with Phaser appears among the web entries with no declared technology. Of the 1,923 web entries of 2026, 793 came from Unity and 600 from Godot.
 
 Tags, as a share of all entries of the year:
 
@@ -159,9 +159,9 @@ Tags, as a share of all entries of the year:
 | Arcade | 9.6% | 14.2% | 10.8% |
 | Point & Click | 5.2% | 5.7% | 9.6% |
 
-The theme moves the genres: "Mask" doubled the share of puzzle games, and "Bubble" raised arcade and platform games.
+The shares differ from year to year: the "Mask" year holds more than twice the puzzle share of the "Bubble" year, and the "Bubble" year holds the highest arcade share.
 
-Languages in 2026: English 4,998 entries, Spanish 747, Simplified Chinese 491, Japanese 65. The 489 entries that list Simplified Chinese declare Unity 267 times, Godot 55 and Unreal 45; Windows 372 times and Web 48; their most frequent tags are 2D (340), Puzzle (117), Adventure (84) and Point & Click (76).
+Languages in 2026: English 4,980 entries, Spanish 745, Simplified Chinese 489, Japanese 65. The 489 entries that list Simplified Chinese declare Unity 267 times, Godot 55 and Unreal 45; Windows 372 times and Web 48; their most frequent tags are 2D (340), Puzzle (117), Adventure (84) and Point & Click (76).
 
 ## Themes and diversifiers
 
@@ -227,7 +227,7 @@ This team is the owner and AI agents. The rule of the site where the owner regis
 
 ## Demos for the owner's hands
 
-Browser games from the award lists, each page read in full:
+Browser games from the sites studied, each page read in full:
 
 | Game | Why it is on the list | Address |
 |---|---|---|

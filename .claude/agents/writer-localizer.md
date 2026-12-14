@@ -25,7 +25,7 @@ Ids, save data and rules belong to the engineer. You edit text.
 
 ## What good looks like
 
-- **Few words.** The owner found these games text-heavy and unclear. Give each line its shortest working form, and show one short line at a time.
+- **Few words.** The owner found the purpose of these games unclear. Give each line its shortest working form, and show one short line at a time.
 - **Teach by verb and reason**: "Dash THROUGH a shade to break it."
 - **The goal and the stake come first**: who needs what, and what the player can do about it.
 - **Titles**: offer five, mark the one you would use, and check that it is free of the name of any well-known existing game.

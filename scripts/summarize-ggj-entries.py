@@ -21,8 +21,8 @@ arguments = parser.parse_args()
 
 games = pd.read_csv(arguments.games_csv)
 for column in LIST_COLUMNS:
-    # 这些列保存的是 Python list 的字面量
-    games[column] = games[column].map(ast.literal_eval)
+    # 这些列保存的是 Python list 的字面量；同一个 entry 里重复出现的取值只计算一次
+    games[column] = games[column].map(ast.literal_eval).map(lambda values: list(dict.fromkeys(values)))
 
 years = sorted(games["year"].unique())
 latest_year = years[-1]
@@ -51,6 +51,7 @@ def share_among_declaring(column, top):
 
 print_section("entries per year and theme")
 print(games.groupby(["year", "theme"]).size().to_string())
+print(f"all years: {len(games)}")
 
 print_section("entries with a filled field, % of the year")
 filled = pd.DataFrame({column: games[column].map(len) > 0 for column in LIST_COLUMNS})

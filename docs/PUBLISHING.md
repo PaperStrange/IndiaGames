@@ -4,7 +4,7 @@
 
 ## Agent team, game starter and jam preparation · December 14
 
-The pull request from the branch `plan/ggj-preparation-2026-12-14` adds the owner's rules for agents, the project map, the agent definitions, a game starter with its scaffold and export tools, and the Global Game Jam 2027 preparation documents. Every published game build, design study, task card and release record keeps its bytes. The independent review, the CI result and the readback of the deployed files are recorded in that pull request. The change is governed and waits for the owner's approval.
+The pull request from the branch `plan/ggj-preparation-2026-12-14` adds the owner's rules for agents, the project map, the agent definitions, a game starter with its scaffold and export tools, and the Global Game Jam 2027 preparation documents. Every published game build, design study, task card and release record keeps its bytes. This is a governed change. The pull request records the independent review and the CI result, and the readback of the deployed files is added there after the merge.
 
 ## Interaction repair previews · December 2
 

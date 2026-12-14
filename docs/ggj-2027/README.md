@@ -10,7 +10,7 @@ The owner's goal is Global Game Jam 2027: a new game made from a surprise theme 
 
 ## From the owner
 
-- **4 December 2026.** "GGJ" is Global Game Jam. The team is the owner, solo, with AI agents. The browser was chosen because the team has no professional human developer; Godot or Unity can be considered, judged by market feedback on the games and by iteration speed. The jam's website is https://globalgamejam.org, and it sets no regulations on AI usage so far.
+- **4 December 2026.** "GGJ" is Global Game Jam. The team is the owner, solo, with AI agents. The browser was chosen because the owner develops solo with AI agents; Godot or Unity can be considered, judged by market feedback on the games and by iteration speed. The jam's website is https://globalgamejam.org, and it sets no regulations on AI usage so far.
 - **Between 4 and 14 December 2026.** The choice of a pitch waits until the jam has been studied: recent award winners, playable demos and design topics. That study is `RESEARCH.md`.
 - **14 December 2026.** Rehearsal 1 runs on the pitch "With Interest". The team files, the starter and these documents go to `main` through a pull request from the branch `plan/ggj-preparation-2026-12-14`.
 
@@ -53,7 +53,7 @@ The jam game runs in the browser, built on the starter. The owner will judge God
 - **Iteration speed**: time from theme to the first playable build, typical time from a requested change to that change checked in a browser, and hours spent on tools.
 - **Market feedback**: what real players, jam visitors or a storefront ask for that a browser build serves poorly, such as a store download, play built around a gamepad, demanding 3D, or performance on phones.
 
-Facts from the study that bear on the question: among jam entries that declare an engine, Unity holds 57.0% and Godot grew from 16.0% to 25.6% between 2024 and 2026. Web builds grew from 15.2% to 27.6% of declared platforms, and Unity and Godot exports make up most of them. Whether this agent team can build, run and test a Godot project in this environment is untested; a trial of that belongs after the first rehearsal.
+Facts from the study that bear on the question: among jam entries that declare a technology, Unity holds 57.0% and Godot grew from 16.0% to 25.6% between 2024 and 2026. Web builds grew from 15.2% to 27.6% of declared platforms, and Unity and Godot exports make up most of them. Whether this agent team can build, run and test a Godot project in this environment is untested; a trial of that belongs after the first rehearsal.
 
 ## Between now and the jam
 

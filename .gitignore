@@ -143,8 +143,5 @@ test-results/
 playwright-report/
 playtest-private/
 
-# Game starter and games made from it
-**/tests/out/
-
 # Intermediate results of agent sessions (AGENTS.md: nothing goes under /tmp)
 .scratch/
