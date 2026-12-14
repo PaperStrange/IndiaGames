@@ -98,6 +98,11 @@ export function playSound(name, detail) {
   SOUNDS[name](Tone.now(), detail);
 }
 
+// 静音状态保存在 Tone 的 destination 上，startAudio 之前就可以读取与切换
+export function isMuted() {
+  return Tone.getDestination().mute;
+}
+
 export function toggleMuted() {
   const destination = Tone.getDestination();
   destination.mute = !destination.mute;

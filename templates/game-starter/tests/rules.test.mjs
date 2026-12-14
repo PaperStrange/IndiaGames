@@ -33,7 +33,7 @@ test('a tap is short and nearly still', () => {
   assert.equal(isTap(0, TUNING.input.tapTravel + 1, TUNING), false);
 });
 
-test('a round can be finished: the tuning leaves time, lives and motes to play with', () => {
+test('the tuning gives a round time, lives and motes, and a dash faster than the fastest shade', () => {
   assert.ok(TUNING.roundSeconds > 0);
   assert.ok(TUNING.player.lives > 0);
   assert.ok(TUNING.mote.count > 0);

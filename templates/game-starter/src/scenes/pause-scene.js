@@ -3,7 +3,7 @@ import { PALETTE, textStyle, TEXT_COLORS } from '../art.js';
 import { t } from '../i18n.js';
 import { TUNING } from '../tuning.js';
 
-// 盖在 play scene 上方的暂停画面；play scene 在此期间处于 paused 状态
+// 覆盖在 play scene 上方的暂停画面；play scene 在此期间处于 paused 状态
 export class PauseScene extends Phaser.Scene {
   constructor() {
     super('pause');

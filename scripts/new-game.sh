@@ -31,9 +31,10 @@ Created $destination
 
 Edit these by hand:
   $slug/package.json      "name": "$slug"
-  $slug/index.html        <title>
+  $slug/index.html        <title>, and the aria-label of <div id="game">, which names the sample game's controls
   $slug/src/locales.js    the "title" text in en, ja and zh-Hans
   $slug/DESIGN.md         the design record
+  $slug/README.md         it describes the starter and its sample game; rewrite it for this game
 
 Then:
   cd $slug && npm install && npm run check

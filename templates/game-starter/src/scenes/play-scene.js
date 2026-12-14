@@ -1,11 +1,18 @@
 import * as Phaser from 'phaser';
-import { TEXT_COLORS, textStyle } from '../art.js';
+import { SIZES, TEXT_COLORS, textStyle } from '../art.js';
+import { addMuteControl, CONTROL_POSITIONS, makeTouchTarget } from '../controls.js';
 import { t } from '../i18n.js';
+import { prefersReducedMotion } from '../motion.js';
 import { comboMultiplier, isTap, pickupScore, shadeSpawnDelay, shadeSpeed, smashScore } from '../rules.js';
-import { playSound, toggleMuted } from '../sounds.js';
+import { playSound } from '../sounds.js';
 import { TUNING } from '../tuning.js';
 
 const HUD_DEPTH = 10;
+// 每种事件的粒子数量；数量越多，代替粒子的静止图形越大
+const BURST_COUNTS = { pickup: 8, dash: 12, smash: 16 };
+const STILL_BURST_MILLISECONDS = 350;
+const FLOATING_TEXT_MILLISECONDS = 600;
+const FLOATING_TEXT_RISE = 48;
 
 // 样例游戏：收集 mote，用 dash 撞碎 shade，坚持到时间结束。
 // 换成新游戏时，替换这个文件里的规则；输入、HUD、结算的写法可以沿用。
@@ -37,7 +44,7 @@ export class PlayScene extends Phaser.Scene {
     };
     this.facing = new Phaser.Math.Vector2(1, 0);
     this.steerPointer = null;
-    this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.reducedMotion = prefersReducedMotion();
 
     this.player = this.physics.add.image(width / 2, height / 2, 'player');
     this.player.body.setCircle(TUNING.player.radius);
@@ -63,24 +70,24 @@ export class PlayScene extends Phaser.Scene {
 
   createHud(width, height) {
     this.scoreText = this.add.text(24, 12, '', textStyle(30)).setDepth(HUD_DEPTH);
-    this.comboText = this.add.text(24, 58, '', textStyle(24, TEXT_COLORS.accent)).setDepth(HUD_DEPTH);
+    this.comboText = this.add.text(24, 58, '', textStyle(SIZES.smallestText, TEXT_COLORS.accent)).setDepth(HUD_DEPTH);
     this.timeText = this.add.text(width / 2, 12, '', textStyle(30)).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
+    // 生命值排在静音控件的左边
+    const firstHeartX = CONTROL_POSITIONS.mute.x - SIZES.touchTarget / 2 - 32;
     this.hearts = [];
     for (let index = 0; index < TUNING.player.lives; index += 1) {
-      this.hearts.push(this.add.image(width - 120 - index * 38, 36, 'heart').setDepth(HUD_DEPTH));
+      this.hearts.push(this.add.image(firstHeartX - index * 38, 36, 'heart').setDepth(HUD_DEPTH));
     }
     this.hintText = this.add
-      .text(width / 2, height - 24, t('hintMove'), textStyle(26, TEXT_COLORS.dim))
+      .text(width / 2, height - 24, t('hintMove'), textStyle(SIZES.smallestText, TEXT_COLORS.dim))
       .setOrigin(0.5, 1)
       .setDepth(HUD_DEPTH);
 
-    // 触屏设备没有 P 键，用这个按钮暂停
-    const pauseButton = this.add
-      .text(width - 24, 8, 'II', textStyle(36))
-      .setOrigin(1, 0)
-      .setDepth(HUD_DEPTH)
-      .setInteractive({ useHandCursor: true });
-    pauseButton.on('pointerup', () => this.pauseRound());
+    // 触屏设备没有 P 键与 M 键，用这两个控件暂停与静音
+    const { x, y } = CONTROL_POSITIONS.pause;
+    this.pauseControl = makeTouchTarget(this.add.text(x, y, 'II', textStyle(36)).setOrigin(0.5).setDepth(HUD_DEPTH));
+    this.pauseControl.on('pointerup', () => this.pauseRound());
+    this.muteControl = addMuteControl(this).setDepth(HUD_DEPTH);
   }
 
   createInput() {
@@ -92,9 +99,6 @@ export class PlayScene extends Phaser.Scene {
     });
     this.input.keyboard.on('keydown-P', (event) => {
       if (!event.repeat) this.pauseRound();
-    });
-    this.input.keyboard.on('keydown-M', (event) => {
-      if (!event.repeat) toggleMuted();
     });
     this.input.on('pointerdown', (pointer, currentlyOver) => this.onPointerDown(pointer, currentlyOver));
     this.input.on('pointerup', (pointer) => this.onPointerUp(pointer));
@@ -197,14 +201,26 @@ export class PlayScene extends Phaser.Scene {
     this.player.body.setMaxSpeed(TUNING.dash.speed);
     this.player.setAcceleration(0, 0);
     this.player.setVelocity(direction.x * TUNING.dash.speed, direction.y * TUNING.dash.speed);
-    this.player.setScale(1.25);
+    // dash 状态要看得出来：player 放大；玩家要求减少动态效果时，换成同样尺寸的 'player-dash' texture
+    if (this.reducedMotion) this.player.setTexture('player-dash');
+    else this.player.setScale(1.25);
     playSound('dash');
-    this.sparks.explode(12, this.player.x, this.player.y);
+    this.burst(this.player.x, this.player.y, BURST_COUNTS.dash);
   }
 
   endDash() {
     this.player.body.setMaxSpeed(TUNING.player.maxSpeed);
-    this.player.setScale(1);
+    this.player.setScale(1).setTexture('player');
+  }
+
+  // 在事件发生的位置放出粒子；玩家要求减少动态效果时，换成一个在原地停留片刻的静止图形
+  burst(x, y, count) {
+    if (this.reducedMotion) {
+      const stillBurst = this.add.image(x, y, 'burst').setScale(count / BURST_COUNTS.pickup);
+      this.time.delayedCall(STILL_BURST_MILLISECONDS, () => stillBurst.destroy());
+      return;
+    }
+    this.sparks.explode(count, x, y);
   }
 
   spawnMote() {
@@ -237,7 +253,7 @@ export class PlayScene extends Phaser.Scene {
     const gained = pickupScore(state.combo, TUNING);
     state.score += gained;
     playSound('pickup', state.combo);
-    this.sparks.explode(8, mote.x, mote.y);
+    this.burst(mote.x, mote.y, BURST_COUNTS.pickup);
     this.showFloatingText(mote.x, mote.y, `+${gained}`);
     mote.destroy();
     this.spawnMote();
@@ -250,7 +266,7 @@ export class PlayScene extends Phaser.Scene {
       const gained = smashScore(state.combo, TUNING);
       state.score += gained;
       playSound('smash');
-      this.sparks.explode(16, shade.x, shade.y);
+      this.burst(shade.x, shade.y, BURST_COUNTS.smash);
       this.showFloatingText(shade.x, shade.y, `+${gained}`);
       if (!this.reducedMotion) this.cameras.main.shake(120, 0.006);
       shade.destroy();
@@ -271,9 +287,24 @@ export class PlayScene extends Phaser.Scene {
     if (state.lives === 0) this.finishRound('caught');
   }
 
+  // 得分数字从事件的位置向上飘并淡出；玩家要求减少动态效果时，它静止地显示在上方，到时间后消失
   showFloatingText(x, y, content) {
-    const floating = this.add.text(x, y, content, textStyle(24, TEXT_COLORS.accent)).setOrigin(0.5).setDepth(HUD_DEPTH);
-    this.tweens.add({ targets: floating, y: y - 48, alpha: 0, duration: 600, onComplete: () => floating.destroy() });
+    const style = textStyle(SIZES.smallestText, TEXT_COLORS.accent);
+    const floating = this.add.text(x, y, content, style).setOrigin(0.5).setDepth(HUD_DEPTH);
+    const risenY = y - FLOATING_TEXT_RISE;
+    if (this.reducedMotion) {
+      // 事件靠近 world 上边缘时，数字仍然完整地留在画面里
+      floating.setY(Math.max(risenY, floating.height / 2));
+      this.time.delayedCall(FLOATING_TEXT_MILLISECONDS, () => floating.destroy());
+      return;
+    }
+    this.tweens.add({
+      targets: floating,
+      y: risenY,
+      alpha: 0,
+      duration: FLOATING_TEXT_MILLISECONDS,
+      onComplete: () => floating.destroy(),
+    });
   }
 
   refreshHud() {
