@@ -1,11 +1,20 @@
 // 用真实的键盘事件与触摸事件驱动 build 出来的游戏（先运行 npm run build）。
-// 通过说明 build 能运行、一局能打完、三种语言与触屏操作可用；它证明不了游戏好玩。
+// 通过说明 build 能运行、borrow 的规则在浏览器里成立、一局能打完、三种语言与触屏操作可用；它证明不了游戏好玩。
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
-import { LOCALE_NAMES } from '../src/locales.js';
+import { LOCALE_NAMES, resources } from '../src/locales.js';
+import { playerMaxSpeed, shadeSpeed } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
+import { distance, keyHolder, keysToward, playRound, readRound } from './bot.mjs';
+
+// 页面用 ?lang=en 打开，屏幕上的文字与这里的英文一致
+const english = resources.en.translation;
+// 速度的容许误差，单位是像素每秒
+const SPEED_TOLERANCE = 0.5;
+// 两个 body 的圆心距离小于半径之和就算碰到；这里再留出一点余量
+const TOUCH_DISTANCE = TUNING.player.radius + TUNING.shade.radius - 4;
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const server = await preview({ root, preview: { host: '127.0.0.1', port: 8201 } });
@@ -28,26 +37,36 @@ function watch(page, name) {
 const waitForScene = (page, key) =>
   page.waitForFunction((sceneKey) => window.game && window.game.scene.isActive(sceneKey), key, { timeout: 10000 });
 
-const sceneIsActive = (page, key) => page.evaluate((sceneKey) => window.game.scene.isActive(sceneKey), key);
+const waitForShade = (page) =>
+  page.waitForFunction(() => window.game.scene.getScene('play').shades.getLength() > 0, null, { timeout: 10000 });
 
-// play scene 不在运行时返回 null（一局结束与读取之间存在先后顺序）
-const readRound = (page) =>
-  page.evaluate(() => {
-    if (!window.game.scene.isActive('play')) return null;
-    const scene = window.game.scene.getScene('play');
-    const position = (object) => ({ x: object.x, y: object.y });
-    return {
-      state: { ...scene.state },
-      player: position(scene.player),
-      motes: scene.motes.getChildren().map(position),
-      shades: scene.shades.getChildren().map(position),
-    };
-  });
+// 某个 scene 里此刻显示着的全部文字
+const textsOn = (page, key) =>
+  page.evaluate(
+    (sceneKey) =>
+      window.game.scene
+        .getScene(sceneKey)
+        .children.list.filter((child) => child.type === 'Text' && child.visible)
+        .map((child) => child.text),
+    key,
+  );
 
-const nearest = (origin, objects) =>
-  objects
-    .map((object) => ({ ...object, distance: Math.hypot(object.x - origin.x, object.y - origin.y) }))
-    .sort((first, second) => first.distance - second.distance)[0];
+const position = (object) => ({ x: object.x, y: object.y });
+
+const lenderOf = (round) => round.shades.find((shade) => shade.lending);
+
+// 任何时刻都成立：正在出借的 shade 停在原地，其余 shade 的速度只由它借出过几次 loan 决定，
+// 每个 shade 头顶的记号数等于它借出过的 loan 次数
+function checkShades(round) {
+  for (const shade of round.shades) {
+    const expectedSpeed = shade.lending ? 0 : shadeSpeed(shade.loansGiven, TUNING);
+    assert.ok(
+      Math.abs(shade.speed - expectedSpeed) < SPEED_TOLERANCE,
+      `a shade that has given ${shade.loansGiven} loans moves at ${expectedSpeed}, read ${shade.speed}`,
+    );
+    assert.equal(shade.marks.length, shade.loansGiven, 'a shade carries one mark for each loan it has given');
+  }
+}
 
 try {
   // ---------- 桌面：键盘 ----------
@@ -75,6 +94,18 @@ try {
   await waitForScene(page, 'play');
   passed('Space starts a round');
 
+  // 第一个 shade 要过 firstSpawnSeconds 才出现；在那之前场上没有可以借的对象
+  await page.keyboard.press('Space');
+  await page.waitForTimeout(150);
+  const refusedEarly = await readRound(page);
+  assert.equal(refusedEarly.shades.length, 0, 'no shade has spawned this early in the round');
+  assert.equal(refusedEarly.state.loans, 0, 'a borrow with no shade takes no loan');
+  assert.equal(refusedEarly.state.loanSecondsLeft, 0, 'a borrow with no shade starts no loan clock');
+  assert.equal(refusedEarly.player.maxSpeed, playerMaxSpeed(false, TUNING), 'a borrow with no shade leaves the top speed alone');
+  assert.ok(!refusedEarly.tetherVisible && !refusedEarly.loanRingVisible, 'a borrow with no shade shows no tether and no loan ring');
+  assert.ok((await textsOn(page, 'play')).includes(english.refusedNoShade), 'the refusal is shown on screen');
+  passed('Space with no shade in the round takes no loan and shows the refusal');
+
   const beforeMove = await readRound(page);
   await page.keyboard.down('ArrowRight');
   await page.waitForTimeout(400);
@@ -93,51 +124,114 @@ try {
   await waitForScene(page, 'play');
   passed('P pauses and resumes the round');
 
-  // bot：追最近的 mote；shade 靠近时，dash 可用就朝它 dash，dash 还在冷却就远离它
-  const held = new Set();
-  const hold = async (wanted) => {
-    for (const key of [...held]) {
-      if (!wanted.has(key)) {
-        await page.keyboard.up(key);
-        held.delete(key);
-      }
-    }
-    for (const key of wanted) {
-      if (!held.has(key)) {
-        await page.keyboard.down(key);
-        held.add(key);
-      }
-    }
-  };
-  const deadline = Date.now() + (TUNING.roundSeconds + 20) * 1000;
-  while (!(await sceneIsActive(page, 'over'))) {
-    assert.ok(Date.now() < deadline, 'the round ends within its time limit');
-    const round = await readRound(page);
-    if (round) {
-      const shade = nearest(round.player, round.shades);
-      const shadeIsClose = shade !== undefined && shade.distance < 170;
-      const dashNow = shadeIsClose && round.state.dashCooldownSecondsLeft === 0;
-      const flee = shadeIsClose && !dashNow;
-      const target = shadeIsClose ? shade : nearest(round.player, round.motes);
-      const wanted = new Set();
-      if (target.x > round.player.x + 8) wanted.add(flee ? 'ArrowLeft' : 'ArrowRight');
-      if (target.x < round.player.x - 8) wanted.add(flee ? 'ArrowRight' : 'ArrowLeft');
-      if (target.y > round.player.y + 8) wanted.add(flee ? 'ArrowUp' : 'ArrowDown');
-      if (target.y < round.player.y - 8) wanted.add(flee ? 'ArrowDown' : 'ArrowUp');
-      await hold(wanted);
-      if (dashNow) await page.keyboard.press('Space');
-    }
-    await page.waitForTimeout(50);
+  // ---------- 一笔 loan 从借到还 ----------
+  await waitForShade(page);
+  await page.keyboard.press('Space');
+  await page.waitForTimeout(100);
+  const onLoan = await readRound(page);
+  const lender = lenderOf(onLoan);
+  assert.equal(onLoan.state.loans, 1, 'Space takes a loan');
+  assert.ok(lender, 'one shade is the lender');
+  // 按键与读取之间，其余 shade 还在朝 player 移动，所以比较距离时留出这段路程
+  const drift = 40;
+  for (const shade of onLoan.shades) {
+    assert.ok(distance(onLoan.player, shade) > distance(onLoan.player, lender) - drift, 'the lender is the nearest shade');
   }
+  assert.ok(
+    onLoan.state.loanSecondsLeft > 0 && onLoan.state.loanSecondsLeft <= TUNING.loan.seconds,
+    'the loan clock runs down from the loan time',
+  );
+  assert.equal(onLoan.player.maxSpeed, playerMaxSpeed(true, TUNING), 'the loan raises the top speed of the player');
+  assert.ok(onLoan.tetherVisible && onLoan.loanRingVisible, 'the tether and the loan ring are shown during the loan');
+  checkShades(onLoan);
+  passed(`Space borrows from the nearest shade: it stands still and the top speed is ${onLoan.player.maxSpeed}`);
+  const loanStartSeconds = onLoan.state.elapsedSeconds - (TUNING.loan.seconds - onLoan.state.loanSecondsLeft);
+
+  await page.keyboard.press('Space');
+  await page.waitForTimeout(100);
+  const refusedOnLoan = await readRound(page);
+  assert.equal(refusedOnLoan.state.loans, 1, 'a borrow during a loan takes no second loan');
+  assert.deepEqual(position(lenderOf(refusedOnLoan)), position(lender), 'a borrow during a loan keeps the same lender');
+  assert.ok(refusedOnLoan.state.loanSecondsLeft < onLoan.state.loanSecondsLeft, 'a borrow during a loan does not restart the loan clock');
+  assert.ok((await textsOn(page, 'play')).includes(english.refusedOnLoan), 'the refusal is shown on screen');
+  passed('Space during a loan changes nothing and shows the refusal');
+
+  // 走到 lender 身上：一路上的速度超过 player 自己的最高速度，lender 没有动，碰到它也不掉 life
+  const hold = keyHolder(page);
+  let fastestSpeed = 0;
+  let nearLender = refusedOnLoan;
+  while (distance(nearLender.player, lender) > TOUCH_DISTANCE) {
+    assert.ok(lenderOf(nearLender), 'the player reaches the lender before the loan ends');
+    fastestSpeed = Math.max(fastestSpeed, nearLender.player.speed);
+    await hold(keysToward(nearLender.player, lender));
+    await page.waitForTimeout(30);
+    nearLender = await readRound(page);
+  }
+  assert.ok(fastestSpeed > playerMaxSpeed(false, TUNING) + 100, 'the player runs faster than its own top speed during the loan');
+  assert.deepEqual(position(lenderOf(nearLender)), position(lender), 'the lender has not moved since it lent');
+  assert.equal(nearLender.state.lives, TUNING.player.lives, 'touching the lender costs no life');
+  assert.equal(nearLender.state.safeSecondsLeft, 0, 'touching the lender starts no safe time');
+  passed(`the lender stands still and cannot hurt the player, who ran at ${Math.round(fastestSpeed)} on borrowed speed`);
+
+  // loan 到期之前躲到离 lender 最远的角落，等它醒来
+  const refuge = {
+    x: lender.x < TUNING.view.width / 2 ? TUNING.view.width - 120 : 120,
+    y: lender.y < TUNING.view.height / 2 ? TUNING.view.height - 120 : 120,
+  };
+  let repaid = nearLender;
+  while (lenderOf(repaid)) {
+    await hold(keysToward(repaid.player, refuge));
+    await page.waitForTimeout(30);
+    repaid = await readRound(page);
+  }
+  const loanLastedSeconds = repaid.state.elapsedSeconds - loanStartSeconds;
+  assert.ok(
+    loanLastedSeconds >= TUNING.loan.seconds && loanLastedSeconds < TUNING.loan.seconds + 0.5,
+    `the loan ends after the loan time, read ${loanLastedSeconds} seconds`,
+  );
+  assert.equal(repaid.player.maxSpeed, playerMaxSpeed(false, TUNING), 'the top speed returns to normal after the loan');
+  assert.ok(!repaid.tetherVisible && !repaid.loanRingVisible, 'the tether and the loan ring are hidden after the loan');
+  const collector = repaid.shades.find((shade) => shade.loansGiven === 1);
+  assert.ok(collector, 'the lender has given one loan');
+  assert.ok(collector.speed > TUNING.shade.baseSpeed, 'the lender wakes up faster than the base speed');
+  assert.equal(collector.marks.length, 1, 'the lender carries one mark after one loan');
+  assert.ok(distance(collector.marks[0], collector) < TUNING.shade.radius * 3, 'the mark sits next to its shade');
+  checkShades(repaid);
+  passed(`the loan ends after ${loanLastedSeconds.toFixed(2)} seconds: the lender chases at ${Math.round(collector.speed)} and carries one mark`);
+
+  // 朝 world 更宽的一侧一直跑，读出 loan 之后 player 自己的最高速度
+  await hold(new Set([repaid.player.x < TUNING.view.width / 2 ? 'ArrowRight' : 'ArrowLeft']));
+  await page.waitForTimeout(500);
+  const afterLoan = await readRound(page);
+  assert.ok(
+    Math.abs(afterLoan.player.speed - playerMaxSpeed(false, TUNING)) < SPEED_TOLERANCE,
+    `the player runs at its own top speed after the loan, read ${afterLoan.player.speed}`,
+  );
   await hold(new Set());
+  passed(`after the loan the player runs at ${Math.round(afterLoan.player.speed)}, its own top speed`);
+
+  // ---------- bot 打完这一局 ----------
+  await playRound(page, 'always-borrow', checkShades);
+  await waitForScene(page, 'over');
   const result = await page.evaluate(() => window.game.scene.getScene('over').result);
   assert.ok(result.score > 0 && result.collected > 0, 'the bot scored during the round');
-  passed(`a full round reaches the result screen (${result.reason}, score ${result.score}, motes ${result.collected}, shades ${result.smashed})`);
+  assert.ok(result.loans >= 1, 'the round counted its loans');
+  const resultTexts = await textsOn(page, 'over');
+  assert.ok(
+    resultTexts.some((text) => [result.score, result.collected, result.loans].every((count) => text.includes(String(count)))),
+    'the result screen reports score, motes and loans',
+  );
+  passed(`a full round reaches the result screen (${result.reason}, score ${result.score}, motes ${result.collected}, loans ${result.loans})`);
 
   await page.waitForTimeout(TUNING.input.resultHoldSeconds * 1000 + 300);
   await page.keyboard.press('Space');
   await waitForScene(page, 'play');
-  passed('Space on the result screen starts the next round');
+  const nextRound = await readRound(page);
+  assert.equal(nextRound.state.loans, 0, 'the next round starts with no loan taken');
+  assert.equal(nextRound.state.lives, TUNING.player.lives, 'the next round starts with all lives');
+  assert.equal(nextRound.player.maxSpeed, playerMaxSpeed(false, TUNING), 'the next round starts at the normal top speed');
+  assert.ok(nextRound.shades.length === 0 && !nextRound.tetherVisible && !nextRound.loanRingVisible, 'the next round starts with no shade and no loan');
+  passed('Space on the result screen starts the next round with its state rebuilt');
   await page.close();
 
   // ---------- 手机横屏：触摸 ----------
