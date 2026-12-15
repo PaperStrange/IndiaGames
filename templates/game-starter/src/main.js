@@ -11,7 +11,7 @@ import { TUNING } from './tuning.js';
 // URL 开关：?lang=en|ja|zh-Hans 指定语言，?seed=7 让随机序列可以重现，?debug 显示 physics body
 const params = new URLSearchParams(window.location.search);
 
-// <html lang> 跟随当前 locale，浏览器按它为日文与中文挑选字形
+// <html lang> 跟随当前 locale，浏览器按照它为日文与中文挑选字形
 onLocaleChange((locale) => {
   document.documentElement.lang = locale;
 });
@@ -30,7 +30,7 @@ const game = new Phaser.Game({
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   physics: { default: 'arcade', arcade: { debug: params.has('debug') } },
   // preventDefaultDown 为 false：canvas 上的 mousedown 保留浏览器的默认行为。
-  // 游戏嵌在别的页面的 frame 里时，玩家的第一次点击让这个 frame 获得键盘焦点。
+  // 游戏嵌入别的页面的 frame 时，玩家的第一次点击让这个 frame 获得键盘焦点。
   // 拖动鼠标时页面文字保持未选中，由 index.html 里的 user-select: none 负责
   input: { gamepad: true, activePointers: 2, mouse: { preventDefaultDown: false } },
   // 声音全部由 Tone.js 负责（见 sounds.js），Phaser 自带的 sound manager 不启动

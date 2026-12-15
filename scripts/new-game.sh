@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 从 templates/game-starter 复制出一个新游戏，放在仓库根目录的 <slug>/ 下。
-# 在以游戏命名的 branch 上运行：一个 branch 只放一个游戏，main 与 master 上没有游戏源码。
+# 在以游戏命名的 branch 上运行：一个 branch 只存放一个游戏，main 与 master 上没有游戏源码。
 # 用法: scripts/new-game.sh <slug>
 #   例: scripts/new-game.sh lantern-on-loan
 set -euo pipefail

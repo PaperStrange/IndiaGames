@@ -1,7 +1,7 @@
 import { TUNING } from './tuning.js';
 
 // 全部颜色、字体、尺寸与图形。图形在启动时用 Phaser Graphics 绘制成 texture，项目里没有图片文件。
-// 每种角色的轮廓都不同（圆、菱形、带眼睛的方块），识别角色不依赖颜色。
+// 每种角色的轮廓都不同（圆形、菱形、带眼睛的方块），识别角色不依赖颜色。
 export const PALETTE = {
   background: 0x0d0f14,
   player: 0xffd166,
@@ -61,7 +61,7 @@ export function createTextures(scene) {
   graphics.generateTexture('heart', 30, 30);
   graphics.clear();
 
-  // 静音控件的两个状态：喇叭加两道声波表示有声音，喇叭加叉号表示静音
+  // 静音控件的两个状态：喇叭加上两道声波表示有声音，喇叭加上叉号表示静音
   const drawSpeaker = () => {
     graphics.fillStyle(PALETTE.control).fillRect(4, 17, 10, 14);
     graphics.fillPoints([{ x: 14, y: 17 }, { x: 26, y: 6 }, { x: 26, y: 42 }, { x: 14, y: 31 }], true);

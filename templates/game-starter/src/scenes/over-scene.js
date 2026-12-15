@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import { TEXT_COLORS, textStyle } from '../art.js';
+import { addMuteControl, onKeyPress } from '../controls.js';
 import { t } from '../i18n.js';
 import { prefersReducedMotion } from '../motion.js';
 import { TUNING } from '../tuning.js';
@@ -23,14 +24,18 @@ export class OverScene extends Phaser.Scene {
       this.tweens.add({ targets: againText, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
     }
 
-    // 结算画面先停留一小段时间再接受输入，上一局还按着的键不会立刻开始下一局
-    this.time.delayedCall(TUNING.input.resultHoldSeconds * 1000, () => this.acceptInput());
+    this.muteControl = addMuteControl(this);
+    // 结算画面先停留一小段时间再接受开始下一局的输入，上一局还按住的键不会立刻开始下一局
+    this.time.delayedCall(TUNING.input.resultHoldSeconds * 1000, () => this.acceptRestart());
   }
 
-  acceptInput() {
-    this.input.keyboard.on('keydown-SPACE', () => this.scene.start('play'));
-    this.input.keyboard.on('keydown-ENTER', () => this.scene.start('play'));
-    this.input.on('pointerup', () => this.scene.start('play'));
+  acceptRestart() {
+    onKeyPress(this, 'SPACE', () => this.scene.start('play'));
+    onKeyPress(this, 'ENTER', () => this.scene.start('play'));
+    // currentlyOver 里有对象，表示这次点按的位置在静音控件上，它只切换静音
+    this.input.on('pointerup', (pointer, currentlyOver) => {
+      if (currentlyOver.length === 0) this.scene.start('play');
+    });
     this.input.gamepad.on('down', () => this.scene.start('play'));
   }
 }

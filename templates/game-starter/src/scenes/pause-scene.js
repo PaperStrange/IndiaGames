@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import { PALETTE, textStyle, TEXT_COLORS } from '../art.js';
+import { addMuteControl, onKeyPress } from '../controls.js';
 import { t } from '../i18n.js';
 import { TUNING } from '../tuning.js';
 
@@ -15,10 +16,14 @@ export class PauseScene extends Phaser.Scene {
     this.add.text(width / 2, height * 0.42, t('paused'), textStyle(72, TEXT_COLORS.accent)).setOrigin(0.5);
     this.add.text(width / 2, height * 0.58, t('resume'), textStyle(30)).setOrigin(0.5);
 
-    this.input.keyboard.on('keydown-P', (event) => {
-      if (!event.repeat) this.resumeRound();
+    // play scene 在 paused 状态下接收不到输入，暂停画面自己提供静音控件与 M 键
+    this.muteControl = addMuteControl(this);
+
+    onKeyPress(this, 'P', () => this.resumeRound());
+    // currentlyOver 里有对象，表示这次点按的位置在静音控件上，它只切换静音
+    this.input.on('pointerup', (pointer, currentlyOver) => {
+      if (currentlyOver.length === 0) this.resumeRound();
     });
-    this.input.on('pointerup', () => this.resumeRound());
   }
 
   resumeRound() {

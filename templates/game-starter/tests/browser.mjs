@@ -17,6 +17,9 @@ const WORLD = TUNING.view;
 // 功能性文字与触摸目标在 844×390 的横屏手机上的尺寸下限
 const SMALLEST_TEXT_CSS_PIXELS = 14;
 const SMALLEST_TARGET_CSS_PIXELS = 44;
+// 一局最迟在这么多毫秒之内结束
+const ROUND_END_MILLISECONDS = (TUNING.roundSeconds + 20) * 1000;
+const RESULT_HOLD_MILLISECONDS = TUNING.input.resultHoldSeconds * 1000 + 300;
 
 const passed = (label) => console.log(`ok   ${label}`);
 
@@ -31,9 +34,11 @@ function watch(page, name) {
   page.on('response', (response) => response.status() >= 400 && stop(`${response.status()}: ${response.url()}`));
 }
 
-// 以下读取游戏状态的函数里，target 可以是 page，也可以是 page 里装着游戏的 frame
-const waitForScene = (target, key) =>
-  target.waitForFunction((sceneKey) => window.game && window.game.scene.isActive(sceneKey), key, { timeout: 10000 });
+// 以下读取游戏状态的函数里，target 可以是 page，也可以是 page 里包含游戏的 frame
+const waitForScene = (target, key, timeoutMilliseconds = 10000) =>
+  target.waitForFunction((sceneKey) => window.game && window.game.scene.isActive(sceneKey), key, {
+    timeout: timeoutMilliseconds,
+  });
 
 const sceneIsActive = (target, key) => target.evaluate((sceneKey) => window.game.scene.isActive(sceneKey), key);
 
@@ -51,14 +56,26 @@ const readRound = (target) =>
     };
   });
 
-const waitForRoundState = (target, check, detail) =>
+const waitForDashCount = (target, count) =>
+  target.waitForFunction((expected) => window.game.scene.getScene('play').state.dashes === expected, count, {
+    timeout: 5000,
+  });
+
+// 上一次 dash 已经结束，冷却时间也已经过去
+const waitForDashReady = (target) =>
   target.waitForFunction(
-    ([source, value]) => new Function('state', 'value', `return ${source};`)(window.game.scene.getScene('play').state, value),
-    [check, detail],
+    () => {
+      const { state } = window.game.scene.getScene('play');
+      return state.dashSecondsLeft <= 0 && state.dashCooldownSecondsLeft === 0;
+    },
+    null,
     { timeout: 5000 },
   );
 
-// 静音控件显示的 texture（sound-on 或 sound-off）变成 textureKey 时返回
+// 静音控件显示的 texture：sound-on 或 sound-off
+const readMuteTexture = (target, sceneKey) =>
+  target.evaluate((key) => window.game.scene.getScene(key).muteControl.texture.key, sceneKey);
+
 const waitForMuteTexture = (target, sceneKey, textureKey) =>
   target.waitForFunction(
     ([key, expected]) => window.game.scene.getScene(key).muteControl.texture.key === expected,
@@ -132,11 +149,13 @@ async function createTouch(context, page) {
   return { fingers, tap };
 }
 
-// 读取一个 scene 的版面：每条可见文字的 CSS 字号与 world 范围，每个可点按对象的 hit area 的 CSS 尺寸与 world 范围
+// 读取一个 scene 的版面：canvas 的 CSS 尺寸，每条可见文字的 CSS 字号与 world 范围，
+// 每个可点按对象的 hit area 的 CSS 尺寸与 world 范围
 const measureLayout = (target, sceneKey) =>
   target.evaluate((key) => {
     const scene = window.game.scene.getScene(key);
-    const canvasScale = window.game.canvas.getBoundingClientRect().width / window.game.config.width;
+    const canvasBox = window.game.canvas.getBoundingClientRect();
+    const canvasScale = canvasBox.width / window.game.config.width;
     const texts = scene.children.list
       .filter((object) => object.type === 'Text' && object.visible && object.text !== '')
       .map((object) => {
@@ -166,7 +185,7 @@ const measureLayout = (target, sceneKey) =>
           bottom: top + area.height * object.scaleY,
         };
       });
-    return { texts, targets };
+    return { canvas: { width: canvasBox.width, height: canvasBox.height }, texts, targets };
   }, sceneKey);
 
 const range = (box) => `x ${Math.round(box.left)}..${Math.round(box.right)}, y ${Math.round(box.top)}..${Math.round(box.bottom)}`;
@@ -192,12 +211,70 @@ function assertLayout(layout, label, expectedTargetCount) {
   }
 }
 
-// 在页面里逐帧记录 play scene 的效果：从 state[counter] 增加的那一帧开始，持续 milliseconds 毫秒。
+// 几个版面里最小的文字、最小的触摸目标与最宽的一行文字，写成一句话
+function describeSizes(layouts) {
+  const texts = layouts.flatMap((layout) => layout.texts);
+  const targets = layouts.flatMap((layout) => layout.targets);
+  const smallestText = Math.min(...texts.map((text) => text.fontCssPixels));
+  const widestLine = Math.max(...texts.map((text) => text.right - text.left));
+  const smallestTargetWidth = Math.min(...targets.map((control) => control.widthCssPixels));
+  const smallestTargetHeight = Math.min(...targets.map((control) => control.heightCssPixels));
+  return `smallest text ${smallestText.toFixed(1)} CSS px, smallest touch target ${smallestTargetWidth.toFixed(1)}x${smallestTargetHeight.toFixed(1)} CSS px, widest line ${Math.round(widestLine)} of ${WORLD.width} world px`;
+}
+
+// 一个 locale 在 844×390 的横屏手机上的版面：用触摸依次走过标题、play、暂停与结算画面，
+// 每个画面都测量并检查，返回汇总出来的一句话
+async function checkLandscapePhoneLayout(phone, locale) {
+  const sizePage = await phone.newPage();
+  watch(sizePage, `sizes ${locale}`);
+  await sizePage.goto(`${baseUrl}?seed=7&lang=${locale}`);
+  await waitForScene(sizePage, 'title');
+  const touch = await createTouch(phone, sizePage);
+  const layouts = [];
+  const measure = async (sceneKey, label, expectedTargetCount) => {
+    const layout = await measureLayout(sizePage, sceneKey);
+    assertLayout(layout, `844x390 ${locale} ${label}`, expectedTargetCount);
+    layouts.push(layout);
+    return layout;
+  };
+
+  // 标题画面的触摸目标是语言控件与静音控件，play scene 的是暂停控件与静音控件，暂停与结算画面的是静音控件
+  await measure('title', 'title', 2);
+  await touch.tap(WORLD.width / 2, WORLD.height / 2);
+  await waitForScene(sizePage, 'play');
+  await measure('play', 'play', 2);
+
+  // 按住手指让 player 移动，提示文字换成 hintDash 之后再测量一次。按住的时间超过 tap 的上限，松开时不会 dash
+  const round = await readRound(sizePage);
+  await touch.fingers('touchStart', [{ x: round.player.x + 300, y: round.player.y, id: 1 }]);
+  await sizePage.waitForTimeout(TUNING.input.tapMilliseconds + 250);
+  await touch.fingers('touchEnd', []);
+  const afterMoveLayout = await measure('play', 'play after the first move', 2);
+  const hintDash = resources[locale].translation.hintDash;
+  assert.ok(afterMoveLayout.texts.some((text) => text.name === hintDash), `844x390 ${locale}: the dash hint is on screen`);
+
+  const pauseCenter = await readControlCenter(sizePage, 'play', 'pauseControl');
+  await touch.tap(pauseCenter.x, pauseCenter.y);
+  await waitForScene(sizePage, 'pause');
+  await measure('pause', 'pause', 1);
+
+  // 继续这一局，不再操作，等它结束
+  await touch.tap(WORLD.width / 2, WORLD.height / 2);
+  await waitForScene(sizePage, 'play');
+  await waitForScene(sizePage, 'over', ROUND_END_MILLISECONDS);
+  await measure('over', 'result', 1);
+
+  await sizePage.close();
+  return `at 844x390 in ${locale}: ${describeSizes(layouts)}`;
+}
+
+// 在页面里安装逐帧记录 play scene 效果的记录器，安装完成之后返回。
+// 记录从 state[counter] 增加的那一帧开始，持续 milliseconds 毫秒；调用方随后触发事件，再用 finishEffectRecording 取回记录。
 // 每一帧记下存活的粒子数、运行中的 tween 数、player 的缩放与 texture，以及每个得分数字与静止爆发图形的位置
-const recordEffects = (target, counter, milliseconds) =>
+const startEffectRecording = (target, counter, milliseconds) =>
   target.evaluate(
-    ([counterName, duration]) =>
-      new Promise((resolve, reject) => {
+    ([counterName, duration]) => {
+      window.effectRecording = new Promise((resolve, reject) => {
         const scene = window.game.scene.getScene('play');
         const startValue = scene.state[counterName];
         const giveUpAt = performance.now() + 15000;
@@ -239,9 +316,12 @@ const recordEffects = (target, counter, milliseconds) =>
           requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
-      }),
+      });
+    },
     [counter, milliseconds],
   );
+
+const finishEffectRecording = (target) => target.evaluate(() => window.effectRecording);
 
 // 减少动态效果时，记录下来的每一帧都必须没有粒子、没有 tween、player 不缩放，每个效果从出现到消失都停在原处
 function assertStillEffects(frames, label, expectedKinds) {
@@ -259,7 +339,58 @@ function assertStillEffects(frames, label, expectedKinds) {
   for (const kind of expectedKinds) assert.ok(seenKinds.has(kind), `${label}: a ${kind} shows what happened`);
 }
 
-// 把游戏装在 frame 里的宿主页面
+// 在页面里逐帧观察 play scene，直到结算画面出现。
+// 返回观察到的帧数、这段时间里失去的生命数，以及出现过 camera shake、camera flash、粒子、tween 的帧数
+const watchUntilResult = (target, giveUpMilliseconds) =>
+  target.evaluate(
+    (giveUpAfter) =>
+      new Promise((resolve, reject) => {
+        const scene = window.game.scene.getScene('play');
+        const livesAtStart = scene.state.lives;
+        const giveUpAt = performance.now() + giveUpAfter;
+        const seen = { frames: 0, livesLost: 0, shakeFrames: 0, flashFrames: 0, particleFrames: 0, tweenFrames: 0 };
+        const step = () => {
+          if (window.game.scene.isActive('over')) {
+            resolve(seen);
+            return;
+          }
+          if (performance.now() > giveUpAt) {
+            reject(new Error('the result screen did not appear in time'));
+            return;
+          }
+          if (window.game.scene.isActive('play')) {
+            const camera = scene.cameras.main;
+            seen.frames += 1;
+            seen.livesLost = livesAtStart - scene.state.lives;
+            if (camera.shakeEffect.isRunning) seen.shakeFrames += 1;
+            if (camera.flashEffect.isRunning) seen.flashFrames += 1;
+            if (scene.sparks.getAliveParticleCount() > 0) seen.particleFrames += 1;
+            if (scene.tweens.getTweens().length > 0) seen.tweenFrames += 1;
+          }
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }),
+    giveUpMilliseconds,
+  );
+
+// 一个 scene 里运行中的 tween 数，以及每个对象的 alpha
+const readSceneMotion = (target, sceneKey) =>
+  target.evaluate((key) => {
+    const scene = window.game.scene.getScene(key);
+    return { tweens: scene.tweens.getTweens().length, alphas: scene.children.list.map((object) => object.alpha) };
+  }, sceneKey);
+
+// 减少动态效果时，这个 scene 没有 tween，每个对象都完全不透明，并且过一段时间仍然如此
+async function assertSceneStandsStill(page, sceneKey, label) {
+  const motion = await readSceneMotion(page, sceneKey);
+  await page.waitForTimeout(400);
+  assert.equal(motion.tweens, 0, `${label}: no tween runs`);
+  assert.ok(motion.alphas.every((alpha) => alpha === 1), `${label}: every object is fully visible`);
+  assert.deepEqual(await readSceneMotion(page, sceneKey), motion, `${label}: the screen stands still`);
+}
+
+// 用 frame 包含游戏的宿主页面
 const hostPage = (frameAttributes) => `<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Host page</title></head>
@@ -296,10 +427,25 @@ try {
   }
   passed('L switches the language to ja, zh-Hans and back to en');
 
+  // 按一次 M 之后立刻按下另一个键，三个键盘事件在两次 game step 之间到达。K 在游戏里没有绑定任何动作
+  const keyPressTrials = 6;
+  for (let trial = 0; trial < keyPressTrials; trial += 1) {
+    const textureBefore = await readMuteTexture(page, 'title');
+    await page.keyboard.press('KeyM');
+    await page.keyboard.down('KeyK');
+    const textureAfter = await readMuteTexture(page, 'title');
+    await page.keyboard.up('KeyK');
+    assert.notEqual(textureAfter, textureBefore, 'one press of M toggles the sound once when another key follows at once');
+  }
+  passed(`one press of M toggles the sound exactly once when another key follows at once (${keyPressTrials} presses)`);
+
   await waitForMuteTexture(page, 'title', 'sound-on');
   await page.keyboard.press('KeyM');
   await waitForMuteTexture(page, 'title', 'sound-off');
   passed('M on the title screen mutes, and the mute control shows sound off');
+
+  const titleTweens = (await readSceneMotion(page, 'title')).tweens;
+  assert.ok(titleTweens > 0, 'by default the start prompt on the title screen blinks');
 
   await page.keyboard.press('Space');
   await waitForScene(page, 'play');
@@ -318,19 +464,34 @@ try {
   assert.ok(afterMove.player.x > beforeMove.player.x + 40, 'holding ArrowRight moves the player right');
   passed('holding ArrowRight moves the player right');
 
+  await startEffectRecording(page, 'dashes', 300);
+  await page.keyboard.press('Space');
+  const livelyFrames = await finishEffectRecording(page);
+  assert.ok(livelyFrames.some((frame) => frame.aliveParticles > 0), 'by default a dash sends out particles');
+  assert.ok(livelyFrames.some((frame) => frame.playerScale > 1), 'by default the player grows while dashing');
+  passed('by default the start prompt blinks, and Space dashes with particles and a larger player');
+
   await page.keyboard.press('KeyP');
   await waitForScene(page, 'pause');
   const secondsLeftWhenPaused = await page.evaluate(() => window.game.scene.getScene('play').state.secondsLeft);
+  // 暂停画面的静音控件覆盖在 play scene 的静音控件上面，两个控件显示同一个状态
+  await page.keyboard.press('KeyM');
+  await waitForMuteTexture(page, 'pause', 'sound-off');
+  await waitForMuteTexture(page, 'play', 'sound-off');
+  await page.keyboard.press('KeyM');
+  await waitForMuteTexture(page, 'pause', 'sound-on');
+  await waitForMuteTexture(page, 'play', 'sound-on');
   await page.waitForTimeout(300);
+  assert.equal(await sceneIsActive(page, 'pause'), true, 'M keeps the round paused');
   const secondsLeftLater = await page.evaluate(() => window.game.scene.getScene('play').state.secondsLeft);
   assert.equal(secondsLeftLater, secondsLeftWhenPaused, 'the round clock stands still while paused');
   await page.keyboard.press('KeyP');
   await waitForScene(page, 'play');
-  passed('P pauses and resumes the round');
+  passed('P pauses and resumes the round, and M mutes and unmutes while the round is paused');
 
-  // bot：追逐最近的 mote；shade 靠近时，dash 可用就朝它 dash，dash 还在冷却就远离它
+  // bot：追逐最近的 mote；shade 靠近时，dash 可用就朝向它 dash，dash 还在冷却就远离它
   const hold = createKeyHolder(page);
-  const deadline = Date.now() + (TUNING.roundSeconds + 20) * 1000;
+  const deadline = Date.now() + ROUND_END_MILLISECONDS;
   while (!(await sceneIsActive(page, 'over'))) {
     assert.ok(Date.now() < deadline, 'the round ends within its time limit');
     const round = await readRound(page);
@@ -349,13 +510,22 @@ try {
   assert.ok(result.score > 0 && result.collected > 0, 'the bot scored during the round');
   passed(`a full round reaches the result screen (${result.reason}, score ${result.score}, motes ${result.collected}, shades ${result.smashed})`);
 
-  await page.waitForTimeout(TUNING.input.resultHoldSeconds * 1000 + 300);
+  await page.waitForTimeout(RESULT_HOLD_MILLISECONDS);
+  await waitForMuteTexture(page, 'over', 'sound-on');
+  await page.keyboard.press('KeyM');
+  await waitForMuteTexture(page, 'over', 'sound-off');
+  await page.keyboard.press('KeyM');
+  await waitForMuteTexture(page, 'over', 'sound-on');
+  await page.waitForTimeout(300);
+  assert.equal(await sceneIsActive(page, 'over'), true, 'M keeps the result screen');
+  passed('M on the result screen mutes and unmutes, and the result screen stays');
+
   await page.keyboard.press('Space');
   await waitForScene(page, 'play');
   passed('Space on the result screen starts the next round');
   await page.close();
 
-  // ---------- 桌面：游戏装在别的页面的 frame 里，键盘与鼠标 ----------
+  // ---------- 桌面：游戏嵌入别的页面的 frame，键盘与鼠标 ----------
   for (const [variant, frameAttributes] of Object.entries(FRAME_VARIANTS)) {
     const host = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     watch(host, `${variant} frame`);
@@ -380,11 +550,11 @@ try {
     const keyTravel = Math.round(afterKey.player.x - beforeKey.player.x);
     assert.ok(keyTravel > 40, `${variant} frame: holding ArrowRight moves the player right (moved ${keyTravel})`);
     await host.keyboard.press('Space');
-    await waitForRoundState(frame, 'state.dashes === value', afterKey.state.dashes + 1);
+    await waitForDashCount(frame, afterKey.state.dashes + 1);
     passed(`in a ${variant} frame the first click gives the game keyboard focus: ArrowRight moves the player ${keyTravel} world px and Space dashes`);
 
-    // 鼠标：按住是转向，拖动不选中任何文字，快速点击是 dash。指针的位置选在 player 朝向 world 中心的一侧
-    await waitForRoundState(frame, 'state.dashSecondsLeft <= 0 && state.dashCooldownSecondsLeft === value', 0);
+    // 鼠标：按住是转向，拖动不选中任何文字，快速点击是 dash。指针的位置选择在 player 朝向 world 中心的一侧
+    await waitForDashReady(frame);
     const beforeSteer = await readRound(frame);
     const steerSide = beforeSteer.player.x > WORLD.width / 2 ? -1 : 1;
     const steerPoint = toPagePoint(canvasBox, beforeSteer.player.x + steerSide * 300, beforeSteer.player.y);
@@ -405,7 +575,7 @@ try {
     const clickSide = afterRelease.player.x > WORLD.width / 2 ? -1 : 1;
     const clickPoint = toPagePoint(canvasBox, afterRelease.player.x + clickSide * 200, afterRelease.player.y);
     await host.mouse.click(clickPoint.x, clickPoint.y);
-    await waitForRoundState(frame, 'state.dashes === value', afterRelease.state.dashes + 1);
+    await waitForDashCount(frame, afterRelease.state.dashes + 1);
     passed(`in a ${variant} frame a held mouse button steers (${steerTravel} world px), a drag selects no text and a quick click dashes`);
     await host.close();
   }
@@ -416,34 +586,26 @@ try {
   watch(calmPage, 'reduced motion');
   await calmPage.goto(`${baseUrl}?seed=7&lang=en`);
   await waitForScene(calmPage, 'title');
-  const readTitleMotion = () =>
-    calmPage.evaluate(() => {
-      const scene = window.game.scene.getScene('title');
-      return { tweens: scene.tweens.getTweens().length, alphas: scene.children.list.map((object) => object.alpha) };
-    });
-  const titleMotion = await readTitleMotion();
-  await calmPage.waitForTimeout(400);
-  assert.equal(titleMotion.tweens, 0, 'reduced motion: no tween runs on the title screen');
-  assert.ok(titleMotion.alphas.every((alpha) => alpha === 1), 'reduced motion: every title object is fully visible');
-  assert.deepEqual(await readTitleMotion(), titleMotion, 'reduced motion: the title screen stands still');
+  await assertSceneStandsStill(calmPage, 'title', 'reduced motion, title screen');
 
   await calmPage.keyboard.press('Space');
   await waitForScene(calmPage, 'play');
-  const dashRecording = recordEffects(calmPage, 'dashes', 450);
+  await startEffectRecording(calmPage, 'dashes', 450);
   await calmPage.keyboard.press('Space');
-  const dashFrames = await dashRecording;
+  const dashFrames = await finishEffectRecording(calmPage);
   assertStillEffects(dashFrames, 'reduced motion, dash', ['still burst']);
   assert.ok(
     dashFrames.some((frame) => frame.playerTexture === 'player-dash'),
     'reduced motion: the player shows the dash texture while dashing',
   );
 
-  // 用方向键把 player 带到最近的 mote，记录拾取那一刻之后的画面
+  // 用方向键把 player 移动到最近的 mote，记录拾取那一刻之后的画面
+  await startEffectRecording(calmPage, 'collected', 450);
   let recording = true;
   const stopRecording = () => {
     recording = false;
   };
-  const pickupRecording = recordEffects(calmPage, 'collected', 450);
+  const pickupRecording = finishEffectRecording(calmPage);
   pickupRecording.then(stopRecording, stopRecording);
   const calmHold = createKeyHolder(calmPage);
   while (recording) {
@@ -455,57 +617,25 @@ try {
   const pickupFrames = await pickupRecording;
   assertStillEffects(pickupFrames, 'reduced motion, pickup', ['still burst', 'score text']);
   passed(
-    `with reduced motion the title prompt stands still, and a dash and a pickup show a still burst and still score text with no particle and no tween (${dashFrames.length + pickupFrames.length} frames observed)`,
+    `with reduced motion the title screen stands still, and a dash and a pickup show a still burst and still score text with no particle and no tween (${dashFrames.length + pickupFrames.length} frames observed)`,
+  );
+
+  // 不再操作，shade 会抓住 player：失去生命时画面不摇晃、不闪光，结算画面同样静止
+  const calmRound = await watchUntilResult(calmPage, ROUND_END_MILLISECONDS);
+  assert.ok(calmRound.livesLost > 0, 'reduced motion: the player loses a life while the round is watched');
+  for (const effect of ['shakeFrames', 'flashFrames', 'particleFrames', 'tweenFrames']) {
+    assert.equal(calmRound[effect], 0, `reduced motion: ${effect} over ${calmRound.frames} frames`);
+  }
+  await assertSceneStandsStill(calmPage, 'over', 'reduced motion, result screen');
+  passed(
+    `with reduced motion losing ${calmRound.livesLost} lives shows no camera shake, flash, particle or tween (${calmRound.frames} frames observed), and the result screen stands still`,
   );
   await calmContext.close();
 
-  // ---------- 手机横屏：文字与触摸目标的尺寸，三种语言 ----------
+  // ---------- 手机横屏：文字与触摸目标的尺寸，三种语言各用一个页面，同时进行 ----------
   const phone = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
-  for (const locale of LOCALES) {
-    const sizePage = await phone.newPage();
-    watch(sizePage, `sizes ${locale}`);
-    await sizePage.goto(`${baseUrl}?seed=7&lang=${locale}`);
-    await waitForScene(sizePage, 'title');
-    const touch = await createTouch(phone, sizePage);
-    const layouts = [];
-    const measure = async (sceneKey, label, expectedTargetCount) => {
-      const layout = await measureLayout(sizePage, sceneKey);
-      assertLayout(layout, `844x390 ${locale} ${label}`, expectedTargetCount);
-      layouts.push(layout);
-      return layout;
-    };
-
-    // 标题画面的触摸目标是语言控件与静音控件，play scene 的是暂停控件与静音控件
-    await measure('title', 'title', 2);
-    await touch.tap(WORLD.width / 2, WORLD.height / 2);
-    await waitForScene(sizePage, 'play');
-    await measure('play', 'play', 2);
-
-    // 按住手指让 player 移动，提示文字换成 hintDash 之后再测量一次。按住的时间超过 tap 的上限，松开时不会 dash
-    const round = await readRound(sizePage);
-    await touch.fingers('touchStart', [{ x: round.player.x + 300, y: round.player.y, id: 1 }]);
-    await sizePage.waitForTimeout(TUNING.input.tapMilliseconds + 250);
-    await touch.fingers('touchEnd', []);
-    const afterMoveLayout = await measure('play', 'play after the first move', 2);
-    const hintDash = resources[locale].translation.hintDash;
-    assert.ok(afterMoveLayout.texts.some((text) => text.name === hintDash), `844x390 ${locale}: the dash hint is on screen`);
-
-    const pauseCenter = await readControlCenter(sizePage, 'play', 'pauseControl');
-    await touch.tap(pauseCenter.x, pauseCenter.y);
-    await waitForScene(sizePage, 'pause');
-    await measure('pause', 'pause', 0);
-
-    const texts = layouts.flatMap((layout) => layout.texts);
-    const targets = layouts.flatMap((layout) => layout.targets);
-    const smallestText = Math.min(...texts.map((text) => text.fontCssPixels));
-    const widestText = Math.max(...texts.map((text) => text.right - text.left));
-    const smallestTargetWidth = Math.min(...targets.map((control) => control.widthCssPixels));
-    const smallestTargetHeight = Math.min(...targets.map((control) => control.heightCssPixels));
-    passed(
-      `at 844x390 in ${locale}: smallest text ${smallestText.toFixed(1)} CSS px, smallest touch target ${smallestTargetWidth.toFixed(1)}x${smallestTargetHeight.toFixed(1)} CSS px, widest line ${Math.round(widestText)} of ${WORLD.width} world px`,
-    );
-    await sizePage.close();
-  }
+  const sizeSummaries = await Promise.all(LOCALES.map((locale) => checkLandscapePhoneLayout(phone, locale)));
+  for (const summary of sizeSummaries) passed(summary);
 
   // ---------- 手机横屏：触摸 ----------
   const touchPage = await phone.newPage();
@@ -551,7 +681,7 @@ try {
 
   await touchPage.waitForTimeout((TUNING.dash.cooldownSeconds + 0.2) * 1000);
   const beforeTap = await readRound(touchPage);
-  // tap 的位置选在 player 朝向 world 中心的一侧，保证它在 canvas 以内
+  // tap 的位置选择在 player 朝向 world 中心的一侧，保证它在 canvas 以内
   const towardCenter = beforeTap.player.x > WORLD.width / 2 ? -200 : 200;
   await tap(beforeTap.player.x + towardCenter, beforeTap.player.y);
   await touchPage.waitForTimeout(150);
@@ -562,16 +692,39 @@ try {
   const pauseControl = await readControlCenter(touchPage, 'play', 'pauseControl');
   await tap(pauseControl.x, pauseControl.y);
   await waitForScene(touchPage, 'pause');
+  const pauseMute = await readControlCenter(touchPage, 'pause', 'muteControl');
+  await tap(pauseMute.x, pauseMute.y);
+  await waitForMuteTexture(touchPage, 'pause', 'sound-off');
+  await waitForMuteTexture(touchPage, 'play', 'sound-off');
+  await touchPage.waitForTimeout(300);
+  assert.equal(await sceneIsActive(touchPage, 'pause'), true, 'a tap on the mute control keeps the round paused');
   await tap(WORLD.width / 2, WORLD.height / 2);
   await waitForScene(touchPage, 'play');
-  passed('the pause control pauses and a tap resumes');
+  passed('the pause control pauses, a tap on the mute control mutes while the round stays paused, and a tap elsewhere resumes');
 
-  // ---------- 手机竖屏：canvas 完整显示 ----------
+  // 不再操作，等这一局结束
+  await waitForScene(touchPage, 'over', ROUND_END_MILLISECONDS);
+  await touchPage.waitForTimeout(RESULT_HOLD_MILLISECONDS);
+  const resultMute = await readControlCenter(touchPage, 'over', 'muteControl');
+  await tap(resultMute.x, resultMute.y);
+  await waitForMuteTexture(touchPage, 'over', 'sound-on');
+  await touchPage.waitForTimeout(300);
+  assert.equal(await sceneIsActive(touchPage, 'over'), true, 'a tap on the mute control keeps the result screen');
+  await tap(WORLD.width / 2, WORLD.height / 2);
+  await waitForScene(touchPage, 'play');
+  passed('on the result screen a tap on the mute control unmutes, and a tap elsewhere starts the next round');
+
+  // ---------- 手机竖屏：canvas 完整显示；文字与触摸目标的尺寸只测量并报告 ----------
   await touchPage.setViewportSize({ width: 390, height: 844 });
   await touchPage.waitForTimeout(400);
-  const portraitBox = await touchPage.locator('canvas').boundingBox();
-  assert.ok(portraitBox.width <= 390 && portraitBox.width > 300 && portraitBox.height <= 844, 'the canvas fits a portrait phone');
-  passed(`the canvas fits a portrait phone (${Math.round(portraitBox.width)}x${Math.round(portraitBox.height)})`);
+  const portrait = await measureLayout(touchPage, 'play');
+  assert.ok(
+    portrait.canvas.width <= 390 && portrait.canvas.width > 300 && portrait.canvas.height <= 844,
+    'the canvas fits a portrait phone',
+  );
+  passed(
+    `the canvas fits a portrait phone: at 390x844 it is ${Math.round(portrait.canvas.width)}x${Math.round(portrait.canvas.height)} CSS px, ${describeSizes([portrait])}`,
+  );
 
   console.log('\nbrowser checks passed: no page errors, console errors or failed requests along the way');
 } finally {

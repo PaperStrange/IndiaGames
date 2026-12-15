@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { SIZES, TEXT_COLORS, textStyle } from '../art.js';
-import { addMuteControl, makeTouchTarget } from '../controls.js';
+import { addMuteControl, makeTouchTarget, onKeyPress } from '../controls.js';
 import { currentLocale, switchToNextLocale, t } from '../i18n.js';
 import { LOCALE_NAMES } from '../locales.js';
 import { prefersReducedMotion } from '../motion.js';
@@ -34,12 +34,10 @@ export class TitleScene extends Phaser.Scene {
     this.languageText.on('pointerup', () => this.changeLanguage());
     this.muteControl = addMuteControl(this);
 
-    this.input.keyboard.on('keydown-L', (event) => {
-      if (!event.repeat) this.changeLanguage();
-    });
-    this.input.keyboard.on('keydown-SPACE', () => this.startRound());
-    this.input.keyboard.on('keydown-ENTER', () => this.startRound());
-    // currentlyOver 里有对象，表示点在语言控件或静音控件上，那次点击只操作那个控件
+    onKeyPress(this, 'L', () => this.changeLanguage());
+    onKeyPress(this, 'SPACE', () => this.startRound());
+    onKeyPress(this, 'ENTER', () => this.startRound());
+    // currentlyOver 里有对象，表示这次点按的位置在语言控件或静音控件上，它只操作那个控件
     this.input.on('pointerup', (pointer, currentlyOver) => {
       if (currentlyOver.length === 0) this.startRound();
     });

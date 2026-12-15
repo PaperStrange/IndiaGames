@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { SIZES, TEXT_COLORS, textStyle } from '../art.js';
-import { addMuteControl, CONTROL_POSITIONS, makeTouchTarget } from '../controls.js';
+import { addMuteControl, CONTROL_POSITIONS, makeTouchTarget, onKeyPress } from '../controls.js';
 import { t } from '../i18n.js';
 import { prefersReducedMotion } from '../motion.js';
 import { comboMultiplier, isTap, pickupScore, shadeSpawnDelay, shadeSpeed, smashScore } from '../rules.js';
@@ -72,7 +72,7 @@ export class PlayScene extends Phaser.Scene {
     this.scoreText = this.add.text(24, 12, '', textStyle(30)).setDepth(HUD_DEPTH);
     this.comboText = this.add.text(24, 58, '', textStyle(SIZES.smallestText, TEXT_COLORS.accent)).setDepth(HUD_DEPTH);
     this.timeText = this.add.text(width / 2, 12, '', textStyle(30)).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
-    // 生命值排在静音控件的左边
+    // 生命值排列在静音控件的左边
     const firstHeartX = CONTROL_POSITIONS.mute.x - SIZES.touchTarget / 2 - 32;
     this.hearts = [];
     for (let index = 0; index < TUNING.player.lives; index += 1) {
@@ -93,13 +93,8 @@ export class PlayScene extends Phaser.Scene {
   createInput() {
     this.cursors = this.input.keyboard.createCursorKeys();
     this.keys = this.input.keyboard.addKeys('W,A,S,D');
-    // 一次性的动作用 keydown 事件触发；event.repeat 为 true 表示按住不放产生的重复事件
-    this.input.keyboard.on('keydown-SPACE', (event) => {
-      if (!event.repeat) this.dash(this.facing);
-    });
-    this.input.keyboard.on('keydown-P', (event) => {
-      if (!event.repeat) this.pauseRound();
-    });
+    onKeyPress(this, 'SPACE', () => this.dash(this.facing));
+    onKeyPress(this, 'P', () => this.pauseRound());
     this.input.on('pointerdown', (pointer, currentlyOver) => this.onPointerDown(pointer, currentlyOver));
     this.input.on('pointerup', (pointer) => this.onPointerUp(pointer));
     // gamepad 的 0 号按钮是 A（Xbox）或 ×（PlayStation）
@@ -118,7 +113,7 @@ export class PlayScene extends Phaser.Scene {
     this.steerPointer = pointer;
   }
 
-  // 转向的 pointer 如果只是一次 tap，就朝 tap 的位置 dash
+  // 转向的 pointer 如果只是一次 tap，就朝向 tap 的位置 dash
   onPointerUp(pointer) {
     if (pointer !== this.steerPointer) return;
     this.steerPointer = null;
@@ -287,7 +282,7 @@ export class PlayScene extends Phaser.Scene {
     if (state.lives === 0) this.finishRound('caught');
   }
 
-  // 得分数字从事件的位置向上飘并淡出；玩家要求减少动态效果时，它静止地显示在上方，到时间后消失
+  // 得分数字从事件的位置向上移动并逐渐淡出；玩家要求减少动态效果时，它静止地显示在上方，到时间后消失
   showFloatingText(x, y, content) {
     const style = textStyle(SIZES.smallestText, TEXT_COLORS.accent);
     const floating = this.add.text(x, y, content, style).setOrigin(0.5).setDepth(HUD_DEPTH);

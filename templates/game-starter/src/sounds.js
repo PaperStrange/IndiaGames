@@ -61,7 +61,7 @@ const SOUNDS = {
     instruments.blip.triggerAttackRelease('C5', '16n', now);
     instruments.blip.triggerAttackRelease('G5', '16n', now + 0.09);
   },
-  // combo 越高音越高
+  // combo 越高，音高越高
   pickup: (now, combo) => {
     const note = PICKUP_NOTES[Math.min(PICKUP_NOTES.length - 1, combo - 1)];
     instruments.blip.triggerAttackRelease(note, '32n', now);
