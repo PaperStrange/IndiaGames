@@ -1,48 +1,64 @@
-# Checkpoint — 14 December 2026, 16:55 UTC
+# Checkpoint — 15 December 2026, 00:28 UTC
 
-Written by the lead agent. The owner set a stop line at 95% of the 5-hour usage allowance. Usage stood at 82% at 16:51 UTC and the window resets at 21:20 UTC. New work stops here until the owner says to continue.
+Written by the lead agent. The owner set a stop line at 95% of the 5-hour usage allowance. The lead stopped the running workflow at 84%, at 00:26 UTC. The window resets at 04:50 UTC. Work continues when the owner says so.
 
 ## Branches
 
 | Branch | Remote commit | State |
 |---|---|---|
-| `plan/ggj-preparation-2026-12-14` | `7e6c421` | Work in progress: the starter repairs from the review. Unchecked. |
-| `with-interest` (mirrored on `ccr-b5f9f96b-8jmijd`) | the commit that holds this file | Work in progress: the borrow rule. Unchecked. |
+| `plan/ggj-preparation-2026-12-14` | `5b4ea5c` | The starter repairs with their browser checks and the updated starter README. The second review has not started. |
+| `with-interest` (mirrored on `ccr-b5f9f96b-8jmijd`) | the commit that holds this file | The borrow rule with the frame repair, the bots playing one round at a time, and the designer's tuning values. |
 | `main` | `c48e9a2` | Unchanged. No pull request is open. |
+
+Both working trees were clean at the stop: every change of the two engineers is in these commits.
 
 ## Done, with the check that shows it
 
-- **Independent review of `e094b21`** (plan branch): verdict "ready after listed fixes". Release gate 35 tests, release validator, dashboard sync, the starter's 8 unit tests and 13 browser checks, and the scaffold and export tools all ran clean in the reviewer's own checkout.
-- **Document findings of the review** (2, 3, 8, 11 and the README links of 14): repaired in `cc92462`. `scripts/summarize-ggj-entries.py` ran again and its language counts match `docs/ggj-2027/RESEARCH.md`.
-- **Scaffold of this game** (`935114f`): 8 unit tests, build and 13 browser checks passed on the unchanged copy of the starter.
-- **Design record** (`DESIGN.md`, `4351bad`): complete. Design text by an agent.
+- **First independent review** of `e094b21` (plan branch): verdict "ready after listed fixes".
+- **Document findings of that review**: repaired in `cc92462`; the entry statistics ran again and match `docs/ggj-2027/RESEARCH.md`.
+- **Design record** of this game (`DESIGN.md`): complete. Design text by an agent.
 
-## Changed and unchecked
+## Committed by the engineers, with no report received
 
-- **Starter repairs** on the plan branch (`templates/game-starter/`, `scripts/new-game.sh`), as the engineer reported when it stopped. Code for all findings is written: `mouse.preventDefaultDown: false` with `autoFocus: false` in `src/main.js`, a mute control in the new `src/controls.js`, reduced motion in the new `src/motion.js`, larger text and targets, text keys that throw when missing, the small items. One-off measurements: inside a frame the click gave focus and ArrowRight moved the player from 640 to 782; at 844 × 390 the smallest text is 15.2 CSS px, targets are 47.7 × 47.7, and the widest line is 1163 of 1280 (ja). `npm test` passed with 12 tests. `tests/browser.mjs` was rewritten with the new checks and has never been executed, so `npm run check` has not run. The starter's `README.md` is untouched. Left open by the engineer: a touch tap inside a frame gives no keyboard focus, and M has no handler in the pause and result scenes.
-- **Borrow rule** in this folder, as the engineer reported when it stopped: the game code is complete (no dash, no smashing, one loan at a time, a shade that takes a life stays with its marks and speed). The 12 unit tests passed and the 19 browser checks passed on the game code. `tests/bot.mjs` changed after that browser pass (its steering was rewritten), so `npm run check` as a whole has not run on the final state. `npm run bots` stopped on its own clock check (the game clock ran 0.33 seconds behind real time with two rounds in parallel), so no table exists. Measured: six parallel pages run at 18 to 23 frames per second, two at about 53, one at about 56. `README.md` here still describes the starter's sample game.
+Both engineers were stopped in the middle of their run, so the lead holds no result lines from them. Their brief was to commit after each step that passed its check.
+
+- **Plan branch.** `f6fb7d6`: a mute control in every scene, one action per key press, and browser checks for frames, mute, reduced motion and phone sizes. `5b4ea5c`: the starter README describes input, focus, reduced motion, sizes and checks.
+- **This game.** `4dffba5`: keyboard focus from one click inside a frame. `806114b`: the bots play one round at a time so the game clock keeps real time. `c20a674`: interest step 105, lender maximum 530, loan time 2 seconds, which is the designer's change for the reading "always borrowing wins outright". `6827bf1`: a further tuning edit that was in progress.
+
+## Unchecked
+
+- `npm run check` on the final commit of either branch, run by anyone other than the engineer who wrote it.
+- The bots tables: none is recorded in `DESIGN.md`, and the reading of the last table is unknown.
+- `README.md` in this folder still describes the starter's sample game.
+- On the plan branch: the run of `scripts/new-game.sh` in a throwaway repository, the release gate, the release validator and the dashboard sync on `5b4ea5c`.
 
 ## Next steps, in order
 
-1. **Starter repairs.** In a checkout of `plan/ggj-preparation-2026-12-14`: `cd templates/game-starter && npm ci && npm run build && npm run test:browser`, repair what fails, then `npm run check`. Add M to the pause and result scenes. Update the starter's `README.md`: the Focus line, the input line, the file table (`controls.js`, `motion.js`), "What has been checked", and under "Still open" the portrait numbers (390 × 844: text 8.5 CSS px, targets 26.8 CSS px) and the touch tap inside a frame. Run `scripts/new-game.sh` once in a throwaway repository.
-2. **New review** of the exact resulting commit by `independent-reviewer`, limited to what changed since `e094b21`, until the verdict is "ready".
-3. **Pull request** from `plan/ggj-preparation-2026-12-14` to `main`, title "Add the agent team, the game starter and the Global Game Jam 2027 preparation". The description names the checks, their evidence classes, the 3 routine and 46 governed paths, and what remains for humans. For the owner's decision in it: a squash merge keeps one commit subject on `main`; `AGENTS.md`, `CLAUDE.md` and `.claude/` become publicly served files.
-4. **This game.** `npm install && npm run check` here. For the bots: run the engineer's drift measurement with one and with two parallel rounds, set `PARALLEL_ROUNDS` or `CLOCK_TOLERANCE_SECONDS` in `tests/borrow-bots.mjs` from the result, then `npm run bots`. With the earlier steering the never-borrow bot was caught on all three seeds; check the rewritten steering. Rewrite `README.md` for this game.
-5. **Carry the starter's frame repair into this folder**, then publish the build as a private page for the owner.
-6. **Read the bots table** with the ranges in `DESIGN.md`. The designer expects "always borrowing wins" at the opening numbers and has the next values ready: interest step 105, lender maximum 530, loan time 2 seconds.
+1. **Plan branch**, in a checkout of `plan/ggj-preparation-2026-12-14`: `cd templates/game-starter && npm ci && npm run check`; from the root the release gate, `scripts/validate-release.py --base-ref origin/main` and `scripts/sync-dashboard.py`; one run of `scripts/new-game.sh` in a throwaway repository.
+2. **Second review** by `independent-reviewer` of that exact commit: what changed since `e094b21`, each of the first review's findings 1 to 12, and the frame check in three kinds of frame. One repair round when findings remain.
+3. **Pull request** from `plan/ggj-preparation-2026-12-14` to `main`, title "Add the agent team, the game starter and the Global Game Jam 2027 preparation". The description names the checks, their evidence classes, the routine and governed paths, and what remains for humans. For the owner's decision in it: a squash merge keeps one commit subject on `main`; `AGENTS.md`, `CLAUDE.md` and `.claude/` become publicly served files.
+4. **This game**: `npm install && npm run check`, then `npm run bots`. Read the table with the ranges in `DESIGN.md`, apply its rule for at most two further tuning rounds, and record every table with its values under "Agent checks" in `DESIGN.md`.
+5. **Rewrite `README.md` here** for this game, with what was checked and what is open. This copy does not carry the starter's later repairs: the on-screen mute control, reduced motion beyond shake and flash, larger text and targets on a landscape phone, and text keys that throw when missing.
+6. **Publish the build as a private page** and check it in the viewer.
 7. **The owner plays** and answers one question: is the borrow verb worth building on?
+
+The stopped workflow is `finish-starter-review-and-game`, run `wf_2be91f34-31a`. None of its agent calls had finished, so a resumed run starts both engineers again from the committed state.
+
+## Usage, measured
+
+- 14 December, 16:26 to 16:51 UTC: three resumed agents and one new one beside the lead took the window to 82%.
+- 14 to 15 December, 23:57 to 00:26 UTC: two agents in one workflow took a new window from 2% to 84%, about 3.4 points a minute.
+- A call of the lead session costs about one point of the window, because this session carries the whole history since 4 December.
+
+A window therefore holds about 25 minutes of two agents. For the remaining steps: one agent at a time, and a new lead session started from this file, `CLAUDE.md` and the memory notes.
 
 ## Waiting for the owner
 
-- The word to continue after the allowance resets.
+- The word to continue, and whether to continue in this session or a new one.
 - The choice of a jam site and that site's rule on AI tools.
 
 ## Rehearsal clock
 
-The pick arrived at 04:27 UTC. Work ran from 04:27 to 04:36 and from 16:26 to 16:55, with a stop in between when the usage allowance ran out. No playable build of the borrow rule exists yet.
-
-## Lesson already visible
-
-Three agents in parallel beside a lead session with a long history used a whole 5-hour allowance in about nine minutes, and about 80% of the next one in twenty-five. A 48-hour jam needs a usage plan: a fresh lead session per phase, one or two agents at a time, and checkpoints committed before each launch.
+The pick arrived on 14 December at 04:27 UTC. Work ran 04:27 to 04:36, 16:26 to 16:55 and 23:57 to 00:26, about 67 minutes in all, each stretch ended by the usage allowance. A playable build of the borrow rule exists in the commits above; the owner has not seen it yet.
 
 Everything the owner paused stays paused: the legacy candidate URL repair, the Briar & Barter preview server, inviting an additional code owner.
