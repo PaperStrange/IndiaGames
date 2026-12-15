@@ -1,5 +1,5 @@
 // 用真实的键盘、鼠标与触摸事件驱动 build 出来的游戏（先运行 npm run build）。
-// 通过说明：build 能运行，一局能够完成，三种语言与触屏操作可用，frame 里的第一次点击带来键盘焦点，
+// 通过说明：build 能运行，一局能够完成，三种语言与触屏操作可用，frame 里的第一次鼠标点击带来键盘焦点，
 // 静音、减少动态效果、横屏手机上的文字与触摸目标尺寸都符合要求。它证明不了游戏好玩。
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
@@ -133,10 +133,11 @@ function arrowKeysToward(player, goal, flee = false) {
   return wanted;
 }
 
-// 通过 CDP 发送真实的触摸事件。触摸点用 world 坐标给出：{ x, y, id }
-async function createTouch(context, page) {
+// 通过 CDP 发送真实的触摸事件。触摸点用 world 坐标给出：{ x, y, id }。
+// 游戏嵌入 frame 时，canvasOwner 是那个 frame
+async function createTouch(context, page, canvasOwner = page) {
   const devtools = await context.newCDPSession(page);
-  const canvasBox = await page.locator('canvas').boundingBox();
+  const canvasBox = await canvasOwner.locator('canvas').boundingBox();
   const fingers = (type, worldPoints) =>
     devtools.send('Input.dispatchTouchEvent', {
       type,
@@ -393,7 +394,11 @@ async function assertSceneStandsStill(page, sceneKey, label) {
 // 用 frame 包含游戏的宿主页面
 const hostPage = (frameAttributes) => `<!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Host page</title></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Host page</title>
+</head>
 <body>
 <p>A page that shows the game in a frame.</p>
 <iframe name="game" src="${baseUrl}?seed=7&lang=en" width="960" height="540" ${frameAttributes}></iframe>
@@ -579,6 +584,40 @@ try {
     passed(`in a ${variant} frame a held mouse button steers (${steerTravel} world px), a drag selects no text and a quick click dashes`);
     await host.close();
   }
+
+  // ---------- 触屏：游戏嵌入别的页面的 frame ----------
+  const tablet = await browser.newContext({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true });
+  for (const [variant, frameAttributes] of Object.entries(FRAME_VARIANTS)) {
+    const host = await tablet.newPage();
+    watch(host, `${variant} frame, touch`);
+    await host.setContent(hostPage(frameAttributes));
+    const frame = host.frame({ name: 'game' });
+    await waitForScene(frame, 'title');
+    const touch = await createTouch(tablet, host, frame);
+    await touch.tap(WORLD.width / 2, WORLD.height / 2);
+    await waitForScene(frame, 'play');
+
+    // 键盘焦点在这里只测量并报告：README 的 Still open 记录了触摸 tap 之后 frame 的键盘焦点状态
+    const hasFocusAfterTap = await frame.evaluate(() => document.hasFocus());
+    const beforeKey = await readRound(frame);
+    await host.keyboard.down('ArrowRight');
+    await host.waitForTimeout(400);
+    await host.keyboard.up('ArrowRight');
+    const afterKey = await readRound(frame);
+    const keyTravel = Math.round(afterKey.player.x - beforeKey.player.x);
+
+    await touch.fingers('touchStart', [{ x: afterKey.player.x + 300, y: afterKey.player.y, id: 1 }]);
+    await host.waitForTimeout(600);
+    const afterFinger = await readRound(frame);
+    await touch.fingers('touchEnd', []);
+    const fingerTravel = Math.round(afterFinger.player.x - afterKey.player.x);
+    assert.ok(fingerTravel > 40, `${variant} frame: a held finger steers the player toward it (moved ${fingerTravel})`);
+    passed(
+      `in a ${variant} frame on a touch screen a tap starts the round and a held finger steers (${fingerTravel} world px); measured after the tap: keyboard focus ${hasFocusAfterTap}, ArrowRight moves the player ${keyTravel} world px`,
+    );
+    await host.close();
+  }
+  await tablet.close();
 
   // ---------- 桌面：玩家要求减少动态效果 ----------
   const calmContext = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
