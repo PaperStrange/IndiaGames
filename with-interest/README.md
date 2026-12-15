@@ -1,8 +1,6 @@
-# Game starter
+# With Interest
 
-A playable browser game to start a new game from: Phaser for scenes, physics, input, particles and scaling, Tone.js for synthesized sound and music, i18next for English, Japanese and Simplified Chinese, and Vite for the build. Versions are pinned in `package.json`. The project holds no image or audio files. It is the runnable companion to the design prompts in `templates/game-demo/`.
-
-Start a game on a branch named after it with `scripts/new-game.sh <slug>`, then replace the sample game. `scripts/export-development.sh` turns the result into a versioned `development/<game-id>/<version>/` export with a build manifest.
+A small real-time arcade game for one player in the browser, built for Global Game Jam 2027 rehearsal 1 on the theme "Borrowed". The player steers a dot, gathers motes and borrows the speed of the nearest chasing shade for a few seconds; the shade then wakes faster and wears a mark for each loan. It plays with keyboard, touch or gamepad in English, Japanese and Simplified Chinese.
 
 ## Commands
 
@@ -12,7 +10,8 @@ npm run dev            # http://127.0.0.1:8200/ with live reload
 npm test               # unit tests: rules and locales
 npm run build          # writes dist/
 npm run test:browser   # plays the build in Chromium with real key and touch events
-npm run check          # all of the above, in that order
+npm run bots           # builds, then plays scripted always-borrow and never-borrow rounds on three seeds
+npm run check          # unit tests, build and browser checks, in that order
 ```
 
 URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable random sequence, `?debug` to draw the physics bodies.
@@ -34,18 +33,37 @@ Each file has one owning role, so several agents can work at the same time.
 
 ## How the pieces work
 
-- **Scenes** are Phaser scenes. `play-scene.js` keeps the whole state of a round in `this.state`, which is rebuilt each time the scene starts.
-- **Input**: arrow keys or WASD, a gamepad stick, or a held finger or mouse button steer; Space, a quick tap, a second finger or gamepad button A dash; P or the on-screen button pauses; M mutes; L changes language on the title screen.
-- **Sound** starts on the first key press or tap of the title screen, which is when browsers allow audio.
-- **Focus**: inside another page's frame, such as an itch.io game page, the player's first click gives the game keyboard focus. The game itself never calls `window.focus()`.
-- **Tests** read the running game through `window.game`, the Phaser game instance. `tests/browser.mjs` drives the build with real keyboard and touch events for a full round.
-
-## The sample game
-
-Spark: gather motes, dash through shades, last thirty seconds. It shows the intended level of feedback, where every action has a sound, a particle burst and a number.
+- **Steering**: arrow keys or WASD, a gamepad stick, or a held finger or mouse button move the player. The player's position decides who lends, because the nearest shade that is not already lending is the one borrowed from.
+- **Borrow**: Space, a quick tap, a second finger or gamepad button A takes a loan from the nearest shade. That shade stops, is drawn as an outline and cannot hurt. One loan runs at a time, and a press during a loan gets a visible and audible refusal.
+- **Loan time**: a loan lasts 2 seconds. During it the player is faster and motes score double, and a timer at the player shows how much is left.
+- **Interest and marks**: when a loan ends, the lender wakes faster for the rest of the round (its speed rises by 105 per loan, up to a maximum of 530) and wears one more mark.
+- **A shade that takes a life stays**: touching a shade that is not lending costs one of three lives, and that shade remains on the field. The round ends after 45 seconds or with the third lost life.
+- **Focus**: inside another page's frame, the player's first click gives the game keyboard focus. The game itself never calls `window.focus()`.
+- **Sound** starts on the first key press or tap, which is when browsers allow audio.
+- **Pause and language**: P or the on-screen button pauses, M mutes, and L changes language on the title screen.
+- **Tests** read the running game through `window.game`, the Phaser game instance. `tests/browser.mjs` drives the build with real keyboard and touch events.
 
 ## What has been checked
 
-By an agent on 2026-12-14, as automated demo QA: 8 unit tests pass, the build succeeds, and the browser checks pass in headless Chromium (keyboard round to the result screen, language switch, pause, touch steering, tap and two-finger dash, portrait fit). Inside a sandboxed frame the build started and logged no console error on load and after one click; WebGL was unavailable in that check.
+By an agent on 2026-12-15, as automated demo QA. Engineering evidence only; it shows that the build runs and that scripted routes complete.
 
-Still open: play by a person, listening to the sound, fluent review of the Japanese and Simplified Chinese text, physical phones and tablets, a physical gamepad, browsers other than Chromium.
+- `npm run check` passed on commit 462179f: 12 unit tests passed and 0 failed, the Vite build succeeded, and 21 browser checks passed with no page errors, console errors or failed requests.
+- Scripted bots (`npm run bots`), three seeds each, 45 seconds per round:
+
+| Bot | Average score | Average motes | Average loans | Average lives left | Survived |
+|---|---|---|---|---|---|
+| always-borrow | 1000.0 | 37.0 | 17.0 | 2.3 | 45.0 s |
+| never-borrow | 603.3 | 35.0 | 0.0 | 3.0 | 45.0 s |
+
+- Always borrowing wins outright (score 1000.0 against 603.3). Never-borrow reached second 45 on 3 of 3 seeds, and always-borrow took 16 to 18 loans per round.
+- The clock check passed: a difference of -0.18 to 0.05 s and 59 to 60 fps. The full table with the lives-taken columns is in `DESIGN.md`.
+- Tuning in force: loan time 2 s; interest step (`interestSpeedPerLoan`) 105; lender speed maximum (`shade.maxSpeed`) 530; shade arrivals first at 2 s, then every 2.4 s with a minimum of 0.9 s and a speedup of 0.05; shade base speed 110.
+
+## Still open
+
+- Play by a person.
+- Listening to the sound.
+- Fluent review of the Japanese and Simplified Chinese text, which are agent drafts.
+- Physical phones, tablets and gamepads.
+- Browsers other than Chromium.
+- Starter repairs this copy does not carry: an on-screen mute control, reduced motion beyond shake and flash, larger text and targets on a landscape phone, and text keys that throw when missing.
