@@ -16,7 +16,7 @@ export const TUNING = {
     seconds: 2,
     maxSpeedMultiplier: 1.6,
     accelerationMultiplier: 1.6,
-    moteScoreMultiplier: 2,
+    moteScoreMultiplier: 1.5,
   },
   mote: { radius: 9, count: 6, score: 10, edgeMargin: 60 },
   combo: { windowSeconds: 1.6, step: 3, maxMultiplier: 5 },
