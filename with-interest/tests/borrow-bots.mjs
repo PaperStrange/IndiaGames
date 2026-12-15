@@ -10,9 +10,11 @@ import { TUNING } from '../src/tuning.js';
 import { POLICIES, countLivesTaken, playRound, readLivesTaken } from './bot.mjs';
 
 const DEFAULT_SEEDS = ['1', '2', '3'];
-// 同时进行的局数。每一局都核对两件事，不满足就终止，这时需要调小这个数：
-// 游戏时钟与真实时间相差不超过 CLOCK_TOLERANCE_SECONDS，帧率不低于 MIN_FRAMES_PER_SECOND。
-const PARALLEL_ROUNDS = 2;
+// 同时进行的局数。在 4 核的机器上实测：一次一局，游戏时钟与真实时间在一整局里相差不到 0.02 秒；
+// 一次两局，个别帧超过 200 毫秒，Phaser 不把这样的帧的全部时间计入游戏时钟，一局下来游戏时钟慢 0.3 秒以上。
+// 每一局都核对两件事，不满足就终止：游戏时钟与真实时间相差不超过 CLOCK_TOLERANCE_SECONDS，
+// 帧率不低于 MIN_FRAMES_PER_SECOND。核对不通过，说明这台机器同时在运行别的任务，等那些任务结束再运行。
+const PARALLEL_ROUNDS = 1;
 const CLOCK_TOLERANCE_SECONDS = 0.3;
 const CLOCK_SETTLE_SECONDS = 1;
 const MIN_FRAMES_PER_SECOND = 45;
@@ -63,11 +65,11 @@ async function playOneRound({ policy, seed }) {
   const framesPerSecond = (last.frame - first.frame) / wallSeconds;
   assert.ok(
     Math.abs(clockDriftSeconds) <= CLOCK_TOLERANCE_SECONDS,
-    `${policy} seed ${seed}: the game clock differs from real time by ${clockDriftSeconds.toFixed(2)} s; lower PARALLEL_ROUNDS`,
+    `${policy} seed ${seed}: the game clock differs from real time by ${clockDriftSeconds.toFixed(2)} s; run again when the machine has no other task`,
   );
   assert.ok(
     framesPerSecond >= MIN_FRAMES_PER_SECOND,
-    `${policy} seed ${seed}: the game ran at ${framesPerSecond.toFixed(1)} frames per second; lower PARALLEL_ROUNDS`,
+    `${policy} seed ${seed}: the game ran at ${framesPerSecond.toFixed(1)} frames per second; run again when the machine has no other task`,
   );
   return {
     policy,
@@ -124,7 +126,7 @@ try {
   const clockDrifts = results.map((result) => result.clockDriftSeconds);
   const frameRates = results.map((result) => result.framesPerSecond);
   console.log(
-    `\nclock: ${Math.min(PARALLEL_ROUNDS, rounds.length)} rounds at a time; over a round the game clock differed from real time by ` +
+    `\nclock: rounds played at a time ${Math.min(PARALLEL_ROUNDS, rounds.length)}; over a round the game clock differed from real time by ` +
       `${Math.min(...clockDrifts).toFixed(2)} to ${Math.max(...clockDrifts).toFixed(2)} s, ` +
       `at ${Math.round(Math.min(...frameRates))} to ${Math.round(Math.max(...frameRates))} frames per second`,
   );
