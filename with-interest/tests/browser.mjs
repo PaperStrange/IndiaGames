@@ -1,5 +1,6 @@
 // 用真实的键盘事件与触摸事件驱动 build 出来的游戏（先运行 npm run build）。
-// 通过说明 build 能运行、borrow 的规则在浏览器里成立、一局能打完、三种语言与触屏操作可用；它证明不了游戏好玩。
+// 通过说明 build 能运行、borrow 的规则在浏览器里成立、一局能打完、三种语言与触屏操作可用、
+// 游戏装在 frame 里时一次点击就带来键盘焦点；它证明不了游戏好玩。
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -34,6 +35,19 @@ function watch(page, name) {
   page.on('response', (response) => response.status() >= 400 && stop(`${response.status()}: ${response.url()}`));
 }
 
+// 把游戏装在 frame 里的宿主页面
+const hostPage = (frameAttributes) => `<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Host page</title></head>
+<body>
+<p>A page that shows the game in a frame.</p>
+<iframe name="game" src="${baseUrl}?seed=7&lang=en" width="960" height="540" ${frameAttributes}></iframe>
+</body>
+</html>`;
+
+const FRAME_VARIANTS = { plain: '', sandboxed: 'sandbox="allow-scripts allow-same-origin"' };
+
+// 下面这些读取游戏的函数里，page 可以是页面，也可以是页面里装着游戏的 frame
 const waitForScene = (page, key) =>
   page.waitForFunction((sceneKey) => window.game && window.game.scene.isActive(sceneKey), key, { timeout: 10000 });
 
@@ -260,6 +274,40 @@ try {
   assert.ok(nextRound.shades.length === 0 && !nextRound.tetherVisible && !nextRound.loanRingVisible, 'the next round starts with no shade and no loan');
   passed('Space on the result screen starts the next round with its state rebuilt');
   await page.close();
+
+  // ---------- 桌面：游戏装在别的页面的 frame 里 ----------
+  for (const [variant, frameAttributes] of Object.entries(FRAME_VARIANTS)) {
+    const host = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    watch(host, `${variant} frame`);
+    await host.setContent(hostPage(frameAttributes));
+    const frame = host.frame({ name: 'game' });
+    await waitForScene(frame, 'title');
+    const frameHasFocus = () => frame.evaluate(() => document.hasFocus());
+
+    // 没有用户动作就调用 window.focus() 的游戏，在这里已经拿到了焦点
+    assert.equal(await frameHasFocus(), false, `${variant} frame: the game takes no focus before the player acts`);
+    await host.keyboard.press('Space');
+    await host.waitForTimeout(300);
+    assert.ok(
+      await frame.evaluate(() => window.game.scene.isActive('title')),
+      `${variant} frame: a key pressed before the click stays with the host page`,
+    );
+
+    const canvasBox = await frame.locator('canvas').boundingBox();
+    await host.mouse.click(canvasBox.x + canvasBox.width / 2, canvasBox.y + canvasBox.height / 2);
+    await waitForScene(frame, 'play');
+    assert.equal(await frameHasFocus(), true, `${variant} frame: one click on the canvas gives the frame keyboard focus`);
+
+    const beforeKey = await readRound(frame);
+    await host.keyboard.down('ArrowRight');
+    await host.waitForTimeout(400);
+    await host.keyboard.up('ArrowRight');
+    const afterKey = await readRound(frame);
+    const keyTravel = Math.round(afterKey.player.x - beforeKey.player.x);
+    assert.ok(keyTravel > 40, `${variant} frame: holding ArrowRight moves the player right, moved ${keyTravel}`);
+    passed(`in a ${variant} frame one click on the canvas gives the game the keyboard: ArrowRight moves the player ${keyTravel} world pixels`);
+    await host.close();
+  }
 
   // ---------- 手机横屏：触摸 ----------
   const context = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
