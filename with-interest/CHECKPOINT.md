@@ -1,55 +1,50 @@
-# Checkpoint — 15 December 2026, 05:17 UTC
+# Checkpoint — 15 December 2026, 05:33 UTC
 
-Written by the lead agent. The window of the usage allowance reset at 04:50 UTC. Work continues when the owner says so.
+Written by the lead agent. Usage at this time: 27% of the 5-hour window (it resets at 09:50 UTC) and 66% of the weekly allowance (it resets on 19 December at 09:00 UTC). Nothing is running and nothing further is scheduled.
 
 ## Branches
 
 | Branch | Remote commit | State |
 |---|---|---|
-| `plan/ggj-preparation-2026-12-14` | `5b4ea5c` | The starter repairs with their browser checks and the updated starter README. The second review has not started. |
-| `with-interest` (mirrored on `ccr-b5f9f96b-8jmijd`) | the commit that holds this file | The borrow rule with the frame repair, the bots playing one round at a time, the designer's tuning values and the feel pass (price number, lender trail, loan warning, three sounds). |
-| `main` | `c48e9a2` | Unchanged. No pull request is open. |
+| `plan/ggj-preparation-2026-12-14` | `5b4ea5c` | Pull request #44 to `main` is open on this commit: https://github.com/PaperStrange/IndiaGames/pull/44 |
+| `with-interest` (mirrored on `ccr-b5f9f96b-8jmijd`) | the commit that holds this file | The borrow rule with the frame repair, the designer's tuning values and the feel pass. |
+| `main` | `c48e9a2` | Unchanged until the owner merges #44. |
 
 ## Done, with the check that shows it
 
-- **First independent review** of `e094b21` (plan branch): verdict "ready after listed fixes".
-- **Document findings of that review**: repaired in `cc92462`; the entry statistics ran again and match `docs/ggj-2027/RESEARCH.md`.
-- **Design record** of this game (`DESIGN.md`): complete. Design text by an agent.
-- **Verification of the game** on `715e770`: `npm run check` passed with 12 unit tests passed and 0 failed, the Vite build ok, and 21 browser checks ok with no page errors, console errors or failed requests. Automated engineering evidence by an agent.
-- **Bots reading**: the first reading applies. Always borrowing wins outright (score 1000.0 against 603.3, 45.0 seconds survived, above 34). Never-borrow reached second 45 on 3 of 3 seeds, and always-borrow took 16 to 18 loans per round (at least 9). The clock check passed (-0.18 to 0.05 s difference, 59 to 60 fps). The full table is in `DESIGN.md`. Tuning in force: loan time 2 s; interest step 105; lender speed maximum 530; shade arrivals first at 2 s, then every 2.4 s, minimum 0.9 s, speedup 0.05; shade base speed 110.
-- **Feel pass** on `b20f826`: the price shows as "Speed 215, 320, 425, 530" above the lender when a loan ends; each loan mark is a larger disc and a marked lender draws a trail of 44 px per loan; the last second of a loan turns the ring red-pink and thick with four ticks; borrowing, the end of a loan and a refused press each have their own sound. `npm run check` passed with 12 unit tests and 24 browser checks and no page errors. Automated engineering evidence by an agent. The listening checklist with every number to change is in `src/sounds.js` (`LOAN_SOUNDS`, lines 16 to 28).
-- **Play page**: https://claude.ai/artifact/LsdxVVgm4h3VUqxZYxF8jG, version `1797311792-99b1`, built from `with-interest` and private to the owner.
+- **Plan branch, commit `5b4ea5c`.** Starter: 12 unit tests and 31 browser checks pass. Release gate 35 tests, release validator (0 official releases) and dashboard sync (no change) pass. One run of `scripts/new-game.sh` in a throwaway repository printed its full list. The second independent review ran all of this in its own checkout, confirmed the twelve findings of the first review resolved, and returned "ready" with no finding. Development review by an agent.
+- **Pull request #44**: opened on that commit. 52 paths change against `main`: 3 routine-hub, 49 governed. No path of `.github/CODEOWNERS`, no game build, design study, task card or release record changes.
+- **This game, verification on `715e770`**: `npm run check` passed with 12 unit tests and 21 browser checks. Automated engineering evidence by an agent.
+- **Bots table** (in `DESIGN.md`): always borrowing wins outright, score 1000.0 against 603.3, both policies survive 45.0 seconds on all three seeds. Tuning in force: loan time 2 s, interest step 105, lender speed maximum 530, shade base speed 110.
+- **Feel pass on `b20f826`**: the lender's new speed rises as a number when a loan ends, each mark is a larger disc, a marked lender draws a trail, the last second of a loan turns the ring red-pink with four ticks, and borrowing, repaying and a refused press each have their own sound. `npm run check` passed with 12 unit tests and 24 browser checks. The listening checklist is the table `LOAN_SOUNDS` in `src/sounds.js`.
+- **Play page**: https://claude.ai/artifact/LsdxVVgm4h3VUqxZYxF8jG, version `1797311792-99b1`, private to the owner. In the artifact viewer the page started and logged no error after one click on the canvas; WebGL was unavailable in that check.
 
 ## Unchecked
 
-- No person has listened to any sound or looked at the loan marks from two metres.
-- The page check in the artifact viewer has not run: the viewer download record is dated 2026-12-14 04:22 UTC and needs the download step (`bundle --shell-latest`) run again.
-- `npm run check` on the final commit of either branch, run by anyone other than the engineer who wrote it.
-- The bots' full round ended differently in two consecutive runs (time up with score 540, then caught with score 585); both passed.
+- No person has played this build, listened to a sound or looked at the marks.
 - `DESIGN.md` Must item 4 says a loan lasts 3 seconds, while `src/tuning.js` has `loan.seconds = 2`.
-- `README.md` in this folder was rewritten for this game in an earlier step of this run; no person has read it.
-- On the plan branch: the run of `scripts/new-game.sh` in a throwaway repository, the release gate, the release validator and the dashboard sync on `5b4ea5c`.
+- The bot's full round ended differently in two consecutive runs of the browser suite (time up, then caught); both passed.
+- The deployed files of #44: the readback of the Pages URL follows the merge.
 
 ## Next steps, in order
 
 1. **The owner plays** the page and answers two questions: is the borrow verb worth building on, and is it fun.
-2. **Plan branch**, in a checkout of `plan/ggj-preparation-2026-12-14`: `cd templates/game-starter && npm ci && npm run check`; from the root the release gate, `scripts/validate-release.py --base-ref origin/main` and `scripts/sync-dashboard.py`; one run of `scripts/new-game.sh` in a throwaway repository. Then the second review by `independent-reviewer` of that exact commit: what changed since `e094b21`, each of the first review's findings 1 to 12, and the frame check in three kinds of frame. One repair round when findings remain. Then the pull request from `plan/ggj-preparation-2026-12-14` to `main`, title "Add the agent team, the game starter and the Global Game Jam 2027 preparation", with the checks, their evidence classes, the routine and governed paths, and what remains for humans. For the owner's decision in it: a squash merge keeps one commit subject on `main`; `AGENTS.md`, `CLAUDE.md` and `.claude/` become publicly served files.
-3. **The owner chooses a jam site** and reads that site's rule on AI tools.
+2. **The owner reviews and merges #44**, with two decisions named in its text: a squash merge, and `AGENTS.md`, `CLAUDE.md` and `.claude/` as publicly served files. After the merge: read the deployed files back from the Pages URL as `docs/PUBLISHING.md` describes and post the result in the pull request.
+3. **Tuning after the owner's play.** The bots read "always borrowing wins outright" at the stronger numbers. The designer's rule in `DESIGN.md` names the next change for that case: the mote score during a loan goes from × 2 to × 1.5. `DESIGN.md` Must item 4 then takes the loan time in force.
+4. **The owner chooses a jam site** and reads that site's rule on AI tools.
+5. **The starter gains two players at one device**, before rehearsal 2 (`docs/ggj-2027/README.md`).
 
 ## Usage, measured
 
-- 14 December, 16:26 to 16:51 UTC: three resumed agents and one new one beside the lead took the window to 82%.
-- 14 to 15 December, 23:57 to 00:26 UTC: two agents in one workflow took a new window from 2% to 84%, about 3.4 points a minute.
+- 14 December, 16:26 to 16:51 UTC: three resumed agents and one new one beside the lead took a window to 82%.
+- 14 to 15 December, 23:57 to 00:26 UTC: two agents on broad briefs took a window from 2% to 84%.
+- 15 December, 04:56 to 05:33 UTC: six agents, one at a time on narrow briefs, the mechanical steps on a smaller model, and about fifteen calls of the lead took a window from 0% to 27% and the weekly figure from 59% to 66%. In that time they verified this game, published its page, made the feel pass, checked the plan branch and reviewed it.
 - A call of the lead session costs about one point of the window, because this session carries the whole history since 4 December.
-- This run used one agent at a time on narrow briefs, with the mechanical steps on a smaller model.
 
-## Waiting for the owner
-
-- The word to continue, and whether to continue in this session or a new one.
-- The choice of a jam site and that site's rule on AI tools.
+For a jam: narrow briefs that name files and commands, one agent at a time, mechanical steps on a smaller model, and a lead that launches and integrates.
 
 ## Rehearsal clock
 
-The pick arrived on 14 December at 04:27 UTC. Work ran 04:27 to 04:36, 16:26 to 16:55 and 23:57 to 00:26, then a new window from 04:50 UTC. A playable build of the borrow rule with the feel pass exists on the play page above; the owner has not seen it yet.
+The pick arrived on 14 December at 04:27 UTC. Work ran 04:27 to 04:36, 16:26 to 16:55, 23:57 to 00:26 and 04:56 to 05:33, about 105 minutes in all. The first build the owner can play was published at 05:05 UTC on 15 December, and the build with the feel pass at 05:16 UTC.
 
 Everything the owner paused stays paused: the legacy candidate URL repair, the Briar & Barter preview server, inviting an additional code owner.
