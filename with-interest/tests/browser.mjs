@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
+import { PALETTE } from '../src/art.js';
 import { LOCALE_NAMES, resources } from '../src/locales.js';
 import { playerMaxSpeed, shadeSpeed } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
@@ -71,6 +72,53 @@ const lenderOf = (round) => round.shades.find((shade) => shade.lending);
 
 // 借出过 loan 的 shade；用到它的那几步检查进行时，全场只有一个
 const collectorOf = (round) => round.shades.find((shade) => shade.loansGiven > 0);
+
+// loan 圆环、到期警告、trail 与屏幕上的文字此刻的状态，在同一帧里读出
+const readLoan = (page) =>
+  page.evaluate(() => {
+    const scene = window.game.scene.getScene('play');
+    return {
+      lending: scene.lender !== null,
+      secondsLeft: scene.state.loanSecondsLeft,
+      warning: scene.state.loanWarning,
+      warningTicks: scene.state.loanWarningTicks,
+      ringColor: scene.loanRing.strokeColor,
+      ringWidth: scene.loanRing.lineWidth,
+      ringScale: scene.loanRing.scale,
+      trailCommands: scene.trails.commandBuffer.length,
+      texts: scene.children.list.filter((child) => child.type === 'Text' && child.visible).map((child) => child.text),
+    };
+  });
+
+// play scene 里此刻显示着的、内容等于 content 的每一段文字的位置
+const textPositions = (page, content) =>
+  page.evaluate(
+    (expected) =>
+      window.game.scene
+        .getScene('play')
+        .children.list.filter((child) => child.type === 'Text' && child.visible && child.text === expected)
+        .map((child) => ({ x: child.x, y: child.y })),
+    content,
+  );
+
+// lender 借出第一笔 loan 之后的新速度，按屏幕上显示的样子写出
+const firstPrice = english.lenderSpeed.replace('{{speed}}', shadeSpeed(1, TUNING));
+
+// loan 期间任何时刻都成立：到期警告只在最后 warningSeconds 秒里出现；警告期间圆环是警告色，
+// 线宽比平时大，已经响过的 tick 数只由剩余时间决定
+function checkLoanWarning(loan, calmRingWidth) {
+  const inLastSecond = loan.secondsLeft <= TUNING.loan.warningSeconds;
+  assert.equal(loan.warning, inLastSecond, `with ${loan.secondsLeft} seconds of the loan left the warning is ${inLastSecond ? 'on' : 'off'}`);
+  if (!inLastSecond) {
+    assert.equal(loan.warningTicks, 0, 'no warning tick sounds before the last second of a loan');
+    assert.equal(loan.ringColor, PALETTE.loanTimer, 'the loan ring keeps its own colour before the last second');
+    return;
+  }
+  const ticksDue = Math.floor((TUNING.loan.warningSeconds - loan.secondsLeft) / TUNING.loan.warningTickSeconds) + 1;
+  assert.equal(loan.warningTicks, ticksDue, `with ${loan.secondsLeft} seconds of the loan left ${ticksDue} warning ticks have sounded`);
+  assert.equal(loan.ringColor, PALETTE.loanWarning, 'the loan ring takes the warning colour in the last second');
+  assert.ok(loan.ringWidth > calmRingWidth, 'the loan ring is thicker in the last second');
+}
 
 // 任何时刻都成立：正在出借的 shade 停在原地，其余 shade 的速度只由它借出过几次 loan 决定，
 // 每个 shade 头顶的记号数等于它借出过的 loan 次数
@@ -164,6 +212,20 @@ try {
   passed(`Space borrows from the nearest shade: it stands still and the top speed is ${onLoan.player.maxSpeed}`);
   const loanStartSeconds = onLoan.state.elapsedSeconds - (TUNING.loan.seconds - onLoan.state.loanSecondsLeft);
 
+  // 从这里到 loan 到期，每读一次局面就检查一次到期警告
+  const calmLoan = await readLoan(page);
+  assert.ok(calmLoan.lending && !calmLoan.warning, 'a loan starts without the warning');
+  const loanSeen = { calm: 0, warning: 0, ticks: 0 };
+  const watchLoan = async () => {
+    const loan = await readLoan(page);
+    if (!loan.lending) return;
+    checkLoanWarning(loan, calmLoan.ringWidth);
+    assert.ok(!loan.texts.includes(firstPrice), 'the new speed of the lender is not shown before the loan ends');
+    loanSeen[loan.warning ? 'warning' : 'calm'] += 1;
+    loanSeen.ticks = Math.max(loanSeen.ticks, loan.warningTicks);
+  };
+  await watchLoan();
+
   await page.keyboard.press('Space');
   await page.waitForTimeout(100);
   const refusedOnLoan = await readRound(page);
@@ -183,6 +245,7 @@ try {
     await hold(keysToward(nearLender.player, lender));
     await page.waitForTimeout(30);
     nearLender = await readRound(page);
+    await watchLoan();
   }
   assert.ok(fastestSpeed > playerMaxSpeed(false, TUNING) + 100, 'the player runs faster than its own top speed during the loan');
   assert.deepEqual(position(lenderOf(nearLender)), position(lender), 'the lender has not moved since it lent');
@@ -196,7 +259,31 @@ try {
     await hold(keysToward(repaid.player, lender));
     await page.waitForTimeout(30);
     repaid = await readRound(page);
+    await watchLoan();
   }
+  // lender 的新速度在 loan 到期的那一刻出现在它的上方，然后向上升起
+  const [price] = await textPositions(page, firstPrice);
+  assert.ok(price, `"${firstPrice}" is shown when the loan ends`);
+  assert.ok(distance(price, lender) < 200, 'the new speed appears at the lender');
+  await page.waitForFunction(
+    ([content, startY]) =>
+      window.game.scene
+        .getScene('play')
+        .children.list.some((child) => child.type === 'Text' && child.text === content && child.y < startY - 5),
+    [firstPrice, price.y],
+    { timeout: 2000 },
+  );
+  passed(`the new speed of the lender rises from it as "${firstPrice}" when the loan ends`);
+
+  const afterLoan = await readLoan(page);
+  assert.ok(loanSeen.calm > 0 && loanSeen.warning > 0, 'the loan was read both before and during its last second');
+  assert.ok(!afterLoan.warning && afterLoan.warningTicks === 0, 'the warning ends with the loan');
+  assert.ok(afterLoan.trailCommands > 0, 'the woken lender draws a trail behind it');
+  passed(
+    `the last second of a loan warns: the loan ring takes the warning colour and thickens, ` +
+      `and the round counted ${loanSeen.ticks} warning ticks; afterwards the lender draws a trail`,
+  );
+
   const loanLastedSeconds = repaid.state.elapsedSeconds - loanStartSeconds;
   assert.ok(
     loanLastedSeconds >= TUNING.loan.seconds && loanLastedSeconds < TUNING.loan.seconds + 0.5,
@@ -274,6 +361,36 @@ try {
   assert.ok(nextRound.shades.length === 0 && !nextRound.tetherVisible && !nextRound.loanRingVisible, 'the next round starts with no shade and no loan');
   passed('Space on the result screen starts the next round with its state rebuilt');
   await page.close();
+
+  // ---------- 桌面：浏览器要求 reduced motion ----------
+  const stillContext = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
+  const stillPage = await stillContext.newPage();
+  watch(stillPage, 'reduced motion');
+  await stillPage.goto(`${baseUrl}?seed=7&lang=en`);
+  await waitForScene(stillPage, 'title');
+  await stillPage.keyboard.press('Space');
+  await waitForScene(stillPage, 'play');
+  await waitForShade(stillPage);
+  await stillPage.keyboard.press('Space');
+  await stillPage.waitForTimeout(100);
+  const stillCalmLoan = await readLoan(stillPage);
+  assert.ok(stillCalmLoan.lending && !stillCalmLoan.warning, 'a loan starts without the warning');
+  let stillWarningReadings = 0;
+  for (let stillLoan = stillCalmLoan; stillLoan.lending; stillLoan = await readLoan(stillPage)) {
+    checkLoanWarning(stillLoan, stillCalmLoan.ringWidth);
+    assert.equal(stillLoan.ringScale, 1, 'the loan ring keeps its size with reduced motion');
+    if (stillLoan.warning) stillWarningReadings += 1;
+    await stillPage.waitForTimeout(30);
+  }
+  assert.ok(stillWarningReadings > 0, 'the loan was read during its last second');
+  const [stillPrice] = await textPositions(stillPage, firstPrice);
+  assert.ok(stillPrice, `"${firstPrice}" is shown when the loan ends`);
+  await stillPage.waitForTimeout(300);
+  const stillAfterLoan = await readLoan(stillPage);
+  assert.deepEqual(await textPositions(stillPage, firstPrice), [stillPrice], 'the new speed stays where it appeared with reduced motion');
+  assert.ok(stillAfterLoan.trailCommands > 0, 'the woken lender draws a trail behind it with reduced motion');
+  passed('with reduced motion the warning shows by colour and thickness, the new speed stays in place and the lender draws a trail');
+  await stillContext.close();
 
   // ---------- 桌面：游戏装在别的页面的 frame 里 ----------
   for (const [variant, frameAttributes] of Object.entries(FRAME_VARIANTS)) {

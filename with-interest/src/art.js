@@ -10,14 +10,20 @@ export const PALETTE = {
   shade: 0x9b5de5,
   shadeEye: 0x0d0f14,
   interestMark: 0xef476f,
+  interestMarkEdge: 0xffffff,
+  trail: 0xef476f,
   tether: 0xfff3b0,
   loanTimer: 0xffd166,
+  loanWarning: 0xef476f,
   spark: 0xfff3b0,
   heart: 0xef476f,
   dim: 0x000000,
 };
 
-export const TEXT_COLORS = { main: '#f4f1de', dim: '#9aa0b4', accent: '#ffd166', danger: '#ef476f' };
+export const TEXT_COLORS = { main: '#f4f1de', dim: '#9aa0b4', accent: '#ffd166', danger: '#ef476f', outline: '#0d0f14' };
+
+// interest 记号的半径，单位是 world 像素
+const INTEREST_MARK_RADIUS = 11;
 
 const FONT_FAMILY = "system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif";
 
@@ -58,9 +64,11 @@ export function createTextures(scene) {
   graphics.generateTexture('shade-lending', shadeRadius * 2, shadeRadius * 2);
   graphics.clear();
 
-  // 收过 interest 的 shade 头顶的小圆环，每借出一次 loan 多一个
-  graphics.lineStyle(2, PALETTE.interestMark).strokeCircle(6, 6, 4.5);
-  graphics.generateTexture('interest-mark', 12, 12);
+  // 收过 interest 的 shade 头顶的记号，每借出一次 loan 多一个。
+  // 填满颜色的圆配白色的边，白边与深色背景的亮度差最大，隔着两米也数得清。
+  graphics.fillStyle(PALETTE.interestMarkEdge).fillCircle(INTEREST_MARK_RADIUS, INTEREST_MARK_RADIUS, INTEREST_MARK_RADIUS);
+  graphics.fillStyle(PALETTE.interestMark).fillCircle(INTEREST_MARK_RADIUS, INTEREST_MARK_RADIUS, INTEREST_MARK_RADIUS - 4);
+  graphics.generateTexture('interest-mark', INTEREST_MARK_RADIUS * 2, INTEREST_MARK_RADIUS * 2);
   graphics.clear();
 
   graphics.fillStyle(PALETTE.spark).fillCircle(4, 4, 4);

@@ -17,6 +17,9 @@ export const TUNING = {
     maxSpeedMultiplier: 1.6,
     accelerationMultiplier: 1.6,
     moteScoreMultiplier: 1.5,
+    // loan 的最后 warningSeconds 秒是到期警告，警告期间每隔 warningTickSeconds 秒响一声
+    warningSeconds: 1,
+    warningTickSeconds: 0.25,
   },
   mote: { radius: 9, count: 6, score: 10, edgeMargin: 60 },
   combo: { windowSeconds: 1.6, step: 3, maxMultiplier: 5 },
