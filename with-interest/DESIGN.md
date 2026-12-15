@@ -104,6 +104,24 @@ Three seeds are few. An average within 5 seconds of either line is undecided, an
 ## Evidence
 
 - Agent checks (what was run, on which commit):
+  - Label: automated engineering evidence by an agent. Date 2026-12-15, commit 462179f (the commit the checks ran on).
+  - `npm run check` passed: 12 unit tests passed, 0 failed; the Vite build succeeded; 21 browser checks passed with no page errors, console errors or failed requests.
+  - `npm run bots` (seeds 1, 2, 3; one round at a time; game clock within -0.18 to 0.05 s of real time at 59 to 60 frames per second):
+
+    ```
+    always-borrow  seed 1  score 1560  motes 45  loans 17  lives left 3  lives taken by marked shades 0  lives taken by shades that never lent 0  survived 45.0 s
+    always-borrow  seed 2  score 750  motes 33  loans 16  lives left 3  lives taken by marked shades 0  lives taken by shades that never lent 0  survived 45.0 s
+    always-borrow  seed 3  score 690  motes 33  loans 18  lives left 1  lives taken by marked shades 1  lives taken by shades that never lent 1  survived 45.0 s
+    never-borrow  seed 1  score 740  motes 37  loans 0  lives left 3  lives taken by marked shades 0  lives taken by shades that never lent 0  survived 45.0 s
+    never-borrow  seed 2  score 510  motes 34  loans 0  lives left 3  lives taken by marked shades 0  lives taken by shades that never lent 0  survived 45.0 s
+    never-borrow  seed 3  score 560  motes 34  loans 0  lives left 3  lives taken by marked shades 0  lives taken by shades that never lent 0  survived 45.0 s
+
+    always-borrow  average of 3 seeds  score 1000.0  motes 37.0  loans 17.0  lives left 2.3  lives taken by marked shades 0.3  lives taken by shades that never lent 0.3  survived 45.0 s
+    never-borrow  average of 3 seeds  score 603.3  motes 35.0  loans 0.0  lives left 3.0  lives taken by marked shades 0.0  lives taken by shades that never lent 0.0  survived 45.0 s
+    ```
+
+  - Tuning in force (`src/tuning.js`): loan time 2 s; interest step 105 speed per loan (`interestSpeedPerLoan`); lender speed maximum 530 (`shade.maxSpeed`); shade arrivals first at 2 s, then every 2.4 s, down to a minimum of 0.9 s, speeding up by 0.05 per spawn; shade base speed 110.
+  - Reading: the first row of the reading table applies, "Always borrowing wins outright" (score 1000.0 against 603.3, and 45.0 seconds survived, above 34). Both conditions for a readable table hold: the never-borrow bot reached second 45 on 3 of 3 seeds, and the always-borrow bot took 16 to 18 loans per round, at least 9.
 - Human sessions (who watched whom, on which build): none yet
 - This record: design text by an agent, written on 14 December 2026 before the first playable. Every statement about fun, clarity or the wish to play again is a hypothesis until a person plays. The expected effects under Tuning and Riskiest assumption come from arithmetic on the numbers and from a kinematic model that the designer ran outside the game.
 
