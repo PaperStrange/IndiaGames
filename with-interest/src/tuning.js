@@ -13,7 +13,7 @@ export const TUNING = {
   },
   // 一次 loan：player 借走 lender 的速度，持续 seconds 秒
   loan: {
-    seconds: 3,
+    seconds: 2,
     maxSpeedMultiplier: 1.6,
     accelerationMultiplier: 1.6,
     moteScoreMultiplier: 2,
@@ -28,8 +28,8 @@ export const TUNING = {
     spawnSpeedup: 0.05,
     baseSpeed: 110,
     // 每借出一次 loan，这个 shade 增加的速度，一直保留到这一局结束
-    interestSpeedPerLoan: 35,
-    maxSpeed: 320,
+    interestSpeedPerLoan: 105,
+    maxSpeed: 530,
   },
   input: { tapMilliseconds: 250, tapTravel: 24, steerDeadZone: 24, stickDeadZone: 0.25, resultHoldSeconds: 0.6 },
 };
