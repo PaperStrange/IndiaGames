@@ -10,10 +10,10 @@ import unittest
 REPOSITORY = Path(__file__).resolve().parents[1]
 SCRIPT = REPOSITORY / "scripts" / "classify-change-scope.py"
 
-# 本仓库历史中两个固定的 commit：main 上的一个 merge commit，
-# 以及在它之后加入 agent team、game starter 与 jam 文档的最后一个 commit
+# main 的 first-parent 历史中两个相邻的 merge commit：
+# 后一个合并了发布 development/thirteenth-bell/0.4.0/ 的 pull request
+BEFORE_BELL_PREVIEW_COMMIT = "2f6a8ef75c1c807e3f75e8b865a3286d8e7fbe04"
 MAIN_COMMIT = "c48e9a26079d960900331ad940a4b5107cd5f380"
-TEAM_TOOLS_COMMIT = "4191d5eba398274b63d7a688f8b025a9ac87fb1c"
 
 ALWAYS_SELECTED = ["release-gate-tests", "validate-release", "sync-dashboard", "markdown-links"]
 
@@ -29,7 +29,7 @@ scope = load("scope", SCRIPT)
 
 
 def check_ids(changes, new_publications=()):
-    checks = scope.select_checks(changes, list(new_publications), "origin/main", "aaaa", "bbbb")
+    checks = scope.select_checks(changes, list(new_publications), "origin/main", "bbbb")
     return [check["id"] for check in checks]
 
 
@@ -56,10 +56,12 @@ class PathGroupTests(unittest.TestCase):
                      "release-candidates/demo/1.0.0/notes.md"):
             self.assertEqual(scope.path_group(path), "owner-reviewed", path)
 
-    def test_owner_reviewed_constants_match_codeowners(self):
-        lines = (REPOSITORY / ".github" / "CODEOWNERS").read_text(encoding="utf-8").splitlines()
-        patterns = [line.split()[0] for line in lines if line.strip() and not line.startswith("#")]
-        self.assertEqual(list(scope.OWNER_REVIEWED_PATTERNS), patterns)
+    def test_paths_near_the_codeowners_patterns_are_governed(self):
+        for path in (".github/ISSUE_TEMPLATE/bug.md", "scripts/validate-release.py.md",
+                     "docs/releases/notes.md", "docs/release-candidates/demo/notes.md",
+                     "templates/release-candidate.md", "templates/game-demo/release-candidate/notes.md",
+                     "data/releases.json.md", "development/demo/0.1.0/data/releases.json"):
+            self.assertEqual(scope.path_group(path), "governed", path)
 
 
 class PullRequestTests(unittest.TestCase):
@@ -198,20 +200,36 @@ class CheckTests(unittest.TestCase):
         changes = [("M", "templates/game-starter/src/rules.js"), ("M", "scripts/new-game.sh"),
                    ("M", "scripts/sync-dashboard.py"), ("M", "app.js"),
                    ("A", "development/demo/0.2.0/index.html")]
-        checks = scope.select_checks(
-            changes, ["development/demo/0.2.0/"], "origin/main", "aaaa", "bbbb")
+        checks = scope.select_checks(changes, ["development/demo/0.2.0/"], "origin/main", "bbbb")
         self.assertEqual(len(checks), 9)
         for check in checks:
             self.assertEqual(sorted(check), ["command", "expect", "id", "reason"])
             for value in check.values():
                 self.assertTrue(value.strip())
 
-    def test_commands_name_the_base_and_the_iteration_range(self):
+    def test_validate_release_names_the_base(self):
         checks = {check["id"]: check for check in scope.select_checks(
-            [("M", "docs/TEAM.md")], [], "origin/master", "aaaa", "bbbb")}
+            [("M", "docs/TEAM.md")], [], "origin/master", "bbbb")}
         self.assertEqual(checks["validate-release"]["command"],
                          "python3 scripts/validate-release.py --base-ref origin/master")
-        self.assertIn("aaaa bbbb -- '*.md'", checks["markdown-links"]["command"])
+
+    def test_markdown_links_lists_the_added_and_modified_markdown_of_the_iteration(self):
+        changes = [("M", "docs/TEAM.md"), ("A", "docs/hub/new note.md"), ("D", "docs/old.md"),
+                   ("M", "app.js"), ("A", ".claude/skills/pr-review/SKILL.md")]
+        command = scope.markdown_list_command(changes)
+        listed = subprocess.run(
+            ["bash", "-c", command], check=True, capture_output=True, text=True
+        ).stdout.splitlines()
+        self.assertEqual(
+            listed, ["docs/TEAM.md", "docs/hub/new note.md", ".claude/skills/pr-review/SKILL.md"])
+
+    def test_markdown_links_lists_nothing_for_an_iteration_without_markdown(self):
+        for changes in ([], [("M", "app.js")], [("D", "docs/old.md")]):
+            command = scope.markdown_list_command(changes)
+            listed = subprocess.run(
+                ["bash", "-c", command], check=True, capture_output=True, text=True
+            ).stdout
+            self.assertEqual(listed, "", changes)
 
     def test_game_starter_check(self):
         self.assertIn("game-starter-check", check_ids([("M", "templates/game-starter/src/rules.js")]))
@@ -231,9 +249,20 @@ class CheckTests(unittest.TestCase):
 
     def test_hub_browser(self):
         for path in ("index.html", "app.js", "styles.css", "assets/hub/icons/bell.svg",
-                     "tests/hub/browser.mjs"):
+                     "tests/hub/browser.mjs", "data/tasks.json", "data/source-manifest.json",
+                     "data/releases.json", "data/hub-presentation.json"):
             self.assertIn("hub-browser", check_ids([("M", path)]), path)
-        self.assertNotIn("hub-browser", check_ids([("M", "docs/hub/notes.md")]))
+        for path in ("docs/hub/notes.md", "data/notes.json", "docs/games/small-hours/tasks.json"):
+            self.assertNotIn("hub-browser", check_ids([("M", path)]), path)
+
+    def test_hub_browser_command_carries_the_evidence_folder_and_the_browser_paths(self):
+        checks = {check["id"]: check for check in scope.select_checks(
+            [("M", "app.js")], [], "origin/main", "0123456789abcdef0123")}
+        command = checks["hub-browser"]["command"]
+        self.assertIn("HUB_EVIDENCE_DIR=.scratch/hub-evidence-0123456789ab-", command)
+        self.assertIn(f"PLAYWRIGHT_MODULE={scope.PLAYWRIGHT_MODULE} ", command)
+        self.assertIn('CHROMIUM_PATH="$(node -e ', command)
+        self.assertTrue(command.endswith(" node tests/hub/browser.mjs"))
 
     def test_each_new_publication_that_the_iteration_changed_is_rebuilt_and_played(self):
         publications = ["development/demo/0.2.0/", "development/other/0.1.0/"]
@@ -253,7 +282,7 @@ class CheckTests(unittest.TestCase):
     def test_iteration_counts_files_and_lines(self):
         changes = [("M", "docs/TEAM.md"), ("A", "docs/hub/capture.png")]
         line_counts = {"docs/TEAM.md": (12, 3), "docs/hub/capture.png": (0, 0), "app.js": (9, 9)}
-        result = scope.classify_iteration(changes, line_counts, [], "origin/main", "aaaa", "bbbb")
+        result = scope.classify_iteration(changes, line_counts, [], "origin/main", "bbbb")
         self.assertEqual(result["counts"], {"files": 2, "inserted_lines": 12, "deleted_lines": 3})
         self.assertEqual(result["level"], "tools")
         self.assertEqual(
@@ -278,20 +307,24 @@ class ThisRepositoryTests(unittest.TestCase):
         self.assertTrue(result["pull_request"]["governed"])
         self.assertEqual(result["pull_request"]["published_bytes_changed"], [])
 
-    def test_the_team_tools_range_is_reviewed_at_level_tools(self):
-        result = run_classifier(REPOSITORY, "--base", MAIN_COMMIT, "--head", TEAM_TOOLS_COMMIT)
-        self.assertEqual(result["head"], TEAM_TOOLS_COMMIT)
+    def test_the_bell_preview_range_is_reviewed_at_level_publication(self):
+        result = run_classifier(
+            REPOSITORY, "--base", BEFORE_BELL_PREVIEW_COMMIT, "--head", MAIN_COMMIT)
+        self.assertEqual(result["merge_base"], BEFORE_BELL_PREVIEW_COMMIT)
+        self.assertEqual(result["head"], MAIN_COMMIT)
         self.assertTrue(result["pull_request"]["governed"])
+        self.assertEqual(result["pull_request"]["owner_reviewed_paths"], [])
         self.assertEqual(result["pull_request"]["published_bytes_changed"], [])
-        self.assertEqual(result["pull_request"]["new_publications"], [])
-        self.assertEqual(result["iteration"]["level"], "tools")
+        self.assertEqual(
+            result["pull_request"]["new_publications"], ["development/thirteenth-bell/0.4.0/"])
+        self.assertEqual(result["iteration"]["level"], "publication")
         self.assertEqual(
             result["iteration"]["counts"],
-            {"files": 52, "inserted_lines": 4435, "deleted_lines": 0},
+            {"files": 79, "inserted_lines": 16753, "deleted_lines": 98},
         )
         self.assertEqual(
             [check["id"] for check in result["iteration"]["checks"]],
-            ALWAYS_SELECTED + ["game-starter-check", "scaffold-and-export", "python-unit-tests"],
+            ALWAYS_SELECTED + ["hub-browser", "publication:development/thirteenth-bell/0.4.0/"],
         )
 
 
@@ -373,11 +406,39 @@ class SyntheticRepositoryTests(unittest.TestCase):
         self.assertIn("publication:development/demo/0.2.0/",
                       [check["id"] for check in result["iteration"]["checks"]])
 
+    def test_a_file_removed_after_the_last_review_stays_in_the_iteration(self):
+        self.write("scripts/tool.py", "VALUE = 1\n")
+        self.write("tests/test_tool.py", "import unittest\n")
+        self.write("docs/TEAM.md", "team\nwith a tool\n")
+        reviewed = self.commit("Synthetic tool, test and record")
+        self.git("rm", "scripts/tool.py")
+        self.write("docs/TEAM.md", "team\n")
+        head = self.commit("Synthetic removal of the tool and of the record change")
+
+        result = run_classifier(self.root, "--base", "main", "--head", "work", "--since", reviewed)
+        self.assertEqual(
+            [entry["path"] for entry in result["pull_request"]["paths"]], ["tests/test_tool.py"])
+        self.assertEqual(result["iteration"]["range"], f"{reviewed}..{head}")
+        self.assertEqual(
+            result["iteration"]["paths"],
+            [{"status": "M", "path": "docs/TEAM.md", "level": "records"},
+             {"status": "D", "path": "scripts/tool.py", "level": "tools"}],
+        )
+        self.assertEqual(
+            result["iteration"]["counts"],
+            {"files": 2, "inserted_lines": 0, "deleted_lines": 2},
+        )
+        self.assertEqual(result["iteration"]["level"], "tools")
+        self.assertEqual(result["iteration"]["reviewer"]["model"], "inherit")
+        self.assertIn("python-unit-tests",
+                      [check["id"] for check in result["iteration"]["checks"]])
+
     def test_a_merge_of_the_base_adds_no_path_of_the_base_to_the_iteration(self):
         self.write("docs/note.md", "one\n")
         reviewed = self.commit("Synthetic note")
         self.git("checkout", "main")
         self.write("data/source-manifest.json", '{"projects": []}\n')
+        self.write("docs/base-only.md", "base document\n")
         self.commit("Synthetic change on main")
         self.git("checkout", "work")
         self.git("merge", "--no-edit", "main")
@@ -394,6 +455,13 @@ class SyntheticRepositoryTests(unittest.TestCase):
             result["iteration"]["counts"],
             {"files": 1, "inserted_lines": 1, "deleted_lines": 0},
         )
+        checks = {check["id"]: check for check in result["iteration"]["checks"]}
+        listed = subprocess.run(
+            ["bash", "-c", checks["markdown-links"]["command"]],
+            cwd=self.root, check=True, capture_output=True, text=True,
+        ).stdout.splitlines()
+        self.assertEqual(listed, ["docs/note.md"])
+        self.assertNotIn("hub-browser", checks)
 
     def test_a_since_commit_outside_the_history_of_the_head_stops_the_script(self):
         self.write("docs/note.md", "one\n")

@@ -1,6 +1,12 @@
 import argparse
 import json
+from pathlib import Path
+import shlex
 import subprocess
+
+from codeowners import CodeOwners
+
+REPOSITORY = Path(__file__).resolve().parents[1]
 
 # routine-hub 组的九个 pattern，与 docs/RELEASE-POLICY.md 的 "Narrow routine-hub robot approval" 一节相同
 ROUTINE_HUB_FILES = (
@@ -13,19 +19,8 @@ ROUTINE_HUB_FILES = (
 )
 ROUTINE_HUB_FOLDERS = ("assets/hub/", "tests/hub/", "docs/hub/")
 
-# 与 .github/CODEOWNERS 的 pattern 逐条相同；以 "/" 结尾的条目代表整个目录
-OWNER_REVIEWED_PATTERNS = (
-    "/.github/CODEOWNERS",
-    "/.github/workflows/",
-    "/scripts/validate-release.py",
-    "/scripts/publish-releases.py",
-    "/tests/test_release_gate.py",
-    "/docs/RELEASE-POLICY.md",
-    "/templates/release-candidate/",
-    "/data/releases.json",
-    "/releases/",
-    "/release-candidates/",
-)
+# owner-reviewed 的 path 由本仓库的 .github/CODEOWNERS 决定，pattern 的匹配交给 codeowners library
+CODE_OWNERS = CodeOwners((REPOSITORY / ".github" / "CODEOWNERS").read_text(encoding="utf-8"))
 
 # 已经公开的目录，以及其中一个 packet 的路径由几段组成
 # 例如 development/<game-id>/<version>/ 是三段，design-studies/<packet>/ 是两段
@@ -38,6 +33,15 @@ PUBLISHED_PACKET_DEPTHS = {
 
 DASHBOARD_FILES = ("index.html", "app.js", "styles.css")
 DASHBOARD_FOLDERS = ("assets/hub/", "tests/hub/")
+# app.js 与 tests/hub/browser.mjs 读取的四个数据文件
+DASHBOARD_DATA_FILES = (
+    "data/tasks.json",
+    "data/source-manifest.json",
+    "data/releases.json",
+    "data/hub-presentation.json",
+)
+# CLAUDE.md 的 "Running things here" 一节给出的 Playwright 安装位置
+PLAYWRIGHT_MODULE = "/opt/node-tools/node_modules/playwright"
 PUBLICATION_FOLDERS = ("development/", "design-studies/", "projects/", "data/")
 TOOL_FILES = ("CLAUDE.md", "AGENTS.md", ".gitignore")
 TOOL_FOLDERS = ("scripts/", "templates/", ".claude/", "tests/")
@@ -72,14 +76,7 @@ REVIEWER_SETTINGS = {
 
 
 def matches_owner_reviewed(path):
-    for pattern in OWNER_REVIEWED_PATTERNS:
-        target = pattern.removeprefix("/")
-        if pattern.endswith("/"):
-            if path.startswith(target):
-                return True
-        elif path == target:
-            return True
-    return False
+    return bool(CODE_OWNERS.of(path))
 
 
 def path_group(path):
@@ -138,6 +135,11 @@ def is_dashboard_file(path):
     return path in DASHBOARD_FILES or path.startswith(DASHBOARD_FOLDERS)
 
 
+def is_dashboard_input(path):
+    # dashboard 的页面文件，以及页面加载的数据文件
+    return is_dashboard_file(path) or path in DASHBOARD_DATA_FILES
+
+
 def is_markdown(path):
     return path.lower().endswith(".md")
 
@@ -171,8 +173,31 @@ def count_reason(count, description):
     return f"{count} {noun} {description} changed in the iteration"
 
 
-def select_checks(changes, new_publications, base_ref, diff_from, head):
-    # diff_from..head 是 iteration 的范围；new_publications 来自整个 pull request
+def markdown_list_command(changes):
+    # 输出 iteration 中新增或修改的 Markdown 文件，每行一个 path；没有这样的文件时不输出任何内容
+    markdown_paths = [
+        path for status, path in changes if status in ("A", "M") and is_markdown(path)
+    ]
+    if not markdown_paths:
+        return "true"
+    return shlex.join(["printf", "%s\\n", *markdown_paths])
+
+
+def hub_browser_command(head):
+    # tests/hub/browser.mjs 要求 evidence 目录尚不存在，目录名带上 head commit 与运行时刻
+    return (
+        "mkdir -p .scratch && "
+        f"HUB_EVIDENCE_DIR=.scratch/hub-evidence-{head[:12]}-$(date +%Y%m%dT%H%M%S) "
+        f"PLAYWRIGHT_MODULE={PLAYWRIGHT_MODULE} "
+        'CHROMIUM_PATH="$(node -e "console.log('
+        f"require('{PLAYWRIGHT_MODULE}').chromium.executablePath()"
+        ')")" '
+        "node tests/hub/browser.mjs"
+    )
+
+
+def select_checks(changes, new_publications, base_ref, head):
+    # changes 是 iteration 的改动；new_publications 来自整个 pull request
     paths = [path for _, path in changes]
     checks = [
         {
@@ -195,10 +220,7 @@ def select_checks(changes, new_publications, base_ref, diff_from, head):
         },
         {
             "id": "markdown-links",
-            "command": (
-                "git diff --name-only --no-renames --diff-filter=AM "
-                f"{diff_from} {head} -- '*.md'"
-            ),
+            "command": markdown_list_command(changes),
             "reason": "runs for every review",
             "expect": (
                 "every relative link in each listed file leads to a path "
@@ -248,13 +270,13 @@ def select_checks(changes, new_publications, base_ref, diff_from, head):
             "expect": "the last line is OK",
         })
 
-    dashboard_paths = [path for path in paths if is_dashboard_file(path)]
+    dashboard_paths = [path for path in paths if is_dashboard_input(path)]
     if dashboard_paths:
         checks.append({
             "id": "hub-browser",
-            "command": "node tests/hub/browser.mjs",
-            "reason": count_reason(len(dashboard_paths), "of the dashboard"),
-            "expect": "exit status 0",
+            "command": hub_browser_command(head),
+            "reason": count_reason(len(dashboard_paths), "of the dashboard or its data"),
+            "expect": 'exit status 0, and the last line of the output holds "status":"pass"',
         })
 
     touched_packets = published_packets_of(paths)
@@ -278,9 +300,9 @@ def select_checks(changes, new_publications, base_ref, diff_from, head):
     return checks
 
 
-def classify_iteration(changes, line_counts, new_publications, base_ref, diff_from, head):
-    # changes: [(status, path)]，来自 diff_from..head
-    # line_counts: {path: (inserted_lines, deleted_lines)}
+def classify_iteration(changes, line_counts, new_publications, base_ref, head):
+    # changes: [(status, path)]，iteration 范围内属于这个 pull request 的改动
+    # line_counts: {path: (inserted_lines, deleted_lines)}，同一个范围的行数
     level = review_level(changes)
     return {
         "paths": [
@@ -294,7 +316,7 @@ def classify_iteration(changes, line_counts, new_publications, base_ref, diff_fr
         },
         "level": level,
         "reviewer": reviewer_settings(level),
-        "checks": select_checks(changes, new_publications, base_ref, diff_from, head),
+        "checks": select_checks(changes, new_publications, base_ref, head),
     }
 
 
@@ -366,9 +388,13 @@ def main():
         since = resolve_commit(arguments.since)
         git("merge-base", "--is-ancestor", since, head)
         diff_from = since
-        # 把 base 合并进来时，since..head 会带上 base 自己的改动；
-        # iteration 只保留属于这个 pull request 的 path
-        pull_request_paths = {path for _, path in pull_request_changes}
+        # iteration 保留 since..head 中属于这个 pull request 的 path：
+        # 在 head 上属于它的，以及在 since 上属于它、之后被删除或改回 base 状态的。
+        # 把 base 合并进来时带上的、只有 base 改过的 path 不在这两个集合之内
+        since_merge_base = git("merge-base", arguments.base, since).strip()
+        pull_request_paths = {path for _, path in pull_request_changes} | {
+            path for _, path in read_changes(since_merge_base, since)
+        }
         iteration_changes = [
             (status, path)
             for status, path in read_changes(since, head)
@@ -380,7 +406,6 @@ def main():
         read_line_counts(diff_from, head),
         pull_request["new_publications"],
         arguments.base,
-        diff_from,
         head,
     )
     result = {
