@@ -29,7 +29,18 @@ Briar & Barter stays outside the sprint: its preview is paused at the owner's re
 | Sound | Do the games make any sound, and which moments need one? | Whether an audio context exists, which actions request sound, a mute control; a list of the events per game that a sound layer would cover | `audio-designer` |
 | Touch, frames and motion | Does the game work on a phone, inside another page and for people who ask for less motion? | Text sizes and touch targets at 844 × 390 and 390 × 844 in three languages, lines that overflow, keyboard focus after one click inside a frame, behaviour with reduced motion | `gameplay-engineer` |
 | Words | Is the text short and complete in three languages? | Words per screen of the opening loop in en, ja and zh-Hans, missing or untranslated lines | `writer-localizer` |
-| Look | What should each game look like, now that the studies are rejected? | Waits for the owner: which existing games or pictures show the look the owner wants, and what in the rejected studies was wrong | `game-artist`, after the owner's direction |
+| Look | What should each game look like, now that the studies are rejected? | Three style options per game on one pick page, each with its palette, its contrast ratios and its detail budget; the owner picks by eye | `game-artist`, from the owner's direction below |
+
+## The owner's direction for the look, 16 December 2026
+
+"I would like to experience those games with strong sense of personal art style instead of always keeping a harmony, warmful design. Meanwhile, where to be delicate on details where to be pixel-like need balance in case we have no professional game art director and game master on all genres of games but only me so far."
+
+Two rules follow from it for every game:
+
+- **A personal style.** Each game takes one clear visual stance of its own and holds it everywhere. Harmony and warmth are choices a game may make; they are no longer the default.
+- **A detail budget.** Each game names at most two things that get delicate, careful drawing: the things a player looks at longest. Everything else is drawn in a plain, flat or pixel-like way on purpose. The budget keeps the work within what one owner and code-drawn art can hold to a consistent level.
+
+The options are recorded in `LOOK.md`. The owner's pick per game becomes the direction for that game's look cards.
 
 ## Method
 
