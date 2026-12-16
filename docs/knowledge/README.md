@@ -18,7 +18,7 @@ Evidence classes, from strongest to weakest for questions of taste and fun:
 |---|---|
 | Owner's direction | The owner's own words or pick, with the date. It weighs most on taste, and it is one voice among the ones the team listens to. |
 | Human session | What a real person did or said while playing, recorded by a person. |
-| Agent measurement | A number an agent measured on a build, with the commit and the command. |
+| Agent measurement | A number an agent measured on a build, with the commit and the command, or a usage reading of a working session, with the date and the record that holds it. |
 | Agent model | Arithmetic or a simulation outside the game. |
 | Desk research | A source that an agent read in full, named with its date. |
 | Team rule | A rule from `AGENTS.md`, `CLAUDE.md` or a policy document. |
