@@ -1,5 +1,6 @@
 import argparse
 import json
+from pathlib import PurePosixPath
 import shlex
 import subprocess
 
@@ -42,7 +43,9 @@ DASHBOARD_DATA_FILES = (
 # CLAUDE.md 的 "Running things here" 一节给出的 Playwright 安装位置
 PLAYWRIGHT_MODULE = "/opt/node-tools/node_modules/playwright"
 PUBLICATION_FOLDERS = ("development/", "design-studies/", "projects/", "data/")
-TOOL_FILES = ("CLAUDE.md", "AGENTS.md", ".gitignore")
+TOOL_FILES = (".gitignore",)
+# agent 的规则文件在任何目录之下都属于 tools，按文件名匹配
+TOOL_FILE_NAMES = ("CLAUDE.md", "AGENTS.md")
 TOOL_FOLDERS = ("scripts/", "templates/", ".claude/", "tests/")
 
 GAME_STARTER_FOLDER = "templates/game-starter/"
@@ -222,7 +225,12 @@ def path_level(path, code_owners):
         return "owner-reviewed"
     if path.startswith(PUBLICATION_FOLDERS) or is_dashboard_file(path):
         return "publication"
-    if path in TOOL_FILES or path.startswith(TOOL_FOLDERS) or not is_markdown(path):
+    if (
+        path in TOOL_FILES
+        or PurePosixPath(path).name in TOOL_FILE_NAMES
+        or path.startswith(TOOL_FOLDERS)
+        or not is_markdown(path)
+    ):
         return "tools"
     return "records"
 
@@ -254,16 +262,6 @@ def count_reason(count, description):
     return f"{count} {noun} {description} changed in the iteration"
 
 
-def markdown_list_command(changes):
-    # 输出 iteration 中新增或修改的 Markdown 文件，每行一个 path；没有这样的文件时不输出任何内容
-    markdown_paths = [
-        path for status, path in changes if status in ("A", "M") and is_markdown(path)
-    ]
-    if not markdown_paths:
-        return "true"
-    return shlex.join(["printf", "%s\\n", *markdown_paths])
-
-
 def hub_browser_command(head):
     # tests/hub/browser.mjs 要求 evidence 目录尚不存在，目录名包含 head commit 与运行时刻
     return (
@@ -277,35 +275,61 @@ def hub_browser_command(head):
     )
 
 
+def scaffold_command(head):
+    # 每次运行把 clone 与 export 写入一个新目录，目录名由运行时刻与 shell 的 process id 组成
+    return (
+        "mkdir -p .scratch && "
+        f'scaffold=".scratch/scaffold-{head[:12]}-$(date +%Y%m%dT%H%M%S)-$$" '
+        '&& git clone . "$scaffold" && cd "$scaffold" '
+        f"&& git checkout -b scope-review-game {head} "
+        "&& scripts/new-game.sh scope-review-game "
+        "&& (cd scope-review-game && npm install && npm run check) "
+        "&& git add scope-review-game && git commit -m 'Scaffold scope-review-game' "
+        "&& scripts/export-development.sh scope-review-game scope-review-game .scratch/export"
+    )
+
+
 def select_checks(changes, new_publications, base_ref, head):
     # changes 是 iteration 的改动；new_publications 来自整个 pull request
+    # 一个 check 是 kind "command"，带有固定的 command；或者是 kind "procedure"，带有 steps 与 paths。
+    # pull request 中的 path 只出现在 paths 之中，作为数据交给 reviewer，从不进入 command
     paths = [path for _, path in changes]
     checks = [
         {
             "id": "release-gate-tests",
+            "kind": "command",
             "command": "python3 -m unittest discover -s tests -p 'test_release_gate.py'",
             "reason": "runs for every review",
             "expect": "the last line is OK",
         },
         {
             "id": "validate-release",
-            "command": f"python3 scripts/validate-release.py --base-ref {base_ref}",
+            "kind": "command",
+            "command": f"python3 scripts/validate-release.py --base-ref {shlex.quote(base_ref)}",
             "reason": "runs for every review",
             "expect": "exit status 0",
         },
         {
             "id": "sync-dashboard",
+            "kind": "command",
             "command": 'python3 scripts/sync-dashboard.py && test -z "$(git status --porcelain)"',
             "reason": "runs for every review",
             "expect": "exit status 0: the generated dashboard data equals the committed data",
         },
         {
             "id": "markdown-links",
-            "command": markdown_list_command(changes),
+            "kind": "procedure",
+            "steps": [
+                "Open each Markdown file in paths at the head commit.",
+                "Follow every relative link in it to the path that the link names.",
+            ],
+            "paths": [
+                path for status, path in changes if status in ("A", "M") and is_markdown(path)
+            ],
             "reason": "runs for every review",
             "expect": (
-                "every relative link in each listed file leads to a path "
-                f"that exists at {head}; a list without entries passes"
+                f"every relative link leads to a path that exists at {head}; "
+                "a procedure with an empty paths list passes"
             ),
         },
     ]
@@ -314,6 +338,7 @@ def select_checks(changes, new_publications, base_ref, head):
     if starter_paths:
         checks.append({
             "id": "game-starter-check",
+            "kind": "command",
             "command": "cd templates/game-starter && npm ci && npm run check",
             "reason": count_reason(len(starter_paths), "under templates/game-starter/"),
             "expect": "exit status 0",
@@ -323,18 +348,11 @@ def select_checks(changes, new_publications, base_ref, head):
     if scaffold_paths:
         checks.append({
             "id": "scaffold-and-export",
-            "command": (
-                f"git clone . .scratch/scaffold-{head[:12]} && cd .scratch/scaffold-{head[:12]} "
-                f"&& git checkout -b scope-review-game {head} "
-                "&& scripts/new-game.sh scope-review-game "
-                "&& (cd scope-review-game && npm install && npm run check) "
-                "&& git add scope-review-game && git commit -m 'Scaffold scope-review-game' "
-                "&& scripts/export-development.sh scope-review-game scope-review-game "
-                f"../scaffold-export-{head[:12]}"
-            ),
+            "kind": "command",
+            "command": scaffold_command(head),
             "reason": ", ".join(scaffold_paths) + " changed in the iteration",
             "expect": (
-                "exit status 0, and the export folder holds "
+                "exit status 0, and .scratch/export inside the new scaffold folder holds "
                 "development/scope-review-game/<version>/ and its build manifest"
             ),
         })
@@ -346,6 +364,7 @@ def select_checks(changes, new_publications, base_ref, head):
     if python_paths:
         checks.append({
             "id": "python-unit-tests",
+            "kind": "command",
             "command": "python3 -m unittest discover -s tests -p 'test_*.py'",
             "reason": count_reason(len(python_paths), "of Python under scripts/ or tests/"),
             "expect": "the last line is OK",
@@ -355,6 +374,7 @@ def select_checks(changes, new_publications, base_ref, head):
     if dashboard_paths:
         checks.append({
             "id": "hub-browser",
+            "kind": "command",
             "command": hub_browser_command(head),
             "reason": count_reason(len(dashboard_paths), "of the dashboard or its data"),
             "expect": 'exit status 0, and the last line of the output holds "status":"pass"',
@@ -367,13 +387,19 @@ def select_checks(changes, new_publications, base_ref, head):
             continue
         checks.append({
             "id": f"publication:{publication}",
-            "command": (
-                f"rebuild {publication} from the source commit that its build manifest names "
-                "into a new folder under .scratch/, compare the sha256 of every file with the "
-                "build manifest, then serve the repository root with "
-                f"`python3 -m http.server 8120` and play http://localhost:8120/{publication}"
-            ),
-            "reason": f"the pull request adds {publication} and the iteration changed it",
+            "kind": "procedure",
+            "steps": [
+                "Read the build manifest of the publication in paths, and rebuild the "
+                "publication from the source commit that the manifest names into a new "
+                "folder under .scratch/.",
+                "Compare the sha256 of every published file and of every rebuilt file with "
+                "the build manifest.",
+                "Serve the repository root with python3 -m http.server 8120, open "
+                "http://localhost:8120/ followed by the path of the publication, then start, "
+                "play and restart the build.",
+            ],
+            "paths": [publication],
+            "reason": "the pull request adds the publication in paths and the iteration changed it",
             "expect": (
                 "every hash equals the build manifest, and the build starts, plays and "
                 "restarts from its sub-path without a console error"

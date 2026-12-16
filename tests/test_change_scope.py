@@ -187,6 +187,13 @@ class LevelTests(unittest.TestCase):
                      "docs/games/small-hours/tasks.json"):
             self.assertEqual(scope.path_level(path, OWNERS), "tools", path)
 
+    def test_agent_instruction_files_are_tools_at_every_depth(self):
+        for path in ("docs/games/AGENTS.md", "docs/games/CLAUDE.md",
+                     "docs/handover/notes/AGENTS.md", "docs/hub/CLAUDE.md"):
+            self.assertEqual(scope.path_level(path, OWNERS), "tools", path)
+        for path in ("docs/games/MY-AGENTS.md", "docs/games/CLAUDE.md.md"):
+            self.assertEqual(scope.path_level(path, OWNERS), "records", path)
+
     def test_publication(self):
         for path in ("development/demo/0.2.0/index.html", "design-studies/board/board.html",
                      "projects/demo/index.html", "data/source-manifest.json",
@@ -276,16 +283,49 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(check_ids([("M", "docs/TEAM.md")]), ALWAYS_SELECTED)
         self.assertEqual(check_ids([]), ALWAYS_SELECTED)
 
-    def test_every_check_carries_command_reason_and_expectation(self):
+    def test_every_check_is_a_command_or_a_procedure(self):
         changes = [("M", "templates/game-starter/src/rules.js"), ("M", "scripts/new-game.sh"),
-                   ("M", "scripts/sync-dashboard.py"), ("M", "app.js"),
+                   ("M", "scripts/sync-dashboard.py"), ("M", "app.js"), ("M", "docs/TEAM.md"),
                    ("A", "development/demo/0.2.0/index.html")]
         checks = scope.select_checks(changes, ["development/demo/0.2.0/"], "origin/main", "bbbb")
         self.assertEqual(len(checks), 9)
+        kinds = {}
         for check in checks:
-            self.assertEqual(sorted(check), ["command", "expect", "id", "reason"])
-            for value in check.values():
-                self.assertTrue(value.strip())
+            kinds[check["id"]] = check["kind"]
+            if check["kind"] == "command":
+                self.assertEqual(sorted(check), ["command", "expect", "id", "kind", "reason"])
+                self.assertTrue(check["command"].strip())
+            else:
+                self.assertEqual(check["kind"], "procedure")
+                self.assertEqual(
+                    sorted(check), ["expect", "id", "kind", "paths", "reason", "steps"])
+                self.assertTrue(check["steps"])
+                for step in check["steps"]:
+                    self.assertTrue(step.strip())
+                self.assertTrue(check["paths"])
+            self.assertTrue(check["reason"].strip())
+            self.assertTrue(check["expect"].strip())
+        self.assertEqual(
+            [check_id for check_id, kind in kinds.items() if kind == "procedure"],
+            ["markdown-links", "publication:development/demo/0.2.0/"],
+        )
+
+    def test_no_command_holds_text_from_a_pull_request_path(self):
+        hostile = "$(touch pwn)`id`;rm x y"
+        publication = f"development/{hostile}/0.1.0/"
+        markdown = f"docs/{hostile}.md"
+        changes = [("A", f"{publication}index.html"), ("M", markdown),
+                   ("M", "templates/game-starter/src/rules.js"), ("M", "scripts/new-game.sh"),
+                   ("M", "scripts/sync-dashboard.py"), ("M", "app.js")]
+        checks = {check["id"]: check for check in scope.select_checks(
+            changes, [publication], "origin/main", "bbbb")}
+        self.assertEqual(checks["markdown-links"]["paths"], [markdown])
+        self.assertEqual(checks[f"publication:{publication}"]["paths"], [publication])
+        for check in checks.values():
+            text = json.dumps({key: value for key, value in check.items()
+                               if key not in ("id", "paths")})
+            for part in ("touch pwn", "`id`", ";rm x", "x y", hostile):
+                self.assertNotIn(part, text, check["id"])
 
     def test_validate_release_names_the_base(self):
         checks = {check["id"]: check for check in scope.select_checks(
@@ -293,23 +333,21 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(checks["validate-release"]["command"],
                          "python3 scripts/validate-release.py --base-ref origin/master")
 
+    def markdown_links(self, changes):
+        checks = {check["id"]: check for check in scope.select_checks(
+            changes, [], "origin/main", "bbbb")}
+        return checks["markdown-links"]
+
     def test_markdown_links_lists_the_added_and_modified_markdown_of_the_iteration(self):
         changes = [("M", "docs/TEAM.md"), ("A", "docs/hub/new note.md"), ("D", "docs/old.md"),
                    ("M", "app.js"), ("A", ".claude/skills/pr-review/SKILL.md")]
-        command = scope.markdown_list_command(changes)
-        listed = subprocess.run(
-            ["bash", "-c", command], check=True, capture_output=True, text=True
-        ).stdout.splitlines()
         self.assertEqual(
-            listed, ["docs/TEAM.md", "docs/hub/new note.md", ".claude/skills/pr-review/SKILL.md"])
+            self.markdown_links(changes)["paths"],
+            ["docs/TEAM.md", "docs/hub/new note.md", ".claude/skills/pr-review/SKILL.md"])
 
     def test_markdown_links_lists_nothing_for_an_iteration_without_markdown(self):
         for changes in ([], [("M", "app.js")], [("D", "docs/old.md")]):
-            command = scope.markdown_list_command(changes)
-            listed = subprocess.run(
-                ["bash", "-c", command], check=True, capture_output=True, text=True
-            ).stdout
-            self.assertEqual(listed, "", changes)
+            self.assertEqual(self.markdown_links(changes)["paths"], [], changes)
 
     def test_game_starter_check(self):
         self.assertIn("game-starter-check", check_ids([("M", "templates/game-starter/src/rules.js")]))
@@ -320,6 +358,16 @@ class CheckTests(unittest.TestCase):
                      "scripts/write-build-manifest.py"):
             self.assertIn("scaffold-and-export", check_ids([("M", path)]), path)
         self.assertNotIn("scaffold-and-export", check_ids([("M", "scripts/sync-dashboard.py")]))
+
+    def test_scaffold_and_export_names_a_new_folder_for_each_run(self):
+        checks = {check["id"]: check for check in scope.select_checks(
+            [("M", "scripts/new-game.sh")], [], "origin/main", "0123456789abcdef0123")}
+        command = checks["scaffold-and-export"]["command"]
+        # 目录名在运行时由时刻与 process id 组成，clone 与 export 都写入这个目录
+        self.assertTrue(command.startswith(
+            'mkdir -p .scratch && scaffold=".scratch/scaffold-0123456789ab-'
+            '$(date +%Y%m%dT%H%M%S)-$$" && git clone . "$scaffold" && cd "$scaffold" '))
+        self.assertNotIn("../", command)
 
     def test_python_unit_tests(self):
         for path in ("scripts/classify-change-scope.py", "tests/test_change_scope.py"):
@@ -758,11 +806,7 @@ class SyntheticRepositoryTests(unittest.TestCase):
             {"files": 1, "inserted_lines": 1, "deleted_lines": 0},
         )
         checks = {check["id"]: check for check in result["iteration"]["checks"]}
-        listed = subprocess.run(
-            ["bash", "-c", checks["markdown-links"]["command"]],
-            cwd=self.root, check=True, capture_output=True, text=True,
-        ).stdout.splitlines()
-        self.assertEqual(listed, ["docs/note.md"])
+        self.assertEqual(checks["markdown-links"]["paths"], ["docs/note.md"])
         self.assertNotIn("hub-browser", checks)
 
     def test_a_since_commit_outside_the_history_of_the_head_stops_the_script(self):
