@@ -1,0 +1,148 @@
+# IndiaGames
+
+@AGENTS.md
+
+`AGENTS.md` (imported above) holds the owner's rules for every agent in this repository. Every rule in it is mandatory. Read it at the start of a session and again each time the owner mentions it.
+
+IndiaGames is an indie game side project owned by PaperStrange: five browser games in development, a public dashboard and a human-gated release workflow. A Codex agent team built it between 5 October and 3 December 2026 as an internal "GameJam" prototyping effort. Claude took over on 4 December 2026.
+
+The owner's current goal is Global Game Jam 2027: a new game from a surprise theme in 48 hours. The owner is a solo developer working with this agent team, and the game runs in the browser. `docs/ggj-2027/README.md` holds the jam facts and the steps up to the jam, `docs/ggj-2027/RESEARCH.md` the study of the jam (site award winners, entry statistics, AI rules, demos to play), and `docs/ggj-2027/PLAYBOOK.md` the 48 hours.
+
+**Read a game's handover before working on that game.** The previous team left one standalone prompt per game. It is the source of truth for identities, commands, invariants and open questions.
+
+## Where the handovers are
+
+| What | Where |
+|---|---|
+| Index and the five standalone prompts | `docs/handover/README.md`, `docs/handover/<game-id>.md` on `main` (newest section first; older sections are dated history) |
+| Takeover record of 4 December 2026 | `docs/handover/takeover-2026-12-04.md` |
+| Owner's requests, what exists, what is open | `docs/hub/requirements-and-evidence.md` |
+| Team rules and roles | `docs/TEAM.md` |
+| Release rules | `docs/RELEASE-POLICY.md`; publication record `docs/PUBLISHING.md` |
+| Latest coordinator state | `docs/distinct-worlds-2026-12-03/` (`PLAN.md`, `RESTART.md`, `HUMAN-HANDOFF.md`) |
+| What the owner still has to arrange | `docs/next-iteration-2026-12-02/session-pack/OWNER-TODO.md` |
+| Per-game task cards | `docs/games/<game>/TODO.md` and `tasks.json` (118 cards, 74 done on 2026-12-03) |
+| Per-game research, decisions, checkpoints | `docs/gamejam/` **on each game branch** (dated folders; `next-iteration-2026-12-02/` holds the latest decision and observation guides) |
+| Notebook's separate private product | `HANDOVER.md` at the root of `toms_notebook` |
+| Briar & Barter | `shopkeeper-wilderness-rpg/docs/` on its branch (`PLAN.md`, `CONTRACT.md`, `VERIFICATION.md`, `PLAYTEST.md`) |
+
+The older prompts mention `/workspace/...` paths, private evidence archives and a "Codex allowance". These belonged to the previous environment. This environment works from the committed records.
+
+## Branches
+
+| Branch | Holds |
+|---|---|
+| `main` | The public display, served by GitHub Pages at paperstrange.github.io/IndiaGames: dashboard (`index.html`, `app.js`, `styles.css`, `data/`), versioned playable exports (`development/<game-id>/<version>/`), design studies, project overviews (`projects/`), templates, shared docs. Game source lives on the game branches. |
+| `master` | Release-candidate staging (`release-candidates/<game-id>/<version>/`) and older prototype history. Never merge it wholesale. |
+| `memorable-moments-game` | Small Hours: source in `memorable-moments-game/play/` |
+| `vivid-2.5d-photo-game` | Vivid / Keeper's Frame: `vivid-2.5d-photo-game/play/` (Vite + three.js) |
+| `the-thirteenth-bell` | The Thirteenth Bell: repository root (`index.html`, `js/`, `css/`) |
+| `toms_notebook` | Tom's Notebook / Margin Garden: `game/` only (TypeScript + Vite). Everything else on that branch is the private notebook product: leave it untouched. |
+| `shopkeeper-wilderness-rpg` | Briar & Barter: `shopkeeper-wilderness-rpg/`. Private prototype, preview stopped at the owner's request, English only. |
+
+One game per branch. To read another branch: `git fetch origin <branch>`, then `git show origin/<branch>:<path>`. The games' browser tests record the commit they ran on, so run them from a checkout made with `git worktree add --detach .scratch/<name> origin/<branch>`.
+
+## Naming
+
+These rules come from the names already in the repository. New work follows them.
+
+| Thing | Rule | Examples |
+|---|---|---|
+| Game id | kebab-case. The same id names the game's folder, `development/<game-id>/`, `docs/games/`, `docs/handover/<game-id>.md` and its build manifest. | `thirteenth-bell`, `keepers-frame` |
+| Game branch | The game's name in kebab-case, one game per branch. Existing branches keep their names. | `the-thirteenth-bell` |
+| Working branch for a pull request | `<type>/<topic>-<YYYY-MM-DD>`. Types in use: `hub`, `design`, `fix`, `plan`, `checkpoint`, `research`, `release`, `governance`, `review`; `staging/<game-id>-<version>-<YYYY-MM-DD>` for pull requests to `master`. | `design/distinct-worlds-bell-2026-12-03` |
+| Pull request title | One sentence that starts with a verb and states the outcome. | "Publish visual state boards for all four games" |
+| Commit subject | One sentence that starts with a verb and states what the commit does. | "Plan distinct UI and art slices with a traceable resource catalog" |
+| Version | `MAJOR.MINOR.PATCH`. A changed byte in a published build takes a new version. | `0.4.0` |
+| Task card id | Two letters for the game and a number. | `SH-31`, `KF-38`, `TB-30`, `TN-19` |
+| Locale code | `en`, `ja`, `zh-Hans` | |
+| Source file | kebab-case. Unit tests end in `.test.mjs` (or `.test.js`, `.test.ts`, `.test.cjs` to match the game). Browser suites are named `browser.mjs`, `<topic>-browser.mjs` or `<topic>-journey.cjs`. Scripts are kebab-case; Python tests are `test_<topic>.py`. | `play-scene.js`, `rules.test.mjs`, `sync-dashboard.py` |
+| Code identifier | English. `camelCase` for functions and variables, `PascalCase` for classes, `UPPER_SNAKE_CASE` for module constants. A duration or size carries its unit in the name. | `shadeSpawnDelay`, `PlayScene`, `TUNING`, `secondsLeft` |
+| Content and save identifier | Stable, lower-case, independent of any translated label. A storage key is `<game-id>:v<N>`. | `keepers-frame:v1` |
+| Code comment | Chinese, with technical terms and identifiers in English, and only where the code needs one (`AGENTS.md`). Comments in the existing games stay as they are. | |
+| Document folder | `docs/<topic>-<YYYY-MM-DD>/` for a dated iteration, `docs/<topic>/` for standing material. | `docs/distinct-worlds-2026-12-03/`, `docs/hub/` |
+| Document file | Upper-case names for standing records; lower-case kebab-case with the game id or date for handover files. | `README.md`, `PLAN.md`, `RESTART.md`, `CHECKPOINT.md`, `DESIGN.md`, `docs/handover/small-hours.md` |
+| Agent and skill | kebab-case, named after the role or the action. | `gameplay-engineer`, `playtest` |
+
+## How work flows
+
+1. **Change a game on its own branch.** Commit in small steps, push normally, then confirm the remote commit. Force-pushing, resetting a shared branch and editing published bytes are forbidden.
+2. **Independent review** of the exact diff and export before anything goes public (`independent-reviewer` agent; Codex also reviews pull requests on this repository automatically).
+3. **Publish a development preview**: a new immutable `development/<game-id>/<version>/` on `main`, through a pull request, with its build manifest (file hashes, source commit).
+4. **Update the records together**: the game's `docs/games/<game>/tasks.json` and `TODO.md`, `data/source-manifest.json` and `data/hub-presentation.json` where they name the build, then `python3 scripts/sync-dashboard.py`, and a short dated section at the top of the game's `docs/handover/<game-id>.md`. Earlier sections stay as history.
+5. **Verify the deployment** after the merge. Deployment evidence is a readback of the Pages URL: the served bytes match the merged commit and the game plays there.
+6. **Official release** is a separate, human-gated path: candidate packet on `master` → six predeclared human sessions per cohort on that exact build → approval by an independent human → selective promotion to `main` (`releases/`, `data/releases.json`) → the workflow tags and publishes. The project has no official release, and `data/releases.json` lists none. Human evidence and approvals are written by humans only.
+
+Checks on `main`: `python3 -m unittest discover -s tests -p 'test_release_gate.py'` and `python3 scripts/validate-release.py --base-ref origin/main` (CI runs both); `tests/hub/browser.mjs` for the dashboard. Preview the hub with `python3 -m http.server 8120`.
+
+## Pull requests to `main`
+
+`main` is the final version on public display: GitHub Pages serves every file on it. The owner's instruction is to have the whole workflow fully in mind each time a pull request to `main` is created. Each time, before creating one:
+
+1. Read again, in full: `docs/RELEASE-POLICY.md`, `docs/PUBLISHING.md`, `docs/TEAM.md`, `docs/handover/README.md`, the handover of every game the change touches, and this file.
+2. Sort every changed path into one of two groups. The routine-hub group is exactly `index.html`, `app.js`, `styles.css`, `assets/hub/**`, `data/hub-presentation.json`, `tests/hub/**`, `docs/hub/**`, `README.md` and `docs/PUBLISHING.md`. Every other path is governed and needs the owner's approval. Paths in `.github/CODEOWNERS` need the owner's own review. One governed path makes the whole pull request governed.
+3. Confirm that published bytes are untouched: every existing `development/<game-id>/<version>/`, `release-candidates/`, `releases/` and design-study packet is byte-identical to `origin/main`.
+4. Read every added file as a member of the public would. It will be served publicly. Private notes, participant details, intermediate results and half-finished text stay out.
+5. Run the checks on the exact commit: the two `main` checks above, `tests/hub/browser.mjs` when the dashboard changed, and each touched game's own checks.
+6. Have `independent-reviewer` review that exact commit, and resolve its findings until the verdict is "ready".
+7. Name the branch and the pull request by the Naming rules. The description states what was run, the evidence class of each result, and what remains for humans.
+8. The owner merges. After the merge, verify the deployment as `docs/PUBLISHING.md` describes, and report "merged" until that readback has succeeded.
+
+## Standing instructions from the owner
+
+- **Three languages for anything released**: English, Japanese and Simplified Chinese, on desktop web, phones and tablets. Agent-written ja and zh-Hans text is a draft until a fluent person reviews it. An incomplete game is deferred.
+- **Evidence classes stay labelled.** Agent play is recorded as "automated demo QA": it shows that a build runs and a known route completes. Human sessions are the only evidence of fun, comprehension or retention. Source-only, partial, completed-unit, agent and human evidence each keep their label. Participants, results and approvals come from real people only.
+- **Three product questions for every game**: why would someone play it, why this over the alternatives, what distinctive experience does it offer. The answers are hypotheses until real players test them.
+- **Website first.** Other devices and platforms follow observed need.
+- **One game per branch, backups kept.** Old exports, candidates and study packets stay byte-for-byte.
+- **Dates come from the owner.** The 20 November 2026 release target passed with no release, and no new date has been agreed.
+- **Paused by the owner, to be restarted only at the owner's request**: the legacy candidate URL repair, the Briar & Barter preview server, inviting an additional code owner.
+- **Low allowance**: when the owner says remaining usage is low, stop new work at a safe boundary and leave a restart checkpoint (what is done, what is unchecked, branch and commit state, exact next steps). `/checkpoint` does this.
+- **Audio claims need a human ear.** Third-party assets need a recorded source and licence before they enter the repository.
+- **Original designs only.** Recreating a specific existing game is forbidden.
+
+## What is open (as of 2026-12-04)
+
+- **Human work, all unbooked**: recorded sessions on current builds (none so far); fluent language review; physical-device checks; an independent release reviewer. 20 task cards are `blocked_human`.
+- **Per game**: one "evidence-led UI and art slice" card is active for each of the four dashboard games (SH-31, KF-38, TB-30, TN-19). Bell has a playable 0.4.0 with the new town presentation. The other three have scripted visual studies awaiting the owner's adopt / revise / reject. The next gameplay change per game stays unselected until a first human observation arrives.
+- **Research cards still open**: SH-02, KF-02, TB-02, TN-12.
+- **Admin**: `main` and `master` are unprotected (issue #2); draft PR #17 ("Draft: qualify four games with exact language and physical-device evidence") is unadopted; issues #22–#31 are open.
+- **Jam** (2026-12-14): rehearsal 1 runs on the pitch "With Interest", game id `with-interest` (`docs/ggj-2027/REHEARSAL-1.md`); the owner has still to choose a jam site and read its rule on AI tools; the starter is to gain two players at one device before the second rehearsal.
+
+## Running things here
+
+All five games' unit suites passed on 2026-12-04 with Node 22 (Small Hours 28, Vivid 74, Bell 35, Notebook 7, Briar & Barter 24), both Vite builds succeed, and one browser suite per game passed. The handovers give each game's commands. This environment adds the following:
+
+- Playwright 1.63.0 is preinstalled at `/opt/node-tools/node_modules/playwright`, with Chromium at the path printed by `node -e "console.log(require('playwright').chromium.executablePath())"`. A project that lists Playwright in `package.json` pins that same version.
+- The existing suites take those paths through different variables: Bell `PLAYWRIGHT_MODULE` + `CHROME_BIN`; Small Hours `PLAYWRIGHT_PATH` + `CHROMIUM_PATH`; Vivid `CHROMIUM_PATH`; Briar `PLAYWRIGHT_MODULE` + `CHROMIUM_PATH`; Notebook `NOTEBOOK_PLAYWRIGHT_MODULE` (give it `.../playwright/index.mjs`) + `NOTEBOOK_CHROMIUM_EXECUTABLE`.
+- CI for Bell and Notebook pins Node 24. Briar's `npm test` uses a Node 24 flag; on Node 22 run `node --test tests/*.test.mjs`.
+- Intermediate results (worktrees, evidence folders, helper scripts, exports) go under `.scratch/` at the repository root, which is git-ignored. Each evidence run takes a new folder, because the suites keep existing ones.
+- globalgamejam.org answers automated requests from this environment with HTTP 403.
+
+## Starting a new game
+
+`templates/game-demo/` holds the design prompts. `templates/game-starter/` is a playable starting point built on Phaser, Tone.js, i18next and Vite, with three languages, unit tests and browser checks that use real key and touch events. On a new branch named after the game:
+
+```sh
+scripts/new-game.sh <slug>          # copies the starter to <slug>/ and lists the places to edit by hand
+cd <slug> && npm install && npm run check
+```
+
+`scripts/export-development.sh <game-folder> <game-id> <output-root>` runs the game's checks and writes `development/<game-id>/<version>/` with a build manifest in the existing format. A new game joins the dashboard the way Briar & Barter did: an overview under `projects/<game-id>/`, an entry in `additional_projects` in `data/source-manifest.json`, and a handover in `docs/handover/`.
+
+## The team
+
+The main session is the **lead / coordinator**. It reads the handover, plans a bounded iteration, assigns each file to one agent, launches agents in parallel, integrates and verifies. Agents live in `.claude/agents/` and map onto the roles in `docs/TEAM.md`:
+
+| Agent | Role in `docs/TEAM.md` | Use it for |
+|---|---|---|
+| `game-designer` | Research / design lead | Concept, the three product questions, competitor learning, scope, tuning |
+| `gameplay-engineer` | Systems engineer, per-game integrator | Rules, state, input, tests, defect repairs on a game branch |
+| `game-artist` | Artist / interaction designer | Visual states, composition, feedback, accessible equivalents, asset records |
+| `audio-designer` | (new role) | Sound and music as code; the owner approves by ear |
+| `writer-localizer` | Narrative / content designer | On-screen text, stable content ids, en / ja / zh-Hans drafts |
+| `playtester` | QA / playtest lead | First-time play in a real browser; the packet for a human session |
+| `independent-reviewer` | Independent reviewer | Read-only review of the exact diff, export and claims before a merge |
+| `release-integrator` | Release and dashboard integrator | Versioned export, dashboard and handover updates, publication check, candidate staging |
+
+Skills: `/jam-kickoff <theme>` starts a new game from a brief, `/playtest <game>` checks and cold-plays a build, `/jam-ship <game>` publishes a development preview and prepares a jam submission, `/checkpoint` writes a restart checkpoint and updates the handover.

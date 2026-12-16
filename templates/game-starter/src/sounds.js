@@ -1,0 +1,110 @@
+import * as Tone from 'tone';
+
+// 全部声音与音乐，用 Tone.js 合成，项目里没有音频文件。
+// 规则代码只调用 playSound(name)。音量单位是 dB。
+// 同一帧里可能触发多次的声音使用 PolySynth。
+const MUSIC = {
+  bpm: 112,
+  bass: ['C2', null, null, 'C2', null, null, 'G1', null, 'A#1', null, null, 'A#1', null, 'G1', null, null],
+  hat: [null, null, 'x', null, null, null, 'x', null, null, null, 'x', null, null, 'x', 'x', null],
+};
+
+const PICKUP_NOTES = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6'];
+
+let instruments;
+
+function createInstruments() {
+  const blip = new Tone.PolySynth(Tone.Synth, {
+    oscillator: { type: 'triangle' },
+    envelope: { attack: 0.005, decay: 0.09, sustain: 0, release: 0.06 },
+  }).toDestination();
+  blip.volume.value = -12;
+
+  const thump = new Tone.PolySynth(Tone.MembraneSynth, {
+    pitchDecay: 0.04,
+    octaves: 5,
+    envelope: { attack: 0.001, decay: 0.22, sustain: 0, release: 0.1 },
+  }).toDestination();
+  thump.volume.value = -8;
+
+  const buzz = new Tone.PolySynth(Tone.Synth, {
+    oscillator: { type: 'sawtooth' },
+    envelope: { attack: 0.005, decay: 0.18, sustain: 0, release: 0.08 },
+  }).toDestination();
+  buzz.volume.value = -14;
+
+  const whoosh = new Tone.NoiseSynth({
+    noise: { type: 'pink' },
+    envelope: { attack: 0.002, decay: 0.12, sustain: 0, release: 0.03 },
+  }).toDestination();
+  whoosh.volume.value = -16;
+
+  const bass = new Tone.MonoSynth({
+    oscillator: { type: 'square' },
+    filter: { Q: 1, type: 'lowpass', rolloff: -24 },
+    envelope: { attack: 0.01, decay: 0.15, sustain: 0.2, release: 0.1 },
+    filterEnvelope: { attack: 0.01, decay: 0.1, sustain: 0.2, release: 0.1, baseFrequency: 120, octaves: 2.5 },
+  }).toDestination();
+  bass.volume.value = -22;
+
+  const hat = new Tone.NoiseSynth({
+    noise: { type: 'white' },
+    envelope: { attack: 0.001, decay: 0.03, sustain: 0, release: 0.01 },
+  }).toDestination();
+  hat.volume.value = -32;
+
+  return { blip, thump, buzz, whoosh, bass, hat };
+}
+
+const SOUNDS = {
+  start: (now) => {
+    instruments.blip.triggerAttackRelease('C5', '16n', now);
+    instruments.blip.triggerAttackRelease('G5', '16n', now + 0.09);
+  },
+  // combo 越高，音高越高
+  pickup: (now, combo) => {
+    const note = PICKUP_NOTES[Math.min(PICKUP_NOTES.length - 1, combo - 1)];
+    instruments.blip.triggerAttackRelease(note, '32n', now);
+  },
+  dash: (now) => instruments.whoosh.triggerAttackRelease('16n', now),
+  smash: (now) => {
+    instruments.thump.triggerAttackRelease('C2', '8n', now);
+    instruments.blip.triggerAttackRelease('C6', '32n', now);
+  },
+  hurt: (now) => {
+    instruments.buzz.triggerAttackRelease('A2', '8n', now);
+    instruments.buzz.triggerAttackRelease('E2', '8n', now + 0.12);
+  },
+  over: (now) => {
+    instruments.blip.triggerAttackRelease('G4', '8n', now);
+    instruments.blip.triggerAttackRelease('E4', '8n', now + 0.16);
+    instruments.blip.triggerAttackRelease('C4', '4n', now + 0.32);
+  },
+};
+
+// 浏览器只允许在用户手势里启动 AudioContext，所以由标题画面的第一次输入调用
+export async function startAudio() {
+  if (instruments) return;
+  await Tone.start();
+  instruments = createInstruments();
+  const transport = Tone.getTransport();
+  transport.bpm.value = MUSIC.bpm;
+  new Tone.Sequence((time, note) => instruments.bass.triggerAttackRelease(note, '16n', time), MUSIC.bass, '16n').start(0);
+  new Tone.Sequence((time) => instruments.hat.triggerAttackRelease('32n', time), MUSIC.hat, '16n').start(0);
+  transport.start();
+}
+
+export function playSound(name, detail) {
+  SOUNDS[name](Tone.now(), detail);
+}
+
+// 静音状态保存在 Tone 的 destination 上，startAudio 之前就可以读取与切换
+export function isMuted() {
+  return Tone.getDestination().mute;
+}
+
+export function toggleMuted() {
+  const destination = Tone.getDestination();
+  destination.mute = !destination.mute;
+  return destination.mute;
+}

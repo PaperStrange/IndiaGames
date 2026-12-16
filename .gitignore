@@ -142,3 +142,6 @@ node_modules/
 test-results/
 playwright-report/
 playtest-private/
+
+# Intermediate results of agent sessions (AGENTS.md: nothing goes under /tmp)
+.scratch/

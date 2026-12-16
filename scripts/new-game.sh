@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# 从 templates/game-starter 复制出一个新游戏，放在仓库根目录的 <slug>/ 下。
+# 只在名称与 slug 完全相同的 branch 上运行：一个 branch 只存放一个游戏，branch 以游戏命名。
+# 用法: scripts/new-game.sh <slug>
+#   例: scripts/new-game.sh lantern-on-loan
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+slug="${1:?usage: scripts/new-game.sh <slug>}"
+destination="$root/$slug"
+
+if [[ ! "$slug" =~ ^[a-z][a-z0-9]*(-[a-z0-9]+)*$ ]]; then
+  echo "slug must be kebab-case: lowercase letters, digits and single dashes, e.g. lantern-on-loan" >&2
+  exit 1
+fi
+if [[ -e "$destination" ]]; then
+  echo "$destination already exists" >&2
+  exit 1
+fi
+# detached HEAD 时 git branch --show-current 输出为空字符串
+branch="$(git -C "$root" branch --show-current)"
+if [[ "$branch" != "$slug" ]]; then
+  if [[ -z "$branch" ]]; then
+    checked_out="a detached HEAD"
+  else
+    checked_out="branch '$branch'"
+  fi
+  echo "this is $checked_out: scripts/new-game.sh $slug runs only on the branch named '$slug' (git switch -c $slug)" >&2
+  exit 1
+fi
+
+cp -R "$root/templates/game-starter" "$destination"
+rm -rf "$destination/node_modules" "$destination/dist"
+
+cat <<NEXT
+Created $destination
+
+Edit these by hand:
+  $slug/package.json      "name": "$slug"
+  $slug/index.html        <title>, and the aria-label of <div id="game">, which names the sample game's controls
+  $slug/src/locales.js    the "title" text in en, ja and zh-Hans
+  $slug/DESIGN.md         the design record
+  $slug/README.md         it describes the starter and its sample game; rewrite it for this game
+
+Then:
+  cd $slug && npm install && npm run check
+NEXT
