@@ -47,7 +47,7 @@ def check_ids(changes, new_publications=()):
 
 
 def classify_pull_request(changes, existing_packets=()):
-    # 每个 path 记 3 行新增、1 行删除
+    # 每个 path 计为 3 行新增、1 行删除
     line_counts = {path: (3, 1) for _, path in changes}
     return scope.classify_pull_request(changes, line_counts, set(existing_packets), OWNERS)
 
@@ -456,7 +456,7 @@ FIXTURE_CODE_OWNERS = (
 
 
 class SyntheticRepositoryTests(unittest.TestCase):
-    # 在 .scratch/ 下新建一个 Git 仓库，让 classifier 通过真实的 git 读取每个范围
+    # 在 .scratch/ 之下新建一个 Git 仓库，classifier 通过真实的 git 读取每个范围
 
     def setUp(self):
         self.root = REPOSITORY / ".scratch" / f"change-scope-{os.getpid()}-{self.id()}"
@@ -635,7 +635,7 @@ class SyntheticRepositoryTests(unittest.TestCase):
             ("owner-reviewed", "whole-diff", f"{self.main_commit}..{owner_reviewed}",
              publication_claims + ["human-evidence"], True),
         )
-        # 没有 --since 时，iteration 是整个 pull request，level 取其中最高的
+        # 没有 --since 时，iteration 是整个 pull request，level 选取其中最高的
         whole = run_classifier(self.root, "--base", "main", "--head", publication)
         self.assertEqual(whole["iteration"]["level"], "publication")
         self.assertEqual(

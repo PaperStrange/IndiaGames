@@ -60,7 +60,7 @@ OWNER_REVIEW_STATEMENT = (
     "The owner's own review is required. An agent review cannot stand in for it."
 )
 
-# reviewer 追踪的 claim：每一条写明 claim 出自哪里，以及用什么证据核对
+# reviewer 追踪的 claim：每一条写明 claim 出自哪里，以及使用什么证据核对
 CLAIMS = {
     "document-statements": (
         "each path, commit id, version, count, date and evidence class that a changed "
@@ -228,7 +228,7 @@ def path_level(path, code_owners):
 
 
 def review_level(changes, code_owners):
-    # 取所有 path 中最高的 level；没有任何 path 时返回 None
+    # 选取所有 path 中最高的 level；没有任何 path 时返回 None
     levels = [path_level(path, code_owners) for _, path in changes]
     if not levels:
         return None
@@ -265,7 +265,7 @@ def markdown_list_command(changes):
 
 
 def hub_browser_command(head):
-    # tests/hub/browser.mjs 要求 evidence 目录尚不存在，目录名带上 head commit 与运行时刻
+    # tests/hub/browser.mjs 要求 evidence 目录尚不存在，目录名包含 head commit 与运行时刻
     return (
         "mkdir -p .scratch && "
         f"HUB_EVIDENCE_DIR=.scratch/hub-evidence-{head[:12]}-$(date +%Y%m%dT%H%M%S) "
@@ -417,7 +417,7 @@ def null_separated(output):
 
 
 def read_changes(old_commit, new_commit):
-    # --no-renames 使每个 path 的 status 只会是 A、M、D、T 之一
+    # 加上 --no-renames 之后，每个 path 的 status 只会是 A、M、D、T 之一
     fields = null_separated(
         git("diff", "--name-status", "--no-renames", "-z", old_commit, new_commit)
     )
@@ -430,7 +430,7 @@ def read_line_counts(old_commit, new_commit):
         git("diff", "--numstat", "--no-renames", "-z", old_commit, new_commit)
     ):
         inserted, deleted, path = record.split("\t", 2)
-        # binary 文件的两个计数都是 "-"，按 0 行计算
+        # binary 文件的两个计数都是 "-"，按照 0 行计算
         line_counts[path] = (
             0 if inserted == "-" else int(inserted),
             0 if deleted == "-" else int(deleted),
@@ -481,8 +481,8 @@ def main():
         git("merge-base", "--is-ancestor", since, head)
         diff_from = since
         # iteration 保留 since..head 中属于这个 pull request 的 path：
-        # 在 head 上属于它的，以及在 since 上属于它、之后被删除或改回 base 状态的。
-        # 把 base 合并进来时带上的、只有 base 改过的 path 不在这两个集合之内
+        # 在 head 上属于它的，以及在 since 上属于它、之后被删除或恢复为 base 状态的。
+        # 合并 base 时带入的、只有 base 修改过的 path 不在这两个集合之内
         since_merge_base = git("merge-base", base, since).strip()
         pull_request_paths = {path for _, path in pull_request_changes} | {
             path for _, path in read_changes(since_merge_base, since)

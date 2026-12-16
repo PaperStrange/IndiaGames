@@ -73,7 +73,7 @@ These rules come from the names already in the repository. New work follows them
 5. **Verify the deployment** after the merge. Deployment evidence is a readback of the Pages URL: the served bytes match the merged commit and the game plays there.
 6. **Official release** is a separate, human-gated path: candidate packet on `master` → six predeclared human sessions per cohort on that exact build → approval by an independent human → selective promotion to `main` (`releases/`, `data/releases.json`) → the workflow tags and publishes. The project has no official release, and `data/releases.json` lists none. Human evidence and approvals are written by humans only.
 
-Checks on `main`: `python3 -m unittest discover -s tests -p 'test_release_gate.py'` and `python3 scripts/validate-release.py --base-ref origin/main` (CI runs both); `tests/hub/browser.mjs` for the dashboard; `python3 -m unittest discover -s tests -p 'test_change_scope.py'` for the scope classifier. Preview the hub with `python3 -m http.server 8120`.
+Checks on `main`: `python3 -m unittest discover -s tests -p 'test_release_gate.py'` and `python3 scripts/validate-release.py --base-ref origin/main` (CI runs both); `tests/hub/browser.mjs` for the dashboard; `python3 -m pip install -r scripts/requirements.txt` and then `python3 -m unittest discover -s tests -p 'test_change_scope.py'` for the scope classifier. Preview the hub with `python3 -m http.server 8120`.
 
 ## Pull requests to `main`
 

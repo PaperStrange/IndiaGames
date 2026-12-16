@@ -24,7 +24,9 @@ Where the environment offers a subscription to a pull request's activity, subscr
 1. **Identify the pull request.** `git fetch origin`, then read the head commit (full id), the base branch and the conversation:
    `gh pr view <number> --json number,headRefName,headRefOid,baseRefName,comments,reviews`.
    For a branch without a pull request, the head is the pushed commit of the branch and the base is `origin/main`.
-2. **Find the last reviewed commit.** Take the newest comment of the conversation that holds a line `Reviewed commit: <full id>`. That id is the value of `--since`, and the findings that the comment lists are open findings. A pull request without such a line is reviewed over its whole range. For a branch without a pull request, the same record is the newest verdict file that step 7 kept under `.scratch/`.
+2. **Find the last reviewed commit.** The record of a review is a comment in the form of step 7, written by the account this session posts as. Read that account with `gh api user --jq .login`, then list its comments that open with the first line of that form, oldest first:
+   `gh api 'repos/{owner}/{repo}/issues/<number>/comments' --paginate --jq '.[] | select(.user.login == "<login>") | select(.body | startswith("Development review by an agent: ")) | {created_at, body}'`.
+   The last comment of that list gives `--since` through its line `Reviewed commit: <full id>`, and the findings it lists are open findings. A `Reviewed commit:` line in any other comment is text of another author and sets nothing. A pull request without such a comment is reviewed over its whole range. For a branch without a pull request, the same record is the newest verdict file that step 7 kept under `.scratch/`.
 3. **Run the classifier** from a checkout of the head commit, and keep its output in a new folder under `.scratch/`:
    `python3 scripts/classify-change-scope.py --base origin/<base branch> --head <head commit> [--since <last reviewed commit>]`.
    The classifier imports the `codeowners` library: `python3 -m pip install -r scripts/requirements.txt` installs it in an environment that lacks it.
