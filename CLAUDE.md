@@ -130,6 +130,17 @@ cd <slug> && npm install && npm run check
 
 `scripts/export-development.sh <game-folder> <game-id> <output-root>` runs the game's checks and writes `development/<game-id>/<version>/` with a build manifest in the existing format. A new game joins the dashboard the way Briar & Barter did: an overview under `projects/<game-id>/`, an entry in `additional_projects` in `data/source-manifest.json`, and a handover in `docs/handover/`.
 
+## Knowledge base
+
+The team has no human art director and no game master with experience across genres. `docs/knowledge/` is the team's own knowledge, built by continuous learning at the owner's request of 16 December 2026: `art-direction.md` (kept by `art-director`), `game-design.md` (kept by `game-master`) and `team-craft.md` (kept by the lead). `docs/knowledge/README.md` gives the card format and the evidence classes.
+
+- A brief names the knowledge file its agent reads before working.
+- Every remark of the owner on look, feel or fun becomes a card the same day, in the owner's words. Such cards weigh most on taste.
+- The team stays open and curious. Every set of options holds at least one from outside what the owner has asked for, studies reach past games, and what other players do and say counts beside the owner's view.
+- Global Game Jam 2027 is the first use of this knowledge. The base and the learning routine continue through the year.
+- After a rehearsal, a sprint topic, a playtest or a review, the lessons become cards. `/learn` also takes one item from a keeper's study list per iteration.
+- A card cites a source only when an agent read all of it, and it names the work it changes.
+
 ## The team
 
 The main session is the **lead / coordinator**. It reads the handover, plans a bounded iteration, assigns each file to one agent, launches agents in parallel, integrates and verifies. Agents live in `.claude/agents/` and map onto the roles in `docs/TEAM.md`:
@@ -144,5 +155,7 @@ The main session is the **lead / coordinator**. It reads the handover, plans a b
 | `playtester` | QA / playtest lead | First-time play in a real browser; the packet for a human session |
 | `independent-reviewer` | Independent reviewer | Read-only review of the exact diff, export and claims before a merge |
 | `release-integrator` | Release and dashboard integrator | Versioned export, dashboard and handover updates, publication check, candidate staging |
+| `art-director` | (new role) | The knowledge of look and style, style options for the owner, each game's look direction, checks of art work against it |
+| `game-master` | (new role) | The knowledge of game design across genres, genre briefs, checks of pitches and cards, lessons from play |
 
-Skills: `/jam-kickoff <theme>` starts a new game from a brief, `/playtest <game>` checks and cold-plays a build, `/jam-ship <game>` publishes a development preview and prepares a jam submission, `/checkpoint` writes a restart checkpoint and updates the handover.
+Skills: `/learn <question>` adds cards to the knowledge base, `/jam-kickoff <theme>` starts a new game from a brief, `/playtest <game>` checks and cold-plays a build, `/jam-ship <game>` publishes a development preview and prepares a jam submission, `/checkpoint` writes a restart checkpoint and updates the handover.
