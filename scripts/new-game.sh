@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 从 templates/game-starter 复制出一个新游戏，放在仓库根目录的 <slug>/ 下。
-# 在以游戏命名的 branch 上运行：一个 branch 只存放一个游戏，main 与 master 上没有游戏源码。
+# 只在名称与 slug 完全相同的 branch 上运行：一个 branch 只存放一个游戏，branch 以游戏命名。
 # 用法: scripts/new-game.sh <slug>
 #   例: scripts/new-game.sh lantern-on-loan
 set -euo pipefail
@@ -17,9 +17,15 @@ if [[ -e "$destination" ]]; then
   echo "$destination already exists" >&2
   exit 1
 fi
-branch="$(git -C "$root" rev-parse --abbrev-ref HEAD)"
-if [[ "$branch" == "main" || "$branch" == "master" ]]; then
-  echo "this is '$branch': game source lives on the game's own branch" >&2
+# detached HEAD 时 git branch --show-current 输出为空字符串
+branch="$(git -C "$root" branch --show-current)"
+if [[ "$branch" != "$slug" ]]; then
+  if [[ -z "$branch" ]]; then
+    checked_out="a detached HEAD"
+  else
+    checked_out="branch '$branch'"
+  fi
+  echo "this is $checked_out: scripts/new-game.sh $slug runs only on the branch named '$slug' (git switch -c $slug)" >&2
   exit 1
 fi
 
