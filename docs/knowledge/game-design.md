@@ -1,0 +1,26 @@
+# Game design
+
+Kept by `game-master`. The card format and the evidence classes are in [`README.md`](README.md).
+
+## Cards
+
+| Id | Lesson | Evidence | How to apply | Status |
+|---|---|---|---|---|
+| G-1 | A game that a jam site rewards can be told in one sentence, and the sentence already amuses or intrigues. | Desk research: 42 site-awarded games of 2024 to 2026 in `docs/ggj-2027/RESEARCH.md`. | A pitch opens with the sentence a booth visitor hears. | Hypothesis |
+| G-2 | The theme is the rule. In 2026 the awarded readings of "Mask" were rules: a switch between two versions of a level, a disguise in a crowd, a cover-up, powers that beat each other in a circle. | Desk research: the same study. | Before pitching, list the theme's meanings (object, social meaning, technical term, verb) and build each pitch on a different one. | Hypothesis |
+| G-3 | People in the room count. 12 of the 42 awarded games are played by several people together, and 2 of the 5 audience-voted winners are two-player games at one computer. | Desk research: the same study. | Each pitch states who plays: one person, or two at one device. | Hypothesis |
+| G-4 | A jam is about finishing something. Show the game to people and listen to what they say to each other. A failure should feel like the player's own doing, and rules on screen must be unambiguous. | Desk research: the Game Developer articles on jam prototypes and on Keep Talking and Nobody Explodes, cited in `docs/ggj-2027/RESEARCH.md`. | The playbook's hour 20 puts one outside person in front of the build; the owner films a playthrough. | Hypothesis |
+| G-5 | A borrowed power needs a price that binds inside the round. In With Interest, with a loan of 2 seconds, an interest step of 105 and a lender maximum of 530, a bot that borrows at every chance scores 1,000.0 against 603.3 for one that never borrows, and both survive all 45 seconds on three seeds. | Agent measurement: the bots table in `with-interest/DESIGN.md` on branch `with-interest`, commit `715e770`. | The next change by the designer's own rule: the mote score during a loan from × 2 to × 1.5. The owner's play decides whether a person feels the debt. | Open |
+| G-6 | Check a risk-and-reward rule by arithmetic before it is built. With Interest's opening numbers gave a lender a top speed of 320 against the player's own 420, so no debt could ever catch a player who did not borrow. | Agent model: the designer's arithmetic and a kinematic model, before any play (`with-interest/DESIGN.md`). | For each rule with a price, compare the extreme values of both sides before code is written. | Confirmed by measurement |
+| G-7 | The owner's complaints about the five existing games: it is unclear how to play or why the goal matters, loops repeat, interactions are ordinary, and four of the games are silent. | Owner's direction, recorded in the handovers and in `docs/ggj-2027/README.md`. | Every design aims for a first action within seconds, a consequence the player can see and hear, and a reason for another turn. | Direction |
+
+## Study list
+
+Each item is one `/learn` study with a source read in full, or a reference that the owner plays and describes.
+
+1. Arena and chase games (the family of With Interest): verbs, round lengths, how risk is priced, where such games go flat.
+2. Games for two at one device (Small Hours, and the second rehearsal): turn and simultaneous play, how each player always has something to do, how a watcher follows.
+3. Choice and consequence over repeated loops (The Thirteenth Bell): how a loop stays fresh, how the player's memory is rewarded.
+4. Framing and looking as a verb (Vivid): how a game tells the player that their look mattered.
+5. Drawing as a verb (Tom's Notebook): how a free line becomes a rule the player can predict.
+6. Party games at a showcase: what lets a stranger join within a minute.
