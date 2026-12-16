@@ -1,12 +1,9 @@
 import argparse
 import json
-from pathlib import Path
 import shlex
 import subprocess
 
 from codeowners import CodeOwners
-
-REPOSITORY = Path(__file__).resolve().parents[1]
 
 # routine-hub 组的九个 pattern，与 docs/RELEASE-POLICY.md 的 "Narrow routine-hub robot approval" 一节相同
 ROUTINE_HUB_FILES = (
@@ -19,8 +16,8 @@ ROUTINE_HUB_FILES = (
 )
 ROUTINE_HUB_FOLDERS = ("assets/hub/", "tests/hub/", "docs/hub/")
 
-# owner-reviewed 的 path 由本仓库的 .github/CODEOWNERS 决定，pattern 的匹配交给 codeowners library
-CODE_OWNERS = CodeOwners((REPOSITORY / ".github" / "CODEOWNERS").read_text(encoding="utf-8"))
+# owner-reviewed 的 path 由这个文件的 pattern 决定，pattern 的匹配交给 codeowners library
+CODE_OWNERS_PATH = ".github/CODEOWNERS"
 
 # 已经公开的目录，以及其中一个 packet 的路径由几段组成
 # 例如 development/<game-id>/<version>/ 是三段，design-studies/<packet>/ 是两段
@@ -30,6 +27,8 @@ PUBLISHED_PACKET_DEPTHS = {
     "release-candidates": 3,
     "design-studies": 2,
 }
+# packet 是一个 version folder 的三个目录
+VERSIONED_FOLDERS = ("development/", "releases/", "release-candidates/")
 
 DASHBOARD_FILES = ("index.html", "app.js", "styles.css")
 DASHBOARD_FOLDERS = ("assets/hub/", "tests/hub/")
@@ -61,26 +60,85 @@ OWNER_REVIEW_STATEMENT = (
     "The owner's own review is required. An agent review cannot stand in for it."
 )
 
-# "inherit" 表示 reviewer 使用当前 session 的 model 与 effort
+# reviewer 追踪的 claim：每一条写明 claim 出自哪里，以及用什么证据核对
+CLAIMS = {
+    "document-statements": (
+        "each path, commit id, version, count, date and evidence class that a changed "
+        "document states, traced to the committed files at the head commit"
+    ),
+    "tool-behaviour": (
+        "each behaviour that a document or the pull request text states for a changed "
+        "script, template, agent or skill, traced by running it or by reading the lines "
+        "that perform it"
+    ),
+    "check-results": (
+        "each check result that the pull request text states, traced by running that "
+        "check on the head commit"
+    ),
+    "build-identity": (
+        "each file hash, version and source commit that a build manifest or a record "
+        "states for a publication, traced to the published bytes and to the source commit"
+    ),
+    "record-agreement": (
+        "the version and source commit of a publication in the task card, the TODO, the "
+        "dashboard data and the handover, traced to the build manifest"
+    ),
+    "human-evidence": (
+        "each participant, session result, approval and date, traced to a record that "
+        "a person wrote"
+    ),
+}
+
+# model 与 effort 的值 "inherit" 表示 reviewer 使用当前 session 的 model 与 effort
+# reads 的值 "iteration-diff" 表示 reviewer 阅读 iteration.range 的 diff，
+# "whole-diff" 表示 reviewer 阅读 pull_request.range 的 diff
+# traces 列出这个 level 追踪的 claim，每一项是 CLAIMS 的 key
 REVIEWER_SETTINGS = {
-    "records": {"model": "sonnet", "effort": "low", "owner_review_required": False},
-    "tools": {"model": "inherit", "effort": "inherit", "owner_review_required": False},
-    "publication": {"model": "inherit", "effort": "inherit", "owner_review_required": False},
+    "records": {
+        "model": "sonnet",
+        "effort": "low",
+        "reads": "iteration-diff",
+        "traces": ("document-statements",),
+        "owner_review_required": False,
+    },
+    "tools": {
+        "model": "inherit",
+        "effort": "inherit",
+        "reads": "iteration-diff",
+        "traces": ("document-statements", "tool-behaviour", "check-results"),
+        "owner_review_required": False,
+    },
+    "publication": {
+        "model": "inherit",
+        "effort": "inherit",
+        "reads": "whole-diff",
+        "traces": (
+            "document-statements",
+            "tool-behaviour",
+            "check-results",
+            "build-identity",
+            "record-agreement",
+        ),
+        "owner_review_required": False,
+    },
     "owner-reviewed": {
         "model": "inherit",
         "effort": "inherit",
+        "reads": "whole-diff",
+        "traces": tuple(CLAIMS),
         "owner_review_required": True,
         "statement": OWNER_REVIEW_STATEMENT,
     },
 }
 
 
-def matches_owner_reviewed(path):
-    return bool(CODE_OWNERS.of(path))
+def matches_owner_reviewed(path, code_owners):
+    # code_owners: 若干个 CodeOwners；path 匹配其中任何一个的 pattern 就需要 owner 本人审查
+    return any(owners.of(path) for owners in code_owners)
 
 
-def path_group(path):
-    if matches_owner_reviewed(path):
+def path_group(path, code_owners):
+    if matches_owner_reviewed(path, code_owners):
         return "owner-reviewed"
     if path in ROUTINE_HUB_FILES or path.startswith(ROUTINE_HUB_FOLDERS):
         return "routine-hub"
@@ -102,11 +160,20 @@ def published_packets_of(paths):
     return packets
 
 
-def classify_pull_request(changes, existing_packets):
+def count_changes(changes, line_counts):
+    # line_counts: {path: (inserted_lines, deleted_lines)}，与 changes 属于同一个范围
+    return {
+        "files": len(changes),
+        "inserted_lines": sum(line_counts[path][0] for _, path in changes),
+        "deleted_lines": sum(line_counts[path][1] for _, path in changes),
+    }
+
+
+def classify_pull_request(changes, line_counts, existing_packets, code_owners):
     # changes: [(status, path)]，来自 merge-base..head
-    # existing_packets: merge-base 上已经存在的 packet 集合
+    # existing_packets: base 上已经存在的 packet 集合
     paths = [
-        {"status": status, "path": path, "group": path_group(path)}
+        {"status": status, "path": path, "group": path_group(path, code_owners)}
         for status, path in changes
     ]
     published_bytes_changed = []
@@ -115,13 +182,19 @@ def classify_pull_request(changes, existing_packets):
         if path.split("/")[0] not in PUBLISHED_PACKET_DEPTHS:
             continue
         packet = published_packet_of(path)
-        # 修改或删除已公开的文件、向已有 packet 添加文件，都改变了已公开的内容
-        if status != "A" or packet in existing_packets:
+        if status == "A":
+            # 向已有 packet 添加文件改变了已公开的内容；新 version folder 中的文件属于新的 publication
+            if packet in existing_packets:
+                published_bytes_changed.append({"status": status, "path": path})
+            elif packet is not None and path.startswith(VERSIONED_FOLDERS):
+                new_publications.add(packet)
+        # 被修改或删除的文件在 base 上已经存在。development/ 之下 version folder 之内的文件
+        # 属于已公开的内容，另外三个目录之下的每个文件都属于已公开的内容
+        elif packet is not None or not path.startswith("development/"):
             published_bytes_changed.append({"status": status, "path": path})
-        elif packet is not None and path.startswith("development/"):
-            new_publications.add(packet)
     return {
         "paths": paths,
+        "counts": count_changes(changes, line_counts),
         "governed": any(entry["group"] != "routine-hub" for entry in paths),
         "owner_reviewed_paths": [
             entry["path"] for entry in paths if entry["group"] == "owner-reviewed"
@@ -144,8 +217,8 @@ def is_markdown(path):
     return path.lower().endswith(".md")
 
 
-def path_level(path):
-    if matches_owner_reviewed(path):
+def path_level(path, code_owners):
+    if matches_owner_reviewed(path, code_owners):
         return "owner-reviewed"
     if path.startswith(PUBLICATION_FOLDERS) or is_dashboard_file(path):
         return "publication"
@@ -154,18 +227,26 @@ def path_level(path):
     return "records"
 
 
-def review_level(changes):
+def review_level(changes, code_owners):
     # 取所有 path 中最高的 level；没有任何 path 时返回 None
-    levels = [path_level(path) for _, path in changes]
+    levels = [path_level(path, code_owners) for _, path in changes]
     if not levels:
         return None
     return max(levels, key=LEVELS.index)
 
 
-def reviewer_settings(level):
+def reviewer_settings(level, iteration_range, pull_request_range):
+    # read_range 是 reviewer 阅读的 diff 的范围，由这个 level 的 reads 从两个范围中选出
     if level is None:
         return None
-    return dict(REVIEWER_SETTINGS[level])
+    settings = dict(REVIEWER_SETTINGS[level])
+    settings["read_range"] = (
+        pull_request_range if settings["reads"] == "whole-diff" else iteration_range
+    )
+    settings["traces"] = [
+        {"claim": claim, "trace": CLAIMS[claim]} for claim in settings["traces"]
+    ]
+    return settings
 
 
 def count_reason(count, description):
@@ -279,9 +360,10 @@ def select_checks(changes, new_publications, base_ref, head):
             "expect": 'exit status 0, and the last line of the output holds "status":"pass"',
         })
 
+    # 只有 development/ 之下的 publication 带有 build manifest，可以重新构建
     touched_packets = published_packets_of(paths)
     for publication in new_publications:
-        if publication not in touched_packets:
+        if publication not in touched_packets or not publication.startswith("development/"):
             continue
         checks.append({
             "id": f"publication:{publication}",
@@ -300,22 +382,21 @@ def select_checks(changes, new_publications, base_ref, head):
     return checks
 
 
-def classify_iteration(changes, line_counts, new_publications, base_ref, head):
+def classify_iteration(
+    changes, line_counts, new_publications, code_owners,
+    iteration_range, pull_request_range, base_ref, head,
+):
     # changes: [(status, path)]，iteration 范围内属于这个 pull request 的改动
-    # line_counts: {path: (inserted_lines, deleted_lines)}，同一个范围的行数
-    level = review_level(changes)
+    # new_publications 来自整个 pull request
+    level = review_level(changes, code_owners)
     return {
         "paths": [
-            {"status": status, "path": path, "level": path_level(path)}
+            {"status": status, "path": path, "level": path_level(path, code_owners)}
             for status, path in changes
         ],
-        "counts": {
-            "files": len(changes),
-            "inserted_lines": sum(line_counts[path][0] for _, path in changes),
-            "deleted_lines": sum(line_counts[path][1] for _, path in changes),
-        },
+        "counts": count_changes(changes, line_counts),
         "level": level,
-        "reviewer": reviewer_settings(level),
+        "reviewer": reviewer_settings(level, iteration_range, pull_request_range),
         "checks": select_checks(changes, new_publications, base_ref, head),
     }
 
@@ -364,6 +445,10 @@ def read_existing_packets(commit):
     return published_packets_of(paths)
 
 
+def read_code_owners(commit):
+    return CodeOwners(git("show", f"{commit}:{CODE_OWNERS_PATH}"))
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Classify the changed paths of a pull request and of its latest iteration."
@@ -374,10 +459,17 @@ def main():
     arguments = parser.parse_args()
 
     head = resolve_commit(arguments.head)
-    merge_base = git("merge-base", arguments.base, head).strip()
+    base = resolve_commit(arguments.base)
+    merge_base = git("merge-base", base, head).strip()
+    # head 上的 pattern 包含这个 pull request 新增的，base 上的 pattern 包含它删除的
+    code_owners = [read_code_owners(head), read_code_owners(base)]
     pull_request_changes = read_changes(merge_base, head)
     pull_request = classify_pull_request(
-        pull_request_changes, read_existing_packets(merge_base)
+        pull_request_changes,
+        read_line_counts(merge_base, head),
+        # base 在 merge-base 之后公开的 packet 同样已经存在
+        read_existing_packets(merge_base) | read_existing_packets(base),
+        code_owners,
     )
 
     if arguments.since is None:
@@ -391,7 +483,7 @@ def main():
         # iteration 保留 since..head 中属于这个 pull request 的 path：
         # 在 head 上属于它的，以及在 since 上属于它、之后被删除或改回 base 状态的。
         # 把 base 合并进来时带上的、只有 base 改过的 path 不在这两个集合之内
-        since_merge_base = git("merge-base", arguments.base, since).strip()
+        since_merge_base = git("merge-base", base, since).strip()
         pull_request_paths = {path for _, path in pull_request_changes} | {
             path for _, path in read_changes(since_merge_base, since)
         }
@@ -401,10 +493,15 @@ def main():
             if path in pull_request_paths
         ]
 
+    pull_request_range = f"{merge_base}..{head}"
+    iteration_range = f"{diff_from}..{head}"
     iteration = classify_iteration(
         iteration_changes,
         read_line_counts(diff_from, head),
         pull_request["new_publications"],
+        code_owners,
+        iteration_range,
+        pull_request_range,
         arguments.base,
         head,
     )
@@ -413,8 +510,8 @@ def main():
         "head": head,
         "merge_base": merge_base,
         "since": since,
-        "pull_request": {"range": f"{merge_base}..{head}", **pull_request},
-        "iteration": {"range": f"{diff_from}..{head}", **iteration},
+        "pull_request": {"range": pull_request_range, **pull_request},
+        "iteration": {"range": iteration_range, **iteration},
     }
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
