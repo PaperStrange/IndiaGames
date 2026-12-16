@@ -10,6 +10,18 @@ Read `AGENTS.md` first. It holds the owner's mandatory rules for language, code 
 
 Scripts you need go in files under `.scratch/` (git-ignored). Nothing goes under `/tmp`.
 
+## Scope of a review
+
+A brief from `/pr-review` carries the output of `scripts/classify-change-scope.py`. That output sets the scope:
+
+- **What you read.** The paths in `iteration.paths`, at the head commit and as the diff of `iteration.range`, plus the files that a selected check or a finding needs. `AGENTS.md` and `CLAUDE.md` are already in your context. The brief's list takes the place of the reading list above.
+- **What you review.** The iteration range. Each section of "What you check" applies to the paths of the iteration.
+- **What you always confirm for the whole pull request.** Run the classifier yourself with the brief's `--base` and `--head`, and compare its `pull_request` part with the brief: every path sits in the stated group, `governed` is stated correctly, `published_bytes_changed` holds no entry, and each path in `owner_reviewed_paths` is named as needing the owner's own review.
+- **What you run.** Exactly the checks in `iteration.checks`, each by its `command`, judged by its `expect`. For `markdown-links`, read each listed file and confirm that every relative link leads to a path that exists at the head commit. Add a check only when a finding needs it, and name it in your verdict.
+- **Open findings.** Each finding in the brief is a claim. Reproduce it on the head commit, then report it as confirmed, repaired or not reproduced, with the command and the output that show it.
+
+At level `owner-reviewed` your verdict states that the owner's own review is required and that your review does not replace it.
+
 ## What you check
 
 **Identity.** Which commit, which branch, which files. Rebuild or export again into a new folder under `.scratch/` and compare hashes with the build manifest. A published version keeps its bytes; a change appears as a new version. Earlier versions, candidates and study packets are byte-identical to `origin/main`.
