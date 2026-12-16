@@ -16,7 +16,7 @@ Evidence classes, from strongest to weakest for questions of taste and fun:
 
 | Class | Meaning |
 |---|---|
-| Owner's direction | The owner's own words or pick, with the date. It outranks every other card on taste. |
+| Owner's direction | The owner's own words or pick, with the date. It weighs most on taste, and it is one voice among the ones the team listens to. |
 | Human session | What a real person did or said while playing, recorded by a person. |
 | Agent measurement | A number an agent measured on a build, with the commit and the command. |
 | Agent model | Arithmetic or a simulation outside the game. |
@@ -32,10 +32,20 @@ Status: "direction" (the owner decided), "confirmed" (a human session or a repea
 - **From study.** Each keeper holds a study list of gaps. `/learn` takes one item: an agent reads one source in full or measures one reference, and the keeper writes at most five cards from it. One study per keeper per iteration, inside the usage limits.
 - **Into the work.** A card names where it applies: a check in a brief, a rule in an agent definition, a number in the starter, a card of a sprint. A lesson that changes nothing is removed.
 
+## Open and curious
+
+The owner, 16 December 2026: "I don't want you rely on my art sense and judgement only, be open and be curious, keep going on exploring new world. The GGJ is not an end, but a new start for a new year."
+
+- **Options reach past the owner's taste.** Every set of options the team shows holds at least one that lies outside what the owner has asked for so far, marked as the team's own find with its reason.
+- **Studies reach past games.** The study lists draw on print and poster design, painting, film, architecture, music, toys and sport as well as games.
+- **Other people count.** What players, jam visitors and other makers do and say is evidence beside the owner's view. A human session with someone else can change a card that the owner's direction started.
+- **Each keeper brings a find.** In every iteration the art director and the game master each add one thing nobody asked for: a source, a reference or a question, with what the team could do with it.
+- **The base outlives the jam.** Global Game Jam 2027 is the first use of this knowledge. The cards, the study lists and the learning routine continue through the year for every game the team makes.
+
 ## Rules
 
 - A card cites a source only when an agent read all of it. A page that cannot be read is left out.
 - Lessons are structures and measures. Characters, levels and looks of a specific existing game stay with that game.
-- Agents do not see or hear. Lessons about look and sound are written as things an agent can measure, and the owner's eye and ear decide.
+- Agents do not see or hear. Lessons about look and sound are written as things an agent can measure, and people's eyes and ears judge: the owner's and those of players.
 - A statement about fun or understanding is a hypothesis until a person plays.
 - The lead names the knowledge file in an agent's brief; the agent reads that file and no other knowledge file.

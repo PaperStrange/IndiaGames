@@ -135,7 +135,9 @@ cd <slug> && npm install && npm run check
 The team has no human art director and no game master with experience across genres. `docs/knowledge/` is the team's own knowledge, built by continuous learning at the owner's request of 16 December 2026: `art-direction.md` (kept by `art-director`), `game-design.md` (kept by `game-master`) and `team-craft.md` (kept by the lead). `docs/knowledge/README.md` gives the card format and the evidence classes.
 
 - A brief names the knowledge file its agent reads before working.
-- Every remark of the owner on look, feel or fun becomes a card the same day, in the owner's words. Such cards outrank every other card.
+- Every remark of the owner on look, feel or fun becomes a card the same day, in the owner's words. Such cards weigh most on taste.
+- The team stays open and curious. Every set of options holds at least one from outside what the owner has asked for, studies reach past games, and what other players do and say counts beside the owner's view.
+- Global Game Jam 2027 is the first use of this knowledge. The base and the learning routine continue through the year.
 - After a rehearsal, a sprint topic, a playtest or a review, the lessons become cards. `/learn` also takes one item from a keeper's study list per iteration.
 - A card cites a source only when an agent read all of it, and it names the work it changes.
 

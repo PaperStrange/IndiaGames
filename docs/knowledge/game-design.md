@@ -14,6 +14,8 @@ Kept by `game-master`. The card format and the evidence classes are in [`README.
 | G-6 | Check a risk-and-reward rule by arithmetic before it is built. With Interest's opening numbers gave a lender a top speed of 320 against the player's own 420, so no debt could ever catch a player who did not borrow. | Agent model: the designer's arithmetic and a kinematic model, before any play (`with-interest/DESIGN.md`). | For each rule with a price, compare the extreme values of both sides before code is written. | Confirmed by measurement |
 | G-7 | The owner's complaints about the five existing games: it is unclear how to play or why the goal matters, loops repeat, interactions are ordinary, and four of the games are silent. | Owner's direction, recorded in the handovers and in `docs/ggj-2027/README.md`. | Every design aims for a first action within seconds, a consequence the player can see and hear, and a reason for another turn. | Direction |
 
+| G-8 | The jam is the first use of what the team learns. The knowledge and the team continue through the year, and the team keeps exploring past what it already makes. | Owner's direction, 16 December 2026: "The GGJ is not an end, but a new start for a new year." | The study list holds families of games the project has never made beside the ones it has. After the jam the lessons of the 48 hours become cards. | Direction |
+
 ## Study list
 
 Each item is one `/learn` study with a source read in full, or a reference that the owner plays and describes.
@@ -24,3 +26,5 @@ Each item is one `/learn` study with a source read in full, or a reference that 
 4. Framing and looking as a verb (Vivid): how a game tells the player that their look mattered.
 5. Drawing as a verb (Tom's Notebook): how a free line becomes a rule the player can predict.
 6. Party games at a showcase: what lets a stranger join within a minute.
+7. Families the project has never made, one per study: rhythm games, games of building and tending, games played with the voice or the whole body, games for a crowd watching one screen.
+8. Play outside video games: board and card games, playground games, sport, improvised theatre. For each: the rule that makes people laugh or lean in, and what a browser game could take from it.
