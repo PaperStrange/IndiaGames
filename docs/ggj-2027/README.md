@@ -6,6 +6,7 @@ The owner's goal is Global Game Jam 2027: a new game made from a surprise theme 
 |---|---|
 | [`RESEARCH.md`](RESEARCH.md) | The study of 14 December 2026: jam facts, how site awards work, 42 awarded games from 2024 to 2026, what all jammers build, themes, AI rules, demos to play, and what the study changes in the preparation |
 | [`PLAYBOOK.md`](PLAYBOOK.md) | The 48 hours: roles, schedule, rules |
+| [`SWARM.md`](SWARM.md) | The agent team in waves across the full cycle of a game: seats of each phase, wave rules, tiers, usage budget, hand-offs |
 | [`REHEARSAL-1.md`](REHEARSAL-1.md) | The first rehearsal: theme, three pitches, state |
 
 ## From the owner

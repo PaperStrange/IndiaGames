@@ -9,7 +9,7 @@ Input: a game (slug or name) and what the owner wants published: a **jam submiss
 
 You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step.
 
-1. **Freeze.** Feature work ends here. Confirm with the owner which items are cut.
+1. **Freeze.** Feature work ends here. Confirm with the owner which items are cut, from the cut proposals in the game's `WAVES.md` where the game has one.
 2. **Final cold play.** Run `/playtest <game>`. Repair reproduced defects and anything that goes wrong in the opening thirty seconds.
 3. **Words and AI statement.** `writer-localizer` finishes the title, the one-sentence pitch, the description, the controls and the credits, and confirms that all three languages are present. Unreviewed `ja` and `zh-Hans` text is labelled as a draft.
 4. **Independent review.** Launch `independent-reviewer` on the exact commit and its claims. Resolve its findings until the verdict is "ready".
@@ -19,4 +19,6 @@ You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step.
 6. **Jam rules.** The jam site is https://globalgamejam.org, and the owner reads its rules and submission form (the site answers automated requests from this environment with HTTP 403). The owner's statement of 4 December 2026: the site sets no regulations on AI usage so far. Every rule or form field that comes from another source is written as "owner to confirm".
 7. **Hand to the owner.** The owner uploads and submits. Give them the files, the sheet, and the one thing to check with their own hands in the uploaded build.
 
-After a rehearsal, ask the owner for five lines of lessons, record them in the "Lessons" section of the game's `DESIGN.md`, and carry what applies into `templates/game-starter/`, `docs/ggj-2027/PLAYBOOK.md` and the agent definitions.
+After a rehearsal, ask the owner for five lines of lessons, record them in the "Lessons" section of the game's `DESIGN.md`, and carry what applies into `templates/game-starter/`, `docs/ggj-2027/PLAYBOOK.md`, `docs/ggj-2027/SWARM.md` and the agent definitions.
+
+After a jam, once people have played the build, continue with `/jam-keep <game>`.
