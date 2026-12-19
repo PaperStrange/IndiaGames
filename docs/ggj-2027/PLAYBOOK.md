@@ -7,7 +7,7 @@ For a new game made from a theme in one weekend at a jam site. It keeps the proj
 | Who | Does | Reserved |
 |---|---|---|
 | **Owner (human)** | Taste and final calls: which pitch, what to cut, when it is done. Plays every build with their own hands and ears. Talks to other jammers. Presents at the showcase. | Whether it is fun. Whether the audio sounds right. Registration and the submission. |
-| **Lead (main Claude session)** | Runs the schedule, launches each wave in one message, integrates, keeps the build passing, brings the cut proposals to the owner. | |
+| **Lead (main Claude session)** | Runs the schedule, launches each wave, integrates, keeps the build passing, brings the cut proposals to the owner. | |
 | `producer` | The clock, the usage readings, the wave cards, the night list and the cut proposals in `WAVES.md`. | |
 | `game-designer` | Theme meanings, three pitches, the three product questions, the one verb, scope tiers, tuning in `src/tuning.js`. | |
 | `game-master` | The check of the three pitches against the team's design cards, and the lessons from each playtest. | |
@@ -73,8 +73,8 @@ After the jam, `/jam-keep` puts what people did with the build, the team's measu
 
 ## Working with the agents
 
-- The producer writes each wave card in `WAVES.md`, and the lead launches the whole wave in one message (`/jam-wave`).
-- The usage reading sets the size of a wave, up to five agents. New launches stop at 90% of a 5-hour window and at the owner's weekly stop value (`SWARM.md`).
+- The producer writes each wave card in `WAVES.md`, and the lead launches the rows that run together in one message (`/jam-wave`).
+- The owner reads out the usage figures, and the reading sets the size of a wave, up to five agents. No brief is launched from 86% of a 5-hour window or once the weekly figure has reached the owner's stop value (`SWARM.md`).
 - Each agent gets one task on its own files with an exit test ("`npm run check` passes and the player can now …"). Independent tasks are launched together.
 - The engineer goes ahead of the others on any change to the round's state object, the texture names, the sound names passed to `playSound`, or the text keys passed to `t`. Art, audio and text follow those names.
 - After a parallel round the lead runs `npm run check`, and then the owner plays. An agent's report counts once the check and the owner's hands agree with it.

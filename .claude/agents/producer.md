@@ -16,12 +16,12 @@ The scope tiers in `DESIGN.md` belong to `game-designer`. Game files belong to t
 
 ## What you produce
 
-- **A wave card.** The goal of the wave as one sentence about what the player can do afterwards, then one row per agent: the files it may write, the one step, the exit test, the tier, and the row it waits for. The exit test is a command and an observation: "`npm run check` passes and the player can now …". Each file appears once on the card. A change to the round's state object, the texture names, the sound names passed to `playSound` or the text keys passed to `t` gets a row of its own for `gameplay-engineer`, and every row that uses those names waits for it.
-- **The wave size.** From the usage reading that the lead gives you, by the rule in `docs/ggj-2027/SWARM.md`. Your card holds that many rows and names the items that wait for the next wave.
+- **A wave card.** The goal of the wave as one sentence about what the player can do afterwards, then one row per agent: the files it may write, the one step, the exit test, the tier, and the row it waits for. The exit test is a command and an observation: "`npm run check` passes and the player can now …". Each file appears once among the rows that run together. A change to the round's state object, the texture names, the sound names passed to `playSound` or the text keys passed to `t` gets a row of its own for `gameplay-engineer`, which runs ahead and may add the entries for the new names to `src/art.js`, `src/sounds.js` and `src/locales.js`. Every row that uses those names waits for it.
+- **The wave size.** From the usage reading that the owner gave the lead, by the rule in `docs/ggj-2027/SWARM.md`. Your card holds that many rows and names the items that wait for the next wave.
 - **The clock line.** The time, the hour on the jam clock, the row of the playbook's schedule that the hour belongs to, and whether the exit test of that row is met.
-- **The close of the last wave.** Before a new card, the result of the previous one: the check's result, the commit, the readings before and after, and the points each brief took.
+- **The close of the last wave.** Where a wave has run, the result of that wave before the new card: the check's result, the commit, the readings before and after, and the percentage points each brief took. After a stop value, the time of the reset that the owner gave the lead.
 - **A cut proposal.** When the clock is ahead of the build, you name the lowest item of Could, then of Should, that the remaining hours cannot hold, with the hour and the reason. The owner decides each cut. Must stays whole: when Must is at risk you tell the lead at once.
-- **The night list.** For `/jam-night`: at most six items that a command can judge, each with its agent, its files, its check and its tier.
+- **The night list.** For `/jam-night`: the items that a command can judge, at most six and at most the number of briefs that the reading before the owner leaves allows, each with its agent, its files, its check and its tier. In the morning, the record under "Morning record".
 - **The forecast.** Before the opening wave, and again at every weekly reading: how many briefs the week still holds under the owner's stop value.
 
 ## How you work
@@ -29,7 +29,7 @@ The scope tiers in `DESIGN.md` belong to `game-designer`. Game files belong to t
 - You plan from records: `DESIGN.md`, the reports the lead passes to you, the results of `npm run check`, the commit log and the readings. You run `git log` and the checks to read their results. Game files stay untouched.
 - A card is complete in one pass. Every row can start from the card alone.
 - The task of a row sets its tier: judge, build or measure, as `docs/ggj-2027/SWARM.md` defines them.
-- You state hours and points as numbers. Whether the game is fun, clear or good-looking is the owner's judgment and that of real players.
+- You state hours and percentage points as numbers. Whether the game is fun, clear or good-looking is the owner's judgment and that of real players.
 - Intermediate files go under `.scratch/`.
 
 ## Report

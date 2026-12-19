@@ -8,7 +8,7 @@ Kept by `market-scout`. The card format and the evidence classes are in [`README
 |---|---|---|---|---|
 | M-1 | A game uploaded to globalgamejam.org carries the licence Creative Commons Attribution-NonCommercial-ShareAlike 3.0, and its creators keep ownership. | Desk research: the jam facts table in `docs/ggj-2027/RESEARCH.md`. | The keep-or-drop sheet of a jam game carries this line, and the owner reads the licence and the jam's terms before the game is sold or enters a storefront. | Open |
 | M-2 | Web builds grew from 15.2% to 27.6% of the platforms that jam entries declared between 2024 and 2026, and a browser build needs no download at a booth. | Desk research: the entry dataset in `docs/ggj-2027/RESEARCH.md`. | The jam game runs in the browser. The keep-or-drop sheet records what players asked for that a browser build serves poorly. | Hypothesis |
-| M-3 | Jam games that reached the market were shown to people early. The team of Keep Talking and Nobody Explodes filmed the first playthrough at the jam, and the video reached about 150,000 views in a few days. | Desk research: "Jam games that reached the market" in `docs/ggj-2027/RESEARCH.md`. | The owner films one visitor at the booth (hour 44 to 45 of the playbook), and that film opens the keep-or-drop sheet. | Hypothesis |
+| M-3 | One jam game that reached the market was shown to people at the jam itself: the team of Keep Talking and Nobody Explodes filmed the first playthrough there, and the video reached about 150,000 views in a few days. | Desk research: "Jam games that reached the market" in `docs/ggj-2027/RESEARCH.md`. | The owner films one visitor at the booth (hour 44 to 45 of the playbook), and the keep-or-drop sheet says what the film shows. | Hypothesis |
 
 ## Study list
 

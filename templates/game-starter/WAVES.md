@@ -12,6 +12,8 @@ Kept by `producer`. The wave rules, the tiers and the usage budget are in `docs/
 |---|---|---|---|---|---|
 | | | | | | |
 
+Resets (the time the owner gave for each):
+
 ## Wave 1
 
 Goal (what the player can do after this wave):
@@ -24,7 +26,7 @@ Goal (what the player can do after this wave):
 | 4 | `writer-localizer` | `src/locales.js` | | `npm run check` passes and the player can now | build | 1 |
 | 5 | `game-designer` | `src/tuning.js` | | `npm run check` passes and a bot run shows | build | 1 |
 
-Result (the check, the commit, the readings before and after, points per brief):
+Result (the check, the commit, the readings before and after, percentage points per brief):
 
 ## Night list
 
@@ -38,6 +40,6 @@ Morning record:
 
 ## Cut proposals
 
-| Hour | Item | Tier in `DESIGN.md` | Reason | The owner's decision |
+| Hour | Item | List in `DESIGN.md` (Should or Could) | Reason | The owner's decision |
 |---|---|---|---|---|
 | | | | | |
