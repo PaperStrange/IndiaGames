@@ -17,7 +17,7 @@ You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. One agent runs 
    - the three product questions, each with the evidence beside it and the class of that evidence;
    - the six gates of `docs/ggj-2027/PLAYBOOK.md`, each with the owner's result from the "Gates" table;
    - what a player or visitor asked for that a browser build serves poorly, for the owner's question on Godot and Unity;
-   - the licence line of card M-1 in `docs/knowledge/market.md` and, where the owner filmed a visitor playing, what that film shows;
+   - the licence line of card M-1 in `docs/knowledge/market.md` and, where the owner filmed a visitor playing, what the owner says the film shows;
    - three complete options. Keep: the next milestone, the handover and, when the owner wants the game shown, the dashboard entry. Park: the game stays on its branch with a checkpoint. Drop: the lessons stay in the knowledge base and the branch stays as history;
    - a recommendation with its reason.
 6. **The owner decides.** Record the decision in the owner's words with the date.

@@ -2,13 +2,13 @@
 
 Kept by `producer`. The wave rules, the tiers and the usage budget are in `docs/ggj-2027/SWARM.md`. An unknown field stays visibly unknown.
 
-- Start of the clock (date, time, time zone):
+- Start of the clock (date and time, UTC):
 - Weekly stop value, from the owner:
 - Briefs the week holds at the start:
 
 ## Clock and usage
 
-| Time | Hour on the clock | Row of the schedule | Exit test of the row met | Gates untested or open | 5-hour figure | Weekly figure |
+| Time | Hour on the clock | Row of the schedule | Exit test of the row met | Gates "not tested" or "open" | 5-hour figure | Weekly figure |
 |---|---|---|---|---|---|---|
 | | | | | | | |
 
@@ -30,7 +30,7 @@ Result (the check, the commit, the readings before and after, percentage points 
 
 ## Night list
 
-Hour of the owner's return:
+Hour of the owner's return (UTC):
 
 | Item | Agent | Writes | Command that judges it | Tier | Result |
 |---|---|---|---|---|---|

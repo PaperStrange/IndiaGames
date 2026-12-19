@@ -25,18 +25,20 @@ Agents can show that a game runs, that a round can be finished and that no error
 
 ## Six gates
 
-Six tests of a jam entry, taken from "What the awarded games share" and "What the study changes in our preparation" in [`RESEARCH.md`](RESEARCH.md). Each gate is a hypothesis from desk research: the awarded games of the study share the trait, and whether the trait earned the award is unknown. A gate passes when people do what its row says, and the owner writes the result in the "Gates" table of the game's `DESIGN.md`. Agents prepare the build and the questions, and the results are written by the owner.
+Six tests of a jam entry, taken from "What the awarded games share" and "What the study changes in our preparation" in [`RESEARCH.md`](RESEARCH.md). Each gate is a hypothesis from desk research: the column "From the study" holds what the study gives for it, and whether a trait earned an award is unknown. Gate 3 applies to a pitch for two players at one device. The pitch decides who plays, and for a one-player pitch the owner writes "does not apply" in its row. The hours are those of a 48-hour jam, and a rehearsal scales them to its time budget.
 
-| Gate | Passed when | Who shows it | Checked at |
-|---|---|---|---|
-| 1. A premise that fits one sentence | A stranger hears the sentence once and says it back. | A person from outside the team | Hour 0–1 as a draft, hour 20–24 with an outside person |
-| 2. The theme is the rule | A player names the theme after playing, with no hint. | A person from outside the team | Hour 0–1 as a draft, hour 20–24 with an outside person |
-| 3. Two players at one screen | Two people finish a round on one laptop with no help. | Two people, at least one from outside the team | Hour 20–24 |
-| 4. Small, and finished | A full round, from start to restart, plays by hour 6. | The owner, on a build that passes `npm run check` | Hour 6 |
-| 5. One strength people remember | Visitors name what stood out, and it is the strength the owner named by hour 8. | Visitors at the booth | Hour 44–45 and the showcase |
-| 6. Ready for the booth | A visitor starts, learns and restarts with no help, on a build that is full screen, has its sound on and reads from two metres. | A visitor at the booth | Hour 44–45 |
+A gate passes when people do what its row says, and the owner writes the result in the "Gates" table of the game's `DESIGN.md`. Agents prepare the build and the questions, and the results are written by the owner.
 
-The producer names the open gates on each clock line, and the owner decides what the remaining hours go to.
+| Gate | From the study | Passed when | Who shows it | Checked at |
+|---|---|---|---|---|
+| 1. A premise that fits one sentence | A trait the awarded games share | A stranger hears the sentence once and says it back. | A person from outside the team who has not seen the game | Hour 0–1 as a draft, hour 20–24 with an outside person |
+| 2. The theme is the rule | A trait the awarded games share | A player names the theme after playing, with no hint. | Players from outside the team who have not heard the sentence | Hour 0–1 as a draft, hour 20–24 with outside players |
+| 3. Two players at one screen | 10 of the 42 awarded games are played at one shared screen, and two of five audience-voted winners are two-player games at one computer | Two people finish a round on one laptop with no help. | Two people from outside the team | Hour 20–24 |
+| 4. Small, and finished | A trait the awarded games share: play lasts minutes | A full round, from start to restart, plays by hour 6. | The owner, on a build that passes `npm run check` | Hour 6 |
+| 5. One strength people remember | Sites give awards by category: art, audio, design and theme | Visitors name what stood out, and it is the one strength the owner named in the brief. | Visitors at the booth | Hour 44–45 and the showcase |
+| 6. Ready for the booth | The showcase is where site awards are decided | A visitor starts, learns and restarts with no help, on a build that is full screen, has its sound on and reads from two metres. | A visitor at the booth | Hour 44–45 |
+
+The producer names the gates that are "not tested" or "open" on each clock line, and the owner decides what the remaining hours go to.
 
 ## Schedule
 
@@ -49,7 +51,7 @@ Hours count from the theme announcement at the site. Sites in the study announce
 | 2–6 | **First playable**: start → play → lose or win → restart. The art director prepares three look stances on one page. | `npm run check` passes. The owner plays one full round. Gate 4. |
 | 6–8 | The owner plays for ten minutes. Is the verb worth building on with no art? A "no" changes the verb at this point. **The owner picks a look stance and names the one strength of the entry: look, sound, design or use of the theme.** | A yes, said out loud. A look direction and the one strength in `DESIGN.md`. |
 | 8–20 | Parallel build in waves (`/jam-wave`): rules, art, sound, text, one owner per file. `/playtest` after every second wave. `/jam-night` while the owner rests. | Still worth playing. Still passes. |
-| 20–24 | Second full playtest, with outside people where the site allows: one person for gates 1 and 2, a pair for gate 3. The owner decides the cut proposals. | A stranger finishes a round without help. Gates 1 to 3. |
+| 20–24 | Second full playtest, with outside people where the site allows: a pair who play cold for gates 2 and 3, and one more person who hears the sentence for gate 1. The owner decides the cut proposals. | A stranger finishes a round without help. Gates 1 to 3. |
 | 24–36 | Content and feel in waves: more situations within the same systems. A response to every action. | Every addition is on the Should list. |
 | 36–42 | **Feature freeze at 36.** Defects, the opening thirty seconds, title, end screen, credits, three languages complete. | The opening explains itself. |
 | 42–44 | `/jam-ship`: review, export, package, captures, description, statement of AI use. The owner uploads and plays the uploaded build in a clean browser. | The uploaded build plays. |

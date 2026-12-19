@@ -21,7 +21,7 @@ flowchart LR
 | Phase | Routine | Seats | The owner's part | Exit test |
 |---|---|---|---|---|
 | Idea | `/jam-kickoff`, step 1 | `game-designer`, `game-master` | Picks one pitch. | One sentence a stranger understands. One verb. |
-| Grey-box | `/jam-kickoff`, steps 2 to 4 | `gameplay-engineer`, `art-director`, `producer` | Performs the verb, says whether it is worth building on, picks a look stance. | `npm run check` passes. A yes, said out loud. |
+| Grey-box | `/jam-kickoff`, steps 2 to 4 | `gameplay-engineer`, `art-director`, `game-designer`, `producer` | Performs the verb, says whether it is worth building on, picks a look stance and names the one strength. | `npm run check` passes. A yes, said out loud. |
 | Wave | `/jam-wave` | `producer`, then the seats on the wave card | Plays after each wave. Decides each cut. | The goal of the wave is playable and `npm run check` passes. |
 | Check | `/playtest` | `playtester`, `game-master`, the owners of the repairs | Tries the two or three things an agent cannot judge. Watches a real player in silence. | A stranger finishes a round without help. |
 | Night | `/jam-night` | `producer`, then one seat per item | Sleeps. Reads the morning record. | Every committed item passed its check. |
@@ -63,12 +63,12 @@ Where the session does not offer a tier's model, the lead passes the next larger
 | Last launch in a 5-hour window | Below a reading of 86% | Rule of this file: a brief is budgeted at five percentage points, and the stop value is 90%. |
 | Stop value of the week | Named by the owner before each jam, rehearsal or sprint, and recorded at the top of `WAVES.md` | Owner's direction |
 
-- **The reading.** The 5-hour figure and the weekly figure come from the owner's usage display. The lead asks the owner for both before each wave and before a night run, and passes them to the producer. Agents record the figures the owner gives and infer none.
-- **Wave size.** The number of briefs that fit between the 5-hour reading and 90%, at five percentage points each, up to five. At a reading of 60% a wave holds five agents, at 75% three, at 82% one, and from 86% none.
+- **The reading.** The 5-hour figure and the weekly figure come from the owner's usage display. The lead asks the owner for both before each routine that launches agents, and passes them to the producer. Agents record the figures the owner gives.
+- **Wave size.** The number of briefs that fit between the 5-hour reading and 90% at five percentage points each, and under the weekly stop value at 1.2 percentage points each, up to five. At a reading of 60% a wave holds five agents, at 75% three, at 82% one, and from 86% none.
 - **Forecast.** Before the opening wave the producer writes how many briefs the week still holds: the room under the weekly stop value divided by 1.2.
 - **Records.** Every wave records the readings before and after it in `WAVES.md`. From the third recorded wave of a game, the producer plans with the mean of those records.
 - **A session for each game.** A jam or a rehearsal starts in a session opened for that game. A call of a lead that carried the history since 4 December cost about one percentage point of a 5-hour window (agent measurement, 15 December 2026: the usage readings in `with-interest/CHECKPOINT.md` on branch `with-interest`).
-- **At a stop value.** New launches end. The lead commits what passes and asks the owner for the time of the reset, and the producer enters that time in `WAVES.md` with the next card. Until the reset the owner plays, films a player, talks to other jammers and writes the day's lessons.
+- **When launches stop.** From a 5-hour reading of 86%, or once the weekly figure has reached the owner's stop value, new launches end. The lead commits what passes and asks the owner for the time of the reset, and the producer enters that time in `WAVES.md` with the next card. Until the reset the owner plays, films a player, talks to other jammers and writes the day's lessons.
 
 ## Hand-offs
 
