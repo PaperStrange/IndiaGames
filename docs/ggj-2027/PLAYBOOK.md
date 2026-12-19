@@ -1,14 +1,17 @@
 # 48-hour playbook
 
-For a new game made from a theme in one weekend at a jam site. It keeps the project's standing rules (`AGENTS.md`, `CLAUDE.md`) and shortens the cycle time. The findings it rests on are in [`RESEARCH.md`](RESEARCH.md).
+For a new game made from a theme in one weekend at a jam site. It keeps the project's standing rules (`AGENTS.md`, `CLAUDE.md`) and shortens the cycle time. The findings it rests on are in [`RESEARCH.md`](RESEARCH.md). The wave rules, the tiers and the usage budget are in [`SWARM.md`](SWARM.md).
 
 ## Roles
 
 | Who | Does | Reserved |
 |---|---|---|
 | **Owner (human)** | Taste and final calls: which pitch, what to cut, when it is done. Plays every build with their own hands and ears. Talks to other jammers. Presents at the showcase. | Whether it is fun. Whether the audio sounds right. Registration and the submission. |
-| **Lead (main Claude session)** | Runs the schedule, assigns each file to one agent, launches agents in parallel, integrates, keeps the build passing, calls the cuts. | |
+| **Lead (main Claude session)** | Runs the schedule, launches each wave, integrates, keeps the build passing, brings the cut proposals to the owner. | |
+| `producer` | The clock, the usage readings, the wave cards, the night list and the cut proposals in `WAVES.md`. | |
 | `game-designer` | Theme meanings, three pitches, the three product questions, the one verb, scope tiers, tuning in `src/tuning.js`. | |
+| `game-master` | The check of the three pitches against the team's design cards, and the lessons from each playtest. | |
+| `art-director` | Three look stances while the verb is grey-boxed, the look direction in `DESIGN.md` after the owner's pick, the check of art work against it. | |
 | `gameplay-engineer` | Rules, scenes, tests. Owner of "it runs and a round can be finished". | |
 | `game-artist` | Palette, textures, HUD, title and end screens in `src/art.js`. | |
 | `audio-designer` | Sounds and music as code in `src/sounds.js`. The owner approves the mix by ear. | |
@@ -16,8 +19,26 @@ For a new game made from a theme in one weekend at a jam site. It keeps the proj
 | `playtester` | Plays cold in a real browser and reports what a newcomer meets. | |
 | `independent-reviewer` | Reads the exact diff, export and claims before anything is published. | |
 | `release-integrator` | Export, build manifest, submission package, credits, statement of AI use. | |
+| `market-scout` | After the jam: who plays such a game, where it can be shown, what each place asks for. | |
 
 Agents can show that a game runs, that a round can be finished and that no error appears: automated demo QA. Whether the game is fun is known when a person plays it.
+
+## Six gates
+
+Six tests of a jam entry, taken from "What the awarded games share" and "What the study changes in our preparation" in [`RESEARCH.md`](RESEARCH.md). Each gate is a hypothesis from desk research: the column "From the study" holds what the study gives for it, and whether a trait earned an award is unknown. Gate 3 applies to a pitch for two players at one device. The pitch decides who plays, and for a one-player pitch the owner writes "does not apply" in its row. The hours are those of a 48-hour jam, and a rehearsal scales them to its time budget.
+
+A gate passes when people do what its row says, and the owner writes the result in the "Gates" table of the game's `DESIGN.md`. Agents prepare the build and the questions, and the results are written by the owner.
+
+| Gate | From the study | Passed when | Who shows it | Checked at |
+|---|---|---|---|---|
+| 1. A premise that fits one sentence | A trait the awarded games share | A stranger hears the sentence once and says it back. | A person from outside the team who has not seen the game | Hour 0–1 as a draft, hour 20–24 with an outside person |
+| 2. The theme is the rule | A trait the awarded games share | A player names the theme after playing, with no hint. | Players from outside the team who have not heard the sentence | Hour 0–1 as a draft, hour 20–24 with outside players |
+| 3. Two players at one screen | 10 of the 42 awarded games are played at one shared screen, and two of five audience-voted winners with a known mechanic are two-player games at one computer | Two people finish a round on one laptop with no help. | Two people from outside the team | Hour 20–24 |
+| 4. Small, and finished | A trait the awarded games share: play lasts minutes | A full round, from start to restart, plays by hour 6. | The owner, on a build that passes `npm run check` | Hour 6 |
+| 5. One strength people remember | Sites give awards by category: art, audio, design and theme | Visitors name what stood out, and it is the one strength the owner named in the brief. | Visitors at the booth | Hour 44–45 and the showcase |
+| 6. Ready for the booth | The showcase is where site awards are decided | A visitor starts, learns and restarts with no help, on a build that is full screen, has its sound on and reads from two metres. | A visitor at the booth | Hour 44–45 |
+
+The producer names the gates that are "not tested" or "open" on each clock line, and the owner decides what the remaining hours go to.
 
 ## Schedule
 
@@ -25,19 +46,21 @@ Hours count from the theme announcement at the site. Sites in the study announce
 
 | Hour | Goal | Exit test |
 |---|---|---|
-| 0–1 | `/jam-kickoff <theme>`: the theme's meanings, three pitches from different readings, each with the four pitch questions answered. **The owner picks one.** | One sentence a stranger understands. One verb. |
-| 1–2 | Branch, scaffold, grey-box the verb with plain shapes. | The owner performs the verb and the game answers. |
-| 2–6 | **First playable**: start → play → lose or win → restart. | `npm run check` passes. The owner plays one full round. |
-| 6–8 | The owner plays for ten minutes. Is the verb worth building on with no art? A "no" changes the verb at this point. | A yes, said out loud. |
-| 8–20 | Parallel build: rules, art, sound, text, one owner per file. `/playtest` every few hours. | Still worth playing. Still passes. |
-| 20–24 | Second full playtest, with one outside person where the site allows. The cut list is applied. | A stranger finishes a round without help. |
-| 24–36 | Content and feel: more situations within the same systems. A response to every action. | Every addition is on the Should list. |
+| 0–1 | `/jam-kickoff <theme>`: the theme's meanings, three pitches from different readings, each with the four pitch questions answered, and the game master's check of the three. **The owner picks one.** | One sentence a stranger understands. One verb. Gates 1 and 2 as drafts. |
+| 1–2 | Branch, scaffold, grey-box the verb with plain shapes. The producer opens `WAVES.md`. | The owner performs the verb and the game answers. |
+| 2–6 | **First playable**: start → play → lose or win → restart. The art director prepares three look stances on one page. | `npm run check` passes. The owner plays one full round. Gate 4. |
+| 6–8 | The owner plays for ten minutes. Is the verb worth building on with no art? A "no" changes the verb at this point. **The owner picks a look stance and names the one strength of the entry: look, sound, design or use of the theme.** | A yes, said out loud. A look direction and the one strength in `DESIGN.md`. |
+| 8–20 | Parallel build in waves (`/jam-wave`): rules, art, sound, text, one owner per file. `/playtest` after every second wave. `/jam-night` while the owner rests. | Still worth playing. Still passes. |
+| 20–24 | Second full playtest, with outside people where the site allows: a pair who play cold for gates 2 and 3, and one more person who hears the sentence for gate 1. The owner decides the cut proposals. | A stranger finishes a round without help. Gates 1 to 3. |
+| 24–36 | Content and feel in waves: more situations within the same systems. A response to every action. | Every addition is on the Should list. |
 | 36–42 | **Feature freeze at 36.** Defects, the opening thirty seconds, title, end screen, credits, three languages complete. | The opening explains itself. |
 | 42–44 | `/jam-ship`: review, export, package, captures, description, statement of AI use. The owner uploads and plays the uploaded build in a clean browser. | The uploaded build plays. |
-| 44–45 | Booth set-up: the build on the owner's laptop, full screen, sound on, a restart that needs no explanation. The owner films one visitor playing. | A visitor starts and restarts alone. |
+| 44–45 | Booth set-up: the build on the owner's laptop, full screen, sound on, a restart that needs no explanation. The owner films one visitor playing. | A visitor starts and restarts alone. Gate 6, and the visitors' words for gate 5. |
 | 45–48 | The site's showcase and vote. | |
 
-Sleep is on the schedule. Agents continue overnight from a written task list that holds work the automated checks can judge. The owner reviews all of it in the morning.
+Sleep is on the schedule. `/jam-night` runs the night list in `WAVES.md`, which holds work the automated checks can judge. The owner reviews all of it in the morning.
+
+After the jam, `/jam-keep` puts what people did with the build, the team's measurements and the market view on one sheet, and the owner chooses keep, park or drop.
 
 ## Rules
 
@@ -67,6 +90,8 @@ Sleep is on the schedule. Agents continue overnight from a written task list tha
 
 ## Working with the agents
 
+- The producer writes each wave card in `WAVES.md`, and the lead launches the rows that run together in one message (`/jam-wave`).
+- The owner reads out the usage figures, and the reading sets the size of a wave, up to five agents. No brief is launched from 86% of a 5-hour window or once the weekly figure has reached the owner's stop value (`SWARM.md`).
 - Each agent gets one task on its own files with an exit test ("`npm run check` passes and the player can now …"). Independent tasks are launched together.
 - The engineer goes ahead of the others on any change to the round's state object, the texture names, the sound names passed to `playSound`, or the text keys passed to `t`. Art, audio and text follow those names.
 - After a parallel round the lead runs `npm run check`, and then the owner plays. An agent's report counts once the check and the owner's hands agree with it.

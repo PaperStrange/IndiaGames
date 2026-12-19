@@ -7,9 +7,9 @@ description: Add to the team's knowledge base. One study of one question from a 
 
 Input: a question or a study-list item, or the owner's words to record. The knowledge base and its card format are in `docs/knowledge/README.md`.
 
-You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step.
+You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. Before the first launch, ask the owner for the usage reading ("Usage budget" in `docs/ggj-2027/SWARM.md`).
 
-1. **Name the gap and the keeper.** Look and style: `art-director` and `docs/knowledge/art-direction.md`. Design across genres: `game-master` and `docs/knowledge/game-design.md`. How the team works: the lead and `docs/knowledge/team-craft.md`.
+1. **Name the gap and the keeper.** Look and style: `art-director` and `docs/knowledge/art-direction.md`. Design across genres: `game-master` and `docs/knowledge/game-design.md`. Players and the places where games are shown and sold: `market-scout` and `docs/knowledge/market.md`. How the team works: the lead and `docs/knowledge/team-craft.md`.
 2. **Choose the evidence.**
    - The owner's words: record them the same day, verbatim, with the date. No agent is needed.
    - The team's own work: the report, table or review that holds the numbers, with its commit.

@@ -6,6 +6,7 @@ The team has no art director and no game master with experience across genres. T
 |---|---|---|
 | [`art-direction.md`](art-direction.md) | The owner's taste, the rules for a game's look, what was picked and what was rejected, and the study list for art | `art-director` |
 | [`game-design.md`](game-design.md) | Lessons on verbs, loops, themes and genres, what the team measured in its own games, and the study list for design | `game-master` |
+| [`market.md`](market.md) | Who plays which games, where a small game is shown and sold, what each place asks for, and the study list for the market | `market-scout` |
 | [`team-craft.md`](team-craft.md) | How the agent team works well: briefs, cost, tools, reviews | the lead |
 
 ## A card
@@ -39,7 +40,7 @@ The owner, 16 December 2026: "I don't want you rely on my art sense and judgemen
 - **Options reach past the owner's taste.** Every set of options the team shows holds at least one that lies outside what the owner has asked for so far, marked as the team's own find with its reason.
 - **Studies reach past games.** The study lists draw on print and poster design, painting, film, architecture, music, toys and sport as well as games.
 - **Other people count.** What players, jam visitors and other makers do and say is evidence beside the owner's view. A human session with someone else can change a card that the owner's direction started.
-- **Each keeper brings a find.** In every iteration the art director and the game master each add one thing nobody asked for: a source, a reference or a question, with what the team could do with it.
+- **Each keeper brings a find.** In every iteration the art director, the game master and the market scout each add one thing nobody asked for: a source, a reference or a question, with what the team could do with it.
 - **The base outlives the jam.** Global Game Jam 2027 is the first use of this knowledge. The cards, the study lists and the learning routine continue through the year for every game the team makes.
 
 ## Rules

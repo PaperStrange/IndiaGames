@@ -6,7 +6,7 @@
 
 IndiaGames is an indie game side project owned by PaperStrange: five browser games in development, a public dashboard and a human-gated release workflow. A Codex agent team built it between 5 October and 3 December 2026 as an internal "GameJam" prototyping effort. Claude took over on 4 December 2026.
 
-The owner's current goal is Global Game Jam 2027: a new game from a surprise theme in 48 hours. The owner is a solo developer working with this agent team, and the game runs in the browser. `docs/ggj-2027/README.md` holds the jam facts and the steps up to the jam, `docs/ggj-2027/RESEARCH.md` the study of the jam (site award winners, entry statistics, AI rules, demos to play), and `docs/ggj-2027/PLAYBOOK.md` the 48 hours.
+The owner's current goal is Global Game Jam 2027: a new game from a surprise theme in 48 hours. The owner is a solo developer working with this agent team, and the game runs in the browser. `docs/ggj-2027/README.md` holds the jam facts and the steps up to the jam, `docs/ggj-2027/RESEARCH.md` the study of the jam (site award winners, entry statistics, AI rules, demos to play), `docs/ggj-2027/PLAYBOOK.md` the 48 hours and the six gates of an entry, and `docs/ggj-2027/SWARM.md` the agent team in waves across the full cycle of a game, with its usage budget.
 
 **Read a game's handover before working on that game.** The previous team left one standalone prompt per game. It is the source of truth for identities, commands, invariants and open questions.
 
@@ -132,7 +132,7 @@ cd <slug> && npm install && npm run check
 
 ## Knowledge base
 
-The team has no human art director and no game master with experience across genres. `docs/knowledge/` is the team's own knowledge, built by continuous learning at the owner's request of 16 December 2026: `art-direction.md` (kept by `art-director`), `game-design.md` (kept by `game-master`) and `team-craft.md` (kept by the lead). `docs/knowledge/README.md` gives the card format and the evidence classes.
+The team has no human art director and no game master with experience across genres. `docs/knowledge/` is the team's own knowledge, built by continuous learning at the owner's request of 16 December 2026: `art-direction.md` (kept by `art-director`), `game-design.md` (kept by `game-master`), `market.md` (kept by `market-scout`) and `team-craft.md` (kept by the lead). `docs/knowledge/README.md` gives the card format and the evidence classes.
 
 - A brief names the knowledge file its agent reads before working.
 - Every remark of the owner on look, feel or fun becomes a card the same day, in the owner's words. Such cards weigh most on taste.
@@ -157,5 +157,7 @@ The main session is the **lead / coordinator**. It reads the handover, plans a b
 | `release-integrator` | Release and dashboard integrator | Versioned export, dashboard and handover updates, publication check, candidate staging |
 | `art-director` | (new role) | The knowledge of look and style, style options for the owner, each game's look direction, checks of art work against it |
 | `game-master` | (new role) | The knowledge of game design across genres, genre briefs, checks of pitches and cards, lessons from play |
+| `producer` | (new role) | The clock, the usage readings, the wave cards, the night list and the cut proposals of a jam, a rehearsal or a sprint |
+| `market-scout` | (new role) | The knowledge of players and of the places where a small game is shown and sold, the market view for a keep-or-drop sheet |
 
-Skills: `/learn <question>` adds cards to the knowledge base, `/jam-kickoff <theme>` starts a new game from a brief, `/playtest <game>` checks and cold-plays a build, `/jam-ship <game>` publishes a development preview and prepares a jam submission, `/checkpoint` writes a restart checkpoint and updates the handover.
+Skills: `/learn <question>` adds cards to the knowledge base, `/jam-kickoff <theme>` starts a new game from a brief, `/jam-wave <game>` runs one parallel wave from the producer's card, `/jam-night <game>` runs the night list while the owner rests, `/playtest <game>` checks and cold-plays a build, `/jam-ship <game>` publishes a development preview and prepares a jam submission, `/jam-keep <game>` prepares the owner's decision to keep, park or drop a game, `/checkpoint` writes a restart checkpoint and updates the handover.

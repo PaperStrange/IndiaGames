@@ -5,7 +5,8 @@ The owner's goal is Global Game Jam 2027: a new game made from a surprise theme 
 | File | Holds |
 |---|---|
 | [`RESEARCH.md`](RESEARCH.md) | The study of 14 December 2026: jam facts, how site awards work, 42 awarded games from 2024 to 2026, what all jammers build, themes, AI rules, demos to play, and what the study changes in the preparation |
-| [`PLAYBOOK.md`](PLAYBOOK.md) | The 48 hours: roles, schedule, rules |
+| [`PLAYBOOK.md`](PLAYBOOK.md) | The 48 hours: roles, six gates, schedule, rules |
+| [`SWARM.md`](SWARM.md) | The agent team in waves across the full cycle of a game: seats of each phase, wave rules, tiers, usage budget, hand-offs |
 | [`REHEARSAL-1.md`](REHEARSAL-1.md) | The first rehearsal: theme, three pitches, state |
 
 ## From the owner
@@ -41,7 +42,7 @@ The owner's feedback on the existing games: it is unclear how to play, loops rep
 | `scripts/new-game.sh` | Copies the starter to `<slug>/` on the game's branch and lists the places to edit by hand. |
 | `scripts/export-development.sh`, `scripts/write-build-manifest.py` | Run a starter-based game's checks and write `development/<game-id>/<version>/` with a build manifest in the existing format. |
 | `scripts/summarize-ggj-entries.py` | Prints the dataset numbers cited in `RESEARCH.md`. |
-| `.claude/agents/`, `.claude/skills/` | The team, mapped onto `docs/TEAM.md`, and four routines: `/jam-kickoff`, `/playtest`, `/jam-ship`, `/checkpoint`. |
+| `.claude/agents/`, `.claude/skills/` | The team, mapped onto `docs/TEAM.md`, and its routines: `/jam-kickoff`, `/jam-wave`, `/jam-night`, `/playtest`, `/jam-ship`, `/jam-keep`, `/learn`, `/checkpoint`. |
 | `AGENTS.md` | The owner's mandatory rules for every agent. |
 
 The starter has been run by its own tests and browser suite. No person has played a game made from it, and nobody has listened to its audio.
@@ -61,8 +62,8 @@ Facts from the study that bear on the question: among jam entries that declare a
 2. **The owner plays the demos** listed in `RESEARCH.md` and notes what the list there asks.
 3. **Rehearsal 1, about four hours**, on the practice theme "Borrowed" with the pitch "With Interest" (`REHEARSAL-1.md`). Purpose: run the whole pipeline once, from pitch to a checked build.
 4. **The starter gains two players at one device**: a second set of keys, a second gamepad and two touch areas, covered by its browser suite.
-5. **Rehearsal 2, one day**, with a game for two players at one device. Purpose: a game a stranger finishes without help. One real person or pair plays it cold while the owner watches in silence and films it. That session is also the project's first recorded human observation of any build.
-6. **Rehearsal 3, half length**, with the export, the submission package, a practice upload and a mock booth: the owner sets the build on a table and a visitor plays with no explanation.
+5. **Rehearsal 2, one day**, with a game for two players at one device. Purpose: a game a stranger finishes without help. A real pair plays it cold while the owner watches in silence and films it. That session is also the project's first recorded human observation of any build. It tests gates 1 to 4 of the playbook: a pair plays cold for gates 2 and 3, and gate 1 is asked of a person who has not seen the game. With fewer than four gates passed, the producer proposes cuts and rehearsal 3 starts from the smaller game.
+6. **Rehearsal 3, half length**, with the export, the submission package, a practice upload and a mock booth: the owner sets the build on a table and a visitor plays with no explanation. The mock booth tests gates 5 and 6. With a gate still open afterwards, the lead names it and the owner decides what the jam entry aims for.
 7. **Prep Week, 18–22 January 2027**: lessons from the rehearsals go into the starter, the playbook and the agent definitions, which then stay unchanged until the jam. Laptop, charger, headphones, gamepads and browser are checked.
 
 After each rehearsal five lines go into the "Lessons" section of the game's `DESIGN.md`: what cost the most time, where the agents went wrong, what to change in the starter.

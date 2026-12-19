@@ -33,6 +33,7 @@ Each file has one owning role, so several agents can work at the same time.
 | `src/sounds.js` | Instruments, sound effects, music, the mute state | audio-designer |
 | `src/locales.js` | All player-facing text in three languages | writer-localizer |
 | `DESIGN.md` | The design record | game-designer |
+| `WAVES.md` | The clock, the usage readings, the wave cards, the night list and the cut proposals | producer |
 
 ## How the pieces work
 
