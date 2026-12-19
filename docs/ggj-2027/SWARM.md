@@ -29,6 +29,8 @@ flowchart LR
 | Keep, park or drop | `/jam-keep` | `playtester`, `producer`, `market-scout`, `game-master`, `game-designer` | Shows the game to five new players. Decides. | The decision in the owner's words, with its date. |
 | Learn | `/learn` | `game-master`, `art-director`, `market-scout`, the lead | Says what they liked and disliked. | Each card names the work it changes. |
 
+The exit tests of Idea, Grey-box, Check and Ship lead to the six gates of [`PLAYBOOK.md`](PLAYBOOK.md). The team prepares the build and the questions for a gate, people's play passes it, and the owner writes the result.
+
 ## A wave
 
 1. **One writer per file.** The wave card names the files each agent may write, and each file appears once among the rows that run together.

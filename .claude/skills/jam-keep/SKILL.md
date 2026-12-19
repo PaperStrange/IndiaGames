@@ -15,6 +15,7 @@ You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. One agent runs 
 4. **Lessons.** Launch `game-master` for the lessons from play. Remarks of the owner on look go to `art-director`. The cards enter the knowledge base through `/learn`.
 5. **Sheet.** Launch `game-designer` to write the section "Keep, park or drop" in the game's `DESIGN.md`:
    - the three product questions, each with the evidence beside it and the class of that evidence;
+   - the six gates of `docs/ggj-2027/PLAYBOOK.md`, each with the owner's result from the "Gates" table;
    - what a player or visitor asked for that a browser build serves poorly, for the owner's question on Godot and Unity;
    - the licence line of card M-1 in `docs/knowledge/market.md` and, where the owner filmed a visitor playing, what that film shows;
    - three complete options. Keep: the next milestone, the handover and, when the owner wants the game shown, the dashboard entry. Park: the game stays on its branch with a checkpoint. Drop: the lessons stay in the knowledge base and the branch stays as history;

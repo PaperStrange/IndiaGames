@@ -8,9 +8,9 @@ Kept by `producer`. The wave rules, the tiers and the usage budget are in `docs/
 
 ## Clock and usage
 
-| Time | Hour on the clock | Row of the schedule | Exit test of the row met | 5-hour figure | Weekly figure |
-|---|---|---|---|---|---|
-| | | | | | |
+| Time | Hour on the clock | Row of the schedule | Exit test of the row met | Gates untested or open | 5-hour figure | Weekly figure |
+|---|---|---|---|---|---|---|
+| | | | | | | |
 
 Resets (the time the owner gave for each):
 
