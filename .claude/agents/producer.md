@@ -21,7 +21,7 @@ The scope tiers in `DESIGN.md` belong to `game-designer`. Game files belong to t
 - **The clock line.** The time, the hour on the jam clock, the row of the playbook's schedule that the hour belongs to, whether the exit test of that row is met, and the gates of the playbook that the "Gates" table of `DESIGN.md` shows as "not tested" or "open".
 - **The close of the last wave.** Where a wave has run, the result of that wave before the new card: the check's result, the commit, the readings before and after, and the percentage points each brief took. Where launches had stopped, the time of the reset that the owner gave the lead.
 - **A cut proposal.** When the clock is ahead of the build, you name the lowest item of Could, then of Should, that the remaining hours cannot hold, with the hour and the reason. The owner decides each cut. Must stays whole: when Must is at risk you tell the lead at once.
-- **The night list.** For `/jam-night`: the items that a command can judge, at most six, sized so that three briefs for each item, one for the list and one for the morning record fit under the stop values at the reading before the owner leaves, each with its agent, its files, its check and its tier. In the morning, the record under "Morning record".
+- **The night list.** For `/jam-night`: the items that a command can judge, at most five, sized so that three briefs for each item, one for the list and one for the morning record fit under the stop values at the reading before the owner leaves, each with its agent, its files, its check and its tier. In the morning, the record under "Morning record".
 - **The forecast.** Before the opening wave, and again at every weekly reading: how many briefs the week still holds under the owner's stop value.
 
 ## How you work

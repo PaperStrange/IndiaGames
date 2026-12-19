@@ -10,7 +10,7 @@ Input: a game (slug or name), the hour the owner returns, and anything the owner
 You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. The usage budget is in `docs/ggj-2027/SWARM.md`.
 
 1. **Before the owner leaves.** The build passes `npm run check` and is committed and pushed. Ask the owner for the hour of return and for the usage reading: the 5-hour figure and the weekly figure. The weekly stop value stands at the head of `<slug>/WAVES.md`.
-2. **List.** Launch `producer` with the game folder, the reading and the owner's words. It writes the night list in `<slug>/WAVES.md`: at most six items, sized so that three briefs for each item, one for the list and one for the morning record fit under the stop values, each with its agent, its files, the command that judges it and its tier. The list holds work of these kinds:
+2. **List.** Launch `producer` with the game folder, the reading and the owner's words. It writes the night list in `<slug>/WAVES.md`: at most five items, sized so that three briefs for each item, one for the list and one for the morning record fit under the stop values, each with its agent, its files, the command that judges it and its tier. The list holds work of these kinds:
    - unit tests for rules that exist, and repairs of defects that a test reproduces;
    - bot runs with their tables, and tuning inside the ranges that `DESIGN.md` names;
    - text completeness in en, ja and zh-Hans, and overflow at the playtester's viewports;
