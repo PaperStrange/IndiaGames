@@ -315,3 +315,73 @@ body[data-mode="contrast"] .map-head .map-clock.fracture-break{animation:fractur
 /* 语言菜单 title 里的提示也以可见文字写在页头下方，触摸玩家同样看得到 */
 .locale-note{flex-basis:100%;margin:0;text-align:right;font-size:.875rem;color:var(--muted)}
 body[data-mode="contrast"] :is(.forecast-label,.close-encounter,.anchor-option,.toast,#borrowCopy,.locale-field>span,.plan-instruction,#runLabel){font-size:.875rem}
+
+/* TB-46 Leaded Glass(thirteenth-bell-b),只用于 Contrast。docs/LOOK-TB-46.md 写明取舍。
+ * 文字只用一组颜色:#E6A21A 配 #0C0C10,或反过来。紫 #5C2E91、绿 #0E7C66、红 #B5122E 只做标记和形状。
+ * 颜色平涂:没有渐变、阴影、模糊和半透明。 */
+.rose-clock,.window-cracks{display:none}
+html:has(body[data-mode="contrast"]){background:#0C0C10}
+body[data-mode="contrast"]{
+  --lg-ink:#0C0C10;--lg-amber:#E6A21A;--lg-ruby:#B5122E;--lg-emerald:#0E7C66;--lg-violet:#5C2E91;
+  --bg:#0C0C10;--paper:#0C0C10;--paper-2:#0C0C10;--ink:#E6A21A;--muted:#E6A21A;--line:#E6A21A;--accent:#E6A21A;--accent-strong:#E6A21A;
+  --brass:#E6A21A;--teal:#E6A21A;--night:#0C0C10;--night-2:#0C0C10;--night-ink:#E6A21A;--good:#E6A21A;--danger:#E6A21A;--warning:#E6A21A;
+  background:#0C0C10;color:#E6A21A
+}
+/* 下面三条规则用 :where() 保持同一 specificity,后写的规则覆盖先写的规则 */
+body[data-mode="contrast"] :where(:not(svg,svg *)){color:#E6A21A!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;border-color:#E6A21A!important}
+body[data-mode="contrast"] :focus-visible{outline:3px solid #E6A21A!important;outline-offset:3px}
+/* 不透明的黑色窗格:浮在窗画之上的控件和所有面板 */
+body[data-mode="contrast"] :where(.event,.event-card,.place,.map-caption,.legend,.map-landmarks i,.toast,.panel,.contrast-disclosure,#minaThread,.visit-plan,#planDock #result,.phase-strip,.square-status,#batchSquareScene,.choice,.prediction,.anchor-option,.text-btn,.locale-choice,.mode-switch button){background-color:#0C0C10!important}
+/* 同一组颜色反过来:主按钮、当前地区、当前时段、已选的行动、已选的版本 */
+body[data-mode="contrast"] :where(.primary,.place.current,.phase.active,.choice[aria-pressed="true"],.mode-switch button[aria-pressed="true"],#followMina,.prediction[aria-pressed="true"]),
+body[data-mode="contrast"] :where(.primary,.place.current,.phase.active,.choice[aria-pressed="true"],.mode-switch button[aria-pressed="true"],#followMina,.prediction[aria-pressed="true"]) :where(:not(svg,svg *)){background-color:#E6A21A!important;color:#0C0C10!important;border-color:#0C0C10!important}
+body[data-mode="contrast"] .place.current:after{background:#E6A21A!important;color:#0C0C10!important}
+body[data-mode="contrast"] #startHow div,body[data-mode="contrast"] #startHow b{font-size:.875rem}
+body[data-mode="contrast"] #startMute{min-width:44px}
+/* 停用的控件不变淡,改用虚线边框区分形状 */
+body[data-mode="contrast"] :is(button,select):is(:disabled,[aria-disabled="true"]){opacity:1!important;border-style:dashed!important}
+/* 窗格之间的粗黑铅条,和每块窗格边上的一条宝石色标记 */
+body[data-mode="contrast"] :is(.event-card,.panel,.contrast-disclosure,.square-status,#batchSquareScene){border:2px solid #E6A21A!important;border-radius:0!important;outline:6px solid #0C0C10}
+body[data-mode="contrast"] #minaThread{border:2px solid #E6A21A!important;border-left:12px solid var(--lg-ruby)!important;border-radius:0}
+body[data-mode="contrast"] .visit-plan,body[data-mode="contrast"] #planDock #result{border:2px solid #E6A21A!important;border-left:12px solid var(--lg-violet)!important;border-radius:0!important}
+body[data-mode="contrast"] .visit-plan{border-bottom:0!important}
+body[data-mode="contrast"] #planDock #result{border-top:0!important}
+body[data-mode="contrast"] .place{border:2px solid #E6A21A!important;border-left:10px solid var(--lg-ruby)!important;border-radius:0;outline:4px solid #0C0C10}
+body[data-mode="contrast"] .place.known{border-left-color:var(--lg-emerald)!important}
+body[data-mode="contrast"] .place.current{border-left-color:#0C0C10!important}
+body[data-mode="contrast"] .place.known .district-number{background:transparent!important;border-radius:0}
+body[data-mode="contrast"] .choice{border:2px solid #E6A21A!important;border-radius:0}
+body[data-mode="contrast"] .choice.fracture-warning{border-left:10px solid var(--lg-ruby)!important}
+body[data-mode="contrast"] .choice[aria-pressed="true"]{border-left:10px solid var(--lg-violet)!important}
+body[data-mode="contrast"] :is(.primary,.text-btn,.mode-switch button,.locale-choice,.prediction,.anchor-option,#followMina,.close-encounter){border:2px solid #E6A21A!important;border-radius:0!important}
+body[data-mode="contrast"] .phase-strip{border:2px solid #E6A21A!important;border-radius:0!important}
+body[data-mode="contrast"] .phase{border-color:#E6A21A!important}
+/* 计量:Fracture 是四块方形窗格,亮起时为红色;其余的点是平涂琥珀 */
+body[data-mode="contrast"] .fracture-dot{border:2px solid #E6A21A!important;border-radius:0!important}
+body[data-mode="contrast"] .fracture-dot.on{background-color:var(--lg-ruby)!important}
+body[data-mode="contrast"] .pulse{background-color:#E6A21A!important;border-radius:0!important}
+/* 城镇的窗:窗画与裂纹 */
+body[data-mode="contrast"] .town-map{background:#0C0C10;border:2px solid #E6A21A!important;border-radius:0;outline:6px solid #0C0C10}
+body[data-mode="contrast"] .map-canvas:after{display:none}
+body[data-mode="contrast"] .map-caption,body[data-mode="contrast"] .map-landmarks i,body[data-mode="contrast"] .legend{border:2px solid #E6A21A!important;border-radius:0!important}
+body[data-mode="contrast"] .window-cracks{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+body[data-mode="contrast"] .window-crack{fill:none;stroke:#E6A21A;stroke-width:2;stroke-linejoin:miter;stroke-linecap:square;vector-effect:non-scaling-stroke;visibility:hidden}
+body[data-mode="contrast"] .window-crack.on{visibility:visible}
+/* 玫瑰窗钟:十三片花瓣在指针下面 */
+body[data-mode="contrast"] .map-head{grid-template-columns:1fr 56px}
+body[data-mode="contrast"] .map-head .map-clock{width:56px;height:56px;border:2px solid #E6A21A!important;background:#0C0C10!important}
+body[data-mode="contrast"] .map-clock .rose-clock{display:block;position:absolute;inset:0;width:100%;height:100%}
+/* chimeWave 把环放大到 1.48 倍;环从花瓣内侧开始,放大后只略过钟的边缘,390 px 宽时不越出视口 */
+body[data-mode="contrast"] .map-head .map-clock.chime:after{inset:8px;border:3px solid #E6A21A;z-index:2}
+body[data-mode="contrast"] .map-clock :is(.clock-hand,.clock-pin){z-index:1;background-color:#E6A21A!important;outline:2px solid #0C0C10;border-radius:0}
+body[data-mode="contrast"] .map-clock .clock-hand.hour{width:4px}
+body[data-mode="contrast"] .map-clock .clock-hand.minute{width:3px}
+/* Bell Square 回执里的人和物:平涂的单块窗格,粗黑铅条 */
+body[data-mode="contrast"] .square-map .square-ground{fill:var(--lg-emerald);stroke:#0C0C10;stroke-width:6}
+body[data-mode="contrast"] .square-map :is(.square-main-route,.square-route){stroke:#E6A21A}
+body[data-mode="contrast"] .square-map .square-side-route,body[data-mode="contrast"] .square-side-route.prepared{stroke:#E6A21A}
+body[data-mode="contrast"] .square-crowd{fill:var(--lg-violet);stroke:#0C0C10;stroke-width:4}
+body[data-mode="contrast"] .square-mina{fill:#E6A21A;stroke:#0C0C10;stroke-width:4}
+body[data-mode="contrast"] .square-crate{fill:#0C0C10;stroke:#E6A21A}
+body[data-mode="contrast"] .square-redflower{fill:var(--lg-ruby);stroke:#0C0C10}
+body[data-mode="contrast"] :is(.square-well,.square-stall,.square-masks,.square-clue){fill:var(--lg-violet);stroke:#0C0C10}

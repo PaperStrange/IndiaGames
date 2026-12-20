@@ -1,0 +1,140 @@
+[
+  {
+    "schema_version": 1,
+    "id": "thirteenth-bell-town-window-leaded-glass",
+    "game_branch": "the-thirteenth-bell",
+    "use_class": "runtime",
+    "lifecycle": "candidate",
+    "player_job": "Shows Bellweather as one leaded-glass window, so the six districts and the bell tower read as flat panes behind the district buttons.",
+    "semantic_role": "Decoration behind the district buttons; districts, names and states stay in the buttons' text.",
+    "owner_role": "game-artist",
+    "accepted_owner": null,
+    "origin": {
+      "kind": "project_authored",
+      "creator": "game-artist agent",
+      "source_url": null,
+      "source_commit": null,
+      "source_path": "assets/images/town-map-nocturne.svg",
+      "retrieved_or_created_at": "2026-12-20",
+      "tool_and_version": "Hand-written SVG",
+      "generation_brief_or_receipt": "docs/LOOK-TB-46.md; thirteenth-bell-b in docs/polish-sprint-2026-12-16/LOOK.md on main",
+      "input_rights_evidence": "No external input; only the five colours of the palette."
+    },
+    "rights": {
+      "status": "project_provenance_recorded",
+      "license_name": "Creative artwork reserved under this branch's LICENSE",
+      "license_text_path_or_url": "LICENSE",
+      "permission_evidence": null,
+      "allowed_use": "This game",
+      "attribution_text": null,
+      "attribution_location_in_build": null,
+      "restrictions": [],
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "source": {
+      "editable_path": "assets/images/town-map-nocturne.svg",
+      "sha256": "dfd0e2dc5dddac1c44ae1ba5077c136231eb463dc0f0d75c9ec7309449175431",
+      "bytes": 4451,
+      "dimensions_or_viewbox": "0 0 1200 900",
+      "generator_command": null,
+      "parent_asset_id": null
+    },
+    "export": {
+      "path": "Inlined as a base64 data URI by build.mjs",
+      "format": "image/svg+xml",
+      "sha256": "dfd0e2dc5dddac1c44ae1ba5077c136231eb463dc0f0d75c9ec7309449175431",
+      "bytes": 4451,
+      "dimensions_or_viewbox": "0 0 1200 900",
+      "transform_recipe": "base64, unchanged bytes",
+      "build_version": null,
+      "source_commit": null,
+      "active_or_unused": "active in Contrast; Original uses assets/images/town-map.svg",
+      "first_load_or_lazy": "first_load"
+    },
+    "accessibility": {
+      "decorative": true,
+      "alt_keys": {"en": null, "ja": null, "zh-Hans": null},
+      "text_in_image": "none",
+      "fallback": "District buttons carry every name and state as text.",
+      "reduced_motion_or_muted_equivalent": "Static image."
+    },
+    "validation": {
+      "technical_receipts": ["tests/look-browser.mjs"],
+      "human_observations": [],
+      "physical_devices_observed": [],
+      "fluent_locales_reviewed": [],
+      "unresolved_questions": ["Whether the owner keeps the look once it meets the whole game."],
+      "publication_readback": null
+    }
+  },
+  {
+    "schema_version": 1,
+    "id": "thirteenth-bell-rose-clock-and-cracks",
+    "game_branch": "the-thirteenth-bell",
+    "use_class": "runtime",
+    "lifecycle": "candidate",
+    "player_job": "The rose-window clock with thirteen petals sits behind the clock hands beside the map heading; one hairline amber crack per point of Fracture runs across the town window.",
+    "semantic_role": "The clock hands show the hour; the cracks repeat the Fracture count, which the plan and the result also state in text.",
+    "owner_role": "game-artist",
+    "accepted_owner": null,
+    "origin": {
+      "kind": "project_authored",
+      "creator": "game-artist agent",
+      "source_url": null,
+      "source_commit": null,
+      "source_path": "index.html (svg.rose-clock inside #mapClock, svg.window-cracks inside .map-canvas)",
+      "retrieved_or_created_at": "2026-12-20",
+      "tool_and_version": "Hand-written inline SVG",
+      "generation_brief_or_receipt": "docs/LOOK-TB-46.md",
+      "input_rights_evidence": "No external input."
+    },
+    "rights": {
+      "status": "project_provenance_recorded",
+      "license_name": "Creative artwork reserved under this branch's LICENSE",
+      "license_text_path_or_url": "LICENSE",
+      "permission_evidence": null,
+      "allowed_use": "This game",
+      "attribution_text": null,
+      "attribution_location_in_build": null,
+      "restrictions": [],
+      "reviewer": null,
+      "reviewed_at": null
+    },
+    "source": {
+      "editable_path": "index.html",
+      "sha256": null,
+      "bytes": null,
+      "dimensions_or_viewbox": "rose -50 -50 100 100; cracks 0 0 1200 900",
+      "generator_command": null,
+      "parent_asset_id": null
+    },
+    "export": {
+      "path": "Inside the built index.html",
+      "format": "inline SVG",
+      "sha256": null,
+      "bytes": null,
+      "dimensions_or_viewbox": "rose -50 -50 100 100; cracks 0 0 1200 900",
+      "transform_recipe": "none",
+      "build_version": null,
+      "source_commit": null,
+      "active_or_unused": "active in Contrast; hidden in Original",
+      "first_load_or_lazy": "first_load"
+    },
+    "accessibility": {
+      "decorative": true,
+      "alt_keys": {"en": null, "ja": null, "zh-Hans": null},
+      "text_in_image": "none",
+      "fallback": "Fracture is written as text in the plan, the result and the batch receipt.",
+      "reduced_motion_or_muted_equivalent": "Cracks appear without motion; the clock's chime ring follows the existing reduced-motion rule."
+    },
+    "validation": {
+      "technical_receipts": ["tests/look-browser.mjs"],
+      "human_observations": [],
+      "physical_devices_observed": [],
+      "fluent_locales_reviewed": [],
+      "unresolved_questions": [],
+      "publication_readback": null
+    }
+  }
+]
