@@ -459,7 +459,7 @@ strong {
 
 .steps {
   display:flex;
-  margin:14px 0 42px;
+  margin:14px 0 26px;
   gap:0;
   border-bottom:1px solid var(--line);
 }
@@ -495,11 +495,11 @@ strong {
 .center-heading {
   text-align:center;
   max-width:610px;
-  margin:0 auto 30px;
+  margin:0 auto 20px;
 }
 
 .center-heading h1 {
-  margin:13px 0;
+  margin:8px 0;
 }
 
 .center-heading .lede {
@@ -553,7 +553,7 @@ strong {
 }
 
 .scene-illustration {
-  height:95px;
+  height:76px;
   width:100%;
   border-radius:5px;
   background:#e5dfc9;
@@ -625,7 +625,7 @@ strong {
 .scene-check {
   font-size:8px;
   letter-spacing:.11em;
-  margin-top:25px;
+  margin-top:16px;
   color:#507047;
 }
 
@@ -636,6 +636,16 @@ strong {
   gap:14px;
   margin-top:29px;
   text-align:center;
+}
+
+/* 场景选择页：继续按钮贴住视口底边，与场景卡片同时可见 */
+.scene-grid+.center-actions {
+  position:sticky;
+  bottom:0;
+  z-index:4;
+  margin-top:8px;
+  padding:12px 0;
+  background:var(--paper);
 }
 
 .small {
@@ -1371,7 +1381,7 @@ noscript {
     font-size:10px;
   }
   .steps {
-    margin:7px 0 29px;
+    margin:7px 0 18px;
     gap:12px;
   }
   .step {
@@ -1400,19 +1410,19 @@ noscript {
     margin:auto;
   }
   .scene-card {
-    padding:18px 18px 18px 122px;
+    padding:14px 18px 14px 102px;
     position:relative;
-    min-height:148px;
+    min-height:112px;
   }
   .scene-card.selected {
-    padding:17px 17px 17px 121px;
+    padding:13px 17px 13px 101px;
   }
   .scene-illustration {
     position:absolute;
     left:13px;
-    top:14px;
-    width:92px;
-    height:116px;
+    top:12px;
+    width:74px;
+    height:88px;
     font-size:50px;
     flex-direction:column;
     line-height:1;
@@ -1439,6 +1449,17 @@ noscript {
   }
   .center-actions {
     margin-top:24px;
+  }
+  .scene-grid+.center-actions {
+    flex-direction:row;
+    gap:14px;
+    margin-top:8px;
+    padding:10px 0 12px;
+    border-top:1px solid var(--line);
+    text-align:left;
+  }
+  .scene-grid+.center-actions button {
+    flex:none;
   }
   .center-actions .small {
     font-size:10px;
