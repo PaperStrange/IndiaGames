@@ -95,7 +95,7 @@ window.TTB_UI_MESSAGES = [
   "Dawn · 7:00",
   "Demo version",
   "Development 0.3.1",
-  "Development 0.4.0",
+  "Development 0.5.0",
   "Dusk",
   "Dusk interrupted",
   "Dusk · 18:20",

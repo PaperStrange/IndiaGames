@@ -1,4 +1,4 @@
-/* Words regression for the cards TB-43 to TB-45. Real pointer input, no game-state injection.
+/* Words regression for the cards TB-43 to TB-45 and the shown version. Real pointer input, no game-state injection.
  * PLAYWRIGHT_MODULE=/path/to/playwright CHROME_BIN=/path/to/chromium node tests/words-browser.mjs
  * BELL_WORDS_EVIDENCE sets the report directory. Counts measure length only; understanding needs a human session.
  */
@@ -177,6 +177,17 @@ async function checkUnderstandButton(locale) {
   await context.close();
 }
 
+// 版本号：页面的 meta game-version 和开发版标签都写出 GAME_VERSION
+const GAME_VERSION = '0.5.0';
+async function checkShownVersion(locale) {
+  const { context, page, errors } = await openGame('?mode=contrast', locale);
+  const meta = await page.locator('meta[name="game-version"]').getAttribute('content');
+  const label = (await page.locator('.development-label').innerText()).trim();
+  assert.deepEqual(errors, []);
+  report.cases.push({ card: 'version', locale, meta, label, pass: meta === GAME_VERSION + '-development' && label.endsWith(' ' + GAME_VERSION) });
+  await context.close();
+}
+
 (async () => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || '/usr/bin/chromium', args: ['--no-sandbox'] });
@@ -184,6 +195,7 @@ async function checkUnderstandButton(locale) {
   for (const locale of Object.keys(BROWSER_LOCALES)) await checkOriginalDialog(locale);
   for (const locale of Object.keys(BROWSER_LOCALES)) await checkModeNames(locale);
   for (const locale of Object.keys(BROWSER_LOCALES)) await checkUnderstandButton(locale);
+  for (const locale of Object.keys(BROWSER_LOCALES)) await checkShownVersion(locale);
   const failed = report.cases.filter((entry) => !entry.pass);
   report.status = failed.length ? 'fail' : 'pass';
   assert.deepEqual(failed, [], 'words checks');
