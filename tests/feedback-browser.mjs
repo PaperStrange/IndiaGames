@@ -47,7 +47,11 @@ async function openContrast(motion) {
   await context.addInitScript(() => {
     window.__animations = [];
     window.__statusTexts = [];
-    addEventListener('animationstart', (event) => window.__animations.push(event.animationName), true);
+    window.__animationStarts = [];
+    addEventListener('animationstart', (event) => {
+      window.__animations.push(event.animationName);
+      window.__animationStarts.push({ name: event.animationName, target: event.target.id, at: performance.now() });
+    }, true);
     addEventListener('DOMContentLoaded', () => {
       new MutationObserver(() => {
         for (const region of document.querySelectorAll('[role="status"]')) {
@@ -89,6 +93,27 @@ async function checkCatastrophe(motion) {
   const distinct = animations.filter((name) => name !== 'chimeWave');
   const pass = announced && (motion === 'reduce' ? animations.length === 0 : distinct.length > 0);
   report.cases.push({ card: 'TB-35', motion, fracture, catastropheText, announced, animations, statusTexts, pass });
+  await context.close();
+}
+
+// TB-37：钟声带来 Momentum 时，300 ms 之内 Momentum 计数上开始一个动画；reduce 时没有动画，数字照样变化
+async function checkMomentumGain(motion) {
+  const { context, page, errors } = await openContrast(motion);
+  await page.locator('#startBtn').click();
+  await page.locator('#forecastSummary').click();
+  await page.locator('#predictionChoices button').first().click();
+  await page.locator('#followMina').click();
+  await page.locator('[data-action="square-flowers"]').click();
+  const before = await page.locator('#momentum').innerText();
+  const pressedAt = await page.evaluate(() => { window.__animationStarts = []; return performance.now(); });
+  await page.locator('#continueBtn').click();
+  await page.waitForTimeout(400);
+  const after = await page.locator('#momentum').innerText();
+  const onCounter = (await page.evaluate(() => window.__animationStarts)).filter((start) => start.target === 'momentum').map((start) => ({ name: start.name, afterPressMs: Math.round(start.at - pressedAt) }));
+  assert.deepEqual(errors, []);
+  const rose = Number(after) > Number(before);
+  const pass = rose && (motion === 'reduce' ? onCounter.length === 0 : onCounter.some((start) => start.afterPressMs <= 300));
+  report.cases.push({ card: 'TB-37', motion, before, after, onCounter, pass });
   await context.close();
 }
 
@@ -145,7 +170,9 @@ async function checkLosingEnding(viewportName, locale) {
   report.browser = browser.version();
   for (const motion of ['no-preference', 'reduce']) await checkCatastrophe(motion);
   for (const viewportName of Object.keys(VIEWPORTS)) for (const locale of Object.keys(BROWSER_LOCALES)) await checkLosingEnding(viewportName, locale);
-  const byMotion = Object.fromEntries(report.cases.filter((entry) => entry.card === 'TB-35').map((entry) => [entry.motion, entry.statusTexts]));
+  for (const motion of ['no-preference', 'reduce']) await checkMomentumGain(motion);
+  // 比较两种动态设置下宣告破局的那段 status 文字
+  const byMotion = Object.fromEntries(report.cases.filter((entry) => entry.card === 'TB-35').map((entry) => [entry.motion, entry.statusTexts.filter((text) => text.includes(entry.catastropheText))]));
   report.sameStatusTextBothMotions = JSON.stringify(byMotion['no-preference']) === JSON.stringify(byMotion.reduce);
   const failed = report.cases.filter((entry) => !entry.pass);
   report.status = failed.length || !report.sameStatusTextBothMotions ? 'fail' : 'pass';

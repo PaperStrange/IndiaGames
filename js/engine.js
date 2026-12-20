@@ -58,6 +58,8 @@
     function frameOriginalMap(){var lowest=$$('.place').reduce(function(a,b){return b.getBoundingClientRect().bottom>a.getBoundingClientRect().bottom?b:a});lowest.scrollIntoView({block:'nearest'})}
     // 破局写进 status 区域；同一时刻已有提示（例如刚定下的记忆）时接在它后面，两句都保留
     function announceCatastrophe(){var el=$('#toast');toast((el.classList.contains('show')?el.textContent+' ':'')+$('#batchIntro').textContent)}
+    // Momentum 增加时计数跳动一次；减少动态效果时只改数字
+    function pulseMomentum(){var el=$('#momentum');el.classList.remove('gain');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden){void el.offsetWidth;el.classList.add('gain')}}
     function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},1300)}
     function note(message,values){var entry={message:message,values:values||{}};if(!state.journal.some(function(e){return JSON.stringify(e)===JSON.stringify(entry)})){state.journal.unshift(entry);state.journal=state.journal.slice(0,6)}}
     function memoryName(kind){return {route:t('Hidden route'),song:t("Bell's true song"),lens:t('Ember lens')}[kind]}
@@ -250,7 +252,7 @@
     function showReset(){render();if(state.loop===3){$('#resetTitle').textContent=t('The loop closes without you.');var missing=['route','song','lens'].filter(function(kind){return !state.anchors[kind]}).map(memoryName);$('#resetText').textContent=t('Bellweather freezes between midnight and morning. You reached the final day without anchoring a complete path to the bell. This expedition ends here—but the scars remain visible in this run.')+(missing.length?' '+t('Still missing: {memories}.',{memories:missing.join(TTB_I18N.getLocale()==='en'?', ':'、')}):'');$('#anchorBoard').hidden=true;$('#wakeBtn').disabled=false;$('#wakeBtn').textContent=t('Begin a different path');$('#wakeBtn').dataset.restart='yes'}else{$('#resetTitle').textContent=t('What must tomorrow remember?');$('#resetText').textContent=t('Midnight empties your satchel and loosens every relationship. Choose exactly one bond and one object to carry. Anchored discoveries and Scars persist without permission.');$('#anchorBoard').hidden=false;$('#wakeBtn').dataset.restart='no';prepareAnchorBoard()}modal('#resetModal',true);focusContrast(state.loop===3?'#wakeBtn':'#bondOptions button')}
     function showBatch(){
       if(mode!=='contrast'||!state.pendingAdvance||!state.pendingCommitment||state.pendingBatch)return;
-      var commit=state.pendingCommitment,pred=predictionResult(),items=[];
+      var commit=state.pendingCommitment,pred=predictionResult(),items=[],momentumBefore=state.momentum;
       // Consume the commitment before effects; repeated events cannot settle it twice.
       state.pendingCommitment=null;
       var square=TTB_SQUARE.settle(state,commit),hold=square.hold,catastrophe=square.interrupted;
@@ -268,7 +270,7 @@
       state.pendingBatch={commitmentId:commit.id,placeId:commit.place.id,hold:hold,winReady:winReady,catastrophe:catastrophe,nextPhase:catastrophe?3:hold?state.phase:state.phase+1};
       $('#batchLabel').textContent=catastrophe?t('Catastrophe · the scheduled bell is interrupted'):hold?t('Borrowed minute · the bell waits'):t('Phase boundary · commitments resolve');
       $('#batchIntro').textContent=catastrophe?t('Fracture reaches four. The day ends before its next scheduled event.'):hold?t('Your action changes the town. Its schedule has not moved yet.'):t('At the bell, prediction and consequence arrive together.');
-      $('#batchList').innerHTML=items.join('');$('#batchContinue').textContent=winReady?t('Release the day'):hold?t('Use your extra visit · {phase}',{phase:phaseName()}):(state.phase===2||catastrophe?t('Face the thirteenth bell'):t('Enter {phase}',{phase:[t('Noon'),t('Dusk'),t('Midnight')][state.phase]}));render();renderReceiptScene(square,commit);modal('#batchModal',true);focusContrast('#batchLabel');if(catastrophe)announceCatastrophe()
+      $('#batchList').innerHTML=items.join('');$('#batchContinue').textContent=winReady?t('Release the day'):hold?t('Use your extra visit · {phase}',{phase:phaseName()}):(state.phase===2||catastrophe?t('Face the thirteenth bell'):t('Enter {phase}',{phase:[t('Noon'),t('Dusk'),t('Midnight')][state.phase]}));render();renderReceiptScene(square,commit);modal('#batchModal',true);focusContrast('#batchLabel');if(catastrophe)announceCatastrophe();if(state.momentum>momentumBefore)pulseMomentum()
     }
     function finishBatch(){
       var batch=state.pendingBatch;if(mode!=='contrast'||!state.pendingAdvance||!batch)return;
