@@ -18,7 +18,7 @@ export function roomStage(s, t) {
   const nodes = ZONES.map(id => ({id:`zone-${id}`,x:positions[id][0],y:positions[id][1],icon:id==='window'?'▦':id==='door'?'⇧':'┄',label:tr(id),kind:'destination',...(arranging?{event:{type:'MOVE_PIECE',zone:id},accepts:{zone:id},...(s.layout[s.selectedPiece]===id?{announce:roomAlready(s, t, s.selectedPiece)}:{})}:{})}));
   for (const id of PIECES) {
     const p=positions[s.layout[id]];
-    nodes.push({id:`piece-${id}`,x:p[0],y:p[1]+24,art:id==='table'?'table':'bench',icon:'',label:tr(id),kind:'piece',selected:s.selectedPiece===id,...(arranging?{event:{type:'SELECT_PIECE',piece:id},drop:{type:'MOVE_PIECE',piece:id},release:t('ui.room.putDown',{piece:tr(id)}),announce:roomSelected(s, t, id)}:{})});
+    nodes.push({id:`piece-${id}`,x:p[0],y:p[1]+24,art:id==='table'?'table':'bench',icon:'',label:tr(id),kind:'piece',selected:s.selectedPiece===id,...(arranging?{event:{type:'SELECT_PIECE',piece:id},drop:{type:'MOVE_PIECE',piece:id},release:t('ui.room.putDown',{piece:tr(id)}),announce:roomSelected(s, t, id),dropAnnounce:{[`zone-${s.layout[id]}`]:roomAlready(s, t, id)}}:{})});
   }
   const outcome = roomOutcome(s.layout);
   const paths=[];

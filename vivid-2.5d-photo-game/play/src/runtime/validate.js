@@ -135,6 +135,10 @@ export function validateViewModel(viewModel, manifest) {
       if (node.announce !== undefined) require(node.event && nonempty(node.announce), 'A stage node sentence needs an event and readable text');
       if (node.accepts !== undefined) require(node.event && plainObject(node.accepts), 'Stage destinations need a tap event and the fields a drop adds');
     }
+    for (const node of board.nodes) if (node.dropAnnounce !== undefined) {
+      require(node.drop && plainObject(node.dropAnnounce) && Object.entries(node.dropAnnounce).every(([id, sentence]) => board.nodes.some(target => target.id === id && target.accepts) && nonempty(sentence)),
+        'A drop sentence belongs to a draggable piece, names a destination node and has readable text');
+    }
     if (board.nodes.some(node => node.drop)) require(nonempty(board.pickFirst), 'A stage with draggable pieces needs a pick-first sentence');
     for (const route of board.routes) require(plainObject(route) && nonempty(route.path), 'Live stage routes need vector paths');
   }
