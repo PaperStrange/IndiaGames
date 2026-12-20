@@ -42,6 +42,9 @@ let vm = null,
 let transcript = [],
   lastTranscript = "",
   worldPointer = null;
+// 上一次 render 时读屏能听到的文字；narration 不变时，新的进度、检查结果或舞台状态写进 #spoken-status。
+// 这些文字在页面上已经看得到，#spoken-status 只给读屏用，不改变版面
+let lastSpoken = null;
 $("motion").checked = motion;
 $("flat").checked = flat;
 document.body.classList.toggle("motion-off", !motion);
@@ -170,6 +173,7 @@ function leaveStory({ focus = true } = {}) {
   confirmReset = false;
   transcript = [];
   lastTranscript = "";
+  lastSpoken = null;
   $("transcript-lines").replaceChildren();
   $("transcript").open = false;
   $("reset").textContent = t('forget');
@@ -222,6 +226,7 @@ function dispatch(event) {
   confirmReset = false;
   $("reset").textContent = t('forget');
   $("interaction-status").textContent = "";
+  $("spoken-status").textContent = "";
   session.dispatch(event);
 }
 function actionButton(action) {
@@ -553,6 +558,21 @@ function render() {
   ]
     .filter(Boolean)
     .join("\n");
+  const spoken = {
+    narration: vm.text,
+    progress: String(vm.progress ?? ""),
+    inspection: vm.inspection ? `${vm.inspection.title}. ${vm.inspection.text}` : "",
+    stage: vm.scene.tableau?.status || "",
+  };
+  if (lastSpoken && spoken.narration === lastSpoken.narration) {
+    const news = [
+      spoken.progress !== lastSpoken.progress ? spoken.progress : "",
+      spoken.inspection !== lastSpoken.inspection ? spoken.inspection : "",
+      spoken.stage !== lastSpoken.stage && spoken.stage !== spoken.narration ? spoken.stage : "",
+    ].filter(Boolean);
+    if (news.length) $("spoken-status").textContent = news.join(" ");
+  }
+  lastSpoken = spoken;
   if (line !== lastTranscript) {
     transcript.push(line);
     lastTranscript = line;

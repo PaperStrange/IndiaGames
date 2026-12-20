@@ -169,7 +169,8 @@ export function renderTableau(container, model, dispatch, announce) {
     } else el.append(icon, label);
     board.append(el); nodes.push({el, node});
   }
-  const status = document.createElement('p'); status.className = 'tableau-status'; status.setAttribute('role', 'status'); status.textContent = model.status;
+  // 舞台状态每次 render 都重新插入，所以不是 live region；页面把新的状态句写进自己的状态行
+  const status = document.createElement('p'); status.className = 'tableau-status'; status.textContent = model.status;
   lastPositions.set(container, new Map(model.nodes.map(node => [node.id, {x: node.x, y: node.y}])));
   container.append(title, board);
   if (annotations.childElementCount) container.append(annotations);

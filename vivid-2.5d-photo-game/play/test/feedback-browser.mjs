@@ -127,6 +127,56 @@ try {
       await finish(context, result, () => ({checks: result.checks, selected: result.selected, samePlace: result.samePlace}));
     }
   }
+  // KF-43：沿审计脚本的路线，每一步之后读出所有 live region 的文字
+  {
+    const id = 'live-regions-en', result = {id, steps: []};
+    const {context, page} = await newPage(browser, id);
+    const liveTexts = () => page.evaluate(() => Object.fromEntries([...document.querySelectorAll('[aria-live],[role="status"],[role="alert"],[role="log"]')]
+      .filter(el => !el.closest('[hidden]')).map(el => [el.id || el.className, el.textContent.trim()])));
+    // 审计脚本 keepers-frame.cjs 的步骤号和对应的输入；found 是发现或检查一个物件，outcome 是一个结果
+    const route = [
+      [2, '[data-story="iona"]'], [4, '[data-action="start"]'], [5, '[data-action="signal"]'],
+      [6, '[data-tableau="ledger"]'], [7, '[data-tableau="plate"]', 'found'], [8, '[data-action="view--1"]'],
+      [9, '[data-action="bearing-west"]'], [10, '[data-action="rhythm-sss"]'], [11, '[data-action="signal"]', 'outcome'],
+      [12, '[data-tableau="east"]'], [13, '[data-action="signal"]', 'outcome'], [14, '[data-action="rhythm-sls"]'],
+      [15, '[data-action="signal"]', 'outcome'], [16, '[data-action="recollect"]'], [17, '[data-action="brace"]', 'outcome'],
+      [18, '[data-action="wedge"]'], [19, '[data-destination="wedge"]', 'outcome'], [20, '[data-action="present"]'],
+      [21, '[data-action="read-offered-letter"]', 'found'], [22, '[data-action="private"]'], [23, '[data-action="return"]'],
+      [24, '[data-action="place-memory"]'], [25, '[data-destination="place-memory"]'], [27, '#back'],
+      [28, '[data-story="mara"]'], [29, '[data-action="start"]'], [31, '[data-action="timetable"]', 'found'],
+      [32, '[data-action="postcard"]', 'found'], [33, '[data-action="sketches"]'], [34, '[data-action="align-plus"]', 'found'],
+      [35, '[data-action="align-plus"]', 'found'], [36, '[data-action="align-plus"]'], [37, '[data-action="reveal"]'],
+      [38, '[data-action="select-table"]'], [39, '[data-action="move-door"]'], [40, '[data-action="preview-room"]', 'outcome'],
+      [42, '[data-action="select-table"]'], [43, '[data-action="move-window"]'], [44, '[data-action="preview-room"]', 'outcome'],
+      [45, '[data-action="open-room"]', 'outcome'],
+    ];
+    try {
+      await page.goto(base);
+      for (const [step, selector, kind] of route) {
+        const before = await liveTexts();
+        await page.locator(selector).click();
+        await page.waitForTimeout(300);
+        const after = await liveTexts();
+        const entry = {step, kind: kind || 'move'};
+        if (kind === 'found') entry.changed = Object.keys(after).filter(key => after[key] !== before[key] && after[key]);
+        if (kind === 'outcome') {
+          const sentence = await page.locator('#narration').textContent();
+          entry.sentence = sentence;
+          entry.regions = Object.keys(after).filter(key => after[key] && (sentence.includes(after[key]) || after[key].includes(sentence)));
+        }
+        result.steps.push(entry);
+      }
+      result.checks = {
+        foundOnce: result.steps.filter(s => s.kind === 'found').every(s => s.changed.length === 1),
+        outcomeOnce: result.steps.filter(s => s.kind === 'outcome').every(s => s.regions.length === 1),
+      };
+      result.status = Object.values(result.checks).every(Boolean) ? 'PASS' : 'FAIL';
+    } catch (error) {
+      result.status = 'FAIL'; result.error = error.stack;
+    } finally {
+      await finish(context, result, () => ({checks: result.checks, steps: result.steps.filter(s => s.kind !== 'move').map(s => ({step: s.step, changed: s.changed, regions: s.regions}))}));
+    }
+  }
   report.result = report.cases.every(c => c.status === 'PASS') && report.errors.length === 0 ? 'PASS' : 'FAIL';
 } finally {
   await browser?.close();
