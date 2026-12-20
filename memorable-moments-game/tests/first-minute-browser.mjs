@@ -15,6 +15,8 @@ const VIEWPORTS = [
 ];
 // 浏览器语言与游戏的 locale 一一对应：游戏按 navigator.languages 选择语言
 const BROWSER_LANGUAGE = { en:'en-US', ja:'ja-JP', 'zh-Hans':'zh-CN' };
+// SH-34：第 01 屏目标句（hero.intro）点名的每一样东西
+const GOAL_THINGS = { en:['ordinary object','pocket museum','impossible postcard','weather for two'], ja:['普通の物','ポケット博物館','ありえない絵はがき','ふたりの天気'], 'zh-Hans':['普通物品','口袋博物馆','不可能的明信片','两个人的天气'] };
 let browser;
 const check = (value, label) => { assert(value, label); report.checks++; };
 function observe(page) {
@@ -37,9 +39,12 @@ try {
     try {
       await page.goto(target.href);
       check(await page.locator('html').getAttribute('lang') === locale, `${device.name} ${locale}: browser language selects the locale`);
+      const goalLine = await page.locator('.hero .lede').innerText();
       // SH-32：进入场景选择时，"Let’s play" 的 bottom 在视口内
       await press('[data-action="start-pair"]');
       row.sceneChooser = { letsPlay:await bottomOf(page, '[data-action="start-scene"]') };
+      const sceneText = (await page.locator('#app').innerText()).toLowerCase();
+      row.goal = { line:goalLine, things:GOAL_THINGS[locale].map(thing => ({ thing, inGoalLine:goalLine.toLowerCase().includes(thing), onSceneChooser:sceneText.includes(thing) })) };
       // SH-33：两件物品放好后进入工作台，B 的物品、放置说明和测试按钮的 bottom 在视口内
       for (const action of ['start-scene','example-object','contribute','ready-build-b','example-object','contribute']) await press(`[data-action="${action}"]`);
       check(await page.locator('#moving-object').count() === 1, `${device.name} ${locale}: arrange screen opens`);
@@ -51,6 +56,10 @@ try {
     const { letsPlay } = row.sceneChooser;
     check(letsPlay.scrollY === 0, `${label}: scene chooser opens at scroll 0`);
     check(letsPlay.bottom <= letsPlay.viewportHeight, `${label}: SH-32 bottom of “Let’s play” ${letsPlay.bottom} px is at or above ${letsPlay.viewportHeight} px`);
+    for (const { thing, inGoalLine, onSceneChooser } of row.goal.things) {
+      check(inGoalLine, `${label}: the goal line of screen 01 names “${thing}”`);
+      check(onSceneChooser, `${label}: SH-34 “${thing}”, named by the goal line of screen 01, is in the text of screen 02`);
+    }
     for (const [name, box] of Object.entries(row.arrange)) {
       check(box.scrollY === 0, `${label}: arrange screen opens at scroll 0`);
       check(box.bottom <= box.viewportHeight, `${label}: SH-33 bottom of ${name} ${box.bottom} px is at or above ${box.viewportHeight} px`);

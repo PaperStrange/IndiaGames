@@ -98,7 +98,7 @@ export const messageRows = {
   'curtain.take': ['I have the screen', '画面を受け取りました', '屏幕交给我了'],
   'hero.tag': ['A TINY GAME FOR TWO', 'ふたりのための小さなゲーム', '给两个人的小游戏'],
   'hero.title': ['Ordinary time.\nExtraordinary\nlittle memories.', '何気ない時間。\nとっておきの\n小さな思い出。', '平凡的时光。\n不平凡的\n小小回忆。'],
-  'hero.intro': ['You bring a teaspoon. They bring a ribbon.\nTogether, make a bridge for someone very small.', 'あなたはスプーン、相手はリボン。\nふたつを組み合わせ、小さな誰かの橋にしよう。', '你带来茶匙，对方带来丝带。\n一起为小小的访客造一座桥。'],
+  'hero.intro': ['Each of you brings one ordinary object.\nTogether, make a pocket museum, an impossible postcard or weather for two.', 'ふたりとも、普通の物をひとつずつ。\n組み合わせて、ポケット博物館、ありえない絵はがき、ふたりの天気を作ろう。', '你们各带来一件普通物品。\n一起把它们变成口袋博物馆、不可能的明信片或两个人的天气。'],
   'hero.start': ['Make a moment', 'ひとときを作る', '创造一个时刻'],
   'hero.solo': ['Try a solo rehearsal', 'ひとりでリハーサル', '试试单人排练'],
   'hero.people': ['2 people', '2人', '2个人'],
