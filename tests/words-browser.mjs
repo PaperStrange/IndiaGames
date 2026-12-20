@@ -128,11 +128,42 @@ async function checkOriginalDialog(locale) {
   report.cases.push({ card: 'TB-43', locale, words, limit: DIALOG_LIMITS[locale], terms, receipt, forecastNames, inView, pass });
 }
 
+// TB-44：版本切换按钮和两个开场对话框的标题都写出这个版本改变了什么；没有 "Try GameJam"；地址和版本 id 不变
+const MODE_PHRASES = {
+  en: { original: 'act now', contrast: 'plan first' },
+  ja: { original: 'すぐ行動', contrast: '先に計画' },
+  'zh-Hans': { original: '立即行动', contrast: '先计划' },
+};
+async function checkModeNames(locale) {
+  const phrases = MODE_PHRASES[locale];
+  const result = { card: 'TB-44', locale };
+  for (const [mode, query] of [['original', ''], ['contrast', '?mode=contrast']]) {
+    const { context, page, errors } = await openGame(query, locale);
+    result[mode] = {
+      bodyMode: await page.locator('body').getAttribute('data-mode'),
+      pressed: await page.locator('#' + mode + 'Mode').getAttribute('aria-pressed'),
+      // 标签用 CSS 改成大写，比较时一律用小写
+      originalSwitch: (await page.locator('#originalMode').innerText()).trim().toLowerCase(),
+      contrastSwitch: (await page.locator('#contrastMode').innerText()).trim().toLowerCase(),
+      heading: (await page.locator('#startLabel').innerText()).trim().toLowerCase(),
+      tryGameJam: /Try GameJam|GameJam/.test(await page.locator('body').innerText()),
+    };
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  const o = result.original, c = result.contrast;
+  result.pass = o.bodyMode === 'original' && c.bodyMode === 'contrast' && o.pressed === 'true' && c.pressed === 'true'
+    && o.originalSwitch.includes(phrases.original) && o.contrastSwitch.includes(phrases.contrast)
+    && o.heading.includes(phrases.original) && c.heading.includes(phrases.contrast) && !o.tryGameJam && !c.tryGameJam;
+  report.cases.push(result);
+}
+
 (async () => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || '/usr/bin/chromium', args: ['--no-sandbox'] });
   report.browser = browser.version();
   for (const locale of Object.keys(BROWSER_LOCALES)) await checkOriginalDialog(locale);
+  for (const locale of Object.keys(BROWSER_LOCALES)) await checkModeNames(locale);
   const failed = report.cases.filter((entry) => !entry.pass);
   report.status = failed.length ? 'fail' : 'pass';
   assert.deepEqual(failed, [], 'words checks');
