@@ -4,12 +4,12 @@
   "official_release": false,
   "game": "thirteenth-bell",
   "version": "0.5.0",
-  "source_commit": "0c14ba487a6d3156713216a7fb8f54ec6a4f7a9b",
-  "build_inventory_sha256": "9c29a553ec559f7e08dff2355bccc90f35e106d2302f7bbd80a63e895811931b",
+  "source_commit": "9e87e1299eb0e198e573dc6abe67213244133e62",
+  "build_inventory_sha256": "54eac3b3c50759a4c2cb2093f93794a8a8d64bc32f9a7691ef36b62c8d39cff8",
   "build_files": {
-    "index.html": "05b4ae01bf9cde72ef32a45cb12dcf664a31116e9d11af329ba6322570e9df35",
+    "index.html": "741f537eb05046225a31991cedba14b69af0704bfd172863da958c9e60c8b8fb",
     "locale-catalog.json": "577e3e0827c16557aa0fdf93101b33013fc973d992f94692853d0a28e25fbbda"
   },
-  "build_bytes": 714454,
+  "build_bytes": 715581,
   "public_path": "development/thirteenth-bell/0.5.0/"
 }

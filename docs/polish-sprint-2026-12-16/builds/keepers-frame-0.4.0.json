@@ -4,8 +4,8 @@
   "official_release": false,
   "game": "keepers-frame",
   "version": "0.4.0",
-  "source_commit": "3cf08c73df2678de3935505f13e9a33b477fc931",
-  "build_inventory_sha256": "9117cf210863e0d7318cf03b634b5bc8cb55da75b96f25ba68ad3fbf50136d58",
+  "source_commit": "e23ca570cabd45db3df5ae13aaa86516026b19d3",
+  "build_inventory_sha256": "ac4bcb17be5a8c610d17fbd106db9e9236c39f5fa08b6d5c8cb949fee8214d7d",
   "build_files": {
     "art/frame.glb": "f58216181104f2ebb9babd7d6fb536db66b3af178fc472beabdbbfb90bec244a",
     "art/keeper-portrait.svg": "73ef2911b143585f25b9a70da8a474e0de8a31f86f7a491c14a2fc2787360dca",
@@ -22,8 +22,8 @@
     "index.html": "f5632f4e64a778b1cb4db4c5523c7daf7cd21ca6caaf032dc5c62c7de2799471",
     "locale-catalog.json": "8db1450962f1041c21963f9ec3aad4e31c0bff8e0458423a1da542b197b5a34a",
     "story-catalog.json": "9601df80b68200929123c4fdaf2cdbf44526253d6c7889f8c480006b00db2854",
-    "third-party-notices.txt": "b9229f490630a80cb4968dea0483aea95706b1e8dd5645ece366a7cea3c4f560"
+    "third-party-notices.txt": "cfbdac0d70aacc23b882e37d1b112aafc5f152e8d445f5c37b37cb3c78bba3be"
   },
-  "build_bytes": 1713285,
+  "build_bytes": 1714372,
   "public_path": "development/keepers-frame/0.4.0/"
 }

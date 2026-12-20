@@ -6,10 +6,11 @@ Development 0.3.0 holds the ten polish sprint cards TN-20 to TN-29 (`docs/polish
 
 | Item | Identity |
 |---|---|
-| Source commit | `66217f87e9e91392f721a591acef9d8b53e21f72` on `toms_notebook` |
-| Export | `development/toms-notebook/0.3.0/`: 10 files, 1337050 bytes |
-| Inventory SHA-256 | `b73b11f1546770213c11b861c0140c4e9b5738926bfa37c5c9507d7fe3c177bf` |
-| Source inputs SHA-256 | `0b9412398901392722d910e1453f59d7b4c775d3b7dccd5f3afde86100782728` |
+| Source commit | `2c058a4eb59fccb9535c9fc75a9a362c9d8bbcad` on `toms_notebook` |
+| Export | `development/toms-notebook/0.3.0/`: 11 files, 1338122 bytes |
+| Inventory SHA-256 | `f7208804d084606c051194fd2346f55f8c3a9889275fd0fb59e968819966381a` |
+| Source inputs SHA-256 | `be8f03794427a36db5d6b918f3152867dae0d09e4b036850266feeb6c2e9a43e` |
+| Third-party licence | Tone.js 15.1.22, MIT: `tone-LICENSE.md` in the export, from `game/public/tone-LICENSE.md` (the `LICENSE.md` of `tone@15.1.22`, byte for byte); `game/scripts/export.mjs` rejects a build whose copy differs from `node_modules/tone/LICENSE.md` |
 | Build manifest | [`docs/polish-sprint-2026-12-16/builds/toms-notebook-0.3.0.json`](../polish-sprint-2026-12-16/builds/toms-notebook-0.3.0.json) |
 | Version | `game/package.json` and the preview line of each language in `game/src/ink/content.ts` |
 | Listening list | `game/src/sounds.ts`: the `SoundId` list and each sound's settings |

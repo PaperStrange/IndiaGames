@@ -307,14 +307,14 @@
       "lane": "vivid",
       "name": "Vivid — small worlds, lasting traces",
       "branch": "vivid-2.5d-photo-game",
-      "reviewed_head": "3cf08c73df2678de3935505f13e9a33b477fc931",
+      "reviewed_head": "e23ca570cabd45db3df5ae13aaa86516026b19d3",
       "prior_manifest_source": "0b35e3fb23bef222f3f3cae72d2b78f6ab72d18b",
       "runtime_scope": [
         "vivid-2.5d-photo-game/play"
       ],
-      "runtime_tree": "e5527aa1b86eb09a99e33a1fd3d9d418a3009ffc",
+      "runtime_tree": "6a7c74a42be4314b1dcc1a0a6a8140248638cff3",
       "runtime_diff_empty": true,
-      "qa_source_commit": "3cf08c73df2678de3935505f13e9a33b477fc931",
+      "qa_source_commit": "e23ca570cabd45db3df5ae13aaa86516026b19d3",
       "qa_date_utc": "2026-12-20",
       "latest_runtime_unchanged_from_qa": true,
       "planning_document": "docs/games/keepers-frame/TODO.md",
@@ -487,9 +487,9 @@
           }
         }
       },
-      "development_build_sha256": "9117cf210863e0d7318cf03b634b5bc8cb55da75b96f25ba68ad3fbf50136d58",
+      "development_build_sha256": "ac4bcb17be5a8c610d17fbd106db9e9236c39f5fa08b6d5c8cb949fee8214d7d",
       "development_file_count": 16,
-      "development_build_bytes": 1713285,
+      "development_build_bytes": 1714372,
       "development_version": "0.4.0",
       "pre_redesign_engineering": {
         "reviewed_head": "83c76dc2a2744e38298f38aa5b3ec0a734f4ed1f",
@@ -515,7 +515,7 @@
       "development_preview_path": "development/keepers-frame/0.4.0/",
       "development_preview_label": "Play 0.4.0 development",
       "development_status_label": "Development 0.4.0",
-      "development_source_commit": "3cf08c73df2678de3935505f13e9a33b477fc931",
+      "development_source_commit": "e23ca570cabd45db3df5ae13aaa86516026b19d3",
       "development_build_files": {
         "art/frame.glb": "f58216181104f2ebb9babd7d6fb536db66b3af178fc472beabdbbfb90bec244a",
         "art/keeper-portrait.svg": "73ef2911b143585f25b9a70da8a474e0de8a31f86f7a491c14a2fc2787360dca",
@@ -532,7 +532,7 @@
         "index.html": "f5632f4e64a778b1cb4db4c5523c7daf7cd21ca6caaf032dc5c62c7de2799471",
         "locale-catalog.json": "8db1450962f1041c21963f9ec3aad4e31c0bff8e0458423a1da542b197b5a34a",
         "story-catalog.json": "9601df80b68200929123c4fdaf2cdbf44526253d6c7889f8c480006b00db2854",
-        "third-party-notices.txt": "b9229f490630a80cb4968dea0483aea95706b1e8dd5645ece366a7cea3c4f560"
+        "third-party-notices.txt": "cfbdac0d70aacc23b882e37d1b112aafc5f152e8d445f5c37b37cb3c78bba3be"
       },
       "development_manifest": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/polish-sprint-2026-12-16/builds/keepers-frame-0.4.0.json",
       "readiness_build_label": "Development 0.4.0",
@@ -694,7 +694,7 @@
       "lane": "bell",
       "name": "The Thirteenth Bell",
       "branch": "the-thirteenth-bell",
-      "reviewed_head": "0c14ba487a6d3156713216a7fb8f54ec6a4f7a9b",
+      "reviewed_head": "9e87e1299eb0e198e573dc6abe67213244133e62",
       "prior_manifest_source": "c2a0a3e385be5b75324f978e84eb273b7d23e404",
       "runtime_scope": [
         "index.html",
@@ -705,7 +705,7 @@
         "tests"
       ],
       "runtime_diff_empty": true,
-      "qa_source_commit": "0c14ba487a6d3156713216a7fb8f54ec6a4f7a9b",
+      "qa_source_commit": "9e87e1299eb0e198e573dc6abe67213244133e62",
       "qa_date_utc": "2026-12-20",
       "latest_runtime_unchanged_from_qa": true,
       "planning_document": "docs/games/thirteenth-bell/TODO.md",
@@ -786,9 +786,9 @@
           }
         }
       },
-      "development_build_sha256": "9c29a553ec559f7e08dff2355bccc90f35e106d2302f7bbd80a63e895811931b",
+      "development_build_sha256": "54eac3b3c50759a4c2cb2093f93794a8a8d64bc32f9a7691ef36b62c8d39cff8",
       "development_file_count": 2,
-      "development_build_bytes": 714454,
+      "development_build_bytes": 715581,
       "development_version": "0.5.0",
       "previous_evidence_reviewed_head": "58e5cf15ac6920b6a25df0b656d843e69217fafd",
       "pre_redesign_engineering": {
@@ -816,9 +816,9 @@
       "development_preview_query": "?mode=contrast",
       "development_preview_label": "Play 0.5.0 development",
       "development_status_label": "Development 0.5.0",
-      "development_source_commit": "0c14ba487a6d3156713216a7fb8f54ec6a4f7a9b",
+      "development_source_commit": "9e87e1299eb0e198e573dc6abe67213244133e62",
       "development_build_files": {
-        "index.html": "05b4ae01bf9cde72ef32a45cb12dcf664a31116e9d11af329ba6322570e9df35",
+        "index.html": "741f537eb05046225a31991cedba14b69af0704bfd172863da958c9e60c8b8fb",
         "locale-catalog.json": "577e3e0827c16557aa0fdf93101b33013fc973d992f94692853d0a28e25fbbda"
       },
       "development_manifest": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/polish-sprint-2026-12-16/builds/thirteenth-bell-0.5.0.json",
@@ -969,11 +969,11 @@
       "lane": "notebook",
       "name": "Tom’s Notebook · ink redesign",
       "branch": "toms_notebook",
-      "reviewed_head": "66217f87e9e91392f721a591acef9d8b53e21f72",
+      "reviewed_head": "2c058a4eb59fccb9535c9fc75a9a362c9d8bbcad",
       "runtime_scope": [
         "game"
       ],
-      "qa_source_commit": "66217f87e9e91392f721a591acef9d8b53e21f72",
+      "qa_source_commit": "2c058a4eb59fccb9535c9fc75a9a362c9d8bbcad",
       "qa_date_utc": "2026-12-20",
       "qa_status": "patch_export_chromium_verified_human_pending",
       "planning_document": "docs/games/toms-notebook/TODO.md",
@@ -1014,20 +1014,21 @@
       "development_build_files": {
         "assets/index-BtRBUWIK.js": "3e73468058236020e97bd30869b1cf89abd0bcb5d23ec1593db841f16b64e5ad",
         "assets/index-DHYleJxl.css": "141bed8a18581f02b06a5899799e97e7eda3c827e6350f73c461179493eef680",
-        "build-info.json": "b9583b734357e5ee5224afa3104b017e644c4228b04f0017f067c89bc8502830",
+        "build-info.json": "fa3bd69fe1cae0b76ba0ff67db4f275798c11832c403c0e1f7375481b1d9fbd8",
         "favicon.svg": "0e9e5cc3f3c34e7256fc146d4e78fbf6148e79d7259f785f3caf7355eda7355d",
         "fonts/OFL.txt": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b",
         "fonts/caveat.ttf": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
         "index.html": "72fde4e0b9d9980ca7f541111934e52e284ee95ac79cf13d3d55d22807c80c76",
         "locale-catalog.json": "6c4cf73ffa1be09c7e4697ac2901bb2b889d98469d5f1d37cc4639355b77d683",
         "materials/leather-alpha-02.webp": "87584839901a314788780e79bc0d8be3b6fec0ab8d43245cb85701ee3253a596",
-        "materials/vellum-alpha-02.webp": "527f3fa49aa6a69a112b4962655ae41b1146e4f05e978811de992aabaf8cf17f"
+        "materials/vellum-alpha-02.webp": "527f3fa49aa6a69a112b4962655ae41b1146e4f05e978811de992aabaf8cf17f",
+        "tone-LICENSE.md": "391ed5af60b7b5d1f74b31040c5fa645e6e238f3d9b4c971941a262a675bbdcd"
       },
-      "development_build_sha256": "b73b11f1546770213c11b861c0140c4e9b5738926bfa37c5c9507d7fe3c177bf",
-      "development_build_bytes": 1337050,
-      "development_file_count": 10,
-      "development_source_inputs_sha256": "0b9412398901392722d910e1453f59d7b4c775d3b7dccd5f3afde86100782728",
-      "development_source_commit": "66217f87e9e91392f721a591acef9d8b53e21f72",
+      "development_build_sha256": "f7208804d084606c051194fd2346f55f8c3a9889275fd0fb59e968819966381a",
+      "development_build_bytes": 1338122,
+      "development_file_count": 11,
+      "development_source_inputs_sha256": "be8f03794427a36db5d6b918f3152867dae0d09e4b036850266feeb6c2e9a43e",
+      "development_source_commit": "2c058a4eb59fccb9535c9fc75a9a362c9d8bbcad",
       "development_manifest": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/polish-sprint-2026-12-16/builds/toms-notebook-0.3.0.json",
       "independent_review": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/NOTEBOOK-INDEPENDENT-REVIEW.md",
       "ci": {

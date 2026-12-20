@@ -124,9 +124,9 @@ State on 20 December 2026. Evidence class of every state: automated demo QA in C
 | Game | Game branch | Development version | Source commit |
 |---|---|---|---|
 | Small Hours | `memorable-moments-game` | 0.4.0 | `d62ba5d834881a25d65288211c339718b98559ab` |
-| Keeper's Frame | `vivid-2.5d-photo-game` | 0.4.0 | `3cf08c73df2678de3935505f13e9a33b477fc931` |
-| The Thirteenth Bell | `the-thirteenth-bell` | 0.5.0 | `0c14ba487a6d3156713216a7fb8f54ec6a4f7a9b` |
-| Tom's Notebook | `toms_notebook` | 0.3.0 | `66217f87e9e91392f721a591acef9d8b53e21f72` |
+| Keeper's Frame | `vivid-2.5d-photo-game` | 0.4.0 | `e23ca570cabd45db3df5ae13aaa86516026b19d3` |
+| The Thirteenth Bell | `the-thirteenth-bell` | 0.5.0 | `9e87e1299eb0e198e573dc6abe67213244133e62` |
+| Tom's Notebook | `toms_notebook` | 0.3.0 | `2c058a4eb59fccb9535c9fc75a9a362c9d8bbcad` |
 
 | Card | Game | State | Game branch commits that hold the repair |
 |---|---|---|---|

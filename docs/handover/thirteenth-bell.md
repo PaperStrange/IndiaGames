@@ -6,9 +6,10 @@ Development 0.5.0 holds the sixteen polish sprint cards TB-31 to TB-46 (`docs/po
 
 | Item | Identity |
 |---|---|
-| Source commit | `0c14ba487a6d3156713216a7fb8f54ec6a4f7a9b` on `the-thirteenth-bell` |
-| Export | `development/thirteenth-bell/0.5.0/`: 2 files (`index.html`, `locale-catalog.json`), 714454 bytes |
-| Inventory SHA-256 | `9c29a553ec559f7e08dff2355bccc90f35e106d2302f7bbd80a63e895811931b` |
+| Source commit | `9e87e1299eb0e198e573dc6abe67213244133e62` on `the-thirteenth-bell` |
+| Export | `development/thirteenth-bell/0.5.0/`: 2 files (`index.html`, `locale-catalog.json`), 715581 bytes |
+| Inventory SHA-256 | `54eac3b3c50759a4c2cb2093f93794a8a8d64bc32f9a7691ef36b62c8d39cff8` |
+| Third-party licence | Tone.js 15.1.22, MIT: `build.mjs` writes `js/vendor/tone-LICENSE.md` (the `LICENSE.md` of `tone@15.1.22`, byte for byte) into an HTML comment of `index.html` beside the inlined library; `tests/check_reproducible.py` fails a build that lacks it |
 | Build manifest | [`docs/polish-sprint-2026-12-16/builds/thirteenth-bell-0.5.0.json`](../polish-sprint-2026-12-16/builds/thirteenth-bell-0.5.0.json) |
 | Version | the meta `game-version` of `index.html` (`0.5.0-development`) and the label "Development 0.5.0" (key in `js/messages.js`, ja and zh-Hans in `js/ui-locales.js`); `tests/words-browser.mjs` checks both in three languages |
 | Listening list | `SOUNDS` in `js/sounds.js`: for each event, what it should sound like and what to listen for |
@@ -30,7 +31,7 @@ BELL_EVIDENCE_DIR=<new folder> node tests/square-journey.cjs
 python3 tests/smoke_cdp.py
 rm -r dist
 node build.mjs --output <main checkout>/development/thirteenth-bell/0.5.0/index.html
-python3 scripts/write-build-manifest.py --build development/thirteenth-bell/0.5.0 --game thirteenth-bell --version 0.5.0 --source-commit 0c14ba487a6d3156713216a7fb8f54ec6a4f7a9b --output docs/polish-sprint-2026-12-16/builds/thirteenth-bell-0.5.0.json
+python3 scripts/write-build-manifest.py --build development/thirteenth-bell/0.5.0 --game thirteenth-bell --version 0.5.0 --source-commit 9e87e1299eb0e198e573dc6abe67213244133e62 --output docs/polish-sprint-2026-12-16/builds/thirteenth-bell-0.5.0.json
 ```
 
 `<suite>` is each of `feedback-browser.mjs`, `first-minute-browser.mjs`, `look-browser.mjs`, `sound-browser.mjs`, `touch-browser.mjs`, `words-browser.mjs`, `keyboard-journey.cjs`, `localized-journey.cjs` and `presentation-journey.cjs`; each names its evidence variable in its first lines. `square-journey.cjs` and `smoke_cdp.py` read `dist/`, so `node build.mjs` runs before them; `check_reproducible.py` expects no `dist/`. The last two commands run in the main checkout. On the source commit: 35 unit tests passed; the static checks, 13 inventory tests and the reproducible inventory passed; every browser suite passed (feedback 17 cases, first minute 33, look 73, sound 3, touch 18, words 12, keyboard 6 journeys, localized 3, presentation 6, browser journey, Square 17, smoke green). `keyboard-journey.cjs` also passed with `BELL_URL` on the export served from `/IndiaGames/development/thirteenth-bell/0.5.0/`, every request inside that folder. Evidence class: automated demo QA in Chromium on emulated sizes.
