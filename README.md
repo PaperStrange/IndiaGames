@@ -110,6 +110,7 @@ official-release decisions still require real observations and approval.
 
 - Code (`index.html`, `css/`, `js/engine.js`, `tests/`, `build.mjs`): MIT — see LICENSE.
 - Game content and art (`js/data.js`, `assets/`, `docs/`, the design dossier): all rights reserved. Do not redistribute or reuse the story, art, or design documents without permission.
+- Third-party library: `js/vendor/tone.js` is Tone.js 15.1.22 (`build/Tone.js` from the npm package `tone@15.1.22`, https://github.com/Tonejs/Tone.js), MIT, copyright 2014-2020 Yotam Mann — see `js/vendor/tone-LICENSE.md`. All sounds are synthesized in code; the game ships no audio files.
 
 ## 27 October milestone: a route remembered
 
