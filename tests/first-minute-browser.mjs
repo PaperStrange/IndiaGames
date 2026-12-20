@@ -1,0 +1,106 @@
+/* First-minute layout regression for the cards TB-31 to TB-34. Real pointer and touch input, no game-state injection.
+ * PLAYWRIGHT_MODULE=/path/to/playwright CHROME_BIN=/path/to/chromium node tests/first-minute-browser.mjs
+ * BELL_FIRST_MINUTE_EVIDENCE sets the report directory. Viewports and touch are emulated, not physical devices.
+ */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const evidence = path.resolve(process.env.BELL_FIRST_MINUTE_EVIDENCE || path.join(root, 'tests/.tmp/first-minute-browser'));
+fs.mkdirSync(evidence, { recursive: true });
+
+const VIEWPORTS = {
+  desktop: { viewport: { width: 1280, height: 800 } },
+  phone: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3 },
+};
+// 语言由浏览器的 locale 决定，两个地址保持原样：不带参数的地址和 ?mode=contrast
+const BROWSER_LOCALES = { en: 'en-US', ja: 'ja-JP', 'zh-Hans': 'zh-CN' };
+const ADDRESSES = { original: '', contrast: '?mode=contrast' };
+
+const report = {
+  kind: 'automated-first-minute-layout',
+  human: false,
+  physical_device: false,
+  source: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
+  uncommitted_changes: execFileSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean),
+  cases: [],
+};
+
+const server = http.createServer((req, res) => {
+  const pathname = new URL(req.url, 'http://localhost').pathname;
+  const target = path.resolve(root, '.' + (pathname.endsWith('/') ? pathname + 'index.html' : pathname));
+  if (!target.startsWith(root + path.sep)) { res.writeHead(403); res.end(); return; }
+  fs.readFile(target, (err, bytes) => {
+    if (err) { res.writeHead(404); res.end(); return; }
+    res.setHeader('Content-Type', ({ '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' })[path.extname(target)] || 'application/octet-stream');
+    res.end(bytes);
+  });
+});
+let browser;
+
+async function openGame(mode, viewportName, locale) {
+  const context = await browser.newContext({ ...VIEWPORTS[viewportName], locale: BROWSER_LOCALES[locale] });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('requestfailed', (request) => errors.push(request.url() + ': ' + request.failure().errorText));
+  await page.goto('http://127.0.0.1:' + server.address().port + '/' + ADDRESSES[mode]);
+  assert.equal(await page.locator('html').getAttribute('lang'), locale);
+  assert.equal(await page.locator('#originalMode').getAttribute('aria-pressed'), String(mode === 'original'));
+  return { context, page, errors };
+}
+
+// 手机视口用触摸，桌面视口用鼠标
+async function press(page, viewportName, selector) {
+  const target = page.locator(selector).first();
+  if (viewportName === 'phone') await target.tap(); else await target.click();
+}
+
+// 元素的 getBoundingClientRect() 以及它是否整个落在视口之内
+async function box(page, selector) {
+  return page.locator(selector).first().evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const inside = r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth;
+    // 中心点上最上层的元素属于这个控件，说明控件没有被别的元素盖住
+    const hit = inside ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
+    return { text: el.innerText.replace(/\s+/g, ' ').trim(), top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right), viewportHeight: innerHeight, inside, uncovered: !!hit && el.contains(hit) };
+  });
+}
+
+function record(card, mode, viewportName, locale, numbers, pass) {
+  report.cases.push({ card, mode, viewport: viewportName, locale, pass, ...numbers });
+}
+
+// TB-31：手机上，开场对话框还在第一个滚动位置时，开始按钮的下边缘在 844 px 以内
+async function checkStartButton(mode, locale) {
+  const { context, page, errors } = await openGame(mode, 'phone', locale);
+  const dialogScrollTop = await page.locator('#startModal .event-card').evaluate((el) => el.scrollTop);
+  const start = await box(page, '#startBtn');
+  await press(page, 'phone', '#startBtn');
+  assert.equal(await page.locator('#startModal').evaluate((el) => el.classList.contains('show')), false, 'start button begins the run');
+  assert.deepEqual(errors, []);
+  record('TB-31', mode, 'phone', locale, { dialogScrollTop, startButton: start }, dialogScrollTop === 0 && start.inside && start.uncovered);
+  await context.close();
+}
+
+(async () => {
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || '/usr/bin/chromium', args: ['--no-sandbox'] });
+  report.browser = browser.version();
+  for (const mode of Object.keys(ADDRESSES)) for (const locale of Object.keys(BROWSER_LOCALES)) await checkStartButton(mode, locale);
+  const failed = report.cases.filter((entry) => !entry.pass);
+  report.status = failed.length ? 'fail' : 'pass';
+  assert.deepEqual(failed, [], 'first-minute layout checks');
+  console.log('PASS: ' + report.cases.length + ' first-minute layout cases.');
+})().catch((error) => { report.failure = String(error.stack || error); console.error(error); process.exitCode = 1; }).finally(async () => {
+  if (browser) await browser.close();
+  server.close();
+  fs.writeFileSync(path.join(evidence, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+});
