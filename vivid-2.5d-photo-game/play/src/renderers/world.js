@@ -14,6 +14,7 @@ export const assetCatalog = Object.freeze([
 
 const defaults = Object.fromEntries(assetCatalog.map(asset => [asset.id, asset.src]));
 const MAX_TILT = Math.PI / 15; // 12 degrees, never a game-success threshold.
+const RESPONSE_MS = 700;
 
 function bounded(value, min, max, fallback = min) {
   return Number.isFinite(value) ? Math.max(min, Math.min(max, value)) : fallback;
@@ -121,6 +122,11 @@ export async function createRenderer({ container, onUnavailable = () => {} }) {
   let portrait = null;
   let visualNodes = {};
   let loadCount = 0;
+  // scene.response 的回应动画：{kind, startMs}；seenResponse 是上一次看到的 response key，
+  // 新模型的第一次 applyView 只记下 key，不为已保存的旧信号播放
+  let response = null;
+  let seenResponse;
+  let lampBase = .8;
 
   function fail(reason) {
     if (disposed || failed) return;
@@ -155,13 +161,25 @@ export async function createRenderer({ container, onUnavailable = () => {} }) {
     tilt = manualReducedMotion || mediaQuery.matches || Math.abs(difference) < .0004 ? targetTilt : tilt + difference * .2;
     stage.rotation.y = tilt;
     stage.rotation.x = sceneKind === 'workbench' ? -.10 : 0;
+    lamp.intensity = lampBase;
+    if (response) {
+      const progress = (performance.now() - response.startMs) / RESPONSE_MS;
+      if (progress >= 1) response = null;
+      else {
+        const rise = Math.sin(Math.PI * progress);
+        // turn-west：视图转向西边的浅滩，灯光变暗；hold：灯光像信号一样闪三下；home：灯光亮起
+        if (response.kind === 'turn-west') { stage.rotation.y = tilt - .16 * rise; lamp.intensity = lampBase * (1 - .55 * rise); }
+        else if (response.kind === 'hold') lamp.intensity = lampBase * (1 + 1.2 * Math.abs(Math.sin(3 * Math.PI * progress)));
+        else lamp.intensity = lampBase * (1 + .7 * rise);
+      }
+    }
     try {
       renderer.render(scene, camera);
     } catch {
       fail('The 3D view stopped drawing. Continue in the illustrated view.');
       return;
     }
-    if (Math.abs(targetTilt - tilt) > .0004) frame = requestAnimationFrame(draw);
+    if (response || Math.abs(targetTilt - tilt) > .0004) frame = requestAnimationFrame(draw);
   }
 
   function requestDraw() {
@@ -262,7 +280,12 @@ export async function createRenderer({ container, onUnavailable = () => {} }) {
     if (sceneKind === 'portrait') {
       const steady = presentation.light === 'steady';
       lamp.visible = true;
-      lamp.intensity = steady ? 1.2 : .42;
+      lampBase = steady ? 1.2 : .42;
+      const signal = presentation.response ? `${presentation.response.kind}:${presentation.response.id}` : null;
+      if (seenResponse !== undefined && signal && signal !== seenResponse && !(manualReducedMotion || mediaQuery.matches)) {
+        response = {kind: presentation.response.kind, startMs: performance.now()};
+      }
+      seenResponse = signal;
       const shade = visualNodes.LampShade;
       if (shade) shade.rotation.z = presentation.notchBraced ? 0 : .065;
       const wedge = visualNodes.Wedge;
@@ -346,6 +369,7 @@ export async function createRenderer({ container, onUnavailable = () => {} }) {
         sceneKind = kind;
         visualNodes = {};
         model.traverse(node => { if (node.name) visualNodes[node.name] = node; });
+        seenResponse = undefined;
         overlay = visualNodes.SketchOverlay;
         underlay = visualNodes.SketchUnderlay;
         postcard = visualNodes.Postcard;

@@ -115,6 +115,10 @@ export function validateViewModel(viewModel, manifest) {
   for (const key of ['caption', 'descriptionLabel']) {
     if (scene[key] !== undefined) require(nonempty(scene[key]), `Scene ${key} must provide readable text`);
   }
+  if (scene.response !== undefined) {
+    require(plainObject(scene.response) && ['turn-west', 'hold', 'home'].includes(scene.response.kind)
+      && Number.isInteger(scene.response.id) && scene.response.id >= 0, 'Scene response needs a known kind and an integer id');
+  }
   if (scene.tableau !== undefined) {
     const board = scene.tableau;
     require(plainObject(board) && ['harbour','workshop'].includes(board.theme), 'Unsupported live stage theme');

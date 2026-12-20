@@ -17,6 +17,9 @@ function silhouette(kind) {
 const layoutObservers = new WeakMap();
 // 每个舞台容器上玩家这次拿在手里的物件 node id；规则中的选中状态不变
 const heldPieces = new WeakMap();
+// 每个舞台容器上次画出的 node 位置（id → {x, y}），位置变化的 node 从旧位置移过去
+const lastPositions = new WeakMap();
+const MOVE_MS = 700;
 const DRAG_START_PX = 6;
 // Keep authored positions while allowing translated/enlarged labels to take up
 // more vertical room. Absolute percentage positions otherwise overlap silently.
@@ -88,7 +91,7 @@ export function renderTableau(container, model, dispatch, announce) {
   const focused = container.contains(document.activeElement) ? document.activeElement.dataset.tableau : null;
   container.replaceChildren();
   container.hidden = !model;
-  if (!model) return;
+  if (!model) { lastPositions.delete(container); return; }
   container.className = `tableau tableau-${model.theme}`;
   const title = document.createElement('h2'); title.textContent = model.label;
   const board = document.createElement('div'); board.className = 'tableau-board';
@@ -143,6 +146,11 @@ export function renderTableau(container, model, dispatch, announce) {
     el.className = `tableau-node ${node.kind || ''}${pressed(node) ? ' selected' : ''}${node.annotation ? ' annotation' : ''}`;
     el.dataset.tableau = node.id;
     el.style.left = `${node.x}%`; el.style.top = `${node.y}%`;
+    const before = lastPositions.get(container)?.get(node.id);
+    // body.motion-off 跟随页面的动态设置；关闭时 node 直接出现在新位置
+    if (before && (before.x !== node.x || before.y !== node.y) && !document.body.classList.contains('motion-off')) {
+      el.animate([{left: `${before.x}%`, top: `${before.y}%`}, {left: `${node.x}%`, top: `${node.y}%`}], {duration: MOVE_MS, easing: 'ease-in-out'});
+    }
     if (node.event && typeof node.selected === 'boolean') el.setAttribute('aria-pressed', String(pressed(node)));
     const icon = document.createElement('span'); icon.className = 'tableau-icon'; icon.textContent = node.icon || ''; icon.setAttribute('aria-hidden', 'true');
     if (node.art) icon.replaceChildren(silhouette(node.art));
@@ -158,6 +166,7 @@ export function renderTableau(container, model, dispatch, announce) {
     board.append(el); nodes.push({el, node});
   }
   const status = document.createElement('p'); status.className = 'tableau-status'; status.setAttribute('role', 'status'); status.textContent = model.status;
+  lastPositions.set(container, new Map(model.nodes.map(node => [node.id, {x: node.x, y: node.y}])));
   container.append(title, board);
   if (annotations.childElementCount) container.append(annotations);
   container.append(status);

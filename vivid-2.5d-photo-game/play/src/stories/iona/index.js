@@ -189,6 +189,9 @@ export function createIonaPack({ id = 'iona', cast = defaultCast, locale = 'en' 
         notchBraced: ['braced', 'wedged', 'complete'].includes(s.recollectionStage),
         wedgePlaced: ['wedged', 'complete'].includes(s.recollectionStage),
         memory: s.phase === 'recollection', letterPublished: s.letterPublished,
+        // 刚发出的信号在 3D 视图里的回应；id 随发信号次数变化，同一次信号只回应一次
+        ...(s.lastSignal && ['explore', 'rescued'].includes(s.phase)
+          ? { response: { kind: { shoals: 'turn-west', holding: 'hold', safe: 'home' }[s.lastSignal], id: s.attempts } } : {}),
       },
       ...(inspection ? { inspection } : {}),
       ...(s.choice && s.profile !== 'neutral' ? { choiceSummary: s.letterPublished ? t('ui.legacySummary') : content.endings[s.choice].summary } : {}),
