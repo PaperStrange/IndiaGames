@@ -75,7 +75,7 @@ export const messageRows = {
   'footer.promise': ['Made for a moment. Yours to keep.', 'ひとときから生まれた、ふたりの思い出。', '为片刻而作，由你们珍藏。'],
   'footer.edition': ['DEVELOPMENT 0.3.0 · HUMAN REVIEW PENDING', '開発版 0.3.0 · 人による確認待ち', '开发版 0.3.0 · 待人工评测'],
   'locale.label': ['Language', '言語', '语言'],
-  'locale.note': ['Choose before starting. During a moment, use End & forget to return here and change language.', '始める前に選んでください。途中で言語を変えるには「終了して消去」でここに戻ります。', '请在开始前选择。进行中如需更换语言，请先选择“结束并清除”回到这里。'],
+  'locale.note': ['You can change the language at any time, also during a moment; what you made stays.', '言語はいつでも変えられます。遊びの途中でも、作ったものはそのまま残ります。', '随时可以更换语言，游戏进行中也可以；已经创造的内容会保留。'],
   'locale.unsaved': ['This language works for this visit. Your browser did not save the preference.', '今回はこの言語で遊べます。ブラウザーには言語の設定を保存できませんでした。', '本次仍可使用此语言，但浏览器未能保存语言偏好。'],
   'progress.label': ['Session progress', '進み具合', '游玩进度'],
   'progress.scene': ['Choose a scene', '場面を選ぶ', '选择场景'],

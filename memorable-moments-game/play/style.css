@@ -462,6 +462,23 @@ strong {
   gap:20px;
 }
 
+.play-tools {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.play-tools select {
+  font:inherit;
+  font-size:14px;
+  min-height:44px;
+  border:1px solid #627566;
+  border-radius:8px;
+  padding:6px 10px;
+  background:#f8f5ed;
+  color:#263c34;
+}
+
 .play-meta .eyebrow {
   font-size:9px;
   color:var(--quiet);

@@ -43,10 +43,35 @@ try {
         name,
         startLabel:await page.locator('[data-action="start-pair"]').count() ? (await page.locator('[data-action="start-pair"]').innerText()).trim() : null,
         stepThree:await page.locator('nav.steps .step').count() ? (await page.locator('nav.steps .step').nth(2).innerText()).replace(/^\s*(✓|03)\s*/, '').trim() : null,
+        languageControls:await page.locator('select#language').count(),
       });
     }
     await context.close();
   }
+  // SH-43：英语浏览器打开 ?lang=ja 与 ?lang=zh-Hans；游戏进行中切换语言，保留当前画面与已写的内容
+  report.addressCases = [];
+  for (const locale of ['ja', 'zh-Hans']) {
+    const context = await browser.newContext({viewport:{width:1280,height:800}, locale:'en-US'});
+    const page = await context.newPage(); page.setDefaultTimeout(8000);
+    page.on('pageerror', error => report.errors.push({type:'pageerror', message:error.message}));
+    const url = new URL(target.href); url.searchParams.set('lang', locale);
+    await page.goto(url.href);
+    const row = {locale, documentLang:await page.locator('html').getAttribute('lang')}; report.addressCases.push(row);
+    await page.locator('[data-action="start-pair"]').click(); await page.locator('[data-action="start-scene"]').click();
+    await page.locator('#object-name').click(); await page.keyboard.type('a paper kite');
+    row.before = {heading:await page.locator('h1').innerText(), object:await page.locator('#object-name').inputValue()};
+    row.controlDuringMoment = await page.locator('select#language').count();
+    if (row.controlDuringMoment === 1) {
+      await page.locator('select#language').selectOption('en');
+      row.after = {documentLang:await page.locator('html').getAttribute('lang'), objectField:await page.locator('#object-name').count(), object:await page.locator('#object-name').count() ? await page.locator('#object-name').inputValue() : null, heading:await page.locator('h1').innerText()};
+    }
+    await context.close();
+  }
+  for (const row of report.addressCases) {
+    check(row.documentLang === row.locale, `SH-43 ?lang=${row.locale} with an English browser opens in ${row.locale} (opened ${row.documentLang})`);
+    check(row.controlDuringMoment === 1 && row.after.documentLang === 'en' && row.after.objectField === 1 && row.after.object === row.before.object, `SH-43 ?lang=${row.locale}: a change to en during a moment keeps the object screen and “${row.before.object}” (${JSON.stringify(row.after ?? {controls:row.controlDuringMoment})})`);
+  }
+  for (const row of report.cases) for (const screen of row.screens) check(screen.languageControls === 1, `${row.locale} ${screen.name}: SH-43 language controls ${screen.languageControls}`);
   for (const row of report.cases) {
     // SH-42：开始按钮的文字与进度条第 03 步的文字不同
     const startLabel = row.screens[0].startLabel;

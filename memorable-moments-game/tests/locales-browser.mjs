@@ -53,7 +53,7 @@ try {
       await page.locator('#about .close').click(); await fits(page,'localized home');
       await page.screenshot({path:path.join(out,`${locale}-${mode}-home.png`),fullPage:true});
       await page.locator(`[data-action="start-${mode}"]`).focus(); await page.keyboard.press('Enter');
-      check(await page.locator('#language').count()===0,'language switching absent from active private journey');
+      check(await page.locator('#language').count()===1,'one language control during the journey');
       await page.locator(`[data-index="${index}"]`).click(); await click(page,'start-scene'); await completeWorkshop(page,{optionalMystery:true}); await click(page,'ready-a');
       const choices=scenesFor(locale)[index].choices;
       check(await page.locator('[data-action="seal"]').isDisabled(),'both choices required');

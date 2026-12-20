@@ -5,7 +5,7 @@ import { message, readPreference, savePreference, resolveLocale, LOCALES, limitT
 let state = fresh();
 const app = document.querySelector('#app');
 const preference = readPreference(() => window.localStorage);
-let locale = resolveLocale({ saved: preference.locale, languages: navigator.languages });
+let locale = resolveLocale({ explicit: new URLSearchParams(location.search).get('lang'), saved: preference.locale, languages: navigator.languages });
 let preferenceAvailable = preference.available;
 let composing = false;
 const date = new Date();
@@ -170,10 +170,14 @@ function finishDrag(event) {
 app.addEventListener('pointerup', finishDrag);
 app.addEventListener('pointercancel', finishDrag);
 app.addEventListener('change', event => {
-  if (event.target.id !== 'language' || state.step !== 'home' || !LOCALES.includes(event.target.value)) return;
+  if (event.target.id !== 'language' || !LOCALES.includes(event.target.value)) return;
   locale = event.target.value;
   preferenceAvailable = savePreference(() => window.localStorage, locale);
-  renderPage(); render(false); app.querySelector('#language').focus();
+  // 换语言时保留输入框里尚未提交的文字
+  const field = app.querySelector('#object-name, #memory'), draft = field?.value;
+  renderPage(); render(false);
+  if (field) { const restored = app.querySelector(`#${field.id}`); restored.value = draft; updateWriting(restored); }
+  app.querySelector('#language').focus();
 });
 // Never retain private DOM in the browser's back-forward cache.
 window.addEventListener('pagehide', () => { state = fresh(); countdown.cancel(); app.replaceChildren(); });
