@@ -147,6 +147,30 @@ try {
     report.cases.push(row); await context.close();
     check(row.pageErrors === 0 && row.sources > 0, `same-frame bursts: ${row.rounds} rounds, ${row.sources} sources, ${row.pageErrors} page errors`);
   }
+  // 页面自己的 tickAt 在一个 task 里对同一个时间触发两次，中间没有 await；一对在将来，一对在过去（Tone 把过去的时间推到 currentTime）。
+  // 与 playSound 一样在 .then 里触发，抛出的错误成为 unhandled rejection，也就是 page error
+  {
+    const context = await browser.newContext({viewport:{width:1280,height:800}, locale:'en-US'}), page = await open(context);
+    await page.locator('[data-action="start-pair"]').click(); await page.waitForTimeout(800);
+    const errorsBefore = report.errors.length, before = await starts(page);
+    const rounds = await page.evaluate(async rounds => {
+      const { instrumentsReady, tickAt } = await import(new URL('sounds.js', location.href).href);
+      await instrumentsReady();
+      for (let r = 0; r < rounds; r++) {
+        instrumentsReady().then(s => {
+          const future = s.Tone.now() + 0.01, past = s.Tone.now() - 1;
+          tickAt(s, future, 2200); tickAt(s, future, 2800);
+          tickAt(s, past, 1600); tickAt(s, past, 1600);
+        });
+        await new Promise(resolve => requestAnimationFrame(resolve));
+      }
+      return rounds;
+    }, 20);
+    await page.waitForTimeout(800);
+    const row = {id:'same-time', rounds, sources:await starts(page) - before, pageErrors:report.errors.length - errorsBefore};
+    report.cases.push(row); await context.close();
+    check(row.pageErrors === 0 && row.sources > 0, `same-time ticks: ${row.rounds} rounds, ${row.sources} sources, ${row.pageErrors} page errors`);
+  }
   assert.deepEqual(report.errors, []); report.status = 'pass';
 } catch (error) { report.status = 'fail'; report.failure = error.stack; process.exitCode = 1; }
 finally { await browser?.close(); report.completed_at = new Date().toISOString(); await writeFile(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n'); console.log(JSON.stringify({status:report.status, checks:report.checks, evidence:out, failure:report.failure?.split('\n')[0]})); }

@@ -52,9 +52,15 @@ function build(Tone) {
 const pick = list => list[Math.floor(Math.random() * list.length)];
 const arpeggio = (synth, notes, at, step, velocity, length = '16n') => notes.forEach((note, i) => synth.triggerAttackRelease(note, length, at + i * step, velocity));
 const TICK_HZ = { over:2800, beside:2200, under:1600 };
-function tickAt({ tick, filter }, at, hz, velocity = 0.3) {
-  filter.frequency.setValueAtTime(hz * (0.92 + Math.random() * 0.16), at);
-  tick.triggerAttackRelease(0.04, at, velocity);
+// tick 是单音的 NoiseSynth，Tone 要求它的开始时间严格递增，同一时间的第二次触发顺延 2 ms。
+// Source.start() 会把过去的时间推到 context.currentTime，而 Chromium 的 currentTime 在一个 task 之内也会前进，
+// 所以触发之后再读一次 currentTime：它不早于 Tone 实际采用的开始时间，下一次触发从它往后排
+let lastTickS = -1;
+export function tickAt({ Tone, tick, filter }, at, hz, velocity = 0.3) {
+  const startS = Math.max(at, lastTickS + 0.002);
+  filter.frequency.setValueAtTime(hz * (0.92 + Math.random() * 0.16), startS);
+  tick.triggerAttackRelease(0.04, startS, velocity);
+  lastTickS = Math.max(startS, Tone.getContext().currentTime);
 }
 const PLAYERS = {
   start: (s, at) => arpeggio(s.tone, ['C5', 'G5'], at, 0.08, 0.5),
@@ -89,8 +95,12 @@ export function playSound(name, detail) {
   if (!player) throw new Error(`Unknown sound: ${name}`);
   loadTone().then(Tone => {
     if (muted) return;
-    Tone.start();
-    instruments ??= build(Tone);
-    player(instruments, Tone.now() + 0.01, detail);
+    player(ready(Tone), Tone.now() + 0.01, detail);
   });
 }
+function ready(Tone) {
+  Tone.start();
+  return instruments ??= build(Tone);
+}
+// sound-browser 的同时触发用例用它拿到页面自己的乐器，再直接调用 tickAt
+export const instrumentsReady = () => loadTone().then(ready);
