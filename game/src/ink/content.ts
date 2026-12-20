@@ -34,7 +34,7 @@ const en = {
   forget: 'Forget this game’s saved garden', forgotten: 'This game’s saved garden was removed. Current marks remain until you restore a page.',
   motion: 'Reduce motion', draft: 'Development experiment. English, Japanese and Simplified Chinese are draft translations; human review is still pending.',
   gallery: 'A garden in your own hand', ending: 'A waterway, a shelter, an opening. The page kept the shape of your care. Revisit any folio to try a different way.',
-  return: 'Return to the page', restart: 'Begin the three pages again', confirmRestart: 'Clear the marks on all three pages and begin again from the first page?', kept: 'Your three folios', markCount: 'marks', limit: 'This page is full. Undo a mark or restore this page before adding more ink.',
+  return: 'Return to the page', restart: 'Begin the three pages again', confirmRestart: 'Clear the marks on all three pages and begin again from the first page?', kept: 'Your three folios', markCount: 'marks', markCountOne: 'mark', limit: 'This page is full. Undo a mark or restore this page before adding more ink.',
   strokeLimit: 'This stroke is safely kept. Lift, then start another stroke to keep drawing.',
   confirmReset: 'Restore this page to its starting state? Your other pages stay as they are.', confirmForget: 'Remove only this game’s saved garden from this browser?',
   replay: 'Revisit', origin: 'Your marks stay editable. Nothing fades away while you think.',
@@ -56,7 +56,7 @@ const ja: Messages = {
   hints: 'インクの仕組み', rule0: '水はつながったインクを流れます。しみにつながると、先に水を吸われます。光る道が流れた場所を示します。', rule1: '灰はすべての端から、白い紙の上を進みます。閉じた線が芽を守ります。黄色い道がすき間を示します。', rule2: '蛾は白い紙の上を進みます。消しゴムでインクの一部を消せます。丸い種の囲いは、インクの85%以上を残してください。',
   save: 'このブラウザーに庭を保存する', saveHint: '任意です。アカウント、送信、AIは不要。元のノートや以前のゲームの保存とは別です。', saved: '庭をこのブラウザーに保存しました。', protected: '読み取れない、または新しい形式の保存データを保護しています。保存せずに遊ぶか、下で明示的に削除してください。', unavailable: '保存できません。このタブでは続けて遊べます。',
   forget: 'このゲームの庭の保存を削除', forgotten: 'このゲームの保存を削除しました。現在の線は、ページを復元するまで残ります。', motion: '動きを減らす', draft: '開発中の実験です。英語・日本語・簡体字中国語は仮訳で、人による確認は未実施です。',
-  gallery: 'あなたの手で育った庭', ending: '水の道、芽の囲い、お客さんの入り口。ページは、あなたの工夫の形を覚えました。好きなページに戻り、別の方法も試せます。', return: 'ページに戻る', restart: '三つのページを最初から', confirmRestart: '三つのページの線をすべて消して、最初のページから始めますか？', kept: 'あなたの三つのページ', markCount: '筆', limit: 'このページはいっぱいです。一筆戻すか、このページを復元すると、また描けます。',
+  gallery: 'あなたの手で育った庭', ending: '水の道、芽の囲い、お客さんの入り口。ページは、あなたの工夫の形を覚えました。好きなページに戻り、別の方法も試せます。', return: 'ページに戻る', restart: '三つのページを最初から', confirmRestart: '三つのページの線をすべて消して、最初のページから始めますか？', kept: 'あなたの三つのページ', markCount: '筆', markCountOne: '筆', limit: 'このページはいっぱいです。一筆戻すか、このページを復元すると、また描けます。',
   strokeLimit: 'この一筆は保存されています。いったんペンを上げ、新しい一筆を始めてください。',
   confirmReset: 'このページを最初の状態に戻しますか？ほかのページはそのまま残ります。', confirmForget: 'このブラウザーから、このゲームの庭の保存だけを削除しますか？', replay: 'もう一度見る', origin: '線はいつでも直せます。考えている間に消えることはありません。',
 };
@@ -76,7 +76,7 @@ const zh: Messages = {
   hints: '墨迹如何运作', rule0: '水沿相连的墨线流动。相连的墨斑会先吸走水。发光的轨迹显示水经过哪里。', rule1: '灰尘从所有边缘沿空白纸面进入。封闭的墨线可以保护嫩芽。琥珀色轨迹显示漏口。', rule2: '纸蛾沿空白纸面飞行。橡皮可以擦去部分墨迹。圆形围栏至少要保留85%的墨迹。',
   save: '在此浏览器记住这座花园', saveHint: '完全自愿，无需账号、上传或AI。与原笔记本和旧版游戏的存档相互独立。', saved: '花园已保存在本地。', protected: '无法读取或版本更新的花园存档受到保护。可以不保存继续玩，或在下方明确删除它。', unavailable: '暂时无法保存，但仍可在此标签页继续玩。',
   forget: '删除此游戏保存的花园', forgotten: '已删除此游戏的存档。当前笔迹仍会保留，直到你还原本页。', motion: '减少动态效果', draft: '开发中的实验。英语、日语和简体中文均为草稿，仍需人工审阅。',
-  gallery: '亲手画出的花园', ending: '一条水路，一处庇护，一扇入口。纸页记住了你用心留下的形状。你可以重访任何一页，尝试别的方法。', return: '回到纸页', restart: '从头开始三张纸页', confirmRestart: '清除三张纸页上的全部笔迹，从第一页重新开始吗？', kept: '你的三张纸页', markCount: '笔', limit: '本页已满。撤销一笔或还原本页后，就可以继续画了。',
+  gallery: '亲手画出的花园', ending: '一条水路，一处庇护，一扇入口。纸页记住了你用心留下的形状。你可以重访任何一页，尝试别的方法。', return: '回到纸页', restart: '从头开始三张纸页', confirmRestart: '清除三张纸页上的全部笔迹，从第一页重新开始吗？', kept: '你的三张纸页', markCount: '笔', markCountOne: '笔', limit: '本页已满。撤销一笔或还原本页后，就可以继续画了。',
   strokeLimit: '这一笔已安全保留。抬笔后重新落笔，即可继续绘画。',
   confirmReset: '将本页恢复到初始状态吗？其他页面会保留。', confirmForget: '只删除此浏览器中本游戏保存的花园吗？', replay: '重访', origin: '你的笔迹随时可以修改。思考时，它们不会自行消失。',
 };
