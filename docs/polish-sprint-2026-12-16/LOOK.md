@@ -2,9 +2,9 @@
 
 **Status: The owner picked on 18 December 2026.** The owner's words: "For my choice, I would like to pick 3122 for each game." In the order of this file the four numbers name `small-hours-c` (Shadow Screen), `keepers-frame-a` (Daymark), `thirteenth-bell-b` (Leaded Glass) and `toms-notebook-b` (Overprint). The section "The owner's pick" below gives what each pick has to hold when it is built.
 
-Three look options per game, prepared by `art-director` for the topic "Look" of [`PLAN.md`](PLAN.md). The owner answers with one letter per game, or "none" with a remark. The chosen option becomes the direction for that game's look cards.
+Three look options per game, prepared by `art-director` for the topic "Look" of [`PLAN.md`](PLAN.md). The owner answered with one option per game, and each chosen option is the direction for that game's look card.
 
-The options reach the owner as one self-contained page with twelve drawn specimens, handed over by the lead. The specimens are drawings made in code by an agent, and no person has seen them. An agent works from numbers; how a picture feels is for the owner's eye.
+The options reached the owner as one self-contained private page outside this repository, with twelve drawn specimens, handed over by the lead. The specimens are drawings made in code by an agent. The owner looked at them and picked; no other person's view is recorded. An agent works from numbers; how a picture feels is for the owner's eye.
 
 Each option follows the two rules of the owner's direction: one clear stance held everywhere, and a detail budget of two delicately drawn things with everything else plain. In each game one option is the team's own find (card A-7 of `docs/knowledge/art-direction.md`): a look from outside the taste the owner described, with the team's reason. The four directions of the rejected studies (card A-3) are absent.
 
@@ -83,7 +83,7 @@ The team's reason for `toms-notebook-c`: its pattern comes from flow and chance,
 
 ## Measured values
 
-Evidence class: measurement by an agent. Contrast ratios follow the WCAG relative-luminance formula and are cut after one decimal. A pair at 4.5 to 1 or more may carry text (card A-4); a pair below it is for marks and shapes only.
+Evidence class: agent model, arithmetic on the colour values of each palette. Contrast ratios follow the WCAG relative-luminance formula and are cut after one decimal. A pair at 4.5 to 1 or more may carry text (card A-4); a pair below it is for marks and shapes only.
 
 | Option id | Pairs that may carry text | Pairs for marks only |
 |---|---|---|
@@ -100,24 +100,23 @@ Evidence class: measurement by an agent. Contrast ratios follow the WCAG relativ
 | `toms-notebook-b` | `#1C1C1C` on `#E7E5DE` 13.5; `#002A5B` on `#E7E5DE` 11.2; `#1C1C1C` on `#FF4FA3` 5.5 | `#00878F` on `#E7E5DE` 3.4 |
 | `toms-notebook-c` | `#141414` on `#F0E4C4` 14.5; `#F0E4C4` on `#6E1A20` 9.0; `#141414` on `#D7A11E` 7.9; `#F0E4C4` on `#1E6A72` 4.9 | |
 
-The pick page, read through a browser at emulated viewports of 390 × 844 and 1280 × 800 CSS px: 12 specimens at 16:9, each 364.0 × 204.8 px on the phone viewport and 390.0 × 219.4 px on the desktop viewport, each as wide as its column; smallest text 14.00 CSS px, with the letters inside the specimens at 18.2 CSS px or more on the phone viewport; no horizontal overflow; no console error; no network request besides the file. Every colour drawn in a specimen belongs to the palette of its option. Viewport emulation is emulation; a physical phone has not shown the page.
+Measurement by an agent on the pick page, read through a browser at emulated viewports of 390 × 844 and 1280 × 800 CSS px: 12 specimens at 16:9, each 364.0 × 204.8 px on the phone viewport and 390.0 × 219.4 px on the desktop viewport, each as wide as its column; smallest text 14.00 CSS px, with the letters inside the specimens at 18.2 CSS px or more on the phone viewport; no horizontal overflow; no console error; no network request besides the file. Every colour drawn in a specimen belongs to the palette of its option. Viewport emulation is emulation; a physical phone has not shown the page.
 
 ## The owner's pick
 
-Evidence class: owner's direction, 18 December 2026. One of the four picks is the option marked "Team's find" (`small-hours-c`).
+Evidence class: owner's direction for the picks, 18 December 2026. The third column is the team's reading of the table "Measured values" and of card A-3. One of the four picks is the option marked "Team's find" (`small-hours-c`).
 
 | Game | Pick | What the build has to hold |
 |---|---|---|
 | Small Hours | `small-hours-c` Shadow Screen | The look stands near the closed direction "layered warm light" (card A-3): amber and shadow stay flat, with no gradient and no glow. A place that has not been tried needs a mark of its own, because this palette has no red for it. |
-| Keeper's Frame | `keepers-frame-a` Daymark | `#F6F4EC` on `#D7261E` measures 4.5 to 1, at the floor of card A-4. Text on red stays at 18 CSS px or more in bold, and every other text pair of the option is preferred for functional text. |
+| Keeper's Frame | `keepers-frame-a` Daymark | `#F6F4EC` on `#D7261E` comes to 4.5 to 1, at the floor of card A-4. Text on red stays at 18 CSS px or more in bold, and every other text pair of the option is preferred for functional text. |
 | The Thirteenth Bell | `thirteenth-bell-b` Leaded Glass | `#E6A21A` with `#0C0C10` is the one pair that carries text. Violet, green and red panes carry marks and shapes only. The plan strip and the hairline crack are checked at 390 CSS px width. |
-| Tom's Notebook | `toms-notebook-b` Overprint | `#00878F` on `#E7E5DE` measures 3.4 to 1 and carries marks only. Routes that were tried need a mark of their own in this look. The loose register of the overprint is drawn as a fixed, repeated offset, so that it reads as meant. |
+| Tom's Notebook | `toms-notebook-b` Overprint | `#00878F` on `#E7E5DE` comes to 3.4 to 1 and carries marks only. Routes that were tried need a mark of their own in this look. The loose register of the overprint is drawn as a fixed, repeated offset, so that it reads as meant. |
 
 The team's reading of the four picks together, a hypothesis for the next set of options: flat colour at full strength, held by heavy dark shapes; warmth is welcome where the stance is clear.
 
 ## What stays for the owner and for people
 
-- The choice per game, by eye.
 - Whether a look holds once it meets a whole game: the specimens show one moment each.
 - Every palette pair marked "marks only" stays away from text when the chosen look is built.
 - A chosen look enters a game through that game's look cards, on the game's branch, with the game's checks and a new version.

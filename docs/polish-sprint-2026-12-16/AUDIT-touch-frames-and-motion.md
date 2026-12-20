@@ -14,7 +14,7 @@
 | Locales | `en`, `ja`, `zh-Hans`, set through the browser locale and, for Keeper's Frame, Bell and Notebook, also `?lang=`; `document.documentElement.lang` matched the requested locale in every run |
 | Runs | 9 route runs per game (en at 390 × 844 rotating to 844 × 390, en at 844 × 390 rotating to 390 × 844, en tablet, ja and zh-Hans at both phone sizes, desktop with `reducedMotion: 'no-preference'` and with `'reduce'`), 2 frame runs per game, 6 probes. 36 of 36 route runs reached the end of the route |
 | Date | 2026-12-16 |
-| Scripts and records | `.scratch/polish-audit-touch/` (git-ignored): `lib.cjs`, `probe.js`, `run.cjs`, `route-<game-id>.cjs`, `frames.cjs` with `host/`, `probe-keepers-frame-drag.cjs`, `probe-keepers-frame-wedge.cjs`, `probe-misc.cjs`, `probe-bell-notebook.cjs`, `probe-delay.cjs`; per-step layout records in `runs/<game-id>-<variant>.json`; tables from `table.cjs` and `by-viewport.cjs` |
+| Scripts and records | `.scratch/polish-audit-touch/`, a local folder that git ignores and that is not published with this audit: `lib.cjs`, `probe.js`, `run.cjs`, `route-<game-id>.cjs`, `frames.cjs` with `host/`, `probe-keepers-frame-drag.cjs`, `probe-keepers-frame-wedge.cjs`, `probe-misc.cjs`, `probe-bell-notebook.cjs`, `probe-delay.cjs`; per-step layout records in `runs/<game-id>-<variant>.json`; tables from `table.cjs` and `by-viewport.cjs` |
 
 ### How each measure was taken
 

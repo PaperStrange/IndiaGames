@@ -15,7 +15,7 @@
 | Languages | Browser languages `en-US`, `ja-JP`, `zh-CN`; each build's own language control and the `?lang=` address parameter were also tried |
 | Help and prior knowledge | None before the cold play of each game. Element attributes were read from the DOM to address controls. For Notebook the positions of the drop, blot, seed and shoots were read from the page's SVG markup; a person sees them. The newest handover section of each game was read after its cold play; it showed that the dashboard opens Bell with `?mode=contrast`, so that entry was then played cold as well |
 | Where each play stopped | Small Hours: keepsake screen. Keeper's Frame: last screen of both stories. Bell: the losing ending in both modes; the winning ending was not reached. Notebook: garden screen after three pages |
-| Scripts | `.scratch/polish-audit-first-minute/`: `serve-builds.sh`, then `audit-small-hours.cjs`, `audit-keepers-frame.cjs`, `audit-thirteenth-bell.cjs`, `audit-toms-notebook.cjs` (shared code in `audit-lib.cjs`, `audit-actions.cjs`, `notebook-input.cjs`) |
+| Scripts | `.scratch/polish-audit-first-minute/`, a local folder that git ignores and that is not published with this audit: `serve-builds.sh`, then `audit-small-hours.cjs`, `audit-keepers-frame.cjs`, `audit-thirteenth-bell.cjs`, `audit-toms-notebook.cjs` (shared code in `audit-lib.cjs`, `audit-actions.cjs`, `notebook-input.cjs`) |
 | Results | Each script writes `out-<game-id>/steps.json`; a step name below is the `step` field in that file. `out-<game-id>/captures/` holds one image per step for the owner |
 
 ## How the numbers were taken

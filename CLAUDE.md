@@ -104,7 +104,7 @@ Checks on `main`: `python3 -m unittest discover -s tests -p 'test_release_gate.p
 ## What is open (as of 2026-12-04)
 
 - **Human work, all unbooked**: recorded sessions on current builds (none so far); fluent language review; physical-device checks; an independent release reviewer. 20 task cards are `blocked_human`.
-- **Per game**: one "evidence-led UI and art slice" card is active for each of the four dashboard games (SH-31, KF-38, TB-30, TN-19). Bell has a playable 0.4.0 with the new town presentation. The owner rejected the scripted visual studies of the other three on 16 December 2026; their task cards still read as open. The next gameplay change per game stays unselected until a first human observation arrives.
+- **Per game**: one "evidence-led UI and art slice" card is active for each of the four dashboard games (SH-31, KF-38, TB-30, TN-19). Bell has a playable 0.4.0 with the town presentation of 3 December. The owner rejected the four visual directions of 3 December on 16 December 2026 and picked a look per game on 18 December 2026 (`docs/polish-sprint-2026-12-16/LOOK.md`). The next gameplay change per game stays unselected until a first human observation arrives.
 - **Research cards still open**: SH-02, KF-02, TB-02, TN-12.
 - **Admin**: `main` and `master` are unprotected (issue #2); draft PR #17 ("Draft: qualify four games with exact language and physical-device evidence") is unadopted; issues #22–#31 are open.
 - **Jam** (2026-12-14): rehearsal 1 runs on the pitch "With Interest", game id `with-interest` (`docs/ggj-2027/REHEARSAL-1.md`); the owner has still to choose a jam site and read its rule on AI tools; the starter is to gain two players at one device before the second rehearsal.

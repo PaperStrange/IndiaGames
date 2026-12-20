@@ -37,23 +37,23 @@ Briar & Barter stays outside the sprint: its preview is paused at the owner's re
 
 Two rules follow from it for every game:
 
-- **A personal style.** Each game takes one clear visual stance of its own and holds it everywhere. Harmony and warmth are choices a game may make; they are no longer the default.
+- **A personal style.** Each game takes one clear visual stance of its own and holds it everywhere. Harmony and warmth are choices a game may make.
 - **A detail budget.** Each game names at most two things that get delicate, careful drawing: the things a player looks at longest. Everything else is drawn in a plain, flat or pixel-like way on purpose. The budget keeps the work within what one owner and code-drawn art can hold to a consistent level.
 
 The options are recorded in `LOOK.md`. The owner picked one per game on 18 December 2026, and each pick is the direction for that game's look card.
 
 ## Method
 
-1. **Audit by topic.** One agent per topic measures the four published builds and writes `AUDIT-<TOPIC>.md` in this folder. Evidence class: automated demo QA by an agent on the published build, with emulated viewports and touch. An audit changes nothing.
+1. **Audit by topic.** Three audits measure the four published builds and cover five topics: `AUDIT-first-minute-and-words.md`, `AUDIT-feedback-and-sound.md` and `AUDIT-touch-frames-and-motion.md` in this folder. The topic "Look" has its own record, `LOOK.md`. Evidence class: automated demo QA by an agent on the published build, with emulated viewports and touch. An audit changes nothing.
 2. **Cards.** `game-designer` turns the audits into cards in `CARDS.md`, grouped by topic: the change, the measurement that supports it, an exit test stated as a number, the owning role, and an order. Each card is polish inside the game's existing rules. A change to rules or goals needs its own decision by the owner.
 3. **The owner trims the cards.** The cards of the topic "First minute" are repaired while the trim is open: each is a reproduced barrier for a first-time player and depends on no other decision. A card the owner drops leaves the game before a version is published.
 4. **Repairs by topic.** For each game, the cards of one topic go on a working branch cut from the game's branch (`fix/<topic>-<game-id>-<date>`), one commit per card, each with a check that fails before the repair and passes after it, and with the game's own checks passing. The handover of each game names the invariants that stay: saves, semantic ids, privacy promises, Original modes. The owner decides when a working branch joins its game branch.
 5. **New versions.** A changed game takes a new version under `development/<game-id>/<version>/`; published versions keep their bytes. The cards enter `docs/games/<game>/tasks.json` and `TODO.md` in the same pull request, with the dashboard data and the handover section.
-6. **Review and merge.** Each pull request gets the scope-aware review (`/pr-review`), the owner merges, and the deployed files are read back.
+6. **Review and merge.** Each pull request gets a review by `independent-reviewer` that follows the scope of what the iteration changed, the owner merges, and the deployed files are read back.
 
 ## Cost
 
-The sprint follows the arrangement measured on 15 and 16 December: narrow briefs that name files and commands, at most two agents at a time, agents on a model that leaves the lead's weekly allowance alone, and the lead only launching and integrating. No agent starts above 75% of a 5-hour window, running agents stop at 88%, and the work continues after the reset.
+The sprint follows the arrangement measured on 15 and 16 December: narrow briefs that name files and commands, at most two agents at a time, and the lead only launching and integrating. No agent starts above 75% of a 5-hour window, running agents stop at 88%, and the work continues after the reset.
 
 ## What stays for people
 
