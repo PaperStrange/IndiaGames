@@ -43,7 +43,7 @@ main{max-width:1450px;margin:auto;padding:15px 38px 0}
 .paper canvas{touch-action:none;cursor:crosshair;outline-offset:-4px!important}
 .paper svg{pointer-events:none}
 .illustration text{font:19px Caveat,Georgia,serif}
-.flow{fill:none;stroke-width:6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:7 14;animation:flow 1.8s linear infinite}
+.flow{fill:none;stroke-width:6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:7 14;animation:flow 1.8s ease-out 2 forwards}
 .flow.good{stroke:#80d6cb}
 .flow.leak{stroke:#d7a258}
 .result{display:flex;align-items:flex-start;gap:12px;min-height:77px;padding:14px 10px 8px;color:#70694f}

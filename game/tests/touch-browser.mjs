@@ -63,6 +63,26 @@ try{
     if(m.id.endsWith('portrait'))check(m.states[0].paperWidth>=351,`${m.id}: page ${m.states[0].paperWidth} px wide`);
     report.cases.push({id:m.id,status:'passed'});
   }
+  // TN-26:成功放水 4 秒后 flow 动画全部停下;reduce 时一个也不开始
+  const flows=[];
+  for(const reducedMotion of ['no-preference','reduce']){
+    const context=await browser.newContext({viewport:{width:1280,height:800},reducedMotion}),page=await context.newPage();currentPage=page;
+    page.on('pageerror',e=>report.errors.push(e.message));await page.goto(`${origin}${mount}?lang=en`,{waitUntil:'networkidle'});
+    await page.locator('#ink').focus();await page.keyboard.press('Space');
+    for(const[key,count]of[['ArrowUp',14],['ArrowRight',67],['ArrowDown',14]])for(let i=0;i<count;i++)await page.keyboard.press(key);
+    await page.keyboard.press('Space');await page.locator('[data-action=run]').click();
+    const running=()=>page.evaluate(()=>document.getAnimations().filter(a=>a.animationName==='flow'&&a.playState==='running').length);
+    const started=await page.evaluate(()=>document.getAnimations().filter(a=>a.animationName==='flow').length);
+    const atStart=await running();await page.waitForTimeout(4000);
+    flows.push({reducedMotion,result:await page.locator('.result').getAttribute('data-result'),started,atStart,after4s:await running()});await context.close();
+  }
+  console.log(JSON.stringify(flows));
+  for(const f of flows){
+    check(f.result==='watered',`TN-26 ${f.reducedMotion}: water reached the seed`);
+    if(f.reducedMotion==='reduce')check(f.started===0,`TN-26 reduce: ${f.started} flow animations started`);
+    else check(f.atStart>0&&f.after4s===0,`TN-26 no-preference: ${f.atStart} running at release, ${f.after4s} after 4 s`);
+    report.cases.push({id:`TN-26-${f.reducedMotion}`,status:'passed'});
+  }
   check(report.errors.length===0,`Page errors: ${report.errors.join(';')}`);report.status='passed';
 }catch(error){report.status='failed';report.failure=String(error.stack||error);if(currentPage&&!currentPage.isClosed())await currentPage.screenshot({path:path.join(out,'failure.png'),fullPage:true}).catch(()=>{});throw error;}
 finally{report.finished_at=new Date().toISOString();await writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');await browser.close();await new Promise(resolve=>server.close(resolve));console.log(JSON.stringify({status:report.status,cases:report.cases.length,assertions:report.assertions,out}));}
