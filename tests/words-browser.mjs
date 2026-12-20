@@ -158,12 +158,32 @@ async function checkModeNames(locale) {
   report.cases.push(result);
 }
 
+// TB-45："I know how to play" 按下之前的标签，或按下后 300 ms 内出现的可见句子，说出它记录的是什么
+const RECORD_PHRASES = { en: 'learning time', ja: '理解までの時間', 'zh-Hans': '理解规则所用时间' };
+async function checkUnderstandButton(locale) {
+  const { context, page, errors } = await openGame('', locale);
+  await page.locator('#startBtn').click();
+  const phrase = RECORD_PHRASES[locale];
+  const labelBefore = (await page.locator('#understandBtn').innerText()).trim();
+  await page.locator('#understandBtn').click();
+  await page.waitForTimeout(300);
+  // 300 ms 时可见的文字：显示着、不透明度大于 0 的元素
+  const visibleAfter = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((el) => el.children.length === 0 && el.checkVisibility({ opacityProperty: true }) && parseFloat(getComputedStyle(el).opacity) > 0 && el.getBoundingClientRect().width > 0).map((el) => el.textContent.trim()).filter(Boolean).join(' | '));
+  const labelAfter = (await page.locator('#understandBtn').innerText()).trim();
+  assert.deepEqual(errors, []);
+  const namedBefore = labelBefore.toLowerCase().includes(phrase);
+  const namedAfter = visibleAfter.toLowerCase().includes(phrase);
+  report.cases.push({ card: 'TB-45', locale, phrase, labelBefore, labelAfter, namedBefore, namedAfter, pass: namedBefore || namedAfter });
+  await context.close();
+}
+
 (async () => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || '/usr/bin/chromium', args: ['--no-sandbox'] });
   report.browser = browser.version();
   for (const locale of Object.keys(BROWSER_LOCALES)) await checkOriginalDialog(locale);
   for (const locale of Object.keys(BROWSER_LOCALES)) await checkModeNames(locale);
+  for (const locale of Object.keys(BROWSER_LOCALES)) await checkUnderstandButton(locale);
   const failed = report.cases.filter((entry) => !entry.pass);
   report.status = failed.length ? 'fail' : 'pass';
   assert.deepEqual(failed, [], 'words checks');

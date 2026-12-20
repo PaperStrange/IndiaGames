@@ -125,7 +125,7 @@ window.TTB_UI_MESSAGES = [
   "Help Mina find a different morning.",
   "Hidden route",
   "How to play",
-  "I know how to play",
+  "I know how to play · record my learning time",
   "Inspect",
   "Inspect any district freely. Only Commit spends the shown cost.",
   "Inspector Brann has rerouted the stalls to intercept you. ",
