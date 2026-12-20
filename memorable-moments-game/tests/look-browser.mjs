@@ -8,12 +8,13 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH);
 const target = new URL(process.env.PLAY_URL);
 assert.equal(target.protocol, 'http:', 'Use a supported HTTP artifact');
 const out = path.resolve(process.env.EVIDENCE_DIR); await mkdir(out);
-const report = { started_at:new Date().toISOString(), method:'Automated demo QA of the floors of card A-4 and the look small-hours-c on the 13 screens of the route, three viewports, three languages, real mouse events. Viewport emulation is emulation; the owner judges the look.', measurements:[], cases:[], checks:0, errors:[] };
+const report = { started_at:new Date().toISOString(), method:'Automated demo QA of the floors of card A-4 and the look small-hours-c on the 13 screens of the route and the about dialog, three viewports, three languages, real mouse events. Viewport emulation is emulation; the owner judges the look.', measurements:[], cases:[], checks:0, errors:[] };
 const BROWSER_LANGUAGE = { en:'en-US', ja:'ja-JP', 'zh-Hans':'zh-CN' };
 const VIEWPORTS = [{width:390,height:844},{width:844,height:390},{width:1280,height:800}];
-// 与 words-browser.mjs 相同的 13 个画面
+// 与 words-browser.mjs 相同的 13 个画面,另加开场页上打开的说明对话框
 const ROUTE = [
-  ['01-opening', []],
+  ['00-about', ['@about-open']],
+  ['01-opening', ['@about-close']],
   ['02-scene-chooser', ['start-pair']],
   ['03-person-a-object', ['start-scene']],
   ['04-pass-to-b', ['example-object', 'contribute']],
@@ -42,7 +43,7 @@ function measureScreen() {
   for (const el of document.body.querySelectorAll('*')) {
     if (!visible(el)) continue;
     const s = getComputedStyle(el);
-    if (s.backgroundImage.includes('gradient') || s.filter !== 'none' || s.boxShadow !== 'none' || s.textShadow !== 'none') glows.push({tag:el.tagName.toLowerCase(), cls:typeof el.className === 'string' ? el.className : '', backgroundImage:s.backgroundImage, filter:s.filter, boxShadow:s.boxShadow, textShadow:s.textShadow});
+    if (s.backgroundImage.includes('gradient') || s.filter !== 'none' || s.backdropFilter !== 'none' || s.boxShadow !== 'none' || s.textShadow !== 'none') glows.push({tag:el.tagName.toLowerCase(), cls:typeof el.className === 'string' ? el.className : '', backgroundImage:s.backgroundImage, filter:s.filter, boxShadow:s.boxShadow, textShadow:s.textShadow});
     const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join(' ').trim();
     if (own && !el.closest('[aria-hidden=true]') && parseFloat(s.fontSize) > 0 && !(el.closest('svg'))) texts.push({tag:el.tagName.toLowerCase(), cls:typeof el.className === 'string' ? el.className : '', text:own.slice(0, 40), fontPx:parseFloat(s.fontSize), color:hex(s.color), ground:ground(el)});
     if (el.matches('button,a[href],select,input:not([type=hidden]),textarea,summary,[role=button],[tabindex]:not([tabindex="-1"])')) { const box = el.getBoundingClientRect(); targets.push({tag:el.tagName.toLowerCase(), id:el.id || el.getAttribute('data-action') || '', width:box.width, height:box.height}); }
@@ -65,7 +66,8 @@ try {
     page.on('pageerror', error => report.errors.push({type:'pageerror', message:error.message}));
     await page.goto(target.href);
     for (const [name, actions] of ROUTE) {
-      for (const action of actions) await page.locator(action === '@beside' ? '.drop-spot[data-position="beside"]' : `[data-action="${action}"]`).click();
+      const selectors = {'@beside':'.drop-spot[data-position="beside"]', '@about-open':'#about-button', '@about-close':'#about .close'};
+      for (const action of actions) await page.locator(selectors[action] ?? `[data-action="${action}"]`).click();
       const s = await page.evaluate(measureScreen);
       await page.screenshot({path:path.join(out, `${locale}-${viewport.width}x${viewport.height}-${name}.png`), fullPage:true});
       const where = `${locale} ${viewport.width}x${viewport.height} ${name}`;

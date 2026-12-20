@@ -25,16 +25,16 @@
 .workshop-heading .lede { font-size:14px; }
 .workshop-play { grid-area:play; }
 .workshop-console { grid-area:console; }
-.workshop-stage { position:relative; overflow:hidden; width:100%; min-height:330px; aspect-ratio:600/420; border:1px solid #c5c9b4; border-radius:26px; background:#ebe9d8; isolation:isolate; }
+.workshop-stage { position:relative; overflow:hidden; width:100%; min-height:330px; aspect-ratio:600/420; border:2px solid #1E120B; border-radius:4px; background:#F0B23E; isolation:isolate; }
 .workshop-stage>svg { position:absolute; inset:0; height:100%; width:100%; }
-.object-token { position:absolute; z-index:3; width:26%; min-height:66px; padding:8px; border-radius:14px; border:2px solid #f5f1e7; box-shadow:0 6px 0 #293f3619; color:#fff8e8; text-align:center; overflow-wrap:anywhere; font-size:14px; line-height:1.35; transform:translate(-50%,-50%); }
+.object-token { position:absolute; z-index:3; width:26%; min-height:66px; padding:8px; border-radius:14px; border:2px solid #1E120B; color:#FFF1C9; text-align:center; overflow-wrap:anywhere; font-size:14px; line-height:1.35; transform:translate(-50%,-50%); }
 .object-token b { display:block; font-size:12px; margin-bottom:4px; }
 .object-token span { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 .object-a { left:37.5%; top:50%; background:var(--green); }
 .object-b { background:var(--coral); border-radius:30px 30px 14px 14px; }
 button.object-b { touch-action:none; cursor:grab; }
 button.object-b:active { transform:translate(-50%,-50%); }
-.object-b.dragging { z-index:5; cursor:grabbing; box-shadow:0 12px 30px #293f3633; }
+.object-b.dragging { z-index:5; cursor:grabbing; }
 .at-over { left:37.5%; top:18%; }
 .at-beside { left:74%; top:50%; }
 .at-under { left:37.5%; top:81%; }
@@ -66,7 +66,7 @@ button.object-b:active { transform:translate(-50%,-50%); }
 .assembly-summary { animation:kept-settle .45s ease-out both; }
 #timer[data-state="finished"] { display:inline-block; animation:timer-done .8s ease-out; }
 @keyframes reveal-turn { from { opacity:0; transform:perspective(600px) rotateY(70deg) translateY(8px); } to { opacity:1; transform:none; } }
-@keyframes kept-settle { from { background:#f0d9c4; box-shadow:0 0 0 8px #b5644555; } to { background:var(--sage); box-shadow:0 0 0 0 #b5644500; } }
+@keyframes kept-settle { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
 @keyframes timer-done { 0%, 100% { transform:none; } 40% { transform:scale(1.18); color:var(--coral); } }
 @media(prefers-reduced-motion:reduce) { .stage-traveler, .reveal-card, .assembly-summary, #timer[data-state="finished"] { animation:none; } }
 @media(max-width:850px) { .workshop-layout { grid-template-columns:minmax(0,1fr); grid-template-rows:none; grid-template-areas:'heading' 'play' 'console'; row-gap:14px; } .workshop-heading h1 { font-size:28px; } .workshop-console { gap:12px; } #invention-result { min-height:0; } }
@@ -383,7 +383,6 @@ strong {
   transform:rotate(-6deg);
   background:#ede7d5;
   padding:16px 20px;
-  box-shadow:2px 5px 10px #49371b15;
   display:flex;
   gap:12px;
   font-family:Georgia,serif;
@@ -718,8 +717,7 @@ strong {
   border:1px solid #cbd6bb;
   border-radius:50%;
   font:33px Georgia,serif;
-  color:#6a8060;
-  box-shadow:0 0 0 12px #e9edde;
+  color:#1E120B;
 }
 
 .curtain .eyebrow {
@@ -834,8 +832,8 @@ fieldset>.small {
 
 .option.selected,.guess.selected {
   border-color:var(--green);
-  background:#e3e9d6;
-  box-shadow:inset 0 0 0 1px var(--green);
+  background:#A5281B;
+  border-width:2px;
 }
 
 .guess-options {
@@ -1101,8 +1099,7 @@ textarea::placeholder {
 }
 
 .keepsake-card {
-  border:1px solid #d7d0bb;
-  box-shadow:0 12px 35px #55432110;
+  border:1px solid #FFF1C9;
   padding:32px;
   background:#fcf6e6;
   transform:rotate(2deg);
@@ -1178,12 +1175,10 @@ dialog {
   padding:34px;
   background:var(--paper);
   color:var(--ink);
-  box-shadow:0 15px 80px #10231e50;
 }
 
 dialog::backdrop {
-  background:#173c32a8;
-  backdrop-filter:blur(7px);
+  background:#1E120Bd9;
 }
 
 dialog h2 {
@@ -1775,7 +1770,6 @@ noscript {
     display:block;
   }
   .keepsake-card {
-    box-shadow:none;
     transform:none;
     max-width:600px;
     margin:auto;
@@ -1964,4 +1958,4 @@ html body .eyebrow, html body .edition, html body .tiny-label, html body .play-s
 html body label, html body legend, html body .keepsake-date, html body .keepsake-stamp, html body .keepsake-brand span, html body .handwritten, html body button.secondary,
 html body .hero-facts span, html body .invitation-details span, html body .site-footer span, html body .little-note span, html body .scene-card span:not(.scene-illustration),
 html body .object-token, html body .object-token b, html body .drop-spot, html body .moment-clock p, html body .keepsake-intro p:not(.lede), html body .scene-check, html body .match-label,
-html body .option span:not(.option-icon), html body .workshop-heading .lede, html body .site-footer *, html body .write-bottom span, html body .play-tools .text-button { font-size:14px !important; }
+html body .option span:not(.option-icon), html body .workshop-heading .lede, html body .site-footer *, html body .write-bottom span, html body dialog p, html body .play-tools .text-button { font-size:14px !important; }
