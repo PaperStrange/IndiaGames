@@ -63,6 +63,7 @@ a {
 .brand {
   display: flex;
   align-items: center;
+  min-height: 44px;
   gap: 13px;
   text-decoration: none;
   font-size: 21px;
@@ -128,8 +129,9 @@ a {
   gap: 8px;
 }
 .settings input {
-  width: 18px;
-  height: 18px;
+  width: 44px;
+  height: 44px;
+  margin: 0;
   accent-color: #275951;
 }
 .settings p {
@@ -758,7 +760,8 @@ details {
 }
 summary {
   cursor: pointer;
-  min-height: 30px;
+  min-height: 44px;
+  padding: 10px 0;
 }
 details ol {
   padding-left: 20px;
@@ -960,8 +963,7 @@ details li {
   .world-column > * {
     order: 3;
   }
-  .world-column > .world,
-  .world-column > .world-under {
+  .world-column > .world {
     order: 1;
   }
   .story-panel {
@@ -1203,3 +1205,46 @@ html:not([lang="en"]) details ol { font-family: inherit; line-height: 1.8; }
 .tableau-icon svg { position: static; width: 35px; height: 25px; fill: currentColor; }
 .tableau-workshop .tableau-board { height: 360px; }
 @media(max-width:650px) { .tableau-workshop .tableau-board { height: 380px; } }
+
+/* 手机与平板上，所有承担功能的文字不小于 14px */
+@media (max-width: 1024px) {
+  .brand small, .header-note, .quiet-button, .text-button, .eyebrow, .settings p, .settings label,
+  .language-picker p, .language-picker label, .card-meta, .card-body p, .card-enter, .collection-footer, .site-footer,
+  .story-topline, .world-caption, .world-under, .world-under p, .world-under > span, .speaker, .storage-status,
+  .inspection h2, .actions, .actions p, .actions label, .actions small, .action-button, .action-button small,
+  .action-group-label, .interaction-status, summary, .visit-footer, .tableau h2, .tableau-node, .tableau-status,
+  .collection-intro > p:last-child {
+    font-size: 14px;
+  }
+  .site-header {
+    flex-wrap: wrap;
+  }
+  #settings-toggle {
+    white-space: normal;
+    min-width: 0;
+  }
+}
+/* 字号放大后，手机第一屏仍要露出第一个故事的说明句 */
+@media (max-width: 650px) {
+  .collection-intro h1 {
+    font-size: 44px;
+  }
+  .site-header {
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+  .brand {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .brand small, .eyebrow, .card-meta {
+    letter-spacing: 0.05em;
+  }
+  .card-art {
+    height: 180px;
+  }
+  .card-frame {
+    height: 160px;
+    width: 126px;
+  }
+}

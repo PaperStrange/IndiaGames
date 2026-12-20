@@ -97,6 +97,7 @@ function makeCards() {
         element("span", "", entry.duration),
         element("span", "", "↗"),
       );
+      enter.lastChild.setAttribute("aria-hidden", "true");
       body.append(enter);
       card.append(art, body);
       card.addEventListener("click", () => openStory(entry));

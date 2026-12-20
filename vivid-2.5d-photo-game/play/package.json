@@ -17,7 +17,8 @@
     "test:browser:locales": "node test/locale-browser.mjs",
     "test:browser:tableau": "node test/tableau-browser.mjs",
     "test:browser:stage-layout": "node test/stage-layout-browser.mjs",
-    "test:browser:first-minute": "node test/first-minute-browser.mjs"
+    "test:browser:first-minute": "node test/first-minute-browser.mjs",
+    "test:browser:touch": "node test/touch-browser.mjs"
   },
   "dependencies": {
     "three": "0.186.1"
