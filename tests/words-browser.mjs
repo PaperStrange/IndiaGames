@@ -1,0 +1,144 @@
+/* Words regression for the cards TB-43 to TB-45. Real pointer input, no game-state injection.
+ * PLAYWRIGHT_MODULE=/path/to/playwright CHROME_BIN=/path/to/chromium node tests/words-browser.mjs
+ * BELL_WORDS_EVIDENCE sets the report directory. Counts measure length only; understanding needs a human session.
+ */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const evidence = path.resolve(process.env.BELL_WORDS_EVIDENCE || path.join(root, 'tests/.tmp/words-browser'));
+fs.mkdirSync(evidence, { recursive: true });
+
+const BROWSER_LOCALES = { en: 'en-US', ja: 'ja-JP', 'zh-Hans': 'zh-CN' };
+// TB-43 的上限：英文按空白分词，日文和中文按非空白字符计数
+const DIALOG_LIMITS = { en: 70, ja: 200, 'zh-Hans': 150 };
+// 审计 TB-F5 列出的十个游戏术语，以及它们在日文和中文里的写法
+const GAME_TERMS = {
+  en: ['fracture', 'catastrophe', 'momentum', 'bond', 'object', 'scar', 'forecast', 'visit', 'receipt', 'anchor'],
+  ja: ['亀裂', '破局', '機運', '絆', '品', '傷痕', '予測', '訪問', '結果', '定着'],
+  'zh-Hans': ['裂痕', '灾变', '势能', '羁绊', '物品', '伤痕', '预测', '拜访', '结果', '锚定'],
+};
+const MAX_TERMS = 4;
+// 同一件事的几种叫法：同一语言里只能出现其中一种
+const FORECAST_NAMES = {
+  en: [/predict/i, /forecast/i, /foresight/i],
+  ja: [/予測/, /予報/, /予想/, /予見/],
+  'zh-Hans': [/预测/, /预判/, /预报/, /预见/],
+};
+
+const report = {
+  kind: 'automated-words',
+  human: false,
+  fluent_review: 'pending',
+  source: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
+  uncommitted_changes: execFileSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean),
+  cases: [],
+};
+
+const server = http.createServer((req, res) => {
+  const pathname = new URL(req.url, 'http://localhost').pathname;
+  const target = path.resolve(root, '.' + (pathname.endsWith('/') ? pathname + 'index.html' : pathname));
+  if (!target.startsWith(root + path.sep)) { res.writeHead(403); res.end(); return; }
+  fs.readFile(target, (err, bytes) => {
+    if (err) { res.writeHead(404); res.end(); return; }
+    res.setHeader('Content-Type', ({ '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' })[path.extname(target)] || 'application/octet-stream');
+    res.end(bytes);
+  });
+});
+let browser;
+
+async function openGame(query, locale) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: BROWSER_LOCALES[locale] });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('http://127.0.0.1:' + server.address().port + '/' + query);
+  assert.equal(await page.locator('html').getAttribute('lang'), locale);
+  return { context, page, errors };
+}
+
+function countWords(text, locale) {
+  return locale === 'en' ? text.split(/\s+/).filter(Boolean).length : text.replace(/\s+/g, '').length;
+}
+
+// 开场对话框里没有被遮住、落在卡片可见区域和视口之内的文字
+async function uncoveredDialogText(page) {
+  return page.locator('#startModal .event-card').evaluate((card) => {
+    const visible = card.getBoundingClientRect();
+    const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+    const parts = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.textContent.trim() || !node.parentElement.checkVisibility()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const lines = [...range.getClientRects()].filter((r) => r.width > 0);
+      const shown = lines.length > 0 && lines.every((r) => {
+        const top = Math.max(visible.top, 0), bottom = Math.min(visible.bottom, innerHeight);
+        if (r.top < top || r.bottom > bottom || r.left < visible.left || r.right > visible.right) return false;
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return !!hit && node.parentElement.contains(hit);
+      });
+      if (shown) parts.push(node.textContent.trim());
+    }
+    return parts.join(' ');
+  });
+}
+
+// TB-43：Original 开场对话框的长度和术语；对话框、地图、旅行日志和 Contrast 里预测只用一个名字
+async function checkOriginalDialog(locale) {
+  const original = await openGame('', locale);
+  const inView = await uncoveredDialogText(original.page);
+  const words = countWords(inView, locale);
+  const lower = inView.toLowerCase();
+  const terms = GAME_TERMS[locale].filter((term) => lower.includes(term));
+  const surfaces = [await original.page.locator('#startModal').innerText()];
+  await original.page.locator('#startBtn').click();
+  surfaces.push(await original.page.locator('main').innerText());
+  await original.page.locator('[data-place="bell-square"]').click();
+  await original.page.locator('#choices .choice').first().click();
+  await original.page.locator('#continueBtn').click();
+  surfaces.push(await original.page.locator('#journal').innerText());
+  assert.deepEqual(original.errors, []);
+  await original.context.close();
+  const contrast = await openGame('?mode=contrast', locale);
+  surfaces.push(await contrast.page.locator('#startModal').innerText());
+  await contrast.page.locator('#startBtn').click();
+  await contrast.page.locator('#forecastSummary').click();
+  await contrast.page.locator('#predictionChoices button').first().click();
+  surfaces.push(await contrast.page.locator('main').innerText(), await contrast.page.locator('#toast').innerText());
+  await contrast.page.locator('#followMina').click();
+  await contrast.page.locator('[data-action="square-flowers"]').click();
+  await contrast.page.locator('#continueBtn').click();
+  surfaces.push(await contrast.page.locator('#batchModal').innerText());
+  await contrast.page.locator('#batchContinue').click();
+  surfaces.push(await contrast.page.locator('main').innerText());
+  assert.deepEqual(contrast.errors, []);
+  await contrast.context.close();
+  const allText = surfaces.join('\n');
+  const forecastNames = FORECAST_NAMES[locale].filter((name) => name.test(allText)).map(String);
+  const receipt = /receipt/i.test(inView);
+  const pass = words <= DIALOG_LIMITS[locale] && terms.length <= MAX_TERMS && !receipt && forecastNames.length === 1;
+  report.cases.push({ card: 'TB-43', locale, words, limit: DIALOG_LIMITS[locale], terms, receipt, forecastNames, inView, pass });
+}
+
+(async () => {
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || '/usr/bin/chromium', args: ['--no-sandbox'] });
+  report.browser = browser.version();
+  for (const locale of Object.keys(BROWSER_LOCALES)) await checkOriginalDialog(locale);
+  const failed = report.cases.filter((entry) => !entry.pass);
+  report.status = failed.length ? 'fail' : 'pass';
+  assert.deepEqual(failed, [], 'words checks');
+  console.log('PASS: ' + report.cases.length + ' words cases.');
+})().catch((error) => { report.failure = String(error.stack || error); console.error(error); process.exitCode = 1; }).finally(async () => {
+  if (browser) await browser.close();
+  server.close();
+  fs.writeFileSync(path.join(evidence, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+});
