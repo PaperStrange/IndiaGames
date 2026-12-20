@@ -109,11 +109,33 @@ async function checkSizes(viewportName, locale) {
   await context.close();
 }
 
+// TB-42：语言菜单 title 里的那句话也写在开场对话框和地图的可见文字里；没有只存在于 title 的提示
+async function titleOnlyHints(page) {
+  return page.evaluate(() => {
+    const text = document.body.innerText;
+    return [...new Set([...document.querySelectorAll('[title]')].map((el) => el.title))].filter((title) => !text.includes(title));
+  });
+}
+async function checkLanguageHint(query, locale) {
+  const { context, page, errors } = await openGame(query, 'phone-portrait', locale);
+  const hint = await page.locator('.locale-choice').first().getAttribute('title');
+  const inDialog = (await page.locator('#startModal').innerText()).includes(hint);
+  const titleOnlyAtOpening = await titleOnlyHints(page);
+  await press(page, 'phone-portrait', '#startBtn');
+  await page.waitForTimeout(300);
+  const onMap = (await page.locator('main').innerText()).includes(hint);
+  const titleOnlyOnMap = await titleOnlyHints(page);
+  assert.deepEqual(errors, []);
+  report.cases.push({ card: 'TB-42', viewport: 'phone-portrait', locale, address: query || 'plain', hint, inDialog, onMap, titleOnlyAtOpening, titleOnlyOnMap, pass: inDialog && onMap && !titleOnlyAtOpening.length && !titleOnlyOnMap.length, missing: [], smallControls: [], smallTexts: [] });
+  await context.close();
+}
+
 (async () => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || '/usr/bin/chromium', args: ['--no-sandbox'] });
   report.browser = browser.version();
   for (const viewportName of Object.keys(VIEWPORTS)) for (const locale of Object.keys(BROWSER_LOCALES)) await checkSizes(viewportName, locale);
+  for (const query of ['', '?mode=contrast']) for (const locale of Object.keys(BROWSER_LOCALES)) await checkLanguageHint(query, locale);
   const failed = report.cases.filter((entry) => !entry.pass);
   report.status = failed.length ? 'fail' : 'pass';
   assert.deepEqual(failed, [], 'touch checks');
