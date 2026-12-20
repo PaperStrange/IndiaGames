@@ -68,6 +68,7 @@ app.addEventListener('click', event => {
   const button = event.target.closest('[data-action]');
   if (!button || button.disabled) return;
   const action = button.dataset.action;
+  if (button.getAttribute('aria-disabled') === 'true') return explainMissingStep(action);
   if (action === 'end') return confirmEnd();
   if (action.startsWith('start-') && ['start-pair','start-solo'].includes(action)) { state = begin(state, action === 'start-solo' ? 'solo' : 'pair'); return render(); }
   if (action === 'scene' && state.step === 'scene') { state = { ...state, sceneIndex: Number(button.dataset.index) }; render(false); app.querySelector(`[data-index="${state.sceneIndex}"]`).focus({preventScroll:true}); return; }
@@ -94,6 +95,15 @@ app.addEventListener('click', event => {
   if (action === 'swap' && state.step === 'action') { state = begin(state, state.mode); return render(); }
   if (action === 'again' && state.step === 'keepsake') { const mode = state.mode; const nextScene = (state.sceneIndex + 1) % 3; state = { ...begin(state, mode), sceneIndex: nextScene }; render(); }
 });
+// 灰色按钮被按下时，在 status 区域说出还缺哪一步
+function explainMissingStep(action) {
+  const other = state.step === 'choose-a' ? 'B' : 'A';
+  const missing = {
+    contribute: () => t('status.object.missing'),
+    seal: () => !state.choice && !state.guess ? t('status.choice.both', {person:other}) : !state.choice ? t('status.choice.own') : t('status.choice.guess', {person:other}),
+  }[action];
+  app.querySelector('#action-status').textContent = missing();
+}
 function updateWriting(field) {
   const object = field.id === 'object-name', maximum = object ? 40 : 120;
   if (!composing) {
@@ -101,7 +111,12 @@ function updateWriting(field) {
     if (limited !== field.value) { const start = field.selectionStart, end = field.selectionEnd; field.value = limited; field.setSelectionRange(Math.min(start, limited.length), Math.min(end, limited.length)); }
   }
   document.querySelector(object ? '#object-count' : '#char-count').textContent = t(object ? 'workshop.counter' : 'write.counter', {count: graphemes(field.value).length});
-  if (object) app.querySelector('[data-action="contribute"]').disabled = composing || !field.value.trim();
+  if (object) {
+    const contributeButton = app.querySelector('[data-action="contribute"]');
+    contributeButton.disabled = composing;
+    if (field.value.trim()) { contributeButton.removeAttribute('aria-disabled'); app.querySelector('#action-status').textContent = ''; }
+    else contributeButton.setAttribute('aria-disabled', 'true');
+  }
 }
 const writingField = element => ['memory','object-name'].includes(element.id);
 app.addEventListener('compositionstart', event => { if (writingField(event.target)) { composing = true; app.querySelector(event.target.id === 'memory' ? '[data-action="seal-line"]' : '[data-action="contribute"]').disabled = true; } });

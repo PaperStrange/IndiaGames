@@ -10,6 +10,7 @@
     "test:workshop": "node tests/workshop-browser.mjs",
     "test:first-minute": "node tests/first-minute-browser.mjs",
     "test:touch": "node tests/touch-browser.mjs",
+    "test:feedback": "node tests/feedback-browser.mjs",
     "export:development": "node scripts/development-export.mjs",
     "verify:development": "node scripts/verify-development-export.mjs"
   },
