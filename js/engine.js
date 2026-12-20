@@ -56,6 +56,8 @@
     function revealResult(){focusContrast('#resultText');$('#continueBtn').scrollIntoView({block:'nearest'})}
     // Original 开局时把最低的地点滚进视口，六个地点和上方的目标、预测一起留在屏幕上
     function frameOriginalMap(){var lowest=$$('.place').reduce(function(a,b){return b.getBoundingClientRect().bottom>a.getBoundingClientRect().bottom?b:a});lowest.scrollIntoView({block:'nearest'})}
+    // 破局写进 status 区域；同一时刻已有提示（例如刚定下的记忆）时接在它后面，两句都保留
+    function announceCatastrophe(){var el=$('#toast');toast((el.classList.contains('show')?el.textContent+' ':'')+$('#batchIntro').textContent)}
     function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(function(){el.classList.remove('show')},1300)}
     function note(message,values){var entry={message:message,values:values||{}};if(!state.journal.some(function(e){return JSON.stringify(e)===JSON.stringify(entry)})){state.journal.unshift(entry);state.journal=state.journal.slice(0,6)}}
     function anchor(kind){if(!state.anchors[kind]){state.anchors[kind]=true;toast(t('Memory anchored: {memory}',{memory:({route:t('Hidden route'),song:t("Bell's true song"),lens:t('Ember lens')}[kind])}));}}
@@ -63,7 +65,10 @@
     function allAnchors(){return state.anchors.route&&state.anchors.song&&state.anchors.lens}
     function phaseName(){return['Dawn','Noon','Dusk','Midnight'][state.phase]}
     function phaseClock(){return['Dawn · 7:00','Noon · 12:00','Dusk · 18:20','Midnight · 13th bell'][state.phase]}
-    function animateClock(){var hour=[210,360,550,720][state.phase],minute=[0,0,120,0][state.phase];$('#hourHand').style.transform='rotate('+hour+'deg)';$('#minuteHand').style.transform='rotate('+minute+'deg)';var c=$('#mapClock'),batch=state.pendingBatch,token=batch&&!batch.hold?state.loop+':'+batch.commitmentId:null;var chime=mode==='original'||token&&token!==lastBellToken;if(mode==='contrast'&&token)lastBellToken=token;if(chime){c.classList.remove('chime');if(mode==='original'||!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.hidden){void c.offsetWidth;c.classList.add('chime')}}}
+    function animateClock(){var hour=[210,360,550,720][state.phase],minute=[0,0,120,0][state.phase];$('#hourHand').style.transform='rotate('+hour+'deg)';$('#minuteHand').style.transform='rotate('+minute+'deg)';var c=$('#mapClock'),batch=state.pendingBatch,token=batch&&!batch.hold?state.loop+':'+batch.commitmentId:null;var fresh=!!token&&token!==lastBellToken,broken=mode==='contrast'&&fresh&&batch.catastrophe,chime=mode==='original'||fresh&&!broken,still=matchMedia('(prefers-reduced-motion: reduce)').matches||document.hidden;if(mode==='contrast'&&token)lastBellToken=token;
+      // Contrast 的破局用自己的动画，和普通的钟声分开
+      if(broken){c.classList.remove('chime','fracture-break');if(!still){void c.offsetWidth;c.classList.add('fracture-break')}}
+      else if(chime){c.classList.remove('chime','fracture-break');if(mode==='original'||!still){void c.offsetWidth;c.classList.add('chime')}}}
     function predictionKey(){return state.loop+':'+state.phase}
     function declarePrediction(index){if(state.phase>=3||state.pendingAdvance||state.predictions[predictionKey()]!==undefined)return;state.predictions[predictionKey()]=index;render();focusContrast('#forecastState');toast(t('Prediction locked until the next bell'))}
     function predictionResult(){var picked=state.predictions[predictionKey()],scheduled=TTB_DATA.schedules[Math.min(2,state.phase)];return{picked:picked,scheduled:scheduled,correct:picked===scheduled.answer}}
@@ -261,7 +266,7 @@
       state.pendingBatch={commitmentId:commit.id,placeId:commit.place.id,hold:hold,winReady:winReady,catastrophe:catastrophe,nextPhase:catastrophe?3:hold?state.phase:state.phase+1};
       $('#batchLabel').textContent=catastrophe?t('Catastrophe · the scheduled bell is interrupted'):hold?t('Borrowed minute · the bell waits'):t('Phase boundary · commitments resolve');
       $('#batchIntro').textContent=catastrophe?t('Fracture reaches four. The day ends before its next scheduled event.'):hold?t('Your action changes the town. Its schedule has not moved yet.'):t('At the bell, prediction and consequence arrive together.');
-      $('#batchList').innerHTML=items.join('');$('#batchContinue').textContent=winReady?t('Release the day'):hold?t('Use your extra visit · {phase}',{phase:phaseName()}):(state.phase===2||catastrophe?t('Face the thirteenth bell'):t('Enter {phase}',{phase:[t('Noon'),t('Dusk'),t('Midnight')][state.phase]}));render();renderReceiptScene(square,commit);modal('#batchModal',true);focusContrast('#batchLabel')
+      $('#batchList').innerHTML=items.join('');$('#batchContinue').textContent=winReady?t('Release the day'):hold?t('Use your extra visit · {phase}',{phase:phaseName()}):(state.phase===2||catastrophe?t('Face the thirteenth bell'):t('Enter {phase}',{phase:[t('Noon'),t('Dusk'),t('Midnight')][state.phase]}));render();renderReceiptScene(square,commit);modal('#batchModal',true);focusContrast('#batchLabel');if(catastrophe)announceCatastrophe()
     }
     function finishBatch(){
       var batch=state.pendingBatch;if(mode!=='contrast'||!state.pendingAdvance||!batch)return;
