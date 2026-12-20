@@ -80,7 +80,7 @@ export const messageRows = {
   'progress.label': ['Session progress', '進み具合', '游玩进度'],
   'progress.scene': ['Choose a scene', '場面を選ぶ', '选择场景'],
   'progress.mystery': ['Invent together', '一緒に発明', '共同发明'],
-  'progress.moment': ['Make a moment', 'ひとときを作る', '创造一个时刻'],
+  'progress.moment': ['Act it out', 'やってみる', '一起演一演'],
   'progress.detail': ['Keep a detail', 'ひとつ書き留める', '留下一处细节'],
   'mode.solo': ['SOLO REHEARSAL · PLAYING BOTH SIDES', 'ひとりでリハーサル · 両方の役を担当', '单人排练 · 扮演双方'],
   'mode.pair': ['TWO PEOPLE · ONE SCREEN', 'ふたり · ひとつの画面', '两个人 · 一块屏幕'],
