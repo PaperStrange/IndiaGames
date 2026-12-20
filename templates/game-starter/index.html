@@ -10,10 +10,19 @@
   body { touch-action: none; -webkit-user-select: none; user-select: none; }
   #game { width: 100%; height: 100%; }
   noscript { color: #f4f1de; font: 16px system-ui, sans-serif; }
+  /* 竖着拿的触屏设备上盖在游戏上面的提示，由 main.js 显示与隐藏 */
+  #turn-hint {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    padding: 24px; box-sizing: border-box; background: rgba(13, 15, 20, 0.92);
+    color: #ffd166; font: 20px/1.5 system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    text-align: center;
+  }
+  #turn-hint[hidden] { display: none; }
 </style>
 </head>
 <body>
-<div id="game" aria-label="Game. Arrow keys or WASD to move, Space to dash, P to pause, M to mute, L to change language."></div>
+<div id="game" aria-label="Game. Arrow keys or WASD to move, Space to dash, P to pause, M to mute, L to change language. Two players: W A S D and Space, arrow keys and Enter."></div>
+<div id="turn-hint" role="status" hidden></div>
 <noscript>This game needs JavaScript.</noscript>
 <script type="module" src="./src/main.js"></script>
 </body>

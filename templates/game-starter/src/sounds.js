@@ -61,6 +61,7 @@ const SOUNDS = {
     instruments.blip.triggerAttackRelease('C5', '16n', now);
     instruments.blip.triggerAttackRelease('G5', '16n', now + 0.09);
   },
+  choose: (now) => instruments.blip.triggerAttackRelease('E5', '32n', now),
   // combo 越高，音高越高
   pickup: (now, combo) => {
     const note = PICKUP_NOTES[Math.min(PICKUP_NOTES.length - 1, combo - 1)];
@@ -82,9 +83,16 @@ const SOUNDS = {
   },
 };
 
-// 浏览器只允许在用户手势里启动 AudioContext，所以由标题画面的第一次输入调用
-export async function startAudio() {
-  if (instruments) return;
+// 浏览器只允许在用户手势里启动 AudioContext，所以由标题画面的第一次输入调用。
+// 启动完成之前的再次调用等待同一次启动，乐器与音乐只创建一次
+let audioStarting;
+
+export function startAudio() {
+  audioStarting ??= createAudio();
+  return audioStarting;
+}
+
+async function createAudio() {
   await Tone.start();
   instruments = createInstruments();
   const transport = Tone.getTransport();

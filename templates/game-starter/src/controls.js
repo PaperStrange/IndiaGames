@@ -30,6 +30,38 @@ export function onKeyPress(scene, keyName, action) {
   });
 }
 
+// 两个玩家时每个玩家的按键，按玩家编号排列，用物理位置 code 给出。
+// 玩家 1 的左手放在 W A S D 上，拇指按空格键；玩家 2 的右手放在方向键上，按 Enter 键。
+// 两组按键没有共用的键，也不用修饰键（Shift、Ctrl、Alt、Meta）与浏览器自己使用的键
+export const DUO_KEYS = [
+  { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', dash: 'Space' },
+  { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight', dash: 'Enter' },
+];
+
+// 按键盘上的物理位置（KeyboardEvent.code，例如 'KeyW'、'ArrowLeft'）读取按键，AZERTY 与 JIS 键盘上按键的位置保持不变。
+// 返回一个 Set，里面是当前按住的 code。Phaser 停用这个 scene 的 Key（失去焦点、暂停、休眠）时，Set 同时清空
+export function trackHeldCodes(scene) {
+  const held = new Set();
+  const keyboard = scene.input.keyboard;
+  keyboard.on('keydown', (event) => held.add(event.code));
+  keyboard.on('keyup', (event) => held.delete(event.code));
+  const release = () => held.clear();
+  scene.game.events.on(Phaser.Core.Events.BLUR, release);
+  scene.events.on(Phaser.Scenes.Events.PAUSE, release);
+  scene.events.on(Phaser.Scenes.Events.SLEEP, release);
+  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.game.events.off(Phaser.Core.Events.BLUR, release));
+  return held;
+}
+
+// 与 onKeyPress 相同，按键由物理位置 code 指定
+export function onCodePress(scene, code, action) {
+  scene.input.keyboard.on('keydown', (event) => {
+    if (event.code !== code) return;
+    event.stopPropagation();
+    if (!event.repeat) action();
+  });
+}
+
 // 把 gameObject 变成可以点按的控件。hit area 以 gameObject 为中心，宽和高都不小于 SIZES.touchTarget
 export function makeTouchTarget(gameObject) {
   const width = Math.max(gameObject.width, SIZES.touchTarget);
