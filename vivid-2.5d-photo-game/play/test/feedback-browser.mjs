@@ -13,7 +13,7 @@ assert.ok(!fs.existsSync(evidence), `${evidence} already exists; each run takes 
 fs.mkdirSync(evidence, {recursive: true});
 
 const DESKTOP = {width: 1280, height: 800};
-const report = {scope: 'Known-route Chromium feedback at 1280 x 800 in headless software WebGL; not a physical display or a screen reader.', build, cases: [], errors: []};
+const report = {scope: 'Known-route Chromium feedback at 1280 x 800 (and 390 x 844 with emulated touch for the plan drag) in headless software WebGL; not a physical display or a screen reader.', build, cases: [], errors: []};
 
 // 记录每一次 WebGL draw call 的时间；同一次重绘的 draw call 相隔不到 8 ms
 const recordDraws = () => {
@@ -125,6 +125,49 @@ try {
       result.status = 'FAIL'; result.error = error.stack;
     } finally {
       await finish(context, result, () => ({checks: result.checks, selected: result.selected, samePlace: result.samePlace}));
+    }
+  }
+  // KF-42：用鼠标或手指把工作台拖回它原来的位置（入口），300 ms 内状态行有一句回应
+  for (const lang of ['en', 'ja', 'zh-Hans']) for (const [form, options] of [['desktop-mouse', {viewport: DESKTOP}], ['phone-touch', {viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true}]]) {
+    const id = `mara-drag-same-place-${lang}-${form}`, result = {id, lang, form};
+    const {context, page} = await newPage(browser, id, options);
+    const press = action => options.hasTouch ? page.locator(`[data-action="${action}"]`).tap() : page.locator(`[data-action="${action}"]`).click();
+    try {
+      await page.goto(`${base}?lang=${lang}#mara`);
+      for (const action of ['start', 'postcard', 'sketches', 'timetable', 'align-plus', 'align-plus', 'align-plus', 'reveal']) await press(action);
+      const piece = page.locator('[data-tableau="piece-table"]'), zone = page.locator('[data-tableau="zone-door"]');
+      // 平面图的高度由 ResizeObserver 在渲染后调整，等两帧后滚进视口，起点和落点都在屏幕上
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      await page.locator('.tableau-board').evaluate(board => board.scrollIntoView({block: 'end', behavior: 'instant'}));
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const from = await piece.boundingBox(), to = await zone.boundingBox();
+      const [fx, fy, tx, ty] = [from.x + from.width / 2, from.y + from.height / 2, to.x + to.width / 2, to.y + to.height / 2];
+      const before = await page.locator('#interaction-status').innerText();
+      if (options.hasTouch) {
+        const cdp = await context.newCDPSession(page);
+        const touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', {type, touchPoints: type === 'touchEnd' ? [] : [{x, y, id: 1}]});
+        await touch('touchStart', fx, fy);
+        for (let part = 1; part <= 20; part++) await touch('touchMove', fx + (tx - fx) * part / 20, fy + (ty - fy) * part / 20);
+        await touch('touchEnd');
+      } else {
+        await page.mouse.move(fx, fy);
+        await page.mouse.down();
+        await page.mouse.move(tx, ty, {steps: 20});
+        await page.mouse.up();
+      }
+      await page.waitForTimeout(300);
+      result.before = before;
+      result.sentence = await page.locator('#interaction-status').innerText();
+      result.pieceStyle = await piece.getAttribute('style');
+      result.checks = {
+        samePlace: result.pieceStyle.includes('left: 30%'),
+        answers: result.sentence.trim().length > 0 && result.sentence !== before,
+      };
+      result.status = Object.values(result.checks).every(Boolean) ? 'PASS' : 'FAIL';
+    } catch (error) {
+      result.status = 'FAIL'; result.error = error.stack;
+    } finally {
+      await finish(context, result, () => ({checks: result.checks, sentence: result.sentence}));
     }
   }
   // KF-43：沿审计脚本的路线，每一步之后读出所有 live region 的文字

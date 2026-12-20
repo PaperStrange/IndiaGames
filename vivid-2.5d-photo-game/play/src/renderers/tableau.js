@@ -96,7 +96,8 @@ function draggable(el, {onDrop, suppress}) {
 // A node with `drop` is a piece the player picks up by a tap and puts down by a
 // second tap, or drags onto a node with `accepts`; the drop dispatches
 // {...drop, ...accepts}. `announce` writes a sentence to the page's status line;
-// a node's own `announce` is written after its event is dispatched.
+// a node's own `announce` is written after its event is dispatched, and a
+// piece's `dropAnnounce[destinationId]` after it is dropped on that destination.
 export function renderTableau(container, model, dispatch, announce) {
   layoutObservers.get(container)?.disconnect();
   layoutObservers.delete(container);
@@ -155,6 +156,8 @@ export function renderTableau(container, model, dispatch, announce) {
         if (!target) return;
         heldPieces.delete(container);
         dispatch({...node.drop, ...accepting.get(target)});
+        const sentence = node.dropAnnounce?.[target.dataset.tableau];
+        if (sentence) announce(sentence);
       },
       suppress: value => { suppressClick = value; },
     });
