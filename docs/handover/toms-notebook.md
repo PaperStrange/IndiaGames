@@ -1,5 +1,35 @@
 # Continue Tom’s Notebook: The Margin Garden
 
+## Polish sprint version 0.3.0 · December 20, 2026
+
+Development 0.3.0 holds the ten polish sprint cards TN-20 to TN-29 (`docs/polish-sprint-2026-12-16/CARDS.md`), the Overprint look `toms-notebook-b` and a sound for the nib, the ink, the eraser and each test, with a mute control in the header. Not an official release. Only `game/` on `toms_notebook` belongs to the game; the private notebook product on that branch stays untouched.
+
+| Item | Identity |
+|---|---|
+| Source commit | `66217f87e9e91392f721a591acef9d8b53e21f72` on `toms_notebook` |
+| Export | `development/toms-notebook/0.3.0/`: 10 files, 1337050 bytes |
+| Inventory SHA-256 | `b73b11f1546770213c11b861c0140c4e9b5738926bfa37c5c9507d7fe3c177bf` |
+| Source inputs SHA-256 | `0b9412398901392722d910e1453f59d7b4c775d3b7dccd5f3afde86100782728` |
+| Build manifest | [`docs/polish-sprint-2026-12-16/builds/toms-notebook-0.3.0.json`](../polish-sprint-2026-12-16/builds/toms-notebook-0.3.0.json) |
+| Version | `game/package.json` and the preview line of each language in `game/src/ink/content.ts` |
+| Listening list | `game/src/sounds.ts`: the `SoundId` list and each sound's settings |
+| Local storage | Saving stays opt-in under `toms-notebook.margin-garden.v2`. While "Remember this garden on this browser" is ticked, the game also writes `toms-notebook.margin-garden.locale.v1` (the chosen language) and `toms-notebook.margin-garden.sound.v1` (`on` or `muted`); unticked, it writes no key. "Forget" removes all three. |
+
+Commands as run, in `game/` with Node 24.22.3, `NOTEBOOK_PLAYWRIGHT_MODULE=/opt/node-tools/node_modules/playwright/index.mjs` and `NOTEBOOK_CHROMIUM_EXECUTABLE` set to the Playwright Chromium:
+
+```sh
+npm ci
+npm test
+npm run build
+npm run test:export
+node tests/<suite>.mjs --out <new folder>
+npm run export -- --version 0.3.0 --out <new folder>
+```
+
+The export's `build/` folder was copied to `development/toms-notebook/0.3.0/`; `python3 scripts/write-build-manifest.py` on `main` wrote the manifest, and its inventory hash equals the one of the game's own exporter. `<suite>` is each of `browser`, `touch-browser`, `first-minute-browser`, `feedback-browser`, `words-browser`, `look-browser` and `sound-browser`; each serves the build from `/IndiaGames/development/toms-notebook/0.3.0/`. On the source commit: 7 unit and 6 export checks passed; `browser` 23 cases/332 assertions, `touch-browser` 116, `first-minute-browser` 53, `feedback-browser` 25, `words-browser` 9, `look-browser` 668 and `sound-browser` 30 assertions passed, with no external request. Evidence class: automated demo QA in Chromium on emulated sizes.
+
+**Next:** independent review of the export and the pull request that publishes it; after the merge, read the Pages URL back. For people: the owner's ear on the listening list, the owner's eye on the look and the motion, a fluent reader for the new ja and zh-Hans label, a person with a screen reader, a physical phone, and TN-17's fresh human observations.
+
 ## Current handoff — distinct worlds, December 3
 
 **[Revised visual study](https://paperstrange.github.io/IndiaGames/design-studies/visual-identity-2026-12-03/toms-notebook/):** an open white working sheet dominated by expressive black ink. Six scripted states with draft en/ja/zh-Hans; Vivid includes both stories. This is a study, not a new game version: the playable0.2.1 runtime is unchanged. The earlier two-direction gallery remains immutable.
