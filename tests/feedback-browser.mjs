@@ -92,11 +92,59 @@ async function checkCatastrophe(motion) {
   await context.close();
 }
 
+const VIEWPORTS = {
+  desktop: { viewport: { width: 1280, height: 800 } },
+  phone: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3 },
+};
+const BROWSER_LOCALES = { en: 'en-US', ja: 'ja-JP', 'zh-Hans': 'zh-CN' };
+async function press(page, viewportName, locator) {
+  if (viewportName === 'phone') await locator.tap(); else await locator.click();
+}
+
+// TB-36：Original 的失败结局。三个循环都去 hospice、archive、underbell，按审计的选择走，结局时 Hidden route 和 Bell's true song 已找到，Ember lens 没有
+const LOSING_CHOICES = [[0, 0, 0], [0, 1, 0], [0, 0, 1]];
+const LOSING_PLACES = ['.place.p-hospice', '.place.p-archive', '.place.p-underbell'];
+async function checkLosingEnding(viewportName, locale) {
+  const context = await browser.newContext({ ...VIEWPORTS[viewportName], locale: BROWSER_LOCALES[locale] });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('http://127.0.0.1:' + server.address().port + '/');
+  assert.equal(await page.locator('html').getAttribute('lang'), locale);
+  await press(page, viewportName, page.locator('#startBtn'));
+  for (let loop = 0; loop < 3; loop++) {
+    for (let visit = 0; visit < 3; visit++) {
+      await press(page, viewportName, page.locator(LOSING_PLACES[visit]));
+      await press(page, viewportName, page.locator('#choices .choice').nth(LOSING_CHOICES[loop][visit]));
+      await press(page, viewportName, page.locator('#continueBtn'));
+    }
+    if (loop < 2) {
+      await press(page, viewportName, page.locator('#bondOptions button').first());
+      await press(page, viewportName, page.locator('#objectOptions button').first());
+      await press(page, viewportName, page.locator('#wakeBtn'));
+    }
+  }
+  assert.equal(await page.locator('#wakeBtn').getAttribute('data-restart'), 'yes', 'the losing ending is shown');
+  const endingText = await page.locator('#resetText').innerText();
+  // 每条记忆的名字、说明之外的可见文字，以及 aria-label
+  const memories = await page.locator('.anchor').evaluateAll((rows) => rows.map((row) => {
+    const own = row.querySelector('i').innerText + row.querySelector('span').innerText;
+    return { name: row.querySelector('b').innerText, found: row.classList.contains('found'), stateText: row.innerText.replace(/\s+/g, '').replace(own.replace(/\s+/g, ''), ''), accessibleName: row.getAttribute('aria-label') };
+  }));
+  const missing = memories.filter((memory) => !memory.found), found = memories.filter((memory) => memory.found);
+  const missingNamed = missing.every((memory) => endingText.includes(memory.name));
+  const statesDiffer = found.length > 0 && missing.length > 0 && found.every((f) => missing.every((m) => f.stateText && m.stateText && f.stateText !== m.stateText && f.accessibleName && m.accessibleName && f.accessibleName.replace(f.name, '') !== m.accessibleName.replace(m.name, '')));
+  assert.deepEqual(errors, []);
+  report.cases.push({ card: 'TB-36', viewport: viewportName, locale, endingText, memories, missingNamed, statesDiffer, pass: missingNamed && statesDiffer });
+  await context.close();
+}
+
 (async () => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || '/usr/bin/chromium', args: ['--no-sandbox'] });
   report.browser = browser.version();
   for (const motion of ['no-preference', 'reduce']) await checkCatastrophe(motion);
+  for (const viewportName of Object.keys(VIEWPORTS)) for (const locale of Object.keys(BROWSER_LOCALES)) await checkLosingEnding(viewportName, locale);
   const byMotion = Object.fromEntries(report.cases.filter((entry) => entry.card === 'TB-35').map((entry) => [entry.motion, entry.statusTexts]));
   report.sameStatusTextBothMotions = JSON.stringify(byMotion['no-preference']) === JSON.stringify(byMotion.reduce);
   const failed = report.cases.filter((entry) => !entry.pass);

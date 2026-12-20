@@ -303,6 +303,8 @@ body[data-mode="contrast"] .crossing-blocked #receipt-squareCrowd{animation:crow
 /* Contrast 的破局：钟面变成危险色并抖动，和普通钟声的 chimeWave 不同 */
 body[data-mode="contrast"] .map-head .map-clock.fracture-break{animation:fractureBreak .9s ease-out;border-color:var(--danger)}
 @keyframes fractureBreak{0%,100%{transform:none;box-shadow:none}20%{transform:translateX(-4px) rotate(-6deg);box-shadow:0 0 0 6px color-mix(in srgb,var(--danger) 45%,transparent)}40%{transform:translateX(4px) rotate(5deg)}60%{transform:translateX(-3px) rotate(-3deg)}80%{transform:translateX(2px)}}
+/* 记忆的状态写成文字，放在每一行的右侧 */
+.anchor{grid-template-columns:26px 1fr auto}.anchor-state{font-size:.875rem;color:var(--muted);text-align:right}.anchor.found .anchor-state{color:var(--teal)}
 /* 语言菜单 title 里的提示也以可见文字写在页头下方，触摸玩家同样看得到 */
 .locale-note{flex-basis:100%;margin:0;text-align:right;font-size:.875rem;color:var(--muted)}
 body[data-mode="contrast"] :is(.forecast-label,.close-encounter,.anchor-option,.toast,#borrowCopy,.locale-field>span,.plan-instruction,#runLabel){font-size:.875rem}
