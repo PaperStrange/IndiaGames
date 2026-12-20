@@ -41,7 +41,7 @@
         <div class="companion-note contrast-only" hidden><b>Companion layer</b><span>The screen handles schedules, compression, and consequences. The tabletop kit keeps the clue cards, hidden envelopes, and debate at the table.</span></div>
         <section class="schedule-panel contrast-only" id="schedulePanel" hidden aria-labelledby="scheduleTitle"><div class="schedule-head"><h3 id="scheduleTitle">People × phase ledger</h3><span>Plan from patterns, not waypoints.</span></div><div class="schedule-grid" id="scheduleGrid"></div></section>
         <section class="forecast" aria-labelledby="forecastTitle"><div class="forecast-head"><div><div class="forecast-label" id="forecastLabel">Forecast · before the next bell</div><h3 id="forecastTitle">What changes by noon?</h3><p id="forecastClue">Read the schedule, then commit before you travel.</p></div><div class="forecast-state" id="forecastState">Undeclared</div></div><p class="forecast-memory" id="forecastMemory" hidden></p><div class="prediction-choices" id="predictionChoices"></div></section>
-        <div class="map-head"><h2>Where do you go?</h2><p id="mapPace">Each district holds an activity, not an answer.<br>Three visits before midnight.</p></div>
+        <div class="map-head"><h2>Where do you go?</h2><button class="text-btn sound-toggle" id="mapMute" type="button" aria-pressed="false">Mute</button><p id="mapPace">Each district holds an activity, not an answer.<br>Three visits before midnight.</p></div>
         <div class="town-map" id="townMap" aria-label="Map of Bellweather with six district buttons">
           <div class="map-canvas">
           <img class="map-art original-map-art" src="assets/images/town-map.svg" alt="" aria-hidden="true" />
@@ -130,6 +130,7 @@
         <p class="locale-help" id="startFlowHelp">Selecting a plan spends nothing. Commit to resolve it, then continue from the result. At midnight, choose one bond and one object, then confirm.</p>
         <div class="how" id="startHow"><div><b>1 · Predict</b>Commit before the next bell.</div><div><b>2 · Travel & act</b>Every choice strains the town.</div><div><b>3 · Spend Momentum</b>Skip scenes you have mastered.</div><div><b>4 · Anchor</b>Choose what tomorrow remembers.</div></div>
         <label class="locale-field"><span>Language</span><select class="locale-choice" aria-label="Language" data-no-i18n><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh-Hans" lang="zh-Hans">简体中文</option></select></label><p class="locale-help">Language can be changed at the map between visits. Your run stays in this tab; reloading starts over.</p>
+        <button class="text-btn sound-toggle" id="startMute" type="button" aria-pressed="false">Mute</button>
         <button class="primary" id="startBtn" type="button">Step into Bellweather</button>
         <button class="text-btn start-alternative" id="tryContrastBtn" type="button">Try Contrast: plan first</button>
       </div>
@@ -154,6 +155,8 @@
   <script src="js/messages.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/data.js"></script>
+  <script type="text/plain" id="toneLibrary" data-src="js/vendor/tone.js"></script>
+  <script src="js/sounds.js"></script>
     <script src="js/engine.js"></script>
 </body>
 </html>

@@ -162,6 +162,7 @@ window.TTB_UI_MESSAGES = [
   "Minute reserved · choose your action",
   "Momentum",
   "Momentum cost",
+  "Mute",
   "No eyewitness clue about the alley. Town reports and arriving after Noon do not supply one.",
   "No theory is confirmed while you act. At the bell, forecast and consequence arrive together.",
   "No visit recorded.",
