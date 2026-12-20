@@ -79,7 +79,9 @@ export const catalogs = {
     "ui.room.first": "Select a piece in the plan, then tap a labelled place. Invite neighbours to discover what your arrangement lets them do.",
     "ui.room.activityRepair": "Repairing a chair",
     "ui.room.activityMeet": "Tea & conversation",
-    "ui.room.activityUnfinished": "Mending a pram"
+    "ui.room.activityUnfinished": "Mending a pram",
+    "ui.room.putDown": "{piece}: put down. Tap a piece to pick it up again.",
+    "ui.room.pickFirst": "Pick up a piece first, then tap the place for it."
   },
   "ja": {
     "title": "未完成の絵はがき",
@@ -159,7 +161,9 @@ export const catalogs = {
     "ui.room.first": "図の家具を選び、名前のついた置き場所を押します。近所の人を招き、この配置で何ができるか確かめましょう。",
     "ui.room.activityRepair": "椅子を修理中",
     "ui.room.activityMeet": "お茶とおしゃべり",
-    "ui.room.activityUnfinished": "ベビーカーを修理中"
+    "ui.room.activityUnfinished": "ベビーカーを修理中",
+    "ui.room.putDown": "{piece}を置きました。動かすものをもう一度選んでください。",
+    "ui.room.pickFirst": "先に動かすものを選び、それから置き場所を押してください。"
   },
   "zh-Hans": {
     "title": "未完成的明信片",
@@ -239,6 +243,8 @@ export const catalogs = {
     "ui.room.first": "先选图中的家具，再点标有名称的位置。邀请邻居，看看这样的布置能让他们做什么。",
     "ui.room.activityRepair": "修理椅子",
     "ui.room.activityMeet": "喝茶聊天",
-    "ui.room.activityUnfinished": "修理婴儿车"
+    "ui.room.activityUnfinished": "修理婴儿车",
+    "ui.room.putDown": "已放下{piece}。请再选择要移动的家具。",
+    "ui.room.pickFirst": "请先选择要移动的家具，再点放置位置。"
   }
 };

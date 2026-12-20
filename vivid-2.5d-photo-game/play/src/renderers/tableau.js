@@ -15,6 +15,9 @@ function silhouette(kind) {
   return svg;
 }
 const layoutObservers = new WeakMap();
+// 每个舞台容器上玩家这次拿在手里的物件 node id；规则中的选中状态不变
+const heldPieces = new WeakMap();
+const DRAG_START_PX = 6;
 // Keep authored positions while allowing translated/enlarged labels to take up
 // more vertical room. Absolute percentage positions otherwise overlap silently.
 function fitBoard(board, nodes) {
@@ -41,8 +44,45 @@ function fitBoard(board, nodes) {
   const border = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
   board.style.minHeight = `${Math.ceil(height + border)}px`;
 }
+// 物件跟随手指或鼠标移动；松开时把落点交给 onDrop，拖动后紧随的 click 被 suppress 吞掉
+function draggable(el, {onDrop, suppress}) {
+  el.dataset.drop = '';
+  let drag = null;
+  const end = () => {
+    if (drag && el.hasPointerCapture(drag.id)) el.releasePointerCapture(drag.id);
+    drag = null;
+    el.classList.remove('dragging');
+    el.style.removeProperty('transform');
+  };
+  el.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    suppress(false);
+    drag = {id: event.pointerId, x: event.clientX, y: event.clientY, moved: false};
+    el.setPointerCapture(event.pointerId);
+  });
+  el.addEventListener('pointermove', event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) <= DRAG_START_PX) return;
+    drag.moved = true;
+    el.classList.add('dragging');
+    el.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+  });
+  el.addEventListener('pointerup', event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const moved = drag.moved;
+    end();
+    if (!moved) return;
+    suppress(true);
+    onDrop(event.clientX, event.clientY);
+  });
+  el.addEventListener('pointercancel', event => { if (drag?.id === event.pointerId) end(); });
+}
 // Pack-authored live diagrams. This renderer never infers a story outcome.
-export function renderTableau(container, model, dispatch) {
+// A node with `drop` is a piece the player picks up by a tap and puts down by a
+// second tap, or drags onto a node with `accepts`; the drop dispatches
+// {...drop, ...accepts}. `announce` writes a sentence to the page's status line.
+export function renderTableau(container, model, dispatch, announce) {
   layoutObservers.get(container)?.disconnect();
   layoutObservers.delete(container);
   const focused = container.contains(document.activeElement) ? document.activeElement.dataset.tableau : null;
@@ -61,14 +101,49 @@ export function renderTableau(container, model, dispatch) {
   }
   board.append(svg);
   const nodes = [];
+  const accepting = new Map();
+  const isHeld = node => node.selected === true && heldPieces.get(container) === node.id;
+  const pressed = node => node.drop ? isHeld(node) : node.selected;
+  const showHeld = () => {
+    for (const {el, node} of nodes) if (node.drop) {
+      el.classList.toggle('selected', isHeld(node));
+      el.setAttribute('aria-pressed', String(isHeld(node)));
+    }
+  };
+  const tap = node => {
+    if (node.drop) {
+      if (isHeld(node)) { heldPieces.delete(container); showHeld(); announce(node.release); return; }
+      heldPieces.set(container, node.id); showHeld(); dispatch(node.event); return;
+    }
+    if (node.accepts) {
+      if (!nodes.some(entry => entry.node.drop && isHeld(entry.node))) { announce(model.pickFirst); return; }
+      // 放到新位置后物件就放下了
+      heldPieces.delete(container); showHeld();
+    }
+    dispatch(node.event);
+  };
   const annotations = document.createElement('div'); annotations.className = 'tableau-annotations';
   for (const node of model.nodes || []) {
     const el = document.createElement(node.event ? 'button' : 'div');
-    if (node.event) { el.type = 'button'; el.addEventListener('click', () => dispatch(node.event)); }
-    el.className = `tableau-node ${node.kind || ''}${node.selected ? ' selected' : ''}${node.annotation ? ' annotation' : ''}`;
+    let suppressClick = false;
+    if (node.event) {
+      el.type = 'button';
+      el.addEventListener('click', () => { if (suppressClick) { suppressClick = false; return; } tap(node); });
+    }
+    if (node.accepts) accepting.set(el, node.accepts);
+    if (node.drop) draggable(el, {
+      onDrop: (x, y) => {
+        const target = document.elementsFromPoint(x, y).map(hit => hit.closest('[data-tableau]')).find(hit => accepting.has(hit));
+        if (!target) return;
+        heldPieces.delete(container);
+        dispatch({...node.drop, ...accepting.get(target)});
+      },
+      suppress: value => { suppressClick = value; },
+    });
+    el.className = `tableau-node ${node.kind || ''}${pressed(node) ? ' selected' : ''}${node.annotation ? ' annotation' : ''}`;
     el.dataset.tableau = node.id;
     el.style.left = `${node.x}%`; el.style.top = `${node.y}%`;
-    if (node.event && typeof node.selected === 'boolean') el.setAttribute('aria-pressed', String(node.selected));
+    if (node.event && typeof node.selected === 'boolean') el.setAttribute('aria-pressed', String(pressed(node)));
     const icon = document.createElement('span'); icon.className = 'tableau-icon'; icon.textContent = node.icon || ''; icon.setAttribute('aria-hidden', 'true');
     if (node.art) icon.replaceChildren(silhouette(node.art));
     const label = document.createElement('span'); label.textContent = node.label;

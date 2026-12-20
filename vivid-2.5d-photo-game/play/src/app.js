@@ -456,7 +456,9 @@ function render() {
   controls = new AbortController();
   selectedObject = null;
   vm = current.getViewModel(session.getState());
-  renderTableau($("tableau"), vm.scene.tableau, dispatch);
+  renderTableau($("tableau"), vm.scene.tableau, dispatch, (text) => {
+    $("interaction-status").textContent = text;
+  });
   $("world").classList.toggle("has-tableau", !!vm.scene.tableau);
   for (const [id, value] of Object.entries({
     "story-title": vm.title,

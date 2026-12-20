@@ -127,7 +127,10 @@ export function validateViewModel(viewModel, manifest) {
       require(nonempty(node.label) && [node.x,node.y].every(value => Number.isFinite(value) && value >= 0 && value <= 100), 'Live stage nodes need readable labels and bounded positions');
       if (node.event !== undefined) require(plainObject(node.event) && nonempty(node.event.type), 'Spatial actions need semantic events');
       if (node.annotation !== undefined) require(typeof node.annotation === 'boolean' && !(node.annotation && node.event), 'Stage annotations are noninteractive labelled markers');
+      if (node.drop !== undefined) require(node.event && plainObject(node.drop) && nonempty(node.drop.type) && nonempty(node.release), 'Draggable stage pieces need a drop event, a tap event and a put-down sentence');
+      if (node.accepts !== undefined) require(node.event && plainObject(node.accepts), 'Stage destinations need a tap event and the fields a drop adds');
     }
+    if (board.nodes.some(node => node.drop)) require(nonempty(board.pickFirst), 'A stage with draggable pieces needs a pick-first sentence');
     for (const route of board.routes) require(plainObject(route) && nonempty(route.path), 'Live stage routes need vector paths');
   }
   const assetIds = new Set(manifest.assets.map(asset => asset.id));

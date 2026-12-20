@@ -1195,6 +1195,9 @@ html:not([lang="en"]) details ol { font-family: inherit; line-height: 1.8; }
 .tableau-annotations p { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
 .tableau-annotations .tableau-icon { flex: 0 0 35px; }
 .tableau-node.selected { outline: 3px solid #b76d30; outline-offset: 2px; }
+/* 可拖动的物件自己接管触摸，页面不随手指滚动 */
+.tableau-node[data-drop] { touch-action: none; cursor: grab; }
+.tableau-node.dragging { z-index: 2; cursor: grabbing; box-shadow: 0 8px 16px #31544b55; }
 .tableau-icon { font: 22px/1.1 Georgia, serif; }
 /* 任务句排在示意图之前，第一屏就能读到 */
 .tableau:not([hidden]) { display: flex; flex-direction: column; }

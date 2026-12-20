@@ -98,6 +98,59 @@ try {
       console.log(`${id}: ${result.status} ${JSON.stringify(result.summary ?? result.error?.split('\n')[0])}`);
     }
   }
+  // KF-46：在 Mara 的平面图上用手指拖动工作台，再点一次已选中的工作台把它放下
+  for (const lang of ['en', 'ja', 'zh-Hans']) for (const [form, viewport] of FORMS.slice(0, 2)) {
+    const id = `${lang}-${form}-plan`, result = {id, lang, viewport};
+    const context = await browser.newContext({viewport, hasTouch: true, isMobile: true});
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    page.on('pageerror', error => report.errors.push({id, type: 'pageerror', message: error.message}));
+    const tap = async selector => { const el = page.locator(selector); await el.waitFor({state: 'visible'}); await el.tap(); };
+    try {
+      await page.goto(`${base}?lang=${lang}#mara`);
+      for (const action of ['start', 'postcard', 'sketches', 'timetable', 'align-plus', 'align-plus', 'align-plus', 'reveal']) await tap(`[data-action="${action}"]`);
+      const piece = page.locator('[data-tableau="piece-table"]'), zone = page.locator('[data-tableau="zone-window"]');
+      // 先把整个平面图滚进视口，手指的起点与落点都在屏幕上
+      await page.locator('.tableau-board').evaluate(board => board.scrollIntoView({block: 'end', behavior: 'instant'}));
+      const board = await page.locator('.tableau-board').evaluate(el => { const r = el.getBoundingClientRect(); return {top: Math.round(r.top), bottom: Math.round(r.bottom), viewport: innerHeight}; });
+      assert.ok(board.top >= 0 && board.bottom <= board.viewport, `${id}: the plan must fit the viewport ${JSON.stringify(board)}`);
+      await page.evaluate(() => { window.pointerCancels = 0; document.addEventListener('pointercancel', () => window.pointerCancels++, true); });
+      const from = await piece.boundingBox(), to = await zone.boundingBox();
+      const scrollBefore = await page.evaluate(() => scrollY);
+      const cdp = await context.newCDPSession(page);
+      const touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', {type, touchPoints: type === 'touchEnd' ? [] : [{x, y, id: 1}]});
+      const [fx, fy, tx, ty] = [from.x + from.width / 2, from.y + from.height / 2, to.x + to.width / 2, to.y + to.height / 2];
+      await touch('touchStart', fx, fy);
+      for (let part = 1; part <= 20; part++) await touch('touchMove', fx + (tx - fx) * part / 20, fy + (ty - fy) * part / 20);
+      await touch('touchEnd');
+      await page.waitForTimeout(200);
+      result.drag = {
+        scrollPx: await page.evaluate(() => scrollY) - scrollBefore,
+        pointerCancels: await page.evaluate(() => window.pointerCancels),
+        pieceStyle: await piece.getAttribute('style'),
+        zoneStyle: await zone.getAttribute('style'),
+      };
+      await tap('[data-tableau="piece-tea"]');
+      await piece.tap();
+      const pressedAfterFirstTap = await piece.getAttribute('aria-pressed');
+      await piece.tap();
+      result.secondTap = {pressedAfterFirstTap, pressed: await piece.getAttribute('aria-pressed'), status: (await page.locator('#interaction-status').innerText()).trim()};
+      result.checks = {
+        movedUnderFinger: result.drag.pieceStyle === 'left: 80%; top: 42%;',
+        noScroll: result.drag.scrollPx === 0,
+        noPointerCancel: result.drag.pointerCancels === 0,
+        secondTapReleases: result.secondTap.pressedAfterFirstTap === 'true' && result.secondTap.pressed === 'false',
+        secondTapAnswers: result.secondTap.status.length > 0,
+      };
+      result.status = Object.values(result.checks).every(Boolean) ? 'PASS' : 'FAIL';
+    } catch (error) {
+      result.status = 'FAIL'; result.error = error.stack;
+    } finally {
+      report.cases.push(result);
+      await context.close();
+      console.log(`${id}: ${result.status} ${JSON.stringify({drag: result.drag, secondTap: result.secondTap, error: result.error?.split('\n')[0]})}`);
+    }
+  }
   report.result = report.cases.every(c => c.status === 'PASS') && report.errors.length === 0 ? 'PASS' : 'FAIL';
 } finally {
   await browser?.close();
