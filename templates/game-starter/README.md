@@ -49,7 +49,7 @@ The title screen offers "1 player" (the default) and "2 players", by the keys 1 
 
 In two-player mode the keys are read by their physical position (`KeyboardEvent.code`), so the two clusters stay where they are on AZERTY and JIS keyboards. The two sets share no key, and neither uses a modifier key or a key the browser keeps for itself. Two people at one device hold it in landscape, one at each short edge.
 
-**Fixing the mode for a jam game**: `OFFERED_MODES` in `src/modes.js` lists the modes the title screen offers, the first one being the default. Set it to `['solo']` or `['duo']` and the title screen shows no choice, the keys 1 and 2 do nothing, and every round uses that mode.
+**Fixing the mode for a jam game**: `OFFERED_MODES` in `src/modes.js` lists the modes the title screen offers, the first one being the default. Set it to `['solo']` or `['duo']` and the title screen shows no choice, the keys 1 and 2 do nothing, and every round uses that mode. That one line is the whole change: `tests/browser.mjs` reads `OFFERED_MODES` too. With one mode offered it skips the checks of the mode choice, counts the title screen's touch targets without mode buttons, runs the two-player checks only when `duo` is offered, and runs every other check in the offered mode with player 1 (the arrow keys in one-player mode, W A S D in two-player mode, Space for the dash in both, and the pointer in player 1's part of the screen). On 2026-12-20 `npm run check` passed with both modes offered (48 browser checks), with `['solo']` (33) and with `['duo']` (43).
 
 ## How the pieces work
 
@@ -84,5 +84,4 @@ By an agent on 2026-12-20, as automated demo QA in headless Chromium: 21 unit te
 
 - Play by a person, two people sharing one keyboard or one tablet, listening to the sound, fluent review of the Japanese and Simplified Chinese text, physical phones and tablets with their own fonts, physical AZERTY and JIS keyboards, a physical gamepad, browsers other than Chromium.
 - **Portrait phones**: at 390 x 844 the canvas is 390 x 219 CSS px, the smallest text 8.5 CSS px and the smallest touch target 26.8 x 26.8 CSS px; on a touch device the turn hint covers it. A game meant for portrait phones needs its own layout.
-- **A fixed mode**: a build with one entry in `OFFERED_MODES` has not been run by the browser suite, which plays the build with both modes offered.
 - **Touch inside a frame**: a touch tap inside a frame starts the round, and a held finger steers. The tap gives the frame no keyboard focus: in a plain and in a sandboxed frame the frame's `document.hasFocus()` is false after the tap, and a held arrow key moves the player 0 world px.
