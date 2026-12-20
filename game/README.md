@@ -1,4 +1,4 @@
-# The Margin Garden · Notebook game 0.2.1
+# The Margin Garden · Notebook game 0.3.0
 
 Three short spatial ink experiments share one notebook: draw a waterway around a thirsty blot, enclose two shoots against ash, then erase openings through brambles to admit a paper moth while preserving a seed bank. The marks themselves determine the result. These are exploratory mechanics, not a validated core or an official release.
 
@@ -15,8 +15,8 @@ npm ci
 npm test
 npm run build
 npm run test:export
-npm run test:browser -- --engine chromium --mount /IndiaGames/development/toms-notebook/0.2.1/ --out /absolute/private/qa
-npm run export -- --version 0.2.1 --out /absolute/new/export
+npm run test:browser -- --engine chromium --mount /IndiaGames/development/toms-notebook/0.3.0/ --out /absolute/private/qa
+npm run export -- --version 0.3.0 --out /absolute/new/export
 ```
 
 The browser harness starts its own local server and exercises all three folios, failures, erasure, repair, undo, gallery, local resume and language switching across three locales and desktop/phone/tablet viewports. Additional keyboard cases check native toolbar/preference navigation across that matrix, all-folio focus transitions at all three viewport sizes, and Tab-commit behavior. Chromium phone/tablet pointer cases send browser touch events; these are not physical-device tests. `NOTEBOOK_PLAYWRIGHT_MODULE` and `NOTEBOOK_CHROMIUM_EXECUTABLE` can point at installed Playwright/system Chromium. Evidence is written outside the repo unless deliberately filed after review.

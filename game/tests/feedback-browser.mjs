@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url)), args = process.argv.slice(2);
 const arg = (name, fallback) => args.includes(name) ? args[args.indexOf(name) + 1] : fallback;
-const out = arg('--out', null), mount = arg('--mount', '/IndiaGames/development/toms-notebook/0.2.1/');
+const out = arg('--out', null), mount = arg('--mount', '/IndiaGames/development/toms-notebook/0.3.0/');
 if (!out || !mount.startsWith('/') || !mount.endsWith('/')) throw Error('Use --out /private/path and --mount /path/');
 await mkdir(out, { recursive: true });
 const pw = await import(process.env.NOTEBOOK_PLAYWRIGHT_MODULE || 'playwright');

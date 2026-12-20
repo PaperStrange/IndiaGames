@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { LOCALES, CATALOGS } from '../src/ink/content.ts';
 const root = fileURLToPath(new URL('../', import.meta.url)), args = process.argv.slice(2);
 const arg = (name, fallback) => args.includes(name) ? args[args.indexOf(name) + 1] : fallback;
-const out = arg('--out', null), mount = arg('--mount', '/IndiaGames/development/toms-notebook/0.2.1/'), engine = arg('--engine','chromium');
+const out = arg('--out', null), mount = arg('--mount', '/IndiaGames/development/toms-notebook/0.3.0/'), engine = arg('--engine','chromium');
 if (!out || !mount.startsWith('/') || !mount.endsWith('/')) throw Error('Use --out /private/path and --mount /path/');
 await mkdir(out, { recursive: true });
 const pw = await import(process.env.NOTEBOOK_PLAYWRIGHT_MODULE || 'playwright');
