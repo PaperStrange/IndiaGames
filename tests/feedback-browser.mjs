@@ -212,6 +212,30 @@ async function checkAnchorBoard(viewportName, locale) {
   await context.close();
 }
 
+// TB-39：按 "Revise this plan" 之后，计划面板不再显示起草的行动，提交按钮消失或停用，没有被按下的选项
+async function checkRevisePlan() {
+  const { context, page, errors } = await openContrast('no-preference');
+  await page.locator('#startBtn').click();
+  await page.locator('#followMina').click();
+  await page.locator('[data-action="square-flowers"]').click();
+  const drafted = await page.locator('#planTitle').innerText();
+  await page.locator('#revisePlan').click();
+  await page.waitForTimeout(200);
+  const after = await page.evaluate(() => ({
+    planShown: document.querySelector('#visitPlan').checkVisibility(),
+    planTitle: document.querySelector('#planTitle').checkVisibility() ? document.querySelector('#planTitle').innerText : '',
+    commitShown: document.querySelector('#continueBtn').checkVisibility(),
+    commitDisabled: document.querySelector('#continueBtn').disabled,
+    commitLabel: document.querySelector('#continueBtn').innerText,
+    pressedChoices: [...document.querySelectorAll('#choices .choice[aria-pressed="true"]')].map((el) => el.dataset.action),
+    visits: document.querySelector('#actionMetric').innerText,
+  }));
+  assert.deepEqual(errors, []);
+  const pass = !after.planTitle && (!after.commitShown || after.commitDisabled) && after.pressedChoices.length === 0 && after.visits === '0';
+  report.cases.push({ card: 'TB-39', drafted, ...after, pass });
+  await context.close();
+}
+
 (async () => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || '/usr/bin/chromium', args: ['--no-sandbox'] });
@@ -220,6 +244,7 @@ async function checkAnchorBoard(viewportName, locale) {
   for (const viewportName of Object.keys(VIEWPORTS)) for (const locale of Object.keys(BROWSER_LOCALES)) await checkLosingEnding(viewportName, locale);
   for (const motion of ['no-preference', 'reduce']) await checkMomentumGain(motion);
   for (const viewportName of Object.keys(VIEWPORTS)) for (const locale of Object.keys(BROWSER_LOCALES)) await checkAnchorBoard(viewportName, locale);
+  await checkRevisePlan();
   // 比较两种动态设置下宣告破局的那段 status 文字
   const byMotion = Object.fromEntries(report.cases.filter((entry) => entry.card === 'TB-35').map((entry) => [entry.motion, entry.statusTexts.filter((text) => text.includes(entry.catastropheText))]));
   report.sameStatusTextBothMotions = JSON.stringify(byMotion['no-preference']) === JSON.stringify(byMotion.reduce);
