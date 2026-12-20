@@ -1,13 +1,13 @@
 :root {
-  --paper:#f5f1e7;
-  --ink:#293f36;
-  --quiet:#697368;
-  --line:#d8dacc;
-  --green:#355c48;
-  --green-dark:#233f31;
-  --sage:#e5e8d8;
-  --coral:#b56445;
-  --cream:#faf7ed;
+  --paper:#1E120B;
+  --ink:#FFF1C9;
+  --quiet:#FFF1C9;
+  --line:#FFF1C9;
+  --green:#1F5F58;
+  --green-dark:#1F5F58;
+  --sage:#1F5F58;
+  --coral:#A5281B;
+  --cream:#FFF1C9;
   font-family:Arial,Helvetica,sans-serif;
   color:var(--ink);
   background:var(--paper);
@@ -1913,3 +1913,55 @@ body .keepsake-card { transform:none; }
   body .workshop-layout { row-gap: 10px; }
   body #move-help { margin-top: 10px; }
 }
+
+/* SH-45 Shadow Screen(docs/LOOK-SH-45.md)：暗室中一块平涂琥珀色的幕布。
+   这一层写在最后并使用 !important，覆盖前面各段的颜色、阴影与渐变：
+   文字只出现在四组颜色上(阴影底米色字、琥珀底阴影字、青底米色字、红底米色字)，
+   全页没有 gradient、glow、blur 或 box-shadow。 */
+:root { --sh-amber:#F0B23E; --sh-cream:#FFF1C9; --sh-shadow:#1E120B; --sh-red:#A5281B; --sh-teal:#1F5F58; color-scheme:dark; }
+html, body { background:var(--sh-shadow) !important; color:var(--sh-cream) !important; }
+body * { color:inherit !important; background-color:transparent !important; background-image:none !important; border-color:var(--sh-cream) !important; box-shadow:none !important; text-shadow:none !important; filter:none !important; }
+body dialog { background-color:var(--sh-shadow) !important; border:2px solid var(--sh-cream) !important; }
+body :focus-visible { outline:3px solid var(--sh-cream) !important; outline-offset:3px; }
+
+/* 琥珀底、阴影色文字：幕布、主按钮、当前步骤与徽记 */
+body .workshop-stage, body button.primary, body .step.current, body .curtain-emblem, body .person-badge { background-color:var(--sh-amber) !important; color:var(--sh-shadow) !important; border-color:var(--sh-shadow) !important; }
+body .workshop-stage * { border-color:var(--sh-shadow) !important; }
+body .workshop-stage :focus-visible, body button.primary:focus-visible { outline-color:var(--sh-shadow) !important; }
+body button.primary { border:2px solid var(--sh-shadow) !important; }
+body button.secondary { border:2px solid var(--sh-cream) !important; }
+body .curtain-emblem { border:none !important; }
+
+/* 青底属于 A，红底属于 B 与已选中的状态，文字都是米色 */
+body .object-a, body .workshop-goal, body .assembly-summary { background-color:var(--sh-teal) !important; color:var(--sh-cream) !important; }
+body .object-b, body .selected, body .scene-card.selected, body .drop-spot.selected { background-color:var(--sh-red) !important; color:var(--sh-cream) !important; }
+body .workshop-goal { border-left:none !important; }
+
+/* 物件木偶：方肩平涂，下方一根阴影色木杆；木杆用 multiply，与另一个木偶相交处变暗 */
+body .object-token { border:2px solid var(--sh-shadow) !important; border-radius:4px; overflow:visible; }
+body .object-b { border-radius:18px 18px 4px 4px; }
+body .object-token .piercing { display:block; width:100%; height:10px; margin:2px 0 4px; }
+body .puppet-rod { position:absolute; left:50%; top:100%; width:4px; height:260px; margin-left:-2px; background-color:var(--sh-shadow) !important; transform-origin:top center; pointer-events:none; mix-blend-mode:multiply; z-index:-1; }
+body .object-a .puppet-rod { transform:rotate(16deg); }
+body .object-b .puppet-rod { transform:rotate(-16deg); }
+body .workshop-stage .visitor, body .hero-art .visitor { mix-blend-mode:multiply; }
+
+/* 放置位置：未测试过的位置是虚线框加空心圆，测试过的位置是实线框加实心圆 */
+body .drop-spot { border-width:3px !important; border-radius:4px; }
+body .drop-spot.untried { border-style:dashed !important; }
+body .drop-spot.tried { border-style:solid !important; }
+body .place-mark { display:inline-block; width:12px; height:12px; margin-right:6px; border:2px solid currentColor !important; border-radius:50%; vertical-align:-1px; }
+body .drop-spot.tried .place-mark { background-color:currentColor !important; }
+
+/* 14 px 的文字在 390 px 宽度下放不进一行时，模式标签与工具换行，按钮文字不折断 */
+body .play-meta { flex-wrap:wrap; row-gap:8px; }
+body .play-tools .text-button { white-space:nowrap; min-width:44px; }
+/* 换行多出的一行由手机上更矮的幕布让出，B 的木偶、放置说明与测试按钮仍在首屏(SH-33) */
+@media(max-width:450px) { body .workshop-stage { min-height:256px; } }
+
+/* 文字下限：所有画面、所有视口的功能文字至少 14 CSS px */
+html body .eyebrow, html body .edition, html body .tiny-label, html body .play-shell .step, html body .play-shell .step b, html body .text-button, html body .small, html body .quiet,
+html body label, html body legend, html body .keepsake-date, html body .keepsake-stamp, html body .keepsake-brand span, html body .handwritten, html body button.secondary,
+html body .hero-facts span, html body .invitation-details span, html body .site-footer span, html body .little-note span, html body .scene-card span:not(.scene-illustration),
+html body .object-token, html body .object-token b, html body .drop-spot, html body .moment-clock p, html body .keepsake-intro p:not(.lede), html body .scene-check, html body .match-label,
+html body .option span:not(.option-icon), html body .workshop-heading .lede, html body .site-footer *, html body .write-bottom span, html body .play-tools .text-button { font-size:14px !important; }

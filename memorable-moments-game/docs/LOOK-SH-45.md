@@ -32,7 +32,7 @@ Every word on screen sits on one of these four pairs. Form fields are shadow wit
 
 ## Mark for an untried place
 
-A place on the screen where B's puppet has not been tested is drawn as an open window: a cream dashed outline, 3 CSS px wide, with a small open ring before its label. Once the pair has tested the puppet there, the ring is filled and the outline turns solid. The ring and the dashes give the untried place a shape of its own, because this palette has no warning red to spare for it (red belongs to B). The view reads the place as tried when it is the place the pair has tested; the rules keep no list of earlier tests, so a place tested before a move shows the open mark again.
+A place on the screen where B's puppet has not been tested is drawn as an open window: a shadow dashed outline, 3 CSS px wide, on the amber screen, with a small open ring before its label. Once the pair has tested the puppet there, the ring is filled and the outline turns solid. The ring and the dashes give the untried place a shape of its own, because this palette has no warning red to spare for it (red belongs to B). The view reads the place as tried when it is the place the pair has tested; the rules keep no list of earlier tests, so a place tested before a move shows the open mark again.
 
 ## What stays plain
 

@@ -91,7 +91,8 @@ export function keepsakeSvg(state, dateLabel, locale = 'en', measure) {
   const scene = sceneOf(state, locale), font = fontStack(locale);
   const width = 560;
   const wrap = (value, size) => wrappedLines(value, width, measure ? text => measure(text, size, font) : text => graphemes(text).length * size);
-  const text = (value, y, size, color = '#263c34') => {
+  // Shadow Screen:阴影色纸面上的米色文字;发明画在一块琥珀色幕布上,A 与 B 是各自举在木杆上的木偶
+  const text = (value, y, size, color = '#FFF1C9') => {
     const estimated = measure ? measure(value, size, font) : graphemes(value).length * size;
     const fit = estimated > width ? ` textLength="${width}" lengthAdjust="spacingAndGlyphs"` : '';
     return `<text x="60" y="${y}" fill="${color}" font-family="${xmlText(font)}" font-size="${size}"${fit}>${xmlText(value)}</text>`;
@@ -99,29 +100,29 @@ export function keepsakeSvg(state, dateLabel, locale = 'en', measure) {
   let y = 90, body = text(message(locale, 'keepsake.brand'), y, 15);
   y = 170;
   for (const line of wrap(scene.keepsake, 36)) { body += text(line, y, 36); y += 46; }
-  y += 22; body += `<path d="M60 ${y}h600" stroke="#cfc8b4"/>`; y += 48;
+  y += 22; body += `<path d="M60 ${y}h600" stroke="#FFF1C9"/>`; y += 48;
   if (state.assembled) {
-    body += text(message(locale, 'workshop.kept'), y, 14, '#8b604e'); y += 34;
+    body += text(message(locale, 'workshop.kept'), y, 14); y += 34;
     for (const [index, object] of state.objects.entries()) {
       for (const line of wrap(`${index ? 'B' : 'A'} · ${object}`, 22)) { body += text(line, y, 22); y += 31; }
     }
     // A diagram of the chosen relationship; names and result remain real text.
     const bx = state.arrangement === 'beside' ? 220 : 120;
     const by = state.arrangement === 'over' ? y + 15 : state.arrangement === 'under' ? y + 105 : y + 60;
-    body += `<path d="M120 ${y + 60}L${bx} ${by}" stroke="#8b604e" stroke-width="4"/><circle cx="120" cy="${y + 60}" r="25" fill="#355c48"/><circle cx="${bx}" cy="${by}" r="23" fill="#b56445"/><text x="120" y="${y + 66}" text-anchor="middle" fill="white" font-size="18">A</text><text x="${bx}" y="${by + 6}" text-anchor="middle" fill="white" font-size="18">B</text>`;
+    body += `<rect x="60" y="${y - 10}" width="260" height="150" fill="#F0B23E"/><path d="M120 ${y + 60}L${bx} ${by}" stroke="#1E120B" stroke-width="4"/><path d="M110 ${y + 140}L120 ${y + 85}M${bx + 12} ${y + 140}L${bx} ${by + 23}" stroke="#1E120B" stroke-width="4"/><circle cx="120" cy="${y + 60}" r="25" fill="#1F5F58"/><circle cx="${bx}" cy="${by}" r="23" fill="#A5281B"/><text x="120" y="${y + 66}" text-anchor="middle" fill="#FFF1C9" font-size="18">A</text><text x="${bx}" y="${by + 6}" text-anchor="middle" fill="#FFF1C9" font-size="18">B</text>`;
     y += 160;
     for (const line of wrap(message(locale, `workshop.${scene.id}.${state.arrangement}.label`), 24)) { body += text(line, y, 24); y += 34; }
     for (const line of wrap(assemblyText(state, locale), 20)) { body += text(line, y, 20); y += 29; }
     y += 24;
   }
   for (const [index, line] of state.lines.entries()) {
-    body += text(message(locale, 'keepsake.person', {person: index ? 'B' : 'A'}), y, 14, '#8b604e'); y += 36;
+    body += text(message(locale, 'keepsake.person', {person: index ? 'B' : 'A'}), y, 14); y += 36;
     for (const part of wrap(line, 24)) { body += text(part, y, 24); y += 34; }
     y += 34;
   }
-  body += `<path d="M60 ${y}h600" stroke="#cfc8b4"/>`; y += 38;
+  body += `<path d="M60 ${y}h600" stroke="#FFF1C9"/>`; y += 38;
   for (const line of wrap(scene.stamp, 14)) { body += text(line, y, 14); y += 24; }
   for (const line of wrap(`${dateLabel} · ${message(locale, state.mode === 'solo' ? 'keepsake.solo' : 'keepsake.pair')}`, 14)) { body += text(line, y, 14); y += 24; }
   const height = Math.max(850, y + 40);
-  return `<svg xmlns="http://www.w3.org/2000/svg" xml:lang="${locale}" lang="${locale}" width="720" height="${height}" viewBox="0 0 720 ${height}"><title>${xmlText(scene.keepsake)}</title><rect width="720" height="${height}" fill="#f5f0e3"/><rect x="22" y="22" width="676" height="${height - 44}" rx="12" fill="none" stroke="#cfc8b4"/><circle cx="630" cy="98" r="28" fill="#da906b"/>${body}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xml:lang="${locale}" lang="${locale}" width="720" height="${height}" viewBox="0 0 720 ${height}"><title>${xmlText(scene.keepsake)}</title><rect width="720" height="${height}" fill="#1E120B"/><rect x="22" y="22" width="676" height="${height - 44}" fill="none" stroke="#FFF1C9"/><circle cx="630" cy="98" r="28" fill="#F0B23E"/>${body}</svg>`;
 }
