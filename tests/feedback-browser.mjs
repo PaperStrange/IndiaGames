@@ -164,6 +164,54 @@ async function checkLosingEnding(viewportName, locale) {
   await context.close();
 }
 
+// TB-38：Anchor Board。每个选项带 aria-pressed；选中后 300 ms 内有可见文字说出它；强行按下灰色的醒来按钮时，status 区域写出还缺的选择
+async function checkAnchorBoard(viewportName, locale) {
+  const context = await browser.newContext({ ...VIEWPORTS[viewportName], locale: BROWSER_LOCALES[locale] });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto('http://127.0.0.1:' + server.address().port + '/');
+  assert.equal(await page.locator('html').getAttribute('lang'), locale);
+  await press(page, viewportName, page.locator('#startBtn'));
+  for (const place of ['[data-place="bell-square"]', '[data-place="north-gate"]', '[data-place="glassworks"]']) {
+    await press(page, viewportName, page.locator(place));
+    await press(page, viewportName, page.locator('#choices .choice').first());
+    await press(page, viewportName, page.locator('#continueBtn'));
+  }
+  await page.locator('#resetModal.show').waitFor();
+  const pressedStates = () => page.locator('#resetModal .anchor-option').evaluateAll((els) => els.map((el) => el.getAttribute('aria-pressed')));
+  const statusText = () => page.evaluate(() => [...document.querySelectorAll('#resetModal [role="status"]')].map((el) => el.innerText.trim()).join(' '));
+  const modalText = () => page.locator('#resetModal .event-body').innerText();
+  const atOpen = await pressedStates();
+  // 强行按下：在灰色按钮上直接发出真实的指针事件
+  const forced = async () => { if (viewportName === 'phone') await page.locator('#wakeBtn').tap({ force: true }); else await page.locator('#wakeBtn').click({ force: true }); await page.waitForTimeout(300); };
+  await forced();
+  const statusAfterEmptyPress = await statusText();
+  const bond = page.locator('#bondOptions .anchor-option').first();
+  const bondName = (await bond.innerText()).trim();
+  const textBeforeBond = await modalText();
+  await press(page, viewportName, bond);
+  await page.waitForTimeout(300);
+  const bondNamed = (await modalText()) !== textBeforeBond && (await modalText()).split(bondName).length > textBeforeBond.split(bondName).length;
+  const afterBond = await pressedStates();
+  await forced();
+  const statusAfterBondPress = await statusText();
+  const stillAtMidnight = await page.locator('#resetModal').evaluate((el) => el.classList.contains('show'));
+  const object = page.locator('#objectOptions .anchor-option').first();
+  const objectName = (await object.innerText()).trim();
+  const textBeforeObject = await modalText();
+  await press(page, viewportName, object);
+  await page.waitForTimeout(300);
+  const objectNamed = (await modalText()).split(objectName).length > textBeforeObject.split(objectName).length;
+  await press(page, viewportName, page.locator('#wakeBtn'));
+  const loop = await page.locator('#loopMetric').innerText();
+  assert.deepEqual(errors, []);
+  const pressedValid = atOpen.every((value) => value === 'false') && afterBond.filter((value) => value === 'true').length === 1 && !afterBond.includes(null);
+  const missingAnnounced = !!statusAfterEmptyPress && !!statusAfterBondPress && statusAfterBondPress !== statusAfterEmptyPress;
+  report.cases.push({ card: 'TB-38', viewport: viewportName, locale, atOpen, afterBond, bondName, bondNamed, objectName, objectNamed, statusAfterEmptyPress, statusAfterBondPress, stillAtMidnight, loop, pass: pressedValid && bondNamed && objectNamed && missingAnnounced && stillAtMidnight && loop === '2' });
+  await context.close();
+}
+
 (async () => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || '/usr/bin/chromium', args: ['--no-sandbox'] });
@@ -171,6 +219,7 @@ async function checkLosingEnding(viewportName, locale) {
   for (const motion of ['no-preference', 'reduce']) await checkCatastrophe(motion);
   for (const viewportName of Object.keys(VIEWPORTS)) for (const locale of Object.keys(BROWSER_LOCALES)) await checkLosingEnding(viewportName, locale);
   for (const motion of ['no-preference', 'reduce']) await checkMomentumGain(motion);
+  for (const viewportName of Object.keys(VIEWPORTS)) for (const locale of Object.keys(BROWSER_LOCALES)) await checkAnchorBoard(viewportName, locale);
   // 比较两种动态设置下宣告破局的那段 status 文字
   const byMotion = Object.fromEntries(report.cases.filter((entry) => entry.card === 'TB-35').map((entry) => [entry.motion, entry.statusTexts.filter((text) => text.includes(entry.catastropheText))]));
   report.sameStatusTextBothMotions = JSON.stringify(byMotion['no-preference']) === JSON.stringify(byMotion.reduce);
