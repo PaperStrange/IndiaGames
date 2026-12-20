@@ -25,10 +25,11 @@ function renderPage() {
   document.querySelector('#about').innerHTML = parts.about;
   document.querySelector('#about-button').addEventListener('click', () => document.querySelector('#about').showModal());
 }
-function render(focus = true) {
-  countdown.cancel();
+function render(focus = true, keepTimer = false) {
+  if (!keepTimer) countdown.cancel();
   composing = false;
   app.innerHTML = view(state, dateLabel(), locale, preferenceAvailable);
+  if (keepTimer) showTimer();
   if (focus) {
     const heading = app.querySelector('h1');
     heading?.setAttribute('tabindex', '-1');
@@ -47,6 +48,18 @@ function confirmEnd() {
   dialog.querySelector('[data-cancel]').onclick = () => dialog.close();
   dialog.querySelector('[data-confirm]').onclick = () => { dialog.close(); erase(); };
   dialog.showModal();
+}
+// 同一画面重新渲染后（例如换语言），按倒数的当前状态恢复计时数字、按钮与提示
+function showTimer() {
+  const { state: timerState, remaining } = countdown.status();
+  const timer = app.querySelector('#timer');
+  if (!timer || timerState === 'ready') return;
+  timer.textContent = `0:${String(remaining).padStart(2, '0')}`;
+  timer.dataset.state = timerState;
+  const button = app.querySelector('[data-action="timer"]');
+  button.disabled = true;
+  button.textContent = t('timer.running');
+  if (timerState === 'finished') app.querySelector('#timer-status').textContent = t('timer.finished');
 }
 function startTimer(button) {
   if (!countdown.start()) return;
@@ -175,7 +188,7 @@ app.addEventListener('change', event => {
   preferenceAvailable = savePreference(() => window.localStorage, locale);
   // 换语言时保留输入框里尚未提交的文字
   const field = app.querySelector('#object-name, #memory'), draft = field?.value;
-  renderPage(); render(false);
+  renderPage(); render(false, true);
   if (field) { const restored = app.querySelector(`#${field.id}`); restored.value = draft; updateWriting(restored); }
   app.querySelector('#language').focus();
 });

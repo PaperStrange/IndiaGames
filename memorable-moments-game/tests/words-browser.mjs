@@ -67,6 +67,27 @@ try {
     }
     await context.close();
   }
+  // SH-43：计时进行中切换语言，剩余时间保持并继续倒数
+  {
+    const context = await browser.newContext({viewport:{width:1280,height:800}, locale:'en-US'});
+    const page = await context.newPage(); page.setDefaultTimeout(8000);
+    page.on('pageerror', error => report.errors.push({type:'pageerror', message:error.message}));
+    await page.goto(target.href);
+    for (const [, actions] of ROUTE.slice(0, 8)) for (const action of actions) await page.locator(action === '@beside' ? '.drop-spot[data-position="beside"]' : `[data-action="${action}"]`).click();
+    await page.locator('[data-action="timer"]').click();
+    await page.waitForTimeout(3500);
+    const seconds = text => { const [minutes, rest] = text.trim().split(':').map(Number); return minutes * 60 + rest; };
+    const before = seconds(await page.locator('#timer').innerText());
+    await page.locator('select#language').selectOption('ja');
+    const after = seconds(await page.locator('#timer').innerText());
+    await page.waitForTimeout(2200);
+    const later = seconds(await page.locator('#timer').innerText());
+    report.timerCase = {before, after, later, documentLang:await page.locator('html').getAttribute('lang'), timerState:await page.locator('#timer').getAttribute('data-state')};
+    await context.close();
+    const row = report.timerCase;
+    check(row.documentLang === 'ja' && Math.abs(row.after - row.before) <= 1 && row.after < 45, `SH-43 a language change while the timer runs keeps the remaining time (${JSON.stringify(row)})`);
+    check(row.timerState === 'running' && row.later < row.after, `SH-43 the timer keeps counting after a language change (${JSON.stringify(row)})`);
+  }
   for (const row of report.addressCases) {
     check(row.documentLang === row.locale, `SH-43 ?lang=${row.locale} with an English browser opens in ${row.locale} (opened ${row.documentLang})`);
     check(row.controlDuringMoment === 1 && row.after.documentLang === 'en' && row.after.objectField === 1 && row.after.object === row.before.object, `SH-43 ?lang=${row.locale}: a change to en during a moment keeps the object screen and “${row.before.object}” (${JSON.stringify(row.after ?? {controls:row.controlDuringMoment})})`);

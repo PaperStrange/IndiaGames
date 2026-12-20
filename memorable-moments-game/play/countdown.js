@@ -9,6 +9,15 @@ export function createCountdown({
   let handle = null;
   let started = false;
   let generation = 0;
+  let deadline = null;
+
+  function remaining() { return Math.max(0, Math.ceil((deadline - now()) / 1000)); }
+
+  // 'ready' 未开始，'running' 计时中，'finished' 已到零；重新渲染画面时据此恢复计时显示
+  function status() {
+    if (!started) return { state:'ready', remaining:45 };
+    return { state:handle === null ? 'finished' : 'running', remaining:remaining() };
+  }
 
   function cancel() {
     if (handle !== null) unschedule(handle);
@@ -21,13 +30,13 @@ export function createCountdown({
     if (started) return false;
     started = true;
     const current = ++generation;
-    const deadline = now() + 45000;
+    deadline = now() + 45000;
     handle = schedule(() => {
       // A queued callback from an earlier screen must not update the current one.
       if (current !== generation) return;
-      const remaining = Math.max(0, Math.ceil((deadline - now()) / 1000));
-      onTick(remaining);
-      if (remaining === 0) {
+      const left = remaining();
+      onTick(left);
+      if (left === 0) {
         unschedule(handle);
         handle = null;
         generation += 1;
@@ -37,5 +46,5 @@ export function createCountdown({
     return true;
   }
 
-  return { start, cancel };
+  return { start, cancel, status };
 }
