@@ -2,6 +2,8 @@
 
 The swarm is this project's agent team working in waves: several agents at once, each on its own files, between two checks of the whole build. It serves the full cycle of a game, from the theme to the owner's decision to keep the game. [`PLAYBOOK.md`](PLAYBOOK.md) holds the 48 hours of a jam. This file holds the seats of each phase, the wave rules and the usage budget that the playbook and the routines use.
 
+No wave and no routine of this file has run in a session. Its rules and figures are hypotheses until the wave records of a rehearsal replace them.
+
 ## The cycle
 
 ```mermaid
@@ -26,7 +28,7 @@ flowchart LR
 | Check | `/playtest` | `playtester`, `game-master`, the owners of the repairs | Tries the two or three things an agent cannot judge. Watches a real player in silence. | A stranger finishes a round without help. |
 | Night | `/jam-night` | `producer`, then one seat per item | Sleeps. Reads the morning record. | Every committed item passed its check. |
 | Ship | `/jam-ship` | `writer-localizer`, `independent-reviewer`, `release-integrator` | Uploads, submits, plays the uploaded build, presents. | The uploaded build plays. |
-| Keep, park or drop | `/jam-keep` | `playtester`, `producer`, `market-scout`, `game-master`, `game-designer` | Shows the game to five new players. Decides. | The decision in the owner's words, with its date. |
+| Keep, park or drop | `/jam-keep` | `playtester`, `producer`, `market-scout`, `game-master`, `game-designer` | Shows the game to new players, five by the team's choice. Decides. | The decision in the owner's words, with its date. |
 | Learn | `/learn` | `game-master`, `art-director`, `market-scout`, the lead | Says what they liked and disliked. | Each card names the work it changes. |
 
 The exit tests of Idea, Grey-box, Check and Ship lead to the six gates of [`PLAYBOOK.md`](PLAYBOOK.md). The team prepares the build and the questions for a gate, people's play passes it, and the owner writes the result.
@@ -51,17 +53,17 @@ A tier belongs to the task of a brief. One agent can work on different tiers in 
 | build | A named step inside one file with an exit test: a texture, a sound, a set of texts, a scene, a repair | `sonnet` |
 | measure | Running checks, bot tables, overflow and contrast numbers, locale completeness, exports into `.scratch/` | `haiku` |
 
-Where the session does not offer a tier's model, the lead passes the next larger model that the session offers. The tiers are a hypothesis. Card T-2 in `docs/knowledge/team-craft.md` holds the one measurement behind them. A judge row stays off the lead's model because the weekly figure of that model blocks the lead once it is used up (agent measurement, 16 December 2026: `with-interest/CHECKPOINT.md` on branch `with-interest`).
+Where the session does not offer a tier's model, the lead passes the next larger model that the session offers. The tiers are a hypothesis, and no measurement compares them. Card T-2 in `docs/knowledge/team-craft.md` holds the one reading taken with the mechanical steps on a smaller model. A judge row stays off the lead's model because the weekly figure of that model blocks the lead once it is used up (agent measurement, 16 December 2026: `with-interest/CHECKPOINT.md` on branch `with-interest`).
 
 ## Usage budget
 
 | Figure | Value | Evidence |
 |---|---|---|
 | One narrow brief that runs alone, with the lead's calls around it | 5 percentage points of a 5-hour window | Agent model from card T-1: six narrow briefs, run one at a time, took a window from 0% to 27%. |
-| One narrow brief in a wave, with the lead's calls around it | 7 percentage points of a 5-hour window | Agent model from the readings of 16 December 2026 in `with-interest/CHECKPOINT.md` on branch `with-interest`: two to three agents at a time and the lead's calls took a window from 0% to 61% in 58 minutes, about nine briefs by the lead's count. |
-| Last launch in a 5-hour window | At a reading of 75% or below | Rule of the lead session, from the same record: two agents and the lead's calls took a window from 71% to 84% in eight minutes. |
-| Running agents are stopped | At a reading of 88% | Rule of the lead session. |
-| Ceiling of a 5-hour window | 95% | Rule of the lead session. |
+| One narrow brief in a wave, with the lead's calls around it | 7 percentage points of a 5-hour window | Agent model from the readings of 16 December 2026 in `with-interest/CHECKPOINT.md` on branch `with-interest`: about nine briefs, several of them resumed for repairs, and the lead's calls took a window from 0% to 61% in 58 minutes. |
+| Last launch in a 5-hour window | At a reading of 75% or below | Team rule: "Cost" in `docs/polish-sprint-2026-12-16/PLAN.md`. On 16 December 2026 two agents and the lead's calls took a window from 71% to 84% in eight minutes (`with-interest/CHECKPOINT.md` on branch `with-interest`). |
+| Running agents are stopped | At a reading of 88% | Team rule: "Cost" in `docs/polish-sprint-2026-12-16/PLAN.md`. |
+| Ceiling of a 5-hour window | 95% | Owner's direction, 14 December 2026, recorded in `with-interest/CHECKPOINT.md` on branch `with-interest`. |
 | The weekly figure that blocks the lead | The weekly figure of the lead's model. A second weekly figure counts all models | Agent measurement, 16 December 2026, in the same record: the figure of the lead's model went from 84% to 99% in 58 minutes, and at 100% it blocked the session until its reset on 19 December. |
 | One narrow brief on the weekly figure | 1.2 percentage points | Agent model from card T-2: six briefs moved the weekly figure from 59% to 66%. |
 | Stop value of the week | Named by the owner for the weekly figure of the lead's model before each jam, rehearsal or sprint, and recorded at the top of `WAVES.md` | Owner's direction |
@@ -70,7 +72,7 @@ Where the session does not offer a tier's model, the lead passes the next larger
 - **Wave size.** The number of briefs that fit between the 5-hour reading and 88% at seven percentage points each, up to five, and under the weekly stop value. At a reading of 50% a wave holds five agents, at 60% four, at 70% two, at 75% one, and above 75% none.
 - **Forecast.** Before the opening wave the producer writes how many briefs the week still holds: the room under the weekly stop value divided by 1.2. The wave records replace this figure.
 - **Records.** Every wave records the readings before and after it in `WAVES.md`. From the third recorded wave of a game, the producer plans with the mean of those records.
-- **A session for each game.** A jam or a rehearsal starts in a session opened for that game. A call of a lead that carried the history since 4 December cost about one percentage point of a 5-hour window (agent measurement, 15 December 2026: the usage readings in `with-interest/CHECKPOINT.md` on branch `with-interest`).
+- **A session for each game.** A jam or a rehearsal starts in a session opened for that game. A call of a lead in a long conversation costs about 2 percentage points of a 5-hour window and about 0.37 percentage points of the weekly figure of the lead's model (agent measurement, recorded under "Usage, measured" in `with-interest/CHECKPOINT.md` on branch `with-interest`).
 - **When launches stop.** Above a 5-hour reading of 75%, or once the weekly figure of the lead's model has reached the owner's stop value, new launches end. At a reading of 88% the lead stops the agents that still run. A stopped agent keeps its files and its context, and the lead resumes it after the reset with a message to its id. The lead commits what passes and takes the time of the reset from the reading or from the owner, and the producer enters that time in `WAVES.md` with the next card. Until the reset the owner plays, films a player, talks to other jammers and writes the day's lessons.
 
 ## Hand-offs
