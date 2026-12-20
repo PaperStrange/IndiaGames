@@ -60,7 +60,15 @@ button.object-b:active { transform:translate(-50%,-50%); }
 .keepsake-invention p { overflow-wrap:anywhere; }
 .stage-traveler { offset-distance:100%; animation:invention-journey 1.8s ease-in-out both; }
 @keyframes invention-journey { from { offset-distance:0%; } to { offset-distance:100%; } }
-@media(prefers-reduced-motion:reduce) { .stage-traveler { animation:none; } }
+/* 揭晓、保留发明与计时结束各有一段动画；reduce 时全部关闭 */
+.reveal-card { animation:reveal-turn .5s ease-out both; }
+.reveal-card+.reveal-card { animation-delay:.12s; }
+.assembly-summary { animation:kept-settle .45s ease-out both; }
+#timer.finished { display:inline-block; animation:timer-done .8s ease-out; }
+@keyframes reveal-turn { from { opacity:0; transform:perspective(600px) rotateY(70deg) translateY(8px); } to { opacity:1; transform:none; } }
+@keyframes kept-settle { from { background:#f0d9c4; box-shadow:0 0 0 8px #b5644555; } to { background:var(--sage); box-shadow:0 0 0 0 #b5644500; } }
+@keyframes timer-done { 0%, 100% { transform:none; } 40% { transform:scale(1.18); color:var(--coral); } }
+@media(prefers-reduced-motion:reduce) { .stage-traveler, .reveal-card, .assembly-summary, #timer.finished { animation:none; } }
 @media(max-width:850px) { .workshop-layout { grid-template-columns:minmax(0,1fr); grid-template-rows:none; grid-template-areas:'heading' 'play' 'console'; row-gap:14px; } .workshop-heading h1 { font-size:28px; } .workshop-console { gap:12px; } #invention-result { min-height:0; } }
 @media(max-width:450px) { .workshop-stage { min-height:290px; } .object-token { font-size:12px; } .drop-spot { font-size:12px; padding:7px; } .workshop-actions { flex-direction:column; } .workshop-actions button { width:100%; } }
 

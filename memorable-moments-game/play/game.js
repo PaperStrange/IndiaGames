@@ -13,7 +13,7 @@ const dateLabel = () => new Intl.DateTimeFormat(locale, { month: 'long', day: 'n
 const t = (key, values) => message(locale, key, values);
 const countdown = createCountdown({
   onTick: remaining => { app.querySelector('#timer').textContent = `0:${String(remaining).padStart(2, '0')}`; },
-  onFinish: () => { app.querySelector('#timer-status').textContent = t('timer.finished'); },
+  onFinish: () => { app.querySelector('#timer').classList.add('finished'); app.querySelector('#timer-status').textContent = t('timer.finished'); },
 });
 function renderPage() {
   document.documentElement.lang = locale;
@@ -123,7 +123,14 @@ app.addEventListener('compositionstart', event => { if (writingField(event.targe
 app.addEventListener('compositionend', event => { if (writingField(event.target)) { composing = false; updateWriting(event.target); if (event.target.id === 'memory') app.querySelector('[data-action="seal-line"]').disabled = false; } });
 app.addEventListener('input', event => { if (writingField(event.target)) updateWriting(event.target); });
 function positionObject(position, selector = '#moving-object') {
-  state = arrange(state, position); render(false); app.querySelector(selector)?.focus({preventScroll:true});
+  const before = app.querySelector('#moving-object').getBoundingClientRect();
+  state = arrange(state, position); render(false);
+  // FLIP：新的棋子先放回原位置，再由 CSS transform transition 移到新位置；拖动与键盘移动走同一段动画
+  const token = app.querySelector('#moving-object'), after = token.getBoundingClientRect();
+  token.style.transform = `translate(calc(-50% + ${before.left - after.left}px), calc(-50% + ${before.top - after.top}px))`;
+  token.getBoundingClientRect();
+  token.style.transform = '';
+  app.querySelector(selector)?.focus({preventScroll:true});
 }
 app.addEventListener('keydown', event => {
   if (event.target.id !== 'moving-object') return;

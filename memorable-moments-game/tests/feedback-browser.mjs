@@ -55,7 +55,62 @@ try {
       await forcedPress('Seal with nothing chosen', '[data-action="seal"]', message(locale, 'status.choice.both', {person:'B'}));
     } finally { await context.close(); }
   }
-  for (const row of report.cases) for (const item of row.presses) {
+  // SH-36：1280 × 800，键盘移动 B、揭晓、"Agree and keep" 与计时到 0:00 各自开始动画；reduce 时一个也没有
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    const row = {device:'desktop-motion', reducedMotion, moments:{}}; report.cases.push(row);
+    const context = await browser.newContext({viewport:{width:1280,height:800}, reducedMotion, locale:'en-US'});
+    // 记录每一个开始的 CSS animation 与 CSS transition，以及它的目标和时长
+    await context.addInitScript(() => {
+      window.__motion = [];
+      const record = event => window.__motion.push({type:event.type, name:event.animationName ?? event.propertyName, target:event.target.id || event.target.className?.baseVal || event.target.className, durationMs:Math.round(parseFloat(getComputedStyle(event.target)[event.type === 'animationstart' ? 'animationDuration' : 'transitionDuration'].split(',')[0]) * 1000)});
+      window.addEventListener('animationstart', record, true);
+      window.addEventListener('transitionrun', record, true);
+    });
+    const page = await context.newPage(); page.setDefaultTimeout(8000);
+    page.on('pageerror', error => report.errors.push({type:'pageerror', message:error.message}));
+    const click = selector => page.locator(selector).first().click();
+    const during = async (name, act) => {
+      const mark = await page.evaluate(() => window.__motion.length);
+      await act(); await page.waitForTimeout(400);
+      row.moments[name] = await page.evaluate(start => window.__motion.slice(start), mark);
+    };
+    await page.goto(target.href);
+    for (const selector of ['[data-action="start-pair"]','[data-action="start-scene"]','[data-action="example-object"]','[data-action="contribute"]','[data-action="ready-build-b"]','[data-action="example-object"]','[data-action="contribute"]']) await click(selector);
+    await during('drag', async () => {
+      const from = await page.locator('#moving-object').boundingBox(), to = await page.locator('.drop-spot[data-position="beside"]').boundingBox();
+      await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2); await page.mouse.down();
+      for (let step = 1; step <= 8; step++) await page.mouse.move(from.x + from.width / 2 + (to.x + to.width / 2 - from.x - from.width / 2) * step / 8, from.y + from.height / 2 + (to.y + to.height / 2 - from.y - from.height / 2) * step / 8);
+      await page.mouse.up();
+    });
+    await page.locator('#moving-object').focus();
+    await during('arrow', () => page.keyboard.press('ArrowDown'));
+    await click('[data-action="test-invention"]'); await page.waitForTimeout(400);
+    await during('agree', () => click('[data-action="seal-invention"]'));
+    for (const selector of ['[data-action="start-mystery"]','[data-action="ready-a"]','[data-action="choose"]','[data-action="guess"]','[data-action="seal"]','[data-action="ready-b"]','[data-action="choose"]','[data-action="guess"]','[data-action="seal"]']) await click(selector);
+    await during('reveal', () => click('[data-action="reveal"]'));
+    await click('[data-action="action"]');
+    await page.clock.install();
+    await click('[data-action="timer"]');
+    await during('timer 0:00', () => page.clock.fastForward(46000));
+    row.timerText = await page.locator('#timer').textContent();
+    await context.close();
+  }
+  for (const row of report.cases.filter(item => item.device === 'desktop-motion')) {
+    const label = `1280x800 ${row.reducedMotion}: SH-36`;
+    const tokenMoves = moment => row.moments[moment].filter(item => item.type === 'transitionrun' && item.target === 'moving-object');
+    const animations = moment => row.moments[moment].filter(item => item.type === 'animationstart');
+    row.summary = Object.fromEntries(Object.keys(row.moments).map(moment => [moment, {tokenTransitions:tokenMoves(moment).map(item => `${item.name} ${item.durationMs} ms`), animations:animations(moment).map(item => `${item.name} ${item.durationMs} ms`), all:row.moments[moment].length}]));
+    check(row.timerText === '0:00', `${label} timer reached 0:00`);
+    if (row.reducedMotion === 'no-preference') {
+      const dragMove = tokenMoves('drag').find(item => item.durationMs === 180);
+      check(dragMove, `${label} drag moves B with a 180 ms transition (${JSON.stringify(row.summary.drag.tokenTransitions)})`);
+      check(tokenMoves('arrow').some(item => item.name === dragMove.name && item.durationMs === 180), `${label} ArrowDown starts the drag's transition (${JSON.stringify(row.summary.arrow.tokenTransitions)})`);
+      for (const moment of ['reveal', 'agree', 'timer 0:00']) check(animations(moment).length >= 1, `${label} ${moment} starts an animation (${animations(moment).length})`);
+    } else {
+      for (const moment of ['arrow', 'reveal', 'agree', 'timer 0:00']) check(row.moments[moment].length === 0, `${label} ${moment} starts no animation or transition (${row.moments[moment].length})`);
+    }
+  }
+  for (const row of report.cases.filter(item => item.presses)) for (const item of row.presses) {
     const label = `${row.device} ${row.locale}: SH-35 ${item.name}`;
     check(item.text === item.expected, `${label} writes “${item.expected}” (wrote ${JSON.stringify(item.text)})`);
     check(item.delayMs <= 300, `${label} within 300 ms (${item.delayMs} ms)`);
