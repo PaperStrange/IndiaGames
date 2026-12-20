@@ -44,6 +44,38 @@ try{
     for(const part of ['paper','result','run'])check(m[part]<=m.viewport,`${m.id}: ${part} bottom ${m[part]} within ${m.viewport}`);
     report.cases.push({id:m.id,status:'passed'});
   }
+  // TN-21:花园页上有一个在视口内的控件,至多两次输入回到全新的第一页,不重新加载
+  const restart=[];
+  for(const viewport of views)for(const remember of [true,false]){
+    const touch=viewport.id==='phone',context=await browser.newContext({viewport,hasTouch:touch,isMobile:touch,reducedMotion:'reduce'}),page=await context.newPage();currentPage=page;
+    page.on('pageerror',e=>report.errors.push(e.message));
+    const id=`TN-21-${viewport.id}-${remember?'remembered':'unsaved'}`;await page.goto(`${origin}${mount}?lang=en`,{waitUntil:'networkidle'});
+    if(remember)await tapOrClick(page,page.locator('#save'),touch);
+    async function keys(moves){await page.locator('#ink').focus();await page.keyboard.press('Space');for(const[key,count]of moves)for(let i=0;i<count;i++)await page.keyboard.press(key);await page.keyboard.press('Space');await page.keyboard.press('Enter');}
+    const next=()=>tapOrClick(page,page.locator('[data-action=next]'),touch);
+    await keys([['ArrowUp',14],['ArrowRight',67],['ArrowDown',14]]);await next();
+    await keys([['ArrowRight',29],['ArrowDown',24],['ArrowLeft',29],['ArrowUp',24]]);await next();
+    await keys([['ArrowRight',68]]);await next();
+    check(await page.locator('.gallery').count()===1,`${id}: garden screen reached`);
+    await page.evaluate(()=>{window.sameDocument=true;});
+    const control=page.locator('.gallery [data-action=restart]');
+    check(await control.count()===1,`${id}: garden screen has a restart control`);
+    const box=await control.evaluate(el=>{const r=el.getBoundingClientRect();return{top:r.top,bottom:r.bottom,left:r.left,right:r.right,inside:r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth};});
+    let inputs=0;page.on('dialog',dialog=>{inputs++;dialog.accept();});
+    await tapOrClick(page,control,touch);inputs++;
+    const state=await page.evaluate(()=>({sameDocument:window.sameDocument===true,current:document.querySelector('.folios [aria-current=page]')?.dataset.page,count:document.querySelector('.page-actions>span')?.textContent,locked:[1,2].map(i=>document.querySelector(`.folios [data-page="${i}"]`).disabled),stored:localStorage.getItem('toms-notebook.margin-garden.v2')}));
+    restart.push({id,box,inputs,...state});await context.close();
+  }
+  console.log(JSON.stringify(restart));
+  for(const r of restart){
+    check(r.box.inside,`${r.id}: restart control inside viewport ${JSON.stringify(r.box)}`);
+    check(r.inputs<=2,`${r.id}: ${r.inputs} inputs`);
+    check(r.sameDocument,`${r.id}: no reload`);
+    check(r.current==='0'&&r.count==='0 marks'&&r.locked.every(Boolean),`${r.id}: fresh first page ${JSON.stringify(r)}`);
+    if(r.id.endsWith('unsaved'))check(r.stored===null,`${r.id}: nothing stored without consent`);
+    else check(JSON.parse(r.stored).unlocked===0,`${r.id}: remembered garden restarts`);
+    report.cases.push({id:r.id,status:'passed'});
+  }
   check(report.errors.length===0,`Page errors: ${report.errors.join(';')}`);report.status='passed';
 }catch(error){report.status='failed';report.failure=String(error.stack||error);if(currentPage&&!currentPage.isClosed())await currentPage.screenshot({path:path.join(out,'failure.png'),fullPage:true}).catch(()=>{});throw error;}
 finally{report.finished_at=new Date().toISOString();await writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');await browser.close();await new Promise(resolve=>server.close(resolve));console.log(JSON.stringify({status:report.status,cases:report.cases.length,assertions:report.assertions,out}));}

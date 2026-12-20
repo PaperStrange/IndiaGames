@@ -54,7 +54,7 @@ function render(focusTarget = currentFocusTarget(), revealFocus = false) {
     target?.focus({ preventScroll: !revealFocus });
   }
 }
-function galleryMarkup() { return `<section class="gallery"><p class="eyebrow">✦</p><h2 id="gallery-title" tabindex="-1">${esc(t('gallery'))}</h2><p>${esc(t('ending'))}</p><div class="gallery-pages">${garden.folios.map((folio, i) => `<button data-page="${i}"><svg viewBox="0 0 840 520" aria-hidden="true"><rect width="840" height="520" fill="#efe5cb"/>${thumbnail(i, folio.marks)}</svg><strong>${esc(t(('page' + i) as Key))}</strong><span>${folio.marks.length} ${esc(t('markCount'))} · ${esc(t('replay'))}</span></button>`).join('')}</div>${btn('return', 'return', 'class="primary"')}</section>`; }
+function galleryMarkup() { return `<section class="gallery"><p class="eyebrow">✦</p><h2 id="gallery-title" tabindex="-1">${esc(t('gallery'))}</h2><p>${esc(t('ending'))}</p><div class="gallery-pages">${garden.folios.map((folio, i) => `<button data-page="${i}"><svg viewBox="0 0 840 520" aria-hidden="true"><rect width="840" height="520" fill="#efe5cb"/>${thumbnail(i, folio.marks)}</svg><strong>${esc(t(('page' + i) as Key))}</strong><span>${folio.marks.length} ${esc(t('markCount'))} · ${esc(t('replay'))}</span></button>`).join('')}</div><div class="gallery-actions">${btn('return', 'return', 'class="primary"')}${btn('restart', 'restart')}</div></section>`; }
 function thumbnail(page: number, source: Mark[]) {
   let current = initialMarks(page).map(mark => pathMarkup(mark)).join('');
   source.forEach((mark, i) => { current = mark.tool === 'draw' ? current + pathMarkup(mark) : `<defs><mask id="erase-${page}-${i}"><rect width="840" height="520" fill="white"/>${pathMarkup(mark, 'black')}</mask></defs><g mask="url(#erase-${page}-${i})">${current}</g>`; });
@@ -130,8 +130,9 @@ document.addEventListener('click', event => {
     case 'undo': marks().pop(); result = null; notice = 'revised'; persist(); break;
     case 'reset': if (confirm(t('confirmReset'))) { garden.folios[garden.page].marks = []; result = null; notice = 'ready'; persist(); } break;
     case 'run': run(event.detail === 0); return;
-    case 'next': if (!result?.ok) return; if (garden.page === 2) gallery = true; else { garden.page++; tool = garden.page === 2 ? 'erase' : 'draw'; startCursor(); result = null; } persist(); render(gallery ? '#gallery-title' : '#ink', event.detail === 0); return;
+    case 'next': if (!result?.ok) return; if (garden.page === 2) gallery = true; else { garden.page++; tool = garden.page === 2 ? 'erase' : 'draw'; startCursor(); result = null; } persist(); render(gallery ? '#gallery-title' : '#ink', event.detail === 0); if (gallery) document.querySelector('.gallery')!.scrollIntoView({ block: 'start' }); return;
     case 'return': case 'home': gallery = false; render('#ink', event.detail === 0); return;
+    case 'restart': if (!confirm(t('confirmRestart'))) return; garden = newGarden(); gallery = false; tool = 'draw'; startCursor(); result = null; notice = 'ready'; persist(); scrollTo(0, 0); render('#ink', event.detail === 0); return;
     case 'forget': if (confirm(t('confirmForget'))) { try { storage.removeItem(SAVE_KEY); saveEnabled = false; protectedSave = false; notice = 'forgotten'; } catch { notice = 'unavailable'; } } break;
   }
   render(undefined, event.detail === 0);
