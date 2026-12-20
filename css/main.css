@@ -296,3 +296,8 @@ body[data-mode="contrast"] .crossing-blocked #receipt-squareCrowd{animation:crow
 .start #startBtn,#batchContinue{position:sticky;bottom:8px;z-index:1;box-shadow:0 0 0 8px var(--paper)}
 #continueBtn,body[data-mode="original"] .place{scroll-margin-bottom:16px}
 #startGoal{color:var(--ink)}#startGoal b{display:block;margin-bottom:3px}
+
+/* 触摸：版本切换和两个帮助按钮在每种视口都至少 44 px；Contrast 路线上的小字不小于 14 px */
+.mode-switch button,#rulesBtn,#understandBtn{min-height:44px}
+.mode-switch button{font-size:.875rem}
+body[data-mode="contrast"] :is(.forecast-label,.close-encounter,.anchor-option,.toast,#borrowCopy,.locale-field>span,.plan-instruction,#runLabel){font-size:.875rem}
