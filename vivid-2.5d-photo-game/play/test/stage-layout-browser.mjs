@@ -15,14 +15,14 @@ const report={scope:'Known-route Chromium geometry, touch and keyboard regressio
 let server,browser;
 try {
  server=http.createServer((req,res)=>{
-  const pathname=decodeURIComponent(new URL(req.url,'http://local').pathname).replace(/^\/IndiaGames\/development\/keepers-frame\/0\.3\.1\//,'/');
+  const pathname=decodeURIComponent(new URL(req.url,'http://local').pathname).replace(/^\/IndiaGames\/development\/keepers-frame\/0\.4\.0\//,'/');
   const file=path.resolve(build,'.'+(pathname==='/'?'/index.html':pathname));
   if(!file.startsWith(build+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
   const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.glb':'model/gltf-binary'};
   res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(fs.readFileSync(file));
  });
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
- const base=`http://127.0.0.1:${server.address().port}/IndiaGames/development/keepers-frame/0.3.1/`;
+ const base=`http://127.0.0.1:${server.address().port}/IndiaGames/development/keepers-frame/0.4.0/`;
  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});report.browser=browser.version();
  for(const lang of ['en','ja','zh-Hans'])for(const width of [320,390,768])for(const textScale of [1,2]){
   const id=`${lang}-${width}-text${textScale}`,result={id,lang,width,textScale,states:[]};
