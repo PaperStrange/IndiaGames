@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 const base=process.env.GAME_URL||'http://127.0.0.1:8131/';
 const output=process.env.EVIDENCE_DIR||'/tmp/vivid-tableau-qa'; await mkdir(output,{recursive:true});
-const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox']});
 const report={scope:'Visible-control agent engineering play, not a human enjoyment or language approval.',cases:[],errors:[]};
 try {
  for(const lang of ['en','ja','zh-Hans']) {

@@ -805,6 +805,35 @@ details li {
     height: 620px;
   }
 }
+/* 宽屏上故事面板更紧凑，让最后一个动作按钮留在第一屏 */
+@media (min-width: 901px) {
+  .story-topline {
+    padding: 4px 0;
+  }
+  .story-panel {
+    padding-top: 0;
+  }
+  .story-panel .eyebrow {
+    margin-bottom: 8px;
+  }
+  .story-panel > h1 {
+    margin-bottom: 10px;
+  }
+  .story-copy {
+    min-height: 0;
+    padding-top: 12px;
+  }
+  .actions {
+    gap: 4px;
+  }
+  .action-group {
+    row-gap: 4px;
+    padding-bottom: 5px;
+  }
+  .action-button small {
+    margin-top: 1px;
+  }
+}
 @media (max-width: 900px) {
   .experience-layout {
     grid-template-columns: 1fr 1fr;
@@ -900,8 +929,24 @@ details li {
     order: 3;
     flex-basis: 100%;
   }
+  /* 手机上故事文字和开始按钮紧跟场景，示意图放在其后 */
   .experience-layout {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .world-column {
+    display: contents;
+  }
+  .world-column > * {
+    order: 3;
+  }
+  .world-column > .world,
+  .world-column > .world-under {
+    order: 1;
+  }
+  .story-panel {
+    order: 2;
   }
   .story-topline {
     padding: 9px 0;
@@ -1130,7 +1175,10 @@ html:not([lang="en"]) details ol { font-family: inherit; line-height: 1.8; }
 .tableau-annotations .tableau-icon { flex: 0 0 35px; }
 .tableau-node.selected { outline: 3px solid #b76d30; outline-offset: 2px; }
 .tableau-icon { font: 22px/1.1 Georgia, serif; }
-.tableau-status { padding: 12px 16px; margin: 0; min-height: 72px; font-size: 14px; line-height: 1.5; border-top: 1px solid #bac7b9; }
+/* 任务句排在示意图之前，第一屏就能读到 */
+.tableau:not([hidden]) { display: flex; flex-direction: column; }
+.tableau-status { order: -1; padding: 12px 16px; margin: 0; min-height: 72px; font-size: 14px; line-height: 1.5; border-bottom: 1px solid #bac7b9; }
+.tableau h2 { order: -2; }
 @media(max-width:650px) { .world.has-tableau { height: 185px; min-height: 185px; } .tableau-board { height: 285px; } .tableau-node { font-size: 11px; max-width: 30%; } }
 
 .tableau-icon svg { position: static; width: 35px; height: 25px; fill: currentColor; }
