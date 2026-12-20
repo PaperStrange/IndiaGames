@@ -27,3 +27,9 @@ Each item is one `/learn` study with a source read in full, or a reference that 
 6. Party games at a showcase: what lets a stranger join within a minute.
 7. Families the project has never made, one per study: rhythm games, games of building and tending, games played with the voice or the whole body, games for a crowd watching one screen.
 8. Play outside video games: board and card games, playground games, sport, improvised theatre. For each: the rule that makes people laugh or lean in, and what a browser game could take from it.
+
+The genres the owner knows well (`play-notes.md`). Each study asks what one rule of the genre still works in a game made in 48 hours and played in ten minutes, and checks it against the rule tricks the owner names.
+
+9. Sandbox games at jam size: which single material or tool gives the player rules they can combine, and how a short round gives a goal to free play.
+10. RTS games at jam size: how few units, resources and orders still give a choice of plan, and how a round of a few minutes keeps the pressure of time.
+11. JRPG games at jam size: how one turn-based fight, one party or one growth step carries the genre's pleasures in ten minutes, and how a choice of action stays readable.

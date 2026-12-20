@@ -18,6 +18,7 @@ Kept by `art-director`. The card format and the evidence classes are in [`README
 | A-10 | The owner's four picks share flat colour at full strength, held by heavy dark shapes. | Owner's direction: the four picks of A-8, read together by the team. | Each further set of options holds one built that way, and still one find from outside it (A-7). | Hypothesis |
 | A-11 | The team writes down which option it expects the owner to pick before the owner looks, and keeps the score. | Owner's direction: of the owner's four picks of 18 December 2026, one is the option marked "Team's find" (`docs/polish-sprint-2026-12-16/LOOK.md`). | A look record carries the line "Expected pick" with the team's reason before it goes to the owner, and the count of matches after the pick. | Open |
 | A-12 | A look may leave one colour pair that carries text; then every word sits on that pair. In Leaded Glass it is amber with near-black at 8.8 to 1, while the other pairs come to 3.0 to 4.2. | Agent model: contrast ratios worked out from the colour values, in the table "Measured values" of `docs/polish-sprint-2026-12-16/LOOK.md`. | The artist lists the text pairs of a look before building it, and the writer places words on them alone. | Hypothesis |
+| A-13 | The next set of look options holds one line-built look brought to the same finish as a filled one, so that the owner's pick says whether the owner prefers a stance or a level of finish. | Team's reading of the owner's picks: three of the four picks of 18 December 2026 (A-8) were also the most filled-in specimens of their sets. Test T5 of the owner's role in `play-notes.md` (proposal picked by the owner by name, 20 December 2026). | The art director builds the line-built option and the filled option to the same count of screens, states and delicately drawn things (A-2), and records both in the look record before the owner looks. | Open |
 
 ## Study list
 
@@ -30,3 +31,10 @@ Each item is one `/learn` study with a source read in full.
 5. Whether each of the owner's picks (A-8) holds in a whole game: the owner chose from one specimen per option.
 6. Looks from outside games, one source each: poster and print design, a school of painting, title design in film, a building or a textile tradition. For each: the stance it takes, the few things it draws with care, and what a game drawn in code could learn from it.
 7. Early computer graphics and the demoscene: what strong personal styles came out of very small means.
+
+Lane 1: starting points close to the owner's hand (A-10). For each, one study of two questions: how the look shows the state of play (or of the story), and where its words sit on the picture. The structures may be learned; the characters, scenes and looks themselves stay with each work.
+
+8. The Adventures of Prince Achmed (1926), the silhouette film: how silhouette and coloured ground carry mood and place, and where the title cards sit.
+9. Projection: First Light: how a shadow-play picture shows what the player can touch, what threatens and what is solved, and where its words sit.
+10. Patapon: how flat black figures on bands of colour show rhythm, success and failure, and where its words and signs sit.
+11. The menus of Persona 5: how a menu shows selection, change and state through shape, angle and colour, and where its words sit and how they stay readable.
