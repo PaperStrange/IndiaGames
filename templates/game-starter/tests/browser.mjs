@@ -34,6 +34,9 @@ const TITLE_TARGET_COUNT = (MODE_CHOICE_OFFERED ? OFFERED_MODES.length : 0) + 2;
 // 玩家 1 的 pointer 区域：一个玩家时是整个 world，两个玩家时是左半边
 const PLAYER_ONE_AREA = { left: 0, right: DEFAULT_IS_SOLO ? WORLD.width : WORLD.width / 2 };
 const POINTER_EDGE_MARGIN = 20;
+// 右上角暂停与静音控件的 hit area 合在一起的左边缘与下边缘，留出几个 world 像素的余量（见 src/controls.js 的 CONTROL_POSITIONS）
+const CORNER_CONTROLS_LEFT_X = 1080;
+const CORNER_CONTROLS_BOTTOM_Y = 100;
 const DUO_OFFERED = OFFERED_MODES.includes('duo');
 
 // 从 x 出发、距离 distance 的一个 pointer 位置，留在玩家 1 的区域里：优先朝区域中心的方向，
@@ -421,6 +424,11 @@ function countFramesMovingApart(frames, directions) {
   return count;
 }
 
+// 两个玩家在记录到的帧间隔里至少有一半是同时朝各自的方向移动。用比例判断，结果与每秒的帧数无关
+function movedTogetherMostly(count, frames) {
+  return count >= 2 && count >= (frames.length - 1) / 2;
+}
+
 // 按住 keys 里的全部按键 milliseconds 毫秒，返回这段时间的逐帧记录
 async function holdKeysAndRecord(page, target, keys, milliseconds) {
   await startMotionRecording(target, milliseconds + 100);
@@ -692,8 +700,14 @@ try {
     const apartCount = countFramesMovingApart(apartFrames, [{ x: 1, y: 0 }, { x: -1, y: 0 }]);
     const verticalFrames = await holdKeysAndRecord(duoPage, duoPage, ['KeyW', 'ArrowDown'], 400);
     const verticalCount = countFramesMovingApart(verticalFrames, [{ x: 0, y: -1 }, { x: 0, y: 1 }]);
-    assert.ok(apartCount >= 10, `D and ArrowLeft held together move both players in the same frames (${apartCount} frames)`);
-    assert.ok(verticalCount >= 10, `W and ArrowDown held together move both players in the same frames (${verticalCount} frames)`);
+    assert.ok(
+      movedTogetherMostly(apartCount, apartFrames),
+      `D and ArrowLeft held together move both players in the same frames (${apartCount} of ${apartFrames.length})`,
+    );
+    assert.ok(
+      movedTogetherMostly(verticalCount, verticalFrames),
+      `W and ArrowDown held together move both players in the same frames (${verticalCount} of ${verticalFrames.length})`,
+    );
     passed(
       `with two players, D + ArrowLeft move player 1 right and player 2 left in ${apartCount} of ${apartFrames.length} frames, W + ArrowDown move them up and down in ${verticalCount} of ${verticalFrames.length} frames`,
     );
@@ -711,32 +725,42 @@ try {
       const round = await readRound(duoPage);
       if (round) {
         const [first, second] = round.state.players;
-        if (first.lives === 0 && outSeen === null) outSeen = { round, secondLives: second.lives };
+        // 记下第一次看到有玩家出局的那一刻；通常是玩家 1，机器很慢时也可能是玩家 2
+        const outIndex = round.state.players.findIndex((player) => player.lives === 0);
+        if (outIndex !== -1 && outSeen === null) outSeen = { round, outIndex };
         const wanted = new Set();
         if (first.lives > 0) {
           const target = nearest(round.sprites[0], round.shades);
           if (target) for (const key of arrowKeysToward(round.sprites[0], target, false, WASD_KEYS)) wanted.add(key);
         }
-        const shade = nearest(round.sprites[1], round.shades);
-        const shadeIsClose = shade !== undefined && shade.distance < 170;
-        const dashNow = shadeIsClose && second.dashCooldownSecondsLeft === 0;
-        const goal = shadeIsClose ? shade : nearest(round.sprites[1], round.motes);
-        for (const key of arrowKeysToward(round.sprites[1], goal, shadeIsClose && !dashNow)) wanted.add(key);
+        let dashNow = false;
+        if (second.lives > 0) {
+          const shade = nearest(round.sprites[1], round.shades);
+          const shadeIsClose = shade !== undefined && shade.distance < 170;
+          dashNow = shadeIsClose && second.dashCooldownSecondsLeft === 0;
+          const goal = shadeIsClose ? shade : nearest(round.sprites[1], round.motes);
+          for (const key of arrowKeysToward(round.sprites[1], goal, shadeIsClose && !dashNow)) wanted.add(key);
+        }
         await duoHold(wanted);
         if (dashNow) await duoPage.keyboard.press('Enter');
       }
       await duoPage.waitForTimeout(50);
     }
     await duoHold(new Set());
-    assert.ok(outSeen !== null, 'player 1 lost every life during the round');
-    assert.ok(outSeen.secondLives > 0, 'player 2 was still in when player 1 went out');
-    assert.equal(outSeen.round.sprites[0].visible, false, 'player 1 left the field');
-    assert.equal(outSeen.round.sprites[0].bodyEnabled, false, 'player 1 no longer touches anything');
-    assert.ok(outSeen.round.state.secondsLeft > 0, 'the round went on after player 1 was out');
+    assert.ok(outSeen !== null, 'a player lost every life during the round');
+    const outNumber = outSeen.outIndex + 1;
+    const otherIndex = 1 - outSeen.outIndex;
+    assert.ok(outSeen.round.state.players[otherIndex].lives > 0, `player ${otherIndex + 1} was still in when player ${outNumber} went out`);
+    assert.equal(outSeen.round.sprites[outSeen.outIndex].visible, false, `player ${outNumber} left the field`);
+    assert.equal(outSeen.round.sprites[outSeen.outIndex].bodyEnabled, false, `player ${outNumber} no longer touches anything`);
+    assert.equal(outSeen.round.sprites[otherIndex].visible, true, `player ${otherIndex + 1} stayed on the field`);
+    assert.ok(outSeen.round.state.secondsLeft > 0, `the round went on after player ${outNumber} was out`);
     const duoResult = await duoPage.evaluate(() => window.game.scene.getScene('over').result);
     const duoScores = duoResult.players.map((player) => player.score);
     assert.equal(duoResult.total, duoScores[0] + duoScores[1], 'the total is the sum of both scores');
-    assert.equal(duoResult.leader, 1, 'player 2 leads');
+    // 结算画面写出的胜负与两个分数一致：分数高的玩家获胜，分数相同时是平局
+    const expectedLeader = duoScores[0] === duoScores[1] ? null : duoScores[0] > duoScores[1] ? 0 : 1;
+    assert.equal(duoResult.leader, expectedLeader, 'the leader is the player with the higher score');
     const overTexts = await duoPage.evaluate(() =>
       window.game.scene.getScene('over').children.list.filter((object) => object.type === 'Text').map((object) => object.text),
     );
@@ -746,10 +770,11 @@ try {
       assert.ok(overTexts.includes(fill(english.resultPlayer, { number: index + 1, ...player })), `the result screen shows player ${index + 1}`);
     }
     assert.ok(overTexts.includes(fill(english.resultTotal, { total: duoResult.total })), 'the result screen shows the total');
-    assert.ok(overTexts.includes(fill(english.resultLeader, { number: 2 })), 'the result screen names the leader');
+    const verdict = expectedLeader === null ? english.resultTie : fill(english.resultLeader, { number: expectedLeader + 1 });
+    assert.ok(overTexts.includes(verdict), `the result screen says "${verdict}"`);
     assert.ok(overTexts.includes(english.modeDuo), 'the result screen shows the mode');
     passed(
-      `with two players, player 1 is out at ${Math.ceil(outSeen.round.state.secondsLeft)} s left while player 2 plays on; the result screen gives ${duoScores.join(' and ')}, the total ${duoResult.total} and player 2 as the leader (${duoResult.reason})`,
+      `with two players, player ${outNumber} is out at ${Math.ceil(outSeen.round.state.secondsLeft)} s left while player ${otherIndex + 1} plays on; the result screen gives ${duoScores.join(' and ')}, the total ${duoResult.total} and "${verdict}" (${duoResult.reason})`,
     );
     await duoPage.close();
   }
@@ -836,7 +861,10 @@ try {
     const frames = await holdKeysAndRecord(host, frame, ['KeyD', 'ArrowLeft'], 400);
     const together = countFramesMovingApart(frames, [{ x: 1, y: 0 }, { x: -1, y: 0 }]);
     const travel = frames.at(-1).map((point, index) => Math.round(Math.abs(point.x - frames[0][index].x)));
-    assert.ok(together >= 10, `${variant} frame: D and ArrowLeft move both players in the same frames (${together} frames)`);
+    assert.ok(
+      movedTogetherMostly(together, frames),
+      `${variant} frame: D and ArrowLeft move both players in the same frames (${together} of ${frames.length})`,
+    );
     await assertOwnDashKeys(host, frame, `${variant} frame`);
     passed(
       `in a ${variant} frame with two players the first click gives keyboard focus: D moves player 1 ${travel[0]} and ArrowLeft player 2 ${travel[1]} world px, together in ${together} frames, and Space and Enter dash each player`,
@@ -915,22 +943,32 @@ try {
     'reduced motion: the player shows the dash texture while dashing',
   );
 
-  // 用方向键把 player 移动到最近的 mote，记录拾取那一刻之后的画面
-  await startEffectRecording(calmPage, 'collected', 450);
-  let recording = true;
-  const stopRecording = () => {
-    recording = false;
-  };
-  const pickupRecording = finishEffectRecording(calmPage);
-  pickupRecording.then(stopRecording, stopRecording);
-  const calmHold = createKeyHolder(calmPage);
-  while (recording) {
-    const round = await readRound(calmPage);
-    await calmHold(arrowKeysToward(round.player, nearest(round.player, round.motes), false, PLAYER_ONE_KEYS));
-    await calmPage.waitForTimeout(50);
+  // 在一个 mote 上按住鼠标：游戏每一帧都让玩家朝指针移动，玩家沿直线经过这个 mote 并拾取它，
+  // 转向由游戏自己逐帧完成，与测试读取状态的快慢无关。两个玩家时，mote 所在的半边决定由哪个玩家去拾取。
+  // 记录拾取那一刻之后的画面，记录结束之后才松开鼠标
+  const pickupRound = await readRound(calmPage);
+  // 右上角的暂停与静音控件会接住按在它们上面的指针，那里的 mote 不选
+  const underCornerControls = (mote) => mote.x >= CORNER_CONTROLS_LEFT_X && mote.y <= CORNER_CONTROLS_BOTTOM_Y;
+  let pickupMote = null;
+  let pickupOwner = 0;
+  let pickupDistance = Infinity;
+  for (const mote of pickupRound.motes.filter((candidate) => !underCornerControls(candidate))) {
+    const owner = DEFAULT_IS_SOLO || mote.x < WORLD.width / 2 ? 0 : 1;
+    const sprite = pickupRound.sprites[owner];
+    const distance = Math.hypot(mote.x - sprite.x, mote.y - sprite.y);
+    if (distance < pickupDistance) {
+      pickupMote = mote;
+      pickupOwner = owner;
+      pickupDistance = distance;
+    }
   }
-  await calmHold(new Set());
-  const pickupFrames = await pickupRecording;
+  const calmCanvas = await calmPage.locator('canvas').boundingBox();
+  const motePoint = toPagePoint(calmCanvas, pickupMote.x, pickupMote.y);
+  await startEffectRecording(calmPage, 'collected', 450, pickupOwner);
+  await calmPage.mouse.move(motePoint.x, motePoint.y);
+  await calmPage.mouse.down();
+  const pickupFrames = await finishEffectRecording(calmPage);
+  await calmPage.mouse.up();
   assertStillEffects(pickupFrames, 'reduced motion, pickup', ['still burst', 'score text']);
   passed(
     `with reduced motion the title screen stands still, and a dash and a pickup show a still burst and still score text with no particle and no tween (${dashFrames.length + pickupFrames.length} frames observed)`,
