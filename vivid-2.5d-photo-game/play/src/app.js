@@ -3,6 +3,8 @@ import { getCatalog } from "./stories/catalog.js";
 import { resolveLocale, readLocalePreference, rememberLocale } from "./i18n/core.js";
 import { createUiTranslator } from "./i18n/ui.js";
 import { createSession, loadStory } from "./runtime/index.js";
+import { soundForEvent } from "./sound-events.js";
+import { MUTE_KEY, playSound, setMuted } from "./sounds.js";
 
 const $ = (id) => document.getElementById(id);
 const base = import.meta.env.BASE_URL;
@@ -47,6 +49,12 @@ let transcript = [],
 let lastSpoken = null;
 $("motion").checked = motion;
 $("flat").checked = flat;
+// 静音的选择与语言一样保存在这个浏览器里；与 readLocalePreference 相同，存储不可读时声音保持打开
+function readMuted() {
+  try { return browserStorage()?.getItem(MUTE_KEY) === "muted"; } catch { return false; }
+}
+$("mute").checked = readMuted();
+setMuted($("mute").checked);
 document.body.classList.toggle("motion-off", !motion);
 
 function element(tag, className, text) {
@@ -227,7 +235,11 @@ function dispatch(event) {
   $("reset").textContent = t('forget');
   $("interaction-status").textContent = "";
   $("spoken-status").textContent = "";
-  session.dispatch(event);
+  const before = session.getState();
+  const after = session.dispatch(event);
+  // session.dispatch 同步调用 render，这时 vm 已是 after 的 view model
+  const sound = soundForEvent(event, before, after, { alignmentTarget: vm.scene.alignmentTarget });
+  playSound(sound.id, sound.step);
 }
 function actionButton(action) {
   const button = element("button", "action-button", action.label);
@@ -273,6 +285,7 @@ function placementControl(action) {
     object.setAttribute("aria-pressed", "true");
     $("interaction-status").textContent =
       t('selected', {object: action.objectLabel, destination: lowerLabel(action.destinationLabel)});
+    playSound("select");
   };
   object.setAttribute("aria-pressed", "false");
   object.addEventListener(
@@ -287,9 +300,11 @@ function placementControl(action) {
     "click",
     () => {
       if (selectedObject === action.id) dispatch(action.event);
-      else
+      else {
         $("interaction-status").textContent =
           t('selectFirst', {object: lowerLabel(action.objectLabel)});
+        playSound("same-place");
+      }
     },
     { signal: controls.signal },
   );
@@ -637,6 +652,13 @@ function applyMotion(enabled) {
 $("motion").addEventListener("change", () => applyMotion($("motion").checked));
 reduced.addEventListener("change", () => {
   if (reduced.matches) applyMotion(false);
+});
+$("mute").addEventListener("change", () => {
+  setMuted($("mute").checked);
+  try {
+    if ($("mute").checked) browserStorage()?.setItem(MUTE_KEY, "muted");
+    else browserStorage()?.removeItem(MUTE_KEY);
+  } catch { /* 存储不可写时，这次访问里的选择仍然有效 */ }
 });
 $("flat").addEventListener("change", () => {
   flat = $("flat").checked;
