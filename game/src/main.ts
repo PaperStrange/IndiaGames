@@ -12,6 +12,8 @@ let saveEnabled = saved.kind === 'saved', protectedSave = saved.kind === 'protec
 let reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let tool: Mark['tool'] = garden.page === 2 ? 'erase' : 'draw';
 let active: Mark | null = null, result: Result | null = null, gallery = false, keyboardDown = false;
+// 仅在刚完成一次测试的那次 render 中为插图加上一次性动画
+let freshResult = false;
 let cursor = point(SCENARIOS[garden.page].start[0], SCENARIOS[garden.page].start[1]), keyboardVisible = false, pointerId: number | null = null;
 let notice: Key = saved.kind === 'protected' ? 'protected' : saved.kind === 'unavailable' ? 'unavailable' : 'ready';
 const t = (key: Key) => CATALOGS[locale][key];
@@ -29,8 +31,8 @@ function scene() {
   const success = result?.ok, label = (x: number, y: number, key: Key) => `<text x="${x}" y="${y}" text-anchor="middle" fill="#6e685b">${esc(t(key))}</text>`;
   const common = '<path d="M20 26H820M20 494H820" stroke="#bcae8e" opacity=".35"/><path d="M35 20V500" stroke="#ac7666" opacity=".25"/>';
   if (garden.page === 0) return common + `<path d="M80 223C77 233 61 251 61 264a19 19 0 0038 0c0-13-16-31-19-41" fill="#4f9baf" stroke="#37768b" stroke-width="2"/><circle cx="80" cy="260" r="31" fill="none" stroke="#4f9baf" stroke-dasharray="4 6" opacity=".5"/>${label(80, 316, 'source')}<path d="M352 217Q360 184 391 192Q442 165 471 203Q508 214 491 253Q520 287 475 309Q451 351 412 326Q368 339 356 301Q322 273 352 217Z" fill="#3e4249" opacity=".9"/><path d="M365 215Q405 196 448 214M371 290Q414 318 468 292" fill="none" stroke="#757679" stroke-width="2" opacity=".6"/>${label(420, 377, 'blot')}${success ? plant(750, 270, true) : '<ellipse cx="750" cy="260" rx="19" ry="13" transform="rotate(-25 750 260)" fill="#ad7950" stroke="#78523c" stroke-width="2"/><path d="M742 266l14-13" stroke="#d7b38c" stroke-width="2"/>'}${label(750, 316, 'seed')}<path d="M111 260H146m-8-6 8 6-8 6" fill="none" stroke="#6197a3" stroke-width="2" stroke-dasharray="3 4"/>`;
-  if (garden.page === 1) return common + `${plant(370, 270, !!success)}${plant(470, 270, !!success)}${label(420, 344, 'shoots')}${label(420, 64, 'ash')}${Array.from({ length: 32 }, (_, i) => `<circle cx="${56 + (i * 73) % 744}" cy="${i % 2 ? 90 + (i * 11) % 38 : 439 + i % 23}" r="${i % 3 + 1}" fill="#a08b72" opacity=".55"/>`).join('')}`;
-  return common + `${moth(success ? 724 : 80, success ? 188 : 230)}${label(80, 292, 'moth')}${plant(760, 251, true, !!success)}${label(760, 314, 'flower')}<circle cx="720" cy="410" r="37" fill="#d7c590" opacity=".32"/>${[[-15, 0], [10, -13], [13, 13]].map(([x, y]) => `<ellipse cx="${720 + x}" cy="${410 + y}" rx="8" ry="5" transform="rotate(-30 ${720 + x} ${410 + y})" fill="#936a41"/>`).join('')}${label(720, 493, 'bankLabel')}<text x="720" y="445" text-anchor="middle" fill="#936a41">${evaluate(2, marks()).integrity}% / ≥85%</text>`;
+  if (garden.page === 1) return common + `<g class="${freshResult && success ? 'sprout' : ''}">${plant(370, 270, !!success)}${plant(470, 270, !!success)}</g>${label(420, 344, 'shoots')}${label(420, 64, 'ash')}${Array.from({ length: 32 }, (_, i) => `<circle cx="${56 + (i * 73) % 744}" cy="${i % 2 ? 90 + (i * 11) % 38 : 439 + i % 23}" r="${i % 3 + 1}" fill="#a08b72" opacity=".55"/>`).join('')}`;
+  return common + `<g class="${freshResult && !success ? 'bump' : ''}">${moth(success ? 724 : 80, success ? 188 : 230)}</g>${label(80, 292, 'moth')}${plant(760, 251, true, !!success)}${label(760, 314, 'flower')}<circle cx="720" cy="410" r="37" fill="#d7c590" opacity=".32"/>${[[-15, 0], [10, -13], [13, 13]].map(([x, y]) => `<ellipse cx="${720 + x}" cy="${410 + y}" rx="8" ry="5" transform="rotate(-30 ${720 + x} ${410 + y})" fill="#936a41"/>`).join('')}${label(720, 493, 'bankLabel')}<text x="720" y="445" text-anchor="middle" fill="#936a41">${evaluate(2, marks()).integrity}% / ≥85%</text>`;
 }
 function currentFocusTarget(): string | null {
   const focused = document.activeElement as HTMLElement | null;
@@ -120,7 +122,7 @@ function bindCanvas() {
   });
   canvas.addEventListener('blur', () => { if (keyboardDown) { finishMark(); refreshCommittedState(); } });
 }
-function run(revealFocus = false) { finishMark(); result = evaluate(garden.page, marks()); if (!saveEnabled) notice = result.reason; if (result.ok) garden.unlocked = Math.min(2, Math.max(garden.unlocked, garden.page + 1)); persist(); render('[data-action="run"]', revealFocus); }
+function run(revealFocus = false) { finishMark(); result = evaluate(garden.page, marks()); if (!saveEnabled) notice = result.reason; if (result.ok) garden.unlocked = Math.min(2, Math.max(garden.unlocked, garden.page + 1)); persist(); freshResult = true; render('[data-action="run"]', revealFocus); freshResult = false; }
 document.addEventListener('click', event => {
   const target = (event.target as Element).closest<HTMLElement>('[data-action],[data-page]'); if (!target || target.hasAttribute('disabled')) return;
   event.preventDefault(); finishMark();

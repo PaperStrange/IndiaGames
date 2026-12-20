@@ -45,6 +45,14 @@ main{max-width:1450px;margin:auto;padding:15px 38px 0}
 .illustration text{font:19px Caveat,Georgia,serif}
 .flow{fill:none;stroke-width:6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:7 14;animation:flow 1.8s ease-out 2 forwards}
 .flow.good{stroke:#80d6cb}
+/* 测试结果的一次性动画:庇护成功时嫩芽长高,蛾子被荆棘挡住时向后弹开 */
+.sprout{transform-box:fill-box;transform-origin:50% 100%;animation:sprout .7s ease-out}
+.bump{transform-box:fill-box;transform-origin:50% 50%;animation:bump .6s ease-in-out}
+@keyframes sprout{from{transform:scaleY(.6);opacity:.5}
+}
+@keyframes bump{30%{transform:translateX(26px) rotate(8deg)}
+60%{transform:translateX(-6px) rotate(-4deg)}
+}
 .flow.leak{stroke:#d7a258}
 .result{display:flex;align-items:flex-start;gap:12px;min-height:77px;padding:14px 10px 8px;color:#70694f}
 .result-icon{color:#828b62;font-size:23px;line-height:1}
