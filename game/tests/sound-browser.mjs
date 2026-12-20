@@ -79,6 +79,28 @@ try{
     report.measurements.route={beforeGesture,startedBeforeFirstGesture:early,contexts:await page.evaluate(()=>window.__sound.contexts),steps};
     await context.close();
   }
+  // 共用一个 source 的事件在同一个 task 里连续触发:笔尖、橡皮、测试结果与撤销,每轮之间只隔一帧
+  {
+    const context=await browser.newContext({viewport:{width:1280,height:800},reducedMotion:'reduce'}),page=await open(context);
+    await page.locator('[data-action=draw]').click();
+    const errorsBefore=report.errors.length;
+    const rounds=await page.evaluate(async rounds=>{
+      // render() 会换掉 #ink,所以每次按键都重新查找;Shift + 方向键一步 50 px,每步发出一粒摩擦声
+      const key=(k,shiftKey=false)=>document.querySelector('#ink').dispatchEvent(new KeyboardEvent('keydown',{key:k,shiftKey,bubbles:true,cancelable:true}));
+      const stroke=()=>{key(' ');for(let k=0;k<4;k++)key('ArrowRight',true);for(let k=0;k<4;k++)key('ArrowLeft',true);key(' ');};
+      const press=action=>document.querySelector(`[data-action=${action}]`).click();
+      for(let r=0;r<rounds;r++){
+        key('d');stroke();key('Enter');key('Enter');
+        key('e');stroke();key('d');
+        press('undo');press('undo');
+        await new Promise(resolve=>requestAnimationFrame(resolve));
+      }
+      return rounds;
+    },40);
+    await page.waitForTimeout(700);
+    report.measurements.burst={rounds,pageErrors:report.errors.length-errorsBefore,sources:await starts(page)};
+    await context.close();
+  }
   // 头部的静音按钮:尺寸、键盘可达、点按可切换;静音时整条路线 0 个 source
   {
     const context=await browser.newContext({viewport:{width:1280,height:800},reducedMotion:'reduce'}),page=await open(context);
@@ -119,6 +141,9 @@ try{
   check(r.steps.find(s=>s.id==='water-fail').result==='spill'&&r.steps.find(s=>s.id==='water-pass').result==='watered'&&r.steps.find(s=>s.id==='ash-fail').result==='exposed'&&r.steps.find(s=>s.id==='ash-pass').result==='sheltered'&&r.steps.find(s=>s.id==='moth-fail').result==='closed'&&r.steps.find(s=>s.id==='moth-pass').result==='free','route reached every test outcome');
   for(const s of r.steps.filter(s=>s.id!=='hints-open'))check(s.sources>=1,`${s.id}: ${s.sources} sources started`);
   report.cases.push({id:'sound-route',status:'passed'});
+  const burst=report.measurements.burst;
+  check(burst.pageErrors===0&&burst.sources>0,`same-frame bursts: ${burst.rounds} rounds, ${burst.sources} sources, ${burst.pageErrors} page errors`);
+  report.cases.push({id:'sound-burst',status:'passed'});
   const mute=report.measurements.mute;
   check(mute.present===1,`mute control in the header: ${mute.present}`);
   check(mute.size[0]>=44&&mute.size[1]>=44,`mute control ${mute.size.join(' x ')} CSS px`);

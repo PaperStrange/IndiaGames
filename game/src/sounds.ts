@@ -53,12 +53,14 @@ function createInstruments() {
   return { tick, pluck, drop, bell, groan, gulp, scratch, scratchFilter, rub, rubFilter, air, airFilter };
 }
 
-// NoiseSynth 是单音乐器,Tone 要求同一乐器的开始时间严格递增;同一帧的两次触发顺延 2 ms
+// NoiseSynth 是单音乐器,Tone 要求同一乐器的开始时间严格递增;同一帧的两次触发顺延 2 ms。
+// Source.start() 会把过去的时间推到 context.currentTime,而 Chromium 的 currentTime 在一个 task 之内也会前进,
+// 所以触发之后再读一次 currentTime:它不早于 Tone 实际采用的开始时间,下一次触发从它往后排
 const lastStart = new Map<NoiseSynth, number>();
 function noise(synth: NoiseSynth, durationS: number, timeS: number) {
   const at = Math.max(timeS, (lastStart.get(synth) ?? -1) + 0.002);
-  lastStart.set(synth, at);
   synth.triggerAttackRelease(durationS, at);
+  lastStart.set(synth, Math.max(at, getContext().currentTime));
   return at;
 }
 const vary = (center: number, spread: number) => center * (1 + (Math.random() * 2 - 1) * spread);
