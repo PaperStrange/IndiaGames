@@ -20,7 +20,9 @@ const startedAt = new Date().toISOString();
     trace.push({action,run:await text('#runLabel'),visits:await text('#actionMetric'),momentum:await text('#momentum'),fracture:await page.locator('#fractureTrack').getAttribute('aria-label')});
   }
   async function boot() {await page.goto(base); await click('#tryContrastBtn'); await click('#startBtn');}
-  async function predict(n) {await page.locator('#predictionChoices button').nth(n).click();}
+  // 0.4.0 Contrast 把预测收进可展开的面板：面板收起时先按它的标题展开
+  async function openForecast() {if(await page.locator('#forecastDisclosure').count()&&!await page.locator('#forecastDisclosure').evaluate(el=>el.open))await click('#forecastSummary');}
+  async function predict(n) {await openForecast();await page.locator('#predictionChoices button').nth(n).click();}
   async function visit(name) {await page.locator('.place').filter({hasText:name}).click();}
   async function choose(n) {await page.locator('#choices button').nth(n).click(); await click('#continueBtn');}
   async function finish() {await click('#batchContinue');}
