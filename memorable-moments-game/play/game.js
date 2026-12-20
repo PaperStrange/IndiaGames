@@ -13,7 +13,7 @@ const dateLabel = () => new Intl.DateTimeFormat(locale, { month: 'long', day: 'n
 const t = (key, values) => message(locale, key, values);
 const countdown = createCountdown({
   onTick: remaining => { app.querySelector('#timer').textContent = `0:${String(remaining).padStart(2, '0')}`; },
-  onFinish: () => { app.querySelector('#timer').classList.add('finished'); app.querySelector('#timer-status').textContent = t('timer.finished'); },
+  onFinish: () => { app.querySelector('#timer').dataset.state = 'finished'; app.querySelector('#timer-status').textContent = t('timer.finished'); },
 });
 function renderPage() {
   document.documentElement.lang = locale;
@@ -50,6 +50,10 @@ function confirmEnd() {
 }
 function startTimer(button) {
   if (!countdown.start()) return;
+  // 按钮停用前先把焦点交给计时数字，键盘焦点不会落到 body
+  const timer = app.querySelector('#timer');
+  timer.dataset.state = 'running';
+  timer.focus({ preventScroll: true });
   button.disabled = true;
   button.textContent = t('timer.running');
 }
@@ -79,7 +83,7 @@ app.addEventListener('click', event => {
   if (action === 'edit-object') { state = editObject(state, Number(button.dataset.person)); return render(); }
   if (action === 'cancel-object' && state.editing && !composing) { state = { ...state, step: 'assemble', editing: false }; return render(); }
   if (action === 'arrange') return positionObject(button.dataset.position, `[data-action="arrange"][data-position="${button.dataset.position}"]`);
-  if (action === 'test-invention') { state = testAssembly(state); render(false); app.querySelector('[data-action="test-invention"]')?.focus({preventScroll:true}); return; }
+  if (action === 'test-invention') { state = testAssembly(state); renderKeepingResult(); app.querySelector('[data-action="test-invention"]')?.focus({preventScroll:true}); return; }
   if (action === 'seal-invention') { const next = sealAssembly(state); if (next !== state) { state = next; render(); } return; }
   if (action === 'revise-invention' && ['action','keepsake'].includes(state.step)) { state = { ...state, assemblyReturn: state.step, step: 'assemble', assembled: false, tested: false }; return render(); }
   if (action === 'start-mystery' && state.step === 'action') { state = { ...state, step: 'pass-a', answers: [null,null], choice: null, guess: null }; return render(); }
@@ -122,9 +126,17 @@ const writingField = element => ['memory','object-name'].includes(element.id);
 app.addEventListener('compositionstart', event => { if (writingField(event.target)) { composing = true; app.querySelector(event.target.id === 'memory' ? '[data-action="seal-line"]' : '[data-action="contribute"]').disabled = true; } });
 app.addEventListener('compositionend', event => { if (writingField(event.target)) { composing = false; updateWriting(event.target); if (event.target.id === 'memory') app.querySelector('[data-action="seal-line"]').disabled = false; } });
 app.addEventListener('input', event => { if (writingField(event.target)) updateWriting(event.target); });
+// 重绘工作台时保留 #invention-result 这个 live region 元素，只在原处换文字，读屏软件每个结果只读一次
+function renderKeepingResult() {
+  const kept = app.querySelector('#invention-result');
+  render(false);
+  const fresh = app.querySelector('#invention-result'), text = fresh.textContent;
+  fresh.replaceWith(kept);
+  kept.textContent = text;
+}
 function positionObject(position, selector = '#moving-object') {
   const before = app.querySelector('#moving-object').getBoundingClientRect();
-  state = arrange(state, position); render(false);
+  state = arrange(state, position); renderKeepingResult();
   // FLIP：新的棋子先放回原位置，再由 CSS transform transition 移到新位置；拖动与键盘移动走同一段动画
   const token = app.querySelector('#moving-object'), after = token.getBoundingClientRect();
   token.style.transform = `translate(calc(-50% + ${before.left - after.left}px), calc(-50% + ${before.top - after.top}px))`;

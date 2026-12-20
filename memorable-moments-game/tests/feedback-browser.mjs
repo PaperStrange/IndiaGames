@@ -136,6 +136,50 @@ try {
       for (const moment of ['arrow', 'reveal', 'agree', 'timer 0:00']) check(row.moments[moment].length === 0, `${label} ${moment} starts no animation or transition (${row.moments[moment].length})`);
     }
   }
+  // SH-38：1280 × 800，结果 status 元素在移动与测试前后是同一个元素；计时期间焦点不落在 body；0:00 时计时元素改变一个状态属性
+  {
+    const row = {device:'desktop-status', steps:[]}; report.cases.push(row);
+    const context = await browser.newContext({viewport:{width:1280,height:800}, locale:'en-US'});
+    const page = await context.newPage(); page.setDefaultTimeout(8000);
+    page.on('pageerror', error => report.errors.push({type:'pageerror', message:error.message}));
+    const click = selector => page.locator(selector).first().click();
+    await page.goto(target.href);
+    for (const selector of ['[data-action="start-pair"]','[data-action="start-scene"]','[data-action="example-object"]','[data-action="contribute"]','[data-action="ready-build-b"]','[data-action="example-object"]','[data-action="contribute"]']) await click(selector);
+    await page.evaluate(() => { window.__resultNode = document.querySelector('#invention-result'); });
+    const step = async (name, act) => {
+      const before = await page.locator('#invention-result').innerText();
+      await act();
+      row.steps.push({name, sameElement:await page.evaluate(() => document.querySelector('#invention-result') === window.__resultNode), before, after:await page.locator('#invention-result').innerText()});
+    };
+    await step('tap the beside spot', () => click('.drop-spot[data-position="beside"]'));
+    await step('test', () => click('[data-action="test-invention"]'));
+    await page.locator('#moving-object').focus();
+    await step('ArrowDown', () => page.keyboard.press('ArrowDown'));
+    await step('test again', () => click('[data-action="test-invention"]'));
+    await click('[data-action="seal-invention"]');
+    // 计时：在每次 #timer 文字变化与每次 focusout 时记下焦点所在
+    await page.clock.install();
+    await page.evaluate(() => {
+      const describe = node => node === document.body ? 'body' : `${node.tagName.toLowerCase()}#${node.id}${node.dataset.action ? `[${node.dataset.action}]` : ''}`;
+      window.__focusSamples = [];
+      new MutationObserver(() => window.__focusSamples.push(describe(document.activeElement))).observe(document.querySelector('#timer'), {childList:true, characterData:true, subtree:true});
+      document.addEventListener('focusout', event => { if (!event.relatedTarget) queueMicrotask(() => window.__focusSamples.push(describe(document.activeElement))); }, true);
+      window.__timerAttributes = () => Object.fromEntries([...document.querySelector('#timer').attributes].filter(item => !['class', 'style'].includes(item.name)).map(item => [item.name, item.value]));
+    });
+    await click('[data-action="timer"]');
+    row.focusAfterStart = await page.evaluate(() => document.activeElement === document.body ? 'body' : document.activeElement.id || document.activeElement.tagName);
+    row.timerAttributesAtStart = await page.evaluate(() => window.__timerAttributes());
+    await page.clock.fastForward(46000);
+    row.timerText = await page.locator('#timer').textContent();
+    row.timerAttributesAtEnd = await page.evaluate(() => window.__timerAttributes());
+    row.focusSamples = await page.evaluate(() => window.__focusSamples);
+    await context.close();
+    for (const item of row.steps) check(item.sameElement && item.before !== item.after, `SH-38 ${item.name}: #invention-result is the same element with its text changed in place (same ${item.sameElement}, ${JSON.stringify(item.before)} → ${JSON.stringify(item.after)})`);
+    check(row.timerText === '0:00', 'SH-38 timer reached 0:00');
+    const onBody = [row.focusAfterStart, ...row.focusSamples].filter(item => item === 'body').length;
+    check(onBody === 0, `SH-38 focus rests on body ${onBody} times from the timer's start to 0:00 (after start: ${row.focusAfterStart}, ${row.focusSamples.length} samples)`);
+    check(JSON.stringify(row.timerAttributesAtStart) !== JSON.stringify(row.timerAttributesAtEnd), `SH-38 timer element changes a state attribute at 0:00 (${JSON.stringify(row.timerAttributesAtStart)} → ${JSON.stringify(row.timerAttributesAtEnd)})`);
+  }
   for (const row of report.cases.filter(item => item.choices)) for (const item of row.choices) {
     const label = `${row.device} ${row.locale}: SH-37 ${item.name}`;
     check(item.delayMs !== null && item.delayMs <= 300, `${label} names the choice “${item.expected}” within 300 ms (${item.delayMs} ms, text ${JSON.stringify(item.text)})`);
