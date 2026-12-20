@@ -234,9 +234,14 @@ function actionButton(action) {
     button.classList.toggle("selected", action.selected);
   }
   if (action.hint) button.append(element("small", "", action.hint));
-  button.addEventListener("click", () => dispatch(action.event), {
-    signal: controls.signal,
-  });
+  button.addEventListener(
+    "click",
+    () => {
+      dispatch(action.event);
+      if (action.announce) $("interaction-status").textContent = action.announce;
+    },
+    { signal: controls.signal },
+  );
   return button;
 }
 function placementControl(action) {

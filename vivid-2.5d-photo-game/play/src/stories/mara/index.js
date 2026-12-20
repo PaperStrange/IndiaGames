@@ -1,4 +1,4 @@
-import { ZONES, PIECES, initialLayout, roomOutcome, roomStage, viable } from './room.js';
+import { ZONES, PIECES, initialLayout, roomOutcome, roomStage, viable, roomSelected, roomAlready } from './room.js';
 import { defaultCast, makeContent, localizeCast } from './content.js';
 import { catalogs } from './catalogs.js';
 import { createTranslator } from '../../i18n/core.js';
@@ -90,8 +90,9 @@ export function createMaraPack({ id = 'mara', cast = defaultCast, locale = 'en' 
     }
     if (s.phase === 'reveal') {
       text = s.feedback || `${content.reveal} ${t('ui.room.intro')}`; progress = t('ui.room.progress');
-      for (const piece of PIECES) actions.push(action(`select-${piece}`, t(`ui.room.${piece}`), 'choose', {type:'SELECT_PIECE',piece}, {group:t('ui.room.select'),selected:s.selectedPiece===piece}));
-      for (const zone of ZONES) actions.push(action(`move-${zone}`, t(`ui.room.${zone}`), 'choose', {type:'MOVE_PIECE',zone}, {group:t('ui.room.move')}));
+      // hint 写出家具现在的位置；announce 是按下后状态行里的回应句
+      for (const piece of PIECES) actions.push(action(`select-${piece}`, t(`ui.room.${piece}`), 'choose', {type:'SELECT_PIECE',piece}, {group:t('ui.room.select'),selected:s.selectedPiece===piece,hint:t(`ui.room.${s.layout[piece]}`),announce:roomSelected(s, t, piece)}));
+      for (const zone of ZONES) actions.push(action(`move-${zone}`, t(`ui.room.${zone}`), 'choose', {type:'MOVE_PIECE',zone}, {group:t('ui.room.move'),...(s.layout[s.selectedPiece]===zone?{announce:roomAlready(s, t, s.selectedPiece)}:{})}));
       actions.push(action('preview-room', t('ui.room.preview'), 'choose', {type:'PREVIEW_ROOM'}));
       actions.push(action('open-room', t('ui.room.open'), 'choose', {type:'OPEN_ROOM'}, {disabled:!s.previewed || !viable(s.layout) || !s.moves}));
     }

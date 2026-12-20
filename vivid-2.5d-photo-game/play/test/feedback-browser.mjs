@@ -94,6 +94,39 @@ try {
       await finish(context, result, () => ({checks: result.checks, outcomes: Object.fromEntries(Object.entries(result.outcomes).map(([k, o]) => [k, {drawSpanMs: o.drawSpanMs, redraws: o.redraws}]))}));
     }
   }
+  // KF-42：Mara 的平面图写出每件家具现在的位置；选中家具和移到原位都有一句回应
+  for (const lang of ['en', 'ja', 'zh-Hans']) {
+    const id = `mara-plan-${lang}`, result = {id, lang};
+    const {context, page} = await newPage(browser, id);
+    const press = action => page.locator(`[data-action="${action}"]`).click();
+    const text = selector => page.locator(selector).innerText();
+    try {
+      await page.goto(`${base}?lang=${lang}#mara`);
+      for (const action of ['start', 'postcard', 'sketches', 'timetable', 'align-plus', 'align-plus', 'align-plus', 'reveal']) await press(action);
+      await page.locator('[data-action="select-table"]').waitFor();
+      // 开始时工作台在入口，茶几靠墙；地点的名字取自移动按钮，与语言无关
+      result.arrival = {
+        table: await text('[data-action="select-table"]'), tea: await text('[data-action="select-tea"]'),
+        door: await text('[data-action="move-door"]'), wall: await text('[data-action="move-wall"]'),
+      };
+      await press('select-table');
+      await page.waitForTimeout(300);
+      result.selected = await text('#interaction-status');
+      await press('move-door');
+      await page.waitForTimeout(300);
+      result.samePlace = await text('#interaction-status');
+      result.checks = {
+        placesNamed: result.arrival.table.includes(result.arrival.door) && result.arrival.tea.includes(result.arrival.wall),
+        selectAnswers: result.selected.trim().length > 0,
+        samePlaceAnswers: result.samePlace.trim().length > 0 && result.samePlace !== result.selected,
+      };
+      result.status = Object.values(result.checks).every(Boolean) ? 'PASS' : 'FAIL';
+    } catch (error) {
+      result.status = 'FAIL'; result.error = error.stack;
+    } finally {
+      await finish(context, result, () => ({checks: result.checks, selected: result.selected, samePlace: result.samePlace}));
+    }
+  }
   report.result = report.cases.every(c => c.status === 'PASS') && report.errors.length === 0 ? 'PASS' : 'FAIL';
 } finally {
   await browser?.close();

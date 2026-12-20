@@ -81,7 +81,9 @@ export const catalogs = {
     "ui.room.activityMeet": "Tea & conversation",
     "ui.room.activityUnfinished": "Mending a pram",
     "ui.room.putDown": "{piece}: put down. Tap a piece to pick it up again.",
-    "ui.room.pickFirst": "Pick up a piece first, then tap the place for it."
+    "ui.room.pickFirst": "Pick up a piece first, then tap the place for it.",
+    "ui.room.selected": "{piece} selected. Where it stands now: {place}. Choose a place for it.",
+    "ui.room.already": "{piece} already stands here: {place}. Choose another place to move it."
   },
   "ja": {
     "title": "未完成の絵はがき",
@@ -163,7 +165,9 @@ export const catalogs = {
     "ui.room.activityMeet": "お茶とおしゃべり",
     "ui.room.activityUnfinished": "ベビーカーを修理中",
     "ui.room.putDown": "{piece}を置きました。動かすものをもう一度選んでください。",
-    "ui.room.pickFirst": "先に動かすものを選び、それから置き場所を押してください。"
+    "ui.room.pickFirst": "先に動かすものを選び、それから置き場所を押してください。",
+    "ui.room.selected": "{piece}を選びました。今の場所：{place}。置く場所を選んでください。",
+    "ui.room.already": "{piece}はもうここにあります：{place}。動かすには別の場所を選んでください。"
   },
   "zh-Hans": {
     "title": "未完成的明信片",
@@ -245,6 +249,8 @@ export const catalogs = {
     "ui.room.activityMeet": "喝茶聊天",
     "ui.room.activityUnfinished": "修理婴儿车",
     "ui.room.putDown": "已放下{piece}。请再选择要移动的家具。",
-    "ui.room.pickFirst": "请先选择要移动的家具，再点放置位置。"
+    "ui.room.pickFirst": "请先选择要移动的家具，再点放置位置。",
+    "ui.room.selected": "已选择{piece}。现在的位置：{place}。请选择要放的位置。",
+    "ui.room.already": "{piece}已经在这里：{place}。要移动，请选择别的位置。"
   }
 };

@@ -84,7 +84,8 @@ function draggable(el, {onDrop, suppress}) {
 // Pack-authored live diagrams. This renderer never infers a story outcome.
 // A node with `drop` is a piece the player picks up by a tap and puts down by a
 // second tap, or drags onto a node with `accepts`; the drop dispatches
-// {...drop, ...accepts}. `announce` writes a sentence to the page's status line.
+// {...drop, ...accepts}. `announce` writes a sentence to the page's status line;
+// a node's own `announce` is written after its event is dispatched.
 export function renderTableau(container, model, dispatch, announce) {
   layoutObservers.get(container)?.disconnect();
   layoutObservers.delete(container);
@@ -116,7 +117,9 @@ export function renderTableau(container, model, dispatch, announce) {
   const tap = node => {
     if (node.drop) {
       if (isHeld(node)) { heldPieces.delete(container); showHeld(); announce(node.release); return; }
-      heldPieces.set(container, node.id); showHeld(); dispatch(node.event); return;
+      heldPieces.set(container, node.id); showHeld(); dispatch(node.event);
+      if (node.announce) announce(node.announce);
+      return;
     }
     if (node.accepts) {
       if (!nodes.some(entry => entry.node.drop && isHeld(entry.node))) { announce(model.pickFirst); return; }
@@ -124,6 +127,7 @@ export function renderTableau(container, model, dispatch, announce) {
       heldPieces.delete(container); showHeld();
     }
     dispatch(node.event);
+    if (node.announce) announce(node.announce);
   };
   const annotations = document.createElement('div'); annotations.className = 'tableau-annotations';
   for (const node of model.nodes || []) {
