@@ -574,6 +574,18 @@ function render() {
     next.focus({ preventScroll: true });
   }
 }
+// 转动手机后版面重排，把仍有焦点的控件带回视口
+let resizeFrame = 0;
+window.addEventListener("resize", () => {
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(() => {
+    const focused = document.activeElement;
+    if (!$("main").contains(focused) || focused === $("main")) return;
+    const rect = focused.getBoundingClientRect();
+    if (rect.top < 0 || rect.bottom > innerHeight)
+      focused.scrollIntoView({ block: "center", behavior: "instant" });
+  });
+});
 $("back").addEventListener("click", () => leaveStory());
 $("home-link").addEventListener("click", (e) => {
   e.preventDefault();

@@ -151,6 +151,44 @@ try {
       console.log(`${id}: ${result.status} ${JSON.stringify({drag: result.drag, secondTap: result.secondTap, error: result.error?.split('\n')[0]})}`);
     }
   }
+  // KF-47：在 Iona 读完两个标记后把手机横过来再竖回去
+  for (const lang of ['en', 'ja', 'zh-Hans']) {
+    const id = `${lang}-rotation`, result = {id, lang, turns: []};
+    const context = await browser.newContext({viewport: FORMS[0][1], hasTouch: true, isMobile: true});
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    await page.addInitScript(() => { window.windowErrors = []; window.addEventListener('error', event => window.windowErrors.push(event.message)); });
+    const settle = () => page.evaluate(() => new Promise(resolve => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(resolve)), 300)));
+    const focusedInView = () => page.evaluate(() => {
+      const el = document.activeElement, r = el.getBoundingClientRect();
+      return {action: el.dataset.action ?? null, top: Math.round(r.top), bottom: Math.round(r.bottom), scrollY: Math.round(scrollY), inView: r.top >= 0 && r.bottom <= innerHeight && r.height > 0};
+    });
+    try {
+      await page.goto(`${base}?lang=${lang}`);
+      await page.locator('[data-story="iona"]').tap();
+      for (const action of ['start', 'view--1', 'ledger', 'view-1', 'plate']) await page.locator(`[data-action="${action}"]`).tap();
+      await settle();
+      result.before = await focusedInView();
+      for (const [, viewport] of [FORMS[1], FORMS[0]]) {
+        await page.setViewportSize(viewport);
+        await settle();
+        result.turns.push({viewport, ...await focusedInView()});
+      }
+      result.windowErrors = await page.evaluate(() => window.windowErrors);
+      result.checks = {
+        noWindowError: result.windowErrors.length === 0,
+        focusKept: result.turns.every(turn => turn.action !== null && turn.action === result.before.action),
+        focusInView: result.turns.every(turn => turn.inView),
+      };
+      result.status = Object.values(result.checks).every(Boolean) ? 'PASS' : 'FAIL';
+    } catch (error) {
+      result.status = 'FAIL'; result.error = error.stack;
+    } finally {
+      report.cases.push(result);
+      await context.close();
+      console.log(`${id}: ${result.status} ${JSON.stringify({before: result.before, turns: result.turns, windowErrors: result.windowErrors, error: result.error?.split('\n')[0]})}`);
+    }
+  }
   report.result = report.cases.every(c => c.status === 'PASS') && report.errors.length === 0 ? 'PASS' : 'FAIL';
 } finally {
   await browser?.close();
