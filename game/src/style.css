@@ -48,9 +48,11 @@ main{max-width:1450px;margin:auto;padding:15px 38px 0}
 .paper canvas,.paper svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .paper canvas{touch-action:none;cursor:crosshair;outline-offset:-4px!important}
 .paper svg{pointer-events:none}
-.illustration text{font:19px Caveat,Georgia,serif}
-.flow{fill:none;stroke-width:6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:7 14;animation:flow 1.8s ease-out 2 forwards}
-.flow.good{stroke:var(--teal)}
+/* 固定的套印偏移:teal 印版整层向右下各错开 2 CSS px,对每个形状都一样,不动画 */
+.paper .plate-teal{transform:translate(2px,2px)}
+/* 字号为 viewBox 单位;各断点下按纸页缩放后仍不小于 14 CSS px */
+.illustration text{font:24px Caveat,Georgia,serif}
+.flow{fill:none;stroke:var(--teal);stroke-width:6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:7 14;animation:flow 1.8s ease-out 2 forwards}
 /* 测试结果的一次性动画:庇护成功时嫩芽长高,蛾子被荆棘挡住时向后弹开 */
 .sprout{transform-box:fill-box;transform-origin:50% 100%;animation:sprout .7s ease-out}
 .bump{transform-box:fill-box;transform-origin:50% 50%;animation:bump .6s ease-in-out}
@@ -59,7 +61,6 @@ main{max-width:1450px;margin:auto;padding:15px 38px 0}
 @keyframes bump{30%{transform:translateX(26px) rotate(8deg)}
 60%{transform:translateX(-6px) rotate(-4deg)}
 }
-.flow.leak{stroke:var(--ink)}
 .result{display:flex;align-items:flex-start;gap:12px;min-height:77px;padding:14px 10px 8px;color:var(--ink)}
 .result-icon{color:var(--overprint);font-size:23px;line-height:1}
 .result p{margin:0;font-size:15px;line-height:1.55}
@@ -86,7 +87,7 @@ details[open] summary:before{content:'−'}
 details p{max-width:900px}
 .preferences{display:flex;gap:26px;flex-wrap:wrap}
 .preferences label{display:flex;align-items:center;gap:9px;min-height:44px}
-.preferences input{width:19px;height:19px;accent-color:var(--overprint)}
+.preferences input{width:19px;height:19px;accent-color:var(--overprint);color:var(--ink)}
 .fine{color:var(--ink);font-size:14px}
 .draft{margin-top:20px}
 footer .text-button{color:var(--ink);padding-left:0}
@@ -106,7 +107,7 @@ main{padding:8px 20px 0}
 .task{font-size:14px}
 .folios button{min-width:0;flex:1;max-width:250px}
 .story{font-size:14px}
-.illustration text{font-size:21px}
+.illustration text{font-size:24px}
 }
 @media(max-width:720px){header{padding:6px 15px;gap:4px 10px;flex-wrap:wrap}
 .wordmark{font-size:15px}
@@ -138,6 +139,7 @@ main{padding:5px 12px 0}
 .nib-info{margin:4px 0}
 .folio-surface{padding:0}
 .paper{aspect-ratio:840/600}
+.illustration text{font-size:34px}
 .result{padding:6px 3px;min-height:52px}
 .result p{font-size:14px;line-height:1.45}
 .page-actions>span{display:none}

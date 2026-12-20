@@ -36,8 +36,10 @@ function measureScreen(){
   for(const el of document.body.querySelectorAll('*')){
     if(!visible(el))continue;
     const own=[...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(' ').trim();
+    // SVG 文字画在屏幕上(即使所在 svg 对读屏器隐藏):颜色取实际 fill,字号按 getScreenCTM 换算成 CSS px
+    const svgText=el instanceof SVGTextElement;
     // font-size 为 0 的文字不在屏幕上显示(只给读屏器),不计入屏幕文字
-    if(own&&!el.closest('[aria-hidden=true]')&&parseFloat(getComputedStyle(el).fontSize)>0){const s=getComputedStyle(el);texts.push({tag:el.tagName.toLowerCase(),cls:el.className&&typeof el.className==='string'?el.className:'',text:own.slice(0,40),fontPx:parseFloat(s.fontSize),color:hex(s.color),ground:ground(el)});}
+    if(own&&(svgText||!el.closest('[aria-hidden=true]'))&&parseFloat(getComputedStyle(el).fontSize)>0){const s=getComputedStyle(el),ctm=svgText?el.getScreenCTM():null;texts.push({tag:el.tagName.toLowerCase(),cls:el.className&&typeof el.className==='string'?el.className:'',text:own.slice(0,40),fontPx:parseFloat(s.fontSize)*(ctm?Math.min(Math.abs(ctm.a),Math.abs(ctm.d)):1),color:hex(svgText?s.fill:s.color),ground:ground(el)});}
     if(el.matches('button,a[href],select,input:not([type=hidden]),summary,[role=button],[tabindex]:not([tabindex="-1"])')){
       // 隐藏的原生 checkbox 以其 label 作为触控目标
       const box=(el.matches('input[type=checkbox],input[type=radio]')&&el.labels&&el.labels[0])?el.labels[0].getBoundingClientRect():el.getBoundingClientRect();
@@ -47,6 +49,35 @@ function measureScreen(){
   return {texts,targets,overflowX:document.documentElement.scrollWidth>window.innerWidth};
 }
 
+// 在页面内收集画出的每个颜色:HTML 元素的文字、背景与边框色,SVG 形状的 fill 与 stroke,以及 #ink canvas 的像素。
+// canvas 的抗锯齿边缘会混出两种油墨之间的颜色,所以像素可以是调色板颜色,也可以落在两种调色板颜色的连线上
+function paletteScreen(palette){
+  const rgb=value=>{const m=value.match(/rgba?\(([^)]+)\)/);if(!m)return null;const p=m[1].split(/[ ,/]+/).filter(Boolean).map(Number);if(p.length===4&&p[3]===0)return null;return p.slice(0,3).map(Math.round);};
+  const hexOf=c=>'#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');
+  const inks=palette.map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
+  const exact=c=>inks.some(k=>k.every((v,i)=>Math.abs(v-c[i])<=1));
+  const blend=(c,tolerance)=>inks.some((a,i)=>inks.some((b,j)=>{if(j<=i)return false;const d=b.map((v,n)=>v-a[n]),span=d.reduce((s,v)=>s+v*v,0);const u=Math.max(0,Math.min(1,d.reduce((s,v,n)=>s+v*(c[n]-a[n]),0)/span));return a.every((v,n)=>Math.abs(v+u*d[n]-c[n])<=tolerance);}));
+  const off=[];
+  const visible=el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none';};
+  for(const el of document.body.querySelectorAll('*')){
+    if(!visible(el)||el.closest('defs,mask,clipPath'))continue;
+    const s=getComputedStyle(el),props=[];
+    if(el instanceof SVGElement){
+      if(el instanceof SVGGeometryElement||el instanceof SVGTextElement){props.push(['fill',s.fill],['stroke',s.stroke]);if(Number(s.opacity)<1||Number(s.fillOpacity)<1||Number(s.strokeOpacity)<1)off.push({where:el.tagName,prop:'opacity',value:`${s.opacity}/${s.fillOpacity}/${s.strokeOpacity}`});}
+    }else{
+      props.push(['color',s.color],['background-color',s.backgroundColor]);
+      for(const side of ['Top','Right','Bottom','Left'])if(parseFloat(s[`border${side}Width`])>0&&s[`border${side}Style`]!=='none')props.push([`border-${side.toLowerCase()}`,s[`border${side}Color`]]);
+    }
+    for(const[prop,value]of props){if(!value||value==='none'||value.startsWith('url('))continue;const c=rgb(value);if(c&&!exact(c))off.push({where:el.tagName+(el.id?'#'+el.id:''),prop,value:hexOf(c)});}
+  }
+  const canvas=document.querySelector('#ink');let pixels=0,blended=0;
+  if(canvas){const data=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;const foreign=new Map();
+    for(let i=0;i<data.length;i+=4){if(data[i+3]<128)continue;pixels++;const c=[data[i],data[i+1],data[i+2]];if(exact(c))continue;if(blend(c,data[i+3]===255?3:8)){blended++;continue;}const h=hexOf(c);foreign.set(h,(foreign.get(h)||0)+1);}
+    for(const[value,count]of foreign)off.push({where:'canvas#ink',prop:`pixels ${count}`,value});}
+  return {off,pixels,blended};
+}
+const PALETTE=['#E7E5DE','#FF4FA3','#00878F','#002A5B','#1C1C1C'];
+
 let currentPage;
 const failures=[];
 try{
@@ -54,11 +85,22 @@ try{
     const context=await browser.newContext({viewport,reducedMotion:'reduce'}),page=await context.newPage();currentPage=page;
     page.on('pageerror',e=>report.errors.push(e.message));await page.goto(`${origin}${mount}?lang=${locale}`,{waitUntil:'networkidle'});
     const screens=[];
-    const record=async name=>{const m=await page.evaluate(measureScreen);screens.push({name,...m});await page.screenshot({path:path.join(out,`${locale}-${viewport.width}x${viewport.height}-${name}.png`),fullPage:true});};
+    const record=async name=>{const m=await page.evaluate(measureScreen),palette=await page.evaluate(paletteScreen,PALETTE);screens.push({name,...m,palette});await page.screenshot({path:path.join(out,`${locale}-${viewport.width}x${viewport.height}-${name}.png`),fullPage:true});};
     // 路线与 words-browser.mjs 相同:三页各画一条能通过的线,运行,翻页,最后到花园页
     const routes=[[['ArrowUp',14],['ArrowRight',67],['ArrowDown',14]],[['ArrowRight',29],['ArrowDown',24],['ArrowLeft',29],['ArrowUp',24]],[['ArrowRight',68]]];
+    // 第一页先试一条走不到种子的线并运行,再画能通过的线:试过的路线必须以自己的虚线形状留在纸页上
+    const triedMark=()=>page.evaluate(()=>{const el=document.querySelector('#page-marks .tried-route');if(!el)return null;const s=getComputedStyle(el);return {stroke:s.stroke,width:s.strokeWidth,dash:s.strokeDasharray,effect:s.vectorEffect,length:el.getTotalLength()};});
+    const expectTried=async name=>{const mark=await triedMark();report.measurements.push({where:`${locale} ${viewport.width}x${viewport.height} ${name}`,triedRoute:mark});report.assertions++;if(!mark||mark.stroke!=='rgb(28, 28, 28)'||mark.width!=='2px'||mark.dash!=='6px, 4px'||mark.effect!=='non-scaling-stroke'||!(mark.length>0))failures.push(`${locale} ${viewport.width}x${viewport.height} ${name}: tried route mark ${JSON.stringify(mark)}`);};
     for(const [index,moves] of routes.entries()){
       await record(`folio-${index+1}`);
+      if(index===0){
+        await line(page,[['ArrowRight',20]]);await page.locator('[data-action=run]').click();await record('folio-1-tried-result');
+        // 画到一半时记录一次:笔尖一端是粉色网点
+        await page.locator('#ink').focus();for(let i=0;i<20;i++)await page.keyboard.press('ArrowLeft');await page.keyboard.press('Space');for(const[key,count]of moves)for(let i=0;i<count;i++)await page.keyboard.press(key);
+        await record('folio-1-drawing');await page.keyboard.press('Space');await record('folio-1-drawn');await expectTried('folio-1-drawn');
+        await page.locator('[data-action=run]').click();await record('folio-1-result');await expectTried('folio-1-result');
+        await page.locator('[data-action=next]').click();continue;
+      }
       await line(page,moves);await record(`folio-${index+1}-drawn`);
       await page.locator('[data-action=run]').click();await record(`folio-${index+1}-result`);
       await page.locator('[data-action=next]').click();
@@ -72,8 +114,8 @@ try{
       const dim=s.texts.filter(t=>!t.color||contrast(t.color,t.ground)<MIN_CONTRAST);
       const offPair=s.texts.filter(t=>!TEXT_PAIRS.some(([c,g])=>c===t.color&&g===t.ground));
       const smallestText=Math.min(...s.texts.map(t=>t.fontPx)),smallestTarget=Math.min(...s.targets.map(t=>Math.min(t.width,t.height)));
-      report.measurements.push({where,smallestText,smallestTarget,overflowX:s.overflowX,small,tiny,dim,offPair:offPair.map(t=>({text:t.text,color:t.color,ground:t.ground}))});
-      for(const [ok,label,items] of [[small.length===0,'text under 14 CSS px',small],[tiny.length===0,'target under 44 x 44 CSS px',tiny],[dim.length===0,'text contrast under 4.5 to 1',dim],[offPair.length===0,'text colour outside the text pairs',offPair],[!s.overflowX,'horizontal overflow',[]]]){
+      report.measurements.push({where,smallestText,smallestTarget,overflowX:s.overflowX,small,tiny,dim,offPair:offPair.map(t=>({text:t.text,color:t.color,ground:t.ground})),canvasPixels:s.palette.pixels,canvasBlendPixels:s.palette.blended,offPalette:s.palette.off});
+      for(const [ok,label,items] of [[s.palette.off.length===0,'colour outside the palette',s.palette.off],[small.length===0,'text under 14 CSS px',small],[tiny.length===0,'target under 44 x 44 CSS px',tiny],[dim.length===0,'text contrast under 4.5 to 1',dim],[offPair.length===0,'text colour outside the text pairs',offPair],[!s.overflowX,'horizontal overflow',[]]]){
         report.assertions++;if(!ok)failures.push(`${where}: ${label} (${items.length}) ${JSON.stringify(items.slice(0,3))}`);
       }
       report.cases.push({id:where,status:failures.some(f=>f.startsWith(where+':'))?'failed':'passed'});
