@@ -166,12 +166,36 @@ async function checkMute() {
   await context.close();
 }
 
+// 共用 air 这个 NoiseSynth 的四个事件在同一个 task 里连续触发,每轮之间只隔一帧;
+// 第一次可信手势(开始按钮)之后直接调用 TTB_SOUND.play,任何 page error 都算失败
+const BURST_ROUNDS = 40;
+async function checkBurst() {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: 'en-US' });
+  const { page, errors } = await open(context);
+  await page.locator('#startBtn').click();
+  const before = await page.evaluate(() => window.__sound.starts.length);
+  await page.evaluate(async (rounds) => {
+    const ids = ['encounter-open', 'fracture-lit', 'catastrophe', 'mina-crossing', 'encounter-open', 'fracture-lit'];
+    for (let r = 0; r < rounds; r++) {
+      for (const id of ids) window.TTB_SOUND.play(id, r % 2 === 0);
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    }
+  }, BURST_ROUNDS);
+  // PolySynth 用 setTimeout 安排之后的音符,等它们全部开始
+  await page.waitForTimeout(2500);
+  const sources = (await page.evaluate(() => window.__sound.starts.length)) - before;
+  const pass = sources > 0 && errors.length === 0;
+  report.cases.push({ id: 'sound-burst', rounds: BURST_ROUNDS, sources, errors, pass });
+  await context.close();
+}
+
 try {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   browser = await chromium.launch({ headless: true, ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}) });
   report.browser_version = browser.version();
   await checkRoute();
   await checkMute();
+  await checkBurst();
 } finally {
   if (browser) await browser.close();
   server.close();
@@ -179,6 +203,6 @@ try {
 }
 const failed = report.cases.filter((c) => !c.pass);
 for (const c of failed) console.error(JSON.stringify(c, null, 2));
-assert.equal(report.cases.length, 2);
+assert.equal(report.cases.length, 3);
 assert.deepEqual(failed.map((c) => c.id), []);
 console.log(`sound-browser: ${report.cases.length} cases passed; report ${path.join(evidence, 'report.json')}`);
