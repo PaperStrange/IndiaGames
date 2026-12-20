@@ -42,6 +42,30 @@ try{
     for(const part of ['ash','moth'])check(expected?m[part].started.length>=1:m[part].started.length===0,`TN-22 ${m.reducedMotion} ${part}: ${m[part].started.length} animations within 300 ms`);
     report.cases.push({id:`TN-22-${m.reducedMotion}`,status:'passed'});
   }
+  // TN-23:每个测试结果只在一个 live region 中出现;翻页后与花园页上 #save-status 不留前一页的结果
+  const announcements=[];
+  for(const remember of [false,true]){
+    const context=await browser.newContext({viewport:{width:1280,height:800},reducedMotion:'reduce'}),page=await context.newPage();currentPage=page;
+    page.on('pageerror',e=>report.errors.push(e.message));await page.goto(`${origin}${mount}?lang=en`,{waitUntil:'networkidle'});
+    if(remember)await page.locator('#save').click();
+    const sentences=[];
+    const regionsHolding=()=>page.evaluate(()=>{const sentence=document.querySelector('.result p').textContent;return{sentence,regions:[...document.querySelectorAll('[role=status],[aria-live]')].filter(el=>el.textContent.includes(sentence)).length};});
+    const tested=async step=>{await page.locator('[data-action=run]').click();const r=await regionsHolding();sentences.push(r.sentence);announcements.push({remember,step,...r});};
+    const lower=async step=>{const text=await page.locator('#save-status').textContent();announcements.push({remember,step,saveStatus:text,stale:sentences.filter(s=>text.includes(s))});};
+    await tested('water-dry');await keys(page,[['ArrowUp',14],['ArrowRight',67],['ArrowDown',14]]);await tested('water-ok');
+    await page.locator('[data-action=next]').click();await lower('turn-to-2');
+    await tested('ash-exposed');await keys(page,[['ArrowRight',29],['ArrowDown',24],['ArrowLeft',29],['ArrowUp',24]]);await tested('ash-ok');
+    await page.locator('[data-action=next]').click();await lower('turn-to-3');
+    await tested('moth-closed');await keys(page,[['ArrowRight',68]]);await tested('moth-ok');
+    await page.locator('[data-action=next]').click();await lower('garden');
+    await context.close();
+  }
+  console.log(JSON.stringify(announcements));
+  for(const a of announcements){
+    if(a.regions!==undefined)check(a.regions===1,`TN-23 ${a.remember?'remembered':'unsaved'} ${a.step}: result in ${a.regions} live regions`);
+    else check(a.stale.length===0,`TN-23 ${a.remember?'remembered':'unsaved'} ${a.step}: save status holds "${a.saveStatus}"`);
+  }
+  report.cases.push({id:'TN-23-unsaved',status:'passed'},{id:'TN-23-remembered',status:'passed'});
   check(report.errors.length===0,`Page errors: ${report.errors.join(';')}`);report.status='passed';
 }catch(error){report.status='failed';report.failure=String(error.stack||error);if(currentPage&&!currentPage.isClosed())await currentPage.screenshot({path:path.join(out,'failure.png'),fullPage:true}).catch(()=>{});throw error;}
 finally{report.finished_at=new Date().toISOString();await writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');await browser.close();await new Promise(resolve=>server.close(resolve));console.log(JSON.stringify({status:report.status,cases:report.cases.length,assertions:report.assertions,out}));}

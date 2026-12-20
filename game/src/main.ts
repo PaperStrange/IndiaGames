@@ -20,11 +20,14 @@ const t = (key: Key) => CATALOGS[locale][key];
 const esc = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
 const dynamic = (prefix: string): Key => (prefix + garden.page) as Key;
 const marks = () => garden.folios[garden.page].marks;
+// #save-status 只报告存档状态;测试结果与页面提示只在 .result 中出现
+const STORAGE_NOTICES: Key[] = ['saved', 'protected', 'unavailable', 'forgotten'];
+const storageStatus = () => STORAGE_NOTICES.includes(notice) ? t(notice) : '';
 function persist() { if (!saveEnabled) return; const status = saveGarden(storage, garden); notice = status; if (status !== 'saved') saveEnabled = false; if (status === 'protected') protectedSave = true; }
 function startCursor() { cursor = point(SCENARIOS[garden.page].start[0], SCENARIOS[garden.page].start[1]); }
 const btn = (action: string, key: Key, extra = '') => `<button type="button" data-action="${action}" ${extra}>${esc(t(key))}</button>`;
 function header() { return `<header><a class="wordmark" href="#" data-action="home"><span aria-hidden="true">◒</span>${esc(t('brand'))}</a><span class="edition">${esc(t('preview'))}</span><label class="language">${esc(t('language'))}<select id="language">${LOCALES.map(l => `<option value="${l}" ${locale === l ? 'selected' : ''}>${{ en: 'English', ja: '日本語', 'zh-Hans': '简体中文' }[l]}</option>`).join('')}</select></label></header>`; }
-function footer() { return `<footer><details><summary>${esc(t('hints'))}</summary><p>${esc(t(dynamic('rule')))}</p><p>${esc(t('pointer'))}</p><p>${esc(t('origin'))}</p></details><div class="preferences"><label><input type="checkbox" id="save" ${saveEnabled ? 'checked' : ''} ${protectedSave ? 'disabled' : ''}>${esc(t('save'))}</label><label><input type="checkbox" id="motion" ${reduceMotion ? 'checked' : ''}>${esc(t('motion'))}</label></div><p class="fine">${esc(t('saveHint'))}</p><p id="save-status" role="status">${esc(t(notice))}</p>${btn('forget', 'forget', 'class="text-button"')}<p class="fine draft">${esc(t('draft'))}</p></footer>`; }
+function footer() { return `<footer><details><summary>${esc(t('hints'))}</summary><p>${esc(t(dynamic('rule')))}</p><p>${esc(t('pointer'))}</p><p>${esc(t('origin'))}</p></details><div class="preferences"><label><input type="checkbox" id="save" ${saveEnabled ? 'checked' : ''} ${protectedSave ? 'disabled' : ''}>${esc(t('save'))}</label><label><input type="checkbox" id="motion" ${reduceMotion ? 'checked' : ''}>${esc(t('motion'))}</label></div><p class="fine">${esc(t('saveHint'))}</p><p id="save-status" role="status">${esc(storageStatus())}</p>${btn('forget', 'forget', 'class="text-button"')}<p class="fine draft">${esc(t('draft'))}</p></footer>`; }
 function plant(x: number, y: number, big: boolean, bloom = false) { return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="11" rx="25" ry="8" fill="#b9ac8a" opacity=".35"/><path d="M0 9Q-5 -14 0 -29" fill="none" stroke="#496d51" stroke-width="4"/><path d="M-2 -9Q-33 -35 -25 -8Q-11 1 -2 -9M0 -20Q27 -44 24 -19Q14 -6 0 -20" fill="#6d9568"/>${big ? '<path d="M-1 -24Q-19 -58 -34 -45Q-39 -25 -1 -24M0 -33Q27 -67 40 -43Q30 -25 0 -33" fill="#466e54"/>' : ''}${bloom ? '<g transform="translate(0 -42)" fill="#e5ab60"><ellipse rx="9" ry="19"/><ellipse rx="9" ry="19" transform="rotate(60)"/><ellipse rx="9" ry="19" transform="rotate(120)"/><circle r="6" fill="#78533f"/></g>' : ''}</g>`; }
 function moth(x: number, y: number) { return `<g transform="translate(${x} ${y})"><path d="M0 0Q-38 -36 -33 0Q-20 25 0 3M0 0Q38 -36 33 0Q20 25 0 3" fill="#d1ad70" stroke="#8b6a4e" stroke-width="2"/><path d="M0 -10V15M0 -8L-8 -18M0 -8L8 -18" fill="none" stroke="#5b5148" stroke-width="3"/></g>`; }
 function scene() {
@@ -90,7 +93,7 @@ function refreshCommittedState() {
   const icon = document.querySelector('.result-icon'); if (icon) icon.textContent = '↳';
   const undo = document.querySelector<HTMLButtonElement>('[data-action=undo]'); if (undo) undo.disabled = !marks().length;
   const count = document.querySelector('.page-actions > span'); if (count) count.textContent = `${marks().length} ${t('markCount')}`;
-  const status = document.querySelector('#save-status'); if (status) status.textContent = t(notice);
+  const status = document.querySelector('#save-status'); if (status) status.textContent = storageStatus();
   const save = document.querySelector<HTMLInputElement>('#save'); if (save) { save.checked = saveEnabled; save.disabled = protectedSave; }
   const message = document.querySelector('.result p'); if (message) message.textContent = t((notice === 'limit' || notice === 'strokeLimit') ? notice : 'revised');
   const row = document.querySelector<HTMLElement>('.result'); if (row) row.dataset.result = 'ready';
@@ -122,7 +125,7 @@ function bindCanvas() {
   });
   canvas.addEventListener('blur', () => { if (keyboardDown) { finishMark(); refreshCommittedState(); } });
 }
-function run(revealFocus = false) { finishMark(); result = evaluate(garden.page, marks()); if (!saveEnabled) notice = result.reason; if (result.ok) garden.unlocked = Math.min(2, Math.max(garden.unlocked, garden.page + 1)); persist(); freshResult = true; render('[data-action="run"]', revealFocus); freshResult = false; }
+function run(revealFocus = false) { finishMark(); result = evaluate(garden.page, marks()); if (result.ok) garden.unlocked = Math.min(2, Math.max(garden.unlocked, garden.page + 1)); persist(); freshResult = true; render('[data-action="run"]', revealFocus); freshResult = false; }
 document.addEventListener('click', event => {
   const target = (event.target as Element).closest<HTMLElement>('[data-action],[data-page]'); if (!target || target.hasAttribute('disabled')) return;
   event.preventDefault(); finishMark();
