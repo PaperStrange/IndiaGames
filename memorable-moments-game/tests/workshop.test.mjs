@@ -55,6 +55,14 @@ test('moving or replacing either contribution invalidates the tested agreement b
   }
 });
 
+test('tested places stay tried across a move until either object is replaced', () => {
+  const moved = arrange(testAssembly(arrange(pair(),'beside')),'under');
+  assert.deepEqual(moved.triedPlaces,['beside']);
+  assert.deepEqual(testAssembly(arrange(testAssembly(moved),'beside')).triedPlaces,['beside','under']);
+  assert.deepEqual(contribute(editObject(moved,1),'a ribbon').triedPlaces,['beside'],'saving the same object keeps the invention');
+  assert.deepEqual(contribute(editObject(moved,0),'a new object').triedPlaces,[]);
+});
+
 test('finished keepsake can be revised without discarding either private memory', () => {
   const state = {...pair(), arrangement:'beside', tested:true, assemblyReturn:'keepsake',lines:['A private detail','B private detail']};
   const sealed = sealAssembly(state);

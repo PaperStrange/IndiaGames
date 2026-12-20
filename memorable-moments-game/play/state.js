@@ -1,7 +1,8 @@
 // State-owned: no browser or DOM access. The renderer must expose only what the current step needs.
 import { scenesFor } from './content.js';
 import { message, graphemes, limitText, fontStack } from './locales.js';
-export function fresh() { return { step: 'home', mode: 'pair', sceneIndex: 0, answers: [null, null], lines: ['', ''], choice: null, guess: null, objects: ['', ''], arrangement: null, tested: false, assembled: false, editing: false }; }
+// triedPlaces:当前这对物件已测试过的 ARRANGEMENTS 位置,按首次测试顺序排列;任何一件物件换成别的文字即清空
+export function fresh() { return { step: 'home', mode: 'pair', sceneIndex: 0, answers: [null, null], lines: ['', ''], choice: null, guess: null, objects: ['', ''], arrangement: null, tested: false, triedPlaces: [], assembled: false, editing: false }; }
 export function sceneOf(state, locale = 'en') { return scenesFor(locale)[state.sceneIndex]; }
 export function begin(state, mode) { return { ...fresh(), mode, step: 'scene', sceneIndex: state.sceneIndex }; }
 export const ARRANGEMENTS = Object.freeze(['over', 'beside', 'under']);
@@ -11,7 +12,8 @@ export function contribute(state, value) {
   if (!text) return state;
   const person = state.step === 'build-a' ? 0 : 1;
   const objects = [...state.objects]; objects[person] = text;
-  return { ...state, objects, tested: false, assembled: false, editing: false, step: state.editing || person === 1 ? 'assemble' : 'pass-build-b' };
+  const triedPlaces = text === state.objects[person] ? state.triedPlaces : [];
+  return { ...state, objects, tested: false, triedPlaces, assembled: false, editing: false, step: state.editing || person === 1 ? 'assemble' : 'pass-build-b' };
 }
 export function arrange(state, position) {
   if (state.step !== 'assemble' || !state.objects.every(Boolean) || !ARRANGEMENTS.includes(position)) return state;
@@ -20,7 +22,8 @@ export function arrange(state, position) {
 }
 export function testAssembly(state) {
   if (state.step !== 'assemble' || !state.objects.every(Boolean) || !ARRANGEMENTS.includes(state.arrangement)) return state;
-  return { ...state, tested: true };
+  const triedPlaces = state.triedPlaces.includes(state.arrangement) ? state.triedPlaces : [...state.triedPlaces, state.arrangement];
+  return { ...state, tested: true, triedPlaces };
 }
 export function sealAssembly(state) {
   if (state.step !== 'assemble' || !state.tested || !state.objects.every(Boolean) || !ARRANGEMENTS.includes(state.arrangement)) return state;

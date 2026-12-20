@@ -8,10 +8,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH);
 const target = new URL(process.env.PLAY_URL);
 assert.equal(target.protocol, 'http:', 'Use a supported HTTP artifact');
 const out = path.resolve(process.env.EVIDENCE_DIR); await mkdir(out);
-const report = { started_at:new Date().toISOString(), method:'Automated demo QA of the floors of card A-4 and the look small-hours-c on the 13 screens of the route and the about dialog, three viewports, three languages, real mouse events. Viewport emulation is emulation; the owner judges the look.', measurements:[], cases:[], checks:0, errors:[] };
+const report = { started_at:new Date().toISOString(), method:'Automated demo QA of the floors of card A-4 and the look small-hours-c on the 13 screens of the route, the about dialog and the arranging screen after a move, three viewports, three languages, real mouse events. Viewport emulation is emulation; the owner judges the look.', measurements:[], cases:[], checks:0, errors:[] };
 const BROWSER_LANGUAGE = { en:'en-US', ja:'ja-JP', 'zh-Hans':'zh-CN' };
 const VIEWPORTS = [{width:390,height:844},{width:844,height:390},{width:1280,height:800}];
-// 与 words-browser.mjs 相同的 13 个画面,另加开场页上打开的说明对话框
+// 与 words-browser.mjs 相同的 13 个画面,另加开场页上打开的说明对话框和测试后移动木偶的工作台
 const ROUTE = [
   ['00-about', ['@about-open']],
   ['01-opening', ['@about-close']],
@@ -21,7 +21,8 @@ const ROUTE = [
   ['05-person-b-object', ['ready-build-b']],
   ['06-arrange', ['example-object', 'contribute']],
   ['07-arrange-tested', ['@beside', 'test-invention']],
-  ['08-act-it-out', ['seal-invention']],
+  ['07b-arrange-moved', ['@under']],
+  ['08-act-it-out', ['@beside', 'test-invention', 'seal-invention']],
   ['09-curtain-a', ['write']],
   ['10-detail-a', ['ready-write-a']],
   ['11-curtain-b', ['seal-line']],
@@ -66,7 +67,7 @@ try {
     page.on('pageerror', error => report.errors.push({type:'pageerror', message:error.message}));
     await page.goto(target.href);
     for (const [name, actions] of ROUTE) {
-      const selectors = {'@beside':'.drop-spot[data-position="beside"]', '@about-open':'#about-button', '@about-close':'#about .close'};
+      const selectors = {'@beside':'.drop-spot[data-position="beside"]', '@under':'.drop-spot[data-position="under"]', '@about-open':'#about-button', '@about-close':'#about .close'};
       for (const action of actions) await page.locator(selectors[action] ?? `[data-action="${action}"]`).click();
       const s = await page.evaluate(measureScreen);
       await page.screenshot({path:path.join(out, `${locale}-${viewport.width}x${viewport.height}-${name}.png`), fullPage:true});
@@ -85,7 +86,9 @@ try {
       check(!s.overflowX, `${where}: horizontal overflow`);
       if (name === '06-arrange') check(s.spots.length === 3 && s.spots.every(p => p.untried && p.mark && p.borderStyle === 'dashed'), `${where}: every open place carries the untried mark ${JSON.stringify(s.spots)}`);
       if (name === '07-arrange-tested') check(s.spots.length === 3 && s.spots.every(p => p.untried === (p.position !== 'beside') && p.mark && p.borderStyle === (p.untried ? 'dashed' : 'solid')), `${where}: only the tested place loses the untried mark ${JSON.stringify(s.spots)}`);
-      if (['06-arrange', '07-arrange-tested'].includes(name)) check(s.rods.length === 2 && s.rods.every(Boolean), `${where}: each object puppet hangs on a rod ${JSON.stringify(s.rods)}`);
+      // 测试过的位置在木偶移走后仍保持“已试”:实心圆环、实线框
+      if (name === '07b-arrange-moved') check(s.spots.length === 3 && s.spots.every(p => p.untried === (p.position !== 'beside') && p.mark && p.borderStyle === (p.untried ? 'dashed' : 'solid')), `${where}: a place tested before a move keeps its tried mark ${JSON.stringify(s.spots)}`);
+      if (['06-arrange', '07-arrange-tested', '07b-arrange-moved'].includes(name)) check(s.rods.length === 2 && s.rods.every(Boolean), `${where}: each object puppet hangs on a rod ${JSON.stringify(s.rods)}`);
       report.cases.push({id:where, status:failures.length === before ? 'passed' : 'failed'});
     }
     await context.close();
