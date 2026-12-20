@@ -21,7 +21,10 @@ export const PLAYER_LOOKS = [
   { normal: 'player', dash: 'player-dash' },
 ];
 
-export const TEXT_COLORS = { main: '#f4f1de', dim: '#9aa0b4', accent: '#ffd166', danger: '#ef476f' };
+export const TEXT_COLORS = { main: '#f4f1de', dim: '#9aa0b4', accent: '#ffd166', danger: '#ef476f', onAccent: '#0d0f14' };
+
+// 可以选择的按钮：选中的一个用强调色填满，其余的用暗色底
+export const CHOICE_COLORS = { chosen: '#ffd166', other: '#262b3a' };
 
 // 文字与触摸目标的尺寸下限，单位是 world 像素。
 // 在 844×390 的横屏手机上 canvas 缩放到 0.54 倍：smallestText 显示为 15 CSS 像素，touchTarget 显示为 47 CSS 像素。

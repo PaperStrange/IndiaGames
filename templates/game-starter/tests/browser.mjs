@@ -251,8 +251,8 @@ async function checkLandscapePhoneLayout(phone, locale) {
     return layout;
   };
 
-  // 标题画面的触摸目标是语言控件与静音控件，play scene 的是暂停控件与静音控件，暂停与结算画面的是静音控件
-  await measure('title', 'title', 2);
+  // 标题画面的触摸目标是两个 mode 按钮、语言控件与静音控件，play scene 的是暂停控件与静音控件，暂停与结算画面的是静音控件
+  await measure('title', 'title', 4);
   await touch.tap(WORLD.width / 2, WORLD.height / 2);
   await waitForScene(sizePage, 'play');
   await measure('play', 'play', 2);
@@ -338,6 +338,70 @@ const startEffectRecording = (target, counter, milliseconds, playerIndex = 0) =>
   );
 
 const finishEffectRecording = (target) => target.evaluate(() => window.effectRecording);
+
+// 逐帧记录每个玩家的位置，持续 milliseconds 毫秒；安装完成之后返回，用 finishMotionRecording 取回记录
+const startMotionRecording = (target, milliseconds) =>
+  target.evaluate((duration) => {
+    window.motionRecording = new Promise((resolve) => {
+      const scene = window.game.scene.getScene('play');
+      const stopAt = performance.now() + duration;
+      const frames = [];
+      const step = () => {
+        frames.push(scene.playerSprites.map((sprite) => ({ x: sprite.x, y: sprite.y })));
+        if (performance.now() >= stopAt) resolve(frames);
+        else requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }, milliseconds);
+
+const finishMotionRecording = (target) => target.evaluate(() => window.motionRecording);
+
+// 两个玩家在同一帧里各自朝自己的方向移动的帧数。directions[index] 是 { x, y }，分量为 -1、0 或 1
+function countFramesMovingApart(frames, directions) {
+  let count = 0;
+  for (let index = 1; index < frames.length; index += 1) {
+    const together = directions.every((direction, player) => {
+      const dx = frames[index][player].x - frames[index - 1][player].x;
+      const dy = frames[index][player].y - frames[index - 1][player].y;
+      return dx * direction.x + dy * direction.y > 0;
+    });
+    if (together) count += 1;
+  }
+  return count;
+}
+
+// 按住 keys 里的全部按键 milliseconds 毫秒，返回这段时间的逐帧记录
+async function holdKeysAndRecord(page, target, keys, milliseconds) {
+  await startMotionRecording(target, milliseconds + 100);
+  for (const key of keys) await page.keyboard.down(key);
+  await page.waitForTimeout(milliseconds);
+  for (const key of keys) await page.keyboard.up(key);
+  return finishMotionRecording(target);
+}
+
+// 标题画面上 mode 按钮中心的 world 坐标
+const readModeButtonCenter = (target, mode) =>
+  target.evaluate((key) => {
+    const center = window.game.scene.getScene('title').modeButtons[key].getCenter();
+    return { x: center.x, y: center.y };
+  }, mode);
+
+const readTitleMode = (target) => target.evaluate(() => window.game.scene.getScene('title').mode);
+
+// 两个玩家各自的 dash 键：按下一个玩家的键，只有这个玩家 dash
+async function assertOwnDashKeys(page, target, label) {
+  for (const [index, key] of [[0, 'Space'], [1, 'Enter']]) {
+    await waitForDashReady(target, 0);
+    await waitForDashReady(target, 1);
+    const before = await readRound(target);
+    await page.keyboard.press(key);
+    await waitForDashCount(target, before.state.players[index].dashes + 1, index);
+    const after = await readRound(target);
+    const other = 1 - index;
+    assert.equal(after.state.players[other].dashes, before.state.players[other].dashes, `${label}: ${key} dashes only player ${index + 1}`);
+  }
+}
 
 // 减少动态效果时，记录下来的每一帧都必须没有粒子、没有 tween、player 不缩放，每个效果从出现到消失都停在原处
 function assertStillEffects(frames, label, expectedKinds) {
@@ -467,8 +531,16 @@ try {
   const titleTweens = (await readSceneMotion(page, 'title')).tweens;
   assert.ok(titleTweens > 0, 'by default the start prompt on the title screen blinks');
 
+  assert.equal(await readTitleMode(page), 'solo', 'one player is the default mode');
+  await page.keyboard.press('Digit2');
+  assert.equal(await readTitleMode(page), 'duo', 'the key 2 chooses two players');
+  await page.keyboard.press('Digit1');
+  assert.equal(await readTitleMode(page), 'solo', 'the key 1 chooses one player');
+  passed('one player is the default, the key 2 chooses two players and the key 1 one player');
+
   await page.keyboard.press('Space');
   await waitForScene(page, 'play');
+  assert.equal((await readRound(page)).state.players.length, 1, 'the round has one player');
   passed('Space starts a round');
 
   await waitForMuteTexture(page, 'play', 'sound-off');
@@ -547,6 +619,33 @@ try {
   passed('Space on the result screen starts the next round');
   await page.close();
 
+  // ---------- 桌面：两个玩家，键盘 ----------
+  const duoPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  watch(duoPage, 'two players, keyboard');
+  await duoPage.goto(`${baseUrl}?seed=7&lang=en`);
+  await waitForScene(duoPage, 'title');
+  await duoPage.keyboard.press('Digit2');
+  await duoPage.keyboard.press('Space');
+  await waitForScene(duoPage, 'play');
+  const duoStart = await readRound(duoPage);
+  assert.equal(duoStart.state.mode, 'duo');
+  assert.equal(duoStart.state.players.length, 2, 'the round has two players');
+  assert.ok(duoStart.sprites[0].x < WORLD.width / 2 && duoStart.sprites[1].x > WORLD.width / 2, 'player 1 starts left, player 2 right');
+
+  const apartFrames = await holdKeysAndRecord(duoPage, duoPage, ['KeyD', 'ArrowLeft'], 400);
+  const apartCount = countFramesMovingApart(apartFrames, [{ x: 1, y: 0 }, { x: -1, y: 0 }]);
+  const verticalFrames = await holdKeysAndRecord(duoPage, duoPage, ['KeyW', 'ArrowDown'], 400);
+  const verticalCount = countFramesMovingApart(verticalFrames, [{ x: 0, y: -1 }, { x: 0, y: 1 }]);
+  assert.ok(apartCount >= 10, `D and ArrowLeft held together move both players in the same frames (${apartCount} frames)`);
+  assert.ok(verticalCount >= 10, `W and ArrowDown held together move both players in the same frames (${verticalCount} frames)`);
+  passed(
+    `with two players, D + ArrowLeft move player 1 right and player 2 left in ${apartCount} of ${apartFrames.length} frames, W + ArrowDown move them up and down in ${verticalCount} of ${verticalFrames.length} frames`,
+  );
+
+  await assertOwnDashKeys(duoPage, duoPage, 'two players');
+  passed('with two players, Space dashes only player 1 and Enter only player 2');
+  await duoPage.close();
+
   // ---------- 桌面：游戏嵌入别的页面的 frame，键盘与鼠标 ----------
   for (const [variant, frameAttributes] of Object.entries(FRAME_VARIANTS)) {
     const host = await browser.newPage({ viewport: { width: 1280, height: 720 } });
@@ -599,6 +698,36 @@ try {
     await host.mouse.click(clickPoint.x, clickPoint.y);
     await waitForDashCount(frame, afterRelease.state.players[0].dashes + 1);
     passed(`in a ${variant} frame a held mouse button steers (${steerTravel} world px), a drag selects no text and a quick click dashes`);
+    await host.close();
+  }
+
+  // ---------- 桌面：两个玩家，游戏嵌入别的页面的 frame ----------
+  for (const [variant, frameAttributes] of Object.entries(FRAME_VARIANTS)) {
+    const host = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    watch(host, `${variant} frame, two players`);
+    await host.setContent(hostPage(frameAttributes));
+    const frame = host.frame({ name: 'game' });
+    await waitForScene(frame, 'title');
+    assert.equal(await frame.evaluate(() => document.hasFocus()), false, `${variant} frame: no focus before the player acts`);
+
+    // 第一次点击落在 "2 players" 按钮上：它选择两个玩家，同时让 frame 得到键盘焦点
+    const canvasBox = await frame.locator('canvas').boundingBox();
+    const duoButton = await readModeButtonCenter(frame, 'duo');
+    const buttonPoint = toPagePoint(canvasBox, duoButton.x, duoButton.y);
+    await host.mouse.click(buttonPoint.x, buttonPoint.y);
+    assert.equal(await readTitleMode(frame), 'duo', `${variant} frame: a click on the button chooses two players`);
+    assert.equal(await frame.evaluate(() => document.hasFocus()), true, `${variant} frame: the first click gives the frame keyboard focus`);
+    await host.keyboard.press('Space');
+    await waitForScene(frame, 'play');
+
+    const frames = await holdKeysAndRecord(host, frame, ['KeyD', 'ArrowLeft'], 400);
+    const together = countFramesMovingApart(frames, [{ x: 1, y: 0 }, { x: -1, y: 0 }]);
+    const travel = frames.at(-1).map((point, index) => Math.round(Math.abs(point.x - frames[0][index].x)));
+    assert.ok(together >= 10, `${variant} frame: D and ArrowLeft move both players in the same frames (${together} frames)`);
+    await assertOwnDashKeys(host, frame, `${variant} frame`);
+    passed(
+      `in a ${variant} frame with two players the first click gives keyboard focus: D moves player 1 ${travel[0]} and ArrowLeft player 2 ${travel[1]} world px, together in ${together} frames, and Space and Enter dash each player`,
+    );
     await host.close();
   }
 

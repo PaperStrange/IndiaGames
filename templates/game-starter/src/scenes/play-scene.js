@@ -1,6 +1,14 @@
 import * as Phaser from 'phaser';
 import { PLAYER_LOOKS, SIZES, TEXT_COLORS, textStyle } from '../art.js';
-import { addMuteControl, CONTROL_POSITIONS, makeTouchTarget, onKeyPress } from '../controls.js';
+import {
+  addMuteControl,
+  CONTROL_POSITIONS,
+  DUO_KEYS,
+  makeTouchTarget,
+  onCodePress,
+  onKeyPress,
+  trackHeldCodes,
+} from '../controls.js';
 import { t } from '../i18n.js';
 import { prefersReducedMotion } from '../motion.js';
 import {
@@ -123,16 +131,24 @@ export class PlayScene extends Phaser.Scene {
     return { scoreText, comboText, hearts, parts: [mark, scoreText, comboText] };
   }
 
+  // 一个玩家时方向键与 W A S D 都操作这个玩家；两个玩家时每个玩家用 DUO_KEYS 里自己的一组键
   createInput() {
     this.cursors = this.input.keyboard.createCursorKeys();
     this.keys = this.input.keyboard.addKeys('W,A,S,D');
-    onKeyPress(this, 'SPACE', () => this.dash(0));
+    if (this.state.players.length === 1) {
+      onKeyPress(this, 'SPACE', () => this.dash(0));
+    } else {
+      this.heldCodes = trackHeldCodes(this);
+      DUO_KEYS.forEach((keys, index) => onCodePress(this, keys.dash, () => this.dash(index)));
+    }
     onKeyPress(this, 'P', () => this.pauseRound());
     this.input.on('pointerdown', (pointer, currentlyOver) => this.onPointerDown(pointer, currentlyOver));
     this.input.on('pointerup', (pointer) => this.onPointerUp(pointer));
     // gamepad 的 0 号按钮是 A（Xbox）或 ×（PlayStation）
     this.input.gamepad.on('down', (pad, button) => {
-      if (button.index === 0) this.dash(0);
+      // 两个玩家时 0 号 gamepad 属于玩家 1，1 号属于玩家 2
+      const index = this.state.players.length === 1 ? 0 : pad.index;
+      if (button.index === 0 && index < this.state.players.length) this.dash(index);
     });
   }
 
@@ -161,11 +177,7 @@ export class PlayScene extends Phaser.Scene {
 
   // 把玩家 index 的键盘、gamepad 摇杆、转向 pointer 合成一个长度不超过 1 的移动向量
   readMove(index) {
-    const { cursors, keys } = this;
-    const move = new Phaser.Math.Vector2(
-      (cursors.right.isDown || keys.D.isDown ? 1 : 0) - (cursors.left.isDown || keys.A.isDown ? 1 : 0),
-      (cursors.down.isDown || keys.S.isDown ? 1 : 0) - (cursors.up.isDown || keys.W.isDown ? 1 : 0),
-    );
+    const move = this.state.players.length === 1 ? this.readSoloKeys() : this.readDuoKeys(index);
     const pad = this.input.gamepad.getPad(index);
     if (pad && pad.leftStick.length() > TUNING.input.stickDeadZone) move.add(pad.leftStick);
     const steerPointer = this.steerPointers[index];
@@ -175,6 +187,20 @@ export class PlayScene extends Phaser.Scene {
       if (toPointer.length() > TUNING.input.steerDeadZone) move.add(toPointer.normalize());
     }
     return move.limit(1);
+  }
+
+  readSoloKeys() {
+    const { cursors, keys } = this;
+    return new Phaser.Math.Vector2(
+      (cursors.right.isDown || keys.D.isDown ? 1 : 0) - (cursors.left.isDown || keys.A.isDown ? 1 : 0),
+      (cursors.down.isDown || keys.S.isDown ? 1 : 0) - (cursors.up.isDown || keys.W.isDown ? 1 : 0),
+    );
+  }
+
+  readDuoKeys(index) {
+    const keys = DUO_KEYS[index];
+    const held = (code) => (this.heldCodes.has(code) ? 1 : 0);
+    return new Phaser.Math.Vector2(held(keys.right) - held(keys.left), held(keys.down) - held(keys.up));
   }
 
   update(time, delta) {
