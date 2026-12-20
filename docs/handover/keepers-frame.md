@@ -1,5 +1,43 @@
 # Vivid — standalone next-agent handover prompt
 
+## Polish sprint version 0.4.0 · December 20, 2026
+
+Development 0.4.0 holds the polish sprint cards KF-39 to KF-47 and KF-50 (`docs/polish-sprint-2026-12-16/CARDS.md`), KF-48 repaired in part, the Daymark look `keepers-frame-a` for both stories and a Tone.js sound for marks, signals and their outcomes, placements and the room opening, with a mute control in "Reading & motion". KF-48: in headless Chromium with software WebGL the longest frame gap after opening Iona went from 233 and 267 ms to between 50 and 150 ms; `touch-browser` asserts 200 ms and no "GPU stall due to ReadPixels" warning, and the 50 ms target stays open for a physical GPU. KF-49 is open: it waits on a fluent reader's choice of the form of the names Iona and Mara in ja and zh-Hans. Not an official release. KF-38 stays active.
+
+| Item | Identity |
+|---|---|
+| Source commit | `3cf08c73df2678de3935505f13e9a33b477fc931` on `vivid-2.5d-photo-game` |
+| Export | `development/keepers-frame/0.4.0/`: 16 files, 1713285 bytes |
+| Inventory SHA-256 | `9117cf210863e0d7318cf03b634b5bc8cb55da75b96f25ba68ad3fbf50136d58` |
+| Build manifest | [`docs/polish-sprint-2026-12-16/builds/keepers-frame-0.4.0.json`](../polish-sprint-2026-12-16/builds/keepers-frame-0.4.0.json) |
+| Version | `version` in `play/package.json` and both version fields of `play/package-lock.json`; Vite writes it into the badge "Work in progress · 0.4.0", and `scripts/check-build-version.mjs` checks the badge against the package |
+| Listening list | `SOUNDS` in `play/src/sounds.js`: for each sound id, the event and what to listen for; `MASTER_DB` (-10) in the same file sets the master volume |
+| Look record | `play/docs/LOOK-KF-50.md` |
+| New string ids | `ui.room.putDown`, `ui.room.pickFirst`, `ui.room.selected`, `ui.room.already` (Mara catalogs in `play/src/stories/mara/catalogs.js`) and `mute` (`play/src/i18n/ui.js`); `settingsHint` is reworded to name the sounds and the mute control. Every ja and zh-Hans line is an agent draft awaiting a fluent reader |
+| Local storage | the mute choice under `vivid:sound` |
+| Open for the publication pull request | `third-party-notices.txt` names three 0.186.1 and vite 8.3.4; Tone.js 15.1.22, bundled in `assets/index-*.js`, has no entry and its licence text is not in the export |
+
+Commands as run, from `vivid-2.5d-photo-game/play` of a checkout of the source commit with Node 22, `CHROMIUM_PATH` set to the Playwright Chromium (`node -e "console.log(require('/opt/node-tools/node_modules/playwright').chromium.executablePath())"`) and `TMPDIR` set to a new folder under `.scratch/`:
+
+```sh
+npm ci
+npm test
+npm run build
+node --test scripts/check-build-version.test.mjs
+npx vite preview --host 127.0.0.1 --port 8112 --strictPort    # for the first three suites
+GAME_URL=http://127.0.0.1:8112/ EVIDENCE_DIR=<new folder> node test/iteration-browser.mjs
+GAME_URL=http://127.0.0.1:8112/ EVIDENCE_DIR=<new folder> node test/tableau-browser.mjs
+BASE_URL=http://127.0.0.1:8112/ EDGE_EVIDENCE_DIR=<new folder> node test/app-edge-browser.mjs
+<EVIDENCE_VARIABLE>=<new folder> node test/<suite>
+cp -R dist/. <main checkout>/development/keepers-frame/0.4.0/
+python3 scripts/write-build-manifest.py --build development/keepers-frame/0.4.0 --game keepers-frame --version 0.4.0 --source-commit 3cf08c73df2678de3935505f13e9a33b477fc931 --output docs/polish-sprint-2026-12-16/builds/keepers-frame-0.4.0.json
+STAGE_BUILD=<main checkout>/development/keepers-frame/0.4.0 STAGE_EVIDENCE=<new folder> node test/stage-layout-browser.mjs
+```
+
+`<suite>` and its variable are `feedback-browser.mjs` (`FEEDBACK_EVIDENCE`), `first-minute-browser.mjs` (`FIRST_MINUTE_EVIDENCE`), `locale-browser.mjs` (`VIVID_QA_ROOT`), `mara-layout-browser.mjs` (`MARA_EVIDENCE`), `stage-layout-browser.mjs` (`STAGE_EVIDENCE`), `touch-browser.mjs` (`TOUCH_EVIDENCE`), `sound-browser.mjs` (`SOUND_EVIDENCE`) and `look-browser.mjs` (`LOOK_EVIDENCE`). `check-build-version.test.mjs` copies `dist/index.html`, so it runs after `npm run build`. The last two commands run in the main checkout; the last one serves the export from `/IndiaGames/development/keepers-frame/0.4.0/`. On the source commit: 77 unit tests and 7 version guards passed; the build badge read 0.4.0; every browser suite passed (iteration 16 observations, tableau 3 cases, app edge 10, feedback 12, first minute 6, locale 13, Mara layout, stage layout 18, touch 20, sound 6, look 391); `stage-layout-browser` also passed its 18 cases on the export served from its sub-path. Evidence class: automated demo QA in Chromium on emulated sizes; no person played, listened or looked.
+
+**Next:** add the Tone.js notice to `play/public/third-party-notices.txt` on `vivid-2.5d-photo-game` before the export is published; independent review of the export and the pull request that publishes it; after the merge, read the Pages URL back. For people: the owner's ear on the listening list, the owner's eye on the Daymark look and the motion, a fluent reader for the new ja and zh-Hans lines and for KF-49, a person with a screen reader, a physical phone and a physical GPU for KF-48, and KF-36's fresh human observations.
+
 ## Current handoff — distinct worlds, December 3
 
 **[Revised visual study](https://paperstrange.github.io/IndiaGames/design-studies/visual-identity-2026-12-03/keepers-frame/):** atmospheric layered light, with separate Iona and Mara scenes. Six scripted states with draft en/ja/zh-Hans; Vivid includes both stories. This is a study, not a new game version: the playable0.3.1 runtime is unchanged. The earlier two-direction gallery remains immutable.
