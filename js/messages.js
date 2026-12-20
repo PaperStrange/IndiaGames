@@ -220,6 +220,7 @@ window.TTB_UI_MESSAGES = [
   "Skip mastered scene · Spend 1 Momentum",
   "Skip scenes you have mastered.",
   "Spent 1 Momentum to skip the mastered {place} scene.",
+  "Start at Bell Square: help Mina, the youngest flower seller, hide her damaged crate from Inspector Brann.",
   "Step into Bellweather",
   "That borrowed minute is unavailable. Choose an ordinary visit.",
   "The 13th Bell",

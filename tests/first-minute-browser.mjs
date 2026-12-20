@@ -138,6 +138,44 @@ async function checkMapTargets(mode, viewportName, locale) {
   await context.close();
 }
 
+// 开场对话框里没有被遮住的文字：文字节点的每一行都落在卡片可见区域和视口之内，而且中心点上没有别的元素
+async function uncoveredDialogText(page) {
+  return page.locator('#startModal .event-card').evaluate((card) => {
+    const visible = card.getBoundingClientRect();
+    const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+    const parts = [];
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.textContent.trim() || !node.parentElement.checkVisibility()) continue;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const lines = [...range.getClientRects()].filter((r) => r.width > 0);
+      const shown = lines.length > 0 && lines.every((r) => {
+        const top = Math.max(visible.top, 0), bottom = Math.min(visible.bottom, innerHeight);
+        if (r.top < top || r.bottom > bottom || r.left < visible.left || r.right > visible.right) return false;
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return !!hit && node.parentElement.contains(hit);
+      });
+      if (shown) parts.push(node.textContent.trim());
+    }
+    return parts.join(' ');
+  });
+}
+
+// TB-34：Original 开场对话框没有被遮住的文字里写着目标和地图上一个地点的名字；开始之后那个地点的按钮在视口之内
+async function checkOriginalGoal(viewportName, locale) {
+  const { context, page, errors } = await openGame('original', viewportName, locale);
+  const text = await uncoveredDialogText(page);
+  const objective = (await page.locator('#objectiveTitle').textContent()).trim();
+  const places = await page.locator('.place').evaluateAll((els) => els.map((el) => ({ id: el.dataset.place, name: el.querySelector('b').textContent.trim() })));
+  const named = places.find((place) => text.includes(place.name));
+  await press(page, viewportName, '#startBtn');
+  await page.waitForTimeout(300);
+  const control = named ? await box(page, '[data-place="' + named.id + '"]') : null;
+  assert.deepEqual(errors, []);
+  record('TB-34', 'original', viewportName, locale, { objective, objectiveInDialog: text.includes(objective), placeInDialog: named ? named.name : null, placeControl: control, uncoveredDialogText: text }, text.includes(objective) && !!control && control.inside && control.uncovered);
+  await context.close();
+}
+
 (async () => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || '/usr/bin/chromium', args: ['--no-sandbox'] });
@@ -145,6 +183,7 @@ async function checkMapTargets(mode, viewportName, locale) {
   for (const mode of Object.keys(ADDRESSES)) for (const locale of Object.keys(BROWSER_LOCALES)) await checkStartButton(mode, locale);
   for (const mode of Object.keys(ADDRESSES)) for (const viewportName of Object.keys(VIEWPORTS)) for (const locale of Object.keys(BROWSER_LOCALES)) await checkForwardButton(mode, viewportName, locale);
   for (const target of Object.keys(MAP_TARGETS)) for (const locale of Object.keys(BROWSER_LOCALES)) await checkMapTargets(...target.split(' '), locale);
+  for (const viewportName of Object.keys(VIEWPORTS)) for (const locale of Object.keys(BROWSER_LOCALES)) await checkOriginalGoal(viewportName, locale);
   const failed = report.cases.filter((entry) => !entry.pass);
   report.status = failed.length ? 'fail' : 'pass';
   assert.deepEqual(failed, [], 'first-minute layout checks');
