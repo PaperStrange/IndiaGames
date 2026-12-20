@@ -103,8 +103,8 @@
         "https://github.com/PaperStrange/IndiaGames/blob/4905ae84cb29ff0e1bb0bdfff19795fdd2d1f500/docs/gamejam/maintenance-2026-11-06/verification.json"
       ],
       "implementation_readme": "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/docs/gamejam/interaction-repairs-2026-12-02/README.md",
-      "development_build_sha256": "1a7390606e524c2e08f707fd9b24cb07d34f48c1a954323e52726ca16c90337b",
-      "development_file_count": 12,
+      "development_build_sha256": "9caccc83a9966fd6885fcac731b7e6f050917dc5df27d989a079e543899affa3",
+      "development_file_count": 15,
       "pre_localization_engineering": {
         "reviewed_head": "c9b98b025e0b7ea38254648058146fceddeb9d1a",
         "qa_source_commit": "15d60d225186d655ad926e18ccc153fbe6ae7dfa",
@@ -118,7 +118,7 @@
         "development_build_sha256": "6be6da63685f88eb5b4a12d0be34c56b6774b2fc04e9ed22dc4c0ba0d28ff0cb",
         "development_file_count": 9
       },
-      "development_build_bytes": 132643,
+      "development_build_bytes": 503436,
       "previous_evidence_reviewed_head": "6e09d4ff7315ea8848f5f792002c78af709c4c8f",
       "pre_redesign_engineering": {
         "reviewed_head": "f6dd30f636dec50c80bbc405a5b820a49693c297",
