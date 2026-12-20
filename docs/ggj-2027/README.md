@@ -42,7 +42,7 @@ The owner's feedback on the existing games: it is unclear how to play, loops rep
 | `scripts/new-game.sh` | Copies the starter to `<slug>/` on the game's branch and lists the places to edit by hand. |
 | `scripts/export-development.sh`, `scripts/write-build-manifest.py` | Run a starter-based game's checks and write `development/<game-id>/<version>/` with a build manifest in the existing format. |
 | `scripts/summarize-ggj-entries.py` | Prints the dataset numbers cited in `RESEARCH.md`. |
-| `.claude/agents/`, `.claude/skills/` | The team, mapped onto `docs/TEAM.md`, and its routines: `/jam-kickoff`, `/jam-wave`, `/jam-night`, `/playtest`, `/jam-ship`, `/jam-keep`, `/learn`, `/checkpoint`. |
+| `.claude/agents/`, `.claude/skills/` | The team, mapped onto `docs/TEAM.md`, and its routines: `/jam-kickoff`, `/jam-wave`, `/jam-night`, `/playtest`, `/jam-ship`, `/jam-keep`, `/learn`, `/pr-review`, `/checkpoint`. |
 | `AGENTS.md` | The owner's mandatory rules for every agent. |
 
 The starter has been run by its own tests and browser suite. No person has played a game made from it, and nobody has listened to its audio.
