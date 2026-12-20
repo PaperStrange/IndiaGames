@@ -833,6 +833,22 @@ details li {
   .action-button small {
     margin-top: 1px;
   }
+  /* 故事集第一屏要露出每个故事的说明句 */
+  .collection-intro {
+    padding: 32px 0 20px;
+  }
+  #gallery .language-picker {
+    margin-bottom: 16px;
+  }
+  .card-art {
+    height: 215px;
+  }
+  .card-body {
+    padding-top: 16px;
+  }
+  .card-body h2 {
+    margin: 8px 0;
+  }
 }
 @media (max-width: 900px) {
   .experience-layout {
@@ -897,8 +913,11 @@ details li {
     padding: 8px;
   }
   .collection-intro {
-    padding: 35px 0 25px;
+    padding: 20px 0 16px;
     display: block;
+  }
+  #gallery .language-picker {
+    margin-bottom: 16px;
   }
   .collection-intro h1 {
     font-size: 55px;
@@ -915,7 +934,7 @@ details li {
     height: 225px;
   }
   .card-body {
-    padding: 19px 21px;
+    padding: 14px 21px 19px;
   }
   .card-body h2 {
     font-size: 29px;

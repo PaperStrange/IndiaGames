@@ -70,10 +70,13 @@ try {
       await page.screenshot({path: path.join(evidence, `${id}-play.png`)});
 
       result.checks = phone ? {
+        ionaPromise: inView(result.storyPromises.iona, viewport),
         startOnArrival: inView(result.arrival.start, viewport),
         sceneInPlay: inView(result.play.scene, viewport),
         progressInPlay: inView(result.play.progress, viewport),
       } : {
+        ionaPromise: inView(result.storyPromises.iona, viewport),
+        maraPromise: inView(result.storyPromises.mara, viewport),
         taskOnArrival: inView(result.arrival.task, viewport),
         taskInPlay: inView(result.play.task, viewport),
         signalInPlay: inView(result.play.signal, viewport),
