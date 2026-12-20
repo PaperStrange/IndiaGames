@@ -1,4 +1,4 @@
-# Small Hours · development 0.3.1
+# Small Hours · development 0.4.0
 
 A cooperative browser toy for two people sharing one screen. A brings a real or imagined object. B adds another and moves it around A's object to give the pair an impossible job. Test three arrangements, revise either contribution, then agree on an invention. Act it out together and keep a card recording both objects, the chosen arrangement, its consequence and one optional memory from each person.
 

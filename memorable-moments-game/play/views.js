@@ -1,4 +1,4 @@
-import { scenesFor } from './content.js';
+import { scenesFor, GAME_VERSION } from './content.js';
 import { icon } from './icons.js';
 import { escapeHtml as h, sceneOf, assemblyText, ARRANGEMENTS } from './state.js';
 import { message, LOCALES, graphemes } from './locales.js';
@@ -46,7 +46,7 @@ export function pageParts(locale, muted = false) {
   const t = (key, args) => h(message(locale, key, args));
   return {
     header: `<a class="wordmark" href="./" aria-label="${t('home.label')}"><span class="brand-mark" aria-hidden="true">${icon('✳')}</span> small hours<span class="edition">${t('edition')}</span></a><div class="header-right"><span class="tiny-label">${t('header.tag')}</span>${soundButton(locale, muted)}<button class="text-button" id="about-button">${t('about.button')} ${arrow}</button></div>`,
-    footer: `<span>${t('footer.promise')}</span><span>${t('footer.edition')}</span>`,
+    footer: `<span>${t('footer.promise')}</span><span>${t('footer.edition', { version: GAME_VERSION })}</span>`,
     about: `<form method="dialog"><button class="close" aria-label="${t('about.close')}">×</button></form><p class="eyebrow">${t('about.tag')}</p><h2>${lines(message(locale, 'about.title'))}</h2><p>${t('about.flow')}</p><p>${t('about.freedom')}</p><p>${t('about.privacy')}</p><p class="small">${t('about.people')}</p><form method="dialog"><button class="primary">${t('about.ok')}</button></form>`
   };
 }

@@ -28,7 +28,19 @@ const ROUTE = [
 ];
 let browser;
 const check = (value, label) => { assert(value, label); report.checks++; };
+// SH-44：期望的版本号来自 build 本身。导出的 build 以 development/small-hours/<version>/ 的文件夹名为准，
+// 源码以 README.md 标题行里的版本为准；manifest 的 version 与文件夹名相同
+async function expectedVersion() {
+  const folder = target.pathname.match(/\/development\/small-hours\/(\d+\.\d+\.\d+)\/$/);
+  if (folder) return {version:folder[1], source:'build folder'};
+  const response = await fetch(new URL('README.md', target));
+  assert.equal(response.status, 200, 'README.md of the build is served');
+  const heading = (await response.text()).match(/^# Small Hours · development (\d+\.\d+\.\d+)$/m);
+  assert(heading, 'README.md names the development version in its heading');
+  return {version:heading[1], source:'README.md heading'};
+}
 try {
+  report.expectedVersion = await expectedVersion();
   browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH, headless:true, args:['--no-sandbox']});
   report.browser_version = browser.version();
   for (const locale of LOCALES) {
@@ -44,6 +56,8 @@ try {
         startLabel:await page.locator('[data-action="start-pair"]').count() ? (await page.locator('[data-action="start-pair"]').innerText()).trim() : null,
         stepThree:await page.locator('nav.steps .step').count() ? (await page.locator('nav.steps .step').nth(2).innerText()).replace(/^\s*(✓|03)\s*/, '').trim() : null,
         languageControls:await page.locator('select#language').count(),
+        footer:(await page.locator('.site-footer').innerText()).replace(/\s+/g, ' ').trim(),
+        metaVersion:await page.locator('meta[name="game-version"]').getAttribute('content'),
       });
     }
     await context.close();
@@ -93,6 +107,13 @@ try {
     check(row.controlDuringMoment === 1 && row.after.documentLang === 'en' && row.after.objectField === 1 && row.after.object === row.before.object, `SH-43 ?lang=${row.locale}: a change to en during a moment keeps the object screen and “${row.before.object}” (${JSON.stringify(row.after ?? {controls:row.controlDuringMoment})})`);
   }
   for (const row of report.cases) for (const screen of row.screens) check(screen.languageControls === 1, `${row.locale} ${screen.name}: SH-43 language controls ${screen.languageControls}`);
+  // SH-44：每个画面的页脚写出的版本号只有一个，并且等于 build 的版本
+  const { version } = report.expectedVersion;
+  for (const row of report.cases) for (const screen of row.screens) {
+    const shown = [...screen.footer.matchAll(/\d+\.\d+\.\d+/g)].map(match => match[0]);
+    check(shown.length === 1 && shown[0] === version, `${row.locale} ${screen.name}: SH-44 the footer “${screen.footer}” shows version ${version} of the ${report.expectedVersion.source}`);
+    check(screen.metaVersion === version, `${row.locale} ${screen.name}: SH-44 meta game-version ${screen.metaVersion} equals ${version}`);
+  }
   for (const row of report.cases) {
     // SH-42：开始按钮的文字与进度条第 03 步的文字不同
     const startLabel = row.screens[0].startLabel;

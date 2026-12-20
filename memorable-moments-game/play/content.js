@@ -1,5 +1,7 @@
 // Stable semantic IDs are shared by every locale; display prose never drives rules.
 import { message } from './locales.js';
+// 这个 build 的版本：等于 development/small-hours/<version>/ 的文件夹名、build manifest、index.html 的 meta game-version 与 README.md 标题
+export const GAME_VERSION = '0.4.0';
 const definitions = [
   {
     "id": "museum",

@@ -76,7 +76,7 @@ export const messageRows = {
   'about.people': ['Friends, partners, family: bring someone who wants to join. Solo rehearsal shows the flow, but cannot test a shared experience.', '友人、パートナー、家族など、一緒に遊びたい人とどうぞ。ひとりでのリハーサルは流れの確認用で、ふたりの体験を試すものではありません。', '朋友、伴侣、家人都可以，请邀请愿意参加的人。单人排练只展示流程，无法检验两个人的共同体验。'],
   'about.ok': ['Sounds good', 'わかりました', '明白了'],
   'footer.promise': ['Made for a moment. Yours to keep.', 'ひとときから生まれた、ふたりの思い出。', '为片刻而作，由你们珍藏。'],
-  'footer.edition': ['DEVELOPMENT 0.3.0 · HUMAN REVIEW PENDING', '開発版 0.3.0 · 人による確認待ち', '开发版 0.3.0 · 待人工评测'],
+  'footer.edition': ['DEVELOPMENT {version} · HUMAN REVIEW PENDING', '開発版 {version} · 人による確認待ち', '开发版 {version} · 待人工评测'],
   'locale.label': ['Language', '言語', '语言'],
   'locale.note': ['You can change the language at any time, also during a moment; what you made stays.', '言語はいつでも変えられます。遊びの途中でも、作ったものはそのまま残ります。', '随时可以更换语言，游戏进行中也可以；已经创造的内容会保留。'],
   'locale.unsaved': ['This language works for this visit. Your browser did not save the preference.', '今回はこの言語で遊べます。ブラウザーには言語の設定を保存できませんでした。', '本次仍可使用此语言，但浏览器未能保存语言偏好。'],
