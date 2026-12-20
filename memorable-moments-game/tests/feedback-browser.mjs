@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { LOCALES, message } from '../play/locales.js';
+import { scenesFor } from '../play/content.js';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_PATH);
 const target = new URL(process.env.PLAY_URL);
@@ -27,6 +28,16 @@ function watchStatus() {
     if (region) { watch.firstAt = performance.now(); watch.firstText = region.textContent.trim(); }
   }).observe(document.body, { subtree:true, childList:true, characterData:true });
 }
+// 记录 pointerdown 时刻，以及之后 selector 的可见文字第一次包含 expected 的时刻
+function watchText({selector, expected}) {
+  const watch = { pressedAt:null, seenAt:null };
+  window.__textWatch = watch;
+  document.addEventListener('pointerdown', () => { watch.pressedAt = performance.now(); }, { capture:true, once:true });
+  new MutationObserver(() => {
+    const node = document.querySelector(selector);
+    if (watch.pressedAt !== null && watch.seenAt === null && node?.checkVisibility() && node.innerText.includes(expected)) watch.seenAt = performance.now();
+  }).observe(document.body, { subtree:true, childList:true, characterData:true });
+}
 try {
   browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH, headless:true, args:['--no-sandbox']});
   report.browser_version = browser.version();
@@ -44,15 +55,30 @@ try {
       const watch = await page.evaluate(() => window.__statusWatch);
       row.presses.push({name, expected, text:watch.firstText, delayMs:watch.firstAt === null ? null : Math.round(watch.firstAt - watch.pressedAt)});
     };
+    // SH-37：选场景、选项与猜测后，300 ms 内出现说出所选内容的可见文字
+    row.choices = [];
+    const choiceNamed = async (name, selector, readSelector, expected) => {
+      await page.evaluate(watchText, {selector:readSelector, expected});
+      await press(selector);
+      await page.waitForTimeout(300);
+      const watch = await page.evaluate(() => window.__textWatch);
+      row.choices.push({name, expected, text:await page.locator(readSelector).count() ? await page.locator(readSelector).innerText() : null, delayMs:watch.seenAt === null ? null : Math.round(watch.seenAt - watch.pressedAt)});
+    };
+    const scenes = scenesFor(locale), choices = scenes[0].choices;
     try {
       await page.goto(target.href);
-      await press('[data-action="start-pair"]'); await press('[data-action="start-scene"]');
+      await press('[data-action="start-pair"]');
+      await choiceNamed('scene card', '[data-action="scene"][data-index="2"]', '#choice-status', message(locale, 'scene.chosen', {scene:scenes[2].title}));
+      await press('[data-action="scene"][data-index="0"]');
+      await press('[data-action="start-scene"]');
       await forcedPress('Add with a blank name', '[data-action="contribute"]', message(locale, 'status.object.missing'));
       await press('[data-action="example-object"]'); await press('[data-action="contribute"]');
       await press('[data-action="ready-build-b"]'); await press('[data-action="example-object"]'); await press('[data-action="contribute"]');
       await press('.drop-spot[data-position="beside"]'); await press('[data-action="test-invention"]'); await press('[data-action="seal-invention"]');
       await press('[data-action="start-mystery"]'); await press('[data-action="ready-a"]');
       await forcedPress('Seal with nothing chosen', '[data-action="seal"]', message(locale, 'status.choice.both', {person:'B'}));
+      await choiceNamed('option', `[data-action="choose"][data-id="${choices[1].id}"]`, '#choice-summary', message(locale, 'choice.chosen.own', {choice:choices[1].label}));
+      await choiceNamed('guess', `[data-action="guess"][data-id="${choices[2].id}"]`, '#choice-summary', message(locale, 'choice.chosen.guess', {person:'B', choice:choices[2].label}));
     } finally { await context.close(); }
   }
   // SH-36：1280 × 800，键盘移动 B、揭晓、"Agree and keep" 与计时到 0:00 各自开始动画；reduce 时一个也没有
@@ -109,6 +135,10 @@ try {
     } else {
       for (const moment of ['arrow', 'reveal', 'agree', 'timer 0:00']) check(row.moments[moment].length === 0, `${label} ${moment} starts no animation or transition (${row.moments[moment].length})`);
     }
+  }
+  for (const row of report.cases.filter(item => item.choices)) for (const item of row.choices) {
+    const label = `${row.device} ${row.locale}: SH-37 ${item.name}`;
+    check(item.delayMs !== null && item.delayMs <= 300, `${label} names the choice “${item.expected}” within 300 ms (${item.delayMs} ms, text ${JSON.stringify(item.text)})`);
   }
   for (const row of report.cases.filter(item => item.presses)) for (const item of row.presses) {
     const label = `${row.device} ${row.locale}: SH-35 ${item.name}`;
