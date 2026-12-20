@@ -136,12 +136,15 @@ function createKeyHolder(page) {
 }
 
 // 让 player 靠近 goal 所需要的方向键；flee 为 true 时给出远离 goal 的方向键
-function arrowKeysToward(player, goal, flee = false) {
+// keys 给出四个方向的按键，默认是方向键
+const ARROW_KEYS = { left: 'ArrowLeft', right: 'ArrowRight', up: 'ArrowUp', down: 'ArrowDown' };
+const WASD_KEYS = { left: 'KeyA', right: 'KeyD', up: 'KeyW', down: 'KeyS' };
+function arrowKeysToward(player, goal, flee = false, keys = ARROW_KEYS) {
   const wanted = new Set();
-  if (goal.x > player.x + 8) wanted.add(flee ? 'ArrowLeft' : 'ArrowRight');
-  if (goal.x < player.x - 8) wanted.add(flee ? 'ArrowRight' : 'ArrowLeft');
-  if (goal.y > player.y + 8) wanted.add(flee ? 'ArrowUp' : 'ArrowDown');
-  if (goal.y < player.y - 8) wanted.add(flee ? 'ArrowDown' : 'ArrowUp');
+  if (goal.x > player.x + 8) wanted.add(flee ? keys.left : keys.right);
+  if (goal.x < player.x - 8) wanted.add(flee ? keys.right : keys.left);
+  if (goal.y > player.y + 8) wanted.add(flee ? keys.up : keys.down);
+  if (goal.y < player.y - 8) wanted.add(flee ? keys.down : keys.up);
   return wanted;
 }
 
@@ -198,14 +201,25 @@ const measureLayout = (target, sceneKey) =>
           bottom: top + area.height * object.scaleY,
         };
       });
-    return { canvas: { width: canvasBox.width, height: canvasBox.height }, texts, targets };
+    return {
+      canvas: { left: canvasBox.left, top: canvasBox.top, right: canvasBox.right, bottom: canvasBox.bottom, width: canvasBox.width, height: canvasBox.height },
+      viewport: { width: window.innerWidth, height: window.innerHeight },
+      texts,
+      targets,
+    };
   }, sceneKey);
 
 const range = (box) => `x ${Math.round(box.left)}..${Math.round(box.right)}, y ${Math.round(box.top)}..${Math.round(box.bottom)}`;
 const insideWorld = (box) => box.left >= 0 && box.top >= 0 && box.right <= WORLD.width && box.bottom <= WORLD.height;
 
 // 版面必须满足：文字不小于 14 CSS 像素，触摸目标不小于 44×44 CSS 像素，两者都完整地位于 world 以内
+// canvas 完整地位于 viewport 以内，所以 world 以内的对象都在可以看到的游戏画面里
 function assertLayout(layout, label, expectedTargetCount) {
+  const { canvas, viewport } = layout;
+  assert.ok(
+    canvas.left >= 0 && canvas.top >= 0 && canvas.right <= viewport.width && canvas.bottom <= viewport.height,
+    `${label}: the canvas lies inside the ${viewport.width}x${viewport.height} viewport`,
+  );
   assert.ok(layout.texts.length > 0, `${label}: the scene shows text`);
   assert.equal(layout.targets.length, expectedTargetCount, `${label}: number of touch targets`);
   for (const text of layout.texts) {
@@ -235,25 +249,30 @@ function describeSizes(layouts) {
   return `smallest text ${smallestText.toFixed(1)} CSS px, smallest touch target ${smallestTargetWidth.toFixed(1)}x${smallestTargetHeight.toFixed(1)} CSS px, widest line ${Math.round(widestLine)} of ${WORLD.width} world px`;
 }
 
-// 一个 locale 在 844×390 的横屏手机上的版面：用触摸依次走过标题、play、暂停与结算画面，
+// 一个 locale 与一个 mode 在 context 的 viewport 上的版面：用触摸依次走过标题、play、暂停与结算画面，
 // 每个画面都测量并检查，返回汇总出来的一句话
-async function checkLandscapePhoneLayout(phone, locale) {
-  const sizePage = await phone.newPage();
-  watch(sizePage, `sizes ${locale}`);
+async function checkLayout(context, sizeLabel, locale, mode) {
+  const sizePage = await context.newPage();
+  watch(sizePage, `sizes ${sizeLabel} ${locale} ${mode}`);
   await sizePage.goto(`${baseUrl}?seed=7&lang=${locale}`);
   await waitForScene(sizePage, 'title');
-  const touch = await createTouch(phone, sizePage);
+  const touch = await createTouch(context, sizePage);
   const layouts = [];
   const measure = async (sceneKey, label, expectedTargetCount) => {
     const layout = await measureLayout(sizePage, sceneKey);
-    assertLayout(layout, `844x390 ${locale} ${label}`, expectedTargetCount);
+    assertLayout(layout, `${sizeLabel} ${locale} ${mode} ${label}`, expectedTargetCount);
     layouts.push(layout);
     return layout;
   };
 
+  if (mode === 'duo') {
+    const button = await readModeButtonCenter(sizePage, 'duo');
+    await touch.tap(button.x, button.y);
+    assert.equal(await readTitleMode(sizePage), 'duo');
+  }
   // 标题画面的触摸目标是两个 mode 按钮、语言控件与静音控件，play scene 的是暂停控件与静音控件，暂停与结算画面的是静音控件
   await measure('title', 'title', 4);
-  await touch.tap(WORLD.width / 2, WORLD.height / 2);
+  await touch.tap(WORLD.width / 2, WORLD.height * 0.9);
   await waitForScene(sizePage, 'play');
   await measure('play', 'play', 2);
 
@@ -264,7 +283,7 @@ async function checkLandscapePhoneLayout(phone, locale) {
   await touch.fingers('touchEnd', []);
   const afterMoveLayout = await measure('play', 'play after the first move', 2);
   const hintDash = resources[locale].translation.hintDash;
-  assert.ok(afterMoveLayout.texts.some((text) => text.name === hintDash), `844x390 ${locale}: the dash hint is on screen`);
+  assert.ok(afterMoveLayout.texts.some((text) => text.name === hintDash), `${sizeLabel} ${locale} ${mode}: the dash hint is on screen`);
 
   const pauseCenter = await readControlCenter(sizePage, 'play', 'pauseControl');
   await touch.tap(pauseCenter.x, pauseCenter.y);
@@ -278,7 +297,7 @@ async function checkLandscapePhoneLayout(phone, locale) {
   await measure('over', 'result', 1);
 
   await sizePage.close();
-  return `at 844x390 in ${locale}: ${describeSizes(layouts)}`;
+  return `at ${sizeLabel} in ${locale} with mode ${mode}, every screen inside the viewport: ${describeSizes(layouts)}`;
 }
 
 // 在页面里安装逐帧记录 play scene 效果的记录器，安装完成之后返回。
@@ -644,6 +663,57 @@ try {
 
   await assertOwnDashKeys(duoPage, duoPage, 'two players');
   passed('with two players, Space dashes only player 1 and Enter only player 2');
+
+  // 两个 bot 同时用键盘玩：玩家 1 用 W A S D 走向最近的 shade，直到失去全部生命；
+  // 玩家 2 用方向键与 Enter 玩，做法与一个玩家时的 bot 相同
+  const duoHold = createKeyHolder(duoPage);
+  const duoDeadline = Date.now() + ROUND_END_MILLISECONDS;
+  let outSeen = null;
+  while (!(await sceneIsActive(duoPage, 'over'))) {
+    assert.ok(Date.now() < duoDeadline, 'the two-player round ends within its time limit');
+    const round = await readRound(duoPage);
+    if (round) {
+      const [first, second] = round.state.players;
+      if (first.lives === 0 && outSeen === null) outSeen = { round, secondLives: second.lives };
+      const wanted = new Set();
+      if (first.lives > 0) {
+        const target = nearest(round.sprites[0], round.shades);
+        if (target) for (const key of arrowKeysToward(round.sprites[0], target, false, WASD_KEYS)) wanted.add(key);
+      }
+      const shade = nearest(round.sprites[1], round.shades);
+      const shadeIsClose = shade !== undefined && shade.distance < 170;
+      const dashNow = shadeIsClose && second.dashCooldownSecondsLeft === 0;
+      const goal = shadeIsClose ? shade : nearest(round.sprites[1], round.motes);
+      for (const key of arrowKeysToward(round.sprites[1], goal, shadeIsClose && !dashNow)) wanted.add(key);
+      await duoHold(wanted);
+      if (dashNow) await duoPage.keyboard.press('Enter');
+    }
+    await duoPage.waitForTimeout(50);
+  }
+  await duoHold(new Set());
+  assert.ok(outSeen !== null, 'player 1 lost every life during the round');
+  assert.ok(outSeen.secondLives > 0, 'player 2 was still in when player 1 went out');
+  assert.equal(outSeen.round.sprites[0].visible, false, 'player 1 left the field');
+  assert.equal(outSeen.round.sprites[0].bodyEnabled, false, 'player 1 no longer touches anything');
+  assert.ok(outSeen.round.state.secondsLeft > 0, 'the round went on after player 1 was out');
+  const duoResult = await duoPage.evaluate(() => window.game.scene.getScene('over').result);
+  const duoScores = duoResult.players.map((player) => player.score);
+  assert.equal(duoResult.total, duoScores[0] + duoScores[1], 'the total is the sum of both scores');
+  assert.equal(duoResult.leader, 1, 'player 2 leads');
+  const overTexts = await duoPage.evaluate(() =>
+    window.game.scene.getScene('over').children.list.filter((object) => object.type === 'Text').map((object) => object.text),
+  );
+  const english = resources.en.translation;
+  const fill = (text, values) => text.replace(/\{\{(\w+)\}\}/g, (match, name) => String(values[name]));
+  for (const [index, player] of duoResult.players.entries()) {
+    assert.ok(overTexts.includes(fill(english.resultPlayer, { number: index + 1, ...player })), `the result screen shows player ${index + 1}`);
+  }
+  assert.ok(overTexts.includes(fill(english.resultTotal, { total: duoResult.total })), 'the result screen shows the total');
+  assert.ok(overTexts.includes(fill(english.resultLeader, { number: 2 })), 'the result screen names the leader');
+  assert.ok(overTexts.includes(english.modeDuo), 'the result screen shows the mode');
+  passed(
+    `with two players, player 1 is out at ${Math.ceil(outSeen.round.state.secondsLeft)} s left while player 2 plays on; the result screen gives ${duoScores.join(' and ')}, the total ${duoResult.total} and player 2 as the leader (${duoResult.reason})`,
+  );
   await duoPage.close();
 
   // ---------- 桌面：游戏嵌入别的页面的 frame，键盘与鼠标 ----------
@@ -765,6 +835,23 @@ try {
   }
   await tablet.close();
 
+  // 两个玩家都不动的一局，与横屏版面的检查同时进行
+  const playTieRound = async () => {
+    const tiePage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    watch(tiePage, 'two players, tie');
+    await tiePage.goto(`${baseUrl}?seed=7&lang=en`);
+    await waitForScene(tiePage, 'title');
+    await tiePage.keyboard.press('Digit2');
+    await tiePage.keyboard.press('Space');
+    await waitForScene(tiePage, 'over', ROUND_END_MILLISECONDS);
+    const outcome = await tiePage.evaluate(() => {
+      const scene = window.game.scene.getScene('over');
+      return { result: scene.result, texts: scene.children.list.filter((object) => object.type === 'Text').map((object) => object.text) };
+    });
+    await tiePage.close();
+    return outcome;
+  };
+
   // ---------- 桌面：玩家要求减少动态效果 ----------
   const calmContext = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
   const calmPage = await calmContext.newPage();
@@ -815,12 +902,46 @@ try {
   passed(
     `with reduced motion losing ${calmRound.livesLost} lives shows no camera shake, flash, particle or tween (${calmRound.frames} frames observed), and the result screen stands still`,
   );
+
+  // 两个玩家，减少动态效果：玩家 2 的 dash 换成 'player-two-dash' texture，大小不变，没有粒子
+  const calmDuoPage = await calmContext.newPage();
+  watch(calmDuoPage, 'reduced motion, two players');
+  await calmDuoPage.goto(`${baseUrl}?seed=7&lang=en`);
+  await waitForScene(calmDuoPage, 'title');
+  await calmDuoPage.keyboard.press('Digit2');
+  await calmDuoPage.keyboard.press('Space');
+  await waitForScene(calmDuoPage, 'play');
+  const secondLook = await readRound(calmDuoPage);
+  assert.equal(secondLook.sprites[1].texture, 'player-two', 'player 2 has its own texture');
+  assert.notEqual(secondLook.sprites[1].texture, secondLook.sprites[0].texture, 'the two players look different');
+  await startEffectRecording(calmDuoPage, 'dashes', 450, 1);
+  await calmDuoPage.keyboard.press('Enter');
+  const secondDashFrames = await finishEffectRecording(calmDuoPage);
+  assertStillEffects(secondDashFrames, 'reduced motion, player 2 dash', ['still burst']);
+  assert.ok(
+    secondDashFrames.some((frame) => frame.playerTexture === 'player-two-dash'),
+    'reduced motion: player 2 shows its dash texture while dashing',
+  );
+  passed(`with reduced motion player 2's dash shows the player-two-dash texture at the usual size, a still burst and no particle (${secondDashFrames.length} frames)`);
+  await calmDuoPage.close();
   await calmContext.close();
 
-  // ---------- 手机横屏：文字与触摸目标的尺寸，三种语言各用一个页面，同时进行 ----------
+  // ---------- 手机横屏与 1280×800：每个画面的版面，三种语言与两种 mode 各用一个页面，同时进行 ----------
   const phone = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
-  const sizeSummaries = await Promise.all(LOCALES.map((locale) => checkLandscapePhoneLayout(phone, locale)));
+  const desktopTouch = await browser.newContext({ viewport: { width: 1280, height: 800 }, hasTouch: true });
+  const layoutRuns = [
+    ...LOCALES.flatMap((locale) => ['solo', 'duo'].map((mode) => [phone, '844x390', locale, mode])),
+    ...['solo', 'duo'].map((mode) => [desktopTouch, '1280x800', 'en', mode]),
+  ];
+  const [tie, ...sizeSummaries] = await Promise.all([playTieRound(), ...layoutRuns.map((run) => checkLayout(...run))]);
   for (const summary of sizeSummaries) passed(summary);
+  await desktopTouch.close();
+
+  // 两个玩家都不动：两人都是 0 分，结算画面写出平局
+  assert.deepEqual(tie.result.players.map((player) => player.score), [0, 0], 'both players end with 0');
+  assert.equal(tie.result.leader, null, 'a tie has no leader');
+  assert.ok(tie.texts.includes(resources.en.translation.resultTie), 'the result screen names the tie');
+  passed(`with two players and equal scores the result screen names a tie (${tie.result.reason})`);
 
   // ---------- 手机横屏：触摸 ----------
   const touchPage = await phone.newPage();

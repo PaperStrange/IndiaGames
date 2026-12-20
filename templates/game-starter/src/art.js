@@ -1,11 +1,13 @@
 import { TUNING } from './tuning.js';
 
 // 全部颜色、字体、尺寸与图形。图形在启动时用 Phaser Graphics 绘制成 texture，项目里没有图片文件。
-// 每种角色的轮廓都不同（圆形、菱形、带眼睛的方块），识别角色不依赖颜色。
+// 每种角色的轮廓都不同（玩家 1 的圆形、玩家 2 的三角形、菱形、带眼睛的方块），识别角色不依赖颜色。
 export const PALETTE = {
   background: 0x0d0f14,
   player: 0xffd166,
   playerCore: 0xfff3b0,
+  playerTwo: 0x8ac926,
+  playerTwoCore: 0xe3f9b8,
   mote: 0x7bdff2,
   shade: 0x9b5de5,
   shadeEye: 0x0d0f14,
@@ -18,7 +20,7 @@ export const PALETTE = {
 // 每个玩家的 texture，按玩家编号排列：平时的样子，以及减少动态效果时 dash 的样子
 export const PLAYER_LOOKS = [
   { normal: 'player', dash: 'player-dash' },
-  { normal: 'player', dash: 'player-dash' },
+  { normal: 'player-two', dash: 'player-two-dash' },
 ];
 
 export const TEXT_COLORS = { main: '#f4f1de', dim: '#9aa0b4', accent: '#ffd166', danger: '#ef476f', onAccent: '#0d0f14' };
@@ -94,6 +96,25 @@ export function createTextures(scene) {
   graphics.fillStyle(PALETTE.playerCore).fillCircle(playerRadius, playerRadius, playerRadius * 0.75);
   graphics.lineStyle(3, PALETTE.control).strokeCircle(playerRadius, playerRadius, playerRadius - 1.5);
   graphics.generateTexture('player-dash', playerRadius * 2, playerRadius * 2);
+  graphics.clear();
+
+  // 玩家 2 是尖端朝上的三角形，与玩家 1 的圆形、mote 的菱形、shade 的方块都不同；
+  // 'player-two-dash' 与 'player-dash' 的做法相同：尺寸不变，核心更大，外面多一圈描边
+  const size = playerRadius * 2;
+  const triangle = (inset) => [
+    { x: playerRadius, y: inset * 1.6 },
+    { x: size - inset, y: size - inset },
+    { x: inset, y: size - inset },
+  ];
+  graphics.fillStyle(PALETTE.playerTwo).fillPoints(triangle(0), true);
+  graphics.fillStyle(PALETTE.playerTwoCore).fillPoints(triangle(11), true);
+  graphics.generateTexture('player-two', size, size);
+  graphics.clear();
+
+  graphics.fillStyle(PALETTE.playerTwo).fillPoints(triangle(0), true);
+  graphics.fillStyle(PALETTE.playerTwoCore).fillPoints(triangle(6), true);
+  graphics.lineStyle(3, PALETTE.control).strokePoints(triangle(1.5), true);
+  graphics.generateTexture('player-two-dash', size, size);
   graphics.clear();
 
   // 'burst' 代替粒子：八条从中心向外的短线

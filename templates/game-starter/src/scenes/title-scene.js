@@ -3,13 +3,12 @@ import { CHOICE_COLORS, SIZES, TEXT_COLORS, textStyle } from '../art.js';
 import { addMuteControl, makeTouchTarget, onKeyPress } from '../controls.js';
 import { currentLocale, switchToNextLocale, t } from '../i18n.js';
 import { LOCALE_NAMES } from '../locales.js';
-import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../modes.js';
+import { MODE_LABEL_KEYS, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import { playSound, startAudio } from '../sounds.js';
 import { TUNING } from '../tuning.js';
 
-// 每个 mode 的按钮文字。按钮按 OFFERED_MODES 的顺序排列，第 n 个按钮也可以用数字键 n 选择
-const MODE_LABEL_KEYS = { solo: 'modeSolo', duo: 'modeDuo' };
+// 按钮按 OFFERED_MODES 的顺序排列，第 n 个按钮也可以用数字键 n 选择
 const MODE_KEYS = ['ONE', 'TWO'];
 const MODE_BUTTON_SPACING = 320;
 const MODE_BUTTON_STYLE = { ...textStyle(32), padding: { x: 28, y: 18 } };
