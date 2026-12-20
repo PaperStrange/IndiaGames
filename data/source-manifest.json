@@ -694,7 +694,7 @@
       "lane": "bell",
       "name": "The Thirteenth Bell",
       "branch": "the-thirteenth-bell",
-      "reviewed_head": "12cd2a24bb659ec49a81920ae64e2a7915c5f426",
+      "reviewed_head": "0c14ba487a6d3156713216a7fb8f54ec6a4f7a9b",
       "prior_manifest_source": "c2a0a3e385be5b75324f978e84eb273b7d23e404",
       "runtime_scope": [
         "index.html",
@@ -705,8 +705,8 @@
         "tests"
       ],
       "runtime_diff_empty": true,
-      "qa_source_commit": "d6fb104a956d532084b74015e9b9e06316af1f7d",
-      "qa_date_utc": "2026-12-03",
+      "qa_source_commit": "0c14ba487a6d3156713216a7fb8f54ec6a4f7a9b",
+      "qa_date_utc": "2026-12-20",
       "latest_runtime_unchanged_from_qa": true,
       "planning_document": "docs/games/thirteenth-bell/TODO.md",
       "research_evidence_commit": "868bcfbd939a24740b2817e6da46138bcfc6884f",
@@ -721,7 +721,7 @@
       "implementation_status": "visual_identity_development_verified_human_pending",
       "qa_status": "final_export_and_narrow_heading_verified_human_pending",
       "candidate_status": "staged_awaiting_human_validation",
-      "qa_scope": "Final source: five pure test files, static checks,17Square and6presentation cases passed. Earlier independent17scenarios/3motion probes,6keyboard and6localized journeys apply before the final heading-only delta. Coordinator verified final heading and real two-loop path in all3locales, final source hashes and two identical isolated exports. No new independent-agent approval, human or physical-device evidence.",
+      "qa_scope": "Development 0.5.0 holds the polish sprint cards TB-31 to TB-46: the start and day controls and the places in view, the Original objective and a short start dialog, a distinct Fracture 4 catastrophe, missing memories named, a Momentum pulse, named anchor choices, a cleared plan on revise, Tone.js sounds with a mute control, 44 px controls and 14 px hints, a visible language hint, mode names that say what changes, a labelled learning-time button and the Leaded Glass look for Contrast. 35 unit checks, the static checks, 13 inventory tests and the reproducible inventory passed on the source commit, with every browser suite (feedback 17, first minute 33, look 73, sound 3, touch 18, words 12, keyboard 6 journeys, localized 3, presentation 6, browser journey, Square 17, smoke); keyboard also passed on the export served from its sub-path. Automated demo QA in Chromium on emulated sizes; independent review of 0.5.0, the owner's ear and eye, fluent review and physical devices remain pending.",
       "implementation_readme": "https://github.com/PaperStrange/IndiaGames/blob/5f05eb7a9d07803c0773b9531359f17d924552e2/docs/gamejam/interaction-repairs-2026-12-02/README.md",
       "current_decision_document": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/PLAN.md",
       "candidate_version": "0.1.0",
@@ -786,10 +786,10 @@
           }
         }
       },
-      "development_build_sha256": "21c7a724af0d6c0480926e197334b904d6c99a9e7260480743e760bf9d846d14",
+      "development_build_sha256": "9c29a553ec559f7e08dff2355bccc90f35e106d2302f7bbd80a63e895811931b",
       "development_file_count": 2,
-      "development_build_bytes": 369669,
-      "development_version": "0.4.0",
+      "development_build_bytes": 714454,
+      "development_version": "0.5.0",
       "previous_evidence_reviewed_head": "58e5cf15ac6920b6a25df0b656d843e69217fafd",
       "pre_redesign_engineering": {
         "reviewed_head": "9e9a884ecd037d780f64e0fa74bc1058bc313d5d",
@@ -812,17 +812,17 @@
       },
       "current_design_plan": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/PLAN.md",
       "current_design_status": "development_verified_public_readback_in_delivery_pr",
-      "development_preview_path": "development/thirteenth-bell/0.4.0/",
+      "development_preview_path": "development/thirteenth-bell/0.5.0/",
       "development_preview_query": "?mode=contrast",
-      "development_preview_label": "Play 0.4.0 development",
-      "development_status_label": "Development 0.4.0",
-      "development_source_commit": "d6fb104a956d532084b74015e9b9e06316af1f7d",
+      "development_preview_label": "Play 0.5.0 development",
+      "development_status_label": "Development 0.5.0",
+      "development_source_commit": "0c14ba487a6d3156713216a7fb8f54ec6a4f7a9b",
       "development_build_files": {
-        "index.html": "88da8f9ca682817b3b7a3a87d0396a9e8a7ae58d012b3e0e71201db127733eaa",
+        "index.html": "05b4ae01bf9cde72ef32a45cb12dcf664a31116e9d11af329ba6322570e9df35",
         "locale-catalog.json": "577e3e0827c16557aa0fdf93101b33013fc973d992f94692853d0a28e25fbbda"
       },
-      "development_manifest": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/distinct-worlds-2026-12-03/builds/thirteenth-bell-0.4.0.json",
-      "readiness_build_label": "Development 0.3.1",
+      "development_manifest": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/polish-sprint-2026-12-16/builds/thirteenth-bell-0.5.0.json",
+      "readiness_build_label": "Development 0.5.0",
       "branch_ci": {
         "status": "completed",
         "conclusion": "success",

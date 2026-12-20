@@ -6,7 +6,7 @@
   "demo_qa_date_utc_by_lane": {
     "memorable": "2026-12-20",
     "vivid": "2026-12-02",
-    "bell": "2026-12-03",
+    "bell": "2026-12-20",
     "notebook": "2026-12-20"
   },
   "incoming_evidence_reviewed": true,
@@ -42,7 +42,7 @@
     },
     "bell": {
       "implementation_started": true,
-      "qa_date_utc": "2026-12-03",
+      "qa_date_utc": "2026-12-20",
       "qa_status": "final_export_and_narrow_heading_verified_human_pending",
       "candidate_version": "0.1.0",
       "candidate_status": "staged_awaiting_human_validation",
@@ -3531,6 +3531,346 @@
         "https://github.com/PaperStrange/IndiaGames/blob/12cd2a24bb659ec49a81920ae64e2a7915c5f426/docs/gamejam/visual-identity-2026-12-03/VERIFICATION.md",
         "https://github.com/PaperStrange/IndiaGames/tree/main/docs/distinct-worlds-2026-12-03"
       ]
+    },
+    {
+      "id": "TB-31",
+      "lane": "bell",
+      "perspective": "First minute",
+      "priority": "P1",
+      "status": "done",
+      "owner_role": "game-designer with writer-localizer",
+      "title": "Keep the start button on screen when the run opens on a phone",
+      "deliverable": "On a phone the button that starts the run is on screen when the game opens.",
+      "acceptance_criteria": [
+        "At 390 × 844, both addresses (plain and ?mode=contrast), three languages: the bottom of \"Begin … run\" is at or above 844 px with the dialog at its first scroll position."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/commit/e98e883ef1addf23c31d03af9aab6613d91a722a"
+      ],
+      "focus": "Polish sprint, 16 December 2026",
+      "completion_note": "Automated demo QA in Chromium on emulated sizes, in development 0.5.0. A person must still judge it on a physical phone with the browser's own address bar."
+    },
+    {
+      "id": "TB-32",
+      "lane": "bell",
+      "perspective": "First minute",
+      "priority": "P1",
+      "status": "done",
+      "owner_role": "game-designer with writer-localizer",
+      "title": "Keep the button that moves the day on in view after the first paid action",
+      "deliverable": "After the first paid action the one button that moves the day on is on screen.",
+      "acceptance_criteria": [
+        "At 1280 × 800 and 390 × 844, both modes, three languages: when \"Continue the day\" (Original) or \"Enter Noon\" (Contrast) is the only enabled forward control, its box lies inside the viewport."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/commit/d81bc366fa0212c46cd234d9ebe1ca3a66138ff0"
+      ],
+      "focus": "Polish sprint, 16 December 2026",
+      "completion_note": "Automated demo QA in Chromium on emulated sizes, in development 0.5.0. A person must still judge whether a player on a physical phone finds the button without help."
+    },
+    {
+      "id": "TB-33",
+      "lane": "bell",
+      "perspective": "First minute",
+      "priority": "P1",
+      "status": "done",
+      "owner_role": "game-designer with writer-localizer",
+      "title": "Frame the six places on screen when an Original run starts",
+      "deliverable": "In Original the places to visit are on screen when the map opens.",
+      "acceptance_criteria": [
+        "Original at 1280 × 800: all six places lie inside the viewport after input 1. Original at 390 × 844: \"Bell Square\" lies inside the viewport after input 1. Contrast at 1280 × 800: \"Visit Bell Square\" stays inside the viewport. Three languages."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/commit/fab273e604b81c1194c8da83641e075100ea19e2"
+      ],
+      "focus": "Polish sprint, 16 December 2026",
+      "completion_note": "Automated demo QA in Chromium on emulated sizes, in development 0.5.0. A person must still judge it on a physical phone."
+    },
+    {
+      "id": "TB-34",
+      "lane": "bell",
+      "perspective": "First minute",
+      "priority": "P1",
+      "status": "done",
+      "owner_role": "game-designer with writer-localizer",
+      "title": "Name the objective and Bell Square in the Original start dialog",
+      "deliverable": "The Original run tells a newcomer whom to help and where to go first, as the Contrast run does.",
+      "acceptance_criteria": [
+        "Original, before input 1, at 1280 × 800 and 390 × 844, three languages: the dialog's uncovered text holds the objective and the name of one place on the map; after input 1 a control for that place lies inside the viewport. The plain address still opens Original and the rules of both modes are unchanged (the game's unit suite passes)."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/commit/d2a064ec444060ae12b96f183382599906921a4a"
+      ],
+      "focus": "Polish sprint, 16 December 2026",
+      "completion_note": "Automated demo QA in Chromium, in development 0.5.0. The new ja and zh-Hans lines are drafts until a fluent reader reviews them."
+    },
+    {
+      "id": "TB-35",
+      "lane": "bell",
+      "perspective": "Feedback",
+      "priority": "P1",
+      "status": "done",
+      "owner_role": "game-artist with gameplay-engineer",
+      "title": "Give the Fracture 4 catastrophe its own clock motion and a status announcement",
+      "deliverable": "The catastrophe at Fracture 4 looks different from an ordinary bell and is announced.",
+      "acceptance_criteria": [
+        "At 1280 × 800, Contrast: at Fracture 4 an animation starts whose name differs from chimeWave, and a status region changes its text; with reduce: 0 animations and the same status text."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/commit/4d3a6a4aa0535bb0c11a1eb626111630220bf7cf"
+      ],
+      "focus": "Polish sprint, 16 December 2026",
+      "completion_note": "Automated demo QA in Chromium, in development 0.5.0. The owner's eye must still judge the first midnight with Fracture 4."
+    },
+    {
+      "id": "TB-36",
+      "lane": "bell",
+      "perspective": "Feedback",
+      "priority": "P1",
+      "status": "done",
+      "owner_role": "game-artist with gameplay-engineer",
+      "title": "Name missing memories in the losing ending and mark each memory in words",
+      "deliverable": "The losing ending names the memories still missing, and the side panel marks found and missing ones in words.",
+      "acceptance_criteria": [
+        "At 1280 × 800 and 390 × 844, three languages, on the losing ending: the ending text holds the name of each memory without the class found; each memory item's visible text and accessible name differ between found and missing."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/commit/dbe84a65dc42309629bcaba9bea5e47a3b108aaf"
+      ],
+      "focus": "Polish sprint, 16 December 2026",
+      "completion_note": "Automated demo QA in Chromium, in development 0.5.0. The new ja and zh-Hans lines are drafts until a fluent reader reviews them."
+    },
+    {
+      "id": "TB-37",
+      "lane": "bell",
+      "perspective": "Feedback",
+      "priority": "P1",
+      "status": "done",
+      "owner_role": "game-artist with gameplay-engineer",
+      "title": "Pulse the Momentum counter when a bell earns Momentum",
+      "deliverable": "Momentum won at the bell shows on its counter.",
+      "acceptance_criteria": [
+        "At 1280 × 800, Contrast: when Momentum rises, an animation starts on the Momentum counter within 300 ms; with reduce: 0 animations and the number still changes."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/commit/069e060486703c53f9dd512ad8980fcb4d41db1f"
+      ],
+      "focus": "Polish sprint, 16 December 2026",
+      "completion_note": "Automated demo QA in Chromium, in development 0.5.0. The owner's eye must still judge the motion."
+    },
+    {
+      "id": "TB-38",
+      "lane": "bell",
+      "perspective": "Feedback",
+      "priority": "P1",
+      "status": "done",
+      "owner_role": "game-artist with gameplay-engineer",
+      "title": "Name the chosen bond and object and say what is missing on the Anchor Board",
+      "deliverable": "On the Anchor Board a chosen bond and object are named, and the greyed wake button says what is missing.",
+      "acceptance_criteria": [
+        "At 1280 × 800 and 390 × 844, three languages: each anchor option carries aria-pressed with its state; a choice writes visible text naming it within 300 ms; a forced press on the disabled wake button writes the missing choice into a status region."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/commit/de4c0c05b705237f77c87a967644f6a29760a07b"
+      ],
+      "focus": "Polish sprint, 16 December 2026",
+      "completion_note": "Automated demo QA in Chromium, in development 0.5.0. The new ja and zh-Hans lines are drafts until a fluent reader reviews them."
+    },
+    {
+      "id": "TB-39",
+      "lane": "bell",
+      "perspective": "Feedback",
+      "priority": "P1",
+      "status": "done",
+      "owner_role": "game-artist with gameplay-engineer",
+      "title": "Clear the drafted plan when the player presses Revise this plan",
+      "deliverable": "\"Revise this plan\" visibly clears the drafted plan.",
+      "acceptance_criteria": [
+        "At 1280 × 800, Contrast: after \"Revise this plan\" the plan panel shows no drafted action, \"Commit · ring Noon\" is absent or disabled, and no choice is pressed."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/commit/11b73d370fcd1690552ed52569129f4f67aa99ec"
+      ],
+      "focus": "Polish sprint, 16 December 2026",
+      "completion_note": "Automated demo QA in Chromium, in development 0.5.0."
+    },
+    {
+      "id": "TB-40",
+      "lane": "bell",
+      "perspective": "Sound",
+      "priority": "P1",
+      "status": "done",
+      "owner_role": "audio-designer",
+      "title": "Give each commitment, bell, catastrophe and wake its own Tone.js sound with a mute control",
+      "deliverable": "The bells ring: each commitment, bell, catastrophe and wake has its sound, with a mute control.",
+      "acceptance_criteria": [
+        "At 1280 × 800 on the audit's route: 0 sources started before the first user gesture; every event in the Bell list of finding 6 starts at least one source; a mute control on the map and the start dialog, its choice kept across a reload; with mute on, 0 sources started."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/commit/659da5737ddd55cef22f1d63a7f9bdbfb2f6739b",
+        "https://github.com/PaperStrange/IndiaGames/commit/df66f15ee5a3ae3e04aa16c7e17a35239a0133c9",
+        "https://github.com/PaperStrange/IndiaGames/commit/9eb9afbcbcfb0a9c5bce86531711f35898ba2463"
+      ],
+      "focus": "Polish sprint, 16 December 2026",
+      "completion_note": "Automated demo QA in Chromium counts the sources started; no person has listened. The owner's ear judges the sounds, from the listening list SOUNDS in js/sounds.js on the-thirteenth-bell."
+    },
+    {
+      "id": "TB-41",
+      "lane": "bell",
+      "perspective": "Touch, frames and motion",
+      "priority": "P1",
+      "status": "done",
+      "owner_role": "gameplay-engineer",
+      "title": "Make the mode switch and help buttons 44 px and the route's small text 14 px",
+      "deliverable": "On a sideways phone, a tablet and a desktop the mode switch and the help buttons are easy to press, and the small hints are readable.",
+      "acceptance_criteria": [
+        "At 390 × 844, 844 × 390, 820 × 1180 and 1280 × 800, three languages, on the audit's route: \"Original\", \"Contrast\", \"How to play\" and \"I know how to play\" at 44 CSS px or more on their smaller side; the ten strings of finding 3 at 14 CSS px or more."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/commit/49176b04207ce03604b439a080f20b8bb2776f73"
+      ],
+      "focus": "Polish sprint, 16 December 2026",
+      "completion_note": "Automated demo QA in Chromium on emulated sizes, in development 0.5.0. A person must still judge switching the mode on a physical phone held sideways."
+    },
+    {
+      "id": "TB-42",
+      "lane": "bell",
+      "perspective": "Touch, frames and motion",
+      "priority": "P2",
+      "status": "done",
+      "owner_role": "gameplay-engineer",
+      "title": "Show the language hint as visible text on the opening screen and the map",
+      "deliverable": "A touch player sees when the language can be changed.",
+      "acceptance_criteria": [
+        "At 390 × 844, three languages: the sentence of the language menu's title stands in the visible text of the opening screen and the map; 0 hints exist only in a title."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/commit/e684723fa438cf233f86bdb259401992acfc99f8"
+      ],
+      "focus": "Polish sprint, 16 December 2026",
+      "completion_note": "Automated demo QA in Chromium on emulated sizes, in development 0.5.0."
+    },
+    {
+      "id": "TB-43",
+      "lane": "bell",
+      "perspective": "Words",
+      "priority": "P2",
+      "status": "done",
+      "owner_role": "writer-localizer",
+      "title": "Shorten the Original start dialog and call the forecast by one name",
+      "deliverable": "The Original start dialog is short, uses the words the screens use, and calls the forecast by one name.",
+      "acceptance_criteria": [
+        "Original start dialog at 1280 × 800, in view: at most 70 en words, 200 ja characters, 150 zh-Hans characters; at most 4 of the ten game terms of finding TB-F5; \"receipt\" absent; across the dialog, the map, the journal and Contrast, one name for the forecast in each language."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/commit/ef458a92620635f99bd5f2356c8e90f0890d513f"
+      ],
+      "focus": "Polish sprint, 16 December 2026",
+      "completion_note": "Automated demo QA in Chromium, in development 0.5.0. The new ja and zh-Hans lines are drafts until a fluent reader reviews them; whether a newcomer understands the dialog needs a human session."
+    },
+    {
+      "id": "TB-44",
+      "lane": "bell",
+      "perspective": "Words",
+      "priority": "P2",
+      "status": "done",
+      "owner_role": "writer-localizer",
+      "title": "Name what each mode changes on its switch and dialog heading",
+      "deliverable": "The mode names say what is different about each run.",
+      "acceptance_criteria": [
+        "Three languages: the header switch and both dialog headings each hold a phrase that names what the mode changes; the text \"Try GameJam\" is absent; the address ?mode=contrast and the mode ids stay."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/commit/6c0b2fac3b20ee4f77d9f174790985706e35b8d6"
+      ],
+      "focus": "Polish sprint, 16 December 2026",
+      "completion_note": "Automated demo QA in Chromium, in development 0.5.0. The new ja and zh-Hans labels are drafts until a fluent reader reviews them."
+    },
+    {
+      "id": "TB-45",
+      "lane": "bell",
+      "perspective": "Words",
+      "priority": "P2",
+      "status": "done",
+      "owner_role": "writer-localizer",
+      "title": "Say on the I know how to play button that it records learning time",
+      "deliverable": "\"I know how to play\" says what it records.",
+      "acceptance_criteria": [
+        "At 1280 × 800, three languages: the label before the press, or a visible sentence within 300 ms after it, names what the press records."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/commit/74b1a76d3ca7aac56c05bca6478888b8975f4fee"
+      ],
+      "focus": "Polish sprint, 16 December 2026",
+      "completion_note": "Automated demo QA in Chromium, in development 0.5.0. The new ja and zh-Hans labels are drafts until a fluent reader reviews them."
+    },
+    {
+      "id": "TB-46",
+      "lane": "bell",
+      "perspective": "Look",
+      "priority": "P1",
+      "status": "done",
+      "owner_role": "game-artist",
+      "title": "Dress Contrast in the look thirteenth-bell-b Leaded Glass",
+      "deliverable": "Contrast wears the look thirteenth-bell-b Leaded Glass; Original keeps its present look.",
+      "acceptance_criteria": [
+        "The measures of card A-4 of docs/knowledge/art-direction.md on the Contrast route, as for SH-45: functional text at 14 CSS px or more, touch targets at 44 × 44 CSS px or more, text contrast at 4.5 to 1 or more."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+      "human_participants_required": false,
+      "completion_evidence": [
+        "https://github.com/PaperStrange/IndiaGames/commit/1b8ba0719302c122cc30f1fe5d119770c8cb2e6d",
+        "https://github.com/PaperStrange/IndiaGames/commit/d3d2f44cace3ad0c1d8b47bf20740612327be1e0",
+        "https://github.com/PaperStrange/IndiaGames/commit/63b2b7bacb059fbb8be6cb0c211c09ee270fe0a7"
+      ],
+      "focus": "Polish sprint, 16 December 2026",
+      "completion_note": "Automated demo QA in Chromium measures the A-4 floors, in development 0.5.0. The owner's eye judges the look, from the look record docs/LOOK-TB-46.md on the-thirteenth-bell."
     },
     {
       "id": "TN-01",
