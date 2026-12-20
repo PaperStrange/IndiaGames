@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { LOCALES, localeCatalog, validateCatalogs } from '../play/locales.js';
 
 export const PLAY_PATH = 'memorable-moments-game/play';
-export const PLAY_FILES = Object.freeze(['README.md', 'content.js', 'countdown.js', 'game.js', 'icons.js', 'index.html', 'locale-catalog.json', 'locales.js', 'messages.js', 'state.js', 'style.css', 'views.js']);
+export const PLAY_FILES = Object.freeze(['README.md', 'content.js', 'countdown.js', 'game.js', 'icons.js', 'index.html', 'locale-catalog.json', 'locales.js', 'messages.js', 'sounds.js', 'state.js', 'style.css', 'Tone.js', 'Tone.js.LICENSE.txt', 'views.js']);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const git = (repo, ...args) => execFileSync('git', ['-C', repo, ...args], { maxBuffer: 8 * 1024 * 1024 });
 

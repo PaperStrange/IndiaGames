@@ -229,6 +229,16 @@ strong {
   margin-left:12px;
 }
 
+.sound-button {
+  min-width:44px;
+  min-height:44px;
+}
+
+.sound-button[aria-pressed="true"] {
+  color:var(--quiet);
+  text-decoration:line-through;
+}
+
 .primary,.secondary {
   display:inline-flex;
   align-items:center;

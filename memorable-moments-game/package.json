@@ -12,6 +12,7 @@
     "test:touch": "node tests/touch-browser.mjs",
     "test:feedback": "node tests/feedback-browser.mjs",
     "test:words": "node tests/words-browser.mjs",
+    "test:sound": "node tests/sound-browser.mjs",
     "export:development": "node scripts/development-export.mjs",
     "verify:development": "node scripts/verify-development-export.mjs"
   },

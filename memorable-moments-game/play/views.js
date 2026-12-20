@@ -29,10 +29,14 @@ export function workshopStage(state, locale, controls = true) {
   const traveler = state.tested ? `<path d="${path}" fill="none" stroke="#879c77" stroke-dasharray="6 8" stroke-width="3"/><g class="stage-traveler" style="offset-path:path('${path}')">${figure}</g>` : `<g transform="translate(85 310)">${figure}</g>`;
   return `<div class="workshop-stage ${state.tested ? 'tested' : ''}" data-position="${h(position || 'none')}"><svg viewBox="0 0 600 420" preserveAspectRatio="none" aria-hidden="true">${landscape}${effect}${traveler}</svg><div class="object-token object-a"><b>A</b><span>${h(state.objects[0])}</span></div>${controls ? ARRANGEMENTS.map(place => `<button class="drop-spot spot-${place} ${position === place ? 'selected' : ''}" data-action="arrange" data-position="${place}" aria-pressed="${position === place}">${t(`workshop.${scene}.${place}.label`)}</button>`).join('') : ''}<${controls ? 'button' : 'div'} class="object-token object-b at-${position || 'none'}" ${controls ? `id="moving-object" aria-label="${t('workshop.drag')}" aria-describedby="move-help"` : ''}><b>B</b><span>${h(state.objects[1] || message(locale, 'workshop.unplaced'))}</span></${controls ? 'button' : 'div'}></div>`;
 }
-export function pageParts(locale) {
+// 静音按钮在页头，所以每个画面都有；aria-label 固定，按下状态由 aria-pressed 与可见文字一起表示
+export function soundButton(locale, muted) {
+  return `<button class="text-button sound-button" id="sound-button" aria-label="${h(message(locale, 'sound.mute'))}" aria-pressed="${muted}">${h(message(locale, muted ? 'sound.off' : 'sound.on'))}</button>`;
+}
+export function pageParts(locale, muted = false) {
   const t = (key, args) => h(message(locale, key, args));
   return {
-    header: `<a class="wordmark" href="./" aria-label="${t('home.label')}"><span class="brand-mark" aria-hidden="true">${icon('✳')}</span> small hours<span class="edition">${t('edition')}</span></a><div class="header-right"><span class="tiny-label">${t('header.tag')}</span><button class="text-button" id="about-button">${t('about.button')} ${arrow}</button></div>`,
+    header: `<a class="wordmark" href="./" aria-label="${t('home.label')}"><span class="brand-mark" aria-hidden="true">${icon('✳')}</span> small hours<span class="edition">${t('edition')}</span></a><div class="header-right"><span class="tiny-label">${t('header.tag')}</span>${soundButton(locale, muted)}<button class="text-button" id="about-button">${t('about.button')} ${arrow}</button></div>`,
     footer: `<span>${t('footer.promise')}</span><span>${t('footer.edition')}</span>`,
     about: `<form method="dialog"><button class="close" aria-label="${t('about.close')}">×</button></form><p class="eyebrow">${t('about.tag')}</p><h2>${lines(message(locale, 'about.title'))}</h2><p>${t('about.flow')}</p><p>${t('about.freedom')}</p><p>${t('about.privacy')}</p><p class="small">${t('about.people')}</p><form method="dialog"><button class="primary">${t('about.ok')}</button></form>`
   };

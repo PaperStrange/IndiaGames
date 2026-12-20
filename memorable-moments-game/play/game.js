@@ -1,7 +1,9 @@
 import { fresh, begin, choose, seal, sealLine, keepsakeSvg, escapeHtml as h, contribute, arrange, testAssembly, sealAssembly, editObject } from './state.js';
-import { view, pageParts } from './views.js';
+import { view, pageParts, soundButton } from './views.js';
 import { createCountdown } from './countdown.js';
 import { message, readPreference, savePreference, resolveLocale, LOCALES, limitText, graphemes } from './locales.js';
+import { playSound, readMuted, saveMuted, setMuted, isMuted } from './sounds.js';
+setMuted(readMuted(() => window.localStorage));
 let state = fresh();
 const app = document.querySelector('#app');
 const preference = readPreference(() => window.localStorage);
@@ -13,17 +15,27 @@ const dateLabel = () => new Intl.DateTimeFormat(locale, { month: 'long', day: 'n
 const t = (key, values) => message(locale, key, values);
 const countdown = createCountdown({
   onTick: remaining => { app.querySelector('#timer').textContent = `0:${String(remaining).padStart(2, '0')}`; },
-  onFinish: () => { app.querySelector('#timer').dataset.state = 'finished'; app.querySelector('#timer-status').textContent = t('timer.finished'); },
+  onFinish: () => { app.querySelector('#timer').dataset.state = 'finished'; app.querySelector('#timer-status').textContent = t('timer.finished'); playSound('timer-end'); },
 });
+function toggleSound(event) {
+  setMuted(!isMuted());
+  saveMuted(() => window.localStorage, isMuted());
+  // 原处换掉按钮，焦点留在按钮上
+  event.currentTarget.outerHTML = soundButton(locale, isMuted());
+  const button = document.querySelector('#sound-button');
+  button.addEventListener('click', toggleSound);
+  button.focus();
+}
 function renderPage() {
   document.documentElement.lang = locale;
   document.title = t('page.title');
   document.querySelector('meta[name="description"]').content = t('page.description');
-  const parts = pageParts(locale);
+  const parts = pageParts(locale, isMuted());
   document.querySelector('.topbar').innerHTML = parts.header;
   document.querySelector('.site-footer').innerHTML = parts.footer;
   document.querySelector('#about').innerHTML = parts.about;
   document.querySelector('#about-button').addEventListener('click', () => document.querySelector('#about').showModal());
+  document.querySelector('#sound-button').addEventListener('click', toggleSound);
 }
 function render(focus = true, keepTimer = false) {
   if (!keepTimer) countdown.cancel();
@@ -46,7 +58,7 @@ function confirmEnd() {
   document.body.append(dialog);
   dialog.addEventListener('close', () => dialog.remove());
   dialog.querySelector('[data-cancel]').onclick = () => dialog.close();
-  dialog.querySelector('[data-confirm]').onclick = () => { dialog.close(); erase(); };
+  dialog.querySelector('[data-confirm]').onclick = () => { dialog.close(); erase(); playSound('end'); };
   dialog.showModal();
 }
 // 同一画面重新渲染后（例如换语言），按倒数的当前状态恢复计时数字、按钮与提示
@@ -69,6 +81,7 @@ function startTimer(button) {
   timer.focus({ preventScroll: true });
   button.disabled = true;
   button.textContent = t('timer.running');
+  playSound('timer-start');
 }
 function download() {
   const context = document.createElement('canvas').getContext('2d');
@@ -80,6 +93,7 @@ function download() {
   document.body.append(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   document.querySelector('#download-status').textContent = t('keepsake.downloaded');
+  playSound('download');
 }
 app.addEventListener('click', event => {
   const button = event.target.closest('[data-action]');
@@ -87,17 +101,17 @@ app.addEventListener('click', event => {
   const action = button.dataset.action;
   if (button.getAttribute('aria-disabled') === 'true') return explainMissingStep(action);
   if (action === 'end') return confirmEnd();
-  if (action.startsWith('start-') && ['start-pair','start-solo'].includes(action)) { state = begin(state, action === 'start-solo' ? 'solo' : 'pair'); return render(); }
+  if (action.startsWith('start-') && ['start-pair','start-solo'].includes(action)) { state = begin(state, action === 'start-solo' ? 'solo' : 'pair'); render(); return playSound('start'); }
   if (action === 'scene' && state.step === 'scene') { state = { ...state, sceneIndex: Number(button.dataset.index) }; render(false); app.querySelector(`[data-index="${state.sceneIndex}"]`).focus({preventScroll:true}); return; }
   const transitions = { 'start-scene': ['scene','build-a'], 'ready-build-b': ['pass-build-b','build-b'], 'ready-a': ['pass-a','choose-a'], 'ready-b': ['pass-b','choose-b'], 'reveal': ['together','reveal'], 'action': ['reveal','action'], 'write': ['action','pass-write-a'], 'ready-write-a': ['pass-write-a','write-a'], 'ready-write-b': ['pass-write-b','write-b'] };
-  if (transitions[action] && state.step === transitions[action][0]) return go(transitions[action][1]);
+  if (transitions[action] && state.step === transitions[action][0]) { go(transitions[action][1]); if (action === 'reveal') playSound('reveal'); return; }
   if (action === 'example-object' && ['build-a','build-b'].includes(state.step) && !composing) { const field = app.querySelector('#object-name'); field.value = t(`workshop.object.${state.step === 'build-a' ? 'a' : 'b'}`); updateWriting(field); field.focus(); return; }
-  if (action === 'contribute' && !composing) { const next = contribute(state, app.querySelector('#object-name')?.value || ''); if (next !== state) { state = next; render(); } return; }
+  if (action === 'contribute' && !composing) { const sound = state.step === 'build-a' ? 'object-a' : 'object-b', next = contribute(state, app.querySelector('#object-name')?.value || ''); if (next !== state) { state = next; render(); playSound(sound); } return; }
   if (action === 'edit-object') { state = editObject(state, Number(button.dataset.person)); return render(); }
   if (action === 'cancel-object' && state.editing && !composing) { state = { ...state, step: 'assemble', editing: false }; return render(); }
   if (action === 'arrange') return positionObject(button.dataset.position, `[data-action="arrange"][data-position="${button.dataset.position}"]`);
-  if (action === 'test-invention') { state = testAssembly(state); renderKeepingResult(); app.querySelector('[data-action="test-invention"]')?.focus({preventScroll:true}); return; }
-  if (action === 'seal-invention') { const next = sealAssembly(state); if (next !== state) { state = next; render(); } return; }
+  if (action === 'test-invention') { const next = testAssembly(state); state = next; renderKeepingResult(); app.querySelector('[data-action="test-invention"]')?.focus({preventScroll:true}); if (next.tested) playSound(`test-${next.arrangement}`); return; }
+  if (action === 'seal-invention') { const next = sealAssembly(state); if (next !== state) { state = next; render(); playSound('kept'); } return; }
   if (action === 'revise-invention' && ['action','keepsake'].includes(state.step)) { state = { ...state, assemblyReturn: state.step, step: 'assemble', assembled: false, tested: false }; return render(); }
   if (action === 'start-mystery' && state.step === 'action') { state = { ...state, step: 'pass-a', answers: [null,null], choice: null, guess: null }; return render(); }
   if (['choose','guess'].includes(action)) {
@@ -105,12 +119,12 @@ app.addEventListener('click', event => {
     const selector = `[data-action="${action}"][data-id="${button.dataset.id}"]`;
     render(false); app.querySelector(selector)?.focus({ preventScroll: true }); return;
   }
-  if (action === 'seal') { const next = seal(state); if (next !== state) { state = next; render(); } return; }
-  if (action === 'seal-line') { if (composing) return; state = sealLine(state, app.querySelector('#memory')?.value || '', locale); return render(); }
+  if (action === 'seal') { const person = state.step === 'choose-a' ? 0 : 1, next = seal(state); if (next !== state) { state = next; render(); playSound('seal', person); } return; }
+  if (action === 'seal-line') { if (composing) return; const before = state.step; state = sealLine(state, app.querySelector('#memory')?.value || '', locale); render(); if (state.step !== before) playSound(state.step === 'keepsake' ? 'keepsake' : 'line'); return; }
   if (action === 'timer' && state.step === 'action') return startTimer(button);
   if (action === 'download' && state.step === 'keepsake') return download();
   if (action === 'swap' && state.step === 'action') { state = begin(state, state.mode); return render(); }
-  if (action === 'again' && state.step === 'keepsake') { const mode = state.mode; const nextScene = (state.sceneIndex + 1) % 3; state = { ...begin(state, mode), sceneIndex: nextScene }; render(); }
+  if (action === 'again' && state.step === 'keepsake') { const mode = state.mode; const nextScene = (state.sceneIndex + 1) % 3; state = { ...begin(state, mode), sceneIndex: nextScene }; render(); playSound('again'); }
 });
 // 灰色按钮被按下时，在 status 区域说出还缺哪一步
 function explainMissingStep(action) {
@@ -149,7 +163,9 @@ function renderKeepingResult() {
 }
 function positionObject(position, selector = '#moving-object') {
   const before = app.querySelector('#moving-object').getBoundingClientRect();
+  const previous = state;
   state = arrange(state, position); renderKeepingResult();
+  if (state !== previous) playSound(previous.tested ? 'invalidated' : 'move', position);
   // FLIP：新的棋子先放回原位置，再由 CSS transform transition 移到新位置；拖动与键盘移动走同一段动画
   const token = app.querySelector('#moving-object'), after = token.getBoundingClientRect();
   token.style.transform = `translate(calc(-50% + ${before.left - after.left}px), calc(-50% + ${before.top - after.top}px))`;
