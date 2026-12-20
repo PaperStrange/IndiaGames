@@ -57,7 +57,7 @@ Builds use relative URLs and bundle all required runtime dependencies. Serve the
 
 [Iteration decision and research](../../docs/gamejam/vivid-iteration-2026-10-21/DECISION.md) · [human-study preparation](../../docs/gamejam/vivid-iteration-2026-10-21/human-study/README.md)
 
-The portable build includes `third-party-notices.txt` for bundled Three.js and Vite code. Candidates 0.1.0–0.1.3 remain immutable on master. Version 0.1.1 added these notices; 0.1.2 added story-owned scene captions and accessible illustration labels; 0.1.3 corrected the shared alignment-helper layout. Version 0.1.4 derives and checks the gallery's package badge and adds a small inline collection icon; story reducers, save schemas, rendering bundles and art are unchanged from 0.1.3. Read the [November 6 verification and staging handoff](../../docs/gamejam/maintenance-2026-11-06/README.md) for actual test scope and remaining human work.
+The portable build includes `third-party-notices.txt` for bundled Three.js, Vite and Tone.js code; `scripts/check-build-version.mjs` fails a build whose notices lack the `LICENSE.md` of the installed `tone` package. Candidates 0.1.0–0.1.3 remain immutable on master. Version 0.1.1 added these notices; 0.1.2 added story-owned scene captions and accessible illustration labels; 0.1.3 corrected the shared alignment-helper layout. Version 0.1.4 derives and checks the gallery's package badge and adds a small inline collection icon; story reducers, save schemas, rendering bundles and art are unchanged from 0.1.3. Read the [November 6 verification and staging handoff](../../docs/gamejam/maintenance-2026-11-06/README.md) for actual test scope and remaining human work.
 
 
 ## December 2 development redesign

@@ -10,7 +10,8 @@ import { fileURLToPath } from "node:url";
 import { after, afterEach, before, beforeEach, test } from "node:test";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const inputPaths = ["scripts/check-build-version.mjs", "package.json", "package-lock.json", "dist/index.html"];
+const inputPaths = ["scripts/check-build-version.mjs", "package.json", "package-lock.json", "dist/index.html",
+  "dist/third-party-notices.txt", "node_modules/tone/LICENSE.md"];
 const hashes = async () => Promise.all(inputPaths.map(async path =>
   createHash("sha256").update(await readFile(join(root, path))).digest("hex")));
 let originalHashes;
@@ -22,6 +23,7 @@ beforeEach(async () => {
   fixture = await mkdtemp(join(tmpdir(), "vivid-version-guard-"));
   await mkdir(join(fixture, "scripts"));
   await mkdir(join(fixture, "dist"));
+  await mkdir(join(fixture, "node_modules/tone"), { recursive: true });
   await Promise.all(inputPaths.map(path => copyFile(join(root, path), join(fixture, path))));
 });
 afterEach(async () => { if (fixture) await rm(fixture, { recursive: true, force: true }); });
@@ -81,4 +83,12 @@ test("rejects duplicate visible badges", async () => {
 test("rejects an untransformed version placeholder", async () => {
   await changeHtml(html => html + "\n<!-- %PACKAGE_VERSION% -->\n");
   rejects("Version placeholder must be transformed");
+});
+test("rejects notices without the Tone.js licence text", async () => {
+  const path = join(fixture, "dist/third-party-notices.txt");
+  const notices = await readFile(path, "utf8");
+  const start = notices.indexOf("tone 15.1.22\n");
+  assert.notEqual(start, -1, "The actual notices must name tone 15.1.22");
+  await writeFile(path, notices.slice(0, start));
+  rejects("Notices must carry the Tone.js licence text");
 });
