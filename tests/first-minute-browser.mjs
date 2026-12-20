@@ -90,11 +90,38 @@ async function checkStartButton(mode, locale) {
   await context.close();
 }
 
+// 第一次付出代价的行动：Original 在场景里选第一项行动，Contrast 从 Mina 的按钮进入并提交计划
+const FIRST_PAID_ACTION = {
+  original: { inputs: ['#startBtn', '[data-place="bell-square"]', '[data-action="world-0-square-0"]'], forward: '#continueBtn' },
+  contrast: { inputs: ['#startBtn', '#followMina', '[data-action="square-flowers"]', '#continueBtn'], forward: '#batchContinue' },
+};
+
+// TB-32：第一次付出代价之后，唯一让一天继续的按钮落在视口之内
+async function checkForwardButton(mode, viewportName, locale) {
+  const { context, page, errors } = await openGame(mode, viewportName, locale);
+  const route = FIRST_PAID_ACTION[mode];
+  for (const selector of route.inputs) {
+    await press(page, viewportName, selector);
+    // 进入场景时页面会平滑滚动，等它停下再按下一个控件
+    await page.waitForTimeout(800);
+  }
+  assert.equal(await page.locator('#actionMetric').innerText(), '1', 'one paid action');
+  const forward = await box(page, route.forward);
+  // 此刻还能按的其他游戏控件：地点、预测和场景行动都应当已经停用
+  const otherEnabled = await page.evaluate((forwardSelector) => [...document.querySelectorAll('.place, .prediction, #choices .choice')].filter((el) => !el.disabled && el.checkVisibility() && !el.matches(forwardSelector)).length, route.forward);
+  await press(page, viewportName, route.forward);
+  assert.equal(await page.locator('.phase.active').getAttribute('data-phase'), '1', 'the forward button moves the day to Noon');
+  assert.deepEqual(errors, []);
+  record('TB-32', mode, viewportName, locale, { forwardButton: forward, otherEnabledControls: otherEnabled }, forward.inside && forward.uncovered && otherEnabled === 0);
+  await context.close();
+}
+
 (async () => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || '/usr/bin/chromium', args: ['--no-sandbox'] });
   report.browser = browser.version();
   for (const mode of Object.keys(ADDRESSES)) for (const locale of Object.keys(BROWSER_LOCALES)) await checkStartButton(mode, locale);
+  for (const mode of Object.keys(ADDRESSES)) for (const viewportName of Object.keys(VIEWPORTS)) for (const locale of Object.keys(BROWSER_LOCALES)) await checkForwardButton(mode, viewportName, locale);
   const failed = report.cases.filter((entry) => !entry.pass);
   report.status = failed.length ? 'fail' : 'pass';
   assert.deepEqual(failed, [], 'first-minute layout checks');
