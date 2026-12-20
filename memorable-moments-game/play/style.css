@@ -530,7 +530,7 @@ strong {
   border-radius:50% 50% 0 0;
   bottom:-35px;
   left:calc(50% - 80px);
-  background:#d4d8bf;
+  background:var(--sh-teal);
 }
 
 .scene-illustration>span {
@@ -549,7 +549,7 @@ strong {
 }
 
 .scene-1:before {
-  background:#6c8980;
+  background:var(--sh-teal);
   z-index:-1;
 }
 
@@ -562,7 +562,7 @@ strong {
 }
 
 .scene-2:before {
-  background:#e4d3ac;
+  background:var(--sh-teal);
   z-index:-1;
 }
 
@@ -984,7 +984,7 @@ textarea::placeholder {
   content:'';
   position:absolute;
   inset:9px;
-  border:1px solid #e4decd;
+  border:1px solid var(--sh-cream);
   pointer-events:none;
 }
 
@@ -1044,7 +1044,7 @@ dialog {
 }
 
 dialog::backdrop {
-  background:#1E120Bd9;
+  background:var(--sh-shadow);
 }
 
 dialog h2 {

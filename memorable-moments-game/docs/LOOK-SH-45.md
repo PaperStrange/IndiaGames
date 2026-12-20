@@ -44,7 +44,7 @@ The downloaded SVG keeps the same pairs: a shadow sheet with cream text, an ambe
 
 ## Floors (card A-4)
 
-On every screen of the route, at 390 × 844, 844 × 390 and 1280 × 800 CSS px, in `en`, `ja` and `zh-Hans`: functional text at 14 CSS px or more, touch targets at 44 × 44 CSS px or more, text contrast at 4.5 to 1 or more, and every text colour on its ground belongs to the text pairs above. No gradient in `background-image` and no glow in `filter`, `box-shadow` or `text-shadow` on the play surface. The untried-place mark is present on the arranging screen. `tests/look-browser.mjs` measures these. Viewport emulation is emulation; a physical device has not shown the build.
+On every screen of the route, at 390 × 844, 844 × 390 and 1280 × 800 CSS px, in `en`, `ja` and `zh-Hans`: functional text at 14 CSS px or more, touch targets at 44 × 44 CSS px or more, text contrast at 4.5 to 1 or more, and every text colour on its ground belongs to the text pairs above. Every colour drawn by a `::before`, an `::after` or the dialog's `::backdrop` is one of the five colours, opaque. No gradient in `background-image` and no glow in `filter`, `box-shadow` or `text-shadow` on the play surface. The untried-place mark is present on the arranging screen. `tests/look-browser.mjs` measures these. Viewport emulation is emulation; a physical device has not shown the build.
 
 ## Expected reaction of the owner
 

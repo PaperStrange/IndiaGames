@@ -31,6 +31,8 @@ const ROUTE = [
 ];
 // small-hours-c 可承载文字的四组颜色(docs/LOOK-SH-45.md)
 const TEXT_PAIRS = [['#1e120b','#f0b23e'],['#fff1c9','#1e120b'],['#fff1c9','#1f5f58'],['#fff1c9','#a5281b']];
+// small-hours-c 的五种颜色;::before、::after 与对话框的 ::backdrop 只能用这些颜色画
+const PALETTE = ['#1e120b', '#f0b23e', '#fff1c9', '#1f5f58', '#a5281b'];
 const MIN_TEXT_PX = 14, MIN_TARGET_PX = 44, MIN_CONTRAST = 4.5;
 const luminance = hex => { const c = [1,3,5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
@@ -40,9 +42,24 @@ function measureScreen() {
   const hex = rgb => { const m = rgb.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); if (p.length === 4 && p[3] === 0) return null; return '#' + p.slice(0, 3).map(v => Math.round(v).toString(16).padStart(2, '0')).join(''); };
   const visible = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0; };
   const ground = el => { for (let n = el; n; n = n.parentElement) { const c = hex(getComputedStyle(n).backgroundColor); if (c) return c; } return '#ffffff'; };
-  const texts = [], targets = [], glows = [];
+  const texts = [], targets = [], glows = [], pseudoColors = [];
+  // 伪元素的颜色:文字色、背景色、可见边框与轮廓的颜色;content 为 none 的伪元素不绘制,跳过。
+  // 半透明的颜色会与下层混出调色板以外的颜色,记为带 alpha 的值,检查时不在调色板内
+  const readPseudo = (el, pseudo) => {
+    const p = getComputedStyle(el, pseudo);
+    if (pseudo !== '::backdrop' && (p.content === 'none' || p.content === 'normal' || p.display === 'none')) return;
+    const cls = typeof el.className === 'string' ? el.className : '';
+    const add = (property, value) => { const c = hex(value); if (!c) return; const alpha = value.match(/rgba?\([^)]*[,/]\s*([\d.]+)\s*\)/); pseudoColors.push({tag:el.tagName.toLowerCase(), cls, pseudo, property, color:alpha && Number(alpha[1]) < 1 ? `${c} alpha ${alpha[1]}` : c}); };
+    add('color', p.color);
+    add('background-color', p.backgroundColor);
+    for (const side of ['Top', 'Right', 'Bottom', 'Left']) if (parseFloat(p[`border${side}Width`]) > 0 && p[`border${side}Style`] !== 'none') add(`border-${side.toLowerCase()}-color`, p[`border${side}Color`]);
+    if (parseFloat(p.outlineWidth) > 0 && p.outlineStyle !== 'none') add('outline-color', p.outlineColor);
+    if (p.backgroundImage.includes('gradient') || p.filter !== 'none' || p.boxShadow !== 'none' || p.textShadow !== 'none') glows.push({tag:el.tagName.toLowerCase(), cls, pseudo, backgroundImage:p.backgroundImage, filter:p.filter, boxShadow:p.boxShadow, textShadow:p.textShadow});
+  };
   for (const el of document.body.querySelectorAll('*')) {
     if (!visible(el)) continue;
+    readPseudo(el, '::before'); readPseudo(el, '::after');
+    if (el.matches('dialog:modal')) readPseudo(el, '::backdrop');
     const s = getComputedStyle(el);
     if (s.backgroundImage.includes('gradient') || s.filter !== 'none' || s.backdropFilter !== 'none' || s.boxShadow !== 'none' || s.textShadow !== 'none') glows.push({tag:el.tagName.toLowerCase(), cls:typeof el.className === 'string' ? el.className : '', backgroundImage:s.backgroundImage, filter:s.filter, boxShadow:s.boxShadow, textShadow:s.textShadow});
     const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join(' ').trim();
@@ -52,7 +69,7 @@ function measureScreen() {
   const svgEffects = document.querySelectorAll('#app linearGradient, #app radialGradient, #app filter').length;
   const spots = [...document.querySelectorAll('.drop-spot')].map(el => ({position:el.dataset.position, untried:el.classList.contains('untried'), borderStyle:getComputedStyle(el).borderTopStyle, mark:Boolean(el.querySelector('.place-mark'))}));
   const rods = [...document.querySelectorAll('.object-token')].map(el => Boolean(el.querySelector('.puppet-rod')));
-  return {texts, targets, glows, svgEffects, spots, rods, overflowX:document.documentElement.scrollWidth > window.innerWidth};
+  return {texts, targets, glows, pseudoColors, svgEffects, spots, rods, overflowX:document.documentElement.scrollWidth > window.innerWidth};
 }
 
 let browser;
@@ -76,12 +93,14 @@ try {
       const tiny = s.targets.filter(t => t.width < MIN_TARGET_PX || t.height < MIN_TARGET_PX);
       const dim = s.texts.filter(t => !t.color || contrast(t.color, t.ground) < MIN_CONTRAST);
       const offPair = s.texts.filter(t => !TEXT_PAIRS.some(([c, g]) => c === t.color && g === t.ground));
-      report.measurements.push({where, smallestText:Math.min(...s.texts.map(t => t.fontPx)), smallestTarget:Math.min(...s.targets.map(t => Math.min(t.width, t.height))), lowestContrast:Math.min(...s.texts.filter(t => t.color).map(t => contrast(t.color, t.ground))), overflowX:s.overflowX, small, tiny, dim, offPair:offPair.map(t => ({text:t.text, cls:t.cls, color:t.color, ground:t.ground})), glows:s.glows, svgEffects:s.svgEffects, spots:s.spots, rods:s.rods});
+      const offPalette = s.pseudoColors.filter(p => !PALETTE.includes(p.color));
+      report.measurements.push({where, smallestText:Math.min(...s.texts.map(t => t.fontPx)), smallestTarget:Math.min(...s.targets.map(t => Math.min(t.width, t.height))), lowestContrast:Math.min(...s.texts.filter(t => t.color).map(t => contrast(t.color, t.ground))), overflowX:s.overflowX, small, tiny, dim, offPair:offPair.map(t => ({text:t.text, cls:t.cls, color:t.color, ground:t.ground})), pseudoColorsRead:s.pseudoColors.length, offPalette, glows:s.glows, svgEffects:s.svgEffects, spots:s.spots, rods:s.rods});
       const before = failures.length;
       check(small.length === 0, `${where}: text under 14 CSS px ${JSON.stringify(small.slice(0, 3))}`);
       check(tiny.length === 0, `${where}: target under 44 x 44 CSS px ${JSON.stringify(tiny.slice(0, 3))}`);
       check(dim.length === 0, `${where}: text contrast under 4.5 to 1 ${JSON.stringify(dim.slice(0, 3))}`);
       check(offPair.length === 0, `${where}: text colour outside the text pairs (${offPair.length}) ${JSON.stringify(offPair.slice(0, 3))}`);
+      check(offPalette.length === 0, `${where}: ::before or ::after colour outside the palette (${offPalette.length}) ${JSON.stringify(offPalette.slice(0, 3))}`);
       check(s.glows.length === 0 && s.svgEffects === 0, `${where}: gradient or glow (${s.glows.length} styles, ${s.svgEffects} SVG effects) ${JSON.stringify(s.glows.slice(0, 2))}`);
       check(!s.overflowX, `${where}: horizontal overflow`);
       if (name === '06-arrange') check(s.spots.length === 3 && s.spots.every(p => p.untried && p.mark && p.borderStyle === 'dashed'), `${where}: every open place carries the untried mark ${JSON.stringify(s.spots)}`);
