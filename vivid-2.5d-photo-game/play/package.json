@@ -19,7 +19,8 @@
     "test:browser:stage-layout": "node test/stage-layout-browser.mjs",
     "test:browser:first-minute": "node test/first-minute-browser.mjs",
     "test:browser:touch": "node test/touch-browser.mjs",
-    "test:browser:sound": "node test/sound-browser.mjs"
+    "test:browser:sound": "node test/sound-browser.mjs",
+    "test:browser:look": "node test/look-browser.mjs"
   },
   "dependencies": {
     "three": "0.186.1",
