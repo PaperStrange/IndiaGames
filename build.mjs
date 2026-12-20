@@ -22,6 +22,9 @@ const scriptPaths = ['js/actions.js','js/echo-time.js','js/visit-plan.js','js/sq
 // Tone.js stays inert text until the first user gesture (js/sounds.js runs it then).
 const toneLibrary = read('js/vendor/tone.js');
 if (/<\/script/i.test(toneLibrary)) throw new Error('build.mjs: js/vendor/tone.js contains a closing script tag');
+// Tone.js 的 MIT licence 全文原样写进 HTML comment，随单文件构建一起分发
+const toneLicense = read('js/vendor/tone-LICENSE.md');
+if (toneLicense.includes('--')) throw new Error('build.mjs: js/vendor/tone-LICENSE.md cannot sit inside an HTML comment');
 const scripts = Object.fromEntries(scriptPaths.map(path => [path, read(path)]));
 // Validate the entire translation contract before writing either output file.
 const context = {window:{}};
@@ -45,7 +48,7 @@ function replaceOrThrow(haystack, needle, replacer, label) {
 for (const path of scriptPaths) {
   html = replaceOrThrow(html, `<script src="${path}"></script>`, () => `<script>\n${scripts[path]}\n</script>`, path === 'js/echo-time.js' ? 'echo rules' : path);
 }
-html = replaceOrThrow(html, '<script type="text/plain" id="toneLibrary" data-src="js/vendor/tone.js"></script>', () => `<script type="text/plain" id="toneLibrary">\n${toneLibrary}\n</script>`, 'Tone.js library');
+html = replaceOrThrow(html, '<script type="text/plain" id="toneLibrary" data-src="js/vendor/tone.js"></script>', () => `<!-- Tone.js 15.1.22, js/vendor/tone-LICENSE.md:\n${toneLicense}-->\n  <script type="text/plain" id="toneLibrary">\n${toneLibrary}\n</script>`, 'Tone.js library');
 html = replaceOrThrow(html, '<link rel="stylesheet" href="css/main.css">', () => `<style>\n${css}\n</style>`, 'css link');
 html = replaceOrThrow(html, 'assets/images/town-map.svg', () => `data:image/svg+xml;base64,${mapB64}`, 'town map');
 html = replaceOrThrow(html, 'assets/images/town-map-nocturne.svg', () => `data:image/svg+xml;base64,${nocturneB64}`, 'Contrast town map');

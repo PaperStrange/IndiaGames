@@ -11,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_NAME = 'thirteenth-bell-playable-demo.html'
+TONE_LICENSE = ROOT / 'js/vendor/tone-LICENSE.md'
 
 
 def inventory(directory):
@@ -52,6 +53,9 @@ def main():
                                     cwd=ROOT, capture_output=True, text=True)
             if result.returncode:
                 raise RuntimeError(f'Build {number} failed: {result.stderr or result.stdout}')
+            # 构建产物必须原样附带 Tone.js 的 MIT licence 全文
+            if TONE_LICENSE.read_bytes() not in output.read_bytes():
+                raise ValueError(f'Build {number} lacks the Tone.js licence text of {TONE_LICENSE.name}')
             builds.append(inventory(directory))
         if builds[0] != builds[1]:
             raise ValueError('The two clean build inventories differ')
