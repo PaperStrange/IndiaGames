@@ -106,16 +106,16 @@ Order: the words standing between a newcomer and the first action, first; then l
 
 ## Look
 
-Owning role: `game-artist`, from the owner's pick in [`LOOK.md`](LOOK.md). Every card in this topic depends on that pick: it waits until the owner names one option for the game.
+Owning role: `game-artist`, from the owner's pick of 18 December 2026 in [`LOOK.md`](LOOK.md): `small-hours-c`, `keepers-frame-a`, `thirteenth-bell-b`, `toms-notebook-b`. Each card builds its game's picked option and holds what the section "The owner's pick" of `LOOK.md` names for it.
 
 | Card | Game | What the player gets | Findings it repairs | Check that proves the repair | Owner | What a person must still judge |
 |---|---|---|---|---|---|---|
-| SH-45 | Small Hours | Apply the look the owner picks from `LOOK.md` (`small-hours-a`, `-b` or `-c`). | None: rests on `LOOK.md` and the owner's direction in `PLAN.md` | The measures of card A-4 of `docs/knowledge/art-direction.md` on every screen of the route, at 390 × 844, 844 × 390 and 1280 × 800, three languages: functional text at 14 CSS px or more, touch targets at 44 × 44 CSS px or more, text contrast at 4.5 to 1 or more | `game-artist` | The owner's eye |
-| KF-50 | Keeper's Frame | Apply the look the owner picks from `LOOK.md` (`keepers-frame-a`, `-b` or `-c`). | None: rests on `LOOK.md` and the owner's direction in `PLAN.md` | The measures of card A-4, as for SH-45 | `game-artist` | The owner's eye |
-| TB-46 | The Thirteenth Bell | Apply the look the owner picks from `LOOK.md` (`thirteenth-bell-a`, `-b` or `-c`) to Contrast; Original keeps its present look. | None: rests on `LOOK.md` and the owner's direction in `PLAN.md` | The measures of card A-4, as for SH-45, on the Contrast route | `game-artist` | The owner's eye |
-| TN-29 | Tom's Notebook | Apply the look the owner picks from `LOOK.md` (`toms-notebook-a`, `-b` or `-c`). | None: rests on `LOOK.md` and the owner's direction in `PLAN.md` | The measures of card A-4, as for SH-45 | `game-artist` | The owner's eye |
+| SH-45 | Small Hours | The game wears the look `small-hours-c` Shadow Screen. | None: rests on `LOOK.md` and the owner's direction in `PLAN.md` | The measures of card A-4 of `docs/knowledge/art-direction.md` on every screen of the route, at 390 × 844, 844 × 390 and 1280 × 800, three languages: functional text at 14 CSS px or more, touch targets at 44 × 44 CSS px or more, text contrast at 4.5 to 1 or more | `game-artist` | The owner's eye |
+| KF-50 | Keeper's Frame | The game wears the look `keepers-frame-a` Daymark. | None: rests on `LOOK.md` and the owner's direction in `PLAN.md` | The measures of card A-4, as for SH-45 | `game-artist` | The owner's eye |
+| TB-46 | The Thirteenth Bell | Contrast wears the look `thirteenth-bell-b` Leaded Glass; Original keeps its present look. | None: rests on `LOOK.md` and the owner's direction in `PLAN.md` | The measures of card A-4, as for SH-45, on the Contrast route | `game-artist` | The owner's eye |
+| TN-29 | Tom's Notebook | The game wears the look `toms-notebook-b` Overprint. | None: rests on `LOOK.md` and the owner's direction in `PLAN.md` | The measures of card A-4, as for SH-45 | `game-artist` | The owner's eye |
 
-Order: the order of the games in `PLAN.md`; each card's effect waits on the owner's pick, so no measurement ranks them.
+Order: the order of the games in `PLAN.md`; no measurement ranks one look above another.
 
 ## Findings without a card
 

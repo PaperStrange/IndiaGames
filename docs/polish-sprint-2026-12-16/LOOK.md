@@ -1,6 +1,6 @@
 # Look options — 16 December 2026
 
-**Status: Awaiting the owner's choice.**
+**Status: The owner picked on 18 December 2026.** The owner's words: "For my choice, I would like to pick 3122 for each game." In the order of this file the four numbers name `small-hours-c` (Shadow Screen), `keepers-frame-a` (Daymark), `thirteenth-bell-b` (Leaded Glass) and `toms-notebook-b` (Overprint). The section "The owner's pick" below gives what each pick has to hold when it is built.
 
 Three look options per game, prepared by `art-director` for the topic "Look" of [`PLAN.md`](PLAN.md). The owner answers with one letter per game, or "none" with a remark. The chosen option becomes the direction for that game's look cards.
 
@@ -101,6 +101,19 @@ Evidence class: measurement by an agent. Contrast ratios follow the WCAG relativ
 | `toms-notebook-c` | `#141414` on `#F0E4C4` 14.5; `#F0E4C4` on `#6E1A20` 9.0; `#141414` on `#D7A11E` 7.9; `#F0E4C4` on `#1E6A72` 4.9 | |
 
 The pick page, read through a browser at emulated viewports of 390 × 844 and 1280 × 800 CSS px: 12 specimens at 16:9, each 364.0 × 204.8 px on the phone viewport and 390.0 × 219.4 px on the desktop viewport, each as wide as its column; smallest text 14.00 CSS px, with the letters inside the specimens at 18.2 CSS px or more on the phone viewport; no horizontal overflow; no console error; no network request besides the file. Every colour drawn in a specimen belongs to the palette of its option. Viewport emulation is emulation; a physical phone has not shown the page.
+
+## The owner's pick
+
+Evidence class: owner's direction, 18 December 2026. One of the four picks is the option marked "Team's find" (`small-hours-c`).
+
+| Game | Pick | What the build has to hold |
+|---|---|---|
+| Small Hours | `small-hours-c` Shadow Screen | The look stands near the closed direction "layered warm light" (card A-3): amber and shadow stay flat, with no gradient and no glow. A place that has not been tried needs a mark of its own, because this palette has no red for it. |
+| Keeper's Frame | `keepers-frame-a` Daymark | `#F6F4EC` on `#D7261E` measures 4.5 to 1, at the floor of card A-4. Text on red stays at 18 CSS px or more in bold, and every other text pair of the option is preferred for functional text. |
+| The Thirteenth Bell | `thirteenth-bell-b` Leaded Glass | `#E6A21A` with `#0C0C10` is the one pair that carries text. Violet, green and red panes carry marks and shapes only. The plan strip and the hairline crack are checked at 390 CSS px width. |
+| Tom's Notebook | `toms-notebook-b` Overprint | `#00878F` on `#E7E5DE` measures 3.4 to 1 and carries marks only. Routes that were tried need a mark of their own in this look. The loose register of the overprint is drawn as a fixed, repeated offset, so that it reads as meant. |
+
+The team's reading of the four picks together, a hypothesis for the next set of options: flat colour at full strength, held by heavy dark shapes; warmth is welcome where the stance is clear.
 
 ## What stays for the owner and for people
 
