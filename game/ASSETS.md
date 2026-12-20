@@ -8,6 +8,7 @@ Both game editions reuse these original project assets from notebook source comm
 | `public/materials/leather-alpha-02.webp` | `public/materials/leather-alpha-02.webp` in the parent notebook | Historical cover asset retained in the allowlisted bundle; unused by 0.2.0 |
 | `public/fonts/caveat.ttf` and `OFL.txt` | Parent `public/fonts/` | Latin display lettering; original font license retained |
 | `public/favicon.svg` | Newly authored geometric book icon | Game tab icon |
+| `public/tone-LICENSE.md` | `LICENSE.md` of the npm package `tone@15.1.22` (https://github.com/Tonejs/Tone.js), byte for byte | MIT licence of Tone.js, copyright 2014-2020 Yotam Mann, which the runtime bundle includes; `scripts/export.mjs` rejects a build whose copy differs from `node_modules/tone/LICENSE.md` |
 
 The material generation briefs and historical provenance remain in the parent's `docs/art-design/materials/`. No film still, supplied reference video, companion portrait or third-party game asset is redistributed by this game build. Japanese and Chinese use declared system serif fallbacks; actual operating-system font and readability approval remains a physical-device/fluent-review task.
 

@@ -32,11 +32,13 @@ async function inventory(dir, prefix = '') {
 }
 const files = await inventory(path.join(root, 'dist'));
 const buildFiles = Object.fromEntries(files.map(file => [file.path, file.sha256]).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
-const exact = new Set(['index.html', 'locale-catalog.json', 'build-info.json', 'favicon.svg', 'fonts/caveat.ttf', 'fonts/OFL.txt', 'materials/leather-alpha-02.webp', 'materials/vellum-alpha-02.webp']);
+const exact = new Set(['index.html', 'locale-catalog.json', 'build-info.json', 'favicon.svg', 'fonts/caveat.ttf', 'fonts/OFL.txt', 'materials/leather-alpha-02.webp', 'materials/vellum-alpha-02.webp', 'tone-LICENSE.md']);
 for (const file of files) {
   if (!exact.has(file.path) && !/^assets\/index-[A-Za-z0-9_-]+\.(js|css)$/.test(file.path)) throw new Error(`Non-game asset rejected: ${file.path}`);
 }
 for (const required of exact) if (!files.some(file => file.path === required)) throw new Error(`Missing asset: ${required}`);
+// runtime 打包了 Tone.js，构建里的 licence 必须与所装 tone package 的 LICENSE.md 逐字节相同
+if (!(await readFile(path.join(root, 'dist/tone-LICENSE.md'))).equals(await readFile(path.join(root, 'node_modules/tone/LICENSE.md')))) throw new Error('dist/tone-LICENSE.md differs from node_modules/tone/LICENSE.md');
 if (files.filter(file => /^assets\/.*\.js$/.test(file.path)).length !== 1 || files.filter(file => /^assets\/.*\.css$/.test(file.path)).length !== 1) throw new Error('Expected one runtime and one stylesheet');
 const info = JSON.parse(await readFile(path.join(root, 'dist/build-info.json'), 'utf8'));
 if (info.version !== version || info.game !== 'toms-notebook' || info.kind !== 'development-preview') throw new Error('Build identity mismatch; rebuild');
