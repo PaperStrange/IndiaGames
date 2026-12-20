@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { PALETTE } from './art.js';
-import { initI18n, onLocaleChange } from './i18n.js';
+import { initI18n, onLocaleChange, t } from './i18n.js';
 import { BootScene } from './scenes/boot-scene.js';
 import { OverScene } from './scenes/over-scene.js';
 import { PauseScene } from './scenes/pause-scene.js';
@@ -11,9 +11,12 @@ import { TUNING } from './tuning.js';
 // URL 开关：?lang=en|ja|zh-Hans 指定语言，?seed=7 让随机序列可以重现，?debug 显示 physics body
 const params = new URLSearchParams(window.location.search);
 
+const turnHint = document.getElementById('turn-hint');
+
 // <html lang> 跟随当前 locale，浏览器按照它为日文与中文挑选字形
 onLocaleChange((locale) => {
   document.documentElement.lang = locale;
+  turnHint.textContent = t('turnHint');
 });
 await initI18n();
 
@@ -38,6 +41,24 @@ const game = new Phaser.Game({
   audio: { noAudio: true },
   scene: [BootScene, TitleScene, PlayScene, PauseScene, OverScene],
 });
+
+// 竖着拿的触屏设备（viewport 高度大于宽度）：显示横过来的提示，并暂停正在进行的一局。
+// 设备横过来之后提示消失，因为这个提示而暂停的一局继续；玩家自己暂停的一局保持暂停
+let pausedForTurn = false;
+function followOrientation() {
+  const turnNeeded = navigator.maxTouchPoints > 0 && window.innerHeight > window.innerWidth;
+  if (turnHint.hidden === turnNeeded) turnHint.hidden = !turnNeeded;
+  if (turnNeeded && game.scene.isActive('play')) {
+    game.scene.getScene('play').pauseRound();
+    pausedForTurn = true;
+  }
+  if (!turnNeeded && pausedForTurn) {
+    pausedForTurn = false;
+    if (game.scene.isActive('pause')) game.scene.getScene('pause').resumeRound();
+  }
+}
+// 每一个 game step 之后检查一次，也覆盖竖着拿时用键盘开始的一局
+game.events.on(Phaser.Core.Events.POST_STEP, followOrientation);
 
 // 调试与浏览器测试都通过这个实例读取 scene 与状态
 window.game = game;

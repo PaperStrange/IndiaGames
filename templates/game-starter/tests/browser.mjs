@@ -963,6 +963,53 @@ try {
     `the canvas fits a portrait phone: at 390x844 it is ${Math.round(portrait.canvas.width)}x${Math.round(portrait.canvas.height)} CSS px, ${describeSizes([portrait])}`,
   );
 
+  // ---------- 手机竖屏：横过来的提示，三种语言 ----------
+  const readTurnHint = (target) =>
+    target.evaluate(() => {
+      const hint = document.getElementById('turn-hint');
+      const box = hint.getBoundingClientRect();
+      return {
+        visible: !hint.hidden && box.width > 0 && box.height > 0,
+        text: hint.textContent,
+        fontCssPixels: parseFloat(getComputedStyle(hint).fontSize),
+      };
+    });
+  const turnSummaries = [];
+  for (const locale of LOCALES) {
+    const turnPage = await phone.newPage();
+    watch(turnPage, `turn hint ${locale}`);
+    await turnPage.goto(`${baseUrl}?seed=7&lang=${locale}`);
+    await waitForScene(turnPage, 'title');
+    assert.equal((await readTurnHint(turnPage)).visible, false, `${locale}: no turn hint at 844x390`);
+    const turnTouch = await createTouch(phone, turnPage);
+    await turnTouch.tap(WORLD.width / 2, WORLD.height * 0.9);
+    await waitForScene(turnPage, 'play');
+
+    await turnPage.setViewportSize({ width: 390, height: 844 });
+    await waitForScene(turnPage, 'pause');
+    const portraitHint = await readTurnHint(turnPage);
+    assert.equal(portraitHint.visible, true, `${locale}: the turn hint shows at 390x844`);
+    assert.equal(portraitHint.text, resources[locale].translation.turnHint, `${locale}: the turn hint is in the page language`);
+    assert.ok(portraitHint.fontCssPixels >= SMALLEST_TEXT_CSS_PIXELS, `${locale}: the turn hint is ${portraitHint.fontCssPixels} CSS px`);
+    const secondsWhenTurned = await turnPage.evaluate(() => window.game.scene.getScene('play').state.secondsLeft);
+    await turnPage.waitForTimeout(400);
+    const secondsLater = await turnPage.evaluate(() => window.game.scene.getScene('play').state.secondsLeft);
+    assert.equal(secondsLater, secondsWhenTurned, `${locale}: the round clock stands still while the device is upright`);
+
+    await turnPage.setViewportSize({ width: 844, height: 390 });
+    await waitForScene(turnPage, 'play');
+    assert.equal(await sceneIsActive(turnPage, 'pause'), false, `${locale}: the pause screen is gone after the turn`);
+    assert.equal((await readTurnHint(turnPage)).visible, false, `${locale}: the turn hint is gone at 844x390`);
+    await turnPage.waitForTimeout(300);
+    const secondsAfterTurn = await turnPage.evaluate(() => window.game.scene.getScene('play').state.secondsLeft);
+    assert.ok(secondsAfterTurn < secondsLater, `${locale}: the round continues after the turn`);
+    turnSummaries.push(`${locale} ${portraitHint.fontCssPixels} CSS px`);
+    await turnPage.close();
+  }
+  passed(
+    `on a touch phone held upright (390x844) the turn hint shows as page text (${turnSummaries.join(', ')}) and the round pauses; at 844x390 the hint is gone and the round continues`,
+  );
+
   console.log('\nbrowser checks passed: no page errors, console errors or failed requests along the way');
 } finally {
   await browser.close();
