@@ -116,12 +116,35 @@ async function checkForwardButton(mode, viewportName, locale) {
   await context.close();
 }
 
+// TB-33：按下开始按钮之后，要去的地点在视口之内
+// Original 桌面：六个地点都在；Original 手机：Bell Square 在；Contrast 桌面：Visit Bell Square 按钮在
+const MAP_TARGETS = {
+  'original desktop': '.place',
+  'original phone': '[data-place="bell-square"]',
+  'contrast desktop': '#followMina',
+};
+async function checkMapTargets(mode, viewportName, locale) {
+  const { context, page, errors } = await openGame(mode, viewportName, locale);
+  await press(page, viewportName, '#startBtn');
+  await page.waitForTimeout(300);
+  const selector = MAP_TARGETS[mode + ' ' + viewportName];
+  const count = await page.locator(selector).count();
+  const targets = [];
+  for (let index = 0; index < count; index++) targets.push(await box(page, selector + ' >> nth=' + index));
+  assert.deepEqual(errors, []);
+  // 目标文字的位置只作记录
+  const objective = await box(page, '#objectiveTitle');
+  record('TB-33', mode, viewportName, locale, { targets, objective },count > 0 && targets.every((target) => target.inside && target.uncovered));
+  await context.close();
+}
+
 (async () => {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || '/usr/bin/chromium', args: ['--no-sandbox'] });
   report.browser = browser.version();
   for (const mode of Object.keys(ADDRESSES)) for (const locale of Object.keys(BROWSER_LOCALES)) await checkStartButton(mode, locale);
   for (const mode of Object.keys(ADDRESSES)) for (const viewportName of Object.keys(VIEWPORTS)) for (const locale of Object.keys(BROWSER_LOCALES)) await checkForwardButton(mode, viewportName, locale);
+  for (const target of Object.keys(MAP_TARGETS)) for (const locale of Object.keys(BROWSER_LOCALES)) await checkMapTargets(...target.split(' '), locale);
   const failed = report.cases.filter((entry) => !entry.pass);
   report.status = failed.length ? 'fail' : 'pass';
   assert.deepEqual(failed, [], 'first-minute layout checks');

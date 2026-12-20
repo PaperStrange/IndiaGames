@@ -294,4 +294,4 @@ body[data-mode="contrast"] .crossing-blocked #receipt-squareCrowd{animation:crow
 
 /* 首分钟：对话框内容比卡片高时，开始按钮和进入下一时段的按钮贴在卡片可见区域的底边，打开时就在屏幕上 */
 .start #startBtn,#batchContinue{position:sticky;bottom:8px;z-index:1;box-shadow:0 0 0 8px var(--paper)}
-#continueBtn{scroll-margin-bottom:16px}
+#continueBtn,body[data-mode="original"] .place{scroll-margin-bottom:16px}
