@@ -75,7 +75,7 @@ try{
   }
   for(const locale of LOCALES.filter(l=>!arg('--locale',null)||l===arg('--locale',null)))for(const viewport of views.filter(v=>!arg('--viewport',null)||v.id===arg('--viewport',null))){
     const context=await browser.newContext({viewport,hasTouch:viewport.id!=='desktop',reducedMotion:'reduce'}),page=await context.newPage();currentPage=page;
-    page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});page.on('request',r=>{if(!r.url().startsWith(origin))report.external_requests.push(r.url());});
+    page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});page.on('request',r=>{if(!r.url().startsWith(origin)&&!r.url().startsWith(`blob:${origin}/`))report.external_requests.push(r.url());});// Tone.js 的时钟 Worker 由页面自己生成的 blob URL 载入,不经过网络
     const id=`${locale}-${viewport.id}`,touch=viewport.id!=='desktop';await page.goto(`${origin}${mount}?lang=${locale}`,{waitUntil:'networkidle'});
     check(await page.locator('h1').textContent()===CATALOGS[locale].title,`${id}: title`);check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${id}: no horizontal overflow`);
     await result(page,'dry');await stroke(page,[[80,260],[750,260]],touch);await result(page,'spill');

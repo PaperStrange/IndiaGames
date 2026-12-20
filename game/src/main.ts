@@ -3,6 +3,7 @@ import { CATALOGS, LOCALES, preferredLocale, type Key } from './ink/content.ts';
 import type { Locale } from './ink/content.ts';
 import { WIDTH, HEIGHT, SCENARIOS, SAVE_KEY, newGarden, point, distance, center, initialMarks, evaluate, loadGarden, saveGarden, validateGarden } from './ink/engine.ts';
 import type { Mark, Result, Store } from './ink/engine.ts';
+import { GRAIN_SPACING_PX, isMuted, playSound, setMuted } from './sounds.ts';
 const app = document.querySelector<HTMLDivElement>('#app')!;
 const storage: Store = { getItem: key => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value), removeItem: key => localStorage.removeItem(key) };
 const saved = loadGarden(storage);
@@ -11,6 +12,12 @@ let garden = saved.kind === 'saved' ? saved.garden : newGarden();
 const LOCALE_KEY = 'toms-notebook.margin-garden.locale.v1';
 let locale = preferredLocale(new URLSearchParams(location.search).get('lang') ?? (saved.kind === 'saved' ? storage.getItem(LOCALE_KEY) : null), navigator.languages);
 let saveEnabled = saved.kind === 'saved', protectedSave = saved.kind === 'protected';
+// 静音选择与语言一样,只随保存的花园写入与读取
+const SOUND_KEY = 'toms-notebook.margin-garden.sound.v1';
+setMuted(saved.kind === 'saved' && storage.getItem(SOUND_KEY) === 'muted');
+const storeSound = () => storage.setItem(SOUND_KEY, isMuted() ? 'muted' : 'on');
+// 自上一粒摩擦声以来笔尖或橡皮走过的纸页像素
+let grainTravelPx = 0;
 let reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let tool: Mark['tool'] = garden.page === 2 ? 'erase' : 'draw';
 let active: Mark | null = null, result: Result | null = null, gallery = false, keyboardDown = false;
@@ -27,10 +34,10 @@ const markLabel = (count: number) => `${count} ${t(new Intl.PluralRules(locale).
 // #save-status 只报告存档状态;测试结果与页面提示只在 .result 中出现
 const STORAGE_NOTICES: Key[] = ['saved', 'protected', 'unavailable', 'forgotten'];
 const storageStatus = () => STORAGE_NOTICES.includes(notice) ? t(notice) : '';
-function persist() { if (!saveEnabled) return; const status = saveGarden(storage, garden); notice = status; if (status === 'saved') storage.setItem(LOCALE_KEY, locale); else saveEnabled = false; if (status === 'protected') protectedSave = true; }
+function persist() { if (!saveEnabled) return; const status = saveGarden(storage, garden); notice = status; if (status === 'saved') { storage.setItem(LOCALE_KEY, locale); storeSound(); } else saveEnabled = false; if (status === 'protected') protectedSave = true; }
 function startCursor() { cursor = point(SCENARIOS[garden.page].start[0], SCENARIOS[garden.page].start[1]); }
 const btn = (action: string, key: Key, extra = '') => `<button type="button" data-action="${action}" ${extra}>${esc(t(key))}</button>`;
-function header() { return `<header><a class="wordmark" href="#" data-action="home"><span aria-hidden="true">◒</span>${esc(t('brand'))}</a><span class="edition">${esc(t('preview'))}</span><label class="language">${esc(t('language'))}<select id="language">${LOCALES.map(l => `<option value="${l}" ${locale === l ? 'selected' : ''}>${{ en: 'English', ja: '日本語', 'zh-Hans': '简体中文' }[l]}</option>`).join('')}</select></label></header>`; }
+function header() { return `<header><a class="wordmark" href="#" data-action="home"><span aria-hidden="true">◒</span>${esc(t('brand'))}</a><span class="edition">${esc(t('preview'))}</span><label class="language">${esc(t('language'))}<select id="language">${LOCALES.map(l => `<option value="${l}" ${locale === l ? 'selected' : ''}>${{ en: 'English', ja: '日本語', 'zh-Hans': '简体中文' }[l]}</option>`).join('')}</select></label><button type="button" class="sound" data-action="mute" aria-pressed="${isMuted()}"><span aria-hidden="true">♪</span><span class="sound-label">${esc(t('mute'))}</span></button></header>`; }
 function footer() { return `<footer><details><summary>${esc(t('hints'))}</summary><p>${esc(t(dynamic('rule')))}</p><p>${esc(t('pointer'))}</p><p>${esc(t('origin'))}</p></details><div class="preferences"><label><input type="checkbox" id="save" ${saveEnabled ? 'checked' : ''} ${protectedSave ? 'disabled' : ''}>${esc(t('save'))}</label><label><input type="checkbox" id="motion" ${reduceMotion ? 'checked' : ''}>${esc(t('motion'))}</label></div><p class="fine">${esc(t('saveHint'))}</p><p id="save-status" role="status">${esc(storageStatus())}</p>${btn('forget', 'forget', 'class="text-button"')}<p class="fine draft">${esc(t('draft'))}</p></footer>`; }
 function plant(x: number, y: number, big: boolean, bloom = false) { return `<g transform="translate(${x} ${y})"><ellipse cx="0" cy="11" rx="25" ry="8" fill="#b9ac8a" opacity=".35"/><path d="M0 9Q-5 -14 0 -29" fill="none" stroke="#496d51" stroke-width="4"/><path d="M-2 -9Q-33 -35 -25 -8Q-11 1 -2 -9M0 -20Q27 -44 24 -19Q14 -6 0 -20" fill="#6d9568"/>${big ? '<path d="M-1 -24Q-19 -58 -34 -45Q-39 -25 -1 -24M0 -33Q27 -67 40 -43Q30 -25 0 -33" fill="#466e54"/>' : ''}${bloom ? '<g transform="translate(0 -42)" fill="#e5ab60"><ellipse rx="9" ry="19"/><ellipse rx="9" ry="19" transform="rotate(60)"/><ellipse rx="9" ry="19" transform="rotate(120)"/><circle r="6" fill="#78533f"/></g>' : ''}</g>`; }
 function moth(x: number, y: number) { return `<g transform="translate(${x} ${y})"><path d="M0 0Q-38 -36 -33 0Q-20 25 0 3M0 0Q38 -36 33 0Q20 25 0 3" fill="#d1ad70" stroke="#8b6a4e" stroke-width="2"/><path d="M0 -10V15M0 -8L-8 -18M0 -8L8 -18" fill="none" stroke="#5b5148" stroke-width="3"/></g>`; }
@@ -85,12 +92,19 @@ function paintResult() {
   const damage = result?.damaged?.map(i => { const p = center(i); return `<rect x="${p.x - 5}" y="${p.y - 5}" width="10" height="10" fill="#bc663d" opacity=".65"/>`; }).join('') || '';
   layer.innerHTML = trail + damage;
 }
-function finishMark() {
-  keyboardDown = false; if (!active) return;
-  const candidate = structuredClone(garden); candidate.folios[candidate.page].marks.push(active);
-  if (validateGarden(candidate)) { garden = candidate; result = null; notice = 'revised'; persist(); } else notice = 'limit';
+// 返回刚放上纸页的笔迹;没有笔迹或超出容量时返回 null
+function finishMark(): Mark | null {
+  keyboardDown = false; if (!active) return null;
+  const mark = active, candidate = structuredClone(garden); candidate.folios[candidate.page].marks.push(mark);
+  const kept = !!validateGarden(candidate);
+  if (kept) { garden = candidate; result = null; notice = 'revised'; persist(); } else notice = 'limit';
   active = null; pointerId = null;
+  return kept ? mark : null;
 }
+// 玩家抬笔:笔尖离开纸页的声音;新墨迹再加一声落定
+function liftNib() { const mark = finishMark(); playSound('nib-lift'); if (mark?.tool === 'draw') playSound('ink-settle'); }
+function lowerNib() { grainTravelPx = 0; playSound(tool === 'draw' ? 'nib-down' : 'eraser-down'); }
+function travel(px: number) { grainTravelPx += px; if (grainTravelPx < GRAIN_SPACING_PX) return; grainTravelPx -= GRAIN_SPACING_PX; playSound(tool === 'erase' ? 'eraser-rub' : 'nib-scratch'); }
 function refreshCommittedState() {
   paint(); paintResult();
   const sceneLayer = document.querySelector('.illustration'); if (sceneLayer) sceneLayer.innerHTML = scene();
@@ -113,36 +127,39 @@ function hasCapacity() { return marks().length < 120 && garden.folios.reduce((su
 function bindCanvas() {
   const canvas = document.querySelector<HTMLCanvasElement>('#ink')!;
   const locate = (event: PointerEvent) => { const r = canvas.getBoundingClientRect(); return point((event.clientX - r.left) * WIDTH / r.width, (event.clientY - r.top) * HEIGHT / r.height, event.pointerType === 'pen' ? event.pressure || .5 : .5); };
-  canvas.addEventListener('pointerdown', event => { if (pointerId !== null || event.button !== 0) return; finishMark(); if (!hasCapacity()) { notice = 'limit'; refreshCommittedState(); return; } event.preventDefault(); canvas.focus({ preventScroll: true }); canvas.setPointerCapture(event.pointerId); pointerId = event.pointerId; keyboardVisible = false; cursor = locate(event); active = { tool, points: [cursor] }; result = null; paintResult(); paint(); });
-  canvas.addEventListener('pointermove', event => { if (!active || event.pointerId !== pointerId) return; const p = locate(event); cursor = p; if (distance(active.points.at(-1)!, p) > 2) appendPoint(p); paint(); });
-  const end = (event: PointerEvent) => { if (event.pointerId !== pointerId) return; finishMark(); refreshCommittedState(); };
+  canvas.addEventListener('pointerdown', event => { if (pointerId !== null || event.button !== 0) return; finishMark(); if (!hasCapacity()) { notice = 'limit'; refreshCommittedState(); return; } event.preventDefault(); canvas.focus({ preventScroll: true }); canvas.setPointerCapture(event.pointerId); pointerId = event.pointerId; keyboardVisible = false; cursor = locate(event); active = { tool, points: [cursor] }; result = null; lowerNib(); paintResult(); paint(); });
+  canvas.addEventListener('pointermove', event => { if (!active || event.pointerId !== pointerId) return; const p = locate(event); cursor = p; const moved = distance(active.points.at(-1)!, p); if (moved > 2) { appendPoint(p); travel(moved); } paint(); });
+  const end = (event: PointerEvent) => { if (event.pointerId !== pointerId) return; liftNib(); refreshCommittedState(); };
   canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end); canvas.addEventListener('lostpointercapture', end);
   canvas.addEventListener('keydown', event => {
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' ', 'Enter', 'd', 'D', 'e', 'E'].includes(event.key)) return;
     event.preventDefault(); keyboardVisible = true;
-    if (event.key.toLowerCase() === 'd' || event.key.toLowerCase() === 'e') { finishMark(); tool = event.key.toLowerCase() === 'e' ? 'erase' : 'draw'; render(); document.querySelector<HTMLElement>('#ink')?.focus(); return; }
+    if (event.key.toLowerCase() === 'd' || event.key.toLowerCase() === 'e') { finishMark(); tool = event.key.toLowerCase() === 'e' ? 'erase' : 'draw'; playSound('tool-pick'); render(); document.querySelector<HTMLElement>('#ink')?.focus(); return; }
     if (event.key === 'Enter') { finishMark(); run(true); return; }
-    if (event.key === ' ') { if (event.repeat) return; if (keyboardDown) { finishMark(); render(); document.querySelector<HTMLElement>('#ink')?.focus(); } else { if (!hasCapacity()) { notice = 'limit'; render(); return; } keyboardDown = true; active = { tool, points: [cursor] }; result = null; paintResult(); } paint(); return; }
+    if (event.key === ' ') { if (event.repeat) return; if (keyboardDown) { liftNib(); render(); document.querySelector<HTMLElement>('#ink')?.focus(); } else { if (!hasCapacity()) { notice = 'limit'; render(); return; } keyboardDown = true; active = { tool, points: [cursor] }; result = null; lowerNib(); paintResult(); } paint(); return; }
     const step = event.shiftKey ? 50 : 10;
+    const before = cursor;
     cursor = point(cursor.x + (event.key === 'ArrowRight' ? step : event.key === 'ArrowLeft' ? -step : 0), cursor.y + (event.key === 'ArrowDown' ? step : event.key === 'ArrowUp' ? -step : 0));
-    if (keyboardDown && active) appendPoint(cursor); paint();
+    if (keyboardDown && active) { appendPoint(cursor); travel(distance(before, cursor)); } paint();
   });
-  canvas.addEventListener('blur', () => { if (keyboardDown) { finishMark(); refreshCommittedState(); } });
+  canvas.addEventListener('blur', () => { if (keyboardDown) { liftNib(); refreshCommittedState(); } });
 }
-function run(revealFocus = false) { finishMark(); result = evaluate(garden.page, marks()); if (result.ok) garden.unlocked = Math.min(2, Math.max(garden.unlocked, garden.page + 1)); persist(); freshResult = true; render('[data-action="run"]', revealFocus); freshResult = false; }
+const TESTS = ['water', 'ash', 'moth'] as const;
+function run(revealFocus = false) { finishMark(); result = evaluate(garden.page, marks()); playSound(`${TESTS[garden.page]}-${result.ok ? 'pass' : 'fail'}`); if (result.ok) playSound('folio-done'); if (result.ok) garden.unlocked = Math.min(2, Math.max(garden.unlocked, garden.page + 1)); persist(); freshResult = true; render('[data-action="run"]', revealFocus); freshResult = false; }
 document.addEventListener('click', event => {
   const target = (event.target as Element).closest<HTMLElement>('[data-action],[data-page]'); if (!target || target.hasAttribute('disabled')) return;
   event.preventDefault(); finishMark();
-  if (target.dataset.page !== undefined) { garden.page = Number(target.dataset.page); gallery = false; tool = garden.page === 2 ? 'erase' : 'draw'; startCursor(); result = null; persist(); render('#ink', event.detail === 0); return; }
+  if (target.dataset.page !== undefined) { garden.page = Number(target.dataset.page); gallery = false; tool = garden.page === 2 ? 'erase' : 'draw'; startCursor(); result = null; persist(); playSound('page-turn'); render('#ink', event.detail === 0); return; }
   switch (target.dataset.action) {
-    case 'draw': tool = 'draw'; break; case 'erase': tool = 'erase'; break;
-    case 'undo': marks().pop(); result = null; notice = 'revised'; persist(); break;
-    case 'reset': if (confirm(t('confirmReset'))) { garden.folios[garden.page].marks = []; result = null; notice = 'ready'; persist(); } break;
+    case 'draw': tool = 'draw'; playSound('tool-pick'); break; case 'erase': tool = 'erase'; playSound('tool-pick'); break;
+    case 'undo': marks().pop(); result = null; notice = 'revised'; persist(); playSound('undo'); break;
+    case 'reset': if (confirm(t('confirmReset'))) { garden.folios[garden.page].marks = []; result = null; notice = 'ready'; persist(); playSound('page-restore'); } break;
+    case 'mute': setMuted(!isMuted()); if (saveEnabled) storeSound(); playSound('tool-pick'); break;
     case 'run': run(event.detail === 0); return;
-    case 'next': if (!result?.ok) return; if (garden.page === 2) gallery = true; else { garden.page++; tool = garden.page === 2 ? 'erase' : 'draw'; startCursor(); result = null; } persist(); render(gallery ? '#gallery-title' : '#ink', event.detail === 0); if (gallery) document.querySelector('.gallery')!.scrollIntoView({ block: 'start' }); return;
+    case 'next': if (!result?.ok) return; if (garden.page === 2) gallery = true; else { garden.page++; tool = garden.page === 2 ? 'erase' : 'draw'; startCursor(); result = null; } persist(); playSound(gallery ? 'garden-reached' : 'page-turn'); render(gallery ? '#gallery-title' : '#ink', event.detail === 0); if (gallery) document.querySelector('.gallery')!.scrollIntoView({ block: 'start' }); return;
     case 'return': case 'home': gallery = false; render('#ink', event.detail === 0); return;
-    case 'restart': if (!confirm(t('confirmRestart'))) return; garden = newGarden(); gallery = false; tool = 'draw'; startCursor(); result = null; notice = 'ready'; persist(); scrollTo(0, 0); render('#ink', event.detail === 0); return;
-    case 'forget': if (confirm(t('confirmForget'))) { try { storage.removeItem(SAVE_KEY); storage.removeItem(LOCALE_KEY); saveEnabled = false; protectedSave = false; notice = 'forgotten'; } catch { notice = 'unavailable'; } } break;
+    case 'restart': if (!confirm(t('confirmRestart'))) return; garden = newGarden(); gallery = false; tool = 'draw'; startCursor(); result = null; notice = 'ready'; persist(); playSound('page-restore'); scrollTo(0, 0); render('#ink', event.detail === 0); return;
+    case 'forget': if (confirm(t('confirmForget'))) { try { storage.removeItem(SAVE_KEY); storage.removeItem(LOCALE_KEY); storage.removeItem(SOUND_KEY); saveEnabled = false; protectedSave = false; notice = 'forgotten'; } catch { notice = 'unavailable'; } } break;
   }
   render(undefined, event.detail === 0);
 });

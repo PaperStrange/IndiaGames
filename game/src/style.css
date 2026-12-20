@@ -14,6 +14,11 @@ header{max-width:1460px;margin:auto;padding:20px 38px;display:flex;align-items:c
 .edition{color:#a9b5a4;border-left:1px solid #506259;padding-left:24px;font-size:12px}
 .language{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px}
 .language select{border:1px solid #627063;border-radius:5px;background:#203c35;color:#eee7d1;padding:9px 11px;min-height:44px}
+.sound{min-width:44px;display:flex;align-items:center;gap:8px;border-color:#627063;background:#203c35;color:#eee7d1;font-size:14px}
+.sound:hover:not(:disabled){background:#2b4a42}
+/* 静音时音符划掉,按钮变暗 */
+.sound[aria-pressed=true]{background:#3a3f37;color:#c9c3ad}
+.sound[aria-pressed=true]>span{text-decoration:line-through;text-decoration-thickness:2px}
 main{max-width:1450px;margin:auto;padding:15px 38px 0}
 /* 标题与引言并排,首屏留给纸页、结果行和测试按钮 */
 .intro{display:grid;grid-template-columns:auto minmax(0,610px);column-gap:36px;align-items:end;justify-content:center;color:#e3e2cf;margin:0 auto 4px}
@@ -109,6 +114,9 @@ main{padding:8px 20px 0}
 .edition{order:3;flex-basis:100%;border:0;padding:0;font-size:10px}
 .language{font-size:0;gap:0}
 .language select{font-size:14px}
+/* 窄屏只显示音符;文字仍是按钮的 accessible name */
+.sound{padding:9px 12px}
+.sound-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 main{padding:5px 12px 0}
 .intro{display:block;text-align:center;margin:0 auto 4px}
 .intro h1{font-size:34px;margin:0}
