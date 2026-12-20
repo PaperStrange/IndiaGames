@@ -42,6 +42,24 @@ try{
     else check(c.one===`1 ${c.unit}`&&c.two===`2 ${c.unit}`&&c.garden.every(s=>s.startsWith(`1 ${c.unit} · `)),`TN-27 ${c.locale} counters unchanged: ${JSON.stringify(c)}`);
     report.cases.push({id:`TN-27-${c.locale}`,status:'passed'});
   }
+  // TN-28:英文浏览器选择简体中文;勾选保存后重新加载仍为 zh-Hans,不勾选则不写入任何存储键
+  const kept=[];
+  for(const remember of [true,false]){
+    const context=await browser.newContext({viewport:{width:1280,height:800},locale:'en-US'}),page=await context.newPage();currentPage=page;
+    page.on('pageerror',e=>report.errors.push(e.message));await page.goto(`${origin}${mount}`,{waitUntil:'networkidle'});
+    const initial=await page.evaluate(()=>document.documentElement.lang);
+    await page.locator('#language').selectOption({label:'简体中文'});
+    if(remember)await page.locator('#save').click();
+    await page.reload({waitUntil:'networkidle'});
+    kept.push({remember,initial,afterReload:await page.evaluate(()=>document.documentElement.lang),keys:await page.evaluate(()=>Object.keys(localStorage))});await context.close();
+  }
+  console.log(JSON.stringify(kept));
+  for(const k of kept){
+    check(k.initial==='en',`TN-28: English browser opens in en (${k.initial})`);
+    if(k.remember)check(k.afterReload==='zh-Hans',`TN-28 remembered: reload shows ${k.afterReload}`);
+    else check(k.keys.length===0,`TN-28 unsaved: storage keys ${k.keys.join(',')}`);
+    report.cases.push({id:`TN-28-${k.remember?'remembered':'unsaved'}`,status:'passed'});
+  }
   check(report.errors.length===0,`Page errors: ${report.errors.join(';')}`);report.status='passed';
 }catch(error){report.status='failed';report.failure=String(error.stack||error);if(currentPage&&!currentPage.isClosed())await currentPage.screenshot({path:path.join(out,'failure.png'),fullPage:true}).catch(()=>{});throw error;}
 finally{report.finished_at=new Date().toISOString();await writeFile(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n');await browser.close();await new Promise(resolve=>server.close(resolve));console.log(JSON.stringify({status:report.status,cases:report.cases.length,assertions:report.assertions,out}));}

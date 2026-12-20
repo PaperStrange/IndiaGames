@@ -7,7 +7,9 @@ const app = document.querySelector<HTMLDivElement>('#app')!;
 const storage: Store = { getItem: key => localStorage.getItem(key), setItem: (key, value) => localStorage.setItem(key, value), removeItem: key => localStorage.removeItem(key) };
 const saved = loadGarden(storage);
 let garden = saved.kind === 'saved' ? saved.garden : newGarden();
-let locale = preferredLocale(new URLSearchParams(location.search).get('lang'), navigator.languages);
+// 语言与花园一起保存,只在玩家勾选保存之后写入;?lang= 优先于保存的语言
+const LOCALE_KEY = 'toms-notebook.margin-garden.locale.v1';
+let locale = preferredLocale(new URLSearchParams(location.search).get('lang') ?? (saved.kind === 'saved' ? storage.getItem(LOCALE_KEY) : null), navigator.languages);
 let saveEnabled = saved.kind === 'saved', protectedSave = saved.kind === 'protected';
 let reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let tool: Mark['tool'] = garden.page === 2 ? 'erase' : 'draw';
@@ -25,7 +27,7 @@ const markLabel = (count: number) => `${count} ${t(new Intl.PluralRules(locale).
 // #save-status 只报告存档状态;测试结果与页面提示只在 .result 中出现
 const STORAGE_NOTICES: Key[] = ['saved', 'protected', 'unavailable', 'forgotten'];
 const storageStatus = () => STORAGE_NOTICES.includes(notice) ? t(notice) : '';
-function persist() { if (!saveEnabled) return; const status = saveGarden(storage, garden); notice = status; if (status !== 'saved') saveEnabled = false; if (status === 'protected') protectedSave = true; }
+function persist() { if (!saveEnabled) return; const status = saveGarden(storage, garden); notice = status; if (status === 'saved') storage.setItem(LOCALE_KEY, locale); else saveEnabled = false; if (status === 'protected') protectedSave = true; }
 function startCursor() { cursor = point(SCENARIOS[garden.page].start[0], SCENARIOS[garden.page].start[1]); }
 const btn = (action: string, key: Key, extra = '') => `<button type="button" data-action="${action}" ${extra}>${esc(t(key))}</button>`;
 function header() { return `<header><a class="wordmark" href="#" data-action="home"><span aria-hidden="true">◒</span>${esc(t('brand'))}</a><span class="edition">${esc(t('preview'))}</span><label class="language">${esc(t('language'))}<select id="language">${LOCALES.map(l => `<option value="${l}" ${locale === l ? 'selected' : ''}>${{ en: 'English', ja: '日本語', 'zh-Hans': '简体中文' }[l]}</option>`).join('')}</select></label></header>`; }
@@ -52,7 +54,7 @@ function render(focusTarget = currentFocusTarget(), revealFocus = false) {
   const completed = garden.folios.map((folio, i) => evaluate(i, folio.marks).ok);
   app.innerHTML = header() + `<main><section class="intro"><p class="eyebrow">${esc(t('subtitle'))}</p><h1>${esc(t('title'))}</h1><p>${esc(t('premise'))}</p></section><nav class="folios" aria-label="${esc(t('kept'))}">${SCENARIOS.map((_, i) => `<button data-page="${i}" ${i > garden.unlocked ? 'disabled' : ''} ${i === garden.page ? 'aria-current="page"' : ''}><span class="folio-dot ${completed[i] ? 'done' : ''}" aria-hidden="true">${completed[i] ? '✓' : i + 1}</span><span class="folio-name">${esc(t(('page' + i) as Key))}</span></button>`).join('')}</nav>${gallery ? galleryMarkup() : `<section class="workspace"><aside class="margin"><span class="leaf" aria-hidden="true">✧</span><h2>${esc(t(dynamic('page')))}</h2><p class="story">${esc(t(dynamic('story')))}</p><p class="task" id="task">${esc(t(dynamic('task')))}</p><div class="toolbox" role="group" aria-label="${esc(t('canvas'))}">${btn('draw', 'draw', `aria-pressed="${tool === 'draw'}"`)}${btn('erase', 'erase', `aria-pressed="${tool === 'erase'}"`)}${btn('undo', 'undo', marks().length ? '' : 'disabled')}${btn('reset', 'reset', 'class="text-button"')}</div><p class="nib-info" id="nib">${esc(t('cursor'))}: ${Math.round(cursor.x)}, ${Math.round(cursor.y)} · ${esc(t(keyboardDown ? 'down' : 'up'))}</p></aside><div class="folio-surface"><div class="paper"><svg class="illustration" viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="none" aria-hidden="true">${scene()}</svg><canvas id="ink" width="${WIDTH}" height="${HEIGHT}" tabindex="0" aria-label="${esc(t('canvas'))}" aria-describedby="task keyboard-summary"></canvas><svg id="feedback" viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="none" aria-hidden="true"></svg><svg id="cursor-layer" viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="none" aria-hidden="true"></svg></div><div class="result" data-result="${result?.reason || 'ready'}" role="status" aria-live="polite"><span class="result-icon" aria-hidden="true">${result?.ok ? '✦' : '↳'}</span><p>${esc(t((notice === 'limit' || notice === 'strokeLimit') ? notice : result?.reason || (marks().length ? 'revised' : 'ready')))}</p></div><div class="page-actions">${btn('run', dynamic('run'), 'class="primary"')}${result?.ok ? btn('next', garden.page === 2 ? 'finish' : 'next', 'class="next"') : ''}<span>${esc(markLabel(marks().length))}</span></div><p class="keyboard-summary" id="keyboard-summary">${esc(t('keyboard'))}</p></div></section>`}</main>` + footer();
   if (!gallery) { paint(); paintResult(); bindCanvas(); }
-  document.querySelector('#language')!.addEventListener('change', event => { finishMark(); locale = (event.target as HTMLSelectElement).value as Locale; render(); (document.querySelector('#language') as HTMLElement).focus(); });
+  document.querySelector('#language')!.addEventListener('change', event => { finishMark(); locale = (event.target as HTMLSelectElement).value as Locale; if (saveEnabled) storage.setItem(LOCALE_KEY, locale); render(); (document.querySelector('#language') as HTMLElement).focus(); });
   document.querySelector('#save')!.addEventListener('change', event => { const input = event.target as HTMLInputElement; const revealFocus = input.matches(':focus-visible'); saveEnabled = input.checked; if (saveEnabled) persist(); render(undefined, revealFocus); });
   document.querySelector('#motion')!.addEventListener('change', event => { reduceMotion = (event.target as HTMLInputElement).checked; render(); });
   if (focusTarget) {
@@ -140,7 +142,7 @@ document.addEventListener('click', event => {
     case 'next': if (!result?.ok) return; if (garden.page === 2) gallery = true; else { garden.page++; tool = garden.page === 2 ? 'erase' : 'draw'; startCursor(); result = null; } persist(); render(gallery ? '#gallery-title' : '#ink', event.detail === 0); if (gallery) document.querySelector('.gallery')!.scrollIntoView({ block: 'start' }); return;
     case 'return': case 'home': gallery = false; render('#ink', event.detail === 0); return;
     case 'restart': if (!confirm(t('confirmRestart'))) return; garden = newGarden(); gallery = false; tool = 'draw'; startCursor(); result = null; notice = 'ready'; persist(); scrollTo(0, 0); render('#ink', event.detail === 0); return;
-    case 'forget': if (confirm(t('confirmForget'))) { try { storage.removeItem(SAVE_KEY); saveEnabled = false; protectedSave = false; notice = 'forgotten'; } catch { notice = 'unavailable'; } } break;
+    case 'forget': if (confirm(t('confirmForget'))) { try { storage.removeItem(SAVE_KEY); storage.removeItem(LOCALE_KEY); saveEnabled = false; protectedSave = false; notice = 'forgotten'; } catch { notice = 'unavailable'; } } break;
   }
   render(undefined, event.detail === 0);
 });
