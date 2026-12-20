@@ -40,6 +40,10 @@ try {
       // SH-32：进入场景选择时，"Let’s play" 的 bottom 在视口内
       await press('[data-action="start-pair"]');
       row.sceneChooser = { letsPlay:await bottomOf(page, '[data-action="start-scene"]') };
+      // SH-33：两件物品放好后进入工作台，B 的物品、放置说明和测试按钮的 bottom 在视口内
+      for (const action of ['start-scene','example-object','contribute','ready-build-b','example-object','contribute']) await press(`[data-action="${action}"]`);
+      check(await page.locator('#moving-object').count() === 1, `${device.name} ${locale}: arrange screen opens`);
+      row.arrange = { token:await bottomOf(page, '#moving-object'), placing:await bottomOf(page, '#move-help'), test:await bottomOf(page, '[data-action="test-invention"]') };
     } finally { await context.close(); }
   }
   for (const row of report.cases) {
@@ -47,6 +51,10 @@ try {
     const { letsPlay } = row.sceneChooser;
     check(letsPlay.scrollY === 0, `${label}: scene chooser opens at scroll 0`);
     check(letsPlay.bottom <= letsPlay.viewportHeight, `${label}: SH-32 bottom of “Let’s play” ${letsPlay.bottom} px is at or above ${letsPlay.viewportHeight} px`);
+    for (const [name, box] of Object.entries(row.arrange)) {
+      check(box.scrollY === 0, `${label}: arrange screen opens at scroll 0`);
+      check(box.bottom <= box.viewportHeight, `${label}: SH-33 bottom of ${name} ${box.bottom} px is at or above ${box.viewportHeight} px`);
+    }
   }
   assert.deepEqual(report.errors, []); report.status = 'pass';
 } catch (error) { report.status = 'fail'; report.failure = error.stack; process.exitCode = 1; }

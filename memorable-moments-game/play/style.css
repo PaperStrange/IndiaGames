@@ -18,8 +18,13 @@
 .workshop-goal { margin:20px 0; padding:16px 20px; border-left:4px solid var(--coral); background:var(--sage); }
 .workshop-writing textarea { min-height:96px; }
 .workshop-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:20px; }
-.workshop-layout { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); gap:30px; align-items:start; }
+.workshop-layout { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr); grid-template-rows:auto 1fr; grid-template-areas:'play heading' 'play console'; column-gap:30px; row-gap:18px; align-items:start; }
 .workshop-layout>div { min-width:0; }
+.workshop-heading { grid-area:heading; }
+.workshop-heading h1 { margin:8px 0; font-size:34px; }
+.workshop-heading .lede { font-size:14px; }
+.workshop-play { grid-area:play; }
+.workshop-console { grid-area:console; }
 .workshop-stage { position:relative; overflow:hidden; width:100%; min-height:330px; aspect-ratio:600/420; border:1px solid #c5c9b4; border-radius:26px; background:#ebe9d8; isolation:isolate; }
 .workshop-stage>svg { position:absolute; inset:0; height:100%; width:100%; }
 .object-token { position:absolute; z-index:3; width:26%; min-height:66px; padding:8px; border-radius:14px; border:2px solid #f5f1e7; box-shadow:0 6px 0 #293f3619; color:#fff8e8; text-align:center; overflow-wrap:anywhere; font-size:14px; line-height:1.35; transform:translate(-50%,-50%); }
@@ -56,8 +61,8 @@ button.object-b:active { transform:translate(-50%,-50%); }
 .stage-traveler { offset-distance:100%; animation:invention-journey 1.8s ease-in-out both; }
 @keyframes invention-journey { from { offset-distance:0%; } to { offset-distance:100%; } }
 @media(prefers-reduced-motion:reduce) { .stage-traveler { animation:none; } }
-@media(max-width:850px) { .workshop-layout { grid-template-columns:minmax(0,1fr); } .workshop-console { gap:12px; } #invention-result { min-height:0; } }
-@media(max-width:450px) { .workshop-stage { min-height:340px; } .object-token { font-size:12px; } .drop-spot { font-size:12px; padding:7px; } .workshop-actions { flex-direction:column; } .workshop-actions button { width:100%; } }
+@media(max-width:850px) { .workshop-layout { grid-template-columns:minmax(0,1fr); grid-template-rows:none; grid-template-areas:'heading' 'play' 'console'; row-gap:14px; } .workshop-heading h1 { font-size:28px; } .workshop-console { gap:12px; } #invention-result { min-height:0; } }
+@media(max-width:450px) { .workshop-stage { min-height:290px; } .object-token { font-size:12px; } .drop-spot { font-size:12px; padding:7px; } .workshop-actions { flex-direction:column; } .workshop-actions button { width:100%; } }
 
 * {
   box-sizing:border-box;
