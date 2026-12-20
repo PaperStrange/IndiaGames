@@ -152,10 +152,11 @@ export class PlayScene extends Phaser.Scene {
     });
   }
 
-  // 第一个按下的 pointer 负责转向；它按住期间，其他 pointer 按下就是 dash
+  // 一个玩家时整个画面属于这个玩家；两个玩家时，在画面左半边按下的 pointer 属于玩家 1，右半边的属于玩家 2。
+  // 每个玩家第一个按下的 pointer 负责转向；它按住期间，同一个玩家的其他 pointer 按下就是 dash
   onPointerDown(pointer, currentlyOver) {
     if (currentlyOver.length > 0) return;
-    const index = 0;
+    const index = this.state.players.length === 1 || pointer.worldX < TUNING.view.width / 2 ? 0 : 1;
     const steerPointer = this.steerPointers[index];
     if (steerPointer && steerPointer.isDown && pointer !== steerPointer) {
       this.dash(index);

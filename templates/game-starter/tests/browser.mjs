@@ -899,6 +899,58 @@ try {
   await waitForScene(touchPage, 'play');
   passed('on the result screen a tap on the mute control unmutes, and a tap elsewhere starts the next round');
 
+  // ---------- 手机横屏：两个玩家，触摸 ----------
+  const duoTouchPage = await phone.newPage();
+  watch(duoTouchPage, 'two players, touch');
+  await duoTouchPage.goto(`${baseUrl}?seed=7&lang=en`);
+  await waitForScene(duoTouchPage, 'title');
+  const duoTouch = await createTouch(phone, duoTouchPage);
+  const duoButtonCenter = await readModeButtonCenter(duoTouchPage, 'duo');
+  await duoTouch.tap(duoButtonCenter.x, duoButtonCenter.y);
+  assert.equal(await readTitleMode(duoTouchPage), 'duo', 'a tap on the button chooses two players');
+  assert.equal(await sceneIsActive(duoTouchPage, 'title'), true, 'a tap on the button does not start the round');
+  const soloButtonCenter = await readModeButtonCenter(duoTouchPage, 'solo');
+  await duoTouch.tap(soloButtonCenter.x, soloButtonCenter.y);
+  assert.equal(await readTitleMode(duoTouchPage), 'solo', 'a tap on the other button chooses one player');
+  await duoTouch.tap(duoButtonCenter.x, duoButtonCenter.y);
+  await duoTouch.tap(WORLD.width / 2, WORLD.height * 0.9);
+  await waitForScene(duoTouchPage, 'play');
+  assert.equal((await readRound(duoTouchPage)).state.players.length, 2, 'the round started by tap has two players');
+  passed('a tap on a mode button chooses that mode without starting, and a tap elsewhere starts a round with two players');
+
+  // 两根手指同时按下：左半边的一根在玩家 1 的左边，右半边的一根在玩家 2 的右边
+  const beforeTwoFingers = await readRound(duoTouchPage);
+  const leftFinger = { x: 80, y: beforeTwoFingers.sprites[0].y, id: 1 };
+  const rightFinger = { x: WORLD.width - 80, y: beforeTwoFingers.sprites[1].y, id: 2 };
+  await duoTouch.fingers('touchStart', [leftFinger, rightFinger]);
+  await duoTouchPage.waitForTimeout(600);
+  const afterTwoFingers = await readRound(duoTouchPage);
+  const leftTravel = Math.round(beforeTwoFingers.sprites[0].x - afterTwoFingers.sprites[0].x);
+  const rightTravel = Math.round(afterTwoFingers.sprites[1].x - beforeTwoFingers.sprites[1].x);
+  assert.ok(leftTravel > 40, `a finger held in the left half steers player 1 toward it (moved ${leftTravel})`);
+  assert.ok(rightTravel > 40, `a finger held in the right half steers player 2 toward it (moved ${rightTravel})`);
+  assert.deepEqual(
+    afterTwoFingers.state.players.map((player) => player.dashes),
+    [0, 0],
+    'held fingers do not dash',
+  );
+  passed(`two fingers held at once steer both players: player 1 ${leftTravel} world px left, player 2 ${rightTravel} world px right`);
+
+  // 两根手指还按着，右半边再按下一根手指：只有玩家 2 dash
+  await duoTouch.fingers('touchStart', [leftFinger, rightFinger, { x: WORLD.width * 0.75, y: WORLD.height * 0.8, id: 3 }]);
+  await waitForDashCount(duoTouchPage, 1, 1);
+  await duoTouch.fingers('touchEnd', []);
+  const afterThirdFinger = await readRound(duoTouchPage);
+  assert.equal(afterThirdFinger.state.players[0].dashes, 0, 'a second finger in the right half does not dash player 1');
+
+  // 左半边一次快速 tap：只有玩家 1 dash
+  await duoTouch.tap(WORLD.width * 0.25, WORLD.height * 0.8);
+  await waitForDashCount(duoTouchPage, 1, 0);
+  const afterLeftTap = await readRound(duoTouchPage);
+  assert.equal(afterLeftTap.state.players[1].dashes, 1, 'a tap in the left half does not dash player 2');
+  passed('a second finger in the right half dashes only player 2, and a quick tap in the left half only player 1');
+  await duoTouchPage.close();
+
   // ---------- 手机竖屏：canvas 完整显示；文字与触摸目标的尺寸只测量并报告 ----------
   await touchPage.setViewportSize({ width: 390, height: 844 });
   await touchPage.waitForTimeout(400);
