@@ -9,10 +9,10 @@ button:hover:not(:disabled){background:#fff7df;transform:translateY(-1px)}
 button:disabled{opacity:.43;cursor:default}
 button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,canvas:focus-visible,input:focus-visible{outline:3px solid #d8a25e;outline-offset:4px}
 header{max-width:1460px;margin:auto;padding:20px 38px;display:flex;align-items:center;gap:24px;color:#e0dfce;font:14px/1.4 system-ui,sans-serif}
-.wordmark{color:#e9e4cf;text-decoration:none;display:flex;align-items:center;gap:12px;font-size:18px}
+.wordmark{min-height:44px;color:#e9e4cf;text-decoration:none;display:flex;align-items:center;gap:12px;font-size:18px}
 .wordmark>span{color:#c2ad78;font-size:29px}
 .edition{color:#a9b5a4;border-left:1px solid #506259;padding-left:24px;font-size:12px}
-.language{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12px}
+.language{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px}
 .language select{border:1px solid #627063;border-radius:5px;background:#203c35;color:#eee7d1;padding:9px 11px;min-height:44px}
 main{max-width:1450px;margin:auto;padding:15px 38px 0}
 /* 标题与引言并排,首屏留给纸页、结果行和测试按钮 */
@@ -21,9 +21,9 @@ main{max-width:1450px;margin:auto;padding:15px 38px 0}
 .intro h1{font:clamp(38px,4.5vw,62px)/1.1 Caveat,Georgia,serif;margin:2px 0 0;font-weight:500;color:#f1e8cd;grid-column:1}
 .intro>p:last-child{font-size:15px;margin:0;color:#bdc8b7;grid-column:2;grid-row:1/span 2}
 .folios{display:flex;justify-content:center;gap:8px;margin:14px auto 0}
-.folios button{border:0;border-radius:6px 6px 0 0;background:#334a3e;color:#bdc8b7;min-width:210px;font:13px/1.4 system-ui,sans-serif;display:flex;align-items:center;gap:10px}
+.folios button{border:0;border-radius:6px 6px 0 0;background:#334a3e;color:#bdc8b7;min-width:210px;font:14px/1.4 system-ui,sans-serif;display:flex;align-items:center;gap:10px}
 .folios [aria-current]{background:#e7dcc1;color:#3f5547}
-.folio-dot{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid currentColor;border-radius:50%;font-size:11px}
+.folio-dot{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid currentColor;border-radius:50%;font-size:14px;flex-shrink:0}
 .folio-dot.done{background:#66816c;color:#f4ecd3;border-color:#66816c}
 .workspace{display:grid;grid-template-columns:minmax(210px,26%) minmax(0,1fr);padding:24px 25px 23px 27px;border-radius:7px;background:#e7dcc1 url('/materials/vellum-alpha-02.webp') center/500px;box-shadow:0 22px 60px #0b171666,0 2px 0 #d2c5a8}
 .margin{padding:10px 25px 0 3px}
@@ -32,14 +32,13 @@ main{max-width:1450px;margin:auto;padding:15px 38px 0}
 .story{font-size:14px;line-height:1.65;color:#716a55}
 .task{font:15px/1.6 system-ui,sans-serif;border-left:3px solid #77927a;padding-left:13px;margin-top:24px}
 .toolbox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px}
-.toolbox button{font:13px/1.4 system-ui,sans-serif;padding:9px 7px}
+.toolbox button{font:14px/1.4 system-ui,sans-serif;padding:9px 7px}
 .toolbox [aria-pressed=true]{background:#3f6257;color:#fff2d5;border-color:#3f6257}
 .toolbox [data-action=undo],.toolbox [data-action=reset]{grid-column:span 2}
-.text-button{border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;font-size:12px}
-.nib-info{font:11px/1.5 system-ui,sans-serif;color:#817966}
+.text-button{border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.nib-info{font:14px/1.5 system-ui,sans-serif;color:#817966}
 .folio-surface{min-width:0;padding-left:5px}
-/* 纸页高度受视口限制:纸页上方约 280px,下方结果行与按钮约 130px */
-.paper{max-width:max(360px,calc((100svh - 410px) * 840 / 520));position:relative;aspect-ratio:840/520;background:#f6edd6;border:1px solid #d6caac;box-shadow:0 5px 12px #796e4912,inset 0 0 40px #c6ae7820;border-radius:3px;overflow:hidden}
+.paper{position:relative;aspect-ratio:840/520;background:#f6edd6;border:1px solid #d6caac;box-shadow:0 5px 12px #796e4912,inset 0 0 40px #c6ae7820;border-radius:3px;overflow:hidden}
 .paper canvas,.paper svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .paper canvas{touch-action:none;cursor:crosshair;outline-offset:-4px!important}
 .paper svg{pointer-events:none}
@@ -52,11 +51,11 @@ main{max-width:1450px;margin:auto;padding:15px 38px 0}
 .result p{margin:0;font-size:15px;line-height:1.55}
 .result[data-result=watered],.result[data-result=sheltered],.result[data-result=free]{color:#365d49}
 .page-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
-.page-actions>span{margin-left:auto;font:11px system-ui,sans-serif;color:#857a61}
+.page-actions>span{margin-left:auto;font:14px system-ui,sans-serif;color:#857a61}
 .primary{color:#f7edce;background:#3d6054;border-color:#3d6054}
 .primary:hover:not(:disabled){background:#4c7565}
 .next{background:#d7bb7f;color:#4d432e;border-color:#c3a96f}
-.keyboard-summary{font:11px/1.55 system-ui,sans-serif;color:#837961;margin:16px 0 0}
+.keyboard-summary{font:14px/1.55 system-ui,sans-serif;color:#837961;margin:16px 0 0}
 .gallery{text-align:center;background:#e7dcc1;border-radius:7px;padding:36px 30px}
 .gallery h2{font:42px Caveat,Georgia,serif;margin:0}
 .gallery>p{max-width:650px;margin:10px auto 25px}
@@ -64,9 +63,9 @@ main{max-width:1450px;margin:auto;padding:15px 38px 0}
 .gallery-pages button{padding:7px;text-align:left}
 .gallery-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
 .gallery-pages svg{width:100%;display:block;aspect-ratio:840/520}
-.gallery-pages strong,.gallery-pages span{display:block;margin:8px 6px;font:13px system-ui,sans-serif}
-.gallery-pages span{color:#857962;font-size:11px}
-footer{max-width:1200px;margin:25px auto;padding:0 38px 30px;color:#b7c3b0;font:12px/1.6 system-ui,sans-serif}
+.gallery-pages strong,.gallery-pages span{display:block;margin:8px 6px;font:14px system-ui,sans-serif}
+.gallery-pages span{color:#857962}
+footer{max-width:1200px;margin:25px auto;padding:0 38px 30px;color:#b7c3b0;font:14px/1.6 system-ui,sans-serif}
 footer details{border-bottom:1px solid #496052;padding-bottom:13px;margin-bottom:16px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 summary:before{content:'＋';margin-right:10px;color:#d1ba80}
@@ -81,6 +80,9 @@ footer .text-button{color:#b7c3b0;padding-left:0}
 #save-status{min-height:20px;margin:5px 0}
 @keyframes flow{to{stroke-dashoffset:-42}
 }
+/* 视口够高时限制纸页高度:纸页上方约 280px,下方结果行与按钮约 130px;横放手机上纸页保持原宽 */
+@media(min-height:600px){.paper{max-width:max(360px,calc((100svh - 410px) * 840 / 520))}
+}
 html[data-motion=reduce] *{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
 }
@@ -88,9 +90,9 @@ html[data-motion=reduce] *{animation:none!important;transition:none!important}
 main{padding:8px 20px 0}
 .workspace{grid-template-columns:220px minmax(0,1fr);padding:18px}
 .margin{padding-right:20px}
-.task{font-size:13px}
-.folios button{min-width:0;flex:1;max-width:250px;font-size:11px}
-.story{font-size:13px}
+.task{font-size:14px}
+.folios button{min-width:0;flex:1;max-width:250px}
+.story{font-size:14px}
 .illustration text{font-size:21px}
 }
 @media(max-width:720px){header{padding:6px 15px;gap:4px 10px;flex-wrap:wrap}
@@ -98,33 +100,30 @@ main{padding:8px 20px 0}
 .wordmark>span{font-size:24px}
 .edition{order:3;flex-basis:100%;border:0;padding:0;font-size:10px}
 .language{font-size:0;gap:0}
-.language select{font-size:12px}
+.language select{font-size:14px}
 main{padding:5px 12px 0}
 .intro{display:block;text-align:center;margin:0 auto 4px}
-.intro h1{font-size:36px;margin:0 0 2px}
-.intro>p:last-child{font-size:13px;max-width:430px;margin:auto}
-/* 窄屏隐藏与标签重复的文字,读屏软件仍可读到 */
-.intro .eyebrow,.margin h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.folios{gap:4px;margin-top:8px}
-.folios button{font-size:10px;padding:9px 6px;gap:5px;text-align:left}
-.folio-dot{flex-shrink:0;width:18px;height:18px;font-size:9px}
-.workspace{display:block;padding:10px 12px}
-.margin{padding:0 0 10px}
+.intro h1{font-size:34px;margin:0}
+.intro>p:last-child{font-size:14px;line-height:1.45;max-width:430px;margin:auto}
+/* 窄屏隐藏小标题,纸页标签只显示序号;读屏软件仍可读到 */
+.intro .eyebrow,.folio-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.folios{gap:4px;margin-top:6px}
+.folios button{padding:0;justify-content:center}
+.folio-dot{width:28px;height:28px}
+.workspace{display:block;padding:8px 6px}
+.margin{padding:0 0 8px}
 .leaf{display:none}
-.margin h2{font-size:17px;margin:0 0 6px}
-.story{margin:0 0 8px;font-size:12px}
-.task{font-size:13px;margin:8px 0;line-height:1.5}
-.toolbox{display:flex;flex-wrap:wrap;margin:8px 0 0;gap:6px}
-.toolbox button{font-size:12px;min-height:44px;flex:1;white-space:nowrap}
-.toolbox [data-action=reset]{flex-basis:100%;min-height:26px}
-.nib-info{margin:5px 0;font-size:10px}
+.margin h2{font-size:17px;margin:0 0 4px}
+.story{margin:0 0 6px;font-size:14px;line-height:1.45}
+.task{font-size:14px;margin:6px 0;line-height:1.45}
+.toolbox{margin:6px 0 0;gap:6px}
+.toolbox [data-action=undo],.toolbox [data-action=reset]{grid-column:auto}
+.nib-info{margin:4px 0}
 .folio-surface{padding:0}
 .paper{aspect-ratio:840/600}
-.result{padding:8px 3px;min-height:56px}
-.result p{font-size:13px}
-.page-actions button{font-size:12px;min-height:44px}
+.result{padding:6px 3px;min-height:52px}
+.result p{font-size:14px;line-height:1.45}
 .page-actions>span{display:none}
-.keyboard-summary{font-size:10px}
 .gallery{padding:25px 15px}
 .gallery h2{font-size:34px}
 .gallery-pages{gap:8px;margin-bottom:18px}
@@ -133,4 +132,7 @@ main{padding:5px 12px 0}
 .gallery>p{font-size:14px}
 footer{padding:0 18px 25px;margin:20px auto}
 .preferences{gap:4px;display:block}
+}
+/* 触屏上隐藏只服务键盘的笔尖坐标,读屏软件仍可读到 */
+@media(pointer:coarse){.nib-info{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
