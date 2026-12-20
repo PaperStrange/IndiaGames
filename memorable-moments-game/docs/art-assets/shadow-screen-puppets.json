@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "id": "small-hours-shadow-screen-puppets",
+  "game_branch": "memorable-moments-game",
+  "use_class": "runtime",
+  "lifecycle": "candidate",
+  "player_job": "Shows whose object is whose (A's teal puppet on a left rod, B's red puppet on a right rod), where B's puppet can go, which places are still untried, and the visitor who tests the invention.",
+  "semantic_role": "Workshop stage, object puppets, open places and the jointed visitor; object names and place labels are real localized text in HTML, separate from the drawing.",
+  "owner_role": "game-artist",
+  "accepted_owner": null,
+  "origin": {
+    "kind": "project_authored",
+    "creator": "game-artist agent (Claude), card SH-45",
+    "source_url": null,
+    "source_commit": null,
+    "source_path": "memorable-moments-game/play/views.js",
+    "retrieved_or_created_at": "2026-12-20",
+    "tool_and_version": "Hand-written SVG path data and CSS in source code",
+    "generation_brief_or_receipt": "memorable-moments-game/docs/LOOK-SH-45.md (look small-hours-c, docs/polish-sprint-2026-12-16/LOOK.md on main)",
+    "input_rights_evidence": "No external image, font or reference art; shapes drawn from the palette and stance in LOOK-SH-45.md."
+  },
+  "rights": {
+    "status": "project_provenance_recorded",
+    "license_name": null,
+    "license_text_path_or_url": null,
+    "permission_evidence": null,
+    "allowed_use": "This game",
+    "attribution_text": null,
+    "attribution_location_in_build": null,
+    "restrictions": [],
+    "reviewer": null,
+    "reviewed_at": null
+  },
+  "source": {
+    "editable_path": "memorable-moments-game/play/views.js (art(), visitor, piercing, workshopStage()); memorable-moments-game/play/style.css (section SH-45 Shadow Screen)",
+    "sha256": "82fb91db3111b83a6d1511e205c54012f0ed0fe51d7a1d2485a034f5bd52181c",
+    "bytes": 22529,
+    "dimensions_or_viewbox": "hero 0 0 600 490; stage 0 0 600 420; piercing 0 0 64 12",
+    "generator_command": null,
+    "parent_asset_id": null
+  },
+  "export": {
+    "path": "views.js and style.css in the development export",
+    "format": "Inline SVG and CSS",
+    "sha256": "views.js as above; style.css 429f4927c0c41810302b6975bf0e769641737e199b0bce84ea9c637db9babd91",
+    "bytes": 62541,
+    "dimensions_or_viewbox": "Scales with the stage width",
+    "transform_recipe": "Copied as is by scripts/development-export.mjs",
+    "build_version": null,
+    "source_commit": null,
+    "active_or_unused": "active: home (hero), arrange, arrange tested, keepsake (stage without controls)",
+    "first_load_or_lazy": "first_load"
+  },
+  "accessibility": {
+    "decorative": "The stage SVG is aria-hidden; the puppets are buttons and divs with real text; the hero carries the localized label hero.art.",
+    "alt_keys": {"en": "hero.art", "ja": "hero.art", "zh-Hans": "hero.art"},
+    "text_in_image": "none",
+    "fallback": "Untried places differ by a dashed outline and an open ring as well as colour.",
+    "reduced_motion_or_muted_equivalent": "With prefers-reduced-motion the visitor does not travel; the dashed route line still shows its path."
+  },
+  "validation": {
+    "technical_receipts": ["memorable-moments-game/tests/look-browser.mjs: A-4 floors, four text pairs, no gradient or glow, untried mark and rods on 14 screens x 3 viewports x 3 languages (automated demo QA, viewport emulation)"],
+    "human_observations": [],
+    "physical_devices_observed": [],
+    "fluent_locales_reviewed": [],
+    "unresolved_questions": ["The owner judges the look.", "The rules keep no list of earlier tests, so a place tested before a move shows the untried mark again."],
+    "publication_readback": null
+  }
+}

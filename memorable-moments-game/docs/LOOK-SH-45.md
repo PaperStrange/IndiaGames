@@ -6,7 +6,7 @@ Card SH-45: the game wears the look `small-hours-c` Shadow Screen, the owner's p
 
 One lamp-lit screen in a dark room. The page is the room, flat shadow `#1E120B`; the workshop stage is the screen, flat amber `#F0B23E`. Each player's object is a puppet held on a rod from below the screen, so the screen shows who holds what: A's puppet is tinted teal `#1F5F58` and its rod comes up from the left, B's puppet is tinted red `#A5281B` and its rod comes up from the right. Cream `#FFF1C9` is the cloth and the words. Amber and shadow stay flat: no gradient, no glow, no blur and no drop shadow anywhere, which keeps the look apart from the closed direction "layered warm light" (card A-3).
 
-The rule that breaks harmony on purpose: puppets overlap and darken each other wherever they meet. Rods, puppets and the visitor are drawn with `mix-blend-mode: multiply`, so where two of them cross the screen shows a darker shape, never a lighter one.
+The rule that breaks harmony on purpose: puppets overlap and darken each other wherever they meet. Each rod is a 4 CSS px shadow bar drawn over the other puppet where it crosses it, and the rods and the visitor use `mix-blend-mode: multiply`, so a crossing reads as a darker shape, never a lighter one. In the hero picture the two puppets themselves multiply, and their overlap prints near-black. On the workshop screen the puppet bodies stay opaque, because the words they carry must stay on their text pairs.
 
 ## Detail budget
 
