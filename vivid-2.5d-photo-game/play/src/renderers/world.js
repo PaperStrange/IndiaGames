@@ -4,10 +4,10 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 // Presentation roles, not story/character IDs. All assets are authored here and
 // shipped locally; packs can replace any role without changing this renderer.
 export const assetCatalog = Object.freeze([
-  { id: 'frame', src: 'art/frame.glb', alt: 'A worn walnut frame with brass fittings and a small lamp.' },
-  { id: 'portrait', src: 'art/keeper-portrait.svg', alt: 'A silver-haired keeper holds a letter, with a foggy harbour behind her.' },
-  { id: 'workbench', src: 'art/workbench.glb', alt: 'A paint-marked workbench with a lightbox, timetable, brushes and pencils.' },
-  { id: 'postcard', src: 'art/postcard.svg', alt: 'A painted station waiting room beneath a green roof.' },
+  { id: 'frame', src: 'art/frame.glb', alt: 'A frame painted in flat sea-mark colours, with a small lamp.' },
+  { id: 'portrait', src: 'art/keeper-portrait.svg', alt: 'A keeper holds a white letter, with a blue harbour and a red and white lighthouse behind her.' },
+  { id: 'workbench', src: 'art/workbench.glb', alt: 'A workbench painted in flat colours, with a lightbox, timetable, brushes and pencils.' },
+  { id: 'postcard', src: 'art/postcard.svg', alt: 'A painted station waiting room beneath a red roof.' },
   { id: 'sketch-underlay', src: 'art/sketch-underlay.svg', alt: 'The plan of an empty waiting room, with doors and windows marked.' },
   { id: 'sketch-overlay', src: 'art/sketch-overlay.svg', alt: 'A second drawing adds shared worktables, tools and chairs.' },
 ]);
@@ -50,6 +50,43 @@ function disposeObject(object) {
   for (const material of materials) material.dispose();
 }
 
+// Daymark 调色板（docs/LOOK-KF-50.md）：模型的每个材质换成离它最近的一个平涂颜色，不受光照和 tone mapping 影响
+const PALETTE = [0x1746a2, 0xf6f4ec, 0xd7261e, 0xf2c300, 0x111111];
+const LAMP_LIT = 0xf2c300;
+const LAMP_DIM = 0xf6f4ec;
+const LAMP_LIT_INTENSITY = .8;
+function nearestPaletteColour(color) {
+  const [r, g, b] = [color.r, color.g, color.b];
+  let best = PALETTE[0], bestDistance = Infinity;
+  for (const hex of PALETTE) {
+    const candidate = new THREE.Color(hex);
+    const distance = (candidate.r - r) ** 2 + (candidate.g - g) ** 2 + (candidate.b - b) ** 2;
+    if (distance < bestDistance) { best = hex; bestDistance = distance; }
+  }
+  return best;
+}
+function flattenMaterials(root) {
+  root.traverse(node => {
+    if (!node.isMesh) return;
+    const flat = material => {
+      const replacement = new THREE.MeshBasicMaterial({ color: nearestPaletteColour(material.color || new THREE.Color(0x111111)), side: material.side, toneMapped: false });
+      replacement.name = material.name;
+      material.dispose();
+      return replacement;
+    };
+    node.material = Array.isArray(node.material) ? node.material.map(flat) : flat(node.material);
+  });
+}
+// 场景里没有贴图的材质所用的颜色，写成 #rrggbb 列表供外观检查读取；贴图来自 public/art 的 SVG，由检查另行读取
+function paletteInUse(root) {
+  const colours = new Set();
+  root.traverse(node => {
+    if (!node.isMesh) return;
+    for (const material of [].concat(node.material)) if (!material.map) colours.add('#' + material.color.getHexString());
+  });
+  return [...colours].sort();
+}
+
 function artPlane(texture, width, height, { transparent = false, opacity = 1 } = {}) {
   const material = new THREE.MeshBasicMaterial({
     map: texture, transparent, opacity, depthWrite: !transparent, toneMapped: false,
@@ -75,8 +112,7 @@ export async function createRenderer({ container, onUnavailable = () => {} }) {
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.4;
+  renderer.toneMapping = THREE.NoToneMapping;
   renderer.setClearColor(0x000000, 0);
   renderer.domElement.className = 'vivid-world-canvas';
   renderer.domElement.setAttribute('aria-hidden', 'true');
@@ -89,15 +125,8 @@ export async function createRenderer({ container, onUnavailable = () => {} }) {
   camera.lookAt(0, .18, 0);
   const stage = new THREE.Group();
   scene.add(stage);
-  const ambient = new THREE.HemisphereLight(0xf1e9cf, 0x304a48, 2.7);
-  scene.add(ambient);
-  const key = new THREE.DirectionalLight(0xffe1a8, 4.2);
-  key.position.set(-3, 4, 6);
-  scene.add(key);
-  const fill = new THREE.DirectionalLight(0x91babb, 2.1);
-  fill.position.set(4, 1, 3);
-  scene.add(fill);
-  const lamp = new THREE.PointLight(0xffc96f, .8, 3, 2);
+  // 平涂材质不受光照；这盏 PointLight 只保存灯的强度，由强度决定灯罩的颜色
+  const lamp = new THREE.PointLight(LAMP_LIT, .8, 3, 2);
   lamp.position.set(1.05, -.9, 1.05);
   stage.add(lamp);
 
@@ -173,6 +202,9 @@ export async function createRenderer({ container, onUnavailable = () => {} }) {
         else lamp.intensity = lampBase * (1 + .7 * rise);
       }
     }
+    // 平涂材质不受光照影响：灯的强度决定灯罩是黄色（亮）还是白色（暗），回应动画因此在两个平涂颜色之间切换
+    const glow = visualNodes.LampGlow?.material;
+    if (glow && sceneKind === 'portrait') glow.color.setHex(lamp.intensity >= LAMP_LIT_INTENSITY ? LAMP_LIT : LAMP_DIM);
     try {
       renderer.render(scene, camera);
     } catch {
@@ -238,6 +270,7 @@ export async function createRenderer({ container, onUnavailable = () => {} }) {
     const modelURL = resolveAsset(manifest, role, actorId);
     const bytes = await fetchBytes(modelURL, signal);
     const gltf = await gltfLoader.parseAsync(bytes, modelURL.slice(0, modelURL.lastIndexOf('/') + 1));
+    flattenMaterials(gltf.scene);
     group.add(gltf.scene);
     const textures = [];
     try {
@@ -299,8 +332,6 @@ export async function createRenderer({ container, onUnavailable = () => {} }) {
       if (visualNodes.LetterProp) visualNodes.LetterProp.visible = ['private', 'letter', 'recess', 'sheltered-recess'].includes(placement);
       if (visualNodes.DedicationProp) visualNodes.DedicationProp.visible = ['archive', 'dedication', 'harbour-edge', 'harbour-facing-edge'].includes(placement);
       if (visualNodes.ClothProp) visualNodes.ClothProp.visible = ['neutral', 'cloth', 'cleaning-cloth', 'cloth-rest', 'ledge'].includes(placement);
-      if (portrait) portrait.material.color.set(steady ? 0xffffff : 0xe7efee);
-      if (visualNodes.LampGlow?.material) visualNodes.LampGlow.material.emissiveIntensity = steady ? 1.2 : .45;
     } else {
       lamp.visible = false;
       const alignment = bounded(presentation.alignment, 0, 6, 0);
@@ -374,6 +405,7 @@ export async function createRenderer({ container, onUnavailable = () => {} }) {
         underlay = visualNodes.SketchUnderlay;
         postcard = visualNodes.Postcard;
         portrait = visualNodes.PaintedPortrait;
+        renderer.domElement.dataset.colours = JSON.stringify(paletteInUse(model));
         stage.add(model);
         loadCount += 1;
         fitCamera();

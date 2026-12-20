@@ -12,10 +12,10 @@ export function harbourStage(s, t) {
   };
   const boat = safe ? [83,65] : s.lastSignal === 'shoals' ? [17,43] : s.lastSignal === 'holding' ? [50,42] : [50,23];
   const nodes = [lamp,
-    {id:'west',x:17,y:14,icon:'△',label:tr('west'),kind:'landmark',selected:s.bearing === 'west',...(explore?{event:{type:'SET_BEARING',value:'west'}}:{})},
-    {id:'east',x:83,y:14,icon:'≈',label:tr('east'),kind:'landmark',selected:s.bearing === 'east',...(explore?{event:{type:'SET_BEARING',value:'east'}}:{})},
+    {id:'west',x:17,y:14,art:'danger',icon:'',label:tr('west'),kind:'landmark',selected:s.bearing === 'west',...(explore?{event:{type:'SET_BEARING',value:'west'}}:{})},
+    {id:'east',x:83,y:14,art:'safe',icon:'',label:tr('east'),kind:'landmark',selected:s.bearing === 'east',...(explore?{event:{type:'SET_BEARING',value:'east'}}:{})},
     {id:'ferry',x:boat[0],y:boat[1],art:'boat',icon:'',label:tr('boat'),kind:'ferry'},
-    {id:'dock',x:83,y:88,icon:'▥',label:tr('dock'),kind:'landmark'},
+    {id:'dock',x:83,y:88,art:'safe',icon:'',label:tr('dock'),kind:'landmark'},
     {id:'ledger',x:17,y:69,icon:'⌁',label:tr('ledger'),...(explore?{event:{type:'SURVEY',id:'ledger'}}:{})},
     {id:'plate',x:50,y:61,icon:'• ━ •',label:tr('plate'),...(explore?{event:{type:'SURVEY',id:'plate'}}:{})},
   ];

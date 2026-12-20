@@ -99,7 +99,8 @@ async function artColours(page, base) {
       const found = new Set();
       for (const el of host.querySelectorAll('svg *')) {
         const s = getComputedStyle(el);
-        for (const value of [s.fill, s.stroke, s.stopColor]) {
+        // stop-color 的初始值是黑色，只在 <stop> 上有意义
+        for (const value of el.tagName === 'stop' ? [s.stopColor] : [s.fill, s.stroke]) {
           if (!value || value === 'none') continue;
           if (value.startsWith('url(')) { found.add('paint server'); continue; }
           const m = value.match(/rgba?\(([^)]+)\)/);

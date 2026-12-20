@@ -30,8 +30,8 @@ Every word sits on one of these pairs. Ratios follow the WCAG relative-luminance
 | Text | Ground | Ratio | Use |
 |---|---|---|---|
 | `#111111` | `#F6F4EC` | 17.1 | Body text, labels, panels, the story cards |
-| `#111111` | `#F2C300` | 11.3 | Primary buttons, the chosen control, the current choice |
-| `#F6F4EC` | `#1746A2` | 7.8 | Headings on the sea band, stage titles, the status line on the board |
+| `#111111` | `#F2C300` | 11.3 | The chosen control, the current choice, a button under the pointer |
+| `#F6F4EC` | `#1746A2` | 7.8 | Primary buttons, stage titles, captions on the sea |
 | `#F6F4EC` | `#D7261E` | 4.5 | Warnings only, at 18 CSS px or more in bold |
 
 The rule for red: `#F6F4EC` on `#D7261E` sits at the floor of card A-4. Text on red stays at 18 CSS px or more in bold, and functional text prefers the other three pairs.
@@ -40,8 +40,8 @@ The rule for red: `#F6F4EC` on `#D7261E` sits at the floor of card A-4. Text on 
 
 Danger is always a triangle and safety always a square, so that shape carries the meaning before colour does:
 
-- Iona: the western shoals are a red triangle; the eastern channel mark and the dock are squares; the safe route ends in a square.
-- Mara: a blocked doorway and a blocked visitor route carry a red triangle; a viable route and an open room carry a square.
+- Iona: the western shoals are a red triangle; the eastern channel mark and the dock, where the safe route ends, are blue squares.
+- Mara: a blocked visitor is a red triangle at the doorway, and the blocked route is a red line; a viable route is a blue line to the activity it brings.
 
 ## What stays plain
 

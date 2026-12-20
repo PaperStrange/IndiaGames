@@ -2,16 +2,27 @@ const silhouettes = {
   repair: ['M5 2 H10 V20 H25 V25 H10 V32 H5 Z','M25 20 H30 V32 H25 Z','M22 3 L27 8 L19 16 L15 12 Z'],
   meet: ['M4 7 H17 V22 H4 Z','M17 10 H22 V17 H17 Z','M24 7 H36 V22 H24 Z','M2 25 H38 V28 H2 Z'],
   unfinished: ['M10 10 H35 L30 23 H15 Z','M4 3 H9 L15 23 H11 Z','M15 27 H21 V32 H15 Z','M27 27 H33 V32 H27 Z'],
-  boat: ['M3 22 H37 L31 30 H10 Z','M12 13 H27 V22 H12 Z','M19 4 H22 V13 H19 Z'],
-  lamp: ['M17 2 H23 L28 9 H12 Z','M12 11 H28 V25 H12 Z','M17 26 H23 V30 H17 Z'],
+  // 渡船：船体、舱室、桅杆、两根帆索和三道尾迹
+  boat: [['hull','M5 20 H37 L31 27 H10 Z'],'M14 13 H26 V20 H14 Z','M19 2 H21 V13 H19 Z','M21 3 L33 19 L32 20 L21 6 Z','M19 3 L7 19 L8 20 L19 6 Z',
+    ['wake','M0 29 H8 V31 H0 Z'],['wake','M2 32 H12 V34 H2 Z'],['wake','M33 29 H40 V31 H33 Z']],
+  // 灯：灯罩、带两道环的透镜和灯座
+  lamp: ['M15 1 H25 L28 6 H12 Z','M10 7 H30 V25 H10 Z',['lens','M20 9 A7 7 0 1 0 20.01 9 Z M20 12 A4 4 0 1 1 19.99 12 Z'],['lens','M20 14 A2 2 0 1 0 20.01 14 Z'],'M15 26 H25 V31 H15 Z'],
+  danger: ['M20 2 L38 32 H2 Z'],
+  safe: ['M6 4 H34 V30 H6 Z'],
   table: ['M3 8 H37 V14 H3 Z','M7 14 H11 V30 H7 Z','M29 14 H33 V30 H29 Z'],
   bench: ['M4 16 H36 V21 H4 Z','M7 21 H11 V30 H7 Z','M29 21 H33 V30 H29 Z','M13 4 H24 V13 H13 Z','M24 6 H29 V10 H24 Z'],
   person: ['M16 3 H24 V11 H16 Z','M13 13 H27 L30 24 H24 V31 H16 V24 H10 Z'],
 };
 function silhouette(kind) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox','0 0 40 34'); svg.setAttribute('aria-hidden','true');
-  for(const d of silhouettes[kind] || []) {const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',d);svg.append(path);}
+  svg.setAttribute('viewBox','0 0 40 34'); svg.setAttribute('aria-hidden','true'); svg.setAttribute('class',`art-${kind}`);
+  // 一条路径是字符串 d，或者 [class, d]；class 让样式表给细画的部分单独上色
+  for(const entry of silhouettes[kind] || []) {
+    const [part, d] = Array.isArray(entry) ? entry : [null, entry];
+    const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',d);path.setAttribute('fill-rule','evenodd');
+    if (part) path.setAttribute('class', part);
+    svg.append(path);
+  }
   return svg;
 }
 const layoutObservers = new WeakMap();
@@ -176,7 +187,12 @@ export function renderTableau(container, model, dispatch, announce) {
   if (annotations.childElementCount) container.append(annotations);
   container.append(status);
   fitBoard(board, nodes);
-  const observer = new ResizeObserver(() => fitBoard(board, nodes));
+  // 改变 board 高度会再次触发 observer；放到下一帧执行，同一帧里不会形成 ResizeObserver 循环
+  let fitFrame = 0;
+  const observer = new ResizeObserver(() => {
+    if (fitFrame) return;
+    fitFrame = requestAnimationFrame(() => { fitFrame = 0; if (board.isConnected) fitBoard(board, nodes); });
+  });
   observer.observe(board);
   for (const {el} of nodes) observer.observe(el);
   layoutObservers.set(container, observer);
