@@ -35,6 +35,21 @@ Proposed with the role. Each test is read at the point it names.
 | Date | Thing named | Loved or disliked | The owner's words | Card |
 |---|---|---|---|---|
 
+## Play list
+
+Compiled by `game-master` on 20 December 2026 for the owner's weekly play: jam-made games in the three genres the owner knows well, each playable in a browser with no download. The owner plays them and writes three sentences per game in the table "Play notes" below. They are on the list to be played. Recreating any of them is forbidden; what the team may take from them is a structure, through a card.
+
+Each check is an agent load check: on 20 December 2026 between 20:47 and 20:52 UTC, Playwright 1.63.0 with Chromium loaded the address, the page answered HTTP 200 with the game's title, and it showed a way to play in the browser (an itch.io "Run game" button, an embedded game frame, or the js13kGames "Play" button). No agent played any of them. The one rule and the length come from the game's own page, read in full; for Voidcall also from the author's making-of post at phoboslab.org. Whether a game is fun, clear or worth a second round is for the owner's hands.
+
+| Genre | Game | Address | Jam and year | The one rule it kept | Why it is on the list | Length on its page | Load check |
+|---|---|---|---|---|---|---|---|
+| Sandbox | The Sand World | https://javascripl.itch.io/the-sand-world | Ludum Dare 53, 2023 (solo, 72 hours) | Every grain is a falling particle that you move with machines you place and rotate, and the one goal is to turn the sand you collect into a diamond. | A single material gives the free play its rules, and one goal turns the play into a short round. | Not stated | Embedded game frame, 20:47 UTC |
+| Sandbox | TinyTown | https://puree-adventure.itch.io/tinytown | GMTK Game Jam 2024 (96 hours) | You only build: big buildings in a small town, with physics, and scale is the whole of the play. | A builder with no goal at all, to test how long free building holds the owner's hands. | Not stated | "Run game", 20:51 UTC |
+| RTS | VOIDCALL | https://js13kgames.com/2019/games/voidcall | js13kGames 2019 (13 KB limit) | The more energy your harvesters produce, the more often enemies come down into the valley. | Growth is the price: the economy itself calls the attack, in a few units and one map. | Not stated | "Play" (game at phoboslab.org/voidcall shows "Click to start"), 20:51 UTC |
+| RTS | Is this a strategy game? | https://jtolmar.itch.io/gmtkj-2018 | GMTK Game Jam 2018 (theme "Genre without mechanic") | Every unit is always selected, and one set of keys moves the whole army, workers included. | It removes the genre's main verb, unit selection, and keeps the plan; a player comment calls it an RTS turned into a puzzle. | Not stated | Embedded game frame, 20:51 UTC |
+| JRPG | J-Menuing | https://nyxkn.itch.io/jmenuing | Ludum Dare 51 compo, 2022 (theme "Every 10 Seconds") | The battle never ends: waves of enemies keep coming, and the player works out through the battle menu how to beat them. | The genre's menu fight alone, as a puzzle of a few minutes. | "A few minutes" | "Run game", 20:51 UTC |
+| JRPG | The Forgetful Party | https://dimble.itch.io/gwj-78 | Godot Wild Jam #78, February 2025 (one week) | Restarting a lost fight makes the party forget an ability. | A three-hero turn-based fight where retrying has a price, in three levels. | Three levels | "Run game", 20:51 UTC |
+
 ## Play notes
 
 Evidence class of every row: Human session.
