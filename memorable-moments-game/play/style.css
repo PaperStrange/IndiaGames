@@ -1861,3 +1861,19 @@ body .keepsake-card { transform:none; }
   .header-right { max-width: 100%; }
   html:lang(ja) .hero h1, html:lang(zh-Hans) .hero h1 { font-size: clamp(32px, 9vw, 52px); }
 }
+/* 手机竖放与横放：玩家据以行动的文字至少 14 px，控件短边至少 44 px */
+.wordmark { min-height: 44px; }
+@media (max-width: 760px), (max-height: 500px) {
+  body .play-shell .step, body .play-shell .step b, body .text-button, body .play-meta .text-button, body .topbar .text-button, body .hero-actions .text-button, body .keepsake-intro p, body .play-shell .small, body .play-shell .quiet, body .play-shell .lede,
+  body .play-shell label, body .play-shell legend, body .guess, body .drop-spot, body .object-token, body .object-token b,
+  body .play-shell button.primary, body .play-shell button.secondary, body .scene-check, body .match-label,
+  body .scene-card>span:not(.scene-illustration,.eyebrow,.scene-check), body .option span:not(.option-icon),
+  body .hero-facts span, body .invitation-details span, body #about p, body .action-roles p, body .moment-clock>p:not(.eyebrow),
+  body .keepsake-intro>p:not(.eyebrow,.lede,.small), body dialog p, body .play-shell .option span:not(.option-icon), body .choice-heading p:last-child,
+  body .choice-heading p, body .reveal-card p, body .assembly-summary p, body .language-panel label, body .language-panel p { font-size: 14px; }
+  /* 字号变大后收紧间距，工作台首屏仍容纳 B 的物品、放置说明与测试按钮 */
+  body .play-shell .step { padding: 8px 0; }
+  body .play-shell .steps { margin-bottom: 12px; }
+  body .workshop-layout { row-gap: 10px; }
+  body #move-help { margin-top: 10px; }
+}
