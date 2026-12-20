@@ -4,10 +4,10 @@
   "official_release": false,
   "game": "small-hours",
   "version": "0.4.0",
-  "source_commit": "d62ba5d834881a25d65288211c339718b98559ab",
-  "build_inventory_sha256": "9caccc83a9966fd6885fcac731b7e6f050917dc5df27d989a079e543899affa3",
+  "source_commit": "a41c0b1221fe8c30934fccea9e63d277d86ba2a6",
+  "build_inventory_sha256": "ca16e9474aa52e737ccba653c845f48ad721628d655d43345266ae7dbcc243e1",
   "build_files": {
-    "README.md": "d0550ccef78968b838eeee005bb3463fffcfb8384ebc80e44b25b308537543fc",
+    "README.md": "1e7a62a8f695508c327a36751d6a4bed8daeec247d62f0879cb9c55f8e562f9f",
     "Tone.js": "e290952fa43d9a7a780182a83c6fccf44d79cb7ae2cba102ef1f2b9d98124e22",
     "Tone.js.LICENSE.txt": "1134a6b5614278c592b6ba0168868b7080660d76ce883600e7746fa0afe5338e",
     "content.js": "2ea61a91f1087325c4657ff3bbe5a4533c5afbb66d79ceabe4299b34199a6b3e",
@@ -23,6 +23,6 @@
     "style.css": "f03e9d0a099665f16e689a8593f32132b09ccfd78f081a04d77a93e76a6815cd",
     "views.js": "96360b3bde0fd2483afdd8b2e7a6918122903353093e3d1e480424e87f1319fb"
   },
-  "build_bytes": 503436,
+  "build_bytes": 503448,
   "public_path": "development/small-hours/0.4.0/"
 }

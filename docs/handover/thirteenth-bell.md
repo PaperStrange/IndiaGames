@@ -16,7 +16,7 @@ Development 0.5.0 holds the sixteen polish sprint cards TB-31 to TB-46 (`docs/po
 | Look record | `docs/LOOK-TB-46.md` on `the-thirteenth-bell` |
 | Local storage | `thirteenth-bell.locale` and `thirteenth-bell.sound` |
 
-Commands as run, from the repository root of a `the-thirteenth-bell` checkout with Node 22, `PLAYWRIGHT_MODULE=/opt/node-tools/node_modules/playwright`, `CHROME_BIN` set to the Playwright Chromium, and a short `TMPDIR` (`.scratch/run2/tb4` at the root of the main checkout):
+Commands as run, from the repository root of a `the-thirteenth-bell` checkout with Node 22, `PLAYWRIGHT_MODULE=/opt/node-tools/node_modules/playwright`, `CHROME_BIN` set to the Playwright Chromium, and a short `TMPDIR` under `.scratch/`:
 
 ```sh
 node --test tests/*.test.cjs

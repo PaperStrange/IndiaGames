@@ -44,14 +44,14 @@
       "lane": "memorable",
       "name": "Small Hours",
       "branch": "memorable-moments-game",
-      "reviewed_head": "d62ba5d834881a25d65288211c339718b98559ab",
+      "reviewed_head": "a41c0b1221fe8c30934fccea9e63d277d86ba2a6",
       "prior_manifest_source": "f8b725d2ce3038a38c0b49dce564bc0c7b0856d0",
       "runtime_scope": [
         "memorable-moments-game/play",
         "memorable-moments-game/tests"
       ],
       "runtime_diff_empty": true,
-      "qa_source_commit": "d62ba5d834881a25d65288211c339718b98559ab",
+      "qa_source_commit": "a41c0b1221fe8c30934fccea9e63d277d86ba2a6",
       "qa_date_utc": "2026-12-20",
       "latest_runtime_unchanged_from_qa": true,
       "planning_document": "docs/games/small-hours/TODO.md",
@@ -103,7 +103,7 @@
         "https://github.com/PaperStrange/IndiaGames/blob/4905ae84cb29ff0e1bb0bdfff19795fdd2d1f500/docs/gamejam/maintenance-2026-11-06/verification.json"
       ],
       "implementation_readme": "https://github.com/PaperStrange/IndiaGames/blob/86be3df4f1a1f436329dd0b07c22aa7e2707eb8a/docs/gamejam/interaction-repairs-2026-12-02/README.md",
-      "development_build_sha256": "9caccc83a9966fd6885fcac731b7e6f050917dc5df27d989a079e543899affa3",
+      "development_build_sha256": "ca16e9474aa52e737ccba653c845f48ad721628d655d43345266ae7dbcc243e1",
       "development_file_count": 15,
       "pre_localization_engineering": {
         "reviewed_head": "c9b98b025e0b7ea38254648058146fceddeb9d1a",
@@ -118,7 +118,7 @@
         "development_build_sha256": "6be6da63685f88eb5b4a12d0be34c56b6774b2fc04e9ed22dc4c0ba0d28ff0cb",
         "development_file_count": 9
       },
-      "development_build_bytes": 503436,
+      "development_build_bytes": 503448,
       "previous_evidence_reviewed_head": "6e09d4ff7315ea8848f5f792002c78af709c4c8f",
       "pre_redesign_engineering": {
         "reviewed_head": "f6dd30f636dec50c80bbc405a5b820a49693c297",
@@ -144,9 +144,9 @@
       "development_preview_path": "development/small-hours/0.4.0/",
       "development_preview_label": "Play 0.4.0 development",
       "development_status_label": "Development 0.4.0",
-      "development_source_commit": "d62ba5d834881a25d65288211c339718b98559ab",
+      "development_source_commit": "a41c0b1221fe8c30934fccea9e63d277d86ba2a6",
       "development_build_files": {
-        "README.md": "d0550ccef78968b838eeee005bb3463fffcfb8384ebc80e44b25b308537543fc",
+        "README.md": "1e7a62a8f695508c327a36751d6a4bed8daeec247d62f0879cb9c55f8e562f9f",
         "Tone.js": "e290952fa43d9a7a780182a83c6fccf44d79cb7ae2cba102ef1f2b9d98124e22",
         "Tone.js.LICENSE.txt": "1134a6b5614278c592b6ba0168868b7080660d76ce883600e7746fa0afe5338e",
         "content.js": "2ea61a91f1087325c4657ff3bbe5a4533c5afbb66d79ceabe4299b34199a6b3e",
@@ -325,7 +325,7 @@
       "candidate_master_commit": "ac931cde281e9483f6f693289cad2d99038d5bc0",
       "official_release": false,
       "human_participant_rows": 0,
-      "qa_scope": "Development 0.4.0 holds the polish sprint cards KF-39 to KF-48 and KF-50: the start, scene, task and signal on the first screen, both story sentences in view, wrong signals shown in the 3D view, piece places named and every select and move answered, live regions that speak once, Tone.js sounds with a mute control in Reading & motion, 14 px text and 44 px controls on phones, touch drag on Mara's plan, the focused control kept on rotation, a smoother story opening (KF-48 repaired in part; its 50 ms target stays open for a physical GPU) and the Daymark look. KF-49 waits on a fluent reader. 77 unit checks and 7 version guards passed on the source commit, with every browser suite (iteration 16 observations, tableau 3, app edge 10, feedback 12, first minute 6, locale 13, Mara layout, stage layout 18, touch 20, sound 6, look 391); stage layout also passed on the export served from its sub-path. Automated demo QA in Chromium on emulated sizes; independent review of 0.4.0, the owner's ear and eye, fluent review, a screen reader user and physical devices remain pending.",
+      "qa_scope": "Development 0.4.0 holds the polish sprint cards KF-39 to KF-48 and KF-50: the start, scene, task and signal on the first screen, both story sentences in view, wrong signals shown in the 3D view, piece places named and every select and move answered, live regions that speak once, Tone.js sounds with a mute control in Reading & motion, 14 px text and 44 px controls on phones, touch drag on Mara's plan, the focused control kept on rotation, a smoother story opening (KF-48 repaired in part; its 50 ms target stays open for a physical GPU) and the Daymark look. KF-49 waits on a fluent reader. 77 unit checks and 8 build guards passed on the source commit, with every browser suite (iteration 16 observations, tableau 3, app edge 10, feedback 12, first minute 6, locale 13, Mara layout, stage layout 18, touch 20, sound 6, look 391); stage layout also passed on the export served from its sub-path. Automated demo QA in Chromium on emulated sizes; independent review of 0.4.0, the owner's ear and eye, fluent review, a screen reader user and physical devices remain pending.",
       "qa_status": "patch_export_chromium_verified_human_pending",
       "current_decision_document": "https://github.com/PaperStrange/IndiaGames/blob/main/docs/interaction-repairs-2026-12-02/PLAN.md",
       "implementation_readme": "https://github.com/PaperStrange/IndiaGames/blob/dc39de8fa3ba175acc067a4c4e09820eee2f2d03/docs/gamejam/interaction-repairs-2026-12-02/README.md",

@@ -6,9 +6,9 @@ Development 0.4.0 holds the fourteen polish sprint cards SH-32 to SH-45 (`docs/p
 
 | Item | Identity |
 |---|---|
-| Source commit | `d62ba5d834881a25d65288211c339718b98559ab` on `memorable-moments-game` |
-| Export | `development/small-hours/0.4.0/`: 15 files, 503436 bytes |
-| Inventory SHA-256 | `9caccc83a9966fd6885fcac731b7e6f050917dc5df27d989a079e543899affa3` |
+| Source commit | `a41c0b1221fe8c30934fccea9e63d277d86ba2a6` on `memorable-moments-game` |
+| Export | `development/small-hours/0.4.0/`: 15 files, 503448 bytes |
+| Inventory SHA-256 | `ca16e9474aa52e737ccba653c845f48ad721628d655d43345266ae7dbcc243e1` |
 | Build manifest | [`docs/polish-sprint-2026-12-16/builds/small-hours-0.4.0.json`](../polish-sprint-2026-12-16/builds/small-hours-0.4.0.json) |
 | Version | `GAME_VERSION` in `play/content.js`, the meta `game-version` of `play/index.html` and the heading of `play/README.md`; the footer of every screen shows it |
 | Listening list | `memorable-moments-game/play/sounds.js`: for each event, what it should sound like and what to listen for |
@@ -20,8 +20,8 @@ Commands as run, from `memorable-moments-game/` with Node 22, `PLAYWRIGHT_PATH=/
 npm test
 PLAY_URL=http://127.0.0.1:8119/play/ EVIDENCE_DIR=<new folder> node tests/<suite>.mjs
 PLAY_URL=http://127.0.0.1:8118/ NESTED_PLAY_URL=http://127.0.0.1:8119/play/ EVIDENCE_DIR=<new folder> node tests/timer-browser.mjs
-node scripts/development-export.mjs --repo <checkout> --commit d62ba5d834881a25d65288211c339718b98559ab --output <main checkout>/development/small-hours/0.4.0
-python3 scripts/write-build-manifest.py --build development/small-hours/0.4.0 --game small-hours --version 0.4.0 --source-commit d62ba5d834881a25d65288211c339718b98559ab --output docs/polish-sprint-2026-12-16/builds/small-hours-0.4.0.json
+node scripts/development-export.mjs --repo <checkout> --commit a41c0b1221fe8c30934fccea9e63d277d86ba2a6 --output <main checkout>/development/small-hours/0.4.0
+python3 scripts/write-build-manifest.py --build development/small-hours/0.4.0 --game small-hours --version 0.4.0 --source-commit a41c0b1221fe8c30934fccea9e63d277d86ba2a6 --output docs/polish-sprint-2026-12-16/builds/small-hours-0.4.0.json
 ```
 
 `<suite>` is each of `browser`, `locales-browser`, `svg-export-browser`, `workshop-browser`, `first-minute-browser`, `touch-browser`, `feedback-browser`, `words-browser`, `sound-browser` and `look-browser`. On the source commit: 29 unit tests passed; every browser suite passed (`browser` three times, 33 checks each; `timer-browser` 9; `locales-browser` 236; `svg-export-browser` 30; `workshop-browser` 339; `first-minute-browser` 108; `touch-browser` 21; `feedback-browser` 60; `words-browser` 162; `sound-browser` 51; `look-browser` 1000). `words-browser`, `browser` and `sound-browser` also passed on the export served from `/IndiaGames/development/small-hours/0.4.0/`. Evidence class: automated demo QA in Chromium on emulated sizes.
