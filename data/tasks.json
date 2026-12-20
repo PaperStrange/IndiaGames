@@ -4,17 +4,17 @@
   "snapshot_date_utc": "2026-12-03",
   "plan_date_utc": "2026-11-15",
   "demo_qa_date_utc_by_lane": {
-    "memorable": "2026-12-02",
+    "memorable": "2026-12-20",
     "vivid": "2026-12-02",
     "bell": "2026-12-03",
-    "notebook": "2026-12-02"
+    "notebook": "2026-12-20"
   },
   "incoming_evidence_reviewed": true,
   "implementation_started": true,
   "lane_status": {
     "memorable": {
       "implementation_started": true,
-      "qa_date_utc": "2026-12-02",
+      "qa_date_utc": "2026-12-20",
       "qa_status": "patch_export_chromium_verified_human_pending",
       "candidate_version": null,
       "candidate_status": "not_staged_pilot_decision_required",
@@ -56,7 +56,7 @@
     },
     "notebook": {
       "implementation_started": true,
-      "qa_date_utc": "2026-12-02",
+      "qa_date_utc": "2026-12-20",
       "qa_status": "patch_export_chromium_verified_human_pending",
       "candidate_version": null,
       "candidate_status": "not_staged_protocol_review_required",
