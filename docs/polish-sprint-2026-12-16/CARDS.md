@@ -1,8 +1,8 @@
 # Cards — polish sprint, 16 December 2026
 
-**Status: Proposed; awaiting the owner's keep or drop.**
+**Status: The owner kept all 52 cards on 20 December 2026.** The owner's words: "keep all the cards".
 
-The owner answers per card id with "keep" or "drop", or for a whole topic with "keep all of <topic>" (for example "keep all of Sound"). A kept card enters the game's `docs/games/<game>/tasks.json` and `TODO.md` in the pull request that repairs it (step 5 of [`PLAN.md`](PLAN.md)).
+Each card enters the game's `docs/games/<game>/tasks.json` and `TODO.md` in the pull request that publishes its repair (step 5 of [`PLAN.md`](PLAN.md)).
 
 **Evidence class of what the cards rest on: automated demo QA by an agent on emulated devices; no person played, listened or looked.** The findings come from [`AUDIT-first-minute-and-words.md`](AUDIT-first-minute-and-words.md), [`AUDIT-feedback-and-sound.md`](AUDIT-feedback-and-sound.md) and [`AUDIT-touch-frames-and-motion.md`](AUDIT-touch-frames-and-motion.md); the look cards rest on [`LOOK.md`](LOOK.md).
 
