@@ -3,16 +3,16 @@
 Kept by `producer`. The wave rules, the tiers and the usage budget are in `docs/ggj-2027/SWARM.md`. An unknown field stays visibly unknown.
 
 - Start of the clock (date and time, UTC):
-- Weekly stop value, from the owner:
+- Weekly stop value, from the owner, for the weekly figure of the lead's model:
 - Briefs the week holds at the start:
 
 ## Clock and usage
 
-| Time | Hour on the clock | Row of the schedule | Exit test of the row met | Gates "not tested" or "open" | 5-hour figure | Weekly figure |
-|---|---|---|---|---|---|---|
-| | | | | | | |
+| Time | Hour on the clock | Row of the schedule | Exit test of the row met | Gates "not tested" or "open" | 5-hour figure | Weekly figure, lead's model | Weekly figure, all models |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
 
-Resets (the time the owner gave for each):
+Resets (the time of each, from the reading or from the owner):
 
 ## Wave 1
 

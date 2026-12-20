@@ -91,7 +91,7 @@ After the jam, `/jam-keep` puts what people did with the build, the team's measu
 ## Working with the agents
 
 - The producer writes each wave card in `WAVES.md`, and the lead launches the rows that run together in one message (`/jam-wave`).
-- The owner reads out the usage figures, and the reading sets the size of a wave, up to five agents. No brief is launched from 86% of a 5-hour window or once the weekly figure has reached the owner's stop value (`SWARM.md`).
+- The usage reading sets the size of a wave, up to five agents. No brief is launched above 75% of a 5-hour window or once the weekly figure of the lead's model has reached the owner's stop value (`SWARM.md`).
 - Each agent gets one task on its own files with an exit test ("`npm run check` passes and the player can now …"). Independent tasks are launched together.
 - The engineer goes ahead of the others on any change to the round's state object, the texture names, the sound names passed to `playSound`, or the text keys passed to `t`. Art, audio and text follow those names.
 - After a parallel round the lead runs `npm run check`, and then the owner plays. An agent's report counts once the check and the owner's hands agree with it.

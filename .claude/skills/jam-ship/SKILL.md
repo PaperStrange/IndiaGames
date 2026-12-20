@@ -7,7 +7,7 @@ description: Publish a game build. Final checks, independent review, a versioned
 
 Input: a game (slug or name) and what the owner wants published: a **jam submission package**, a **development preview on the dashboard**, or both. When the owner has not said which, ask. Both are development builds. An official release follows the separate human-gated path in `docs/RELEASE-POLICY.md`.
 
-You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. Before the first launch, ask the owner for the usage reading ("Usage budget" in `docs/ggj-2027/SWARM.md`).
+You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. Before the first launch, take the usage reading ("The reading" in `docs/ggj-2027/SWARM.md`).
 
 1. **Freeze.** Feature work ends here. Confirm with the owner which items are cut, from the cut proposals in the game's `WAVES.md` where the game has one.
 2. **Final cold play.** Run `/playtest <game>`. Repair reproduced defects and anything that goes wrong in the opening thirty seconds.
