@@ -62,6 +62,8 @@ function artPlane(texture, width, height, { transparent = false, opacity = 1 } =
  * selected scene is ready, so the caller can keep its usable flat stage visible.
  * No pointer listener, elapsed time or animation can dispatch a story event.
  */
+const nextFrame = () => new Promise(resolve => requestAnimationFrame(() => resolve()));
+
 export async function createRenderer({ container, onUnavailable = () => {} }) {
   if (!(container instanceof HTMLElement)) throw new TypeError('A renderer container is required.');
   let renderer;
@@ -172,6 +174,15 @@ export async function createRenderer({ container, onUnavailable = () => {} }) {
     return result.arrayBuffer();
   }
 
+  // 用 WebGL2 fence 轮询，不阻塞主线程地等到已提交的 GPU 命令全部完成
+  async function gpuFinished() {
+    const gl = renderer.getContext();
+    const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    while (gl.getSyncParameter(sync, gl.SYNC_STATUS) !== gl.SIGNALED) await new Promise(resolve => setTimeout(resolve, 16));
+    gl.deleteSync(sync);
+  }
+
   async function loadTexture(url, signal) {
     const bytes = await fetchBytes(url, signal);
     if (signal.aborted) throw new DOMException('Asset loading cancelled', 'AbortError');
@@ -187,7 +198,11 @@ export async function createRenderer({ container, onUnavailable = () => {} }) {
         image.src = objectURL;
       });
       if (signal.aborted) throw new DOMException('Asset loading cancelled', 'AbortError');
-      const texture = new THREE.Texture(image);
+      // 先把 SVG 栅格化为 ImageBitmap，上传纹理时不再在主线程栅格化；ImageBitmap 不受 flipY 影响，故在此翻转
+      const bitmap = await createImageBitmap(image, { imageOrientation: 'flipY' });
+      if (signal.aborted) { bitmap.close(); throw new DOMException('Asset loading cancelled', 'AbortError'); }
+      const texture = new THREE.Texture(bitmap);
+      texture.flipY = false;
       texture.colorSpace = THREE.SRGBColorSpace;
       texture.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 4);
       texture.needsUpdate = true;
@@ -318,6 +333,11 @@ export async function createRenderer({ container, onUnavailable = () => {} }) {
       let loaded;
       try {
         loaded = await buildScene(kind, manifest, actorId, thisAbort.signal);
+        // 每一步之间让出一帧，打开故事时没有一段长时间占住主线程
+        await nextFrame();
+        // 先提交着色器编译，再等 GPU 进程做完；之后读取 program 状态不再让主线程等待。
+        // 没有 KHR_parallel_shader_compile 时 compileAsync 会在主线程上等待编译，所以不用它
+        if (!disposed && !failed) { renderer.compile(loaded, camera, scene); await gpuFinished(); await nextFrame(); }
         if (disposed || failed || epoch !== thisEpoch || thisAbort.signal.aborted) {
           disposeObject(loaded);
           return;
@@ -334,6 +354,9 @@ export async function createRenderer({ container, onUnavailable = () => {} }) {
         loadCount += 1;
         fitCamera();
         applyView();
+        // 画布仍隐藏时先画一帧，并等 GPU 做完，显示出来的第一帧不会让主线程等待
+        renderer.render(scene, camera);
+        await gpuFinished();
       } catch (error) {
         if (error.name === 'AbortError' || disposed || epoch !== thisEpoch) return;
         fail('Some 3D artwork could not load. Continue in the illustrated view.');

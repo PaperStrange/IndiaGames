@@ -395,6 +395,10 @@ main {
 .three-world {
   pointer-events: none;
 }
+/* 3D 画面在第一帧画完之前不参与合成 */
+.world:not(.has-three) .three-world {
+  visibility: hidden;
+}
 .three-world canvas {
   width: 100%;
   height: 100%;

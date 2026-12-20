@@ -701,6 +701,11 @@ window.addEventListener("pageshow", (event) => {
 });
 translatePage();
 makeCards();
+// 在故事集页面空闲时先载入 3D 模块，点开故事时不再卡顿
+if (!flat)
+  window.addEventListener("load", () => import("./renderers/world.js"), {
+    once: true,
+  });
 $('language').addEventListener('change', () => {
   // The picker lives in the collection. Ignore programmatic attempts mid-visit.
   if (current || $('gallery').hidden) { $('language').value = locale; return; }
