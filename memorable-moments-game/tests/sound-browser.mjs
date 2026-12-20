@@ -127,6 +127,26 @@ try {
     check(row.sourcesWhileMuted === 0 && row.totalStarts === 0, `sources while muted: ${row.sourcesWhileMuted} on the route, ${row.totalStarts} in all`);
     check(row.pressedAfterUnmute === 'false', `unmute by click: aria-pressed ${row.pressedAfterUnmute}`);
   }
+  // 共用 tick 这个 NoiseSynth 的四个事件(move、invalidated、timer-start、line)在同一个 task 里连续触发,每轮之间只隔一帧。
+  // 先用真实点按开始一局,再从页面 import 同一个 sounds.js 模块调用 playSound;任何 page error 都算失败
+  {
+    const context = await browser.newContext({viewport:{width:1280,height:800}, locale:'en-US'}), page = await open(context);
+    await page.locator('[data-action="start-pair"]').click(); await page.waitForTimeout(800);
+    const errorsBefore = report.errors.length, before = await starts(page);
+    const rounds = await page.evaluate(async rounds => {
+      const { playSound } = await import(new URL('sounds.js', location.href).href);
+      for (let r = 0; r < rounds; r++) {
+        playSound('move', 'over'); playSound('move', 'under'); playSound('invalidated', 'beside');
+        playSound('timer-start'); playSound('line'); playSound('move', 'beside');
+        await new Promise(resolve => requestAnimationFrame(resolve));
+      }
+      return rounds;
+    }, 40);
+    await page.waitForTimeout(800);
+    const row = {id:'burst', rounds, sources:await starts(page) - before, pageErrors:report.errors.length - errorsBefore};
+    report.cases.push(row); await context.close();
+    check(row.pageErrors === 0 && row.sources > 0, `same-frame bursts: ${row.rounds} rounds, ${row.sources} sources, ${row.pageErrors} page errors`);
+  }
   assert.deepEqual(report.errors, []); report.status = 'pass';
 } catch (error) { report.status = 'fail'; report.failure = error.stack; process.exitCode = 1; }
 finally { await browser?.close(); report.completed_at = new Date().toISOString(); await writeFile(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n'); console.log(JSON.stringify({status:report.status, checks:report.checks, evidence:out, failure:report.failure?.split('\n')[0]})); }
