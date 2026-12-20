@@ -42,33 +42,45 @@ const waitForScene = (target, key, timeoutMilliseconds = 10000) =>
 
 const sceneIsActive = (target, key) => target.evaluate((sceneKey) => window.game.scene.isActive(sceneKey), key);
 
-// play scene 不在运行时返回 null（一局结束与读取之间存在先后顺序）
+// play scene 不在运行时返回 null（一局结束与读取之间存在先后顺序）。
+// sprites 按玩家编号排列，player 是玩家 1 的位置；出局的玩家 active 为 false
 const readRound = (target) =>
   target.evaluate(() => {
     if (!window.game.scene.isActive('play')) return null;
     const scene = window.game.scene.getScene('play');
     const position = (object) => ({ x: object.x, y: object.y });
+    const sprites = scene.playerSprites.map((sprite) => ({
+      ...position(sprite),
+      active: sprite.active,
+      visible: sprite.visible,
+      bodyEnabled: sprite.body.enable,
+      texture: sprite.texture.key,
+    }));
     return {
-      state: { ...scene.state },
-      player: position(scene.player),
+      state: structuredClone(scene.state),
+      sprites,
+      player: sprites[0],
       motes: scene.motes.getChildren().map(position),
       shades: scene.shades.getChildren().map(position),
     };
   });
 
-const waitForDashCount = (target, count) =>
-  target.waitForFunction((expected) => window.game.scene.getScene('play').state.dashes === expected, count, {
-    timeout: 5000,
-  });
+// playerIndex 从 0 开始：0 是玩家 1
+const waitForDashCount = (target, count, playerIndex = 0) =>
+  target.waitForFunction(
+    ([expected, index]) => window.game.scene.getScene('play').state.players[index].dashes === expected,
+    [count, playerIndex],
+    { timeout: 5000 },
+  );
 
 // 上一次 dash 已经结束，冷却时间也已经过去
-const waitForDashReady = (target) =>
+const waitForDashReady = (target, playerIndex = 0) =>
   target.waitForFunction(
-    () => {
-      const { state } = window.game.scene.getScene('play');
-      return state.dashSecondsLeft <= 0 && state.dashCooldownSecondsLeft === 0;
+    (index) => {
+      const player = window.game.scene.getScene('play').state.players[index];
+      return player.dashSecondsLeft <= 0 && player.dashCooldownSecondsLeft === 0;
     },
-    null,
+    playerIndex,
     { timeout: 5000 },
   );
 
@@ -270,14 +282,17 @@ async function checkLandscapePhoneLayout(phone, locale) {
 }
 
 // 在页面里安装逐帧记录 play scene 效果的记录器，安装完成之后返回。
-// 记录从 state[counter] 增加的那一帧开始，持续 milliseconds 毫秒；调用方随后触发事件，再用 finishEffectRecording 取回记录。
-// 每一帧记下存活的粒子数、运行中的 tween 数、player 的缩放与 texture，以及每个得分数字与静止爆发图形的位置
-const startEffectRecording = (target, counter, milliseconds) =>
+// 记录从玩家 playerIndex 的 state.players[playerIndex][counter] 增加的那一帧开始，持续 milliseconds 毫秒；
+// 调用方随后触发事件，再用 finishEffectRecording 取回记录。
+// 每一帧记下存活的粒子数、运行中的 tween 数、这个玩家的缩放与 texture，以及每个得分数字与静止爆发图形的位置
+const startEffectRecording = (target, counter, milliseconds, playerIndex = 0) =>
   target.evaluate(
-    ([counterName, duration]) => {
+    ([counterName, duration, index]) => {
       window.effectRecording = new Promise((resolve, reject) => {
         const scene = window.game.scene.getScene('play');
-        const startValue = scene.state[counterName];
+        const counterValue = () => scene.state.players[index][counterName];
+        const sprite = scene.playerSprites[index];
+        const startValue = counterValue();
         const giveUpAt = performance.now() + 15000;
         const ids = new Map();
         const frames = [];
@@ -289,7 +304,7 @@ const startEffectRecording = (target, counter, milliseconds) =>
         };
         const step = () => {
           const now = performance.now();
-          if (stopAt === null && scene.state[counterName] > startValue) stopAt = now + duration;
+          if (stopAt === null && counterValue() > startValue) stopAt = now + duration;
           if (stopAt !== null) {
             const effects = [];
             for (const object of scene.children.list) {
@@ -301,8 +316,8 @@ const startEffectRecording = (target, counter, milliseconds) =>
             frames.push({
               aliveParticles: scene.sparks.getAliveParticleCount(),
               tweens: scene.tweens.getTweens().length,
-              playerScale: scene.player.scaleX,
-              playerTexture: scene.player.texture.key,
+              playerScale: sprite.scaleX,
+              playerTexture: sprite.texture.key,
               effects,
             });
             if (now >= stopAt) {
@@ -311,7 +326,7 @@ const startEffectRecording = (target, counter, milliseconds) =>
             }
           }
           if (now > giveUpAt) {
-            reject(new Error(`state.${counterName} did not rise within 15 seconds`));
+            reject(new Error(`state.players[${index}].${counterName} did not rise within 15 seconds`));
             return;
           }
           requestAnimationFrame(step);
@@ -319,7 +334,7 @@ const startEffectRecording = (target, counter, milliseconds) =>
         requestAnimationFrame(step);
       });
     },
-    [counter, milliseconds],
+    [counter, milliseconds, playerIndex],
   );
 
 const finishEffectRecording = (target) => target.evaluate(() => window.effectRecording);
@@ -347,7 +362,7 @@ const watchUntilResult = (target, giveUpMilliseconds) =>
     (giveUpAfter) =>
       new Promise((resolve, reject) => {
         const scene = window.game.scene.getScene('play');
-        const livesAtStart = scene.state.lives;
+        const livesAtStart = scene.state.players[0].lives;
         const giveUpAt = performance.now() + giveUpAfter;
         const seen = { frames: 0, livesLost: 0, shakeFrames: 0, flashFrames: 0, particleFrames: 0, tweenFrames: 0 };
         const step = () => {
@@ -362,7 +377,7 @@ const watchUntilResult = (target, giveUpMilliseconds) =>
           if (window.game.scene.isActive('play')) {
             const camera = scene.cameras.main;
             seen.frames += 1;
-            seen.livesLost = livesAtStart - scene.state.lives;
+            seen.livesLost = livesAtStart - scene.state.players[0].lives;
             if (camera.shakeEffect.isRunning) seen.shakeFrames += 1;
             if (camera.flashEffect.isRunning) seen.flashFrames += 1;
             if (scene.sparks.getAliveParticleCount() > 0) seen.particleFrames += 1;
@@ -503,7 +518,7 @@ try {
     if (round) {
       const shade = nearest(round.player, round.shades);
       const shadeIsClose = shade !== undefined && shade.distance < 170;
-      const dashNow = shadeIsClose && round.state.dashCooldownSecondsLeft === 0;
+      const dashNow = shadeIsClose && round.state.players[0].dashCooldownSecondsLeft === 0;
       const goal = shadeIsClose ? shade : nearest(round.player, round.motes);
       await hold(arrowKeysToward(round.player, goal, shadeIsClose && !dashNow));
       if (dashNow) await page.keyboard.press('Space');
@@ -512,8 +527,10 @@ try {
   }
   await hold(new Set());
   const result = await page.evaluate(() => window.game.scene.getScene('over').result);
-  assert.ok(result.score > 0 && result.collected > 0, 'the bot scored during the round');
-  passed(`a full round reaches the result screen (${result.reason}, score ${result.score}, motes ${result.collected}, shades ${result.smashed})`);
+  const [soloResult] = result.players;
+  assert.equal(result.mode, 'solo', 'the default mode is one player');
+  assert.ok(soloResult.score > 0 && soloResult.collected > 0, 'the bot scored during the round');
+  passed(`a full round reaches the result screen (${result.reason}, score ${soloResult.score}, motes ${soloResult.collected}, shades ${soloResult.smashed})`);
 
   await page.waitForTimeout(RESULT_HOLD_MILLISECONDS);
   await waitForMuteTexture(page, 'over', 'sound-on');
@@ -555,7 +572,7 @@ try {
     const keyTravel = Math.round(afterKey.player.x - beforeKey.player.x);
     assert.ok(keyTravel > 40, `${variant} frame: holding ArrowRight moves the player right (moved ${keyTravel})`);
     await host.keyboard.press('Space');
-    await waitForDashCount(frame, afterKey.state.dashes + 1);
+    await waitForDashCount(frame, afterKey.state.players[0].dashes + 1);
     passed(`in a ${variant} frame the first click gives the game keyboard focus: ArrowRight moves the player ${keyTravel} world px and Space dashes`);
 
     // 鼠标：按住是转向，拖动不选中任何文字，快速点击是 dash。指针的位置选择在 player 朝向 world 中心的一侧
@@ -575,12 +592,12 @@ try {
     await host.mouse.up();
     await host.waitForTimeout(100);
     const afterRelease = await readRound(frame);
-    assert.equal(afterRelease.state.dashes, beforeSteer.state.dashes, `${variant} frame: a held mouse button does not dash`);
+    assert.equal(afterRelease.state.players[0].dashes, beforeSteer.state.players[0].dashes, `${variant} frame: a held mouse button does not dash`);
 
     const clickSide = afterRelease.player.x > WORLD.width / 2 ? -1 : 1;
     const clickPoint = toPagePoint(canvasBox, afterRelease.player.x + clickSide * 200, afterRelease.player.y);
     await host.mouse.click(clickPoint.x, clickPoint.y);
-    await waitForDashCount(frame, afterRelease.state.dashes + 1);
+    await waitForDashCount(frame, afterRelease.state.players[0].dashes + 1);
     passed(`in a ${variant} frame a held mouse button steers (${steerTravel} world px), a drag selects no text and a quick click dashes`);
     await host.close();
   }
@@ -699,7 +716,7 @@ try {
   await tap(playMute.x, playMute.y);
   await waitForMuteTexture(touchPage, 'play', 'sound-on');
   const afterMuteTap = await readRound(touchPage);
-  assert.equal(afterMuteTap.state.dashes, beforeMuteTap.state.dashes, 'a tap on the mute control does not dash');
+  assert.equal(afterMuteTap.state.players[0].dashes, beforeMuteTap.state.players[0].dashes, 'a tap on the mute control does not dash');
   passed('a tap on the mute control turns the sound off on the title screen and back on during play');
 
   const beforeSteer = await readRound(touchPage);
@@ -708,13 +725,13 @@ try {
   await touchPage.waitForTimeout(600);
   const afterSteer = await readRound(touchPage);
   assert.ok(afterSteer.player.x > beforeSteer.player.x + 40, 'a held finger steers the player toward it');
-  assert.equal(afterSteer.state.dashes, beforeSteer.state.dashes, 'a held finger does not dash');
+  assert.equal(afterSteer.state.players[0].dashes, beforeSteer.state.players[0].dashes, 'a held finger does not dash');
   passed('a held finger steers without dashing');
 
   await fingers('touchStart', [steerFinger, { x: 200, y: 500, id: 2 }]);
   await touchPage.waitForTimeout(150);
   const afterSecondFinger = await readRound(touchPage);
-  assert.equal(afterSecondFinger.state.dashes, afterSteer.state.dashes + 1, 'a second finger dashes');
+  assert.equal(afterSecondFinger.state.players[0].dashes, afterSteer.state.players[0].dashes + 1, 'a second finger dashes');
   await fingers('touchEnd', []);
   passed('a second finger dashes while the first one steers');
 
@@ -725,7 +742,7 @@ try {
   await tap(beforeTap.player.x + towardCenter, beforeTap.player.y);
   await touchPage.waitForTimeout(150);
   const afterTap = await readRound(touchPage);
-  assert.equal(afterTap.state.dashes, beforeTap.state.dashes + 1, 'a quick tap dashes');
+  assert.equal(afterTap.state.players[0].dashes, beforeTap.state.players[0].dashes + 1, 'a quick tap dashes');
   passed('a quick tap dashes');
 
   const pauseControl = await readControlCenter(touchPage, 'play', 'pauseControl');

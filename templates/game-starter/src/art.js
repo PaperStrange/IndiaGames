@@ -15,6 +15,12 @@ export const PALETTE = {
   dim: 0x000000,
 };
 
+// 每个玩家的 texture，按玩家编号排列：平时的样子，以及减少动态效果时 dash 的样子
+export const PLAYER_LOOKS = [
+  { normal: 'player', dash: 'player-dash' },
+  { normal: 'player', dash: 'player-dash' },
+];
+
 export const TEXT_COLORS = { main: '#f4f1de', dim: '#9aa0b4', accent: '#ffd166', danger: '#ef476f' };
 
 // 文字与触摸目标的尺寸下限，单位是 world 像素。
