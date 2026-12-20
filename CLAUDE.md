@@ -67,13 +67,13 @@ These rules come from the names already in the repository. New work follows them
 ## How work flows
 
 1. **Change a game on its own branch.** Commit in small steps, push normally, then confirm the remote commit. Force-pushing, resetting a shared branch and editing published bytes are forbidden.
-2. **Independent review** of the exact diff and export before anything goes public (`independent-reviewer` agent; Codex also reviews pull requests on this repository automatically).
+2. **Independent review** of the exact diff and export before anything goes public (`independent-reviewer` agent; Codex also reviews pull requests on this repository automatically). The lead runs `/pr-review` for every pull request: before it is created, after each push, and when another reviewer leaves a finding. A session subscribed to the pull request's activity is woken by pushes, CI results and review comments and runs it then; where no session is subscribed, the lead runs it at its next turn on that pull request. Nothing in the repository starts it. The depth of each review follows the scope of the iteration, as `scripts/classify-change-scope.py` reports it.
 3. **Publish a development preview**: a new immutable `development/<game-id>/<version>/` on `main`, through a pull request, with its build manifest (file hashes, source commit).
 4. **Update the records together**: the game's `docs/games/<game>/tasks.json` and `TODO.md`, `data/source-manifest.json` and `data/hub-presentation.json` where they name the build, then `python3 scripts/sync-dashboard.py`, and a short dated section at the top of the game's `docs/handover/<game-id>.md`. Earlier sections stay as history.
 5. **Verify the deployment** after the merge. Deployment evidence is a readback of the Pages URL: the served bytes match the merged commit and the game plays there.
 6. **Official release** is a separate, human-gated path: candidate packet on `master` → six predeclared human sessions per cohort on that exact build → approval by an independent human → selective promotion to `main` (`releases/`, `data/releases.json`) → the workflow tags and publishes. The project has no official release, and `data/releases.json` lists none. Human evidence and approvals are written by humans only.
 
-Checks on `main`: `python3 -m unittest discover -s tests -p 'test_release_gate.py'` and `python3 scripts/validate-release.py --base-ref origin/main` (CI runs both); `tests/hub/browser.mjs` for the dashboard. Preview the hub with `python3 -m http.server 8120`.
+Checks on `main`: `python3 -m unittest discover -s tests -p 'test_release_gate.py'` and `python3 scripts/validate-release.py --base-ref origin/main` (CI runs both); `tests/hub/browser.mjs` for the dashboard; `python3 -m pip install -r scripts/requirements.txt` and then `python3 -m unittest discover -s tests -p 'test_change_scope.py'` for the scope classifier. Preview the hub with `python3 -m http.server 8120`.
 
 ## Pull requests to `main`
 
@@ -84,7 +84,7 @@ Checks on `main`: `python3 -m unittest discover -s tests -p 'test_release_gate.p
 3. Confirm that published bytes are untouched: every existing `development/<game-id>/<version>/`, `release-candidates/`, `releases/` and design-study packet is byte-identical to `origin/main`.
 4. Read every added file as a member of the public would. It will be served publicly. Private notes, participant details, intermediate results and half-finished text stay out.
 5. Run the checks on the exact commit: the two `main` checks above, `tests/hub/browser.mjs` when the dashboard changed, and each touched game's own checks.
-6. Have `independent-reviewer` review that exact commit, and resolve its findings until the verdict is "ready".
+6. The lead runs `/pr-review` on that exact commit. `scripts/classify-change-scope.py` sorts the paths, reports changed published bytes, and selects the review level and the checks from the scope of the iteration: commands to run, and procedures whose paths travel as data. `/pr-review` launches `independent-reviewer` with that output, has confirmed findings repaired, and reviews each repair as the next iteration until the verdict is "ready". At level `owner-reviewed` the owner's own review is required as well.
 7. Name the branch and the pull request by the Naming rules. The description states what was run, the evidence class of each result, and what remains for humans.
 8. The owner merges. After the merge, verify the deployment as `docs/PUBLISHING.md` describes, and report "merged" until that readback has succeeded.
 
@@ -104,10 +104,11 @@ Checks on `main`: `python3 -m unittest discover -s tests -p 'test_release_gate.p
 ## What is open (as of 2026-12-04)
 
 - **Human work, all unbooked**: recorded sessions on current builds (none so far); fluent language review; physical-device checks; an independent release reviewer. 20 task cards are `blocked_human`.
-- **Per game**: one "evidence-led UI and art slice" card is active for each of the four dashboard games (SH-31, KF-38, TB-30, TN-19). Bell has a playable 0.4.0 with the new town presentation. The other three have scripted visual studies awaiting the owner's adopt / revise / reject. The next gameplay change per game stays unselected until a first human observation arrives.
+- **Per game**: one "evidence-led UI and art slice" card is active for each of the four dashboard games (SH-31, KF-38, TB-30, TN-19). Bell has a playable 0.4.0 with the town presentation of 3 December. The owner rejected the four visual directions of 3 December on 16 December 2026 and picked a look per game on 18 December 2026 (`docs/polish-sprint-2026-12-16/LOOK.md`). The next gameplay change per game stays unselected until a first human observation arrives.
 - **Research cards still open**: SH-02, KF-02, TB-02, TN-12.
 - **Admin**: `main` and `master` are unprotected (issue #2); draft PR #17 ("Draft: qualify four games with exact language and physical-device evidence") is unadopted; issues #22–#31 are open.
 - **Jam** (2026-12-14): rehearsal 1 runs on the pitch "With Interest", game id `with-interest` (`docs/ggj-2027/REHEARSAL-1.md`); the owner has still to choose a jam site and read its rule on AI tools; the starter is to gain two players at one device before the second rehearsal.
+- **Polish sprint** (2026-12-20): `docs/polish-sprint-2026-12-16/` holds the plan by topic, three audits of the four published games, 52 proposed cards awaiting the owner's keep or drop, and the owner's pick of a look per game (18 December 2026). Repairs run on working branches cut from the game branches, and each repaired game takes a new version.
 
 ## Running things here
 
@@ -160,4 +161,4 @@ The main session is the **lead / coordinator**. It reads the handover, plans a b
 | `producer` | (new role) | The clock, the usage readings, the wave cards, the night list and the cut proposals of a jam, a rehearsal or a sprint |
 | `market-scout` | (new role) | The knowledge of players and of the places where a small game is shown and sold, the market view for a keep-or-drop sheet |
 
-Skills: `/learn <question>` adds cards to the knowledge base, `/jam-kickoff <theme>` starts a new game from a brief, `/jam-wave <game>` runs one parallel wave from the producer's card, `/jam-night <game>` runs the night list while the owner rests, `/playtest <game>` checks and cold-plays a build, `/jam-ship <game>` publishes a development preview and prepares a jam submission, `/jam-keep <game>` prepares the owner's decision to keep, park or drop a game, `/checkpoint` writes a restart checkpoint and updates the handover.
+Skills: `/learn <question>` adds cards to the knowledge base, `/jam-kickoff <theme>` starts a new game from a brief, `/jam-wave <game>` runs one parallel wave from the producer's card, `/jam-night <game>` runs the night list while the owner rests, `/playtest <game>` checks and cold-plays a build, `/jam-ship <game>` publishes a development preview and prepares a jam submission, `/jam-keep <game>` prepares the owner's decision to keep, park or drop a game, `/pr-review <pull request number or branch>` reviews a pull request at the depth its iteration needs and records the verdict, `/checkpoint` writes a restart checkpoint and updates the handover.

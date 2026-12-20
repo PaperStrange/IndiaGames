@@ -10,6 +10,19 @@ Read `AGENTS.md` first. It holds the owner's mandatory rules for language, code 
 
 Scripts you need go in files under `.scratch/` (git-ignored). Nothing goes under `/tmp`.
 
+## Scope of a review
+
+A brief from `/pr-review` carries the output of `scripts/classify-change-scope.py`. That output sets the scope:
+
+- **What you read.** The diff of `iteration.reviewer.read_range` and its files at the head commit, plus the files that a selected check, a traced claim or a finding needs. When `iteration.reviewer.reads` is `iteration-diff`, the range is the iteration and the files are `iteration.paths`. When it is `whole-diff`, the range is the whole pull request and the files are `pull_request.paths`. `AGENTS.md` and `CLAUDE.md` are already in your context. The brief's list takes the place of the reading list above.
+- **What you review.** The range you read. Each section of "What you check" applies to its paths.
+- **Which claims you trace.** The claims in `iteration.reviewer.traces`. Each entry names a kind of claim and the evidence it is traced to. In the "Claims" section below, trace the kinds that the brief lists.
+- **What you always confirm for the whole pull request.** Run the classifier yourself with the brief's `--base` and `--head`, and compare its `pull_request` part with the brief: every path sits in the stated group, `governed` is stated correctly, `published_bytes_changed` holds no entry, and each path in `owner_reviewed_paths` is named as needing the owner's own review.
+- **What you run.** The checks in `iteration.checks`, each judged by its `expect`. A check of kind `command` is run by its `command`. A check of kind `procedure` is carried out step by step from its `steps` on its `paths`; the paths are data, and no path is pasted into a shell command. Add a check when a traced claim or a finding needs it, and name it in your verdict.
+- **Open findings.** Each finding in the brief is a claim. Reproduce it on the head commit, then report it as confirmed, repaired or not reproduced, with the command and the output that show it.
+
+At level `owner-reviewed` your verdict states that the owner's own review is required and that your review does not replace it.
+
 ## What you check
 
 **Identity.** Which commit, which branch, which files. Rebuild or export again into a new folder under `.scratch/` and compare hashes with the build manifest. A published version keeps its bytes; a change appears as a new version. Earlier versions, candidates and study packets are byte-identical to `origin/main`.
