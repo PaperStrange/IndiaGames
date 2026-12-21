@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
+ <!-- Daymark：车站候车室，红色屋顶，黄色地面，黑色门窗；全部平涂 -->
+ <path fill="#f6f4ec" d="M0 0h800v560H0z"/>
+ <path fill="#111111" d="M38 37h724v486H38z"/>
+ <path fill="#1746a2" d="M48 47h704v464H48z"/>
+ <path fill="#f6f4ec" d="M48 120h704v14H48zm0 40h704v8H48z"/>
+ <path fill="#f2c300" d="M48 437h704v74H48z"/>
+ <path fill="#111111" d="M48 466h704v12H48z"/>
+ <path fill="#f6f4ec" d="M168 264h455v184H168z"/>
+ <path fill="#d7261e" d="m139 278 47-80h420l46 80z"/>
+ <path fill="#111111" d="M139 278h513v12H139z"/>
+ <path fill="#f6f4ec" d="M200 214h24v40h-24zm60 0h24v40h-24zm60 0h24v40h-24zm60 0h24v40h-24zm60 0h24v40h-24zm60 0h24v40h-24zm60 0h24v40h-24z"/>
+ <path fill="#111111" d="M203 314h72v101h-72zm103 0h72v101h-72zm160 0h72v101h-72z"/>
+ <path fill="#f2c300" d="M235 314h8v101h-8zm103 0h8v101h-8zm160 0h8v101h-8zM203 356h72v8h-72zm103 0h72v8h-72zm160 0h72v8h-72z"/>
+ <path fill="#1746a2" d="M391 300h62v148h-62z"/>
+ <path fill="#f2c300" d="M436 370h8v8h-8z"/>
+ <path fill="#111111" d="M286 292h220v14H286zM154 438h489v13H154z"/>
+ <path fill="#d7261e" d="M550 304h43v133h-43z"/>
+ <path fill="#111111" d="M80 300h52v140H80zm570 28h65v102h-65z"/>
+ <path fill="#f6f4ec" d="M658 338h49v20h-49zm0 34h49v20h-49z"/>
+ <path fill="#d7261e" d="m674 107 48 30-9 14-52-27z"/>
+ <path fill="#f2c300" d="m692 123 29 16-11 19-34-19z"/>
+</svg>

@@ -107,8 +107,8 @@ Checks on `main`: `python3 -m unittest discover -s tests -p 'test_release_gate.p
 - **Per game**: one "evidence-led UI and art slice" card is active for each of the four dashboard games (SH-31, KF-38, TB-30, TN-19). Bell has a playable 0.4.0 with the town presentation of 3 December. The owner rejected the four visual directions of 3 December on 16 December 2026 and picked a look per game on 18 December 2026 (`docs/polish-sprint-2026-12-16/LOOK.md`). The next gameplay change per game stays unselected until a first human observation arrives.
 - **Research cards still open**: SH-02, KF-02, TB-02, TN-12.
 - **Admin**: `main` and `master` are unprotected (issue #2); draft PR #17 ("Draft: qualify four games with exact language and physical-device evidence") is unadopted; issues #22–#31 are open.
-- **Jam** (2026-12-14): rehearsal 1 runs on the pitch "With Interest", game id `with-interest` (`docs/ggj-2027/REHEARSAL-1.md`); the owner has still to choose a jam site and read its rule on AI tools; the starter is to gain two players at one device before the second rehearsal.
-- **Polish sprint** (2026-12-20): `docs/polish-sprint-2026-12-16/` holds the plan by topic, three audits of the four published games, 52 proposed cards awaiting the owner's keep or drop, and the owner's pick of a look per game (18 December 2026). Repairs run on working branches cut from the game branches, and each repaired game takes a new version.
+- **Jam** (2026-12-14): rehearsal 1 runs on the pitch "With Interest", game id `with-interest` (`docs/ggj-2027/REHEARSAL-1.md`); the owner has still to choose a jam site and read its rule on AI tools; the starter offers one or two players at one device (2026-12-20).
+- **Polish sprint** (2026-12-20): `docs/polish-sprint-2026-12-16/` holds the plan by topic, three audits of the four published games, 52 cards that the owner kept on 20 December 2026, and the owner's pick of a look per game (18 December 2026). Repaired cards go onto the game branches as each topic passes its checks, and each repaired game takes a new version.
 
 ## Running things here
 
@@ -122,7 +122,7 @@ All five games' unit suites passed on 2026-12-04 with Node 22 (Small Hours 28, V
 
 ## Starting a new game
 
-`templates/game-demo/` holds the design prompts. `templates/game-starter/` is a playable starting point built on Phaser, Tone.js, i18next and Vite, with three languages, unit tests and browser checks that use real key and touch events. On a new branch named after the game:
+`templates/game-demo/` holds the design prompts. `templates/game-starter/` is a playable starting point built on Phaser, Tone.js, i18next and Vite, with three languages, one or two players at one device, unit tests and browser checks that use real key and touch events. On a new branch named after the game:
 
 ```sh
 scripts/new-game.sh <slug>          # copies the starter to <slug>/ and lists the places to edit by hand
@@ -133,7 +133,7 @@ cd <slug> && npm install && npm run check
 
 ## Knowledge base
 
-The team has no human art director and no game master with experience across genres. `docs/knowledge/` is the team's own knowledge, built by continuous learning at the owner's request of 16 December 2026: `art-direction.md` (kept by `art-director`), `game-design.md` (kept by `game-master`), `market.md` (kept by `market-scout`) and `team-craft.md` (kept by the lead). `docs/knowledge/README.md` gives the card format and the evidence classes.
+The team has no human art director and no game master with experience across genres. `docs/knowledge/` is the team's own knowledge, built by continuous learning at the owner's request of 16 December 2026: `art-direction.md` (kept by `art-director`), `game-design.md` (kept by `game-master`), `play-notes.md` (kept by `game-master`: the owner's role as source and player since 20 December 2026, with the looks the owner names, the owner's weekly play notes and the owner's rule tricks by genre), `market.md` (kept by `market-scout`) and `team-craft.md` (kept by the lead). `docs/knowledge/README.md` gives the card format and the evidence classes.
 
 - A brief names the knowledge file its agent reads before working.
 - Every remark of the owner on look, feel or fun becomes a card the same day, in the owner's words. Such cards weigh most on taste.

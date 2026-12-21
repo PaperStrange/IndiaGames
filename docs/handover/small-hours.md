@@ -1,5 +1,33 @@
 # Small Hours — standalone next-agent handover
 
+## Polish sprint version 0.4.0 · December 20, 2026
+
+Development 0.4.0 holds the fourteen polish sprint cards SH-32 to SH-45 (`docs/polish-sprint-2026-12-16/CARDS.md`), the Shadow Screen look `small-hours-c` and a quiet Tone.js sound for each action, with a mute control on every screen. Not an official release.
+
+| Item | Identity |
+|---|---|
+| Source commit | `a41c0b1221fe8c30934fccea9e63d277d86ba2a6` on `memorable-moments-game` |
+| Export | `development/small-hours/0.4.0/`: 15 files, 503448 bytes |
+| Inventory SHA-256 | `ca16e9474aa52e737ccba653c845f48ad721628d655d43345266ae7dbcc243e1` |
+| Build manifest | [`docs/polish-sprint-2026-12-16/builds/small-hours-0.4.0.json`](../polish-sprint-2026-12-16/builds/small-hours-0.4.0.json) |
+| Version | `GAME_VERSION` in `play/content.js`, the meta `game-version` of `play/index.html` and the heading of `play/README.md`; the footer of every screen shows it |
+| Listening list | `memorable-moments-game/play/sounds.js`: for each event, what it should sound like and what to listen for |
+| Local storage | `small-hours.locale.v1` and `small-hours.sound.v1` |
+
+Commands as run, from `memorable-moments-game/` with Node 22, `PLAYWRIGHT_PATH=/opt/node-tools/node_modules/playwright`, `CHROMIUM_PATH` set to the Playwright Chromium, `python3 -m http.server 8119` in `memorable-moments-game/` and `python3 -m http.server 8118` in `play/`:
+
+```sh
+npm test
+PLAY_URL=http://127.0.0.1:8119/play/ EVIDENCE_DIR=<new folder> node tests/<suite>.mjs
+PLAY_URL=http://127.0.0.1:8118/ NESTED_PLAY_URL=http://127.0.0.1:8119/play/ EVIDENCE_DIR=<new folder> node tests/timer-browser.mjs
+node scripts/development-export.mjs --repo <checkout> --commit a41c0b1221fe8c30934fccea9e63d277d86ba2a6 --output <main checkout>/development/small-hours/0.4.0
+python3 scripts/write-build-manifest.py --build development/small-hours/0.4.0 --game small-hours --version 0.4.0 --source-commit a41c0b1221fe8c30934fccea9e63d277d86ba2a6 --output docs/polish-sprint-2026-12-16/builds/small-hours-0.4.0.json
+```
+
+`<suite>` is each of `browser`, `locales-browser`, `svg-export-browser`, `workshop-browser`, `first-minute-browser`, `touch-browser`, `feedback-browser`, `words-browser`, `sound-browser` and `look-browser`. On the source commit: 29 unit tests passed; every browser suite passed (`browser` three times, 33 checks each; `timer-browser` 9; `locales-browser` 236; `svg-export-browser` 30; `workshop-browser` 339; `first-minute-browser` 108; `touch-browser` 21; `feedback-browser` 60; `words-browser` 162; `sound-browser` 51; `look-browser` 1000). `words-browser`, `browser` and `sound-browser` also passed on the export served from `/IndiaGames/development/small-hours/0.4.0/`. Evidence class: automated demo QA in Chromium on emulated sizes.
+
+**Next:** independent review of the export and the pull request that publishes it; after the merge, read the Pages URL back. For people: the owner's ear on the listening list, the owner's eye on the look and the motion, a fluent reader for the new ja and zh-Hans lines, a person with a screen reader, a physical phone, and SH-29's fresh human observations.
+
 ## Current handoff — distinct worlds, December 3
 
 **[Revised visual study](https://paperstrange.github.io/IndiaGames/design-studies/visual-identity-2026-12-03/small-hours/):** bright white, coral/blue paired paper constructions. Six scripted states with draft en/ja/zh-Hans; Vivid includes both stories. This is a study, not a new game version: the playable0.3.1 runtime is unchanged. The earlier two-direction gallery remains immutable.

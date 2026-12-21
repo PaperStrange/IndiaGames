@@ -1,5 +1,43 @@
 # Agent handover prompt — The Thirteenth Bell
 
+## Polish sprint version 0.5.0 · December 20, 2026
+
+Development 0.5.0 holds the sixteen polish sprint cards TB-31 to TB-46 (`docs/polish-sprint-2026-12-16/CARDS.md`), the Leaded Glass look `thirteenth-bell-b` for Contrast (Original keeps its present look) and a Tone.js sound for each commitment, bell, catastrophe and wake, with a mute control on the map and the start dialog. Not an official release. TB-30 stays active.
+
+| Item | Identity |
+|---|---|
+| Source commit | `9e87e1299eb0e198e573dc6abe67213244133e62` on `the-thirteenth-bell` |
+| Export | `development/thirteenth-bell/0.5.0/`: 2 files (`index.html`, `locale-catalog.json`), 715581 bytes |
+| Inventory SHA-256 | `54eac3b3c50759a4c2cb2093f93794a8a8d64bc32f9a7691ef36b62c8d39cff8` |
+| Third-party licence | Tone.js 15.1.22, MIT: `build.mjs` writes `js/vendor/tone-LICENSE.md` (the `LICENSE.md` of `tone@15.1.22`, byte for byte) into an HTML comment of `index.html` beside the inlined library; `tests/check_reproducible.py` fails a build that lacks it |
+| Build manifest | [`docs/polish-sprint-2026-12-16/builds/thirteenth-bell-0.5.0.json`](../polish-sprint-2026-12-16/builds/thirteenth-bell-0.5.0.json) |
+| Version | the meta `game-version` of `index.html` (`0.5.0-development`) and the label "Development 0.5.0" (key in `js/messages.js`, ja and zh-Hans in `js/ui-locales.js`); `tests/words-browser.mjs` checks both in three languages |
+| Listening list | `SOUNDS` in `js/sounds.js`: for each event, what it should sound like and what to listen for |
+| Look record | `docs/LOOK-TB-46.md` on `the-thirteenth-bell` |
+| Local storage | `thirteenth-bell.locale` and `thirteenth-bell.sound` |
+
+Commands as run, from the repository root of a `the-thirteenth-bell` checkout with Node 22, `PLAYWRIGHT_MODULE=/opt/node-tools/node_modules/playwright`, `CHROME_BIN` set to the Playwright Chromium, and a short `TMPDIR` under `.scratch/`:
+
+```sh
+node --test tests/*.test.cjs
+python3 tests/check_static.py
+python3 -B -m unittest discover -s tests -p 'test_reproducible.py'
+python3 tests/check_reproducible.py --source-sha <commit> --report <new folder>/bell-build-inventory.json
+<EVIDENCE_VARIABLE>=<new folder> node tests/<suite>
+python3 -m http.server 8113 --bind 127.0.0.1    # in the game folder, for browser_journey.cjs
+BELL_EVIDENCE_DIR=<new folder> node tests/browser_journey.cjs
+node build.mjs
+BELL_EVIDENCE_DIR=<new folder> node tests/square-journey.cjs
+python3 tests/smoke_cdp.py
+rm -r dist
+node build.mjs --output <main checkout>/development/thirteenth-bell/0.5.0/index.html
+python3 scripts/write-build-manifest.py --build development/thirteenth-bell/0.5.0 --game thirteenth-bell --version 0.5.0 --source-commit 9e87e1299eb0e198e573dc6abe67213244133e62 --output docs/polish-sprint-2026-12-16/builds/thirteenth-bell-0.5.0.json
+```
+
+`<suite>` is each of `feedback-browser.mjs`, `first-minute-browser.mjs`, `look-browser.mjs`, `sound-browser.mjs`, `touch-browser.mjs`, `words-browser.mjs`, `keyboard-journey.cjs`, `localized-journey.cjs` and `presentation-journey.cjs`; each names its evidence variable in its first lines. `square-journey.cjs` and `smoke_cdp.py` read `dist/`, so `node build.mjs` runs before them; `check_reproducible.py` expects no `dist/`. The last two commands run in the main checkout. On the source commit: 35 unit tests passed; the static checks, 13 inventory tests and the reproducible inventory passed; every browser suite passed (feedback 17 cases, first minute 33, look 73, sound 3, touch 18, words 12, keyboard 6 journeys, localized 3, presentation 6, browser journey, Square 17, smoke green). `keyboard-journey.cjs` also passed with `BELL_URL` on the export served from `/IndiaGames/development/thirteenth-bell/0.5.0/`, every request inside that folder. Evidence class: automated demo QA in Chromium on emulated sizes.
+
+**Next:** independent review of the export and the pull request that publishes it; after the merge, read the Pages URL back. For people: the owner's ear on the listening list, the owner's eye on the look and the motion, a fluent reader for the new ja and zh-Hans lines, a physical phone, and TB-30's fresh human observations.
+
 ## Current handoff — distinct worlds, December 3
 
 **Playable Contrast 0.4.0 development:** an illustrated ultramarine town and event-driven causal motion. The town and immediate stake come first; optional planning detail is disclosed progressively. Drafts are free, commitment costs remain visible, and receipt motion follows actual outcomes. Original remains available, with the documented reduced-motion repair; older0.3.1 stays immutable.

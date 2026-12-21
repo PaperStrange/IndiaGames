@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "development-preview",
+  "official_release": false,
+  "game": "toms-notebook",
+  "version": "0.3.0",
+  "source_commit": "2c058a4eb59fccb9535c9fc75a9a362c9d8bbcad",
+  "build_inventory_sha256": "f7208804d084606c051194fd2346f55f8c3a9889275fd0fb59e968819966381a",
+  "build_files": {
+    "assets/index-BtRBUWIK.js": "3e73468058236020e97bd30869b1cf89abd0bcb5d23ec1593db841f16b64e5ad",
+    "assets/index-DHYleJxl.css": "141bed8a18581f02b06a5899799e97e7eda3c827e6350f73c461179493eef680",
+    "build-info.json": "fa3bd69fe1cae0b76ba0ff67db4f275798c11832c403c0e1f7375481b1d9fbd8",
+    "favicon.svg": "0e9e5cc3f3c34e7256fc146d4e78fbf6148e79d7259f785f3caf7355eda7355d",
+    "fonts/OFL.txt": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b",
+    "fonts/caveat.ttf": "0bdb6b660482d31531b3945849fba5916b3ef8695da7024a9e6b9ee3c4157988",
+    "index.html": "72fde4e0b9d9980ca7f541111934e52e284ee95ac79cf13d3d55d22807c80c76",
+    "locale-catalog.json": "6c4cf73ffa1be09c7e4697ac2901bb2b889d98469d5f1d37cc4639355b77d683",
+    "materials/leather-alpha-02.webp": "87584839901a314788780e79bc0d8be3b6fec0ab8d43245cb85701ee3253a596",
+    "materials/vellum-alpha-02.webp": "527f3fa49aa6a69a112b4962655ae41b1146e4f05e978811de992aabaf8cf17f",
+    "tone-LICENSE.md": "391ed5af60b7b5d1f74b31040c5fa645e6e238f3d9b4c971941a262a675bbdcd"
+  },
+  "build_bytes": 1338122,
+  "public_path": "development/toms-notebook/0.3.0/",
+  "source_inputs_sha256": "be8f03794427a36db5d6b918f3152867dae0d09e4b036850266feeb6c2e9a43e"
+}

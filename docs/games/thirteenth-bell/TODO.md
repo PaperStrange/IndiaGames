@@ -1,5 +1,9 @@
 # The Thirteenth Bell — Mina-route experiment and human handoff
 
+## Polish sprint · December 20
+
+**TB-31 to TB-46: done in development 0.5.0.** The sixteen cards the owner kept on 20 December 2026 from the [polish sprint](../../polish-sprint-2026-12-16/CARDS.md) are on `the-thirteenth-bell` and in the export `development/thirteenth-bell/0.5.0/`. Evidence class: automated demo QA in Chromium on emulated sizes; no person played, listened or looked. What each card leaves for a person stays open: the owner's ear on the sounds (the listening list is `SOUNDS` in `js/sounds.js`), the owner's eye on the Leaded Glass look of Contrast (the look record is `docs/LOOK-TB-46.md`) and the motion, a fluent reader for the new ja and zh-Hans lines, and a physical phone. TB-30 stays active. [Handover](../../handover/thirteenth-bell.md).
+
 ## Distinct worlds follow-up · December 3
 
 **TB-30: active.** **Playable Contrast 0.4.0 development:** an illustrated ultramarine town and event-driven causal motion. The town and immediate stake come first; optional planning detail is disclosed progressively. Drafts are free, commitment costs remain visible, and receipt motion follows actual outcomes. Original remains available, with the documented reduced-motion repair; older0.3.1 stays immutable. [Current handoff](../../handover/thirteenth-bell.md) · [verification](../../distinct-worlds-2026-12-03/VERIFICATION.md).
