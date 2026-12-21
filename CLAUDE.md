@@ -101,14 +101,13 @@ Checks on `main`: `python3 -m unittest discover -s tests -p 'test_release_gate.p
 - **Audio claims need a human ear.** Third-party assets need a recorded source and licence before they enter the repository.
 - **Original designs only.** Recreating a specific existing game is forbidden.
 
-## What is open (as of 2026-12-04)
+## What is open (as of 2026-12-21)
 
-- **Human work, all unbooked**: recorded sessions on current builds (none so far); fluent language review; physical-device checks; an independent release reviewer. 20 task cards are `blocked_human`.
-- **Per game**: one "evidence-led UI and art slice" card is active for each of the four dashboard games (SH-31, KF-38, TB-30, TN-19). Bell has a playable 0.4.0 with the town presentation of 3 December. The owner rejected the four visual directions of 3 December on 16 December 2026 and picked a look per game on 18 December 2026 (`docs/polish-sprint-2026-12-16/LOOK.md`). The next gameplay change per game stays unselected until a first human observation arrives.
+- **Human work, all unbooked**: recorded sessions on current builds (none so far); fluent language review; physical-device checks; an independent release reviewer. 21 task cards are `blocked_human`.
+- **Per game**: the current development previews are Small Hours 0.4.0, Keeper's Frame 0.4.0, The Thirteenth Bell 0.5.0 and Tom's Notebook 0.3.0 (pull request #51, merged and read back on 21 December 2026). They carry the 52 polish-sprint cards the owner kept on 20 December 2026, the sound layer of each game and the look the owner picked for each game on 18 December 2026 (`docs/polish-sprint-2026-12-16/LOOK.md`). KF-48 is repaired in part (its 50 ms target needs a physical GPU) and KF-49 waits on a fluent reader. The owner's eye on each look, the owner's ear on each sound and a phone or tablet in a person's hands are open for all four games. The next gameplay change per game stays unselected until a first human observation arrives.
 - **Research cards still open**: SH-02, KF-02, TB-02, TN-12.
-- **Admin**: `main` and `master` are unprotected (issue #2); draft PR #17 ("Draft: qualify four games with exact language and physical-device evidence") is unadopted; issues #22–#31 are open.
-- **Jam** (2026-12-14): rehearsal 1 runs on the pitch "With Interest", game id `with-interest` (`docs/ggj-2027/REHEARSAL-1.md`); the owner has still to choose a jam site and read its rule on AI tools; the starter offers one or two players at one device (2026-12-20).
-- **Polish sprint** (2026-12-20): `docs/polish-sprint-2026-12-16/` holds the plan by topic, three audits of the four published games, 52 cards that the owner kept on 20 December 2026, and the owner's pick of a look per game (18 December 2026). Repaired cards go onto the game branches as each topic passes its checks, and each repaired game takes a new version.
+- **Admin**: `main` and `master` are unprotected (issue #2); pull request #17 is closed without a merge and its branch kept; draft pull request #47 is open with review findings, waiting on the owner; issues #22–#31 are open.
+- **Jam** (2026-12-14): rehearsal 1 runs on the pitch "With Interest", game id `with-interest` (`docs/ggj-2027/REHEARSAL-1.md`); the owner has still to choose a jam site and read its rule on AI tools; the starter offers one or two players at one device (2026-12-20). The owner's role in the jam is "Source and player" (20 December 2026, `docs/knowledge/play-notes.md`); the owner's three inputs (looks loved and disliked, play notes, one rule trick per genre) are open. No date is set for rehearsal 2 or 3.
 
 ## Running things here
 

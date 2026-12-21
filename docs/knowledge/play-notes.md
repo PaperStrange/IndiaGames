@@ -18,6 +18,33 @@ What the team does in every set, by the same proposal: it writes its expected pi
 
 On 20 December 2026 the owner has given none of the three inputs.
 
+## Proposals of 21 December 2026
+
+Proposals of the owner's game-jam chat, relayed by the lead session on 21 December 2026. They have the status of a proposal until the owner says yes to them. No row below is filled in for the owner.
+
+### The owner's weekly outside choice
+
+The team studies looks and games from outside both the owner's taste and the owner's genres: study items 6 and 7 of `art-direction.md` and study items 7 and 8 of `game-design.md`. The owner's part in those studies: once a week the owner plays or looks at one thing they would never choose, and says what it did that their favourites do not do. It is a play note like any other: it goes into the table "Play notes" below, with "Yes" in the column "Week's outside choice". The game master writes the cards it supports the same day, as for every play note.
+
+### The owner's yes or no to the four starting points
+
+The four looks the team read together as card A-10 of `art-direction.md`. The owner answers yes or no to the look of each. Three or four yeses support card A-10; two or fewer weaken it.
+
+| Starting point | The owner's yes or no |
+|---|---|
+| The Adventures of Prince Achmed | |
+| Projection: First Light | |
+| Patapon | |
+| The menus of Persona 5 | |
+
+### When each test of the role is scored
+
+T1, T4 and T5 are scored at the next set of look options. T2 and T3 are scored at rehearsal 2. No date is set for rehearsal 2 or rehearsal 3.
+
+### The three inputs
+
+The three inputs stay open with the owner: five looks loved and three disliked; the weekly play notes; one rule trick per genre.
+
 ## Tests of the role
 
 Proposed with the role. Each test is read at the point it names.
@@ -54,8 +81,10 @@ Each check is an agent load check: on 20 December 2026 between 20:47 and 20:52 U
 
 Evidence class of every row: Human session.
 
-| Date | Game and build | Hands in the opening ten seconds | Told to a friend | Another round? |
-|---|---|---|---|---|
+The column "Week's outside choice" holds "Yes" for the one thing of the week that the owner would never choose (proposal of 21 December 2026, above); for that row, the column "What it did that the favourites do not do" holds the owner's answer.
+
+| Date | Game and build | Week's outside choice | Hands in the opening ten seconds | Told to a friend | Another round? | What it did that the favourites do not do |
+|---|---|---|---|---|---|---|
 
 ## Rule tricks by genre
 
