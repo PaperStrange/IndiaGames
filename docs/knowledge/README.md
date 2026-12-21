@@ -6,6 +6,7 @@ The team has no art director and no game master with experience across genres. T
 |---|---|---|
 | [`art-direction.md`](art-direction.md) | The owner's taste, the rules for a game's look, what was picked and what was rejected, and the study list for art | `art-director` |
 | [`game-design.md`](game-design.md) | Lessons on verbs, loops, themes and genres, what the team measured in its own games, and the study list for design | `game-master` |
+| [`play-notes.md`](play-notes.md) | What the owner gives the team as source and player: the looks the owner names, the owner's weekly play notes and the rule tricks from the genres the owner knows well | `game-master` |
 | [`market.md`](market.md) | Who plays which games, where a small game is shown and sold, what each place asks for, and the study list for the market | `market-scout` |
 | [`team-craft.md`](team-craft.md) | How the agent team works well: briefs, cost, tools, reviews | the lead |
 

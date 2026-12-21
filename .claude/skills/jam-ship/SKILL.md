@@ -12,7 +12,7 @@ You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. Before the firs
 1. **Freeze.** Feature work ends here. Confirm with the owner which items are cut, from the cut proposals in the game's `WAVES.md` where the game has one.
 2. **Final cold play.** Run `/playtest <game>`. Repair reproduced defects and anything that goes wrong in the opening thirty seconds.
 3. **Words and AI statement.** `writer-localizer` finishes the title, the one-sentence pitch, the description, the controls and the credits, and confirms that all three languages are present. Unreviewed `ja` and `zh-Hans` text is labelled as a draft.
-4. **Independent review.** Launch `independent-reviewer` on the exact commit and its claims. Resolve its findings until the verdict is "ready".
+4. **Independent review.** Run `/pr-review` on the working branch. It launches `independent-reviewer` on the exact commit and its claims. Resolve its findings until the verdict is "ready".
 5. **Export and package.** Launch `release-integrator`:
    - *Development preview*: a new immutable `development/<game-id>/<version>/` with its build manifest (`scripts/export-development.sh <game-folder> <game-id> <output-root>` for starter-based games; the game's own export tool for the others), prepared for `main` on a working branch together with the task cards, the dashboard data and the handover. The pull request follows the "Pull requests to `main`" checklist in `CLAUDE.md`, the owner merges, and the Pages URL is read back afterwards to confirm it serves those bytes and the game plays there.
    - *Jam submission*: the same export zipped with a source archive, the unzipped copy played, captures from real play, credits with licences, the statement of AI use and a submission sheet.
