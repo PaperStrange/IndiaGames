@@ -1,5 +1,9 @@
 # Tom’s Notebook — ink redesign and preserved baseline
 
+## Polish sprint · December 20
+
+**TN-20 to TN-29: done in development 0.3.0.** The ten cards the owner kept on 20 December 2026 from the [polish sprint](../../polish-sprint-2026-12-16/CARDS.md) are on `toms_notebook` under `game/` and in the export `development/toms-notebook/0.3.0/`. Evidence class: automated demo QA in Chromium on emulated sizes; no person played, listened or looked. What each card leaves for a person stays open: the owner's ear on the sounds (the listening list is `game/src/sounds.ts`), the owner's eye on the Overprint look and the motion, a fluent reader for the new ja and zh-Hans label, a person with a screen reader, and a physical phone. [Handover](../../handover/toms-notebook.md).
+
 ## Distinct worlds follow-up · December 3
 
 **TN-19: active.** **[Revised visual study](https://paperstrange.github.io/IndiaGames/design-studies/visual-identity-2026-12-03/toms-notebook/):** an open white working sheet dominated by expressive black ink. Six scripted states with draft en/ja/zh-Hans; Vivid includes both stories. This is a study, not a new game version: the playable0.2.1 runtime is unchanged. The earlier two-direction gallery remains immutable. [Current handoff](../../handover/toms-notebook.md) · [verification](../../distinct-worlds-2026-12-03/VERIFICATION.md).

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "game": "keepers-frame",
+  "default_locale": "en",
+  "locales": [
+    "en",
+    "ja",
+    "zh-Hans"
+  ],
+  "units": [
+    {
+      "id": "iona",
+      "locales": [
+        "en",
+        "ja",
+        "zh-Hans"
+      ]
+    },
+    {
+      "id": "mara",
+      "locales": [
+        "en",
+        "ja",
+        "zh-Hans"
+      ]
+    }
+  ]
+}

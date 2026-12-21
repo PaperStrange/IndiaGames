@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "development-preview",
+  "official_release": false,
+  "game": "keepers-frame",
+  "version": "0.4.0",
+  "source_commit": "e23ca570cabd45db3df5ae13aaa86516026b19d3",
+  "build_inventory_sha256": "ac4bcb17be5a8c610d17fbd106db9e9236c39f5fa08b6d5c8cb949fee8214d7d",
+  "build_files": {
+    "art/frame.glb": "f58216181104f2ebb9babd7d6fb536db66b3af178fc472beabdbbfb90bec244a",
+    "art/keeper-portrait.svg": "73ef2911b143585f25b9a70da8a474e0de8a31f86f7a491c14a2fc2787360dca",
+    "art/model-metrics.json": "596f3b694e0782b28602789675e5b034eba841b887e4422aac8a02192f91d63a",
+    "art/postcard.svg": "22e3ac3a282e1e6d96dd66ffdea8add23cc808cba7c907708dfa730f93f541e1",
+    "art/sketch-overlay.svg": "3491fb7795ac7685b1d5415f9f33da67b5d3117cfa451ec21c64148c97c01627",
+    "art/sketch-underlay.svg": "2a8d1114f52ddab9a869a54cc629671c73762d7f61183e81bfb7d8a37ec3a2a4",
+    "art/workbench.glb": "0da0115735a527aa6afb2276dceb58754a5fdd5118206ee94c4ae830cbc24446",
+    "assets/index-CCuVTq1i.js": "1da4062a341f60dca39310f72d0834a691307abd5d1e37851fb7aff664dfc14b",
+    "assets/index-DwrqNTW4.css": "3277336813abb487e839ee9b4cd967c7f079a01b6bad1fad6d625096eaeb7847",
+    "assets/iona-B-v8zuRg.js": "6adb4b187f33a6a1c4d794a98f5aff3db96efc5f009d2d271912d15874220d6a",
+    "assets/mara-iKCvyQD6.js": "de2a6bd0e04da864c3d3efaf05b7d9b2b1a81aeb8328d16760761830d07326ce",
+    "assets/world-CA5a9eLC.js": "de5a910470a2aea430e4157533954116dc0b824f3831cda14827cafb627d9ac3",
+    "index.html": "f5632f4e64a778b1cb4db4c5523c7daf7cd21ca6caaf032dc5c62c7de2799471",
+    "locale-catalog.json": "8db1450962f1041c21963f9ec3aad4e31c0bff8e0458423a1da542b197b5a34a",
+    "story-catalog.json": "9601df80b68200929123c4fdaf2cdbf44526253d6c7889f8c480006b00db2854",
+    "third-party-notices.txt": "cfbdac0d70aacc23b882e37d1b112aafc5f152e8d445f5c37b37cb3c78bba3be"
+  },
+  "build_bytes": 1714372,
+  "public_path": "development/keepers-frame/0.4.0/"
+}

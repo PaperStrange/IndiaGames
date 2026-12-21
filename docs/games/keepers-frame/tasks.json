@@ -1096,5 +1096,259 @@
       "https://github.com/PaperStrange/IndiaGames/blob/6b5efe874fcfc09966aa02225a0a009606656032/docs/gamejam/visual-identity-2026-12-03/README.md",
       "https://github.com/PaperStrange/IndiaGames/tree/main/docs/distinct-worlds-2026-12-03"
     ]
+  },
+  {
+    "id": "KF-39",
+    "lane": "vivid",
+    "perspective": "First minute",
+    "priority": "P1",
+    "status": "done",
+    "owner_role": "game-designer with writer-localizer",
+    "title": "Keep the start, the scene, the task and the signal button on the first screen",
+    "deliverable": "The story's first screen shows its start button, and after the start the scene, the task and the \"Send the signal\" button are on screen together.",
+    "acceptance_criteria": [
+      "At 390 × 844: \"Step closer to the frame\" has its bottom at or above 844 px on arrival; after the tap the 3D scene and \"0/2 harbour marks found\" lie inside the viewport. At 1280 × 800: the task line \"The ferry is waiting outside the harbour…\" and \"Send the signal\" have their bottoms at or above 800 px on the first screen and during play. Three languages."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+    "human_participants_required": false,
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/commit/052ddc8e32f2caad5ca2e8735583aef29a35d216"
+    ],
+    "focus": "Polish sprint, 16 December 2026",
+    "completion_note": "Automated demo QA in Chromium on emulated sizes, in development 0.4.0. A person must still judge it on a physical phone."
+  },
+  {
+    "id": "KF-40",
+    "lane": "vivid",
+    "perspective": "First minute",
+    "priority": "P1",
+    "status": "done",
+    "owner_role": "game-designer with writer-localizer",
+    "title": "Show what each story asks of the player in the collection's first view",
+    "deliverable": "The story collection says what each story asks of the player in the first view.",
+    "acceptance_criteria": [
+      "At 1280 × 800: both story sentences (\"Help a keeper bring a ferry home…\", \"A closed station…\") have their bottom at or above 800 px. At 390 × 844: the first story's sentence has its bottom at or above 844 px. Three languages."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+    "human_participants_required": false,
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/commit/1e02bf110d5f72ea8e683e956435d96b7627c298"
+    ],
+    "focus": "Polish sprint, 16 December 2026",
+    "completion_note": "Automated demo QA in Chromium on emulated sizes, in development 0.4.0. A person must still judge it on a physical phone."
+  },
+  {
+    "id": "KF-41",
+    "lane": "vivid",
+    "perspective": "Feedback",
+    "priority": "P1",
+    "status": "done",
+    "owner_role": "game-artist with gameplay-engineer",
+    "title": "Show the ferry turning to the shoals or holding at the buoy after a wrong signal",
+    "deliverable": "A wrong signal shows the ferry turning to the shoals or holding at the buoy.",
+    "acceptance_criteria": [
+      "At 1280 × 800 with no-preference: the shoals and buoy outcomes each draw 3D frames for at least 500 ms, as the ferry-home outcome does; with reduce: one redraw and the sentence."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+    "human_participants_required": false,
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/commit/df980bce3475997caf06cf2163c825ef2211479b"
+    ],
+    "focus": "Polish sprint, 16 December 2026",
+    "completion_note": "Automated demo QA in Chromium, in development 0.4.0. The owner's eye judges whether the motion reads as the outcome."
+  },
+  {
+    "id": "KF-42",
+    "lane": "vivid",
+    "perspective": "Feedback",
+    "priority": "P1",
+    "status": "done",
+    "owner_role": "game-artist with gameplay-engineer",
+    "title": "Name where each piece stands on Mara's plan and answer every select and move",
+    "deliverable": "In Mara's room the plan says where each piece stands, and selecting or moving a piece always answers.",
+    "acceptance_criteria": [
+      "At 1280 × 800, three languages: on arrival at the plan the visible text names the place of every piece; after selecting the worktable #interaction-status holds a sentence; after moving a piece to the place where it stands a sentence says so within 300 ms."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+    "human_participants_required": false,
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/commit/0255a47751c78e92aef77ed6b5c55ce7e023d57d",
+      "https://github.com/PaperStrange/IndiaGames/commit/1bf52bd9abfa65bfaf56f0e470f7b4232c0edbcd"
+    ],
+    "focus": "Polish sprint, 16 December 2026",
+    "completion_note": "Automated demo QA in Chromium, in development 0.4.0, for a tap and for a drop by drag. A fluent reader must still read the new ja and zh-Hans lines, and the owner the Mara check of the feedback audit."
+  },
+  {
+    "id": "KF-43",
+    "lane": "vivid",
+    "perspective": "Feedback",
+    "priority": "P1",
+    "status": "done",
+    "owner_role": "game-artist with gameplay-engineer",
+    "title": "Announce each found mark and examined object, and each outcome once",
+    "deliverable": "A player with a screen reader hears each found mark and examined object, and hears each outcome once.",
+    "acceptance_criteria": [
+      "At 1280 × 800: steps 7, 21, 31, 32, 34 and 35 of keepers-frame.cjs each change the text of one live region; each outcome sentence of steps 11, 13, 15, 17, 19, 40, 44 and 45 stands in exactly one live region."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+    "human_participants_required": false,
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/commit/fd6321fde6d36179865c95be3ca771f41565d23b"
+    ],
+    "focus": "Polish sprint, 16 December 2026",
+    "completion_note": "Automated demo QA in Chromium reads the live regions, in development 0.4.0. A person with a screen reader must still listen."
+  },
+  {
+    "id": "KF-44",
+    "lane": "vivid",
+    "perspective": "Sound",
+    "priority": "P1",
+    "status": "done",
+    "owner_role": "audio-designer",
+    "title": "Give marks, signals, outcomes, placements and the room opening a sound, with a mute control",
+    "deliverable": "Marks found, signals sent and their outcomes, placements and the room opening each make a sound, with a mute control in \"Reading & motion\".",
+    "acceptance_criteria": [
+      "At 1280 × 800 on the audit's route: 0 sources started before the first user gesture; every event in the Keeper's Frame list of finding 6 starts at least one source; a mute control in \"Reading & motion\" kept across a reload; with mute on, 0 sources started; the panel's text names the mute control and no longer says that no sound is needed."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+    "human_participants_required": false,
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/commit/8982cfbc6a4a880d8f80adb8c5599a3a90b7b52a"
+    ],
+    "focus": "Polish sprint, 16 December 2026",
+    "completion_note": "Automated demo QA in Chromium counts the started sources, in development 0.4.0; no one has listened. The owner's ear judges the sounds (the listening list is SOUNDS in play/src/sounds.js), and a fluent reader the panel's new line."
+  },
+  {
+    "id": "KF-45",
+    "lane": "vivid",
+    "perspective": "Touch, frames and motion",
+    "priority": "P1",
+    "status": "done",
+    "owner_role": "gameplay-engineer",
+    "title": "Raise phone text to 14 px and every control to 44 px",
+    "deliverable": "On a phone the action buttons, the status lines and the reading settings are readable and easy to press.",
+    "acceptance_criteria": [
+      "At 390 × 844, 844 × 390 and 820 × 1180, three languages, on the audit's route: functional text at 14 CSS px or more; every control, the #motion and #flat checkboxes, the transcript toggle and the home link included, at 44 CSS px or more on its smaller side; 0 px of horizontal overflow."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+    "human_participants_required": false,
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/commit/5a5c5262adbd38688d4e31286d7b33c2532159dc"
+    ],
+    "focus": "Polish sprint, 16 December 2026",
+    "completion_note": "Automated demo QA in Chromium on emulated sizes, in development 0.4.0. A person must still judge it on a physical phone."
+  },
+  {
+    "id": "KF-46",
+    "lane": "vivid",
+    "perspective": "Touch, frames and motion",
+    "priority": "P1",
+    "status": "done",
+    "owner_role": "gameplay-engineer",
+    "title": "Let a finger drag a piece on Mara's plan and a second tap put it down",
+    "deliverable": "On a phone a piece on Mara's plan can be dragged or tapped without the page sliding away, and a second tap puts it down.",
+    "acceptance_criteria": [
+      "At 390 × 844 and 844 × 390: a touch drag on the worktable moves it to the place under the finger, with page scroll 0 px and 0 pointercancel; a second tap on the selected worktable sets aria-pressed=\"false\" and writes a sentence into #interaction-status."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+    "human_participants_required": false,
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/commit/7ec1fa31c11f51a8fd6a5dd08496206803d2b886"
+    ],
+    "focus": "Polish sprint, 16 December 2026",
+    "completion_note": "Automated demo QA in Chromium with emulated touch, in development 0.4.0. A person must still drag the worktable with a finger on a physical phone."
+  },
+  {
+    "id": "KF-47",
+    "lane": "vivid",
+    "perspective": "Touch, frames and motion",
+    "priority": "P2",
+    "status": "done",
+    "owner_role": "gameplay-engineer",
+    "title": "Keep the focused control on screen when the phone turns",
+    "deliverable": "Turning the phone keeps the player's place on the page with no error.",
+    "acceptance_criteria": [
+      "Rotation 390 × 844 to 844 × 390 and back at step 9 of the route: 0 window error events; the focused action button lies inside the viewport after the rotation."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+    "human_participants_required": false,
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/commit/b11c32cc4cde3258eab552321026e9709317a163"
+    ],
+    "focus": "Polish sprint, 16 December 2026",
+    "completion_note": "Automated demo QA in Chromium with an emulated rotation, in development 0.4.0. A person must still turn a physical phone."
+  },
+  {
+    "id": "KF-48",
+    "lane": "vivid",
+    "perspective": "Touch, frames and motion",
+    "priority": "P2",
+    "status": "active",
+    "owner_role": "gameplay-engineer",
+    "title": "Open a story smoothly",
+    "deliverable": "Opening a story plays smoothly.",
+    "acceptance_criteria": [
+      "At 1280 × 800, both motion settings: the longest frame gap in the 2 s after the tap on the Iona card is 50 ms or less; 0 console warnings \"GPU stall due to ReadPixels\"."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+    "human_participants_required": false,
+    "completion_evidence": [],
+    "focus": "Polish sprint, 16 December 2026",
+    "progress_summary": "Repaired in part, in development 0.4.0. In headless Chromium with software WebGL the longest frame gap after opening Iona went from 233 and 267 ms to between 50 and 150 ms; the check asserts 200 ms or less and no \"GPU stall due to ReadPixels\" warning. The 50 ms target stays open for a physical GPU. Evidence class: automated demo QA.",
+    "progress_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/commit/a8db95f3173e09ecbf00ac7330c2feaafb85e26f"
+    ]
+  },
+  {
+    "id": "KF-49",
+    "lane": "vivid",
+    "perspective": "Words",
+    "priority": "P2",
+    "status": "blocked_human",
+    "owner_role": "writer-localizer",
+    "title": "Write Iona and Mara in the form a Japanese or Chinese reader expects",
+    "deliverable": "Iona and Mara are written in the script a Japanese or Chinese reader expects.",
+    "acceptance_criteria": [
+      "Conditional on the fluent reviewer's choice of each name's form. ja and zh-Hans routes: the audit's latinOnly field lists \"Iona\" and \"Mara\" 0 times, or the reviewer's record names Latin letters as the choice."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+    "human_participants_required": true,
+    "completion_evidence": [],
+    "focus": "Polish sprint, 16 December 2026",
+    "progress_summary": "Open. It waits on a fluent reader's choice of the form of the names Iona and Mara in ja and zh-Hans; development 0.4.0 keeps the present names."
+  },
+  {
+    "id": "KF-50",
+    "lane": "vivid",
+    "perspective": "Look",
+    "priority": "P1",
+    "status": "done",
+    "owner_role": "game-artist",
+    "title": "Dress Keeper's Frame in the look keepers-frame-a Daymark",
+    "deliverable": "The game wears the look keepers-frame-a Daymark.",
+    "acceptance_criteria": [
+      "The measures of card A-4 of docs/knowledge/art-direction.md, as for SH-45: functional text at 14 CSS px or more, touch targets at 44 × 44 CSS px or more, text contrast at 4.5 to 1 or more."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/polish-sprint-2026-12-16/CARDS.md",
+    "human_participants_required": false,
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/commit/b42f9b60f039d71e8a243550e652795c48b0b05e",
+      "https://github.com/PaperStrange/IndiaGames/commit/eb2ad33710fc32e6b1dc20754e9ce7393a5e188e",
+      "https://github.com/PaperStrange/IndiaGames/commit/78b8c077269073285a7c41dde05b9e04db02508b"
+    ],
+    "focus": "Polish sprint, 16 December 2026",
+    "completion_note": "Automated demo QA in Chromium measures the A-4 floors, in development 0.4.0. The owner's eye judges the look (the look record is play/docs/LOOK-KF-50.md)."
   }
 ]

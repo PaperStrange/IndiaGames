@@ -9,6 +9,8 @@ const GAME_IDS = { memorable: 'small-hours', vivid: 'keepers-frame', bell: 'thir
 const LANE_NAMES = { memorable: 'Small Hours', vivid: 'Vivid', bell: 'The Thirteenth Bell', notebook: 'Tom’s Notebook', shared: 'Shared team' };
 const STATUS_NAMES = { active: 'In progress', done: 'Done', not_selected: 'Not selected', proposed: 'Proposed', conditional: 'Conditional', waiting_for_records: 'Awaiting records', blocked_human: 'Needs people' };
 const TODO_PATHS = { memorable: 'docs/games/small-hours/TODO.md', vivid: 'docs/games/keepers-frame/TODO.md', bell: 'docs/games/thirteenth-bell/TODO.md', notebook: 'docs/games/toms-notebook/TODO.md' };
+// 多个游戏共用的卡片清单，可作为 task 的 source_plan
+const SHARED_PLANS = ['docs/polish-sprint-2026-12-16/CARDS.md'];
 const PAGE_SIZE = 12;
 // These authored labels name the same discipline. Keep task records and their
 // displayed labels intact; group only the known aliases in the board controls.
@@ -376,7 +378,7 @@ function validateData(tasks, sources, visuals) {
   if (!Array.isArray(tasks.tasks) || !Array.isArray(sources.sources) || sources.sources.length !== LANES.length || new Set(sources.sources.map(source => source.lane)).size !== LANES.length || !sources.research || !validDate(tasks.plan_date_utc || tasks.snapshot_date_utc)) throw new Error('Missing snapshot data');
   const ids = new Set();
   tasks.tasks.forEach(task => {
-    if (!task || typeof task.id !== 'string' || !task.id || ids.has(task.id) || !Object.hasOwn(LANE_NAMES, task.lane) || !Object.hasOwn(STATUS_NAMES, task.status) || !['README.md', 'memorable-next.md', 'vivid-next.md', 'bell-next.md', ...Object.values(TODO_PATHS)].includes(task.source_plan)) throw new Error('Invalid task metadata');
+    if (!task || typeof task.id !== 'string' || !task.id || ids.has(task.id) || !Object.hasOwn(LANE_NAMES, task.lane) || !Object.hasOwn(STATUS_NAMES, task.status) || !['README.md', 'memorable-next.md', 'vivid-next.md', 'bell-next.md', ...Object.values(TODO_PATHS), ...SHARED_PLANS].includes(task.source_plan)) throw new Error('Invalid task metadata');
     ids.add(task.id);
     if (!['deliverable', 'owner_role', 'priority'].every(field => typeof task[field] === 'string') || !(typeof task.acceptance_criteria === 'string' || (Array.isArray(task.acceptance_criteria) && task.acceptance_criteria.every(item => typeof item === 'string'))) || !Array.isArray(task.depends_on) || !task.depends_on.every(id => typeof id === 'string') || !Array.isArray(task.completion_evidence) || !task.completion_evidence.every(githubUrl)) throw new Error('Invalid task content');
     if (task.title !== undefined && typeof task.title !== 'string') throw new Error('Invalid task title');

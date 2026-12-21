@@ -1,6 +1,6 @@
 # Cards — polish sprint, 16 December 2026
 
-**Status: The owner kept all 52 cards on 20 December 2026.** The owner's words: "keep all the cards".
+**Status: kept by the owner on 20 December 2026.** The owner's words: "Merge pr 46 and 48, keep all the cards". 50 cards are done on their game branches, KF-48 is repaired in part and KF-49 is open; the table [State of each card](#state-of-each-card) gives each card's state, the game branch commits that hold its repair and the development version that carries it.
 
 Each card enters the game's `docs/games/<game>/tasks.json` and `TODO.md` in the pull request that publishes its repair (step 5 of [`PLAN.md`](PLAN.md)).
 
@@ -116,6 +116,72 @@ Owning role: `game-artist`, from the owner's pick of 18 December 2026 in [`LOOK.
 | TN-29 | Tom's Notebook | The game wears the look `toms-notebook-b` Overprint. | None: rests on `LOOK.md` and the owner's direction in `PLAN.md` | The measures of card A-4, as for SH-45 | `game-artist` | The owner's eye |
 
 Order: the order of the games in `PLAN.md`; no measurement ranks one look above another.
+
+## State of each card
+
+State on 20 December 2026. Evidence class of every state: automated demo QA in Chromium on emulated sizes; what a person must still judge stays as each card's row above says. Each development version is built from the head of its game branch, which holds every commit named for that game:
+
+| Game | Game branch | Development version | Source commit |
+|---|---|---|---|
+| Small Hours | `memorable-moments-game` | 0.4.0 | `a41c0b1221fe8c30934fccea9e63d277d86ba2a6` |
+| Keeper's Frame | `vivid-2.5d-photo-game` | 0.4.0 | `e23ca570cabd45db3df5ae13aaa86516026b19d3` |
+| The Thirteenth Bell | `the-thirteenth-bell` | 0.5.0 | `9e87e1299eb0e198e573dc6abe67213244133e62` |
+| Tom's Notebook | `toms_notebook` | 0.3.0 | `2c058a4eb59fccb9535c9fc75a9a362c9d8bbcad` |
+
+| Card | Game | State | Game branch commits that hold the repair |
+|---|---|---|---|
+| SH-32 | Small Hours | Done | `e84a8cb` |
+| SH-33 | Small Hours | Done | `b311fac` |
+| SH-34 | Small Hours | Done | `8df3109` |
+| SH-35 | Small Hours | Done | `136e0ab` |
+| SH-36 | Small Hours | Done | `bec5aa0` |
+| SH-37 | Small Hours | Done | `81054df` |
+| SH-38 | Small Hours | Done | `3faeb77` |
+| SH-39 | Small Hours | Done | `3bfd631`, `1b07d91` |
+| SH-40 | Small Hours | Done | `6e3dd3e` |
+| SH-41 | Small Hours | Done | `05160fa` |
+| SH-42 | Small Hours | Done | `8aab618` |
+| SH-43 | Small Hours | Done | `c0215fa`, `3461ec1` |
+| SH-44 | Small Hours | Done | `d62ba5d` |
+| SH-45 | Small Hours | Done | `b14e386`, `96dad3d`, `e0966f5` |
+| KF-39 | Keeper's Frame | Done | `052ddc8` |
+| KF-40 | Keeper's Frame | Done | `1e02bf1` |
+| KF-41 | Keeper's Frame | Done | `df980bc` |
+| KF-42 | Keeper's Frame | Done | `0255a47`, `1bf52bd` |
+| KF-43 | Keeper's Frame | Done | `fd6321f` |
+| KF-44 | Keeper's Frame | Done | `8982cfb` |
+| KF-45 | Keeper's Frame | Done | `5a5c526` |
+| KF-46 | Keeper's Frame | Done | `7ec1fa3` |
+| KF-47 | Keeper's Frame | Done | `b11c32c` |
+| KF-48 | Keeper's Frame | Repaired in part: in headless Chromium with software WebGL the longest frame gap after opening Iona went from 233 and 267 ms to between 50 and 150 ms; the check asserts 200 ms and no "GPU stall" warning. The 50 ms target stays open for a physical GPU | `a8db95f` |
+| KF-49 | Keeper's Frame | Open: waits on a fluent reader's choice of the form of the names Iona and Mara | None |
+| KF-50 | Keeper's Frame | Done | `b42f9b6`, `eb2ad33`, `78b8c07` |
+| TB-31 | The Thirteenth Bell | Done | `e98e883` |
+| TB-32 | The Thirteenth Bell | Done | `d81bc36` |
+| TB-33 | The Thirteenth Bell | Done | `fab273e` |
+| TB-34 | The Thirteenth Bell | Done | `d2a064e` |
+| TB-35 | The Thirteenth Bell | Done | `4d3a6a4` |
+| TB-36 | The Thirteenth Bell | Done | `dbe84a6` |
+| TB-37 | The Thirteenth Bell | Done | `069e060` |
+| TB-38 | The Thirteenth Bell | Done | `de4c0c0` |
+| TB-39 | The Thirteenth Bell | Done | `11b73d3` |
+| TB-40 | The Thirteenth Bell | Done | `659da57`, `df66f15`, `9eb9afb` |
+| TB-41 | The Thirteenth Bell | Done | `49176b0` |
+| TB-42 | The Thirteenth Bell | Done | `e684723` |
+| TB-43 | The Thirteenth Bell | Done | `ef458a9` |
+| TB-44 | The Thirteenth Bell | Done | `6c0b2fa` |
+| TB-45 | The Thirteenth Bell | Done | `74b1a76` |
+| TB-46 | The Thirteenth Bell | Done | `1b8ba07`, `d3d2f44`, `63b2b7b` |
+| TN-20 | Tom's Notebook | Done | `64671da` |
+| TN-21 | Tom's Notebook | Done | `9103a13` |
+| TN-22 | Tom's Notebook | Done | `5ad41ac` |
+| TN-23 | Tom's Notebook | Done | `a9dd8e3` |
+| TN-24 | Tom's Notebook | Done | `27a5c3f`, `30ff5a6` |
+| TN-25 | Tom's Notebook | Done | `e650ccc` |
+| TN-26 | Tom's Notebook | Done | `8459b2c` |
+| TN-27 | Tom's Notebook | Done | `e2a596a` |
+| TN-28 | Tom's Notebook | Done | `cf91c79` |
+| TN-29 | Tom's Notebook | Done | `dd27d6a`, `eda432a`, `e3fcd2a` |
 
 ## Findings without a card
 

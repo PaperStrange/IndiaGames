@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "development-preview",
+  "official_release": false,
+  "game": "small-hours",
+  "version": "0.4.0",
+  "source_commit": "a41c0b1221fe8c30934fccea9e63d277d86ba2a6",
+  "build_inventory_sha256": "ca16e9474aa52e737ccba653c845f48ad721628d655d43345266ae7dbcc243e1",
+  "build_files": {
+    "README.md": "1e7a62a8f695508c327a36751d6a4bed8daeec247d62f0879cb9c55f8e562f9f",
+    "Tone.js": "e290952fa43d9a7a780182a83c6fccf44d79cb7ae2cba102ef1f2b9d98124e22",
+    "Tone.js.LICENSE.txt": "1134a6b5614278c592b6ba0168868b7080660d76ce883600e7746fa0afe5338e",
+    "content.js": "2ea61a91f1087325c4657ff3bbe5a4533c5afbb66d79ceabe4299b34199a6b3e",
+    "countdown.js": "3e0ddcdda39d715aee495a3f8c30b9d6ece4b21dc11dcee0cf2e5ba8380c84bf",
+    "game.js": "012f16ce43c79e73eeab8e3bd7c430e03b84b233b89399e6de0918ffab2944a2",
+    "icons.js": "7c05b43160356b9697665ae9cf0f0eb759441830aae030c2dfa867e28f61e2dd",
+    "index.html": "e706a70df7b6810eddb62074689223e87f0b2bea47a20c1c4eae8c52ae2bc20d",
+    "locale-catalog.json": "23de08f4fb3b73d3b8afff79f25af1c36125dda0d9461a91776b5dffd9bf8964",
+    "locales.js": "4fa94aece5283f6aa37aa180ce4e768978c057164460015eda6f678a6374eb53",
+    "messages.js": "1e0a7cfcfafd41752d95b717230a67f3005554bed56754470b0a4fb7ab910d3d",
+    "sounds.js": "63bcce356e3e04619fa4ef19e8ff1513110a1fc7a0866cef11e5693c3660a2cd",
+    "state.js": "1355f525c0fc7867ff10bcd70fb3f4211454221ae34b03bfbb55bc30bbb365cd",
+    "style.css": "f03e9d0a099665f16e689a8593f32132b09ccfd78f081a04d77a93e76a6815cd",
+    "views.js": "96360b3bde0fd2483afdd8b2e7a6918122903353093e3d1e480424e87f1319fb"
+  },
+  "build_bytes": 503448,
+  "public_path": "development/small-hours/0.4.0/"
+}

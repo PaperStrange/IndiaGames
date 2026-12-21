@@ -16,7 +16,7 @@ const out = resolve(process.env.HUB_EVIDENCE_DIR || join(tmpdir(), 'indiagames-h
 const githubRoot = 'https://github.com/PaperStrange/IndiaGames/';
 const laneIds = ['memorable', 'vivid', 'bell', 'notebook'];
 const gameIds = { memorable: 'small-hours', vivid: 'keepers-frame', bell: 'thirteenth-bell', notebook: 'toms-notebook' };
-const previewVersions = { memorable: '0.3.1', vivid: '0.3.1', bell: '0.4.0', notebook: '0.2.1' };
+const previewVersions = { memorable: '0.4.0', vivid: '0.4.0', bell: '0.5.0', notebook: '0.3.0' };
 const gameFolders = ['small-hours', 'keepers-frame', 'thirteenth-bell', 'toms-notebook'];
 const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const blob = object => execFileSync('git', ['show', object], { cwd: root, maxBuffer: 16 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -254,7 +254,8 @@ async function taskIds(page) {
 
 async function allTaskIds(page) {
   const ids = [];
-  for (let pages = 0; pages < 10; pages++) {
+  // 上限只防止无限翻页；170 个 task 每页 12 个需要 15 页
+  for (let pages = 0; pages < 100; pages++) {
     const current = await taskIds(page);
     assert.ok(current.length > 0 && current.length <= 12, 'A task page must contain 1–12 rows');
     ids.push(...current);
