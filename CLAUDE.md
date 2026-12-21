@@ -133,7 +133,7 @@ cd <slug> && npm install && npm run check
 
 ## Knowledge base
 
-The team has no human art director and no game master with experience across genres. `docs/knowledge/` is the team's own knowledge, built by continuous learning at the owner's request of 16 December 2026: `art-direction.md` (kept by `art-director`), `game-design.md` (kept by `game-master`) and `team-craft.md` (kept by the lead). `docs/knowledge/README.md` gives the card format and the evidence classes.
+The team has no human art director and no game master with experience across genres. `docs/knowledge/` is the team's own knowledge, built by continuous learning at the owner's request of 16 December 2026: `art-direction.md` (kept by `art-director`), `game-design.md` (kept by `game-master`), `play-notes.md` (kept by `game-master`: the owner's role as source and player since 20 December 2026, with the looks the owner names, the owner's weekly play notes and the owner's rule tricks by genre) and `team-craft.md` (kept by the lead). `docs/knowledge/README.md` gives the card format and the evidence classes.
 
 - A brief names the knowledge file its agent reads before working.
 - Every remark of the owner on look, feel or fun becomes a card the same day, in the owner's words. Such cards weigh most on taste.
