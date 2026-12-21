@@ -22,9 +22,9 @@ On 20 December 2026 the owner has given none of the three inputs.
 
 Proposals of the owner's game-jam chat, relayed by the lead session on 21 December 2026. They have the status of a proposal until the owner says yes to them. No row below is filled in for the owner.
 
-### The owner's part in lane 3
+### The owner's weekly outside choice
 
-Once a week the owner plays or looks at one thing they would never choose, and says what it did that their favourites do not do. It is a play note like any other: it goes into the table "Play notes" below, with "Yes" in the column "Week's outside choice". The game master writes the cards it supports the same day, as for every play note.
+The team studies looks and games from outside both the owner's taste and the owner's genres: study items 6 and 7 of `art-direction.md` and study items 7 and 8 of `game-design.md`. The owner's part in those studies: once a week the owner plays or looks at one thing they would never choose, and says what it did that their favourites do not do. It is a play note like any other: it goes into the table "Play notes" below, with "Yes" in the column "Week's outside choice". The game master writes the cards it supports the same day, as for every play note.
 
 ### The owner's yes or no to the four starting points
 
