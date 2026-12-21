@@ -1,6 +1,8 @@
-# Checkpoint — 21 December 2026, 01:00 UTC
+# Checkpoint — 21 December 2026, 08:15 UTC
 
-Written by the routine-queue lead, a sub-session on Opus created on 20 December 2026 by the project's lead session at the owner's instruction. Usage at this time: 0% of the 5-hour window (it resets at 05:50 UTC) and 61% of the weekly figure. The next run of the routine queue starts at 05:55 UTC.
+Written by the routine-queue lead, a sub-session on Opus created on 20 December 2026 by the project's lead session at the owner's instruction. The 5-hour window resets at 10:50 UTC; the weekly figure stands at 63%. The next run of the routine queue starts at 10:55 UTC.
+
+The owner, 21 December 2026: "Merge pr #50, #51 and ensure there is no open pr left."
 
 ## The owner's words that govern this work
 
@@ -16,11 +18,11 @@ Written by the routine-queue lead, a sub-session on Opus created on 20 December 
 
 | Branch | Remote commit | State |
 |---|---|---|
-| `main` | `a2c0a24` | Holds pull requests #44 to #46, #48 and #49 (the starter with one or two players at one device). |
+| `main` | `cad4d0d` | Holds pull requests #44 to #46 and #48 to #51. #50 (the owner's role, the play list, cards G-9 to G-12 and A-13 to A-18) and #51 (Small Hours 0.4.0, Keeper's Frame 0.4.0, The Thirteenth Bell 0.5.0, Tom's Notebook 0.3.0) merged on 21 December 2026 and were read back from the Pages address: 70 of 70 changed files match, and each new version loads and answers one opening action. |
 | `with-interest` (mirrored on `ccr-b5f9f96b-8jmijd`) | the commit that holds this file | The borrow rule with the frame repair, the designer's tuning values and the feel pass. |
-| `release/polish-sprint-2026-12-20` | `daf920c` | Draft pull request #51: Small Hours 0.4.0, Keeper's Frame 0.4.0, The Thirteenth Bell 0.5.0 and Tom's Notebook 0.3.0 with their manifests, cards, handovers and dashboard data. Two review rounds, the second "ready"; CI passes. Waits on the owner's merge. |
-| `plan/owner-role-knowledge-2026-12-20` | `2bb0ecd` | Draft pull request #50: `docs/knowledge/play-notes.md` (the owner's role, its tests, the play list), cards G-9 to G-12, A-13 to A-18. Two review rounds, the second "ready"; CI passes. Waits on the owner's merge. Its row in `docs/knowledge/README.md` follows #47. |
-| `plan/swarm-layer-2026-12-17` | `6305a2d` | Draft pull request #47, from another session of the owner. |
+| `plan/owner-role-followup-2026-12-21` | see `git log` | "What is open" in `CLAUDE.md` at the state of 21 December, and the follow-up of the owner's role in `docs/knowledge/play-notes.md`; review and pull request to follow. |
+| `plan/swarm-layer-2026-12-17` | `6305a2d` | Draft pull request #47, from another session of the owner, open with review findings; the lead session has asked the owner how to proceed. |
+| `release/locale-device-contract-2026-11-06` | `f2a90c2` | Pull request #17, closed without a merge at the owner's instruction of 21 December; the branch stays. |
 | `memorable-moments-game` | `a41c0b1` | Small Hours with every kept card, version 0.4.0. |
 | `vivid-2.5d-photo-game` | `e23ca57` | Keeper's Frame with every kept card, version 0.4.0. KF-48 is repaired in part; KF-49 waits on a fluent reader. |
 | `the-thirteenth-bell` | `9e87e12` | The Thirteenth Bell with every kept card, version 0.5.0. |
@@ -47,7 +49,7 @@ Written by the routine-queue lead, a sub-session on Opus created on 20 December 
 ## Next steps, in order
 
 1. **The owner plays** the page and answers two questions: is the borrow verb worth building on, and is it fun.
-2. **The owner merges pull requests #50 and #51**, and looks, listens and tries on a phone by the list in #51's description. After each merge: read the deployed files back from the Pages address and post the result in the pull request.
+2. **The owner looks, listens and tries on a phone** by the list in the description of pull request #51, and answers yes or no to the look of each of the four starting points in `docs/knowledge/play-notes.md`.
 3. **The owner plays the play list** in `docs/knowledge/play-notes.md` and gives three sentences per game, names five looks loved and three disliked, and one rule trick per genre.
 4. **After pull request #47 merges**: team-craft cards for the lessons of 20 December, `/pr-review` named in the ship routine, a check in `/playtest` of the one enabled forward control at 390 × 844 and 1280 × 800, and the `play-notes.md` row in `docs/knowledge/README.md`.
 5. **Tuning after the owner's play.** The designer's rule in `DESIGN.md` names the next change: the mote score during a loan goes from × 2 to × 1.5. `DESIGN.md` Must item 4 then takes the loan time in force.
