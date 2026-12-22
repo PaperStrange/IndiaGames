@@ -71,8 +71,8 @@ A look file states at most five inks. Words sit on the pairs of the column "Word
 |---|---|---|---|---|---|
 | 2 | `#fff1d6` on `#c42b1e` 5.07 | `#1b0605` on `#c42b1e` 3.45 | The danger is the only filled shape. | The coil and the fold | The line is 5 units wide in a picture 360 units high, and player two reaches 1.81 in the model of the far view: the line gets wider. The red ground keeps the look clear of the closed direction "a white sheet with black ink" (A-3). |
 | 3 | `#f59a0c` 9.11, `#cff3ff` 17.16 and `#fff1c4` 17.84 on `#07070b` | `#e8294a` on `#07070b`: 4.64, kept for the danger | At the meeting the leads vanish and one hole of plain light is left. | The rose and the kite | Eight inks come down to five. Player one reaches 1.81 in the model of the far view. The walking light is the stance that keeps this look apart from Leaded Glass of The Thirteenth Bell (A-22). |
-| 7 | `#ffffff` on `#0c0c0c`, both ways round, 19.56; `#0c0c0c` on `#ffd21a` 13.49 | `#ffffff` on `#ffd21a` 1.45; `#f0b800` on `#ffd21a` 1.25 | No line is level. | The two tips | Each slab holds its own angle. White on yellow always carries a black edge. The figures, the letters and the layout are the team's own (A-17). |
-| 8 | `#fff0c2` 15.03, `#b9f5dc` 13.94 and `#ff7a59` 6.65 on `#101a3a` | `#4c5680` on `#101a3a` 2.40 | At the meeting every light goes on. | The hand bell and the umbrella | Every numeral is cream: coral reaches 2.95 in the model of the far view and cream 5.84. The five inks hold exactly, with no colour between them. |
+| 7 | `#ffffff` on `#0c0c0c`, both ways round, 19.56; `#0c0c0c` on `#ffd21a` 13.49 | `#ffffff` on `#ffd21a` 1.45; `#f0b800` on `#ffd21a` 1.25 | No line is level. | The two tips | Each slab holds its own angle. A white shape on yellow always carries a black edge. A black object carries a white outline, which shows it where it crosses black. The figures, the letters and the layout are the team's own (A-17). |
+| 8 | `#fff0c2` 15.03, `#b9f5dc` 13.94 and `#ff7a59` 6.65 on `#101a3a`; `#fff0c2` on `#4c5680` 6.27, for a button that is not chosen | `#4c5680` on `#101a3a` 2.40 | At the meeting every light goes on. | The hand bell and the umbrella | Every numeral is cream: coral reaches 2.95 in the model of the far view and cream 5.84. The five inks hold exactly, with no colour between them. |
 | 9 | `#eadfc8` on `#050505` 15.42 | `#9a8c74` on `#050505` 6.19, for light in a room; `#ff3347` on `#050505` 5.65, kept for the danger | One red slit in a picture with no other colour. | The two figures | The light in a room is a gradient under grain, which gives 66 colours above 0.3% of the picture. Player two reaches 2.06 in the model of the far view. |
 
 State and ground colour (card A-18): in Slant the ground is `#ffd21a`, with a white burst behind the players when they meet, and the words sit on black and white slabs cut into the upper edge.
@@ -86,7 +86,29 @@ Slant (7) and House lights (8) are the two looks to build first, by the lead's d
 - Phaser 4 carries both with flat shapes and small textures.
 - One is loud and bright and the other dark and calm, so a surprise theme finds two different starting points.
 
-## Measured values
+## The two look files
+
+Both looks are files of the game starter: `templates/game-starter/src/looks/slant.js` and `templates/game-starter/src/looks/house-lights.js`. `templates/game-starter/src/look.js` describes the parts of a look. In the starter's folder, `npm run dev` serves the game, and `?look=slant` or `?look=house-lights` at the end of the address opens it in that look. The starter uses its own look `plain` until the owner picks one for a game; then `GAME_LOOK_ID` in `src/looks/index.js` names the pick.
+
+How each stance is built:
+
+- **Slant**: each player is the tip of a slab that follows them from their own side. When the players come closer than 260 pixels of the 1280 × 720 picture, a white burst opens behind them. Texts sit on tilted plates. A chosen button and the others tilt in opposite directions, as the two slabs do. The things to collect and the dangers are black with a white outline, and their shapes tell them apart: a small diamond and a larger square with eyes.
+- **House lights**: the stage is a board of 16 × 9 cells. The cells that a player can reach within two steps light up in that player's colour. A cell goes dark under a player, a thing to collect or a danger, so each of them stands in the dark. When the players come closer than 110 pixels, every light goes on for at least one second. The cells behind the scores and behind the bottom line stay dark, and the scores need no plate.
+- **Reduced motion**: the slabs and the lit cells still follow the players. The burst keeps its size, the slabs of the title screen stand in their place from the start, and the footlights stand still.
+
+Agent measurement, 22 December 2026, headless Chromium with software rendering, `npm run check:look -- slant house-lights`, on every screen in en, ja and zh-Hans. Each value is the lowest that was read; the outlines give the largest overlap.
+
+| Look | Texts | Player one | Player two | Things to collect | Dangers | Overlap of the outlines |
+|---|---|---|---|---|---|---|
+| Limit | 4.5 | 3 | 3 | 3 | 3 | 0.6 or less |
+| Slant | 13.39 | 9.38 | 3.37 | 10.77 | 10.77 | 0.46 |
+| House lights | 6.27 | 6.65 | 4.37 | 15.03 | 15.03 | 0.47 |
+
+- The lowest value of player two is read in the moment after a hit, when the starter draws a player at half opacity.
+- Whole rounds by two bots with the seeds 1, 2 and 3 end with the same scores in `plain`, in Slant and in House lights.
+- Nobody has looked at either look in the game. The values say that it can be read; whether it is good is for the owner's eye.
+
+## Measured values of the samples
 
 Agent measurement, 22 December 2026, headless Chromium with software rendering, `look-options/index.html` at commit `90b485d` of the branch above, with `floors.mjs`, `measure.mjs` and `distance.mjs`. A physical graphics card, a phone in a hand, a projector and an LED wall are untested.
 

@@ -3,6 +3,7 @@
 // 写法的说明在 src/look.js，这个 look 的来历在 docs/jam-readiness-2026-12-22/LOOK.md（编号 7）。
 //
 // 白色与黄色的对比度只有 1.45，所以白色的形状都带黑边，文字都有自己的底板。
+// 场地上的小对象是黑色的，它们的 edge 是白色，经过黑色的长板时靠这一圈看出来。
 import { prefersReducedMotion } from '../motion.js';
 
 const SIZE = 100;
@@ -135,9 +136,10 @@ export const slant = {
     main: { ink: 'white', plate: 'black', fontStyle: 'italic bold', angle: -1.5 },
     quiet: { ink: 'black', plate: 'yellow', fontStyle: 'bold', angle: -1 },
     gain: { ink: 'black', plate: 'white', fontStyle: 'italic 900', angle: -1.5 },
-    loss: { ink: 'yellow', plate: 'black', fontStyle: 'italic 900', angle: -3 },
+    loss: { ink: 'yellow', plate: 'black', fontStyle: 'italic bold', angle: -1.5 },
+    // 选中的按钮与其余的按钮向相反的方向倾斜，与两条长板一样
     chosen: { ink: 'white', plate: 'black', fontStyle: 'italic bold', angle: -1.5 },
-    other: { ink: 'black', plate: 'white', fontStyle: 'italic bold', angle: -1.5 },
+    other: { ink: 'black', plate: 'white', fontStyle: 'italic bold', angle: 1.5 },
   },
 
   figure: { width: SIZE, height: SIZE, centre: { x: CENTRE, y: CENTRE } },
