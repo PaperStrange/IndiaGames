@@ -113,7 +113,7 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
 
   const screens = {
     title: async () => {},
-    // 每一种图形都在场地上的时候才按音量键，这样每一种图形的次序都与音量的那一行比较过
+    // FIELD_TEXTURES 的每一种图形都在场地上的时候才按音量键，这样它们的次序都与音量的那一行比较过
     play: async () => {
       await startRound(page, stepper);
       const showsEach = (textures) => {

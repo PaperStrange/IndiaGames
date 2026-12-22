@@ -1634,15 +1634,16 @@ try {
   await waitForScene(touchPage, 'play');
   passed(`${DEFAULT_IS_SOLO ? 'a tap starts' : 'a tap on each side starts'} a round`);
 
-  // 动作键有作用之后才点按静音控件、按住手指，这样它们误触发的动作会留在 actCount 里
+  // 每个玩家的动作键都有作用之后才点按静音控件、按住手指，这样它们误触发的动作会留在 actCount 里。
+  // 两个玩家时静音控件在玩家 2 的那一半，所以比较的是全部玩家
+  const readActCounts = async () => (await readRound(touchPage)).players.map((player) => player.actCount);
   await waitForMuteTexture(touchPage, 'play', 'sound-off');
-  await waitForActReady(touchPage);
-  const beforeMuteTap = await readRound(touchPage);
+  for (const index of (await readActCounts()).keys()) await waitForActReady(touchPage, index);
+  const actCountsBeforeMute = await readActCounts();
   const playMute = await readControlCenter(touchPage, 'play', 'muteControl');
   await tap(playMute.x, playMute.y);
   await waitForMuteTexture(touchPage, 'play', 'sound-on');
-  const afterMuteTap = await readRound(touchPage);
-  assert.equal(afterMuteTap.players[0].actCount, beforeMuteTap.players[0].actCount, `a tap on the mute control does not ${ACT}`);
+  assert.deepEqual(await readActCounts(), actCountsBeforeMute, `a tap on the mute control does not ${ACT}`);
   passed('a tap on the mute control turns the sound off on the title screen and back on during play');
 
   const [beforeSteer] = (await readRound(touchPage)).players;
@@ -1653,7 +1654,7 @@ try {
   await waitForTravel(touchPage, 'a held finger', beforeSteer.x, steerPlace.side);
   const [afterSteer] = (await readRound(touchPage)).players;
   assert.ok((afterSteer.x - beforeSteer.x) * steerPlace.side > SMALLEST_TRAVEL, 'a held finger steers player 1 toward it');
-  assert.equal(afterSteer.actCount, beforeSteer.actCount, `a held finger does not ${ACT}`);
+  assert.deepEqual(await readActCounts(), actCountsBeforeMute, `a held finger does not ${ACT}`);
   passed(`a held finger steers without a ${ACT}`);
 
   await waitForActReady(touchPage);
