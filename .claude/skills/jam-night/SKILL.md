@@ -1,0 +1,27 @@
+---
+name: jam-night
+description: Run the night list while the owner rests. Work that a command can judge, one narrow brief after another, each committed once its check passes, inside the usage budget, ending in a morning record for the owner. Use when the owner says "good night" or "run the night list", or leaves for a rest during a jam or a rehearsal.
+---
+
+# Jam night
+
+Input: a game (slug or name), the hour the owner returns, and anything the owner wants left untouched.
+
+You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. The usage budget is in `docs/ggj-2027/SWARM.md`.
+
+1. **Before the owner leaves.** The build passes `npm run check` and is committed and pushed. Ask the owner for the hour of return, and take the usage reading ("The reading" in `docs/ggj-2027/SWARM.md`). Read the weekly stop values at the head of `<slug>/WAVES.md`. Where the file or a value is missing, ask the owner for the values now. The night starts once the owner has given them, and in step 2 `producer` enters them, opening the file from `templates/game-starter/WAVES.md` on `main` where the game has none.
+2. **List.** Launch `producer` with the game folder, the reading and the owner's words. It writes the night list in `<slug>/WAVES.md`: at most five items, and where the usage figures come from the owner only, the number that step 4 gives for the reading, each with its agent, its files, the command that judges it and its tier. Commit and push `WAVES.md` before the first item starts, because `scripts/export-development.sh` refuses a game folder with an uncommitted change. The list holds work of these kinds:
+   - unit tests for rules that exist, and repairs of defects that a test reproduces;
+   - bot runs with their tables, and tuning inside the ranges that `DESIGN.md` names;
+   - text completeness in en, ja and zh-Hans, and overflow at the playtester's viewports;
+   - touch, keyboard focus, reduced motion and frame checks;
+   - a cold play by `playtester`;
+   - an export into a new folder under `.scratch/`, played from a sub-path.
+
+   A new mechanic, a change to the verb, a look decision, the sound mix, a cut, and every step that publishes wait for the owner.
+3. **Run the items one after another.** For each item: launch its agent with a narrow brief and the model of its tier, then run the command that the list names for the item, and `npm run check`. When both pass, commit and push. When either fails, give the failure to the same agent once. When it fails again, the agent restores its files to the content of the last commit by editing them and removes the files it created, and the item is recorded as open. The next item starts once `git status --short` lists no file other than `<slug>/WAVES.md` and `npm run check` passes. Otherwise the night ends there, and the morning record names the state of the folder. A cold play and an export change no tracked file: their results stay under `.scratch/`, and the morning record states what was found, with the path and the label automated demo QA.
+4. **Budget of the night.** Before each item, take the reading. An item starts at a 5-hour reading of 75% or below and while both weekly figures are under the owner's stop values. Otherwise the list ends and the remaining items are recorded as open. Where the figures come from the owner only, the reading of step 1 sets the whole night: three items at a 5-hour reading of 50% or below, two at 60% or below, one at 70% or below, and none above 70%. This counts five percentage points for the list and ten for each item with its repair, so that every launch stands at 75% or below and the night ends under 88%. The number of items also fits under both weekly stop values.
+5. **Morning record.** It stands under "Morning record" in `<slug>/WAVES.md`: each item with its commit or its open state, the readings, and the two or three things that wait for the owner's hands, eyes and ears. `producer` writes it when the reading allows a launch, and the lead writes it when the reading allows none. Commit it and push it.
+6. **When the owner returns.** Give the owner the morning record, the playable link and the opening question of the day.
+
+Everything the night produced is automated demo QA by agents. The owner reviews all of it before the next wave.
