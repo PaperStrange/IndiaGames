@@ -20,7 +20,7 @@ export const PLAYER_TEXTURES = [
 ];
 
 // 画在每只手下面的键的 texture，按玩家用来开始的输入方式与玩家编号排列
-export const KEY_HINT_TEXTURES = { keys: ['key-space', 'key-enter'], touch: ['key-touch', 'key-touch'] };
+export const KEY_HINT_TEXTURES = { keys: ['key-space', 'key-enter'], touch: ['key-touch', 'key-touch'], pad: ['key-pad', 'key-pad'] };
 
 // potato 爆开时的 texture
 export const BURST_TEXTURE = 'potato-burst';
@@ -129,6 +129,13 @@ function performAct(index) {
   window.game.scene.getScene('play').press(index);
 }
 
+// pressPad(sceneKey, padIndex, buttonIndex) 调用这个 scene 回答 gamepad 按钮的函数（controls.js 的 onPadPress）。
+// 编号从 0 开始。Phaser 读取一个真实的 gamepad 的那一段不在里面，由人用真实的 gamepad 检查
+function pressPad(sceneKey, padIndex, buttonIndex) {
+  if (!window.game.scene.isActive(sceneKey)) throw new Error(`the ${sceneKey} scene is not active`);
+  window.game.scene.getScene(sceneKey).pressPad(padIndex, buttonIndex);
+}
+
 // listFigures() 返回此刻画在场地上的 Phaser 对象，文字不在里面：
 //   players  按玩家编号排列的手
 //   others   其余会移动或者很快消失的图形。potato 是价格的底色，所以它不在里面
@@ -138,7 +145,7 @@ function listFigures() {
   return { players: play.hands, others: [...play.refusalMarks, ...play.keyHints, ...coins].filter(({ visible }) => visible) };
 }
 
-const PAGE_FUNCTIONS = [describeRound, describeEffects, canTradeUntil, describePicture, performAct, listFigures];
+const PAGE_FUNCTIONS = [describeRound, describeEffects, canTradeUntil, describePicture, performAct, pressPad, listFigures];
 
 // 在 page.goto 之前调用
 export const installGameReader = (page) => page.addInitScript(PAGE_FUNCTIONS.map((pageFunction) => `window.${pageFunction.name} = ${pageFunction};`).join('\n'));

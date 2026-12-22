@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { addButton, addGround, addPlayerMark, addText, showChoice, SIZES } from '../art.js';
-import { addMuteControl, addVolumeKeys, makeTouchTarget, onKeyPress, PLAYER_KEY_LABELS, sideOfPointer } from '../controls.js';
+import { addMuteControl, addVolumeKeys, makeTouchTarget, onKeyPress, onPadPress, PLAYER_KEY_LABELS, sideOfPointer } from '../controls.js';
 import { happen } from '../feel.js';
 import { currentLocale, switchToNextLocale, t } from '../i18n.js';
 import { LOCALE_NAMES } from '../locales.js';
@@ -63,10 +63,9 @@ export class TitleScene extends Phaser.Scene {
       if (currentlyOver.length === 0) this.pressStart(sideOfPointer(pointer), pointer.wasTouch ? 'touch' : 'keys');
     });
     // gamepad 的按钮没有 DOM 事件，所以在这里调用 startAudio。浏览器不把按钮算作手势时，声音从下一次按键或点按开始。
-    // 0 号 gamepad 属于玩家 1，1 号属于玩家 2
-    this.input.gamepad.on('down', (pad) => {
+    this.pressPad = onPadPress(this, (index) => {
       startAudio();
-      this.pressStart(pad.index, 'pad');
+      this.pressStart(index, 'pad');
     });
   }
 
@@ -82,8 +81,7 @@ export class TitleScene extends Phaser.Scene {
   // 玩家 index 按下了开始。两个玩家都按下的那一刻，一局开始
   pressStart(index, input) {
     if (this.starting) return;
-    const seat = this.seats[index];
-    if (seat === undefined || seat.ready) return;
+    if (this.seats[index].ready) return;
     this.seats[index] = { ready: true, input };
     if (this.seats.every(({ ready }) => ready)) {
       this.startRound();

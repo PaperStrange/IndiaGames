@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { addGround, addPlayerMark, addText, KEY_TEXTURES, PALETTE, PLAYER_LOOKS } from '../art.js';
-import { addMuteControl, addVolumeKeys, CONTROL_POSITIONS, makeTouchTarget, onCodePress, onKeyPress, PLAYER_CODES, sideOfPointer } from '../controls.js';
+import { addMuteControl, addVolumeKeys, CONTROL_POSITIONS, makeTouchTarget, onCodePress, onKeyPress, onPadPress, PLAYER_CODES, sideOfPointer } from '../controls.js';
 import { addShreds, happen } from '../feel.js';
 import { prefersReducedMotion } from '../motion.js';
 import { advanceRound, createRoundState, potatoRadius, pressKey, priceHeat, priceStep, roundResult, writtenPrice } from '../rules.js';
@@ -81,10 +81,7 @@ export class PlayScene extends Phaser.Scene {
     this.input.on('pointerdown', (pointer, currentlyOver) => {
       if (currentlyOver.length === 0) this.press(sideOfPointer(pointer));
     });
-    // gamepad 的 0 号按钮是 A（Xbox）或 ×（PlayStation）。0 号 gamepad 属于玩家 1，1 号属于玩家 2
-    this.input.gamepad.on('down', (pad, button) => {
-      if (button.index === 0 && pad.index < PLAYER_CODES.length) this.press(pad.index);
-    });
+    this.pressPad = onPadPress(this, (index) => this.press(index));
   }
 
   potatoScale() {
@@ -98,7 +95,6 @@ export class PlayScene extends Phaser.Scene {
   }
 
   update(time, delta) {
-    if (this.state.endReason !== null) return;
     const { round, happenings } = advanceRound(this.state, delta / 1000, TUNING, this.random);
     this.state = round;
     for (const id of happenings) {

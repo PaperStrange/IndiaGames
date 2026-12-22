@@ -86,6 +86,15 @@ async function checkRound(browser, seed) {
   await step(6);
   assert.ok((await readRound(page)).secondsLeft < paused.secondsLeft, 'the round clock goes on after the pause');
 
+  // gamepad 的别的按钮让这一局保持暂停，A 让它继续
+  await page.keyboard.press('KeyP');
+  await waitForScene('pause');
+  await page.evaluate(() => window.pressPad('pause', 0, 1));
+  await step(6);
+  assert.ok(await isSceneActive(page, 'pause'), 'button 1 of gamepad 1 keeps the round paused');
+  await page.evaluate(() => window.pressPad('pause', 0, 0));
+  await waitForScene('play');
+
   await playToEnd(page, step);
   const result = await readResult(page);
   assert.equal(sum(coinsOf(result)), allCoins, 'the result holds every coin');

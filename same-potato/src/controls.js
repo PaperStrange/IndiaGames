@@ -2,6 +2,7 @@ import * as Phaser from 'phaser';
 import { addText, SIZES } from './art.js';
 import { happen } from './feel.js';
 import { t } from './i18n.js';
+import { playerOfPadButton } from './pads.js';
 import { changeVolume, HIGHEST_VOLUME_LEVEL, isMuted, toggleMuted } from './sounds.js';
 import { TUNING } from './tuning.js';
 
@@ -53,6 +54,32 @@ export function onCodePress(scene, code, action) {
     event.stopPropagation();
     if (!event.repeat) action(event);
   });
+}
+
+// gamepad 的动作按钮按下一次，action(玩家编号) 执行一次。哪个按钮属于哪个玩家见 src/pads.js。
+// 返回的函数接收 gamepad 与按钮的编号，回答这一次按下；浏览器检查也调用它
+export function onPadPress(scene, action) {
+  const { gamepad } = scene.input;
+  const pressPad = (padIndex, buttonIndex) => {
+    const player = playerOfPadButton(padIndex, buttonIndex);
+    if (player !== null) action(player);
+  };
+  const answerDown = (pad, button) => pressPad(pad.index, button.index);
+  gamepad.on(Phaser.Input.Gamepad.Events.BUTTON_DOWN, answerDown);
+  // 浏览器在玩家第一次按下按钮的时候才让页面看到这个 gamepad。Phaser 那时把按钮记为已经按着，没有 down 事件
+  gamepad.on(Phaser.Input.Gamepad.Events.CONNECTED, (pad) => {
+    for (const button of pad.buttons) if (button.pressed) answerDown(pad, button);
+  });
+  // scene 暂停时 Phaser 停止读取 gamepad。继续的那一刻先读取一次，暂停期间按下的按钮因此不算新的按下
+  const readHeldButtons = () => {
+    if (!gamepad.enabled) return;
+    gamepad.off(Phaser.Input.Gamepad.Events.BUTTON_DOWN, answerDown);
+    gamepad.refreshPads();
+    gamepad.on(Phaser.Input.Gamepad.Events.BUTTON_DOWN, answerDown);
+  };
+  scene.events.on(Phaser.Scenes.Events.RESUME, readHeldButtons);
+  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.RESUME, readHeldButtons));
+  return pressPad;
 }
 
 // 把 gameObject 变成可以点按的控件。hit area 以 gameObject 为中心，宽和高都不小于 SIZES.touchTarget
