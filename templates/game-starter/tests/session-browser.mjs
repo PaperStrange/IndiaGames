@@ -16,6 +16,8 @@ import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, createKeyHolder, isSceneActiv
 import { describeMeasures, readMeasures } from './session-measures.mjs';
 
 const BUSY_MILLISECONDS = 150;
+// 浏览器给出的帧时间是这一帧计划开始的时刻，它最多比忙碌结束的时刻早一帧（每秒 60 帧时不到 17 毫秒）
+const SHORTEST_GAP_MILLISECONDS = BUSY_MILLISECONDS - 17;
 const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60);
 // 这段时间里没有开始下载，就说明 0 键没有保存任何文件
 const NO_DOWNLOAD_MILLISECONDS = 1000;
@@ -119,7 +121,7 @@ try {
   assert.equal(measures.restarts.length, 1, 'M6: one round started after a result');
   assert.equal(measures.isRunning, true, 'the second round was still running');
   assert.deepEqual(secondRound.players.map((player) => player.acts), CHECKED_KEYS.map(() => 1), 'M3: the actions of the last round');
-  assert.ok(measures.longestGapMilliseconds >= BUSY_MILLISECONDS, `M11: the longest gap is at least ${BUSY_MILLISECONDS} ms (${measures.longestGapMilliseconds} ms)`);
+  assert.ok(measures.longestGapMilliseconds >= SHORTEST_GAP_MILLISECONDS, `M11: the longest gap is at least ${SHORTEST_GAP_MILLISECONDS} ms (${measures.longestGapMilliseconds} ms)`);
   assert.deepEqual(new Set(measures.mostKeys.codes), new Set(heldTogether), 'M12: the most keys held at once');
   assert.deepEqual(measures.errors, [], 'the session had no page error');
   passed(`the key 0 saves a log that agrees with the ${acts.join(' and ')} action presses, the result "${reason}", the restart by ${CHECKED_KEYS.at(-1).act} and the ${heldTogether.length} keys held at once`);
