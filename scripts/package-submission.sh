@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# 为 jam 的上传准备文件：先调用 export-development.sh 得到 development export，再打包。
+# 写出 <output-root>/submission/<game-id>-<version>/，里面有：
+#   <game-id>-<version>-build.zip      export 的全部文件，index.html 在 zip 的最上层
+#   <game-id>-<version>-source.zip     游戏目录在 HEAD 中的文件
+#   <game-id>-<version>.json           export 的 build manifest
+#   SHA256SUMS                         以上三个文件的 sha256
+# 用法: scripts/package-submission.sh <game-folder> <game-id> <output-root>
+#   例: scripts/package-submission.sh ./lantern-on-loan lantern-on-loan .scratch/submission-kit
+set -euo pipefail
+
+scripts_folder="$(cd "$(dirname "$0")" && pwd)"
+usage="usage: scripts/package-submission.sh <game-folder> <game-id> <output-root>"
+source_folder="${1:?$usage}"
+game_id="${2:?$usage}"
+mkdir -p "${3:?$usage}"
+output_root="$(cd "$3" && pwd)"
+
+version="$(git -C "$source_folder" show HEAD:./package.json | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")"
+source_commit="$(git -C "$source_folder" rev-parse HEAD)"
+package_name="$game_id-$version"
+submission_folder="$output_root/submission/$package_name"
+
+if [[ -e "$submission_folder" ]]; then
+  echo "$submission_folder exists: choose a new output root" >&2
+  exit 1
+fi
+
+"$scripts_folder/export-development.sh" "$source_folder" "$game_id" "$output_root"
+
+# export 运行期间如果有新的 commit，export 与 source archive 会来自不同的 commit
+if [[ "$(git -C "$source_folder" rev-parse HEAD)" != "$source_commit" ]]; then
+  echo "HEAD of $source_folder moved during the export: run the packaging again" >&2
+  exit 1
+fi
+
+mkdir -p "$submission_folder"
+(cd "$output_root/development/$game_id/$version" && zip -q -X -r "$submission_folder/$package_name-build.zip" .)
+git -C "$source_folder" archive --format=zip --prefix="$package_name-source/" \
+  --output="$submission_folder/$package_name-source.zip" "$source_commit"
+cp "$output_root/$package_name.json" "$submission_folder/"
+(cd "$submission_folder" && sha256sum "$package_name-build.zip" "$package_name-source.zip" "$package_name.json" > SHA256SUMS)
+
+echo "Submission package: $submission_folder"
+echo "The build needs a web server: index.html shows no game when it is opened by a double click."
+echo "The owner uploads and submits."
