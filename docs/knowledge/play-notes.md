@@ -67,7 +67,7 @@ Proposed with the role. Each test is read at the point it names.
 
 ## Looks the owner named
 
-The rows of 22 December 2026 are the owner's answers to options that the game-jam chat wrote. The owner saw a sketch and one line of description for each option, and no picture of any work. Works that the owner names as loved or disliked get rows of their own when the owner names them.
+The rows of 22 December 2026 are the owner's answers to options that the game-jam chat wrote. For the four starting points the owner saw a sketch and one line of description each, and no picture of the works; the look families were shown as sketches. Works that the owner names as loved or disliked get rows of their own when the owner names them.
 
 | Date | Thing named | The owner's answer | The owner's words | Card |
 |---|---|---|---|---|
@@ -104,7 +104,7 @@ The column "Week's outside choice" holds "Yes" for the one thing of the week tha
 
 ## Rule tricks by genre
 
-Owner's direction, 22 December 2026: "c for S (the day and night could represent different playing mode like creator and simulated store operation), a for R, d for J (rouge-like with a well designed progression and finincial system)". S is sandbox, R is RTS, J is JRPG. The game-jam chat wrote the lettered options; the owner saw a sketch and one line of description for each option, and no picture of any work. The column "Jam-size reading" is the game master's, a hypothesis until a person plays.
+Owner's direction, 22 December 2026: "c for S (the day and night could represent different playing mode like creator and simulated store operation), a for R, d for J (rouge-like with a well designed progression and finincial system)". S is sandbox, R is RTS, J is JRPG. The game-jam chat wrote the lettered options. The column "Jam-size reading" is the game master's, a hypothesis until a person plays.
 
 | Date | Genre | Option the owner picked | The owner's words beside it | Jam-size reading | Card |
 |---|---|---|---|---|---|
