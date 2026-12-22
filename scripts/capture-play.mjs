@@ -1,11 +1,14 @@
-// 从真实进行的一局里截图，并从一张截图裁出封面。游戏由 Playwright 用真实的键盘事件操作。
+// 从真实进行的一局里截图或录下短片，并从一张截图裁出封面。游戏由 Playwright 用真实的键盘事件操作。
 // 截图来自 scripts/package-submission.sh 写出的 build zip：解压、由本地 server 提供、玩到结果画面。
-// 这个 script 只写出图片，图片好不好由 owner 判断。
+// 这个 script 只写出图片和短片，它们好不好由 owner 判断。
 //
 //   node scripts/capture-play.mjs play <game-folder> <submission-folder> [--mode duo] [--locale en] [--every 3] [--player <module>]
 //     写出 <submission-folder>/captures/：标题、每隔 every 秒一张、结果画面、cover.png 与 captures.json
 //   node scripts/capture-play.mjs cover <game-folder> <capture.png> <cover.png> [--size 1260x1000]
 //     从 owner 选出的一张截图裁出封面
+//   node scripts/capture-play.mjs clip <game-folder> <build-folder> <clip.mp4> [--mode duo] [--locale en] [--from 3] [--seconds 10] [--player <module>]
+//     从一局的第 from 秒开始，录下 seconds 秒没有声音的 MP4，并列出这段时间里画面上的每一条文字
+//     build-folder 是 npm run build 写出的 dist/；需要系统里的 ffmpeg，带有 libx264
 //
 // 游戏要保留 templates/game-starter 的 scene key（title、play、over）、src/modes.js 与 window.game。
 // --player 指定一个 module，它的 default export 是 async takeTurn(page, mode)，在一局结束之前被反复调用；
@@ -26,6 +29,9 @@ const TURN_MILLISECONDS = 350;
 const ACTION_CHANCE = 0.3;
 const LONGEST_ROUND_SECONDS = 600;
 const RESULT_SETTLE_MILLISECONDS = 1000;
+// 录像比短片长一点，ffmpeg 再裁到准确的长度
+const CLIP_MARGIN_SECONDS = 1;
+const CLIP_FRAMES_PER_SECOND = 30;
 
 const WASD_KEYS = { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', action: 'Space' };
 const ARROW_KEYS = { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight' };
@@ -86,6 +92,113 @@ function stopOnPageErrors(page) {
   });
 }
 
+function readSeconds(options, name) {
+  const seconds = Number(options[name]);
+  if (!(seconds > 0)) throw new Error(`--${name} is a number of seconds above 0, received ${options[name]}`);
+  return seconds;
+}
+
+async function readPlayOptions(gameFolder, options) {
+  const { OFFERED_MODES } = await import(pathToFileURL(join(gameFolder, 'src/modes.js')).href);
+  const mode = options.mode ?? (OFFERED_MODES.includes('duo') ? 'duo' : OFFERED_MODES[0]);
+  if (!OFFERED_MODES.includes(mode)) throw new Error(`the game offers ${OFFERED_MODES.join(', ')}, received ${mode}`);
+  const takeTurn = options.player ? (await import(pathToFileURL(resolve(options.player)).href)).default : takeRandomTurn;
+  return { offeredModes: OFFERED_MODES, mode, takeTurn };
+}
+
+async function serveBuild(gameFolder, buildFolder) {
+  const { preview } = await importFromGame(gameFolder, 'vite');
+  return preview({
+    root: buildFolder,
+    configFile: false,
+    logLevel: 'error',
+    build: { outDir: '.' },
+    preview: { host: '127.0.0.1', port: 8230 },
+  });
+}
+
+const waitForScene = (page, key) => page.waitForFunction((sceneKey) => window.game?.scene.isActive(sceneKey), key);
+const isPlaying = (page) => page.evaluate(() => window.game.scene.isActive('play'));
+
+async function openTitle(page, server, locale) {
+  await page.goto(`${server.resolvedUrls.local[0]}?lang=${locale}`);
+  await waitForScene(page, 'title');
+  await page.waitForTimeout(RESULT_SETTLE_MILLISECONDS);
+}
+
+async function startRound(page, offeredModes, mode) {
+  if (offeredModes.length > 1) await page.keyboard.press(`Digit${offeredModes.indexOf(mode) + 1}`);
+  await page.keyboard.press('Space');
+  await waitForScene(page, 'play');
+}
+
+// 每画出一帧，就记下正在运行的 scene 里每一条可见的文字；Container 与 Layer 的子对象在它们的 list 里
+const collectTextsOnEveryFrame = (page) =>
+  page.evaluate(() => {
+    const textsOf = (gameObject) => {
+      if (!gameObject.visible || gameObject.alpha === 0) return [];
+      if (Array.isArray(gameObject.list)) return gameObject.list.flatMap(textsOf);
+      return typeof gameObject.text === 'string' && gameObject.text !== '' ? [gameObject.text] : [];
+    };
+    window.clipTexts = new Set();
+    window.game.events.on('postrender', () => {
+      for (const scene of window.game.scene.getScenes(true)) {
+        for (const text of scene.children.list.flatMap(textsOf)) window.clipTexts.add(text);
+      }
+    });
+  });
+const readCollectedTexts = (page) => page.evaluate(() => [...window.clipTexts]);
+
+async function recordClip(gameFolder, buildFolder, clipPath, options) {
+  if (!clipPath.endsWith('.mp4')) throw new Error(`the clip is an .mp4 file, received ${clipPath}`);
+  if (existsSync(clipPath)) throw new Error(`${clipPath} exists: choose a new name for the clip`);
+  const fromSeconds = readSeconds(options, 'from');
+  const clipSeconds = readSeconds(options, 'seconds');
+  const { offeredModes, mode, takeTurn } = await readPlayOptions(gameFolder, options);
+
+  mkdirSync(join(REPOSITORY, '.scratch'), { recursive: true });
+  const workFolder = mkdtempSync(join(REPOSITORY, '.scratch', 'capture-clip-'));
+  process.once('exit', () => rmSync(workFolder, { recursive: true }));
+  const recordingPath = join(workFolder, 'recording.webm');
+
+  const server = await serveBuild(gameFolder, buildFolder);
+  const browser = await launchBrowser(gameFolder);
+  const page = await browser.newPage({ viewport: VIEWPORT });
+  stopOnPageErrors(page);
+  await openTitle(page, server, options.locale);
+  await startRound(page, offeredModes, mode);
+
+  const roundStart = Date.now();
+  const playUntil = async (endSeconds) => {
+    while ((Date.now() - roundStart) / 1000 < endSeconds) {
+      await takeTurn(page, mode);
+      if (!(await isPlaying(page))) {
+        throw new Error(`the round ended after ${((Date.now() - roundStart) / 1000).toFixed(1)} s, before the clip was complete: use a smaller --from or a --player that plays longer`);
+      }
+    }
+  };
+  await playUntil(fromSeconds);
+  await collectTextsOnEveryFrame(page);
+  await page.screencast.start({ path: recordingPath, size: VIEWPORT, quality: 100 });
+  const recordingStartSeconds = (Date.now() - roundStart) / 1000;
+  await playUntil(recordingStartSeconds + clipSeconds + CLIP_MARGIN_SECONDS);
+  await page.screencast.stop();
+  const visibleTexts = await readCollectedTexts(page);
+  await browser.close();
+  await server.close();
+
+  // yuv420p 与 faststart 让手机上的播放器可以直接播放
+  execFileSync('ffmpeg', [
+    '-hide_banner', '-loglevel', 'error', '-n',
+    '-i', recordingPath, '-t', String(clipSeconds), '-an',
+    '-vf', `fps=${CLIP_FRAMES_PER_SECOND}`,
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
+    clipPath,
+  ]);
+  console.log(`Clip: ${clipPath} (${clipSeconds} s without sound, mode ${mode}, from second ${recordingStartSeconds.toFixed(1)} of a round played by a script)`);
+  console.log(`Texts on the screen during the clip: ${JSON.stringify(visibleTexts)}`);
+}
+
 function readManifest(submissionFolder) {
   const names = readdirSync(submissionFolder).filter((name) => name.endsWith('.json'));
   if (names.length !== 1) throw new Error(`${submissionFolder} holds ${names.length} manifests, expected 1`);
@@ -98,13 +211,8 @@ async function capturePlay(gameFolder, submissionFolder, options) {
   if (head !== manifest.source_commit) {
     throw new Error(`the package was built from ${manifest.source_commit}, and ${gameFolder} is at ${head}`);
   }
-  const everySeconds = Number(options.every);
-  if (!(everySeconds > 0)) throw new Error(`--every is a number of seconds above 0, received ${options.every}`);
-
-  const { OFFERED_MODES } = await import(pathToFileURL(join(gameFolder, 'src/modes.js')).href);
-  const mode = options.mode ?? (OFFERED_MODES.includes('duo') ? 'duo' : OFFERED_MODES[0]);
-  if (!OFFERED_MODES.includes(mode)) throw new Error(`the game offers ${OFFERED_MODES.join(', ')}, received ${mode}`);
-  const takeTurn = options.player ? (await import(pathToFileURL(resolve(options.player)).href)).default : takeRandomTurn;
+  const everySeconds = readSeconds(options, 'every');
+  const { offeredModes, mode, takeTurn } = await readPlayOptions(gameFolder, options);
 
   const capturesFolder = join(submissionFolder, 'captures');
   if (existsSync(capturesFolder)) throw new Error(`${capturesFolder} exists: move it away to capture another round`);
@@ -118,14 +226,7 @@ async function capturePlay(gameFolder, submissionFolder, options) {
   mkdirSync(picturesFolder);
   execFileSync('unzip', ['-q', buildZip, '-d', unzippedFolder]);
 
-  const { preview } = await importFromGame(gameFolder, 'vite');
-  const server = await preview({
-    root: unzippedFolder,
-    configFile: false,
-    logLevel: 'error',
-    build: { outDir: '.' },
-    preview: { host: '127.0.0.1', port: 8230 },
-  });
+  const server = await serveBuild(gameFolder, unzippedFolder);
   const browser = await launchBrowser(gameFolder);
   const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: PIXEL_RATIO });
   const page = await context.newPage();
@@ -138,21 +239,15 @@ async function capturePlay(gameFolder, submissionFolder, options) {
     await page.screenshot({ path });
     captures.push({ name, moment, seconds_into_round: secondsIntoRound, sha256: sha256(path) });
   };
-  const waitForScene = (key) => page.waitForFunction((sceneKey) => window.game?.scene.isActive(sceneKey), key);
 
-  await page.goto(`${server.resolvedUrls.local[0]}?lang=${options.locale}`);
-  await waitForScene('title');
-  await page.waitForTimeout(RESULT_SETTLE_MILLISECONDS);
+  await openTitle(page, server, options.locale);
   await capture('title', null);
-
-  if (OFFERED_MODES.length > 1) await page.keyboard.press(`Digit${OFFERED_MODES.indexOf(mode) + 1}`);
-  await page.keyboard.press('Space');
-  await waitForScene('play');
+  await startRound(page, offeredModes, mode);
 
   const roundStart = Date.now();
   const secondsSinceStart = () => (Date.now() - roundStart) / 1000;
   let nextCaptureSeconds = everySeconds;
-  while (await page.evaluate(() => window.game.scene.isActive('play'))) {
+  while (await isPlaying(page)) {
     if (secondsSinceStart() > LONGEST_ROUND_SECONDS) throw new Error(`the round runs longer than ${LONGEST_ROUND_SECONDS} s`);
     if (secondsSinceStart() >= nextCaptureSeconds) {
       await capture('play', Number(secondsSinceStart().toFixed(1)));
@@ -161,7 +256,7 @@ async function capturePlay(gameFolder, submissionFolder, options) {
     await takeTurn(page, mode);
   }
   const roundSeconds = Number(secondsSinceStart().toFixed(1));
-  await waitForScene('over');
+  await waitForScene(page, 'over');
   await page.waitForTimeout(RESULT_SETTLE_MILLISECONDS);
   await capture('result', null);
 
@@ -200,6 +295,8 @@ const { values, positionals } = parseArgs({
     mode: { type: 'string' },
     locale: { type: 'string', default: 'en' },
     every: { type: 'string', default: '3' },
+    from: { type: 'string', default: '3' },
+    seconds: { type: 'string', default: '10' },
     player: { type: 'string' },
     size: { type: 'string', default: '1260x1000' },
   },
@@ -215,6 +312,10 @@ if (command === 'play' && paths.length === 2) {
   await writeCover(browser, resolve(paths[1]), coverPath, values.size);
   await browser.close();
   console.log(`Cover: ${coverPath}`);
+} else if (command === 'clip' && paths.length === 3) {
+  await recordClip(resolve(paths[0]), resolve(paths[1]), resolve(paths[2]), values);
 } else {
-  throw new Error('usage: capture-play.mjs play <game-folder> <submission-folder> | cover <game-folder> <capture.png> <cover.png>');
+  throw new Error(
+    'usage: capture-play.mjs play <game-folder> <submission-folder> | cover <game-folder> <capture.png> <cover.png> | clip <game-folder> <build-folder> <clip.mp4>',
+  );
 }
