@@ -108,8 +108,10 @@ export function startSessionLog(game, keyOwners, input) {
     }
   };
 
+  // 一帧的时刻是它真正开始运行的时刻。requestAnimationFrame 给出的参数是这一帧计划开始的时刻，页面忙碌之后它比真正的时刻早
   let lastFrameAt = null;
-  const follow = (frameAt) => {
+  const follow = () => {
+    const frameAt = performance.now();
     frameCount += 1;
     if (lastFrameAt !== null && frameAt - lastFrameAt > LONG_FRAME_MILLISECONDS) add('gap', { milliseconds: Math.round(frameAt - lastFrameAt) });
     lastFrameAt = frameAt;
