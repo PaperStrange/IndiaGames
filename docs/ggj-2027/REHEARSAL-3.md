@@ -23,7 +23,7 @@ This file is an outline. Its hours become a plan once the owner has given the da
 
 ## The hours
 
-One jam hour becomes 30 minutes. The night takes eight of the 24 hours, and the rows between the opening and the feature freeze share the time that remains. The clock times are the owner's local time, with a start at 16:00. The last afternoon follows the last day at the owner's site: the upload is ready by 14:00, and the demo is at 15:00.
+One jam hour becomes 30 minutes. The night takes eight of the 24 hours, and the rows between the opening and the feature freeze share the time that remains. The clock times are an example in the owner's local time, with a start at 16:00. The upload is ready one hour before the demo.
 
 | On the clock | Example | What happens | Exit test |
 |---|---|---|---|
@@ -32,10 +32,10 @@ One jam hour becomes 30 minutes. The night takes eight of the 24 hours, and the 
 | 7:00–15:00 | 23:00–07:00 | The owner sleeps. `/jam-night`. | Each committed item passed its check. |
 | 15:00–18:00 | 07:00–10:00 | The owner reviews the night's work. Content and feel, `/playtest`. | Each addition is on the Should list. |
 | 18:00–20:30 | 10:00–12:30 | Feature freeze. Defects, the opening thirty seconds, three languages complete. | The opening explains itself. The result screen shows the name of the game. |
-| 20:30–22:00 | 12:30–14:00 | `/jam-ship`: review, package, captures, submission sheet, statement of AI use. The owner merges the development preview, which opens the play link, and with U1 does the practice upload. | **Uploaded by 14:00.** The play link serves this version, and it plays in a clean browser. |
+| 20:30–22:00 | 12:30–14:00 | `/jam-ship`: review, package, captures, submission sheet, statement of AI use. The owner merges the development preview, which opens the play link, and with U1 does the practice upload. | **Uploaded one hour before the demo.** The play link serves this version, and it plays in a clean browser. |
 | 22:00–22:20 | 14:00–14:20 | The booth is set up from `sheets/booth-setup.md`. The large screen shows the title screen with sound. The owner speaks the demo card once alone, with a clock. | Every line of the sheet is ticked. The card takes about one minute. |
-| 22:20–23:00 | 14:20–15:00 | The mock booth: pairs A and B, 20 minutes each, one booth page per pair. | The booth pages are filled in. **Gate 6.** |
-| 23:00–23:20 | 15:00–15:20 | **The demo.** Pair C and the watcher arrive for it and have seen nothing of the game. Pair C are the two volunteers. The watcher and pairs A and B are the audience. Afterwards the owner asks the watcher and one of pair C the two questions of the demo page, and the watcher reads the screens from the back of the room. | The demo page is filled in. **Gate 5**, with the answers of both forms. |
+| 22:20–23:00 | 14:20–15:00 | The mock booth: pairs A and B, 20 minutes each, one booth page per pair. | The booth pages are filled in. **Gate 6**, with the two-metre reading that follows the demo. |
+| 23:00–23:20 | 15:00–15:20 | **The demo.** Pair C and the watcher arrive for it and have seen nothing of the game. Pair C are the two volunteers. The watcher and pairs A and B are the audience. Afterwards the owner asks the watcher and one of pair C the two questions of the demo page, and the watcher reads the screens from the back of the room, and then the title screen and the play screen of the booth from two metres while pair C plays. | The demo page is filled in. **Gate 5**, with the answers of both forms. |
 | 23:20–24:00 | 15:20–16:00 | The owner's results and five lines of lessons, `/jam-keep`, `/checkpoint`. | Results and lessons are in `DESIGN.md`, pushed. |
 
 ## The two forms of showing the game
@@ -55,7 +55,7 @@ Two answers of the site are open, and the owner asks for them: who decides the a
 
 ## Gates 1 to 4
 
-A gate of 1 to 4 that is still open is tested on the same day. The round of a pair serves gate 3. Gate 2 is asked after "What stood out?", and for that pair the card on the table shows the title only. Gate 1 needs a person who has seen neither the game nor the card; the watcher can answer it on arrival, before the demo. At the booth, a person of pair B reads the screen from two metres before sitting down. Gate 4 rests on the owner's own round.
+A gate of 1 to 4 that is still open is tested on the same day. The round of a pair serves gate 3. Gate 2 is asked after "What stood out?", and for that pair the card on the table shows the title only. Gate 1 needs a person who has seen neither the game nor the card; the watcher can answer it on arrival, before the demo. The two-metre reading of the booth page is the watcher's, after the demo. Gate 4 rests on the owner's own round.
 
 ## The package
 
