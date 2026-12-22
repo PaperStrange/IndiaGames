@@ -122,6 +122,16 @@ Three seeds are few. An average within 5 seconds of either line is undecided, an
 
   - Tuning in force (`src/tuning.js`): loan time 2 s; mote score during a loan × 1.5 (`moteScoreMultiplier`); interest step 105 speed per loan (`interestSpeedPerLoan`); lender speed maximum 530 (`shade.maxSpeed`); the first shade at 2 s, then a gap of 2.4 s that shortens by 0.05 s with each second of the round, down to 0.9 s; shade base speed 110.
   - Reading: the first row of the reading table applies, "Always borrowing wins outright" (score 1000.0 against 603.3, and 45.0 seconds survived, above 34). Both conditions for a readable table hold: the never-borrow bot reached second 45 on 3 of 3 seeds, and the always-borrow bot took 16 to 18 loans per round, at least 9. Every change that this record names for that reading was in force: interest step 105, lender speed maximum 530, loan time 2 s and mote score × 1.5. The record names no further change for it.
+  - Four runs of `npm run bots` on the same rules, tuning and seeds, average scores of three seeds:
+
+    | Run (UTC) | Always-borrow | Never-borrow | Ratio | Record |
+    |---|---|---|---|---|
+    | 15 December 2026, 00:25 | 528.3 | 446.7 | 1.18 | `jam-readiness-2026-12-22/rehearsal-1.md`, part 3, on branch `ccr-b5f9f96b-8jmijd` |
+    | 15 December 2026, 05:04 | 1000.0 | 603.3 | 1.66 | The table above |
+    | 22 December 2026, 02:36 | 703.3 | 476.7 | 1.48 | The same part of `rehearsal-1.md` |
+    | 22 December 2026, 03:02 | 813.3 | 456.7 | 1.78 | This row: commit 467526e, game clock within 0.04 s of real time at 59 frames per second |
+
+  - Reading of the four runs: always-borrow scored higher in every run, and every round lasted the full 45.0 seconds. The ratio moved between 1.18 and 1.78 on identical rules. Three seeds in the browser support the direction of a comparison and leave its size open.
 - Human sessions (who watched whom, on which build): none yet
 - This record: design text by an agent, written on 14 December 2026 before the first playable. Every statement about fun, clarity or the wish to play again is a hypothesis until a person plays. The expected effects under Tuning and Riskiest assumption come from arithmetic on the numbers and from a kinematic model that the designer ran outside the game.
 

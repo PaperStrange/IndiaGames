@@ -45,10 +45,10 @@ Each file has one owning role, so several agents can work at the same time.
 
 ## What has been checked
 
-By an agent on 2026-12-15, as automated demo QA. Engineering evidence only; it shows that the build runs and that scripted routes complete.
+By an agent, as automated demo QA. Engineering evidence only; it shows that the build runs and that scripted routes complete.
 
-- `npm run check` passed on commit 462179f: 12 unit tests passed and 0 failed, the Vite build succeeded, and 21 browser checks passed with no page errors, console errors or failed requests.
-- Scripted bots (`npm run bots`), three seeds each, 45 seconds per round:
+- `npm run check` passed on 22 December 2026 on commit 467526e: 12 unit tests passed and 0 failed, the Vite build succeeded, and 24 browser checks passed with no page errors, console errors or failed requests.
+- Scripted bots (`npm run bots`) on 15 December 2026 on commit 462179f, three seeds each, 45 seconds per round:
 
 | Bot | Average score | Average motes | Average loans | Average lives left | Survived |
 |---|---|---|---|---|---|
@@ -56,6 +56,7 @@ By an agent on 2026-12-15, as automated demo QA. Engineering evidence only; it s
 | never-borrow | 603.3 | 35.0 | 0.0 | 3.0 | 45.0 s |
 
 - Always borrowing wins outright (score 1000.0 against 603.3). Never-borrow reached second 45 on 3 of 3 seeds, and always-borrow took 16 to 18 loans per round.
+- Four runs on the same rules and seeds keep that order. The ratio of the two average scores moved between 1.18 and 1.78, so three seeds show the direction and leave the size open. `DESIGN.md` lists the four runs.
 - The clock check passed: a difference of -0.18 to 0.05 s and 59 to 60 fps. The full table with the lives-taken columns is in `DESIGN.md`.
 - Tuning in force: loan time 2 s; mote score during a loan (`moteScoreMultiplier`) × 1.5; interest step (`interestSpeedPerLoan`) 105; lender speed maximum (`shade.maxSpeed`) 530; the first shade at 2 s, then a gap of 2.4 s that shortens by 0.05 s with each second of the round, down to 0.9 s; shade base speed 110.
 
