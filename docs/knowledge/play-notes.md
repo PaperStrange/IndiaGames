@@ -43,7 +43,7 @@ Two yeses weaken card A-10, which states what the team now reads from the picks.
 
 ### When each test of the role is scored
 
-T1, T4 and T5 are scored at the next set of look options. T2 and T3 are scored at rehearsal 2, on Saturday 2 January 2027 (owner's direction, 22 December 2026: "plan as A", where option A was that date). Rehearsal 3 has no date.
+T1, T4 and T5 are scored on the set of look options of 22 December 2026, in the table "Tests of the role" below. T1 and T4 are read again at the next set. T2 and T3 are scored at rehearsal 2, on Saturday 2 January 2027 (owner's direction, 22 December 2026: "plan as A", where option A was that date). Rehearsal 3 has no date.
 
 ### The three inputs
 
@@ -59,15 +59,15 @@ Proposed with the role. Each test is read at the point it names.
 
 | Id | Test | Read at | State on 22 December 2026 |
 |---|---|---|---|
-| T1 | The team's expected pick matches the owner's pick in 3 of 4 or better in the next set of looks. Two sets that fail reopen the choice of role. | The owner's next pick of looks | Open: no set of look options for a game since the role was chosen. The record of the starting points and families of 22 December 2026 holds no expected pick to score. |
+| T1 | The team's expected pick matches the owner's pick in 3 of 4 or better in the next set of looks. Two sets that fail reopen the choice of role. | The owner's next pick of looks | One set has failed. In the twelve looks of 22 December 2026 (`docs/jam-readiness-2026-12-22/LOOK.md`) the team expected three looks, and two of the three are among the owner's five picks, which is below 3 of 4. |
 | T2 | Six games are on record in "Play notes" with the evidence class "Human session" before rehearsal 2. | Rehearsal 2 | 0 of 6 |
 | T3 | At rehearsal 2 the lead asks `game-master` to check the three pitches against the rule tricks the owner named, and the check finds one pitch that builds on such a trick. | Rehearsal 2 | Three tricks named (cards G-13, G-14 and G-15 of `game-design.md`); the check is due at rehearsal 2 |
-| T4 | The find from outside the owner's taste is in every set of options. | Each set of options | Open: no set of look options for a game since the role was chosen. Card A-21 of `art-direction.md` names what the team's finds have to include. |
-| T5 | The next set of looks shows one line-built look at the same finish as a filled one (card A-13). Three of the owner's four picks of 18 December 2026 were also the most filled-in specimens, so the picks may follow the finish of a specimen as much as its stance. | The owner's next pick of looks | Open. The owner picked the family ink line on 22 December 2026 (card A-20), which gives the line-built look a family to start from. |
+| T4 | The find from outside the owner's taste is in every set of options. | Each set of options | Met in the twelve looks of 22 December 2026: five are the team's finds, and two of the five (looks 10 and 11) belong to none of the fifteen families the owner was shown. Card A-21 of `art-direction.md` names what the team's finds have to include. |
+| T5 | The next set of looks shows one line-built look at the same finish as a filled one (card A-13). Three of the owner's four picks of 18 December 2026 were also the most filled-in specimens, so the picks may follow the finish of a specimen as much as its stance. | The owner's next pick of looks | Shown in the twelve looks of 22 December 2026. The owner picked both: the line-built look 2, One unbroken line, and its filled counterpart 3, Lamp behind glass (card A-13). |
 
 ## Looks the owner named
 
-The rows of 22 December 2026 are the owner's answers to options that the game-jam chat wrote. For the four starting points the owner saw a sketch and one line of description each, and no picture of the works; the look families were shown as sketches. Works that the owner names as loved or disliked get rows of their own when the owner names them.
+The row of card A-30 is the owner's pick from twelve moving samples that the look studio made. The other rows of 22 December 2026 are the owner's answers to options that the game-jam chat wrote. For the four starting points the owner saw a sketch and one line of description each, and no picture of the works; the look families were shown as sketches. Works that the owner names as loved or disliked get rows of their own when the owner names them.
 
 | Date | Thing named | The owner's answer | The owner's words | Card |
 |---|---|---|---|---|
@@ -77,6 +77,7 @@ The rows of 22 December 2026 are the owner's answers to options that the game-ja
 | 22 December 2026 | The menus of Persona 5 (starting point 4) | Yes | The same sentence | A-19 |
 | 22 December 2026 | Look families 1 pixel art, 6 ink line, 10 stained glass, 12 dark realistic 3D, 14 chart and diagram | Picked | "No need to only obey my game taste, give more options in trending indie games. For me, I'd like to pick 1,6,10,12,14, not interested in the rest" | A-20, A-21 |
 | 22 December 2026 | Look families 2 blocks, 3 low-poly 3D, 4 anime cel shading, 5 painted washes, 7 neon line on black, 8 flat poster colour, 9 shadow silhouette, 11 two-ink print, 13 soft pastel, 15 type as the picture | Left | The same two sentences | A-20 |
+| 22 December 2026 | Five of twelve looks for the jam game: 2 One unbroken line, 3 Lamp behind glass, 7 Slant, 8 House lights, 9 Cut house | Picked | "I would like to pick 2,3,7,8,9 from twelve jam look provided by the subsession named indiaGames look studio." | A-30 |
 
 ## Play list
 

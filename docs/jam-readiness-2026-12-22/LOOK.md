@@ -12,7 +12,7 @@
 
 The twelve looks reached the owner as one page outside this repository, with a moving sample for each, drawn in code by an agent. Every sample shows the same nine seconds: two players, one thing to collect, one danger, a score for each player, a title word, and the meeting of the players. The owner looked at them and picked, and gave no reason for a pick. No other person's view is recorded.
 
-The page, the study of 21 trending indie games behind it, the notes and the measuring scripts are kept on the branch `design/look-options-2026-12-22` at commit `f154d5f`, in the folder `look-options/`. That branch is a record and is never merged. The lessons of the study are the cards A-23 to A-30 of [`art-direction.md`](../knowledge/art-direction.md).
+The page, the study of 21 trending indie games behind it, the notes and the measuring scripts are kept on the branch `design/look-options-2026-12-22` at commit `90b485d`, in the folder `look-options/`. That branch is a record and is never merged. The lessons of the study are the cards A-23 to A-30 of [`art-direction.md`](../knowledge/art-direction.md).
 
 ## The twelve looks
 
@@ -49,7 +49,7 @@ The structures are learned. The characters, the pictures and the look of each ga
 
 ## Expected pick and score
 
-Expected pick (card A-11), written down with the lead before the owner looked: 3, 7 and 11. The reason written beside it: three of the owner's four picks of 18 December 2026 were the most filled-in specimens of their sets (A-13), the owner asks for one unique, outstanding attraction (A-19), and these three fill the whole picture and have one large thing that a visitor sees at a glance.
+Expected pick (card A-11), written down with the lead before the owner looked: 3, 7 and 11. The reason stands beside it in the look studio's working record, `look-options/notes/look-record.md` at the commit above: three of the owner's four picks of 18 December 2026 were the most filled-in specimens of their sets (A-13), the owner asks for one unique, outstanding attraction (A-19), and these three fill the whole picture and have one large thing that a visitor sees at a glance.
 
 Score: 3 and 7 are among the picks, and 11 was left, so two of the three expected looks match. The team did not foresee 2, 8 and 9.
 
@@ -77,9 +77,9 @@ A look file states at most five inks. Words sit on the pairs of the column "Word
 
 State and ground colour (card A-18): in Slant the ground is `#ffd21a`, with a white burst behind the players when they meet, and the words sit on black and white slabs cut into the upper edge.
 
-## Recommended to build first
+## Built first
 
-The look studio recommends Slant (7) and House lights (8). Which two are built is the owner's word, and it is open.
+Slant (7) and House lights (8) are the two looks to build first, by the lead's decision of 22 December 2026 on the look studio's recommendation. The owner may name another two. The reasons:
 
 - In the model of the far view their less clear player reaches the two highest values of the five picks: 4.79 in Slant and 2.95 in House lights.
 - Both state five inks or fewer and pass the floors below.
@@ -88,7 +88,7 @@ The look studio recommends Slant (7) and House lights (8). Which two are built i
 
 ## Measured values
 
-Agent measurement, 22 December 2026, headless Chromium with software rendering, `look-options/index.html` at commit `f154d5f` of the branch above, with `floors.mjs`, `measure.mjs` and `distance.mjs`. A physical graphics card, a phone in a hand, a projector and an LED wall are untested.
+Agent measurement, 22 December 2026, headless Chromium with software rendering, `look-options/index.html` at commit `90b485d` of the branch above, with `floors.mjs`, `measure.mjs` and `distance.mjs`. A physical graphics card, a phone in a hand, a projector and an LED wall are untested.
 
 | Number | Text contrast, lowest | Player one on its ground | Player two on its ground | Overlap of the outlines | Inks stated | Colours above 0.3% of the picture | Far view: player one | Far view: player two |
 |---|---|---|---|---|---|---|---|---|
@@ -105,7 +105,7 @@ Agent measurement, 22 December 2026, headless Chromium with software rendering, 
 
 ## What stays for people
 
-- The owner's word on the two looks to build first.
+- The owner's word on the two looks to build first, if the owner prefers another two.
 - Whether a look holds in a whole game: each sample shows nine seconds of one moment.
 - How each look reads on a real projector and on an LED wall, from the back of a room.
 - What a player who is not the owner says about the picks.
