@@ -4,7 +4,8 @@ import { prefersReducedMotion } from './motion.js';
 import { playSound } from './sounds.js';
 
 // 事件的画面。每种 effect 都有两个样子：平时的样子，以及玩家要求减少动态效果时静止的样子
-const EFFECT_DEPTH = 10;
+// 经过 HUD 的文字从 HUD 的下面经过，时间与分数始终看得见
+const EFFECT_DEPTH = 9;
 const STILL_BURST_MILLISECONDS = 350;
 // 粒子是这么多个的时候，代替它们的静止图形是原来的大小；粒子越多，图形越大
 const STILL_BURST_COUNT = 8;
@@ -15,7 +16,8 @@ const WORDS_RISE = 48;
 // details 是这一次的情况，每种声音与 effect 从里面读取自己需要的部分：
 //   x, y      发生的位置，world 像素
 //   words     显示在那个位置的文字
-//   player    玩家编号，从 0 开始
+//   notice    显示 words 的一个 text，它有自己的位置
+//   player    这件事属于哪个玩家，编号从 0 开始
 //   combo     玩家现在的 combo
 //   mark      玩家身上的标记，一个 image
 //   buttons   { 选项: 按钮 }，chosen 是选中的选项
@@ -81,6 +83,13 @@ export const EFFECTS = {
     if (prefersReducedMotion()) return;
     scene.tweens.killTweensOf(mark);
     scene.tweens.add({ targets: mark, scale: { from: 1.4, to: 1 }, duration: 120 });
+  },
+
+  // 一段文字在它自己的位置显示片刻，然后隐藏
+  notice(scene, { milliseconds }, { notice, words }) {
+    notice.setText(words).setVisible(true);
+    notice.getData('hideTimer')?.remove();
+    notice.setData('hideTimer', scene.time.delayedCall(milliseconds, () => notice.setVisible(false)));
   },
 
   // 选中的按钮换成选中的样子，其余的换成平时的样子

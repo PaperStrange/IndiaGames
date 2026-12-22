@@ -1,6 +1,8 @@
 import * as Phaser from 'phaser';
-import { SIZES } from './art.js';
-import { isMuted, toggleMuted } from './sounds.js';
+import { addText, SIZES } from './art.js';
+import { happen } from './feel.js';
+import { t } from './i18n.js';
+import { changeVolume, HIGHEST_VOLUME_LEVEL, isMuted, toggleMuted } from './sounds.js';
 import { TUNING } from './tuning.js';
 
 // 全部 scene 共用的控件：一次性的按键动作，以及屏幕上可以点按的控件。
@@ -82,12 +84,12 @@ export function sideOfPointer(pointer) {
   return pointer.worldX < TUNING.view.width / 2 ? 0 : 1;
 }
 
-// 与 onKeyPress 相同，按键由物理位置 code 指定
+// 与 onKeyPress 相同，按键由物理位置 code 指定，action 收到这个键盘事件
 export function onCodePress(scene, code, action) {
   scene.input.keyboard.on('keydown', (event) => {
     if (event.code !== code) return;
     event.stopPropagation();
-    if (!event.repeat) action();
+    if (!event.repeat) action(event);
   });
 }
 
@@ -118,4 +120,29 @@ export function addMuteControl(scene) {
   control.on('pointerup', toggle);
   onKeyPress(scene, 'M', toggle);
   return control;
+}
+
+// 音量的按键：主键盘上数字键 0 右边的两个键，左边的降低一级，右边的升高一级，每个 scene 都有。
+// 新的一级写在静音控件的下面，底板靠着画面的右边，片刻之后消失。这个位置的背景每个画面都不同，所以它使用一定有底板的 other
+const VOLUME_KEYS = { Minus: -1, Equal: 1 };
+const VOLUME_TEXT_POSITION = { x: TUNING.view.width, y: cornerY + SIZES.touchTarget / 2 + 4 };
+const VOLUME_TEXT_DEPTH = 10;
+
+export function addVolumeKeys(scene) {
+  const { x, y } = VOLUME_TEXT_POSITION;
+  const text = addText(scene, x, y, '', SIZES.smallestText, 'other').setOrigin(1, 0).setDepth(VOLUME_TEXT_DEPTH).setVisible(false);
+  for (const [code, steps] of Object.entries(VOLUME_KEYS)) {
+    onCodePress(scene, code, ({ ctrlKey, metaKey }) => {
+      // 与 Ctrl 或 Command 一起按下的时候，这两个键是浏览器自己的缩放
+      if (ctrlKey || metaKey) return;
+      const level = changeVolume(steps);
+      // 改变音量会解除静音
+      scene.game.events.emit(MUTE_CHANGED_EVENT);
+      happen(scene, 'volume', { notice: text, words: t('volume', { level, highest: HIGHEST_VOLUME_LEVEL }) });
+    });
+  }
+  // 暂停画面在同一个位置显示它自己的文字
+  const hide = () => text.setVisible(false);
+  scene.events.on(Phaser.Scenes.Events.PAUSE, hide);
+  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.PAUSE, hide));
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { contrast, measurePlayer, measureText, outlineOverlap } from './look-measures.mjs';
+import { contrast, measureFigure, measureText, outlineOverlap } from './look-measures.mjs';
 
 const BLACK = [0, 0, 0];
 const WHITE = [255, 255, 255];
@@ -30,25 +30,23 @@ test('the contrast of two colours is that of WCAG', () => {
 
 test('a text is measured against what lies around its strokes', () => {
   const words = (ink, ground) => paint(60, 40, (x, y) => (isStroke(x, y) ? ink : ground(x, y)));
-  const measure = (ink, ground, kind = 'placed') => measureText(words(ink, ground), words(RED, ground), WHOLE, kind);
+  const measure = (ink, ground) => measureText(words(ink, ground), words(RED, ground), WHOLE);
   near(measure(WHITE, () => BLACK), 21);
   near(measure(GREY, () => WHITE), 4.48);
 
   // 底板在文字的四周，底板外面的颜色与文字相同
   near(measure(WHITE, (x, y) => (x > 2 && x < 57 && y > 2 && y < 37 ? BLACK : WHITE)), 21);
 
-  // 文字的右边三分之一与底色相同：有固定位置的文字看不清，出现在事件位置的文字仍然看得清
-  const partlyWhite = (x) => (x < 37 ? BLACK : WHITE);
-  near(measure(WHITE, partlyWhite), 1);
-  near(measure(WHITE, partlyWhite, 'passing'), 21);
+  // 文字的右边三分之一与底色相同，这段文字看不清
+  near(measure(WHITE, (x) => (x < 37 ? BLACK : WHITE)), 1);
 });
 
 test('a text that does not show is not read', () => {
   const covered = paint(60, 40, () => BLACK);
-  assert.equal(measureText(covered, covered, WHOLE, 'placed'), null);
+  assert.equal(measureText(covered, covered, WHOLE), null);
 });
 
-test('a player is measured by the clearest part of the figure against the ring around it', () => {
+test('a figure is measured by its clearest part against the ring around it', () => {
   const ground = paint(60, 40, () => BLACK);
   const isInRing = (x, y, inner) => {
     const distance = Math.hypot(x - 30, y - 20);
@@ -56,10 +54,10 @@ test('a player is measured by the clearest part of the figure against the ring a
   };
   const figure = (ink, inner) => paint(60, 40, (x, y) => (isInRing(x, y, inner) ? ink : BLACK));
   const box = { x: 20, y: 10, width: 20, height: 20 };
-  near(measurePlayer(figure(WHITE, 0), ground, box), 21);
-  near(measurePlayer(figure(WHITE, 8), ground, box), 21);
-  near(measurePlayer(figure(GREY, 0), ground, box), 4.69);
-  assert.equal(measurePlayer(ground, ground, box), 1);
+  near(measureFigure(figure(WHITE, 0), ground, box), 21);
+  near(measureFigure(figure(WHITE, 8), ground, box), 21);
+  near(measureFigure(figure(GREY, 0), ground, box), 4.69);
+  assert.equal(measureFigure(ground, ground, box), 1);
 });
 
 test('the overlap of two outlines follows their shapes, whatever their place, and counts a hole as part of the figure', () => {

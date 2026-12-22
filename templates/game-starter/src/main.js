@@ -45,6 +45,13 @@ const game = new Phaser.Game({
   input: { gamepad: true, activePointers: 4, mouse: { preventDefaultDown: false } },
   // 声音全部由 Tone.js 负责（见 sounds.js），Phaser 自带的 sound manager 不启动
   audio: { noAudio: true },
+  // 每次 draw call 只用一个 texture。Phaser 4.2.1 在一次 draw call 里放多个 texture 时，shader 用 == 比较插值得到的编号，
+  // 倾斜的图形与文字会缺少像素。Canvas renderer 没有这个设置
+  callbacks: {
+    postBoot: ({ renderer }) => {
+      if (renderer.type === Phaser.WEBGL) renderer.renderNodes.setMaxParallelTextureUnits(1);
+    },
+  },
   scene: [BootScene, TitleScene, PlayScene, PauseScene, OverScene],
 });
 

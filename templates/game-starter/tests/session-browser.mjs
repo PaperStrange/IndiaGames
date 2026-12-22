@@ -16,6 +16,8 @@ import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, createKeyHolder, isSceneActiv
 import { describeMeasures, readMeasures } from './session-measures.mjs';
 
 const BUSY_MILLISECONDS = 150;
+// 浏览器给出的帧时间是这一帧计划开始的时刻，它最多比忙碌结束的时刻早一帧（每秒 60 帧时不到 17 毫秒）
+const SHORTEST_GAP_MILLISECONDS = BUSY_MILLISECONDS - 17;
 const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60);
 // 这段时间里没有开始下载，就说明 0 键没有保存任何文件
 const NO_DOWNLOAD_MILLISECONDS = 1000;
@@ -33,12 +35,20 @@ async function saveSession(page) {
 }
 
 // ---------- 许可文字 ----------
-// 发给玩家的文件夹里带着 build 包含的每一个 package 的许可文字，dependencies 里的全部 package 都写在里面
+// 发给玩家的文件夹里带着 build 包含的每一个 package 的许可文字，dependencies 里的全部 package 都写在里面。
+// Phaser 自己的文件里还有别的作者的代码，phaser-parts-licenses.txt 写出它们；Phaser 换成新的版本时，要再读一遍这些作者
+const phaserSource = readFileSync(new URL(import.meta.resolve('phaser')), 'utf8');
+const holdersInPhaser = new Set([...phaserSource.matchAll(/copyright \(c\) (?:\d{4},? )?(.+)/gi)].map(([, holder]) => holder.trim()));
+assert.ok(holdersInPhaser.size > 0, 'the file of Phaser names other copyright holders');
 for (const folder of ['dist', 'dist-session']) {
-  const notices = readFileSync(new URL(`../${folder}/third-party-notices.txt`, import.meta.url), 'utf8');
+  const readNotices = (name) => readFileSync(new URL(`../${folder}/${name}`, import.meta.url), 'utf8');
+  const notices = readNotices('third-party-notices.txt');
   for (const name of Object.keys(packageInfo.dependencies)) assert.ok(notices.includes(`## ${name} - `), `${folder}: the licence text of ${name} is beside index.html`);
+  const phaserParts = readNotices('phaser-parts-licenses.txt');
+  assert.ok(phaserParts.startsWith(`Phaser ${packageInfo.dependencies.phaser} `), `${folder}: the parts of Phaser are those of version ${packageInfo.dependencies.phaser}`);
+  for (const holder of holdersInPhaser) assert.ok(phaserParts.includes(holder), `${folder}: the licence text of ${holder}, named in the file of Phaser, is beside index.html`);
 }
-passed(`third-party-notices.txt names ${Object.keys(packageInfo.dependencies).join(', ')} in both builds`);
+passed(`beside both builds lie the licence texts of ${Object.keys(packageInfo.dependencies).join(', ')} and of the ${holdersInPhaser.size} other copyright holders that the file of Phaser names`);
 
 const browser = await chromium.launch({ downloadsPath: fileURLToPath(new URL('../.scratch/session-files/', import.meta.url)) });
 try {
@@ -102,6 +112,16 @@ try {
   await page.waitForTimeout(200);
   await hold(new Set());
 
+  let zoomDownloads = 0;
+  const countDownload = () => {
+    zoomDownloads += 1;
+  };
+  page.on('download', countDownload);
+  await page.keyboard.press('Control+Digit0');
+  await page.waitForTimeout(NO_DOWNLOAD_MILLISECONDS);
+  page.off('download', countDownload);
+  assert.equal(zoomDownloads, 0, 'Ctrl and 0, the zoom of the browser, save no log');
+
   const { file, session } = await saveSession(page);
   const measures = readMeasures(session);
   const [firstRound, secondRound] = measures.rounds;
@@ -119,7 +139,7 @@ try {
   assert.equal(measures.restarts.length, 1, 'M6: one round started after a result');
   assert.equal(measures.isRunning, true, 'the second round was still running');
   assert.deepEqual(secondRound.players.map((player) => player.acts), CHECKED_KEYS.map(() => 1), 'M3: the actions of the last round');
-  assert.ok(measures.longestGapMilliseconds >= BUSY_MILLISECONDS, `M11: the longest gap is at least ${BUSY_MILLISECONDS} ms (${measures.longestGapMilliseconds} ms)`);
+  assert.ok(measures.longestGapMilliseconds >= SHORTEST_GAP_MILLISECONDS, `M11: the longest gap is at least ${SHORTEST_GAP_MILLISECONDS} ms (${measures.longestGapMilliseconds} ms)`);
   assert.deepEqual(new Set(measures.mostKeys.codes), new Set(heldTogether), 'M12: the most keys held at once');
   assert.deepEqual(measures.errors, [], 'the session had no page error');
   passed(`the key 0 saves a log that agrees with the ${acts.join(' and ')} action presses, the result "${reason}", the restart by ${CHECKED_KEYS.at(-1).act} and the ${heldTogether.length} keys held at once`);

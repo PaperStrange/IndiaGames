@@ -12,6 +12,8 @@ const LOST_LIFE_EFFECTS = {
 };
 
 export const EVENTS = {
+  // 任何画面上改变音量
+  volume: { sound: 'volume', effects: { notice: { milliseconds: 1500 } } },
   // 一局开始，从标题画面或者从结算画面
   start: { sound: 'start', effects: { openScene: { key: 'play', delayMilliseconds: 0 } } },
   // 标题画面上选择玩家人数

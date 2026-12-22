@@ -18,6 +18,7 @@ import {
   COLLECTING_BOT,
   describeTally,
   GOAL,
+  goalCount,
   goalsOf,
   LESSON_CONTROLS,
   LOSING_BOT,
@@ -1046,6 +1047,7 @@ try {
   const [playerOneResult] = result.players;
   assert.equal(result.mode, DEFAULT_MODE, 'the round was played in the default mode');
   assert.ok(playerOneResult.score > 0, 'the bot scored during the round');
+  assert.ok(goalCount(playerOneResult) > 0, `player 1 reaches a ${GOAL} with real keys during the round`);
   passed(`a full round reaches the result screen (${result.reason}, player 1 score ${playerOneResult.score}, ${describeTally(playerOneResult)})`);
   const lessonRecording = await readLessonRecording(page);
   assertLessons(lessonRecording, `a round with ${DEFAULT_MODE}`, 'en', 'keys');
@@ -1365,8 +1367,8 @@ try {
     await waitForScene(frame, 'title');
     assert.equal(await frame.evaluate(() => document.hasFocus()), false, `${variant} frame: no focus before the player acts`);
 
-    // 有选择时，第一次点击落在 "2 players" 按钮上：它选择两个玩家，同时让 frame 得到键盘焦点，然后两个玩家用按键开始。
-    // 只提供 duo 时，第一次点击落在玩家 1 那一侧，然后玩家 2 用按键开始
+    // 有选择时，第一次点击的位置在 "2 players" 按钮上：它选择两个玩家，同时让 frame 得到键盘焦点，然后两个玩家用按键开始。
+    // 只提供 duo 时，第一次点击的位置在玩家 1 那一侧，然后玩家 2 用按键开始
     const canvasBox = await frame.locator('canvas').boundingBox();
     const firstClick = MODE_CHOICE_OFFERED ? await readModeButtonCenter(frame, 'duo') : startPoints('duo')[0];
     const clickPoint = toPagePoint(canvasBox, firstClick.x, firstClick.y);

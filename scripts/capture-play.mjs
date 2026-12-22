@@ -28,7 +28,10 @@ const PIXEL_RATIO = 1.5;
 const TURN_MILLISECONDS = 350;
 const ACTION_CHANCE = 0.3;
 const LONGEST_ROUND_SECONDS = 600;
-const RESULT_SETTLE_MILLISECONDS = 1000;
+const TITLE_SETTLE_MILLISECONDS = 1000;
+// templates/game-starter 的结果画面停留 2 秒（resultHoldSeconds）之后才出现开始下一局的提示，
+// 提示每 1.4 秒明暗一次；3.4 秒时它重新达到最亮
+const RESULT_SETTLE_MILLISECONDS = 3400;
 // 录像比短片长一点，ffmpeg 再裁到准确的长度
 const CLIP_MARGIN_SECONDS = 1;
 const CLIP_FRAMES_PER_SECOND = 30;
@@ -123,7 +126,7 @@ const isPlaying = (page) => page.evaluate(() => window.game.scene.isActive('play
 async function openTitle(page, server, locale) {
   await page.goto(`${server.resolvedUrls.local[0]}?lang=${locale}`);
   await waitForScene(page, 'title');
-  await page.waitForTimeout(RESULT_SETTLE_MILLISECONDS);
+  await page.waitForTimeout(TITLE_SETTLE_MILLISECONDS);
 }
 
 async function startRound(page, offeredModes, mode) {

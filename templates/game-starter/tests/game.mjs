@@ -29,6 +29,9 @@ export const PLAYER_TEXTURES = [
   { usual: 'player-two', cooling: 'player-two-cooling', acting: 'player-two-dash' },
 ];
 
+// 场地上其余图形的 texture。玩家在动作冷却中再按一次动作键时，其中一个是被拒绝的标记
+export const THING_TEXTURES = ['mote', 'shade', 'refused', 'burst'];
+
 // 画面上写的控件名称，值是 locales.js 里的 key。
 // ACT_KEY_NAMES 是两个玩家各自的动作键。LESSON_CONTROLS 是教学里的控件：keys 按一局的玩家人数与玩家编号排列，每一项的 key 是 LESSONS 里的 control
 export const ACT_KEY_NAMES = ['keySpace', 'keyEnter'];
@@ -49,10 +52,15 @@ export const BOTS = [collectMotes, huntShades];
 export const COLLECTING_BOT = collectMotes;
 export const LOSING_BOT = walkIntoShades;
 
+// src/sounds.js 里 SOUNDS 的名称。LOUD_SOUNDS 必须明显比音乐大；PLAYER_SOUNDS 属于一个玩家，两个玩家的声音高低不同
+export const LOUD_SOUNDS = ['smash', 'hurt', 'over'];
+export const PLAYER_SOUNDS = ['ready', 'pickup', 'dash', 'refuse', 'smash', 'hurt'];
+
 // 场地上全部的 GOAL
 export const goalsOf = (round) => round.motes;
 
-// 结算画面的 result 里一个玩家的成绩，写成输出里的文字
+// 结算画面的 result 里一个玩家的成绩：走到 GOAL 上面的次数，以及写成输出里的文字
+export const goalCount = ({ collected }) => collected;
 export const describeTally = ({ collected, smashed }) => `motes ${collected}, shades ${smashed}`;
 
 // 以下的函数在页面里执行，由 installGameReader 放进每一个页面。检查与页面里的记录器都通过它们认识游戏。

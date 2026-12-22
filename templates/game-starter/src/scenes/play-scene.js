@@ -2,6 +2,7 @@ import * as Phaser from 'phaser';
 import { addGround, addPlayerMark, addText, PLAYER_FIGURE, PLAYER_LOOKS, SIZES } from '../art.js';
 import {
   addMuteControl,
+  addVolumeKeys,
   CONTROL_POSITIONS,
   controlLabelKeys,
   DUO_KEYS,
@@ -38,6 +39,9 @@ const START_X_FRACTIONS = { 1: [0.5], 2: [0.3, 0.7] };
 // 两个玩家时，每个玩家那一组 HUD 的左边缘（world 像素）。玩家 2 的一组结束在静音控件的左边
 const DUO_HUD_LEFT_X = [24, 836];
 const OUT_HUD_ALPHA = 0.35;
+
+// 碰撞用的圆在图形的中央，图形四周的描边不参加碰撞
+const centreCircle = (image, radius) => image.body.setCircle(radius, image.width / 2 - radius, image.height / 2 - radius);
 
 // 样例游戏：收集 mote，用 dash 撞碎 shade，坚持到时间结束。
 // 换成新游戏时，替换这个文件里的规则；输入、HUD、结算的写法可以沿用。
@@ -107,6 +111,7 @@ export class PlayScene extends Phaser.Scene {
     this.pauseControl = makeTouchTarget(addText(this, x, y, 'II', 36).setOrigin(0.5).setDepth(HUD_DEPTH));
     this.pauseControl.on('pointerup', () => this.pauseRound());
     this.muteControl = addMuteControl(this).setDepth(HUD_DEPTH);
+    addVolumeKeys(this);
   }
 
   // 一个玩家：分数与 combo 在左上角，生命值排列在静音控件的左边
@@ -236,6 +241,7 @@ export class PlayScene extends Phaser.Scene {
 
     this.updateGround({
       players: this.playerSprites.map(({ x, y }, index) => ({ x, y, isIn: isIn(this.state.players[index]) })),
+      things: [...this.motes.getChildren(), ...this.shades.getChildren()].map(({ x, y }) => ({ x, y })),
       secondsLeft: this.state.secondsLeft,
       reducedMotion: this.reducedMotion,
     });
@@ -248,7 +254,7 @@ export class PlayScene extends Phaser.Scene {
     const next = startDash(this.state, index, TUNING);
     const sprite = this.playerSprites[index];
     if (next === null) {
-      if (isDashRefused(this.state, index)) happen(this, 'refused', { x: sprite.x, y: sprite.y, mark: this.refusalMarks[index] });
+      if (isDashRefused(this.state, index)) happen(this, 'refused', { x: sprite.x, y: sprite.y, player: index, mark: this.refusalMarks[index] });
       return;
     }
     this.state = next;
@@ -284,7 +290,7 @@ export class PlayScene extends Phaser.Scene {
       Phaser.Math.RND.between(margin, height - margin),
       'mote',
     );
-    mote.body.setCircle(TUNING.mote.radius);
+    centreCircle(mote, TUNING.mote.radius);
   }
 
   // shade 从 world 的四条边之一出现
@@ -295,14 +301,14 @@ export class PlayScene extends Phaser.Scene {
     const x = side === 0 ? radius : side === 1 ? width - radius : Phaser.Math.RND.between(radius, width - radius);
     const y = side === 2 ? radius : side === 3 ? height - radius : Phaser.Math.RND.between(radius, height - radius);
     const shade = this.shades.create(x, y, 'shade');
-    shade.body.setCircle(radius);
+    centreCircle(shade, radius);
   }
 
   collectMote(index, mote) {
     if (this.state.finished) return;
     const { round, gained } = pickupMote(this.state, index, TUNING);
     this.state = round;
-    happen(this, 'pickup', { x: mote.x, y: mote.y, words: `+${gained}`, combo: round.players[index].combo });
+    happen(this, 'pickup', { x: mote.x, y: mote.y, words: `+${gained}`, player: index, combo: round.players[index].combo });
     this.lessons.learn(index, 'gather');
     mote.destroy();
     this.spawnMote();
@@ -313,7 +319,7 @@ export class PlayScene extends Phaser.Scene {
     if (outcome === 'none') return;
     this.state = round;
     if (outcome === 'smash') {
-      happen(this, 'smash', { x: shade.x, y: shade.y, words: `+${gained}` });
+      happen(this, 'smash', { x: shade.x, y: shade.y, words: `+${gained}`, player: index });
       this.lessons.learn(index, 'smash');
       shade.destroy();
       return;
@@ -321,7 +327,7 @@ export class PlayScene extends Phaser.Scene {
 
     const sprite = this.playerSprites[index];
     this.hearts[index][round.players[index].lives].setVisible(false);
-    happen(this, outcome === 'out' ? 'out' : 'hurt', { x: sprite.x, y: sprite.y, words: '-1' });
+    happen(this, outcome === 'out' ? 'out' : 'hurt', { x: sprite.x, y: sprite.y, words: '-1', player: index });
     shade.destroy();
     // 出局的玩家离开场地：sprite 隐藏，physics body 停用，overlap 不再发生。
     // 他的 HUD 从这一刻起变暗；最后一个玩家出局时这一局同时结束，update 不再刷新 HUD，所以在这里刷新

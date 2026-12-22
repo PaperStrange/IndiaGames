@@ -55,13 +55,14 @@ export function startSessionLog(game, keyOwners, input) {
     }, NOTE_MILLISECONDS);
   };
 
-  listen('keydown', (event) => {
-    if (event.repeat) return;
-    if (SAVE_CODES.includes(event.code)) save();
-    else add('keydown', { code: event.code });
+  // 与 Ctrl 或 Command 一起按下的 0 键属于浏览器的缩放
+  listen('keydown', ({ code, repeat, ctrlKey, metaKey }) => {
+    if (repeat) return;
+    if (!SAVE_CODES.includes(code)) add('keydown', { code });
+    else if (!ctrlKey && !metaKey) save();
   });
-  listen('keyup', (event) => {
-    if (!SAVE_CODES.includes(event.code)) add('keyup', { code: event.code });
+  listen('keyup', ({ code }) => {
+    if (!SAVE_CODES.includes(code)) add('keyup', { code });
   });
   for (const type of ['pointerdown', 'pointerup', 'pointercancel']) {
     listen(type, ({ pointerId, pointerType, clientX }) => {
