@@ -15,7 +15,8 @@ const WORDS_RISE = 48;
 // details 是这一次的情况，每种声音与 effect 从里面读取自己需要的部分：
 //   x, y      发生的位置，world 像素
 //   words     显示在那个位置的文字
-//   player    玩家编号，从 0 开始
+//   notice    显示 words 的一个 text，它有自己的位置
+//   player    这件事属于哪个玩家，编号从 0 开始
 //   combo     玩家现在的 combo
 //   mark      玩家身上的标记，一个 image
 //   buttons   { 选项: 按钮 }，chosen 是选中的选项
@@ -81,6 +82,13 @@ export const EFFECTS = {
     if (prefersReducedMotion()) return;
     scene.tweens.killTweensOf(mark);
     scene.tweens.add({ targets: mark, scale: { from: 1.4, to: 1 }, duration: 120 });
+  },
+
+  // 一段文字在它自己的位置显示片刻，然后隐藏
+  notice(scene, { milliseconds }, { notice, words }) {
+    notice.setText(words).setVisible(true);
+    notice.getData('hideTimer')?.remove();
+    notice.setData('hideTimer', scene.time.delayedCall(milliseconds, () => notice.setVisible(false)));
   },
 
   // 选中的按钮换成选中的样子，其余的换成平时的样子

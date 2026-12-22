@@ -38,7 +38,7 @@ Each file has one owning role, so several agents can work at the same time.
 | `src/rules.js` | Pure rule functions, tested in Node | gameplay-engineer |
 | `src/scenes/*.js` | Scenes: boot, title, play, pause, over | gameplay-engineer |
 | `src/modes.js` | The player counts, and which modes the title screen offers | gameplay-engineer |
-| `src/controls.js` | One action per key press, the two players' keys by physical position, touch targets, the mute control | gameplay-engineer |
+| `src/controls.js` | One action per key press, the two players' keys by physical position, touch targets, the mute control, the volume keys | gameplay-engineer |
 | `src/motion.js` | The player's reduced-motion setting, read in this one place | gameplay-engineer |
 | `src/bots.js` | The rules by which a bot plays a player, tested in Node | gameplay-engineer |
 | `tests/game.mjs` | What the quick check knows about this game: the keys of each player, how to read a round, the bot of each player. A new game rewrites it | gameplay-engineer |
@@ -50,7 +50,7 @@ Each file has one owning role, so several agents can work at the same time.
 | `src/main.js`, `src/i18n.js`, `vite.config.js`, `public/`, the rest of `tests/` | Game setup, language setup, build, licence texts, tests | gameplay-engineer |
 | `src/looks/*.js` | One file per look: every colour, the text styles, the two players, the ground of each screen. `index.js` lists them and names the look of the game | game-artist |
 | `src/art.js` | Texts, buttons and marks in the colours of the look, smallest sizes, every other texture | game-artist |
-| `src/sounds.js` | Instruments, sound effects, music, the mute state | audio-designer |
+| `src/sounds.js` | Instruments, each player's own sound, sound effects, music, the volume and the mute state | audio-designer |
 | `src/locales.js` | All player-facing text in three languages | writer-localizer |
 | `DESIGN.md` | The design record | game-designer |
 | `WAVES.md` | The clock, the usage readings, the wave cards, the night list and the cut proposals | producer |
@@ -65,6 +65,7 @@ The title screen offers "1 player" (the default) and "2 players", by the keys 1 
 | Dash | Space; a quick tap or click; a second finger; gamepad button A | Space; a quick tap or a second finger in the left half; gamepad 1 button A | Enter; a quick tap or a second finger in the right half; gamepad 2 button A |
 | Pause, resume | P or the pause control; P or a tap resumes | the same | the same |
 | Mute | M or the mute control, on every screen | the same | the same |
+| Volume | The two keys to the right of 0 in the row of digits: the left one down, the right one up, on every screen | the same | the same |
 | Language | L or the language control, on the title screen | the same | the same |
 
 In two-player mode the keys are read by their physical position (`KeyboardEvent.code`), so the two clusters stay where they are on AZERTY and JIS keyboards. The two sets share no key, and neither uses a modifier key or a key the browser keeps for itself. Two people at one device hold it in landscape, one at each short edge.
@@ -82,7 +83,9 @@ In two-player mode the keys are read by their physical position (`KeyboardEvent.
 - **Dash**: while the dash cools down the player is drawn as an outline. A dash press during that time is refused with a short sound (`refuse` in `src/sounds.js`) and a ring with a bar on the player for 300 ms. Each player's dash has its own noise voice, so two dashes at the same moment both sound.
 - **Result screen**: the name of the game stands above the result, so that a photo of the screen names it. During the hold three dots light up one after the other. When the hold ends, the prompt for the next round takes their place, and from then on a new press counts. A key or finger held through the hold starts nothing.
 - **Upright touch devices**: when a touch device's viewport is taller than wide, a page-text hint (20 CSS px, `#turn-hint` in `index.html`) asks the player to turn the device, and a running round pauses. Turning the device back removes the hint and continues the round; a round the player paused stays paused.
-- **Sound** starts on the first key press, click or tap, on any screen and whatever that input does in the game, which is when browsers allow audio. A round can start before the sound does, and the sound joins it. The mute state can be set before that.
+- **Sound** starts on the first key press, click or tap, on any screen and whatever that input does in the game, which is when browsers allow audio. A round can start before the sound does, and the sound joins it. The mute state and the volume can be set before that.
+- **Volume and levels**: the keys `Minus` and `Equal` change the volume in ten levels of 3 dB, from level 8 at the start, and the level shows for 1.5 seconds under the mute control. The pause screen names the keys. A change of volume ends the mute, and with Ctrl or Command the two keys stay the browser's zoom. Every sound passes a limiter and a ceiling of -1 dBFS, so that many sounds at once stay free of distortion. The music is quieter than every other sound. `tests/sound-browser.mjs` measures all of this.
+- **Which player is that**: the same event sounds low for player 1 and high for player 2, each with a waveform of its own (`PLAYER_VOICES` in `src/sounds.js`). A scene gives `player` to `happen`.
 - **Focus**: inside another page's frame, such as an itch.io game page, the player's first mouse click gives the game keyboard focus (`input.mouse.preventDefaultDown: false` in `src/main.js`). The game itself never calls `window.focus()` (`autoFocus: false`).
 - **Reduced motion**: when the player's system asks for reduced motion (`prefers-reduced-motion`, read in `src/motion.js`), the blinking prompts stand still, a still burst image takes the place of the particles, a score number and the "-1" of a lost life appear at rest above their event, a dash shows the `player-dash` texture at the player's usual size, the camera shake and flash are off, and the three dots of the result screen stand still. The outline of the cooldown, the mark of a refused dash and the dim side of a player who is out are still forms in every setting.
 - **Sizes**: the world is 1280 x 720 world px and scales to fit the window. `SIZES` in `src/art.js` gives the smallest text (28 world px) and the smallest touch target (88 world px). On an 844 x 390 landscape phone these are 15.2 and 47.7 CSS px.
