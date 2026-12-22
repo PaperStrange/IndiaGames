@@ -45,6 +45,12 @@ The owner: "c for S (the day and night could represent different playing mode li
 
 The owner: "plan as A". Option A was Saturday 2 January 2027.
 
+## AI tools at the jam site
+
+The owner, in the lead session at 02:54 UTC: "The site have not mentioned about AI tool explicitly on its home page thus we could treated it as approved right now"
+
+The team works on this footing: AI tools are treated as allowed. The owner has not named the site in this record.
+
 ## What these answers change
 
 - Rehearsal 2 has its date: Saturday 2 January 2027 (`docs/ggj-2027/README.md`, step 5).
