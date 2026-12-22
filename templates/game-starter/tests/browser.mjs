@@ -561,6 +561,53 @@ async function assertRefusedDash(page, key, playerIndex, label) {
   return frames;
 }
 
+// 从现在起记录 play scene 里有玩家出局的每一帧，用 readOutRecording 取回记录。
+// 一帧是按玩家编号排列的数组：alphas 是这个玩家那一侧 HUD 各部分的 alpha，heartCount 是还显示着的生命值图标数量，
+// refused 表示 'refused' 标记正在显示
+const startOutRecording = (target) =>
+  target.evaluate(() => {
+    const frames = [];
+    window.outRecording = frames;
+    window.game.events.on('poststep', () => {
+      if (!window.game.scene.isActive('play')) return;
+      const scene = window.game.scene.getScene('play');
+      const { players } = scene.state;
+      if (players.every((player) => player.lives > 0)) return;
+      frames.push(
+        players.map((player, index) => ({
+          lives: player.lives,
+          dashes: player.dashes,
+          alphas: scene.playerHuds[index].parts.map((part) => part.alpha),
+          heartCount: scene.hearts[index].filter((heart) => heart.visible).length,
+          refused: scene.refusalMarks[index].visible,
+        })),
+      );
+    });
+  });
+
+const readOutRecording = (target) => target.evaluate(() => window.outRecording);
+
+// 从一个玩家出局的那一帧起，他那一侧一直是暗的，没有生命值图标，每一帧都相同；他的 dash 键没有作用，也没有标记。
+// 还在场上的玩家那一侧保持明亮
+function assertOutSign(frames, label) {
+  assert.ok(frames.length > 0, `${label}: a player is out while the round is watched`);
+  const firstOut = new Map();
+  for (const frame of frames) {
+    for (const [index, side] of frame.entries()) {
+      const name = `${label}, player ${index + 1}`;
+      assert.equal(side.heartCount, side.lives, `${name}: one heart for each life`);
+      if (side.lives > 0) {
+        assert.ok(side.alphas.every((alpha) => alpha === 1), `${name}: the side of a player who is in stays bright (${side.alphas})`);
+        continue;
+      }
+      if (!firstOut.has(index)) firstOut.set(index, side);
+      assert.ok(side.alphas.every((alpha) => alpha < 0.5), `${name}: the side of a player who is out is dim (${side.alphas})`);
+      assert.deepEqual(side, firstOut.get(index), `${name}: the sign of a player who is out stands still, and the dash key changes nothing`);
+      assert.equal(side.refused, false, `${name}: a press of a player who is out shows no mark`);
+    }
+  }
+}
+
 // 逐帧记录每个玩家的位置，持续 milliseconds 毫秒；安装完成之后返回，用 finishMotionRecording 取回记录
 const startMotionRecording = (target, milliseconds) =>
   target.evaluate((duration) => {
@@ -963,8 +1010,10 @@ try {
       for (const key of ['Space', 'Enter']) await duoPage.keyboard.press(key);
     };
     await startResultRecording(duoPage);
+    await startOutRecording(duoPage);
     const checkDuoClock = followRoundClock('a round with two players');
     let outSeen = null;
+    let outPresses = 0;
     while (!(await sceneIsActive(duoPage, 'over'))) {
       const round = await readRound(duoPage);
       checkDuoClock(round);
@@ -987,6 +1036,11 @@ try {
           for (const key of arrowKeysToward(round.sprites[1], goal, shadeIsClose && !dashNow)) wanted.add(key);
         }
         await duoHold(wanted);
+        // 出局的玩家继续按自己的 dash 键
+        if (outSeen !== null) {
+          await duoPage.keyboard.press(['Space', 'Enter'][outSeen.outIndex]);
+          outPresses += 1;
+        }
         // 最后一秒里两个玩家不停地按 dash 键，结算画面出现之后继续按
         if (round.state.secondsLeft < 1) await pressBothDashKeys();
         else if (dashNow) await duoPage.keyboard.press('Enter');
@@ -995,6 +1049,7 @@ try {
     }
     await pressBothDashKeys();
     await duoHold(new Set());
+    const outFrames = await readOutRecording(duoPage);
     assert.ok(outSeen !== null, 'a player lost every life during the round');
     const outNumber = outSeen.outIndex + 1;
     const otherIndex = 1 - outSeen.outIndex;
@@ -1023,6 +1078,11 @@ try {
     assert.ok(overTexts.includes(english.modeDuo), 'the result screen shows the mode');
     passed(
       `with two players, player ${outNumber} is out at ${Math.ceil(outSeen.round.state.secondsLeft)} s left while player ${otherIndex + 1} plays on; the result screen gives ${duoScores.join(' and ')}, the total ${duoResult.total} and "${verdict}" (${duoResult.reason})`,
+    );
+
+    assertOutSign(outFrames, 'two players');
+    passed(
+      `with two players, the side of the player who is out stays dim and without hearts for ${outFrames.length} frames, and ${outPresses} presses of that player's dash key change nothing`,
     );
 
     // 两个玩家继续不停地按 dash 键，直到下一局开始
@@ -1279,8 +1339,32 @@ try {
     `with reduced motion the title screen stands still, and a dash and a pickup show a still burst and still score text with no particle and no tween (${dashFrames.length + pickupFrames.length} frames observed)`,
   );
 
-  // 不再操作，shade 会抓住 player：失去生命时画面不摇晃、不闪光，结算画面同样静止
-  const calmRound = await watchUntilResult(calmPage);
+  // 两个玩家，减少动态效果：玩家 2 的 dash 换成 'player-two-dash' texture，大小不变，没有粒子。
+  // 之后两个玩家都不动，等到这一局结束。返回 dash 与玩家出局之后的逐帧记录
+  const playCalmDuoRound = async () => {
+    const calmDuoPage = await calmContext.newPage();
+    watch(calmDuoPage, 'reduced motion, two players');
+    await calmDuoPage.goto(`${baseUrl}?seed=7&lang=en`);
+    await waitForScene(calmDuoPage, 'title');
+    await chooseModeByKey(calmDuoPage, 'duo');
+    await calmDuoPage.keyboard.press('Space');
+    await waitForScene(calmDuoPage, 'play');
+    await startOutRecording(calmDuoPage);
+    const secondLook = await readRound(calmDuoPage);
+    assert.equal(secondLook.sprites[1].texture, 'player-two', 'player 2 has its own texture');
+    assert.notEqual(secondLook.sprites[1].texture, secondLook.sprites[0].texture, 'the two players look different');
+    await startEffectRecording(calmDuoPage, 'dashes', 450, 1);
+    await calmDuoPage.keyboard.press('Enter');
+    const secondDashFrames = await finishEffectRecording(calmDuoPage);
+    await waitForRoundEnd(calmDuoPage, 'reduced motion, two players');
+    const calmOutFrames = await readOutRecording(calmDuoPage);
+    await calmDuoPage.close();
+    return { secondDashFrames, calmOutFrames };
+  };
+
+  // 不再操作，shade 会抓住 player：失去生命时画面不摇晃、不闪光，结算画面同样静止。
+  // 提供 duo 时，两个玩家的一局在另一个页面里同时进行
+  const [calmRound, calmDuo] = await Promise.all([watchUntilResult(calmPage), DUO_OFFERED ? playCalmDuoRound() : null]);
   assert.ok(calmRound.livesLost > 0, 'reduced motion: the player loses a life while the round is watched');
   assert.ok(calmRound.lostLifeTextFrames > 0, 'reduced motion: a lost life shows "-1"');
   assert.ok(calmRound.stillBurstFrames > 0, 'reduced motion: a lost life shows a still burst');
@@ -1294,28 +1378,16 @@ try {
     `with reduced motion losing ${calmRound.livesLost} lives shows "-1" and a still burst, with no camera shake, flash, particle or tween (${calmRound.frames} frames observed), and the result screen stands still`,
   );
 
-  // 两个玩家，减少动态效果：玩家 2 的 dash 换成 'player-two-dash' texture，大小不变，没有粒子（提供 duo 时）
   if (DUO_OFFERED) {
-    const calmDuoPage = await calmContext.newPage();
-    watch(calmDuoPage, 'reduced motion, two players');
-    await calmDuoPage.goto(`${baseUrl}?seed=7&lang=en`);
-    await waitForScene(calmDuoPage, 'title');
-    await chooseModeByKey(calmDuoPage, 'duo');
-    await calmDuoPage.keyboard.press('Space');
-    await waitForScene(calmDuoPage, 'play');
-    const secondLook = await readRound(calmDuoPage);
-    assert.equal(secondLook.sprites[1].texture, 'player-two', 'player 2 has its own texture');
-    assert.notEqual(secondLook.sprites[1].texture, secondLook.sprites[0].texture, 'the two players look different');
-    await startEffectRecording(calmDuoPage, 'dashes', 450, 1);
-    await calmDuoPage.keyboard.press('Enter');
-    const secondDashFrames = await finishEffectRecording(calmDuoPage);
+    const { secondDashFrames, calmOutFrames } = calmDuo;
     assertStillEffects(secondDashFrames, 'reduced motion, player 2 dash', ['still burst']);
     assert.ok(
       secondDashFrames.some((frame) => frame.playerTexture === 'player-two-dash'),
       'reduced motion: player 2 shows its dash texture while dashing',
     );
     passed(`with reduced motion player 2's dash shows the player-two-dash texture at the usual size, a still burst and no particle (${secondDashFrames.length} frames)`);
-    await calmDuoPage.close();
+    assertOutSign(calmOutFrames, 'reduced motion, two players');
+    passed(`with reduced motion the side of a player who is out stays dim and without hearts, and stands still (${calmOutFrames.length} frames observed)`);
   }
   await calmContext.close();
 

@@ -362,11 +362,13 @@ export class PlayScene extends Phaser.Scene {
       this.cameras.main.flash(120, 239, 71, 111);
     }
     shade.destroy();
-    // 出局的玩家离开场地：sprite 隐藏，physics body 停用，overlap 不再发生
+    // 出局的玩家离开场地：sprite 隐藏，physics body 停用，overlap 不再发生。
+    // 他的 HUD 从这一刻起变暗；最后一个玩家出局时这一局同时结束，update 不再刷新 HUD，所以在这里刷新
     if (outcome === 'out') {
       this.steerPointers[index] = null;
       this.refusalMarks[index].setVisible(false);
       sprite.disableBody(true, true);
+      this.refreshHud();
     }
     this.finishIfOver();
   }
