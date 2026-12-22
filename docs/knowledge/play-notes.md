@@ -16,11 +16,11 @@ The owner gave no separate word on the details. The details below are the propos
 
 What the team does in every set, by the same proposal: it writes its expected pick before the owner looks (card A-11 in `art-direction.md`), it keeps one find from outside the owner's taste in every set of options (card A-7), and it turns play notes and tricks into cards the same day.
 
-On 20 December 2026 the owner has given none of the three inputs.
+State on 22 December 2026: the owner has given the rule tricks (table "Rule tricks by genre" below) and, for the looks, a yes or no to four starting points and a pick of five look families (table "Looks the owner named" below). The section "The three inputs" names what is still open.
 
 ## Proposals of 21 December 2026
 
-Proposals of the owner's game-jam chat, relayed by the lead session on 21 December 2026. They have the status of a proposal until the owner says yes to them. No row below is filled in for the owner.
+Proposals of the owner's game-jam chat, relayed by the lead session on 21 December 2026. The owner answered the four starting points on 22 December 2026. The other parts have the status of a proposal until the owner says yes to them.
 
 ### The owner's weekly outside choice
 
@@ -28,39 +28,56 @@ The team studies looks and games from outside both the owner's taste and the own
 
 ### The owner's yes or no to the four starting points
 
-The four looks the team read together as card A-10 of `art-direction.md`. The owner answers yes or no to the look of each. Three or four yeses support card A-10; two or fewer weaken it.
+The four looks the team read together as card A-10 of `art-direction.md`, with the numbers the owner's answer uses. Three or four yeses support card A-10; two or fewer weaken it.
 
-| Starting point | The owner's yes or no |
-|---|---|
-| The Adventures of Prince Achmed | |
-| Projection: First Light | |
-| Patapon | |
-| The menus of Persona 5 | |
+Owner's direction, 22 December 2026: "OK for 3 and 4 while the first and second one share no unique, outstanding attract for me". The owner saw a sketch and one line of description for each starting point, and no picture of the works.
+
+| Number | Starting point | The owner's yes or no |
+|---|---|---|
+| 1 | The Adventures of Prince Achmed | No |
+| 2 | Projection: First Light | No |
+| 3 | Patapon | Yes |
+| 4 | The menus of Persona 5 | Yes |
+
+Two yeses weaken card A-10, which states what the team now reads from the picks. Card A-19 holds the answer and its use.
 
 ### When each test of the role is scored
 
-T1, T4 and T5 are scored at the next set of look options. T2 and T3 are scored at rehearsal 2. No date is set for rehearsal 2 or rehearsal 3.
+T1, T4 and T5 are scored on the set of look options of 22 December 2026, in the table "Tests of the role" below. T1 and T4 are read again at the next set. T2 and T3 are scored at rehearsal 2, on Saturday 2 January 2027 (owner's direction, 22 December 2026: "plan as A", where option A was that date). Rehearsal 3 has no date.
 
 ### The three inputs
 
-The three inputs stay open with the owner: five looks loved and three disliked; the weekly play notes; one rule trick per genre.
+| Input | State on 22 December 2026 |
+|---|---|
+| Point | Open: five works whose look the owner loves and three whose look the owner dislikes, each named by the owner. The owner's answers to options that the game-jam chat wrote are on record in "Looks the owner named". |
+| Play | Open: no play note is on record. |
+| Tricks | Given: one trick each for sandbox, RTS and JRPG, on record in "Rule tricks by genre". |
 
 ## Tests of the role
 
 Proposed with the role. Each test is read at the point it names.
 
-| Id | Test | Read at | State on 20 December 2026 |
+| Id | Test | Read at | State on 22 December 2026 |
 |---|---|---|---|
-| T1 | The team's expected pick matches the owner's pick in 3 of 4 or better in the next set of looks. Two sets that fail reopen the choice of role. | The owner's next pick of looks | No set since the role was chosen |
+| T1 | The team's expected pick matches the owner's pick in 3 of 4 or better in the next set of looks. Two sets that fail reopen the choice of role. | The owner's next pick of looks | One set has failed. In the twelve looks of 22 December 2026 (`docs/jam-readiness-2026-12-22/LOOK.md`) the team expected three looks, and two of the three are among the owner's five picks, which is below 3 of 4. |
 | T2 | Six games are on record in "Play notes" with the evidence class "Human session" before rehearsal 2. | Rehearsal 2 | 0 of 6 |
-| T3 | At rehearsal 2 the lead asks `game-master` to check the three pitches against the rule tricks the owner named, and the check finds one pitch that builds on such a trick. | Rehearsal 2 | No trick named |
-| T4 | The find from outside the owner's taste is in every set of options. | Each set of options | No set since the role was chosen |
-| T5 | The next set of looks shows one line-built look at the same finish as a filled one (card A-13). Three of the owner's four picks of 18 December 2026 were also the most filled-in specimens, so the picks may follow the finish of a specimen as much as its stance. | The owner's next pick of looks | Open |
+| T3 | At rehearsal 2 the lead asks `game-master` to check the three pitches against the rule tricks the owner named, and the check finds one pitch that builds on such a trick. | Rehearsal 2 | Three tricks named (cards G-13, G-14 and G-15 of `game-design.md`); the check is due at rehearsal 2 |
+| T4 | The find from outside the owner's taste is in every set of options. | Each set of options | Met in the twelve looks of 22 December 2026: five are the team's finds, and two of the five (looks 10 and 11) belong to none of the fifteen families the owner was shown. Card A-21 of `art-direction.md` names what the team's finds have to include. |
+| T5 | The next set of looks shows one line-built look at the same finish as a filled one (card A-13). Three of the owner's four picks of 18 December 2026 were also the most filled-in specimens, so the picks may follow the finish of a specimen as much as its stance. | The owner's next pick of looks | Shown in the twelve looks of 22 December 2026. The owner picked both: the line-built look 2, One unbroken line, and its filled counterpart 3, Lamp behind glass (card A-13). |
 
 ## Looks the owner named
 
-| Date | Thing named | Loved or disliked | The owner's words | Card |
+The row of card A-30 is the owner's pick from twelve moving samples that the look studio made. The other rows of 22 December 2026 are the owner's answers to options that the game-jam chat wrote. For the four starting points the owner saw a sketch and one line of description each, and no picture of the works; the look families were shown as sketches. Works that the owner names as loved or disliked get rows of their own when the owner names them.
+
+| Date | Thing named | The owner's answer | The owner's words | Card |
 |---|---|---|---|---|
+| 22 December 2026 | The Adventures of Prince Achmed (starting point 1) | No | "OK for 3 and 4 while the first and second one share no unique, outstanding attract for me" | A-19 |
+| 22 December 2026 | Projection: First Light (starting point 2) | No | The same sentence | A-19 |
+| 22 December 2026 | Patapon (starting point 3) | Yes | The same sentence | A-19 |
+| 22 December 2026 | The menus of Persona 5 (starting point 4) | Yes | The same sentence | A-19 |
+| 22 December 2026 | Look families 1 pixel art, 6 ink line, 10 stained glass, 12 dark realistic 3D, 14 chart and diagram | Picked | "No need to only obey my game taste, give more options in trending indie games. For me, I'd like to pick 1,6,10,12,14, not interested in the rest" | A-20, A-21 |
+| 22 December 2026 | Look families 2 blocks, 3 low-poly 3D, 4 anime cel shading, 5 painted washes, 7 neon line on black, 8 flat poster colour, 9 shadow silhouette, 11 two-ink print, 13 soft pastel, 15 type as the picture | Left | The same two sentences | A-20 |
+| 22 December 2026 | Five of twelve looks for the jam game: 2 One unbroken line, 3 Lamp behind glass, 7 Slant, 8 House lights, 9 Cut house | Picked | "I would like to pick 2,3,7,8,9 from twelve jam look provided by the subsession named indiaGames look studio." | A-30 |
 
 ## Play list
 
@@ -88,5 +105,10 @@ The column "Week's outside choice" holds "Yes" for the one thing of the week tha
 
 ## Rule tricks by genre
 
-| Date | Genre | The trick in the owner's words | Jam-size reading | Card |
-|---|---|---|---|---|
+Owner's direction, 22 December 2026: "c for S (the day and night could represent different playing mode like creator and simulated store operation), a for R, d for J (rouge-like with a well designed progression and finincial system)". S is sandbox, R is RTS, J is JRPG. The game-jam chat wrote the lettered options. The column "Jam-size reading" is the game master's, a hypothesis until a person plays.
+
+| Date | Genre | Option the owner picked | The owner's words beside it | Jam-size reading | Card |
+|---|---|---|---|---|---|
+| 22 December 2026 | Sandbox | c: "Build by day, hold by night: a clock splits the round into making and defending" | "the day and night could represent different playing mode like creator and simulated store operation" | One place, two modes on one clock: the player makes something in the day mode, and the night mode puts that same thing to use, for example as a store that has to run. | `game-design.md` G-13 |
+| 22 December 2026 | RTS | a: "Circle of counters: three unit kinds, each beats one and loses to one" | None | Three unit kinds on one screen, with the other side's choice visible early enough to answer it. | `game-design.md` G-14 |
+| 22 December 2026 | JRPG | d: "Stack, then strike: buffs and weakenings set up one big hit" | "rouge-like with a well designed progression and finincial system" | Short fights in one run that starts again after a loss, with a few growth steps and one kind of money between the fights. | `game-design.md` G-15 |

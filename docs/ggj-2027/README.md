@@ -5,7 +5,8 @@ The owner's goal is Global Game Jam 2027: a new game made from a surprise theme 
 | File | Holds |
 |---|---|
 | [`RESEARCH.md`](RESEARCH.md) | The study of 14 December 2026: jam facts, how site awards work, 42 awarded games from 2024 to 2026, what all jammers build, themes, AI rules, demos to play, and what the study changes in the preparation |
-| [`PLAYBOOK.md`](PLAYBOOK.md) | The 48 hours: roles, schedule, rules |
+| [`PLAYBOOK.md`](PLAYBOOK.md) | The 48 hours: roles, six gates, schedule, rules |
+| [`SWARM.md`](SWARM.md) | The agent team in waves across the full cycle of a game: seats of each phase, wave rules, tiers, usage budget, hand-offs |
 | [`REHEARSAL-1.md`](REHEARSAL-1.md) | The first rehearsal: theme, three pitches, state |
 
 ## From the owner
@@ -19,7 +20,7 @@ The owner's goal is Global Game Jam 2027: a new game made from a surprise theme 
 - Jam week: 25–31 January 2027. Each site runs its own 48 hours inside the week. Prep Week with online sessions: 18–22 January 2027.
 - Registration has been open since 1 December 2026 on globalgamejam.org.
 - Global Game Jam calls itself non-competitive. Awards are given by jam sites and sponsors, usually at a showcase where everyone plays the games.
-- Games are uploaded to globalgamejam.org under a Creative Commons non-commercial share-alike licence.
+- Games are uploaded to globalgamejam.org under a licence that the team chooses, and the team grants the jam a perpetual right to host the game (owner to confirm).
 - The central policy allows AI tools. A jam site can set its own rule, and at least one site prohibits generative AI for 2027.
 
 Sources and details are in `RESEARCH.md`. globalgamejam.org refuses automated requests from this environment, so the owner reads the official pages.
@@ -41,7 +42,7 @@ The owner's feedback on the existing games: it is unclear how to play, loops rep
 | `scripts/new-game.sh` | Copies the starter to `<slug>/` on the game's branch and lists the places to edit by hand. |
 | `scripts/export-development.sh`, `scripts/write-build-manifest.py` | Run a starter-based game's checks and write `development/<game-id>/<version>/` with a build manifest in the existing format. |
 | `scripts/summarize-ggj-entries.py` | Prints the dataset numbers cited in `RESEARCH.md`. |
-| `.claude/agents/`, `.claude/skills/` | The team, mapped onto `docs/TEAM.md`, and four routines: `/jam-kickoff`, `/playtest`, `/jam-ship`, `/checkpoint`. |
+| `.claude/agents/`, `.claude/skills/` | The team, mapped onto `docs/TEAM.md`, and its routines: `/jam-kickoff`, `/jam-wave`, `/jam-night`, `/playtest`, `/jam-ship`, `/jam-keep`, `/learn`, `/pr-review`, `/checkpoint`. |
 | `AGENTS.md` | The owner's mandatory rules for every agent. |
 
 The starter has been run by its own tests and browser suite. No person has played a game made from it, and nobody has listened to its audio.
@@ -53,7 +54,7 @@ The jam game runs in the browser, built on the starter. The owner will judge God
 - **Iteration speed**: time from theme to the first playable build, typical time from a requested change to that change checked in a browser, and hours spent on tools.
 - **Market feedback**: what real players, jam visitors or a storefront ask for that a browser build serves poorly, such as a store download, play built around a gamepad, demanding 3D, or performance on phones.
 
-Facts from the study that bear on the question: among jam entries that declare a technology, Unity holds 57.0% and Godot grew from 16.0% to 25.6% between 2024 and 2026. Web builds grew from 15.2% to 27.6% of declared platforms, and Unity and Godot exports make up most of them. Whether this agent team can build, run and test a Godot project in this environment is untested; a trial of that belongs after the first rehearsal.
+Facts from the study that bear on the question: among jam entries that declare a technology, Unity holds 57.0% and Godot grew from 16.0% to 25.6% between 2024 and 2026. Among jam entries that declare a platform, the share that declares the web grew from 15.2% to 27.6% in the same years, and Unity and Godot exports make up most of the web builds. Whether this agent team can build, run and test a Godot project in this environment is untested; a trial of that belongs after the first rehearsal.
 
 ## Between now and the jam
 
@@ -61,8 +62,8 @@ Facts from the study that bear on the question: among jam entries that declare a
 2. **The owner plays the demos** listed in `RESEARCH.md` and notes what the list there asks.
 3. **Rehearsal 1, about four hours**, on the practice theme "Borrowed" with the pitch "With Interest" (`REHEARSAL-1.md`). Purpose: run the whole pipeline once, from pitch to a checked build.
 4. **The starter gains two players at one device**: a second set of keys, a second gamepad and two touch areas, covered by its browser suite.
-5. **Rehearsal 2, one day**, with a game for two players at one device. Purpose: a game a stranger finishes without help. One real person or pair plays it cold while the owner watches in silence and films it. That session is also the project's first recorded human observation of any build.
-6. **Rehearsal 3, half length**, with the export, the submission package, a practice upload and a mock booth: the owner sets the build on a table and a visitor plays with no explanation.
+5. **Rehearsal 2, one day**, with a game for two players at one device. Purpose: a game a stranger finishes without help. A real pair plays it cold while the owner watches in silence and, with the pair's agreement, films it. That session is also the project's first recorded human observation of any build. It tests gates 1 to 4 of the playbook: a pair plays cold for gates 2 and 3, and gate 1 is asked of a person who has not seen the game. With fewer than four gates passed, the producer proposes cuts, the owner decides each one, and rehearsal 3 starts from the game that those decisions leave.
+6. **Rehearsal 3, half length**, with the export, the submission package, a practice upload and a mock booth: the owner sets the build on a table and a visitor plays with no explanation. The mock booth tests gates 5 and 6. With a gate still open afterwards, the lead names it and the owner decides what the jam entry aims for.
 7. **Prep Week, 18–22 January 2027**: lessons from the rehearsals go into the starter, the playbook and the agent definitions, which then stay unchanged until the jam. Laptop, charger, headphones, gamepads and browser are checked.
 
 After each rehearsal five lines go into the "Lessons" section of the game's `DESIGN.md`: what cost the most time, where the agents went wrong, what to change in the starter.
