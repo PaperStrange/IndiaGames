@@ -17,7 +17,7 @@ The design record of this game. The fuller prompts live in `templates/game-demo/
 - Must (a complete loop: start, play, end, restart): the potato with its price, its hidden limit and its burst; two hands with one key each; two purses, the clock, the bell, the result and the restart; an answer in picture and sound to every press and every step of the price; the drawn key under each hand until its player's third press
 - Should: the look with one ground colour for each range of the price
 - Could: open
-- Cut first: the coins in flight
+- Cut first: the look with one ground colour for each range of the price
 
 ## Evidence
 
