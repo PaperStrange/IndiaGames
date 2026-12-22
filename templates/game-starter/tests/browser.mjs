@@ -18,12 +18,11 @@ const WORLD = TUNING.view;
 // 功能性文字与触摸目标在 844×390 的横屏手机上的尺寸下限
 const SMALLEST_TEXT_CSS_PIXELS = 14;
 const SMALLEST_TARGET_CSS_PIXELS = 44;
-// 一局用游戏时钟计时，帧数低的时候它比实际时间慢：Phaser 在页面启动或者窗口重新得到焦点之后的 120 帧里，
-// 每帧最多计 1/60 秒，之后超过 200 毫秒的帧按照较早的帧计时。
-// 所以等待一局结束时跟随游戏时钟：它最多走 roundSeconds，停住这么多毫秒就是错误
-const CLOCK_STILL_MILLISECONDS = 10000;
-// 一个 scene 最迟在这么多毫秒之内出现。九个版面页面同时打开时，标题画面在四个处理器核心上需要几秒
-const SCENE_MILLISECONDS = 30000;
+// 游戏对一次输入的回答需要几帧，与机器的快慢无关。处理器很忙的时候一帧可以长达几秒，
+// 所以等待的限度按游戏的帧计算。600 帧是每秒 60 帧时的十秒
+const FRAME_LIMIT = 600;
+// 页面没有载入，游戏不再产生帧，或者一局的时钟不再走的时候，等待在这么多毫秒之后结束
+const STALL_MILLISECONDS = 120000;
 const RESULT_HOLD_MILLISECONDS = TUNING.input.resultHoldSeconds * 1000;
 // 结算画面停留的时间按游戏时钟计算，按页面时钟测量时允许相差的毫秒数
 const RESULT_HOLD_TOLERANCE_MILLISECONDS = 150;
@@ -61,8 +60,9 @@ async function chooseModeByKey(page, mode) {
   if (MODE_CHOICE_OFFERED) await page.keyboard.press(`Digit${OFFERED_MODES.indexOf(mode) + 1}`);
 }
 
-// 页面里出现任何错误，测试进程就在出错的那一刻终止
+// 在 page.goto 之前调用：页面里出现任何错误，测试进程就在出错的那一刻终止；载入页面的限度是 STALL_MILLISECONDS
 function watch(page, name) {
+  page.setDefaultNavigationTimeout(STALL_MILLISECONDS);
   const stop = (problem) => {
     throw new Error(`${name}: ${problem}`);
   };
@@ -73,8 +73,29 @@ function watch(page, name) {
 }
 
 // 以下读取游戏状态的函数里，target 可以是 page，也可以是 page 里包含游戏的 frame
+
+// 等到页面里的 condition(argument) 成立，最多等 FRAME_LIMIT 个游戏的帧。
+// condition 在页面里执行，所以它以源码的形式传过去；window.waitStarts 记下每一次等待开始时的帧编号
+let waitCount = 0;
+function waitForGame(target, label, condition, argument) {
+  waitCount += 1;
+  return target.waitForFunction(
+    ([source, conditionArgument, waitId, frameLimit, message]) => {
+      const holds = new Function(`return (${source})`)();
+      if (holds(conditionArgument)) return true;
+      const frame = window.game ? window.game.loop.frame : 0;
+      window.waitStarts ??= {};
+      window.waitStarts[waitId] ??= frame;
+      if (frame - window.waitStarts[waitId] > frameLimit) throw new Error(`${message} within ${frameLimit} game frames`);
+      return false;
+    },
+    [condition.toString(), argument, waitCount, FRAME_LIMIT, label],
+    { timeout: STALL_MILLISECONDS },
+  );
+}
+
 const waitForScene = (target, key) =>
-  target.waitForFunction((sceneKey) => window.game && window.game.scene.isActive(sceneKey), key, { timeout: SCENE_MILLISECONDS });
+  waitForGame(target, `the ${key} scene shows`, (sceneKey) => Boolean(window.game?.scene.isActive(sceneKey)), key);
 
 const sceneIsActive = (target, key) => target.evaluate((sceneKey) => window.game.scene.isActive(sceneKey), key);
 
@@ -83,12 +104,13 @@ const AGAIN_TEXTS = LOCALES.map((locale) => resources[locale].translation.again)
 
 // 等到结算画面显示出开始下一局的提示
 const waitForAgainPrompt = (target) =>
-  target.waitForFunction(
+  waitForGame(
+    target,
+    'the prompt for the next round shows',
     (texts) =>
       window.game.scene.isActive('over') &&
       window.game.scene.getScene('over').children.list.some((object) => object.type === 'Text' && object.visible && texts.includes(object.text)),
     AGAIN_TEXTS,
-    { timeout: RESULT_HOLD_MILLISECONDS + 10000 },
   );
 
 // 从现在起记录结算画面的经过，时间都是页面的 performance.now()：
@@ -139,6 +161,8 @@ const readRound = (target) =>
     };
   });
 
+// 一局用游戏时钟计时，帧数低的时候它比实际时间慢：Phaser 在页面启动或者窗口重新得到焦点之后的 120 帧里，
+// 每帧最多计 1/60 秒，之后超过 200 毫秒的帧按照较早的帧计时。所以等待一局结束时跟随游戏时钟。
 // 返回的函数在每次读取 round 之后调用（readRound 的结果，可以是 null）：
 // 游戏时钟必须一直在走，并且不超过一局的时间
 function followRoundClock(label) {
@@ -150,7 +174,7 @@ function followRoundClock(label) {
       if (round.state.secondsLeft < secondsLeft) movedAt = Date.now();
       secondsLeft = round.state.secondsLeft;
     }
-    assert.ok(Date.now() - movedAt < CLOCK_STILL_MILLISECONDS, `${label}: the round clock moves until the result screen shows`);
+    assert.ok(Date.now() - movedAt < STALL_MILLISECONDS, `${label}: the round clock moves until the result screen shows`);
   };
 }
 
@@ -165,21 +189,23 @@ async function waitForRoundEnd(target, label) {
 
 // playerIndex 从 0 开始：0 是玩家 1
 const waitForDashCount = (target, count, playerIndex = 0) =>
-  target.waitForFunction(
+  waitForGame(
+    target,
+    `dash ${count} of player ${playerIndex + 1} starts`,
     ([expected, index]) => window.game.scene.getScene('play').state.players[index].dashes === expected,
     [count, playerIndex],
-    { timeout: 5000 },
   );
 
 // 上一次 dash 已经结束，冷却时间也已经过去
 const waitForDashReady = (target, playerIndex = 0) =>
-  target.waitForFunction(
+  waitForGame(
+    target,
+    `player ${playerIndex + 1} can dash again`,
     (index) => {
       const player = window.game.scene.getScene('play').state.players[index];
       return player.dashSecondsLeft <= 0 && player.dashCooldownSecondsLeft === 0;
     },
     playerIndex,
-    { timeout: 5000 },
   );
 
 // 静音控件显示的 texture：sound-on 或 sound-off
@@ -187,10 +213,11 @@ const readMuteTexture = (target, sceneKey) =>
   target.evaluate((key) => window.game.scene.getScene(key).muteControl.texture.key, sceneKey);
 
 const waitForMuteTexture = (target, sceneKey, textureKey) =>
-  target.waitForFunction(
+  waitForGame(
+    target,
+    `the mute control of the ${sceneKey} scene shows ${textureKey}`,
     ([key, expected]) => window.game.scene.getScene(key).muteControl.texture.key === expected,
     [sceneKey, textureKey],
-    { timeout: 2000 },
   );
 
 // scene 上某个控件中心的 world 坐标
@@ -412,7 +439,7 @@ async function checkLayout(context, sizeLabel, locale, mode) {
   const round = await readRound(sizePage);
   await touch.fingers('touchStart', [{ x: pointerBeside(round.player.x, 300).x, y: round.player.y, id: 1 }]);
   await sizePage.waitForTimeout(TUNING.input.tapMilliseconds + 250);
-  await sizePage.waitForFunction(() => window.game.scene.getScene('play').state.moved, null, { timeout: 10000 });
+  await waitForGame(sizePage, 'a held finger moves player 1', () => window.game.scene.getScene('play').state.moved);
   await touch.fingers('touchEnd', []);
   const afterMoveLayout = await measure('play', 'play after the first move', 2);
   const hintDash = resources[locale].translation.hintDash;
@@ -546,17 +573,18 @@ async function assertRefusedDash(page, key, playerIndex, label) {
   await startRefusalRecording(page, playerIndex);
   await page.keyboard.press(key);
   await waitForDashCount(page, dashes, playerIndex);
-  await page.waitForFunction((index) => window.game.scene.getScene('play').state.players[index].dashSecondsLeft === 0, playerIndex, { timeout: 5000 });
+  await waitForGame(page, `${label}: the dash ends`, (index) => window.game.scene.getScene('play').state.players[index].dashSecondsLeft === 0, playerIndex);
   await page.keyboard.press(key);
   const frames = await finishRefusalRecording(page);
   assert.equal((await readRound(page)).state.players[playerIndex].dashes, dashes, `${label}: the second press does not dash`);
   assert.ok(frames.some((frame) => frame.playerTexture === looks.cooling), `${label}: the player shows the cooldown`);
   assert.ok(frames.every((frame) => frame.distance < REFUSAL_LAG_WORLD_PIXELS), `${label}: the mark stays on the player`);
   await waitForDashReady(page, playerIndex);
-  await page.waitForFunction(
+  await waitForGame(
+    page,
+    `${label}: the player shows ${looks.normal} after the cooldown`,
     ([index, texture]) => window.game.scene.getScene('play').playerSprites[index].texture.key === texture,
     [playerIndex, looks.normal],
-    { timeout: 2000 },
   );
   return frames;
 }
@@ -686,10 +714,11 @@ async function assertDashesTogether(target, times, label, act) {
     const before = await readRound(target);
     await act();
     for (const index of [0, 1]) await waitForDashCount(target, before.state.players[index].dashes + 1, index);
-    await target.waitForFunction(
+    await waitForGame(
+      target,
+      `${label}, time ${time}: the round clock goes on`,
       (secondsBefore) => window.game.scene.getScene('play').state.secondsLeft < secondsBefore - 0.1,
       before.state.secondsLeft,
-      { timeout: 5000 },
     );
     assert.equal(await sceneIsActive(target, 'play'), true, `${label}, time ${time}: the round goes on`);
   }
@@ -715,7 +744,7 @@ function assertStillEffects(frames, label, expectedKinds) {
 // 返回观察到的帧数、这段时间里玩家 1 失去的生命数，以及出现过 "-1"、静止爆发图形、camera shake、camera flash、粒子、tween 的帧数
 const watchUntilResult = (target) =>
   target.evaluate(
-    (clockStillMilliseconds) =>
+    (stallMilliseconds) =>
       new Promise((resolve, reject) => {
         const scene = window.game.scene.getScene('play');
         const livesAtStart = scene.state.players[0].lives;
@@ -740,7 +769,7 @@ const watchUntilResult = (target) =>
             secondsLeft = scene.state.secondsLeft;
             clockMovedAt = performance.now();
           }
-          if (performance.now() - clockMovedAt > clockStillMilliseconds) {
+          if (performance.now() - clockMovedAt > stallMilliseconds) {
             reject(new Error('the round clock stood still before the result screen appeared'));
             return;
           }
@@ -760,7 +789,7 @@ const watchUntilResult = (target) =>
         };
         requestAnimationFrame(step);
       }),
-    CLOCK_STILL_MILLISECONDS,
+    STALL_MILLISECONDS,
   );
 
 // 一个 scene 里运行中的 tween 数，以及每个对象的 alpha 与 texture
@@ -814,13 +843,14 @@ try {
   // 等到标题画面用新语言重新创建完成（语言控件显示出新语言的名字）再按下一次 L
   for (const locale of ['ja', 'zh-Hans', 'en']) {
     await page.keyboard.press('KeyL');
-    await page.waitForFunction(
+    await waitForGame(
+      page,
+      `the title screen shows ${locale}`,
       ([expectedLocale, expectedName]) =>
         document.documentElement.lang === expectedLocale &&
         window.game.scene.isActive('title') &&
         window.game.scene.getScene('title').languageText.text.includes(expectedName),
       [locale, LOCALE_NAMES[locale]],
-      { timeout: 5000 },
     );
   }
   passed('L switches the language to ja, zh-Hans and back to en');
@@ -1086,15 +1116,17 @@ try {
     );
 
     // 两个玩家继续不停地按 dash 键，直到下一局开始
-    const mashingDeadline = Date.now() + RESULT_HOLD_MILLISECONDS + 10000;
-    let recording = await readResultRecording(duoPage);
-    while (recording.nextRoundAt === null) {
-      assert.ok(Date.now() < mashingDeadline, 'a new press starts the next round after the hold');
-      await pressBothDashKeys();
-      await duoPage.waitForTimeout(50);
-      recording = await readResultRecording(duoPage);
-    }
-    const { shownAt, promptAt, nextRoundAt, pressTimes } = recording;
+    const pressUntilNextRound = async () => {
+      while ((await readResultRecording(duoPage)).nextRoundAt === null) {
+        await pressBothDashKeys();
+        await duoPage.waitForTimeout(50);
+      }
+    };
+    await Promise.all([
+      waitForGame(duoPage, 'a new press starts the next round after the hold', () => window.resultRecording.nextRoundAt !== null),
+      pressUntilNextRound(),
+    ]);
+    const { shownAt, promptAt, nextRoundAt, pressTimes } = await readResultRecording(duoPage);
     const pressesInHold = pressTimes.filter((pressedAt) => pressedAt > shownAt && pressedAt < promptAt);
     const pressesAfterPrompt = pressTimes.filter((pressedAt) => pressedAt >= promptAt && pressedAt <= nextRoundAt);
     assert.ok(
