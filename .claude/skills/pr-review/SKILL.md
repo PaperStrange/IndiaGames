@@ -113,6 +113,6 @@ The level of an iteration is the highest level that any of its paths reaches. `C
 ## What the routine cannot do
 
 - It gives no approval. Its record is a comment, and it posts no review with the event `APPROVE`.
-- It merges nothing. The lead merges as step 8 of the checklist in `CLAUDE.md` says: the verdict on the head commit reads "ready", and the checks pass. Marking a draft as ready starts the check `release-gate` again, so the merge waits until every `release-gate` run of the head has a conclusion.
+- It merges nothing. The lead merges as step 8 of the checklist in `CLAUDE.md` says: the verdict on the head commit reads "ready", and the checks pass. The check `release-gate` runs when a pull request is opened and at each push, so the merge waits until the run of the head commit has the conclusion `success`.
 - At level `owner-reviewed` an agent review cannot stand in for the owner's own review. State this in the comment and ask the owner for the review.
 - Its verdict is development review by an agent. Human play, fluent language review, physical-device checks and release approval stay separate.

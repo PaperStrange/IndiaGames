@@ -1,6 +1,6 @@
 # Jam readiness: plan of 22 December 2026
 
-The iteration between 22 December 2026 and rehearsal 2 on Saturday 2 January 2027, with what follows up to the freeze of 18 January. The target is the owner's: an award at a Global Game Jam 2027 site, with a new browser game made in 48 hours.
+The iteration between 22 December 2026 and rehearsal 2 on Saturday 2 January 2027, with what follows up to Prep Week, which starts on 18 January. The target is the owner's: an award at a Global Game Jam 2027 site, with a new browser game made in 48 hours.
 
 The plan joins four plans written from four angles (the showcase, the clock, the owner's taste, a sceptic who builds least) and two judgements of them, on six maps of the same day. Those working records are on branch `ccr-b5f9f96b-8jmijd`, folder `jam-readiness-2026-12-22/`. Evidence class of all of it: desk work and automated runs by agents. No person outside the team has played a build of this project. The six gates of [`PLAYBOOK.md`](../ggj-2027/PLAYBOOK.md) are the team's best guess at what an entry needs; no record shows that passing them raises the chance of an award.
 
@@ -22,7 +22,7 @@ One writer for each file. A session that needs a change in another session's fil
 | Lead | The plan, the decisions with the owner, the final check and the merge of each pull request, the hand-over between sessions |
 | Starter workshop | `templates/game-starter/` and the scripts `new-game.sh`, `export-development.sh`, `write-build-manifest.py` |
 | Look studio | The look study, the look options for the owner, `docs/knowledge/art-direction.md`, [`LOOK.md`](LOOK.md), and the look files `templates/game-starter/src/looks/` once the workshop has made their seam |
-| Rehearsal desk | `docs/ggj-2027/REHEARSAL-2.md`, `REHEARSAL-3.md`, `docs/ggj-2027/sheets/`, the practice run, and later the submission scripts |
+| Rehearsal desk | `docs/ggj-2027/REHEARSAL-2.md`, `REHEARSAL-3.md`, `docs/ggj-2027/sheets/`, the practice run, and the submission scripts `package-submission.sh` and `capture-play.mjs` |
 | Routine queue | Confirming reviews, the checkpoint, `CLAUDE.md`, `.claude/`, `docs/knowledge/game-design.md`, `play-notes.md` and `team-craft.md`, and the edits to `docs/ggj-2027/README.md`, `RESEARCH.md`, `PLAYBOOK.md` and `SWARM.md` |
 
 ## Before rehearsal 2
@@ -41,7 +41,7 @@ One writer for each file. A session that needs a change in another session's fil
 | P9 | Lines in the routines: the quick check inside a wave, the full check by the lead alone, the files a new game rewrites, the table questions in the pitch step | Routine queue | `/pr-review` "ready" | P8 | 27 December |
 | P10 | A quarter of an hour at the owner's laptop with the one file: keys held at once by two pairs of hands, the sound, the name of the browser, the screen read aloud from two metres, the lessons read aloud in the pair's language | The owner, with five steps from the rehearsal desk | The owner's readings, written by the owner | P7 | 28 December |
 | P11 | A practice run of the day by agents, in a clone: kickoff from the scaffold, one wave, one cold play, the one file and its log; the game is Same Potato from the pitch drill of 22 December, with its repaired numbers | Rehearsal desk | A table of minutes lost, by cause; the cold-play report | P8 on its branch, P2, P3 | 29 December |
-| P12 | At most three repairs from the practice run, then a fresh scaffold that passes the quick and the full check, and one named commit for the day. The starter stays unchanged on 1 January | Starter workshop | Fresh clone, `new-game.sh`, install, both checks | P11 | 31 December |
+| P12 | At most three repairs from the practice run, then a fresh scaffold that passes the quick and the full check, and one named commit for the day. The starter stays unchanged on 1 January | Starter workshop | Fresh clone, `new-game.sh`, install, both checks | P10, P11 | 31 December |
 | P13 | Looks: the study and twelve samples for the owner's pick; then two of the picked looks as files, and a reader that measures a canvas (texts read above 0, text contrast, each player against the ground, different outlines for the two players) | Look studio; the reader by the starter workshop | The reader passes on each look; on 2 January the owner sees the day's game in both looks and answers with a digit; the pair plays a look only if the reader passes on it | P5 | 31 December |
 | P14 | One study of games for two at one device: what the waiting or the weaker player does | Routine queue | Cards for the pitch check, from sources read in full | | 29 December |
 | P15 | Two tests of a pitch with no code, from the game master's checks in the pitch drill: a potato, thirty coins and a caller; five paper cups and a coin | Rehearsal desk writes half a page; the owner plays with one person from outside the team | The owner's note | | An evening of the owner's choice |
@@ -52,13 +52,12 @@ On `main` since 22 December: the texts of P1, P2, P3 and P15 in [`REHEARSAL-2.md
 ```mermaid
 flowchart LR
     P0["P0 starter repairs"] --> P4["P4 quick check"] --> P5["P5 events, feel, seam"] --> P6["P6 lessons, start"] --> P7["P7 one file, log"] --> P8["P8 full check"]
-    P1["P1 people"] --> P2["P2 sheet"]
-    P1 --> P3["P3 day"]
+    P1["P1 people"] --> day
+    P2["P2 sheet"] --> P11
+    P3["P3 day"] --> P11
     P7 --> P10["P10 owner's laptop"]
     P8 --> P9["P9 routine lines"]
     P8 --> P11["P11 practice run"]
-    P2 --> P11
-    P3 --> P11
     P11 --> P12["P12 repairs, named commit"] --> day["2 January"]
     P10 --> P12
     P5 --> P13["P13 two looks"] --> day
@@ -101,7 +100,7 @@ On 1 January every session rests and no scheduled task runs, so that the usage w
 - At most four repairs, each named by a reading that was written before the day, each with a check that fails on the commit the pair played.
 - The booth: a way to the title from result and pause, one idle time per game taken from the log, full screen, menus by gamepad, text at the size of the owner's reading at two metres, the game's name on the result screen for the ballot.
 - The demo on the title, played by the bot policies. Impact in three strengths. A walk through every event in the browser. A bot table as a command.
-- The submission package and the booth sheet with the questions for gates 5 and 6.
+- The submission package (`scripts/package-submission.sh`, [`sheets/submission.md`](../ggj-2027/sheets/submission.md)) and the sheet with the questions for gates 5 and 6 ([`sheets/gates-5-and-6.md`](../ggj-2027/sheets/gates-5-and-6.md)), on `main` since 22 December, used on the game of rehearsal 3.
 - One night run with one long run, before rehearsal 3.
 - The owner's voice and pen in the game, when the owner says yes.
 - The minute on stage: sixty seconds on one card, spoken once with a clock in rehearsal 3. The owner's site gives its awards after demos on a large screen, so rehearsal 3 rehearses the demo: two volunteers play one round on a projected screen, and the text is sized for the back of a room.

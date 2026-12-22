@@ -67,7 +67,7 @@ Facts from the study that bear on the question: among jam entries that declare a
 
 ## Between now and the jam
 
-1. **The owner registers at the owner's site** and reads its rule on AI tools. Two questions to the site are open: who decides the awards and by what, and which 48 hours of the week the owner works.
+1. **The owner reads the rule of the owner's site on AI tools, then registers there.** Two questions to the site are open: who decides the awards and by what, and which 48 hours of the week the owner works.
 2. **The owner plays the demos** listed in `RESEARCH.md` and notes what the list there asks.
 3. **Rehearsal 1, about four hours**, on the practice theme "Borrowed" with the pitch "With Interest" (`REHEARSAL-1.md`). Purpose: run the whole pipeline once, from pitch to a checked build.
 4. **The starter gains two players at one device**: a second set of keys, a second gamepad and two touch areas, covered by its browser suite.
