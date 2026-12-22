@@ -15,7 +15,7 @@ This file is an outline. Its hours become a plan once the owner has given the da
 | Code | Question | Answers |
 |---|---|---|
 | D | On which days does it run? | **D1**: Saturday 9 to Sunday 10 January 2027 (proposed: a week then remains before Prep Week for the repairs it shows). **D2**: Saturday 16 to Sunday 17 January. **D3** with your own days. |
-| V | Can you bring visitors who have never met the game? | **V1**: three pairs, six people, one pair after the other (proposed: three pairs show whether an answer to "What stood out?" repeats, and each change of pairs tries the reset of the table). **V2** with another number. Names stay with you. |
+| V | Can you bring visitors who have never met the game? | **V1**: three pairs, one pair after the other, and one watcher who has never seen this game and reads the screen from two metres, seven people (proposed: three pairs show whether an answer to "What stood out?" repeats, and each change of pairs tries the reset of the table). Visitor 4 of `sheets/people.md` can be the watcher. **V2** with another number. Names stay with you. |
 | U | Where does the practice upload go? | **U1**: a draft page on itch.io that only you can open (proposed). **U2** with another place. You create the account and upload. |
 | C | Which licence does the game carry? | Your choice, after reading the policies page of globalgamejam.org. |
 | B | What stands on the table? | **B1** laptop alone, **B2** laptop with a monitor, with its size in inches |
@@ -35,7 +35,7 @@ One jam hour becomes 30 minutes. The night takes eight of the 24 hours, and the 
 | 22:00–22:30 | 14:00–14:30 | The booth is set up from `sheets/booth-setup.md`. | Every line of the sheet is ticked. |
 | 22:30–24:00 | 14:30–16:00 | The mock booth. One sheet per visitor or pair. The owner's results and five lines of lessons, `/jam-keep`, `/checkpoint`. | **Gates 5 and 6.** Results and lessons are in `DESIGN.md`, pushed. |
 
-A gate of 1 to 4 that is still open is tested on the same day. The round of a pair serves gate 3. Gate 2 is asked after "What stood out?", and for that pair the card on the table shows the title only. Gate 1 needs one more person who has seen neither the game nor the card. Gate 4 rests on the owner's own round.
+A gate of 1 to 4 that is still open is tested on the same day. The round of a pair serves gate 3. Gate 2 is asked after "What stood out?", and for that pair the card on the table shows the title only. Gate 1 needs a person who has seen neither the game nor the card; the watcher can answer it on arrival, away from the table. Gate 4 rests on the owner's own round.
 
 ## The package
 
@@ -64,7 +64,7 @@ The owner chooses the licence before the upload. It then stands, in the same wor
 
 ## Ready beforehand
 
-- [ ] Pull requests 47 and 55 are merged. They bring "Six gates", the "Gates" table, `/jam-wave`, `/jam-night`, `/jam-keep`, the licence facts and the three booth sheets.
+- [ ] Pull requests 47 and 55 are merged. They bring "Six gates", the "Gates" table, `/jam-wave`, `/jam-night`, `/jam-keep`, the licence facts, the list of people and the three booth sheets.
 - [ ] The starter's repairs for the booth are merged, and the game has them.
 - [ ] The two scripts have run once on the game.
 - [ ] The owner has read the submission form on globalgamejam.org, which refuses automated requests, and has corrected the fields of the submission sheet.
