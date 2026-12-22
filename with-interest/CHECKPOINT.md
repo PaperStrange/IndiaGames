@@ -1,8 +1,8 @@
-# Checkpoint — 22 December 2026, 08:35 UTC
+# Checkpoint — 22 December 2026, 13:00 UTC
 
-Written by the routine-queue session, a sub-session created on 20 December 2026 by the project's lead session at the owner's instruction. The 5-hour window is shared by all sessions of the owner; it stood at 84% at 08:28 UTC and resets at 12:30 UTC. No pull request is open at 08:30 UTC.
+Written by the routine-queue session, a sub-session created on 20 December 2026 by the project's lead session at the owner's instruction. The 5-hour window is shared by all sessions of the owner; it stood at 16% at 12:52 UTC and resets at 17:30 UTC. No pull request is open at 12:55 UTC.
 
-The plan of the iteration up to rehearsal 2 on 2 January 2027 is `jam-readiness-2026-12-22/PLAN.md` on branch `ccr-b5f9f96b-8jmijd`. It holds the packages P0 to P16 with their exit tests and dates.
+The plan of the iteration up to rehearsal 2 on 2 January 2027 is `docs/jam-readiness-2026-12-22/PLAN.md` on `main`. It holds the packages P0 to P16 with their exit tests and dates.
 
 ## The owner's decisions, in the owner's words
 
@@ -31,7 +31,7 @@ The plan of the iteration up to rehearsal 2 on 2 January 2027 is `jam-readiness-
 | Session | Owns |
 |---|---|
 | Lead (the father session) | The plan, the decisions with the owner, the final check and the merge of each pull request, and the day's records on `ccr-b5f9f96b-8jmijd`, folder `jam-readiness-2026-12-22/` |
-| Routine queue (this session) | Confirming reviews, this checkpoint, `CLAUDE.md`, `.claude/`, `docs/knowledge/game-design.md`, `play-notes.md` and `team-craft.md`, and the edits to `docs/ggj-2027/README.md`, `PLAYBOOK.md` and `SWARM.md` |
+| Routine queue (this session) | Confirming reviews, this checkpoint, `CLAUDE.md`, `.claude/`, `docs/knowledge/game-design.md`, `play-notes.md` and `team-craft.md`, and the edits to `docs/ggj-2027/README.md`, `RESEARCH.md`, `PLAYBOOK.md` and `SWARM.md` |
 | Starter workshop | `templates/game-starter/` and the scripts `new-game.sh`, `export-development.sh` and `write-build-manifest.py`, on `fix/starter-two-player-defects-2026-12-22` |
 | Rehearsal desk | `docs/ggj-2027/REHEARSAL-2.md`, `REHEARSAL-3.md`, `docs/ggj-2027/sheets/` and the practice run, on `plan/rehearsal-2-2026-12-22` |
 | Look studio | The look study, the look options for the owner and `docs/knowledge/art-direction.md` |
@@ -41,15 +41,17 @@ The plan of the iteration up to rehearsal 2 on 2 January 2027 is `jam-readiness-
 
 | Branch | Remote commit | State |
 |---|---|---|
-| `main` | `47b2e3a` | Holds pull requests #44 to #58. Pull requests #47 and #53 to #58 merged on 22 December 2026. This session read #47, #53, #54 and #56 back from the Pages address: 21 of 21, 1 of 1, 3 of 3 and 1 of 1 files match. Pull requests #50, #51 and #52 merged on 21 December 2026 and were read back from the Pages address: 70 of 70 and 2 of 2 changed files match their merge commits. |
+| `main` | `ca50220` | Holds pull requests #44 to #61. Pull requests #47 and #53 to #61 merged on 22 December 2026. This session read #47, #53, #54, #56, #60 and #61 back from the Pages address: 21 of 21, 1 of 1, 3 of 3, 1 of 1, 5 of 5 and 11 of 11 files match. Pull requests #50, #51 and #52 merged on 21 December 2026 and were read back from the Pages address: 70 of 70 and 2 of 2 changed files match their merge commits. |
 | `with-interest` | the commit that holds this file | The borrow rule, the tuning in force, the feel pass, and records that agree with `src/tuning.js`. |
 | `research/with-interest-records-2026-12-22` | `d7d0dd1` | Card G-5 in `docs/knowledge/game-design.md` with the tuning in force and four bot runs. Pull request #53, merged on 22 December 2026. |
 | `plan/swarm-layer-2026-12-17` | `44ba687` | The wave layer, the producer, the market scout and the six gates. Pull request #47, merged on 22 December 2026. |
 | `research/owner-answers-2026-12-22` | `2fca330` | The cards for the owner's answers of 22 December, written by the lead, and the picture sources of card A-17. Pull request #54, merged on 22 December 2026. |
 | `research/two-players-one-device-2026-12-22` | `420b62d` | Package P14: cards G-16 to G-19 on the waiting and the weaker player in games for two, from two papers read in full. Pull request #56, merged on 22 December 2026. |
 | `plan/rehearsal-2-2026-12-22` | `651b070` | The plan of rehearsal 2 and the sheets for the session with people, by the rehearsal desk. Pull request #55, merged on 22 December 2026, as is #57, the kit for rehearsal 3. |
-| `fix/starter-two-player-defects-2026-12-22` | `781cb63` | Repairs of the starter, by the starter workshop. No pull request at 07:57 UTC. |
-| `ccr-b5f9f96b-8jmijd` | `2358ffd` | The plan of the iteration and the working records of the lead session: six maps, the owner's answers and a restart record. |
+| `hub/site-name-2026-12-22` | `b40abe7` | The name "the Dream Of a Quantum" in the title and the header of the demo site and in three documents. Pull request #60, merged on 22 December 2026. |
+| `plan/jam-records-2026-12-22` | `4e1c961` | The public plan, the dates of rehearsals 2 and 3, the jam facts, the owner's direction on merges, the measurement in `/playtest` and the cards T-9 to T-12. Pull request #61, merged on 22 December 2026. |
+| `fix/starter-two-player-defects-2026-12-22` | `6748176` | Repairs of the starter, by the starter workshop. No pull request at 12:55 UTC. |
+| `ccr-b5f9f96b-8jmijd` | `b7f2df5` | The working plans and the working records of the lead session: six maps, the owner's answers and a restart record. |
 | `release/locale-device-contract-2026-11-06` | `f2a90c2` | Pull request #17, closed without a merge at the owner's instruction of 21 December; the branch stays. |
 | `memorable-moments-game` | `a41c0b1` | Small Hours with every kept card, version 0.4.0. |
 | `vivid-2.5d-photo-game` | `e23ca57` | Keeper's Frame with every kept card, version 0.4.0. KF-48 is repaired in part; KF-49 waits on a fluent reader. |
@@ -76,9 +78,8 @@ The plan of the iteration up to rehearsal 2 on 2 January 2027 is `jam-readiness-
 ## Next steps, in order
 
 1. **Confirming reviews** of the pull requests that the other sessions open, as the lead asks for them; the repairs of the starter come next. The lead merges on "ready". After each merge of a pull request of this session the changed files are read back from the Pages address.
-2. **The name of the online playable demo site**, "the Dream Of a Quantum", on a branch of its own, `hub/site-name-2026-12-22`: the title and the header of the dashboard, written as the owner wrote it, and `README.md`, `CLAUDE.md` and `docs/PUBLISHING.md` where they describe the public display. `tests/hub/browser.mjs`, the checks of `main`, `/pr-review`, then a draft pull request. Published builds and study packets stay byte for byte as they are.
-3. **The records branch** `plan/jam-records-2026-12-22`, cut from `main` with #47 in it: the dates of rehearsal 2 (2 January 2027) and rehearsal 3 (9 and 10 January 2027) and the owner's sentence on AI tools in `docs/ggj-2027/README.md`; the owner's direction on merges in "How work flows" and step 8 of `CLAUDE.md`; team-craft cards for the lessons of 20 and 22 December; the check in `/playtest` that the one enabled forward control lies inside the viewport at 390 × 844 and 1280 × 800; "What is open" in `CLAUDE.md`; the plan of the iteration as `docs/jam-readiness-2026-12-22/PLAN.md`, read as a member of the public would; a team-craft card on measuring a live sample by drawing one moment with and without each object, with the numbers of the look studio. On the same branch follows package P9 by 27 December, once the starter workshop has named its commands (P8): the quick check inside a wave, the full check by the lead alone, the files a new game rewrites, the table questions in the pitch step. The wording is in `plan-clock.md` C6 and `plan-judgement-build-keeper.md` J11.
-   The jam facts for `docs/ggj-2027/README.md` and `RESEARCH.md`, each with "owner to confirm", read from stored copies of the jam's own pages by another chat of the owner on 22 December: Prep Week 18 to 22 January 2027, the global theme reveal on 24 January, the jam from 25 to 31 January; source code is not required, open-source parts need a text file that names their licence, and a browser game is uploaded as a play link; the diversifiers of 2027 are announced in January, up to four per game; the form asks for name, description, theme, languages, diversifiers, platforms, tools, tags, video, build or play link, optional source, licence choice and a checkbox for AI use; the jam's central policy on AI sets no restrictions, and copyright rules apply.
+2. **Package P9**, by 27 December, on a branch of its own from `main`, once the starter workshop has named its commands (P8): the quick check inside a wave, the full check by the lead alone while no agent runs, the files a new game rewrites in `/jam-kickoff`, the table questions (`docs/ggj-2027/sheets/pitch-table-questions.md`) in the pitch step. The wording is in `plan-clock.md` C6 and `plan-judgement-build-keeper.md` J11, folder `jam-readiness-2026-12-22/` on branch `ccr-b5f9f96b-8jmijd`.
+3. **The owner reads** the rule of the owner's site on AI tools, registers there, puts the two questions to it, and confirms the jam facts marked "owner to confirm" in `docs/ggj-2027/README.md` and `RESEARCH.md`.
    On 1 January 2027 every session rests and no scheduled task runs, so that the 5-hour window is free for rehearsal 2.
 4. **The owner plays** the page and answers two questions: is the borrow verb worth building on, and is it fun. The next number of the tuning is chosen after that.
 5. **The owner looks, listens and tries on a phone** by the list in the description of pull request #51, and plays the play list in `docs/knowledge/play-notes.md` with three sentences per game.
@@ -95,8 +96,8 @@ The plan of the iteration up to rehearsal 2 on 2 January 2027 is `jam-readiness-
 - 20 December, 15:55 to 16:15 UTC, the routine-queue sub-session: four agents with clock limits, beside the parent's last agents, took the 5-hour window from 58% to 75%.
 - 20 December, 19:55 to 23:25 UTC, the routine-queue sub-session alone: about thirty agents, at most five at a time, each with a clock limit, took the 5-hour window from 0% to 74% and the weekly figure from 50% to 61%. In that time they finished the 52 cards, four new versions, two pull requests with two review rounds each, and the jam track's records and studies.
 - 21 December, 07:56 to 08:10 UTC: the readback of two merges and one small pull request with two review rounds, beside the other sessions of the owner, ended at 93% of the 5-hour window.
-- 22 December: the weekly figures were reset; 02:46 UTC 4% and 7%, 02:58 UTC 9% and 13%, 07:44 UTC 19% and 26%, 07:55 UTC 21% and 29%.
-- 22 December, the 5-hour window: 97% at 03:10 UTC and its limit at 03:12 UTC, with all sessions of the owner at work; 16% at 07:36 UTC, 29% at 07:44 UTC after one review of six minutes, 46% at 07:55 UTC after one study and its review, each beside the other sessions.
+- 22 December: the weekly figures were reset; 02:46 UTC 4% and 7%, 02:58 UTC 9% and 13%, 07:44 UTC 19% and 26%, 07:55 UTC 21% and 29%, 12:52 UTC 31% and 39%.
+- 22 December, the 5-hour window: 97% at 03:10 UTC and its limit at 03:12 UTC, with all sessions of the owner at work; 16% at 07:36 UTC, 29% at 07:44 UTC after one review of six minutes, 46% at 07:55 UTC after one study and its review, 85% at 08:30 UTC after four more reviews, each beside the other sessions. After the reset, 1% at 12:35 UTC and 16% at 12:52 UTC with two pull requests and their four review passes.
 - A call of the lead in its long conversation costs about 2 points of the 5-hour window and about 0.37 points of the weekly figure of the lead's model. An agent on Opus costs about a quarter of a point of the window per minute and nothing of that weekly figure.
 - Since 20 December a sub-session on Opus leads the routine queue. Agents carry clock limits in their briefs, work in one checkout each, and hand over to each other through files or commit subjects.
 
