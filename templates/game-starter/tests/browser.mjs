@@ -318,10 +318,8 @@ async function createTouch(context, page, canvasOwner = page) {
       type,
       touchPoints: worldPoints.map(({ x, y, id }) => ({ ...toPagePoint(canvasBox, x, y), id })),
     });
-  const tap = async (worldX, worldY) => {
-    await fingers('touchStart', [{ x: worldX, y: worldY, id: 1 }]);
-    await fingers('touchEnd', []);
-  };
+  // 按下与抬起一起发送，浏览器按顺序处理它们。这样处理器很忙的时候，手指停留的时间仍然在 tapMilliseconds 以内
+  const tap = (worldX, worldY) => Promise.all([fingers('touchStart', [{ x: worldX, y: worldY, id: 1 }]), fingers('touchEnd', [])]);
   return { fingers, tap };
 }
 
