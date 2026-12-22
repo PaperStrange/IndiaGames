@@ -101,7 +101,8 @@ On 1 January every session rests and no scheduled task runs, so that the 5-hour 
 - The submission package and the booth sheet with the questions for gates 5 and 6.
 - One night run with one long run, before rehearsal 3.
 - The owner's voice and pen in the game, when the owner says yes.
-- The minute on stage: sixty seconds on one card, spoken once with a clock in rehearsal 3.
+- The minute on stage: sixty seconds on one card, spoken once with a clock in rehearsal 3. A site that shows the games on a large screen before an audience and gives its awards afterwards decides by that demo, so rehearsal 3 then rehearses the demo: two volunteers play one round on a projected screen, and the text is sized for the back of a room.
+- The play link: a browser game is submitted to the jam with a link. The development preview on the project's Pages address is that link, published before the site opens its uploads.
 - Rehearsal 3 with six visitors in three pairs. Proposed for 9 and 10 January; the date is the owner's.
 
 ## Left out
@@ -115,4 +116,4 @@ On 1 January every session rests and no scheduled task runs, so that the 5-hour 
 1. A standing word on merges: whether the lead merges a pull request once its review reads "ready" and its checks pass.
 2. The dates of rehearsal 3.
 3. The hour and the language of the pair on 2 January.
-4. The jam site.
+4. The jam site, with two questions to each site the owner weighs: who decides its awards and by what, and which hours count as a team's working time.
