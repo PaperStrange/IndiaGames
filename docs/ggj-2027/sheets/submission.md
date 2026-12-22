@@ -52,12 +52,12 @@ globalgamejam.org refuses automated requests, so no agent has seen the jam's for
 
 **How to start the download**, text for the description when a build is uploaded:
 
-> Play it in the browser at: [play link]. To run the download, unzip it, open a terminal in the folder that holds `index.html`, run `python3 -m http.server 8200 --bind 127.0.0.1` (on Windows `py -m http.server 8200 --bind 127.0.0.1`), and open http://127.0.0.1:8200/ in a browser. Python 3 is needed.
+> Play it in the browser at: [play link]. To run the download, unzip it and open `index.html` with a double click. The game plays in your browser and needs no internet.
 
 ## Before the upload
 
 - [ ] The licence stands in the same words in the form, on this sheet, in the game's `LICENSE` file and in "Credits and tools" of `DESIGN.md`.
-- [ ] `third-party-notices.txt` stands at the top of the build and at the play link. Together with the two licence files beside it, it names each open-source part with its licence. Vite writes it from the packages in the bundle; the two licence files belong to eventemitter3, which is inside Phaser's own file, and to the preload code of Vite.
+- [ ] `third-party-notices.txt` stands at the top of the build and at the play link. Together with the two licence files beside it, it names each open-source part with its licence. Vite writes it from the packages in the bundle. `phaser-parts-licenses.txt` covers the code inside Phaser's own file, and `vite-LICENSE.txt` covers the code that Vite adds.
 - [ ] Every other third-party item (picture, sound, font, text) has a source and a licence in "Credits and tools" of `DESIGN.md`.
 - [ ] The play link shows the version on this sheet, and a full round has been played there.
 - [ ] The statement of AI use matches what was done.

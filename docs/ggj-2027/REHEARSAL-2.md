@@ -9,7 +9,7 @@
 | Starter of the day | One named commit of `main`, entered here on 31 December: open |
 | Sheets | [`people.md`](sheets/people.md), [`laptop-check.md`](sheets/laptop-check.md), [`two-tests-with-no-code.md`](sheets/two-tests-with-no-code.md) before the day; [`pitch-table-questions.md`](sheets/pitch-table-questions.md), [`gates-1-to-4.md`](sheets/gates-1-to-4.md), [`filming.md`](sheets/filming.md) on the day |
 
-This file is a plan, and its thresholds are hypotheses until people play. The one file that opens by double click, the log with its key 0, the quick check and the look reader are being built in the starter and are due before 31 December. The results are written by the owner, in the "Gates" table of the game's `DESIGN.md`.
+This file is a plan, and its thresholds are hypotheses until people play. The starter on `main` holds the one file that opens by double click, the log with its key 0, the quick check and the look reader. The results are written by the owner, in the "Gates" table of the game's `DESIGN.md`.
 
 ## Questions for the owner
 
