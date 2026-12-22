@@ -9,6 +9,13 @@ const MUSIC = {
   hat: [null, null, 'x', null, null, null, 'x', null, null, null, 'x', null, null, 'x', 'x', null],
 };
 
+// 每个玩家的 dash 有自己的噪声，按玩家编号排列，两个玩家同时 dash 时两个声音都能听到。
+// white 比 pink 明亮，所以音量更低
+const DASH_NOISES = [
+  { type: 'pink', volume: -16 },
+  { type: 'white', volume: -20 },
+];
+
 const PICKUP_NOTES = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6'];
 
 let instruments;
@@ -33,11 +40,14 @@ function createInstruments() {
   }).toDestination();
   buzz.volume.value = -14;
 
-  const whoosh = new Tone.NoiseSynth({
-    noise: { type: 'pink' },
-    envelope: { attack: 0.002, decay: 0.12, sustain: 0, release: 0.03 },
-  }).toDestination();
-  whoosh.volume.value = -16;
+  const whooshes = DASH_NOISES.map(({ type, volume }) => {
+    const whoosh = new Tone.NoiseSynth({
+      noise: { type },
+      envelope: { attack: 0.002, decay: 0.12, sustain: 0, release: 0.03 },
+    }).toDestination();
+    whoosh.volume.value = volume;
+    return whoosh;
+  });
 
   const bass = new Tone.MonoSynth({
     oscillator: { type: 'square' },
@@ -53,7 +63,7 @@ function createInstruments() {
   }).toDestination();
   hat.volume.value = -32;
 
-  return { blip, thump, buzz, whoosh, bass, hat };
+  return { blip, thump, buzz, whooshes, bass, hat };
 }
 
 // NoiseSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
@@ -79,7 +89,9 @@ const SOUNDS = {
     const note = PICKUP_NOTES[Math.min(PICKUP_NOTES.length - 1, combo - 1)];
     instruments.blip.triggerAttackRelease(note, '32n', now);
   },
-  dash: (now) => triggerNoise(instruments.whoosh, '16n', now),
+  dash: (now, playerIndex) => triggerNoise(instruments.whooshes[playerIndex], '16n', now),
+  // 短促、干涩：两个相邻的音同时响
+  refuse: (now) => instruments.blip.triggerAttackRelease(['C#4', 'D4'], 0.05, now),
   smash: (now) => {
     instruments.thump.triggerAttackRelease('C2', '8n', now);
     instruments.blip.triggerAttackRelease('C6', '32n', now);

@@ -495,6 +495,72 @@ const startEffectRecording = (target, counter, milliseconds, playerIndex = 0) =>
 
 const finishEffectRecording = (target) => target.evaluate(() => window.effectRecording);
 
+// 等待玩家 playerIndex 身上出现 'refused' 标记，然后逐帧记录，直到标记消失；安装完成之后返回，用 finishRefusalRecording 取回记录。
+// 每一帧记下标记与玩家之间的距离、标记的缩放、玩家的 texture 与运行中的 tween 数
+const startRefusalRecording = (target, playerIndex) =>
+  target.evaluate((index) => {
+    window.refusalRecording = new Promise((resolve, reject) => {
+      const scene = window.game.scene.getScene('play');
+      const sprite = scene.playerSprites[index];
+      const giveUpAt = performance.now() + 5000;
+      const frames = [];
+      const step = () => {
+        const marks = scene.children.list.filter((object) => object.type === 'Image' && object.visible && object.texture.key === 'refused');
+        const [mark] = marks.sort((first, second) => Math.abs(first.x - sprite.x) - Math.abs(second.x - sprite.x));
+        if (mark) {
+          frames.push({
+            distance: Math.hypot(mark.x - sprite.x, mark.y - sprite.y),
+            markScale: mark.scaleX,
+            playerTexture: sprite.texture.key,
+            tweens: scene.tweens.getTweens().length,
+          });
+        } else if (frames.length > 0) {
+          resolve(frames);
+          return;
+        }
+        if (performance.now() > giveUpAt) {
+          reject(new Error(`a dash of player ${index + 1} during the cooldown shows an answer that ends within 5 seconds (${frames.length} frames)`));
+          return;
+        }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }, playerIndex);
+
+const finishRefusalRecording = (target) => target.evaluate(() => window.refusalRecording);
+
+// physics 在 update 之后移动玩家，标记晚一帧跟上。最长的一帧计 200 毫秒，玩家在这段时间里最多移动这么远
+const REFUSAL_LAG_WORLD_PIXELS = TUNING.player.maxSpeed * 0.2 + 10;
+
+// 玩家 playerIndex 用 key 连续 dash 两次：第二次在冷却中，它不增加 dash 次数，玩家显示冷却中的 texture 与 'refused' 标记，
+// 冷却结束之后恢复平时的 texture。返回标记显示期间的逐帧记录
+async function assertRefusedDash(page, key, playerIndex, label) {
+  const looks = [
+    { normal: 'player', cooling: 'player-cooling' },
+    { normal: 'player-two', cooling: 'player-two-cooling' },
+  ][playerIndex];
+  await waitForDashReady(page, playerIndex);
+  const before = await readRound(page);
+  const dashes = before.state.players[playerIndex].dashes + 1;
+  await startRefusalRecording(page, playerIndex);
+  await page.keyboard.press(key);
+  await waitForDashCount(page, dashes, playerIndex);
+  await page.waitForFunction((index) => window.game.scene.getScene('play').state.players[index].dashSecondsLeft === 0, playerIndex, { timeout: 5000 });
+  await page.keyboard.press(key);
+  const frames = await finishRefusalRecording(page);
+  assert.equal((await readRound(page)).state.players[playerIndex].dashes, dashes, `${label}: the second press does not dash`);
+  assert.ok(frames.some((frame) => frame.playerTexture === looks.cooling), `${label}: the player shows the cooldown`);
+  assert.ok(frames.every((frame) => frame.distance < REFUSAL_LAG_WORLD_PIXELS), `${label}: the mark stays on the player`);
+  await waitForDashReady(page, playerIndex);
+  await page.waitForFunction(
+    ([index, texture]) => window.game.scene.getScene('play').playerSprites[index].texture.key === texture,
+    [playerIndex, looks.normal],
+    { timeout: 2000 },
+  );
+  return frames;
+}
+
 // 逐帧记录每个玩家的位置，持续 milliseconds 毫秒；安装完成之后返回，用 finishMotionRecording 取回记录
 const startMotionRecording = (target, milliseconds) =>
   target.evaluate((duration) => {
@@ -599,7 +665,7 @@ function assertStillEffects(frames, label, expectedKinds) {
 }
 
 // 在页面里逐帧观察 play scene，直到结算画面出现。
-// 返回观察到的帧数、这段时间里失去的生命数，以及出现过 camera shake、camera flash、粒子、tween 的帧数
+// 返回观察到的帧数、这段时间里玩家 1 失去的生命数，以及出现过 "-1"、静止爆发图形、camera shake、camera flash、粒子、tween 的帧数
 const watchUntilResult = (target) =>
   target.evaluate(
     (clockStillMilliseconds) =>
@@ -608,7 +674,16 @@ const watchUntilResult = (target) =>
         const livesAtStart = scene.state.players[0].lives;
         let secondsLeft = Infinity;
         let clockMovedAt = performance.now();
-        const seen = { frames: 0, livesLost: 0, shakeFrames: 0, flashFrames: 0, particleFrames: 0, tweenFrames: 0 };
+        const seen = {
+          frames: 0,
+          livesLost: 0,
+          lostLifeTextFrames: 0,
+          stillBurstFrames: 0,
+          shakeFrames: 0,
+          flashFrames: 0,
+          particleFrames: 0,
+          tweenFrames: 0,
+        };
         const step = () => {
           if (window.game.scene.isActive('over')) {
             resolve(seen);
@@ -630,6 +705,9 @@ const watchUntilResult = (target) =>
             if (camera.flashEffect.isRunning) seen.flashFrames += 1;
             if (scene.sparks.getAliveParticleCount() > 0) seen.particleFrames += 1;
             if (scene.tweens.getTweens().length > 0) seen.tweenFrames += 1;
+            const objects = scene.children.list;
+            if (objects.some((object) => object.type === 'Text' && object.text === '-1')) seen.lostLifeTextFrames += 1;
+            if (objects.some((object) => object.type === 'Image' && object.texture.key === 'burst')) seen.stillBurstFrames += 1;
           }
           requestAnimationFrame(step);
         };
@@ -755,6 +833,10 @@ try {
   assert.ok(livelyFrames.some((frame) => frame.playerScale > 1), 'by default the player grows while dashing');
   passed('by default the start prompt blinks, and Space dashes with particles and a larger player');
 
+  const refusalFrames = await assertRefusedDash(page, 'Space', 0, 'player 1');
+  assert.ok(refusalFrames.some((frame) => frame.markScale > 1), 'by default the mark of a refused dash moves');
+  passed(`a dash pressed during the cooldown is refused: player 1 shows the cooldown and a mark for ${refusalFrames.length} frames, and is itself again afterwards`);
+
   await page.keyboard.press('KeyP');
   await waitForScene(page, 'pause');
   const secondsLeftWhenPaused = await page.evaluate(() => window.game.scene.getScene('play').state.secondsLeft);
@@ -870,6 +952,9 @@ try {
 
     await assertOwnDashKeys(duoPage, duoPage, 'two players');
     passed('with two players, Space dashes only player 1 and Enter only player 2');
+
+    await assertRefusedDash(duoPage, 'Enter', 1, 'player 2');
+    passed('with two players, a dash of player 2 during the cooldown shows the cooldown and the mark on player 2');
 
     // 两个 bot 同时用键盘玩：玩家 1 用 W A S D 走向最近的 shade，直到失去全部生命；
     // 玩家 2 用方向键与 Enter 玩，做法与一个玩家时的 bot 相同
@@ -1128,13 +1213,13 @@ try {
     await chooseModeByKey(tiePage, 'duo');
     await tiePage.keyboard.press('Space');
     await waitForScene(tiePage, 'play');
-    await waitForRoundEnd(tiePage, 'two players, tie');
+    const seen = await watchUntilResult(tiePage);
     const outcome = await tiePage.evaluate(() => {
       const scene = window.game.scene.getScene('over');
       return { result: scene.result, texts: scene.children.list.filter((object) => object.type === 'Text').map((object) => object.text) };
     });
     await tiePage.close();
-    return outcome;
+    return { ...outcome, seen };
   };
 
   // ---------- 桌面：玩家要求减少动态效果 ----------
@@ -1155,6 +1240,13 @@ try {
     dashFrames.some((frame) => frame.playerTexture === 'player-dash'),
     'reduced motion: the player shows the dash texture while dashing',
   );
+
+  const calmRefusalFrames = await assertRefusedDash(calmPage, 'Space', 0, 'reduced motion, player 1');
+  assert.ok(
+    calmRefusalFrames.every((frame) => frame.markScale === 1 && frame.tweens === 0),
+    'reduced motion: the mark of a refused dash keeps its size and runs no tween',
+  );
+  passed(`with reduced motion a refused dash shows a still mark on the player (${calmRefusalFrames.length} frames observed)`);
 
   // 在一个 mote 上按住鼠标：游戏每一帧都让玩家朝指针移动，玩家沿直线经过这个 mote 并拾取它，
   // 转向由游戏自己逐帧完成，与测试读取状态的快慢无关。两个玩家时，mote 所在的半边决定由哪个玩家去拾取。
@@ -1190,6 +1282,8 @@ try {
   // 不再操作，shade 会抓住 player：失去生命时画面不摇晃、不闪光，结算画面同样静止
   const calmRound = await watchUntilResult(calmPage);
   assert.ok(calmRound.livesLost > 0, 'reduced motion: the player loses a life while the round is watched');
+  assert.ok(calmRound.lostLifeTextFrames > 0, 'reduced motion: a lost life shows "-1"');
+  assert.ok(calmRound.stillBurstFrames > 0, 'reduced motion: a lost life shows a still burst');
   for (const effect of ['shakeFrames', 'flashFrames', 'particleFrames', 'tweenFrames']) {
     assert.equal(calmRound[effect], 0, `reduced motion: ${effect} over ${calmRound.frames} frames`);
   }
@@ -1197,7 +1291,7 @@ try {
   await waitForAgainPrompt(calmPage);
   await assertSceneStandsStill(calmPage, 'over', 'reduced motion, result screen with the prompt');
   passed(
-    `with reduced motion losing ${calmRound.livesLost} lives shows no camera shake, flash, particle or tween (${calmRound.frames} frames observed), and the result screen stands still`,
+    `with reduced motion losing ${calmRound.livesLost} lives shows "-1" and a still burst, with no camera shake, flash, particle or tween (${calmRound.frames} frames observed), and the result screen stands still`,
   );
 
   // 两个玩家，减少动态效果：玩家 2 的 dash 换成 'player-two-dash' texture，大小不变，没有粒子（提供 duo 时）
@@ -1246,6 +1340,11 @@ try {
     assert.equal(tie.result.leader, null, 'a tie has no leader');
     assert.ok(tie.texts.includes(resources.en.translation.resultTie), 'the result screen names the tie');
     passed(`with two players and equal scores the result screen names a tie (${tie.result.reason})`);
+
+    // 这一局里没有人操作，粒子只来自失去生命
+    assert.ok(tie.seen.lostLifeTextFrames > 0, 'a lost life shows "-1"');
+    assert.ok(tie.seen.particleFrames > 0, 'a lost life sends out particles');
+    passed(`by default a lost life shows "-1" and particles (${tie.seen.frames} frames observed)`);
   }
 
   // ---------- 手机横屏：触摸 ----------

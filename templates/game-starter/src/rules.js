@@ -80,6 +80,12 @@ export function startDash(round, index, tuning) {
   });
 }
 
+// 还在场上的玩家在冷却中按下 dash，这次按下被拒绝，画面与声音给出回答
+export function isDashRefused(round, index) {
+  const player = round.players[index];
+  return !round.finished && isIn(player) && player.dashCooldownSecondsLeft > 0;
+}
+
 // mote 的分数归碰到它的玩家
 export function pickupMote(round, index, tuning) {
   const player = round.players[index];
