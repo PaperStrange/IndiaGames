@@ -32,54 +32,16 @@ export function onKeyPress(scene, keyName, action) {
   });
 }
 
-// 两个玩家时每个玩家的按键，按玩家编号排列，用物理位置 code 给出。
-// 玩家 1 的左手放在 W A S D 上，拇指按空格键；玩家 2 的右手放在方向键上，按 Enter 键。
-// 两组按键没有共用的键，也不用修饰键（Shift、Ctrl、Alt、Meta）与浏览器自己使用的键
-export const DUO_KEYS = [
-  { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', dash: 'Space' },
-  { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight', dash: 'Enter' },
-];
+// 每个玩家唯一的键，按玩家编号排列，用键盘上的物理位置（KeyboardEvent.code）给出。
+// PLAYER_KEY_LABELS 是它们显示给玩家的名称在 locales.js 里的 key
+export const PLAYER_CODES = ['Space', 'Enter'];
+export const PLAYER_KEY_LABELS = ['keySpace', 'keyEnter'];
 
-// 每个键属于哪个玩家，session log 用它读懂一次游玩：KEY_OWNERS[一局的玩家人数][玩家编号] 是 { steer: [code], act: [code] }
-const ownKeys = ({ up, left, down, right, dash }) => ({ steer: [up, left, down, right], act: [dash] });
-export const KEY_OWNERS = {
-  1: [{ steer: DUO_KEYS.flatMap((keys) => ownKeys(keys).steer), act: ['Space'] }],
-  2: DUO_KEYS.map(ownKeys),
-};
+// 每个键属于哪个玩家，session log 用它读懂一次游玩：KEY_OWNERS[一局的玩家人数][玩家编号] 是 { steer: [code], act: [code] }。
+// 这个游戏没有移动，steer 里没有键
+export const KEY_OWNERS = { 2: PLAYER_CODES.map((code) => ({ steer: [], act: [code] })) };
 
-// 每个动作的控件显示给玩家的名称，值是 locales.js 里的 key。KEY_LABELS 的第一层是一局的玩家人数，第二层是玩家编号
-const KEY_LABELS = {
-  1: [{ steer: 'keysSteerSolo', dash: 'keySpace' }],
-  2: [
-    { steer: 'keysSteerPlayerOne', dash: 'keySpace' },
-    { steer: 'keysSteerPlayerTwo', dash: 'keyEnter' },
-  ],
-};
-const TOUCH_LABELS = { steer: 'fingerSteer', dash: 'fingerDash' };
-const PAD_LABELS = { steer: 'padSteer', dash: 'padDash' };
-
-// inputs[index] 是玩家 index 按下开始时使用的输入方式：'keys'（键盘或鼠标）、'touch' 或 'pad'。
-// 返回每个玩家的 { steer, dash }
-export function controlLabelKeys(inputs) {
-  return inputs.map((input, index) => ({ keys: KEY_LABELS[inputs.length][index], touch: TOUCH_LABELS, pad: PAD_LABELS })[input]);
-}
-
-// 按键盘上的物理位置（KeyboardEvent.code，例如 'KeyW'、'ArrowLeft'）读取按键，AZERTY 与 JIS 键盘上按键的位置保持不变。
-// 返回一个 Set，里面是当前按住的 code。Phaser 停用这个 scene 的 Key（失去焦点、暂停、休眠）时，Set 同时清空
-export function trackHeldCodes(scene) {
-  const held = new Set();
-  const keyboard = scene.input.keyboard;
-  keyboard.on('keydown', (event) => held.add(event.code));
-  keyboard.on('keyup', (event) => held.delete(event.code));
-  const release = () => held.clear();
-  scene.game.events.on(Phaser.Core.Events.BLUR, release);
-  scene.events.on(Phaser.Scenes.Events.PAUSE, release);
-  scene.events.on(Phaser.Scenes.Events.SLEEP, release);
-  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.game.events.off(Phaser.Core.Events.BLUR, release));
-  return held;
-}
-
-// 两个玩家时，画面的左半边属于玩家 1，右半边属于玩家 2。返回这个 pointer 所在一侧的玩家编号
+// 画面的左半边属于玩家 1，右半边属于玩家 2。返回这个 pointer 所在一侧的玩家编号
 export function sideOfPointer(pointer) {
   return pointer.worldX < TUNING.view.width / 2 ? 0 : 1;
 }
@@ -128,9 +90,10 @@ const VOLUME_KEYS = { Minus: -1, Equal: 1 };
 const VOLUME_TEXT_POSITION = { x: TUNING.view.width - 24, y: cornerY + SIZES.touchTarget / 2 + 4 };
 const VOLUME_TEXT_DEPTH = 10;
 
-export function addVolumeKeys(scene) {
+// textRole 是 src/look.js 里 TEXT_ROLES 的一项，它的颜色要在这个 scene 的背景上看得清
+export function addVolumeKeys(scene, textRole = 'main') {
   const { x, y } = VOLUME_TEXT_POSITION;
-  const text = addText(scene, x, y, '', SIZES.smallestText).setOrigin(1, 0).setDepth(VOLUME_TEXT_DEPTH).setVisible(false);
+  const text = addText(scene, x, y, '', SIZES.smallestText, textRole).setOrigin(1, 0).setDepth(VOLUME_TEXT_DEPTH).setVisible(false);
   for (const [code, steps] of Object.entries(VOLUME_KEYS)) {
     onCodePress(scene, code, ({ ctrlKey, metaKey }) => {
       // 与 Ctrl 或 Command 一起按下的时候，这两个键是浏览器自己的缩放

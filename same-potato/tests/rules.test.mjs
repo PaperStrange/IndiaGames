@@ -1,208 +1,223 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import {
   advanceRound,
-  chasedPlayerIndex,
-  comboMultiplier,
+  canTrade,
   createRoundState,
-  isDashRefused,
-  isIn,
-  isTap,
-  pickupMote,
-  pickupScore,
-  roundEndReason,
+  hiddenLimit,
+  potatoRadius,
+  pressFee,
+  pressKey,
+  priceHeat,
+  priceStep,
   roundResult,
-  shadeSpawnDelay,
-  shadeSpeed,
-  smashScore,
-  startDash,
-  touchShade,
+  writtenPrice,
 } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
 
-// 让玩家 index 连续被 shade 碰到，直到出局；每两次之间等过无敌时间
-function loseEveryLife(round, index) {
-  let current = round;
-  const outcomes = [];
-  while (isIn(current.players[index])) {
-    const touched = touchShade(current, index, TUNING);
-    outcomes.push(touched.outcome);
-    current = advanceRound(touched.round, TUNING.player.safeSeconds, TUNING).round;
-  }
-  return { round: current, outcomes };
+const STEP_SECONDS = 1 / 60;
+const { startPrice, growthPerSecond, saleJump, lowestLimit, highestLimit, flightSeconds, restSeconds } = TUNING.potato;
+
+// 按顺序给出 values 的 random，用完之后一直给出最后一个
+const sequence = (...values) => () => (values.length > 1 ? values.shift() : values[0]);
+const near = (actual, expected, tolerance = 1e-6) => assert.ok(Math.abs(actual - expected) < tolerance, `${actual} is near ${expected}`);
+
+// 玩家 1 拿着 potato 的一局。potato 与 coins 改变其中的数值
+function createRound({ potato = {}, coins = [TUNING.player.coins, TUNING.player.coins], ...changes } = {}) {
+  const round = createRoundState('duo', TUNING, sequence(0, 0.999));
+  return {
+    ...round,
+    players: round.players.map((player, index) => ({ ...player, coins: coins[index] })),
+    potato: { ...round.potato, ...potato },
+    ...changes,
+  };
 }
 
-test('every offered mode has a player count, and the first one is the default', () => {
-  assert.ok(OFFERED_MODES.length > 0);
-  for (const mode of OFFERED_MODES) assert.ok(MODE_PLAYER_COUNTS[mode] > 0, `${mode} has a player count`);
-  assert.equal(MODE_PLAYER_COUNTS.solo, 1);
-  assert.equal(MODE_PLAYER_COUNTS.duo, 2);
-});
-
-test('a round holds one entry per player with full lives, and an unknown mode stops at once', () => {
-  const solo = createRoundState('solo', TUNING);
-  const duo = createRoundState('duo', TUNING);
-  assert.equal(solo.mode, 'solo');
-  assert.equal(solo.players.length, 1);
-  assert.equal(duo.players.length, 2);
-  for (const player of duo.players) {
-    assert.equal(player.score, 0);
-    assert.equal(player.lives, TUNING.player.lives);
-    assert.equal(player.dashSecondsLeft, 0);
+// 前进 seconds 秒，每一步 1/60 秒，返回最后的 round 与途中发生的事
+function run(round, seconds, random = () => 0.5) {
+  const happenings = [];
+  let current = round;
+  for (let step = 0; step < Math.round(seconds / STEP_SECONDS); step += 1) {
+    const next = advanceRound(current, STEP_SECONDS, TUNING, random);
+    current = next.round;
+    happenings.push(...next.happenings);
   }
-  assert.equal(duo.secondsLeft, TUNING.roundSeconds);
-  assert.throws(() => createRoundState('trio', TUNING), /Unknown mode "trio"/);
+  return { round: current, happenings };
+}
+
+const coinsOf = (round) => round.players.map(({ coins }) => coins);
+
+test('a round starts with two full purses and one potato at the start price in a drawn hand', () => {
+  for (const [share, holder] of [[0, 0], [0.49, 0], [0.5, 1], [0.99, 1]]) {
+    const round = createRoundState('duo', TUNING, sequence(share, 0.5));
+    assert.deepEqual(coinsOf(round), [TUNING.player.coins, TUNING.player.coins]);
+    assert.equal(round.potato.holder, holder);
+    assert.equal(round.potato.price, startPrice);
+    assert.equal(round.secondsLeft, TUNING.roundSeconds);
+    assert.equal(round.endReason, null);
+  }
+  assert.throws(() => createRoundState('solo', TUNING, () => 0), /Unknown mode "solo"/);
 });
 
-test('a mote counts for the player who touches it', () => {
-  const round = createRoundState('duo', TUNING);
-  const { round: after, gained } = pickupMote(round, 1, TUNING);
-  assert.equal(gained, pickupScore(1, TUNING));
-  assert.equal(after.players[1].score, gained);
-  assert.equal(after.players[1].collected, 1);
-  assert.equal(after.players[1].combo, 1);
-  assert.deepEqual(after.players[0], round.players[0]);
-  assert.equal(round.players[1].score, 0, 'the round passed in stays as it was');
+test('the hidden limit spreads evenly on a logarithmic scale between its two ends', () => {
+  near(hiddenLimit(0, TUNING), lowestLimit);
+  near(hiddenLimit(1, TUNING), highestLimit);
+  near(hiddenLimit(0.5, TUNING), Math.sqrt(lowestLimit * highestLimit));
 });
 
-test("a shade's touch costs that player a life, and a dash breaks the shade instead", () => {
-  const round = createRoundState('duo', TUNING);
-  const hit = touchShade(round, 0, TUNING);
-  assert.equal(hit.outcome, 'hit');
-  assert.equal(hit.round.players[0].lives, TUNING.player.lives - 1);
-  assert.equal(hit.round.players[1].lives, TUNING.player.lives);
-  assert.equal(touchShade(hit.round, 0, TUNING).outcome, 'none', 'no second loss while the player is safe');
-
-  const dashing = startDash(round, 1, TUNING);
-  assert.equal(dashing.players[1].dashes, 1);
-  assert.equal(startDash(dashing, 1, TUNING), null, 'no second dash during the cooldown');
-  const smash = touchShade(dashing, 1, TUNING);
-  assert.equal(smash.outcome, 'smash');
-  assert.equal(smash.gained, smashScore(0, TUNING));
-  assert.equal(smash.round.players[1].lives, TUNING.player.lives);
-  assert.equal(smash.round.players[1].score, smash.gained);
+test('the price grows by the same share every second, whatever the length of a step', () => {
+  const second = advanceRound(createRound(), 1, TUNING, () => 0).round;
+  near(second.potato.price, startPrice * (1 + growthPerSecond));
+  near(run(createRound(), 3).round.potato.price, startPrice * (1 + growthPerSecond) ** 3);
 });
 
-test('a dash is refused during the cooldown of a player who is in, and at no other time', () => {
-  const round = createRoundState('duo', TUNING);
-  assert.equal(isDashRefused(round, 0), false, 'a player who can dash is not refused');
-  const dashing = startDash(round, 0, TUNING);
-  assert.equal(isDashRefused(dashing, 0), true);
-  assert.equal(isDashRefused(dashing, 1), false, 'the other player has a cooldown of their own');
-  assert.equal(isDashRefused({ ...dashing, finished: true }, 0), false, 'a finished round refuses nothing');
-  const cooled = advanceRound(dashing, TUNING.dash.cooldownSeconds, TUNING).round;
-  assert.equal(isDashRefused(cooled, 0), false, 'the cooldown is over');
-  const out = loseEveryLife(round, 0).round;
-  const outDuringCooldown = { ...out, players: [{ ...out.players[0], dashCooldownSecondsLeft: 0.1 }, out.players[1]] };
-  assert.equal(isDashRefused(outDuringCooldown, 0), false, 'a player who is out gets no answer');
+test('a sale: the holder presses, the neighbour pays the written price, and the seller gives up the fee', () => {
+  const price = 100.4;
+  const { round, outcome, paid } = pressKey(createRound({ potato: { price } }), 0, TUNING);
+  assert.equal(outcome, 'sell');
+  assert.equal(writtenPrice(price), 100);
+  assert.equal(pressFee(price, TUNING), 10);
+  assert.equal(paid, 90);
+  assert.deepEqual(coinsOf(round), [1090, 910]);
+  assert.equal(round.potato.holder, 1);
+  near(round.potato.price, price * (1 + saleJump));
+  assert.deepEqual(round.players.map(({ presses, trades }) => ({ presses, trades })), [{ presses: 1, trades: 1 }, { presses: 0, trades: 0 }]);
 });
 
-test('a player without lives is out while the other plays on, and the round ends when every player is out', () => {
-  const round = createRoundState('duo', TUNING);
-  const first = loseEveryLife(round, 0);
-  assert.deepEqual(first.outcomes, [...Array(TUNING.player.lives - 1).fill('hit'), 'out']);
-  assert.equal(isIn(first.round.players[0]), false);
-  assert.equal(isIn(first.round.players[1]), true);
-  assert.equal(roundEndReason(first.round), null, 'the round goes on with one player in');
-  assert.equal(touchShade(first.round, 0, TUNING).outcome, 'none', 'a player who is out is no longer touched');
-  assert.equal(startDash(first.round, 0, TUNING), null, 'a player who is out does not dash');
-  assert.equal(pickupMote(first.round, 1, TUNING).round.players[1].collected, 1, 'the other player still gathers');
-
-  const second = loseEveryLife(first.round, 1);
-  assert.equal(roundEndReason(second.round), 'caught');
+test('a grab: the neighbour presses, pays the written price and the fee on top', () => {
+  const { round, outcome, paid } = pressKey(createRound({ potato: { price: 100 } }), 1, TUNING);
+  assert.equal(outcome, 'grab');
+  assert.equal(paid, 110);
+  assert.deepEqual(coinsOf(round), [1110, 890]);
+  assert.equal(round.potato.holder, 1);
 });
 
-test('the round ends when the time is up', () => {
-  const round = createRoundState('duo', TUNING);
-  assert.equal(roundEndReason(round), null);
-  const { round: late } = advanceRound(round, TUNING.roundSeconds + 1, TUNING);
-  assert.equal(late.secondsLeft, 0);
-  assert.equal(roundEndReason(late), 'timeUp');
+test('a press during the flight or between two potatoes changes no coin and no hand, and counts as a press', () => {
+  const flying = pressKey(createRound(), 0, TUNING).round;
+  const burst = createRound({ potato: { isBurst: true, restSecondsLeft: 1 } });
+  for (const round of [flying, burst]) {
+    assert.equal(canTrade(round), false);
+    for (const index of [0, 1]) {
+      const answer = pressKey(round, index, TUNING);
+      assert.equal(answer.outcome, 'refused');
+      assert.equal(answer.paid, 0);
+      assert.deepEqual(coinsOf(answer.round), coinsOf(round));
+      assert.deepEqual(answer.round.potato, round.potato);
+      assert.equal(answer.round.players[index].presses, round.players[index].presses + 1);
+      assert.equal(answer.round.players[index].trades, round.players[index].trades);
+    }
+  }
 });
 
-test('time runs down each timer, ends a combo after its window and asks for shades on schedule', () => {
-  const round = pickupMote(startDash(createRoundState('solo', TUNING), 0, TUNING), 0, TUNING).round;
-  const step = advanceRound(round, TUNING.dash.seconds, TUNING);
-  assert.equal(step.round.players[0].dashSecondsLeft, 0);
-  assert.equal(step.round.players[0].combo, 1);
-  const later = advanceRound(step.round, TUNING.combo.windowSeconds, TUNING);
-  assert.equal(later.round.players[0].combo, 0);
-  assert.equal(later.round.players[0].dashCooldownSecondsLeft, 0);
-
-  const fresh = createRoundState('solo', TUNING);
-  assert.equal(advanceRound(fresh, TUNING.shade.firstSpawnSeconds / 2, TUNING).spawnShade, false);
-  const spawned = advanceRound(fresh, TUNING.shade.firstSpawnSeconds, TUNING);
-  assert.equal(spawned.spawnShade, true);
-  assert.equal(spawned.round.spawnSecondsLeft, shadeSpawnDelay(TUNING.shade.firstSpawnSeconds, TUNING));
+test('the potato flies for its time, then the next press trades again', () => {
+  const sold = pressKey(createRound(), 0, TUNING).round;
+  assert.equal(canTrade(run(sold, flightSeconds - 0.05).round), false);
+  const arrived = run(sold, flightSeconds + 0.02).round;
+  assert.equal(canTrade(arrived), true);
+  assert.equal(pressKey(arrived, 0, TUNING).outcome, 'grab');
 });
 
-test('each shade chases the nearest player who is still in', () => {
-  const round = createRoundState('duo', TUNING);
-  const points = [{ x: 100, y: 100 }, { x: 900, y: 100 }];
-  assert.equal(chasedPlayerIndex({ x: 150, y: 120 }, points, round.players), 0);
-  assert.equal(chasedPlayerIndex({ x: 800, y: 120 }, points, round.players), 1);
-  const firstOut = loseEveryLife(round, 0).round;
-  assert.equal(chasedPlayerIndex({ x: 150, y: 120 }, points, firstOut.players), 1);
-  const bothOut = loseEveryLife(firstOut, 1).round;
-  assert.equal(chasedPlayerIndex({ x: 150, y: 120 }, points, bothOut.players), -1);
+test('past the hidden limit the potato bursts on its holder, and the coins stay where they are', () => {
+  const held = createRound({ potato: { price: 49, limit: 50, holder: 1 }, coins: [1200, 800] });
+  const { round, happenings } = run(held, 0.2);
+  assert.deepEqual(happenings.filter((id) => id === 'burst'), ['burst']);
+  assert.equal(round.potato.isBurst, true);
+  assert.deepEqual(round.players.map(({ bursts }) => bursts), [0, 1]);
+  assert.deepEqual(coinsOf(round), [1200, 800]);
 });
 
-test('the result gives each score, the total and the leader, or no leader for a tie', () => {
-  const round = createRoundState('duo', TUNING);
-  const ahead = pickupMote(pickupMote(round, 1, TUNING).round, 1, TUNING).round;
-  const led = roundResult(pickupMote(ahead, 0, TUNING).round, 'timeUp');
-  assert.equal(led.reason, 'timeUp');
-  assert.equal(led.mode, 'duo');
-  assert.deepEqual(
-    led.players.map((player) => player.score),
-    [pickupScore(1, TUNING), pickupScore(1, TUNING) + pickupScore(2, TUNING)],
-  );
-  assert.equal(led.total, led.players[0].score + led.players[1].score);
-  assert.equal(led.leader, 1);
-
-  const tied = roundResult(pickupMote(pickupMote(round, 0, TUNING).round, 1, TUNING).round, 'caught');
-  assert.equal(tied.players[0].score, tied.players[1].score);
-  assert.equal(tied.leader, null);
-
-  const solo = roundResult(pickupMote(createRoundState('solo', TUNING), 0, TUNING).round, 'timeUp');
-  assert.equal(solo.total, solo.players[0].score);
-  assert.equal(solo.leader, 0);
+test('a price that passes the limit in flight bursts the potato when it reaches the hand of its buyer', () => {
+  const sold = pressKey(createRound({ potato: { price: 49, limit: 50 } }), 0, TUNING).round;
+  assert.ok(sold.potato.price > sold.potato.limit);
+  assert.equal(run(sold, flightSeconds - 0.05).round.potato.isBurst, false);
+  const { round } = run(sold, flightSeconds + 0.02);
+  assert.equal(round.potato.isBurst, true);
+  assert.deepEqual(round.players.map(({ bursts }) => bursts), [0, 1]);
 });
 
-test('combo multiplier rises every step and stops at the maximum', () => {
-  assert.equal(comboMultiplier(0, TUNING), 1);
-  assert.equal(comboMultiplier(TUNING.combo.step, TUNING), 2);
-  assert.equal(comboMultiplier(TUNING.combo.step * 100, TUNING), TUNING.combo.maxMultiplier);
+test('after the pause a new potato appears in the hand of the loser, free of charge, while the clock runs', () => {
+  const burst = createRound({ potato: { price: 60, limit: 50, holder: 1, isBurst: true, restSecondsLeft: restSeconds } });
+  const during = run(burst, restSeconds - 0.05);
+  assert.deepEqual(during.happenings, []);
+  assert.equal(during.round.potato.price, 60);
+  near(during.round.secondsLeft, TUNING.roundSeconds - restSeconds + 0.05, 0.02);
+  const { round, happenings } = run(burst, restSeconds + 0.02, () => 0);
+  assert.ok(happenings.includes('appear'));
+  assert.equal(round.potato.holder, 1);
+  assert.equal(round.potato.isBurst, false);
+  near(round.potato.price, startPrice, 0.2);
+  near(round.potato.limit, lowestLimit);
+  assert.deepEqual(coinsOf(round), coinsOf(burst));
 });
 
-test('scores scale with the combo multiplier', () => {
-  assert.equal(pickupScore(0, TUNING), TUNING.mote.score);
-  assert.equal(pickupScore(TUNING.combo.step, TUNING), TUNING.mote.score * 2);
-  assert.equal(smashScore(TUNING.combo.step, TUNING), TUNING.shade.smashScore * 2);
+test('what happens before a burst is the same for every hidden limit', () => {
+  const follow = (limit) => {
+    const seen = [];
+    let round = createRound({ potato: { limit } });
+    for (let step = 0; step < 240; step += 1) {
+      if (step === 60) ({ round } = pressKey(round, 0, TUNING));
+      const next = advanceRound(round, STEP_SECONDS, TUNING, () => 0.5);
+      round = next.round;
+      const { limit: hidden, ...visible } = round.potato;
+      seen.push({ happenings: next.happenings, visible, coins: coinsOf(round) });
+    }
+    return seen;
+  };
+  assert.deepEqual(follow(50), follow(1000));
 });
 
-test('shades speed up over the round and stop at the maximum speed', () => {
-  assert.equal(shadeSpeed(0, TUNING), TUNING.shade.speed);
-  assert.ok(shadeSpeed(10, TUNING) > shadeSpeed(0, TUNING));
-  assert.equal(shadeSpeed(100000, TUNING), TUNING.shade.maxSpeed);
+test('the bell bursts the last potato and ends the round', () => {
+  const { round, happenings } = run(createRound({ secondsLeft: 0.1 }), 0.1 + STEP_SECONDS);
+  assert.deepEqual(happenings.slice(-2), ['burst', 'bell']);
+  assert.equal(round.endReason, 'bell');
+  assert.deepEqual(round.players.map(({ bursts }) => bursts), [1, 0]);
+  assert.equal(pressKey(round, 0, TUNING).outcome, 'none');
+
+  const resting = createRound({ secondsLeft: 0.01, potato: { isBurst: true, restSecondsLeft: 0.01 } });
+  assert.deepEqual(advanceRound(resting, STEP_SECONDS, TUNING, () => 0).happenings, ['bell'], 'no potato appears at the bell');
 });
 
-test('shades spawn faster over the round and stop at the minimum delay', () => {
-  assert.equal(shadeSpawnDelay(0, TUNING), TUNING.shade.spawnSeconds);
-  assert.ok(shadeSpawnDelay(10, TUNING) < shadeSpawnDelay(0, TUNING));
-  assert.equal(shadeSpawnDelay(100000, TUNING), TUNING.shade.minSpawnSeconds);
+test('a buyer who cannot pay the written price pays every coin that is left, and the round ends at once', () => {
+  for (const [index, outcome] of [[0, 'sell'], [1, 'grab']]) {
+    const answer = pressKey(createRound({ potato: { price: 100 }, coins: [1905, 95] }), index, TUNING);
+    assert.equal(answer.outcome, outcome);
+    assert.equal(answer.paid, 95);
+    assert.deepEqual(coinsOf(answer.round), [2000, 0]);
+    assert.equal(answer.round.endReason, 'broke');
+  }
+  const exact = pressKey(createRound({ potato: { price: 100 }, coins: [1900, 100] }), 0, TUNING);
+  assert.deepEqual(coinsOf(exact.round), [1990, 10]);
+  assert.equal(exact.round.endReason, null);
 });
 
-test('a tap is short and nearly still', () => {
-  assert.equal(isTap(TUNING.input.tapMilliseconds, TUNING.input.tapTravel, TUNING), true);
-  assert.equal(isTap(TUNING.input.tapMilliseconds + 1, 0, TUNING), false);
-  assert.equal(isTap(0, TUNING.input.tapTravel + 1, TUNING), false);
+test('no coin appears or disappears, whoever presses', () => {
+  let round = createRound();
+  for (let press = 0; press < 12; press += 1) {
+    ({ round } = pressKey(round, press % 3 === 0 ? 0 : 1, TUNING));
+    ({ round } = run(round, 0.5));
+    assert.equal(coinsOf(round).reduce((sum, coins) => sum + coins, 0), TUNING.player.coins * 2);
+  }
 });
 
-test('the tuning gives a round time, lives and motes, and a dash faster than the fastest shade', () => {
-  assert.ok(TUNING.roundSeconds > 0);
-  assert.ok(TUNING.player.lives > 0);
-  assert.ok(TUNING.mote.count > 0);
-  assert.ok(TUNING.dash.speed > TUNING.shade.maxSpeed);
+test('the figure grows and the ground changes with the price', () => {
+  assert.equal(priceStep(startPrice, TUNING), 0);
+  assert.equal(priceStep(startPrice * TUNING.step.ratio, TUNING), 1);
+  assert.equal(potatoRadius(startPrice, TUNING), TUNING.size.smallestRadius);
+  assert.equal(potatoRadius(highestLimit, TUNING), TUNING.size.largestRadius);
+  assert.ok(potatoRadius(100, TUNING) > potatoRadius(50, TUNING));
+  const { dearPrice, absurdPrice } = TUNING.heat;
+  assert.deepEqual([startPrice, dearPrice, absurdPrice].map((price) => priceHeat(price, TUNING)), ['cheap', 'dear', 'absurd']);
+});
+
+test('the richer player wins, and equal purses are a tie', () => {
+  const result = (coins) => roundResult(createRound({ coins, endReason: 'bell' }));
+  assert.equal(result([1100, 900]).leader, 0);
+  assert.equal(result([900, 1100]).leader, 1);
+  assert.equal(result([1000, 1000]).leader, null);
+  assert.deepEqual(result([1100, 900]), {
+    reason: 'bell',
+    mode: 'duo',
+    players: [{ coins: 1100, trades: 0, bursts: 0 }, { coins: 900, trades: 0, bursts: 0 }],
+    leader: 0,
+  });
 });

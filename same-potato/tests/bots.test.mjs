@@ -1,45 +1,46 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { collectMotes, huntShades, walkIntoShades } from '../src/bots.js';
+import { buyWhenDear, tradeBoldly, tradeByPlan } from '../src/bots.js';
 
-const player = (changes = {}) => ({ x: 600, y: 300, isIn: true, canAct: true, ...changes });
-const field = (changes = {}) => ({ players: [player()], motes: [], shades: [], ...changes });
+// 玩家 1 是被检查的 bot，holder 是拿着 potato 的玩家编号
+const table = ({ price, holder, coins = 1000, heldSeconds = 1, secondsLeft = 40, canTrade = true }) => ({
+  canTrade,
+  secondsLeft,
+  potato: { price, holder, heldSeconds },
+  players: [{ coins }, { coins: 1000 }],
+});
+const presses = (bot, situation) => bot(table(situation), 0).act;
 
-for (const bot of [collectMotes, huntShades]) {
-  test(`${bot.name} dashes at a shade that is near, and leaves it while the dash cools down`, () => {
-    const shades = [{ x: 700, y: 300 }];
-    assert.deepEqual(bot(field({ shades }), 0), { x: 1, y: 0, act: true });
-    assert.deepEqual(bot(field({ shades, players: [player({ canAct: false })] }), 0), { x: -1, y: 0, act: false });
+for (const [name, bot, grabBelow, sellFrom] of [['tradeByPlan', tradeByPlan, 90, 250], ['tradeBoldly', tradeBoldly, 170, 320]]) {
+  test(`${name} buys below ${grabBelow}, keeps the potato, and sells from ${sellFrom}`, () => {
+    assert.equal(presses(bot, { price: grabBelow - 1, holder: 1 }), true);
+    assert.equal(presses(bot, { price: grabBelow, holder: 1 }), false);
+    assert.equal(presses(bot, { price: sellFrom - 1, holder: 0 }), false);
+    assert.equal(presses(bot, { price: sellFrom, holder: 0 }), true);
   });
 
-  test(`${bot.name} goes to the nearest mote when no shade is on the field`, () => {
-    const motes = [{ x: 100, y: 300 }, { x: 650, y: 200 }];
-    assert.deepEqual(bot(field({ motes }), 0), { x: 1, y: -1, act: false });
+  test(`${name} only sells in the last seconds, at any price`, () => {
+    assert.equal(presses(bot, { price: 20, holder: 1, secondsLeft: 4 }), false);
+    assert.equal(presses(bot, { price: 20, holder: 0, secondsLeft: 4 }), true);
   });
 
-  test(`${bot.name} rests when the player is out or nothing is on the field`, () => {
-    const motes = [{ x: 100, y: 300 }];
-    assert.deepEqual(bot(field({ motes, players: [player({ isIn: false })] }), 0), { x: 0, y: 0, act: false });
-    assert.deepEqual(bot(field(), 0), { x: 0, y: 0, act: false });
+  test(`${name} waits for its reaction, for the flight, and keeps its last coins`, () => {
+    assert.equal(presses(bot, { price: 50, holder: 1, heldSeconds: 0.1 }), false);
+    assert.equal(presses(bot, { price: 50, holder: 1, canTrade: false }), false);
+    assert.equal(presses(bot, { price: 50, holder: 1, coins: 55 }), false);
+    assert.equal(presses(bot, { price: 50, holder: 1, coins: 56 }), true);
   });
 }
 
-test('a shade far away draws the hunter and leaves the collector at its motes', () => {
-  const far = field({ motes: [{ x: 700, y: 300 }], shades: [{ x: 100, y: 300 }] });
-  assert.deepEqual(collectMotes(far, 0), { x: 1, y: 0, act: false });
-  assert.deepEqual(huntShades(far, 0), { x: -1, y: 0, act: false });
-  assert.deepEqual(huntShades({ ...far, players: [player({ canAct: false })] }, 0), { x: 1, y: 0, act: false });
-});
-
-test('the losing bot walks into the nearest shade without a dash, and rests without one', () => {
-  const near = field({ motes: [{ x: 500, y: 300 }], shades: [{ x: 100, y: 300 }, { x: 640, y: 200 }] });
-  assert.deepEqual(walkIntoShades(near, 0), { x: 1, y: -1, act: false });
-  assert.deepEqual(walkIntoShades({ ...near, shades: [] }, 0), { x: 0, y: 0, act: false });
-  assert.deepEqual(walkIntoShades({ ...near, players: [player({ isIn: false })] }, 0), { x: 0, y: 0, act: false });
+test('the losing bot hands over a cheap potato and buys it back when it is dear', () => {
+  assert.equal(presses(buyWhenDear, { price: 30, holder: 0 }), true);
+  assert.equal(presses(buyWhenDear, { price: 30, holder: 1 }), false);
+  assert.equal(presses(buyWhenDear, { price: 300, holder: 0 }), false);
+  assert.equal(presses(buyWhenDear, { price: 300, holder: 1 }), true);
+  assert.equal(presses(buyWhenDear, { price: 300, holder: 1, canTrade: false }), false);
 });
 
 test('each bot plays the player whose number it is given', () => {
-  const motes = [{ x: 600, y: 100 }];
-  const players = [player({ isIn: false }), player({ x: 200, y: 100 })];
-  assert.deepEqual(collectMotes(field({ motes, players }), 1), { x: 1, y: 0, act: false });
+  assert.equal(tradeByPlan(table({ price: 300, holder: 1 }), 1).act, true);
+  assert.equal(tradeByPlan(table({ price: 300, holder: 1 }), 0).act, false);
 });

@@ -15,14 +15,14 @@ export const PALETTE = Object.fromEntries(Object.entries(look.roles).map(([role,
 // 游戏以外的页面使用的颜色：canvas 四周的底色，与竖着拿设备时的提示文字
 export const PAGE_COLORS = { ground: look.inks[look.roles.ground], words: look.inks[look.texts.gain.ink] };
 
-// 每个玩家的 texture，按玩家编号排列：可以 dash 时的样子、dash 冷却中的样子，以及减少动态效果时 dash 的样子
+// 每个玩家的手的 texture，按玩家编号排列：空着的手、拿着 potato 的手、刚按下键的手
 export const PLAYER_LOOKS = [
-  { normal: 'player', cooling: 'player-cooling', dash: 'player-dash' },
-  { normal: 'player-two', cooling: 'player-two-cooling', dash: 'player-two-dash' },
+  { open: 'hand', holding: 'hand-holding', pressing: 'hand-pressing' },
+  { open: 'hand-two', holding: 'hand-two-holding', pressing: 'hand-two-pressing' },
 ];
 
-// 玩家图形的尺寸，以及碰撞用的圆的圆心在图形里的位置
-export const PLAYER_FIGURE = look.figure;
+// 画在手下面的按键：KEY_TEXTURES.keys 按玩家编号排列，touch 与 pad 由两个玩家共用
+export const KEY_TEXTURES = { keys: ['key-space', 'key-enter'], touch: ['key-touch', 'key-touch'], pad: ['key-pad', 'key-pad'] };
 
 // 文字、触摸目标的尺寸下限，以及玩家标记的高度，单位是 world 像素。
 // 在 844×390 的横屏手机上 canvas 缩放到 0.54 倍：smallestText 显示为 15 CSS 像素，touchTarget 显示为 47 CSS 像素。
@@ -55,9 +55,9 @@ export function showChoice(button, chosen) {
   button.setColor(look.inks[ink]).setBackgroundColor(look.inks[plate]).setFontStyle(fontStyle).setAngle(angle);
 }
 
-// 玩家的标记：HUD 与结算画面上说明这一行属于哪个玩家，高度是 SIZES.playerMark
+// 玩家的标记：钱包与结算画面上说明这一行属于哪个玩家，高度是 SIZES.playerMark
 export function addPlayerMark(scene, x, y, index) {
-  const mark = scene.add.image(x, y, PLAYER_LOOKS[index].normal);
+  const mark = scene.add.image(x, y, PLAYER_LOOKS[index].open);
   return mark.setScale(SIZES.playerMark / mark.height);
 }
 
@@ -68,7 +68,7 @@ export function addGround(scene, sceneKey) {
 }
 
 function createPlayerTextures(scene) {
-  const { width, height } = PLAYER_FIGURE;
+  const { width, height } = look.figure;
   PLAYER_LOOKS.forEach((textureKeys, index) => {
     for (const [state, key] of Object.entries(textureKeys)) {
       const texture = scene.textures.createCanvas(key, width, height);
@@ -78,32 +78,80 @@ function createPlayerTextures(scene) {
   });
 }
 
+// potato 的 texture 画成最大的半径，scene 按照价格缩小它。爆开的样子是一个许多尖角的星形，中间仍然能写下价格
+const POTATO_HEIGHT_SHARE = 0.86;
+const BURST_SPIKE_COUNT = 14;
+const BURST_INNER_SHARE = 0.74;
+
+function createPotatoTextures(graphics) {
+  const radius = TUNING.size.largestRadius;
+  graphics.fillStyle(PALETTE.potato).fillEllipse(radius, radius, radius * 2, radius * 2 * POTATO_HEIGHT_SHARE, 64);
+  graphics.generateTexture('potato', radius * 2, radius * 2);
+  graphics.clear();
+
+  const corners = Array.from({ length: BURST_SPIKE_COUNT * 2 }, (unused, index) => {
+    const angle = (index * Math.PI) / BURST_SPIKE_COUNT;
+    const reach = index % 2 === 0 ? radius : radius * BURST_INNER_SHARE;
+    return { x: radius + Math.cos(angle) * reach, y: radius + Math.sin(angle) * reach };
+  });
+  graphics.fillStyle(PALETTE.potato).fillPoints(corners, true);
+  graphics.generateTexture('potato-burst', radius * 2, radius * 2);
+  graphics.clear();
+
+  graphics.fillStyle(PALETTE.potato).fillTriangle(0, 4, 18, 0, 11, 18);
+  graphics.generateTexture('shred', 18, 18);
+  graphics.clear();
+}
+
+// 画出的按键：键的外形，上面是键上的符号，没有文字
+const KEY_HEIGHT = 72;
+const KEY_EDGE = 6;
+
+function createKeyTextures(graphics) {
+  const drawKey = (width) => {
+    graphics.fillStyle(PALETTE.potato).fillRoundedRect(0, 0, width, KEY_HEIGHT, 14);
+    graphics.fillStyle(PALETTE.key).fillRoundedRect(KEY_EDGE, KEY_EDGE, width - KEY_EDGE * 2, KEY_HEIGHT - KEY_EDGE * 2 - 6, 9);
+    graphics.lineStyle(6, PALETTE.potato).fillStyle(PALETTE.potato);
+  };
+  const finish = (key, width) => {
+    graphics.generateTexture(key, width, KEY_HEIGHT);
+    graphics.clear();
+  };
+
+  const spaceWidth = 168;
+  drawKey(spaceWidth);
+  graphics.strokePoints([{ x: 50, y: 28 }, { x: 50, y: 42 }, { x: 118, y: 42 }, { x: 118, y: 28 }]);
+  finish('key-space', spaceWidth);
+
+  const enterWidth = 116;
+  drawKey(enterWidth);
+  graphics.strokePoints([{ x: 82, y: 18 }, { x: 82, y: 38 }, { x: 46, y: 38 }]);
+  graphics.fillTriangle(30, 38, 48, 26, 48, 50);
+  finish('key-enter', enterWidth);
+
+  // 触屏：一个指尖按在一个圆环里
+  graphics.lineStyle(6, PALETTE.potato).strokeCircle(36, 36, 32);
+  graphics.fillStyle(PALETTE.potato).fillCircle(36, 36, 22);
+  graphics.fillStyle(PALETTE.key).fillCircle(36, 36, 15);
+  finish('key-touch', KEY_HEIGHT);
+
+  // gamepad：四个按钮，下面的一个是要按的
+  for (const { x, y } of [{ x: 36, y: 12 }, { x: 12, y: 36 }, { x: 60, y: 36 }]) graphics.lineStyle(4, PALETTE.potato).strokeCircle(x, y, 9);
+  graphics.fillStyle(PALETTE.potato).fillCircle(36, 57, 14);
+  graphics.fillStyle(PALETTE.key).fillCircle(36, 57, 8);
+  finish('key-pad', KEY_HEIGHT);
+}
+
 export function createTextures(scene) {
   createPlayerTextures(scene);
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
+  createPotatoTextures(graphics);
+  createKeyTextures(graphics);
 
-  const moteRadius = TUNING.mote.radius;
-  graphics.fillStyle(PALETTE.mote);
-  graphics.fillTriangle(moteRadius, 0, moteRadius * 2, moteRadius, 0, moteRadius);
-  graphics.fillTriangle(moteRadius, moteRadius * 2, moteRadius * 2, moteRadius, 0, moteRadius);
-  graphics.generateTexture('mote', moteRadius * 2, moteRadius * 2);
-  graphics.clear();
-
-  const shadeRadius = TUNING.shade.radius;
-  graphics.fillStyle(PALETTE.shade).fillRoundedRect(0, 0, shadeRadius * 2, shadeRadius * 2, 6);
-  graphics.fillStyle(PALETTE.shadeEye);
-  graphics.fillCircle(shadeRadius * 0.6, shadeRadius * 0.8, 3.5);
-  graphics.fillCircle(shadeRadius * 1.4, shadeRadius * 0.8, 3.5);
-  graphics.generateTexture('shade', shadeRadius * 2, shadeRadius * 2);
-  graphics.clear();
-
-  graphics.fillStyle(PALETTE.spark).fillCircle(4, 4, 4);
-  graphics.generateTexture('spark', 8, 8);
-  graphics.clear();
-
-  graphics.fillStyle(PALETTE.heart);
-  graphics.fillCircle(8, 9, 8).fillCircle(22, 9, 8).fillTriangle(0, 12, 30, 12, 15, 30);
-  graphics.generateTexture('heart', 30, 30);
+  const coinRadius = 14;
+  graphics.fillStyle(PALETTE.potato).fillCircle(coinRadius, coinRadius, coinRadius);
+  graphics.fillStyle(PALETTE.coin).fillCircle(coinRadius, coinRadius, coinRadius - 4);
+  graphics.generateTexture('coin', coinRadius * 2, coinRadius * 2);
   graphics.clear();
 
   // 结算画面停留时间里的圆点：还没有亮的是一个圆环，亮起的是一个填满的圆
@@ -114,7 +162,7 @@ export function createTextures(scene) {
   graphics.generateTexture('wait-dot-lit', waitDotRadius * 2, waitDotRadius * 2);
   graphics.clear();
 
-  // 静音控件的两个状态：喇叭加上两道声波表示有声音，喇叭加上叉号表示静音
+  // 静音控件的两个状态：喇叭加上两道声波表示有声音，喇叭加上叉号表示静音。play scene 用 playControl 的颜色给它染色
   const drawSpeaker = () => {
     graphics.fillStyle(PALETTE.control).fillRect(4, 17, 10, 14);
     graphics.fillPoints([{ x: 14, y: 17 }, { x: 26, y: 6 }, { x: 26, y: 42 }, { x: 14, y: 31 }], true);
@@ -132,26 +180,17 @@ export function createTextures(scene) {
   graphics.generateTexture('sound-off', 48, 48);
   graphics.clear();
 
-  // 'refused' 显示在玩家身上，表示这次 dash 被拒绝：一个圆环，里面一条横线
-  const refusedRadius = 30;
-  graphics.lineStyle(5, PALETTE.control).strokeCircle(refusedRadius, refusedRadius, refusedRadius - 2.5);
-  graphics.lineBetween(refusedRadius - 14, refusedRadius, refusedRadius + 14, refusedRadius);
-  graphics.generateTexture('refused', refusedRadius * 2, refusedRadius * 2);
+  // 暂停控件：两条竖线
+  graphics.fillStyle(PALETTE.playControl).fillRect(10, 6, 9, 36).fillRect(29, 6, 9, 36);
+  graphics.generateTexture('pause', 48, 48);
   graphics.clear();
 
-  // 'burst' 在玩家要求减少动态效果时代替粒子：八条从中心向外的短线
-  const burstRadius = 24;
-  graphics.lineStyle(4, PALETTE.spark);
-  for (let ray = 0; ray < 8; ray += 1) {
-    const angle = (ray * Math.PI) / 4;
-    graphics.lineBetween(
-      burstRadius + Math.cos(angle) * 8,
-      burstRadius + Math.sin(angle) * 8,
-      burstRadius + Math.cos(angle) * 22,
-      burstRadius + Math.sin(angle) * 22,
-    );
-  }
-  graphics.generateTexture('burst', burstRadius * 2, burstRadius * 2);
+  // 'refused' 显示在玩家的手上，表示这次按键没有作用：一个圆环，里面一条横线
+  const refusedRadius = 34;
+  graphics.fillStyle(PALETTE.key).fillCircle(refusedRadius, refusedRadius, refusedRadius);
+  graphics.lineStyle(7, PALETTE.potato).strokeCircle(refusedRadius, refusedRadius, refusedRadius - 3.5);
+  graphics.lineBetween(refusedRadius - 16, refusedRadius, refusedRadius + 16, refusedRadius);
+  graphics.generateTexture('refused', refusedRadius * 2, refusedRadius * 2);
 
   graphics.destroy();
 }

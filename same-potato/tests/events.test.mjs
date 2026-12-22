@@ -27,11 +27,12 @@ test('every sound and every effect belongs to an event', () => {
   assert.deepEqual(Object.keys(EFFECTS).filter((name) => !usedEffects.includes(name)), []);
 });
 
-test('the scenes and the controls name every event, and leave its sound and its effects to feel.js', () => {
+// play scene 把 rules.js 返回的 happenings 与 outcome 交给 happen，所以规则也说出事件的名称
+test('the rules, the scenes and the controls name every event, and leave its sound and its effects to feel.js', () => {
   const folder = new URL('../src/', import.meta.url);
-  const files = ['controls.js', ...readdirSync(new URL('scenes/', folder)).map((file) => `scenes/${file}`)];
+  const files = ['rules.js', 'controls.js', ...readdirSync(new URL('scenes/', folder)).map((file) => `scenes/${file}`)];
   const source = files.map((file) => readFileSync(new URL(file, folder), 'utf8')).join('\n');
-  for (const [id] of events) assert.ok(source.includes(`'${id}'`), `no scene and no control names the event "${id}"`);
+  for (const [id] of events) assert.ok(source.includes(`'${id}'`), `no rule, no scene and no control names the event "${id}"`);
   for (const call of ['playSound(', '.explode(', '.shake(', '.flash(']) {
     assert.ok(!source.includes(call), `a scene or a control calls ${call}`);
   }

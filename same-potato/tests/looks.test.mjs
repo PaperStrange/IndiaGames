@@ -28,6 +28,6 @@ test('a look with a missing part or an unknown ink stops at the start and names 
   const unplated = { ...look.texts, chosen: without(look.texts.chosen, 'plate') };
   assert.throws(() => checkLook({ ...look, texts: unplated }), /texts\.chosen\.plate names/);
   assert.throws(() => checkLook({ ...look, inks: { ...look.inks, extra: '#FFF' } }), /inks\.extra is "#FFF"/);
-  assert.throws(() => checkLook({ ...look, players: [look.players[0]] }), /players\[1\]\.normal is missing/);
+  assert.throws(() => checkLook({ ...look, players: [look.players[0]] }), /players\[1\]\.open is missing/);
   assert.throws(() => checkLook({ ...look, grounds: without(look.grounds, 'over') }), /grounds\.over is missing/);
 });

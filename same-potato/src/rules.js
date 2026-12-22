@@ -1,179 +1,179 @@
 // 纯规则函数：只做计算，不依赖 Phaser，可以直接在 Node 里测试。
 // 一局的状态是一个对象（round），改变状态的函数都返回新的 round，传入的 round 保持不变。
+// random 是返回 0 到 1 之间小数（不含 1）的函数，同样的 random 序列得到同样的一局。
 import { MODE_PLAYER_COUNTS } from './modes.js';
 
-export function createPlayerState(tuning) {
+function createPlayerState(tuning) {
   return {
-    score: 0,
-    lives: tuning.player.lives,
-    combo: 0,
-    comboSecondsLeft: 0,
-    collected: 0,
-    smashed: 0,
-    dashes: 0,
-    dashSecondsLeft: 0,
-    dashCooldownSecondsLeft: 0,
-    safeSecondsLeft: 0,
+    coins: tuning.player.coins,
+    // presses 是按键的次数，trades 是其中让 potato 换手的次数，bursts 是 potato 在这个玩家手里爆开的次数
+    presses: 0,
+    trades: 0,
+    bursts: 0,
+    pressSecondsLeft: 0,
   };
 }
 
-// mode 是 MODE_PLAYER_COUNTS 里的 id；players 按玩家编号排列，第 0 项是玩家 1
-export function createRoundState(mode, tuning) {
+// share 从 0 到 1（不含 1），在对数刻度上均匀地对应到 lowestLimit 与 highestLimit 之间
+export function hiddenLimit(share, { potato: { lowestLimit, highestLimit } }) {
+  return lowestLimit * (highestLimit / lowestLimit) ** share;
+}
+
+// holder 是拿着它的玩家编号；飞行期间已经是买下它的那个玩家。
+// price 带有小数，画面与付款使用 writtenPrice。limit 是看不见的上限，任何画面与声音都不能从它得到。
+// isBurst 为 true 时它已经爆开，restSecondsLeft 之后出现下一个
+function createPotato(holder, tuning, random) {
+  return {
+    holder,
+    price: tuning.potato.startPrice,
+    limit: hiddenLimit(random(), tuning),
+    flightSecondsLeft: 0,
+    heldSeconds: 0,
+    isBurst: false,
+    restSecondsLeft: 0,
+  };
+}
+
+// mode 是 MODE_PLAYER_COUNTS 里的 id；players 按玩家编号排列，第 0 项是玩家 1。
+// endReason 在一局进行期间是 null，结束之后是 'bell'（时间用完）或 'broke'（一个玩家没有 coin 了）
+export function createRoundState(mode, tuning, random) {
   const playerCount = MODE_PLAYER_COUNTS[mode];
   if (playerCount === undefined) throw new Error(`Unknown mode "${mode}"`);
   return {
     mode,
     players: Array.from({ length: playerCount }, () => createPlayerState(tuning)),
+    potato: createPotato(Math.floor(random() * playerCount), tuning, random),
     secondsLeft: tuning.roundSeconds,
     elapsedSeconds: 0,
-    spawnSecondsLeft: tuning.shade.firstSpawnSeconds,
-    finished: false,
+    endReason: null,
   };
 }
 
-// 生命为 0 的玩家出局，离开场地，其他玩家继续
-export function isIn(player) {
-  return player.lives > 0;
+function changePlayer(round, index, changes) {
+  return { ...round, players: round.players.map((player, position) => (position === index ? { ...player, ...changes } : player)) };
 }
 
-function replacePlayer(round, index, player) {
-  return { ...round, players: round.players.map((current, position) => (position === index ? player : current)) };
+// 写在 potato 上的价格，也是买的人付的价格
+export const writtenPrice = (price) => Math.round(price);
+
+// 按键的玩家让给对方的 coin
+export const pressFee = (price, tuning) => Math.round(writtenPrice(price) * tuning.potato.feeShare);
+
+// 价格从 startPrice 开始涨了几级
+export const priceStep = (price, tuning) => Math.floor(Math.log(price / tuning.potato.startPrice) / Math.log(tuning.step.ratio) + 1e-9);
+
+// 价格的三个范围，决定底色
+export function priceHeat(price, { heat: { dearPrice, absurdPrice } }) {
+  if (price >= absurdPrice) return 'absurd';
+  return price >= dearPrice ? 'dear' : 'cheap';
 }
 
-// 时间前进 seconds 秒。spawnShade 为 true 表示这一步要放出一个 shade，下一次的倒计时已经重新开始
-export function advanceRound(round, seconds, tuning) {
-  const players = round.players.map((player) => {
-    const comboSecondsLeft = player.combo > 0 ? player.comboSecondsLeft - seconds : player.comboSecondsLeft;
-    return {
-      ...player,
-      dashSecondsLeft: Math.max(0, player.dashSecondsLeft - seconds),
-      dashCooldownSecondsLeft: Math.max(0, player.dashCooldownSecondsLeft - seconds),
-      safeSecondsLeft: Math.max(0, player.safeSecondsLeft - seconds),
-      combo: player.combo > 0 && comboSecondsLeft <= 0 ? 0 : player.combo,
-      comboSecondsLeft,
-    };
-  });
-  const elapsedSeconds = round.elapsedSeconds + seconds;
-  const spawnShade = round.spawnSecondsLeft - seconds <= 0;
-  return {
-    spawnShade,
-    round: {
-      ...round,
-      players,
-      elapsedSeconds,
-      secondsLeft: Math.max(0, round.secondsLeft - seconds),
-      spawnSecondsLeft: spawnShade ? shadeSpawnDelay(elapsedSeconds, tuning) : round.spawnSecondsLeft - seconds,
-    },
+// 图形的半径随着级数均匀地变大
+export function potatoRadius(price, tuning) {
+  const { smallestRadius, largestRadius } = tuning.size;
+  const share = priceStep(price, tuning) / priceStep(tuning.potato.highestLimit, tuning);
+  return smallestRadius + share * (largestRadius - smallestRadius);
+}
+
+// potato 在一只手里，按键能让它换手
+export function canTrade(round) {
+  return round.endReason === null && !round.potato.isBurst && round.potato.flightSecondsLeft === 0;
+}
+
+function burst(round, tuning) {
+  const { potato, players } = round;
+  const burnt = changePlayer(round, potato.holder, { bursts: players[potato.holder].bursts + 1 });
+  return { ...burnt, potato: { ...potato, isBurst: true, flightSecondsLeft: 0, restSecondsLeft: tuning.potato.restSeconds } };
+}
+
+// 时间前进 seconds 秒。happenings 是这一步里发生的事，按顺序排列：
+//   'step'    价格涨到了新的一级
+//   'burst'   potato 在 holder 手里爆开。价格在飞行途中超过上限时，它到达那只手的那一刻才爆开
+//   'appear'  新的 potato 出现在刚才爆开的那只手里，不要钱
+//   'bell'    时间用完，一局结束；还没有爆开的 potato 同时爆开
+export function advanceRound(round, seconds, tuning, random) {
+  const happenings = [];
+  let next = {
+    ...round,
+    players: round.players.map((player) => ({ ...player, pressSecondsLeft: Math.max(0, player.pressSecondsLeft - seconds) })),
+    elapsedSeconds: round.elapsedSeconds + seconds,
+    secondsLeft: Math.max(0, round.secondsLeft - seconds),
   };
-}
+  const isBell = next.secondsLeft === 0;
 
-// dash 期间玩家无敌，碰到的 shade 被撞碎。冷却中、已经出局或一局已经结束时返回 null
-export function startDash(round, index, tuning) {
-  const player = round.players[index];
-  if (round.finished || !isIn(player) || player.dashCooldownSecondsLeft > 0) return null;
-  return replacePlayer(round, index, {
-    ...player,
-    dashSecondsLeft: tuning.dash.seconds,
-    dashCooldownSecondsLeft: tuning.dash.cooldownSeconds,
-    dashes: player.dashes + 1,
-  });
-}
-
-// 还在场上的玩家在冷却中按下 dash，这次按下被拒绝，画面与声音给出回答
-export function isDashRefused(round, index) {
-  const player = round.players[index];
-  return !round.finished && isIn(player) && player.dashCooldownSecondsLeft > 0;
-}
-
-// mote 的分数归碰到它的玩家
-export function pickupMote(round, index, tuning) {
-  const player = round.players[index];
-  const combo = player.combo + 1;
-  const gained = pickupScore(combo, tuning);
-  const next = {
-    ...player,
-    combo,
-    comboSecondsLeft: tuning.combo.windowSeconds,
-    collected: player.collected + 1,
-    score: player.score + gained,
-  };
-  return { round: replacePlayer(round, index, next), gained };
-}
-
-// 玩家 index 碰到一个 shade。outcome：'smash' 撞碎 shade 并得分，'hit' 失去一条生命，
-// 'out' 失去最后一条生命而出局，'none' 什么也不发生（无敌时间里，或者玩家已经出局）
-export function touchShade(round, index, tuning) {
-  const player = round.players[index];
-  if (round.finished || !isIn(player)) return { round, outcome: 'none', gained: 0 };
-  if (player.dashSecondsLeft > 0) {
-    const gained = smashScore(player.combo, tuning);
-    const next = { ...player, smashed: player.smashed + 1, score: player.score + gained };
-    return { round: replacePlayer(round, index, next), outcome: 'smash', gained };
-  }
-  if (player.safeSecondsLeft > 0) return { round, outcome: 'none', gained: 0 };
-  const next = { ...player, lives: player.lives - 1, combo: 0, safeSecondsLeft: tuning.player.safeSeconds };
-  return { round: replacePlayer(round, index, next), outcome: isIn(next) ? 'hit' : 'out', gained: 0 };
-}
-
-// 每个 shade 追向离它最近、还没有出局的玩家。points 与 round.players 按同样的顺序排列。
-// 没有玩家留在场上时返回 -1
-export function chasedPlayerIndex(shade, points, players) {
-  let chosen = -1;
-  let chosenDistance = Infinity;
-  points.forEach((point, index) => {
-    if (!isIn(players[index])) return;
-    const distance = Math.hypot(point.x - shade.x, point.y - shade.y);
-    if (distance < chosenDistance) {
-      chosen = index;
-      chosenDistance = distance;
+  const { potato } = round;
+  if (potato.isBurst) {
+    const restSecondsLeft = Math.max(0, potato.restSecondsLeft - seconds);
+    if (restSecondsLeft === 0 && !isBell) {
+      next.potato = createPotato(potato.holder, tuning, random);
+      happenings.push('appear');
+    } else {
+      next.potato = { ...potato, restSecondsLeft };
     }
-  });
-  return chosen;
+  } else {
+    const price = potato.price * (1 + tuning.potato.growthPerSecond) ** seconds;
+    const flightSecondsLeft = Math.max(0, potato.flightSecondsLeft - seconds);
+    const heldSeconds = flightSecondsLeft === 0 ? potato.heldSeconds + seconds : 0;
+    next.potato = { ...potato, price, flightSecondsLeft, heldSeconds };
+    if (isBell || (flightSecondsLeft === 0 && price >= potato.limit)) {
+      next = burst(next, tuning);
+      happenings.push('burst');
+    } else if (priceStep(price, tuning) > priceStep(potato.price, tuning)) {
+      happenings.push('step');
+    }
+  }
+
+  if (isBell) {
+    next.endReason = 'bell';
+    happenings.push('bell');
+  }
+  return { round: next, happenings };
 }
 
-// 一局还在进行时返回 null。全部玩家出局是 'caught'，时间用完是 'timeUp'
-export function roundEndReason(round) {
-  if (!round.players.some(isIn)) return 'caught';
-  if (round.secondsLeft === 0) return 'timeUp';
-  return null;
-}
+// 玩家 index 按下自己的键。outcome：
+//   'sell'     他拿着 potato，对方买下它
+//   'grab'     potato 在对方手里，他买下它
+//   'refused'  potato 正在飞，或者已经爆开，这次按键没有作用
+//   'none'     一局已经结束
+// 买家付写着的价格，按键的玩家让给对方 pressFee。paid 是买家最后付出的 coin。
+// 买家付不起写着的价格时付出全部的 coin；一个玩家没有 coin 的时候，一局立刻结束
+export function pressKey(round, index, tuning) {
+  if (round.endReason !== null) return { round, outcome: 'none', paid: 0 };
+  const { potato, players } = round;
+  const pressed = changePlayer(round, index, { presses: players[index].presses + 1, pressSecondsLeft: tuning.press.showSeconds });
+  if (!canTrade(round)) return { round: pressed, outcome: 'refused', paid: 0 };
 
-// 结算：每个玩家的成绩、全部玩家的总分，以及得分最高的玩家编号（从 0 开始）；最高分相同时 leader 为 null
-export function roundResult(round, reason) {
-  const players = round.players.map(({ score, collected, smashed }) => ({ score, collected, smashed }));
-  const scores = players.map((player) => player.score);
-  const best = Math.max(...scores);
-  const leaders = scores.flatMap((score, index) => (score === best ? [index] : []));
+  const seller = potato.holder;
+  const buyer = 1 - seller;
+  const outcome = index === seller ? 'sell' : 'grab';
+  const fee = pressFee(potato.price, tuning);
+  const price = writtenPrice(potato.price);
+  const purse = players[buyer].coins;
+  const paid = purse < price ? purse : Math.min(purse, outcome === 'grab' ? price + fee : price - fee);
+  const counted = changePlayer(pressed, index, { trades: players[index].trades + 1 });
+  const charged = changePlayer(counted, buyer, { coins: purse - paid });
+  const settled = changePlayer(charged, seller, { coins: players[seller].coins + paid });
   return {
-    reason,
-    mode: round.mode,
-    players,
-    total: scores.reduce((sum, score) => sum + score, 0),
-    leader: leaders.length === 1 ? leaders[0] : null,
+    round: {
+      ...settled,
+      potato: {
+        ...potato,
+        holder: buyer,
+        price: potato.price * (1 + tuning.potato.saleJump),
+        flightSecondsLeft: tuning.potato.flightSeconds,
+        heldSeconds: 0,
+      },
+      endReason: settled.players[buyer].coins === 0 ? 'broke' : null,
+    },
+    outcome,
+    paid,
   };
 }
 
-export function comboMultiplier(combo, tuning) {
-  return Math.min(tuning.combo.maxMultiplier, 1 + Math.floor(combo / tuning.combo.step));
-}
-
-export function pickupScore(combo, tuning) {
-  return tuning.mote.score * comboMultiplier(combo, tuning);
-}
-
-export function smashScore(combo, tuning) {
-  return tuning.shade.smashScore * comboMultiplier(combo, tuning);
-}
-
-export function shadeSpeed(elapsedSeconds, tuning) {
-  return Math.min(tuning.shade.maxSpeed, tuning.shade.speed + tuning.shade.speedGain * elapsedSeconds);
-}
-
-export function shadeSpawnDelay(elapsedSeconds, tuning) {
-  return Math.max(tuning.shade.minSpawnSeconds, tuning.shade.spawnSeconds - tuning.shade.spawnSpeedup * elapsedSeconds);
-}
-
-// 一次点按是否算作 tap：按下时间短，并且手指几乎没有移动
-export function isTap(durationMilliseconds, travel, tuning) {
-  return durationMilliseconds <= tuning.input.tapMilliseconds && travel <= tuning.input.tapTravel;
+// 结算：每个玩家的成绩，以及 coin 最多的玩家编号（从 0 开始）；coin 相同时 leader 为 null
+export function roundResult(round) {
+  const players = round.players.map(({ coins, trades, bursts }) => ({ coins, trades, bursts }));
+  const most = Math.max(...players.map(({ coins }) => coins));
+  const leaders = players.flatMap(({ coins }, index) => (coins === most ? [index] : []));
+  return { reason: round.endReason, mode: round.mode, players, leader: leaders.length === 1 ? leaders[0] : null };
 }
