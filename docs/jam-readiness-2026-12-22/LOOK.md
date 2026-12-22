@@ -104,14 +104,14 @@ Agent measurement, 22 December 2026, headless Chromium with software rendering, 
 | Slant | 13.39 | 12.13 | 3.37 | 12.18 | 5.37 | 5.29 | 12.18 | 0.46 |
 | House lights | 6.27 | 15.03 | 4.37 | 15.03 | 15.03 | 13.94 | 13.94 | 0.47 |
 
-For 1.2 seconds after a hit the starter draws a player at half opacity. The round above holds that moment for player two alone, so a script of the look studio, which stays outside the repository, read both players at half opacity with the same measure. It put each player on 273 places of the field, in the usual figure and in the cooling figure, with the other player in three positions: 3,276 readings for each look.
+For 1.2 seconds after a hit the starter draws a player at half opacity. The round above holds that moment for player two alone, so a script of the look studio, which stays outside the repository, read both players at half opacity with the same measure, on frames that the game drew itself. It put each player on 273 places of the field, in the usual figure and in the cooling figure, with the other player in three positions: 3,276 readings for each look.
 
 | Look, player at half opacity | Player one, lowest | Player two, lowest | Readings below 3 |
 |---|---|---|---|
-| Slant | 2.04 | 2.04 | 4 of 3,276 |
-| House lights | 4.63 | 4.43 | 0 of 3,276 |
+| Slant | 2.04 | 2.04 | 6 of 3,276 |
+| House lights | 4.62 | 4.37 | 0 of 3,276 |
 
-- In the four places in Slant, the edge of a slab or of a score board crosses the ring around the figure, so the figure stands partly on yellow, partly on black and, in two of them, partly on white. At full opacity the lowest value on the whole grid of places is 5.28 in Slant and 13.94 in House lights.
+- At each of the six places in Slant, two or three of the colours yellow, black and white lie around the figure, because the edge of a slab or of a score board passes there. At two of the six the signs of player two at the top of the screen lie over player one. At full opacity the lowest value on the whole grid of places is 5.09 in Slant and 13.94 in House lights.
 - Whole rounds by two bots with the seeds 1, 2 and 3 end with the same scores in `plain`, in Slant and in House lights.
 - Nobody has looked at either look in the game. The values say that it can be read; whether it is good is for the owner's eye.
 
