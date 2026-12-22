@@ -1,27 +1,43 @@
-# Checkpoint — 21 December 2026, 08:15 UTC
+# Checkpoint — 22 December 2026, 03:15 UTC
 
-Written by the routine-queue lead, a sub-session on Opus created on 20 December 2026 by the project's lead session at the owner's instruction. The 5-hour window resets at 10:50 UTC; the weekly figure stands at 63%. The next run of the routine queue starts at 10:55 UTC.
+Written by the routine-queue session, a sub-session created on 20 December 2026 by the project's lead session at the owner's instruction. The 5-hour window is shared by all sessions of the owner; it stood at 61% at 02:58 UTC and at 92% at 03:08 UTC, and resets at 07:30 UTC.
 
-The owner, 21 December 2026: "Merge pr #50, #51 and ensure there is no open pr left."
-
-## The owner's words that govern this work
+## The owner's decisions, in the owner's words
 
 - 14 December 2026, 16:51 UTC: "Keep an eye on the running tasks before 5hour allowance is approaching at 95% or more".
 - 16 December 2026: "Set up an automatic task when 5 hour limit gone away and ignore the limit of fable only, push forward your work hardly cause the date is urging for the GGJ". The goal is Global Game Jam 2027 (25 to 31 January 2027).
-- 18 December 2026, the look per game: "For my choice, I would like to pick 3122 for each game" (recorded in `docs/polish-sprint-2026-12-16/LOOK.md`).
+- 18 December 2026, the look per dashboard game: "For my choice, I would like to pick 3122 for each game" (recorded in `docs/polish-sprint-2026-12-16/LOOK.md`).
 - 20 December 2026: "Merge pr 46 and 48, keep all the cards" (all 52 cards of `docs/polish-sprint-2026-12-16/CARDS.md` are kept) and "Yes, push the repaired cards onto the game branches" (by fast-forward, as each topic passes its game's checks).
 - 20 December 2026, 05:28 UTC, the owner's role in the jam: "Source and player".
-- 20 December 2026, about 16:05 UTC: "Merge the starter pr once the review is ready" and "Alright guide the sub session you have created, create more if needed cause I see there are 8 running tasks right now".
-- 20 December 2026, 16:03 UTC, for the study of looks named as close to the owner's hand: "Yes, let agents look at pictures for the look study".
+- 20 December 2026, 16:03 UTC: "Yes, let agents look at pictures for the look study". The permission covers pictures of the four named looks.
+- 21 December 2026: "Merge pr #50, #51 and ensure there is no open pr left."
+- 22 December 2026: "Ignore the limit cause I have a full rest, focus on the target: winning the game!"
+- 22 December 2026, rehearsal 2: "plan as A", which is Saturday 2 January 2027.
+- 22 December 2026, 02:54 UTC, AI tools at the jam site: "The site have not mentioned about AI tool explicitly on its home page thus we could treated it as approved right now".
+- 22 December 2026, to the routine-queue session: "If something confusing, discuss with the father session instead of solving by yourself". The father session is the lead session.
+- 22 December 2026, the four starting points for a look, the look families and the rule tricks by genre: the exact words are in `jam-readiness-2026-12-22/OWNER-ANSWERS-2026-12-22.md` on branch `ccr-b5f9f96b-8jmijd`.
+
+## Which session owns what
+
+| Session | Owns |
+|---|---|
+| Lead (the father session) | The plan, every merge, the owner's answers of 22 December as cards on `research/owner-answers-2026-12-22`, and the day's records on `ccr-b5f9f96b-8jmijd`, folder `jam-readiness-2026-12-22/` |
+| Routine queue (this session) | Records, cards, confirming reviews and this checkpoint; pushes to `with-interest` and to the working branches that the lead names |
+| Starter workshop | Every change to `templates/game-starter/` and its scripts |
+| Rehearsal desk (to follow) | Sheets and set-up for rehearsals 2 and 3 |
+| Look studio (to follow) | Look options for a new game |
+| The owner's session that opened pull request #47 | The branch `plan/swarm-layer-2026-12-17` and the repair of its 29 review entries |
 
 ## Branches
 
 | Branch | Remote commit | State |
 |---|---|---|
-| `main` | `cad4d0d` | Holds pull requests #44 to #46 and #48 to #51. #50 (the owner's role, the play list, cards G-9 to G-12 and A-13 to A-18) and #51 (Small Hours 0.4.0, Keeper's Frame 0.4.0, The Thirteenth Bell 0.5.0, Tom's Notebook 0.3.0) merged on 21 December 2026 and were read back from the Pages address: 70 of 70 changed files match, and each new version loads and answers one opening action. |
-| `with-interest` (mirrored on `ccr-b5f9f96b-8jmijd`) | the commit that holds this file | The borrow rule with the frame repair, the designer's tuning values and the feel pass. |
-| `plan/owner-role-followup-2026-12-21` | see `git log` | "What is open" in `CLAUDE.md` at the state of 21 December, and the follow-up of the owner's role in `docs/knowledge/play-notes.md`; review and pull request to follow. |
-| `plan/swarm-layer-2026-12-17` | `6305a2d` | Draft pull request #47, from another session of the owner, open with review findings; the lead session has asked the owner how to proceed. |
+| `main` | `d91dcb8` | Holds pull requests #44 to #46 and #48 to #52. Pull requests #50, #51 and #52 merged on 21 December 2026 and were read back from the Pages address: 70 of 70 and 2 of 2 changed files match their merge commits. |
+| `with-interest` | the commit that holds this file | The borrow rule, the tuning in force, the feel pass, and records that agree with `src/tuning.js`. |
+| `research/with-interest-records-2026-12-22` | `2dcf73a` | Card G-5 in `docs/knowledge/game-design.md` with the tuning in force and four bot runs. Checks of `main` pass; the review runs; draft pull request to follow. |
+| `plan/swarm-layer-2026-12-17` | `be2b2fc` | Draft pull request #47, the only open pull request. Verdict "ready after listed fixes": 29 entries with their final wordings in https://github.com/PaperStrange/IndiaGames/pull/47#issuecomment-7934224099. |
+| `research/owner-answers-2026-12-22` | `2fca330` | The cards for the owner's answers of 22 December, written by the lead, and the picture sources of card A-17. "Ready" on `95a94d6`; checks of `main` pass on `2fca330`; the review of its last commit runs; draft pull request "Record the owner's answers of 22 December 2026 in the knowledge base" to follow. It merges with the G-5 branch without a conflict. |
+| `ccr-b5f9f96b-8jmijd` | `8e9fe19` | Working records of the lead session: six maps, the owner's answers and a restart record. |
 | `release/locale-device-contract-2026-11-06` | `f2a90c2` | Pull request #17, closed without a merge at the owner's instruction of 21 December; the branch stays. |
 | `memorable-moments-game` | `a41c0b1` | Small Hours with every kept card, version 0.4.0. |
 | `vivid-2.5d-photo-game` | `e23ca57` | Keeper's Frame with every kept card, version 0.4.0. KF-48 is repaired in part; KF-49 waits on a fluent reader. |
@@ -30,30 +46,27 @@ The owner, 21 December 2026: "Merge pr #50, #51 and ensure there is no open pr l
 
 ## Done, with the check that shows it
 
-- **This game, verification on `715e770`**: `npm run check` passed with 12 unit tests and 21 browser checks. Automated engineering evidence by an agent.
-- **Bots table** (in `DESIGN.md`): always borrowing wins outright, score 1000.0 against 603.3, both policies survive 45.0 seconds on all three seeds. Tuning in force: loan time 2 s, interest step 105, lender speed maximum 530, shade base speed 110.
-- **Feel pass on `b20f826`**: the lender's new speed rises as a number when a loan ends, each mark is a larger disc, a marked lender draws a trail, the last second of a loan turns the ring red-pink with four ticks, and borrowing, repaying and a refused press each have their own sound. `npm run check` passed with 12 unit tests and 24 browser checks. The listening checklist is the table `LOAN_SOUNDS` in `src/sounds.js`.
+- **This game, checked on `467526e` on 22 December 2026**: `npm run check` passed with 12 unit tests and 24 browser checks. Automated engineering evidence by an agent.
+- **Tuning in force** (`src/tuning.js`, since `6827bf1` of 15 December): loan time 2 s, mote score during a loan × 1.5, interest step 105, lender speed maximum 530, shade base speed 110. `DESIGN.md`, `README.md` and the comment in `src/rules.js` state these values.
+- **Bots table** (in `DESIGN.md`, measured on 15 December with the tuning in force): always borrowing wins outright, score 1000.0 against 603.3, and both policies survive 45.0 seconds on all three seeds. Four runs on the same rules and seeds keep the order, with a ratio between 1.18 and 1.78. Every change that the design record names for this reading is in the build.
+- **Feel pass on `b20f826`**: the lender's new speed rises as a number when a loan ends, each mark is a larger disc, a marked lender draws a trail, the last second of a loan turns the ring red-pink with four ticks, and borrowing, repaying and a refused press each have their own sound. The listening checklist is the table `LOAN_SOUNDS` in `src/sounds.js`.
 - **Play page**: https://claude.ai/artifact/LsdxVVgm4h3VUqxZYxF8jG, version `1797311792-99b1`, private to the owner.
-- **Polish sprint on the game branches**: all 52 kept cards, with the states in `docs/polish-sprint-2026-12-16/CARDS.md` on the branch of pull request #51. Each card has its own check in the game's browser suites, which failed before its repair. Each game's sound layer uses Tone.js 15.1.22, starts after a user gesture, has a mute control, schedules each start on a source strictly after the last one, and ships the library's MIT licence text. Fresh rebuilds of the four game commits are byte-identical to the four new exports. Automated demo QA by an agent.
-- **Jam track**: the owner's role "Source and player" recorded with its tests; a play list of six jam-made browser games (sandbox, RTS, JRPG), each page load-checked by an agent; a study of games for two at one device; a study of four looks close to the owner's hand, with pictures looked at under the owner's permission.
+- **Polish sprint**: all 52 kept cards, with their states in `docs/polish-sprint-2026-12-16/CARDS.md` on `main`. Each card has its own check in the game's browser suites. Each game's sound layer uses Tone.js 15.1.22, starts after a user gesture, has a mute control, schedules each start on a source strictly after the last one, and ships the library's MIT licence text. Automated demo QA by an agent.
+- **Knowledge base on `main`**: the owner's role "Source and player" with its tests, a play list of six jam-made browser games, a study of games for two at one device, and a study of four looks.
 
 ## Unchecked
 
 - No person has played this build, listened to a sound or looked at the marks.
-- `DESIGN.md` Must item 4 says a loan lasts 3 seconds, while `src/tuning.js` has `loan.seconds = 2`.
-- The bot's full round ended differently in two consecutive runs of the browser suite (time up, then caught); both passed.
+- The bot's full round ends in different ways from run to run (time up, or caught); the browser suite passes with either. Repeated bot tables on the same seeds differ in size and agree in order.
 - No person has looked at a look built from the owner's picks, listened to the sounds of the sprint, or read the new ja and zh-Hans lines.
 - KF-48's target of 50 ms needs a physical GPU; headless software WebGL measured 50 to 150 ms.
-- Commit e3fcd2a on `toms_notebook` had its message written through a heredoc, which `AGENTS.md` forbids; every brief since names `git commit -F` with a file written by the Write tool.
-
 ## Next steps, in order
 
-1. **The owner plays** the page and answers two questions: is the borrow verb worth building on, and is it fun.
-2. **The owner looks, listens and tries on a phone** by the list in the description of pull request #51, and answers yes or no to the look of each of the four starting points in `docs/knowledge/play-notes.md`.
-3. **The owner plays the play list** in `docs/knowledge/play-notes.md` and gives three sentences per game, names five looks loved and three disliked, and one rule trick per genre.
-4. **After pull request #47 merges**: team-craft cards for the lessons of 20 December, `/pr-review` named in the ship routine, a check in `/playtest` of the one enabled forward control at 390 × 844 and 1280 × 800, and the `play-notes.md` row in `docs/knowledge/README.md`.
-5. **Tuning after the owner's play.** The designer's rule in `DESIGN.md` names the next change: the mote score during a loan goes from × 2 to × 1.5. `DESIGN.md` Must item 4 then takes the loan time in force.
-6. **The owner chooses a jam site** and reads that site's rule on AI tools.
+1. **Pull request #47, the confirming pass** at each run: when the head has moved from `be2b2fc`, a review of the changed lines against the 29 entries, the classifier with its command checks, the verdict in the pull request's conversation, a report to the lead. The lead merges.
+2. **Two draft pull requests**: `research/owner-answers-2026-12-22` and `research/with-interest-records-2026-12-22`, each after the verdict "ready" on its head; the descriptions are written. The report with both numbers goes to the lead.
+3. **After pull request #47 is merged**, on `plan/jam-records-2026-12-22`: the date of rehearsal 2 and the owner's sentence on AI tools in `docs/ggj-2027/README.md`; team-craft cards for the lessons of 20 and 22 December; the check in `/playtest` that the one enabled forward control lies inside the viewport at 390 × 844 and 1280 × 800; "What is open" in `CLAUDE.md`.
+4. **The owner plays** the page and answers two questions: is the borrow verb worth building on, and is it fun. The next number of the tuning is chosen after that.
+5. **The owner looks, listens and tries on a phone** by the list in the description of pull request #51, and plays the play list in `docs/knowledge/play-notes.md` with three sentences per game.
 
 ## Usage, measured
 
@@ -66,6 +79,8 @@ The owner, 21 December 2026: "Merge pr #50, #51 and ensure there is no open pr l
 - 20 December, the 5-hour window and the weekly figure of the lead's model: 04:53 UTC 2% and 0%; 05:00 21% and 4%; 05:14 38% and 5%; 05:26 60% and 9%; 05:33 78% and 12%; 09:55 5% and 16%; 10:25 39% and 21%; 15:00 0% and 22%; 15:54 57% and 29%.
 - 20 December, 15:55 to 16:15 UTC, the routine-queue sub-session: four agents with clock limits, beside the parent's last agents, took the 5-hour window from 58% to 75%.
 - 20 December, 19:55 to 23:25 UTC, the routine-queue sub-session alone: about thirty agents, at most five at a time, each with a clock limit, took the 5-hour window from 0% to 74% and the weekly figure from 50% to 61%. In that time they finished the 52 cards, four new versions, two pull requests with two review rounds each, and the jam track's records and studies.
+- 21 December, 07:56 to 08:10 UTC: the readback of two merges and one small pull request with two review rounds, beside the other sessions of the owner, ended at 93% of the 5-hour window.
+- 22 December: the weekly figures were reset; 02:46 UTC 4% and 7%, 02:58 UTC 9% and 13%.
 - A call of the lead in its long conversation costs about 2 points of the 5-hour window and about 0.37 points of the weekly figure of the lead's model. An agent on Opus costs about a quarter of a point of the window per minute and nothing of that weekly figure.
 - Since 20 December a sub-session on Opus leads the routine queue. Agents carry clock limits in their briefs, work in one checkout each, and hand over to each other through files or commit subjects.
 
