@@ -8,6 +8,7 @@ The durable copy of the look studio's work for the owner's pick. This branch is 
 | `index.html` | The page with the twelve live samples, as the body that the artifact tools wrap into a page |
 | `measure.mjs`, `floors.mjs`, `objects.mjs`, `cellar.mjs` | The measuring scripts. Each takes the page as its argument: `node measure.mjs index.html` |
 | `notes/` | The full notes per game with every quote, and what an agent saw in each picture, in words |
+| `notes/cards-draft.md` | Seven drafts for the art knowledge file, prepared as A-23 to A-29 |
 
 Evidence class of the study: desk research. Every source named here was read in full on 22 December 2026 unless a line says otherwise. An agent looked at screenshots of 20 of the 21 games on their store pages, with the owner's words of 22 December 2026, "Yes, let agents look at screenshots of trending indie games". No picture is kept. A structure marked "could carry" is the team's own reasoning. Steam figures are those of the store pages on 22 December 2026.
 
