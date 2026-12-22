@@ -17,6 +17,7 @@ const DASH_NOISES = [
 ];
 
 const PICKUP_NOTES = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6'];
+const READY_NOTES = ['C5', 'E5'];
 
 let instruments;
 
@@ -85,6 +86,8 @@ export const SOUNDS = {
     instruments.blip.triggerAttackRelease('G5', '16n', now + 0.09);
   },
   choose: (now) => instruments.blip.triggerAttackRelease('E5', '32n', now),
+  // 每个玩家有自己的音高
+  ready: (now, { player }) => instruments.blip.triggerAttackRelease(READY_NOTES[player], '16n', now),
   // combo 越高，音高越高
   pickup: (now, { combo }) => {
     const note = PICKUP_NOTES[Math.min(PICKUP_NOTES.length - 1, combo - 1)];

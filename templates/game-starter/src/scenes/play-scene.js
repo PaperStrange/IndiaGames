@@ -3,14 +3,17 @@ import { addGround, addPlayerMark, addText, PLAYER_FIGURE, PLAYER_LOOKS, SIZES }
 import {
   addMuteControl,
   CONTROL_POSITIONS,
+  controlLabelKeys,
   DUO_KEYS,
   makeTouchTarget,
   onCodePress,
   onKeyPress,
+  sideOfPointer,
   trackHeldCodes,
 } from '../controls.js';
 import { addSparks, happen } from '../feel.js';
 import { t } from '../i18n.js';
+import { addLessons } from '../lessons.js';
 import { prefersReducedMotion } from '../motion.js';
 import {
   advanceRound,
@@ -44,9 +47,11 @@ export class PlayScene extends Phaser.Scene {
     super('play');
   }
 
-  // data.mode 来自标题画面、结算画面或暂停之前的这一局：MODE_PLAYER_COUNTS 里的 id
+  // data 来自标题画面或结算画面：mode 是 MODE_PLAYER_COUNTS 里的 id，
+  // inputs[index] 是玩家 index 按下开始时使用的输入方式，见 controls.js 的 controlLabelKeys
   create(data) {
     const { width, height } = TUNING.view;
+    this.inputs = data.inputs;
 
     // 一局的全部可变状态，形状见 rules.js 的 createRoundState。scene 每次 start 都会重新执行 create，状态随之重建。
     // 规则函数返回新的 round，scene 每次都把 this.state 换成新的 round
@@ -83,11 +88,12 @@ export class PlayScene extends Phaser.Scene {
     // refusalMarks[index] 在玩家 index 的 dash 被拒绝时显示片刻
     this.refusalMarks = this.playerSprites.map((sprite) => this.add.image(sprite.x, sprite.y, 'refused').setVisible(false));
 
-    this.createHud(width, height);
+    this.createHud(width);
+    this.lessons = addLessons(this, controlLabelKeys(this.inputs));
     this.createInput();
   }
 
-  createHud(width, height) {
+  createHud(width) {
     this.timeText = addText(this, width / 2, 12, '', 30).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
     // playerHuds[index] 是玩家 index 的分数、combo 与生命值；hearts[index] 是同一组生命值图标
     this.playerHuds =
@@ -95,9 +101,6 @@ export class PlayScene extends Phaser.Scene {
         ? [this.createSoloHud()]
         : DUO_HUD_LEFT_X.map((left, index) => this.createDuoHud(index, left));
     this.hearts = this.playerHuds.map((hud) => hud.hearts);
-    this.hintText = addText(this, width / 2, height - 24, t('hintMove'), SIZES.smallestText, 'quiet')
-      .setOrigin(0.5, 1)
-      .setDepth(HUD_DEPTH);
 
     // 触屏设备没有 P 键与 M 键，用这两个控件暂停与静音
     const { x, y } = CONTROL_POSITIONS.pause;
@@ -155,7 +158,7 @@ export class PlayScene extends Phaser.Scene {
   // 每个玩家第一个按下的 pointer 负责转向；它按住期间，同一个玩家的其他 pointer 按下就是 dash
   onPointerDown(pointer, currentlyOver) {
     if (currentlyOver.length > 0) return;
-    const index = this.state.players.length === 1 || pointer.worldX < TUNING.view.width / 2 ? 0 : 1;
+    const index = this.state.players.length === 1 ? 0 : sideOfPointer(pointer);
     const steerPointer = this.steerPointers[index];
     if (steerPointer && steerPointer.isDown && pointer !== steerPointer) {
       this.dash(index);
@@ -213,13 +216,7 @@ export class PlayScene extends Phaser.Scene {
     this.playerSprites.forEach((sprite, index) => {
       if (!sprite.active) return;
       const move = this.readMove(index);
-      if (move.lengthSq() > 0) {
-        this.facings[index].copy(move).normalize();
-        if (!this.state.moved) {
-          this.state = { ...this.state, moved: true };
-          this.hintText.setText(t('hintDash'));
-        }
-      }
+      if (move.lengthSq() > 0) this.facings[index].copy(move).normalize();
       if (before.players[index].dashSecondsLeft > 0) {
         if (this.state.players[index].dashSecondsLeft === 0) this.endDash(index);
       } else {
@@ -255,7 +252,6 @@ export class PlayScene extends Phaser.Scene {
       return;
     }
     this.state = next;
-    this.hintText.setVisible(false);
     sprite.body.setMaxSpeed(TUNING.dash.speed);
     sprite.setAcceleration(0, 0);
     sprite.setVelocity(direction.x * TUNING.dash.speed, direction.y * TUNING.dash.speed);
@@ -307,6 +303,7 @@ export class PlayScene extends Phaser.Scene {
     const { round, gained } = pickupMote(this.state, index, TUNING);
     this.state = round;
     happen(this, 'pickup', { x: mote.x, y: mote.y, words: `+${gained}`, combo: round.players[index].combo });
+    this.lessons.learn(index, 'gather');
     mote.destroy();
     this.spawnMote();
   }
@@ -317,6 +314,7 @@ export class PlayScene extends Phaser.Scene {
     this.state = round;
     if (outcome === 'smash') {
       happen(this, 'smash', { x: shade.x, y: shade.y, words: `+${gained}` });
+      this.lessons.learn(index, 'smash');
       shade.destroy();
       return;
     }
@@ -330,6 +328,7 @@ export class PlayScene extends Phaser.Scene {
     if (outcome === 'out') {
       this.steerPointers[index] = null;
       this.refusalMarks[index].setVisible(false);
+      this.lessons.end(index);
       sprite.disableBody(true, true);
       this.refreshHud();
     }
@@ -362,6 +361,6 @@ export class PlayScene extends Phaser.Scene {
     if (this.state.finished || reason === null) return;
     this.state = { ...this.state, finished: true };
     this.physics.pause();
-    happen(this, 'over', { data: roundResult(this.state, reason) });
+    happen(this, 'over', { data: { ...roundResult(this.state, reason), inputs: this.inputs } });
   }
 }

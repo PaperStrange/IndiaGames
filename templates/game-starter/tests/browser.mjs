@@ -57,6 +57,18 @@ async function chooseModeByKey(page, mode) {
   if (MODE_CHOICE_OFFERED) await page.keyboard.press(`Digit${OFFERED_MODES.indexOf(mode) + 1}`);
 }
 
+// 开始一局：每个玩家各按一次自己的 dash 键
+const DUO_DASH_KEYS = ['Space', 'Enter'];
+async function pressStartKeys(page, mode = DEFAULT_MODE) {
+  for (const key of DUO_DASH_KEYS.slice(0, MODE_PLAYER_COUNTS[mode])) await page.keyboard.press(key);
+}
+
+// 用点按或点击开始一局的位置，world 坐标：每个玩家在自己那一侧各一个，这个高度上没有别的控件
+const startPoints = (mode = DEFAULT_MODE) => {
+  const count = MODE_PLAYER_COUNTS[mode];
+  return Array.from({ length: count }, (unused, index) => ({ x: (WORLD.width * (index + 0.5)) / count, y: WORLD.height * 0.7 }));
+};
+
 // 在 page.goto 之前调用：页面里出现任何错误，测试进程就在出错的那一刻终止；载入页面的限度是 STALL_MILLISECONDS
 function watch(page, name) {
   page.setDefaultNavigationTimeout(STALL_MILLISECONDS);
@@ -350,8 +362,87 @@ async function watchAudio(context, page) {
   return { audio, evaluate };
 }
 
-// 两个玩家的 dash 键，按玩家编号排列
-const DUO_DASH_KEYS = ['Space', 'Enter'];
+// 每个玩家的教学里写的控件名称，值是 locales.js 里的 key。keys 按一局的玩家人数与玩家编号排列
+const LESSON_CONTROLS = {
+  keys: {
+    1: [{ steer: 'keysSteerSolo', dash: 'keySpace' }],
+    2: [
+      { steer: 'keysSteerPlayerOne', dash: 'keySpace' },
+      { steer: 'keysSteerPlayerTwo', dash: 'keyEnter' },
+    ],
+  },
+  touch: { steer: 'fingerSteer', dash: 'fingerDash' },
+};
+const fillText = (text, values) => text.replace(/\{\{(\w+)\}\}/g, (match, name) => String(values[name]));
+
+// 玩家 index 此刻应该看到的教学：还没有收集过 mote 时是收集，收集过之后是撞碎 shade，两件都做到或者出局之后没有文字，返回 null
+function expectedLesson(locale, input, playerCount, index, player) {
+  const texts = resources[locale].translation;
+  const controls = input === 'touch' ? LESSON_CONTROLS.touch : LESSON_CONTROLS.keys[playerCount][index];
+  if (player.lives === 0) return null;
+  if (player.collected === 0) return fillText(texts.lessonGather, { control: texts[controls.steer] });
+  if (player.smashed === 0) return fillText(texts.lessonSmash, { control: texts[controls.dash] });
+  return null;
+}
+
+// 从现在起逐帧观察教学，直到这一局结束。window.lessonRecording 里每一项是一次变化之后的样子：
+// 每个玩家的 { lives, collected, smashed, text, left, right }，text 为 null 表示没有显示
+const startLessonRecording = (target) =>
+  target.evaluate(() => {
+    const scene = window.game.scene.getScene('play');
+    const recording = [];
+    window.lessonRecording = recording;
+    let last = '';
+    const record = () => {
+      if (!window.game.scene.isActive('play')) return;
+      const players = scene.state.players.map(({ lives, collected, smashed }, index) => {
+        const text = scene.lessons.texts[index];
+        const { left, right } = text.getBounds();
+        return { lives, collected, smashed, text: text.visible ? text.text : null, left, right };
+      });
+      const now = JSON.stringify(players);
+      if (now !== last) recording.push(players);
+      last = now;
+    };
+    record();
+    window.game.events.on('poststep', record);
+    scene.events.once('shutdown', () => window.game.events.off('poststep', record));
+  });
+
+const readLessonRecording = (target) => target.evaluate(() => window.lessonRecording);
+
+// 每一刻，每个玩家的教学只跟随这个玩家自己做到的事，并且完整地位于这个玩家那一侧
+function assertLessons(recording, label, locale, input) {
+  assert.ok(recording.length > 0, `${label}: the lessons were observed`);
+  for (const players of recording) {
+    players.forEach((player, index) => {
+      const expected = expectedLesson(locale, input, players.length, index, player);
+      const { lives, collected, smashed } = player;
+      assert.equal(player.text, expected, `${label}: the lesson of player ${index + 1} with ${collected} motes, ${smashed} shades and ${lives} lives`);
+      if (expected === null) return;
+      const sideWidth = WORLD.width / players.length;
+      assert.ok(
+        player.left >= index * sideWidth && player.right <= (index + 1) * sideWidth,
+        `${label}: the lesson "${expected}" of player ${index + 1} lies on that player's side (x ${Math.round(player.left)}..${Math.round(player.right)})`,
+      );
+    });
+  }
+}
+
+// 一局里玩家 index 依次看到的教学，写成一句话
+const describeLessons = (recording, index) =>
+  recording
+    .map((players) => players[index].text)
+    .filter((text, position, texts) => text !== texts[position - 1])
+    .map((text) => (text === null ? 'nothing' : `"${text}"`))
+    .join(', then ');
+
+// 标题画面上每个玩家的准备情况，以及两个玩家时每一侧显示的文字
+const readSeats = (target) =>
+  target.evaluate(() => {
+    const scene = window.game.scene.getScene('title');
+    return { ready: scene.seats.map((seat) => seat.ready), texts: scene.seatButtons.map((button) => button.text) };
+  });
 
 // 很快地连续按十次 key，返回按下的次数与这段时间里创建的 OscillatorNode 数量。
 // 这段时间很短，音乐在里面最多创建几个，所以数量说明这些按下有没有声音
@@ -479,19 +570,14 @@ async function checkLayout(context, sizeLabel, locale, mode) {
   assert.equal(await readTitleMode(sizePage), mode);
   // 标题画面的触摸目标见 TITLE_TARGET_COUNT，play scene 的是暂停控件与静音控件，暂停与结算画面的是静音控件
   await measure('title', 'title', TITLE_TARGET_COUNT);
-  await touch.tap(WORLD.width / 2, WORLD.height * 0.9);
+  for (const { x, y } of startPoints(mode)) await touch.tap(x, y);
   await waitForScene(sizePage, 'play');
+  await startLessonRecording(sizePage);
   await measure('play', 'play', 2);
 
-  // 按住手指让玩家 1 移动，提示文字换成 hintDash 之后再测量一次。按住的时间超过 tap 的上限，松开时不会 dash
-  const round = await readRound(sizePage);
-  await touch.fingers('touchStart', [{ x: pointerBeside(round.player.x, 300).x, y: round.player.y, id: 1 }]);
-  await sizePage.waitForTimeout(TUNING.input.tapMilliseconds + 250);
-  await waitForGame(sizePage, 'a held finger moves player 1', () => window.game.scene.getScene('play').state.moved);
-  await touch.fingers('touchEnd', []);
-  const afterMoveLayout = await measure('play', 'play after the first move', 2);
-  const hintDash = resources[locale].translation.hintDash;
-  assert.ok(afterMoveLayout.texts.some((text) => text.name === hintDash), `${sizeLabel} ${locale} ${mode}: the dash hint is on screen`);
+  // 用手指带玩家 1 收集一个 mote，他的教学换成下一项之后再测量一次
+  await gatherByFinger(sizePage, touch, `${sizeLabel} ${locale} ${mode}`);
+  await measure('play', 'play after the first mote', 2);
 
   const pauseCenter = await readControlCenter(sizePage, 'play', 'pauseControl');
   await touch.tap(pauseCenter.x, pauseCenter.y);
@@ -502,14 +588,41 @@ async function checkLayout(context, sizeLabel, locale, mode) {
   await touch.tap(WORLD.width / 2, WORLD.height / 2);
   await waitForScene(sizePage, 'play');
   await waitForRoundEnd(sizePage, `${sizeLabel} ${locale} ${mode}`);
+  const lessonRecording = await readLessonRecording(sizePage);
+  assertLessons(lessonRecording, `${sizeLabel} ${locale} ${mode}`, locale, 'touch');
+  assert.ok(lessonRecording.some(([first]) => first.collected > 0 && first.text !== null), `${sizeLabel} ${locale} ${mode}: player 1 sees the lesson after the first mote`);
   await measure('over', 'result', 1);
   await waitForAgainPrompt(sizePage);
   const promptLayout = await measure('over', 'result with the prompt', 1);
-  const { again } = resources[locale].translation;
+  const { again, title } = resources[locale].translation;
   assert.ok(promptLayout.texts.some((text) => text.name === again), `${sizeLabel} ${locale} ${mode}: the prompt for the next round is on screen`);
+  assert.ok(promptLayout.texts.some((text) => text.name === title), `${sizeLabel} ${locale} ${mode}: the result screen names the game`);
 
   await sizePage.close();
-  return `at ${sizeLabel} in ${locale} with mode ${mode}, every screen inside the viewport: ${describeSizes(layouts)}`;
+  return `at ${sizeLabel} in ${locale} with mode ${mode}, every screen inside the viewport, each lesson on its player's side, the game named on the result screen: ${describeSizes(layouts)}`;
+}
+
+// 按住一根手指，跟着玩家 1 那一侧最近的 mote 移动，直到玩家 1 收集到一个 mote，得分的数字也已经消失。
+// 手指不经过右上角的控件。抬起之前按住的时间超过 tap 的上限，所以抬起时玩家 1 不 dash
+async function gatherByFinger(target, touch, label) {
+  const checkClock = followRoundClock(label);
+  const area = WORLD.width / (await readRound(target)).state.players.length;
+  const inReach = ({ x, y }) => x < area && (x < CORNER_CONTROLS_LEFT_X || y > CORNER_CONTROLS_BOTTOM_Y);
+  const pressedAt = Date.now();
+  let type = 'touchStart';
+  for (let round = await readRound(target); round.state.players[0].collected === 0; round = await readRound(target)) {
+    checkClock(round);
+    const mote = nearest(round.player, round.motes.filter(inReach));
+    const goal = mote ?? round.player;
+    await touch.fingers(type, [{ x: goal.x, y: goal.y, id: 1 }]);
+    type = 'touchMove';
+    await target.waitForTimeout(50);
+  }
+  await target.waitForTimeout(Math.max(0, pressedAt + TUNING.input.tapMilliseconds + 100 - Date.now()));
+  await touch.fingers('touchEnd', []);
+  await waitForGame(target, `${label}: the number of the score is gone`, () =>
+    window.game.scene.getScene('play').children.list.every((object) => object.type !== 'Text' || !object.text.startsWith('+')),
+  );
 }
 
 // 在页面里安装逐帧记录 play scene 效果的记录器，安装完成之后返回。
@@ -760,6 +873,25 @@ async function assertOwnDashKeys(page, target, label) {
   }
 }
 
+// 玩家 1 用 W A S D 收集到第一个 mote，玩家 2 不动：玩家 1 的教学换成下一项，玩家 2 的教学留在原处
+async function assertOneLessonEnds(page, locale) {
+  const hold = createKeyHolder(page);
+  const checkClock = followRoundClock('the first mote of player 1');
+  for (let round = await readRound(page); round.state.players[0].collected === 0; round = await readRound(page)) {
+    checkClock(round);
+    await hold(arrowKeysToward(round.player, nearest(round.player, round.motes), false, WASD_KEYS));
+    await page.waitForTimeout(50);
+  }
+  await hold(new Set());
+  const recording = await readLessonRecording(page);
+  assertLessons(recording, 'the first mote of player 1', locale, 'keys');
+  const [before, after] = [recording[0], recording.at(-1)];
+  assert.notEqual(after[0].text, before[0].text, 'the first mote of player 1 ends the first lesson of player 1');
+  assert.equal(after[1].collected, 0, 'player 2 has gathered nothing');
+  assert.deepEqual(after[1], before[1], 'the first mote of player 1 leaves the lesson of player 2 in place');
+  passed(`with real keys, the first mote of player 1 turns "${before[0].text}" into "${after[0].text}", and player 2 still reads "${after[1].text}"`);
+}
+
 // 两个玩家在同一时刻 dash。act 让两个玩家同时 dash 一次；每一次之后两个玩家的 dash 次数都加一，
 // 并且游戏继续产生新的帧、这一局的时钟继续走。page error 由 watch 接住
 async function assertDashesTogether(target, times, label, act) {
@@ -940,11 +1072,12 @@ try {
     passed(`${DEFAULT_MODE} is the default, and the keys 1 to ${OFFERED_MODES.length} choose ${OFFERED_MODES.join(', ')}`);
   }
 
-  await page.keyboard.press('Space');
-  await waitForScene(page, 'play');
   const playerCount = MODE_PLAYER_COUNTS[DEFAULT_MODE];
+  await pressStartKeys(page);
+  await waitForScene(page, 'play');
+  await startLessonRecording(page);
   assert.equal((await readRound(page)).state.players.length, playerCount, `the round has ${playerCount} players`);
-  passed(`Space starts a round with ${DEFAULT_MODE}`);
+  passed(`${DUO_DASH_KEYS.slice(0, playerCount).join(' and ')} starts a round with ${DEFAULT_MODE}`);
 
   await waitForMuteTexture(page, 'play', 'sound-off');
   await page.keyboard.press('KeyM');
@@ -1026,6 +1159,9 @@ try {
   passed(
     `a full round reaches the result screen (${result.reason}, player 1 score ${playerOneResult.score}, motes ${playerOneResult.collected}, shades ${playerOneResult.smashed})`,
   );
+  const lessonRecording = await readLessonRecording(page);
+  assertLessons(lessonRecording, `a round with ${DEFAULT_MODE}`, 'en', 'keys');
+  passed(`the lesson of player 1 reads ${describeLessons(lessonRecording, 0)}`);
 
   // 停留时间里按下空格键并一直按住：提示出现之后，这个键的重复事件不开始下一局
   await page.keyboard.down('Space');
@@ -1080,8 +1216,20 @@ try {
     await duoPage.goto(`${baseUrl}?seed=7&lang=en`);
     await waitForScene(duoPage, 'title');
     await chooseModeByKey(duoPage, 'duo');
-    await duoPage.keyboard.press('Space');
+    assert.deepEqual((await readSeats(duoPage)).ready, [false, false], 'no player is ready before a press');
+
+    // 玩家 1 按两次，标题画面不变；玩家 2 按下之后一局才开始
+    for (let press = 1; press <= 2; press += 1) {
+      await duoPage.keyboard.press('Space');
+      await duoPage.waitForTimeout(300);
+      assert.equal(await sceneIsActive(duoPage, 'title'), true, `press ${press} of player 1 alone starts no round for two`);
+      assert.deepEqual(await readSeats(duoPage), { ready: [true, false], texts: ['Ready', 'Press Enter or tap here'] }, 'the side of player 1 shows that player as ready');
+    }
+    await duoPage.keyboard.press('Enter');
     await waitForScene(duoPage, 'play');
+    passed('with two players, one press alone starts no round and shows that player as ready, and the round begins when the other player presses too');
+
+    await startLessonRecording(duoPage);
     const duoStart = await readRound(duoPage);
     assert.equal(duoStart.state.mode, 'duo');
     assert.equal(duoStart.state.players.length, 2, 'the round has two players');
@@ -1179,16 +1327,26 @@ try {
       window.game.scene.getScene('over').children.list.filter((object) => object.type === 'Text').map((object) => object.text),
     );
     const english = resources.en.translation;
-    const fill = (text, values) => text.replace(/\{\{(\w+)\}\}/g, (match, name) => String(values[name]));
     for (const [index, player] of duoResult.players.entries()) {
-      assert.ok(overTexts.includes(fill(english.resultPlayer, { number: index + 1, ...player })), `the result screen shows player ${index + 1}`);
+      assert.ok(overTexts.includes(fillText(english.resultPlayer, { number: index + 1, ...player })), `the result screen shows player ${index + 1}`);
     }
-    assert.ok(overTexts.includes(fill(english.resultTotal, { total: duoResult.total })), 'the result screen shows the total');
-    const verdict = expectedLeader === null ? english.resultTie : fill(english.resultLeader, { number: expectedLeader + 1 });
+    assert.ok(overTexts.includes(fillText(english.resultTotal, { total: duoResult.total })), 'the result screen shows the total');
+    const verdict = expectedLeader === null ? english.resultTie : fillText(english.resultLeader, { number: expectedLeader + 1 });
     assert.ok(overTexts.includes(verdict), `the result screen says "${verdict}"`);
     assert.ok(overTexts.includes(english.modeDuo), 'the result screen shows the mode');
     passed(
       `with two players, player ${outNumber} is out at ${Math.ceil(outSeen.round.state.secondsLeft)} s left while player ${otherIndex + 1} plays on; the result screen gives ${duoScores.join(' and ')}, the total ${duoResult.total} and "${verdict}" (${duoResult.reason})`,
+    );
+
+    const duoLessons = await readLessonRecording(duoPage);
+    assertLessons(duoLessons, 'two players', 'en', 'keys');
+    assert.ok(
+      duoLessons.some(([firstPlayer, secondPlayer]) => (firstPlayer.collected === 0) !== (secondPlayer.collected === 0)),
+      'one player gathers a mote before the other',
+    );
+    assert.ok(duoLessons.some((players) => players[outSeen.outIndex].lives === 0), 'the lessons were observed after a player went out');
+    passed(
+      `with two players, every change of a lesson follows that player's own action, on that player's side: player 1 reads ${describeLessons(duoLessons, 0)}; player 2 reads ${describeLessons(duoLessons, 1)}`,
     );
 
     assertOutSign(outFrames, 'two players');
@@ -1225,8 +1383,26 @@ try {
     await togetherPage.goto(`${baseUrl}?seed=7&lang=en`);
     await waitForScene(togetherPage, 'title');
     await chooseModeByKey(togetherPage, 'duo');
+
+    // 玩家 2 先按下，换一次语言，他仍然是准备好的样子；玩家 1 按下之后一局开始
+    await togetherPage.keyboard.press('Enter');
+    await waitForGame(togetherPage, 'player 2 is ready', () => window.game.scene.getScene('title').seats[1].ready);
+    await togetherPage.keyboard.press('KeyL');
+    const japanese = resources.ja.translation;
+    const expectedSeats = { ready: [false, true], texts: [fillText(japanese.seatPress, { key: japanese.keySpace }), japanese.seatReady] };
+    await waitForGame(
+      togetherPage,
+      'the title screen shows in the next language',
+      (text) => window.game.scene.isActive('title') && window.game.scene.getScene('title').seatButtons[1].text === text,
+      japanese.seatReady,
+    );
+    assert.deepEqual(await readSeats(togetherPage), expectedSeats, 'a player who is ready stays ready when the language changes');
     await togetherPage.keyboard.press('Space');
     await waitForScene(togetherPage, 'play');
+    passed('with two players, player 2 can press first, stays ready through a change of language, and the press of player 1 starts the round');
+
+    await startLessonRecording(togetherPage);
+    await assertOneLessonEnds(togetherPage, 'ja');
     const keyTimes = 8;
     await assertDashesTogether(togetherPage, keyTimes, 'Space and Enter together', () =>
       Promise.all([togetherPage.keyboard.press('Space'), togetherPage.keyboard.press('Enter')]),
@@ -1259,8 +1435,10 @@ try {
     assert.equal(await frameHasFocus(), false, `${variant} frame: the game takes no focus before the player acts`);
 
     const canvasBox = await frame.locator('canvas').boundingBox();
-    const center = toPagePoint(canvasBox, WORLD.width / 2, WORLD.height / 2);
-    await host.mouse.click(center.x, center.y);
+    for (const point of startPoints()) {
+      const { x, y } = toPagePoint(canvasBox, point.x, point.y);
+      await host.mouse.click(x, y);
+    }
     await waitForScene(frame, 'play');
     assert.equal(await frameHasFocus(), true, `${variant} frame: the first click gives the frame keyboard focus`);
 
@@ -1315,17 +1493,17 @@ try {
     await waitForScene(frame, 'title');
     assert.equal(await frame.evaluate(() => document.hasFocus()), false, `${variant} frame: no focus before the player acts`);
 
-    // 有选择时，第一次点击落在 "2 players" 按钮上：它选择两个玩家，同时让 frame 得到键盘焦点，然后空格键开始。
-    // 只提供 duo 时，第一次点击直接开始这一局
+    // 有选择时，第一次点击落在 "2 players" 按钮上：它选择两个玩家，同时让 frame 得到键盘焦点，然后两个玩家用按键开始。
+    // 只提供 duo 时，第一次点击落在玩家 1 那一侧，然后玩家 2 用按键开始
     const canvasBox = await frame.locator('canvas').boundingBox();
-    const firstClick = MODE_CHOICE_OFFERED ? await readModeButtonCenter(frame, 'duo') : { x: WORLD.width / 2, y: WORLD.height / 2 };
+    const firstClick = MODE_CHOICE_OFFERED ? await readModeButtonCenter(frame, 'duo') : startPoints('duo')[0];
     const clickPoint = toPagePoint(canvasBox, firstClick.x, firstClick.y);
     await host.mouse.click(clickPoint.x, clickPoint.y);
     assert.equal(await frame.evaluate(() => document.hasFocus()), true, `${variant} frame: the first click gives the frame keyboard focus`);
     if (MODE_CHOICE_OFFERED) {
       assert.equal(await readTitleMode(frame), 'duo', `${variant} frame: a click on the button chooses two players`);
-      await host.keyboard.press('Space');
     }
+    await pressStartKeys(host, 'duo');
     await waitForScene(frame, 'play');
 
     const frames = await holdKeysAndRecord(host, frame, ['KeyD', 'ArrowLeft'], 400);
@@ -1351,7 +1529,7 @@ try {
     const frame = host.frame({ name: 'game' });
     await waitForScene(frame, 'title');
     const touch = await createTouch(tablet, host, frame);
-    await touch.tap(WORLD.width / 2, WORLD.height / 2);
+    for (const { x, y } of startPoints()) await touch.tap(x, y);
     await waitForScene(frame, 'play');
 
     // 键盘焦点在这里只测量并报告：README 的 Still open 记录了触摸 tap 之后 frame 的键盘焦点状态
@@ -1385,7 +1563,7 @@ try {
     await tiePage.goto(`${baseUrl}?seed=7&lang=en`);
     await waitForScene(tiePage, 'title');
     await chooseModeByKey(tiePage, 'duo');
-    await tiePage.keyboard.press('Space');
+    await pressStartKeys(tiePage, 'duo');
     await waitForScene(tiePage, 'play');
     const seen = await watchUntilResult(tiePage);
     const outcome = await tiePage.evaluate(() => {
@@ -1404,7 +1582,7 @@ try {
   await waitForScene(calmPage, 'title');
   await assertSceneStandsStill(calmPage, 'title', 'reduced motion, title screen');
 
-  await calmPage.keyboard.press('Space');
+  await pressStartKeys(calmPage);
   await waitForScene(calmPage, 'play');
   await startEffectRecording(calmPage, 'dashes', 450);
   await calmPage.keyboard.press('Space');
@@ -1462,6 +1640,9 @@ try {
     await waitForScene(calmDuoPage, 'title');
     await chooseModeByKey(calmDuoPage, 'duo');
     await calmDuoPage.keyboard.press('Space');
+    await waitForGame(calmDuoPage, 'player 1 is ready', () => window.game.scene.getScene('title').seats[0].ready);
+    await assertSceneStandsStill(calmDuoPage, 'title', 'reduced motion, title screen with one player ready');
+    await calmDuoPage.keyboard.press('Enter');
     await waitForScene(calmDuoPage, 'play');
     await startOutRecording(calmDuoPage);
     const secondLook = await readRound(calmDuoPage);
@@ -1551,9 +1732,9 @@ try {
   const startedByMuteTap = await touchPage.evaluate(() => window.game.scene.getScene('title').starting);
   assert.equal(startedByMuteTap, false, 'a tap on the mute control does not start the round');
 
-  await tap(WORLD.width / 2, WORLD.height / 2);
+  for (const { x, y } of startPoints()) await tap(x, y);
   await waitForScene(touchPage, 'play');
-  passed('a tap starts a round');
+  passed(`${DEFAULT_IS_SOLO ? 'a tap starts' : 'a tap on each side starts'} a round`);
 
   await waitForMuteTexture(touchPage, 'play', 'sound-off');
   const beforeMuteTap = await readRound(touchPage);
@@ -1634,13 +1815,17 @@ try {
         assert.equal(await sceneIsActive(duoTouchPage, 'title'), true, 'a tap on a mode button does not start the round');
       }
     }
-    await duoTouch.tap(WORLD.width / 2, WORLD.height * 0.9);
+    // 玩家 2 先点按自己那一侧：标题画面留着，直到玩家 1 也点按
+    const [leftStart, rightStart] = startPoints('duo');
+    await duoTouch.tap(rightStart.x, rightStart.y);
+    await duoTouchPage.waitForTimeout(300);
+    assert.equal(await sceneIsActive(duoTouchPage, 'title'), true, 'a tap of player 2 alone starts no round for two');
+    assert.deepEqual((await readSeats(duoTouchPage)).ready, [false, true], 'a tap on the right half belongs to player 2');
+    await duoTouch.tap(leftStart.x, leftStart.y);
     await waitForScene(duoTouchPage, 'play');
     assert.equal((await readRound(duoTouchPage)).state.players.length, 2, 'the round started by tap has two players');
     passed(
-      MODE_CHOICE_OFFERED
-        ? 'a tap on a mode button chooses that mode without starting, and a tap elsewhere starts a round with two players'
-        : 'a tap starts a round with two players',
+      `${MODE_CHOICE_OFFERED ? 'a tap on a mode button chooses that mode without starting, ' : ''}a tap on one half alone starts no round for two, and a tap on each half starts it`,
     );
 
     // 两根手指同时按下：左半边的一根在玩家 1 的左边，右半边的一根在玩家 2 的右边
@@ -1710,7 +1895,7 @@ try {
     await waitForScene(turnPage, 'title');
     assert.equal((await readTurnHint(turnPage)).visible, false, `${locale}: no turn hint at 844x390`);
     const turnTouch = await createTouch(phone, turnPage);
-    await turnTouch.tap(WORLD.width / 2, WORLD.height * 0.9);
+    for (const { x, y } of startPoints()) await turnTouch.tap(x, y);
     await waitForScene(turnPage, 'play');
 
     await turnPage.setViewportSize({ width: 390, height: 844 });

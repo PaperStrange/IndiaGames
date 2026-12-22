@@ -16,6 +16,8 @@ export const EVENTS = {
   start: { sound: 'start', effects: { openScene: { key: 'play', delayMilliseconds: 0 } } },
   // 标题画面上选择玩家人数
   choose: { sound: 'choose', effects: { fillChoice: {} } },
+  // 标题画面上，两个玩家中的一个按下了开始，另一个还没有按
+  ready: { sound: 'ready', effects: { fillChoice: {} } },
   // 玩家得到一个 mote
   pickup: { sound: 'pickup', effects: { burst: { count: 8 }, words: { role: 'gain' } } },
   dash: { sound: 'dash', effects: { burst: { count: 12 } } },

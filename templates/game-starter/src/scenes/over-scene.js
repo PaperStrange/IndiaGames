@@ -10,8 +10,8 @@ import { TUNING } from '../tuning.js';
 const WAIT_DOT_COUNT = 3;
 const WAIT_DOT_SPACING = 44;
 
-// 结算画面。result 由 play scene 传入，形状见 rules.js 的 roundResult：
-// { reason, mode, players: [{ score, collected, smashed }], total, leader }
+// 结算画面，最上面是游戏的名称。result 由 play scene 传入，形状见 rules.js 的 roundResult，再加上每个玩家的输入方式 inputs：
+// { reason, mode, players: [{ score, collected, smashed }], total, leader, inputs }
 export class OverScene extends Phaser.Scene {
   constructor() {
     super('over');
@@ -25,6 +25,7 @@ export class OverScene extends Phaser.Scene {
     const solo = result.players.length === 1;
     const addLine = (heightFraction, content, size, role) =>
       addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5);
+    addLine(0.065, t('title'), 40);
     addLine(solo ? 0.3 : 0.18, t(result.reason), 84, result.reason === 'caught' ? 'loss' : 'title');
     addLine(solo ? 0.41 : 0.3, t(MODE_LABEL_KEYS[result.mode]), SIZES.smallestText, 'quiet');
     if (solo) {
@@ -60,7 +61,7 @@ export class OverScene extends Phaser.Scene {
   }
 
   // 从这一刻起，新的一次按下开始下一局，提示同时出现。停留时间里已经按住的键与手指不起作用。
-  // 下一局沿用这一局的 mode
+  // 下一局沿用这一局的 mode 与每个玩家的输入方式
   acceptRestart() {
     for (const dot of this.waitDots) dot.setVisible(false);
     this.againText.setVisible(true);
@@ -73,7 +74,8 @@ export class OverScene extends Phaser.Scene {
     const nextRound = () => {
       if (starting) return;
       starting = true;
-      happen(this, 'start', { data: { mode: this.result.mode } });
+      const { mode, inputs } = this.result;
+      happen(this, 'start', { data: { mode, inputs } });
     };
     onKeyPress(this, 'SPACE', nextRound);
     onKeyPress(this, 'ENTER', nextRound);

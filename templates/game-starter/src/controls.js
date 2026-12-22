@@ -38,6 +38,23 @@ export const DUO_KEYS = [
   { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight', dash: 'Enter' },
 ];
 
+// 每个动作的控件显示给玩家的名称，值是 locales.js 里的 key。KEY_LABELS 的第一层是一局的玩家人数，第二层是玩家编号
+const KEY_LABELS = {
+  1: [{ steer: 'keysSteerSolo', dash: 'keySpace' }],
+  2: [
+    { steer: 'keysSteerPlayerOne', dash: 'keySpace' },
+    { steer: 'keysSteerPlayerTwo', dash: 'keyEnter' },
+  ],
+};
+const TOUCH_LABELS = { steer: 'fingerSteer', dash: 'fingerDash' };
+const PAD_LABELS = { steer: 'padSteer', dash: 'padDash' };
+
+// inputs[index] 是玩家 index 按下开始时使用的输入方式：'keys'（键盘或鼠标）、'touch' 或 'pad'。
+// 返回每个玩家的 { steer, dash }
+export function controlLabelKeys(inputs) {
+  return inputs.map((input, index) => ({ keys: KEY_LABELS[inputs.length][index], touch: TOUCH_LABELS, pad: PAD_LABELS })[input]);
+}
+
 // 按键盘上的物理位置（KeyboardEvent.code，例如 'KeyW'、'ArrowLeft'）读取按键，AZERTY 与 JIS 键盘上按键的位置保持不变。
 // 返回一个 Set，里面是当前按住的 code。Phaser 停用这个 scene 的 Key（失去焦点、暂停、休眠）时，Set 同时清空
 export function trackHeldCodes(scene) {
@@ -51,6 +68,11 @@ export function trackHeldCodes(scene) {
   scene.events.on(Phaser.Scenes.Events.SLEEP, release);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.game.events.off(Phaser.Core.Events.BLUR, release));
   return held;
+}
+
+// 两个玩家时，画面的左半边属于玩家 1，右半边属于玩家 2。返回这个 pointer 所在一侧的玩家编号
+export function sideOfPointer(pointer) {
+  return pointer.worldX < TUNING.view.width / 2 ? 0 : 1;
 }
 
 // 与 onKeyPress 相同，按键由物理位置 code 指定

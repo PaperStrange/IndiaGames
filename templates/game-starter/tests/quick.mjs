@@ -67,7 +67,14 @@ async function checkRound(browser, url, seed) {
   const hold = createKeyHolder(page);
 
   if (OFFERED_MODES.length > 1) await page.keyboard.press(`Digit${OFFERED_MODES.indexOf(mode) + 1}`);
-  await page.keyboard.press('Space');
+  // 每个玩家都按下自己的动作键，一局才开始
+  for (const index of playerIndexes) {
+    if (index > 0) {
+      await step(30);
+      assert.ok(await page.evaluate(() => window.game.scene.isActive('title')), `the title screen stays until player ${index + 1} presses`);
+    }
+    await page.keyboard.press(playerKeys[index].act);
+  }
   await waitForScene('play');
 
   // 全部玩家同时按住自己的方向键，每个玩家都移动

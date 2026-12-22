@@ -41,6 +41,7 @@ Edit these by hand:
   $slug/src/locales.js    the "title" text in en, ja and zh-Hans
   $slug/DESIGN.md         the design record
   $slug/README.md         it describes the starter and its sample game; rewrite it for this game
+  $slug/src/lessons.js    what each player is taught during a round, in which order
   $slug/src/events.js     what happens in the game, each event with its sound and its effects
   $slug/src/looks/        one file per look; index.js names the look of the game
   $slug/src/bots.js       how a bot plays each player; change it together with the rules
