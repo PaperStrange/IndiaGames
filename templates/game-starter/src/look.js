@@ -11,7 +11,7 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //            plate 是文字底板的 ink，fontStyle 是 'bold'、'italic' 等，angle 是倾斜的角度，后三项可以省略
 //   figure   { width, height, centre: { x, y } }，玩家图形的尺寸，单位是 world 像素。
 //            centre 是碰撞用的圆在图形里的圆心，圆的半径是 TUNING.player.radius
-//   players  两个玩家，每个是 { normal, cooling, dash }：平时、dash 冷却中、减少动态效果时的 dash。
+//   players  两个玩家，每个是 { normal, cooling, dash }：平时、dash 还不能用的时候（一局刚刚开始时与冷却中）、减少动态效果时的 dash。
 //            每一项是 (context, inks) => void，在 figure 大小的 canvas 2D context 里画出图形；inks 是上面的 inks
 //   grounds  { title, play, pause, over }，每一项是 (scene, inks) => void，在画面的其他对象之前画出背景；
 //            这里的 inks 是 { 名称: 0xrrggbb }，Phaser 的对象使用这种写法。

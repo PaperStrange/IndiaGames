@@ -4,9 +4,9 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { TUNING } from '../src/tuning.js';
-import { ACT_COOLDOWN_SECONDS, readResult, readRound } from './game.mjs';
+import { OPENING_SECONDS, readResult, readRound } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
-import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, createKeyHolder, isSceneActive, playToEnd, startRound } from './play.mjs';
+import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, createKeyHolder, isSceneActive, playToEnd, startRound, stepUntilAllCanAct } from './play.mjs';
 
 const startedAt = performance.now();
 const seeds = process.argv.length > 2 ? process.argv.slice(2) : ['1'];
@@ -50,17 +50,18 @@ async function checkRound(browser, seed) {
   }
   await hold(new Set());
 
-  // 全部玩家在同一步里按自己的动作键，每个玩家的动作都发生
-  for (let time = 1; time <= ACTS_TOGETHER; time += 1) {
+  // 全部玩家在同一步里按自己的动作键。返回这之后每个玩家的动作次数
+  const actTogether = async () => {
     await page.waitForTimeout(SOUND_END_MILLISECONDS);
-    const before = await readRound(page);
     await pressTogether(page, CHECKED_KEYS.map((keys) => keys.act));
     await step();
-    const after = await readRound(page);
-    for (const index of playerIndexes) {
-      assert.equal(after.players[index].actCount, before.players[index].actCount + 1, `time ${time}: player ${index + 1} acts together with the others`);
-    }
-    await step(Math.ceil((ACT_COOLDOWN_SECONDS + 0.05) * 60));
+    return (await readRound(page)).players.map((player) => player.actCount);
+  };
+
+  // 每个玩家的动作都发生
+  for (let time = 1; time <= ACTS_TOGETHER; time += 1) {
+    await stepUntilAllCanAct(stepper);
+    assert.deepEqual(await actTogether(), playerIndexes.map(() => time), `time ${time}: every player acts together with the others`);
   }
 
   // 暂停的时候一局的时间静止，继续之后接着走
@@ -85,6 +86,13 @@ async function checkRound(browser, seed) {
   await waitForScene('play');
   await stepUntil('the next round runs', 1, (seconds) => window.describeRound().secondsLeft < seconds, TUNING.roundSeconds);
   assert.deepEqual((await readRound(page)).players.map((player) => player.score), scores.map(() => 0), 'the next round starts with no score');
+
+  // 玩家在结算画面上一前一后地按下时，后一次按下已经属于新的一局，它不会变成动作；这段时间过去之后，按下有作用
+  if (OPENING_SECONDS > 0) {
+    assert.deepEqual(await actTogether(), playerIndexes.map(() => 0), 'a press right after the restart is no action of the next round');
+    await stepUntilAllCanAct(stepper);
+    assert.deepEqual(await actTogether(), playerIndexes.map(() => 1), 'every player acts once the opening of the next round is over');
+  }
   await page.close();
   return scores;
 }

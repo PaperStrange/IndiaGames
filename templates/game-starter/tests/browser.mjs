@@ -22,13 +22,14 @@ import {
   goalsOf,
   LESSON_CONTROLS,
   LOSING_BOT,
+  OPENING_SECONDS,
   PLAYER_KEYS,
   PLAYER_TEXTURES,
   readResult,
   readRound,
 } from './game.mjs';
 import { openStepped, takeOverTime, watch, watchAudio } from './page.mjs';
-import { CHECKED_MODE, createKeyHolder, directionKeys, playToEnd, startRound } from './play.mjs';
+import { CHECKED_MODE, createKeyHolder, directionKeys, playToEnd, startRound, stepUntilAllCanAct } from './play.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const server = await preview({ root, preview: { host: '127.0.0.1', port: 8201 } });
@@ -218,7 +219,7 @@ const waitForActCount = (target, count, playerIndex = 0) =>
     [count, playerIndex],
   );
 
-// 上一次动作已经结束，冷却时间也已经过去
+// 上一次动作已经结束，动作键现在有作用：一局刚刚开始的那段时间与冷却时间都已经过去
 const waitForActReady = (target, playerIndex = 0) =>
   waitForGame(
     target,
@@ -987,6 +988,7 @@ try {
   passed(`holding ${PLAYER_ONE_KEYS.right} moves player 1 right`);
 
   const { act } = PLAYER_ONE_KEYS;
+  await waitForActReady(page);
   await startEffectRecording(page, 'actCount', 300);
   await page.keyboard.press(act);
   const livelyFrames = await finishEffectRecording(page);
@@ -1294,6 +1296,32 @@ try {
     passed(
       `both players ${ACT} at the same moment ${keyTimes} times by ${DUO_ACT_KEYS.join(' and ')} and ${stepTimes} times inside one game step, and the round goes on each time`,
     );
+
+    // 结算画面的提示出现之后，玩家 1 按下，下一局开始；玩家 2 紧接着按下，这次按下属于新的一局。
+    // 时间由检查推进，所以玩家 2 的按下一定在 OPENING_SECONDS 以内
+    if (OPENING_SECONDS > 0) {
+      const stepper = await takeOverTime(togetherPage);
+      const { step } = stepper;
+      const readPlayers = async (name) => (await readRound(togetherPage)).players.map((player) => player[name]);
+      await stepper.stepUntil('the result screen shows', TUNING.roundSeconds + 1, () => window.game.scene.isActive('over'));
+      await step(Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60));
+      await togetherPage.keyboard.press(DUO_ACT_KEYS[0]);
+      await stepper.waitForScene('play');
+      await togetherPage.keyboard.press(DUO_ACT_KEYS[1]);
+      await step();
+      assert.deepEqual(await readPlayers('actCount'), [0, 0], `the second press after a result is no ${ACT}`);
+      assert.deepEqual((await readPlayers('refusal')).map(({ shows }) => shows), [false, true], 'the player who pressed second sees the mark');
+      assert.deepEqual(await readPlayers('texture'), PLAYER_TEXTURES.map(({ cooling }) => cooling), `both players show that they cannot ${ACT} yet`);
+      await stepUntilAllCanAct(stepper);
+      const openedAfter = (await readRound(togetherPage)).elapsedSeconds;
+      assert.deepEqual(await readPlayers('texture'), PLAYER_TEXTURES.map(({ usual }) => usual), 'both players look as usual once the opening is over');
+      for (const key of DUO_ACT_KEYS) await togetherPage.keyboard.press(key);
+      await step();
+      assert.deepEqual(await readPlayers('actCount'), [1, 1], `the next press of each player is a ${ACT}`);
+      passed(
+        `after a result the press of player 1 starts the next round, and a press of player 2 right after it is no ${ACT} and shows the mark; ${openedAfter.toFixed(2)} s into the round both players ${ACT}`,
+      );
+    }
     await togetherPage.close();
   }
 
@@ -1324,6 +1352,7 @@ try {
     const [afterKey] = (await readRound(frame)).players;
     const keyTravel = Math.round(afterKey.x - beforeKey.x);
     assert.ok(keyTravel > SMALLEST_TRAVEL, `${variant} frame: holding ${PLAYER_ONE_KEYS.right} moves player 1 right (moved ${keyTravel})`);
+    await waitForActReady(frame);
     await host.keyboard.press(PLAYER_ONE_KEYS.act);
     await waitForActCount(frame, afterKey.actCount + 1);
     passed(
@@ -1456,6 +1485,7 @@ try {
 
   await pressStartKeys(calmPage);
   await waitForScene(calmPage, 'play');
+  await waitForActReady(calmPage);
   await startEffectRecording(calmPage, 'actCount', 450);
   await calmPage.keyboard.press(PLAYER_ONE_KEYS.act);
   const actFrames = await finishEffectRecording(calmPage);
@@ -1511,6 +1541,7 @@ try {
     await calmDuoPage.keyboard.press(DUO_ACT_KEYS[1]);
     await waitForScene(calmDuoPage, 'play');
     await startOutRecording(calmDuoPage);
+    for (const index of [0, 1]) await waitForActReady(calmDuoPage, index);
     const [playerOne, playerTwo] = (await readRound(calmDuoPage)).players;
     assert.equal(playerTwo.texture, PLAYER_TEXTURES[1].usual, 'player 2 has its own texture');
     assert.notEqual(playerTwo.texture, playerOne.texture, 'the two players look different');
@@ -1623,6 +1654,7 @@ try {
   assert.equal(afterSteer.actCount, beforeSteer.actCount, `a held finger does not ${ACT}`);
   passed(`a held finger steers without a ${ACT}`);
 
+  await waitForActReady(touchPage);
   await fingers('touchStart', [steerFinger, { x: 200, y: 500, id: 2 }]);
   await waitForActCount(touchPage, afterSteer.actCount + 1);
   await fingers('touchEnd', []);
@@ -1712,6 +1744,7 @@ try {
     passed(`two fingers held at once steer both players: player 1 ${leftTravel} world px left, player 2 ${rightTravel} world px right`);
 
     // 两根手指还按着，右半边再按下一根手指：只有玩家 2 动作
+    for (const index of [0, 1]) await waitForActReady(duoTouchPage, index);
     await duoTouch.fingers('touchStart', [leftFinger, rightFinger, { x: WORLD.width * 0.75, y: WORLD.height * 0.8, id: 3 }]);
     await waitForActCount(duoTouchPage, 1, 1);
     await duoTouch.fingers('touchEnd', []);

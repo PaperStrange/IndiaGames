@@ -18,6 +18,7 @@ import { addLessons } from '../lessons.js';
 import { prefersReducedMotion } from '../motion.js';
 import {
   advanceRound,
+  canDash,
   chasedPlayerIndex,
   comboMultiplier,
   createRoundState,
@@ -274,11 +275,11 @@ export class PlayScene extends Phaser.Scene {
     this.showDashReadiness(index);
   }
 
-  // 冷却中的玩家只留下描边，可以再次 dash 时恢复平时的样子
+  // dash 还不能用的玩家只留下描边（一局刚刚开始时与冷却中），能够 dash 时是平时的样子
   showDashReadiness(index) {
     const sprite = this.playerSprites[index];
     const looks = PLAYER_LOOKS[index];
-    const look = this.state.players[index].dashCooldownSecondsLeft > 0 ? looks.cooling : looks.normal;
+    const look = canDash(this.state, index) ? looks.normal : looks.cooling;
     if (sprite.texture.key !== look) sprite.setTexture(look);
   }
 

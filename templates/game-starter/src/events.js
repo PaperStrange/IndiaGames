@@ -23,7 +23,7 @@ export const EVENTS = {
   // 玩家得到一个 mote
   pickup: { sound: 'pickup', effects: { burst: { count: 8 }, words: { role: 'gain' } } },
   dash: { sound: 'dash', effects: { burst: { count: 12 } } },
-  // 冷却中按下 dash，这次按下没有作用
+  // 一局刚刚开始时或冷却中按下 dash，这次按下没有作用
   refused: { sound: 'refuse', effects: { mark: { milliseconds: 300 } } },
   // 玩家用 dash 撞碎一个 shade
   smash: {
