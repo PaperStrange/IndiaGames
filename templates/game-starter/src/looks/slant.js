@@ -1,8 +1,9 @@
 // Slant：游戏像一个会还手的菜单。每个玩家是一条长板的尖端，长板从他自己那一侧伸出来，角度固定。
-// 画面里没有水平的线：长板、条纹与文字都倾斜。玩家靠近彼此时，他们身后出现一个有尖角的白色爆发图形。
+// 长板、条纹与文字都倾斜。玩家靠近彼此时，他们身后出现一个有尖角的白色爆发图形。
 // 写法的说明在 src/look.js，这个 look 的来历在 docs/jam-readiness-2026-12-22/LOOK.md（编号 7）。
 //
-// 白色与黄色的对比度只有 1.45，所以白色的形状都带黑边，文字都有自己的底板。
+// 白色与黄色的对比度只有 1.45，所以背景里的白色形状与两个玩家都带黑边。
+// 文字都有自己的底板，白色的底板没有边，看得清的是它上面的黑字。
 // 场地上的小对象是黑色的，它们的 edge 是白色，经过黑色的长板时靠这一圈看出来。
 import { prefersReducedMotion } from '../motion.js';
 
@@ -13,10 +14,18 @@ const DIAMOND_HALF_WIDTH = 23;
 const DIAMOND_HALF_HEIGHT = 49;
 
 // 每个玩家的长板。side 是它伸向的一侧：-1 是左边，1 是右边。angle 是弧度。
-// layers 从外到内排列，inset 是这一层向里缩进的 world 像素；notch 是尖端附近五个小方块的 ink
+// layers 从外到内排列：inset 是这一层的长边向里缩进的 world 像素，start 是它从离尖端多远的地方开始。
+// 玩家 2 的白色从 START_OF_WHITE 开始，所以两个玩家身后的尖端都是黑色：失去一条生命之后，starter 把玩家画成半透明，
+// 图形里的黑色在黑色的尖端上仍然是黑色
+const START_OF_WHITE = 30;
 const SLABS = [
-  { side: -1, angle: -0.15, layers: [{ ink: 'black', inset: 0 }, { ink: 'white', inset: 3 }, { ink: 'black', inset: 9 }], notch: 'white' },
-  { side: 1, angle: 0.19, layers: [{ ink: 'black', inset: 0 }, { ink: 'white', inset: 5 }], notch: 'black' },
+  {
+    side: -1,
+    angle: -0.15,
+    layers: [{ ink: 'black', inset: 0, start: 0 }, { ink: 'white', inset: 3, start: 3 }, { ink: 'black', inset: 9, start: 9 }],
+    notch: 'white',
+  },
+  { side: 1, angle: 0.19, layers: [{ ink: 'black', inset: 0, start: 0 }, { ink: 'white', inset: 5, start: START_OF_WHITE }], notch: 'black' },
 ];
 const SLAB_LENGTH = 1520;
 const SLAB_TIP_HALF_HEIGHT = 30;
@@ -34,7 +43,10 @@ const BURST_NEAR = 140;
 // 标题画面上的爆发图形结束在选择按钮的上方，白色的按钮因此留在黄色的背景上
 const TITLE_BURST_SCALE = 0.72;
 
+// 标题画面上，两条长板的尖端从离中心 TITLE_SLAB_START 的地方滑到离中心 TITLE_SLAB_END 的地方，单位是 world 像素
 const SLIDE_MILLISECONDS = 280;
+const TITLE_SLAB_START = 760;
+const TITLE_SLAB_END = 120;
 
 // ---- 玩家的图形，画在 2D canvas 上 ----
 
@@ -81,8 +93,8 @@ function drawControlCorner(graphics, inks) {
 // 长板的尖端在 (0, 0)，用 setPosition 把它移到玩家的位置
 function addSlab(scene, inks, { side, angle, layers, notch }) {
   const graphics = scene.add.graphics().setRotation(angle);
-  for (const { ink, inset } of layers) {
-    const near = side * inset;
+  for (const { ink, inset, start } of layers) {
+    const near = side * start;
     const far = side * SLAB_LENGTH;
     fillShape(graphics, inks[ink], [
       [near, inset - SLAB_TIP_HALF_HEIGHT],
@@ -112,9 +124,11 @@ function addBurst(scene, inks) {
 export const slant = {
   id: 'slant',
 
+  // amber 只比 yellow 暗一点：失去一条生命之后，starter 把玩家画成半透明，
+  // 站在条纹边上的玩家，他的黑色混合了 yellow，与 amber 的对比度仍然有 3
   inks: {
     yellow: '#ffd21a',
-    amber: '#f0b800',
+    amber: '#f8c60f',
     black: '#0c0c0c',
     white: '#ffffff',
   },
@@ -190,13 +204,14 @@ export const slant = {
     // 两条长板从两侧冲进来，在标题的身后相撞；玩家要求减少动态效果时，它们从一开始就在相撞的位置
     title(scene, inks) {
       drawStripes(scene.add.graphics(), inks);
-      const burst = addBurst(scene, inks).setPosition(640, 150).setScale(TITLE_BURST_SCALE);
-      const slabs = SLABS.map((slab) => addSlab(scene, inks, slab).setPosition(640 + slab.side * 120, 150));
-      if (prefersReducedMotion()) return;
+      const isStill = prefersReducedMotion();
+      const burst = addBurst(scene, inks).setPosition(640, 150).setScale(isStill ? TITLE_BURST_SCALE : 0);
+      const slabs = SLABS.map((slab) => addSlab(scene, inks, slab).setPosition(640 + slab.side * (isStill ? TITLE_SLAB_END : TITLE_SLAB_START), 150));
+      if (isStill) return;
       slabs.forEach((slab, index) => {
-        scene.tweens.add({ targets: slab, x: { from: 640 + SLABS[index].side * 760, to: slab.x }, duration: SLIDE_MILLISECONDS, ease: 'Cubic.easeIn' });
+        scene.tweens.add({ targets: slab, x: 640 + SLABS[index].side * TITLE_SLAB_END, duration: SLIDE_MILLISECONDS, ease: 'Cubic.easeIn' });
       });
-      scene.tweens.add({ targets: burst, scale: { from: 0, to: TITLE_BURST_SCALE }, delay: SLIDE_MILLISECONDS, duration: 120, ease: 'Back.easeOut' });
+      scene.tweens.add({ targets: burst, scale: TITLE_BURST_SCALE, delay: SLIDE_MILLISECONDS, duration: 120, ease: 'Back.easeOut' });
     },
 
     play(scene, inks) {

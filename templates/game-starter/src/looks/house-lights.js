@@ -19,8 +19,10 @@ const TILE_PATTERNS = [
 ];
 const TILE_INKS = ['grey', 'coral', 'mint', 'cream'];
 
-// 玩家 1 是一只手摇铃，玩家 2 是一把伞
-const BELL = ['...###...', '..#####..', '.#######.', '.#######.', '.#######.', '#########', '#########', '...###...', '....#....'];
+// 玩家 1 是一只手摇铃，玩家 2 是一把伞。'#' 是玩家自己的颜色，'*' 总是奶油色。
+// 失去一条生命之后，starter 把玩家画成半透明，这时珊瑚色与背景的对比度只有 2.54，
+// 铃的边沿、铃锤与身上的一道反光因此是奶油色。画面的下边缘遮住铃锤与边沿的时候，反光还在画面里
+const BELL = ['...###...', '..#####..', '.#*#####.', '.#*#####.', '.#*#####.', '#########', '*********', '...***...', '....*....'];
 const UMBRELLA = ['....#....', '..#####..', '.#######.', '#########', '#.#.#.#.#', '....#....', '....#....', '..#.#....', '...##....'];
 const FIGURE_SIZE = PIXEL * 9;
 
@@ -28,9 +30,10 @@ const FIGURE_SIZE = PIXEL * 9;
 const PLAYER_INKS = ['coral', 'mint'];
 const REACH_STEPS = 2;
 // 玩家与场地上的其他对象总是站在黑暗里：图形碰到的格子熄灭，所以亮着的方块不会贴着图形。
-// 三个数值都是从中心到边缘的 world 像素。THING_HALF_SIZE 容得下 TUNING.shade.radius 再加上它的 edge
+// 三个数值都是从中心到边缘的 world 像素。FIGURE_HALF_SIZE 容得下 dash 时放大 1.25 倍的图形，
+// THING_HALF_SIZE 容得下 TUNING.shade.radius 再加上它的 edge
 const TILE_HALF_SIZE = PIXEL * 3.5;
-const FIGURE_HALF_SIZE = FIGURE_SIZE / 2;
+const FIGURE_HALF_SIZE = (FIGURE_SIZE / 2) * 1.25;
 const THING_HALF_SIZE = 22;
 
 // 两个玩家的距离小于 MEET_NEAR（world 像素）时全部的灯打开，大于 MEET_FAR 时才关上。
@@ -55,7 +58,7 @@ const WALK_PAUSE_STEPS = 5;
 
 // ---- 玩家的图形，画在 2D canvas 上 ----
 
-const isFilled = (rows, column, row) => rows[row]?.[column] === '#';
+const isFilled = (rows, column, row) => ['#', '*'].includes(rows[row]?.[column]);
 
 function eachFilled(rows, action) {
   rows.forEach((line, row) => {
@@ -63,21 +66,22 @@ function eachFilled(rows, action) {
   });
 }
 
-// edgeInk 画轮廓上的方块，innerInk 画四边都有方块的那些方块
-function drawFigure(context, rows, edgeInk, innerInk) {
+// edgeInk 是轮廓上的方块的 ink，innerInk 是四边都有方块的那些方块的 ink；'*' 的方块在每一种状态里都是奶油色
+function drawFigure(context, inks, rows, edgeInk, innerInk) {
   eachFilled(rows, (column, row) => {
     const isInner =
       isFilled(rows, column - 1, row) && isFilled(rows, column + 1, row) && isFilled(rows, column, row - 1) && isFilled(rows, column, row + 1);
-    context.fillStyle = isInner ? innerInk : edgeInk;
+    const ownInk = isInner ? innerInk : edgeInk;
+    context.fillStyle = inks[rows[row][column] === '*' ? 'cream' : ownInk];
     context.fillRect(column * PIXEL, row * PIXEL, PIXEL, PIXEL);
   });
 }
 
-// cooling 的里面是背景的颜色，只留下轮廓；dash 的里面是最亮的颜色
+// cooling 的里面是背景的颜色，只留下轮廓与奶油色的方块；dash 的里面是最亮的颜色
 const createPlayer = (rows, ink) => ({
-  normal: (context, inks) => drawFigure(context, rows, inks[ink], inks[ink]),
-  cooling: (context, inks) => drawFigure(context, rows, inks[ink], inks.navy),
-  dash: (context, inks) => drawFigure(context, rows, inks[ink], inks.cream),
+  normal: (context, inks) => drawFigure(context, inks, rows, ink, ink),
+  cooling: (context, inks) => drawFigure(context, inks, rows, ink, 'navy'),
+  dash: (context, inks) => drawFigure(context, inks, rows, ink, 'cream'),
 });
 
 // ---- 背景，由 Phaser 的对象组成 ----
@@ -246,10 +250,17 @@ export const houseLights = {
       const showFootlights = addFootlights(scene, inks);
       let allLit = false;
       let allLitUntilSecondsLeft = 0;
+      let lastPlayers = [];
 
       return ({ players, things, secondsLeft, reducedMotion }) => {
         const seats = players.flatMap((player, index) => (player.isIn ? [{ index, cell: cellOf(player) }] : []));
-        const playersIn = players.filter(({ isIn }) => isIn);
+        // 这里得到的是上一帧画出来的位置，玩家在这一帧还会再移动一次，dash 时一次有 20 像素。
+        // 所以这个位置与照原来的速度再走一帧的位置都要站在黑暗里
+        const darkPlaces = players.flatMap(({ x, y, isIn }, index) => {
+          const last = lastPlayers[index] ?? { x, y };
+          return isIn ? [{ x, y }, { x: 2 * x - last.x, y: 2 * y - last.y }] : [];
+        });
+        lastPlayers = players;
         const distance = seats.length === 2 ? Math.hypot(players[0].x - players[1].x, players[0].y - players[1].y) : Infinity;
         if (!allLit && distance < MEET_NEAR) {
           allLit = true;
@@ -259,7 +270,7 @@ export const houseLights = {
         }
         for (const tile of tiles) {
           const isCovered =
-            playersIn.some((player) => isTouching(tile, player, FIGURE_HALF_SIZE)) || things.some((thing) => isTouching(tile, thing, THING_HALF_SIZE));
+            darkPlaces.some((place) => isTouching(tile, place, FIGURE_HALF_SIZE)) || things.some((thing) => isTouching(tile, thing, THING_HALF_SIZE));
           if (isCovered) tile.light(null);
           else tile.light(allLit ? 'cream' : inkOfCell(tile, seats));
         }
