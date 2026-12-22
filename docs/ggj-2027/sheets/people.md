@@ -50,7 +50,7 @@ For the owner. The message goes to three people from outside the team who have s
 
 ## The list of fresh people
 
-Each person can be new once. After a person has seen a build, heard its sentence or played a test of a pitch, that person is no longer fresh for a later session. Ten people are enough up to rehearsal 3. Names and contact details stay with the owner, on paper or on the owner's own device; this page holds labels.
+Each person can be new once. After a person has seen a build, heard its sentence or played a test of a pitch, that person is no longer fresh for a later session. One exception: visitor 4 can be the watcher of rehearsal 3 when its game is new to them, with no test of its pitch and no round of it before. Ten people are enough up to rehearsal 3. Names and contact details stay with the owner, on paper or on the owner's own device; this page holds labels.
 
 | Label | Used for | When | Has said yes | Language | Used on |
 |---|---|---|---|---|---|
