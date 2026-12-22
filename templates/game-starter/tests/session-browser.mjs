@@ -10,7 +10,8 @@ import packageInfo from '../package.json' with { type: 'json' };
 import { LOCALES, resources } from '../src/locales.js';
 import { OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
-import { openStepped, stopOnPageProblems, watchAudio } from './page.mjs';
+import { readResult } from './game.mjs';
+import { openStepped, watch, watchAudio } from './page.mjs';
 import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, createKeyHolder, isSceneActive, playToEnd, startRound } from './play.mjs';
 import { describeMeasures, readMeasures } from './session-measures.mjs';
 
@@ -43,7 +44,7 @@ const browser = await chromium.launch({ downloadsPath: fileURLToPath(new URL('..
 try {
   // ---------- 公开的 build ----------
   const publicPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-  stopOnPageProblems(publicPage, 'dist');
+  await watch(publicPage, 'dist');
   const { audio } = await watchAudio(publicPage.context(), publicPage);
   let publicDownloads = 0;
   publicPage.on('download', () => {
@@ -56,7 +57,7 @@ try {
   assert.equal(audio.state, 'running', 'the sound runs in a page opened from a file');
   await playToEnd(publicPage, publicStepper.step);
   await publicStepper.step(RESULT_HOLD_STEPS);
-  await publicPage.keyboard.press('Space');
+  await publicPage.keyboard.press(CHECKED_KEYS[0].act);
   await publicStepper.waitForScene('play');
   await publicPage.keyboard.press('Digit0');
   await publicPage.waitForTimeout(NO_DOWNLOAD_MILLISECONDS);
@@ -67,7 +68,7 @@ try {
   // ---------- session build：标题画面不解释游戏 ----------
   for (const lang of LOCALES) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-    stopOnPageProblems(page, `dist-session ${lang}`);
+    await watch(page, `dist-session ${lang}`);
     await openStepped(page, builtFileUrl('dist-session', { lang }));
     const texts = await readTitleTexts(page);
     assert.ok(texts.includes(resources[lang].translation.title), `${lang}: the title shows`);
@@ -78,19 +79,20 @@ try {
 
   // ---------- session build：一局，结算，再一局，然后保存 ----------
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-  stopOnPageProblems(page, 'dist-session');
+  await watch(page, 'dist-session');
   const stepper = await openStepped(page, builtFileUrl('dist-session', { lang: 'en', seed: 1 }));
   await startRound(page, stepper);
   const acts = await playToEnd(page, stepper.step);
-  const reason = await page.evaluate(() => window.game.scene.getScene('over').result.reason);
+  const { reason } = await readResult(page);
   await stepper.step(RESULT_HOLD_STEPS);
   await page.keyboard.press(CHECKED_KEYS.at(-1).act);
   await stepper.waitForScene('play');
   // 记录在下一帧看到新的一局
   await page.waitForTimeout(100);
 
-  // 每个玩家同时按住两个方向键与动作键，页面同时忙 BUSY_MILLISECONDS
-  const heldTogether = CHECKED_KEYS.flatMap((keys, index) => [keys.up, index === 0 ? keys.right : keys.left, keys.act]);
+  // 每个玩家同时按住两个方向键与动作键，页面同时忙 BUSY_MILLISECONDS。
+  // bot 自己也会同时按住这么多键，所以这里再加上一个游戏不使用的键
+  const heldTogether = [...CHECKED_KEYS.flatMap((keys, index) => [keys.up, index === 0 ? keys.right : keys.left, keys.act]), 'KeyH'];
   const hold = createKeyHolder(page);
   await hold(new Set(heldTogether));
   await page.evaluate((busyMilliseconds) => {
@@ -135,7 +137,7 @@ try {
   // viewport 与 world 的大小相同，每个玩家点按自己那一侧的中间，这个高度上没有别的控件
   const tablet = await browser.newContext({ viewport: { width: 1280, height: 720 }, hasTouch: true, isMobile: true });
   const touchPage = await tablet.newPage();
-  stopOnPageProblems(touchPage, 'dist-session touch');
+  await watch(touchPage, 'dist-session touch');
   const touchStepper = await openStepped(touchPage, builtFileUrl('dist-session', { lang: 'en', seed: 1 }));
   if (OFFERED_MODES.length > 1) await touchPage.keyboard.press(`Digit${OFFERED_MODES.indexOf(CHECKED_MODE) + 1}`);
   const tapPoints = CHECKED_KEYS.map((keys, index) => (index + 0.5) / CHECKED_KEYS.length);

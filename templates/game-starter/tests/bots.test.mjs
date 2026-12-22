@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { collectMotes, huntShades } from '../src/bots.js';
+import { collectMotes, huntShades, walkIntoShades } from '../src/bots.js';
 
 const player = (changes = {}) => ({ x: 600, y: 300, isIn: true, canAct: true, ...changes });
 const field = (changes = {}) => ({ players: [player()], motes: [], shades: [], ...changes });
@@ -29,6 +29,13 @@ test('a shade far away draws the hunter and leaves the collector at its motes', 
   assert.deepEqual(collectMotes(far, 0), { x: 1, y: 0, act: false });
   assert.deepEqual(huntShades(far, 0), { x: -1, y: 0, act: false });
   assert.deepEqual(huntShades({ ...far, players: [player({ canAct: false })] }, 0), { x: 1, y: 0, act: false });
+});
+
+test('the losing bot walks into the nearest shade without a dash, and rests without one', () => {
+  const near = field({ motes: [{ x: 500, y: 300 }], shades: [{ x: 100, y: 300 }, { x: 640, y: 200 }] });
+  assert.deepEqual(walkIntoShades(near, 0), { x: 1, y: -1, act: false });
+  assert.deepEqual(walkIntoShades({ ...near, shades: [] }, 0), { x: 0, y: 0, act: false });
+  assert.deepEqual(walkIntoShades({ ...near, players: [player({ isIn: false })] }, 0), { x: 0, y: 0, act: false });
 });
 
 test('each bot plays the player whose number it is given', () => {

@@ -47,7 +47,8 @@ Edit these by hand:
   $slug/src/events.js     what happens in the game, each event with its sound and its effects
   $slug/src/looks/        one file per look; index.js names the look of the game
   $slug/src/bots.js       how a bot plays each player; change it together with the rules
-  $slug/tests/game.mjs    the keys, how the quick check reads a round, the bot of each player; change it together with the rules
+  $slug/tests/game.mjs    the keys, the names and the textures of this game, how the browser checks read a round, the bot of each player;
+                          change it together with the rules
 
 Then:
   cd $slug && npm install && npm run check
