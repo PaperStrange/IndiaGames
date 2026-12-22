@@ -1,7 +1,7 @@
 import * as Tone from 'tone';
 
 // 全部声音与音乐，用 Tone.js 合成，项目里没有音频文件。
-// 规则代码只调用 playSound(name)。音量单位是 dB。
+// 哪一件事播放哪个声音写在 src/events.js 里。音量单位是 dB。
 // 同一帧里可能触发多次的声音使用 PolySynth；噪声没有 PolySynth，它们通过 triggerNoise 触发。
 const MUSIC = {
   bpm: 112,
@@ -78,18 +78,19 @@ function triggerNoise(noiseSynth, duration, now) {
   lastNoiseStartSeconds.set(noiseSynth, startSeconds);
 }
 
-const SOUNDS = {
+// 每个声音是 (now, details) => void，details 说明见 src/feel.js 的 happen
+export const SOUNDS = {
   start: (now) => {
     instruments.blip.triggerAttackRelease('C5', '16n', now);
     instruments.blip.triggerAttackRelease('G5', '16n', now + 0.09);
   },
   choose: (now) => instruments.blip.triggerAttackRelease('E5', '32n', now),
   // combo 越高，音高越高
-  pickup: (now, combo) => {
+  pickup: (now, { combo }) => {
     const note = PICKUP_NOTES[Math.min(PICKUP_NOTES.length - 1, combo - 1)];
     instruments.blip.triggerAttackRelease(note, '32n', now);
   },
-  dash: (now, playerIndex) => triggerNoise(instruments.whooshes[playerIndex], '16n', now),
+  dash: (now, { player }) => triggerNoise(instruments.whooshes[player], '16n', now),
   // 相差半音的两个音同时响 0.05 秒
   refuse: (now) => instruments.blip.triggerAttackRelease(['C#4', 'D4'], 0.05, now),
   smash: (now) => {
@@ -142,15 +143,15 @@ const recentSounds = () =>
 function playWaitingSounds() {
   const sounds = recentSounds();
   waitingSounds = [];
-  for (const { name, detail } of sounds) playSound(name, detail);
+  for (const { name, details } of sounds) playSound(name, details);
 }
 
-export function playSound(name, detail) {
+export function playSound(name, details) {
   if (isAudioRunning()) {
-    SOUNDS[name](Tone.now(), detail);
+    SOUNDS[name](Tone.now(), details);
     return;
   }
-  waitingSounds = [...recentSounds(), { name, detail, requestedAtMilliseconds: performance.now() }];
+  waitingSounds = [...recentSounds(), { name, details, requestedAtMilliseconds: performance.now() }];
 }
 
 // 静音状态保存在 Tone 的 destination 上，startAudio 之前就可以读取与切换

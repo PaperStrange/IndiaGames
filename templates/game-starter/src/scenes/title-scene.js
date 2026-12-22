@@ -1,17 +1,17 @@
 import * as Phaser from 'phaser';
-import { CHOICE_COLORS, SIZES, TEXT_COLORS, textStyle } from '../art.js';
+import { addButton, addGround, addText, showChoice, SIZES } from '../art.js';
 import { addMuteControl, makeTouchTarget, onKeyPress } from '../controls.js';
+import { happen } from '../feel.js';
 import { currentLocale, switchToNextLocale, t } from '../i18n.js';
 import { LOCALE_NAMES } from '../locales.js';
 import { MODE_LABEL_KEYS, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
-import { playSound, startAudio } from '../sounds.js';
+import { startAudio } from '../sounds.js';
 import { TUNING } from '../tuning.js';
 
 // 按钮按 OFFERED_MODES 的顺序排列，第 n 个按钮也可以用数字键 n 选择
 const MODE_KEYS = ['ONE', 'TWO'];
 const MODE_BUTTON_SPACING = 320;
-const MODE_BUTTON_STYLE = { ...textStyle(32), padding: { x: 28, y: 18 } };
 
 export class TitleScene extends Phaser.Scene {
   constructor() {
@@ -24,42 +24,42 @@ export class TitleScene extends Phaser.Scene {
     this.starting = false;
     this.mode = data.mode ?? OFFERED_MODES[0];
 
-    this.add.text(width / 2, height * 0.2, t('title'), textStyle(120, TEXT_COLORS.accent)).setOrigin(0.5);
-    this.add.text(width / 2, height * 0.36, t('tagline'), textStyle(32)).setOrigin(0.5);
-    const startText = this.add.text(width / 2, height * 0.63, t('start'), textStyle(36)).setOrigin(0.5);
+    addGround(this, 'title');
+    addText(this, width / 2, height * 0.2, t('title'), 120, 'title').setOrigin(0.5);
+    addText(this, width / 2, height * 0.36, t('tagline'), 32).setOrigin(0.5);
+    const startText = addText(this, width / 2, height * 0.63, t('start'), 36).setOrigin(0.5);
     // 这行文字用闪烁来提示玩家可以开始；玩家要求减少动态效果时，它保持静止
     if (!prefersReducedMotion()) {
       this.tweens.add({ targets: startText, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
     }
-    const smallText = textStyle(SIZES.smallestText, TEXT_COLORS.dim);
+    const addSmallText = (x, y, content) => addText(this, x, y, content, SIZES.smallestText, 'quiet').setOrigin(0.5).setAlign('center');
     // 操作说明随选中的 mode 改变：一个玩家一行；两个玩家时每个玩家的说明在自己那一侧，共用的按键在下面一行
     this.controlTexts = {
-      solo: [this.add.text(width / 2, height * 0.79, t('controls'), smallText).setOrigin(0.5)],
+      solo: [addSmallText(width / 2, height * 0.79, t('controls'))],
       duo: [
-        this.add.text(width * 0.25, height * 0.77, t('controlsPlayerOne'), smallText).setOrigin(0.5).setAlign('center'),
-        this.add.text(width * 0.75, height * 0.77, t('controlsPlayerTwo'), smallText).setOrigin(0.5).setAlign('center'),
-        this.add.text(width / 2, height * 0.89, t('controlsShared'), smallText).setOrigin(0.5),
+        addSmallText(width * 0.25, height * 0.77, t('controlsPlayerOne')),
+        addSmallText(width * 0.75, height * 0.77, t('controlsPlayerTwo')),
+        addSmallText(width / 2, height * 0.89, t('controlsShared')),
       ],
     };
-    this.add.text(width - 24, height - 24, `v${__GAME_VERSION__}`, smallText).setOrigin(1, 1);
+    addSmallText(width - 24, height - 24, `v${__GAME_VERSION__}`).setOrigin(1, 1);
 
     // 只提供一种 mode 时没有选择按钮，1 键与 2 键也不起作用
     this.modeButtons = {};
     if (OFFERED_MODES.length > 1) {
       OFFERED_MODES.forEach((mode, position) => {
         const x = width / 2 + (position - (OFFERED_MODES.length - 1) / 2) * MODE_BUTTON_SPACING;
-        const button = this.add.text(x, height * 0.5, t(MODE_LABEL_KEYS[mode]), MODE_BUTTON_STYLE).setOrigin(0.5);
+        const button = addButton(this, x, height * 0.5, t(MODE_LABEL_KEYS[mode]), 32).setOrigin(0.5);
+        showChoice(button, mode === this.mode);
         makeTouchTarget(button).on('pointerup', () => this.chooseMode(mode));
         this.modeButtons[mode] = button;
         onKeyPress(this, MODE_KEYS[position], () => this.chooseMode(mode));
       });
     }
-    this.showMode();
+    this.showControls();
 
     const languageLabel = t('language', { name: LOCALE_NAMES[currentLocale()] });
-    this.languageText = makeTouchTarget(
-      this.add.text(24, height - 24, languageLabel, textStyle(SIZES.smallestText, TEXT_COLORS.accent)).setOrigin(0, 1),
-    );
+    this.languageText = makeTouchTarget(addText(this, 24, height - 24, languageLabel, SIZES.smallestText, 'gain').setOrigin(0, 1));
     this.languageText.on('pointerup', () => this.changeLanguage());
     this.muteControl = addMuteControl(this);
 
@@ -80,17 +80,12 @@ export class TitleScene extends Phaser.Scene {
   chooseMode(mode) {
     if (this.starting) return;
     this.mode = mode;
-    this.showMode();
-    playSound('choose');
+    this.showControls();
+    happen(this, 'choose', { buttons: this.modeButtons, chosen: mode });
   }
 
-  // 选中的按钮填满强调色，操作说明换成这个 mode 的说明
-  showMode() {
-    for (const [mode, button] of Object.entries(this.modeButtons)) {
-      const chosen = mode === this.mode;
-      button.setBackgroundColor(chosen ? CHOICE_COLORS.chosen : CHOICE_COLORS.other);
-      button.setColor(chosen ? TEXT_COLORS.onAccent : TEXT_COLORS.main);
-    }
+  // 操作说明换成选中的 mode 的说明
+  showControls() {
     for (const [mode, texts] of Object.entries(this.controlTexts)) {
       for (const text of texts) text.setVisible(MODE_PLAYER_COUNTS[mode] === MODE_PLAYER_COUNTS[this.mode]);
     }
@@ -104,7 +99,6 @@ export class TitleScene extends Phaser.Scene {
   startRound() {
     if (this.starting) return;
     this.starting = true;
-    playSound('start');
-    this.scene.start('play', { mode: this.mode });
+    happen(this, 'start', { data: { mode: this.mode } });
   }
 }

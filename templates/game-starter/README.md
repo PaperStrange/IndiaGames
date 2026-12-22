@@ -9,7 +9,7 @@ Start a game on a branch named after it with `scripts/new-game.sh <slug>`, then 
 ```sh
 npm install
 npm run dev            # http://127.0.0.1:8200/ with live reload
-npm test               # unit tests: rules, bots, locales and language setup
+npm test               # unit tests: rules, bots, events, looks, locales and language setup
 npm run build          # writes dist/
 npm run test:browser   # plays the build in Chromium with real key, mouse and touch events
 npm run check          # unit tests, build and browser suite, in that order
@@ -20,7 +20,7 @@ npm run check:quick    # unit tests, build and one round by two bots in stepped 
 
 The game's own clock moves in these steps: `delta` in `update`, and `this.time` for a delayed call. A tween follows the clock on the wall, so a rule never waits for a tween.
 
-URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable random sequence, `?debug` to draw the physics bodies.
+URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable random sequence, `?look=plain` for a look of `src/looks/` by its id, `?debug` to draw the physics bodies.
 
 ## Files and their owners
 
@@ -36,8 +36,12 @@ Each file has one owning role, so several agents can work at the same time.
 | `src/motion.js` | The player's reduced-motion setting, read in this one place | gameplay-engineer |
 | `src/bots.js` | The rules by which a bot plays a player, tested in Node | gameplay-engineer |
 | `tests/game.mjs` | What the quick check knows about this game: the keys of each player, how to read a round, the bot of each player. A new game rewrites it | gameplay-engineer |
+| `src/events.js` | What happens in the game, each event with its sound and its effects | gameplay-engineer |
+| `src/feel.js` | `happen(scene, id, details)`, and how each effect looks, in motion and at rest | gameplay-engineer |
+| `src/look.js` | What a look has to give, checked at the start, and which look the game uses | gameplay-engineer |
 | `src/main.js`, `src/i18n.js`, `vite.config.js`, the rest of `tests/` | Game setup, language setup, build, tests | gameplay-engineer |
-| `src/art.js` | Palette, text styles, smallest sizes, every texture | game-artist |
+| `src/looks/*.js` | One file per look: every colour, the text styles, the two players, the ground of each screen. `index.js` lists them and names the look of the game | game-artist |
+| `src/art.js` | Texts, buttons and marks in the colours of the look, smallest sizes, every other texture | game-artist |
 | `src/sounds.js` | Instruments, sound effects, music, the mute state | audio-designer |
 | `src/locales.js` | All player-facing text in three languages | writer-localizer |
 | `DESIGN.md` | The design record | game-designer |
@@ -63,6 +67,8 @@ In two-player mode the keys are read by their physical position (`KeyboardEvent.
 
 - **Scenes** are Phaser scenes. `play-scene.js` keeps the whole state of a round in `this.state`, which is rebuilt each time the scene starts. Its shape comes from `createRoundState` in `src/rules.js`: `mode` and `players`, a list with one entry per player (score, lives, combo, safe seconds, dash state). The rule functions in `src/rules.js` return a new round each time.
 - **Two players**: a mote counts for the player who touches it, and a shade's touch costs that player a life. A player without lives is out and leaves the field while the other plays on; from that moment until the round ends, that player's side of the HUD is dim and shows no hearts, and that player's dash key makes no sound and shows no mark. Each shade chases the nearest player who is still in. The round ends when the time is up or every player is out, and the result screen gives each score, the total and the leader, or names a tie. Player 1 is a yellow circle and player 2 a green triangle; each player's mark, score, lives and combo stand on that player's side of the HUD.
+- **Events**: a scene says what happened, for example `happen(this, 'pickup', { x, y, words, combo })`, and `src/events.js` says what the player hears and sees: `pickup: { sound: 'pickup', effects: { burst: { count: 8 }, words: { role: 'gain' } } }`. A new kind of event is one line there and one call in a scene. The unit tests stop on an event without a sound, on an event without an effect that a player with reduced motion sees, and on a scene that plays a sound or shakes the camera by itself.
+- **Looks**: a look is one file in `src/looks/`. It names its colours and gives a colour to each role, a style to each kind of text (colour, plate, weight, angle), three drawings to each player (usual, cooling down, dashing at rest) and a ground to each screen. `src/look.js` describes every part. A look with a missing part, or with a colour that has no name in its list, stops the game at the start and names the part. The touch circle of a player keeps its radius from `src/tuning.js`, whatever the size of the drawing.
 - **Input**: `onKeyPress` in `src/controls.js` runs an action once for each press of a key, and `onCodePress` does the same for a physical key position; `trackHeldCodes` keeps the set of held positions for the two-player keys in `DUO_KEYS`.
 - **Dash**: while the dash cools down the player is drawn as an outline. A dash press during that time is refused with a short sound (`refuse` in `src/sounds.js`) and a ring with a bar on the player for 300 ms. Each player's dash has its own noise voice, so two dashes at the same moment both sound.
 - **Result screen**: during the hold three dots light up one after the other. When the hold ends, the prompt for the next round takes their place, and from then on a new press counts. A key or finger held through the hold starts nothing.
@@ -80,7 +86,7 @@ Spark: gather motes, dash through shades, last thirty seconds, alone or with a s
 
 ## What has been checked
 
-By an agent on 2026-12-22, as automated demo QA in headless Chromium: 30 unit tests pass, the build succeeds, and 60 browser checks pass with no page error, console error or failed request.
+By an agent on 2026-12-22, as automated demo QA in headless Chromium: 37 unit tests pass, the build succeeds, and 60 browser checks pass with no page error, console error or failed request.
 
 - **Dashes at the same moment**: Space and Enter pressed together eight times, and two dashes inside one game step three times; the round goes on each time with no sound error.
 - **Refused dash**: a dash pressed during the cooldown shows the outline and the mark on the player who pressed, and that player looks as usual again after the cooldown, for player 1 and player 2 and with reduced motion. Each refused press in a quick row creates the two oscillators of its sound.

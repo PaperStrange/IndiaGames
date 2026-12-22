@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { checkLook, chooseLook, ROLES, TEXT_ROLES } from '../src/look.js';
+import { GAME_LOOK_ID, LOOKS } from '../src/looks/index.js';
+
+const without = (object, key) => Object.fromEntries(Object.entries(object).filter(([name]) => name !== key));
+
+test('every look in src/looks/ is complete and has its own id', () => {
+  for (const look of LOOKS) assert.equal(checkLook(look), look);
+  assert.equal(new Set(LOOKS.map((look) => look.id)).size, LOOKS.length);
+});
+
+test('?look= chooses a look, and without it the game uses its own', () => {
+  assert.equal(chooseLook('').id, GAME_LOOK_ID);
+  assert.equal(chooseLook('?lang=ja').id, GAME_LOOK_ID);
+  for (const look of LOOKS) assert.equal(chooseLook(`?seed=7&look=${look.id}`), look);
+  assert.throws(() => chooseLook('?look=no-such-look'), /Unknown look "no-such-look"/);
+});
+
+test('a look with a missing part or an unknown ink stops at the start and names the part', () => {
+  const [look] = LOOKS;
+  for (const role of ROLES) {
+    assert.throws(() => checkLook({ ...look, roles: without(look.roles, role) }), new RegExp(`roles\\.${role} names`));
+  }
+  for (const role of TEXT_ROLES) {
+    assert.throws(() => checkLook({ ...look, texts: without(look.texts, role) }), new RegExp(`texts\\.${role} is missing`));
+  }
+  const unplated = { ...look.texts, chosen: without(look.texts.chosen, 'plate') };
+  assert.throws(() => checkLook({ ...look, texts: unplated }), /texts\.chosen\.plate names/);
+  assert.throws(() => checkLook({ ...look, inks: { ...look.inks, extra: '#FFF' } }), /inks\.extra is "#FFF"/);
+  assert.throws(() => checkLook({ ...look, players: [look.players[0]] }), /players\[1\]\.normal is missing/);
+  assert.throws(() => checkLook({ ...look, grounds: without(look.grounds, 'over') }), /grounds\.over is missing/);
+});
