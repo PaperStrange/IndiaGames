@@ -57,7 +57,7 @@ globalgamejam.org refuses automated requests, so no agent has seen the jam's for
 ## Before the upload
 
 - [ ] The licence stands in the same words in the form, on this sheet, in the game's `LICENSE` file and in "Credits and tools" of `DESIGN.md`.
-- [ ] `third-party-notices.txt` stands at the top of the build and at the play link, and names each open-source part with its licence. Vite writes it from the packages in the bundle. Two parts stay outside that list, and their licence files stand beside it: eventemitter3, which is inside Phaser's own file, and the preload code of Vite.
+- [ ] `third-party-notices.txt` stands at the top of the build and at the play link. Together with the two licence files beside it, it names each open-source part with its licence. Vite writes it from the packages in the bundle; the two licence files belong to eventemitter3, which is inside Phaser's own file, and to the preload code of Vite.
 - [ ] Every other third-party item (picture, sound, font, text) has a source and a licence in "Credits and tools" of `DESIGN.md`.
 - [ ] The play link shows the version on this sheet, and a full round has been played there.
 - [ ] The statement of AI use matches what was done.
