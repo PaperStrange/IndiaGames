@@ -23,11 +23,12 @@ globalgamejam.org refuses automated requests from this environment. Facts about 
 | Jam week | 25–31 January 2027, the 18th edition. Each site runs its own 48 hours inside the week. | Press release, 7 December 2026 |
 | Registration | Open since 1 December 2026 through the "Participate In Jam" button on globalgamejam.org. New sites are added week by week. | Press release |
 | Prep Week | 18–22 January 2027: online sessions for jammers. | Press release |
-| Theme | One global theme, revealed by video. In 2026 the reveal ran on 24–25 January, the weekend before the jam week. | Press release, 9 January 2026 |
+| Theme | One global theme, revealed by video. The reveal for 2027 is on 24 January (owner to confirm). In 2026 it ran on 24–25 January, the weekend before the jam week. | Stored copies of the jam's own pages, passed on by the owner on 22 December 2026; press release, 9 January 2026 |
 | Site schedule | 48 hours from 17:00 on the opening day. Recommended: development until 15:00 on the last day, presentations afterwards. The Antwerp site announces the theme on Friday at 18:00 and stops development on Sunday at 17:00. | Wikipedia; Antwerp site page |
-| Diversifiers | Optional extra constraints. A team may select up to four when submitting. | TechRadar, quoting the GGJ site |
-| Upload | Games go to globalgamejam.org. In 2026, 61.0% of entries carried a downloadable build, 23.0% a source archive and 15.9% a video. | GGJ Next deck; dataset |
-| Licence | Since 2026 the team chooses the licence of its game and grants GGJ a perpetual right to host it. Creators keep ownership. Owner to confirm. | Search summaries of the GGJ policies page and the GGJ news page on licence terms, 22 December 2026 |
+| Diversifiers | Optional extra constraints. A team may select up to four when submitting. Those of 2027 are announced in January 2027 (owner to confirm). | TechRadar, quoting the GGJ site; the stored copies named under "Theme" |
+| Upload | Games go to globalgamejam.org. A team uploads an executable or, for a browser game, a play link, and source code is not required (owner to confirm). In 2026, 61.0% of entries carried a downloadable build, 23.0% a source archive and 15.9% a video. | The stored copies named under "Theme"; GGJ Next deck; dataset |
+| Submission form | Fields seen on pages of jam sites: name, description, theme, languages, diversifiers, platforms, tools, tags, video, build or play link, optional source, licence choice, a checkbox for AI use (owner to confirm). | The stored copies named under "Theme" |
+| Licence | Since 2026 the team chooses the licence of its game and grants GGJ a perpetual right to host it. The team grants no more rights than it holds and keeps its copyright. Open-source parts need a text file that names their licence. Owner to confirm. | Search summaries of the GGJ policies page and the GGJ news page on licence terms, 22 December 2026; the stored copies named under "Theme" |
 | Size in 2026 | 39,197 registered jammers, 824 sites, 94 countries, 9,874 games. | Press release |
 | Site list | The map of sites is on globalgamejam.org. A web search on 14 December 2026 showed 2027 sites in Shenzhen (企鹅岛站), Hong Kong and Macau, and 2026 sites under the name "GGJ China 2026 × CiGA" in Shanghai and Beijing with a CiGA online site. These lines come from search summaries of pages an agent cannot open: owner to confirm. | Web search |
 
@@ -216,7 +217,7 @@ Lessons the developers and judges state in these sources:
 
 ## AI tools
 
-- **Central policy.** Slapjam's comparison quotes the Global Game Jam policy as checked in January 2026: the jam "will not have any restrictions around AI usage within the jam, including generative AI", with the rules on copyright applying. The owner's statement of 4 December 2026 is the same: no regulations on AI usage so far.
+- **Central policy.** Slapjam's comparison quotes the Global Game Jam policy as checked in January 2026: the jam "will not have any restrictions around AI usage within the jam, including generative AI", with the rules on copyright applying. The owner's statement of 4 December 2026 is the same: no regulations on AI usage so far. A stored copy of the jam's own policy, passed on by the owner on 22 December 2026, reads the same way: no restrictions, and copyright rules apply (owner to confirm).
 - **Sites decide for themselves.** The Antwerp site's page for 2027 reads: "we have decided to prohibit the use of GenAI at our jam site". Its reason is that jams are for working with other people. Algorithms that were common before 2020, such as speech recognition and computer vision, stay allowed there.
 - **Other jams.** Of the 27 jams Slapjam compared, 8 ban or limit generative AI (among them GMTK Game Jam, Brackeys and Godot Wild Jam), 7 allow it, 3 say nothing and 9 require it.
 - **Sentiment.** In January 2024 well-known developers criticised Global Game Jam in public for accepting two AI-tool companies as sponsors of diversifiers, pointing to its young audience.

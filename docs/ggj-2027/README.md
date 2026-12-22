@@ -8,19 +8,28 @@ The owner's goal is Global Game Jam 2027: a new game made from a surprise theme 
 | [`PLAYBOOK.md`](PLAYBOOK.md) | The 48 hours: roles, six gates, schedule, rules |
 | [`SWARM.md`](SWARM.md) | The agent team in waves across the full cycle of a game: seats of each phase, wave rules, tiers, usage budget, hand-offs |
 | [`REHEARSAL-1.md`](REHEARSAL-1.md) | The first rehearsal: theme, three pitches, state |
+| [`REHEARSAL-2.md`](REHEARSAL-2.md) | The second rehearsal, 2 January 2027: the day by the hour and the questions for the owner |
+| [`REHEARSAL-3.md`](REHEARSAL-3.md) | The third rehearsal, 9 and 10 January 2027: export, submission, mock booth and the demo on a large screen, as an outline |
+| [`sheets/`](sheets/) | The sheets for people, laptop, pitches, gates, filming, booth, submission and the statement of AI use |
+| [`../jam-readiness-2026-12-22/`](../jam-readiness-2026-12-22/) | The plan of 22 December 2026 up to rehearsal 2, and the owner's look pick |
 
 ## From the owner
 
 - **4 December 2026.** "GGJ" is Global Game Jam. The team is the owner, solo, with AI agents. The browser was chosen because the owner develops solo with AI agents; Godot or Unity can be considered, judged by market feedback on the games and by iteration speed. The jam's website is https://globalgamejam.org, and it sets no regulations on AI usage so far.
 - **Between 4 and 14 December 2026.** The choice of a pitch waits until the jam has been studied: recent award winners, playable demos and design topics. That study is `RESEARCH.md`.
 - **14 December 2026.** Rehearsal 1 runs on the pitch "With Interest". The team files, the starter and these documents go to `main` through a pull request from the branch `plan/ggj-preparation-2026-12-14`.
+- **22 December 2026, the target.** "Ignore the limit cause I have a full rest, focus on the target: winning the game!"
+- **22 December 2026, the dates.** Rehearsal 2 is on Saturday 2 January 2027 ("plan as A", option A being this date). Rehearsal 3 is on 9 and 10 January 2027 ("The rehearsal 3 is on the right date.").
+- **22 December 2026, AI tools.** "The site have not mentioned about AI tool explicitly on its home page thus we could treated it as approved right now". The page meant is the jam's official page, https://globalgamejam.org. The team treats AI tools as allowed on this word.
+- **22 December 2026, the jam site.** The owner chose the site to join. These files call it "the owner's site". It gives its awards after demos on a large screen on the last day.
 
 ## The jam
 
-- Jam week: 25–31 January 2027. Each site runs its own 48 hours inside the week. Prep Week with online sessions: 18–22 January 2027.
+- Jam week: 25–31 January 2027. Each site runs its own 48 hours inside the week. Prep Week with online sessions: 18–22 January 2027. The global theme is revealed on 24 January 2027 (owner to confirm).
 - Registration has been open since 1 December 2026 on globalgamejam.org.
 - Global Game Jam calls itself non-competitive. Awards are given by jam sites and sponsors, usually at a showcase where everyone plays the games.
-- Games are uploaded to globalgamejam.org under a licence that the team chooses, and the team grants the jam a perpetual right to host the game (owner to confirm).
+- Games are uploaded to globalgamejam.org under a licence that the team chooses, and the team grants the jam a perpetual right to host the game (owner to confirm). A browser game is submitted with a play link, source code is not required, and open-source parts need a text file that names their licence (owner to confirm).
+- The diversifiers of 2027 are announced in January 2027. A team selects up to four (owner to confirm).
 - The central policy allows AI tools. A jam site can set its own rule, and at least one site prohibits generative AI for 2027.
 
 Sources and details are in `RESEARCH.md`. globalgamejam.org refuses automated requests from this environment, so the owner reads the official pages.
@@ -58,12 +67,12 @@ Facts from the study that bear on the question: among jam entries that declare a
 
 ## Between now and the jam
 
-1. **The owner chooses a jam site and registers**, after reading that site's rule on AI tools.
+1. **The owner registers at the owner's site** and reads its rule on AI tools. Two questions to the site are open: who decides the awards and by what, and which 48 hours of the week the owner works.
 2. **The owner plays the demos** listed in `RESEARCH.md` and notes what the list there asks.
 3. **Rehearsal 1, about four hours**, on the practice theme "Borrowed" with the pitch "With Interest" (`REHEARSAL-1.md`). Purpose: run the whole pipeline once, from pitch to a checked build.
 4. **The starter gains two players at one device**: a second set of keys, a second gamepad and two touch areas, covered by its browser suite.
-5. **Rehearsal 2, one day**, with a game for two players at one device. Purpose: a game a stranger finishes without help. A real pair plays it cold while the owner watches in silence and, with the pair's agreement, films it. That session is also the project's first recorded human observation of any build. It tests gates 1 to 4 of the playbook: a pair plays cold for gates 2 and 3, and gate 1 is asked of a person who has not seen the game. With fewer than four gates passed, the producer proposes cuts, the owner decides each one, and rehearsal 3 starts from the game that those decisions leave.
-6. **Rehearsal 3, half length**, with the export, the submission package, a practice upload and a mock booth: the owner sets the build on a table and a visitor plays with no explanation. The mock booth tests gates 5 and 6. With a gate still open afterwards, the lead names it and the owner decides what the jam entry aims for.
+5. **Rehearsal 2, one day, Saturday 2 January 2027** (`REHEARSAL-2.md`), with a game for two players at one device. Purpose: a game a stranger finishes without help. A real pair plays it cold while the owner watches in silence and, with the pair's agreement, films it. That session is also the project's first recorded human observation of any build. It tests gates 1 to 4 of the playbook: a pair plays cold for gates 2 and 3, and gate 1 is asked of a person who has not seen the game. With fewer than four gates passed, the producer proposes cuts, the owner decides each one, and rehearsal 3 starts from the game that those decisions leave.
+6. **Rehearsal 3, half length, 9 and 10 January 2027** (`REHEARSAL-3.md`), with the export, the submission package, a practice upload, a mock booth and a demo on a large screen. At the mock booth the owner sets the build on a table and a visitor plays with no explanation. The day tests gates 5 and 6. With a gate still open afterwards, the lead names it and the owner decides what the jam entry aims for.
 7. **Prep Week, 18–22 January 2027**: lessons from the rehearsals go into the starter, the playbook and the agent definitions, which then stay unchanged until the jam. Laptop, charger, headphones, gamepads and browser are checked.
 
 After each rehearsal five lines go into the "Lessons" section of the game's `DESIGN.md`: what cost the most time, where the agents went wrong, what to change in the starter.
