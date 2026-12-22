@@ -2,7 +2,7 @@
 
 Draft texts for the submission and for the spoken question at a site. For each game the team fills the brackets from "AI tools used" in the game's `DESIGN.md`, and removes each sentence that is untrue for that game. The owner approves the text. The Simplified Chinese and Japanese lines are drafts until a fluent person has read them.
 
-The owner treats AI tools as allowed for now (22 December 2026). The rule of the Dream Of a Quantum, the owner's jam site, is read before registering.
+The owner treats AI tools as allowed for now (22 December 2026). The rule of the owner's jam site is read before registering.
 
 ## For the submission
 
