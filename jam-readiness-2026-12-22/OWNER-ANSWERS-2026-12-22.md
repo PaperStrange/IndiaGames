@@ -49,7 +49,9 @@ The owner: "plan as A". Option A was Saturday 2 January 2027.
 
 The owner, in the lead session at 02:54 UTC: "The site have not mentioned about AI tool explicitly on its home page thus we could treated it as approved right now"
 
-The team works on this footing: AI tools are treated as allowed. The owner has not named the site in this record.
+The owner, at about 03:00 UTC: "The officisl site is https://globalgamejam.org, hand over to me when the block happen"
+
+The team works on this footing: AI tools are treated as allowed. The site the owner speaks of is the official page of the jam. That page refuses automated requests, so the reading there is the owner's: the jam site the owner joins for 2027 with its timetable, its awards and its rules, the licence terms for uploads, the fields of the submission form and the diversifiers of 2027.
 
 ## What these answers change
 
