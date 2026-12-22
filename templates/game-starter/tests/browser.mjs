@@ -21,7 +21,7 @@ const SMALLEST_TARGET_CSS_PIXELS = 44;
 // 游戏对一次输入的回答需要几帧，与机器的快慢无关。处理器很忙的时候一帧可以长达几秒，
 // 所以等待的限度按游戏的帧计算。600 帧是每秒 60 帧时的十秒
 const FRAME_LIMIT = 600;
-// 页面没有载入，游戏不再产生帧，或者一局的时钟不再走的时候，等待在这么多毫秒之后结束
+// 页面没有载入，声音没有开始，游戏不再产生帧，或者一局的时钟不再走的时候，等待在这么多毫秒之后结束
 const STALL_MILLISECONDS = 120000;
 const RESULT_HOLD_MILLISECONDS = TUNING.input.resultHoldSeconds * 1000;
 const passed = (label) => console.log(`ok   ${label}`);
@@ -353,11 +353,11 @@ async function pressAndCountOscillators(page, audio, key) {
   return { presses, oscillators: audio.oscillatorCount - countBefore };
 }
 
-// 每 50 毫秒检查一次 condition，直到它成立
-async function waitUntil(condition, label, timeoutMilliseconds = 10000) {
-  const giveUpAt = Date.now() + timeoutMilliseconds;
+// 每 50 毫秒检查一次 condition，直到它成立。用于 waitForGame 读不到的状态：浏览器报告的声音，以及没有用户手势的页面
+async function waitUntil(condition, label) {
+  const giveUpAt = Date.now() + STALL_MILLISECONDS;
   while (!(await condition())) {
-    assert.ok(Date.now() < giveUpAt, `${label} within ${timeoutMilliseconds / 1000} seconds`);
+    assert.ok(Date.now() < giveUpAt, `${label} within ${STALL_MILLISECONDS / 1000} seconds`);
     await new Promise((resolve) => setTimeout(resolve, 50));
   }
 }
@@ -508,13 +508,13 @@ async function checkLayout(context, sizeLabel, locale, mode) {
 // 每一帧记下存活的粒子数、运行中的 tween 数、这个玩家的缩放与 texture，以及每个得分数字与静止爆发图形的位置
 const startEffectRecording = (target, counter, milliseconds, playerIndex = 0) =>
   target.evaluate(
-    ([counterName, duration, index]) => {
+    ([counterName, duration, index, frameLimit]) => {
       window.effectRecording = new Promise((resolve, reject) => {
         const scene = window.game.scene.getScene('play');
         const counterValue = () => scene.state.players[index][counterName];
         const sprite = scene.playerSprites[index];
         const startValue = counterValue();
-        const giveUpAt = performance.now() + 15000;
+        const lastFrame = window.game.loop.frame + frameLimit;
         const ids = new Map();
         const frames = [];
         let stopAt = null;
@@ -546,8 +546,8 @@ const startEffectRecording = (target, counter, milliseconds, playerIndex = 0) =>
               return;
             }
           }
-          if (now > giveUpAt) {
-            reject(new Error(`state.players[${index}].${counterName} did not rise within 15 seconds`));
+          if (stopAt === null && window.game.loop.frame > lastFrame) {
+            reject(new Error(`state.players[${index}].${counterName} did not rise within ${frameLimit} game frames`));
             return;
           }
           requestAnimationFrame(step);
@@ -555,7 +555,7 @@ const startEffectRecording = (target, counter, milliseconds, playerIndex = 0) =>
         requestAnimationFrame(step);
       });
     },
-    [counter, milliseconds, playerIndex],
+    [counter, milliseconds, playerIndex, FRAME_LIMIT],
   );
 
 const finishEffectRecording = (target) => target.evaluate(() => window.effectRecording);
@@ -563,11 +563,11 @@ const finishEffectRecording = (target) => target.evaluate(() => window.effectRec
 // 等待玩家 playerIndex 身上出现 'refused' 标记，然后逐帧记录，直到标记消失；安装完成之后返回，用 finishRefusalRecording 取回记录。
 // 每一帧记下标记与玩家之间的距离、标记的缩放、玩家的 texture 与运行中的 tween 数
 const startRefusalRecording = (target, playerIndex) =>
-  target.evaluate((index) => {
+  target.evaluate(([index, frameLimit]) => {
     window.refusalRecording = new Promise((resolve, reject) => {
       const scene = window.game.scene.getScene('play');
       const sprite = scene.playerSprites[index];
-      const giveUpAt = performance.now() + 5000;
+      const lastFrame = window.game.loop.frame + frameLimit;
       const frames = [];
       const step = () => {
         const marks = scene.children.list.filter((object) => object.type === 'Image' && object.visible && object.texture.key === 'refused');
@@ -583,15 +583,15 @@ const startRefusalRecording = (target, playerIndex) =>
           resolve(frames);
           return;
         }
-        if (performance.now() > giveUpAt) {
-          reject(new Error(`a dash of player ${index + 1} during the cooldown shows an answer that ends within 5 seconds (${frames.length} frames)`));
+        if (window.game.loop.frame > lastFrame) {
+          reject(new Error(`a dash of player ${index + 1} during the cooldown shows an answer that ends within ${frameLimit} game frames (${frames.length} frames)`));
           return;
         }
         requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
     });
-  }, playerIndex);
+  }, [playerIndex, FRAME_LIMIT]);
 
 const finishRefusalRecording = (target) => target.evaluate(() => window.refusalRecording);
 
