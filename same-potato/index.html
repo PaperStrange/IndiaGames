@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Same Potato</title>
+<link rel="icon" href="data:,">
+<style>
+  /* 载入期间的颜色；main.js 开始运行之后，它们换成 look 的颜色（见 src/art.js 的 PAGE_COLORS） */
+  :root { --ground: #0d0f14; --words: #ffd166; }
+  html, body { margin: 0; height: 100%; background: var(--ground); overflow: hidden; }
+  body { touch-action: none; -webkit-user-select: none; user-select: none; }
+  #game { width: 100%; height: 100%; }
+  noscript { color: var(--words); font: 16px system-ui, sans-serif; }
+  /* 竖着拿的触屏设备上盖在游戏上面的提示，由 main.js 显示与隐藏 */
+  #turn-hint {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    padding: 24px; box-sizing: border-box; background: color-mix(in srgb, var(--ground) 92%, transparent);
+    color: var(--words); font: 20px/1.5 system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', sans-serif;
+    text-align: center;
+  }
+  #turn-hint[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="game" aria-label="Game. Arrow keys or WASD to move, Space to dash, P to pause, M to mute, the two keys right of 0 for the volume, L to change language. Two players: W A S D and Space, arrow keys and Enter."></div>
+<div id="turn-hint" role="status" hidden></div>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
