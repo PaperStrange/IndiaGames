@@ -4,7 +4,7 @@ For the owner, at the laptop that the pair will use, with the one file that the 
 
 Date: ____________ File: ________________________ Screen size in inches: ______ Keyboard: built in / USB
 
-**Start.** Double-click the file. A game title appears. Press F11 for full screen (Control + Command + F on a Mac).
+**Start.** Double-click the file. A game title appears. Press F11 for full screen (Control + Command + F on a Mac). Ask the second person question A3 of [`gates-1-to-4.md`](gates-1-to-4.md): the game keeps a log of every key, with the browser, the system, the window size and the date. After a "no", leave out the key 0 at the end.
 
 | Step | Do this | Reading |
 |---|---|---|
@@ -14,7 +14,7 @@ Date: ____________ File: ________________________ Screen size in inches: ______ 
 | 4. Two metres | Stand two metres from the screen. Read the title screen aloud, then the result screen. | Smallest line read with ease: ______________ Lines you could not read: ______________ |
 | 5. The pair's language | Press L on the title screen until the game shows the pair's language, and start a round. Read each lesson on the play screen aloud. | Lines that sound wrong, in your own words: ______________ |
 
-**End.** Press 0. The browser saves a small file: the log of the session, with every key pressed on the page and its time, the browser, the system, the window size and the date. The second person hears this before step 2, and both press only keys of the game. Send the file to the lead with the readings.
+**End.** Press 0. The browser saves a small file: the log of the session. Send it to the lead with the readings.
 
 ## What each reading changes
 
