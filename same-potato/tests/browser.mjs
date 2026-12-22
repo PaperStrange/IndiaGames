@@ -443,8 +443,8 @@ async function checkLayout(context, sizeLabel, locale) {
   await waitForScene(sizePage, 'play');
   await startRoundRecording(sizePage);
   const playLayout = await measure('play', 'play');
-  // 一局进行的时候，画面上的文字只有价格、两个钱包与时钟
-  assert.equal(playLayout.texts.length, 4, `${name}: the price, the two purses and the clock are the only texts of the round`);
+  // 一局开始的时候，画面上的文字只有价格、两个钱包与时钟。成交与爆开时出现的数字由 answers-browser.mjs 检查
+  assert.equal(playLayout.texts.length, 4, `${name}: the price, the two purses and the clock are the only texts at the start of the round`);
   for (const text of playLayout.texts) assert.match(text.name, /^\d+$/, `${name}: "${text.name}" is a number`);
 
   // 玩家 1 用手指按键，直到他的键不再画出来，然后再测量一次
@@ -474,7 +474,7 @@ async function checkLayout(context, sizeLabel, locale) {
   assert.ok(promptLayout.texts.some((text) => text.name === title), `${name}: the result screen names the game`);
 
   await sizePage.close();
-  return `at ${sizeLabel} in ${locale}, every screen inside the viewport, four numbers and no other text during the round, each drawn key on its player's side, the game named on the result screen: ${describeSizes(layouts)}`;
+  return `at ${sizeLabel} in ${locale}, every screen inside the viewport, four numbers and no other text at the start of the round, each drawn key on its player's side, the game named on the result screen: ${describeSizes(layouts)}`;
 }
 
 // 在页面里安装逐帧记录 play scene 效果的记录器，安装完成之后返回。
@@ -991,7 +991,12 @@ try {
     flight.push(await readRound(brokePage));
   }
   const distances = flight.map(({ potato, players }) => Math.abs(potato.x - players[lastBuyer].refusal.handX));
-  for (let step = 1; step < distances.length; step += 1) assert.ok(distances[step] < distances[step - 1], `step ${step} of the last flight brings the potato closer to its buyer`);
+  // 从 potato 的边缘量起，图形正在变大的 tween 不影响这段距离。飞行时间的最后一步可能只剩小数计算的余数，potato 那时已经在买家手里
+  const gaps = flight.map(({ potato }, step) => Math.round(distances[step] - potato.radius));
+  const landingGap = gaps.at(-1);
+  for (let step = 1; step < gaps.length; step += 1) {
+    assert.ok(gaps[step] < gaps[step - 1] || gaps[step - 1] === landingGap, `step ${step} of the last flight brings the potato closer to its buyer (${gaps.join(', ')})`);
+  }
   const landed = flight.at(-1);
   assert.ok(distances.at(-1) < WORLD.width / 2 && distances[0] > WORLD.width / 2, 'the potato leaves the side of the seller and reaches the side of the buyer');
   assert.deepEqual(landed.players.map(({ texture }) => texture), PLAYER_TEXTURES.map(({ open, holding }, index) => (index === lastBuyer ? holding : open)), 'the buyer holds the potato, and the other hand rests');

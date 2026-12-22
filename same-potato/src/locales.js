@@ -1,6 +1,6 @@
 // 玩家能看到的全部文字。三个 locale 的 key 与 {{placeholder}} 必须完全一致。
 // ja 与 zh-Hans 是 agent 写的草稿，发布前需要母语者审阅。
-// 一局进行的时候画面上只有数字：价格、两个钱包与时钟，它们不经过这个文件。
+// 一局进行的时候画面上只有数字：价格、两个钱包、时钟、成交的金额与爆开时的损失，它们不经过这个文件。
 export const LOCALES = ['en', 'ja', 'zh-Hans'];
 
 export const LOCALE_NAMES = { en: 'English', ja: '日本語', 'zh-Hans': '简体中文' };
