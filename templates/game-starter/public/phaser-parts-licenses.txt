@@ -1,8 +1,10 @@
 Phaser 4.2.1 carries code of other authors inside its own file, and index.html
-contains it. This file names the authors and the sources that the code of Phaser
-names, with the licence that Phaser or the author's own project states. The last
-section holds the sources for which Phaser states no licence. The licence of
-Phaser itself stands in third-party-notices.txt.
+contains it. This file names these authors, and the pages, articles and people
+whose method a comment in the source files of Phaser names, with the licence that
+Phaser or the author's own project states. The last section holds the sources for
+which Phaser states no licence. Methods in general use under a common name, such
+as Bresenham's line algorithm, have no entry. The licence of Phaser itself stands
+in third-party-notices.txt; its source files name the people who wrote them.
 
 
 MIT License
@@ -44,7 +46,7 @@ Copyright (c) 2015, Brandon Jones, Colin MacKenzie IV.
 line-circle-collision, https://github.com/mattdesl/line-circle-collision
 Copyright (c) 2014 Matt DesLauriers
 
-three.js, the curve classes, https://github.com/mrdoob/three.js
+three.js, the curve classes by zz85 and the interpolations, https://github.com/mrdoob/three.js
 Copyright © 2010-2016 three.js authors
 
 jQuery, the functions extend and isPlainObject, https://github.com/jquery/jquery
@@ -190,6 +192,9 @@ Other sources
 Vertices.isConvex in matter-js, http://paulbourke.net/geometry/polygonmesh/
 Copyright (c) Paul Bourke (use permitted)
 
+The blocky sampling of textures in the shaders, https://www.shadertoy.com/view/ltfXWS
+Permutator. Phaser states CC0.
+
 The polyfill of requestVideoFrameCallback, https://github.com/ThaUnknown/rvfc-polyfill
 ThaUnknown. The npm package rvfc-polyfill 1.0.8 names the licence GPL-3.0.
 
@@ -199,6 +204,19 @@ Sources for which Phaser states no licence
 
 RGBToHSV and HueToComponent
 Michael Jackson, https://github.com/mjijackson
+
+The formulas of RGBToHSV and HSVToRGB
+http://en.wikipedia.org/wiki/HSL_color_space,
+https://en.wikipedia.org/wiki/HSL_and_HSV
+
+The smooth Worley noise in the shaders
+Inigo Quilez, https://iquilezles.org/articles/smoothvoronoi/
+
+SmootherStepInterpolation and the simplex noise
+Ken Perlin
+
+Math.Hash, the algorithm PCG
+https://www.pcg-random.org/
 
 RandomDataGenerator.uuid
 https://gist.github.com/1308368
@@ -219,6 +237,9 @@ adapted by Jonas Raoni Soares Silva
 Geom.Intersects.LineToLine
 Paul Bourke, http://paulbourke.net/geometry/pointlineplane/
 
+The bridge between a hole and its polygon in earcut
+David Eberly
+
 The sorting of a linked list in earcut
 Simon Tatham, http://www.chiark.greenend.org.uk/~sgtatham/algorithms/listsort.html
 
@@ -236,6 +257,22 @@ Adrian Cooney, https://medium.com/@adrian_cooney/bezier-interpolation-13b6856331
 
 NineSlice, the settings of its parts
 The NineSlicePlane of Pixi
+
+The time correction of the Matter Physics World
+The paper on Time Corrected Verlet
+
+Resting contacts in the Resolver of matter-js
+Erin Catto, Game Developers Conference 2008
+
+Body._totalProperties in matter-js
+https://ecourses.ou.edu/cgi-bin/ebook.cgi?doc=&topic=st&chap_sec=07.2&page=theory,
+http://output.to/sideway/default.asp?qno=121100087
+
+Vertices.inertia in matter-js
+http://www.physicsforums.com/showthread.php?t=25293
+
+Common.chain in matter-js
+https://github.com/GoogleChrome/devtools-docs/issues/53#issuecomment-51941358
 
 Vertices.hull in matter-js
 http://geomalgorithms.com/a10-_hull-1.html
