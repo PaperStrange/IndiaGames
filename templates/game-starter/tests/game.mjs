@@ -29,8 +29,11 @@ export const PLAYER_TEXTURES = [
   { usual: 'player-two', cooling: 'player-two-cooling', acting: 'player-two-dash' },
 ];
 
-// 场地上其余图形的 texture。玩家在动作冷却中再按一次动作键时，其中一个是被拒绝的标记
-export const THING_TEXTURES = ['mote', 'shade', 'refused', 'burst'];
+// 画在玩家上面的标记的 texture，没有标记的游戏写 []。玩家在动作冷却中再按一次动作键时，被拒绝的标记显示出来
+export const MARK_TEXTURES = ['refused'];
+
+// 场地上其余图形的 texture
+export const THING_TEXTURES = ['mote', 'shade', 'burst'];
 
 // 停在画面上的图标的 texture：生命值、静音控件的两个状态、结算画面停留时间里的圆点。两个玩家时，每个玩家平时的 texture 也是图标
 export const SIGN_TEXTURES = ['heart', 'sound-on', 'sound-off', 'wait-dot'];

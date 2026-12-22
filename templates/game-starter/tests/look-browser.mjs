@@ -10,7 +10,7 @@ import { LOCALES } from '../src/locales.js';
 import { GAME_LOOK_ID } from '../src/looks/index.js';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
-import { ACT_COOLDOWN_SECONDS, PLAYER_KEYS, PLAYER_TEXTURES, readRound, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
+import { ACT_COOLDOWN_SECONDS, MARK_TEXTURES, PLAYER_KEYS, PLAYER_TEXTURES, readRound, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
 import { FLOORS, LARGEST_REACH, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
 import { builtFileUrl, CHECKED_KEYS, playToEnd, startRound } from './play.mjs';
@@ -118,8 +118,8 @@ const readTexts = (page, sceneKey) =>
     [sceneKey, SMALLEST_ALPHA],
   );
 
-// 场地上的每一个图形，返回 { players, marks, others }，每一项的形状见 readEach，players 的每一项还有玩家的编号 player。
-// 量图形的那一刻，文字与其余的图形都藏起来，底色是 look 画出的背景；标记的下面是它的玩家
+// 场地上的每一个图形，返回 { players, marks, others }，每一项的形状见 readEach，players 与 marks 的每一项还有玩家的编号 player。
+// 量图形的那一刻，文字与其余的图形都藏起来，底色是 look 画出的背景；标记的下面是它的玩家与玩家四周的背景
 const readFigures = (page) =>
   page.evaluate(() => {
     const { players, marks, others } = window.listFigures();
@@ -135,7 +135,7 @@ const readFigures = (page) =>
     );
     return {
       players: present.map(({ player }, index) => ({ player, ...read[index] })),
-      marks: read.slice(present.length, present.length + marks.length),
+      marks: marks.map(({ player }, index) => ({ player, ...read[present.length + index] })),
       others: read.slice(present.length + marks.length),
     };
   });
@@ -210,11 +210,13 @@ async function measureOverlaps(page) {
 // 一个 look 量到的全部数值：
 //   texts     每一项是 { place, words, contrast }
 //   players   players[index] 是一个 Map，从 texture 的 key 到量到的最低对比度
+//   marks     marks[index] 是画在这个玩家上面的标记，与 players 的每一项形状相同
 //   things    场地上其余的图形，signs 停在画面上的图标，都与 players 的每一项形状相同
 //   overlaps  说明见 measureOverlaps，只有一个玩家时没有内容
 async function measureLook(browser, look) {
   const texts = [];
   const players = CHECKED_KEYS.map(() => new Map());
+  const marks = CHECKED_KEYS.map(() => new Map());
   const things = new Map();
   const signs = new Map();
   const keepLowest = (contrasts, texture, contrast) => contrasts.set(texture, Math.min(contrasts.get(texture) ?? Infinity, contrast));
@@ -230,7 +232,7 @@ async function measureLook(browser, look) {
   const measureFigures = async (page) => {
     const figures = await readFigures(page);
     for (const { player, texture, box, shown, ground } of figures.players) keepLowest(players[player], texture, measureFigure(shown, ground, box));
-    for (const { texture, box, shown, ground } of figures.marks) keepLowest(things, texture, measureMark(shown, ground, box));
+    for (const { player, texture, box, shown, ground } of figures.marks) keepLowest(marks[player], texture, measureMark(shown, ground, box));
     for (const { texture, box, shown, ground } of figures.others) keepLowest(things, texture, measureFigure(shown, ground, box));
   };
 
@@ -277,10 +279,10 @@ async function measureLook(browser, look) {
     // 玩家的图形与语言无关，只在第一种语言里量
     if (lang === LOCALES[0]) {
       if (CHECKED_KEYS.length > 1) overlaps.push(...(await measureOverlaps(page)));
-      // 第二次按下时动作还在冷却，被拒绝的标记显示出来
-      await page.keyboard.press(CHECKED_KEYS[0].act);
+      // 每个玩家都按两次。第二次按下时动作还在冷却，被拒绝的标记显示出来
+      for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
       await step(Math.round((ACT_COOLDOWN_SECONDS / 2) * 60));
-      await page.keyboard.press(CHECKED_KEYS[0].act);
+      for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
       await step();
       await measureFigures(page);
       // bot 玩完这一局。每隔一段时间量一次图形与文字，一个玩家换成还没有量过的图形时也量一次
@@ -304,11 +306,11 @@ async function measureLook(browser, look) {
     await measureScreen('over', 'result screen with the prompt');
     await context.close();
   }
-  return { texts, players, things, signs, overlaps };
+  return { texts, players, marks, things, signs, overlaps };
 }
 
 // 打印一个 look 量到的数值，返回它的全部问题
-function report(look, { texts, players, things, signs, overlaps }) {
+function report(look, { texts, players, marks, things, signs, overlaps }) {
   const problems = [];
   const print = (isWithin, line) => {
     if (!isWithin) problems.push(line);
@@ -340,8 +342,12 @@ function report(look, { texts, players, things, signs, overlaps }) {
     assert.deepEqual([...contrasts.keys()].sort(), Object.values(PLAYER_TEXTURES[index]).sort(), `look ${look}: every figure of player ${index + 1} is measured`);
     printFigures(`player ${index + 1} against the ground`, contrasts, 'during a round');
   }
+  for (const [index, contrasts] of marks.entries()) {
+    assert.deepEqual([...contrasts.keys()].sort(), MARK_TEXTURES.toSorted(), `look ${look}: every mark on player ${index + 1} is measured`);
+    if (contrasts.size > 0) printFigures(`the marks on player ${index + 1} against what lies under them`, contrasts, 'during a round');
+  }
   assert.deepEqual([...things.keys()].sort(), THING_TEXTURES.toSorted(), `look ${look}: every other figure of the field is measured`);
-  printFigures('the other figures against what lies under them', things, 'during a round');
+  printFigures('the other figures against the ground', things, 'during a round');
   assert.deepEqual([...signs.keys()].sort(), signTextures.toSorted(), `look ${look}: every sign is measured`);
   printFigures('the signs against the ground', signs, 'on the four screens');
   if (overlaps.length > 0) {
