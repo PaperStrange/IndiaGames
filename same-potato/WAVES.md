@@ -40,8 +40,6 @@ The four rows start in one message, each in its own clone. The names of the roun
 
 After the four reports the lead brings the commits together and runs `npm run check`. It is the check of the text widths, of the restart by real keys and of the new look with the new texts. The lead then enters the new look, `src/pads.js` and the gamepad buttons in `README.md`; no row writes that file.
 
-Waits for a later wave: question Q5 of the pitch (a player who never presses wins 85% of rounds, agent model), for `game-designer` in `src/tuning.js`.
-
 Result (the check, the commit, the readings before and after, percentage points per brief):
 
 ## Night list

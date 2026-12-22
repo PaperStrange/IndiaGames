@@ -52,6 +52,7 @@ URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable random sequence,
 | `src/scenes/*.js` | Scenes: boot, title, play, pause, over | gameplay-engineer |
 | `src/modes.js` | The player count of the game | gameplay-engineer |
 | `src/controls.js` | One action per key press, the key of each player, touch targets, the mute control, the volume keys | gameplay-engineer |
+| `src/pads.js` | Which player a gamepad's button belongs to, tested in Node | gameplay-engineer |
 | `src/motion.js` | The player's reduced-motion setting, read in this one place | gameplay-engineer |
 | `src/bots.js` | The rules by which a bot plays a player, tested in Node | gameplay-engineer |
 | `src/events.js` | What happens in the game, each event with its sound and its effects | gameplay-engineer |
@@ -73,7 +74,7 @@ URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable random sequence,
 | Action | Player 1 | Player 2 |
 |---|---|---|
 | Sell or buy | Space; a finger or the mouse button on the left half of the screen; button A of gamepad 1 | Enter; a finger or the mouse button on the right half; button A of gamepad 2 |
-| Pause, resume | P or the pause control; P or a tap resumes | the same |
+| Pause, resume | P or the pause control; P, a tap or button A of either player's gamepad resumes | the same |
 | Mute | M or the mute control, on every screen | the same |
 | Volume | The two keys to the right of 0 in the row of digits: the left one down, the right one up, on every screen | the same |
 | Language | L or the language control, on the title screen | the same |
@@ -87,8 +88,8 @@ A press counts at the moment the key or the finger goes down, once for as long a
 - **The price** shows in four ways that all follow it alone: the number, the size of the black shape, the colour of the ground (green, amber from 30, red from 100) and the pitch of the squeak at each step of 12 percent.
 - **The texts of the round** are four numbers: the price, the two purses and the clock.
 - **The drawn keys**: each hand shows its own key, or a finger or a gamepad button when its player started that way, until that player's third press (`press.hintPresses`).
-- **Looks**: `src/look.js` describes every part of a look. A look with a missing part, or with a colour that has no name in its list, stops the game at the start and names the part.
-- **Which player is that**: player 1 is a yellow circle on the left with a low square wave, player 2 a cream triangle on the right with a high triangle wave.
+- **Looks**: the game uses `price-ground`: a flat ground in green, amber or red, and one large black potato with the price in cream on it. `plain` draws the same round in plain shapes. `src/look.js` describes every part of a look. A look with a missing part, or with a colour that has no name in its list, stops the game at the start and names the part.
+- **Which player is that**: player 1 is the cream hand with round fingers on the left and sounds low, player 2 the black pointed hand with a cream edge on the right and sounds high.
 - **Result screen**: the name of the game stands above the result. During the hold three dots light up one after the other, then the prompt takes their place.
 - **Upright touch devices**: a page-text hint (`#turn-hint` in `index.html`) asks the players to turn the device, and a running round pauses until they do.
 - **Sound** starts on the first key press, click or tap, which is when browsers allow audio. Every sound passes a limiter and a ceiling of -1 dBFS.
