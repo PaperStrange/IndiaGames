@@ -9,7 +9,7 @@ Start a game on a branch named after it with `scripts/new-game.sh <slug>`, then 
 ```sh
 npm install
 npm run dev            # http://127.0.0.1:8200/ with live reload
-npm test               # unit tests: rules, bots, lessons, events, looks, locales and language setup
+npm test               # unit tests: rules, bots, lessons, events, looks, locales, language setup and the engine's version
 npm run build          # writes dist/index.html, the whole game in one file
 npm run build:session  # writes dist-session/index.html, the file for a session with people
 npm run test:browser   # plays both builds in Chromium with real key, mouse and touch events, and measures the look and the sounds
@@ -17,9 +17,12 @@ npm run check          # unit tests, both builds and the browser suites, in that
 npm run check:quick    # unit tests, build and one round by two bots in stepped time
 npm run check:look -- <look ids>   # build, then measures each named look on every screen
 npm run read:session -- <session-*.json>   # prints the measures of a saved session
+npm run build:engine   # writes engine/phaser.esm.min.js from the npm package phaser; only after a change of its version
 ```
 
-**One file**: `dist/index.html` holds the whole game. It opens by double click, without a server, and the same file goes to itch.io or a jam site. The licence texts of the code inside it lie beside it: `third-party-notices.txt`, written by the build from the packages, `vite-LICENSE.txt`, and `phaser-parts-licenses.txt` for the authors whose code Phaser carries inside its own file and for the pages, articles and people whose method its comments name. The last two stand in `public/`. A new version of Phaser needs a new reading of the comments in its source: the session check stops until the file names that version and the licence texts name every holder of a copyright line, and a source that a comment names in other words is for the reader to find. Pass the folder on as a whole.
+**One file**: `dist/index.html` holds the whole game. It opens by double click, without a server, and the same file goes to itch.io or a jam site. The licence texts of the code inside it lie beside it: `third-party-notices.txt`, written by the build from the packages, `vite-LICENSE.txt`, and `phaser-licenses.txt` for Phaser, the authors whose code it carries, and the pages, articles and people whose method its comments name. The last two stand in `public/`. Pass the folder on as a whole.
+
+**The engine**: `import 'phaser'` reads `engine/phaser.esm.min.js`, in the builds and in `npm run dev`. `npm run build:engine` writes this file in about ten seconds from the source files of the npm package, with the options of Phaser's own build and without `src/polyfills/requestVideoFrame.js`: that file comes from `rvfc-polyfill`, whose npm package names the licence GPL-3.0. A game that plays video therefore needs a browser with its own `requestVideoFrameCallback`. The tools of this build have their own `package.json` and lock file in `engine/`, and `npm install` leaves them out. The same versions give the same bytes, so `npm run build:engine && git diff --exit-code engine` proves the committed file. For a new version of Phaser, change it in `package.json`, run `npm install` and `npm run build:engine`, and read the comments of its source again for `phaser-licenses.txt`. The unit tests stop until the engine and that file name the same version, and the session check stops until the file names every holder of a copyright line; a source that a comment names in other words is for the reader to find. The readable source lies in `node_modules/phaser/src/`.
 
 **A session with people**: `dist-session/index.html` is the same game with two changes. Its title screen leaves out every sentence that explains the game (the text inside the `__SESSION_BUILD__` condition of `title-scene.js`), so the players say themselves what they see. It also keeps a log in memory: which screen shows, every key, finger and gamepad press, page errors, and gaps between two frames above 50 ms. With these it saves the date and time at which the page opened, the browser's own description of itself with the operating system, and the size of the window with its pixel ratio. Every key is in the log by its position on the keyboard, letters included, so names and notes are typed in another window. Nothing is sent anywhere. The key 0 saves the log as `session-<time>.json` in the browser's download folder, on any screen and as often as wanted, and also after an error has stopped the game; with Ctrl or Command the key stays the browser's zoom. The name of the file shows at the lower left for four seconds. Closing or reloading the page clears the log, so press 0 before that. `npm run read:session` prints the measures M1 to M6, M11 and M12 of `docs/ggj-2027/REHEARSAL-2.md` and the page errors: the seconds to the first round, to each player's first steering and first action, the actions per round, the first full round, the time on the result screen and the input that ended it, the restarts, the frame gaps and the most keys held at once.
 
@@ -51,7 +54,7 @@ Each file has one owning role, so several agents can work at the same time.
 | `src/look.js` | What a look has to give, checked at the start, and which look the game uses | gameplay-engineer |
 | `src/session-log.js`, `tests/session-measures.mjs` | The log of a session with people, and how its measures are calculated. A new game keeps both as they are | gameplay-engineer |
 | `tests/look-browser.mjs`, `tests/look-measures.mjs` | How a look is read from the canvas, and the limits it has to keep. A new game keeps both as they are and names its textures in `tests/game.mjs` | gameplay-engineer |
-| `src/main.js`, `src/i18n.js`, `vite.config.js`, `public/`, the rest of `tests/` | Game setup, language setup, build, licence texts, tests | gameplay-engineer |
+| `src/main.js`, `src/i18n.js`, `vite.config.js`, `engine/`, `public/`, the rest of `tests/` | Game setup, language setup, build, the engine and how it is built, licence texts, tests. A new game keeps `engine/` as it is | gameplay-engineer |
 | `src/looks/*.js` | One file per look: every colour, the text styles, the two players, the ground of each screen. `index.js` lists them and names the look of the game | game-artist |
 | `src/art.js` | Texts, buttons and marks in the colours of the look, smallest sizes, every other texture | game-artist |
 | `src/sounds.js` | Instruments, each player's own sound, sound effects, music, the volume and the mute state | audio-designer |
@@ -102,7 +105,7 @@ Spark: gather motes, dash through shades, last thirty seconds, alone or with a s
 
 ## What has been checked
 
-By an agent on 2026-12-22, as automated demo QA in headless Chromium: 53 unit tests pass, both builds succeed, and 66 browser checks, 7 session checks, 9 checks of the look `plain` and 11 sound checks pass with no page error, console error or failed request beyond the one error that a session check raises on purpose.
+By an agent on 2026-12-22, as automated demo QA in headless Chromium: 54 unit tests pass, both builds succeed, and 66 browser checks, 8 session checks, 9 checks of the look `plain` and 11 sound checks pass with no page error, console error or failed request beyond the one error that a session check raises on purpose.
 
 - **One file and the session log**: both builds open from their `file://` address. The public one plays a round for two from start to restart with sound, and the key 0 does nothing there. The session build shows no tagline in en, ja and zh-Hans. Its log agrees with the presses of the check: the actions of each player, how the round ended, the key that started the next round, and seven keys held at once. A round started by two fingers is in the log with the place of each finger. After an error inside a game step has stopped the game, the key 0 still saves the log, and the log names the error.
 - **Dashes at the same moment**: Space and Enter pressed together eight times, and two dashes inside one game step three times; the round goes on each time with no sound error.

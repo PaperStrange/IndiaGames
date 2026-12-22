@@ -30,7 +30,7 @@ if [[ "$branch" != "$slug" ]]; then
 fi
 
 cp -R "$root/templates/game-starter" "$destination"
-rm -rf "$destination/node_modules" "$destination/dist" "$destination/dist-session" "$destination/.scratch"
+rm -rf "$destination/node_modules" "$destination/engine/node_modules" "$destination/dist" "$destination/dist-session" "$destination/.scratch"
 
 cat <<NEXT
 Created $destination
