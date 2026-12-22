@@ -2,7 +2,7 @@ import * as Tone from 'tone';
 
 // 全部声音与音乐，用 Tone.js 合成，项目里没有音频文件。
 // 规则代码只调用 playSound(name)。音量单位是 dB。
-// 同一帧里可能触发多次的声音使用 PolySynth。
+// 同一帧里可能触发多次的声音使用 PolySynth；噪声没有 PolySynth，它们通过 triggerNoise 触发。
 const MUSIC = {
   bpm: 112,
   bass: ['C2', null, null, 'C2', null, null, 'G1', null, 'A#1', null, null, 'A#1', null, 'G1', null, null],
@@ -56,6 +56,18 @@ function createInstruments() {
   return { blip, thump, buzz, whoosh, bass, hat };
 }
 
+// NoiseSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
+// 同一时刻的第二次触发顺延 NOISE_START_GAP_SECONDS，听起来仍然是同时
+const NOISE_START_GAP_SECONDS = 0.002;
+const lastNoiseStartSeconds = new WeakMap();
+
+function triggerNoise(noiseSynth, duration, now) {
+  const earliestSeconds = (lastNoiseStartSeconds.get(noiseSynth) ?? -Infinity) + NOISE_START_GAP_SECONDS;
+  const startSeconds = Math.max(now, earliestSeconds);
+  noiseSynth.triggerAttackRelease(duration, startSeconds);
+  lastNoiseStartSeconds.set(noiseSynth, startSeconds);
+}
+
 const SOUNDS = {
   start: (now) => {
     instruments.blip.triggerAttackRelease('C5', '16n', now);
@@ -67,7 +79,7 @@ const SOUNDS = {
     const note = PICKUP_NOTES[Math.min(PICKUP_NOTES.length - 1, combo - 1)];
     instruments.blip.triggerAttackRelease(note, '32n', now);
   },
-  dash: (now) => instruments.whoosh.triggerAttackRelease('16n', now),
+  dash: (now) => triggerNoise(instruments.whoosh, '16n', now),
   smash: (now) => {
     instruments.thump.triggerAttackRelease('C2', '8n', now);
     instruments.blip.triggerAttackRelease('C6', '32n', now);

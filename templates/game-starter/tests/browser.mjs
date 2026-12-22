@@ -461,6 +461,24 @@ async function assertOwnDashKeys(page, target, label) {
   }
 }
 
+// 两个玩家在同一时刻 dash。act 让两个玩家同时 dash 一次；每一次之后两个玩家的 dash 次数都加一，
+// 并且游戏继续产生新的帧、这一局的时钟继续走。page error 由 watch 接住
+async function assertDashesTogether(target, times, label, act) {
+  for (let time = 1; time <= times; time += 1) {
+    await waitForDashReady(target, 0);
+    await waitForDashReady(target, 1);
+    const before = await readRound(target);
+    await act();
+    for (const index of [0, 1]) await waitForDashCount(target, before.state.players[index].dashes + 1, index);
+    await target.waitForFunction(
+      (secondsBefore) => window.game.scene.getScene('play').state.secondsLeft < secondsBefore - 0.1,
+      before.state.secondsLeft,
+      { timeout: 5000 },
+    );
+    assert.equal(await sceneIsActive(target, 'play'), true, `${label}, time ${time}: the round goes on`);
+  }
+}
+
 // 减少动态效果时，记录下来的每一帧都必须没有粒子、没有 tween、player 不缩放，每个效果从出现到消失都停在原处
 function assertStillEffects(frames, label, expectedKinds) {
   const firstSeen = new Map();
@@ -777,6 +795,33 @@ try {
       `with two players, player ${outNumber} is out at ${Math.ceil(outSeen.round.state.secondsLeft)} s left while player ${otherIndex + 1} plays on; the result screen gives ${duoScores.join(' and ')}, the total ${duoResult.total} and "${verdict}" (${duoResult.reason})`,
     );
     await duoPage.close();
+
+    // 两个玩家在同一时刻 dash：真实的按键，以及同一个 game step 里的两次 dash()（Phaser 在 game step 里发送 gamepad 的 down 事件）
+    const togetherPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    watch(togetherPage, 'two players dash together');
+    await togetherPage.goto(`${baseUrl}?seed=7&lang=en`);
+    await waitForScene(togetherPage, 'title');
+    await chooseModeByKey(togetherPage, 'duo');
+    await togetherPage.keyboard.press('Space');
+    await waitForScene(togetherPage, 'play');
+    const keyTimes = 8;
+    await assertDashesTogether(togetherPage, keyTimes, 'Space and Enter together', () =>
+      Promise.all([togetherPage.keyboard.press('Space'), togetherPage.keyboard.press('Enter')]),
+    );
+    const stepTimes = 3;
+    await assertDashesTogether(togetherPage, stepTimes, 'two dashes in one game step', () =>
+      togetherPage.evaluate(() => {
+        const play = window.game.scene.getScene('play');
+        window.game.events.once('step', () => {
+          play.dash(0);
+          play.dash(1);
+        });
+      }),
+    );
+    passed(
+      `both players dash at the same moment ${keyTimes} times by Space and Enter and ${stepTimes} times inside one game step, and the round goes on each time`,
+    );
+    await togetherPage.close();
   }
 
   // ---------- 桌面：游戏嵌入别的页面的 frame，键盘与鼠标 ----------
