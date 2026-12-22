@@ -13,17 +13,22 @@ This file is a plan, and its thresholds are hypotheses until people play. The on
 
 ## Questions for the owner
 
-One line answers all of them, for example `T17 Z V123 B1`.
+One line answers all of them, for example `T17 Z V123 G2 B1`.
 
 | Code | Question | Answers | In force without an answer |
 |---|---|---|---|
 | T | At what hour does the pair sit down, and in which language do they play? | **T** and the hour, then **E** English, **Z** Simplified Chinese or **J** Japanese | 17:00; the language is named on the day |
 | V | Who has said yes? | **V** and the numbers of the visitors, for example `V12` while visitor 3 is missing | nobody yet |
+| G | Do you play a round with a fourth person at hour 7, before the pair comes, as card G-12 of `docs/knowledge/game-design.md` asks? Visitor 4 of `people.md` can be that person and leaves before the pair arrives. | **G1** yes, **G2** no | G2 |
 | B | What stands on the table? | **B1** laptop, **B2** laptop and a USB keyboard, **B3** both and two gamepads | B1 |
+
+**The rule for gate 2.** The theme word, a translation of it or a word of the same meaning counts. The owner judges the words on the cards and can change the rule on the session sheet before the pair comes.
+
+**Weekly stop values**, filled in by the owner on 1 January: the lead's model ______ %, all models ______ %. The owner on 22 December 2026: "Ignore the limit cause I have a full rest, focus on the target: winning the game!"
 
 ## The day
 
-The hours assume the pair at 17:00. For another hour every row moves by the same difference.
+The hours count from the start of the day, and the owner names the start through the hour of the pair. The clock column is an example with a start at 09:00 and the pair at 17:00.
 
 | Clock | Hour | What happens | What exists at its end | The owner |
 |---|---|---|---|---|
@@ -33,18 +38,17 @@ The hours assume the pair at 17:00. For another hour every row moves by the same
 | 12:15 | 3:15 | **Gate 1.** The call to visitor 3: the sentence, said back, then the clip. Directly afterwards the look: the owner sees the game in both prepared looks and answers with a digit. | The answers in exact words. One look, or plain shapes. The accepted words for the theme. | Calls, picks the look, writes the accepted words on the session sheet and sends them to the lead: 15 minutes |
 | 12:30 | 3:30 | One wave (`/jam-wave`) with four rows: rules, figures and look, sounds, texts in three languages. | The wave is integrated, and the full check passes. | Free |
 | 15:00 | 6:00 | The cold play (`/playtest`) by an agent that has only the build and the session sheet. Repairs of what stopped it. | The full check passes on the commit for the pair. | Free |
-| 16:00 | 7:00 | The one file on the laptop. The owner plays a full round in the pair's language and reads the lessons aloud. The standby rule is applied. | The file for the pair and two standby files, opened once each | 30 minutes |
+| 16:00 | 7:00 | The one file on the laptop. The owner plays a full round in the pair's language and reads the lessons aloud. With G1 that round is played with the fourth person: no notes and no talk of defects during it, and afterwards the owner writes down what was said and done. The standby rule is applied. | The file for the pair and two standby files, opened once each | 30 minutes |
 | 17:00 | 8:00 | **Gates 2 and 3.** The pair, in the order of the sheet. | The sheet, the cards, the log, the film | 45 minutes |
 | 17:45 | 8:45 | The owner reads the title and the result screen aloud from two metres. The owner writes the results and five lines of lessons. The log goes to the lead. `/jam-keep`, `/checkpoint`. | Results, measures and lessons in `DESIGN.md`, pushed | 40 minutes |
 
 - **The hour of the pair stays.** Whatever is late, the pair plays at the hour they were given, on the build that the standby rule names.
-- **After a no at gate 4** the engineer builds the verb of the pitch that the owner ranked next. Gate 4 is asked again at 14:15, the call follows it, and the wave is left out. The owner sends visitor 3 a message about the new hour at noon.
+- **After a no at gate 4** the engineer builds the verb of the pitch that the owner ranked next. Gate 4 is asked again at hour 5:15, the call follows it, and the wave is left out. The owner tells visitor 3 the new hour directly after the no.
 - **After a no to the call, or with nobody at the telephone,** gate 1 reads "not tested".
-- **The clip.** Ten silent seconds of scripted play for two on the build of gate 4, as an MP4 file, with the title, the sentence and the theme absent. The lead sends it to the owner at 12:00, and the owner sends it on during the call.
+- **The clip.** Ten silent seconds of scripted play for two on the build of gate 4, as an MP4 file, with the title, the sentence and the theme absent. The lead sends it to the owner at hour 3, and the owner sends it on during the call.
 - **The look.** The pair plays a look when the look reader passes on it: every text is read, the contrast is met, the two players have different outlines. Otherwise the pair plays the plain shapes.
-- **When the pair has given all its answers,** the owner may play one round with one of them, as a player and with no notes, and writes down afterwards what was said and done (card G-12 in `docs/knowledge/game-design.md`).
 
-### The standby rule, applied at 16:00
+### The standby rule, applied at hour 7
 
 The pair plays the newest commit that passes the full check and on which the owner has finished one round on the laptop. Two standby files lie beside it on the laptop, in this order:
 
@@ -57,11 +61,11 @@ When the sample is played, gate 2 reads "not tested", and gate 3 and every measu
 
 ### Limits for the three pitches
 
-The five limits and the five questions stand in [`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md): two people who act on each other, both at once from the opening second, a round of 60 to 90 seconds, one action key each beside steering, the theme word nowhere on the screen. Two people play, so `src/modes.js` offers two players alone. At 15:00 the lead searches `src/locales.js`, `index.html` and the title for the theme word in three languages and for the accepted words on the session sheet, and finds none.
+The five limits and the five questions stand in [`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md): two people who act on each other, both at once from the opening second, a round of 60 to 90 seconds, one action key each beside steering, the theme word nowhere on the screen. Two people play, so `src/modes.js` offers two players alone. At hour 6 the lead searches `src/locales.js`, `index.html` and the title for the theme word in three languages and for the accepted words on the session sheet, and finds none.
 
 ### Usage and checks
 
-- 13 briefs: designer, game master, engineer, producer, four of the wave, the cold play, up to four repairs. Eight of them start in the opening five hours, at 7 percentage points each 56 points of the 5-hour window. Above a reading of 75% no agent starts.
+- 13 briefs: designer, game master, engineer, producer, four of the wave, the cold play, up to four repairs. Eight of them start in the opening five hours, at 7 percentage points each 56 points of the 5-hour window. Above a reading of 75%, or once a weekly figure has reached its stop value, no agent starts.
 - An agent of the wave runs the quick check. The full check belongs to the lead and runs while no agent runs.
 
 ## Drawing the theme
@@ -69,7 +73,7 @@ The five limits and the five questions stand in [`sheets/pitch-table-questions.m
 Seven practice themes remain: *Echo · Thaw · Threshold · Too Many · Unfold · Second Wind · Leftovers*.
 
 1. The day before, the owner writes each theme on a slip of paper of the same size, folds the slips alike and puts them in a bowl.
-2. At 09:00 the owner draws one slip and types the theme to the lead. The draw is final.
+2. At hour 0 the owner draws one slip and types the theme to the lead. The draw is final.
 3. Until then neither the owner nor an agent writes a pitch, a rule or a look for any of the seven.
 4. The owner puts the bowl and the drawn slip away before the pair enters.
 
