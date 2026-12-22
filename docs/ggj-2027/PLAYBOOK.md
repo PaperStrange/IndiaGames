@@ -36,7 +36,7 @@ A gate passes when people do what its row says, and the owner writes the result 
 | 3. Two players at one screen | 10 of the 42 awarded games are played at one shared screen, and two of five audience-voted winners with a known mechanic are two-player games at one computer | Two people finish a round on one laptop with no help. | Two people from outside the team | Hour 20–24 |
 | 4. Small, and finished | A trait the awarded games share: play lasts minutes | A full round, from start to restart, plays by hour 6. | The owner, on a build that passes `npm run check` | Hour 6 |
 | 5. One strength people remember | Sites give awards by category: art, audio, design and theme | Visitors name what stood out, and it is the one strength the owner named in the brief. | Visitors at the booth | Hour 44–45 and the showcase |
-| 6. Ready for the booth | The showcase is where site awards are decided | A visitor starts, learns and restarts with no help, on a build that is full screen, has its sound on and reads from two metres. | A visitor at the booth | Hour 44–45 |
+| 6. Ready for the booth | At three sites of the study (Malta, Antwerp, Shenzhen 凉屋) people play the games at the end and then vote | A visitor starts, learns and restarts with no help, on a build that is full screen, has its sound on and reads from two metres. | A visitor at the booth | Hour 44–45 |
 
 The producer names the gates that are "not tested" or "open" on each clock line, and the owner decides what the remaining hours go to.
 
@@ -55,7 +55,7 @@ Hours count from the theme announcement at the site. Sites in the study announce
 | 24–36 | Content and feel in waves: more situations within the same systems. A response to every action. | Every addition is on the Should list. |
 | 36–42 | **Feature freeze at 36.** Defects, the opening thirty seconds, title, end screen, credits, three languages complete. | The opening explains itself. |
 | 42–44 | `/jam-ship`: review, export, package, captures, description, statement of AI use. The owner uploads and plays the uploaded build in a clean browser. | The uploaded build plays. |
-| 44–45 | Booth set-up: the build on the owner's laptop, full screen, sound on, a restart that needs no explanation. The owner films one visitor playing. | A visitor starts and restarts alone. Gate 6, and the visitors' words for gate 5. |
+| 44–45 | Booth set-up: the build on the owner's laptop, full screen, sound on, a restart that needs no explanation. The owner films one visitor who has agreed to it. | A visitor starts and restarts alone. Gate 6, and the visitors' words for gate 5. |
 | 45–48 | The site's showcase and vote. | |
 
 Sleep is on the schedule. `/jam-night` runs the night list in `WAVES.md`, which holds work the automated checks can judge. The owner reviews all of it in the morning.
@@ -91,7 +91,7 @@ After the jam, `/jam-keep` puts what people did with the build, the team's measu
 ## Working with the agents
 
 - The producer writes each wave card in `WAVES.md`, and the lead launches the rows that run together in one message (`/jam-wave`).
-- The usage reading sets the size of a wave, up to five agents. No brief is launched above 75% of a 5-hour window or once the weekly figure of the lead's model has reached the owner's stop value (`SWARM.md`).
+- The usage reading sets the size of a wave, up to five agents. No brief is launched above 75% of a 5-hour window or once either weekly figure has reached the owner's stop value for it (`SWARM.md`).
 - Each agent gets one task on its own files with an exit test ("`npm run check` passes and the player can now …"). Independent tasks are launched together.
 - The engineer goes ahead of the others on any change to the round's state object, the texture names, the sound names passed to `playSound`, or the text keys passed to `t`. Art, audio and text follow those names.
 - After a parallel round the lead runs `npm run check`, and then the owner plays. An agent's report counts once the check and the owner's hands agree with it.
@@ -107,4 +107,5 @@ After the jam, `/jam-keep` puts what people did with the build, the team's measu
 ## Open, for the owner
 
 - **Which jam site**, on-site or online, and that site's rule on AI tools.
+- **The licence of the jam game**, chosen before the upload (card M-1 in `docs/knowledge/market.md`).
 - **Where the jam game is shown beyond the jam's own page**: an itch.io upload by the owner, a development preview on this project's dashboard, or both.

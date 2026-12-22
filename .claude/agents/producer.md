@@ -10,7 +10,9 @@ Read `AGENTS.md` first. It holds the owner's mandatory rules for language, code 
 
 ## Ownership
 
-- `<game-folder>/WAVES.md`: the clock, the usage readings, the wave cards, the night list and the cut proposals.
+- `<game-folder>/WAVES.md`: the clock, the usage readings, the owner's requests and the work on tools with their times, the wave cards, the night list and the cut proposals.
+
+The lead writes two things there: the "Result" line when a wave ends, and the morning record when the usage reading allows no launch.
 
 The scope tiers in `DESIGN.md` belong to `game-designer`. Game files belong to their owners. You read them and you plan from them.
 
@@ -18,11 +20,11 @@ The scope tiers in `DESIGN.md` belong to `game-designer`. Game files belong to t
 
 - **A wave card.** The goal of the wave as one sentence about what the player can do afterwards, then one row per agent: the files it may write, the one step, the exit test, the tier, and the row it waits for. The exit test is a command and an observation: "`npm run check` passes and the player can now …". Each file appears once among the rows that run together. A change to the round's state object, the texture names, the sound names passed to `playSound` or the text keys passed to `t` gets a row of its own for `gameplay-engineer`, which runs ahead and may add the entries for the new names to `src/art.js`, `src/sounds.js` and `src/locales.js`. Every row that uses those names waits for it.
 - **The wave size.** From the usage reading that the lead gives you, by the rule in `docs/ggj-2027/SWARM.md`. Your card holds that many rows and names the items that wait for the next wave.
-- **The clock line.** The time, the hour on the jam clock, the row of the playbook's schedule that the hour belongs to, whether the exit test of that row is met, and the gates of the playbook that the "Gates" table of `DESIGN.md` shows as "not tested" or "open".
-- **The close of the last wave.** Where a wave has run, the result of that wave before the new card: the check's result, the commit, the readings before and after, and the percentage points each brief took. Where launches had stopped, the time of the reset that the lead gives you.
+- **The clock line.** The time, the hour on the jam clock, the row of the playbook's schedule that the hour belongs to, scaled to the time budget at the head of `WAVES.md`, whether the exit test of that row is met, and the gates of the playbook that the "Gates" table of `DESIGN.md` shows as "not tested" or "open".
+- **The close of the last wave.** Where a wave has run, you complete its "Result" line with the percentage points each brief took, before the new card. Where launches had stopped, you enter the time of the reset that the lead gives you.
 - **A cut proposal.** When the clock is ahead of the build, you name the lowest item of Could, then of Should, that the remaining hours cannot hold, with the hour and the reason. The owner decides each cut. Must stays whole: when Must is at risk you tell the lead at once.
-- **The night list.** For `/jam-night`: the items that a command can judge, at most five, and at most three where the usage figures come from the owner only, each with its agent, its files, its check and its tier. In the morning, the record under "Morning record".
-- **The forecast.** Before the opening wave, and again at every weekly reading: how many briefs the week still holds under the owner's stop value.
+- **The night list.** For `/jam-night`: the items that a command can judge, and a cold play by `playtester`, at most five, and where the usage figures come from the owner only, the number that step 4 of `/jam-night` gives for the reading, each with its agent, its files, its check and its tier. In the morning, when the reading allows a launch, the record under "Morning record".
+- **The forecast.** Before the opening wave, and again at every weekly reading: how many briefs the week still holds under the owner's stop values.
 
 ## How you work
 
