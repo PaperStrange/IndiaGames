@@ -35,8 +35,9 @@ export const PLAYER_TEXTURES = [
 // 画在玩家上面的标记的 texture，没有标记的游戏写 []。动作还不能用的时候按下动作键，被拒绝的标记显示出来
 export const MARK_TEXTURES = ['refused'];
 
-// 场地上其余图形的 texture
-export const THING_TEXTURES = ['mote', 'shade', 'burst'];
+// 场地上其余图形的 texture。FIELD_TEXTURES 是玩家什么也不做时也会出现的图形，burst 只在一个事件之后短暂出现
+export const FIELD_TEXTURES = ['mote', 'shade'];
+export const THING_TEXTURES = [...FIELD_TEXTURES, 'burst'];
 
 // 停在画面上的图标的 texture：生命值、静音控件的两个状态、结算画面停留时间里的圆点。两个玩家时，每个玩家平时的 texture 也是图标
 export const SIGN_TEXTURES = ['heart', 'sound-on', 'sound-off', 'wait-dot'];

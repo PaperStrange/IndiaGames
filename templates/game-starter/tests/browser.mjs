@@ -1634,7 +1634,9 @@ try {
   await waitForScene(touchPage, 'play');
   passed(`${DEFAULT_IS_SOLO ? 'a tap starts' : 'a tap on each side starts'} a round`);
 
+  // 动作键有作用之后才点按静音控件、按住手指，这样它们误触发的动作会留在 actCount 里
   await waitForMuteTexture(touchPage, 'play', 'sound-off');
+  await waitForActReady(touchPage);
   const beforeMuteTap = await readRound(touchPage);
   const playMute = await readControlCenter(touchPage, 'play', 'muteControl');
   await tap(playMute.x, playMute.y);
@@ -1727,7 +1729,8 @@ try {
       `${MODE_CHOICE_OFFERED ? 'a tap on a mode button chooses that mode without starting, ' : ''}a tap on one half alone starts no round for two, and a tap on each half starts it`,
     );
 
-    // 两根手指同时按下：左半边的一根在玩家 1 的左边，右半边的一根在玩家 2 的右边
+    // 动作键有作用之后，两根手指同时按下：左半边的一根在玩家 1 的左边，右半边的一根在玩家 2 的右边
+    for (const index of [0, 1]) await waitForActReady(duoTouchPage, index);
     const beforeTwoFingers = (await readRound(duoTouchPage)).players;
     const leftFinger = { x: 80, y: beforeTwoFingers[0].y, id: 1 };
     const rightFinger = { x: WORLD.width - 80, y: beforeTwoFingers[1].y, id: 2 };

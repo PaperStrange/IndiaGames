@@ -7,11 +7,13 @@ import packageInfo from './package.json' with { type: 'json' };
 // 源码里的 import 'phaser' 读取这个文件，它由 npm run build:engine 从 npm package phaser 生成
 const engineFile = fileURLToPath(new URL('engine/phaser.esm.min.js', import.meta.url));
 
-// 源码所在的 commit，完整的 hash。这个文件夹里有还没有 commit 的改动时，后面加上 '-dirty'
+// 源码所在的 commit，完整的 hash。这个文件夹里有还没有 commit 的改动时，或者 Git 不跟踪这个文件夹时，后面加上 '-dirty'。
+// 在 .gitignore 忽略的文件夹里（例如 .scratch/ 里的一份 copy），git status 什么也不写出来，所以跟踪与改动分开来问
 function readCommit() {
   const git = (...parameters) => execFileSync('git', parameters, { cwd: import.meta.dirname, encoding: 'utf8' }).trim();
-  const isClean = git('status', '--porcelain', '--', '.') === '';
-  return `${git('rev-parse', 'HEAD')}${isClean ? '' : '-dirty'}`;
+  const isTracked = git('ls-files', '--', 'package.json') !== '';
+  const isUnchanged = git('status', '--porcelain', '--', '.') === '';
+  return `${git('rev-parse', 'HEAD')}${isTracked && isUnchanged ? '' : '-dirty'}`;
 }
 
 // 同一份源码有两种 build，每一种的 index.html 都是完整的游戏，双击就能打开：

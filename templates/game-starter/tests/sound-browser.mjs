@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 import { createServer } from 'vite';
 import { resources } from '../src/locales.js';
 import { TUNING } from '../src/tuning.js';
-import { LOUD_SOUNDS, PLAYER_SOUNDS } from './game.mjs';
+import { FIELD_TEXTURES, LOUD_SOUNDS, PLAYER_SOUNDS } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
 import { startRound } from './play.mjs';
 
@@ -113,7 +113,15 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
 
   const screens = {
     title: async () => {},
-    play: () => startRound(page, stepper),
+    // 每一种图形都在场地上的时候才按音量键，这样每一种图形的次序都与音量的那一行比较过
+    play: async () => {
+      await startRound(page, stepper);
+      const showsEach = (textures) => {
+        const shown = window.listFigures().others.map((object) => object.texture.key);
+        return textures.every((texture) => shown.includes(texture));
+      };
+      await stepUntil(`${FIELD_TEXTURES.join(' and ')} are on the field`, TUNING.roundSeconds, showsEach, FIELD_TEXTURES);
+    },
     pause: async () => {
       await page.keyboard.press('KeyP');
       await waitForScene('pause');
