@@ -16,6 +16,9 @@ Kept by `producer`. The lead writes the "Result" line when a wave ends, and the 
 |---|---|---|---|---|---|---|---|
 | 15:10 | 0:00 | The draw | open | 1 to 6 "not tested" | 39% | 40% | 34% |
 | 15:53 | 0:43 | The pick and the round for two in plain shapes (planned from 0:45 to 3:00) | Yes: `npm run check` passed on commit `35dc28c` in 7 min 24 s | 1 to 6 "not tested" | 49% | 40% | 35% |
+| 16:42 | 1:32 | The wave, joined | Yes: `npm run check` passed on commit `ff41954` in 7 min 56 s | 1 to 6 "not tested" | 58% | 41% | 36% |
+| 17:45 | 2:35 | The cold play and three repairs | Yes: `npm run check` passed on commit `6742fce` in 8 min 59 s | 1 to 6 "not tested" | 66% at 17:26, 1% after the reset | 41% | 38% |
+| 17:47 | 2:37 | The one file and its log | Yes: a full round from the file address, and `read:session` read its log | 1 to 6 "not tested" | 1% | 41% | 38% |
 
 Resets (the time of each, from the reading or from the owner): 5-hour window at 17:30 UTC
 
@@ -40,7 +43,7 @@ The four rows start in one message, each in its own clone. The names of the roun
 
 After the four reports the lead brings the commits together and runs `npm run check`. It is the check of the text widths, of the restart by real keys and of the new look with the new texts. The lead then enters the new look, `src/pads.js` and the gamepad buttons in `README.md`; no row writes that file.
 
-Result (the check, the commit, the readings before and after, percentage points per brief):
+Result (the check, the commit, the readings before and after, percentage points per brief): `npm run check` passes on `ff41954` at 16:42 UTC, after one repair of the volume line on the title. The 5-hour window stood at 49% before and 58% after, with every other session counted: at most 2.3 points per brief.
 
 ## Night list
 
