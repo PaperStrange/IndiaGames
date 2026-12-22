@@ -32,7 +32,7 @@ The older prompts mention `/workspace/...` paths, private evidence archives and 
 
 | Branch | Holds |
 |---|---|
-| `main` | The public display, served by GitHub Pages at paperstrange.github.io/IndiaGames: dashboard (`index.html`, `app.js`, `styles.css`, `data/`), versioned playable exports (`development/<game-id>/<version>/`), design studies, project overviews (`projects/`), templates, shared docs. Game source lives on the game branches. |
+| `main` | The public display, the online playable demo site "the Dream Of a Quantum" (the owner's name for it, 22 December 2026), served by GitHub Pages at paperstrange.github.io/IndiaGames: dashboard (`index.html`, `app.js`, `styles.css`, `data/`), versioned playable exports (`development/<game-id>/<version>/`), design studies, project overviews (`projects/`), templates, shared docs. Game source lives on the game branches. |
 | `master` | Release-candidate staging (`release-candidates/<game-id>/<version>/`) and older prototype history. Never merge it wholesale. |
 | `memorable-moments-game` | Small Hours: source in `memorable-moments-game/play/` |
 | `vivid-2.5d-photo-game` | Vivid / Keeper's Frame: `vivid-2.5d-photo-game/play/` (Vite + three.js) |

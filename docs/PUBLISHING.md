@@ -1,6 +1,10 @@
 # GitHub Pages publication
 
-**The hub is live at [paperstrange.github.io/IndiaGames](https://paperstrange.github.io/IndiaGames/), served from `main` / root. The repository owner manually made that Pages switch.** A dashboard deployment is separate from an official game release; the release registry remains empty.
+**The hub, the online playable demo site "the Dream Of a Quantum", is live at [paperstrange.github.io/IndiaGames](https://paperstrange.github.io/IndiaGames/), served from `main` / root. The repository owner manually made that Pages switch.** A dashboard deployment is separate from an official game release; the release registry remains empty.
+
+## The name of the site · December 22
+
+The owner named the online playable demo site "the Dream Of a Quantum" on 22 December 2026. The dashboard shows the name in its title and its header, written as the owner wrote it. The project and the repository are called IndiaGames, and the address stays paperstrange.github.io/IndiaGames. Every published game build, design study, task card and release record keeps its bytes. The pull request from the branch `hub/site-name-2026-12-22` records the independent review and the CI result, and the readback of the deployed files is added there after the merge.
 
 ## Agent team, game starter and jam preparation · December 14
 

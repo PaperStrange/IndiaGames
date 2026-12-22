@@ -14,6 +14,7 @@ const root = resolve(process.env.HUB_ROOT || resolve(dirname(fileURLToPath(impor
 const observedAt = new Date().toISOString();
 const out = resolve(process.env.HUB_EVIDENCE_DIR || join(tmpdir(), 'indiagames-hub-' + observedAt.replaceAll(':', '-')));
 const githubRoot = 'https://github.com/PaperStrange/IndiaGames/';
+const siteName = 'the Dream Of a Quantum';
 const laneIds = ['memorable', 'vivid', 'bell', 'notebook'];
 const gameIds = { memorable: 'small-hours', vivid: 'keepers-frame', bell: 'thirteenth-bell', notebook: 'toms-notebook' };
 const previewVersions = { memorable: '0.4.0', vivid: '0.4.0', bell: '0.5.0', notebook: '0.3.0' };
@@ -298,6 +299,10 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       watch(page, id);
       await page.goto(base + mount, { waitUntil: 'networkidle' });
       await ready(page);
+      assert.ok((await page.title()).startsWith(siteName + ' — '), 'The page title opens with the name of the site');
+      const brand = page.locator('.site-header .brand');
+      assert.equal((await brand.innerText()).split('\n')[0], siteName);
+      assert.equal(await brand.getAttribute('aria-label'), siteName + ' overview');
       assert.equal(await page.locator('#overview-view').isVisible(), true);
       assert.equal(await page.locator('#tasks').isVisible(), false);
       assert.equal(await page.locator('#project-grid .project-card').count(), laneIds.length);
