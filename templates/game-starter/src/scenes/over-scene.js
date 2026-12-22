@@ -26,7 +26,7 @@ export class OverScene extends Phaser.Scene {
     const addLine = (heightFraction, content, size, role) =>
       addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5);
     addLine(0.065, t('title'), 40);
-    addLine(solo ? 0.3 : 0.18, t(result.reason), 84, result.reason === 'caught' ? 'loss' : 'title');
+    addLine(solo ? 0.3 : 0.18, t(result.reason), 76, result.reason === 'caught' ? 'loss' : 'title');
     addLine(solo ? 0.41 : 0.3, t(MODE_LABEL_KEYS[result.mode]), SIZES.smallestText, 'quiet');
     if (solo) {
       addLine(0.5, t('result', result.players[0]), 34);

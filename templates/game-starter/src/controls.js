@@ -139,6 +139,9 @@ export function addVolumeKeys(scene) {
       // 改变音量会解除静音
       scene.game.events.emit(MUTE_CHANGED_EVENT);
       happen(scene, 'volume', { notice: text, words: t('volume', { level, highest: HIGHEST_VOLUME_LEVEL }) });
+      // look 可以让 other 倾斜，倾斜之后底板的一个角超出 x，所以向左移动超出的宽度
+      text.setX(x);
+      text.setX(x - (text.getBounds().right - x));
     });
   }
   // 暂停画面在同一个位置显示它自己的文字
