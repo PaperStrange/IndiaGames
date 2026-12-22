@@ -41,7 +41,11 @@ Edit these by hand:
   $slug/src/locales.js    the "title" text in en, ja and zh-Hans
   $slug/DESIGN.md         the design record
   $slug/README.md         it describes the starter and its sample game; rewrite it for this game
+  $slug/src/bots.js       how a bot plays each player; change it together with the rules
+  $slug/tests/game.mjs    the keys, how the quick check reads a round, the bot of each player; change it together with the rules
 
 Then:
   cd $slug && npm install && npm run check
+After every change:
+  npm run check:quick
 NEXT

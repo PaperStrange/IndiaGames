@@ -9,11 +9,16 @@ Start a game on a branch named after it with `scripts/new-game.sh <slug>`, then 
 ```sh
 npm install
 npm run dev            # http://127.0.0.1:8200/ with live reload
-npm test               # unit tests: rules, locales and language setup
+npm test               # unit tests: rules, bots, locales and language setup
 npm run build          # writes dist/
 npm run test:browser   # plays the build in Chromium with real key, mouse and touch events
-npm run check          # all of the above, in that order
+npm run check          # unit tests, build and browser suite, in that order
+npm run check:quick    # unit tests, build and one round by two bots in stepped time
 ```
+
+`npm run check:quick` is the check to run after every change. Two bots (`src/bots.js`) play a whole round with real keys while the check moves the game forward 1/60 second at a time, so a round takes seconds and its scores stay the same however busy the machine is. It stops when a round cannot start, pause, resume, end or start again, when a player's keys do nothing while the other player holds theirs, when both action keys at the same moment raise an error, and on any page error. `npm run check:quick -- 1 2 3` plays the seeds 1, 2 and 3 and prints their scores; a change that leaves the rules alone leaves the scores alone. Several checkouts can run it at once; one folder holds one build at a time.
+
+The game's own clock moves in these steps: `delta` in `update`, and `this.time` for a delayed call. A tween follows the clock on the wall, so a rule never waits for a tween.
 
 URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable random sequence, `?debug` to draw the physics bodies.
 
@@ -29,7 +34,9 @@ Each file has one owning role, so several agents can work at the same time.
 | `src/modes.js` | The player counts, and which modes the title screen offers | gameplay-engineer |
 | `src/controls.js` | One action per key press, the two players' keys by physical position, touch targets, the mute control | gameplay-engineer |
 | `src/motion.js` | The player's reduced-motion setting, read in this one place | gameplay-engineer |
-| `src/main.js`, `src/i18n.js`, `vite.config.js`, `tests/` | Game setup, language setup, build, tests | gameplay-engineer |
+| `src/bots.js` | The rules by which a bot plays a player, tested in Node | gameplay-engineer |
+| `tests/game.mjs` | What the quick check knows about this game: the keys of each player, how to read a round, the bot of each player. A new game rewrites it | gameplay-engineer |
+| `src/main.js`, `src/i18n.js`, `vite.config.js`, the rest of `tests/` | Game setup, language setup, build, tests | gameplay-engineer |
 | `src/art.js` | Palette, text styles, smallest sizes, every texture | game-artist |
 | `src/sounds.js` | Instruments, sound effects, music, the mute state | audio-designer |
 | `src/locales.js` | All player-facing text in three languages | writer-localizer |
@@ -73,7 +80,7 @@ Spark: gather motes, dash through shades, last thirty seconds, alone or with a s
 
 ## What has been checked
 
-By an agent on 2026-12-22, as automated demo QA in headless Chromium: 22 unit tests pass, the build succeeds, and 60 browser checks pass with no page error, console error or failed request.
+By an agent on 2026-12-22, as automated demo QA in headless Chromium: 30 unit tests pass, the build succeeds, and 60 browser checks pass with no page error, console error or failed request.
 
 - **Dashes at the same moment**: Space and Enter pressed together eight times, and two dashes inside one game step three times; the round goes on each time with no sound error.
 - **Refused dash**: a dash pressed during the cooldown shows the outline and the mark on the player who pressed, and that player looks as usual again after the cooldown, for player 1 and player 2 and with reduced motion. Each refused press in a quick row creates the two oscillators of its sound.
