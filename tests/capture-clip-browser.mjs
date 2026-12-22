@@ -46,8 +46,16 @@ assert.equal(frameHashes.length, CLIP_SECONDS);
 assert.equal(new Set(frameHashes).size, CLIP_SECONDS);
 passed('the ten pictures taken one second apart are all different');
 
-assert.match(recorded.stdout, /Texts on the screen during the clip: \[.*\]/);
-passed(recorded.stdout.trim().split('\n').at(-1));
+const TEXTS_LABEL = 'Texts on the screen during the clip: ';
+const readTexts = ({ stdout }) => JSON.parse(stdout.trim().split('\n').at(-1).slice(TEXTS_LABEL.length));
+assert.ok(readTexts(recorded).length > 0);
+passed(`the texts on the screen are listed: ${readTexts(recorded).join(' | ')}`);
+
+const briefTextPlayer = fileURLToPath(new URL('./brief-text-player.mjs', import.meta.url));
+const briefText = run(join(outputFolder, 'brief-text.mp4'), '--seconds', '2', '--player', briefTextPlayer);
+assert.equal(briefText.status, 0, briefText.stderr);
+assert.ok(readTexts(briefText).includes('BRIEF TEXT'), briefText.stdout);
+passed('a text inside a Layer that shows for 0.2 s of a turn of 1 s is listed');
 
 const bytesBefore = readFileSync(clipPath);
 const again = run(clipPath, ...playerOption);

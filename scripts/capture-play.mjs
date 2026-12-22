@@ -132,16 +132,22 @@ async function startRound(page, offeredModes, mode) {
   await waitForScene(page, 'play');
 }
 
-// 每个正在运行的 scene 里可见的 Text，包括 Container 里面的
-const readVisibleTexts = (page) =>
+// 每画出一帧，就记下正在运行的 scene 里每一条可见的文字；Container 与 Layer 的子对象在它们的 list 里
+const collectTextsOnEveryFrame = (page) =>
   page.evaluate(() => {
     const textsOf = (gameObject) => {
       if (!gameObject.visible || gameObject.alpha === 0) return [];
-      if (gameObject.type === 'Container') return gameObject.list.flatMap(textsOf);
-      return ['Text', 'BitmapText'].includes(gameObject.type) && gameObject.text !== '' ? [gameObject.text] : [];
+      if (Array.isArray(gameObject.list)) return gameObject.list.flatMap(textsOf);
+      return typeof gameObject.text === 'string' && gameObject.text !== '' ? [gameObject.text] : [];
     };
-    return window.game.scene.getScenes(true).flatMap((scene) => scene.children.list.flatMap(textsOf));
+    window.clipTexts = new Set();
+    window.game.events.on('postrender', () => {
+      for (const scene of window.game.scene.getScenes(true)) {
+        for (const text of scene.children.list.flatMap(textsOf)) window.clipTexts.add(text);
+      }
+    });
   });
+const readCollectedTexts = (page) => page.evaluate(() => [...window.clipTexts]);
 
 async function recordClip(gameFolder, buildFolder, clipPath, options) {
   if (!clipPath.endsWith('.mp4')) throw new Error(`the clip is an .mp4 file, received ${clipPath}`);
@@ -152,6 +158,7 @@ async function recordClip(gameFolder, buildFolder, clipPath, options) {
 
   mkdirSync(join(REPOSITORY, '.scratch'), { recursive: true });
   const workFolder = mkdtempSync(join(REPOSITORY, '.scratch', 'capture-clip-'));
+  process.once('exit', () => rmSync(workFolder, { recursive: true }));
   const recordingPath = join(workFolder, 'recording.webm');
 
   const server = await serveBuild(gameFolder, buildFolder);
@@ -162,23 +169,21 @@ async function recordClip(gameFolder, buildFolder, clipPath, options) {
   await startRound(page, offeredModes, mode);
 
   const roundStart = Date.now();
-  const playUntil = async (endSeconds, afterTurn = async () => {}) => {
+  const playUntil = async (endSeconds) => {
     while ((Date.now() - roundStart) / 1000 < endSeconds) {
       await takeTurn(page, mode);
       if (!(await isPlaying(page))) {
         throw new Error(`the round ended after ${((Date.now() - roundStart) / 1000).toFixed(1)} s, before the clip was complete: use a smaller --from or a --player that plays longer`);
       }
-      await afterTurn();
     }
   };
   await playUntil(fromSeconds);
-  const visibleTexts = new Set(await readVisibleTexts(page));
+  await collectTextsOnEveryFrame(page);
   await page.screencast.start({ path: recordingPath, size: VIEWPORT, quality: 100 });
   const recordingStartSeconds = (Date.now() - roundStart) / 1000;
-  await playUntil(recordingStartSeconds + clipSeconds + CLIP_MARGIN_SECONDS, async () => {
-    for (const text of await readVisibleTexts(page)) visibleTexts.add(text);
-  });
+  await playUntil(recordingStartSeconds + clipSeconds + CLIP_MARGIN_SECONDS);
   await page.screencast.stop();
+  const visibleTexts = await readCollectedTexts(page);
   await browser.close();
   await server.close();
 
@@ -190,9 +195,8 @@ async function recordClip(gameFolder, buildFolder, clipPath, options) {
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
     clipPath,
   ]);
-  rmSync(workFolder, { recursive: true });
   console.log(`Clip: ${clipPath} (${clipSeconds} s without sound, mode ${mode}, from second ${recordingStartSeconds.toFixed(1)} of a round played by a script)`);
-  console.log(`Texts on the screen during the clip: ${JSON.stringify([...visibleTexts])}`);
+  console.log(`Texts on the screen during the clip: ${JSON.stringify(visibleTexts)}`);
 }
 
 function readManifest(submissionFolder) {
