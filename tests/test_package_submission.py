@@ -39,6 +39,7 @@ SOURCE_FILES = {
     "package-lock.json": json.dumps(PACKAGE_LOCK_JSON, indent=2) + "\n",
     "page/index.html": "<!doctype html><title>Package test</title>\n",
     "page/assets/main.js": "document.title = 'started';\n",
+    "page/third-party-notices.txt": "This page contains no third-party software.\n",
 }
 
 
@@ -91,7 +92,7 @@ class PackageSubmissionTest(unittest.TestCase):
             for path in export_folder.rglob("*")
             if path.is_file()
         }
-        self.assertEqual(sorted(exported), ["assets/main.js", "index.html"])
+        self.assertEqual(sorted(exported), ["assets/main.js", "index.html", "third-party-notices.txt"])
         self.assertEqual(read_zip(self.submission_folder / f"{PACKAGE_NAME}-build.zip"), exported)
 
         source = read_zip(self.submission_folder / f"{PACKAGE_NAME}-source.zip")
@@ -127,6 +128,14 @@ class PackageSubmissionTest(unittest.TestCase):
         self.commit("Break the check")
         self.assertNotEqual(self.package().returncode, 0)
         self.assertFalse(self.submission_folder.exists())
+
+    def test_an_export_without_third_party_notices_leaves_no_package(self):
+        (self.game_folder / "page" / "third-party-notices.txt").unlink()
+        self.commit("Remove the third-party notices")
+        result = self.package()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("the export has no third-party-notices.txt", result.stderr)
+        self.assertFalse((self.output_root / "submission").exists())
 
     def test_a_failure_after_the_export_leaves_no_package(self):
         # 每个文件都小于 file size limit，两个文件合成的 build zip 超过它：export 成功，zip 失败
