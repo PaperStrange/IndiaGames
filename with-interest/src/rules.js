@@ -4,7 +4,7 @@ export function comboMultiplier(combo, tuning) {
   return Math.min(tuning.combo.maxMultiplier, 1 + Math.floor(combo / tuning.combo.step));
 }
 
-// loan 期间收集的 mote 得分翻倍
+// loan 期间收集的 mote，得分再乘以 tuning.loan.moteScoreMultiplier
 export function pickupScore(combo, onLoan, tuning) {
   const loanMultiplier = onLoan ? tuning.loan.moteScoreMultiplier : 1;
   return tuning.mote.score * comboMultiplier(combo, tuning) * loanMultiplier;

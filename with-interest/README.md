@@ -35,7 +35,7 @@ Each file has one owning role, so several agents can work at the same time.
 
 - **Steering**: arrow keys or WASD, a gamepad stick, or a held finger or mouse button move the player. The player's position decides who lends, because the nearest shade that is not already lending is the one borrowed from.
 - **Borrow**: Space, a quick tap, a second finger or gamepad button A takes a loan from the nearest shade. That shade stops, is drawn as an outline and cannot hurt. One loan runs at a time, and a press during a loan gets a visible and audible refusal.
-- **Loan time**: a loan lasts 2 seconds. During it the player is faster and motes score double, and a timer at the player shows how much is left.
+- **Loan time**: a loan lasts 2 seconds. During it the player is faster and each mote scores one and a half times as much, and a timer at the player shows how much is left.
 - **Interest and marks**: when a loan ends, the lender wakes faster for the rest of the round (its speed rises by 105 per loan, up to a maximum of 530) and wears one more mark.
 - **A shade that takes a life stays**: touching a shade that is not lending costs one of three lives, and that shade remains on the field. The round ends after 45 seconds or with the third lost life.
 - **Focus**: inside another page's frame, the player's first click gives the game keyboard focus. The game itself never calls `window.focus()`.
@@ -57,7 +57,7 @@ By an agent on 2026-12-15, as automated demo QA. Engineering evidence only; it s
 
 - Always borrowing wins outright (score 1000.0 against 603.3). Never-borrow reached second 45 on 3 of 3 seeds, and always-borrow took 16 to 18 loans per round.
 - The clock check passed: a difference of -0.18 to 0.05 s and 59 to 60 fps. The full table with the lives-taken columns is in `DESIGN.md`.
-- Tuning in force: loan time 2 s; interest step (`interestSpeedPerLoan`) 105; lender speed maximum (`shade.maxSpeed`) 530; shade arrivals first at 2 s, then every 2.4 s with a minimum of 0.9 s and a speedup of 0.05; shade base speed 110.
+- Tuning in force: loan time 2 s; mote score during a loan (`moteScoreMultiplier`) × 1.5; interest step (`interestSpeedPerLoan`) 105; lender speed maximum (`shade.maxSpeed`) 530; the first shade at 2 s, then a gap of 2.4 s that shortens by 0.05 s with each second of the round, down to 0.9 s; shade base speed 110.
 
 ## Still open
 
