@@ -97,9 +97,12 @@ Seven practice themes remain: *Echo · Thaw · Threshold · Too Many · Unfold �
 - [ ] Both looks pass the look reader, or the day runs in plain shapes.
 - [ ] The sample for two players is on the laptop as one file.
 - [ ] The owner has one message with the owner's moments of the day.
-- [ ] The lead of the day is a session that is opened from `main` on the morning of 2 January. A session knows the agents and routines that stood on its branch when it was opened, and this one knows all of the day's.
 
 **1 January.** Every session rests and no scheduled task runs, so that the 5-hour window is free when the clock starts. The starter, the sheets and the readings below stay unchanged until the pair has played.
+
+**The morning of 2 January, for the team**
+
+- [ ] The lead of the day is a session opened from `main` that morning. A session knows the agents and routines that stood on its branch when it was opened, and this one knows all of the day's.
 
 ## Measured in the practice run
 
@@ -110,7 +113,7 @@ Agents run hours 0 to 7 once in a clone whose pushes stay on one machine. Placeh
 | Draw to three pitches | 45 | 7, for the game master's check of one pitch; the draw and the three pitches are unmeasured | none |
 | Pick to a full round that passes the full check | 135 | 43 | 14: failed checks 9, places of the starter looked up 5 |
 | Clip and the files for the call | 15 | 1, once `capture-play.mjs` could start a game for two (pull request #64) | none inside the minute |
-| The wave, integrated | 135 | 47 | 9 for the joined game: its full check found the volume line on the title of the new look, and ran again after the repair. Inside the rows, while the others worked: 13, 9.5, 5 and 5, by a browser check that read too late on a busy machine, by command limits and by outlines of the hands that were too alike. Under 1 for a general agent in the place of `producer`. |
+| The wave, integrated | 135 | 47: the wave card 1.5, the four rows 28, the joined game 17 | 9 for the joined game: its full check found the volume line on the title of the new look, and ran again after the repair. Inside the rows, while the others worked: 13, 9.5, 5 and 5, by a browser check that read too late on a busy machine, by command limits and by outlines of the hands that were too alike. Under 1 for a general agent in the place of `producer`. |
 | Cold play and repairs | 75 | 63: cold play 29, three repairs 22, full check 9, handing over 3 | 4.5: one browser check that depended on the speed of the machine |
 | One file and its log | 15 | 1, by a script; the owner's round and the laptop are unmeasured | none |
 
@@ -150,7 +153,7 @@ When a measured row is longer than its plan, hour 0 moves earlier by the differe
 
 ## Afterwards
 
-1. The owner copies the results from the sheet into `DESIGN.md`, by labels only. Paper, cards and film stay with the owner, outside the repository. The log stays under `.scratch/`, and the repository receives its measures.
+1. The owner copies the results from the sheet into `DESIGN.md`, by labels only. Paper, cards and film stay with the owner, outside the repository. The log stays under `.scratch/`, and the repository receives its measures. When a visitor asks for deletion, the owner deletes the film and the log, and the lead deletes its copy of the log on the same day.
 2. The game master turns the owner's words into cards, unchanged. The lead writes the cards on teamwork.
 3. `/jam-keep` puts the session, the measures and the lessons on one sheet, and the owner chooses keep, park or drop. The sheet states that it rests on one session.
 4. With fewer than four gates passed, the producer proposes cuts, and the owner decides each one.

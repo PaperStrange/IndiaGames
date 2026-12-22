@@ -14,7 +14,7 @@ A pitch that breaks a limit is changed before it is shown.
 
 ## Six questions
 
-One line each, written beside the pitch. Q5 also takes the small table below. Cards G-16 and G-18 of `docs/knowledge/game-design.md`, both hypotheses, hold the full tests.
+One line each, written beside the pitch. Q5 also takes the small table below. Cards G-16 and G-18 of `docs/knowledge/game-design.md`, both hypotheses, hold the reasons and the sources. For Q5 the rule under the table below decides: it counts rounds won.
 
 | | Question | A useful answer | The pitch is in doubt when |
 |---|---|---|---|
@@ -37,14 +37,14 @@ One of the three pitches uses one of the owner's rule tricks (`docs/knowledge/pl
 
 ## The nine pitches of the drill, as examples
 
-Read from the text of the team's pitch drill of 22 December 2026 (`jam-readiness-2026-12-22/PITCH-DRILL-2026-12-22.md` on branch `ccr-b5f9f96b-8jmijd`). Evidence class: an agent's reading and agent models. Nobody has played any of the nine.
+Read from the text of the team's pitch drill of 22 December 2026 (`jam-readiness-2026-12-22/PITCH-DRILL-2026-12-22.md` on branch `ccr-b5f9f96b-8jmijd`). The numbers of Same Potato come from the game master's model in the practice run of the same day. Evidence class: an agent's reading and agent models. Nobody has played any of the nine.
 
 | Pitch, theme | Round | Limit it breaks | Question that finds its weak point |
 |---|---|---|---|
 | Barefaced, "Mask" | 60 s | none | Q5: with the pitch's numbers, waiting behind the mask is never beaten |
 | Half a Smile Each, "Mask" | 60 s | none | Q2: each player repairs their own half in silence |
 | Wrong End, "Mask" | 90 s | none | Q5: a wolf that waits and watches the grass bites with certainty |
-| Same Potato, "Bubble" | 75 s | none | Q6: a press changes nothing for up to 47.5 s, 63% of the round, when both press at every chance. Q5 passes: buying cheap and selling dear wins 66.5% of rounds against the best waiting plan. |
+| Same Potato, "Bubble" | 75 s | none | Q6: a press changes nothing for up to 47.5 s, 63% of the round, when both press at every chance. Q5 passes: buying cheap and selling dear wins 66.5% of rounds against the best waiting plan. Its known problem: a player who never presses wins 91.8% of rounds against one who presses at every chance. |
 | All Is Well, "Bubble" | 75 s | none | Q3: the screen shows a spotlight and no bubble |
 | Too Close!, "Bubble" | 60 s | 4: the keys are thirty letters | Q4: two held keys and a poke are three letters at once |
 | Do Sit Down, "Make Me Laugh" | about 105 s | 3; and 2 while one player's eyes are shut | Q1: the cushion shows before a stranger knows to shut the eyes |
