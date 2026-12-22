@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# 为 jam 的上传准备文件：先调用 export-development.sh 得到 development export，再打包。
+# 写出 <output-root>/submission/<game-id>-<version>/，里面有：
+#   <game-id>-<version>-build.zip      export 的全部文件，index.html 与 third-party-notices.txt 在 zip 的最上层
+#   <game-id>-<version>-source.zip     游戏目录在 HEAD 中的文件
+#   <game-id>-<version>.json           export 的 build manifest
+#   SHA256SUMS                         以上三个文件的 sha256
+# 用法: scripts/package-submission.sh <game-folder> <game-id> <output-root>
+#   例: scripts/package-submission.sh ./lantern-on-loan lantern-on-loan .scratch/submission-kit
+set -euo pipefail
+
+scripts_folder="$(cd "$(dirname "$0")" && pwd)"
+usage="usage: scripts/package-submission.sh <game-folder> <game-id> <output-root>"
+source_folder="${1:?$usage}"
+game_id="${2:?$usage}"
+mkdir -p "${3:?$usage}"
+output_root="$(cd "$3" && pwd)"
+
+version="$(git -C "$source_folder" show HEAD:./package.json | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")"
+source_commit="$(git -C "$source_folder" rev-parse HEAD)"
+package_name="$game_id-$version"
+submission_folder="$output_root/submission/$package_name"
+export_folder="$output_root/development/$game_id/$version"
+
+if [[ -e "$submission_folder" ]]; then
+  echo "$submission_folder exists: choose a new output root" >&2
+  exit 1
+fi
+
+"$scripts_folder/export-development.sh" "$source_folder" "$game_id" "$output_root"
+
+# export 运行期间如果有新的 commit，export 与 source archive 会来自不同的 commit
+if [[ "$(git -C "$source_folder" rev-parse HEAD)" != "$source_commit" ]]; then
+  echo "HEAD of $source_folder moved during the export: run the packaging again with a new output root" >&2
+  exit 1
+fi
+
+# jam 要求用一个文本文件写明每个开源部分的 licence，Vite 的 build.license 在 build 时写出它
+if [[ ! -s "$export_folder/third-party-notices.txt" ]]; then
+  echo "the export has no third-party-notices.txt: set build.license.fileName in vite.config.js, commit, and use a new output root" >&2
+  exit 1
+fi
+
+# 四个文件都写好之后才改成最终的名字，因此 submission_folder 存在就表示 package 完整
+mkdir -p "$output_root/submission"
+work_folder="$(mktemp -d "$output_root/submission/.packaging-XXXXXX")"
+trap 'rm -rf "$work_folder"' EXIT
+chmod 755 "$work_folder"
+(cd "$export_folder" && zip -q -X -r "$work_folder/$package_name-build.zip" .)
+git -C "$source_folder" archive --format=zip --prefix="$package_name-source/" \
+  --output="$work_folder/$package_name-source.zip" "$source_commit"
+cp "$output_root/$package_name.json" "$work_folder/"
+(cd "$work_folder" && sha256sum "$package_name-build.zip" "$package_name-source.zip" "$package_name.json" > SHA256SUMS)
+mv "$work_folder" "$submission_folder"
+
+echo "Submission package: $submission_folder"
+echo "The build needs a web server: index.html shows no game when it is opened by a double click."
+echo "The owner uploads and submits."
