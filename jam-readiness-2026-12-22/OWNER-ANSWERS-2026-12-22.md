@@ -61,6 +61,18 @@ The owner, at about 03:05 UTC: "Yes, let agents look at screenshots of trending 
 
 Agents may open screenshots of the trending indie games that a look study names. A picture is looked at on its page, the study names it by that page's address, and no third-party picture enters the repository or a page.
 
+## The jam site and its name in the repository
+
+The owner chose the jam site at 07:58 UTC in the game-jam chat. Asked by the lead whether the repository may name the site, the owner answered at 08:12 UTC: "As for your question, the naming shall go as "the Dream Of a Quantum""
+
+In the repository the jam site is named "the Dream Of a Quantum". Its real name, its city and its address stay out of every file.
+
+## The pick from twelve look samples
+
+The owner, at 08:12 UTC: "I would like to pick 2,3,7,8,9 from twelve jam look provided by the subsession named indiaGames look studio."
+
+The look studio had written down 3, 7 and 11 as the pick it expected, before the owner looked: two of three.
+
 ## What these answers change
 
 - Rehearsal 2 has its date: Saturday 2 January 2027 (`docs/ggj-2027/README.md`, step 5).
