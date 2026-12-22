@@ -612,11 +612,29 @@ async function assertOwnActKeys(page, target, label) {
   for (const [index, key] of ACT_KEYS.entries()) await assertTrade(target, index, `${label}, ${key}`, () => page.keyboard.press(key));
 }
 
+// 从现在起逐帧记下谁的手上出现过没有作用的标记：window.markRecording[玩家编号]。
+// 标记只显示片刻，机器很忙的时候，检查的下一次读取可能在它消失之后才到达页面。再次调用时重新开始，在没有标记的时候调用
+const startMarkRecording = (target) =>
+  target.evaluate(() => {
+    if (window.recordMarks) window.game.events.off('poststep', window.recordMarks);
+    const readMarks = () => window.describeRound().players.map(({ refusal }) => refusal.shows);
+    if (readMarks().includes(true)) throw new Error('a mark of an earlier press still shows');
+    window.markRecording = [false, false];
+    window.recordMarks = () => {
+      readMarks().forEach((shows, index) => {
+        if (shows) window.markRecording[index] = true;
+      });
+    };
+    window.game.events.on('poststep', window.recordMarks);
+  });
+
 // 两个玩家在同一时刻按键。pressTogether 让两个玩家同时按一次；每一次之后 potato 只换手一次，另一次按键得到没有作用的回答，
 // 并且游戏继续产生新的帧、这一局的时钟继续走。page error 由 watch 接住
 async function assertPressesTogether(target, times, label, pressTogether) {
   for (let time = 1; time <= times; time += 1) {
     const name = `${label}, time ${time}`;
+    await waitForGame(target, `${name}: the marks of earlier presses are gone`, () => window.describeRound().players.every(({ refusal }) => !refusal.shows));
+    await startMarkRecording(target);
     await waitForTradeReady(target);
     const before = await readRound(target);
     await pressTogether();
@@ -625,7 +643,7 @@ async function assertPressesTogether(target, times, label, pressTogether) {
     const trades = after.players.map((player, index) => player.actCount - before.players[index].actCount);
     assert.deepEqual(trades.toSorted(), [0, 1], `${name}: two presses make one ${ACT}`);
     const refused = trades.indexOf(0);
-    assert.ok(after.players[refused].refusal.shows, `${name}: the other press shows its mark on the hand of player ${refused + 1}`);
+    await waitForGame(target, `${name}: the other press shows its mark on the hand of player ${refused + 1}`, (index) => window.markRecording[index], refused);
     await waitForGame(
       target,
       `${name}: the round clock goes on`,
@@ -962,6 +980,27 @@ try {
   }
   assert.deepEqual(coinsOf(last), [0, ALL_COINS], 'player 1 has no coins left, and player 2 has them all');
   assert.ok(last.secondsLeft > 0, 'the round ends before the bell');
+
+  // 最后一次成交显示到结束：potato 每一步都靠近买家，到达他的手，按下的手恢复平时的样子，数字与时钟静止
+  const { holder: lastBuyer } = last.potato;
+  assert.equal(last.potato.isFlying, true, 'the round ends while the potato still flies');
+  const flight = [last];
+  while (flight.at(-1).potato.isFlying) {
+    assert.ok(flight.length <= ACT_COOLDOWN_SECONDS * 60 + 1, `the last flight ends within ${ACT_COOLDOWN_SECONDS} s`);
+    await brokeStepper.step();
+    flight.push(await readRound(brokePage));
+  }
+  const distances = flight.map(({ potato, players }) => Math.abs(potato.x - players[lastBuyer].refusal.handX));
+  for (let step = 1; step < distances.length; step += 1) assert.ok(distances[step] < distances[step - 1], `step ${step} of the last flight brings the potato closer to its buyer`);
+  const landed = flight.at(-1);
+  assert.ok(distances.at(-1) < WORLD.width / 2 && distances[0] > WORLD.width / 2, 'the potato leaves the side of the seller and reaches the side of the buyer');
+  assert.deepEqual(landed.players.map(({ texture }) => texture), PLAYER_TEXTURES.map(({ open, holding }, index) => (index === lastBuyer ? holding : open)), 'the buyer holds the potato, and the other hand rests');
+  for (const { secondsLeft, potato, players } of flight) {
+    assert.deepEqual([secondsLeft, potato.price, coinsOf({ players })], [last.secondsLeft, last.potato.price, coinsOf(last)], 'the clock, the price and the purses stand still during the last flight');
+    assert.equal(potato.isBurst, false, 'the potato of the last trade stays whole');
+  }
+  passed(`the last trade is shown to its end: the potato flies ${flight.length - 1} steps to player ${lastBuyer + 1}, who holds it, and the pressed hand rests`);
+
   const silent = await pressAndCountOscillators(brokePage, brokeAudio, ACT_KEYS[0], brokeStepper.step);
   assert.ok(silent.oscillators < silent.presses, `a press after the end plays no sound (${silent.oscillators} oscillators for ${silent.presses} presses)`);
   const afterEnd = await readRound(brokePage);
@@ -1012,6 +1051,61 @@ try {
     `while both players keep pressing their keys, the result stays ${Math.round(nextRoundAt - shownAt)} ms: ${pressesInHold.length} presses during the hold start nothing, and a new press after the prompt starts the next round`,
   );
   await brokePage.close();
+
+  // ---------- 桌面：两个 gamepad，从标题画面到下一局 ----------
+  // window.pressPad 调用每个 scene 回答 gamepad 按钮的函数，见 game.mjs。编号从 0 开始
+  const padPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  await watch(padPage, 'two gamepads');
+  const padStepper = await openStepped(padPage, `${baseUrl}?seed=7&lang=en`);
+  const pressPad = async (sceneKey, padIndex, buttonIndex) => {
+    await padPage.evaluate((press) => window.pressPad(...press), [sceneKey, padIndex, buttonIndex]);
+    await padStepper.step(3);
+  };
+  // 不属于任何玩家的按下：gamepad 1 与 2 的 B 与 START，第三个 gamepad 的 A
+  const pressStrangePads = async (sceneKey) => {
+    for (const [padIndex, buttonIndex] of [[0, 1], [1, 1], [0, 9], [2, 0]]) await pressPad(sceneKey, padIndex, buttonIndex);
+    assert.equal(await sceneIsActive(padPage, sceneKey), true, `the ${sceneKey} screen stays after the presses that belong to nobody`);
+  };
+
+  await pressStrangePads('title');
+  assert.deepEqual((await readSeats(padPage)).ready, [false, false], 'a wrong button and a third gamepad make no player ready');
+  await pressPad('title', 1, 0);
+  assert.deepEqual((await readSeats(padPage)).ready, [false, true], 'button A of gamepad 2 belongs to player 2');
+  await pressPad('title', 0, 0);
+  await padStepper.waitForScene('play');
+  await startRoundRecording(padPage);
+
+  const readPresses = async () => (await readRound(padPage)).players.map(({ pressCount }) => pressCount);
+  await pressStrangePads('play');
+  assert.deepEqual(await readPresses(), [0, 0], 'a wrong button and a third gamepad are no press of a player');
+  for (const index of ACT_KEYS.keys()) {
+    await padStepper.stepUntil('the potato is in a hand', 3, (growth) => window.canTradeUntil(growth), PRESS_GROWTH);
+    const before = await readRound(padPage);
+    await pressPad('play', index, 0);
+    const after = await readRound(padPage);
+    assert.equal(after.potato.holder, 1 - before.potato.holder, `button A of gamepad ${index + 1} moves the potato`);
+    assert.deepEqual(after.players.map(({ actCount }, player) => actCount - before.players[player].actCount), index === 0 ? [1, 0] : [0, 1], `button A of gamepad ${index + 1} ${ACTS} for player ${index + 1} alone`);
+  }
+
+  for (const index of ACT_KEYS.keys()) {
+    await padPage.keyboard.press('KeyP');
+    await padStepper.waitForScene('pause');
+    const pressesInPause = await readPresses();
+    await pressStrangePads('pause');
+    await pressPad('pause', index, 0);
+    await padStepper.waitForScene('play');
+    assert.deepEqual(await readPresses(), pressesInPause, 'the press that resumes the round is no press of a player');
+  }
+
+  await padStepper.stepUntil('the result screen shows', LONGEST_ROUND_SECONDS, () => window.game.scene.isActive('over'));
+  assertRoundPicture(await readRoundRecording(padPage), 'two gamepads', 'pad');
+  await padStepper.step(Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60));
+  await pressStrangePads('over');
+  await pressPad('over', 1, 0);
+  await padStepper.waitForScene('play');
+  assert.deepEqual(coinsOf(await readRound(padPage)), ACT_KEYS.map(() => TUNING.player.coins), 'the next round starts with full purses');
+  passed('button A of gamepads 1 and 2 starts, trades, resumes and restarts, each for its own player; button B, START and a third gamepad change nothing on any screen (the reading of a physical gamepad is open)');
+  await padPage.close();
 
   // ---------- 桌面：两个玩家在同一时刻按键 ----------
   // 真实的按键，以及同一个 game step 里的两次 performAct()（Phaser 在 game step 里发送 gamepad 的 down 事件）
