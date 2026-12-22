@@ -19,7 +19,7 @@ globalgamejam.org refuses automated requests, so no agent has seen the jam's for
 
 | Field | Status | Filled by | Value |
 |---|---|---|---|
-| Jam site | owner to confirm | owner | |
+| Jam site | owner to confirm | owner | The Dream Of a Quantum. This repository uses that name; the owner enters the site's name in the form. |
 | Team name and members, as they shall appear in public | owner to confirm | owner | |
 | Name of the game | owner to confirm | team | |
 | Description: the one sentence, how the theme is the rule, the number of players, the keys for player 1 and player 2, gamepads, touch | owner to confirm | team | |
@@ -39,7 +39,7 @@ globalgamejam.org refuses automated requests, so no agent has seen the jam's for
 | Statement of AI use (`ai-statement.md`), in the description where the form has no text field for it | owner to confirm | team drafts, owner approves | |
 | Credits: people, libraries with licences, third-party items with source and licence | owner to confirm | team | |
 
-**The play link** is the development preview of this version: `https://paperstrange.github.io/IndiaGames/development/<game-id>/<version>/`. `/jam-ship` prepares it, the owner merges it before the owner's site opens its uploads, and the page is read back and played before the link goes into the form.
+**The play link** is the development preview of this version: `https://paperstrange.github.io/IndiaGames/development/<game-id>/<version>/`. `/jam-ship` prepares it, the owner merges it before the Dream Of a Quantum opens its uploads, and the page is read back and played before the link goes into the form.
 
 **The diversifiers.** The jam announces its list in January 2027 (owner to confirm). The owner pastes the list here, and in the opening hour the game master marks which ones each pitch meets with no extra work. The owner chooses up to four for the finished game.
 

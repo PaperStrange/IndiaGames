@@ -19,7 +19,7 @@ This file is an outline. Its hours become a plan once the owner has given the da
 | U | Where is the filling of a form practised? | **U1**: the play link, and a draft page on itch.io that only you can open (proposed: you fill in a form and upload once before the jam). You create the account and upload. **U2**: the play link alone. With both, the game becomes public at its play link when you merge its preview. |
 | C | Which licence does the game carry? | Your choice, after reading the policies page of globalgamejam.org. |
 | B | What stands on the table? | **B1** laptop alone, **B2** laptop with a monitor, with its size in inches |
-| S | What shows the demo? | **S1**: a television or a projector (proposed: the owner's site shows the games on a large screen). **S2**: the screen of the booth, with the audience at the far end of the room. |
+| S | What shows the demo? | **S1**: a television or a projector (proposed: the Dream Of a Quantum, your jam site, shows the games on a large screen). **S2**: the screen of the booth, with the audience at the far end of the room. |
 
 ## The hours
 
@@ -40,7 +40,7 @@ One jam hour becomes 30 minutes. The night takes eight of the 24 hours, and the 
 
 ## The two forms of showing the game
 
-**The demo is the main form.** At the owner's site the games are shown on a large screen before an audience, and the awards follow. The booth is the second form, for people who play before and after.
+**The demo is the main form.** At the Dream Of a Quantum the games are shown on a large screen before an audience, and the awards follow. The booth is the second form, for people who play before and after.
 
 | | Demo | Booth |
 |---|---|---|
@@ -51,7 +51,7 @@ One jam hour becomes 30 minutes. The night takes eight of the 24 hours, and the 
 
 **The card of the demo** has four parts: the one sentence, the call for two volunteers who play one round, the name of the game, and one sentence on the team of one person and AI agents. The owner writes the words, on the demo page of `sheets/gates-5-and-6.md`. The round starts from the title screen, and it ends on a result screen that shows the name of the game.
 
-Two answers of the site are open, and the owner asks for them: who decides the awards and by what, and which hours count as a team's working time.
+Two answers of the Dream Of a Quantum are open, and the owner asks for them: who decides the awards and by what, and which hours count as a team's working time.
 
 ## Gates 1 to 4
 
@@ -80,7 +80,7 @@ node scripts/capture-play.mjs play <game-folder> .scratch/submission-kit/submiss
 
 ## The play link
 
-The game is a browser game, so the form takes a link where it plays (owner to confirm). The link is the development preview on the project's Pages address, `https://paperstrange.github.io/IndiaGames/development/<game-id>/<version>/`. `/jam-ship` prepares it as a pull request, the owner merges, and the page is read back and played. At the jam all of this happens before the owner's site opens its uploads. A later change takes a new version and a new link, so the link goes into the form last.
+The game is a browser game, so the form takes a link where it plays (owner to confirm). The link is the development preview on the project's Pages address, `https://paperstrange.github.io/IndiaGames/development/<game-id>/<version>/`. `/jam-ship` prepares it as a pull request, the owner merges, and the page is read back and played. At the jam all of this happens before the Dream Of a Quantum opens its uploads. A later change takes a new version and a new link, so the link goes into the form last.
 
 ## The diversifiers
 
