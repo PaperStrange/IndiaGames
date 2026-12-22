@@ -54,5 +54,5 @@ cp "$output_root/$package_name.json" "$work_folder/"
 mv "$work_folder" "$submission_folder"
 
 echo "Submission package: $submission_folder"
-echo "The build needs a web server: index.html shows no game when it is opened by a double click."
+echo "index.html of a one-file build opens by a double click. A build with scripts in separate files needs a web server."
 echo "The owner uploads and submits."
