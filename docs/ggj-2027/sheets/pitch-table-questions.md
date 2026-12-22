@@ -12,9 +12,9 @@ A pitch that breaks a limit is changed before it is shown.
 4. Each player has one action key beside steering.
 5. The theme word stands nowhere on the screen, in none of the three languages, and neither does a word with the same meaning.
 
-## Five questions
+## Six questions
 
-One line each, written beside the pitch.
+One line each, written beside the pitch. Q5 also takes the small table below. Cards G-16 and G-18 of `docs/knowledge/game-design.md`, both hypotheses, arrive with pull request 56 and hold the full tests.
 
 | | Question | A useful answer | The pitch is in doubt when |
 |---|---|---|---|
@@ -22,7 +22,16 @@ One line each, written beside the pitch.
 | Q2 | What does one player do to the other within 15 seconds, and what does the other one shout? | An act and the words of the shout | Nobody has a reason to shout |
 | Q3 | Which picture shows the theme? | One thing on the screen whose behaviour is the theme | The link needs a sentence from the maker |
 | Q4 | How many keys does each person hold at once? | At most two for steering and one for the action | A key has to stay down while three others are pressed |
-| Q5 | What happens beside a player who does nothing? | The active player wins, or both see at once that two are needed | Waiting wins |
+| Q5 | Which act beats a rival who waits (card G-16)? | The name of the act, and the seconds of the round in which it exists | Waiting wins, or the act exists in the last moments only |
+| Q6 | For how many seconds of the round does a press change nothing, in the worst case of each player (card G-18)? | The seconds, their share of the round, and the second at which the key works again | A player who is out stays out until the round ends |
+
+**The table for Q5.** The game master writes the score of one round for each pair of plans. "Act" plays as the pitch intends. "Wait" presses nothing, or only holds the key, and answers after the other player has acted. "Stay behind" keeps one step behind until the last help. The pitch passes when an act scores more than a waiting rival, and when two players who both wait score less together than two who act.
+
+| Score of the row against the column | Act | Wait | Stay behind |
+|---|---|---|---|
+| Act | | | |
+| Wait | | | |
+| Stay behind | | | |
 
 One of the three pitches uses one of the owner's rule tricks (`docs/knowledge/play-notes.md`). For a rule with a price, the highest and the lowest value of both sides are compared before any code is written (card G-6 in `docs/knowledge/game-design.md`).
 
