@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
@@ -5,6 +6,13 @@ import packageInfo from './package.json' with { type: 'json' };
 
 // 源码里的 import 'phaser' 读取这个文件，它由 npm run build:engine 从 npm package phaser 生成
 const engineFile = fileURLToPath(new URL('engine/phaser.esm.min.js', import.meta.url));
+
+// 源码所在的 commit，完整的 hash。这个文件夹里有还没有 commit 的改动时，后面加上 '-dirty'
+function readCommit() {
+  const git = (...parameters) => execFileSync('git', parameters, { cwd: import.meta.dirname, encoding: 'utf8' }).trim();
+  const isClean = git('status', '--porcelain', '--', '.') === '';
+  return `${git('rev-parse', 'HEAD')}${isClean ? '' : '-dirty'}`;
+}
 
 // 同一份源码有两种 build，每一种的 index.html 都是完整的游戏，双击就能打开：
 //   vite build                 写到 dist/，公开的版本
@@ -20,6 +28,8 @@ export default defineConfig(({ mode }) => {
       __GAME_ID__: JSON.stringify(packageInfo.name),
       __GAME_VERSION__: JSON.stringify(packageInfo.version),
       __SESSION_BUILD__: JSON.stringify(isSessionBuild),
+      // 只有 session build 写出 commit，所以公开的 build 在没有 Git 的文件夹里也能运行，例如解压出来的源码
+      __GAME_COMMIT__: JSON.stringify(isSessionBuild ? readCommit() : null),
     },
     build: {
       outDir: isSessionBuild ? 'dist-session' : 'dist',

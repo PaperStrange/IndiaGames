@@ -34,6 +34,13 @@ async function saveSession(page) {
   return { file, session: JSON.parse(readFileSync(file, 'utf8')) };
 }
 
+// 记录里的 commit 是这个 checkout 的历史里的一个 commit。检查进行的时候可以有新的 commit，所以它不一定是最新的一个
+function assertCommit(commit) {
+  assert.match(commit, /^[0-9a-f]{40}(-dirty)?$/);
+  // 不在历史里的时候，这条命令以错误结束
+  execFileSync('git', ['merge-base', '--is-ancestor', commit.slice(0, 40), 'HEAD'], { cwd: import.meta.dirname });
+}
+
 // ---------- 许可文字 ----------
 // 发给玩家的文件夹里带着 build 包含的每一个 package 的许可文字，dependencies 里的全部 package 都写在里面。
 // phaser-parts-licenses.txt 写出 Phaser 的许可文字与 Phaser 的文件里别的作者。这里读出 npm package 的文件里以 "Copyright (c)" 或 "@copyright" 开头的每一行，
@@ -84,13 +91,20 @@ try {
   for (const lang of LOCALES) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     await watch(page, `dist-session ${lang}`);
-    await openStepped(page, builtFileUrl('dist-session', { lang }));
+    const { stepUntil } = await openStepped(page, builtFileUrl('dist-session', { lang }));
     const texts = await readTitleTexts(page);
     assert.ok(texts.includes(resources[lang].translation.title), `${lang}: the title shows`);
     assert.ok(!texts.includes(resources[lang].translation.tagline), `${lang}: the session build shows no tagline`);
+
+    // 按 L 换成下一种语言，两种语言都在记录里
+    const nextLang = LOCALES[(LOCALES.indexOf(lang) + 1) % LOCALES.length];
+    await page.keyboard.press('KeyL');
+    await stepUntil(`the page switches to ${nextLang}`, 1, (locale) => document.documentElement.lang === locale, nextLang);
+    const { languages } = readMeasures((await saveSession(page)).session);
+    assert.deepEqual(languages.map(({ locale }) => locale), [lang, nextLang], `${lang}: the log holds the language at the start and the one chosen by L`);
     await page.close();
   }
-  passed(`the title screen of the session build shows the title and no tagline in ${LOCALES.join(', ')}`);
+  passed(`the title screen of the session build shows the title and no tagline in ${LOCALES.join(', ')}, and the log holds the language at the start and after a press of L`);
 
   // ---------- session build：一局，结算，再一局，然后保存 ----------
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
@@ -132,6 +146,8 @@ try {
   const [firstRound, secondRound] = measures.rounds;
   assert.equal(session.game, packageInfo.name);
   assert.equal(session.version, packageInfo.version);
+  assertCommit(session.commit);
+  assert.deepEqual(measures.languages.map(({ locale }) => locale), ['en'], 'the log holds the language of the session');
   assert.ok(measures.secondsToStart > 0, 'M1: the seconds from the title to the first round');
   assert.equal(measures.rounds.length, 2, 'the log holds two rounds');
   assert.equal(firstRound.mode, CHECKED_MODE);
@@ -151,11 +167,11 @@ try {
 
   const printed = execFileSync(process.execPath, [fileURLToPath(new URL('read-session-log.mjs', import.meta.url)), file], { encoding: 'utf8' });
   assert.equal(printed.trimEnd(), describeMeasures(session).join('\n'));
-  for (const start of ['M1 ', 'M2 ', 'M3 ', 'M4 ', 'M5 ', 'M6 ', 'M11', 'M12', 'page errors']) {
+  for (const start of ['session of ', 'language: en', 'M1 ', 'M2 ', 'M3 ', 'M4 ', 'M5 ', 'M6 ', 'M11', 'M12', 'page errors']) {
     assert.ok(printed.split('\n').some((line) => line.startsWith(start)), `the reader prints ${start.trim()}`);
   }
-  passed('npm run read:session prints M1 to M6, M11, M12 and the page errors:');
-  for (const line of printed.split('\n').filter((text) => /^(M\d|page)/.test(text))) console.log(`       ${line}`);
+  passed('npm run read:session prints the build with its commit, the language, M1 to M6, M11, M12 and the page errors:');
+  for (const line of printed.split('\n').filter((text) => /^(session|language|M\d|page)/.test(text))) console.log(`       ${line}`);
   await page.close();
 
   // ---------- session build：每个玩家用手指开始一局 ----------

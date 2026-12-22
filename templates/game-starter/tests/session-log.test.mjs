@@ -10,11 +10,13 @@ const KEY_OWNERS = {
   ],
 };
 
-// 每一项写成 [毫秒, type, 其他内容]
-function createSession(savedAtMilliseconds, lines) {
+// 每一项写成 [毫秒, type, 其他内容]。页面打开时的语言是第一项
+function createSession(savedAtMilliseconds, laterLines) {
+  const lines = [[0, 'language', { locale: 'en' }], ...laterLines];
   return {
     game: 'a-game',
     version: '0.1.0',
+    commit: '0123456789abcdef0123456789abcdef01234567',
     openedAt: '2027-01-02T10:00:00.000Z',
     browser: 'a browser',
     savedAtMilliseconds,
@@ -143,6 +145,13 @@ test('an unfinished round and a page error are named, with the last ten seconds 
   assert.ok(lines.includes('page errors: Uncaught Error: broken at 21.0 s'));
   assert.ok(lines.includes('  21.0 s error {"message":"Uncaught Error: broken"}'));
   assert.ok(!lines.some((line) => line.includes('5.0 s keydown')), 'earlier entries are left out');
+});
+
+test('the build with its commit and each language are named first', () => {
+  const build = 'session of a-game 0.1.0, commit 0123456789abcdef0123456789abcdef01234567';
+  assert.deepEqual(describeMeasures(createSession(5000, [])).slice(0, 3), [build, 'opened 2027-01-02T10:00:00.000Z, saved after 5.0 s', 'language: en']);
+  const switched = createSession(9000, [enter(500, 'title'), [2000, 'language', { locale: 'ja' }], [3500, 'language', { locale: 'zh-Hans' }]]);
+  assert.equal(describeMeasures(switched)[2], 'language: en, ja from 2.0 s, zh-Hans from 3.5 s');
 });
 
 test('a session without a round is read as well', () => {
