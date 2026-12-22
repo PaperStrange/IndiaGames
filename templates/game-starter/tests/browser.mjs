@@ -231,6 +231,16 @@ const waitForDashReady = (target, playerIndex = 0) =>
     playerIndex,
   );
 
+// 按住方向键、手指或鼠标按钮之后，等到玩家从 startX 出发移动了超过 SMALLEST_TRAVEL。side 是 1（向右）或 -1（向左）
+const SMALLEST_TRAVEL = 40;
+const waitForTravel = (target, label, startX, side = 1, playerIndex = 0) =>
+  waitForGame(
+    target,
+    `${label}: player ${playerIndex + 1} moves more than ${SMALLEST_TRAVEL} world px`,
+    ([from, direction, index, travel]) => (window.game.scene.getScene('play').playerSprites[index].x - from) * direction > travel,
+    [startX, side, playerIndex, SMALLEST_TRAVEL],
+  );
+
 // 静音控件显示的 texture：sound-on 或 sound-off
 const readMuteTexture = (target, sceneKey) =>
   target.evaluate((key) => window.game.scene.getScene(key).muteControl.texture.key, sceneKey);
@@ -674,21 +684,27 @@ function assertOutSign(frames, label) {
   }
 }
 
-// 逐帧记录每个玩家的位置，持续 milliseconds 毫秒；安装完成之后返回，用 finishMotionRecording 取回记录
+// 逐帧记录每个玩家的位置，持续 milliseconds 毫秒，并且至少记录 SMALLEST_RECORDING 帧；
+// 安装完成之后返回，用 finishMotionRecording 取回记录
+const SMALLEST_RECORDING = 10;
 const startMotionRecording = (target, milliseconds) =>
-  target.evaluate((duration) => {
-    window.motionRecording = new Promise((resolve) => {
-      const scene = window.game.scene.getScene('play');
-      const stopAt = performance.now() + duration;
+  target.evaluate(
+    ([duration, smallestCount]) => {
       const frames = [];
-      const step = () => {
-        frames.push(scene.playerSprites.map((sprite) => ({ x: sprite.x, y: sprite.y })));
-        if (performance.now() >= stopAt) resolve(frames);
-        else requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-  }, milliseconds);
+      window.motionFrames = frames;
+      window.motionRecording = new Promise((resolve) => {
+        const scene = window.game.scene.getScene('play');
+        const stopAt = performance.now() + duration;
+        const step = () => {
+          frames.push(scene.playerSprites.map((sprite) => ({ x: sprite.x, y: sprite.y })));
+          if (performance.now() >= stopAt && frames.length >= smallestCount) resolve(frames);
+          else requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    },
+    [milliseconds, SMALLEST_RECORDING],
+  );
 
 const finishMotionRecording = (target) => target.evaluate(() => window.motionRecording);
 
@@ -711,11 +727,12 @@ function movedTogetherMostly(count, frames) {
   return count >= 2 && count >= (frames.length - 1) / 2;
 }
 
-// 按住 keys 里的全部按键 milliseconds 毫秒，返回这段时间的逐帧记录
+// 按住 keys 里的全部按键 milliseconds 毫秒，并且至少按到 SMALLEST_RECORDING 帧记录完成，返回这段时间的逐帧记录
 async function holdKeysAndRecord(page, target, keys, milliseconds) {
   await startMotionRecording(target, milliseconds + 100);
   for (const key of keys) await page.keyboard.down(key);
   await page.waitForTimeout(milliseconds);
+  await waitForGame(target, `${SMALLEST_RECORDING} frames are recorded`, (count) => window.motionFrames.length >= count, SMALLEST_RECORDING);
   for (const key of keys) await page.keyboard.up(key);
   return finishMotionRecording(target);
 }
@@ -937,9 +954,10 @@ try {
   const beforeMove = await readRound(page);
   await page.keyboard.down(PLAYER_ONE_KEYS.right);
   await page.waitForTimeout(400);
+  await waitForTravel(page, `holding ${PLAYER_ONE_KEYS.right}`, beforeMove.player.x);
   await page.keyboard.up(PLAYER_ONE_KEYS.right);
   const afterMove = await readRound(page);
-  assert.ok(afterMove.player.x > beforeMove.player.x + 40, `holding ${PLAYER_ONE_KEYS.right} moves player 1 right`);
+  assert.ok(afterMove.player.x > beforeMove.player.x + SMALLEST_TRAVEL, `holding ${PLAYER_ONE_KEYS.right} moves player 1 right`);
   passed(`holding ${PLAYER_ONE_KEYS.right} moves player 1 right`);
 
   await startEffectRecording(page, 'dashes', 300);
@@ -1249,10 +1267,11 @@ try {
     const beforeKey = await readRound(frame);
     await host.keyboard.down(PLAYER_ONE_KEYS.right);
     await host.waitForTimeout(400);
+    await waitForTravel(frame, `${variant} frame, holding ${PLAYER_ONE_KEYS.right}`, beforeKey.player.x);
     await host.keyboard.up(PLAYER_ONE_KEYS.right);
     const afterKey = await readRound(frame);
     const keyTravel = Math.round(afterKey.player.x - beforeKey.player.x);
-    assert.ok(keyTravel > 40, `${variant} frame: holding ${PLAYER_ONE_KEYS.right} moves player 1 right (moved ${keyTravel})`);
+    assert.ok(keyTravel > SMALLEST_TRAVEL, `${variant} frame: holding ${PLAYER_ONE_KEYS.right} moves player 1 right (moved ${keyTravel})`);
     await host.keyboard.press('Space');
     await waitForDashCount(frame, afterKey.state.players[0].dashes + 1);
     passed(
@@ -1267,9 +1286,10 @@ try {
     await host.mouse.move(steerPoint.x, steerPoint.y);
     await host.mouse.down();
     await host.waitForTimeout(600);
+    await waitForTravel(frame, `${variant} frame, a held mouse button`, beforeSteer.player.x, steerSide);
     const afterSteer = await readRound(frame);
     const steerTravel = Math.round((afterSteer.player.x - beforeSteer.player.x) * steerSide);
-    assert.ok(steerTravel > 40, `${variant} frame: a held mouse button steers the player toward the pointer (moved ${steerTravel})`);
+    assert.ok(steerTravel > SMALLEST_TRAVEL, `${variant} frame: a held mouse button steers the player toward the pointer (moved ${steerTravel})`);
     const dragEnd = toPagePoint(canvasBox, pointerBeside(steerX, 80).x, beforeSteer.player.y + 60);
     await host.mouse.move(dragEnd.x, dragEnd.y, { steps: 8 });
     assert.equal(await readSelectedText(frame), '', `${variant} frame: a drag selects no text in the game`);
@@ -1346,10 +1366,11 @@ try {
     const finger = pointerBeside(afterKey.player.x, 300);
     await touch.fingers('touchStart', [{ x: finger.x, y: afterKey.player.y, id: 1 }]);
     await host.waitForTimeout(600);
+    await waitForTravel(frame, `${variant} frame, a held finger`, afterKey.player.x, finger.side);
     const afterFinger = await readRound(frame);
     await touch.fingers('touchEnd', []);
     const fingerTravel = Math.round((afterFinger.player.x - afterKey.player.x) * finger.side);
-    assert.ok(fingerTravel > 40, `${variant} frame: a held finger steers player 1 toward it (moved ${fingerTravel})`);
+    assert.ok(fingerTravel > SMALLEST_TRAVEL, `${variant} frame: a held finger steers player 1 toward it (moved ${fingerTravel})`);
     passed(
       `in a ${variant} frame on a touch screen a tap starts the round and a held finger steers (${fingerTravel} world px); measured after the tap: keyboard focus ${hasFocusAfterTap}, ${PLAYER_ONE_KEYS.right} moves player 1 ${keyTravel} world px`,
     );
@@ -1548,25 +1569,23 @@ try {
   const steerFinger = { x: steerPlace.x, y: beforeSteer.player.y, id: 1 };
   await fingers('touchStart', [steerFinger]);
   await touchPage.waitForTimeout(600);
+  await waitForTravel(touchPage, 'a held finger', beforeSteer.player.x, steerPlace.side);
   const afterSteer = await readRound(touchPage);
-  assert.ok((afterSteer.player.x - beforeSteer.player.x) * steerPlace.side > 40, 'a held finger steers player 1 toward it');
+  assert.ok((afterSteer.player.x - beforeSteer.player.x) * steerPlace.side > SMALLEST_TRAVEL, 'a held finger steers player 1 toward it');
   assert.equal(afterSteer.state.players[0].dashes, beforeSteer.state.players[0].dashes, 'a held finger does not dash');
   passed('a held finger steers without dashing');
 
   await fingers('touchStart', [steerFinger, { x: 200, y: 500, id: 2 }]);
-  await touchPage.waitForTimeout(150);
-  const afterSecondFinger = await readRound(touchPage);
-  assert.equal(afterSecondFinger.state.players[0].dashes, afterSteer.state.players[0].dashes + 1, 'a second finger dashes');
+  await waitForDashCount(touchPage, afterSteer.state.players[0].dashes + 1);
   await fingers('touchEnd', []);
   passed('a second finger dashes while the first one steers');
 
-  await touchPage.waitForTimeout((TUNING.dash.cooldownSeconds + 0.2) * 1000);
+  await waitForDashReady(touchPage);
   const beforeTap = await readRound(touchPage);
+  assert.equal(beforeTap.state.players[0].dashes, afterSteer.state.players[0].dashes + 1, 'a second finger dashes once');
   // tap 的位置在玩家 1 的区域里，朝区域中心的一侧
   await tap(pointerBeside(beforeTap.player.x, 200).x, beforeTap.player.y);
-  await touchPage.waitForTimeout(150);
-  const afterTap = await readRound(touchPage);
-  assert.equal(afterTap.state.players[0].dashes, beforeTap.state.players[0].dashes + 1, 'a quick tap dashes');
+  await waitForDashCount(touchPage, beforeTap.state.players[0].dashes + 1);
   passed('a quick tap dashes');
 
   const pauseControl = await readControlCenter(touchPage, 'play', 'pauseControl');
@@ -1630,11 +1649,13 @@ try {
     const rightFinger = { x: WORLD.width - 80, y: beforeTwoFingers.sprites[1].y, id: 2 };
     await duoTouch.fingers('touchStart', [leftFinger, rightFinger]);
     await duoTouchPage.waitForTimeout(600);
+    await waitForTravel(duoTouchPage, 'a finger held in the left half', beforeTwoFingers.sprites[0].x, -1, 0);
+    await waitForTravel(duoTouchPage, 'a finger held in the right half', beforeTwoFingers.sprites[1].x, 1, 1);
     const afterTwoFingers = await readRound(duoTouchPage);
     const leftTravel = Math.round(beforeTwoFingers.sprites[0].x - afterTwoFingers.sprites[0].x);
     const rightTravel = Math.round(afterTwoFingers.sprites[1].x - beforeTwoFingers.sprites[1].x);
-    assert.ok(leftTravel > 40, `a finger held in the left half steers player 1 toward it (moved ${leftTravel})`);
-    assert.ok(rightTravel > 40, `a finger held in the right half steers player 2 toward it (moved ${rightTravel})`);
+    assert.ok(leftTravel > SMALLEST_TRAVEL, `a finger held in the left half steers player 1 toward it (moved ${leftTravel})`);
+    assert.ok(rightTravel > SMALLEST_TRAVEL, `a finger held in the right half steers player 2 toward it (moved ${rightTravel})`);
     assert.deepEqual(
       afterTwoFingers.state.players.map((player) => player.dashes),
       [0, 0],
@@ -1660,7 +1681,7 @@ try {
 
   // ---------- 手机竖屏：canvas 完整显示；文字与触摸目标的尺寸只测量并报告 ----------
   await touchPage.setViewportSize({ width: 390, height: 844 });
-  await touchPage.waitForTimeout(400);
+  await waitForGame(touchPage, 'the canvas follows the portrait viewport', () => document.querySelector('canvas').getBoundingClientRect().width <= window.innerWidth);
   const portrait = await measureLayout(touchPage, 'play');
   assert.ok(
     portrait.canvas.width <= 390 && portrait.canvas.width > 300 && portrait.canvas.height <= 844,
@@ -1707,9 +1728,12 @@ try {
     await waitForScene(turnPage, 'play');
     assert.equal(await sceneIsActive(turnPage, 'pause'), false, `${locale}: the pause screen is gone after the turn`);
     assert.equal((await readTurnHint(turnPage)).visible, false, `${locale}: the turn hint is gone at 844x390`);
-    await turnPage.waitForTimeout(300);
-    const secondsAfterTurn = await turnPage.evaluate(() => window.game.scene.getScene('play').state.secondsLeft);
-    assert.ok(secondsAfterTurn < secondsLater, `${locale}: the round continues after the turn`);
+    await waitForGame(
+      turnPage,
+      `${locale}: the round continues after the turn`,
+      (seconds) => window.game.scene.getScene('play').state.secondsLeft < seconds,
+      secondsLater,
+    );
     turnSummaries.push(`${locale} ${portraitHint.fontCssPixels} CSS px`);
     await turnPage.close();
   }
