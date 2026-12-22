@@ -1,15 +1,15 @@
 // 打开 build 出来的游戏，观察它的声音与错误，并让它的时间由检查推进。
 import assert from 'node:assert/strict';
+import { installGameReader } from './game.mjs';
 
 // 页面没有载入的时候，等待在这么多毫秒之后结束
 const LOAD_MILLISECONDS = 120000;
-const STEP_MILLISECONDS = 1000 / 60;
-const STEPS_PER_DRAWING = 60;
-// 推进的时间从这个时刻开始计算，晚于标题画面用实际时间运行的那一段
-const FIRST_STEP_AT_MILLISECONDS = 600000;
+const STEPS_PER_SECOND = 60;
 
-// 页面里出现任何错误，检查的进程就在出错的那一刻终止。在 page.goto 之前调用
-export function stopOnPageProblems(page, name) {
+// 在 page.goto 之前调用：页面里出现任何错误，检查的进程就在出错的那一刻终止；检查能够用 game.mjs 的函数读取游戏
+export async function watch(page, name) {
+  await installGameReader(page);
+  page.setDefaultNavigationTimeout(LOAD_MILLISECONDS);
   const stop = (problem) => {
     throw new Error(`${name}: ${problem}`);
   };
@@ -21,7 +21,7 @@ export function stopOnPageProblems(page, name) {
 
 // 通过 CDP 观察 page 的 AudioContext，在 page.goto 之前调用。
 // audio.state 是浏览器报告的状态，audio.nodeCount 是到现在为止创建的 AudioNode 数量，
-// audio.oscillatorCount 是其中的 OscillatorNode 数量：bass 与 blip 的每一个音创建一个，dash 的噪声不创建。
+// audio.oscillatorCount 是其中的 OscillatorNode 数量：src/sounds.js 里 bass 与 blip 的每一个音创建一个，噪声不创建。
 // evaluate 执行 expression 时没有用户手势；Playwright 自己的 evaluate 与 waitForFunction 会被浏览器算作手势
 export async function watchAudio(context, page) {
   const devtools = await context.newCDPSession(page);
@@ -45,40 +45,60 @@ export async function watchAudio(context, page) {
   return { audio, evaluate };
 }
 
-// 打开 url，等到标题画面出现，然后停下游戏自己的循环。从这时起，游戏只在 step 与 stepUntil 里前进，每一步 1/60 秒，
+// 停下游戏自己的循环。从这时起，游戏只在 step、stepUntil 与 waitForScene 里前进，每一步是 1/60 秒的游戏时间，
 // 所以结果与机器的快慢无关。按键照样是真实的事件，两次推进之间按下的键在同一步里起作用。
-export async function openStepped(page, url) {
-  page.setDefaultNavigationTimeout(LOAD_MILLISECONDS);
-  await page.goto(url);
-  await page.waitForFunction(() => window.game?.scene.isActive('title'), null, { timeout: LOAD_MILLISECONDS });
-  await page.evaluate(() => window.game.loop.stop());
+// 每 stepsPerDrawing 步画出一步，其余的步只计算。resume 让游戏自己的循环从当前的状态继续
+export async function takeOverTime(page, stepsPerDrawing = STEPS_PER_SECOND) {
+  await page.evaluate(
+    ([stepsPerSecond, drawingInterval]) => {
+      const { game } = window;
+      const stepMilliseconds = 1000 / stepsPerSecond;
+      const firstStepAt = game.loop.time;
+      let stepCount = 0;
+      game.loop.sleep();
+      window.stepGame = () => {
+        const time = firstStepAt + stepCount * stepMilliseconds;
+        if (stepCount % drawingInterval === 0) game.step(time, stepMilliseconds);
+        else game.headlessStep(time, stepMilliseconds);
+        stepCount += 1;
+      };
+    },
+    [STEPS_PER_SECOND, stepsPerDrawing],
+  );
 
-  let stepCount = 0;
-  // 游戏时间每过一秒画出一步，其余的步只计算
-  const step = async (count = 1) => {
-    await page.evaluate(
-      ([firstStep, steps, firstStepAt, stepMilliseconds, stepsPerDrawing]) => {
-        for (let index = firstStep; index < firstStep + steps; index += 1) {
-          const time = firstStepAt + index * stepMilliseconds;
-          if (index % stepsPerDrawing === 0) window.game.step(time, stepMilliseconds);
-          else window.game.headlessStep(time, stepMilliseconds);
-        }
-      },
-      [stepCount, count, FIRST_STEP_AT_MILLISECONDS, STEP_MILLISECONDS, STEPS_PER_DRAWING],
-    );
-    stepCount += count;
-  };
+  const step = (count = 1) =>
+    page.evaluate((steps) => {
+      for (let index = 0; index < steps; index += 1) window.stepGame();
+    }, count);
 
-  // 一步一步前进，直到页面里的 condition(argument) 成立；超过 seconds 秒的游戏时间时终止
+  // 一步一步前进，直到页面里的 condition(argument) 成立；超过 seconds 秒的游戏时间时终止。
+  // condition 在页面里执行，以源码的形式传过去。每一次 evaluate 最多前进一秒
   const stepUntil = async (label, seconds, condition, argument) => {
-    const lastStep = stepCount + Math.ceil((seconds * 1000) / STEP_MILLISECONDS);
-    while (!(await page.evaluate(condition, argument))) {
-      if (stepCount >= lastStep) throw new Error(`${label} within ${seconds} seconds of the game`);
-      await step();
-    }
+    const holds = () =>
+      page.evaluate(
+        ([source, conditionArgument, steps]) => {
+          const isReached = new Function(`return (${source})`)();
+          for (let index = 0; index < steps; index += 1) {
+            if (isReached(conditionArgument)) return true;
+            window.stepGame();
+          }
+          return isReached(conditionArgument);
+        },
+        [condition.toString(), argument, STEPS_PER_SECOND],
+      );
+    for (let second = 0; second < seconds; second += 1) if (await holds()) return;
+    throw new Error(`${label} within ${seconds} seconds of the game`);
   };
 
   const waitForScene = (key) => stepUntil(`the ${key} scene shows`, 1, (sceneKey) => window.game.scene.isActive(sceneKey), key);
+  const resume = () => page.evaluate(() => window.game.loop.wake(true));
 
-  return { step, stepUntil, waitForScene };
+  return { step, stepUntil, waitForScene, resume };
+}
+
+// 在 watch 之后调用：打开 url，等到标题画面出现，然后停下游戏自己的循环，返回值见 takeOverTime
+export async function openStepped(page, url, stepsPerDrawing) {
+  await page.goto(url);
+  await page.waitForFunction(() => window.game?.scene.isActive('title'), null, { timeout: LOAD_MILLISECONDS });
+  return takeOverTime(page, stepsPerDrawing);
 }

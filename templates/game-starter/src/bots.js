@@ -50,6 +50,13 @@ export function collectMotes(field, index) {
   return mote === null ? REST : moveToward(player, mote);
 }
 
+// 失败者：一直走向最近的 shade，从不 dash，直到出局。检查用它看一个玩家出局之后的样子
+export function walkIntoShades(field, index) {
+  const player = field.players[index];
+  const shade = player.isIn ? nearest(player, field.shades) : null;
+  return shade === null ? REST : moveToward(player, shade);
+}
+
 // 猎人：可以 dash 时走向最近的 shade 并撞碎它，场地上没有 shade 或者正在冷却时收集 mote
 export function huntShades(field, index) {
   const player = field.players[index];

@@ -47,12 +47,15 @@ Edit these by hand:
   $slug/src/events.js     what happens in the game, each event with its sound and its effects
   $slug/src/looks/        one file per look; index.js names the look of the game
   $slug/src/bots.js       how a bot plays each player; change it together with the rules
-  $slug/tests/game.mjs    the keys, how the quick check reads a round, the bot of each player; change it together with the rules
+  $slug/tests/game.mjs    the keys, the names and the textures of this game, how the browser checks read a round, the bot of each player;
+                          change it together with the rules
 
 Then:
   cd $slug && npm install && npm run check
 After every change:
   npm run check:quick
+After every change to a look:
+  npm run check:look      measures every text and both players on the canvas; -- <look id> measures another look
 For people who play while somebody watches:
   npm run build:session   writes dist-session/index.html, which opens by double click; the key 0 saves the log
 NEXT

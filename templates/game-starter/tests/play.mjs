@@ -1,4 +1,4 @@
-// 用真实的按键玩 build 出来的一个文件，由 tests/quick.mjs 与 tests/session-browser.mjs 使用。
+// 用真实的按键玩游戏，由三个浏览器检查 quick.mjs、browser.mjs 与 session-browser.mjs 共同使用。
 import assert from 'node:assert/strict';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
@@ -48,7 +48,8 @@ export async function startRound(page, { step, waitForScene }) {
   await waitForScene('play');
 }
 
-function directionKeys(keys, { x, y }) {
+// bot 的决定要按住的方向键
+export function directionKeys(keys, { x, y }) {
   const codes = [];
   if (x !== 0) codes.push(x > 0 ? keys.right : keys.left);
   if (y !== 0) codes.push(y > 0 ? keys.down : keys.up);

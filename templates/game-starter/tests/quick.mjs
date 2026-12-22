@@ -4,8 +4,8 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { TUNING } from '../src/tuning.js';
-import { readResultScores, readRound } from './game.mjs';
-import { openStepped, stopOnPageProblems } from './page.mjs';
+import { ACT_COOLDOWN_SECONDS, readResult, readRound } from './game.mjs';
+import { openStepped, watch } from './page.mjs';
 import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, createKeyHolder, isSceneActive, playToEnd, startRound } from './play.mjs';
 
 const startedAt = performance.now();
@@ -32,7 +32,7 @@ async function pressTogether(page, codes) {
 
 async function checkRound(browser, seed) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-  stopOnPageProblems(page, `seed ${seed}`);
+  await watch(page, `seed ${seed}`);
   const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed }));
   const { step, stepUntil, waitForScene } = stepper;
   await startRound(page, stepper);
@@ -60,7 +60,7 @@ async function checkRound(browser, seed) {
     for (const index of playerIndexes) {
       assert.equal(after.players[index].actCount, before.players[index].actCount + 1, `time ${time}: player ${index + 1} acts together with the others`);
     }
-    await step(Math.ceil((TUNING.dash.cooldownSeconds + 0.05) * 60));
+    await step(Math.ceil((ACT_COOLDOWN_SECONDS + 0.05) * 60));
   }
 
   // 暂停的时候一局的时间静止，继续之后接着走
@@ -75,7 +75,7 @@ async function checkRound(browser, seed) {
   assert.ok((await readRound(page)).secondsLeft < paused.secondsLeft, 'the round clock goes on after the pause');
 
   await playToEnd(page, step);
-  const scores = await readResultScores(page);
+  const scores = (await readResult(page)).players.map((player) => player.score);
   for (const index of playerIndexes) assert.ok(scores[index] > 0, `player ${index + 1} scores (${scores.join(' and ')})`);
 
   // 结算画面停留之后，一次新的按下开始下一局，得分从 0 开始
@@ -83,7 +83,7 @@ async function checkRound(browser, seed) {
   assert.ok(await isSceneActive(page, 'over'), 'the result screen stays until a new press');
   await page.keyboard.press(CHECKED_KEYS.at(-1).act);
   await waitForScene('play');
-  await stepUntil('the next round runs', 1, (seconds) => window.game.scene.getScene('play').state.secondsLeft < seconds, TUNING.roundSeconds);
+  await stepUntil('the next round runs', 1, (seconds) => window.describeRound().secondsLeft < seconds, TUNING.roundSeconds);
   assert.deepEqual((await readRound(page)).players.map((player) => player.score), scores.map(() => 0), 'the next round starts with no score');
   await page.close();
   return scores;
