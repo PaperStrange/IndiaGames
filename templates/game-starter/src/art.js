@@ -17,10 +17,10 @@ export const PALETTE = {
   dim: 0x000000,
 };
 
-// 每个玩家的 texture，按玩家编号排列：平时的样子，以及减少动态效果时 dash 的样子
+// 每个玩家的 texture，按玩家编号排列：可以 dash 时的样子、dash 冷却中的样子，以及减少动态效果时 dash 的样子
 export const PLAYER_LOOKS = [
-  { normal: 'player', dash: 'player-dash' },
-  { normal: 'player-two', dash: 'player-two-dash' },
+  { normal: 'player', cooling: 'player-cooling', dash: 'player-dash' },
+  { normal: 'player-two', cooling: 'player-two-cooling', dash: 'player-two-dash' },
 ];
 
 export const TEXT_COLORS = { main: '#f4f1de', dim: '#9aa0b4', accent: '#ffd166', danger: '#ef476f', onAccent: '#0d0f14' };
@@ -72,6 +72,14 @@ export function createTextures(scene) {
   graphics.generateTexture('heart', 30, 30);
   graphics.clear();
 
+  // 结算画面停留时间里的圆点：还没有亮的是一个圆环，亮起的是一个填满的圆
+  const waitDotRadius = 9;
+  graphics.lineStyle(3, PALETTE.control).strokeCircle(waitDotRadius, waitDotRadius, waitDotRadius - 1.5);
+  graphics.generateTexture('wait-dot', waitDotRadius * 2, waitDotRadius * 2);
+  graphics.fillStyle(PALETTE.control).fillCircle(waitDotRadius, waitDotRadius, waitDotRadius);
+  graphics.generateTexture('wait-dot-lit', waitDotRadius * 2, waitDotRadius * 2);
+  graphics.clear();
+
   // 静音控件的两个状态：喇叭加上两道声波表示有声音，喇叭加上叉号表示静音
   const drawSpeaker = () => {
     graphics.fillStyle(PALETTE.control).fillRect(4, 17, 10, 14);
@@ -115,6 +123,24 @@ export function createTextures(scene) {
   graphics.fillStyle(PALETTE.playerTwoCore).fillPoints(triangle(6), true);
   graphics.lineStyle(3, PALETTE.control).strokePoints(triangle(1.5), true);
   graphics.generateTexture('player-two-dash', size, size);
+  graphics.clear();
+
+  // dash 冷却中的玩家：轮廓与尺寸不变，里面是背景的颜色，只留下描边
+  graphics.fillStyle(PALETTE.background).fillCircle(playerRadius, playerRadius, playerRadius);
+  graphics.lineStyle(4, PALETTE.player).strokeCircle(playerRadius, playerRadius, playerRadius - 2);
+  graphics.generateTexture('player-cooling', size, size);
+  graphics.clear();
+
+  graphics.fillStyle(PALETTE.background).fillPoints(triangle(0), true);
+  graphics.lineStyle(4, PALETTE.playerTwo).strokePoints(triangle(3), true);
+  graphics.generateTexture('player-two-cooling', size, size);
+  graphics.clear();
+
+  // 'refused' 显示在玩家身上，表示这次 dash 被拒绝：一个圆环，里面一条横线
+  const refusedRadius = 30;
+  graphics.lineStyle(5, PALETTE.control).strokeCircle(refusedRadius, refusedRadius, refusedRadius - 2.5);
+  graphics.lineBetween(refusedRadius - 14, refusedRadius, refusedRadius + 14, refusedRadius);
+  graphics.generateTexture('refused', refusedRadius * 2, refusedRadius * 2);
   graphics.clear();
 
   // 'burst' 代替粒子：八条从中心向外的短线

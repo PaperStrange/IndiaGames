@@ -16,6 +16,7 @@ import {
   chasedPlayerIndex,
   comboMultiplier,
   createRoundState,
+  isDashRefused,
   isIn,
   isTap,
   pickupMote,
@@ -35,8 +36,9 @@ const START_X_FRACTIONS = { 1: [0.5], 2: [0.3, 0.7] };
 const DUO_HUD_LEFT_X = [24, 836];
 const OUT_HUD_ALPHA = 0.35;
 // 每种事件的粒子数量；数量越多，代替粒子的静止图形越大
-const BURST_COUNTS = { pickup: 8, dash: 12, smash: 16 };
+const BURST_COUNTS = { pickup: 8, dash: 12, smash: 16, hurt: 12 };
 const STILL_BURST_MILLISECONDS = 350;
+const REFUSAL_MILLISECONDS = 300;
 const FLOATING_TEXT_MILLISECONDS = 600;
 const FLOATING_TEXT_RISE = 48;
 
@@ -82,6 +84,10 @@ export class PlayScene extends Phaser.Scene {
       scale: { start: 1, end: 0 },
       emitting: false,
     });
+
+    // refusalMarks[index] 在玩家 index 的 dash 被拒绝时显示片刻，refusalTimers[index] 到时间后把它隐藏
+    this.refusalMarks = this.playerSprites.map((sprite) => this.add.image(sprite.x, sprite.y, 'refused').setVisible(false));
+    this.refusalTimers = this.playerSprites.map(() => null);
 
     this.createHud(width, height);
     this.createInput();
@@ -225,7 +231,9 @@ export class PlayScene extends Phaser.Scene {
         if (this.state.players[index].dashSecondsLeft === 0) this.endDash(index);
       } else {
         sprite.setAcceleration(move.x * TUNING.player.acceleration, move.y * TUNING.player.acceleration);
+        this.showDashReadiness(index);
       }
+      this.refusalMarks[index].setPosition(sprite.x, sprite.y);
       sprite.setAlpha(this.state.players[index].safeSecondsLeft > 0 ? 0.5 : 1);
     });
 
@@ -243,7 +251,10 @@ export class PlayScene extends Phaser.Scene {
   // dash 期间玩家无敌，碰到的 shade 会被撞碎。direction 省略时沿玩家最后移动的方向
   dash(index, direction = this.facings[index]) {
     const next = startDash(this.state, index, TUNING);
-    if (next === null) return;
+    if (next === null) {
+      if (isDashRefused(this.state, index)) this.refuseDash(index);
+      return;
+    }
     this.state = next;
     const sprite = this.playerSprites[index];
     this.hintText.setVisible(false);
@@ -253,14 +264,36 @@ export class PlayScene extends Phaser.Scene {
     // dash 状态要看得出来：玩家放大；玩家要求减少动态效果时，换成同样尺寸的 dash texture
     if (this.reducedMotion) sprite.setTexture(PLAYER_LOOKS[index].dash);
     else sprite.setScale(1.25);
-    playSound('dash');
+    playSound('dash', index);
     this.burst(sprite.x, sprite.y, BURST_COUNTS.dash);
   }
 
   endDash(index) {
     const sprite = this.playerSprites[index];
     sprite.body.setMaxSpeed(TUNING.player.maxSpeed);
-    sprite.setScale(1).setTexture(PLAYER_LOOKS[index].normal);
+    sprite.setScale(1);
+    this.showDashReadiness(index);
+  }
+
+  // 冷却中的玩家只留下描边，可以再次 dash 时恢复平时的样子
+  showDashReadiness(index) {
+    const sprite = this.playerSprites[index];
+    const looks = PLAYER_LOOKS[index];
+    const look = this.state.players[index].dashCooldownSecondsLeft > 0 ? looks.cooling : looks.normal;
+    if (sprite.texture.key !== look) sprite.setTexture(look);
+  }
+
+  // 冷却中按下 dash：一个短促的声音，玩家身上显示片刻的 'refused' 标记。
+  // 标记出现时从大变小；玩家要求减少动态效果时，它保持原来的大小
+  refuseDash(index) {
+    playSound('refuse');
+    const mark = this.refusalMarks[index];
+    mark.setPosition(this.playerSprites[index].x, this.playerSprites[index].y).setVisible(true);
+    this.refusalTimers[index]?.remove();
+    this.refusalTimers[index] = this.time.delayedCall(REFUSAL_MILLISECONDS, () => mark.setVisible(false));
+    if (this.reducedMotion) return;
+    this.tweens.killTweensOf(mark);
+    this.tweens.add({ targets: mark, scale: { from: 1.4, to: 1 }, duration: 120 });
   }
 
   // 在事件发生的位置放出粒子；玩家要求减少动态效果时，换成一个在原地停留片刻的静止图形
@@ -319,24 +352,30 @@ export class PlayScene extends Phaser.Scene {
       return;
     }
 
+    const sprite = this.playerSprites[index];
     this.hearts[index][round.players[index].lives].setVisible(false);
     playSound('hurt');
+    this.burst(sprite.x, sprite.y, BURST_COUNTS.hurt);
+    this.showFloatingText(sprite.x, sprite.y, '-1', TEXT_COLORS.danger);
     if (!this.reducedMotion) {
       this.cameras.main.shake(200, 0.01);
       this.cameras.main.flash(120, 239, 71, 111);
     }
     shade.destroy();
-    // 出局的玩家离开场地：sprite 隐藏，physics body 停用，overlap 不再发生
+    // 出局的玩家离开场地：sprite 隐藏，physics body 停用，overlap 不再发生。
+    // 他的 HUD 从这一刻起变暗；最后一个玩家出局时这一局同时结束，update 不再刷新 HUD，所以在这里刷新
     if (outcome === 'out') {
       this.steerPointers[index] = null;
-      this.playerSprites[index].disableBody(true, true);
+      this.refusalMarks[index].setVisible(false);
+      sprite.disableBody(true, true);
+      this.refreshHud();
     }
     this.finishIfOver();
   }
 
-  // 得分数字从事件的位置向上移动并逐渐淡出；玩家要求减少动态效果时，它静止地显示在上方，到时间后消失
-  showFloatingText(x, y, content) {
-    const style = textStyle(SIZES.smallestText, TEXT_COLORS.accent);
+  // 得分与失去生命的数字从事件的位置向上移动并逐渐淡出；玩家要求减少动态效果时，它静止地显示在上方，到时间后消失
+  showFloatingText(x, y, content, color = TEXT_COLORS.accent) {
+    const style = textStyle(SIZES.smallestText, color);
     const floating = this.add.text(x, y, content, style).setOrigin(0.5).setDepth(HUD_DEPTH);
     const risenY = y - FLOATING_TEXT_RISE;
     if (this.reducedMotion) {

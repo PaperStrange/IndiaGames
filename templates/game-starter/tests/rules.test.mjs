@@ -6,6 +6,7 @@ import {
   chasedPlayerIndex,
   comboMultiplier,
   createRoundState,
+  isDashRefused,
   isIn,
   isTap,
   pickupMote,
@@ -81,6 +82,20 @@ test("a shade's touch costs that player a life, and a dash breaks the shade inst
   assert.equal(smash.gained, smashScore(0, TUNING));
   assert.equal(smash.round.players[1].lives, TUNING.player.lives);
   assert.equal(smash.round.players[1].score, smash.gained);
+});
+
+test('a dash is refused during the cooldown of a player who is in, and at no other time', () => {
+  const round = createRoundState('duo', TUNING);
+  assert.equal(isDashRefused(round, 0), false, 'a player who can dash is not refused');
+  const dashing = startDash(round, 0, TUNING);
+  assert.equal(isDashRefused(dashing, 0), true);
+  assert.equal(isDashRefused(dashing, 1), false, 'the other player has a cooldown of their own');
+  assert.equal(isDashRefused({ ...dashing, finished: true }, 0), false, 'a finished round refuses nothing');
+  const cooled = advanceRound(dashing, TUNING.dash.cooldownSeconds, TUNING).round;
+  assert.equal(isDashRefused(cooled, 0), false, 'the cooldown is over');
+  const out = loseEveryLife(round, 0).round;
+  const outDuringCooldown = { ...out, players: [{ ...out.players[0], dashCooldownSecondsLeft: 0.1 }, out.players[1]] };
+  assert.equal(isDashRefused(outDuringCooldown, 0), false, 'a player who is out gets no answer');
 });
 
 test('a player without lives is out while the other plays on, and the round ends when every player is out', () => {

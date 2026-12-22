@@ -2,12 +2,19 @@ import * as Tone from 'tone';
 
 // 全部声音与音乐，用 Tone.js 合成，项目里没有音频文件。
 // 规则代码只调用 playSound(name)。音量单位是 dB。
-// 同一帧里可能触发多次的声音使用 PolySynth。
+// 同一帧里可能触发多次的声音使用 PolySynth；噪声没有 PolySynth，它们通过 triggerNoise 触发。
 const MUSIC = {
   bpm: 112,
   bass: ['C2', null, null, 'C2', null, null, 'G1', null, 'A#1', null, null, 'A#1', null, 'G1', null, null],
   hat: [null, null, 'x', null, null, null, 'x', null, null, null, 'x', null, null, 'x', 'x', null],
 };
+
+// 每个玩家的 dash 有自己的噪声，按玩家编号排列，两个玩家同时 dash 时各用一个声部。
+// white 比 pink 明亮，所以音量更低
+const DASH_NOISES = [
+  { type: 'pink', volume: -16 },
+  { type: 'white', volume: -20 },
+];
 
 const PICKUP_NOTES = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6'];
 
@@ -33,11 +40,14 @@ function createInstruments() {
   }).toDestination();
   buzz.volume.value = -14;
 
-  const whoosh = new Tone.NoiseSynth({
-    noise: { type: 'pink' },
-    envelope: { attack: 0.002, decay: 0.12, sustain: 0, release: 0.03 },
-  }).toDestination();
-  whoosh.volume.value = -16;
+  const whooshes = DASH_NOISES.map(({ type, volume }) => {
+    const whoosh = new Tone.NoiseSynth({
+      noise: { type },
+      envelope: { attack: 0.002, decay: 0.12, sustain: 0, release: 0.03 },
+    }).toDestination();
+    whoosh.volume.value = volume;
+    return whoosh;
+  });
 
   const bass = new Tone.MonoSynth({
     oscillator: { type: 'square' },
@@ -53,7 +63,19 @@ function createInstruments() {
   }).toDestination();
   hat.volume.value = -32;
 
-  return { blip, thump, buzz, whoosh, bass, hat };
+  return { blip, thump, buzz, whooshes, bass, hat };
+}
+
+// NoiseSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
+// 同一时刻的第二次触发顺延 NOISE_START_GAP_SECONDS
+const NOISE_START_GAP_SECONDS = 0.002;
+const lastNoiseStartSeconds = new WeakMap();
+
+function triggerNoise(noiseSynth, duration, now) {
+  const earliestSeconds = (lastNoiseStartSeconds.get(noiseSynth) ?? -Infinity) + NOISE_START_GAP_SECONDS;
+  const startSeconds = Math.max(now, earliestSeconds);
+  noiseSynth.triggerAttackRelease(duration, startSeconds);
+  lastNoiseStartSeconds.set(noiseSynth, startSeconds);
 }
 
 const SOUNDS = {
@@ -67,7 +89,9 @@ const SOUNDS = {
     const note = PICKUP_NOTES[Math.min(PICKUP_NOTES.length - 1, combo - 1)];
     instruments.blip.triggerAttackRelease(note, '32n', now);
   },
-  dash: (now) => instruments.whoosh.triggerAttackRelease('16n', now),
+  dash: (now, playerIndex) => triggerNoise(instruments.whooshes[playerIndex], '16n', now),
+  // 相差半音的两个音同时响 0.05 秒
+  refuse: (now) => instruments.blip.triggerAttackRelease(['C#4', 'D4'], 0.05, now),
   smash: (now) => {
     instruments.thump.triggerAttackRelease('C2', '8n', now);
     instruments.blip.triggerAttackRelease('C6', '32n', now);
@@ -83,18 +107,23 @@ const SOUNDS = {
   },
 };
 
-// 浏览器只允许在用户手势里启动 AudioContext，所以由标题画面的第一次输入调用。
-// 启动完成之前的再次调用等待同一次启动，乐器与音乐只创建一次
-let audioStarting;
-
-export function startAudio() {
-  audioStarting ??= createAudio();
-  return audioStarting;
+// 浏览器在玩家的第一次手势之前让 AudioContext 保持 suspended。main.js 在每一次手势里调用 startAudio。
+// AudioContext 开始运行之后，乐器与音乐只创建一次。游戏的进行不等待声音：没有手势时一局照样开始，声音随后加入
+export async function startAudio() {
+  if (isAudioRunning()) return;
+  await Tone.start();
+  if (!instruments) {
+    instruments = createInstruments();
+    startMusic();
+  }
+  playWaitingSounds();
 }
 
-async function createAudio() {
-  await Tone.start();
-  instruments = createInstruments();
+function isAudioRunning() {
+  return instruments !== undefined && Tone.getContext().state === 'running';
+}
+
+function startMusic() {
   const transport = Tone.getTransport();
   transport.bpm.value = MUSIC.bpm;
   new Tone.Sequence((time, note) => instruments.bass.triggerAttackRelease(note, '16n', time), MUSIC.bass, '16n').start(0);
@@ -102,8 +131,26 @@ async function createAudio() {
   transport.start();
 }
 
+// 启动 AudioContext 的那一次输入自己也有声音，它在启动完成的时候播放。
+// 等待时间超过 LATEST_SOUND_DELAY_MILLISECONDS 的声音已经与画面无关，不再播放
+const LATEST_SOUND_DELAY_MILLISECONDS = 500;
+let waitingSounds = [];
+
+const recentSounds = () =>
+  waitingSounds.filter(({ requestedAtMilliseconds }) => performance.now() - requestedAtMilliseconds <= LATEST_SOUND_DELAY_MILLISECONDS);
+
+function playWaitingSounds() {
+  const sounds = recentSounds();
+  waitingSounds = [];
+  for (const { name, detail } of sounds) playSound(name, detail);
+}
+
 export function playSound(name, detail) {
-  SOUNDS[name](Tone.now(), detail);
+  if (isAudioRunning()) {
+    SOUNDS[name](Tone.now(), detail);
+    return;
+  }
+  waitingSounds = [...recentSounds(), { name, detail, requestedAtMilliseconds: performance.now() }];
 }
 
 // 静音状态保存在 Tone 的 destination 上，startAudio 之前就可以读取与切换

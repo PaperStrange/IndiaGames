@@ -70,15 +70,17 @@ export class TitleScene extends Phaser.Scene {
     this.input.on('pointerup', (pointer, currentlyOver) => {
       if (currentlyOver.length === 0) this.startRound();
     });
-    this.input.gamepad.on('down', () => this.startRound());
+    // gamepad 的按钮没有 DOM 事件，所以在这里调用 startAudio。浏览器不把按钮算作手势时，声音从下一次按键或点按开始
+    this.input.gamepad.on('down', () => {
+      startAudio();
+      this.startRound();
+    });
   }
 
-  // 选择 mode 可能是玩家在标题画面的第一次输入，声音从这里开始
-  async chooseMode(mode) {
+  chooseMode(mode) {
     if (this.starting) return;
     this.mode = mode;
     this.showMode();
-    await startAudio();
     playSound('choose');
   }
 
@@ -99,11 +101,9 @@ export class TitleScene extends Phaser.Scene {
     this.scene.restart({ mode: this.mode });
   }
 
-  // startAudio 必须在用户手势的回调里调用，浏览器才会允许 AudioContext 启动
-  async startRound() {
+  startRound() {
     if (this.starting) return;
     this.starting = true;
-    await startAudio();
     playSound('start');
     this.scene.start('play', { mode: this.mode });
   }
