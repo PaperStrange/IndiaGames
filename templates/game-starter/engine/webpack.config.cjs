@@ -34,7 +34,7 @@ module.exports = {
     new webpack.NormalModuleReplacementPlugin(/\/polyfills\/requestVideoFrame$/, path.join(__dirname, 'no-video-polyfill.js')),
     // 在压缩以后才写上这一行，所以它留在文件里
     new webpack.BannerPlugin({
-      banner: `Phaser ${version} without src/polyfills/requestVideoFrame.js, built by engine/webpack.config.cjs. Licences: public/phaser-licenses.txt`,
+      banner: `Phaser ${version} without src/polyfills/requestVideoFrame.js, built by engine/webpack.config.cjs. Licences: phaser-parts-licenses.txt`,
       stage: webpack.Compilation.PROCESS_ASSETS_STAGE_REPORT,
     }),
   ],

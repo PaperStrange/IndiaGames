@@ -23,7 +23,7 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       outDir: isSessionBuild ? 'dist-session' : 'dist',
-      // build 里从 node_modules 读取的全部 package 与它们的许可文字。引擎的许可文字在 public/phaser-licenses.txt
+      // build 里从 node_modules 读取的全部 package 与它们的许可文字。引擎的许可文字在 public/phaser-parts-licenses.txt
       license: { fileName: 'third-party-notices.txt' },
     },
   };
