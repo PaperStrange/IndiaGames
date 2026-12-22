@@ -123,14 +123,14 @@ export function addMuteControl(scene) {
 }
 
 // 音量的按键：主键盘上数字键 0 右边的两个键，左边的降低一级，右边的升高一级，每个 scene 都有。
-// 新的一级写在静音控件的下面，片刻之后消失
+// 新的一级写在静音控件的下面，底板靠着画面的右边，片刻之后消失。这个位置的背景每个画面都不同，所以它使用一定有底板的 other
 const VOLUME_KEYS = { Minus: -1, Equal: 1 };
-const VOLUME_TEXT_POSITION = { x: TUNING.view.width - 24, y: cornerY + SIZES.touchTarget / 2 + 4 };
+const VOLUME_TEXT_POSITION = { x: TUNING.view.width, y: cornerY + SIZES.touchTarget / 2 + 4 };
 const VOLUME_TEXT_DEPTH = 10;
 
 export function addVolumeKeys(scene) {
   const { x, y } = VOLUME_TEXT_POSITION;
-  const text = addText(scene, x, y, '', SIZES.smallestText).setOrigin(1, 0).setDepth(VOLUME_TEXT_DEPTH).setVisible(false);
+  const text = addText(scene, x, y, '', SIZES.smallestText, 'other').setOrigin(1, 0).setDepth(VOLUME_TEXT_DEPTH).setVisible(false);
   for (const [code, steps] of Object.entries(VOLUME_KEYS)) {
     onCodePress(scene, code, ({ ctrlKey, metaKey }) => {
       // 与 Ctrl 或 Command 一起按下的时候，这两个键是浏览器自己的缩放

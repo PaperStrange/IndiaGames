@@ -21,7 +21,7 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 export const ROLES = ['ground', 'edge', 'mote', 'shade', 'shadeEye', 'spark', 'heart', 'control', 'flash'];
 
 // title 大标题；main 正文；quiet 次要的说明；gain 得到的分数、combo、领先的玩家与可以点按的文字；loss 失去的生命与失败；
-// chosen 与 other 是可以选择的按钮：选中的一个与其余的，这两项都要有 plate
+// chosen 与 other 是可以选择的按钮：选中的一个与其余的，这两项都要有 plate。音量的那一行也使用 other
 export const TEXT_ROLES = ['title', 'main', 'quiet', 'gain', 'loss', 'chosen', 'other'];
 
 const PLAYER_STATES = ['normal', 'cooling', 'dash'];

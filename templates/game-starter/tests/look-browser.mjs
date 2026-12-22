@@ -23,11 +23,18 @@ const SMALLEST_ALPHA = 0.5;
 
 const lookIds = process.argv.length > 2 ? process.argv.slice(2) : [GAME_LOOK_ID];
 
-// 页面里读取像素的两个函数，canvas 的一个像素是一个 world 像素：
+// 页面里读取像素的函数，canvas 的一个像素是一个 world 像素：
+//   hide(objects), show(objects)   camera 不画这些对象，再画出它们。游戏在每一步里自己改变 visible，它不改变 camera 的这个设置
 //   areaAround(object)   object 的外框向四周扩大 LARGEST_REACH，取在画面里的部分；box 是外框在这一部分里的位置
 //   readAreas(areas)     画出此刻的画面，不让游戏的时间前进，返回每个 area 的像素
 const installPixelReader = (page) =>
   page.addInitScript((reach) => {
+    window.hide = (objects) => {
+      for (const object of objects) object.scene.cameras.main.ignore(object);
+    };
+    window.show = (objects) => {
+      for (const object of objects) object.cameraFilter &= ~object.scene.cameras.main.id;
+    };
     window.areaAround = (object) => {
       const { canvas } = window.game;
       const { left, top, right, bottom, width, height } = object.getBounds();
@@ -70,21 +77,22 @@ const readTexts = (page, sceneKey) =>
         .filter((object) => object.type === 'Text' && object.visible && object.alpha >= smallestAlpha && object.text.trim() !== '')
         .filter((text) => !(passing.includes(text) && liesUnderHud(text)));
       const moving = new Set([...players, ...others, ...passing].filter((object) => object !== null));
-      for (const object of moving) object.setVisible(false);
+      window.hide(moving);
       // 与 ink 相差最多的颜色：每个通道取离它最远的一端
       const farthest = (ink) =>
         `#${[1, 3, 5].map((at) => (Number.parseInt(ink.slice(at, at + 2), 16) < 128 ? 'ff' : '00')).join('')}`;
       const read = texts.map((text) => {
         const area = window.areaAround(text);
         const ink = text.style.color;
-        text.setVisible(true);
+        window.show([text]);
         const [shown] = window.readAreas([area]);
         text.setColor(farthest(ink));
         const [recoloured] = window.readAreas([area]);
-        text.setColor(ink).setVisible(!moving.has(text));
+        text.setColor(ink);
+        if (moving.has(text)) window.hide([text]);
         return { words: text.text, box: area.box, shown, recoloured };
       });
-      for (const object of moving) object.setVisible(true);
+      window.show(moving);
       return read;
     },
     [sceneKey, SMALLEST_ALPHA],
@@ -96,22 +104,22 @@ const readTexts = (page, sceneKey) =>
 const readFigures = (page) =>
   page.evaluate(() => {
     const { players, others } = window.listFigures();
-    const texts = window.game.scene.getScene('play').children.list.filter((object) => object.type === 'Text' && object.visible);
+    const texts = window.game.scene.getScene('play').children.list.filter((object) => object.type === 'Text');
     const figures = [
       ...players.flatMap((object, player) => (object === null ? [] : [{ object, player }])),
       ...others.map((object) => ({ object, player: null })),
     ];
     const objects = [...figures.map(({ object }) => object), ...texts];
     const areas = figures.map(({ object }) => window.areaAround(object));
-    for (const object of objects) object.setVisible(false);
+    window.hide(objects);
     const grounds = window.readAreas(areas);
     const read = figures.map(({ object, player }, index) => {
-      object.setVisible(true);
+      window.show([object]);
       const [shown] = window.readAreas([areas[index]]);
-      object.setVisible(false);
+      window.hide([object]);
       return { player, texture: object.texture.key, box: areas[index].box, shown, ground: grounds[index] };
     });
-    for (const object of objects) object.setVisible(true);
+    window.show(objects);
     return read;
   });
 
