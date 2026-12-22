@@ -2,7 +2,7 @@
 
 Blank form, filled in by the owner by hand: the form on the front, the spoken lines on the back. People are labels only. Say the lines as printed and add nothing about the game. The Simplified Chinese and Japanese lines are drafts until a fluent person has read them.
 
-Date: __________ Game and commit: ______________________ Language: ________ Keys or gamepads: __________ Full check passed: ____ Film started at: ______
+Date: __________ Game and commit, as the lead's message with the file names them: ______________________ Language: ________ Keys or gamepads: __________ Full check passed: ____ Film started at: ______
 
 **1. Gate 4, the owner's own round.** Theme drawn at ______ Full round, start to restart, played at ______ Worth building on? yes / no
 
@@ -23,7 +23,9 @@ The sentence as read: __________________________________________________________
 
 One "no" to A2 keeps the camera off. After one "no" to A3, close the page at the end without the key 0. The log holds every key pressed on the page, letters included, so notes are written on paper.
 
-**4. The pair plays cold.** The title is open. Say B, step behind them and stay silent. C answers any question. Say D when they ask for help, or when neither has pressed anything for 90 seconds, and give only the help they ask for. Say E after a result, when they turn to you or 60 seconds pass with no new round.
+**4. The pair plays cold.** The title is open. Say B, step behind them and stay silent. C answers any question. Say D when they ask for help, or when neither has pressed anything for 90 seconds, and give only the help they ask for. Say E after a result, when they turn to you or 60 seconds pass with no new round. A round that reaches the result screen is a full round, also when it ends ahead of the clock.
+
+Player 1 on the screen is visitor ____ and player 2 is visitor ____
 
 | Said B at | Who pressed start | A full round ended | Next round, by whom, asked or unasked | Stopped at |
 |---|---|---|---|---|
