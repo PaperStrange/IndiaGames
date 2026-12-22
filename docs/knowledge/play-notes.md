@@ -43,7 +43,7 @@ Two yeses weaken card A-10, which states what the team now reads from the picks.
 
 ### When each test of the role is scored
 
-T1, T4 and T5 are scored on the set of look options of 22 December 2026, in the table "Tests of the role" below. T1 and T4 are read again at the next set. T2 and T3 are scored at rehearsal 2, on Saturday 2 January 2027 (owner's direction, 22 December 2026: "plan as A", where option A was that date). Rehearsal 3 has no date.
+T1, T4 and T5 are scored on the set of look options of 22 December 2026, in the table "Tests of the role" below. T1 and T4 are read again at the next set. T2 and T3 are scored at rehearsal 2, on Saturday 2 January 2027 (owner's direction, 22 December 2026: "plan as A", where option A was that date). Rehearsal 3 is on 9 and 10 January 2027 (owner's direction, 22 December 2026: "The rehearsal 3 is on the right date.").
 
 ### The three inputs
 

@@ -106,6 +106,7 @@ After the jam, `/jam-keep` puts what people did with the build, the team's measu
 
 ## Open, for the owner
 
-- **Which jam site**, on-site or online, and that site's rule on AI tools.
+- **Registration at the owner's site**, which the owner chose on 22 December 2026, and that site's rule on AI tools.
+- **Two answers from the owner's site**: who decides its awards and by what, and which 48 hours of the week the owner works.
 - **The licence of the jam game**, chosen before the upload (card M-1 in `docs/knowledge/market.md`).
 - **Where the jam game is shown beyond the jam's own page**: an itch.io upload by the owner, a development preview on this project's dashboard, or both.
