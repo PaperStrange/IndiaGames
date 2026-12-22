@@ -23,7 +23,7 @@ The sentence as read: __________________________________________________________
 
 One "no" to A2 keeps the camera off. After one "no" to A3, close the page at the end without the key 0.
 
-**4. The pair plays cold.** The title is open. Say B, step behind them and stay silent. C answers any question. Say D when they ask for help, or when neither has pressed anything for 90 seconds, and give only the help they ask for. Say E when they turn to you, or 60 seconds after a result with no new round.
+**4. The pair plays cold.** The title is open. Say B, step behind them and stay silent. C answers any question. Say D when they ask for help, or when neither has pressed anything for 90 seconds, and give only the help they ask for. Say E after a result, when they turn to you or 60 seconds pass with no new round.
 
 | Said B at | Who pressed start | A full round ended | Next round, by whom, asked or unasked | Stopped at |
 |---|---|---|---|---|

@@ -9,7 +9,7 @@
 | Starter of the day | One named commit of `main`, entered here on 31 December: open |
 | Sheets | [`people.md`](sheets/people.md), [`laptop-check.md`](sheets/laptop-check.md), [`two-tests-with-no-code.md`](sheets/two-tests-with-no-code.md) before the day; [`pitch-table-questions.md`](sheets/pitch-table-questions.md), [`gates-1-to-4.md`](sheets/gates-1-to-4.md), [`filming.md`](sheets/filming.md) on the day |
 
-This file is a plan, and its thresholds are hypotheses until people play. The results are written by the owner, in the "Gates" table of the game's `DESIGN.md`.
+This file is a plan, and its thresholds are hypotheses until people play. The one file that opens by double click, the log with its key 0, the quick check and the look reader are being built in the starter and are due before 31 December. The results are written by the owner, in the "Gates" table of the game's `DESIGN.md`.
 
 ## Questions for the owner
 
@@ -30,7 +30,7 @@ The hours assume the pair at 17:00. For another hour every row moves by the same
 | 09:00 | 0:00 | The draw. `/jam-kickoff` with the theme: meanings, three pitches inside the five limits, the table questions, the game master's check. | Three pitches with their answers | Draws, types the theme: 5 minutes |
 | 09:45 | 0:45 | The pick. Branch, scaffold from the starter of the day, the round for two in plain shapes. | One sentence, one verb, one twist. The full check passes in the new folder. | Picks with `1`, `2` or `3`, and names the pitch ranked next: 10 minutes |
 | 12:00 | 3:00 | **Gate 4.** The owner plays a full round, start to restart, working both players' keys. "Worth building on?" | A yes, on a build that passes the full check. This build is the earliest standby build of the day. | 15 minutes |
-| 12:15 | 3:15 | **Gate 1.** The call to visitor 3: the sentence, said back, then the clip. Directly afterwards the look: the owner sees the game in both prepared looks and answers with a digit. | The answers in exact words. One look, or plain shapes. | 15 minutes |
+| 12:15 | 3:15 | **Gate 1.** The call to visitor 3: the sentence, said back, then the clip. Directly afterwards the look: the owner sees the game in both prepared looks and answers with a digit. | The answers in exact words. One look, or plain shapes. The accepted words for the theme. | Calls, picks the look, writes the accepted words on the session sheet and sends them to the lead: 15 minutes |
 | 12:30 | 3:30 | One wave (`/jam-wave`) with four rows: rules, figures and look, sounds, texts in three languages. | The wave is integrated, and the full check passes. | Free |
 | 15:00 | 6:00 | The cold play (`/playtest`) by an agent that has only the build and the session sheet. Repairs of what stopped it. | The full check passes on the commit for the pair. | Free |
 | 16:00 | 7:00 | The one file on the laptop. The owner plays a full round in the pair's language and reads the lessons aloud. The standby rule is applied. | The file for the pair and two standby files, opened once each | 30 minutes |
@@ -87,6 +87,7 @@ Seven practice themes remain: *Echo · Thaw · Threshold · Too Many · Unfold �
 
 **The team, by 31 December**
 
+- [ ] Pull request 47 is merged: "Six gates", the "Gates" table, `/jam-wave`, `/jam-keep`, `producer` and `WAVES.md` are on `main`.
 - [ ] The practice run is done, and its minutes stand in the table below.
 - [ ] A fresh scaffold from the starter of the day passes the quick check and the full check, and the commit is named at the top of this file.
 - [ ] Both looks pass the look reader, or the day runs in plain shapes.

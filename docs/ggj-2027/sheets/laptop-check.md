@@ -1,6 +1,6 @@
 # A quarter of an hour at the laptop
 
-For the owner, at the laptop that the pair will use, with the one file that the lead sends. A second person helps with step 2: someone at home, or visitor 4 after the evening of [`two-tests-with-no-code.md`](two-tests-with-no-code.md). Visitors 1 to 3 stay away from it. The owner writes the readings.
+For the owner, at the laptop that the pair will use, with the one file that the lead sends. The file and its key 0 are being built in the starter; these steps wait for it and are done by 28 December. A second person helps with step 2: someone at home, or visitor 4 after the evening of [`two-tests-with-no-code.md`](two-tests-with-no-code.md). Visitors 1 to 3 stay away from it. The owner writes the readings.
 
 Date: ____________ File: ________________________ Screen size in inches: ______ Keyboard: built in / USB
 
@@ -12,7 +12,7 @@ Date: ____________ File: ________________________ Screen size in inches: ______ 
 | 2. Two pairs of hands | Start a round for two. One person holds W and D, the other holds the up and right arrows, and both press their action key (Space and Enter) in the same moment. Again with A and S against the left and down arrows. | Both figures moved and acted: yes / no Keys that failed: ______________ Round played to its end: yes / no Another round started: yes / no |
 | 3. The sound | Listen during that round, at the volume of the day. | Music: yes / no Loud enough across the room: yes / no |
 | 4. Two metres | Stand two metres from the screen. Read the title screen aloud, then the result screen. | Smallest line read with ease: ______________ Lines you could not read: ______________ |
-| 5. The pair's language | Change the game to the pair's language and start a round. Read each lesson on the play screen aloud. | Lines that sound wrong, in your own words: ______________ |
+| 5. The pair's language | Press L on the title screen until the game shows the pair's language, and start a round. Read each lesson on the play screen aloud. | Lines that sound wrong, in your own words: ______________ |
 
 **End.** Press 0. The browser saves a small file: the log of the session, with the keys and their times. Send it to the lead with the readings.
 

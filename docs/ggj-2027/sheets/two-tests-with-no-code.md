@@ -4,7 +4,7 @@ For the owner, on an evening before 2 January 2027. Pick one, play it with visit
 
 ## Same Potato: two players and a caller
 
-**You need** a potato, thirty coins, and six slips of paper with the numbers 3, 4, 6, 8, 11 and 15. A third person is the caller.
+**You need** a potato, thirty coins, and six slips of paper with the numbers 3, 4, 6, 8, 11 and 15. A third person is the caller: someone at home, and none of visitors 1 to 3. Without a third person, play Do Sit Down.
 
 1. Each player takes 15 coins and secretly writes down the highest price they would ever pay for a potato.
 2. The caller draws a slip, keeps it hidden, and gives the potato to the player who lost the last one (at the start, to either).
