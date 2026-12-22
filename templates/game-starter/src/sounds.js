@@ -9,7 +9,7 @@ const MUSIC = {
   hat: [null, null, 'x', null, null, null, 'x', null, null, null, 'x', null, null, 'x', 'x', null],
 };
 
-// 每个玩家的 dash 有自己的噪声，按玩家编号排列，两个玩家同时 dash 时两个声音都能听到。
+// 每个玩家的 dash 有自己的噪声，按玩家编号排列，两个玩家同时 dash 时各用一个声部。
 // white 比 pink 明亮，所以音量更低
 const DASH_NOISES = [
   { type: 'pink', volume: -16 },
@@ -67,7 +67,7 @@ function createInstruments() {
 }
 
 // NoiseSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
-// 同一时刻的第二次触发顺延 NOISE_START_GAP_SECONDS，听起来仍然是同时
+// 同一时刻的第二次触发顺延 NOISE_START_GAP_SECONDS
 const NOISE_START_GAP_SECONDS = 0.002;
 const lastNoiseStartSeconds = new WeakMap();
 
@@ -90,7 +90,7 @@ const SOUNDS = {
     instruments.blip.triggerAttackRelease(note, '32n', now);
   },
   dash: (now, playerIndex) => triggerNoise(instruments.whooshes[playerIndex], '16n', now),
-  // 短促、干涩：两个相邻的音同时响
+  // 相差半音的两个音同时响 0.05 秒
   refuse: (now) => instruments.blip.triggerAttackRelease(['C#4', 'D4'], 0.05, now),
   smash: (now) => {
     instruments.thump.triggerAttackRelease('C2', '8n', now);

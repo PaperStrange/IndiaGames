@@ -24,9 +24,6 @@ const FRAME_LIMIT = 600;
 // 页面没有载入，游戏不再产生帧，或者一局的时钟不再走的时候，等待在这么多毫秒之后结束
 const STALL_MILLISECONDS = 120000;
 const RESULT_HOLD_MILLISECONDS = TUNING.input.resultHoldSeconds * 1000;
-// 结算画面停留的时间按游戏时钟计算，按页面时钟测量时允许相差的毫秒数
-const RESULT_HOLD_TOLERANCE_MILLISECONDS = 150;
-
 const passed = (label) => console.log(`ok   ${label}`);
 
 // 检查跟随 src/modes.js 的 OFFERED_MODES：第一个 mode 是默认值，没有选择的检查只在提供两个以上 mode 时运行，
@@ -113,16 +110,18 @@ const waitForAgainPrompt = (target) =>
     AGAIN_TEXTS,
   );
 
-// 从现在起记录结算画面的经过，时间都是页面的 performance.now()：
-// shownAt 结算画面出现，promptAt 提示出现，nextRoundAt 下一局开始，pressTimes 每一次按下 Space 或 Enter
+// 从现在起记录结算画面的经过。shownAt 结算画面出现，promptAt 提示出现，nextRoundAt 下一局开始，
+// pressTimes 每一次按下 Space 或 Enter 到达页面，这些时间都是页面的 performance.now()。
+// holdMilliseconds 是提示出现之前经过的游戏时间，也就是每一帧的 delta 之和，结算画面的停留时间按它计算。
+// frames 每一帧一项：提示是否显示，显示的圆点数，亮起的圆点数，运行中的 tween 数
 const startResultRecording = (target) =>
   target.evaluate((texts) => {
-    const recording = { shownAt: null, promptAt: null, nextRoundAt: null, pressTimes: [] };
+    const recording = { shownAt: null, promptAt: null, nextRoundAt: null, pressTimes: [], holdMilliseconds: 0, frames: [] };
     window.resultRecording = recording;
     window.addEventListener(
       'keydown',
       (event) => {
-        if (!event.repeat && (event.code === 'Space' || event.code === 'Enter')) recording.pressTimes.push(event.timeStamp);
+        if (!event.repeat && (event.code === 'Space' || event.code === 'Enter')) recording.pressTimes.push(performance.now());
       },
       { capture: true },
     );
@@ -130,13 +129,37 @@ const startResultRecording = (target) =>
       const { scene } = window.game;
       if (scene.isActive('over')) {
         recording.shownAt ??= performance.now();
-        const promptShows = scene.getScene('over').children.list.some((object) => object.type === 'Text' && object.visible && texts.includes(object.text));
+        if (recording.promptAt === null) recording.holdMilliseconds += window.game.loop.delta;
+        const over = scene.getScene('over');
+        const visible = over.children.list.filter((object) => object.visible);
+        const promptShows = visible.some((object) => object.type === 'Text' && texts.includes(object.text));
         if (promptShows) recording.promptAt ??= performance.now();
+        const dotTextures = visible.filter((object) => object.type === 'Image').map((image) => image.texture.key);
+        const litDots = dotTextures.filter((key) => key === 'wait-dot-lit').length;
+        const dots = litDots + dotTextures.filter((key) => key === 'wait-dot').length;
+        recording.frames.push({ promptShows, dots, litDots, tweens: over.tweens.getTweens().length });
       } else if (recording.shownAt !== null && scene.isActive('play')) recording.nextRoundAt ??= performance.now();
     });
   }, AGAIN_TEXTS);
 
 const readResultRecording = (target) => target.evaluate(() => window.resultRecording);
+
+// 结算画面停留 resultHoldSeconds 之后才显示提示。停留时间里三个圆点在提示的位置上，
+// 默认设置下一个接一个亮起，减少动态效果时一直静止；提示出现时圆点消失。返回停留时间里的帧数
+function assertResultHold({ holdMilliseconds, frames }, label, reducedMotion) {
+  assert.ok(
+    holdMilliseconds >= RESULT_HOLD_MILLISECONDS,
+    `${label}: the prompt for the next round appears after the hold of ${RESULT_HOLD_MILLISECONDS} ms (${Math.round(holdMilliseconds)} ms)`,
+  );
+  const holdFrames = frames.filter((frame) => !frame.promptShows);
+  const promptFrames = frames.filter((frame) => frame.promptShows);
+  assert.ok(holdFrames.every((frame) => frame.dots === 3), `${label}: three dots show during the hold`);
+  assert.ok(promptFrames.length > 0 && promptFrames.every((frame) => frame.dots === 0), `${label}: the prompt takes the place of the dots`);
+  assert.ok(holdFrames.every((frame) => frame.tweens === 0), `${label}: no tween runs during the hold`);
+  const litCounts = holdFrames.map((frame) => frame.litDots).filter((count, index, counts) => count !== counts[index - 1]);
+  assert.deepEqual(litCounts, reducedMotion ? [0] : [1, 2, 3], `${label}: the dots ${reducedMotion ? 'stand still' : 'light up one after the other'}`);
+  return holdFrames.length;
+}
 
 // play scene 不在运行时返回 null（一局结束与读取之间存在先后顺序）。
 // sprites 按玩家编号排列，player 是玩家 1 的位置；出局的玩家 active 为 false
@@ -293,18 +316,20 @@ async function createTouch(context, page, canvasOwner = page) {
 }
 
 // 通过 CDP 观察 page 的 AudioContext，在 page.goto 之前调用。
-// audio.state 是浏览器报告的 AudioContext 状态，audio.nodeCount 是到现在为止创建的 AudioNode 数量。
+// audio.state 是浏览器报告的 AudioContext 状态，audio.nodeCount 是到现在为止创建的 AudioNode 数量，
+// audio.oscillatorCount 是其中的 OscillatorNode 数量：bass 与 blip 的每一个音创建一个，dash 的噪声不创建。
 // evaluate 执行 expression 时没有用户手势；Playwright 自己的 evaluate 与 waitForFunction 会被浏览器算作手势
 async function watchAudio(context, page) {
   const devtools = await context.newCDPSession(page);
-  const audio = { state: null, nodeCount: 0 };
+  const audio = { state: null, nodeCount: 0, oscillatorCount: 0 };
   const keepState = ({ context: audioContext }) => {
     audio.state = audioContext.contextState;
   };
   devtools.on('WebAudio.contextCreated', keepState);
   devtools.on('WebAudio.contextChanged', keepState);
-  devtools.on('WebAudio.audioNodeCreated', () => {
+  devtools.on('WebAudio.audioNodeCreated', ({ node }) => {
     audio.nodeCount += 1;
+    if (node.nodeType === 'Oscillator') audio.oscillatorCount += 1;
   });
   await devtools.send('WebAudio.enable');
   const evaluate = async (expression) => {
@@ -313,6 +338,19 @@ async function watchAudio(context, page) {
     return result.value;
   };
   return { audio, evaluate };
+}
+
+// 两个玩家的 dash 键，按玩家编号排列
+const DUO_DASH_KEYS = ['Space', 'Enter'];
+
+// 很快地连续按十次 key，返回按下的次数与这段时间里创建的 OscillatorNode 数量。
+// 这段时间很短，音乐在里面最多创建几个，所以数量说明这些按下有没有声音
+async function pressAndCountOscillators(page, audio, key) {
+  const presses = 10;
+  const countBefore = audio.oscillatorCount;
+  for (let press = 0; press < presses; press += 1) await page.keyboard.press(key);
+  await page.waitForTimeout(100);
+  return { presses, oscillators: audio.oscillatorCount - countBefore };
 }
 
 // 每 50 毫秒检查一次 condition，直到它成立
@@ -836,6 +874,7 @@ try {
   // ---------- 桌面：键盘 ----------
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   watch(page, 'desktop');
+  const { audio: desktopAudio } = await watchAudio(page.context(), page);
   await page.goto(`${baseUrl}?seed=7&lang=en`);
   await waitForScene(page, 'title');
   passed('the build boots to the title scene');
@@ -914,6 +953,18 @@ try {
   assert.ok(refusalFrames.some((frame) => frame.markScale > 1), 'by default the mark of a refused dash moves');
   passed(`a dash pressed during the cooldown is refused: player 1 shows the cooldown and a mark for ${refusalFrames.length} frames, and is itself again afterwards`);
 
+  // 'refuse' 是两个音，所以每一次被拒绝的按下创建两个 OscillatorNode
+  const dashesBefore = (await readRound(page)).state.players[0].dashes;
+  const refusals = await pressAndCountOscillators(page, desktopAudio, 'Space');
+  const refusedPresses = refusals.presses - ((await readRound(page)).state.players[0].dashes - dashesBefore);
+  assert.ok(refusedPresses >= refusals.presses / 2, `most presses in a row are refused (${refusedPresses} of ${refusals.presses})`);
+  assert.ok(
+    refusals.oscillators >= refusedPresses * 2,
+    `each refused dash plays its two notes (${refusals.oscillators} oscillators for ${refusedPresses} refused presses)`,
+  );
+  passed(`${refusedPresses} refused dashes in a row each play their sound (${refusals.oscillators} oscillators)`);
+  await waitForDashReady(page);
+
   await page.keyboard.press('KeyP');
   await waitForScene(page, 'pause');
   const secondsLeftWhenPaused = await page.evaluate(() => window.game.scene.getScene('play').state.secondsLeft);
@@ -933,6 +984,7 @@ try {
   passed('P pauses and resumes the round, and M mutes and unmutes while the round is paused');
 
   // bot：追逐最近的 mote；shade 靠近时，dash 可用就朝向它 dash，dash 还在冷却就远离它
+  await startResultRecording(page);
   const hold = createKeyHolder(page);
   const checkClock = followRoundClock(`a round with ${DEFAULT_MODE}`);
   while (!(await sceneIsActive(page, 'over'))) {
@@ -972,6 +1024,11 @@ try {
   await page.waitForTimeout(300);
   assert.equal(await sceneIsActive(page, 'over'), true, 'M keeps the result screen');
   passed('M on the result screen mutes and unmutes, and the result screen stays');
+  const resultRecording = await readResultRecording(page);
+  const holdFrameCount = assertResultHold(resultRecording, 'by default', false);
+  passed(
+    `the result stays ${Math.round(resultRecording.holdMilliseconds)} ms of the game clock before the prompt shows, and three dots light up one after the other in its place (${holdFrameCount} frames observed)`,
+  );
 
   await page.keyboard.press('Space');
   await waitForScene(page, 'play');
@@ -1001,6 +1058,7 @@ try {
   if (DUO_OFFERED) {
     const duoPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     watch(duoPage, 'two players, keyboard');
+    const { audio: duoAudio } = await watchAudio(duoPage.context(), duoPage);
     await duoPage.goto(`${baseUrl}?seed=7&lang=en`);
     await waitForScene(duoPage, 'title');
     await chooseModeByKey(duoPage, 'duo');
@@ -1037,7 +1095,7 @@ try {
     // 玩家 2 用方向键与 Enter 玩，做法与一个玩家时的 bot 相同
     const duoHold = createKeyHolder(duoPage);
     const pressBothDashKeys = async () => {
-      for (const key of ['Space', 'Enter']) await duoPage.keyboard.press(key);
+      for (const key of DUO_DASH_KEYS) await duoPage.keyboard.press(key);
     };
     await startResultRecording(duoPage);
     await startOutRecording(duoPage);
@@ -1051,7 +1109,12 @@ try {
         const [first, second] = round.state.players;
         // 记下第一次看到有玩家出局的那一刻；通常是玩家 1，机器很慢时也可能是玩家 2
         const outIndex = round.state.players.findIndex((player) => player.lives === 0);
-        if (outIndex !== -1 && outSeen === null) outSeen = { round, outIndex };
+        if (outIndex !== -1 && outSeen === null) {
+          outSeen = { round, outIndex };
+          const burst = await pressAndCountOscillators(duoPage, duoAudio, DUO_DASH_KEYS[outIndex]);
+          assert.ok(burst.oscillators < burst.presses, `a dash press of a player who is out plays no sound (${burst.oscillators} oscillators for ${burst.presses} presses)`);
+          outPresses += burst.presses;
+        }
         const wanted = new Set();
         if (first.lives > 0) {
           const target = nearest(round.sprites[0], round.shades);
@@ -1068,7 +1131,7 @@ try {
         await duoHold(wanted);
         // 出局的玩家继续按自己的 dash 键
         if (outSeen !== null) {
-          await duoPage.keyboard.press(['Space', 'Enter'][outSeen.outIndex]);
+          await duoPage.keyboard.press(DUO_DASH_KEYS[outSeen.outIndex]);
           outPresses += 1;
         }
         // 最后一秒里两个玩家不停地按 dash 键，结算画面出现之后继续按
@@ -1126,13 +1189,11 @@ try {
       waitForGame(duoPage, 'a new press starts the next round after the hold', () => window.resultRecording.nextRoundAt !== null),
       pressUntilNextRound(),
     ]);
-    const { shownAt, promptAt, nextRoundAt, pressTimes } = await readResultRecording(duoPage);
+    const recording = await readResultRecording(duoPage);
+    assertResultHold(recording, 'two players', false);
+    const { shownAt, promptAt, nextRoundAt, pressTimes } = recording;
     const pressesInHold = pressTimes.filter((pressedAt) => pressedAt > shownAt && pressedAt < promptAt);
     const pressesAfterPrompt = pressTimes.filter((pressedAt) => pressedAt >= promptAt && pressedAt <= nextRoundAt);
-    assert.ok(
-      promptAt - shownAt >= RESULT_HOLD_MILLISECONDS - RESULT_HOLD_TOLERANCE_MILLISECONDS,
-      `the prompt for the next round appears after the hold of ${RESULT_HOLD_MILLISECONDS} ms (${Math.round(promptAt - shownAt)} ms)`,
-    );
     assert.ok(pressesInHold.length > 0, 'both players pressed their dash keys during the hold');
     assert.ok(pressesAfterPrompt.length > 0, 'the next round starts by a press that began after the hold');
     passed(
@@ -1396,6 +1457,7 @@ try {
 
   // 不再操作，shade 会抓住 player：失去生命时画面不摇晃、不闪光，结算画面同样静止。
   // 提供 duo 时，两个玩家的一局在另一个页面里同时进行
+  await startResultRecording(calmPage);
   const [calmRound, calmDuo] = await Promise.all([watchUntilResult(calmPage), DUO_OFFERED ? playCalmDuoRound() : null]);
   assert.ok(calmRound.livesLost > 0, 'reduced motion: the player loses a life while the round is watched');
   assert.ok(calmRound.lostLifeTextFrames > 0, 'reduced motion: a lost life shows "-1"');
@@ -1403,9 +1465,10 @@ try {
   for (const effect of ['shakeFrames', 'flashFrames', 'particleFrames', 'tweenFrames']) {
     assert.equal(calmRound[effect], 0, `reduced motion: ${effect} over ${calmRound.frames} frames`);
   }
-  await assertSceneStandsStill(calmPage, 'over', 'reduced motion, result screen');
   await waitForAgainPrompt(calmPage);
+  const calmHoldFrameCount = assertResultHold(await readResultRecording(calmPage), 'reduced motion', true);
   await assertSceneStandsStill(calmPage, 'over', 'reduced motion, result screen with the prompt');
+  passed(`with reduced motion the three dots of the result screen stand still until the prompt takes their place (${calmHoldFrameCount} frames observed)`);
   passed(
     `with reduced motion losing ${calmRound.livesLost} lives shows "-1" and a still burst, with no camera shake, flash, particle or tween (${calmRound.frames} frames observed), and the result screen stands still`,
   );
