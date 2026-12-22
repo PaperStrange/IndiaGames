@@ -72,6 +72,14 @@ export function createTextures(scene) {
   graphics.generateTexture('heart', 30, 30);
   graphics.clear();
 
+  // 结算画面停留时间里的圆点：还没有亮的是一个圆环，亮起的是一个填满的圆
+  const waitDotRadius = 9;
+  graphics.lineStyle(3, PALETTE.control).strokeCircle(waitDotRadius, waitDotRadius, waitDotRadius - 1.5);
+  graphics.generateTexture('wait-dot', waitDotRadius * 2, waitDotRadius * 2);
+  graphics.fillStyle(PALETTE.control).fillCircle(waitDotRadius, waitDotRadius, waitDotRadius);
+  graphics.generateTexture('wait-dot-lit', waitDotRadius * 2, waitDotRadius * 2);
+  graphics.clear();
+
   // 静音控件的两个状态：喇叭加上两道声波表示有声音，喇叭加上叉号表示静音
   const drawSpeaker = () => {
     graphics.fillStyle(PALETTE.control).fillRect(4, 17, 10, 14);

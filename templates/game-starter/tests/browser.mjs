@@ -20,7 +20,9 @@ const SMALLEST_TEXT_CSS_PIXELS = 14;
 const SMALLEST_TARGET_CSS_PIXELS = 44;
 // 一局最迟在这么多毫秒之内结束
 const ROUND_END_MILLISECONDS = (TUNING.roundSeconds + 20) * 1000;
-const RESULT_HOLD_MILLISECONDS = TUNING.input.resultHoldSeconds * 1000 + 300;
+const RESULT_HOLD_MILLISECONDS = TUNING.input.resultHoldSeconds * 1000;
+// 结算画面停留的时间按游戏时钟计算，按页面时钟测量时允许相差的毫秒数
+const RESULT_HOLD_TOLERANCE_MILLISECONDS = 150;
 
 const passed = (label) => console.log(`ok   ${label}`);
 
@@ -73,6 +75,44 @@ const waitForScene = (target, key, timeoutMilliseconds = 10000) =>
   });
 
 const sceneIsActive = (target, key) => target.evaluate((sceneKey) => window.game.scene.isActive(sceneKey), key);
+
+// 结算画面上开始下一局的提示，每个 locale 一条
+const AGAIN_TEXTS = LOCALES.map((locale) => resources[locale].translation.again);
+
+// 等到结算画面显示出开始下一局的提示
+const waitForAgainPrompt = (target) =>
+  target.waitForFunction(
+    (texts) =>
+      window.game.scene.isActive('over') &&
+      window.game.scene.getScene('over').children.list.some((object) => object.type === 'Text' && object.visible && texts.includes(object.text)),
+    AGAIN_TEXTS,
+    { timeout: RESULT_HOLD_MILLISECONDS + 10000 },
+  );
+
+// 从现在起记录结算画面的经过，时间都是页面的 performance.now()：
+// shownAt 结算画面出现，promptAt 提示出现，nextRoundAt 下一局开始，pressTimes 每一次按下 Space 或 Enter
+const startResultRecording = (target) =>
+  target.evaluate((texts) => {
+    const recording = { shownAt: null, promptAt: null, nextRoundAt: null, pressTimes: [] };
+    window.resultRecording = recording;
+    window.addEventListener(
+      'keydown',
+      (event) => {
+        if (!event.repeat && (event.code === 'Space' || event.code === 'Enter')) recording.pressTimes.push(event.timeStamp);
+      },
+      { capture: true },
+    );
+    window.game.events.on('poststep', () => {
+      const { scene } = window.game;
+      if (scene.isActive('over')) {
+        recording.shownAt ??= performance.now();
+        const promptShows = scene.getScene('over').children.list.some((object) => object.type === 'Text' && object.visible && texts.includes(object.text));
+        if (promptShows) recording.promptAt ??= performance.now();
+      } else if (recording.shownAt !== null && scene.isActive('play')) recording.nextRoundAt ??= performance.now();
+    });
+  }, AGAIN_TEXTS);
+
+const readResultRecording = (target) => target.evaluate(() => window.resultRecording);
 
 // play scene 不在运行时返回 null（一局结束与读取之间存在先后顺序）。
 // sprites 按玩家编号排列，player 是玩家 1 的位置；出局的玩家 active 为 false
@@ -361,6 +401,10 @@ async function checkLayout(context, sizeLabel, locale, mode) {
   await waitForScene(sizePage, 'play');
   await waitForScene(sizePage, 'over', ROUND_END_MILLISECONDS);
   await measure('over', 'result', 1);
+  await waitForAgainPrompt(sizePage);
+  const promptLayout = await measure('over', 'result with the prompt', 1);
+  const { again } = resources[locale].translation;
+  assert.ok(promptLayout.texts.some((text) => text.name === again), `${sizeLabel} ${locale} ${mode}: the prompt for the next round is on screen`);
 
   await sizePage.close();
   return `at ${sizeLabel} in ${locale} with mode ${mode}, every screen inside the viewport: ${describeSizes(layouts)}`;
@@ -562,11 +606,16 @@ const watchUntilResult = (target, giveUpMilliseconds) =>
     giveUpMilliseconds,
   );
 
-// 一个 scene 里运行中的 tween 数，以及每个对象的 alpha
+// 一个 scene 里运行中的 tween 数，以及每个对象的 alpha 与 texture
 const readSceneMotion = (target, sceneKey) =>
   target.evaluate((key) => {
     const scene = window.game.scene.getScene(key);
-    return { tweens: scene.tweens.getTweens().length, alphas: scene.children.list.map((object) => object.alpha) };
+    const objects = scene.children.list;
+    return {
+      tweens: scene.tweens.getTweens().length,
+      alphas: objects.map((object) => object.alpha),
+      textures: objects.map((object) => object.texture?.key ?? null),
+    };
   }, sceneKey);
 
 // 减少动态效果时，这个 scene 没有 tween，每个对象都完全不透明，并且过一段时间仍然如此
@@ -717,7 +766,13 @@ try {
     `a full round reaches the result screen (${result.reason}, player 1 score ${playerOneResult.score}, motes ${playerOneResult.collected}, shades ${playerOneResult.smashed})`,
   );
 
-  await page.waitForTimeout(RESULT_HOLD_MILLISECONDS);
+  // 停留时间里按下空格键并一直按住：提示出现之后，这个键的重复事件不开始下一局
+  await page.keyboard.down('Space');
+  await waitForAgainPrompt(page);
+  await page.keyboard.down('Space');
+  await page.waitForTimeout(300);
+  assert.equal(await sceneIsActive(page, 'over'), true, 'a key held through the hold does not start the next round');
+  await page.keyboard.up('Space');
   await waitForMuteTexture(page, 'over', 'sound-on');
   await page.keyboard.press('KeyM');
   await waitForMuteTexture(page, 'over', 'sound-off');
@@ -729,7 +784,7 @@ try {
 
   await page.keyboard.press('Space');
   await waitForScene(page, 'play');
-  passed('Space on the result screen starts the next round');
+  passed('a Space key held through the hold of the result screen starts nothing, and a new press of Space starts the next round');
   await page.close();
 
   // ---------- 桌面：没有用户手势的开始 ----------
@@ -787,6 +842,10 @@ try {
     // 两个 bot 同时用键盘玩：玩家 1 用 W A S D 走向最近的 shade，直到失去全部生命；
     // 玩家 2 用方向键与 Enter 玩，做法与一个玩家时的 bot 相同
     const duoHold = createKeyHolder(duoPage);
+    const pressBothDashKeys = async () => {
+      for (const key of ['Space', 'Enter']) await duoPage.keyboard.press(key);
+    };
+    await startResultRecording(duoPage);
     const duoDeadline = Date.now() + ROUND_END_MILLISECONDS;
     let outSeen = null;
     while (!(await sceneIsActive(duoPage, 'over'))) {
@@ -811,10 +870,13 @@ try {
           for (const key of arrowKeysToward(round.sprites[1], goal, shadeIsClose && !dashNow)) wanted.add(key);
         }
         await duoHold(wanted);
-        if (dashNow) await duoPage.keyboard.press('Enter');
+        // 最后一秒里两个玩家不停地按 dash 键，结算画面出现之后继续按
+        if (round.state.secondsLeft < 1) await pressBothDashKeys();
+        else if (dashNow) await duoPage.keyboard.press('Enter');
       }
       await duoPage.waitForTimeout(50);
     }
+    await pressBothDashKeys();
     await duoHold(new Set());
     assert.ok(outSeen !== null, 'a player lost every life during the round');
     const outNumber = outSeen.outIndex + 1;
@@ -844,6 +906,28 @@ try {
     assert.ok(overTexts.includes(english.modeDuo), 'the result screen shows the mode');
     passed(
       `with two players, player ${outNumber} is out at ${Math.ceil(outSeen.round.state.secondsLeft)} s left while player ${otherIndex + 1} plays on; the result screen gives ${duoScores.join(' and ')}, the total ${duoResult.total} and "${verdict}" (${duoResult.reason})`,
+    );
+
+    // 两个玩家继续不停地按 dash 键，直到下一局开始
+    const mashingDeadline = Date.now() + RESULT_HOLD_MILLISECONDS + 10000;
+    let recording = await readResultRecording(duoPage);
+    while (recording.nextRoundAt === null) {
+      assert.ok(Date.now() < mashingDeadline, 'a new press starts the next round after the hold');
+      await pressBothDashKeys();
+      await duoPage.waitForTimeout(50);
+      recording = await readResultRecording(duoPage);
+    }
+    const { shownAt, promptAt, nextRoundAt, pressTimes } = recording;
+    const pressesInHold = pressTimes.filter((pressedAt) => pressedAt > shownAt && pressedAt < promptAt);
+    const pressesAfterPrompt = pressTimes.filter((pressedAt) => pressedAt >= promptAt && pressedAt <= nextRoundAt);
+    assert.ok(
+      promptAt - shownAt >= RESULT_HOLD_MILLISECONDS - RESULT_HOLD_TOLERANCE_MILLISECONDS,
+      `the prompt for the next round appears after the hold of ${RESULT_HOLD_MILLISECONDS} ms (${Math.round(promptAt - shownAt)} ms)`,
+    );
+    assert.ok(pressesInHold.length > 0, 'both players pressed their dash keys during the hold');
+    assert.ok(pressesAfterPrompt.length > 0, 'the next round starts by a press that began after the hold');
+    passed(
+      `while both players keep pressing their dash keys, the result stays ${Math.round(nextRoundAt - shownAt)} ms: ${pressesInHold.length} presses during the hold start nothing, and a new press after the prompt starts the next round`,
     );
     await duoPage.close();
 
@@ -1077,6 +1161,8 @@ try {
     assert.equal(calmRound[effect], 0, `reduced motion: ${effect} over ${calmRound.frames} frames`);
   }
   await assertSceneStandsStill(calmPage, 'over', 'reduced motion, result screen');
+  await waitForAgainPrompt(calmPage);
+  await assertSceneStandsStill(calmPage, 'over', 'reduced motion, result screen with the prompt');
   passed(
     `with reduced motion losing ${calmRound.livesLost} lives shows no camera shake, flash, particle or tween (${calmRound.frames} frames observed), and the result screen stands still`,
   );
@@ -1199,7 +1285,12 @@ try {
 
   // 不再操作，等这一局结束
   await waitForScene(touchPage, 'over', ROUND_END_MILLISECONDS);
-  await touchPage.waitForTimeout(RESULT_HOLD_MILLISECONDS);
+  // 停留时间里按下的手指，在提示出现之后才抬起
+  await fingers('touchStart', [{ x: WORLD.width / 2, y: WORLD.height / 2, id: 1 }]);
+  await waitForAgainPrompt(touchPage);
+  await fingers('touchEnd', []);
+  await touchPage.waitForTimeout(300);
+  assert.equal(await sceneIsActive(touchPage, 'over'), true, 'a finger held through the hold does not start the next round');
   const resultMute = await readControlCenter(touchPage, 'over', 'muteControl');
   await tap(resultMute.x, resultMute.y);
   await waitForMuteTexture(touchPage, 'over', 'sound-on');
@@ -1207,7 +1298,7 @@ try {
   assert.equal(await sceneIsActive(touchPage, 'over'), true, 'a tap on the mute control keeps the result screen');
   await tap(WORLD.width / 2, WORLD.height / 2);
   await waitForScene(touchPage, 'play');
-  passed('on the result screen a tap on the mute control unmutes, and a tap elsewhere starts the next round');
+  passed('on the result screen a finger held through the hold starts nothing, a tap on the mute control unmutes, and a tap elsewhere starts the next round');
 
   // ---------- 手机横屏：两个玩家，触摸（提供 duo 时；按钮的检查只在有选择时进行） ----------
   if (DUO_OFFERED) {

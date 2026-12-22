@@ -25,5 +25,5 @@ export const TUNING = {
     maxSpeed: 260,
     smashScore: 50,
   },
-  input: { tapMilliseconds: 250, tapTravel: 24, steerDeadZone: 24, stickDeadZone: 0.25, resultHoldSeconds: 0.6 },
+  input: { tapMilliseconds: 250, tapTravel: 24, steerDeadZone: 24, stickDeadZone: 0.25, resultHoldSeconds: 2 },
 };
