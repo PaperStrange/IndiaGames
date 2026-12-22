@@ -175,7 +175,7 @@ async function capturePlay(gameFolder, submissionFolder, options) {
     version: manifest.version,
     source_commit: manifest.source_commit,
     build_zip_sha256: sha256(buildZip),
-    evidence_class: 'automated demo QA: a script played this round, no person did',
+    evidence_class: 'automated demo QA: a script played this round',
     played_at: new Date(roundStart).toISOString(),
     mode,
     locale: options.locale,
@@ -209,10 +209,12 @@ const [command, ...paths] = positionals;
 if (command === 'play' && paths.length === 2) {
   await capturePlay(resolve(paths[0]), resolve(paths[1]), values);
 } else if (command === 'cover' && paths.length === 3) {
+  const coverPath = resolve(paths[2]);
+  if (existsSync(coverPath)) throw new Error(`${coverPath} exists: choose a new name for the cover`);
   const browser = await launchBrowser(resolve(paths[0]));
-  await writeCover(browser, resolve(paths[1]), resolve(paths[2]), values.size);
+  await writeCover(browser, resolve(paths[1]), coverPath, values.size);
   await browser.close();
-  console.log(`Cover: ${resolve(paths[2])}`);
+  console.log(`Cover: ${coverPath}`);
 } else {
   throw new Error('usage: capture-play.mjs play <game-folder> <submission-folder> | cover <game-folder> <capture.png> <cover.png>');
 }

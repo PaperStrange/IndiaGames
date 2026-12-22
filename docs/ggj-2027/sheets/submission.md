@@ -41,7 +41,7 @@ globalgamejam.org refuses automated requests, so no agent has seen the jam's for
 
 **How to start the download**, text for the description:
 
-> Play it in the browser on this page. To run the download, unzip it, open a terminal in the folder that holds `index.html`, run `python3 -m http.server 8200 --bind 127.0.0.1` (on Windows `py -m http.server 8200 --bind 127.0.0.1`), and open http://127.0.0.1:8200/ in a browser. Python 3 is needed.
+> [Play it in the browser on this page, or at: address of the page, filled in by the owner.] To run the download, unzip it, open a terminal in the folder that holds `index.html`, run `python3 -m http.server 8200 --bind 127.0.0.1` (on Windows `py -m http.server 8200 --bind 127.0.0.1`), and open http://127.0.0.1:8200/ in a browser. Python 3 is needed.
 
 ## Before the upload
 

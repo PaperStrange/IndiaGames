@@ -1,6 +1,8 @@
 import hashlib
 import json
+import os
 from pathlib import Path
+import resource
 import shutil
 import subprocess
 import tempfile
@@ -14,6 +16,8 @@ SCRATCH = REPOSITORY / ".scratch"
 GAME_ID = "package-test-game"
 VERSION = "0.1.0"
 PACKAGE_NAME = f"{GAME_ID}-{VERSION}"
+RANDOM_FILE_BYTES = 600_000
+FILE_LIMIT_BYTES = 1_000_000
 
 # 一个没有依赖的小项目，check 把 page/ 复制成 dist/。
 # 两个 script 都按真实的方式运行：git archive、npm ci、npm run check、manifest、zip
@@ -71,9 +75,10 @@ class PackageSubmissionTest(unittest.TestCase):
         build_folder = SCRATCH / f"{PACKAGE_NAME}-{self.git('rev-parse', '--short', 'HEAD')}"
         self.addCleanup(shutil.rmtree, build_folder, ignore_errors=True)
 
-    def package(self):
+    def package(self, **options):
         return subprocess.run(
-            [str(SCRIPT), str(self.game_folder), GAME_ID, str(self.output_root)], capture_output=True, text=True
+            [str(SCRIPT), str(self.game_folder), GAME_ID, str(self.output_root)],
+            capture_output=True, text=True, **options
         )
 
     def test_the_package_holds_the_export_and_the_source_of_one_commit(self):
@@ -122,6 +127,18 @@ class PackageSubmissionTest(unittest.TestCase):
         self.commit("Break the check")
         self.assertNotEqual(self.package().returncode, 0)
         self.assertFalse(self.submission_folder.exists())
+
+    def test_a_failure_after_the_export_leaves_no_package(self):
+        # 每个文件都小于 file size limit，两个文件合成的 build zip 超过它：export 成功，zip 失败
+        for name in ("first.bin", "second.bin"):
+            (self.game_folder / "page" / name).write_bytes(os.urandom(RANDOM_FILE_BYTES))
+        self.commit("Add two files that do not compress")
+        result = self.package(
+            preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_FSIZE, (FILE_LIMIT_BYTES, FILE_LIMIT_BYTES))
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertTrue((self.output_root / "development" / GAME_ID / VERSION / "index.html").exists(), result.stderr)
+        self.assertEqual(list((self.output_root / "submission").iterdir()), [])
 
     def test_an_existing_package_stays_as_it_is(self):
         self.assertEqual(self.package().returncode, 0)

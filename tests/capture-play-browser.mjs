@@ -78,6 +78,11 @@ const chosenPicture = await readPicture(chosenCover);
 assert.equal(`${chosenPicture.width}x${chosenPicture.height}`, '630x500');
 assert.ok(chosenPicture.colorCount > 1);
 passed(`the cover is ${record.cover.size}, and a cover from another capture takes the size asked for`);
+
+const secondCover = run('cover', gameFolder, join(capturesFolder, playCaptures[0].name), join(capturesFolder, 'cover.png'));
+assert.notEqual(secondCover.status, 0);
+assert.match(secondCover.stderr, /exists/);
+passed('an existing cover stays as it is');
 await browser.close();
 
 const again = run('play', gameFolder, submissionFolder);

@@ -30,16 +30,21 @@ fi
 
 # export 运行期间如果有新的 commit，export 与 source archive 会来自不同的 commit
 if [[ "$(git -C "$source_folder" rev-parse HEAD)" != "$source_commit" ]]; then
-  echo "HEAD of $source_folder moved during the export: run the packaging again" >&2
+  echo "HEAD of $source_folder moved during the export: run the packaging again with a new output root" >&2
   exit 1
 fi
 
-mkdir -p "$submission_folder"
-(cd "$output_root/development/$game_id/$version" && zip -q -X -r "$submission_folder/$package_name-build.zip" .)
+# 四个文件都写好之后才改成最终的名字，因此 submission_folder 存在就表示 package 完整
+mkdir -p "$output_root/submission"
+work_folder="$(mktemp -d "$output_root/submission/.packaging-XXXXXX")"
+trap 'rm -rf "$work_folder"' EXIT
+chmod 755 "$work_folder"
+(cd "$output_root/development/$game_id/$version" && zip -q -X -r "$work_folder/$package_name-build.zip" .)
 git -C "$source_folder" archive --format=zip --prefix="$package_name-source/" \
-  --output="$submission_folder/$package_name-source.zip" "$source_commit"
-cp "$output_root/$package_name.json" "$submission_folder/"
-(cd "$submission_folder" && sha256sum "$package_name-build.zip" "$package_name-source.zip" "$package_name.json" > SHA256SUMS)
+  --output="$work_folder/$package_name-source.zip" "$source_commit"
+cp "$output_root/$package_name.json" "$work_folder/"
+(cd "$work_folder" && sha256sum "$package_name-build.zip" "$package_name-source.zip" "$package_name.json" > SHA256SUMS)
+mv "$work_folder" "$submission_folder"
 
 echo "Submission package: $submission_folder"
 echo "The build needs a web server: index.html shows no game when it is opened by a double click."
