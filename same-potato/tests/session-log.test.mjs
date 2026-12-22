@@ -47,19 +47,19 @@ test('two rounds by keys: start, first steering, first action, result, restart a
     up(7500, 'ArrowLeft'),
     down(9000, 'Enter'),
     up(9100, 'Enter'),
-    enter(35000, 'over', { reason: 'timeUp' }),
+    enter(35000, 'over', { reason: 'bell' }),
     [36000, 'gap', { milliseconds: 900 }],
     down(39000, 'Enter'),
     enter(39100, 'play', { mode: 'duo', inputs: ['keys', 'keys'] }),
-    enter(50000, 'over', { reason: 'noLives' }),
+    enter(50000, 'over', { reason: 'broke' }),
   ]);
   const measures = readMeasures(session);
   assert.equal(measures.secondsToStart, 4);
   assert.deepEqual(
     measures.rounds.map(({ seconds, reason }) => ({ seconds, reason })),
     [
-      { seconds: 30, reason: 'timeUp' },
-      { seconds: 10.9, reason: 'noLives' },
+      { seconds: 30, reason: 'bell' },
+      { seconds: 10.9, reason: 'broke' },
     ],
   );
   assert.deepEqual(measures.rounds[0].players, [
@@ -85,7 +85,7 @@ test('a pause belongs to the same round, and presses during it are no actions of
     up(4100, 'Space'),
     enter(5000, 'play', { mode: 'solo', inputs: ['keys'] }),
     down(6000, 'Space'),
-    enter(11000, 'over', { reason: 'timeUp' }),
+    enter(11000, 'over', { reason: 'bell' }),
   ]);
   const { rounds } = readMeasures(session);
   assert.equal(rounds.length, 1);
@@ -103,12 +103,30 @@ test('touch: each half belongs to its player, a long hold steers, a quick tap an
     press(4000, 3, 0.8),
     lift(4120, 3, 0.8),
     lift(5000, 1, 0.6),
-    enter(9000, 'over', { reason: 'timeUp' }),
+    enter(9000, 'over', { reason: 'bell' }),
   ]);
   assert.deepEqual(readMeasures(session).rounds[0].players, [
     { firstSteerSeconds: 1, firstActSeconds: 2, acts: 1 },
     { firstSteerSeconds: null, firstActSeconds: 3.12, acts: 1 },
   ]);
+});
+
+test('a game without steering: every finger is an action at the moment it touches, however long it stays', () => {
+  const session = createSession(20000, [
+    enter(0, 'title'),
+    enter(1000, 'play', { mode: 'duo', inputs: ['touch', 'touch'] }),
+    press(2000, 1, 0.2),
+    press(2500, 2, 0.3),
+    press(3000, 3, 0.8),
+    lift(5000, 1, 0.2),
+    enter(9000, 'over', { reason: 'bell' }),
+  ]);
+  session.keyOwners = { 2: [{ steer: [], act: ['Space'] }, { steer: [], act: ['Enter'] }] };
+  assert.deepEqual(readMeasures(session).rounds[0].players, [
+    { firstSteerSeconds: null, firstActSeconds: 1, acts: 2 },
+    { firstSteerSeconds: null, firstActSeconds: 2, acts: 1 },
+  ]);
+  assert.ok(describeMeasures(session).includes('M2  in the first round: player 1 acts at 1.0 s, player 2 acts at 2.0 s'));
 });
 
 test('gamepads: one player owns every gamepad, two players own the first and the second', () => {
@@ -117,7 +135,7 @@ test('gamepads: one player owns every gamepad, two players own the first and the
     [2500, 'padbutton', { pad: 1, button: 0, pressed: true }],
     [2600, 'padbutton', { pad: 1, button: 0, pressed: false }],
     [2700, 'padbutton', { pad: 1, button: 3, pressed: true }],
-    enter(3000, 'over', { reason: 'timeUp' }),
+    enter(3000, 'over', { reason: 'bell' }),
     [4000, 'padbutton', { pad: 1, button: 0, pressed: true }],
     enter(4100, 'title'),
   ];

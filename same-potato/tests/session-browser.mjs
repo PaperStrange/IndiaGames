@@ -8,7 +8,6 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import packageInfo from '../package.json' with { type: 'json' };
 import { LOCALES, resources } from '../src/locales.js';
-import { OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
 import { readResult } from './game.mjs';
 import { openStepped, watch, watchAudio } from './page.mjs';
@@ -92,9 +91,8 @@ try {
   // 记录在下一帧看到新的一局
   await page.waitForTimeout(100);
 
-  // 每个玩家同时按住两个方向键与动作键，页面同时忙 BUSY_MILLISECONDS。
-  // bot 自己也会同时按住这么多键，所以这里再加上一个游戏不使用的键
-  const heldTogether = [...CHECKED_KEYS.flatMap((keys, index) => [keys.up, index === 0 ? keys.right : keys.left, keys.act]), 'KeyH'];
+  // 每个玩家同时按住动作键，再加上一个游戏不使用的键，页面同时忙 BUSY_MILLISECONDS
+  const heldTogether = [...CHECKED_KEYS.map((keys) => keys.act), 'KeyH'];
   const hold = createKeyHolder(page);
   await hold(new Set(heldTogether));
   await page.evaluate((busyMilliseconds) => {
@@ -115,7 +113,7 @@ try {
   assert.equal(firstRound.reason, reason, 'M4: the log holds how the first round ended');
   assert.deepEqual(firstRound.players.map((player) => player.acts), acts, 'M3: the log counts every press of each action key in the first round');
   for (const [index, player] of firstRound.players.entries()) {
-    assert.ok(player.firstSteerSeconds !== null && player.firstActSeconds !== null, `M2: player ${index + 1} steers and acts in the first round`);
+    assert.ok(player.firstActSeconds !== null, `M2: player ${index + 1} acts in the first round`);
   }
   assert.deepEqual(measures.results.map(({ endedBy }) => endedBy), [CHECKED_KEYS.at(-1).act], 'M5: the log holds the key that ended the result screen');
   assert.equal(measures.restarts.length, 1, 'M6: one round started after a result');
@@ -141,7 +139,6 @@ try {
   const touchPage = await tablet.newPage();
   await watch(touchPage, 'dist-session touch');
   const touchStepper = await openStepped(touchPage, builtFileUrl('dist-session', { lang: 'en', seed: 1 }));
-  if (OFFERED_MODES.length > 1) await touchPage.keyboard.press(`Digit${OFFERED_MODES.indexOf(CHECKED_MODE) + 1}`);
   const tapPoints = CHECKED_KEYS.map((keys, index) => (index + 0.5) / CHECKED_KEYS.length);
   for (const x of tapPoints) {
     await touchPage.touchscreen.tap(1280 * x, 720 * 0.7);

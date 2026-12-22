@@ -13,12 +13,12 @@ import { TUNING } from '../src/tuning.js';
 import { PLAYER_TEXTURES, readRound } from './game.mjs';
 import { FLOORS, measurePlayer, measureText, outlineOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
-import { builtFileUrl, CHECKED_KEYS, playToEnd, startRound } from './play.mjs';
+import { builtFileUrl, CHECKED_KEYS, LONGEST_ROUND_SECONDS, playToEnd, startRound } from './play.mjs';
 
 // 一局进行的时候，每隔这么多步量一次
 const STEPS_BETWEEN_MOMENTS = 90;
 const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60);
-// 比这个更透明的文字是游戏有意变暗的内容，例如出局的玩家那一侧，不要求看得清
+// 比这个更透明的文字是游戏有意变暗的内容，不要求看得清
 const SMALLEST_ALPHA = 0.5;
 
 const lookIds = process.argv.length > 2 ? process.argv.slice(2) : [GAME_LOOK_ID];
@@ -68,7 +68,7 @@ const readTexts = (page, sceneKey) =>
   );
 
 // 量玩家的那一刻，场地上的文字与其余图形都藏起来，底色是 look 画出的背景。
-// ground 是没有玩家的画面；players[index] 是玩家 index 的 texture、外框与只有这个玩家的画面 shown，已经出局的玩家是 null
+// ground 是没有玩家的画面；players[index] 是玩家 index 的 texture、外框与只有这个玩家的画面 shown，不在画面上的玩家是 null
 const readPlayers = (page) =>
   page.evaluate(() => {
     const { players, others } = window.listFigures();
@@ -164,14 +164,14 @@ async function measureLook(browser, look) {
         stepsLeft -= count;
         const round = await readRound(page);
         if (round === null) return;
-        const showsNewFigure = round.players.some(({ isIn, texture }, index) => isIn && !players[index].has(texture));
+        const showsNewFigure = round.players.some(({ texture }, index) => !players[index].has(texture));
         if (stepsLeft > 0 && !showsNewFigure) return;
         stepsLeft = STEPS_BETWEEN_MOMENTS;
         await measurePlayers(page);
         await measureTexts(page, 'play', `during a round, ${lang}`);
       });
     } else {
-      await stepUntil('the result screen shows', TUNING.roundSeconds + 1, () => window.game.scene.isActive('over'));
+      await stepUntil('the result screen shows', LONGEST_ROUND_SECONDS, () => window.game.scene.isActive('over'));
     }
     await measureTexts(page, 'over', `result screen, ${lang}`);
     await step(RESULT_HOLD_STEPS);

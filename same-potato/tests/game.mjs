@@ -19,13 +19,20 @@ export const PLAYER_TEXTURES = [
   { open: 'hand-two', holding: 'hand-two-holding', pressing: 'hand-two-pressing' },
 ];
 
+// 画在每只手下面的键的 texture，按玩家用来开始的输入方式与玩家编号排列
+export const KEY_HINT_TEXTURES = { keys: ['key-space', 'key-enter'], touch: ['key-touch', 'key-touch'] };
+
+// potato 爆开时的 texture
+export const BURST_TEXTURE = 'potato-burst';
+
 // 标题画面上每个玩家的键的名称，值是 locales.js 里的 key
 export const ACT_KEY_NAMES = ['keySpace', 'keyEnter'];
 
 // 代替每个玩家操作的 bot，按玩家编号排列。每个 bot 是 (round, index) => { act }，说明见 src/bots.js。
-// LOSING_BOT 让玩家花光 coin
+// LOSING_BOTS 让玩家 1 花光 coin：用 LOSING_SEED 玩的一局因此提前结束。tuning.js 的数值改变之后，可能需要另一个 seed
 export const BOTS = [tradeByPlan, tradeBoldly];
-export const LOSING_BOT = buyWhenDear;
+export const LOSING_BOTS = [buyWhenDear, tradeBoldly];
+export const LOSING_SEED = 12;
 
 // src/sounds.js 里 SOUNDS 的名称。LOUD_SOUNDS 必须明显比音乐大；PLAYER_SOUNDS 属于一个玩家，两个玩家的声音高低不同
 export const LOUD_SOUNDS = ['burst', 'bell', 'broke'];
@@ -42,7 +49,8 @@ export const describeTally = ({ coins, trades, bursts }) => `coins ${coins}, tra
 // describeRound() 返回正在进行的一局，看不见的上限不在里面：
 //   mode, secondsLeft, elapsedSeconds, isOver
 //   canTrade         按键现在能让 potato 换手
-//   potato           { price, holder, heldSeconds, isBurst, isFlying, x, scale, texture, words }，words 是写着的价格
+//   potato           { price, holder, heldSeconds, isBurst, isFlying, x, y, radius, texture, words }，words 是写着的价格
+//   hudBottom        时钟、钱包与两个控件的下边缘
 //   players          按玩家编号排列，每一项是
 //     coins          钱包里的 coin；purseWords 画面上钱包的数字
 //     pressCount     按键的次数；actCount 其中让 potato 换手的次数；burstCount potato 在他手里爆开的次数
@@ -67,10 +75,12 @@ function describeRound() {
       isBurst,
       isFlying: flightSecondsLeft > 0,
       x: figure.x,
-      scale: figure.scaleX,
+      y: figure.y,
+      radius: figure.displayWidth / 2,
       texture: figure.texture.key,
       words: play.priceText.text,
     },
+    hudBottom: Math.max(...[play.timeText, ...play.purseTexts, play.pauseControl, play.muteControl].map((object) => object.getBounds().bottom)),
     players: players.map((player, index) => {
       const hand = play.hands[index];
       const mark = play.refusalMarks[index];
@@ -99,6 +109,21 @@ function describeEffects() {
   return { particleCount: play.shreds.getAliveParticleCount(), effects: coins.map((object) => ({ object, kind: 'coin' })) };
 }
 
+// canTradeUntil(growth) 表示按键现在能让 potato 换手，而且价格再涨到 growth 倍时它仍然没有爆开。
+// 检查用它选择按键的时刻，按键从检查到达页面的途中 potato 不会爆开。它是唯一读取上限的函数
+function canTradeUntil(growth) {
+  const { price, limit } = window.game.scene.getScene('play').state.potato;
+  return window.describeRound().canTrade && price * growth < limit;
+}
+
+// describePicture() 返回此刻画面上的每一个对象的样子，写成一段文字。文字的 texture key 每次都是新的编号，所以只记下它的内容
+function describePicture() {
+  const { list } = window.game.scene.getScene('play').children;
+  return JSON.stringify(
+    list.map(({ type, visible, x, y, scaleX, scaleY, alpha, texture, text, fillColor }) => [type, visible, x, y, scaleX, scaleY, alpha, type === 'Text' ? text : texture?.key, fillColor]),
+  );
+}
+
 // performAct(index) 让玩家 index 按一次键，与 gamepad 的动作按钮调用 play scene 的同一个函数
 function performAct(index) {
   window.game.scene.getScene('play').press(index);
@@ -113,7 +138,7 @@ function listFigures() {
   return { players: play.hands, others: [...play.refusalMarks, ...play.keyHints, ...coins].filter(({ visible }) => visible) };
 }
 
-const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, listFigures];
+const PAGE_FUNCTIONS = [describeRound, describeEffects, canTradeUntil, describePicture, performAct, listFigures];
 
 // 在 page.goto 之前调用
 export const installGameReader = (page) => page.addInitScript(PAGE_FUNCTIONS.map((pageFunction) => `window.${pageFunction.name} = ${pageFunction};`).join('\n'));

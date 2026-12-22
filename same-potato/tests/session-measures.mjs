@@ -36,6 +36,7 @@ function followPlayers(startedAt, owners, tapMilliseconds, heldCodes) {
     if (keys.steer.some((code) => heldCodes.has(code))) steer(index, startedAt);
   });
   const playerOfPad = (pad) => (owners.length === 1 ? 0 : pad);
+  // 没有转向的游戏里，玩家的每一次按下都是动作。有转向的游戏里，
   // 每个玩家按住的手指或鼠标按钮：held[index] 是 { pointer, at }。它按住期间，同一侧的下一次按下是动作；
   // 它自己很快地抬起也是动作，按住更久就是转向
   const held = owners.map(() => null);
@@ -49,7 +50,7 @@ function followPlayers(startedAt, owners, tapMilliseconds, heldCodes) {
       });
     } else if (type === 'pointerdown') {
       const index = owners.length === 1 || entry.x < 0.5 ? 0 : 1;
-      if (held[index] === null) held[index] = { pointer: entry.pointer, at };
+      if (owners[index].steer.length > 0 && held[index] === null) held[index] = { pointer: entry.pointer, at };
       else act(index, at);
     } else if (type === 'pointerup') {
       const index = held.findIndex((press) => press?.pointer === entry.pointer);
@@ -176,9 +177,11 @@ export function describeMeasures(session) {
     const [first] = rounds;
     const last = rounds.at(-1);
     const eachPlayer = (round, describe) => round.players.map((player, index) => `player ${index + 1} ${describe(player)}`).join(', ');
+    const hasSteering = session.keyOwners[first.inputs.length].some(({ steer }) => steer.length > 0);
+    const describeFirst = ({ firstSteerSeconds, firstActSeconds }) => `${hasSteering ? `steers at ${show(firstSteerSeconds)} and ` : ''}acts at ${show(firstActSeconds)}`;
     lines.push(
       `M1  the first round started ${show(measures.secondsToStart)} after the title showed (${first.mode}, by ${first.inputs.join(' and ')})`,
-      `M2  in the first round: ${eachPlayer(first, (player) => `steers at ${show(player.firstSteerSeconds)} and acts at ${show(player.firstActSeconds)}`)}`,
+      `M2  in the first round: ${eachPlayer(first, describeFirst)}`,
       `M3  actions in the first round: ${eachPlayer(first, (player) => player.acts)}; in the last round (round ${rounds.length}): ${eachPlayer(last, (player) => player.acts)}`,
     );
     const firstFull = rounds.find((round) => round.reason !== null);

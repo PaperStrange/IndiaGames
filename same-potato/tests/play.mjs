@@ -9,8 +9,9 @@ export const CHECKED_KEYS = PLAYER_KEYS[CHECKED_MODE];
 
 // bot 每 3 步（50 毫秒的游戏时间）决定一次操作
 const STEPS_PER_DECISION = 3;
-// 一局结束之后到结算画面出现之前，最多经过这么多秒
-const END_SECONDS = 2;
+// 从一局开始到结算画面出现，最多经过这么多秒：一局的时间，加上结束之后停顿的时间
+const END_PAUSE_SECONDS = 2;
+export const LONGEST_ROUND_SECONDS = TUNING.roundSeconds + END_PAUSE_SECONDS;
 
 // build 出来的 index.html 的 file:// 地址，与双击它时浏览器打开的地址相同。folder 是 'dist' 或 'dist-session'
 export function builtFileUrl(folder, parameters) {
@@ -53,7 +54,7 @@ export async function playToEnd(page, step, bots = BOTS) {
   const acts = CHECKED_KEYS.map(() => 0);
   let roundSteps = 0;
   while (!(await isSceneActive(page, 'over'))) {
-    assert.ok(roundSteps <= (TUNING.roundSeconds + END_SECONDS) * 60, 'the round ends within its time');
+    assert.ok(roundSteps <= LONGEST_ROUND_SECONDS * 60, 'the round ends within its time');
     const round = await readRound(page);
     for (const [index, keys] of CHECKED_KEYS.entries()) {
       if (!bots[index](round, index).act) continue;
