@@ -114,7 +114,7 @@ export function addMuteControl(scene) {
 // 音量的按键：主键盘上数字键 0 右边的两个键，左边的降低一级，右边的升高一级，每个 scene 都有。
 // 新的一级写在静音控件的下面，片刻之后消失
 const VOLUME_KEYS = { Minus: -1, Equal: 1 };
-const VOLUME_TEXT_POSITION = { x: TUNING.view.width - 24, y: cornerY + SIZES.touchTarget / 2 + 4 };
+const VOLUME_TEXT_POSITION = { x: TUNING.view.width, y: cornerY + SIZES.touchTarget / 2 + 4 };
 const VOLUME_TEXT_DEPTH = 10;
 
 // textRole 是 src/look.js 里 TEXT_ROLES 的一项，它的颜色要在这个 scene 的背景上看得清
