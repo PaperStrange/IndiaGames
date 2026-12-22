@@ -18,8 +18,12 @@ const WORLD = TUNING.view;
 // 功能性文字与触摸目标在 844×390 的横屏手机上的尺寸下限
 const SMALLEST_TEXT_CSS_PIXELS = 14;
 const SMALLEST_TARGET_CSS_PIXELS = 44;
-// 一局最迟在这么多毫秒之内结束
-const ROUND_END_MILLISECONDS = (TUNING.roundSeconds + 20) * 1000;
+// 一局用游戏时钟计时，帧数低的时候它比实际时间慢：Phaser 在页面启动或者窗口重新得到焦点之后的 120 帧里，
+// 每帧最多计 1/60 秒，之后超过 200 毫秒的帧按照较早的帧计时。
+// 所以等待一局结束时跟随游戏时钟：它最多走 roundSeconds，停住这么多毫秒就是错误
+const CLOCK_STILL_MILLISECONDS = 10000;
+// 一个 scene 最迟在这么多毫秒之内出现。九个版面页面同时打开时，标题画面在四个处理器核心上需要几秒
+const SCENE_MILLISECONDS = 30000;
 const RESULT_HOLD_MILLISECONDS = TUNING.input.resultHoldSeconds * 1000;
 // 结算画面停留的时间按游戏时钟计算，按页面时钟测量时允许相差的毫秒数
 const RESULT_HOLD_TOLERANCE_MILLISECONDS = 150;
@@ -69,10 +73,8 @@ function watch(page, name) {
 }
 
 // 以下读取游戏状态的函数里，target 可以是 page，也可以是 page 里包含游戏的 frame
-const waitForScene = (target, key, timeoutMilliseconds = 10000) =>
-  target.waitForFunction((sceneKey) => window.game && window.game.scene.isActive(sceneKey), key, {
-    timeout: timeoutMilliseconds,
-  });
+const waitForScene = (target, key) =>
+  target.waitForFunction((sceneKey) => window.game && window.game.scene.isActive(sceneKey), key, { timeout: SCENE_MILLISECONDS });
 
 const sceneIsActive = (target, key) => target.evaluate((sceneKey) => window.game.scene.isActive(sceneKey), key);
 
@@ -136,6 +138,30 @@ const readRound = (target) =>
       shades: scene.shades.getChildren().map(position),
     };
   });
+
+// 返回的函数在每次读取 round 之后调用（readRound 的结果，可以是 null）：
+// 游戏时钟必须一直在走，并且不超过一局的时间
+function followRoundClock(label) {
+  let secondsLeft = Infinity;
+  let movedAt = Date.now();
+  return (round) => {
+    if (round !== null) {
+      assert.ok(round.state.elapsedSeconds < TUNING.roundSeconds + 1, `${label}: the round ends within its time limit`);
+      if (round.state.secondsLeft < secondsLeft) movedAt = Date.now();
+      secondsLeft = round.state.secondsLeft;
+    }
+    assert.ok(Date.now() - movedAt < CLOCK_STILL_MILLISECONDS, `${label}: the round clock moves until the result screen shows`);
+  };
+}
+
+// 不操作，等到这一局的结算画面出现
+async function waitForRoundEnd(target, label) {
+  const checkClock = followRoundClock(label);
+  while (!(await sceneIsActive(target, 'over'))) {
+    checkClock(await readRound(target));
+    await target.waitForTimeout(100);
+  }
+}
 
 // playerIndex 从 0 开始：0 是玩家 1
 const waitForDashCount = (target, count, playerIndex = 0) =>
@@ -386,6 +412,7 @@ async function checkLayout(context, sizeLabel, locale, mode) {
   const round = await readRound(sizePage);
   await touch.fingers('touchStart', [{ x: pointerBeside(round.player.x, 300).x, y: round.player.y, id: 1 }]);
   await sizePage.waitForTimeout(TUNING.input.tapMilliseconds + 250);
+  await sizePage.waitForFunction(() => window.game.scene.getScene('play').state.moved, null, { timeout: 10000 });
   await touch.fingers('touchEnd', []);
   const afterMoveLayout = await measure('play', 'play after the first move', 2);
   const hintDash = resources[locale].translation.hintDash;
@@ -399,7 +426,7 @@ async function checkLayout(context, sizeLabel, locale, mode) {
   // 继续这一局，不再操作，等它结束
   await touch.tap(WORLD.width / 2, WORLD.height / 2);
   await waitForScene(sizePage, 'play');
-  await waitForScene(sizePage, 'over', ROUND_END_MILLISECONDS);
+  await waitForRoundEnd(sizePage, `${sizeLabel} ${locale} ${mode}`);
   await measure('over', 'result', 1);
   await waitForAgainPrompt(sizePage);
   const promptLayout = await measure('over', 'result with the prompt', 1);
@@ -573,21 +600,26 @@ function assertStillEffects(frames, label, expectedKinds) {
 
 // 在页面里逐帧观察 play scene，直到结算画面出现。
 // 返回观察到的帧数、这段时间里失去的生命数，以及出现过 camera shake、camera flash、粒子、tween 的帧数
-const watchUntilResult = (target, giveUpMilliseconds) =>
+const watchUntilResult = (target) =>
   target.evaluate(
-    (giveUpAfter) =>
+    (clockStillMilliseconds) =>
       new Promise((resolve, reject) => {
         const scene = window.game.scene.getScene('play');
         const livesAtStart = scene.state.players[0].lives;
-        const giveUpAt = performance.now() + giveUpAfter;
+        let secondsLeft = Infinity;
+        let clockMovedAt = performance.now();
         const seen = { frames: 0, livesLost: 0, shakeFrames: 0, flashFrames: 0, particleFrames: 0, tweenFrames: 0 };
         const step = () => {
           if (window.game.scene.isActive('over')) {
             resolve(seen);
             return;
           }
-          if (performance.now() > giveUpAt) {
-            reject(new Error('the result screen did not appear in time'));
+          if (scene.state.secondsLeft < secondsLeft) {
+            secondsLeft = scene.state.secondsLeft;
+            clockMovedAt = performance.now();
+          }
+          if (performance.now() - clockMovedAt > clockStillMilliseconds) {
+            reject(new Error('the round clock stood still before the result screen appeared'));
             return;
           }
           if (window.game.scene.isActive('play')) {
@@ -603,7 +635,7 @@ const watchUntilResult = (target, giveUpMilliseconds) =>
         };
         requestAnimationFrame(step);
       }),
-    giveUpMilliseconds,
+    CLOCK_STILL_MILLISECONDS,
   );
 
 // 一个 scene 里运行中的 tween 数，以及每个对象的 alpha 与 texture
@@ -743,10 +775,10 @@ try {
 
   // bot：追逐最近的 mote；shade 靠近时，dash 可用就朝向它 dash，dash 还在冷却就远离它
   const hold = createKeyHolder(page);
-  const deadline = Date.now() + ROUND_END_MILLISECONDS;
+  const checkClock = followRoundClock(`a round with ${DEFAULT_MODE}`);
   while (!(await sceneIsActive(page, 'over'))) {
-    assert.ok(Date.now() < deadline, 'the round ends within its time limit');
     const round = await readRound(page);
+    checkClock(round);
     if (round) {
       const shade = nearest(round.player, round.shades);
       const shadeIsClose = shade !== undefined && shade.distance < 170;
@@ -846,11 +878,11 @@ try {
       for (const key of ['Space', 'Enter']) await duoPage.keyboard.press(key);
     };
     await startResultRecording(duoPage);
-    const duoDeadline = Date.now() + ROUND_END_MILLISECONDS;
+    const checkDuoClock = followRoundClock('a round with two players');
     let outSeen = null;
     while (!(await sceneIsActive(duoPage, 'over'))) {
-      assert.ok(Date.now() < duoDeadline, 'the two-player round ends within its time limit');
       const round = await readRound(duoPage);
+      checkDuoClock(round);
       if (round) {
         const [first, second] = round.state.players;
         // 记下第一次看到有玩家出局的那一刻；通常是玩家 1，机器很慢时也可能是玩家 2
@@ -1095,7 +1127,8 @@ try {
     await waitForScene(tiePage, 'title');
     await chooseModeByKey(tiePage, 'duo');
     await tiePage.keyboard.press('Space');
-    await waitForScene(tiePage, 'over', ROUND_END_MILLISECONDS);
+    await waitForScene(tiePage, 'play');
+    await waitForRoundEnd(tiePage, 'two players, tie');
     const outcome = await tiePage.evaluate(() => {
       const scene = window.game.scene.getScene('over');
       return { result: scene.result, texts: scene.children.list.filter((object) => object.type === 'Text').map((object) => object.text) };
@@ -1155,7 +1188,7 @@ try {
   );
 
   // 不再操作，shade 会抓住 player：失去生命时画面不摇晃、不闪光，结算画面同样静止
-  const calmRound = await watchUntilResult(calmPage, ROUND_END_MILLISECONDS);
+  const calmRound = await watchUntilResult(calmPage);
   assert.ok(calmRound.livesLost > 0, 'reduced motion: the player loses a life while the round is watched');
   for (const effect of ['shakeFrames', 'flashFrames', 'particleFrames', 'tweenFrames']) {
     assert.equal(calmRound[effect], 0, `reduced motion: ${effect} over ${calmRound.frames} frames`);
@@ -1284,7 +1317,7 @@ try {
   passed('the pause control pauses, a tap on the mute control mutes while the round stays paused, and a tap elsewhere resumes');
 
   // 不再操作，等这一局结束
-  await waitForScene(touchPage, 'over', ROUND_END_MILLISECONDS);
+  await waitForRoundEnd(touchPage, 'touch');
   // 停留时间里按下的手指，在提示出现之后才抬起
   await fingers('touchStart', [{ x: WORLD.width / 2, y: WORLD.height / 2, id: 1 }]);
   await waitForAgainPrompt(touchPage);
