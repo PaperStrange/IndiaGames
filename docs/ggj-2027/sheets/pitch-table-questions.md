@@ -14,7 +14,7 @@ A pitch that breaks a limit is changed before it is shown.
 
 ## Six questions
 
-One line each, written beside the pitch. Q5 also takes the small table below. Cards G-16 and G-18 of `docs/knowledge/game-design.md`, both hypotheses, arrive with pull request 56 and hold the full tests.
+One line each, written beside the pitch. Q5 also takes the small table below. Cards G-16 and G-18 of `docs/knowledge/game-design.md`, both hypotheses, hold the reasons and the sources. For Q5 the rule under the table below decides: it counts rounds won.
 
 | | Question | A useful answer | The pitch is in doubt when |
 |---|---|---|---|
@@ -23,11 +23,11 @@ One line each, written beside the pitch. Q5 also takes the small table below. Ca
 | Q3 | Which picture shows the theme? | One thing on the screen whose behaviour is the theme | The link needs a sentence from the maker |
 | Q4 | How many keys does each person hold at once? | At most two for steering and one for the action | A key has to stay down while three others are pressed |
 | Q5 | Which act beats a rival who waits (card G-16)? | The name of the act, and the seconds of the round in which it exists | Waiting wins, or the act exists in the last moments only |
-| Q6 | For how many seconds of the round does a press change nothing, in the worst case of each player (card G-18)? | The seconds, their share of the round, and the second at which the key works again | A player who is out stays out until the round ends |
+| Q6 | For how many seconds of the round does a press change nothing, in the worst case of each player (card G-18)? | The seconds with every short pause of the key counted, their share of the round, and the second at which the key works again | A player who is out stays out until the round ends |
 
-**The table for Q5.** The game master writes the score of one round for each pair of plans. "Act" plays as the pitch intends. "Wait" presses nothing, or only holds the key, and answers after the other player has acted. "Stay behind" keeps one step behind until the last help. The pitch passes when an act scores more than a waiting rival, when two players who both wait score less together than two who act, and when a player who stays behind ends no better than by leading.
+**The table for Q5.** The game master writes the share of rounds that the row wins against the column; a draw counts for neither. "Act" is the best plan that a person could follow from what the screen shows, written down in words. "Wait" is the stronger of two plans: a player who never presses, and a player who presses only after the other one has acted. "Stay behind" keeps a smaller score than the rival until the last help for the trailing player, or until the last part of the round in a game without such help, and then acts. The pitch passes when "Act" wins more rounds against "Wait" than "Wait" wins against it, when two players who both wait win fewer rounds together than two who act, and when "Stay behind" wins no more rounds against "Act" than "Act" wins against itself.
 
-| Score of the row against the column | Act | Wait | Stay behind |
+| Rounds won by the row against the column, in percent | Act | Wait | Stay behind |
 |---|---|---|---|
 | Act | | | |
 | Wait | | | |
@@ -37,14 +37,14 @@ One of the three pitches uses one of the owner's rule tricks (`docs/knowledge/pl
 
 ## The nine pitches of the drill, as examples
 
-Read from the text of the team's pitch drill of 22 December 2026 (`jam-readiness-2026-12-22/PITCH-DRILL-2026-12-22.md` on branch `ccr-b5f9f96b-8jmijd`). Evidence class: an agent's reading and agent models. Nobody has played any of the nine.
+Read from the text of the team's pitch drill of 22 December 2026 (`jam-readiness-2026-12-22/PITCH-DRILL-2026-12-22.md` on branch `ccr-b5f9f96b-8jmijd`). The numbers of Same Potato come from the game master's model in the practice run of the same day. Evidence class: an agent's reading and agent models. Nobody has played any of the nine.
 
 | Pitch, theme | Round | Limit it breaks | Question that finds its weak point |
 |---|---|---|---|
 | Barefaced, "Mask" | 60 s | none | Q5: with the pitch's numbers, waiting behind the mask is never beaten |
 | Half a Smile Each, "Mask" | 60 s | none | Q2: each player repairs their own half in silence |
 | Wrong End, "Mask" | 90 s | none | Q5: a wolf that waits and watches the grass bites with certainty |
-| Same Potato, "Bubble" | 75 s | none | Q5: a player who never presses wins 85% of rounds against one who presses at every chance, with the repaired numbers |
+| Same Potato, "Bubble" | 75 s | none | Q6: a press changes nothing for up to 47.5 s, 63% of the round, when both press at every chance. Q5 passes: buying cheap and selling dear wins 66.5% of rounds against the best waiting plan. Its known problem: a player who never presses wins 91.8% of rounds against one who presses at every chance. |
 | All Is Well, "Bubble" | 75 s | none | Q3: the screen shows a spotlight and no bubble |
 | Too Close!, "Bubble" | 60 s | 4: the keys are thirty letters | Q4: two held keys and a poke are three letters at once |
 | Do Sit Down, "Make Me Laugh" | about 105 s | 3; and 2 while one player's eyes are shut | Q1: the cushion shows before a stranger knows to shut the eyes |

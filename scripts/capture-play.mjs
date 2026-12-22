@@ -131,7 +131,8 @@ async function openTitle(page, server, locale) {
 
 async function startRound(page, offeredModes, mode) {
   if (offeredModes.length > 1) await page.keyboard.press(`Digit${offeredModes.indexOf(mode) + 1}`);
-  await page.keyboard.press('Space');
+  // 两个人玩的时候，标题画面等每个玩家都按下自己的键
+  for (const { action } of MODE_KEYS[mode]) await page.keyboard.press(action);
   await waitForScene(page, 'play');
 }
 
