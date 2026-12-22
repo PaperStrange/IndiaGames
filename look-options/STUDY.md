@@ -6,7 +6,7 @@ The durable copy of the look studio's work for the owner's pick. This branch is 
 |---|---|
 | `STUDY.md` | The 21 games in short, the twelve stances, the measured values |
 | `index.html` | The page with the twelve live samples, as the body that the artifact tools wrap into a page |
-| `measure.mjs`, `floors.mjs`, `objects.mjs`, `cellar.mjs` | The measuring scripts. Each takes the page as its argument: `node measure.mjs index.html` |
+| `measure.mjs`, `floors.mjs`, `objects.mjs`, `cellar.mjs`, `distance.mjs` | The measuring scripts. Each takes the page as its argument: `node measure.mjs index.html` |
 | `notes/` | The full notes per game with every quote, and what an agent saw in each picture, in words |
 | `notes/cards-draft.md` | Seven drafts for the art knowledge file, prepared as A-23 to A-29 |
 
@@ -232,7 +232,8 @@ Every sample shows the same nine seconds: two players, one thing to collect, one
 
 ### Look record
 
-- Expected pick (card A-11): written down with the lead before the owner looked. It enters this file with the count of matches after the pick.
+- Expected pick (card A-11): 3, 7 and 11, written down with the lead before the owner looked.
+- The owner's pick, 22 December 2026, 08:12 UTC: "I would like to pick 2,3,7,8,9 from twelve jam look provided by the subsession named indiaGames look studio." Two of the three expected looks are among the five picks.
 - Line-built and filled (card A-13): 2 is the line-built look, 3 its filled counterpart. Both hold the same objects, the same states and two delicately drawn things.
 - State and ground colour (card A-18): in 6 the ground is `#8fd6c6` while the players are apart and `#ffdf6b` when they are together; its words sit on a black band at 19.66 to 1. In 7 the ground is `#ffd21a`, with a white burst behind the players when they meet; its words sit on black and white slabs at 19.56 to 1.
 
@@ -266,5 +267,7 @@ How each value is taken:
 - **Overlap** is the shared area of the two filled outlines divided by their joint area, with both centred on each other. The limit is 0.6, taken from the taste plan, and no source stands behind it. Look 12 at 0.58 and look 3 at 0.57 are the nearest to it.
 - **Colours** are counted in the still picture at 1280 px. The smoothed edge between two inks produces most of the different colours, so the share of pixels on an ink or between two inks says how well a look holds its inks. Looks 1 and 8 hold them exactly. Look 4 is lit by a shader and holds no fixed inks. Looks 9 and 10 stay between their inks through a gradient with grain and through scan lines.
 - **Frame time** is the higher mean of the two widths.
+
+`node distance.mjs index.html` models a view from the back of a room: the picture at 160 × 90 pixels, and a projector that gives 7 to 1 between white and black. The value 7 to 1 is the look studio's assumption and no source stands behind it. The clearest 15% of the less clear player against its ground, lowest of five moments: look 7 at 4.79, 6 at 4.39, 11 at 2.99, 8 at 2.95, 12 at 2.82, 10 at 2.33, 4 and 5 at 2.25, 1 at 2.22, 9 at 2.06, 2 and 3 at 1.81. The highest value this model can give is 7.
 
 `node objects.mjs index.html` draws the same moment with and without each object and counts the pixels that change by 3 to 1 or more. Both players, the prize and the danger show in all twelve samples at the three moments measured.
