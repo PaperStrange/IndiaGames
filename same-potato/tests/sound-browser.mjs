@@ -1,29 +1,57 @@
 // 量出每个声音的大小与高低，并用真实的按键改变音量。声音由 sound-render.js 在页面里计算，Vite 的开发服务器提供它与 src/。
-// 通过说明：爆开与一局结束比音乐大，两个玩家的声音一个低、一个高而且一样大，全部声音同时响也不超过上限，
+// 通过说明：爆开与一局结束比音乐大，爆开也比一局里其他的声音大，两个玩家的声音一个低、一个高而且一样大，
+// 叫声随价格升高，全部声音同时响也不超过上限而且没有丢掉的音，
 // 音量的按键在每个画面上起作用。它证明不了声音好听，也证明不了在吵闹的房间里听得见，这两件事需要人来听。
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
 import { resources } from '../src/locales.js';
+import { TUNING } from '../src/tuning.js';
 import { FIRST_SOUND_DETAILS, LAST_SOUND_DETAILS, LOUD_SOUNDS, PLAYER_SOUNDS } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
-import { LONGEST_ROUND_SECONDS, startRound } from './play.mjs';
+import { CHECKED_KEYS, LONGEST_ROUND_SECONDS, startRound } from './play.mjs';
 
 const LOUD_ABOVE_MUSIC_DECIBELS = 6;
+const BURST_ABOVE_ROUND_DECIBELS = 4;
 const LARGEST_PLAYER_DIFFERENCE_DECIBELS = 3;
 // 1.5 是一个纯五度
 const SMALLEST_PITCH_RATIO = 1.5;
 const HIGHEST_PEAK_DECIBELS = -1;
 const VOLUME_STEP_DECIBELS = 3;
 const NOTICE_SECONDS = 1.5;
+const FAST_PRESSES = 30;
+// 每一种声音的 details：价格刚开始上涨时，与价格最高时。paid 是成交时付出的 coin
+const { startPrice, highestLimit } = TUNING.potato;
+const FIRST_DETAILS = { ...FIRST_SOUND_DETAILS, paid: startPrice };
+const LAST_DETAILS = { ...LAST_SOUND_DETAILS, paid: highestLimit };
+const SQUEAK_STEPS = [FIRST_SOUND_DETAILS.step, 10, 20, 30, LAST_SOUND_DETAILS.step];
 // ITU-R BS.1770：一个声道里 0 dBFS、997 Hz 的正弦波是 −3.01 LKFS
 const REFERENCE_LOUDNESS = -3.01;
 
 const show = ({ loudness, hertz }) => `${loudness.toFixed(1)} LKFS, ${hertz.toFixed(0)} Hz`;
 
 const measureReference = (page) => page.evaluate(async () => (await import('/tests/sound-render.js')).measureReference());
-const measureSounds = (page, sounds, options) =>
-  page.evaluate(async ([list, settings]) => (await import('/tests/sound-render.js')).measureSounds(list, settings), [sounds, options]);
+
+// PolySynth 的声部不够时，Tone.js 在 console 里报告这句话，那个音不会响。页面的声音与计算出来的声音都在这里检查
+const DROPPED_NOTE_WARNING = 'Max polyphony exceeded';
+let droppedNoteCount = 0;
+
+function watchDroppedNotes(page) {
+  page.on('console', (message) => {
+    if (message.text().includes(DROPPED_NOTE_WARNING)) droppedNoteCount += 1;
+  });
+}
+
+const assertEveryNoteSounds = (label) => assert.equal(droppedNoteCount, 0, `${label}: Tone.js dropped ${droppedNoteCount} notes ("${DROPPED_NOTE_WARNING}")`);
+
+async function measureSounds(page, sounds, options, label = sounds.map(({ name }) => name).join(', ')) {
+  const measured = await page.evaluate(
+    async ([list, settings]) => (await import('/tests/sound-render.js')).measureSounds(list, settings),
+    [sounds, options],
+  );
+  assertEveryNoteSounds(label);
+  return measured;
+}
 
 async function checkLevels(page) {
   const reference = await measureReference(page);
@@ -34,7 +62,7 @@ async function checkLevels(page) {
   const measured = new Map();
   for (const name of names) {
     const players = [];
-    for (const player of [0, 1]) players.push(await measureSounds(page, [{ name, details: { player, ...FIRST_SOUND_DETAILS } }]));
+    for (const player of [0, 1]) players.push(await measureSounds(page, [{ name, details: { player, ...FIRST_DETAILS } }]));
     measured.set(name, players);
   }
 
@@ -54,23 +82,36 @@ async function checkLevels(page) {
     console.log(`ok   "${name}": player 1 ${show(first)}; player 2 ${show(second)}`);
   }
 
-  // 叫声的高低跟随价格：价格最高时，每个玩家的叫声比价格刚开始上涨时高
-  for (const player of [0, 1]) {
-    const [first, last] = [FIRST_SOUND_DETAILS, LAST_SOUND_DETAILS].map((details) => ({ name: 'squeak', details: { player, ...details } }));
-    const [low, high] = [await measureSounds(page, [first]), await measureSounds(page, [last])];
-    assert.ok(high.hertz >= low.hertz * SMALLEST_PITCH_RATIO, `the squeak of player ${player + 1} rises with the price (${show(low)} to ${show(high)})`);
-    console.log(`ok   the squeak of player ${player + 1} rises with the price: ${show(low)} at the first step, ${show(high)} at the last`);
+  // 爆开是一局里最响的声音。成交在价格最高时 coin 最多，所以也量那时的声音
+  const quietestBurst = Math.min(...measured.get('burst').map(({ loudness }) => loudness));
+  for (const name of ['squeak', 'sell', 'grab', 'refuse', 'appear']) {
+    const expensive = [];
+    for (const player of [0, 1]) expensive.push(await measureSounds(page, [{ name, details: { player, ...LAST_DETAILS } }]));
+    const loudest = Math.max(...[...measured.get(name), ...expensive].map(({ loudness }) => loudness));
+    const distance = quietestBurst - loudest;
+    assert.ok(distance >= BURST_ABOVE_ROUND_DECIBELS, `the burst is ${distance.toFixed(1)} dB above "${name}", at least ${BURST_ABOVE_ROUND_DECIBELS} is wanted`);
+    console.log(`ok   the burst is ${distance.toFixed(1)} dB above "${name}" at its loudest (at the highest price: ${expensive.map(show).join('; ')})`);
   }
 
-  const everything = names.flatMap((name) => [0, 1].map((player) => ({ name, details: { player, ...LAST_SOUND_DETAILS } })));
+  // 叫声的高低跟随价格：每个玩家的叫声一路升高，价格最高时比刚开始上涨时高得多
+  for (const player of [0, 1]) {
+    const squeaks = [];
+    for (const step of SQUEAK_STEPS) squeaks.push(await measureSounds(page, [{ name: 'squeak', details: { player, step } }]));
+    const steps = `the squeak of player ${player + 1} rises with the price, at the steps ${SQUEAK_STEPS.join(', ')}: ${squeaks.map(show).join('; ')}`;
+    squeaks.slice(1).forEach(({ hertz }, index) => assert.ok(hertz > squeaks[index].hertz, steps));
+    assert.ok(squeaks.at(-1).hertz >= squeaks[0].hertz * SMALLEST_PITCH_RATIO, steps);
+    console.log(`ok   ${steps}`);
+  }
+
+  const everything = names.flatMap((name) => [0, 1].map((player) => ({ name, details: { player, ...LAST_DETAILS } })));
   const threeTimes = [0, 0.1, 0.2].flatMap((seconds) => everything.map((sound) => ({ ...sound, seconds })));
   for (const [label, sounds] of [
     ['every sound of both players at once', everything],
     ['every sound of both players three times within 0.2 seconds', threeTimes],
   ]) {
-    const { peakDecibels } = await measureSounds(page, sounds, { withMusic: true, renderedSeconds: 2 });
+    const { peakDecibels } = await measureSounds(page, sounds, { withMusic: true, renderedSeconds: 2 }, label);
     assert.ok(peakDecibels <= HIGHEST_PEAK_DECIBELS, `${label}: the peak is ${peakDecibels} dBFS`);
-    console.log(`ok   ${label}, with the music, at the highest volume: peak ${peakDecibels.toFixed(1)} dBFS`);
+    console.log(`ok   ${label}, with the music, at the highest volume: every note sounds, peak ${peakDecibels.toFixed(1)} dBFS`);
   }
 }
 
@@ -93,6 +134,17 @@ const readNotice = (page, sceneKey, words) =>
 
 const volumeWords = (level) => resources.en.translation.volume.replace('{{level}}', level).replace('{{highest}}', 10);
 
+// 一局里两个玩家用真实的按键不停地按，正在播放的声音里每一个音都响
+async function pressBothKeysFast(page, step) {
+  const codes = CHECKED_KEYS.map(({ act }) => act);
+  for (let press = 0; press < FAST_PRESSES; press += 1) {
+    for (const code of codes) await page.keyboard.press(code);
+    await step(2);
+  }
+  assertEveryNoteSounds(`${FAST_PRESSES} fast presses of each player in a round`);
+  console.log(`ok   ${FAST_PRESSES} fast presses of each player in a round: every note sounds`);
+}
+
 // 用真实的按键把音量升到最高，在每个画面上降低一级，并量出声音真的变小
 async function checkVolumeKeys(page, stepper, checkAtHighest) {
   const { step, stepUntil, waitForScene } = stepper;
@@ -113,7 +165,10 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
 
   const screens = {
     title: async () => {},
-    play: () => startRound(page, stepper),
+    play: async () => {
+      await startRound(page, stepper);
+      await pressBothKeysFast(page, step);
+    },
     pause: async () => {
       await page.keyboard.press('KeyP');
       await waitForScene('pause');
@@ -159,6 +214,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   const page = await context.newPage();
   await watch(page, 'sound');
+  watchDroppedNotes(page);
   const stepper = await openStepped(page, `${server.resolvedUrls.local[0]}?lang=en&seed=1`);
   await checkVolumeKeys(page, stepper, () => checkLevels(page));
   console.log('\nsound checks passed: no page errors, console errors or failed requests along the way');
