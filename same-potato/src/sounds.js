@@ -46,6 +46,12 @@ function belowCeiling(value) {
   return Math.sign(value) * (CEILING_BEND + room * Math.tanh((size - CEILING_BEND) / room));
 }
 
+// 一个 PolySynth 同时能响的音的数量。声部用到时才创建，所以平时的一局只有几个。
+// 数量不够时 Tone.js 丢掉那个音，tests/sound-browser.mjs 在这时停下
+const MOST_NOTES_AT_ONCE = 64;
+
+const createPolySynth = (voice, volume, options) => new Tone.PolySynth({ voice, volume, maxPolyphony: MOST_NOTES_AT_ONCE, options });
+
 // 在 Tone 当前的 context 里创建全部乐器，返回 SOUNDS 与 startMusic 使用的 instruments
 export function createInstruments() {
   const master = new Tone.Volume(volumeDecibels()).toDestination();
@@ -53,14 +59,12 @@ export function createInstruments() {
   const ceiling = new Tone.WaveShaper(belowCeiling, 8192).connect(master);
   const limiter = new Tone.Limiter(LIMITER_THRESHOLD_DECIBELS).connect(ceiling);
 
-  const voices = PLAYER_VOICES.map(({ oscillator, volume }) => {
-    const voice = new Tone.PolySynth(Tone.Synth, {
+  const voices = PLAYER_VOICES.map(({ oscillator, volume }) =>
+    createPolySynth(Tone.Synth, volume, {
       oscillator: { type: oscillator },
       envelope: { attack: 0.005, decay: 0.09, sustain: 0, release: 0.06 },
-    }).connect(limiter);
-    voice.volume.value = volume;
-    return voice;
-  });
+    }).connect(limiter),
+  );
 
   const blasts = PLAYER_VOICES.map(({ noise: { type, filter, hertz, volume } }) => {
     const blast = new Tone.NoiseSynth({
@@ -71,32 +75,28 @@ export function createInstruments() {
     return blast;
   });
 
-  const thump = new Tone.PolySynth(Tone.MembraneSynth, {
+  const thump = createPolySynth(Tone.MembraneSynth, 0, {
     pitchDecay: 0.04,
     octaves: 5,
     envelope: { attack: 0.001, decay: 0.22, sustain: 0, release: 0.1 },
   }).connect(limiter);
-  thump.volume.value = 0;
 
-  const buzz = new Tone.PolySynth(Tone.Synth, {
+  const buzz = createPolySynth(Tone.Synth, -4, {
     oscillator: { type: 'sawtooth' },
     envelope: { attack: 0.005, decay: 0.18, sustain: 0, release: 0.08 },
   }).connect(limiter);
-  buzz.volume.value = -4;
 
-  const horn = new Tone.PolySynth(Tone.Synth, {
+  const horn = createPolySynth(Tone.Synth, -8, {
     oscillator: { type: 'fatsquare', count: 3, spread: 18 },
     envelope: { attack: 0.01, decay: 0.3, sustain: 0.2, release: 0.2 },
   }).connect(limiter);
-  horn.volume.value = -8;
 
   // 铃声：两个相差不到整数倍的音，慢慢变小
-  const bell = new Tone.PolySynth(Tone.FMSynth, {
+  const bell = createPolySynth(Tone.FMSynth, 0, {
     harmonicity: 3.5,
     modulationIndex: 6,
     envelope: { attack: 0.002, decay: 0.7, sustain: 0, release: 0.2 },
   }).connect(limiter);
-  bell.volume.value = 0;
 
   const bass = new Tone.MonoSynth({
     oscillator: { type: 'square' },

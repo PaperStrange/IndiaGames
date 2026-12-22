@@ -7,7 +7,7 @@ import { createServer } from 'vite';
 import { resources } from '../src/locales.js';
 import { FIRST_SOUND_DETAILS, LAST_SOUND_DETAILS, LOUD_SOUNDS, PLAYER_SOUNDS } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
-import { LONGEST_ROUND_SECONDS, startRound } from './play.mjs';
+import { CHECKED_KEYS, LONGEST_ROUND_SECONDS, startRound } from './play.mjs';
 
 const LOUD_ABOVE_MUSIC_DECIBELS = 6;
 const LARGEST_PLAYER_DIFFERENCE_DECIBELS = 3;
@@ -16,14 +16,34 @@ const SMALLEST_PITCH_RATIO = 1.5;
 const HIGHEST_PEAK_DECIBELS = -1;
 const VOLUME_STEP_DECIBELS = 3;
 const NOTICE_SECONDS = 1.5;
+const FAST_PRESSES = 30;
 // ITU-R BS.1770：一个声道里 0 dBFS、997 Hz 的正弦波是 −3.01 LKFS
 const REFERENCE_LOUDNESS = -3.01;
 
 const show = ({ loudness, hertz }) => `${loudness.toFixed(1)} LKFS, ${hertz.toFixed(0)} Hz`;
 
 const measureReference = (page) => page.evaluate(async () => (await import('/tests/sound-render.js')).measureReference());
-const measureSounds = (page, sounds, options) =>
-  page.evaluate(async ([list, settings]) => (await import('/tests/sound-render.js')).measureSounds(list, settings), [sounds, options]);
+
+// PolySynth 的声部不够时，Tone.js 在 console 里报告这句话，那个音不会响。页面的声音与计算出来的声音都在这里检查
+const DROPPED_NOTE_WARNING = 'Max polyphony exceeded';
+let droppedNoteCount = 0;
+
+function watchDroppedNotes(page) {
+  page.on('console', (message) => {
+    if (message.text().includes(DROPPED_NOTE_WARNING)) droppedNoteCount += 1;
+  });
+}
+
+const assertEveryNoteSounds = (label) => assert.equal(droppedNoteCount, 0, `${label}: Tone.js dropped ${droppedNoteCount} notes ("${DROPPED_NOTE_WARNING}")`);
+
+async function measureSounds(page, sounds, options, label = sounds.map(({ name }) => name).join(', ')) {
+  const measured = await page.evaluate(
+    async ([list, settings]) => (await import('/tests/sound-render.js')).measureSounds(list, settings),
+    [sounds, options],
+  );
+  assertEveryNoteSounds(label);
+  return measured;
+}
 
 async function checkLevels(page) {
   const reference = await measureReference(page);
@@ -68,9 +88,9 @@ async function checkLevels(page) {
     ['every sound of both players at once', everything],
     ['every sound of both players three times within 0.2 seconds', threeTimes],
   ]) {
-    const { peakDecibels } = await measureSounds(page, sounds, { withMusic: true, renderedSeconds: 2 });
+    const { peakDecibels } = await measureSounds(page, sounds, { withMusic: true, renderedSeconds: 2 }, label);
     assert.ok(peakDecibels <= HIGHEST_PEAK_DECIBELS, `${label}: the peak is ${peakDecibels} dBFS`);
-    console.log(`ok   ${label}, with the music, at the highest volume: peak ${peakDecibels.toFixed(1)} dBFS`);
+    console.log(`ok   ${label}, with the music, at the highest volume: every note sounds, peak ${peakDecibels.toFixed(1)} dBFS`);
   }
 }
 
@@ -93,6 +113,17 @@ const readNotice = (page, sceneKey, words) =>
 
 const volumeWords = (level) => resources.en.translation.volume.replace('{{level}}', level).replace('{{highest}}', 10);
 
+// 一局里两个玩家用真实的按键不停地按，正在播放的声音里每一个音都响
+async function pressBothKeysFast(page, step) {
+  const codes = CHECKED_KEYS.map(({ act }) => act);
+  for (let press = 0; press < FAST_PRESSES; press += 1) {
+    for (const code of codes) await page.keyboard.press(code);
+    await step(2);
+  }
+  assertEveryNoteSounds(`${FAST_PRESSES} fast presses of each player in a round`);
+  console.log(`ok   ${FAST_PRESSES} fast presses of each player in a round: every note sounds`);
+}
+
 // 用真实的按键把音量升到最高，在每个画面上降低一级，并量出声音真的变小
 async function checkVolumeKeys(page, stepper, checkAtHighest) {
   const { step, stepUntil, waitForScene } = stepper;
@@ -113,7 +144,10 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
 
   const screens = {
     title: async () => {},
-    play: () => startRound(page, stepper),
+    play: async () => {
+      await startRound(page, stepper);
+      await pressBothKeysFast(page, step);
+    },
     pause: async () => {
       await page.keyboard.press('KeyP');
       await waitForScene('pause');
@@ -159,6 +193,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
   const page = await context.newPage();
   await watch(page, 'sound');
+  watchDroppedNotes(page);
   const stepper = await openStepped(page, `${server.resolvedUrls.local[0]}?lang=en&seed=1`);
   await checkVolumeKeys(page, stepper, () => checkLevels(page));
   console.log('\nsound checks passed: no page errors, console errors or failed requests along the way');
