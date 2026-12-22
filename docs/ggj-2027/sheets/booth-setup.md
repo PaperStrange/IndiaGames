@@ -5,7 +5,7 @@ Draft for rehearsal 3 and the jam's booth. The owner ticks each line at the tabl
 **The table**
 
 - [ ] The screen faces the people who walk past, with space for two players side by side in front of it.
-- [ ] Laptop, or laptop with a monitor where the Dream Of a Quantum, the owner's jam site, allows one. Screen size in inches: ______
+- [ ] Laptop, or laptop with a monitor where the owner's site allows one. Screen size in inches: ______
 - [ ] A strip of tape on the floor, two metres from the screen.
 - [ ] A loudspeaker with its cable, tried at the volume of the room. Headphones shut out the second player and the watchers.
 - [ ] Two gamepads, charged or with cables, each one tried in the game. The keyboard stays free as the second way to play.

@@ -93,4 +93,4 @@ Date: ____________ Game and commit: ________________________ Screen: ___________
 | J | What stood out? | 您印象最深的是什么？ | 印象に残ったことは何ですか。 |
 | N | What was the game called? | 这个游戏叫什么名字？ | ゲームの名前は何でしたか。 |
 
-The results of gates 5 and 6 stand in the table of the booth page. When the Dream Of a Quantum, the owner's jam site, has a demo and no booth, the owner writes gate 5 here: ____________ Gate 6 needs visitors who start, learn and restart at a table; without them it reads "not tested".
+The results of gates 5 and 6 stand in the table of the booth page. When the owner's site has a demo and no booth, the owner writes gate 5 here: ____________ Gate 6 needs visitors who start, learn and restart at a table; without them it reads "not tested".
