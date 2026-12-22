@@ -57,7 +57,7 @@ Each person can be new once. After a person has seen a build, heard its sentence
 | Visitor 1 | Plays, with visitor 2 (gates 2 and 3) | 2 January, 17:00 | | | |
 | Visitor 2 | Plays, with visitor 1 (gates 2 and 3) | 2 January, 17:00 | | | |
 | Visitor 3 | The call (gate 1) | 2 January, about 12:15 | | | |
-| Visitor 4 | Tries a pitch with no code ([`two-tests-with-no-code.md`](two-tests-with-no-code.md)) | An evening before 2 January | | | |
+| Visitor 4 | Tries a pitch with no code ([`two-tests-with-no-code.md`](two-tests-with-no-code.md)); with G1 of the plan, plays one round with the owner | An evening before 2 January; with G1 also 2 January, about 16:00 | | | |
 | Visitor 5 | Rehearsal 3, pair A | Date open | | | |
 | Visitor 6 | Rehearsal 3, pair A | Date open | | | |
 | Visitor 7 | Rehearsal 3, pair B | Date open | | | |
