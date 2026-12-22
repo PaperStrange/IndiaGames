@@ -172,6 +172,14 @@ export function createTextures(scene) {
   graphics.generateTexture('coin', coinRadius * 2, coinRadius * 2);
   graphics.clear();
 
+  // 'coin-lost' 显示在爆开的 potato 旁边，表示失去的 coin：一个大的 coin，上面有一条斜线
+  const lostCoinRadius = 32;
+  graphics.fillStyle(PALETTE.potato).fillCircle(lostCoinRadius, lostCoinRadius, lostCoinRadius);
+  graphics.fillStyle(PALETTE.coin).fillCircle(lostCoinRadius, lostCoinRadius, lostCoinRadius - 7);
+  graphics.lineStyle(9, PALETTE.potato).lineBetween(12, lostCoinRadius * 2 - 12, lostCoinRadius * 2 - 12, 12);
+  graphics.generateTexture('coin-lost', lostCoinRadius * 2, lostCoinRadius * 2);
+  graphics.clear();
+
   // 结算画面停留时间里的圆点：还没有亮的是一个圆环，亮起的是一个填满的圆
   const waitDotRadius = 9;
   graphics.lineStyle(3, PALETTE.control).strokeCircle(waitDotRadius, waitDotRadius, waitDotRadius - 1.5);

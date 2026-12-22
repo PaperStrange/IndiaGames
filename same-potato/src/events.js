@@ -20,7 +20,7 @@ export const EVENTS = {
   // 标题画面上，两个玩家中的一个按下了开始，另一个还没有按
   ready: { sound: 'ready', effects: { fillChoice: {} } },
   // 新的 potato 出现在一只手里
-  appear: { sound: 'appear', effects: { changeFigure: { texture: 'potato' }, swell: { milliseconds: 200 } } },
+  appear: { sound: 'appear', effects: { changeFigure: { texture: 'potato' }, swell: { milliseconds: 200 }, hideLoss: {} } },
   // 价格涨到新的一级。player 是拿着 potato 的玩家
   step: { sound: 'squeak', effects: { swell: { milliseconds: 140 } } },
   // 玩家把手里的 potato 卖给对方
@@ -29,11 +29,12 @@ export const EVENTS = {
   grab: { sound: 'grab', effects: TRADE_EFFECTS },
   // potato 正在飞或者已经爆开的时候按键，这次按键没有作用
   refused: { sound: 'refuse', effects: { slap: { milliseconds: 70, reach: 14 }, mark: { milliseconds: 300 } } },
-  // potato 在一个玩家手里爆开
+  // potato 在一个玩家手里爆开。他为它付出的 coin 写在旁边，直到下一个 potato 出现
   burst: {
     sound: 'burst',
     effects: {
       changeFigure: { texture: 'potato-burst' },
+      showLoss: {},
       shreds: { count: 36 },
       shake: { milliseconds: 220, strength: 0.012 },
       flash: { milliseconds: 100 },

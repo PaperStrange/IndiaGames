@@ -17,11 +17,12 @@ const PRICE_TEXT_SIZE = 144;
 // 每个玩家的钱包：标记的位置，数字在它的右边。玩家 2 的钱包结束在静音控件的左边
 const PURSE_X = [44, 880];
 const PURSE_Y = 48;
-// 成交的金额写在钱包朝向时钟的那一侧：玩家 1 的从 x 开始，玩家 2 的在 x 结束。
-// 它在飞过这一行的 coin 上面
+// 成交的金额写在钱包朝向时钟的那一侧：玩家 1 的从 x 开始，玩家 2 的在 x 结束
 const AMOUNT_PLACES = [{ x: 214, originX: 0 }, { x: 846, originX: 1 }];
 const AMOUNT_TEXT_SIZE = 40;
-const AMOUNT_DEPTH = HUD_DEPTH + 1;
+const LOSS_TEXT_SIZE = 64;
+// 这些数字在飞过的 coin 与碎片上面
+const ANSWER_DEPTH = HUD_DEPTH + 1;
 
 // 一局：potato 在两只手之间来回，价格自己上涨，超过看不见的上限时爆开。
 // 规则在 src/rules.js，每一件事的声音与画面写在 src/events.js，这里用 happen 说明发生了什么。
@@ -46,6 +47,9 @@ export class PlayScene extends Phaser.Scene {
     this.potatoFigure = this.add.image(0, HAND_Y, 'potato').setScale(this.potatoScale());
     this.priceText = addText(this, 0, HAND_Y, '', PRICE_TEXT_SIZE, 'price').setOrigin(0.5);
     this.shreds = addShreds(this);
+    // potato 爆开之后，拿着它的玩家失去的 coin 写在它旁边
+    this.lossCoin = this.add.image(0, HAND_Y, 'coin-lost').setDepth(ANSWER_DEPTH).setVisible(false);
+    this.lossText = addText(this, 0, HAND_Y, '', LOSS_TEXT_SIZE, 'hud').setOrigin(0, 0.5).setDepth(ANSWER_DEPTH).setVisible(false);
 
     this.hands = HAND_X.map((x, index) => this.add.image(x, HAND_Y, PLAYER_LOOKS[index].open).setData('homeX', x));
     // refusalMarks[index] 在玩家 index 的按键没有作用时显示片刻
@@ -71,7 +75,7 @@ export class PlayScene extends Phaser.Scene {
     });
 
     this.amountTexts = AMOUNT_PLACES.map(({ x, originX }) =>
-      addText(this, x, PURSE_Y, '', AMOUNT_TEXT_SIZE, 'hud').setOrigin(originX, 0.5).setDepth(AMOUNT_DEPTH).setVisible(false),
+      addText(this, x, PURSE_Y, '', AMOUNT_TEXT_SIZE, 'hud').setOrigin(originX, 0.5).setDepth(ANSWER_DEPTH).setVisible(false),
     );
 
     // 触屏设备没有 P 键与 M 键，用这两个控件暂停与静音
@@ -111,10 +115,18 @@ export class PlayScene extends Phaser.Scene {
       else {
         // 新的 potato 从看不见的大小开始变大
         if (id === 'appear') this.potatoFigure.setScale(0);
-        happen(this, id, this.potatoDetails(round.potato.holder));
+        happen(this, id, { ...this.potatoDetails(round.potato.holder), loss: this.lossDetails() });
       }
     }
     this.refresh();
+  }
+
+  // potato 在 holder 手里时，它朝向画面中间的边缘，以及 holder 为它付出的 coin
+  lossDetails() {
+    const { holder, holderPaid, price } = this.state.potato;
+    const toward = holder === 0 ? 1 : -1;
+    const x = HAND_X[holder] + toward * (GRIP_REACH + potatoRadius(price, TUNING) * 2);
+    return { coin: this.lossCoin, words: this.lossText, paid: holderPaid, x, toward };
   }
 
   // 玩家 index 按下了自己的键：卖出手里的 potato，或者买下对方手里的

@@ -150,6 +150,30 @@ test('after the pause a new potato appears in the hand of the loser, free of cha
   assert.deepEqual(coinsOf(round), coinsOf(burst));
 });
 
+test('the potato keeps what its holder paid for it, and a new potato has cost nothing', () => {
+  const start = createRound({ potato: { price: 100 } });
+  assert.equal(start.potato.holderPaid, 0);
+  const sold = pressKey(start, 0, TUNING);
+  assert.equal(sold.round.potato.holderPaid, sold.paid);
+  assert.equal(pressKey(sold.round, 0, TUNING).round.potato.holderPaid, sold.paid, 'a press without effect keeps it');
+
+  const grabbed = pressKey(run(sold.round, flightSeconds + 0.02).round, 0, TUNING);
+  assert.equal(grabbed.outcome, 'grab');
+  assert.ok(grabbed.paid > sold.paid);
+  assert.equal(grabbed.round.potato.holderPaid, grabbed.paid, 'the next buyer has paid the next price');
+
+  const last = pressKey(createRound({ potato: { price: 100 }, coins: [1905, 95] }), 0, TUNING);
+  assert.equal(last.round.potato.holderPaid, 95, 'a buyer with too few coins has paid what was left');
+
+  const arrived = { ...grabbed.round, potato: { ...grabbed.round.potato, limit: 1 } };
+  const burst = run(arrived, flightSeconds + 0.02).round;
+  assert.equal(burst.potato.isBurst, true);
+  assert.equal(burst.potato.holderPaid, grabbed.paid, 'the burst keeps it');
+  const { round, happenings } = run(burst, restSeconds + 0.02);
+  assert.ok(happenings.includes('appear'));
+  assert.equal(round.potato.holderPaid, 0);
+});
+
 test('what happens before a burst is the same for every hidden limit', () => {
   const follow = (limit) => {
     const seen = [];

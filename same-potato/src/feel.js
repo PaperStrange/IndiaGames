@@ -8,6 +8,8 @@ const EFFECT_DEPTH = 10;
 const COIN_SPACING = 26;
 const COIN_START_GAP_MILLISECONDS = 15;
 const STILL_COINS_MILLISECONDS = 600;
+const LOSS_POTATO_GAP = 28;
+const LOSS_COIN_GAP = 12;
 // 数学的减号 U+2212，它与加号一样宽
 const MINUS = '\u2212';
 
@@ -22,6 +24,8 @@ const MINUS = '\u2212';
 //   hand      按键的玩家的手，toward 是它伸出去的方向：1 向右，-1 向左
 //   paid      付出的 coin，from 与 to 是付款与收款的两个钱包的位置
 //   giver     付款的钱包旁边的 text，receiver 是收款的钱包旁边的 text
+//   loss      { coin, words, paid, x, toward }：划掉的 coin 的 image，数字的 text，拿着 potato 的玩家为它付出的 coin，
+//             potato 朝向画面中间的边缘，以及从这个边缘离开 potato 的方向：1 向右，-1 向左
 //   mark      玩家手上的标记，一个 image
 //   buttons   { 选项: 按钮 }，chosen 是选中的选项
 //   data      交给下一个 scene 的数据
@@ -103,6 +107,20 @@ export const EFFECTS = {
     giver.setText(`${MINUS}${paid}`);
     receiver.setText(`+${paid}`);
     for (const text of [giver, receiver]) showForAWhile(scene, text, milliseconds);
+  },
+
+  // 爆开的 potato 旁边：划掉的 coin，右边是失去的数目。没有付过钱的玩家看到 0。两种样子都是静止的
+  showLoss(scene, settings, { loss: { coin, words, paid, x, toward } }) {
+    words.setText(paid === 0 ? '0' : `${MINUS}${paid}`);
+    const width = coin.displayWidth + LOSS_COIN_GAP + words.displayWidth;
+    const left = toward === 1 ? x + LOSS_POTATO_GAP : x - LOSS_POTATO_GAP - width;
+    coin.setX(left + coin.displayWidth / 2).setVisible(true);
+    words.setX(left + coin.displayWidth + LOSS_COIN_GAP).setVisible(true);
+  },
+
+  hideLoss(scene, settings, { loss: { coin, words } }) {
+    coin.setVisible(false);
+    words.setVisible(false);
   },
 
   // 碎片从 potato 爆开的位置散开

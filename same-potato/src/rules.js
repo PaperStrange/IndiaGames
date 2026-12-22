@@ -21,10 +21,12 @@ export function hiddenLimit(share, { potato: { lowestLimit, highestLimit } }) {
 
 // holder 是拿着它的玩家编号；飞行期间已经是买下它的那个玩家。
 // price 带有小数，画面与付款使用 writtenPrice。limit 是看不见的上限，任何画面与声音都不能从它得到。
+// holderPaid 是 holder 为它付出的 coin；它直接出现在 holder 手里时是 0。
 // isBurst 为 true 时它已经爆开，restSecondsLeft 之后出现下一个
 function createPotato(holder, tuning, random) {
   return {
     holder,
+    holderPaid: 0,
     price: tuning.potato.startPrice,
     limit: hiddenLimit(random(), tuning),
     flightSecondsLeft: 0,
@@ -165,6 +167,7 @@ export function pressKey(round, index, tuning) {
       potato: {
         ...potato,
         holder: buyer,
+        holderPaid: paid,
         price: potato.price * (1 + tuning.potato.saleJump),
         flightSecondsLeft: tuning.potato.flightSeconds,
         heldSeconds: 0,
