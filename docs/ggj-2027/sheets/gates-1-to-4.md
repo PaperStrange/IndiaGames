@@ -2,7 +2,7 @@
 
 Blank form, filled in by the owner by hand: the form on the front, the spoken lines on the back. People are labels only. Say the lines as printed and add nothing about the game. The Simplified Chinese and Japanese lines are drafts until a fluent person has read them.
 
-Date: __________ Game and commit: ______________________ Language: ________ Keys or gamepads: __________ Full check passed: ____ Film started at: ______
+Date: __________ Game and commit, as the lead's message with the file names them: ______________________ Language: ________ Keys or gamepads: __________ Full check passed: ____ Film started at: ______
 
 **1. Gate 4, the owner's own round.** Theme drawn at ______ Full round, start to restart, played at ______ Worth building on? yes / no
 
@@ -21,9 +21,11 @@ The sentence as read: __________________________________________________________
 | Visitor 1 | yes / no | yes / no | yes / no |
 | Visitor 2 | yes / no | yes / no | yes / no |
 
-One "no" to A2 keeps the camera off. After one "no" to A3, close the page at the end without the key 0.
+One "no" to A2 keeps the camera off. After one "no" to A3, close the page at the end without the key 0. The log holds every key pressed on the page, letters included, so notes are written on paper.
 
-**4. The pair plays cold.** The title is open. Say B, step behind them and stay silent. C answers any question. Say D when they ask for help, or when neither has pressed anything for 90 seconds, and give only the help they ask for. Say E after a result, when they turn to you or 60 seconds pass with no new round.
+**4. The pair plays cold.** The title is open. Say B, step behind them and stay silent. C answers any question. Say D when they ask for help, or when neither has pressed anything for 90 seconds, and give only the help they ask for. Say E after a result, when they turn to you or 60 seconds pass with no new round. A round that reaches the result screen is a full round, also when it ends ahead of the clock.
+
+Player 1 on the screen is visitor ____ and player 2 is visitor ____
 
 | Said B at | Who pressed start | A full round ended | Next round, by whom, asked or unasked | Stopped at |
 |---|---|---|---|---|
@@ -65,7 +67,7 @@ A line for two people is said to both of them.
 |---|---|---|---|
 | A1 | Would you like to play a game together? It takes about 45 minutes with a few questions at the end. You can stop at any time. | 你们想一起玩一个游戏吗？加上最后几个问题，大约四十五分钟。中途随时可以停。 | お二人で、ゲームをしてみませんか。最後の質問も入れて、四十五分くらいです。途中でいつでもやめられます。 |
 | A2 | May I film your hands and the screen? Your voices will be on the film. I keep it to myself and delete it when you ask. You can say no and still play. | 我可以拍你们的手和屏幕吗？你们的声音也会录进去。录像只有我自己看，你们说要删，我就删。不同意拍也可以照样玩。 | お二人の手元と画面を撮影してもいいですか。声も入ります。映像は私だけが見て、言っていただければ消します。撮影を断っても、ゲームはできます。 |
-| A3 | May the game note which keys are pressed and when? The note holds no names, and I use it to improve the game. You can say no and still play. | 游戏可以记下什么时候按了哪些键吗？记录里没有名字，只用来改进游戏。不同意也可以照样玩。 | どのキーをいつ押したかを、ゲームが記録してもいいですか。名前は入りません。ゲームをよくするために使います。断っても、ゲームはできます。 |
+| A3 | May the game record every key, button, mouse press and touch, with the time, and the results? The file also names the date and this computer's browser, system and window size. I keep the file, use it with AI tools to improve the game, and delete it when you ask. Numbers from it are published, without names. Please press only keys of the game while it is open. You can say no and still play. | 游戏可以记下你们每一次按键、按手柄、点鼠标、触摸屏幕，还有时间和每一局的结果吗？文件里还有日期，以及这台电脑的浏览器、系统和窗口大小。文件由我保管，我会借助 AI 工具用它来改进游戏，你们说要删，我就删。其中的一些数字会公开，不带名字。游戏开着的时候，请只按游戏用到的键。不同意也可以照样玩。 | キー、コントローラー、マウス、画面に触れた操作を、時刻やゲームの結果と一緒に、全部記録してもいいですか。日付と、このパソコンのブラウザ、システム、ウィンドウの大きさも入ります。ファイルは私が保管し、AIツールも使って、ゲームをよくするために使います。言っていただければ消します。記録の中の数字は、名前を出さずに公開します。ゲームを開いている間は、ゲームで使うキーだけを押してください。断っても、ゲームはできます。 |
 | B | Please play this together, the way you would at home. The game is being tested, and I stay quiet while you play. | 请你们一起玩，就像在家里一样。这是在测试游戏，你们玩的时候我不说话。 | お二人で、おうちにいるときのように遊んでください。これはゲームのテストです。遊んでいる間、私は黙っています。 |
 | C | Please try whatever seems right to you. | 你们觉得怎么做合适，就怎么试。 | いいと思うように、やってみてください。 |
 | D | Would you like to keep trying, have some help, or stop? | 你们想继续试，想要一点帮助，还是想停下来？ | 続けてみる、手伝ってもらう、ここでやめる。どれにしますか。 |
