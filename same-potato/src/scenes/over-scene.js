@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { addGround, addPlayerMark, addText, SIZES } from '../art.js';
 import { MODE_LABEL_KEYS } from '../modes.js';
-import { addMuteControl, addVolumeKeys, onKeyPress } from '../controls.js';
+import { addMuteControl, addVolumeKeys, onKeyPress, onPadPress } from '../controls.js';
 import { happen } from '../feel.js';
 import { t } from '../i18n.js';
 import { prefersReducedMotion } from '../motion.js';
@@ -80,6 +80,6 @@ export class OverScene extends Phaser.Scene {
     this.input.on('pointerup', (pointer, currentlyOver) => {
       if (newPointers.has(pointer) && currentlyOver.length === 0) nextRound();
     });
-    this.input.gamepad.on('down', nextRound);
+    this.pressPad = onPadPress(this, nextRound);
   }
 }
