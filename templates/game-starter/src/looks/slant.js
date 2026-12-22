@@ -126,6 +126,7 @@ export const slant = {
     spark: 'black',
     heart: 'yellow',
     control: 'black',
+    edge: 'white',
     flash: 'white',
   },
 

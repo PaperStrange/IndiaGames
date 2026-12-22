@@ -27,9 +27,11 @@ const FIGURE_SIZE = PIXEL * 9;
 // 每个玩家点亮的格子的 ink，以及他走几步能到的格子算作“下一步”
 const PLAYER_INKS = ['coral', 'mint'];
 const REACH_STEPS = 2;
-// 格子的中心离玩家这么近（world 像素）时，这一格熄灭，玩家总是站在一片黑暗里。
-// 图形的一半是 36，图案的一半是 28，所以图形碰不到亮着的方块
-const DARK_DISTANCE = 68;
+// 玩家与场地上的其他对象总是站在黑暗里：图形碰到的格子熄灭，所以亮着的方块不会贴着图形。
+// 三个数值都是从中心到边缘的 world 像素。THING_HALF_SIZE 容得下 TUNING.shade.radius 再加上它的 edge
+const TILE_HALF_SIZE = PIXEL * 3.5;
+const FIGURE_HALF_SIZE = FIGURE_SIZE / 2;
+const THING_HALF_SIZE = 22;
 
 // 两个玩家的距离小于 MEET_NEAR（world 像素）时全部的灯打开，大于 MEET_FAR 时才关上。
 // 灯每次至少亮 MEET_SECONDS 秒，所以整个画面不会快速闪烁
@@ -178,6 +180,10 @@ function inkOfCell({ column, row }, seats) {
   return ink;
 }
 
+// 中心在 (x, y)、一半的宽与高是 halfSize 的对象，有没有碰到格子 tile 的图案
+const isTouching = (tile, { x, y }, halfSize) =>
+  Math.abs(tile.x - x) < TILE_HALF_SIZE + halfSize && Math.abs(tile.y - y) < TILE_HALF_SIZE + halfSize;
+
 export const houseLights = {
   id: 'house-lights',
 
@@ -197,6 +203,7 @@ export const houseLights = {
     spark: 'cream',
     heart: 'cream',
     control: 'cream',
+    edge: 'navy',
     flash: 'grey',
   },
 
@@ -240,8 +247,9 @@ export const houseLights = {
       let allLit = false;
       let allLitUntilSecondsLeft = 0;
 
-      return ({ players, secondsLeft, reducedMotion }) => {
+      return ({ players, things, secondsLeft, reducedMotion }) => {
         const seats = players.flatMap((player, index) => (player.isIn ? [{ index, cell: cellOf(player) }] : []));
+        const playersIn = players.filter(({ isIn }) => isIn);
         const distance = seats.length === 2 ? Math.hypot(players[0].x - players[1].x, players[0].y - players[1].y) : Infinity;
         if (!allLit && distance < MEET_NEAR) {
           allLit = true;
@@ -250,8 +258,9 @@ export const houseLights = {
           allLit = false;
         }
         for (const tile of tiles) {
-          const isUnderPlayer = players.some(({ x, y, isIn }) => isIn && Math.hypot(tile.x - x, tile.y - y) < DARK_DISTANCE);
-          if (isUnderPlayer) tile.light(null);
+          const isCovered =
+            playersIn.some((player) => isTouching(tile, player, FIGURE_HALF_SIZE)) || things.some((thing) => isTouching(tile, thing, THING_HALF_SIZE));
+          if (isCovered) tile.light(null);
           else tile.light(allLit ? 'cream' : inkOfCell(tile, seats));
         }
         if (!reducedMotion) showFootlights(Math.floor((secondsLeft * 1000) / WALK_STEP_MILLISECONDS));
