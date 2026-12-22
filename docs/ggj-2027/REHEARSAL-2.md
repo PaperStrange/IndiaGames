@@ -100,7 +100,7 @@ The three people come from outside the team and have seen no build of the game. 
 
 | Measure | How | Where it is recorded | By |
 |---|---|---|---|
-| Theme to first playable | From the draw to the owner's first full round | Head and clock lines of `WAVES.md`, "Iteration speed" in `DESIGN.md` | `producer` |
+| Theme to first playable | From the draw to the owner's first full round | Head and clock lines of `WAVES.md`, "Iteration speed" in `DESIGN.md` | `producer` in `WAVES.md`, `game-designer` in `DESIGN.md` |
 | Requested change to checked change | For each request of the owner: the time it was made and the time it was checked in a browser | "Changes the owner asked for" in `WAVES.md` | The lead passes the times, `producer` writes them |
 | Usage of each wave | The 5-hour figure and both weekly figures before and after | The wave card in `WAVES.md` | The lead |
 | Gates 1 to 4 | The session sheet | "Gates" in `DESIGN.md` | The owner, in the owner's own hand |

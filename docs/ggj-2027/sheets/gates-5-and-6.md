@@ -2,7 +2,7 @@
 
 Draft for rehearsal 3 and the jam's booth. Blank form, filled in by the owner by hand, one sheet per visitor or pair. People are labels only: no name, no contact details. The Simplified Chinese and Japanese lines are drafts until a fluent person has read them.
 
-Date: ____________ Game and commit: ________________________ Visitor label: ____________ Language: ________ Has met the game before: yes / no
+Date: ____________ Game and commit: ________________________ Visitor label: ____________ Language: ________ Has met the game before: yes / no Film started at: ______
 
 **Before the booth opens.** The one strength named in the brief stands in `DESIGN.md`. Keep it off the table and out of the talk. The booth stands as [`booth-setup.md`](booth-setup.md) describes: full screen yes / no, sound on yes / no.
 

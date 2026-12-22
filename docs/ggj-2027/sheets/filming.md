@@ -15,7 +15,7 @@ One film per session, made by the owner. It shows what hands and screen did in t
 - On a stand behind the players, between their shoulders and above them, looking down at the screen and the keyboard. The picture is horizontal.
 - You stand behind it and leave it alone during play.
 - Ten seconds are filmed and watched before the visitors come: the text on the screen can be read, no lamp or window is mirrored in it, all hands are inside the picture, the voices can be heard over the loudspeaker.
-- Start the film before line B, and stop it when the players stop. Write the start time on the sheet, so that times on the sheet can be found in the film.
+- Start the film before line B (line L at a booth), and stop it when the players stop. Write the start time on the sheet, so that times on the sheet can be found in the film.
 
 **Afterwards**
 

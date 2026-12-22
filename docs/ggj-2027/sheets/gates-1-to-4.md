@@ -2,7 +2,7 @@
 
 Blank form, filled in by the owner by hand: the form on the front, the spoken lines on the back. People are labels only: no name, no contact details. Say the lines as printed and add nothing about the game. The Simplified Chinese and Japanese lines are drafts until a fluent person has read them.
 
-Date: ____________ Game and commit: ________________________ Language: ________ Keys or gamepads: ____________ `npm run check` passed: ____
+Date: ____________ Game and commit: ________________________ Language: ________ Keys or gamepads: ____________ `npm run check` passed: ____ Film started at: ______
 
 **Before the visitors: gate 4, the owner's own full round.** Theme drawn at ______ Round began ______ ended ______ next round began ______
 
@@ -13,7 +13,7 @@ Date: ____________ Game and commit: ________________________ Language: ________ 
 | Agrees to play, or to hear the sentence | yes / no | yes / no | yes / no |
 | Agrees to be filmed | yes / no | yes / no | (no film) |
 
-**2. The pair plays cold.** The title screen is open. Say B, step behind the players and stay silent. Answer any question with C. Say D when they ask for help or have stopped trying, and give only the help they ask for. After the first full round, stay silent until they start again or turn to you, then say E.
+**2. The pair plays cold.** The title screen is open. Say B, step behind the players and stay silent. Answer any question with C. Say D when they ask for help or have stopped trying, and give only the help they ask for. After the first full round, stay silent. When they start again by themselves, say nothing. Say E when they turn to you or have done nothing for half a minute.
 
 | Said B at | First key press | First full round began | First full round ended | Next round began, by whom | Stopped |
 |---|---|---|---|---|---|
