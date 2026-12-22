@@ -1,0 +1,68 @@
+# The people: one invitation and one list
+
+For the owner. The message goes to three people from outside the team who have seen no build of this project: two who play together, and one for a call. The owner picks the language, changes the two hours where needed, copies the text and sends it. The Simplified Chinese and Japanese texts are drafts until a fluent person has read them.
+
+## The message for 2 January 2027
+
+**English**
+
+> Hi! On Saturday 2 January I am making a small game in one day, and I would like to try it out with people who have never seen it.
+>
+> I am looking for two people who play it together on my laptop at 17:00. It takes about 45 minutes. I am also looking for one person for a phone call of ten minutes at about 12:15; that person gets a very short video from me during the call.
+>
+> You need no experience with games. It is the game that is being tested, and you can stop at any time. I would like to film the screen and the players' hands, without faces. You can say no to that and still play.
+>
+> I am telling you nothing about the game yet, so that it is new to you on the day.
+>
+> Would you like to join, and which suits you better: playing at 17:00, or the call at 12:15? An answer by 26 December would help me a lot.
+
+**简体中文（草稿）**
+
+> 你好！1月2日（星期六）我要用一天时间做一个小游戏，想请从来没见过它的人来试一试。
+>
+> 我想找两个人，下午5点在我的笔记本电脑上一起玩，大约45分钟。另外还想找一个人，中午12点15分左右和我通十分钟电话，通话的时候我会发一段很短的视频过去。
+>
+> 平时不玩游戏也没关系。要测试的是游戏，你随时可以停下来。我想拍下屏幕和玩家的手，不拍脸。不愿意被拍也可以照样玩。
+>
+> 游戏的内容我先不说，这样到了那天，它对你来说才是新的。
+>
+> 你愿意参加吗？下午5点来玩，还是12点15分通电话，哪个更方便？如果能在12月26日之前告诉我，就帮了我大忙。
+
+**日本語（下書き）**
+
+> こんにちは。1月2日（土）に、一日で小さなゲームを作ります。そのゲームを、まだ見たことのない人に試してもらいたいと思っています。
+>
+> 17時から、私のノートパソコンで一緒に遊んでくれる人を二人探しています。時間は45分くらいです。それとは別に、12時15分ごろに10分ほど電話で話せる人を一人探しています。電話の途中で、とても短い動画を送ります。
+>
+> ゲームの経験はなくても大丈夫です。テストするのはゲームのほうなので、いつでもやめられます。画面と手元を撮影したいのですが、顔は映しません。撮影を断っても、ゲームはできます。
+>
+> 当日に初めて見てもらいたいので、ゲームの内容はまだ秘密にしておきます。
+>
+> 参加してもらえますか。17時に遊ぶのと、12時15分の電話と、どちらが都合がいいですか。12月26日までに返事をもらえると、とても助かります。
+
+**When someone asks what the game is:** "I tell you on the day." / “到那天再告诉你。” / 「当日のお楽しみです。」
+
+**For the fluent reader**
+
+1. The Chinese and Japanese texts speak to a friend. For someone the owner addresses formally, 你 becomes 您, and the Japanese closing lines need a more formal form.
+2. Does the sentence about the film sound like a free choice?
+3. Does the sentence about the call make clear that the person stays at home?
+
+## The list of fresh people
+
+Each person can be new once. After a person has seen a build, heard its sentence or played a test of a pitch, that person is no longer fresh for a later session. Ten people are enough up to rehearsal 3. Names and contact details stay with the owner, on paper or on the owner's own device; this page holds labels.
+
+| Label | Used for | When | Has said yes | Language | Used on |
+|---|---|---|---|---|---|
+| Visitor 1 | Plays, with visitor 2 (gates 2 and 3) | 2 January, 17:00 | | | |
+| Visitor 2 | Plays, with visitor 1 (gates 2 and 3) | 2 January, 17:00 | | | |
+| Visitor 3 | The call (gate 1) | 2 January, about 12:15 | | | |
+| Visitor 4 | Tries a pitch with no code ([`two-tests-with-no-code.md`](two-tests-with-no-code.md)) | An evening before 2 January | | | |
+| Visitor 5 | Rehearsal 3, pair A | Date open | | | |
+| Visitor 6 | Rehearsal 3, pair A | Date open | | | |
+| Visitor 7 | Rehearsal 3, pair B | Date open | | | |
+| Visitor 8 | Rehearsal 3, pair B | Date open | | | |
+| Visitor 9 | Rehearsal 3, pair C | Date open | | | |
+| Visitor 10 | Rehearsal 3, pair C | Date open | | | |
+
+Visitors 1 to 3 do not talk with each other about the game before all three have finished.

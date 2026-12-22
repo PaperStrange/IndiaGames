@@ -1,74 +1,79 @@
 # Session sheet: gates 1 to 4
 
-Blank form, filled in by the owner by hand: the form on the front, the spoken lines on the back. People are labels only: no name, no contact details. Say the lines as printed and add nothing about the game. The Simplified Chinese and Japanese lines are drafts until a fluent person has read them.
+Blank form, filled in by the owner by hand: the form on the front, the spoken lines on the back. People are labels only. Say the lines as printed and add nothing about the game. The Simplified Chinese and Japanese lines are drafts until a fluent person has read them.
 
-Date: ____________ Game and commit: ________________________ Language: ________ Keys or gamepads: ____________ `npm run check` passed: ____ Film started at: ______
+Date: __________ Game and commit: ______________________ Language: ________ Keys or gamepads: __________ Full check passed: ____ Film started at: ______
 
-**Before the visitors: gate 4, the owner's own full round.** Theme drawn at ______ Round began ______ ended ______ next round began ______
+**1. Gate 4, the owner's own round.** Theme drawn at ______ Full round, start to restart, played at ______ Worth building on? yes / no
 
-**1. Agreement, before anything else.** Say A1 to the pair, wait for each answer, then say A2. Visitor 3 is asked with H1 in step 4. A "no" is accepted without a question. One "no" to the film keeps the camera off.
+**2. The call to visitor 3, directly after that yes.** Written before the call: the verb ______________ and the twist ______________. Say N1. With a yes, say N2, read the sentence once and write the answer down word for word. Then send the clip of ten silent seconds and say N3.
 
-| | Visitor 1 | Visitor 2 | Visitor 3 (step 4) |
+The sentence as read: ________________________________________________________________________________
+
+| N2: said back, exact words | N3: what the two do to each other, exact words |
+|---|---|
+| <br>&nbsp; | |
+
+**3. The pair: agreement, before anything else.** Accepted words for the theme, written before they arrive: ________________________________
+
+| | A1: play | A2: film | A3: key log |
 |---|---|---|---|
-| Agrees to play, or to hear the sentence | yes / no | yes / no | yes / no |
-| Agrees to be filmed | yes / no | yes / no | (no film) |
+| Visitor 1 | yes / no | yes / no | yes / no |
+| Visitor 2 | yes / no | yes / no | yes / no |
 
-**2. The pair plays cold.** The title screen is open. Say B, step behind the players and stay silent. Answer any question with C. Say D when they ask for help or have stopped trying, and give only the help they ask for. After the first full round, stay silent. When they start again by themselves, say nothing. Say E when they turn to you or have done nothing for half a minute.
+One "no" to A2 keeps the camera off. After one "no" to A3, close the page at the end without the key 0.
 
-| Said B at | First key press | First full round began | First full round ended | Next round began, by whom | Stopped |
-|---|---|---|---|---|---|
-| <br>&nbsp; | | | | | |
+**4. The pair plays cold.** The title is open. Say B, step behind them and stay silent. C answers any question. Say D when they ask for help, or when neither has pressed anything for 90 seconds, and give only the help they ask for. Say E when they turn to you, or 60 seconds after a result with no new round.
 
-| Help: time | Who asked | Exact words you said, or what you did | What they did next |
-|---|---|---|---|
-| <br>&nbsp; | | | |
-| <br>&nbsp; | | | |
+| Said B at | Who pressed start | A full round ended | Next round, by whom, asked or unasked | Stopped at |
+|---|---|---|---|---|
+| <br>&nbsp; | | | | |
 
-| Count, one stroke each (card G-10) | Before the first full round ended | After it |
+| Help: time, who asked | Exact words you said, or what you did | What they did next |
 |---|---|---|
-| A player says something to the other player | | |
-| A laugh or a shout | | |
+| <br>&nbsp; | | |
 
-Exact words worth keeping, with the time: <br>&nbsp;<br>&nbsp;
+| One stroke each | Round 1 | Round 2 | Later rounds |
+|---|---|---|---|
+| One says something to the other | | | |
+| A laugh or a shout | | | |
 
-**3. The theme question, after play.** Hand each player a slip and a pen, say F and wait until both have written. G comes last.
+**The game stops:** 1. with two yes to A3, press 0, which saves the log; 2. load the page again, once; 3. when it stops again, open the standby file. Time: ______ Standby played: no / last passing build / sample
+
+**5. A card and a pen for each player, before they talk.** Say F and wait until both have written. Say G and wait again. Then say H to both, and I. With two yes to A3, press 0 to save the log.
 
 | | Visitor 1, exact words | Visitor 2, exact words |
 |---|---|---|
-| F: the theme | <br>&nbsp; | |
-| G: change or keep | <br>&nbsp; | |
+| F: stood out | | |
+| G: theme | | |
+| H: to a friend | <br>&nbsp; | |
 
-**4. The one sentence, to visitor 3 only.** In another room, away from the screen. Say H1. With a yes, say H2, read the sentence once, and write down the answer word for word before you say I.
+**6. Results, written after everyone has left:** passed, open (tested and unmet) or not tested.
 
-The sentence as read: ______________________________________________________________________________
-
-| Said back, exact words | I: what they thought, exact words |
-|---|---|
-| <br>&nbsp;<br>&nbsp; | |
-
-**5. Results, written by the owner after everyone has left.**
-
-| Gate | Passed when | Passed / not passed / not tested | The words or times it rests on |
+| Gate | Passed when | Result | The words or times it rests on |
 |---|---|---|---|
-| 1 | Visitor 3 said back who does what in the game, from one hearing | | |
-| 2 | A player named the theme, by the rule set before the day, with no hint | | |
-| 3 | The pair finished a full round and the help table has no entry before its end | | |
-| 4 | The owner played a full round, start to restart, by the hour in the plan, on a build that passes `npm run check` | | |
+| 1 | The verb and the twist are both in what visitor 3 said back | | |
+| 2 | A player wrote an accepted word for the theme, with no hint | | |
+| 3 | The pair finished a full round, and the help table is blank up to its end | | |
+| 4 | The owner played start to restart by hour 3, on a build that passes the full check | | |
 
 ## The spoken lines (back of the page)
 
-The language of the session decides the column. A line for two people is said to both of them.
+A line for two people is said to both of them.
 
 | | English | 简体中文（草稿） | 日本語（下書き） |
 |---|---|---|---|
-| A1 | Would you like to play a game for about fifteen minutes? You can say no, and you can stop at any time. | 你们想玩一个游戏吗？大约十五分钟。不想玩可以直接说，中途也随时可以停。 | よかったら、十五分ほどゲームをしてみませんか。断っても大丈夫ですし、途中でいつでもやめられます。 |
+| A1 | Would you like to play a game together? It takes about 45 minutes with a few questions at the end. You can stop at any time. | 你们想一起玩一个游戏吗？加上最后几个问题，大约四十五分钟。中途随时可以停。 | お二人で、ゲームをしてみませんか。最後の質問も入れて、四十五分くらいです。途中でいつでもやめられます。 |
 | A2 | May I film your hands and the screen? Your voices will be on the film. I keep it to myself and delete it when you ask. You can say no and still play. | 我可以拍你们的手和屏幕吗？你们的声音也会录进去。录像只有我自己看，你们说要删，我就删。不同意拍也可以照样玩。 | お二人の手元と画面を撮影してもいいですか。声も入ります。映像は私だけが見て、言っていただければ消します。撮影を断っても、ゲームはできます。 |
+| A3 | May the game note which keys are pressed and when? The note holds no names, and I use it to improve the game. You can say no and still play. | 游戏可以记下什么时候按了哪些键吗？记录里没有名字，只用来改进游戏。不同意也可以照样玩。 | どのキーをいつ押したかを、ゲームが記録してもいいですか。名前は入りません。ゲームをよくするために使います。断っても、ゲームはできます。 |
 | B | Please play this together, the way you would at home. The game is being tested, and I stay quiet while you play. | 请你们一起玩，就像在家里一样。这是在测试游戏，你们玩的时候我不说话。 | お二人で、おうちにいるときのように遊んでください。これはゲームのテストです。遊んでいる間、私は黙っています。 |
-| C | Please try whatever seems right to you. Tell me if you want help. | 你们觉得怎么做合适，就怎么试。想要帮助就告诉我。 | いいと思うように、やってみてください。手伝いがほしいときは、言ってください。 |
+| C | Please try whatever seems right to you. | 你们觉得怎么做合适，就怎么试。 | いいと思うように、やってみてください。 |
 | D | Would you like to keep trying, have some help, or stop? | 你们想继续试，想要一点帮助，还是想停下来？ | 続けてみる、手伝ってもらう、ここでやめる。どれにしますか。 |
 | E | Would you like to play on, or stop here? | 你们想接着玩，还是就到这里？ | 続けますか、それとも、ここで終わりにしますか。 |
-| F | This game was made from one theme, a word or a short phrase. What do you think it was? Please each write your answer down before you talk about it. | 这个游戏是按一个主题做出来的，主题是一个词或者一句短语。你们觉得主题是什么？请先各自写下答案，再一起聊。 | このゲームは、一つのお題をもとに作りました。お題は、単語か短い言葉です。何だったと思いますか。話し合う前に、それぞれ答えを書いてください。 |
-| G | What, if anything, would you change or keep? | 有没有什么地方，你们想改掉或者想保留？ | 変えたいところや、残したいところは、何かありますか。 |
-| H1 | Would you like to hear one sentence about a game and tell it back to me? You can say no. | 您想不想听一句介绍游戏的话，再讲给我听？不想的话，直接说就好。 | ゲームについての文を一つ聞いて、その内容を私に話してみませんか。断っても大丈夫です。 |
-| H2 | I will read it once. Then please tell me in your own words what the game is. | 我念一遍。然后请您用自己的话告诉我，这是个什么游戏。 | 一度だけ読みます。そのあと、どんなゲームか、ご自分の言葉で教えてください。 |
-| I | What did you think when you heard it? | 您听到的时候，是怎么想的？ | 聞いたとき、どう思いましたか。 |
+| F | What stood out? Please each write it down before you talk about it. | 你们印象最深的是什么？请先各自写下来，再一起聊。 | 印象に残ったことは何ですか。話し合う前に、それぞれ書いてください。 |
+| G | This game was made from one theme, a word or a short phrase. What do you think it was? Please write it down too. | 这个游戏是按一个主题做出来的，主题是一个词或者一句短语。你们觉得主题是什么？也请先写下来。 | このゲームは、一つのお題をもとに作りました。お題は、単語か短い言葉です。何だったと思いますか。これも書いてください。 |
+| H | Tell me what happens in this game, as you would tell a friend. | 请你们像讲给朋友听那样，说说这个游戏里发生了什么。 | このゲームで何が起きるのか、友だちに話すように教えてください。 |
+| I | Thank you. That is all I need. | 谢谢你们，我想问的都问完了。 | ありがとうございました。これで全部です。 |
+| N1 | Would you like to hear one sentence about a game and tell it back to me? You can say no. | 您想不想听一句介绍游戏的话，再讲给我听？不想的话，直接说就好。 | ゲームについての文を一つ聞いて、その内容を私に話してみませんか。断っても大丈夫です。 |
+| N2 | I read it once. Then please tell me in your own words what the game is. | 我念一遍。然后请您用自己的话告诉我，这是个什么游戏。 | 一度だけ読みます。そのあと、どんなゲームか、ご自分の言葉で教えてください。 |
+| N3 | I am sending you ten seconds of video without sound. What do the two players do to each other? | 我给您发一段十秒钟的视频，没有声音。视频里的两个玩家，互相在做什么？ | 音のない十秒の動画を送ります。二人のプレイヤーは、お互いに何をしていますか。 |
