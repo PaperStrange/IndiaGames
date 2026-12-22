@@ -68,18 +68,24 @@ async function checkLevels(page) {
   }
 }
 
-// 音量的文字：此刻显示着的那一段，以及画面上与它重叠的其他文字
+// 音量的文字：此刻显示着的那一段。covers 是画面上与它重叠的其他文字；hides 是场地上画在它下面的图形的 texture，
+// 图形走到它的位置时会被它遮住。Phaser 按 depth 画出对象，depth 相同时按它们在 children.list 里的次序
 const readNotice = (page, sceneKey, words) =>
   page.evaluate(
     ([key, content]) => {
-      const texts = window.game.scene.getScene(key).children.list.filter((object) => object.type === 'Text' && object.visible && object.text !== '');
+      const { list } = window.game.scene.getScene(key).children;
+      const texts = list.filter((object) => object.type === 'Text' && object.visible && object.text !== '');
       const notice = texts.find((text) => text.text === content);
       if (notice === undefined) return null;
       const { left, right, top, bottom } = notice.getBounds();
       const others = texts.filter((text) => text !== notice).map((text) => ({ words: text.text, bounds: text.getBounds() }));
+      const { players, marks, others: things } = key === 'play' ? window.listFigures() : { players: [], marks: [], others: [] };
+      const figures = [...players, ...marks.map(({ object }) => object), ...things].filter((object) => object !== null);
+      const isDrawnBelow = (object) => object.depth < notice.depth || (object.depth === notice.depth && list.indexOf(object) < list.indexOf(notice));
       return {
         isInside: left >= 0 && top >= 0 && right <= window.game.scale.width && bottom <= window.game.scale.height,
         covers: others.filter(({ bounds }) => bounds.left < right && bounds.right > left && bounds.top < bottom && bounds.bottom > top).map((other) => other.words),
+        hides: figures.filter(isDrawnBelow).map((object) => object.texture.key),
       };
     },
     [sceneKey, words],
@@ -94,7 +100,7 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
     await page.keyboard.press(code);
     await step(2);
     const notice = await readNotice(page, sceneKey, volumeWords(level));
-    assert.deepEqual(notice, { isInside: true, covers: [] }, `${sceneKey} screen: ${code} shows "${volumeWords(level)}" beside every other text`);
+    assert.deepEqual(notice, { isInside: true, covers: [], hides: [] }, `${sceneKey} screen: ${code} shows "${volumeWords(level)}" beside every other text and under every figure`);
   };
   const loudnessNow = async () => (await measureSounds(page, [{ name: 'choose', details: {} }])).loudness;
 
@@ -126,7 +132,7 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
     const difference = highest - (await loudnessNow());
     assert.ok(Math.abs(difference - (10 - level) * VOLUME_STEP_DECIBELS) < 0.2, `${sceneKey} screen: at level ${level} a sound is ${difference.toFixed(1)} dB quieter than at level 10`);
   }
-  console.log(`ok   the keys Minus and Equal change the volume on the ${Object.keys(screens).join(', ')} screens, ${VOLUME_STEP_DECIBELS} dB for each level, and the level shows beside every other text`);
+  console.log(`ok   the keys Minus and Equal change the volume on the ${Object.keys(screens).join(', ')} screens, ${VOLUME_STEP_DECIBELS} dB for each level, and the level shows beside every other text and, during a round, under every figure`);
 
   await step(Math.ceil((NOTICE_SECONDS + 0.1) * 60));
   assert.equal(await readNotice(page, 'over', volumeWords(level)), null, 'the volume text leaves the screen');
