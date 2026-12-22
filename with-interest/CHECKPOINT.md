@@ -1,6 +1,8 @@
-# Checkpoint — 22 December 2026, 07:50 UTC
+# Checkpoint — 22 December 2026, 08:00 UTC
 
-Written by the routine-queue session, a sub-session created on 20 December 2026 by the project's lead session at the owner's instruction. The 5-hour window is shared by all sessions of the owner; it stood at 29% at 07:44 UTC and resets at 12:30 UTC.
+Written by the routine-queue session, a sub-session created on 20 December 2026 by the project's lead session at the owner's instruction. The 5-hour window is shared by all sessions of the owner; it stood at 46% at 07:55 UTC and resets at 12:30 UTC.
+
+The plan of the iteration up to rehearsal 2 on 2 January 2027 is `jam-readiness-2026-12-22/PLAN.md` on branch `ccr-b5f9f96b-8jmijd`. It holds the packages P0 to P16 with their exit tests and dates.
 
 ## The owner's decisions, in the owner's words
 
@@ -23,11 +25,11 @@ Written by the routine-queue session, a sub-session created on 20 December 2026 
 
 | Session | Owns |
 |---|---|
-| Lead (the father session) | The plan, every merge, the owner's answers of 22 December as cards on `research/owner-answers-2026-12-22`, and the day's records on `ccr-b5f9f96b-8jmijd`, folder `jam-readiness-2026-12-22/` |
-| Routine queue (this session) | Records, cards, confirming reviews and this checkpoint; pushes to `with-interest` and to the working branches that the lead names |
-| Starter workshop | Every change to `templates/game-starter/` and its scripts, on `fix/starter-two-player-defects-2026-12-22` |
-| Rehearsal desk | Sheets and set-up for rehearsals 2 and 3, on `plan/rehearsal-2-2026-12-22` |
-| Look studio (to follow) | Look options for a new game |
+| Lead (the father session) | The plan, the decisions with the owner, the final check and the merge of each pull request, and the day's records on `ccr-b5f9f96b-8jmijd`, folder `jam-readiness-2026-12-22/` |
+| Routine queue (this session) | Confirming reviews, this checkpoint, `CLAUDE.md`, `.claude/`, `docs/knowledge/game-design.md`, `play-notes.md` and `team-craft.md`, and the edits to `docs/ggj-2027/README.md`, `PLAYBOOK.md` and `SWARM.md` |
+| Starter workshop | `templates/game-starter/` and the scripts `new-game.sh`, `export-development.sh` and `write-build-manifest.py`, on `fix/starter-two-player-defects-2026-12-22` |
+| Rehearsal desk | `docs/ggj-2027/REHEARSAL-2.md`, `REHEARSAL-3.md`, `docs/ggj-2027/sheets/` and the practice run, on `plan/rehearsal-2-2026-12-22` |
+| Look studio | The look study, the look options for the owner and `docs/knowledge/art-direction.md` |
 | The owner's session that opened pull request #47 | The branch `plan/swarm-layer-2026-12-17` and the repair of its review findings |
 
 ## Branches
@@ -39,9 +41,10 @@ Written by the routine-queue session, a sub-session created on 20 December 2026 
 | `research/with-interest-records-2026-12-22` | `2dcf73a` | Card G-5 in `docs/knowledge/game-design.md` with the tuning in force and four bot runs. Draft pull request #53, verdict "ready", CI passed; it waits on the owner's approval. A trial merge with `341fbff` of #47 reports a conflict on the neighbouring rows G-4 and G-5: the joined text takes row G-4 from #47 and row G-5 from #53. |
 | `plan/swarm-layer-2026-12-17` | `341fbff` | Draft pull request #47, CI passed. All 29 entries of the review of `be2b2fc` are resolved. Verdict "ready after listed fixes" with six further findings and their wordings: https://github.com/PaperStrange/IndiaGames/pull/47#issuecomment-7941889493. |
 | `research/owner-answers-2026-12-22` | `2fca330` | The cards for the owner's answers of 22 December, written by the lead, and the picture sources of card A-17. Draft pull request #54, verdict "ready", CI passed; it waits on the owner's approval. It merges with #47 and with #53 without a conflict. |
-| `plan/rehearsal-2-2026-12-22` | `4af8ad6` | The plan of rehearsal 2 and the sheets for the session with people, by the rehearsal desk. No pull request at 07:42 UTC. |
-| `fix/starter-two-player-defects-2026-12-22` | `d49fe1f` | Repairs of the starter, by the starter workshop. No pull request at 07:42 UTC. |
-| `ccr-b5f9f96b-8jmijd` | `ff825f4` | Working records of the lead session: six maps, the owner's answers and a restart record. |
+| `research/two-players-one-device-2026-12-22` | `420b62d` | Package P14: cards G-16 to G-19 on the waiting and the weaker player in games for two, from two papers read in full. Draft pull request #56, verdict "ready". It starts from the head of #54 and waits for its merge. It merges with #47 and with #53 without a conflict. |
+| `plan/rehearsal-2-2026-12-22` | `2eca687` | The plan of rehearsal 2 and the sheets for the session with people, by the rehearsal desk. Draft pull request #55. |
+| `fix/starter-two-player-defects-2026-12-22` | `781cb63` | Repairs of the starter, by the starter workshop. No pull request at 07:57 UTC. |
+| `ccr-b5f9f96b-8jmijd` | `2358ffd` | The plan of the iteration and the working records of the lead session: six maps, the owner's answers and a restart record. |
 | `release/locale-device-contract-2026-11-06` | `f2a90c2` | Pull request #17, closed without a merge at the owner's instruction of 21 December; the branch stays. |
 | `memorable-moments-game` | `a41c0b1` | Small Hours with every kept card, version 0.4.0. |
 | `vivid-2.5d-photo-game` | `e23ca57` | Keeper's Frame with every kept card, version 0.4.0. KF-48 is repaired in part; KF-49 waits on a fluent reader. |
@@ -68,8 +71,9 @@ Written by the routine-queue session, a sub-session created on 20 December 2026 
 ## Next steps, in order
 
 1. **Pull request #47, the pass on its next push**: when the head has moved from `341fbff`, a review of the changed lines against the six findings, the classifier with `--since 341fbff` and its command checks, the verdict in the pull request's conversation, a report to the lead. The lead merges on "ready".
-2. **Pull requests #53 and #54**: the owner approves, the lead merges. After #47 is merged, this session joins `main` into the branch of #53, with row G-4 from `main` and row G-5 from #53, and reviews the join. After each merge the changed files are read back from the Pages address.
-3. **After pull request #47 is merged**, on `plan/jam-records-2026-12-22`: the date of rehearsal 2 and the owner's sentence on AI tools in `docs/ggj-2027/README.md`; team-craft cards for the lessons of 20 and 22 December; the check in `/playtest` that the one enabled forward control lies inside the viewport at 390 × 844 and 1280 × 800; "What is open" in `CLAUDE.md`.
+2. **The order of the merges, set by the lead**: #47, then #53, then #54, then the repairs of the starter. #56 follows #54. The owner approves, the lead merges. After #47 is merged, this session joins `main` into the branch of #53, with row G-4 from `main` and row G-5 from #53, and reviews the join. After each merge the changed files are read back from the Pages address.
+3. **After pull request #47 is merged**, on `plan/jam-records-2026-12-22`: the date of rehearsal 2 and the owner's sentence on AI tools in `docs/ggj-2027/README.md`; team-craft cards for the lessons of 20 and 22 December; the check in `/playtest` that the one enabled forward control lies inside the viewport at 390 × 844 and 1280 × 800; "What is open" in `CLAUDE.md`; the plan of the iteration as `docs/jam-readiness-2026-12-22/PLAN.md`, read as a member of the public would; a team-craft card on measuring a live sample by drawing one moment with and without each object, with the numbers of the look studio. On the same branch follows package P9 by 27 December, once the starter workshop has named its commands (P8): the quick check inside a wave, the full check by the lead alone, the files a new game rewrites, the table questions in the pitch step. The wording is in `plan-clock.md` C6 and `plan-judgement-build-keeper.md` J11.
+   On 1 January 2027 every session rests and no scheduled task runs, so that the 5-hour window is free for rehearsal 2.
 4. **The owner plays** the page and answers two questions: is the borrow verb worth building on, and is it fun. The next number of the tuning is chosen after that.
 5. **The owner looks, listens and tries on a phone** by the list in the description of pull request #51, and plays the play list in `docs/knowledge/play-notes.md` with three sentences per game.
 
@@ -85,8 +89,8 @@ Written by the routine-queue session, a sub-session created on 20 December 2026 
 - 20 December, 15:55 to 16:15 UTC, the routine-queue sub-session: four agents with clock limits, beside the parent's last agents, took the 5-hour window from 58% to 75%.
 - 20 December, 19:55 to 23:25 UTC, the routine-queue sub-session alone: about thirty agents, at most five at a time, each with a clock limit, took the 5-hour window from 0% to 74% and the weekly figure from 50% to 61%. In that time they finished the 52 cards, four new versions, two pull requests with two review rounds each, and the jam track's records and studies.
 - 21 December, 07:56 to 08:10 UTC: the readback of two merges and one small pull request with two review rounds, beside the other sessions of the owner, ended at 93% of the 5-hour window.
-- 22 December: the weekly figures were reset; 02:46 UTC 4% and 7%, 02:58 UTC 9% and 13%, 07:44 UTC 19% and 26%.
-- 22 December, the 5-hour window: 97% at 03:10 UTC and its limit at 03:12 UTC, with all sessions of the owner at work; 16% at 07:36 UTC, 29% at 07:44 UTC after one review of six minutes beside the other sessions.
+- 22 December: the weekly figures were reset; 02:46 UTC 4% and 7%, 02:58 UTC 9% and 13%, 07:44 UTC 19% and 26%, 07:55 UTC 21% and 29%.
+- 22 December, the 5-hour window: 97% at 03:10 UTC and its limit at 03:12 UTC, with all sessions of the owner at work; 16% at 07:36 UTC, 29% at 07:44 UTC after one review of six minutes, 46% at 07:55 UTC after one study and its review, each beside the other sessions.
 - A call of the lead in its long conversation costs about 2 points of the 5-hour window and about 0.37 points of the weekly figure of the lead's model. An agent on Opus costs about a quarter of a point of the window per minute and nothing of that weekly figure.
 - Since 20 December a sub-session on Opus leads the routine queue. Agents carry clock limits in their briefs, work in one checkout each, and hand over to each other through files or commit subjects.
 
