@@ -1,0 +1,795 @@
+<title>Twelve jam looks</title>
+<meta name="claude:search" content="A gallery of twelve numbered look options for a two-player browser game. Each option is a small moving scene drawn in code, and all twelve show the same moment, so they can be compared like with like. The viewer taps the ones they want and copies a short code such as 1, 6, 10. Also called a style board, look board or art direction options.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101114);--ink:light-dark(#15161a,#f0f0ee);--soft:light-dark(#50535b,#b4b7bf);--line:light-dark(#d5d6da,#34363d);--pick:light-dark(#15161a,#f0f0ee);--on:light-dark(#ffffff,#101114);--field:light-dark(#ffe14d,#ffe14d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-bottom:96px}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1320px;margin:0 auto}
+header{background:var(--field);color:#15161a;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:26px}
+header h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800;letter-spacing:-.02em}
+header p{margin:0 0 10px;max-width:68ch}
+main{padding-block:28px 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:44px 32px}
+@media(min-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+canvas{display:block;width:100%;aspect-ratio:16/9;background:#000}
+h2{font-size:25px;line-height:1.15;margin:14px 0 6px;font-weight:800;letter-spacing:-.01em}
+h2 b{display:inline-block;min-width:1.7em}
+article p{margin:0 0 8px;max-width:66ch}
+.from{color:var(--soft);font-size:15px}
+.from strong{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:8px 18px;border:2px solid var(--pick);background:transparent;color:var(--ink);border-radius:0;cursor:pointer}
+button[aria-pressed=true]{background:var(--pick);color:var(--on)}
+header button{border-color:#15161a;color:#15161a}
+header button[aria-pressed=true]{background:#15161a;color:#fff}
+button:focus-visible,summary:focus-visible{outline:3px solid #2f6bff;outline-offset:3px}
+details{margin-top:12px;border-top:1px solid var(--line)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:16px}
+summary::before{content:"+";display:inline-block;width:1.2em;font-size:20px}
+details[open] summary::before{content:"–"}
+dl{margin:0 0 12px;display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:8px 16px;font-size:15.5px}
+dt{color:var(--soft)}dd{margin:0}
+@media(max-width:520px){dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:10px}}
+.inks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.inks span{display:inline-flex;align-items:center;gap:6px}
+.inks i{width:20px;height:20px;border:1px solid var(--soft)}
+.answer{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--pick);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
+.answer .inner{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.answer output{font-size:19px;font-weight:800;overflow-wrap:anywhere}
+footer{padding-block:8px 28px;color:var(--soft);font-size:15px}
+footer p{max-width:72ch}
+</style>
+
+<header class="band"><div class="inner">
+<h1>Twelve looks for the jam game</h1>
+<p>Every sample shows the same nine seconds: two players, one thing to collect, one danger, a score each, the title word, and the moment the two players meet. Only the look changes.</p>
+<p>Answer with the numbers you want, for example 1, 6, 10. The buttons collect them for you.</p>
+<button type="button" id="motion" aria-pressed="false">Pause all motion</button>
+</div></header>
+<main class="band"><div class="inner grid" id="grid"></div></main>
+<div class="answer band"><div class="inner"><output id="code">Your answer: nothing picked yet</output><button type="button" id="copy">Copy my answer</button></div></div>
+<footer class="band"><div class="inner"><p>All twelve scenes are drawn in code by an agent that measures its work and does not look at it. No picture, font or sound from any game is on this page. The named games lent a structure; their characters and pictures stay with them. Whether a look stops a visitor is known when people see it.</p></div></footer>
+
+<script>
+{
+const WIDTH = 640, HEIGHT = 360, PERIOD_SECONDS = 9, STILL_SECONDS = 6.2, TAU = Math.PI * 2;
+const SANS = 'system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif';
+const SERIF = 'Georgia,"Times New Roman","Noto Serif",serif';
+const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
+const ease = (value) => { const k = clamp(value); return k * k * (3 - 2 * k); };
+const mix = (from, to, share) => from + (to - from) * share;
+const hash = (a, b = 0) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
+const rgb = (hex) => [1, 3, 5].map((at) => parseInt(hex.slice(at, at + 2), 16));
+const blend = (from, to, share) => { const a = rgb(from), b = rgb(to); return `rgb(${a.map((v, i) => Math.round(mix(v, b[i], share))).join(',')})`; };
+
+// 十二个样本共用同一条时间线：keyframe 为 [秒, x, y]，坐标系是 640×360
+const PATH_ONE = [[0, 110, 250], [3, 230, 170], [5.6, 298, 230], [6.8, 298, 230], [9, 110, 250]];
+const PATH_TWO = [[0, 530, 170], [3, 450, 270], [5.6, 342, 230], [6.8, 342, 230], [9, 530, 170]];
+function along(path, seconds) {
+  const next = Math.max(1, path.findIndex(([at]) => at >= seconds));
+  const [t0, x0, y0] = path[next - 1], [t1, x1, y1] = path[next];
+  const share = ease((seconds - t0) / (t1 - t0));
+  return { x: mix(x0, x1, share), y: mix(y0, y1, share) };
+}
+function sceneAt(time) {
+  const seconds = time % PERIOD_SECONDS;
+  const taken = seconds >= 3;
+  return {
+    time, seconds,
+    one: along(PATH_ONE, seconds), two: along(PATH_TWO, seconds),
+    item: taken ? { x: 400, y: 130, size: ease((seconds - 3.4) / 0.4) } : { x: 230, y: 170, size: 1 },
+    danger: { x: 320 + 200 * Math.sin(seconds * TAU / PERIOD_SECONDS), y: 306 },
+    scores: [taken ? 4 : 3, 5],
+    meet: ease((seconds - 5.2) / 0.6) * (1 - ease((seconds - 6.8) / 0.6)),
+    middle: { x: 320, y: 230 },
+    beat: time * 2, pulse: Math.pow(1 - (time * 2) % 1, 2),
+  };
+}
+
+// 记录每段文字的外框与颜色，供测量脚本读取；平时 record 为 null
+let record = null;
+function noteText(c, text, left, top, width, height, ink, size = height) {
+  if (!record) return;
+  const m = c.getTransform(), scale = c.canvas.width / WIDTH;
+  const corners = [[left, top], [left + width, top], [left, top + height], [left + width, top + height]]
+    .map(([x, y]) => [(m.a * x + m.c * y + m.e) / scale, (m.b * x + m.d * y + m.f) / scale]);
+  const xs = corners.map(([x]) => x), ys = corners.map(([, y]) => y);
+  record.push({ text, ink, size, left: Math.min(...xs), top: Math.min(...ys), right: Math.max(...xs), bottom: Math.max(...ys) });
+}
+function say(c, text, x, y, size, ink, { align = 'left', weight = 800, face = SANS, slant = '' } = {}) {
+  c.font = `${slant} ${weight} ${size}px ${face}`;
+  c.textAlign = align; c.textBaseline = 'alphabetic'; c.fillStyle = ink;
+  c.fillText(text, x, y);
+  const box = c.measureText(text);
+  noteText(c, String(text), x - box.actualBoundingBoxLeft, y - box.actualBoundingBoxAscent, box.actualBoundingBoxLeft + box.actualBoundingBoxRight, box.actualBoundingBoxAscent + box.actualBoundingBoxDescent, ink, size);
+}
+// 测量时 bodyLayers 是两张透明画布，各收一份玩家自身的图形；平时为 null
+let bodyLayers = null;
+function playerBody(c, which, paint) {
+  paint(c);
+  if (!bodyLayers) return;
+  const layer = bodyLayers[which]; layer.canvas.width = c.canvas.width; layer.canvas.height = c.canvas.height;
+  layer.setTransform(c.getTransform()); paint(layer);
+}
+function shape(c, points, fill, stroke, width = 4) {
+  c.beginPath(); points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath();
+  if (fill) { c.fillStyle = fill; c.fill(); }
+  if (stroke) { c.strokeStyle = stroke; c.lineWidth = width; c.lineJoin = 'round'; c.stroke(); }
+}
+function disc(c, x, y, radius, fill, stroke, width = 4) {
+  c.beginPath(); c.arc(x, y, Math.max(0, radius), 0, TAU);
+  if (fill) { c.fillStyle = fill; c.fill(); }
+  if (stroke) { c.strokeStyle = stroke; c.lineWidth = width; c.stroke(); }
+}
+const box = (c, x, y, w, h, fill) => { c.fillStyle = fill; c.fillRect(x, y, w, h); };
+const star = (x, y, tips, outer, inner, turn = 0) => Array.from({ length: tips * 2 }, (_, i) => {
+  const angle = turn + i * Math.PI / tips, radius = i % 2 ? inner : outer;
+  return [x + Math.sin(angle) * radius, y - Math.cos(angle) * radius];
+});
+const diamond = (x, y, w, h) => [[x, y - h], [x + w, y], [x, y + h], [x - w, y]];
+function buffer(width, height) {
+  const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+  return canvas.getContext('2d');
+}
+
+// 5×7 像素字形，只包含画面里出现的字符
+const GLYPHS = {
+  B: ['####.', '#...#', '#...#', '####.', '#...#', '#...#', '####.'], O: ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+  T: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '..#..'], H: ['#...#', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+  3: ['####.', '....#', '....#', '.###.', '....#', '....#', '####.'], 4: ['#..#.', '#..#.', '#..#.', '#####', '...#.', '...#.', '...#.'],
+  5: ['#####', '#....', '####.', '....#', '....#', '#...#', '.###.'],
+};
+function sprite(g, rows, x, y, ink) {
+  g.fillStyle = ink;
+  rows.forEach((row, j) => [...row].forEach((cell, i) => { if (cell === '#') g.fillRect(Math.round(x) + i, Math.round(y) + j, 1, 1); }));
+}
+function outlined(g, rows, x, y, ink, edge) {
+  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) sprite(g, rows, x + dx, y + dy, edge);
+  sprite(g, rows, x, y, ink);
+}
+// pixel 画布是 160×90，放大 4 倍显示；文字外框按放大后的坐标记录
+function pixelText(c, g, text, x, y, ink) {
+  [...String(text)].forEach((letter, i) => sprite(g, GLYPHS[letter], x + i * 7, y, ink));
+  noteText(c, String(text), x * 4, y * 4, (String(text).length * 7 - 2) * 4, 28, ink);
+}
+function showPixels(c, g) { c.imageSmoothingEnabled = false; c.drawImage(g.canvas, 0, 0, WIDTH, HEIGHT); c.imageSmoothingEnabled = true; }
+
+const HORNED = ['#.............#', '##...........##', '###.#######.###', '.#############.', '.###..###..###.', '.###..###..###.', '.#############.', '..###########..', '..###.....###..', '..##.......##..'];
+const BELL = ['....#....', '...###...', '...###...', '..#####..', '..#.#.#..', '..#.#.#..', '..#####..', '..#####..', '..#####..', '.#######.', '.#######.', '.#######.', '#########', '#########', '..##.##..'];
+const BURR = ['#....##....#', '.#..####..#.', '..########..', '..#.####.#..', '.##########.', '############', '############', '.##########.', '..########..', '..#.####.#..', '.#..####..#.', '#....##....#'];
+const GEM = ['...##...', '..####..', '.######.', '########', '########', '.######.', '..####..', '...##...'];
+
+const litPixels = buffer(160, 90);
+function drawLitTiles(c, s) {
+  const g = litPixels, RED = '#ff4557', CREAM = '#ffe9b0', TILE = '#12333a', GREY = '#8fa9ad';
+  box(g, 0, 0, 160, 90, '#000000');
+  const one = { x: s.one.x / 4, y: s.one.y / 4 }, two = { x: s.two.x / 4, y: s.two.y / 4 };
+  for (let row = 2; row < 9; row += 1) for (let column = 0; column < 16; column += 1) {
+    const x = column * 10, y = row * 10;
+    const nearOne = Math.hypot(x + 5 - one.x, y + 5 - one.y) < 21, nearTwo = Math.hypot(x + 5 - two.x, y + 5 - two.y) < 21;
+    g.fillStyle = nearOne && nearTwo ? '#ffffff' : nearOne ? '#5c1526' : nearTwo ? '#6b5a28' : TILE;
+    g.fillRect(x, y, 9, 4); g.fillRect(x, y + 5, 4, 4); g.fillRect(x + 5, y + 5, 4, 4);
+  }
+  outlined(g, BURR, s.danger.x / 4 - 6, s.danger.y / 4 - 6 + Math.round(s.pulse), GREY, '#000000');
+  if (s.item.size > 0.5) outlined(g, GEM, s.item.x / 4 - 4, s.item.y / 4 - 4, s.time % 1 < 0.5 ? GREY : '#ffffff', '#000000');
+  playerBody(g, 'one', (to) => outlined(to, HORNED, one.x - 7, one.y - 5, RED, '#000000'));
+  playerBody(g, 'two', (to) => outlined(to, BELL, two.x - 4, two.y - 7, CREAM, '#000000'));
+  box(g, 0, 0, 160, 18, '#000000'); box(g, 0, 18, 160, 1, TILE);
+  sprite(g, HORNED, 4, 4, RED); pixelText(c, g, s.scores[0], 23, 6, RED);
+  pixelText(c, g, 'BOTH', 67, 6, '#ffffff');
+  pixelText(c, g, s.scores[1], 136, 6, CREAM); sprite(g, BELL, 146, 2, CREAM);
+  showPixels(c, g);
+}
+
+// 单线字形，坐标范围 0 到 1；整幅画只用一种线宽
+const STROKES = {
+  B: [[0, 0], [0, 1], [.6, 1], [.8, .85], [.8, .62], [.6, .5], [0, .5], [.55, .5], [.7, .36], [.7, .12], [.5, 0], [0, 0]],
+  O: Array.from({ length: 15 }, (_, i) => [.42 + .42 * Math.sin(i * TAU / 14), .5 - .5 * Math.cos(i * TAU / 14)]),
+  T: [[0, 0], [.85, 0], [.42, 0], [.42, 1]], H: [[0, 0], [0, 1], [0, .5], [.8, .5], [.8, 0], [.8, 1]],
+  3: [[.05, .1], [.4, 0], [.7, .15], [.65, .4], [.3, .5], [.7, .6], [.75, .85], [.4, 1], [.05, .9]],
+  4: [[.62, 1], [.62, 0], [0, .66], [.85, .66]], 5: [[.7, 0], [.1, 0], [.05, .45], [.45, .4], [.75, .6], [.7, .9], [.35, 1], [.05, .9]],
+};
+function drawOneLine(c, s) {
+  const GROUND = '#c42b1e', LINE = '#fff1d6', KNOT = '#1b0605';
+  const boil = Math.floor(s.time * 7), points = [];
+  box(c, 0, 0, WIDTH, HEIGHT, GROUND);
+  const add = (x, y) => { const i = points.length; points.push([x + (hash(i, boil) - .5) * 2.6, y + (hash(i, boil + 50) - .5) * 2.6]); };
+  const run = (toX, toY, sag) => { const [x, y] = points.at(-1); for (let i = 1; i <= 8; i += 1) add(mix(x, toX, i / 8), mix(y, toY, i / 8) + Math.sin(i / 8 * Math.PI) * sag); };
+  add(-10, 318); run(s.one.x - 27, s.one.y, 14);
+  const coilStart = points.length;
+  for (let i = 0; i <= 42; i += 1) { const radius = mix(27, 9, i / 42), angle = Math.PI + i / 14 * TAU; add(s.one.x + Math.cos(angle) * radius, s.one.y + Math.sin(angle) * radius); }
+  run(s.item.x - 10, s.item.y + 12, -18);
+  if (s.item.size > 0) for (let i = 0; i <= 30; i += 1) { const angle = i / 30 * TAU, radius = 16 * s.item.size * Math.abs(Math.cos(angle * 2.5)); add(s.item.x + Math.cos(angle) * radius, s.item.y + Math.sin(angle) * radius); }
+  run(s.two.x - 17, s.two.y - 43, -14);
+  const foldStart = points.length - 1;
+  for (const [wide, tall] of [[17, 43], [8, 34]]) for (const [dx, dy] of [[1, -1], [1, 1], [-1, 1], [-1, -.7]]) add(s.two.x + dx * wide, s.two.y + dy * tall);
+  if (s.meet > 0) for (let i = 0; i <= 60; i += 1) { const angle = i / 30 * TAU, radius = (64 + 8 * Math.sin(angle * 3.5)) * s.meet; add(s.middle.x + Math.cos(angle) * radius * 1.25, s.middle.y + Math.sin(angle) * radius); }
+  run(650, 104, 26);
+  c.lineWidth = 5; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = LINE;
+  c.beginPath(); points.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y))); c.stroke();
+  playerBody(c, 'one', (to) => shape(to, points.slice(coilStart, coilStart + 15), null, LINE, 5));
+  playerBody(c, 'two', (to) => shape(to, points.slice(foldStart, foldStart + 5), null, LINE, 5));
+  shape(c, star(s.danger.x, s.danger.y, 11, 27, 13, s.time * .7 + hash(boil) * .15), KNOT);
+  const write = (text, x, y, height) => {
+    [...String(text)].forEach((letter, index) => {
+      c.beginPath(); STROKES[letter].forEach(([px, py], i) => { const at = [x + index * height * .95 + px * height * .75, y + py * height]; if (i) c.lineTo(...at); else c.moveTo(...at); });
+      c.lineWidth = 5; c.strokeStyle = LINE; c.stroke();
+    });
+    noteText(c, String(text), x - 3, y - 3, (String(text).length - 1) * height * .95 + height * .64 + 6, height + 6, LINE);
+  };
+  write('BOTH', 252, 18, 38); write(s.scores[0], 66, 20, 34); write(s.scores[1], 548, 20, 34);
+  c.beginPath(); for (let i = 0; i <= 28; i += 1) { const radius = mix(17, 6, i / 28), angle = i / 14 * TAU; c.lineTo(36 + Math.cos(angle) * radius, 37 + Math.sin(angle) * radius); } c.stroke();
+  c.strokeRect(593, 16, 24, 42); c.beginPath(); c.moveTo(605, 28); c.lineTo(605, 46); c.stroke();
+}
+
+const PANES = (() => {
+  const columns = 10, rows = 5, top = 74, corner = (i, j) => [i * 64 + (i % columns ? (hash(i, j) - .5) * 34 : 0), top + j * (HEIGHT - top) / rows + (j % rows ? (hash(i, j + 9) - .5) * 30 : 0)];
+  const list = [], bases = ['#1b2558', '#40164a', '#0d4040'];
+  for (let i = 0; i < columns; i += 1) for (let j = 0; j < rows; j += 1) {
+    const [a, b, d, e] = [corner(i, j), corner(i + 1, j), corner(i + 1, j + 1), corner(i, j + 1)];
+    for (const points of hash(i, j + 3) > .5 ? [[a, b, d], [a, d, e]] : [[a, b, e], [b, d, e]]) {
+      list.push({ points, x: (points[0][0] + points[1][0] + points[2][0]) / 3, y: (points[0][1] + points[1][1] + points[2][1]) / 3, base: bases[Math.floor(hash(i + list.length, j) * bases.length)] });
+    }
+  }
+  return list;
+})();
+function drawGlass(c, s) {
+  const LEAD = '#07070b', AMBER = '#f59a0c', ICE = '#cff3ff', RUBY = '#e8294a';
+  box(c, 0, 0, WIDTH, HEIGHT, LEAD);
+  const lit = (pane, player) => Math.ceil(clamp(1.15 - Math.hypot(pane.x - player.x, pane.y - player.y) / 125) * 3) / 3;
+  const open = [];
+  for (const pane of PANES) {
+    const one = lit(pane, s.one), two = lit(pane, s.two);
+    if (Math.hypot(pane.x - s.middle.x, pane.y - s.middle.y) < 104 * s.meet) { open.push(pane); continue; }
+    shape(c, pane.points, one >= two ? blend(pane.base, AMBER, one * .72) : blend(pane.base, ICE, two * .66), LEAD, 6);
+  }
+  for (const pane of open) shape(c, pane.points, '#fff1c4', '#fff1c4', 2);
+  shape(c, star(s.danger.x, s.danger.y, 7, 30, 13, s.time * .5), RUBY, LEAD, 5);
+  if (s.item.size > 0) { disc(c, s.item.x, s.item.y, 15 * s.item.size, '#ffffff', LEAD, 5); disc(c, s.item.x, s.item.y, 5 * s.item.size, LEAD); }
+  playerBody(c, 'one', (to) => {
+    for (let i = 0; i < 8; i += 1) {
+      const start = i * TAU / 8 + s.time * .3;
+      to.beginPath(); to.moveTo(s.one.x, s.one.y); to.arc(s.one.x, s.one.y, 29, start, start + TAU / 8); to.closePath();
+      to.fillStyle = i % 2 ? AMBER : '#c96f05'; to.fill(); to.lineWidth = 4; to.lineJoin = 'round'; to.strokeStyle = LEAD; to.stroke();
+    }
+    disc(to, s.one.x, s.one.y, 9, '#fff1c4', LEAD, 4);
+  });
+  playerBody(c, 'two', (to) => {
+    const { x, y } = s.two;
+    shape(to, [[x, y - 40], [x + 20, y], [x, y]], '#ffffff', LEAD, 4); shape(to, [[x, y - 40], [x - 20, y], [x, y]], ICE, LEAD, 4);
+    shape(to, [[x, y + 40], [x + 20, y], [x, y]], '#8fd0e8', LEAD, 4); shape(to, [[x, y + 40], [x - 20, y], [x, y]], '#b6e4f5', LEAD, 4);
+  });
+  box(c, 0, 0, WIDTH, 72, LEAD);
+  disc(c, 40, 36, 17, AMBER); say(c, s.scores[0], 68, 50, 40, AMBER, { face: SERIF });
+  say(c, 'BOTH', 320, 51, 44, '#fff1c4', { align: 'center', face: SERIF });
+  shape(c, diamond(600, 36, 14, 21), ICE); say(c, s.scores[1], 572, 50, 40, ICE, { align: 'right', face: SERIF });
+}
+
+// 三维样本：一个 fragment shader 对距离场做 ray marching，320×180 渲染后放大
+const CELLAR_FRAGMENT = `precision highp float;
+uniform vec2 size;uniform vec3 one,two,item,danger;uniform float time,meet,solo;
+mat2 turn(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}
+float cube(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}
+vec2 near(vec2 a,vec2 b){return a.x<b.x?a:b;}
+vec2 room(vec3 p){
+  vec2 d=vec2(p.y,1.);
+  d=near(d,vec2(3.1-p.z,2.));
+  vec3 q=p;q.x=mod(q.x+1.3,2.6)-1.3;
+  d=near(d,vec2(cube(q-vec3(0.,1.5,2.9),vec3(.28,1.6,.3))-.03,2.));
+  vec3 g=p-danger;float spikes=sin(g.x*11.+time)*sin(g.y*11.)*sin(g.z*11.);
+  d=near(d,vec2((length(g)-.36-.13*spikes)*.6,5.));
+  vec3 o=p-item;o.xz=turn(time*1.4)*o.xz;
+  if(item.y>0.)d=near(d,vec2((abs(o.x)+abs(o.y)*.75+abs(o.z)-.27)*.57,6.));
+  return d;
+}
+vec2 world(vec3 p){
+  vec3 b=p-two;b.xz=turn(time*.5)*b.xz;
+  vec2 globe=vec2(length(p-one)-.42,3.),pillar=vec2(cube(b,vec3(.17,.72,.17))-.04,4.);
+  if(solo>1.5)return pillar;
+  if(solo>.5)return globe;
+  return near(near(room(p),globe),pillar);
+}
+float shade(vec3 p,vec3 l){vec3 v=l-p;float far=length(v);v/=far;float t=.06,open=1.;
+  for(int i=0;i<14;i++){float d=room(p+v*t).x;open=min(open,9.*d/t);t+=clamp(d,.05,.5);if(t>far-.5||open<.02)break;}return clamp(open,0.,1.);}
+float grid(vec2 p){p=mod(floor(p),4.);float x=p.x,y=p.y;float a=mod(x,2.),b=mod(y,2.),e=floor(x/2.),f=floor(y/2.);
+  return (4.*mod(a*2.+b*3.,4.)+mod(e*2.+f*3.,4.)+.5)/16.;}
+void main(){
+  vec2 uv=(gl_FragCoord.xy-.5*size)/size.y;
+  vec3 eye=vec3(sin(time*.35)*.25,3.05,-5.),dir=normalize(vec3(uv.x,uv.y,1.35));
+  dir.yz=turn(-.44)*dir.yz;
+  float t=2.;vec2 hit=vec2(0.);
+  for(int i=0;i<56;i++){hit=world(eye+dir*t);if(hit.x<.004*t||t>13.)break;t+=hit.x;}
+  vec3 p=eye+dir*t,color=vec3(0.);
+  if(solo>.5&&hit.x>=.004*t){gl_FragColor=vec4(0.);return;}
+  if(t<13.){
+    vec2 e=vec2(.004,0.);
+    vec3 n=normalize(vec3(world(p+e.xyy).x-hit.x,world(p+e.yxy).x-hit.x,world(p+e.yyx).x-hit.x));
+    vec3 base=vec3(.52,.47,.42);
+    if(hit.y<1.5){vec2 k=abs(fract(p.xz*.8)-.5);base*=max(k.x,k.y)>.47?.35:1.;}
+    else if(hit.y<2.5){vec2 k=vec2(p.x*.9+floor(p.y*2.4)*.5,p.y*2.4);k=abs(fract(k)-.5);base*=max(k.x*.55+.24,k.y)>.46?.45:.9;}
+    else if(hit.y>5.5)base=vec3(1.2,1.,.45);
+    else if(hit.y>4.5)base=vec3(.10,.02,.03);
+    vec3 a=one+vec3(0.,.35,-.1),b=two+vec3(0.,.45,-.1);float power=1.+.5*meet;
+    float da=length(a-p),db=length(b-p);
+    color+=base*vec3(1.,.42,.10)*power*1.7*max(dot(n,(a-p)/da),0.)/(1.1+da*da)*shade(p+n*.02,a);
+    color+=base*vec3(.12,.50,1.)*power*1.7*max(dot(n,(b-p)/db),0.)/(1.1+db*db)*shade(p+n*.02,b);
+    color+=base*vec3(.015,.018,.03);
+    float edge=1.-max(dot(n,-dir),0.);
+    if(hit.y>2.5&&hit.y<3.5)color=mix(vec3(1.,.96,.80),vec3(1.,.48,.08),edge);
+    if(hit.y>3.5&&hit.y<4.5)color=mix(vec3(.86,.96,1.),vec3(.16,.44,.95),edge);
+    if(hit.y>4.5&&hit.y<5.5)color+=vec3(1.,.09,.10)*pow(edge,1.05);
+    if(hit.y>5.5)color+=vec3(.55,.42,.10);
+  }
+  color=pow(clamp(color,0.,1.),vec3(.62));
+  color=floor(color*7.+grid(gl_FragCoord.xy))/7.;
+  gl_FragColor=vec4(color,1.);
+}`;
+const cellar = (() => {
+  const canvas = document.createElement('canvas'); canvas.width = 320; canvas.height = 180;
+  const gl = canvas.getContext('webgl', { antialias: false, preserveDrawingBuffer: true });
+  if (!gl) return null;
+  const program = gl.createProgram();
+  for (const [kind, source] of [[gl.VERTEX_SHADER, 'attribute vec2 at;void main(){gl_Position=vec4(at,0.,1.);}'], [gl.FRAGMENT_SHADER, CELLAR_FRAGMENT]]) {
+    const shader = gl.createShader(kind); gl.shaderSource(shader, source); gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(program, shader);
+  }
+  gl.linkProgram(program); gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const at = gl.getAttribLocation(program, 'at'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+  const place = (name) => gl.getUniformLocation(program, name);
+  return { canvas, gl, size: place('size'), one: place('one'), two: place('two'), item: place('item'), danger: place('danger'), time: place('time'), meet: place('meet'), solo: place('solo') };
+})();
+function drawCellar(c, s) {
+  const PLATE = '#0a0908', WARM = '#ffb454', COLD = '#9fd4ff';
+  box(c, 0, 0, WIDTH, HEIGHT, PLATE);
+  if (cellar) {
+    const { gl } = cellar, ground = ({ x, y }, height) => [(x - 320) / 82, height, (236 - y) / 52];
+    gl.viewport(0, 0, 320, 180); gl.uniform2f(cellar.size, 320, 180);
+    gl.uniform3f(cellar.one, ...ground(s.one, .44)); gl.uniform3f(cellar.two, ...ground(s.two, .78));
+    gl.uniform3f(cellar.item, ...ground(s.item, s.item.size > .5 ? 1.12 : -9)); gl.uniform3f(cellar.danger, ...ground(s.danger, .42));
+    gl.uniform1f(cellar.time, s.time); gl.uniform1f(cellar.meet, s.meet);
+    if (bodyLayers) ['one', 'two'].forEach((which, index) => {
+      gl.uniform1f(cellar.solo, index + 1); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      const layer = bodyLayers[which]; layer.canvas.width = 320; layer.canvas.height = 180; layer.drawImage(cellar.canvas, 0, 0);
+    });
+    gl.uniform1f(cellar.solo, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    c.imageSmoothingEnabled = false; c.drawImage(cellar.canvas, 0, 0, WIDTH, HEIGHT); c.imageSmoothingEnabled = true;
+  } else say(c, 'This sample needs WebGL', 320, 220, 30, '#ffffff', { align: 'center' });
+  box(c, 12, 12, 92, 52, PLATE); box(c, 226, 12, 188, 52, PLATE); box(c, 536, 12, 92, 52, PLATE);
+  disc(c, 38, 38, 13, WARM); say(c, s.scores[0], 64, 51, 36, WARM, { face: SERIF });
+  say(c, 'BOTH', 320, 52, 40, '#efe6d6', { align: 'center', face: SERIF, weight: 400 });
+  box(c, 594, 23, 18, 30, COLD); say(c, s.scores[1], 578, 51, 36, COLD, { align: 'right', face: SERIF });
+}
+
+function drawContour(c, s) {
+  const GROUND = '#cfe6d6', BROWN = '#7a3b1e', BLACK = '#16181a', BLUE = '#0a3f8c', RED = '#b3141c', CELL = 10, TOP = 80;
+  box(c, 0, 0, WIDTH, HEIGHT, GROUND);
+  const hill = (x, y, at, spread) => Math.exp(-((x - at.x) ** 2 + (y - at.y) ** 2) / (2 * spread * spread));
+  const height = (x, y) => 1.25 * hill(x, y, s.one, 46) + 1.25 * hill(x, y, s.two, 46) - 1.1 * hill(x, y, s.danger, 34) + .26 * Math.sin(x / 74 + 1) * Math.cos(y / 58);
+  const columns = WIDTH / CELL, rows = (HEIGHT - TOP) / CELL, field = [];
+  for (let j = 0; j <= rows; j += 1) for (let i = 0; i <= columns; i += 1) field.push(height(i * CELL, TOP + j * CELL));
+  // marching squares：每个格子按等高线穿过的边连成线段
+  const trace = (level) => {
+    c.beginPath();
+    for (let j = 0; j < rows; j += 1) for (let i = 0; i < columns; i += 1) {
+      const at = j * (columns + 1) + i, a = field[at] - level, b = field[at + 1] - level, d = field[at + columns + 2] - level, e = field[at + columns + 1] - level;
+      const x = i * CELL, y = TOP + j * CELL, cuts = [];
+      if (a * b < 0) cuts.push([x + CELL * a / (a - b), y]);
+      if (b * d < 0) cuts.push([x + CELL, y + CELL * b / (b - d)]);
+      if (d * e < 0) cuts.push([x + CELL * e / (e - d), y + CELL]);
+      if (e * a < 0) cuts.push([x, y + CELL * a / (a - e)]);
+      for (let k = 0; k + 1 < cuts.length; k += 2) { c.moveTo(...cuts[k]); c.lineTo(...cuts[k + 1]); }
+    }
+    c.stroke();
+  };
+  c.lineCap = 'round'; c.strokeStyle = BROWN;
+  for (let step = -8; step <= 12; step += 1) { c.lineWidth = step % 4 ? 1.6 : 3.4; trace(step * .12 + .003); }
+  if (s.meet > .02) { c.strokeStyle = BLACK; c.lineWidth = 8 * s.meet; trace(.583); }
+  c.strokeStyle = RED; c.lineWidth = 4;
+  for (let i = 0; i < 12; i += 1) { const angle = i * TAU / 12 + s.time * .4; c.beginPath(); c.moveTo(s.danger.x + Math.cos(angle) * 29, s.danger.y + Math.sin(angle) * 29); c.lineTo(s.danger.x + Math.cos(angle) * 17, s.danger.y + Math.sin(angle) * 17); c.stroke(); }
+  disc(c, s.danger.x, s.danger.y, 7, RED);
+  if (s.item.size > 0) { shape(c, diamond(s.item.x, s.item.y, 15 * s.item.size, 15 * s.item.size), '#ffd52e', BLACK, 3); disc(c, s.item.x, s.item.y, 3.5, BLACK); }
+  playerBody(c, 'one', (to) => shape(to, [[s.one.x, s.one.y - 26], [s.one.x + 25, s.one.y + 18], [s.one.x - 25, s.one.y + 18]], BLACK));
+  playerBody(c, 'two', (to) => { disc(to, s.two.x, s.two.y, 22, '#ffffff', BLUE, 6); disc(to, s.two.x, s.two.y, 5, BLUE); });
+  box(c, 0, 0, WIDTH, 74, GROUND); box(c, 0, 72, WIDTH, 4, BLACK);
+  for (let i = 0; i < 16; i += 2) box(c, i * 40, 64, 40, 8, BLACK);
+  shape(c, [[36, 14], [54, 46], [18, 46]], BLACK); say(c, s.scores[0], 68, 47, 38, BLACK);
+  say(c, 'BOTH', 320, 49, 42, BLACK, { align: 'center' });
+  disc(c, 602, 31, 14, '#ffffff', BLUE, 5); say(c, s.scores[1], 574, 47, 38, BLUE, { align: 'right' });
+}
+
+function drawBeat(c, s) {
+  const BLACK = '#0b0b0d', RED = '#c4122f', FLOOR = 304, together = s.meet > .5, sky = together ? '#ffdf6b' : '#8fd6c6';
+  box(c, 0, 0, WIDTH, HEIGHT, sky);
+  for (let i = 0; i < 9; i += 1) disc(c, i * 84 - 14, FLOOR + 34, 58, blend(together ? '#ffdf6b' : '#8fd6c6', '#0b0b0d', .16));
+  box(c, 0, FLOOR, WIDTH, HEIGHT - FLOOR, BLACK);
+  const sway = Math.sin(s.beat * Math.PI) * 8, hop = Math.abs(Math.sin(s.beat * Math.PI));
+  if (s.meet > 0) for (let i = 0; i < 3; i += 1) { c.beginPath(); c.arc(320, FLOOR, (70 + i * 34 + s.pulse * 16) * s.meet, Math.PI, 0); c.strokeStyle = BLACK; c.lineWidth = 9 - i * 2; c.stroke(); }
+  const flag = (x, side) => { box(c, x - 2, FLOOR - 74, 5, 76, BLACK); shape(c, [[x, FLOOR - 74], [x + side * 15 + sway * .4, FLOOR - 64], [x, FLOOR - 52]], BLACK); };
+  for (let i = 0; i < s.scores[0]; i += 1) flag(16 + i * 17, 1);
+  for (let i = 0; i < s.scores[1]; i += 1) flag(624 - i * 17, -1);
+  if (s.item.size > 0) { box(c, s.item.x - 1.5, 72, 3, 118, BLACK); disc(c, s.item.x, 203, 15 * s.item.size, '#ffffff', BLACK, 6); }
+  const wing = 14 + hop * 22, fly = { x: s.danger.x, y: 122 };
+  shape(c, [[fly.x - 44, fly.y - wing + 14], [fly.x - 8, fly.y - 6], [fly.x, fly.y - 20], [fly.x + 8, fly.y - 6], [fly.x + 44, fly.y - wing + 14], [fly.x + 12, fly.y + 14], [fly.x, fly.y + 30], [fly.x - 12, fly.y + 14]], RED);
+  // 玩家 1：矮而宽的鼓；玩家 2：高而窄的号角。白色花纹是身体上唯一的细节
+  const one = { x: s.one.x - s.meet * 14, y: FLOOR - 10 - hop * 18 }, two = { x: s.two.x + s.meet * 14, y: FLOOR - 8 - (1 - hop) * 18 };
+  playerBody(c, 'one', (to) => {
+    box(to, one.x - 22, one.y - 6, 9, 16 + hop * 4, BLACK); box(to, one.x + 13, one.y - 6, 9, 16 + hop * 4, BLACK);
+    shape(to, [[one.x - 36, one.y - 50], [one.x + 36, one.y - 50], [one.x + 30, one.y], [one.x - 30, one.y]], BLACK);
+    to.strokeStyle = '#ffffff'; to.lineWidth = 5; to.lineJoin = 'miter'; to.beginPath();
+    for (let i = 0; i <= 6; i += 1) to.lineTo(one.x - 27 + i * 9, one.y - (i % 2 ? 36 : 18)); to.stroke();
+    to.strokeStyle = BLACK; to.lineWidth = 7; to.lineCap = 'round';
+    for (const side of [-1, 1]) { to.beginPath(); to.moveTo(one.x + side * 32, one.y - 36); to.lineTo(one.x + side * 50, one.y - 52 - hop * 22); to.stroke(); }
+  });
+  playerBody(c, 'two', (to) => {
+    box(to, two.x - 12, two.y - 4, 7, 14, BLACK); box(to, two.x + 5, two.y - 4, 7, 14, BLACK);
+    shape(to, [[two.x - 13, two.y], [two.x - 9, two.y - 62], [two.x - 28, two.y - 98], [two.x + 28, two.y - 98], [two.x + 9, two.y - 62], [two.x + 13, two.y]], BLACK);
+    for (const [up, half] of [[18, 9], [34, 8], [50, 7]]) box(to, two.x - half, two.y - up, half * 2, 6, '#ffffff');
+  });
+  box(c, 0, 0, WIDTH, 70, BLACK);
+  say(c, s.scores[0], 26, 50, 42, '#ffffff'); say(c, s.scores[1], 614, 50, 42, '#ffffff', { align: 'right' });
+  say(c, 'BOTH', 320, 50, 42, '#ffffff', { align: 'center', weight: 900 });
+  for (let i = 0; i < 4; i += 1) { const on = Math.floor(s.beat) % 4 === i; const x = i < 2 ? 130 + i * 44 : 466 + (i - 2) * 44; if (on) box(c, x - 15, 20, 30, 30, sky); else { c.strokeStyle = '#ffffff'; c.lineWidth = 3; c.strokeRect(x - 11, 24, 22, 22); } }
+  c.strokeStyle = BLACK; c.lineWidth = 8 + s.pulse * 12; c.strokeRect(0, 0, WIDTH, HEIGHT);
+}
+
+function drawSlant(c, s) {
+  const YELLOW = '#ffd21a', BLACK = '#0c0c0c', WHITE = '#ffffff';
+  box(c, 0, 0, WIDTH, HEIGHT, YELLOW);
+  shape(c, [[0, 128], [640, 74], [640, 96], [0, 156]], '#f0b800');
+  shape(c, [[0, 330], [640, 214], [640, 252], [0, 366]], '#f0b800');
+  if (s.meet > 0) shape(c, star(320, 230, 13, 128 * s.meet + s.pulse * 8, 78 * s.meet, .2), WHITE, BLACK, 7);
+  const slab = (to, player, side, angle, fill, edge) => {
+    to.save(); to.translate(player.x, player.y); to.rotate(angle); to.fillStyle = fill; to.strokeStyle = edge; to.lineWidth = 6; to.lineJoin = 'miter';
+    to.beginPath(); to.moveTo(0, -25); to.lineTo(side * 760, -40); to.lineTo(side * 760, 40); to.lineTo(0, 25); to.closePath(); to.fill(); to.stroke();
+    for (let i = 0; i < 5; i += 1) box(to, side * (58 + i * 22) - 5, -10, 10, 20, edge);
+    to.restore();
+  };
+  slab(c, s.one, -1, -.15, BLACK, WHITE); slab(c, s.two, 1, .19, WHITE, BLACK);
+  playerBody(c, 'one', (to) => { disc(to, s.one.x, s.one.y, 31, BLACK, WHITE, 6); disc(to, s.one.x, s.one.y, 11, YELLOW); });
+  playerBody(c, 'two', (to) => {
+    to.save(); to.translate(s.two.x, s.two.y); to.rotate(.19);
+    shape(to, diamond(0, 0, 23, 54), BLACK); shape(to, diamond(0, 0, 16, 38), WHITE); shape(to, diamond(0, 0, 6, 14), BLACK); to.restore();
+  });
+  if (s.item.size > 0) shape(c, star(s.item.x, s.item.y, 4, 25 * s.item.size, 9 * s.item.size, s.time * .8), WHITE, BLACK, 5);
+  for (let i = -1; i < 17; i += 1) { const x = i * 42 + (s.time * 16) % 42, reach = clamp(1 - Math.abs(x + 21 - s.danger.x) / 70), h = 16 + reach * 48; shape(c, [[x, 364], [x + 21, 360 - h], [x + 42, 364]], BLACK, reach > .4 ? WHITE : null, 4); }
+  shape(c, [[196, -4], [452, -4], [434, 70], [212, 78]], BLACK);
+  c.save(); c.translate(323, 56); c.rotate(-.035); say(c, 'BOTH', 0, 0, 52, WHITE, { align: 'center', weight: 900, slant: 'italic' }); c.restore();
+  shape(c, [[0, 0], [118, 0], [98, 66], [0, 74]], BLACK); c.save(); c.translate(56, 53); c.rotate(-.06); say(c, s.scores[0], 0, 0, 46, WHITE, { align: 'center', weight: 900, slant: 'italic' }); c.restore();
+  shape(c, [[522, -4], [644, -4], [644, 76], [542, 68]], WHITE, BLACK, 6); c.save(); c.translate(590, 53); c.rotate(.06); say(c, s.scores[1], 0, 0, 46, BLACK, { align: 'center', weight: 900, slant: 'italic' }); c.restore();
+}
+
+const TILES = [['.......', '.#...#.', '#.#.#.#', '...#...', '.#...#.', '#.#.#.#', '...#...'], ['..#....', '..#..#.', '#.#..#.', '#.#.##.', '#.###..', '.##.#..', '..#.#..'], ['.......', '..###..', '.#...#.', '#.....#', '#....##', '.#####.', '.......'], ['#.....#', '.......', '...#...', '..#.#..', '...#...', '.......', '#.....#']];
+const HANDBELL = ['...###...', '..#####..', '.#######.', '.#######.', '.#######.', '#########', '#########', '...###...', '....#....'];
+const UMBRELLA = ['....#....', '..#####..', '.#######.', '#########', '#.#.#.#.#', '....#....', '....#....', '..#.#....', '...##....'];
+const TRAP = ['#########', '#.#####.#', '##.###.##', '###.#.###', '####.####', '###.#.###', '##.###.##', '#.#####.#', '#########'];
+const TRAP_OPEN = ['#.#.#.#.#', '.#######.', '###...###', '.#.....#.', '##..#..##', '.#.....#.', '###...###', '.#######.', '#.#.#.#.#'];
+const SPARK = ['....#....', '....#....', '...###...', '..#####..', '#########', '..#####..', '...###...', '....#....', '....#....'];
+const stagePixels = buffer(160, 90);
+function drawHouseLights(c, s) {
+  const g = stagePixels, NAVY = '#101a3a', CORAL = '#ff7a59', MINT = '#b9f5dc', CREAM = '#fff0c2', GREY = '#4c5680';
+  box(g, 0, 0, 160, 90, NAVY);
+  const cellOf = ({ x, y }) => ({ i: clamp(Math.floor((x / 4 - 20) / 10), 0, 11), j: clamp(Math.floor((y / 4 - 26) / 10), 0, 5) });
+  const one = cellOf(s.one), two = cellOf(s.two), item = cellOf(s.item), danger = cellOf(s.danger);
+  if (one.i === two.i && one.j === two.j) two.i += 1;
+  const steps = (i, j, at) => Math.abs(i - at.i) + Math.abs(j - at.j);
+  for (let j = 0; j < 6; j += 1) for (let i = 0; i < 12; i += 1) {
+    const ink = s.meet > .5 ? CREAM : steps(i, j, one) <= 2 && steps(i, j, one) <= steps(i, j, two) ? CORAL : steps(i, j, two) <= 2 ? MINT : GREY;
+    sprite(g, TILES[Math.floor(hash(i, j) * 4)], 22 + i * 10, 27 + j * 10, ink);
+  }
+  const clearCell = (at) => box(g, 20 + at.i * 10, 25 + at.j * 10, 11, 11, NAVY);
+  const place = (to, rows, at, ink) => sprite(to, rows, 21 + at.i * 10, 26 + at.j * 10, ink);
+  clearCell(danger); place(g, s.time % .6 < .3 ? TRAP : TRAP_OPEN, danger, CREAM);
+  if (s.item.size > .5) { clearCell(item); place(g, SPARK, item, CREAM); }
+  clearCell(one); playerBody(g, 'one', (to) => place(to, HANDBELL, one, CORAL));
+  clearCell(two); playerBody(g, 'two', (to) => place(to, UMBRELLA, two, MINT));
+  // 台口两侧的灯：亮着的数量就是分数
+  for (const [x, ink, score] of [[4, CORAL, s.scores[0]], [144, MINT, s.scores[1]]]) {
+    for (let k = 0; k < 5; k += 1) { const y = 76 - k * 13; box(g, x + 2, y, 8, 8, NAVY); box(g, x + 3, y + 1, 6, 6, k < score ? ink : GREY); }
+  }
+  for (let k = 0; k < 40; k += 1) box(g, k * 4, 20, 2, 1, (k + Math.floor(s.beat * 2)) % 4 ? GREY : CREAM);
+  box(g, 0, 0, 160, 19, NAVY);
+  sprite(g, HANDBELL, 5, 5, CORAL); pixelText(c, g, s.scores[0], 19, 6, CORAL);
+  pixelText(c, g, 'BOTH', 67, 6, CREAM);
+  pixelText(c, g, s.scores[1], 136, 6, MINT); sprite(g, UMBRELLA, 146, 5, MINT);
+  showPixels(c, g);
+}
+
+const grain = (() => {
+  const g = buffer(256, 256), pixels = g.createImageData(256, 256);
+  for (let i = 0; i < pixels.data.length; i += 4) { const v = hash(i, 7) * 255; pixels.data.set([v, v, v, 34], i); }
+  g.putImageData(pixels, 0, 0); return g.canvas;
+})();
+function drawCutHouse(c, s) {
+  const BLACK = '#050505', BONE = '#eadfc8', RED = '#ff3347', TOP = 84, FLOOR = 274;
+  box(c, 0, 0, WIDTH, HEIGHT, BLACK);
+  const rooms = [[24, 212], [226, 414], [428, 616]], inside = ([left, right], { x }) => x >= left - 7 && x < right + 7;
+  rooms.forEach(([left, right], index) => {
+    const people = Number(inside([left, right], s.one)) + Number(inside([left, right], s.two));
+    const light = Math.max(people ? .62 : .07, index === 1 ? s.meet : 0), centre = (left + right) / 2;
+    const glow = c.createRadialGradient(centre, TOP + 26, 8, centre, TOP + 60, 170);
+    glow.addColorStop(0, blend('#1a1816', '#fff6e2', light)); glow.addColorStop(.45, blend('#141210', '#9a8c74', light)); glow.addColorStop(1, blend('#0a0908', '#2b2620', light));
+    c.fillStyle = glow; c.fillRect(left, TOP, right - left, FLOOR - TOP);
+    const back = blend('#100f0d', '#4a4236', light);
+    if (index === 0) { c.fillStyle = back; for (let k = 0; k < 8; k += 1) c.fillRect(left + 24, TOP + 44 + k * 9, 66, 5); }
+    if (index === 1) { box(c, left + 18, TOP + 62, 48, FLOOR - TOP - 62, back); disc(c, left + 58, TOP + 128, 3, BONE); }
+    if (index === 2) { box(c, right - 88, FLOOR - 62, 72, 8, back); box(c, right - 82, FLOOR - 54, 7, 54, back); box(c, right - 30, FLOOR - 54, 7, 54, back); }
+    box(c, centre - 1.5, TOP, 3, 16, BLACK); shape(c, [[centre - 20, TOP + 26], [centre - 8, TOP + 14], [centre + 8, TOP + 14], [centre + 20, TOP + 26]], BLACK);
+    if (light > .3) disc(c, centre, TOP + 27, 6, '#fff9ea');
+  });
+  box(c, 24, 288, 592, 58, blend('#070606', '#3a3228', .25 + .6 * s.meet));
+  for (let k = 0; k < 9; k += 1) box(c, 60 + k * 66, 288, 6, 58, BLACK);
+  const crawl = s.danger.x, step = Math.sin(s.time * 9) * 4;
+  shape(c, [[crawl - 46, 342], [crawl - 30, 308 + step], [crawl - 4, 298], [crawl + 28, 304 - step], [crawl + 46, 342]], BLACK);
+  shape(c, [[crawl - 28, 317], [crawl, 308], [crawl + 28, 317], [crawl, 326]], RED);
+  if (s.item.size > 0) {
+    const y = 142, key = (edge, ink) => { disc(c, s.item.x, y, 9 * s.item.size, null, ink, 5 + edge * 2); box(c, s.item.x - 2.5 - edge, y + 9, 5 + edge * 2, 22 + edge, ink); box(c, s.item.x - edge, y + 22 - edge, 10 + edge * 2, 5 + edge * 2, ink); };
+    key(3, BLACK); key(0, '#fff6e2');
+  }
+  const walk = Math.sin(s.time * 7) * 7 * (1 - s.meet);
+  const one = s.one.x - 12 * s.meet, two = s.two.x + 12 * s.meet;
+  playerBody(c, 'one', (to) => {
+    box(to, one - 14 + walk, FLOOR - 26, 9, 26, BLACK); box(to, one + 5 - walk, FLOOR - 26, 9, 26, BLACK);
+    shape(to, [[one - 15, FLOOR - 76], [one + 15, FLOOR - 76], [one + 27, FLOOR - 20], [one - 27, FLOOR - 20]], BONE, BLACK, 3);
+    disc(to, one, FLOOR - 86, 11, BONE, BLACK, 3); box(to, one - 21, FLOOR - 97, 42, 6, BLACK); box(to, one - 12, FLOOR - 110, 24, 15, BLACK);
+  });
+  playerBody(c, 'two', (to) => {
+    box(to, two - 9 - walk, FLOOR - 40, 7, 40, BLACK); box(to, two + 3 + walk, FLOOR - 40, 7, 40, BLACK);
+    shape(to, [[two - 12, FLOOR - 98], [two + 12, FLOOR - 98], [two + 11, FLOOR - 34], [two - 11, FLOOR - 34]], BLACK, BONE, 2.5);
+    disc(to, two, FLOOR - 112, 11, BLACK, BONE, 2.5);
+    shape(to, [[two - 12, FLOOR - 98], [two + 12, FLOOR - 98], [two + 34, FLOOR - 82 + walk], [two + 30, FLOOR - 74 + walk], [two + 8, FLOOR - 88]], BONE);
+  });
+  box(c, 500, 300, 0, 0, BLACK); shape(c, [[150, FLOOR + 2], [150, FLOOR - 58], [157, FLOOR - 58], [157, FLOOR - 30], [184, FLOOR - 30], [184, FLOOR + 2], [177, FLOOR + 2], [177, FLOOR - 22], [157, FLOOR - 22], [157, FLOOR + 2]], BLACK);
+  const frame = Math.floor(s.time * 10); c.save(); c.beginPath(); c.rect(0, 78, WIDTH, 282); c.clip();
+  for (let x = -Math.floor(hash(frame) * 256); x < WIDTH; x += 256) for (let y = 78 - Math.floor(hash(frame, 2) * 200); y < HEIGHT; y += 256) c.drawImage(grain, x, y);
+  c.restore();
+  box(c, 27, 22, 30, 5, BONE); box(c, 33, 12, 18, 12, BONE); disc(c, 42, 38, 9, BONE); say(c, s.scores[0], 72, 50, 38, BONE, { face: SERIF, weight: 400 });
+  say(c, 'BOTH', 320, 51, 42, BONE, { align: 'center', face: SERIF, weight: 400 });
+  disc(c, 598, 26, 9, null, BONE, 3); shape(c, [[590, 39], [606, 39], [622, 50], [606, 47]], BONE); say(c, s.scores[1], 574, 50, 38, BONE, { align: 'right', face: SERIF, weight: 400 });
+}
+
+const channel = buffer(WIDTH, HEIGHT);
+function drawChannel(c, s) {
+  const g = channel, NIGHT = '#12152a', ORANGE = '#ff8a1f', ICE = '#d4f1ff', PAPER = '#f3f0e2', TEAL = '#63cdb0', BLACK = '#0b0b0d';
+  const put = ({ x, y }) => ({ x, y: 44 + (y - 130) * .86 }), one = put(s.one), two = put(s.two), item = put(s.item), danger = put(s.danger);
+  box(g, 0, 0, WIDTH, HEIGHT, NIGHT);
+  for (let i = 0; i < 7; i += 1) box(g, 40 + i * 80, 0, 74, 236, i % 2 ? '#2a1d4d' : '#1d2350');
+  for (let k = 0; k < 7; k += 1) box(g, 0, 236 + k * k * 2, WIDTH, 2, '#1d2350');
+  const bust = (to, at, head, ink, vertical) => {
+    const shoulder = head === 'round' ? 42 : 20;
+    to.save(); to.beginPath();
+    if (head === 'round') to.arc(at.x, at.y - 9, 24, 0, TAU); else to.rect(at.x - 13, at.y - 46, 26, 54);
+    to.moveTo(at.x - shoulder, at.y + 40); to.lineTo(at.x - shoulder * .7, at.y + 16); to.lineTo(at.x + shoulder * .7, at.y + 16); to.lineTo(at.x + shoulder, at.y + 40); to.closePath(); to.clip();
+    box(to, at.x - 49, at.y - 49, 98, 98, BLACK); to.fillStyle = ink;
+    for (let k = -56; k < 50; k += 7) { if (vertical) to.fillRect(at.x + k + (s.time * 12) % 7, at.y - 49, 5, 98); else to.fillRect(at.x - 49, at.y + k + (s.time * 12) % 7, 98, 5); }
+    to.restore();
+  };
+  for (let i = 0; i < 6; i += 1) for (let j = 0; j < 6; j += 1) { const lit = hash(i + Math.floor(s.time * 14) * 7, j); box(g, danger.x - 24 + i * 8 + (hash(j, Math.floor(s.time * 14)) - .5) * 12, danger.y - 24 + j * 8, 8, 8, lit > .5 ? '#ffffff' : BLACK); }
+  if (s.item.size > 0) { disc(g, item.x, item.y, 16 * s.item.size, '#e6263c', '#ffffff', 4); disc(g, item.x - 4, item.y - 4, 4 * s.item.size, '#ffffff'); }
+  playerBody(g, 'one', (to) => bust(to, one, 'round', ORANGE, false)); playerBody(g, 'two', (to) => bust(to, two, 'square', ICE, true));
+  // 两人相遇时画面按行错位，像信号受到干扰
+  box(c, 0, 0, WIDTH, HEIGHT, NIGHT);
+  for (let y = 0; y < HEIGHT; y += 12) { const shift = s.meet * Math.sin(y * .11 + s.time * 11) * 26 * (Math.abs(y - 126) < 70 ? 1 : .15); c.drawImage(g.canvas, 0, y * g.canvas.height / HEIGHT, WIDTH, 12, shift, y, WIDTH, 12); }
+  c.fillStyle = 'rgba(0,0,0,.28)'; for (let y = 0; y < HEIGHT; y += 4) c.fillRect(0, y, WIDTH, 1.5);
+  box(c, 28, 262, 584, 82, BLACK); box(c, 34, 268, 26, 70, PAPER);
+  for (let i = 0; i < 3; i += 1) for (let j = 0; j < 8; j += 1) if (hash(i + Math.floor(s.time * 10), j) > .5) box(c, 34 + i * 9, 268 + j * 9, 9, 7, BLACK);
+  box(c, 64, 268, 276, 70, PAPER); say(c, 'BOTH', 82, 322, 54, BLACK, { weight: 900 });
+  box(c, 344, 268, 130, 70, ORANGE); disc(c, 378, 303, 15, BLACK); say(c, s.scores[0], 414, 320, 46, BLACK, { weight: 900 });
+  box(c, 478, 268, 128, 70, TEAL); box(c, 496, 288, 28, 30, BLACK); say(c, s.scores[1], 544, 320, 46, BLACK, { weight: 900 });
+}
+
+const SPECTRUM = ['#ff4d5e', '#ffa63d', '#ffe95c', '#54e08a', '#4db8ff', '#a97bff'];
+function drawOneSun(c, s) {
+  const BLACK = '#040406', HORIZON = 176, SUN = { x: 320, y: 132, radius: 46 };
+  box(c, 0, 0, WIDTH, HEIGHT, BLACK);
+  c.fillStyle = '#ffffff'; for (let i = 0; i < 70; i += 1) { c.globalAlpha = .25 + hash(i, 4) * .6; c.fillRect(hash(i) * WIDTH, 74 + hash(i, 2) * (HORIZON - 80), 2, 2); } c.globalAlpha = 1;
+  if (s.meet > 0) for (let i = 0; i < 14; i += 1) { const angle = i * TAU / 14 + s.time * .15, long = (i % 2 ? 150 : 92) * s.meet; shape(c, [[SUN.x + Math.cos(angle - .07) * 40, SUN.y + Math.sin(angle - .07) * 40], [SUN.x + Math.cos(angle) * (46 + long), SUN.y + Math.sin(angle) * (46 + long)], [SUN.x + Math.cos(angle + .07) * 40, SUN.y + Math.sin(angle + .07) * 40]], '#ffffff'); }
+  box(c, 0, HORIZON, WIDTH, HEIGHT - HORIZON, BLACK);
+  disc(c, SUN.x, SUN.y, SUN.radius, '#ffffff');
+  // 遮住圆盘的黑影就是剩余时间；相遇时黑影退开
+  c.save(); c.beginPath(); c.arc(SUN.x, SUN.y, SUN.radius + 1, 0, TAU); c.clip(); disc(c, SUN.x + mix(96, 34, s.seconds / PERIOD_SECONDS) + s.meet * 60, SUN.y, SUN.radius, BLACK); c.restore();
+  c.strokeStyle = '#ffffff';
+  for (let i = 0; i < 260; i += 1) {
+    const depth = 1 - (hash(i, 5) + s.time * .16) % 1, near = 1 / (.12 + depth), spread = (hash(i, 6) - .5) * 520;
+    const y = HORIZON + 22 * near, x = SUN.x + spread * near * .75;
+    if (x < -20 || x > 660 || y > 360) continue;
+    c.globalAlpha = clamp(.2 + near * .12, 0, .8); c.lineWidth = .8 + near * .25;
+    c.beginPath(); c.moveTo(x, y); c.lineTo(SUN.x + (x - SUN.x) * 1.035, y + near * 1.4); c.stroke();
+  }
+  c.globalAlpha = 1;
+  disc(c, s.one.x, s.one.y + 26, 34, BLACK); disc(c, s.two.x, s.two.y + 26, 30, BLACK);
+  const facets = (which, rim, centre, tones) => playerBody(c, which, (to) => rim.forEach((point, i) => {
+    const next = rim[(i + 1) % rim.length]; shape(to, [centre, point, next], tones[i % tones.length]);
+    to.beginPath(); to.moveTo(...point); to.lineTo(...next); to.strokeStyle = SPECTRUM[(i + Math.floor(s.time * 3)) % 6]; to.lineWidth = 4.5; to.stroke();
+  }));
+  const wide = Array.from({ length: 6 }, (_, i) => [s.one.x + Math.cos(i * TAU / 6 + s.time * .5) * 33, s.one.y + Math.sin(i * TAU / 6 + s.time * .5) * 27]);
+  facets('one', wide, [s.one.x - 6, s.one.y - 7], ['#ffffff', '#d5d9e4', '#aab0c2', '#eef0f6', '#c2c8d8', '#f8f9fc']);
+  facets('two', [[s.two.x, s.two.y - 44], [s.two.x + 19, s.two.y + 4], [s.two.x + 7, s.two.y + 34], [s.two.x - 7, s.two.y + 34], [s.two.x - 19, s.two.y + 4]], [s.two.x + 3, s.two.y - 2], ['#23263a', '#0f1120', '#343956', '#181b2c', '#2a2e48']);
+  shape(c, star(s.danger.x, s.danger.y, 6, 32, 11, s.time * .6), BLACK, '#ffffff', 5);
+  if (s.item.size > 0) { const size = s.item.size, prism = (half) => [[s.item.x, s.item.y - half * 1.12], [s.item.x + half, s.item.y + half * .7], [s.item.x - half, s.item.y + half * .7]]; shape(c, prism(17 * size), BLACK, '#ffffff', 4); shape(c, prism(7 * size), '#ffffff'); }
+  box(c, 0, 0, WIDTH, 70, BLACK);
+  shape(c, Array.from({ length: 6 }, (_, i) => [42 + Math.cos(i * TAU / 6) * 18, 36 + Math.sin(i * TAU / 6) * 16]), '#ffffff'); say(c, s.scores[0], 74, 50, 40, '#ffffff', { weight: 300 });
+  say(c, 'BOTH', 320, 51, 44, '#ffffff', { align: 'center', weight: 300 });
+  shape(c, [[600, 12], [612, 40], [604, 58], [596, 58], [588, 40]], '#23263a', '#ffffff', 3); say(c, s.scores[1], 572, 50, 40, '#ffffff', { align: 'right', weight: 300 });
+}
+
+function drawCarvedFrame(c, s) {
+  const BLACK = '#14100c', BONE = '#eadcb4', OX = '#b8352b', BLUE = '#2c4a9e', MOSS = '#2c3d33', GOLD = '#f2b632';
+  const put = ({ x, y }) => ({ x: 146 + (x - 100) * .79, y: 104 + (y - 130) * 1.14 }), one = put(s.one), two = put(s.two), item = put(s.item), danger = put(s.danger);
+  box(c, 0, 0, WIDTH, HEIGHT, BLACK); box(c, 116, 80, 408, 272, MOSS);
+  for (let i = 0; i < 4; i += 1) for (let j = 0; j < 3; j += 1) box(c, 120 + i * 101, 84 + j * 89, 97, 85, (i + j) % 2 ? '#3a5042' : MOSS);
+  if (s.meet > 0) shape(c, star(320, put(s.middle).y, 16, 96 * s.meet + s.pulse * 6, 66 * s.meet, s.time * .2), GOLD, BLACK, 4);
+  // 两根柱子是两张脸：眼睛追着自己的玩家，危险靠近时嘴张开，牙齿的数量是分数
+  const face = (left, ink, player, score, round) => {
+    const centre = left + 56, eyeY = 158, fear = Math.max(clamp(1.5 - Math.hypot(player.x - danger.x, player.y - danger.y) / 110), s.meet * .8);
+    if (round) { c.beginPath(); c.ellipse(centre, 220, 52, 136, 0, 0, TAU); c.fillStyle = BONE; c.fill(); c.strokeStyle = BLACK; c.lineWidth = 4; c.stroke(); }
+    else shape(c, [[left + 6, 84], [left + 106, 84], [left + 106, 268], [centre, 356], [left + 6, 268]], BONE, BLACK, 4);
+    c.strokeStyle = BLACK; c.lineWidth = 1.6;
+    for (let k = 0; k < 17; k += 1) { const y = 100 + k * 9; for (const side of [-1, 1]) { const edge = round ? 50 * Math.sqrt(Math.max(0, 1 - ((y - 220) / 136) ** 2)) : 48; c.beginPath(); c.moveTo(centre + side * edge, y); c.quadraticCurveTo(centre + side * (edge - 8), y + 5, centre + side * (edge - 10 - 8 * hash(k, side)), y + 3); c.stroke(); } }
+    for (let k = 0; k < 7; k += 1) { c.beginPath(); c.arc(centre, 98 + k * 2, 16 + k * 3, Math.PI * 1.2, Math.PI * 1.8); c.stroke(); }
+    const look = Math.atan2(player.y - eyeY, player.x - centre);
+    disc(c, centre, eyeY, 30, '#fffaf0', BLACK, 5); disc(c, centre + Math.cos(look) * 12, eyeY + Math.sin(look) * 12, 15, ink, BLACK, 3); disc(c, centre + Math.cos(look) * 14, eyeY + Math.sin(look) * 14, 7, BLACK);
+    shape(c, round ? [[centre, 190], [centre + 13, 222], [centre - 13, 222]] : [[centre - 7, 192], [centre + 7, 192], [centre + 15, 220], [centre - 15, 220]], ink, BLACK, 3);
+    const mouth = 16 + fear * 34; c.beginPath(); c.ellipse(centre, 254 + mouth * .3, 38, mouth, 0, 0, TAU); c.fillStyle = OX; c.fill(); c.strokeStyle = BLACK; c.lineWidth = 4; c.stroke();
+    for (let k = 0; k < 5; k += 1) { const x = centre - 30 + k * 12; box(c, x, 244 - fear * 6, 11, 15, k < score ? '#fffaf0' : BLACK); }
+  };
+  face(0, OX, one, s.scores[0], true); face(528, BLUE, two, s.scores[1], false);
+  shape(c, star(danger.x, danger.y, 9, 27, 14, s.time * .8), BLACK, BONE, 3); disc(c, danger.x, danger.y, 5, OX);
+  if (s.item.size > 0) { disc(c, item.x, item.y, 14 * s.item.size, GOLD, BLACK, 4); disc(c, item.x, item.y, 5 * s.item.size, BONE); }
+  playerBody(c, 'one', (to) => { disc(to, one.x, one.y, 25, BONE, BLACK, 5); disc(to, one.x, one.y, 10, OX, BLACK, 3); });
+  playerBody(c, 'two', (to) => { shape(to, [[two.x - 14, two.y - 34], [two.x + 14, two.y - 34], [two.x + 14, two.y + 16], [two.x, two.y + 38], [two.x - 14, two.y + 16]], BLUE, BONE, 5); shape(to, diamond(two.x, two.y - 4, 6, 15), BONE); });
+  for (const [x, w] of [[8, 96], [226, 188], [536, 96]]) { box(c, x, 8, w, 60, BONE); c.strokeStyle = BLACK; c.lineWidth = 2; c.strokeRect(x + 5, 13, w - 10, 50); }
+  disc(c, 36, 38, 12, OX, BLACK, 3); say(c, s.scores[0], 62, 51, 38, BLACK, { face: SERIF });
+  say(c, 'BOTH', 320, 52, 40, BLACK, { align: 'center', face: SERIF });
+  shape(c, [[592, 24], [616, 24], [616, 42], [604, 54], [592, 42]], BLUE, BLACK, 3); say(c, s.scores[1], 578, 51, 38, BLACK, { align: 'right', face: SERIF });
+}
+
+const STANCES = [
+  { name: 'Lit tiles', draw: drawLitTiles, family: 'Pixel art, your pick 1', from: 'Mina the Hollower, Öoo',
+    idea: 'The world is black and sleepy grey-green. Only the two players own a colour, and it spills onto every tile they stand near.',
+    inks: ['#000000', '#12333a', '#8fa9ad', '#ffffff', '#ff4557', '#5c1526', '#ffe9b0', '#6b5a28'], pair: ['#ff4557', '#ffe9b0'], players: ['Player one is a wide horned block in red, player two a tall narrow bell in cream.'],
+    breaks: 'Where the two colours meet, the tiles turn pure white with no step between.', care: 'The two player figures. Every tile, the danger and the prize stay plain blocks.',
+    metres: 'Two pools of colour moving through the dark, and a white flash when they touch.', phaser: 'Yes. Small canvas textures scaled up without smoothing, and a tint per tile.', sound: 'Two square-wave voices, a third apart, that lock into one chord on the flash.' },
+  { name: 'One unbroken line', draw: drawOneLine, family: 'Ink line, your pick 6', from: 'Time Flies',
+    idea: 'The whole picture is a single line that never lifts: it curls up to be player one, runs on, and folds into player two.',
+    inks: ['#c42b1e', '#fff1d6', '#1b0605'], pair: ['#fff1d6', '#fff1d6'], players: ['Player one is a round coil, player two a tall narrow fold, both in the same line.'],
+    breaks: 'The danger is the only filled shape, a black blot on a sheet made of line.', care: 'The two coils. There is no scenery at all.',
+    metres: 'A white line on red that keeps moving, and that ties a knot round both players when they meet.', phaser: 'Yes. One path is drawn again each step into a canvas texture.', sound: 'One bowed string note that never stops and bends with the line.' },
+  { name: 'Lamp behind glass', draw: drawGlass, family: 'Stained glass, your pick 10', from: 'The Artisan of Glimmith, where the shape belongs to the rule and the colour to the player, and Skate Story, for its body of clear facets',
+    idea: 'Each player is a lamp behind a dark window, and the panes they pass light up in that player’s colour.',
+    inks: ['#07070b', '#1b2558', '#40164a', '#0d4040', '#f59a0c', '#cff3ff', '#fff1c4', '#e8294a'], pair: ['#f59a0c', '#cff3ff'], players: ['Player one is a round amber rose of eight petals, player two a tall pale kite of four facets.'],
+    breaks: 'When the players meet, the black leads between them vanish and one hole of plain light is left.', care: 'The rose and the kite. The panes are flat triangles, one colour each.',
+    metres: 'A dark church window whose lit part walks about.', phaser: 'Yes. One white texture per pane, tinted by distance to each player.', sound: 'Struck glass and a low organ note per player.' },
+  { name: 'Two lamps in a cellar', draw: drawCellar, family: 'Dark realistic 3D, your pick 12', from: 'Eclipsium, for its small dotted picture of 320 by 180, and REPLACED, where lamps give a figure its weight',
+    idea: 'A brick cellar in real depth with no light of its own: the only two lamps are the players, and everything else is their shadow.',
+    inks: ['#0a0908', '#ffb454', '#9fd4ff', '#f20d12', '#857868'], pair: ['#ffb454', '#9fd4ff'], players: ['Player one is a warm glowing globe, player two a cold glowing pillar.'],
+    breaks: 'The danger takes almost no light from either lamp. Only its edge burns red.', care: 'The light and the shadows it throws. Every object is a globe, a box or a spike ball.',
+    metres: 'Orange and blue light sliding over brick, and shadows that swing round as the players cross.', phaser: 'No. A Phaser game cannot carry a lit three-dimensional room. A second library, three.js, would carry it, and the starter would have to be built again around that. This sample is one hand-written shader; a full game would need models, a camera and collision in depth.', sound: 'Room echo, footsteps, and a hum per lamp.' },
+  { name: 'Living contour', draw: drawContour, family: 'Chart and diagram, your pick 14', from: 'S.O.N.A.R., for the chart inside its submarine, and Subway Builder, where a sign has a shape as well as a colour',
+    idea: 'The field is a survey map that redraws itself: each player is a hill that pushes the contour lines, and the danger is a hole.',
+    inks: ['#cfe6d6', '#7a3b1e', '#16181a', '#0a3f8c', '#ffffff', '#b3141c', '#ffd52e'], pair: ['#16181a', '#ffffff'], players: ['Player one is a filled black triangle, player two an open white ring in blue.'],
+    breaks: 'When the players meet, one thick black line swallows both hills.', care: 'The contour lines. All marks are plain map signs.',
+    metres: 'Ripples of brown line running ahead of two signs, then one heavy ring.', phaser: 'Yes. The lines are worked out from a height field and drawn into one canvas texture.', sound: 'A pencil scratch that speeds up on a steep slope.' },
+  { name: 'On the beat', draw: drawBeat, family: 'Starts from Patapon, your yes of 22 December', from: 'Patapon',
+    idea: 'Flat black instruments with legs hop on one band of colour, and the whole picture moves on the beat.',
+    inks: ['#8fd6c6', '#ffdf6b', '#0b0b0d', '#ffffff', '#c4122f'], pair: ['#0b0b0d', '#0b0b0d'], players: ['Player one is a low wide drum, player two a tall thin horn.'],
+    breaks: 'Red belongs to the danger alone and is used nowhere else.', care: 'The white pattern on the drum and on the horn. Flags, ground and hills are flat black.',
+    metres: 'A frame that thumps, a row of flags that is the score, and a sky that changes colour when the two play together.', phaser: 'Yes. Flat textures and one tween per beat, tied to the music clock.', sound: 'The beat itself, with one layer of drum and one of horn.' },
+  { name: 'Slant', draw: drawSlant, family: 'Starts from the menus of Persona 5, your yes of 22 December', from: 'The menus of Persona 5',
+    idea: 'The game is a menu that fights back: each player is the tip of a slab that shoots in from their own side at their own angle.',
+    inks: ['#ffd21a', '#f0b800', '#0c0c0c', '#ffffff'], pair: ['#0c0c0c', '#ffffff'], players: ['Player one is a round tip on a black slab, player two a tall diamond on a white slab.'],
+    breaks: 'No line on the screen is level.', care: 'The two slab tips. The rest is straight cuts.',
+    metres: 'Black and white blades crossing on yellow, and a jagged white burst where they hit.', phaser: 'Yes. Plain polygons with a fixed angle for each player.', sound: 'Dry snaps, a bass slide per slab, one brass hit on the burst.' },
+  { name: 'House lights', draw: drawHouseLights, family: 'The team’s find', kin: 'pixel art', from: 'Titanium Court',
+    idea: 'The board sits in the dark like a stage, and only what a player can reach next is lit.',
+    inks: ['#101a3a', '#ff7a59', '#b9f5dc', '#fff0c2', '#4c5680'], pair: ['#ff7a59', '#b9f5dc'], players: ['Player one is a hand bell in coral, player two an umbrella in mint.'],
+    breaks: 'When the players meet, every light in the house goes on at once.', care: 'The two player signs. The board is four small patterns, repeated.',
+    metres: 'Two moving patches of light on a grey board, with the score as lamps down each side.', phaser: 'Yes. One tile sheet, one tint per tile.', sound: 'A switch click for every step, a full pit orchestra chord on the meeting.',
+    why: 'The picture itself explains the rules: a visitor sees what can be done without reading a word.' },
+  { name: 'Cut house', draw: drawCutHouse, family: 'The team’s find', kin: 'close to dark realistic 3D, drawn flat', from: 'Silver Pines',
+    idea: 'A house is cut open like a doll’s house, a room is lit only while a player is in it, and something crawls under the floor.',
+    inks: ['#050505', '#9a8c74', '#eadfc8', '#ff3347'], pair: ['#eadfc8', '#050505'], players: ['Player one is a wide pale coat with a hat, player two a thin black figure with a pale scarf.'],
+    breaks: 'One clean red slit moves through a picture that has no other colour.', care: 'The two figures. Furniture is plain black shape, light is one soft fade per room.',
+    metres: 'Lamps going on and off as two people walk, and the red slit below them.', phaser: 'Yes. Flat textures, one gradient per room, and a grain tile on top.', sound: 'Floorboards, a lamp buzz, and a scrape from below.',
+    why: 'It brings the dark, filmed mood of your pick 12 into something a Phaser game can carry.' },
+  { name: 'Live channel', draw: drawChannel, family: 'The team’s find', kin: 'late television, a family you have not seen', from: 'Blippo+',
+    idea: 'The match is a late show on a strange channel: the players are its hosts, and the score is the caption.',
+    inks: ['#12152a', '#1d2350', '#2a1d4d', '#ff8a1f', '#d4f1ff', '#f3f0e2', '#63cdb0', '#e6263c', '#0b0b0d'], pair: ['#ff8a1f', '#d4f1ff'], players: ['Player one is a round head on broad shoulders in orange lines across, player two a long narrow head in pale lines down.'],
+    breaks: 'When the hosts meet, the picture tears sideways.', care: 'The caption and the two hosts. The studio is bars and lines.',
+    metres: 'It looks like a television that has been left on, and people look at televisions.', phaser: 'Yes. A canvas texture shifted row by row, and a line pattern over it.', sound: 'Tape hiss, a station tune of four notes, a burst of static.',
+    why: 'A table at a jam is full of games. A broadcast is the one thing that looks like something else.' },
+  { name: 'One sun', draw: drawOneSun, family: 'The team’s find', kin: 'cut glass on black', from: 'Skate Story, Cairn',
+    idea: 'Everything is black and white grain rushing past, one huge disc counts down the round, and only the players break the light into colour.',
+    inks: ['#040406', '#ffffff', '#ff4d5e', '#ffa63d', '#ffe95c', '#54e08a', '#4db8ff', '#a97bff'], pair: ['#ffffff', '#23263a'], players: ['Player one is a wide white gem, player two a tall dark splinter.'],
+    breaks: 'The full rainbow sits on edges four pixels wide, and nowhere else.', care: 'The facets of the two gems. Ground and sky are dots.',
+    metres: 'One white disc on black, seen from across the room, that bursts into rays when the players meet.', phaser: 'Yes. Line strokes in one canvas texture for the ground, two small textures for the gems.', sound: 'Wind, a long low synth, and a glass chime per colour.',
+    why: 'The largest shape on the screen is also the clock, so a passer-by sees how the round stands.' },
+  { name: 'Carved faces', draw: drawCarvedFrame, family: 'The team’s find', kin: 'ink line with colour', from: 'Sol Cesto',
+    idea: 'Two carved faces hold the board between them, and each one watches its own player, gapes at danger and counts the score in teeth.',
+    inks: ['#14100c', '#eadcb4', '#fffaf0', '#b8352b', '#2c4a9e', '#2c3d33', '#3a5042', '#f2b632'], pair: ['#eadcb4', '#2c4a9e'], players: ['Player one is a round pale token with a red heart, player two a tall narrow blue shield.'],
+    breaks: 'The frame is drawn with more care than the game inside it.', care: 'The two faces. The board and the tokens are plain.',
+    metres: 'Two big eyes that follow the players, and mouths that open.', phaser: 'Yes. Two face textures with the eye and the mouth as separate parts.', sound: 'Wooden clacks, and a gasp from the face whose player is in danger.',
+    why: 'A face stops people, and each player gets a supporter of their own.' },
+];
+
+const escapeText = (text) => String(text).replace(/[&<>"']/g, (sign) => `&#${sign.charCodeAt(0)};`);
+const grid = document.getElementById('grid');
+grid.innerHTML = STANCES.map((stance, index) => {
+  const number = index + 1;
+  return `<article id="look-${number}"><canvas role="img" aria-label="Moving sample ${number}, ${escapeText(stance.name)}: two players collect a prize, pass a danger and meet"></canvas>
+<h2><b>${number}</b>${escapeText(stance.name)}</h2><p>${escapeText(stance.idea)}</p>
+<p class="from"><strong>${escapeText(stance.family)}</strong>${stance.kin ? ` (${escapeText(stance.kin)})` : ''}. Structure learned from ${escapeText(stance.from)}.${stance.why ? ` Why we bring it: ${escapeText(stance.why)}` : ''}</p>
+<div class="row"><button type="button" class="pick" id="pick-${number}" data-number="${number}" aria-pressed="false">Pick ${number}</button></div>
+<details><summary>What it is made of</summary><dl>
+<dt>Inks</dt><dd class="inks">${stance.inks.map((ink) => `<span><i style="background:${ink}"></i>${ink}</span>`).join('')}</dd>
+<dt>The two players</dt><dd>${escapeText(stance.players[0])}</dd>
+<dt>Breaks harmony on purpose</dt><dd>${escapeText(stance.breaks)}</dd>
+<dt>Drawn with care, left rough</dt><dd>${escapeText(stance.care)}</dd>
+<dt>From two metres, ten seconds</dt><dd>${escapeText(stance.metres)}</dd>
+<dt>Can Phaser carry it</dt><dd>${escapeText(stance.phaser)}</dd>
+<dt>Sound it calls for</dt><dd>${escapeText(stance.sound)}</dd></dl></details></article>`;
+}).join('');
+
+const samples = [...grid.querySelectorAll('canvas')].map((canvas, index) => ({ canvas, context: canvas.getContext('2d'), draw: STANCES[index].draw, visible: false }));
+function render(sample, time, change = (scene) => scene) {
+  const { canvas, context } = sample;
+  const width = Math.max(1, Math.round(canvas.clientWidth * Math.min(2, devicePixelRatio || 1)));
+  if (canvas.width !== width) { canvas.width = width; canvas.height = Math.round(width * 9 / 16); }
+  context.setTransform(width / WIDTH, 0, 0, width / WIDTH, 0, 0);
+  sample.draw(context, change(sceneAt(time)));
+}
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const motion = document.getElementById('motion');
+let paused = reduced.matches, started = performance.now(), shown = 0;
+const drawStill = () => samples.forEach((sample) => render(sample, STILL_SECONDS));
+function tick(now) {
+  if (paused) return;
+  shown = (now - started) / 1000;
+  for (const sample of samples) if (sample.visible) render(sample, shown);
+  requestAnimationFrame(tick);
+}
+function setPaused(next) {
+  const wasPaused = paused; paused = next;
+  motion.setAttribute('aria-pressed', String(paused)); motion.textContent = paused ? 'Play all motion' : 'Pause all motion';
+  if (paused) drawStill(); else if (wasPaused) { started = performance.now() - shown * 1000; requestAnimationFrame(tick); }
+}
+drawStill();
+const watcher = new IntersectionObserver((entries) => entries.forEach((entry) => { samples.find(({ canvas }) => canvas === entry.target).visible = entry.isIntersecting; }));
+samples.forEach(({ canvas }) => watcher.observe(canvas));
+const sizer = new ResizeObserver(() => { if (paused) drawStill(); }); sizer.observe(grid);
+motion.addEventListener('click', () => setPaused(!paused));
+reduced.addEventListener('change', () => setPaused(reduced.matches));
+setPaused(paused); if (!paused) requestAnimationFrame(tick);
+
+const STORE_KEY = 'jam-looks:v1', code = document.getElementById('code'), copy = document.getElementById('copy');
+let picked = [];
+try { picked = JSON.parse(localStorage.getItem(STORE_KEY)) ?? []; } catch { picked = []; }
+function showPicks() {
+  document.querySelectorAll('.pick').forEach((button) => { const on = picked.includes(Number(button.dataset.number)); button.setAttribute('aria-pressed', String(on)); button.textContent = on ? `Picked ${button.dataset.number}` : `Pick ${button.dataset.number}`; });
+  code.textContent = picked.length ? `Your answer: ${picked.join(', ')}` : 'Your answer: nothing picked yet';
+}
+grid.addEventListener('click', (event) => {
+  const button = event.target.closest('.pick'); if (!button) return;
+  const number = Number(button.dataset.number);
+  picked = picked.includes(number) ? picked.filter((value) => value !== number) : [...picked, number].sort((a, b) => a - b);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(picked)); } catch { /* 预览环境没有存储时只保留本次选择 */ }
+  showPicks();
+});
+copy.addEventListener('click', () => {
+  navigator.clipboard.writeText(picked.join(',')).then(() => { copy.textContent = 'Copied'; }, () => { copy.textContent = 'Select the numbers and copy them'; });
+  setTimeout(() => { copy.textContent = 'Copy my answer'; }, 2500);
+});
+showPicks();
+
+// 测量脚本使用的入口：在指定时刻渲染一个样本，并返回文字外框
+window.lookSamples = { count: samples.length, names: STANCES.map(({ name }) => name), pairs: STANCES.map(({ pair }) => pair), sceneAt, still: STILL_SECONDS, period: PERIOD_SECONDS, cellarReady: Boolean(cellar),
+  renderAt(index, time, change) { record = []; render(samples[index], time, change); const texts = record; record = null; return texts; },
+  bodiesAt(index, time) { bodyLayers = { one: buffer(1, 1), two: buffer(1, 1) }; render(samples[index], time); const layers = bodyLayers; bodyLayers = null; return { one: layers.one.canvas, two: layers.two.canvas }; }, inks: STANCES.map(({ inks }) => inks), canvas: (index) => samples[index].canvas };
+}
+</script>
