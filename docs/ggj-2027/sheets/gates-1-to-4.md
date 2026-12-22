@@ -21,7 +21,7 @@ The sentence as read: __________________________________________________________
 | Visitor 1 | yes / no | yes / no | yes / no |
 | Visitor 2 | yes / no | yes / no | yes / no |
 
-One "no" to A2 keeps the camera off. After one "no" to A3, close the page at the end without the key 0.
+One "no" to A2 keeps the camera off. After one "no" to A3, close the page at the end without the key 0. The log holds every key pressed on the page, letters included, so notes are written on paper.
 
 **4. The pair plays cold.** The title is open. Say B, step behind them and stay silent. C answers any question. Say D when they ask for help, or when neither has pressed anything for 90 seconds, and give only the help they ask for. Say E after a result, when they turn to you or 60 seconds pass with no new round.
 
@@ -65,7 +65,7 @@ A line for two people is said to both of them.
 |---|---|---|---|
 | A1 | Would you like to play a game together? It takes about 45 minutes with a few questions at the end. You can stop at any time. | 你们想一起玩一个游戏吗？加上最后几个问题，大约四十五分钟。中途随时可以停。 | お二人で、ゲームをしてみませんか。最後の質問も入れて、四十五分くらいです。途中でいつでもやめられます。 |
 | A2 | May I film your hands and the screen? Your voices will be on the film. I keep it to myself and delete it when you ask. You can say no and still play. | 我可以拍你们的手和屏幕吗？你们的声音也会录进去。录像只有我自己看，你们说要删，我就删。不同意拍也可以照样玩。 | お二人の手元と画面を撮影してもいいですか。声も入ります。映像は私だけが見て、言っていただければ消します。撮影を断っても、ゲームはできます。 |
-| A3 | May the game note which keys are pressed and when? The note holds no names, and I use it to improve the game. You can say no and still play. | 游戏可以记下什么时候按了哪些键吗？记录里没有名字，只用来改进游戏。不同意也可以照样玩。 | どのキーをいつ押したかを、ゲームが記録してもいいですか。名前は入りません。ゲームをよくするために使います。断っても、ゲームはできます。 |
+| A3 | May the game note every key and every touch, with the time? The note also holds the browser, the size of the window and the date. I use it, with the help of AI tools, to improve the game. Please press only keys of the game while it is open. You can say no and still play. | 游戏可以记下每一次按键、每一次触摸和它们的时间吗？记录里还有浏览器的信息、窗口的大小和日期。我会借助 AI 工具，用它来改进游戏。游戏开着的时候，请只按游戏用到的键。不同意也可以照样玩。 | キーと画面に触れた操作を、時刻と一緒に、ゲームが全部記録してもいいですか。ブラウザの情報、ウィンドウの大きさ、日付も入ります。AIツールの助けも借りて、ゲームをよくするために使います。ゲームを開いている間は、ゲームで使うキーだけを押してください。断っても、ゲームはできます。 |
 | B | Please play this together, the way you would at home. The game is being tested, and I stay quiet while you play. | 请你们一起玩，就像在家里一样。这是在测试游戏，你们玩的时候我不说话。 | お二人で、おうちにいるときのように遊んでください。これはゲームのテストです。遊んでいる間、私は黙っています。 |
 | C | Please try whatever seems right to you. | 你们觉得怎么做合适，就怎么试。 | いいと思うように、やってみてください。 |
 | D | Would you like to keep trying, have some help, or stop? | 你们想继续试，想要一点帮助，还是想停下来？ | 続けてみる、手伝ってもらう、ここでやめる。どれにしますか。 |

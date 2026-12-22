@@ -97,6 +97,7 @@ Seven practice themes remain: *Echo · Thaw · Threshold · Too Many · Unfold �
 - [ ] Both looks pass the look reader, or the day runs in plain shapes.
 - [ ] The sample for two players is on the laptop as one file.
 - [ ] The owner has one message with the owner's moments of the day.
+- [ ] The lead of the day is a session that is opened from `main` on the morning of 2 January. A session knows the agents and routines that stood on its branch when it was opened, and this one knows all of the day's.
 
 **1 January.** Every session rests and no scheduled task runs, so that the 5-hour window is free when the clock starts. The starter, the sheets and the readings below stay unchanged until the pair has played.
 
