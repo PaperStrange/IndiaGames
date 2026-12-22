@@ -20,8 +20,8 @@ Draft for rehearsal 3 and the jam's booth. The owner ticks each line at the tabl
 
 **The game**
 
-- [ ] The page comes from a local server. In the folder that holds `index.html`: `python3 -m http.server 8200 --bind 127.0.0.1` (on Windows `py -m http.server 8200 --bind 127.0.0.1`; Python has to be installed). A double click on `index.html` shows no game, because the browser refuses the module script from a file address.
-- [ ] The address `http://127.0.0.1:8200/?lang=en` is open, with `ja` or `zh-Hans` in place of `en` for the room's language.
+- [ ] A double click on `index.html` in the folder of the build opens the game. It needs no server and no internet.
+- [ ] In the address bar, `?lang=en` stands behind `index.html`, with `ja` or `zh-Hans` in place of `en` for the room's language, and the page has been loaded with it.
 - [ ] The browser is in full screen: F11 on Windows and Linux, Control + Command + F on a Mac. Its zoom stands at 100%.
 - [ ] One full round played by the owner, with sound, and started again.
 

@@ -68,7 +68,7 @@ node scripts/capture-play.mjs play <game-folder> .scratch/submission-kit/submiss
 
 | File | Made by | Holds |
 |---|---|---|
-| `<game-id>-<version>-build.zip` | `scripts/package-submission.sh`, through `scripts/export-development.sh` | The development export, with `index.html` and `third-party-notices.txt` at the top of the zip. The second file names the packages that Vite finds in the bundle, with their licences; the licence files of eventemitter3 and Vite stand beside it. The packaging stops when `third-party-notices.txt` is missing. |
+| `<game-id>-<version>-build.zip` | `scripts/package-submission.sh`, through `scripts/export-development.sh` | The development export, with `index.html` and `third-party-notices.txt` at the top of the zip. The second file names the packages that Vite finds in the bundle, with their licences; `phaser-parts-licenses.txt` for the code inside Phaser's own file and `vite-LICENSE.txt` stand beside it. The packaging stops when `third-party-notices.txt` is missing. |
 | `<game-id>-<version>-source.zip` | the same | The game's folder at the source commit |
 | `<game-id>-<version>.json`, `SHA256SUMS` | the same | The build manifest and the hashes of the three files |
 | `captures/` | `scripts/capture-play.mjs` | Pictures of one round played by a script on the unzipped build, `cover.png`, and `captures.json` with where they come from |
@@ -76,7 +76,7 @@ node scripts/capture-play.mjs play <game-folder> .scratch/submission-kit/submiss
 
 - The script plays with random directions and action keys. `--player <module>` hands it a player that knows the game and gives better moments.
 - The owner picks the cover: `node scripts/capture-play.mjs cover <game-folder> <capture.png> <new-cover.png> --size <width>x<height>` cuts it from any capture into a file with a new name, such as `cover-chosen.png`.
-- **The build needs a web server.** A double click on `index.html` shows no game, because the browser refuses the module script from a file address. The play link plays it in the browser, the booth serves it from the laptop (`sheets/booth-setup.md`), and the description tells a person who downloads it how to start it.
+- **The build is one file.** `index.html` from the game starter holds the whole game and opens by a double click, without a server and without the internet. `?lang=en`, `ja` or `zh-Hans` behind the address chooses the language. The licence texts lie beside it, so the folder is passed on as a whole. The booth opens the file on the laptop (`sheets/booth-setup.md`), and the description tells a person who downloads it how to start it. A game from an older starter, such as `with-interest`, needs a web server.
 
 ## The play link
 
@@ -92,8 +92,8 @@ The team chooses the licence, keeps its copyright, and gives the jam a lasting r
 
 ## Ready beforehand
 
-- [ ] Pull requests 47 and 55 are merged. They bring "Six gates", the "Gates" table, `/jam-wave`, `/jam-night`, `/jam-keep`, the licence facts, the list of people and the three booth sheets.
-- [ ] The starter's repairs for the booth are merged, and the game has them: the name of the game on the result screen, and `build.license.fileName` set to `third-party-notices.txt` in `vite.config.js`, with the licence files of eventemitter3 and Vite in `public/`.
+- [x] Pull requests 47 and 55 are merged. They bring "Six gates", the "Gates" table, `/jam-wave`, `/jam-night`, `/jam-keep`, the licence facts, the list of people and the three booth sheets.
+- [ ] The starter's repairs for the booth are merged, and the game has them: the name of the game on the result screen, and `build.license.fileName` set to `third-party-notices.txt` in `vite.config.js`, with `phaser-parts-licenses.txt` and `vite-LICENSE.txt` in `public/`.
 - [ ] The words of the demo card are written, and the large screen has been tried with the laptop and its sound.
 - [ ] The two scripts have run once on the game.
 - [ ] The owner has read the submission form on globalgamejam.org, which refuses automated requests, and has corrected the fields of the submission sheet.

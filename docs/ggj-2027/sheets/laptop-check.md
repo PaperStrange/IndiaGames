@@ -1,10 +1,10 @@
 # A quarter of an hour at the laptop
 
-For the owner, at the laptop that the pair will use, with the one file that the lead sends. The file and its key 0 are being built in the starter; these steps wait for it and are done by 28 December. A second person helps with step 2: someone at home, or visitor 4 after the evening of [`two-tests-with-no-code.md`](two-tests-with-no-code.md). Visitors 1 to 3 stay away from it. The owner writes the readings.
+For the owner, at the laptop that the pair will use, with the one file that the lead sends: `index.html` of the session build, the only build that keeps the log. The starter holds the file and its key 0, and the steps are done by 28 December. A second person helps with step 2: someone at home, or visitor 4 after the evening of [`two-tests-with-no-code.md`](two-tests-with-no-code.md). Visitors 1 to 3 stay away from it. The owner writes the readings.
 
 Date: ____________ File: ________________________ Screen size in inches: ______ Keyboard: built in / USB
 
-**Start.** Double-click the file. A game title appears. Press F11 for full screen (Control + Command + F on a Mac).
+**Start.** Double-click the file. A game title appears. Press F11 for full screen (Control + Command + F on a Mac). Ask the second person question A3 of [`gates-1-to-4.md`](gates-1-to-4.md): the game keeps a log of every key, with the browser, the system, the window size and the date. After a "no", load the page again as soon as the second person has finished, which clears the log. Then play one round for two alone, with the keys of both players, for the log of the last step.
 
 | Step | Do this | Reading |
 |---|---|---|
@@ -14,7 +14,7 @@ Date: ____________ File: ________________________ Screen size in inches: ______ 
 | 4. Two metres | Stand two metres from the screen. Read the title screen aloud, then the result screen. | Smallest line read with ease: ______________ Lines you could not read: ______________ |
 | 5. The pair's language | Press L on the title screen until the game shows the pair's language, and start a round. Read each lesson on the play screen aloud. | Lines that sound wrong, in your own words: ______________ |
 
-**End.** Press 0. The browser saves a small file: the log of the session, with the keys and their times. Send it to the lead with the readings.
+**End.** Press 0. The browser saves a small file: the log of the session. Send it to the lead with the readings.
 
 ## What each reading changes
 
