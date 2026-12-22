@@ -59,7 +59,8 @@ export const PLAYER_SOUNDS = ['ready', 'pickup', 'dash', 'refuse', 'smash', 'hur
 // 场地上全部的 GOAL
 export const goalsOf = (round) => round.motes;
 
-// 结算画面的 result 里一个玩家的成绩，写成输出里的文字
+// 结算画面的 result 里一个玩家的成绩：走到 GOAL 上面的次数，以及写成输出里的文字
+export const goalCount = ({ collected }) => collected;
 export const describeTally = ({ collected, smashed }) => `motes ${collected}, shades ${smashed}`;
 
 // 以下的函数在页面里执行，由 installGameReader 放进每一个页面。检查与页面里的记录器都通过它们认识游戏。

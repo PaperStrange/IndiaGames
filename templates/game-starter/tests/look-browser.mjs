@@ -1,5 +1,5 @@
-// 量出每个 look 能不能看清（先运行 npm run build）：在每个画面与每种语言里读出全部文字的对比度，
-// 在一局进行的时候读出每个玩家与场地上其余图形对底色的对比度，再比较两个玩家的外形。
+// 量出每个 look 能不能看清（先运行 npm run build）：在每个画面与每种语言里读出文字的对比度，
+// 用第一种语言在一局进行的时候再读许多次，读出每个玩家与场地上其余图形对底色的对比度，再比较两个玩家的外形。
 // 通过说明：读到的每一项都在 look-measures.mjs 的 FLOORS 以内。一局里从文字下面经过的图形不计在内。
 // 它证明不了一个 look 好看，也代替不了人在投影前面看。
 // 用法：node tests/look-browser.mjs [look 的 id ...]，没有写 id 时检查游戏使用的 look。
@@ -8,9 +8,9 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { LOCALES } from '../src/locales.js';
 import { GAME_LOOK_ID } from '../src/looks/index.js';
-import { OFFERED_MODES } from '../src/modes.js';
+import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
-import { ACT_COOLDOWN_SECONDS, PLAYER_TEXTURES, readRound, THING_TEXTURES } from './game.mjs';
+import { ACT_COOLDOWN_SECONDS, PLAYER_KEYS, PLAYER_TEXTURES, readRound, THING_TEXTURES } from './game.mjs';
 import { FLOORS, LARGEST_REACH, measureFigure, measureText, outlineOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
 import { builtFileUrl, CHECKED_KEYS, playToEnd, startRound } from './play.mjs';
@@ -194,18 +194,26 @@ async function measureLook(browser, look) {
     await installPixelReader(page);
     const stepper = await openStepped(page, builtFileUrl('dist', { look, lang, seed: 1 }));
     const { step, stepUntil, waitForScene } = stepper;
+    // 一个画面的全部文字，音量的那一行也在里面：按下音量键之后它显示片刻
+    const measureScreen = async (sceneKey, place) => {
+      await page.keyboard.press('Equal');
+      await step();
+      await measureTexts(page, sceneKey, `${place}, ${lang}`);
+    };
 
     for (const [index, mode] of OFFERED_MODES.entries()) {
       if (OFFERED_MODES.length > 1) await page.keyboard.press(`Digit${index + 1}`);
-      await step();
-      await measureTexts(page, 'title', `title screen, ${mode}, ${lang}`);
+      await measureScreen('title', `title screen, ${mode}`);
+      if (MODE_PLAYER_COUNTS[mode] === 1) continue;
+      await page.keyboard.press(PLAYER_KEYS[mode][0].act);
+      await measureScreen('title', `title screen, ${mode}, player 1 ready`);
     }
     await startRound(page, stepper);
     await step(6);
-    await measureTexts(page, 'play', `start of a round, ${lang}`);
+    await measureScreen('play', 'start of a round');
     await page.keyboard.press('KeyP');
     await waitForScene('pause');
-    await measureTexts(page, 'pause', `pause screen, ${lang}`);
+    await measureScreen('pause', 'pause screen');
     await page.keyboard.press('KeyP');
     await waitForScene('play');
 
@@ -234,9 +242,9 @@ async function measureLook(browser, look) {
     } else {
       await stepUntil('the result screen shows', TUNING.roundSeconds + 1, () => window.game.scene.isActive('over'));
     }
-    await measureTexts(page, 'over', `result screen, ${lang}`);
+    await measureScreen('over', 'result screen');
     await step(RESULT_HOLD_STEPS);
-    await measureTexts(page, 'over', `result screen with the prompt, ${lang}`);
+    await measureScreen('over', 'result screen with the prompt');
     await context.close();
   }
   return { texts, players, things, overlaps };

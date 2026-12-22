@@ -27,6 +27,7 @@ export const TEXT_ROLES = ['title', 'main', 'quiet', 'gain', 'loss', 'chosen', '
 const PLAYER_STATES = ['normal', 'cooling', 'dash'];
 const GROUND_SCENES = ['title', 'play', 'pause', 'over'];
 const PLATED_TEXT_ROLES = ['chosen', 'other'];
+const PARTS = ['inks', 'roles', 'texts', 'figure', 'players', 'grounds'];
 
 // look 缺少任何一项，或者用到 inks 里没有的颜色时，在启动的那一刻抛出错误
 export function checkLook(look) {
@@ -39,7 +40,16 @@ export function checkLook(look) {
   const checkFunction = (value, place) => {
     if (typeof value !== 'function') stop(`${place} is missing`);
   };
+  const checkSize = (value, place) => {
+    if (!(value > 0)) stop(`${place} is ${value}, expected a number of world px above 0`);
+  };
 
+  if (!/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/.test(look.id ?? '')) stop('id is missing or not in kebab-case');
+  for (const part of PARTS) if (look[part] === undefined) stop(`${part} is missing`);
+  checkSize(look.figure.width, 'figure.width');
+  checkSize(look.figure.height, 'figure.height');
+  checkSize(look.figure.centre?.x, 'figure.centre.x');
+  checkSize(look.figure.centre?.y, 'figure.centre.y');
   for (const [name, color] of Object.entries(look.inks)) {
     if (!/^#[0-9a-f]{6}$/.test(color)) stop(`inks.${name} is "${color}", expected #rrggbb in lower case`);
   }

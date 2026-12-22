@@ -25,6 +25,7 @@ const show = ({ loudness, hertz }) => `${loudness.toFixed(1)} LKFS, ${hertz.toFi
 const measureReference = (page) => page.evaluate(async () => (await import('/tests/sound-render.js')).measureReference());
 const measureSounds = (page, sounds, options) =>
   page.evaluate(async ([list, settings]) => (await import('/tests/sound-render.js')).measureSounds(list, settings), [sounds, options]);
+const measureTypical = (page, sounds) => page.evaluate(async (list) => (await import('/tests/sound-render.js')).measureTypical(list), sounds);
 
 async function checkLevels(page) {
   const reference = await measureReference(page);
@@ -35,7 +36,7 @@ async function checkLevels(page) {
   const measured = new Map();
   for (const name of names) {
     const players = [];
-    for (const player of [0, 1]) players.push(await measureSounds(page, [{ name, details: { player, combo: 1 } }]));
+    for (const player of [0, 1]) players.push(await measureTypical(page, [{ name, details: { player, combo: 1 } }]));
     measured.set(name, players);
   }
 
