@@ -15,7 +15,7 @@ This file is an outline. Its hours become a plan once the owner has given the da
 | Code | Question | Answers |
 |---|---|---|
 | D | On which days does it run? | **D1**: Saturday 9 to Sunday 10 January 2027 (proposed: a week then remains before Prep Week for the repairs it shows). **D2**: Saturday 16 to Sunday 17 January. **D3** with your own days. |
-| V | Can you bring visitors who have never met the game? | **V1**: three pairs, one pair after the other, and one watcher who has never seen this game and reads the screen from two metres, seven people (proposed: three pairs show whether an answer to "What stood out?" repeats, and each change of pairs tries the reset of the table). Visitor 4 of `sheets/people.md` can be the watcher. **V2** with another number. Names stay with you. |
+| V | Can you bring visitors who have never met the game? | **V1**: three pairs, one pair after the other, and one watcher who has never seen this game and reads the screen from two metres, seven people (proposed: three pairs show whether an answer to "What stood out?" repeats, and each change of pairs tries the reset of the table). Visitor 4 of `sheets/people.md` can be the watcher when this game is new to them. **V2** with another number. Names stay with you. |
 | U | Where does the practice upload go? | **U1**: a draft page on itch.io that only you can open (proposed). **U2** with another place. You create the account and upload. |
 | C | Which licence does the game carry? | Your choice, after reading the policies page of globalgamejam.org. |
 | B | What stands on the table? | **B1** laptop alone, **B2** laptop with a monitor, with its size in inches |
