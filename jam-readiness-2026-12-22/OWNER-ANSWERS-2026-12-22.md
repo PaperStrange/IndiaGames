@@ -61,11 +61,25 @@ The owner, at about 03:05 UTC: "Yes, let agents look at screenshots of trending 
 
 Agents may open screenshots of the trending indie games that a look study names. A picture is looked at on its page, the study names it by that page's address, and no third-party picture enters the repository or a page.
 
-## The jam site and its name in the repository
+## The name of the online playable demo site
 
-The owner chose the jam site at 07:58 UTC in the game-jam chat. Asked by the lead whether the repository may name the site, the owner answered at 08:12 UTC: "As for your question, the naming shall go as "the Dream Of a Quantum""
+The owner, at 08:12 UTC: "the naming shall go as "the Dream Of a Quantum"", and at about 08:25 UTC: "As for the name, I want you to record as the name of our online playable demo site, not the jam site's name."
 
-In the repository the jam site is named "the Dream Of a Quantum". Its real name, its city and its address stay out of every file.
+The project's online playable demo site, which is the public display on the Pages address, is named "the Dream Of a Quantum".
+
+## The jam site
+
+The owner chose the jam site at 07:58 UTC in the game-jam chat. In the repository it is "the owner's site": its name, its city and its address stay out of every file.
+
+## Merges
+
+The owner, at about 08:25 UTC: "Yes, merge all ready pull requests from here on."
+
+The lead merges a pull request once its review reads "ready" and its checks pass.
+
+## Rehearsal 3
+
+The lead had proposed 9 and 10 January 2027. The owner, at about 08:25 UTC: "The rehearsal 3 is on the right date."
 
 ## The pick from twelve look samples
 
