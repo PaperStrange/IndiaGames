@@ -249,6 +249,6 @@ Things to note while playing each one: the seconds until your hands do something
 2. **Meanings before ideas.** At hour zero the designer lists the theme's meanings (the object, the social meaning, the technical term in graphics, code or music, the verb) before writing pitches. The awarded readings of 2026 came from the social and the technical meanings.
 3. **Booth-ready by the site's closing time.** A stranger starts, learns and restarts without help, the screen reads from two metres, and there is sound. At three of the sites above (Malta, Antwerp, Shenzhen 凉屋) people play the games at the end and then vote.
 4. **Two players at one device belongs in the starter.** A second set of keys, a second gamepad and two touch areas, added to `templates/game-starter/` and checked by its browser suite before the rehearsal that uses them.
-5. **The owner films people playing.** A short video of a real playthrough serves the entry's page, and it is the project's first human observation of a build.
+5. **The owner films people who have agreed to it.** A short video of a real playthrough serves the entry's page, and it is the project's first human observation of a build.
 6. **The browser stays the platform for this jam.** Among the entries that declare a platform, the share that declares the web grew from 15.2% to 27.6% in two years, and a browser build needs no download at a booth. Godot's growth is recorded for the engine question in `README.md`.
 7. **The site's AI rule is read before registering.**
