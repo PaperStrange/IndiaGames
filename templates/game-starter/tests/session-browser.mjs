@@ -36,19 +36,20 @@ async function saveSession(page) {
 
 // ---------- 许可文字 ----------
 // 发给玩家的文件夹里带着 build 包含的每一个 package 的许可文字，dependencies 里的全部 package 都写在里面。
-// Phaser 自己的文件里还有别的作者的代码，phaser-parts-licenses.txt 写出它们；Phaser 换成新的版本时，要再读一遍这些作者
+// Phaser 自己的文件里还有别的作者的代码，phaser-parts-licenses.txt 写出它们。这里读出那个文件里以 "Copyright (c)" 或 "@copyright" 开头的每一行，
+// 写在别的注释里的来源读不出来，所以 Phaser 换成新的版本时，要由人再读一遍它的注释
 const phaserSource = readFileSync(new URL(import.meta.resolve('phaser')), 'utf8');
-const holdersInPhaser = new Set([...phaserSource.matchAll(/copyright \(c\) (?:\d{4},? )?(.+)/gi)].map(([, holder]) => holder.trim()));
-assert.ok(holdersInPhaser.size > 0, 'the file of Phaser names other copyright holders');
+const holdersInPhaser = new Set([...phaserSource.matchAll(/(?:copyright \(c\)|@copyright)\s+(?:[\d-]+,? )?(.+)/gi)].map(([, holder]) => holder.trim()));
+assert.ok(holdersInPhaser.size > 0, 'the copyright lines in the file of Phaser are read');
 for (const folder of ['dist', 'dist-session']) {
   const readNotices = (name) => readFileSync(new URL(`../${folder}/${name}`, import.meta.url), 'utf8');
   const notices = readNotices('third-party-notices.txt');
   for (const name of Object.keys(packageInfo.dependencies)) assert.ok(notices.includes(`## ${name} - `), `${folder}: the licence text of ${name} is beside index.html`);
   const phaserParts = readNotices('phaser-parts-licenses.txt');
   assert.ok(phaserParts.startsWith(`Phaser ${packageInfo.dependencies.phaser} `), `${folder}: the parts of Phaser are those of version ${packageInfo.dependencies.phaser}`);
-  for (const holder of holdersInPhaser) assert.ok(phaserParts.includes(holder), `${folder}: the licence text of ${holder}, named in the file of Phaser, is beside index.html`);
+  for (const holder of holdersInPhaser) assert.ok(`${notices}\n${phaserParts}`.includes(holder), `${folder}: ${holder}, named by a copyright line in the file of Phaser, is in the licence texts beside index.html`);
 }
-passed(`beside both builds lie the licence texts of ${Object.keys(packageInfo.dependencies).join(', ')} and of the ${holdersInPhaser.size} other copyright holders that the file of Phaser names`);
+passed(`beside both builds lie the licence texts of ${Object.keys(packageInfo.dependencies).join(', ')}, and they name the ${holdersInPhaser.size} holders of the copyright lines in the file of Phaser`);
 
 const browser = await chromium.launch({ downloadsPath: fileURLToPath(new URL('../.scratch/session-files/', import.meta.url)) });
 try {
