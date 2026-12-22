@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { contrast, measureFigure, measureText, outlineOverlap } from './look-measures.mjs';
+import { contrast, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
 
 const BLACK = [0, 0, 0];
 const WHITE = [255, 255, 255];
@@ -58,6 +58,18 @@ test('a figure is measured by its clearest part against the ring around it', () 
   near(measureFigure(figure(WHITE, 8), ground, box), 21);
   near(measureFigure(figure(GREY, 0), ground, box), 4.69);
   assert.equal(measureFigure(ground, ground, box), 1);
+});
+
+test('a mark on a figure is measured against what it covers', () => {
+  const isInFigure = (x, y) => Math.hypot(x - 30, y - 20) <= 15;
+  const isInMark = (x, y) => Math.abs(y - 20) <= 2 && Math.abs(x - 30) <= 8;
+  const player = paint(60, 40, (x, y) => (isInFigure(x, y) ? WHITE : BLACK));
+  const marked = (ink) => paint(60, 40, (x, y) => (isInMark(x, y) ? ink : isInFigure(x, y) ? WHITE : BLACK));
+  const box = { x: 20, y: 10, width: 20, height: 20 };
+  near(measureMark(marked(BLACK), player, box), 21);
+  near(measureMark(marked(GREY), player, box), 4.48);
+  // 标记与它的玩家颜色相同，画面上看不到它
+  assert.equal(measureMark(marked(WHITE), player, box), 1);
 });
 
 test('the overlap of two outlines follows their shapes, whatever their place, and counts a hole as part of the figure', () => {

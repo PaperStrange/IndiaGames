@@ -2,7 +2,7 @@
 // 一个画面是 { width, height, data }，data 按行排列，每个像素是 RGBA 四个数。
 // box 是画面里的一个矩形 { x, y, width, height }，单位是像素，可以带小数，超出画面的部分不计。
 
-// 每一项的界限。两个对比度来自 WCAG 2.2 的 1.4.3 与 1.4.11，figureContrast 用于玩家与场地上其余的图形；
+// 每一项的界限。两个对比度来自 WCAG 2.2 的 1.4.3 与 1.4.11，figureContrast 用于玩家、场地上其余的图形与画面上的图标；
 // outlineOverlap 是团队自己的约定，没有外部来源
 export const FLOORS = { textContrast: 4.5, figureContrast: 3, outlineOverlap: 0.6 };
 
@@ -143,6 +143,20 @@ export function measureFigure(shown, hidden, box) {
   });
   const groundLevel = quantile(ascending(groundLevels), 0.5);
   return quantile(ascending(figureLevels.map((level) => contrast(level, groundLevel))), 1 - CLEAREST_SHARE);
+}
+
+// 画在另一个图形上面的标记：shown 是带着标记的画面，hidden 是同一刻没有标记的画面。
+// 返回标记里最清楚的 CLEAREST_SHARE 与它们盖住的颜色之间的对比度；画面上看不到这个标记时返回 1
+export function measureMark(shown, hidden, box) {
+  const area = clip(shown, box, 0);
+  const contrasts = [];
+  changesIn(shown, hidden, area).forEach((change, index) => {
+    if (change < SMALLEST_CHANGE) return;
+    const x = index % area.width;
+    const pixel = (area.top + (index - x) / area.width) * shown.width + area.left + x;
+    contrasts.push(contrast(luminanceAt(shown, pixel), luminanceAt(hidden, pixel)));
+  });
+  return contrasts.length === 0 ? 1 : quantile(ascending(contrasts), 1 - CLEAREST_SHARE);
 }
 
 // 两个图形的外形有多像：外框的中心放在一起，两个外形共有的面积除以合起来的面积。1 是完全相同。

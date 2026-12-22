@@ -32,6 +32,9 @@ export const PLAYER_TEXTURES = [
 // 场地上其余图形的 texture。玩家在动作冷却中再按一次动作键时，其中一个是被拒绝的标记
 export const THING_TEXTURES = ['mote', 'shade', 'refused', 'burst'];
 
+// 停在画面上的图标的 texture：生命值、静音控件的两个状态、结算画面停留时间里的圆点。两个玩家时，每个玩家平时的 texture 也是图标
+export const SIGN_TEXTURES = ['heart', 'sound-on', 'sound-off', 'wait-dot'];
+
 // 画面上写的控件名称，值是 locales.js 里的 key。
 // ACT_KEY_NAMES 是两个玩家各自的动作键。LESSON_CONTROLS 是教学里的控件：keys 按一局的玩家人数与玩家编号排列，每一项的 key 是 LESSONS 里的 control
 export const ACT_KEY_NAMES = ['keySpace', 'keyEnter'];
@@ -139,12 +142,17 @@ function performAct(index) {
 
 // listFigures() 返回此刻画在场地上的 Phaser 对象，文字不在里面：
 //   players  按玩家编号排列的玩家图形，已经出局的玩家是 null
+//   marks    画在一个玩家上面的标记，每一项是 { object, player }，player 是玩家的编号
 //   others   其余会移动或者很快消失的图形
 function listFigures() {
   const play = window.game.scene.getScene('play');
   const stillBursts = window.describeEffects().effects.filter(({ kind }) => kind === 'still burst');
-  const others = [...play.motes.getChildren(), ...play.shades.getChildren(), ...play.refusalMarks, ...stillBursts.map(({ object }) => object)];
-  return { players: play.playerSprites.map((sprite) => (sprite.visible ? sprite : null)), others: others.filter(({ visible }) => visible) };
+  const others = [...play.motes.getChildren(), ...play.shades.getChildren(), ...stillBursts.map(({ object }) => object)];
+  return {
+    players: play.playerSprites.map((sprite) => (sprite.visible ? sprite : null)),
+    marks: play.refusalMarks.map((object, player) => ({ object, player })).filter(({ object }) => object.visible),
+    others: others.filter(({ visible }) => visible),
+  };
 }
 
 const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, listFigures];
