@@ -1,14 +1,23 @@
-Phaser 4.2.1 carries code of other authors inside its own file, and index.html
-contains it. This file names these authors, and the pages, articles and people
-whose method a comment in the source files of Phaser names, with the licence that
-Phaser or the author's own project states. The last section holds the sources for
-which Phaser states no licence. Methods in general use under a common name, such
-as Bresenham's line algorithm, have no entry. The licence of Phaser itself stands
-in third-party-notices.txt; its source files name the people who wrote them.
+Phaser 4.2.1
+
+index.html contains Phaser, built from the source files of its npm package
+without src/polyfills/requestVideoFrame.js. Phaser carries code of other authors
+inside its own files. This file names Phaser, these authors, and the pages,
+articles and people whose method a comment in the source files of Phaser names,
+with the licence that Phaser or the author's own project states. The last section
+holds the sources for which Phaser states no licence. Methods in general use under
+a common name, such as Bresenham's line algorithm, have no entry. The source files
+of Phaser name the people who wrote them.
 
 
 MIT License
 ===========
+
+Phaser 4.2.1, https://github.com/phaserjs/phaser
+Copyright (c) 2026 Richard Davey, Phaser Studio Inc.
+
+webpack 5.106.2, the module loader around Phaser, https://github.com/webpack/webpack
+Copyright JS Foundation and other contributors
 
 eventemitter3 5.0.4, https://github.com/primus/eventemitter3
 Copyright (c) 2014 Arnout Kazemier
@@ -195,9 +204,6 @@ Copyright (c) Paul Bourke (use permitted)
 The blocky sampling of textures in the shaders, https://www.shadertoy.com/view/ltfXWS
 Permutator. Phaser states CC0.
 
-The polyfill of requestVideoFrameCallback, https://github.com/ThaUnknown/rvfc-polyfill
-ThaUnknown. The npm package rvfc-polyfill 1.0.8 names the licence GPL-3.0.
-
 
 Sources for which Phaser states no licence
 ==========================================
@@ -239,6 +245,9 @@ Paul Bourke, http://paulbourke.net/geometry/pointlineplane/
 
 The bridge between a hole and its polygon in earcut
 David Eberly
+
+The quick decomposition of a polygon in poly-decomp
+Bayazit
 
 The sorting of a linked list in earcut
 Simon Tatham, http://www.chiark.greenend.org.uk/~sgtatham/algorithms/listsort.html
