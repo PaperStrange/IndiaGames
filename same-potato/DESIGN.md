@@ -1,25 +1,23 @@
-# Game title
+# Same Potato
 
 The design record of this game. The fuller prompts live in `templates/game-demo/` (01 concept, 02 player journey, 03 systems, 04 art and UX); move into them when the game continues past its first playable. An unknown field stays visibly unknown.
 
-The starter's sample, Spark, is played by one person or by two at one device: each player gathers motes for their own score and loses their own lives, a player without lives leaves the field while the other plays on, and the result names the leader or a tie. State who plays this game under Brief, and fix the mode in `src/modes.js` when the game is for one or for two players only.
-
 ## Brief
 
-- Theme or brief:
-- Who it is for and why they would play:
-- Who plays (one person, or two at one device):
-- How it differs from what they could play today:
-- The distinctive experience (one sentence a stranger understands):
-- The verb (what the player's hands do every second):
-- The one strength visitors should remember (look, sound, design or use of the theme), named by the owner:
+- Theme or brief: Bubble, the practice theme of an agents' practice run. The accepted words for the theme stand nowhere on the screen.
+- Who it is for and why they would play: two people at one device who enjoy a dare. Hypothesis, no person has played.
+- Who plays (one person, or two at one device): two at one device, one key each
+- How it differs from what they could play today: unknown until a comparison is made
+- The distinctive experience (one sentence a stranger understands): Sell each other the same potato, for more money each time, until it bursts on somebody.
+- The verb (what the player's hands do every second): trade, with one press
+- The one strength visitors should remember (look, sound, design or use of the theme), named by the owner: open
 
 ## Scope
 
-- Must (a complete loop: start, play, end, restart):
-- Should:
-- Could:
-- Cut first:
+- Must (a complete loop: start, play, end, restart): the potato with its price, its hidden limit and its burst; two hands with one key each; two purses, the clock, the bell, the result and the restart; an answer in picture and sound to every press and every step of the price; the drawn key under each hand until its player's third press
+- Should: the look with one ground colour for each range of the price
+- Could: open
+- Cut first: the coins in flight
 
 ## Evidence
 
