@@ -54,6 +54,8 @@ Then:
   cd $slug && npm install && npm run check
 After every change:
   npm run check:quick
+After every change to a look:
+  npm run check:look      measures every text and both players on the canvas; -- <look id> measures another look
 For people who play while somebody watches:
   npm run build:session   writes dist-session/index.html, which opens by double click; the key 0 saves the log
 NEXT
