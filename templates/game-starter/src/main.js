@@ -6,6 +6,7 @@ import { OverScene } from './scenes/over-scene.js';
 import { PauseScene } from './scenes/pause-scene.js';
 import { PlayScene } from './scenes/play-scene.js';
 import { TitleScene } from './scenes/title-scene.js';
+import { startAudio } from './sounds.js';
 import { TUNING } from './tuning.js';
 
 // URL 开关：?lang=en|ja|zh-Hans 指定语言，?seed=7 让随机序列可以重现，?debug 显示 physics body
@@ -41,6 +42,12 @@ const game = new Phaser.Game({
   audio: { noAudio: true },
   scene: [BootScene, TitleScene, PlayScene, PauseScene, OverScene],
 });
+
+// 声音从浏览器算作用户手势的第一次输入开始，与这次输入在游戏里有没有动作无关。
+// 按键是 keydown，鼠标是 pointerdown，触摸是 pointerup 与 touchend
+for (const type of ['keydown', 'pointerdown', 'pointerup', 'touchend']) {
+  window.addEventListener(type, () => startAudio(), { capture: true });
+}
 
 // 竖着拿的触屏设备（viewport 高度大于宽度）：显示横过来的提示，并暂停正在进行的一局。
 // 设备横过来之后提示消失，因为这个提示而暂停的一局继续；玩家自己暂停的一局保持暂停

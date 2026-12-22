@@ -199,6 +199,38 @@ async function createTouch(context, page, canvasOwner = page) {
   return { fingers, tap };
 }
 
+// 通过 CDP 观察 page 的 AudioContext，在 page.goto 之前调用。
+// audio.state 是浏览器报告的 AudioContext 状态，audio.nodeCount 是到现在为止创建的 AudioNode 数量。
+// evaluate 执行 expression 时没有用户手势；Playwright 自己的 evaluate 与 waitForFunction 会被浏览器算作手势
+async function watchAudio(context, page) {
+  const devtools = await context.newCDPSession(page);
+  const audio = { state: null, nodeCount: 0 };
+  const keepState = ({ context: audioContext }) => {
+    audio.state = audioContext.contextState;
+  };
+  devtools.on('WebAudio.contextCreated', keepState);
+  devtools.on('WebAudio.contextChanged', keepState);
+  devtools.on('WebAudio.audioNodeCreated', () => {
+    audio.nodeCount += 1;
+  });
+  await devtools.send('WebAudio.enable');
+  const evaluate = async (expression) => {
+    const { result, exceptionDetails } = await devtools.send('Runtime.evaluate', { expression, userGesture: false, returnByValue: true });
+    assert.equal(exceptionDetails, undefined, `${expression}: ${exceptionDetails?.exception?.description}`);
+    return result.value;
+  };
+  return { audio, evaluate };
+}
+
+// 每 50 毫秒检查一次 condition，直到它成立
+async function waitUntil(condition, label, timeoutMilliseconds = 10000) {
+  const giveUpAt = Date.now() + timeoutMilliseconds;
+  while (!(await condition())) {
+    assert.ok(Date.now() < giveUpAt, `${label} within ${timeoutMilliseconds / 1000} seconds`);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+}
+
 // 读取一个 scene 的版面：canvas 的 CSS 尺寸，每条可见文字的 CSS 字号与 world 范围，
 // 每个可点按对象的 hit area 的 CSS 尺寸与 world 范围
 const measureLayout = (target, sceneKey) =>
@@ -700,6 +732,25 @@ try {
   passed('Space on the result screen starts the next round');
   await page.close();
 
+  // ---------- 桌面：没有用户手势的开始 ----------
+  // gamepad 的按钮调用同一个 startRound()。这里在没有手势的页面里调用它，然后按下在游戏里没有动作的 K
+  const quietContext = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+  const quietPage = await quietContext.newPage();
+  watch(quietPage, 'start without a gesture');
+  const quiet = await watchAudio(quietContext, quietPage);
+  await quietPage.goto(`${baseUrl}?seed=7&lang=en`);
+  await waitUntil(() => quiet.evaluate("Boolean(window.game?.scene.isActive('title'))"), 'the title screen shows');
+  await quiet.evaluate("void window.game.scene.getScene('title').startRound()");
+  await waitUntil(() => quiet.evaluate("window.game.scene.isActive('play')"), 'a round starts without a gesture');
+  assert.equal(await quiet.evaluate('navigator.userActivation.hasBeenActive'), false, 'the browser has counted no gesture');
+  assert.equal(quiet.audio.state, 'suspended', 'without a gesture the browser keeps the sound suspended');
+  const quietNodeCount = quiet.audio.nodeCount;
+  await quietPage.keyboard.press('KeyK');
+  await waitUntil(() => quiet.audio.state === 'running' && quiet.audio.nodeCount > quietNodeCount, 'the first key press starts the sound');
+  assert.equal(await quiet.evaluate("window.game.scene.isActive('play')"), true, 'the round goes on when the sound joins');
+  passed('a round starts without a gesture, and the first key press after that starts the sound');
+  await quietContext.close();
+
   // ---------- 桌面：两个玩家，键盘（提供 duo 时） ----------
   if (DUO_OFFERED) {
     const duoPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
@@ -1081,13 +1132,16 @@ try {
   // ---------- 手机横屏：触摸 ----------
   const touchPage = await phone.newPage();
   watch(touchPage, 'touch');
+  const { audio: touchAudio } = await watchAudio(phone, touchPage);
   await touchPage.goto(`${baseUrl}?seed=7&lang=en`);
   await waitForScene(touchPage, 'title');
   const { fingers, tap } = await createTouch(phone, touchPage);
 
   const titleMute = await readControlCenter(touchPage, 'title', 'muteControl');
+  assert.equal(touchAudio.state, 'suspended', 'the sound waits for the first tap');
   await tap(titleMute.x, titleMute.y);
   await waitForMuteTexture(touchPage, 'title', 'sound-off');
+  await waitUntil(() => touchAudio.state === 'running', 'the first tap, on the mute control, starts the audio context');
   const startedByMuteTap = await touchPage.evaluate(() => window.game.scene.getScene('title').starting);
   assert.equal(startedByMuteTap, false, 'a tap on the mute control does not start the round');
 

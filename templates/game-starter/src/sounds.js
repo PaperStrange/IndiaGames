@@ -95,18 +95,23 @@ const SOUNDS = {
   },
 };
 
-// 浏览器只允许在用户手势里启动 AudioContext，所以由标题画面的第一次输入调用。
-// 启动完成之前的再次调用等待同一次启动，乐器与音乐只创建一次
-let audioStarting;
-
-export function startAudio() {
-  audioStarting ??= createAudio();
-  return audioStarting;
+// 浏览器在玩家的第一次手势之前让 AudioContext 保持 suspended。main.js 在每一次手势里调用 startAudio。
+// AudioContext 开始运行之后，乐器与音乐只创建一次。游戏的进行不等待声音：没有手势时一局照样开始，声音随后加入
+export async function startAudio() {
+  if (isAudioRunning()) return;
+  await Tone.start();
+  if (!instruments) {
+    instruments = createInstruments();
+    startMusic();
+  }
+  playWaitingSounds();
 }
 
-async function createAudio() {
-  await Tone.start();
-  instruments = createInstruments();
+function isAudioRunning() {
+  return instruments !== undefined && Tone.getContext().state === 'running';
+}
+
+function startMusic() {
   const transport = Tone.getTransport();
   transport.bpm.value = MUSIC.bpm;
   new Tone.Sequence((time, note) => instruments.bass.triggerAttackRelease(note, '16n', time), MUSIC.bass, '16n').start(0);
@@ -114,8 +119,26 @@ async function createAudio() {
   transport.start();
 }
 
+// 启动 AudioContext 的那一次输入自己也有声音，它在启动完成的时候播放。
+// 等待时间超过 LATEST_SOUND_DELAY_MILLISECONDS 的声音已经与画面无关，不再播放
+const LATEST_SOUND_DELAY_MILLISECONDS = 500;
+let waitingSounds = [];
+
+const recentSounds = () =>
+  waitingSounds.filter(({ requestedAtMilliseconds }) => performance.now() - requestedAtMilliseconds <= LATEST_SOUND_DELAY_MILLISECONDS);
+
+function playWaitingSounds() {
+  const sounds = recentSounds();
+  waitingSounds = [];
+  for (const { name, detail } of sounds) playSound(name, detail);
+}
+
 export function playSound(name, detail) {
-  SOUNDS[name](Tone.now(), detail);
+  if (isAudioRunning()) {
+    SOUNDS[name](Tone.now(), detail);
+    return;
+  }
+  waitingSounds = [...recentSounds(), { name, detail, requestedAtMilliseconds: performance.now() }];
 }
 
 // 静音状态保存在 Tone 的 destination 上，startAudio 之前就可以读取与切换
