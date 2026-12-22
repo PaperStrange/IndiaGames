@@ -27,7 +27,6 @@ export function createRoundState(mode, tuning) {
     secondsLeft: tuning.roundSeconds,
     elapsedSeconds: 0,
     spawnSecondsLeft: tuning.shade.firstSpawnSeconds,
-    moved: false,
     finished: false,
   };
 }

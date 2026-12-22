@@ -1,0 +1,281 @@
+Phaser 4.2.1 carries code of other authors inside its own file, and index.html
+contains it. This file names these authors, and the pages, articles and people
+whose method a comment in the source files of Phaser names, with the licence that
+Phaser or the author's own project states. The last section holds the sources for
+which Phaser states no licence. Methods in general use under a common name, such
+as Bresenham's line algorithm, have no entry. The licence of Phaser itself stands
+in third-party-notices.txt; its source files name the people who wrote them.
+
+
+MIT License
+===========
+
+eventemitter3 5.0.4, https://github.com/primus/eventemitter3
+Copyright (c) 2014 Arnout Kazemier
+
+matter-js 0.20.0, https://github.com/liabru/matter-js
+Copyright (c) Liam Brummitt and contributors.
+
+matter-attractors and matter-wrap, https://github.com/liabru
+Copyright (c) 2017 Liam Brummitt
+
+matter-collision-events, https://github.com/dxu/matter-collision-events
+Copyright (c) 2017 David Xu
+
+topologicalSort in matter-js, https://github.com/mgechev/javascript-algorithms
+Copyright (c) Minko Gechev (MIT license)
+
+poly-decomp 0.3.0, https://github.com/schteppe/poly-decomp.js
+Copyright (c) 2013 Stefan Hedman
+
+rbush, https://github.com/mourner/rbush
+Copyright (c) 2016 Vladimir Agafonkin
+
+psrdnoise, https://github.com/stegu/psrdnoise
+Copyright (c) 2021 Stefan Gustavson and Ian McEwan
+
+stable 0.1.8, https://github.com/Two-Screen/stable
+Copyright (C) 2018 Angry Bytes and contributors.
+
+base64-arraybuffer, https://github.com/niklasvh/base64-arraybuffer
+Copyright (c) 2012 Niklas von Hertzen
+
+gl-matrix, https://github.com/toji/gl-matrix
+Copyright (c) 2015, Brandon Jones, Colin MacKenzie IV.
+
+line-circle-collision, https://github.com/mattdesl/line-circle-collision
+Copyright (c) 2014 Matt DesLauriers
+
+three.js, the curve classes by zz85 and the interpolations, https://github.com/mrdoob/three.js
+Copyright © 2010-2016 three.js authors
+
+jQuery, the functions extend and isPlainObject, https://github.com/jquery/jquery
+Copyright jQuery Foundation and other contributors, https://jquery.org/
+
+remove-array-items, https://github.com/mreinstein/remove-array-items
+Copyright (c) 2017 Mike Reinstein
+
+ios-inner-height, https://github.com/tylerjpeterson/ios-inner-height
+Tyler Peterson
+
+PhysicsEditorParser in Phaser, https://www.codeandweb.com/physicseditor
+Copyright 2018 CodeAndWeb GmbH
+
+Median in Phaser
+Copyright 2021 RoboWhale
+
+RotateTo, PRE_RENDER_EVENT and CompressedTextureFile in Phaser
+Copyright 2018 and 2021 Photon Storm Ltd.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+ISC License
+===========
+
+earcut, https://github.com/mapbox/earcut
+Copyright (c) 2016, Mapbox
+
+quickselect, https://github.com/mourner/quickselect
+Vladimir Agafonkin
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+
+BSD 2-Clause License
+====================
+
+simplify-js, https://github.com/mourner/simplify-js
+Copyright (c) 2017, Vladimir Agafonkin
+All rights reserved.
+
+klasse, https://github.com/mattdesl/klasse
+Matt DesLauriers
+
+vecmath, https://github.com/mattdesl/vecmath
+Matt DesLauriers
+
+Redistribution and use in source and binary forms, with or without modification, are
+permitted provided that the following conditions are met:
+
+   1. Redistributions of source code must retain the above copyright notice, this list of
+      conditions and the following disclaimer.
+
+   2. Redistributions in binary form must reproduce the above copyright notice, this list
+      of conditions and the following disclaimer in the documentation and/or other materials
+      provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY
+EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR
+TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+Licence of Gavin Kistner
+========================
+
+The conversion of SVG paths in matter-js, http://phrogz.net/js/_ReuseLicense.txt
+
+Copyright (c), Gavin Kistner (!@phrogz.net)
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+1) Redistributions of source code must retain the above copyright
+   notice verbatim, and this list of conditions and the following
+   disclaimer, either verbatim or through the inclusion of this
+   file's url.
+
+2) Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in
+   the documentation and/or other materials provided with the
+   distribution.
+
+3) You must include in the source code a description of any
+   modifications made to the code (including bugfixes).
+
+Neither the names of Gavin Kistner, Refinery Inc., Anark Inc.,
+NVIDIA Corporation, nor the names of its contributors may be used to
+endorse or promote products derived from this software without
+specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
+FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
+COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
+BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN
+ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+
+
+Other sources
+=============
+
+Vertices.isConvex in matter-js, http://paulbourke.net/geometry/polygonmesh/
+Copyright (c) Paul Bourke (use permitted)
+
+The blocky sampling of textures in the shaders, https://www.shadertoy.com/view/ltfXWS
+Permutator. Phaser states CC0.
+
+The polyfill of requestVideoFrameCallback, https://github.com/ThaUnknown/rvfc-polyfill
+ThaUnknown. The npm package rvfc-polyfill 1.0.8 names the licence GPL-3.0.
+
+
+Sources for which Phaser states no licence
+==========================================
+
+RGBToHSV and HueToComponent
+Michael Jackson, https://github.com/mjijackson
+
+The formulas of RGBToHSV and HSVToRGB
+http://en.wikipedia.org/wiki/HSL_color_space,
+https://en.wikipedia.org/wiki/HSL_and_HSV
+
+The smooth Worley noise in the shaders
+Inigo Quilez, https://iquilezles.org/articles/smoothvoronoi/
+
+SmootherStepInterpolation and the simplex noise
+Ken Perlin
+
+Math.Hash, the algorithm PCG
+https://www.pcg-random.org/
+
+RandomDataGenerator.uuid
+https://gist.github.com/1308368
+
+Geom.Triangle.CircumCircle
+https://gist.github.com/mutoo/5617691
+
+Geom.Triangle.CircumCenter
+http://bjornharrtell.github.io/jsts/doc/api/jsts_geom_Triangle.js.html
+
+Geom.Triangle.Contains
+http://www.blackpawn.com/texts/pointinpoly/
+
+Geom.Polygon.Contains
+http://www.ecse.rpi.edu/Homepages/wrf/Research/Short_Notes/pnpoly.html,
+adapted by Jonas Raoni Soares Silva
+
+Geom.Intersects.LineToLine
+Paul Bourke, http://paulbourke.net/geometry/pointlineplane/
+
+The bridge between a hole and its polygon in earcut
+David Eberly
+
+The sorting of a linked list in earcut
+Simon Tatham, http://www.chiark.greenend.org.uk/~sgtatham/algorithms/listsort.html
+
+Utils.Array.Matrix.RotateMatrix
+http://jsfiddle.net/MrPolywhirl/NH42z/
+
+Matrix4.makeRotationAxis
+http://www.gamedev.net/reference/articles/article1199.asp
+
+Quaternion.fromMat3
+Ken Shoemake, "Quaternion Calculus and Fast Animation", SIGGRAPH 1987
+
+CubicBezierInterpolation
+Adrian Cooney, https://medium.com/@adrian_cooney/bezier-interpolation-13b68563313a
+
+NineSlice, the settings of its parts
+The NineSlicePlane of Pixi
+
+The time correction of the Matter Physics World
+The paper on Time Corrected Verlet
+
+Resting contacts in the Resolver of matter-js
+Erin Catto, Game Developers Conference 2008
+
+Body._totalProperties in matter-js
+https://ecourses.ou.edu/cgi-bin/ebook.cgi?doc=&topic=st&chap_sec=07.2&page=theory,
+http://output.to/sideway/default.asp?qno=121100087
+
+Vertices.inertia in matter-js
+http://www.physicsforums.com/showthread.php?t=25293
+
+Common.chain in matter-js
+https://github.com/GoogleChrome/devtools-docs/issues/53#issuecomment-51941358
+
+Vertices.hull in matter-js
+http://geomalgorithms.com/a10-_hull-1.html
+
+Svg.pathToVertices in matter-js
+https://github.com/wout/svg.topoly.js/blob/master/svg.topoly.js

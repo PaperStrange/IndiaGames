@@ -4,6 +4,7 @@
 # <仓库根目录>/.scratch/<game-id>-<version>-<short commit>/，在那里安装依赖，
 # 运行全部检查（单元测试、build、浏览器测试），再把其中的 dist/ 复制到
 # <output-root>/development/<game-id>/<version>/，并写出 build manifest。
+# dist/ 里是 index.html 与它包含的代码的许可文字：index.html 是完整的游戏，双击就能打开。
 # 版本号取自 HEAD 中游戏的 package.json；已经存在的版本号不会被覆盖。
 # 用法: scripts/export-development.sh <game-folder> <game-id> <output-root>
 #   例: scripts/export-development.sh ./lantern-on-loan lantern-on-loan .scratch/export

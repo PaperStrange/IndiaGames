@@ -1,16 +1,21 @@
 import * as Phaser from 'phaser';
-import { PALETTE } from './art.js';
+import { PAGE_COLORS, PALETTE } from './art.js';
+import { KEY_OWNERS } from './controls.js';
 import { initI18n, onLocaleChange, t } from './i18n.js';
 import { BootScene } from './scenes/boot-scene.js';
 import { OverScene } from './scenes/over-scene.js';
 import { PauseScene } from './scenes/pause-scene.js';
 import { PlayScene } from './scenes/play-scene.js';
 import { TitleScene } from './scenes/title-scene.js';
+import { startSessionLog } from './session-log.js';
 import { startAudio } from './sounds.js';
 import { TUNING } from './tuning.js';
 
-// URL 开关：?lang=en|ja|zh-Hans 指定语言，?seed=7 让随机序列可以重现，?debug 显示 physics body
+// URL 开关：?lang=en|ja|zh-Hans 指定语言，?seed=7 让随机序列可以重现，?debug 显示 physics body，
+// ?look=<id> 换一个 look（由 art.js 读取）
 const params = new URLSearchParams(window.location.search);
+
+for (const [name, color] of Object.entries(PAGE_COLORS)) document.documentElement.style.setProperty(`--${name}`, color);
 
 const turnHint = document.getElementById('turn-hint');
 
@@ -26,7 +31,7 @@ const game = new Phaser.Game({
   parent: 'game',
   width: TUNING.view.width,
   height: TUNING.view.height,
-  backgroundColor: PALETTE.background,
+  backgroundColor: PALETTE.ground,
   // autoFocus 为 false：游戏在加载时没有 window.focus() 调用。
   // 宿主页面用 permissions policy 限制 focus-without-user-activation 时，那样的调用会成为 console error
   autoFocus: false,
@@ -40,6 +45,13 @@ const game = new Phaser.Game({
   input: { gamepad: true, activePointers: 4, mouse: { preventDefaultDown: false } },
   // 声音全部由 Tone.js 负责（见 sounds.js），Phaser 自带的 sound manager 不启动
   audio: { noAudio: true },
+  // 每次 draw call 只用一个 texture。Phaser 4.2.1 在一次 draw call 里放多个 texture 时，shader 用 == 比较插值得到的编号，
+  // 倾斜的图形与文字会缺少像素。Canvas renderer 没有这个设置
+  callbacks: {
+    postBoot: ({ renderer }) => {
+      if (renderer.type === Phaser.WEBGL) renderer.renderNodes.setMaxParallelTextureUnits(1);
+    },
+  },
   scene: [BootScene, TitleScene, PlayScene, PauseScene, OverScene],
 });
 
@@ -66,6 +78,8 @@ function followOrientation() {
 }
 // 每一个 game step 之后检查一次，也覆盖竖着拿时用键盘开始的一局
 game.events.on(Phaser.Core.Events.POST_STEP, followOrientation);
+
+if (__SESSION_BUILD__) startSessionLog(game, KEY_OWNERS, TUNING.input);
 
 // 调试与浏览器测试都通过这个实例读取 scene 与状态
 window.game = game;
