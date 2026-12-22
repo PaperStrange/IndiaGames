@@ -98,11 +98,13 @@ How each stance is built:
 
 Agent measurement, 22 December 2026, headless Chromium with software rendering, `npm run check:look -- slant house-lights`, on every screen in en, ja and zh-Hans. Each value is the lowest that was read; the outlines give the largest overlap.
 
-| Look | Texts | Player one | Player two | Things to collect | Dangers | Overlap of the outlines |
-|---|---|---|---|---|---|---|
-| Limit | 4.5 | 3 | 3 | 3 | 3 | 0.6 or less |
-| Slant | 13.39 | 9.38 | 3.37 | 10.77 | 10.77 | 0.46 |
-| House lights | 6.27 | 6.65 | 4.37 | 15.03 | 15.03 | 0.47 |
+| Look | Texts | Player one | Player two | Things to collect | Dangers | Mark of a refused dash | Hearts, sound control and other signs | Overlap of the outlines |
+|---|---|---|---|---|---|---|---|---|
+| Limit | 4.5 | 3 | 3 | 3 | 3 | 3 | 3 | 0.6 or less |
+| Slant | 13.39 | 10.05 | 3.37 | 10.77 | 10.77 | 5.29 | 10.77 | 0.46 |
+| House lights | 6.27 | 6.65 | 4.37 | 15.03 | 15.03 | 10.65 | 6.65 | 0.47 |
+
+A second check puts the players in seven chosen places and reads the least clear tenth of each outline. Its lowest value for a player, a thing to collect, a danger or the mark of a refused dash is 4.89 in Slant and 4.37 in House lights.
 
 - The lowest value of player two is read in the moment after a hit, when the starter draws a player at half opacity.
 - Whole rounds by two bots with the seeds 1, 2 and 3 end with the same scores in `plain`, in Slant and in House lights.
