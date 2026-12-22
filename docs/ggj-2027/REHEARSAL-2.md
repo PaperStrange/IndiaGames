@@ -45,7 +45,7 @@ The hours count from the start of the day, and the owner names the start through
 - **The hour of the pair stays.** Whatever is late, the pair plays at the hour they were given, on the build that the standby rule names.
 - **After a no at gate 4** the engineer builds the verb of the pitch that the owner ranked next. Gate 4 is asked again at hour 5:15, the call follows it, and the wave is left out. The owner tells visitor 3 the new hour directly after the no.
 - **After a no to the call, or with nobody at the telephone,** gate 1 reads "not tested".
-- **The clip.** Ten silent seconds of scripted play for two on the build of gate 4, as an MP4 file, with the title, the sentence and the theme absent. The lead sends it to the owner at hour 3, and the owner sends it on during the call.
+- **The clip.** Ten silent seconds of scripted play for two on the build of gate 4, as an MP4 file, with the title, the sentence and the theme absent. After `npm run build` the lead runs `node scripts/capture-play.mjs clip <game-folder> <game-folder>/dist .scratch/<game-id>-clip.mp4 --player <turns.mjs>`, where the engineer's `turns.mjs` plays the verb with both players' keys. The command lists every text on the screen during the clip, and the lead reads that list for the title, the sentence and the theme. The lead sends the clip to the owner at hour 3, and the owner sends it on during the call.
 - **The look.** The pair plays a look when the look reader passes on it: every text is read, the contrast is met, the two players have different outlines. Otherwise the pair plays the plain shapes.
 
 ### The standby rule, applied at hour 7
