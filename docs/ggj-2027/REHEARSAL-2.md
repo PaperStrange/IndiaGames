@@ -28,7 +28,7 @@ One line answers all of them, for example `T17 Z V123 G2 B1`.
 
 ## The day
 
-The hours count from the start of the day, and the owner names the start through the hour of the pair. The clock column is an example with a start at 09:00 and the pair at 17:00.
+The hours count from the start of the day, and the owner names the start through the hour of the pair. The clock column is an example in the owner's local time, with a start at 09:00 and the pair at 17:00.
 
 | Clock | Hour | What happens | What exists at its end | The owner |
 |---|---|---|---|---|

@@ -60,7 +60,7 @@ Date: ____________ Game and commit: ________________________ Screen: ___________
 
 **2. Before the audience comes.** Title screen on the large screen yes / no. Full screen yes / no. Sound heard at the back of the room yes / no. Controls within reach of two people who stand yes / no.
 
-**3. With a clock.**
+**3. With a clock.** Start the stopwatch of the phone at the opening word, press lap when the volunteers start and when the round ends, and stop it at the closing word. Fill in the table afterwards.
 
 | | Time | What happened |
 |---|---|---|
@@ -69,7 +69,7 @@ Date: ____________ Game and commit: ________________________ Screen: ___________
 | The round ended | | |
 | The owner's closing word | | |
 
-**4. The back of the room: gate 6.** Outside the spoken minute, the owner shows the three screens once more. A person who has not played stands at the back and hears R at each screen.
+**4. The back of the room: reading the screens.** Before the audience comes, or after the last demo when the screen is free, the owner shows the three screens. A person who has not played stands at the back and hears R at each screen.
 
 | Screen | Read aloud, exact words | On the screen and left out |
 |---|---|---|
@@ -77,7 +77,7 @@ Date: ____________ Game and commit: ________________________ Screen: ___________
 | Play | <br>&nbsp; | |
 | Result, with the name of the game | <br>&nbsp; | |
 
-**5. After the closing word: gate 5.** Ask two people from the audience, one after the other and out of hearing of each other: J, then N. Write the answers word for word.
+**5. After the closing word: gate 5.** Ask two people who met the game for the first time in this demo, one after the other and out of hearing of each other: J, then N. Write the answers word for word.
 
 | Label | J: what stood out | N: the name of the game |
 |---|---|---|
@@ -93,4 +93,4 @@ Date: ____________ Game and commit: ________________________ Screen: ___________
 | J | What stood out? | 您印象最深的是什么？ | 印象に残ったことは何ですか。 |
 | N | What was the game called? | 这个游戏叫什么名字？ | ゲームの名前は何でしたか。 |
 
-The results of gates 5 and 6 stand in the table of the booth page. Where the site has a demo and no booth, the owner writes them here: gate 5 ____________ gate 6 ____________
+The results of gates 5 and 6 stand in the table of the booth page. Where the site has a demo and no booth, the owner writes gate 5 here: ____________ Gate 6 needs visitors who start, learn and restart at a table; without them it reads "not tested".
