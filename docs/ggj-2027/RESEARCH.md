@@ -27,7 +27,7 @@ globalgamejam.org refuses automated requests from this environment. Facts about 
 | Site schedule | 48 hours from 17:00 on the opening day. Recommended: development until 15:00 on the last day, presentations afterwards. The Antwerp site announces the theme on Friday at 18:00 and stops development on Sunday at 17:00. | Wikipedia; Antwerp site page |
 | Diversifiers | Optional extra constraints. A team may select up to four when submitting. | TechRadar, quoting the GGJ site |
 | Upload | Games go to globalgamejam.org. In 2026, 61.0% of entries carried a downloadable build, 23.0% a source archive and 15.9% a video. | GGJ Next deck; dataset |
-| Licence | Creative Commons Attribution-NonCommercial-ShareAlike 3.0. Creators keep ownership, and GGJ may use any game in its promotion. | Wikipedia |
+| Licence | Since 2026 the team chooses the licence of its game and grants GGJ a perpetual right to host it. Creators keep ownership. Owner to confirm. | Search summaries of the GGJ policies page and the GGJ news page on licence terms, 22 December 2026 |
 | Size in 2026 | 39,197 registered jammers, 824 sites, 94 countries, 9,874 games. | Press release |
 | Site list | The map of sites is on globalgamejam.org. A web search on 14 December 2026 showed 2027 sites in Shenzhen (企鹅岛站), Hong Kong and Macau, and 2026 sites under the name "GGJ China 2026 × CiGA" in Shanghai and Beijing with a CiGA online site. These lines come from search summaries of pages an agent cannot open: owner to confirm. | Web search |
 
@@ -247,8 +247,8 @@ Things to note while playing each one: the seconds until your hands do something
 
 1. **Four questions for every pitch.** The sentence a visitor at the booth hears. What a bystander sees in the opening ten seconds. The second meaning of the theme that the rule is built on. Who plays: one person, or two at one device. `game-designer` answers them for each pitch.
 2. **Meanings before ideas.** At hour zero the designer lists the theme's meanings (the object, the social meaning, the technical term in graphics, code or music, the verb) before writing pitches. The awarded readings of 2026 came from the social and the technical meanings.
-3. **Booth-ready by the site's closing time.** A stranger starts, learns and restarts without help, the screen reads from two metres, and there is sound. The showcase is where site awards are decided.
+3. **Booth-ready by the site's closing time.** A stranger starts, learns and restarts without help, the screen reads from two metres, and there is sound. At three of the sites above (Malta, Antwerp, Shenzhen 凉屋) people play the games at the end and then vote.
 4. **Two players at one device belongs in the starter.** A second set of keys, a second gamepad and two touch areas, added to `templates/game-starter/` and checked by its browser suite before the rehearsal that uses them.
-5. **The owner films people playing.** A short video of a real playthrough serves the entry's page, and it is the project's first human observation of a build.
-6. **The browser stays the platform for this jam.** Web entries grew from 15.2% to 27.6% of declared platforms in two years, and a browser build needs no download at a booth. Godot's growth is recorded for the engine question in `README.md`.
+5. **The owner films people who have agreed to it.** A short video of a real playthrough serves the entry's page, and it is the project's first human observation of a build.
+6. **The browser stays the platform for this jam.** Among the entries that declare a platform, the share that declares the web grew from 15.2% to 27.6% in two years, and a browser build needs no download at a booth. Godot's growth is recorded for the engine question in `README.md`.
 7. **The site's AI rule is read before registering.**
