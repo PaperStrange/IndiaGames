@@ -40,6 +40,9 @@ const START_X_FRACTIONS = { 1: [0.5], 2: [0.3, 0.7] };
 const DUO_HUD_LEFT_X = [24, 836];
 const OUT_HUD_ALPHA = 0.35;
 
+// 碰撞用的圆在图形的中央，图形四周的描边不参加碰撞
+const centreCircle = (image, radius) => image.body.setCircle(radius, image.width / 2 - radius, image.height / 2 - radius);
+
 // 样例游戏：收集 mote，用 dash 撞碎 shade，坚持到时间结束。
 // 换成新游戏时，替换这个文件里的规则；输入、HUD、结算的写法可以沿用。
 // 每一件事的声音与画面写在 src/events.js 里，这里用 happen 说明发生了什么。
@@ -238,6 +241,7 @@ export class PlayScene extends Phaser.Scene {
 
     this.updateGround({
       players: this.playerSprites.map(({ x, y }, index) => ({ x, y, isIn: isIn(this.state.players[index]) })),
+      things: [...this.motes.getChildren(), ...this.shades.getChildren()].map(({ x, y }) => ({ x, y })),
       secondsLeft: this.state.secondsLeft,
       reducedMotion: this.reducedMotion,
     });
@@ -286,7 +290,7 @@ export class PlayScene extends Phaser.Scene {
       Phaser.Math.RND.between(margin, height - margin),
       'mote',
     );
-    mote.body.setCircle(TUNING.mote.radius);
+    centreCircle(mote, TUNING.mote.radius);
   }
 
   // shade 从 world 的四条边之一出现
@@ -297,7 +301,7 @@ export class PlayScene extends Phaser.Scene {
     const x = side === 0 ? radius : side === 1 ? width - radius : Phaser.Math.RND.between(radius, width - radius);
     const y = side === 2 ? radius : side === 3 ? height - radius : Phaser.Math.RND.between(radius, height - radius);
     const shade = this.shades.create(x, y, 'shade');
-    shade.body.setCircle(radius);
+    centreCircle(shade, radius);
   }
 
   collectMote(index, mote) {

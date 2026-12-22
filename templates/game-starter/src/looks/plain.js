@@ -62,6 +62,7 @@ export const plain = {
 
   roles: {
     ground: 'night',
+    edge: 'night',
     mote: 'blue',
     shade: 'violet',
     shadeEye: 'night',

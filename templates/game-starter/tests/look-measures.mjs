@@ -2,8 +2,9 @@
 // 一个画面是 { width, height, data }，data 按行排列，每个像素是 RGBA 四个数。
 // box 是画面里的一个矩形 { x, y, width, height }，单位是像素，可以带小数，超出画面的部分不计。
 
-// 每一项的界限。两个对比度来自 WCAG 2.2 的 1.4.3 与 1.4.11；outlineOverlap 是团队自己的约定，没有外部来源
-export const FLOORS = { textContrast: 4.5, playerContrast: 3, outlineOverlap: 0.6 };
+// 每一项的界限。两个对比度来自 WCAG 2.2 的 1.4.3 与 1.4.11，figureContrast 用于玩家与场地上其余的图形；
+// outlineOverlap 是团队自己的约定，没有外部来源
+export const FLOORS = { textContrast: 4.5, figureContrast: 3, outlineOverlap: 0.6 };
 
 // 两个画面在一个像素上的差距到这么多，就算这个像素属于被改变的对象；小于它的是取整的误差
 const SMALLEST_CHANGE = 8;
@@ -11,13 +12,14 @@ const SMALLEST_CHANGE = 8;
 const TEXT_GROUND_REACH = 6;
 // 至少改变了这个比例的像素是笔画的内部，其余的是笔画边缘的过渡色
 const STROKE_COVERAGE = 0.9;
-// 底色有几种颜色时，取对比度最低的那一部分；这个比例以下的零星像素不计。
-// 得分这样的文字出现在事件发生的位置，可能盖住 HUD 的一个标记，它只要求一半的底色
-const IGNORED_GROUND_SHARE = { placed: 0.05, passing: 0.5 };
-// 玩家四周的底色取轮廓外面的一圈，从 near 到 far 个像素
-const PLAYER_GROUND_RING = { near: 3, far: 10 };
-// 玩家图形最清楚的这一部分决定它能不能从底色里分出来
+// 底色有几种颜色时，取对比度最低的那一部分；这个比例以下的零星像素不计
+const IGNORED_GROUND_SHARE = 0.05;
+// 图形四周的底色取轮廓外面的一圈，从 near 到 far 个像素
+const FIGURE_GROUND_RING = { near: 3, far: 10 };
+// 图形最清楚的这一部分决定它能不能从底色里分出来
 const CLEAREST_SHARE = 0.15;
+// 一次测量最多用到对象的外框四周这么多像素
+export const LARGEST_REACH = Math.max(TEXT_GROUND_REACH, FIGURE_GROUND_RING.far + 2);
 
 const toLinear = (value) => (value <= 0.04045 * 255 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4);
 
@@ -72,8 +74,8 @@ function grow(mask, { width, height }, reach) {
 }
 
 // shown 是平常的画面，recoloured 是同一刻把文字换成另一种颜色的画面：改变了的像素就是笔画，底板与背景都没有变。
-// kind 是 IGNORED_GROUND_SHARE 的一项。返回笔画与它四周底色的对比度；画面上看不到这段文字时返回 null
-export function measureText(shown, recoloured, box, kind) {
+// 返回笔画与它四周底色的对比度；画面上看不到这段文字时返回 null
+export function measureText(shown, recoloured, box) {
   const area = clip(shown, box, TEXT_GROUND_REACH);
   const changes = changesIn(shown, recoloured, area);
   const largestChange = changes.reduce((largest, change) => Math.max(largest, change), 0);
@@ -90,7 +92,7 @@ export function measureText(shown, recoloured, box, kind) {
   });
   if (groundLevels.length === 0) throw new Error('a text has no ground around its strokes');
   const strokeLevel = quantile(ascending(strokeLevels), 0.5);
-  return quantile(ascending(groundLevels.map((level) => contrast(strokeLevel, level))), IGNORED_GROUND_SHARE[kind]);
+  return quantile(ascending(groundLevels.map((level) => contrast(strokeLevel, level))), IGNORED_GROUND_SHARE);
 }
 
 // 一个图形的外形：从四周向内填充，没有填到的像素都属于这个图形，它里面的空处也算在内。
@@ -122,15 +124,15 @@ export function outlineOf(mask, { width, height }) {
   return outside.map((isOutside) => 1 - isOutside);
 }
 
-// shown 是平常的画面，hidden 是同一刻没有玩家图形的画面，改变了的像素就是玩家的图形。
-// 返回图形里最清楚的 CLEAREST_SHARE 达到的对比度，底色是图形外面一圈的中位数；画面上看不到玩家时返回 1
-export function measurePlayer(shown, hidden, box) {
-  const area = clip(shown, box, PLAYER_GROUND_RING.far + 2);
+// shown 是只有一个图形的画面，hidden 是同一刻没有这个图形的画面，改变了的像素就是这个图形。
+// 返回图形里最清楚的 CLEAREST_SHARE 达到的对比度，底色是图形外面一圈的中位数；画面上看不到这个图形时返回 1
+export function measureFigure(shown, hidden, box) {
+  const area = clip(shown, box, FIGURE_GROUND_RING.far + 2);
   const mask = changesIn(shown, hidden, area).map((change) => (change >= SMALLEST_CHANGE ? 1 : 0));
   if (!mask.includes(1)) return 1;
   const outline = outlineOf(mask, area);
-  const nearby = grow(outline, area, PLAYER_GROUND_RING.near);
-  const around = grow(outline, area, PLAYER_GROUND_RING.far);
+  const nearby = grow(outline, area, FIGURE_GROUND_RING.near);
+  const around = grow(outline, area, FIGURE_GROUND_RING.far);
   const figureLevels = [];
   const groundLevels = [];
   outline.forEach((isInside, index) => {

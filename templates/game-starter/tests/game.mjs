@@ -29,6 +29,9 @@ export const PLAYER_TEXTURES = [
   { usual: 'player-two', cooling: 'player-two-cooling', acting: 'player-two-dash' },
 ];
 
+// 场地上其余图形的 texture。玩家在动作冷却中再按一次动作键时，其中一个是被拒绝的标记
+export const THING_TEXTURES = ['mote', 'shade', 'refused', 'burst'];
+
 // 画面上写的控件名称，值是 locales.js 里的 key。
 // ACT_KEY_NAMES 是两个玩家各自的动作键。LESSON_CONTROLS 是教学里的控件：keys 按一局的玩家人数与玩家编号排列，每一项的 key 是 LESSONS 里的 control
 export const ACT_KEY_NAMES = ['keySpace', 'keyEnter'];

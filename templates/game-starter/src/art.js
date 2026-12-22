@@ -28,6 +28,9 @@ export const PLAYER_FIGURE = look.figure;
 // 在 844×390 的横屏手机上 canvas 缩放到 0.54 倍：smallestText 显示为 15 CSS 像素，touchTarget 显示为 47 CSS 像素。
 export const SIZES = { smallestText: 28, touchTarget: 88, playerMark: 36 };
 
+// mote、shade、refused 与 burst 四周描边的宽度，单位是 world 像素，颜色是 role edge
+const EDGE_WIDTH = 4;
+
 const FONT_FAMILY = "system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif";
 const BUTTON_PADDING = { x: 28, y: 18 };
 
@@ -82,19 +85,29 @@ export function createTextures(scene) {
   createPlayerTextures(scene);
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
 
+  // 菱形的边是斜的：边向外移动 EDGE_WIDTH 时，顶点向外移动它的 √2 倍
   const moteRadius = TUNING.mote.radius;
-  graphics.fillStyle(PALETTE.mote);
-  graphics.fillTriangle(moteRadius, 0, moteRadius * 2, moteRadius, 0, moteRadius);
-  graphics.fillTriangle(moteRadius, moteRadius * 2, moteRadius * 2, moteRadius, 0, moteRadius);
-  graphics.generateTexture('mote', moteRadius * 2, moteRadius * 2);
+  const moteEdgeRadius = moteRadius + EDGE_WIDTH * Math.SQRT2;
+  const moteCentre = Math.ceil(moteEdgeRadius);
+  const fillDiamond = (color, radius) => {
+    graphics.fillStyle(color);
+    for (const tip of [-radius, radius]) {
+      graphics.fillTriangle(moteCentre, moteCentre + tip, moteCentre + radius, moteCentre, moteCentre - radius, moteCentre);
+    }
+  };
+  fillDiamond(PALETTE.edge, moteEdgeRadius);
+  fillDiamond(PALETTE.mote, moteRadius);
+  graphics.generateTexture('mote', moteCentre * 2, moteCentre * 2);
   graphics.clear();
 
   const shadeRadius = TUNING.shade.radius;
-  graphics.fillStyle(PALETTE.shade).fillRoundedRect(0, 0, shadeRadius * 2, shadeRadius * 2, 6);
+  const shadeCornerRadius = 6;
+  const shadeSize = (shadeRadius + EDGE_WIDTH) * 2;
+  graphics.fillStyle(PALETTE.edge).fillRoundedRect(0, 0, shadeSize, shadeSize, shadeCornerRadius + EDGE_WIDTH);
+  graphics.fillStyle(PALETTE.shade).fillRoundedRect(EDGE_WIDTH, EDGE_WIDTH, shadeRadius * 2, shadeRadius * 2, shadeCornerRadius);
   graphics.fillStyle(PALETTE.shadeEye);
-  graphics.fillCircle(shadeRadius * 0.6, shadeRadius * 0.8, 3.5);
-  graphics.fillCircle(shadeRadius * 1.4, shadeRadius * 0.8, 3.5);
-  graphics.generateTexture('shade', shadeRadius * 2, shadeRadius * 2);
+  for (const eyeX of [shadeRadius * 0.6, shadeRadius * 1.4]) graphics.fillCircle(EDGE_WIDTH + eyeX, EDGE_WIDTH + shadeRadius * 0.8, 3.5);
+  graphics.generateTexture('shade', shadeSize, shadeSize);
   graphics.clear();
 
   graphics.fillStyle(PALETTE.spark).fillCircle(4, 4, 4);
@@ -133,25 +146,33 @@ export function createTextures(scene) {
   graphics.clear();
 
   // 'refused' 显示在玩家身上，表示这次 dash 被拒绝：一个圆环，里面一条横线
-  const refusedRadius = 30;
-  graphics.lineStyle(5, PALETTE.control).strokeCircle(refusedRadius, refusedRadius, refusedRadius - 2.5);
-  graphics.lineBetween(refusedRadius - 14, refusedRadius, refusedRadius + 14, refusedRadius);
-  graphics.generateTexture('refused', refusedRadius * 2, refusedRadius * 2);
+  // growth 是这一层向外扩大的宽度：描边一层是 EDGE_WIDTH，图形自己是 0
+  const refusedCentre = 30 + EDGE_WIDTH;
+  const drawRefused = (color, growth) => {
+    graphics.lineStyle(5 + growth * 2, color).strokeCircle(refusedCentre, refusedCentre, 27.5);
+    graphics.lineBetween(refusedCentre - 14 - growth, refusedCentre, refusedCentre + 14 + growth, refusedCentre);
+  };
+  drawRefused(PALETTE.edge, EDGE_WIDTH);
+  drawRefused(PALETTE.control, 0);
+  graphics.generateTexture('refused', refusedCentre * 2, refusedCentre * 2);
   graphics.clear();
 
   // 'burst' 在玩家要求减少动态效果时代替粒子：八条从中心向外的短线
-  const burstRadius = 24;
-  graphics.lineStyle(4, PALETTE.spark);
-  for (let ray = 0; ray < 8; ray += 1) {
-    const angle = (ray * Math.PI) / 4;
-    graphics.lineBetween(
-      burstRadius + Math.cos(angle) * 8,
-      burstRadius + Math.sin(angle) * 8,
-      burstRadius + Math.cos(angle) * 22,
-      burstRadius + Math.sin(angle) * 22,
-    );
-  }
-  graphics.generateTexture('burst', burstRadius * 2, burstRadius * 2);
+  const burstCentre = 24 + EDGE_WIDTH;
+  const drawRays = (color, growth) => {
+    graphics.lineStyle(4 + growth * 2, color);
+    for (let ray = 0; ray < 8; ray += 1) {
+      const angle = (ray * Math.PI) / 4;
+      const [inner, outer] = [8 - growth, 22 + growth].map((distance) => ({
+        x: burstCentre + Math.cos(angle) * distance,
+        y: burstCentre + Math.sin(angle) * distance,
+      }));
+      graphics.lineBetween(inner.x, inner.y, outer.x, outer.y);
+    }
+  };
+  drawRays(PALETTE.edge, EDGE_WIDTH);
+  drawRays(PALETTE.spark, 0);
+  graphics.generateTexture('burst', burstCentre * 2, burstCentre * 2);
 
   graphics.destroy();
 }

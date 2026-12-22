@@ -4,7 +4,8 @@ import { prefersReducedMotion } from './motion.js';
 import { playSound } from './sounds.js';
 
 // 事件的画面。每种 effect 都有两个样子：平时的样子，以及玩家要求减少动态效果时静止的样子
-const EFFECT_DEPTH = 10;
+// 经过 HUD 的文字从 HUD 的下面经过，时间与分数始终看得见
+const EFFECT_DEPTH = 9;
 const STILL_BURST_MILLISECONDS = 350;
 // 粒子是这么多个的时候，代替它们的静止图形是原来的大小；粒子越多，图形越大
 const STILL_BURST_COUNT = 8;
