@@ -8,6 +8,8 @@ const EFFECT_DEPTH = 10;
 const COIN_SPACING = 26;
 const COIN_START_GAP_MILLISECONDS = 15;
 const STILL_COINS_MILLISECONDS = 600;
+// 数学的减号 U+2212，它与加号一样宽
+const MINUS = '\u2212';
 
 // 一件事发生了：播放它的声音，显示它的全部画面。id 是 src/events.js 里 EVENTS 的一项。
 // details 是这一次的情况，每种声音与 effect 从里面读取自己需要的部分：
@@ -19,6 +21,7 @@ const STILL_COINS_MILLISECONDS = 600;
 //   figure    potato 的 image，scale 是它现在应有的大小
 //   hand      按键的玩家的手，toward 是它伸出去的方向：1 向右，-1 向左
 //   paid      付出的 coin，from 与 to 是付款与收款的两个钱包的位置
+//   giver     付款的钱包旁边的 text，receiver 是收款的钱包旁边的 text
 //   mark      玩家手上的标记，一个 image
 //   buttons   { 选项: 按钮 }，chosen 是选中的选项
 //   data      交给下一个 scene 的数据
@@ -39,6 +42,13 @@ export function addShreds(scene) {
       emitting: false,
     })
     .setDepth(EFFECT_DEPTH);
+}
+
+// object 从现在起显示 milliseconds 毫秒。它已经显示着的时候，时间重新开始计算
+function showForAWhile(scene, object, milliseconds) {
+  object.setVisible(true);
+  object.getData('hideTimer')?.remove();
+  object.setData('hideTimer', scene.time.delayedCall(milliseconds, () => object.setVisible(false)));
 }
 
 // 减少动态效果时这几种 effect 没有画面，所以使用它们的事件同时有别的 effect。单元测试检查这一点
@@ -88,6 +98,13 @@ export const EFFECTS = {
     }
   },
 
+  // 两个钱包旁边写出这一次成交移动的 coin，付款的一侧是减号，收款的一侧是加号。两种样子都是静止的
+  amounts(scene, { milliseconds }, { paid, giver, receiver }) {
+    giver.setText(`${MINUS}${paid}`);
+    receiver.setText(`+${paid}`);
+    for (const text of [giver, receiver]) showForAWhile(scene, text, milliseconds);
+  },
+
   // 碎片从 potato 爆开的位置散开
   shreds(scene, { count }, { x, y }) {
     if (!prefersReducedMotion()) scene.shreds.explode(count, x, y);
@@ -105,9 +122,7 @@ export const EFFECTS = {
 
   // 玩家手上的标记显示片刻，出现时从大变小；减少动态效果时，它保持原来的大小
   mark(scene, { milliseconds }, { mark }) {
-    mark.setVisible(true);
-    mark.getData('hideTimer')?.remove();
-    mark.setData('hideTimer', scene.time.delayedCall(milliseconds, () => mark.setVisible(false)));
+    showForAWhile(scene, mark, milliseconds);
     if (prefersReducedMotion()) return;
     scene.tweens.killTweensOf(mark);
     scene.tweens.add({ targets: mark, scale: { from: 1.4, to: 1 }, duration: 120 });
@@ -115,9 +130,7 @@ export const EFFECTS = {
 
   // 一段文字在它自己的位置显示片刻，然后隐藏
   notice(scene, { milliseconds }, { notice, words }) {
-    notice.setText(words).setVisible(true);
-    notice.getData('hideTimer')?.remove();
-    notice.setData('hideTimer', scene.time.delayedCall(milliseconds, () => notice.setVisible(false)));
+    showForAWhile(scene, notice.setText(words), milliseconds);
   },
 
   // 选中的按钮换成选中的样子，其余的换成平时的样子

@@ -17,6 +17,11 @@ const PRICE_TEXT_SIZE = 144;
 // 每个玩家的钱包：标记的位置，数字在它的右边。玩家 2 的钱包结束在静音控件的左边
 const PURSE_X = [44, 880];
 const PURSE_Y = 48;
+// 成交的金额写在钱包朝向时钟的那一侧：玩家 1 的从 x 开始，玩家 2 的在 x 结束。
+// 它在飞过这一行的 coin 上面
+const AMOUNT_PLACES = [{ x: 214, originX: 0 }, { x: 846, originX: 1 }];
+const AMOUNT_TEXT_SIZE = 40;
+const AMOUNT_DEPTH = HUD_DEPTH + 1;
 
 // 一局：potato 在两只手之间来回，价格自己上涨，超过看不见的上限时爆开。
 // 规则在 src/rules.js，每一件事的声音与画面写在 src/events.js，这里用 happen 说明发生了什么。
@@ -64,6 +69,10 @@ export class PlayScene extends Phaser.Scene {
       addPlayerMark(this, x, PURSE_Y, index).setDepth(HUD_DEPTH);
       return addText(this, x + 32, PURSE_Y, '', 48, 'hud').setOrigin(0, 0.5).setDepth(HUD_DEPTH);
     });
+
+    this.amountTexts = AMOUNT_PLACES.map(({ x, originX }) =>
+      addText(this, x, PURSE_Y, '', AMOUNT_TEXT_SIZE, 'hud').setOrigin(originX, 0.5).setDepth(AMOUNT_DEPTH).setVisible(false),
+    );
 
     // 触屏设备没有 P 键与 M 键，用这两个控件暂停与静音
     const { x, y } = CONTROL_POSITIONS.pause;
@@ -119,7 +128,8 @@ export class PlayScene extends Phaser.Scene {
     } else {
       const buyer = round.potato.holder;
       const purses = { from: this.purseTexts[buyer].getCenter(), to: this.purseTexts[1 - buyer].getCenter() };
-      happen(this, outcome, { ...this.potatoDetails(index), ...hand, ...purses, paid });
+      const amounts = { giver: this.amountTexts[buyer], receiver: this.amountTexts[1 - buyer] };
+      happen(this, outcome, { ...this.potatoDetails(index), ...hand, ...purses, ...amounts, paid });
       if (round.endReason !== null) this.finish(round.endReason);
     }
     this.refresh();

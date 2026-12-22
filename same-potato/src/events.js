@@ -8,6 +8,7 @@
 const TRADE_EFFECTS = {
   slap: { milliseconds: 70, reach: 36 },
   coins: { milliseconds: 350, most: 10, coinsEach: 20 },
+  amounts: { milliseconds: 1000 },
   swell: { milliseconds: 160 },
 };
 
