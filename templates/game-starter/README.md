@@ -10,11 +10,17 @@ Start a game on a branch named after it with `scripts/new-game.sh <slug>`, then 
 npm install
 npm run dev            # http://127.0.0.1:8200/ with live reload
 npm test               # unit tests: rules, bots, lessons, events, looks, locales and language setup
-npm run build          # writes dist/
-npm run test:browser   # plays the build in Chromium with real key, mouse and touch events
-npm run check          # unit tests, build and browser suite, in that order
+npm run build          # writes dist/index.html, the whole game in one file
+npm run build:session  # writes dist-session/index.html, the file for a session with people
+npm run test:browser   # plays both builds in Chromium with real key, mouse and touch events
+npm run check          # unit tests, both builds and the browser suites, in that order
 npm run check:quick    # unit tests, build and one round by two bots in stepped time
+npm run read:session -- <session-*.json>   # prints the measures of a saved session
 ```
+
+**One file**: `dist/index.html` holds the whole game. It opens by double click, without a server, and the same file goes to itch.io or a jam site. The licence texts of the code inside it lie beside it: `third-party-notices.txt`, written by the build, and the two files of `public/` for Vite and for eventemitter3, which Phaser carries inside its own file. Pass the folder on as a whole.
+
+**A session with people**: `dist-session/index.html` is the same game with two changes. Its title screen leaves out every sentence that explains the game (the text inside the `__SESSION_BUILD__` condition of `title-scene.js`), so the players say themselves what they see. It also keeps a log in memory: which screen shows, every key, finger and gamepad press, page errors, and gaps between two frames above 50 ms. The key 0 saves the log as `session-<time>.json` in the browser's download folder, on any screen and as often as wanted, and also after an error has stopped the game. The name of the file shows at the lower left for four seconds. Closing or reloading the page clears the log, so press 0 before that. `npm run read:session` prints the measures M1 to M6, M11 and M12 of `docs/ggj-2027/REHEARSAL-2.md` and the page errors: the seconds to the first round, to each player's first steering and first action, the actions per round, the first full round, the time on the result screen and the input that ended it, the restarts, the frame gaps and the most keys held at once.
 
 `npm run check:quick` is the check to run after every change. Two bots (`src/bots.js`) play a whole round with real keys while the check moves the game forward 1/60 second at a time, so a round takes seconds and its scores stay the same however busy the machine is. It stops when a round cannot start, pause, resume, end or start again, when a player's keys do nothing while the other player holds theirs, when both action keys at the same moment raise an error, and on any page error. `npm run check:quick -- 1 2 3` plays the seeds 1, 2 and 3 and prints their scores; a change that leaves the rules alone leaves the scores alone. Several checkouts can run it at once; one folder holds one build at a time.
 
@@ -40,7 +46,8 @@ Each file has one owning role, so several agents can work at the same time.
 | `src/events.js` | What happens in the game, each event with its sound and its effects | gameplay-engineer |
 | `src/feel.js` | `happen(scene, id, details)`, and how each effect looks, in motion and at rest | gameplay-engineer |
 | `src/look.js` | What a look has to give, checked at the start, and which look the game uses | gameplay-engineer |
-| `src/main.js`, `src/i18n.js`, `vite.config.js`, the rest of `tests/` | Game setup, language setup, build, tests | gameplay-engineer |
+| `src/session-log.js`, `tests/session-measures.mjs` | The log of a session with people, and how its measures are calculated. A new game keeps both as they are | gameplay-engineer |
+| `src/main.js`, `src/i18n.js`, `vite.config.js`, `public/`, the rest of `tests/` | Game setup, language setup, build, licence texts, tests | gameplay-engineer |
 | `src/looks/*.js` | One file per look: every colour, the text styles, the two players, the ground of each screen. `index.js` lists them and names the look of the game | game-artist |
 | `src/art.js` | Texts, buttons and marks in the colours of the look, smallest sizes, every other texture | game-artist |
 | `src/sounds.js` | Instruments, sound effects, music, the mute state | audio-designer |
@@ -80,7 +87,7 @@ In two-player mode the keys are read by their physical position (`KeyboardEvent.
 - **Reduced motion**: when the player's system asks for reduced motion (`prefers-reduced-motion`, read in `src/motion.js`), the blinking prompts stand still, a still burst image takes the place of the particles, a score number and the "-1" of a lost life appear at rest above their event, a dash shows the `player-dash` texture at the player's usual size, the camera shake and flash are off, and the three dots of the result screen stand still. The outline of the cooldown, the mark of a refused dash and the dim side of a player who is out are still forms in every setting.
 - **Sizes**: the world is 1280 x 720 world px and scales to fit the window. `SIZES` in `src/art.js` gives the smallest text (28 world px) and the smallest touch target (88 world px). On an 844 x 390 landscape phone these are 15.2 and 47.7 CSS px.
 - **Languages**: each language uses only its own text (`fallbackLng: false`), and `t()` in `src/i18n.js` throws when a key is missing in the active language.
-- **Tests** read the running game through `window.game`, the Phaser game instance. `tests/browser.mjs` drives the build with real keyboard, mouse and touch events: a full round by keyboard in each mode, the game inside a plain and a sandboxed frame in each mode, reduced motion for both players, sizes on a landscape phone in three languages and two modes, touch play from the first tap to the next round, two simultaneous touches, and the turn hint. Its waits follow the game, so that they hold on a busy machine: the end of a round follows the round clock, and the answer to an input may take 600 game frames (`FRAME_LIMIT`).
+- **Tests** read the running game through `window.game`, the Phaser game instance. `tests/quick.mjs` and `tests/session-browser.mjs` open the built files from their `file://` address; `tests/browser.mjs` drives the build from a local server with real keyboard, mouse and touch events: a full round by keyboard in each mode, the game inside a plain and a sandboxed frame in each mode, reduced motion for both players, sizes on a landscape phone in three languages and two modes, touch play from the first tap to the next round, two simultaneous touches, and the turn hint. Its waits follow the game, so that they hold on a busy machine: the end of a round follows the round clock, and the answer to an input may take 600 game frames (`FRAME_LIMIT`).
 
 ## The sample game
 
@@ -88,8 +95,9 @@ Spark: gather motes, dash through shades, last thirty seconds, alone or with a s
 
 ## What has been checked
 
-By an agent on 2026-12-22, as automated demo QA in headless Chromium: 40 unit tests pass, the build succeeds, and 65 browser checks pass with no page error, console error or failed request.
+By an agent on 2026-12-22, as automated demo QA in headless Chromium: 46 unit tests pass, both builds succeed, and 65 browser checks and 7 session checks pass with no page error, console error or failed request beyond the one error that a session check raises on purpose.
 
+- **One file and the session log**: both builds open from their `file://` address. The public one plays a round for two from start to restart with sound, and the key 0 does nothing there. The session build shows no tagline in en, ja and zh-Hans. Its log agrees with the presses of the check: the actions of each player, how the round ended, the key that started the next round, and six keys held at once. A round started by two fingers is in the log with the place of each finger. After an error inside a game step has stopped the game, the key 0 still saves the log, and the log names the error.
 - **Dashes at the same moment**: Space and Enter pressed together eight times, and two dashes inside one game step three times; the round goes on each time with no sound error.
 - **Refused dash**: a dash pressed during the cooldown shows the outline and the mark on the player who pressed, and that player looks as usual again after the cooldown, for player 1 and player 2 and with reduced motion. Each refused press in a quick row creates the two oscillators of its sound.
 - **Start and sound**: a round starts without a user gesture, and the first key press after that starts the audio.

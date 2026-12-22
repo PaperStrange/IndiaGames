@@ -38,6 +38,13 @@ export const DUO_KEYS = [
   { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight', dash: 'Enter' },
 ];
 
+// 每个键属于哪个玩家，session log 用它读懂一次游玩：KEY_OWNERS[一局的玩家人数][玩家编号] 是 { steer: [code], act: [code] }
+const ownKeys = ({ up, left, down, right, dash }) => ({ steer: [up, left, down, right], act: [dash] });
+export const KEY_OWNERS = {
+  1: [{ steer: DUO_KEYS.flatMap((keys) => ownKeys(keys).steer), act: ['Space'] }],
+  2: DUO_KEYS.map(ownKeys),
+};
+
 // 每个动作的控件显示给玩家的名称，值是 locales.js 里的 key。KEY_LABELS 的第一层是一局的玩家人数，第二层是玩家编号
 const KEY_LABELS = {
   1: [{ steer: 'keysSteerSolo', dash: 'keySpace' }],

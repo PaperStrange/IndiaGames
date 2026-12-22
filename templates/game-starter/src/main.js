@@ -1,11 +1,13 @@
 import * as Phaser from 'phaser';
 import { PAGE_COLORS, PALETTE } from './art.js';
+import { KEY_OWNERS } from './controls.js';
 import { initI18n, onLocaleChange, t } from './i18n.js';
 import { BootScene } from './scenes/boot-scene.js';
 import { OverScene } from './scenes/over-scene.js';
 import { PauseScene } from './scenes/pause-scene.js';
 import { PlayScene } from './scenes/play-scene.js';
 import { TitleScene } from './scenes/title-scene.js';
+import { startSessionLog } from './session-log.js';
 import { startAudio } from './sounds.js';
 import { TUNING } from './tuning.js';
 
@@ -69,6 +71,8 @@ function followOrientation() {
 }
 // 每一个 game step 之后检查一次，也覆盖竖着拿时用键盘开始的一局
 game.events.on(Phaser.Core.Events.POST_STEP, followOrientation);
+
+if (__SESSION_BUILD__) startSessionLog(game, KEY_OWNERS, TUNING.input);
 
 // 调试与浏览器测试都通过这个实例读取 scene 与状态
 window.game = game;

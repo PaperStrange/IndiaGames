@@ -8,6 +8,7 @@ import { preview } from 'vite';
 import { LOCALE_NAMES, LOCALES, resources } from '../src/locales.js';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
+import { watchAudio } from './page.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const server = await preview({ root, preview: { host: '127.0.0.1', port: 8201 } });
@@ -335,31 +336,6 @@ async function createTouch(context, page, canvasOwner = page) {
     await fingers('touchEnd', []);
   };
   return { fingers, tap };
-}
-
-// 通过 CDP 观察 page 的 AudioContext，在 page.goto 之前调用。
-// audio.state 是浏览器报告的 AudioContext 状态，audio.nodeCount 是到现在为止创建的 AudioNode 数量，
-// audio.oscillatorCount 是其中的 OscillatorNode 数量：bass 与 blip 的每一个音创建一个，dash 的噪声不创建。
-// evaluate 执行 expression 时没有用户手势；Playwright 自己的 evaluate 与 waitForFunction 会被浏览器算作手势
-async function watchAudio(context, page) {
-  const devtools = await context.newCDPSession(page);
-  const audio = { state: null, nodeCount: 0, oscillatorCount: 0 };
-  const keepState = ({ context: audioContext }) => {
-    audio.state = audioContext.contextState;
-  };
-  devtools.on('WebAudio.contextCreated', keepState);
-  devtools.on('WebAudio.contextChanged', keepState);
-  devtools.on('WebAudio.audioNodeCreated', ({ node }) => {
-    audio.nodeCount += 1;
-    if (node.nodeType === 'Oscillator') audio.oscillatorCount += 1;
-  });
-  await devtools.send('WebAudio.enable');
-  const evaluate = async (expression) => {
-    const { result, exceptionDetails } = await devtools.send('Runtime.evaluate', { expression, userGesture: false, returnByValue: true });
-    assert.equal(exceptionDetails, undefined, `${expression}: ${exceptionDetails?.exception?.description}`);
-    return result.value;
-  };
-  return { audio, evaluate };
 }
 
 // 每个玩家的教学里写的控件名称，值是 locales.js 里的 key。keys 按一局的玩家人数与玩家编号排列

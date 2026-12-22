@@ -29,7 +29,8 @@ export class TitleScene extends Phaser.Scene {
 
     addGround(this, 'title');
     addText(this, width / 2, height * 0.2, t('title'), 120, 'title').setOrigin(0.5);
-    addText(this, width / 2, height * 0.36, t('tagline'), 32).setOrigin(0.5);
+    // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么
+    if (!__SESSION_BUILD__) addText(this, width / 2, height * 0.36, t('tagline'), 32).setOrigin(0.5);
     const addSmallText = (x, y, content) => addText(this, x, y, content, SIZES.smallestText, 'quiet').setOrigin(0.5).setAlign('center');
     addSmallText(width - 24, height - 24, `v${__GAME_VERSION__}`).setOrigin(1, 1);
 

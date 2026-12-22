@@ -1,4 +1,5 @@
-// 打开 build 出来的游戏，并让它的时间由检查推进。
+// 打开 build 出来的游戏，观察它的声音与错误，并让它的时间由检查推进。
+import assert from 'node:assert/strict';
 
 // 页面没有载入的时候，等待在这么多毫秒之后结束
 const LOAD_MILLISECONDS = 120000;
@@ -16,6 +17,32 @@ export function stopOnPageProblems(page, name) {
   page.on('console', (message) => message.type() === 'error' && stop(`console error: ${message.text()}`));
   page.on('requestfailed', (request) => stop(`request failed: ${request.url()}`));
   page.on('response', (response) => response.status() >= 400 && stop(`${response.status()}: ${response.url()}`));
+}
+
+// 通过 CDP 观察 page 的 AudioContext，在 page.goto 之前调用。
+// audio.state 是浏览器报告的状态，audio.nodeCount 是到现在为止创建的 AudioNode 数量，
+// audio.oscillatorCount 是其中的 OscillatorNode 数量：bass 与 blip 的每一个音创建一个，dash 的噪声不创建。
+// evaluate 执行 expression 时没有用户手势；Playwright 自己的 evaluate 与 waitForFunction 会被浏览器算作手势
+export async function watchAudio(context, page) {
+  const devtools = await context.newCDPSession(page);
+  const audio = { state: null, nodeCount: 0, oscillatorCount: 0 };
+  // 玩家听见的是 realtime 的 AudioContext；Tone.js 另外用 offline 的计算声音，它的状态与播放无关
+  const keepState = ({ context: { contextType, contextState } }) => {
+    if (contextType === 'realtime') audio.state = contextState;
+  };
+  devtools.on('WebAudio.contextCreated', keepState);
+  devtools.on('WebAudio.contextChanged', keepState);
+  devtools.on('WebAudio.audioNodeCreated', ({ node }) => {
+    audio.nodeCount += 1;
+    if (node.nodeType === 'Oscillator') audio.oscillatorCount += 1;
+  });
+  await devtools.send('WebAudio.enable');
+  const evaluate = async (expression) => {
+    const { result, exceptionDetails } = await devtools.send('Runtime.evaluate', { expression, userGesture: false, returnByValue: true });
+    assert.equal(exceptionDetails, undefined, `${expression}: ${exceptionDetails?.exception?.description}`);
+    return result.value;
+  };
+  return { audio, evaluate };
 }
 
 // 打开 url，等到标题画面出现，然后停下游戏自己的循环。从这时起，游戏只在 step 与 stepUntil 里前进，每一步 1/60 秒，

@@ -1,0 +1,81 @@
+// 用真实的按键玩 build 出来的一个文件，由 tests/quick.mjs 与 tests/session-browser.mjs 使用。
+import assert from 'node:assert/strict';
+import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
+import { TUNING } from '../src/tuning.js';
+import { BOTS, PLAYER_KEYS, readRound } from './game.mjs';
+
+// 提供两个玩家的 mode 时检查它，否则检查提供的那一个
+export const CHECKED_MODE = OFFERED_MODES.toSorted((first, second) => MODE_PLAYER_COUNTS[second] - MODE_PLAYER_COUNTS[first])[0];
+export const CHECKED_KEYS = PLAYER_KEYS[CHECKED_MODE];
+
+// bot 每 3 步（50 毫秒的游戏时间）决定一次操作
+const STEPS_PER_DECISION = 3;
+
+// build 出来的 index.html 的 file:// 地址，与双击它时浏览器打开的地址相同。folder 是 'dist' 或 'dist-session'
+export function builtFileUrl(folder, parameters) {
+  const url = new URL(`../${folder}/index.html`, import.meta.url);
+  url.search = new URLSearchParams(parameters).toString();
+  return url.href;
+}
+
+// 返回的函数让按住的键正好等于 wanted
+export function createKeyHolder(page) {
+  const held = new Set();
+  return async (wanted) => {
+    for (const code of held.difference(wanted)) {
+      await page.keyboard.up(code);
+      held.delete(code);
+    }
+    for (const code of wanted.difference(held)) {
+      await page.keyboard.down(code);
+      held.add(code);
+    }
+  };
+}
+
+export const isSceneActive = (page, key) => page.evaluate((sceneKey) => window.game.scene.isActive(sceneKey), key);
+
+// 标题画面：选择 CHECKED_MODE，每个玩家按下自己的动作键，全部按下之后一局才开始
+export async function startRound(page, { step, waitForScene }) {
+  if (OFFERED_MODES.length > 1) await page.keyboard.press(`Digit${OFFERED_MODES.indexOf(CHECKED_MODE) + 1}`);
+  for (const [index, keys] of CHECKED_KEYS.entries()) {
+    if (index > 0) {
+      await step(30);
+      assert.ok(await isSceneActive(page, 'title'), `the title screen stays until player ${index + 1} presses`);
+    }
+    await page.keyboard.press(keys.act);
+  }
+  await waitForScene('play');
+}
+
+function directionKeys(keys, { x, y }) {
+  const codes = [];
+  if (x !== 0) codes.push(x > 0 ? keys.right : keys.left);
+  if (y !== 0) codes.push(y > 0 ? keys.down : keys.up);
+  return codes;
+}
+
+// 每个玩家由自己的 bot 操作，直到这一局结束。返回每个玩家按动作键的次数
+export async function playToEnd(page, step) {
+  const hold = createKeyHolder(page);
+  const acts = CHECKED_KEYS.map(() => 0);
+  let roundSteps = 0;
+  while (!(await isSceneActive(page, 'over'))) {
+    assert.ok(roundSteps <= (TUNING.roundSeconds + 2) * 60, 'the round ends within its time');
+    const round = await readRound(page);
+    const wanted = new Set();
+    for (const [index, keys] of CHECKED_KEYS.entries()) {
+      const decision = BOTS[index](round, index);
+      for (const code of directionKeys(keys, decision)) wanted.add(code);
+      if (decision.act) {
+        await page.keyboard.press(keys.act);
+        acts[index] += 1;
+      }
+    }
+    await hold(wanted);
+    await step(STEPS_PER_DECISION);
+    roundSteps += STEPS_PER_DECISION;
+  }
+  await hold(new Set());
+  return acts;
+}

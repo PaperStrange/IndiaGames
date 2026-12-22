@@ -6,11 +6,13 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 8200",
     "build": "vite build",
+    "build:session": "vite build --mode session",
     "preview": "vite preview --host 127.0.0.1 --port 8201",
     "test": "node --test tests/*.test.mjs",
-    "test:browser": "node tests/browser.mjs",
-    "check": "npm test && npm run build && npm run test:browser",
-    "check:quick": "npm test && npm run build && node tests/quick.mjs"
+    "test:browser": "node tests/browser.mjs && node tests/session-browser.mjs",
+    "check": "npm test && npm run build && npm run build:session && npm run test:browser",
+    "check:quick": "npm test && npm run build && node tests/quick.mjs",
+    "read:session": "node tests/read-session-log.mjs"
   },
   "dependencies": {
     "i18next": "27.2.10",
@@ -20,6 +22,7 @@
   },
   "devDependencies": {
     "playwright": "1.63.0",
-    "vite": "8.4.1"
+    "vite": "8.4.1",
+    "vite-plugin-singlefile": "2.3.4"
   }
 }

@@ -30,7 +30,7 @@ if [[ "$branch" != "$slug" ]]; then
 fi
 
 cp -R "$root/templates/game-starter" "$destination"
-rm -rf "$destination/node_modules" "$destination/dist"
+rm -rf "$destination/node_modules" "$destination/dist" "$destination/dist-session" "$destination/.scratch"
 
 cat <<NEXT
 Created $destination
@@ -41,6 +41,8 @@ Edit these by hand:
   $slug/src/locales.js    the "title" text in en, ja and zh-Hans
   $slug/DESIGN.md         the design record
   $slug/README.md         it describes the starter and its sample game; rewrite it for this game
+  $slug/src/scenes/title-scene.js
+                          a sentence that explains the game stays inside the __SESSION_BUILD__ condition
   $slug/src/lessons.js    what each player is taught during a round, in which order
   $slug/src/events.js     what happens in the game, each event with its sound and its effects
   $slug/src/looks/        one file per look; index.js names the look of the game
@@ -51,4 +53,6 @@ Then:
   cd $slug && npm install && npm run check
 After every change:
   npm run check:quick
+For people who play while somebody watches:
+  npm run build:session   writes dist-session/index.html, which opens by double click; the key 0 saves the log
 NEXT
