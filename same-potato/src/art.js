@@ -78,22 +78,40 @@ function createPlayerTextures(scene) {
   });
 }
 
-// potato 的 texture 画成最大的半径，scene 按照价格缩小它。爆开的样子是一个许多尖角的星形，中间仍然能写下价格
-const POTATO_HEIGHT_SHARE = 0.86;
-const BURST_SPIKE_COUNT = 14;
-const BURST_INNER_SHARE = 0.74;
+// potato 的 texture 画成最大的半径，scene 按照价格缩小它。
+// 轮廓是一个椭圆加上几个凸起与凹陷。凸起在正左与正右都是 0，所以手始终碰得到它的边缘。
+const POTATO_HEIGHT_SHARE = 0.82;
+const POTATO_POINT_COUNT = 120;
+// 每一项是 { waves: 绕一圈的起伏次数, depth: 起伏占半径的比例 }
+const POTATO_LUMPS = [{ waves: 2, depth: 0.05 }, { waves: 3, depth: 0.05 }, { waves: 5, depth: 0.02 }];
+// 爆开的样子是一个长短不一的星形，中间仍然能写下价格。每个数是一个尖角占半径的比例，绕一圈排列
+const BURST_SPIKES = [1, 0.9, 1, 0.94, 0.88, 1, 0.92, 1, 0.9, 0.98, 0.87, 1, 0.95, 0.9];
+const BURST_INNER_SHARE = 0.76;
+
+// 以原点为中心、半宽为 1 的轮廓
+function potatoOutline() {
+  const points = Array.from({ length: POTATO_POINT_COUNT }, (unused, index) => {
+    const angle = (index * 2 * Math.PI) / POTATO_POINT_COUNT;
+    const reach = 1 + POTATO_LUMPS.reduce((sum, { waves, depth }) => sum + depth * Math.sin(waves * angle), 0);
+    return { x: Math.cos(angle) * reach, y: Math.sin(angle) * reach * POTATO_HEIGHT_SHARE };
+  });
+  const halfWidth = Math.max(...points.map(({ x }) => Math.abs(x)));
+  return points.map(({ x, y }) => ({ x: x / halfWidth, y: y / halfWidth }));
+}
 
 function createPotatoTextures(graphics) {
   const radius = TUNING.size.largestRadius;
-  graphics.fillStyle(PALETTE.potato).fillEllipse(radius, radius, radius * 2, radius * 2 * POTATO_HEIGHT_SHARE, 64);
+  const outline = potatoOutline().map(({ x, y }) => ({ x: radius + x * radius, y: radius + y * radius }));
+  graphics.fillStyle(PALETTE.potato).fillPoints(outline, true);
   graphics.generateTexture('potato', radius * 2, radius * 2);
   graphics.clear();
 
-  const corners = Array.from({ length: BURST_SPIKE_COUNT * 2 }, (unused, index) => {
-    const angle = (index * Math.PI) / BURST_SPIKE_COUNT;
-    const reach = index % 2 === 0 ? radius : radius * BURST_INNER_SHARE;
-    return { x: radius + Math.cos(angle) * reach, y: radius + Math.sin(angle) * reach };
-  });
+  const corners = BURST_SPIKES.flatMap((share, index) =>
+    [{ turn: index, reach: radius * share }, { turn: index + 0.5, reach: radius * BURST_INNER_SHARE }].map(({ turn, reach }) => {
+      const angle = (turn * 2 * Math.PI) / BURST_SPIKES.length;
+      return { x: radius + Math.cos(angle) * reach, y: radius + Math.sin(angle) * reach };
+    }),
+  );
   graphics.fillStyle(PALETTE.potato).fillPoints(corners, true);
   graphics.generateTexture('potato-burst', radius * 2, radius * 2);
   graphics.clear();
