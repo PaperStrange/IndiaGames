@@ -91,11 +91,17 @@ function burst(round, tuning) {
 //   'burst'   potato 在 holder 手里爆开。价格在飞行途中超过上限时，它到达那只手的那一刻才爆开
 //   'appear'  新的 potato 出现在刚才爆开的那只手里，不要钱
 //   'bell'    时间用完，一局结束；还没有爆开的 potato 同时爆开
+// 一局结束之后不再发生任何事：时钟、价格与钱包静止，正在飞的 potato 飞到买家手里，按下的手恢复平时的样子
 export function advanceRound(round, seconds, tuning, random) {
   const happenings = [];
+  const players = round.players.map((player) => ({ ...player, pressSecondsLeft: Math.max(0, player.pressSecondsLeft - seconds) }));
+  if (round.endReason !== null) {
+    const flightSecondsLeft = Math.max(0, round.potato.flightSecondsLeft - seconds);
+    return { round: { ...round, players, potato: { ...round.potato, flightSecondsLeft } }, happenings };
+  }
   let next = {
     ...round,
-    players: round.players.map((player) => ({ ...player, pressSecondsLeft: Math.max(0, player.pressSecondsLeft - seconds) })),
+    players,
     elapsedSeconds: round.elapsedSeconds + seconds,
     secondsLeft: Math.max(0, round.secondsLeft - seconds),
   };

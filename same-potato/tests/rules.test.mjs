@@ -190,6 +190,34 @@ test('a buyer who cannot pay the written price pays every coin that is left, and
   assert.equal(exact.round.endReason, null);
 });
 
+test('after the last coin the potato still flies to its buyer and the hand rests, while purses, price and clock stand still', () => {
+  for (const index of [0, 1]) {
+    // 价格已经超过上限：一局结束之后 potato 到达买家手里也不再爆开
+    const { round: ended } = pressKey(createRound({ potato: { price: 100, limit: 101 }, coins: [1905, 95] }), index, TUNING);
+    assert.equal(ended.endReason, 'broke');
+    assert.equal(ended.potato.flightSecondsLeft, flightSeconds);
+    assert.equal(ended.players[index].pressSecondsLeft, TUNING.press.showSeconds);
+
+    const halfway = run(ended, flightSeconds / 2);
+    near(halfway.round.potato.flightSecondsLeft, flightSeconds / 2, STEP_SECONDS);
+
+    // 新的 potato 本来会在 restSeconds 之后出现，所以多等一会儿
+    const { round, happenings } = run(ended, flightSeconds + restSeconds + 1);
+    assert.deepEqual(happenings, []);
+    assert.deepEqual(round, {
+      ...ended,
+      players: ended.players.map((player) => ({ ...player, pressSecondsLeft: 0 })),
+      potato: { ...ended.potato, flightSecondsLeft: 0 },
+    });
+    assert.equal(round.potato.holder, 1);
+  }
+});
+
+test('after the bell nothing happens any more', () => {
+  const { round: ended } = run(createRound({ secondsLeft: 0.1 }), 0.1 + STEP_SECONDS);
+  assert.deepEqual(run(ended, restSeconds + 1), { round: ended, happenings: [] });
+});
+
 test('no coin appears or disappears, whoever presses', () => {
   let round = createRound();
   for (let press = 0; press < 12; press += 1) {
