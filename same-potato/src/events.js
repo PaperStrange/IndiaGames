@@ -27,7 +27,7 @@ export const EVENTS = {
   sell: { sound: 'sell', effects: TRADE_EFFECTS },
   // 玩家从对方手里买走 potato
   grab: { sound: 'grab', effects: TRADE_EFFECTS },
-  // potato 正在飞或者已经爆开的时候按键，这次按键没有作用
+  // 一局刚开始，potato 正在飞，或者已经爆开的时候按键，这次按键没有作用
   refused: { sound: 'refuse', effects: { slap: { milliseconds: 70, reach: 14 }, mark: { milliseconds: 300 } } },
   // potato 在一个玩家手里爆开。他为它付出的 coin 写在旁边，直到下一个 potato 出现
   burst: {

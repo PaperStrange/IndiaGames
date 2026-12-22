@@ -59,7 +59,7 @@ export const describeTally = ({ coins, trades, bursts }) => `coins ${coins}, tra
 //     keyHint        画出的键：{ shows, texture, left, right, y }
 function describeRound() {
   const play = window.game.scene.getScene('play');
-  const { mode, secondsLeft, elapsedSeconds, players, potato, endReason } = play.state;
+  const { mode, secondsLeft, elapsedSeconds, openingSecondsLeft, players, potato, endReason } = play.state;
   const { price, holder, heldSeconds, isBurst, flightSecondsLeft } = potato;
   const figure = play.potatoFigure;
   return {
@@ -67,7 +67,7 @@ function describeRound() {
     secondsLeft,
     elapsedSeconds,
     isOver: endReason !== null,
-    canTrade: endReason === null && !isBurst && flightSecondsLeft === 0,
+    canTrade: endReason === null && openingSecondsLeft === 0 && !isBurst && flightSecondsLeft === 0,
     potato: {
       price,
       holder,

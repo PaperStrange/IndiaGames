@@ -167,6 +167,7 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
     title: async () => {},
     play: async () => {
       await startRound(page, stepper);
+      await stepUntil('a press can trade', 1, () => window.describeRound().canTrade);
       await pressBothKeysFast(page, step);
     },
     pause: async () => {

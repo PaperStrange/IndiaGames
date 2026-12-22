@@ -37,6 +37,7 @@ function createPotato(holder, tuning, random) {
 }
 
 // mode 是 MODE_PLAYER_COUNTS 里的 id；players 按玩家编号排列，第 0 项是玩家 1。
+// openingSecondsLeft 大于 0 的时候一局刚开始，按键不成交。
 // endReason 在一局进行期间是 null，结束之后是 'bell'（时间用完）或 'broke'（一个玩家没有 coin 了）
 export function createRoundState(mode, tuning, random) {
   const playerCount = MODE_PLAYER_COUNTS[mode];
@@ -47,6 +48,7 @@ export function createRoundState(mode, tuning, random) {
     potato: createPotato(Math.floor(random() * playerCount), tuning, random),
     secondsLeft: tuning.roundSeconds,
     elapsedSeconds: 0,
+    openingSecondsLeft: tuning.opening.safeSeconds,
     endReason: null,
   };
 }
@@ -77,9 +79,9 @@ export function potatoRadius(price, tuning) {
   return smallestRadius + share * (largestRadius - smallestRadius);
 }
 
-// potato 在一只手里，按键能让它换手
+// 一局的开头已经过去，potato 在一只手里，按键能让它换手
 export function canTrade(round) {
-  return round.endReason === null && !round.potato.isBurst && round.potato.flightSecondsLeft === 0;
+  return round.endReason === null && round.openingSecondsLeft === 0 && !round.potato.isBurst && round.potato.flightSecondsLeft === 0;
 }
 
 function burst(round, tuning) {
@@ -105,6 +107,7 @@ export function advanceRound(round, seconds, tuning, random) {
     ...round,
     players,
     elapsedSeconds: round.elapsedSeconds + seconds,
+    openingSecondsLeft: Math.max(0, round.openingSecondsLeft - seconds),
     secondsLeft: Math.max(0, round.secondsLeft - seconds),
   };
   const isBell = next.secondsLeft === 0;
@@ -141,7 +144,7 @@ export function advanceRound(round, seconds, tuning, random) {
 // 玩家 index 按下自己的键。outcome：
 //   'sell'     他拿着 potato，对方买下它
 //   'grab'     potato 在对方手里，他买下它
-//   'refused'  potato 正在飞，或者已经爆开，这次按键没有作用
+//   'refused'  一局刚开始，potato 正在飞，或者已经爆开，这次按键没有作用
 //   'none'     一局已经结束
 // 买家付写着的价格，按键的玩家让给对方 pressFee。paid 是买家最后付出的 coin。
 // 买家付不起写着的价格时付出全部的 coin；一个玩家没有 coin 的时候，一局立刻结束

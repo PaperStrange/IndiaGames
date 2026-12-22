@@ -3,6 +3,8 @@
 export const TUNING = {
   view: { width: 1280, height: 720 },
   roundSeconds: 75,
+  // 一局开始之后的这段时间里按键不成交，所以重新开始时的第二次按下没有作用。时钟与价格照常走
+  opening: { safeSeconds: 0.7 },
   player: { coins: 1000 },
   potato: {
     startPrice: 10,

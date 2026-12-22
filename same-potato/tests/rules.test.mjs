@@ -22,11 +22,12 @@ const { startPrice, growthPerSecond, saleJump, lowestLimit, highestLimit, flight
 const sequence = (...values) => () => (values.length > 1 ? values.shift() : values[0]);
 const near = (actual, expected, tolerance = 1e-6) => assert.ok(Math.abs(actual - expected) < tolerance, `${actual} is near ${expected}`);
 
-// 玩家 1 拿着 potato 的一局。potato 与 coins 改变其中的数值
+// 玩家 1 拿着 potato 的一局，它的开头已经过去，按键能成交。potato 与 coins 改变其中的数值
 function createRound({ potato = {}, coins = [TUNING.player.coins, TUNING.player.coins], ...changes } = {}) {
   const round = createRoundState('duo', TUNING, sequence(0, 0.999));
   return {
     ...round,
+    openingSecondsLeft: 0,
     players: round.players.map((player, index) => ({ ...player, coins: coins[index] })),
     potato: { ...round.potato, ...potato },
     ...changes,
@@ -107,6 +108,25 @@ test('a press during the flight or between two potatoes changes no coin and no h
       assert.equal(answer.round.players[index].trades, round.players[index].trades);
     }
   }
+});
+
+test('a press in the opening of a round is refused while the clock and the price go on, and the first press after it trades', () => {
+  const { safeSeconds } = TUNING.opening;
+  const start = createRoundState('duo', TUNING, sequence(0, 0.999));
+  for (const seconds of [0, safeSeconds / 2, safeSeconds - 0.05]) {
+    const { round } = run(start, seconds);
+    near(round.secondsLeft, TUNING.roundSeconds - seconds, STEP_SECONDS);
+    near(round.potato.price, startPrice * (1 + growthPerSecond) ** seconds, 0.1);
+    for (const index of [0, 1]) {
+      const answer = pressKey(round, index, TUNING);
+      assert.equal(answer.outcome, 'refused');
+      assert.deepEqual(coinsOf(answer.round), coinsOf(start));
+      assert.deepEqual(answer.round.potato, round.potato);
+    }
+  }
+  const { round } = run(start, safeSeconds + 0.02);
+  assert.equal(pressKey(round, 0, TUNING).outcome, 'sell');
+  assert.equal(pressKey(round, 1, TUNING).outcome, 'grab');
 });
 
 test('the potato flies for its time, then the next press trades again', () => {
