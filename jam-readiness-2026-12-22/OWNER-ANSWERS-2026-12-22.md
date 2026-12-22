@@ -53,6 +53,14 @@ The owner, at about 03:00 UTC: "The officisl site is https://globalgamejam.org, 
 
 The team works on this footing: AI tools are treated as allowed. The site the owner speaks of is the official page of the jam. That page refuses automated requests, so the reading there is the owner's: the jam site the owner joins for 2027 with its timetable, its awards and its rules, the licence terms for uploads, the fields of the submission form and the diversifiers of 2027.
 
+## Pictures for the look study
+
+The lead asked: "May agents look at screenshots and trailer stills of trending indie games for that study?"
+
+The owner, at about 03:05 UTC: "Yes, let agents look at screenshots of trending indie games"
+
+Agents may open screenshots of the trending indie games that a look study names. A picture is looked at on its page, the study names it by that page's address, and no third-party picture enters the repository or a page.
+
 ## What these answers change
 
 - Rehearsal 2 has its date: Saturday 2 January 2027 (`docs/ggj-2027/README.md`, step 5).
