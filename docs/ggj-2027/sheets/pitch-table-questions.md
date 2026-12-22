@@ -25,7 +25,7 @@ One line each, written beside the pitch. Q5 also takes the small table below. Ca
 | Q5 | Which act beats a rival who waits (card G-16)? | The name of the act, and the seconds of the round in which it exists | Waiting wins, or the act exists in the last moments only |
 | Q6 | For how many seconds of the round does a press change nothing, in the worst case of each player (card G-18)? | The seconds, their share of the round, and the second at which the key works again | A player who is out stays out until the round ends |
 
-**The table for Q5.** The game master writes the score of one round for each pair of plans. "Act" plays as the pitch intends. "Wait" presses nothing, or only holds the key, and answers after the other player has acted. "Stay behind" keeps one step behind until the last help. The pitch passes when an act scores more than a waiting rival, and when two players who both wait score less together than two who act.
+**The table for Q5.** The game master writes the score of one round for each pair of plans. "Act" plays as the pitch intends. "Wait" presses nothing, or only holds the key, and answers after the other player has acted. "Stay behind" keeps one step behind until the last help. The pitch passes when an act scores more than a waiting rival, when two players who both wait score less together than two who act, and when a player who stays behind ends no better than by leading.
 
 | Score of the row against the column | Act | Wait | Stay behind |
 |---|---|---|---|
@@ -48,5 +48,5 @@ Read from the text of the team's pitch drill of 22 December 2026 (`jam-readiness
 | All Is Well, "Bubble" | 75 s | none | Q3: the screen shows a spotlight and no bubble |
 | Too Close!, "Bubble" | 60 s | 4: the keys are thirty letters | Q4: two held keys and a poke are three letters at once |
 | Do Sit Down, "Make Me Laugh" | about 105 s | 3; and 2 while one player's eyes are shut | Q1: the cushion shows before a stranger knows to shut the eyes |
-| The Last Ha, "Make Me Laugh" | about 100 s | 3 | Q5: waiting bravely pays nothing |
+| The Last Ha, "Make Me Laugh" | about 100 s | 3 | None of the six: a brave wait pays nothing, and hand speed decides the act |
 | Careful With That Smile, "Make Me Laugh" | 90 s | none | Q2: after one mistake nothing is left to call out |
