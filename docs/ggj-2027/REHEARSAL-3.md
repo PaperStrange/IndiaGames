@@ -32,7 +32,7 @@ One jam hour becomes 30 minutes. The night takes eight of the 24 hours, and the 
 | 7:00–15:00 | 23:00–07:00 | The owner sleeps. `/jam-night`. | Each committed item passed its check. |
 | 15:00–18:00 | 07:00–10:00 | The owner reviews the night's work. Content and feel, `/playtest`. | Each addition is on the Should list. |
 | 18:00–20:30 | 10:00–12:30 | Feature freeze. Defects, the opening thirty seconds, three languages complete. | The opening explains itself. The result screen shows the name of the game. |
-| 20:30–22:00 | 12:30–14:00 | `/jam-ship`: review, package, captures, submission sheet, statement of AI use. The owner merges the development preview, which opens the play link, and with U1 does the practice upload. | **Uploaded one hour before the demo.** The play link serves this version, and it plays in a clean browser. |
+| 20:30–22:00 | 12:30–14:00 | `/jam-ship`: review, package, captures, submission sheet, statement of AI use. The lead merges the development preview once its review reads "ready" and its checks pass, which opens the play link. With U1 the owner does the practice upload. | **Uploaded one hour before the demo.** The play link serves this version, and it plays in a clean browser. |
 | 22:00–22:20 | 14:00–14:20 | The booth is set up from `sheets/booth-setup.md`. The large screen shows the title screen with sound. The owner speaks the demo card once alone, with a clock. | Every line of the sheet is ticked. The card takes about one minute. |
 | 22:20–23:00 | 14:20–15:00 | The mock booth: pairs A and B, 20 minutes each, one booth page per pair. | The booth pages are filled in. **Gate 6**, with the two-metre reading that follows the demo. |
 | 23:00–23:20 | 15:00–15:20 | **The demo.** Pair C and the watcher arrive for it and have seen nothing of the game. Pair C are the two volunteers. The watcher and pairs A and B are the audience. Afterwards the owner asks the watcher and one of pair C the two questions of the demo page, and the watcher reads the screens from the back of the room, and then the title screen and the play screen of the booth from two metres while pair C plays. | The demo page is filled in. **Gate 5**, with the answers of both forms. |
@@ -80,7 +80,7 @@ node scripts/capture-play.mjs play <game-folder> .scratch/submission-kit/submiss
 
 ## The play link
 
-The game is a browser game, so the form takes a link where it plays (owner to confirm). The link is the development preview on the Dream Of a Quantum, the project's online playable demo site: `https://paperstrange.github.io/IndiaGames/development/<game-id>/<version>/`. `/jam-ship` prepares it as a pull request, the owner merges, and the page is read back and played. At the jam all of this happens before the owner's site opens its uploads. A later change takes a new version and a new link, so the link goes into the form last.
+The game is a browser game, so the form takes a link where it plays (owner to confirm). The link is the development preview on the Dream Of a Quantum, the project's online playable demo site: `https://paperstrange.github.io/IndiaGames/development/<game-id>/<version>/`. `/jam-ship` prepares it as a pull request, the lead merges it once its review reads "ready" and its checks pass, and the page is read back and played. At the jam all of this happens before the owner's site opens its uploads. A later change takes a new version and a new link, so the link goes into the form last.
 
 ## The diversifiers
 
