@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { addGround, addPlayerMark, addText, SIZES } from '../art.js';
 import { MODE_LABEL_KEYS } from '../modes.js';
-import { addMuteControl, onKeyPress } from '../controls.js';
+import { addMuteControl, addVolumeKeys, onKeyPress } from '../controls.js';
 import { happen } from '../feel.js';
 import { t } from '../i18n.js';
 import { prefersReducedMotion } from '../motion.js';
@@ -49,6 +49,7 @@ export class OverScene extends Phaser.Scene {
     this.reducedMotion = prefersReducedMotion();
 
     this.muteControl = addMuteControl(this);
+    addVolumeKeys(this);
     // 结算画面停留 resultHoldSeconds 之后，新的一次按下才开始下一局
     this.holdTimer = this.time.delayedCall(TUNING.input.resultHoldSeconds * 1000, () => this.acceptRestart());
   }

@@ -45,9 +45,10 @@ Edit these by hand:
                           a sentence that explains the game stays inside the __SESSION_BUILD__ condition
   $slug/src/lessons.js    what each player is taught during a round, in which order
   $slug/src/events.js     what happens in the game, each event with its sound and its effects
+  $slug/src/sounds.js     every instrument and sound, and the sound that belongs to each player
   $slug/src/looks/        one file per look; index.js names the look of the game
   $slug/src/bots.js       how a bot plays each player; change it together with the rules
-  $slug/tests/game.mjs    the keys, the names and the textures of this game, how the browser checks read a round, the bot of each player;
+  $slug/tests/game.mjs    the keys, the names, the textures and the sounds of this game, how the browser checks read a round, the bot of each player;
                           change it together with the rules
 
 Then:

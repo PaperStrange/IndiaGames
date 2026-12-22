@@ -12,7 +12,7 @@ npm run dev            # http://127.0.0.1:8200/ with live reload
 npm test               # unit tests: rules, bots, lessons, events, looks, locales and language setup
 npm run build          # writes dist/index.html, the whole game in one file
 npm run build:session  # writes dist-session/index.html, the file for a session with people
-npm run test:browser   # plays both builds in Chromium with real key, mouse and touch events, and measures the look of the game
+npm run test:browser   # plays both builds in Chromium with real key, mouse and touch events, and measures the look and the sounds
 npm run check          # unit tests, both builds and the browser suites, in that order
 npm run check:quick    # unit tests, build and one round by two bots in stepped time
 npm run check:look -- <look ids>   # build, then measures each named look on every screen
@@ -41,10 +41,10 @@ Each file has one owning role, so several agents can work at the same time.
 | `src/rules.js` | Pure rule functions, tested in Node | gameplay-engineer |
 | `src/scenes/*.js` | Scenes: boot, title, play, pause, over | gameplay-engineer |
 | `src/modes.js` | The player counts, and which modes the title screen offers | gameplay-engineer |
-| `src/controls.js` | One action per key press, the two players' keys by physical position, touch targets, the mute control | gameplay-engineer |
+| `src/controls.js` | One action per key press, the two players' keys by physical position, touch targets, the mute control, the volume keys | gameplay-engineer |
 | `src/motion.js` | The player's reduced-motion setting, read in this one place | gameplay-engineer |
 | `src/bots.js` | The rules by which a bot plays a player, tested in Node | gameplay-engineer |
-| `tests/game.mjs` | What every browser check knows about this game: the keys of each player, the names of the action and of the thing to gather, the textures of each player, how to read a round and its effects, the bot of each player. A new game rewrites it | gameplay-engineer |
+| `tests/game.mjs` | What every browser check knows about this game: the keys of each player, the names of the action and of the thing to gather, the textures of each player, the sounds that have to be loud, how to read a round and its effects, the bot of each player. A new game rewrites it | gameplay-engineer |
 | `src/lessons.js` | What each player is taught during a round, in which order, and the line of text on that player's side | gameplay-engineer |
 | `src/events.js` | What happens in the game, each event with its sound and its effects | gameplay-engineer |
 | `src/feel.js` | `happen(scene, id, details)`, and how each effect looks, in motion and at rest | gameplay-engineer |
@@ -54,7 +54,7 @@ Each file has one owning role, so several agents can work at the same time.
 | `src/main.js`, `src/i18n.js`, `vite.config.js`, `public/`, the rest of `tests/` | Game setup, language setup, build, licence texts, tests | gameplay-engineer |
 | `src/looks/*.js` | One file per look: every colour, the text styles, the two players, the ground of each screen. `index.js` lists them and names the look of the game | game-artist |
 | `src/art.js` | Texts, buttons and marks in the colours of the look, smallest sizes, every other texture | game-artist |
-| `src/sounds.js` | Instruments, sound effects, music, the mute state | audio-designer |
+| `src/sounds.js` | Instruments, each player's own sound, sound effects, music, the volume and the mute state | audio-designer |
 | `src/locales.js` | All player-facing text in three languages | writer-localizer |
 | `DESIGN.md` | The design record | game-designer |
 | `WAVES.md` | The clock, the usage readings, the wave cards, the night list and the cut proposals | producer |
@@ -69,6 +69,7 @@ The title screen offers "1 player" (the default) and "2 players", by the keys 1 
 | Dash | Space; a quick tap or click; a second finger; gamepad button A | Space; a quick tap or a second finger in the left half; gamepad 1 button A | Enter; a quick tap or a second finger in the right half; gamepad 2 button A |
 | Pause, resume | P or the pause control; P or a tap resumes | the same | the same |
 | Mute | M or the mute control, on every screen | the same | the same |
+| Volume | The two keys to the right of 0 in the row of digits: the left one down, the right one up, on every screen | the same | the same |
 | Language | L or the language control, on the title screen | the same | the same |
 
 In two-player mode the keys are read by their physical position (`KeyboardEvent.code`), so the two clusters stay where they are on AZERTY and JIS keyboards. The two sets share no key, and neither uses a modifier key or a key the browser keeps for itself. Two people at one device hold it in landscape, one at each short edge.
@@ -86,7 +87,9 @@ In two-player mode the keys are read by their physical position (`KeyboardEvent.
 - **Dash**: while the dash cools down the player is drawn as an outline. A dash press during that time is refused with a short sound (`refuse` in `src/sounds.js`) and a ring with a bar on the player for 300 ms. Each player's dash has its own noise voice, so two dashes at the same moment both sound.
 - **Result screen**: the name of the game stands above the result, so that a photo of the screen names it. During the hold three dots light up one after the other. When the hold ends, the prompt for the next round takes their place, and from then on a new press counts. A key or finger held through the hold starts nothing.
 - **Upright touch devices**: when a touch device's viewport is taller than wide, a page-text hint (20 CSS px, `#turn-hint` in `index.html`) asks the player to turn the device, and a running round pauses. Turning the device back removes the hint and continues the round; a round the player paused stays paused.
-- **Sound** starts on the first key press, click or tap, on any screen and whatever that input does in the game, which is when browsers allow audio. A round can start before the sound does, and the sound joins it. The mute state can be set before that.
+- **Sound** starts on the first key press, click or tap, on any screen and whatever that input does in the game, which is when browsers allow audio. A round can start before the sound does, and the sound joins it. The mute state and the volume can be set before that.
+- **Volume and levels**: the keys `Minus` and `Equal` change the volume in ten levels of 3 dB, from level 8 at the start, and the level shows for 1.5 seconds under the mute control. The pause screen names the keys. A change of volume ends the mute, and with Ctrl or Command the two keys stay the browser's zoom. Every sound passes a limiter and a ceiling of -1 dBFS, so that many sounds at once never clip. The music is quieter than every other sound. `tests/sound-browser.mjs` measures all of this.
+- **Which player is that**: the same event sounds low for player 1 and high for player 2, each with a waveform of its own (`PLAYER_VOICES` in `src/sounds.js`). A scene gives `player` to `happen`.
 - **Focus**: inside another page's frame, such as an itch.io game page, the player's first mouse click gives the game keyboard focus (`input.mouse.preventDefaultDown: false` in `src/main.js`). The game itself never calls `window.focus()` (`autoFocus: false`).
 - **Reduced motion**: when the player's system asks for reduced motion (`prefers-reduced-motion`, read in `src/motion.js`), the blinking prompts stand still, a still burst image takes the place of the particles, a score number and the "-1" of a lost life appear at rest above their event, a dash shows the `player-dash` texture at the player's usual size, the camera shake and flash are off, and the three dots of the result screen stand still. The outline of the cooldown, the mark of a refused dash and the dim side of a player who is out are still forms in every setting.
 - **Sizes**: the world is 1280 x 720 world px and scales to fit the window. `SIZES` in `src/art.js` gives the smallest text (28 world px) and the smallest touch target (88 world px). On an 844 x 390 landscape phone these are 15.2 and 47.7 CSS px.
@@ -99,12 +102,13 @@ Spark: gather motes, dash through shades, last thirty seconds, alone or with a s
 
 ## What has been checked
 
-By an agent on 2026-12-22, as automated demo QA in headless Chromium: 52 unit tests pass, both builds succeed, and 66 browser checks, 7 session checks and the 4 measures of the look `plain` pass with no page error, console error or failed request beyond the one error that a session check raises on purpose.
+By an agent on 2026-12-22, as automated demo QA in headless Chromium: 52 unit tests pass, both builds succeed, and 66 browser checks, 7 session checks, the 4 measures of the look `plain` and 11 sound checks pass with no page error, console error or failed request beyond the one error that a session check raises on purpose.
 
 - **One file and the session log**: both builds open from their `file://` address. The public one plays a round for two from start to restart with sound, and the key 0 does nothing there. The session build shows no tagline in en, ja and zh-Hans. Its log agrees with the presses of the check: the actions of each player, how the round ended, the key that started the next round, and seven keys held at once. A round started by two fingers is in the log with the place of each finger. After an error inside a game step has stopped the game, the key 0 still saves the log, and the log names the error.
 - **Dashes at the same moment**: Space and Enter pressed together eight times, and two dashes inside one game step three times; the round goes on each time with no sound error.
 - **Refused dash**: a dash pressed during the cooldown shows the outline and the mark on the player who pressed, and that player looks as usual again after the cooldown, for player 1 and player 2 and with reduced motion. Each refused press in a quick row creates the two oscillators of its sound.
 - **Start and sound**: a round starts without a user gesture, and the first key press after that starts the audio.
+- **Sound levels**: measured on rendered samples with the loudness filter of ITU-R BS.1770 over 0.1 seconds. Every sound is louder than the music, a broken shade and the end of a round by 15 dB and a lost life by 8 dB. The two players' versions of one event differ by at most 2.1 dB and lie at least a fifth apart in pitch. With every sound of both players at once at the highest volume the peak is -1.3 dBFS. The volume keys change the level on all four screens.
 - **Result screen**: the name of the game shows for one and for two players in each language. The prompt shows after two seconds of the game clock. Until then three dots light up one after the other, and with reduced motion they stand still. While both players keep pressing their dash keys the result stays for the whole hold, and a new press after the prompt starts the next round. A held Space key and a held finger start nothing.
 - **A player who is out**: the side of that player stays dim and without hearts in every recorded frame until the result screen, also with reduced motion. That player's dash key starts no dash and no sound.
 - **Start for two**: two presses of Space alone, and a tap on the right half alone, leave the title screen in place and show that player as ready. The press of the other player then starts the round, also after a change of language in between.

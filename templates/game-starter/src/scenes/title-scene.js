@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { addButton, addGround, addPlayerMark, addText, showChoice, SIZES } from '../art.js';
-import { addMuteControl, controlLabelKeys, makeTouchTarget, onKeyPress, sideOfPointer } from '../controls.js';
+import { addMuteControl, addVolumeKeys, controlLabelKeys, makeTouchTarget, onKeyPress, sideOfPointer } from '../controls.js';
 import { happen } from '../feel.js';
 import { currentLocale, switchToNextLocale, t } from '../i18n.js';
 import { LOCALE_NAMES } from '../locales.js';
@@ -78,6 +78,7 @@ export class TitleScene extends Phaser.Scene {
     this.languageText = makeTouchTarget(addText(this, 24, height - 24, languageLabel, SIZES.smallestText, 'gain').setOrigin(0, 1));
     this.languageText.on('pointerup', () => this.changeLanguage());
     this.muteControl = addMuteControl(this);
+    addVolumeKeys(this);
 
     onKeyPress(this, 'L', () => this.changeLanguage());
     onKeyPress(this, 'SPACE', () => this.pressStart(0, 'keys'));

@@ -21,7 +21,7 @@ export async function watch(page, name) {
 
 // 通过 CDP 观察 page 的 AudioContext，在 page.goto 之前调用。
 // audio.state 是浏览器报告的状态，audio.nodeCount 是到现在为止创建的 AudioNode 数量，
-// audio.oscillatorCount 是其中的 OscillatorNode 数量：src/sounds.js 里 bass 与 blip 的每一个音创建一个，噪声不创建。
+// audio.oscillatorCount 是其中的 OscillatorNode 数量：src/sounds.js 里每一个有音高的音至少创建一个，噪声不创建。
 // evaluate 执行 expression 时没有用户手势；Playwright 自己的 evaluate 与 waitForFunction 会被浏览器算作手势
 export async function watchAudio(context, page) {
   const devtools = await context.newCDPSession(page);

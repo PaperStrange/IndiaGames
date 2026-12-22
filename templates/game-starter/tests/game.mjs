@@ -49,6 +49,10 @@ export const BOTS = [collectMotes, huntShades];
 export const COLLECTING_BOT = collectMotes;
 export const LOSING_BOT = walkIntoShades;
 
+// src/sounds.js 里 SOUNDS 的名称。LOUD_SOUNDS 必须明显比音乐大；PLAYER_SOUNDS 属于一个玩家，两个玩家的声音高低不同
+export const LOUD_SOUNDS = ['smash', 'hurt', 'over'];
+export const PLAYER_SOUNDS = ['ready', 'pickup', 'dash', 'refuse', 'smash', 'hurt'];
+
 // 场地上全部的 GOAL
 export const goalsOf = (round) => round.motes;
 
