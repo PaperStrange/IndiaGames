@@ -10,7 +10,7 @@ The owner treats AI tools as allowed for now (22 December 2026). The rule of the
 >
 > The agents wrote the program code, the on-screen texts in [English, Japanese and Simplified Chinese], and the code that draws the pictures and plays the sounds. [The game contains no picture file and no audio file, and no picture or music generator was used.]
 >
-> Before the jam we had our own general game starter, first committed on 4 December 2026 and last changed on [date]: a title screen and a result screen, keyboard, gamepad and touch controls, the switch between languages, a small sample game and its tests. [Other things prepared before the jam, such as looks and sounds, with their dates.] The rule, the pictures, the sounds and the texts of this game were made in the 48 hours.
+> Before the jam we had our own general game starter, first committed on 4 December 2026 and last changed on [date]: a title screen and a result screen, keyboard, gamepad and touch controls, the switch between languages, synthesized instruments, sound effects and music, visual effects, [three] general looks with colours and typefaces, a small sample game and its tests. [Other things prepared before the jam, with their dates.] In the 48 hours we made the rule of this game, its texts and [what the game made new, such as its figures, its scene and its own sounds]. [What the game took from the starter: the look, sounds, effects.]
 >
 > People outside the team tried the game at [occasions], and [what changed because of them].
 >
@@ -36,9 +36,9 @@ For a field with little space:
 
 | | |
 |---|---|
-| English | Before the jam I had a general starter: menus, controls and languages. The game itself, its rule, pictures and sounds, was made in these 48 hours. |
-| 简体中文（草稿） | 比赛之前，我手里只有一个通用的模板，包括菜单、操作和多语言。这个游戏本身，它的规则、画面和声音，都是在这48小时里做出来的。 |
-| 日本語（下書き） | ジャムの前に用意していたのは、メニューと操作と言語切り替えの入った汎用のひな形です。このゲームのルールと絵と音は、この48時間で作りました。 |
+| English | Before the jam I had a general starter: menus, controls, languages, basic sounds, effects and looks. The rule of this game, [its figures and its scene] were made in these 48 hours. |
+| 简体中文（草稿） | 比赛之前，我准备了一个通用的模板，包括菜单、操作、多语言，还有基本的声音、特效和画面风格。这个游戏的规则、[人物和场景]，是在这48小时里做出来的。 |
+| 日本語（下書き） | ジャムの前に、汎用のひな形を用意していました。メニュー、操作、言語切り替え、基本の音と効果と見た目が入っています。このゲームのルールと[キャラクターと舞台]は、この48時間で作りました。 |
 
 ## Before it is used
 

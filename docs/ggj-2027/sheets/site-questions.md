@@ -38,7 +38,7 @@ For the owner. Copy the message, put your name at the end, and send it. When que
 > 9. Can we try the screen before the demos on the last day?
 > 10. Do you have a rule on AI tools, for taking part or for the awards?
 > 11. Are the times of the last day still as your page gives them?
-> 12. Do you have a rule on code that a team prepared before the jam, such as a general template with a title screen and sound?
+> 12. Do you have a rule on code that a team prepared before the jam, such as a general template with a title screen, controls, basic sounds and looks?
 >
 > Thank you for organising this. I am looking forward to it.
 >

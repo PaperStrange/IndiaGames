@@ -22,11 +22,11 @@ The designer writes these three beside each pitch before the game master sees it
 | N2 | How often does the promised moment occur? The moment is the act of Q2. | "Act" against "Act": the share of rounds that hold it, the times in each round, and the second of the first time | It occurs within the first 15 seconds in at least 90% of rounds |
 | N3 | How many things on the screen at second 10 show the theme, and how many show the act? | Counted in the third picture of Q1, each thing named | At least one of each |
 
-The 90% and the 15 seconds are the team's hypotheses. The game master repeats N1 in the table for Q5 with a model of their own.
+The 90% and the 15 seconds are the team's hypotheses. With 200 rounds, chance moves a share of 90% by about 4 points; N2 counts as measured. The game master repeats N1 in the table for Q5 with a model of their own.
 
 ## Eight questions
 
-One line each, written beside the pitch. Q5 also takes the small table below. Q7 comes from the team's study of showings before an audience, 23 December 2026, finding 3. Q8 is the team's hypothesis: a vote may come hours after the demo. Cards G-16 and G-18 of `docs/knowledge/game-design.md`, both hypotheses, hold the reasons and the sources. For Q5 the rule under the table below decides: it counts rounds won.
+One line each, written beside the pitch. Q5 also takes the small table below. Q7 comes from finding 3 of the team's desk study of showings before an audience (23 December 2026, kept outside `main`). Q8 is the team's hypothesis: a vote may come hours after the demo. Cards G-16 and G-18 of `docs/knowledge/game-design.md`, both hypotheses, hold the reasons and the sources. For Q5 the rule under the table below decides: it counts rounds won.
 
 | | Question | A useful answer | The pitch is in doubt when |
 |---|---|---|---|
@@ -44,7 +44,7 @@ One line each, written beside the pitch. Q5 also takes the small table below. Q7
 - **"Act"** is the strongest plan found that a person could follow from what the screen shows, written down in words. The game master writes a second plan that looks further ahead than the designer's, and the stronger of the two is "Act".
 - **"Wait"** is the stronger of two plans, measured by the rounds won against "Act": a player who never presses, and a player who answers each press of the other one with one press.
 - **"Stay behind"** keeps a smaller score than the rival until the last help for the trailing player, and then acts. In a game without such help it acts in the last 15 seconds, or in the last full cycle of the game's clock when that is longer.
-- **"By the clock"** steers as "Act" does and presses at a fixed interval, whatever the screen shows. It has one row for each pause, protection and growth time in the rules, with that time as its interval.
+- **"By the clock"** steers as "Act" does and presses the action key at a fixed interval. It has one row for each pause, protection and growth time in the rules, with that time as its interval. Each row is the stronger of two plans, measured by the rounds won against "Act", and names which one it is: (a) the presses at the interval replace all presses of "Act"; (b) "Act" keeps its own presses, and one more press comes whenever the interval has passed since the last one and the press gives away nothing that this player holds or could take.
 
 The pitch passes when all four hold:
 
@@ -53,15 +53,15 @@ The pitch passes when all four hold:
 3. "Stay behind" wins no more rounds against "Act" than "Act" wins against itself.
 4. "By the clock" wins no more rounds against "Act" than "Act" wins against itself, in each of its rows.
 
-With 200 rounds, chance alone moves a difference by up to about 14 points inside one cell and by up to about 10 points between two cells. For 1 the lead is therefore at least 15 points, and for 2 at least 10. For 3 and 4 a difference below 10 points counts as equal and passes.
+With 200 rounds, chance alone moves a difference by at most about 14 points inside one cell and about 10 points between two cells, in 19 of 20 cases. For 1 the lead is therefore at least 15 points, and for 2 at least 10. For 3 and 4 a difference below 10 points counts as equal and passes.
 
 | Rounds won by the row against the column, in percent | Act | Wait | Stay behind |
 |---|---|---|---|
 | Act | | | |
 | Wait | | | |
 | Stay behind | | | |
-| By the clock, every ____ s | | | |
-| By the clock, every ____ s | | | |
+| By the clock, every ____ s, plan a / b | | | |
+| By the clock, every ____ s, plan a / b | | | |
 
 ## Two checks of the round
 
@@ -70,7 +70,7 @@ A round on a stage has to end, and it holds the room when the winner is open unt
 | | Check | How it is measured | Passed when | Result |
 |---|---|---|---|---|
 | E1 | A round ends by its clock, whatever the two players do. | Every pair of the plans plays 100 rounds, each plan against itself as well, and two players who press nothing. Written down: the longest round in seconds. | Every round ends at its clock or earlier, and the model names a winner or a draw. In the running game the result screen shows it. | |
-| E2 | The lead can still change in the last ten seconds, through an act of a player. | The designer names the act. "Act" plays 1000 rounds against "Act". The leader is the player who would win if the round ended at that moment. Counted are the rounds in which the player who leads ten seconds before the end does not win, a draw at the end included. A round with a draw at ten seconds has no leader and is not counted. Each counted round is played again from ten seconds before its end, with the same chance events and with every press of the player who was behind left out. When the leader then wins, a press turned the round. | At least 100 of the 1000 rounds were turned by a press. A change that the rule makes by itself does not count: help in the last moments is felt as less fair (card G-17). | |
+| E2 | The lead can still change in the last ten seconds, through an act of a player. | The designer names the act. "Act" plays 1000 rounds against "Act". The leader is the player who would win if the round ended at that moment. Counted are the rounds in which the player who leads ten seconds before the end does not win, a draw at the end included. A round with a draw at ten seconds has no leader and is not counted. Each counted round is played again from ten seconds before its end, with the same chance events and with every press of the action key of the player who was behind left out, while this player keeps steering. When the leader then wins, a press turned the round. | At least 100 of the 1000 rounds were turned by a press. A change that the rule makes by itself does not count: help in the last moments is felt as less fair (card G-17). | |
 
 The figure of one round in ten is the team's hypothesis. A pitch that fails E1 is changed before it is shown. A pitch that fails E2 is shown with its number.
 
