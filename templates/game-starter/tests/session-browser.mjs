@@ -24,6 +24,13 @@ const passed = (label) => console.log(`ok   ${label}`);
 const readTitleTexts = (page) =>
   page.evaluate(() => window.game.scene.getScene('title').children.list.filter((object) => object.type === 'Text' && object.visible).map((object) => object.text));
 
+// 记录在浏览器的每一帧看一次正在运行的 scene，而检查自己推进游戏的时间，所以 scene 换过之后等到下一帧过去再按键。
+// 记录先请求了这一帧，它的 callback 在这里的 callback 之前运行
+const waitForLogFrame = (page) =>
+  page.evaluate(async () => {
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+  });
+
 // 按 0 键，返回保存下来的文件的路径与内容
 async function saveSession(page) {
   const [download] = await Promise.all([page.waitForEvent('download'), page.keyboard.press('Digit0')]);
@@ -111,11 +118,11 @@ try {
   await startRound(page, stepper);
   const acts = await playToEnd(page, stepper.step);
   const { reason } = await readResult(page);
+  await waitForLogFrame(page);
   await stepper.step(RESULT_HOLD_STEPS);
   await page.keyboard.press(CHECKED_KEYS.at(-1).act);
   await stepper.waitForScene('play');
-  // 记录在下一帧看到新的一局
-  await page.waitForTimeout(100);
+  await waitForLogFrame(page);
 
   // 每个玩家同时按住两个方向键与动作键，页面同时忙 BUSY_MILLISECONDS。
   // bot 自己也会同时按住这么多键，所以这里再加上一个游戏不使用的键
@@ -185,7 +192,7 @@ try {
     await touchStepper.step(3);
   }
   await touchStepper.waitForScene('play');
-  await touchPage.waitForTimeout(100);
+  await waitForLogFrame(touchPage);
   const { session: touchSession } = await saveSession(touchPage);
   assert.deepEqual(readMeasures(touchSession).rounds.map((round) => round.inputs), [CHECKED_KEYS.map(() => 'touch')]);
   assert.deepEqual(
