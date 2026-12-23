@@ -11,8 +11,8 @@ For a reader who has nothing else. Evidence class of everything here: automated 
 | Started from | `main` at `295eed755c503faaaa9363582273160fe33a6661` |
 | Build | In `lovely-neighbours/`: `npm install`, then `npm run build`. The game is the one file `dist/index.html`. |
 | Full check | `npm run check`, about 8 minutes. In about 4.5 minutes: `npm test`, `npm run build`, `npm run build:session`, then `node tests/browser.mjs`, `tests/session-browser.mjs`, `tests/look-browser.mjs` and `tests/sound-browser.mjs` side by side. |
-| The day's plan | `docs/ggj-2027/REHEARSAL-2.md`, cut by the lead on 23 December (see `LOG.md`). Closed on 25 December. |
-| Usage rule until 26 December 09:00 UTC | One agent at a time. Reading before each launch. No launch at 75% of the 5-hour window or 80% of the week. The night and the package start on 24 December, each only while the week reads below 70%. |
+| The day's plan | `docs/ggj-2027/REHEARSAL-2.md`, cut by the lead on 23 December (see `LOG.md`). A new session continues from this note on 27 December. |
+| Usage rule until 26 December 09:00 UTC | One agent at a time. Reading before each launch. No launch at 75% of the 5-hour window or 80% of the week. The night and the package start on 26 December after 09:10 UTC, behind the weekly reset, each with a reading first. Nothing starts before. |
 
 ## Done
 
