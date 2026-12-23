@@ -18,8 +18,10 @@ The readings hold the work of every session of the account. The 5-hour window wa
 | Plain round, built and checked by the engineer | 03:33 | 04:03:49 | 31, of these 8 lost to repeated browser runs for three findings on layout and contrast | `gameplay-engineer` (307,942) | 37% | 59% |
 | Full check by the lead on the merged commit, suites side by side: passed | 04:03:50 | 04:08:12 | 4.4 | lead | | |
 | Reader on both prepared looks, ten-second clip | 04:08 | 04:11 | 3 | lead | | |
+| Look direction | 04:12 | 04:13:19 | 1.3 | `art-director` on `sonnet` (141,713) | 41% | 60% |
+| Wave card | 04:13:27 | 04:14:55 | 1.5 | `producer` on `sonnet` (95,124) | | |
 
-Each named role started by name so far: `game-designer`, `game-master`, `gameplay-engineer`.
+Each named role started by name so far: `game-designer`, `game-master`, `gameplay-engineer`, `art-director`, `producer`.
 
 ## Gate 4, a placeholder
 
