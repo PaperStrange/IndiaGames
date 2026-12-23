@@ -9,8 +9,8 @@ For a new game made from a theme in one weekend at a jam site. It keeps the proj
 | **Owner (human)** | Taste and final calls: which pitch, what to cut, when it is done. Plays every build with their own hands and ears. Talks to other jammers. Presents at the showcase. | Whether it is fun. Whether the audio sounds right. Registration and the submission. |
 | **Lead (main Claude session)** | Runs the schedule, launches each wave, integrates, keeps the build passing, brings the cut proposals to the owner. | |
 | `producer` | The clock, the usage readings, the wave cards, the night list and the cut proposals in `WAVES.md`. | |
-| `game-designer` | Theme meanings, three pitches, the three product questions, the one verb, scope tiers, tuning in `src/tuning.js`. | |
-| `game-master` | The check of the three pitches against the team's design cards, and the lessons from each playtest. | |
+| `game-designer` | Theme meanings, eight seeds, three pitches with their numbers, the three product questions, the one verb, scope tiers, tuning in `src/tuning.js`. | |
+| `game-master` | The check of the three pitches against the team's design cards and the pitch sheet, a second verdict by a newly launched game master on the repaired pitches, and the lessons from each playtest. | |
 | `art-director` | Three look stances while the verb is grey-boxed, the look direction in `DESIGN.md` after the owner's pick, the check of art work against it. | |
 | `gameplay-engineer` | Rules, scenes, tests. Owner of "it runs and a round can be finished". | |
 | `game-artist` | The look file in `src/looks/` (palette, text styles, the players, the ground of each screen) and every other texture in `src/art.js`. | |
@@ -46,7 +46,7 @@ Hours count from the theme announcement at the site. Sites in the study announce
 
 | Hour | Goal | Exit test |
 |---|---|---|
-| 0–1 | `/jam-kickoff <theme>`: the theme's meanings, three pitches from different readings, each with the four pitch questions and the table questions ([`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md)) answered, and the game master's check of the three. **The owner picks one.** | One sentence a stranger understands. One verb. Gates 1 and 2 as drafts. |
+| 0–1 | `/jam-kickoff <theme>`, 45 minutes: the theme's meanings, eight seeds of two lines, and three of them as pitches from different meanings, each with the four pitch questions and the numbers and questions of [`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md) answered. The game master checks the three, the designer repairs once, and a second game master gives a verdict on the repaired text. **The owner picks one.** | One sentence a stranger understands. One verb. Every number of the sheet is filled in, and every pitch for two keeps the five limits. Gates 1 and 2 as drafts. |
 | 1–2 | Branch, scaffold, grey-box the verb with plain shapes. The producer opens `WAVES.md`. | The owner performs the verb and the game answers. |
 | 2–6 | **First playable**: start → play → lose or win → restart. The art director prepares three look stances on one page. | `npm run check` passes. The owner plays one full round. Gate 4. |
 | 6–8 | The owner plays for ten minutes. Is the verb worth building on with no art? A "no" changes the verb at this point. **The owner picks a look stance and names the one strength of the entry: look, sound, design or use of the theme.** | A yes, said out loud. A look direction and the one strength in `DESIGN.md`. |
@@ -106,7 +106,7 @@ After the jam, `/jam-keep` puts what people did with the build, the team's measu
 
 ## Open, for the owner
 
-- **Registration at the owner's site**, which the owner chose on 22 December 2026, and that site's rule on AI tools.
+- **Registration at the owner's site**, which the owner chose on 22 December 2026. The page of the site names no rule on AI tools (read on 22 December, after the choice), and question 10 of [`sheets/site-questions.md`](sheets/site-questions.md) asks the organisers for their own answer.
 - **Two answers from the owner's site**: who decides its awards and by what, and which 48 hours of the week the owner works.
 - **The licence of the jam game**, chosen before the upload (card M-1 in `docs/knowledge/market.md`).
 - **Where the jam game is shown beyond the jam's own page**: an itch.io upload by the owner, a development preview on this project's dashboard, or both.

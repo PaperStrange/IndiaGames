@@ -22,7 +22,7 @@ flowchart LR
 
 | Phase | Routine | Seats | The owner's part | Exit test |
 |---|---|---|---|---|
-| Idea | `/jam-kickoff`, step 1 | `game-designer`, `game-master` | Picks one pitch. | One sentence a stranger understands. One verb. |
+| Idea | `/jam-kickoff`, step 1 | `game-designer`, `game-master`, a second `game-master` | Picks one pitch. | One sentence a stranger understands. One verb. Every number of [`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md) is filled in. |
 | Grey-box | `/jam-kickoff`, steps 2 to 4 | `gameplay-engineer`, `art-director`, `game-designer`, `producer` | Performs the verb, says whether it is worth building on, picks a look stance and names the one strength. | `npm run check` passes. A yes, said out loud. |
 | Wave | `/jam-wave` | `producer`, then the seats on the wave card | Plays after each wave. Decides each cut. | The goal of the wave is playable, and the lead's `npm run check` passes after the last report. |
 | Check | `/playtest` | `playtester`, `game-master`, the owners of the repairs | Tries the two or three things an agent cannot judge. Watches a real player in silence. | A stranger finishes a round without help. |
@@ -49,7 +49,7 @@ A tier belongs to the task of a brief. One agent can work on different tiers in 
 
 | Tier | Work | Model the lead passes at launch |
 |---|---|---|
-| judge | Pitches, the round's state object, rules with a price, look directions, cut proposals | The session's own model, until the owner has said which weekly figure belongs to the lead's model ("The reading" below). After that, a model that leaves this figure alone, and the session's own model where the owner names it for the row |
+| judge | Pitches, their check and the second verdict, the round's state object, rules with a price, look directions, cut proposals | The session's own model, until the owner has said which weekly figure belongs to the lead's model ("The reading" below). After that, a model that leaves this figure alone, and the session's own model where the owner names it for the row |
 | build | A named step inside one file with an exit test: a texture, a sound, a set of texts, a scene, a repair | `sonnet` |
 | measure | Running checks, bot tables, overflow and contrast numbers, locale completeness, exports into `.scratch/` | `haiku` |
 
@@ -82,7 +82,9 @@ A review takes its model and effort from `/pr-review`: `sonnet` at level `record
 
 | From | To | Carried by |
 |---|---|---|
-| `game-master` | `game-designer`, the owner | The check of the three pitches against `docs/knowledge/game-design.md`, shown beside the pitches |
+| `game-designer` | `game-master` | `pitches.md` with the rule of each pitch in numbers, N1 to N3 and the answers of the sheet |
+| `game-master` | `game-designer` | `check.md` with the changes for each pitch and the tables measured with the changes in force |
+| A second `game-master` | The owner | `verdict.md` on the repaired pitches, shown beside them |
 | `game-designer` | `producer` | Must, Should, Could and "cut first" in `DESIGN.md` |
 | `art-director` | `game-artist` | The look direction in `DESIGN.md`, written after the owner's pick |
 | `gameplay-engineer` | `game-artist`, `audio-designer`, `writer-localizer` | The committed names: state object, texture names, sound names, text keys |
