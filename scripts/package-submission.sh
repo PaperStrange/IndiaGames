@@ -18,7 +18,7 @@ output_root="$(cd "$3" && pwd)"
 
 # 团队的工作记录：里面可以有 owner 的话、测试的结果和没有完成的计划，所以 source archive 不带它们。
 # 每一项是 git pathspec，相对于游戏目录；"*" 也匹配子目录里的文件。session-<时间>.json 是 src/session-log.js 保存的记录
-team_records=(DESIGN.md WAVES.md FINDINGS.md RESTART.md CHECKPOINT.md SUBMISSION.md '*.log' '*session-20*.json')
+team_records=(DESIGN.md WAVES.md FINDINGS.md RESTART.md CHECKPOINT.md SUBMISSION.md AI-STATEMENT.md '*.log' '*session-20*.json')
 
 version="$(git -C "$source_folder" show HEAD:./package.json | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")"
 source_commit="$(git -C "$source_folder" rev-parse HEAD)"

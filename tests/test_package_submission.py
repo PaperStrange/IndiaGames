@@ -106,7 +106,7 @@ class PackageSubmissionTest(unittest.TestCase):
 
     def test_the_source_leaves_out_the_records_of_the_team(self):
         records = (
-            "DESIGN.md", "WAVES.md", "FINDINGS.md", "RESTART.md", "CHECKPOINT.md", "SUBMISSION.md",
+            "DESIGN.md", "WAVES.md", "FINDINGS.md", "RESTART.md", "CHECKPOINT.md", "SUBMISSION.md", "AI-STATEMENT.md",
             "check.log", "evidence/quick.log", "evidence/session-2027-01-02T17-10-00-000Z.json",
         )
         kept = {"README.md": "How to run the game.\n", "page/design.md": "A file of the game.\n"}

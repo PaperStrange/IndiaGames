@@ -88,9 +88,9 @@ Measured on 23 December 2026 on the practice game Same Potato, whose round takes
 
 | Step | Minutes |
 |---|---|
-| The package, with the full check of the game and the unzipped copy played | 11.5 |
+| The package, with the full check of the game | 11.5 |
 | `npm ci` in the game's folder | 0.1 |
-| The pictures of one round | 1.5 |
+| The pictures of one round, played on the unzipped build | 1.5 |
 | The recording of one round | 2.1 |
 
 They make 15.2 minutes of the 20 from the frozen commit to the finished package. The game and the recording then played from a folder with no network, and one script with the keys of both players started, finished and restarted a round.
@@ -98,7 +98,7 @@ They make 15.2 minutes of the 20 from the frozen commit to the finished package.
 | File | Made by | Holds |
 |---|---|---|
 | `<game-id>-<version>-build.zip` | `scripts/package-submission.sh`, through `scripts/export-development.sh` | The development export, with `index.html` and `third-party-notices.txt` at the top of the zip. The second file names the packages that Vite finds in the bundle, with their licences; `phaser-parts-licenses.txt` for the code inside Phaser's own file and `vite-LICENSE.txt` stand beside it. The packaging stops when `third-party-notices.txt` is missing. |
-| `<game-id>-<version>-source.zip` | the same | The game's folder at the source commit, without the team's working records: `DESIGN.md`, `WAVES.md`, `FINDINGS.md`, `RESTART.md`, `CHECKPOINT.md`, `SUBMISSION.md`, logs and saved session logs. The list stands in the script. |
+| `<game-id>-<version>-source.zip` | the same | The game's folder at the source commit, without the team's working records: `DESIGN.md`, `WAVES.md`, `FINDINGS.md`, `RESTART.md`, `CHECKPOINT.md`, `SUBMISSION.md`, `AI-STATEMENT.md`, logs and saved session logs. The list stands in the script. |
 | `<game-id>-<version>.json`, `SHA256SUMS` | the same | The build manifest and the hashes of the three files |
 | `captures/` | `scripts/capture-play.mjs` | Pictures of one round played by a script on the unzipped build, `cover.png`, and `captures.json` with where they come from |
 | `round.mp4` | `scripts/capture-play.mjs` | The title, one whole round and the result screen of the packaged build, with the sound of the game. It replaces a demo that fails on the stage (`sheets/booth-setup.md`) and stays outside the upload. |
