@@ -50,4 +50,4 @@ The owner, 16 December 2026: "I don't want you rely on my art sense and judgemen
 - Lessons are structures and measures. Characters, levels and looks of a specific existing game stay with that game.
 - Agents do not see or hear. Lessons about look and sound are written as things an agent can measure, and people's eyes and ears judge: the owner's and those of players.
 - A statement about fun or understanding is a hypothesis until a person plays.
-- The lead names the knowledge file in an agent's brief; the agent reads that file and no other knowledge file.
+- An agent reads the knowledge file that the lead names in its brief and the knowledge files that its role in `.claude/agents/` names. The other knowledge files stay closed.
