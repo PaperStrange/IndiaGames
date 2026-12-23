@@ -53,6 +53,47 @@ Expected rounds won by the row against the column, in percent (agent model, 200 
 | Wait | 0 | 0 | 0 |
 | Stay behind | 12.0 | 98.0 | 46.5 |
 
+## Look direction
+
+Look `slant`, standby `plain`. A placeholder pick of the practice lead; the owner has not seen it. Work in `src/looks/slant.js` and `src/art.js`, same texture names. Feel is expectation; numbers are from the code.
+
+**Stance:** the game is a menu that fights back: each player is the tip of a slanted slab from their own side. **Harmony break:** a 13-pointed white-and-black burst opens under the two only at night, both in one yard, closer than 260 px (test the sides with x < 640). I expect 1 to 6 times a round, not measured. No burst by day; title and result keep theirs.
+
+**Present build, to repair:** the ground is `#ffd21a` in all states and only the 100 px sky (13.9 % of the field) changes; white sky on yellow 1.45; amber stripes on yellow 1.11; sock 28 x 34, carried 17 x 20; key picture 48 with 4 px strokes; player 2's day band sticks out about 9 px a side and the night band is 12 x 5; the burst shows at the start of a round, across the fence.
+
+**Inks, five:** yellow `#ffd21a`, black `#0c0c0c`, white `#ffffff`, duskSky `#ff8a5c`, nightSky `#8fa3c4`. Remove `amber` and `dawnSky`. Black reads on them at 13.49, 19.56 (white), 8.42 and 7.64. No white words on coral (2.32) or blue (2.56).
+
+| State | Ground colour (whole 1280 x 720) | Sky role |
+|---|---|---|
+| day | yellow | `skyDay`: yellow |
+| 2 s warning of dusk | duskSky | `skyDusk`: duskSky |
+| night | nightSky | `skyNight`: nightSky |
+| 2 s warning of dawn | duskSky (mask and open fence tell it from dusk) | `skyDawn`: duskSky |
+| title, result | yellow, white stripes with a 4 px black edge, slanted | |
+| pause | frozen round under black 60 %, yellow board | |
+
+In `grounds.play`, draw a full-field rectangle first and recolour it each frame. It gets no warning flag: import `TUNING`, `t = (roundSeconds - secondsLeft) % 20`, warning for t in 6 to 8 and 18 to 20. No stripes in play.
+
+**Drawn with care, two:** the two figures with apron and mask, and the hanging sock. All else is flat. Slabs keep their angles; far half height 80 becomes 48.
+
+- Player 1 is a disc 76 across; player 2 a tall leaning diamond 46 x 98. Black outline, white inside, within 100 x 100.
+- **Apron adds below the middle, mask adds above it**, each at least 16 px beyond the body.
+- Player 1 apron: a flared skirt, corners (24,66) (76,66) (96,98) (4,98). Player 2 apron: a flat sash across the middle, x 8 to 92, y 52 to 68.
+- Player 1 mask: one tail up to the right, tip near (99,4), and the white band 48 x 12. Player 2 mask: one tail up to the left, tip near (6,4), and a white band 30 x 10 edged black.
+- Sock: scale 1.6 (40 x 50 with edge; carried 24 x 30), black with white edge, a rounded heel and toe and two white cuff stripes of 4 px. No third ink.
+- Whose sock: the side of the fence, which is the yard it scores for. `src/rules.js` keeps socks by yard and not by who hung them; ask for nothing more.
+
+**Key pictures**, `KEY_PICTURE_SIZE` 56, strokes 6 px, one silhouette each:
+
+| Picture | Shape |
+|---|---|
+| hang | a line across the top with a sock hanging under it |
+| snatch | one solid block arrow pointing up, about 26 x 36, nothing else |
+| catch | a ring 28 across with a diagonal handle (a net), no crosshair; inverted: `keyInk` plate, `keyPlate` drawing |
+| lunge | two chevrons pointing right |
+
+**Limits, measured:** text at least 4.5 to 1; figures and socks at least 3 to 1 against each of the three grounds and on a slab; outline overlap of the two players at most 0.6, day and night; smallest text at least 14 CSS px at 844 x 390 (28 world px); title bounds at least 12 world px clear of the volume line with the line shown (if short, title `angle` -3 becomes -1.5); no sixth colour apart from blends.
+
 ## Scope
 
 - Must (a complete loop: start, play, end, restart): cart, hang, dusk, snatch, catch, lunge, a small picture above each figure of what the key does now (hang, snatch, catch or lunge), the dusk and dawn warning, dawn count, result, restart.
