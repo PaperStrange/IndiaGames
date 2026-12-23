@@ -95,7 +95,7 @@ Seven practice themes remain: *Echo · Thaw · Threshold · Too Many · Unfold �
 
 - [x] Pull request 47 is merged: "Six gates", the "Gates" table, `/jam-wave`, `/jam-keep`, `producer` and `WAVES.md` are on `main`.
 - [x] The practice run is done, and its minutes stand in the table below.
-- [ ] A fresh scaffold from the starter of the day passes the quick check and the full check, and the commit is named at the top of this file.
+- [x] A fresh scaffold from the starter of the day passes the quick check and the full check, and the commit is named at the top of this file.
 - [ ] Both looks pass the look reader, or the day runs in plain shapes.
 - [ ] The sample for two players is on the laptop as one file, and so is Same Potato, in its build without the log.
 - [ ] The owner has one message with the owner's moments of the day.
