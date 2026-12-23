@@ -191,12 +191,14 @@ const isTouching = (tile, { x, y }, halfSize) =>
 export const houseLights = {
   id: 'house-lights',
 
+  // grey 是没有选中的按钮的底板，cream 的文字在它上面的对比度是 7.45。
+  // 画面投影在有光的房间里时对比度变低：杂散光是白色亮度的 10% 时，这一对颜色仍然有 4.57
   inks: {
     navy: '#101a3a',
     coral: '#ff7a59',
     mint: '#b9f5dc',
     cream: '#fff0c2',
-    grey: '#4c5680',
+    grey: '#424b72',
   },
 
   roles: {
