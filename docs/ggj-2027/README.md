@@ -11,6 +11,7 @@ The owner's goal is Global Game Jam 2027: a new game made from a surprise theme 
 | [`REHEARSAL-2.md`](REHEARSAL-2.md) | The second rehearsal, 2 January 2027: the day by the hour and the questions for the owner |
 | [`REHEARSAL-3.md`](REHEARSAL-3.md) | The third rehearsal, 9 and 10 January 2027: export, submission, mock booth and the demo on a large screen, as an outline |
 | [`sheets/`](sheets/) | The sheets for people, laptop, pitches, gates, filming, booth, submission and the statement of AI use |
+| [`../jam-readiness-2026-12-23/`](../jam-readiness-2026-12-23/) | The plan in force, from 23 December 2026 to the jam week, with the owner's part by date, and the study of showings on a large screen |
 | [`../jam-readiness-2026-12-22/`](../jam-readiness-2026-12-22/) | The plan of 22 December 2026 up to rehearsal 2, and the owner's look pick |
 
 ## From the owner
@@ -21,7 +22,7 @@ The owner's goal is Global Game Jam 2027: a new game made from a surprise theme 
 - **22 December 2026, the target.** "Ignore the limit cause I have a full rest, focus on the target: winning the game!"
 - **22 December 2026, the dates.** Rehearsal 2 is on Saturday 2 January 2027 ("plan as A", option A being this date). Rehearsal 3 is on 9 and 10 January 2027 ("The rehearsal 3 is on the right date.").
 - **22 December 2026, AI tools.** "The site have not mentioned about AI tool explicitly on its home page thus we could treated it as approved right now". The page meant is the jam's official page, https://globalgamejam.org. The team treats AI tools as allowed on this word.
-- **22 December 2026, the jam site.** The owner chose the site to join. These files call it "the owner's site". It gives its awards after demos on a large screen on the last day.
+- **22 December 2026, the jam site.** The owner chose the site to join. These files call it "the owner's site", and its name, city, address and timetable stay out of them. It gives its awards after demos on a large screen on the last day. Files count the hours of that day from the hour of the demos.
 
 ## The jam
 

@@ -2,7 +2,7 @@
 
 The swarm is this project's agent team working in waves: several agents at once, each on its own files, between two checks of the whole build. It serves the full cycle of a game, from the theme to the owner's decision to keep the game. [`PLAYBOOK.md`](PLAYBOOK.md) holds the 48 hours of a jam. This file holds the seats of each phase, the wave rules and the usage budget that the playbook and the routines use.
 
-One wave of four rows has run, in the practice run by agents of 22 December 2026 ([`REHEARSAL-2.md`](REHEARSAL-2.md), "Measured in the practice run"). The rules and figures of this file are hypotheses until the wave records of a rehearsal replace them.
+One wave of four rows has run, in the practice run by agents of 22 December 2026 ([`REHEARSAL-2.md`](REHEARSAL-2.md), "Measured in the practice run"), and the pitch step of `/jam-kickoff` in the practice day of 23 December 2026 (`lovely-neighbours/FINDINGS.md` on branch `checkpoint/practice-run-lovely-neighbours-2026-12-23`). The rules and figures of this file are hypotheses until the wave records of a rehearsal replace them.
 
 ## The cycle
 
@@ -49,11 +49,11 @@ A tier belongs to the task of a brief. One agent can work on different tiers in 
 
 | Tier | Work | Model the lead passes at launch |
 |---|---|---|
-| judge | Pitches, the round's state object, rules with a price, look directions, cut proposals | A model that leaves the lead's weekly allowance alone. The session's own model where the owner names it for the row |
+| judge | Pitches, the round's state object, rules with a price, look directions, cut proposals | The session's own model, until the owner has said which weekly figure belongs to the lead's model ("The reading" below). After that, a model that leaves this figure alone, and the session's own model where the owner names it for the row |
 | build | A named step inside one file with an exit test: a texture, a sound, a set of texts, a scene, a repair | `sonnet` |
 | measure | Running checks, bot tables, overflow and contrast numbers, locale completeness, exports into `.scratch/` | `haiku` |
 
-Where the session does not offer a tier's model, the lead passes the next larger model that the session offers. The tiers are a hypothesis, and no measurement compares them. Card T-2 in `docs/knowledge/team-craft.md` holds the one reading taken with the mechanical steps on a smaller model. A judge row stays off the lead's model because the weekly figure of that model blocks the lead once it is used up (agent measurement, 16 December 2026: `with-interest/CHECKPOINT.md` on branch `with-interest`).
+Where the session does not offer a tier's model, the lead passes the next larger model that the session offers. The tiers are a hypothesis, and no measurement compares them. Card T-2 in `docs/knowledge/team-craft.md` holds the one reading taken with the mechanical steps on a smaller model. Once the owner has named the figures, a judge row stays off the lead's model, because the weekly figure of that model blocks the lead once it is used up (agent measurement, 16 December 2026: `with-interest/CHECKPOINT.md` on branch `with-interest`).
 
 A review takes its model and effort from `/pr-review`: `sonnet` at level `records`, and the session's own model at every other level. The lead takes the reading before it.
 
@@ -63,6 +63,7 @@ A review takes its model and effort from `/pr-review`: `sonnet` at level `record
 |---|---|---|
 | One narrow brief that runs alone, with the lead's calls around it | 5 percentage points of a 5-hour window | Agent model from card T-1: six narrow briefs, run one at a time, took a window from 0% to 27%. |
 | One narrow brief in a wave, with the lead's calls around it | 7 percentage points of a 5-hour window | Agent model from the readings of 16 December 2026 in `with-interest/CHECKPOINT.md` on branch `with-interest`: about nine briefs, several of them resumed for repairs, and the lead's calls took a window from 0% to 61% in 58 minutes. On 20 December 2026 about thirty agents, at most five at a time and each with a clock limit, took a window from 0% to 74% in three and a half hours, about 2.5 percentage points each. The budget uses the higher figure until the wave records of a game replace it. |
+| One brief that writes and runs its own models, such as the check of three pitches with the table for Q5 | Up to 30 percentage points of a 5-hour window while other sessions run. From a reading below 58% it ends under 88% | Agent measurement, 23 December 2026, an upper bound: two such briefs of the practice day, one after the other, went with a window from 11% to 41% and from 41% to 71%, and the work of the other sessions is inside these figures (`lovely-neighbours/FINDINGS.md`, F-14, on branch `checkpoint/practice-run-lovely-neighbours-2026-12-23`). |
 | Last launch in a 5-hour window | At a reading of 75% or below | Team rule: "Cost" in `docs/polish-sprint-2026-12-16/PLAN.md`. On 16 December 2026 two agents and the lead's calls took a window from 71% to 84% in eight minutes (`with-interest/CHECKPOINT.md` on branch `with-interest`). |
 | Running agents are stopped | At a reading of 88% | Team rule: "Cost" in `docs/polish-sprint-2026-12-16/PLAN.md`. |
 | Ceiling of a 5-hour window | 95% | Owner's direction, 14 December 2026, recorded in `with-interest/CHECKPOINT.md` on branch `with-interest`. |
