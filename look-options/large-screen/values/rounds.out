@@ -1,0 +1,9 @@
+plain seed 1: scores 920/640, light 0.009 to 0.059, 0 large changes, at most 0 in one second, ground update 0.00 ms at the 99th percentile
+plain seed 2: scores 800/720, light 0.009 to 0.089, 0 large changes, at most 0 in one second, ground update 0.00 ms at the 99th percentile
+plain seed 3: scores 620/550, light 0.009 to 0.240, 4 large changes, at most 2 in one second, ground update 0.00 ms at the 99th percentile
+slant seed 1: scores 920/640, light 0.497 to 0.699, 2 large changes, at most 2 in one second, ground update 0.10 ms at the 99th percentile
+slant seed 2: scores 800/720, light 0.490 to 0.744, 4 large changes, at most 2 in one second, ground update 0.10 ms at the 99th percentile
+slant seed 3: scores 620/550, light 0.512 to 1.000, 4 large changes, at most 2 in one second, ground update 0.10 ms at the 99th percentile
+house-lights seed 1: scores 920/640, light 0.034 to 0.157, 11 large changes, at most 2 in one second, ground update 0.20 ms at the 99th percentile
+house-lights seed 2: scores 800/720, light 0.032 to 0.161, 8 large changes, at most 2 in one second, ground update 0.20 ms at the 99th percentile
+house-lights seed 3: scores 620/550, light 0.025 to 0.152, 12 large changes, at most 1 in one second, ground update 0.20 ms at the 99th percentile
