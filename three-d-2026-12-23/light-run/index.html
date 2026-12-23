@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Light measurement</title>
+<style>
+  body { margin: 0; background: #E7E5DE; }
+  #paper { position: absolute; left: 100px; top: 100px; }
+  #paper canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+</style>
+<div id="paper"><canvas id="shade"></canvas><canvas id="side"></canvas><canvas id="ink"></canvas></div>
+<script type="module">
+  import { WIDTH, HEIGHT, LINE_HEIGHT, sweep, tint, dotPattern, shadeVector, makeStage } from './light.js';
+
+  const paper = document.querySelector('#paper');
+  const [shadeCanvas, sideCanvas, inkCanvas] = ['shade', 'side', 'ink'].map((id) => document.getElementById(id));
+  for (const canvas of [shadeCanvas, sideCanvas, inkCanvas]) Object.assign(canvas, { width: WIDTH, height: HEIGHT });
+  const stage = makeStage();
+  const pattern = dotPattern(shadeCanvas.getContext('2d'), 2);
+
+  const drawStroke = (context, points) => {
+    Object.assign(context, { lineWidth: 26, lineCap: 'round', lineJoin: 'round', strokeStyle: '#FF4FA3' });
+    context.beginPath();
+    points.forEach(([x, y], index) => (index ? context.lineTo(x, y) : context.moveTo(x, y)));
+    context.stroke();
+  };
+  const ROUTE = Array.from({ length: 120 }, (_, i) => [80 + i * 5.63, 260 - Math.sin((i / 119) * Math.PI) * 150]);
+
+  const setPose = (leanDegrees) => {
+    const lean = (leanDegrees * Math.PI) / 180;
+    const scale = paper.clientHeight / HEIGHT;
+    const place = (canvas, height) => {
+      canvas.style.transform = `matrix(1,0,0,${Math.cos(lean)},0,${-height * Math.sin(lean) * scale})`;
+    };
+    place(shadeCanvas, 0);
+    place(sideCanvas, 0);
+    place(inkCanvas, LINE_HEIGHT);
+  };
+
+  const drawLight = (lampDegrees, leanDegrees) => {
+    const shade = shadeCanvas.getContext('2d');
+    const [dx, dy] = shadeVector(LINE_HEIGHT, lampDegrees);
+    sweep(stage.shade, stage.scratch, inkCanvas, dx, dy);
+    shade.globalCompositeOperation = 'copy';
+    shade.drawImage(stage.shade, 0, 0);
+    shade.globalCompositeOperation = 'source-in';
+    shade.fillStyle = pattern;
+    shade.fillRect(0, 0, WIDTH, HEIGHT);
+    const side = sideCanvas.getContext('2d');
+    // 侧壁在纸页坐标里向上延伸 height * tan(lean),压缩后正好等于墨面抬起的距离
+    const rise = LINE_HEIGHT * Math.tan((leanDegrees * Math.PI) / 180);
+    side.globalCompositeOperation = 'copy';
+    if (rise > 0) {
+      sweep(stage.side, stage.scratch, inkCanvas, 0, -rise);
+      tint(stage.side, '#002A5B');
+      side.drawImage(stage.side, 0, 0);
+    } else side.clearRect(0, 0, WIDTH, HEIGHT);
+    setPose(leanDegrees);
+  };
+
+  window.setSize = (width, height) => Object.assign(paper.style, { width: `${width}px`, height: `${height}px` });
+  window.timeDrawing = (count, moving) => {
+    const times = [];
+    for (let frame = 0; frame < count; frame += 1) {
+      const start = performance.now();
+      drawLight(moving ? 70 - (40 * frame) / count : 70, moving ? (18 * frame) / count : 0);
+      shadeCanvas.getContext('2d').getImageData(0, 0, 1, 1);
+      sideCanvas.getContext('2d').getImageData(0, 0, 1, 1);
+      times.push(performance.now() - start);
+    }
+    return times;
+  };
+  window.timeAnimation = (count) =>
+    new Promise((resolve) => {
+      const gaps = [];
+      let previous = performance.now();
+      const tick = (now) => {
+        gaps.push(now - previous);
+        previous = now;
+        drawLight(70 - (40 * gaps.length) / count, (18 * gaps.length) / count);
+        if (gaps.length < count) requestAnimationFrame(tick);
+        else resolve(gaps.slice(1));
+      };
+      requestAnimationFrame(tick);
+    });
+  window.drawLight = drawLight;
+
+  // 斜置后的 #ink 仍用 game/src/main.ts 的 locate 换算;返回最大误差(纸页单位)
+  window.pointerError = (leanDegrees) => {
+    drawLight(30, leanDegrees);
+    const lean = (leanDegrees * Math.PI) / 180;
+    const scaleX = paper.clientWidth / WIDTH;
+    const scaleY = paper.clientHeight / HEIGHT;
+    const origin = paper.getBoundingClientRect();
+    const box = inkCanvas.getBoundingClientRect();
+    let worst = 0;
+    for (let x = 0; x <= WIDTH; x += 40) for (let y = 0; y <= HEIGHT; y += 40) {
+      const screenX = origin.left + x * scaleX;
+      const middle = paper.clientHeight / 2;
+      const screenY = origin.top + middle + (y * scaleY - middle) * Math.cos(lean) - LINE_HEIGHT * Math.sin(lean) * scaleY;
+      const foundX = ((screenX - box.left) * WIDTH) / box.width;
+      const foundY = ((screenY - box.top) * HEIGHT) / box.height;
+      worst = Math.max(worst, Math.hypot(foundX - x, foundY - y));
+    }
+    return worst;
+  };
+
+  // 竖墙开一个 gap 宽的口子,数低灯位时墙右侧影带里被照亮的比例
+  window.litShare = (gap) => {
+    const wall = inkCanvas.getContext('2d');
+    wall.clearRect(0, 0, WIDTH, HEIGHT);
+    wall.fillStyle = '#FF4FA3';
+    wall.fillRect(287, 0, 26, HEIGHT);
+    wall.clearRect(287, 260, 26, gap);
+    const [dx, dy] = shadeVector(LINE_HEIGHT, 30);
+    sweep(stage.shade, stage.scratch, inkCanvas, dx, dy);
+    const pixels = stage.shade.getContext('2d').getImageData(313, 200, Math.floor(dx), 140).data;
+    let lit = 0;
+    for (let i = 3; i < pixels.length; i += 4) if (pixels[i] < 128) lit += 1;
+    return lit;
+  };
+  window.sweepWidth = (lampDegrees) => {
+    window.litShare(0);
+    const [dx, dy] = shadeVector(LINE_HEIGHT, lampDegrees);
+    const draws = sweep(stage.shade, stage.scratch, inkCanvas, dx, dy);
+    const row = stage.shade.getContext('2d').getImageData(0, 260, WIDTH, 1).data;
+    let covered = 0;
+    for (let i = 3; i < row.length; i += 4) covered += row[i] / 255;
+    return { expected: 26 + dx, covered, draws };
+  };
+  drawStroke(inkCanvas.getContext('2d'), ROUTE);
+  window.drawStrokeAgain = () => { inkCanvas.getContext('2d').clearRect(0, 0, WIDTH, HEIGHT); drawStroke(inkCanvas.getContext('2d'), ROUTE); };
+  window.isReady = true;
+</script>
+</html>

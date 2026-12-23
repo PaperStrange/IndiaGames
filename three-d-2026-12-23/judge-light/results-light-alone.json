@@ -1,0 +1,1083 @@
+{
+ "outcome": "watered",
+ "load": [
+  0.16,
+  0.55,
+  0.73
+ ],
+ "timing": [
+  {
+   "turn": 1,
+   "size": "laptop",
+   "name": "drawing, from above",
+   "still": 29.2,
+   "drawing": 31.7,
+   "counts": {
+    "pink": 6656,
+    "teal": 1248,
+    "overprint": 0,
+    "ink": 891,
+    "litPaper": 232393,
+    "shadedPaper": 4512,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 1,
+   "size": "laptop",
+   "name": "after the test, tilt 22",
+   "still": 47.5,
+   "drawing": 50.4,
+   "counts": {
+    "pink": 2695,
+    "teal": 1716,
+    "overprint": 2856,
+    "ink": 891,
+    "litPaper": 230714,
+    "shadedPaper": 6828,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 1,
+   "size": "laptop",
+   "name": "leaf half turned, tilt 22",
+   "still": 44.5,
+   "drawing": 47.2,
+   "counts": {
+    "pink": 0,
+    "teal": 0,
+    "overprint": 2566,
+    "ink": 891,
+    "litPaper": 208898,
+    "shadedPaper": 33345,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 1,
+   "size": "laptop at ratio 2",
+   "name": "drawing, from above",
+   "still": 97.5,
+   "drawing": 98.8,
+   "counts": {
+    "pink": 26572,
+    "teal": 4992,
+    "overprint": 0,
+    "ink": 2376,
+    "litPaper": 930758,
+    "shadedPaper": 18102,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 1,
+   "size": "laptop at ratio 2",
+   "name": "after the test, tilt 22",
+   "still": 157.6,
+   "drawing": 159.9,
+   "counts": {
+    "pink": 10756,
+    "teal": 6864,
+    "overprint": 11517,
+    "ink": 2970,
+    "litPaper": 924632,
+    "shadedPaper": 26061,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 1,
+   "size": "laptop at ratio 2",
+   "name": "leaf half turned, tilt 22",
+   "still": 146.9,
+   "drawing": 149.8,
+   "counts": {
+    "pink": 0,
+    "teal": 0,
+    "overprint": 10222,
+    "ink": 2970,
+    "litPaper": 837554,
+    "shadedPaper": 132054,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 1,
+   "size": "phone at ratio 2",
+   "name": "drawing, from above",
+   "still": 39.7,
+   "drawing": 40.5,
+   "counts": {
+    "pink": 9699,
+    "teal": 1848,
+    "overprint": 0,
+    "ink": 1002,
+    "litPaper": 339103,
+    "shadedPaper": 6596,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 1,
+   "size": "phone at ratio 2",
+   "name": "after the test, tilt 22",
+   "still": 65.8,
+   "drawing": 67.7,
+   "counts": {
+    "pink": 3921,
+    "teal": 2464,
+    "overprint": 4207,
+    "ink": 1336,
+    "litPaper": 336096,
+    "shadedPaper": 10224,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 1,
+   "size": "phone at ratio 2",
+   "name": "leaf half turned, tilt 22",
+   "still": 60.9,
+   "drawing": 62.6,
+   "counts": {
+    "pink": 0,
+    "teal": 0,
+    "overprint": 3726,
+    "ink": 1336,
+    "litPaper": 304325,
+    "shadedPaper": 48861,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 2,
+   "size": "laptop",
+   "name": "drawing, from above",
+   "still": 29.5,
+   "drawing": 31.7,
+   "counts": {
+    "pink": 6656,
+    "teal": 1248,
+    "overprint": 0,
+    "ink": 891,
+    "litPaper": 232393,
+    "shadedPaper": 4512,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 2,
+   "size": "laptop",
+   "name": "after the test, tilt 22",
+   "still": 48.5,
+   "drawing": 50.1,
+   "counts": {
+    "pink": 2695,
+    "teal": 1716,
+    "overprint": 2856,
+    "ink": 891,
+    "litPaper": 230714,
+    "shadedPaper": 6828,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 2,
+   "size": "laptop",
+   "name": "leaf half turned, tilt 22",
+   "still": 44.8,
+   "drawing": 47.3,
+   "counts": {
+    "pink": 0,
+    "teal": 0,
+    "overprint": 2566,
+    "ink": 891,
+    "litPaper": 208898,
+    "shadedPaper": 33345,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 2,
+   "size": "laptop at ratio 2",
+   "name": "drawing, from above",
+   "still": 100.1,
+   "drawing": 100.8,
+   "counts": {
+    "pink": 26572,
+    "teal": 4992,
+    "overprint": 0,
+    "ink": 2376,
+    "litPaper": 930758,
+    "shadedPaper": 18102,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 2,
+   "size": "laptop at ratio 2",
+   "name": "after the test, tilt 22",
+   "still": 158,
+   "drawing": 161.3,
+   "counts": {
+    "pink": 10756,
+    "teal": 6864,
+    "overprint": 11517,
+    "ink": 2970,
+    "litPaper": 924632,
+    "shadedPaper": 26061,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 2,
+   "size": "laptop at ratio 2",
+   "name": "leaf half turned, tilt 22",
+   "still": 147.5,
+   "drawing": 149.2,
+   "counts": {
+    "pink": 0,
+    "teal": 0,
+    "overprint": 10222,
+    "ink": 2970,
+    "litPaper": 837554,
+    "shadedPaper": 132054,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 2,
+   "size": "phone at ratio 2",
+   "name": "drawing, from above",
+   "still": 38.5,
+   "drawing": 40.2,
+   "counts": {
+    "pink": 9699,
+    "teal": 1848,
+    "overprint": 0,
+    "ink": 1002,
+    "litPaper": 339103,
+    "shadedPaper": 6596,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 2,
+   "size": "phone at ratio 2",
+   "name": "after the test, tilt 22",
+   "still": 64.8,
+   "drawing": 67.8,
+   "counts": {
+    "pink": 3921,
+    "teal": 2464,
+    "overprint": 4207,
+    "ink": 1336,
+    "litPaper": 336096,
+    "shadedPaper": 10224,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 2,
+   "size": "phone at ratio 2",
+   "name": "leaf half turned, tilt 22",
+   "still": 60.4,
+   "drawing": 61.6,
+   "counts": {
+    "pink": 0,
+    "teal": 0,
+    "overprint": 3726,
+    "ink": 1336,
+    "litPaper": 304325,
+    "shadedPaper": 48861,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 3,
+   "size": "laptop",
+   "name": "drawing, from above",
+   "still": 28.9,
+   "drawing": 31.1,
+   "counts": {
+    "pink": 6656,
+    "teal": 1248,
+    "overprint": 0,
+    "ink": 891,
+    "litPaper": 232393,
+    "shadedPaper": 4512,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 3,
+   "size": "laptop",
+   "name": "after the test, tilt 22",
+   "still": 48.3,
+   "drawing": 49.6,
+   "counts": {
+    "pink": 2695,
+    "teal": 1716,
+    "overprint": 2856,
+    "ink": 891,
+    "litPaper": 230714,
+    "shadedPaper": 6828,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 3,
+   "size": "laptop",
+   "name": "leaf half turned, tilt 22",
+   "still": 44.2,
+   "drawing": 46.7,
+   "counts": {
+    "pink": 0,
+    "teal": 0,
+    "overprint": 2566,
+    "ink": 891,
+    "litPaper": 208898,
+    "shadedPaper": 33345,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 3,
+   "size": "laptop at ratio 2",
+   "name": "drawing, from above",
+   "still": 98.5,
+   "drawing": 101.4,
+   "counts": {
+    "pink": 26572,
+    "teal": 4992,
+    "overprint": 0,
+    "ink": 2376,
+    "litPaper": 930758,
+    "shadedPaper": 18102,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 3,
+   "size": "laptop at ratio 2",
+   "name": "after the test, tilt 22",
+   "still": 161.1,
+   "drawing": 167.6,
+   "counts": {
+    "pink": 10756,
+    "teal": 6864,
+    "overprint": 11517,
+    "ink": 2970,
+    "litPaper": 924632,
+    "shadedPaper": 26061,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 3,
+   "size": "laptop at ratio 2",
+   "name": "leaf half turned, tilt 22",
+   "still": 153,
+   "drawing": 155.8,
+   "counts": {
+    "pink": 0,
+    "teal": 0,
+    "overprint": 10222,
+    "ink": 2970,
+    "litPaper": 837554,
+    "shadedPaper": 132054,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 3,
+   "size": "phone at ratio 2",
+   "name": "drawing, from above",
+   "still": 40,
+   "drawing": 42,
+   "counts": {
+    "pink": 9699,
+    "teal": 1848,
+    "overprint": 0,
+    "ink": 1002,
+    "litPaper": 339103,
+    "shadedPaper": 6596,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 3,
+   "size": "phone at ratio 2",
+   "name": "after the test, tilt 22",
+   "still": 65.5,
+   "drawing": 67.2,
+   "counts": {
+    "pink": 3921,
+    "teal": 2464,
+    "overprint": 4207,
+    "ink": 1336,
+    "litPaper": 336096,
+    "shadedPaper": 10224,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  },
+  {
+   "turn": 3,
+   "size": "phone at ratio 2",
+   "name": "leaf half turned, tilt 22",
+   "still": 60.8,
+   "drawing": 62.2,
+   "counts": {
+    "pink": 0,
+    "teal": 0,
+    "overprint": 3726,
+    "ink": 1336,
+    "litPaper": 304325,
+    "shadedPaper": 48861,
+    "other": 0
+   },
+   "darkest": 0.49783549783549785,
+   "lightest": 1.0606060606060606,
+   "triangles": 380,
+   "calls": 5,
+   "error": 0
+  }
+ ],
+ "edges": [
+  {
+   "size": "laptop",
+   "tilt": 0,
+   "degrees": 0,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 0,
+   "degrees": 15,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 0,
+   "degrees": 30,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 0,
+   "degrees": 45,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 0,
+   "degrees": 60,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 0,
+   "degrees": 75,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 0,
+   "degrees": 90,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 0,
+   "degrees": 105,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 0,
+   "degrees": 120,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 0,
+   "degrees": 135,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 0,
+   "degrees": 150,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 0,
+   "degrees": 165,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 22,
+   "degrees": 0,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 22,
+   "degrees": 15,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 22,
+   "degrees": 30,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 22,
+   "degrees": 45,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 22,
+   "degrees": 60,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 22,
+   "degrees": 75,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 22,
+   "degrees": 90,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 22,
+   "degrees": 105,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 22,
+   "degrees": 120,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 22,
+   "degrees": 135,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 22,
+   "degrees": 150,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop",
+   "tilt": 22,
+   "degrees": 165,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 0,
+   "degrees": 0,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 0,
+   "degrees": 15,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 0,
+   "degrees": 30,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 0,
+   "degrees": 45,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 0,
+   "degrees": 60,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 0,
+   "degrees": 75,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 0,
+   "degrees": 90,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 0,
+   "degrees": 105,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 0,
+   "degrees": 120,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 0,
+   "degrees": 135,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 0,
+   "degrees": 150,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 0,
+   "degrees": 165,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 22,
+   "degrees": 0,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 22,
+   "degrees": 15,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 22,
+   "degrees": 30,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 22,
+   "degrees": 45,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 22,
+   "degrees": 60,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 22,
+   "degrees": 75,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 22,
+   "degrees": 90,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 22,
+   "degrees": 105,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 22,
+   "degrees": 120,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 22,
+   "degrees": 135,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 22,
+   "degrees": 150,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "laptop at ratio 2",
+   "tilt": 22,
+   "degrees": 165,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 0,
+   "degrees": 0,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 0,
+   "degrees": 15,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 0,
+   "degrees": 30,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 0,
+   "degrees": 45,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 0,
+   "degrees": 60,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 0,
+   "degrees": 75,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 0,
+   "degrees": 90,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 0,
+   "degrees": 105,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 0,
+   "degrees": 120,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 0,
+   "degrees": 135,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 0,
+   "degrees": 150,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 0,
+   "degrees": 165,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 22,
+   "degrees": 0,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 22,
+   "degrees": 15,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 22,
+   "degrees": 30,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 22,
+   "degrees": 45,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 22,
+   "degrees": 60,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 22,
+   "degrees": 75,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 22,
+   "degrees": 90,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 22,
+   "degrees": 105,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 22,
+   "degrees": 120,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 22,
+   "degrees": 135,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 22,
+   "degrees": 150,
+   "before": 3.82,
+   "after": 3.82
+  },
+  {
+   "size": "phone at ratio 2",
+   "tilt": 22,
+   "degrees": 165,
+   "before": 3.82,
+   "after": 3.82
+  }
+ ]
+}

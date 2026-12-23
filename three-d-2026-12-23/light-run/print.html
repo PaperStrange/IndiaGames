@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Printed shade measurement</title>
+<style>body { margin: 0; background: #E7E5DE; } #print { position: absolute; left: 0; top: 0; }</style>
+<canvas id="print"></canvas>
+<script type="module">
+  import { WIDTH, HEIGHT, LINE_HEIGHT, sweep, shadeVector } from './light.js';
+
+  const print = document.querySelector('#print');
+  const [mask, near, far, scratch] = Array.from({ length: 4 }, () => new OffscreenCanvas(WIDTH, HEIGHT));
+  const ink = mask.getContext('2d');
+  Object.assign(ink, { lineWidth: 26, lineCap: 'round', lineJoin: 'round' });
+  ink.moveTo(80, 260);
+  for (let i = 0; i < 120; i += 1) ink.lineTo(80 + i * 5.63, 260 - Math.sin((i / 119) * Math.PI) * 150);
+  ink.stroke();
+
+  const STEP_CSS = 6;
+  const dots = (context, radiusCss, ratio) => {
+    const size = Math.round(STEP_CSS * ratio);
+    const tile = new OffscreenCanvas(size, size);
+    const brush = tile.getContext('2d');
+    brush.fillStyle = '#1C1C1C';
+    brush.arc(size / 2, size / 2, radiusCss * ratio, 0, Math.PI * 2);
+    brush.fill();
+    return context.createPattern(tile, 'repeat');
+  };
+
+  // 影分两段印:靠墙一段用大网点,远端一段用小网点,代替柔边
+  window.timePrint = (cssWidth, cssHeight, ratio, count) => {
+    Object.assign(print, { width: cssWidth * ratio, height: cssHeight * ratio });
+    Object.assign(print.style, { width: `${cssWidth}px`, height: `${cssHeight}px` });
+    const page = print.getContext('2d', { willReadFrequently: false });
+    const layer = new OffscreenCanvas(print.width, print.height);
+    const plate = layer.getContext('2d');
+    const patterns = [dots(plate, 1.1, ratio), dots(plate, 1.9, ratio)];
+    const stamp = (source, pattern) => {
+      plate.globalCompositeOperation = 'copy';
+      plate.drawImage(source, 0, 0, layer.width, layer.height);
+      plate.globalCompositeOperation = 'source-in';
+      plate.fillStyle = pattern;
+      plate.fillRect(0, 0, layer.width, layer.height);
+      page.drawImage(layer, 0, 0);
+    };
+    const times = [];
+    for (let frame = 0; frame < count; frame += 1) {
+      const start = performance.now();
+      const [dx, dy] = shadeVector(LINE_HEIGHT, 55 - (25 * frame) / count);
+      sweep(near, scratch, mask, dx / 2, dy / 2);
+      sweep(far, scratch, near, dx / 2, dy / 2);
+      page.clearRect(0, 0, print.width, print.height);
+      stamp(far, patterns[0]);
+      stamp(near, patterns[1]);
+      page.getImageData(0, 0, 1, 1);
+      times.push(performance.now() - start);
+    }
+    times.sort((a, b) => a - b);
+    return { median: times[count >> 1], p95: times[Math.floor(count * 0.95)] };
+  };
+  window.isReady = true;
+</script>
+</html>

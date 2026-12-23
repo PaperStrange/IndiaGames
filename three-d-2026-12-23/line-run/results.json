@@ -1,0 +1,191 @@
+[
+  {
+    "name": "desktop page 630x390 at ratio 1, 16 layers",
+    "load": 1.5,
+    "flatMatch": {
+      "same": 30271,
+      "onlyScene": 325,
+      "onlyInk": 331
+    },
+    "flatColours": {
+      "paper": 92.94,
+      "overprint": 0.07,
+      "pink": 6.99
+    },
+    "tiltedDry": {
+      "paper": 92.79,
+      "overprint": 0.89,
+      "pink": 6.32
+    },
+    "tiltedHalfWet": {
+      "paper": 92.08,
+      "overprint": 3.79,
+      "pink": 4.05,
+      "teal": 0.09
+    },
+    "erased": {
+      "paper": 92.67,
+      "overprint": 3.03,
+      "pink": 4.25,
+      "teal": 0.05
+    },
+    "runFrameMs": 27.7,
+    "turnFrameMs": 21.2,
+    "drawAndUploadMs": 35.1,
+    "flatFrameMs": 32.8,
+    "triangles": 6496,
+    "calls": 2,
+    "error": 0
+  },
+  {
+    "name": "desktop page 630x390 at ratio 2, 16 layers",
+    "load": 1.79,
+    "flatMatch": {
+      "same": 30485,
+      "onlyScene": 104,
+      "onlyInk": 117
+    },
+    "flatColours": {
+      "paper": 92.93,
+      "overprint": 0.07,
+      "pink": 7
+    },
+    "tiltedDry": {
+      "paper": 92.8,
+      "overprint": 0.88,
+      "pink": 6.32
+    },
+    "tiltedHalfWet": {
+      "paper": 92.1,
+      "overprint": 3.77,
+      "pink": 4.04,
+      "teal": 0.09
+    },
+    "erased": {
+      "paper": 92.62,
+      "overprint": 3.08,
+      "pink": 4.26,
+      "teal": 0.04
+    },
+    "runFrameMs": 78.1,
+    "turnFrameMs": 55.9,
+    "drawAndUploadMs": 92.5,
+    "flatFrameMs": 89.2,
+    "triangles": 6496,
+    "calls": 2,
+    "error": 0
+  },
+  {
+    "name": "desktop page 630x390 at ratio 2, 16 layers, no shade",
+    "load": 1.82,
+    "flatMatch": {
+      "same": 30485,
+      "onlyScene": 104,
+      "onlyInk": 117
+    },
+    "flatColours": {
+      "paper": 93,
+      "pink": 7
+    },
+    "tiltedDry": {
+      "paper": 93.09,
+      "overprint": 0.59,
+      "pink": 6.32
+    },
+    "tiltedHalfWet": {
+      "paper": 92.67,
+      "overprint": 3.2,
+      "pink": 4.04,
+      "teal": 0.09
+    },
+    "erased": {
+      "paper": 93.3,
+      "pink": 4.26,
+      "overprint": 2.39,
+      "teal": 0.04
+    },
+    "runFrameMs": 43.7,
+    "turnFrameMs": 34.6,
+    "drawAndUploadMs": 54.1,
+    "flatFrameMs": 50.8,
+    "triangles": 5824,
+    "calls": 1,
+    "error": 0
+  },
+  {
+    "name": "phone page 354x219 at ratio 2, 16 layers",
+    "load": 1.83,
+    "flatMatch": {
+      "same": 30245,
+      "onlyScene": 296,
+      "onlyInk": 357
+    },
+    "flatColours": {
+      "paper": 92.94,
+      "overprint": 0.07,
+      "pink": 7
+    },
+    "tiltedDry": {
+      "paper": 92.81,
+      "overprint": 0.87,
+      "pink": 6.32
+    },
+    "tiltedHalfWet": {
+      "paper": 92.11,
+      "overprint": 3.76,
+      "pink": 4.04,
+      "teal": 0.09
+    },
+    "erased": {
+      "paper": 92.68,
+      "overprint": 3.02,
+      "pink": 4.26,
+      "teal": 0.05
+    },
+    "runFrameMs": 32.4,
+    "turnFrameMs": 25.6,
+    "drawAndUploadMs": 40.4,
+    "flatFrameMs": 37.6,
+    "triangles": 6496,
+    "calls": 2,
+    "error": 0
+  },
+  {
+    "name": "garden 904x560 at ratio 1, 24 layers",
+    "load": 1.87,
+    "flatMatch": {
+      "same": 30374,
+      "onlyScene": 191,
+      "onlyInk": 228
+    },
+    "flatColours": {
+      "paper": 92.93,
+      "overprint": 0.07,
+      "pink": 7
+    },
+    "tiltedDry": {
+      "paper": 92.78,
+      "overprint": 0.91,
+      "pink": 6.31
+    },
+    "tiltedHalfWet": {
+      "paper": 92.11,
+      "overprint": 3.75,
+      "pink": 4.05,
+      "teal": 0.09
+    },
+    "erased": {
+      "paper": 92.68,
+      "overprint": 3.02,
+      "pink": 4.25,
+      "teal": 0.05
+    },
+    "runFrameMs": 58.2,
+    "turnFrameMs": 43.6,
+    "drawAndUploadMs": 71.7,
+    "flatFrameMs": 70.4,
+    "triangles": 9408,
+    "calls": 2,
+    "error": 0
+  }
+]

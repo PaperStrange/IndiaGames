@@ -1,0 +1,22 @@
+{
+  "touchDriftUnits": 0,
+  "pageShiftAfterFlatteningUnits": 75.74,
+  "shoots": {
+    "three straight pieces round the blot": 1,
+    "one even arc round the blot": 1,
+    "arc with six small waves": 12,
+    "arc with four loops": 5
+  },
+  "contrast": {
+    "pink on paper": 2.41,
+    "overprint on paper": 11.24,
+    "overprint beside pink": 4.65,
+    "teal beside pink": 1.42,
+    "teal beside overprint": 3.28,
+    "ink on paper": 13.52,
+    "pink on ink": 5.6
+  },
+  "heightLeftAt25": 0.906,
+  "hiddenBehindWallOf20At25": 9.33,
+  "widthOfPageTurnedBy8": 904
+}
