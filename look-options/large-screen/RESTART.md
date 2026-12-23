@@ -65,6 +65,12 @@ The workshop's report of 23 December, 05:27 UTC, automated demo QA by an agent, 
 - `plain` belongs to the workshop's build: `loss` has the new ink `paleRed` `#ff7d93`, the texts of the room read 7.86 or more, the quiet texts 6.66, the dangers 4.65, the hearts 5.30. At 10% it is below the limits (3.00 on quiet texts); the workshop keeps it as the look of a dark room.
 - `gain` and `loss` need a plate in every look, and `src/look.js` stops the game without one. Slant and House lights have both. A score starts above the player's figure. This part is in review for `main` on `fix/starter-day-repairs-2026-12-22`.
 
+The workshop's message of 23 December, 09:22 UTC, on the head `b74a3ab` of the same branch:
+
+- The function that `grounds.play` returns also receives `phase`: `opening` (the first 0.7 seconds, while the dash waits), `playing`, and `ending` (the last ten seconds). Each comes once, in this order. `src/look.js` describes it. No look file needs a change for it.
+- With the look files of that branch, House lights gives the lessons and the key names 6.27 to 1 in `large`, and the texts of the room need 7. The darker grey of `d28429b` gives 7.45. The workshop runs the check with the package branch and reports a value that is still below 7.
+- `npm run check:look -- --short <look id>` is the quick form of the check.
+
 A stricter ground rule was measured as well: with the lowest quarter of the ring in place of the median, a player who crosses another object reads below 3 in all three looks (2.55, 1.99 and 2.26 in a dark room).
 
 ## Sources read in full on 23 December
@@ -79,7 +85,7 @@ Daktronics and Sharp sell LED walls. Their advice favours the dark stage of Hous
 
 ## Next steps
 
-1. Read the state of `plan/starter-demo-build-2026-12-23` (`62a9673` or later) and of `main` (`0d7fd88` or later).
+1. Read the state of `plan/starter-demo-build-2026-12-23` (`b74a3ab` or later) and of `main` (`0d7fd88` or later).
 2. One `web-fetch` agent reads a source with a number for how much darker a projector with a white segment shows yellow than white: the patent US 6453067 "Brightness gain using white segment with hue and gain correction", or a review by Sound & Vision, whose pages answered with 403 to `curl`. A search result names a claim of up to 66% less colour light, made by the makers of the competing kind of projector; no agent has read its page in full. The comment on yellow at the top of `slant.js` rests on this source: when none is found, reword the comment. At one third of its light, yellow against black gives about 2.4 at 10%, by arithmetic.
 3. Merge `origin/main` into the package branch, measure the three looks at the stage sizes on a checkout that joins the package branch and the workshop's build, and repair Slant and House lights inside `src/looks/`. `plain.js` stays with the workshop.
 4. Write the values into `LOOK.md`. The row of look 8 in "What each pick has to hold when it is built" takes the new grey: cream on `#424b72` 7.45, `#424b72` on `#101a3a` 2.02. The table of "The two look files" and the grid after a hit are measured again.
