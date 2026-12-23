@@ -65,7 +65,7 @@ The five limits, the three numbers, the eight questions and the two checks of th
 
 ### Usage and checks
 
-- 13 briefs: designer, game master, engineer, producer, four of the wave, the cold play, up to four repairs. Eight of them start in the opening five hours. Six are planned at 7 percentage points of the 5-hour window each. The designer's pitches and the game master's check with the tables of Q5 each run a model of their own and are planned at 7 to 30 points: 30 is an upper bound from the practice day of 23 December 2026, with the work of other sessions inside the reading. Together that is 56 to 102 points. At the upper bound the reading passes 75% after the fifth brief, and three rows of the wave wait for the reset of the window. The plan is that no other session runs on 2 January; that day then measures both briefs. Above a reading of 75%, or once a weekly figure has reached its stop value, no agent starts.
+- 13 briefs: designer, game master, engineer, producer, four of the wave, the cold play, up to four repairs. Eight of them start in the opening five hours. Six are planned at 7 percentage points of the 5-hour window each. The designer's pitches and the game master's check with the tables of Q5 each run a model of their own and are planned at 7 to 30 points: 30 is an upper bound from the practice day of 23 December 2026, with the work of other sessions inside the reading. The designer, the game master, the engineer and the producer come before the wave and take 28 to 74 points together. The window opens five hours before the wave, so its reset comes as the wave starts, and the four rows of the wave take 28 points of the new window. The plan is that no other session runs on 2 January; that day then measures both briefs. Above a reading of 75%, or once a weekly figure has reached its stop value, no agent starts.
 - An agent of the wave runs the quick check. The full check belongs to the lead and runs while no agent runs.
 
 ## Drawing the theme
@@ -98,6 +98,7 @@ Seven practice themes remain: *Echo · Thaw · Threshold · Too Many · Unfold �
 - [ ] Both looks pass the look reader, or the day runs in plain shapes.
 - [ ] The sample for two players is on the laptop as one file, and so is Same Potato, in its build without the log.
 - [ ] The owner has one message with the owner's moments of the day.
+- [ ] The 5-hour window of 2 January opens five hours before the wave. On the evening of 31 December, once the owner has given the hour of the pair, the lead schedules one small call for that moment.
 
 **1 January.** Every session rests and no scheduled task runs, so that the 5-hour window is free when the clock starts. The starter, the sheets and the readings below stay unchanged until the pair has played.
 
