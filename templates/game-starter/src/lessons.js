@@ -6,6 +6,7 @@ import { TUNING } from './tuning.js';
 // 玩家自己做到了这一项，这一行就换成他还没有做到的下一项；全部做到之后，这一行消失。
 // 一个玩家的动作只改变他自己的那一行。
 // 换成新游戏时改写 LESSONS 与 locales.js 里的文字；scene 在玩家做到一项的时候调用 learn(index, id)。
+// 一局分成几个阶段的游戏里，一项教学只在它的动作起作用的那个阶段显示。
 //
 //   id       这一项的名称
 //   control  做到它要用的动作，src/controls.js 的 controlLabelKeys 给出这个动作的控件名称

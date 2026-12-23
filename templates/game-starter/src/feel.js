@@ -1,4 +1,4 @@
-import { addText, PALETTE, PLAYER_FIGURE, showChoice, SIZES } from './art.js';
+import { addText, PALETTE, showChoice, SIZES } from './art.js';
 import { EVENTS } from './events.js';
 import { prefersReducedMotion } from './motion.js';
 import { playSound } from './sounds.js';
@@ -15,7 +15,8 @@ const WORDS_RISE = 48;
 // 一件事发生了：播放它的声音，显示它的全部画面。id 是 src/events.js 里 EVENTS 的一项。
 // details 是这一次的情况，每种声音与 effect 从里面读取自己需要的部分：
 //   x, y      发生的位置，world 像素
-//   words     显示在那个位置的文字
+//   words     显示片刻的文字，例如 "+10"
+//   figure    得到 words 的那个图形，一个 sprite 或 image，words 出现在它的上方
 //   notice    显示 words 的一个 text，它有自己的位置
 //   player    这件事属于哪个玩家，编号从 0 开始
 //   combo     玩家现在的 combo
@@ -52,12 +53,14 @@ export const EFFECTS = {
     scene.sparks.explode(count, x, y);
   },
 
-  // 文字出现在事件的上方，向上移动并逐渐淡出；减少动态效果时它保持静止，到时间后消失。
-  // 事件的位置上有一个玩家，文字的底板从他的图形的上边缘开始，所以图形露在外面
-  words(scene, { role }, { x, y, words }) {
-    const text = addText(scene, x, y, words, SIZES.smallestText, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
-    // 事件靠近 world 上边缘时，文字仍然完整地出现在画面里
-    text.setY(Math.max(y - (PLAYER_FIGURE.height + text.height) / 2, text.height / 2));
+  // 文字的底板从 figure 的上边缘开始，所以图形露在外面。文字向上移动并逐渐淡出；减少动态效果时它保持静止，到时间后消失
+  words(scene, { role }, { words, figure }) {
+    const text = addText(scene, 0, 0, words, SIZES.smallestText, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
+    const { width, height } = text.getBounds();
+    const { centerX, top } = figure.getBounds();
+    // 图形靠近 world 的边缘时，文字仍然完整地出现在画面里
+    const rightmostX = scene.cameras.main.width - width / 2;
+    text.setPosition(Math.min(Math.max(centerX, width / 2), rightmostX), Math.max(top - height / 2, height / 2));
     if (prefersReducedMotion()) {
       scene.time.delayedCall(WORDS_MILLISECONDS, () => text.destroy());
       return;

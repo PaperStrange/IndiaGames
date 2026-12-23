@@ -95,7 +95,7 @@ test('the overlap of two rectangles is the shortest way apart, tilted ones too',
   near(overlapDepth(square, rectangle(15, 15, 20, 20, 45)), Math.sqrt(200) + 10 - Math.sqrt(450));
 });
 
-test('the overlap of two outlines follows their shapes,whatever their place, and counts a hole as part of the figure', () => {
+test('the overlap of two outlines follows their shapes, whatever their place, and counts a hole as part of the figure', () => {
   const figure = (width, height, isInside) => {
     const mask = new Uint8Array(width * height);
     for (let index = 0; index < mask.length; index += 1) mask[index] = isInside(index % width, Math.floor(index / width)) ? 1 : 0;

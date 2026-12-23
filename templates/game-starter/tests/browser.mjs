@@ -703,6 +703,33 @@ function assertOutSign(frames, label) {
   }
 }
 
+// 从现在起记录一局里每一段新出现的得分与失去生命的文字，用 readWordsRecording 取回记录。每一项是 { words, covered, isAtTop }：
+// covered 是文字的底板盖住它的玩家的图形的高度，world 像素；isAtTop 表示文字已经在 world 的上边缘，不能更高。
+// 事件发生的那一刻，玩家的图形还在上一步的位置上，所以与上一步的图形比较
+const startWordsRecording = (target) =>
+  target.evaluate(() => {
+    const recording = [];
+    window.wordsRecording = recording;
+    const seen = new Set();
+    let before = null;
+    window.game.events.on('poststep', () => {
+      if (!window.game.scene.isActive('play')) return;
+      const figures = window.listFigures().players;
+      const now = window.describeRound().players.map(({ score, lives }, index) => ({ score, lives, top: figures[index]?.getBounds().top ?? null }));
+      for (const { object, kind } of window.describeEffects().effects) {
+        if (!kind.endsWith('text') || seen.has(object)) continue;
+        seen.add(object);
+        const { top, bottom } = object.getBounds();
+        const isOwner = (player, index) => (kind === 'gain text' ? now[index].score > player.score : now[index].lives < player.lives);
+        const covered = before.filter(isOwner).map((player) => Math.max(0, bottom - player.top));
+        recording.push({ words: object.text, covered: Math.min(...covered), isAtTop: top < 1 });
+      }
+      before = now;
+    });
+  });
+
+const readWordsRecording = (target) => target.evaluate(() => window.wordsRecording);
+
 // 逐帧记录每个玩家的位置，持续 milliseconds 毫秒，并且至少记录 SMALLEST_RECORDING 帧；
 // 安装完成之后返回，用 finishMotionRecording 取回记录
 const SMALLEST_RECORDING = 10;
@@ -1827,15 +1854,20 @@ try {
     `on a touch phone held upright (390x844) the turn hint shows as page text (${turnSummaries.join(', ')}) and the round pauses; at 844x390 the hint is gone and the round continues`,
   );
 
-  // ---------- 桌面：由检查推进的一局，每一步都画出来与只计算不画，结果相同 ----------
+  // ---------- 桌面：由检查推进的一局，每一步都画出来与只计算不画，结果相同。得分的文字出现在玩家的图形上方 ----------
+  // 动作让图形变大或者变小的那一刻，图形的上边缘可以移动这么多 world 像素
+  const FIGURE_CHANGE_WORLD_PIXELS = 4;
   const steppedResults = [];
+  const steppedWords = [];
   for (const stepsPerDrawing of [1, Infinity]) {
     const steppedPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     await watch(steppedPage, `one step in ${stepsPerDrawing} drawn`);
     const stepper = await openStepped(steppedPage, `${baseUrl}?seed=1&lang=en`, stepsPerDrawing);
     await startRound(steppedPage, stepper);
+    await startWordsRecording(steppedPage);
     await playToEnd(steppedPage, stepper.step);
     steppedResults.push(await readResult(steppedPage));
+    steppedWords.push(...(await readWordsRecording(steppedPage)));
     await steppedPage.close();
   }
   const [drawnResult, computedResult] = steppedResults;
@@ -1843,6 +1875,12 @@ try {
   passed(
     `seed 1 with ${CHECKED_MODE} ends the same with every step drawn and with none drawn: ${drawnResult.players.map((player) => player.score).join(' and ')} (${drawnResult.reason})`,
   );
+  const freeWords = steppedWords.filter(({ isAtTop }) => !isAtTop);
+  assert.ok(freeWords.length > 0, 'the stepped rounds show words above a player');
+  for (const { words, covered } of freeWords) {
+    assert.ok(covered <= FIGURE_CHANGE_WORLD_PIXELS, `"${words}" appears above the figure of its player (${covered.toFixed(1)} world px of the figure are covered)`);
+  }
+  passed(`in two stepped rounds ${freeWords.length} of ${steppedWords.length} gains and losses appear above the figure of their player, the others at the upper edge of the world`);
 
   console.log('\nbrowser checks passed: no page errors, console errors or failed requests along the way');
 } finally {

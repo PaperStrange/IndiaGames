@@ -1,5 +1,5 @@
-// 读出每个画面的布局（先运行 npm run build）：在每个 look 与每种语言里打开每一个画面，bot 玩完一局，途中每 0.2 秒读一次，
-// 所以只显示片刻的通知也在里面。然后用手指与 gamepad 各开始一局，读出写着它们的名称的教学。
+// 读出每个画面的布局（先运行 npm run build）：在每个 look、每种语言与每个提供的 mode 里打开每一个画面，bot 玩完一局，
+// 途中每 0.2 秒读一次，所以只显示片刻的通知也在里面。然后读出一局的每一种结束的结算画面，以及用键盘、手指与 gamepad 开始的一局的全部教学。
 // 通过说明：停着的文字与图标都在画面里，互相不重叠，倾斜的文字按它自己的四个角计算。
 // 用法：node tests/layout-browser.mjs [look 的 id ...]，没有写 id 时检查 src/looks/index.js 里的每一个 look。
 // 全部 look 的全部问题一起打印出来，有问题的时候以错误结束。
@@ -8,10 +8,11 @@ import { chromium } from 'playwright';
 import { LESSONS } from '../src/lessons.js';
 import { LOCALES } from '../src/locales.js';
 import { LOOKS } from '../src/looks/index.js';
+import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { PLAYER_TEXTURES, SIGN_TEXTURES } from './game.mjs';
 import { overlapDepth } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
-import { builtFileUrl, CHECKED_KEYS, chooseCheckedMode, playToEnd, visitScreens } from './play.mjs';
+import { builtFileUrl, chooseMode, playToEnd, startNextRound, visitEndings, visitRound, visitTitles } from './play.mjs';
 
 const startedAt = performance.now();
 const VIEWPORT = { width: 1280, height: 720 };
@@ -71,10 +72,9 @@ function findProblems({ width, height, items }) {
   return problems;
 }
 
-// 用手指与 gamepad 开始一局。Playwright 没有 gamepad，按下它的按钮时游戏执行的是标题画面的 pressStart
-const startPoint = (index) => ({ x: (VIEWPORT.width * (index + 0.5)) / CHECKED_KEYS.length, y: VIEWPORT.height * 0.7 });
+// 玩家 index 用手指或者 gamepad 开始一局。Playwright 没有 gamepad，按下它的按钮时游戏执行的是标题画面的 pressStart
 const WAYS_TO_START = {
-  finger: (page, index) => page.touchscreen.tap(startPoint(index).x, startPoint(index).y),
+  finger: (page, index, playerCount) => page.touchscreen.tap((VIEWPORT.width * (index + 0.5)) / playerCount, VIEWPORT.height * 0.7),
   gamepad: (page, index) => page.evaluate((seat) => window.game.scene.getScene('title').pressStart(seat, 'pad'), index),
 };
 
@@ -101,8 +101,18 @@ async function checkLayouts(browser, look, lang) {
     return { context, page, stepper, keepProblems };
   };
 
-  // 打开每一个画面，由键盘操作
-  const readScreens = async () => {
+  // 一局刚刚开始，一项接一项地读出全部教学：每个玩家做到了一项，他的那一行就换成下一项。way 是开始这一局的方式
+  const readLessons = async (page, keepProblems, mode, way) => {
+    for (const { id } of LESSONS) {
+      keepProblems(await stepAndReadLayout(page, 'play', 0), `the lesson "${id}", started by ${way}, ${mode}`);
+      await page.evaluate(([playerCount, lessonId]) => {
+        for (let index = 0; index < playerCount; index += 1) window.learnLesson(index, lessonId);
+      }, [MODE_PLAYER_COUNTS[mode], id]);
+    }
+  };
+
+  // 打开 mode 的每一个画面，由键盘操作。标题画面在第一个 mode 里全部读出
+  const readScreens = async (mode) => {
     const { context, page, stepper, keepProblems } = await open();
     // 音量的那一行也在里面：按下音量键之后它显示片刻
     const visit = async (sceneKey, screen) => {
@@ -111,30 +121,31 @@ async function checkLayouts(browser, look, lang) {
     };
     const stepAndKeep = async (count) => {
       const layout = await stepAndReadLayout(page, 'play', count);
-      if (layout !== null) keepProblems(layout, 'during a round');
+      if (layout !== null) keepProblems(layout, `during a round, ${mode}`);
     };
-    const playRound = () => playToEnd(page, stepAndKeep, STEPS_PER_READING);
-    await visitScreens(page, stepper, visit, playRound);
+    if (mode === OFFERED_MODES[0]) await visitTitles(page, visit);
+    await visitRound(page, stepper, mode, visit, () => playToEnd(page, stepAndKeep, { mode, stepsPerDecision: STEPS_PER_READING }));
+    await visitEndings(page, stepper, mode, visit);
+    await startNextRound(page, stepper, mode);
+    await readLessons(page, keepProblems, mode, 'keys');
     await context.close();
   };
 
-  // 从 way 开始一局，一项接一项地读出全部教学：每个玩家做到了一项，他的那一行就换成下一项
-  const readLessons = async (way) => {
+  // 用 way 开始 mode 的一局，读出写着这种控件的名称的教学
+  const readLessonsStartedBy = async (way, mode) => {
     const { context, page, stepper, keepProblems } = await open();
-    await chooseCheckedMode(page);
-    for (const index of CHECKED_KEYS.keys()) await WAYS_TO_START[way](page, index);
+    await chooseMode(page, mode);
+    const playerCount = MODE_PLAYER_COUNTS[mode];
+    for (let index = 0; index < playerCount; index += 1) await WAYS_TO_START[way](page, index, playerCount);
     await stepper.waitForScene('play');
-    for (const { id } of LESSONS) {
-      keepProblems(await stepAndReadLayout(page, 'play', 0), `the lesson "${id}", started by ${way}`);
-      await page.evaluate(([playerCount, lessonId]) => {
-        for (let index = 0; index < playerCount; index += 1) window.learnLesson(index, lessonId);
-      }, [CHECKED_KEYS.length, id]);
-    }
+    await readLessons(page, keepProblems, mode, way);
     await context.close();
   };
 
-  await readScreens();
-  for (const way of Object.keys(WAYS_TO_START)) await readLessons(way);
+  for (const mode of OFFERED_MODES) {
+    await readScreens(mode);
+    for (const way of Object.keys(WAYS_TO_START)) await readLessonsStartedBy(way, mode);
+  }
   return { problems: [...problems.values()], layoutCount };
 }
 
