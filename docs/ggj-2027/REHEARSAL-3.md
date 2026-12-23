@@ -51,7 +51,7 @@ One jam hour becomes 30 minutes. The night takes eight of the 24 hours, and the 
 
 ### The card of the demo
 
-The card has four parts: the call for the players, the one sentence, the name of the game, and one sentence on the team of one person and AI agents. The owner writes the words, on the demo page of `sheets/gates-5-and-6.md`. The round starts from the title screen, and it ends on a result screen that shows the name of the game.
+The card has five parts: the call for the players, the one sentence, the name of the game, one sentence on the team of one person and AI agents, and one line on what existed before the first hour and what was made in the 48 hours (`sheets/ai-statement.md`). The owner writes the words, on the demo page of `sheets/gates-5-and-6.md`. The round starts from the title screen, and it ends on a result screen that shows the name of the game.
 
 **Two minutes from plugging in to the name of the game.** The stopwatch starts when the owner takes the cable of the large screen. The call for the players is spoken while the picture comes up, and the one sentence once the title screen shows. Cable, call and sentence take 45 seconds together, so a round of 60 to 75 seconds stays within the two minutes. A round of 90 seconds needs two minutes and a quarter; the minutes that the owner's site gives each team decide whether that fits.
 
@@ -68,7 +68,7 @@ The owner picks with both numbers and with what the audience did in those second
 
 ### Questions to the owner's site
 
-[`sheets/site-questions.md`](sheets/site-questions.md) holds ten questions as one message that the owner sends. The two that weigh most: who decides the awards and by what, and which hours count as a team's working time.
+[`sheets/site-questions.md`](sheets/site-questions.md) holds twelve questions as one message that the owner sends. The two that weigh most: who decides the awards and by what, and which hours count as a team's working time.
 
 ## Gates 1 to 4
 

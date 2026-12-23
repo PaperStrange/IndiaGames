@@ -57,6 +57,7 @@ Date: ____________ Game and commit: ________________________ Screen: ___________
 | The one sentence, once the title screen shows | <br>&nbsp; |
 | The name of the game, said while the result screen shows it | <br>&nbsp; |
 | The team: one person and AI agents, in one sentence | <br>&nbsp; |
+| What existed before the first hour, and what was made in the 48 hours | <br>&nbsp; |
 
 **2. Before the audience comes.** Title screen on the large screen yes / no. Full screen yes / no. Sound heard at the back of the room yes / no. Controls within reach of two people who stand yes / no.
 
