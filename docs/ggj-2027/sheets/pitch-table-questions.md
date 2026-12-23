@@ -12,9 +12,9 @@ A pitch that breaks a limit is changed before it is shown.
 4. Each player has one action key beside steering.
 5. The theme word stands nowhere on the screen, in none of the three languages, and neither does a word with the same meaning.
 
-## Six questions
+## Seven questions
 
-One line each, written beside the pitch. Q5 also takes the small table below. Cards G-16 and G-18 of `docs/knowledge/game-design.md`, both hypotheses, hold the reasons and the sources. For Q5 the rule under the table below decides: it counts rounds won.
+One line each, written beside the pitch. Q5 also takes the small table below. Q7 comes from the team's study of showings before an audience, 23 December 2026, finding 3. Cards G-16 and G-18 of `docs/knowledge/game-design.md`, both hypotheses, hold the reasons and the sources. For Q5 the rule under the table below decides: it counts rounds won.
 
 | | Question | A useful answer | The pitch is in doubt when |
 |---|---|---|---|
@@ -24,6 +24,7 @@ One line each, written beside the pitch. Q5 also takes the small table below. Ca
 | Q4 | How many keys does each person hold at once? | At most two for steering and one for the action | A key has to stay down while three others are pressed |
 | Q5 | Which act beats a rival who waits (card G-16)? | The name of the act, and the seconds of the round in which it exists | Waiting wins, or the act exists in the last moments only |
 | Q6 | For how many seconds of the round does a press change nothing, in the worst case of each player (card G-18)? | The seconds with every short pause of the key counted, their share of the round, and the second at which the key works again | A player who is out stays out until the round ends |
+| Q7 | What can the watchers shout that helps or hinders a player? | The words of the shout, and what the watchers see earlier than the player does | The watchers can only cheer |
 
 **The table for Q5.** The game master writes the share of rounds that the row wins against the column; a draw counts for neither. "Act" is the best plan that a person could follow from what the screen shows, written down in words. "Wait" is the stronger of two plans: a player who never presses, and a player who presses only after the other one has acted. "Stay behind" keeps a smaller score than the rival until the last help for the trailing player, or until the last part of the round in a game without such help, and then acts. The pitch passes when "Act" wins more rounds against "Wait" than "Wait" wins against it, when two players who both wait win fewer rounds together than two who act, and when "Stay behind" wins no more rounds against "Act" than "Act" wins against itself.
 
@@ -33,11 +34,22 @@ One line each, written beside the pitch. Q5 also takes the small table below. Ca
 | Wait | | | |
 | Stay behind | | | |
 
+## Two checks of the round
+
+A round on a stage has to end, and it holds the room when the winner is open until late (finding 5 of the same study; each point has a single source). The game master answers both from the same model as Q5, with the same three plans and one more: "Undo", a player who takes back every act of the other one at once. In a game whose acts cannot be taken back, "Undo" is left out. Once the game runs, the bots of the game play the same plans.
+
+| | Check | How it is measured | Passed when | Result |
+|---|---|---|---|---|
+| E1 | A round ends by its clock, whatever the two players do. | Every pair of the plans plays 100 rounds, each plan against itself as well, and two players who press nothing. Written down: the longest round in seconds. | Every round ends at its clock or earlier, and the model names a winner or a draw. In the running game the result screen shows it. | |
+| E2 | The lead can still change in the last ten seconds, through an act of a player. | "Act" plays 1000 rounds against "Act". The leader is the player who would win if the round ended at that moment. Counted are the rounds in which the player who leads ten seconds before the end does not win, a draw at the end included. A round with a draw at ten seconds has no leader and is not counted. Each counted round is played again from ten seconds before its end, with the same chance events and with every press of the player who was behind left out. When the leader then wins, a press turned the round. | At least 100 of the 1000 rounds were turned by a press. A change that the rule makes by itself does not count: help in the last moments is felt as less fair (card G-17). | |
+
+The figure of one round in ten is the team's hypothesis. A pitch that fails E1 is changed before it is shown. A pitch that fails E2 is shown with its number.
+
 One of the three pitches uses one of the owner's rule tricks (`docs/knowledge/play-notes.md`). For a rule with a price, the highest and the lowest value of both sides are compared before any code is written (card G-6 in `docs/knowledge/game-design.md`).
 
 ## The nine pitches of the drill, as examples
 
-Read from the text of the team's pitch drill of 22 December 2026 (`jam-readiness-2026-12-22/PITCH-DRILL-2026-12-22.md` on branch `ccr-b5f9f96b-8jmijd`). The numbers of Same Potato come from the game master's model in the practice run of the same day. Evidence class: an agent's reading and agent models. Nobody has played any of the nine.
+Read with Q1 to Q6 from the text of the team's pitch drill of 22 December 2026 (`jam-readiness-2026-12-22/PITCH-DRILL-2026-12-22.md` on branch `ccr-b5f9f96b-8jmijd`). The numbers of Same Potato come from the game master's model in the practice run of the same day. Evidence class: an agent's reading and agent models. Nobody has played any of the nine.
 
 | Pitch, theme | Round | Limit it breaks | Question that finds its weak point |
 |---|---|---|---|
@@ -48,5 +60,5 @@ Read from the text of the team's pitch drill of 22 December 2026 (`jam-readiness
 | All Is Well, "Bubble" | 75 s | none | Q3: the screen shows a spotlight and no bubble |
 | Too Close!, "Bubble" | 60 s | 4: the keys are thirty letters | Q4: two held keys and a poke are three letters at once |
 | Do Sit Down, "Make Me Laugh" | about 105 s | 3; and 2 while one player's eyes are shut | Q1: the cushion shows before a stranger knows to shut the eyes |
-| The Last Ha, "Make Me Laugh" | about 100 s | 3 | None of the six: a brave wait pays nothing, and hand speed decides the act |
+| The Last Ha, "Make Me Laugh" | about 100 s | 3 | None of Q1 to Q6: a brave wait pays nothing, and hand speed decides the act |
 | Careful With That Smile, "Make Me Laugh" | 90 s | none | Q2: after one mistake nothing is left to call out |
