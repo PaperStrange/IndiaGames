@@ -55,7 +55,7 @@ The pair plays the newest commit that passes the full check and on which the own
 1. The last earlier commit that passed. At the latest this is the build of gate 4.
 2. The starter's sample for two players.
 
-When the sample is played, gate 2 reads "not tested", and gate 3 and every measure of the log stay testable. Gate 1 keeps the result of the call.
+When the sample is played, gate 2 reads "not tested", and gate 3 and every measure of the log stay testable. Gate 1 keeps the result of the call. M15 and M16 are recorded with the name of the sample and lead to no repair.
 
 **When the game stops in front of the pair:** press 0, which saves the log (with the pair's yes to it); load the page again, once; when it stops again, open the next standby file. A reload ahead of the key loses the log.
 
@@ -65,7 +65,7 @@ The five limits, the three numbers, the eight questions and the two checks of th
 
 ### Usage and checks
 
-- 13 briefs: designer, game master, engineer, producer, four of the wave, the cold play, up to four repairs. Eight of them start in the opening five hours, at 7 percentage points each 56 points of the 5-hour window. Above a reading of 75%, or once a weekly figure has reached its stop value, no agent starts.
+- 13 briefs: designer, game master, engineer, producer, four of the wave, the cold play, up to four repairs. Eight of them start in the opening five hours. Seven are planned at 7 percentage points of the 5-hour window each. The game master's check of the three pitches, with the tables of Q5, is planned at 7 to 30 points: 30 is an upper bound from the practice day of 23 December 2026, with the work of other sessions inside the reading. Together that is 56 to 79 points, and the eighth brief starts at 72 or below. No other session runs on 2 January, so that day measures the check. Above a reading of 75%, or once a weekly figure has reached its stop value, no agent starts.
 - An agent of the wave runs the quick check. The full check belongs to the lead and runs while no agent runs.
 
 ## Drawing the theme
@@ -146,7 +146,7 @@ When a measured row is longer than its plan, hour 0 moves earlier by the differe
 | M13 | Minutes for each row of the day, usage for each brief, minutes of the owner | `producer`, in `WAVES.md` | They replace the figures of rehearsal 1 in the playbook. |
 | M14 | The smallest line read with ease from two metres | The owner | It sets the text size of the booth build. |
 | M15 | Which of the two games each player would show a friend, and why | The two cards | Both name the same game: its reason, in their words, goes to the designer ahead of the next pitches. The new game is always played first and for longer, so the answers describe this evening and rank no game. |
-| M16 | The name of the first game and what each player remembers a day later | The message of 3 January (`people.md`) | Nobody has the name: the name on the title and the result screen is a repair. What they remember is compared with what they wrote at F, minutes after playing. |
+| M16 | The name of the first game and what each player remembers a day later | The message of 3 January (`people.md`) | Nobody has the name: the name on the title and the result screen is a repair. What they remember is compared with what they wrote at F, minutes after playing. Same Potato was played last and can cover the first name; an answer that names it is recorded as such. |
 
 - M2 and M3 count every press of the action key, also a press that the game refuses, such as one in the first 0.7 seconds of a round.
 - With M6 at none and M7 below three together, one of the next three pitches is for one player.
@@ -157,7 +157,7 @@ When a measured row is longer than its plan, hour 0 moves earlier by the differe
 
 ## Afterwards
 
-1. The owner copies the results from the sheet into `DESIGN.md`, by labels only. Paper, cards and film stay with the owner, outside the repository. The log stays under `.scratch/`, and the repository receives its measures. When a visitor asks for deletion, the owner deletes the film and the log, and the lead deletes its copy of the log on the same day.
+1. The owner copies the results from the sheet into `DESIGN.md`, by labels only. The answers to the message of 3 January follow by 5 January in the same way. Paper, cards and film stay with the owner, outside the repository. The log stays under `.scratch/`, and the repository receives its measures. When a visitor asks for deletion, the owner deletes the film and the log, and the lead deletes its copy of the log on the same day.
 2. The game master turns the owner's words into cards, unchanged. The lead writes the cards on teamwork.
 3. `/jam-keep` puts the session, the measures and the lessons on one sheet, and the owner chooses keep, park or drop. The sheet states that it rests on one session.
 4. With fewer than four gates passed, the producer proposes cuts, and the owner decides each one.

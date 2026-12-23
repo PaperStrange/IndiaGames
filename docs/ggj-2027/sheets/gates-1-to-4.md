@@ -25,7 +25,7 @@ The sentence as read: __________________________________________________________
 
 One "no" to A2 keeps the camera off. After one "no" to A3, close the page at the end without the key 0. The log holds every key pressed on the page, letters included, so notes are written on paper.
 
-**4. The pair plays cold.** The title is open. Say B, step behind them and stay silent. C answers any question. Say D when they ask for help, or when neither has pressed anything for 90 seconds, and give only the help they ask for. Say E after a result, when they turn to you or 60 seconds pass with no new round. A round that reaches the result screen is a full round, also when it ends ahead of the clock. When they still play at minute 22, say S at the next result screen and write "still playing" under "Stopped at".
+**4. The pair plays cold.** The title is open. Say B, step behind them and stay silent. C answers any question. Say D when they ask for help, or when neither has pressed anything for 90 seconds, and give only the help they ask for. Say E after a result, when they turn to you or 60 seconds pass with no new round. A round that reaches the result screen is a full round, also when it ends ahead of the clock. When they still play at minute 22, say S at the next result screen, at minute 24 at the latest, and write "still playing" under "Stopped at".
 
 Player 1 on the screen is visitor ____ and player 2 is visitor ____
 
@@ -67,7 +67,7 @@ Second game (back of the page) played: yes / no / left out at minute ____ Thanks
 
 ## The second game and the spoken lines (back of the page)
 
-**The second game: Same Potato, five minutes, after part 5.** Past minute 33 leave it out and go to M. Say K. With a yes from both, open its file, which keeps no log, and stay silent; C and D stay allowed. After five minutes say S, then L, and wait until both have written on the back of their cards. "Neither" is an answer. Then say M to each, and I.
+**The second game: Same Potato, five minutes, after part 5.** Past minute 33 leave it out and go to M. Say K; after one "no", go to M. With a yes from both, open its file, press L until it shows the pair's language, and stay silent; C and D stay allowed. The camera stays off, and this file keeps no log. When it stops, load the page again, once. After five minutes, at a second stop or when they want to end, say S, then L, and wait until both have written on the back of their cards. "Neither" is an answer. Then say M to each, and I.
 
 **The spoken lines.** A line for two people is said to both of them.
 

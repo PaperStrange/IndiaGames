@@ -44,7 +44,7 @@ For the owner. The message goes to three people from outside the team who have s
 
 ## The message for 3 January 2027
 
-It goes to visitors 1 and 2, each alone, when they said yes to M on the session sheet. The owner copies the answers word for word into the two lines below, on the owner's own printed page. No answer by the evening of 4 January is written as "no answer", and nobody is asked twice.
+It goes to visitors 1 and 2, each alone, when they said yes to M on the session sheet. When the pair played one game, the message says "the game", 这个游戏 or そのゲーム in the place of "the first game", 第一个游戏 or 最初のゲーム. The owner copies the answers word for word into the two lines below, on the owner's own printed page. No answer by the evening of 4 January is written as "no answer", and nobody is asked twice.
 
 **English**
 
