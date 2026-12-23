@@ -71,8 +71,8 @@ A look file states at most five inks. Words sit on the pairs of the column "Word
 |---|---|---|---|---|---|
 | 2 | `#fff1d6` on `#c42b1e` 5.07 | `#1b0605` on `#c42b1e` 3.45 | The danger is the only filled shape. | The coil and the fold | The line is 5 units wide in a picture 360 units high, and player two reaches 1.81 in the model of the far view: the line gets wider. The red ground keeps the look clear of the closed direction "a white sheet with black ink" (A-3). |
 | 3 | `#f59a0c` 9.11, `#cff3ff` 17.16 and `#fff1c4` 17.84 on `#07070b` | `#e8294a` on `#07070b`: 4.64, kept for the danger | At the meeting the leads vanish and one hole of plain light is left. | The rose and the kite | Eight inks come down to five. Player one reaches 1.81 in the model of the far view. The walking light is the stance that keeps this look apart from Leaded Glass of The Thirteenth Bell (A-22). |
-| 7 | `#ffffff` on `#0c0c0c`, both ways round, 19.56; `#0c0c0c` on `#ffd21a` 13.49 | `#ffffff` on `#ffd21a` 1.45; `#f8c60f` on `#ffd21a` 1.11, for the stripes | No slab, no stripe and no line of words is level. | The two tips | Each slab holds its own angle. A white shape of the ground and each player carry a black edge. The white plates under words have none: the black words on them carry the contrast. A black object carries a white outline, which shows it where it crosses black. The figures, the letters and the layout are the team's own (A-17). |
-| 8 | `#fff0c2` 15.03, `#b9f5dc` 13.94 and `#ff7a59` 6.65 on `#101a3a`; `#fff0c2` on `#4c5680` 6.27, for a button that is not chosen | `#4c5680` on `#101a3a` 2.40; `#ff7a59` at half opacity on `#101a3a` 2.54, so the bell carries cream parts | At the meeting every light goes on. | The hand bell and the umbrella | Every numeral is cream: coral reaches 2.95 in the model of the far view and cream 5.84. The five inks hold exactly, with no colour between them. |
+| 7 | `#ffffff` on `#0c0c0c`, both ways round, 19.56; `#0c0c0c` on `#ffd21a` 13.49 | `#ffffff` on `#ffd21a` 1.45; `#f8c60f` on `#ffd21a` 1.11, for the stripes | No slab, no stripe and no line of words is level. | The two tips | Each slab holds its own angle. A white shape of the ground and each player carry a black edge. The white plates under words have none: the black words on them carry the contrast. A black object carries a white outline, which shows it where it crosses black. The words that a room reads and the hearts are black and white alone (A-31); yellow carries the instructions of the two players. The figures, the letters and the layout are the team's own (A-17). |
+| 8 | `#fff0c2` 15.03, `#b9f5dc` 13.94 and `#ff7a59` 6.65 on `#101a3a`; `#fff0c2` on `#424b72` 7.45, for a button that is not chosen and the names of the keys | `#424b72` on `#101a3a` 2.02; `#ff7a59` on `#101a3a` 3.15 with 10% of stray light, and 2.07 with the same light at the 70% opacity that follows a hit in the stage build, so the bell carries cream parts | At the meeting every light goes on. | The hand bell and the umbrella | Every numeral is cream: coral reaches 2.95 in the model of the far view and cream 5.84. The five inks hold exactly, with no colour between them. |
 | 9 | `#eadfc8` on `#050505` 15.42 | `#9a8c74` on `#050505` 6.19, for light in a room; `#ff3347` on `#050505` 5.65, kept for the danger | One red slit in a picture with no other colour. | The two figures | The light in a room is a gradient under grain, which gives 66 colours above 0.3% of the picture. Player two reaches 2.06 in the model of the far view. |
 
 State and ground colour (card A-18): in Slant the ground is `#ffd21a`, with a white burst behind the players when they meet, and the words sit on black and white slabs cut into the upper edge.
@@ -93,25 +93,43 @@ Both looks are files of the game starter: `templates/game-starter/src/looks/slan
 How each stance is built:
 
 - **Slant**: each player is the tip of a slab that follows them from their own side. When the players come closer than 260 pixels of the 1280 × 720 picture, a white burst opens behind them. Texts sit on tilted plates. A chosen button and the others tilt in opposite directions, as the two slabs do. The things to collect and the dangers are black with a white outline, and their shapes tell them apart: a small diamond and a larger square with eyes.
-- **House lights**: the stage is a board of 16 × 9 cells. The cells that a player can reach within two steps light up in that player's colour. A cell goes dark under a player, a thing to collect or a danger, so each of them stands in the dark. When the players come closer than 110 pixels, every light goes on for at least one second. The cells behind the scores and behind the bottom line stay dark, and the scores need no plate.
+- **House lights**: the stage is a board of 16 × 9 cells. The cells that a player can reach within two steps light up in that player's colour. A cell goes dark under a player, a thing to collect or a danger, so each of them stands in the dark. When the players come closer than 110 pixels, every light goes on for at least one second. In a round the cells behind every text without a plate stay dark, wherever the layout of a game puts the text.
 - **Reduced motion**: the slabs and the lit cells still follow the players. The size of the burst follows the distance between the players, and the burst does not pulse. The slabs of the title screen stand in their place from the start, and the footlights stand still.
 
-Agent measurement, 22 December 2026, headless Chromium with software rendering, `npm run check:look -- slant house-lights`, with the starter as it is on `main` at commit `ecda013`. The texts and the signs are read on every screen in en, ja and zh-Hans. The players, the things to collect, the dangers and the mark of a refused dash are read during one round in English with the seed 1 and with reduced motion. Each value is the lowest that was read; the outlines give the largest overlap.
+## The looks on a large screen
 
-| Look | Texts | Player one | Player two | Things to collect | Dangers | Mark of a refused dash | Hearts, sound control and other signs | Overlap of the outlines |
-|---|---|---|---|---|---|---|---|---|
-| Limit | 4.5 | 3 | 3 | 3 | 3 | 3 | 3 | 0.6 or less |
-| Slant | 13.39 | 12.13 | 3.37 | 12.18 | 5.37 | 5.29 | 12.18 | 0.46 |
-| House lights | 6.27 | 15.03 | 4.37 | 15.03 | 15.03 | 13.94 | 13.94 | 0.47 |
+Agent measurement, 23 December 2026, headless Chromium with software rendering. The build is the starter of the branch `plan/starter-demo-build-2026-12-23` at commit `59a14ef`, which has a second text size `large` for a room, together with the two look files as they stand beside this record. The command is `npm run check:look -- --stray-light <share> <look>`. The check of that commit reads the size `large` in English; for this reading one line of it was changed, so that it reads `large` in all three languages. The change is kept as `look-options/large-screen/large-in-three-languages.diff` on the branch `design/look-options-2026-12-22`, with the outputs in the folder `values/` beside it.
 
-For 1.2 seconds after a hit the starter draws a player at half opacity. The round above holds that moment for player two alone, so a script of the look studio, which stays outside the repository, read both players at half opacity with the same measure, on frames that the game drew itself. It put each player on 273 places of the field, in the usual figure and in the cooling figure, with the other player in three positions: 3,276 readings for each look.
+A projector and an LED wall stand in rooms with light in them, and that light lies on the picture. The measure adds the same share of the picture's white to both colours of a pair before it works out the contrast. Every cell below holds three values: a dark room, 5% of stray light and 10%. The two shares are the team's assumption (card A-31), and no projector was measured.
 
-| Look, player at half opacity | Player one, lowest | Player two, lowest | Readings below 3 |
+The texts and the signs are read on every screen in en, ja and zh-Hans and in both text sizes. The players, the things to collect, the dangers and the mark of a refused dash are read during whole rounds of two bots with the seed 1 and with reduced motion. Each value is the lowest that was read; the outlines give the largest overlap.
+
+| Measure | Limit | `plain` | Slant | House lights |
+|---|---|---|---|---|
+| Texts that the room reads, size `large` | 7 in a dark room, 4.5 with stray light | 7.86, 4.58, 3.43 | 19.56, 10.61, 7.48 | 7.45, 5.60, 4.57 |
+| All texts | 4.5 | 6.66, 3.96, 3.00 | 13.41, 7.45, 5.35 | 7.45, 5.60, 4.57 |
+| Player one | 3 | 13.29, 7.43, 5.35 | 11.63, 6.90, 5.08 | 15.03, 8.74, 6.34 |
+| Player two | 3 | 5.12, 3.16, 2.46 | 6.24, 4.66, 3.82 | 7.35, 4.50, 3.42 |
+| Things to collect | 3 | 12.49, 7.01, 5.07 | 7.94, 6.03, 4.91 | 15.03, 8.74, 6.34 |
+| Dangers | 3 | 4.65, 2.91, 2.29 | 12.18, 6.79, 4.91 | 15.03, 8.74, 6.34 |
+| Burst of a broken danger | 3 | 17.07, 9.40, 6.69 | 9.24, 6.29, 4.75 | 15.03, 8.74, 6.34 |
+| Mark of a refused dash | 3 | 16.87, 9.30, 6.62 | 5.29, 3.94, 3.21 | 13.94, 8.14, 5.93 |
+| Hearts, sound control and other signs | 3 | 5.30, 3.25, 2.52 | 12.18, 6.79, 4.91 | 13.94, 8.14, 5.93 |
+| Overlap of the outlines | 0.6 or less | 0.53 | 0.46 | 0.47 |
+
+- The texts that the room reads are all texts of the size `large` except the choices, the controls, the line for the volume and the version number: the name of the game, the clock, the scores, the lessons, the winner, the way to begin and the way to play again. In Slant and in House lights every one of them reaches 7 to 1 in a dark room and 4.5 to 1 with 10% of stray light. In House lights the lowest one is the name of a key on the title screen, on its grey plate; the clock, the scores and the winner reach 15.03, 8.74 and 6.34.
+- `plain` is a look for a dark room. With 10% of stray light its quiet texts, the words of a loss, player two, the dangers and the hearts are below their limits. A game that is shown in a room with light in it takes one of the two other looks.
+- The two players against each other, as the contrast between the mean lightness of the two figures: between 1.10 and 1.56 in Slant and in House lights in a dark room, and between 1.09 and 1.46 with 10% of stray light. Lightness alone does not tell the players apart in any of the looks. Their outlines do, and in House lights the hue of their light as well.
+
+For 1.2 seconds after a hit this build draws a player at 70% opacity. The script `after-hit-field.mjs` in the folder `look-options/large-screen/` of the study branch reads both players at that opacity with the measure of the check, on frames that the game drew itself. It puts each player on 273 places of the field, in the usual figure and in the cooling figure, with the other player in three positions: 3,276 readings for each look and each amount of light.
+
+| Look | Player one at 70% opacity, lowest | Player two at 70% opacity, lowest | Readings below 3 |
 |---|---|---|---|
-| Slant | 2.04 | 2.04 | 6 of 3,276 |
-| House lights | 4.62 | 4.37 | 0 of 3,276 |
+| Slant | 5.14, 4.03, 3.05 | 5.94, 4.03, 3.05 | 0 |
+| House lights | 7.80, 4.75, 3.59 | 7.35, 4.50, 3.42 | 0 |
 
-- At each of the six places in Slant, two or three of the colours yellow, black and white lie around the figure, because the edge of a slab or of a score board passes there. At two of the six the signs of player two at the top of the screen lie over player one. At full opacity the lowest value on the whole grid of places is 5.09 in Slant and 13.94 in House lights.
+- The table holds the usual text size. In the size `large`, on 77 places of the field, the lowest values are the same.
+- One place is outside this grid: the line for the volume, which shows for a moment after a press on its keys, has a grey plate in House lights. A player on that plate reads 7.45, 5.60 and 4.57 for player one and 6.92, 5.22 and 4.28 for player two. At 70% opacity player one reads 4.57, 3.55 and 2.98, and player two 4.32, 3.37 and 2.84. So with 10% of stray light both are a little below 3 while three things meet: the line for the volume shows, a player has just been hit, and that player stands on the line.
 - Whole rounds by two bots with the seeds 1, 2 and 3 end with the same scores in `plain`, in Slant and in House lights.
 - Nobody has looked at either look in the game. The values say that it can be read; whether it is good is for the owner's eye.
 
@@ -130,11 +148,11 @@ Agent measurement, 22 December 2026, headless Chromium with software rendering, 
 - **Floors**: text 4.5 to 1, each player 3 to 1 on its ground, overlap of the two outlines 0.6 or less. No source stands behind the value 0.6. All twelve looks pass.
 - **Player on its ground**: the contrast that the clearest 15% of the figure's pixels reach against the median ground round the figure, lowest of five moments.
 - **Overlap**: the shared area of the two filled outlines divided by their joint area, with both centred on each other.
-- **Far view**: an agent model of a projected picture seen from the back of a room. The picture is averaged to 160 × 90 pixels, and the projector gives 7 to 1 between white and black, so 7 is the highest value a pair can reach. The value 7 to 1 is the look studio's assumption, and no source stands behind it.
+- **Far view**: an agent model of a projected picture seen from the back of a room. The picture is averaged to 160 × 90 pixels, and the projector gives 7 to 1 between white and black, so 7 is the highest value a pair can reach. The value 7 to 1 is the one that an ANSI standard gives for a picture that people watch without working on it (card A-31).
 
 ## What stays for people
 
 - The owner's word on the two looks to build first, if the owner prefers another two.
 - Whether a look holds in a whole game: each sample shows nine seconds of one moment.
-- How each look reads on a real projector and on an LED wall, from the back of a room.
+- How each look reads on a real projector and on an LED wall, from the back of a room. A person who watches rehearsal 3 on 10 January 2027 from the back of the room gives the first reading; it decides whether the shares of 5% and 10% are near the truth, and a repair of the two look files after it fits before 20 January.
 - What a player who is not the owner says about the picks.

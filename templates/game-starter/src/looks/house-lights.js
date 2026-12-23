@@ -20,7 +20,7 @@ const TILE_PATTERNS = [
 const TILE_INKS = ['grey', 'coral', 'mint', 'cream'];
 
 // 玩家 1 是一只手摇铃，玩家 2 是一把伞。'#' 是玩家自己的颜色，'*' 总是奶油色。
-// 失去一条生命之后，starter 把玩家画成半透明，这时珊瑚色与背景的对比度只有 2.54，
+// 失去一条生命之后，starter 把玩家画成半透明，房间里有光照在画面上的时候，珊瑚色与背景的对比度低于 3，
 // 铃的边沿、铃锤与身上的一道反光因此是奶油色。画面的下边缘遮住铃锤与边沿的时候，反光还在画面里
 const BELL = ['...###...', '..#####..', '.#*#####.', '.#*#####.', '.#*#####.', '#########', '*********', '...***...', '....*....'];
 const UMBRELLA = ['....#....', '..#####..', '.#######.', '#########', '#.#.#.#.#', '....#....', '....#....', '..#.#....', '...##....'];
@@ -42,7 +42,10 @@ const MEET_NEAR = 110;
 const MEET_FAR = 170;
 const MEET_SECONDS = 1;
 
-// 一局进行时，分数、时间、控件与教学文字身后的格子保持熄灭，所以这些文字不需要底板。
+// 没有底板的文字也总是在黑暗里：它身后的格子在一局进行时熄灭，文字移动、出现或者换了内容之后也是这样。
+// TEXT_MARGIN 是文字左右两边保持黑暗的 world 像素，容得下教学文字左边的玩家标记
+const TEXT_MARGIN = PIXEL * 6;
+// 分数、时间、控件与教学文字平时的位置在一局里一直没有格子，文字不在的时候也是这样。
 // 每一项是 { 起始列, 结束列, 起始行, 结束行 }，结束的一列与一行也包括在内
 const PLAY_PANELS = [
   { left: 0, right: 4, top: 0, bottom: 1 },
@@ -184,19 +187,30 @@ function inkOfCell({ column, row }, seats) {
   return ink;
 }
 
-// 中心在 (x, y)、一半的宽与高是 halfSize 的对象，有没有碰到格子 tile 的图案
-const isTouching = (tile, { x, y }, halfSize) =>
-  Math.abs(tile.x - x) < TILE_HALF_SIZE + halfSize && Math.abs(tile.y - y) < TILE_HALF_SIZE + halfSize;
+// 中心在 (x, y) 的对象有没有碰到格子 tile 的图案
+const isTouching = (tile, { x, y }, halfWidth, halfHeight = halfWidth) =>
+  Math.abs(tile.x - x) < TILE_HALF_SIZE + halfWidth && Math.abs(tile.y - y) < TILE_HALF_SIZE + halfHeight;
+
+// 画面上每一段没有底板的文字：{ x, y, halfWidth, halfHeight }，x 与 y 是它的中心
+const findBareTexts = (scene) =>
+  scene.children.list
+    .filter((object) => object.type === 'Text' && object.visible && object.style.backgroundColor === null)
+    .map((text) => {
+      const { centerX, centerY, width, height } = text.getBounds();
+      return { x: centerX, y: centerY, halfWidth: width / 2 + TEXT_MARGIN, halfHeight: height / 2 };
+    });
 
 export const houseLights = {
   id: 'house-lights',
 
+  // grey 是没有选中的按钮的底板，cream 的文字在它上面的对比度是 7.45。
+  // 画面投影在有光的房间里时对比度变低：杂散光是白色亮度的 10% 时，这一对颜色仍然有 4.57
   inks: {
     navy: '#101a3a',
     coral: '#ff7a59',
     mint: '#b9f5dc',
     cream: '#fff0c2',
-    grey: '#4c5680',
+    grey: '#424b72',
   },
 
   roles: {
@@ -268,9 +282,12 @@ export const houseLights = {
         } else if (allLit && distance > MEET_FAR && secondsLeft < allLitUntilSecondsLeft) {
           allLit = false;
         }
+        const bareTexts = findBareTexts(scene);
         for (const tile of tiles) {
           const isCovered =
-            darkPlaces.some((place) => isTouching(tile, place, FIGURE_HALF_SIZE)) || things.some((thing) => isTouching(tile, thing, THING_HALF_SIZE));
+            darkPlaces.some((place) => isTouching(tile, place, FIGURE_HALF_SIZE)) ||
+            things.some((thing) => isTouching(tile, thing, THING_HALF_SIZE)) ||
+            bareTexts.some((text) => isTouching(tile, text, text.halfWidth, text.halfHeight));
           if (isCovered) tile.light(null);
           else tile.light(allLit ? 'cream' : inkOfCell(tile, seats));
         }
