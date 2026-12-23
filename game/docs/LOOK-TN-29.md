@@ -10,7 +10,7 @@ Two inks on one sheet, as a risograph prints them. The player's line prints in f
 
 Two things carry fine detail; everything else stays a flat one-ink shape.
 
-1. The player's line: its edge overprints where it meets water, and its end fades out as a halftone of pink dots while it is being drawn.
+1. The player's line: where water runs through it, a channel 12 page units wide prints in overprint with teal dashes running on it, between two pink edges; its outer edge overprints where it meets water, and its end fades out as a halftone of pink dots while it is being drawn.
 2. The seed as it opens: the opened seed prints in both inks with the overprint where they cross.
 
 Drop, blot, page marks and buttons are flat shapes in one ink each.

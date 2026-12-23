@@ -47,6 +47,12 @@ test('save validator bounds and protects data instead of trusting hostile or fut
   data.set(SAVE_KEY,'broken'); assert.equal(loadGarden(store).kind,'protected');
   const denied: Store = { getItem(){throw Error('denied');}, setItem(){throw Error('denied');}, removeItem(){throw Error('denied');} }; assert.equal(saveGarden(denied,g),'unavailable');
 });
+test('the texts say what this build does: saving names no AI, and no sentence promises pressure, glow or amber', () => {
+  for (const locale of LOCALES) {
+    assert.doesNotMatch(CATALOGS[locale].saveHint, /AI|人工|智能|知能/i);
+    for (const message of Object.values(CATALOGS[locale])) assert.doesNotMatch(message, /pressure|glow|amber|筆圧|光る|黄色|压感|发光|琥珀/i);
+  }
+});
 test('all messages exist in every locale; Traditional Chinese is not silently relabelled', () => {
   for (const locale of LOCALES) { assert.deepEqual(Object.keys(CATALOGS[locale]).sort(),Object.keys(CATALOGS.en).sort()); assert.ok(Object.values(CATALOGS[locale]).every(Boolean)); }
   assert.equal(preferredLocale(null,['zh-TW']),'en'); assert.equal(preferredLocale(null,['zh-CN']),'zh-Hans'); assert.equal(preferredLocale('ja',['en']),'ja');

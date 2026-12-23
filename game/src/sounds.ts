@@ -106,11 +106,11 @@ export const SOUNDS: Record<SoundId, Sound> = {
     play: (now, i) => { const at = noise(i.rub, 0.25, now); i.rubFilter.frequency.setValueAtTime(600, at); i.rubFilter.frequency.linearRampToValueAtTime(1200, at + 0.25); },
   },
   'water-pass': {
-    hear: 'Three bright water drops rising: the water reaches the seed.', seen: 'A glowing trail along the line; the seed becomes a leaf; the success sentence.',
+    hear: 'Three bright water drops rising: the water reaches the seed.', seen: 'A dark trail inside the line; the seed becomes a leaf; the success sentence.',
     play: (now, i) => ['C5', 'E5', 'G5'].forEach((note, k) => i.bell.triggerAttackRelease(note, 0.08, now + k * 0.08)),
   },
   'water-fail': {
-    hear: 'A falling gulp, then a low note: the water stops or the blot drinks it.', seen: 'An amber trail where the water went; the sentence that says what to change.',
+    hear: 'A falling gulp, then a low note: the water stops or the blot drinks it.', seen: 'A dark trail inside the line where the water went; the sentence that says what to change.',
     play: (now, i) => { i.gulp.triggerAttackRelease('G2', 0.3, now); i.groan.triggerAttackRelease('D3', 0.18, now + 0.2); },
   },
   'ash-pass': {
@@ -118,7 +118,7 @@ export const SOUNDS: Record<SoundId, Sound> = {
     play: (now, i) => { const at = noise(i.air, 0.2, now); i.airFilter.frequency.setValueAtTime(700, at); i.pluck.triggerAttackRelease(['G4', 'D5'], 0.12, now + 0.2); },
   },
   'ash-fail': {
-    hear: 'A gritty, brighter hiss, then a rough falling pair of notes: ash gets in.', seen: 'An amber trail through the gap; the sentence that says what to change.',
+    hear: 'A gritty, brighter hiss, then a rough falling pair of notes: ash gets in.', seen: 'A dashed trail through the gap; the sentence that says what to change.',
     play: (now, i) => { const at = noise(i.air, 0.25, now); i.airFilter.frequency.setValueAtTime(2600, at); i.groan.triggerAttackRelease('A3', 0.14, now + 0.12); i.groan.triggerAttackRelease('F3', 0.2, now + 0.26); },
   },
   'moth-pass': {
