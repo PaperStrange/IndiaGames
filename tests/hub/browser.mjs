@@ -17,7 +17,7 @@ const githubRoot = 'https://github.com/PaperStrange/IndiaGames/';
 const siteName = 'the Dream Of a Quantum';
 const laneIds = ['memorable', 'vivid', 'bell', 'notebook'];
 const gameIds = { memorable: 'small-hours', vivid: 'keepers-frame', bell: 'thirteenth-bell', notebook: 'toms-notebook' };
-const previewVersions = { memorable: '0.4.0', vivid: '0.4.0', bell: '0.5.0', notebook: '0.3.0' };
+const previewVersions = { memorable: '0.4.0', vivid: '0.4.0', bell: '0.5.0', notebook: '0.3.1' };
 const gameFolders = ['small-hours', 'keepers-frame', 'thirteenth-bell', 'toms-notebook'];
 const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const blob = object => execFileSync('git', ['show', object], { cwd: root, maxBuffer: 16 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
