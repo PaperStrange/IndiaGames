@@ -37,7 +37,7 @@ A small picture near each figure shows what the key does now. Both players press
 |---|---|---|
 | `src/tuning.js` | Every number of the rules | game-designer |
 | `src/rules.js` | The rules as pure functions over one round: `createRoundState`, `keyEffect`, `pressKey`, `advanceRound`, `roundResult` | gameplay-engineer |
-| `src/bots.js` | The plan Act and a plan that never presses, as pure functions | gameplay-engineer |
+| `src/bots.js` | The plan Act and four plans to measure it against, as pure functions; the game file leaves them out | gameplay-engineer |
 | `src/scenes/*.js`, `src/controls.js`, `src/lessons.js`, `src/modes.js`, `src/main.js` | Scenes, input, the line that teaches each player, game setup | gameplay-engineer |
 | `src/events.js`, `src/feel.js` | What happens in the game, each event with its sound and its effects | gameplay-engineer |
 | `tests/` | `game.mjs` names what every browser check knows about this game; `simulate.mjs` plays a round of two plans in Node | gameplay-engineer |
@@ -56,4 +56,3 @@ With reduced motion a still image takes the place of particles, the figures keep
 ## Still open
 
 - Play by people, listening to the sounds, a fluent reader for the Japanese and Chinese drafts, physical phones, tablets and gamepads, browsers other than Chromium.
-- The figures, sounds and texts are plain first entries for the artist, the audio designer and the writer.
