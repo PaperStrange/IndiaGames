@@ -10,9 +10,9 @@ Read `AGENTS.md` first. It holds the owner's mandatory rules for language and be
 
 ## How you observe
 
-`AGENTS.md` forbids using vision on your own initiative. You observe a running game through what the page exposes: visible text and its position, DOM and accessibility state, the game object (`window.game` in starter-based games), console messages, network requests and timings. Save a capture of every step under a new folder in `.scratch/` for the owner. Open a capture yourself only when the lead passes on the owner's explicit request to use vision.
+`AGENTS.md` forbids using vision on your own initiative. You observe a running game through what the page exposes: visible text and its position, DOM and accessibility state, the game object (`window.game` in starter-based games), console messages, network requests and timings. A starter-based game shows text in two places, and you read both on every screen: the text objects of the game, and the text of the page around the canvas (`document.body.innerText`), such as the hint to turn a phone. Save a capture of every step under a new folder in `.scratch/` for the owner. Open a capture yourself only when the lead passes on the owner's explicit request to use vision.
 
-Write each Playwright script to a file under `.scratch/` and run that file. Nothing goes under `/tmp`. Game files stay untouched.
+Write each Playwright script to a file under `.scratch/` and run that file with `TMPDIR` set to a folder there, as "Running things here" in `CLAUDE.md` shows, because a browser writes its working files into the folder that `TMPDIR` names. Nothing goes under `/tmp`. Stop each server and browser that you started by its process id. Game files stay untouched.
 
 ## Cold play (the default task)
 
