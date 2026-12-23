@@ -106,7 +106,7 @@ After the jam, `/jam-keep` puts what people did with the build, the team's measu
 
 ## Open, for the owner
 
-- **Registration at the owner's site**, which the owner chose on 22 December 2026. The page of the site names no rule on AI tools (read on 22 December, after the choice), and question 10 of [`sheets/site-questions.md`](sheets/site-questions.md) asks the organisers for their own answer.
-- **Two answers from the owner's site**: who decides its awards and by what, and which 48 hours of the week the owner works.
+- **Joining the owner's site**, which the owner chose on 22 December 2026, once its page for 2027 is on the jam's list.
+- **Three answers from the owner's site**, asked in the owner's first note of 22 December 2026: who decides its awards and what they are judged on, which hours count as a team's working time, and whether it has its own rule on AI tools. Its own page names no such rule.
 - **The licence of the jam game**, chosen before the upload (card M-1 in `docs/knowledge/market.md`).
 - **Where the jam game is shown beyond the jam's own page**: an itch.io upload by the owner, a development preview on this project's dashboard, or both.
