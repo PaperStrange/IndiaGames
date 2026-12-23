@@ -31,16 +31,21 @@ The quick check takes seconds, and several checkouts can run it at once. The ful
 4. **Launch.** Launch in one message every remaining row whose "Waits for" row is committed. A row that waits for one of these starts once that row is committed. Each brief holds the knowledge file the agent reads, the checkout it works in (`git worktree add --detach .scratch/<name> origin/<slug>`, then `npm install` in the game folder), the files it may write, the one step, the commands of its row from "The checks of a wave", the exit test, and the instruction to commit its own step once these commands pass and to push it with `git push origin HEAD:<slug>`. When the push is rejected because another row arrived earlier, the agent runs `git fetch origin <slug>`, merges `origin/<slug>` into its checkout, runs `npm run check:quick` and pushes again. Pass the model of the row's tier with each launch. Each brief names a clock limit in minutes. Take the reading before each launch and each time a report arrives, and act on 75% and 88% as `docs/ggj-2027/SWARM.md` says. A row waits while the 5-hour figure stands above 75% or a weekly figure has reached its stop value.
 5. **Integrate.** When all reports are in and no agent runs, take the reading, which closes the wave's record, bring your checkout to the remote head with `git pull --ff-only origin <slug>` and run `npm run check` yourself. Remove the checkout of each agent whose step is committed and pushed. Read each report's measured values, resolve mismatches between the owners' files, commit on the game's branch, push, and confirm the remote commit. A row whose exit test is unmet goes on the next card with the failure attached. Write the check, the commit, the readings before and after, and the minutes lost by cause (usage, check, push, owner) into the "Result" line of this wave's card, commit it and push it.
 
-   **When the full check fails,** the owner keeps playing the last commit that passed it, and every branch stays where it is. Where the reports leave open which commit brought the failure, find it in a checkout of its own:
+   **When the full check fails,** the owner keeps playing the last commit that passed it, and every branch stays where it is. Where the reports leave open which commit brought the failure, find it in a checkout of its own. The quick check on the head comes before the search, because its result chooses the command:
 
    ```sh
    git worktree add --detach .scratch/<name> origin/<slug>
-   cd .scratch/<name>/<slug> && npm install && cd ..
-   git bisect start HEAD <last commit that passed the full check>
-   git bisect run sh -c 'cd <slug> && npm run check:quick'
+   cd .scratch/<name>/<slug>
+   npm install
+   npm run check:quick
    ```
 
-   When the quick check passes on the head, the last line runs the suite that failed: `git bisect run sh -c 'cd <slug> && npm run build && node tests/<suite>.mjs'`. Git starts the command in the top folder of the checkout, so the command itself enters the game's folder. The output names the commit. Remove the checkout with `git worktree remove`. The role that owns the file repairs the defect with a new commit, and you run `npm run check` again.
+   Then go to the top folder of that checkout, `.scratch/<name>`, start the search with `git bisect start HEAD <last commit that passed the full check>`, and run one of these two lines:
+
+   - when the quick check failed on the head: `git bisect run sh -c 'cd <slug> && npm run check:quick'`;
+   - when it passed, with the suite of the full check that failed: `git bisect run sh -c 'cd <slug> && npm run build && npm run build:session && node tests/<suite>.mjs'`.
+
+   Git starts the command in the top folder of the checkout, so the command itself enters the game's folder. The output names the commit. Remove the checkout with `git worktree remove`. The role that owns the file repairs the defect with a new commit, and you run `npm run check` again.
 6. **Owner plays.** Tell the owner what the player can do now, how to play it, the one thing to judge by hand, the gates of the playbook that this build can be tested against, and the producer's cut proposals. The owner decides each cut, and `game-designer` enters the decision in `DESIGN.md`.
 
 After every second wave, run `/playtest <slug>`. Agent play is automated demo QA. Whether the game is fun is judged by the owner's hands and by real players.
