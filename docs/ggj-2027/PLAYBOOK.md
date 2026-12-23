@@ -9,8 +9,8 @@ For a new game made from a theme in one weekend at a jam site. It keeps the proj
 | **Owner (human)** | Taste and final calls: which pitch, what to cut, when it is done. Plays every build with their own hands and ears. Talks to other jammers. Presents at the showcase. | Whether it is fun. Whether the audio sounds right. Registration and the submission. |
 | **Lead (main Claude session)** | Runs the schedule, launches each wave, integrates, keeps the build passing, brings the cut proposals to the owner. | |
 | `producer` | The clock, the usage readings, the wave cards, the night list and the cut proposals in `WAVES.md`. | |
-| `game-designer` | Theme meanings, three pitches, the three product questions, the one verb, scope tiers, tuning in `src/tuning.js`. | |
-| `game-master` | The check of the three pitches against the team's design cards, and the lessons from each playtest. | |
+| `game-designer` | Theme meanings, eight seeds, three pitches with their numbers, the three product questions, the one verb, scope tiers, tuning in `src/tuning.js`. | |
+| `game-master` | The check of each pitch against the team's design cards and the pitch sheet, a second verdict by a newly launched game master on the repaired pitches, and the lessons from each playtest. | |
 | `art-director` | Three look stances while the verb is grey-boxed, the look direction in `DESIGN.md` after the owner's pick, the check of art work against it. | |
 | `gameplay-engineer` | Rules, scenes, tests. Owner of "it runs and a round can be finished". | |
 | `game-artist` | The look file in `src/looks/` (palette, text styles, the players, the ground of each screen) and every other texture in `src/art.js`. | |
@@ -35,28 +35,50 @@ A gate passes when people do what its row says, and the owner writes the result 
 | 2. The theme is the rule | A trait the awarded games share | A player names the theme after playing, with no hint. | Players from outside the team who have not heard the sentence | Hour 0–1 as a draft, hour 20–24 with outside players |
 | 3. Two players at one screen | 10 of the 42 awarded games are played at one shared screen, and two of five audience-voted winners with a known mechanic are two-player games at one computer | Two people finish a round on one laptop with no help. | Two people from outside the team | Hour 20–24 |
 | 4. Small, and finished | A trait the awarded games share: play lasts minutes | A full round, from start to restart, plays by hour 6. | The owner, on a build that passes `npm run check` | Hour 6 |
-| 5. One strength people remember | Sites give awards by category: art, audio, design and theme | Visitors name what stood out, and it is the one strength the owner named in the brief. | Visitors at the booth | Hour 44–45 and the showcase |
-| 6. Ready for the booth | At three sites of the study (Malta, Antwerp, Shenzhen 凉屋) people play the games at the end and then vote | A visitor starts, learns and restarts with no help, on a build that is full screen, has its sound on and reads from two metres. | A visitor at the booth | Hour 44–45 |
+| 5. One strength people remember | Sites give awards by category: art, audio, design and theme | Visitors name what stood out, and it is the one strength the owner named in the brief. | Visitors at the booth and the audience of the demo | The last hour before the demos, and the demos |
+| 6. Ready for the booth | At three sites of the study (Malta, Antwerp, Shenzhen 凉屋) people play the games at the end and then vote | A visitor starts, learns and restarts with no help, on a build that is full screen, has its sound on and reads from two metres. | A visitor at the booth | The last hour before the demos |
 
 The producer names the gates that are "not tested" or "open" on each clock line, and the owner decides what the remaining hours go to.
 
 ## Schedule
 
-Hours count from the theme announcement at the site. Sites in the study announced the theme on Friday evening and stopped development between 15:00 and 17:00 on Sunday, which is hour 45 to 47. The site's own schedule replaces the last three rows.
+Two counts lead through the jam. From the site's first hour to the feature freeze, hours count forwards. From the freeze on they count backwards from **D**, the hour when the demos start. **U** is the hour when the site opens the uploads. Sites in the study started on Friday evening and stopped development between 15:00 and 17:00 on Sunday, which is hour 45 to 47.
 
-| Hour | Goal | Exit test |
+The owner names the first hour, U and D at the start. Clock times of the owner's site stay out of every committed file: the lead keeps them in the git-ignored file `.scratch/site-hours.md`, and `WAVES.md` writes hours of the jam clock and hours before D. After a change of session the owner names them again.
+
+The right column of both tables is the exit test of a row and names what exists when the row ends. At any hour everything exists that the finished rows name, and every commit among it is pushed.
+
+### From the site's first hour to the freeze
+
+| Hour | Goal | Exit test: what exists at the end of the row |
 |---|---|---|
-| 0–1 | `/jam-kickoff <theme>`: the theme's meanings, three pitches from different readings, each with the four pitch questions and the table questions ([`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md)) answered, and the game master's check of the three. **The owner picks one.** | One sentence a stranger understands. One verb. Gates 1 and 2 as drafts. |
-| 1–2 | Branch, scaffold, grey-box the verb with plain shapes. The producer opens `WAVES.md`. | The owner performs the verb and the game answers. |
-| 2–6 | **First playable**: start → play → lose or win → restart. The art director prepares three look stances on one page. | `npm run check` passes. The owner plays one full round. Gate 4. |
+| 0–1 | `/jam-kickoff <theme>`, 45 minutes with the pick: the theme's meanings, eight seeds of two lines, and three of them as pitches from different meanings, each with the four pitch questions and the numbers and questions of [`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md) answered. Three game masters check one pitch each, the designer repairs once, and a further game master gives a second verdict on the repaired text. **The owner picks one.** | The seeds, the three pitches with their check and the second verdict, and the owner's pick. One sentence a stranger understands. One verb. Every number of the sheet is filled in, and every pitch for two keeps the five limits. Gates 1 and 2 as drafts. |
+| 1–2 | Branch, scaffold, grey-box the verb with plain shapes. The producer opens `WAVES.md`. | The game's branch with the scaffold, the brief in `DESIGN.md`, and `WAVES.md`. The owner performs the verb and the game answers. |
+| 2–6 | **First playable**: start → play → lose or win → restart. The art director prepares three look stances on one page. | A commit on which `npm run check` passes, and the page of look stances. The owner plays one full round. Gate 4. |
 | 6–8 | The owner plays for ten minutes. Is the verb worth building on with no art? A "no" changes the verb at this point. **The owner picks a look stance and names the one strength of the entry: look, sound, design or use of the theme.** | A yes, said out loud. A look direction and the one strength in `DESIGN.md`. |
-| 8–20 | Parallel build in waves (`/jam-wave`): rules, art, sound, text, one owner per file. `/playtest` after every second wave. `/jam-night` while the owner rests. | Still worth playing. Still passes. |
-| 20–24 | Second full playtest, with outside people where the site allows: a pair who play cold for gates 2 and 3 on the session build (`npm run build:session`), the only build that keeps the key log, and one more person who hears the sentence for gate 1. The owner decides the cut proposals. | A stranger finishes a round without help. Gates 1 to 3. |
-| 24–36 | Content and feel in waves: more situations within the same systems. A response to every action. | Every addition is on the Should list. |
-| 36–42 | **Feature freeze at 36.** Defects, the opening thirty seconds, title, end screen, credits, three languages complete. | The opening explains itself. |
-| 42–44 | `/jam-ship`: review, export, package, captures, description, statement of AI use. The owner uploads and plays the uploaded build in a clean browser. | The uploaded build plays. |
-| 44–45 | Booth set-up: the build on the owner's laptop, full screen, sound on, a restart that needs no explanation. The owner films one visitor who has agreed to it. | A visitor starts and restarts alone. Gate 6, and the visitors' words for gate 5. |
-| 45–48 | The site's showcase and vote. | |
+| 8–20 | Parallel build in waves (`/jam-wave`): rules, art, sound, text, one owner per file. `/playtest` after every second wave. `/jam-night` while the owner rests. | All of Must in `DESIGN.md`, on a commit on which `npm run check` passes. A result line for each wave and the morning record in `WAVES.md`. Still worth playing. |
+| 20–24 | Second full playtest, with outside people where the site allows: a pair who play cold for gates 2 and 3 on the session build (`npm run build:session`), the only build that keeps the key log, and one more person who hears the sentence for gate 1. The owner decides the cut proposals. | The results of gates 1 to 3 in the owner's words, with the log of the session, and the owner's decision on each cut. A stranger finishes a round without help. |
+| 24 to the freeze | Repairs of what stopped the players. Content and feel in waves: more situations within the same systems, a response to every action. | A commit on which `npm run check` passes, with a repair for each place that stopped a player. Every addition is on the Should list. |
+
+### The last day, counted back from the demos
+
+| Hours before D | What happens | Exit test: what exists at the end of the row |
+|---|---|---|
+| D−20, the evening of day two | **Feature freeze.** The owner decides the open cut proposals. From here on the build changes through repairs, words and numbers. | The commit of the freeze, on which `npm run check` has passed |
+| D−20 to D−16 | Defects, the opening thirty seconds, title, end screen, credits, three languages complete. Then `/jam-ship` on this state. | **A version that could be submitted**: the build zip, whose unzipped copy has played a full round, the source zip, the captures, the submission sheet, the statement of AI use, and the play link that serves this version |
+| D−16 to D−8 | The owner sleeps. `/jam-night`: repairs of defects that a test reproduces, checks, a cold play. | The morning record in `WAVES.md`. The version of the evening is unchanged. |
+| D−8 to D−4 | The owner reads the morning record and plays the build. The one sentence is tested on two people ([`REHEARSAL-3.md`](REHEARSAL-3.md), "The card of the demo"). | The list of the last repairs, each one step for one agent, and the card of the demo in the owner's words |
+| D−4 to D−2 | The last repairs. **The last change is committed two hours before the demos.** | The commit of the last change, with a new version number in `package.json`, on which `npm run check` has passed |
+| D−2 to D−1 | `/jam-ship` on that commit. The owner uploads it and plays the uploaded build in a clean browser. | The uploaded build and the play link serve this version, and both play |
+| D−1 to D | The booth and the large screen are set up ([`sheets/booth-setup.md`](sheets/booth-setup.md)). The owner does the demo once alone, with a clock. One visitor who has agreed is filmed at the booth. | Every line of the sheet is ticked. A visitor starts and restarts alone: gate 6, and the visitors' words for gate 5 |
+| D | The demo before the room (step 8 of `/jam-ship`), then the site's vote. | The demo page of [`sheets/gates-5-and-6.md`](sheets/gates-5-and-6.md) is filled in. Gate 5 |
+
+- **When D−20 comes before hour 24**, the row 20–24 ends at the freeze, and the repairs of what stopped the players belong to D−20 to D−16.
+- **At U** the owner uploads the newest version that could be submitted. A later version takes its place up to D−1, where the form lets a team change its files (owner to confirm). When U comes later than D−1, the last version is uploaded at U.
+- **When the site ends the work or closes the uploads earlier than D−1**, that hour takes the place of D−1, and the last change is committed one hour ahead of it.
+- **When the last version fails a check after D−2**, the version of the evening is the entry.
+
+A rehearsal scales the hours up to the freeze to its time budget, and the plan of a rehearsal gives its last hours.
 
 Sleep is on the schedule. `/jam-night` runs the night list in `WAVES.md`, which holds work the automated checks can judge. The owner reviews all of it in the morning.
 
@@ -76,6 +98,7 @@ After the jam, `/jam-keep` puts what people did with the build, the team's measu
 10. **Third-party assets enter the repository with a source and licence line in `DESIGN.md`.**
 11. **State what the AI did.** The "AI tools used" line in `DESIGN.md` stays current; it becomes the statement for the submission and the answer at the site.
 12. **Original designs only.** Structures may be borrowed from other games; characters, levels and looks stay with their games.
+13. **The theme waits for the site's first hour.** The jam reveals the theme to everybody on 24 January 2027 (owner to confirm), and the owner's site starts its 48 hours later. In between nobody on the team works on the theme, the lead included: no meanings, no seeds, no sketch, no look, no code. When the theme reaches a session early, the lead writes down the time and leaves it there. `/jam-kickoff` starts at the first hour.
 
 ## Project rules during a jam
 
@@ -106,7 +129,7 @@ After the jam, `/jam-keep` puts what people did with the build, the team's measu
 
 ## Open, for the owner
 
-- **Registration at the owner's site**, which the owner chose on 22 December 2026, and that site's rule on AI tools.
-- **Two answers from the owner's site**: who decides its awards and by what, and which 48 hours of the week the owner works.
+- **Joining the owner's site**, which the owner chose on 22 December 2026, once its page for 2027 is on the jam's list.
+- **Three answers from the owner's site**, asked in the owner's first note of 22 December 2026: who decides its awards and what they are judged on, which hours count as a team's working time, and whether it has its own rule on AI tools. Its own page names no such rule.
 - **The licence of the jam game**, chosen before the upload (card M-1 in `docs/knowledge/market.md`).
 - **Where the jam game is shown beyond the jam's own page**: an itch.io upload by the owner, a development preview on this project's dashboard, or both.
