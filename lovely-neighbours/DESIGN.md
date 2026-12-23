@@ -62,7 +62,7 @@ Expected rounds won by the row against the column, in percent (agent model, 200 
 
 ## Evidence
 
-- Agent checks (what was run, on which commit): the model of the rules (agent model, 200 seeds, table above); it is a simulation outside the game build. No check of a game build yet.
+- Agent checks (what was run, on which commit): the model of the rules (agent model, 200 seeds, table above); it is a simulation outside the game build. The full check passed on `cb07ea2` (23 December 2026, automated demo QA). `npm run bots` on the game's own rules, 200 seeds: Act against Act 46.5 to 52.5 with 1.0 ties, Act against a player who never presses 100 to 0.
 - Human sessions (on which build, each person as a label such as "visitor 1"): none yet
 
 Open questions for people:

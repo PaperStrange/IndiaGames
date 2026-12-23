@@ -15,8 +15,27 @@ The readings hold the work of every session of the account. The 5-hour window wa
 | Full check of the fresh scaffold: failed in its last suite (F-16) | 01:38:50 | 01:42:03 | 3.2 | lead | 74% | 52% |
 | `DESIGN.md` from the pitch and the check | 01:42 | 01:43:20 | 1 | `game-designer` on `sonnet` (51,377) | 75% | 52% |
 | Waiting for the reset of the window | 01:43 | 03:33 | 110, lost to the usage limit | | 85% at 01:53, 0% at 03:32 | 54% |
+| Plain round, built and checked by the engineer | 03:33 | 04:03:49 | 31, of these 8 lost to repeated browser runs for three findings on layout and contrast | `gameplay-engineer` (307,942) | 37% | 59% |
+| Full check by the lead on the merged commit, suites side by side: passed | 04:03:50 | 04:08:12 | 4.4 | lead | | |
+| Reader on both prepared looks, ten-second clip | 04:08 | 04:11 | 3 | lead | | |
 
-Each named role started by name so far: `game-designer`, `game-master`.
+Each named role started by name so far: `game-designer`, `game-master`, `gameplay-engineer`.
+
+## Gate 4, a placeholder
+
+The round plays from title to restart in the full check of `cb07ea2`. No person has played it. The owner's yes is replaced by the practice lead's placeholder "go on"; it passes no gate.
+
+## The look, a placeholder pick by the reader's values
+
+| Lowest value | Limit | slant | house-lights |
+|---|---|---|---|
+| Text contrast | 4.5 | 13.49 | 6.27 |
+| Player against the ground | 3 | 12.18 | 6.65 |
+| Other figures against the ground | 3 | 4.89 (sock) | 13.96 |
+| Overlap of the two outlines, usual and night (at most) | 0.6 | 0.44, 0.46 | 0.47, 0.33 |
+| Smallest margin, value divided by its limit | | 1.63 | 1.39 |
+
+Picked: `slant`. Standby: `plain`.
 
 ## The draw
 
