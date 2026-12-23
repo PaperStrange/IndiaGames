@@ -191,6 +191,39 @@ test('at dawn a thief goes home and leaves the socks in the yard they came from;
   assert.deepEqual([second.players[1].x, second.players[1].y, second.yards[0].length, second.players[0].score], [740, 500, 1, 3]);
 });
 
+test('two thieves at the same dawn both go home, and each leaves the socks in the yard they came from', () => {
+  const night = place({
+    players: [{ x: 1100, y: 200, socks: 2 }, { x: 400, y: 500, socks: 3 }],
+    yards: [[{ x: 600, y: 300 }], [{ x: 900, y: 600 }]],
+    phaseSecondsLeft: 0.01,
+  });
+  const { round } = advanceRound(night, 0.02, REST, TUNING);
+  assert.deepEqual(round.players.map(({ x, y, socks }) => ({ x, y, socks })), [{ x: 540, y: 200, socks: 0 }, { x: 740, y: 500, socks: 0 }]);
+  assert.deepEqual(positions(round.yards[0]), [{ x: 600, y: 300 }, { x: 400, y: 500 }, { x: 400, y: 500 }, { x: 400, y: 500 }]);
+  assert.deepEqual(positions(round.yards[1]), [{ x: 900, y: 600 }, { x: 1100, y: 200 }, { x: 1100, y: 200 }]);
+  assert.equal(new Set(round.yards.flat().map(({ id }) => id)).size, 7, 'every sock has its own id');
+  // 院子 0：1 + 3 x 2；院子 1：2 + 2 x 3
+  assert.deepEqual(round.players.map(({ score }) => score), [7, 8]);
+});
+
+test('at the last dawn a thief’s socks count for the owner of the yard, and the result holds these points', () => {
+  const night = place({
+    players: [{ x: 300, y: 600, socks: 1, score: 10 }, { x: 200, y: 350, socks: 2, score: 12 }],
+    yards: [[], [{ x: 700, y: 300 }]],
+    cycle: TUNING.cycles - 1,
+    phaseSecondsLeft: 0.01,
+    secondsLeft: 0.01,
+  });
+  const { round } = advanceRound(night, 0.02, REST, TUNING);
+  assert.equal(round.finished, true);
+  assert.deepEqual([round.players[1].x, round.players[1].y, round.players[1].socks], [740, 350, 0]);
+  assert.deepEqual(positions(round.yards[0]), [{ x: 200, y: 350 }, { x: 200, y: 350 }]);
+  // 玩家 1：10 + 2 x 3；玩家 2：12 + 1
+  const result = roundResult(round);
+  assert.deepEqual(result.players.map(({ score }) => score), [16, 13]);
+  assert.equal(result.leader, 0);
+});
+
 test('hanging socks stay for the next day and count again at each dawn', () => {
   const start = place({ yards: [[{ x: 500, y: 300 }], [{ x: 900, y: 300 }]] });
   const first = advance(start, 12.05).round;
