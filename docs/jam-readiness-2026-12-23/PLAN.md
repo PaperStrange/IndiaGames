@@ -113,7 +113,7 @@ Every session rests on 1 January, and from 23 January at 09:00 UTC until the fir
 
 These packages answer the owner's request of 23 December for more 3D art design. They serve Tom's Notebook alone, beside the jam. The names T1 to T8 keep them apart from Q1 to Q20.
 
-They come from a study of 23 December by agents: four ground sheets, three directions with working probes, a judgement and a critic, in the folder `three-d-2026-12-23/` on branch `ccr-b5f9f96b-8jmijd`. The direction ranked at the top is **The Furrow**: the line that the player draws becomes a groove in a leaf of paper that takes light, and water runs in it. No source shows that 3D raises engagement, and no person on record has played this game.
+They come from a study of 23 December by agents: four ground sheets, three directions with working probes, a judgement and a critic, in the folder `three-d-2026-12-23/` on branch `ccr-b5f9f96b-8jmijd`. The direction ranked at the top is **The Furrow**: the line that the player draws becomes a groove in a leaf of paper that takes light, and water runs in it. No source shows that 3D raises engagement, and no person on record has played this game. The table names the main test of each package. The full tests stand in sections 3 and 4 of `judgement.md` in that folder, and a package passes when all of them hold.
 
 | Id | What | First day | Last day | Passes when |
 |---|---|---|---|---|
@@ -130,7 +130,7 @@ They come from a study of 23 December by agents: four ground sheets, three direc
 
 1. The owner's answer to the live sample, between 26 and 29 December: in which of the two views would you draw a second line? With "Print" the game keeps the look of 0.3.1, and 3D for this game ends there.
 2. One or two people who play version 0.3.1 cold. On record: do they start another page without being asked?
-3. The two open journeys of card TN-12, Line Rider and Draw a Stickman: what makes a player draw a second line there?
+3. Two journeys of card TN-12 that are still incomplete, Line Rider and Draw a Stickman: what makes a player draw a second line there?
 
 The notebook studio rests on 1 to 3 January and from 9 to 12 January, and starts nothing from 18 January until the jam week is over. When usage is short, it stops ahead of every Q package.
 
@@ -142,9 +142,9 @@ Each ask reaches the owner on its day in one message with its context and its te
 |---|---|---|---|
 | 24 December | 15 | Send the invitation for 2 January to three people. Say which days of 25 to 31 January are free for the site. | Two friends play a game of ours at the owner's table on 2 January and a third takes a short call, so they need notice before the New Year. |
 | 26 to 29 December | 10 | The live sample of Tom's Notebook, on the telephone and on the laptop, and one question: in which of the two views would you draw a second line? | It decides whether this game gets 3D. The packages T4 to T8 wait for the answer, for one or two people who play version 0.3.1, and for two journeys through other drawing games. |
-| at the latest 3 January | 5, an estimate | Send the organisers the follow-up with six practical questions; sooner, when they answer the first note. | The answers say who gives the awards and which 48 hours are the owner's. |
 | by 28 December | 30 | One sitting at the laptop with a second person: the laptop check, two rounds of Same Potato, the two looks. | It shows whether the keyboard holds two players' keys at once and whether the sound carries, and it is the first time people play a game for two of this team. |
 | 30 December to 3 January | 185 | Nine pitch sentences read once (8). Rehearsal 2 (160). The pair's choice and the question a day later (12). The demo card spoken once (5). | Two people play a game of ours for the first time; the message of 31 December lists the owner's seven moments with their minutes. Other chats of the owner that use Claude draw on the same usage and rest on 1 and 2 January. |
+| at the latest 3 January | 5, an estimate | Send the organisers the follow-up with six practical questions; sooner, when they answer the first note. | The answers say who gives the awards and which 48 hours are the owner's. |
 | 4 January | 20 | Invite seven people for 10 January, arrange a large screen with its cable, choose the licence, approve the wording of the record of origin (T3). | Rehearsal 3 needs an audience and a screen. The licence decides what other people may do with the game; three licences come with one line each and the team's proposal. The record says of each game who built it and with which tools. |
 | 9 to 11 January | 245, an estimate | Rehearsal 3 with two demos, both gamepads tried in the game, one message on the 11th. | The last day of the jam, practised once: link, upload, large screen, one minute of speech. |
 | 15 January | 5, an estimate | When the site's page for 2027 is still missing on the jam's list: wait, or choose a site that is listed. | Joining a site needs its page on the list. |
@@ -181,7 +181,7 @@ Whether Same Potato goes to the public demo site waits for the owner's word afte
 
 ## When a date is missed
 
-Packages leave in this order: Q9, Q8, Q13, the play on the title in Q7, the second demo of Q16. Q1, Q2, Q14, Q15 and the freeze of 22 January keep their dates. When the week's reading on the evening of 28 December stands above 35%, Q9 leaves first, then Q8. The packages T1 to T8 leave ahead of every Q package.
+The packages T1 to T8 leave ahead of every Q package. The Q packages leave in this order: Q9, Q8, Q13, the play on the title in Q7, the second demo of Q16. Q1, Q2, Q14, Q15 and the freeze of 22 January keep their dates. When the week's reading on the evening of 28 December stands above 35%, the open T packages leave, then Q9, then Q8.
 
 ## Left out
 
