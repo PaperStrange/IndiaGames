@@ -72,15 +72,16 @@ test('Wait never presses first, and answers each press of the rival once, 0.2 s 
 test('Stay behind presses only while more than 2 points behind, and plays Act in the last cycle', () => {
   // 玩家 1 拿着袜子站在挂袜子的位置上，Act 在这里会按键
   const atSpot = decide(field({ isDay: true, players: [{ socks: 3 }, {}] }));
-  const view = ({ rivalScore, ownYard = [], cycle = 0 }) => ({
-    ...field({ isDay: true, players: [{ x: atSpot.goal.x, y: atSpot.goal.y, socks: 3 }, { score: rivalScore }], yards: [ownYard, []] }),
+  const view = ({ rivalScore, ownYard = [], rivalYard = [], cycle = 0 }) => ({
+    ...field({ isDay: true, players: [{ x: atSpot.goal.x, y: atSpot.goal.y, socks: 3 }, { score: rivalScore }], yards: [ownYard, rivalYard] }),
     cycle,
   });
   const presses = (state) => stayBehind(view(state), 0, atSpot.memory, createRandom(1), TUNING).act;
   assert.equal(presses({ rivalScore: 0 }), false);
   assert.equal(presses({ rivalScore: 2 }), false);
   assert.equal(presses({ rivalScore: 3 }), true);
-  // 院子里挂着的一只 3 分的袜子也算自己的分数
+  // 院子里挂着的一只 3 分的袜子也算分数，对手的与自己的都一样
+  assert.equal(presses({ rivalScore: 0, rivalYard: [{ id: 1, x: 1200, y: 650 }] }), true);
   assert.equal(presses({ rivalScore: 3, ownYard: [{ id: 1, x: 100, y: 650 }] }), false);
   assert.equal(presses({ rivalScore: 0, cycle: TUNING.cycles - 1 }), true);
 });

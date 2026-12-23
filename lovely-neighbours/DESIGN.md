@@ -59,7 +59,7 @@ Look `slant`, standby `plain`. A placeholder pick of the practice lead; the owne
 
 **Stance:** the game is a menu that fights back: each player is the tip of a slanted slab from their own side. **Harmony break:** a 13-pointed white-and-black burst opens under the two only at night, both in one yard, closer than 260 px (test the sides with x < 640). I expect 1 to 6 times a round, not measured. No burst by day; title and result keep theirs.
 
-**Present build, to repair:** the ground is `#ffd21a` in all states and only the 100 px sky (13.9 % of the field) changes; white sky on yellow 1.45; amber stripes on yellow 1.11; sock 28 x 34, carried 17 x 20; key picture 48 with 4 px strokes; player 2's day band sticks out about 9 px a side and the night band is 12 x 5; the burst shows at the start of a round, across the fence.
+**The build that this direction started from, `cb07ea2`:** the ground is `#ffd21a` in all states and only the 100 px sky (13.9 % of the field) changes; white sky on yellow 1.45; amber stripes on yellow 1.11; sock 28 x 34, carried 17 x 20; key picture 48 with 4 px strokes; player 2's day band sticks out about 9 px a side and the night band is 12 x 5; the burst shows at the start of a round, across the fence.
 
 **Inks, five:** yellow `#ffd21a`, black `#0c0c0c`, white `#ffffff`, duskSky `#ff8a5c`, nightSky `#8fa3c4`. Remove `amber` and `dawnSky`. Black reads on them at 13.49, 19.56 (white), 8.42 and 7.64. No white words on coral (2.32) or blue (2.56).
 
@@ -104,7 +104,7 @@ In `grounds.play`, draw a full-field rectangle first and recolour it each frame.
 ## Evidence
 
 - Agent checks (what was run, on which commit): the model of the rules (agent model, 200 seeds, table above); it is a simulation outside the game build. The full check passed on `cb07ea2` (23 December 2026, automated demo QA). `npm run bots` on the game's own rules, 200 seeds: Act against Act 46.5 to 52.5 with 1.0 ties, Act against a player who never presses 100 to 0.
-- The plans on the game's own rules (`npm run bots`, 23 December 2026, automated demo QA): no plan that waits, stays behind or adds a press every 1.2 s beats Act, and neither seat shows an advantage over 1000 seeds. The figures stand in `WAVES.md`, "Night list".
+- The plans on the game's own rules (`npm run bots`, 23 December 2026, automated demo QA): Act beats the plan that waits and the plan that stays behind; a press added every 1.2 s brings no measurable advantage (200 seeds: 49.5 against 47.5; 1000 seeds: 48.6 against 48.9); neither seat shows an advantage over 1000 seeds. The figures stand in `WAVES.md`, "Night list".
 - Cold play by an agent (automated demo QA, 23 December 2026, build `2573f40`, English, 1280 x 720 with keys and 844 x 390 with touch, three rounds to the end screen): it worked out the cart, hanging, snatching and catching alone, and the meaning of the numbers at the end of round 1. It never worked out what the lunge is for and where a caught thief's socks go. It lost the thread at the first dusk and at the first morning count, which ended 0 to 0 with nothing on the screen that says how to score.
 - Human sessions (on which build, each person as a label such as "visitor 1"): none yet
 

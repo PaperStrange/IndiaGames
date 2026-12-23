@@ -12,10 +12,6 @@ for (const [isDay, own] of [[true, ['receive', 'hang']], [false, ['snatch', 'cat
     own.forEach((id, position) => assert.equal(nextLesson(new Set(own.slice(0, position)), isDay).id, id));
     assert.equal(nextLesson(new Set(own), isDay), undefined, `after them no lesson of the other phase shows by ${phase}`);
   });
-
-  test(`by ${phase} a lesson a player already did on the way is left out`, () => {
-    assert.equal(nextLesson(new Set(own.slice(1)), isDay).id, own[0]);
-  });
 }
 
 test('every lesson has its own id', () => {

@@ -247,7 +247,9 @@ export class PlayScene extends Phaser.Scene {
     }
   }
 
+  // 暂停期间 play scene 收不到 pointerup，所以在这里放开转向的手指；继续之后，玩家重新按下才转向
   pauseRound() {
+    this.steerPointers.fill(null);
     this.scene.pause();
     this.scene.launch('pause');
   }

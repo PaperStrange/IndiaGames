@@ -22,9 +22,12 @@ export class PauseScene extends Phaser.Scene {
     addVolumeKeys(this);
 
     onKeyPress(this, 'P', () => this.resumeRound());
+    // 暂停之前就按着的手指抬起时，暂停继续；只有暂停之后按下的手指抬起，才继续这一局。
     // currentlyOver 里有对象，表示这次点按的位置在静音控件上，它只切换静音
+    const pressedHere = new Set();
+    this.input.on('pointerdown', (pointer) => pressedHere.add(pointer));
     this.input.on('pointerup', (pointer, currentlyOver) => {
-      if (currentlyOver.length === 0) this.resumeRound();
+      if (pressedHere.delete(pointer) && currentlyOver.length === 0) this.resumeRound();
     });
   }
 

@@ -13,27 +13,29 @@ The readings hold the work of every session of the account. The 5-hour window wa
 | Check of the three pitches | 01:15:23 | 01:37:44 | 22.4 | `game-master` (222,211) | 71% | 51% |
 | Pick, branch, scaffold, names, push | 01:38 | 01:38:50 | 1 | lead | | |
 | Full check of the fresh scaffold: failed in its last suite (F-16) | 01:38:50 | 01:42:03 | 3.2 | lead | 74% | 52% |
-| `DESIGN.md` from the pitch and the check | 01:42 | 01:43:20 | 1 | `game-designer` on `sonnet` (51,377) | 75% | 52% |
+| `DESIGN.md` from the pitch and the check | 01:42 | 01:43:20 | 1 | `game-designer`, build tier (51,377) | 75% | 52% |
 | Waiting for the reset of the window | 01:43 | 03:33 | 110, lost to the usage limit | | 85% at 01:53, 0% at 03:32 | 54% |
 | Plain round, built and checked by the engineer | 03:33 | 04:03:49 | 31, of these 8 lost to repeated browser runs for three findings on layout and contrast | `gameplay-engineer` (307,942) | 37% | 59% |
 | Full check by the lead on the merged commit, suites side by side: passed | 04:03:50 | 04:08:12 | 4.4 | lead | | |
 | Reader on both prepared looks, ten-second clip | 04:08 | 04:11 | 3 | lead | | |
-| Look direction | 04:12 | 04:13:19 | 1.3 | `art-director` on `sonnet` (141,713) | 41% | 60% |
-| Wave card | 04:13:27 | 04:14:55 | 1.5 | `producer` on `sonnet` (95,124) | | |
-| Wave, row 1: figures and look | 04:15 | 04:31 | 16, of these 9 lost to look runs of 3 minutes each and one failure | `game-artist` on `sonnet` (199,380) | 46% | 61% |
-| Wave, row 2: sounds and two pieces of music | 04:32 | 04:39 | 7.5 | `audio-designer` on `sonnet` (147,522) | 49% | 61% |
+| Look direction | 04:12 | 04:13:19 | 1.3 | `art-director`, build tier (141,713) | 41% | 60% |
+| Wave card | 04:13:27 | 04:14:55 | 1.5 | `producer`, build tier (95,124) | | |
+| Wave, row 1: figures and look | 04:15 | 04:31 | 16, of these 9 lost to look runs of 3 minutes each and one failure | `game-artist`, build tier (199,380) | 46% | 61% |
+| Wave, row 2: sounds and two pieces of music | 04:32 | 04:39 | 7.5 | `audio-designer`, build tier (147,522) | 49% | 61% |
 | Full check of the joined game: failed in the layout (F-25) | 04:39 | 04:43 | 4.2 | lead | 50% | 61% |
 | Repair of the layout by the lead, with two more full checks that failed at the next place | 04:43 | 04:56 | 13, lost to F-25 | lead | 53% | 61% |
 | Full check of the repaired game, `2573f40`: passed | 04:56 | 05:01 | 4.8 | lead | 54% | 62% |
-| Cold play, three rounds, five findings | 05:01 | 05:09 | 7.4 | `playtester` on `sonnet` (83,805) | | |
+| Cold play, three rounds, five findings | 05:01 | 05:09 | 7.4 | `playtester`, build tier (83,805) | | |
 | The findings tried, one repair (the lesson follows day and night), full check: passed | 05:09 | 05:15 | 6 | lead | 58% | 62% |
-| Night list | 15:36 | 15:37 | 0.7 | `producer` on `sonnet` (74,809) | 18% | 75% |
-| Night item 1, three plans in the bot table; full check: passed | 15:37 | 15:44 | 6.3, of these 4.7 the check | `gameplay-engineer` on `sonnet` (112,315) | 28% | 76% |
-| Night item 2, two tests of dawn; full check: passed | 15:44 | 15:49 | 5.2, of these 4.5 the check | `gameplay-engineer` on `sonnet` (96,844) | | |
-| Night item 3, the two seats; full check: passed | 15:49 | 15:56 | 7.2, of these 5.4 the check | `gameplay-engineer` on `sonnet` (82,586) | 34% | 77% |
-| Package: words and statement of AI use | 15:57 | 15:59 | 1.4 | `writer-localizer` on `sonnet` (88,996) | | |
+| Night list | 15:36 | 15:37 | 0.7 | `producer`, build tier (74,809) | 18% | 75% |
+| Night item 1, three plans in the bot table; full check: passed | 15:37 | 15:44 | 6.3, of these 4.7 the check | `gameplay-engineer`, build tier (112,315) | 28% | 76% |
+| Night item 2, two tests of dawn; full check: passed | 15:44 | 15:49 | 5.2, of these 4.5 the check | `gameplay-engineer`, build tier (96,844) | | |
+| Night item 3, the two seats; full check: passed | 15:49 | 15:56 | 7.2, of these 5.4 the check | `gameplay-engineer`, build tier (82,586) | 34% | 77% |
+| Package: words and statement of AI use | 15:57 | 15:59 | 1.4 | `writer-localizer`, build tier (88,996) | 42% | 78% |
+| Package: independent review of `cb8d0bb`: not ready, two findings that block | 15:59 | 16:02 | 3.5 | `independent-reviewer` (147,518) | 44% | 78% |
+| Package: repair of the finger held into a pause, texts and tests; full check: passed | 16:03 | 16:08 | 5, of these 3.8 the check | lead | | |
 
-Each named role started by name so far: `game-designer`, `game-master`, `gameplay-engineer`, `art-director`, `producer`, `game-artist`, `audio-designer`, `playtester`, `writer-localizer`.
+Each named role started by name so far: `game-designer`, `game-master`, `gameplay-engineer`, `art-director`, `producer`, `game-artist`, `audio-designer`, `playtester`, `writer-localizer`, `independent-reviewer`.
 
 ## The cold play's findings, each tried by the lead
 
@@ -87,5 +89,5 @@ Output: `index 1 theme Duality`
 - 01:41: the day is cut to the checked pitches, the plain round, one wave of at most two rows, one cold play by `playtester`, one night of three items, the freeze to the package, the unzipped file played from its file address by real keys, and a fresh clone that passes the full check in the morning. It closes on 25 December, when a new session continues from the restart note alone.
 - 01:52: the findings in one file with the wording that would have worked. The timetable of the owner's site and the kind of its screens stay out of every file, beside its name.
 - 10:00: the week reads 69%. The night and the package move to 26 December after 09:10, behind the weekly reset. The recovery by a new session follows on 27 December.
-- 15:35: the owner lifted the weekly limit: "As for the weekly limit, ignore it and continue to push forward with well recorded in jam board". The night, the package, the unzipped file and the fresh clone run today. The 75% rule of the 5-hour window stays. Reading at 15:36: 13%, week 74%.
+- 15:35: the owner lifted the weekly limit. The night, the package, the unzipped file and the fresh clone run today. The 75% rule of the 5-hour window stays. Reading at 15:36: 13%, week 74%.
 - After 26 December: the second pitch drill, 28 to 30 December, on Roots, Waves, and Lost and Found. Nobody writes a pitch for these three before its brief arrives on 27 December.

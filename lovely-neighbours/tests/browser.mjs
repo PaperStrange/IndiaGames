@@ -1101,6 +1101,27 @@ try {
   await waitForScene(touchPage, 'play');
   passed('the pause control pauses, a tap on the mute control mutes while the round stays paused, and a tap elsewhere resumes');
 
+  // 玩家 1 按住手指的时候，玩家 2 点按暂停，玩家 1 在暂停期间抬起。继续之后，玩家 2 的手指只带走玩家 2
+  const heldFinger = { x: WORLD.width * 0.25, y: WORLD.height * 0.8, id: 1 };
+  const pauseFinger = { ...pauseControl, id: 2 };
+  await fingers('touchStart', [heldFinger]);
+  await touchPage.waitForTimeout(TUNING.input.tapMilliseconds + 100);
+  await fingers('touchStart', [heldFinger, pauseFinger]);
+  await fingers('touchEnd', [pauseFinger]);
+  await waitForScene(touchPage, 'pause');
+  await fingers('touchEnd', [heldFinger]);
+  await touchPage.waitForTimeout(300);
+  assert.equal(await sceneIsActive(touchPage, 'pause'), true, 'a finger held since before the pause does not end it when it lifts');
+  await tap(WORLD.width / 2, WORLD.height / 2);
+  await waitForScene(touchPage, 'play');
+  const [stillPlayer, steeredPlayer] = (await readRound(touchPage)).players;
+  await fingers('touchStart', [{ x: WORLD.width * 0.55, y: steeredPlayer.y, id: 1 }]);
+  await waitForTravel(touchPage, 'after the pause, a finger held in the right half', steeredPlayer.x, -1, 1);
+  const afterSteering = (await readRound(touchPage)).players[0];
+  await fingers('touchEnd', []);
+  assert.deepEqual([afterSteering.x, afterSteering.y], [stillPlayer.x, stillPlayer.y], 'the finger of player 2 leaves player 1 where they stand');
+  passed('a finger held into a pause ends neither the pause nor the control of its half: after it each finger steers its own player');
+
   // 不再操作，推进到这一局结束。停留时间里按下的手指，在提示出现之后才抬起
   await stepToRoundEnd(touchPage, 'touch');
   await fingers('touchStart', [{ x: WORLD.width / 2, y: WORLD.height / 2, id: 1 }]);
