@@ -187,7 +187,9 @@ Whether Same Potato goes to the public demo site waits for the owner's word afte
 
 ## When a date is missed
 
-The packages T1 to T8 leave ahead of every Q package. The Q packages leave in this order: Q9, Q8, the second reading of Q13, the play on the title in Q7, the second demo of Q16. Q1, Q2, Q14, Q15 and the freeze of 22 January keep their dates. When the week's reading on the evening of 28 December stands above 35%, the open T packages leave, then Q9, then Q8.
+The packages T1 to T8 leave ahead of every Q package. The Q packages leave in this order: the second reading of Q13, the play on the title in Q7, the second demo of Q16. Q1, Q2, Q14, Q15, the review and the merge of Q7 to Q9 on 3 January, and the freeze of 22 January keep their dates.
+
+When the week's reading on the evening of 28 December stands above 35%, the open T packages leave first and alone: T3 and the start of T4 move behind rehearsal 2. The jam's dates are fixed, and Tom's Notebook has none before 25 January.
 
 ## Left out
 
