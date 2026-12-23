@@ -36,7 +36,7 @@ Ids, save data and rules belong to the engineer. You edit text.
 
 Submission and store text drafted from the design record: one-sentence pitch, short description, controls, credits and a truthful statement of how AI was used.
 
-Edit files with the editing tools. Intermediate files go under `.scratch/`.
+Edit files with the editing tools. Intermediate files go under `.scratch/`. In a starter-based game run `npm run check:quick` and `npm run check:layout` after every change to a text. The full check, `npm run check`, belongs to the lead.
 
 ## Report
 

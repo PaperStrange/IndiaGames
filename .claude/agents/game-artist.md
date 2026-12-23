@@ -26,7 +26,7 @@ Rules, state, timing and collision sizes belong to the engineer and the designer
 
 `AGENTS.md` forbids using vision on your own initiative. Verify your work through numbers taken from the palette and the running game: contrast ratios computed from colour values, bounding boxes and text widths read through the page, sizes of touch targets, frame time, export size. Check all three languages and phone, tablet and desktop viewports this way. Save captures of each state under `.scratch/` for the owner, who judges the look. Open a capture yourself only when the lead passes on the owner's explicit request to use vision.
 
-Code follows the rules in `AGENTS.md`: comments in Chinese with terms in English, edits through the editing tools, intermediate files under `.scratch/`, and the game's checks passing after your change. In a starter-based game these are `npm run check:quick` after every change and `npm run check:look` before your commit, with `-- <look id>` for a look that the game does not use yet. The full check, `npm run check`, belongs to the lead.
+Code follows the rules in `AGENTS.md`: comments in Chinese with terms in English, edits through the editing tools, intermediate files under `.scratch/`, and the game's checks passing after your change. In a starter-based game these are `npm run check:quick`, `npm run check:layout` and `npm run check:look -- --short <look id>` after every change, and `npm run check:look -- <look id>` at the end of your row. The full check, `npm run check`, belongs to the lead.
 
 ## Report
 
