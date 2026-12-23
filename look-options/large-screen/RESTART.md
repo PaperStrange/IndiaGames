@@ -47,11 +47,11 @@ The two players against each other, by the mean luminance of each figure (`betwe
 
 ## With the starter workshop
 
-Session `session_01AqxdFhfDChhjxgaXW73K81`. Its build has the option `--stray-light`, the median ground rule of `measureFigure` and 70% opacity after a hit, as agreed. Told on 23 December, 15:51 UTC: the lesson line of `large` stands inside the field, figures pass under it in every look, and `plateWithGround` in its `src/lessons.js` would cover that; its check reads `large` in English alone.
+Session `session_01AqxdFhfDChhjxgaXW73K81`. Its build has the option `--stray-light`, the median ground rule of `measureFigure` and 70% opacity after a hit, as agreed. At `92edae3` the lesson line of `large` stands on a plate in every look, and the full look check reads both text sizes in three languages. The starter of the day for rehearsal 2 is `74f6879` on `main` (pull request #92); it holds both look files, and the workshop reports that the look check of Slant and House lights passes there.
 
 ## Next steps
 
-1. The workshop reports that its layout check and its look check pass at `840171a` with these two look files, which `main` now holds. After the merge of the stage build, planned for 3 January: `npm run check:look -- --stray-light 0.1` with Slant and House lights on `main`, where the workshop's build and these look files stand together for the first time.
+1. After the merge of the stage build, planned for 3 January (the workshop sends a message): `npm run check:look -- --stray-light <0, 0.05, 0.1>` with Slant and House lights on `main`, where the workshop's build and these look files stand together for the first time.
 2. After the watcher's reading in rehearsal 3 (10 January): a repair of the inks or the roles, if the reading asks for one, before 20 January.
 3. Looks 2, 3 and 9 stay unbuilt until the owner has seen Slant and House lights in the game. Looks 3 and 9 could use Phaser's lit normal maps, with a reading of the lit states added to the check; Slant and House lights state five inks or fewer with no colour between them. Nothing of it is built before 3 January.
 
