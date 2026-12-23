@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { TUNING } from '../src/tuning.js';
-import { ACT_COOLDOWN_SECONDS, readResult, readRound } from './game.mjs';
+import { ACT_COOLDOWN_SECONDS, createBots, readResult, readRound } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
 import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, createKeyHolder, isSceneActive, playToEnd, startRound } from './play.mjs';
 
@@ -74,9 +74,13 @@ async function checkRound(browser, seed) {
   await step(6);
   assert.ok((await readRound(page)).secondsLeft < paused.secondsLeft, 'the round clock goes on after the pause');
 
-  await playToEnd(page, step);
-  const scores = (await readResult(page)).players.map((player) => player.score);
-  for (const index of playerIndexes) assert.ok(scores[index] > 0, `player ${index + 1} scores (${scores.join(' and ')})`);
+  await playToEnd(page, step, createBots(Number(seed)));
+  const { players } = await readResult(page);
+  const scores = players.map((player) => player.score);
+  for (const [index, { score, hung, snatched }] of players.entries()) {
+    assert.ok(score > 0 && hung > 0 && snatched > 0, `player ${index + 1} hangs, snatches and scores (${hung}, ${snatched} and ${score})`);
+  }
+  assert.ok(players.some(({ caught }) => caught > 0), 'a thief is caught');
 
   // 结算画面停留之后，一次新的按下开始下一局，得分从 0 开始
   await step(Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60));

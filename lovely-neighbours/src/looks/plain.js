@@ -1,43 +1,27 @@
-// 样例游戏的 look：深色背景上的几何图形。写法的说明在 src/look.js。
-// 两个玩家的轮廓不同（圆形与尖端朝上的三角形），也与 mote 的菱形、shade 的方块不同，识别角色不依赖颜色。
-const SIZE = 36;
+// 简单的几何图形。写法的说明在 src/look.js。
+// 玩家 1 矮而宽，玩家 2 高而窄，识别角色不依赖颜色。白天多出围裙的下摆与带子，夜晚多出面罩的两条尾巴。
+const SIZE = 64;
 const CENTRE = SIZE / 2;
 
-function fillCircle(context, ink, radius) {
+function fillShape(context, ink, corners) {
   context.fillStyle = ink;
   context.beginPath();
-  context.arc(CENTRE, CENTRE, radius, 0, Math.PI * 2);
-  context.fill();
-}
-
-function strokeCircle(context, ink, lineWidth) {
-  context.strokeStyle = ink;
-  context.lineWidth = lineWidth;
-  context.beginPath();
-  context.arc(CENTRE, CENTRE, CENTRE - lineWidth / 2, 0, Math.PI * 2);
-  context.stroke();
-}
-
-// inset 是三角形的边向里缩进的距离
-function traceTriangle(context, inset) {
-  context.beginPath();
-  context.moveTo(CENTRE, inset * 1.6);
-  context.lineTo(SIZE - inset, SIZE - inset);
-  context.lineTo(inset, SIZE - inset);
+  corners.forEach(([x, y], index) => (index === 0 ? context.moveTo(x, y) : context.lineTo(x, y)));
   context.closePath();
-}
-
-function fillTriangle(context, ink, inset) {
-  context.fillStyle = ink;
-  traceTriangle(context, inset);
   context.fill();
 }
 
-function strokeTriangle(context, ink, lineWidth, inset) {
-  context.strokeStyle = ink;
-  context.lineWidth = lineWidth;
-  traceTriangle(context, inset);
-  context.stroke();
+function fillCircle(context, ink, x, y, radius) {
+  context.fillStyle = ink;
+  context.beginPath();
+  context.arc(x, y, radius, 0, Math.PI * 2);
+  context.fill();
+}
+
+// 面罩：一条深色的带子，上面有两只眼睛
+function drawMask(context, inks, y, halfWidth) {
+  fillShape(context, inks.black, [[CENTRE - halfWidth, y - 5], [CENTRE + halfWidth, y - 5], [CENTRE + halfWidth, y + 5], [CENTRE - halfWidth, y + 5]]);
+  for (const side of [-1, 1]) fillCircle(context, inks.cream, CENTRE + side * halfWidth * 0.45, y, 2.5);
 }
 
 const nothing = () => {};
@@ -47,29 +31,40 @@ export const plain = {
 
   inks: {
     night: '#0d0f14',
+    lawn: '#2f5d34',
+    darkLawn: '#16231b',
     slate: '#262b3a',
-    grey: '#9aa0b4',
+    grey: '#cfd3de',
     cream: '#f4f1de',
     yellow: '#ffd166',
     paleYellow: '#fff3b0',
     green: '#8ac926',
     paleGreen: '#e3f9b8',
     blue: '#7bdff2',
+    orange: '#ffb26b',
     violet: '#9b5de5',
-    red: '#ef476f',
+    daySky: '#2b5c8a',
+    duskSky: '#7a3b1e',
+    dawnSky: '#5a3b6e',
     black: '#000000',
   },
 
   roles: {
     ground: 'night',
     edge: 'night',
-    mote: 'blue',
-    shade: 'violet',
-    shadeEye: 'night',
+    sock: 'blue',
+    cart: 'orange',
+    fence: 'cream',
+    stripLine: 'grey',
+    keyPlate: 'cream',
+    keyInk: 'night',
     spark: 'paleYellow',
-    heart: 'red',
     control: 'cream',
-    flash: 'red',
+    flash: 'violet',
+    skyDay: 'daySky',
+    skyDusk: 'duskSky',
+    skyNight: 'night',
+    skyDawn: 'dawnSky',
   },
 
   texts: {
@@ -77,55 +72,52 @@ export const plain = {
     main: { ink: 'cream' },
     quiet: { ink: 'grey' },
     gain: { ink: 'yellow' },
-    loss: { ink: 'red' },
     chosen: { ink: 'night', plate: 'yellow' },
     other: { ink: 'cream', plate: 'slate' },
   },
 
   figure: { width: SIZE, height: SIZE, centre: { x: CENTRE, y: CENTRE } },
 
-  // normal 平时；cooling 是 dash 冷却中，里面是背景的颜色，只留下描边；
-  // dash 在玩家要求减少动态效果时代替放大：尺寸不变，核心更大，外面多一圈描边
   players: [
     {
-      normal(context, inks) {
-        fillCircle(context, inks.yellow, CENTRE);
-        fillCircle(context, inks.paleYellow, CENTRE * 0.45);
+      day(context, inks) {
+        fillCircle(context, inks.yellow, CENTRE, 24, 16);
+        fillShape(context, inks.yellow, [[20, 28], [44, 28], [62, 56], [2, 56]]);
+        fillShape(context, inks.cream, [[24, 34], [40, 34], [50, 52], [14, 52]]);
       },
-      cooling(context, inks) {
-        fillCircle(context, inks.night, CENTRE);
-        strokeCircle(context, inks.yellow, 4);
-      },
-      dash(context, inks) {
-        fillCircle(context, inks.yellow, CENTRE);
-        fillCircle(context, inks.paleYellow, CENTRE * 0.75);
-        strokeCircle(context, inks.cream, 3);
+      night(context, inks) {
+        fillCircle(context, inks.yellow, CENTRE, 36, 20);
+        fillShape(context, inks.yellow, [[48, 30], [63, 14], [63, 28]]);
+        fillShape(context, inks.yellow, [[48, 32], [63, 32], [60, 44]]);
+        drawMask(context, inks, 32, 17);
       },
     },
     {
-      normal(context, inks) {
-        fillTriangle(context, inks.green, 0);
-        fillTriangle(context, inks.paleGreen, 11);
+      day(context, inks) {
+        fillShape(context, inks.green, [[32, 0], [43, 20], [43, 63], [21, 63], [21, 20]]);
+        fillShape(context, inks.green, [[12, 30], [52, 30], [52, 38], [12, 38]]);
+        fillShape(context, inks.paleGreen, [[25, 32], [39, 32], [39, 58], [25, 58]]);
       },
-      cooling(context, inks) {
-        fillTriangle(context, inks.night, 0);
-        strokeTriangle(context, inks.green, 4, 3);
-      },
-      dash(context, inks) {
-        fillTriangle(context, inks.green, 0);
-        fillTriangle(context, inks.paleGreen, 6);
-        strokeTriangle(context, inks.cream, 3, 1.5);
+      night(context, inks) {
+        fillShape(context, inks.green, [[32, 0], [44, 63], [20, 63]]);
+        fillShape(context, inks.green, [[28, 16], [8, 6], [8, 14]]);
+        fillShape(context, inks.green, [[28, 18], [10, 20], [14, 30]]);
+        drawMask(context, inks, 24, 6);
       },
     },
   ],
 
-  // 背景只有 ground 的颜色；暂停画面盖住正在进行的一局
+  // 标题与结算画面只有 ground 的颜色；一局里是白天或夜晚的草地；暂停画面盖住正在进行的一局
   grounds: {
     title: nothing,
-    play: () => nothing,
+    play(scene, inks) {
+      const { width, height } = scene.scale;
+      const lawn = scene.add.rectangle(width / 2, height / 2, width, height, inks.lawn);
+      return ({ isDay }) => lawn.setFillStyle(isDay ? inks.lawn : inks.darkLawn);
+    },
     pause(scene, inks) {
       const { width, height } = scene.scale;
-      scene.add.rectangle(width / 2, height / 2, width, height, inks.black, 0.6);
+      scene.add.rectangle(width / 2, height / 2, width, height, inks.black, 0.75);
     },
     over: nothing,
   },

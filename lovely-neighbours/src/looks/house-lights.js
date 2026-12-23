@@ -19,22 +19,23 @@ const TILE_PATTERNS = [
 ];
 const TILE_INKS = ['grey', 'coral', 'mint', 'cream'];
 
-// 玩家 1 是一只手摇铃，玩家 2 是一把伞。'#' 是玩家自己的颜色，'*' 总是奶油色。
-// 失去一条生命之后，starter 把玩家画成半透明，这时珊瑚色与背景的对比度只有 2.54，
-// 铃的边沿、铃锤与身上的一道反光因此是奶油色。画面的下边缘遮住铃锤与边沿的时候，反光还在画面里
+// 玩家 1 白天是一只手摇铃，夜晚是一只戴面罩的口袋；玩家 2 白天是一把打开的伞，夜晚是一把戴面罩的收起的伞。
+// '#' 是玩家自己的颜色，'*' 是奶油色
 const BELL = ['...###...', '..#####..', '.#*#####.', '.#*#####.', '.#*#####.', '#########', '*********', '...***...', '....*....'];
+const SACK = ['...#.#...', '....#....', '..#####..', '.#######.', '**.***.**', '#########', '#########', '.#######.', '..#####..'];
 const UMBRELLA = ['....#....', '..#####..', '.#######.', '#########', '#.#.#.#.#', '....#....', '....#....', '..#.#....', '...##....'];
+const CLOSED_UMBRELLA = ['....#....', '....#....', '...###...', '...*.*...', '...###...', '...###...', '....#....', '..#.#....', '...##....'];
 const FIGURE_SIZE = PIXEL * 9;
 
 // 每个玩家点亮的格子的 ink，以及他走几步能到的格子算作“下一步”
 const PLAYER_INKS = ['coral', 'mint'];
 const REACH_STEPS = 2;
 // 玩家与场地上的其他对象总是站在黑暗里：图形碰到的格子熄灭，所以亮着的方块不会贴着图形。
-// 三个数值都是从中心到边缘的 world 像素。FIGURE_HALF_SIZE 容得下 dash 时放大 1.25 倍的图形，
-// THING_HALF_SIZE 容得下 TUNING.shade.radius 再加上它的 edge
+// 三个数值都是从中心到边缘的 world 像素。FIGURE_HALF_SIZE 容得下 lunge 时放大的图形与玩家头上的小图画，
+// THING_HALF_SIZE 容得下推车
 const TILE_HALF_SIZE = PIXEL * 3.5;
-const FIGURE_HALF_SIZE = (FIGURE_SIZE / 2) * 1.25;
-const THING_HALF_SIZE = 22;
+const FIGURE_HALF_SIZE = FIGURE_SIZE;
+const THING_HALF_SIZE = 40;
 
 // 两个玩家的距离小于 MEET_NEAR（world 像素）时全部的灯打开，大于 MEET_FAR 时才关上。
 // 灯每次至少亮 MEET_SECONDS 秒，所以整个画面不会快速闪烁
@@ -42,12 +43,10 @@ const MEET_NEAR = 110;
 const MEET_FAR = 170;
 const MEET_SECONDS = 1;
 
-// 一局进行时，分数、时间、控件与教学文字身后的格子保持熄灭，所以这些文字不需要底板。
+// 一局进行时，天空、草地上的数字与教学文字身后的格子保持熄灭，所以这些文字不需要底板。
 // 每一项是 { 起始列, 结束列, 起始行, 结束行 }，结束的一列与一行也包括在内
 const PLAY_PANELS = [
-  { left: 0, right: 4, top: 0, bottom: 1 },
-  { left: 6, right: 9, top: 0, bottom: 0 },
-  { left: 10, right: 15, top: 0, bottom: 1 },
+  { left: 0, right: 15, top: 0, bottom: 2 },
   { left: 0, right: 15, top: 8, bottom: 8 },
 ];
 
@@ -66,22 +65,16 @@ function eachFilled(rows, action) {
   });
 }
 
-// edgeInk 是轮廓上的方块的 ink，innerInk 是四边都有方块的那些方块的 ink；'*' 的方块在每一种状态里都是奶油色
-function drawFigure(context, inks, rows, edgeInk, innerInk) {
+function drawFigure(context, inks, rows, ink) {
   eachFilled(rows, (column, row) => {
-    const isInner =
-      isFilled(rows, column - 1, row) && isFilled(rows, column + 1, row) && isFilled(rows, column, row - 1) && isFilled(rows, column, row + 1);
-    const ownInk = isInner ? innerInk : edgeInk;
-    context.fillStyle = inks[rows[row][column] === '*' ? 'cream' : ownInk];
+    context.fillStyle = inks[rows[row][column] === '*' ? 'cream' : ink];
     context.fillRect(column * PIXEL, row * PIXEL, PIXEL, PIXEL);
   });
 }
 
-// cooling 的里面是背景的颜色，只留下轮廓与奶油色的方块；dash 的里面是最亮的颜色
-const createPlayer = (rows, ink) => ({
-  normal: (context, inks) => drawFigure(context, inks, rows, ink, ink),
-  cooling: (context, inks) => drawFigure(context, inks, rows, ink, 'navy'),
-  dash: (context, inks) => drawFigure(context, inks, rows, ink, 'cream'),
+const createPlayer = (dayRows, nightRows, ink) => ({
+  day: (context, inks) => drawFigure(context, inks, dayRows, ink),
+  night: (context, inks) => drawFigure(context, inks, nightRows, ink),
 });
 
 // ---- 背景，由 Phaser 的对象组成 ----
@@ -170,7 +163,7 @@ const cellOf = ({ x, y }) => ({
   row: Math.min(ROW_COUNT - 1, Math.max(0, Math.floor(y / CELL))),
 });
 
-// 这一格属于离它最近、并且在 REACH_STEPS 步之内的玩家；距离相同时属于玩家 1。seats 是还在场上的玩家：{ index, cell }
+// 这一格属于离它最近、并且在 REACH_STEPS 步之内的玩家；距离相同时属于玩家 1。seats 的每一项是 { index, cell }
 function inkOfCell({ column, row }, seats) {
   let nearestSteps = REACH_STEPS + 1;
   let ink = 'grey';
@@ -197,34 +190,42 @@ export const houseLights = {
     mint: '#b9f5dc',
     cream: '#fff0c2',
     grey: '#4c5680',
+    daySky: '#2f4a8a',
+    duskSky: '#7a3350',
+    dawnSky: '#4a3a6e',
   },
 
   roles: {
     ground: 'navy',
-    mote: 'cream',
-    shade: 'cream',
-    shadeEye: 'navy',
-    spark: 'cream',
-    heart: 'cream',
-    control: 'cream',
     edge: 'navy',
+    sock: 'cream',
+    cart: 'cream',
+    fence: 'cream',
+    stripLine: 'grey',
+    keyPlate: 'cream',
+    keyInk: 'navy',
+    spark: 'cream',
+    control: 'cream',
     flash: 'grey',
+    skyDay: 'daySky',
+    skyDusk: 'duskSky',
+    skyNight: 'navy',
+    skyDawn: 'dawnSky',
   },
 
-  // 珊瑚色与薄荷色属于两个玩家，所以每个数字都是奶油色；失去的部分用反过来的颜色
+  // 珊瑚色与薄荷色属于两个玩家，所以每个数字都是奶油色
   texts: {
     title: { ink: 'cream', fontStyle: 'bold' },
     main: { ink: 'cream', fontStyle: 'bold' },
     quiet: { ink: 'cream' },
     gain: { ink: 'cream', plate: 'navy', fontStyle: 'bold' },
-    loss: { ink: 'navy', plate: 'cream', fontStyle: 'bold' },
     chosen: { ink: 'navy', plate: 'cream', fontStyle: 'bold' },
     other: { ink: 'cream', plate: 'grey', fontStyle: 'bold' },
   },
 
   figure: { width: FIGURE_SIZE, height: FIGURE_SIZE, centre: { x: FIGURE_SIZE / 2, y: FIGURE_SIZE / 2 } },
 
-  players: [createPlayer(BELL, PLAYER_INKS[0]), createPlayer(UMBRELLA, PLAYER_INKS[1])],
+  players: [createPlayer(BELL, SACK, PLAYER_INKS[0]), createPlayer(UMBRELLA, CLOSED_UMBRELLA, PLAYER_INKS[1])],
 
   grounds: {
     // 玩家要求减少动态效果时，两个玩家的灯停在自己那一侧
@@ -250,18 +251,10 @@ export const houseLights = {
       const showFootlights = addFootlights(scene, inks);
       let allLit = false;
       let allLitUntilSecondsLeft = 0;
-      let lastPlayers = [];
 
       return ({ players, things, secondsLeft, reducedMotion }) => {
-        const seats = players.flatMap((player, index) => (player.isIn ? [{ index, cell: cellOf(player) }] : []));
-        // 这里得到的是上一帧画出来的位置，玩家在这一帧还会再移动一次，dash 时一次有 20 像素。
-        // 所以这个位置与照原来的速度再走一帧的位置都要站在黑暗里
-        const darkPlaces = players.flatMap(({ x, y, isIn }, index) => {
-          const last = lastPlayers[index] ?? { x, y };
-          return isIn ? [{ x, y }, { x: 2 * x - last.x, y: 2 * y - last.y }] : [];
-        });
-        lastPlayers = players;
-        const distance = seats.length === 2 ? Math.hypot(players[0].x - players[1].x, players[0].y - players[1].y) : Infinity;
+        const seats = players.map((player, index) => ({ index, cell: cellOf(player) }));
+        const distance = Math.hypot(players[0].x - players[1].x, players[0].y - players[1].y);
         if (!allLit && distance < MEET_NEAR) {
           allLit = true;
           allLitUntilSecondsLeft = secondsLeft - MEET_SECONDS;
@@ -270,7 +263,7 @@ export const houseLights = {
         }
         for (const tile of tiles) {
           const isCovered =
-            darkPlaces.some((place) => isTouching(tile, place, FIGURE_HALF_SIZE)) || things.some((thing) => isTouching(tile, thing, THING_HALF_SIZE));
+            players.some((place) => isTouching(tile, place, FIGURE_HALF_SIZE)) || things.some((thing) => isTouching(tile, thing, THING_HALF_SIZE));
           if (isCovered) tile.light(null);
           else tile.light(allLit ? 'cream' : inkOfCell(tile, seats));
         }

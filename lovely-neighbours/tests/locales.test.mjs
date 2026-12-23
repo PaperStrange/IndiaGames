@@ -10,6 +10,15 @@ test('the three required locales are present', () => {
   assert.deepEqual(Object.keys(LOCALE_NAMES).sort(), [...LOCALES].sort());
 });
 
+// DESIGN.md 的 Brief：画面上的文字不说出主题
+test('no text names the theme', () => {
+  for (const locale of LOCALES) {
+    for (const [key, text] of Object.entries(resources[locale].translation)) {
+      assert.doesNotMatch(text, /dual|double|two faces|two sides|二重|双重|两面|二面/i, `${locale}.${key}`);
+    }
+  }
+});
+
 test('every locale has the same keys, text for every key and the same placeholders', () => {
   const english = resources.en.translation;
   for (const locale of LOCALES) {
