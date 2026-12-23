@@ -10,7 +10,7 @@ For a new game made from a theme in one weekend at a jam site. It keeps the proj
 | **Lead (main Claude session)** | Runs the schedule, launches each wave, integrates, keeps the build passing, brings the cut proposals to the owner. | |
 | `producer` | The clock, the usage readings, the wave cards, the night list and the cut proposals in `WAVES.md`. | |
 | `game-designer` | Theme meanings, eight seeds, three pitches with their numbers, the three product questions, the one verb, scope tiers, tuning in `src/tuning.js`. | |
-| `game-master` | The check of the three pitches against the team's design cards and the pitch sheet, a second verdict by a newly launched game master on the repaired pitches, and the lessons from each playtest. | |
+| `game-master` | The check of each pitch against the team's design cards and the pitch sheet, a second verdict by a newly launched game master on the repaired pitches, and the lessons from each playtest. | |
 | `art-director` | Three look stances while the verb is grey-boxed, the look direction in `DESIGN.md` after the owner's pick, the check of art work against it. | |
 | `gameplay-engineer` | Rules, scenes, tests. Owner of "it runs and a round can be finished". | |
 | `game-artist` | The look file in `src/looks/` (palette, text styles, the players, the ground of each screen) and every other texture in `src/art.js`. | |
@@ -46,7 +46,7 @@ Hours count from the theme announcement at the site. Sites in the study announce
 
 | Hour | Goal | Exit test |
 |---|---|---|
-| 0–1 | `/jam-kickoff <theme>`, 45 minutes: the theme's meanings, eight seeds of two lines, and three of them as pitches from different meanings, each with the four pitch questions and the numbers and questions of [`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md) answered. The game master checks the three, the designer repairs once, and a second game master gives a verdict on the repaired text. **The owner picks one.** | One sentence a stranger understands. One verb. Every number of the sheet is filled in, and every pitch for two keeps the five limits. Gates 1 and 2 as drafts. |
+| 0–1 | `/jam-kickoff <theme>`, 45 minutes with the pick: the theme's meanings, eight seeds of two lines, and three of them as pitches from different meanings, each with the four pitch questions and the numbers and questions of [`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md) answered. Three game masters check one pitch each, the designer repairs once, and a further game master gives a second verdict on the repaired text. **The owner picks one.** | One sentence a stranger understands. One verb. Every number of the sheet is filled in, and every pitch for two keeps the five limits. Gates 1 and 2 as drafts. |
 | 1–2 | Branch, scaffold, grey-box the verb with plain shapes. The producer opens `WAVES.md`. | The owner performs the verb and the game answers. |
 | 2–6 | **First playable**: start → play → lose or win → restart. The art director prepares three look stances on one page. | `npm run check` passes. The owner plays one full round. Gate 4. |
 | 6–8 | The owner plays for ten minutes. Is the verb worth building on with no art? A "no" changes the verb at this point. **The owner picks a look stance and names the one strength of the entry: look, sound, design or use of the theme.** | A yes, said out loud. A look direction and the one strength in `DESIGN.md`. |

@@ -2,7 +2,7 @@
 
 The swarm is this project's agent team working in waves: several agents at once, each on its own files, between two checks of the whole build. It serves the full cycle of a game, from the theme to the owner's decision to keep the game. [`PLAYBOOK.md`](PLAYBOOK.md) holds the 48 hours of a jam. This file holds the seats of each phase, the wave rules and the usage budget that the playbook and the routines use.
 
-One wave of four rows has run, in the practice run by agents of 22 December 2026 ([`REHEARSAL-2.md`](REHEARSAL-2.md), "Measured in the practice run"), and the pitch step of `/jam-kickoff` in the practice day of 23 December 2026 (`lovely-neighbours/FINDINGS.md` on branch `checkpoint/practice-run-lovely-neighbours-2026-12-23`). The rules and figures of this file are hypotheses until the wave records of a rehearsal replace them.
+One wave of four rows has run, in the practice run by agents of 22 December 2026 ([`REHEARSAL-2.md`](REHEARSAL-2.md), "Measured in the practice run"), and a pitch step with one designer and one check in the practice day of 23 December 2026 (`lovely-neighbours/FINDINGS.md` on branch `checkpoint/practice-run-lovely-neighbours-2026-12-23`). The present pitch step of `/jam-kickoff` has run in a trial of the same day on the theme "Ritual": the seeds and three pitches in full, and the check, the repair and the second verdict on one of the pitches. The rules and figures of this file are hypotheses until the wave records of a rehearsal replace them.
 
 ## The cycle
 
@@ -22,7 +22,7 @@ flowchart LR
 
 | Phase | Routine | Seats | The owner's part | Exit test |
 |---|---|---|---|---|
-| Idea | `/jam-kickoff`, step 1 | `game-designer`, `game-master`, a second `game-master` | Picks one pitch. | One sentence a stranger understands. One verb. Every number of [`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md) is filled in. |
+| Idea | `/jam-kickoff`, step 1 | `game-designer`, three `game-master` at once with one pitch each, a further `game-master` for the second verdict | Picks one pitch. | One sentence a stranger understands. One verb. Every number of [`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md) is filled in. |
 | Grey-box | `/jam-kickoff`, steps 2 to 4 | `gameplay-engineer`, `art-director`, `game-designer`, `producer` | Performs the verb, says whether it is worth building on, picks a look stance and names the one strength. | `npm run check` passes. A yes, said out loud. |
 | Wave | `/jam-wave` | `producer`, then the seats on the wave card | Plays after each wave. Decides each cut. | The goal of the wave is playable, and the lead's `npm run check` passes after the last report. |
 | Check | `/playtest` | `playtester`, `game-master`, the owners of the repairs | Tries the two or three things an agent cannot judge. Watches a real player in silence. | A stranger finishes a round without help. |
@@ -63,7 +63,7 @@ A review takes its model and effort from `/pr-review`: `sonnet` at level `record
 |---|---|---|
 | One narrow brief that runs alone, with the lead's calls around it | 5 percentage points of a 5-hour window | Agent model from card T-1: six narrow briefs, run one at a time, took a window from 0% to 27%. |
 | One narrow brief in a wave, with the lead's calls around it | 7 percentage points of a 5-hour window | Agent model from the readings of 16 December 2026 in `with-interest/CHECKPOINT.md` on branch `with-interest`: about nine briefs, several of them resumed for repairs, and the lead's calls took a window from 0% to 61% in 58 minutes. On 20 December 2026 about thirty agents, at most five at a time and each with a clock limit, took a window from 0% to 74% in three and a half hours, about 2.5 percentage points each. The budget uses the higher figure until the wave records of a game replace it. |
-| One brief that writes and runs its own models, such as the check of three pitches with the table for Q5 | Up to 30 percentage points of a 5-hour window while other sessions run. From a reading below 58% it ends under 88% | Agent measurement, 23 December 2026, an upper bound: two such briefs of the practice day, one after the other, went with a window from 11% to 41% and from 41% to 71%, and the work of the other sessions is inside these figures (`lovely-neighbours/FINDINGS.md`, F-14, on branch `checkpoint/practice-run-lovely-neighbours-2026-12-23`). |
+| One brief that writes and runs its own models, such as the check of three pitches with the table for Q5 | Up to 30 percentage points of a 5-hour window while other sessions run. From a reading below 58% it ends under 88% | Agent measurement, 23 December 2026, an upper bound: two such briefs of the practice day, one after the other, went with a window from 11% to 41% and from 41% to 71%, and the work of the other sessions is inside these figures (`lovely-neighbours/FINDINGS.md`, F-14, on branch `checkpoint/practice-run-lovely-neighbours-2026-12-23`). In a trial of the same day with the theme "Ritual", also with the work of other sessions inside, eight seeds and three pitches with their models took 13 points and 13 minutes, and the check of one pitch with its tables 6 points and 9 minutes. |
 | Last launch in a 5-hour window | At a reading of 75% or below | Team rule: "Cost" in `docs/polish-sprint-2026-12-16/PLAN.md`. On 16 December 2026 two agents and the lead's calls took a window from 71% to 84% in eight minutes (`with-interest/CHECKPOINT.md` on branch `with-interest`). |
 | Running agents are stopped | At a reading of 88% | Team rule: "Cost" in `docs/polish-sprint-2026-12-16/PLAN.md`. |
 | Ceiling of a 5-hour window | 95% | Owner's direction, 14 December 2026, recorded in `with-interest/CHECKPOINT.md` on branch `with-interest`. |
@@ -83,8 +83,8 @@ A review takes its model and effort from `/pr-review`: `sonnet` at level `record
 | From | To | Carried by |
 |---|---|---|
 | `game-designer` | `game-master` | `pitches.md` with the rule of each pitch in numbers, N1 to N3 and the answers of the sheet |
-| `game-master` | `game-designer` | `check.md` with the changes for each pitch and the tables measured with the changes in force |
-| A second `game-master` | The owner | `verdict.md` on the repaired pitches, shown beside them |
+| Three `game-master`, one for each pitch | `game-designer` | A check file each, with the changes for the pitch and the tables measured with the changes in force |
+| A further `game-master` | The owner | `verdict.md` on the repaired pitches, shown beside them |
 | `game-designer` | `producer` | Must, Should, Could and "cut first" in `DESIGN.md` |
 | `art-director` | `game-artist` | The look direction in `DESIGN.md`, written after the owner's pick |
 | `gameplay-engineer` | `game-artist`, `audio-designer`, `writer-localizer` | The committed names: state object, texture names, sound names, text keys |
