@@ -4,6 +4,7 @@
 //
 // 白色与黄色的对比度只有 1.45，所以背景里的白色形状与两个玩家都带黑边。
 // 文字都有自己的底板，白色的底板没有边，看得清的是它上面的黑字。
+// 观众要读的文字与生命值只用黑色与白色：有的投影机把黄色显示得比白色暗得多。操作说明是给两个玩家读的，它们留在黄色上。
 // 场地上的小对象是黑色的，它们的 edge 是白色，经过黑色的长板时靠这一圈看出来。
 import { prefersReducedMotion } from '../motion.js';
 
@@ -139,7 +140,7 @@ export const slant = {
     shade: 'black',
     shadeEye: 'yellow',
     spark: 'black',
-    heart: 'yellow',
+    heart: 'white',
     control: 'black',
     edge: 'white',
     flash: 'white',
@@ -150,7 +151,8 @@ export const slant = {
     main: { ink: 'white', plate: 'black', fontStyle: 'italic bold', angle: -1.5 },
     quiet: { ink: 'black', plate: 'yellow', fontStyle: 'bold', angle: -1 },
     gain: { ink: 'black', plate: 'white', fontStyle: 'italic 900', angle: -1.5 },
-    loss: { ink: 'yellow', plate: 'black', fontStyle: 'italic bold', angle: -1.5 },
+    // 得到的部分在白色的底板上，失去的部分在黑色的底板上，并且向相反的方向倾斜
+    loss: { ink: 'white', plate: 'black', fontStyle: 'italic bold', angle: 1.5 },
     // 选中的按钮与其余的按钮向相反的方向倾斜，与两条长板一样
     chosen: { ink: 'white', plate: 'black', fontStyle: 'italic bold', angle: -1.5 },
     other: { ink: 'black', plate: 'white', fontStyle: 'italic bold', angle: 1.5 },
