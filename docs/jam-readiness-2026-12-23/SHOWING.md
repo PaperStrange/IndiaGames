@@ -14,7 +14,7 @@ Written on 23 December 2026 by an agent of the lead's planning panel, as ground 
 | Ernest Adams: judges disagree with each other, and he weighted completeness most | the same, line 216 |
 | At one site audience members play on stage during the showcase, and a vote follows | the same, line 49 |
 | Central AI policy, one site that prohibits generative AI, and the sentiment of 2024 | the same, lines 218 to 227 |
-| Six gates; "the screen reads from two metres"; ten seconds of watching | `docs/ggj-2027/PLAYBOOK.md`, lines 26 to 41 and 77 |
+| Six gates; "the screen reads from two metres"; ten seconds of watching | `docs/ggj-2027/PLAYBOOK.md`, lines 26 to 41 and 73 |
 | The demo is the main form, the booth the second; the card of the demo has four parts; two volunteers play; the round ends on a screen with the name of the game | `docs/ggj-2027/REHEARSAL-3.md`, lines 41 to 54 |
 | Reading from the back of the room, sound at the back, a stopwatch, and the question "What was the game called?" | `docs/ggj-2027/sheets/gates-5-and-6.md`, lines 48 to 96 |
 | Loudspeaker with a cable, two gamepads tried in the game, a local file without internet, full screen | `docs/ggj-2027/sheets/booth-setup.md`, lines 7 to 26 |
@@ -124,7 +124,7 @@ The first two are already open with the owner. The others can travel in the same
 5. Does the team connect its own laptop, or does the game run on the site's computer? Which connector does the screen take, and does the sound go through the same cable?
 6. What are the shape and the pixel count of the screen or screens that show the demos? How far away is the last row?
 7. May members of the audience play on stage, and is there a table for a keyboard and two gamepads?
-8. Does the team need to be present on stage, and do jammers who take part online also vote, with what view of the demo?
+8. Does the team need to be present on stage, and does everybody who votes see the demo in the room?
 9. Can the team try the screen before the demos start on the last day?
 10. Does the site have a rule or a question on AI tools for its awards?
 
