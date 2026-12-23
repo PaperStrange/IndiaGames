@@ -21,8 +21,14 @@ const RIVAL_NEAR_DISTANCE = 150;
 const RIVAL_ESCAPE_DISTANCE = 120;
 const GUARDED_DISTANCE = 260;
 const DOOR_DISTANCE = 90;
+// Stay behind 落后超过这么多分才按键
+const BEHIND_MARGIN = 2;
+const CLOCK_INTERVAL_SECONDS = 1.2;
+// elapsedSeconds 是逐步累加的浮点数
+const CLOCK_TOLERANCE_SECONDS = 1e-6;
 
-export const createMemory = () => ({ seen: [], spot: null, isDay: null });
+// clockTick 与 pressesWhenDue 只有 actOnClock 使用：下一次定时按键的序号；等待按下的定时按键出现时自己的 presses
+export const createMemory = () => ({ seen: [], spot: null, isDay: null, clockTick: 1, pressesWhenDue: null });
 
 const distanceBetween = (from, to) => Math.hypot(from.x - to.x, from.y - to.y);
 const outward = (index) => (index === 0 ? -1 : 1);
@@ -97,10 +103,10 @@ function actByNight(round, index, seen, memory, random, tuning) {
 
 // Act：白天拿满袜子再挂上，夜晚抓小偷、去对手的院子里拿袜子，带着袜子回家
 export function act(round, index, memory, random, tuning) {
-  const { x, y } = round.players[1 - index];
+  const { x, y, presses } = round.players[1 - index];
   const now = round.elapsedSeconds;
   const oldEnough = memory.seen.findLastIndex(({ at }) => at <= now - SEEN_DELAY_SECONDS);
-  const seen = [...memory.seen.slice(Math.max(0, oldEnough)), { at: now, x, y }];
+  const seen = [...memory.seen.slice(Math.max(0, oldEnough)), { at: now, x, y, presses }];
   // 白天与夜晚交替的时候，重新选择位置
   const current = { seen, isDay: round.isDay, spot: memory.isDay === round.isDay ? memory.spot : null };
   return round.isDay ? actByDay(round, index, current, random, tuning) : actByNight(round, index, seen[0], current, random, tuning);
@@ -108,3 +114,35 @@ export function act(round, index, memory, random, tuning) {
 
 // Never：与 Act 走同样的路，从不按动作键
 export const neverPress = (...view) => ({ ...act(...view), act: false });
+
+// 下面三种打法只用于测量：不靠打得好能赢多少。它们与 Act 走同样的路，只改变按键的时机
+
+// Wait：从不先按。看到对手（0.2 s 前）按了几次，自己就最多按几次
+export function wait(round, index, memory, random, tuning) {
+  const decision = act(round, index, memory, random, tuning);
+  return { ...decision, act: round.players[index].presses < decision.memory.seen[0].presses };
+}
+
+// 已经得到的分数加上挂着的袜子下一个黎明的分数
+const expectedScore = ({ players, yards }, index, tuning) => yards[index].reduce((sum, sock) => sum + pointsAt(sock, tuning), players[index].score);
+
+// Stay behind：最后一组白天与夜晚之前，只在落后时按 Act 想按的键；最后一组与 Act 相同
+export function stayBehind(round, index, memory, random, tuning) {
+  const decision = act(round, index, memory, random, tuning);
+  const isLastCycle = round.cycle === tuning.cycles - 1;
+  const isBehind = expectedScore(round, index, tuning) + BEHIND_MARGIN < expectedScore(round, 1 - index, tuning);
+  return { ...decision, act: decision.act && (isLastCycle || isBehind) };
+}
+
+// Act 之外，每 1.2 s 不看场上情况按一次。到时间以后一直想按，直到自己的 presses 增加
+export function actOnClock(round, index, memory, random, tuning) {
+  const decision = act(round, index, memory, random, tuning);
+  const { presses } = round.players[index];
+  let { clockTick, pressesWhenDue } = memory;
+  if (pressesWhenDue !== null && presses > pressesWhenDue) pressesWhenDue = null;
+  if (pressesWhenDue === null && round.elapsedSeconds >= clockTick * CLOCK_INTERVAL_SECONDS - CLOCK_TOLERANCE_SECONDS) {
+    pressesWhenDue = presses;
+    clockTick += 1;
+  }
+  return { ...decision, act: decision.act || pressesWhenDue !== null, memory: { ...decision.memory, clockTick, pressesWhenDue } };
+}

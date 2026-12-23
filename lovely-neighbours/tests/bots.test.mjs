@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { act, createMemory, neverPress } from '../src/bots.js';
+import { act, actOnClock, createMemory, neverPress, stayBehind, wait } from '../src/bots.js';
 import { createRoundState } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
 import { createRandom, playRound } from './simulate.mjs';
@@ -49,6 +49,56 @@ test('Never walks like Act and never presses', () => {
   const decision = neverPress(round, 0, createMemory(), createRandom(1), TUNING);
   assert.deepEqual(decision.goal, decide(round).goal);
   assert.equal(decision.act, false);
+});
+
+test('Wait never presses first, and answers each press of the rival once, 0.2 s later', () => {
+  let memory = createMemory();
+  let ownPresses = 0;
+  const pressedAt = [];
+  // 对手在第 3 步按了一次，在第 20 步又按了一次
+  for (let step = 0; step <= 40; step += 1) {
+    const rivalPresses = step >= 20 ? 2 : step >= 3 ? 1 : 0;
+    const round = { ...field({ players: [{ x: 200, y: 300, presses: ownPresses }, { x: 900, y: 300, presses: rivalPresses }] }), elapsedSeconds: step / 30 };
+    const decision = wait(round, 0, memory, createRandom(1), TUNING);
+    memory = decision.memory;
+    if (!decision.act) continue;
+    pressedAt.push(step);
+    ownPresses += 1;
+  }
+  assert.equal(pressedAt.length, 2);
+  for (const [position, rivalStep] of [3, 20].entries()) assert.ok(pressedAt[position] - rivalStep >= 6 && pressedAt[position] - rivalStep <= 7);
+});
+
+test('Stay behind presses only while more than 2 points behind, and plays Act in the last cycle', () => {
+  // 玩家 1 拿着袜子站在挂袜子的位置上，Act 在这里会按键
+  const atSpot = decide(field({ isDay: true, players: [{ socks: 3 }, {}] }));
+  const view = ({ rivalScore, ownYard = [], cycle = 0 }) => ({
+    ...field({ isDay: true, players: [{ x: atSpot.goal.x, y: atSpot.goal.y, socks: 3 }, { score: rivalScore }], yards: [ownYard, []] }),
+    cycle,
+  });
+  const presses = (state) => stayBehind(view(state), 0, atSpot.memory, createRandom(1), TUNING).act;
+  assert.equal(presses({ rivalScore: 0 }), false);
+  assert.equal(presses({ rivalScore: 2 }), false);
+  assert.equal(presses({ rivalScore: 3 }), true);
+  // 院子里挂着的一只 3 分的袜子也算自己的分数
+  assert.equal(presses({ rivalScore: 3, ownYard: [{ id: 1, x: 100, y: 650 }] }), false);
+  assert.equal(presses({ rivalScore: 0, cycle: TUNING.cycles - 1 }), true);
+});
+
+test('the clock habit wants one press at every 1.2 s, and holds it until the press happens', () => {
+  let memory = createMemory();
+  let ownPresses = 0;
+  const wanted = [];
+  // 场上没有任何 Act 会按键的理由。第一次定时按键晚两步才按下
+  for (let step = 0; step <= 150; step += 1) {
+    const round = { ...field({ players: [{ x: 200, y: 300, presses: ownPresses }, { x: 1200, y: 650 }] }), elapsedSeconds: step / 30 };
+    const decision = actOnClock(round, 0, memory, createRandom(1), TUNING);
+    memory = decision.memory;
+    if (!decision.act) continue;
+    wanted.push(step);
+    if (step !== 36 && step !== 37) ownPresses += 1;
+  }
+  assert.deepEqual(wanted, [36, 37, 38, 72, 108, 144]);
 });
 
 test('a round of two bots repeats with the same seed, and Act beats a player who never presses', () => {

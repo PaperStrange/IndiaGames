@@ -1,14 +1,17 @@
 // 打印每一对打法赢下的局数的比例（百分比）。它是真实的规则函数上的模拟，说明不了游戏好不好玩。
 // 用法：npm run bots，或者 npm run bots -- 500（seed 的数量，没有写时是 200）
-import { act, neverPress } from '../src/bots.js';
+import { act, actOnClock, neverPress, stayBehind, wait } from '../src/bots.js';
 import { playRound } from './simulate.mjs';
 
 const seedCount = Number(process.argv[2] ?? 200);
 const PAIRS = [
   { name: 'Act against Act', plans: [act, act] },
   { name: 'Act against Never presses', plans: [act, neverPress] },
+  { name: 'Act against Wait', plans: [act, wait] },
+  { name: 'Act against Stay behind', plans: [act, stayBehind] },
+  { name: 'Act against Act plus a press every 1.2 s', plans: [act, actOnClock] },
 ];
-const COUNTED = ['score', 'hung', 'snatched', 'caught', 'lunges'];
+const COUNTED = ['score', 'hung', 'snatched', 'caught', 'lunges', 'presses'];
 
 const startedAt = performance.now();
 for (const { name, plans } of PAIRS) {
