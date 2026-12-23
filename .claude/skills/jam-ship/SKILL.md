@@ -9,6 +9,8 @@ Input: a game (slug or name) and what the owner wants published: a **jam submiss
 
 You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. Before the first launch, take the usage reading ("The reading" in `docs/ggj-2027/SWARM.md`).
 
+At a jam the routine runs twice on the last stretch, at the hours of "The last day, counted back from the demos" in `docs/ggj-2027/PLAYBOOK.md`. On the evening of day two, steps 1 to 7 make a version that could be submitted. The commit of the last change also raises the version in `package.json`, because an export refuses a version that exists. Steps 4 to 7 run on that commit, and step 8 follows. When that version fails a check, the version of the evening is the entry.
+
 1. **Freeze.** Feature work ends here. Confirm with the owner which items are cut, from the cut proposals in the game's `WAVES.md` where the game has one.
 2. **Final cold play.** Run `/playtest <game>`. Repair reproduced defects and anything that goes wrong in the opening thirty seconds.
 3. **Words and AI statement.** `writer-localizer` finishes the title, the one-sentence pitch, the description, the controls and the credits, and confirms that all three languages are present. Unreviewed `ja` and `zh-Hans` text is labelled as a draft.
@@ -18,6 +20,13 @@ You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. Before the firs
    - *Jam submission*: the same export zipped with a source archive, the unzipped copy played, captures from real play, credits with licences, the statement of AI use and a submission sheet.
 6. **Jam rules.** The jam site is https://globalgamejam.org, and the owner reads its rules and submission form (the site answers automated requests from this environment with HTTP 403). The owner's statement of 4 December 2026: the site sets no regulations on AI usage so far. Every rule or form field that comes from another source is written as "owner to confirm". The owner chooses the licence of the game before the upload (card M-1 in `docs/knowledge/market.md`), and the submission sheet names it.
 7. **Hand to the owner.** The owner uploads and submits. Give them the files, the sheet, and the one thing to check with their own hands in the uploaded build. For the booth, name the conditions of gate 6 in `docs/ggj-2027/PLAYBOOK.md`: the build full screen, the sound on, the screen readable from two metres, and a visitor who starts, learns and restarts with no help.
+8. **The demo before the room.** It is the end of a jam and of a rehearsal with a demo. The game takes no change in this step. By one hour before the demos, give the owner:
+   - the version and the commit that is shown, with its folder for the laptop and the USB stick;
+   - `round.mp4`, one whole round with its sound (`docs/ggj-2027/REHEARSAL-3.md`, "The package"), for a stage on which the game does not run;
+   - `docs/ggj-2027/sheets/booth-setup.md`, whose section "The large screen" the owner ticks;
+   - the demo page of `docs/ggj-2027/sheets/gates-5-and-6.md`, with the act of one player against the other written in from the answer to Q2 of the pitch.
+
+   The owner writes the words of the card, puts the title screen on the large screen with its sound, does the demo once alone with a clock, and shows the game: the call for the players, the one sentence, one round, the name of the game. After the closing word the owner asks two people who met the game for the first time in this demo the two questions of the demo page and writes their answers down, and the result of gate 5 goes into the "Gates" table of `DESIGN.md`. The routine ends when the owner has told you that the demo is over.
 
 After a rehearsal, ask the owner for five lines of lessons, record them in the "Lessons" section of the game's `DESIGN.md`, and carry what applies into `templates/game-starter/`, `docs/ggj-2027/PLAYBOOK.md`, `docs/ggj-2027/SWARM.md` and the agent definitions.
 
