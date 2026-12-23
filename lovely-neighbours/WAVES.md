@@ -44,11 +44,15 @@ Result (the check, the commit, the readings before and after, percentage points 
 
 ## Night list
 
-Hour of the owner's return (UTC):
+Hour of the owner's return (UTC): not named (practice day; the lead reads the record when the night ends)
+
+Reading for the list, 23 December 2026, 15:36 UTC: 5-hour window 13% (reset 20:20), week (`seven_day`) 74%, weekly limit lifted by the owner. The items run one after another, one agent at a time, in this order, because the week can run out during the night. No item starts above 75% of the 5-hour window. Each command runs from `lovely-neighbours/`; the lead then runs `npm run check`.
 
 | Item | Agent | Writes | Command that judges it | Tier | Result |
 |---|---|---|---|---|---|
-| | | | | | |
+| 1. Measure on the game's own rules the plans that try to win without playing well: add "Wait" and "Stay behind" of "Plans for the bots" in `DESIGN.md`, and "Act plus one press every 1.2 s" (`FINDINGS.md` F-1), each against Act, to the bot table. No tuning. Clock limit 20 minutes | `gameplay-engineer` | `src/bots.js`, `tests/bot-table.mjs`, `tests/bots.test.mjs` | `npm test && npm run bots` passes, with a unit test for each new plan, and prints five pairs over 200 seeds. The record sets each new row beside Act against Act; a plan that wins against Act more than 7 points above that figure is a finding for the owner | build (`sonnet`) | |
+| 2. Unit tests for two cases of dawn: both players stand in the other yard at the same dawn, each with socks; a thief is away at the fourth dawn, and those socks count in the final result. Repair only what such a test reproduces. Clock limit 10 minutes | `gameplay-engineer` | `tests/rules.test.mjs`, `src/rules.js` | `npm test` passes and lists both new tests: the socks hang in the yard they came from, both players are at home, and `roundResult` holds the points of the last dawn | build (`sonnet`) | |
+| 3. Measure whether one side wins more: add to the bot table Act against Act with the sides kept, as two players sit. No change of a rule. Clock limit 10 minutes | `gameplay-engineer` | `tests/bot-table.mjs` | `npm run bots -- 1000` prints the wins of the left and of the right side and the ties. The record states both figures; a difference above 7 points is a finding for the owner | build (`sonnet`) | |
 
 Morning record:
 
