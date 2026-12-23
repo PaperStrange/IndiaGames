@@ -2,6 +2,7 @@ import { addText, PALETTE, showChoice, SIZES } from './art.js';
 import { EVENTS } from './events.js';
 import { prefersReducedMotion } from './motion.js';
 import { playSound } from './sounds.js';
+import { bySize } from './text-size.js';
 
 // 事件的画面。每种 effect 都有两个样子：平时的样子，以及玩家要求减少动态效果时静止的样子
 // 经过 HUD 的文字从 HUD 的下面经过，时间与分数始终看得见
@@ -11,8 +12,10 @@ const STILL_BURST_MILLISECONDS = 350;
 const STILL_BURST_COUNT = 8;
 const WORDS_MILLISECONDS = 600;
 const WORDS_RISE = 48;
+const WORDS_TEXT_SIZES = { usual: SIZES.smallestText, large: 56 };
 
 // 一件事发生了：播放它的声音，显示它的全部画面。id 是 src/events.js 里 EVENTS 的一项。
+// scene.isSilent 为 true 的 scene 只有画面，标题画面后面的演示是这样的 scene。
 // details 是这一次的情况，每种声音与 effect 从里面读取自己需要的部分：
 //   x, y      发生的位置，world 像素
 //   words     显示在那个位置的文字
@@ -24,7 +27,7 @@ const WORDS_RISE = 48;
 //   data      交给下一个 scene 的数据
 export function happen(scene, id, details = {}) {
   const { sound, effects } = EVENTS[id];
-  playSound(sound, details);
+  if (!scene.isSilent) playSound(sound, details);
   for (const [name, settings] of Object.entries(effects)) EFFECTS[name](scene, settings, details);
 }
 
@@ -54,7 +57,7 @@ export const EFFECTS = {
 
   // 文字从事件的位置向上移动并逐渐淡出；减少动态效果时，它静止地显示在上方，到时间后消失
   words(scene, { role }, { x, y, words }) {
-    const text = addText(scene, x, y, words, SIZES.smallestText, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
+    const text = addText(scene, x, y, words, bySize(WORDS_TEXT_SIZES), role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
     const risenY = y - WORDS_RISE;
     if (prefersReducedMotion()) {
       // 事件靠近 world 上边缘时，文字仍然完整地留在画面里

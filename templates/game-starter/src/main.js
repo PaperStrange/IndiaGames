@@ -2,7 +2,9 @@ import * as Phaser from 'phaser';
 import { PAGE_COLORS, PALETTE } from './art.js';
 import { KEY_OWNERS } from './controls.js';
 import { initI18n, onLocaleChange, t } from './i18n.js';
+import { followIdleTime } from './idle.js';
 import { BootScene } from './scenes/boot-scene.js';
+import { DemoScene } from './scenes/demo-scene.js';
 import { OverScene } from './scenes/over-scene.js';
 import { PauseScene } from './scenes/pause-scene.js';
 import { PlayScene } from './scenes/play-scene.js';
@@ -12,7 +14,7 @@ import { startAudio } from './sounds.js';
 import { TUNING } from './tuning.js';
 
 // URL 开关：?lang=en|ja|zh-Hans 指定语言，?seed=7 让随机序列可以重现，?debug 显示 physics body，
-// ?look=<id> 换一个 look（由 art.js 读取）
+// ?look=<id> 换一个 look（由 art.js 读取），?size=large 使用投影与电视的文字尺寸（由 text-size.js 读取）
 const params = new URLSearchParams(window.location.search);
 
 for (const [name, color] of Object.entries(PAGE_COLORS)) document.documentElement.style.setProperty(`--${name}`, color);
@@ -36,7 +38,8 @@ const game = new Phaser.Game({
   // 宿主页面用 permissions policy 限制 focus-without-user-activation 时，那样的调用会成为 console error
   autoFocus: false,
   seed: [params.get('seed') ?? String(Date.now())],
-  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+  // 整个页面进入全屏，竖着拿设备时的提示也留在画面上
+  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH, fullscreenTarget: document.documentElement },
   physics: { default: 'arcade', arcade: { debug: params.has('debug') } },
   // preventDefaultDown 为 false：canvas 上的 mousedown 保留浏览器的默认行为。
   // 游戏嵌入别的页面的 frame 时，玩家的第一次点击让这个 frame 获得键盘焦点。
@@ -52,7 +55,8 @@ const game = new Phaser.Game({
       if (renderer.type === Phaser.WEBGL) renderer.renderNodes.setMaxParallelTextureUnits(1);
     },
   },
-  scene: [BootScene, TitleScene, PlayScene, PauseScene, OverScene],
+  // 列表里靠后的 scene 画在靠前的上面：演示在标题画面的后面
+  scene: [BootScene, DemoScene, TitleScene, PlayScene, PauseScene, OverScene],
 });
 
 // 声音从浏览器算作用户手势的第一次输入开始，与这次输入在游戏里有没有动作无关。
@@ -79,7 +83,20 @@ function followOrientation() {
 // 每一个 game step 之后检查一次，也覆盖竖着拿时用键盘开始的一局
 game.events.on(Phaser.Core.Events.POST_STEP, followOrientation);
 
+// 长时间没有输入之后，无论在哪一个画面，都回到标题画面，从默认的 mode 开始；还没有人碰过的标题画面保持不变。
+// 语言、文字的尺寸、音量与全屏也保持不变
+const ROUND_SCENES = ['play', 'pause', 'over'];
+function returnToTitle() {
+  const { scene } = game;
+  const openScenes = ROUND_SCENES.filter((key) => scene.isActive(key) || scene.isPaused(key));
+  if (openScenes.length === 0 && scene.getScene('title').isUntouched()) return;
+  for (const key of openScenes) scene.stop(key);
+  scene.start('title', {});
+}
+
+// session build 的玩家与在场的人谈论他们看到的内容，所以每个画面一直保持到有人操作
 if (__SESSION_BUILD__) startSessionLog(game, KEY_OWNERS, TUNING.input);
+else followIdleTime(game, { seconds: TUNING.idle.titleSeconds, stickDeadZone: TUNING.input.stickDeadZone }, returnToTitle);
 
 // 调试与浏览器测试都通过这个实例读取 scene 与状态
 window.game = game;

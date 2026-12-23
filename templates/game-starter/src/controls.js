@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { addText, SIZES } from './art.js';
+import { addText, plateWithGround, SIZES } from './art.js';
 import { happen } from './feel.js';
 import { t } from './i18n.js';
 import { changeVolume, HIGHEST_VOLUME_LEVEL, isMuted, toggleMuted } from './sounds.js';
@@ -93,12 +93,66 @@ export function onCodePress(scene, code, action) {
   });
 }
 
+// gamepad 的按钮在浏览器的 standard mapping 里的编号，名称是它在每个画面上的作用。
+// act 是 A（Xbox）或 ×（PlayStation），back 是 B 或 ○，start 是 Menu 或 Options
+const PAD_BUTTON_NAMES = { 0: 'act', 1: 'back', 9: 'start' };
+
+// 按下 gamepad 的一个按钮，actions 里同名的一项执行一次，它收到 gamepad 的编号；没有名称的按钮执行 other。
+// actions 没有的一项不起作用。进入这个 scene 或者从暂停回到这个 scene 时已经按住的按钮，抬起来再按下才算。
+// scene.pressPad(gamepad 的编号, 按钮的编号) 是每一次按下执行的函数，浏览器检查也调用它
+export function listenToPads(scene, actions) {
+  scene.pressPad = (pad, button) => actions[PAD_BUTTON_NAMES[button] ?? 'other']?.(pad);
+  scene.input.gamepad.on('down', (pad, button) => scene.pressPad(pad.index, button.index));
+
+  // 暂停期间 Phaser 不读取这个 scene 的 gamepad，它记得的是暂停那一刻的按钮。继续的那一刻换成按钮现在的样子，
+  // 所以在暂停画面上用来继续的那一次按下，不会在一局里再算一次
+  const readHeldButtons = () => {
+    for (const pad of scene.input.gamepad.getAll()) {
+      // 暂停期间断开的 gamepad 在这里是 null
+      const livePad = navigator.getGamepads()[pad.index];
+      if (livePad) for (const button of pad.buttons) button.pressed = livePad.buttons[button.index].pressed;
+    }
+  };
+  scene.events.on(Phaser.Scenes.Events.RESUME, readHeldButtons);
+  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.RESUME, readHeldButtons));
+}
+
 // 把 gameObject 变成可以点按的控件。hit area 以 gameObject 为中心，宽和高都不小于 SIZES.touchTarget
 export function makeTouchTarget(gameObject) {
   const width = Math.max(gameObject.width, SIZES.touchTarget);
   const height = Math.max(gameObject.height, SIZES.touchTarget);
   const hitArea = new Phaser.Geom.Rectangle((gameObject.width - width) / 2, (gameObject.height - height) / 2, width, height);
   return gameObject.setInteractive({ hitArea, hitAreaCallback: Phaser.Geom.Rectangle.Contains, useHandCursor: true });
+}
+
+// 左下角的一行控件，每个控件是一段可以点按的文字，有底板，因为一局的画面可能在它的下面。返回的函数在这一行的右边加入一个控件。
+// 点按要在这个控件上按下，也在它上面抬起：从一局里按住到现在的手指在这里抬起时，不起作用
+const ROW_CONTROL_GAP = 28;
+export function createControlRow(scene) {
+  let left = 24;
+  const bottom = TUNING.view.height - 24;
+  return (label, action) => {
+    const text = plateWithGround(addText(scene, left, bottom, label, SIZES.smallestText, 'gain').setOrigin(0, 1));
+    const control = makeTouchTarget(text);
+    let pressedBy = null;
+    control.on('pointerdown', (pointer) => {
+      pressedBy = pointer;
+    });
+    control.on('pointerout', () => {
+      pressedBy = null;
+    });
+    control.on('pointerup', (pointer) => {
+      if (pointer === pressedBy) action();
+    });
+    left = control.getRightCenter().x + ROW_CONTROL_GAP;
+    return control;
+  };
+}
+
+// 回到标题画面的控件，在左下角；T 键与 gamepad 的 back 按钮执行同一个 leave
+export function addTitleControl(scene, leave) {
+  onKeyPress(scene, 'T', leave);
+  return createControlRow(scene)(t('toTitle'), leave);
 }
 
 const muteTexture = (muted) => (muted ? 'sound-off' : 'sound-on');

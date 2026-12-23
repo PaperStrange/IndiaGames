@@ -48,6 +48,33 @@ export async function startRound(page, { step, waitForScene }) {
   await waitForScene('play');
 }
 
+// 依次打开每一个画面，每到一个画面执行一次 visit(sceneKey, screen)，screen 是这个画面的名称：每个 mode 的标题画面、
+// 玩家 1 已经准备好的标题画面、一局的开始、暂停画面、结算画面，以及出现了提示的结算画面。
+// playRound() 在暂停之后执行，它结束的时候结算画面已经出现。stepper 是 takeOverTime 的返回值
+const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60);
+export async function visitScreens(page, stepper, visit, playRound) {
+  const { step, waitForScene } = stepper;
+  for (const [index, mode] of OFFERED_MODES.entries()) {
+    if (OFFERED_MODES.length > 1) await page.keyboard.press(`Digit${index + 1}`);
+    await visit('title', `title screen, ${mode}`);
+    if (MODE_PLAYER_COUNTS[mode] === 1) continue;
+    await page.keyboard.press(PLAYER_KEYS[mode][0].act);
+    await visit('title', `title screen, ${mode}, player 1 ready`);
+  }
+  await startRound(page, stepper);
+  await step(6);
+  await visit('play', 'start of a round');
+  await page.keyboard.press('KeyP');
+  await waitForScene('pause');
+  await visit('pause', 'pause screen');
+  await page.keyboard.press('KeyP');
+  await waitForScene('play');
+  await playRound();
+  await visit('over', 'result screen');
+  await step(RESULT_HOLD_STEPS);
+  await visit('over', 'result screen with the prompt');
+}
+
 // 一步一步前进，直到每个玩家的动作键都有作用：一局刚刚开始的那段时间与每个玩家的冷却时间都已经过去。每个玩家都还在场上
 const LONGEST_ACT_WAIT_SECONDS = Math.max(OPENING_SECONDS, ACT_COOLDOWN_SECONDS);
 export const stepUntilAllCanAct = ({ stepUntil }) =>

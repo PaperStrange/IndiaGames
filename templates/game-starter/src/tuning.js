@@ -28,4 +28,9 @@ export const TUNING = {
     smashScore: 50,
   },
   input: { tapMilliseconds: 250, tapTravel: 24, steerDeadZone: 24, stickDeadZone: 0.25, resultHoldSeconds: 2 },
+  // 没有任何输入的时间到了 titleSeconds，游戏回到标题画面，下一个人从头开始。session log 写着玩家停下来的时间，用它决定这个数值
+  idle: { titleSeconds: 60 },
+  // 标题画面后面的演示：bot 玩的一局，seconds 秒之后重新开始。seed 决定它的随机序列，
+  // firstSpawnSeconds 是第一个 shade 出现的时间。这两个数值一起决定两个玩家第一次相遇的样子，改变之后运行 npm run check:stage
+  demo: { seed: 'spark-9015', seconds: 20, firstSpawnSeconds: 0.3 },
 };

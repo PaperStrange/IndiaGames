@@ -62,6 +62,9 @@ export const BOTS = [collectMotes, huntShades];
 export const COLLECTING_BOT = collectMotes;
 export const LOSING_BOT = walkIntoShades;
 
+// 演示的第一件事（见 describeDemo 的 firstAct）发生的那一刻，两个玩家之间的距离不超过这么多 world 像素
+export const FIRST_ACT_REACH_WORLD_PIXELS = 160;
+
 // src/sounds.js 里 SOUNDS 的名称。LOUD_SOUNDS 必须明显比音乐大；PLAYER_SOUNDS 属于一个玩家，两个玩家的声音高低不同
 export const LOUD_SOUNDS = ['smash', 'hurt', 'over'];
 export const PLAYER_SOUNDS = ['ready', 'pickup', 'dash', 'refuse', 'smash', 'hurt'];
@@ -116,7 +119,7 @@ function describeRound() {
         isShown: sprite.visible,
         isTouchable: sprite.body.enable,
         refusal: { shows: mark.visible, ...position(mark), scale: mark.scaleX },
-        heartCount: play.hearts[index].filter((heart) => heart.visible).length,
+        heartCount: play.playerHuds[index].hearts.filter((heart) => heart.visible).length,
         hudAlphas: play.playerHuds[index].parts.map((part) => part.alpha),
         lesson: { text: lessonText.visible ? lessonText.text : null, left, right },
       };
@@ -162,7 +165,26 @@ function listFigures() {
   };
 }
 
-const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, listFigures];
+// describeDemo() 返回标题画面后面的演示此刻的样子，没有演示时返回 null：
+//   mode, elapsedSeconds
+//   positions   按玩家编号排列的位置
+//   eventCount  到现在为止会发出声音的事件的次数
+//   firstAct    两个玩家之间的第一件事有没有发生。在这个游戏里，它是一个玩家在另一个玩家旁边撞碎一个 shade；
+//               只有一个玩家的时候，是这个玩家撞碎一个 shade
+function describeDemo() {
+  if (!window.game.scene.isActive('demo')) return null;
+  const { state, playerSprites } = window.game.scene.getScene('demo');
+  const sum = (key) => state.players.reduce((total, player) => total + player[key], 0);
+  return {
+    mode: state.mode,
+    elapsedSeconds: state.elapsedSeconds,
+    positions: playerSprites.map(({ x, y }) => ({ x, y })),
+    eventCount: sum('collected') + sum('smashed') + sum('dashes'),
+    firstAct: sum('smashed') > 0,
+  };
+}
+
+const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, listFigures, describeDemo];
 
 // 在 page.goto 之前调用
 export const installGameReader = (page) => page.addInitScript(PAGE_FUNCTIONS.map((pageFunction) => `window.${pageFunction.name} = ${pageFunction};`).join('\n'));
@@ -170,6 +192,8 @@ export const installGameReader = (page) => page.addInitScript(PAGE_FUNCTIONS.map
 // 正在进行或者暂停着的一局，形状见 describeRound；没有这样的一局时返回 null。target 可以是 page，也可以是 page 里包含游戏的 frame
 export const readRound = (target) =>
   target.evaluate(() => (window.game.scene.isActive('play') || window.game.scene.isPaused('play') ? window.describeRound() : null));
+
+export const readDemo = (page) => page.evaluate(() => window.describeDemo());
 
 // 结算画面收到的 result，形状见 src/rules.js 的 roundResult
 export const readResult = (target) => target.evaluate(() => window.game.scene.getScene('over').result);

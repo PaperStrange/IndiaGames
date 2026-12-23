@@ -16,6 +16,8 @@ export const EVENTS = {
   volume: { sound: 'volume', effects: { notice: { milliseconds: 1500 } } },
   // 一局开始，从标题画面或者从结算画面
   start: { sound: 'start', effects: { openScene: { key: 'play', delayMilliseconds: 0 } } },
+  // 玩家从结算画面或者暂停画面回到标题画面
+  leave: { sound: 'choose', effects: { openScene: { key: 'title', delayMilliseconds: 0 } } },
   // 标题画面上选择玩家人数
   choose: { sound: 'choose', effects: { fillChoice: {} } },
   // 标题画面上，两个玩家中的一个按下了开始，另一个还没有按

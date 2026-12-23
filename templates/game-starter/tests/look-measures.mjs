@@ -1,4 +1,5 @@
-// 从像素里量出一个 look 能不能看清。这些函数不认识游戏，也不需要浏览器，画面由 look-browser.mjs 给出。
+// 从像素里量出一个 look 能不能看清，再量出两段文字有没有重叠。这些函数不认识游戏，也不需要浏览器，
+// 画面由 look-browser.mjs 给出，文字的位置由 layout-browser.mjs 给出。
 // 一个画面是 { width, height, data }，data 按行排列，每个像素是 RGBA 四个数。
 // box 是画面里的一个矩形 { x, y, width, height }，单位是像素，可以带小数，超出画面的部分不计。
 
@@ -157,6 +158,24 @@ export function measureMark(shown, hidden, box) {
     contrasts.push(contrast(luminanceAt(shown, pixel), luminanceAt(hidden, pixel)));
   });
   return contrasts.length === 0 ? 1 : quantile(ascending(contrasts), 1 - CLEAREST_SHARE);
+}
+
+// 两个矩形重叠多少像素：把其中一个移开所需要的最短距离，没有重叠时是 0。每个矩形是按顺序排列的四个角 [{ x, y }, ...]，可以倾斜。
+// 沿着每一条边的方向比较两个矩形占据的范围，其中一个方向上的范围没有共同的部分，它们就没有重叠
+export function overlapDepth(first, second) {
+  const directionsOf = (corners) =>
+    [1, 2].map((at) => {
+      const [x, y] = [corners[at].x - corners[at - 1].x, corners[at].y - corners[at - 1].y];
+      return { x: x / Math.hypot(x, y), y: y / Math.hypot(x, y) };
+    });
+  const depths = [...directionsOf(first), ...directionsOf(second)].map((direction) => {
+    const [one, other] = [first, second].map((corners) => {
+      const places = corners.map(({ x, y }) => x * direction.x + y * direction.y);
+      return { from: Math.min(...places), to: Math.max(...places) };
+    });
+    return Math.min(one.to - other.from, other.to - one.from);
+  });
+  return Math.max(0, Math.min(...depths));
 }
 
 // 两个图形的外形有多像：外框的中心放在一起，两个外形共有的面积除以合起来的面积。1 是完全相同。

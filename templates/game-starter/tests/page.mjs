@@ -45,14 +45,14 @@ export async function watchAudio(context, page) {
   return { audio, evaluate };
 }
 
-// 停下游戏自己的循环。从这时起，游戏只在 step、stepUntil 与 waitForScene 里前进，每一步是 1/60 秒的游戏时间，
+// 停下游戏自己的循环。从这时起，游戏只在 step、stepUntil 与 waitForScene 里前进，每一步是 1/stepsPerSecond 秒的游戏时间，
 // 所以结果与机器的快慢无关。按键照样是真实的事件，两次推进之间按下的键在同一步里起作用。
 // 每 stepsPerDrawing 步画出一步，其余的步只计算。resume 让游戏自己的循环从当前的状态继续
-export async function takeOverTime(page, stepsPerDrawing = STEPS_PER_SECOND) {
+export async function takeOverTime(page, stepsPerDrawing = STEPS_PER_SECOND, stepsPerSecond = STEPS_PER_SECOND) {
   await page.evaluate(
-    ([stepsPerSecond, drawingInterval]) => {
+    ([rate, drawingInterval]) => {
       const { game } = window;
-      const stepMilliseconds = 1000 / stepsPerSecond;
+      const stepMilliseconds = 1000 / rate;
       const firstStepAt = game.loop.time;
       let stepCount = 0;
       game.loop.sleep();
@@ -63,7 +63,7 @@ export async function takeOverTime(page, stepsPerDrawing = STEPS_PER_SECOND) {
         stepCount += 1;
       };
     },
-    [STEPS_PER_SECOND, stepsPerDrawing],
+    [stepsPerSecond, stepsPerDrawing],
   );
 
   const step = (count = 1) =>
@@ -84,7 +84,7 @@ export async function takeOverTime(page, stepsPerDrawing = STEPS_PER_SECOND) {
           }
           return isReached(conditionArgument);
         },
-        [condition.toString(), argument, STEPS_PER_SECOND],
+        [condition.toString(), argument, stepsPerSecond],
       );
     for (let second = 0; second < seconds; second += 1) if (await holds()) return;
     throw new Error(`${label} within ${seconds} seconds of the game`);
@@ -97,8 +97,8 @@ export async function takeOverTime(page, stepsPerDrawing = STEPS_PER_SECOND) {
 }
 
 // 在 watch 之后调用：打开 url，等到标题画面出现，然后停下游戏自己的循环，返回值见 takeOverTime
-export async function openStepped(page, url, stepsPerDrawing) {
+export async function openStepped(page, url, stepsPerDrawing, stepsPerSecond) {
   await page.goto(url);
   await page.waitForFunction(() => window.game?.scene.isActive('title'), null, { timeout: LOAD_MILLISECONDS });
-  return takeOverTime(page, stepsPerDrawing);
+  return takeOverTime(page, stepsPerDrawing, stepsPerSecond);
 }

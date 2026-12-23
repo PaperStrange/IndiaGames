@@ -1,4 +1,5 @@
-// 自动操作的玩家，纯函数：看到场地，返回这一刻的操作，不依赖 Phaser。tests/quick.mjs 用它们玩一局。
+// 自动操作的玩家，纯函数：看到场地，返回这一刻的操作，不依赖 Phaser。
+// 标题画面后面的演示（src/scenes/demo-scene.js）与 tests/quick.mjs 用它们玩一局。
 //
 // field 是某一刻的场地：
 //   { players: [{ x, y, isIn, canAct }], motes: [{ x, y }], shades: [{ x, y }] }
@@ -66,3 +67,6 @@ export function huntShades(field, index) {
   if (answer !== null) return answer;
   return shade !== null && player.canAct ? moveToward(player, shade) : collectMotes(field, index);
 }
+
+// 标题画面后面的演示里每个玩家的 bot，按玩家编号排列。两个猎人走向同一个 shade，所以他们很快相遇
+export const DEMO_BOTS = [huntShades, huntShades];

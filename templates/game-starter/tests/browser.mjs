@@ -53,8 +53,8 @@ const passed = (label) => console.log(`ok   ${label}`);
 const DEFAULT_MODE = OFFERED_MODES[0];
 const MODE_CHOICE_OFFERED = OFFERED_MODES.length > 1;
 const DEFAULT_IS_SOLO = MODE_PLAYER_COUNTS[DEFAULT_MODE] === 1;
-// 标题画面的触摸目标：每个 mode 按钮（只在有选择时出现）、语言控件与静音控件
-const TITLE_TARGET_COUNT = (MODE_CHOICE_OFFERED ? OFFERED_MODES.length : 0) + 2;
+// 标题画面的触摸目标：每个 mode 按钮（只在有选择时出现），语言、文字尺寸、全屏与静音的控件
+const TITLE_TARGET_COUNT = (MODE_CHOICE_OFFERED ? OFFERED_MODES.length : 0) + 4;
 // 玩家 1 的 pointer 区域：一个玩家时是整个 world，两个玩家时是左半边
 const PLAYER_ONE_AREA = { left: 0, right: DEFAULT_IS_SOLO ? WORLD.width : WORLD.width / 2 };
 const POINTER_EDGE_MARGIN = 20;
@@ -489,7 +489,8 @@ async function checkLayout(context, sizeLabel, locale, mode) {
     await touch.tap(button.x, button.y);
   }
   assert.equal(await readTitleMode(sizePage), mode);
-  // 标题画面的触摸目标见 TITLE_TARGET_COUNT，play scene 的是暂停控件与静音控件，暂停与结算画面的是静音控件
+  // 标题画面的触摸目标见 TITLE_TARGET_COUNT，play scene 的是暂停控件与静音控件，暂停画面的是静音控件与回到标题的控件。
+  // 结算画面一开始只有静音控件，停留时间过去之后也有回到标题的控件
   await measure('title', 'title', TITLE_TARGET_COUNT);
   for (const { x, y } of startPoints(mode)) await touch.tap(x, y);
   await waitForScene(sizePage, 'play');
@@ -503,7 +504,7 @@ async function checkLayout(context, sizeLabel, locale, mode) {
   const pauseCenter = await readControlCenter(sizePage, 'play', 'pauseControl');
   await touch.tap(pauseCenter.x, pauseCenter.y);
   await waitForScene(sizePage, 'pause');
-  await measure('pause', 'pause', 1);
+  await measure('pause', 'pause', 2);
 
   // 继续这一局，不再操作，推进到它结束
   await touch.tap(WORLD.width / 2, WORLD.height / 2);
@@ -514,7 +515,7 @@ async function checkLayout(context, sizeLabel, locale, mode) {
   assert.ok(lessonRecording.some(([first]) => first.gainCount > 0 && first.text !== null), `${sizeLabel} ${locale} ${mode}: player 1 sees the lesson after the first ${GOAL}`);
   await measure('over', 'result', 1);
   await waitForAgainPrompt(sizePage);
-  const promptLayout = await measure('over', 'result with the prompt', 1);
+  const promptLayout = await measure('over', 'result with the prompt', 2);
   const { again, title } = resources[locale].translation;
   assert.ok(promptLayout.texts.some((text) => text.name === again), `${sizeLabel} ${locale} ${mode}: the prompt for the next round is on screen`);
   assert.ok(promptLayout.texts.some((text) => text.name === title), `${sizeLabel} ${locale} ${mode}: the result screen names the game`);
@@ -1627,7 +1628,7 @@ try {
   await tap(titleMute.x, titleMute.y);
   await waitForMuteTexture(touchPage, 'title', 'sound-off');
   await waitUntil(() => touchAudio.state === 'running', 'the first tap, on the mute control, starts the audio context');
-  const startedByMuteTap = await touchPage.evaluate(() => window.game.scene.getScene('title').starting);
+  const startedByMuteTap = await touchPage.evaluate(() => window.game.scene.getScene('title').leaving);
   assert.equal(startedByMuteTap, false, 'a tap on the mute control does not start the round');
 
   for (const { x, y } of startPoints()) await tap(x, y);

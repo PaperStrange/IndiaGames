@@ -1,25 +1,26 @@
-// 量出每个 look 能不能看清（先运行 npm run build）：在每个画面与每种语言里读出文字与图标的对比度，
+// 量出每个 look 能不能看清（先运行 npm run build）：在每个画面与每种语言里读出文字与图标的对比度，大的文字与演示前面的标题画面也读，
 // 用第一种语言在一局进行的时候再读许多次，读出每个玩家与场地上其余图形对底色的对比度，再比较两个玩家的外形。
 // 通过说明：读到的每一项都在 look-measures.mjs 的 FLOORS 以内。一局里从文字下面经过的图形不计在内。
-// 它证明不了一个 look 好看，也代替不了人在投影前面看。
+// 它证明不了一个 look 好看，也代替不了人在投影前面看。文字的位置与大小由 layout-browser.mjs 检查。
 // 用法：node tests/look-browser.mjs [look 的 id ...]，没有写 id 时检查游戏使用的 look。
 // 每个 look 的全部问题一起打印出来，有问题的时候以错误结束。
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { LOCALES } from '../src/locales.js';
 import { GAME_LOOK_ID } from '../src/looks/index.js';
-import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
+import { TEXT_SIZES } from '../src/text-size.js';
 import { TUNING } from '../src/tuning.js';
-import { ACT_COOLDOWN_SECONDS, MARK_TEXTURES, PLAYER_KEYS, PLAYER_TEXTURES, readRound, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
+import { ACT_COOLDOWN_SECONDS, MARK_TEXTURES, PLAYER_TEXTURES, readRound, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
 import { FLOORS, LARGEST_REACH, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
-import { builtFileUrl, CHECKED_KEYS, playToEnd, startRound, stepUntilAllCanAct } from './play.mjs';
+import { builtFileUrl, CHECKED_KEYS, playToEnd, stepUntilAllCanAct, visitScreens } from './play.mjs';
 
 // 一局进行的时候，每隔这么多步量一次
 const STEPS_BETWEEN_MOMENTS = 90;
-const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60);
 // 比这个更透明的文字是游戏有意变暗的内容，例如出局的玩家那一侧，不要求看得清
 const SMALLEST_ALPHA = 0.5;
+// 标题画面后面的演示里，每隔这么多秒的游戏时间量一次文字
+const SECONDS_BETWEEN_DEMO_MOMENTS = 4.3;
 
 const lookIds = process.argv.length > 2 ? process.argv.slice(2) : [GAME_LOOK_ID];
 // 画面上全部图标的 texture，两个玩家时玩家的标记也在里面
@@ -240,73 +241,84 @@ async function measureLook(browser, look) {
     for (const { texture, box, shown, ground } of await readSigns(page, sceneKey, signTextures)) keepLowest(signs, texture, measureFigure(shown, ground, box));
   };
 
-  const overlaps = [];
-  for (const lang of LOCALES) {
-    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
+  const open = async (size, lang, reducedMotion) => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion });
     const page = await context.newPage();
-    await watch(page, `${look} ${lang}`);
+    await watch(page, `${look} ${size} ${lang}`);
     await installPixelReader(page);
-    const stepper = await openStepped(page, builtFileUrl('dist', { look, lang, seed: 1 }));
-    const { step, stepUntil, waitForScene } = stepper;
-    // 一个画面的全部文字与图标。音量的那一行也在里面：按下音量键之后它显示片刻。静音控件的两个状态都量
-    const measureScreen = async (sceneKey, place) => {
+    return { context, page, stepper: await openStepped(page, builtFileUrl('dist', { look, size, lang, seed: 1 })) };
+  };
+
+  const overlaps = [];
+  // 一局里的图形，每隔一段时间量一次，同时也量文字。bot 玩完这一局
+  const measureRound = async (page, stepper, place) => {
+    if (CHECKED_KEYS.length > 1) overlaps.push(...(await measureOverlaps(page)));
+    // 每个玩家都按两次。第二次按下时动作还在冷却，被拒绝的标记显示出来
+    await stepUntilAllCanAct(stepper);
+    for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
+    await stepper.step(Math.round((ACT_COOLDOWN_SECONDS / 2) * 60));
+    for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
+    await stepper.step();
+    await measureFigures(page);
+    // 一个玩家换成还没有量过的图形时也量一次
+    let stepsLeft = 0;
+    await playToEnd(page, async (count) => {
+      await stepper.step(count);
+      stepsLeft -= count;
+      const round = await readRound(page);
+      if (round === null) return;
+      const showsNewFigure = round.players.some(({ isIn, texture }, index) => isIn && !players[index].has(texture));
+      if (stepsLeft > 0 && !showsNewFigure) return;
+      stepsLeft = STEPS_BETWEEN_MOMENTS;
+      await measureFigures(page);
+      await measureTexts(page, 'play', place);
+    });
+  };
+
+  // 打开每一个画面，量它的文字与图标。玩家与场地上的图形与语言、文字的尺寸无关，所以只有 measuresRound 是 true 时量
+  const measureScreens = async (size, lang, measuresRound) => {
+    const { context, page, stepper } = await open(size, lang, 'reduce');
+    // 音量的那一行也在里面：按下音量键之后它显示片刻。静音控件的两个状态都量
+    const measureScreen = async (sceneKey, screen) => {
       await page.keyboard.press('Equal');
-      await step();
-      await measureTexts(page, sceneKey, `${place}, ${lang}`);
+      await stepper.step();
+      await measureTexts(page, sceneKey, `${screen}, ${size}, ${lang}`);
       for (let press = 0; press < 2; press += 1) {
         await page.keyboard.press('KeyM');
-        await step();
+        await stepper.step();
         await measureSigns(page, sceneKey);
       }
     };
-
-    for (const [index, mode] of OFFERED_MODES.entries()) {
-      if (OFFERED_MODES.length > 1) await page.keyboard.press(`Digit${index + 1}`);
-      await measureScreen('title', `title screen, ${mode}`);
-      if (MODE_PLAYER_COUNTS[mode] === 1) continue;
-      await page.keyboard.press(PLAYER_KEYS[mode][0].act);
-      await measureScreen('title', `title screen, ${mode}, player 1 ready`);
-    }
-    await startRound(page, stepper);
-    await step(6);
-    await measureScreen('play', 'start of a round');
-    await page.keyboard.press('KeyP');
-    await waitForScene('pause');
-    await measureScreen('pause', 'pause screen');
-    await page.keyboard.press('KeyP');
-    await waitForScene('play');
-
-    // 玩家的图形与语言无关，只在第一种语言里量
-    if (lang === LOCALES[0]) {
-      if (CHECKED_KEYS.length > 1) overlaps.push(...(await measureOverlaps(page)));
-      // 每个玩家都按两次。第二次按下时动作还在冷却，被拒绝的标记显示出来
-      await stepUntilAllCanAct(stepper);
-      for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
-      await step(Math.round((ACT_COOLDOWN_SECONDS / 2) * 60));
-      for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
-      await step();
-      await measureFigures(page);
-      // bot 玩完这一局。每隔一段时间量一次图形与文字，一个玩家换成还没有量过的图形时也量一次
-      let stepsLeft = 0;
-      await playToEnd(page, async (count) => {
-        await step(count);
-        stepsLeft -= count;
-        const round = await readRound(page);
-        if (round === null) return;
-        const showsNewFigure = round.players.some(({ isIn, texture }, index) => isIn && !players[index].has(texture));
-        if (stepsLeft > 0 && !showsNewFigure) return;
-        stepsLeft = STEPS_BETWEEN_MOMENTS;
-        await measureFigures(page);
-        await measureTexts(page, 'play', `during a round, ${lang}`);
-      });
-    } else {
-      await stepUntil('the result screen shows', TUNING.roundSeconds + 1, () => window.game.scene.isActive('over'));
-    }
-    await measureScreen('over', 'result screen');
-    await step(RESULT_HOLD_STEPS);
-    await measureScreen('over', 'result screen with the prompt');
+    await visitScreens(page, stepper, measureScreen, () =>
+      measuresRound
+        ? measureRound(page, stepper, `during a round, ${size}, ${lang}`)
+        : stepper.stepUntil('the result screen shows', TUNING.roundSeconds + 1, () => window.game.scene.isActive('over')),
+    );
     await context.close();
-  }
+  };
+
+  // 标题画面的后面是演示的时候，量它的文字：演示里的图形从文字的下面经过。量的那一刻演示停下，闪烁的那一行在它最亮的时候
+  const measureTitleOverDemo = async (size, lang) => {
+    const { context, page, stepper } = await open(size, lang, 'no-preference');
+    for (let seconds = 0; seconds < TUNING.demo.seconds; seconds += SECONDS_BETWEEN_DEMO_MOMENTS) {
+      await stepper.step(Math.round(SECONDS_BETWEEN_DEMO_MOMENTS * 60));
+      await page.evaluate(() => {
+        const { scene: scenes } = window.game;
+        scenes.pause('demo');
+        for (const tween of scenes.getScene('title').tweens.getTweens()) tween.seek(0).pause();
+      });
+      await stepper.step();
+      await measureTexts(page, 'title', `title screen over the demo, ${size}, ${lang}`);
+      await page.evaluate(() => window.game.scene.resume('demo'));
+    }
+    await context.close();
+  };
+
+  // 颜色来自 look，与语言和文字的尺寸无关；换一种语言或尺寸，文字在背景上的位置与宽度随之改变。
+  // 全部语言用第一种尺寸，别的尺寸与演示用第一种语言
+  for (const lang of LOCALES) await measureScreens(TEXT_SIZES[0], lang, lang === LOCALES[0]);
+  for (const size of TEXT_SIZES.slice(1)) await measureScreens(size, LOCALES[0], false);
+  for (const size of TEXT_SIZES) await measureTitleOverDemo(size, LOCALES[0]);
   return { texts, players, marks, things, signs, overlaps };
 }
 

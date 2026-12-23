@@ -32,6 +32,7 @@ export const SIZES = { smallestText: 28, touchTarget: 88, playerMark: 36 };
 const EDGE_WIDTH = 4;
 
 const FONT_FAMILY = "system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif";
+const PLATE_PADDING = { x: 14, y: 8 };
 const BUTTON_PADDING = { x: 28, y: 18 };
 
 // role 是 src/look.js 里 TEXT_ROLES 的一项。上下的 padding 给日文与中文字形留出余量，有底板的文字左右也留出余量
@@ -43,7 +44,7 @@ export function addText(scene, x, y, content, size, role = 'main') {
     fontStyle,
     color: look.inks[ink],
     backgroundColor: plate === undefined ? null : look.inks[plate],
-    padding: plate === undefined ? { top: 8, bottom: 8 } : { x: 14, y: 8 },
+    padding: plate === undefined ? { top: 8, bottom: 8 } : PLATE_PADDING,
   };
   return scene.add.text(x, y, content, style).setAngle(angle);
 }
@@ -58,10 +59,16 @@ export function showChoice(button, chosen) {
   button.setColor(look.inks[ink]).setBackgroundColor(look.inks[plate]).setFontStyle(fontStyle).setAngle(angle);
 }
 
-// 玩家的标记：HUD 与结算画面上说明这一行属于哪个玩家，高度是 SIZES.playerMark
-export function addPlayerMark(scene, x, y, index) {
+// 给没有底板的文字加上背景颜色的底板，用在会有图形从文字下面经过的画面。look 已经给了底板的文字保持不变
+export function plateWithGround(text) {
+  if (text.style.backgroundColor !== null) return text;
+  return text.setBackgroundColor(look.inks[look.roles.ground]).setPadding(PLATE_PADDING);
+}
+
+// 玩家的标记：HUD 与结算画面上说明这一行属于哪个玩家
+export function addPlayerMark(scene, x, y, index, height = SIZES.playerMark) {
   const mark = scene.add.image(x, y, PLAYER_LOOKS[index].normal);
-  return mark.setScale(SIZES.playerMark / mark.height);
+  return mark.setScale(height / mark.height);
 }
 
 // 画出一个画面的背景，sceneKey 是 'title'、'play'、'pause' 或 'over'。在这个 scene 的其他对象之前调用。
