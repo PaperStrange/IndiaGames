@@ -31,8 +31,9 @@ The readings hold the work of every session of the account. The 5-hour window wa
 | Night item 1, three plans in the bot table; full check: passed | 15:37 | 15:44 | 6.3, of these 4.7 the check | `gameplay-engineer` on `sonnet` (112,315) | 28% | 76% |
 | Night item 2, two tests of dawn; full check: passed | 15:44 | 15:49 | 5.2, of these 4.5 the check | `gameplay-engineer` on `sonnet` (96,844) | | |
 | Night item 3, the two seats; full check: passed | 15:49 | 15:56 | 7.2, of these 5.4 the check | `gameplay-engineer` on `sonnet` (82,586) | 34% | 77% |
+| Package: words and statement of AI use | 15:57 | 15:59 | 1.4 | `writer-localizer` on `sonnet` (88,996) | | |
 
-Each named role started by name so far: `game-designer`, `game-master`, `gameplay-engineer`, `art-director`, `producer`, `game-artist`, `audio-designer`, `playtester`.
+Each named role started by name so far: `game-designer`, `game-master`, `gameplay-engineer`, `art-director`, `producer`, `game-artist`, `audio-designer`, `playtester`, `writer-localizer`.
 
 ## The cold play's findings, each tried by the lead
 

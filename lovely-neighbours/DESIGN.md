@@ -147,5 +147,8 @@ Five lines after each rehearsal.
 
 - People: the owner (source of the rule trick).
 - AI tools used and for what: AI agents (Claude Code) for concept, rules, code, art, sound and text. The source of the rule is the owner's rule trick.
+- No picture or music generator was used. The statement stands in `AI-STATEMENT.md`.
+- Prepared before the day: the team's game starter, first committed on 4 December 2026, last changed before the day on 22 December 2026.
 - Third-party assets (name, author, licence, link): none
-- Libraries: Phaser, Tone.js, i18next, Vite (see `package.json` for versions and each package for its licence)
+- Libraries, each under the MIT licence: Phaser, Tone.js, i18next, i18next-browser-languagedetector, Vite and vite-plugin-singlefile (`package.json` holds the versions). The build carries the licence texts in `third-party-notices.txt`, `phaser-parts-licenses.txt` and `vite-LICENSE.txt`.
+- Licence of the game: the owner's choice, open
