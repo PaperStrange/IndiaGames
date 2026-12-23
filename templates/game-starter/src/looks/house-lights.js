@@ -42,7 +42,10 @@ const MEET_NEAR = 110;
 const MEET_FAR = 170;
 const MEET_SECONDS = 1;
 
-// 一局进行时，分数、时间、控件与教学文字身后的格子保持熄灭，所以这些文字不需要底板。
+// 没有底板的文字也总是在黑暗里：它身后的格子在一局进行时熄灭，文字移动、出现或者换了内容之后也是这样。
+// TEXT_MARGIN 是文字左右两边保持黑暗的 world 像素，容得下教学文字左边的玩家标记
+const TEXT_MARGIN = PIXEL * 6;
+// 分数、时间、控件与教学文字平时的位置在一局里一直没有格子，文字不在的时候也是这样。
 // 每一项是 { 起始列, 结束列, 起始行, 结束行 }，结束的一列与一行也包括在内
 const PLAY_PANELS = [
   { left: 0, right: 4, top: 0, bottom: 1 },
@@ -184,9 +187,18 @@ function inkOfCell({ column, row }, seats) {
   return ink;
 }
 
-// 中心在 (x, y)、一半的宽与高是 halfSize 的对象，有没有碰到格子 tile 的图案
-const isTouching = (tile, { x, y }, halfSize) =>
-  Math.abs(tile.x - x) < TILE_HALF_SIZE + halfSize && Math.abs(tile.y - y) < TILE_HALF_SIZE + halfSize;
+// 中心在 (x, y) 的对象有没有碰到格子 tile 的图案
+const isTouching = (tile, { x, y }, halfWidth, halfHeight = halfWidth) =>
+  Math.abs(tile.x - x) < TILE_HALF_SIZE + halfWidth && Math.abs(tile.y - y) < TILE_HALF_SIZE + halfHeight;
+
+// 画面上每一段没有底板的文字：{ x, y, halfWidth, halfHeight }，x 与 y 是它的中心
+const findBareTexts = (scene) =>
+  scene.children.list
+    .filter((object) => object.type === 'Text' && object.visible && object.style.backgroundColor === null)
+    .map((text) => {
+      const { centerX, centerY, width, height } = text.getBounds();
+      return { x: centerX, y: centerY, halfWidth: width / 2 + TEXT_MARGIN, halfHeight: height / 2 };
+    });
 
 export const houseLights = {
   id: 'house-lights',
@@ -270,9 +282,12 @@ export const houseLights = {
         } else if (allLit && distance > MEET_FAR && secondsLeft < allLitUntilSecondsLeft) {
           allLit = false;
         }
+        const bareTexts = findBareTexts(scene);
         for (const tile of tiles) {
           const isCovered =
-            darkPlaces.some((place) => isTouching(tile, place, FIGURE_HALF_SIZE)) || things.some((thing) => isTouching(tile, thing, THING_HALF_SIZE));
+            darkPlaces.some((place) => isTouching(tile, place, FIGURE_HALF_SIZE)) ||
+            things.some((thing) => isTouching(tile, thing, THING_HALF_SIZE)) ||
+            bareTexts.some((text) => isTouching(tile, text, text.halfWidth, text.halfHeight));
           if (isCovered) tile.light(null);
           else tile.light(allLit ? 'cream' : inkOfCell(tile, seats));
         }
