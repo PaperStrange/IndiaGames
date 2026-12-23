@@ -17,7 +17,7 @@ This file is an outline. Its hours become a plan once the owner has named the ho
 | T | At what hour on Sunday is the demo? | **T** and the hour. Every other hour follows from it: the start is 23 hours earlier. Without an answer it is 15:00, with the start on Saturday at 16:00. |
 | V | Can you bring visitors who have never met the game? | **V1**: seven people (proposed). Pair A tries the booth. Pair B and three watchers come for the demo, with nothing seen before. Pair B plays the first showing, and watchers 1 and 2 hear it from the audience. Watcher 3 comes ten minutes later and plays the second showing with one of pair A. Pair B plays at the booth afterwards, which tries the reset of the table. Visitor 4 of `sheets/people.md` can be watcher 1 when this game is new to them; then you invite six. **V2** with another number: with six, watcher 2 is left out, and with five the second showing as well. Names stay with you. |
 | U | Where is the filling of a form practised? | **U1**: the play link, and a draft page on itch.io that only you can open (proposed: you fill in a form and upload once before the jam). You create the account and upload. **U2**: the play link alone. With both, the game becomes public at its play link when the lead merges its preview. |
-| C | Which licence does the game carry? | Your choice, after reading the policies page of globalgamejam.org. |
+| C | Which licence does the game carry? | **C1**, **C2** or **C3** (proposed), from the section "The licence line", after reading the policies page of globalgamejam.org. |
 | B | What stands on the table? | **B1** laptop alone, **B2** laptop with a monitor, with its size in inches |
 | S | What shows the demo? | **S1**: a television or a projector (proposed). **S2**: the screen of the booth, with the audience at the far end of the room. |
 
@@ -109,6 +109,14 @@ The jam announces its diversifiers in January 2027, and a game can name up to fo
 ## The licence line
 
 The team chooses the licence, keeps its copyright, and gives the jam a lasting right to host the game (owner to confirm). The owner chooses the licence before the upload. It then stands, in the same words, in four places: the field of the submission form, the submission sheet, a `LICENSE` file in the game's folder (so the source archive carries it), and the section "Credits and tools" of the game's `DESIGN.md`. The `LICENSE` file is committed before `scripts/package-submission.sh` runs, and the script stops before the export when the commit has no `LICENSE` with text.
+
+| Code | Licence | What other people may do |
+|---|---|---|
+| C1 | MIT | Use, change and sell the game, its code, pictures and sounds, while the owner's name and the licence text stay with it |
+| C2 | CC BY-NC-SA 4.0 | Share and change the game with the owner's name on it, for no money, under the same licence. Creative Commons advises against its licences for program code. |
+| C3 | All rights reserved (proposed) | Play the game. Every other use needs the owner's word. More rights can be given later, and given rights stay given. |
+
+Before choosing C3 the owner checks it against the jam's policies page and its form: the project's records say that the team chooses the licence and grants the jam a right to host the game, and they come from search summaries (owner to confirm).
 
 ## Ready beforehand
 
