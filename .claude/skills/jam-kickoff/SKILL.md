@@ -16,7 +16,7 @@ Read `AGENTS.md`, `CLAUDE.md`, `docs/ggj-2027/PLAYBOOK.md`, `docs/ggj-2027/SWARM
    | | Who | What the brief asks for | Minutes |
    |---|---|---|---|
    | a | `game-designer` | `seeds.md` with the theme's meanings and eight seeds of two lines; `pitches.md` with three of the seeds as pitches, each with the numbers N1 to N3, the answers to Q1 to Q8 and the act for E2 from `docs/ggj-2027/sheets/pitch-table-questions.md`, and a recommendation | 20 |
-   | b | `game-master` | `check.md`: every limit, number and answer checked, the table for Q5, E1 and E2 filled in from a model of its own, and for each pitch the changes that repair it, with the table measured again after the changes | 12 |
+   | b | `game-master` | `check.md`: every limit, number and answer checked, the table for Q5, E1 and E2 filled in from a model of its own, and for each pitch the changes that repair it, with the table measured again after the changes. At the jam also which of the announced diversifiers each pitch meets with no extra work, once the owner has pasted the list (`docs/ggj-2027/sheets/submission.md`, "The diversifiers") | 12 |
    | c | The designer of row a, resumed with a message to its id | One repair: `pitches.md` as a final text with the changes of `check.md` in its rules, its numbers and its answers, and the tables that belong to the changed rules | 6 |
    | d | A second `game-master`, newly launched | `verdict.md`: one of the words "strong", "repairable" and "weak" for each pitch, with the reason and the order of the three. The brief names `pitches.md` and the sheet. It says that `pitches.md` is the one file of the folder to open, and it holds no result of row b | 5 |
 
