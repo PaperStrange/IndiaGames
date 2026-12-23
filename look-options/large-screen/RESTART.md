@@ -53,9 +53,11 @@ The two players against each other, by the mean luminance of each figure (`betwe
 
 The outline tells the two players apart (overlap 0.46 in Slant, 0.47 in House lights), together with the slab or the lit cells. Their light differs by 1.56 to 1 at most.
 
-## Waiting for the starter workshop
+## Agreed with the starter workshop
 
-Sent on 23 December, session `session_01AqxdFhfDChhjxgaXW73K81`: the option `--stray-light`, the ground rule of `measureFigure`, 70% opacity after a hit, and the values of `plain`. The answer decides which reader and which opacity the values in `LOOK.md` name. A stricter ground rule was measured as well: with the lowest quarter of the ring in place of the median, a player who crosses another object reads below 3 in all three looks (2.55, 1.99 and 2.26 in a dark room).
+The workshop (session `session_01AqxdFhfDChhjxgaXW73K81`) said yes to all three points on 23 December, 03:40 UTC: the option `--stray-light` with the default 0, the median of the contrasts as the ground rule of `measureFigure`, and 70% opacity after a hit. Whether a person still notices the safe time at 70% is open for people. The three come on `plan/starter-demo-build-2026-12-23`, merged on 3 January. Before 26 December, 09:00 UTC, the workshop sends the commit, the sizes of the large text and a measured list of the texts of `plain` below 7 to 1 in a dark room. `plain.js` stands in `src/looks/`, so its `loss` text (5.30) and its "-1" (4.99) belong to this package.
+
+A stricter ground rule was measured as well: with the lowest quarter of the ring in place of the median, a player who crosses another object reads below 3 in all three looks (2.55, 1.99 and 2.26 in a dark room).
 
 ## Sources read in full on 23 December
 
@@ -69,9 +71,9 @@ Daktronics and Sharp sell LED walls. Their advice favours the dark stage of Hous
 
 ## Next steps
 
-1. Read the workshop's answer and the state of its branches (`plan/starter-demo-build-2026-12-23` for the stage sizes).
+1. Read the workshop's message with the commit of `plan/starter-demo-build-2026-12-23`, the stage sizes and the list for `plain`. The repaired starter is on `main` as `0d7fd88`; it changes `look.js` and `plain.js` too.
 2. One `web-fetch` agent reads a source with a number for how much darker a projector with a white segment shows yellow than white: the patent US 6453067 "Brightness gain using white segment with hue and gain correction", or a review by Sound & Vision, whose pages answered with 403 to `curl`. A search result names a claim of up to 66% less colour light, made by the makers of the competing kind of projector; no agent has read its page in full. The comment on yellow at the top of `slant.js` rests on this source: when none is found, reword the comment. At one third of its light, yellow against black gives about 2.4 at 10%, by arithmetic.
-3. Merge `origin/main` into the package branch, measure both looks at the stage sizes, and repair inside `src/looks/`.
+3. Merge `origin/main` into the package branch, measure the three looks at the stage sizes, and repair inside `src/looks/`. For `plain`, ask the lead how far its inks may change: the texts the room reads need 7 to 1 in a dark room, and at 10% its dangers read 2.29 and its hearts 2.52.
 4. Write the values into `LOOK.md`. The row of look 8 in "What each pick has to hold when it is built" takes the new grey: cream on `#424b72` 7.45, `#424b72` on `#101a3a` 2.02. The table of "The two look files" and the grid after a hit are measured again.
 5. Write the card, run the full check with each look, `/pr-review`, open the draft pull request, report to the lead.
 
