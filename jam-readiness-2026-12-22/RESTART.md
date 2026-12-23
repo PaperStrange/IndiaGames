@@ -1,51 +1,62 @@
 # Restart record, 23 December 2026
 
-State at 02:00 UTC, for the session that continues the lead's work. The other files of this folder are working records: the maps and plans of 22 December, the pitch drill, the owner's answers, and the joined plan of 23 December in `PLAN-2026-12-23.md`. The panel's own files (brief, two ground sheets, four plans, two judgements, a critic) lie in `.scratch/plan-2/` of the lead's container. The timetable of the owner's site stays out of this repository, like its name: files give hours of the last day counted from the hour of the demos.
+State at 10:50 UTC, for the session that continues the lead's work. The other files of this folder are working records: the maps and plans of 22 December, the pitch drill, the owner's answers, and the working copies of the plan of 23 December and of the study of showings. Both of these stand on `main` in `docs/jam-readiness-2026-12-23/`, and `main` is the version that counts. The timetable of the owner's site stays out of this repository, like its name: files give hours of the last day counted from the hour of the demos.
 
 ## From the owner
 
 - 22 December 2026: "Ignore the limit cause I have a full rest, focus on the target: winning the game!"
-- 22 December 2026: "Yes, merge all ready pull requests from here on." The lead merges a pull request to `main` once its review reads "ready" and its checks pass, reads the Pages address back and reports.
+- 22 December 2026: "Yes, merge all ready pull requests from here on." The lead merges a pull request to `main` once its review reads "ready" on the head and its checks pass, reads the Pages address back and reports.
 - 22 December 2026: rehearsal 2 is on Saturday 2 January 2027, rehearsal 3 on 9 and 10 January 2027.
-- 22 December 2026: "Maybe you should assign more tasks to the subsession using opus 5.6 instead of running all by your self. Make sure all sub session have a clear mindset of its own work and context"
-- 23 December 2026: "What's going on now, seems all stopped here". Every session had finished its list. The lead handed out work again within the hour.
+- 23 December 2026: "What's going on now, seems all stopped here"
 - 23 December 2026: "Keep going, show me the plan board when ready". The board was updated at 01:45 UTC, and the owner has its link.
 
 `OWNER-ANSWERS-2026-12-22.md` holds the other answers of 22 December in the owner's words.
 
 ## `main`
 
-Head `1e3449a`. No pull request is open. On `main` from the plan of 22 December: P0 to P9, the results of P11, P13 with the two look files, P14, P15 and P16, and the engine built from Phaser's own source files without its video polyfill. P10 (the owner's laptop check) and P12 (the named commit, Q2 of the new plan) are open.
+Head `78ee434`. No pull request is open. Merged on 23 December, each read back at the Pages address: 70 (routine lines, P9), 71 (the three repairs of the starter), 72 (stage sheets, the message to the site, the pitch sheet; by squash), 73 (the plan of 23 December and the study of showings; by squash), 74 (the sheet for 2 January), 75 (the long title, `npm run check:layout`, the short form of the look check, findings F-17, F-18, F-24 and F-26).
 
-## The plan of 23 December
+## The plan
 
-`PLAN-2026-12-23.md` in this folder: six reasons, packages Q1 to Q20 with session, days and exit test, the owner's six asks, the usage rule, the decisions and what is left out. Every session has its packages by message. The routine queue brings it to `main` as `docs/jam-readiness-2026-12-23/PLAN.md`, with the study of showings as `SHOWING.md` beside it and the pointers in `docs/ggj-2027/README.md` and `CLAUDE.md`, on the branch `plan/jam-plan-2026-12-23`; the lead sends it the study with the site's timetable taken out.
+`docs/jam-readiness-2026-12-23/PLAN.md` on `main`: six reasons, packages Q1 to Q20, the owner's six asks, the usage rule, the decisions and what is left out. State of the packages:
+
+| Package | State |
+|---|---|
+| Q1, the message to the site | The text is on `main`; the owner has it with the invitation since 23 December, 03:48 UTC |
+| Q2, the named commit for 2 January | The repairs are on `main`; the commit is named by 31 December in a fresh clone |
+| Q3, the practice day | Draw, three pitches, plain round, wave of two rows and cold play are done on `checkpoint/practice-run-lovely-neighbours-2026-12-23` (game Lovely Neighbours, theme Duality), with 28 findings in `lovely-neighbours/FINDINGS.md`. The night and the package start on 26 December after 09:10 UTC; the recovery by a new session follows on 27 December |
+| Q4, Q12 | Routine queue, from 26 December |
+| Q5 | Lead, 26 and 27 December, as a workflow |
+| Q6 | Practice lead, 28 to 30 December; its brief goes out on 27 December |
+| Q7, Q8, Q9 | Starter workshop; the stage build stands at `59a14ef` on `plan/starter-demo-build-2026-12-23` and continues on 26 December |
+| Q10 | On `main` |
+| Q11 | Rehearsal desk, from 28 December; the recording command after 26 December |
+| Q13 | Look studio, from 26 December; first values on `design/looks-large-screen-2026-12-23` at `117ce9b` |
 
 ## Sessions
 
-| Session | Id | State at 02:00 UTC | Next |
-|---|---|---|---|
-| Lead | `session_01AqxdFhAkSAYYgUK22aG5dg` | plan joined, board shown | the plan's pull request; Q5 on 26 and 27 December |
-| Routine queue | `session_01AqxdFf9xFLdRmuY2rYdPQb` | P9 merged as `1e3449a` | the practice lead's findings; Q4 on 26 and 27 December, Q12 on 27 to 30 December |
-| Starter workshop | `session_01AqxdFhfDChhjxgaXW73K81` | Q2 at `6158b6c` in its third review; Q7 begun | Q2's pull request; Q7, Q8, Q9 as drafts merged on 3 January |
-| Look studio | `session_01AqxdFeKRVr5PhwPxgh1pGw` | paused until 26 December 09:00 UTC | Q13 to 7 January |
-| Rehearsal desk | `session_01AqxdFi5jb3pwuqHxDQ4wiN` | Q1 and Q10 on `plan/stage-sheets-2026-12-23` | the two texts for the owner on 24 December; the pitch sheet by 26 December; Q11 from 28 December |
-| Practice lead | `session_01AqxdFgxT1L7nsW2i1GoMSY` | Q3: theme Duality, `/jam-kickoff` running | closes on 25 December; then the lead opens a new session on its branch for the recovery step; Q6 on 28 to 30 December |
+| Session | Id | State at 10:50 UTC |
+|---|---|---|
+| Lead | `session_01AqxdFhAkSAYYgUK22aG5dg` | check-in scheduled for 26 December 09:05 UTC |
+| Routine queue | `session_01AqxdFf9xFLdRmuY2rYdPQb` | rests until 26 December 09:20 UTC |
+| Starter workshop | `session_01AqxdFhfDChhjxgaXW73K81` | rests until 26 December 09:00 UTC |
+| Look studio | `session_01AqxdFeKRVr5PhwPxgh1pGw` | rests until 26 December 09:20 UTC |
+| Rehearsal desk | `session_01AqxdFi5jb3pwuqHxDQ4wiN` | rests; next the recording command after 26 December, Q11 from 28 December, the licence text before 4 January |
+| Practice lead | `session_01AqxdFgxT1L7nsW2i1GoMSY` | rests until 26 December 09:12 UTC |
 
-The lead of a rehearsal or of the jam is a session opened that day from `main`, because an older session cannot start the roles added on 22 December by name.
+The lead of a rehearsal or of the jam is a session opened that day from `main`, because an older session cannot start the roles added on 22 December by name. The 5-hour window of 2 January is opened five hours before the wave by one small scheduled call, set on 31 December once the owner has given the hour of the pair.
 
 ## With the owner
 
-Shown on the board under "Your part", each asked once: on 24 December the invitation, the registration and the message to the site (the desk's two texts go to the owner that day, with the question which days of the jam week are free); by 28 December one sitting at the laptop with a second person (the laptop check file, the link to Same Potato, the link to the two looks). Still open from 22 December: whether the ten-second clip plays on the owner's telephone, and the promises about the key log. These two travel with the message of 24 December and are left out of other messages.
+Each asked once, with its context: the registration, the message to the site and the invitation (the texts are in the chat), with the days of the jam week on which the owner can be at the site; one sitting at the laptop with a second person by 28 December (the laptop check file, the link to Same Potato, the link to the two looks); whether the lead rewrites the history of the session branch, where two commits held details of the site's timetable. Older and still open: whether the ten-second clip plays on the owner's telephone, and the promises about the key log.
 
 ## Usage
 
-At 01:36 UTC: the 5-hour window at 69%, with its reset at 03:30 UTC; the week at 51%, with its reset on 26 December 2026 at 09:00 UTC. The rule up to that reset: one agent at a time in each session, every session stops at 80% of the week, and the last 20 points belong to the lead's answers to the owner and to merges. A check-in for the lead is scheduled for 03:40 UTC.
+At 10:17 UTC: the 5-hour window at 35%, the week at 70%, with its reset on 26 December 2026 at 09:00 UTC. Every session stops at 80%; the rest belongs to the lead's answers to the owner and to merges. Stop values of the plan: 70% on the evening of 31 December, 75% on 8 January, 40% on 22 January, 5% or lower at the first hour of the jam.
 
 ## Next for the lead
 
-1. At the check-in: the readings, the reports of the sessions, and the pull request of the plan.
-2. On 24 December: the message to the owner with the desk's two texts. Merge Q2 and the stage sheets when they read "ready".
-3. On 25 December: open a new session on the practice lead's pushed branch with its restart note alone, as the recovery step of Q3.
-4. On 26 and 27 December: Q5, the test of the judge, as a workflow, with the texts mixed by the lead.
-5. On 27 December: the brief of Q6 to the practice lead.
+1. Answer the owner whenever the owner writes.
+2. On 26 December at 09:05 UTC: the reading, the start of the sessions' packages, and Q5.
+3. On 27 December: the brief of Q6 to the practice lead, and the recovery step of Q3 with a new session on the practice lead's branch.
+4. On 31 December: the message of the day for 2 January, the call that opens the 5-hour window, and the named commit in `REHEARSAL-2.md`.
