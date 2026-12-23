@@ -65,7 +65,7 @@ The five limits, the three numbers, the eight questions and the two checks of th
 
 ### Usage and checks
 
-- 13 briefs: designer, game master, engineer, producer, four of the wave, the cold play, up to four repairs. Eight of them start in the opening five hours. Seven are planned at 7 percentage points of the 5-hour window each. The game master's check of the three pitches, with the tables of Q5, is planned at 7 to 30 points: 30 is an upper bound from the practice day of 23 December 2026, with the work of other sessions inside the reading. Together that is 56 to 79 points, and the eighth brief starts at 72 or below. No other session runs on 2 January, so that day measures the check. Above a reading of 75%, or once a weekly figure has reached its stop value, no agent starts.
+- 13 briefs: designer, game master, engineer, producer, four of the wave, the cold play, up to four repairs. Eight of them start in the opening five hours. Six are planned at 7 percentage points of the 5-hour window each. The designer's pitches and the game master's check with the tables of Q5 each run a model of their own and are planned at 7 to 30 points: 30 is an upper bound from the practice day of 23 December 2026, with the work of other sessions inside the reading. Together that is 56 to 102 points. At the upper bound the reading passes 75% after the fifth brief, and three rows of the wave wait for the reset of the window. The plan is that no other session runs on 2 January; that day then measures both briefs. Above a reading of 75%, or once a weekly figure has reached its stop value, no agent starts.
 - An agent of the wave runs the quick check. The full check belongs to the lead and runs while no agent runs.
 
 ## Drawing the theme
