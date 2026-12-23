@@ -15,11 +15,11 @@ This file is an outline. Its hours become a plan once the owner has named the ho
 | Code | Question | Answers |
 |---|---|---|
 | T | At what hour on Sunday is the demo? | **T** and the hour. Every other hour follows from it: the start is 23 hours earlier. Without an answer it is 15:00, with the start on Saturday at 16:00. |
-| V | Can you bring visitors who have never met the game? | **V1**: eight people (proposed). Pairs A and B try the booth one after the other, which also tries the reset of the table. Pair C and one watcher come for the demo, with nothing seen before: pair C plays it, and the watcher hears it from the audience. Guest D comes ten minutes after them and plays the second showing with one of pair A. The answers to "What stood out?" show whether one of them repeats. Visitor 4 of `sheets/people.md` can be the watcher when this game is new to them. **V2** with another number; without guest D the second showing is left out. Names stay with you. |
+| V | Can you bring visitors who have never met the game? | **V1**: seven people (proposed). Pair A tries the booth. Pair B and three watchers come for the demo, with nothing seen before. Pair B plays the first showing, and watchers 1 and 2 hear it from the audience. Watcher 3 comes ten minutes later and plays the second showing with one of pair A. Pair B plays at the booth afterwards, which tries the reset of the table. Visitor 4 of `sheets/people.md` can be watcher 1 when this game is new to them; then you invite six. **V2** with another number: with six, watcher 2 is left out, and with five the second showing as well. Names stay with you. |
 | U | Where is the filling of a form practised? | **U1**: the play link, and a draft page on itch.io that only you can open (proposed: you fill in a form and upload once before the jam). You create the account and upload. **U2**: the play link alone. With both, the game becomes public at its play link when the lead merges its preview. |
 | C | Which licence does the game carry? | Your choice, after reading the policies page of globalgamejam.org. |
 | B | What stands on the table? | **B1** laptop alone, **B2** laptop with a monitor, with its size in inches |
-| S | What shows the demo? | **S1**: a television or a projector (proposed: your jam site shows the games on a large screen). **S2**: the screen of the booth, with the audience at the far end of the room. |
+| S | What shows the demo? | **S1**: a television or a projector (proposed). **S2**: the screen of the booth, with the audience at the far end of the room. |
 
 ## The hours
 
@@ -34,13 +34,13 @@ One jam hour becomes 30 minutes. The night takes eight of the 24 hours, and the 
 | 18:00–20:30 | 10:00–12:30 | Feature freeze. Defects, the opening thirty seconds, three languages complete. The owner tests the one sentence (section "The card of the demo"). | The opening explains itself. The result screen shows the name of the game. The third person tells the sentence back. |
 | 20:30–22:00 | 12:30–14:00 | **The last code change is committed by 21:00 on the clock (13:00), two hours before the demo.** A defect found later is written down, and the demo runs without its repair. `/jam-ship`: review, package, captures, the recording of one round, submission sheet, statement of AI use. The lead merges the development preview once its review reads "ready" and its checks pass, which opens the play link. With U1 the owner does the practice upload. | **Uploaded one hour before the demo.** The play link serves this version, and it plays in a clean browser. |
 | 22:00–22:20 | 14:00–14:20 | The booth is set up from `sheets/booth-setup.md`. The large screen shows the title screen with sound, and `round.mp4` plays on it once. The owner does the demo once alone, with a clock, from plugging in to the name of the game, and plays the round with the keys of both players. | Every line of the sheet is ticked. The demo takes two minutes, and two minutes and a quarter with a round of 90 seconds. |
-| 22:20–23:00 | 14:20–15:00 | The mock booth: pairs A and B, 20 minutes each, one booth page per pair. | The booth pages are filled in. **Gate 6**, with the two-metre reading that follows the demo. |
-| 23:00–23:30 | 15:00–15:30 | **The demo, shown twice.** Pair C and the watcher arrive for the first showing and have seen nothing of the game. Pair C are the two volunteers. The watcher and pairs A and B are the audience. Directly after the closing word the owner asks the watcher and one of pair C the two questions of the demo page. Guest D arrives at 15:10, waits outside the room, and plays the second showing with one of pair A, who has practised at the booth. Both showings use the same card and the same clock, and after the second one the owner asks guest D the two questions. Then the watcher reads the screens from the back of the room, and then the title screen and the play screen of the booth from two metres while pair C plays. | One demo page for each showing is filled in. **Gate 5**, with the answers of both forms. |
+| 22:20–23:00 | 14:20–15:00 | The mock booth: pair A for 20 minutes, with one booth page. Then one of pair A practises for the second showing. | The booth page is filled in. **Gate 6**, with the two-metre reading that follows the demo. |
+| 23:00–23:30 | 15:00–15:30 | **The demo, shown twice.** Pair B and watchers 1 and 2 arrive for the first showing and have seen nothing of the game. Pair B are the two volunteers. The two watchers and pair A are the audience. Directly after the closing word the owner asks watcher 1 and one of pair B the two questions of the demo page. Watcher 3 arrives at 15:10, waits outside the room, and plays the second showing with the practised player of pair A. Both showings use the same card and the same clock, and after the second one the owner asks watcher 3 the two questions. Then watcher 1 reads the screens from the back of the room. The owner resets the table, pair B plays at the booth, and watcher 2 reads its title screen and its play screen from two metres. | One demo page for each showing is filled in. **Gate 5**, with the answers of both forms. |
 | 23:30–24:00 | 15:30–16:00 | The owner's results and five lines of lessons, `/jam-keep`, `/checkpoint`. | Results and lessons are in `DESIGN.md`, pushed. |
 
 ## The two forms of showing the game
 
-**The demo is the main form.** At the owner's site the games are shown on a large screen before an audience, and the awards follow. The booth is the second form, for people who play before and after.
+**The demo is the main form.** The booth is the second form, for people who play before and after.
 
 | | Demo | Booth |
 |---|---|---|
@@ -55,14 +55,14 @@ The card has five parts: the call for the players, the one sentence, the name of
 
 **Two minutes from plugging in to the name of the game.** The stopwatch starts when the owner takes the cable of the large screen. The call for the players is spoken while the picture comes up, and the one sentence once the title screen shows. Cable, call and sentence take 45 seconds together, so a round of 60 to 75 seconds stays within the two minutes. A round of 90 seconds needs two minutes and a quarter; the minutes that the owner's site gives each team decide whether that fits.
 
-**The one sentence is tested on Sunday morning.** The owner says it once to a listener. The listener tells it to a third person, out of the owner's hearing, and the third person tells the owner what the game is about. It passes when who the two players are, and what one does to the other, are still in it. After a "no" the owner changes the words and tries them with two other people. Telephone calls serve as well. The listener and the third person have not met the game, and neither of them is a visitor of the day: visitors 12 and 13 of `sheets/people.md`, with 14 and 15 for a second try.
+**The one sentence is tested on Sunday morning.** The owner says it once to a listener. The listener tells it to a third person, out of the owner's hearing, and the third person tells the owner what the game is about. It passes when who the two players are, and what one does to the other, are still in it. After a "no" the owner changes the words and tries them with two other people. Telephone calls serve as well. The listener and the third person have not met this game, and neither of them is a visitor of the day. When rehearsal 3 has another game than rehearsal 2, visitors 1 and 3 of `sheets/people.md` serve, with visitor 2 and one more person for a second try. With the same game, two people who have not heard of it take a call of two minutes.
 
 **Who plays is decided by a number.** On both showings the owner presses "lap" when the round starts and again at the first act of one player against the other. That act is named on the demo page beforehand; it is the answer to Q2 of `sheets/pitch-table-questions.md`.
 
 | Showing | Who plays | Seconds from the start of the round to the first act |
 |---|---|---|
-| 1 | Pair C: two guests | |
-| 2 | Guest D and one of pair A: one guest and one practised player | |
+| 1 | Pair B: two guests | |
+| 2 | Watcher 3 and one of pair A: one guest and one practised player | |
 
 The owner picks with both numbers and with what the audience did in those seconds. Each number comes from a single round, and the audience of the second showing has seen the game once.
 

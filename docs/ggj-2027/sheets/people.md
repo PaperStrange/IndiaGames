@@ -50,7 +50,7 @@ For the owner. The message goes to three people from outside the team who have s
 
 ## The list of fresh people
 
-Each person can be new once. After a person has seen a build, heard its sentence or played a test of a pitch, that person is no longer fresh for a later session. One exception: visitor 4 can be the watcher of rehearsal 3 when its game is new to them, with no test of its pitch and no round of it before. Thirteen people are enough up to rehearsal 3, with two more in reserve. Names and contact details stay with the owner, on paper or on the owner's own device; this page holds labels.
+Each person can be new once. After a person has seen a build, heard its sentence or played a test of a pitch, that person is no longer fresh for a later session. One exception: visitor 4 can be the watcher of rehearsal 3 when its game is new to them, with no test of its pitch and no round of it before. Eleven people are enough up to rehearsal 3, seven of them for rehearsal 3 itself. When its game differs from that of rehearsal 2, visitors 1 and 3 also take a call of two minutes on the morning of 10 January, for the test of the one sentence. Names and contact details stay with the owner, on paper or on the owner's own device; this page holds labels.
 
 | Label | Used for | When | Has said yes | Language | Used on |
 |---|---|---|---|---|---|
@@ -60,13 +60,10 @@ Each person can be new once. After a person has seen a build, heard its sentence
 | Visitor 4 | Tries a pitch with no code ([`two-tests-with-no-code.md`](two-tests-with-no-code.md)); with G1 of the plan, plays one round with the owner | An evening before 2 January; with G1 also 2 January, about 16:00 | | | |
 | Visitor 5 | Rehearsal 3, pair A (booth) | 10 January, hour open | | | |
 | Visitor 6 | Rehearsal 3, pair A (booth) | 10 January, hour open | | | |
-| Visitor 7 | Rehearsal 3, pair B (booth) | 10 January, hour open | | | |
-| Visitor 8 | Rehearsal 3, pair B (booth) | 10 January, hour open | | | |
-| Visitor 9 | Rehearsal 3, pair C (demo) | 10 January, hour open | | | |
-| Visitor 10 | Rehearsal 3, pair C (demo) | 10 January, hour open | | | |
-| Visitor 11 | Rehearsal 3, guest D (second showing of the demo) | 10 January, ten minutes after pair C | | | |
-| Visitor 12 | Rehearsal 3, hears the one sentence, by telephone | 10 January, morning | | | |
-| Visitor 13 | Rehearsal 3, gets the sentence from visitor 12 | 10 January, morning | | | |
-| Visitors 14 and 15 | In reserve for a second try of the sentence | 10 January, morning | | | |
+| Visitor 7 | Rehearsal 3, pair B (first showing of the demo, then the booth) | 10 January, hour open | | | |
+| Visitor 8 | Rehearsal 3, pair B (first showing of the demo, then the booth) | 10 January, hour open | | | |
+| Visitor 9 | Rehearsal 3, watcher 1 | 10 January, with pair B | | | |
+| Visitor 10 | Rehearsal 3, watcher 2 | 10 January, with pair B | | | |
+| Visitor 11 | Rehearsal 3, watcher 3 (plays the second showing) | 10 January, ten minutes after pair B | | | |
 
 Visitors 1 to 3 do not talk with each other about the game before all three have finished.
