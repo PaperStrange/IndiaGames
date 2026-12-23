@@ -1,0 +1,13 @@
+diff --git a/templates/game-starter/tests/look-browser.mjs b/templates/game-starter/tests/look-browser.mjs
+index 8a98541..6d95cba 100644
+--- a/templates/game-starter/tests/look-browser.mjs
++++ b/templates/game-starter/tests/look-browser.mjs
+@@ -425,7 +425,7 @@ async function measureLook(browser, look) {
+   const [firstLang] = LOCALES;
+   await Promise.all([
+     ...checkedLocales.map((lang) => measureScreens(TEXT_SIZES[0], lang, lang === firstLang)),
+-    ...TEXT_SIZES.slice(1).map((size) => measureScreens(size, firstLang, true)),
++    ...TEXT_SIZES.slice(1).flatMap((size) => checkedLocales.map((lang) => measureScreens(size, lang, true))),
+     ...TEXT_SIZES.map((size) => measureTitleOverDemo(size, firstLang)),
+   ]);
+   const overlaps = CHECKED_KEYS.length > 1 ? await measureOutlines() : [];

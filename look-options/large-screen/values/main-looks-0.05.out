@@ -1,0 +1,19 @@
+ok   32 tilted squares with a texture each show whole
+ok   look slant: 743 texts read, the lowest contrast is 7.45 to 1 ("双人游戏", pause screen, duo, usual, zh-Hans), and of the texts for the room 7.47 to 1 ("-1", during a round, large, en)
+ok   look slant: player 1 against the ground, lowest contrast to 1 during a round: player-cooling 7.47, player 7.47, player-dash 6.90 (floor 3)
+ok   look slant: player 2 against the ground, lowest contrast to 1 during a round: player-two-cooling 6.79, player-two 4.66, player-two-dash 7.47 (floor 3)
+ok   look slant: the marks on player 1 against what lies under them, lowest contrast to 1 during a round: refused 3.94 (floor 3)
+ok   look slant: the marks on player 2 against what lies under them, lowest contrast to 1 during a round: refused 9.66 (floor 3)
+ok   look slant: the other figures against the ground, lowest contrast to 1 during a round: mote 6.03, burst 6.29, shade 6.79 (floor 3)
+ok   look slant: the signs against the ground, lowest contrast to 1 on the four screens: sound-off 7.47, sound-on 7.47, player 6.79, player-two 6.79, heart 7.47, wait-dot 6.79 (floor 3)
+ok   look slant: overlap of the outlines of the two players: usual 0.46, cooling 0.46, acting 0.46 (limit 0.6)
+ok   look house-lights: 811 texts read, the lowest contrast is 4.94 to 1 ("SPARK", title screen, solo, usual, en), and of the texts for the room 4.94 to 1 ("Space", title screen, duo, large, en)
+ok   look house-lights: player 1 against the ground, lowest contrast to 1 during a round: player-cooling 8.74, player 8.74, player-dash 8.74 (floor 3)
+ok   look house-lights: player 2 against the ground, lowest contrast to 1 during a round: player-two-cooling 4.50, player-two 4.50, player-two-dash 8.74 (floor 3)
+ok   look house-lights: the marks on player 1 against what lies under them, lowest contrast to 1 during a round: refused 8.74 (floor 3)
+ok   look house-lights: the marks on player 2 against what lies under them, lowest contrast to 1 during a round: refused 8.14 (floor 3)
+ok   look house-lights: the other figures against the ground, lowest contrast to 1 during a round: mote 8.74, burst 8.74, shade 8.74 (floor 3)
+ok   look house-lights: the signs against the ground, lowest contrast to 1 on the four screens: sound-off 8.74, sound-on 8.74, player 8.74, player-two 8.14, heart 8.74, wait-dot 8.74 (floor 3)
+ok   look house-lights: overlap of the outlines of the two players: usual 0.47, cooling 0.47, acting 0.47 (limit 0.6)
+
+look checks passed for slant, house-lights (en, ja, zh-Hans) in 72.5 seconds

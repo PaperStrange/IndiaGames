@@ -2,7 +2,7 @@
 
 The package Q13 of `docs/jam-readiness-2026-12-23/PLAN.md` runs since 23 December, 15:35 UTC: the owner lifted the weekly limit. It ends on 7 January 2027 at the latest, and the lead merges it after rehearsal 2. No session works on 1 January. One agent at a time, a commit and a push after every step. When a call is refused for the week, a wake-up is scheduled for 26 December, 09:10 UTC. This branch is never merged; the package lives on `design/looks-large-screen-2026-12-23`.
 
-The next package comes from the lead: a private page with a first three-dimensional sample for Tom's Notebook (one HTML file, three.js from cdnjs at a pinned version, every shape made in code). The handover and `game/` on `toms_notebook` are read.
+The three-dimensional sample for Tom's Notebook belongs to the notebook studio (`session_01AqxdFi52fmsnNAgLbWSJ1J`). It may ask this session to read the sample's colours against the look Overprint; the answer goes to it directly.
 
 ## Done
 
@@ -22,7 +22,12 @@ The measurements stand on the checkout `.scratch/looks-stage/` (never pushed): t
 - `after-*.out`: Slant and House lights in both sizes and three languages, exit 0 at 0, 5% and 10%;
 - `grid-*.out`: both players at full and at 70% opacity, on 273 places in the usual size and on 77 in `large`;
 - `texts-in-the-dark.out`: no lit tile behind any text in both sizes and three languages, with every light on;
-- `rounds.out`: whole rounds with the seeds 1, 2 and 3, the same scores in every look.
+- `rounds.out`: whole rounds with the seeds 1, 2 and 3, the same scores in every look;
+- `large-three-languages-*.out`: `large` in three languages with the look files of `117ce9b`, where lit tiles of House lights still stood behind the lesson line;
+- `main-looks-*.out`: the look files of `main` on the same build, by the reviewer;
+- `over-volume.out`: both players of House lights on the plate of the volume line.
+
+The gains by source, on the same build: this package raises all texts of House lights (6.27, 4.94, 4.14 to 7.45, 5.60, 4.57), and the texts for the room and the hearts of Slant (13.49, 7.47, 5.36 to 19.56, 10.61, 7.48). The gains of player two and of the dangers belong to the workshop's build.
 
 Values before, with the looks, the reader and the starter of `295eed7` (dark room, 5%, 10%):
 
@@ -46,9 +51,9 @@ Session `session_01AqxdFhfDChhjxgaXW73K81`. Its build has the option `--stray-li
 
 ## Next steps
 
-1. `/pr-review` with one `independent-reviewer` over the whole range, the draft pull request, the verdict as its first comment, the subscription, and the report to the lead: the number, and the lowest values before and after.
-2. The three-dimensional sample for Tom's Notebook when its brief arrives.
+1. The review of `82ec3d7` read "ready after listed fixes": six findings, all on texts. The repairs are committed; the reviewer confirms them on the new head, level `records`. The verdict files stand in `.scratch/looks-large-screen/.scratch/review-1/` and `review-2/`.
+2. The draft pull request with `review-1/description.md`, the verdict as its first comment, the subscription, and the report to the lead: the number, and the lowest values before and after. The lead asks as well whether a look could use Phaser's lit normal maps inside `src/looks/`: Slant and House lights state five inks or fewer with no colour between them, so neither can; looks 3 and 9, unbuilt, could.
 
 ## Files here
 
-Each script takes `STARTER=<absolute path of a built templates/game-starter>`: `pairs.mjs`, `between-players.mjs`, `plates.mjs`, `after-hit-field.mjs`, `texts-in-the-dark.mjs`, `whole-rounds.mjs`. `reader-trial.diff` holds the trial of the reader and of the opacity against `295eed7`.
+Each script takes `STARTER=<absolute path of a built templates/game-starter>`: `pairs.mjs`, `between-players.mjs`, `plates.mjs`, `after-hit-field.mjs`, `texts-in-the-dark.mjs`, `whole-rounds.mjs`, `over-volume.mjs`. `large-in-three-languages.diff` is the change of the workshop's look check for this reading. `reader-trial.diff` holds the trial of the reader and of the opacity against `295eed7`.

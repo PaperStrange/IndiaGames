@@ -1,0 +1,8 @@
+player               alpha 1 7.45  5.60  4.57
+player               alpha 0.7 4.57  3.55  2.98
+player-cooling       alpha 1 7.45  5.60  4.57
+player-cooling       alpha 0.7 4.57  3.55  2.98
+player-two           alpha 1 6.92  5.22  4.28
+player-two           alpha 0.7 4.32  3.37  2.84
+player-two-cooling   alpha 1 6.92  5.22  4.28
+player-two-cooling   alpha 0.7 4.32  3.37  2.84
