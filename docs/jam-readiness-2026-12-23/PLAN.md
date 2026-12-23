@@ -10,6 +10,7 @@ The lead joined it from two ground sheets, four plans, two judgements and a crit
 - 22 December 2026: "Maybe you should assign more tasks to the subsession … instead of running all by your self. Make sure all sub session have a clear mindset of its own work and context"
 - 23 December 2026: "What's going on now, seems all stopped here"
 - 23 December 2026: "Keep going, show me the plan board when ready"
+- 23 December 2026, with a link to a page that shows a journal as a physical notebook: "I think we could add more 3D art design to our games to boost the real world user engagement, especially for the toms notebook, take it into consideration. As for the weekly limit, ignore it and continue to push forward with well recorded in jam board, cause I am worried about the reaction to the game due to the big gang of ai made games in steam"
 
 ## What decides the award, as the plan sees it
 
@@ -26,14 +27,14 @@ Two people at one device stays the team's own choice for rehearsal 2, made becau
 
 ## Packages
 
-Sessions and their files are those of the plan of 22 December, with one more: the **practice lead**, a session opened from `main` on 23 December, which runs practice days and drills on checkpoint branches that are never merged. A working branch that has no name here is named by its session on its first day, by the naming rule.
+Sessions and their files are those of the plan of 22 December, with two more, both opened from `main` on 23 December. The **practice lead** runs practice days and drills on checkpoint branches that are never merged. The **notebook studio** owns `game/` on the branch `toms_notebook`, and its packages T1 to T8 stand in a section of their own below. A working branch that has no name here is named by its session on its first day, by the naming rule.
 
 | Id | What | Session | Branch | First day | Last day | Passes when | Serves |
 |---|---|---|---|---|---|---|---|
-| Q1 | One message to the organisers of the owner's site, and the registration. The answers are kept on one page with their dates. | Rehearsal desk writes, the owner sends | `plan/stage-sheets-2026-12-23` | 23 December | 24 December; the page closes on 8 January | The owner has registered and sent it. On 8 January an open answer on who decides or on which hours count means one sentence for a telephone call. | A, E |
+| Q1 | The questions to the organisers of the owner's site, and joining it. The owner's first note of 22 December asks who decides the awards and what they are judged on, which hours count as a team's working time, and whether the site has its own rule on AI tools. A follow-up holds six practical questions. The answers are kept on one page with their dates. | Rehearsal desk writes, the owner sends | `plan/stage-sheets-2026-12-23` | 22 December | The follow-up goes out with the first answer, at the latest on 3 January; the page closes on 8 January; the choice below on 15 January | The owner has joined the site once its page for 2027 is on the jam's list. When it is still unlisted on 15 January, the owner chooses between waiting and a site that is listed. On 8 January an open answer on who decides or on which hours count means one sentence for a telephone call. | A, E |
 | Q2 | P12: the three repairs from the practice run, one free place for a reading from the owner's laptop, one named commit for 2 January. | Starter workshop | `fix/starter-day-repairs-2026-12-22` | 23 December | 31 December | In a fresh clone the scaffold, the install, the quick check and the full check pass, and the commit stands in `REHEARSAL-2.md`. | E |
 | Q3 | A second practice day from `main` with the real routines, cut to the steps without a figure: the draw with three pitches, one wave of two rows, one night of three items, the package, and a recovery by a new session. | Practice lead | `checkpoint/practice-run-<slug>-2026-12-23` | 23 December | 25 December | One table with the minutes of each step. The unzipped file plays a full round from its file address by real keys. A fresh clone passes the full check. | E |
-| Q4 | A new pitch step in `/jam-kickoff`: eight seeds of two lines, three pitches, three numbers from the designer, the stage questions of the pitch sheet, one repair, and a second `game-master` with no earlier verdict in its context. | Routine queue; the rehearsal desk brings the sheet by 26 December | | 26 December | 27 December | A `game-designer` with a fresh context and the routine alone returns eight seeds and three pitches with every number, on the theme "Ritual", within 45 minutes. | B, C |
+| Q4 | A new pitch step in `/jam-kickoff`: eight seeds of two lines, three pitches, three numbers from the designer, the stage questions of the pitch sheet, one repair, and a second `game-master` with no earlier verdict in its context. | Routine queue; the rehearsal desk brought the sheet | `plan/pitch-step-2026-12-23` | 23 December | Done on 23 December, pull request #76 | A `game-designer` with a fresh context and the routine alone returns eight seeds and three pitches with every number, on the theme "Ritual", within 45 minutes. | B, C |
 | Q5 | A test of the judge: twelve pitches in the drill's form, six written from awarded jam games and six from unawarded entries of the same years, names removed and order mixed. | Lead | none: a record, then cards | 26 December | 27 December | The share of "strong" is known for both groups, with recognised games left out. When awarded games receive the word no more often, it leaves every exit test, and the owner's memory of the sentences decides alone. | B |
 | Q6 | The second pitch drill: nine pitches on "Roots", "Waves" and "Lost and Found" through Q4. One of three uses a rule trick of the owner, day and night at least once; one of three comes from outside the owner's taste and may be of another shape than two at one device. A judge who has seen neither drill reads the nine and the eight repaired pitches of 22 December in mixed order. | Practice lead | a checkpoint branch | 28 December | 30 December | The new step stays when two of three themes hold a "strong" pitch on the second verdict and the new pitches receive the word more often than the old ones. Otherwise the kickoff of 2 January keeps the seeds and the numbers and drops the second judge. 45 minutes or fewer for each theme. | B |
 | Q7 | The stage build of the starter, in this order: a way to the title from pause and result; full screen and sound by one key; a result that stays until one named key in the large-screen setting; start, pause, resume and return by gamepad; no text under 32, clock, score and winner at 48, the name on the result as large as on the title; no mouse pointer; a waiting "Ready" that clears itself; play on the title by the bot policies. | Starter workshop | `plan/starter-demo-build-2026-12-23` | 23 December | 3 January, merged after rehearsal 2 | By real keys: twenty presses of Space and Enter leave the result in place; pause and result reach a title with both seats free; the sizes read from the text objects are met at 1024 by 768 and at 1920 by 1080. Two physical gamepads are tried by the owner by 10 January. | C |
@@ -41,8 +42,8 @@ Sessions and their files are those of the plan of 22 December, with one more: th
 | Q9 | A door for a drawing and a voice: a picture file and a sound file in one folder of the game enter the one file, each with a line in "Credits and tools". | Starter workshop | the branch of Q7 | 29 December | 31 December, merged with Q7 | With one drawing and one recorded sound the file shows the drawing at its pixel size, plays the recording and sends no request. | F |
 | Q10 | The stage sheets: adapters, the site's own computer and a recording for a failed demo in the booth sheet; the three numbers and the stage questions in the pitch sheet; a second game and a question a day later in the sheet for 2 January; the last code change two hours before the demo and a spoken line on what existed before the first hour in the card of the demo. | Rehearsal desk | `plan/stage-sheets-2026-12-23` | 23 December | 28 December; the pitch sheet by 26 December | A timed reading of the sheet for 2 January stays within the 45 minutes that the invitation promises. | C, D |
 | Q11 | From freeze to a play link, and an answer for each failure on stage: the stage page with the two minutes by seconds, the bag list, a film of one full round on a stick, a package script that stops without a `LICENSE`, the text of every form field in one file, what a lone visitor finds at the play link. | Rehearsal desk | | 28 December | 8 January | On the game of 2 January the package is complete within 20 minutes of the frozen commit and 60 with its review. The film opens from the stick with the network off. | C, E |
-| Q12 | The routines for the site's hours: a night that goes on after a usage reset; a stop that saves every row; the last day counted back from "uploads open" and "demos start"; `/jam-ship` ends with the demo before a room; no work on the theme between its reveal and the site's first hour. | Routine queue | | 27 December | 30 December | For ten clock times of the lead's choice an agent with the schedule alone names what has to exist, ten of ten. Every command and path named in `.claude/` exists. | E |
-| Q13 | The two looks on a projected picture: Slant and House lights measured under stray light at the sizes of Q7, in three languages, and changed where a text or a figure washes out. | Look studio | `design/looks-large-screen-2026-12-23` | 26 December | 7 January, merged after rehearsal 2 | Under a veil of 10% of white each player reaches 3 to 1, and clock, score and winner 4.5 to 1. The model is an assumption; a watcher's reading on 10 January is the evidence. | C |
+| Q12 | The routines for the site's hours: a night that goes on after a usage reset; a stop that saves every row; the last day counted back from "uploads open" and "demos start"; `/jam-ship` ends with the demo before a room; no work on the theme between its reveal and the site's first hour. | Routine queue | `plan/site-hours-2026-12-23` | 23 December | Done on 23 December, pull request #77 | For ten clock times of the lead's choice an agent with the schedule alone names what has to exist, ten of ten. Every command and path named in `.claude/` exists. | E |
+| Q13 | The two looks on a projected picture: Slant and House lights measured under stray light at the sizes of Q7, in three languages, and changed where a text or a figure washes out. The words of both looks are on `main` since 23 December (pull request #80), ahead of the stage build, whose look check needs their values. The second reading at 0, 5% and 10% follows once the stage build is on `main`. | Look studio | `design/looks-large-screen-2026-12-23` | 23 December | 7 January | Under a veil of 10% of white each player reaches 3 to 1, and clock, score and winner 4.5 to 1. The model is an assumption; a watcher's reading on 10 January is the evidence. | C |
 | Q14 | Rehearsal 2: a pair plays the game of the day cold; after the gate results the pair plays Same Potato for five minutes and each writes which of the two they would show a friend; a day later each is asked for the name and what they remember. The answers become cards by 6 January. | A lead session opened that day from `main`; rehearsal desk for the record; routine queue for the cards | the game's branch | 2 January | 6 January | A full round and a restart by two people with no help. M1 to M14 are filled in or marked unknown. Both choices and the next day's answers stand in exact words. | D |
 | Q15 | At most four repairs that the pair names, and the stage build carried by hand into the game of rehearsal 3, because `scripts/new-game.sh` copies the starter once. | Starter workshop, also as the one writer on the game's branch | | 4 January | 8 January | Each repair has a check that fails on the commit the pair played. The key checks of Q7 pass on the game itself. One commit is named for 9 January by the evening of the 8th. | C, D |
 | Q16 | Rehearsal 3 on the clock of a last day, counted from the demos: the link two and a half hours before, the last change two hours before, the practice upload one hour before. Two demos: two newcomers, then one newcomer beside a practised player. One trouble is caused on purpose. Visitors write what happened, the name and their vote, and get one question a day later. | Rehearsal desk for the sheets, 5 to 7 January; the lead for the days; routine queue for the cards | the game's branch | 5 January | 12 January | The link serves the package's bytes two hours before the demos. The practice upload is done within a quarter of an hour. Each demo takes 105 seconds or less from its opening word to its closing word. Seven cards and the answers of 11 January stand in exact words. | C, D, E |
@@ -57,11 +58,14 @@ gantt
     dateFormat YYYY-MM-DD
     axisFormat %d %b
     section Owner
-    Invitation, registration, message to the site :2026-12-23, 2d
+    Invitation for 2 January :2026-12-23, 2d
     One sitting with a second person :2026-12-23, 6d
+    Answer to the live sample :2026-12-23, 7d
     Nine sentences, rehearsal 2, the day after :2026-12-30, 5d
+    Follow-up to the site at the latest :2027-01-03, 1d
     Invite seven, a screen, a licence :2027-01-04, 1d
     Rehearsal 3 :2027-01-09, 3d
+    Choice of a site if ours is unlisted :2027-01-15, 1d
     Clock page and bag list, then the theme :2027-01-19, 6d
     Jam week :2027-01-25, 7d
     section Lead
@@ -82,22 +86,58 @@ gantt
     Q17 repairs from visitors :2027-01-11, 5d
     Q19 lessons and named commit :2027-01-18, 4d
     section Routine queue
-    Q4 pitch step :2026-12-26, 2d
-    Q12 routines for the site's hours :2026-12-27, 4d
+    Q4 pitch step :done, 2026-12-23, 1d
+    Q12 routines for the site's hours :done, 2026-12-23, 1d
     Cards from the pair :2027-01-03, 4d
     Cards from the visitors :2027-01-11, 2d
     Q19 lessons into the routines :2027-01-18, 3d
     section Rehearsal desk
-    Q1 message to the site :2026-12-23, 2d
+    Q1 questions to the site :2026-12-22, 18d
     Q10 stage sheets :2026-12-23, 6d
     Q11 freeze to link, stage page :2026-12-28, 12d
     Q16 sheets for rehearsal 3 :2027-01-05, 3d
     Q19 answers into the sheets :2027-01-18, 3d
     section Look studio
-    Q13 looks on a projected picture :2026-12-26, 13d
+    Q13 words of both looks :done, 2026-12-23, 1d
+    Q13 second reading on the stage build :2027-01-03, 5d
+    section Notebook studio
+    T2 version 0.3.1 :done, 2026-12-23, 1d
+    T1 live sample :done, 2026-12-23, 1d
+    Readings 2 and 3 for T4 :2026-12-23, 6d
+    T3 record of origin :2026-12-29, 3d
+    T4 scene at the earliest :2026-12-29, 3d
+    T5 to T7 at the earliest :2027-01-04, 5d
+    T8 version 0.4.0 :2027-01-13, 4d
 ```
 
 Every session rests on 1 January, and from 23 January at 09:00 UTC until the first hour that the site gives the owner.
+
+## Packages of the notebook studio: 3D for Tom's Notebook
+
+These packages answer the owner's request of 23 December for more 3D art design. They serve Tom's Notebook alone, beside the jam. The names T1 to T8 keep them apart from Q1 to Q20.
+
+They come from a study of 23 December by agents: four ground sheets, three directions with working probes, a judgement and a critic, in the folder `three-d-2026-12-23/` on branch `ccr-b5f9f96b-8jmijd`. The direction ranked at the top is **The Furrow**: the line that the player draws becomes a groove in a leaf of paper that takes light, and water runs in it. No source shows that 3D raises engagement, and no person on record has played this game. The table names the main test of each package. The full tests stand in sections 3 and 4 of `judgement.md` in that folder, and a package passes when all of them hold.
+
+| Id | What | First day | Last day | Passes when |
+|---|---|---|---|---|
+| T2 | Version 0.3.1, ahead of any 3D: the running water of page 1 shows on top of the drawn line; two pictures from an image generator leave the build (`materials/vellum-alpha-02.webp` and `materials/leather-alpha-02.webp`, recorded in `docs/ui-art-2026-12-03/catalog.json`); the sentence beside the save button says where the garden is saved; the sentences on pressure, "glowing" and "amber" say what the game does. | 23 December | Done on 23 December, pull request #81 | At least 95% of the water's route is visible. A search finds no picture from a generator, and no "AI" beside the save button in three languages. All seven browser suites pass. Earlier versions keep every byte, and the public page serves the merged bytes. |
+| T1 | The live sample, a private page: pages 1 and 3 of the game as "Furrow" and as "Print" behind one switch, with the same line in both. Its source and its checks stand in `docs/notebook-furrow-sample-2026-12-23/` on branch `design/notebook-furrow-sample-2026-12-23`. | 23 December | Done on 23 December, and the owner has its link | The verdict of the sample equals the game's own rule for 20 stored drawings. Colours, the edge of the line, the pen, the leaf, reduced motion, text sizes and the case without WebGL pass their checks in headless Chromium. One test is open: the page gives the same results in the real viewer, on a telephone and on a laptop, which the owner's look at it shows. |
+| T3 | The record of origin and the statement on AI: one table for all games (who built each, with which tools, which files were generated), and a proposed line for the public demo site. | 29 December | 31 December | A reviewer with a fresh context checks each sentence against a file and finds none untrue or missing. The owner approves the wording on 4 January. |
+| T4 | The scene: height, light, joins that agree with the rule in both directions, the order of the water, the leaf, and the loss of the graphics context. | On the lead's word, once the three readings below are in; 29 December at the earliest | Three working days after its start | The scene checks pass on all three pages. After a lost context the game is played to its end in 2D. |
+| T5 | The connection to the game: drawing, test, page turn, keyboard, loading, export with the licence of three.js. | 4 January | 8 January | The full route in three languages at desktop, telephone and tablet sizes, by mouse, touch and keys. The opening stroke is accepted before the scene is ready. |
+| T6 | Pages 2 and 3, the garden, growth where the player bent the line, and the changed look record. | 4 January | 8 January | The checks of colour, edge and visibility pass on every page and in the garden. |
+| T7 | Sounds for the join, the paper, the leaf and the water. | 5 January | 8 January | Each event has one sound within its time, none ahead of the player's opening gesture and none when muted. The owner's ear answers after 12 January. |
+| T8 | Version 0.4.0: a cold play by an agent, review, publication, readback, handover. | 13 January | 16 January | "Ready" on the exact commit, and the served bytes equal the merged commit. When this is missed, 0.4.0 waits until after the jam week. |
+
+**T4 to T8 wait for three readings:**
+
+1. **The owner's answer to the live sample**, by 29 December: in which of the two views would you draw a second line? The page offers six answers, A to F, and the lead records the owner's letter. With "Print" the game keeps the look of 0.3.1, and 3D for this game ends there.
+2. **A person who plays version 0.3.1 cold**, at the owner's sitting with a second person by 28 December. That person opens the game before anything else and plays for five minutes. The owner says nothing and notes where the person stopped and whether they started another page without being asked. The half page for it is `COLD-PLAY.md` in the folder of the sample. When the sitting comes later than 28 December, the reading waits for the next person at the owner's table.
+3. **Two journeys of card TN-12 that are still incomplete**, Line Rider and Draw a Stickman, by the notebook studio by 28 December: what makes a player draw a second line there? It works from sources read in full and from what a page reports without a picture.
+
+T5 to T8 move with T4. The dates of the table hold for a start of T4 on 29 December, and the packages of the jam keep their place in each week's usage ahead of T4.
+
+The notebook studio rests on 1 to 3 January and from 9 to 12 January, and starts nothing from 18 January until the jam week is over. When usage is short, it stops ahead of every Q package.
 
 ## The owner's part
 
@@ -105,11 +145,14 @@ Each ask reaches the owner on its day in one message with its context and its te
 
 | Date | Minutes | Ask | Context that travels with it |
 |---|---|---|---|
-| 24 December | 15 | Send the invitation for 2 January to three people. Register at the site and send it one message. Say which days of 25 to 31 January are free for the site. | Two friends play a game of ours at the owner's table on 2 January and a third takes a short call, so they need notice before the New Year. The site's answer says who gives the awards and which 48 hours are the owner's. |
-| by 28 December | 30 | One sitting at the laptop with a second person: the laptop check, two rounds of Same Potato, the two looks. | It shows whether the keyboard holds two players' keys at once and whether the sound carries, and it is the first time people play a game for two of this team. |
+| 24 December | 15 | Send the invitation for 2 January to three people. Say which days of 25 to 31 January are free for the site. | Two friends play a game of ours at the owner's table on 2 January and a third takes a short call, so they need notice before the New Year. |
+| by 28 December | 35 | One sitting at the laptop with a second person. They open Tom's Notebook 0.3.1 first and play for five minutes without a word from the owner, who notes where they stopped and whether they started another page. Then the laptop check, two rounds of Same Potato, the two looks. | The five minutes are the first time on record that a person plays Tom's Notebook, and the 3D version waits for them. The rest shows whether the keyboard holds two players' keys at once and whether the sound carries, and it is the first time people play a game for two of this team. |
+| by 29 December | 10 | The live sample of Tom's Notebook, whose link the owner has since 23 December, on the telephone and on the laptop, and one question: in which of the two views would you draw a second line? | It decides whether this game gets 3D. The packages T4 to T8 wait for the answer, for a person who plays version 0.3.1, and for two journeys through other drawing games. |
 | 30 December to 3 January | 185 | Nine pitch sentences read once (8). Rehearsal 2 (160). The pair's choice and the question a day later (12). The demo card spoken once (5). | Two people play a game of ours for the first time; the message of 31 December lists the owner's seven moments with their minutes. Other chats of the owner that use Claude draw on the same usage and rest on 1 and 2 January. |
-| 4 January | 20 | Invite seven people for 10 January, arrange a large screen with its cable, choose the licence. | Rehearsal 3 needs an audience and a screen. The licence decides what other people may do with the game; three licences come with one line each and the team's proposal. |
+| at the latest 3 January | 5, an estimate | Send the organisers the follow-up with six practical questions; sooner, when they answer the first note. | The answers say who gives the awards and which 48 hours are the owner's. |
+| 4 January | 20 | Invite seven people for 10 January, arrange a large screen with its cable, choose the licence, approve the wording of the record of origin (T3). | Rehearsal 3 needs an audience and a screen. The licence decides what other people may do with the game; three licences come with one line each and the team's proposal. The record says of each game who built it and with which tools. |
 | 9 to 11 January | 245, an estimate | Rehearsal 3 with two demos, both gamepads tried in the game, one message on the 11th. | The last day of the jam, practised once: link, upload, large screen, one minute of speech. |
+| 15 January | 5, an estimate | When the site's page for 2027 is still missing on the jam's list: wait, or choose a site that is listed. | Joining a site needs its page on the list. |
 | 19 and 24 January | 35 | The page of the clock, the bag list, the diversifiers, and whether the sentence on AI agents is spoken on stage. On 24 January the theme. | Nothing changes after 22 January. The jam's page refuses the team's agents, so the owner sends the theme. |
 
 Whether Same Potato goes to the public demo site waits for the owner's word after the sitting. That ask travels alone, with what it means: the page is public, its bytes stay for good under the project's rule, its Japanese and Chinese texts are drafts, and it is marked as a practice build.
@@ -118,7 +161,7 @@ Whether Same Potato goes to the public demo site waits for the owner's word afte
 
 - The 5-hour window and the weekly window are shared by every session of the account. The week resets on Saturdays at 09:00 UTC: 26 December, 2, 9, 16, 23 and 30 January.
 - Measurement of this project: nine briefs took 27 points of one 5-hour window on 22 December, and all sessions together took 8 points of the week in forty minutes on 23 December. One brief costs between 1.0 and 1.7 points of the week.
-- Up to the reset of 26 December: each session runs one agent at a time, and all stop at 80% of the week. The last 20 points belong to the lead's answers to the owner and to merges.
+- Up to the reset of 26 December the owner's word of 23 December holds for the week: "ignore it and continue to push forward with well recorded in jam board". Each session runs one agent at a time and commits and pushes after every step. A session whose call is refused for the week rests until 26 December, 09:10 UTC.
 - Stop values for the evening before a reset: 70% on 31 December, since the opening hours of rehearsal 2 may lie before the reset; 75% on 8 January; 40% on 22 January; 5% or lower at the first hour of the jam.
 - A launch stops at 75% of the 5-hour window, as [`SWARM.md`](../ggj-2027/SWARM.md) says.
 
@@ -126,7 +169,9 @@ Whether Same Potato goes to the public demo site waits for the owner's word afte
 
 | Point | Decision | Reason |
 |---|---|---|
-| When to register and ask the site | 24 December | Every later package depends on the answer, and organisers may answer slowly around the New Year (inference). |
+| When to ask the site and when to join it | The first note went out on 22 December. The follow-up goes out with the first answer, at the latest on 3 January. Joining waits for the site's page for 2027, with a choice on 15 January. | Every later package depends on the answers, and organisers may answer slowly around the New Year (inference). The site's page was not yet on the jam's list on 23 December. |
+| 3D in the jam starter | None. No 3D library and no 3D option enters `templates/game-starter/`. | The theme is unknown, and no evidence ties 3D to an award or to longer play. The starter workshop's packages up to 3 January serve the large screen and the people who play. A pitch that needs relief can use Phaser's own lights with a normal map drawn in code (measured in the study). |
+| Which game gets 3D | Tom's Notebook alone, until people have answered for it | One finished game shows more than several begun ones (inference). |
 | The practice day of 23 December | Cut to the steps without a figure, closed on 25 December | The waves are measured. The week has the least room of all weeks. |
 | 27 to 30 December: a dry run of 48 hours or a pitch drill | The drill | About 11 briefs against about 53, and the pitch has the poorest reading. |
 | Which games the pitch step looks for | Two of three pitches for two people at one device and one free; all three for two on 2 January | The count of awarded entries speaks for several players and for no narrower claim. Two people are invited for 2 January. |
@@ -141,7 +186,7 @@ Whether Same Potato goes to the public demo site waits for the owner's word afte
 
 ## When a date is missed
 
-Packages leave in this order: Q9, Q8, Q13, the play on the title in Q7, the second demo of Q16. Q1, Q2, Q14, Q15 and the freeze of 22 January keep their dates. When the week's reading on the evening of 28 December stands above 35%, Q9 leaves first, then Q8.
+The packages T1 to T8 leave ahead of every Q package. The Q packages leave in this order: Q9, Q8, the second reading of Q13, the play on the title in Q7, the second demo of Q16. Q1, Q2, Q14, Q15 and the freeze of 22 January keep their dates. When the week's reading on the evening of 28 December stands above 35%, the open T packages leave, then Q9, then Q8.
 
 ## Left out
 
