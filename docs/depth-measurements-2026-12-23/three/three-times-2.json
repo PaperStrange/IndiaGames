@@ -1,0 +1,59 @@
+{
+  "rendererName": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "load": [
+    0.51,
+    0.85
+  ],
+  "medians": {
+    "2,000 triangles": [
+      35.1,
+      34.2,
+      34.2
+    ],
+    "20,000 triangles": [
+      64.6,
+      67.3,
+      61.4
+    ],
+    "200,000 triangles": [
+      196.5,
+      198.1,
+      195.4
+    ],
+    "no antialiasing": [
+      45.4,
+      44.7,
+      43.3
+    ],
+    "no shadow map": [
+      24.4,
+      23.5,
+      23.6
+    ],
+    "no shadow map, no antialiasing": [
+      14.2,
+      14.1,
+      14.3
+    ],
+    "one flat colour, no shadow map, no antialiasing": [
+      11.4,
+      11.8,
+      11.2
+    ],
+    "640 by 360": [
+      34.3,
+      28.7,
+      28.9
+    ]
+  },
+  "trianglesDrawn": {
+    "2,000 triangles": 3960,
+    "20,000 triangles": 40044,
+    "200,000 triangles": 400512,
+    "no antialiasing": 40044,
+    "no shadow map": 20022,
+    "no shadow map, no antialiasing": 20022,
+    "one flat colour, no shadow map, no antialiasing": 20022,
+    "640 by 360": 40044
+  }
+}
