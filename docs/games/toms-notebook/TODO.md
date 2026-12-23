@@ -1,5 +1,9 @@
 # Tom’s Notebook — ink redesign and preserved baseline
 
+## Version 0.3.1 · December 23
+
+**TN-30 to TN-32: done in development 0.3.1.** The water shows on top of the line on page 1, the build holds no picture from an image generator, and the sentences in the game say what it does. [Build manifest](builds/toms-notebook-0.3.1.json) · [Handover](../../handover/toms-notebook.md). Evidence class: automated demo QA in Chromium on emulated sizes. Open for people: the owner's eye on the water, a fluent reader for the new ja and zh-Hans sentences, and TN-17's first human observations, which can now use this version.
+
 ## Polish sprint · December 20
 
 **TN-20 to TN-29: done in development 0.3.0.** The ten cards the owner kept on 20 December 2026 from the [polish sprint](../../polish-sprint-2026-12-16/CARDS.md) are on `toms_notebook` under `game/` and in the export `development/toms-notebook/0.3.0/`. Evidence class: automated demo QA in Chromium on emulated sizes; no person played, listened or looked. What each card leaves for a person stays open: the owner's ear on the sounds (the listening list is `game/src/sounds.ts`), the owner's eye on the Overprint look and the motion, a fluent reader for the new ja and zh-Hans label, a person with a screen reader, and a physical phone. [Handover](../../handover/toms-notebook.md).
