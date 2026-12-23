@@ -50,3 +50,5 @@ The genres the owner knows well (`play-notes.md`). Each study asks what one rule
 10. Sandbox games at jam size: which single material or tool gives the player rules they can combine, and how a short round gives a goal to free play.
 11. RTS games at jam size: how few units, resources and orders still give a choice of plan, and how a round of a few minutes keeps the pressure of time.
 12. JRPG games at jam size: how one turn-based fight, one party or one growth step carries the genre's pleasures in ten minutes, and how a choice of action stays readable.
+
+13. Find of the game master, 23 December 2026: the missing word. At the end of a number in a pantomime song of 1819 the drum banged and the audience roared "gin" (Marsden, page 3, named in G-23, quoting Frow). The bang told the room what to shout and when. A game could play three beats and stay silent on the fourth: the room fills it, and both players press on it. The owner can try it by voice: clap three beats, stop, and hear whether two people give the fourth. The study belongs to the rhythm games of item 7: how wide the accepted moment for a press is, and what a missed beat costs.
