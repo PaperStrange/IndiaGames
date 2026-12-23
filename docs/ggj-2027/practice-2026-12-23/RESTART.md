@@ -27,6 +27,8 @@ For a reader who has nothing else. Evidence class of everything here: automated 
 2. `producer` fills the head and the card "Wave 1" of `lovely-neighbours/WAVES.md`, at most two rows, then the wave.
 3. One cold play by `playtester`, then repairs of what stopped it.
 4. `/jam-night` with three items, `/jam-ship` as far as the package under `.scratch/`.
-5. The table of minutes and readings, and the list of texts that could not be followed, both in `LOG.md`, go to the lead.
+5. The table of minutes and readings in `LOG.md`, and `lovely-neighbours/FINDINGS.md` with the texts that could not be followed, go to the lead. Both are kept current after each step.
+
+The name, city, address and timetable of the owner's site and the kind of its screens stand in no file.
 
 The owner's answers are placeholders of the practice lead: the pick, the look, the one strength. They pass no gate.
