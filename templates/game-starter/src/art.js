@@ -15,7 +15,7 @@ export const PALETTE = Object.fromEntries(Object.entries(look.roles).map(([role,
 // 游戏以外的页面使用的颜色：canvas 四周的底色，与竖着拿设备时的提示文字
 export const PAGE_COLORS = { ground: look.inks[look.roles.ground], words: look.inks[look.texts.gain.ink] };
 
-// 每个玩家的 texture，按玩家编号排列：可以 dash 时的样子、dash 冷却中的样子，以及减少动态效果时 dash 的样子
+// 每个玩家的 texture，按玩家编号排列：可以 dash 时的样子、dash 还不能用时的样子，以及减少动态效果时 dash 的样子
 export const PLAYER_LOOKS = [
   { normal: 'player', cooling: 'player-cooling', dash: 'player-dash' },
   { normal: 'player-two', cooling: 'player-two-cooling', dash: 'player-two-dash' },

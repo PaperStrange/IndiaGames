@@ -23,17 +23,21 @@ export const GOAL = 'mote';
 // 一次动作开始之后，这么多秒的游戏时间里不能再动作
 export const ACT_COOLDOWN_SECONDS = TUNING.dash.cooldownSeconds;
 
-// 每个玩家平时、动作冷却中与减少动态效果时动作中的 texture，按玩家编号排列
+// 一局开始之后，这么多秒的游戏时间里动作键还没有作用。动作键一开始就有作用的游戏写 0
+export const OPENING_SECONDS = TUNING.opening.safeSeconds;
+
+// 每个玩家平时、动作还不能用（一局刚刚开始时与冷却中）与减少动态效果时动作中的 texture，按玩家编号排列
 export const PLAYER_TEXTURES = [
   { usual: 'player', cooling: 'player-cooling', acting: 'player-dash' },
   { usual: 'player-two', cooling: 'player-two-cooling', acting: 'player-two-dash' },
 ];
 
-// 画在玩家上面的标记的 texture，没有标记的游戏写 []。玩家在动作冷却中再按一次动作键时，被拒绝的标记显示出来
+// 画在玩家上面的标记的 texture，没有标记的游戏写 []。动作还不能用的时候按下动作键，被拒绝的标记显示出来
 export const MARK_TEXTURES = ['refused'];
 
-// 场地上其余图形的 texture
-export const THING_TEXTURES = ['mote', 'shade', 'burst'];
+// 场地上其余图形的 texture。FIELD_TEXTURES 是玩家什么也不做时也会出现的图形，burst 只在一个事件之后短暂出现
+export const FIELD_TEXTURES = ['mote', 'shade'];
+export const THING_TEXTURES = [...FIELD_TEXTURES, 'burst'];
 
 // 停在画面上的图标的 texture：生命值、静音控件的两个状态、结算画面停留时间里的圆点。两个玩家时，每个玩家平时的 texture 也是图标
 export const SIGN_TEXTURES = ['heart', 'sound-on', 'sound-off', 'wait-dot'];
@@ -87,7 +91,7 @@ export const describeTally = ({ collected, smashed }) => `motes ${collected}, sh
 function describeRound() {
   const play = window.game.scene.getScene('play');
   const position = ({ x, y }) => ({ x, y });
-  const { mode, secondsLeft, elapsedSeconds, players } = play.state;
+  const { mode, secondsLeft, openingSecondsLeft, elapsedSeconds, players } = play.state;
   return {
     mode,
     secondsLeft,
@@ -100,7 +104,7 @@ function describeRound() {
       return {
         ...position(sprite),
         isIn: player.lives > 0,
-        canAct: player.lives > 0 && player.dashCooldownSecondsLeft === 0,
+        canAct: player.lives > 0 && openingSecondsLeft === 0 && player.dashCooldownSecondsLeft === 0,
         isActing: player.dashSecondsLeft > 0,
         actCount: player.dashes,
         lives: player.lives,

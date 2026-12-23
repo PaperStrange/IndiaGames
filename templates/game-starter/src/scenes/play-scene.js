@@ -18,6 +18,7 @@ import { addLessons } from '../lessons.js';
 import { prefersReducedMotion } from '../motion.js';
 import {
   advanceRound,
+  canDash,
   chasedPlayerIndex,
   comboMultiplier,
   createRoundState,
@@ -66,6 +67,8 @@ export class PlayScene extends Phaser.Scene {
     this.steerPointers = this.state.players.map(() => null);
     this.reducedMotion = prefersReducedMotion();
     this.updateGround = addGround(this, 'play');
+    // 音量的那一行在场地上的图形之前创建，图形从它的上面经过
+    addVolumeKeys(this);
 
     // sprite 的 x 与 y 是碰撞用的圆的圆心，图形可以比这个圆大
     const { width: figureWidth, height: figureHeight, centre } = PLAYER_FIGURE;
@@ -111,7 +114,6 @@ export class PlayScene extends Phaser.Scene {
     this.pauseControl = makeTouchTarget(addText(this, x, y, 'II', 36).setOrigin(0.5).setDepth(HUD_DEPTH));
     this.pauseControl.on('pointerup', () => this.pauseRound());
     this.muteControl = addMuteControl(this).setDepth(HUD_DEPTH);
-    addVolumeKeys(this);
   }
 
   // 一个玩家：分数与 combo 在左上角，生命值排列在静音控件的左边
@@ -274,11 +276,11 @@ export class PlayScene extends Phaser.Scene {
     this.showDashReadiness(index);
   }
 
-  // 冷却中的玩家只留下描边，可以再次 dash 时恢复平时的样子
+  // dash 还不能用的玩家只留下描边（一局刚刚开始时与冷却中），能够 dash 时是平时的样子
   showDashReadiness(index) {
     const sprite = this.playerSprites[index];
     const looks = PLAYER_LOOKS[index];
-    const look = this.state.players[index].dashCooldownSecondsLeft > 0 ? looks.cooling : looks.normal;
+    const look = canDash(this.state, index) ? looks.normal : looks.cooling;
     if (sprite.texture.key !== look) sprite.setTexture(look);
   }
 

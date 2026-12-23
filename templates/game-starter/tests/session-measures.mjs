@@ -11,6 +11,7 @@
 //   restarts         结算画面之后开始的每一局一项：结算画面出现之后经过的秒数；M6
 //   longestGapMilliseconds, gapCount, playSeconds   M11：一局进行期间的停顿
 //   mostKeys         M12：{ codes, atSeconds }，按住的键最多的那一刻
+//   languages        页面打开时的语言，以及每一次换成的语言：{ atSeconds, locale }
 //   errors           页面错误：{ atSeconds, message }
 
 const seconds = (milliseconds) => milliseconds / 1000;
@@ -157,6 +158,7 @@ export function readMeasures({ entries, keyOwners, tapMilliseconds, savedAtMilli
     gapCount: gaps.length,
     playSeconds,
     mostKeys,
+    languages: entries.filter(({ type }) => type === 'language').map(({ at, locale }) => ({ atSeconds: seconds(at), locale })),
     errors: entries.filter(({ type }) => type === 'error').map(({ at, message }) => ({ atSeconds: seconds(at), message })),
   };
 }
@@ -166,9 +168,12 @@ const show = (value) => (value === null ? 'never' : `${value.toFixed(1)} s`);
 // 每一项数值写成一行。entries 的最后十秒只在最后一局没有结束时写出来
 export function describeMeasures(session) {
   const measures = readMeasures(session);
-  const { rounds, results, restarts, mostKeys, errors, playSeconds } = measures;
+  const { rounds, results, restarts, mostKeys, languages, errors, playSeconds } = measures;
+  const [firstLanguage, ...laterLanguages] = languages;
   const lines = [
-    `session of ${session.game} ${session.version}, opened ${session.openedAt}, saved after ${show(session.savedAtMilliseconds / 1000)}`,
+    `session of ${session.game} ${session.version}, commit ${session.commit}`,
+    `opened ${session.openedAt}, saved after ${show(session.savedAtMilliseconds / 1000)}`,
+    `language: ${[firstLanguage.locale, ...laterLanguages.map(({ locale, atSeconds }) => `${locale} from ${show(atSeconds)}`)].join(', ')}`,
     `browser: ${session.browser}`,
   ];
   if (rounds.length === 0) lines.push('M1  no round started');

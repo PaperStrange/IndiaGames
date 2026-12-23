@@ -1,8 +1,8 @@
-// 用真实的按键玩游戏，由三个浏览器检查 quick.mjs、browser.mjs 与 session-browser.mjs 共同使用。
+// 用真实的按键玩游戏，由各个浏览器检查共同使用。
 import assert from 'node:assert/strict';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
-import { BOTS, PLAYER_KEYS, readRound } from './game.mjs';
+import { ACT_COOLDOWN_SECONDS, BOTS, OPENING_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
 
 // 提供两个玩家的 mode 时检查它，否则检查提供的那一个
 export const CHECKED_MODE = OFFERED_MODES.toSorted((first, second) => MODE_PLAYER_COUNTS[second] - MODE_PLAYER_COUNTS[first])[0];
@@ -47,6 +47,11 @@ export async function startRound(page, { step, waitForScene }) {
   }
   await waitForScene('play');
 }
+
+// 一步一步前进，直到每个玩家的动作键都有作用：一局刚刚开始的那段时间与每个玩家的冷却时间都已经过去。每个玩家都还在场上
+const LONGEST_ACT_WAIT_SECONDS = Math.max(OPENING_SECONDS, ACT_COOLDOWN_SECONDS);
+export const stepUntilAllCanAct = ({ stepUntil }) =>
+  stepUntil('every player can act', Math.ceil(LONGEST_ACT_WAIT_SECONDS + 0.1), () => window.describeRound().players.every(({ canAct }) => canAct));
 
 // bot 的决定要按住的方向键
 export function directionKeys(keys, { x, y }) {

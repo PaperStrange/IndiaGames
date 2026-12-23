@@ -13,7 +13,7 @@ import { TUNING } from '../src/tuning.js';
 import { ACT_COOLDOWN_SECONDS, MARK_TEXTURES, PLAYER_KEYS, PLAYER_TEXTURES, readRound, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
 import { FLOORS, LARGEST_REACH, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
-import { builtFileUrl, CHECKED_KEYS, playToEnd, startRound } from './play.mjs';
+import { builtFileUrl, CHECKED_KEYS, playToEnd, startRound, stepUntilAllCanAct } from './play.mjs';
 
 // 一局进行的时候，每隔这么多步量一次
 const STEPS_BETWEEN_MOMENTS = 90;
@@ -280,6 +280,7 @@ async function measureLook(browser, look) {
     if (lang === LOCALES[0]) {
       if (CHECKED_KEYS.length > 1) overlaps.push(...(await measureOverlaps(page)));
       // 每个玩家都按两次。第二次按下时动作还在冷却，被拒绝的标记显示出来
+      await stepUntilAllCanAct(stepper);
       for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
       await step(Math.round((ACT_COOLDOWN_SECONDS / 2) * 60));
       for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);

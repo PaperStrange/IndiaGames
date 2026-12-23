@@ -16,8 +16,6 @@ import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, createKeyHolder, isSceneActiv
 import { describeMeasures, readMeasures } from './session-measures.mjs';
 
 const BUSY_MILLISECONDS = 150;
-// 浏览器给出的帧时间是这一帧计划开始的时刻，它最多比忙碌结束的时刻早一帧（每秒 60 帧时不到 17 毫秒）
-const SHORTEST_GAP_MILLISECONDS = BUSY_MILLISECONDS - 17;
 const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60);
 // 这段时间里没有开始下载，就说明 0 键没有保存任何文件
 const NO_DOWNLOAD_MILLISECONDS = 1000;
@@ -26,12 +24,26 @@ const passed = (label) => console.log(`ok   ${label}`);
 const readTitleTexts = (page) =>
   page.evaluate(() => window.game.scene.getScene('title').children.list.filter((object) => object.type === 'Text' && object.visible).map((object) => object.text));
 
+// 记录在浏览器的每一帧看一次正在运行的 scene，而检查自己推进游戏的时间，所以 scene 换过之后等到下一帧过去再按键。
+// 记录先请求了这一帧，它的 callback 在这里的 callback 之前运行
+const waitForLogFrame = (page) =>
+  page.evaluate(async () => {
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+  });
+
 // 按 0 键，返回保存下来的文件的路径与内容
 async function saveSession(page) {
   const [download] = await Promise.all([page.waitForEvent('download'), page.keyboard.press('Digit0')]);
   assert.match(download.suggestedFilename(), /^session-[\dTZ-]+\.json$/);
   const file = await download.path();
   return { file, session: JSON.parse(readFileSync(file, 'utf8')) };
+}
+
+// 记录里的 commit 是这个 checkout 的历史里的一个 commit。检查进行的时候可以有新的 commit，所以它不一定是最新的一个
+function assertCommit(commit) {
+  assert.match(commit, /^[0-9a-f]{40}(-dirty)?$/);
+  // 不在历史里的时候，这条命令以错误结束
+  execFileSync('git', ['merge-base', '--is-ancestor', commit.slice(0, 40), 'HEAD'], { cwd: import.meta.dirname });
 }
 
 // ---------- 许可文字 ----------
@@ -84,13 +96,20 @@ try {
   for (const lang of LOCALES) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     await watch(page, `dist-session ${lang}`);
-    await openStepped(page, builtFileUrl('dist-session', { lang }));
+    const { stepUntil } = await openStepped(page, builtFileUrl('dist-session', { lang }));
     const texts = await readTitleTexts(page);
     assert.ok(texts.includes(resources[lang].translation.title), `${lang}: the title shows`);
     assert.ok(!texts.includes(resources[lang].translation.tagline), `${lang}: the session build shows no tagline`);
+
+    // 按 L 换成下一种语言，两种语言都在记录里
+    const nextLang = LOCALES[(LOCALES.indexOf(lang) + 1) % LOCALES.length];
+    await page.keyboard.press('KeyL');
+    await stepUntil(`the page switches to ${nextLang}`, 1, (locale) => document.documentElement.lang === locale, nextLang);
+    const { languages } = readMeasures((await saveSession(page)).session);
+    assert.deepEqual(languages.map(({ locale }) => locale), [lang, nextLang], `${lang}: the log holds the language at the start and the one chosen by L`);
     await page.close();
   }
-  passed(`the title screen of the session build shows the title and no tagline in ${LOCALES.join(', ')}`);
+  passed(`the title screen of the session build shows the title and no tagline in ${LOCALES.join(', ')}, and the log holds the language at the start and after a press of L`);
 
   // ---------- session build：一局，结算，再一局，然后保存 ----------
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
@@ -99,11 +118,11 @@ try {
   await startRound(page, stepper);
   const acts = await playToEnd(page, stepper.step);
   const { reason } = await readResult(page);
+  await waitForLogFrame(page);
   await stepper.step(RESULT_HOLD_STEPS);
   await page.keyboard.press(CHECKED_KEYS.at(-1).act);
   await stepper.waitForScene('play');
-  // 记录在下一帧看到新的一局
-  await page.waitForTimeout(100);
+  await waitForLogFrame(page);
 
   // 每个玩家同时按住两个方向键与动作键，页面同时忙 BUSY_MILLISECONDS。
   // bot 自己也会同时按住这么多键，所以这里再加上一个游戏不使用的键
@@ -132,6 +151,8 @@ try {
   const [firstRound, secondRound] = measures.rounds;
   assert.equal(session.game, packageInfo.name);
   assert.equal(session.version, packageInfo.version);
+  assertCommit(session.commit);
+  assert.deepEqual(measures.languages.map(({ locale }) => locale), ['en'], 'the log holds the language of the session');
   assert.ok(measures.secondsToStart > 0, 'M1: the seconds from the title to the first round');
   assert.equal(measures.rounds.length, 2, 'the log holds two rounds');
   assert.equal(firstRound.mode, CHECKED_MODE);
@@ -144,18 +165,18 @@ try {
   assert.equal(measures.restarts.length, 1, 'M6: one round started after a result');
   assert.equal(measures.isRunning, true, 'the second round was still running');
   assert.deepEqual(secondRound.players.map((player) => player.acts), CHECKED_KEYS.map(() => 1), 'M3: the actions of the last round');
-  assert.ok(measures.longestGapMilliseconds >= SHORTEST_GAP_MILLISECONDS, `M11: the longest gap is at least ${SHORTEST_GAP_MILLISECONDS} ms (${measures.longestGapMilliseconds} ms)`);
+  assert.ok(measures.longestGapMilliseconds >= BUSY_MILLISECONDS, `M11: the longest gap is at least the ${BUSY_MILLISECONDS} ms in which the page was busy (${measures.longestGapMilliseconds} ms)`);
   assert.deepEqual(new Set(measures.mostKeys.codes), new Set(heldTogether), 'M12: the most keys held at once');
   assert.deepEqual(measures.errors, [], 'the session had no page error');
   passed(`the key 0 saves a log that agrees with the ${acts.join(' and ')} action presses, the result "${reason}", the restart by ${CHECKED_KEYS.at(-1).act} and the ${heldTogether.length} keys held at once`);
 
   const printed = execFileSync(process.execPath, [fileURLToPath(new URL('read-session-log.mjs', import.meta.url)), file], { encoding: 'utf8' });
   assert.equal(printed.trimEnd(), describeMeasures(session).join('\n'));
-  for (const start of ['M1 ', 'M2 ', 'M3 ', 'M4 ', 'M5 ', 'M6 ', 'M11', 'M12', 'page errors']) {
+  for (const start of ['session of ', 'language: en', 'M1 ', 'M2 ', 'M3 ', 'M4 ', 'M5 ', 'M6 ', 'M11', 'M12', 'page errors']) {
     assert.ok(printed.split('\n').some((line) => line.startsWith(start)), `the reader prints ${start.trim()}`);
   }
-  passed('npm run read:session prints M1 to M6, M11, M12 and the page errors:');
-  for (const line of printed.split('\n').filter((text) => /^(M\d|page)/.test(text))) console.log(`       ${line}`);
+  passed('npm run read:session prints the build with its commit, the language, M1 to M6, M11, M12 and the page errors:');
+  for (const line of printed.split('\n').filter((text) => /^(session|language|M\d|page)/.test(text))) console.log(`       ${line}`);
   await page.close();
 
   // ---------- session build：每个玩家用手指开始一局 ----------
@@ -171,7 +192,7 @@ try {
     await touchStepper.step(3);
   }
   await touchStepper.waitForScene('play');
-  await touchPage.waitForTimeout(100);
+  await waitForLogFrame(touchPage);
   const { session: touchSession } = await saveSession(touchPage);
   assert.deepEqual(readMeasures(touchSession).rounds.map((round) => round.inputs), [CHECKED_KEYS.map(() => 'touch')]);
   assert.deepEqual(

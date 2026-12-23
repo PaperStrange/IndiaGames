@@ -3,6 +3,8 @@
 export const TUNING = {
   view: { width: 1280, height: 720 },
   roundSeconds: 30,
+  // 一局开始之后的这段时间里 dash 还不能用：两个玩家一前一后按下开始时，后一次按下不会用掉一次 dash。时钟与移动照常进行
+  opening: { safeSeconds: 0.7 },
   player: {
     radius: 18,
     acceleration: 3000,

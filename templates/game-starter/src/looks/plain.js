@@ -84,7 +84,7 @@ export const plain = {
 
   figure: { width: SIZE, height: SIZE, centre: { x: CENTRE, y: CENTRE } },
 
-  // normal 平时；cooling 是 dash 冷却中，里面是背景的颜色，只留下描边；
+  // normal 平时；cooling 是 dash 还不能用的时候，里面是背景的颜色，只留下描边；
   // dash 在玩家要求减少动态效果时代替放大：尺寸不变，核心更大，外面多一圈描边
   players: [
     {

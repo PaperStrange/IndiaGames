@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import {
   advanceRound,
+  canDash,
   chasedPlayerIndex,
   comboMultiplier,
   createRoundState,
@@ -20,6 +21,9 @@ import {
   touchShade,
 } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
+
+// 刚刚开始的一局，dash 还不能用的那段时间已经过去
+const createOpenRound = (mode) => advanceRound(createRoundState(mode, TUNING), TUNING.opening.safeSeconds, TUNING).round;
 
 // 让玩家 index 连续被 shade 碰到，直到出局；每两次之间等过无敌时间
 function loseEveryLife(round, index) {
@@ -67,7 +71,7 @@ test('a mote counts for the player who touches it', () => {
 });
 
 test("a shade's touch costs that player a life, and a dash breaks the shade instead", () => {
-  const round = createRoundState('duo', TUNING);
+  const round = createOpenRound('duo');
   const hit = touchShade(round, 0, TUNING);
   assert.equal(hit.outcome, 'hit');
   assert.equal(hit.round.players[0].lives, TUNING.player.lives - 1);
@@ -84,8 +88,28 @@ test("a shade's touch costs that player a life, and a dash breaks the shade inst
   assert.equal(smash.round.players[1].score, smash.gained);
 });
 
-test('a dash is refused during the cooldown of a player who is in, and at no other time', () => {
-  const round = createRoundState('duo', TUNING);
+test('at the start of a round every dash is refused while the clock runs, and the first press after that time dashes', () => {
+  const { safeSeconds } = TUNING.opening;
+  assert.ok(safeSeconds > 0 && safeSeconds < TUNING.shade.firstSpawnSeconds, 'every player can dash before the first shade shows');
+  const fresh = createRoundState('duo', TUNING);
+  for (const seconds of [0, safeSeconds / 2, safeSeconds - 0.05]) {
+    const { round } = advanceRound(fresh, seconds, TUNING);
+    assert.equal(round.secondsLeft, TUNING.roundSeconds - seconds, 'the clock runs on');
+    for (const index of [0, 1]) {
+      assert.equal(canDash(round, index), false);
+      assert.equal(startDash(round, index, TUNING), null, `player ${index + 1} does not dash after ${seconds} seconds`);
+      assert.equal(isDashRefused(round, index), true, `the press of player ${index + 1} after ${seconds} seconds gets its answer`);
+    }
+  }
+  const open = createOpenRound('duo');
+  for (const index of [0, 1]) {
+    assert.equal(canDash(open, index), true);
+    assert.equal(startDash(open, index, TUNING).players[index].dashes, 1);
+  }
+});
+
+test('a dash is refused during the cooldown of a player who is in, and at no other time after the start', () => {
+  const round = createOpenRound('duo');
   assert.equal(isDashRefused(round, 0), false, 'a player who can dash is not refused');
   const dashing = startDash(round, 0, TUNING);
   assert.equal(isDashRefused(dashing, 0), true);
@@ -122,7 +146,7 @@ test('the round ends when the time is up', () => {
 });
 
 test('time runs down each timer, ends a combo after its window and asks for shades on schedule', () => {
-  const round = pickupMote(startDash(createRoundState('solo', TUNING), 0, TUNING), 0, TUNING).round;
+  const round = pickupMote(startDash(createOpenRound('solo'), 0, TUNING), 0, TUNING).round;
   const step = advanceRound(round, TUNING.dash.seconds, TUNING);
   assert.equal(step.round.players[0].dashSecondsLeft, 0);
   assert.equal(step.round.players[0].combo, 1);

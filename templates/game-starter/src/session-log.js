@@ -4,6 +4,7 @@
 // 它监听 window，并且有自己的帧循环，所以游戏的循环停下之后，0 键仍然能保存记录。它不认识这个游戏的规则，换成新游戏时保持原样。
 //
 // entries 的每一项是 { at, type, ... }，at 是页面打开之后经过的毫秒数：
+//   language                  locale: 页面打开时的语言，以及每一次换成的语言
 //   scene                     scene: 开始运行的 scene，data: 传给它的数据（play 的 mode 与 inputs，over 的 result）
 //   sceneend                  scene: 不再运行的 scene；暂停也算不再运行
 //   keydown, keyup            code: KeyboardEvent.code
@@ -14,11 +15,13 @@
 //   hidden, visible           页面被遮住，重新显示
 //   gap                       milliseconds: 两帧之间的时间，超过 LONG_FRAME_MILLISECONDS 时才记录
 //   error                     message
+import { currentLocale, onLocaleChange } from './i18n.js';
+
 const LONG_FRAME_MILLISECONDS = 50;
 const NOTE_MILLISECONDS = 4000;
 const SAVE_CODES = ['Digit0', 'Numpad0'];
 
-// keyOwners 见 controls.js 的 KEY_OWNERS；input 是 tuning.js 的 TUNING.input
+// 在 initI18n 之后调用。keyOwners 见 controls.js 的 KEY_OWNERS；input 是 tuning.js 的 TUNING.input
 export function startSessionLog(game, keyOwners, input) {
   const entries = [];
   const add = (type, details = {}) => entries.push({ at: Math.round(performance.now()), type, ...details });
@@ -35,6 +38,7 @@ export function startSessionLog(game, keyOwners, input) {
     const session = {
       game: __GAME_ID__,
       version: __GAME_VERSION__,
+      commit: __GAME_COMMIT__,
       openedAt: new Date(performance.timeOrigin).toISOString(),
       savedAtMilliseconds: Math.round(performance.now()),
       browser: navigator.userAgent,
@@ -74,6 +78,9 @@ export function startSessionLog(game, keyOwners, input) {
   window.addEventListener('error', (event) => add('error', { message: event.message }));
   window.addEventListener('unhandledrejection', (event) => add('error', { message: String(event.reason) }));
 
+  add('language', { locale: currentLocale() });
+  onLocaleChange((locale) => add('language', { locale }));
+
   let runningScenes = [];
   const followScenes = () => {
     const scenes = game.scene.getScenes(true);
@@ -101,8 +108,10 @@ export function startSessionLog(game, keyOwners, input) {
     }
   };
 
+  // 一帧的时刻是它真正开始运行的时刻。requestAnimationFrame 给出的参数是这一帧计划开始的时刻，页面忙碌之后它比真正的时刻早
   let lastFrameAt = null;
-  const follow = (frameAt) => {
+  const follow = () => {
+    const frameAt = performance.now();
     frameCount += 1;
     if (lastFrameAt !== null && frameAt - lastFrameAt > LONG_FRAME_MILLISECONDS) add('gap', { milliseconds: Math.round(frameAt - lastFrameAt) });
     lastFrameAt = frameAt;

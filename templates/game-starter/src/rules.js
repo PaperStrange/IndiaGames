@@ -25,6 +25,7 @@ export function createRoundState(mode, tuning) {
     mode,
     players: Array.from({ length: playerCount }, () => createPlayerState(tuning)),
     secondsLeft: tuning.roundSeconds,
+    openingSecondsLeft: tuning.opening.safeSeconds,
     elapsedSeconds: 0,
     spawnSecondsLeft: tuning.shade.firstSpawnSeconds,
     finished: false,
@@ -62,15 +63,26 @@ export function advanceRound(round, seconds, tuning) {
       players,
       elapsedSeconds,
       secondsLeft: Math.max(0, round.secondsLeft - seconds),
+      openingSecondsLeft: Math.max(0, round.openingSecondsLeft - seconds),
       spawnSecondsLeft: spawnShade ? shadeSpawnDelay(elapsedSeconds, tuning) : round.spawnSecondsLeft - seconds,
     },
   };
 }
 
-// dash 期间玩家无敌，碰到的 shade 被撞碎。冷却中、已经出局或一局已经结束时返回 null
+// 玩家 index 有机会 dash：他还在场上，这一局还没有结束
+const hasDash = (round, index) => !round.finished && isIn(round.players[index]);
+// 一局刚刚开始时，以及玩家自己的冷却中，dash 还不能用
+const isDashWaiting = (round, index) => round.openingSecondsLeft > 0 || round.players[index].dashCooldownSecondsLeft > 0;
+
+// 现在按下 dash 有作用
+export function canDash(round, index) {
+  return hasDash(round, index) && !isDashWaiting(round, index);
+}
+
+// dash 期间玩家无敌，碰到的 shade 被撞碎。dash 现在没有作用时返回 null
 export function startDash(round, index, tuning) {
+  if (!canDash(round, index)) return null;
   const player = round.players[index];
-  if (round.finished || !isIn(player) || player.dashCooldownSecondsLeft > 0) return null;
   return replacePlayer(round, index, {
     ...player,
     dashSecondsLeft: tuning.dash.seconds,
@@ -79,10 +91,9 @@ export function startDash(round, index, tuning) {
   });
 }
 
-// 还在场上的玩家在冷却中按下 dash，这次按下被拒绝，画面与声音给出回答
+// 还在场上的玩家在一局刚刚开始时或冷却中按下 dash，这次按下被拒绝，画面与声音给出回答
 export function isDashRefused(round, index) {
-  const player = round.players[index];
-  return !round.finished && isIn(player) && player.dashCooldownSecondsLeft > 0;
+  return hasDash(round, index) && isDashWaiting(round, index);
 }
 
 // mote 的分数归碰到它的玩家
