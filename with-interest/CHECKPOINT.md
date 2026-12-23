@@ -86,10 +86,12 @@ The plan of the iteration up to rehearsal 2 on 2 January 2027 is `docs/jam-readi
 
 1. **Findings of the practice lead** that concern `.claude/`, `CLAUDE.md`, `PLAYBOOK.md` or `SWARM.md`: they arrive through the lead. Each is tried first and then repaired on a new branch from `main`, before the starter workshop names the commit of the day for 2 January.
 2. **Confirming reviews** of the pull requests that the other sessions open, as the lead asks for them. The lead merges on "ready". After each merge of a pull request of this session the changed files are read back from the Pages address.
-3. **The owner reads** the rule of the owner's site on AI tools, registers there, puts the two questions to it, and confirms the jam facts marked "owner to confirm" in `docs/ggj-2027/README.md` and `RESEARCH.md`.
+3. **A `/learn` study, after 26 December 2026, 09:00 UTC**: what the people who watch two players at one screen can shout that helps or hinders a player, as at most five cards from G-20 on in `docs/knowledge/game-design.md`, by `game-master`. It starts from findings 3, 5 and 6 of `jam-readiness-2026-12-22/plan-2-ground-showcase.md` on `ccr-b5f9f96b-8jmijd`. Three sources open in full: Cheung and Huang, "Starcraft from the Stands", CHI 2011 (https://jeffhuang.com/papers/StarcraftSpectator_CHI11.pdf), on what each side knows; Robert Marsden on the audience of the British pantomime (https://eprints.staffs.ac.uk/7426/7/THEFINALDRAFT_RM2.pdf); David Wood, "Behind You!", 2010 (https://davidwood.org.uk/articles/encore_behind_you.html). The cards answer: who knows what and when, how many seconds a shout has to arrive in, how the room learns what to shout, what a shout to one rival gives away to the other, and what stays possible with one key each and no microphone.
+   The lead's usage rule up to that reset: one agent at a time; no launch at 75% of the 5-hour window or 80% of the week; one review pass per pull request, and a further one only for a finding that blocks; the last 20 points of the week belong to the lead's answers to the owner and to merges.
+4. **The owner reads** the rule of the owner's site on AI tools, registers there, puts the two questions to it, and confirms the jam facts marked "owner to confirm" in `docs/ggj-2027/README.md` and `RESEARCH.md`.
    On 1 January 2027 every session rests and no scheduled task runs, so that the 5-hour window is free for rehearsal 2.
-4. **The owner plays** the page and answers two questions: is the borrow verb worth building on, and is it fun. The next number of the tuning is chosen after that.
-5. **The owner looks, listens and tries on a phone** by the list in the description of pull request #51, and plays the play list in `docs/knowledge/play-notes.md` with three sentences per game.
+5. **The owner plays** the page and answers two questions: is the borrow verb worth building on, and is it fun. The next number of the tuning is chosen after that.
+6. **The owner looks, listens and tries on a phone** by the list in the description of pull request #51, and plays the play list in `docs/knowledge/play-notes.md` with three sentences per game.
 
 ## Usage, measured
 
