@@ -84,6 +84,17 @@ node scripts/capture-play.mjs play <game-folder> .scratch/submission-kit/submiss
 node scripts/capture-play.mjs round <game-folder> .scratch/submission-kit/development/<game-id>/<version> .scratch/submission-kit/round.mp4 --locale <en, ja or zh-Hans> --player <module>
 ```
 
+Measured on 23 December 2026 on the practice game Same Potato, whose round takes 78 seconds, with a test licence and no agent running (automated demo QA):
+
+| Step | Minutes |
+|---|---|
+| The package, with the full check of the game and the unzipped copy played | 11.5 |
+| `npm ci` in the game's folder | 0.1 |
+| The pictures of one round | 1.6 |
+| The recording of one round | 2.1 |
+
+They make 15.3 minutes of the 20 from the frozen commit to the finished package. The game and the recording then played from a folder with no network, and one script with the keys of both players started, finished and restarted a round.
+
 | File | Made by | Holds |
 |---|---|---|
 | `<game-id>-<version>-build.zip` | `scripts/package-submission.sh`, through `scripts/export-development.sh` | The development export, with `index.html` and `third-party-notices.txt` at the top of the zip. The second file names the packages that Vite finds in the bundle, with their licences; `phaser-parts-licenses.txt` for the code inside Phaser's own file and `vite-LICENSE.txt` stand beside it. The packaging stops when `third-party-notices.txt` is missing. |
