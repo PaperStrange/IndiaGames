@@ -14,7 +14,7 @@ The readings hold the work of every session of the account. The 5-hour window wa
 | Pick, branch, scaffold, names, push | 01:38 | 01:38:50 | 1 | lead | | |
 | Full check of the fresh scaffold: failed in its last suite (F-16) | 01:38:50 | 01:42:03 | 3.2 | lead | 74% | 52% |
 | `DESIGN.md` from the pitch and the check | 01:42 | 01:43:20 | 1 | `game-designer` on `sonnet` (51,377) | 75% | 52% |
-| Waiting for the reset of the window | 01:43 | 03:30 | 107, lost to the usage limit | | | |
+| Waiting for the reset of the window | 01:43 | 03:33 | 110, lost to the usage limit | | 85% at 01:53, 0% at 03:32 | 54% |
 
 Each named role started by name so far: `game-designer`, `game-master`.
 
