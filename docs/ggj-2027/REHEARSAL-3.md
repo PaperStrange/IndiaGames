@@ -40,7 +40,7 @@ One jam hour becomes 30 minutes. The night takes eight of the 24 hours, and the 
 
 ## The two forms of showing the game
 
-**The demo is the main form.** The booth is the second form, for people who play before and after.
+**The demo is the main form.** The owner's site gives its awards after demos on a large screen before a room, on its last day. The booth is the second form, for people who play before and after.
 
 | | Demo | Booth |
 |---|---|---|
