@@ -113,77 +113,70 @@ async function checkLayouts(browser, { look, size, lang }) {
   const scales = new Map();
   let layoutCount = 0;
 
-  const open = async (viewport) => {
-    const context = await browser.newContext({ viewport, reducedMotion: 'reduce', hasTouch: true });
-    const page = await context.newPage();
-    const place = `${size}, ${lang}, ${describeViewport(viewport)}`;
-    await watch(page, `${look} ${place}`);
-    // 布局来自对象的位置，与像素无关，所以画面只画第一步
-    const stepper = await openStepped(page, builtFileUrl('dist', { look, size, lang, seed: 1 }), Infinity);
-    const keepProblems = (layout, screen) => {
-      assert.ok(layout.items.length > 0, `${look} ${place}, ${screen}: the screen has texts`);
-      layoutCount += 1;
-      scales.set(describeViewport(viewport), layout.scale);
-      for (const problem of findProblems(layout, size, lang)) {
-        const key = `${screen}: ${problem.pair}`;
-        if (problem.depth > (problems.get(key)?.depth ?? 0)) problems.set(key, { ...problem, screen: `${screen}, ${place}` });
-      }
-    };
-    // 音量的那一行也在里面：按下音量键之后它显示片刻
-    const visit = async (sceneKey, screen) => {
-      await page.keyboard.press('Equal');
-      keepProblems(await stepAndReadLayout(page, sceneKey, 1), screen);
-    };
-    return { context, page, stepper, keepProblems, visit };
+  // 打开一个页面比读完一局的教学更久，所以全部画面在一个页面里读：每一局从标题画面开始，读完之后回到标题画面
+  const [mainViewport, ...otherViewports] = VIEWPORTS[size];
+  const context = await browser.newContext({ viewport: mainViewport, reducedMotion: 'reduce', hasTouch: true });
+  const page = await context.newPage();
+  await watch(page, `${look} ${size}, ${lang}`);
+  // 布局来自对象的位置，与像素无关，所以画面只画第一步
+  const stepper = await openStepped(page, builtFileUrl('dist', { look, size, lang, seed: 1 }), Infinity);
+
+  const keepProblems = (layout, screen) => {
+    const viewport = describeViewport(page.viewportSize());
+    const place = `${size}, ${lang}, ${viewport}`;
+    assert.ok(layout.items.length > 0, `${look} ${place}, ${screen}: the screen has texts`);
+    layoutCount += 1;
+    scales.set(viewport, layout.scale);
+    for (const problem of findProblems(layout, size, lang)) {
+      const key = `${screen}: ${problem.pair}`;
+      if (problem.depth > (problems.get(key)?.depth ?? 0)) problems.set(key, { ...problem, screen: `${screen}, ${place}` });
+    }
   };
 
-  // 一局刚刚开始，一项接一项地读出全部教学：每个玩家做到了一项，他的那一行就换成下一项。way 是开始这一局的方式
-  const readLessons = async (page, keepProblems, mode, way) => {
+  // 音量的那一行也在里面：按下音量键之后它显示片刻
+  const visit = async (sceneKey, screen) => {
+    await page.keyboard.press('Equal');
+    keepProblems(await stepAndReadLayout(page, sceneKey, 1), screen);
+  };
+
+  // 一局刚刚开始，一项接一项地读出全部教学：每个玩家做到了一项，他的那一行就换成下一项。way 是开始这一局的方式。读完之后回到标题画面
+  const readLessons = async (mode, way) => {
     for (const { id } of LESSONS) {
       keepProblems(await stepAndReadLayout(page, 'play', 0), `the lesson "${id}", started by ${way}, ${mode}`);
       await page.evaluate(([playerCount, lessonId]) => {
         for (let index = 0; index < playerCount; index += 1) window.learnLesson(index, lessonId);
       }, [MODE_PLAYER_COUNTS[mode], id]);
     }
+    await page.keyboard.press('KeyP');
+    await stepper.waitForScene('pause');
+    await page.keyboard.press('KeyT');
+    await stepper.waitForScene('title');
   };
 
-  const [mainViewport, ...otherViewports] = VIEWPORTS[size];
-
-  // 打开 mode 的每一个画面，由键盘操作。标题画面在第一个 mode 里全部读出
-  const readScreens = async (mode) => {
-    const { context, page, stepper, keepProblems, visit } = await open(mainViewport);
+  await visitTitles(page, visit);
+  for (const mode of OFFERED_MODES) {
     const stepAndKeep = async (count) => {
       const layout = await stepAndReadLayout(page, 'play', count);
       if (layout !== null) keepProblems(layout, `during a round, ${mode}`);
     };
-    if (mode === OFFERED_MODES[0]) await visitTitles(page, visit);
     await visitRound(page, stepper, mode, visit, () => playToEnd(page, stepAndKeep, { mode, stepsPerDecision: STEPS_PER_READING }));
     await visitEndings(page, stepper, mode, visit);
     await startAnotherRound(page, stepper, mode);
-    await readLessons(page, keepProblems, mode, 'keys');
-    await context.close();
-  };
-
-  // 用 way 开始 mode 的一局，读出写着这种控件的名称的教学
-  const readLessonsStartedBy = async (way, mode) => {
-    const { context, page, stepper, keepProblems } = await open(mainViewport);
-    await chooseMode(page, mode);
+    await readLessons(mode, 'keys');
+    // 用 way 开始的一局的教学写着这种控件的名称
     const playerCount = MODE_PLAYER_COUNTS[mode];
-    for (let index = 0; index < playerCount; index += 1) await WAYS_TO_START[way](page, index, playerCount);
-    await stepper.waitForScene('play');
-    await readLessons(page, keepProblems, mode, way);
-    await context.close();
-  };
-
-  for (const mode of OFFERED_MODES) {
-    await readScreens(mode);
-    for (const way of Object.keys(WAYS_TO_START)) await readLessonsStartedBy(way, mode);
+    for (const [way, press] of Object.entries(WAYS_TO_START)) {
+      await chooseMode(page, mode);
+      for (let index = 0; index < playerCount; index += 1) await press(page, index, playerCount);
+      await stepper.waitForScene('play');
+      await readLessons(mode, way);
+    }
   }
   for (const viewport of otherViewports) {
-    const { context, page, visit } = await open(viewport);
+    await page.setViewportSize(viewport);
     await visitTitles(page, visit);
-    await context.close();
   }
+  await context.close();
   return { problems: [...problems.values()], layoutCount, scales };
 }
 
