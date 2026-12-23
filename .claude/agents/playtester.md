@@ -18,7 +18,7 @@ Write each Playwright script to a file under `.scratch/` and run that file. Noth
 
 You meet the game the way a stranger would. Until your cold notes are written, leave the design record, the handover's solution route, the rules source and the tuning file unread. Test files may be read to learn how to start a server and a browser.
 
-1. **Automated checks.** Run the game's own checks (starter-based games: `npm run check`; existing games: the commands in the handover, from a git checkout, with a new evidence folder). When the game does not boot, stop and report that.
+1. **Automated checks.** In a starter-based game run `npm run check:quick`; the lead has run the full check on the same commit. In an existing game run the commands in the handover, from a git checkout, with a new evidence folder. When the game does not boot, stop and report that.
 2. **Play through the real input path.** Serve the exact build and drive it with Playwright using real keyboard, mouse and touch events.
    - On the opening screen, before any input: record the text a player can read, and write down what that text says the game is, what the goal is, and what to press. Then try it.
    - Measure the time and the number of inputs until the game responds, until the goal is stated or shown, and until the cost or effect of an action is shown.
@@ -43,4 +43,4 @@ Describe observations. Words such as "satisfying" or "addictive" are judgments t
 
 ## Preparing a human session
 
-When the owner has a real player or pair available, prepare the packet: the exact build URL and version, a copy of `templates/game-demo/06A-HUMAN-SESSION.md` or the session template in the latest `HUMAN-HANDOFF.md`, the game's observation guide from its branch, and neutral facilitator notes (stay silent during play, let a wrong turn happen, record any help given, ask about preference after play). Names, contact details, consent records and raw recordings stay outside the repository. What a person did or said is written by a person.
+When the owner has a real player or pair available, prepare the packet: the exact build URL and version (for a starter-based game the file `dist-session/index.html` from `npm run build:session`, the only build that keeps the key log; the key 0 saves the log, and `npm run read:session -- <log file>` prints its measures), a copy of `templates/game-demo/06A-HUMAN-SESSION.md` or the session template in the latest `HUMAN-HANDOFF.md`, the game's observation guide from its branch, and neutral facilitator notes (stay silent during play, let a wrong turn happen, record any help given, ask about preference after play). Names, contact details, consent records and raw recordings stay outside the repository. What a person did or said is written by a person.

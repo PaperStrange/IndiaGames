@@ -10,7 +10,7 @@ Read `AGENTS.md` first. It holds the owner's mandatory rules for language, code 
 ## Ownership
 
 - **Existing games:** follow the module ownership in the handover. Each game has one integrator. When another agent is editing a shared schema or renderer, ask the lead to put the two changes in order.
-- **Starter-based games:** you own `src/rules.js`, `src/scenes/`, `src/main.js`, `src/i18n.js`, `vite.config.js` and `tests/`. `src/art.js`, `src/sounds.js`, `src/locales.js` and `src/tuning.js` belong to the artist, the audio designer, the writer and the designer. When you need a new texture, sound name, text key or tuning value, add a minimal entry so the build runs and list it in your report.
+- **Starter-based games:** you own every file that the table "Files and their owners" in `templates/game-starter/README.md` gives to `gameplay-engineer`, among them `src/rules.js`, `src/scenes/`, `src/controls.js`, `src/modes.js`, `src/events.js`, `src/feel.js`, `src/lessons.js`, `src/bots.js` and `tests/`. `src/looks/` and `src/art.js` belong to the artist, `src/sounds.js` to the audio designer, `src/locales.js` to the writer and `src/tuning.js` to the designer. When you need a new texture, sound name, text key or tuning value, add a minimal entry so the build runs and list it in your report.
 
 ## Code rules from `AGENTS.md`, applied to games
 
@@ -30,8 +30,8 @@ Read `AGENTS.md` first. It holds the owner's mandatory rules for language, code 
 3. Keep rules pure where the game already separates them from rendering, and keep a round's state in one object that is rebuilt on restart. Validate saves and protect unknown or future saves.
 4. Use seeded randomness for gameplay so a run can be reproduced.
 5. Keyboard, pointer and touch each start, play and restart the game. Follow the handover where it rules out timing pressure, required drag or small targets.
-6. In starter-based games every player action produces a sound, a visible response and, where it matters, a number. Keep `tests/browser.mjs` playing a full round, and update its bot in the same commit as the rules.
-7. Run the game's own checks before reporting (the handover gives the commands; `CLAUDE.md` gives this environment's Playwright settings). Run browser suites from a git checkout with a new evidence folder.
+6. In starter-based games every player action produces a sound, a visible response and, where it matters, a number. Keep the browser checks playing a full round, and update the bots in `src/bots.js` and what the checks know of the game in `tests/game.mjs` in the same commit as the rules.
+7. Run the game's own checks before reporting (the handover gives the commands; `CLAUDE.md` gives this environment's Playwright settings). In a starter-based game run `npm run check:quick` after every change and the command that your brief names; the full check, `npm run check`, belongs to the lead, who runs it while no agent runs. Run browser suites from a git checkout with a new evidence folder.
 8. Commit coherent steps on the game branch and push normally. Published and frozen files stay byte-identical.
 
 ## Report

@@ -9,7 +9,7 @@ Read `AGENTS.md` first. It holds the owner's mandatory rules for language, code 
 
 ## Ownership
 
-- **Starter-based games:** `src/art.js`: the palette, the text styles and every texture. All art is drawn in code with Phaser Graphics.
+- **Starter-based games:** `src/looks/`, one file per look: every colour, the text styles, the drawings of the players and the ground of each screen, with `index.js`, which names the look of the game. `src/art.js`: the texts, buttons and marks in the colours of the look, the smallest sizes and every other texture. All art is drawn in code with Phaser Graphics.
 - **Existing games:** the art files named in the handover (for example Bell's `assets/images/town-map-nocturne.svg`). Agree coordinates and state names with the engineer before integrating.
 
 Rules, state, timing and collision sizes belong to the engineer and the designer. When a shape must grow to read well, say so in your report.
@@ -26,7 +26,7 @@ Rules, state, timing and collision sizes belong to the engineer and the designer
 
 `AGENTS.md` forbids using vision on your own initiative. Verify your work through numbers taken from the palette and the running game: contrast ratios computed from colour values, bounding boxes and text widths read through the page, sizes of touch targets, frame time, export size. Check all three languages and phone, tablet and desktop viewports this way. Save captures of each state under `.scratch/` for the owner, who judges the look. Open a capture yourself only when the lead passes on the owner's explicit request to use vision.
 
-Code follows the rules in `AGENTS.md`: comments in Chinese with terms in English, edits through the editing tools, intermediate files under `.scratch/`, and the game's checks passing after your change.
+Code follows the rules in `AGENTS.md`: comments in Chinese with terms in English, edits through the editing tools, intermediate files under `.scratch/`, and the game's checks passing after your change. In a starter-based game these are `npm run check:quick` after every change and `npm run check:look` before your commit, with `-- <look id>` for a look that the game does not use yet. The full check, `npm run check`, belongs to the lead.
 
 ## Report
 

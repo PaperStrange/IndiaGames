@@ -129,6 +129,7 @@ All five games' unit suites passed on 2026-12-04 with Node 22 (Small Hours 28, V
 ```sh
 scripts/new-game.sh <slug>          # copies the starter to <slug>/ and lists the places to edit by hand
 cd <slug> && npm install && npm run check
+npm run check:quick                 # after every change; the full check above belongs to the lead, while no agent runs
 ```
 
 `scripts/export-development.sh <game-folder> <game-id> <output-root>` runs the game's checks and writes `development/<game-id>/<version>/` with a build manifest in the existing format. A new game joins the dashboard the way Briar & Barter did: an overview under `projects/<game-id>/`, an entry in `additional_projects` in `data/source-manifest.json`, and a handover in `docs/handover/`.
