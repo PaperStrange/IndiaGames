@@ -93,14 +93,17 @@ export function directionKeys(keys, { x, y }) {
   return codes;
 }
 
-// 每个玩家由 bots 里自己的 bot 用按键操作，直到 isDone() 返回 true，最多 seconds 秒的游戏时间。返回每个玩家按动作键的次数
-export async function playUntil(page, step, { label, isDone, seconds, bots = BOTS }) {
+// 每个玩家由 bots 里自己的 bot 用按键操作，直到 isDone() 返回 true，最多 seconds 秒的游戏时间。
+// 每次决定之前执行 observe(round)，round 是这一刻的 describeRound。
+// 返回 { acts, steps }：每个玩家按动作键的次数，以及推进了多少步
+export async function playUntil(page, step, { label, isDone, seconds, bots = BOTS, observe = () => {} }) {
   const hold = createKeyHolder(page);
   const acts = CHECKED_KEYS.map(() => 0);
-  let roundSteps = 0;
+  let steps = 0;
   while (!(await isDone())) {
-    assert.ok(roundSteps <= seconds * 60, `${label} within ${seconds} seconds of the game`);
+    assert.ok(steps <= seconds * 60, `${label} within ${seconds} seconds of the game`);
     const round = await readRound(page);
+    observe(round);
     const wanted = new Set();
     for (const [index, keys] of CHECKED_KEYS.entries()) {
       const decision = bots[index](round, index);
@@ -112,12 +115,14 @@ export async function playUntil(page, step, { label, isDone, seconds, bots = BOT
     }
     await hold(wanted);
     await step(STEPS_PER_DECISION);
-    roundSteps += STEPS_PER_DECISION;
+    steps += STEPS_PER_DECISION;
   }
   await hold(new Set());
-  return acts;
+  return { acts, steps };
 }
 
-// 与 playUntil 相同，直到这一局结束
-export const playToEnd = (page, step) =>
-  playUntil(page, step, { label: 'the round ends', isDone: () => isSceneActive(page, 'over'), seconds: TUNING.roundSeconds + 2 });
+// 直到这一局结束。返回每个玩家按动作键的次数
+export async function playToEnd(page, step) {
+  const { acts } = await playUntil(page, step, { label: 'the round ends', isDone: () => isSceneActive(page, 'over'), seconds: TUNING.roundSeconds + 2 });
+  return acts;
+}

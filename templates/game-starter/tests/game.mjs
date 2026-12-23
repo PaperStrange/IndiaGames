@@ -62,8 +62,35 @@ export const BOTS = [collectMotes, huntShades];
 export const COLLECTING_BOT = collectMotes;
 export const LOSING_BOT = walkIntoShades;
 
+// rounds-browser.mjs 用这些 bot 玩许多局。一组里按玩家编号写出 bot 的名称，只有一个玩家时用第一个。
+// PLAYING_PAIRS 里的每个 bot 都想得分，所以检查从这些局里读出领先者的改变；OTHER_PAIRS 只用来看一局怎样结束
+export const ROUND_BOTS = { collector: collectMotes, hunter: huntShades, loser: walkIntoShades, idler: () => ({ x: 0, y: 0, act: false }) };
+export const PLAYING_PAIRS = [
+  ['collector', 'hunter'],
+  ['hunter', 'collector'],
+  ['collector', 'collector'],
+  ['hunter', 'hunter'],
+];
+export const OTHER_PAIRS = [
+  ['idler', 'collector'],
+  ['idler', 'idler'],
+  ['loser', 'hunter'],
+  ['loser', 'loser'],
+];
+
 // 演示的第一件事（见 describeDemo 的 firstAct）发生的那一刻，两个玩家之间的距离不超过这么多 world 像素
 export const FIRST_ACT_REACH_WORLD_PIXELS = 160;
+
+// before 与 now 是一局里相邻的两个时刻（见 describeRound）。
+// isActBetweenPlayers：两个玩家之间的事在它们之间发生。在这个游戏里，它是一个玩家在另一个玩家旁边撞碎一个 shade。
+// nameGain：玩家 index 因为什么得分，写成输出里的文字
+const hasSmashed = (before, now, index) => now.players[index].smashCount > before.players[index].smashCount;
+export function isActBetweenPlayers(before, now) {
+  const [first, second] = now.players;
+  const areTogether = first.isIn && second.isIn && Math.hypot(first.x - second.x, first.y - second.y) <= FIRST_ACT_REACH_WORLD_PIXELS;
+  return areTogether && now.players.some((player, index) => hasSmashed(before, now, index));
+}
+export const nameGain = (before, now, index) => (hasSmashed(before, now, index) ? 'a smash' : 'a mote');
 
 // src/sounds.js 里 SOUNDS 的名称。LOUD_SOUNDS 必须明显比音乐大；PLAYER_SOUNDS 属于一个玩家，两个玩家的声音高低不同
 export const LOUD_SOUNDS = ['smash', 'hurt', 'over'];
@@ -84,7 +111,7 @@ export const describeTally = ({ collected, smashed }) => `motes ${collected}, sh
 //     x, y             位置
 //     isIn             还在场上
 //     canAct           动作键现在有作用；isActing 动作正在进行；actCount 动作发生过的次数
-//     lives, score     生命与得分；gainCount 得分的次数
+//     lives, score     生命与得分；gainCount 走到 GOAL 上面得分的次数；smashCount 撞碎 shade 的次数，只有这个文件使用它
 //     learned          做到了的教学（LESSONS 里的 id）
 //     texture, scale   玩家的图形；isShown 看得见；isTouchable 能碰到别的对象
 //     refusal          动作被拒绝时的标记：{ shows, x, y, scale }
@@ -113,6 +140,7 @@ function describeRound() {
         lives: player.lives,
         score: player.score,
         gainCount: player.collected,
+        smashCount: player.smashed,
         learned: [...(player.collected > 0 ? ['gather'] : []), ...(player.smashed > 0 ? ['smash'] : [])],
         texture: sprite.texture.key,
         scale: sprite.scaleX,

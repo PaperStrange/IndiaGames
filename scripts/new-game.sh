@@ -42,19 +42,24 @@ Edit these by hand:
   $slug/DESIGN.md         the design record
   $slug/README.md         it describes the starter and its sample game; rewrite it for this game
   $slug/src/rules.js      the rules, with their unit test tests/rules.test.mjs
-  $slug/src/tuning.js     every tuning number
+  $slug/src/tuning.js     every tuning number; demo.seed picks the round that the bots play behind the title
   $slug/src/scenes/play-scene.js
                           the round: what is on the field, and what the players do to it
   $slug/src/scenes/title-scene.js
                           a sentence that explains the game stays inside the __SESSION_BUILD__ condition
+  $slug/src/scenes/demo-scene.js
+                          the demo behind the title, played by DEMO_BOTS of src/bots.js; change it together with the round
+  $slug/src/scenes/*.js   LAYOUTS of the title, the pause and the result: usual, and large for a room that watches
   $slug/src/lessons.js    what each player is taught during a round, in which order
   $slug/src/events.js     what happens in the game, each event with its sound and its effects
   $slug/src/sounds.js     every instrument and sound, and the sound that belongs to each player
   $slug/src/looks/        one file per look; index.js names the look of the game
   $slug/src/art.js        the textures of the things on the field, in the colours of the look
   $slug/src/bots.js       how a bot plays each player, with its unit test tests/bots.test.mjs; change it together with the rules
-  $slug/tests/game.mjs    the keys, the names, the textures and the sounds of this game, how the browser checks read a round, the bot of each player;
-                          change it together with the rules
+  $slug/tests/game.mjs    the keys, the names, the textures and the sounds of this game, how the browser checks read a round and the demo,
+                          the bot of each player, the act between the players; change it together with the rules
+  $slug/tests/room-texts.mjs
+                          which texts the room reads on a large screen
   $slug/tests/browser.mjs remove the parts that check what this game does not have, such as a refused action or a player who is out
 
 Then:
@@ -63,6 +68,12 @@ After every change:
   npm run check:quick
 After every change to a look:
   npm run check:look      measures the texts, the players, the other figures and the signs on every screen; -- <look id> measures another look
+After a change to a screen or a text:
+  npm run check:layout    reads the place and the size of every text in both text sizes
+After a change to the rules or the bots:
+  npm run play:rounds     prints when the players meet and when the lead last changes, round by round
+Before a booth or a stage:
+  npm run check:stage     the demo, the ways back to the title, full screen; dist/index.html is the file, ?size=large the text size for a stage
 For people who play while somebody watches:
   npm run build:session   writes dist-session/index.html, which opens by double click; the key 0 saves the log
 NEXT

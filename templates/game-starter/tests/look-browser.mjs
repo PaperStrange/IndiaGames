@@ -3,7 +3,8 @@
 // 通过说明：读到的每一项都在 look-measures.mjs 的 FLOORS 以内。一局里从文字下面经过的图形不计在内。
 // 它证明不了一个 look 好看，也代替不了人在投影前面看。文字的位置与大小由 layout-browser.mjs 检查。
 // 用法：node tests/look-browser.mjs [--stray-light 0.1] [look 的 id ...]，没有写 id 时检查游戏使用的 look。
-// --stray-light 是房间里的光照在投影画面上的亮度，1 是画面里白色的亮度，没有写的时候是 0。
+// --stray-light 是房间里的光照在投影画面上的亮度，1 是画面里白色的亮度，没有写的时候是 0。大于 0 的时候，
+// 全部文字使用 FLOORS 的 textContrast：在 0.1 的光照下，黑色与白色之间的对比度也只有 7.67。
 // 每个 look 的全部问题一起打印出来，有问题的时候以错误结束。
 import assert from 'node:assert/strict';
 import { parseArgs } from 'node:util';
@@ -29,6 +30,7 @@ const { values: options, positionals } = parseArgs({ options: { 'stray-light': {
 const lookIds = positionals.length > 0 ? positionals : [GAME_LOOK_ID];
 const strayLight = Number(options['stray-light']);
 assert.ok(strayLight >= 0 && strayLight < 1, `--stray-light is a share of white from 0 to 1, got "${options['stray-light']}"`);
+const ROOM_FLOOR = strayLight === 0 ? FLOORS.roomTextContrast : FLOORS.textContrast;
 // 画面上全部图标的 texture，两个玩家时玩家的标记也在里面
 const signTextures = [...SIGN_TEXTURES, ...(CHECKED_KEYS.length > 1 ? PLAYER_TEXTURES.map(({ usual }) => usual) : [])];
 
@@ -215,7 +217,7 @@ async function measureOverlaps(page) {
 }
 
 // 一个 look 量到的全部数值：
-//   texts     每一项是 { place, words, contrast, floor }，floor 是这段文字的对比度的下限
+//   texts     每一项是 { place, words, contrast, isForAudience }，isForAudience 是文字的尺寸为 large 时观众要读的文字
 //   players   players[index] 是一个 Map，从 texture 的 key 到量到的最低对比度
 //   marks     marks[index] 是画在这个玩家上面的标记，与 players 的每一项形状相同
 //   things    场地上其余的图形，signs 停在画面上的图标，都与 players 的每一项形状相同
@@ -233,8 +235,8 @@ async function measureLook(browser, look) {
     const found = await readTexts(page, sceneKey);
     assert.ok(found.length > 0, `${place}: the screen has texts`);
     for (const { words, box, shown, recoloured } of found) {
-      const floor = size === 'large' && isForRoom(words, lang) ? FLOORS.roomTextContrast : FLOORS.textContrast;
-      texts.push({ place, words: words.replaceAll('\n', ' / '), contrast: measureText(shown, recoloured, box, strayLight), floor });
+      const isForAudience = size === 'large' && isForRoom(words, lang);
+      texts.push({ place, words: words.replaceAll('\n', ' / '), contrast: measureText(shown, recoloured, box, strayLight), isForAudience });
     }
   };
 
@@ -346,21 +348,25 @@ function report(look, { texts, players, marks, things, signs, overlaps }) {
   for (const { place, words } of unread) print(false, `look ${look}: "${words}" does not show (${place})`);
   const read = texts.filter(({ contrast }) => contrast !== null).toSorted((first, second) => first.contrast - second.contrast);
   assert.ok(read.length > 0, `look ${look}: texts are read`);
-  const low = read.filter(({ contrast, floor }) => contrast < floor);
+  const floorOf = ({ isForAudience }) => (isForAudience ? ROOM_FLOOR : FLOORS.textContrast);
+  const low = read.filter((text) => text.contrast < floorOf(text));
+  // 时间与得分这样的文字只有数字不同，它们算作同一段文字
   const seen = new Set();
-  for (const { place, words, contrast, floor } of low) {
-    if (seen.has(words)) continue;
-    seen.add(words);
-    print(false, `look ${look}: "${words}" has ${contrast.toFixed(2)} to 1 against its ground, below ${floor} (${place})`);
+  for (const text of low) {
+    const { place, words, contrast } = text;
+    const wording = words.replaceAll(/\d+/g, '0');
+    if (seen.has(wording)) continue;
+    seen.add(wording);
+    print(false, `look ${look}: "${words}" has ${contrast.toFixed(2)} to 1 against its ground, below ${floorOf(text)} (${place})`);
   }
   if (low.length === 0) {
-    const describeLowest = (floor) => {
-      const { place, words, contrast } = read.find((text) => text.floor === floor);
+    const describeLowest = (isChosen) => {
+      const { place, words, contrast } = read.find(isChosen);
       return `${contrast.toFixed(2)} to 1 ("${words}", ${place})`;
     };
     print(
       true,
-      `look ${look}: ${read.length} texts read, the lowest contrast is ${describeLowest(FLOORS.textContrast)}, and of the texts for the room ${describeLowest(FLOORS.roomTextContrast)}`,
+      `look ${look}: ${read.length} texts read, the lowest contrast is ${describeLowest(() => true)}, and of the texts for the room ${describeLowest(({ isForAudience }) => isForAudience)}`,
     );
   }
 
