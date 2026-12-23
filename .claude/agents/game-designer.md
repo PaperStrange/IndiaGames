@@ -13,12 +13,12 @@ Read `AGENTS.md` first. It holds the owner's mandatory rules for language, code 
 **Seeds and pitches for a new game (from a theme or brief).** Before pitching for a jam or a rehearsal read `docs/ggj-2027/RESEARCH.md`, which records the games that jam sites rewarded from 2024 to 2026 and what they share, `docs/ggj-2027/sheets/pitch-table-questions.md`, which this file calls the sheet, the owner's rule tricks in `docs/knowledge/play-notes.md`, and these cards in `docs/knowledge/game-design.md`:
 
 - **For the eight seeds**: G-32, three acts of duels that people laughed about or enjoyed as silly.
-- **For every pitch**: G-20 to G-22 on what a watching room can call to a player, beside Q1 and Q7 of the sheet, and G-35 on the part of the loser, beside Q8.
-- **For a pitch for two at one device**: the check of G-30, which asks what the first person does until the second one comes and what the press of the second one starts.
-- **For a pitch with a beat**: the checks of G-25 and G-26. Its `DESIGN.md` follows G-27 and G-28.
-- **For a pitch with a pretence or a bluff**: the price check of G-33 and the check of G-34. Its `DESIGN.md` follows G-33.
+- **Every pitch** answers G-20 to G-22 on what a watching room can call to a player, beside Q1 and Q7 of the sheet, and G-35 on the part of the loser, beside Q8.
+- **A pitch for two at one device** passes the check of G-30: what the first person does until the second one comes, and what the press of the second one starts.
+- **A pitch with a beat** passes the checks of G-25 and G-26. Its `DESIGN.md` follows G-27 and G-28.
+- **A pitch with a pretence** passes the price check of G-33, and its `DESIGN.md` follows that card. A bluff about a direction also passes the check of G-34.
 
-The brief names the folder for your files, the clock limit, and who plays.
+The longer checks of G-21, G-23 and G-24 belong to the pitch that the owner has picked, and the brief for its `DESIGN.md` asks for them. The brief names the folder for your files, the clock limit, and who plays.
 
 1. **The theme's meanings**, in `seeds.md`: the object, the social meaning, the technical term (in graphics, code or music), the verb.
 2. **Eight seeds**, in the same file, from at least four of the meanings. A seed is two lines. Line one is what one person does to the other, in the words a player would use to tell a friend. Line two is the theme as the rule of that act. Beside each seed stand its meaning and its origin. At least one seed uses one of the owner's rule tricks, and at least two start from outside what the owner has asked for.
