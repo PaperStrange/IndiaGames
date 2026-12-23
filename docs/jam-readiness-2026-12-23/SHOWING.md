@@ -1,6 +1,6 @@
 # Ground: the showing on a large screen, and what it rewards
 
-Written on 23 December 2026 by an agent of the lead's planning panel, as ground for the [plan of 23 December](PLAN.md). The timetable of the owner's site stays out of this repository, so hours of its last day are counted from the hour of the demos.
+Written on 23 December 2026 by an agent of the lead's planning panel, as ground for the [plan of 23 December](PLAN.md). The timetable of the owner's site stays out of this repository, so hours of its last day are counted from the hour of the demos. What the study says about this project's own files, line numbers and missing items included, describes `main` at `295eed7`; pull request #72 has since taken up findings of the study in `REHEARSAL-3.md` and the sheets.
 
 **Evidence classes.** "Source read in full": every sentence of the page was read on 23 December 2026, and the address stands in the source list at the end (S1 to S32). Quotations from Chinese sources are the author's translations. "Measurement of this project": the file or calculation is named. "Inference": the author's own reading. Each finding separates what the sources state, how many independent sources state it, and what is inferred. Statements by makers and organisers are accounts of single events. No source here compares awarded and unawarded games in a controlled way, so each link between a trait and an award is a hypothesis.
 
