@@ -86,4 +86,4 @@ The owner says this to one person at a time, or to the room when the site asks w
 | 简体中文（草稿） | 你好！我在做一个双人小游戏，人只有我一个，代码由 AI 智能体来写。我很希望游戏里有真人创作的东西：一张标题画面的图，或者三十秒的音乐。作品的权利还是你的，你的名字会写在游戏里。你愿意吗？ |
 | 日本語（下書き） | こんにちは。二人用の小さなゲームを作っています。人間は私一人で、コードはAIエージェントが書いています。タイトル画面の絵を一枚か、三十秒の音楽を、ぜひ人の手で作ってもらえたらと思っています。権利はあなたのもので、お名前はゲームの中に載せます。いかがですか。 |
 
-After a yes, write down on the same evening: the name as it shall appear, what the person makes, by which hour, that they made it themselves and whether a tool with AI took part, and the licence they give for the game. The item goes into "Credits and tools" of `DESIGN.md` before it enters the build, and the statement of AI use names it. It arrives before the feature freeze at hour 36, and the game is complete without it.
+After a yes, write down on the same evening: the name as it shall appear, what the person makes, by which hour, that they made it themselves and whether a tool with AI took part, and the licence they give for the game. The item goes into "Credits and tools" of `DESIGN.md` before it enters the build, and the statement of AI use names it. It arrives before the feature freeze, and the game is complete without it.

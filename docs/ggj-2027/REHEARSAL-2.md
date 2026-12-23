@@ -32,7 +32,7 @@ The hours count from the start of the day, and the owner names the start through
 
 | Clock | Hour | What happens | What exists at its end | The owner |
 |---|---|---|---|---|
-| 09:00 | 0:00 | The draw. `/jam-kickoff` with the theme: meanings, three pitches inside the five limits, the table questions, the game master's check. | Three pitches with their answers | Draws, types the theme: 5 minutes |
+| 09:00 | 0:00 | The draw. `/jam-kickoff` with the theme: meanings, eight seeds, three pitches inside the five limits with the numbers and the table questions, one check for each pitch, one repair, the second verdict. | Eight seeds, and three pitches with their numbers, their answers and the second verdict | Draws, types the theme: 5 minutes |
 | 09:45 | 0:45 | The pick. Branch, scaffold from the starter of the day, the round for two in plain shapes. | One sentence, one verb, one twist. The full check passes in the new folder. | Picks with `1`, `2` or `3`, and names the pitch ranked next: 10 minutes |
 | 12:00 | 3:00 | **Gate 4.** The owner plays a full round, start to restart, working both players' keys. "Worth building on?" | A yes, on a build that passes the full check. This build is the earliest standby build of the day. | 15 minutes |
 | 12:15 | 3:15 | **Gate 1.** The call to visitor 3: the sentence, said back, then the clip. Directly afterwards the look: the owner sees the game in both prepared looks and answers with a digit. | The answers in exact words. One look, or plain shapes. The accepted words for the theme. | Calls, picks the look, writes the accepted words on the session sheet and sends them to the lead: 15 minutes |
@@ -66,7 +66,7 @@ The five limits, the three numbers, the eight questions and the two checks of th
 
 ### Usage and checks
 
-- 13 briefs: designer, game master, engineer, producer, four of the wave, the cold play, up to four repairs. Eight of them start in the opening five hours. Six are planned at 7 percentage points of the 5-hour window each. The designer's pitches and the game master's check with the tables of Q5 each run a model of their own and are planned at 7 to 30 points: 30 is an upper bound from the practice day of 23 December 2026, with the work of other sessions inside the reading. The designer, the game master, the engineer and the producer come before the wave and take 28 to 74 points together. The window opens five hours before the wave, so its reset comes as the wave starts, and the four rows of the wave take 28 points of the new window. The plan is that no other session runs on 2 January; that day then measures both briefs. Above a reading of 75%, or once a weekly figure has reached its stop value, no agent starts.
+- 17 briefs: six of the pitch step (the designer, three game masters with one pitch each, the designer's repair, a further game master for the second verdict), engineer, producer, four of the wave, the cold play, up to four repairs. Twelve of them start in the opening five hours. The designer's seeds and pitches are planned at 7 to 30 percentage points of the 5-hour window, every other brief at 7. In the trial of the pitch step on 23 December 2026 the window went from 19% to 39% with the designer's brief and from 39% to 45% with the check of one pitch, with the work of every other session inside these readings; 30 is an upper bound from the practice day of the same date. The eight briefs before the wave take 56 to 79 points together. The last two of them, the engineer and the producer, start at a reading of 65% at most. The window opens five hours before the wave, so its reset comes as the wave starts, and the four rows of the wave take 28 points of the new window. The plan is that no other session runs on 2 January; that day then measures each brief alone. Above a reading of 75%, or once a weekly figure has reached its stop value, no agent starts.
 - An agent of the wave runs the quick check. The full check belongs to the lead and runs while no agent runs.
 
 ## Drawing the theme
@@ -113,7 +113,7 @@ Agents run hours 0 to 7 once in a clone whose pushes stay on one machine. Placeh
 
 | Row of the day | Minutes planned | Minutes measured | Minutes lost, by cause |
 |---|---|---|---|
-| Draw to three pitches | 45 | 7, for the game master's check of one pitch; the draw and the three pitches are unmeasured | none |
+| Draw to three pitches | 45 | 7, for the game master's check of one pitch; 13, for the designer's eight seeds and three pitches in the trial of 23 December on the theme "Ritual"; the draw, the repair and the second verdict are unmeasured | none |
 | Pick to a full round that passes the full check | 135 | 43 | 14: failed checks 9, places of the starter looked up 5 |
 | Clip and the files for the call | 15 | 1, once `capture-play.mjs` could start a game for two (pull request #64) | none inside the minute |
 | The wave, integrated | 135 | 47: the wave card 1.5, the four rows 28, the joined game 17 | 9 for the joined game: its full check found the volume line on the title of the new look, and ran again after the repair. Inside the rows, while the others worked: 13, 9.5, 5 and 5, by a browser check that read too late on a busy machine, by command limits and by outlines of the hands that were too alike. Under 1 for a general agent in the place of `producer`. |
