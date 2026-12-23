@@ -31,4 +31,13 @@ for (const { name, plans } of PAIRS) {
     console.log(`  ${position === 0 ? 'first ' : 'second'} per round: ${COUNTED.map((key) => `${key} ${(sum[key] / seedCount).toFixed(1)}`).join(', ')}`);
   }
 }
+
+// 这一行不交换两侧：左边是玩家 1，右边是玩家 2，和两个人坐下时一样
+const seatWins = [0, 0];
+for (let seed = 1; seed <= seedCount; seed += 1) {
+  const [left, right] = playRound([act, act], seed).round.players;
+  if (left.score !== right.score) seatWins[left.score > right.score ? 0 : 1] += 1;
+}
+const seatPercent = (count) => ((100 * count) / seedCount).toFixed(1);
+console.log(`Act against Act, sides as seated, ${seedCount} seeds: left wins ${seatPercent(seatWins[0])}, right wins ${seatPercent(seatWins[1])}, ties ${seatPercent(seedCount - seatWins[0] - seatWins[1])}`);
 console.log(`${((performance.now() - startedAt) / 1000).toFixed(1)} s`);

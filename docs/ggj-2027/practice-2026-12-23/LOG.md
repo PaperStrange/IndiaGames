@@ -26,7 +26,11 @@ The readings hold the work of every session of the account. The 5-hour window wa
 | Repair of the layout by the lead, with two more full checks that failed at the next place | 04:43 | 04:56 | 13, lost to F-25 | lead | 53% | 61% |
 | Full check of the repaired game, `2573f40`: passed | 04:56 | 05:01 | 4.8 | lead | 54% | 62% |
 | Cold play, three rounds, five findings | 05:01 | 05:09 | 7.4 | `playtester` on `sonnet` (83,805) | | |
-| The findings tried, one repair (the lesson follows day and night), full check: passed | 05:09 | 05:15 | 6 | lead | | |
+| The findings tried, one repair (the lesson follows day and night), full check: passed | 05:09 | 05:15 | 6 | lead | 58% | 62% |
+| Night list | 15:36 | 15:37 | 0.7 | `producer` on `sonnet` (74,809) | 18% | 75% |
+| Night item 1, three plans in the bot table; full check: passed | 15:37 | 15:44 | 6.3, of these 4.7 the check | `gameplay-engineer` on `sonnet` (112,315) | 28% | 76% |
+| Night item 2, two tests of dawn; full check: passed | 15:44 | 15:49 | 5.2, of these 4.5 the check | `gameplay-engineer` on `sonnet` (96,844) | | |
+| Night item 3, the two seats; full check: passed | 15:49 | 15:56 | 7.2, of these 5.4 the check | `gameplay-engineer` on `sonnet` (82,586) | 34% | 77% |
 
 Each named role started by name so far: `game-designer`, `game-master`, `gameplay-engineer`, `art-director`, `producer`, `game-artist`, `audio-designer`, `playtester`.
 
@@ -40,6 +44,18 @@ Each named role started by name so far: `game-designer`, `game-master`, `gamepla
 | The language is lost after a reload; no way back to the title | True, a property of the starter (`FINDINGS.md`, F-28) |
 
 The agent named two departures from its brief: Playwright kept its browser files under `/tmp`, and it stopped its own program by a name pattern.
+
+## Listening list for the owner
+
+No person has heard the game. After each point stands what to change in `lovely-neighbours/src/sounds.js`.
+
+1. Start a round: a neat plucked tune with clothes-peg clicks. Too loud: the volumes of `day`.
+2. Dusk: a falling "uh-oh", then a tiptoeing bass. Boomy: the bass volume of `night`.
+3. Dawn: a rising greeting, and the day's tune returns. Abrupt: `MUSIC_FADE_SECONDS`.
+4. Hang, then snatch: a tidy rise, then two tiptoes and a grab. Harsh: the volumes of `PLAYER_VOICES`.
+5. Catch a thief: a drum and a rising "gotcha". Too loud: `thump.volume.value`.
+6. Dawn with many socks: an even ticking. Busy: a higher `COUNT_MINIMUM_GAP_SECONDS`.
+7. Ten minutes of play. Tiring: `MUSIC.bpm` or the volumes of `tune`.
 
 ## Gate 4, a placeholder
 

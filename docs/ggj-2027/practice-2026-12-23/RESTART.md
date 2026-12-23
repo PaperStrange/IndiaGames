@@ -21,6 +21,7 @@ For a reader who has nothing else. Evidence class of everything here: automated 
 - The plain round, built and checked by `gameplay-engineer`.
 - Wave 1: the look `slant` by `game-artist`, the sounds by `audio-designer`, the joined game repaired and checked by the lead. The result stands in `lovely-neighbours/WAVES.md`.
 - One cold play by `playtester`; its findings and what came of each stand in `LOG.md`. The one defect is repaired and the full check passes.
+- The night: three items, all done. The record stands in `lovely-neighbours/WAVES.md`, "Morning record".
 
 ## Open
 
@@ -30,10 +31,9 @@ For a reader who has nothing else. Evidence class of everything here: automated 
 
 ## Next steps, in this order
 
-1. `/jam-night` with three items; `producer` writes the night list.
-2. `/jam-ship` as far as an export under `.scratch/` and `scripts/package-submission.sh`. Nothing is published.
-3. The unzipped file played from its file address by real keys. A fresh clone that passes the full check.
-4. The table of minutes and readings in `LOG.md` and `lovely-neighbours/FINDINGS.md` go to the lead. Both are kept current after each step.
+1. `/jam-ship` as far as an export under `.scratch/` and `scripts/package-submission.sh`: words by `writer-localizer`, review by `independent-reviewer`, package by `release-integrator`. Nothing is published.
+2. The unzipped file played from its file address by real keys. A fresh clone that passes the full check.
+3. The table of minutes and readings in `LOG.md` and `lovely-neighbours/FINDINGS.md` go to the lead. Both are kept current after each step.
 
 The name, city, address and timetable of the owner's site and the kind of its screens stand in no file.
 
