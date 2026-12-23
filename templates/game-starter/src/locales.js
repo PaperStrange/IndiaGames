@@ -34,7 +34,7 @@ export const resources = {
       keySpace: 'Space',
       keyEnter: 'Enter',
       fingerSteer: 'Hold a finger',
-      fingerDash: 'Quick tap',
+      fingerDash: 'Tap',
       padSteer: 'Stick',
       padDash: 'Button A',
       score: 'Score {{score}}',
