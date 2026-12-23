@@ -23,17 +23,27 @@ export const GOAL = 'mote';
 // 一次动作开始之后，这么多秒的游戏时间里不能再动作
 export const ACT_COOLDOWN_SECONDS = TUNING.dash.cooldownSeconds;
 
-// 每个玩家平时、动作冷却中与减少动态效果时动作中的 texture，按玩家编号排列
+// 一局开始之后，这么多秒的游戏时间里动作键还没有作用。动作键一开始就有作用的游戏写 0
+export const OPENING_SECONDS = TUNING.opening.safeSeconds;
+
+// 一局开始之后，最多这么多秒的游戏时间里出现结算画面：一局的时钟，再加上结束时的停顿。时钟走完之后还有别的内容的游戏把它也算进来
+export const LONGEST_ROUND_SECONDS = TUNING.roundSeconds + 1;
+
+// 一局能够结束的全部原因，也是结算画面的标题在 locales.js 里的 key
+export const END_REASONS = ['timeUp', 'caught'];
+
+// 每个玩家平时、动作还不能用（一局刚刚开始时与冷却中）与减少动态效果时动作中的 texture，按玩家编号排列
 export const PLAYER_TEXTURES = [
   { usual: 'player', cooling: 'player-cooling', acting: 'player-dash' },
   { usual: 'player-two', cooling: 'player-two-cooling', acting: 'player-two-dash' },
 ];
 
-// 画在玩家上面的标记的 texture，没有标记的游戏写 []。玩家在动作冷却中再按一次动作键时，被拒绝的标记显示出来
+// 画在玩家上面的标记的 texture，没有标记的游戏写 []。动作还不能用的时候按下动作键，被拒绝的标记显示出来
 export const MARK_TEXTURES = ['refused'];
 
-// 场地上其余图形的 texture
-export const THING_TEXTURES = ['mote', 'shade', 'burst'];
+// 场地上其余图形的 texture。FIELD_TEXTURES 是玩家什么也不做时也会出现的图形，burst 只在一个事件之后短暂出现
+export const FIELD_TEXTURES = ['mote', 'shade'];
+export const THING_TEXTURES = [...FIELD_TEXTURES, 'burst'];
 
 // 停在画面上的图标的 texture：生命值、静音控件的两个状态、结算画面停留时间里的圆点。两个玩家时，每个玩家平时的 texture 也是图标
 export const SIGN_TEXTURES = ['heart', 'sound-on', 'sound-off', 'wait-dot'];
@@ -76,7 +86,7 @@ export const describeTally = ({ collected, smashed }) => `motes ${collected}, sh
 //   players  按玩家编号排列，每一项是
 //     x, y             位置
 //     isIn             还在场上
-//     canAct           动作键现在有作用；isActing 动作正在进行；actCount 动作发生过的次数
+//     canAct           动作键现在有作用，动作一直有作用的游戏写 true；isActing 动作正在进行；actCount 动作发生过的次数
 //     lives, score     生命与得分；gainCount 得分的次数
 //     learned          做到了的教学（LESSONS 里的 id）
 //     texture, scale   玩家的图形；isShown 看得见；isTouchable 能碰到别的对象
@@ -87,7 +97,7 @@ export const describeTally = ({ collected, smashed }) => `motes ${collected}, sh
 function describeRound() {
   const play = window.game.scene.getScene('play');
   const position = ({ x, y }) => ({ x, y });
-  const { mode, secondsLeft, elapsedSeconds, players } = play.state;
+  const { mode, secondsLeft, openingSecondsLeft, elapsedSeconds, players } = play.state;
   return {
     mode,
     secondsLeft,
@@ -100,7 +110,7 @@ function describeRound() {
       return {
         ...position(sprite),
         isIn: player.lives > 0,
-        canAct: player.lives > 0 && player.dashCooldownSecondsLeft === 0,
+        canAct: player.lives > 0 && openingSecondsLeft === 0 && player.dashCooldownSecondsLeft === 0,
         isActing: player.dashSecondsLeft > 0,
         actCount: player.dashes,
         lives: player.lives,
@@ -143,6 +153,16 @@ function performAct(index) {
   window.game.scene.getScene('play').dash(index);
 }
 
+// learnLesson(index, id) 让玩家 index 的教学换成下一项，与他做到教学 id 时 play scene 调用的是同一个函数
+function learnLesson(index, id) {
+  window.game.scene.getScene('play').lessons.learn(index, id);
+}
+
+// endRound(reason) 让正在进行的一局结束，与时钟走完或者全部玩家出局时 play scene 调用的是同一个函数。reason 是 END_REASONS 的一项
+function endRound(reason) {
+  window.game.scene.getScene('play').finish(reason);
+}
+
 // listFigures() 返回此刻画在场地上的 Phaser 对象，文字不在里面：
 //   players  按玩家编号排列的玩家图形，已经出局的玩家是 null
 //   marks    画在一个玩家上面的标记，每一项是 { object, player }，player 是玩家的编号
@@ -158,7 +178,7 @@ function listFigures() {
   };
 }
 
-const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, listFigures];
+const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, learnLesson, endRound, listFigures];
 
 // 在 page.goto 之前调用
 export const installGameReader = (page) => page.addInitScript(PAGE_FUNCTIONS.map((pageFunction) => `window.${pageFunction.name} = ${pageFunction};`).join('\n'));

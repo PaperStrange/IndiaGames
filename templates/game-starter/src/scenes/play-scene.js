@@ -18,6 +18,7 @@ import { addLessons } from '../lessons.js';
 import { prefersReducedMotion } from '../motion.js';
 import {
   advanceRound,
+  canDash,
   chasedPlayerIndex,
   comboMultiplier,
   createRoundState,
@@ -66,6 +67,8 @@ export class PlayScene extends Phaser.Scene {
     this.steerPointers = this.state.players.map(() => null);
     this.reducedMotion = prefersReducedMotion();
     this.updateGround = addGround(this, 'play');
+    // 音量的那一行在场地上的图形之前创建，图形从它的上面经过
+    addVolumeKeys(this);
 
     // sprite 的 x 与 y 是碰撞用的圆的圆心，图形可以比这个圆大
     const { width: figureWidth, height: figureHeight, centre } = PLAYER_FIGURE;
@@ -111,13 +114,12 @@ export class PlayScene extends Phaser.Scene {
     this.pauseControl = makeTouchTarget(addText(this, x, y, 'II', 36).setOrigin(0.5).setDepth(HUD_DEPTH));
     this.pauseControl.on('pointerup', () => this.pauseRound());
     this.muteControl = addMuteControl(this).setDepth(HUD_DEPTH);
-    addVolumeKeys(this);
   }
 
   // 一个玩家：分数与 combo 在左上角，生命值排列在静音控件的左边
   createSoloHud() {
     const scoreText = addText(this, 24, 12, '', 30).setDepth(HUD_DEPTH);
-    const comboText = addText(this, 24, 58, '', SIZES.smallestText, 'gain').setDepth(HUD_DEPTH);
+    const comboText = addText(this, 24, 70, '', SIZES.smallestText, 'gain').setDepth(HUD_DEPTH);
     const firstHeartX = CONTROL_POSITIONS.mute.x - SIZES.touchTarget / 2 - 32;
     const hearts = [];
     for (let index = 0; index < TUNING.player.lives; index += 1) {
@@ -274,11 +276,11 @@ export class PlayScene extends Phaser.Scene {
     this.showDashReadiness(index);
   }
 
-  // 冷却中的玩家只留下描边，可以再次 dash 时恢复平时的样子
+  // dash 还不能用的玩家只留下描边（一局刚刚开始时与冷却中），能够 dash 时是平时的样子
   showDashReadiness(index) {
     const sprite = this.playerSprites[index];
     const looks = PLAYER_LOOKS[index];
-    const look = this.state.players[index].dashCooldownSecondsLeft > 0 ? looks.cooling : looks.normal;
+    const look = canDash(this.state, index) ? looks.normal : looks.cooling;
     if (sprite.texture.key !== look) sprite.setTexture(look);
   }
 
@@ -308,7 +310,8 @@ export class PlayScene extends Phaser.Scene {
     if (this.state.finished) return;
     const { round, gained } = pickupMote(this.state, index, TUNING);
     this.state = round;
-    happen(this, 'pickup', { x: mote.x, y: mote.y, words: `+${gained}`, player: index, combo: round.players[index].combo });
+    const figure = this.playerSprites[index];
+    happen(this, 'pickup', { x: mote.x, y: mote.y, words: `+${gained}`, figure, player: index, combo: round.players[index].combo });
     this.lessons.learn(index, 'gather');
     mote.destroy();
     this.spawnMote();
@@ -318,16 +321,16 @@ export class PlayScene extends Phaser.Scene {
     const { round, outcome, gained } = touchShade(this.state, index, TUNING);
     if (outcome === 'none') return;
     this.state = round;
+    const sprite = this.playerSprites[index];
     if (outcome === 'smash') {
-      happen(this, 'smash', { x: shade.x, y: shade.y, words: `+${gained}`, player: index });
+      happen(this, 'smash', { x: shade.x, y: shade.y, words: `+${gained}`, figure: sprite, player: index });
       this.lessons.learn(index, 'smash');
       shade.destroy();
       return;
     }
 
-    const sprite = this.playerSprites[index];
     this.hearts[index][round.players[index].lives].setVisible(false);
-    happen(this, outcome === 'out' ? 'out' : 'hurt', { x: sprite.x, y: sprite.y, words: '-1', player: index });
+    happen(this, outcome === 'out' ? 'out' : 'hurt', { x: sprite.x, y: sprite.y, words: '-1', figure: sprite, player: index });
     shade.destroy();
     // 出局的玩家离开场地：sprite 隐藏，physics body 停用，overlap 不再发生。
     // 他的 HUD 从这一刻起变暗；最后一个玩家出局时这一局同时结束，update 不再刷新 HUD，所以在这里刷新
@@ -365,6 +368,11 @@ export class PlayScene extends Phaser.Scene {
   finishIfOver() {
     const reason = roundEndReason(this.state);
     if (this.state.finished || reason === null) return;
+    this.finish(reason);
+  }
+
+  // reason 是 roundEndReason 返回的原因，也是结算画面的标题在 locales.js 里的 key
+  finish(reason) {
     this.state = { ...this.state, finished: true };
     this.physics.pause();
     happen(this, 'over', { data: { ...roundResult(this.state, reason), inputs: this.inputs } });

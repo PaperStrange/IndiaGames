@@ -9,9 +9,10 @@
     "build:session": "vite build --mode session",
     "preview": "vite preview --host 127.0.0.1 --port 8201",
     "test": "node --test tests/*.test.mjs",
-    "test:browser": "node tests/browser.mjs && node tests/session-browser.mjs && node tests/look-browser.mjs && node tests/sound-browser.mjs",
+    "test:browser": "node tests/layout-browser.mjs && node tests/browser.mjs && node tests/session-browser.mjs && node tests/look-browser.mjs && node tests/sound-browser.mjs",
     "check": "npm test && npm run build && npm run build:session && npm run test:browser",
     "check:quick": "npm test && npm run build && node tests/quick.mjs",
+    "check:layout": "npm run build && node tests/layout-browser.mjs",
     "check:look": "npm run build && node tests/look-browser.mjs",
     "read:session": "node tests/read-session-log.mjs",
     "build:engine": "npm ci --prefix engine && npm run build --prefix engine"

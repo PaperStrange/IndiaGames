@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 import { chooseLook } from './look.js';
 import { TUNING } from './tuning.js';
 
@@ -15,7 +16,7 @@ export const PALETTE = Object.fromEntries(Object.entries(look.roles).map(([role,
 // 游戏以外的页面使用的颜色：canvas 四周的底色，与竖着拿设备时的提示文字
 export const PAGE_COLORS = { ground: look.inks[look.roles.ground], words: look.inks[look.texts.gain.ink] };
 
-// 每个玩家的 texture，按玩家编号排列：可以 dash 时的样子、dash 冷却中的样子，以及减少动态效果时 dash 的样子
+// 每个玩家的 texture，按玩家编号排列：可以 dash 时的样子、dash 还不能用时的样子，以及减少动态效果时 dash 的样子
 export const PLAYER_LOOKS = [
   { normal: 'player', cooling: 'player-cooling', dash: 'player-dash' },
   { normal: 'player-two', cooling: 'player-two-cooling', dash: 'player-two-dash' },
@@ -46,6 +47,21 @@ export function addText(scene, x, y, content, size, role = 'main') {
     padding: plate === undefined ? { top: 8, bottom: 8 } : { x: 14, y: 8 },
   };
   return scene.add.text(x, y, content, style).setAngle(angle);
+}
+
+// 让 text 的宽度不超过 widestWidth。size 是最大的字号，文字更宽的时候字号按比例变小
+export function fitWidth(text, size, widestWidth) {
+  text.setFontSize(size);
+  const paddingWidth = text.padding.left + text.padding.right;
+  const widthRatio = (widestWidth - paddingWidth) / (text.width - paddingWidth);
+  return widthRatio < 1 ? text.setFontSize(Math.floor(size * widthRatio)) : text;
+}
+
+// 游戏的名称，中心在 x 与 y，size 是最大的字号。
+// NAME_WIDTH 让居中的名称停在右上角的静音控件与它下面那一行音量的左边
+const NAME_WIDTH = 780;
+export function addGameName(scene, x, y, size, role) {
+  return fitWidth(addText(scene, x, y, t('title'), size, role).setOrigin(0.5), size, NAME_WIDTH);
 }
 
 // 可以选择的按钮，用 showChoice 显示它有没有被选中

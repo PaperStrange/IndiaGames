@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { contrast, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
+import { contrast, measureFigure, measureMark, measureText, outlineOverlap, overlapDepth } from './look-measures.mjs';
 
 const BLACK = [0, 0, 0];
 const WHITE = [255, 255, 255];
@@ -70,6 +70,29 @@ test('a mark on a figure is measured against what it covers', () => {
   near(measureMark(marked(GREY), player, box), 4.48);
   // 标记与它的玩家颜色相同，画面上看不到它
   assert.equal(measureMark(marked(WHITE), player, box), 1);
+});
+
+test('the overlap of two rectangles is the shortest way apart, tilted ones too', () => {
+  // 中心在 (x, y) 的矩形，倾斜 degrees 度，返回它的四个角
+  const rectangle = (x, y, width, height, degrees = 0) => {
+    const [cosine, sine] = [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)];
+    return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([right, down]) => {
+      const [across, along] = [(right * width) / 2, (down * height) / 2];
+      return { x: x + across * cosine - along * sine, y: y + across * sine + along * cosine };
+    });
+  };
+  const square = rectangle(0, 0, 20, 20);
+  near(overlapDepth(square, rectangle(15, 0, 20, 20)), 5);
+  near(overlapDepth(square, rectangle(12, 17, 20, 20)), 3);
+  near(overlapDepth(square, rectangle(0, 0, 4, 4)), 12);
+  assert.equal(overlapDepth(square, rectangle(20, 0, 20, 20)), 0);
+  assert.equal(overlapDepth(square, rectangle(0, 25, 20, 20)), 0);
+  // 倾斜的正方形的外框伸进 square 的一角，正方形自己没有
+  const tilted = rectangle(18, 18, 20, 20, 45);
+  assert.equal(overlapDepth(square, tilted), 0);
+  assert.equal(overlapDepth(tilted, square), 0);
+  // square 的角离中心 √200 像素，倾斜的正方形的边离它自己的中心 10 像素，两个中心相距 √450 像素
+  near(overlapDepth(square, rectangle(15, 15, 20, 20, 45)), Math.sqrt(200) + 10 - Math.sqrt(450));
 });
 
 test('the overlap of two outlines follows their shapes, whatever their place, and counts a hole as part of the figure', () => {

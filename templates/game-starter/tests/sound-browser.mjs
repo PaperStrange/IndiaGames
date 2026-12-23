@@ -5,10 +5,11 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
 import { resources } from '../src/locales.js';
+import { LOOKS } from '../src/looks/index.js';
 import { TUNING } from '../src/tuning.js';
-import { LOUD_SOUNDS, PLAYER_SOUNDS } from './game.mjs';
+import { FIELD_TEXTURES, LOUD_SOUNDS, PLAYER_SOUNDS } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
-import { startRound } from './play.mjs';
+import { startRound, stepToResult } from './play.mjs';
 
 const LOUD_ABOVE_MUSIC_DECIBELS = 6;
 const LARGEST_PLAYER_DIFFERENCE_DECIBELS = 3;
@@ -19,6 +20,8 @@ const VOLUME_STEP_DECIBELS = 3;
 const NOTICE_SECONDS = 1.5;
 // ITU-R BS.1770：一个声道里 0 dBFS、997 Hz 的正弦波是 −3.01 LKFS
 const REFERENCE_LOUDNESS = -3.01;
+// 每种语言里一个很长的游戏名称
+const LONG_NAMES = { en: 'THE LANTERN KEEPERS OF HOLLOW BAY', ja: '月あかりの入り江と小さな灯台守たち', 'zh-Hans': '月光海湾与小小灯塔守护人的漫长一夜' };
 
 const show = ({ loudness, hertz }) => `${loudness.toFixed(1)} LKFS, ${hertz.toFixed(0)} Hz`;
 
@@ -68,24 +71,80 @@ async function checkLevels(page) {
   }
 }
 
-// 音量的文字：此刻显示着的那一段，以及画面上与它重叠的其他文字
+// 音量的文字：此刻显示着的那一段。covers 是画面上与它重叠的其他文字；hides 是场地上画在它下面的图形的 texture，
+// 图形走到它的位置时会被它遮住。Phaser 按 depth 画出对象，depth 相同时按它们在 children.list 里的次序
 const readNotice = (page, sceneKey, words) =>
   page.evaluate(
     ([key, content]) => {
-      const texts = window.game.scene.getScene(key).children.list.filter((object) => object.type === 'Text' && object.visible && object.text !== '');
+      const { list } = window.game.scene.getScene(key).children;
+      const texts = list.filter((object) => object.type === 'Text' && object.visible && object.text !== '');
       const notice = texts.find((text) => text.text === content);
       if (notice === undefined) return null;
       const { left, right, top, bottom } = notice.getBounds();
       const others = texts.filter((text) => text !== notice).map((text) => ({ words: text.text, bounds: text.getBounds() }));
+      const { players, marks, others: things } = key === 'play' ? window.listFigures() : { players: [], marks: [], others: [] };
+      const figures = [...players, ...marks.map(({ object }) => object), ...things].filter((object) => object !== null);
+      const isDrawnBelow = (object) => object.depth < notice.depth || (object.depth === notice.depth && list.indexOf(object) < list.indexOf(notice));
       return {
         isInside: left >= 0 && top >= 0 && right <= window.game.scale.width && bottom <= window.game.scale.height,
         covers: others.filter(({ bounds }) => bounds.left < right && bounds.right > left && bounds.top < bottom && bounds.bottom > top).map((other) => other.words),
+        hides: figures.filter(isDrawnBelow).map((object) => object.texture.key),
       };
     },
     [sceneKey, words],
   );
 
-const volumeWords = (level) => resources.en.translation.volume.replace('{{level}}', level).replace('{{highest}}', 10);
+const volumeWords = (level, lang = 'en') => resources[lang].translation.volume.replace('{{level}}', level).replace('{{highest}}', 10);
+
+// 游戏的名称在画面上的位置：它整个在画面里，并且不碰到静音控件
+const readName = (page, sceneKey, name) =>
+  page.evaluate(
+    ([key, content]) => {
+      const scene = window.game.scene.getScene(key);
+      const text = scene.children.list.find((object) => object.type === 'Text' && object.text === content);
+      const { left, right, top, bottom } = text.getBounds();
+      const mute = scene.muteControl.getBounds();
+      return {
+        isInside: left >= 0 && top >= 0 && right <= window.game.scale.width && bottom <= window.game.scale.height,
+        touchesMute: left < mute.right && right > mute.left && top < mute.bottom && bottom > mute.top,
+        fontPixels: Number.parseFloat(text.style.fontSize),
+      };
+    },
+    [sceneKey, name],
+  );
+
+// 游戏的名称很长时，标题画面与结算画面仍然容得下它与最宽的一行音量：每种语言，每个 look。
+// 名称加在 src/locales.js 的末尾，与新游戏的作者改写 title 的结果相同
+async function checkLongNames(context, url) {
+  const sizes = [];
+  for (const { id: look } of LOOKS) {
+    for (const [lang, name] of Object.entries(LONG_NAMES)) {
+      const page = await context.newPage();
+      await watch(page, `a long name, ${look}, ${lang}`);
+      await page.route('**/src/locales.js*', async (route) => {
+        const response = await route.fetch();
+        await route.fulfill({ response, body: `${await response.text()}\nresources['${lang}'].translation.title = ${JSON.stringify(name)};\n` });
+      });
+      const stepper = await openStepped(page, `${url}?lang=${lang}&seed=1&look=${look}`);
+      const checkScreen = async (sceneKey) => {
+        for (const code of ['Equal', 'Equal']) await page.keyboard.press(code);
+        await stepper.step(2);
+        const label = `look ${look}, ${lang}, ${sceneKey} screen: "${name}"`;
+        assert.deepEqual(await readNotice(page, sceneKey, volumeWords(10, lang)), { isInside: true, covers: [], hides: [] }, `${label} stands beside the volume`);
+        const { fontPixels, ...place } = await readName(page, sceneKey, name);
+        assert.deepEqual(place, { isInside: true, touchesMute: false }, `${label} is on the screen and beside the mute control`);
+        sizes.push(fontPixels);
+      };
+      await checkScreen('title');
+      await startRound(page, stepper);
+      await stepToResult(stepper);
+      await checkScreen('over');
+      await page.close();
+    }
+  }
+  const names = Object.values(LONG_NAMES).map((name) => `"${name}"`).join(', ');
+  console.log(`ok   the names ${names} stand beside the volume and the mute control on the title and the result screen in ${LOOKS.length} looks, at ${Math.min(...sizes)} world px or more`);
+}
 
 // 用真实的按键把音量升到最高，在每个画面上降低一级，并量出声音真的变小
 async function checkVolumeKeys(page, stepper, checkAtHighest) {
@@ -94,7 +153,7 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
     await page.keyboard.press(code);
     await step(2);
     const notice = await readNotice(page, sceneKey, volumeWords(level));
-    assert.deepEqual(notice, { isInside: true, covers: [] }, `${sceneKey} screen: ${code} shows "${volumeWords(level)}" beside every other text`);
+    assert.deepEqual(notice, { isInside: true, covers: [], hides: [] }, `${sceneKey} screen: ${code} shows "${volumeWords(level)}" beside every other text and under every figure`);
   };
   const loudnessNow = async () => (await measureSounds(page, [{ name: 'choose', details: {} }])).loudness;
 
@@ -107,7 +166,15 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
 
   const screens = {
     title: async () => {},
-    play: () => startRound(page, stepper),
+    // FIELD_TEXTURES 的每一种图形都在场地上的时候才按音量键，这样它们的次序都与音量的那一行比较过
+    play: async () => {
+      await startRound(page, stepper);
+      const showsEach = (textures) => {
+        const shown = window.listFigures().others.map((object) => object.texture.key);
+        return textures.every((texture) => shown.includes(texture));
+      };
+      await stepUntil(`${FIELD_TEXTURES.join(' and ')} are on the field`, TUNING.roundSeconds, showsEach, FIELD_TEXTURES);
+    },
     pause: async () => {
       await page.keyboard.press('KeyP');
       await waitForScene('pause');
@@ -115,7 +182,7 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
     over: async () => {
       await page.keyboard.press('KeyP');
       await waitForScene('play');
-      await stepUntil('the result screen shows', TUNING.roundSeconds + 1, () => window.game.scene.isActive('over'));
+      await stepToResult(stepper);
     },
   };
   let level = 10;
@@ -126,7 +193,7 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
     const difference = highest - (await loudnessNow());
     assert.ok(Math.abs(difference - (10 - level) * VOLUME_STEP_DECIBELS) < 0.2, `${sceneKey} screen: at level ${level} a sound is ${difference.toFixed(1)} dB quieter than at level 10`);
   }
-  console.log(`ok   the keys Minus and Equal change the volume on the ${Object.keys(screens).join(', ')} screens, ${VOLUME_STEP_DECIBELS} dB for each level, and the level shows beside every other text`);
+  console.log(`ok   the keys Minus and Equal change the volume on the ${Object.keys(screens).join(', ')} screens, ${VOLUME_STEP_DECIBELS} dB for each level, and the level shows beside every other text and, during a round, under every figure`);
 
   await step(Math.ceil((NOTICE_SECONDS + 0.1) * 60));
   assert.equal(await readNotice(page, 'over', volumeWords(level)), null, 'the volume text leaves the screen');
@@ -155,6 +222,7 @@ try {
   await watch(page, 'sound');
   const stepper = await openStepped(page, `${server.resolvedUrls.local[0]}?lang=en&seed=1`);
   await checkVolumeKeys(page, stepper, () => checkLevels(page));
+  await checkLongNames(context, server.resolvedUrls.local[0]);
   console.log('\nsound checks passed: no page errors, console errors or failed requests along the way');
 } finally {
   await browser.close();

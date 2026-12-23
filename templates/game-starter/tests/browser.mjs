@@ -21,14 +21,16 @@ import {
   goalCount,
   goalsOf,
   LESSON_CONTROLS,
+  LONGEST_ROUND_SECONDS,
   LOSING_BOT,
+  OPENING_SECONDS,
   PLAYER_KEYS,
   PLAYER_TEXTURES,
   readResult,
   readRound,
 } from './game.mjs';
 import { openStepped, takeOverTime, watch, watchAudio } from './page.mjs';
-import { CHECKED_MODE, createKeyHolder, directionKeys, playToEnd, startRound } from './play.mjs';
+import { CHECKED_MODE, createKeyHolder, directionKeys, playToEnd, startRound, stepToResult, stepUntilAllCanAct } from './play.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const server = await preview({ root, preview: { host: '127.0.0.1', port: 8201 } });
@@ -194,7 +196,7 @@ function followRoundClock(label) {
   let movedAt = Date.now();
   return (round) => {
     if (round !== null) {
-      assert.ok(round.elapsedSeconds < TUNING.roundSeconds + 1, `${label}: the round ends within its time limit`);
+      assert.ok(round.elapsedSeconds < LONGEST_ROUND_SECONDS, `${label}: the round ends within its time limit`);
       if (round.secondsLeft < secondsLeft) movedAt = Date.now();
       secondsLeft = round.secondsLeft;
     }
@@ -204,9 +206,9 @@ function followRoundClock(label) {
 
 // 不操作，一步一步推进到这一局的结算画面，然后让游戏自己的循环继续
 async function stepToRoundEnd(page, label) {
-  const { stepUntil, resume } = await takeOverTime(page);
-  await stepUntil(`${label}: the result screen shows`, TUNING.roundSeconds + 1, () => window.game.scene.isActive('over'));
-  await resume();
+  const stepper = await takeOverTime(page);
+  await stepToResult(stepper, label);
+  await stepper.resume();
 }
 
 // playerIndex 从 0 开始：0 是玩家 1
@@ -218,7 +220,7 @@ const waitForActCount = (target, count, playerIndex = 0) =>
     [count, playerIndex],
   );
 
-// 上一次动作已经结束，冷却时间也已经过去
+// 上一次动作已经结束，动作键现在有作用：一局刚刚开始的那段时间与冷却时间都已经过去
 const waitForActReady = (target, playerIndex = 0) =>
   waitForGame(
     target,
@@ -701,6 +703,39 @@ function assertOutSign(frames, label) {
   }
 }
 
+// 从现在起记录一局里每一段新出现的得分与失去生命的文字，用 readWordsRecording 取回记录。每一项是 { words, covered, isInside, isBelow }：
+// covered 是文字出现的时候它的底板盖住它的玩家的图形的高度，world 像素；isInside 表示它从出现到消失都完整地在画面里；
+// isBelow 表示它出现在图形的下方。事件发生的那一刻，玩家的图形还在上一步的位置上，所以与上一步的图形比较
+const startWordsRecording = (target) =>
+  target.evaluate(() => {
+    const recording = [];
+    window.wordsRecording = recording;
+    const records = new Map();
+    let before = null;
+    window.game.events.on('poststep', () => {
+      if (!window.game.scene.isActive('play')) return;
+      const { width, height } = window.game.canvas;
+      const figures = window.listFigures().players;
+      const now = window.describeRound().players.map(({ score, lives }, index) => ({ score, lives, box: figures[index]?.getBounds() ?? null }));
+      for (const { object, kind } of window.describeEffects().effects) {
+        if (!kind.endsWith('text')) continue;
+        const { left, top, right, bottom, centerY } = object.getBounds();
+        if (!records.has(object)) {
+          const isOwner = (player, index) => (kind === 'gain text' ? now[index].score > player.score : now[index].lives < player.lives);
+          const coveredHeight = ({ box }) => Math.max(0, Math.min(bottom, box.bottom) - Math.max(top, box.top));
+          const [owner] = before.filter(isOwner).sort((one, other) => coveredHeight(one) - coveredHeight(other));
+          const record = { words: object.text, covered: coveredHeight(owner), isInside: true, isBelow: centerY > owner.box.centerY };
+          records.set(object, record);
+          recording.push(record);
+        }
+        if (left < 0 || top < 0 || right > width || bottom > height) records.get(object).isInside = false;
+      }
+      before = now;
+    });
+  });
+
+const readWordsRecording = (target) => target.evaluate(() => window.wordsRecording);
+
 // 逐帧记录每个玩家的位置，持续 milliseconds 毫秒，并且至少记录 SMALLEST_RECORDING 帧；
 // 安装完成之后返回，用 finishMotionRecording 取回记录
 const SMALLEST_RECORDING = 10;
@@ -987,6 +1022,7 @@ try {
   passed(`holding ${PLAYER_ONE_KEYS.right} moves player 1 right`);
 
   const { act } = PLAYER_ONE_KEYS;
+  await waitForActReady(page);
   await startEffectRecording(page, 'actCount', 300);
   await page.keyboard.press(act);
   const livelyFrames = await finishEffectRecording(page);
@@ -1294,6 +1330,32 @@ try {
     passed(
       `both players ${ACT} at the same moment ${keyTimes} times by ${DUO_ACT_KEYS.join(' and ')} and ${stepTimes} times inside one game step, and the round goes on each time`,
     );
+
+    // 结算画面的提示出现之后，玩家 1 按下，下一局开始；玩家 2 紧接着按下，这次按下属于新的一局。
+    // 时间由检查推进，所以玩家 2 的按下一定在 OPENING_SECONDS 以内
+    if (OPENING_SECONDS > 0) {
+      const stepper = await takeOverTime(togetherPage);
+      const { step } = stepper;
+      const readPlayers = async (name) => (await readRound(togetherPage)).players.map((player) => player[name]);
+      await stepToResult(stepper);
+      await step(Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60));
+      await togetherPage.keyboard.press(DUO_ACT_KEYS[0]);
+      await stepper.waitForScene('play');
+      await togetherPage.keyboard.press(DUO_ACT_KEYS[1]);
+      await step();
+      assert.deepEqual(await readPlayers('actCount'), [0, 0], `the second press after a result is no ${ACT}`);
+      assert.deepEqual((await readPlayers('refusal')).map(({ shows }) => shows), [false, true], 'the player who pressed second sees the mark');
+      assert.deepEqual(await readPlayers('texture'), PLAYER_TEXTURES.map(({ cooling }) => cooling), `both players show that they cannot ${ACT} yet`);
+      await stepUntilAllCanAct(stepper);
+      const openedAfter = (await readRound(togetherPage)).elapsedSeconds;
+      assert.deepEqual(await readPlayers('texture'), PLAYER_TEXTURES.map(({ usual }) => usual), 'both players look as usual once the opening is over');
+      for (const key of DUO_ACT_KEYS) await togetherPage.keyboard.press(key);
+      await step();
+      assert.deepEqual(await readPlayers('actCount'), [1, 1], `the next press of each player is a ${ACT}`);
+      passed(
+        `after a result the press of player 1 starts the next round, and a press of player 2 right after it is no ${ACT} and shows the mark; ${openedAfter.toFixed(2)} s into the round both players ${ACT}`,
+      );
+    }
     await togetherPage.close();
   }
 
@@ -1324,6 +1386,7 @@ try {
     const [afterKey] = (await readRound(frame)).players;
     const keyTravel = Math.round(afterKey.x - beforeKey.x);
     assert.ok(keyTravel > SMALLEST_TRAVEL, `${variant} frame: holding ${PLAYER_ONE_KEYS.right} moves player 1 right (moved ${keyTravel})`);
+    await waitForActReady(frame);
     await host.keyboard.press(PLAYER_ONE_KEYS.act);
     await waitForActCount(frame, afterKey.actCount + 1);
     passed(
@@ -1456,6 +1519,7 @@ try {
 
   await pressStartKeys(calmPage);
   await waitForScene(calmPage, 'play');
+  await waitForActReady(calmPage);
   await startEffectRecording(calmPage, 'actCount', 450);
   await calmPage.keyboard.press(PLAYER_ONE_KEYS.act);
   const actFrames = await finishEffectRecording(calmPage);
@@ -1511,6 +1575,7 @@ try {
     await calmDuoPage.keyboard.press(DUO_ACT_KEYS[1]);
     await waitForScene(calmDuoPage, 'play');
     await startOutRecording(calmDuoPage);
+    for (const index of [0, 1]) await waitForActReady(calmDuoPage, index);
     const [playerOne, playerTwo] = (await readRound(calmDuoPage)).players;
     assert.equal(playerTwo.texture, PLAYER_TEXTURES[1].usual, 'player 2 has its own texture');
     assert.notEqual(playerTwo.texture, playerOne.texture, 'the two players look different');
@@ -1603,13 +1668,16 @@ try {
   await waitForScene(touchPage, 'play');
   passed(`${DEFAULT_IS_SOLO ? 'a tap starts' : 'a tap on each side starts'} a round`);
 
+  // 每个玩家的动作键都有作用之后才点按静音控件、按住手指，这样它们误触发的动作会留在 actCount 里。
+  // 两个玩家时静音控件在玩家 2 的那一半，所以比较的是全部玩家
+  const readActCounts = async () => (await readRound(touchPage)).players.map((player) => player.actCount);
   await waitForMuteTexture(touchPage, 'play', 'sound-off');
-  const beforeMuteTap = await readRound(touchPage);
+  for (const index of (await readActCounts()).keys()) await waitForActReady(touchPage, index);
+  const actCountsBeforeMute = await readActCounts();
   const playMute = await readControlCenter(touchPage, 'play', 'muteControl');
   await tap(playMute.x, playMute.y);
   await waitForMuteTexture(touchPage, 'play', 'sound-on');
-  const afterMuteTap = await readRound(touchPage);
-  assert.equal(afterMuteTap.players[0].actCount, beforeMuteTap.players[0].actCount, `a tap on the mute control does not ${ACT}`);
+  assert.deepEqual(await readActCounts(), actCountsBeforeMute, `a tap on the mute control does not ${ACT}`);
   passed('a tap on the mute control turns the sound off on the title screen and back on during play');
 
   const [beforeSteer] = (await readRound(touchPage)).players;
@@ -1620,9 +1688,10 @@ try {
   await waitForTravel(touchPage, 'a held finger', beforeSteer.x, steerPlace.side);
   const [afterSteer] = (await readRound(touchPage)).players;
   assert.ok((afterSteer.x - beforeSteer.x) * steerPlace.side > SMALLEST_TRAVEL, 'a held finger steers player 1 toward it');
-  assert.equal(afterSteer.actCount, beforeSteer.actCount, `a held finger does not ${ACT}`);
+  assert.deepEqual(await readActCounts(), actCountsBeforeMute, `a held finger does not ${ACT}`);
   passed(`a held finger steers without a ${ACT}`);
 
+  await waitForActReady(touchPage);
   await fingers('touchStart', [steerFinger, { x: 200, y: 500, id: 2 }]);
   await waitForActCount(touchPage, afterSteer.actCount + 1);
   await fingers('touchEnd', []);
@@ -1695,7 +1764,8 @@ try {
       `${MODE_CHOICE_OFFERED ? 'a tap on a mode button chooses that mode without starting, ' : ''}a tap on one half alone starts no round for two, and a tap on each half starts it`,
     );
 
-    // 两根手指同时按下：左半边的一根在玩家 1 的左边，右半边的一根在玩家 2 的右边
+    // 动作键有作用之后，两根手指同时按下：左半边的一根在玩家 1 的左边，右半边的一根在玩家 2 的右边
+    for (const index of [0, 1]) await waitForActReady(duoTouchPage, index);
     const beforeTwoFingers = (await readRound(duoTouchPage)).players;
     const leftFinger = { x: 80, y: beforeTwoFingers[0].y, id: 1 };
     const rightFinger = { x: WORLD.width - 80, y: beforeTwoFingers[1].y, id: 2 };
@@ -1712,6 +1782,7 @@ try {
     passed(`two fingers held at once steer both players: player 1 ${leftTravel} world px left, player 2 ${rightTravel} world px right`);
 
     // 两根手指还按着，右半边再按下一根手指：只有玩家 2 动作
+    for (const index of [0, 1]) await waitForActReady(duoTouchPage, index);
     await duoTouch.fingers('touchStart', [leftFinger, rightFinger, { x: WORLD.width * 0.75, y: WORLD.height * 0.8, id: 3 }]);
     await waitForActCount(duoTouchPage, 1, 1);
     await duoTouch.fingers('touchEnd', []);
@@ -1789,15 +1860,20 @@ try {
     `on a touch phone held upright (390x844) the turn hint shows as page text (${turnSummaries.join(', ')}) and the round pauses; at 844x390 the hint is gone and the round continues`,
   );
 
-  // ---------- 桌面：由检查推进的一局，每一步都画出来与只计算不画，结果相同 ----------
+  // ---------- 桌面：由检查推进的一局，每一步都画出来与只计算不画，结果相同。得分的文字出现在玩家的图形旁边 ----------
+  // 动作让图形变大或者变小的那一刻，图形的边缘可以移动这么多 world 像素
+  const FIGURE_CHANGE_WORLD_PIXELS = 4;
   const steppedResults = [];
+  const steppedWords = [];
   for (const stepsPerDrawing of [1, Infinity]) {
     const steppedPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     await watch(steppedPage, `one step in ${stepsPerDrawing} drawn`);
     const stepper = await openStepped(steppedPage, `${baseUrl}?seed=1&lang=en`, stepsPerDrawing);
     await startRound(steppedPage, stepper);
+    await startWordsRecording(steppedPage);
     await playToEnd(steppedPage, stepper.step);
     steppedResults.push(await readResult(steppedPage));
+    steppedWords.push(...(await readWordsRecording(steppedPage)));
     await steppedPage.close();
   }
   const [drawnResult, computedResult] = steppedResults;
@@ -1805,6 +1881,13 @@ try {
   passed(
     `seed 1 with ${CHECKED_MODE} ends the same with every step drawn and with none drawn: ${drawnResult.players.map((player) => player.score).join(' and ')} (${drawnResult.reason})`,
   );
+  assert.ok(steppedWords.length > 0, 'the stepped rounds show words beside a player');
+  for (const { words, covered, isInside } of steppedWords) {
+    assert.ok(covered <= FIGURE_CHANGE_WORLD_PIXELS, `"${words}" leaves the figure of its player in view (${covered.toFixed(1)} world px of the figure are covered)`);
+    assert.ok(isInside, `"${words}" stays inside the screen`);
+  }
+  const belowCount = steppedWords.filter(({ isBelow }) => isBelow).length;
+  passed(`in two stepped rounds ${steppedWords.length} gains and losses appear beside the figure of their player and stay inside the screen, ${belowCount} of them below it`);
 
   console.log('\nbrowser checks passed: no page errors, console errors or failed requests along the way');
 } finally {
