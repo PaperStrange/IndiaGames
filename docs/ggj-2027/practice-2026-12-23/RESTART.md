@@ -22,6 +22,8 @@ For a reader who has nothing else. Evidence class of everything here: automated 
 - Wave 1: the look `slant` by `game-artist`, the sounds by `audio-designer`, the joined game repaired and checked by the lead. The result stands in `lovely-neighbours/WAVES.md`.
 - One cold play by `playtester`; its findings and what came of each stand in `LOG.md`. The one defect is repaired and the full check passes.
 - The night: three items, all done. The record stands in `lovely-neighbours/WAVES.md`, "Morning record".
+- The package of `374c444`: words, independent review, two zips, pictures, clip and the filled sheet, under `.scratch/submission-kit/` (outside git; `LOG.md`, "The package", says how to make it again). The unzipped file plays from its file address, and a fresh clone passes the full check.
+- The table of the day beside the first practice run stands in `LOG.md`, the findings F-1 to F-32 in `lovely-neighbours/FINDINGS.md`, the listening list in `LOG.md`.
 
 ## Open
 
@@ -31,9 +33,11 @@ For a reader who has nothing else. Evidence class of everything here: automated 
 
 ## Next steps, in this order
 
-1. The package, by `release-integrator`: `scripts/package-submission.sh ./lovely-neighbours lovely-neighbours .scratch/submission-kit`, then the captures and the filled sheet. The words (`SUBMISSION.md`, `AI-STATEMENT.md`) are written, and `independent-reviewer` read `fc6ec47` as ready. Nothing is published.
-2. The unzipped file played from its file address by real keys. A fresh clone that passes the full check.
-3. The table of minutes and readings in `LOG.md` and `lovely-neighbours/FINDINGS.md` go to the lead. Both are kept current after each step.
+1. 27 December, a new session with this note alone: check out the branch, `npm install` in `lovely-neighbours/`, run the full check, open `dist/index.html`. It notes what this note left out and how many minutes passed until the check was green.
+2. The owner plays two rounds with a second person, names afterwards what the key did, hears the seven points of the listening list and decides the cut proposal.
+3. 28 to 30 December: the second pitch drill on Roots, Waves, and Lost and Found, on the brief that arrives on 27 December. Nobody writes a pitch for these three before it.
+
+The game takes no further change on this branch unless the lead or the owner asks for one.
 
 The name, city, address and timetable of the owner's site and the kind of its screens stand in no file.
 

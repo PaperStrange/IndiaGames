@@ -35,8 +35,31 @@ The readings hold the work of every session of the account. The 5-hour window wa
 | Package: independent review of `cb8d0bb`: not ready, two findings that block | 15:59 | 16:02 | 3.5 | `independent-reviewer` (147,518) | 44% | 78% |
 | Package: repair of the finger held into a pause, texts and tests; full check: passed | 16:03 | 16:08 | 5, of these 3.8 the check | lead | 46% | 79% |
 | Package: review of the repair, `fc6ec47`: ready | 16:08 | 16:09 | 1.1 | `independent-reviewer`, resumed | 47% | 79% |
+| Package: export with its full check, two zips, 29 pictures and a cover, clip, sheet | 16:09 | 16:20 | 10.7, of these 7.7 the export | `release-integrator`, build tier (126,984) | 55% | 80% |
+| The unzipped file played from its file address: a full round and a restart by real keys, no request to the network | 16:20 | 16:22 | 1.4 | lead | | |
+| Fresh clone of the pushed branch at `374c444`, full check: passed | 16:22 | 16:26 | 4.3 | lead | | |
 
-Each named role started by name so far: `game-designer`, `game-master`, `gameplay-engineer`, `art-director`, `producer`, `game-artist`, `audio-designer`, `playtester`, `writer-localizer`, `independent-reviewer`.
+Eleven of the twelve named roles started by name: `game-designer`, `game-master`, `gameplay-engineer`, `art-director`, `producer`, `game-artist`, `audio-designer`, `playtester`, `writer-localizer`, `independent-reviewer`, `release-integrator`. No step of the day calls for `market-scout`; it was not started.
+
+## The day beside the first practice run
+
+Planned minutes and the first run: `docs/ggj-2027/REHEARSAL-2.md` on `main`. Its night and its package were not run.
+
+| Step | Planned | First run, 22 December | This day | Lost on this day, by cause |
+|---|---|---|---|---|
+| Draw to three checked pitches | 45 | 7, one pitch checked | 41 | none |
+| Pick to a full round that passes the full check | 135 | 43 | 151; 41 without the wait | 110 usage window; 8 repeated browser runs; 3 a scaffold that failed its check (F-16) |
+| Clip | 15 | 1 | 3, with the look reader on two looks | none |
+| Look direction and one wave, integrated | 135 | 47, four rows | 47, two rows | 9 look runs inside a row (F-24); 17 overlapping texts in the joined game (F-25) |
+| Cold play and repairs | 75 | 63 | 13 | none |
+| Night of three items | no plan | not run | 21 | 9, full checks after items that leave the game file as it is (F-29) |
+| Words, review, package, file played, fresh clone | 15 for the file and its log | 1 for the file and its log | 29 | 5, the finger held into a pause (F-31) |
+
+Usage: the week went from 43% to 80% between 00:56 and 16:20, with the work of every other session in it.
+
+## The package
+
+It stands outside git, in `.scratch/submission-kit/submission/lovely-neighbours-0.1.0/`, and is lost with the machine. `scripts/package-submission.sh ./lovely-neighbours lovely-neighbours <new output root>` makes it again. `index.html` came out the same from the review's build, the export and the fresh clone: SHA-256 `845d1f524e3b8028f8ea794aa88a7e4700c44d776ac47c0c814afa3a96bb9098`.
 
 ## The cold play's findings, each tried by the lead
 
