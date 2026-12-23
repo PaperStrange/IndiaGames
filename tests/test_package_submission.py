@@ -104,6 +104,24 @@ class PackageSubmissionTest(unittest.TestCase):
         manifest = json.loads((self.submission_folder / f"{PACKAGE_NAME}.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["source_commit"], self.git("rev-parse", "HEAD"))
 
+    def test_the_source_leaves_out_the_records_of_the_team(self):
+        records = (
+            "DESIGN.md", "WAVES.md", "FINDINGS.md", "RESTART.md", "CHECKPOINT.md", "SUBMISSION.md",
+            "check.log", "evidence/quick.log", "evidence/session-2027-01-02T17-10-00-000Z.json",
+        )
+        kept = {"README.md": "How to run the game.\n", "page/design.md": "A file of the game.\n"}
+        for name, text in {**dict.fromkeys(records, "Working record.\n"), **kept}.items():
+            path = self.game_folder / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        self.commit("Add the records of the team")
+        result = self.package()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        source = read_zip(self.submission_folder / f"{PACKAGE_NAME}-source.zip")
+        self.assertEqual(
+            sorted(source), sorted(f"{PACKAGE_NAME}-source/{name}" for name in SOURCE_FILES | kept)
+        )
+
     def test_the_checksums_match_the_files(self):
         self.assertEqual(self.package().returncode, 0)
         lines = (self.submission_folder / "SHA256SUMS").read_text(encoding="utf-8").splitlines()

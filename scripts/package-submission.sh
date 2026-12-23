@@ -2,7 +2,7 @@
 # 为 jam 的上传准备文件：先调用 export-development.sh 得到 development export，再打包。
 # 写出 <output-root>/submission/<game-id>-<version>/，里面有：
 #   <game-id>-<version>-build.zip      export 的全部文件，index.html 与 third-party-notices.txt 在 zip 的最上层
-#   <game-id>-<version>-source.zip     游戏目录在 HEAD 中的文件，包括必需的 LICENSE
+#   <game-id>-<version>-source.zip     游戏目录在 HEAD 中的文件，包括必需的 LICENSE，不包括团队的工作记录（team_records）
 #   <game-id>-<version>.json           export 的 build manifest
 #   SHA256SUMS                         以上三个文件的 sha256
 # 用法: scripts/package-submission.sh <game-folder> <game-id> <output-root>
@@ -15,6 +15,10 @@ source_folder="${1:?$usage}"
 game_id="${2:?$usage}"
 mkdir -p "${3:?$usage}"
 output_root="$(cd "$3" && pwd)"
+
+# 团队的工作记录：里面可以有 owner 的话、测试的结果和没有完成的计划，所以 source archive 不带它们。
+# 每一项是 git pathspec，相对于游戏目录；"*" 也匹配子目录里的文件。session-<时间>.json 是 src/session-log.js 保存的记录
+team_records=(DESIGN.md WAVES.md FINDINGS.md RESTART.md CHECKPOINT.md SUBMISSION.md '*.log' '*session-20*.json')
 
 version="$(git -C "$source_folder" show HEAD:./package.json | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")"
 source_commit="$(git -C "$source_folder" rev-parse HEAD)"
@@ -54,7 +58,7 @@ trap 'rm -rf "$work_folder"' EXIT
 chmod 755 "$work_folder"
 (cd "$export_folder" && zip -q -X -r "$work_folder/$package_name-build.zip" .)
 git -C "$source_folder" archive --format=zip --prefix="$package_name-source/" \
-  --output="$work_folder/$package_name-source.zip" "$source_commit"
+  --output="$work_folder/$package_name-source.zip" "$source_commit" -- . "${team_records[@]/#/:(exclude)}"
 cp "$output_root/$package_name.json" "$work_folder/"
 (cd "$work_folder" && sha256sum "$package_name-build.zip" "$package_name-source.zip" "$package_name.json" > SHA256SUMS)
 mv "$work_folder" "$submission_folder"

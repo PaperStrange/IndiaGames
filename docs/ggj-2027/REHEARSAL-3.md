@@ -86,7 +86,7 @@ node scripts/capture-play.mjs play <game-folder> .scratch/submission-kit/submiss
 | File | Made by | Holds |
 |---|---|---|
 | `<game-id>-<version>-build.zip` | `scripts/package-submission.sh`, through `scripts/export-development.sh` | The development export, with `index.html` and `third-party-notices.txt` at the top of the zip. The second file names the packages that Vite finds in the bundle, with their licences; `phaser-parts-licenses.txt` for the code inside Phaser's own file and `vite-LICENSE.txt` stand beside it. The packaging stops when `third-party-notices.txt` is missing. |
-| `<game-id>-<version>-source.zip` | the same | The game's folder at the source commit |
+| `<game-id>-<version>-source.zip` | the same | The game's folder at the source commit, without the team's working records: `DESIGN.md`, `WAVES.md`, `FINDINGS.md`, `RESTART.md`, `CHECKPOINT.md`, `SUBMISSION.md`, logs and saved session logs. The list stands in the script. |
 | `<game-id>-<version>.json`, `SHA256SUMS` | the same | The build manifest and the hashes of the three files |
 | `captures/` | `scripts/capture-play.mjs` | Pictures of one round played by a script on the unzipped build, `cover.png`, and `captures.json` with where they come from |
 | `round.mp4` | The lead | The title, one whole round and the result screen of the packaged build, with the sound of the game. It replaces a demo that fails on the stage (`sheets/booth-setup.md`) and stays outside the upload. |

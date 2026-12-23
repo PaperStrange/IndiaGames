@@ -116,6 +116,8 @@ A voter from elsewhere or a juror at home opens the link without the owner besid
 - [ ] Every other third-party item (picture, sound, font, text) has a source and a licence in "Credits and tools" of `DESIGN.md`.
 - [ ] The play link shows the version on this sheet, a full round has been played there, and the list "One person alone at the play link" is ticked.
 - [ ] No bracket is left in the texts.
+- [ ] The owner's remarks and the words of visitors stand in no file of the source zip, comments in the code included. The script leaves out `DESIGN.md`, `WAVES.md` and the other working records; the team reads the list of the remaining files once.
+- [ ] Each third-party item is named with its source and licence in "Credits" of the form and in the game's `README.md`, because `DESIGN.md` stays out of the source zip.
 - [ ] The statement of AI use matches what was done.
 - [ ] The names of people appear only as those people agreed.
 
