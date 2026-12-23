@@ -9,7 +9,7 @@ Input: a game (slug or name) and what the owner wants published: a **jam submiss
 
 You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. Before the first launch, take the usage reading ("The reading" in `docs/ggj-2027/SWARM.md`).
 
-At a jam the routine runs twice on the last stretch, at the hours of "The last day, counted back from the demos" in `docs/ggj-2027/PLAYBOOK.md`. On the evening of day two, steps 1 to 7 make a version that could be submitted. After the last change, steps 4 to 7 run on its commit under a new version number, and step 8 follows. When that version fails a check, the version of the evening is the entry.
+At a jam the routine runs twice on the last stretch, at the hours of "The last day, counted back from the demos" in `docs/ggj-2027/PLAYBOOK.md`. On the evening of day two, steps 1 to 7 make a version that could be submitted. The commit of the last change also raises the version in `package.json`, because an export refuses a version that exists. Steps 4 to 7 run on that commit, and step 8 follows. When that version fails a check, the version of the evening is the entry.
 
 1. **Freeze.** Feature work ends here. Confirm with the owner which items are cut, from the cut proposals in the game's `WAVES.md` where the game has one.
 2. **Final cold play.** Run `/playtest <game>`. Repair reproduced defects and anything that goes wrong in the opening thirty seconds.
@@ -26,7 +26,7 @@ At a jam the routine runs twice on the last stretch, at the hours of "The last d
    - `docs/ggj-2027/sheets/booth-setup.md`, whose section "The large screen" the owner ticks;
    - the demo page of `docs/ggj-2027/sheets/gates-5-and-6.md`, with the act of one player against the other written in from the answer to Q2 of the pitch.
 
-   The owner writes the words of the card, puts the title screen on the large screen with its sound, does the demo once alone with a clock, and shows the game: the call for the players, the one sentence, one round, the name of the game. After the closing word the owner asks two people of the audience the two questions of the demo page and writes their answers down, and the result of gate 5 goes into the "Gates" table of `DESIGN.md`. The routine ends when the owner has told you that the demo is over.
+   The owner writes the words of the card, puts the title screen on the large screen with its sound, does the demo once alone with a clock, and shows the game: the call for the players, the one sentence, one round, the name of the game. After the closing word the owner asks two people who met the game for the first time in this demo the two questions of the demo page and writes their answers down, and the result of gate 5 goes into the "Gates" table of `DESIGN.md`. The routine ends when the owner has told you that the demo is over.
 
 After a rehearsal, ask the owner for five lines of lessons, record them in the "Lessons" section of the game's `DESIGN.md`, and carry what applies into `templates/game-starter/`, `docs/ggj-2027/PLAYBOOK.md`, `docs/ggj-2027/SWARM.md` and the agent definitions.
 

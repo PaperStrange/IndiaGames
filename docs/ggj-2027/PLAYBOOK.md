@@ -68,11 +68,12 @@ The right column of both tables is the exit test of a row and names what exists 
 | D−20 to D−16 | Defects, the opening thirty seconds, title, end screen, credits, three languages complete. Then `/jam-ship` on this state. | **A version that could be submitted**: the build zip, whose unzipped copy has played a full round, the source zip, the captures, the submission sheet, the statement of AI use, and the play link that serves this version |
 | D−16 to D−8 | The owner sleeps. `/jam-night`: repairs of defects that a test reproduces, checks, a cold play. | The morning record in `WAVES.md`. The version of the evening is unchanged. |
 | D−8 to D−4 | The owner reads the morning record and plays the build. The one sentence is tested on two people ([`REHEARSAL-3.md`](REHEARSAL-3.md), "The card of the demo"). | The list of the last repairs, each one step for one agent, and the card of the demo in the owner's words |
-| D−4 to D−2 | The last repairs. **The last change is committed two hours before the demos.** | The commit of the last change, on which `npm run check` has passed |
+| D−4 to D−2 | The last repairs. **The last change is committed two hours before the demos.** | The commit of the last change, with a new version number in `package.json`, on which `npm run check` has passed |
 | D−2 to D−1 | `/jam-ship` on that commit. The owner uploads it and plays the uploaded build in a clean browser. | The uploaded build and the play link serve this version, and both play |
 | D−1 to D | The booth and the large screen are set up ([`sheets/booth-setup.md`](sheets/booth-setup.md)). The owner does the demo once alone, with a clock. One visitor who has agreed is filmed at the booth. | Every line of the sheet is ticked. A visitor starts and restarts alone: gate 6, and the visitors' words for gate 5 |
 | D | The demo before the room (step 8 of `/jam-ship`), then the site's vote. | The demo page of [`sheets/gates-5-and-6.md`](sheets/gates-5-and-6.md) is filled in. Gate 5 |
 
+- **When D−20 comes before hour 24**, the row 20–24 ends at the freeze, and the repairs of what stopped the players belong to D−20 to D−16.
 - **At U** the owner uploads the newest version that could be submitted. A later version takes its place up to D−1, where the form lets a team change its files (owner to confirm). When U comes later than D−1, the last version is uploaded at U.
 - **When the site ends the work or closes the uploads earlier than D−1**, that hour takes the place of D−1, and the last change is committed one hour ahead of it.
 - **When the last version fails a check after D−2**, the version of the evening is the entry.
