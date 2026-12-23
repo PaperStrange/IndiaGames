@@ -30,7 +30,7 @@ const LAYOUTS = {
     soloStart: { y: 0.57, size: 36 },
     duoStart: { y: 0.49, size: 32 },
     seats: { y: 0.6, size: 34, isShort: false },
-    details: { soloY: 0.75, duoY: 0.73, sharedY: 0.838 },
+    details: { soloY: 0.75, duoY: 0.73, sharedY: 0.838, size: SIZES.smallestText.usual },
   },
   large: {
     name: { y: 0.16, size: 150 },
@@ -82,7 +82,7 @@ export class TitleScene extends Phaser.Scene {
     plateOverDemo(addGameName(this, width / 2, height * name.y, name.size, 'title'));
     // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么
     if (!__SESSION_BUILD__) addLine(width / 2, height * tagline.y, t('tagline'), tagline.size);
-    addLine(width - 24, height - 24, `v${__GAME_VERSION__}`, SIZES.smallestText, 'quiet').setOrigin(1, 1);
+    addLine(width - 24, height - 24, `v${__GAME_VERSION__}`, bySize(SIZES.smallestText), 'quiet').setOrigin(1, 1);
 
     // startParts[playerCount] 是选中的 mode 有 playerCount 个玩家时显示的对象。
     // 两个玩家时，每个玩家的标记、动作键与操作说明在自己那一侧，共用的按键在下面一行
@@ -98,7 +98,7 @@ export class TitleScene extends Phaser.Scene {
     this.seatButtons = seatParts.map(({ button }) => button);
     this.startParts = { 1: [soloStartText], 2: [duoStartText, ...seatParts.flatMap(({ button, mark }) => [button, mark])] };
     if (details !== null) {
-      const addDetail = (x, y, textKey) => addLine(x, height * y, t(textKey), SIZES.smallestText, 'quiet');
+      const addDetail = (x, y, textKey) => addLine(x, height * y, t(textKey), details.size, 'quiet');
       this.startParts[1].push(addDetail(width / 2, details.soloY, 'controls'));
       this.startParts[2].push(
         addDetail(width * 0.25, details.duoY, 'controlsPlayerOne'),
@@ -144,12 +144,16 @@ export class TitleScene extends Phaser.Scene {
       if (currentlyOver.length === 0) this.pressStart(sideOfPointer(pointer), pointer.wasTouch ? 'touch' : 'keys');
     });
     // gamepad 的按钮没有 DOM 事件，所以在这里调用 startAudio。浏览器不把按钮算作手势时，声音从下一次按键或点按开始。
-    // 0 号 gamepad 属于玩家 1，1 号属于玩家 2。back 以外的每个按钮都是开始
-    const pressPadStart = (pad) => {
-      startAudio();
-      this.pressStart(pad, 'pad');
-    };
-    listenToPads(this, { act: pressPadStart, start: pressPadStart, other: pressPadStart });
+    // 0 号 gamepad 属于玩家 1，1 号属于玩家 2
+    listenToPads(this, {
+      ready: (pad) => {
+        startAudio();
+        this.pressStart(pad, 'pad');
+      },
+    });
+
+    this.readyTimer = null;
+    if (this.seats.some(({ ready }) => ready)) this.waitForOthers();
   }
 
   // seats[index] 是玩家 index 的准备情况：ready 是他有没有按下开始，input 是他按下时使用的输入方式，见 controls.js 的 controlLabelKeys
@@ -165,9 +169,21 @@ export class TitleScene extends Phaser.Scene {
   chooseMode(mode) {
     if (this.leaving) return;
     this.mode = mode;
+    this.clearSeats();
+    happen(this, 'choose', { buttons: this.modeButtons, chosen: mode });
+  }
+
+  // 没有一个玩家准备好
+  clearSeats() {
+    this.readyTimer?.remove();
     this.seats = this.createSeats();
     this.showStartParts();
-    happen(this, 'choose', { buttons: this.modeButtons, chosen: mode });
+  }
+
+  // 一个玩家已经准备好，另一个 readySeconds 秒之内没有按下时，这个玩家重新按：走开的人不会替下一个人按下开始
+  waitForOthers() {
+    this.readyTimer?.remove();
+    this.readyTimer = this.time.delayedCall(TUNING.input.readySeconds * 1000, () => this.clearSeats());
   }
 
   // 显示选中的 mode 的操作说明，两个玩家时也显示每个玩家的准备情况
@@ -209,6 +225,7 @@ export class TitleScene extends Phaser.Scene {
       return;
     }
     this.seatButtons[seatIndex].setText(t('seatReady'));
+    this.waitForOthers();
     happen(this, 'ready', { player: seatIndex, buttons: this.seatButtons, chosen: String(seatIndex) });
   }
 

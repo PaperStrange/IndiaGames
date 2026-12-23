@@ -1,5 +1,6 @@
 // 游戏在台上与展位上需要的一切（先运行 npm run build 与 npm run build:session），用真实的按键与鼠标检查：
-// 标题画面后面的演示、回到标题画面的路、没有人操作时的返回、全屏、文字尺寸的切换，以及 gamepad 的按钮。
+// 标题画面后面的演示、回到标题画面的路、没有人操作时的返回、大屏幕上停留的结算画面、独自准备好的玩家、鼠标指针、全屏、
+// 文字尺寸的切换，以及 gamepad 的按钮。
 // 通过说明：演示的第一件事在五秒以内发生在没有被文字遮住的地方，每一条路都通向一个全新的标题画面。它证明不了演示吸引人。
 // 文字在大屏幕上的尺寸由 layout-browser.mjs 检查。
 // Playwright 没有 gamepad，所以 gamepad 的检查执行每一次按下按钮时执行的同一个函数（src/controls.js 的 pressPad）；
@@ -28,7 +29,12 @@ const VIEWPORT = { width: 1280, height: 720 };
 const DEFAULT_MODE = OFFERED_MODES[0];
 const RESULT_HOLD_SECONDS = TUNING.input.resultHoldSeconds;
 const IDLE_SECONDS = TUNING.idle.titleSeconds;
-// src/controls.js 里 PAD_BUTTON_NAMES 的编号，other 是没有名称的一个
+const READY_SECONDS = TUNING.input.readySeconds;
+const POINTER_REST_SECONDS = TUNING.input.pointerRestSeconds;
+const PRESSES_ON_RESULT = 20;
+// 声音在第一次按下之后的这段实际时间里开始
+const SOUND_START_MILLISECONDS = 3000;
+// src/pad-buttons.js 里 PAD_BUTTON_NAMES 的编号，other 是没有名称的一个
 const PAD = { act: 0, back: 1, other: 3, start: 9 };
 
 const lookIds = process.argv.length > 2 ? process.argv.slice(2) : [GAME_LOOK_ID];
@@ -375,13 +381,9 @@ async function checkIdle() {
   const settings = await readSettings();
 
   const lastMode = OFFERED_MODES.at(-1);
-  // 标题画面上有人留下的样子：选择了另一个 mode，或者一个玩家已经准备好。只提供一个玩家时，标题画面没有这样的样子
-  const leaveTraces = async () => {
+  // 标题画面上有人留下的样子：选择了另一个 mode。只提供一个 mode 时，标题画面没有这样的样子
+  if (OFFERED_MODES.length > 1) {
     await chooseMode(page, lastMode);
-    if (MODE_PLAYER_COUNTS[lastMode] > 1) await page.keyboard.press(PLAYER_KEYS[lastMode][0].act);
-  };
-  if (OFFERED_MODES.length > 1 || MODE_PLAYER_COUNTS[lastMode] > 1) {
-    await leaveTraces();
     const traces = await readTitle(page);
     assert.notDeepEqual(traces, FRESH_TITLE);
     await step(almost);
@@ -400,7 +402,7 @@ async function checkIdle() {
     await page.keyboard.press('KeyK');
     await step(almost + 2 * STEPS_PER_SECOND);
     await assertFreshTitle(opened, `${IDLE_SECONDS} s without input on the title screen`);
-    passed(`after ${IDLE_SECONDS} s without input the title screen forgets the chosen mode and the ready player, and any key or held pointer starts the count again`);
+    passed(`after ${IDLE_SECONDS} s without input the title screen forgets the chosen mode, and any key or held pointer starts the count again`);
   }
 
   await startRoundWith(opened, lastMode);
@@ -434,6 +436,123 @@ async function checkIdle() {
   assert.ok(await isSceneActive(session.page, 'over'), 'the result screen of the session file stays');
   passed(`in the session file the pause screen and the result screen stay for ${2 * IDLE_SECONDS} s without input`);
   await session.context.close();
+}
+
+// 一个玩家准备好之后走开，下一个人的按下不会开始一局：准备好的玩家要重新按。之后按下的一次、换语言与换文字的尺寸重新开始计算
+async function checkReadyClears(mode, folder) {
+  const opened = await openTitle(`ready, ${mode}, ${folder}`, {}, { folder });
+  const { page, step } = opened;
+  const [first, ...others] = PLAYER_KEYS[mode];
+  const readReady = async () => (await readTitle(page)).ready;
+  const oneReady = PLAYER_KEYS[mode].map((keys, index) => index === 0);
+  const nobodyReady = oneReady.map(() => false);
+  const readSeatWords = () => page.evaluate(() => window.game.scene.getScene('title').seatButtons.map(({ text }) => text));
+
+  await chooseMode(page, mode);
+  const waitingWords = await readSeatWords();
+  const almost = Math.round((READY_SECONDS - 1) * STEPS_PER_SECOND);
+  await page.keyboard.press(first.act);
+  await step(almost);
+  assert.deepEqual(await readReady(), oneReady, `after ${READY_SECONDS - 1} s player 1 is still ready`);
+  // 按三次 L 键，语言回到 en。换语言之后标题画面在下一步里重新建立
+  for (const lang of ['ja', 'zh-Hans', 'en']) {
+    await page.keyboard.press('KeyL');
+    await page.waitForFunction((expected) => document.documentElement.lang === expected, lang);
+    await step(2);
+  }
+  await step(almost);
+  assert.deepEqual(await readReady(), oneReady, 'a ready player stays ready through a change of the language');
+  await step(2 * STEPS_PER_SECOND);
+  assert.deepEqual(await readReady(), nobodyReady, `after ${READY_SECONDS} s nobody is ready`);
+  assert.deepEqual(await readSeatWords(), waitingWords, 'the seats show the keys to press again');
+  assert.equal((await readTitle(page)).mode, mode, 'the chosen mode stays');
+
+  // 别的玩家在这之后按下，一局等着玩家 1；玩家 1 按下，一局开始
+  for (const { act } of others) await page.keyboard.press(act);
+  await step(STEPS_PER_SECOND);
+  assert.ok(await isSceneActive(page, 'title'), 'the press of the others starts no round');
+  await page.keyboard.press(first.act);
+  await opened.waitForScene('play');
+  passed(`with ${mode} in ${folder}, a player who is ready alone has to press again after ${READY_SECONDS} s`);
+  await opened.context.close();
+}
+
+// 文字的尺寸是 large 时，结算画面停留到有人按 T 键或者点按它的控件：别的按键、点按与 gamepad 的按钮都没有作用，时间也没有
+async function checkResultStays(mode) {
+  const opened = await openTitle(`result on a large screen, ${mode}`, { size: 'large' });
+  const { page, step, waitForScene } = opened;
+  const assertResultStays = async (label) => {
+    await step(10);
+    assert.ok(await isSceneActive(page, 'over'), `${label}: the result stays`);
+  };
+  for (const { name, leave } of WAYS_BACK.slice(0, 2)) {
+    await startRoundWith(opened, mode);
+    await pauseByKey(opened);
+    await step(2 * IDLE_SECONDS * STEPS_PER_SECOND);
+    assert.ok(await isSceneActive(page, 'pause'), 'the pause on a large screen stays without input');
+    await page.keyboard.press('KeyP');
+    await waitForScene('play');
+    await waitForResult(opened);
+    const result = await readBoxes(page, 'over');
+    await step(Math.ceil(RESULT_HOLD_SECONDS * STEPS_PER_SECOND) + 2);
+
+    for (let press = 0; press < PRESSES_ON_RESULT; press += 1) {
+      await page.keyboard.press(press % 2 === 0 ? 'Space' : 'Enter');
+      await step(3);
+    }
+    await assertResultStays(`${PRESSES_ON_RESULT} presses of Space and Enter`);
+    for (const key of ['Escape', 'KeyP', 'KeyB', 'KeyL', 'KeyF', 'Digit1', 'ArrowUp', 'KeyW']) await page.keyboard.press(key);
+    await assertResultStays('other keys');
+    await page.mouse.click(VIEWPORT.width / 2, VIEWPORT.height / 2);
+    await assertResultStays('a click beside the control');
+    for (const button of Object.values(PAD)) await pressPad(page, 'over', 0, button);
+    await assertResultStays('every button of a gamepad');
+    await step(2 * IDLE_SECONDS * STEPS_PER_SECOND);
+    await assertResultStays(`${2 * IDLE_SECONDS} s without input`);
+    const shown = (await readBoxes(page, 'over')).map((box) => box.name);
+    for (const box of result) assert.ok(shown.includes(box.name), `"${box.name}" is still on the result`);
+
+    await leave(page, 'over');
+    await assertFreshTitle(opened, `${name} on the result of a large screen, ${mode}`);
+  }
+  passed(
+    `on a large screen with ${mode}, the result stays through ${PRESSES_ON_RESULT} presses of Space and Enter, other keys, clicks, every button of a gamepad and ${2 * IDLE_SECONDS} s without input, until T or a click on its control`,
+  );
+  await opened.context.close();
+}
+
+// ---------- 鼠标指针 ----------
+async function checkMousePointer() {
+  const opened = await openTitle('mouse pointer', {});
+  const { page, step } = opened;
+  const readCursor = () => page.evaluate(() => getComputedStyle(window.game.canvas).cursor);
+  const rest = () => step(Math.ceil((POINTER_REST_SECONDS + 0.1) * STEPS_PER_SECOND));
+  const { x, y } = await page.evaluate(() => {
+    const { centerX, centerY } = window.game.scene.getScene('title').languageText.getBounds();
+    return { x: centerX, y: centerY };
+  });
+  await rest();
+  assert.equal(await readCursor(), 'none', 'the pointer is hidden before the first movement');
+  await page.mouse.move(x - 5, y);
+  await page.mouse.move(x, y);
+  await step(2);
+  assert.equal(await readCursor(), 'pointer', 'a movement shows the pointer, over a control as a hand');
+  await rest();
+  assert.equal(await readCursor(), 'none', 'the pointer over a control is hidden after its rest');
+  // 停着的鼠标照样能够点按它下面的控件，画面随之改变，指针保持隐藏
+  await page.mouse.down();
+  await page.mouse.up();
+  await page.waitForFunction(() => document.documentElement.lang === 'ja');
+  await step(2);
+  assert.equal(await readCursor(), 'none', 'a click without a movement leaves the pointer hidden');
+  await startRoundWith(opened, DEFAULT_MODE);
+  await page.mouse.move(400, 300);
+  await step(2);
+  assert.notEqual(await readCursor(), 'none');
+  await rest();
+  assert.equal(await readCursor(), 'none', 'the pointer is hidden during a round');
+  passed(`the mouse pointer is hidden after ${POINTER_REST_SECONDS} s at rest and shows again when the mouse moves`);
+  await opened.context.close();
 }
 
 // ---------- 全屏 ----------
@@ -478,14 +597,34 @@ async function checkFullScreen() {
   passed(`${ways.map(({ name }) => name).join(' and ')} on the title screen enter and leave the full screen, and a round keeps it`);
   await opened.context.close();
 
-  // 别的页面用 frame 嵌入游戏而不允许全屏：没有这个控件，F 键也不起作用
+}
+
+// 打开游戏之后只按一次 F 键：画面进入全屏，声音也开始
+async function checkFullScreenStartsSound() {
   const context = await browser.newContext({ viewport: VIEWPORT });
-  const page2 = await context.newPage();
-  await watch(page2, 'frame without full screen');
+  const page = await context.newPage();
+  await watch(page, 'full screen and sound by one key');
+  const { audio } = await watchAudio(context, page);
+  await openStepped(page, builtFileUrl('dist', { lang: 'en' }));
+  assert.notEqual(audio.state, 'running', 'the browser keeps the sound back until the first press');
+  await page.keyboard.press('KeyF');
+  await page.waitForFunction(() => document.fullscreenElement !== null);
+  const deadline = performance.now() + SOUND_START_MILLISECONDS;
+  while (audio.state !== 'running' && performance.now() < deadline) await page.waitForTimeout(20);
+  assert.equal(audio.state, 'running', 'the press of F starts the sound');
+  passed('one press of F enters the full screen and starts the sound');
+  await context.close();
+}
+
+// 别的页面用 frame 嵌入游戏而不允许全屏：没有这个控件，F 键也不起作用
+async function checkFrameWithoutFullScreen() {
+  const context = await browser.newContext({ viewport: VIEWPORT });
+  const page = await context.newPage();
+  await watch(page, 'frame without full screen');
   const gameUrl = `${server.resolvedUrls.local[0]}?lang=en`;
-  await page2.goto(server.resolvedUrls.local[0]);
-  await page2.setContent(`<iframe src="${gameUrl}" allow="fullscreen 'none'" style="width: 1200px; height: 675px; border: 0"></iframe>`);
-  const frame = page2.frames().find((candidate) => candidate !== page2.mainFrame());
+  await page.goto(server.resolvedUrls.local[0]);
+  await page.setContent(`<iframe src="${gameUrl}" allow="fullscreen 'none'" style="width: 1200px; height: 675px; border: 0"></iframe>`);
+  const frame = page.frames().find((candidate) => candidate !== page.mainFrame());
   await frame.waitForFunction(() => window.game?.scene.isActive('title') && window.game.scene.isActive('demo'));
   assert.equal(await frame.evaluate(() => document.fullscreenEnabled), false, 'the frame forbids the full screen');
   const texts = await frame.evaluate(() => window.game.scene.getScene('title').children.list.filter(({ type }) => type === 'Text').map(({ text }) => text));
@@ -553,11 +692,13 @@ async function checkPadButtons(mode) {
     // 一局里 start 暂停，暂停画面上 start 与 act 继续，back 回到标题画面
     for (const resumeButton of [PAD.start, PAD.act]) {
       await stepUntilAllCanAct(opened);
+      for (const idleButton of [PAD.back, PAD.other]) await pressPad(page, 'play', 0, idleButton);
       const before = await readRound(page);
       await pressPad(page, 'play', pads.at(-1), PAD.start);
       await waitForScene('pause');
+      await pressPad(page, 'pause', 0, PAD.other);
       await step(30);
-      assert.equal((await readRound(page)).secondsLeft, before.secondsLeft, 'the start button pauses the round');
+      assert.equal((await readRound(page)).secondsLeft, before.secondsLeft, 'the start button pauses the round, and a button without a name leaves the pause');
       await pressPad(page, 'pause', 0, resumeButton);
       await waitForScene('play');
       await step(6);
@@ -581,7 +722,7 @@ async function checkPadButtons(mode) {
     await pressPad(page, 'over', 0, button);
     await waitForScene('play');
   }
-  passed(`with ${mode}, the functions of the gamepad buttons start a round, pause and resume it, start the next one and lead back to the title screen`);
+  passed(`with ${mode}, the functions of the gamepad buttons do on every screen what src/pad-buttons.js says`);
   await opened.context.close();
 }
 
@@ -592,7 +733,14 @@ try {
   for (const mode of OFFERED_MODES) await checkTwoKeysInOneFrame(mode);
   await checkWayBackInLog();
   await checkIdle();
+  for (const mode of OFFERED_MODES) await checkResultStays(mode);
+  for (const mode of OFFERED_MODES.filter((offered) => MODE_PLAYER_COUNTS[offered] > 1)) {
+    for (const folder of ['dist', 'dist-session']) await checkReadyClears(mode, folder);
+  }
+  await checkMousePointer();
   await checkFullScreen();
+  await checkFullScreenStartsSound();
+  await checkFrameWithoutFullScreen();
   await checkTextSize();
   for (const mode of OFFERED_MODES) await checkPadButtons(mode);
   console.log('\nstage checks passed: no page errors, console errors or failed requests along the way');

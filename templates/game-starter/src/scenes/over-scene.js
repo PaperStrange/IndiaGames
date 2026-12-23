@@ -14,22 +14,23 @@ const WAIT_DOT_SPACING = 44;
 const MARK_GAP = 0.78;
 
 // 两种版面（见 src/text-size.js），外层是文字的尺寸，里层是一局的玩家人数。
-// 每一行文字的 y 是它的中心占画面高度的比例，size 是字号（world 像素）；mode 是 null 时没有这一行。
+// 每一行文字的 y 是它的中心占画面高度的比例，size 是字号（world 像素）；值是 null 的一行没有。
 // players 是每个玩家的成绩：places[index] 是玩家 index 的成绩的中心，x 与 y 是画面宽度与高度的比例；
-// isShort 为 true 时只写得分，两个玩家的标记说明它属于谁
+// isShort 为 true 时只写得分，两个玩家的标记说明它属于谁。again 是开始下一局的提示。
+// large 没有这个提示，因为只有 T 键离开它的结算画面；它的名称与标题画面上一样大，观众写下名称的时候看着这个画面
 const LAYOUTS = {
   usual: {
     1: {
       name: { y: 0.065, size: 40 },
       reason: { y: 0.3, size: 76 },
-      mode: { y: 0.41, size: SIZES.smallestText },
+      mode: { y: 0.41, size: SIZES.smallestText.usual },
       players: { places: [{ x: 0.5, y: 0.5 }], size: 34, isShort: false },
       again: { y: 0.7, size: 32 },
     },
     2: {
       name: { y: 0.06, size: 40 },
       reason: { y: 0.19, size: 76 },
-      mode: { y: 0.31, size: SIZES.smallestText },
+      mode: { y: 0.31, size: SIZES.smallestText.usual },
       players: { places: [{ x: 0.52, y: 0.415 }, { x: 0.52, y: 0.505 }], size: 30, isShort: false },
       total: { y: 0.6, size: 30 },
       verdict: { y: 0.69, size: 36 },
@@ -38,20 +39,20 @@ const LAYOUTS = {
   },
   large: {
     1: {
-      name: { y: 0.08, size: 56 },
-      reason: { y: 0.27, size: 88 },
+      name: { y: 0.16, size: 150 },
+      reason: { y: 0.39, size: 72 },
       mode: null,
-      players: { places: [{ x: 0.5, y: 0.5 }], size: 96, isShort: true },
-      again: { y: 0.75, size: 56 },
+      players: { places: [{ x: 0.5, y: 0.62 }], size: 120, isShort: true },
+      again: null,
     },
     2: {
-      name: { y: 0.07, size: 56 },
-      reason: { y: 0.21, size: 72 },
+      name: { y: 0.16, size: 150 },
+      reason: { y: 0.37, size: 64 },
       mode: null,
-      players: { places: [{ x: 0.32, y: 0.37 }, { x: 0.72, y: 0.37 }], size: 80, isShort: true },
-      total: { y: 0.53, size: 56 },
-      verdict: { y: 0.66, size: 64 },
-      again: { y: 0.8, size: 56 },
+      players: { places: [{ x: 0.32, y: 0.55 }, { x: 0.72, y: 0.55 }], size: 96, isShort: true },
+      total: null,
+      verdict: { y: 0.76, size: 96 },
+      again: null,
     },
   },
 };
@@ -88,19 +89,19 @@ export class OverScene extends Phaser.Scene {
       addPlayerMark(this, text.getLeftCenter().x - markHeight * MARK_GAP, text.y, index, markHeight);
     });
     if (!solo) {
-      addLine(total, t('resultTotal', { total: result.total }), total.size);
+      if (total !== null) addLine(total, t('resultTotal', { total: result.total }), total.size);
       addLine(verdict, result.leader === null ? t('resultTie') : t('resultLeader', { number: result.leader + 1 }), verdict.size, 'gain');
     }
     // 停留时间里，开始下一局的提示还没有出现，它的位置上是一排圆点
-    this.againText = addLine(again, t('again'), again.size).setVisible(false);
-    this.waitDots = Array.from({ length: WAIT_DOT_COUNT }, (unused, index) =>
+    this.againText = again === null ? null : addLine(again, t('again'), again.size).setVisible(false);
+    this.waitDots = Array.from({ length: again === null ? 0 : WAIT_DOT_COUNT }, (unused, index) =>
       this.add.image(width / 2 + (index - (WAIT_DOT_COUNT - 1) / 2) * WAIT_DOT_SPACING, this.againText.y, 'wait-dot'),
     );
     this.reducedMotion = prefersReducedMotion();
 
     this.muteControl = addMuteControl(this);
     addVolumeKeys(this);
-    // 结算画面停留 resultHoldSeconds 之后，新的一次按下才开始下一局
+    // 结算画面停留 resultHoldSeconds 之后才接受按键
     this.holdTimer = this.time.delayedCall(TUNING.input.resultHoldSeconds * 1000, () => this.acceptPresses());
   }
 
@@ -111,16 +112,9 @@ export class OverScene extends Phaser.Scene {
     this.waitDots.forEach((dot, index) => dot.setTexture(index < litCount ? 'wait-dot-lit' : 'wait-dot'));
   }
 
-  // 从这一刻起，新的一次按下开始下一局，或者回到标题画面，两个提示同时出现。停留时间里已经按住的键与手指不起作用。
+  // 从这一刻起，T 键回到标题画面；有开始下一局的提示时，新的一次按下开始下一局。停留时间里已经按住的键与手指不起作用。
   // 下一局沿用这一局的 mode 与每个玩家的输入方式；标题画面收到的 data 是 {}，它从默认的 mode 开始
   acceptPresses() {
-    for (const dot of this.waitDots) dot.setVisible(false);
-    this.againText.setVisible(true);
-    // 与标题画面的开始提示相同：玩家要求减少动态效果时，这行文字保持静止
-    if (!this.reducedMotion) {
-      this.tweens.add({ targets: this.againText, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
-    }
-
     let leaving = false;
     const leaveOnce = (eventId, data) => {
       if (leaving) return;
@@ -131,6 +125,15 @@ export class OverScene extends Phaser.Scene {
     const nextRound = () => leaveOnce('start', { mode, inputs });
     const toTitle = () => leaveOnce('leave', {});
     this.titleControl = addTitleControl(this, toTitle);
+    listenToPads(this, { again: nextRound, leave: toTitle });
+    if (this.againText === null) return;
+
+    for (const dot of this.waitDots) dot.setVisible(false);
+    this.againText.setVisible(true);
+    // 与标题画面的开始提示相同：玩家要求减少动态效果时，这行文字保持静止
+    if (!this.reducedMotion) {
+      this.tweens.add({ targets: this.againText, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
+    }
     onKeyPress(this, 'SPACE', nextRound);
     onKeyPress(this, 'ENTER', nextRound);
     const newPointers = new Set();
@@ -139,6 +142,5 @@ export class OverScene extends Phaser.Scene {
     this.input.on('pointerup', (pointer, currentlyOver) => {
       if (newPointers.has(pointer) && currentlyOver.length === 0) nextRound();
     });
-    listenToPads(this, { act: nextRound, start: nextRound, other: nextRound, back: toTitle });
   }
 }

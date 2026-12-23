@@ -3,6 +3,7 @@ import { PAGE_COLORS, PALETTE } from './art.js';
 import { KEY_OWNERS } from './controls.js';
 import { initI18n, onLocaleChange, t } from './i18n.js';
 import { followIdleTime } from './idle.js';
+import { hideRestingPointer } from './mouse-pointer.js';
 import { BootScene } from './scenes/boot-scene.js';
 import { DemoScene } from './scenes/demo-scene.js';
 import { OverScene } from './scenes/over-scene.js';
@@ -11,10 +12,11 @@ import { PlayScene } from './scenes/play-scene.js';
 import { TitleScene } from './scenes/title-scene.js';
 import { startSessionLog } from './session-log.js';
 import { startAudio } from './sounds.js';
+import { hasAudience } from './text-size.js';
 import { TUNING } from './tuning.js';
 
 // URL 开关：?lang=en|ja|zh-Hans 指定语言，?seed=7 让随机序列可以重现，?debug 显示 physics body，
-// ?look=<id> 换一个 look（由 art.js 读取），?size=large 使用投影与电视的文字尺寸（由 text-size.js 读取）
+// ?look=<id> 换一个 look（由 art.js 读取），?size=large 使用大屏幕的文字尺寸（由 text-size.js 读取）
 const params = new URLSearchParams(window.location.search);
 
 for (const [name, color] of Object.entries(PAGE_COLORS)) document.documentElement.style.setProperty(`--${name}`, color);
@@ -83,12 +85,16 @@ function followOrientation() {
 // 每一个 game step 之后检查一次，也覆盖竖着拿时用键盘开始的一局
 game.events.on(Phaser.Core.Events.POST_STEP, followOrientation);
 
+hideRestingPointer(game, TUNING.input.pointerRestSeconds);
+
 // 长时间没有输入之后，无论在哪一个画面，都回到标题画面，从默认的 mode 开始；还没有人碰过的标题画面保持不变。
-// 语言、文字的尺寸、音量与全屏也保持不变
+// 语言、文字的尺寸、音量与全屏也保持不变。文字的尺寸是 large 时，只有标题画面这样做：
+// 观众看着的一局、暂停画面与结算画面由介绍游戏的人离开
 const ROUND_SCENES = ['play', 'pause', 'over'];
 function returnToTitle() {
   const { scene } = game;
   const openScenes = ROUND_SCENES.filter((key) => scene.isActive(key) || scene.isPaused(key));
+  if (openScenes.length > 0 && hasAudience()) return;
   if (openScenes.length === 0 && scene.getScene('title').isUntouched()) return;
   for (const key of openScenes) scene.stop(key);
   scene.start('title', {});

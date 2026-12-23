@@ -6,6 +6,7 @@ import { chromium } from 'playwright';
 import { createServer } from 'vite';
 import { resources } from '../src/locales.js';
 import { LOOKS } from '../src/looks/index.js';
+import { TEXT_SIZES } from '../src/text-size.js';
 import { TUNING } from '../src/tuning.js';
 import { FIELD_TEXTURES, LOUD_SOUNDS, PLAYER_SOUNDS } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
@@ -116,24 +117,25 @@ const readName = (page, sceneKey, name) =>
 // 游戏的名称很长时，标题画面与结算画面仍然容得下它与最宽的一行音量：每种语言，每个 look。
 // 名称加在 src/locales.js 的末尾，与新游戏的作者改写 title 的结果相同
 async function checkLongNames(context, url) {
-  const sizes = [];
-  for (const { id: look } of LOOKS) {
+  const fontSizes = [];
+  const settings = LOOKS.flatMap(({ id }) => TEXT_SIZES.map((size) => ({ look: id, size })));
+  for (const { look, size } of settings) {
     for (const [lang, name] of Object.entries(LONG_NAMES)) {
       const page = await context.newPage();
-      await watch(page, `a long name, ${look}, ${lang}`);
+      await watch(page, `a long name, ${look}, ${size}, ${lang}`);
       await page.route('**/src/locales.js*', async (route) => {
         const response = await route.fetch();
         await route.fulfill({ response, body: `${await response.text()}\nresources['${lang}'].translation.title = ${JSON.stringify(name)};\n` });
       });
-      const stepper = await openStepped(page, `${url}?lang=${lang}&seed=1&look=${look}`);
+      const stepper = await openStepped(page, `${url}?lang=${lang}&seed=1&look=${look}&size=${size}`);
       const checkScreen = async (sceneKey) => {
         for (const code of ['Equal', 'Equal']) await page.keyboard.press(code);
         await stepper.step(2);
-        const label = `look ${look}, ${lang}, ${sceneKey} screen: "${name}"`;
+        const label = `look ${look}, ${size}, ${lang}, ${sceneKey} screen: "${name}"`;
         assert.deepEqual(await readNotice(page, sceneKey, volumeWords(10, lang)), { isInside: true, covers: [], hides: [] }, `${label} stands beside the volume`);
         const { fontPixels, ...place } = await readName(page, sceneKey, name);
         assert.deepEqual(place, { isInside: true, touchesMute: false }, `${label} is on the screen and beside the mute control`);
-        sizes.push(fontPixels);
+        fontSizes.push(fontPixels);
       };
       await checkScreen('title');
       await startRound(page, stepper);
@@ -143,7 +145,7 @@ async function checkLongNames(context, url) {
     }
   }
   const names = Object.values(LONG_NAMES).map((name) => `"${name}"`).join(', ');
-  console.log(`ok   the names ${names} stand beside the volume and the mute control on the title and the result screen in ${LOOKS.length} looks, at ${Math.min(...sizes)} world px or more`);
+  console.log(`ok   the names ${names} stand beside the volume and the mute control on the title and the result screen in ${LOOKS.length} looks and in the text sizes ${TEXT_SIZES.join(' and ')}, at ${Math.min(...fontSizes)} world px or more`);
 }
 
 // 用真实的按键把音量升到最高，在每个画面上降低一级，并量出声音真的变小

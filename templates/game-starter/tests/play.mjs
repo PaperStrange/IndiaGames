@@ -35,9 +35,14 @@ export function createKeyHolder(page) {
 
 export const isSceneActive = (page, key) => page.evaluate((sceneKey) => window.game.scene.isActive(sceneKey), key);
 
+// 标题画面：选择 CHECKED_MODE。只提供一种 mode 时没有选择
+export async function chooseCheckedMode(page) {
+  if (OFFERED_MODES.length > 1) await page.keyboard.press(`Digit${OFFERED_MODES.indexOf(CHECKED_MODE) + 1}`);
+}
+
 // 标题画面：选择 CHECKED_MODE，每个玩家按下自己的动作键，全部按下之后一局才开始
 export async function startRound(page, { step, waitForScene }) {
-  if (OFFERED_MODES.length > 1) await page.keyboard.press(`Digit${OFFERED_MODES.indexOf(CHECKED_MODE) + 1}`);
+  await chooseCheckedMode(page);
   for (const [index, keys] of CHECKED_KEYS.entries()) {
     if (index > 0) {
       await step(30);
@@ -88,17 +93,17 @@ export function directionKeys(keys, { x, y }) {
   return codes;
 }
 
-// 每个玩家由自己的 bot 操作，直到这一局结束。返回每个玩家按动作键的次数
-export async function playToEnd(page, step) {
+// 每个玩家由 bots 里自己的 bot 用按键操作，直到 isDone() 返回 true，最多 seconds 秒的游戏时间。返回每个玩家按动作键的次数
+export async function playUntil(page, step, { label, isDone, seconds, bots = BOTS }) {
   const hold = createKeyHolder(page);
   const acts = CHECKED_KEYS.map(() => 0);
   let roundSteps = 0;
-  while (!(await isSceneActive(page, 'over'))) {
-    assert.ok(roundSteps <= (TUNING.roundSeconds + 2) * 60, 'the round ends within its time');
+  while (!(await isDone())) {
+    assert.ok(roundSteps <= seconds * 60, `${label} within ${seconds} seconds of the game`);
     const round = await readRound(page);
     const wanted = new Set();
     for (const [index, keys] of CHECKED_KEYS.entries()) {
-      const decision = BOTS[index](round, index);
+      const decision = bots[index](round, index);
       for (const code of directionKeys(keys, decision)) wanted.add(code);
       if (decision.act) {
         await page.keyboard.press(keys.act);
@@ -112,3 +117,7 @@ export async function playToEnd(page, step) {
   await hold(new Set());
   return acts;
 }
+
+// 与 playUntil 相同，直到这一局结束
+export const playToEnd = (page, step) =>
+  playUntil(page, step, { label: 'the round ends', isDone: () => isSceneActive(page, 'over'), seconds: TUNING.roundSeconds + 2 });

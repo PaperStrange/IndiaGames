@@ -1,6 +1,7 @@
 // 文字的尺寸有两种：
 //   usual   玩家坐在屏幕前面
-//   large   投影或者电视，观众坐在房间的后面。重要的文字变大，只有玩家自己需要的细小说明省略
+//   large   大屏幕，观众坐在房间的后面。重要的文字变大，只有玩家自己需要的说明省略。结算画面一直停留到有人按 T 键，
+//           除了标题画面，没有一个画面因为没有人操作而改变
 // URL 开关 ?size=large 选择一种，标题画面上的 B 键换成另一种，页面关闭之后不保留。
 // 每个 scene 在 create 里用 bySize 取出自己的版面；换成新游戏时改写各个 scene 里的版面
 export const TEXT_SIZES = ['usual', 'large'];
@@ -23,3 +24,6 @@ export function switchTextSize() {
 
 // choices 是 { usual, large }，返回现在使用的那一项
 export const bySize = (choices) => choices[current];
+
+// 有人在大屏幕上向观众介绍游戏：画面由他改变
+export const hasAudience = () => current === 'large';

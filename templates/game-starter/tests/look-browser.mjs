@@ -2,9 +2,11 @@
 // 用第一种语言在一局进行的时候再读许多次，读出每个玩家与场地上其余图形对底色的对比度，再比较两个玩家的外形。
 // 通过说明：读到的每一项都在 look-measures.mjs 的 FLOORS 以内。一局里从文字下面经过的图形不计在内。
 // 它证明不了一个 look 好看，也代替不了人在投影前面看。文字的位置与大小由 layout-browser.mjs 检查。
-// 用法：node tests/look-browser.mjs [look 的 id ...]，没有写 id 时检查游戏使用的 look。
+// 用法：node tests/look-browser.mjs [--stray-light 0.1] [look 的 id ...]，没有写 id 时检查游戏使用的 look。
+// --stray-light 是房间里的光照在投影画面上的亮度，1 是画面里白色的亮度，没有写的时候是 0。
 // 每个 look 的全部问题一起打印出来，有问题的时候以错误结束。
 import assert from 'node:assert/strict';
+import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { LOCALES } from '../src/locales.js';
 import { GAME_LOOK_ID } from '../src/looks/index.js';
@@ -14,6 +16,7 @@ import { ACT_COOLDOWN_SECONDS, MARK_TEXTURES, PLAYER_TEXTURES, readRound, SIGN_T
 import { FLOORS, LARGEST_REACH, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
 import { builtFileUrl, CHECKED_KEYS, playToEnd, stepUntilAllCanAct, visitScreens } from './play.mjs';
+import { isForRoom } from './room-texts.mjs';
 
 // 一局进行的时候，每隔这么多步量一次
 const STEPS_BETWEEN_MOMENTS = 90;
@@ -22,7 +25,10 @@ const SMALLEST_ALPHA = 0.5;
 // 标题画面后面的演示里，每隔这么多秒的游戏时间量一次文字
 const SECONDS_BETWEEN_DEMO_MOMENTS = 4.3;
 
-const lookIds = process.argv.length > 2 ? process.argv.slice(2) : [GAME_LOOK_ID];
+const { values: options, positionals } = parseArgs({ options: { 'stray-light': { type: 'string', default: '0' } }, allowPositionals: true });
+const lookIds = positionals.length > 0 ? positionals : [GAME_LOOK_ID];
+const strayLight = Number(options['stray-light']);
+assert.ok(strayLight >= 0 && strayLight < 1, `--stray-light is a share of white from 0 to 1, got "${options['stray-light']}"`);
 // 画面上全部图标的 texture，两个玩家时玩家的标记也在里面
 const signTextures = [...SIGN_TEXTURES, ...(CHECKED_KEYS.length > 1 ? PLAYER_TEXTURES.map(({ usual }) => usual) : [])];
 
@@ -209,7 +215,7 @@ async function measureOverlaps(page) {
 }
 
 // 一个 look 量到的全部数值：
-//   texts     每一项是 { place, words, contrast }
+//   texts     每一项是 { place, words, contrast, floor }，floor 是这段文字的对比度的下限
 //   players   players[index] 是一个 Map，从 texture 的 key 到量到的最低对比度
 //   marks     marks[index] 是画在这个玩家上面的标记，与 players 的每一项形状相同
 //   things    场地上其余的图形，signs 停在画面上的图标，都与 players 的每一项形状相同
@@ -222,23 +228,29 @@ async function measureLook(browser, look) {
   const signs = new Map();
   const keepLowest = (contrasts, texture, contrast) => contrasts.set(texture, Math.min(contrasts.get(texture) ?? Infinity, contrast));
 
-  const measureTexts = async (page, sceneKey, place) => {
+  const measureTexts = async (page, sceneKey, screen, size, lang) => {
+    const place = `${screen}, ${size}, ${lang}`;
     const found = await readTexts(page, sceneKey);
     assert.ok(found.length > 0, `${place}: the screen has texts`);
     for (const { words, box, shown, recoloured } of found) {
-      texts.push({ place, words: words.replaceAll('\n', ' / '), contrast: measureText(shown, recoloured, box) });
+      const floor = size === 'large' && isForRoom(words, lang) ? FLOORS.roomTextContrast : FLOORS.textContrast;
+      texts.push({ place, words: words.replaceAll('\n', ' / '), contrast: measureText(shown, recoloured, box, strayLight), floor });
     }
   };
 
   const measureFigures = async (page) => {
     const figures = await readFigures(page);
-    for (const { player, texture, box, shown, ground } of figures.players) keepLowest(players[player], texture, measureFigure(shown, ground, box));
-    for (const { player, texture, box, shown, ground } of figures.marks) keepLowest(marks[player], texture, measureMark(shown, ground, box));
-    for (const { texture, box, shown, ground } of figures.others) keepLowest(things, texture, measureFigure(shown, ground, box));
+    for (const { player, texture, box, shown, ground } of figures.players) {
+      keepLowest(players[player], texture, measureFigure(shown, ground, box, strayLight));
+    }
+    for (const { player, texture, box, shown, ground } of figures.marks) keepLowest(marks[player], texture, measureMark(shown, ground, box, strayLight));
+    for (const { texture, box, shown, ground } of figures.others) keepLowest(things, texture, measureFigure(shown, ground, box, strayLight));
   };
 
   const measureSigns = async (page, sceneKey) => {
-    for (const { texture, box, shown, ground } of await readSigns(page, sceneKey, signTextures)) keepLowest(signs, texture, measureFigure(shown, ground, box));
+    for (const { texture, box, shown, ground } of await readSigns(page, sceneKey, signTextures)) {
+      keepLowest(signs, texture, measureFigure(shown, ground, box, strayLight));
+    }
   };
 
   const open = async (size, lang, reducedMotion) => {
@@ -251,7 +263,7 @@ async function measureLook(browser, look) {
 
   const overlaps = [];
   // 一局里的图形，每隔一段时间量一次，同时也量文字。bot 玩完这一局
-  const measureRound = async (page, stepper, place) => {
+  const measureRound = async (page, stepper, size, lang) => {
     if (CHECKED_KEYS.length > 1) overlaps.push(...(await measureOverlaps(page)));
     // 每个玩家都按两次。第二次按下时动作还在冷却，被拒绝的标记显示出来
     await stepUntilAllCanAct(stepper);
@@ -271,18 +283,18 @@ async function measureLook(browser, look) {
       if (stepsLeft > 0 && !showsNewFigure) return;
       stepsLeft = STEPS_BETWEEN_MOMENTS;
       await measureFigures(page);
-      await measureTexts(page, 'play', place);
+      await measureTexts(page, 'play', 'during a round', size, lang);
     });
   };
 
-  // 打开每一个画面，量它的文字与图标。玩家与场地上的图形与语言、文字的尺寸无关，所以只有 measuresRound 是 true 时量
+  // 打开每一个画面，量它的文字与图标。measuresRound 是 true 时，也在一局进行的时候量
   const measureScreens = async (size, lang, measuresRound) => {
     const { context, page, stepper } = await open(size, lang, 'reduce');
     // 音量的那一行也在里面：按下音量键之后它显示片刻。静音控件的两个状态都量
     const measureScreen = async (sceneKey, screen) => {
       await page.keyboard.press('Equal');
       await stepper.step();
-      await measureTexts(page, sceneKey, `${screen}, ${size}, ${lang}`);
+      await measureTexts(page, sceneKey, screen, size, lang);
       for (let press = 0; press < 2; press += 1) {
         await page.keyboard.press('KeyM');
         await stepper.step();
@@ -291,7 +303,7 @@ async function measureLook(browser, look) {
     };
     await visitScreens(page, stepper, measureScreen, () =>
       measuresRound
-        ? measureRound(page, stepper, `during a round, ${size}, ${lang}`)
+        ? measureRound(page, stepper, size, lang)
         : stepper.stepUntil('the result screen shows', TUNING.roundSeconds + 1, () => window.game.scene.isActive('over')),
     );
     await context.close();
@@ -308,16 +320,16 @@ async function measureLook(browser, look) {
         for (const tween of scenes.getScene('title').tweens.getTweens()) tween.seek(0).pause();
       });
       await stepper.step();
-      await measureTexts(page, 'title', `title screen over the demo, ${size}, ${lang}`);
+      await measureTexts(page, 'title', 'title screen over the demo', size, lang);
       await page.evaluate(() => window.game.scene.resume('demo'));
     }
     await context.close();
   };
 
   // 颜色来自 look，与语言和文字的尺寸无关；换一种语言或尺寸，文字在背景上的位置与宽度随之改变。
-  // 全部语言用第一种尺寸，别的尺寸与演示用第一种语言
+  // 全部语言用第一种尺寸，别的尺寸与演示用第一种语言。每种尺寸都量完整的一局，因为得分与失去生命的数字也是给观众读的
   for (const lang of LOCALES) await measureScreens(TEXT_SIZES[0], lang, lang === LOCALES[0]);
-  for (const size of TEXT_SIZES.slice(1)) await measureScreens(size, LOCALES[0], false);
+  for (const size of TEXT_SIZES.slice(1)) await measureScreens(size, LOCALES[0], true);
   for (const size of TEXT_SIZES) await measureTitleOverDemo(size, LOCALES[0]);
   return { texts, players, marks, things, signs, overlaps };
 }
@@ -334,16 +346,22 @@ function report(look, { texts, players, marks, things, signs, overlaps }) {
   for (const { place, words } of unread) print(false, `look ${look}: "${words}" does not show (${place})`);
   const read = texts.filter(({ contrast }) => contrast !== null).toSorted((first, second) => first.contrast - second.contrast);
   assert.ok(read.length > 0, `look ${look}: texts are read`);
-  const low = read.filter(({ contrast }) => contrast < FLOORS.textContrast);
+  const low = read.filter(({ contrast, floor }) => contrast < floor);
   const seen = new Set();
-  for (const { place, words, contrast } of low) {
+  for (const { place, words, contrast, floor } of low) {
     if (seen.has(words)) continue;
     seen.add(words);
-    print(false, `look ${look}: "${words}" has ${contrast.toFixed(2)} to 1 against its ground, below ${FLOORS.textContrast} (${place})`);
+    print(false, `look ${look}: "${words}" has ${contrast.toFixed(2)} to 1 against its ground, below ${floor} (${place})`);
   }
   if (low.length === 0) {
-    const [{ place, words, contrast }] = read;
-    print(true, `look ${look}: ${read.length} texts read, the lowest contrast is ${contrast.toFixed(2)} to 1 ("${words}", ${place})`);
+    const describeLowest = (floor) => {
+      const { place, words, contrast } = read.find((text) => text.floor === floor);
+      return `${contrast.toFixed(2)} to 1 ("${words}", ${place})`;
+    };
+    print(
+      true,
+      `look ${look}: ${read.length} texts read, the lowest contrast is ${describeLowest(FLOORS.textContrast)}, and of the texts for the room ${describeLowest(FLOORS.roomTextContrast)}`,
+    );
   }
 
   const printFigures = (name, contrasts, place) => {

@@ -40,6 +40,8 @@ const HUD_DEPTH = 10;
 // 每个玩家出现的位置，以 world 宽度的比例给出；按 mode 的玩家人数选择
 const START_X_FRACTIONS = { 1: [0.5], 2: [0.3, 0.7] };
 const OUT_HUD_ALPHA = 0.35;
+// 失去一条生命之后的一段时间里玩家无敌，他的图形变淡
+const SAFE_ALPHA = 0.7;
 // HUD 的两种版面（见 src/text-size.js），单位是 world 像素。duoLeftX 是两个玩家时每个玩家那一组的左边缘，
 // 玩家 2 的一组结束在静音控件的左边；其余的 x 从这一组的左边缘算起。
 // isShort 为 true 时，两个玩家的分数只写数字，玩家的标记说明它属于谁，combo 只写倍数
@@ -50,7 +52,7 @@ const HUD_LAYOUTS = {
     mark: { x: 20, y: 36, height: SIZES.playerMark },
     duoScoreX: 52,
     heartsY: 84,
-    combo: { x: 4, soloY: 58, duoY: 104, size: SIZES.smallestText },
+    combo: { x: 4, soloY: 58, duoY: 104, size: SIZES.smallestText.usual },
     isShort: false,
   },
   large: {
@@ -199,7 +201,7 @@ export class PlayScene extends Phaser.Scene {
         const index = this.state.players.length === 1 ? 0 : pad;
         if (index < this.state.players.length) this.dash(index);
       },
-      start: () => this.pauseRound(),
+      pause: () => this.pauseRound(),
     });
   }
 
@@ -287,7 +289,7 @@ export class PlayScene extends Phaser.Scene {
         this.showDashReadiness(index);
       }
       this.refusalMarks[index].setPosition(sprite.x, sprite.y);
-      sprite.setAlpha(this.state.players[index].safeSecondsLeft > 0 ? 0.5 : 1);
+      sprite.setAlpha(this.state.players[index].safeSecondsLeft > 0 ? SAFE_ALPHA : 1);
     });
 
     const speed = shadeSpeed(this.state.elapsedSeconds, TUNING);

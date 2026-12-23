@@ -2,7 +2,9 @@ import * as Phaser from 'phaser';
 import { addText, plateWithGround, SIZES } from './art.js';
 import { happen } from './feel.js';
 import { t } from './i18n.js';
+import { PAD_ACTIONS, padButtonName } from './pad-buttons.js';
 import { changeVolume, HIGHEST_VOLUME_LEVEL, isMuted, toggleMuted } from './sounds.js';
+import { bySize } from './text-size.js';
 import { TUNING } from './tuning.js';
 
 // 全部 scene 共用的控件：一次性的按键动作，以及屏幕上可以点按的控件。
@@ -93,15 +95,15 @@ export function onCodePress(scene, code, action) {
   });
 }
 
-// gamepad 的按钮在浏览器的 standard mapping 里的编号，名称是它在每个画面上的作用。
-// act 是 A（Xbox）或 ×（PlayStation），back 是 B 或 ○，start 是 Menu 或 Options
-const PAD_BUTTON_NAMES = { 0: 'act', 1: 'back', 9: 'start' };
-
-// 按下 gamepad 的一个按钮，actions 里同名的一项执行一次，它收到 gamepad 的编号；没有名称的按钮执行 other。
-// actions 没有的一项不起作用。进入这个 scene 或者从暂停回到这个 scene 时已经按住的按钮，抬起来再按下才算。
+// 按下 gamepad 的一个按钮，PAD_ACTIONS（见 src/pad-buttons.js）里这个 scene 的一项决定执行 actions 里的哪一个，
+// 它收到 gamepad 的编号。进入这个 scene 或者从暂停回到这个 scene 时已经按住的按钮，抬起来再按下才算。
 // scene.pressPad(gamepad 的编号, 按钮的编号) 是每一次按下执行的函数，浏览器检查也调用它
 export function listenToPads(scene, actions) {
-  scene.pressPad = (pad, button) => actions[PAD_BUTTON_NAMES[button] ?? 'other']?.(pad);
+  const buttons = bySize(PAD_ACTIONS)[scene.sys.settings.key];
+  scene.pressPad = (pad, button) => {
+    const action = buttons[padButtonName(button)];
+    if (action !== null) actions[action](pad);
+  };
   scene.input.gamepad.on('down', (pad, button) => scene.pressPad(pad.index, button.index));
 
   // 暂停期间 Phaser 不读取这个 scene 的 gamepad，它记得的是暂停那一刻的按钮。继续的那一刻换成按钮现在的样子，
@@ -132,7 +134,7 @@ export function createControlRow(scene) {
   let left = 24;
   const bottom = TUNING.view.height - 24;
   return (label, action) => {
-    const text = plateWithGround(addText(scene, left, bottom, label, SIZES.smallestText, 'gain').setOrigin(0, 1));
+    const text = plateWithGround(addText(scene, left, bottom, label, bySize(SIZES.smallestText), 'gain').setOrigin(0, 1));
     const control = makeTouchTarget(text);
     let pressedBy = null;
     control.on('pointerdown', (pointer) => {
@@ -185,7 +187,7 @@ const VOLUME_TEXT_POSITION = { x: TUNING.view.width, y: cornerY + SIZES.touchTar
 // 所以它从不遮住玩家、mote 与 shade；其他 scene 最后调用它
 export function addVolumeKeys(scene) {
   const { x, y } = VOLUME_TEXT_POSITION;
-  const text = addText(scene, x, y, '', SIZES.smallestText, 'other').setOrigin(1, 0).setVisible(false);
+  const text = addText(scene, x, y, '', bySize(SIZES.smallestText), 'other').setOrigin(1, 0).setVisible(false);
   for (const [code, steps] of Object.entries(VOLUME_KEYS)) {
     onCodePress(scene, code, ({ ctrlKey, metaKey }) => {
       // 与 Ctrl 或 Command 一起按下的时候，这两个键是浏览器自己的缩放

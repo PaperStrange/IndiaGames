@@ -1,5 +1,6 @@
 import { t } from './i18n.js';
 import { chooseLook } from './look.js';
+import { bySize } from './text-size.js';
 import { TUNING } from './tuning.js';
 
 // 画面的全部颜色、文字与图形。颜色、文字的样子、玩家的图形与背景来自一个 look（见 src/look.js），其余图形在这里绘制。
@@ -25,9 +26,10 @@ export const PLAYER_LOOKS = [
 // 玩家图形的尺寸，以及碰撞用的圆的圆心在图形里的位置
 export const PLAYER_FIGURE = look.figure;
 
-// 文字、触摸目标的尺寸下限，以及玩家标记的高度，单位是 world 像素。
-// 在 844×390 的横屏手机上 canvas 缩放到 0.54 倍：smallestText 显示为 15 CSS 像素，touchTarget 显示为 47 CSS 像素。
-export const SIZES = { smallestText: 28, touchTarget: 88, playerMark: 36 };
+// 文字、触摸目标的尺寸下限，以及玩家标记的高度，单位是 world 像素。smallestText 用 bySize（见 src/text-size.js）选择。
+// 在 844×390 的横屏手机上 canvas 缩放到 0.54 倍：usual 的 smallestText 显示为 15 CSS 像素，touchTarget 显示为 47 CSS 像素。
+// 在 1024×768 的投影机上 canvas 缩放到 0.8 倍：large 的 smallestText 显示为 26 CSS 像素
+export const SIZES = { smallestText: { usual: 28, large: 32 }, touchTarget: 88, playerMark: 36 };
 
 // mote、shade、refused 与 burst 四周描边的宽度，单位是 world 像素，颜色是 role edge
 const EDGE_WIDTH = 4;
@@ -50,14 +52,19 @@ export function addText(scene, x, y, content, size, role = 'main') {
   return scene.add.text(x, y, content, style).setAngle(angle);
 }
 
-// 游戏的名称，中心在 x 与 y。size 是最大的字号，名称比 NAME_WIDTH 宽的时候字号按比例变小。
-// 这个宽度让居中的名称停在右上角的静音控件与它下面那一行音量的左边
-const NAME_WIDTH = 780;
-export function addGameName(scene, x, y, size, role) {
-  const text = addText(scene, x, y, t('title'), size, role).setOrigin(0.5);
+// 让 text 的宽度不超过 widestWidth。size 是最大的字号，文字更宽的时候字号按比例变小
+export function fitWidth(text, size, widestWidth) {
+  text.setFontSize(size);
   const paddingWidth = text.padding.left + text.padding.right;
-  const widthRatio = (NAME_WIDTH - paddingWidth) / (text.width - paddingWidth);
+  const widthRatio = (widestWidth - paddingWidth) / (text.width - paddingWidth);
   return widthRatio < 1 ? text.setFontSize(Math.floor(size * widthRatio)) : text;
+}
+
+// 游戏的名称，中心在 x 与 y，size 是最大的字号。
+// NAME_WIDTHS 让居中的名称停在右上角的静音控件与它下面那一行音量的左边，large 的那一行更宽
+const NAME_WIDTHS = { usual: 780, large: 700 };
+export function addGameName(scene, x, y, size, role) {
+  return fitWidth(addText(scene, x, y, t('title'), size, role).setOrigin(0.5), size, bySize(NAME_WIDTHS));
 }
 
 // 可以选择的按钮，用 showChoice 显示它有没有被选中

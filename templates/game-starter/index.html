@@ -11,6 +11,8 @@
   html, body { margin: 0; height: 100%; background: var(--ground); overflow: hidden; }
   body { touch-action: none; -webkit-user-select: none; user-select: none; }
   #game { width: 100%; height: 100%; }
+  /* Phaser 把鼠标指针的样子写在 canvas 的 style 里，!important 让这一条有效（见 src/mouse-pointer.js） */
+  .pointer-at-rest, .pointer-at-rest * { cursor: none !important; }
   noscript { color: var(--words); font: 16px system-ui, sans-serif; }
   /* 竖着拿的触屏设备上盖在游戏上面的提示，由 main.js 显示与隐藏 */
   #turn-hint {

@@ -12,7 +12,7 @@ const STILL_BURST_MILLISECONDS = 350;
 const STILL_BURST_COUNT = 8;
 const WORDS_MILLISECONDS = 600;
 const WORDS_RISE = 48;
-const WORDS_TEXT_SIZES = { usual: SIZES.smallestText, large: 56 };
+const WORDS_TEXT_SIZES = { usual: SIZES.smallestText.usual, large: 56 };
 
 // 一件事发生了：播放它的声音，显示它的全部画面。id 是 src/events.js 里 EVENTS 的一项。
 // scene.isSilent 为 true 的 scene 只有画面，标题画面后面的演示是这样的 scene。

@@ -10,7 +10,11 @@ import { TUNING } from '../tuning.js';
 // 两种版面（见 src/text-size.js）：每一行文字的中心占画面高度的比例，与它的字号（world 像素）。
 // details 是给玩家自己看的几行说明，large 省略它们
 const LAYOUTS = {
-  usual: { paused: { y: 0.38, size: 72 }, resume: { y: 0.53, size: 30 }, details: { modeY: 0.63, soundY: 0.72, padY: 0.81 } },
+  usual: {
+    paused: { y: 0.38, size: 72 },
+    resume: { y: 0.53, size: 30 },
+    details: { modeY: 0.63, soundY: 0.72, padY: 0.81, size: SIZES.smallestText.usual },
+  },
   large: { paused: { y: 0.4, size: 120 }, resume: { y: 0.62, size: 56 }, details: null },
 };
 
@@ -31,9 +35,9 @@ export class PauseScene extends Phaser.Scene {
     addLine(paused.y, t('paused'), paused.size, 'title');
     addLine(resume.y, t('resume'), resume.size);
     if (details !== null) {
-      addLine(details.modeY, t(MODE_LABEL_KEYS[data.mode]), SIZES.smallestText, 'quiet');
-      addLine(details.soundY, t('soundKeys'), SIZES.smallestText, 'quiet');
-      addLine(details.padY, t('pausePad'), SIZES.smallestText, 'quiet');
+      addLine(details.modeY, t(MODE_LABEL_KEYS[data.mode]), details.size, 'quiet');
+      addLine(details.soundY, t('soundKeys'), details.size, 'quiet');
+      addLine(details.padY, t('pausePad'), details.size, 'quiet');
     }
 
     // play scene 在 paused 状态下接收不到输入，暂停画面自己提供静音控件、M 键与音量的按键
@@ -46,7 +50,7 @@ export class PauseScene extends Phaser.Scene {
     this.input.on('pointerup', (pointer, currentlyOver) => {
       if (currentlyOver.length === 0) this.resumeRound();
     });
-    listenToPads(this, { act: () => this.resumeRound(), start: () => this.resumeRound(), back: () => this.leaveRound() });
+    listenToPads(this, { resume: () => this.resumeRound(), leave: () => this.leaveRound() });
   }
 
   resumeRound() {

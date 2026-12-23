@@ -3,9 +3,9 @@
 // 一个画面是 { width, height, data }，data 按行排列，每个像素是 RGBA 四个数。
 // box 是画面里的一个矩形 { x, y, width, height }，单位是像素，可以带小数，超出画面的部分不计。
 
-// 每一项的界限。两个对比度来自 WCAG 2.2 的 1.4.3 与 1.4.11，figureContrast 用于玩家、场地上其余的图形与画面上的图标；
-// outlineOverlap 是团队自己的约定，没有外部来源
-export const FLOORS = { textContrast: 4.5, figureContrast: 3, outlineOverlap: 0.6 };
+// 每一项的界限。三个对比度来自 WCAG 2.2 的 1.4.3、1.4.6 与 1.4.11：roomTextContrast 用于文字的尺寸是 large 时观众要读的文字，
+// figureContrast 用于玩家、场地上其余的图形与画面上的图标；outlineOverlap 是团队自己的约定，没有外部来源
+export const FLOORS = { textContrast: 4.5, roomTextContrast: 7, figureContrast: 3, outlineOverlap: 0.6 };
 
 // 两个画面在一个像素上的差距到这么多，就算这个像素属于被改变的对象；小于它的是取整的误差
 const SMALLEST_CHANGE = 8;
@@ -29,7 +29,8 @@ function luminanceAt({ data }, pixel) {
   return 0.2126 * toLinear(data[at]) + 0.7152 * toLinear(data[at + 1]) + 0.0722 * toLinear(data[at + 2]);
 }
 
-export const contrast = (first, second) => (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+// strayLight 是房间里的光照在投影画面上的亮度，它加在每一种颜色上，1 是画面里白色的亮度。0 是 WCAG 2.2 的公式
+export const contrast = (first, second, strayLight = 0) => (Math.max(first, second) + strayLight + 0.05) / (Math.min(first, second) + strayLight + 0.05);
 
 const ascending = (values) => values.toSorted((first, second) => first - second);
 const quantile = (sorted, share) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * share))];
@@ -76,7 +77,7 @@ function grow(mask, { width, height }, reach) {
 
 // shown 是平常的画面，recoloured 是同一刻把文字换成另一种颜色的画面：改变了的像素就是笔画，底板与背景都没有变。
 // 返回笔画与它四周底色的对比度；画面上看不到这段文字时返回 null
-export function measureText(shown, recoloured, box) {
+export function measureText(shown, recoloured, box, strayLight = 0) {
   const area = clip(shown, box, TEXT_GROUND_REACH);
   const changes = changesIn(shown, recoloured, area);
   const largestChange = changes.reduce((largest, change) => Math.max(largest, change), 0);
@@ -93,7 +94,7 @@ export function measureText(shown, recoloured, box) {
   });
   if (groundLevels.length === 0) throw new Error('a text has no ground around its strokes');
   const strokeLevel = quantile(ascending(strokeLevels), 0.5);
-  return quantile(ascending(groundLevels.map((level) => contrast(strokeLevel, level))), IGNORED_GROUND_SHARE);
+  return quantile(ascending(groundLevels.map((level) => contrast(strokeLevel, level, strayLight))), IGNORED_GROUND_SHARE);
 }
 
 // 一个图形的外形：从四周向内填充，没有填到的像素都属于这个图形，它里面的空处也算在内。
@@ -126,8 +127,10 @@ export function outlineOf(mask, { width, height }) {
 }
 
 // shown 是只有一个图形的画面，hidden 是同一刻没有这个图形的画面，改变了的像素就是这个图形。
-// 返回图形里最清楚的 CLEAREST_SHARE 达到的对比度，底色是图形外面一圈的中位数；画面上看不到这个图形时返回 1
-export function measureFigure(shown, hidden, box) {
+// 返回图形里最清楚的 CLEAREST_SHARE 达到的对比度，底色是图形外面的一圈；画面上看不到这个图形时返回 1。
+// 对一圈里的每个像素各算一次，再取中位数：一圈里有两种颜色时，中间的亮度可能只属于交界处的一条过渡色，
+// 所以先算对比度，后取中位数
+export function measureFigure(shown, hidden, box, strayLight = 0) {
   const area = clip(shown, box, FIGURE_GROUND_RING.far + 2);
   const mask = changesIn(shown, hidden, area).map((change) => (change >= SMALLEST_CHANGE ? 1 : 0));
   if (!mask.includes(1)) return 1;
@@ -142,20 +145,24 @@ export function measureFigure(shown, hidden, box) {
     if (isInside) figureLevels.push(luminanceAt(shown, pixel));
     else if (around[index] && !nearby[index]) groundLevels.push(luminanceAt(hidden, pixel));
   });
-  const groundLevel = quantile(ascending(groundLevels), 0.5);
-  return quantile(ascending(figureLevels.map((level) => contrast(level, groundLevel))), 1 - CLEAREST_SHARE);
+  // 同一种底色只算一次
+  const clearest = new Map();
+  for (const groundLevel of new Set(groundLevels)) {
+    clearest.set(groundLevel, quantile(ascending(figureLevels.map((level) => contrast(level, groundLevel, strayLight))), 1 - CLEAREST_SHARE));
+  }
+  return quantile(ascending(groundLevels.map((level) => clearest.get(level))), 0.5);
 }
 
 // 画在另一个图形上面的标记：shown 是带着标记的画面，hidden 是同一刻没有标记的画面。
 // 返回标记里最清楚的 CLEAREST_SHARE 与它们盖住的颜色之间的对比度；画面上看不到这个标记时返回 1
-export function measureMark(shown, hidden, box) {
+export function measureMark(shown, hidden, box, strayLight = 0) {
   const area = clip(shown, box, 0);
   const contrasts = [];
   changesIn(shown, hidden, area).forEach((change, index) => {
     if (change < SMALLEST_CHANGE) return;
     const x = index % area.width;
     const pixel = (area.top + (index - x) / area.width) * shown.width + area.left + x;
-    contrasts.push(contrast(luminanceAt(shown, pixel), luminanceAt(hidden, pixel)));
+    contrasts.push(contrast(luminanceAt(shown, pixel), luminanceAt(hidden, pixel), strayLight));
   });
   return contrasts.length === 0 ? 1 : quantile(ascending(contrasts), 1 - CLEAREST_SHARE);
 }

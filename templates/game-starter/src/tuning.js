@@ -27,7 +27,16 @@ export const TUNING = {
     maxSpeed: 260,
     smashScore: 50,
   },
-  input: { tapMilliseconds: 250, tapTravel: 24, steerDeadZone: 24, stickDeadZone: 0.25, resultHoldSeconds: 2 },
+  // readySeconds 是标题画面上准备好的玩家等待另一个玩家的时间，pointerRestSeconds 之后停着的鼠标指针消失
+  input: {
+    tapMilliseconds: 250,
+    tapTravel: 24,
+    steerDeadZone: 24,
+    stickDeadZone: 0.25,
+    resultHoldSeconds: 2,
+    readySeconds: 15,
+    pointerRestSeconds: 2,
+  },
   // 没有任何输入的时间到了 titleSeconds，游戏回到标题画面，下一个人从头开始。session log 写着玩家停下来的时间，用它决定这个数值
   idle: { titleSeconds: 60 },
   // 标题画面后面的演示：bot 玩的一局，seconds 秒之后重新开始。seed 决定它的随机序列，
