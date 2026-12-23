@@ -128,6 +128,7 @@ For 1.2 seconds after a hit this build draws a player at 70% opacity. The script
 | Slant | 5.14, 4.03, 3.05 | 5.94, 4.03, 3.05 | 0 |
 | House lights | 7.80, 4.75, 3.59 | 7.35, 4.50, 3.42 | 0 |
 
+- The table holds the usual text size. In the size `large`, on 77 places of the field, the lowest values are the same.
 - One place is outside this grid: the line for the volume, which shows for a moment after a press on its keys, has a grey plate in House lights. Worked out from the colour values, a player at full opacity over that plate keeps cream parts at 7.45, 5.60 and 4.57, and at 70% opacity at 4.59, 3.56 and 2.99.
 - Whole rounds by two bots with the seeds 1, 2 and 3 end with the same scores in `plain`, in Slant and in House lights.
 - Nobody has looked at either look in the game. The values say that it can be read; whether it is good is for the owner's eye.
