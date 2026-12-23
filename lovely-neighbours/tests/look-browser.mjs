@@ -10,7 +10,7 @@ import { LOCALES } from '../src/locales.js';
 import { GAME_LOOK_ID } from '../src/looks/index.js';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
-import { ACT_COOLDOWN_SECONDS, MARK_TEXTURES, PLAYER_KEYS, PLAYER_TEXTURES, readRound, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
+import { ACT_COOLDOWN_SECONDS, LAST_COUNT_SECONDS, MARK_TEXTURES, PLAYER_KEYS, PLAYER_TEXTURES, readRound, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
 import { FLOORS, LARGEST_REACH, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
 import { builtFileUrl, CHECKED_KEYS, playToEnd, startRound } from './play.mjs';
@@ -18,7 +18,7 @@ import { builtFileUrl, CHECKED_KEYS, playToEnd, startRound } from './play.mjs';
 // 一局进行的时候，每隔这么多步量一次
 const STEPS_BETWEEN_MOMENTS = 90;
 const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60);
-// 比这个更透明的文字是游戏有意变暗的内容，例如出局的玩家那一侧，不要求看得清
+// 比这个更透明的文字正在淡入或者淡出，不要求看得清
 const SMALLEST_ALPHA = 0.5;
 
 const lookIds = process.argv.length > 2 ? process.argv.slice(2) : [GAME_LOOK_ID];
@@ -279,27 +279,27 @@ async function measureLook(browser, look) {
     // 玩家的图形与语言无关，只在第一种语言里量
     if (lang === LOCALES[0]) {
       if (CHECKED_KEYS.length > 1) overlaps.push(...(await measureOverlaps(page)));
-      // 每个玩家都按两次。第二次按下时动作还在冷却，被拒绝的标记显示出来
+      // 每个玩家都在 lunge 的途中再按一次
       for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
       await step(Math.round((ACT_COOLDOWN_SECONDS / 2) * 60));
       for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
       await step();
       await measureFigures(page);
-      // bot 玩完这一局。每隔一段时间量一次图形与文字，一个玩家换成还没有量过的图形时也量一次
+      // bot 玩完这一局。每隔一段时间量一次图形与文字，场地上出现还没有量过的图形时也量一次
       let stepsLeft = 0;
       await playToEnd(page, async (count) => {
         await step(count);
         stepsLeft -= count;
         const round = await readRound(page);
         if (round === null) return;
-        const showsNewFigure = round.players.some(({ isIn, texture }, index) => isIn && !players[index].has(texture));
+        const showsNewFigure = round.players.some(({ texture }, index) => !players[index].has(texture)) || round.textures.some((texture) => !things.has(texture));
         if (stepsLeft > 0 && !showsNewFigure) return;
         stepsLeft = STEPS_BETWEEN_MOMENTS;
         await measureFigures(page);
         await measureTexts(page, 'play', `during a round, ${lang}`);
       });
     } else {
-      await stepUntil('the result screen shows', TUNING.roundSeconds + 1, () => window.game.scene.isActive('over'));
+      await stepUntil('the result screen shows', TUNING.roundSeconds + LAST_COUNT_SECONDS + 1, () => window.game.scene.isActive('over'));
     }
     await measureScreen('over', 'result screen');
     await step(RESULT_HOLD_STEPS);

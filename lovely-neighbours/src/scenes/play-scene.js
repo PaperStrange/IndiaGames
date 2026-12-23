@@ -22,7 +22,7 @@ import { TUNING } from '../tuning.js';
 const HUD_DEPTH = 10;
 // 每个玩家那一组 HUD 的左边缘（world 像素）
 const HUD_LEFT_X = [24, 836];
-const NOTICE_Y = 54;
+const NOTICE_Y = 58;
 const LUNGE_SCALE = 1.2;
 // 小图画与玩家图形之间的距离。上方放不下（会进入天空）的时候，小图画在图形的下面
 const PICTURE_GAP = 26;

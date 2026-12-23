@@ -71,7 +71,8 @@ export const plain = {
     title: { ink: 'yellow' },
     main: { ink: 'cream' },
     quiet: { ink: 'grey' },
-    gain: { ink: 'yellow' },
+    // 得分的数字会经过草地上的 1、2、3，所以它有底板
+    gain: { ink: 'yellow', plate: 'night' },
     chosen: { ink: 'night', plate: 'yellow' },
     other: { ink: 'cream', plate: 'slate' },
   },
