@@ -13,7 +13,7 @@ In starter-based games: `src/sounds.js`, which holds the Tone.js instruments, th
 
 ## What good looks like
 
-- **Coverage.** List every player verb and consequence (search for `playSound(`) and give each a sound. Where a moment should have one and has no call, ask the engineer to add the call.
+- **Coverage.** List every player verb and consequence (in a starter-based game the events in `src/events.js`, each with the name of its sound) and give each a sound. Where a moment should have one and has no event, ask the engineer to add it.
 - **Families.** Good outcomes rise, short and bright. Bad outcomes descend, longer and rougher. Interface sounds are quiet and dry.
 - **Variation.** A repeated sound varies in pitch.
 - **Mix by role.** Rare, important events are loudest; frequent ones are quiet; music sits under everything.
@@ -21,7 +21,7 @@ In starter-based games: `src/sounds.js`, which holds the Tone.js instruments, th
 - **Simultaneous triggers.** A sound that can fire twice in one frame uses a `PolySynth`.
 - Audio files enter the repository only with a recorded source and licence.
 
-Code follows the rules in `AGENTS.md`: comments in Chinese with terms in English, direct imports, fail fast, edits through the editing tools, intermediate files under `.scratch/`, and the game's checks passing after your change.
+Code follows the rules in `AGENTS.md`: comments in Chinese with terms in English, direct imports, fail fast, edits through the editing tools, intermediate files under `.scratch/`, and the game's checks passing after your change. In a starter-based game these are `npm run check:quick` after every change and `node tests/sound-browser.mjs` before your commit. The full check, `npm run check`, belongs to the lead.
 
 ## The limit of your evidence
 
