@@ -180,6 +180,7 @@ export class PlayScene extends Phaser.Scene {
     else if (type === 'catch') happen(this, 'catch', { ...event, words: t('caught') });
     else if (PLAIN_EVENTS.includes(type)) happen(this, type, event);
     else throw new Error(`Unknown event "${type}"`);
+    if (type === 'dusk' || type === 'dawn') this.lessons.changePhase(type === 'dawn');
     if (LESSON_IDS.includes(type)) this.lessons.learn(player, type);
   }
 

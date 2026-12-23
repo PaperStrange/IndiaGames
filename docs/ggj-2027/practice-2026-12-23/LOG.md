@@ -25,8 +25,21 @@ The readings hold the work of every session of the account. The 5-hour window wa
 | Full check of the joined game: failed in the layout (F-25) | 04:39 | 04:43 | 4.2 | lead | 50% | 61% |
 | Repair of the layout by the lead, with two more full checks that failed at the next place | 04:43 | 04:56 | 13, lost to F-25 | lead | 53% | 61% |
 | Full check of the repaired game, `2573f40`: passed | 04:56 | 05:01 | 4.8 | lead | 54% | 62% |
+| Cold play, three rounds, five findings | 05:01 | 05:09 | 7.4 | `playtester` on `sonnet` (83,805) | | |
+| The findings tried, one repair (the lesson follows day and night), full check: passed | 05:09 | 05:15 | 6 | lead | | |
 
-Each named role started by name so far: `game-designer`, `game-master`, `gameplay-engineer`, `art-director`, `producer`, `game-artist`, `audio-designer`.
+Each named role started by name so far: `game-designer`, `game-master`, `gameplay-engineer`, `art-director`, `producer`, `game-artist`, `audio-designer`, `playtester`.
+
+## The cold play's findings, each tried by the lead
+
+| Finding | Result |
+|---|---|
+| At night the lesson points to the cart, which is hidden; by day it names a deed of the night | Defect, repaired |
+| No hint to turn a phone held upright | The hint shows as page text (`tests/browser.mjs`, three languages) |
+| A sock low in the yard scored 1 point | The rule: the strips run the full height of the yard |
+| The language is lost after a reload; no way back to the title | True, a property of the starter (`FINDINGS.md`, F-28) |
+
+The agent named two departures from its brief: Playwright kept its browser files under `/tmp`, and it stopped its own program by a name pattern.
 
 ## Gate 4, a placeholder
 

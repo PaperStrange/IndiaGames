@@ -5,14 +5,21 @@ import { LOCALES, resources } from '../src/locales.js';
 
 const ids = LESSONS.map(({ id }) => id);
 
-test('a player learns the lessons in their order, one at a time', () => {
-  ids.forEach((id, position) => assert.equal(nextLesson(new Set(ids.slice(0, position))).id, id));
-  assert.equal(nextLesson(new Set(ids)), undefined);
-});
+for (const [isDay, own] of [[true, ['receive', 'hang']], [false, ['snatch', 'catch']]]) {
+  const phase = isDay ? 'day' : 'night';
 
-test('a lesson a player already did on the way is left out', () => {
-  assert.equal(nextLesson(new Set(ids.slice(1))).id, ids[0]);
-  assert.equal(new Set(ids).size, ids.length, 'every lesson has its own id');
+  test(`by ${phase} a player learns the lessons of the ${phase} in their order, one at a time`, () => {
+    own.forEach((id, position) => assert.equal(nextLesson(new Set(own.slice(0, position)), isDay).id, id));
+    assert.equal(nextLesson(new Set(own), isDay), undefined, `after them no lesson of the other phase shows by ${phase}`);
+  });
+
+  test(`by ${phase} a lesson a player already did on the way is left out`, () => {
+    assert.equal(nextLesson(new Set(own.slice(1)), isDay).id, own[0]);
+  });
+}
+
+test('every lesson has its own id', () => {
+  assert.equal(new Set(ids).size, ids.length);
 });
 
 test('every lesson names the control of the player in every language', () => {

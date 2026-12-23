@@ -104,6 +104,7 @@ In `grounds.play`, draw a full-field rectangle first and recolour it each frame.
 ## Evidence
 
 - Agent checks (what was run, on which commit): the model of the rules (agent model, 200 seeds, table above); it is a simulation outside the game build. The full check passed on `cb07ea2` (23 December 2026, automated demo QA). `npm run bots` on the game's own rules, 200 seeds: Act against Act 46.5 to 52.5 with 1.0 ties, Act against a player who never presses 100 to 0.
+- Cold play by an agent (automated demo QA, 23 December 2026, build `2573f40`, English, 1280 x 720 with keys and 844 x 390 with touch, three rounds to the end screen): it worked out the cart, hanging, snatching and catching alone, and the meaning of the numbers at the end of round 1. It never worked out what the lunge is for and where a caught thief's socks go. It lost the thread at the first dusk and at the first morning count, which ended 0 to 0 with nothing on the screen that says how to score.
 - Human sessions (on which build, each person as a label such as "visitor 1"): none yet
 
 Open questions for people:
@@ -111,7 +112,9 @@ Open questions for people:
 - Does a stranger name the four effects of the key after two rounds? The owner plays two rounds and names afterwards what the key did. If one of the four is not named, that case goes and the model runs again without it.
 - Does being robbed make people laugh or give up?
 - Do the two players speak by day, when nobody can steal?
-- Do players see that the far strip is worth more?
+- Do players see that the far strip is worth more, and riskier?
+- Does a player who scored nothing on the first morning know what to do on the second day?
+- Do two hands on one phone get in each other's way? The cart stands on the line between the two halves.
 
 ## Gates
 

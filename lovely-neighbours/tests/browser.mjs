@@ -319,9 +319,9 @@ async function assertActsTogether(target, times, label, actTogether) {
 
 const fillText = (text, values) => text.replace(/\{\{(\w+)\}\}/g, (match, name) => String(values[name]));
 
-// 玩家 index 此刻应该看到的教学：他还没有做到的第一项；全部做到之后没有文字，返回 null
-function expectedLesson(locale, input, index, { learned }) {
-  const lesson = LESSONS.find(({ id }) => !learned.includes(id));
+// 玩家 index 此刻应该看到的教学：白天或夜晚的事里，他还没有做到的第一项；全部做到之后没有文字，返回 null
+function expectedLesson(locale, input, index, isDay, { learned }) {
+  const lesson = LESSONS.find((candidate) => candidate.isDay === isDay && !learned.includes(candidate.id));
   if (lesson === undefined) return null;
   const texts = resources[locale].translation;
   const controls = input === 'touch' ? LESSON_CONTROLS.touch : LESSON_CONTROLS.keys[index];
@@ -329,9 +329,9 @@ function expectedLesson(locale, input, index, { learned }) {
 }
 
 // 每个玩家的教学只跟随这个玩家自己做到的事，并且完整地位于这个玩家那一侧
-function assertLessons({ players }, label, locale, input) {
+function assertLessons({ players, isDay }, label, locale, input) {
   players.forEach((player, index) => {
-    const expected = expectedLesson(locale, input, index, player);
+    const expected = expectedLesson(locale, input, index, isDay, player);
     const { text, left, right } = player.lesson;
     assert.equal(text, expected, `${label}: the lesson of player ${index + 1} who has learned "${player.learned.join(', ')}"`);
     if (expected === null) return;
