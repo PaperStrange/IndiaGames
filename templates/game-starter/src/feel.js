@@ -10,13 +10,13 @@ const STILL_BURST_MILLISECONDS = 350;
 // 粒子是这么多个的时候，代替它们的静止图形是原来的大小；粒子越多，图形越大
 const STILL_BURST_COUNT = 8;
 const WORDS_MILLISECONDS = 600;
-const WORDS_RISE = 48;
+const WORDS_TRAVEL = 48;
 
 // 一件事发生了：播放它的声音，显示它的全部画面。id 是 src/events.js 里 EVENTS 的一项。
 // details 是这一次的情况，每种声音与 effect 从里面读取自己需要的部分：
 //   x, y      发生的位置，world 像素
 //   words     显示片刻的文字，例如 "+10"
-//   figure    得到 words 的那个图形，一个 sprite 或 image，words 出现在它的上方
+//   figure    得到 words 的那个图形，一个 sprite 或 image，words 出现在它的上方或者下方
 //   notice    显示 words 的一个 text，它有自己的位置
 //   player    这件事属于哪个玩家，编号从 0 开始
 //   combo     玩家现在的 combo
@@ -53,19 +53,22 @@ export const EFFECTS = {
     scene.sparks.explode(count, x, y);
   },
 
-  // 文字的底板从 figure 的上边缘开始，所以图形露在外面。文字向上移动并逐渐淡出；减少动态效果时它保持静止，到时间后消失
+  // 文字的底板从 figure 的上边缘开始，向上移动并逐渐淡出；上方的空间不够它移动时，它从 figure 的下边缘开始，向下移动。
+  // 所以图形露在外面，文字也一直在画面里。减少动态效果时它保持静止，到时间后消失
   words(scene, { role }, { words, figure }) {
     const text = addText(scene, 0, 0, words, SIZES.smallestText, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
     const { width, height } = text.getBounds();
-    const { centerX, top } = figure.getBounds();
-    // 图形靠近 world 的边缘时，文字仍然完整地出现在画面里
+    const { centerX, top, bottom } = figure.getBounds();
     const rightmostX = scene.cameras.main.width - width / 2;
-    text.setPosition(Math.min(Math.max(centerX, width / 2), rightmostX), Math.max(top - height / 2, height / 2));
+    const x = Math.min(Math.max(centerX, width / 2), rightmostX);
+    const isAbove = top >= height + WORDS_TRAVEL;
+    text.setPosition(x, isAbove ? top - height / 2 : bottom + height / 2);
     if (prefersReducedMotion()) {
       scene.time.delayedCall(WORDS_MILLISECONDS, () => text.destroy());
       return;
     }
-    scene.tweens.add({ targets: text, y: text.y - WORDS_RISE, alpha: 0, duration: WORDS_MILLISECONDS, onComplete: () => text.destroy() });
+    const endY = text.y + (isAbove ? -WORDS_TRAVEL : WORDS_TRAVEL);
+    scene.tweens.add({ targets: text, y: endY, alpha: 0, duration: WORDS_MILLISECONDS, onComplete: () => text.destroy() });
   },
 
   shake(scene, { milliseconds, strength }) {
