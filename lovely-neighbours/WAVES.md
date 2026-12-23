@@ -40,7 +40,7 @@ After the two rows the lead runs `npm run check`.
 
 Waits for the night (candidates; the night list is written on its own day with its own reading): text completeness and overflow in en, ja and zh-Hans; touch, reduced motion and frame checks; unit tests for the rules of the lunge, the catch with full arms and the return at dawn.
 
-Result (the check, the commit, the readings before and after, percentage points per brief):
+Result (the check, the commit, the readings before and after, percentage points per brief): both rows met their exit tests. The full check of the joined game failed in the layout and passed on `2573f40` at 05:00 after the lead's repair (automated demo QA, `FINDINGS.md` F-25). Before, at 04:13: 5-hour 41%, `seven_day` 60%. After the last report, at 04:39: 49%, 61%. After the repair, at 05:00: 54%, 62%. Three briefs with the producer's card: 2.7 points of the window and 0.3 of the week per brief, with the work of the other sessions in it.
 
 ## Night list
 

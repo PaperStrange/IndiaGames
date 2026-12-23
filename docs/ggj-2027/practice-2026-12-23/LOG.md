@@ -23,7 +23,8 @@ The readings hold the work of every session of the account. The 5-hour window wa
 | Wave, row 1: figures and look | 04:15 | 04:31 | 16, of these 9 lost to look runs of 3 minutes each and one failure | `game-artist` on `sonnet` (199,380) | 46% | 61% |
 | Wave, row 2: sounds and two pieces of music | 04:32 | 04:39 | 7.5 | `audio-designer` on `sonnet` (147,522) | 49% | 61% |
 | Full check of the joined game: failed in the layout (F-25) | 04:39 | 04:43 | 4.2 | lead | 50% | 61% |
-| Repair of the layout by the lead, with two more full checks that failed at the next place | 04:43 | 04:58 | 15, lost to F-25 | lead | 53% | 61% |
+| Repair of the layout by the lead, with two more full checks that failed at the next place | 04:43 | 04:56 | 13, lost to F-25 | lead | 53% | 61% |
+| Full check of the repaired game, `2573f40`: passed | 04:56 | 05:01 | 4.8 | lead | 54% | 62% |
 
 Each named role started by name so far: `game-designer`, `game-master`, `gameplay-engineer`, `art-director`, `producer`, `game-artist`, `audio-designer`.
 
