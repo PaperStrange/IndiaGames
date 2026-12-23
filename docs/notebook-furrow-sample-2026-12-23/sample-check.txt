@@ -1,0 +1,48 @@
+pass  no WebGL: "This browser offers no WebGL 2, so this page shows Print." / "Water reaches the seed along your line." / "The moth follows the way you opened." 
+pass  page at 390 x 844: drawing 354 x 253, lowest control ends at 611, smallest text 14 px, small targets: none, width 390
+pass  requests at 390 x 844: 2 outside, both three.js from cdnjs: true; page errors: none
+pass  growth, four stored lines: 1, 1, 12, 5; expected 1, 1, 12 for the waves, 5 for the loops
+pass  rule, 20 stored drawings: verdict, reason and path equal
+pass  page at 1280 x 800: drawing 687 x 426, lowest control ends at 788, smallest text 14 px, small targets: none, width 1280
+pass  requests at 1280 x 800: 2 outside, both three.js from cdnjs: true; page errors: none
+pass  words against their ground: 13.5, 11.2, 5.6, 13.5
+pass  water, over the blot: Furrow 100.0%, Print 100.0% of 380 places; 0 overprint pixels beyond
+pass  colour, over the blot, tilt 0, curl 520: {"pink":1189,"teal":6809,"overprint":29461,"ink":70767,"paper":1063274,"other":0}
+pass  leaf, the line shows on the back: 4197 pixels change
+pass  water, under the blot: Furrow 100.0%, Print 100.0% of 388 places; 0 overprint pixels beyond
+pass  colour, over the blot, tilt 22, curl 486: {"pink":1710,"teal":6412,"overprint":27100,"ink":62732,"paper":1002046,"other":0}
+pass  water, through the blot: Furrow 100.0%, Print 100.0% of 99 places; 0 overprint pixels beyond
+pass  growth by mouse, calm line, shaking hand: 1 from 128 points
+pass  water, stops half way: Furrow 100.0%, Print 100.0% of 237 places; 0 overprint pixels beyond
+pass  colour, over the blot, tilt 10, curl 200: {"pink":34340,"teal":850,"overprint":0,"ink":18127,"paper":1105808,"other":0}
+pass  reduced motion: 1 frame for a test, 1 for a page turn
+pass  water, gap erased: Furrow 100.0%, Print 100.0% of 177 places; 0 overprint pixels beyond
+pass  colour, gap erased, tilt 0, curl 520: {"pink":15057,"teal":3270,"overprint":13960,"ink":71250,"paper":1067963,"other":0}
+pass  growth by mouse, low calm line, shaking hand: 1 from 108 points
+pass  water, gap repaired: Furrow 100.0%, Print 100.0% of 380 places; 0 overprint pixels beyond
+pass  colour, gap erased, tilt 22, curl 486: {"pink":14288,"teal":3032,"overprint":12782,"ink":63181,"paper":1006717,"other":0}
+pass  keys alone, both pages in Furrow: "Water reaches the seed along your line." / "The moth follows the way you opened."
+pass  colour, gap erased, tilt 10, curl 200: {"pink":34340,"teal":850,"overprint":0,"ink":18127,"paper":1105808,"other":0}
+pass  water, crossing: Furrow 100.0%, Print 100.0% of 372 places; 0 overprint pixels beyond
+pass  water, loop: Furrow 100.0%, Print 100.0% of 404 places; 0 overprint pixels beyond
+pass  growth by mouse, four wide waves, shaking hand: 9 from 167 points
+pass  water, blot and a way round: Furrow 100.0%, Print 100.0% of 143 places; 0 overprint pixels beyond
+pass  colour, both walls open, tilt 0, curl 520: {"pink":50654,"teal":3910,"overprint":763,"ink":22773,"paper":1093400,"other":0}
+pass  rest: 0 frames in 0.8 s after everything has settled
+pass  leaf by mouse: held at 338, pushed back to 520, page 0 then 2
+pass  colour, both walls open, tilt 22, curl 486: {"pink":46348,"teal":3620,"overprint":708,"ink":19755,"paper":1029569,"other":0}
+pass  water, two lines that touch: Furrow 100.0%, Print 100.0% of 388 places; 0 overprint pixels beyond
+pass  growth by touch, calm line, shaking hand: 1 from 128 points
+pass  colour, both walls open, tilt 10, curl 200: {"pink":3620,"teal":2946,"overprint":1837,"ink":49967,"paper":1100755,"other":0}
+pass  pen, five places, flat and after touching the tipped pad: at most 0.37 CSS px from the middle of the groove
+pass  colour, one wall open, tilt 0, curl 520: {"pink":51234,"teal":4765,"overprint":0,"ink":22532,"paper":1092969,"other":0}
+pass  growth by touch, low calm line, shaking hand: 1 from 108 points
+pass  colour, one wall open, tilt 22, curl 486: {"pink":46855,"teal":4406,"overprint":0,"ink":19555,"paper":1029184,"other":0}
+pass  colour, one wall open, tilt 10, curl 200: {"pink":3620,"teal":2946,"overprint":1837,"ink":49967,"paper":1100755,"other":0}
+pass  leaf by touch: held at 338, pushed back to 520, page 2 then 0
+pass  growth by touch, four wide waves, shaking hand: 9 from 167 points
+pass  leaf by keys: held at 360, pushed back to 520, then turned
+pass  cost: at most 1238 triangles and 9 draw calls
+pass  ten turns: geometries/textures/programs 8/6/6 to 8/6/6
+pass  picture against rule, 168 pairs: joined or open in both alike
+all 47 pass

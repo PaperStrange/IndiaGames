@@ -1,0 +1,12 @@
+groove 14, laptop, tilt 0: narrowest 2.63 CSS px of 19 places; below 1 px: none
+groove 14, laptop, tilt 22: narrowest 1.50 CSS px of 19 places; below 1 px: none
+groove 14, laptop, tilt 25: narrowest 0.75 CSS px of 19 places; below 1 px: 45 (0.75)
+groove 14, phone, tilt 0: narrowest 1.37 CSS px of 19 places; below 1 px: none
+groove 14, phone, tilt 22: narrowest 0.88 CSS px of 19 places; below 1 px: 60 (0.88)
+groove 14, phone, tilt 25: narrowest 0.34 CSS px of 19 places; below 1 px: 45 (0.34), 60 (0.66)
+groove 18, laptop, tilt 0: narrowest 2.44 CSS px of 19 places; below 1 px: none
+groove 18, laptop, tilt 22: narrowest 1.31 CSS px of 19 places; below 1 px: none
+groove 18, laptop, tilt 25: narrowest 0.56 CSS px of 19 places; below 1 px: 45 (0.56)
+groove 18, phone, tilt 0: narrowest 1.21 CSS px of 19 places; below 1 px: none
+groove 18, phone, tilt 22: narrowest 0.77 CSS px of 19 places; below 1 px: 45 (0.80), 60 (0.77)
+groove 18, phone, tilt 25: narrowest 0.55 CSS px of 19 places; below 1 px: 45 (0.57), 60 (0.55)

@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tom's Notebook: Print and Furrow</title>
+<meta name="claude:search" content="A drawing sample for the browser game Tom's Notebook. A person draws a line with a finger or a mouse, water runs along it, and a moth flies through the gaps they rub out. One switch shows the same line in two views: a flat two-ink print, and a groove with raised paper rims. Also called the furrow sample.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--paper:#E7E5DE;--pink:#FF4FA3;--teal:#00878F;--overprint:#002A5B;--ink:#1C1C1C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Georgia,serif;overflow-x:clip}
+main{width:min(100% - 32px,max(358px,calc((100svh - 372px) * 840 / 520)));margin:auto;padding:8px 0 40px}
+h1{font-size:24px;line-height:1.2;margin:0 0 8px;font-weight:500;color:var(--overprint)}
+h2{font-size:22px;line-height:1.2;margin:32px 0 8px;font-weight:500;color:var(--overprint)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button{flex:1 1 0;min-height:44px;font:15px/1.2 system-ui,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:4px 8px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+button.main{background:var(--pink)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--overprint);outline-offset:3px}
+#stage{position:relative;aspect-ratio:840/520;touch-action:none;cursor:crosshair;margin:24px 2px 0;user-select:none;-webkit-user-select:none}
+#stage canvas{position:absolute;pointer-events:none;display:block}
+#flat{inset:0;width:100%;height:100%;outline:2px solid var(--ink);box-shadow:4px 4px 0 var(--teal)}
+#relief{visibility:hidden}
+body[data-view=furrow] #relief{visibility:visible}
+body[data-view=furrow] #flat{visibility:hidden}
+#words{position:absolute;inset:0;pointer-events:none;font-size:15px;line-height:1.1}
+#words span{position:absolute;transform:translate(-50%,-100%)}
+#nib{position:absolute;pointer-events:none;border:2px dashed var(--overprint);border-radius:50%;transform:translate(-50%,-50%);display:none}
+#nib.down{border-style:solid}
+#pull{display:grid;place-items:center;min-height:44px;margin:6px 2px 0;touch-action:none;cursor:grab;font:15px/1.2 system-ui,sans-serif;border-top:2px dashed var(--ink);user-select:none;-webkit-user-select:none}
+#tipRow{display:flex;align-items:center;gap:12px;min-height:44px;font:15px/1.2 system-ui,sans-serif}
+#tip{flex:1;height:44px;margin:0;accent-color:var(--overprint)}
+body[data-view=print] :is(#pull,#tipRow){visibility:hidden}
+#says{margin:0;min-height:44px;font-size:15px;line-height:1.4}
+ul{margin:0;padding-left:24px}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0}
+#answers label{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+#answers input{width:20px;height:20px;margin:0;accent-color:var(--overprint)}
+li{margin:6px 0}
+.small{font:14px/1.5 system-ui,sans-serif}
+@media(max-width:720px){#stage{aspect-ratio:840/600}h1{font-size:20px;margin-bottom:4px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdnjs.cloudflare.com/ajax/libs/three.js/0.186.1/three.module.min.js","https://cdnjs.cloudflare.com/ajax/libs/three.js/0.186.1/three.core.js":"https://cdnjs.cloudflare.com/ajax/libs/three.js/0.186.1/three.core.min.js"}}</script>
+</head>
+<body data-view="print">
+<main>
+<h1>One line, two views</h1>
+<div class="row" role="group" aria-label="View">
+<button id="showPrint" aria-pressed="true">Print</button>
+<button id="showFurrow" aria-pressed="false" disabled>Furrow</button>
+</div>
+<div id="stage" tabindex="0" role="application" aria-label="Page to draw on" aria-describedby="keys">
+<canvas id="flat"></canvas>
+<canvas id="relief" aria-hidden="true"></canvas>
+<div id="words"></div>
+<div id="nib"></div>
+</div>
+<div id="pull" tabindex="0" role="slider" aria-label="Lift the page by its lower edge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">Pull the page up from here</div>
+<p id="says" role="status"></p>
+<div class="row">
+<button id="draw" aria-pressed="true">Ink</button>
+<button id="erase" aria-pressed="false">Eraser</button>
+<button id="undo">Undo</button>
+<button id="clear">Clear</button>
+</div>
+<div class="row">
+<button id="test" class="main">Release water</button>
+<button id="turn">Turn the page</button>
+</div>
+<div id="tipRow"><label for="tip">Tip the pad</label><input id="tip" type="range" min="0" max="25" step="1" value="0"></div>
+
+<h2>Things to try</h2>
+<ul>
+<li>Begin in Print. Lead the water around the dark blot to the seed.</li>
+<li>Switch to Furrow with the same line on the page, and release the water again.</li>
+<li>Draw one calm line and one with waves. See what grows at the bends.</li>
+<li>Turn the page. Rub a gap in both tall walls, and let the moth fly.</li>
+<li>In Furrow, pull the page up slowly, hold it, push it back. Tip the pad.</li>
+</ul>
+
+<fieldset id="answers">
+<legend><h2>In which of the two views would you draw a second line?</h2></legend>
+<label><input type="radio" name="answer" value="A">A. Furrow</label>
+<label><input type="radio" name="answer" value="B">B. Furrow, with more pink</label>
+<label><input type="radio" name="answer" value="C">C. The ink itself should stand up</label>
+<label><input type="radio" name="answer" value="D">D. Print</label>
+<label><input type="radio" name="answer" value="E">E. No difference</label>
+<label><input type="radio" name="answer" value="F">F. I would draw no second line in either</label>
+</fieldset>
+<p id="chosen" role="status">Choose one, then send the team its letter. This page keeps and sends nothing.</p>
+
+<h2>About this page</h2>
+<p class="small" id="pace">Frame time: move something in Furrow to read it.</p>
+<p class="small" id="keys">Keyboard: focus the page. Arrows move the nib, with Shift farther. Space lowers and lifts it. D draws, E erases, Enter tests. On the edge below the page, arrows lift it and Enter turns it.</p>
+<p class="small">AI agents wrote this page: its code, its words and its drawings, which the code makes as you play. Nothing is generated by AI while you draw, and nothing you draw leaves this page.</p>
+</main>
+
+<script type="module">
+const PAGE_WIDTH = 840;
+const PAGE_HEIGHT = 520;
+const CELL = 10;
+const COLUMNS = 84;
+const ROWS = 52;
+const INKS = { pink: '#FF4FA3', teal: '#00878F', overprint: '#002A5B', ink: '#1C1C1C' };
+const PAPER = '#E7E5DE';
+const params = new URLSearchParams(location.search);
+const element = (id) => document.getElementById(id);
+const stage = element('stage');
+const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+
+// ---- 规则：与 game/src/ink/engine.ts 相同，只含第 1 页（WATER）与第 3 页（MOTH）
+const WATER = 0;
+const MOTH = 2;
+const cellAt = (x, y) => clamp(Math.floor(y / CELL), 0, ROWS - 1) * COLUMNS + clamp(Math.floor(x / CELL), 0, COLUMNS - 1);
+const cellCenter = (index) => ({ x: (index % COLUMNS) * CELL + CELL / 2, y: Math.floor(index / COLUMNS) * CELL + CELL / 2 });
+function deposit(grid, mark) {
+  const radius = mark.tool === 'draw' ? 13 : 25;
+  const value = mark.tool === 'draw' ? 1 : 0;
+  const stamp = (x, y) => {
+    for (let row = Math.max(0, Math.floor((y - radius) / CELL)); row <= Math.min(ROWS - 1, Math.floor((y + radius) / CELL)); row += 1)
+      for (let column = Math.max(0, Math.floor((x - radius) / CELL)); column <= Math.min(COLUMNS - 1, Math.floor((x + radius) / CELL)); column += 1)
+        if (Math.hypot(column * CELL + 5 - x, row * CELL + 5 - y) <= radius) grid[row * COLUMNS + column] = value;
+  };
+  mark.points.forEach((here, index) => {
+    const before = mark.points[index - 1] ?? here;
+    const steps = Math.max(1, Math.ceil(distance(before, here) / 4));
+    for (let step = 0; step <= steps; step += 1) stamp(before.x + ((here.x - before.x) * step) / steps, before.y + ((here.y - before.y) * step) / steps);
+  });
+}
+function wallsOf(page) {
+  if (page === WATER) return [];
+  const wall = (x) => ({ tool: 'draw', points: [{ x, y: 0 }, { x, y: PAGE_HEIGHT - 1 }] });
+  const ring = { tool: 'draw', points: Array.from({ length: 65 }, (_, i) => ({ x: 720 + Math.cos((i / 64) * Math.PI * 2) * 54, y: 410 + Math.sin((i / 64) * Math.PI * 2) * 54 })) };
+  return [wall(300), wall(550), ring];
+}
+function raster(page, marks) {
+  const grid = new Uint8Array(COLUMNS * ROWS);
+  [...wallsOf(page), ...marks].forEach((mark) => deposit(grid, mark));
+  return grid;
+}
+function besides(index) {
+  const result = [];
+  const column = index % COLUMNS;
+  const row = Math.floor(index / COLUMNS);
+  if (column) result.push(index - 1);
+  if (column < COLUMNS - 1) result.push(index + 1);
+  if (row) result.push(index - COLUMNS);
+  if (row < ROWS - 1) result.push(index + COLUMNS);
+  return result;
+}
+// steps 是从起点数的格数；水的先后顺序由它决定
+function search(grid, start, value) {
+  const previous = new Int32Array(grid.length).fill(-2);
+  const steps = new Int32Array(grid.length).fill(-1);
+  const reached = [];
+  if (grid[start] === value) {
+    previous[start] = -1;
+    steps[start] = 0;
+    reached.push(start);
+  }
+  for (const index of reached)
+    for (const next of besides(index))
+      if (previous[next] === -2 && grid[next] === value) {
+        previous[next] = index;
+        steps[next] = steps[index] + 1;
+        reached.push(next);
+      }
+  return { previous, steps, reached };
+}
+function pathTo(previous, goal) {
+  if (previous[goal] === -2) return [];
+  const path = [goal];
+  while (previous[path.at(-1)] >= 0) path.push(previous[path.at(-1)]);
+  return path.reverse();
+}
+function evaluate(page, marks) {
+  const grid = raster(page, marks);
+  if (page === WATER) {
+    const found = search(grid, cellAt(80, 260), 1);
+    const spill = found.reached.find((index) => Math.hypot(cellCenter(index).x - 420, cellCenter(index).y - 260) < 76);
+    if (spill !== undefined) return { ok: false, reason: 'spill', path: pathTo(found.previous, spill), steps: found.steps };
+    const path = pathTo(found.previous, cellAt(750, 260));
+    if (path.length) return { ok: true, reason: 'watered', path, steps: found.steps };
+    return { ok: false, reason: 'dry', path: found.reached.length ? pathTo(found.previous, found.reached.at(-1)) : [], steps: found.steps };
+  }
+  const original = raster(MOTH, []);
+  const bank = Array.from(original.keys()).filter((index) => original[index] && Math.hypot(cellCenter(index).x - 720, cellCenter(index).y - 410) < 70);
+  const damaged = bank.filter((index) => !grid[index]);
+  if ((bank.length - damaged.length) / bank.length < 0.85) return { ok: false, reason: 'bank', path: [], damaged };
+  const path = pathTo(search(grid, cellAt(80, 230), 0).previous, cellAt(760, 230));
+  return { ok: path.length > 0, reason: path.length ? 'free' : 'closed', path, damaged };
+}
+
+// ---- 长芽：线先平滑，再读弯；末端总有一株
+const GROWTH_STEP = 5;
+const SMOOTHING_UNITS = 14;
+const BEND_REACH_UNITS = 25;
+const MIN_BEND_DEGREES = 38;
+const MIN_LEAF_GAP_UNITS = 52;
+function resample(points) {
+  const result = [points[0]];
+  let left = GROWTH_STEP;
+  for (let index = 1; index < points.length; index += 1) {
+    let { x, y } = points[index - 1];
+    let span = distance(points[index - 1], points[index]);
+    while (span >= left) {
+      x += ((points[index].x - x) * left) / span;
+      y += ((points[index].y - y) * left) / span;
+      result.push({ x, y });
+      span -= left;
+      left = GROWTH_STEP;
+    }
+    left -= span;
+  }
+  return result;
+}
+function smooth(points) {
+  const reach = Math.ceil((SMOOTHING_UNITS * 2.5) / GROWTH_STEP);
+  return points.map((_, index) => {
+    const span = Math.min(reach, index, points.length - 1 - index);
+    let [x, y, total] = [0, 0, 0];
+    for (let offset = -span; offset <= span; offset += 1) {
+      const weight = Math.exp(-0.5 * ((offset * GROWTH_STEP) / SMOOTHING_UNITS) ** 2);
+      x += points[index + offset].x * weight;
+      y += points[index + offset].y * weight;
+      total += weight;
+    }
+    return { x: x / total, y: y / total };
+  });
+}
+function bendsOf(points) {
+  const line = smooth(resample(points));
+  const reach = BEND_REACH_UNITS / GROWTH_STEP;
+  const chosen = [];
+  line
+    .map((here, index) => {
+      const [before, after] = [line[index - reach], line[index + reach]];
+      if (!before || !after) return { here, bend: 0 };
+      const turn = Math.atan2(after.y - here.y, after.x - here.x) - Math.atan2(here.y - before.y, here.x - before.x);
+      return { here, bend: (Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn))) * 180) / Math.PI };
+    })
+    .filter(({ bend }) => bend >= MIN_BEND_DEGREES)
+    .toSorted((first, second) => second.bend - first.bend)
+    .forEach(({ here }) => {
+      if (distance(here, line.at(-1)) >= MIN_LEAF_GAP_UNITS && chosen.every((other) => distance(other, here) >= MIN_LEAF_GAP_UNITS)) chosen.push(here);
+    });
+  return chosen;
+}
+function leavesOf(marks) {
+  const lines = marks.filter((mark) => mark.tool === 'draw').map((mark) => mark.points);
+  return lines.length ? [...lines.flatMap(bendsOf), lines.at(-1).at(-1)] : [];
+}
+
+// ---- 状态
+const TEXT = {
+  [WATER]: { test: 'Release water', ready: 'Draw an ink line from the drop to the seed, around the blot. Then release the water.', goal: [750, 260] },
+  [MOTH]: { test: 'Let it fly', ready: 'Rub a gap in both tall walls. Keep the round seed bank. Then let the moth fly.', goal: [760, 230] },
+};
+const SAYS = {
+  revised: 'Your line has changed. Test what it does.',
+  full: 'This line is kept. Lift, then start another.',
+  dry: 'The water stops here. Join any gaps between the drop and the seed.',
+  spill: 'The blot drinks the water. Rub out the part that touches it, then draw around it.',
+  watered: 'Water reaches the seed along your line.',
+  closed: 'The moth cannot cross yet. Open a gap in each tall wall.',
+  bank: 'The seed bank is open. Undo, or draw over the missing part.',
+  free: 'The moth follows the way you opened.',
+};
+const WORDS = { [WATER]: [['water', 80, 330], ['thirsty blot', 420, 385], ['seed', 750, 330]], [MOTH]: [['visitor', 80, 300], ['garden', 760, 328], ['seed bank', 720, 505]] };
+const MAX_POINTS = 1200;
+const LEAF_LIFT_CURL = PAGE_HEIGHT - 34;
+const TURNED_CURL = -110;
+const TEST_TILT = 22;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const drawings = { [WATER]: [], [MOTH]: [] };
+const state = { page: WATER, view: 'print', tool: 'draw', active: null, result: null, leaves: [], full: false };
+// moving 里的数字随时间变化：front 水的前沿，growth 叶片立起，flight 蛾的路程，bump 蛾被挡住，curl 翻页，tilt 纸簿的倾斜
+const moving = { front: 0, growth: 0, flight: 0, bump: 0, curl: PAGE_HEIGHT, tilt: 0 };
+const cursor = { x: 80, y: 260, visible: false, down: false };
+const marksHere = () => drawings[state.page];
+const otherPage = () => (state.page === WATER ? MOTH : WATER);
+
+// ---- 纸页上的图画：同一个函数印在 Print 上，也印进 Furrow 的 texture；四种颜色由 inks 给出
+const LEAF_PATHS = ['M0 0Q-26 -6 -20 -30Q-2 -22 0 0', 'M0 0Q24 -8 22 -26Q4 -20 0 0'];
+const WING_PATHS = ['M0 0Q-38 -36 -33 0Q-20 25 0 3', 'M0 0Q38 -36 33 0Q20 25 0 3'];
+const path = (text) => new Path2D(text);
+const at = (x, y, text) => {
+  const moved = new Path2D();
+  moved.addPath(path(text), new DOMMatrix([1, 0, 0, 1, x, y]));
+  return moved;
+};
+const SPROUT = 'M748 272Q744 236 750 214h4Q750 236 756 272ZM750 232Q722 206 716 226Q730 238 750 232ZM754 222Q780 196 788 214Q776 230 754 222Z';
+const SHELL = 'M728 262Q730 244 748 246L746 268Q733 274 728 262ZM754 246Q772 244 774 262Q769 274 756 268Z';
+const PLANT = 'M-2 9Q-7 -14 -2 -29h4Q-3 -14 2 9ZM-2 -9Q-33 -35 -25 -8Q-11 1 -2 -9M0 -20Q27 -44 24 -19Q14 -6 0 -20M-1 -24Q-19 -58 -34 -45Q-39 -25 -1 -24M0 -33Q27 -67 40 -43Q30 -25 0 -33';
+const BLOT = 'M352 217Q360 184 391 192Q442 165 471 203Q508 214 491 253Q520 287 475 309Q451 351 412 326Q368 339 356 301Q322 273 352 217Z';
+function printTeal(target, page, opened, teal) {
+  target.fillStyle = teal;
+  target.strokeStyle = teal;
+  if (page === MOTH) {
+    target.fill(at(760, 251, PLANT));
+    return;
+  }
+  target.fill(path('M80 223C77 233 61 251 61 264a19 19 0 0038 0c0-13-16-31-19-41'));
+  target.lineWidth = 2;
+  target.setLineDash([4, 6]);
+  target.stroke(path('M111 260a31 31 0 10-62 0a31 31 0 1062 0'));
+  target.setLineDash([]);
+  if (opened) target.fill(path(SPROUT));
+}
+function printDark(target, page, opened, inks) {
+  target.strokeStyle = inks.ink;
+  target.fillStyle = inks.ink;
+  target.lineWidth = 2;
+  target.stroke(path('M20 26H820M20 494H820M35 20V500'));
+  if (page === WATER) {
+    target.fill(path(BLOT));
+    target.stroke(path('M111 260H146m-8-6 8 6-8 6'));
+    target.fillStyle = inks.pink;
+    if (opened) {
+      target.fill(path(SHELL));
+      target.save();
+      target.clip(path(SHELL));
+      target.fillStyle = inks.overprint;
+      target.fill(path(SPROUT));
+      target.restore();
+      return;
+    }
+    target.beginPath();
+    target.ellipse(750, 260, 19, 13, (-25 * Math.PI) / 180, 0, Math.PI * 2);
+    target.fill();
+    target.lineWidth = 3;
+    target.stroke(path('M742 266l14-13'));
+    return;
+  }
+  target.setLineDash([5, 5]);
+  target.beginPath();
+  target.arc(720, 410, 37, 0, Math.PI * 2);
+  target.stroke();
+  target.setLineDash([]);
+  for (const [x, y] of [[-15, 0], [10, -13], [13, 13]]) {
+    target.beginPath();
+    target.ellipse(720 + x, 410 + y, 8, 5, -Math.PI / 6, 0, Math.PI * 2);
+    target.fill();
+  }
+  target.lineWidth = 3;
+  target.stroke(path('M735 262h50'));
+  if (!opened) return;
+  for (const turn of [0, 60, 120]) {
+    target.fillStyle = inks.pink;
+    target.beginPath();
+    target.ellipse(760, 209, 9, 19, (turn * Math.PI) / 180, 0, Math.PI * 2);
+    target.fill();
+  }
+  target.fillStyle = inks.ink;
+  target.beginPath();
+  target.arc(760, 209, 6, 0, Math.PI * 2);
+  target.fill();
+}
+
+// ---- 水与蛾的路线：直角相接的格子取前后三格的平均，两端保持原位
+const TRAIL_REACH = 3;
+function trailOf(cells) {
+  const points = cells.map(cellCenter);
+  return points.map((_, index) => {
+    const reach = Math.min(TRAIL_REACH, index, points.length - 1 - index);
+    const near = points.slice(index - reach, index + reach + 1);
+    return { x: near.reduce((sum, p) => sum + p.x, 0) / near.length, y: near.reduce((sum, p) => sum + p.y, 0) / near.length };
+  });
+}
+const cut = (points, share) => points.slice(0, Math.max(1, Math.round(points.length * share)));
+const MOTH_HOME = { x: 80, y: 230 };
+const MOTH_REST = { x: 724, y: 188 };
+const MOTH_HEIGHT = 30;
+const BUMP_UNITS = 26;
+function mothPlace() {
+  if (!state.result?.ok) return { x: MOTH_HOME.x + BUMP_UNITS * Math.sin(moving.bump * Math.PI), y: MOTH_HOME.y, height: 0, flap: 0 };
+  const way = [MOTH_HOME, ...trailOf(state.result.path).slice(2, -2), MOTH_REST];
+  const place = moving.flight * (way.length - 1);
+  const [from, to] = [way[Math.floor(place)], way[Math.ceil(place)]];
+  const share = place - Math.floor(place);
+  const rising = Math.min(1, moving.flight * 6, (1 - moving.flight) * 6 + 0.35);
+  return { x: from.x + (to.x - from.x) * share, y: from.y + (to.y - from.y) * share, height: MOTH_HEIGHT * rising, flap: 0.6 * rising * (moving.flight < 1 ? Math.abs(Math.sin(moving.flight * 34)) : 1) };
+}
+
+// ---- Print：0.3.1 的外观，水印在线的上面
+const LINE_WIDTH = 26;
+const ERASE_WIDTH = 50;
+const HALFTONE_TAIL = 80;
+const HALFTONE_STEP = 7;
+const EDGE_WIDTH = 3;
+const REACH_RADIUS = 18;
+const WATER_WIDTH = 12;
+const flat = element('flat');
+const flatPen = flat.getContext('2d');
+const inkLayer = document.createElement('canvas');
+const inkPen = inkLayer.getContext('2d');
+const tintLayer = document.createElement('canvas');
+const tintPen = tintLayer.getContext('2d');
+function trace(target, points) {
+  target.beginPath();
+  points.forEach((point, index) => (index ? target.lineTo(point.x, point.y) : target.moveTo(point.x, point.y)));
+  // 长度为零的线不会画出圆头，所以一个点要稍微长一些
+  if (points.length === 1) target.lineTo(points[0].x + 0.1, points[0].y);
+  target.stroke();
+}
+function halftoneTail(tail) {
+  const lengths = [0];
+  for (let index = 1; index < tail.length; index += 1) lengths.push(lengths[index - 1] + distance(tail[index - 1], tail[index]));
+  const half = LINE_WIDTH / 2;
+  const [xs, ys] = [tail.map((point) => point.x), tail.map((point) => point.y)];
+  const first = (values) => Math.floor((Math.min(...values) - half) / HALFTONE_STEP) * HALFTONE_STEP + HALFTONE_STEP / 2;
+  inkPen.beginPath();
+  for (let x = first(xs); x <= Math.max(...xs) + half; x += HALFTONE_STEP)
+    for (let y = first(ys); y <= Math.max(...ys) + half; y += HALFTONE_STEP) {
+      let nearest = Infinity;
+      let along = 0;
+      for (let index = 1; index < tail.length; index += 1) {
+        const [a, b] = [tail[index - 1], tail[index]];
+        const span = distance(a, b);
+        const share = span ? clamp(((x - a.x) * (b.x - a.x) + (y - a.y) * (b.y - a.y)) / span ** 2, 0, 1) : 0;
+        const away = Math.hypot(x - a.x - share * (b.x - a.x), y - a.y - share * (b.y - a.y));
+        if (away < nearest) [nearest, along] = [away, lengths[index - 1] + share * span];
+      }
+      const radius = (HALFTONE_STEP / 2 + 0.6) * (1 - along / lengths.at(-1));
+      if (nearest > half || radius <= 0.5) continue;
+      inkPen.moveTo(x + radius, y);
+      inkPen.arc(x, y, radius, 0, Math.PI * 2);
+    }
+  inkPen.fill();
+}
+function printMark(mark) {
+  inkPen.globalCompositeOperation = mark.tool === 'erase' ? 'destination-out' : 'source-over';
+  inkPen.strokeStyle = INKS.pink;
+  inkPen.fillStyle = INKS.pink;
+  inkPen.lineWidth = mark.tool === 'erase' ? ERASE_WIDTH : LINE_WIDTH;
+  if (mark !== state.active || mark.tool === 'erase' || mark.points.length < 2) {
+    trace(inkPen, mark.points);
+    return;
+  }
+  let start = mark.points.length - 1;
+  for (let back = 0; start > 0 && back < HALFTONE_TAIL; start -= 1) back += distance(mark.points[start - 1], mark.points[start]);
+  if (start > 0) trace(inkPen, mark.points.slice(0, start + 1));
+  halftoneTail(mark.points.slice(start));
+}
+function printWater(cells) {
+  tintPen.globalCompositeOperation = 'copy';
+  tintPen.drawImage(inkLayer, 0, 0, PAGE_WIDTH, PAGE_HEIGHT);
+  tintPen.globalCompositeOperation = 'source-in';
+  tintPen.fillStyle = INKS.overprint;
+  tintPen.fillRect(0, 0, PAGE_WIDTH, PAGE_HEIGHT);
+  const reach = new Path2D();
+  for (const { x, y } of cells.map(cellCenter)) {
+    reach.moveTo(x + REACH_RADIUS, y);
+    reach.arc(x, y, REACH_RADIUS, 0, Math.PI * 2);
+  }
+  inkPen.save();
+  inkPen.clip(reach);
+  inkPen.globalCompositeOperation = 'destination-over';
+  for (let turn = 0; turn < 8; turn += 1) inkPen.drawImage(tintLayer, Math.cos((turn * Math.PI) / 4) * EDGE_WIDTH, Math.sin((turn * Math.PI) / 4) * EDGE_WIDTH, PAGE_WIDTH, PAGE_HEIGHT);
+  inkPen.restore();
+  inkPen.globalCompositeOperation = 'source-atop';
+  inkPen.strokeStyle = INKS.overprint;
+  inkPen.lineWidth = WATER_WIDTH;
+  trace(inkPen, trailOf(cells));
+}
+function paintFlat() {
+  const scaleX = flat.width / PAGE_WIDTH;
+  const scaleY = flat.height / PAGE_HEIGHT;
+  const box = stage.getBoundingClientRect();
+  const register = [(2 * PAGE_WIDTH) / box.width, (2 * PAGE_HEIGHT) / box.height];
+  const { page, result } = state;
+  const opened = Boolean(result?.ok);
+  for (const pen of [flatPen, inkPen, tintPen]) {
+    pen.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+    pen.lineCap = 'round';
+    pen.lineJoin = 'round';
+  }
+  inkPen.globalCompositeOperation = 'source-over';
+  inkPen.clearRect(0, 0, PAGE_WIDTH, PAGE_HEIGHT);
+  [...wallsOf(page), ...marksHere(), ...(state.active ? [state.active] : [])].forEach(printMark);
+  const route = result && page === WATER ? cut(result.path, moving.front) : [];
+  if (route.length) printWater(route);
+  flatPen.fillStyle = PAPER;
+  flatPen.fillRect(0, 0, PAGE_WIDTH, PAGE_HEIGHT);
+  flatPen.lineCap = 'butt';
+  printDark(flatPen, page, opened, INKS);
+  const onTeal = (work) => {
+    flatPen.save();
+    flatPen.translate(...register);
+    work();
+    flatPen.restore();
+  };
+  onTeal(() => printTeal(flatPen, page, opened, INKS.teal));
+  flatPen.drawImage(inkLayer, 0, 0, PAGE_WIDTH, PAGE_HEIGHT);
+  flatPen.lineCap = 'round';
+  onTeal(() => {
+    flatPen.strokeStyle = INKS.teal;
+    flatPen.fillStyle = INKS.teal;
+    if (route.length) {
+      flatPen.lineWidth = 6;
+      flatPen.setLineDash([7, 14]);
+      flatPen.lineDashOffset = -42 * moving.front;
+      trace(flatPen, trailOf(route));
+      flatPen.setLineDash([]);
+    }
+    for (const { x, y } of moving.growth ? state.leaves : []) LEAF_PATHS.forEach((leaf) => flatPen.fill(at(x, y, leaf)));
+  });
+  if (page === MOTH) {
+    const { x, y } = mothPlace();
+    flatPen.fillStyle = INKS.ink;
+    WING_PATHS.forEach((wing) => flatPen.fill(at(x, y, wing)));
+    flatPen.fillRect(x - 2, y - 10, 4, 25);
+  }
+  flatPen.fillStyle = INKS.ink;
+  for (const { x, y } of (result?.damaged ?? []).map(cellCenter)) flatPen.fillRect(x - 5, y - 5, 10, 10);
+  if (result && !result.ok && result.path.length && moving.front === 1) {
+    const end = cellCenter(result.path.at(-1));
+    flatPen.strokeStyle = INKS.ink;
+    flatPen.lineWidth = 4;
+    flatPen.stroke(at(end.x, end.y, 'M-8 -8L8 8M8 -8L-8 8'));
+  }
+}
+
+// ---- 画面更新：只有在有东西移动或纸页改变时才画
+const SLOW_FRAME_MS = 33;
+const tweens = new Map();
+const pace = { gaps: [], last: 0, slow: false, drawn: 0 };
+let relief = null;
+let requested = false;
+function requestDraw() {
+  if (requested) return;
+  requested = true;
+  requestAnimationFrame(frame);
+}
+function frame(now) {
+  requested = false;
+  for (const [name, { from, to, startedAt, lasts, then }] of tweens) {
+    const share = clamp((now - startedAt) / lasts, 0, 1);
+    moving[name] = share < 1 ? from + (to - from) * share * (2 - share) : to;
+    if (share < 1) continue;
+    tweens.delete(name);
+    then?.();
+  }
+  const busy = tweens.size > 0 || state.active !== null || pull.held;
+  if (state.view === 'furrow') {
+    if (busy && pace.last) pace.gaps.push(now - pace.last);
+    pace.last = busy ? now : 0;
+    relief.draw(busy && pace.slow ? 1 : relief.fullRatio);
+    if (!busy) tellPace();
+  } else paintFlat();
+  pace.drawn += 1;
+  showOverlay();
+  if (tweens.size) requestDraw();
+}
+function tellPace() {
+  const gaps = pace.gaps.splice(0).filter((gap) => gap < 500);
+  if (gaps.length < 8) return;
+  const middle = gaps.toSorted((first, second) => first - second)[Math.floor(gaps.length / 2)];
+  element('pace').textContent = `Frame time: ${Math.round(middle)} ms while something moved in Furrow, drawn at pixel ratio ${pace.slow ? 1 : relief.fullRatio}.`;
+  if (middle > SLOW_FRAME_MS) pace.slow = true;
+}
+function move(name, to, lasts, then) {
+  tweens.delete(name);
+  if (calm.matches || lasts === 0) {
+    moving[name] = to;
+    then?.();
+  } else if (moving[name] !== to || then) tweens.set(name, { from: moving[name], to, startedAt: performance.now(), lasts, then });
+  requestDraw();
+}
+function settle() {
+  tweens.clear();
+  Object.assign(moving, { front: 0, growth: 0, flight: 0, bump: 0, curl: PAGE_HEIGHT, tilt: 0 });
+}
+function showOverlay() {
+  const upright = moving.curl > LEAF_LIFT_CURL - 1;
+  const words = element('words');
+  words.style.visibility = upright ? 'visible' : 'hidden';
+  words.style.transform = state.view === 'furrow' ? `scaleY(${Math.cos((moving.tilt * Math.PI) / 180)})` : '';
+  element('tip').value = moving.tilt;
+  element('pull').setAttribute('aria-valuenow', Math.round(((PAGE_HEIGHT - moving.curl) / (PAGE_HEIGHT - TURNED_CURL)) * 100));
+  const nib = element('nib');
+  nib.style.display = cursor.visible ? 'block' : 'none';
+  nib.classList.toggle('down', cursor.down);
+  nib.style.left = `${(cursor.x / PAGE_WIDTH) * 100}%`;
+  nib.style.top = `${(cursor.y / PAGE_HEIGHT) * 100}%`;
+  nib.style.width = `${((state.tool === 'erase' ? 50 : 30) / PAGE_WIDTH) * 100}%`;
+  nib.style.aspectRatio = '1';
+}
+function showControls() {
+  const { page, view, tool, result } = state;
+  document.body.dataset.view = view;
+  element('showPrint').setAttribute('aria-pressed', view === 'print');
+  element('showFurrow').setAttribute('aria-pressed', view === 'furrow');
+  element('draw').setAttribute('aria-pressed', tool === 'draw');
+  element('erase').setAttribute('aria-pressed', tool === 'erase');
+  element('undo').disabled = marksHere().length === 0;
+  element('clear').disabled = marksHere().length === 0;
+  element('test').textContent = TEXT[page].test;
+  element('says').textContent = state.full ? SAYS.full : result ? SAYS[result.reason] : marksHere().length ? SAYS.revised : TEXT[page].ready;
+  element('words').replaceChildren(
+    ...WORDS[page].map(([word, x, y]) => {
+      const label = document.createElement('span');
+      label.textContent = word;
+      label.style.left = `${(x / PAGE_WIDTH) * 100}%`;
+      label.style.top = `${(y / PAGE_HEIGHT) * 100}%`;
+      return label;
+    }),
+  );
+}
+function pageChanged() {
+  relief?.layPage(state.page);
+  showControls();
+  requestDraw();
+}
+
+// ---- 玩家的动作
+function changeInk() {
+  if (state.result) {
+    state.result = null;
+    state.leaves = [];
+    relief?.dry(state.page);
+  }
+  settle();
+}
+function beginMark(point) {
+  changeInk();
+  state.full = false;
+  state.active = { tool: state.tool, points: [point] };
+  relief?.plough(state.page, state.active, 0);
+  requestDraw();
+}
+function extendMark(point) {
+  const { active } = state;
+  if (!active || distance(active.points.at(-1), point) <= 2) return;
+  active.points.push(point);
+  relief?.plough(state.page, active, active.points.length - 2);
+  requestDraw();
+  if (active.points.length < MAX_POINTS) return;
+  endMark();
+  state.full = true;
+  showControls();
+}
+function endMark() {
+  cursor.down = false;
+  if (!state.active) return;
+  marksHere().push(state.active);
+  state.active = null;
+  pageChanged();
+}
+function runTest() {
+  endMark();
+  changeInk();
+  state.full = false;
+  const result = evaluate(state.page, marksHere());
+  state.result = result;
+  state.leaves = result.ok ? leavesOf(marksHere()) : [];
+  relief?.wet(state.page, result);
+  relief?.printPage(state.page, result.ok);
+  showControls();
+  const grow = () => {
+    if (!result.ok) return;
+    move('growth', 1, 260);
+    if (state.view === 'furrow') move('curl', LEAF_LIFT_CURL, 260);
+  };
+  if (state.view === 'furrow') move('tilt', TEST_TILT, 420);
+  if (state.page === WATER) move('front', 1, 900, grow);
+  else if (result.ok) move('flight', 1, 940, grow);
+  else move('bump', 1, 600);
+}
+function arrive() {
+  endMark();
+  state.page = otherPage();
+  state.tool = state.page === MOTH ? 'erase' : 'draw';
+  state.result = null;
+  state.leaves = [];
+  state.full = false;
+  settle();
+  Object.assign(cursor, state.page === MOTH ? { x: 300, y: 230 } : { x: 80, y: 260 });
+  relief?.dry(state.page);
+  pageChanged();
+}
+function turnPage() {
+  endMark();
+  if (state.view === 'print') {
+    arrive();
+    return;
+  }
+  move('curl', TURNED_CURL, 700, arrive);
+}
+const pointOf = (event) => {
+  const box = stage.getBoundingClientRect();
+  return { x: clamp(((event.clientX - box.left) * PAGE_WIDTH) / box.width, 0, PAGE_WIDTH - 1), y: clamp(((event.clientY - box.top) * PAGE_HEIGHT) / box.height, 0, PAGE_HEIGHT - 1) };
+};
+let penPointer = null;
+stage.addEventListener('pointerdown', (event) => {
+  if (penPointer !== null || event.button !== 0) return;
+  event.preventDefault();
+  endMark();
+  stage.focus({ preventScroll: true });
+  stage.setPointerCapture(event.pointerId);
+  penPointer = event.pointerId;
+  cursor.visible = false;
+  Object.assign(cursor, pointOf(event));
+  beginMark(pointOf(event));
+});
+stage.addEventListener('pointermove', (event) => {
+  if (event.pointerId !== penPointer) return;
+  Object.assign(cursor, pointOf(event));
+  extendMark(pointOf(event));
+});
+const liftPen = (event) => {
+  if (event.pointerId !== penPointer) return;
+  penPointer = null;
+  endMark();
+};
+stage.addEventListener('pointerup', liftPen);
+stage.addEventListener('pointercancel', liftPen);
+function pickTool(tool) {
+  endMark();
+  state.tool = tool;
+  showControls();
+  requestDraw();
+}
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+stage.addEventListener('keydown', (event) => {
+  const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+  const arrow = ARROWS[key];
+  if (!arrow && !['d', 'e', ' ', 'Enter'].includes(key)) return;
+  event.preventDefault();
+  cursor.visible = true;
+  if (key === 'd') pickTool('draw');
+  if (key === 'e') pickTool('erase');
+  if (key === 'Enter' && !event.repeat) runTest();
+  if (key === ' ' && !event.repeat) {
+    if (cursor.down) endMark();
+    else {
+      beginMark({ x: cursor.x, y: cursor.y });
+      cursor.down = true;
+    }
+  }
+  if (arrow) {
+    const step = event.shiftKey ? 50 : 10;
+    cursor.x = clamp(cursor.x + arrow[0] * step, 0, PAGE_WIDTH - 1);
+    cursor.y = clamp(cursor.y + arrow[1] * step, 0, PAGE_HEIGHT - 1);
+    if (cursor.down) extendMark({ x: cursor.x, y: cursor.y });
+  }
+  requestDraw();
+});
+stage.addEventListener('blur', () => {
+  if (cursor.down) endMark();
+});
+// 纸页的下边：拉起、停住、推回，或者让它翻过去。边缘跟着手走，curl 是还平放着的长度
+const ROLL_RADIUS = 46;
+const HALF_ROLL = Math.PI * ROLL_RADIUS;
+const HALFWAY_CURL = 260;
+const KEY_STEP_UNITS = 40;
+const pull = { held: false, pointer: null, from: 0 };
+const curlForLift = (units) => (units <= HALF_ROLL ? PAGE_HEIGHT - units : PAGE_HEIGHT - (units + HALF_ROLL) / 2);
+const restCurl = () => (state.result?.ok ? LEAF_LIFT_CURL : PAGE_HEIGHT);
+const letGo = () => (moving.curl < HALFWAY_CURL ? move('curl', TURNED_CURL, 320, arrive) : move('curl', restCurl(), 260));
+const pullEdge = element('pull');
+function hold(curl) {
+  tweens.delete('curl');
+  moving.curl = clamp(curl, TURNED_CURL, PAGE_HEIGHT);
+  requestDraw();
+}
+pullEdge.addEventListener('pointerdown', (event) => {
+  if (pull.held || event.button !== 0) return;
+  endMark();
+  pullEdge.setPointerCapture(event.pointerId);
+  Object.assign(pull, { held: true, pointer: event.pointerId, from: event.clientY });
+});
+pullEdge.addEventListener('pointermove', (event) => {
+  if (event.pointerId !== pull.pointer) return;
+  hold(curlForLift(Math.max(0, ((pull.from - event.clientY) * PAGE_HEIGHT) / stage.getBoundingClientRect().height)));
+});
+const releaseEdge = (event) => {
+  if (event.pointerId !== pull.pointer) return;
+  Object.assign(pull, { held: false, pointer: null });
+  letGo();
+};
+pullEdge.addEventListener('pointerup', releaseEdge);
+pullEdge.addEventListener('pointercancel', releaseEdge);
+pullEdge.addEventListener('keydown', (event) => {
+  const steps = { ArrowUp: -1, ArrowRight: -1, ArrowDown: 1, ArrowLeft: 1 }[event.key];
+  if (!steps && !['Enter', 'Escape', 'Home', 'End'].includes(event.key)) return;
+  event.preventDefault();
+  if (steps) hold(moving.curl + steps * KEY_STEP_UNITS);
+  else if (event.key === 'Enter' || event.key === 'End') turnPage();
+  else move('curl', restCurl(), 260);
+});
+element('tip').addEventListener('input', (event) => {
+  tweens.delete('tilt');
+  moving.tilt = Number(event.target.value);
+  requestDraw();
+});
+element('draw').addEventListener('click', () => pickTool('draw'));
+element('erase').addEventListener('click', () => pickTool('erase'));
+element('undo').addEventListener('click', () => {
+  changeInk();
+  marksHere().pop();
+  pageChanged();
+});
+element('clear').addEventListener('click', () => {
+  changeInk();
+  drawings[state.page] = [];
+  pageChanged();
+});
+element('test').addEventListener('click', runTest);
+element('turn').addEventListener('click', turnPage);
+function showView(view) {
+  endMark();
+  if (state.view === view) return;
+  state.view = view;
+  if (state.result) {
+    settle();
+    Object.assign(moving, { front: 1, flight: 1, growth: state.result.ok ? 1 : 0 });
+  }
+  showControls();
+  requestDraw();
+}
+element('answers').addEventListener('change', (event) => {
+  element('chosen').textContent = `You chose ${event.target.value}. Send the team this letter, and a word on why if you have one. This page keeps and sends nothing.`;
+});
+element('showPrint').addEventListener('click', () => showView('print'));
+element('showFurrow').addEventListener('click', () => showView('furrow'));
+
+// ---- Furrow：沟、纸唇、光、翻页
+const GROOVE_HALF = Number(params.get('groove') ?? 14) / 2;
+const RIM_WIDTH = Number(params.get('rim') ?? 9);
+const LINE_HALF = GROOVE_HALF + RIM_WIDTH;
+const SHADE_DEPTH = Number(params.get('shade') ?? 2);
+const ROOM_X = 24;
+const ROOM_Y = 40;
+const GROOVE_LEVEL = 230;
+// 横截面：外坡从纸面升到唇顶，内坡从唇顶降到沟边；R 是唇，G 是沟
+const CREST_OUTER = LINE_HALF - (LINE_HALF - GROOVE_HALF) * 0.46;
+const CREST_INNER = LINE_HALF - (LINE_HALF - GROOVE_HALF) * 0.54;
+const PROFILE_STEPS = 6;
+const share = (from, to, radius) => clamp((from - radius) / (from - to), 0, 1);
+const PROFILE = [
+  ...Array.from({ length: PROFILE_STEPS }, (_, index) => LINE_HALF - ((LINE_HALF - CREST_OUTER) * index) / PROFILE_STEPS),
+  ...Array.from({ length: PROFILE_STEPS + 1 }, (_, index) => CREST_INNER - ((CREST_INNER - GROOVE_HALF) * index) / PROFILE_STEPS),
+].map((radius) => ({ width: radius * 2, lip: Math.round(255 * share(LINE_HALF, CREST_OUTER, radius - 0.3)), groove: Math.round(255 * share(CREST_INNER, GROOVE_HALF, radius - 0.3)) }));
+function strokeProfile(target, points) {
+  target.globalCompositeOperation = 'lighten';
+  for (const { width, lip, groove } of PROFILE) {
+    target.strokeStyle = `rgb(${lip},${groove},0)`;
+    target.lineWidth = width;
+    trace(target, points);
+  }
+}
+const aroundEight = (index) => {
+  const column = index % COLUMNS;
+  return [-1, 0, 1].flatMap((down) => [-1, 0, 1].map((right) => [column + right, index + down * COLUMNS + right])).filter(([x, next]) => next !== index && x >= 0 && x < COLUMNS && next >= 0 && next < COLUMNS * ROWS).map(([, next]) => next);
+};
+function labelCells(grid, near) {
+  const labels = new Int32Array(grid.length).fill(-1);
+  let count = 0;
+  for (let start = 0; start < grid.length; start += 1) {
+    if (!grid[start] || labels[start] >= 0) continue;
+    const queue = [start];
+    labels[start] = count;
+    for (const index of queue) for (const next of near(index)) if (grid[next] && labels[next] < 0) {
+      labels[next] = count;
+      queue.push(next);
+    }
+    count += 1;
+  }
+  return labels;
+}
+const pixelCell = (pixel) => Math.floor(Math.floor(pixel / PAGE_WIDTH) / CELL) * COLUMNS + Math.floor((pixel % PAGE_WIDTH) / CELL);
+function pixelsBeside(pixel) {
+  const column = pixel % PAGE_WIDTH;
+  return [column ? pixel - 1 : -1, column < PAGE_WIDTH - 1 ? pixel + 1 : -1, pixel - PAGE_WIDTH, pixel + PAGE_WIDTH].filter((next) => next >= 0 && next < PAGE_WIDTH * PAGE_HEIGHT);
+}
+// 沟按像素分组；groups 里每组带着它的像素
+function groovesOf(target) {
+  const { data } = target.getImageData(0, 0, PAGE_WIDTH, PAGE_HEIGHT);
+  const labels = new Int32Array(PAGE_WIDTH * PAGE_HEIGHT).fill(-1);
+  const groups = [];
+  for (let start = 0; start < labels.length; start += 1) {
+    if (labels[start] >= 0 || data[start * 4 + 1] < GROOVE_LEVEL) continue;
+    const pixels = [start];
+    labels[start] = groups.length;
+    for (const pixel of pixels) for (const next of pixelsBeside(pixel)) if (labels[next] < 0 && data[next * 4 + 1] >= GROOVE_LEVEL) {
+      labels[next] = groups.length;
+      pixels.push(next);
+    }
+    groups.push(pixels);
+  }
+  return { labels, groups };
+}
+const CUT_RADIUS = 4;
+// 图画与规则一致：规则断开的地方把沟切断，规则相连的地方补一段沟
+function agree(target, grid, near) {
+  const cellLabels = labelCells(grid, near);
+  target.globalCompositeOperation = 'source-over';
+  target.fillStyle = '#000';
+  for (const pixels of groovesOf(target).groups) {
+    const owner = new Map();
+    const queue = [];
+    for (const pixel of pixels) {
+      const label = cellLabels[pixelCell(pixel)];
+      if (label < 0) continue;
+      owner.set(pixel, label);
+      queue.push(pixel);
+    }
+    if (queue.length === 0) {
+      for (const pixel of pixels) target.fillRect((pixel % PAGE_WIDTH) - 1, Math.floor(pixel / PAGE_WIDTH) - 1, 3, 3);
+      continue;
+    }
+    if (new Set(owner.values()).size < 2) continue;
+    const inside = new Set(pixels);
+    for (const pixel of queue) for (const next of pixelsBeside(pixel)) {
+      if (!inside.has(next)) continue;
+      if (!owner.has(next)) {
+        owner.set(next, owner.get(pixel));
+        queue.push(next);
+      } else if (owner.get(next) !== owner.get(pixel)) {
+        target.beginPath();
+        target.arc((pixel % PAGE_WIDTH) + 0.5, Math.floor(pixel / PAGE_WIDTH) + 0.5, CUT_RADIUS, 0, Math.PI * 2);
+        target.fill();
+      }
+    }
+  }
+  const { labels, groups } = groovesOf(target);
+  // 每格记下其中像素最多的那条沟，以及离格心最近的沟内像素
+  const cellGroove = new Map();
+  groups.forEach((pixels, group) => {
+    for (const pixel of pixels) {
+      const cell = pixelCell(pixel);
+      if (!grid[cell]) continue;
+      const middle = cellCenter(cell);
+      const place = { x: (pixel % PAGE_WIDTH) + 0.5, y: Math.floor(pixel / PAGE_WIDTH) + 0.5 };
+      const known = cellGroove.get(cell);
+      if (!known || distance(place, middle) < distance(known.place, middle)) cellGroove.set(cell, { group: labels[pixel], place });
+    }
+  });
+  const joined = groups.map((_, group) => group);
+  const rootOf = (group) => (joined[group] === group ? group : rootOf(joined[group]));
+  for (;;) {
+    const link = nearestLink(grid, near, cellGroove, rootOf);
+    if (!link) break;
+    strokeProfile(target, link.points);
+    joined[rootOf(link.groups[0])] = rootOf(link.groups[1]);
+  }
+}
+// 从所有沟同时向外走格子，两条不同的沟相遇处就是最短的连接
+function nearestLink(grid, near, cellGroove, rootOf) {
+  const origin = new Map();
+  const queue = [];
+  for (const [cell, { group }] of cellGroove) {
+    origin.set(cell, { group: rootOf(group), before: null });
+    queue.push(cell);
+  }
+  const wayBack = (cell) => {
+    const way = [cell];
+    while (origin.get(way.at(-1)).before !== null) way.push(origin.get(way.at(-1)).before);
+    return way;
+  };
+  const places = (way) => [...way.slice(0, -1).map(cellCenter), cellGroove.get(way.at(-1)).place];
+  for (const cell of queue) for (const next of near(cell)) {
+    if (!grid[next]) continue;
+    if (!origin.has(next)) {
+      origin.set(next, { group: origin.get(cell).group, before: cell });
+      queue.push(next);
+    } else if (origin.get(next).group !== origin.get(cell).group) {
+      return { groups: [origin.get(cell).group, origin.get(next).group], points: [...places(wayBack(cell)).reverse(), ...places(wayBack(next))] };
+    }
+  }
+  return null;
+}
+
+function buildRelief(three, context) {
+  const { BoxGeometry, CanvasTexture, DataTexture, DoubleSide, GLSL3, Group, InstancedMesh, LinearFilter, Matrix4, Mesh, NearestFilter, OrthographicCamera, PlaneGeometry, RawShaderMaterial, RGFormat, Scene, Shape, ShapeGeometry, Vector2, Vector4, WebGLRenderer } = three;
+  const canvas = element('relief');
+  const channels = (hex) => [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16));
+  const glsl = (hex) => `vec3(${channels(hex).map((value) => (value / 255).toFixed(6)).join(',')})`;
+  const canvasTexture = (scale) => {
+    const source = document.createElement('canvas');
+    source.width = PAGE_WIDTH * scale;
+    source.height = PAGE_HEIGHT * scale;
+    const pen = source.getContext('2d', { willReadFrequently: scale === 1 });
+    pen.scale(scale, scale);
+    const texture = new CanvasTexture(source);
+    texture.minFilter = LinearFilter;
+    texture.generateMipmaps = false;
+    texture.flipY = false;
+    return { pen, texture };
+  };
+  const surfaces = {};
+  for (const page of [WATER, MOTH]) {
+    const height = canvasTexture(1);
+    height.pen.lineCap = 'round';
+    height.pen.lineJoin = 'round';
+    const order = new Uint8Array(COLUMNS * ROWS * 2);
+    const arrival = new DataTexture(order, COLUMNS, ROWS, RGFormat);
+    arrival.minFilter = NearestFilter;
+    arrival.magFilter = NearestFilter;
+    arrival.unpackAlignment = 1;
+    surfaces[page] = { height, print: canvasTexture(2), order, arrival };
+  }
+  const shared = { front: { value: 0 }, tilt: { value: 0 }, light: { value: null }, register: { value: new Vector2() }, moth: { value: new Vector4(0, 0, 0, 0) } };
+  shared.light.value = [0, 0, 1];
+  const leafMaterial = (page, curl) =>
+    new RawShaderMaterial({
+      glslVersion: GLSL3,
+      side: DoubleSide,
+      uniforms: { ...shared, curl, heightMap: { value: surfaces[page].height.texture }, printMap: { value: surfaces[page].print.texture }, arrivalMap: { value: surfaces[page].arrival } },
+      vertexShader: `precision highp float; in vec3 position; in vec2 uv; out vec2 onPage; out float bend;
+        uniform mat4 projectionMatrix; uniform mat4 modelViewMatrix; uniform float curl;
+        void main() {
+          float d = (1.0 - uv.y) * ${PAGE_HEIGHT}.0;
+          onPage = vec2(uv.x * ${PAGE_WIDTH}.0, d);
+          float past = max(d - curl, 0.0);
+          bend = min(past / ${ROLL_RADIUS}.0, 3.14159265);
+          float down = min(d, curl) + ${ROLL_RADIUS}.0 * sin(bend) - (past - bend * ${ROLL_RADIUS}.0);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position.x, ${PAGE_HEIGHT / 2}.0 - down, ${ROLL_RADIUS}.0 * (1.0 - cos(bend)), 1.0);
+        }`,
+      fragmentShader: `precision highp float; precision highp sampler2D; in vec2 onPage; in float bend; out vec4 colour;
+        uniform sampler2D heightMap; uniform sampler2D printMap; uniform sampler2D arrivalMap;
+        uniform float front; uniform float tilt; uniform vec3 light; uniform vec2 register; uniform vec4 moth;
+        const vec2 PAGE = vec2(${PAGE_WIDTH}.0, ${PAGE_HEIGHT}.0); const float LIP = 7.0; const float DEEP = 5.0; const float EDGE = ${(GROOVE_LEVEL / 255).toFixed(4)};
+        float side;
+        float heightAt(vec2 p) { vec2 t = texture(heightMap, p / PAGE).rg; return side > 0.0 ? t.r * LIP - t.g * (LIP + DEEP) : t.g * DEEP; }
+        float wing(vec2 p, float hand) { vec2 q = (p - moth.xy - vec2(hand * 19.0, -6.0)) / vec2(17.0, 15.0); return dot(q, q); }
+        void main() {
+          side = gl_FrontFacing ? 1.0 : -1.0;
+          float seen = tilt + bend;
+          vec2 p = onPage;
+          if (abs(sin(seen)) > 0.02) {
+            float slope = clamp(sin(seen) / (side * cos(seen)), -2.0, 2.0);
+            for (int i = 0; i < 12; i++) {
+              float level = LIP - float(i);
+              p = onPage + vec2(0.0, slope * level);
+              if (heightAt(p) >= level) break;
+            }
+          }
+          float here = heightAt(p);
+          vec3 n = normalize(vec3(heightAt(p - vec2(1.0, 0.0)) - heightAt(p + vec2(1.0, 0.0)), heightAt(p - vec2(0.0, 1.0)) - heightAt(p + vec2(0.0, 1.0)), 2.0));
+          n.z *= side;
+          vec3 world = vec3(n.x, n.y * cos(bend) - n.z * sin(bend), n.y * sin(bend) + n.z * cos(bend));
+          // 与平放的纸相比，这一处多受或少受多少光
+          float gain = dot(world, light) - light.z;
+          float shade = gain < 0.0 ? exp(${SHADE_DEPTH.toFixed(3)} * gain) : min(1.0 + 0.25 * gain, 1.05);
+          if (side > 0.0) {
+            for (int i = 1; i <= 6; i++) if (heightAt(p + light.xy / light.z * float(i) * 1.6) > here + float(i) * 1.6) { shade = min(shade, 0.52); break; }
+            if (moth.w > 0.0 && min(wing(p, 1.0), wing(p, -1.0)) < 1.0) shade = min(shade, 0.52);
+          }
+          vec3 sheet = ${glsl(PAPER)} * max(shade, 0.12);
+          if (side < 0.0) { colour = vec4(sheet, 1.0); return; }
+          if (texture(heightMap, p / PAGE).g >= EDGE) {
+            vec2 arrived = texelFetch(arrivalMap, ivec2(p / ${CELL}.0), 0).rg;
+            colour = vec4(arrived.g > 0.5 && arrived.r <= front ? ${glsl(INKS.overprint)} : ${glsl(INKS.pink)}, 1.0);
+            return;
+          }
+          vec3 plate = texture(printMap, p / PAGE).rgb;
+          if (plate.b > 0.5) colour = vec4(${glsl(INKS.ink)}, 1.0);
+          else if (plate.r > 0.5) colour = vec4(plate.g > 0.5 ? ${glsl(INKS.overprint)} : ${glsl(INKS.pink)}, 1.0);
+          else if (texture(printMap, (p - register) / PAGE).g > 0.5 && texture(printMap, (p - register) / PAGE).r < 0.5) colour = vec4(${glsl(INKS.teal)}, 1.0);
+          else colour = vec4(sheet, 1.0);
+        }`,
+    });
+  const flatMaterial = (hex, isCopied) =>
+    new RawShaderMaterial({
+      glslVersion: GLSL3,
+      side: DoubleSide,
+      vertexShader: `precision highp float; in vec3 position; ${isCopied ? 'in mat4 instanceMatrix;' : ''} uniform mat4 projectionMatrix; uniform mat4 modelViewMatrix; void main() { gl_Position = projectionMatrix * modelViewMatrix * ${isCopied ? 'instanceMatrix *' : ''} vec4(position, 1.0); }`,
+      fragmentShader: `precision highp float; out vec4 colour; void main() { colour = vec4(${glsl(hex)}, 1.0); }`,
+    });
+  const scene = new Scene();
+  const matrix = new Matrix4();
+  const addCopies = (geometry, hex, places) => {
+    const mesh = new InstancedMesh(geometry, flatMaterial(hex, true), places.length);
+    places.forEach((place, index) => mesh.setMatrixAt(index, matrix.makeTranslation(...place)));
+    mesh.frustumCulled = false;
+    scene.add(mesh);
+    return mesh;
+  };
+  const curl = { value: PAGE_HEIGHT };
+  const leaves = {};
+  const leafGeometry = new PlaneGeometry(PAGE_WIDTH, PAGE_HEIGHT, 1, 96);
+  for (const page of [WATER, MOTH]) {
+    leaves[page] = new Mesh(leafGeometry, leafMaterial(page, { value: PAGE_HEIGHT }));
+    leaves[page].frustumCulled = false;
+    scene.add(leaves[page]);
+  }
+  const half = `#${channels(PAPER).map((value) => Math.round(value * 0.5).toString(16).padStart(2, '0')).join('')}`;
+  addCopies(new BoxGeometry(PAGE_WIDTH, PAGE_HEIGHT, 3), PAPER, [[0, 0, -4], [0, 0, -9], [0, 0, -14]]);
+  addCopies(new BoxGeometry(PAGE_WIDTH, PAGE_HEIGHT, 2), half, [[0, 0, -6.5], [0, 0, -11.5], [0, 0, -16.5]]);
+  addCopies(new BoxGeometry(44, 3, 3), INKS.ink, Array.from({ length: 9 }, (_, index) => [-352 + index * 88, 254, 1]));
+  // 叶片与翅膀的轮廓与 Print 用的是同一组曲线；SVG 的 y 朝下，这里的 y 朝上
+  const outline = (text) => {
+    const [x0, y0, ...rest] = text.match(/-?\d+/g).map(Number);
+    const shape = new Shape().moveTo(x0, -y0);
+    for (let index = 0; index < rest.length; index += 4) shape.quadraticCurveTo(rest[index], -rest[index + 1], rest[index + 2], -rest[index + 3]);
+    return shape;
+  };
+  const MAX_LEAVES = 40;
+  const growth = addCopies(new ShapeGeometry(LEAF_PATHS.map(outline), 5), INKS.teal, Array.from({ length: MAX_LEAVES }, () => [0, 0, 0]));
+  const moth = new Group();
+  const wings = WING_PATHS.map((text) => new Mesh(new ShapeGeometry(outline(text), 6), flatMaterial(INKS.ink, false)));
+  const body = new Mesh(new BoxGeometry(4, 25, 3), flatMaterial(INKS.ink, false));
+  body.position.y = -2.5;
+  moth.add(...wings, body);
+  scene.add(moth);
+  const stop = new Mesh(new PlaneGeometry(22, 4), flatMaterial(INKS.ink, true));
+  scene.remove(stop);
+  const cross = new InstancedMesh(new PlaneGeometry(23, 4), flatMaterial(INKS.ink, true), 2);
+  cross.frustumCulled = false;
+  scene.add(cross);
+
+  const renderer = new WebGLRenderer({ canvas, context, antialias: false });
+  renderer.info.autoReset = false;
+  renderer.setClearColor(0x000000, 0);
+  const camera = new OrthographicCamera(-PAGE_WIDTH / 2 - ROOM_X, PAGE_WIDTH / 2 + ROOM_X, PAGE_HEIGHT / 2 + ROOM_Y, -PAGE_HEIGHT / 2 - ROOM_Y, 1, 4000);
+  let ratio = 0;
+  const LEAF_RISE = (50 * Math.PI) / 180;
+  const LEAF_HINGE_UNITS = 13;
+  const api = {
+    fullRatio: Math.min(2, Number(params.get('ratio') ?? devicePixelRatio)),
+    // lightTilt 只在检查中与 tilt 分开给出
+    lightTilt: null,
+    renderer,
+    surfaces,
+    resize() {
+      const box = stage.getBoundingClientRect();
+      const [roomX, roomY] = [(box.width * ROOM_X) / PAGE_WIDTH, (box.height * ROOM_Y) / PAGE_HEIGHT];
+      canvas.style.left = `${-roomX}px`;
+      canvas.style.top = `${-roomY}px`;
+      renderer.setSize(box.width + roomX * 2, box.height + roomY * 2);
+      shared.register.value.set((2 * PAGE_WIDTH) / box.width, (2 * PAGE_HEIGHT) / box.height);
+    },
+    plough(page, mark, from) {
+      const { pen, texture } = surfaces[page].height;
+      const points = mark.points.slice(from);
+      if (mark.tool === 'draw') strokeProfile(pen, points);
+      else {
+        pen.globalCompositeOperation = 'source-over';
+        pen.strokeStyle = '#000';
+        pen.lineWidth = ERASE_WIDTH;
+        trace(pen, points);
+      }
+      texture.needsUpdate = true;
+    },
+    layPage(page) {
+      const { pen } = surfaces[page].height;
+      pen.globalCompositeOperation = 'source-over';
+      pen.fillStyle = '#000';
+      pen.fillRect(0, 0, PAGE_WIDTH, PAGE_HEIGHT);
+      [...wallsOf(page), ...drawings[page]].forEach((mark) => api.plough(page, mark, 0));
+      agree(pen, raster(page, drawings[page]), page === WATER ? besides : aroundEight);
+    },
+    dry(page) {
+      surfaces[page].order.fill(0);
+      surfaces[page].arrival.needsUpdate = true;
+      api.printPage(page, false);
+    },
+    // R 是到达的先后，G 标出最后被水到达的格子；没有墨的邻格跟随它旁边的水
+    wet(page, result) {
+      const { order, arrival } = surfaces[page];
+      order.fill(0);
+      if (page === WATER && result.path.length) {
+        const last = result.steps[result.path.at(-1)];
+        const put = (cell, steps) => {
+          order[cell * 2] = Math.round((steps / Math.max(1, last)) * 255);
+          order[cell * 2 + 1] = 255;
+        };
+        result.steps.forEach((steps, cell) => {
+          if (steps < 0 || steps > last) return;
+          put(cell, steps);
+          for (const next of aroundEight(cell)) if (result.steps[next] < 0 && !order[next * 2 + 1]) put(next, steps);
+        });
+      }
+      arrival.needsUpdate = true;
+    },
+    printPage(page, opened) {
+      const { pen, texture } = surfaces[page].print;
+      pen.globalCompositeOperation = 'source-over';
+      pen.fillStyle = '#000';
+      pen.fillRect(0, 0, PAGE_WIDTH, PAGE_HEIGHT);
+      pen.globalCompositeOperation = 'lighten';
+      printTeal(pen, page, opened, '#0f0');
+      printDark(pen, page, opened, { ink: '#00f', pink: '#f00', overprint: '#ff0' });
+      texture.needsUpdate = true;
+    },
+    pose() {
+      const { page, result } = state;
+      const tilt = (moving.tilt * Math.PI) / 180;
+      const lightTilt = ((api.lightTilt ?? moving.tilt) * Math.PI) / 180;
+      camera.position.set(0, -1000 * Math.sin(tilt), 1000 * Math.cos(tilt));
+      camera.lookAt(0, 0, 0);
+      // 灯在看的人这一侧固定不动，来自左上；纸簿倾斜时，光相对纸面转动
+      const [x, up, z] = [-0.5, 0.62, 0.8].map((value) => value / Math.hypot(0.5, 0.62, 0.8));
+      shared.light.value = [x, -(up * Math.cos(lightTilt) - z * Math.sin(lightTilt)), up * Math.sin(lightTilt) + z * Math.cos(lightTilt)];
+      shared.tilt.value = tilt;
+      shared.front.value = moving.front;
+      const below = leaves[otherPage()];
+      leaves[page].material.uniforms.curl.value = moving.curl;
+      leaves[page].position.z = 0;
+      below.material.uniforms.curl.value = PAGE_HEIGHT;
+      below.position.z = -2;
+      below.visible = moving.curl < PAGE_HEIGHT;
+      for (let index = 0; index < MAX_LEAVES; index += 1) {
+        const place = state.leaves[index];
+        const isShown = place && moving.growth > 0 && place.y < moving.curl;
+        const rise = LEAF_RISE * moving.growth;
+        if (isShown) matrix.makeRotationX(rise).setPosition(place.x - PAGE_WIDTH / 2, PAGE_HEIGHT / 2 - place.y + LEAF_HINGE_UNITS * 0.4, 8);
+        else matrix.makeScale(0, 0, 0);
+        growth.setMatrixAt(index, matrix);
+      }
+      growth.instanceMatrix.needsUpdate = true;
+      const place = mothPlace();
+      moth.visible = page === MOTH && place.y < moving.curl;
+      moth.position.set(place.x - PAGE_WIDTH / 2, PAGE_HEIGHT / 2 - place.y, 9 + place.height);
+      wings[0].rotation.y = place.flap;
+      wings[1].rotation.y = -place.flap;
+      const reach = place.height / shared.light.value[2];
+      shared.moth.value.set(place.x - shared.light.value[0] * reach, place.y - shared.light.value[1] * reach, 0, moth.visible && place.height > 0 ? 1 : 0);
+      const end = result && !result.ok && result.path.length && moving.front === 1 ? cellCenter(result.path.at(-1)) : null;
+      cross.visible = Boolean(end) && end.y < moving.curl;
+      if (end) for (const turn of [0, 1]) cross.setMatrixAt(turn, matrix.makeRotationZ(Math.PI / 4 + (turn * Math.PI) / 2).setPosition(end.x - PAGE_WIDTH / 2, PAGE_HEIGHT / 2 - end.y, 9));
+      cross.instanceMatrix.needsUpdate = true;
+    },
+    draw(wanted) {
+      if (wanted !== ratio) {
+        ratio = wanted;
+        renderer.setPixelRatio(ratio);
+      }
+      api.pose();
+      renderer.info.reset();
+      renderer.render(scene, camera);
+    },
+  };
+  renderer.setPixelRatio(api.fullRatio);
+  ratio = api.fullRatio;
+  for (const page of [WATER, MOTH]) {
+    api.printPage(page, false);
+    api.layPage(page);
+    if (page === state.page && state.result) {
+      api.wet(page, state.result);
+      api.printPage(page, state.result.ok);
+    }
+  }
+  if (state.active) api.plough(state.page, state.active, 0);
+  api.resize();
+  return api;
+}
+
+function resize() {
+  const box = stage.getBoundingClientRect();
+  const ratio = Math.min(2, Number(params.get('ratio') ?? devicePixelRatio));
+  for (const canvas of [flat, inkLayer, tintLayer]) {
+    canvas.width = Math.round(box.width * ratio);
+    canvas.height = Math.round(box.height * ratio);
+  }
+  relief?.resize();
+  requestDraw();
+}
+// 没有 WebGL 2、没有取到 three.js 或图形环境被收回时，Print 是完整的页面
+function onlyPrint(sentence) {
+  relief = null;
+  element('showFurrow').disabled = true;
+  element('pace').textContent = sentence;
+  showView('print');
+}
+new ResizeObserver(resize).observe(stage);
+const probe = element('relief').getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'low-power' });
+element('relief').addEventListener('webglcontextlost', () => onlyPrint('This browser took the 3D drawing back, so the page shows Print. Reload it to see Furrow.'));
+showControls();
+if (probe) {
+  import('three').then(
+    (three) => {
+      relief = buildRelief(three, probe);
+      element('showFurrow').disabled = false;
+      window.sample = { state, moving, drawings, pace, relief, evaluate, leavesOf, bendsOf, groovesOf, labelCells, besides, aroundEight, raster, trailOf, cellCenter, tweens, requestDraw, pageChanged, WATER, MOTH };
+      window.isReady = true;
+    },
+    () => onlyPrint('The 3D library did not load, so this page shows Print.'),
+  );
+} else onlyPrint('This browser offers no WebGL 2, so this page shows Print.');
+</script>
+</body>
+</html>

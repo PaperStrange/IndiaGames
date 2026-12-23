@@ -1,0 +1,1 @@
+light alone from 0 to 25 degrees: lit rim -0.357, shaded rim 0.063 of the paper value; needed -0.1 or less and +0.05 or more: pass
