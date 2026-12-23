@@ -198,8 +198,9 @@ export const slant = {
 
   texts: {
     title: { ink: 'white', plate: 'black', fontStyle: 'italic 900', angle: -1.5 },
-    main: { ink: 'white', plate: 'black', fontStyle: 'italic bold', angle: -1.5 },
-    quiet: { ink: 'black', plate: 'yellow', fontStyle: 'bold', angle: -1 },
+    // 最长的一行宽 1130 world px，角度每大 1 度，它的外框就高 20 world px
+    main: { ink: 'white', plate: 'black', fontStyle: 'italic bold', angle: -0.6 },
+    quiet: { ink: 'black', plate: 'yellow', fontStyle: 'bold', angle: -0.6 },
     gain: { ink: 'black', plate: 'white', fontStyle: 'italic 900', angle: -1.5 },
     // 选中的按钮与其余的按钮向相反的方向倾斜，与两条长板一样
     chosen: { ink: 'white', plate: 'black', fontStyle: 'italic bold', angle: -1.5 },

@@ -17,7 +17,7 @@ export const resources = {
       controlsShared: 'Pause: P   Mute: M',
       turnHint: 'Turn your device sideways to play',
       language: 'Language (L): {{name}}',
-      lessonTake: '{{control}}: walk to the cart for socks',
+      lessonTake: '{{control}}: get socks at the cart',
       lessonHang: '{{control}}: hang a sock in your yard',
       lessonSnatch: '{{control}} at night: take their sock',
       lessonCatch: '{{control}} at night: catch the thief',

@@ -1,4 +1,4 @@
-import { addPlayerMark, addText } from './art.js';
+import { addPlayerMark, addText, SIZES } from './art.js';
 import { t } from './i18n.js';
 import { TUNING } from './tuning.js';
 
@@ -16,7 +16,6 @@ export const LESSONS = [
   { id: 'catch', control: 'act', textKey: 'lessonCatch' },
 ];
 
-const TEXT_SIZE = 32;
 const BOTTOM_MARGIN = 20;
 const MARK_GAP = 28;
 const LESSON_DEPTH = 10;
@@ -33,7 +32,7 @@ export function addLessons(scene, labelKeys) {
   const playerCount = labelKeys.length;
   const lessons = labelKeys.map((labels, index) => {
     const x = (width * (index + 0.5)) / playerCount;
-    const text = addText(scene, x, height - BOTTOM_MARGIN, '', TEXT_SIZE).setOrigin(0.5, 1).setDepth(LESSON_DEPTH);
+    const text = addText(scene, x, height - BOTTOM_MARGIN, '', SIZES.smallestText).setOrigin(0.5, 1).setDepth(LESSON_DEPTH);
     const mark = addPlayerMark(scene, x, text.y, index).setDepth(LESSON_DEPTH);
     return { labels, text, mark, learned: new Set() };
   });
