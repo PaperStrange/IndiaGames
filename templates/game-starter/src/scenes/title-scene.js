@@ -8,6 +8,7 @@ import {
   listenToPads,
   makeTouchTarget,
   onKeyPress,
+  onTap,
   sideOfPointer,
 } from '../controls.js';
 import { happen } from '../feel.js';
@@ -139,10 +140,7 @@ export class TitleScene extends Phaser.Scene {
     onKeyPress(this, 'B', () => this.changeTextSize());
     onKeyPress(this, 'SPACE', () => this.pressStart(0, 'keys'));
     onKeyPress(this, 'ENTER', () => this.pressStart(1, 'keys'));
-    // currentlyOver 里有对象，表示这次点按的位置在一个控件上，它只操作那个控件
-    this.input.on('pointerup', (pointer, currentlyOver) => {
-      if (currentlyOver.length === 0) this.pressStart(sideOfPointer(pointer), pointer.wasTouch ? 'touch' : 'keys');
-    });
+    onTap(this, (pointer) => this.pressStart(sideOfPointer(pointer), pointer.wasTouch ? 'touch' : 'keys'));
     // gamepad 的按钮没有 DOM 事件，所以在这里调用 startAudio。浏览器不把按钮算作手势时，声音从下一次按键或点按开始。
     // 0 号 gamepad 属于玩家 1，1 号属于玩家 2
     listenToPads(this, {

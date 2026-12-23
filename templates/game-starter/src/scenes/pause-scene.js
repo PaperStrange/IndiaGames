@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { addGround, addText, SIZES } from '../art.js';
 import { MODE_LABEL_KEYS } from '../modes.js';
-import { addMuteControl, addTitleControl, addVolumeKeys, listenToPads, onKeyPress } from '../controls.js';
+import { addMuteControl, addTitleControl, addVolumeKeys, listenToPads, onKeyPress, onTap } from '../controls.js';
 import { happen } from '../feel.js';
 import { t } from '../i18n.js';
 import { bySize } from '../text-size.js';
@@ -46,10 +46,7 @@ export class PauseScene extends Phaser.Scene {
     addVolumeKeys(this);
 
     onKeyPress(this, 'P', () => this.resumeRound());
-    // currentlyOver 里有对象，表示这次点按的位置在一个控件上，它只操作那个控件
-    this.input.on('pointerup', (pointer, currentlyOver) => {
-      if (currentlyOver.length === 0) this.resumeRound();
-    });
+    onTap(this, () => this.resumeRound());
     listenToPads(this, { resume: () => this.resumeRound(), leave: () => this.leaveRound() });
   }
 

@@ -434,7 +434,10 @@ export class PlayScene extends Phaser.Scene {
     });
   }
 
+  // 暂停期间这个 scene 收不到 pointerup，所以每个玩家的转向手指在这里松开。
+  // Phaser 用同一个 pointer 对象表示先后按下的手指；继续之后，重新按下的手指才转向
   pauseRound() {
+    this.steerPointers.fill(null);
     this.scene.pause();
     this.scene.launch('pause', { mode: this.state.mode });
   }
