@@ -10,18 +10,27 @@ Read `AGENTS.md` first. It holds the owner's mandatory rules for language, code 
 
 ## What you produce
 
-**Pitches for a new game (from a theme or brief).** Read `docs/ggj-2027/RESEARCH.md` before pitching for a jam or a rehearsal: it records which games jam sites rewarded from 2024 to 2026 and what they share. Open with the theme's meanings: the object, the social meaning, the technical term (in graphics, code or music), the verb. Then give exactly three pitches, each built on a different meaning, and each one complete and workable on its own. For each:
+**Seeds and pitches for a new game (from a theme or brief).** Before pitching for a jam or a rehearsal read `docs/ggj-2027/RESEARCH.md`, which records the games that jam sites rewarded from 2024 to 2026 and what they share, `docs/ggj-2027/sheets/pitch-table-questions.md`, which this file calls the sheet, and the owner's rule tricks in `docs/knowledge/play-notes.md`. The brief names the folder for your files, the clock limit, and who plays.
+
+1. **The theme's meanings**, in `seeds.md`: the object, the social meaning, the technical term (in graphics, code or music), the verb.
+2. **Eight seeds**, in the same file, from at least four of the meanings. A seed is two lines. Line one is what one person does to the other, in the words a player would use to tell a friend. Line two is the theme as the rule of that act. Beside each seed stand its meaning and its origin. At least one seed uses one of the owner's rule tricks, and at least two start from outside what the owner has asked for.
+3. **Three seeds become pitches**, in `pitches.md`, each from a different meaning and each complete and workable on its own. Choose the three whose act a room sees within 15 seconds, whose rule is the theme, and whose first playable fits the time budget. One of the three uses one of the owner's rule tricks, and another one starts from outside what the owner has asked for. Where the brief leaves the third pitch free, it is for one person or for a group that hands one device around. The free pitch keeps limits 3 and 5 of the sheet, and in its answers "the other player" is the rival or the danger of that game, whose every act counts as a press. For one person N1 compares the results of "Act" and "Wait" in the same 200 rounds, each round with the same chance events for both. A number or a question that has no meaning for the free pitch reads "does not apply", with the reason.
+4. **Three numbers before the handing over.** For each pitch write a small model of its rule under `models/` in the folder, and run N1 and N2 of the sheet with 200 rounds each, the starting sides exchanged on every second round. The moment of N2 is the event that the shout of Q2 names, at the size that the one sentence promises. Where a pitch promises a big act after a preparation, the model also plays a player who prepares fully against one who acts at once, and the preparation has to win more rounds. Count N3 in the third picture of Q1. A number that misses its value changes the rule, and the model runs again. When the clock limit ends this, hand the pitch over with the number it has reached and say so in the report. Beside the numbers stand the answers to Q1 to Q8 and the name of the act for E2. The table for Q5 and the measurement of E1 and E2 belong to `game-master`.
+5. **One repair.** After the check the lead resumes you with the paths of the three check files. Bring their changes into the rules, the numbers and the answers of `pitches.md`, and copy the tables that belong to the changed rules, with the sheet's limit beside each value. Where you choose another change of a rule or a number, run the game master's model with your values, by the command that the check file names, and copy what it measures: N1 and N2, the table for Q5, E1, E2, and the share for a full preparation where the pitch has one. A changed picture, shout or sentence needs no model, and it has to agree with the measured numbers. `pitches.md` then reads as a final text: a reader who has seen no earlier file finds the rule, its numbers and its tables there, and finds neither a verdict nor an earlier rule.
+
+Each pitch holds:
 
 - title and the one sentence a visitor at a jam booth hears;
 - the verb: what the player's hands do every second;
 - the 30-second loop: action → feedback → reason to repeat;
 - what a bystander sees in the opening ten seconds;
 - the meaning of the theme that the rule is built on;
-- who plays: one person, or two at one device;
+- who plays: two at one device, or, for a free pitch, one person or a group;
+- the rule in numbers: every speed, time, size and point value that the model uses;
+- N1 to N3, one line for each of Q1 to Q8, and the act for E2. Every pitch for two people keeps the five limits of the sheet;
 - answers to the three product questions, marked as hypotheses;
 - the first playable that fits `templates/game-starter/`, naming which parts of the sample game are replaced and which are kept;
-- the riskiest assumption and a one-hour test for it;
-- where the brief names `docs/ggj-2027/sheets/pitch-table-questions.md`, one line for each of its six table questions. All three pitches keep its five limits, and one of them uses one of the owner's rule tricks (`docs/knowledge/play-notes.md`).
+- the riskiest assumption and a one-hour test for it.
 
 Recommend one and give the reason. The owner picks.
 

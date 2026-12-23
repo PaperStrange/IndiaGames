@@ -68,7 +68,7 @@ Facts from the study that bear on the question: among jam entries that declare a
 
 ## Between now and the jam
 
-1. **The owner reads the rule of the owner's site on AI tools, then registers there.** Two questions to the site are open: who decides the awards and by what, and which 48 hours of the week the owner works.
+1. **The owner joins the owner's site once its page for 2027 is on the jam's list.** It was not yet there on 23 December 2026. When it is still unlisted on 15 January 2027, the owner chooses between waiting and a site that is listed. The site's own page names no rule on AI tools (read on 22 December 2026 by another chat of the owner; its report reached the lead from the owner), and the jam's central policy allows them. In a first note of 22 December the owner asked the organisers who decides the awards and what they are judged on, which hours count as a team's working time, and whether the site has its own rule on AI tools. No answer had come on 23 December. A follow-up with six practical questions waits for that answer, or for 3 January.
 2. **The owner plays the demos** listed in `RESEARCH.md` and notes what the list there asks.
 3. **Rehearsal 1, about four hours**, on the practice theme "Borrowed" with the pitch "With Interest" (`REHEARSAL-1.md`). Purpose: run the whole pipeline once, from pitch to a checked build.
 4. **The starter gains two players at one device**: a second set of keys, a second gamepad and two touch areas, covered by its browser suite.
