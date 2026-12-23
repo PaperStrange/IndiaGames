@@ -4885,7 +4885,7 @@
       "source_plan": "docs/games/toms-notebook/TODO.md",
       "human_participants_required": false,
       "completion_evidence": [
-        "https://github.com/PaperStrange/IndiaGames/commit/89af3d0fb6e948f66b3cb17105b024f0d760d873"
+        "https://github.com/PaperStrange/IndiaGames/commit/55cdd4e54adf899f9f3792c7814ef86e8d8e827d"
       ],
       "focus": "Version 0.3.1, 23 December 2026",
       "completion_note": "Automated demo QA in Chromium, in development 0.3.1. The owner's eye judges how the water looks."
@@ -4907,7 +4907,7 @@
       "source_plan": "docs/games/toms-notebook/TODO.md",
       "human_participants_required": false,
       "completion_evidence": [
-        "https://github.com/PaperStrange/IndiaGames/commit/89af3d0fb6e948f66b3cb17105b024f0d760d873"
+        "https://github.com/PaperStrange/IndiaGames/commit/55cdd4e54adf899f9f3792c7814ef86e8d8e827d"
       ],
       "focus": "Version 0.3.1, 23 December 2026",
       "completion_note": "Source and export check by an agent, in development 0.3.1. The published versions 0.1.0 to 0.3.0 keep two generated material pictures; docs/ui-art-2026-12-03/catalog.json records their origin."
@@ -4929,7 +4929,7 @@
       "source_plan": "docs/games/toms-notebook/TODO.md",
       "human_participants_required": false,
       "completion_evidence": [
-        "https://github.com/PaperStrange/IndiaGames/commit/89af3d0fb6e948f66b3cb17105b024f0d760d873"
+        "https://github.com/PaperStrange/IndiaGames/commit/55cdd4e54adf899f9f3792c7814ef86e8d8e827d"
       ],
       "focus": "Version 0.3.1, 23 December 2026",
       "completion_note": "Unit check by an agent, in development 0.3.1. The new ja and zh-Hans sentences are drafts until a fluent reader reviews them."
