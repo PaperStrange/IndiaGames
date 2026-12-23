@@ -57,6 +57,10 @@ export class DemoScene extends PlayScene {
   finishIfOver() {
     if (this.state.finished) return;
     if (this.state.elapsedSeconds < TUNING.demo.seconds && roundEndReason(this.state) === null) return;
+    this.finish();
+  }
+
+  finish() {
     this.state = { ...this.state, finished: true };
     this.scene.restart();
   }

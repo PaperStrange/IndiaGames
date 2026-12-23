@@ -5,12 +5,12 @@
 // 用法：node tests/rounds-browser.mjs [seed ...]，没有写 seed 时用 1。每一组 bot 用每个 seed 玩一局。
 import { chromium } from 'playwright';
 import { TUNING } from '../src/tuning.js';
-import { isActBetweenPlayers, LONGEST_ROUND_SECONDS, nameGain, OTHER_PAIRS, PLAYING_PAIRS, readResult, ROUND_BOTS } from './game.mjs';
+import { isActBetweenPlayers, nameGain, OTHER_PAIRS, PLAYING_PAIRS, readResult, ROUND_BOTS } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
-import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, isSceneActive, playUntil, startRound } from './play.mjs';
+import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, playToEnd, startRound } from './play.mjs';
 import { findFirstAct, findLeadChanges } from './round-measures.mjs';
 
-const LAST_SECONDS = 10;
+const LAST_SECONDS = TUNING.ending.seconds;
 
 const seeds = process.argv.length > 2 ? process.argv.slice(2) : ['1'];
 const seconds = (value) => `${value.toFixed(1)} s`;
@@ -22,13 +22,12 @@ const chooseBots = (pairs) => [...new Set(pairs.map((names) => names.slice(0, CH
 async function playRound(context, botNames, seed) {
   const page = await context.newPage();
   await watch(page, `${botNames}, seed ${seed}`);
-  const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed }));
+  // 这里只读一局的状态，所以画面只画第一步
+  const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed }), Infinity);
   await startRound(page, stepper);
   const moments = [];
-  const { steps } = await playUntil(page, stepper.step, {
-    label: `${botNames}, seed ${seed}: the round ends`,
-    isDone: () => isSceneActive(page, 'over'),
-    seconds: LONGEST_ROUND_SECONDS,
+  const { steps } = await playToEnd(page, stepper.step, {
+    label: `${botNames}, seed ${seed}`,
     bots: botNames.split(' and ').map((name) => ROUND_BOTS[name]),
     observe: (round) => moments.push(round),
   });

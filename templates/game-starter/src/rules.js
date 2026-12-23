@@ -142,6 +142,14 @@ export function chasedPlayerIndex(shade, points, players) {
   return chosen;
 }
 
+// 一局的阶段，按先后排列：opening 里 dash 还不能用，ending 是最后的 tuning.ending.seconds 秒，playing 在它们之间。
+// play scene 用这个名称告诉背景一局到了哪里。规则有自己的阶段的游戏，在这里写它自己的名称，变化快要发生的那段时间也是一个阶段
+export const ROUND_PHASES = ['opening', 'playing', 'ending'];
+export function roundPhase(round, tuning) {
+  if (round.openingSecondsLeft > 0) return 'opening';
+  return round.secondsLeft > tuning.ending.seconds ? 'playing' : 'ending';
+}
+
 // 一局还在进行时返回 null。全部玩家出局是 'caught'，时间用完是 'timeUp'
 export function roundEndReason(round) {
   if (!round.players.some(isIn)) return 'caught';

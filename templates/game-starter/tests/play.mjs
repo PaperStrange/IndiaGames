@@ -2,13 +2,13 @@
 import assert from 'node:assert/strict';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
-import { ACT_COOLDOWN_SECONDS, BOTS, LONGEST_ROUND_SECONDS, OPENING_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
+import { ACT_COOLDOWN_SECONDS, BOTS, END_REASONS, LONGEST_ROUND_SECONDS, OPENING_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
 
-// 提供两个玩家的 mode 时检查它，否则检查提供的那一个
+// 只检查一个 mode 的检查使用它：提供两个玩家的 mode 时是这个 mode，否则是提供的那一个
 export const CHECKED_MODE = OFFERED_MODES.toSorted((first, second) => MODE_PLAYER_COUNTS[second] - MODE_PLAYER_COUNTS[first])[0];
 export const CHECKED_KEYS = PLAYER_KEYS[CHECKED_MODE];
 
-// bot 每 3 步（50 毫秒的游戏时间）决定一次操作
+// bot 每 3 步（50 毫秒的游戏时间）决定一次操作。只需要走过每一种画面的检查传入更大的 stepsPerDecision
 const STEPS_PER_DECISION = 3;
 
 // build 出来的 index.html 的 file:// 地址，与双击它时浏览器打开的地址相同。folder 是 'dist' 或 'dist-session'
@@ -35,15 +35,15 @@ export function createKeyHolder(page) {
 
 export const isSceneActive = (page, key) => page.evaluate((sceneKey) => window.game.scene.isActive(sceneKey), key);
 
-// 标题画面：选择 CHECKED_MODE。只提供一种 mode 时没有选择
-export async function chooseCheckedMode(page) {
-  if (OFFERED_MODES.length > 1) await page.keyboard.press(`Digit${OFFERED_MODES.indexOf(CHECKED_MODE) + 1}`);
+// 标题画面：选择 mode。只提供一种 mode 时没有选择
+export async function chooseMode(page, mode) {
+  if (OFFERED_MODES.length > 1) await page.keyboard.press(`Digit${OFFERED_MODES.indexOf(mode) + 1}`);
 }
 
-// 标题画面：选择 CHECKED_MODE，每个玩家按下自己的动作键，全部按下之后一局才开始
-export async function startRound(page, { step, waitForScene }) {
-  await chooseCheckedMode(page);
-  for (const [index, keys] of CHECKED_KEYS.entries()) {
+// 标题画面：选择 mode，每个玩家按下自己的动作键，全部按下之后一局才开始
+export async function startRound(page, { step, waitForScene }, mode = CHECKED_MODE) {
+  await chooseMode(page, mode);
+  for (const [index, keys] of PLAYER_KEYS[mode].entries()) {
     if (index > 0) {
       await step(30);
       assert.ok(await isSceneActive(page, 'title'), `the title screen stays until player ${index + 1} presses`);
@@ -53,31 +53,54 @@ export async function startRound(page, { step, waitForScene }) {
   await waitForScene('play');
 }
 
-// 依次打开每一个画面，每到一个画面执行一次 visit(sceneKey, screen)，screen 是这个画面的名称：每个 mode 的标题画面、
-// 玩家 1 已经准备好的标题画面、一局的开始、暂停画面、结算画面，以及出现了提示的结算画面。
-// playRound() 在暂停之后执行，它结束的时候结算画面已经出现。stepper 是 takeOverTime 的返回值
-const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60);
-export async function visitScreens(page, stepper, visit, playRound) {
-  const { step, waitForScene } = stepper;
-  for (const [index, mode] of OFFERED_MODES.entries()) {
-    if (OFFERED_MODES.length > 1) await page.keyboard.press(`Digit${index + 1}`);
+// 下面的三个函数依次走过各个画面，每到一个画面执行一次 visit(sceneKey, screen)，screen 是这个画面的名称。stepper 是 takeOverTime 的返回值
+
+// 从标题画面开始：每个 mode 的标题画面，以及玩家 1 已经准备好的标题画面
+export async function visitTitles(page, visit) {
+  for (const mode of OFFERED_MODES) {
+    await chooseMode(page, mode);
     await visit('title', `title screen, ${mode}`);
     if (MODE_PLAYER_COUNTS[mode] === 1) continue;
     await page.keyboard.press(PLAYER_KEYS[mode][0].act);
     await visit('title', `title screen, ${mode}, player 1 ready`);
   }
-  await startRound(page, stepper);
+}
+
+// 从标题画面开始：mode 的一局的开始、暂停画面、结算画面，以及停留时间过去之后的结算画面。
+// playRound() 在暂停之后执行，它结束的时候结算画面已经出现
+const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60);
+export async function visitRound(page, stepper, mode, visit, playRound) {
+  const { step, waitForScene } = stepper;
+  await startRound(page, stepper, mode);
   await step(6);
-  await visit('play', 'start of a round');
+  await visit('play', `start of a round, ${mode}`);
   await page.keyboard.press('KeyP');
   await waitForScene('pause');
-  await visit('pause', 'pause screen');
+  await visit('pause', `pause screen, ${mode}`);
   await page.keyboard.press('KeyP');
   await waitForScene('play');
   await playRound();
-  await visit('over', 'result screen');
+  await visit('over', `result screen, ${mode}`);
   await step(RESULT_HOLD_STEPS);
-  await visit('over', 'result screen with the prompt');
+  await visit('over', `result screen after the hold, ${mode}`);
+}
+
+// 从停留时间过去之后的结算画面开始：一局能够有的每一种结束的结算画面
+export async function visitEndings(page, stepper, mode, visit) {
+  for (const reason of END_REASONS) {
+    await startAnotherRound(page, stepper, mode);
+    await page.evaluate((endReason) => window.endRound(endReason), reason);
+    await stepToResult(stepper, `a round with the end "${reason}"`);
+    await visit('over', `result screen after the end "${reason}", ${mode}`);
+    await stepper.step(RESULT_HOLD_STEPS);
+  }
+}
+
+// 从停留时间过去之后的结算画面开始 mode 的一局。它经过标题画面，因为只有 T 键在两种文字尺寸里都离开结算画面
+export async function startAnotherRound(page, stepper, mode) {
+  await page.keyboard.press('KeyT');
+  await stepper.waitForScene('title');
+  await startRound(page, stepper, mode);
 }
 
 // 一步一步前进，直到每个玩家的动作键都有作用：一局刚刚开始的那段时间与每个玩家的冷却时间都已经过去。每个玩家都还在场上
@@ -97,19 +120,21 @@ export function directionKeys(keys, { x, y }) {
   return codes;
 }
 
-// 每个玩家由 bots 里自己的 bot 用按键操作，直到 isDone() 返回 true，最多 seconds 秒的游戏时间。
+// mode 的一局正在进行：每个玩家由 bots 里自己的 bot 用按键操作，直到这一局结束。
 // 每次决定之前执行 observe(round)，round 是这一刻的 describeRound。
 // 返回 { acts, steps }：每个玩家按动作键的次数，以及推进了多少步
-export async function playUntil(page, step, { label, isDone, seconds, bots = BOTS, observe = () => {} }) {
+export async function playToEnd(page, step, options = {}) {
+  const { mode = CHECKED_MODE, bots = BOTS, stepsPerDecision = STEPS_PER_DECISION, observe = () => {}, label = 'a round by bots' } = options;
   const hold = createKeyHolder(page);
-  const acts = CHECKED_KEYS.map(() => 0);
+  const playerKeys = PLAYER_KEYS[mode];
+  const acts = playerKeys.map(() => 0);
   let steps = 0;
-  while (!(await isDone())) {
-    assert.ok(steps <= seconds * 60, `${label} within ${seconds} seconds of the game`);
+  while (!(await isSceneActive(page, 'over'))) {
+    assert.ok(steps <= LONGEST_ROUND_SECONDS * 60, `${label}: the result screen shows within ${LONGEST_ROUND_SECONDS} seconds of the game`);
     const round = await readRound(page);
     observe(round);
     const wanted = new Set();
-    for (const [index, keys] of CHECKED_KEYS.entries()) {
+    for (const [index, keys] of playerKeys.entries()) {
       const decision = bots[index](round, index);
       for (const code of directionKeys(keys, decision)) wanted.add(code);
       if (decision.act) {
@@ -118,16 +143,9 @@ export async function playUntil(page, step, { label, isDone, seconds, bots = BOT
       }
     }
     await hold(wanted);
-    await step(STEPS_PER_DECISION);
-    steps += STEPS_PER_DECISION;
+    await step(stepsPerDecision);
+    steps += stepsPerDecision;
   }
   await hold(new Set());
   return { acts, steps };
-}
-
-// 直到这一局结束。返回每个玩家按动作键的次数
-export async function playToEnd(page, step) {
-  const isDone = () => isSceneActive(page, 'over');
-  const { acts } = await playUntil(page, step, { label: 'the result screen shows', isDone, seconds: LONGEST_ROUND_SECONDS });
-  return acts;
 }

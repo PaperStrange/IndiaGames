@@ -2,7 +2,8 @@
 // 用第一种语言在一局进行的时候再读许多次，读出每个玩家与场地上其余图形对底色的对比度，再比较两个玩家的外形。
 // 通过说明：读到的每一项都在 look-measures.mjs 的 FLOORS 以内。得分的文字从图形上面经过的时候也量；从 HUD 下面经过的图形不计在内。
 // 它证明不了一个 look 好看，也代替不了人在投影前面看。文字的位置与大小由 layout-browser.mjs 检查。
-// 用法：node tests/look-browser.mjs [--stray-light 0.1] [look 的 id ...]，没有写 id 时检查游戏使用的 look。
+// 用法：node tests/look-browser.mjs [--short] [--stray-light 0.1] [look 的 id ...]，没有写 id 时检查游戏使用的 look。
+// --short 只检查第一种语言，用在修改一个 look 的途中；修改完成之后运行一次完整的检查。
 // --stray-light 是房间里的光照在投影画面上的亮度，1 是画面里白色的亮度，没有写的时候是 0。大于 0 的时候，
 // 全部文字使用 FLOORS 的 textContrast：在 0.1 的光照下，黑色与白色之间的对比度也只有 7.67。
 // 每个 look 的全部问题一起打印出来，有问题的时候以错误结束。
@@ -16,7 +17,7 @@ import { TUNING } from '../src/tuning.js';
 import { ACT_COOLDOWN_SECONDS, MARK_TEXTURES, PLAYER_TEXTURES, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
 import { FLOORS, LARGEST_REACH, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
-import { builtFileUrl, CHECKED_KEYS, playToEnd, stepToResult, stepUntilAllCanAct, visitScreens } from './play.mjs';
+import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, playToEnd, stepToResult, stepUntilAllCanAct, visitEndings, visitRound, visitTitles } from './play.mjs';
 import { isForRoom } from './room-texts.mjs';
 
 // 一局进行的时候，每隔这么多步量一次
@@ -26,8 +27,13 @@ const SMALLEST_ALPHA = 0.5;
 // 标题画面后面的演示里，每隔这么多秒的游戏时间量一次文字
 const SECONDS_BETWEEN_DEMO_MOMENTS = 4.3;
 
-const { values: options, positionals } = parseArgs({ options: { 'stray-light': { type: 'string', default: '0' } }, allowPositionals: true });
+const startedAt = performance.now();
+const { values: options, positionals } = parseArgs({
+  options: { short: { type: 'boolean', default: false }, 'stray-light': { type: 'string', default: '0' } },
+  allowPositionals: true,
+});
 const lookIds = positionals.length > 0 ? positionals : [GAME_LOOK_ID];
+const checkedLocales = options.short ? LOCALES.slice(0, 1) : LOCALES;
 const strayLight = Number(options['stray-light']);
 assert.ok(strayLight >= 0 && strayLight < 1, `--stray-light is a share of white from 0 to 1, got "${options['stray-light']}"`);
 const ROOM_FLOOR = strayLight === 0 ? FLOORS.roomTextContrast : FLOORS.textContrast;
@@ -38,11 +44,15 @@ const signTextures = [...SIGN_TEXTURES, ...(CHECKED_KEYS.length > 1 ? PLAYER_TEX
 //   hide(objects), show(objects)   camera 不画这些对象，再画出它们。游戏在每一步里自己改变 visible，它不改变 camera 的这个设置
 //   areaAround(object)   object 的外框向四周扩大 LARGEST_REACH，取在画面里的部分；box 是外框在这一部分里的位置
 //   readAreas(areas)     画出此刻的画面，不让游戏的时间前进，返回每个 area 的像素
-//   readEach(entries, others)      一个接一个地读 entries 里的图形，每一项是 { object, under }。读一个图形的那一刻，entries 与 others 里
-//                        其余的对象都藏起来，under 里的除外：它们在这个图形的下面，两个画面里都有。
+//   readApart(footprints, change, restore)      footprints[index] 是一个对象占用的全部 area，返回一个 Map，从 index 到第一个 area 的像素。
+//                        读一个对象之前执行 change(index)，之后执行 restore(index)。area 互相分开的对象在同一次画出的画面里读
+//   readEach(entries, others)      读 entries 里的每一个图形，每一项是 { object, under }。读一个图形的那一刻，它的四周没有 entries 与 others 里
+//                        其余的对象，under 里的除外：它们在这个图形的下面，两个画面里都有。
 //                        返回的每一项是 { texture, box, shown, ground }：shown 是有这个图形的画面，ground 是没有它的画面
+//   listPassingTexts()   一局进行的时候从图形上面经过的文字，例如得分，每一项是 { text, under }：under 是此刻在它下面的图形的 texture。
+//                        正在从 HUD 下面经过的文字不在里面
 const installPixelReader = (page) =>
-  page.addInitScript((reach) => {
+  page.addInitScript(([reach, smallestAlpha]) => {
     window.hide = (objects) => {
       for (const object of objects) object.scene.cameras.main.ignore(object);
     };
@@ -64,69 +74,106 @@ const installPixelReader = (page) =>
     };
     window.readAreas = (areas) => {
       const { game } = window;
+      const { gl } = game.renderer;
       game.step(game.loop.time, 0);
-      const context = new OffscreenCanvas(game.canvas.width, game.canvas.height).getContext('2d', { willReadFrequently: true });
-      context.drawImage(game.canvas, 0, 0);
-      return areas.map(({ left, top, width, height }) => ({
-        width,
-        height,
-        data: new Uint8Array(context.getImageData(left, top, width, height).data.buffer),
-      }));
+      return areas.map(({ left, top, width, height }) => {
+        const rowLength = width * 4;
+        // WebGL 从最下面的一行开始数
+        const upward = new Uint8Array(rowLength * height);
+        gl.readPixels(left, game.canvas.height - top - height, width, height, gl.RGBA, gl.UNSIGNED_BYTE, upward);
+        const data = new Uint8Array(rowLength * height);
+        for (let row = 0; row < height; row += 1) data.set(upward.subarray(row * rowLength, (row + 1) * rowLength), (height - 1 - row) * rowLength);
+        return { width, height, data };
+      });
+    };
+    const meet = (one, other) =>
+      one.left < other.left + other.width && other.left < one.left + one.width && one.top < other.top + other.height && other.top < one.top + one.height;
+    window.readApart = (footprints, change, restore) => {
+      const isApart = (first, second) => !footprints[first].some((area) => footprints[second].some((other) => meet(area, other)));
+      const groups = [];
+      for (const index of footprints.keys()) {
+        const group = groups.find((members) => members.every((member) => isApart(member, index)));
+        if (group === undefined) groups.push([index]);
+        else group.push(index);
+      }
+      const pictures = new Map();
+      for (const group of groups) {
+        for (const index of group) change(index);
+        const read = window.readAreas(group.map((index) => footprints[index][0]));
+        for (const [position, index] of group.entries()) {
+          restore(index);
+          pictures.set(index, read[position]);
+        }
+      }
+      return pictures;
     };
     window.readEach = (entries, others) => {
       const hidden = [...entries.map(({ object }) => object), ...others];
       window.hide(hidden);
-      const read = entries.map(({ object, under }) => {
-        const area = window.areaAround(object);
-        window.show(under);
-        const [ground] = window.readAreas([area]);
-        window.show([object]);
-        const [shown] = window.readAreas([area]);
-        window.hide([object, ...under]);
-        return { texture: object.texture.key, box: area.box, shown, ground };
-      });
+      const footprints = entries.map(({ object, under }) => [object, ...under].map(window.areaAround));
+      const grounds = window.readApart(footprints, (index) => window.show(entries[index].under), (index) => window.hide(entries[index].under));
+      const drawn = entries.map(({ object, under }) => [object, ...under]);
+      const shown = window.readApart(footprints, (index) => window.show(drawn[index]), (index) => window.hide(drawn[index]));
       window.show(hidden);
-      return read;
+      return entries.map(({ object }, index) => ({
+        texture: object.texture.key,
+        box: footprints[index][0].box,
+        shown: shown.get(index),
+        ground: grounds.get(index),
+      }));
     };
-  }, LARGEST_REACH);
+    window.listPassingTexts = () => {
+      const objects = window.game.scene.getScene('play').children.list.filter(({ visible }) => visible);
+      const { players, marks, others } = window.listFigures();
+      const figures = [...players, ...marks.map(({ object }) => object), ...others].filter((object) => object !== null);
+      const passing = window.describeEffects().effects.map(({ object }) => object);
+      const touch = (first, second) => meet(first.getBounds(), second.getBounds());
+      return passing
+        .filter((object) => object.type === 'Text' && object.alpha >= smallestAlpha)
+        .filter((text) => !objects.some((object) => object.depth > text.depth && touch(object, text)))
+        .map((text) => ({ text, under: figures.filter((figure) => touch(figure, text)).map(({ texture }) => texture.key) }));
+    };
+  }, [LARGEST_REACH, SMALLEST_ALPHA]);
 
-// 一个 scene 的全部文字。每一项是 { words, box, shown, recoloured }：文字四周的两个画面，平常的，与只有这段文字换成另一种颜色的。
+// 一个 scene 的文字。每一项是 { words, box, shown, recoloured }：文字四周的两个画面，平常的，与只有这段文字换成另一种颜色的。
 // 一局进行的时候，场地上的图形与得分这样的文字会从别的文字下面经过，所以量一段文字的那一刻把它们藏起来，
-// 底色是 look 画出的背景。得分这样的文字从图形的上面经过，量它的那一刻图形留在它的下面；它从 HUD 下面经过的那一刻不读
-const readTexts = (page, sceneKey) =>
+// 底色是 look 画出的背景。得分这样的文字从图形的上面经过，量它的那一刻图形留在它的下面。onlyPassing 为 true 时只读得分这样的文字
+const readTexts = (page, sceneKey, onlyPassing) =>
   page.evaluate(
-    ([key, smallestAlpha]) => {
+    ([key, smallestAlpha, leavesOutStill]) => {
       const scene = window.game.scene.getScene(key);
       const { players, marks, others } = key === 'play' ? window.listFigures() : { players: [], marks: [], others: [] };
       const passing = key === 'play' ? window.describeEffects().effects.map(({ object }) => object) : [];
-      const touches = (first, second) => first.left < second.right && second.left < first.right && first.top < second.bottom && second.top < first.bottom;
-      const liesUnderHud = (text) =>
-        scene.children.list.some((object) => object.visible && object.depth > text.depth && touches(object.getBounds(), text.getBounds()));
-      const texts = scene.children.list
-        .filter((object) => object.type === 'Text' && object.visible && object.alpha >= smallestAlpha && object.text.trim() !== '')
-        .filter((text) => !(passing.includes(text) && liesUnderHud(text)));
+      const isStill = (object) =>
+        object.type === 'Text' && object.visible && object.alpha >= smallestAlpha && object.text.trim() !== '' && !passing.includes(object);
+      const stillTexts = leavesOutStill ? [] : scene.children.list.filter(isStill);
+      const passingTexts = key === 'play' ? window.listPassingTexts().map(({ text }) => text) : [];
       const figures = [...players, ...marks.map(({ object }) => object), ...others].filter((object) => object !== null);
-      const moving = new Set([...figures, ...passing]);
-      window.hide(moving);
+      const hidden = new Set([...figures, ...passing, ...stillTexts]);
+      window.hide(hidden);
       // 与 ink 相差最多的颜色：每个通道取离它最远的一端
       const farthest = (ink) =>
         `#${[1, 3, 5].map((at) => (Number.parseInt(ink.slice(at, at + 2), 16) < 128 ? 'ff' : '00')).join('')}`;
-      const read = texts.map((text) => {
-        const area = window.areaAround(text);
-        const ink = text.style.color;
-        const drawn = passing.includes(text) ? [...figures, text] : [];
-        window.show(drawn);
-        const [shown] = window.readAreas([area]);
-        text.setColor(farthest(ink));
-        const [recoloured] = window.readAreas([area]);
-        text.setColor(ink);
-        window.hide(drawn);
-        return { words: text.text, box: area.box, shown, recoloured };
-      });
-      window.show(moving);
-      return read;
+      const readAll = (texts) => {
+        const footprints = texts.map((text) => [window.areaAround(text)]);
+        const inks = texts.map(({ style }) => style.color);
+        const hideAgain = (index) => window.hide([texts[index].setColor(inks[index])]);
+        const shown = window.readApart(footprints, (index) => window.show([texts[index]]), hideAgain);
+        const recoloured = window.readApart(footprints, (index) => window.show([texts[index].setColor(farthest(inks[index]))]), hideAgain);
+        return texts.map((text, index) => ({
+          words: text.text,
+          box: footprints[index][0].box,
+          shown: shown.get(index),
+          recoloured: recoloured.get(index),
+        }));
+      };
+      const readStill = readAll(stillTexts);
+      window.show(figures);
+      const readPassing = readAll(passingTexts);
+      window.show(hidden);
+      return [...readStill, ...readPassing];
     },
-    [sceneKey, SMALLEST_ALPHA],
+    [sceneKey, SMALLEST_ALPHA, onlyPassing],
   );
 
 // 场地上的每一个图形，返回 { players, marks, others }，每一项的形状见 readEach，players 与 marks 的每一项还有玩家的编号 player。
@@ -152,15 +199,17 @@ const readFigures = (page) =>
     };
   }, signTextures);
 
-// 正在进行的一局里画着的图形的 texture：players[index] 是玩家 index 的，看不见的玩家是 null；others 是场地上其余的图形的。
+// 正在进行的一局里画着的内容：players[index] 是玩家 index 的 texture，看不见的玩家是 null；others 是场地上其余图形的 texture；
+// passings 是每一段经过图形的文字与它下面的每一个图形，每一项写成 "+10 over mote"，下面没有图形时写成 "+10"。
 // 没有正在进行的一局时返回 null
-const readShownTextures = (page) =>
+const readShown = (page) =>
   page.evaluate(() => {
     if (!window.game.scene.isActive('play')) return null;
     const { players, others } = window.listFigures();
     return {
       players: players.map((figure) => (figure === null ? null : figure.texture.key)),
       others: others.map((figure) => figure.texture.key),
+      passings: window.listPassingTexts().flatMap(({ text, under }) => (under.length === 0 ? [text.text] : under.map((key) => `${text.text} over ${key}`))),
     };
   });
 
@@ -245,9 +294,9 @@ async function measureLook(browser, look) {
   const signs = new Map();
   const keepLowest = (contrasts, texture, contrast) => contrasts.set(texture, Math.min(contrasts.get(texture) ?? Infinity, contrast));
 
-  const measureTexts = async (page, sceneKey, screen, size, lang) => {
+  const measureTexts = async ({ page, size, lang }, sceneKey, screen, { onlyPassing = false } = {}) => {
     const place = `${screen}, ${size}, ${lang}`;
-    const found = await readTexts(page, sceneKey);
+    const found = await readTexts(page, sceneKey, onlyPassing);
     assert.ok(found.length > 0, `${place}: the screen has texts`);
     for (const { words, box, shown, recoloured } of found) {
       const isForAudience = size === 'large' && isForRoom(words, lang);
@@ -270,18 +319,20 @@ async function measureLook(browser, look) {
     }
   };
 
+  // 打开游戏的一个页面，返回 { context, page, stepper, size, lang }，下面的函数都从它读取
   const open = async (size, lang, reducedMotion) => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion });
     const page = await context.newPage();
     await watch(page, `${look} ${size} ${lang}`);
     await installPixelReader(page);
-    return { context, page, stepper: await openStepped(page, builtFileUrl('dist', { look, size, lang, seed: 1 })) };
+    // 读取像素的函数自己画出画面，所以前进的时候画面只画第一步
+    const stepper = await openStepped(page, builtFileUrl('dist', { look, size, lang, seed: 1 }), Infinity);
+    return { context, page, stepper, size, lang };
   };
 
-  const overlaps = [];
-  // 一局里的图形，每隔一段时间量一次，同时也量文字。bot 玩完这一局
-  const measureRound = async (page, stepper, size, lang) => {
-    if (CHECKED_KEYS.length > 1) overlaps.push(...(await measureOverlaps(page)));
+  // bot 玩完一局，途中量出图形与文字
+  const measureRound = async (opened) => {
+    const { page, stepper } = opened;
     // 每个玩家都按两次。第二次按下时动作还在冷却，被拒绝的标记显示出来
     await stepUntilAllCanAct(stepper);
     for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
@@ -289,43 +340,53 @@ async function measureLook(browser, look) {
     for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
     await stepper.step();
     await measureFigures(page);
-    // 场地上出现还没有量过的图形时也量一次
+    // 每隔一段时间量一次图形与文字，场地上出现还没有量过的图形时也量一次。
+    // 得分这样的文字第一次出现、第一次经过一种图形的时候，单独量这样的文字
+    const measuredPassings = new Set();
     let stepsLeft = 0;
     await playToEnd(page, async (count) => {
       await stepper.step(count);
       stepsLeft -= count;
-      const shown = await readShownTextures(page);
+      const shown = await readShown(page);
       if (shown === null) return;
       const showsNewFigure =
         shown.players.some((texture, index) => texture !== null && !players[index].has(texture)) || shown.others.some((texture) => !things.has(texture));
-      if (stepsLeft > 0 && !showsNewFigure) return;
+      const isMoment = stepsLeft <= 0 || showsNewFigure;
+      const showsNewPassing = shown.passings.some((passing) => !measuredPassings.has(passing));
+      if (!isMoment && !showsNewPassing) return;
+      for (const passing of shown.passings) measuredPassings.add(passing);
+      await measureTexts(opened, 'play', 'during a round', { onlyPassing: !isMoment });
+      if (!isMoment) return;
       stepsLeft = STEPS_BETWEEN_MOMENTS;
       await measureFigures(page);
-      await measureTexts(page, 'play', 'during a round', size, lang);
     });
   };
 
   // 打开每一个画面，量它的文字与图标。measuresRound 是 true 时，也在一局进行的时候量
   const measureScreens = async (size, lang, measuresRound) => {
-    const { context, page, stepper } = await open(size, lang, 'reduce');
+    const opened = await open(size, lang, 'reduce');
+    const { context, page, stepper } = opened;
     // 音量的那一行也在里面：按下音量键之后它显示片刻。静音控件的两个状态都量
     const measureScreen = async (sceneKey, screen) => {
       await page.keyboard.press('Equal');
       await stepper.step();
-      await measureTexts(page, sceneKey, screen, size, lang);
+      await measureTexts(opened, sceneKey, screen);
       for (let press = 0; press < 2; press += 1) {
         await page.keyboard.press('KeyM');
         await stepper.step();
         await measureSigns(page, sceneKey);
       }
     };
-    await visitScreens(page, stepper, measureScreen, () => (measuresRound ? measureRound(page, stepper, size, lang) : stepToResult(stepper)));
+    await visitTitles(page, measureScreen);
+    await visitRound(page, stepper, CHECKED_MODE, measureScreen, () => (measuresRound ? measureRound(opened) : stepToResult(stepper)));
+    await visitEndings(page, stepper, CHECKED_MODE, measureScreen);
     await context.close();
   };
 
   // 标题画面的后面是演示的时候，量它的文字：演示里的图形从文字的下面经过。量的那一刻演示停下，闪烁的那一行在它最亮的时候
   const measureTitleOverDemo = async (size, lang) => {
-    const { context, page, stepper } = await open(size, lang, 'no-preference');
+    const opened = await open(size, lang, 'no-preference');
+    const { context, page, stepper } = opened;
     for (let seconds = 0; seconds < TUNING.demo.seconds; seconds += SECONDS_BETWEEN_DEMO_MOMENTS) {
       await stepper.step(Math.round(SECONDS_BETWEEN_DEMO_MOMENTS * 60));
       await page.evaluate(() => {
@@ -334,17 +395,29 @@ async function measureLook(browser, look) {
         for (const tween of scenes.getScene('title').tweens.getTweens()) tween.seek(0).pause();
       });
       await stepper.step();
-      await measureTexts(page, 'title', 'title screen over the demo', size, lang);
+      await measureTexts(opened, 'title', 'title screen over the demo');
       await page.evaluate(() => window.game.scene.resume('demo'));
     }
     await context.close();
   };
 
+  const measureOutlines = async () => {
+    const { context, page } = await open(TEXT_SIZES[0], LOCALES[0], 'reduce');
+    const overlaps = await measureOverlaps(page);
+    await context.close();
+    return overlaps;
+  };
+
   // 颜色来自 look，与语言和文字的尺寸无关；换一种语言或尺寸，文字在背景上的位置与宽度随之改变。
-  // 全部语言用第一种尺寸，别的尺寸与演示用第一种语言。每种尺寸都量完整的一局，因为得分与失去生命的数字也是给观众读的
-  for (const lang of LOCALES) await measureScreens(TEXT_SIZES[0], lang, lang === LOCALES[0]);
-  for (const size of TEXT_SIZES.slice(1)) await measureScreens(size, LOCALES[0], true);
-  for (const size of TEXT_SIZES) await measureTitleOverDemo(size, LOCALES[0]);
+  // 全部语言用第一种尺寸，别的尺寸与演示用第一种语言。每种尺寸都量完整的一局，因为得分与失去生命的数字也是给观众读的。
+  // 每一项有自己的页面，全部页面同时前进
+  const [firstLang] = LOCALES;
+  await Promise.all([
+    ...checkedLocales.map((lang) => measureScreens(TEXT_SIZES[0], lang, lang === firstLang)),
+    ...TEXT_SIZES.slice(1).map((size) => measureScreens(size, firstLang, true)),
+    ...TEXT_SIZES.map((size) => measureTitleOverDemo(size, firstLang)),
+  ]);
+  const overlaps = CHECKED_KEYS.length > 1 ? await measureOutlines() : [];
   return { texts, players, marks, things, signs, overlaps };
 }
 
@@ -424,7 +497,8 @@ try {
   const problems = [];
   for (const look of lookIds) problems.push(...report(look, await measureLook(browser, look)));
   assert.equal(problems.length, 0, `${problems.length} measures of the looks lie outside their limits:\n${problems.join('\n')}`);
-  console.log(`\nlook checks passed for ${lookIds.join(', ')}`);
+  const seconds = ((performance.now() - startedAt) / 1000).toFixed(1);
+  console.log(`\nlook checks passed for ${lookIds.join(', ')} (${checkedLocales.join(', ')}) in ${seconds} seconds`);
 } finally {
   await browser.close();
 }

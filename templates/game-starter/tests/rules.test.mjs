@@ -12,7 +12,9 @@ import {
   isTap,
   pickupMote,
   pickupScore,
+  ROUND_PHASES,
   roundEndReason,
+  roundPhase,
   roundResult,
   shadeSpawnDelay,
   shadeSpeed,
@@ -148,6 +150,16 @@ test('the round ends when the time is up', () => {
   const { round: late } = advanceRound(round, TUNING.roundSeconds + 1, TUNING);
   assert.equal(late.secondsLeft, 0);
   assert.equal(roundEndReason(late), 'timeUp');
+});
+
+test('a round goes through its phases in order: the opening, the play and the last seconds', () => {
+  const { opening, ending, roundSeconds } = TUNING;
+  assert.ok(opening.safeSeconds + ending.seconds < roundSeconds, 'each phase has its own time');
+  const phaseAfter = (seconds) => roundPhase(advanceRound(createRoundState('duo', TUNING), seconds, TUNING).round, TUNING);
+  assert.deepEqual([0, opening.safeSeconds, roundSeconds - ending.seconds].map(phaseAfter), ROUND_PHASES);
+  assert.equal(phaseAfter(opening.safeSeconds / 2), 'opening');
+  assert.equal(phaseAfter(roundSeconds - ending.seconds - 0.1), 'playing');
+  assert.equal(phaseAfter(roundSeconds), 'ending');
 });
 
 test('time runs down each timer, ends a combo after its window and asks for shades on schedule', () => {

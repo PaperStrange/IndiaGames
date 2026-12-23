@@ -116,7 +116,7 @@ try {
   await watch(page, 'dist-session');
   const stepper = await openStepped(page, builtFileUrl('dist-session', { lang: 'en', seed: 1 }));
   await startRound(page, stepper);
-  const acts = await playToEnd(page, stepper.step);
+  const { acts } = await playToEnd(page, stepper.step);
   const { reason } = await readResult(page);
   await waitForLogFrame(page);
   await stepper.step(RESULT_HOLD_STEPS);

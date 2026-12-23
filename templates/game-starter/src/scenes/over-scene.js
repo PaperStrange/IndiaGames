@@ -23,7 +23,7 @@ const LAYOUTS = {
     1: {
       name: { y: 0.065, size: 40 },
       reason: { y: 0.3, size: 76 },
-      mode: { y: 0.41, size: SIZES.smallestText.usual },
+      mode: { y: 0.42, size: SIZES.smallestText.usual },
       players: { places: [{ x: 0.5, y: 0.5 }], size: 34, isShort: false },
       again: { y: 0.7, size: 32 },
     },

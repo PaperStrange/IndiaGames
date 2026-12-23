@@ -53,11 +53,12 @@ Edit these by hand:
   $slug/src/lessons.js    what each player is taught during a round, in which order
   $slug/src/events.js     what happens in the game, each event with its sound and its effects
   $slug/src/sounds.js     every instrument and sound, and the sound that belongs to each player
-  $slug/src/looks/        one file per look; index.js names the look of the game
+  $slug/src/looks/        one file per look; index.js lists the looks and names the look of the game; remove the looks that the game does not use
   $slug/src/art.js        the textures of the things on the field, in the colours of the look
   $slug/src/bots.js       how a bot plays each player, with its unit test tests/bots.test.mjs; change it together with the rules
   $slug/tests/game.mjs    the keys, the names, the textures and the sounds of this game, how the browser checks read a round and the demo,
-                          the bot of each player, the act between the players; change it together with the rules
+                          every way in which a round can end, the bot of each player, the act between the players;
+                          change it together with the rules
   $slug/tests/room-texts.mjs
                           which texts the room reads on a large screen
   $slug/tests/browser.mjs remove the parts that check what this game does not have, such as a refused action or a player who is out
@@ -66,10 +67,13 @@ Then:
   cd $slug && npm install && npm run check
 After every change:
   npm run check:quick
-After every change to a look:
-  npm run check:look      measures the texts, the players, the other figures and the signs on every screen; -- <look id> measures another look
-After a change to a screen or a text:
-  npm run check:layout    reads the place and the size of every text in both text sizes
+After every change to a text, its size or its place, and after every change to a look:
+  npm run check:layout    lists every text or sign that overlaps another or leaves the screen, in every look and language and in both text sizes,
+                          and every text of a large screen that is smaller than the room needs
+After every change to a look, in English alone:
+  npm run check:look -- --short
+When the look is finished:
+  npm run check:look      measures the texts, the players, the other figures and the signs on every screen; a look id at the end measures another look
 After a change to the rules or the bots:
   npm run play:rounds     prints when the players meet and when the lead last changes, round by round
 Before a booth or a stage:

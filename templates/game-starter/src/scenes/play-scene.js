@@ -28,6 +28,7 @@ import {
   isTap,
   pickupMote,
   roundEndReason,
+  roundPhase,
   roundResult,
   shadeSpeed,
   startDash,
@@ -52,7 +53,7 @@ const HUD_LAYOUTS = {
     mark: { x: 20, y: 36, height: SIZES.playerMark },
     duoScoreX: 52,
     heartsY: 84,
-    combo: { x: 4, soloY: 58, duoY: 104, size: SIZES.smallestText.usual },
+    combo: { x: 4, soloY: 70, duoY: 104, size: SIZES.smallestText.usual },
     isShort: false,
   },
   large: {
@@ -300,6 +301,7 @@ export class PlayScene extends Phaser.Scene {
     if (step.spawnShade) this.spawnShade();
 
     this.updateGround({
+      phase: roundPhase(this.state, TUNING),
       players: this.playerSprites.map(({ x, y }, index) => ({ x, y, isIn: isIn(this.state.players[index]) })),
       things: [...this.motes.getChildren(), ...this.shades.getChildren()].map(({ x, y }) => ({ x, y })),
       secondsLeft: this.state.secondsLeft,
@@ -364,7 +366,8 @@ export class PlayScene extends Phaser.Scene {
     if (this.state.finished) return;
     const { round, gained } = pickupMote(this.state, index, TUNING);
     this.state = round;
-    happen(this, 'pickup', { x: mote.x, y: mote.y, words: `+${gained}`, player: index, combo: round.players[index].combo });
+    const figure = this.playerSprites[index];
+    happen(this, 'pickup', { x: mote.x, y: mote.y, words: `+${gained}`, figure, player: index, combo: round.players[index].combo });
     this.lessons.learn(index, 'gather');
     mote.destroy();
     this.spawnMote();
@@ -374,15 +377,15 @@ export class PlayScene extends Phaser.Scene {
     const { round, outcome, gained } = touchShade(this.state, index, TUNING);
     if (outcome === 'none') return;
     this.state = round;
+    const sprite = this.playerSprites[index];
     if (outcome === 'smash') {
-      happen(this, 'smash', { x: shade.x, y: shade.y, words: `+${gained}`, player: index });
+      happen(this, 'smash', { x: shade.x, y: shade.y, words: `+${gained}`, figure: sprite, player: index });
       this.lessons.learn(index, 'smash');
       shade.destroy();
       return;
     }
 
-    const sprite = this.playerSprites[index];
-    happen(this, outcome === 'out' ? 'out' : 'hurt', { x: sprite.x, y: sprite.y, words: '-1', player: index });
+    happen(this, outcome === 'out' ? 'out' : 'hurt', { x: sprite.x, y: sprite.y, words: '-1', figure: sprite, player: index });
     shade.destroy();
     // 出局的玩家离开场地：sprite 隐藏，physics body 停用，overlap 不再发生
     if (outcome === 'out') {
@@ -423,6 +426,11 @@ export class PlayScene extends Phaser.Scene {
   finishIfOver() {
     const reason = roundEndReason(this.state);
     if (this.state.finished || reason === null) return;
+    this.finish(reason);
+  }
+
+  // reason 是 roundEndReason 返回的原因，也是结算画面的标题在 locales.js 里的 key
+  finish(reason) {
     this.state = { ...this.state, finished: true };
     this.physics.pause();
     happen(this, 'over', { data: { ...roundResult(this.state, reason), inputs: this.inputs } });
