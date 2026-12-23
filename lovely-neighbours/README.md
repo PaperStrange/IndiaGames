@@ -56,3 +56,4 @@ With reduced motion a still image takes the place of particles, the figures keep
 ## Still open
 
 - Play by people, listening to the sounds, a fluent reader for the Japanese and Chinese drafts, physical phones, tablets and gamepads, browsers other than Chromium.
+- The plan Act turns home when the rival is near or the night runs out; no unit test covers these two cases.
