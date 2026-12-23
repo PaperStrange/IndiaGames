@@ -1,6 +1,6 @@
 import * as Tone from 'tone';
 
-// 全部声音与音乐，用 Tone.js 合成，项目里没有音频文件。
+// 全部声音与音乐，用 Tone.js 合成，src/assets/ 里同名的录音代替一个声音。
 // 哪一件事播放哪个声音写在 src/events.js 里。音量单位是 dB。
 //
 // 每个声音经过同一条路径：乐器 → limiter → ceiling → master（玩家的音量）→ Tone 的 destination（静音）→ 扬声器。
@@ -26,12 +26,27 @@ const MUSIC_ENDING = {
 // 每个玩家自己的声音，按玩家编号排列。同一件事在两个玩家身上用同样的音名、不同的音色与音区：
 // 玩家 1 用方波，低两个八度；玩家 2 用三角波。撞碎的鼓声与 dash 的噪声也一个低、一个高。
 // 失去生命的声音（hurt）对两个玩家使用同一种锯齿波，只有音区不同。
-//   semitones  音高移动的半音数
-//   thump      撞碎时的鼓声
-//   noise      dash 的噪声：type 是噪声的种类，filter 与 hertz 决定留下哪一部分
+//   semitones      音高移动的半音数
+//   thump          撞碎时的鼓声
+//   recordingRate  播放录音的速度，速度越快声音越高
+//   noise          dash 的噪声：type 是噪声的种类，filter 与 hertz 决定留下哪一部分
 export const PLAYER_VOICES = [
-  { oscillator: 'square', volume: -7, semitones: -24, thump: 'C2', noise: { type: 'pink', filter: 'lowpass', hertz: 700, volume: 9 } },
-  { oscillator: 'triangle', volume: -4, semitones: 0, thump: 'C3', noise: { type: 'white', filter: 'highpass', hertz: 3000, volume: -8 } },
+  {
+    oscillator: 'square',
+    volume: -7,
+    semitones: -24,
+    thump: 'C2',
+    recordingRate: 1,
+    noise: { type: 'pink', filter: 'lowpass', hertz: 700, volume: 9 },
+  },
+  {
+    oscillator: 'triangle',
+    volume: -4,
+    semitones: 0,
+    thump: 'C3',
+    recordingRate: 1.6,
+    noise: { type: 'white', filter: 'highpass', hertz: 3000, volume: -8 },
+  },
 ];
 
 const PICKUP_NOTES = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6'];
@@ -114,7 +129,7 @@ export function createInstruments() {
   }).connect(limiter);
   hat.volume.value = -27;
 
-  return { voices, whooshes, thump, buzz, horn, bass, hat, master };
+  return { voices, whooshes, thump, buzz, horn, bass, hat, limiter, master };
 }
 
 // NoiseSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
@@ -181,6 +196,35 @@ export const SOUNDS = {
     horn.triggerAttackRelease(['C4', 'C3'], '4n', now + 0.32);
   },
 };
+
+// 录音：名称 → { buffer, gain }。gain 让每段录音最大的 sample 都是 RECORDING_PEAK_DECIBELS，所以录音时离话筒多远没有关系
+const RECORDING_PEAK_DECIBELS = -3;
+const recordings = new Map();
+
+// urls 是 { 名称: data URI }，见 src/assets.js
+export async function loadRecordings(urls) {
+  const load = async ([name, url]) => {
+    const response = await fetch(url);
+    const buffer = await Tone.getContext().decodeAudioData(await response.arrayBuffer());
+    const channels = Array.from({ length: buffer.numberOfChannels }, (unused, channel) => buffer.getChannelData(channel));
+    const peak = channels.reduce((highest, samples) => samples.reduce((loudest, sample) => Math.max(loudest, Math.abs(sample)), highest), 0);
+    if (peak === 0) throw new Error(`the recording "${name}" in src/assets/ is silent`);
+    recordings.set(name, { buffer, gain: Tone.dbToGain(RECORDING_PEAK_DECIBELS) / peak });
+  };
+  await Promise.all(Object.entries(urls).map(load));
+}
+
+// 每次播放都有自己的 ToneBufferSource，同一段录音因此可以与它自己重叠
+function playRecording({ limiter }, { buffer, gain }, now, { player = 0 }) {
+  const source = new Tone.ToneBufferSource({ url: buffer, playbackRate: PLAYER_VOICES[player].recordingRate });
+  source.connect(limiter).start(now, 0, undefined, gain);
+}
+
+// 名称是 name 的声音：有这个名称的录音时是录音，否则是 SOUNDS 的一项
+export function triggerSound(instruments, name, now, details) {
+  if (recordings.has(name)) playRecording(instruments, recordings.get(name), now, details);
+  else SOUNDS[name](instruments, now, details);
+}
 
 // 音乐的第 step 步：{ bpm, bass, velocity, hasHat }，bass 是低音的音名，没有低音的时候是 null，velocity 是低音的力度。
 // endingProgress 见 setMusicEnding
@@ -255,7 +299,7 @@ function playWaitingSounds() {
 
 export function playSound(name, details) {
   if (isAudioRunning()) {
-    SOUNDS[name](instruments, Tone.now(), details);
+    triggerSound(instruments, name, Tone.now(), details);
     return;
   }
   waitingSounds = [...recentSounds(), { name, details, requestedAtMilliseconds: performance.now() }];

@@ -1,7 +1,8 @@
 // 在页面里计算游戏的声音，由 sound-browser.mjs 通过 Vite 的开发服务器加载。
 // 声音与乐器来自 src/sounds.js，Tone.Offline 把它们计算成 samples，速度与机器的声音设备无关。
 import * as Tone from 'tone';
-import { createInstruments, setMusicEnding, SOUNDS, startMusic } from '../src/sounds.js';
+import { RECORDINGS } from '../src/assets.js';
+import { createInstruments, setMusicEnding, SOUNDS, startMusic, triggerSound } from '../src/sounds.js';
 
 const SAMPLE_RATE = 48000;
 const START_SECONDS = 0.05;
@@ -62,9 +63,9 @@ async function measure(samples) {
 
 const render = async (seconds, play) => (await Tone.Offline(play, seconds, 1, SAMPLE_RATE)).getChannelData(0);
 
-export const soundNames = Object.keys(SOUNDS);
+export const soundNames = [...new Set([...Object.keys(SOUNDS), ...Object.keys(RECORDINGS)])];
 
-// 在玩家现在的音量下计算声音。sounds 的每一项是 { name, details, seconds }，name 是 SOUNDS 的名称，
+// 在玩家现在的音量下计算声音。sounds 的每一项是 { name, details, seconds }，name 是 soundNames 的一项，
 // seconds 是它开始的时间，没有写的时候是 0。
 // endingProgress 是音乐所在的时刻，说明见 src/sounds.js 的 setMusicEnding；计算的时候没有一局在进行，所以它之后回到 null。
 // 返回 { loudness, peakDecibels, hertz }：最响的 0.1 秒的响度，最大的 sample，声音的高低
@@ -73,7 +74,7 @@ export async function measureSounds(sounds, { withMusic = false, endingProgress 
   const samples = await render(renderedSeconds, () => {
     const instruments = createInstruments();
     if (withMusic) startMusic(instruments);
-    for (const { name, details, seconds = 0 } of sounds) SOUNDS[name](instruments, START_SECONDS + seconds, details);
+    for (const { name, details, seconds = 0 } of sounds) triggerSound(instruments, name, START_SECONDS + seconds, details);
   });
   setMusicEnding(null);
   return measure(samples);

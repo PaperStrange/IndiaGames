@@ -55,6 +55,7 @@ Edit these by hand:
   $slug/src/sounds.js     every instrument and sound, and the sound that belongs to each player
   $slug/src/looks/        one file per look; index.js lists the looks and names the look of the game; remove the looks that the game does not use
   $slug/src/art.js        the textures of the things on the field, in the colours of the look
+  $slug/src/assets/       drawings and recordings by people; its README.md gives the names, the sizes and the line for DESIGN.md
   $slug/src/bots.js       how a bot plays each player, with its unit test tests/bots.test.mjs; change it together with the rules
   $slug/tests/game.mjs    the keys, the names, the textures and the sounds of this game, how the browser checks read a round and the demo,
                           every way in which a round can end, the bot of each player, the act between the players;

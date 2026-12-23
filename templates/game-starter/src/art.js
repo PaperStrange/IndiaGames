@@ -4,7 +4,7 @@ import { bySize } from './text-size.js';
 import { TUNING } from './tuning.js';
 
 // 画面的全部颜色、文字与图形。颜色、文字的样子、玩家的图形与背景来自一个 look（见 src/look.js），其余图形在这里绘制。
-// 图形在启动时绘制成 texture，项目里没有图片文件。
+// 图形在启动时绘制成 texture，src/assets/ 里同名的图画代替它。
 // 单元测试在 Node 里 import 这个文件，那里没有 location，使用的是 GAME_LOOK_ID 的 look
 const look = chooseLook(globalThis.location?.search);
 
@@ -209,4 +209,27 @@ export function createTextures(scene) {
   graphics.generateTexture('wave', waveCentre * 2, waveCentre * 2);
 
   graphics.destroy();
+}
+
+// 在 createTextures 之后调用。pictures 是 { 名称: data URI }，见 src/assets.js。与一个 texture 同名的图画代替它，
+// 其余的图画是新的 texture。图画的一个像素是一个 world 像素
+export async function addPictures(scene, pictures) {
+  const images = await Promise.all(
+    Object.entries(pictures).map(async ([name, url]) => {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      return [name, image];
+    }),
+  );
+  const playerKeys = PLAYER_LOOKS.flatMap((textureKeys) => Object.values(textureKeys));
+  for (const [name, image] of images) {
+    const { width, height } = image;
+    // 碰撞用的圆在玩家图形里的位置来自 PLAYER_FIGURE，所以玩家的图画与它一样大
+    if (playerKeys.includes(name) && (width !== PLAYER_FIGURE.width || height !== PLAYER_FIGURE.height)) {
+      throw new Error(`the picture "${name}" in src/assets/ is ${width} x ${height} px; a player is ${PLAYER_FIGURE.width} x ${PLAYER_FIGURE.height} px in this look`);
+    }
+    if (scene.textures.exists(name)) scene.textures.remove(name);
+    scene.textures.createCanvas(name, width, height).draw(0, 0, image);
+  }
 }

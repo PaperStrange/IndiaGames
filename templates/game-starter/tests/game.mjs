@@ -106,7 +106,7 @@ export const findDecisiveActs = (moments) =>
     .map(({ before }) => before.secondsLeft)
     .filter((secondsLeft) => secondsLeft <= TUNING.ending.seconds);
 
-// src/sounds.js 里 SOUNDS 的名称。LOUD_SOUNDS 必须明显比音乐大；PLAYER_SOUNDS 属于一个玩家，两个玩家的声音高低不同
+// src/sounds.js 里 SOUNDS 的名称，或者 src/assets/ 里录音的名称。LOUD_SOUNDS 必须明显比音乐大；PLAYER_SOUNDS 属于一个玩家，两个玩家的声音高低不同
 export const LOUD_SOUNDS = ['smash', 'overtake', 'hurt', 'over'];
 export const PLAYER_SOUNDS = ['ready', 'pickup', 'dash', 'refuse', 'smash', 'overtake', 'hurt'];
 

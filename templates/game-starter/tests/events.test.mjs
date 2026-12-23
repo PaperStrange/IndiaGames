@@ -4,11 +4,14 @@ import test from 'node:test';
 import { EVENTS } from '../src/events.js';
 import { EFFECTS, IMPACTS, MOTION_ONLY_EFFECTS } from '../src/feel.js';
 import { SOUNDS } from '../src/sounds.js';
+import { readAssets } from './asset-files.mjs';
 
 const events = Object.entries(EVENTS);
 
-test('every event has a sound', () => {
-  for (const [id, { sound }] of events) assert.ok(Object.hasOwn(SOUNDS, sound), `event "${id}" has no sound: "${sound}"`);
+test('every event has a sound, from sounds.js or from a recording in src/assets/', () => {
+  const recordings = readAssets().filter(({ kind }) => kind === 'recording').map(({ name }) => name);
+  const sounds = [...Object.keys(SOUNDS), ...recordings];
+  for (const [id, { sound }] of events) assert.ok(sounds.includes(sound), `event "${id}" has no sound: "${sound}"`);
 });
 
 test('every event has an effect on the screen, with reduced motion as well', () => {
