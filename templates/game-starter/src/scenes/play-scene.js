@@ -153,6 +153,11 @@ export class PlayScene extends Phaser.Scene {
     onKeyPress(this, 'P', () => this.pauseRound());
     this.input.on('pointerdown', (pointer, currentlyOver) => this.onPointerDown(pointer, currentlyOver));
     this.input.on('pointerup', (pointer) => this.onPointerUp(pointer));
+    // 暂停期间这个 scene 收不到 pointerup，所以每个玩家的转向手指在它停下的那一刻松开。pauseRound 之后的下一步才是那一刻，
+    // 在这之前按下的手指也包括在内。Phaser 用同一个 pointer 对象表示先后按下的手指；继续之后，重新按下的手指才转向
+    const releaseFingers = () => this.steerPointers.fill(null);
+    this.events.on(Phaser.Scenes.Events.PAUSE, releaseFingers);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off(Phaser.Scenes.Events.PAUSE, releaseFingers));
     // gamepad 的 0 号按钮是 A（Xbox）或 ×（PlayStation）
     this.input.gamepad.on('down', (pad, button) => {
       // 两个玩家时 0 号 gamepad 属于玩家 1，1 号属于玩家 2
@@ -359,10 +364,7 @@ export class PlayScene extends Phaser.Scene {
     });
   }
 
-  // 暂停期间这个 scene 收不到 pointerup，所以每个玩家的转向手指在这里松开。
-  // Phaser 用同一个 pointer 对象表示先后按下的手指；继续之后，重新按下的手指才转向
   pauseRound() {
-    this.steerPointers.fill(null);
     this.scene.pause();
     this.scene.launch('pause', { mode: this.state.mode });
   }

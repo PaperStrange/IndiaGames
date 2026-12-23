@@ -290,15 +290,30 @@ async function createTouch(context, page, canvasOwner = page) {
   return { fingers, tap };
 }
 
-// heldFinger 按住不放，另一根手指点按暂停控件。暂停画面出现之后 heldFinger 抬起，这一局仍然暂停着。
-// touchEnd 里写出的触摸点抬起，其他的继续按住
-async function checkHeldFingerKeepsPause(page, { fingers }, heldFinger) {
+// heldFinger 按住不放，另一根手指点按暂停控件。touchEnd 里写出的触摸点抬起，其他的继续按住
+async function pauseWithHeldFinger(page, { fingers }, heldFinger) {
   const pauseFinger = { ...(await readControlCenter(page, 'play', 'pauseControl')), id: heldFinger.id + 1 };
   await fingers('touchStart', [heldFinger]);
   await page.waitForTimeout(TUNING.input.tapMilliseconds + 100);
   await fingers('touchStart', [heldFinger, pauseFinger]);
   await fingers('touchEnd', [pauseFinger]);
   await waitForScene(page, 'pause');
+}
+
+// 另一根手指在暂停控件上抬起之后、游戏走出下一步之前，heldFinger 按下：这一局在下一步才停下。
+// 游戏自己的循环在这期间停着，所以两个触摸事件一定在同一步之前到达
+async function pauseBeforeHeldFinger(page, { fingers }, heldFinger) {
+  const pauseFinger = { ...(await readControlCenter(page, 'play', 'pauseControl')), id: heldFinger.id + 1 };
+  const stepper = await takeOverTime(page);
+  await fingers('touchStart', [pauseFinger]);
+  await fingers('touchEnd', [pauseFinger]);
+  await fingers('touchStart', [heldFinger]);
+  await stepper.waitForScene('pause');
+  await stepper.resume();
+}
+
+// 暂停画面出现的时候 heldFinger 按着。它抬起之后，这一局仍然暂停着
+async function checkLiftKeepsPause(page, { fingers }, heldFinger) {
   await fingers('touchEnd', [heldFinger]);
   await page.waitForTimeout(300);
   assert.equal(await sceneIsActive(page, 'pause'), true, 'a finger held into the pause leaves the round paused when it lifts');
@@ -1732,7 +1747,8 @@ try {
   await waitForScene(touchPage, 'play');
   passed('the pause control pauses, a tap on the mute control mutes while the round stays paused, and a tap elsewhere resumes');
 
-  await checkHeldFingerKeepsPause(touchPage, { fingers, tap }, steerFinger);
+  await pauseWithHeldFinger(touchPage, { fingers }, steerFinger);
+  await checkLiftKeepsPause(touchPage, { fingers }, steerFinger);
   await tap(WORLD.width / 2, WORLD.height / 2);
   await waitForScene(touchPage, 'play');
   passed('a finger held into the pause leaves the round paused when it lifts, and the next tap resumes');
@@ -1815,20 +1831,26 @@ try {
     assert.equal(afterLeftTap[1].actCount, 1, `a tap in the left half does not ${ACT} player 2`);
     passed(`a second finger in the right half ${ACTS} only player 2, and a quick tap in the left half only player 1`);
 
-    // 玩家 1 的手指按住不放时另一根手指暂停，玩家 1 在暂停画面上抬起手指。
-    // 继续之后，按住右半边的手指只为玩家 2 转向：它在两个玩家之间，如果它也为玩家 1 转向，玩家 1 会向右移动
-    await checkHeldFingerKeepsPause(duoTouchPage, duoTouch, leftFinger);
-    await duoTouch.tap(leftStart.x, leftStart.y);
-    await waitForScene(duoTouchPage, 'play');
-    const beforeRightFinger = (await readRound(duoTouchPage)).players;
-    await duoTouch.fingers('touchStart', [{ x: WORLD.width * 0.55, y: beforeRightFinger[1].y, id: 1 }]);
-    await duoTouchPage.waitForTimeout(600);
-    await waitForTravel(duoTouchPage, 'after the pause, a finger held in the right half', beforeRightFinger[1].x, -1, 1);
-    const afterRightFinger = (await readRound(duoTouchPage)).players;
-    await duoTouch.fingers('touchEnd', []);
-    const strayTravel = Math.round(afterRightFinger[0].x - beforeRightFinger[0].x);
-    assert.ok(strayTravel < SMALLEST_TRAVEL, `after the pause, a finger in the right half leaves player 1 alone (moved ${strayTravel} toward it)`);
-    passed('after a pause with a held finger, a finger in the right half steers player 2 alone');
+    // 玩家 1 的手指按着的时候这一局暂停，他在暂停画面上抬起手指。继续之后，按住右半边的手指只为玩家 2 转向，
+    // 先向左，再向右：如果它也为玩家 1 转向，玩家 1 会向右移动
+    for (const { pause, fingerX, side } of [
+      { pause: pauseWithHeldFinger, fingerX: WORLD.width * 0.55, side: -1 },
+      { pause: pauseBeforeHeldFinger, fingerX: WORLD.width - 80, side: 1 },
+    ]) {
+      await pause(duoTouchPage, duoTouch, leftFinger);
+      await checkLiftKeepsPause(duoTouchPage, duoTouch, leftFinger);
+      await duoTouch.tap(leftStart.x, leftStart.y);
+      await waitForScene(duoTouchPage, 'play');
+      const beforeRightFinger = (await readRound(duoTouchPage)).players;
+      await duoTouch.fingers('touchStart', [{ x: fingerX, y: beforeRightFinger[1].y, id: 1 }]);
+      await duoTouchPage.waitForTimeout(600);
+      await waitForTravel(duoTouchPage, 'after the pause, a finger held in the right half', beforeRightFinger[1].x, side, 1);
+      const afterRightFinger = (await readRound(duoTouchPage)).players;
+      await duoTouch.fingers('touchEnd', []);
+      const strayTravel = Math.round(afterRightFinger[0].x - beforeRightFinger[0].x);
+      assert.ok(strayTravel < SMALLEST_TRAVEL, `${pause.name}: after the pause, a finger in the right half leaves player 1 alone (moved ${strayTravel} toward it)`);
+    }
+    passed('after a pause with a held finger, or with a finger pressed in the frame of the pause, a finger in the right half steers player 2 alone');
     await duoTouchPage.close();
   }
 
