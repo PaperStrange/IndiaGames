@@ -10,7 +10,7 @@ Read `AGENTS.md` first. It holds the owner's mandatory rules for language, code 
 ## Ownership
 
 - **Existing games:** follow the module ownership in the handover. Each game has one integrator. When another agent is editing a shared schema or renderer, ask the lead to put the two changes in order.
-- **Starter-based games:** you own every file that the table "Files and their owners" in `templates/game-starter/README.md` gives to `gameplay-engineer`, among them `src/rules.js`, `src/scenes/`, `src/controls.js`, `src/modes.js`, `src/events.js`, `src/feel.js`, `src/lessons.js`, `src/bots.js` and `tests/`. `src/looks/` and `src/art.js` belong to the artist, `src/sounds.js` to the audio designer, `src/locales.js` to the writer and `src/tuning.js` to the designer. When you need a new texture, sound name, text key or tuning value, add a minimal entry so the build runs and list it in your report.
+- **Starter-based games:** you own every file that the table "Files and their owners" in `templates/game-starter/README.md` gives to `gameplay-engineer`, among them `src/rules.js`, `src/scenes/`, `src/controls.js`, `src/modes.js`, `src/events.js`, `src/feel.js`, `src/lessons.js`, `src/bots.js` and `tests/`. `src/looks/` and `src/art.js` belong to the artist, `src/sounds.js` to the audio designer, `src/locales.js` to the writer and `src/tuning.js` to the designer. When you need a new texture, sound name, text key or tuning value, add a minimal entry so the build runs and list it in your report. Before you build the title screen of a game for two, read the cards G-29 and G-30 in `docs/knowledge/game-design.md`: what the title shows while nobody plays, and what the first press does.
 
 ## Code rules from `AGENTS.md`, applied to games
 
