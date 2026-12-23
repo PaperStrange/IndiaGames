@@ -1,6 +1,6 @@
 # Restart record, 23 December 2026
 
-State at 02:00 UTC, for the session that continues the lead's work. The other files of this folder are working records: the maps and plans of 22 December, the pitch drill, the owner's answers, and the panel of 23 December (`plan-2-*.md`, with the joined plan in `PLAN-2026-12-23.md`).
+State at 02:00 UTC, for the session that continues the lead's work. The other files of this folder are working records: the maps and plans of 22 December, the pitch drill, the owner's answers, and the joined plan of 23 December in `PLAN-2026-12-23.md`. The panel's own files (brief, two ground sheets, four plans, two judgements, a critic) lie in `.scratch/plan-2/` of the lead's container. The timetable of the owner's site stays out of this repository, like its name: files give hours of the last day counted from the hour of the demos.
 
 ## From the owner
 
@@ -19,7 +19,7 @@ Head `1e3449a`. No pull request is open. On `main` from the plan of 22 December:
 
 ## The plan of 23 December
 
-`PLAN-2026-12-23.md` in this folder: six reasons, packages Q1 to Q20 with session, days and exit test, the owner's six asks, the usage rule, the decisions and what is left out. Every session has its packages by message. To do: bring it to `main` as `docs/jam-readiness-2026-12-23/PLAN.md` with `plan-2-ground-showcase.md` as `SHOWING.md` beside it, through a pull request after `/pr-review`; the routine queue then adds the pointers in `docs/ggj-2027/README.md` and `CLAUDE.md` inside Q12.
+`PLAN-2026-12-23.md` in this folder: six reasons, packages Q1 to Q20 with session, days and exit test, the owner's six asks, the usage rule, the decisions and what is left out. Every session has its packages by message. The routine queue brings it to `main` as `docs/jam-readiness-2026-12-23/PLAN.md`, with the study of showings as `SHOWING.md` beside it and the pointers in `docs/ggj-2027/README.md` and `CLAUDE.md`, on the branch `plan/jam-plan-2026-12-23`; the lead sends it the study with the site's timetable taken out.
 
 ## Sessions
 
