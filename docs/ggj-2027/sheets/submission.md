@@ -86,7 +86,7 @@ The team replaces every bracket and removes each sentence that is untrue for thi
 
 **Credits**
 
-> Idea, decisions and playing: [owner's name as it shall appear]. Code, texts, drawn pictures and synthesized sound: AI agents (Claude), directed by [the same name]. [Name]: [picture or music], [licence]. Played by people at [occasion]. Libraries: Phaser, Tone.js, i18next. Their licences stand in `third-party-notices.txt`, `phaser-parts-licenses.txt` and `vite-LICENSE.txt`, beside the game.
+> Idea, decisions and playing: [owner's name as it shall appear]. Code, with the pictures it draws and the sounds it plays, texts and translations: AI agents (Claude). [Name]: [picture or music], [licence]. Played by people at [occasion]. Libraries: Phaser, Tone.js, i18next. Their licences stand in `third-party-notices.txt`, `phaser-parts-licenses.txt` and `vite-LICENSE.txt`, beside the game.
 
 **Licence**
 
