@@ -1,13 +1,18 @@
 // 两个玩家彼此之间的对比度：每个玩家的图形取它全部像素的平均亮度，也就是远处的观众看到的亮度，
 // 再计算两个平均亮度之间的对比度，杂散光是白色亮度的 0、5% 与 10%
-// 用法：先在 reader/ 里 build，再运行 node between-players.mjs <look id> ...
+// 用法：STARTER=<templates/game-starter 的绝对路径> node between-players.mjs <look id> ...
+// 运行之前在 STARTER 里执行 npm ci 与 npm run build。
 import { createRequire } from 'node:module';
-import { contrast } from './reader/tests/look-measures.mjs';
-import { PLAYER_TEXTURES } from './reader/tests/game.mjs';
-import { openStepped, watch } from './reader/tests/page.mjs';
-import { builtFileUrl } from './reader/tests/play.mjs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { STARTER } = process.env;
+const fromStarter = (file) => import(pathToFileURL(join(STARTER, file)).href);
+const { contrast } = await fromStarter('tests/look-measures.mjs');
+const { PLAYER_TEXTURES } = await fromStarter('tests/game.mjs');
+const { openStepped, watch } = await fromStarter('tests/page.mjs');
+const { builtFileUrl } = await fromStarter('tests/play.mjs');
+const { chromium } = createRequire(join(STARTER, 'package.json'))('playwright');
 
 // 图形里不透明的像素的平均亮度，亮度的定义来自 WCAG 2.2
 function readMeanLuminance(key) {

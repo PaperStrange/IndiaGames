@@ -1,7 +1,12 @@
 // 三个 look 里每一对颜色的对比度：没有杂散光，以及杂散光是白色亮度的 5% 与 10%
-import { houseLights } from '../../templates/game-starter/src/looks/house-lights.js';
-import { plain } from '../../templates/game-starter/src/looks/plain.js';
-import { slant } from '../../templates/game-starter/src/looks/slant.js';
+// 用法：STARTER=<templates/game-starter 的绝对路径> node pairs.mjs
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const fromStarter = (file) => import(pathToFileURL(join(process.env.STARTER, file)).href);
+const { houseLights } = await fromStarter('src/looks/house-lights.js');
+const { plain } = await fromStarter('src/looks/plain.js');
+const { slant } = await fromStarter('src/looks/slant.js');
 
 const VEILS = [0, 0.05, 0.1];
 const channels = (color) => [1, 3, 5].map((at) => Number.parseInt(color.slice(at, at + 2), 16));

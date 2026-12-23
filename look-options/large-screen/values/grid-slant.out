@@ -1,0 +1,12 @@
+slant usual, player 1, alpha 1, stray light 0: lowest 12.18 at 18,303 (player-cooling, the other on its own side), 0 of 1638 below 3
+slant usual, player 1, alpha 1, stray light 0.05: lowest 6.79 at 18,303 (player-cooling, the other on its own side), 0 of 1638 below 3
+slant usual, player 1, alpha 1, stray light 0.1: lowest 4.91 at 18,303 (player-cooling, the other on its own side), 0 of 1638 below 3
+slant usual, player 1, alpha 0.7, stray light 0: lowest 5.14 at 516,18 (player-cooling, the other at 200), 0 of 1638 below 3
+slant usual, player 1, alpha 0.7, stray light 0.05: lowest 4.03 at 18,18 (player-cooling, the other on its own side), 0 of 1638 below 3
+slant usual, player 1, alpha 0.7, stray light 0.1: lowest 3.05 at 18,18 (player-cooling, the other on its own side), 0 of 1638 below 3
+slant usual, player 2, alpha 1, stray light 0: lowest 12.18 at 80,702 (player-two, the other on its own side), 0 of 1638 below 3
+slant usual, player 2, alpha 1, stray light 0.05: lowest 6.79 at 80,702 (player-two, the other on its own side), 0 of 1638 below 3
+slant usual, player 2, alpha 1, stray light 0.1: lowest 4.91 at 80,702 (player-two, the other on its own side), 0 of 1638 below 3
+slant usual, player 2, alpha 0.7, stray light 0: lowest 5.94 at 80,702 (player-two, the other on its own side), 0 of 1638 below 3
+slant usual, player 2, alpha 0.7, stray light 0.05: lowest 4.03 at 18,18 (player-two-cooling, the other on its own side), 0 of 1638 below 3
+slant usual, player 2, alpha 0.7, stray light 0.1: lowest 3.05 at 18,18 (player-two-cooling, the other on its own side), 0 of 1638 below 3

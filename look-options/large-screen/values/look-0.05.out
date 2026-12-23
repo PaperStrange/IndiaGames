@@ -1,0 +1,87 @@
+ok   32 tilted squares with a texture each show whole
+FAIL look plain: "2P   移動: 矢印キー   ダッシュ: Enter / タッチ: 画面の右半分" has 3.96 to 1 against its ground, below 4.5 (title screen, duo, usual, ja)
+FAIL look plain: "2人で遊ぶ" has 3.96 to 1 against its ground, below 4.5 (result screen, duo, usual, ja)
+FAIL look plain: "音量：数字 0 右边的两个键   静音：M" has 4.03 to 1 against its ground, below 4.5 (pause screen, duo, usual, zh-Hans)
+FAIL look plain: "音量: 数字の 0 の右にある2つのキー   ミュート: M" has 4.14 to 1 against its ground, below 4.5 (pause screen, duo, usual, ja)
+FAIL look plain: "暂停：P   静音：M" has 4.14 to 1 against its ground, below 4.5 (title screen, duo, usual, zh-Hans)
+FAIL look plain: "Player 1   Move: W A S D   Dash: Space / Touch: left half of the screen" has 4.18 to 1 against its ground, below 4.5 (title screen, duo, usual, en)
+FAIL look plain: "Player 2   Move: arrows   Dash: Enter / Touch: right half of the screen" has 4.19 to 1 against its ground, below 4.5 (title screen, duo, usual, en)
+FAIL look plain: "双人游戏" has 4.23 to 1 against its ground, below 4.5 (result screen, duo, usual, zh-Hans)
+FAIL look plain: "1P   移動: W A S D   ダッシュ: スペース / タッチ: 画面の左半分" has 4.28 to 1 against its ground, below 4.5 (title screen, duo, usual, ja)
+FAIL look plain: "v0.1.0" has 4.32 to 1 against its ground, below 4.5 (title screen over the demo, usual, en)
+FAIL look plain: "Move: arrows / WASD / hold a finger   Dash: Space / quick tap   Pause: P   Mute: M" has 4.32 to 1 against its ground, below 4.5 (title screen over the demo, usual, en)
+FAIL look plain: "移動: 矢印 / WASD / 指で長押し   ダッシュ: スペース / 短くタップ   ポーズ: P   ミュート: M" has 4.32 to 1 against its ground, below 4.5 (title screen, solo, usual, ja)
+FAIL look plain: "移动：方向键 / WASD / 按住屏幕   冲刺：空格 / 轻点   暂停：P   静音：M" has 4.32 to 1 against its ground, below 4.5 (title screen, solo, usual, zh-Hans)
+FAIL look plain: "玩家1   移动：W A S D   冲刺：空格 / 触屏：屏幕左半边" has 4.32 to 1 against its ground, below 4.5 (title screen, duo, usual, zh-Hans)
+FAIL look plain: "玩家2   移动：方向键   冲刺：Enter / 触屏：屏幕右半边" has 4.32 to 1 against its ground, below 4.5 (title screen, duo, usual, zh-Hans)
+FAIL look plain: "ポーズ: P   ミュート: M" has 4.32 to 1 against its ground, below 4.5 (title screen, duo, usual, ja)
+FAIL look plain: "Pause: P   Mute: M" has 4.32 to 1 against its ground, below 4.5 (title screen, duo, usual, en)
+FAIL look plain: "2 players" has 4.32 to 1 against its ground, below 4.5 (result screen, duo, usual, en)
+FAIL look plain: "手柄：Start 键继续，B 键回到标题" has 4.45 to 1 against its ground, below 4.5 (pause screen, duo, usual, zh-Hans)
+FAIL look plain: "ゲームパッド: Start で再開、B でタイトルへ" has 4.45 to 1 against its ground, below 4.5 (pause screen, duo, usual, ja)
+FAIL look plain: "Volume: the two keys right of 0   Mute: M" has 4.45 to 1 against its ground, below 4.5 (pause screen, duo, usual, en)
+FAIL look plain: "Gamepad: Start to continue, B for the title screen" has 4.45 to 1 against its ground, below 4.5 (pause screen, duo, usual, en)
+ok   look plain: player 1 against the ground, lowest contrast to 1 during a round: player-cooling 7.43, player 9.14, player-dash 9.40 (floor 3)
+ok   look plain: player 2 against the ground, lowest contrast to 1 during a round: player-two-cooling 3.16, player-two 3.16, player-two-dash 4.91 (floor 3)
+ok   look plain: the marks on player 1 against what lies under them, lowest contrast to 1 during a round: refused 9.30 (floor 3)
+ok   look plain: the marks on player 2 against what lies under them, lowest contrast to 1 during a round: refused 9.30 (floor 3)
+FAIL look plain: the other figures against the ground, lowest contrast to 1 during a round: mote 7.01, burst 9.40, shade 2.91 (floor 3)
+ok   look plain: the signs against the ground, lowest contrast to 1 on the four screens: sound-off 9.30, sound-on 9.30, player 9.14, player-two 5.47, heart 3.25, wait-dot 9.30 (floor 3)
+ok   look plain: overlap of the outlines of the two players: usual 0.51, cooling 0.52, acting 0.53 (limit 0.6)
+ok   look slant: 743 texts read, the lowest contrast is 7.45 to 1 ("双人游戏", pause screen, duo, usual, zh-Hans), and of the texts for the room 10.61 to 1 ("SPARK", title screen over the demo, large, en)
+ok   look slant: player 1 against the ground, lowest contrast to 1 during a round: player-cooling 7.47, player 7.47, player-dash 6.90 (floor 3)
+ok   look slant: player 2 against the ground, lowest contrast to 1 during a round: player-two-cooling 6.79, player-two 4.66, player-two-dash 7.47 (floor 3)
+ok   look slant: the marks on player 1 against what lies under them, lowest contrast to 1 during a round: refused 3.94 (floor 3)
+ok   look slant: the marks on player 2 against what lies under them, lowest contrast to 1 during a round: refused 9.66 (floor 3)
+ok   look slant: the other figures against the ground, lowest contrast to 1 during a round: mote 6.03, burst 6.29, shade 6.79 (floor 3)
+ok   look slant: the signs against the ground, lowest contrast to 1 on the four screens: sound-off 7.47, sound-on 7.47, player 6.79, player-two 6.79, heart 10.61, wait-dot 6.79 (floor 3)
+ok   look slant: overlap of the outlines of the two players: usual 0.46, cooling 0.46, acting 0.46 (limit 0.6)
+ok   look house-lights: 811 texts read, the lowest contrast is 5.60 to 1 ("2 players", title screen, solo, large, en), and of the texts for the room 5.60 to 1 ("Space", title screen, duo, large, en)
+ok   look house-lights: player 1 against the ground, lowest contrast to 1 during a round: player-cooling 8.74, player 8.74, player-dash 8.74 (floor 3)
+ok   look house-lights: player 2 against the ground, lowest contrast to 1 during a round: player-two-cooling 4.50, player-two 4.50, player-two-dash 8.74 (floor 3)
+ok   look house-lights: the marks on player 1 against what lies under them, lowest contrast to 1 during a round: refused 8.74 (floor 3)
+ok   look house-lights: the marks on player 2 against what lies under them, lowest contrast to 1 during a round: refused 8.14 (floor 3)
+ok   look house-lights: the other figures against the ground, lowest contrast to 1 during a round: mote 8.74, burst 8.74, shade 8.74 (floor 3)
+ok   look house-lights: the signs against the ground, lowest contrast to 1 on the four screens: sound-off 8.74, sound-on 8.74, player 8.74, player-two 8.14, heart 8.74, wait-dot 8.74 (floor 3)
+ok   look house-lights: overlap of the outlines of the two players: usual 0.47, cooling 0.47, acting 0.47 (limit 0.6)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 23 measures of the looks lie outside their limits:
+look plain: "2P   移動: 矢印キー   ダッシュ: Enter / タッチ: 画面の右半分" has 3.96 to 1 against its ground, below 4.5 (title screen, duo, usual, ja)
+look plain: "2人で遊ぶ" has 3.96 to 1 against its ground, below 4.5 (result screen, duo, usual, ja)
+look plain: "音量：数字 0 右边的两个键   静音：M" has 4.03 to 1 against its ground, below 4.5 (pause screen, duo, usual, zh-Hans)
+look plain: "音量: 数字の 0 の右にある2つのキー   ミュート: M" has 4.14 to 1 against its ground, below 4.5 (pause screen, duo, usual, ja)
+look plain: "暂停：P   静音：M" has 4.14 to 1 against its ground, below 4.5 (title screen, duo, usual, zh-Hans)
+look plain: "Player 1   Move: W A S D   Dash: Space / Touch: left half of the screen" has 4.18 to 1 against its ground, below 4.5 (title screen, duo, usual, en)
+look plain: "Player 2   Move: arrows   Dash: Enter / Touch: right half of the screen" has 4.19 to 1 against its ground, below 4.5 (title screen, duo, usual, en)
+look plain: "双人游戏" has 4.23 to 1 against its ground, below 4.5 (result screen, duo, usual, zh-Hans)
+look plain: "1P   移動: W A S D   ダッシュ: スペース / タッチ: 画面の左半分" has 4.28 to 1 against its ground, below 4.5 (title screen, duo, usual, ja)
+look plain: "v0.1.0" has 4.32 to 1 against its ground, below 4.5 (title screen over the demo, usual, en)
+look plain: "Move: arrows / WASD / hold a finger   Dash: Space / quick tap   Pause: P   Mute: M" has 4.32 to 1 against its ground, below 4.5 (title screen over the demo, usual, en)
+look plain: "移動: 矢印 / WASD / 指で長押し   ダッシュ: スペース / 短くタップ   ポーズ: P   ミュート: M" has 4.32 to 1 against its ground, below 4.5 (title screen, solo, usual, ja)
+look plain: "移动：方向键 / WASD / 按住屏幕   冲刺：空格 / 轻点   暂停：P   静音：M" has 4.32 to 1 against its ground, below 4.5 (title screen, solo, usual, zh-Hans)
+look plain: "玩家1   移动：W A S D   冲刺：空格 / 触屏：屏幕左半边" has 4.32 to 1 against its ground, below 4.5 (title screen, duo, usual, zh-Hans)
+look plain: "玩家2   移动：方向键   冲刺：Enter / 触屏：屏幕右半边" has 4.32 to 1 against its ground, below 4.5 (title screen, duo, usual, zh-Hans)
+look plain: "ポーズ: P   ミュート: M" has 4.32 to 1 against its ground, below 4.5 (title screen, duo, usual, ja)
+look plain: "Pause: P   Mute: M" has 4.32 to 1 against its ground, below 4.5 (title screen, duo, usual, en)
+look plain: "2 players" has 4.32 to 1 against its ground, below 4.5 (result screen, duo, usual, en)
+look plain: "手柄：Start 键继续，B 键回到标题" has 4.45 to 1 against its ground, below 4.5 (pause screen, duo, usual, zh-Hans)
+look plain: "ゲームパッド: Start で再開、B でタイトルへ" has 4.45 to 1 against its ground, below 4.5 (pause screen, duo, usual, ja)
+look plain: "Volume: the two keys right of 0   Mute: M" has 4.45 to 1 against its ground, below 4.5 (pause screen, duo, usual, en)
+look plain: "Gamepad: Start to continue, B for the title screen" has 4.45 to 1 against its ground, below 4.5 (pause screen, duo, usual, en)
+look plain: the other figures against the ground, lowest contrast to 1 during a round: mote 7.01, burst 9.40, shade 2.91 (floor 3)
+
+23 !== 0
+
+    at file:///home/user/IndiaGames/.scratch/looks-stage/templates/game-starter/tests/look-browser.mjs:510:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 23,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.24.0
