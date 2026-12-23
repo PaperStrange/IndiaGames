@@ -93,6 +93,17 @@ export function onCodePress(scene, code, action) {
   });
 }
 
+// 在这个画面上、控件之外点按一次，action 执行一次。pressedHere 里是调用之后按下、还没有抬起的 pointer：
+// 从前一个画面一直按到现在的手指或鼠标按钮不在里面，所以它抬起时 action 不执行。
+// currentlyOver 里有对象，表示点按的位置在一个控件上，这次点按只操作那个控件
+export function onTap(scene, action) {
+  const pressedHere = new Set();
+  scene.input.on('pointerdown', (pointer) => pressedHere.add(pointer));
+  scene.input.on('pointerup', (pointer, currentlyOver) => {
+    if (pressedHere.delete(pointer) && currentlyOver.length === 0) action();
+  });
+}
+
 // 把 gameObject 变成可以点按的控件。hit area 以 gameObject 为中心，宽和高都不小于 SIZES.touchTarget
 export function makeTouchTarget(gameObject) {
   const width = Math.max(gameObject.width, SIZES.touchTarget);
