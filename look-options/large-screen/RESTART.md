@@ -1,18 +1,18 @@
-# Looks on a large screen: restart note, 23 December 2026, 16:12 UTC
+# Looks on a large screen: restart note, 23 December 2026, 16:46 UTC
 
-The package Q13 of `docs/jam-readiness-2026-12-23/PLAN.md` runs since 23 December, 15:35 UTC: the owner lifted the weekly limit. It ends on 7 January 2027 at the latest, and the lead merges it after rehearsal 2. No session works on 1 January. One agent at a time, a commit and a push after every step. When a call is refused for the week, a wake-up is scheduled for 26 December, 09:10 UTC. This branch is never merged; the package lives on `design/looks-large-screen-2026-12-23`.
+The package Q13 of `docs/jam-readiness-2026-12-23/PLAN.md` is delivered as the draft pull request #80, head `3d3ef32`, with the verdict "ready" as its first comment. The lead merges it after rehearsal 2. No session works on 1 January. One agent at a time, a commit and a push after every step. This branch is never merged; the package lives on `design/looks-large-screen-2026-12-23`.
 
 The three-dimensional sample for Tom's Notebook belongs to the notebook studio (`session_01AqxdFi52fmsnNAgLbWSJ1J`). It may ask this session to read the sample's colours against the look Overprint; the answer goes to it directly.
 
 ## Done
 
-Branch `design/looks-large-screen-2026-12-23`, pushed, no pull request yet:
+Branch `design/looks-large-screen-2026-12-23`, pull request #80:
 
 - `d28429b`: the grey of House lights is `#424b72`.
 - `117ce9b`: the hearts and the loss texts of Slant are white on black, and the loss text tilts the other way than the gain text.
 - `747e148`: card A-31 on colour on a projector and on an LED wall, from four sources read in full.
 - `dad7a4d`: House lights keeps every tile dark behind a text without a plate, wherever a layout puts it.
-- `2a47ab8` and the commit after it: the values of the three looks in `docs/jam-readiness-2026-12-22/LOOK.md`, "The looks on a large screen".
+- `2a47ab8`, `82ec3d7` and `3d3ef32`: the values of the three looks in `docs/jam-readiness-2026-12-22/LOOK.md`, "The looks on a large screen".
 
 Run on the package branch, with the starter of `main`: the full `npm run check` with House lights and with Slant as `GAME_LOOK_ID` (57 unit tests, layout, browser, session, look and sound checks), whole rounds with the seeds 1, 2 and 3, and the two checks of `main`. `GAME_LOOK_ID` is `plain` in the branch.
 
@@ -51,8 +51,10 @@ Session `session_01AqxdFhfDChhjxgaXW73K81`. Its build has the option `--stray-li
 
 ## Next steps
 
-1. The review of `82ec3d7` read "ready after listed fixes": six findings, all on texts. The repairs are committed; the reviewer confirms them on the new head, level `records`. The verdict files stand in `.scratch/looks-large-screen/.scratch/review-1/` and `review-2/`.
-2. The draft pull request with `review-1/description.md`, the verdict as its first comment, the subscription, and the report to the lead: the number, and the lowest values before and after. The lead asks as well whether a look could use Phaser's lit normal maps inside `src/looks/`: Slant and House lights state five inks or fewer with no colour between them, so neither can; looks 3 and 9, unbuilt, could.
+1. Until the merge: this session is subscribed to pull request #80 and repairs a finding inside its own files. A check-in is scheduled for 23 December, 17:34 UTC.
+2. After the merges of 3 January: `npm run check:look -- --stray-light 0.1` with Slant and House lights on `main`, where the workshop's build and these look files stand together for the first time.
+3. After the watcher's reading in rehearsal 3 (10 January): a repair of the inks or the roles, if the reading asks for one, before 20 January.
+4. Looks 2, 3 and 9 stay unbuilt until the owner has seen Slant and House lights in the game. Looks 3 and 9 could use Phaser's lit normal maps, with a reading of the lit states added to the check; Slant and House lights state five inks or fewer with no colour between them. Nothing of it is built before 3 January.
 
 ## Files here
 
