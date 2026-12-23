@@ -85,7 +85,7 @@ A review takes its model and effort from `/pr-review`: `sonnet` at level `record
   git push origin HEAD
   ```
 
-  The game's branch receives steps that passed, and nothing else. The "Result" line of the wave card names the saved branch and where the row stopped. A row whose checkout holds no change needs no branch. After the reset the lead resumes the agent with a message to its id. In a new session, a new agent of the same role starts from the saved branch (`git worktree add --detach .scratch/<name> origin/<saved branch>`). Either one pushes its further commits with `git push origin HEAD:<saved branch>`. Once the commands of the row pass, the agent makes the finished row one commit on the game's branch, and runs `npm run check:quick` in the game's folder between the merge and the commit:
+  The game's branch receives steps that passed, and nothing else. The "Result" line of the wave card names the saved branch and where the row stopped. A row whose checkout holds no change needs no branch. After the reset the lead resumes the agent with a message to its id. In a new session, a new agent of the same role starts from the saved branch (`git worktree add --detach .scratch/<name> origin/<saved branch>`, then `npm install` in the game's folder). Either one pushes its further commits with `git push origin HEAD:<saved branch>`. Once the commands of the row pass, the agent makes the finished row one commit on the game's branch, and runs `npm run check:quick` in the game's folder between the merge and the commit:
 
   ```sh
   git fetch origin <slug> <saved branch>
