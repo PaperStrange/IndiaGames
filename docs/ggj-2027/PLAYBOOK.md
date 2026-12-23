@@ -46,23 +46,23 @@ Two counts lead through the jam. From the site's first hour to the feature freez
 
 The owner names the first hour, U and D at the start. Clock times of the owner's site stay out of every committed file: the lead keeps them in the git-ignored file `.scratch/site-hours.md`, and `WAVES.md` writes hours of the jam clock and hours before D. After a change of session the owner names them again.
 
+The right column of both tables is the exit test of a row and names what exists when the row ends. At any hour everything exists that the finished rows name, and every commit among it is pushed.
+
 ### From the site's first hour to the freeze
 
-| Hour | Goal | Exit test |
+| Hour | Goal | Exit test: what exists at the end of the row |
 |---|---|---|
-| 0–1 | `/jam-kickoff <theme>`, 45 minutes: the theme's meanings, eight seeds of two lines, and three of them as pitches from different meanings, each with the four pitch questions and the numbers and questions of [`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md) answered. The game master checks the three, the designer repairs once, and a second game master gives a verdict on the repaired text. **The owner picks one.** | One sentence a stranger understands. One verb. Every number of the sheet is filled in, and every pitch for two keeps the five limits. Gates 1 and 2 as drafts. |
-| 1–2 | Branch, scaffold, grey-box the verb with plain shapes. The producer opens `WAVES.md`. | The owner performs the verb and the game answers. |
-| 2–6 | **First playable**: start → play → lose or win → restart. The art director prepares three look stances on one page. | `npm run check` passes. The owner plays one full round. Gate 4. |
+| 0–1 | `/jam-kickoff <theme>`, 45 minutes: the theme's meanings, eight seeds of two lines, and three of them as pitches from different meanings, each with the four pitch questions and the numbers and questions of [`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md) answered. The game master checks the three, the designer repairs once, and a second game master gives a verdict on the repaired text. **The owner picks one.** | The seeds, the three pitches with their check and the second verdict, and the owner's pick. One sentence a stranger understands. One verb. Every number of the sheet is filled in, and every pitch for two keeps the five limits. Gates 1 and 2 as drafts. |
+| 1–2 | Branch, scaffold, grey-box the verb with plain shapes. The producer opens `WAVES.md`. | The game's branch with the scaffold, the brief in `DESIGN.md`, and `WAVES.md`. The owner performs the verb and the game answers. |
+| 2–6 | **First playable**: start → play → lose or win → restart. The art director prepares three look stances on one page. | A commit on which `npm run check` passes, and the page of look stances. The owner plays one full round. Gate 4. |
 | 6–8 | The owner plays for ten minutes. Is the verb worth building on with no art? A "no" changes the verb at this point. **The owner picks a look stance and names the one strength of the entry: look, sound, design or use of the theme.** | A yes, said out loud. A look direction and the one strength in `DESIGN.md`. |
-| 8–20 | Parallel build in waves (`/jam-wave`): rules, art, sound, text, one owner per file. `/playtest` after every second wave. `/jam-night` while the owner rests. | Still worth playing. Still passes. |
-| 20–24 | Second full playtest, with outside people where the site allows: a pair who play cold for gates 2 and 3 on the session build (`npm run build:session`), the only build that keeps the key log, and one more person who hears the sentence for gate 1. The owner decides the cut proposals. | A stranger finishes a round without help. Gates 1 to 3. |
-| 24 to the freeze | Repairs of what stopped the players. Content and feel in waves: more situations within the same systems, a response to every action. | Every addition is on the Should list. |
+| 8–20 | Parallel build in waves (`/jam-wave`): rules, art, sound, text, one owner per file. `/playtest` after every second wave. `/jam-night` while the owner rests. | All of Must in `DESIGN.md`, on a commit on which `npm run check` passes. A result line for each wave and the morning record in `WAVES.md`. Still worth playing. |
+| 20–24 | Second full playtest, with outside people where the site allows: a pair who play cold for gates 2 and 3 on the session build (`npm run build:session`), the only build that keeps the key log, and one more person who hears the sentence for gate 1. The owner decides the cut proposals. | The results of gates 1 to 3 in the owner's words, with the log of the session, and the owner's decision on each cut. A stranger finishes a round without help. |
+| 24 to the freeze | Repairs of what stopped the players. Content and feel in waves: more situations within the same systems, a response to every action. | A commit on which `npm run check` passes, with a repair for each place that stopped a player. Every addition is on the Should list. |
 
 ### The last day, counted back from the demos
 
-At any hour, everything in the right column of the rows above exists.
-
-| Hours before D | What happens | What exists at the end of the row |
+| Hours before D | What happens | Exit test: what exists at the end of the row |
 |---|---|---|
 | D−20, the evening of day two | **Feature freeze.** The owner decides the open cut proposals. From here on the build changes through repairs, words and numbers. | The commit of the freeze, on which `npm run check` has passed |
 | D−20 to D−16 | Defects, the opening thirty seconds, title, end screen, credits, three languages complete. Then `/jam-ship` on this state. | **A version that could be submitted**: the build zip, whose unzipped copy has played a full round, the source zip, the captures, the submission sheet, the statement of AI use, and the play link that serves this version |
