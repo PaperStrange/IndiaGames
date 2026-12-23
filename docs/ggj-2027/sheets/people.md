@@ -42,6 +42,27 @@ For the owner. The message goes to three people from outside the team who have s
 
 **When someone asks what the game is:** "I tell you on the day." / “到那天再告诉你。” / 「当日のお楽しみです。」
 
+## The message for 3 January 2027
+
+It goes to visitors 1 and 2, each alone, when they said yes to M on the session sheet. When the pair played one game, the message says "the game", 这个游戏 or そのゲーム in the place of "the first game", 第一个游戏 or 最初のゲーム. The owner copies the answers word for word into the two lines below, on the owner's own printed page. No answer by the evening of 4 January is written as "no answer", and nobody is asked twice.
+
+**English**
+
+> Thank you for playing yesterday! One question, without looking anything up or asking the other player: what was the first game called, and what do you still remember of it? One line is enough, and "nothing" helps me too.
+
+**简体中文（草稿）**
+
+> 昨天谢谢你来玩！想问你一个小问题，请不要去查，也不要问另一位玩家：第一个游戏叫什么名字？你还记得里面的什么？写一句就够了，“什么都不记得”也对我有帮助。
+
+**日本語（下書き）**
+
+> 昨日は遊んでくれてありがとうございました。一つだけ質問です。調べたり、もう一人の人に聞いたりしないで答えてください。最初のゲームの名前は何でしたか。何か覚えていることはありますか。一行で十分です。「何も覚えていない」でも、とても参考になります。
+
+| | The name, exact words | What they remember, exact words |
+|---|---|---|
+| Visitor 1 | | |
+| Visitor 2 | | |
+
 **For the fluent reader**
 
 1. The Chinese and Japanese texts speak to a friend. For someone the owner addresses formally, 你 becomes 您, and the Japanese closing lines need a more formal form.
@@ -50,7 +71,7 @@ For the owner. The message goes to three people from outside the team who have s
 
 ## The list of fresh people
 
-Each person can be new once. After a person has seen a build, heard its sentence or played a test of a pitch, that person is no longer fresh for a later session. One exception: visitor 4 can be the watcher of rehearsal 3 when its game is new to them, with no test of its pitch and no round of it before. Ten people are enough up to rehearsal 3. Names and contact details stay with the owner, on paper or on the owner's own device; this page holds labels.
+Each person can be new once. After a person has seen a build, heard its sentence or played a test of a pitch, that person is no longer fresh for a later session. One exception: visitor 4 can be watcher 1 of rehearsal 3 when its game is new to them, with no test of its pitch and no round of it before. Eleven people come or play up to rehearsal 3, seven of them on 10 January. The test of the one sentence takes two people on the telephone that morning, for two minutes each. With another game than on 2 January they are visitors 1 and 3, and a second try takes visitor 2 and caller 1: twelve people at most. With the same game they are callers 1 and 2, and a second try takes callers 3 and 4: thirteen people, or fifteen with the second try. Names and contact details stay with the owner, on paper or on the owner's own device; this page holds labels.
 
 | Label | Used for | When | Has said yes | Language | Used on |
 |---|---|---|---|---|---|
@@ -60,9 +81,13 @@ Each person can be new once. After a person has seen a build, heard its sentence
 | Visitor 4 | Tries a pitch with no code ([`two-tests-with-no-code.md`](two-tests-with-no-code.md)); with G1 of the plan, plays one round with the owner | An evening before 2 January; with G1 also 2 January, about 16:00 | | | |
 | Visitor 5 | Rehearsal 3, pair A (booth) | 10 January, hour open | | | |
 | Visitor 6 | Rehearsal 3, pair A (booth) | 10 January, hour open | | | |
-| Visitor 7 | Rehearsal 3, pair B (booth) | 10 January, hour open | | | |
-| Visitor 8 | Rehearsal 3, pair B (booth) | 10 January, hour open | | | |
-| Visitor 9 | Rehearsal 3, pair C (demo) | 10 January, hour open | | | |
-| Visitor 10 | Rehearsal 3, pair C (demo) | 10 January, hour open | | | |
+| Visitor 7 | Rehearsal 3, pair B (first showing of the demo, then the booth) | 10 January, hour open | | | |
+| Visitor 8 | Rehearsal 3, pair B (first showing of the demo, then the booth) | 10 January, hour open | | | |
+| Visitor 9 | Rehearsal 3, watcher 1 | 10 January, with pair B | | | |
+| Visitor 10 | Rehearsal 3, watcher 2 | 10 January, with pair B | | | |
+| Visitor 11 | Rehearsal 3, watcher 3 (plays the second showing) | 10 January, ten minutes after pair B | | | |
+| Caller 1 | The one sentence, by telephone | 10 January, morning | | | |
+| Caller 2 | The one sentence, by telephone; with the same game as on 2 January | 10 January, morning | | | |
+| Callers 3 and 4 | In reserve for a second try, with the same game as on 2 January | 10 January, morning | | | |
 
 Visitors 1 to 3 do not talk with each other about the game before all three have finished.

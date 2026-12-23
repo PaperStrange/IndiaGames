@@ -12,9 +12,21 @@ A pitch that breaks a limit is changed before it is shown.
 4. Each player has one action key beside steering.
 5. The theme word stands nowhere on the screen, in none of the three languages, and neither does a word with the same meaning.
 
-## Six questions
+## Three numbers before the handing over
 
-One line each, written beside the pitch. Q5 also takes the small table below. Cards G-16 and G-18 of `docs/knowledge/game-design.md`, both hypotheses, hold the reasons and the sources. For Q5 the rule under the table below decides: it counts rounds won.
+The designer writes these three beside each pitch before the game master sees it. The first two come from a small model of the rule that the designer runs, with 200 rounds each.
+
+| | Number | How it is found | The pitch is ready to hand over when |
+|---|---|---|---|
+| N1 | Does acting beat waiting? The share of rounds that "Act" wins against "Wait", and the share that "Wait" wins. | The designer's own "Act", and "Wait" as the table for Q5 describes it | "Act" leads by at least 15 points |
+| N2 | How often does the promised moment occur? The moment is the act of Q2. | "Act" against "Act": the share of rounds that hold it, the times in each round, and the second of the first time | It occurs within the first 15 seconds in at least 90% of rounds |
+| N3 | How many things on the screen at second 10 show the theme, and how many show the act? | Counted in the third picture of Q1, each thing named | At least one of each |
+
+The 90% and the 15 seconds are the team's hypotheses. With 200 rounds, chance moves a share of 90% by about 4 points; N2 counts as measured. The game master repeats N1 in the table for Q5 with a model of their own.
+
+## Eight questions
+
+One line each, written beside the pitch. Q5 also takes the small table below. Q7 comes from finding 3 of the team's desk study of showings before an audience (23 December 2026, kept outside `main`). Q8 is the team's hypothesis: a vote may come hours after the demo. Cards G-16 and G-18 of `docs/knowledge/game-design.md`, both hypotheses, hold the reasons and the sources. For Q5 the rule under the table below decides: it counts rounds won.
 
 | | Question | A useful answer | The pitch is in doubt when |
 |---|---|---|---|
@@ -23,30 +35,59 @@ One line each, written beside the pitch. Q5 also takes the small table below. Ca
 | Q3 | Which picture shows the theme? | One thing on the screen whose behaviour is the theme | The link needs a sentence from the maker |
 | Q4 | How many keys does each person hold at once? | At most two for steering and one for the action | A key has to stay down while three others are pressed |
 | Q5 | Which act beats a rival who waits (card G-16)? | The name of the act, and the seconds of the round in which it exists | Waiting wins, or the act exists in the last moments only |
-| Q6 | For how many seconds of the round does a press change nothing, in the worst case of each player (card G-18)? | The seconds with every short pause of the key counted, their share of the round, and the second at which the key works again | A player who is out stays out until the round ends |
+| Q6 | For how many seconds of the round does a press change nothing, in the worst case of each player (card G-18)? | The larger value of two rhythms, the presses of "Act" and 7.5 presses a second: the seconds with every short pause of the key counted, their share of the round, and the second at which the key works again | A player who is out stays out until the round ends |
+| Q7 | What do the watchers see earlier than a player, and which one word do they shout that helps or hinders the player? | The thing they see, and the word | The watchers can only cheer |
+| Q8 | Which last picture could a voter draw two hours later? | One picture with the two players in it, drawn in a few lines | The last picture is a table of points, or it could belong to another game |
 
-**The table for Q5.** The game master writes the share of rounds that the row wins against the column; a draw counts for neither. "Act" is the best plan that a person could follow from what the screen shows, written down in words. "Wait" is the stronger of two plans: a player who never presses, and a player who presses only after the other one has acted. "Stay behind" keeps a smaller score than the rival until the last help for the trailing player, or until the last part of the round in a game without such help, and then acts. The pitch passes when "Act" wins more rounds against "Wait" than "Wait" wins against it, when two players who both wait win fewer rounds together than two who act, and when "Stay behind" wins no more rounds against "Act" than "Act" wins against itself.
+**The table for Q5.** The game master writes the share of rounds that the row wins against the column, with at least 200 rounds for each cell; a draw counts for neither. The plans:
+
+- **"Act"** is the strongest plan found that a person could follow from what the screen shows, written down in words. The game master writes a second plan that looks further ahead than the designer's, and the stronger of the two is "Act".
+- **"Wait"** is the stronger of two plans, measured by the rounds won against "Act": a player who never presses, and a player who answers each press of the other one with one press.
+- **"Stay behind"** keeps a smaller score than the rival until the last help for the trailing player, and then acts. In a game without such help it acts in the last 15 seconds, or in the last full cycle of the game's clock when that is longer.
+- **"By the clock"** steers as "Act" does and presses the action key at a fixed interval. It has one row for each pause, protection and growth time in the rules, with that time as its interval. Each row is the stronger of two plans, measured by the rounds won against "Act", and names which one it is: (a) the presses at the interval replace all presses of "Act"; (b) "Act" keeps its own presses, and one more press comes whenever the interval has passed since the last one and the press gives away nothing that this player holds or could take.
+
+The pitch passes when all four hold:
+
+1. "Act" wins more rounds against "Wait" than "Wait" wins against it.
+2. Two players who both wait win fewer rounds together than two who act.
+3. "Stay behind" wins no more rounds against "Act" than "Act" wins against itself.
+4. "By the clock" wins no more rounds against "Act" than "Act" wins against itself, in each of its rows.
+
+With 200 rounds, chance alone moves a difference by at most about 14 points inside one cell and about 10 points between two cells, in 19 of 20 cases. For 1 the lead is therefore at least 15 points, and for 2 at least 10. For 3 and 4 a difference below 10 points counts as equal and passes.
 
 | Rounds won by the row against the column, in percent | Act | Wait | Stay behind |
 |---|---|---|---|
 | Act | | | |
 | Wait | | | |
 | Stay behind | | | |
+| By the clock, every ____ s, plan a / b | | | |
+| By the clock, every ____ s, plan a / b | | | |
+
+## Two checks of the round
+
+A round on a stage has to end, and it holds the room when the winner is open until late (finding 5 of the same study; each point has a single source). The game master answers both from the same model as Q5, with the same four plans and one more: "Undo", a player who takes back every act of the other one at once. In a game whose acts cannot be taken back, "Undo" is left out. Once the game runs, the bots of the game play the same plans.
+
+| | Check | How it is measured | Passed when | Result |
+|---|---|---|---|---|
+| E1 | A round ends by its clock, whatever the two players do. | Every pair of the plans plays 100 rounds, each plan against itself as well, and two players who press nothing. Written down: the longest round in seconds. | Every round ends at its clock or earlier, and the model names a winner or a draw. In the running game the result screen shows it. | |
+| E2 | The lead can still change in the last ten seconds, through an act of a player. | The designer names the act. "Act" plays 1000 rounds against "Act". The leader is the player who would win if the round ended at that moment. Counted are the rounds in which the player who leads ten seconds before the end does not win, a draw at the end included. A round with a draw at ten seconds has no leader and is not counted. Each counted round is played again from ten seconds before its end, with the same chance events and with every press of the action key of the player who was behind left out, while this player keeps steering. When the leader then wins, a press turned the round. | At least 100 of the 1000 rounds were turned by a press. A change that the rule makes by itself does not count: help in the last moments is felt as less fair (card G-17). | |
+
+The figure of one round in ten is the team's hypothesis. A pitch that fails E1 is changed before it is shown. A pitch that fails E2 is shown with its number.
 
 One of the three pitches uses one of the owner's rule tricks (`docs/knowledge/play-notes.md`). For a rule with a price, the highest and the lowest value of both sides are compared before any code is written (card G-6 in `docs/knowledge/game-design.md`).
 
 ## The nine pitches of the drill, as examples
 
-Read from the text of the team's pitch drill of 22 December 2026 (`jam-readiness-2026-12-22/PITCH-DRILL-2026-12-22.md` on branch `ccr-b5f9f96b-8jmijd`). The numbers of Same Potato come from the game master's model in the practice run of the same day. Evidence class: an agent's reading and agent models. Nobody has played any of the nine.
+Read with Q1 to Q6 from the text of the team's pitch drill of 22 December 2026 (`jam-readiness-2026-12-22/PITCH-DRILL-2026-12-22.md` on branch `ccr-b5f9f96b-8jmijd`). The numbers of Same Potato come from the game master's model in the practice run of the same day. Evidence class: an agent's reading and agent models. Nobody has played any of the nine.
 
 | Pitch, theme | Round | Limit it breaks | Question that finds its weak point |
 |---|---|---|---|
 | Barefaced, "Mask" | 60 s | none | Q5: with the pitch's numbers, waiting behind the mask is never beaten |
 | Half a Smile Each, "Mask" | 60 s | none | Q2: each player repairs their own half in silence |
 | Wrong End, "Mask" | 90 s | none | Q5: a wolf that waits and watches the grass bites with certainty |
-| Same Potato, "Bubble" | 75 s | none | Q6: a press changes nothing for up to 47.5 s, 63% of the round, when both press at every chance. Q5 passes: buying cheap and selling dear wins 66.5% of rounds against the best waiting plan. Its known problem: a player who never presses wins 91.8% of rounds against one who presses at every chance. |
+| Same Potato, "Bubble" | 75 s | none | Q6: a press changes nothing for up to 47.5 s, 63% of the round, when both press at every chance. The first condition of Q5 holds: buying cheap and selling dear wins 66.5% of rounds against the best waiting plan. Its known problem: a player who never presses wins 91.8% of rounds against one who presses at every chance. |
 | All Is Well, "Bubble" | 75 s | none | Q3: the screen shows a spotlight and no bubble |
 | Too Close!, "Bubble" | 60 s | 4: the keys are thirty letters | Q4: two held keys and a poke are three letters at once |
 | Do Sit Down, "Make Me Laugh" | about 105 s | 3; and 2 while one player's eyes are shut | Q1: the cushion shows before a stranger knows to shut the eyes |
-| The Last Ha, "Make Me Laugh" | about 100 s | 3 | None of the six: a brave wait pays nothing, and hand speed decides the act |
+| The Last Ha, "Make Me Laugh" | about 100 s | 3 | None of Q1 to Q6: a brave wait pays nothing, and hand speed decides the act |
 | Careful With That Smile, "Make Me Laugh" | 90 s | none | Q2: after one mistake nothing is left to call out |
