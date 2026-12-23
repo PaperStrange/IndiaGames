@@ -35,6 +35,7 @@ PACKAGE_LOCK_JSON = {
     "packages": {"": {"name": GAME_ID, "version": VERSION}},
 }
 SOURCE_FILES = {
+    "LICENSE": "Licence text of the test game.\n",
     "package.json": json.dumps(PACKAGE_JSON, indent=2) + "\n",
     "package-lock.json": json.dumps(PACKAGE_LOCK_JSON, indent=2) + "\n",
     "page/index.html": "<!doctype html><title>Package test</title>\n",
@@ -103,6 +104,24 @@ class PackageSubmissionTest(unittest.TestCase):
         manifest = json.loads((self.submission_folder / f"{PACKAGE_NAME}.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["source_commit"], self.git("rev-parse", "HEAD"))
 
+    def test_the_source_leaves_out_the_records_of_the_team(self):
+        records = (
+            "DESIGN.md", "WAVES.md", "FINDINGS.md", "RESTART.md", "CHECKPOINT.md", "SUBMISSION.md", "AI-STATEMENT.md",
+            "check.log", "evidence/quick.log", "evidence/session-2027-01-02T17-10-00-000Z.json",
+        )
+        kept = {"README.md": "How to run the game.\n", "page/design.md": "A file of the game.\n"}
+        for name, text in {**dict.fromkeys(records, "Working record.\n"), **kept}.items():
+            path = self.game_folder / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        self.commit("Add the records of the team")
+        result = self.package()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        source = read_zip(self.submission_folder / f"{PACKAGE_NAME}-source.zip")
+        self.assertEqual(
+            sorted(source), sorted(f"{PACKAGE_NAME}-source/{name}" for name in SOURCE_FILES | kept)
+        )
+
     def test_the_checksums_match_the_files(self):
         self.assertEqual(self.package().returncode, 0)
         lines = (self.submission_folder / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
@@ -128,6 +147,26 @@ class PackageSubmissionTest(unittest.TestCase):
         self.commit("Break the check")
         self.assertNotEqual(self.package().returncode, 0)
         self.assertFalse(self.submission_folder.exists())
+
+    def assert_the_licence_stops_the_packaging(self):
+        result = self.package()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("no LICENSE", result.stderr)
+        self.assertFalse((self.output_root / "submission").exists())
+        self.assertFalse((self.output_root / "development").exists())
+
+    def test_a_game_without_a_licence_stops_before_the_export(self):
+        (self.game_folder / "LICENSE").unlink()
+        self.commit("Remove the licence")
+        self.assert_the_licence_stops_the_packaging()
+        # 写好而没有 commit 的 LICENSE 不会进入 source archive
+        (self.game_folder / "LICENSE").write_text(SOURCE_FILES["LICENSE"], encoding="utf-8")
+        self.assert_the_licence_stops_the_packaging()
+
+    def test_an_empty_licence_stops_before_the_export(self):
+        (self.game_folder / "LICENSE").write_text("", encoding="utf-8")
+        self.commit("Empty the licence")
+        self.assert_the_licence_stops_the_packaging()
 
     def test_an_export_without_third_party_notices_leaves_no_package(self):
         (self.game_folder / "page" / "third-party-notices.txt").unlink()

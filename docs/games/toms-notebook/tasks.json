@@ -740,5 +740,71 @@
     ],
     "focus": "Polish sprint, 16 December 2026",
     "completion_note": "Automated demo QA in Chromium measures the A-4 floors, in development 0.3.0. The owner's eye judges the look."
+  },
+  {
+    "id": "TN-30",
+    "lane": "notebook",
+    "perspective": "Feedback",
+    "priority": "P0",
+    "status": "done",
+    "owner_role": "gameplay-engineer",
+    "title": "Show the running water on top of the line on page 1",
+    "deliverable": "A released drop is seen running inside the player's line, up to the seed or to the place where it stops.",
+    "acceptance_criteria": [
+      "In a picture of the page, at 390 × 844, 844 × 390 and 1280 × 800, the water shows in overprint or teal on at least 95% of 400 places along its trail, up to the cross that marks a stop; for a line that arrives, one that is too short and one that meets the blot, by keyboard and by mouse.",
+      "Every colour on the page belongs to the five inks of the Overprint look."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/games/toms-notebook/TODO.md",
+    "human_participants_required": false,
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/commit/55cdd4e54adf899f9f3792c7814ef86e8d8e827d"
+    ],
+    "focus": "Version 0.3.1, 23 December 2026",
+    "completion_note": "Automated demo QA in Chromium, in development 0.3.1. The owner's eye judges how the water looks."
+  },
+  {
+    "id": "TN-31",
+    "lane": "notebook",
+    "perspective": "Asset records",
+    "priority": "P0",
+    "status": "done",
+    "owner_role": "gameplay-engineer",
+    "title": "Ship the game without pictures from an image generator",
+    "deliverable": "The build holds nine files, and its one picture is the icon, written as code.",
+    "acceptance_criteria": [
+      "The export list and its test name nine files, and a search of the build for picture files finds favicon.svg alone.",
+      "Every earlier version under development/toms-notebook/ keeps its bytes."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/games/toms-notebook/TODO.md",
+    "human_participants_required": false,
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/commit/55cdd4e54adf899f9f3792c7814ef86e8d8e827d"
+    ],
+    "focus": "Version 0.3.1, 23 December 2026",
+    "completion_note": "Source and export check by an agent, in development 0.3.1. The published versions 0.1.0 to 0.3.0 keep two generated material pictures; docs/ui-art-2026-12-03/catalog.json records their origin."
+  },
+  {
+    "id": "TN-32",
+    "lane": "notebook",
+    "perspective": "Words",
+    "priority": "P1",
+    "status": "done",
+    "owner_role": "writer-localizer",
+    "title": "Let every sentence say what the game does",
+    "deliverable": "The save hint, the hints on the ink and the README describe the build as it is, in three languages.",
+    "acceptance_criteria": [
+      "The sentence beside the save button says where the garden is saved and names no AI, in en, ja and zh-Hans.",
+      "No message in any language speaks of pressure, a glowing trail or an amber trail."
+    ],
+    "depends_on": [],
+    "source_plan": "docs/games/toms-notebook/TODO.md",
+    "human_participants_required": false,
+    "completion_evidence": [
+      "https://github.com/PaperStrange/IndiaGames/commit/55cdd4e54adf899f9f3792c7814ef86e8d8e827d"
+    ],
+    "focus": "Version 0.3.1, 23 December 2026",
+    "completion_note": "Unit check by an agent, in development 0.3.1. The new ja and zh-Hans sentences are drafts until a fluent reader reviews them."
   }
 ]

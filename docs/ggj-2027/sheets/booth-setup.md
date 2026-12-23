@@ -27,7 +27,7 @@ Draft for rehearsal 3 and the jam's booth. The owner ticks each line at the tabl
 
 **The large screen**
 
-- [ ] The laptop's own socket for a screen: ____________ The socket of the site's cable: ____________ (question 5 of [`site-questions.md`](site-questions.md)).
+- [ ] The laptop's own socket for a screen: ____________ The socket of the site's cable: ____________ (row 5 of the answers in [`site-questions.md`](site-questions.md)).
 - [ ] An HDMI cable, and adapters from the laptop's socket to HDMI and to VGA, each one tried with a screen.
 - [ ] An audio cable with a 3.5 mm plug at both ends, and an adapter where the laptop has no headphone socket. Once the screen is connected, the laptop's sound settings name the output that the room hears: the screen, or the cable.
 - [ ] The laptop shows the same picture on both screens, and the game fills the large one.

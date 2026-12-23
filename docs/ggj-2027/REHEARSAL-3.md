@@ -6,7 +6,7 @@
 | Purpose | The last quarter of the jam, practised once: export, submission package, play link, practice upload, mock booth, and the demo on a large screen. It tests gates 5 and 6 of the section "Six gates" in [`PLAYBOOK.md`](PLAYBOOK.md). |
 | Game | The game that the owner's decisions after rehearsal 2 leave |
 | Length | Half of the jam: 24 hours by the clock, with a night's sleep in them |
-| Sheets | [`sheets/submission.md`](sheets/submission.md) and [`sheets/ai-statement.md`](sheets/ai-statement.md) for the package; `sheets/gates-5-and-6.md` for the booth and the demo; `sheets/booth-setup.md` and `sheets/filming.md` for the booth |
+| Sheets | [`sheets/submission.md`](sheets/submission.md) and [`sheets/ai-statement.md`](sheets/ai-statement.md) for the package; [`sheets/stage-and-bag.md`](sheets/stage-and-bag.md) for the two minutes by seconds, the troubles on the stage and the bag; `sheets/gates-5-and-6.md` for the booth and the demo; `sheets/booth-setup.md` and `sheets/filming.md` for the booth |
 
 This file is an outline. Its hours become a plan once the owner has named the hour of the demo. The results are written by the owner, in the "Gates" table of the game's `DESIGN.md`.
 
@@ -17,7 +17,7 @@ This file is an outline. Its hours become a plan once the owner has named the ho
 | T | At what hour on Sunday is the demo? | **T** and the hour. Every other hour follows from it: the start is 23 hours earlier. Without an answer it is 15:00, with the start on Saturday at 16:00. |
 | V | Can you bring visitors who have never met the game? | **V1**: seven people (proposed). Pair A tries the booth. Pair B and three watchers come for the demo, with nothing seen before. Pair B plays the first showing, and watchers 1 and 2 hear it from the audience. Watcher 3 comes ten minutes later and plays the second showing with one of pair A. Pair B plays at the booth afterwards, which tries the reset of the table. Visitor 4 of `sheets/people.md` can be watcher 1 when this game is new to them; then you invite six. **V2** with another number: with six, watcher 2 is left out, and with five the second showing as well. Names stay with you. |
 | U | Where is the filling of a form practised? | **U1**: the play link, and a draft page on itch.io that only you can open (proposed: you fill in a form and upload once before the jam). You create the account and upload. **U2**: the play link alone. With both, the game becomes public at its play link when the lead merges its preview. |
-| C | Which licence does the game carry? | Your choice, after reading the policies page of globalgamejam.org. |
+| C | Which licence does the game carry? | **C1**, **C2** or **C3** (proposed), from the section "The licence line", after reading the policies page of globalgamejam.org. |
 | B | What stands on the table? | **B1** laptop alone, **B2** laptop with a monitor, with its size in inches |
 | S | What shows the demo? | **S1**: a television or a projector (proposed). **S2**: the screen of the booth, with the audience at the far end of the room. |
 
@@ -31,7 +31,7 @@ One jam hour becomes 30 minutes. The night takes eight of the 24 hours, and the 
 | 4:00–7:00 | 20:00–23:00 | Waves (`/jam-wave`), the strength ahead of everything else. The night list. | Still worth playing. Still passes. |
 | 7:00–15:00 | 23:00–07:00 | The owner sleeps. `/jam-night`. | Each committed item passed its check. |
 | 15:00–18:00 | 07:00–10:00 | The owner reviews the night's work. Content and feel, `/playtest`. | Each addition is on the Should list. |
-| 18:00–20:30 | 10:00–12:30 | Feature freeze. Defects, the opening thirty seconds, three languages complete. The owner tests the one sentence (section "The card of the demo"). | The opening explains itself. The result screen shows the name of the game. The third person tells the sentence back. |
+| 18:00–20:30 | 10:00–12:30 | Feature freeze. Defects, the opening thirty seconds, three languages complete. The owner tests the one sentence (section "The card of the demo"). The owner reads the title, the lessons and the result lines aloud once, five minutes, and changes what the owner would never say. | The opening explains itself. The result screen shows the name of the game. The third person tells the sentence back. |
 | 20:30–22:00 | 12:30–14:00 | **The last code change is committed by 21:00 on the clock (13:00), two hours before the demo.** A defect found later is written down, and the demo runs without its repair. `/jam-ship`: review, package, captures, the recording of one round, submission sheet, statement of AI use. The lead merges the development preview once its review reads "ready" and its checks pass, which opens the play link. With U1 the owner does the practice upload. | **Uploaded one hour before the demo.** The play link serves this version, and it plays in a clean browser. |
 | 22:00–22:20 | 14:00–14:20 | The booth is set up from `sheets/booth-setup.md`. The large screen shows the title screen with sound, and `round.mp4` plays on it once. The owner does the demo once alone, with a clock, from plugging in to the name of the game, and plays the round with the keys of both players. | Every line of the sheet is ticked. The demo takes two minutes, and two minutes and a quarter with a round of 90 seconds. |
 | 22:20–23:00 | 14:20–15:00 | The mock booth: pair A for 20 minutes, with one booth page. Then one of pair A practises for the second showing. | The booth page is filled in. **Gate 6**, with the two-metre reading that follows the demo. |
@@ -68,7 +68,7 @@ The owner picks with both numbers and with what the audience did in those second
 
 ### Questions to the owner's site
 
-[`sheets/site-questions.md`](sheets/site-questions.md) holds twelve questions as one message that the owner sends. The two that weigh most: who decides the awards and by what, and which hours count as a team's working time.
+[`sheets/site-questions.md`](sheets/site-questions.md) holds twelve questions: three went to the organisers on 22 December 2026, the owner sends six more in one follow-up, and the site's page shows the others. The two that weigh most: who decides the awards and by what, and which hours count as a team's working time.
 
 ## Gates 1 to 4
 
@@ -84,10 +84,21 @@ node scripts/capture-play.mjs play <game-folder> .scratch/submission-kit/submiss
 node scripts/capture-play.mjs round <game-folder> .scratch/submission-kit/development/<game-id>/<version> .scratch/submission-kit/round.mp4 --locale <en, ja or zh-Hans> --player <module>
 ```
 
+Measured on 23 December 2026 on the practice game Same Potato, whose round takes 78 seconds, with a test licence and no agent running (automated demo QA):
+
+| Step | Minutes |
+|---|---|
+| The package, with the full check of the game | 11.5 |
+| `npm ci` in the game's folder | 0.1 |
+| The pictures of one round, played on the unzipped build | 1.5 |
+| The recording of one round | 2.1 |
+
+They make 15.2 minutes of the 20 from the frozen commit to the finished package. The game and the recording then played from a folder with no network, and one script with the keys of both players started, finished and restarted a round.
+
 | File | Made by | Holds |
 |---|---|---|
 | `<game-id>-<version>-build.zip` | `scripts/package-submission.sh`, through `scripts/export-development.sh` | The development export, with `index.html` and `third-party-notices.txt` at the top of the zip. The second file names the packages that Vite finds in the bundle, with their licences; `phaser-parts-licenses.txt` for the code inside Phaser's own file and `vite-LICENSE.txt` stand beside it. The packaging stops when `third-party-notices.txt` is missing. |
-| `<game-id>-<version>-source.zip` | the same | The game's folder at the source commit |
+| `<game-id>-<version>-source.zip` | the same | The game's folder at the source commit, without the team's working records: `DESIGN.md`, `WAVES.md`, `FINDINGS.md`, `RESTART.md`, `CHECKPOINT.md`, `SUBMISSION.md`, `AI-STATEMENT.md`, logs and saved session logs. The list stands in the script. |
 | `<game-id>-<version>.json`, `SHA256SUMS` | the same | The build manifest and the hashes of the three files |
 | `captures/` | `scripts/capture-play.mjs` | Pictures of one round played by a script on the unzipped build, `cover.png`, and `captures.json` with where they come from |
 | `round.mp4` | `scripts/capture-play.mjs` | The title, one whole round and the result screen of the packaged build, with the sound of the game. It replaces a demo that fails on the stage (`sheets/booth-setup.md`) and stays outside the upload. |
@@ -108,14 +119,24 @@ The jam announces its diversifiers in January 2027, and a game can name up to fo
 
 ## The licence line
 
-The team chooses the licence, keeps its copyright, and gives the jam a lasting right to host the game (owner to confirm). The owner chooses the licence before the upload. It then stands, in the same words, in four places: the field of the submission form, the submission sheet, a `LICENSE` file in the game's folder (so the source archive carries it), and the section "Credits and tools" of the game's `DESIGN.md`. The `LICENSE` file is committed before `scripts/package-submission.sh` runs.
+The team chooses the licence, keeps its copyright, and gives the jam a lasting right to host the game (owner to confirm). The owner chooses the licence before the upload. It then stands, in the same words, in four places: the field of the submission form, the submission sheet, a `LICENSE` file in the game's folder (so the source archive carries it), and the section "Credits and tools" of the game's `DESIGN.md`. The `LICENSE` file is committed before `scripts/package-submission.sh` runs, and the script stops before the export when the commit has no `LICENSE` with text.
+
+| Code | Licence | What other people may do |
+|---|---|---|
+| C1 | MIT | Use, change and sell the game, its code, pictures and sounds, while the owner's name and the licence text stay with it |
+| C2 | CC BY-NC-SA 4.0 | Share and change the game with the owner's name on it, for no money, under the same licence. Creative Commons advises against its licences for program code. |
+| C3 | All rights reserved (proposed) | Play the game. Every other use needs the owner's word. More rights can be given later, and given rights stay given. |
+
+Before choosing C3 the owner checks it against the jam's policies page and its form: the project's records say that the team chooses the licence and grants the jam a right to host the game, and they come from search summaries (owner to confirm).
 
 ## Ready beforehand
 
 - [x] Pull requests 47 and 55 are merged. They bring "Six gates", the "Gates" table, `/jam-wave`, `/jam-night`, `/jam-keep`, the licence facts, the list of people and the three booth sheets.
 - [ ] The starter's repairs for the booth are merged, and the game has them: the name of the game on the result screen, and `build.license.fileName` set to `third-party-notices.txt` in `vite.config.js`, with `phaser-parts-licenses.txt` and `vite-LICENSE.txt` in `public/`.
 - [ ] The words of the demo card are written, and the large screen has been tried with the laptop, its adapters and its sound.
-- [ ] The message to the owner's site has been sent.
+- [ ] The follow-up to the owner's site has been sent, and the site has been looked for in the jam's list.
+- [ ] The bag list of `sheets/stage-and-bag.md` is ticked. With the network off, the game and `round.mp4` have played from the USB stick to the end.
+- [ ] The licence is chosen, and the game's `LICENSE` file is committed.
 - [ ] The two scripts have run once on the game, and one round has been recorded with its sound.
 - [ ] Two people have agreed to a telephone call on Sunday morning for the test of the one sentence, and two more are in reserve.
 - [ ] The owner has read the submission form on globalgamejam.org, which refuses automated requests, and has corrected the fields of the submission sheet.
