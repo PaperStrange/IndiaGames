@@ -115,7 +115,7 @@ After the jam, `/jam-keep` puts what people did with the build, the team's measu
 
 - The producer writes each wave card in `WAVES.md`, and the lead launches the rows that run together in one message (`/jam-wave`).
 - The usage reading sets the size of a wave, up to five agents. No brief is launched above 75% of a 5-hour window or once either weekly figure has reached the owner's stop value for it (`SWARM.md`).
-- Each agent gets one task on its own files with an exit test ("`npm run check:quick` passes and the player can now …", with the command that `/jam-wave` adds for looks, sounds and browser checks). Independent tasks are launched together.
+- Each agent gets one task on its own files with an exit test ("`npm run check:quick` passes and the player can now …", with the command that `/jam-wave` adds for looks, texts, sounds and browser checks). Independent tasks are launched together.
 - The engineer goes ahead of the others on any change to the round's state object, the texture names, the events and sound names in `src/events.js`, or the text keys passed to `t`. Art, audio and text follow those names.
 - After a parallel round, when no agent runs, the lead alone runs `npm run check`, and then the owner plays. An agent's report counts once the check and the owner's hands agree with it.
 - The playtester receives the build and no design record. The value of a cold play is what a newcomer works out alone.

@@ -81,6 +81,7 @@ From the repository root, with the game's branch checked out in `<game-folder>` 
 ```sh
 scripts/package-submission.sh <game-folder> <game-id> .scratch/submission-kit
 node scripts/capture-play.mjs play <game-folder> .scratch/submission-kit/submission/<game-id>-<version>
+node scripts/capture-play.mjs round <game-folder> .scratch/submission-kit/development/<game-id>/<version> .scratch/submission-kit/round.mp4 --locale <en, ja or zh-Hans> --player <module>
 ```
 
 | File | Made by | Holds |
@@ -89,7 +90,7 @@ node scripts/capture-play.mjs play <game-folder> .scratch/submission-kit/submiss
 | `<game-id>-<version>-source.zip` | the same | The game's folder at the source commit |
 | `<game-id>-<version>.json`, `SHA256SUMS` | the same | The build manifest and the hashes of the three files |
 | `captures/` | `scripts/capture-play.mjs` | Pictures of one round played by a script on the unzipped build, `cover.png`, and `captures.json` with where they come from |
-| `round.mp4` | The lead | The title, one whole round and the result screen of the packaged build, with the sound of the game. It replaces a demo that fails on the stage (`sheets/booth-setup.md`) and stays outside the upload. |
+| `round.mp4` | `scripts/capture-play.mjs` | The title, one whole round and the result screen of the packaged build, with the sound of the game. It replaces a demo that fails on the stage (`sheets/booth-setup.md`) and stays outside the upload. |
 | Submission sheet | `release-integrator`, from [`sheets/submission.md`](sheets/submission.md) | Each field of the form, and what the owner has confirmed |
 
 - The script plays with random directions and action keys. `--player <module>` hands it a player that knows the game and gives better moments.

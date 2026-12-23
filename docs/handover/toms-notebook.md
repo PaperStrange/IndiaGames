@@ -1,5 +1,27 @@
 # Continue Tom’s Notebook: The Margin Garden
 
+## Version 0.3.1 · December 23, 2026
+
+Development 0.3.1 holds the cards TN-30 to TN-32 (`docs/games/toms-notebook/tasks.json`). Not an official release. Only `game/` on `toms_notebook` belongs to the game; the private notebook product on that branch stays untouched.
+
+- **TN-30, the water.** On page 1 the released water runs on top of the player's line: a channel in overprint, 12 page units wide and printed only where there is ink, with running teal dashes on it (`waterInInk()` and `trail()` in `game/src/main.ts`). `game/tests/look-browser.mjs` reads a picture of the page at 400 places along the trail and asks for 95% or more in overprint or teal; the reading ends at the cross that marks a stop. The same check on 0.3.0 finds 0.0% to 0.5%. The rule and the saved form are unchanged. On pages 2 and 3 the trail lies above the line where the two touch.
+- **TN-31, the pictures.** Two material pictures from an image generator left `game/public/`, the export list and its test. The published versions 0.1.0 to 0.3.0 keep them; `docs/ui-art-2026-12-03/catalog.json` records their origin.
+- **TN-32, the words.** The sentence beside the save button says where the garden is saved. The hints describe a dark trail inside the line on page 1 and a dashed trail on page 2, the drop is a water drop, and pen pressure is stored without any effect on look or rule. The new ja and zh-Hans sentences are drafts.
+
+| Item | Identity |
+|---|---|
+| Source commit | `55cdd4e54adf899f9f3792c7814ef86e8d8e827d`, for `toms_notebook` |
+| Export | `development/toms-notebook/0.3.1/`: 9 files, 689518 bytes |
+| Inventory SHA-256 | `ab3a6f8274687b17b56a9c9801e04797c1578c1ac1bf026771b5c61a3e1858a4` |
+| Source inputs SHA-256 | `bc7d83a3ac0e972b13d38bd936bee283f150af4236d89b0e543fc3b09627627b` |
+| Build manifest | [`docs/games/toms-notebook/builds/toms-notebook-0.3.1.json`](../games/toms-notebook/builds/toms-notebook-0.3.1.json) |
+
+Commands as run, in `game/` with Node 22.24.0 (`package.json` asks for Node 24 or later, and `npm ci` warns), with the two variables of the section below and `TMPDIR` set to a folder under `.scratch/`: `npm ci`, `npm test`, `npm run build`, `npm run test:export`, `node tests/<suite>.mjs --out <new folder>`, `npm run export -- --version 0.3.1 --out <new folder>`. Results: 8 unit and 6 export checks passed; `browser` 23 cases/332 assertions, `touch-browser` 116, `first-minute-browser` 53, `feedback-browser` 25, `words-browser` 9, `look-browser` 704 and `sound-browser` 30 assertions passed. Evidence class: automated demo QA in Chromium on emulated sizes.
+
+`.github/workflows/notebook-game.yml` on `toms_notebook` names version 0.2.1, and the exporter refuses a version that differs from `game/package.json`. The workflow's runs therefore fail from version 0.3.0 on, until its two version numbers follow the game.
+
+**Next:** a private sample page that shows page 1 and page 3 in two views, a furrow with depth and the flat print of 0.3.1, for the owner's eye and hand. A 3D scene in the game waits for the owner's answer, for one or two people who play 0.3.1 cold, and for further TN-12 journeys in Line Rider and Draw a Stickman. For people: the owner's eye on the water, a fluent reader, and TN-17's first human observations.
+
 ## Polish sprint version 0.3.0 · December 20, 2026
 
 Development 0.3.0 holds the ten polish sprint cards TN-20 to TN-29 (`docs/polish-sprint-2026-12-16/CARDS.md`), the Overprint look `toms-notebook-b` and a sound for the nib, the ink, the eraser and each test, with a mute control in the header. Not an official release. Only `game/` on `toms_notebook` belongs to the game; the private notebook product on that branch stays untouched.
