@@ -90,10 +90,10 @@ Measured on 23 December 2026 on the practice game Same Potato, whose round takes
 |---|---|
 | The package, with the full check of the game and the unzipped copy played | 11.5 |
 | `npm ci` in the game's folder | 0.1 |
-| The pictures of one round | 1.6 |
+| The pictures of one round | 1.5 |
 | The recording of one round | 2.1 |
 
-They make 15.3 minutes of the 20 from the frozen commit to the finished package. The game and the recording then played from a folder with no network, and one script with the keys of both players started, finished and restarted a round.
+They make 15.2 minutes of the 20 from the frozen commit to the finished package. The game and the recording then played from a folder with no network, and one script with the keys of both players started, finished and restarted a round.
 
 | File | Made by | Holds |
 |---|---|---|
