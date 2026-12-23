@@ -33,7 +33,7 @@ State at 16:50 UTC, for the session that continues the lead's work. The other fi
 
 Open: pull request 81 to `main` (the development preview 0.3.1 of Tom's Notebook with its records, 16 files), a draft at `59766da`. Its content up to `712bbbf` is reviewed "ready"; the last commit sets `reviewed_head` to `359699a` in `data/source-manifest.json`, and the notebook studio has that one line reviewed after 20:20 UTC, posts the verdict and asks for the merge.
 
-The live sample of T1 exists as a private page of the notebook studio, with 47 of 47 checks of the judgement's table passing in headless Chromium. Before the owner gets its link, the studio pushes the sample's folder to `design/notebook-furrow-sample-2026-12-23` and drives the page inside a sandboxed frame, the way claude.ai shows it.
+The live sample of T1 exists as a private page of the notebook studio, and the owner has its link since 23 December, 17:00 UTC. Its source, checks and results stand on `design/notebook-furrow-sample-2026-12-23` at `0d995c6`, folder `docs/notebook-furrow-sample-2026-12-23/`: 47 of 47 checks of the judgement's table pass in headless Chromium, and the whole play passes inside a sandboxed frame at 1280 × 800 and 390 × 844 by pointer and keys. The page asks the owner "In which of the two views would you draw a second line?" with six answers, A Furrow, B Furrow with more pink, C the ink itself should stand up, D Print, E no difference, F no second line in either. It keeps and sends nothing; the owner tells the lead the letter. The same folder holds `COLD-PLAY.md`, the half page for reading 2.
 
 ## The plan
 
@@ -90,7 +90,7 @@ At 16:48 UTC: the 5-hour window at 74%, which opens again at 20:20 UTC, and the 
 
 1. Answer the owner whenever the owner writes.
 2. Merge pull request 81 once the notebook studio asks for it with a "ready" verdict on its head, read its files back from the Pages address, tell the owner and mark T2 on the board. With the link to 0.3.1 the owner gets the half page for reading 2 and the word that the sitting then takes 35 minutes.
-3. Pass the link of the live sample to the owner once the notebook studio reports the run inside a sandboxed frame.
+3. Record the owner's answer to the live sample (a letter, A to F) and pass it to the notebook studio and the routine queue as reading 1.
 4. Pass on to the rehearsal desk, for the sheets of rehearsal 3: the look studio asks that the person who reads "The back of the room" on 10 January also reads the starter with `?look=slant&size=large` and `?look=house-lights&size=large`, and that the sheet records the height of the picture and whether the room's lights are on.
 5. On 23 December at 20:25 UTC: the reading, the merges, and the next work for every session in this order for the week's last points: pull request 81, finding F-31 as a small pull request of its own, the review of the stage build, the review of the last-day package, the queue's records; the cards and the journeys of TN-12 wait for 26 December.
 6. On 26 December at 09:05 UTC: the reading, the start of the sessions' packages, and Q5.
