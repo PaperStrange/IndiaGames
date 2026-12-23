@@ -55,7 +55,15 @@ The outline tells the two players apart (overlap 0.46 in Slant, 0.47 in House li
 
 ## Agreed with the starter workshop
 
-The workshop (session `session_01AqxdFhfDChhjxgaXW73K81`) said yes to all three points on 23 December, 03:40 UTC: the option `--stray-light` with the default 0, the median of the contrasts as the ground rule of `measureFigure`, and 70% opacity after a hit. Whether a person still notices the safe time at 70% is open for people. The three come on `plan/starter-demo-build-2026-12-23`, merged on 3 January. Before 26 December, 09:00 UTC, the workshop sends the commit, the sizes of the large text and a measured list of the texts of `plain` below 7 to 1 in a dark room. `plain.js` stands in `src/looks/`, so its `loss` text (5.30) and its "-1" (4.99) belong to this package.
+The workshop (session `session_01AqxdFhfDChhjxgaXW73K81`) said yes to all three points on 23 December, 03:40 UTC: the option `--stray-light` with the default 0, the median of the contrasts as the ground rule of `measureFigure`, and 70% opacity after a hit. Whether a person still notices the safe time at 70% is open for people. The three stand on `plan/starter-demo-build-2026-12-23` at `62a9673`, merged on 3 January.
+
+The workshop's report of 23 December, 05:27 UTC, automated demo QA by an agent, headless Chromium, with the looks of `117ce9b` on `62a9673`; the look studio has still to measure it again:
+
+- Both looks pass every limit, 603 texts each. Slant: lowest text 13.41 to 1 in the dark room and 5.35 at 10%, the texts for the room 19.56 and 7.48. House lights: 7.45 and 4.57, for the room as well.
+- Sizes in `large`: 32 world pixels or more for any text, 56 for the texts of the room, 36 for the lessons, which stand in the top half.
+- A player of House lights who crosses the plate of the volume line, worked out from the colours: coral 3.30, mint 6.92 and cream 7.45 in the dark room; 2.27, 4.28 and 4.57 at 10%. The bell of player one carries cream parts.
+- `plain` belongs to the workshop's build: `loss` has the new ink `paleRed` `#ff7d93`, the texts of the room read 7.86 or more, the quiet texts 6.66, the dangers 4.65, the hearts 5.30. At 10% it is below the limits (3.00 on quiet texts); the workshop keeps it as the look of a dark room.
+- `gain` and `loss` need a plate in every look, and `src/look.js` stops the game without one. Slant and House lights have both. A score starts above the player's figure. This part is in review for `main` on `fix/starter-day-repairs-2026-12-22`.
 
 A stricter ground rule was measured as well: with the lowest quarter of the ring in place of the median, a player who crosses another object reads below 3 in all three looks (2.55, 1.99 and 2.26 in a dark room).
 
@@ -71,9 +79,9 @@ Daktronics and Sharp sell LED walls. Their advice favours the dark stage of Hous
 
 ## Next steps
 
-1. Read the workshop's message with the commit of `plan/starter-demo-build-2026-12-23`, the stage sizes and the list for `plain`. The repaired starter is on `main` as `0d7fd88`; it changes `look.js` and `plain.js` too.
+1. Read the state of `plan/starter-demo-build-2026-12-23` (`62a9673` or later) and of `main` (`0d7fd88` or later).
 2. One `web-fetch` agent reads a source with a number for how much darker a projector with a white segment shows yellow than white: the patent US 6453067 "Brightness gain using white segment with hue and gain correction", or a review by Sound & Vision, whose pages answered with 403 to `curl`. A search result names a claim of up to 66% less colour light, made by the makers of the competing kind of projector; no agent has read its page in full. The comment on yellow at the top of `slant.js` rests on this source: when none is found, reword the comment. At one third of its light, yellow against black gives about 2.4 at 10%, by arithmetic.
-3. Merge `origin/main` into the package branch, measure the three looks at the stage sizes, and repair inside `src/looks/`. For `plain`, ask the lead how far its inks may change: the texts the room reads need 7 to 1 in a dark room, and at 10% its dangers read 2.29 and its hearts 2.52.
+3. Merge `origin/main` into the package branch, measure the three looks at the stage sizes on a checkout that joins the package branch and the workshop's build, and repair Slant and House lights inside `src/looks/`. `plain.js` stays with the workshop.
 4. Write the values into `LOOK.md`. The row of look 8 in "What each pick has to hold when it is built" takes the new grey: cream on `#424b72` 7.45, `#424b72` on `#101a3a` 2.02. The table of "The two look files" and the grid after a hit are measured again.
 5. Write the card, run the full check with each look, `/pr-review`, open the draft pull request, report to the lead.
 
