@@ -159,6 +159,24 @@ export function measureMark(shown, hidden, box) {
   return contrasts.length === 0 ? 1 : quantile(ascending(contrasts), 1 - CLEAREST_SHARE);
 }
 
+// 两个矩形重叠多少像素：把其中一个移开所需要的最短距离，没有重叠时是 0。每个矩形是按顺序排列的四个角 [{ x, y }, ...]，可以倾斜。
+// 沿着每一条边的方向比较两个矩形占据的范围，其中一个方向上的范围没有共同的部分，它们就没有重叠
+export function overlapDepth(first, second) {
+  const directionsOf = (corners) =>
+    [1, 2].map((at) => {
+      const [x, y] = [corners[at].x - corners[at - 1].x, corners[at].y - corners[at - 1].y];
+      return { x: x / Math.hypot(x, y), y: y / Math.hypot(x, y) };
+    });
+  const depths = [...directionsOf(first), ...directionsOf(second)].map((direction) => {
+    const [one, other] = [first, second].map((corners) => {
+      const places = corners.map(({ x, y }) => x * direction.x + y * direction.y);
+      return { from: Math.min(...places), to: Math.max(...places) };
+    });
+    return Math.min(one.to - other.from, other.to - one.from);
+  });
+  return Math.max(0, Math.min(...depths));
+}
+
 // 两个图形的外形有多像：外框的中心放在一起，两个外形共有的面积除以合起来的面积。1 是完全相同。
 // 每个图形是 { width, height, mask }，mask 说明见 outlineOf
 export function outlineOverlap(first, second) {

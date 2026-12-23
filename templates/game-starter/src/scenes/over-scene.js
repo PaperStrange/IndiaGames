@@ -25,15 +25,15 @@ export class OverScene extends Phaser.Scene {
     const solo = result.players.length === 1;
     const addLine = (heightFraction, content, size, role) =>
       addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5);
-    addGameName(this, width / 2, height * 0.065, 40);
-    addLine(solo ? 0.3 : 0.18, t(result.reason), 76, result.reason === 'caught' ? 'loss' : 'title');
-    addLine(solo ? 0.41 : 0.3, t(MODE_LABEL_KEYS[result.mode]), SIZES.smallestText, 'quiet');
+    addGameName(this, width / 2, height * 0.06, 40);
+    addLine(solo ? 0.3 : 0.19, t(result.reason), 76, result.reason === 'caught' ? 'loss' : 'title');
+    addLine(solo ? 0.41 : 0.31, t(MODE_LABEL_KEYS[result.mode]), SIZES.smallestText, 'quiet');
     if (solo) {
       addLine(0.5, t('result', result.players[0]), 34);
     } else {
       // 每个玩家一行成绩，玩家的标记在这一行的左边
       result.players.forEach((player, index) => {
-        const lineText = addLine(0.41 + index * 0.09, t('resultPlayer', { number: index + 1, ...player }), 30);
+        const lineText = addLine(0.415 + index * 0.09, t('resultPlayer', { number: index + 1, ...player }), 30);
         lineText.setX(width / 2 + 24);
         addPlayerMark(this, lineText.getLeftCenter().x - 28, lineText.y, index);
       });

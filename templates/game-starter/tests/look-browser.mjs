@@ -8,16 +8,13 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { LOCALES } from '../src/locales.js';
 import { GAME_LOOK_ID } from '../src/looks/index.js';
-import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
-import { TUNING } from '../src/tuning.js';
-import { ACT_COOLDOWN_SECONDS, MARK_TEXTURES, PLAYER_KEYS, PLAYER_TEXTURES, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
+import { ACT_COOLDOWN_SECONDS, MARK_TEXTURES, PLAYER_TEXTURES, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
 import { FLOORS, LARGEST_REACH, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
-import { builtFileUrl, CHECKED_KEYS, playToEnd, startRound, stepToResult, stepUntilAllCanAct } from './play.mjs';
+import { builtFileUrl, CHECKED_KEYS, playToEnd, stepToResult, stepUntilAllCanAct, visitScreens } from './play.mjs';
 
 // 一局进行的时候，每隔这么多步量一次
 const STEPS_BETWEEN_MOMENTS = 90;
-const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60);
 // 比这个更透明的文字是游戏有意变暗的内容，例如出局的玩家那一侧，不要求看得清
 const SMALLEST_ALPHA = 0.5;
 
@@ -262,7 +259,7 @@ async function measureLook(browser, look) {
     await watch(page, `${look} ${lang}`);
     await installPixelReader(page);
     const stepper = await openStepped(page, builtFileUrl('dist', { look, lang, seed: 1 }));
-    const { step, waitForScene } = stepper;
+    const { step } = stepper;
     // 一个画面的全部文字与图标。音量的那一行也在里面：按下音量键之后它显示片刻。静音控件的两个状态都量
     const measureScreen = async (sceneKey, place) => {
       await page.keyboard.press('Equal');
@@ -275,24 +272,8 @@ async function measureLook(browser, look) {
       }
     };
 
-    for (const [index, mode] of OFFERED_MODES.entries()) {
-      if (OFFERED_MODES.length > 1) await page.keyboard.press(`Digit${index + 1}`);
-      await measureScreen('title', `title screen, ${mode}`);
-      if (MODE_PLAYER_COUNTS[mode] === 1) continue;
-      await page.keyboard.press(PLAYER_KEYS[mode][0].act);
-      await measureScreen('title', `title screen, ${mode}, player 1 ready`);
-    }
-    await startRound(page, stepper);
-    await step(6);
-    await measureScreen('play', 'start of a round');
-    await page.keyboard.press('KeyP');
-    await waitForScene('pause');
-    await measureScreen('pause', 'pause screen');
-    await page.keyboard.press('KeyP');
-    await waitForScene('play');
-
-    // 玩家的图形与语言无关，只在第一种语言里量
-    if (lang === LOCALES[0]) {
+    // bot 玩完这一局，途中量出图形与文字
+    const measureRound = async () => {
       if (CHECKED_KEYS.length > 1) overlaps.push(...(await measureOverlaps(page)));
       // 每个玩家都按两次。第二次按下时动作还在冷却，被拒绝的标记显示出来
       await stepUntilAllCanAct(stepper);
@@ -301,7 +282,7 @@ async function measureLook(browser, look) {
       for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
       await step();
       await measureFigures(page);
-      // bot 玩完这一局。每隔一段时间量一次图形与文字，场地上出现还没有量过的图形时也量一次
+      // 每隔一段时间量一次图形与文字，场地上出现还没有量过的图形时也量一次
       let stepsLeft = 0;
       await playToEnd(page, async (count) => {
         await step(count);
@@ -315,12 +296,10 @@ async function measureLook(browser, look) {
         await measureFigures(page);
         await measureTexts(page, 'play', `during a round, ${lang}`);
       });
-    } else {
-      await stepToResult(stepper);
-    }
-    await measureScreen('over', 'result screen');
-    await step(RESULT_HOLD_STEPS);
-    await measureScreen('over', 'result screen with the prompt');
+    };
+
+    // 玩家的图形与语言无关，只在第一种语言里量
+    await visitScreens(page, stepper, measureScreen, () => (lang === LOCALES[0] ? measureRound() : stepToResult(stepper)));
     await context.close();
   }
   return { texts, players, marks, things, signs, overlaps };

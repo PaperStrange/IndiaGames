@@ -150,6 +150,11 @@ function performAct(index) {
   window.game.scene.getScene('play').dash(index);
 }
 
+// learnLesson(index, id) 让玩家 index 的教学换成下一项，与他做到教学 id 时 play scene 调用的是同一个函数
+function learnLesson(index, id) {
+  window.game.scene.getScene('play').lessons.learn(index, id);
+}
+
 // listFigures() 返回此刻画在场地上的 Phaser 对象，文字不在里面：
 //   players  按玩家编号排列的玩家图形，已经出局的玩家是 null
 //   marks    画在一个玩家上面的标记，每一项是 { object, player }，player 是玩家的编号
@@ -165,7 +170,7 @@ function listFigures() {
   };
 }
 
-const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, listFigures];
+const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, learnLesson, listFigures];
 
 // 在 page.goto 之前调用
 export const installGameReader = (page) => page.addInitScript(PAGE_FUNCTIONS.map((pageFunction) => `window.${pageFunction.name} = ${pageFunction};`).join('\n'));
