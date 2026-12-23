@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { addButton, addGround, addPlayerMark, addText, showChoice, SIZES } from '../art.js';
+import { addButton, addGameName, addGround, addPlayerMark, addText, showChoice, SIZES } from '../art.js';
 import { addMuteControl, addVolumeKeys, controlLabelKeys, makeTouchTarget, onKeyPress, sideOfPointer } from '../controls.js';
 import { happen } from '../feel.js';
 import { currentLocale, switchToNextLocale, t } from '../i18n.js';
@@ -28,7 +28,7 @@ export class TitleScene extends Phaser.Scene {
     this.seats = data.seats ?? this.createSeats();
 
     addGround(this, 'title');
-    addText(this, width / 2, height * 0.2, t('title'), 120, 'title').setOrigin(0.5);
+    addGameName(this, width / 2, height * 0.2, 120, 'title');
     // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么
     if (!__SESSION_BUILD__) addText(this, width / 2, height * 0.36, t('tagline'), 32).setOrigin(0.5);
     const addSmallText = (x, y, content) => addText(this, x, y, content, SIZES.smallestText, 'quiet').setOrigin(0.5).setAlign('center');

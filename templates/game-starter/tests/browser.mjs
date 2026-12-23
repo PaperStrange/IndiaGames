@@ -21,6 +21,7 @@ import {
   goalCount,
   goalsOf,
   LESSON_CONTROLS,
+  LONGEST_ROUND_SECONDS,
   LOSING_BOT,
   OPENING_SECONDS,
   PLAYER_KEYS,
@@ -29,7 +30,7 @@ import {
   readRound,
 } from './game.mjs';
 import { openStepped, takeOverTime, watch, watchAudio } from './page.mjs';
-import { CHECKED_MODE, createKeyHolder, directionKeys, playToEnd, startRound, stepUntilAllCanAct } from './play.mjs';
+import { CHECKED_MODE, createKeyHolder, directionKeys, playToEnd, startRound, stepToResult, stepUntilAllCanAct } from './play.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const server = await preview({ root, preview: { host: '127.0.0.1', port: 8201 } });
@@ -195,7 +196,7 @@ function followRoundClock(label) {
   let movedAt = Date.now();
   return (round) => {
     if (round !== null) {
-      assert.ok(round.elapsedSeconds < TUNING.roundSeconds + 1, `${label}: the round ends within its time limit`);
+      assert.ok(round.elapsedSeconds < LONGEST_ROUND_SECONDS, `${label}: the round ends within its time limit`);
       if (round.secondsLeft < secondsLeft) movedAt = Date.now();
       secondsLeft = round.secondsLeft;
     }
@@ -205,9 +206,9 @@ function followRoundClock(label) {
 
 // 不操作，一步一步推进到这一局的结算画面，然后让游戏自己的循环继续
 async function stepToRoundEnd(page, label) {
-  const { stepUntil, resume } = await takeOverTime(page);
-  await stepUntil(`${label}: the result screen shows`, TUNING.roundSeconds + 1, () => window.game.scene.isActive('over'));
-  await resume();
+  const stepper = await takeOverTime(page);
+  await stepToResult(stepper, label);
+  await stepper.resume();
 }
 
 // playerIndex 从 0 开始：0 是玩家 1
@@ -701,6 +702,39 @@ function assertOutSign(frames, label) {
     }
   }
 }
+
+// 从现在起记录一局里每一段新出现的得分与失去生命的文字，用 readWordsRecording 取回记录。每一项是 { words, covered, isInside, isBelow }：
+// covered 是文字出现的时候它的底板盖住它的玩家的图形的高度，world 像素；isInside 表示它从出现到消失都完整地在画面里；
+// isBelow 表示它出现在图形的下方。事件发生的那一刻，玩家的图形还在上一步的位置上，所以与上一步的图形比较
+const startWordsRecording = (target) =>
+  target.evaluate(() => {
+    const recording = [];
+    window.wordsRecording = recording;
+    const records = new Map();
+    let before = null;
+    window.game.events.on('poststep', () => {
+      if (!window.game.scene.isActive('play')) return;
+      const { width, height } = window.game.canvas;
+      const figures = window.listFigures().players;
+      const now = window.describeRound().players.map(({ score, lives }, index) => ({ score, lives, box: figures[index]?.getBounds() ?? null }));
+      for (const { object, kind } of window.describeEffects().effects) {
+        if (!kind.endsWith('text')) continue;
+        const { left, top, right, bottom, centerY } = object.getBounds();
+        if (!records.has(object)) {
+          const isOwner = (player, index) => (kind === 'gain text' ? now[index].score > player.score : now[index].lives < player.lives);
+          const coveredHeight = ({ box }) => Math.max(0, Math.min(bottom, box.bottom) - Math.max(top, box.top));
+          const [owner] = before.filter(isOwner).sort((one, other) => coveredHeight(one) - coveredHeight(other));
+          const record = { words: object.text, covered: coveredHeight(owner), isInside: true, isBelow: centerY > owner.box.centerY };
+          records.set(object, record);
+          recording.push(record);
+        }
+        if (left < 0 || top < 0 || right > width || bottom > height) records.get(object).isInside = false;
+      }
+      before = now;
+    });
+  });
+
+const readWordsRecording = (target) => target.evaluate(() => window.wordsRecording);
 
 // 逐帧记录每个玩家的位置，持续 milliseconds 毫秒，并且至少记录 SMALLEST_RECORDING 帧；
 // 安装完成之后返回，用 finishMotionRecording 取回记录
@@ -1303,7 +1337,7 @@ try {
       const stepper = await takeOverTime(togetherPage);
       const { step } = stepper;
       const readPlayers = async (name) => (await readRound(togetherPage)).players.map((player) => player[name]);
-      await stepper.stepUntil('the result screen shows', TUNING.roundSeconds + 1, () => window.game.scene.isActive('over'));
+      await stepToResult(stepper);
       await step(Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60));
       await togetherPage.keyboard.press(DUO_ACT_KEYS[0]);
       await stepper.waitForScene('play');
@@ -1826,15 +1860,20 @@ try {
     `on a touch phone held upright (390x844) the turn hint shows as page text (${turnSummaries.join(', ')}) and the round pauses; at 844x390 the hint is gone and the round continues`,
   );
 
-  // ---------- 桌面：由检查推进的一局，每一步都画出来与只计算不画，结果相同 ----------
+  // ---------- 桌面：由检查推进的一局，每一步都画出来与只计算不画，结果相同。得分的文字出现在玩家的图形旁边 ----------
+  // 动作让图形变大或者变小的那一刻，图形的边缘可以移动这么多 world 像素
+  const FIGURE_CHANGE_WORLD_PIXELS = 4;
   const steppedResults = [];
+  const steppedWords = [];
   for (const stepsPerDrawing of [1, Infinity]) {
     const steppedPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     await watch(steppedPage, `one step in ${stepsPerDrawing} drawn`);
     const stepper = await openStepped(steppedPage, `${baseUrl}?seed=1&lang=en`, stepsPerDrawing);
     await startRound(steppedPage, stepper);
+    await startWordsRecording(steppedPage);
     await playToEnd(steppedPage, stepper.step);
     steppedResults.push(await readResult(steppedPage));
+    steppedWords.push(...(await readWordsRecording(steppedPage)));
     await steppedPage.close();
   }
   const [drawnResult, computedResult] = steppedResults;
@@ -1842,6 +1881,13 @@ try {
   passed(
     `seed 1 with ${CHECKED_MODE} ends the same with every step drawn and with none drawn: ${drawnResult.players.map((player) => player.score).join(' and ')} (${drawnResult.reason})`,
   );
+  assert.ok(steppedWords.length > 0, 'the stepped rounds show words beside a player');
+  for (const { words, covered, isInside } of steppedWords) {
+    assert.ok(covered <= FIGURE_CHANGE_WORLD_PIXELS, `"${words}" leaves the figure of its player in view (${covered.toFixed(1)} world px of the figure are covered)`);
+    assert.ok(isInside, `"${words}" stays inside the screen`);
+  }
+  const belowCount = steppedWords.filter(({ isBelow }) => isBelow).length;
+  passed(`in two stepped rounds ${steppedWords.length} gains and losses appear beside the figure of their player and stay inside the screen, ${belowCount} of them below it`);
 
   console.log('\nbrowser checks passed: no page errors, console errors or failed requests along the way');
 } finally {

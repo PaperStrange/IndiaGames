@@ -50,10 +50,10 @@ Edit these by hand:
   $slug/src/lessons.js    what each player is taught during a round, in which order
   $slug/src/events.js     what happens in the game, each event with its sound and its effects
   $slug/src/sounds.js     every instrument and sound, and the sound that belongs to each player
-  $slug/src/looks/        one file per look; index.js names the look of the game
+  $slug/src/looks/        one file per look; index.js lists the looks and names the look of the game; remove the looks that the game does not use
   $slug/src/art.js        the textures of the things on the field, in the colours of the look
   $slug/src/bots.js       how a bot plays each player, with its unit test tests/bots.test.mjs; change it together with the rules
-  $slug/tests/game.mjs    the keys, the names, the textures and the sounds of this game, how the browser checks read a round, the bot of each player;
+  $slug/tests/game.mjs    the keys, the names, the textures and the sounds of this game, how the browser checks read a round, every way in which it can end, the bot of each player;
                           change it together with the rules
   $slug/tests/browser.mjs remove the parts that check what this game does not have, such as a refused action or a player who is out
 
@@ -61,8 +61,12 @@ Then:
   cd $slug && npm install && npm run check
 After every change:
   npm run check:quick
-After every change to a look:
-  npm run check:look      measures the texts, the players, the other figures and the signs on every screen; -- <look id> measures another look
+After every change to a text, its size or its place, and after every change to a look:
+  npm run check:layout    lists every text or sign that overlaps another or leaves the screen, in every look and language
+After every change to a look, in English alone:
+  npm run check:look -- --short
+When the look is finished:
+  npm run check:look      measures the texts, the players, the other figures and the signs on every screen; a look id at the end measures another look
 For people who play while somebody watches:
   npm run build:session   writes dist-session/index.html, which opens by double click; the key 0 saves the log
 NEXT

@@ -119,7 +119,7 @@ export class PlayScene extends Phaser.Scene {
   // 一个玩家：分数与 combo 在左上角，生命值排列在静音控件的左边
   createSoloHud() {
     const scoreText = addText(this, 24, 12, '', 30).setDepth(HUD_DEPTH);
-    const comboText = addText(this, 24, 58, '', SIZES.smallestText, 'gain').setDepth(HUD_DEPTH);
+    const comboText = addText(this, 24, 70, '', SIZES.smallestText, 'gain').setDepth(HUD_DEPTH);
     const firstHeartX = CONTROL_POSITIONS.mute.x - SIZES.touchTarget / 2 - 32;
     const hearts = [];
     for (let index = 0; index < TUNING.player.lives; index += 1) {
@@ -310,7 +310,8 @@ export class PlayScene extends Phaser.Scene {
     if (this.state.finished) return;
     const { round, gained } = pickupMote(this.state, index, TUNING);
     this.state = round;
-    happen(this, 'pickup', { x: mote.x, y: mote.y, words: `+${gained}`, player: index, combo: round.players[index].combo });
+    const figure = this.playerSprites[index];
+    happen(this, 'pickup', { x: mote.x, y: mote.y, words: `+${gained}`, figure, player: index, combo: round.players[index].combo });
     this.lessons.learn(index, 'gather');
     mote.destroy();
     this.spawnMote();
@@ -320,16 +321,16 @@ export class PlayScene extends Phaser.Scene {
     const { round, outcome, gained } = touchShade(this.state, index, TUNING);
     if (outcome === 'none') return;
     this.state = round;
+    const sprite = this.playerSprites[index];
     if (outcome === 'smash') {
-      happen(this, 'smash', { x: shade.x, y: shade.y, words: `+${gained}`, player: index });
+      happen(this, 'smash', { x: shade.x, y: shade.y, words: `+${gained}`, figure: sprite, player: index });
       this.lessons.learn(index, 'smash');
       shade.destroy();
       return;
     }
 
-    const sprite = this.playerSprites[index];
     this.hearts[index][round.players[index].lives].setVisible(false);
-    happen(this, outcome === 'out' ? 'out' : 'hurt', { x: sprite.x, y: sprite.y, words: '-1', player: index });
+    happen(this, outcome === 'out' ? 'out' : 'hurt', { x: sprite.x, y: sprite.y, words: '-1', figure: sprite, player: index });
     shade.destroy();
     // 出局的玩家离开场地：sprite 隐藏，physics body 停用，overlap 不再发生。
     // 他的 HUD 从这一刻起变暗；最后一个玩家出局时这一局同时结束，update 不再刷新 HUD，所以在这里刷新
@@ -367,6 +368,11 @@ export class PlayScene extends Phaser.Scene {
   finishIfOver() {
     const reason = roundEndReason(this.state);
     if (this.state.finished || reason === null) return;
+    this.finish(reason);
+  }
+
+  // reason 是 roundEndReason 返回的原因，也是结算画面的标题在 locales.js 里的 key
+  finish(reason) {
     this.state = { ...this.state, finished: true };
     this.physics.pause();
     happen(this, 'over', { data: { ...roundResult(this.state, reason), inputs: this.inputs } });

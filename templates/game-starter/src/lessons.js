@@ -1,4 +1,4 @@
-import { addPlayerMark, addText } from './art.js';
+import { addPlayerMark, addText, fitWidth, SIZES } from './art.js';
 import { t } from './i18n.js';
 import { TUNING } from './tuning.js';
 
@@ -6,6 +6,7 @@ import { TUNING } from './tuning.js';
 // 玩家自己做到了这一项，这一行就换成他还没有做到的下一项；全部做到之后，这一行消失。
 // 一个玩家的动作只改变他自己的那一行。
 // 换成新游戏时改写 LESSONS 与 locales.js 里的文字；scene 在玩家做到一项的时候调用 learn(index, id)。
+// 一局分成几个阶段的游戏里，一项教学只在它的动作起作用的那个阶段显示。
 //
 //   id       这一项的名称
 //   control  做到它要用的动作，src/controls.js 的 controlLabelKeys 给出这个动作的控件名称
@@ -15,9 +16,12 @@ export const LESSONS = [
   { id: 'smash', control: 'dash', textKey: 'lessonSmash' },
 ];
 
-const TEXT_SIZE = 34;
+const TEXT_SIZE = 32;
 const BOTTOM_MARGIN = 20;
+// 标记的中心与文字左边缘之间的距离。文字向右移动 MARK_SHIFT，标记与文字一起处在这一侧的中央
 const MARK_GAP = 28;
+const MARK_SHIFT = (MARK_GAP + SIZES.playerMark / 2) / 2;
+const SIDE_MARGIN = 12;
 const LESSON_DEPTH = 10;
 
 // learned 是已经做到的 id 的 Set。返回还没有做到的第一项，全部做到时返回 undefined
@@ -31,11 +35,14 @@ export function nextLesson(learned) {
 export function addLessons(scene, labelKeys) {
   const { width, height } = TUNING.view;
   const playerCount = labelKeys.length;
+  // 只有一个玩家时不需要标记说明这一行属于谁
+  const hasMark = playerCount > 1;
+  // 标记与文字一起留在这个玩家那一侧，字体比较宽的机器上也是这样
+  const widestText = width / playerCount - 2 * SIDE_MARGIN - (hasMark ? 2 * MARK_SHIFT : 0);
   const lessons = labelKeys.map((labels, index) => {
-    const x = (width * (index + 0.5)) / playerCount;
+    const x = (width * (index + 0.5)) / playerCount + (hasMark ? MARK_SHIFT : 0);
     const text = addText(scene, x, height - BOTTOM_MARGIN, '', TEXT_SIZE).setOrigin(0.5, 1).setDepth(LESSON_DEPTH);
-    // 只有一个玩家时不需要标记说明这一行属于谁
-    const mark = playerCount > 1 ? addPlayerMark(scene, x, text.y, index).setDepth(LESSON_DEPTH) : null;
+    const mark = hasMark ? addPlayerMark(scene, x, text.y, index).setDepth(LESSON_DEPTH) : null;
     return { labels, text, mark, learned: new Set() };
   });
 
@@ -53,6 +60,7 @@ export function addLessons(scene, labelKeys) {
       return;
     }
     text.setText(t(lesson.textKey, { control: t(labels[lesson.control]) }));
+    fitWidth(text, TEXT_SIZE, widestText);
     const { x, y } = text.getLeftCenter();
     mark?.setPosition(x - MARK_GAP, y);
   };
