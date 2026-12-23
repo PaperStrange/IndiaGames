@@ -1,35 +1,49 @@
-# Restart record, 22 December 2026
+# Restart record, 23 December 2026
 
-State at 02:50 UTC, for the session that continues this work. The other files of this folder are working records: six maps written by reader agents (source reading and automated runs; no person played), and the owner's answers of the day.
+State at 01:25 UTC, for the session that continues the lead's work. The other files of this folder are working records: the maps and plans of 22 December, the pitch drill, and the owner's answers.
 
-## From the owner, 22 December 2026
+## From the owner
 
-- "Ignore the limit cause I have a full rest, focus on the target: winning the game!"
-- Rehearsal 2 is planned for Saturday 2 January 2027 (`OWNER-ANSWERS-2026-12-22.md`).
+- 22 December 2026: "Ignore the limit cause I have a full rest, focus on the target: winning the game!"
+- 22 December 2026: "Yes, merge all ready pull requests from here on." The lead merges a pull request to `main` once its review reads "ready" and its checks pass, reads the Pages address back and reports.
+- 22 December 2026: rehearsal 2 is on Saturday 2 January 2027, rehearsal 3 on 9 and 10 January 2027.
+- 22 December 2026: "Maybe you should assign more tasks to the subsession using opus 5.6 instead of running all by your self. Make sure all sub session have a clear mindset of its own work and context"
+- 23 December 2026: "What's going on now, seems all stopped here". Every session had finished its list. The lead handed out work again within the hour and started the plan for the weeks up to the jam.
 
-## Pull request 47
+`OWNER-ANSWERS-2026-12-22.md` holds the other answers of 22 December in the owner's words.
 
-- Head `be2b2fced408f785657de2b459c8133e7fec38b1`: a draft, mergeable, `release-gate` passed.
-- Verdict of the second review: "ready after listed fixes". The verdict comment of 22 December 2026 in the pull request's conversation lists 29 entries with their final wordings: two from the second review, and 27 for the 31 findings that three reviews by lens reported and a second agent confirmed. Two entries block the merge: the licence card M-1, and a night run with no readable stop.
-- Next: the session that owns the branch `plan/swarm-layer-2026-12-17` repairs the entries. Then a confirming review of the new head, the merge under the owner's instruction of 21 December 2026 ("ensure there is no open pr left"), the readback of the Pages address and the result comment. The repair request went to that session on 22 December 2026 at 02:55 UTC.
-- The licence statement in `docs/ggj-2027/RESEARCH.md` and `docs/ggj-2027/README.md` on `main` needs the same correction as card M-1. The owner confirms the jam's licence terms on its policies page, which refuses automated requests.
+## `main`
 
-## Jam readiness iteration
+Head `295eed7`. No pull request is open. Of the plan of 22 December (`docs/jam-readiness-2026-12-22/PLAN.md`), these packages are on `main`: P0 to P8, the results of P11, P13 with the two look files Slant and House lights, P14, P15 and P16. The engine is built from Phaser's own source files without its video polyfill. P9, P10 and P12 are open.
 
-The maps: `starter.md`, `polish-suites.md`, `defect-classes.md`, `looks.md`, `gates.md`, `rehearsal-1.md`.
+## Sessions
 
-No file of `templates/game-starter/` has been changed. The plan of the iteration is to be written from the maps. What the maps put at the front:
+| Session | Id | Files of its own | State at 01:25 UTC |
+|---|---|---|---|
+| Lead | `session_01AqxdFhAkSAYYgUK22aG5dg` | the plan, decisions with the owner, merges | planning panel running |
+| Routine queue | `session_01AqxdFf9xFLdRmuY2rYdPQb` | reviews, `CLAUDE.md`, `.claude/`, three knowledge files, `docs/ggj-2027/README.md`, `PLAYBOOK.md`, `SWARM.md` | P9 on `plan/routine-lines-2026-12-23` |
+| Starter workshop | `session_01AqxdFhfDChhjxgaXW73K81` | `templates/game-starter/`, three scripts | the demo build on `plan/starter-demo-build-2026-12-23`, a draft until 3 January; P12 on `fix/starter-day-repairs-2026-12-22` |
+| Look studio | `session_01AqxdFeKRVr5PhwPxgh1pGw` | the look study, `docs/knowledge/art-direction.md`, `templates/game-starter/src/looks/` | no open work |
+| Rehearsal desk | `session_01AqxdFi5jb3pwuqHxDQ4wiN` | `docs/ggj-2027/REHEARSAL-2.md`, `REHEARSAL-3.md`, `sheets/`, `scripts/package-submission.sh`, `scripts/capture-play.mjs` | no open work; waits for the owner's answers |
+| Practice lead | `session_01AqxdFgxT1L7nsW2i1GoMSY` | practice days on checkpoint branches | a second practice day from `main`: theme Duality drawn, `/jam-kickoff` running |
 
-1. A defect in two-player mode: when both players dash at the same moment, the one `NoiseSynth` in `src/sounds.js` raises "Start time must be strictly greater than previous start time". The four dashboard games carry a repair and a test for the same error. The starter's browser suite presses the two dash keys one after the other and passes.
-2. What a booth needs and the starter lacks: a way back to the title from the result screen, a return to the title after a time without input, a demo that plays by itself, full screen, a gamepad that can choose two players and pause, teaching that names the keys for each player, HUD text sized for two metres, an answer to a refused press.
-3. The browser suite takes 133 to 138 seconds, and one of four runs failed with a timeout on a loaded machine.
-4. The checks of the polish sprint read page elements, so a copy of them measures nothing on a Phaser canvas. One event list per game (cause, sound, motion, sentence), walked by the suite, would cover silence, motion and refused presses together.
-5. Look modules for the starter follow the owner's answers of the day: pixel art, ink line, stained glass, chart and diagram, with looks from trending indie games as the team's own finds.
+The practice lead was opened from `main` on 23 December, so it starts `producer`, `game-master`, `art-director` and `market-scout` by name. A session opened before 22 December cannot. The lead of a rehearsal or of the jam is a session opened that day from `main`.
 
-## Pitch drill
+## The plan from 23 December to the jam
 
-Running at the time of this record: three original pitches for two players at one device on each of the themes of Global Game Jam 2024, 2025 and 2026, each checked by a game master, with storyboards and one page for the owner. Its record joins this folder when it ends.
+A panel writes it: two ground sheets (the kit measured for a demo day; what decides awards at a showing), four plans (stage, clock, player, sceptic), two judgements (the award; the dates) and a critic. Its files lie in `.scratch/plan-2/` of the lead's container: `BRIEF.md`, `ground-kit.md`, `ground-showcase.md`, `plan-<lens>.md`, `judgement-award.md`, `judgement-dates.md`, `critic.md`. The lead joins them into one plan, brings it to `main` through a pull request, hands each session its packages and updates the plan board for the owner.
+
+## With the owner
+
+The owner holds three things since 22 December and has not answered yet: the session file for the quarter of an hour at the laptop (P10), a link to Same Potato, and a link to the starter's sample in three looks. Asked once and open: the invitation of three people for 2 January, the line of codes for 2 January, whether the ten-second clip plays on the owner's telephone, the promises about the key log, the registration at the owner's site with its two questions, and the diversifiers in January. Each of these is asked once, with its context, and is left out of later messages.
 
 ## Usage
 
-At 02:46 UTC: the 5-hour window at 31%, with its reset at 07:30 UTC; the weekly figure of all models at 4% and the second weekly figure at 7%, both with their reset on 26 December 2026 at 09:00 UTC.
+At 00:54 UTC: the 5-hour window at 10%, with its reset at 03:30 UTC; the weekly figure at 43% and the second weekly figure at 46%, both with their reset on 26 December 2026 at 09:00 UTC. The practice run of 22 December took 27 points of one 5-hour window for nine briefs.
+
+## Next for the lead
+
+1. Read the panel's judgements and its critic, join the plan, and hand out the packages.
+2. Merge what reads "ready": P9 from the routine queue, P12 from the starter workshop. The demo build stays a draft until 3 January.
+3. Read the practice lead's reports at the end of each phase, and route its list of places where a routine could not be followed to the session that owns each file.
+4. A check-in for the lead is scheduled for 03:40 UTC. While any session has open work, one check-in stays scheduled.
