@@ -12,7 +12,8 @@ For a reader who has nothing else. Evidence class of everything here: automated 
 | Build | In `lovely-neighbours/`: `npm install`, then `npm run build`. The game is the one file `dist/index.html`. |
 | Full check | `npm run check`, about 8 minutes. In about 4.5 minutes: `npm test`, `npm run build`, `npm run build:session`, then `node tests/browser.mjs`, `tests/session-browser.mjs`, `tests/look-browser.mjs` and `tests/sound-browser.mjs` side by side. |
 | The day's plan | `docs/ggj-2027/REHEARSAL-2.md`, cut by the lead on 23 December (see `LOG.md`). A new session continues from this note on 27 December. |
-| Usage rule until 26 December 09:00 UTC | One agent at a time. Reading before each launch. No launch at 75% of the 5-hour window or 80% of the week. The night and the package start on 26 December after 09:10 UTC, behind the weekly reset, each with a reading first. Nothing starts before. |
+| Usage rule | One agent at a time. Reading before each launch. No launch at 75% of the 5-hour window. The owner lifted the weekly limit on 23 December. A commit and a push after every step. When a call is refused for the week, a wake-up on 26 December at 09:10 UTC, behind the weekly reset. |
+| Routines | The night and the package follow the skills as they stand on `main` at `78ee434` (`git show origin/main:.claude/skills/jam-night/SKILL.md`). |
 
 ## Done
 
