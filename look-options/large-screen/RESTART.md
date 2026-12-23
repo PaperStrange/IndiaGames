@@ -1,6 +1,10 @@
-# Looks on a large screen: restart note, 23 December 2026, 02:00 UTC
+# Looks on a large screen: restart note, 23 December 2026, 15:45 UTC
 
-The package continues after the weekly reset of 26 December 2026, 09:00 UTC, and ends on 7 January 2027. It is merged after rehearsal 2. No session works on 1 January. This branch is never merged; the package itself lives on `design/looks-large-screen-2026-12-23`.
+The package runs since 23 December, 15:35 UTC: the owner lifted the weekly limit ("As for the weekly limit, ignore it and continue to push forward with well recorded in jam board"). It ends on 7 January 2027 at the latest and is merged after rehearsal 2. No session works on 1 January. One agent at a time, a commit and a push after every step. When a call is refused for the week, a wake-up is scheduled for 26 December, 09:10 UTC. This branch is never merged; the package itself lives on `design/looks-large-screen-2026-12-23`.
+
+Running now: the measurement of the three looks on `59a14ef` joined with `117ce9b`, in the checkout `.scratch/looks-stage/` (never pushed), at 0, 5% and 10% of stray light.
+
+The next package comes from the lead: a private page with a first three-dimensional sample for Tom's Notebook (one HTML file, three.js from cdnjs at a pinned version, every shape made in code). The handover and `game/` on `toms_notebook` are read.
 
 ## What the lead asked for
 
