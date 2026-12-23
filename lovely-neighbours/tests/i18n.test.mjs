@@ -23,7 +23,7 @@ test('each locale returns its own text and fills the placeholders', async () => 
     await switchTo(locale);
     assert.equal(announcedLocales.at(-1), locale);
     assert.equal(t('paused'), resources[locale].translation.paused);
-    assert.equal(t('score', { score: 120 }), resources[locale].translation.score.replace('{{score}}', '120'));
+    assert.equal(t('time', { seconds: 12 }), resources[locale].translation.time.replace('{{seconds}}', '12'));
   }
 });
 

@@ -32,36 +32,31 @@ export function onKeyPress(scene, keyName, action) {
   });
 }
 
-// 两个玩家时每个玩家的按键，按玩家编号排列，用物理位置 code 给出。
+// 每个玩家的按键，按玩家编号排列，用物理位置 code 给出。act 是动作键。
 // 玩家 1 的左手放在 W A S D 上，拇指按空格键；玩家 2 的右手放在方向键上，按 Enter 键。
 // 两组按键没有共用的键，也不用修饰键（Shift、Ctrl、Alt、Meta）与浏览器自己使用的键
 export const DUO_KEYS = [
-  { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', dash: 'Space' },
-  { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight', dash: 'Enter' },
+  { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', act: 'Space' },
+  { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight', act: 'Enter' },
 ];
 
 // 每个键属于哪个玩家，session log 用它读懂一次游玩：KEY_OWNERS[一局的玩家人数][玩家编号] 是 { steer: [code], act: [code] }
-const ownKeys = ({ up, left, down, right, dash }) => ({ steer: [up, left, down, right], act: [dash] });
 export const KEY_OWNERS = {
-  1: [{ steer: DUO_KEYS.flatMap((keys) => ownKeys(keys).steer), act: ['Space'] }],
-  2: DUO_KEYS.map(ownKeys),
+  2: DUO_KEYS.map(({ up, left, down, right, act }) => ({ steer: [up, left, down, right], act: [act] })),
 };
 
-// 每个动作的控件显示给玩家的名称，值是 locales.js 里的 key。KEY_LABELS 的第一层是一局的玩家人数，第二层是玩家编号
-const KEY_LABELS = {
-  1: [{ steer: 'keysSteerSolo', dash: 'keySpace' }],
-  2: [
-    { steer: 'keysSteerPlayerOne', dash: 'keySpace' },
-    { steer: 'keysSteerPlayerTwo', dash: 'keyEnter' },
-  ],
-};
-const TOUCH_LABELS = { steer: 'fingerSteer', dash: 'fingerDash' };
-const PAD_LABELS = { steer: 'padSteer', dash: 'padDash' };
+// 每个动作的控件显示给玩家的名称，值是 locales.js 里的 key。KEY_LABELS 按玩家编号排列
+const KEY_LABELS = [
+  { steer: 'keysSteerPlayerOne', act: 'keySpace' },
+  { steer: 'keysSteerPlayerTwo', act: 'keyEnter' },
+];
+const TOUCH_LABELS = { steer: 'fingerSteer', act: 'fingerAct' };
+const PAD_LABELS = { steer: 'padSteer', act: 'padAct' };
 
 // inputs[index] 是玩家 index 按下开始时使用的输入方式：'keys'（键盘或鼠标）、'touch' 或 'pad'。
-// 返回每个玩家的 { steer, dash }
+// 返回每个玩家的 { steer, act }
 export function controlLabelKeys(inputs) {
-  return inputs.map((input, index) => ({ keys: KEY_LABELS[inputs.length][index], touch: TOUCH_LABELS, pad: PAD_LABELS })[input]);
+  return inputs.map((input, index) => ({ keys: KEY_LABELS[index], touch: TOUCH_LABELS, pad: PAD_LABELS })[input]);
 }
 
 // 按键盘上的物理位置（KeyboardEvent.code，例如 'KeyW'、'ArrowLeft'）读取按键，AZERTY 与 JIS 键盘上按键的位置保持不变。
@@ -79,7 +74,7 @@ export function trackHeldCodes(scene) {
   return held;
 }
 
-// 两个玩家时，画面的左半边属于玩家 1，右半边属于玩家 2。返回这个 pointer 所在一侧的玩家编号
+// 画面的左半边属于玩家 1，右半边属于玩家 2。返回这个 pointer 所在一侧的玩家编号
 export function sideOfPointer(pointer) {
   return pointer.worldX < TUNING.view.width / 2 ? 0 : 1;
 }

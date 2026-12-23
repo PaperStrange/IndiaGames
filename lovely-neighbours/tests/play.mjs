@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
-import { BOTS, PLAYER_KEYS, readRound } from './game.mjs';
+import { createBots, LAST_COUNT_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
 
 // 提供两个玩家的 mode 时检查它，否则检查提供的那一个
 export const CHECKED_MODE = OFFERED_MODES.toSorted((first, second) => MODE_PLAYER_COUNTS[second] - MODE_PLAYER_COUNTS[first])[0];
@@ -56,17 +56,17 @@ export function directionKeys(keys, { x, y }) {
   return codes;
 }
 
-// 每个玩家由自己的 bot 操作，直到这一局结束。返回每个玩家按动作键的次数
-export async function playToEnd(page, step) {
+// 每个玩家由自己的 bot 操作，直到这一局结束。bots 说明见 game.mjs 的 createBots。返回每个玩家按动作键的次数
+export async function playToEnd(page, step, bots = createBots(1)) {
   const hold = createKeyHolder(page);
   const acts = CHECKED_KEYS.map(() => 0);
   let roundSteps = 0;
   while (!(await isSceneActive(page, 'over'))) {
-    assert.ok(roundSteps <= (TUNING.roundSeconds + 2) * 60, 'the round ends within its time');
+    assert.ok(roundSteps <= (TUNING.roundSeconds + LAST_COUNT_SECONDS) * 60, 'the round ends within its time');
     const round = await readRound(page);
     const wanted = new Set();
     for (const [index, keys] of CHECKED_KEYS.entries()) {
-      const decision = BOTS[index](round, index);
+      const decision = bots[index](round, index);
       for (const code of directionKeys(keys, decision)) wanted.add(code);
       if (decision.act) {
         await page.keyboard.press(keys.act);

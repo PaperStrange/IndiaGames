@@ -18,8 +18,8 @@ const WORDS_RISE = 48;
 //   words     显示在那个位置的文字
 //   notice    显示 words 的一个 text，它有自己的位置
 //   player    这件事属于哪个玩家，编号从 0 开始
-//   combo     玩家现在的 combo
-//   mark      玩家身上的标记，一个 image
+//   socks     玩家手里现在的袜子数
+//   points    这只袜子的分数
 //   buttons   { 选项: 按钮 }，chosen 是选中的选项
 //   data      交给下一个 scene 的数据
 export function happen(scene, id, details = {}) {
@@ -73,16 +73,6 @@ export const EFFECTS = {
     if (prefersReducedMotion()) return;
     const color = PALETTE.flash;
     scene.cameras.main.flash(milliseconds, (color >> 16) & 0xff, (color >> 8) & 0xff, color & 0xff);
-  },
-
-  // 玩家身上的标记显示片刻，出现时从大变小；减少动态效果时，它保持原来的大小
-  mark(scene, { milliseconds }, { x, y, mark }) {
-    mark.setPosition(x, y).setVisible(true);
-    mark.getData('hideTimer')?.remove();
-    mark.setData('hideTimer', scene.time.delayedCall(milliseconds, () => mark.setVisible(false)));
-    if (prefersReducedMotion()) return;
-    scene.tweens.killTweensOf(mark);
-    scene.tweens.add({ targets: mark, scale: { from: 1.4, to: 1 }, duration: 120 });
   },
 
   // 一段文字在它自己的位置显示片刻，然后隐藏

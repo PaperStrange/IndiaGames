@@ -5,26 +5,31 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //
 //   id       URL 开关 ?look=<id> 使用的名称，kebab-case
 //   inks     { 名称: '#rrggbb' }，这个 look 的全部颜色。其他部分只写颜色的名称
-//   roles    { role: ink 的名称 }，ROLES 里的每一项。mote、shade、心形、控件等图形由 art.js 按 role 上色。
-//            edge 是 mote、shade、refused 与 burst 四周一圈描边的颜色，让它们在明暗不同的背景上都看得出边缘
+//   roles    { role: ink 的名称 }，ROLES 里的每一项。袜子、推车、栅栏、天空、控件等图形由 art.js 按 role 上色。
+//            edge 是袜子、推车与 burst 四周一圈描边的颜色，让它们在明暗不同的背景上都看得出边缘。
+//            keyPlate 与 keyInk 是玩家头上的小图画（动作键现在的作用）的底板与笔画。
+//            skyDay、skyDusk、skyNight、skyDawn 是画面上方的天空：白天、白天的最后 2 秒、夜晚、夜晚的最后 2 秒
 //   texts    { role: { ink, plate, fontStyle, angle } }，TEXT_ROLES 里的每一项。
 //            plate 是文字底板的 ink，fontStyle 是 'bold'、'italic' 等，angle 是倾斜的角度，后三项可以省略
 //   figure   { width, height, centre: { x, y } }，玩家图形的尺寸，单位是 world 像素。
-//            centre 是碰撞用的圆在图形里的圆心，圆的半径是 TUNING.player.radius
-//   players  两个玩家，每个是 { normal, cooling, dash }：平时、dash 冷却中、减少动态效果时的 dash。
+//            centre 是图形里的一点，规则里玩家的位置就是这一点的位置
+//   players  两个玩家，每个是 { day, night }：白天穿着围裙，夜晚戴着面罩，两种样子的轮廓不同。
 //            每一项是 (context, inks) => void，在 figure 大小的 canvas 2D context 里画出图形；inks 是上面的 inks
 //   grounds  { title, play, pause, over }，每一项是 (scene, inks) => void，在画面的其他对象之前画出背景；
 //            这里的 inks 是 { 名称: 0xrrggbb }，Phaser 的对象使用这种写法。
 //            play 返回一个函数，一局进行的时候每一帧用这一刻的情况调用它：
-//            { players: [{ x, y, isIn }], things: [{ x, y }], secondsLeft, reducedMotion }，
-//            things 是场地上每个 mote 与每个 shade 的中心
-export const ROLES = ['ground', 'edge', 'mote', 'shade', 'shadeEye', 'spark', 'heart', 'control', 'flash'];
+//            { players: [{ x, y }], things: [{ x, y }], isDay, secondsLeft, reducedMotion }，
+//            things 是每只挂着的袜子与推车的中心。天空、栅栏、三条草地与它们的数字由 art.js 的 addYards 画在这个背景的上面
+export const ROLES = [
+  'ground', 'edge', 'sock', 'cart', 'fence', 'stripLine', 'keyPlate', 'keyInk', 'spark', 'control', 'flash',
+  'skyDay', 'skyDusk', 'skyNight', 'skyDawn',
+];
 
-// title 大标题；main 正文；quiet 次要的说明；gain 得到的分数、combo、领先的玩家与可以点按的文字；loss 失去的生命与失败；
-// chosen 与 other 是可以选择的按钮：选中的一个与其余的，这两项都要有 plate。音量的那一行也使用 other
-export const TEXT_ROLES = ['title', 'main', 'quiet', 'gain', 'loss', 'chosen', 'other'];
+// title 大标题；main 正文；quiet 次要的说明与草地上的 1、2、3；gain 得到的分数、获胜的玩家与可以点按的文字；
+// chosen 与 other 是标题画面上的按钮：已经准备好的与还没有的，这两项都要有 plate。音量的那一行也使用 other
+export const TEXT_ROLES = ['title', 'main', 'quiet', 'gain', 'chosen', 'other'];
 
-const PLAYER_STATES = ['normal', 'cooling', 'dash'];
+export const PLAYER_STATES = ['day', 'night'];
 const GROUND_SCENES = ['title', 'play', 'pause', 'over'];
 const PLATED_TEXT_ROLES = ['chosen', 'other'];
 const PARTS = ['inks', 'roles', 'texts', 'figure', 'players', 'grounds'];

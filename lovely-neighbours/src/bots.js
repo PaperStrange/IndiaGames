@@ -1,68 +1,110 @@
-// 自动操作的玩家，纯函数：看到场地，返回这一刻的操作，不依赖 Phaser。tests/quick.mjs 用它们玩一局。
+// 自动操作的玩家，纯函数：看到一局，返回这一刻的操作，不依赖 Phaser。打法来自 DESIGN.md 的 Plans for the bots。
 //
-// field 是某一刻的场地：
-//   { players: [{ x, y, isIn, canAct }], motes: [{ x, y }], shades: [{ x, y }] }
-// players 按玩家编号排列；isIn 为 false 的玩家已经出局，canAct 表示他现在可以 dash。
-// 返回的操作是 { x, y, act }：x 与 y 是 -1、0 或 1，表示按住的方向；act 为 true 时按一次动作键。
+//   plan(round, index, memory, random, tuning) => { goal: { x, y }, act, memory }
+//
+// round 的形状见 src/rules.js。goal 是要走向的位置，act 为 true 时按一次动作键。
+// memory 是这个玩家记住的事，由调用方保存，下一次原样交回来；一局开始时用 createMemory()。
+// random 是返回 0 到 1 的函数，用来挑选晾袜子的位置；同样的输入与同样的 random 得到同样的操作。
+import { pointsAt, walkSpeed, yardAt } from './rules.js';
 
-// shade 在这个距离以内时要对它作出反应
-const SHADE_NEAR_WORLD_PIXELS = 170;
-// 与目标的距离在一个轴上小于这个值时，不再按这个轴的方向键
-const ARRIVED_WORLD_PIXELS = 8;
+// bot 看到的对手是这么久以前的样子
+const SEEN_DELAY_SECONDS = 0.2;
+const CHASE_DISTANCE = 400;
+// 比规则里的距离小一些，因为看到的对手已经移动过了
+const CATCH_MARGIN = 8;
+const SNATCH_MARGIN = 10;
+const HANG_MARGIN = 12;
+// 与挂袜子的位置相距小于这个值就算到了
+const ARRIVED_DISTANCE = 14;
+const SPOT_ATTEMPTS = 40;
+const RIVAL_NEAR_DISTANCE = 150;
+const RIVAL_ESCAPE_DISTANCE = 120;
+const GUARDED_DISTANCE = 260;
+const DOOR_DISTANCE = 90;
 
-const REST = { x: 0, y: 0, act: false };
+export const createMemory = () => ({ seen: [], spot: null, isDay: null });
 
-function nearest(origin, points) {
-  let chosen = null;
-  let chosenDistance = Infinity;
-  for (const point of points) {
-    const distance = Math.hypot(point.x - origin.x, point.y - origin.y);
-    if (distance < chosenDistance) {
-      chosen = point;
-      chosenDistance = distance;
-    }
+const distanceBetween = (from, to) => Math.hypot(from.x - to.x, from.y - to.y);
+const outward = (index) => (index === 0 ? -1 : 1);
+
+// 分数与花费的时间的比值最高的空地，找不到时返回 null
+function chooseSpot(round, index, random, tuning) {
+  const player = round.players[index];
+  const { fence, walkingArea, hang } = tuning;
+  let best = null;
+  for (let attempt = 0; attempt < SPOT_ATTEMPTS; attempt += 1) {
+    const spot = {
+      x: fence.x + outward(index) * (30 + random() * 580),
+      y: walkingArea.top + 20 + random() * (walkingArea.bottom - walkingArea.top - 20),
+    };
+    if (round.yards[index].some((sock) => distanceBetween(sock, spot) < hang.spacing + HANG_MARGIN)) continue;
+    const seconds = distanceBetween(spot, player) / 270;
+    if (seconds > round.phaseSecondsLeft - 0.2) continue;
+    const worth = pointsAt(spot, tuning) / (0.7 + seconds);
+    if (best === null || worth > best.worth) best = { x: spot.x, y: spot.y, worth };
   }
-  return chosen === null ? null : { x: chosen.x, y: chosen.y, distance: chosenDistance };
+  return best;
 }
 
-const axisToward = (from, to) => (Math.abs(to - from) <= ARRIVED_WORLD_PIXELS ? 0 : Math.sign(to - from));
-
-const moveToward = (player, goal) => ({ x: axisToward(player.x, goal.x), y: axisToward(player.y, goal.y), act: false });
-
-function moveAway(player, danger) {
-  const { x, y } = moveToward(player, danger);
-  return { x: x === 0 ? 0 : -x, y: y === 0 ? 0 : -y, act: false };
+// 带着袜子走到选好的位置再挂上。没有合适的位置时返回 null
+function hangAtSpot(round, index, memory, random, tuning) {
+  const player = round.players[index];
+  const isTaken = memory.spot !== null && round.yards[index].some((sock) => distanceBetween(sock, memory.spot) <= tuning.hang.spacing);
+  const spot = memory.spot === null || isTaken ? chooseSpot(round, index, random, tuning) : memory.spot;
+  if (spot === null) return null;
+  const act = distanceBetween(player, spot) < ARRIVED_DISTANCE;
+  return { goal: spot, act, memory: { ...memory, spot } };
 }
 
-// 靠近的 shade：可以 dash 时朝它 dash，冷却中就离开它。附近没有 shade 时返回 null
-function answerNearShade(player, shade) {
-  if (shade === null || shade.distance >= SHADE_NEAR_WORLD_PIXELS) return null;
-  return player.canAct ? { ...moveToward(player, shade), act: true } : moveAway(player, shade);
+function actByDay(round, index, memory, random, tuning) {
+  const player = round.players[index];
+  const { cart, armsHold } = tuning;
+  const isAtCart = distanceBetween(player, cart) < cart.reach + 10;
+  if (player.socks < armsHold && round.cartSocks > 0 && (player.socks === 0 || isAtCart)) return { goal: cart, act: false, memory: { ...memory, spot: null } };
+  if (player.socks === 0) return { goal: { x: cart.x + outward(index) * 50, y: cart.y }, act: false, memory };
+  return hangAtSpot(round, index, memory, random, tuning) ?? { goal: player, act: false, memory: { ...memory, spot: null } };
 }
 
-// 收集者：走向最近的 mote，只对靠近的 shade 作出反应
-export function collectMotes(field, index) {
-  const player = field.players[index];
-  if (!player.isIn) return REST;
-  const answer = answerNearShade(player, nearest(player, field.shades));
-  if (answer !== null) return answer;
-  const mote = nearest(player, field.motes);
-  return mote === null ? REST : moveToward(player, mote);
+function actByNight(round, index, seen, memory, random, tuning) {
+  const player = round.players[index];
+  const { armsHold, catch: catching, fence, snatch } = tuning;
+  const isHome = yardAt(player, tuning) === index;
+  const isThiefHere = yardAt(seen, tuning) === index;
+  const rivalDistance = distanceBetween(player, seen);
+  if (isHome && isThiefHere && rivalDistance < CHASE_DISTANCE) return { goal: seen, act: rivalDistance <= catching.reach - CATCH_MARGIN, memory };
+  if (isHome && player.socks > 0) {
+    const hanging = hangAtSpot(round, index, memory, random, tuning);
+    if (hanging !== null) return hanging;
+  }
+
+  const door = { x: fence.x + outward(index) * DOOR_DISTANCE, y: player.y };
+  const secondsHome = Math.abs(player.x - door.x) / walkSpeed(player, tuning);
+  const isRivalClose = !isHome && !isThiefHere && rivalDistance < RIVAL_NEAR_DISTANCE;
+  if (!isHome && (player.socks === armsHold || round.phaseSecondsLeft < secondsHome + 0.4 || (isRivalClose && player.socks > 0))) {
+    const dodge = isRivalClose ? (player.y > seen.y ? 80 : -80) : 0;
+    return { goal: { x: door.x, y: player.y + dodge }, act: isRivalClose && rivalDistance < RIVAL_ESCAPE_DISTANCE, memory: { ...memory, spot: null } };
+  }
+
+  let target = null;
+  for (const sock of round.yards[1 - index]) {
+    const guardCost = isThiefHere ? 0 : Math.max(0, GUARDED_DISTANCE - distanceBetween(sock, seen)) * 2;
+    const cost = (150 + distanceBetween(sock, player) + guardCost) / (1 + pointsAt(sock, tuning));
+    if (target === null || cost < target.cost) target = { x: sock.x, y: sock.y, cost };
+  }
+  if (target === null || (isHome && round.phaseSecondsLeft < 2)) return { goal: { x: door.x, y: tuning.cart.y }, act: false, memory };
+  return { goal: target, act: !isHome && player.socks < armsHold && distanceBetween(player, target) < snatch.reach - SNATCH_MARGIN, memory };
 }
 
-// 失败者：一直走向最近的 shade，从不 dash，直到出局。检查用它看一个玩家出局之后的样子
-export function walkIntoShades(field, index) {
-  const player = field.players[index];
-  const shade = player.isIn ? nearest(player, field.shades) : null;
-  return shade === null ? REST : moveToward(player, shade);
+// Act：白天拿满袜子再挂上，夜晚抓小偷、去对手的院子里拿袜子，带着袜子回家
+export function act(round, index, memory, random, tuning) {
+  const { x, y } = round.players[1 - index];
+  const now = round.elapsedSeconds;
+  const oldEnough = memory.seen.findLastIndex(({ at }) => at <= now - SEEN_DELAY_SECONDS);
+  const seen = [...memory.seen.slice(Math.max(0, oldEnough)), { at: now, x, y }];
+  // 白天与夜晚交替的时候，重新选择位置
+  const current = { seen, isDay: round.isDay, spot: memory.isDay === round.isDay ? memory.spot : null };
+  return round.isDay ? actByDay(round, index, current, random, tuning) : actByNight(round, index, seen[0], current, random, tuning);
 }
 
-// 猎人：可以 dash 时走向最近的 shade 并撞碎它，场地上没有 shade 或者正在冷却时收集 mote
-export function huntShades(field, index) {
-  const player = field.players[index];
-  if (!player.isIn) return REST;
-  const shade = nearest(player, field.shades);
-  const answer = answerNearShade(player, shade);
-  if (answer !== null) return answer;
-  return shade !== null && player.canAct ? moveToward(player, shade) : collectMotes(field, index);
-}
+// Never：与 Act 走同样的路，从不按动作键
+export const neverPress = (...view) => ({ ...act(...view), act: false });

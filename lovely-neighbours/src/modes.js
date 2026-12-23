@@ -1,9 +1,5 @@
-// 一局里的玩家人数。mode id 是稳定的标识，与翻译后的文字无关
-export const MODE_PLAYER_COUNTS = { solo: 1, duo: 2 };
+// 一局里的玩家人数。mode id 是稳定的标识，与翻译后的文字无关。这个游戏只有两个玩家的 mode
+export const MODE_PLAYER_COUNTS = { duo: 2 };
 
-// 标题画面让玩家选择的 mode，按显示顺序排列，第一个是默认值。
-// 只写一个 mode 时（例如 ['duo']），标题画面不显示选择，每一局都用这个 mode
-export const OFFERED_MODES = ['solo', 'duo'];
-
-// 每个 mode 显示给玩家的文字在 locales.js 里的 key
-export const MODE_LABEL_KEYS = { solo: 'modeSolo', duo: 'modeDuo' };
+// 标题画面提供的 mode。只有一个，所以标题画面不显示选择，每一局都用它
+export const OFFERED_MODES = ['duo'];
