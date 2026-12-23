@@ -8,7 +8,9 @@
 //     从 owner 选出的一张截图裁出封面
 //   node scripts/capture-play.mjs clip <game-folder> <build-folder> <clip.mp4> [--mode duo] [--locale en] [--from 3] [--seconds 10] [--player <module>]
 //     从一局的第 from 秒开始，录下 seconds 秒没有声音的 MP4，并列出这段时间里画面上的每一条文字
-//     build-folder 是 npm run build 写出的 dist/；需要系统里的 ffmpeg，带有 libx264
+//   node scripts/capture-play.mjs round <game-folder> <build-folder> <round.mp4> [--mode duo] [--locale en] [--player <module>]
+//     录下标题、完整的一局与结果画面，带有声音。demo 出故障的时候，大屏幕上播放它
+//   clip 与 round 的 build-folder 是 npm run build 写出的 dist/，或者 export-development.sh 写出的 development/<game-id>/<version>/；它们需要系统里的 ffmpeg，带有 libx264，round 还需要 ffprobe
 //
 // 游戏要保留 templates/game-starter 的 scene key（title、play、over）、src/modes.js 与 window.game。
 // --player 指定一个 module，它的 default export 是 async takeTurn(page, mode)，在一局结束之前被反复调用；
@@ -35,6 +37,16 @@ const RESULT_SETTLE_MILLISECONDS = 3400;
 // 录像比短片长一点，ffmpeg 再裁到准确的长度
 const CLIP_MARGIN_SECONDS = 1;
 const CLIP_FRAMES_PER_SECOND = 30;
+// round 的录像里标题与结果画面停留的时间，观众在这段时间里读出游戏的名字
+const RECORDED_TITLE_MILLISECONDS = 3000;
+const RECORDED_RESULT_MILLISECONDS = 6000;
+// round 的录像开头的 mark（见 makeMark）：开始之前的等待、持续的时间、在前多少秒里寻找它、从它开始之后多久裁起
+const MARK_LEAD_MILLISECONDS = 1000;
+const MARK_MILLISECONDS = 300;
+const MARK_SEARCH_SECONDS = 5;
+const CUT_AFTER_MARK_SECONDS = 0.8;
+// signalstats 的平均亮度最高 235（白色）
+const WHITE_BRIGHTNESS = 225;
 
 const WASD_KEYS = { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', action: 'Space' };
 const ARROW_KEYS = { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight' };
@@ -203,6 +215,156 @@ async function recordClip(gameFolder, buildFolder, clipPath, options) {
   console.log(`Texts on the screen during the clip: ${JSON.stringify(visibleTexts)}`);
 }
 
+// 在 page.goto 之前调用。游戏的 AudioNode 连接到扬声器的时候，同一个声音也送进 window.roundSound 的 stream。
+// 录音使用自己的 AudioContext，因为录像从标题画面开始，那时游戏的 AudioContext 还没有运行
+const collectSound = (page) =>
+  page.addInitScript(() => {
+    const connect = AudioNode.prototype.connect;
+    const context = new AudioContext();
+    const output = context.createMediaStreamDestination();
+    window.roundSound = { context, output, stream: output.stream };
+    AudioNode.prototype.connect = function connectAndCollect(target, ...channels) {
+      const connected = connect.call(this, target, ...channels);
+      if (this.context instanceof AudioContext && target === this.context.destination) {
+        const branch = this.context.createMediaStreamDestination();
+        connect.call(this, branch);
+        connect.call(context.createMediaStreamSource(branch.stream), output);
+      }
+      return connected;
+    };
+  });
+
+const startSoundRecording = (page) =>
+  page.evaluate(async () => {
+    const { context, stream } = window.roundSound;
+    await context.resume();
+    const recorder = new MediaRecorder(stream, { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 192_000 });
+    const parts = [];
+    recorder.addEventListener('dataavailable', ({ data }) => parts.push(data));
+    const started = new Promise((resolve) => recorder.addEventListener('start', resolve, { once: true }));
+    recorder.start();
+    await started;
+    window.roundRecording = { recorder, parts };
+  });
+
+// 画面与声音是两个文件。同一刻开始的一张白色画面与一个音（mark）在两个文件里标出同一个时间，写 MP4 时按照它让两者同步。
+// 这个音只送进录音
+const makeMark = (page) =>
+  page.evaluate(async (markMilliseconds) => {
+    const { context, output } = window.roundSound;
+    const whitePicture = document.createElement('div');
+    whitePicture.style.cssText = 'position:fixed;inset:0;background:#fff;z-index:2147483647';
+    const tone = new OscillatorNode(context, { frequency: 1000 });
+    tone.connect(output);
+    await new Promise(requestAnimationFrame);
+    document.body.append(whitePicture);
+    tone.start();
+    tone.stop(context.currentTime + markMilliseconds / 1000);
+    await new Promise((resolve) => setTimeout(resolve, markMilliseconds));
+    whitePicture.remove();
+  }, MARK_MILLISECONDS);
+
+// 用 ffmpeg 的 filter 量一个文件，返回每一帧里 key 的数值：[{ seconds, value }]。source 是 lavfi 的写法，文件名相对于 folder
+function readMeasures(folder, source, key) {
+  const output = execFileSync(
+    'ffprobe',
+    ['-v', 'error', '-f', 'lavfi', '-i', source, '-show_entries', `frame=pts_time:frame_tags=${key}`, '-of', 'json'],
+    { cwd: folder, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 },
+  );
+  return JSON.parse(output).frames
+    .filter(({ tags }) => tags?.[key] !== undefined)
+    .map((frame) => ({ seconds: Number(frame.pts_time), value: Number(frame.tags[key]) }));
+}
+
+// mark 在画面文件与录音文件里各自开始的秒数
+function findMark(folder, pictureName, soundName) {
+  const white = readMeasures(folder, `movie=${pictureName},trim=duration=${MARK_SEARCH_SECONDS},signalstats`, 'lavfi.signalstats.YAVG')
+    .find(({ value }) => value >= WHITE_BRIGHTNESS);
+  const tone = readMeasures(folder, `amovie=${soundName},atrim=duration=${MARK_SEARCH_SECONDS},silencedetect=noise=-40dB:duration=0.1`, 'lavfi.silence_end')[0];
+  if (white === undefined || tone === undefined) throw new Error('the recording holds no white picture or no tone at its start');
+  return { pictureSeconds: white.seconds, soundSeconds: tone.value };
+}
+
+async function saveSoundRecording(page, path) {
+  const downloading = page.waitForEvent('download');
+  await page.evaluate(async () => {
+    const { recorder, parts } = window.roundRecording;
+    const stopped = new Promise((resolve) => recorder.addEventListener('stop', resolve, { once: true }));
+    recorder.stop();
+    await stopped;
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob(parts, { type: recorder.mimeType }));
+    link.download = 'sound.webm';
+    link.click();
+  });
+  const download = await downloading;
+  await download.saveAs(path);
+}
+
+async function recordRound(gameFolder, buildFolder, roundPath, options) {
+  if (!roundPath.endsWith('.mp4')) throw new Error(`the recording is an .mp4 file, received ${roundPath}`);
+  if (existsSync(roundPath)) throw new Error(`${roundPath} exists: choose a new name for the recording`);
+  const { offeredModes, mode, takeTurn } = await readPlayOptions(gameFolder, options);
+
+  mkdirSync(join(REPOSITORY, '.scratch'), { recursive: true });
+  const workFolder = mkdtempSync(join(REPOSITORY, '.scratch', 'capture-round-'));
+  process.once('exit', () => rmSync(workFolder, { recursive: true }));
+  const picturePath = join(workFolder, 'picture.webm');
+  const soundPath = join(workFolder, 'sound.webm');
+
+  const server = await serveBuild(gameFolder, buildFolder);
+  const browser = await launchBrowser(gameFolder);
+  const page = await browser.newPage({ viewport: VIEWPORT });
+  stopOnPageErrors(page);
+  await collectSound(page);
+  await openTitle(page, server, options.locale);
+
+  await startSoundRecording(page);
+  await page.screencast.start({ path: picturePath, size: VIEWPORT, quality: 100 });
+  await page.waitForTimeout(MARK_LEAD_MILLISECONDS);
+  // MP4 从 mark 开始之后的 CUT_AFTER_MARK_SECONDS 开始，mark 自己不在里面
+  const recordingStart = Date.now() + CUT_AFTER_MARK_SECONDS * 1000;
+  await makeMark(page);
+  const secondsSinceStart = () => (Date.now() - recordingStart) / 1000;
+  await page.waitForTimeout(RECORDED_TITLE_MILLISECONDS);
+  const firstKeySeconds = secondsSinceStart();
+  await startRound(page, offeredModes, mode);
+  const roundStartSeconds = secondsSinceStart();
+  while (await isPlaying(page)) {
+    if (secondsSinceStart() - roundStartSeconds > LONGEST_ROUND_SECONDS) {
+      throw new Error(`the round runs longer than ${LONGEST_ROUND_SECONDS} s`);
+    }
+    await takeTurn(page, mode);
+  }
+  await waitForScene(page, 'over');
+  const resultSeconds = secondsSinceStart();
+  await page.waitForTimeout(RECORDED_RESULT_MILLISECONDS);
+  await page.screencast.stop();
+  await saveSoundRecording(page, soundPath);
+  await browser.close();
+  await server.close();
+
+  const mark = findMark(workFolder, 'picture.webm', 'sound.webm');
+  execFileSync('ffmpeg', [
+    '-hide_banner', '-loglevel', 'error', '-n',
+    '-ss', String(mark.pictureSeconds + CUT_AFTER_MARK_SECONDS), '-i', picturePath,
+    '-ss', String(mark.soundSeconds + CUT_AFTER_MARK_SECONDS), '-i', soundPath,
+    '-map', '0:v', '-map', '1:a', '-shortest',
+    '-vf', `fps=${CLIP_FRAMES_PER_SECOND}`,
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p',
+    '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart',
+    roundPath,
+  ]);
+  console.log(`Recording: ${roundPath} (mode ${mode}, with sound, one round played by a script)`);
+  console.log(
+    `Seconds in the recording: ${JSON.stringify({
+      first_key: Number(firstKeySeconds.toFixed(2)),
+      round_start: Number(roundStartSeconds.toFixed(2)),
+      result: Number(resultSeconds.toFixed(2)),
+    })}`,
+  );
+}
+
 function readManifest(submissionFolder) {
   const names = readdirSync(submissionFolder).filter((name) => name.endsWith('.json'));
   if (names.length !== 1) throw new Error(`${submissionFolder} holds ${names.length} manifests, expected 1`);
@@ -318,8 +480,10 @@ if (command === 'play' && paths.length === 2) {
   console.log(`Cover: ${coverPath}`);
 } else if (command === 'clip' && paths.length === 3) {
   await recordClip(resolve(paths[0]), resolve(paths[1]), resolve(paths[2]), values);
+} else if (command === 'round' && paths.length === 3) {
+  await recordRound(resolve(paths[0]), resolve(paths[1]), resolve(paths[2]), values);
 } else {
   throw new Error(
-    'usage: capture-play.mjs play <game-folder> <submission-folder> | cover <game-folder> <capture.png> <cover.png> | clip <game-folder> <build-folder> <clip.mp4>',
+    'usage: capture-play.mjs play <game-folder> <submission-folder> | cover <game-folder> <capture.png> <cover.png> | clip <game-folder> <build-folder> <clip.mp4> | round <game-folder> <build-folder> <round.mp4>',
   );
 }

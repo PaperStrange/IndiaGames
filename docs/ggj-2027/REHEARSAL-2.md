@@ -61,7 +61,7 @@ When the sample is played, gate 2 reads "not tested", and gate 3 and every measu
 
 ### Limits for the three pitches
 
-The five limits and the six questions stand in [`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md): two people who act on each other, both at once from the opening second, a round of 60 to 90 seconds, one action key each beside steering, the theme word nowhere on the screen. Two people play, so `src/modes.js` offers two players alone. At hour 5:45 the lead searches `src/locales.js`, `index.html` and the title for the theme word in three languages and for the accepted words on the session sheet, and finds none.
+The five limits, the seven questions and the two checks of the round stand in [`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md): two people who act on each other, both at once from the opening second, a round of 60 to 90 seconds, one action key each beside steering, the theme word nowhere on the screen. Two people play, so `src/modes.js` offers two players alone. At hour 5:45 the lead searches `src/locales.js`, `index.html` and the title for the theme word in three languages and for the accepted words on the session sheet, and finds none.
 
 ### Usage and checks
 

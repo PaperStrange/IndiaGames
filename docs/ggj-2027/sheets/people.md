@@ -50,7 +50,7 @@ For the owner. The message goes to three people from outside the team who have s
 
 ## The list of fresh people
 
-Each person can be new once. After a person has seen a build, heard its sentence or played a test of a pitch, that person is no longer fresh for a later session. One exception: visitor 4 can be the watcher of rehearsal 3 when its game is new to them, with no test of its pitch and no round of it before. Ten people are enough up to rehearsal 3. Names and contact details stay with the owner, on paper or on the owner's own device; this page holds labels.
+Each person can be new once. After a person has seen a build, heard its sentence or played a test of a pitch, that person is no longer fresh for a later session. One exception: visitor 4 can be the watcher of rehearsal 3 when its game is new to them, with no test of its pitch and no round of it before. Eleven people are enough up to rehearsal 3. Names and contact details stay with the owner, on paper or on the owner's own device; this page holds labels.
 
 | Label | Used for | When | Has said yes | Language | Used on |
 |---|---|---|---|---|---|
@@ -64,5 +64,6 @@ Each person can be new once. After a person has seen a build, heard its sentence
 | Visitor 8 | Rehearsal 3, pair B (booth) | 10 January, hour open | | | |
 | Visitor 9 | Rehearsal 3, pair C (demo) | 10 January, hour open | | | |
 | Visitor 10 | Rehearsal 3, pair C (demo) | 10 January, hour open | | | |
+| Visitor 11 | Rehearsal 3, guest D (second showing of the demo) | 10 January, ten minutes after pair C | | | |
 
 Visitors 1 to 3 do not talk with each other about the game before all three have finished.

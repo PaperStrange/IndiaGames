@@ -15,7 +15,7 @@ This file is an outline. Its hours become a plan once the owner has named the ho
 | Code | Question | Answers |
 |---|---|---|
 | T | At what hour on Sunday is the demo? | **T** and the hour. Every other hour follows from it: the start is 23 hours earlier. Without an answer it is 15:00, with the start on Saturday at 16:00. |
-| V | Can you bring visitors who have never met the game? | **V1**: seven people (proposed). Pairs A and B try the booth one after the other, which also tries the reset of the table. Pair C and one watcher come for the demo, with nothing seen before: pair C plays it, and the watcher hears it from the audience. The answers to "What stood out?" show whether one of them repeats. Visitor 4 of `sheets/people.md` can be the watcher when this game is new to them. **V2** with another number. Names stay with you. |
+| V | Can you bring visitors who have never met the game? | **V1**: eight people (proposed). Pairs A and B try the booth one after the other, which also tries the reset of the table. Pair C and one watcher come for the demo, with nothing seen before: pair C plays it, and the watcher hears it from the audience. Guest D comes ten minutes after them and plays the second showing with one of pair A. The answers to "What stood out?" show whether one of them repeats. Visitor 4 of `sheets/people.md` can be the watcher when this game is new to them. **V2** with another number; without guest D the second showing is left out. Names stay with you. |
 | U | Where is the filling of a form practised? | **U1**: the play link, and a draft page on itch.io that only you can open (proposed: you fill in a form and upload once before the jam). You create the account and upload. **U2**: the play link alone. With both, the game becomes public at its play link when the lead merges its preview. |
 | C | Which licence does the game carry? | Your choice, after reading the policies page of globalgamejam.org. |
 | B | What stands on the table? | **B1** laptop alone, **B2** laptop with a monitor, with its size in inches |
@@ -31,12 +31,12 @@ One jam hour becomes 30 minutes. The night takes eight of the 24 hours, and the 
 | 4:00–7:00 | 20:00–23:00 | Waves (`/jam-wave`), the strength ahead of everything else. The night list. | Still worth playing. Still passes. |
 | 7:00–15:00 | 23:00–07:00 | The owner sleeps. `/jam-night`. | Each committed item passed its check. |
 | 15:00–18:00 | 07:00–10:00 | The owner reviews the night's work. Content and feel, `/playtest`. | Each addition is on the Should list. |
-| 18:00–20:30 | 10:00–12:30 | Feature freeze. Defects, the opening thirty seconds, three languages complete. | The opening explains itself. The result screen shows the name of the game. |
-| 20:30–22:00 | 12:30–14:00 | `/jam-ship`: review, package, captures, submission sheet, statement of AI use. The lead merges the development preview once its review reads "ready" and its checks pass, which opens the play link. With U1 the owner does the practice upload. | **Uploaded one hour before the demo.** The play link serves this version, and it plays in a clean browser. |
-| 22:00–22:20 | 14:00–14:20 | The booth is set up from `sheets/booth-setup.md`. The large screen shows the title screen with sound. The owner speaks the demo card once alone, with a clock. | Every line of the sheet is ticked. The card takes about one minute. |
+| 18:00–20:30 | 10:00–12:30 | Feature freeze. Defects, the opening thirty seconds, three languages complete. The owner tests the one sentence (section "The card of the demo"). | The opening explains itself. The result screen shows the name of the game. The third person tells the sentence back. |
+| 20:30–22:00 | 12:30–14:00 | **The last code change is committed by 21:00 on the clock (13:00), two hours before the demo.** A defect found later is written down, and the demo runs without its repair. `/jam-ship`: review, package, captures, the recording of one round, submission sheet, statement of AI use. The lead merges the development preview once its review reads "ready" and its checks pass, which opens the play link. With U1 the owner does the practice upload. | **Uploaded one hour before the demo.** The play link serves this version, and it plays in a clean browser. |
+| 22:00–22:20 | 14:00–14:20 | The booth is set up from `sheets/booth-setup.md`. The large screen shows the title screen with sound, and `round.mp4` plays on it once. The owner does the demo once alone, with a clock, from plugging in to the name of the game, and plays the round with the keys of both players. | Every line of the sheet is ticked. The demo takes two minutes. |
 | 22:20–23:00 | 14:20–15:00 | The mock booth: pairs A and B, 20 minutes each, one booth page per pair. | The booth pages are filled in. **Gate 6**, with the two-metre reading that follows the demo. |
-| 23:00–23:20 | 15:00–15:20 | **The demo.** Pair C and the watcher arrive for it and have seen nothing of the game. Pair C are the two volunteers. The watcher and pairs A and B are the audience. Afterwards the owner asks the watcher and one of pair C the two questions of the demo page, and the watcher reads the screens from the back of the room, and then the title screen and the play screen of the booth from two metres while pair C plays. | The demo page is filled in. **Gate 5**, with the answers of both forms. |
-| 23:20–24:00 | 15:20–16:00 | The owner's results and five lines of lessons, `/jam-keep`, `/checkpoint`. | Results and lessons are in `DESIGN.md`, pushed. |
+| 23:00–23:30 | 15:00–15:30 | **The demo, shown twice.** Pair C and the watcher arrive for the first showing and have seen nothing of the game. Pair C are the two volunteers. The watcher and pairs A and B are the audience. Guest D arrives at 15:10, waits outside the room, and plays the second showing with one of pair A, who has practised at the booth. Both showings use the same card and the same clock. Afterwards the owner asks the watcher and one of pair C the two questions of the demo page, and the watcher reads the screens from the back of the room, and then the title screen and the play screen of the booth from two metres while pair C plays. | One demo page for each showing is filled in. **Gate 5**, with the answers of both forms. |
+| 23:30–24:00 | 15:30–16:00 | The owner's results and five lines of lessons, `/jam-keep`, `/checkpoint`. | Results and lessons are in `DESIGN.md`, pushed. |
 
 ## The two forms of showing the game
 
@@ -44,14 +44,31 @@ One jam hour becomes 30 minutes. The night takes eight of the 24 hours, and the 
 
 | | Demo | Booth |
 |---|---|---|
-| Who plays | Two volunteers from the audience, who have never played it | Visitors, with no help |
-| What the owner says | The card of the demo, about one minute | L of the sheet, then nothing |
+| Who plays | Two guests who have never played it, or one guest and one practised player: the owner picks after the two showings | Visitors, with no help |
+| What the owner says | The card of the demo | L of the sheet, then nothing |
 | Read from | The back of the room | Two metres |
 | What it has to leave behind | The one strength and the name of the game | The one strength |
 
-**The card of the demo** has four parts: the one sentence, the call for two volunteers who play one round, the name of the game, and one sentence on the team of one person and AI agents. The owner writes the words, on the demo page of `sheets/gates-5-and-6.md`. The round starts from the title screen, and it ends on a result screen that shows the name of the game.
+### The card of the demo
 
-Two answers of the owner's site are open, and the owner asks for them: who decides the awards and by what, and which hours count as a team's working time.
+The card has four parts: the call for the players, the one sentence, the name of the game, and one sentence on the team of one person and AI agents. The owner writes the words, on the demo page of `sheets/gates-5-and-6.md`. The round starts from the title screen, and it ends on a result screen that shows the name of the game.
+
+**Two minutes from plugging in to the name of the game.** The stopwatch starts when the owner takes the cable of the large screen. The call for the players is spoken while the picture comes up, and the one sentence once the title screen shows. Cable, call and sentence take 45 seconds together, so a round of 60 to 75 seconds stays within the two minutes. A round of 90 seconds needs two minutes and a quarter; the minutes that the owner's site gives each team decide whether that fits.
+
+**The one sentence is tested on Sunday morning.** The owner says it once to a listener. The listener tells it to a third person, out of the owner's hearing, and the third person tells the owner what the game is about. It passes when who the two players are, and what one does to the other, are still in it. After a "no" the owner changes the words and tries them with two other people. Telephone calls serve as well. The listener and the third person have not met the game, and neither of them is a visitor of the day.
+
+**Who plays is decided by a number.** On both showings the owner presses "lap" when the round starts and again at the first act of one player against the other. That act is named on the demo page beforehand; it is the answer to Q2 of `sheets/pitch-table-questions.md`.
+
+| Showing | Who plays | Seconds from the start of the round to the first act |
+|---|---|---|
+| 1 | Pair C: two guests | |
+| 2 | Guest D and one of pair A: one guest and one practised player | |
+
+The owner picks with both numbers and with what the audience did in those seconds. Each number comes from a single round, and the audience of the second showing has seen the game once.
+
+### Questions to the owner's site
+
+[`sheets/site-questions.md`](sheets/site-questions.md) holds ten questions as one message that the owner sends. The two that weigh most: who decides the awards and by what, and which hours count as a team's working time.
 
 ## Gates 1 to 4
 
@@ -64,6 +81,7 @@ From the repository root, with the game's branch checked out in `<game-folder>` 
 ```sh
 scripts/package-submission.sh <game-folder> <game-id> .scratch/submission-kit
 node scripts/capture-play.mjs play <game-folder> .scratch/submission-kit/submission/<game-id>-<version>
+node scripts/capture-play.mjs round <game-folder> .scratch/submission-kit/development/<game-id>/<version> .scratch/submission-kit/round.mp4 --player <module>
 ```
 
 | File | Made by | Holds |
@@ -72,9 +90,11 @@ node scripts/capture-play.mjs play <game-folder> .scratch/submission-kit/submiss
 | `<game-id>-<version>-source.zip` | the same | The game's folder at the source commit |
 | `<game-id>-<version>.json`, `SHA256SUMS` | the same | The build manifest and the hashes of the three files |
 | `captures/` | `scripts/capture-play.mjs` | Pictures of one round played by a script on the unzipped build, `cover.png`, and `captures.json` with where they come from |
+| `round.mp4` | `scripts/capture-play.mjs`, the third command | The title, one whole round and the result screen of the packaged build, 1280 × 720, with the sound of the game. It replaces a demo that fails on the stage (`sheets/booth-setup.md`) and stays outside the upload. |
 | Submission sheet | `release-integrator`, from [`sheets/submission.md`](sheets/submission.md) | Each field of the form, and what the owner has confirmed |
 
 - The script plays with random directions and action keys. `--player <module>` hands it a player that knows the game and gives better moments.
+- For `round.mp4` the engineer's player module of the clip serves (`REHEARSAL-2.md`, "The clip"), and `--locale` sets the language of the room. The owner watches it to its end with the sound on. When the round is dull, the lead records another one under a new name.
 - The owner picks the cover: `node scripts/capture-play.mjs cover <game-folder> <capture.png> <new-cover.png> --size <width>x<height>` cuts it from any capture into a file with a new name, such as `cover-chosen.png`.
 - **The build is one file.** `index.html` from the game starter holds the whole game and opens by a double click, without a server and without the internet. `?lang=en`, `ja` or `zh-Hans` behind the address chooses the language. The licence texts lie beside it, so the folder is passed on as a whole. The booth opens the file on the laptop (`sheets/booth-setup.md`), and the description tells a person who downloads it how to start it. A game from an older starter, such as `with-interest`, needs a web server.
 
@@ -94,8 +114,9 @@ The team chooses the licence, keeps its copyright, and gives the jam a lasting r
 
 - [x] Pull requests 47 and 55 are merged. They bring "Six gates", the "Gates" table, `/jam-wave`, `/jam-night`, `/jam-keep`, the licence facts, the list of people and the three booth sheets.
 - [ ] The starter's repairs for the booth are merged, and the game has them: the name of the game on the result screen, and `build.license.fileName` set to `third-party-notices.txt` in `vite.config.js`, with `phaser-parts-licenses.txt` and `vite-LICENSE.txt` in `public/`.
-- [ ] The words of the demo card are written, and the large screen has been tried with the laptop and its sound.
-- [ ] The two scripts have run once on the game.
+- [ ] The words of the demo card are written, and the large screen has been tried with the laptop, its adapters and its sound.
+- [ ] The message to the owner's site has been sent.
+- [ ] The three commands of "The package" have run once on the game.
 - [ ] The owner has read the submission form on globalgamejam.org, which refuses automated requests, and has corrected the fields of the submission sheet.
 - [ ] Visitors have been invited for the mock booth, with the words "Come and try a new game".
 
@@ -104,7 +125,8 @@ The team chooses the licence, keeps its copyright, and gives the jam a lasting r
 | Measure | Where it is recorded |
 |---|---|
 | Freeze to a complete package, and package to a play link that plays | "Iteration speed" in `DESIGN.md` |
-| The demo, from the opening word to the closing word | The demo page of `sheets/gates-5-and-6.md` |
+| The demo, from plugging in to the name of the game | The demo page of `sheets/gates-5-and-6.md` |
+| Start of the round to the first act of one player against the other, for both showings | The same page |
 | Booth set-up, from the bare table to a round played by the owner | "Iteration speed" in `DESIGN.md` |
 | Time from one visitor's end to the next visitor's start | The booth sheets |
 | Gates 5 and 6 | "Gates" in `DESIGN.md`, in the owner's own hand |
