@@ -60,7 +60,7 @@ gantt
     section Owner
     Invitation for 2 January :2026-12-23, 2d
     One sitting with a second person :2026-12-23, 6d
-    Live sample of Tom's Notebook :2026-12-26, 4d
+    Answer to the live sample :2026-12-23, 7d
     Nine sentences, rehearsal 2, the day after :2026-12-30, 5d
     Follow-up to the site at the latest :2027-01-03, 1d
     Invite seven, a screen, a licence :2027-01-04, 1d
@@ -101,8 +101,8 @@ gantt
     Q13 words of both looks :done, 2026-12-23, 1d
     Q13 second reading on the stage build :2027-01-03, 5d
     section Notebook studio
-    T2 version 0.3.1 :2026-12-23, 7d
-    T1 live sample :2026-12-23, 4d
+    T2 version 0.3.1 :done, 2026-12-23, 1d
+    T1 live sample :done, 2026-12-23, 1d
     Readings 2 and 3 for T4 :2026-12-23, 6d
     T3 record of origin :2026-12-29, 3d
     T4 scene at the earliest :2026-12-29, 3d
@@ -120,8 +120,8 @@ They come from a study of 23 December by agents: four ground sheets, three direc
 
 | Id | What | First day | Last day | Passes when |
 |---|---|---|---|---|
-| T2 | Version 0.3.1, ahead of any 3D: the running water of page 1 shows on top of the drawn line; two pictures from an image generator leave the build (`materials/vellum-alpha-02.webp` and `materials/leather-alpha-02.webp`, recorded in `docs/ui-art-2026-12-03/catalog.json`); new words stand beside the save button, where "Optional. No account, upload or AI." can be read as a denial; the sentences on pressure, "glowing" and "amber" say what the game does. | 23 December | 29 December | At least 95% of the water's route is visible. A search finds no picture from a generator, and no "AI" beside the save button in three languages. All seven browser suites pass. Earlier versions keep every byte, and the public page serves the merged bytes. |
-| T1 | The live sample, a private page: page 1 as "Furrow" and as "Print" behind one switch, with the same line in both. | 23 December | 26 December | The verdict of the sample equals the game's own rule for 20 stored drawings. Colours, the edge of the line, the pen, the leaf, reduced motion, text sizes and the case without WebGL pass their checks in headless Chromium. |
+| T2 | Version 0.3.1, ahead of any 3D: the running water of page 1 shows on top of the drawn line; two pictures from an image generator leave the build (`materials/vellum-alpha-02.webp` and `materials/leather-alpha-02.webp`, recorded in `docs/ui-art-2026-12-03/catalog.json`); the sentence beside the save button says where the garden is saved; the sentences on pressure, "glowing" and "amber" say what the game does. | 23 December | Done on 23 December, pull request #81 | At least 95% of the water's route is visible. A search finds no picture from a generator, and no "AI" beside the save button in three languages. All seven browser suites pass. Earlier versions keep every byte, and the public page serves the merged bytes. |
+| T1 | The live sample, a private page: pages 1 and 3 of the game as "Furrow" and as "Print" behind one switch, with the same line in both. Its source and its checks stand in `docs/notebook-furrow-sample-2026-12-23/` on branch `design/notebook-furrow-sample-2026-12-23`. | 23 December | Done on 23 December, and the owner has its link | The verdict of the sample equals the game's own rule for 20 stored drawings. Colours, the edge of the line, the pen, the leaf, reduced motion, text sizes and the case without WebGL pass their checks in headless Chromium. |
 | T3 | The record of origin and the statement on AI: one table for all games (who built each, with which tools, which files were generated), and a proposed line for the public demo site. | 29 December | 31 December | A reviewer with a fresh context checks each sentence against a file and finds none untrue or missing. The owner approves the wording on 4 January. |
 | T4 | The scene: height, light, joins that agree with the rule in both directions, the order of the water, the leaf, and the loss of the graphics context. | On the lead's word, once the three readings below are in; 29 December at the earliest | Three working days after its start | The scene checks pass on all three pages. After a lost context the game is played to its end in 2D. |
 | T5 | The connection to the game: drawing, test, page turn, keyboard, loading, export with the licence of three.js. | 4 January | 8 January | The full route in three languages at desktop, telephone and tablet sizes, by mouse, touch and keys. The opening stroke is accepted before the scene is ready. |
@@ -131,8 +131,8 @@ They come from a study of 23 December by agents: four ground sheets, three direc
 
 **T4 to T8 wait for three readings:**
 
-1. **The owner's answer to the live sample**, between 26 and 29 December: in which of the two views would you draw a second line? With "Print" the game keeps the look of 0.3.1, and 3D for this game ends there. The lead passes the sample on and records the answer.
-2. **A person who plays version 0.3.1 cold**, at the owner's sitting with a second person by 28 December. That person opens the game before anything else and plays for five minutes. The owner says nothing and notes where the person stopped and whether they started another page without being asked. The notebook studio writes the half page for it by 26 December. When the sitting comes later than 28 December, the reading waits for the next person at the owner's table.
+1. **The owner's answer to the live sample**, by 29 December: in which of the two views would you draw a second line? The page offers six answers, A to F, and the lead records the owner's letter. With "Print" the game keeps the look of 0.3.1, and 3D for this game ends there.
+2. **A person who plays version 0.3.1 cold**, at the owner's sitting with a second person by 28 December. That person opens the game before anything else and plays for five minutes. The owner says nothing and notes where the person stopped and whether they started another page without being asked. The half page for it is `COLD-PLAY.md` in the folder of the sample. When the sitting comes later than 28 December, the reading waits for the next person at the owner's table.
 3. **Two journeys of card TN-12 that are still incomplete**, Line Rider and Draw a Stickman, by the notebook studio by 28 December: what makes a player draw a second line there? It works from sources read in full and from what a page reports without a picture.
 
 T5 to T8 move with T4. The dates of the table hold for a start of T4 on 29 December, and the packages of the jam keep their place in each week's usage ahead of T4.
@@ -146,8 +146,8 @@ Each ask reaches the owner on its day in one message with its context and its te
 | Date | Minutes | Ask | Context that travels with it |
 |---|---|---|---|
 | 24 December | 15 | Send the invitation for 2 January to three people. Say which days of 25 to 31 January are free for the site. | Two friends play a game of ours at the owner's table on 2 January and a third takes a short call, so they need notice before the New Year. |
-| 26 to 29 December | 10 | The live sample of Tom's Notebook, on the telephone and on the laptop, and one question: in which of the two views would you draw a second line? | It decides whether this game gets 3D. The packages T4 to T8 wait for the answer, for a person who plays version 0.3.1, and for two journeys through other drawing games. |
 | by 28 December | 35 | One sitting at the laptop with a second person. They open Tom's Notebook 0.3.1 first and play for five minutes without a word from the owner, who notes where they stopped and whether they started another page. Then the laptop check, two rounds of Same Potato, the two looks. | The five minutes are the first time on record that a person plays Tom's Notebook, and the 3D version waits for them. The rest shows whether the keyboard holds two players' keys at once and whether the sound carries, and it is the first time people play a game for two of this team. |
+| by 29 December | 10 | The live sample of Tom's Notebook, whose link the owner has since 23 December, on the telephone and on the laptop, and one question: in which of the two views would you draw a second line? | It decides whether this game gets 3D. The packages T4 to T8 wait for the answer, for a person who plays version 0.3.1, and for two journeys through other drawing games. |
 | 30 December to 3 January | 185 | Nine pitch sentences read once (8). Rehearsal 2 (160). The pair's choice and the question a day later (12). The demo card spoken once (5). | Two people play a game of ours for the first time; the message of 31 December lists the owner's seven moments with their minutes. Other chats of the owner that use Claude draw on the same usage and rest on 1 and 2 January. |
 | at the latest 3 January | 5, an estimate | Send the organisers the follow-up with six practical questions; sooner, when they answer the first note. | The answers say who gives the awards and which 48 hours are the owner's. |
 | 4 January | 20 | Invite seven people for 10 January, arrange a large screen with its cable, choose the licence, approve the wording of the record of origin (T3). | Rehearsal 3 needs an audience and a screen. The licence decides what other people may do with the game; three licences come with one line each and the team's proposal. The record says of each game who built it and with which tools. |
