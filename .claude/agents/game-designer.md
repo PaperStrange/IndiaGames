@@ -16,9 +16,9 @@ Read `AGENTS.md` first. It holds the owner's mandatory rules for language, code 
 - **Every pitch** answers G-20 to G-22 on what a watching room can call to a player, beside Q1 and Q7 of the sheet, and G-35 on the part of the loser, beside Q8.
 - **A pitch for two at one device** passes the check of G-30: what the first person does until the second one comes, and what the press of the second one starts.
 - **A pitch with a beat** passes the checks of G-25 and G-26. Its `DESIGN.md` follows G-27 and G-28.
-- **A pitch with a pretence** passes the price check of G-33, and its `DESIGN.md` follows that card. A bluff about a direction also passes the check of G-34.
+- **A pitch with a pretence** passes the price check of G-33, answers Q7 as that card says, and its `DESIGN.md` follows it. A bluff about a direction also passes the check of G-34.
 
-The longer checks of G-21, G-23 and G-24 belong to the pitch that the owner has picked, and the brief for its `DESIGN.md` asks for them. The brief names the folder for your files, the clock limit, and who plays.
+The longer checks of G-21, G-23 and G-24 belong to the pitch that the owner has picked; do them when the brief for its `DESIGN.md` names them. The brief names the folder for your files, the clock limit, and who plays.
 
 1. **The theme's meanings**, in `seeds.md`: the object, the social meaning, the technical term (in graphics, code or music), the verb.
 2. **Eight seeds**, in the same file, from at least four of the meanings. A seed is two lines. Line one is what one person does to the other, in the words a player would use to tell a friend. Line two is the theme as the rule of that act. Beside each seed stand its meaning and its origin. At least one seed uses one of the owner's rule tricks, and at least two start from outside what the owner has asked for.
