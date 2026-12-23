@@ -5,7 +5,7 @@ State at 16:50 UTC, for the session that continues the lead's work. The other fi
 ## From the owner
 
 - 22 December 2026: "Ignore the limit cause I have a full rest, focus on the target: winning the game!"
-- 22 December 2026: "Yes, merge all ready pull requests from here on." The lead merges a pull request once its review reads "ready" on the head and its checks pass, reads the Pages address back and reports.
+- 22 December 2026: "Yes, merge all ready pull requests from here on." The lead merges a pull request once its session has asked for the merge, its review reads "ready" on the head and its checks pass, reads the Pages address back and reports.
 - 22 December 2026: rehearsal 2 is on Saturday 2 January 2027, rehearsal 3 on 9 and 10 January 2027.
 - 23 December 2026: "What's going on now, seems all stopped here"
 - 23 December 2026: "Keep going, show me the plan board when ready". The owner has the board's link.
@@ -31,7 +31,9 @@ State at 16:50 UTC, for the session that continues the lead's work. The other fi
 
 `toms_notebook` stands at `359699a`: pull request 78 (version 0.3.1 of the game, 21 files, all in `game/`) merged with a merge commit, so that `55cdd4e`, the source that the export names, stays in the history. The check `standalone-game` on that branch fails at one of its ten steps, the export, because `.github/workflows/notebook-game.yml` names version 0.2.1 in two lines; the other nine steps passed on `55cdd4e`. The file lies outside `game/` and stays as it is until the owner allows the change.
 
-Open: pull request 81 to `main` (the development preview 0.3.1 of Tom's Notebook with its records, 16 files), a draft at `712bbbf` with `release-gate` green; its review verdict is awaited.
+Open: pull request 81 to `main` (the development preview 0.3.1 of Tom's Notebook with its records, 16 files), a draft at `59766da`. Its content up to `712bbbf` is reviewed "ready"; the last commit sets `reviewed_head` to `359699a` in `data/source-manifest.json`, and the notebook studio has that one line reviewed after 20:20 UTC, posts the verdict and asks for the merge.
+
+The live sample of T1 exists as a private page of the notebook studio, with 47 of 47 checks of the judgement's table passing in headless Chromium. Before the owner gets its link, the studio pushes the sample's folder to `design/notebook-furrow-sample-2026-12-23` and drives the page inside a sandboxed frame, the way claude.ai shows it.
 
 ## The plan
 
@@ -45,14 +47,15 @@ Open: pull request 81 to `main` (the development preview 0.3.1 of Tom's Notebook
 | Q4, the new pitch step | On `main`. The drill of 28 December runs what its trial left: three checks at the same time and the check of a pitch for one person |
 | Q5, the test of the judge | Lead, 26 and 27 December, as a workflow |
 | Q6, the second pitch drill | Practice lead, 28 to 30 December; its brief goes out on 27 December |
-| Q7, Q8, Q9 | Starter workshop; the stage build stands on `plan/starter-demo-build-2026-12-23` at `840171a`; the drafts are merged on 3 January |
+| Q7, Q8, Q9 | Starter workshop; all three are built on `plan/starter-demo-build-2026-12-23` at `840171a` (82 unit tests; in 24 rounds with real keys the strongest impact shows 28 times, 4 of them decisive acts). The review of the whole branch starts after 20:20 UTC, then the draft pull request, merged on 3 January. The branch takes `main` first, for the look values of pull request 80 |
 | Q10 | On `main` |
 | Q11 | Rehearsal desk: the recording of a whole round is on `main`; the last-day package stands on `plan/last-day-package-2026-12-23` at `153d374`, with its timed run and its review open |
 | Q12, the routines for a last day | On `main` |
 | Q13 | Look studio: the words of both looks on a large screen are on `main`; the rest runs to 7 January |
 | Q21, Q22 | Done as a study. The routine queue writes the cards and the plan's section (`plan/notebook-studio-2026-12-23`) |
 | T2, Tom's Notebook 0.3.1 | The source is on `toms_notebook`; the publication is pull request 81 |
-| T1, T3 | Notebook studio; T1 follows pull request 81 |
+| T1, T3 | Notebook studio; the sample of T1 is built, see above |
+| The readings for T4 | Reading 1, the owner's answer to the sample: the lead passes it on. Reading 2, a person plays 0.3.1 cold: at the owner's sitting with a second person (by 28 December) that person opens Tom's Notebook 0.3.1 first for five minutes, and the owner notes where the person stopped and whether they started another page without being asked; the notebook studio writes the half page by 26 December. Reading 3, the two incomplete journeys of card TN-12 that concern drawing (Line Rider, Draw a Stickman): the notebook studio by 28 December, from sources read in full and without pictures. T4 starts on the lead's word once all three are in, on 29 December at the earliest |
 
 ## Sessions
 
@@ -86,9 +89,10 @@ At 16:48 UTC: the 5-hour window at 74%, which opens again at 20:20 UTC, and the 
 ## Next for the lead
 
 1. Answer the owner whenever the owner writes.
-2. Merge pull request 81 once its verdict reads "ready" on its head, read its files back from the Pages address, tell the owner and mark T2 on the board.
-3. On 23 December at 20:25 UTC: the reading, the merges, and the next work for every session in this order for the week's last points: the notebook studio's sample, finding F-31, the review of the last-day package, the queue's records; the cards wait for 26 December.
-4. On 26 December at 09:05 UTC: the reading, the start of the sessions' packages, and Q5.
-5. Between 26 and 29 December: the link to the live sample for the owner, in a message of its own.
-6. On 27 December: the brief of Q6 to the practice lead, and the recovery step of Q3 with a new session on the practice lead's branch.
-7. On 31 December: the message of the day for 2 January, the call that opens the 5-hour window, and the named commit in `REHEARSAL-2.md`.
+2. Merge pull request 81 once the notebook studio asks for it with a "ready" verdict on its head, read its files back from the Pages address, tell the owner and mark T2 on the board. With the link to 0.3.1 the owner gets the half page for reading 2 and the word that the sitting then takes 35 minutes.
+3. Pass the link of the live sample to the owner once the notebook studio reports the run inside a sandboxed frame.
+4. Pass on to the rehearsal desk, for the sheets of rehearsal 3: the look studio asks that the person who reads "The back of the room" on 10 January also reads the starter with `?look=slant&size=large` and `?look=house-lights&size=large`, and that the sheet records the height of the picture and whether the room's lights are on.
+5. On 23 December at 20:25 UTC: the reading, the merges, and the next work for every session in this order for the week's last points: pull request 81, finding F-31 as a small pull request of its own, the review of the stage build, the review of the last-day package, the queue's records; the cards and the journeys of TN-12 wait for 26 December.
+6. On 26 December at 09:05 UTC: the reading, the start of the sessions' packages, and Q5.
+7. On 27 December: the brief of Q6 to the practice lead, and the recovery step of Q3 with a new session on the practice lead's branch.
+8. On 31 December: the message of the day for 2 January, the call that opens the 5-hour window, and the named commit in `REHEARSAL-2.md`.
