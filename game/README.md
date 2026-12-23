@@ -4,7 +4,7 @@ Three short spatial ink experiments share one notebook: draw a waterway around a
 
 English, Japanese and Simplified Chinese are included as draft translations. Pointer, browser touch and keyboard operate the same material grid. A stylus stores its pressure with each point; the line looks and works the same at every pressure. No account, API, OCR, backend or remote runtime dependency is used. The Enchanted Notebook private product is unchanged. Its five-second fade is deliberately deferred: causal marks remain visible and editable while the player thinks.
 
-Version 0.3.1 prints the water on top of the line on page 1: a dark channel in overprint with running teal dashes, on at least 95% of its trail (`tests/look-browser.mjs`). The build holds nine files, and its one picture is `favicon.svg`, written as code.
+Version 0.3.1 prints the water on top of the line on page 1: a dark channel in overprint with running teal dashes, on at least 95% of its trail up to the cross that marks a stop (`tests/look-browser.mjs`). The build holds nine files, and its one picture is `favicon.svg`, written as code.
 
 Version 0.2.1 keeps keyboard focus on controls after choosing a tool or changing preferences. Last-mark Undo returns to the page; page turns and gallery navigation have explicit focus targets. Keyboard transitions bring the target into view while pointer changes retain their scroll position. The [repair plan](../docs/gamejam/interaction-repairs-2026-12-02/PLAN.md) records the reproduced 0.2.0 defect and scope.
 

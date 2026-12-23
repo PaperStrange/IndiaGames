@@ -5,7 +5,7 @@ Brought up to date on 23 December 2026, during package T2 (version 0.3.1).
 ## Done
 
 - Working branch `fix/notebook-0.3.1-2026-12-23`, cut from `toms_notebook` at `2c058a4`.
-- Page 1 shows the water on top of the line: a channel in overprint, 12 page units wide, with running teal dashes. The check in `tests/look-browser.mjs` failed on 0.3.0 in all 18 readings (0.0% to 0.8% of the trail visible) and passes on 0.3.1.
+- Page 1 shows the water on top of the line: a channel in overprint, 12 page units wide, with running teal dashes. The check in `tests/look-browser.mjs` fails on 0.3.0 in all 24 readings (0.0% to 0.5% of the trail visible) and passes on 0.3.1.
 - The two pictures from an image generator are out of `public/`, the export list and its test. The build holds nine files.
 - New words in three languages for the save hint, the width of a line, the trails and the water drop. The ja and zh-Hans texts are drafts.
 - Automated demo QA on 0.3.1 with Node 22.24.0: 8 unit tests, 6 export checks and all seven browser suites pass.
@@ -20,7 +20,7 @@ Brought up to date on 23 December 2026, during package T2 (version 0.3.1).
 
 - T1, the live sample "The Furrow" on pages 1 and 3 with the view "Print". The study is on the branch `ccr-b5f9f96b-8jmijd`, folder `three-d-2026-12-23/`. Sheets still to read before T1: `design-light.md`, `ground-engines.md`, `ground-ai-reaction.md`, `ground-3d-craft.md` and the probes.
 - T3, the record of origin, 29 to 31 December.
-- The two open journeys of card TN-12 by 29 December.
+- Further journeys for card TN-12 in Line Rider and Draw a Stickman, by 29 December: what makes a player draw a second line there?
 - T4 to T8 wait for the lead's word.
 
 ## How to run
