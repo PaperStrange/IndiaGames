@@ -50,16 +50,72 @@ globalgamejam.org refuses automated requests, so no agent has seen the jam's for
 | | | | | | |
 | | | | | | |
 
-**How to start the download**, text for the description when a build is uploaded:
+## The texts, ready to copy
 
+The team replaces every bracket and removes each sentence that is untrue for this game. The owner reads each text once and copies it into its field. The Japanese and Simplified Chinese descriptions go below the English one, each under a line that calls it a draft until a fluent person has read it.
+
+**Name of the game**
+
+> [Name]
+
+**Description**
+
+> [The one sentence.]
+>
+> "[The theme]" is the rule of the game: [what the players do, and how the theme decides it].
+>
+> For [two players at one keyboard, or two gamepads]. A round takes [75] seconds.
+>
+> Player 1: [W A S D] to move, [Space] to [act]. Player 2: [arrow keys] to move, [Enter] to [act]. Gamepad: [stick] to move, [button] to [act]. Touch: [left half for player 1, right half for player 2].
+>
+> Alone? [Choose "1 player" on the title screen. / Play both sides: Player 1 with your left hand, Player 2 with your right.]
+>
+> Languages: English, Japanese (draft), Simplified Chinese (draft). Press L on the title screen to change it.
+>
 > Play it in the browser at: [play link]. To run the download, unzip it and open `index.html` with a double click. The game plays in your browser and needs no internet.
+>
+> [Statement of AI use: the text "For the submission" of `ai-statement.md`, filled in. In a field of its own where the form has one.]
+
+**Tools**
+
+> Phaser, Tone.js, i18next, Vite, Claude Code
+
+**Tags**
+
+> [two players], [same keyboard], [versus or together], [genre], [theme], browser
+
+**Credits**
+
+> Idea, decisions and playing: [owner's name as it shall appear]. Code, texts, drawn pictures and synthesized sound: AI agents (Claude), directed by [the same name]. [Name]: [picture or music], [licence]. Played by people at [occasion]. Libraries: Phaser, Tone.js, i18next. Their licences stand in `third-party-notices.txt`, `phaser-parts-licenses.txt` and `vite-LICENSE.txt`, beside the game.
+
+**Licence**
+
+> [The name of the licence and the line with year and owner, word for word as in the game's `LICENSE` file.]
+
+**Source**
+
+> [The source zip of this sheet. / The source is available on request. / Left out.]
+
+## One person alone at the play link
+
+A voter from elsewhere or a juror at home opens the link without the owner beside them. The team tries it on the play link, in a browser that has never opened the game, with one pair of hands. Each line is ticked by an agent as automated demo QA, and once by the owner by hand.
+
+- [ ] The title screen shows the name, how to start, and the language of the browser. L changes the language.
+- [ ] One person starts a round within ten seconds: with "1 player" where the game offers it, or by pressing the keys of both players.
+- [ ] One person sees the rule work: the act of one player against the other happens once, played with two hands.
+- [ ] The round ends by itself on the result screen with the name of the game, and one key starts the next.
+- [ ] The sound starts with the first key or tap.
+- [ ] On a phone held upright the page asks to turn it. Held sideways, the round starts by touch.
+- [ ] A game that needs two people says so in the first two lines of the description and in the first picture of play, which shows both players.
+- [ ] The first picture and the video show the decisive act, for a person who never presses a key.
 
 ## Before the upload
 
 - [ ] The licence stands in the same words in the form, on this sheet, in the game's `LICENSE` file and in "Credits and tools" of `DESIGN.md`.
 - [ ] `third-party-notices.txt` stands at the top of the build and at the play link. Together with the two licence files beside it, it names each open-source part with its licence and lists the sources for which Phaser states none. Vite writes it from the packages in the bundle. `phaser-parts-licenses.txt` covers the code inside Phaser's own file, and `vite-LICENSE.txt` covers the code that Vite adds.
 - [ ] Every other third-party item (picture, sound, font, text) has a source and a licence in "Credits and tools" of `DESIGN.md`.
-- [ ] The play link shows the version on this sheet, and a full round has been played there.
+- [ ] The play link shows the version on this sheet, a full round has been played there, and the list "One person alone at the play link" is ticked.
+- [ ] No bracket is left in the texts.
 - [ ] The statement of AI use matches what was done.
 - [ ] The names of people appear only as those people agreed.
 

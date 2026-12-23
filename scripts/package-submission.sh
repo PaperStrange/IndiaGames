@@ -2,7 +2,7 @@
 # 为 jam 的上传准备文件：先调用 export-development.sh 得到 development export，再打包。
 # 写出 <output-root>/submission/<game-id>-<version>/，里面有：
 #   <game-id>-<version>-build.zip      export 的全部文件，index.html 与 third-party-notices.txt 在 zip 的最上层
-#   <game-id>-<version>-source.zip     游戏目录在 HEAD 中的文件
+#   <game-id>-<version>-source.zip     游戏目录在 HEAD 中的文件，包括必需的 LICENSE
 #   <game-id>-<version>.json           export 的 build manifest
 #   SHA256SUMS                         以上三个文件的 sha256
 # 用法: scripts/package-submission.sh <game-folder> <game-id> <output-root>
@@ -24,6 +24,12 @@ export_folder="$output_root/development/$game_id/$version"
 
 if [[ -e "$submission_folder" ]]; then
   echo "$submission_folder exists: choose a new output root" >&2
+  exit 1
+fi
+
+# jam 要求团队在上传之前选好游戏的 licence，source archive 带着它。export 需要几分钟，所以在 export 之前检查
+if [[ -z "$(git -C "$source_folder" ls-tree HEAD ./LICENSE)" || "$(git -C "$source_folder" cat-file -s HEAD:./LICENSE)" == 0 ]]; then
+  echo "HEAD of $source_folder has no LICENSE with text: write the licence that the owner chose into $source_folder/LICENSE and commit it" >&2
   exit 1
 fi
 

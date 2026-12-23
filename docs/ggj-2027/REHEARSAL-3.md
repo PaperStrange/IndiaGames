@@ -6,7 +6,7 @@
 | Purpose | The last quarter of the jam, practised once: export, submission package, play link, practice upload, mock booth, and the demo on a large screen. It tests gates 5 and 6 of the section "Six gates" in [`PLAYBOOK.md`](PLAYBOOK.md). |
 | Game | The game that the owner's decisions after rehearsal 2 leave |
 | Length | Half of the jam: 24 hours by the clock, with a night's sleep in them |
-| Sheets | [`sheets/submission.md`](sheets/submission.md) and [`sheets/ai-statement.md`](sheets/ai-statement.md) for the package; `sheets/gates-5-and-6.md` for the booth and the demo; `sheets/booth-setup.md` and `sheets/filming.md` for the booth |
+| Sheets | [`sheets/submission.md`](sheets/submission.md) and [`sheets/ai-statement.md`](sheets/ai-statement.md) for the package; [`sheets/stage-and-bag.md`](sheets/stage-and-bag.md) for the two minutes by seconds, the troubles on the stage and the bag; `sheets/gates-5-and-6.md` for the booth and the demo; `sheets/booth-setup.md` and `sheets/filming.md` for the booth |
 
 This file is an outline. Its hours become a plan once the owner has named the hour of the demo. The results are written by the owner, in the "Gates" table of the game's `DESIGN.md`.
 
@@ -107,14 +107,16 @@ The jam announces its diversifiers in January 2027, and a game can name up to fo
 
 ## The licence line
 
-The team chooses the licence, keeps its copyright, and gives the jam a lasting right to host the game (owner to confirm). The owner chooses the licence before the upload. It then stands, in the same words, in four places: the field of the submission form, the submission sheet, a `LICENSE` file in the game's folder (so the source archive carries it), and the section "Credits and tools" of the game's `DESIGN.md`. The `LICENSE` file is committed before `scripts/package-submission.sh` runs.
+The team chooses the licence, keeps its copyright, and gives the jam a lasting right to host the game (owner to confirm). The owner chooses the licence before the upload. It then stands, in the same words, in four places: the field of the submission form, the submission sheet, a `LICENSE` file in the game's folder (so the source archive carries it), and the section "Credits and tools" of the game's `DESIGN.md`. The `LICENSE` file is committed before `scripts/package-submission.sh` runs, and the script stops before the export when the commit has no `LICENSE` with text.
 
 ## Ready beforehand
 
 - [x] Pull requests 47 and 55 are merged. They bring "Six gates", the "Gates" table, `/jam-wave`, `/jam-night`, `/jam-keep`, the licence facts, the list of people and the three booth sheets.
 - [ ] The starter's repairs for the booth are merged, and the game has them: the name of the game on the result screen, and `build.license.fileName` set to `third-party-notices.txt` in `vite.config.js`, with `phaser-parts-licenses.txt` and `vite-LICENSE.txt` in `public/`.
 - [ ] The words of the demo card are written, and the large screen has been tried with the laptop, its adapters and its sound.
-- [ ] The message to the owner's site has been sent.
+- [ ] The follow-up to the owner's site has been sent, and the site has been looked for in the jam's list.
+- [ ] The bag list of `sheets/stage-and-bag.md` is ticked. With the network off, the game and `round.mp4` have played from the USB stick to the end.
+- [ ] The licence is chosen, and the game's `LICENSE` file is committed.
 - [ ] The two scripts have run once on the game, and one round has been recorded with its sound.
 - [ ] Two people have agreed to a telephone call on Sunday morning for the test of the one sentence, and two more are in reserve.
 - [ ] The owner has read the submission form on globalgamejam.org, which refuses automated requests, and has corrected the fields of the submission sheet.
