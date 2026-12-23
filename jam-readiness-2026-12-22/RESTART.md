@@ -9,6 +9,14 @@ State at 10:50 UTC, for the session that continues the lead's work. The other fi
 - 22 December 2026: rehearsal 2 is on Saturday 2 January 2027, rehearsal 3 on 9 and 10 January 2027.
 - 23 December 2026: "What's going on now, seems all stopped here"
 - 23 December 2026: "Keep going, show me the plan board when ready". The board was updated at 01:45 UTC, and the owner has its link.
+- 23 December 2026, about 15:30 UTC: "Inspired from the artifacts like this: [a link], I think we could add more 3D art design to our games to boost the real world user engagement, especially for the toms notebook, take it into consideration. As for the weekly limit, ignore it and continue to push forward with well recorded in jam board, cause I am worried about the reaction to the game due to the big gang of ai made games in steam". The linked artifact could not be opened by the lead's tools; the lead asked the owner what it shows.
+
+## The owner's request of 23 December, in work
+
+- The weekly limit is lifted on the owner's word. Every session was restarted at 15:45 UTC with its package, one agent at a time, a commit and a push after every step, and a wake-up for 26 December 09:10 UTC when a call is refused for the week.
+- A study runs in the lead's session as the workflow `three-d-direction` (run `wf_e398a8ca-69e`; working files in `.scratch/three-d/`: `BRIEF.md`, four ground sheets, three directions for Tom's Notebook named object, line and light, `judgement.md`, `critic.md`). On the board it stands as Q21 (3D for Tom's Notebook) and Q22 (how players react to AI-made games), with a seventh reason G.
+- When it ends: the look studio builds the first live 3D sample as a private page for the owner's eye; the routine queue writes cards for `docs/knowledge/market.md` from `ground-ai-reaction.md`; the rehearsal desk changes the statement of AI use where the findings ask for it; the plan on `main` gains Q21 and Q22 through the routine queue.
+- The board is updated with every change (local file `.scratch/plan-board-2/index.html`, its check in `.scratch/plan-board-2/check/check.cjs`).
 
 `OWNER-ANSWERS-2026-12-22.md` holds the other answers of 22 December in the owner's words.
 
@@ -52,7 +60,7 @@ Each asked once, with its context: the registration, the message to the site and
 
 ## Usage
 
-At 10:17 UTC: the 5-hour window at 35%, the week at 70%, with its reset on 26 December 2026 at 09:00 UTC. Every session stops at 80%; the rest belongs to the lead's answers to the owner and to merges. Stop values of the plan: 70% on the evening of 31 December, 75% on 8 January, 40% on 22 January, 5% or lower at the first hour of the jam.
+At 15:30 UTC: the 5-hour window at 8%, the week at 74%, with its reset on 26 December 2026 at 09:00 UTC. The owner lifted the weekly limit that day; at 100% the account refuses further calls, and every session stops until the reset. Stop values of the plan: 70% on the evening of 31 December, 75% on 8 January, 40% on 22 January, 5% or lower at the first hour of the jam.
 
 ## Next for the lead
 
