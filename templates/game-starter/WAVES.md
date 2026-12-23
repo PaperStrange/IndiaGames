@@ -2,7 +2,7 @@
 
 Kept by `producer`. The lead writes the "Result" line when a wave ends, and the morning record when the usage reading allows no launch. The wave rules, the tiers and the usage budget are in `docs/ggj-2027/SWARM.md`. An unknown field stays visibly unknown.
 
-- Start of the clock (date and time, UTC):
+- Start of the clock (date and time, UTC; at the jam: the site's first hour):
 - Time budget in hours (48 for a jam):
 - Weekly stop value, from the owner, for the weekly figure of the lead's model:
 - Weekly stop value, from the owner, for the weekly figure of all models:
