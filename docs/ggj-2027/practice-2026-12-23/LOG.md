@@ -20,8 +20,9 @@ The readings hold the work of every session of the account. The 5-hour window wa
 | Reader on both prepared looks, ten-second clip | 04:08 | 04:11 | 3 | lead | | |
 | Look direction | 04:12 | 04:13:19 | 1.3 | `art-director` on `sonnet` (141,713) | 41% | 60% |
 | Wave card | 04:13:27 | 04:14:55 | 1.5 | `producer` on `sonnet` (95,124) | | |
+| Wave, row 1: figures and look | 04:15 | 04:31 | 16, of these 9 lost to look runs of 3 minutes each and one failure | `game-artist` on `sonnet` (199,380) | 46% | 61% |
 
-Each named role started by name so far: `game-designer`, `game-master`, `gameplay-engineer`, `art-director`, `producer`.
+Each named role started by name so far: `game-designer`, `game-master`, `gameplay-engineer`, `art-director`, `producer`, `game-artist`, `audio-designer`.
 
 ## Gate 4, a placeholder
 

@@ -72,14 +72,14 @@ Look `slant`, standby `plain`. A placeholder pick of the practice lead; the owne
 | title, result | yellow, white stripes with a 4 px black edge, slanted | |
 | pause | frozen round under black 60 %, yellow board | |
 
-In `grounds.play`, draw a full-field rectangle first and recolour it each frame. It gets no warning flag: import `TUNING`, `t = (roundSeconds - secondsLeft) % 20`, warning for t in 6 to 8 and 18 to 20. No stripes in play.
+In `grounds.play`, draw a full-field rectangle first and recolour it each frame. It gets no warning flag: import `TUNING`, `t = (roundSeconds - secondsLeft) % 20`, warning for t in 6 to 8 and 18 to 20. The last count of a round, with `secondsLeft` at 0, keeps duskSky. No stripes in play.
 
 **Drawn with care, two:** the two figures with apron and mask, and the hanging sock. All else is flat. Slabs keep their angles; far half height 80 becomes 48.
 
 - Player 1 is a disc 76 across; player 2 a tall leaning diamond 46 x 98. Black outline, white inside, within 100 x 100.
 - **Apron adds below the middle, mask adds above it**, each at least 16 px beyond the body.
-- Player 1 apron: a flared skirt, corners (24,66) (76,66) (96,98) (4,98). Player 2 apron: a flat sash across the middle, x 8 to 92, y 52 to 68.
-- Player 1 mask: one tail up to the right, tip near (99,4), and the white band 48 x 12. Player 2 mask: one tail up to the left, tip near (6,4), and a white band 30 x 10 edged black.
+- Player 1 apron: a flared skirt, corners (24,66) (76,66) (96,97) (4,97). Player 2 apron: a flat sash across the middle, x 8 to 92, y 52 to 68.
+- Player 1 mask: one tail up to the right, tip near (99,4), and a white band 48 x 12 edged black 4 px; the outline of the disc is 8 px. Player 2 mask: one tail up to the left, tip near (6,4), and a white band 30 x 10 edged black.
 - Sock: scale 1.6 (40 x 50 with edge; carried 24 x 30), black with white edge, a rounded heel and toe and two white cuff stripes of 4 px. No third ink.
 - Whose sock: the side of the fence, which is the yard it scores for. `src/rules.js` keeps socks by yard and not by who hung them; ask for nothing more.
 
