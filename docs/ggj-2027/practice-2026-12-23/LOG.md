@@ -33,7 +33,8 @@ The readings hold the work of every session of the account. The 5-hour window wa
 | Night item 3, the two seats; full check: passed | 15:49 | 15:56 | 7.2, of these 5.4 the check | `gameplay-engineer`, build tier (82,586) | 34% | 77% |
 | Package: words and statement of AI use | 15:57 | 15:59 | 1.4 | `writer-localizer`, build tier (88,996) | 42% | 78% |
 | Package: independent review of `cb8d0bb`: not ready, two findings that block | 15:59 | 16:02 | 3.5 | `independent-reviewer` (147,518) | 44% | 78% |
-| Package: repair of the finger held into a pause, texts and tests; full check: passed | 16:03 | 16:08 | 5, of these 3.8 the check | lead | | |
+| Package: repair of the finger held into a pause, texts and tests; full check: passed | 16:03 | 16:08 | 5, of these 3.8 the check | lead | 46% | 79% |
+| Package: review of the repair, `fc6ec47`: ready | 16:08 | 16:09 | 1.1 | `independent-reviewer`, resumed | 47% | 79% |
 
 Each named role started by name so far: `game-designer`, `game-master`, `gameplay-engineer`, `art-director`, `producer`, `game-artist`, `audio-designer`, `playtester`, `writer-localizer`, `independent-reviewer`.
 

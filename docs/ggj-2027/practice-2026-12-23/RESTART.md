@@ -31,7 +31,7 @@ For a reader who has nothing else. Evidence class of everything here: automated 
 
 ## Next steps, in this order
 
-1. `/jam-ship` as far as an export under `.scratch/` and `scripts/package-submission.sh`: words by `writer-localizer`, review by `independent-reviewer`, package by `release-integrator`. Nothing is published.
+1. The package, by `release-integrator`: `scripts/package-submission.sh ./lovely-neighbours lovely-neighbours .scratch/submission-kit`, then the captures and the filled sheet. The words (`SUBMISSION.md`, `AI-STATEMENT.md`) are written, and `independent-reviewer` read `fc6ec47` as ready. Nothing is published.
 2. The unzipped file played from its file address by real keys. A fresh clone that passes the full check.
 3. The table of minutes and readings in `LOG.md` and `lovely-neighbours/FINDINGS.md` go to the lead. Both are kept current after each step.
 
