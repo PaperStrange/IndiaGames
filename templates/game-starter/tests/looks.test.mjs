@@ -25,8 +25,10 @@ test('a look with a missing part or an unknown ink stops at the start and names 
   for (const role of TEXT_ROLES) {
     assert.throws(() => checkLook({ ...look, texts: without(look.texts, role) }), new RegExp(`texts\\.${role} is missing`));
   }
-  const unplated = { ...look.texts, chosen: without(look.texts.chosen, 'plate') };
-  assert.throws(() => checkLook({ ...look, texts: unplated }), /texts\.chosen\.plate names/);
+  for (const role of ['gain', 'loss', 'chosen', 'other']) {
+    const texts = { ...look.texts, [role]: without(look.texts[role], 'plate') };
+    assert.throws(() => checkLook({ ...look, texts }), new RegExp(`texts\\.${role}\\.plate names`));
+  }
   assert.throws(() => checkLook({ ...look, inks: { ...look.inks, extra: '#FFF' } }), /inks\.extra is "#FFF"/);
   assert.throws(() => checkLook({ ...look, players: [look.players[0]] }), /players\[1\]\.normal is missing/);
   assert.throws(() => checkLook({ ...look, grounds: without(look.grounds, 'over') }), /grounds\.over is missing/);

@@ -1,8 +1,7 @@
 // 用真实的按键玩游戏，由各个浏览器检查共同使用。
 import assert from 'node:assert/strict';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
-import { TUNING } from '../src/tuning.js';
-import { ACT_COOLDOWN_SECONDS, BOTS, OPENING_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
+import { ACT_COOLDOWN_SECONDS, BOTS, LONGEST_ROUND_SECONDS, OPENING_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
 
 // 提供两个玩家的 mode 时检查它，否则检查提供的那一个
 export const CHECKED_MODE = OFFERED_MODES.toSorted((first, second) => MODE_PLAYER_COUNTS[second] - MODE_PLAYER_COUNTS[first])[0];
@@ -53,6 +52,10 @@ const LONGEST_ACT_WAIT_SECONDS = Math.max(OPENING_SECONDS, ACT_COOLDOWN_SECONDS)
 export const stepUntilAllCanAct = ({ stepUntil }) =>
   stepUntil('every player can act', Math.ceil(LONGEST_ACT_WAIT_SECONDS + 0.1), () => window.describeRound().players.every(({ canAct }) => canAct));
 
+// 一步一步前进，直到这一局的结算画面出现，没有人操作。label 是错误信息里这一局的名称
+export const stepToResult = ({ stepUntil }, label = 'a round without input') =>
+  stepUntil(`${label}: the result screen shows`, LONGEST_ROUND_SECONDS, () => window.game.scene.isActive('over'));
+
 // bot 的决定要按住的方向键
 export function directionKeys(keys, { x, y }) {
   const codes = [];
@@ -67,7 +70,7 @@ export async function playToEnd(page, step) {
   const acts = CHECKED_KEYS.map(() => 0);
   let roundSteps = 0;
   while (!(await isSceneActive(page, 'over'))) {
-    assert.ok(roundSteps <= (TUNING.roundSeconds + 2) * 60, 'the round ends within its time');
+    assert.ok(roundSteps <= LONGEST_ROUND_SECONDS * 60, `the result screen shows within ${LONGEST_ROUND_SECONDS} seconds of the game`);
     const round = await readRound(page);
     const wanted = new Set();
     for (const [index, keys] of CHECKED_KEYS.entries()) {

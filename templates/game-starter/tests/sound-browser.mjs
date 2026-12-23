@@ -9,7 +9,7 @@ import { LOOKS } from '../src/looks/index.js';
 import { TUNING } from '../src/tuning.js';
 import { FIELD_TEXTURES, LOUD_SOUNDS, PLAYER_SOUNDS } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
-import { startRound } from './play.mjs';
+import { startRound, stepToResult } from './play.mjs';
 
 const LOUD_ABOVE_MUSIC_DECIBELS = 6;
 const LARGEST_PLAYER_DIFFERENCE_DECIBELS = 3;
@@ -137,7 +137,7 @@ async function checkLongNames(context, url) {
       };
       await checkScreen('title');
       await startRound(page, stepper);
-      await stepper.stepUntil('the result screen shows', TUNING.roundSeconds + 1, () => window.game.scene.isActive('over'));
+      await stepToResult(stepper);
       await checkScreen('over');
       await page.close();
     }
@@ -182,7 +182,7 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
     over: async () => {
       await page.keyboard.press('KeyP');
       await waitForScene('play');
-      await stepUntil('the result screen shows', TUNING.roundSeconds + 1, () => window.game.scene.isActive('over'));
+      await stepToResult(stepper);
     },
   };
   let level = 10;
