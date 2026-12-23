@@ -217,19 +217,22 @@ async function recordClip(gameFolder, buildFolder, clipPath, options) {
 }
 
 // 在 page.goto 之前调用。游戏的 AudioNode 连接到扬声器的时候，同一个声音也送进 window.roundSound 的 stream。
-// 录音使用自己的 AudioContext，因为录像从标题画面开始，那时游戏的 AudioContext 还没有运行
+// 录音使用自己的 AudioContext，因为录像从标题画面开始，那时游戏的 AudioContext 还没有运行。
+// gameSound 的 gain 在 mark 结束之前是 0：标题画面可以有音乐，录音文件里的第一个声音仍然是 mark
 const collectSound = (page) =>
   page.addInitScript(() => {
     const connect = AudioNode.prototype.connect;
     const context = new AudioContext();
     const output = context.createMediaStreamDestination();
-    window.roundSound = { context, output, stream: output.stream };
+    const gameSound = new GainNode(context, { gain: 0 });
+    connect.call(gameSound, output);
+    window.roundSound = { context, output, gameSound, stream: output.stream };
     AudioNode.prototype.connect = function connectAndCollect(target, ...channels) {
       const connected = connect.call(this, target, ...channels);
       if (this.context instanceof AudioContext && target === this.context.destination) {
         const branch = this.context.createMediaStreamDestination();
         connect.call(this, branch);
-        connect.call(context.createMediaStreamSource(branch.stream), output);
+        connect.call(context.createMediaStreamSource(branch.stream), gameSound);
       }
       return connected;
     };
@@ -249,24 +252,32 @@ const startSoundRecording = (page) =>
   });
 
 // 画面与声音是两个文件。画面从黑色变成白色的同一刻开始一个音（mark），它在两个文件里标出同一个时间，写 MP4 时按照它让两者同步。
-// 标题画面自己可以是白色或者黑色，从黑色到白色的变化只来自 mark。这个音只送进录音。返回变成白色的那一刻（Date.now()）
-const makeMark = (page) =>
-  page.evaluate(async (markMilliseconds) => {
-    const { context, output } = window.roundSound;
-    const wait = () => new Promise((resolve) => setTimeout(resolve, markMilliseconds));
+// 录像开始之前先用黑色盖住页面，直到 mark：这段时间里标题画面怎样变化，录像里都看不见。等两帧，黑色已经画出来
+const coverPage = (page) =>
+  page.evaluate(async () => {
     const picture = document.createElement('div');
     picture.style.cssText = 'position:fixed;inset:0;background:#000;z-index:2147483647';
+    document.body.append(picture);
+    window.markPicture = picture;
+    await new Promise(requestAnimationFrame);
+    await new Promise(requestAnimationFrame);
+  });
+
+// 这个音只送进录音。mark 结束时去掉盖住页面的颜色，并且开始收录游戏的声音。返回变成白色的那一刻（Date.now()）
+const makeMark = (page) =>
+  page.evaluate(async (markMilliseconds) => {
+    const { context, output, gameSound } = window.roundSound;
+    const picture = window.markPicture;
     const tone = new OscillatorNode(context, { frequency: 1000 });
     tone.connect(output);
-    document.body.append(picture);
-    await wait();
     await new Promise(requestAnimationFrame);
     picture.style.background = '#fff';
     tone.start();
     tone.stop(context.currentTime + markMilliseconds / 1000);
     const whiteStart = Date.now();
-    await wait();
+    await new Promise((resolve) => setTimeout(resolve, markMilliseconds));
     picture.remove();
+    gameSound.gain.value = 1;
     return whiteStart;
   }, MARK_MILLISECONDS);
 
@@ -325,6 +336,7 @@ async function recordRound(gameFolder, buildFolder, roundPath, options) {
   await collectSound(page);
   await openTitle(page, server, options.locale);
 
+  await coverPage(page);
   await startSoundRecording(page);
   await page.screencast.start({ path: picturePath, size: VIEWPORT, quality: 100 });
   await page.waitForTimeout(MARK_LEAD_MILLISECONDS);

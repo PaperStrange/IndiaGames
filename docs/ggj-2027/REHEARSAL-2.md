@@ -98,7 +98,7 @@ Seven practice themes remain: *Echo · Thaw · Threshold · Too Many · Unfold �
 - [ ] Both looks pass the look reader, or the day runs in plain shapes.
 - [ ] The sample for two players is on the laptop as one file, and so is Same Potato, in its build without the log.
 - [ ] The owner has one message with the owner's moments of the day.
-- [ ] The 5-hour window of 2 January opens five hours before the wave. On the evening of 31 December, once the owner has given the hour of the pair, the lead schedules one small call for that moment.
+- [ ] The 5-hour window of 2 January opens five hours before the wave. On the evening of 31 December the lead schedules one small call for that moment, counted from the hour of the pair, which is 17:00 when the owner names no other.
 
 **1 January.** Every session rests and no scheduled task runs, so that the 5-hour window is free when the clock starts. The starter, the sheets and the readings below stay unchanged until the pair has played.
 

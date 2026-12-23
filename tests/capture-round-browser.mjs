@@ -23,16 +23,37 @@ const WHITE_BRIGHTNESS = 225;
 // 录像的第一秒是静止的标题画面，平均亮度的变化不超过这个数值
 const LARGEST_TITLE_CHANGE = 20;
 
-// 在 build 的页面里运行：标题画面显示的时候盖上一层接近白色的颜色，一局开始时去掉它
+// 在 build 的页面里运行：标题画面先是黑色，1.6 秒之后一下子接近白色，并且每 0.7 秒发出一个短音，一局开始时停止。
+// 它自己的变化与声音都和 script 的 mark 相似，录像仍然要让画面与声音同步
 function showLightTitle() {
+  const DARK_MILLISECONDS = 1600;
+  const SOUND_EVERY_MILLISECONDS = 700;
+  const SOUND_SECONDS = 0.1;
   const light = document.createElement('div');
-  light.style.cssText = 'position:fixed;inset:0;background:#fffaf0;z-index:1000;pointer-events:none';
-  const timer = setInterval(() => {
+  light.style.cssText = 'position:fixed;inset:0;background:#000;z-index:1000;pointer-events:none';
+  const context = new AudioContext();
+  const playSound = () => {
+    // 还没有运行的 AudioContext 会把所有的音留到开始运行的那一刻
+    if (context.state !== 'running') {
+      context.resume();
+      return;
+    }
+    const tone = new OscillatorNode(context, { frequency: 700 });
+    tone.connect(context.destination);
+    tone.start();
+    tone.stop(context.currentTime + SOUND_SECONDS);
+  };
+  const soundTimer = setInterval(playSound, SOUND_EVERY_MILLISECONDS);
+  const sceneTimer = setInterval(() => {
     const scenes = window.game?.scene;
-    if (scenes?.isActive('title')) document.body.append(light);
+    if (scenes?.isActive('title') && !light.isConnected) {
+      document.body.append(light);
+      setTimeout(() => { light.style.background = '#fffaf0'; }, DARK_MILLISECONDS);
+    }
     if (!scenes?.isActive('play')) return;
     light.remove();
-    clearInterval(timer);
+    clearInterval(sceneTimer);
+    clearInterval(soundTimer);
   }, 20);
 }
 
@@ -78,7 +99,7 @@ const picturesPerSecond = Number(pictureCount) / roundSeconds;
 assert.ok(picturesPerSecond >= LEAST_PICTURES_PER_SECOND, `${picturesPerSecond.toFixed(1)} different pictures each second`);
 passed(`${picturesPerSecond.toFixed(1)} different pictures each second of the round`);
 
-// 画面与声音是否同步，在标题画面接近白色的 build 上检查：它的亮度与 script 的白色 mark 几乎相同
+// 画面与声音是否同步，在标题画面从黑色变成接近白色并且有声音的 build 上检查：它与 script 的 mark 最相似
 const lightBuildFolder = join(outputFolder, 'light-title-build');
 cpSync(buildFolder, lightBuildFolder, { recursive: true });
 appendFileSync(join(lightBuildFolder, 'index.html'), `<script>(${showLightTitle})()</script>\n`);
@@ -109,7 +130,7 @@ const toneTimes = readMeasures('amovie=marks.mp4,silencedetect=noise=-40dB:durat
 assert.ok(whiteTimes.length >= 5, `the recording shows ${whiteTimes.length} white pictures`);
 const gaps = whiteTimes.map((whiteTime) => toneTimes.map((toneTime) => toneTime - whiteTime).toSorted((first, second) => Math.abs(first) - Math.abs(second))[0]);
 assert.ok(gaps.every((gap) => Math.abs(gap) <= LARGEST_GAP_SECONDS), `each tone comes with its white picture: ${gaps.map((gap) => gap.toFixed(3)).join(', ')}`);
-passed(`sound and picture are in step behind a light title: ${gaps.length} tones come ${Math.min(...gaps).toFixed(3)} to ${Math.max(...gaps).toFixed(3)} s after their white picture`);
+passed(`sound and picture are in step behind a title that turns light and has sound, ${gaps.length} tones come ${Math.min(...gaps).toFixed(3)} to ${Math.max(...gaps).toFixed(3)} s after their white picture`);
 
 const bytesBefore = readFileSync(roundPath);
 const again = run(buildFolder, roundPath);
