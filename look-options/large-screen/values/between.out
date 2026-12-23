@@ -1,0 +1,9 @@
+plain usual: mean luminance 0.719 and 0.505, contrast 1.38 | 1.35 | 1.33
+plain cooling: mean luminance 0.248 and 0.256, contrast 1.03 | 1.02 | 1.02
+plain acting: mean luminance 0.850 and 0.791, contrast 1.07 | 1.07 | 1.06
+slant usual: mean luminance 0.349 and 0.417, contrast 1.17 | 1.15 | 1.14
+slant cooling: mean luminance 0.476 and 0.289, contrast 1.55 | 1.48 | 1.43
+slant acting: mean luminance 0.649 and 0.398, contrast 1.56 | 1.50 | 1.46
+house-lights usual: mean luminance 0.521 and 0.808, contrast 1.50 | 1.46 | 1.43
+house-lights cooling: mean luminance 0.371 and 0.591, contrast 1.52 | 1.47 | 1.42
+house-lights acting: mean luminance 0.743 and 0.826, contrast 1.10 | 1.10 | 1.09

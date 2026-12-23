@@ -1,0 +1,138 @@
+plain: 0, 5%, 10%
+  text title: yellow on night                   13.29  7.43  5.35
+  text main: cream on night                     16.87  9.30  6.62
+  text quiet: grey on night                      7.36  4.32  3.25
+  text gain: yellow on night                    13.29  7.43  5.35
+  text loss: paleRed on night                    7.86  4.58  3.43
+  text chosen: night on yellow                  13.29  7.43  5.35
+  text other: cream on slate                    12.41  7.83  5.87
+  night / grey                                   7.36  4.32  3.25
+  night / cream                                 16.87  9.30  6.62
+  night / yellow                                13.29  7.43  5.35
+  night / paleYellow                            17.07  9.40  6.69
+  night / green                                  9.55  5.47  4.03
+  night / paleGreen                             16.89  9.31  6.63
+  night / blue                                  12.49  7.01  5.07
+  night / violet                                 4.65  2.91  2.29
+  night / red                                    5.30  3.25  2.52
+  night / paleRed                                7.86  4.58  3.43
+  slate / grey                                   5.41  3.64  2.88
+  slate / cream                                 12.41  7.83  5.87
+  slate / yellow                                 9.78  6.25  4.75
+  slate / paleYellow                            12.56  7.91  5.93
+  slate / green                                  7.03  4.61  3.57
+  slate / paleGreen                             12.43  7.84  5.88
+  slate / blue                                   9.19  5.90  4.49
+  slate / violet                                 3.42  2.45  2.03
+  slate / red                                    3.90  2.73  2.24
+  slate / paleRed                                5.78  3.86  3.04
+  grey / black                                   8.06  4.53  3.35
+  cream / violet                                 3.63  3.20  2.89
+  cream / red                                    3.19  2.86  2.63
+  cream / black                                 18.48  9.74  6.83
+  yellow / violet                                2.86  2.56  2.34
+  yellow / red                                   2.51  2.29  2.12
+  yellow / black                                14.56  7.78  5.52
+  paleYellow / violet                            3.67  3.23  2.92
+  paleYellow / red                               3.22  2.90  2.65
+  paleYellow / black                            18.70  9.85  6.90
+  green / black                                 10.46  5.73  4.15
+  paleGreen / violet                             3.64  3.20  2.89
+  paleGreen / red                                3.19  2.87  2.63
+  paleGreen / black                             18.51  9.75  6.84
+  blue / violet                                  2.69  2.41  2.21
+  blue / black                                  13.68  7.34  5.23
+  violet / black                                 5.09  3.05  2.36
+  red / black                                    5.80  3.40  2.60
+  paleRed / black                                8.61  4.80  3.54
+  night at alpha 0.5 on night                    1.00  1.00  1.00
+  night at alpha 0.65 on night                   1.00  1.00  1.00
+  night at alpha 0.75 on night                   1.00  1.00  1.00
+  slate at alpha 0.5 on night                    1.14  1.07  1.05
+  slate at alpha 0.65 on night                   1.19  1.10  1.07
+  slate at alpha 0.75 on night                   1.24  1.13  1.08
+  grey at alpha 0.5 on night                     2.70  1.89  1.60
+  grey at alpha 0.65 on night                    3.72  2.42  1.96
+  grey at alpha 0.75 on night                    4.61  2.89  2.28
+  cream at alpha 0.5 on night                    4.84  3.01  2.36
+  cream at alpha 0.65 on night                   7.46  4.38  3.29
+  cream at alpha 0.75 on night                   9.70  5.55  4.08
+  yellow at alpha 0.5 on night                   4.02  2.58  2.07
+  yellow at alpha 0.65 on night                  6.04  3.63  2.78
+  yellow at alpha 0.75 on night                  7.80  4.55  3.40
+  paleYellow at alpha 0.5 on night               4.87  3.02  2.37
+  paleYellow at alpha 0.65 on night              7.51  4.40  3.30
+  paleYellow at alpha 0.75 on night              9.77  5.59  4.10
+  green at alpha 0.5 on night                    3.17  2.13  1.77
+  green at alpha 0.65 on night                   4.58  2.87  2.27
+  green at alpha 0.75 on night                   5.78  3.50  2.69
+  paleGreen at alpha 0.5 on night                4.83  3.00  2.36
+  paleGreen at alpha 0.65 on night               7.46  4.38  3.29
+  paleGreen at alpha 0.75 on night               9.72  5.56  4.09
+  blue at alpha 0.5 on night                     3.84  2.49  2.01
+  blue at alpha 0.65 on night                    5.74  3.48  2.68
+  blue at alpha 0.75 on night                    7.34  4.31  3.24
+  violet at alpha 0.5 on night                   2.01  1.53  1.36
+  violet at alpha 0.65 on night                  2.61  1.84  1.57
+  violet at alpha 0.75 on night                  3.12  2.11  1.75
+  red at alpha 0.5 on night                      2.11  1.58  1.39
+  red at alpha 0.65 on night                     2.81  1.95  1.64
+  red at alpha 0.75 on night                     3.41  2.26  1.85
+  paleRed at alpha 0.5 on night                  2.75  1.92  1.62
+  paleRed at alpha 0.65 on night                 3.90  2.51  2.02
+  paleRed at alpha 0.75 on night                 4.85  3.01  2.36
+  black at alpha 0.5 on night                    1.05  1.02  1.02
+  black at alpha 0.65 on night                   1.06  1.03  1.02
+  black at alpha 0.75 on night                   1.07  1.04  1.02
+slant: 0, 5%, 10%
+  text title: white on black                    19.56 10.61  7.48
+  text main: white on black                     19.56 10.61  7.48
+  text quiet: black on yellow                   13.49  7.47  5.36
+  text gain: black on white                     19.56 10.61  7.48
+  text loss: white on black                     19.56 10.61  7.48
+  text chosen: white on black                   19.56 10.61  7.48
+  text other: black on white                    19.56 10.61  7.48
+  yellow / black                                13.49  7.47  5.36
+  amber / black                                 12.18  6.79  4.91
+  black / white                                 19.56 10.61  7.48
+  yellow at alpha 0.5 on yellow                  1.00  1.00  1.00
+  yellow at alpha 0.65 on yellow                 1.00  1.00  1.00
+  yellow at alpha 0.75 on yellow                 1.00  1.00  1.00
+  amber at alpha 0.5 on yellow                   1.05  1.05  1.04
+  amber at alpha 0.65 on yellow                  1.07  1.07  1.06
+  amber at alpha 0.75 on yellow                  1.08  1.07  1.07
+  black at alpha 0.5 on yellow                   3.37  2.92  2.62
+  black at alpha 0.65 on yellow                  5.38  4.19  3.51
+  black at alpha 0.75 on yellow                  7.32  5.20  4.14
+  white at alpha 0.5 on yellow                   1.19  1.18  1.17
+  white at alpha 0.65 on yellow                  1.26  1.24  1.23
+  white at alpha 0.75 on yellow                  1.31  1.29  1.27
+house-lights: 0, 5%, 10%
+  text title: cream on navy                     15.03  8.74  6.34
+  text main: cream on navy                      15.03  8.74  6.34
+  text quiet: cream on navy                     15.03  8.74  6.34
+  text gain: cream on navy                      15.03  8.74  6.34
+  text loss: navy on cream                      15.03  8.74  6.34
+  text chosen: navy on cream                    15.03  8.74  6.34
+  text other: cream on grey                      7.45  5.60  4.57
+  navy / coral                                   6.65  4.11  3.15
+  navy / mint                                   13.94  8.14  5.93
+  navy / cream                                  15.03  8.74  6.34
+  coral / grey                                   3.30  2.64  2.27
+  mint / grey                                    6.92  5.22  4.28
+  cream / grey                                   7.45  5.60  4.57
+  navy at alpha 0.5 on navy                      1.00  1.00  1.00
+  navy at alpha 0.65 on navy                     1.00  1.00  1.00
+  navy at alpha 0.75 on navy                     1.00  1.00  1.00
+  coral at alpha 0.5 on navy                     2.54  1.85  1.59
+  coral at alpha 0.65 on navy                    3.44  2.35  1.93
+  coral at alpha 0.75 on navy                    4.21  2.77  2.22
+  mint at alpha 0.5 on navy                      4.43  2.89  2.31
+  mint at alpha 0.65 on navy                     6.51  4.04  3.10
+  mint at alpha 0.75 on navy                     8.28  5.02  3.77
+  cream at alpha 0.5 on navy                     4.63  3.00  2.38
+  cream at alpha 0.65 on navy                    6.93  4.27  3.26
+  cream at alpha 0.75 on navy                    8.88  5.35  4.00
+  grey at alpha 0.5 on navy                      1.38  1.21  1.15
+  grey at alpha 0.65 on navy                     1.54  1.30  1.21
+  grey at alpha 0.75 on navy                     1.67  1.37  1.25
