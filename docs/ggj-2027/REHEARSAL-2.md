@@ -13,11 +13,11 @@ This file is a plan, and its thresholds are hypotheses until people play. The st
 
 ## Questions for the owner
 
-One line answers all of them, for example `T17 Z V123 G2 B1`.
+One line answers all of them, for example `T17 V123 G2 B1`.
 
 | Code | Question | Answers | In force without an answer |
 |---|---|---|---|
-| T | At what hour does the pair sit down, and in which language do they play? | **T** and the hour, then **E** English, **Z** Simplified Chinese or **J** Japanese | 17:00; the language is named on the day |
+| T | At what hour does the pair sit down? They play in English (the owner, 23 December 2026: "Use English for the pair on Jan 2"). | **T** and the hour | 17:00 |
 | V | Who has said yes? | **V** and the numbers of the visitors, for example `V12` while visitor 3 is missing | nobody yet |
 | G | Do you play a round with a fourth person at hour 7, before the pair comes, as card G-12 of `docs/knowledge/game-design.md` asks? Visitor 4 of `people.md` can be that person and leaves before the pair arrives. | **G1** yes, **G2** no | G2 |
 | B | What stands on the table? | **B1** laptop, **B2** laptop and a USB keyboard, **B3** both and two gamepads | B1 |
@@ -86,7 +86,7 @@ Seven practice themes remain: *Echo · Thaw · Threshold · Too Many · Unfold �
 - [ ] A quiet room with one table and two chairs side by side, and a place for the owner behind the players, out of their sight.
 - [ ] A phone or camera with free storage on a stand, tried for ten seconds (`filming.md`).
 - [ ] The session sheet is printed on both sides of one A4 page. Two cards and three pens lie ready.
-- [ ] The spoken lines of the session sheet have been read aloud once in the pair's language, A1 to I without N1 to N3, with a stopwatch: ______ minutes. The plan of the 45 minutes holds up to five; above five, the second game leaves.
+- [ ] The spoken lines of the session sheet have been read aloud once in English, A1 to I without N1 to N3, with a stopwatch: ______ minutes. The plan of the 45 minutes holds up to five; above five, the second game leaves.
 - [ ] Laptop charged, charger at the table, updates done, sleep and notifications switched off.
 - [ ] The seven slips are in the bowl.
 
