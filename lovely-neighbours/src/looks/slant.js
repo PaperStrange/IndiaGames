@@ -1,17 +1,21 @@
 // Slant：游戏像一个会还手的菜单。每个玩家是一条长板的尖端，长板从他自己那一侧伸出来，角度固定。
-// 长板、条纹与文字都倾斜。玩家靠近彼此时，他们身后出现一个有尖角的白色爆发图形。
-// 写法的说明在 src/look.js，这个 look 的来历在 docs/jam-readiness-2026-12-22/LOOK.md（编号 7）。
+// 长板、条纹与文字都倾斜。爆发图形只在夜晚两个玩家进了同一个院子、彼此靠近时出现在他们身后。
+// 写法的说明在 src/look.js，画面的方向在 DESIGN.md 的 Look direction。
 //
-// 白色与黄色的对比度只有 1.45，所以背景里的白色形状与两个玩家都带黑边。
-// 文字都有自己的底板，白色的底板没有边，看得清的是它上面的黑字。
-// 场地上的小对象是黑色的，它们的 edge 是白色，经过黑色的长板时靠这一圈看出来。
+// 整个场地的底色随时间换：白天黄色，黄昏与黎明的预告是橙红色，夜晚是蓝灰色。橙红色与蓝灰色上不写白字。
+// 文字都有自己的底板。场地上的小对象是黑色的，它们的 edge 是白色，经过黑色的长板时靠这一圈看出来。
 import { prefersReducedMotion } from '../motion.js';
+import { TUNING } from '../tuning.js';
 
 const SIZE = 100;
 const CENTRE = SIZE / 2;
 const DISC_RADIUS = 38;
 const DIAMOND_HALF_WIDTH = 23;
 const DIAMOND_HALF_HEIGHT = 49;
+// 黑边的宽度，单位是 world 像素。玩家 1 站在栅栏边时，两条黑色长板在它的两侧，它靠 DISC_EDGE_WIDTH 与 SHAPE_EDGE_WIDTH 看得出
+const DISC_EDGE_WIDTH = 8;
+const SHAPE_EDGE_WIDTH = 6;
+const BAND_EDGE_WIDTH = 4;
 
 // 每个玩家的长板。side 是它伸向的一侧：-1 是左边，1 是右边。angle 是弧度。
 // layers 从外到内排列：inset 是这一层的长边向里缩进的 world 像素，start 是它从离尖端多远的地方开始。
@@ -29,7 +33,7 @@ const SLABS = [
 ];
 const SLAB_LENGTH = 1520;
 const SLAB_TIP_HALF_HEIGHT = 30;
-const SLAB_FAR_HALF_HEIGHT = 80;
+const SLAB_FAR_HALF_HEIGHT = 48;
 const NOTCH_COUNT = 5;
 
 const BURST_TIPS = 13;
@@ -48,7 +52,17 @@ const SLIDE_MILLISECONDS = 280;
 const TITLE_SLAB_START = 760;
 const TITLE_SLAB_END = 120;
 
+const CYCLE_SECONDS = TUNING.daySeconds + TUNING.nightSeconds;
+
 // ---- 玩家的图形，画在 2D canvas 上 ----
+
+function fillPolygon(context, ink, corners) {
+  context.fillStyle = ink;
+  context.beginPath();
+  corners.forEach(([x, y], index) => (index === 0 ? context.moveTo(x, y) : context.lineTo(x, y)));
+  context.closePath();
+  context.fill();
+}
 
 function fillDisc(context, ink, radius) {
   context.fillStyle = ink;
@@ -60,42 +74,37 @@ function fillDisc(context, ink, radius) {
 // scale 是菱形相对于完整大小的比例。菱形的倾斜角度与玩家 2 的长板相同
 function fillDiamond(context, ink, scale) {
   const { angle } = SLABS[1];
-  const turn = (x, y) => [CENTRE + x * Math.cos(angle) - y * Math.sin(angle), CENTRE + x * Math.sin(angle) + y * Math.cos(angle)];
+  const turn = ([x, y]) => [CENTRE + x * Math.cos(angle) - y * Math.sin(angle), CENTRE + x * Math.sin(angle) + y * Math.cos(angle)];
   const halfWidth = DIAMOND_HALF_WIDTH * scale;
   const halfHeight = DIAMOND_HALF_HEIGHT * scale;
-  context.fillStyle = ink;
-  context.beginPath();
-  context.moveTo(...turn(0, -halfHeight));
-  context.lineTo(...turn(halfWidth, 0));
-  context.lineTo(...turn(0, halfHeight));
-  context.lineTo(...turn(-halfWidth, 0));
-  context.closePath();
-  context.fill();
+  fillPolygon(context, ink, [[0, -halfHeight], [halfWidth, 0], [0, halfHeight], [-halfWidth, 0]].map(turn));
 }
 
-// 一个有黑边的白色多边形，围裙的下摆、带子与面罩的尾巴都用它。corners 是白色部分的角
+// 一个有黑边的白色多边形，围裙与面罩的尾巴都用它。黑边沿着 corners 画，一半在里面，一半在外面
 function fillEdged(context, inks, corners) {
-  context.beginPath();
-  corners.forEach(([x, y], index) => (index === 0 ? context.moveTo(x, y) : context.lineTo(x, y)));
-  context.closePath();
+  fillPolygon(context, inks.white, corners);
   context.lineJoin = 'round';
-  context.lineWidth = 8;
+  context.lineWidth = SHAPE_EDGE_WIDTH;
   context.strokeStyle = inks.black;
   context.stroke();
+}
+
+// 面罩的白色带子，黑边全部在白色的外面，白色部分正好是 width × height
+function fillBand(context, inks, x, y, width, height) {
+  context.fillStyle = inks.black;
+  context.fillRect(x - BAND_EDGE_WIDTH, y - BAND_EDGE_WIDTH, width + BAND_EDGE_WIDTH * 2, height + BAND_EDGE_WIDTH * 2);
   context.fillStyle = inks.white;
-  context.fill();
+  context.fillRect(x, y, width, height);
 }
 
 const drawDisc = (context, inks) => {
   fillDisc(context, inks.black, DISC_RADIUS);
-  fillDisc(context, inks.white, DISC_RADIUS - 3);
-  fillDisc(context, inks.black, DISC_RADIUS - 10);
+  fillDisc(context, inks.white, DISC_RADIUS - DISC_EDGE_WIDTH);
 };
 
 const drawDiamond = (context, inks) => {
   fillDiamond(context, inks.black, 1);
   fillDiamond(context, inks.white, 0.72);
-  fillDiamond(context, inks.black, 0.3);
 };
 
 // ---- 背景，由 Phaser Graphics 绘制 ----
@@ -104,9 +113,12 @@ function fillShape(graphics, ink, corners) {
   graphics.fillStyle(ink).fillPoints(corners.map(([x, y]) => ({ x, y })), true);
 }
 
+// 标题与结算画面的两条白色斜条纹，上下各有一条黑边
 function drawStripes(graphics, inks) {
-  fillShape(graphics, inks.amber, [[0, 256], [1280, 148], [1280, 192], [0, 312]]);
-  fillShape(graphics, inks.amber, [[0, 660], [1280, 428], [1280, 504], [0, 732]]);
+  for (const [leftTop, rightTop, rightBottom, leftBottom] of [[256, 148, 192, 312], [660, 428, 504, 732]]) {
+    fillShape(graphics, inks.black, [[0, leftTop - 4], [1280, rightTop - 4], [1280, rightBottom + 4], [0, leftBottom + 4]]);
+    fillShape(graphics, inks.white, [[0, leftTop], [1280, rightTop], [1280, rightBottom], [0, leftBottom]]);
+  }
 }
 
 // 右上角的控件是黑色的，它们身后是一块带黑边的白板
@@ -146,18 +158,24 @@ function addBurst(scene, inks) {
   return graphics;
 }
 
+// 这一刻整个场地的底色。一局结束后的最后一次计数沿用黎明预告的颜色，与 addYards 的天空相同
+function groundInk(isDay, secondsLeft) {
+  const phaseSeconds = secondsLeft === 0 ? CYCLE_SECONDS : (TUNING.roundSeconds - secondsLeft) % CYCLE_SECONDS;
+  const warningStart = (isDay ? TUNING.daySeconds : CYCLE_SECONDS) - TUNING.warningSeconds;
+  if (phaseSeconds >= warningStart) return 'duskSky';
+  return isDay ? 'yellow' : 'nightSky';
+}
+
 export const slant = {
   id: 'slant',
 
-  // 天空的四种颜色都比较明亮，所以天空里黑色的控件看得清
+  // 天空的三种颜色都比较明亮，所以天空里黑色的控件看得清
   inks: {
     yellow: '#ffd21a',
-    amber: '#f8c60f',
     black: '#0c0c0c',
     white: '#ffffff',
     duskSky: '#ff8a5c',
     nightSky: '#8fa3c4',
-    dawnSky: '#f2b0d8',
   },
 
   roles: {
@@ -172,14 +190,14 @@ export const slant = {
     spark: 'black',
     control: 'black',
     flash: 'white',
-    skyDay: 'white',
+    skyDay: 'yellow',
     skyDusk: 'duskSky',
     skyNight: 'nightSky',
-    skyDawn: 'dawnSky',
+    skyDawn: 'duskSky',
   },
 
   texts: {
-    title: { ink: 'white', plate: 'black', fontStyle: 'italic 900', angle: -3 },
+    title: { ink: 'white', plate: 'black', fontStyle: 'italic 900', angle: -1.5 },
     main: { ink: 'white', plate: 'black', fontStyle: 'italic bold', angle: -1.5 },
     quiet: { ink: 'black', plate: 'yellow', fontStyle: 'bold', angle: -1 },
     gain: { ink: 'black', plate: 'white', fontStyle: 'italic 900', angle: -1.5 },
@@ -190,32 +208,29 @@ export const slant = {
 
   figure: { width: SIZE, height: SIZE, centre: { x: CENTRE, y: CENTRE } },
 
-  // 玩家 1 是圆形，玩家 2 是高的菱形。最外一圈是黑色，它的里面是白色，所以在黄色、黑色与白色上都看得出边缘。
-  // 白天多出围裙的下摆或带子，夜晚多出面罩的尾巴与一条白色的面罩
+  // 玩家 1 是圆形，玩家 2 是高的菱形，都是黑边白心。
+  // 白天的围裙加在中间以下，夜晚的面罩加在中间以上：一条向上翘的尾巴与一条白色的带子
   players: [
     {
       day(context, inks) {
-        fillEdged(context, inks, [[20, 64], [80, 64], [92, 92], [8, 92]]);
         drawDisc(context, inks);
-        fillDisc(context, inks.yellow, 11);
+        fillEdged(context, inks, [[24, 66], [76, 66], [96, 97], [4, 97]]);
       },
       night(context, inks) {
-        fillEdged(context, inks, [[76, 44], [95, 14], [95, 40]]);
+        fillEdged(context, inks, [[62, 28], [97, 3], [86, 44]]);
         drawDisc(context, inks);
-        context.fillStyle = inks.white;
-        context.fillRect(CENTRE - 24, CENTRE - 14, 48, 12);
+        fillBand(context, inks, CENTRE - 24, 32, 48, 12);
       },
     },
     {
       day(context, inks) {
-        fillEdged(context, inks, [[22, 54], [78, 54], [78, 62], [22, 62]]);
         drawDiamond(context, inks);
+        fillEdged(context, inks, [[8, 52], [92, 52], [92, 68], [8, 68]]);
       },
       night(context, inks) {
-        fillEdged(context, inks, [[48, 28], [22, 8], [20, 24]]);
+        fillEdged(context, inks, [[50, 24], [6, 4], [36, 44]]);
         drawDiamond(context, inks);
-        context.fillStyle = inks.yellow;
-        context.fillRect(CENTRE - 6, CENTRE - 4, 12, 5);
+        fillBand(context, inks, CENTRE - 13, 36, 30, 10);
       },
     },
   ],
@@ -235,16 +250,18 @@ export const slant = {
     },
 
     play(scene, inks) {
-      drawStripes(scene.add.graphics(), inks);
+      const ground = scene.add.rectangle(TUNING.view.width / 2, TUNING.view.height / 2, TUNING.view.width, TUNING.view.height, inks.yellow);
       const slabs = SLABS.map((slab) => addSlab(scene, inks, slab));
       const burst = addBurst(scene, inks).setVisible(false);
 
-      return ({ players, secondsLeft, reducedMotion }) => {
+      return ({ players, isDay, secondsLeft, reducedMotion }) => {
+        ground.setFillStyle(inks[groundInk(isDay, secondsLeft)]);
         players.forEach(({ x, y }, index) => slabs[index].setPosition(x, y));
 
         const [one, two] = players;
+        const isSameYard = one.x < TUNING.fence.x === two.x < TUNING.fence.x;
         const distance = Math.hypot(one.x - two.x, one.y - two.y);
-        const size = Math.min(1, Math.max(0, (BURST_FAR - distance) / (BURST_FAR - BURST_NEAR)));
+        const size = !isDay && isSameYard ? Math.min(1, Math.max(0, (BURST_FAR - distance) / (BURST_FAR - BURST_NEAR))) : 0;
         burst.setVisible(size > 0);
         if (size === 0) return;
         const pulse = reducedMotion ? 0 : 0.04 * Math.sin(secondsLeft * Math.PI * 4);

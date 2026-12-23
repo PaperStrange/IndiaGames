@@ -118,30 +118,41 @@ function createPlayerTextures(scene) {
   });
 }
 
-// 一只袜子：竖着的袜筒与向右的脚，(x, y) 是袜筒的左上角，scale 为 1 时宽 20 高 26。growth 是四周向外扩大的宽度
+// 一只袜子：竖着的袜筒与向右的脚，脚跟与脚尖是圆的，(x, y) 是袜筒的左上角，scale 为 1 时宽 20 高 26。
+// growth 是四周向外扩大的宽度
 function fillSock(graphics, color, x, y, scale, growth) {
+  const radius = 5.5 * scale + growth;
   graphics.fillStyle(color);
-  graphics.fillRect(x - growth, y - growth, 11 * scale + growth * 2, 26 * scale + growth * 2);
-  graphics.fillRect(x - growth, y + 15 * scale - growth, 20 * scale + growth * 2, 11 * scale + growth * 2);
+  graphics.fillRoundedRect(x - growth, y - growth, 11 * scale + growth * 2, 26 * scale + growth * 2, { tl: 0, tr: 0, bl: radius, br: 0 });
+  graphics.fillRoundedRect(x - growth, y + 15 * scale - growth, 20 * scale + growth * 2, 11 * scale + growth * 2, { tl: 0, tr: radius, bl: radius, br: radius });
 }
 
-// 四个小图画：圆形的底板上，挂着的袜子、被向上拿走的袜子、捕网、向前的两个箭头
-const KEY_PICTURE_SIZE = 48;
+// 挂着与拿在手里的袜子的比例，以及袜口两道条纹离袜口顶端的距离与它们的高度
+const SOCK_SCALE = 1.6;
+const CUFF_STRIPE_OFFSETS = [4, 12];
+const CUFF_STRIPE_HEIGHT = 4;
+
+// 四个小图画：圆形的底板上，晾衣绳下的袜子、向上的粗箭头、捕网、向前的两个箭头。
+// catch 的底板与笔画交换颜色，一眼与其余三个分开
+const KEY_PICTURE_SIZE = 56;
+const KEY_PICTURE_STROKE = 6;
+const toPoints = (corners) => corners.map(([x, y]) => ({ x, y }));
 const KEY_PICTURE_DRAWINGS = {
-  hang(graphics) {
-    graphics.lineBetween(9, 13, 39, 13);
-    fillSock(graphics, PALETTE.keyInk, 17, 13, 0.95, 0);
+  hang(graphics, ink) {
+    graphics.lineStyle(KEY_PICTURE_STROKE, ink).lineBetween(10, 14, 46, 14);
+    fillSock(graphics, ink, 16.5, 15, 1.15, 0);
   },
-  snatch(graphics) {
-    fillSock(graphics, PALETTE.keyInk, 10, 15, 0.8, 0);
-    graphics.lineBetween(34, 36, 34, 14).lineBetween(34, 14, 27, 22).lineBetween(34, 14, 41, 22);
+  snatch(graphics, ink) {
+    graphics.fillStyle(ink).fillPoints(toPoints([[28, 10], [41, 25], [35, 25], [35, 46], [21, 46], [21, 25], [15, 25]]), true);
   },
-  catch(graphics) {
-    graphics.strokeCircle(21, 20, 11).lineBetween(29, 28, 39, 38);
-    graphics.lineBetween(21, 9, 21, 31).lineBetween(10, 20, 32, 20);
+  catch(graphics, ink) {
+    graphics.lineStyle(KEY_PICTURE_STROKE, ink).strokeCircle(23, 23, 11).lineBetween(31, 31, 43, 43);
   },
-  lunge(graphics) {
-    for (const x of [13, 24]) graphics.lineBetween(x, 14, x + 11, 24).lineBetween(x + 11, 24, x, 34);
+  lunge(graphics, ink) {
+    graphics.fillStyle(ink);
+    for (const x of [12, 26]) {
+      graphics.fillPoints(toPoints([[x, 14], [x + 8, 14], [x + 20, 28], [x + 8, 42], [x, 42], [x + 12, 28]]), true);
+    }
   },
 };
 
@@ -149,9 +160,11 @@ export function createTextures(scene) {
   createPlayerTextures(scene);
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
 
-  fillSock(graphics, PALETTE.edge, EDGE_WIDTH, EDGE_WIDTH, 1, EDGE_WIDTH);
-  fillSock(graphics, PALETTE.sock, EDGE_WIDTH, EDGE_WIDTH, 1, 0);
-  graphics.generateTexture('sock', 20 + EDGE_WIDTH * 2, 26 + EDGE_WIDTH * 2);
+  fillSock(graphics, PALETTE.edge, EDGE_WIDTH, EDGE_WIDTH, SOCK_SCALE, EDGE_WIDTH);
+  fillSock(graphics, PALETTE.sock, EDGE_WIDTH, EDGE_WIDTH, SOCK_SCALE, 0);
+  graphics.fillStyle(PALETTE.edge);
+  for (const offset of CUFF_STRIPE_OFFSETS) graphics.fillRect(EDGE_WIDTH, EDGE_WIDTH + offset, 11 * SOCK_SCALE, CUFF_STRIPE_HEIGHT);
+  graphics.generateTexture('sock', 20 * SOCK_SCALE + EDGE_WIDTH * 2, Math.ceil(26 * SOCK_SCALE) + EDGE_WIDTH * 2);
   graphics.clear();
 
   // 推车：一个车斗与两个轮子
@@ -166,10 +179,10 @@ export function createTextures(scene) {
 
   for (const [effect, draw] of Object.entries(KEY_PICTURE_DRAWINGS)) {
     const centre = KEY_PICTURE_SIZE / 2;
+    const isInverted = effect === 'catch';
     graphics.fillStyle(PALETTE.keyInk).fillCircle(centre, centre, centre);
-    graphics.fillStyle(PALETTE.keyPlate).fillCircle(centre, centre, centre - 2);
-    graphics.lineStyle(4, PALETTE.keyInk);
-    draw(graphics);
+    if (!isInverted) graphics.fillStyle(PALETTE.keyPlate).fillCircle(centre, centre, centre - 2);
+    draw(graphics, isInverted ? PALETTE.keyPlate : PALETTE.keyInk);
     graphics.generateTexture(KEY_PICTURES[effect], KEY_PICTURE_SIZE, KEY_PICTURE_SIZE);
     graphics.clear();
   }
