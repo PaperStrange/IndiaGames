@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const scratch = await mkdtemp(path.join(os.tmpdir(), 'notebook-export-'));
-const run = (output, version = '0.3.0') => execFileSync(process.execPath, ['scripts/export.mjs', '--version', version, '--out', output, '--allow-dirty'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+const run = (output, version = '0.3.1') => execFileSync(process.execPath, ['scripts/export.mjs', '--version', version, '--out', output, '--allow-dirty'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 
 test('two development exports retain byte-identical build inventories', async () => {
   run(path.join(scratch, 'one')); run(path.join(scratch, 'two'));
@@ -22,7 +22,9 @@ test('two development exports retain byte-identical build inventories', async ()
   assert.equal(one.build_inventory_sha256, createHash('sha256').update(JSON.stringify(independentlyRead)).digest('hex'));
   // 构建必须原样附带打包进 runtime 的 Tone.js 的 MIT licence 全文
   assert.deepEqual(await readFile(path.join(scratch, 'one/build/tone-LICENSE.md')), await readFile(path.join(root, 'node_modules/tone/LICENSE.md')));
-  assert.equal(one.files.length, 11); assert.ok(one.files.every(row => !/ocr|api|provider|companion_profiles/i.test(row.path)));
+  // 构建里唯一的图片是代码写成的 favicon.svg
+  assert.deepEqual(one.files.map(row => row.path).filter(name => /\.(webp|png|jpe?g|gif|avif|svg)$/i.test(name)), ['favicon.svg']);
+  assert.equal(one.files.length, 9); assert.ok(one.files.every(row => !/ocr|api|provider|companion_profiles/i.test(row.path)));
 });
 test('exporter rejects a wrong version and refuses overwriting existing evidence', () => {
   assert.throws(() => run(path.join(scratch, 'wrong'), '9.9.9'), /Version must match/);

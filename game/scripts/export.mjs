@@ -9,7 +9,7 @@ const root = path.resolve(fileURLToPath(new URL('../', import.meta.url)));
 const args = process.argv.slice(2);
 const argument = flag => { const index = args.indexOf(flag); return index < 0 ? null : args[index + 1]; };
 const outArgument = argument('--out'), version = argument('--version');
-if (!outArgument || !version) throw new Error('Usage: npm run export -- --version 0.3.0 --out /new/path [--allow-dirty]');
+if (!outArgument || !version) throw new Error('Usage: npm run export -- --version 0.3.1 --out /new/path [--allow-dirty]');
 const out = path.resolve(outArgument);
 if (out === root || out.startsWith(root + path.sep)) throw new Error('Export must be outside the game source directory');
 const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
@@ -32,7 +32,7 @@ async function inventory(dir, prefix = '') {
 }
 const files = await inventory(path.join(root, 'dist'));
 const buildFiles = Object.fromEntries(files.map(file => [file.path, file.sha256]).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0));
-const exact = new Set(['index.html', 'locale-catalog.json', 'build-info.json', 'favicon.svg', 'fonts/caveat.ttf', 'fonts/OFL.txt', 'materials/leather-alpha-02.webp', 'materials/vellum-alpha-02.webp', 'tone-LICENSE.md']);
+const exact = new Set(['index.html', 'locale-catalog.json', 'build-info.json', 'favicon.svg', 'fonts/caveat.ttf', 'fonts/OFL.txt', 'tone-LICENSE.md']);
 for (const file of files) {
   if (!exact.has(file.path) && !/^assets\/index-[A-Za-z0-9_-]+\.(js|css)$/.test(file.path)) throw new Error(`Non-game asset rejected: ${file.path}`);
 }

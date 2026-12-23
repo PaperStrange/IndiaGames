@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url)), args = process.argv.slice(2);
 const arg = (name, fallback) => args.includes(name) ? args[args.indexOf(name) + 1] : fallback;
-const out = arg('--out', null), mount = arg('--mount', '/IndiaGames/development/toms-notebook/0.3.0/');
+const out = arg('--out', null), mount = arg('--mount', '/IndiaGames/development/toms-notebook/0.3.1/');
 if (!out || !mount.startsWith('/') || !mount.endsWith('/')) throw Error('Use --out /private/path and --mount /path/');
 await mkdir(out, { recursive: true });
 const pw = await import(process.env.NOTEBOOK_PLAYWRIGHT_MODULE || 'playwright');
@@ -78,6 +78,30 @@ function paletteScreen(palette){
 }
 const PALETTE=['#E7E5DE','#FF4FA3','#00878F','#002A5B','#1C1C1C'];
 
+// 第一页的水沿玩家的线流:在纸页的屏幕截图里沿 #water 的轨迹取样,数出最上层印着 overprint 或 teal(或两者之间的抗锯齿颜色)的点
+const MIN_WATER_SHARE=0.95,WATER_SAMPLES=400;
+async function waterShare(page){
+  const png=(await page.locator('.paper').screenshot()).toString('base64');
+  return page.evaluate(async({png,samples})=>{
+    const image=new Image();image.src=`data:image/png;base64,${png}`;await image.decode();
+    const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;
+    const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);
+    // #page-marks 与 #water 的 viewBox 相同,没有 teal 印版的 2px 偏移
+    const box=document.querySelector('.paper').getBoundingClientRect(),toScreen=document.querySelector('#page-marks').getScreenCTM();
+    // 失败时叉号立在水的终点上,半宽 8 个页面单位;取样到叉号为止
+    const CROSS_HALF=8,trail=document.querySelector('#water .flow'),length=trail.getTotalLength()-(trail.classList.contains('leak')?CROSS_HALF:0),dark=[0,42,91],teal=[0,135,143];
+    const span=dark.reduce((sum,v,i)=>sum+(teal[i]-v)**2,0);
+    let seen=0;
+    for(let i=0;i<samples;i++){
+      const spot=trail.getPointAtLength(length*i/(samples-1)).matrixTransform(toScreen);
+      const c=ctx.getImageData(Math.floor(spot.x-box.left),Math.floor(spot.y-box.top),1,1).data;
+      const u=Math.max(0,Math.min(1,dark.reduce((sum,v,n)=>sum+(teal[n]-v)*(c[n]-v),0)/span));
+      if(dark.every((v,n)=>Math.abs(v+u*(teal[n]-v)-c[n])<=8))seen++;
+    }
+    return {share:seen/samples,length};
+  },{png,samples:WATER_SAMPLES});
+}
+
 let currentPage;
 const failures=[];
 try{
@@ -91,14 +115,15 @@ try{
     // 第一页先试一条走不到种子的线并运行,再画能通过的线:试过的路线必须以自己的虚线形状留在纸页上
     const triedMark=()=>page.evaluate(()=>{const el=document.querySelector('#page-marks .tried-route');if(!el)return null;const s=getComputedStyle(el);return {stroke:s.stroke,width:s.strokeWidth,dash:s.strokeDasharray,effect:s.vectorEffect,length:el.getTotalLength()};});
     const expectTried=async name=>{const mark=await triedMark();report.measurements.push({where:`${locale} ${viewport.width}x${viewport.height} ${name}`,triedRoute:mark});report.assertions++;if(!mark||mark.stroke!=='rgb(28, 28, 28)'||mark.width!=='2px'||mark.dash!=='6px, 4px'||mark.effect!=='non-scaling-stroke'||!(mark.length>0))failures.push(`${locale} ${viewport.width}x${viewport.height} ${name}: tried route mark ${JSON.stringify(mark)}`);};
+    const expectWater=async name=>{const water=await waterShare(page);report.measurements.push({where:`${locale} ${viewport.width}x${viewport.height} ${name}`,water});report.assertions++;if(!(water.length>0)||water.share<MIN_WATER_SHARE)failures.push(`${locale} ${viewport.width}x${viewport.height} ${name}: water visible on ${(water.share*100).toFixed(1)}% of its trail`);};
     for(const [index,moves] of routes.entries()){
       await record(`folio-${index+1}`);
       if(index===0){
-        await line(page,[['ArrowRight',20]]);await page.locator('[data-action=run]').click();await record('folio-1-tried-result');
+        await line(page,[['ArrowRight',20]]);await page.locator('[data-action=run]').click();await record('folio-1-tried-result');await expectWater('folio-1-tried-result');
         // 画到一半时记录一次:笔尖一端是粉色网点
         await page.locator('#ink').focus();for(let i=0;i<20;i++)await page.keyboard.press('ArrowLeft');await page.keyboard.press('Space');for(const[key,count]of moves)for(let i=0;i<count;i++)await page.keyboard.press(key);
         await record('folio-1-drawing');await page.keyboard.press('Space');await record('folio-1-drawn');await expectTried('folio-1-drawn');
-        await page.locator('[data-action=run]').click();await record('folio-1-result');await expectTried('folio-1-result');
+        await page.locator('[data-action=run]').click();await record('folio-1-result');await expectTried('folio-1-result');await expectWater('folio-1-result');
         await page.locator('[data-action=next]').click();continue;
       }
       await line(page,moves);await record(`folio-${index+1}-drawn`);
@@ -120,6 +145,21 @@ try{
       }
       report.cases.push({id:where,status:failures.some(f=>f.startsWith(where+':'))?'failed':'passed'});
     }
+  }
+  // 鼠标画的斜线与弯线:一条碰到墨斑,一条绕过墨斑到达种子;水道在两种结果里都要看得见
+  const WAVE=[[80,260],[150,330],[230,390],[330,420],[430,415],[530,400],[600,340],[660,300],[750,260]],THROUGH=[[80,260],[200,200],[330,240],[560,300],[750,260]];
+  for(const viewport of VIEWPORTS)for(const[name,route,reason]of [['curve',WAVE,'watered'],['through-blot',THROUGH,'spill']]){
+    const page=await browser.newPage({viewport,reducedMotion:'reduce'});currentPage=page;page.on('pageerror',e=>report.errors.push(e.message));
+    await page.goto(`${origin}${mount}?lang=en`,{waitUntil:'networkidle'});await page.locator('#ink').scrollIntoViewIfNeeded();
+    const box=await page.locator('#ink').boundingBox(),at=([x,y])=>[box.x+x*box.width/840,box.y+y*box.height/520];
+    await page.mouse.move(...at(route[0]));await page.mouse.down();for(const corner of route.slice(1))await page.mouse.move(...at(corner),{steps:12});await page.mouse.up();
+    await page.locator('[data-action=run]').click();
+    const where=`en ${viewport.width}x${viewport.height} mouse-${name}`,result=await page.locator('.result').getAttribute('data-result'),water=await waterShare(page),palette=await page.evaluate(paletteScreen,PALETTE);
+    report.measurements.push({where,result,water,offPalette:palette.off});report.assertions+=3;
+    if(result!==reason)failures.push(`${where}: result ${result}, expected ${reason}`);
+    if(!(water.length>0)||water.share<MIN_WATER_SHARE)failures.push(`${where}: water visible on ${(water.share*100).toFixed(1)}% of its trail`);
+    if(palette.off.length)failures.push(`${where}: colour outside the palette ${JSON.stringify(palette.off.slice(0,3))}`);
+    report.cases.push({id:where,status:failures.some(f=>f.startsWith(where+':'))?'failed':'passed'});await page.close();
   }
   check(report.errors.length===0,`Page errors: ${report.errors.join(';')}`);
   check(failures.length===0,`A-4 floors and text pairs of toms-notebook-b:\n${failures.join('\n')}`);
