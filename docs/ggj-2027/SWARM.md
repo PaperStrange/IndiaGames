@@ -50,7 +50,7 @@ A tier belongs to the task of a brief. One agent can work on different tiers in 
 | Tier | Work | Model the lead passes at launch |
 |---|---|---|
 | judge | Pitches, their check and the second verdict, the round's state object, rules with a price, look directions, cut proposals | The session's own model, until the owner has said which weekly figure belongs to the lead's model ("The reading" below). After that, a model that leaves this figure alone, and the session's own model where the owner names it for the row |
-| build | A named step inside one file with an exit test: a texture, a sound, a set of texts, a scene, a repair | `sonnet` |
+| build | A named step inside one file with an exit test: a texture, a sound, a set of texts, a scene, a repair, and the producer's own launch for a wave card, a night list or a morning record | `sonnet` |
 | measure | Running checks, bot tables, overflow and contrast numbers, locale completeness, exports into `.scratch/` | `haiku` |
 
 Where the session does not offer a tier's model, the lead passes the next larger model that the session offers. The tiers are a hypothesis, and no measurement compares them. Card T-2 in `docs/knowledge/team-craft.md` holds the one reading taken with the mechanical steps on a smaller model. Once the owner has named the figures, a judge row stays off the lead's model, because the weekly figure of that model blocks the lead once it is used up (agent measurement, 16 December 2026: `with-interest/CHECKPOINT.md` on branch `with-interest`).
@@ -76,7 +76,24 @@ A review takes its model and effort from `/pr-review`: `sonnet` at level `record
 - **Forecast.** Before the opening wave the producer writes how many briefs the week still holds: the room under the stop value of the lead's model divided by 1.7. The wave records replace this figure, and the forecast for all models starts with the first wave record that holds both weekly readings.
 - **Records.** Every wave records the readings before and after it, and the minutes lost by cause (usage, check, push, owner), in `WAVES.md`. From the third recorded wave of a game, the producer plans with the mean of those records.
 - **A session for each game.** A jam or a rehearsal starts in a session opened for that game, from `main`, on that day. A session starts by name only the agents that stood on its branch when it was opened, and in the practice run of 22 December 2026 a general agent took the place of `producer`. A call of a lead in a long conversation costs about 2 percentage points of a 5-hour window and about 0.37 percentage points of the weekly figure of the lead's model (agent measurement, recorded under "Usage, measured" in `with-interest/CHECKPOINT.md` on branch `with-interest`).
-- **When launches stop.** Above a 5-hour reading of 75%, or once either weekly figure has reached the owner's stop value for it, new launches end. At a reading of 88% the lead stops the agents that still run. A stopped agent keeps its files and its context, and the lead resumes it after the reset with a message to its id. The lead commits what passes and takes the time of the reset from the reading or from the owner, and the producer enters that time in `WAVES.md` with the next card. Until the reset the owner plays, films a player who has agreed to it, talks to other jammers and writes the day's lessons.
+- **When launches stop.** Above a 5-hour reading of 75%, or once either weekly figure has reached the owner's stop value for it, new launches end. At a reading of 88% the lead stops the agents that still run and saves their rows. The lead takes the time of the reset from the reading or from the owner, and the producer enters that time in `WAVES.md` with the next card. Until the reset the owner plays, films a player who has agreed to it, talks to other jammers and writes the day's lessons.
+- **A stop saves every row.** A cloud session can lose its machine while it waits, and then the pushed commits are all that is left. For each stopped row the lead goes to the checkout of that row and pushes its state to a branch of its own:
+
+  ```sh
+  git switch -c checkpoint/<slug>-wave-<number>-row-<number>-<YYYY-MM-DD>
+  git add -A && git commit -m "Save the stopped row <number> of wave <number>"
+  git push origin HEAD
+  ```
+
+  The game's branch receives steps that passed, and nothing else. The "Result" line of the wave card names the saved branch and where the row stopped. A row whose checkout holds no change needs no branch. After the reset the lead resumes the agent with a message to its id. In a new session, a new agent of the same role starts from the saved branch (`git worktree add --detach .scratch/<name> origin/<saved branch>`). Either one pushes its further commits with `git push origin HEAD:<saved branch>`. Once the commands of the row pass, the agent makes the finished row one commit on the game's branch, and runs `npm run check:quick` in the game's folder between the merge and the commit:
+
+  ```sh
+  git fetch origin <slug> <saved branch>
+  git switch --detach origin/<slug>
+  git merge --squash origin/<saved branch>
+  git commit -m "<what the row does>"
+  git push origin HEAD:<slug>
+  ```
 
 ## Hand-offs
 

@@ -5,7 +5,7 @@ description: Start a new game from a theme or brief. Eight seeds and three check
 
 # Jam kickoff
 
-Input: the theme or brief, and optionally a time budget such as "4 hour rehearsal". When no theme was given, ask the owner for one. For a rehearsal, the owner may ask for a draw from the practice list in `docs/ggj-2027/README.md`.
+Input: the theme or brief, and optionally a time budget such as "4 hour rehearsal". When no theme was given, ask the owner for one. For a rehearsal, the owner may ask for a draw from the practice list in `docs/ggj-2027/README.md`. For the jam, ask the owner whether the site's first hour has begun, and for the hour when the uploads open and the hour when the demos start. Before the first hour the routine does no work on the theme (rule 13 of `docs/ggj-2027/PLAYBOOK.md`). Write the three clock times into the git-ignored file `.scratch/site-hours.md` and into no other file.
 
 You are the lead. The lead of a jam or a rehearsal is a session opened from `main` on that day, because a session starts by name only the agents that stood on its branch when it was opened. In an older session, tell the owner to open a new one from `main` and to give the theme there.
 
