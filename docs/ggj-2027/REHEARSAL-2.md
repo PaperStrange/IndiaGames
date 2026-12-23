@@ -6,7 +6,7 @@
 | Purpose | A game a stranger finishes without help. It is the project's first session with people, and it tests gates 1 to 4 of the section "Six gates" in [`PLAYBOOK.md`](PLAYBOOK.md). |
 | Game | New, for two players at one device, made on the day from a practice theme |
 | Theme | Drawn when the clock starts |
-| Starter of the day | One named commit of `main`, entered here on 31 December: open |
+| Starter of the day | `74f68792171dcce02dee33eec2927adcdb34958c` of `main`, named on 23 December 2026. A later commit of `main` holds the same starter while `git diff --stat 74f6879 origin/main -- templates/game-starter scripts/new-game.sh` prints nothing. When the readings from the laptop lead to a repair, the commit with that repair is entered here by 31 December. |
 | Sheets | [`people.md`](sheets/people.md), [`laptop-check.md`](sheets/laptop-check.md), [`two-tests-with-no-code.md`](sheets/two-tests-with-no-code.md) before the day; [`pitch-table-questions.md`](sheets/pitch-table-questions.md), [`gates-1-to-4.md`](sheets/gates-1-to-4.md), [`filming.md`](sheets/filming.md) on the day |
 
 This file is a plan, and its thresholds are hypotheses until people play. The starter on `main` holds the one file that opens by double click, the log with its key 0, the quick check and the look reader. The results are written by the owner, in the "Gates" table of the game's `DESIGN.md`.
@@ -95,7 +95,7 @@ Seven practice themes remain: *Echo · Thaw · Threshold · Too Many · Unfold �
 
 - [x] Pull request 47 is merged: "Six gates", the "Gates" table, `/jam-wave`, `/jam-keep`, `producer` and `WAVES.md` are on `main`.
 - [x] The practice run is done, and its minutes stand in the table below.
-- [ ] A fresh scaffold from the starter of the day passes the quick check and the full check, and the commit is named at the top of this file.
+- [x] A fresh scaffold from the starter of the day passes the quick check and the full check, and the commit is named at the top of this file.
 - [ ] Both looks pass the look reader, or the day runs in plain shapes.
 - [ ] The sample for two players is on the laptop as one file, and so is Same Potato, in its build without the log.
 - [ ] The owner has one message with the owner's moments of the day.
