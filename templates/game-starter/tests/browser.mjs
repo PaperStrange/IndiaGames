@@ -705,26 +705,32 @@ function assertOutSign(frames, label) {
   }
 }
 
-// 从现在起记录一局里每一段新出现的得分与失去生命的文字，用 readWordsRecording 取回记录。每一项是 { words, covered, isAtTop }：
-// covered 是文字的底板盖住它的玩家的图形的高度，world 像素；isAtTop 表示文字已经在 world 的上边缘，不能更高。
-// 事件发生的那一刻，玩家的图形还在上一步的位置上，所以与上一步的图形比较
+// 从现在起记录一局里每一段新出现的得分与失去生命的文字，用 readWordsRecording 取回记录。每一项是 { words, covered, isInside, isBelow }：
+// covered 是文字出现的时候它的底板盖住它的玩家的图形的高度，world 像素；isInside 表示它从出现到消失都完整地在画面里；
+// isBelow 表示它出现在图形的下方。事件发生的那一刻，玩家的图形还在上一步的位置上，所以与上一步的图形比较
 const startWordsRecording = (target) =>
   target.evaluate(() => {
     const recording = [];
     window.wordsRecording = recording;
-    const seen = new Set();
+    const records = new Map();
     let before = null;
     window.game.events.on('poststep', () => {
       if (!window.game.scene.isActive('play')) return;
+      const { width, height } = window.game.canvas;
       const figures = window.listFigures().players;
-      const now = window.describeRound().players.map(({ score, lives }, index) => ({ score, lives, top: figures[index]?.getBounds().top ?? null }));
+      const now = window.describeRound().players.map(({ score, lives }, index) => ({ score, lives, box: figures[index]?.getBounds() ?? null }));
       for (const { object, kind } of window.describeEffects().effects) {
-        if (!kind.endsWith('text') || seen.has(object)) continue;
-        seen.add(object);
-        const { top, bottom } = object.getBounds();
-        const isOwner = (player, index) => (kind === 'gain text' ? now[index].score > player.score : now[index].lives < player.lives);
-        const covered = before.filter(isOwner).map((player) => Math.max(0, bottom - player.top));
-        recording.push({ words: object.text, covered: Math.min(...covered), isAtTop: top < 1 });
+        if (!kind.endsWith('text')) continue;
+        const { left, top, right, bottom, centerY } = object.getBounds();
+        if (!records.has(object)) {
+          const isOwner = (player, index) => (kind === 'gain text' ? now[index].score > player.score : now[index].lives < player.lives);
+          const coveredHeight = ({ box }) => Math.max(0, Math.min(bottom, box.bottom) - Math.max(top, box.top));
+          const [owner] = before.filter(isOwner).sort((one, other) => coveredHeight(one) - coveredHeight(other));
+          const record = { words: object.text, covered: coveredHeight(owner), isInside: true, isBelow: centerY > owner.box.centerY };
+          records.set(object, record);
+          recording.push(record);
+        }
+        if (left < 0 || top < 0 || right > width || bottom > height) records.get(object).isInside = false;
       }
       before = now;
     });
@@ -1871,8 +1877,8 @@ try {
     `on a touch phone held upright (390x844) the turn hint shows as page text (${turnSummaries.join(', ')}) and the round pauses; at 844x390 the hint is gone and the round continues`,
   );
 
-  // ---------- 桌面：由检查推进的一局，每一步都画出来与只计算不画，结果相同。得分的文字出现在玩家的图形上方 ----------
-  // 动作让图形变大或者变小的那一刻，图形的上边缘可以移动这么多 world 像素
+  // ---------- 桌面：由检查推进的一局，每一步都画出来与只计算不画，结果相同。得分的文字出现在玩家的图形旁边 ----------
+  // 动作让图形变大或者变小的那一刻，图形的边缘可以移动这么多 world 像素
   const FIGURE_CHANGE_WORLD_PIXELS = 4;
   const steppedResults = [];
   const steppedWords = [];
@@ -1894,12 +1900,13 @@ try {
   passed(
     `seed 1 with ${CHECKED_MODE} ends the same with every step drawn and with none drawn: ${drawnResult.players.map((player) => player.score).join(' and ')} (${drawnResult.reason})`,
   );
-  const freeWords = steppedWords.filter(({ isAtTop }) => !isAtTop);
-  assert.ok(freeWords.length > 0, 'the stepped rounds show words above a player');
-  for (const { words, covered } of freeWords) {
-    assert.ok(covered <= FIGURE_CHANGE_WORLD_PIXELS, `"${words}" appears above the figure of its player (${covered.toFixed(1)} world px of the figure are covered)`);
+  assert.ok(steppedWords.length > 0, 'the stepped rounds show words beside a player');
+  for (const { words, covered, isInside } of steppedWords) {
+    assert.ok(covered <= FIGURE_CHANGE_WORLD_PIXELS, `"${words}" leaves the figure of its player in view (${covered.toFixed(1)} world px of the figure are covered)`);
+    assert.ok(isInside, `"${words}" stays inside the screen`);
   }
-  passed(`in two stepped rounds ${freeWords.length} of ${steppedWords.length} gains and losses appear above the figure of their player, the others at the upper edge of the world`);
+  const belowCount = steppedWords.filter(({ isBelow }) => isBelow).length;
+  passed(`in two stepped rounds ${steppedWords.length} gains and losses appear beside the figure of their player and stay inside the screen, ${belowCount} of them below it`);
   passed(`the ground of a round learns its phases in their order: ${ROUND_PHASES.join(', ')}`);
 
   console.log('\nbrowser checks passed: no page errors, console errors or failed requests along the way');

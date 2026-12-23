@@ -49,8 +49,8 @@ const signTextures = [...SIGN_TEXTURES, ...(CHECKED_KEYS.length > 1 ? PLAYER_TEX
 //   readEach(entries, others)      读 entries 里的每一个图形，每一项是 { object, under }。读一个图形的那一刻，它的四周没有 entries 与 others 里
 //                        其余的对象，under 里的除外：它们在这个图形的下面，两个画面里都有。
 //                        返回的每一项是 { texture, box, shown, ground }：shown 是有这个图形的画面，ground 是没有它的画面
-//   listPassingTexts()   一局进行的时候从图形上面经过的文字，例如得分，每一项是 { text, under }：under 是此刻在它下面的图形的 texture。
-//                        正在从 HUD 下面经过的文字不在里面
+//   listPassingTexts()   一局进行的时候从图形上面经过的文字，例如得分，每一项是 { text, under }：under 是此刻在它下面的图形，
+//                        每一项是 { texture, isUnderLetters }，isUnderLetters 表示图形的中心在笔画的下面。正在从 HUD 下面经过的文字不在里面
 const installPixelReader = (page) =>
   page.addInitScript(([reach, smallestAlpha]) => {
     window.hide = (objects) => {
@@ -128,10 +128,18 @@ const installPixelReader = (page) =>
       const figures = [...players, ...marks.map(({ object }) => object), ...others].filter((object) => object !== null);
       const passing = window.describeEffects().effects.map(({ object }) => object);
       const touch = (first, second) => meet(first.getBounds(), second.getBounds());
+      const isUnderLetters = (figure, text) => {
+        const { left, top, right, bottom } = text.getBounds();
+        const { padding } = text;
+        const { centerX, centerY } = figure.getBounds();
+        return centerX > left + padding.left && centerX < right - padding.right && centerY > top + padding.top && centerY < bottom - padding.bottom;
+      };
+      const listUnder = (text) =>
+        figures.filter((figure) => touch(figure, text)).map((figure) => ({ texture: figure.texture.key, isUnderLetters: isUnderLetters(figure, text) }));
       return passing
         .filter((object) => object.type === 'Text' && object.alpha >= smallestAlpha)
         .filter((text) => !objects.some((object) => object.depth > text.depth && touch(object, text)))
-        .map((text) => ({ text, under: figures.filter((figure) => touch(figure, text)).map(({ texture }) => texture.key) }));
+        .map((text) => ({ text, under: listUnder(text) }));
     };
   }, [LARGEST_REACH, SMALLEST_ALPHA]);
 
@@ -200,16 +208,19 @@ const readFigures = (page) =>
   }, signTextures);
 
 // 正在进行的一局里画着的内容：players[index] 是玩家 index 的 texture，看不见的玩家是 null；others 是场地上其余图形的 texture；
-// passings 是每一段经过图形的文字与它下面的每一个图形，每一项写成 "+10 over mote"，下面没有图形时写成 "+10"。
-// 没有正在进行的一局时返回 null
+// passings 是每一段经过图形的文字与它下面的每一个图形，每一项写成 "+10 over mote"，图形的中心在笔画的下面时写成
+// "+10 over the middle of mote"，下面没有图形时写成 "+10"。没有正在进行的一局时返回 null
 const readShown = (page) =>
   page.evaluate(() => {
     if (!window.game.scene.isActive('play')) return null;
     const { players, others } = window.listFigures();
+    const describePassing = ({ text }, { texture, isUnderLetters }) => `${text.text} over ${isUnderLetters ? 'the middle of ' : ''}${texture}`;
     return {
       players: players.map((figure) => (figure === null ? null : figure.texture.key)),
       others: others.map((figure) => figure.texture.key),
-      passings: window.listPassingTexts().flatMap(({ text, under }) => (under.length === 0 ? [text.text] : under.map((key) => `${text.text} over ${key}`))),
+      passings: window.listPassingTexts().flatMap((passing) =>
+        passing.under.length === 0 ? [passing.text.text] : passing.under.map((figure) => describePassing(passing, figure)),
+      ),
     };
   });
 
@@ -341,7 +352,7 @@ async function measureLook(browser, look) {
     await stepper.step();
     await measureFigures(page);
     // 每隔一段时间量一次图形与文字，场地上出现还没有量过的图形时也量一次。
-    // 得分这样的文字第一次出现、第一次经过一种图形的时候，单独量这样的文字
+    // 得分这样的文字第一次出现、第一次碰到一种图形、这种图形的中心第一次到了笔画下面的时候，单独量这样的文字
     const measuredPassings = new Set();
     let stepsLeft = 0;
     await playToEnd(page, async (count) => {
