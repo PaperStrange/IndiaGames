@@ -7,7 +7,9 @@ import {
   chasedPlayerIndex,
   comboMultiplier,
   createRoundState,
+  endingProgress,
   isDashRefused,
+  isDecisive,
   isIn,
   isTap,
   pickupMote,
@@ -160,6 +162,36 @@ test('a round goes through its phases in order: the opening, the play and the la
   assert.equal(phaseAfter(opening.safeSeconds / 2), 'opening');
   assert.equal(phaseAfter(roundSeconds - ending.seconds - 0.1), 'playing');
   assert.equal(phaseAfter(roundSeconds), 'ending');
+});
+
+test('the progress of the ending runs from 0 to 1, and before the ending there is none', () => {
+  const { ending, roundSeconds } = TUNING;
+  const progressAfter = (seconds) => endingProgress(advanceRound(createRoundState('duo', TUNING), seconds, TUNING).round, TUNING);
+  assert.deepEqual([0, roundSeconds - ending.seconds - 0.1].map(progressAfter), [null, null]);
+  assert.deepEqual([ending.seconds, ending.seconds / 2, 0].map((secondsLeft) => progressAfter(roundSeconds - secondsLeft)), [0, 0.5, 1]);
+});
+
+test('a gain is decisive when it takes the lead from the other player in the ending', () => {
+  const gain = (before, index) => {
+    const after = pickupMote(before, index, TUNING).round;
+    return { after, isDecisive: isDecisive(before, after, TUNING) };
+  };
+  const inEnding = advanceRound(createRoundState('duo', TUNING), TUNING.roundSeconds - TUNING.ending.seconds, TUNING).round;
+  const first = gain(inEnding, 0);
+  assert.equal(first.isDecisive, false, 'the first player who leads takes the lead from nobody');
+  const tied = gain(first.after, 1);
+  assert.equal(tied.isDecisive, false, 'a tie leaves the lead where it was');
+  assert.equal(gain(tied.after, 0).isDecisive, false, 'the player who led before the tie leads on');
+  assert.equal(gain(tied.after, 1).isDecisive, true);
+
+  const early = gain(gain(createOpenRound('duo'), 0).after, 1).after;
+  assert.equal(gain(early, 1).isDecisive, false, 'before the ending there is time to answer');
+
+  const dashing = startDash(tied.after, 1, TUNING);
+  assert.equal(isDecisive(dashing, touchShade(dashing, 1, TUNING).round, TUNING), true, 'a broken shade counts as well');
+
+  const alone = advanceRound(createRoundState('solo', TUNING), TUNING.roundSeconds - TUNING.ending.seconds, TUNING).round;
+  assert.equal(gain(gain(alone, 0).after, 0).isDecisive, false, 'a player alone has nobody to overtake');
 });
 
 test('time runs down each timer, ends a combo after its window and asks for shades on schedule', () => {

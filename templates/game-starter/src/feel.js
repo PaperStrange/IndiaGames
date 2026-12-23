@@ -8,8 +8,10 @@ import { bySize } from './text-size.js';
 // 经过 HUD 的文字从 HUD 的下面经过，时间与分数始终看得见
 const EFFECT_DEPTH = 9;
 const STILL_BURST_MILLISECONDS = 350;
-// 粒子是这么多个的时候，代替它们的静止图形是原来的大小；粒子越多，图形越大
+// 粒子是这么多个的时候，代替它们的静止图形是原来的大小；图形的面积随粒子数增加
 const STILL_BURST_COUNT = 8;
+const WAVE_MILLISECONDS = 600;
+const WAVE_SCALES = { first: 0.1, last: 1, still: 0.4 };
 const WORDS_MILLISECONDS = 600;
 const WORDS_TRAVEL = 48;
 const WORDS_TEXT_SIZES = { usual: SIZES.smallestText.usual, large: 56 };
@@ -42,18 +44,60 @@ export function addSparks(scene) {
   });
 }
 
-// 减少动态效果时这两种 effect 没有画面，所以使用它们的事件同时有别的 effect。单元测试检查这一点
-export const MOTION_ONLY_EFFECTS = ['shake', 'flash'];
+// 撞击的三种强度，从轻到重：
+//   count    散开的粒子数
+//   shake    画面震动的毫秒数，以及震动的幅度，它是画面宽度与高度的比例
+//   hasWave  一个圆环从那里散开到场地上，坐在后面的观众也看得见它
+// decisive 只属于决定胜负的动作与一局的结束，所以它一出现，看的人就知道这一刻重要。单元测试检查这一点
+export const IMPACTS = {
+  light: { count: 16, shake: { milliseconds: 120, strength: 0.006 }, hasWave: false },
+  strong: { count: 24, shake: { milliseconds: 200, strength: 0.01 }, hasWave: false },
+  decisive: { count: 48, shake: { milliseconds: 400, strength: 0.018 }, hasWave: true },
+};
+
+// 正在进行的震动更强的时候，它继续；否则新的震动代替它
+function shakeCamera(camera, { milliseconds, strength }) {
+  const { isRunning, intensity } = camera.shakeEffect;
+  if (!isRunning || intensity.x <= strength) camera.shake(milliseconds, strength, true);
+}
+
+// 圆环变大并逐渐淡出；减少动态效果时，它在原地停留片刻
+function showWave(scene, { x, y }) {
+  const isStill = prefersReducedMotion();
+  const wave = scene.add.image(x, y, 'wave').setScale(isStill ? WAVE_SCALES.still : WAVE_SCALES.first);
+  if (isStill) {
+    scene.time.delayedCall(WAVE_MILLISECONDS, () => wave.destroy());
+    return;
+  }
+  scene.tweens.add({
+    targets: wave,
+    scale: { value: WAVE_SCALES.last, ease: 'Cubic.Out' },
+    alpha: { value: 0, ease: 'Cubic.In' },
+    duration: WAVE_MILLISECONDS,
+    onComplete: () => wave.destroy(),
+  });
+}
+
+// 减少动态效果时这种 effect 没有画面，所以使用它的事件同时有别的 effect。单元测试检查这一点
+export const MOTION_ONLY_EFFECTS = ['flash'];
 
 export const EFFECTS = {
   // 粒子从事件的位置散开；减少动态效果时，是一个在原地停留片刻的静止图形
   burst(scene, { count }, { x, y }) {
     if (prefersReducedMotion()) {
-      const stillBurst = scene.add.image(x, y, 'burst').setScale(count / STILL_BURST_COUNT);
+      const stillBurst = scene.add.image(x, y, 'burst').setScale(Math.sqrt(count / STILL_BURST_COUNT));
       scene.time.delayedCall(STILL_BURST_MILLISECONDS, () => stillBurst.destroy());
       return;
     }
     scene.sparks.explode(count, x, y);
+  },
+
+  // 一次撞击，strength 是 IMPACTS 的一项。减少动态效果时画面不震动
+  impact(scene, { strength }, { x, y }) {
+    const { count, shake, hasWave } = IMPACTS[strength];
+    EFFECTS.burst(scene, { count }, { x, y });
+    if (hasWave) showWave(scene, { x, y });
+    if (!prefersReducedMotion()) shakeCamera(scene.cameras.main, shake);
   },
 
   // 文字的底板从 figure 的上边缘开始，向上移动并逐渐淡出；上方的空间不够它移动时，它从 figure 的下边缘开始，向下移动。
@@ -72,10 +116,6 @@ export const EFFECTS = {
     }
     const endY = text.y + (isAbove ? -WORDS_TRAVEL : WORDS_TRAVEL);
     scene.tweens.add({ targets: text, y: endY, alpha: 0, duration: WORDS_MILLISECONDS, onComplete: () => text.destroy() });
-  },
-
-  shake(scene, { milliseconds, strength }) {
-    if (!prefersReducedMotion()) scene.cameras.main.shake(milliseconds, strength);
   },
 
   flash(scene, { milliseconds }) {

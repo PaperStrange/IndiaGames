@@ -2,6 +2,7 @@
 // 换成新游戏时改写这个文件；其他检查只使用这里的名称。新游戏没有的内容（例如出局、被拒绝的动作），在 browser.mjs 里删去它的那一段检查。
 import { collectMotes, huntShades, walkIntoShades } from '../src/bots.js';
 import { TUNING } from '../src/tuning.js';
+import { findLeadChanges } from './round-measures.mjs';
 
 const WASD_KEYS = { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD' };
 const ARROW_KEYS = { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight' };
@@ -41,9 +42,9 @@ export const PLAYER_TEXTURES = [
 // 画在玩家上面的标记的 texture，没有标记的游戏写 []。动作还不能用的时候按下动作键，被拒绝的标记显示出来
 export const MARK_TEXTURES = ['refused'];
 
-// 场地上其余图形的 texture。FIELD_TEXTURES 是玩家什么也不做时也会出现的图形，burst 只在一个事件之后短暂出现
+// 场地上其余图形的 texture。FIELD_TEXTURES 是玩家什么也不做时也会出现的图形，burst 与 wave 只在一个事件之后短暂出现
 export const FIELD_TEXTURES = ['mote', 'shade'];
-export const THING_TEXTURES = [...FIELD_TEXTURES, 'burst'];
+export const THING_TEXTURES = [...FIELD_TEXTURES, 'burst', 'wave'];
 
 // 停在画面上的图标的 texture：生命值、静音控件的两个状态、结算画面停留时间里的圆点。两个玩家时，每个玩家平时的 texture 也是图标
 export const SIGN_TEXTURES = ['heart', 'sound-on', 'sound-off', 'wait-dot'];
@@ -98,9 +99,16 @@ export function isActBetweenPlayers(before, now) {
 }
 export const nameGain = (before, now, index) => (hasSmashed(before, now, index) ? 'a smash' : 'a mote');
 
+// 一局里决定胜负的每一个动作发生的时刻，写成那一刻剩下的秒数。moments 是这一局里每一步之后的 { secondsLeft, players: [{ score }] }。
+// 在这个游戏里，它是最后几秒里领先者的一次改变
+export const findDecisiveActs = (moments) =>
+  findLeadChanges(moments)
+    .map(({ before }) => before.secondsLeft)
+    .filter((secondsLeft) => secondsLeft <= TUNING.ending.seconds);
+
 // src/sounds.js 里 SOUNDS 的名称。LOUD_SOUNDS 必须明显比音乐大；PLAYER_SOUNDS 属于一个玩家，两个玩家的声音高低不同
-export const LOUD_SOUNDS = ['smash', 'hurt', 'over'];
-export const PLAYER_SOUNDS = ['ready', 'pickup', 'dash', 'refuse', 'smash', 'hurt'];
+export const LOUD_SOUNDS = ['smash', 'overtake', 'hurt', 'over'];
+export const PLAYER_SOUNDS = ['ready', 'pickup', 'dash', 'refuse', 'smash', 'overtake', 'hurt'];
 
 // 场地上全部的 GOAL
 export const goalsOf = (round) => round.motes;
@@ -164,13 +172,14 @@ function describeRound() {
 }
 
 // describeEffects() 返回此刻的效果：particleCount 存活的粒子数；effects 每一项是 { object, kind }，object 是 Phaser 的对象，
-// kind 是 'gain text'（得分的数字）、'loss text'（失去生命的 "-1"）或 'still burst'（静止的爆发图形）
+// kind 是 'gain text'（得分的数字）、'loss text'（失去生命的 "-1"）、'still burst'（静止的爆发图形）或 'wave'（最强的撞击的圆环）
 function describeEffects() {
   const play = window.game.scene.getScene('play');
   const kindOf = (object) => {
     if (object.type === 'Text' && object.text.startsWith('+')) return 'gain text';
     if (object.type === 'Text' && object.text === '-1') return 'loss text';
     if (object.type === 'Image' && object.texture.key === 'burst') return 'still burst';
+    if (object.type === 'Image' && object.texture.key === 'wave') return 'wave';
     return null;
   };
   return {
@@ -200,13 +209,31 @@ function endRound(reason) {
 //   others   其余会移动或者很快消失的图形
 function listFigures() {
   const play = window.game.scene.getScene('play');
-  const stillBursts = window.describeEffects().effects.filter(({ kind }) => kind === 'still burst');
-  const others = [...play.motes.getChildren(), ...play.shades.getChildren(), ...stillBursts.map(({ object }) => object)];
+  const passing = window.describeEffects().effects.map(({ object }) => object);
+  const others = [...play.motes.getChildren(), ...play.shades.getChildren(), ...passing.filter(({ type }) => type === 'Image')];
   return {
     players: play.playerSprites.map((sprite) => (sprite.visible ? sprite : null)),
     marks: play.refusalMarks.map((object, player) => ({ object, player })).filter(({ object }) => object.visible),
     others: others.filter(({ visible }) => visible),
   };
+}
+
+// recordImpacts() 在一局刚刚开始时调用，从那一刻起记下这一局，写进 window.impactRecord：
+//   impacts   画面的每一次震动，每一项是 { strength, secondsLeft, isOver }：震动的幅度、那一刻剩下的秒数、这一局是否已经结束
+//   moments   每一步之后的 { secondsLeft, players: [{ score }] }
+function recordImpacts() {
+  const { game } = window;
+  const play = game.scene.getScene('play');
+  const record = { impacts: [], moments: [] };
+  window.impactRecord = record;
+  play.cameras.main.on('camerashakestart', (camera, effect, milliseconds, strength) => {
+    record.impacts.push({ strength, secondsLeft: play.state.secondsLeft, isOver: play.state.finished });
+  });
+  game.events.on('poststep', () => {
+    if (!game.scene.isActive('play')) return;
+    const { secondsLeft, players } = play.state;
+    record.moments.push({ secondsLeft, players: players.map(({ score }) => ({ score })) });
+  });
 }
 
 // describeDemo()返回标题画面后面的演示此刻的样子，没有演示时返回 null：
@@ -228,7 +255,7 @@ function describeDemo() {
   };
 }
 
-const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, learnLesson, endRound, listFigures, describeDemo];
+const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, learnLesson, endRound, listFigures, recordImpacts, describeDemo];
 
 // 在 page.goto 之前调用
 export const installGameReader = (page) => page.addInitScript(PAGE_FUNCTIONS.map((pageFunction) => `window.${pageFunction.name} = ${pageFunction};`).join('\n'));

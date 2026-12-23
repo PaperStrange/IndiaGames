@@ -890,7 +890,8 @@ function assertStillEffects(frames, label, expectedKinds) {
 }
 
 // 不操作，一步一步推进到结算画面，同时在每一步之后观察 play scene。
-// 返回观察到的步数、这段时间里玩家 1 失去的生命数，以及出现过 "-1"、静止爆发图形、camera shake、camera flash、粒子、tween 的步数
+// 返回观察到的步数、这段时间里玩家 1 失去的生命数，出现过 "-1"、静止爆发图形、camera shake、camera flash、粒子、tween 的步数，
+// 以及圆环出现过的每一种大小
 async function watchUntilResult(page, label) {
   await page.evaluate(() => {
     const scene = window.game.scene.getScene('play');
@@ -904,6 +905,7 @@ async function watchUntilResult(page, label) {
       flashSteps: 0,
       particleSteps: 0,
       tweenSteps: 0,
+      waveScales: [],
     };
     window.seenUntilResult = seen;
     window.game.events.on('poststep', () => {
@@ -918,6 +920,7 @@ async function watchUntilResult(page, label) {
       if (scene.tweens.getTweens().length > 0) seen.tweenSteps += 1;
       if (effects.some(({ kind }) => kind === 'loss text')) seen.lostLifeTextSteps += 1;
       if (effects.some(({ kind }) => kind === 'still burst')) seen.stillBurstSteps += 1;
+      for (const { object, kind } of effects) if (kind === 'wave' && !seen.waveScales.includes(object.scale)) seen.waveScales.push(object.scale);
     });
   });
   await stepToRoundEnd(page, label);
@@ -1615,12 +1618,13 @@ try {
   for (const effect of ['shakeSteps', 'flashSteps', 'particleSteps', 'tweenSteps']) {
     assert.equal(calmRound[effect], 0, `reduced motion: ${effect} over ${calmRound.steps} steps`);
   }
+  assert.equal(calmRound.waveScales.length, 1, `reduced motion: the end of the round shows a ring of one size: ${calmRound.waveScales.join(', ')}`);
   await waitForAgainPrompt(calmPage);
   const calmHoldFrameCount = assertResultHold(await readResultRecording(calmPage), 'reduced motion', true);
   await assertSceneStandsStill(calmPage, 'over', 'reduced motion, result screen with the prompt');
   passed(`with reduced motion the three dots of the result screen stand still until the prompt takes their place (${calmHoldFrameCount} frames observed)`);
   passed(
-    `with reduced motion losing ${calmRound.livesLost} lives shows "-1" and a still burst, with no camera shake, flash, particle or tween (${calmRound.steps} steps observed), and the result screen stands still`,
+    `with reduced motion losing ${calmRound.livesLost} lives shows "-1" and a still burst, and the end of the round a still ring, with no camera shake, flash, particle or tween (${calmRound.steps} steps observed), and the result screen stands still`,
   );
 
   if (DUO_OFFERED) {
@@ -1662,7 +1666,10 @@ try {
     // 这一局里没有人操作，粒子只来自失去生命
     assert.ok(tie.seen.lostLifeTextSteps > 0, 'a lost life shows "-1"');
     assert.ok(tie.seen.particleSteps > 0, 'a lost life sends out particles');
-    passed(`by default a lost life shows "-1" and particles (${tie.seen.steps} steps observed)`);
+    const { waveScales } = tie.seen;
+    assert.ok(waveScales.length > 1, 'the end of the round shows a ring that moves');
+    assert.deepEqual(waveScales, waveScales.toSorted((first, second) => first - second), 'the ring grows from its first size to its last');
+    passed(`by default a lost life shows "-1" and particles, and the end of the round a ring that grows (${tie.seen.steps} steps observed)`);
   }
 
   // ---------- 手机横屏：触摸 ----------

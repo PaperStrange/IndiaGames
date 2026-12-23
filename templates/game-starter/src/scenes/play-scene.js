@@ -23,7 +23,9 @@ import {
   chasedPlayerIndex,
   comboMultiplier,
   createRoundState,
+  endingProgress,
   isDashRefused,
+  isDecisive,
   isIn,
   isTap,
   pickupMote,
@@ -34,6 +36,7 @@ import {
   startDash,
   touchShade,
 } from '../rules.js';
+import { setMusicEnding } from '../sounds.js';
 import { bySize } from '../text-size.js';
 import { TUNING } from '../tuning.js';
 
@@ -127,6 +130,8 @@ export class PlayScene extends Phaser.Scene {
     this.createHud();
     this.lessons = this.createLessons();
     this.createInput();
+    // 离开这一局的每一条路都让音乐回到平时的样子
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => setMusicEnding(null));
   }
 
   createRound(mode) {
@@ -307,6 +312,7 @@ export class PlayScene extends Phaser.Scene {
       secondsLeft: this.state.secondsLeft,
       reducedMotion: this.reducedMotion,
     });
+    if (!this.isSilent) setMusicEnding(endingProgress(this.state, TUNING));
     this.refreshHud();
     this.finishIfOver();
   }
@@ -364,22 +370,26 @@ export class PlayScene extends Phaser.Scene {
 
   collectMote(index, mote) {
     if (this.state.finished) return;
-    const { round, gained } = pickupMote(this.state, index, TUNING);
+    const before = this.state;
+    const { round, gained } = pickupMote(before, index, TUNING);
     this.state = round;
     const figure = this.playerSprites[index];
     happen(this, 'pickup', { x: mote.x, y: mote.y, words: `+${gained}`, figure, player: index, combo: round.players[index].combo });
+    this.showIfDecisive(before, index);
     this.lessons.learn(index, 'gather');
     mote.destroy();
     this.spawnMote();
   }
 
   touchShade(index, shade) {
-    const { round, outcome, gained } = touchShade(this.state, index, TUNING);
+    const before = this.state;
+    const { round, outcome, gained } = touchShade(before, index, TUNING);
     if (outcome === 'none') return;
     this.state = round;
     const sprite = this.playerSprites[index];
     if (outcome === 'smash') {
       happen(this, 'smash', { x: shade.x, y: shade.y, words: `+${gained}`, figure: sprite, player: index });
+      this.showIfDecisive(before, index);
       this.lessons.learn(index, 'smash');
       shade.destroy();
       return;
@@ -397,6 +407,13 @@ export class PlayScene extends Phaser.Scene {
     // 最后一个玩家出局时这一局同时结束，update 不再刷新 HUD，所以失去生命的这一刻在这里刷新
     this.refreshHud();
     this.finishIfOver();
+  }
+
+  // 玩家 index 刚刚得分，before 是得分之前的 round。这次得分决定胜负时，它有自己的声音与最强的画面
+  showIfDecisive(before, index) {
+    if (!isDecisive(before, this.state, TUNING)) return;
+    const { x, y } = this.playerSprites[index];
+    happen(this, 'overtake', { x, y, player: index });
   }
 
   refreshHud() {
@@ -433,6 +450,10 @@ export class PlayScene extends Phaser.Scene {
   finish(reason) {
     this.state = { ...this.state, finished: true };
     this.physics.pause();
-    happen(this, 'over', { data: { ...roundResult(this.state, reason), inputs: this.inputs } });
+    const result = roundResult(this.state, reason);
+    // 最后的撞击在领先的玩家身上；没有这样的玩家，或者他已经离开场地时，在场地的中央
+    const leader = this.playerSprites[result.leader];
+    const { x, y } = leader?.visible ? leader : { x: TUNING.view.width / 2, y: TUNING.view.height / 2 };
+    happen(this, 'over', { x, y, data: { ...result, inputs: this.inputs } });
   }
 }

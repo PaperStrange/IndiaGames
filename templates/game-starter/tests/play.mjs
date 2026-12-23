@@ -120,17 +120,20 @@ export function directionKeys(keys, { x, y }) {
   return codes;
 }
 
-// mode 的一局正在进行：每个玩家由 bots 里自己的 bot 用按键操作，直到这一局结束。
+// 与 playUntil 相同，直到这一局结束
+export const playToEnd = (page, step, options) => playUntil(page, step, () => isSceneActive(page, 'over'), options);
+
+// mode 的一局正在进行：每个玩家由 bots 里自己的 bot 用按键操作，直到 isReached() 成立，之后放开全部的键。
 // 每次决定之前执行 observe(round)，round 是这一刻的 describeRound。
 // 返回 { acts, steps }：每个玩家按动作键的次数，以及推进了多少步
-export async function playToEnd(page, step, options = {}) {
+export async function playUntil(page, step, isReached, options = {}) {
   const { mode = CHECKED_MODE, bots = BOTS, stepsPerDecision = STEPS_PER_DECISION, observe = () => {}, label = 'a round by bots' } = options;
   const hold = createKeyHolder(page);
   const playerKeys = PLAYER_KEYS[mode];
   const acts = playerKeys.map(() => 0);
   let steps = 0;
-  while (!(await isSceneActive(page, 'over'))) {
-    assert.ok(steps <= LONGEST_ROUND_SECONDS * 60, `${label}: the result screen shows within ${LONGEST_ROUND_SECONDS} seconds of the game`);
+  while (!(await isReached())) {
+    assert.ok(steps <= LONGEST_ROUND_SECONDS * 60, `${label}: the awaited moment comes within ${LONGEST_ROUND_SECONDS} seconds of the game`);
     const round = await readRound(page);
     observe(round);
     const wanted = new Set();

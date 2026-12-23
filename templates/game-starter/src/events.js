@@ -4,12 +4,9 @@
 //   sound    src/sounds.js 里 SOUNDS 的名称
 //   effects  { 名称: 数值 }，名称是 src/feel.js 里 EFFECTS 的一项，数值决定它的强弱与长短。
 //            减少动态效果时每种 effect 的样子也写在 feel.js 里
-const LOST_LIFE_EFFECTS = {
-  burst: { count: 12 },
-  words: { role: 'loss' },
-  shake: { milliseconds: 200, strength: 0.01 },
-  flash: { milliseconds: 120 },
-};
+//
+// impact 有三种强度，见 feel.js 的 IMPACTS。最强的 decisive 只属于决定胜负的动作与一局的结束
+const LOST_LIFE_EFFECTS = { impact: { strength: 'strong' }, words: { role: 'loss' }, flash: { milliseconds: 120 } };
 
 export const EVENTS = {
   // 任何画面上改变音量
@@ -28,14 +25,13 @@ export const EVENTS = {
   // 一局刚刚开始时或冷却中按下 dash，这次按下没有作用
   refused: { sound: 'refuse', effects: { mark: { milliseconds: 300 } } },
   // 玩家用 dash 撞碎一个 shade
-  smash: {
-    sound: 'smash',
-    effects: { burst: { count: 16 }, words: { role: 'gain' }, shake: { milliseconds: 120, strength: 0.006 } },
-  },
+  smash: { sound: 'smash', effects: { impact: { strength: 'light' }, words: { role: 'gain' } } },
+  // 决定胜负的动作（rules.js 的 isDecisive），发生在让它成立的那一次得分之后
+  overtake: { sound: 'overtake', effects: { impact: { strength: 'decisive' } } },
   // 玩家失去一条生命
   hurt: { sound: 'hurt', effects: LOST_LIFE_EFFECTS },
   // 玩家失去最后一条生命，离开场地
   out: { sound: 'hurt', effects: LOST_LIFE_EFFECTS },
   // 一局结束。停顿一下，让玩家看到最后一刻，然后显示结算画面
-  over: { sound: 'over', effects: { openScene: { key: 'over', delayMilliseconds: 700 } } },
+  over: { sound: 'over', effects: { impact: { strength: 'decisive' }, openScene: { key: 'over', delayMilliseconds: 700 } } },
 };

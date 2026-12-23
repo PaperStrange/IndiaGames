@@ -198,6 +198,15 @@ export function createTextures(scene) {
   drawRays(PALETTE.edge, EDGE_WIDTH);
   drawRays(PALETTE.spark, 0);
   graphics.generateTexture('burst', burstCentre * 2, burstCentre * 2);
+  graphics.clear();
+
+  // 'wave' 是最强的撞击散开的圆环。它从小变大，到最后是这里画出的大小，所以边缘始终清楚；
+  // 减少动态效果时它缩小了显示，所以描边比别的图形宽
+  const wave = { radius: 226, width: 28, edgeWidth: 10 };
+  const waveCentre = wave.radius + wave.width / 2 + wave.edgeWidth;
+  graphics.lineStyle(wave.width + wave.edgeWidth * 2, PALETTE.edge).strokeCircle(waveCentre, waveCentre, wave.radius);
+  graphics.lineStyle(wave.width, PALETTE.spark).strokeCircle(waveCentre, waveCentre, wave.radius);
+  graphics.generateTexture('wave', waveCentre * 2, waveCentre * 2);
 
   graphics.destroy();
 }

@@ -24,6 +24,8 @@ export function createRoundState(mode, tuning) {
   return {
     mode,
     players: Array.from({ length: playerCount }, () => createPlayerState(tuning)),
+    // 最近一个独自领先的玩家的编号，还没有人领先过时是 null。得分相同的时候，它还是上一个领先的玩家
+    lastLeader: null,
     secondsLeft: tuning.roundSeconds,
     openingSecondsLeft: tuning.opening.safeSeconds,
     elapsedSeconds: 0,
@@ -39,6 +41,19 @@ export function isIn(player) {
 
 function replacePlayer(round, index, player) {
   return { ...round, players: round.players.map((current, position) => (position === index ? player : current)) };
+}
+
+// 得分唯一最高的玩家的编号；最高分相同时返回 null
+function soleLeader(players) {
+  const best = Math.max(...players.map(({ score }) => score));
+  const leaders = players.flatMap(({ score }, index) => (score === best ? [index] : []));
+  return leaders.length === 1 ? leaders[0] : null;
+}
+
+// 玩家 index 换成得到了分数的 player，领先的玩家随之改变
+function replaceScorer(round, index, player) {
+  const next = replacePlayer(round, index, player);
+  return { ...next, lastLeader: soleLeader(next.players) ?? round.lastLeader };
 }
 
 // 时间前进 seconds 秒。spawnShade 为 true 表示这一步要放出一个 shade，下一次的倒计时已经重新开始
@@ -108,7 +123,7 @@ export function pickupMote(round, index, tuning) {
     collected: player.collected + 1,
     score: player.score + gained,
   };
-  return { round: replacePlayer(round, index, next), gained };
+  return { round: replaceScorer(round, index, next), gained };
 }
 
 // 玩家 index 碰到一个 shade。outcome：'smash' 撞碎 shade 并得分，'hit' 失去一条生命，
@@ -119,7 +134,7 @@ export function touchShade(round, index, tuning) {
   if (player.dashSecondsLeft > 0) {
     const gained = smashScore(player.combo, tuning);
     const next = { ...player, smashed: player.smashed + 1, score: player.score + gained };
-    return { round: replacePlayer(round, index, next), outcome: 'smash', gained };
+    return { round: replaceScorer(round, index, next), outcome: 'smash', gained };
   }
   if (player.safeSecondsLeft > 0) return { round, outcome: 'none', gained: 0 };
   const next = { ...player, lives: player.lives - 1, combo: 0, safeSecondsLeft: tuning.player.safeSeconds };
@@ -150,6 +165,18 @@ export function roundPhase(round, tuning) {
   return round.secondsLeft > tuning.ending.seconds ? 'playing' : 'ending';
 }
 
+// ending 已经过去的部分，从 0 到 1；ending 之前是 null。音乐随着它上升
+export function endingProgress(round, tuning) {
+  return roundPhase(round, tuning) === 'ending' ? 1 - round.secondsLeft / tuning.ending.seconds : null;
+}
+
+// before 与 after 是一次得分前后的 round。在 ending 里，一次得分让领先从一个玩家转到另一个玩家，它就是决定胜负的动作。
+// 新游戏在这里写它自己的决定胜负的动作
+export function isDecisive(before, after, tuning) {
+  const hasNewLeader = before.lastLeader !== null && after.lastLeader !== before.lastLeader;
+  return hasNewLeader && roundPhase(after, tuning) === 'ending';
+}
+
 // 一局还在进行时返回 null。全部玩家出局是 'caught'，时间用完是 'timeUp'
 export function roundEndReason(round) {
   if (!round.players.some(isIn)) return 'caught';
@@ -160,15 +187,12 @@ export function roundEndReason(round) {
 // 结算：每个玩家的成绩、全部玩家的总分，以及得分最高的玩家编号（从 0 开始）；最高分相同时 leader 为 null
 export function roundResult(round, reason) {
   const players = round.players.map(({ score, collected, smashed }) => ({ score, collected, smashed }));
-  const scores = players.map((player) => player.score);
-  const best = Math.max(...scores);
-  const leaders = scores.flatMap((score, index) => (score === best ? [index] : []));
   return {
     reason,
     mode: round.mode,
     players,
-    total: scores.reduce((sum, score) => sum + score, 0),
-    leader: leaders.length === 1 ? leaders[0] : null,
+    total: players.reduce((sum, { score }) => sum + score, 0),
+    leader: soleLeader(players),
   };
 }
 

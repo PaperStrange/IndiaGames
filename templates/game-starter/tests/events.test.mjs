@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { EVENTS } from '../src/events.js';
-import { EFFECTS, MOTION_ONLY_EFFECTS } from '../src/feel.js';
+import { EFFECTS, IMPACTS, MOTION_ONLY_EFFECTS } from '../src/feel.js';
 import { SOUNDS } from '../src/sounds.js';
 
 const events = Object.entries(EVENTS);
@@ -25,6 +25,20 @@ test('every sound and every effect belongs to an event', () => {
   assert.deepEqual(Object.keys(SOUNDS).filter((name) => !usedSounds.includes(name)), []);
   const usedEffects = events.flatMap(([, { effects }]) => Object.keys(effects));
   assert.deepEqual(Object.keys(EFFECTS).filter((name) => !usedEffects.includes(name)), []);
+});
+
+test('each impact is stronger than the one before it, and the strongest belongs to the end of a round and to one act', () => {
+  const strengths = Object.entries(IMPACTS);
+  for (const [position, [name, { count, shake }]] of strengths.entries()) {
+    if (position === 0) continue;
+    const [weakerName, weaker] = strengths[position - 1];
+    const isStronger = count > weaker.count && shake.milliseconds > weaker.shake.milliseconds && shake.strength > weaker.shake.strength;
+    assert.ok(isStronger, `"${name}" is stronger than "${weakerName}"`);
+  }
+  const [strongest] = strengths.at(-1);
+  const strongestEvents = events.filter(([, { effects }]) => effects.impact?.strength === strongest).map(([id]) => id);
+  assert.ok(strongestEvents.includes('over'), 'the end of a round has the strongest impact');
+  assert.ok(strongestEvents.length <= 2, `the strongest impact belongs to the end and to the decisive act alone: ${strongestEvents.join(', ')}`);
 });
 
 test('the scenes and the controls name every event, and leave its sound and its effects to feel.js', () => {
