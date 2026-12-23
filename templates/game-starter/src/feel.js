@@ -1,4 +1,4 @@
-import { addText, PALETTE, showChoice, SIZES } from './art.js';
+import { addText, PALETTE, PLAYER_FIGURE, showChoice, SIZES } from './art.js';
 import { EVENTS } from './events.js';
 import { prefersReducedMotion } from './motion.js';
 import { playSound } from './sounds.js';
@@ -55,17 +55,17 @@ export const EFFECTS = {
     scene.sparks.explode(count, x, y);
   },
 
-  // 文字从事件的位置向上移动并逐渐淡出；减少动态效果时，它静止地显示在上方，到时间后消失
+  // 文字出现在事件的上方，向上移动并逐渐淡出；减少动态效果时它保持静止，到时间后消失。
+  // 事件的位置上有一个玩家，文字的底板从他的图形的上边缘开始，所以图形露在外面
   words(scene, { role }, { x, y, words }) {
     const text = addText(scene, x, y, words, bySize(WORDS_TEXT_SIZES), role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
-    const risenY = y - WORDS_RISE;
+    // 事件靠近 world 上边缘时，文字仍然完整地出现在画面里
+    text.setY(Math.max(y - (PLAYER_FIGURE.height + text.height) / 2, text.height / 2));
     if (prefersReducedMotion()) {
-      // 事件靠近 world 上边缘时，文字仍然完整地留在画面里
-      text.setY(Math.max(risenY, text.height / 2));
       scene.time.delayedCall(WORDS_MILLISECONDS, () => text.destroy());
       return;
     }
-    scene.tweens.add({ targets: text, y: risenY, alpha: 0, duration: WORDS_MILLISECONDS, onComplete: () => text.destroy() });
+    scene.tweens.add({ targets: text, y: text.y - WORDS_RISE, alpha: 0, duration: WORDS_MILLISECONDS, onComplete: () => text.destroy() });
   },
 
   shake(scene, { milliseconds, strength }) {

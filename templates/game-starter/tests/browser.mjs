@@ -21,6 +21,7 @@ import {
   goalCount,
   goalsOf,
   LESSON_CONTROLS,
+  LONGEST_ROUND_SECONDS,
   LOSING_BOT,
   OPENING_SECONDS,
   PLAYER_KEYS,
@@ -29,7 +30,7 @@ import {
   readRound,
 } from './game.mjs';
 import { openStepped, takeOverTime, watch, watchAudio } from './page.mjs';
-import { CHECKED_MODE, createKeyHolder, directionKeys, playToEnd, startRound, stepUntilAllCanAct } from './play.mjs';
+import { CHECKED_MODE, createKeyHolder, directionKeys, playToEnd, startRound, stepToResult, stepUntilAllCanAct } from './play.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const server = await preview({ root, preview: { host: '127.0.0.1', port: 8201 } });
@@ -195,7 +196,7 @@ function followRoundClock(label) {
   let movedAt = Date.now();
   return (round) => {
     if (round !== null) {
-      assert.ok(round.elapsedSeconds < TUNING.roundSeconds + 1, `${label}: the round ends within its time limit`);
+      assert.ok(round.elapsedSeconds < LONGEST_ROUND_SECONDS, `${label}: the round ends within its time limit`);
       if (round.secondsLeft < secondsLeft) movedAt = Date.now();
       secondsLeft = round.secondsLeft;
     }
@@ -205,9 +206,9 @@ function followRoundClock(label) {
 
 // 不操作，一步一步推进到这一局的结算画面，然后让游戏自己的循环继续
 async function stepToRoundEnd(page, label) {
-  const { stepUntil, resume } = await takeOverTime(page);
-  await stepUntil(`${label}: the result screen shows`, TUNING.roundSeconds + 1, () => window.game.scene.isActive('over'));
-  await resume();
+  const stepper = await takeOverTime(page);
+  await stepToResult(stepper, label);
+  await stepper.resume();
 }
 
 // playerIndex 从 0 开始：0 是玩家 1
@@ -1304,7 +1305,7 @@ try {
       const stepper = await takeOverTime(togetherPage);
       const { step } = stepper;
       const readPlayers = async (name) => (await readRound(togetherPage)).players.map((player) => player[name]);
-      await stepper.stepUntil('the result screen shows', TUNING.roundSeconds + 1, () => window.game.scene.isActive('over'));
+      await stepToResult(stepper);
       await step(Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60));
       await togetherPage.keyboard.press(DUO_ACT_KEYS[0]);
       await stepper.waitForScene('play');

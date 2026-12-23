@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
-import { ACT_COOLDOWN_SECONDS, BOTS, OPENING_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
+import { ACT_COOLDOWN_SECONDS, BOTS, LONGEST_ROUND_SECONDS, OPENING_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
 
 // 提供两个玩家的 mode 时检查它，否则检查提供的那一个
 export const CHECKED_MODE = OFFERED_MODES.toSorted((first, second) => MODE_PLAYER_COUNTS[second] - MODE_PLAYER_COUNTS[first])[0];
@@ -85,6 +85,10 @@ const LONGEST_ACT_WAIT_SECONDS = Math.max(OPENING_SECONDS, ACT_COOLDOWN_SECONDS)
 export const stepUntilAllCanAct = ({ stepUntil }) =>
   stepUntil('every player can act', Math.ceil(LONGEST_ACT_WAIT_SECONDS + 0.1), () => window.describeRound().players.every(({ canAct }) => canAct));
 
+// 一步一步前进，直到这一局的结算画面出现，没有人操作。label 是错误信息里这一局的名称
+export const stepToResult = ({ stepUntil }, label = 'a round without input') =>
+  stepUntil(`${label}: the result screen shows`, LONGEST_ROUND_SECONDS, () => window.game.scene.isActive('over'));
+
 // bot 的决定要按住的方向键
 export function directionKeys(keys, { x, y }) {
   const codes = [];
@@ -123,6 +127,7 @@ export async function playUntil(page, step, { label, isDone, seconds, bots = BOT
 
 // 直到这一局结束。返回每个玩家按动作键的次数
 export async function playToEnd(page, step) {
-  const { acts } = await playUntil(page, step, { label: 'the round ends', isDone: () => isSceneActive(page, 'over'), seconds: TUNING.roundSeconds + 2 });
+  const isDone = () => isSceneActive(page, 'over');
+  const { acts } = await playUntil(page, step, { label: 'the result screen shows', isDone, seconds: LONGEST_ROUND_SECONDS });
   return acts;
 }

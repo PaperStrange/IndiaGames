@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { addText, plateWithGround, SIZES } from './art.js';
+import { addText, SIZES } from './art.js';
 import { happen } from './feel.js';
 import { t } from './i18n.js';
 import { PAD_ACTIONS, padButtonName } from './pad-buttons.js';
@@ -127,14 +127,15 @@ export function makeTouchTarget(gameObject) {
   return gameObject.setInteractive({ hitArea, hitAreaCallback: Phaser.Geom.Rectangle.Contains, useHandCursor: true });
 }
 
-// 左下角的一行控件，每个控件是一段可以点按的文字，有底板，因为一局的画面可能在它的下面。返回的函数在这一行的右边加入一个控件。
+// 左下角的一行控件，每个控件是一段可以点按的文字。返回的函数在这一行的右边加入一个控件。
+// 一局的画面可能在这一行的下面，所以文字的 role 是 gain：它在每个 look 里都有底板。
 // 点按要在这个控件上按下，也在它上面抬起：从一局里按住到现在的手指在这里抬起时，不起作用
 const ROW_CONTROL_GAP = 28;
 export function createControlRow(scene) {
   let left = 24;
   const bottom = TUNING.view.height - 24;
   return (label, action) => {
-    const text = plateWithGround(addText(scene, left, bottom, label, bySize(SIZES.smallestText), 'gain').setOrigin(0, 1));
+    const text = addText(scene, left, bottom, label, bySize(SIZES.smallestText), 'gain').setOrigin(0, 1);
     const control = makeTouchTarget(text);
     let pressedBy = null;
     control.on('pointerdown', (pointer) => {

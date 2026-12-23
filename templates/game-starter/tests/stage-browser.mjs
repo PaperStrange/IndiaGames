@@ -18,7 +18,7 @@ import { TEXT_SIZES } from '../src/text-size.js';
 import { TUNING } from '../src/tuning.js';
 import { ACT, FIRST_ACT_REACH_WORLD_PIXELS, PLAYER_KEYS, readDemo, readRound } from './game.mjs';
 import { openStepped, watch, watchAudio } from './page.mjs';
-import { builtFileUrl, isSceneActive, stepUntilAllCanAct } from './play.mjs';
+import { builtFileUrl, isSceneActive, stepToResult, stepUntilAllCanAct } from './play.mjs';
 import { readMeasures } from './session-measures.mjs';
 
 const STEPS_PER_SECOND = 60;
@@ -102,8 +102,6 @@ async function pauseByKey({ page, waitForScene }) {
   await page.keyboard.press('KeyP');
   await waitForScene('pause');
 }
-
-const waitForResult = ({ stepUntil }) => stepUntil('the result screen shows', TUNING.roundSeconds + 2, () => window.game.scene.isActive('over'));
 
 // Phaser 在下一帧才把新的控件加进可以点按的列表，所以提示出现之后再走两步
 async function waitForAgainPrompt({ step, stepUntil }) {
@@ -262,7 +260,7 @@ async function checkWaysBack(mode) {
     await startRoundWith(opened, mode);
     const round = await readRound(page);
     assert.ok(round.secondsLeft > TUNING.roundSeconds - 0.2, `${mode}: the round after ${name} starts with the full time`);
-    await waitForResult(opened);
+    await stepToResult(opened);
     // 停留时间里 T 键不起作用
     await page.keyboard.press('KeyT');
     await step(10);
@@ -275,7 +273,7 @@ async function checkWaysBack(mode) {
 
   // 从一局里按住到现在的 pointer，在回到标题的控件上抬起时不起作用；在它上面重新按下才算
   await startRoundWith(opened, mode);
-  await waitForResult(opened);
+  await stepToResult(opened);
   await page.mouse.move(100, TUNING.view.height - 48);
   await page.mouse.down();
   await waitForAgainPrompt(opened);
@@ -347,7 +345,7 @@ async function checkWayBackInLog() {
   const waitForLogFrame = () => page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => resolve())));
   await startRoundWith(opened, DEFAULT_MODE);
   await waitForLogFrame();
-  await waitForResult(opened);
+  await stepToResult(opened);
   await waitForAgainPrompt(opened);
   await waitForLogFrame();
   await page.keyboard.press('KeyT');
@@ -414,7 +412,7 @@ async function checkIdle() {
   await assertFreshTitle(opened, `${IDLE_SECONDS} s without input on the pause screen`);
 
   await startRoundWith(opened, lastMode);
-  await waitForResult(opened);
+  await stepToResult(opened);
   await page.keyboard.press('KeyK');
   await step(almost);
   assert.ok(await isSceneActive(page, 'over'), `after ${IDLE_SECONDS - 1} s without input the result screen stays`);
@@ -431,7 +429,7 @@ async function checkIdle() {
   assert.ok(await isSceneActive(session.page, 'pause'), 'the pause screen of the session file stays');
   await session.page.keyboard.press('KeyP');
   await session.waitForScene('play');
-  await waitForResult(session);
+  await stepToResult(session);
   await session.step(2 * IDLE_SECONDS * STEPS_PER_SECOND);
   assert.ok(await isSceneActive(session.page, 'over'), 'the result screen of the session file stays');
   passed(`in the session file the pause screen and the result screen stay for ${2 * IDLE_SECONDS} s without input`);
@@ -492,7 +490,7 @@ async function checkResultStays(mode) {
     assert.ok(await isSceneActive(page, 'pause'), 'the pause on a large screen stays without input');
     await page.keyboard.press('KeyP');
     await waitForScene('play');
-    await waitForResult(opened);
+    await stepToResult(opened);
     const result = await readBoxes(page, 'over');
     await step(Math.ceil(RESULT_HOLD_SECONDS * STEPS_PER_SECOND) + 2);
 
@@ -717,7 +715,7 @@ async function checkPadButtons(mode) {
   await step();
   assert.deepEqual((await readRound(page)).players.map(({ actCount }) => actCount), pads.map(() => 1), `the act button of each gamepad is the ${ACT} of its player`);
   for (const button of [PAD.start, PAD.act, PAD.other]) {
-    await waitForResult(opened);
+    await stepToResult(opened);
     await waitForAgainPrompt(opened);
     await pressPad(page, 'over', 0, button);
     await waitForScene('play');

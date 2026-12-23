@@ -3,17 +3,14 @@
 // 两个玩家时，它还为每一局写出两个玩家之间的第一件事发生的秒数、领先者最后一次改变的秒数与原因，
 // 以及最后 LAST_SECONDS 秒里领先者改变过的局数。这些数字没有下限：它们说明规则让 bot 做到了什么，一局是否紧张由人来说。
 // 用法：node tests/rounds-browser.mjs [seed ...]，没有写 seed 时用 1。每一组 bot 用每个 seed 玩一局。
-import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { TUNING } from '../src/tuning.js';
-import { isActBetweenPlayers, nameGain, OTHER_PAIRS, PLAYING_PAIRS, readResult, ROUND_BOTS } from './game.mjs';
+import { isActBetweenPlayers, LONGEST_ROUND_SECONDS, nameGain, OTHER_PAIRS, PLAYING_PAIRS, readResult, ROUND_BOTS } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
 import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, isSceneActive, playUntil, startRound } from './play.mjs';
 import { findFirstAct, findLeadChanges } from './round-measures.mjs';
 
 const LAST_SECONDS = 10;
-// 一局的时间用完之后，结算画面在这段时间里出现
-const CLOSING_SECONDS = 2;
 
 const seeds = process.argv.length > 2 ? process.argv.slice(2) : ['1'];
 const seconds = (value) => `${value.toFixed(1)} s`;
@@ -31,7 +28,7 @@ async function playRound(context, botNames, seed) {
   const { steps } = await playUntil(page, stepper.step, {
     label: `${botNames}, seed ${seed}: the round ends`,
     isDone: () => isSceneActive(page, 'over'),
-    seconds: TUNING.roundSeconds + CLOSING_SECONDS,
+    seconds: LONGEST_ROUND_SECONDS,
     bots: botNames.split(' and ').map((name) => ROUND_BOTS[name]),
     observe: (round) => moments.push(round),
   });
@@ -69,7 +66,6 @@ try {
   }
   for (const botNames of chooseBots(OTHER_PAIRS)) for (const seed of seeds) await play(botNames, seed);
 
-  assert.ok(Math.max(...lengths) <= TUNING.roundSeconds + CLOSING_SECONDS);
   console.log(`ok   ${lengths.length} rounds with ${CHECKED_MODE} end within their ${TUNING.roundSeconds} s, the longest shows its result after ${seconds(Math.max(...lengths))}`);
   if (early.length > 0) console.log(`     ${early.length} of them end before the clock because no player is left: ${early.join('; ')}`);
   if (measured.length > 0) {

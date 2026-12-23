@@ -11,11 +11,10 @@ import { LESSONS } from '../src/lessons.js';
 import { LOCALES } from '../src/locales.js';
 import { GAME_LOOK_ID } from '../src/looks/index.js';
 import { TEXT_SIZES } from '../src/text-size.js';
-import { TUNING } from '../src/tuning.js';
 import { COLLECTING_BOT, PLAYER_TEXTURES, readRound, SIGN_TEXTURES } from './game.mjs';
 import { overlapDepth } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
-import { builtFileUrl, CHECKED_KEYS, chooseCheckedMode, playToEnd, playUntil, visitScreens } from './play.mjs';
+import { builtFileUrl, CHECKED_KEYS, chooseCheckedMode, playToEnd, playUntil, stepToResult, visitScreens } from './play.mjs';
 import { isLesson, SMALLEST_LARGE_TEXTS, smallestSizeOf } from './room-texts.mjs';
 
 const VIEWPORTS = {
@@ -136,7 +135,7 @@ async function checkLook(browser, look) {
     // 第一种语言里 bot 玩完这一局，得分与 combo 都有数字；别的语言里没有人操作
     const playRound = async () => {
       if (lang !== LOCALES[0]) {
-        await stepper.stepUntil('the result screen shows', TUNING.roundSeconds + 1, () => window.game.scene.isActive('over'));
+        await stepToResult(stepper);
         return;
       }
       let stepsLeft = 0;

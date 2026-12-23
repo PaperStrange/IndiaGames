@@ -26,6 +26,9 @@ export const ACT_COOLDOWN_SECONDS = TUNING.dash.cooldownSeconds;
 // 一局开始之后，这么多秒的游戏时间里动作键还没有作用。动作键一开始就有作用的游戏写 0
 export const OPENING_SECONDS = TUNING.opening.safeSeconds;
 
+// 一局开始之后，最多这么多秒的游戏时间里出现结算画面：一局的时钟，再加上结束时的停顿。时钟走完之后还有别的内容的游戏把它也算进来
+export const LONGEST_ROUND_SECONDS = TUNING.roundSeconds + 1;
+
 // 每个玩家平时、动作还不能用（一局刚刚开始时与冷却中）与减少动态效果时动作中的 texture，按玩家编号排列
 export const PLAYER_TEXTURES = [
   { usual: 'player', cooling: 'player-cooling', acting: 'player-dash' },
