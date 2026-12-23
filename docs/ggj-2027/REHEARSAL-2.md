@@ -38,8 +38,8 @@ The hours count from the start of the day, and the owner names the start through
 | 12:15 | 3:15 | **Gate 1.** The call to visitor 3: the sentence, said back, then the clip. Directly afterwards the look: the owner sees the game in both prepared looks and answers with a digit. | The answers in exact words. One look, or plain shapes. The accepted words for the theme. | Calls, picks the look, writes the accepted words on the session sheet and sends them to the lead: 15 minutes |
 | 12:30 | 3:30 | One wave (`/jam-wave`) with four rows: rules, figures and look, sounds, texts in three languages. | The wave is integrated, and the full check passes. | Free |
 | 14:45 | 5:45 | The cold play (`/playtest`) by an agent that has only the build and the session sheet. Repairs of what stopped it. | The full check passes on the commit for the pair. | Free |
-| 16:00 | 7:00 | The one file on the laptop. The owner plays a full round in the pair's language and reads the lessons aloud. With G1 one more round follows with the fourth person: no notes and no talk of defects during it, and afterwards the owner writes down what was said and done. The standby rule is applied. | The file for the pair and two standby files, opened once each | 30 minutes, with G1 45 minutes |
-| 17:00 | 8:00 | **Gates 2 and 3.** The pair, in the order of the sheet. | The sheet, the cards, the log, the film | 45 minutes |
+| 16:00 | 7:00 | The one file on the laptop. The owner plays a full round in the pair's language and reads the lessons aloud. With G1 one more round follows with the fourth person: no notes and no talk of defects during it, and afterwards the owner writes down what was said and done. The standby rule is applied. | The file for the pair, two standby files and the file of Same Potato, opened once each | 30 minutes, with G1 45 minutes |
+| 17:00 | 8:00 | **Gates 2 and 3.** The pair, in the order of the sheet. Once the answers for the gates are complete, the pair plays Same Potato for five minutes, and each writes which of the two games they would show a friend. | The sheet, the cards, the log, the film | 45 minutes |
 | 17:45 | 8:45 | The owner reads the title and the result screen aloud from two metres. The owner writes the results and five lines of lessons. The log goes to the lead. `/jam-keep`, `/checkpoint`. | Results, measures and lessons in `DESIGN.md`, pushed | 40 minutes |
 
 - **The hour of the pair stays.** Whatever is late, the pair plays at the hour they were given, on the build that the standby rule names.
@@ -55,7 +55,7 @@ The pair plays the newest commit that passes the full check and on which the own
 1. The last earlier commit that passed. At the latest this is the build of gate 4.
 2. The starter's sample for two players.
 
-When the sample is played, gate 2 reads "not tested", and gate 3 and every measure of the log stay testable. Gate 1 keeps the result of the call.
+When the sample is played, gate 2 reads "not tested", and gate 3 and every measure of the log stay testable. Gate 1 keeps the result of the call. M15 and M16 are recorded with the name of the sample and lead to no repair.
 
 **When the game stops in front of the pair:** press 0, which saves the log (with the pair's yes to it); load the page again, once; when it stops again, open the next standby file. A reload ahead of the key loses the log.
 
@@ -65,7 +65,7 @@ The five limits, the three numbers, the eight questions and the two checks of th
 
 ### Usage and checks
 
-- 13 briefs: designer, game master, engineer, producer, four of the wave, the cold play, up to four repairs. Eight of them start in the opening five hours, at 7 percentage points each 56 points of the 5-hour window. Above a reading of 75%, or once a weekly figure has reached its stop value, no agent starts.
+- 13 briefs: designer, game master, engineer, producer, four of the wave, the cold play, up to four repairs. Eight of them start in the opening five hours. Six are planned at 7 percentage points of the 5-hour window each. The designer's pitches and the game master's check with the tables of Q5 each run a model of their own and are planned at 7 to 30 points: 30 is an upper bound from the practice day of 23 December 2026, with the work of other sessions inside the reading. Together that is 56 to 102 points. At the upper bound the reading passes 75% after the fifth brief, and three rows of the wave wait for the reset of the window. The plan is that no other session runs on 2 January; that day then measures both briefs. Above a reading of 75%, or once a weekly figure has reached its stop value, no agent starts.
 - An agent of the wave runs the quick check. The full check belongs to the lead and runs while no agent runs.
 
 ## Drawing the theme
@@ -86,6 +86,7 @@ Seven practice themes remain: *Echo · Thaw · Threshold · Too Many · Unfold �
 - [ ] A quiet room with one table and two chairs side by side, and a place for the owner behind the players, out of their sight.
 - [ ] A phone or camera with free storage on a stand, tried for ten seconds (`filming.md`).
 - [ ] The session sheet is printed on both sides of one A4 page. Two cards and three pens lie ready.
+- [ ] The spoken lines of the session sheet have been read aloud once in the pair's language, A1 to I without N1 to N3, with a stopwatch: ______ minutes. The plan of the 45 minutes holds up to five; above five, the second game leaves.
 - [ ] Laptop charged, charger at the table, updates done, sleep and notifications switched off.
 - [ ] The seven slips are in the bowl.
 
@@ -95,7 +96,7 @@ Seven practice themes remain: *Echo · Thaw · Threshold · Too Many · Unfold �
 - [x] The practice run is done, and its minutes stand in the table below.
 - [ ] A fresh scaffold from the starter of the day passes the quick check and the full check, and the commit is named at the top of this file.
 - [ ] Both looks pass the look reader, or the day runs in plain shapes.
-- [ ] The sample for two players is on the laptop as one file.
+- [ ] The sample for two players is on the laptop as one file, and so is Same Potato, in its build without the log.
 - [ ] The owner has one message with the owner's moments of the day.
 
 **1 January.** Every session rests and no scheduled task runs, so that the 5-hour window is free when the clock starts. The starter, the sheets and the readings below stay unchanged until the pair has played.
@@ -144,7 +145,10 @@ When a measured row is longer than its plan, hour 0 moves earlier by the differe
 | M12 | Most keys held at once | Log | Below what the film shows: a USB keyboard belongs to the booth. |
 | M13 | Minutes for each row of the day, usage for each brief, minutes of the owner | `producer`, in `WAVES.md` | They replace the figures of rehearsal 1 in the playbook. |
 | M14 | The smallest line read with ease from two metres | The owner | It sets the text size of the booth build. |
+| M15 | Which of the two games each player would show a friend, and why | The two cards | Both name the same game: its reason, in their words, goes to the designer ahead of the next pitches. The new game is always played first and for longer, so the answers describe this evening and rank no game. |
+| M16 | The name of the first game and what each player remembers a day later | The message of 3 January (`people.md`) | Nobody has the name: the name on the title and the result screen is a repair. What they remember is compared with what they wrote at F, minutes after playing. Same Potato was played last and can cover the first name; an answer that names it is recorded as such. |
 
+- M2 and M3 count every press of the action key, also a press that the game refuses, such as one in the first 0.7 seconds of a round.
 - With M6 at none and M7 below three together, one of the next three pitches is for one player.
 - At most four repairs follow. Each is named by a reading of this table and has a check that fails on the commit the pair played.
 - One pair can show a problem and cannot show that a problem is absent. A passed gate is recorded as "passed by one pair".
@@ -153,7 +157,7 @@ When a measured row is longer than its plan, hour 0 moves earlier by the differe
 
 ## Afterwards
 
-1. The owner copies the results from the sheet into `DESIGN.md`, by labels only. Paper, cards and film stay with the owner, outside the repository. The log stays under `.scratch/`, and the repository receives its measures. When a visitor asks for deletion, the owner deletes the film and the log, and the lead deletes its copy of the log on the same day.
+1. The owner copies the results from the sheet into `DESIGN.md`, by labels only. The answers to the message of 3 January follow by 5 January in the same way. Paper, cards and film stay with the owner, outside the repository. The log stays under `.scratch/`, and the repository receives its measures. When a visitor asks for deletion, the owner deletes the film and the log, and the lead deletes its copy of the log on the same day.
 2. The game master turns the owner's words into cards, unchanged. The lead writes the cards on teamwork.
 3. `/jam-keep` puts the session, the measures and the lessons on one sheet, and the owner chooses keep, park or drop. The sheet states that it rests on one session.
 4. With fewer than four gates passed, the producer proposes cuts, and the owner decides each one.

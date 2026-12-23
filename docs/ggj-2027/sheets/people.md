@@ -42,6 +42,27 @@ For the owner. The message goes to three people from outside the team who have s
 
 **When someone asks what the game is:** "I tell you on the day." / “到那天再告诉你。” / 「当日のお楽しみです。」
 
+## The message for 3 January 2027
+
+It goes to visitors 1 and 2, each alone, when they said yes to M on the session sheet. When the pair played one game, the message says "the game", 这个游戏 or そのゲーム in the place of "the first game", 第一个游戏 or 最初のゲーム. The owner copies the answers word for word into the two lines below, on the owner's own printed page. No answer by the evening of 4 January is written as "no answer", and nobody is asked twice.
+
+**English**
+
+> Thank you for playing yesterday! One question, without looking anything up or asking the other player: what was the first game called, and what do you still remember of it? One line is enough, and "nothing" helps me too.
+
+**简体中文（草稿）**
+
+> 昨天谢谢你来玩！想问你一个小问题，请不要去查，也不要问另一位玩家：第一个游戏叫什么名字？你还记得里面的什么？写一句就够了，“什么都不记得”也对我有帮助。
+
+**日本語（下書き）**
+
+> 昨日は遊んでくれてありがとうございました。一つだけ質問です。調べたり、もう一人の人に聞いたりしないで答えてください。最初のゲームの名前は何でしたか。何か覚えていることはありますか。一行で十分です。「何も覚えていない」でも、とても参考になります。
+
+| | The name, exact words | What they remember, exact words |
+|---|---|---|
+| Visitor 1 | | |
+| Visitor 2 | | |
+
 **For the fluent reader**
 
 1. The Chinese and Japanese texts speak to a friend. For someone the owner addresses formally, 你 becomes 您, and the Japanese closing lines need a more formal form.
