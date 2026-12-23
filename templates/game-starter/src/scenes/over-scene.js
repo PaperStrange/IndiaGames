@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { addGround, addPlayerMark, addText, SIZES } from '../art.js';
+import { addGameName, addGround, addPlayerMark, addText, SIZES } from '../art.js';
 import { MODE_LABEL_KEYS } from '../modes.js';
 import { addMuteControl, addTitleControl, addVolumeKeys, listenToPads, onKeyPress } from '../controls.js';
 import { happen } from '../feel.js';
@@ -71,7 +71,7 @@ export class OverScene extends Phaser.Scene {
 
     addGround(this, 'over');
     const addLine = ({ x = 0.5, y }, content, size, role) => addText(this, width * x, height * y, content, size, role).setOrigin(0.5);
-    addLine(name, t('title'), name.size);
+    addGameName(this, width / 2, height * name.y, name.size);
     addLine(reason, t(result.reason), reason.size, result.reason === 'caught' ? 'loss' : 'title');
     if (mode !== null) addLine(mode, t(MODE_LABEL_KEYS[result.mode]), mode.size, 'quiet');
 

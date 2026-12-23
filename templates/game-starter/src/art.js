@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 import { chooseLook } from './look.js';
 import { TUNING } from './tuning.js';
 
@@ -47,6 +48,16 @@ export function addText(scene, x, y, content, size, role = 'main') {
     padding: plate === undefined ? { top: 8, bottom: 8 } : PLATE_PADDING,
   };
   return scene.add.text(x, y, content, style).setAngle(angle);
+}
+
+// 游戏的名称，中心在 x 与 y。size 是最大的字号，名称比 NAME_WIDTH 宽的时候字号按比例变小。
+// 这个宽度让居中的名称停在右上角的静音控件与它下面那一行音量的左边
+const NAME_WIDTH = 780;
+export function addGameName(scene, x, y, size, role) {
+  const text = addText(scene, x, y, t('title'), size, role).setOrigin(0.5);
+  const paddingWidth = text.padding.left + text.padding.right;
+  const widthRatio = (NAME_WIDTH - paddingWidth) / (text.width - paddingWidth);
+  return widthRatio < 1 ? text.setFontSize(Math.floor(size * widthRatio)) : text;
 }
 
 // 可以选择的按钮，用 showChoice 显示它有没有被选中

@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { addButton, addGround, addPlayerMark, addText, plateWithGround, showChoice, SIZES } from '../art.js';
+import { addButton, addGameName, addGround, addPlayerMark, addText, plateWithGround, showChoice, SIZES } from '../art.js';
 import {
   addMuteControl,
   addVolumeKeys,
@@ -74,13 +74,12 @@ export class TitleScene extends Phaser.Scene {
       this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scene.stop('demo'));
     } else addGround(this, 'title');
     // 演示里的图形从文字的下面经过，所以每段文字都有底板
-    const addLine = (x, y, content, size, role) => {
-      const text = addText(this, x, y, content, size, role).setOrigin(0.5).setAlign('center');
-      return this.hasDemo ? plateWithGround(text) : text;
-    };
+    const plateOverDemo = (text) => (this.hasDemo ? plateWithGround(text) : text);
+    const addLine = (x, y, content, size, role) =>
+      plateOverDemo(addText(this, x, y, content, size, role).setOrigin(0.5).setAlign('center'));
 
     const { name, tagline, modes, soloStart, duoStart, seats, details } = layout;
-    addLine(width / 2, height * name.y, t('title'), name.size, 'title');
+    plateOverDemo(addGameName(this, width / 2, height * name.y, name.size, 'title'));
     // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么
     if (!__SESSION_BUILD__) addLine(width / 2, height * tagline.y, t('tagline'), tagline.size);
     addLine(width - 24, height - 24, `v${__GAME_VERSION__}`, SIZES.smallestText, 'quiet').setOrigin(1, 1);
