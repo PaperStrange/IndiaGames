@@ -16,7 +16,7 @@
     "check:look": "npm run build && node tests/look-browser.mjs",
     "check:stage": "npm run build && npm run build:session && node tests/stage-browser.mjs",
     "play:rounds": "npm run build && node tests/rounds-browser.mjs 1 2 3",
-    "read:session":"node tests/read-session-log.mjs",
+    "read:session": "node tests/read-session-log.mjs",
     "build:engine": "npm ci --prefix engine && npm run build --prefix engine"
   },
   "dependencies": {
