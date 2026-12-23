@@ -27,7 +27,7 @@ State at 20:30 UTC, for the session that continues the lead's work. The other fi
 
 ## `main` and the game branch
 
-`main` stands at `97a8c92`. Merged on 23 December, each read back at the Pages address: 81 (the development preview 0.3.1 of Tom's Notebook with its records, 16 files; played at the public address by real keys along the route of `first-minute-browser.mjs` to the garden screen, script `.scratch/notebook-public-check/play-public.cjs`), 82 (the layout check in the look row and the text row of a wave), 70 (routine lines, P9), 71 (the three repairs of the starter), 72 (stage sheets, the message to the site, the pitch sheet; by squash), 73 (the plan of 23 December and the study of showings; by squash), 74 (the sheet for 2 January), 75 (the long title, `npm run check:layout`, the short form of the look check, findings F-17, F-18, F-24 and F-26), 76 (the new pitch step, Q4), 77 (the routines for the hours of a last day, Q12), 79 (the recording of a whole round), 80 (the words of Slant and House lights on a large screen in a lit room).
+`main` stands at `fa92fb2`. Merged on 23 December, each read back at the Pages address: 83 (the last-day package of Q11: the site follow-up, the stage page and bag list, the form texts, the stop without a LICENSE, the changes to the statement of AI use, a source zip without working records; timed at 15.2 minutes of 20 on Same Potato), 81 (the development preview 0.3.1 of Tom's Notebook with its records, 16 files; played at the public address by real keys along the route of `first-minute-browser.mjs` to the garden screen, script `.scratch/notebook-public-check/play-public.cjs`), 82 (the layout check in the look row and the text row of a wave), 70 (routine lines, P9), 71 (the three repairs of the starter), 72 (stage sheets, the message to the site, the pitch sheet; by squash), 73 (the plan of 23 December and the study of showings; by squash), 74 (the sheet for 2 January), 75 (the long title, `npm run check:layout`, the short form of the look check, findings F-17, F-18, F-24 and F-26), 76 (the new pitch step, Q4), 77 (the routines for the hours of a last day, Q12), 79 (the recording of a whole round), 80 (the words of Slant and House lights on a large screen in a lit room).
 
 `toms_notebook` stands at `359699a`: pull request 78 (version 0.3.1 of the game, 21 files, all in `game/`) merged with a merge commit, so that `55cdd4e`, the source that the export names, stays in the history. The check `standalone-game` on that branch fails at one of its ten steps, the export, because `.github/workflows/notebook-game.yml` names version 0.2.1 in two lines; the other nine steps passed on `55cdd4e`. The file lies outside `game/` and stays as it is until the owner allows the change.
 
@@ -49,7 +49,7 @@ The live sample of T1 exists as a private page of the notebook studio, and the o
 | Q6, the second pitch drill | Practice lead, 28 to 30 December; its brief goes out on 27 December |
 | Q7, Q8, Q9 | Starter workshop; all three are built on `plan/starter-demo-build-2026-12-23` at `840171a` (82 unit tests; in 24 rounds with real keys the strongest impact shows 28 times, 4 of them decisive acts). The review of the whole branch starts after 20:20 UTC, then the draft pull request, merged on 3 January. The branch takes `main` first, for the look values of pull request 80 |
 | Q10 | On `main` |
-| Q11 | Rehearsal desk: the recording of a whole round is on `main`; the last-day package stands on `plan/last-day-package-2026-12-23` at `153d374`, with its timed run and its review open |
+| Q11 | On `main` (pull requests 79 and 83) |
 | Q12, the routines for a last day | On `main` |
 | Q13 | Look studio: the words of both looks on a large screen are on `main`; the rest runs to 7 January |
 | Q21, Q22 | Done as a study. The routine queue writes the cards and the plan's section (`plan/notebook-studio-2026-12-23`) |
@@ -65,7 +65,7 @@ The live sample of T1 exists as a private page of the notebook studio, and the o
 | Routine queue | `session_01AqxdFf9xFLdRmuY2rYdPQb` | the confirming review of the records on `plan/notebook-studio-2026-12-23`, then the market cards, then the art cards; wake-up for 26 December 09:10 UTC |
 | Starter workshop | `session_01AqxdFhfDChhjxgaXW73K81` | the review of the held finger's repair, then its draft pull request; then the review of the stage build |
 | Look studio | `session_01AqxdFeKRVr5PhwPxgh1pGw` | rests; reads both looks again at 0, 5% and 10% once the stage build is on `main`; the next repair after the watcher's reading of 10 January |
-| Rehearsal desk | `session_01AqxdFi5jb3pwuqHxDQ4wiN` | the review of the last-day package on `plan/last-day-package-2026-12-23` (timed run 15.2 minutes of 20), then its draft pull request |
+| Rehearsal desk | `session_01AqxdFi5jb3pwuqHxDQ4wiN` | from 26 December 09:10 UTC, one pull request by 30 December: the draft of the message of the day for 2 January (to the lead by 29 December), a cold reading of the owner's sheet for 2 January by one fresh agent at ten clock times, and what rehearsal 2 does with one guest or none; the sheets of rehearsal 3 from 5 January, with the look studio's item |
 | Practice lead | `session_01AqxdFgxT1L7nsW2i1GoMSY` | rests until the brief of 27 December |
 | Notebook studio | `session_01AqxdFi52fmsnNAgLbWSJ1J` | rests until 26 December 09:10 UTC; then the two journeys of TN-12 by 28 December |
 
@@ -91,7 +91,7 @@ At 20:25 UTC: the 5-hour window at 5%, opened at 20:20 UTC and open until 01:20 
 1. Answer the owner whenever the owner writes.
 2. Merge each pull request that its session asks for with a "ready" verdict on its head: the repair of the held finger (starter workshop), the last-day package (rehearsal desk), the records of the notebook studio's packages (routine queue). The owner has the link to 0.3.1 and the words of the half page for reading 2 since 23 December, 20:30 UTC.
 3. Record the owner's answer to the live sample (a letter, A to F) and pass it to the notebook studio and the routine queue as reading 1.
-4. Pass on to the rehearsal desk, for the sheets of rehearsal 3: the look studio asks that the person who reads "The back of the room" on 10 January also reads the starter with `?look=slant&size=large` and `?look=house-lights&size=large`, and that the sheet records the height of the picture and whether the room's lights are on.
+4. In the brief of 27 December to the practice lead: the source zip of a submission now leaves out the working records of every game folder laid out like the practice game (pull request 83).
 5. On 26 December at 09:05 UTC: the reading, the start of the sessions' packages, and Q5.
 6. On 27 December: the brief of Q6 to the practice lead, and the recovery step of Q3 with a new session on the practice lead's branch.
 7. On 31 December: the message of the day for 2 January, the call that opens the 5-hour window, and the named commit in `REHEARSAL-2.md`.
