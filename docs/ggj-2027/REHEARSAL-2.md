@@ -13,11 +13,11 @@ This file is a plan, and its thresholds are hypotheses until people play. The st
 
 ## Questions for the owner
 
-One line answers all of them, for example `T17 Z V123 G2 B1`.
+One line answers all of them, for example `T17 V123 G2 B1`.
 
 | Code | Question | Answers | In force without an answer |
 |---|---|---|---|
-| T | At what hour does the pair sit down, and in which language do they play? | **T** and the hour, then **E** English, **Z** Simplified Chinese or **J** Japanese | 17:00; the language is named on the day |
+| T | At what hour does the pair sit down? They play in English (the owner, 23 December 2026: "Use English for the pair on Jan 2"). | **T** and the hour | 17:00 |
 | V | Who has said yes? | **V** and the numbers of the visitors, for example `V12` while visitor 3 is missing | nobody yet |
 | G | Do you play a round with a fourth person at hour 7, before the pair comes, as card G-12 of `docs/knowledge/game-design.md` asks? Visitor 4 of `people.md` can be that person and leaves before the pair arrives. | **G1** yes, **G2** no | G2 |
 | B | What stands on the table? | **B1** laptop, **B2** laptop and a USB keyboard, **B3** both and two gamepads | B1 |
@@ -32,17 +32,18 @@ The hours count from the start of the day, and the owner names the start through
 
 | Clock | Hour | What happens | What exists at its end | The owner |
 |---|---|---|---|---|
-| 09:00 | 0:00 | The draw. `/jam-kickoff` with the theme: meanings, three pitches inside the five limits, the table questions, the game master's check. | Three pitches with their answers | Draws, types the theme: 5 minutes |
+| 09:00 | 0:00 | The draw. `/jam-kickoff` with the theme: meanings, eight seeds, three pitches inside the five limits with the numbers and the table questions, one check for each pitch, one repair, the second verdict. | Eight seeds, and three pitches with their numbers, their answers and the second verdict | Draws, types the theme: 5 minutes |
 | 09:45 | 0:45 | The pick. Branch, scaffold from the starter of the day, the round for two in plain shapes. | One sentence, one verb, one twist. The full check passes in the new folder. | Picks with `1`, `2` or `3`, and names the pitch ranked next: 10 minutes |
 | 12:00 | 3:00 | **Gate 4.** The owner plays a full round, start to restart, working both players' keys. "Worth building on?" | A yes, on a build that passes the full check. This build is the earliest standby build of the day. | 15 minutes |
 | 12:15 | 3:15 | **Gate 1.** The call to visitor 3: the sentence, said back, then the clip. Directly afterwards the look: the owner sees the game in both prepared looks and answers with a digit. | The answers in exact words. One look, or plain shapes. The accepted words for the theme. | Calls, picks the look, writes the accepted words on the session sheet and sends them to the lead: 15 minutes |
 | 12:30 | 3:30 | One wave (`/jam-wave`) with four rows: rules, figures and look, sounds, texts in three languages. | The wave is integrated, and the full check passes. | Free |
 | 14:45 | 5:45 | The cold play (`/playtest`) by an agent that has only the build and the session sheet. Repairs of what stopped it. | The full check passes on the commit for the pair. | Free |
-| 16:00 | 7:00 | The one file on the laptop. The owner plays a full round in the pair's language and reads the lessons aloud. With G1 one more round follows with the fourth person: no notes and no talk of defects during it, and afterwards the owner writes down what was said and done. The standby rule is applied. | The file for the pair, two standby files and the file of Same Potato, opened once each | 30 minutes, with G1 45 minutes |
+| 16:00 | 7:00 | The one file on the laptop. The owner plays a full round in English. Then the owner reads the title, the lessons and the result lines aloud once and changes what the owner would never say: five minutes. With G1 one more round follows with the fourth person: no notes and no talk of defects during it, and afterwards the owner writes down what was said and done. The standby rule is applied. | The file for the pair, two standby files and the file of Same Potato, opened once each | 30 minutes, with G1 45 minutes |
 | 17:00 | 8:00 | **Gates 2 and 3.** The pair, in the order of the sheet. Once the answers for the gates are complete, the pair plays Same Potato for five minutes, and each writes which of the two games they would show a friend. | The sheet, the cards, the log, the film | 45 minutes |
 | 17:45 | 8:45 | The owner reads the title and the result screen aloud from two metres. The owner writes the results and five lines of lessons. The log goes to the lead. `/jam-keep`, `/checkpoint`. | Results, measures and lessons in `DESIGN.md`, pushed | 40 minutes |
 
 - **The hour of the pair stays.** Whatever is late, the pair plays at the hour they were given, on the build that the standby rule names.
+- **The owner's words.** Players of games made in a similar way single out the words and the menus (the team's desk study of 23 December 2026, kept outside `main`: two games, about nine reviewers, read in part). The lead enters the owner's changes in three languages and runs the full check, which takes about nine minutes, and the owner plays one more round on the new file. When the time before the pair is too short for that, the pair plays the file the owner has already played, and the new words go into the next version.
 - **After a no at gate 4** the engineer builds the verb of the pitch that the owner ranked next. Gate 4 is asked again at hour 5:15, the call follows it, and the wave is left out. The owner tells visitor 3 the new hour directly after the no.
 - **After a no to the call, or with nobody at the telephone,** gate 1 reads "not tested".
 - **The clip.** Ten silent seconds of scripted play for two on the build of gate 4, as an MP4 file, with the title, the sentence and the theme absent. After `npm run build` the lead runs `node scripts/capture-play.mjs clip <game-folder> <game-folder>/dist .scratch/<game-id>-clip.mp4 --player <turns.mjs>`, where the engineer's `turns.mjs` plays the verb with both players' keys. The command lists every text on the screen during the clip, and the lead reads that list for the title, the sentence and the theme. The lead sends the clip to the owner at hour 3, and the owner sends it on during the call.
@@ -65,7 +66,7 @@ The five limits, the three numbers, the eight questions and the two checks of th
 
 ### Usage and checks
 
-- 13 briefs: designer, game master, engineer, producer, four of the wave, the cold play, up to four repairs. Eight of them start in the opening five hours. Six are planned at 7 percentage points of the 5-hour window each. The designer's pitches and the game master's check with the tables of Q5 each run a model of their own and are planned at 7 to 30 points: 30 is an upper bound from the practice day of 23 December 2026, with the work of other sessions inside the reading. The designer, the game master, the engineer and the producer come before the wave and take 28 to 74 points together. The window opens five hours before the wave, so its reset comes as the wave starts, and the four rows of the wave take 28 points of the new window. The plan is that no other session runs on 2 January; that day then measures both briefs. Above a reading of 75%, or once a weekly figure has reached its stop value, no agent starts.
+- 17 briefs: six of the pitch step (the designer, three game masters with one pitch each, the designer's repair, a further game master for the second verdict), engineer, producer, four of the wave, the cold play, up to four repairs. Twelve of them start in the opening five hours. The designer's seeds and pitches are planned at 7 to 30 percentage points of the 5-hour window, every other brief at 7. In the trial of the pitch step on 23 December 2026 the window went from 19% to 39% with the designer's brief and from 39% to 45% with the check of one pitch, with the work of every other session inside these readings; 30 is an upper bound from the practice day of the same date. The eight briefs before the wave take 56 to 79 points together. The last two of them, the engineer and the producer, start at a reading of 65% at most. The window opens five hours before the wave, so its reset comes as the wave starts, and the four rows of the wave take 28 points of the new window. The plan is that no other session runs on 2 January; that day then measures each brief alone. Above a reading of 75%, or once a weekly figure has reached its stop value, no agent starts.
 - An agent of the wave runs the quick check. The full check belongs to the lead and runs while no agent runs.
 
 ## Drawing the theme
@@ -86,7 +87,7 @@ Seven practice themes remain: *Echo · Thaw · Threshold · Too Many · Unfold �
 - [ ] A quiet room with one table and two chairs side by side, and a place for the owner behind the players, out of their sight.
 - [ ] A phone or camera with free storage on a stand, tried for ten seconds (`filming.md`).
 - [ ] The session sheet is printed on both sides of one A4 page. Two cards and three pens lie ready.
-- [ ] The spoken lines of the session sheet have been read aloud once in the pair's language, A1 to I without N1 to N3, with a stopwatch: ______ minutes. The plan of the 45 minutes holds up to five; above five, the second game leaves.
+- [ ] The spoken lines of the session sheet have been read aloud once in English, A1 to I without N1 to N3, with a stopwatch: ______ minutes. The plan of the 45 minutes holds up to five; above five, the second game leaves.
 - [ ] Laptop charged, charger at the table, updates done, sleep and notifications switched off.
 - [ ] The seven slips are in the bowl.
 
@@ -112,7 +113,7 @@ Agents run hours 0 to 7 once in a clone whose pushes stay on one machine. Placeh
 
 | Row of the day | Minutes planned | Minutes measured | Minutes lost, by cause |
 |---|---|---|---|
-| Draw to three pitches | 45 | 7, for the game master's check of one pitch; the draw and the three pitches are unmeasured | none |
+| Draw to three pitches | 45 | 7 and 9, for the game master's check of one pitch; 13, for the designer's eight seeds and three pitches in the trial of 23 December on the theme "Ritual"; the draw, the repair and the second verdict are unmeasured | none |
 | Pick to a full round that passes the full check | 135 | 43 | 14: failed checks 9, places of the starter looked up 5 |
 | Clip and the files for the call | 15 | 1, once `capture-play.mjs` could start a game for two (pull request #64) | none inside the minute |
 | The wave, integrated | 135 | 47: the wave card 1.5, the four rows 28, the joined game 17 | 9 for the joined game: its full check found the volume line on the title of the new look, and ran again after the repair. Inside the rows, while the others worked: 13, 9.5, 5 and 5, by a browser check that read too late on a busy machine, by command limits and by outlines of the hands that were too alike. Under 1 for a general agent in the place of `producer`. |

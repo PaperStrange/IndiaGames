@@ -74,6 +74,8 @@ A round on a stage has to end, and it holds the room when the winner is open unt
 
 The figure of one round in ten is the team's hypothesis. A pitch that fails E1 is changed before it is shown. A pitch that fails E2 is shown with its number.
 
+**A question for one of the seeds.** Name the tool in the player's hand and the trace it leaves. Can the trace be the level? It helps to find a seed and tests none; a pitch without a tool leaves it out.
+
 One of the three pitches uses one of the owner's rule tricks (`docs/knowledge/play-notes.md`). For a rule with a price, the highest and the lowest value of both sides are compared before any code is written (card G-6 in `docs/knowledge/game-design.md`).
 
 ## The nine pitches of the drill, as examples
