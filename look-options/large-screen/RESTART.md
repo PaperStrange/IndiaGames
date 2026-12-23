@@ -1,6 +1,6 @@
 # Looks on a large screen: restart note, 23 December 2026, 16:46 UTC
 
-The package Q13 of `docs/jam-readiness-2026-12-23/PLAN.md` is delivered as the draft pull request #80, head `3d3ef32`, with the verdict "ready" as its first comment. The lead merges it after rehearsal 2. No session works on 1 January. One agent at a time, a commit and a push after every step. This branch is never merged; the package lives on `design/looks-large-screen-2026-12-23`.
+The package Q13 of `docs/jam-readiness-2026-12-23/PLAN.md` is merged: pull request #80, head `3d3ef32`, merge commit `ee27340` on `main`, 23 December 2026. No session works on 1 January. One agent at a time, a commit and a push after every step. This branch is never merged; the package lives on `design/looks-large-screen-2026-12-23`.
 
 The three-dimensional sample for Tom's Notebook belongs to the notebook studio (`session_01AqxdFi52fmsnNAgLbWSJ1J`). It may ask this session to read the sample's colours against the look Overprint; the answer goes to it directly.
 
@@ -51,10 +51,9 @@ Session `session_01AqxdFhfDChhjxgaXW73K81`. Its build has the option `--stray-li
 
 ## Next steps
 
-1. Until the merge: this session is subscribed to pull request #80 and repairs a finding inside its own files. A check-in is scheduled for 23 December, 17:34 UTC.
-2. The merge order: pull request #80 before the stage build, or together with it. With the `house-lights.js` of `main` the look check of the stage build stops at a text for the room with 6.27 to 1 (limit 7). The workshop reports that its layout check and its look check pass at `840171a` with these two look files. After the merges of 3 January: `npm run check:look -- --stray-light 0.1` with Slant and House lights on `main`, where the workshop's build and these look files stand together for the first time.
-3. After the watcher's reading in rehearsal 3 (10 January): a repair of the inks or the roles, if the reading asks for one, before 20 January.
-4. Looks 2, 3 and 9 stay unbuilt until the owner has seen Slant and House lights in the game. Looks 3 and 9 could use Phaser's lit normal maps, with a reading of the lit states added to the check; Slant and House lights state five inks or fewer with no colour between them. Nothing of it is built before 3 January.
+1. The workshop reports that its layout check and its look check pass at `840171a` with these two look files, which `main` now holds. After the merge of the stage build, planned for 3 January: `npm run check:look -- --stray-light 0.1` with Slant and House lights on `main`, where the workshop's build and these look files stand together for the first time.
+2. After the watcher's reading in rehearsal 3 (10 January): a repair of the inks or the roles, if the reading asks for one, before 20 January.
+3. Looks 2, 3 and 9 stay unbuilt until the owner has seen Slant and House lights in the game. Looks 3 and 9 could use Phaser's lit normal maps, with a reading of the lit states added to the check; Slant and House lights state five inks or fewer with no colour between them. Nothing of it is built before 3 January.
 
 ## Files here
 
