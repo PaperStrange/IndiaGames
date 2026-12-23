@@ -1,6 +1,6 @@
 # Restart record, 23 December 2026
 
-State at 01:25 UTC, for the session that continues the lead's work. The other files of this folder are working records: the maps and plans of 22 December, the pitch drill, and the owner's answers.
+State at 02:00 UTC, for the session that continues the lead's work. The other files of this folder are working records: the maps and plans of 22 December, the pitch drill, the owner's answers, and the panel of 23 December (`plan-2-*.md`, with the joined plan in `PLAN-2026-12-23.md`).
 
 ## From the owner
 
@@ -8,42 +8,44 @@ State at 01:25 UTC, for the session that continues the lead's work. The other fi
 - 22 December 2026: "Yes, merge all ready pull requests from here on." The lead merges a pull request to `main` once its review reads "ready" and its checks pass, reads the Pages address back and reports.
 - 22 December 2026: rehearsal 2 is on Saturday 2 January 2027, rehearsal 3 on 9 and 10 January 2027.
 - 22 December 2026: "Maybe you should assign more tasks to the subsession using opus 5.6 instead of running all by your self. Make sure all sub session have a clear mindset of its own work and context"
-- 23 December 2026: "What's going on now, seems all stopped here". Every session had finished its list. The lead handed out work again within the hour and started the plan for the weeks up to the jam.
+- 23 December 2026: "What's going on now, seems all stopped here". Every session had finished its list. The lead handed out work again within the hour.
+- 23 December 2026: "Keep going, show me the plan board when ready". The board was updated at 01:45 UTC, and the owner has its link.
 
 `OWNER-ANSWERS-2026-12-22.md` holds the other answers of 22 December in the owner's words.
 
 ## `main`
 
-Head `295eed7`. No pull request is open. Of the plan of 22 December (`docs/jam-readiness-2026-12-22/PLAN.md`), these packages are on `main`: P0 to P8, the results of P11, P13 with the two look files Slant and House lights, P14, P15 and P16. The engine is built from Phaser's own source files without its video polyfill. P9, P10 and P12 are open.
+Head `1e3449a`. No pull request is open. On `main` from the plan of 22 December: P0 to P9, the results of P11, P13 with the two look files, P14, P15 and P16, and the engine built from Phaser's own source files without its video polyfill. P10 (the owner's laptop check) and P12 (the named commit, Q2 of the new plan) are open.
+
+## The plan of 23 December
+
+`PLAN-2026-12-23.md` in this folder: six reasons, packages Q1 to Q20 with session, days and exit test, the owner's six asks, the usage rule, the decisions and what is left out. Every session has its packages by message. To do: bring it to `main` as `docs/jam-readiness-2026-12-23/PLAN.md` with `plan-2-ground-showcase.md` as `SHOWING.md` beside it, through a pull request after `/pr-review`; the routine queue then adds the pointers in `docs/ggj-2027/README.md` and `CLAUDE.md` inside Q12.
 
 ## Sessions
 
-| Session | Id | Files of its own | State at 01:25 UTC |
+| Session | Id | State at 02:00 UTC | Next |
 |---|---|---|---|
-| Lead | `session_01AqxdFhAkSAYYgUK22aG5dg` | the plan, decisions with the owner, merges | planning panel running |
-| Routine queue | `session_01AqxdFf9xFLdRmuY2rYdPQb` | reviews, `CLAUDE.md`, `.claude/`, three knowledge files, `docs/ggj-2027/README.md`, `PLAYBOOK.md`, `SWARM.md` | P9 on `plan/routine-lines-2026-12-23` |
-| Starter workshop | `session_01AqxdFhfDChhjxgaXW73K81` | `templates/game-starter/`, three scripts | the demo build on `plan/starter-demo-build-2026-12-23`, a draft until 3 January; P12 on `fix/starter-day-repairs-2026-12-22` |
-| Look studio | `session_01AqxdFeKRVr5PhwPxgh1pGw` | the look study, `docs/knowledge/art-direction.md`, `templates/game-starter/src/looks/` | no open work |
-| Rehearsal desk | `session_01AqxdFi5jb3pwuqHxDQ4wiN` | `docs/ggj-2027/REHEARSAL-2.md`, `REHEARSAL-3.md`, `sheets/`, `scripts/package-submission.sh`, `scripts/capture-play.mjs` | no open work; waits for the owner's answers |
-| Practice lead | `session_01AqxdFgxT1L7nsW2i1GoMSY` | practice days on checkpoint branches | a second practice day from `main`: theme Duality drawn, `/jam-kickoff` running |
+| Lead | `session_01AqxdFhAkSAYYgUK22aG5dg` | plan joined, board shown | the plan's pull request; Q5 on 26 and 27 December |
+| Routine queue | `session_01AqxdFf9xFLdRmuY2rYdPQb` | P9 merged as `1e3449a` | the practice lead's findings; Q4 on 26 and 27 December, Q12 on 27 to 30 December |
+| Starter workshop | `session_01AqxdFhfDChhjxgaXW73K81` | Q2 at `6158b6c` in its third review; Q7 begun | Q2's pull request; Q7, Q8, Q9 as drafts merged on 3 January |
+| Look studio | `session_01AqxdFeKRVr5PhwPxgh1pGw` | paused until 26 December 09:00 UTC | Q13 to 7 January |
+| Rehearsal desk | `session_01AqxdFi5jb3pwuqHxDQ4wiN` | Q1 and Q10 on `plan/stage-sheets-2026-12-23` | the two texts for the owner on 24 December; the pitch sheet by 26 December; Q11 from 28 December |
+| Practice lead | `session_01AqxdFgxT1L7nsW2i1GoMSY` | Q3: theme Duality, `/jam-kickoff` running | closes on 25 December; then the lead opens a new session on its branch for the recovery step; Q6 on 28 to 30 December |
 
-The practice lead was opened from `main` on 23 December, so it starts `producer`, `game-master`, `art-director` and `market-scout` by name. A session opened before 22 December cannot. The lead of a rehearsal or of the jam is a session opened that day from `main`.
-
-## The plan from 23 December to the jam
-
-A panel writes it: two ground sheets (the kit measured for a demo day; what decides awards at a showing), four plans (stage, clock, player, sceptic), two judgements (the award; the dates) and a critic. Its files lie in `.scratch/plan-2/` of the lead's container: `BRIEF.md`, `ground-kit.md`, `ground-showcase.md`, `plan-<lens>.md`, `judgement-award.md`, `judgement-dates.md`, `critic.md`. The lead joins them into one plan, brings it to `main` through a pull request, hands each session its packages and updates the plan board for the owner.
+The lead of a rehearsal or of the jam is a session opened that day from `main`, because an older session cannot start the roles added on 22 December by name.
 
 ## With the owner
 
-The owner holds three things since 22 December and has not answered yet: the session file for the quarter of an hour at the laptop (P10), a link to Same Potato, and a link to the starter's sample in three looks. Asked once and open: the invitation of three people for 2 January, the line of codes for 2 January, whether the ten-second clip plays on the owner's telephone, the promises about the key log, the registration at the owner's site with its two questions, and the diversifiers in January. Each of these is asked once, with its context, and is left out of later messages.
+Shown on the board under "Your part", each asked once: on 24 December the invitation, the registration and the message to the site (the desk's two texts go to the owner that day, with the question which days of the jam week are free); by 28 December one sitting at the laptop with a second person (the laptop check file, the link to Same Potato, the link to the two looks). Still open from 22 December: whether the ten-second clip plays on the owner's telephone, and the promises about the key log. These two travel with the message of 24 December and are left out of other messages.
 
 ## Usage
 
-At 00:54 UTC: the 5-hour window at 10%, with its reset at 03:30 UTC; the weekly figure at 43% and the second weekly figure at 46%, both with their reset on 26 December 2026 at 09:00 UTC. The practice run of 22 December took 27 points of one 5-hour window for nine briefs.
+At 01:36 UTC: the 5-hour window at 69%, with its reset at 03:30 UTC; the week at 51%, with its reset on 26 December 2026 at 09:00 UTC. The rule up to that reset: one agent at a time in each session, every session stops at 80% of the week, and the last 20 points belong to the lead's answers to the owner and to merges. A check-in for the lead is scheduled for 03:40 UTC.
 
 ## Next for the lead
 
-1. Read the panel's judgements and its critic, join the plan, and hand out the packages.
-2. Merge what reads "ready": P9 from the routine queue, P12 from the starter workshop. The demo build stays a draft until 3 January.
-3. Read the practice lead's reports at the end of each phase, and route its list of places where a routine could not be followed to the session that owns each file.
-4. A check-in for the lead is scheduled for 03:40 UTC. While any session has open work, one check-in stays scheduled.
+1. At the check-in: the readings, the reports of the sessions, and the pull request of the plan.
+2. On 24 December: the message to the owner with the desk's two texts. Merge Q2 and the stage sheets when they read "ready".
+3. On 25 December: open a new session on the practice lead's pushed branch with its restart note alone, as the recovery step of Q3.
+4. On 26 and 27 December: Q5, the test of the judge, as a workflow, with the texts mixed by the lead.
+5. On 27 December: the brief of Q6 to the practice lead.
