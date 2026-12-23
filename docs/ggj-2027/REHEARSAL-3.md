@@ -68,7 +68,7 @@ The owner picks with both numbers and with what the audience did in those second
 
 ### Questions to the owner's site
 
-[`sheets/site-questions.md`](sheets/site-questions.md) holds twelve questions as one message that the owner sends. The two that weigh most: who decides the awards and by what, and which hours count as a team's working time.
+[`sheets/site-questions.md`](sheets/site-questions.md) holds twelve questions: three went to the organisers on 22 December 2026, the owner sends six more in one follow-up, and the site's page shows the others. The two that weigh most: who decides the awards and by what, and which hours count as a team's working time.
 
 ## Gates 1 to 4
 
