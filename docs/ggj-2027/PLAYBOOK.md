@@ -13,7 +13,7 @@ For a new game made from a theme in one weekend at a jam site. It keeps the proj
 | `game-master` | The check of the three pitches against the team's design cards, and the lessons from each playtest. | |
 | `art-director` | Three look stances while the verb is grey-boxed, the look direction in `DESIGN.md` after the owner's pick, the check of art work against it. | |
 | `gameplay-engineer` | Rules, scenes, tests. Owner of "it runs and a round can be finished". | |
-| `game-artist` | Palette, textures, HUD, title and end screens in `src/art.js`. | |
+| `game-artist` | The look file in `src/looks/` (palette, text styles, the players, the ground of each screen) and every other texture in `src/art.js`. | |
 | `audio-designer` | Sounds and music as code in `src/sounds.js`. The owner approves the mix by ear. | |
 | `writer-localizer` | Title, description, every on-screen word in `src/locales.js`, ja and zh-Hans drafts. | |
 | `playtester` | Plays cold in a real browser and reports what a newcomer meets. | |
@@ -46,12 +46,12 @@ Hours count from the theme announcement at the site. Sites in the study announce
 
 | Hour | Goal | Exit test |
 |---|---|---|
-| 0–1 | `/jam-kickoff <theme>`: the theme's meanings, three pitches from different readings, each with the four pitch questions answered, and the game master's check of the three. **The owner picks one.** | One sentence a stranger understands. One verb. Gates 1 and 2 as drafts. |
+| 0–1 | `/jam-kickoff <theme>`: the theme's meanings, three pitches from different readings, each with the four pitch questions and the table questions ([`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md)) answered, and the game master's check of the three. **The owner picks one.** | One sentence a stranger understands. One verb. Gates 1 and 2 as drafts. |
 | 1–2 | Branch, scaffold, grey-box the verb with plain shapes. The producer opens `WAVES.md`. | The owner performs the verb and the game answers. |
 | 2–6 | **First playable**: start → play → lose or win → restart. The art director prepares three look stances on one page. | `npm run check` passes. The owner plays one full round. Gate 4. |
 | 6–8 | The owner plays for ten minutes. Is the verb worth building on with no art? A "no" changes the verb at this point. **The owner picks a look stance and names the one strength of the entry: look, sound, design or use of the theme.** | A yes, said out loud. A look direction and the one strength in `DESIGN.md`. |
 | 8–20 | Parallel build in waves (`/jam-wave`): rules, art, sound, text, one owner per file. `/playtest` after every second wave. `/jam-night` while the owner rests. | Still worth playing. Still passes. |
-| 20–24 | Second full playtest, with outside people where the site allows: a pair who play cold for gates 2 and 3, and one more person who hears the sentence for gate 1. The owner decides the cut proposals. | A stranger finishes a round without help. Gates 1 to 3. |
+| 20–24 | Second full playtest, with outside people where the site allows: a pair who play cold for gates 2 and 3 on the session build (`npm run build:session`), the only build that keeps the key log, and one more person who hears the sentence for gate 1. The owner decides the cut proposals. | A stranger finishes a round without help. Gates 1 to 3. |
 | 24–36 | Content and feel in waves: more situations within the same systems. A response to every action. | Every addition is on the Should list. |
 | 36–42 | **Feature freeze at 36.** Defects, the opening thirty seconds, title, end screen, credits, three languages complete. | The opening explains itself. |
 | 42–44 | `/jam-ship`: review, export, package, captures, description, statement of AI use. The owner uploads and plays the uploaded build in a clean browser. | The uploaded build plays. |
@@ -92,9 +92,9 @@ After the jam, `/jam-keep` puts what people did with the build, the team's measu
 
 - The producer writes each wave card in `WAVES.md`, and the lead launches the rows that run together in one message (`/jam-wave`).
 - The usage reading sets the size of a wave, up to five agents. No brief is launched above 75% of a 5-hour window or once either weekly figure has reached the owner's stop value for it (`SWARM.md`).
-- Each agent gets one task on its own files with an exit test ("`npm run check` passes and the player can now …"). Independent tasks are launched together.
-- The engineer goes ahead of the others on any change to the round's state object, the texture names, the sound names passed to `playSound`, or the text keys passed to `t`. Art, audio and text follow those names.
-- After a parallel round the lead runs `npm run check`, and then the owner plays. An agent's report counts once the check and the owner's hands agree with it.
+- Each agent gets one task on its own files with an exit test ("`npm run check:quick` passes and the player can now …", with the command that `/jam-wave` adds for looks, sounds and browser checks). Independent tasks are launched together.
+- The engineer goes ahead of the others on any change to the round's state object, the texture names, the events and sound names in `src/events.js`, or the text keys passed to `t`. Art, audio and text follow those names.
+- After a parallel round, when no agent runs, the lead alone runs `npm run check`, and then the owner plays. An agent's report counts once the check and the owner's hands agree with it.
 - The playtester receives the build and no design record. The value of a cold play is what a newcomer works out alone.
 
 ## Decided by the owner

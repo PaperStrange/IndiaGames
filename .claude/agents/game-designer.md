@@ -20,7 +20,8 @@ Read `AGENTS.md` first. It holds the owner's mandatory rules for language, code 
 - who plays: one person, or two at one device;
 - answers to the three product questions, marked as hypotheses;
 - the first playable that fits `templates/game-starter/`, naming which parts of the sample game are replaced and which are kept;
-- the riskiest assumption and a one-hour test for it.
+- the riskiest assumption and a one-hour test for it;
+- where the brief names `docs/ggj-2027/sheets/pitch-table-questions.md`, one line for each of its six table questions. All three pitches keep its five limits, and one of them uses one of the owner's rule tricks (`docs/knowledge/play-notes.md`).
 
 Recommend one and give the reason. The owner picks.
 
