@@ -1,4 +1,4 @@
-import { addPlayerMark, addText, fitWidth, SIZES } from './art.js';
+import { addPlayerMark, addText, fitWidth, plateWithGround, SIZES } from './art.js';
 import { t } from './i18n.js';
 import { bySize } from './text-size.js';
 import { TUNING } from './tuning.js';
@@ -18,10 +18,11 @@ export const LESSONS = [
 ];
 
 // 两种版面（见 src/text-size.js），单位是 world 像素。y 是这一行的下边缘（originY 是 1）或者上边缘（originY 是 0）。
-// large 里它在 HUD 的下面、画面的上半部分：前面的人的头会挡住画面的下半部分
+// large 里它在 HUD 的下面、画面的上半部分：前面的人的头会挡住画面的下半部分。
+// 玩家、mote 与 shade 常常经过那里，所以它在 large 里有底板，它们从底板的下面经过
 const LAYOUTS = {
-  usual: { y: TUNING.view.height - 20, originY: 1, size: 32 },
-  large: { y: 192, originY: 0, size: 36 },
+  usual: { y: TUNING.view.height - 20, originY: 1, size: 32, hasPlate: false },
+  large: { y: 192, originY: 0, size: 36, hasPlate: true },
 };
 // 标记的中心与文字左边缘之间的距离。文字向右移动 MARK_SHIFT，标记与文字一起处在这一侧的中央
 const MARK_GAP = 28;
@@ -38,7 +39,7 @@ export function nextLesson(learned) {
 // 返回 { texts, learn, end }：texts[index] 是玩家 index 的那一行；learn(index, id) 表示玩家 index 做到了 id；
 // end(index) 收起玩家 index 的那一行，用在他离开场地的时候
 export function addLessons(scene, labelKeys) {
-  const { y, originY, size } = bySize(LAYOUTS);
+  const { y, originY, size, hasPlate } = bySize(LAYOUTS);
   const playerCount = labelKeys.length;
   // 只有一个玩家时不需要标记说明这一行属于谁
   const hasMark = playerCount > 1;
@@ -47,6 +48,7 @@ export function addLessons(scene, labelKeys) {
   const lessons = labelKeys.map((labels, index) => {
     const x = (TUNING.view.width * (index + 0.5)) / playerCount + (hasMark ? MARK_SHIFT : 0);
     const text = addText(scene, x, y, '', size).setOrigin(0.5, originY).setDepth(LESSON_DEPTH);
+    if (hasPlate) plateWithGround(text);
     const mark = hasMark ? addPlayerMark(scene, x, y, index).setDepth(LESSON_DEPTH) : null;
     return { labels, text, mark, learned: new Set() };
   });

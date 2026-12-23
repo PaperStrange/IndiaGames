@@ -49,10 +49,11 @@ const signTextures = [...SIGN_TEXTURES, ...(CHECKED_KEYS.length > 1 ? PLAYER_TEX
 //   readEach(entries, others)      读 entries 里的每一个图形，每一项是 { object, under }。读一个图形的那一刻，它的四周没有 entries 与 others 里
 //                        其余的对象，under 里的除外：它们在这个图形的下面，两个画面里都有。
 //                        返回的每一项是 { texture, box, shown, ground }：shown 是有这个图形的画面，ground 是没有它的画面
-//   listPassingTexts()   一局进行的时候从图形上面经过的文字，例如得分，每一项是 { text, under }：under 是此刻在它下面的图形，
-//                        每一项是 { texture, isUnderLetters }，isUnderLetters 表示图形的中心在笔画的下面。正在从 HUD 下面经过的文字不在里面
-const installPixelReader = (page) =>
-  page.addInitScript(([reach, smallestAlpha]) => {
+//   listPassingTexts()   一局进行的时候与图形重叠的文字，例如从图形上面经过的得分，每一项是 { text, under }：under 是此刻在它下面的图形，
+//                        每一项是 { figure, isUnderLetters }，isUnderLetters 表示图形的中心在笔画的下面。正在从 HUD 下面经过的文字不在里面。
+//                        文字的尺寸为 large 时教学也在里面：它停在场地的上半部分，图形从它的下面经过
+const installPixelReader = (page, size) =>
+  page.addInitScript(([reach, smallestAlpha, readsLessons]) => {
     window.hide = (objects) => {
       for (const object of objects) object.scene.cameras.main.ignore(object);
     };
@@ -123,10 +124,12 @@ const installPixelReader = (page) =>
       }));
     };
     window.listPassingTexts = () => {
-      const objects = window.game.scene.getScene('play').children.list.filter(({ visible }) => visible);
+      const play = window.game.scene.getScene('play');
+      const objects = play.children.list.filter(({ visible }) => visible);
       const { players, marks, others } = window.listFigures();
       const figures = [...players, ...marks.map(({ object }) => object), ...others].filter((object) => object !== null);
-      const passing = window.describeEffects().effects.map(({ object }) => object);
+      const lessons = readsLessons ? play.lessons.texts.filter(({ visible }) => visible) : [];
+      const passing = [...window.describeEffects().effects.map(({ object }) => object), ...lessons];
       const touch = (first, second) => meet(first.getBounds(), second.getBounds());
       const isUnderLetters = (figure, text) => {
         const { left, top, right, bottom } = text.getBounds();
@@ -135,17 +138,18 @@ const installPixelReader = (page) =>
         return centerX > left + padding.left && centerX < right - padding.right && centerY > top + padding.top && centerY < bottom - padding.bottom;
       };
       const listUnder = (text) =>
-        figures.filter((figure) => touch(figure, text)).map((figure) => ({ texture: figure.texture.key, isUnderLetters: isUnderLetters(figure, text) }));
+        figures.filter((figure) => touch(figure, text)).map((figure) => ({ figure, isUnderLetters: isUnderLetters(figure, text) }));
       return passing
         .filter((object) => object.type === 'Text' && object.alpha >= smallestAlpha)
         .filter((text) => !objects.some((object) => object.depth > text.depth && touch(object, text)))
         .map((text) => ({ text, under: listUnder(text) }));
     };
-  }, [LARGEST_REACH, SMALLEST_ALPHA]);
+  }, [LARGEST_REACH, SMALLEST_ALPHA, size === 'large']);
 
-// 一个 scene 的文字。每一项是 { words, box, shown, recoloured }：文字四周的两个画面，平常的，与只有这段文字换成另一种颜色的。
+// 一个 scene 的文字。每一项是 { words, box, coveredBoxes, shown, recoloured }：文字四周的两个画面，平常的，与只有这段文字换成另一种颜色的；
+// box 是文字在画面里的外框，coveredBoxes 是中心在笔画下面的每一个图形的外框。
 // 一局进行的时候，场地上的图形与得分这样的文字会从别的文字下面经过，所以量一段文字的那一刻把它们藏起来，
-// 底色是 look 画出的背景。得分这样的文字从图形的上面经过，量它的那一刻图形留在它的下面。onlyPassing 为 true 时只读得分这样的文字
+// 底色是 look 画出的背景。listPassingTexts 列出的文字与图形重叠，量它们的那一刻图形留在它们的下面。onlyPassing 为 true 时只读这些文字
 const readTexts = (page, sceneKey, onlyPassing) =>
   page.evaluate(
     ([key, smallestAlpha, leavesOutStill]) => {
@@ -155,27 +159,36 @@ const readTexts = (page, sceneKey, onlyPassing) =>
       const isStill = (object) =>
         object.type === 'Text' && object.visible && object.alpha >= smallestAlpha && object.text.trim() !== '' && !passing.includes(object);
       const stillTexts = leavesOutStill ? [] : scene.children.list.filter(isStill);
-      const passingTexts = key === 'play' ? window.listPassingTexts().map(({ text }) => text) : [];
+      const passingTexts = key === 'play' ? window.listPassingTexts() : [];
       const figures = [...players, ...marks.map(({ object }) => object), ...others].filter((object) => object !== null);
-      const hidden = new Set([...figures, ...passing, ...stillTexts]);
+      const hidden = new Set([...figures, ...passing, ...stillTexts, ...passingTexts.map(({ text }) => text)]);
       window.hide(hidden);
       // 与 ink 相差最多的颜色：每个通道取离它最远的一端
       const farthest = (ink) =>
         `#${[1, 3, 5].map((at) => (Number.parseInt(ink.slice(at, at + 2), 16) < 128 ? 'ff' : '00')).join('')}`;
-      const readAll = (texts) => {
+      const boxInArea = (figure, area) => {
+        const { left, top, width, height } = figure.getBounds();
+        return { x: left - area.left, y: top - area.top, width, height };
+      };
+      const readAll = (entries) => {
+        const texts = entries.map(({ text }) => text);
         const footprints = texts.map((text) => [window.areaAround(text)]);
         const inks = texts.map(({ style }) => style.color);
         const hideAgain = (index) => window.hide([texts[index].setColor(inks[index])]);
         const shown = window.readApart(footprints, (index) => window.show([texts[index]]), hideAgain);
         const recoloured = window.readApart(footprints, (index) => window.show([texts[index].setColor(farthest(inks[index]))]), hideAgain);
-        return texts.map((text, index) => ({
-          words: text.text,
-          box: footprints[index][0].box,
-          shown: shown.get(index),
-          recoloured: recoloured.get(index),
-        }));
+        return entries.map(({ text, under }, index) => {
+          const [area] = footprints[index];
+          return {
+            words: text.text,
+            box: area.box,
+            coveredBoxes: under.filter(({ isUnderLetters }) => isUnderLetters).map(({ figure }) => boxInArea(figure, area)),
+            shown: shown.get(index),
+            recoloured: recoloured.get(index),
+          };
+        });
       };
-      const readStill = readAll(stillTexts);
+      const readStill = readAll(stillTexts.map((text) => ({ text, under: [] })));
       window.show(figures);
       const readPassing = readAll(passingTexts);
       window.show(hidden);
@@ -214,7 +227,7 @@ const readShown = (page) =>
   page.evaluate(() => {
     if (!window.game.scene.isActive('play')) return null;
     const { players, others } = window.listFigures();
-    const describePassing = ({ text }, { texture, isUnderLetters }) => `${text.text} over ${isUnderLetters ? 'the middle of ' : ''}${texture}`;
+    const describePassing = ({ text }, { figure, isUnderLetters }) => `${text.text} over ${isUnderLetters ? 'the middle of ' : ''}${figure.texture.key}`;
     return {
       players: players.map((figure) => (figure === null ? null : figure.texture.key)),
       others: others.map((figure) => figure.texture.key),
@@ -309,9 +322,13 @@ async function measureLook(browser, look) {
     const place = `${screen}, ${size}, ${lang}`;
     const found = await readTexts(page, sceneKey, onlyPassing);
     assert.ok(found.length > 0, `${place}: the screen has texts`);
-    for (const { words, box, shown, recoloured } of found) {
+    for (const { words, box, coveredBoxes, shown, recoloured } of found) {
       const isForAudience = size === 'large' && isForRoom(words, lang);
-      texts.push({ place, words: words.replaceAll('\n', ' / '), contrast: measureText(shown, recoloured, box, strayLight), isForAudience });
+      const measure = (part) => measureText(shown, recoloured, part, strayLight);
+      // 图形的上面没有笔画时，这个位置没有对比度可量，例如图形正好在两个词之间
+      const coveredContrasts = coveredBoxes.map(measure).filter((contrast) => contrast !== null);
+      const whole = measure(box);
+      texts.push({ place, words: words.replaceAll('\n', ' / '), contrast: whole === null ? null : Math.min(whole, ...coveredContrasts), isForAudience });
     }
   };
 
@@ -335,7 +352,7 @@ async function measureLook(browser, look) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion });
     const page = await context.newPage();
     await watch(page, `${look} ${size} ${lang}`);
-    await installPixelReader(page);
+    await installPixelReader(page, size);
     // 读取像素的函数自己画出画面，所以前进的时候画面只画第一步
     const stepper = await openStepped(page, builtFileUrl('dist', { look, size, lang, seed: 1 }), Infinity);
     return { context, page, stepper, size, lang };
@@ -352,7 +369,7 @@ async function measureLook(browser, look) {
     await stepper.step();
     await measureFigures(page);
     // 每隔一段时间量一次图形与文字，场地上出现还没有量过的图形时也量一次。
-    // 得分这样的文字第一次出现、第一次碰到一种图形、这种图形的中心第一次到了笔画下面的时候，单独量这样的文字
+    // 与图形重叠的文字第一次出现、第一次碰到一种图形、这种图形的中心第一次到了笔画下面的时候，单独量这样的文字
     const measuredPassings = new Set();
     let stepsLeft = 0;
     await playToEnd(page, async (count) => {
@@ -420,12 +437,11 @@ async function measureLook(browser, look) {
   };
 
   // 颜色来自 look，与语言和文字的尺寸无关；换一种语言或尺寸，文字在背景上的位置与宽度随之改变。
-  // 全部语言用第一种尺寸，别的尺寸与演示用第一种语言。每种尺寸都量完整的一局，因为得分与失去生命的数字也是给观众读的。
+  // 全部语言用每一种尺寸打开每一个画面，演示用第一种语言。每种尺寸用第一种语言量完整的一局，因为得分与失去生命的数字也是给观众读的。
   // 每一项有自己的页面，全部页面同时前进
   const [firstLang] = LOCALES;
   await Promise.all([
-    ...checkedLocales.map((lang) => measureScreens(TEXT_SIZES[0], lang, lang === firstLang)),
-    ...TEXT_SIZES.slice(1).map((size) => measureScreens(size, firstLang, true)),
+    ...TEXT_SIZES.flatMap((size) => checkedLocales.map((lang) => measureScreens(size, lang, lang === firstLang))),
     ...TEXT_SIZES.map((size) => measureTitleOverDemo(size, firstLang)),
   ]);
   const overlaps = CHECKED_KEYS.length > 1 ? await measureOutlines() : [];
@@ -494,7 +510,7 @@ function report(look, { texts, players, marks, things, signs, overlaps }) {
 async function checkTiltedImages(browser) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await watch(page, 'tilted images');
-  await installPixelReader(page);
+  await installPixelReader(page, TEXT_SIZES[0]);
   await openStepped(page, builtFileUrl('dist', { lang: 'en' }));
   const { squareCount, missingPixelCount } = await readTiltedSquares(page);
   assert.equal(missingPixelCount, 0, `${squareCount} tilted squares show whole: ${missingPixelCount} of their pixels are missing`);

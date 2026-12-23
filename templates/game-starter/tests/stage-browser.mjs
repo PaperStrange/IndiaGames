@@ -283,6 +283,31 @@ async function checkWaysBack(mode) {
   await clickControl(page, 'over', 'titleControl');
   await assertFreshTitle(opened, `a new click after a held pointer, ${mode}`);
   passed(`with ${mode}, a pointer held through the hold of the result and lifted on the control does nothing, and a new click leads to the title screen`);
+
+  // 在暂停画面或结算画面上按下、一直按住到标题画面的 pointer，抬起时没有玩家因此准备好；重新点按才算。
+  // freeSpot 在左半边，三个画面在那里都没有控件
+  const freeSpot = { x: VIEWPORT.width * 0.1, y: VIEWPORT.height * 0.8 };
+  for (const sceneKey of ['pause', 'over']) {
+    await startRoundWith(opened, mode);
+    if (sceneKey === 'pause') await pauseByKey(opened);
+    else {
+      await stepToResult(opened);
+      await waitForAgainPrompt(opened);
+    }
+    await page.mouse.move(freeSpot.x, freeSpot.y);
+    await page.mouse.down();
+    await step(2);
+    await page.keyboard.press('KeyT');
+    await assertFreshTitle(opened, `T with a held pointer on the ${sceneKey} screen, ${mode}`);
+    await page.mouse.up();
+    await assertFreshTitle(opened, `the held pointer from the ${sceneKey} screen lifts on the title, ${mode}`);
+  }
+  await chooseMode(page, mode);
+  await page.mouse.click(freeSpot.x, freeSpot.y);
+  await step(2);
+  if (MODE_PLAYER_COUNTS[mode] === 1) assert.ok(await isSceneActive(page, 'play'), `${mode}: a new click starts the round`);
+  else assert.deepEqual((await readTitle(page)).ready, [true, false], `${mode}: a new click makes player 1 ready`);
+  passed(`with ${mode}, a pointer held from the pause or the result to the title screen makes no player ready when it lifts, and a new click does`);
   await opened.context.close();
 }
 
