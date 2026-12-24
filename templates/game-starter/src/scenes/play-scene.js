@@ -32,6 +32,7 @@ import {
   roundEndReason,
   roundPhase,
   roundResult,
+  settleLead,
   shadeSpeed,
   startDash,
   touchShade,
@@ -285,6 +286,8 @@ export class PlayScene extends Phaser.Scene {
   update(time, delta) {
     if (this.state.finished) return;
 
+    // physics 在 update 之前算出这一步的碰撞，所以这一步的得分已经在 this.state 里
+    this.decideLead();
     const before = this.state;
     const step = advanceRound(before, delta / 1000, TUNING);
     this.state = step.round;
@@ -375,26 +378,22 @@ export class PlayScene extends Phaser.Scene {
 
   collectMote(index, mote) {
     if (this.state.finished) return;
-    const before = this.state;
-    const { round, gained } = pickupMote(before, index, TUNING);
+    const { round, gained } = pickupMote(this.state, index, TUNING);
     this.state = round;
     const figure = this.playerSprites[index];
     happen(this, 'pickup', { x: mote.x, y: mote.y, words: `+${gained}`, figure, player: index, combo: round.players[index].combo });
-    this.showIfDecisive(before, index);
     this.lessons.learn(index, 'gather');
     mote.destroy();
     this.spawnMote();
   }
 
   touchShade(index, shade) {
-    const before = this.state;
-    const { round, outcome, gained } = touchShade(before, index, TUNING);
+    const { round, outcome, gained } = touchShade(this.state, index, TUNING);
     if (outcome === 'none') return;
     this.state = round;
     const sprite = this.playerSprites[index];
     if (outcome === 'smash') {
       happen(this, 'smash', { x: shade.x, y: shade.y, words: `+${gained}`, figure: sprite, player: index });
-      this.showIfDecisive(before, index);
       this.lessons.learn(index, 'smash');
       shade.destroy();
       return;
@@ -414,9 +413,12 @@ export class PlayScene extends Phaser.Scene {
     this.finishIfOver();
   }
 
-  // 玩家 index 刚刚得分，before 是得分之前的 round。这次得分决定胜负时，它有自己的声音与最强的画面
-  showIfDecisive(before, index) {
+  // 每一步的得分全部算完之后执行一次。它们决定胜负时，有自己的声音与最强的画面
+  decideLead() {
+    const before = this.state;
+    this.state = settleLead(before);
     if (!isDecisive(before, this.state, TUNING)) return;
+    const index = this.state.lastLeader;
     const { x, y } = this.playerSprites[index];
     happen(this, 'overtake', { x, y, player: index });
   }
@@ -453,6 +455,8 @@ export class PlayScene extends Phaser.Scene {
 
   // reason 是 roundEndReason 返回的原因，也是结算画面的标题在 locales.js 里的 key
   finish(reason) {
+    // 最后一个玩家出局的那一步里也可以有得分
+    this.decideLead();
     this.state = { ...this.state, finished: true };
     this.physics.pause();
     const result = roundResult(this.state, reason);

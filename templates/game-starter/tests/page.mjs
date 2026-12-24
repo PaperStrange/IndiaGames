@@ -13,7 +13,8 @@ export async function watch(page, name) {
   const stop = (problem) => {
     throw new Error(`${name}: ${problem}`);
   };
-  page.on('pageerror', (error) => stop(`page error: ${error.stack}`));
+  // 浏览器自己抛出的一些错误没有 stack，例如 DOMException，所以名称与内容另外写出
+  page.on('pageerror', ({ name: kind, message, stack }) => stop(`page error: ${kind}: ${message}\n${stack}`));
   page.on('console', (message) => message.type() === 'error' && stop(`console error: ${message.text()}`));
   page.on('requestfailed', (request) => stop(`request failed: ${request.url()}`));
   page.on('response', (response) => response.status() >= 400 && stop(`${response.status()}: ${response.url()}`));

@@ -1,5 +1,6 @@
 // 把一张图画与一段录音放进这个游戏的一份 copy 的 src/assets/，build 之后从 file:// 地址打开那一个文件，用真实的按键玩一局。
-// 通过说明：图画代替同名的 texture，按它自己的像素大小画在场地上；一局结束时听见的是录音；这个文件没有请求任何别的文件。
+// 通过说明：图画代替同名的 texture，按它自己的像素大小画在场地上；一局结束时听见的是录音；这个文件没有请求任何别的文件；
+// 浏览器读不了的录音让游戏停在开始的地方，错误里有它的名称。
 // 先运行 npm run build：检查把两次 build 写出的文件名互相比较。
 // tests/assets/ 里的两个文件由 ffmpeg 生成：drawing.png 是四个不同颜色的长方形，voice.mp3 是 700 Hz 的正弦波，长 3 秒，音量很低
 import assert from 'node:assert/strict';
@@ -21,18 +22,20 @@ const COPIED = ['index.html', 'package.json', 'vite.config.js', 'engine/phaser.e
 const COPY_FOLDER = '.scratch/assets-check';
 
 const inGame = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
-const drawingFile = inGame('tests/assets/drawing.png');
+const DRAWING = 'tests/assets/drawing.png';
+const VOICE = 'tests/assets/voice.mp3';
+// 一个不是录音的文件
+const NO_RECORDING = 'package.json';
 const pictureName = FIELD_TEXTURES[0];
 const recordingName = EVENTS.over.sound;
 
-// 游戏自己的 src/assets/ 留在 copy 的外面，所以 copy 里只有检查的两个文件
-async function buildCopy() {
+// assets 是 { copy 的 src/assets/ 里的文件名: 这个游戏里的文件 }。游戏自己的 src/assets/ 留在 copy 的外面，所以 copy 里只有检查的文件
+async function buildCopy(assets) {
   rmSync(inGame(COPY_FOLDER), { recursive: true, force: true });
   const ownAssets = inGame('src/assets');
   for (const path of COPIED) cpSync(inGame(path), inGame(`${COPY_FOLDER}/${path}`), { recursive: true, filter: (source) => source !== ownAssets });
   mkdirSync(inGame(`${COPY_FOLDER}/src/assets`));
-  cpSync(drawingFile, inGame(`${COPY_FOLDER}/src/assets/${pictureName}.png`));
-  cpSync(inGame('tests/assets/voice.mp3'), inGame(`${COPY_FOLDER}/src/assets/${recordingName}.mp3`));
+  for (const [file, source] of Object.entries(assets)) cpSync(inGame(source), inGame(`${COPY_FOLDER}/src/assets/${file}`));
   await build({ root: inGame(COPY_FOLDER), configFile: inGame(`${COPY_FOLDER}/vite.config.js`), logLevel: 'warn' });
 }
 
@@ -91,7 +94,7 @@ const readDrawings = (page, textureKey, drawingUrl) =>
 
 async function checkDrawing(page, { stepUntil }) {
   await stepUntil(`a "${pictureName}" is on the field`, 5, (key) => window.listFigures().others.some((figure) => figure.texture.key === key), pictureName);
-  const drawingUrl = `data:image/png;base64,${readFileSync(drawingFile).toString('base64')}`;
+  const drawingUrl = `data:image/png;base64,${readFileSync(inGame(DRAWING)).toString('base64')}`;
   const { width, height, shown, canvasScale } = await readDrawings(page, pictureName, drawingUrl);
   assert.equal(canvasScale, 1, 'at 1280 x 720 one world px is one CSS px');
   for (const figure of shown) assert.deepEqual([figure.width, figure.height], [width, height], 'the drawing takes as many world px as it has pixels');
@@ -112,7 +115,17 @@ async function checkVoice(page, stepper) {
   console.log(`ok   the recording takes the place of the sound "${recordingName}": when the round ends, the loudest tone at the output goes from ${before.hertz.toFixed(0)} Hz to the ${VOICE_HERTZ} Hz of the recording`);
 }
 
-await buildCopy();
+// copy 里有一个读不了的录音，所以这个页面必须出错，不用 page.mjs 的 watch 打开它
+async function checkUnreadable(browser) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  const [error] = await Promise.all([page.waitForEvent('pageerror'), page.goto(builtFileUrl(`${COPY_FOLDER}/dist`, { lang: 'en' }))]);
+  assert.ok(error.message.startsWith(`src/assets/: no recording can be read from the file of "${recordingName}" (`), `the page error names the file: ${error.message}`);
+  assert.equal(await page.evaluate(() => window.game.scene.isActive('title')), false, 'the title screen stays away');
+  console.log(`ok   a file that is no recording stops the start of the game: ${error.message}`);
+  await page.close();
+}
+
+await buildCopy({ [`${pictureName}.png`]: DRAWING, [`${recordingName}.mp3`]: VOICE });
 assert.deepEqual(readdirSync(inGame(`${COPY_FOLDER}/dist`)).sort(), readdirSync(inGame('dist')).sort(), 'the build with a drawing and a recording writes the same files as the build of the game');
 
 const browser = await chromium.launch();
@@ -130,7 +143,10 @@ try {
   await checkVoice(page, stepper);
   assert.deepEqual(requests, [url], 'the page reads one file, index.html');
   console.log('ok   both are inside index.html: the build writes the same files as without them, and the page reads index.html alone');
-  console.log('\nasset checks passed: no page errors, console errors or failed requests along the way');
+  await page.close();
+  await buildCopy({ [`${recordingName}.mp3`]: NO_RECORDING });
+  await checkUnreadable(browser);
+  console.log('\nasset checks passed: no other page error, and no console error or failed request along the way');
 } finally {
   await browser.close();
 }

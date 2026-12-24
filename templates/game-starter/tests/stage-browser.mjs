@@ -16,7 +16,7 @@ import { GAME_LOOK_ID } from '../src/looks/index.js';
 import { DEMO_MODE, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { TEXT_SIZES } from '../src/text-size.js';
 import { TUNING } from '../src/tuning.js';
-import { ACT, FIRST_ACT_REACH_WORLD_PIXELS, PLAYER_KEYS, readDemo, readRound } from './game.mjs';
+import { ACT, FIRST_ACT_REACH_WORLD_PIXELS, GOAL, goalsOf, PLAYER_KEYS, PLAYER_RADIUS_WORLD_PIXELS, readDemo, readRound } from './game.mjs';
 import { openStepped, watch, watchAudio } from './page.mjs';
 import { builtFileUrl, isSceneActive, stepToResult, stepUntilAllCanAct } from './play.mjs';
 import { readMeasures } from './session-measures.mjs';
@@ -130,7 +130,6 @@ async function waitForNewDemo({ stepUntil }) {
 }
 
 // 演示从开始走到第一件事。返回那一刻的样子，并检查它看得见：两个玩家的图形都没有被标题画面的文字与图标遮住
-const PLAYER_REACH_WORLD_PIXELS = TUNING.player.radius;
 async function checkFirstAct(opened, label) {
   const { page, stepUntil } = opened;
   await waitForNewDemo(opened);
@@ -146,8 +145,8 @@ async function checkFirstAct(opened, label) {
   }
   for (const { name, left, right, top, bottom } of await readBoxes(page, 'title')) {
     for (const [index, { x, y }] of demo.positions.entries()) {
-      const isCovered =
-        x + PLAYER_REACH_WORLD_PIXELS > left && x - PLAYER_REACH_WORLD_PIXELS < right && y + PLAYER_REACH_WORLD_PIXELS > top && y - PLAYER_REACH_WORLD_PIXELS < bottom;
+      const reach = PLAYER_RADIUS_WORLD_PIXELS;
+      const isCovered = x + reach > left && x - reach < right && y + reach > top && y - reach < bottom;
       assert.ok(!isCovered, `${label}: "${name}" covers player ${index + 1} at ${Math.round(x)}, ${Math.round(y)} in the first act`);
     }
   }
@@ -222,7 +221,9 @@ async function checkDemoIsApart() {
     assert.notEqual(await readDemo(waiting.page), null, 'the demo runs behind the title');
     await startRoundWith(waiting, DEFAULT_MODE);
     assert.equal(await readDemo(waiting.page), null, 'the demo ends when the round starts');
-    starts.push(await waiting.page.evaluate(() => window.game.scene.getScene('play').describeField().motes));
+    const goals = goalsOf(await readRound(waiting.page));
+    assert.ok(goals.length > 0, `the field holds a ${GOAL} when the round starts`);
+    starts.push(goals);
     await waiting.context.close();
   }
   assert.deepEqual(starts[1], starts[0], 'the round of one seed starts the same after any time on the title screen');

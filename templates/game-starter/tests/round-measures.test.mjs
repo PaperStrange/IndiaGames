@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { isActBetweenPlayers, nameGain } from './game.mjs';
 import { findFirstAct, findLeadChanges } from './round-measures.mjs';
 
 // 一局里的几个时刻，相隔一秒。每一项是两个玩家的得分
@@ -22,21 +21,9 @@ test('a round without points has no change of the lead', () => {
   assert.deepEqual(findLeadChanges(momentsOf([[0, 0], [0, 0]])), []);
 });
 
-const player = (x, counts = {}) => ({ x, y: 0, isIn: true, gainCount: 0, smashCount: 0, ...counts });
-
-test('the first act between the players is a smash beside the other player', () => {
-  const moments = [
-    { elapsedSeconds: 1, players: [player(0), player(400)] },
-    { elapsedSeconds: 2, players: [player(0, { smashCount: 1 }), player(400)] },
-    { elapsedSeconds: 3, players: [player(0, { smashCount: 1 }), player(100)] },
-    { elapsedSeconds: 4, players: [player(0, { smashCount: 1 }), player(100, { smashCount: 1 })] },
-  ];
-  assert.equal(findFirstAct(moments, isActBetweenPlayers), 4);
-  assert.equal(findFirstAct(moments.slice(0, 3), isActBetweenPlayers), null);
-});
-
-test('a gain of points is named after what the player did', () => {
-  const before = { players: [player(0), player(9)] };
-  assert.equal(nameGain(before, { players: [player(0, { smashCount: 1 }), player(9)] }, 0), 'a smash');
-  assert.equal(nameGain(before, { players: [player(0), player(9, { gainCount: 1 })] }, 1), 'a mote');
+test('the first act is the first change between two moments that the game names as one', () => {
+  const moments = momentsOf([[0, 0], [10, 0], [10, 20], [30, 20]]);
+  const isGainOfSecondPlayer = (before, now) => now.players[1].score > before.players[1].score;
+  assert.equal(findFirstAct(moments, isGainOfSecondPlayer), 2);
+  assert.equal(findFirstAct(moments.slice(0, 2), isGainOfSecondPlayer), null);
 });

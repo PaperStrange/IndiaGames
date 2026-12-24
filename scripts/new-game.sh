@@ -40,7 +40,8 @@ Edit these by hand:
   $slug/index.html        <title>, and the aria-label of <div id="game">, which names the sample game's controls
   $slug/src/locales.js    the "title" text in en, ja and zh-Hans
   $slug/DESIGN.md         the design record
-  $slug/README.md         it describes the starter and its sample game; rewrite it for this game
+  $slug/README.md         it describes the starter and its sample game; rewrite it for this game and keep the section "Credits"
+  $slug/LICENSE           a new file with the licence that the owner chose; scripts/package-submission.sh asks for it
   $slug/src/rules.js      the rules, with their unit test tests/rules.test.mjs
   $slug/src/tuning.js     every tuning number; demo.seed picks the round that the bots play behind the title
   $slug/src/scenes/play-scene.js
@@ -55,11 +56,11 @@ Edit these by hand:
   $slug/src/sounds.js     every instrument and sound, and the sound that belongs to each player
   $slug/src/looks/        one file per look; index.js lists the looks and names the look of the game; remove the looks that the game does not use
   $slug/src/art.js        the textures of the things on the field, in the colours of the look
-  $slug/src/assets/       drawings and recordings by people; its README.md gives the names, the sizes and the line for DESIGN.md
+  $slug/src/assets/       drawings and recordings by people; its README.md gives the names, the sizes and the line for "Credits"
   $slug/src/bots.js       how a bot plays each player, with its unit test tests/bots.test.mjs; change it together with the rules
   $slug/tests/game.mjs    the keys, the names, the textures and the sounds of this game, how the browser checks read a round and the demo,
-                          every way in which a round can end, the bot of each player, the act between the players;
-                          change it together with the rules
+                          every way in which a round can end, the bot of each player, the act between the players, the decisive acts;
+                          change it together with the rules and with its unit test tests/game.test.mjs
   $slug/tests/room-texts.mjs
                           which texts the room reads on a large screen
   $slug/tests/browser.mjs remove the parts that check what this game does not have, such as a refused action or a player who is out

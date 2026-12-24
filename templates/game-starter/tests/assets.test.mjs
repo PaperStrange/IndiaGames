@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { PLAYER_LOOKS } from '../src/art.js';
-import { describeAsset } from '../src/asset-names.js';
+import { describeAsset, readFiles } from '../src/asset-names.js';
 import { EVENTS } from '../src/events.js';
 import { readAssets } from './asset-files.mjs';
 
-const CREDITS_HEADING = '## Credits and tools';
+const CREDITS_HEADING = '\n## Credits\n';
 
 test('the ending of a file says whether it is a picture or a recording, and every other file is refused by its name', () => {
   assert.deepEqual(describeAsset('mote.png'), { file: 'mote.png', name: 'mote', kind: 'picture' });
@@ -17,17 +17,28 @@ test('the ending of a file says whether it is a picture or a recording, and ever
   }
 });
 
-test('every file in src/assets/ has a name of its own and its line in "Credits and tools" of DESIGN.md', () => {
+test('files that cannot be read are all named, each with its reason', async () => {
+  const readJson = async (url) => (await fetch(url)).json();
+  const readable = { mote: 'data:application/json,1', heart: 'data:application/json,2' };
+  assert.deepEqual(await readFiles(readable, 'picture', readJson), [['mote', 1], ['heart', 2]]);
+  await assert.rejects(readFiles({ over: 'data:application/json,', ...readable, hello: 'data:application/json,{' }, 'recording', readJson), ({ message }) => {
+    assert.match(message, /^src\/assets\/: no recording can be read from the file of "over" \(SyntaxError: .+\), "hello" \(SyntaxError: .+\)$/);
+    return true;
+  });
+});
+
+test('every file in src/assets/ has a name of its own and its line in "Credits" of README.md', () => {
   const assets = readAssets();
   for (const { file, name, kind } of assets) {
     const sameNames = assets.filter((asset) => asset.name === name && asset.kind === kind).map((asset) => asset.file);
     assert.deepEqual(sameNames, [file], `one ${kind} has the name "${name}"`);
   }
-  const design = readFileSync(new URL('../DESIGN.md', import.meta.url), 'utf8');
-  assert.ok(design.includes(CREDITS_HEADING), `DESIGN.md has the section "${CREDITS_HEADING}"`);
-  const credits = design.slice(design.indexOf(CREDITS_HEADING));
+  // 上传用的 source archive 带着 README.md，所以每个文件的来源与它在一起
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
+  assert.ok(readme.includes(CREDITS_HEADING), `README.md has the section "${CREDITS_HEADING.trim()}"`);
+  const credits = readme.slice(readme.indexOf(CREDITS_HEADING));
   const missing = assets.map(({ file }) => file).filter((file) => !credits.includes(`\`${file}\``));
-  assert.deepEqual(missing, [], 'these files of src/assets/ have no line in "Credits and tools" of DESIGN.md');
+  assert.deepEqual(missing, [], 'these files of src/assets/ have no line in "Credits" of README.md');
 });
 
 test('every recording in src/assets/ is the sound of an event, and the source names every picture', () => {

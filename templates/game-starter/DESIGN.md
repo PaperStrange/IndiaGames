@@ -56,6 +56,6 @@ Five lines after each rehearsal.
 
 - People:
 - AI tools used and for what:
-- Pictures and recordings made by people for this game, one line for each file in `src/assets/` (the name of the file between backticks, what it shows or says, who made it, with what): none
+- Pictures and recordings made by people for this game: one line for each file of `src/assets/` stands in "Credits" of `README.md`
 - Third-party assets (name, author, licence, link): none
 - Libraries: Phaser, Tone.js, i18next, Vite (see `package.json` for versions and each package for its licence)

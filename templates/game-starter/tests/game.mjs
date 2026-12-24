@@ -39,6 +39,9 @@ export const PLAYER_TEXTURES = [
   { usual: 'player-two', cooling: 'player-two-cooling', acting: 'player-two-dash' },
 ];
 
+// 从一个玩家的中心到他的边缘的距离。演示的第一件事里，这么大的一块地方没有被标题画面的文字遮住
+export const PLAYER_RADIUS_WORLD_PIXELS = TUNING.player.radius;
+
 // 画在玩家上面的标记的 texture，没有标记的游戏写 []。动作还不能用的时候按下动作键，被拒绝的标记显示出来
 export const MARK_TEXTURES = ['refused'];
 

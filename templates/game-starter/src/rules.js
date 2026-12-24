@@ -50,10 +50,9 @@ function soleLeader(players) {
   return leaders.length === 1 ? leaders[0] : null;
 }
 
-// 玩家 index 换成得到了分数的 player，领先的玩家随之改变
-function replaceScorer(round, index, player) {
-  const next = replacePlayer(round, index, player);
-  return { ...next, lastLeader: soleLeader(next.players) ?? round.lastLeader };
+// 按现在的得分决定谁领先。play scene 在每一步的得分全部算完之后执行一次，所以同一步里两个玩家都得分时，只看它们合起来的结果
+export function settleLead(round) {
+  return { ...round, lastLeader: soleLeader(round.players) ?? round.lastLeader };
 }
 
 // 时间前进 seconds 秒。spawnShade 为 true 表示这一步要放出一个 shade，下一次的倒计时已经重新开始
@@ -123,7 +122,7 @@ export function pickupMote(round, index, tuning) {
     collected: player.collected + 1,
     score: player.score + gained,
   };
-  return { round: replaceScorer(round, index, next), gained };
+  return { round: replacePlayer(round, index, next), gained };
 }
 
 // 玩家 index 碰到一个 shade。outcome：'smash' 撞碎 shade 并得分，'hit' 失去一条生命，
@@ -134,7 +133,7 @@ export function touchShade(round, index, tuning) {
   if (player.dashSecondsLeft > 0) {
     const gained = smashScore(player.combo, tuning);
     const next = { ...player, smashed: player.smashed + 1, score: player.score + gained };
-    return { round: replaceScorer(round, index, next), outcome: 'smash', gained };
+    return { round: replacePlayer(round, index, next), outcome: 'smash', gained };
   }
   if (player.safeSecondsLeft > 0) return { round, outcome: 'none', gained: 0 };
   const next = { ...player, lives: player.lives - 1, combo: 0, safeSecondsLeft: tuning.player.safeSeconds };
@@ -170,8 +169,8 @@ export function endingProgress(round, tuning) {
   return roundPhase(round, tuning) === 'ending' ? 1 - round.secondsLeft / tuning.ending.seconds : null;
 }
 
-// before 与 after 是一次得分前后的 round。在 ending 里，一次得分让领先从一个玩家转到另一个玩家，它就是决定胜负的动作。
-// 新游戏在这里写它自己的决定胜负的动作
+// before 与 after 是 settleLead 前后的 round。在 ending 里，一步的得分让领先从一个玩家转到另一个玩家，它就是决定胜负的动作，
+// 做到它的玩家是 after.lastLeader。新游戏在这里写它自己的决定胜负的动作
 export function isDecisive(before, after, tuning) {
   const hasNewLeader = before.lastLeader !== null && after.lastLeader !== before.lastLeader;
   return hasNewLeader && roundPhase(after, tuning) === 'ending';

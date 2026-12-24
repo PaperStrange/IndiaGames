@@ -1,3 +1,4 @@
+import { readFiles } from './asset-names.js';
 import { t } from './i18n.js';
 import { chooseLook } from './look.js';
 import { bySize } from './text-size.js';
@@ -214,14 +215,12 @@ export function createTextures(scene) {
 // 在 createTextures 之后调用。pictures 是 { 名称: data URI }，见 src/assets.js。与一个 texture 同名的图画代替它，
 // 其余的图画是新的 texture。图画的一个像素是一个 world 像素
 export async function addPictures(scene, pictures) {
-  const images = await Promise.all(
-    Object.entries(pictures).map(async ([name, url]) => {
-      const image = new Image();
-      image.src = url;
-      await image.decode();
-      return [name, image];
-    }),
-  );
+  const images = await readFiles(pictures, 'picture', async (url) => {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    return image;
+  });
   const playerKeys = PLAYER_LOOKS.flatMap((textureKeys) => Object.values(textureKeys));
   for (const [name, image] of images) {
     const { width, height } = image;

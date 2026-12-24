@@ -18,6 +18,7 @@ import {
   roundEndReason,
   roundPhase,
   roundResult,
+  settleLead,
   shadeSpawnDelay,
   shadeSpeed,
   smashScore,
@@ -171,27 +172,39 @@ test('the progress of the ending runs from 0 to 1, and before the ending there i
   assert.deepEqual([ending.seconds, ending.seconds / 2, 0].map((secondsLeft) => progressAfter(roundSeconds - secondsLeft)), [0, 0.5, 1]);
 });
 
-test('a gain is decisive when it takes the lead from the other player in the ending', () => {
-  const gain = (before, index) => {
-    const after = pickupMote(before, index, TUNING).round;
-    return { after, isDecisive: isDecisive(before, after, TUNING) };
+test('the gains of one step are decisive when they take the lead from the other player in the ending', () => {
+  const pickUp = (index) => (round) => pickupMote(round, index, TUNING).round;
+  const smash = (index) => (round) => touchShade(startDash(round, index, TUNING), index, TUNING).round;
+  // 一步里的得分按顺序发生，全部算完之后决定谁领先
+  const playStep = (before, ...gains) => {
+    const scored = gains.reduce((round, gain) => gain(round), before);
+    const after = settleLead(scored);
+    return { after, isDecisive: isDecisive(scored, after, TUNING) };
   };
   const inEnding = advanceRound(createRoundState('duo', TUNING), TUNING.roundSeconds - TUNING.ending.seconds, TUNING).round;
-  const first = gain(inEnding, 0);
+  const first = playStep(inEnding, pickUp(0));
   assert.equal(first.isDecisive, false, 'the first player who leads takes the lead from nobody');
-  const tied = gain(first.after, 1);
+  const tied = playStep(first.after, pickUp(1));
   assert.equal(tied.isDecisive, false, 'a tie leaves the lead where it was');
-  assert.equal(gain(tied.after, 0).isDecisive, false, 'the player who led before the tie leads on');
-  assert.equal(gain(tied.after, 1).isDecisive, true);
+  assert.equal(playStep(tied.after, pickUp(0)).isDecisive, false, 'the player who led before the tie leads on');
+  assert.equal(playStep(tied.after, smash(1)).isDecisive, true, 'a broken shade counts as well');
+  const overtaken = playStep(tied.after, pickUp(1));
+  assert.equal(overtaken.isDecisive, true);
+  assert.equal(overtaken.after.lastLeader, 1, 'the player who did it leads now');
 
-  const early = gain(gain(createOpenRound('duo'), 0).after, 1).after;
-  assert.equal(gain(early, 1).isDecisive, false, 'before the ending there is time to answer');
+  // 同一步里两个玩家都得分：玩家 1 的得分先算，他只在两次计算之间领先
+  assert.equal(playStep(overtaken.after, smash(0), smash(1)).isDecisive, false, 'the leader before the step leads after it');
+  const drawn = playStep(overtaken.after, smash(0), smash(1), pickUp(0));
+  assert.deepEqual(drawn.after.players.map(({ score }) => score), [70, 70]);
+  assert.equal(drawn.isDecisive, false, 'the step ends in a tie');
+  assert.equal(playStep(drawn.after, pickUp(1)).isDecisive, false, 'the leader before the tie leads on');
+  assert.equal(playStep(drawn.after, pickUp(0)).isDecisive, true);
 
-  const dashing = startDash(tied.after, 1, TUNING);
-  assert.equal(isDecisive(dashing, touchShade(dashing, 1, TUNING).round, TUNING), true, 'a broken shade counts as well');
+  const early = playStep(playStep(createOpenRound('duo'), pickUp(0)).after, pickUp(1)).after;
+  assert.equal(playStep(early, pickUp(1)).isDecisive, false, 'before the ending there is time to answer');
 
   const alone = advanceRound(createRoundState('solo', TUNING), TUNING.roundSeconds - TUNING.ending.seconds, TUNING).round;
-  assert.equal(gain(gain(alone, 0).after, 0).isDecisive, false, 'a player alone has nobody to overtake');
+  assert.equal(playStep(playStep(alone, pickUp(0)).after, pickUp(0)).isDecisive, false, 'a player alone has nobody to overtake');
 });
 
 test('time runs down each timer, ends a combo after its window and asks for shades on schedule', () => {
