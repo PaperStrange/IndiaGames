@@ -50,3 +50,4 @@ This table is filled in on the owner's own copy. "Their page" is the page of the
 | 10 | AI tools, for taking part and for the awards | First note | Whether and in which categories the game can enter, and what the statement of AI use says. | | |
 | 11 | The clock times of the last day | Their page | The hour of the last code change, two hours before the demo, and the hour of the upload. | | |
 | 12 | Code prepared beforehand | Follow-up, 1 | Whether the team's game starter may be used, and what the statement says about it. | | |
+| 13 | A licence that the site names for the games made there | Their page | Whether the owner's choice of 4 January stands, or the game carries the licence of the site ([`REHEARSAL-3.md`](../REHEARSAL-3.md), "The licence line"). | | |
