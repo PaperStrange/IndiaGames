@@ -1,6 +1,8 @@
 # Restart note: reading 3 of the notebook studio
 
-State of 24 December 2026, 01:50 UTC. The notebook studio stopped here at the lead's word, because three points of the week's usage were left. Work resumes on 26 December 2026 after 09:00 UTC. This file is a working note on the branch `research/notebook-drawing-journeys-2026-12-24`; the finished record replaces it before a pull request is opened.
+State of 24 December 2026, 01:43 UTC. The notebook studio stopped here at the lead's word, because three points of the week's usage were left. Work resumes on 26 December 2026 after 09:00 UTC.
+
+Read first at the resume: the handover of the earlier notebook studio, which this session has not yet read. It stands on branch `checkpoint/notebook-studio-handover-2026-12-24` at `ed6e4a9`, in the folder `docs/checkpoints/notebook-studio-2026-12-24/`, with a restart note and `suites.sh`, a helper for the game's browser suites. The lead's note about it reached this session at 01:42 UTC and says it is newer than `game/docs/RESTART.md` on `toms_notebook`. This file is a working note on the branch `research/notebook-drawing-journeys-2026-12-24`; the finished record replaces it before a pull request is opened.
 
 ## The package
 
