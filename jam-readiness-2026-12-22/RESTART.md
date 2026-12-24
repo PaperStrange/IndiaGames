@@ -12,7 +12,21 @@ State at 20:30 UTC, for the session that continues the lead's work. The other fi
 - 23 December 2026, about 15:30 UTC: "Inspired from the artifacts like this: [a link], I think we could add more 3D art design to our games to boost the real world user engagement, especially for the toms notebook, take it into consideration. As for the weekly limit, ignore it and continue to push forward with well recorded in jam board, cause I am worried about the reaction to the game due to the big gang of ai made games in steam". The owner then sent a recording of the linked page "for reference".
 - 23 December 2026, passed on by the rehearsal desk from another chat of the owner: "Use English for the pair on Jan 2".
 
+- 24 December 2026, about 00:05 UTC: "Due to the weekly usage limit, I found there is enough vacancy for fable only here, switch the sub-session's model to the fable with effort level as high and keep going on, tell me what should I decide in question mode BTW"
+
 `OWNER-ANSWERS-2026-12-22.md` holds the other answers of 22 December in the owner's words.
+
+## The owner's word of 24 December, in work
+
+- The work that runs before the reset of 26 December moved to three successor sessions, created with `create_session` from `main` on the lead's model at effort high. Each sets a wake-up for 01:22 UTC, when the 5-hour window opens, and starts then:
+  - rehearsal desk, `session_01AqxdFgMAUH4o1qXPzPfrke`: the day of 2 January as one pull request from `plan/rehearsal-2-day-2026-12-24` (the message of the day, the cold reading at ten clock times, the day with one guest or none, the notes from the cards, and the jam's own terms on the licence of an upload); then the sheets of rehearsal 3;
+  - notebook studio, `session_01AqxdFfV3xs2fqwwcd8yFUC`: reading 3 (the journeys of TN-12 through Line Rider and Draw a Stickman), then T3, then T4 to T8 on the lead's word;
+  - pitch practice, `session_01AqxdFikVEcr3MvwZ93ddKw`: the recovery step on the practice day's branch, then Q5 with twelve entries that the lead sends without their key, then Q6 on the lead's word.
+- The earlier rehearsal desk, notebook studio and practice lead deleted their wake-ups and rest. Their handovers: `checkpoint/rehearsal-desk-handover-2026-12-24` at `afafd07` (the gamepad list for a person, five helper scripts) and `checkpoint/notebook-studio-handover-2026-12-24` at `ed6e4a9` (a restart note newer than `game/docs/RESTART.md`, and `suites.sh`). Two scripts of the practice day exist only on the earlier practice lead's machine; the recovery step is meant to find that.
+- The starter workshop, the routine queue and the look studio stay as they are until their next work; a package of theirs that would wait for the week goes to a successor in the same way.
+- Usage rule of the successors: no new agent while the 5-hour window reads 75% or more, while `seven_day` reads 97% or more, or while `usageScopes.claimed` reads 90% or more. Whether work on the lead's model counts towards `seven_day` is unknown; the lead reads both values while only the successors work and tells the owner what it shows.
+- For Q5 the lead picks the entries in its own container from `.scratch/ggj-study/data/games.csv` and the awarded games of `docs/ggj-2027/RESEARCH.md`, keeps the key in `.scratch/q5/` until the verdicts are in, and sends the texts by message; they enter no commit.
+- The owner asked for the open decisions in question mode: how far the team runs on the week, where the invitation for 2 January stands, the two version numbers in the check file on `toms_notebook`, and the two commits with the site's hours.
 
 ## The owner's request of 23 December, in work
 
