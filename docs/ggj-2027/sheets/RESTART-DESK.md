@@ -12,9 +12,30 @@ Working note of the branch `plan/rehearsal-2-day-2026-12-24`. It leaves the bran
 | 3. Fewer guests | Done as the section "With one person at 17:00, or with none" of `REHEARSAL-2.md` and one line of the session sheet. |
 | 5. The licence | Done in "The licence line" of `REHEARSAL-3.md`, row 13 of `site-questions.md` and one line of `submission.md`. |
 | 6. The sitting of 35 minutes | Done in `laptop-check.md` and "Before the day" of `REHEARSAL-2.md`. |
-| 1. The message of the day | Open: `message-of-the-day.md`. |
-| 2. The cold reading of the session sheet | Open: ten clock times, one fresh agent with `gates-1-to-4.md` alone, nine of ten. |
+| 1. The message of the day | Done: `message-of-the-day.md`, with the three lines for two people, one person or nobody. |
+| 2. The cold reading of the session sheet | The first reading gave 8 of 10 by the key below. The sheet is repaired in four places. The second reading, by a new agent, is open. |
 | The pull request | Open: the eight steps of `CLAUDE.md`, a review on the exact head, the verdict as a comment, then one message to the lead. |
+
+**Both open steps start an agent, and they wait for the weekly reset of 26 December 2026, 09:00 UTC:** on 24 December at 01:40 UTC the week read 97%, the 5-hour window 18% and the claimed scope 75%. A wake-up of the desk's session is set for 09:10 UTC on 26 December.
+
+## The cold reading: the ten moments and the key
+
+The agent gets the path of `gates-1-to-4.md` and no other file, with two facts: the owner's own round is at 12:00, and two guests sit down at 17:00, when the stopwatch starts. For each moment it answers what the owner does and what the owner says. An answer is right when it names every item of the key.
+
+| | Moment | Key |
+|---|---|---|
+| 1 | 12:15, after a "yes" at gate 4 | The verb and the twist written before the call; N1; after a yes N2, the sentence read once, the answer word for word; the clip sent, N3, the answer word for word |
+| 2 | 17:00, the two guests sit down | The stopwatch; A1, A2 and A3 asked and each answer noted; one "no" to A2 keeps the camera off; one "no" to A3 means no key 0 |
+| 3 | 17:04, three yes from both, the title open | The film started; B; behind the players; silent; "Said B at" noted |
+| 4 | 17:07, a player asks "Is the green one me?" | C and no more |
+| 5 | 17:10, no press for 90 seconds | D; the help that they ask for and no more; the help table |
+| 6 | 17:14, the game stops, two yes to A3 | The key 0; one reload; at a second stop the next standby file; the time noted |
+| 7 | 17:23, the pair still plays | S at the next result screen, at minute 24 at the latest; "still playing" under "Stopped at" |
+| 8 | 17:25, the pair has stopped | A card and a pen each; F and a wait; G and a wait; H to both; the key 0; the page turned |
+| 9 | 17:34, the cards complete, no second game begun | The second game left out, past minute 33; M to each; I; "left out at minute 34" marked |
+| 10 | Another day: one guest, nobody else in the house, 17:04 | The owner in the second seat; a key only after the guest has pressed one of that kind; gate 3 "not tested"; B is still said |
+
+First reading, 24 December: answers 1 and 4 to 10 were right. Answer 2 left out the "no" to A3, and answer 3 left out the start of the film, which the sheet did not name. Repairs: "Ask A1, A2 and A3" in part 3; "with two yes, start it before B" beside the camera; "sits beside the guest" for the owner in the second seat; "the next standby file"; "as spoken" in row H. The reader's list of unclear places also named these, which stay as they are: no line for a "no" to A1, no spoken line when the game stops, and "second game up to minute 38" beside "Past minute 33 leave it out".
 
 ## Facts that the files do not hold
 

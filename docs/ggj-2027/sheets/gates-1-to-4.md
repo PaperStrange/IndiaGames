@@ -16,18 +16,18 @@ The sentence as read: __________________________________________________________
 
 **The 45 minutes.** Start a stopwatch when the pair sits down: agreement up to minute 5, first game up to minute 22, cards up to minute 32, second game up to minute 38, last card and thanks up to minute 42.
 
-**3. The pair: agreement, before anything else.** Accepted words for the theme, written before they arrive: ________________________________
+**3. The pair: agreement, before anything else.** Ask A1, A2 and A3. Accepted words for the theme, written before they arrive: ________________________________
 
 | | A1: play | A2: film | A3: key log |
 |---|---|---|---|
 | Visitor 1 | yes / no | yes / no | yes / no |
 | Visitor 2 | yes / no | yes / no | yes / no |
 
-One "no" to A2 keeps the camera off. After one "no" to A3, close the page at the end without the key 0. The log holds every key pressed on the page, letters included, so notes are written on paper.
+One "no" to A2 keeps the camera off; with two yes, start it before B. After one "no" to A3, close the page at the end without the key 0. The log holds every key pressed on the page, letters included, so notes are written on paper.
 
 **4. The pair plays cold.** The title is open. Say B, step behind them and stay silent. C answers any question. Say D when they ask for help, or when neither has pressed anything for 90 seconds, and give only the help they ask for. Say E after a result, when they turn to you or 60 seconds pass with no new round. A round that reaches the result screen is a full round, also when it ends ahead of the clock. When they still play at minute 22, say S at the next result screen, at minute 24 at the latest, and write "still playing" under "Stopped at".
 
-Player 1 on the screen is visitor ____ and player 2 is visitor ____ / a stand-in / the owner, who presses a key only after the guest has pressed one of that kind (gate 3: "not tested")
+Player 1 on the screen is visitor ____ and player 2 is visitor ____ / a stand-in / the owner, who sits beside the guest and presses a key only after the guest has pressed one of that kind (gate 3: "not tested")
 
 | Said B at | Who pressed start | A full round ended | Next round, by whom, asked or unasked | Stopped at |
 |---|---|---|---|---|
@@ -42,7 +42,7 @@ Player 1 on the screen is visitor ____ and player 2 is visitor ____ / a stand-in
 | One says something to the other | | | |
 | A laugh or a shout | | | |
 
-**The game stops:** 1. with two yes to A3, press 0, which saves the log; 2. load the page again, once; 3. when it stops again, open the standby file. Time: ______ Standby played: no / last passing build / sample
+**The game stops:** 1. with two yes to A3, press 0, which saves the log; 2. load the page again, once; 3. when it stops again, open the next standby file. Time: ______ Standby played: no / last passing build / sample
 
 **5. A card and a pen for each player, before they talk.** Say F and wait until both have written. Say G and wait again. Then say H to both. With two yes to A3, press 0 to save the log. The answers for the gates are now complete. Turn the page.
 
@@ -50,7 +50,7 @@ Player 1 on the screen is visitor ____ and player 2 is visitor ____ / a stand-in
 |---|---|---|
 | F: stood out | | |
 | G: theme | | |
-| H: to a friend | <br>&nbsp; | |
+| H: to a friend, as spoken | <br>&nbsp; | |
 | L: which game, and why | <br>&nbsp; | |
 | M: a message tomorrow | yes / no | yes / no |
 
