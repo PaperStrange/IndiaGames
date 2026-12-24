@@ -4,8 +4,9 @@
 // box 是画面里的一个矩形 { x, y, width, height }，单位是像素，可以带小数，超出画面的部分不计。
 
 // 每一项的界限。三个对比度来自 WCAG 2.2 的 1.4.3、1.4.6 与 1.4.11：roomTextContrast 用于文字的尺寸是 large 时观众要读的文字，
-// figureContrast 用于玩家、场地上其余的图形与画面上的图标；outlineOverlap 是团队自己的约定，没有外部来源
-export const FLOORS = { textContrast: 4.5, roomTextContrast: 7, figureContrast: 3, outlineOverlap: 0.6 };
+// figureContrast 用于玩家、场地上其余的图形与画面上的图标。outlineOverlap 与 hiddenShare 是上限，也是团队自己的约定，没有外部来源；
+// hiddenShare 是一个图形的位置上被它遮住的笔画的比例
+export const FLOORS = { textContrast: 4.5, roomTextContrast: 7, figureContrast: 3, outlineOverlap: 0.6, hiddenShare: 0.05 };
 
 // 两个画面在一个像素上的差距到这么多，就算这个像素属于被改变的对象；小于它的是取整的误差
 const SMALLEST_CHANGE = 8;
@@ -13,6 +14,8 @@ const SMALLEST_CHANGE = 8;
 const TEXT_GROUND_REACH = 6;
 // 至少改变了这个比例的像素是笔画的内部，其余的是笔画边缘的过渡色
 const STROKE_COVERAGE = 0.9;
+// 笔画上面没有图形的时候，场地上有没有图形，它的改变都一样。边缘的过渡色随底色略有不同，所以改变少于这个比例才算被遮住
+const VISIBLE_CHANGE = 0.8;
 // 底色有几种颜色时，取对比度最低的那一部分；这个比例以下的零星像素不计
 const IGNORED_GROUND_SHARE = 0.05;
 // 图形四周的底色取轮廓外面的一圈，从 near 到 far 个像素
@@ -95,6 +98,29 @@ export function measureText(shown, recoloured, box, strayLight = 0) {
   if (groundLevels.length === 0) throw new Error('a text has no ground around its strokes');
   const strokeLevel = quantile(ascending(strokeLevels), 0.5);
   return quantile(ascending(groundLevels.map((level) => contrast(strokeLevel, level, strayLight))), IGNORED_GROUND_SHARE);
+}
+
+// 一段文字的笔画在 box 里有多大一部分被图形遮住，0 是全部看得见，1 是全部被遮住；box 里没有笔画时返回 null。
+// alone 与 among 是同一刻的 { shown, recoloured }，说明见 measureText：alone 里没有图形，among 里有。
+// 一个像素在 alone 里属于笔画，换了文字的颜色之后它在 among 里的改变少于 VISIBLE_CHANGE，它就在一个图形的下面，半透明的图形也算在内
+export function measureHiddenShare(alone, among, box) {
+  const { width, height } = alone.shown;
+  const [changesAlone, changesAmong] = [alone, among].map(({ shown, recoloured }) => changesIn(shown, recoloured, { left: 0, top: 0, width, height }));
+  const largestChange = changesAlone.reduce((largest, change) => Math.max(largest, change), 0);
+  if (largestChange < SMALLEST_CHANGE) return null;
+  const strokeChange = largestChange * STROKE_COVERAGE;
+  const area = clip(alone.shown, box, 0);
+  let strokeCount = 0;
+  let hiddenCount = 0;
+  for (let y = area.top; y < area.top + area.height; y += 1) {
+    for (let x = area.left; x < area.left + area.width; x += 1) {
+      const pixel = y * width + x;
+      if (changesAlone[pixel] < strokeChange) continue;
+      strokeCount += 1;
+      if (changesAmong[pixel] < changesAlone[pixel] * VISIBLE_CHANGE) hiddenCount += 1;
+    }
+  }
+  return strokeCount === 0 ? null : hiddenCount / strokeCount;
 }
 
 // 一个图形的外形：从四周向内填充，没有填到的像素都属于这个图形，它里面的空处也算在内。
