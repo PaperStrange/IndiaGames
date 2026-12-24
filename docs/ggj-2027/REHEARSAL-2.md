@@ -82,7 +82,7 @@ The invitations went out in a week of holidays. What the day gives depends on ho
 | Hours 0 to 7, and the package afterwards | As planned | As planned | As planned |
 | Gate 4, the owner's round | Tested | Tested | Tested |
 | Gate 1, the call to visitor 3 | Tested when visitor 3 answers | The same | The same |
-| The second seat | The second person | The owner, who presses a key only after the person has pressed one of that kind, and says C, D and E alone | Empty |
+| The second seat | The second person | The owner, who presses a key only after the person has pressed one of that kind, and says nothing but C, D and E | Nobody sits there |
 | Gate 2, a word for the theme | Two cards | One card | Not tested |
 | Gate 3, a full round with no help | Tested, "passed by one pair"; with a stand-in the record says so | Not tested: the owner's keys show the game | Not tested |
 | M1, M2, M4, M5, M6, M8, M9 | Read for both | Read for the one person, marked "beside the owner" | Unknown |
