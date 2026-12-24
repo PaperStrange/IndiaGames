@@ -12,7 +12,7 @@ State at 20:30 UTC, for the session that continues the lead's work. The other fi
 - 23 December 2026, about 15:30 UTC: "Inspired from the artifacts like this: [a link], I think we could add more 3D art design to our games to boost the real world user engagement, especially for the toms notebook, take it into consideration. As for the weekly limit, ignore it and continue to push forward with well recorded in jam board, cause I am worried about the reaction to the game due to the big gang of ai made games in steam". The owner then sent a recording of the linked page "for reference".
 - 23 December 2026, passed on by the rehearsal desk from another chat of the owner: "Use English for the pair on Jan 2".
 
-- 24 December 2026, about 00:05 UTC: "Due to the weekly usage limit, I found there is enough vacancy for fable only here, switch the sub-session's model to the fable with effort level as high and keep going on, tell me what should I decide in question mode BTW"
+- 24 December 2026, about 00:05 UTC: the owner found the week's allowance for all models nearly used and room left on the lead's model alone, and asked that the sub-sessions switch to that model "with effort level as high and keep going on", and to be told "what should I decide in question mode".
 
 `OWNER-ANSWERS-2026-12-22.md` holds the other answers of 22 December in the owner's words.
 
