@@ -45,4 +45,6 @@ First reading, 24 December: answers 1 and 4 to 10 were right. Answer 2 left out 
 
 ## Later packages
 
+By 3 January, a small pull request of its own, which the lead merges together with the stage build of the starter: in that build the line for each drawing and recording of a game stands under "Credits" in the game's `README.md`, because `DESIGN.md` stays out of the source zip. `submission.md`, `ai-statement.md` and `stage-and-bag.md` name "Credits and tools" of `DESIGN.md` and are corrected there; until 3 January they match the starter on `main`. The starter workshop (`session_01AqxdFhfDChhjxgaXW73K81`) sends its news about the starter to the desk, among it the list of changed keys on 3 January.
+
 5 to 7 January: the sheets of rehearsal 3, as the brief lists them, and the strokes of M7 on the booth page of pair A. 18 to 20 January: the site's answers into the sheets.
