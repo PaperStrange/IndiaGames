@@ -61,6 +61,69 @@ Usage: the week went from 43% to 80% between 00:56 and 16:20, with the work of e
 
 It stands outside git, in `.scratch/submission-kit/submission/lovely-neighbours-0.1.0/`, and is lost with the machine. `scripts/package-submission.sh ./lovely-neighbours lovely-neighbours <new output root>` makes it again. `index.html` came out the same from the review's build, the export and the fresh clone: SHA-256 `845d1f524e3b8028f8ea794aa88a7e4700c44d776ac47c0c814afa3a96bb9098`.
 
+## The recovery on 26 December
+
+A session that knew nothing of the day read `AGENTS.md`, `CLAUDE.md` and `RESTART.md`, rebuilt the package and played it, and read the other records after that. Its brief gave three things that the note lacks: the folder for the browser's files, the usage reading and the files for its findings. An earlier attempt on 24 December stands in `RECOVERY.md`. Evidence class: automated demo QA by an agent. Machine: Node 22.24.0, 4 processors.
+
+| Step | From | To | Minutes | Result |
+|---|---|---|---|---|
+| First command, note read, `npm install` | 09:10:16 | 09:10:24 | 0.1 | passed |
+| `npm run check` at the head `0c094e3` | 09:10:31 | 09:18:15 | 7.7 | passed, 64 unit tests and four browser suites |
+| `scripts/package-submission.sh` in a checkout of `374c444`, with its install and its full check | 09:18:20 | 09:26:00 | 7.7 | passed |
+| **First command to the rebuilt package** | 09:10:16 | 09:26:00 | **15.7** | 19.8 on 24 December |
+| The unzipped `index.html` from its file address: one whole round by real keys of two bots, 80 seconds, 145 to 127 | 09:26:08 | 09:27:36 | 1.5 | passed, no request to the network |
+| 29 pictures and a cover, beside the row above | 09:26:08 | 09:27:40 | 1.5 | written; nobody has looked at them |
+| Clip of ten seconds | 09:28:06 | 09:28:26 | 0.3 | written; nobody has looked at it |
+| Full check with its four suites side by side, at `0c094e3` | 09:28:35 | 09:32:34 | 4.0 | passed |
+
+The package script alone would have given the package about 8 minutes after the first command, because it holds the full check (F-37).
+
+Readings, with the work of every session of the account: 5-hour window 9% at 09:10, 17% at 09:18, 25% at 09:27, 28% at 09:32. The week: 1%, 2%, 3%, 4%. No agent was launched.
+
+### The rebuilt package
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `lovely-neighbours-0.1.0-build.zip` | 459195 | `ae86ff4e218634db3691a46183e4456ce9d0f242dbbf59f9e1e5565a1c01cd3c` |
+| `lovely-neighbours-0.1.0-source.zip` | 553523 | `1a2c631ad11347895159c9b99c8ff07ede0098836ef7718c7b3a3bdbf0e6cb36` |
+| `lovely-neighbours-0.1.0.json` | 784 | `e29dd104bf78d74deb0fdf3791614c8fe2817a73a0940c4a1b2091e9dc66ee24` |
+| `index.html` in the build zip | 1728775 | `845d1f524e3b8028f8ea794aa88a7e4700c44d776ac47c0c814afa3a96bb9098`, equal to 23 and 24 December |
+
+The source zip and the manifest are equal to those of 24 December. The build zip differs in the times that it stores (F-33). Source commit in the manifest: `374c4446f5c625af8664460b0173c5d0f1b0be11`.
+
+### The commands, from the root of the repository
+
+```sh
+mkdir -p .scratch/browser-files && export TMPDIR="$PWD/.scratch/browser-files"
+git worktree add --detach .scratch/frozen 374c444
+cd .scratch/frozen
+scripts/package-submission.sh ./lovely-neighbours lovely-neighbours ../submission-kit
+npm --prefix lovely-neighbours ci
+package=../submission-kit/submission/lovely-neighbours-0.1.0
+node scripts/capture-play.mjs play lovely-neighbours "$package" --player lovely-neighbours/tests/turns.mjs
+unzip -q "$package/lovely-neighbours-0.1.0-build.zip" -d ../unpacked
+node scripts/capture-play.mjs clip lovely-neighbours ../unpacked "$package/clip.mp4" --player lovely-neighbours/tests/turns.mjs
+```
+
+### What the stop lost
+
+- **Lost**: the build zip of 23 December with its hash, `SHA256SUMS`, the filled sheet, the pictures and the clip, and the script `layout.mjs` of F-25.
+- **Kept**: the game, its texts, the statement of AI use, every record of the day, and a build whose `index.html` has the same bytes.
+- **Looked up outside the note**: the package script and its export script (they pack `HEAD`), `lovely-neighbours/README.md` (pictures), the head of `scripts/capture-play.mjs` (clip), `docs/ggj-2027/SWARM.md` (the reading).
+- The findings are F-33 to F-45 in `lovely-neighbours/FINDINGS.md`.
+
+### Lines of the playbook that these findings would change
+
+`docs/ggj-2027/PLAYBOOK.md` on `main` at `4c9397b`, for its owner:
+
+| Line | Change |
+|---|---|
+| 47 | Beside the hours, the new session needs the head commit, the frozen commit and the place of the uploaded files. The line names only the hours. |
+| 49 | "Every commit among it is pushed" leaves out what is no commit: the package. Add: "what stands outside git is kept in a second place, and its hashes are committed". |
+| 68 | The exit test of the evening version adds: the manifest, `SHA256SUMS` and the filled sheet are committed, and the two zips are kept off the machine. |
+| 72 | The same for the last version, with the hash of the uploaded zip on the sheet. |
+| 79 | "The version of the evening is the entry" holds after a lost machine only with line 68 changed. Add the time to rebuild it from its commit: about 8 minutes, and 2 more for a played round. |
+
 ## The cold play's findings, each tried by the lead
 
 | Finding | Result |
