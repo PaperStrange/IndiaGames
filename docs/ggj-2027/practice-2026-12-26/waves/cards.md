@@ -16,9 +16,14 @@
 | G-26 | Pitch 3 | Three sounding beats, then the decision on one silent beat |
 | G-27 | Pitch 2 | Gave the largest lead, shown as eight onlookers |
 | G-30 | Pitches 1, 2 | Added the ducks and the passers-by for the first person, and a first act of the second one that starts the round |
-| G-33 | Pitch 2 | Gave the form of the rule, the 0.6 s, the 0.2 s of difference and the price check; the points became 3, 1 and 1 |
+| G-33 | Pitch 2 | Gave the form of the rule, the 0.6 s, the 0.2 s of difference and the price check; the points are 3 for an ignored greeting and 1 for each other result |
 | G-34 | Pitch 2 | Nothing: the bluff has no direction |
-| G-35 | All three | Pitch 3: the key makes the sooty face cough. Pitch 2: named a weak place that stays. Pitch 1: nothing beyond G-18 |
+| G-35 | All three | Pitch 3: the key makes the sooty face cough. Pitch 1: nothing beyond G-18 |
+| G-15 | Pitch 1 | A full drop gives 2 points, compared with rises of 35, 62 and 80% |
+| G-18, G-35 | Pitch 2 | The busy arm lasts 0.3 s, and the red player's hand may go up next |
+| G-21 | Pitch 2 | A bicycle hit gives the other player 2 points |
+| G-26 | Pitch 3 | The handing on lasts three sounding beats, 1.8 s |
+| G-19 | Pitch 3 | One holder keeps the dragon for at most four noises |
 | G-24, G-28 | None | Nothing: they belong to the picked pitch |
 
 ## Minutes

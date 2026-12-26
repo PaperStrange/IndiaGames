@@ -1,0 +1,12 @@
+clock 0.27 a / act, 200 rounds: 0 / 100 / 0
+clock 0.27 b / act, 200 rounds: 48 / 41 / 11
+clock 0.27 a / never, 200 rounds: 100 / 0 / 0
+clock 0.27 b / never, 200 rounds: 100 / 0 / 0
+clock 0.27 a / reply, 200 rounds: 6 / 92.5 / 1.5
+clock 0.27 b / reply, 200 rounds: 83.5 / 14 / 2.5
+clock 0.27 a / behind, 200 rounds: 63 / 21 / 16
+clock 0.27 b / behind, 200 rounds: 98.5 / 1 / 0.5
+clock 0.27 b / act, 1000 rounds: 47.4 / 41 / 11.6
+clock 0.9 b / act, 1000 rounds: 43.1 / 44.5 / 12.4
+clock 1.5 b / act, 1000 rounds: 26.7 / 68.3 / 5
+clock 2.1 b / act, 1000 rounds: 12.2 / 84.4 / 3.4

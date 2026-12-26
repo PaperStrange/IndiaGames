@@ -1,0 +1,24 @@
+{"rules":"{\"fullPoints\":2,\"tumbleSeconds\":1.5,\"protectedSeconds\":2.1}","act":{"kind":"act","height":1,"ahead":0.7,"wallDistance":250,"extra":0},"part":"act"}
+act / designer act: 92 / 4.5 / 3.5 | points 36.6 own 8.1 early 97 median 2.5 times 13.5 | dead 22.0 rest+ 27.2 | longest 60.0
+act / hold: 48.5 / 40 / 11.5 | points 35.6 own 2.3 early 100 median 2.0 times 16.2 | dead 19.1 rest+ 25.4 | longest 60.0
+designer act / hold: 45.5 / 46.5 / 8 | points 36.2 own 5.7 early 100 median 3.6 times 14.8 | dead 22.0 rest+ 27.7 | longest 60.0
+height 0.35 seat undefined / act: 0 / 100 / 0 | points 38.7 own 7.3 early 98.5 median 3.4 times 14.0 | dead 29.3 rest+ 38.4 | longest 60.0
+height 0.35 seat 180 / act: 0 / 100 / 0 | points 40.5 own 4.8 early 100 median 4.3 times 15.3 | dead 28.1 rest+ 36.4 | longest 60.0
+height 0.35 seat 250 / act: 0 / 100 / 0 | points 33.3 own 3.5 early 99.5 median 3.4 times 14.0 | dead 32.3 rest+ 39.4 | longest 60.0
+height 0.35 seat 320 / act: 0.5 / 99.5 / 0 | points 45.1 own 6.7 early 98.5 median 5.8 times 17.1 | dead 31.7 rest+ 37.9 | longest 60.0
+height 0.35 seat 400 / act: 0 / 100 / 0 | points 36.5 own 7.4 early 100 median 3.1 times 12.7 | dead 27.4 rest+ 35.9 | longest 60.0
+height 0.62 seat undefined / act: 2 / 96.5 / 1.5 | points 35.0 own 5.5 early 96.5 median 4.5 times 11.8 | dead 26.4 rest+ 32.7 | longest 60.0
+height 0.62 seat 180 / act: 6.5 / 88.5 / 5 | points 32.8 own 2.8 early 93 median 6.3 times 11.1 | dead 22.0 rest+ 29.8 | longest 60.0
+height 0.62 seat 250 / act: 0.5 / 99 / 0.5 | points 33.6 own 2.9 early 98.5 median 3.1 times 11.9 | dead 26.4 rest+ 32.0 | longest 60.0
+height 0.62 seat 320 / act: 6 / 93 / 1 | points 38.8 own 5.0 early 99 median 3.3 times 15.5 | dead 30.3 rest+ 34.6 | longest 60.0
+height 0.62 seat 400 / act: 0 / 100 / 0 | points 34.1 own 5.5 early 100 median 4.3 times 11.5 | dead 24.6 rest+ 31.1 | longest 60.0
+height 0.8 seat undefined / act: 3 / 95 / 2 | points 33.0 own 6.5 early 95.5 median 4.5 times 11.7 | dead 24.9 rest+ 30.7 | longest 60.0
+height 0.8 seat 180 / act: 28 / 69 / 3 | points 29.9 own 2.9 early 100 median 3.5 times 11.6 | dead 23.3 rest+ 28.8 | longest 60.0
+height 0.8 seat 250 / act: 9 / 89 / 2 | points 27.2 own 2.3 early 99.5 median 3.4 times 10.8 | dead 24.9 rest+ 29.7 | longest 60.0
+height 0.8 seat 320 / act: 14 / 84.5 / 1.5 | points 38.1 own 4.7 early 99.5 median 4.5 times 16.4 | dead 27.9 rest+ 32.2 | longest 60.0
+height 0.8 seat 400 / act: 0 / 100 / 0 | points 33.8 own 6.5 early 98.5 median 3.4 times 11.7 | dead 25.7 rest+ 31.5 | longest 60.0
+height 1 seat undefined / act: 38 / 51 / 11 | points 32.9 own 5.7 early 98 median 3.4 times 13.2 | dead 24.9 rest+ 29.5 | longest 60.0
+height 1 seat 180 / act: 45 / 45 / 10 | points 31.9 own 3.1 early 100 median 2.2 times 14.4 | dead 20.6 rest+ 26.2 | longest 60.0
+height 1 seat 250 / act: 46.5 / 40 / 13.5 | points 23.1 own 0.2 early 100 median 2.1 times 11.5 | dead 17.6 rest+ 24.1 | longest 60.0
+height 1 seat 320 / act: 51.5 / 44 / 4.5 | points 37.2 own 5.7 early 100 median 3.4 times 15.8 | dead 24.9 rest+ 28.7 | longest 60.0
+height 1 seat 400 / act: 0.5 / 99.5 / 0 | points 36.0 own 7.0 early 97.5 median 3.4 times 13.6 | dead 24.9 rest+ 30.3 | longest 60.0

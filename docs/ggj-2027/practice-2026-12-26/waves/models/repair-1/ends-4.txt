@@ -1,0 +1,2 @@
+{"fullPoints":3}
+{"rules":"{\"fullPoints\":3}","act":{"kind":"act","height":1,"ahead":0.7,"wallDistance":250,"extra":0},"part":"ends"}
