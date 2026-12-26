@@ -1,5 +1,5 @@
 // 量出每个 look 能不能看清（先运行 npm run build）：在每个画面与每种语言里读出文字与图标的对比度，大的文字与演示前面的标题画面也读，
-// 用第一种语言在一局进行的时候再读许多次，读出每个玩家与场地上其余图形对底色的对比度，再比较两个玩家的外形。
+// 用第一种语言在每个 mode 的一局进行的时候再读许多次，读出每个玩家与场地上其余图形对底色的对比度，再比较两个玩家的外形。
 // 通过说明：读到的每一项都在 look-measures.mjs 的 FLOORS 以内。得分的文字从图形上面经过的时候也量，图形没有遮住得分、教学与 HUD 的文字。
 // HUD 的图标有没有被图形遮住不在检查里。
 // 它证明不了一个 look 好看，也代替不了人在投影前面看。文字的位置与大小由 layout-browser.mjs 检查。
@@ -13,9 +13,10 @@ import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { LOCALES } from '../src/locales.js';
 import { GAME_LOOK_ID } from '../src/looks/index.js';
+import { OFFERED_MODES } from '../src/modes.js';
 import { TEXT_SIZES } from '../src/text-size.js';
 import { TUNING } from '../src/tuning.js';
-import { ACT_COOLDOWN_SECONDS, MARK_TEXTURES, PLAYER_TEXTURES, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
+import { ACT_COOLDOWN_SECONDS, MARK_TEXTURES, PLAYER_KEYS, PLAYER_TEXTURES, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
 import { FLOORS, LARGEST_REACH, measureFigure, measureHiddenShare, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
 import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, playToEnd, stepToResult, stepUntilAllCanAct, visitEndings, visitRound, visitTitles } from './play.mjs';
@@ -34,7 +35,8 @@ const { values: options, positionals } = parseArgs({
   allowPositionals: true,
 });
 const lookIds = positionals.length > 0 ? positionals : [GAME_LOOK_ID];
-const checkedLocales = options.short ? LOCALES.slice(0, 1) : LOCALES;
+const [firstLang] = LOCALES;
+const checkedLocales = options.short ? [firstLang] : LOCALES;
 const strayLight = Number(options['stray-light']);
 assert.ok(strayLight >= 0 && strayLight < 1, `--stray-light is a share of white from 0 to 1, got "${options['stray-light']}"`);
 const ROOM_FLOOR = strayLight === 0 ? FLOORS.roomTextContrast : FLOORS.textContrast;
@@ -396,14 +398,15 @@ async function measureLook(browser, look) {
     return { context, page, stepper, size, lang };
   };
 
-  // bot 玩完一局，途中量出图形与文字
-  const measureRound = async (opened) => {
+  // bot 玩完 mode 的一局，途中量出图形与文字
+  const measureRound = async (opened, mode) => {
     const { page, stepper } = opened;
+    const screen = `during a round, ${mode}`;
     // 每个玩家都按两次。第二次按下时动作还在冷却，被拒绝的标记显示出来
     await stepUntilAllCanAct(stepper);
-    for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
+    for (const { act } of PLAYER_KEYS[mode]) await page.keyboard.press(act);
     await stepper.step(Math.round((ACT_COOLDOWN_SECONDS / 2) * 60));
-    for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
+    for (const { act } of PLAYER_KEYS[mode]) await page.keyboard.press(act);
     await stepper.step();
     // 每隔一段时间量一次图形与文字，场地上出现这一局还没有量过的图形时也量一次。
     // 要量对比度的文字第一次出现、第一次碰到一种图形、这种图形的中心第一次到了笔画位置上的时候，单独量图形能够碰到的文字。
@@ -412,25 +415,27 @@ async function measureLook(browser, look) {
     const measuredTextures = new Set(await measureFigures(page));
     const measuredMeetings = new Set();
     let stepsLeft = 0;
-    await playToEnd(page, async (count) => {
+    const stepAndMeasure = async (count) => {
       await stepper.step(count);
       stepsLeft -= count;
       const shown = await readShown(page);
       if (shown === null) return;
-      for (const pair of shown.raised) raised.push({ place: `during a round, ${opened.size}, ${opened.lang}`, ...pair });
+      for (const pair of shown.raised) raised.push({ place: `${screen}, ${opened.size}, ${opened.lang}`, ...pair });
       const isMoment = stepsLeft <= 0 || shown.textures.some((texture) => !measuredTextures.has(texture));
       const showsNewMeeting = shown.meetings.some((meeting) => !measuredMeetings.has(meeting));
       if (!isMoment && !showsNewMeeting) return;
       for (const meeting of shown.meetings) measuredMeetings.add(meeting);
-      await measureTexts(opened, 'play', 'during a round', { leavesOutStill: !isMoment });
+      await measureTexts(opened, 'play', screen, { leavesOutStill: !isMoment });
       if (!isMoment) return;
       stepsLeft = STEPS_BETWEEN_MOMENTS;
       for (const texture of await measureFigures(page)) measuredTextures.add(texture);
-    });
+    };
+    await playToEnd(page, stepAndMeasure, { mode });
   };
 
-  // 打开每一个画面，量它的文字与图标。measuresRound 是 true 时，也在一局进行的时候量
-  const measureScreens = async (size, lang, measuresRound) => {
+  // 打开 mode 的一局经过的每一个画面，量它的文字与图标；第一种语言也在这一局进行的时候量。
+  // 标题画面有全部的 mode，所以只在检查 CHECKED_MODE 的页面里量
+  const measureScreens = async (size, lang, mode) => {
     const opened = await open(size, lang, 'reduce');
     const { context, page, stepper } = opened;
     // 音量的那一行也在里面：按下音量键之后它显示片刻。静音控件的两个状态都量
@@ -444,9 +449,9 @@ async function measureLook(browser, look) {
         await measureSigns(page, sceneKey);
       }
     };
-    await visitTitles(page, measureScreen);
-    await visitRound(page, stepper, CHECKED_MODE, measureScreen, () => (measuresRound ? measureRound(opened) : stepToResult(stepper)));
-    await visitEndings(page, stepper, CHECKED_MODE, measureScreen);
+    if (mode === CHECKED_MODE) await visitTitles(page, measureScreen);
+    await visitRound(page, stepper, mode, measureScreen, () => (lang === firstLang ? measureRound(opened, mode) : stepToResult(stepper)));
+    await visitEndings(page, stepper, mode, measureScreen);
     await context.close();
   };
 
@@ -469,20 +474,23 @@ async function measureLook(browser, look) {
   };
 
   const measureOutlines = async () => {
-    const { context, page } = await open(TEXT_SIZES[0], LOCALES[0], 'reduce');
+    const { context, page } = await open(TEXT_SIZES[0], firstLang, 'reduce');
     const overlaps = await measureOverlaps(page);
     await context.close();
     return overlaps;
   };
 
   // 颜色来自 look，与语言和文字的尺寸无关；换一种语言或尺寸，文字在背景上的位置与宽度随之改变。
-  // 全部语言用每一种尺寸打开每一个画面，演示用第一种语言。每种尺寸用第一种语言量完整的一局，因为得分与失去生命的数字也是给观众读的。
+  // 玩家最多的 mode 用全部语言与每一种尺寸打开每一个画面。其余的 mode 有自己的 HUD、教学与结算画面，它们与演示用第一种语言。
+  // 每种尺寸用第一种语言量每个 mode 完整的一局，因为得分与失去生命的数字也是给观众读的。
   // 每一项有自己的页面，全部页面同时前进
-  const [firstLang] = LOCALES;
-  await Promise.all([
-    ...TEXT_SIZES.flatMap((size) => checkedLocales.map((lang) => measureScreens(size, lang, lang === firstLang))),
-    ...TEXT_SIZES.map((size) => measureTitleOverDemo(size, firstLang)),
-  ]);
+  const localesOf = (mode) => (mode === CHECKED_MODE ? checkedLocales : [firstLang]);
+  await Promise.all(
+    TEXT_SIZES.flatMap((size) => [
+      ...OFFERED_MODES.flatMap((mode) => localesOf(mode).map((lang) => measureScreens(size, lang, mode))),
+      measureTitleOverDemo(size, firstLang),
+    ]),
+  );
   const overlaps = CHECKED_KEYS.length > 1 ? await measureOutlines() : [];
   return { texts, raised, meetings, players, marks, things, signs, overlaps };
 }
