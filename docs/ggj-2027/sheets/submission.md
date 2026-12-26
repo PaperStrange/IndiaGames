@@ -14,6 +14,20 @@ globalgamejam.org refuses automated requests, so no agent has seen the jam's for
 | Source zip, size and SHA-256 | team | |
 | The unzipped build was played by | team, and owner by hand | |
 | Languages, and which are unreviewed drafts | team | |
+| Sent to the owner, and saved by the owner on the laptop: both zips, `SHA256SUMS`, `captures/` and `round.mp4` | team, then owner | |
+
+**A second copy, directly after the package is made.** The machine of the lead's session can disappear with every file that is in no other place. So the lead does two things before any other step:
+
+1. The lead sends both zips and `SHA256SUMS` to the owner in the chat, and the owner saves them on the laptop. The pictures and the recording follow the same way as soon as they exist.
+2. The lead writes the source commit and the hashes into the table above and commits this sheet as `SUBMISSION.md` in the game's folder, on the game's branch. The source zip leaves that file out. The sheet is committed again when the texts are filled in.
+
+**The same package again.** The script gives the same zips for the same commit, with the same versions of Node and of the program `zip`. When the zips are lost, the lead makes them again from the source commit in the table, and compares the new `SHA256SUMS` with the hashes there:
+
+```sh
+git worktree add --detach .scratch/frozen <source commit>
+cd .scratch/frozen
+scripts/package-submission.sh <game-folder> <game-id> ../submission-kit-again
+```
 
 ## The form
 
