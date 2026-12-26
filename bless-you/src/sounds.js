@@ -309,6 +309,13 @@ export function playSound(name, details) {
   waitingSounds = [...recentSounds(), { name, details, requestedAtMilliseconds: performance.now() }];
 }
 
+// 立刻停掉两个玩家的吸气声，一局暂停或页面失去焦点时调用。没有吸气声在响时什么也听不到
+export function stopBreaths() {
+  waitingSounds = waitingSounds.filter(({ name }) => name !== 'breath');
+  if (!instruments) return;
+  for (const player of PLAYER_VOICES.keys()) stopBreath(instruments, player, Tone.now());
+}
+
 // 音量升高或降低 steps 级，返回新的一级，startAudio 之前也可以改变。静音的时候改变音量，声音随之恢复
 export function changeVolume(steps) {
   volumeLevel = Math.min(HIGHEST_VOLUME_LEVEL, Math.max(LOWEST_VOLUME_LEVEL, volumeLevel + steps));
