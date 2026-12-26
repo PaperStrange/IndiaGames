@@ -6,7 +6,7 @@ Date: __________ Game and commit, as the lead's message with the file names them
 
 **1. Gate 4, the owner's own round.** Theme drawn at ______ Full round, start to restart, played at ______ Worth building on? yes / no
 
-**2. The call to visitor 3, directly after that yes.** Written before the call: the verb ______________ and the twist ______________. Say N1. With a yes, say N2, read the sentence once and write the answer word for word. Then send the clip of ten seconds and say N3.
+**2. The call to visitor 3, directly after that yes, or after a "no" that changes nothing more.** Written before the call: the verb ______________ and the twist ______________. Say N1. With a yes, say N2, read the sentence once and write the answer word for word. Then send the clip of ten seconds and say N3.
 
 The sentence as read: ________________________________________________________________________________
 

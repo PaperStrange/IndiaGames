@@ -42,6 +42,7 @@ The hours count from the start of the day, and the owner names the start through
 | 15:20 | 6:20 | The independent review of the game, by an `independent-reviewer` that took no part in the day. Its repairs, and a second reading by the same reviewer. | No repair starts after 6:45. The full check passes on the commit for the pair. | Free |
 | 16:00 | 7:00 | The one file on the laptop. The owner plays a full round in English. Then the owner reads the title, the lessons and the result lines aloud once and changes what the owner would never say: five minutes. With G1 one more round follows with the fourth person: no notes and no talk of defects during it, and afterwards the owner writes down what was said and done. The standby rule is applied. | The file for the pair, two standby files and the file of Same Potato, opened once each | 30 minutes, with G1 45 minutes |
 | 17:00 | 8:00 | **Gates 2 and 3.** The pair, in the order of the sheet. Once the answers for the gates are complete, the pair plays Same Potato for five minutes, and each writes which of the two games they would show a friend. With R1 and a yes from both, one round with a caller follows. | The sheet, the cards, the log, the film | 45 minutes |
+| 17:00 | 8:00 | The change of lead, while the pair plays: `/checkpoint`, and a new session takes over. The rule stands below. | The new session has read the note and speaks from 17:45 on. 15 minutes planned, unmeasured | Nothing to do |
 | 17:45 | 8:45 | The owner reads the title and the result screen aloud from two metres. The owner writes the results and five lines of lessons. The log goes to the lead. | Results, measures and lessons in `DESIGN.md`, pushed | 40 minutes |
 | 17:45 | 8:45 | The package, at the same time: the lead runs `scripts/package-submission.sh` on the newest commit that passes the full check, then makes the pictures and the recording, and `release-integrator` writes the texts ([`sheets/submission.md`](sheets/submission.md)). Afterwards `/checkpoint`. | Both zips, with their hashes in the committed `SUBMISSION.md`. 20 minutes planned, 9.2 measured on 26 December | Nothing to do |
 
@@ -58,11 +59,16 @@ The hours count from the start of the day, and the owner names the start through
 | The results, 8:45 | It holds nothing up | Every gate without a word of the owner reads "not tested". Nobody else writes a result. |
 
 - **The hour of the pair stays.** Whatever is late, the pair plays at the hour they were given, on the build that the standby rule names.
+- **The change of lead.** On the practice day of 26 December the lead's session ended at 347,902 of 400,000 tokens of context, with 25 briefs and no message from a person (the lead's reading). The messages of the owner come on top on 2 January, so the day changes its lead once, at a time when nothing waits for an answer.
+  1. No agent runs, and everything is pushed. The lead runs `/checkpoint`. The note `CHECKPOINT.md` in the game's folder opens with the commit that the pair plays and the next three steps with their commands: the results and the log of the owner, the package, the lessons.
+  2. The lead opens a session from the game's branch with the title "Rehearsal 2, evening". The new session reads `CHECKPOINT.md`, this file and `DESIGN.md`, compares the head of the branch on the remote with the note, and answers the lead with the commit and the three steps in its own words.
+  3. When that answer agrees with the note, the lead sends the owner the line of [`sheets/message-of-the-day.md`](sheets/message-of-the-day.md) for the change of lead, and starts no work after it. A message of the owner that still reaches the former session is passed on to the new one unchanged.
+  4. The lead reads its context after each finished row. At 300,000 tokens before hour 8 it launches no further brief, lets the running agents end, joins and pushes their work, and makes the change then, with the next three steps of that hour in the note. The change at hour 8 is then left out, unless the new session has reached 300,000 as well.
 - **The owner's words.** Players of games made in a similar way single out the words and the menus (the team's desk study of 23 December 2026, kept outside `main`: two games, about nine reviewers, read in part). The lead enters the owner's changes in three languages and runs the full check, about nine minutes together (the full check alone took 2 to 4 minutes on a quiet machine on 26 December 2026), and the owner plays one more round on the new file. It takes the number 1 with its own commit in the name, and the owner deletes the former file 1. When the time before the pair is too short for that, the pair plays the file the owner has already played, and the new words go into the next version.
 - **The pick.** At 0:45 the owner sees all three pitches, each with its state, and picks any of them. The gate in step 1 of `/jam-kickoff` gives the state: it says whether a rule can be built as written. For the owner the lead numbers the pitches in the game master's order, those that pass ahead of those that are out, and a pitch that is tried later is number 4. When every pitch beside the picked one is out, the pitch ranked next is the one with the shortest list of open points, and the designer repairs it while the engineer builds the first. When the owner prefers one of the five other seeds, that seed is worked out and checked before the scaffold, and gate 4 moves by the same minutes: 23 for the checks and the repair, and the designer's writing.
 - **When no pitch passes,** one new pitch is tried once, within the limits of the section "Usage and checks". The owner picks among all pitches at 1:15 at the latest, and gate 4 moves by up to 30 minutes.
 - **When gate 4 moves,** the call moves by the same minutes, and the owner tells visitor 3.
-- **After a no at gate 4** the engineer builds the verb of the pitch ranked next, or a changed verb of the same pitch when the owner prefers that. Gate 4 is asked again at hour 5:15, the call follows it, and the wave is left out. The owner tells visitor 3 the new hour directly after the no. The lead sends a new clip with the new build. A second no is written down, and the pair plays the new build.
+- **After a no at gate 4** the engineer builds the verb of the pitch ranked next, or a changed verb of the same pitch when the owner prefers that. Gate 4 is asked again at hour 5:15, the call follows it, and the wave is left out. The owner tells visitor 3 the new hour directly after the no. The lead sends a new clip with the new build. A second no is written down, the call is made all the same, and the pair plays the new build. The review then reads the commit of the second round and starts when that round ends, at 6:20 at the earliest; no repair starts after 6:45.
 - **After a no to the call, or with nobody at the telephone,** gate 1 reads "not tested".
 - **The clip.** Ten silent seconds of scripted play for two on the build of gate 4, as an MP4 file, with the title, the sentence and the theme absent. After `npm run build` the lead runs `node scripts/capture-play.mjs clip <game-folder> <game-folder>/dist .scratch/<game-id>-clip.mp4 --player <turns.mjs>`, where the engineer's `turns.mjs` plays the verb with both players' keys. The command lists every text on the screen during the clip, and the lead reads that list for the title, the sentence and the theme. The lead sends the clip to the owner at hour 3, and the owner sends it on during the call.
 - **The look.** A look is offered when the look reader passes on it: every text is read, the contrast is met, the two players have different outlines. The lead runs `npm run check:look -- slant` and then `npm run check:look -- house-lights` in the game's folder, one after the other, because both write the same `dist/`. The owner answers with `1` for Slant, `2` for House lights or `3` for the plain shapes. Without a digit the pair plays Slant when both pass, the one that passes when one does, and the plain shapes when none does.
@@ -89,9 +95,10 @@ The lead makes them from the repository root and sends them in one message. File
 git fetch origin checkpoint/practice-run-same-potato-2026-12-22
 mkdir -p .scratch/table/files
 make_file() {  # name, commit, folder, npm script, output
-  git worktree add --detach ".scratch/table/$1" "$2" &&
-    (cd ".scratch/table/$1/$3" && npm ci && npm run "$4") &&
-    cp ".scratch/table/$1/$3/$5" ".scratch/table/files/$1-${2:0:7}.html"
+  local file_name="$1-${2:0:7}"
+  git worktree add --detach ".scratch/table/$file_name" "$2" &&
+    (cd ".scratch/table/$file_name/$3" && npm ci && npm run "$4") &&
+    cp ".scratch/table/$file_name/$3/$5" ".scratch/table/files/$file_name.html"
 }
 make_file 1-game <commit for the pair> <game-id> build:session dist-session/index.html
 make_file 2-standby <last earlier commit that passed> <game-id> build:session dist-session/index.html
@@ -111,7 +118,7 @@ The five limits, the three numbers, the eight questions and the two checks of th
 
 - 22 briefs: six of the pitch step (the designer, three game masters with one pitch each, the designer's repair, a further game master for the second verdict), the text of `DESIGN.md`, engineer, look direction, producer, four of the wave, the cold play, up to four repairs, the review, the texts of the package, the lessons. Ten of them start before the wave. The six of the pitch step are planned at 12 to 23 percentage points of the 5-hour window together, every other brief at 7. In the pitch drill of 26 December 2026 the six took 23, 17 and 12 points on three themes: 4 to 11 for the designer's seeds and pitches, 7 to 9 for the three checks together, 1 to 3 for the repair with the second verdict. The work of every other session is inside these readings. The ten briefs before the wave take 40 to 51 points together. The engineer and the producer start together at a reading of 65% at most; the engineer alone starts at 75% at most. The window opens five hours before the wave, so its reset comes as the wave starts, and the four rows of the wave take 28 points of the new window. When the reset comes at another time, the four rows start in the window that is open at a reading of 50% at most, and above it they wait for the reset. The texts of the package and the lessons come last and wait for the next window when the reading is above 75%; the package itself is a script and needs no agent. The figures here are upper bounds. The practice day of 26 December used 25 briefs, at about 1.7 points each: 9 points for the pitch step, 9 for the wave, and 42 for the day. The plan is that no other session runs on 2 January; that day then measures each brief alone. Above a reading of 75%, or once a weekly figure has reached its stop value, no agent starts.
 - Four cases add briefs before the wave, planned at 7 points each. A pitch that still breaks a limit, misses a condition of Q5 or fails E1 after its repair takes two: the designer's second change and a new reading of it. When no pitch passes, the new pitch takes four, 28 points together: the designer, one check, the repair and the second verdict. One of the five other seeds that the owner prefers takes the same four. The repair of the pitch ranked next takes one, when that pitch is out. Each of them starts at a reading of 68% at most, so that the engineer can still start at 75%. Above 68% the lead says so, the owner picks among all pitches in the state they have, and the repair of the pitch ranked next waits for the new window. When the reading is above 65% at the pick, the engineer starts alone, and the producer follows in the new window.
-- `/jam-keep` runs on 3 January and has five briefs of its own, one after the other ("Afterwards", point 3).
+- `/jam-keep` runs on 3 January and has six briefs of its own, one after the other, the packet for further sessions included ("Afterwards", point 3).
 - An agent of the wave runs the quick check. The full check belongs to the lead and runs while no agent runs.
 
 ## With one person at 17:00, or with none
@@ -179,7 +186,7 @@ Seven practice themes remain: *Echo · Thaw · Threshold · Too Many · Unfold �
 
 **The morning of 2 January, for the team**
 
-- [ ] The lead of the day is a session opened from `main` that morning. A session knows the agents and routines that stood on its branch when it was opened, and this one knows all of the day's.
+- [ ] The lead of the day is a session opened from `main` that morning. A session knows the agents and routines that stood on its branch when it was opened, and this one knows all of the day's. The game's branch is cut from `main` on that day, so the session of the change of lead knows them too.
 
 ## Measured in the practice run
 
@@ -206,11 +213,11 @@ The run took place on 22 December 2026 from 15:10 to 17:47 UTC, with the pitch S
 | Row of the day | Minutes planned | Minutes measured |
 |---|---|---|
 | Draw to three pitches | 45 | 29 |
-| Pick to a full round that passes the full check | 135 | 40: scaffold with its full check 4, engineer 36 |
+| Pick to a full round that passes the full check | 135 | 43: scaffold with its full check 4, engineer 36, the lead's full check 3.3 |
 | Clip and both looks | 15 | 1.3 |
 | The wave, integrated | 135 | 29, with the full check of the joined game 5; the look direction and the wave card before it 2.5 |
-| Cold play and repairs | 35 | 18: cold play 10.8, two repairs 7 |
-| Review, its repairs and the full check | 40 | 18: review 3.8, repairs with the second reading 10, full check 4 |
+| Cold play and repairs | 35 | 22: cold play 10.8, two repairs 7, full check 4 |
+| Review, its repairs and the full check | 40 | 14: review 3.8, repairs with the second reading 10. The full check after them ran inside the package. |
 | The files for the laptop | 15 | 1 |
 | The package | 20 | 9.2: the script with its full check 6.0, pictures 1.4, recording 1.8 |
 
@@ -250,5 +257,5 @@ When a measured row is longer than its plan, hour 0 moves earlier by the differe
 
 1. The owner copies the results from the sheet into `DESIGN.md`, by labels only. The answers to the message of 3 January follow by 5 January in the same way. Paper, cards and film stay with the owner, outside the repository. The log stays under `.scratch/`, and the repository receives its measures. When a visitor asks for deletion, the owner deletes the film and the log, and the lead deletes its copy of the log on the same day.
 2. The game master turns the owner's words into cards, unchanged. The lead writes the cards on teamwork.
-3. On 3 January `/jam-keep` puts the session, the measures and the lessons on one sheet. What people did comes from the owner's results of the evening before, so the routine asks the owner nothing on that point. The owner chooses keep, park or drop when it suits them, and until then the game stays as it is. The sheet states that it rests on one session. When nobody played on 2 January, the routine is left out, the choice stays open, and the session of 10 January is the first ground for it.
+3. On 3 January `/jam-keep` puts the session, the measures and the lessons on one sheet. The owner's results of the evening before answer the question of its step 1, what people did, and the lead does not ask it again. The owner chooses keep, park or drop when it suits them, and until then the game stays as it is. The sheet states that it rests on one session. When nobody played on 2 January, the routine is left out, the choice stays open, and the session of 10 January is the first ground for it.
 4. With fewer than four gates passed, the producer proposes cuts, and the owner decides each one.
