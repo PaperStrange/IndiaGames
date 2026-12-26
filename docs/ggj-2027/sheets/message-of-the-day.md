@@ -14,7 +14,7 @@ For the lead, who sends it to the owner two days before a rehearsal. The owner r
 >
 > Copy and change: `Theme: ________. V123 G2 B1 R2`
 >
-> **2. 09:45, 10 minutes: the pick.** The team works out three pitches and sends you those that pass a second judge: three, two or one. Each has one sentence, three numbers from a small model, its answers to eight questions and what that judge says about it. You pick the one that is built today, and you name the one ranked next, which is built when your round at 12:00 says no. When only one passes, you see that one, and it is built.
+> **2. 09:45, 10 minutes: the pick.** The team works out three pitches and sends you those that pass a second judge: three, two or one. Each has one sentence, three numbers from a small model, its answers to eight questions and what that judge says about it. You pick the one that is built today, and you name the one ranked next, which is built when your round at 12:00 says no. When only one passes, that one is built. You also see the team's five other ideas in two lines each; when you prefer one of them, say so, and the team works it out and has it judged before you pick.
 >
 > Copy and change: `Pick 2, next 3`
 >
