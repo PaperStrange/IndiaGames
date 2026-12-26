@@ -1,0 +1,132 @@
+simple reaction: median 207 ms, log sigma 0.487
+seconds available | answers at first sight in time % | answers after telling apart in time %
+0.10 | 0.0 | 0.0
+0.15 | 0.0 | 0.1
+0.20 | 21.0 | 0.7
+0.25 | 45.2 | 3.7
+0.30 | 64.9 | 13.8
+0.35 | 78.9 | 35.4
+0.40 | 88.1 | 63.3
+0.45 | 93.9 | 85.4
+0.50 | 97.6 | 96.1
+0.55 | 100.0 | 99.4
+0.60 | 100.0 | 99.9
+0.65 | 100.0 | 100.0
+0.70 | 100.0 | 100.0
+
+balanced plan: strikes 0.333, answers 0.333, gain for each raise 0.333
+
+act against | act wins % | other wins % | flinches a round | both raise a round | first flinch within 15 s %
+Act | 44.4 | 44.2 | 6.8 | 6.3 | 84.6
+Wait, stands still | 100.0 | 0.0 | 0.0 | 0.0 | 0.0
+Wait, answers each raise | 93.6 | 4.5 | 16.2 | 0.0 | 99.1
+Wait, tells apart | 100.0 | 0.0 | 0.0 | 0.0 | 0.2
+Only strikes | 55.7 | 34.9 | 3.9 | 4.9 | 62.6
+Only feints | 36.1 | 53.0 | 8.6 | 7.3 | 89.9
+
+price of a flinch 0: act against a player who answers each raise
+strikes 0.10 | 0.0 | 94.9 | 24.4 | 0.0 | 100.0
+strikes 0.33 | 0.0 | 100.0 | 16.1 | 0.0 | 99.0
+strikes 0.50 | 0.0 | 100.0 | 11.5 | 0.0 | 95.4
+strikes 1.00 | 0.0 | 100.0 | 0.0 | 0.0 | 0.0
+
+seconds from the visible difference to the hit: act against a player who waits and tells apart
+mean time to tell apart 276 ms
+0.20 | 99.9 | 0.0
+0.25 | 98.7 | 0.7
+0.30 | 77.6 | 11.9
+0.35 | 21.6 | 65.5
+0.40 | 2.8 | 94.2
+0.45 | 0.4 | 98.9
+0.50 | 0.2 | 99.2
+0.55 | 0.2 | 99.3
+0.60 | 0.2 | 99.4
+mean time to tell apart 326 ms
+0.20 | 100.0 | 0.0
+0.25 | 100.0 | 0.0
+0.30 | 97.9 | 0.9
+0.35 | 77.1 | 12.9
+0.40 | 22.5 | 66.3
+0.45 | 2.8 | 93.8
+0.50 | 0.2 | 98.7
+0.55 | 0.3 | 99.2
+0.60 | 0.2 | 99.4
+mean time to tell apart 426 ms
+0.20 | 100.0 | 0.0
+0.25 | 100.0 | 0.0
+0.30 | 100.0 | 0.0
+0.35 | 99.9 | 0.1
+0.40 | 98.2 | 0.9
+0.45 | 75.5 | 14.3
+0.50 | 24.1 | 63.3
+0.55 | 2.8 | 93.7
+0.60 | 0.6 | 98.7
+
+mean pause between raises: act against act
+0.80 | 44.2 | 46.0 | 6.0 | 13.2 | 79.9
+1.00 | 44.5 | 44.4 | 6.6 | 10.3 | 83.0
+1.25 | 44.2 | 45.9 | 6.7 | 7.9 | 83.1
+1.50 | 47.6 | 43.2 | 6.7 | 6.4 | 83.1
+2.00 | 45.2 | 42.8 | 6.3 | 4.3 | 82.9
+3.00 | 44.3 | 43.0 | 5.3 | 2.4 | 74.8
+
+a feint ties the hand as long as a strike; dodge 1; act plays the balanced plan of each flinch price
+flinch 1.0: strikes 0.333, answers 0.333, gain 0.333
+Act | 45.0 | 45.5 | 7.9 | 4.0 | 87.4
+Wait, stands still | 100.0 | 0.0 | 0.0 | 0.0 | 0.0
+Wait, answers each raise | 94.0 | 3.9 | 15.4 | 0.0 | 99.8
+Wait, tells apart | 100.0 | 0.0 | 0.0 | 0.0 | 0.2
+Only strikes | 45.8 | 46.3 | 4.0 | 4.0 | 65.2
+Only feints | 45.7 | 42.9 | 9.9 | 4.0 | 92.7
+flinch 0.5: strikes 0.200, answers 0.400, gain 0.200
+Act | 44.5 | 48.1 | 11.3 | 3.9 | 95.0
+Wait, stands still | 99.4 | 0.0 | 0.0 | 0.0 | 0.0
+Wait, answers each raise | 93.0 | 5.7 | 18.5 | 0.0 | 100.0
+Wait, tells apart | 99.2 | 0.1 | 0.0 | 0.0 | 0.2
+Only strikes | 50.5 | 45.1 | 5.6 | 3.9 | 78.8
+Only feints | 45.6 | 45.5 | 12.8 | 3.9 | 96.6
+flinch 0.25: strikes 0.111, answers 0.444, gain 0.111
+Act | 48.4 | 46.5 | 13.9 | 3.7 | 98.1
+Wait, stands still | 93.7 | 0.0 | 0.0 | 0.0 | 0.0
+Wait, answers each raise | 90.1 | 8.4 | 20.5 | 0.0 | 100.0
+Wait, tells apart | 92.6 | 0.1 | 0.0 | 0.0 | 0.2
+Only strikes | 49.9 | 48.0 | 7.0 | 3.7 | 88.0
+Only feints | 49.7 | 43.9 | 14.8 | 3.7 | 98.4
+
+chosen rule (flinch 0.5): visible difference before the hit, act against a player who waits and tells apart
+mean 276 ms | 0.20 s | 98.2 | 0.5
+mean 276 ms | 0.25 s | 93.5 | 2.2
+mean 276 ms | 0.30 s | 68.9 | 17.5
+mean 276 ms | 0.35 s | 28.9 | 59.8
+mean 276 ms | 0.40 s | 7.8 | 87.6
+mean 276 ms | 0.45 s | 2.1 | 95.8
+mean 276 ms | 0.50 s | 1.2 | 96.9
+mean 326 ms | 0.20 s | 99.1 | 0.1
+mean 326 ms | 0.25 s | 98.7 | 0.2
+mean 326 ms | 0.30 s | 92.9 | 2.0
+mean 326 ms | 0.35 s | 68.5 | 19.0
+mean 326 ms | 0.40 s | 28.6 | 59.6
+mean 326 ms | 0.45 s | 7.8 | 86.8
+mean 326 ms | 0.50 s | 1.9 | 95.6
+mean 426 ms | 0.20 s | 99.3 | 0.0
+mean 426 ms | 0.25 s | 99.5 | 0.0
+mean 426 ms | 0.30 s | 99.1 | 0.0
+mean 426 ms | 0.35 s | 98.2 | 0.2
+mean 426 ms | 0.40 s | 92.4 | 2.2
+mean 426 ms | 0.45 s | 66.7 | 19.1
+mean 426 ms | 0.50 s | 29.1 | 58.4
+
+chosen rule with a free flinch: act against a player who answers each raise
+strikes 0.10 | 0.0 | 91.2 | 20.6 | 0.0 | 100.0
+strikes 0.20 | 0.0 | 99.4 | 18.3 | 0.0 | 100.0
+strikes 0.50 | 0.0 | 100.0 | 11.4 | 0.0 | 97.8
+strikes 1.00 | 0.0 | 100.0 | 0.0 | 0.0 | 0.0
+
+gain for each raise: dodge b, flinch c, ignored feint f
+b 1 c 1 f 0 | 0.333 | 0.333 | 0.333
+b 1 c 1 f 0.5 | 0.429 | 0.429 | 0.143
+b 1 c 1 f 1 | 0.500 | 0.500 | 0.000
+b 2 c 1 f 0.5 | 0.333 | 0.333 | 0.000
+b 1 c 0.5 f 0 | 0.200 | 0.400 | 0.200
+b 3 c 1 f 0 | 0.200 | 0.200 | 0.200
+b 1 c 2 f 0 | 0.500 | 0.250 | 0.500

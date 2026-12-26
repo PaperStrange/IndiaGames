@@ -1,0 +1,42 @@
+| Help! I glued my hands to my keyboard and my Boss doesn't know that I'm a Lizard | Best Game of the Jam, NYU | A lizard-person in an office holds a real keyboard in front of the face and presses keys with the nose to finish the day's tasks unnoticed. | 1 | Unity; Windows, Web |
+| Chromask | Best Design, NYU | A one-against-one fighting game where putting on a colour mask lets a fighter dodge attacks. | 2 | undeclared |
+| Ink it Through! | Best Use of Theme, NYU | A tattoo artist hears each customer's story and doodles a design that covers an unwanted tattoo. | 1 | Godot; Web |
+| Inspector Mode | Best Experiment, NYU | A precision platformer where a mask lets the player edit the components of the world. | 1 | Unity; Windows |
+| Reprehensible | Best Visuals, NYU | A short interactive story about a man whose past lives were history's worst people. | 1 | Unity; Windows |
+| Madness Overdrive: Masquerade ∞ Sin | Best Audio, NYU | A party game around a slot machine of masks: present the mask whose emotion fits the scene. | 4 or more | undeclared |
+| Benoit Bark! | Sponsor's scent award, NYU | A mystery that switches between a detective and a dog, with a scent device. | 1 | Unity; Web |
+| Maske kann auch geil sein | 1st, Bremen | A satirical platformer about a former health minister; the player switches between layers of each level. | 1 | Godot; Windows, Linux |
+| My Attack Survivor Kitten | 2nd, Bremen | An arena survival game where masks give a cat new powers. | 1 | Godot |
+| Masker Raider | 3rd, Bremen | A top-down shooter: collect mask fragments from skeletons; keyboard and mouse or gamepad. | 1 | Windows, macOS, Linux, Web |
+| Ballroom Break-in | Popular vote, Malta | Two players at one computer: a thief blends into a dancing crowd to steal three golden ducks, and a guard with the mouse looks for the thief. | 2 | Unity; Windows |
+| S.A.M. (Spirit, Animal, Machine) | Best Game, Skopje | An online arena battle where mask types beat each other in a circle and the attack is throwing your own mask. | several, online | Godot; Windows, macOS |
+| Masked Descent | Rising Star, Skopje | A dungeon crawler with generated levels and mask swapping, by a team of mostly first-time jammers. | 1 | Godot |
+| Mask of Life | Best Art, Skopje | A platformer that returns colour to a grey world mask by mask; art drawn on a tablet. | 1 | Unity; Windows, macOS, Linux, Web |
+| Dalewood's Masquerade | Epic Coding, Skopje | A horror puzzle in virtual reality. | 1 | Unity; Meta Quest 3 |
+| Who is the Batman?! | Most Fun, Antwerp | A clicker comedy: unmask a captured Batman on a live stream, sell the masks to viewers, upgrade the stream. | 1 | Unity; Windows |
+| C.L.O.N.I. - You're doing Great | Best Game, Best Music & SFX, Best Pretentious Game at its site (own) | A first-person "anti-puzzle" in a clone factory: every button makes things worse while a voice claims to know the way out. Fully voiced. | 1 | Unreal; Windows |
+| One Man Show | Best Art, Milan (own) | A platformer about an actor left alone on stage. Mask off: a grey backstage with mechanical puzzles. Mask on: the same place as a fairy-tale kingdom. An applause meter must stay up. | 1 | GameMaker; Windows |
+| Theater Setting | Best Game Design at its site (own) | A platformer where each mask swaps the background and its obstacles. | 1 | Unity |
+| Face It | Best Idea, ZamJam (own) | A 10 to 15 minute story: the same day replays, and the mask worn changes how people react. Atari 2600 look. | 1 | Unity; Windows |
+| Unmasked | Sponsor award Most Unique Concept, and Audience Choice (own) | A first-person walk through total darkness; thrown objects make echoes that show the path for a moment. | 1 | Unreal; Windows |
+| Rusted Gauntlets | 1st at the Tiltan site (own) | A party brawl for up to four gamepads with rules that change during the match. | 2 to 4 | Unity; Windows |
+| Almost the Best Detective | Sponsor award Best Family Game (own) | Sketch suspects from memory, then pick the culprit from a line-up. | 1 | Unity; Windows |
+| you belong here | Best Game Art, Benilde (own) | PS1-style horror: masks hide the player from cultists. | 1 | Unity; Windows |
+| Blub Blub Bubble | Best Game Design, NYU (own) | Blow into the microphone to steer a bubble past obstacles. | 1 | Unity |
+| CleanMa | Best game design, Valencia (own) | Bubbles try to reach and wash a smelly character whom one player defends. | 2 to 4 | Unity; Windows, Web |
+| DISS.CO | 最佳人气奖, 南山CYTE站 (own) | Two players grab words from a conveyor belt to complete insults and hit each other with speech bubbles. | 2 | Unity; Windows |
+| 泡泡人 | 线下最佳人气, 椰岛站 (own) | Click to build a shape out of bubbles and bring it to the goal. | 1 | Unity; Windows |
+| Soda Shooter | Alternative-control award, Málaga (own) | Up to four players join by QR code and aim with their phones' motion sensors at one shared screen. | 1 to 4 | JavaScript, three.js; Web |
+| Super Sumo Bubble Battle | First Penguin award, Pittsburgh (own) | Two bubble wrestlers: inflating makes one heavy and slow, deflating gives a burst of speed. | 2 | Unity; Windows |
+| Bubble Bash | A development award at its site (own) | An arena fight inside bubbles, keyboard and mouse against gamepad. | 2 | Unreal; Windows |
+| Bubbling through the sky | 2nd at its site (own) | A demanding climb with bubble physics. | 1 | Unity; Windows |
+| Recursion | Best Beginner Game, Saskatoon | A puzzle platformer: a thought bubble inside a thought bubble; two keys step the thought forward and back. | 1 | Godot; Web |
+| OctoSmasher | Best Veteran Game, Saskatoon | An alien grabs cars and people with a bubble beam and throws them at the crowd. | 1 | Godot; Web |
+| Bubbles and The Fury | Best Sound, Saskatoon | Explore sea caves on a tank of air while a voiced partner tells the story. | 1 | Windows |
+| Merlin's Bubble Trouble | Best Art, Saskatoon | A hand-illustrated puzzle game: blow bubbles to lift rocks, push them with a tail whip. | 1 | Unity; Web |
+| Bupole | Best Solo-made Game, Saskatoon | One button: hold to swim as a tadpole that collects air bubbles. | 1 | Unity; Web |
+| Búbblèr | Best Webpage, Saskatoon | A four-player online shooter where each player guards a bubble. | 4, online | Godot; Web |
+| Drawn Apart | Best game and best art at its site (own) | A puzzle platformer inside an animator's studio and mind. | 1 | Unity; Windows |
+| Clash of Clowns: Please the King! | 2nd, KrakJam (own) | Two jesters dance, press combinations and dodge what the king throws. | 2 | Unity; Windows |
+| COMEDieval | 3rd, KrakJam (own) | A troll comedian picks jokes for an audience of fantasy races with different tastes. | 1 | Unity; Windows |
+| HAPPY NATION | 3rd of 17 at its site (own) | Run an island nation that turns laughter into energy for ten days. | 1 | Unity; Windows |

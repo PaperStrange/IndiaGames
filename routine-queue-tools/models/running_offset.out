@@ -1,0 +1,9 @@
+scored silent beats 22, first one at 9.0 s
+error of the measured offset 14.5 ms, presses within +-150 ms 98.0%, beats without a step because of 20 ms 33.6%
+  first step by second 9.0: 66.4% of rounds
+  first step by second 11.4: 88.5% of rounds
+  first step by second 13.8: 96.0% of rounds
+  presses on scored silent beats count during 6.6 s, 11.0% of the round
+  lead at most  3: no leader at 50 s 11.0%, leader at 50 s does not win 13.7% of rounds, draw at the end 10.6%
+  lead at most  5: no leader at 50 s 8.5%, leader at 50 s does not win 9.7% of rounds, draw at the end 7.6%
+  lead at most 22: no leader at 50 s 8.4%, leader at 50 s does not win 9.4% of rounds, draw at the end 7.3%
