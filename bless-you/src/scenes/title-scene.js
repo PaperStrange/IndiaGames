@@ -138,7 +138,7 @@ export class TitleScene extends Phaser.Scene {
   update(time, delta) {
     const inputs = this.figures.map((figure, index) => {
       const { x, y } = readDirectionKeys(this.heldCodes, index).add(readStick(this, index));
-      return { x, y, held: false, pressed: false, released: false };
+      return { x, y, held: false, pressed: false, released: false, interrupted: false };
     });
     this.stroll = advanceRound(this.stroll, inputs, delta / 1000, STROLL_TUNING).round;
     for (const figure of this.figures) figure.show(this.stroll, this.reducedMotion);

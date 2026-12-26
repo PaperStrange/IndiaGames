@@ -78,6 +78,11 @@ function hitAngle(sneezer, target, tuning) {
   return isInside ? angle : null;
 }
 
+const dropInterruptedBreaths = (round, inputs) => ({
+  ...round,
+  players: round.players.map((player, index) => (inputs[index].interrupted ? { ...player, breathSeconds: null } : player)),
+});
+
 // 这一步里打喷嚏的玩家：放开了键的，与忍不住的
 const isSneezing = (player, { held, released }, tuning) =>
   player.breathSeconds !== null && (!held || released || player.breathSeconds >= tuning.breath.fullSeconds + tuning.breath.holdSeconds);
@@ -152,6 +157,7 @@ function walk(player, { x, y }, seconds, tuning) {
 //   x, y      走动的方向，只有方向起作用，两个都是 0 表示站着
 //   held      这一刻动作键按着
 //   pressed   从上一步到现在按下过动作键，released 放开过。两步之间的一次快速点按因此也算数
+//   interrupted  从上一步到现在一局暂停过，或者页面失去过焦点：正在吸的气消失，没有喷嚏，也没有休息的时间
 // 返回 { round, events }，events 按发生的顺序排列，每一项的 type 是：
 //   breath    { player } 开始吸气
 //   refused   { player } 动作键按下的时候还没有作用
@@ -161,7 +167,7 @@ function walk(player, { x, y }, seconds, tuning) {
 //   grow      每个玩家多长出一个 germ
 export function advanceRound(before, inputs, seconds, tuning) {
   const events = [];
-  const round = applySneezes(before, inputs, tuning, events);
+  const round = applySneezes(dropInterruptedBreaths(before, inputs), inputs, tuning, events);
   const elapsedSeconds = round.elapsedSeconds + seconds;
   // 许多步加起来的时间带有计算的误差，相差不到 ROUNDING_SECONDS 就算已经到了那一刻。一局结束的那一刻不再长出 germ
   const remainingSeconds = tuning.roundSeconds - elapsedSeconds;

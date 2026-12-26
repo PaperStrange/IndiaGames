@@ -21,7 +21,14 @@ export function playDuel(plans, seed) {
   while (round.secondsLeft > 0) {
     const field = describeField(round);
     const decisions = bots.map((bot, index) => bot(field, index));
-    const inputs = decisions.map(({ x, y, act }, index) => ({ x, y, held: act, pressed: act && !wasHeld[index], released: !act && wasHeld[index] }));
+    const inputs = decisions.map(({ x, y, act }, index) => ({
+      x,
+      y,
+      held: act,
+      pressed: act && !wasHeld[index],
+      released: !act && wasHeld[index],
+      interrupted: false,
+    }));
     wasHeld = decisions.map(({ act }) => act);
     const step = advanceRound(round, inputs, STEP_SECONDS, TUNING);
     if (step.events.some(({ type, full }) => type === 'hit' && full)) hitSeconds.push(round.elapsedSeconds);
