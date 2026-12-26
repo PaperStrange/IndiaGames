@@ -10,16 +10,32 @@ The owner's standing instruction: when remaining usage is low, stop new work at 
 `AGENTS.md` and `CLAUDE.md` govern every step.
 
 1. **Reach a safe boundary.** Finish the edit in hand, or restore the file to its earlier state by editing it by hand, so that every touched branch builds and its quick checks pass. Stop each server, watcher and background agent you started. A long suite that cannot finish in the time left is recorded as unchecked.
-2. **Preserve.** Commit coherent work on the branch it belongs to, push normally, and confirm the remote commit. Force-pushing, resetting, stashing and deleting are forbidden. Changes that belong to someone else, or whose purpose is unclear, stay as they are and are listed in the checkpoint.
+2. **Preserve.** Commit coherent work on the branch it belongs to, push normally, and confirm the remote commit. Force-pushing, resetting, stashing and deleting are forbidden. Changes that belong to someone else, or whose purpose is unclear, stay as they are and are listed in the checkpoint. A cloud session can lose its machine, and everything outside git is lost with it. Commit a script that found a defect. For a package, commit its filled sheet with the source commit and the lines of `SHA256SUMS`, commit its build manifest, and give the owner both zips for the laptop.
 3. **Write the checkpoint** as a dated section at the top of the relevant handover (`docs/handover/<game-id>.md` for a game; `docs/handover/README.md` for project-wide work). A session that works on a branch other than `main` writes `CHECKPOINT.md` beside the work on its branch. Earlier sections stay as history. Include:
    - the date, and that an agent wrote the record;
-   - branch and commit for each thing touched, with the remote commit id read back from the remote;
+   - the branch on which the next session is opened, because a session starts by name only the roles that stand on that branch, and the file and the next number for its findings;
+   - branch and commit for each thing touched, with the remote commit id read back from the remote, and the sentence that everything is pushed except what "Outside git" lists;
+   - the source commit of each build, export and package that the note names, by its id;
+   - "Outside git": every file on this machine that a later session could want, each with the command that makes it again, the place of its second copy, or the words "lost with the machine";
    - what is done, with the check that shows it;
    - what was changed and remains unchecked;
-   - what is in progress, with the exact next commands or steps;
+   - what is in progress, with the exact next commands or steps, each with the minutes it took, and at the head the one that makes what is needed first;
+   - the stop values of the usage in force, with the pointer to "The reading" in `docs/ggj-2027/SWARM.md`;
    - open pull requests, running or cancelled jobs, and the deployment state as observed;
    - decisions waiting for the owner, and work reserved for humans (play sessions, listening, fluent review, devices, approval);
    - everything the owner paused, which stays paused.
+
+   **Every command names its commit by the id and runs with the scripts of that commit.** `git show <commit>:<path>` reads a routine as it stood that day, while `origin/main` and `HEAD` name whatever is newest on the day of the recovery. `scripts/package-submission.sh` packs `HEAD`, so a package is made again in a checkout of its source commit, from the top folder of the repository:
+
+   ```sh
+   mkdir -p .scratch/browser-files && export TMPDIR="$PWD/.scratch/browser-files"
+   git fetch origin <branch>
+   git worktree add --detach .scratch/frozen <source commit>
+   cd .scratch/frozen
+   scripts/package-submission.sh ./<slug> <slug> ../<new output folder>
+   ```
+
+   The script installs the packages and runs the full check itself. When the package is what the next session needs first, this is its first step, and a separate `npm run check` comes after it. The line with `TMPDIR` stands before every command that starts a browser (`CLAUDE.md`, "Running things here"). Run each command of the note that ends within a minute once, from the folder where its reader stands, before you commit the note.
 4. **Keep the records consistent.** When a task card changed state, update the game's `tasks.json` and `TODO.md` and run `python3 scripts/sync-dashboard.py`. When that is impossible, name the records that are behind.
 5. **Tell the owner** where the checkpoint is, the state of each branch, and the opening step for whoever continues.
 
