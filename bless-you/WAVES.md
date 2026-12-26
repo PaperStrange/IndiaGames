@@ -22,6 +22,10 @@ Kept by `producer`. The lead writes the "Result" line when a wave ends, the time
 | 14:57 | 0:45 | 0:45, the pick and the scaffold. No answer by 14:56, so the 15-minute rule started pitch 1. Lost, cause owner: 15 minutes | no; the owner's pick stays open until gate 4 | 1 to 4 not tested | 22% | `seven_day` 13% | other scope 7% |
 | 15:00 | 0:48 | 0:45, the pick and the scaffold. Full check passed 14:58:13 (0:46), its suites side by side; `DESIGN.md` committed at `8935a5c` 15:00:15 | yes for the sentence, the verb and the full check in the new folder; the owner's pick is open | 1 to 4 not tested | not read | not read | not read |
 | 15:02 | 0:50 | 0:45, the round for two in plain shapes: `gameplay-engineer` started. The next row is gate 4 at hour 3:00 (17:11:46) | no | 1 to 4 not tested | not read; last reading 22% at 14:57 | not read | not read |
+| 15:24 | 1:12 | 0:45, the round for two in plain shapes (`gameplay-engineer`, from 15:02) | no, the build was not finished | 1 to 4 not tested | 30% | `seven_day` 14% | other scope 7% |
+| 15:33 | 1:21 | 0:45, the round for two in plain shapes | no | 1 to 4 not tested | 31% | `seven_day` 14% | other scope 7% |
+| 15:43 | 1:31 | 3:00, gate 4. The engineer ran 15:02 to 15:38 (36 minutes, 12 of them lost to failed checks, cause check). The lead's full check passed 15:41:20 on `682e3f4` (1:29), planned for 3:00. Clip made 15:42; look check passed for `slant` and `house-lights` 15:43 | the build passes the full check; the owner's round and yes are absent (nobody answers) | 4 and 1 not tested (no answer, nobody at the telephone); 2 and 3 not tested | 33% | `seven_day` 14% | other scope 7% |
+| 15:44 | 1:32 | 3:30, the wave. Card "Wave 1" written; look `slant` is the lead's working choice | open | 1 to 4 not tested | not read; last reading 33% at 15:43 | not read | not read |
 
 The two weekly columns hold the figures by the name of their field. Which column each belongs to is unknown until the owner names it.
 
@@ -33,15 +37,18 @@ Work on tools (what, from when to when):
 
 ## Wave 1
 
-Goal (what the player can do after this wave):
+Goal (what the player can do after this wave): two people play the duel in the `slant` look, hear breath, full, sneeze, hit and flight, read it in three languages, and pause without losing a sneeze by accident.
 
-| Row | Agent | Writes | Step | Exit test | Tier | Waits for |
+Wave size: 4 rows, from the 5-hour reading of 33% at 15:43 (the rule allows 5). All four start together; the names they use are committed at `682e3f4`. Waiting for a later card: the cold play (`/playtest`) with its repairs, hats flying off, the Could list. Commands run in `bless-you/`; each row commits and pushes its own step. A row that needs a change in another row's file names it in its report.
+
+One agreed call between rows 1 and 2: `over-scene.js` calls `addPlayerMark(scene, x, y, index, pose)` with `pose` as `'winner'`, `'loser'` or `'draw'`; `addPlayerMark` in `src/art.js` draws the pose. Neither row waits.
+
+| Row | Agent | Writes | Step | Exit test | Tier, clock limit | Waits for |
 |---|---|---|---|---|---|---|
-| 1 | `gameplay-engineer` | `src/rules.js`, `src/scenes/`, `src/modes.js`, `src/controls.js`, `src/events.js`, `src/feel.js`, `src/lessons.js`, `src/bots.js`, `tests/` | | `npm run check:quick` and `node tests/browser.mjs` pass and the player can now | judge | |
-| 2 | `game-artist` | `src/looks/`, `src/art.js` | | After every change `npm run check:quick`, `npm run check:layout` and `npm run check:look -- --short <look id>` pass, at the end of the row `npm run check:look -- <look id>` passes, and the player can now | build | 1 |
-| 3 | `audio-designer` | `src/sounds.js` | | `npm run check:quick` and `node tests/sound-browser.mjs` pass and the player can now | build | 1 |
-| 4 | `writer-localizer` | `src/locales.js` | | After every change `npm run check:quick` and `npm run check:layout` pass, and the player can now | build | 1 |
-| 5 | `game-designer` | `src/tuning.js` | | `npm run check:quick` passes and a bot run shows | build | 1 |
+| 1 | `gameplay-engineer` | `src/rules.js`, `src/scenes/`, `src/modes.js`, `src/controls.js`, `src/events.js`, `src/feel.js`, `src/lessons.js`, `src/bots.js`, `src/tuning.js`, `src/main.js`, `tests/`, `README.md` | In this order: a pause or a lost focus ends a running breath without a sneeze; hold and release on a gamepad checked as far as the starter's suites reach it (the functions that the gamepad `down` and `up` handlers call, with no stand-in for the browser's Gamepad API); germs seen flying from body to body (the `germs` effect of `src/feel.js`); the call `addPlayerMark(..., pose)`; `README.md` describes this game; the pot plant only if time is left and it needs no new texture, look entry or text key | After every change `npm run check:quick` passes, and before the commit `node tests/browser.mjs` passes. With Space held, P and then resume send no sneeze and hand over no germ, and the same after a lost focus. A hit shows germs on their way to the other body. Open for a person: hold and release on a real gamepad | judge, 30 min | none |
+| 2 | `game-artist` | `src/looks/`, `src/look.js`, `src/art.js`, `src/figure.js` | The look direction of `DESIGN.md` in `slant`, with `GAME_LOOK_ID` set to `slant`; winner, loser and draw poses in `addPlayerMark` | After every change `npm run check:quick`, `npm run check:layout` and `npm run check:look -- --short slant` pass; at the end `npm run check:look -- slant` passes. Without `?look=` the game shows `slant`, and the two figures differ in outline. The result poses show once rows 1 and 2 are both on the branch | build, 35 min | none |
+| 3 | `audio-designer` | `src/sounds.js` | Breath, sign of full, early sneeze, full sneeze, hit and flight each with its own sound; the music goes quiet while a face turns purple (`quietMusic`, already called by the play scene) | `npm run check:quick` and `node tests/sound-browser.mjs` pass. Open until a person has listened: early and full sneeze sound different, "full" is unmistakable, the hit carries the flight, the music is audibly quiet under a purple face | build, 20 min | none |
+| 4 | `writer-localizer` | `src/locales.js`, `index.html` (title and description) | Title, lessons and result lines of this game in en, ja and zh-Hans; the theme word absent; ja and zh-Hans marked as drafts | After every change `npm run check:quick` and `npm run check:layout` pass. Title, lessons and result screens read as this game in all three languages, and the theme word stands in none of them | build, 15 min | none |
 
 Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner):
 

@@ -49,6 +49,45 @@ Every number here is the value of the model. Lengths are world pixels, times are
 | Winner | Fewer germs at the bell. With equal germs, the one who landed the last hit. When the last two hits landed in the same step, or no hit landed, it is a draw |
 | Sound | The music goes quiet while a face is turning purple |
 
+## Look direction
+
+**Slant, chosen by the lead, the owner's pick is open.** The one strength is open too. Attitude: "A shouting match between two slabs, and the loudest shape on the screen is a held sneeze." Contrast ratios here are computed from the inks in `src/looks/slant.js`; no picture was looked at. Lengths are world pixels. `game-artist` changes `src/looks/`, `src/art.js` and `src/figure.js` alone.
+
+| Part | Rule |
+|---|---|
+| Inks | The eight of `slant.js` and the mixes of pink with purple; no ninth. Green means germs and cloud, purple means breath, red means Red's hat. Yellow and amber are ground and Yellow's hat |
+| Shape code | Round and smooth is safe (protection), spiked is danger (a full breath). No other shape in a round has spikes, except the still burst of an event under reduced motion |
+| Slabs | Each figure stays the tip of its own slab: Red from the left at -0.15 rad, Yellow from the right at 0.19 rad. They follow the figure and do nothing else |
+| White burst | It leaves the round: at 260 px it would open inside the reach of 280 px and hide the sign of "full". It stays on the title and the result. In a round the white spiked shape belongs to a full breath alone. This is the one break of harmony, about 14 times a round in the model |
+| Detail budget | Two things: the face (eyes, mouth, nose) and the germs. Body, hats, slabs, cloud and ring stay flat, at most three inks each |
+
+**Red and Yellow.** Red on the ground is 3.21 to 1. Yellow's hat has the ground's own ink and is held by its black rim (13.49 to 1), so colour alone never names a player.
+- Second mark: the outline of the hat. Red is the disc, 50 across; Yellow is the tall tilted diamond, 34 x 62. Overlap of the outlines at most 0.60 in all three hat states. Hats keep their size while the head swells.
+- Every "Red" or "Yellow" in words has its hat beside it, 36 high, and stands in white on black or black on white. No word is set in red or yellow.
+
+**The head, from breath to full.**
+- Breath: the head grows evenly from 1.05 to 1.75. Pink holds until 1.0 s. Then five steps begin at 1.0, 1.3, 1.6, 1.9 and 2.2 s, step n mixing n/6 purple into pink. Against pink they read 1.28, 1.65, 2.17, 2.86 and 3.73 to 1, so the darkening also reads in grey. The textures `head-0` to `head-5` keep their names.
+- Full purple (4.70 to 1 against pink) belongs to `head-full` and appears at 2.5 s in one frame.
+- Sign of "full": a white star with a black outline behind the head, tips at radius 39 of the texture (68 on screen). The width jumps from about 90 to at least 125 px in one frame. Each tip shows at least 12 px of white on screen inside an outline of at least 4 px. White on purple is 7.16 to 1, the outline on the ground 13.49, white on a black slab 19.5. In `art.js` the outline takes the role `shield` and the filling `edge`.
+- The star has no spikes from 45 to 135 degrees (straight down), so the germs on the body stay visible.
+- The full face has two wide eyes, white (role `body`) with black pupils, and a white mouth: black on full purple is only 2.73 to 1. The star stays, without blinking, until the breath leaves, and turns with a tumble. The jolt is extra; the sign holds without it.
+
+**Germs, cloud, flight, tumble, protection.**
+- Germ: a green dot, 12 across with a black ring; green on the white body is 5.11 to 1. About 15 fit on the body. From the 16th they spill over its edge, wanted as disgusting; none is left out, and the number on the screen stays the exact count. Flying germs are the same dot at the same size.
+- Cloud: exactly the shape of the rule, 30 degrees to each side and as long as the reach; no jag or puff goes past it. Green line 6 wide with a black line 3 wide on its outer side, both inside the reach, filling at 0.4, below the figures. It stands still, 0.45 s for a full sneeze and 0.25 s for an early one.
+- Flight and tumble: hat, head, body, germs and star turn as one piece, one turn in 0.8 s; the nose keeps pointing where a sneeze would go. With reduced motion the figure lies at 90 degrees. No trail and no dust.
+- Protection: one smooth ring, radius 66, black 6 wide on white 12 wide, for the whole 1.2 s. It blinks 2.5 times a second and dims to 0.55, not lower (3.92 to 1 on the ground; 0.45 gives 2.92). With reduced motion it is steady.
+
+**The result.** Red stands left at (160, 560), Yellow right at (1120, 560), each on its slab, at 1.6 times the size in the round and with the germs it ended with. The winner stands upright, pink, in its usual hat. The loser lies at 90 degrees, pink, hat on. In a draw both stand. So the result reads without colour or words. At least 24 px to every text; both poses stand still. This is the Could item "a reaction for each result": `figure.js` offers one function for it, and its call in `over-scene.js` belongs to `gameplay-engineer`.
+
+**What stays quiet.** The two amber stripes (1.11 to 1) and the wall line (at 0.3) are the only marks on the open ground. While a breath is held nothing else on the ground starts to move. Camera shake belongs to the full sneeze and the white camera flash to a hit.
+
+**Floors, from `npm run check:look -- slant` in en, ja and zh-Hans.** Text 4.5 to 1. Figures, marks and signs 3 to 1 on their ground. Outline overlap at most 0.60. Text at least 28 px, touch targets 88 px. The check takes the clearest 15% of a figure, so the white length of the star, the width jump and the dimmed ring are measured by the artist apart from it. `house-lights` still passes after every change to `art.js` and `figure.js`.
+
+**Leave out.** Gradients, shadows, textures and outlines in a new colour; drops, slime and letters such as "ACHOO"; a breath bar; a second pattern on the slabs; new texture names (the look check lists them); a new role in `src/look.js`.
+
+**For people's eyes.** Whether "full" is seen from two metres, whether Yellow holds on a yellow ground, whether germs past the edge disgust in the wanted way, and whether Slant is the owner's pick.
+
 ## Hands for the bots
 
 All three see the other figure's place and breath 0.20 to 0.35 s late and decide every 0.07 to 0.15 s. They walk in eight directions. They let go only with a full breath, when the other one is within 0.9 of the reach, stands in the walking direction and is not protected. "Moving away" picks the direction that is farthest from the other one after 0.4 s and favours open floor over walls.
