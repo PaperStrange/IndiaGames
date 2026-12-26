@@ -1,10 +1,10 @@
 # Table questions for a pitch
 
-For the opening hour of rehearsal 2 and of the jam. The designer answers them for each of the three pitches before the owner sees them. The game master checks the answers, and the owner picks. The limits and questions are the team's hypotheses: people have played no build of this project yet.
+For the opening hour of rehearsal 2 and of the jam. The designer answers them for each of the three pitches before the owner sees them. The game master checks the answers, and the owner sees every pitch with its state from the gate of `/jam-kickoff` and picks any of them. The limits and questions are the team's hypotheses: people have played no build of this project yet.
 
 ## Five limits
 
-A pitch that breaks a limit is changed before it is shown.
+A pitch that breaks a limit is changed, as long as the change and its reading end by minute 45. One that still breaks a limit then is shown as out, with that limit as the reason.
 
 1. Two people act on each other.
 2. Both act at the same time from the opening second.
@@ -46,7 +46,7 @@ One line each, written beside the pitch. Q5 also takes the small table below. Q7
 - **"Stay behind"** keeps a smaller score than the rival until the last help for the trailing player, and then acts. In a game without such help it acts in the last 15 seconds, or in the last full cycle of the game's clock when that is longer.
 - **"By the clock"** steers as "Act" does and presses the action key at a fixed interval. It has one row for each pause, protection and growth time in the rules, with that time as its interval. Each row is the stronger of two plans, measured by the rounds won against "Act", and names which one it is: (a) the presses at the interval replace all presses of "Act"; (b) "Act" keeps its own presses, and one more press comes whenever the interval has passed since the last one and the press gives away nothing that this player holds or could take.
 
-The pitch passes when all four hold:
+The four conditions of Q5, all measured:
 
 1. "Act" wins more rounds against "Wait" than "Wait" wins against it.
 2. Two players who both wait win fewer rounds together than two who act.
@@ -72,7 +72,7 @@ A round on a stage has to end, and it holds the room when the winner is open unt
 | E1 | A round ends by its clock, whatever the two players do. | Every pair of the plans plays 100 rounds, each plan against itself as well, and two players who press nothing. Written down: the longest round in seconds. | Every round ends at its clock or earlier, and the model names a winner or a draw. In the running game the result screen shows it. | |
 | E2 | The lead can still change in the last ten seconds, through an act of a player. | The designer names the act. "Act" plays 1000 rounds against "Act". The leader is the player who would win if the round ended at that moment. Counted are the rounds in which the player who leads ten seconds before the end does not win, a draw at the end included. A round with a draw at ten seconds has no leader and is not counted. Each counted round is played again from ten seconds before its end, with the same chance events and with every press of the action key of the player who was behind left out, while this player keeps steering. When the leader then wins, a press turned the round. | At least 100 of the 1000 rounds were turned by a press. A change that the rule makes by itself does not count: help in the last moments is felt as less fair (card G-17). | |
 
-The figure of one round in ten is the team's hypothesis. A pitch that fails E1 is changed before it is shown. A pitch that fails E2 is shown with its number.
+The figure of one round in ten is the team's hypothesis. A pitch that fails E1 is changed in the same way as one that breaks a limit, and is shown as out when it still fails at minute 45. A pitch that fails E2 is shown with its number.
 
 **A question for one of the seeds.** Name the tool in the player's hand and the trace it leaves. Can the trace be the level? It helps to find a seed and tests none; a pitch without a tool leaves it out.
 

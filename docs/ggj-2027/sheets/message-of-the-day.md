@@ -14,13 +14,17 @@ For the lead, who sends it to the owner two days before a rehearsal. The owner r
 >
 > Copy and change: `Theme: ________. V123 G2 B1 R2`
 >
-> **2. 09:45, 10 minutes: the pick.** The team sends three pitches. Each has one sentence, three numbers from a small model, its answers to eight questions and the verdict of a second judge. You pick the one that is built today, and you name the one ranked next, which is built when your round at 12:00 says no.
+> **2. 09:45, 10 minutes: the pick.** The team sends three pitches, numbered 1 to 3 in the order in which it would build them, those that pass ahead of those that are out. Each has the one sentence that describes the game, a few numbers and answers behind it, and its state: it passes, or it is out, with the reason in one line. The state tells whether the rules of the game can be built as they are written. It tells nothing about fun, which shows when people play.
 >
-> Copy and change: `Pick 2, next 3`
+> You pick any of the three, one that is out included; its reason is then the first thing the team repairs. You also name the next one, which is built when you say no at 12:00. When both others are out, `Pick 2` is enough: the team takes the one that needs the fewest repairs and tells you which.
 >
-> **3. 12:00, 15 minutes: your own round.** The lead sends the first build, in plain shapes. You play one full round from start to restart and work the keys of both players yourself. One question: is this worth building on? After a "no" the team builds the pitch you ranked next and asks you again at 14:15, and you tell the person of the call the new hour at once.
+> Three cases change this. **None of the three passes:** the lead says so at 09:45, the team tries a pitch 4, and you pick among all of them at 10:15 at the latest; your round then comes up to 30 minutes after 12:00. **You prefer one of the five other ideas,** which come with the pitches in two lines each: write its number, and the team works it out first; your round then comes half an hour or more after 12:00, and the lead tells you the hour. **You do not answer within 15 minutes:** the team starts on pitch 1, and your answer still replaces it until 12:00. When your round moves, the call after it moves by the same minutes, and you tell the person of the call.
 >
-> Copy one: `Gate 4: yes` or `Gate 4: no`
+> Copy one and change: `Pick 2, next 3` or `Idea 6`
+>
+> **3. 12:00, 15 minutes: your own round.** The lead sends the first build, in plain shapes. You play one full round from start to restart and work the keys of both players yourself. One question: is this worth building on? After a "no" the team builds the next pitch. When you like the game and dislike what the players do in it, you ask for a changed verb of the same pitch. In both cases you play again at 14:15, the call moves to 14:30, and you tell the person of the call the new hour at once.
+>
+> Copy one: `Gate 4: yes`, `Gate 4: no` or `Gate 4: no, change the verb`
 >
 > **4. 12:15, 15 minutes: the call and the look.** The person of the call has seen nothing of the game. You write the verb and the twist on the session sheet, read the one sentence once on the telephone and write down, word for word, what comes back. Then you send the clip of ten silent seconds, which the lead sent you at 12:00, and write down what the person says the two players do to each other. It is the day's one test of whether the sentence carries the game. The lines N1 to N3 stand on the back of the session sheet. Directly afterwards the lead shows you the game in both prepared looks, and you choose one of them or the plain shapes. You also write on the session sheet which words you accept as the theme, and send them, so that the team can check that none of them stands on a screen. With nobody at the telephone the call reads "not tested", and the look and the words stay.
 >
