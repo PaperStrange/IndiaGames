@@ -165,7 +165,8 @@ function endRound(reason) {
 
 // listFigures() 返回此刻画在场地上的 Phaser 对象，文字不在里面：
 //   players  按玩家编号排列的玩家图形，已经出局的玩家是 null
-//   marks    画在一个玩家上面的标记，每一项是 { object, player }，player 是玩家的编号
+//   marks    画在一个玩家上面的标记，每一项是 { object, player, under }，player 是玩家的编号，under 是标记下面的图形。
+//            一个玩家由几个图形组成的游戏，players 写出代表他的那一个，under 写出标记画在上面的那一个，其余的写在 others 里
 //   others   其余会移动或者很快消失的图形
 function listFigures() {
   const play = window.game.scene.getScene('play');
@@ -173,7 +174,7 @@ function listFigures() {
   const others = [...play.motes.getChildren(), ...play.shades.getChildren(), ...stillBursts.map(({ object }) => object)];
   return {
     players: play.playerSprites.map((sprite) => (sprite.visible ? sprite : null)),
-    marks: play.refusalMarks.map((object, player) => ({ object, player })).filter(({ object }) => object.visible),
+    marks: play.refusalMarks.map((object, player) => ({ object, player, under: play.playerSprites[player] })).filter(({ object }) => object.visible),
     others: others.filter(({ visible }) => visible),
   };
 }

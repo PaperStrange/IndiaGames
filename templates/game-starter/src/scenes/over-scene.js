@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { addGameName, addGround, addPlayerMark, addText, SIZES } from '../art.js';
-import { MODE_LABEL_KEYS } from '../modes.js';
+import { MODE_GOAL_KEYS, MODE_LABEL_KEYS } from '../modes.js';
 import { addMuteControl, addVolumeKeys, onKeyPress, onTap } from '../controls.js';
 import { happen } from '../feel.js';
 import { t } from '../i18n.js';
@@ -41,8 +41,10 @@ export class OverScene extends Phaser.Scene {
       const verdict = result.leader === null ? t('resultTie') : t('resultLeader', { number: result.leader + 1 });
       addLine(0.69, verdict, 36, 'gain');
     }
+    // 成绩的下面写着怎样才算赢，平局的时候也是这样
+    addLine(solo ? 0.59 : 0.77, t(MODE_GOAL_KEYS[result.mode]), SIZES.smallestText);
     // 停留时间里，开始下一局的提示还没有出现，它的位置上是一排圆点
-    this.againText = addLine(solo ? 0.7 : 0.84, t('again'), 32).setVisible(false);
+    this.againText = addLine(solo ? 0.7 : 0.86, t('again'), 32).setVisible(false);
     this.waitDots = Array.from({ length: WAIT_DOT_COUNT }, (unused, index) =>
       this.add.image(width / 2 + (index - (WAIT_DOT_COUNT - 1) / 2) * WAIT_DOT_SPACING, this.againText.y, 'wait-dot'),
     );

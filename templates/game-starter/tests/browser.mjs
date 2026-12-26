@@ -49,22 +49,22 @@ const STALL_MILLISECONDS = 120000;
 const RESULT_HOLD_MILLISECONDS = TUNING.input.resultHoldSeconds * 1000;
 const passed = (label) => console.log(`ok   ${label}`);
 
-// 检查跟随 src/modes.js 的 OFFERED_MODES：第一个 mode 是默认值，没有选择的检查只在提供两个以上 mode 时运行，
-// 只为某个 mode 写的检查只在这个 mode 被提供时运行。其他检查都在默认 mode 里进行，操作的对象是玩家 1
-const DEFAULT_MODE = OFFERED_MODES[0];
+// 检查跟随 src/modes.js 的 OFFERED_MODES：选择 mode 的检查只在提供两个以上 mode 时运行，
+// 只为某个 mode 写的检查只在这个 mode 被提供时运行。其他检查都在 MAIN_MODE 里进行，它是提供的第一个 mode，操作的对象是玩家 1
+const MAIN_MODE = OFFERED_MODES[0];
 const MODE_CHOICE_OFFERED = OFFERED_MODES.length > 1;
-const DEFAULT_IS_SOLO = MODE_PLAYER_COUNTS[DEFAULT_MODE] === 1;
+const MAIN_IS_SOLO = MODE_PLAYER_COUNTS[MAIN_MODE] === 1;
 // 标题画面的触摸目标：每个 mode 按钮（只在有选择时出现）、语言控件与静音控件
 const TITLE_TARGET_COUNT = (MODE_CHOICE_OFFERED ? OFFERED_MODES.length : 0) + 2;
 // 玩家 1 的 pointer 区域：一个玩家时是整个 world，两个玩家时是左半边
-const PLAYER_ONE_AREA = { left: 0, right: DEFAULT_IS_SOLO ? WORLD.width : WORLD.width / 2 };
+const PLAYER_ONE_AREA = { left: 0, right: MAIN_IS_SOLO ? WORLD.width : WORLD.width / 2 };
 const POINTER_EDGE_MARGIN = 20;
 // 右上角暂停与静音控件的 hit area 合在一起的左边缘与下边缘，留出几个 world 像素的余量（见 src/controls.js 的 CONTROL_POSITIONS）
 const CORNER_CONTROLS_LEFT_X = 1080;
 const CORNER_CONTROLS_BOTTOM_Y = 100;
 const DUO_OFFERED = OFFERED_MODES.includes('duo');
-// 默认 mode 里玩家 1 的按键，以及两个玩家时每个玩家的按键与动作键
-const PLAYER_ONE_KEYS = PLAYER_KEYS[DEFAULT_MODE][0];
+// MAIN_MODE 里玩家 1 的按键，以及两个玩家时每个玩家的按键与动作键
+const PLAYER_ONE_KEYS = PLAYER_KEYS[MAIN_MODE][0];
 const DUO_KEYS = PLAYER_KEYS.duo;
 const DUO_ACT_KEYS = DUO_KEYS.map((keys) => keys.act);
 
@@ -84,16 +84,22 @@ async function chooseModeByKey(page, mode) {
   if (MODE_CHOICE_OFFERED) await page.keyboard.press(`Digit${OFFERED_MODES.indexOf(mode) + 1}`);
 }
 
-// 开始一局：每个玩家各按一次自己的动作键
-async function pressStartKeys(page, mode = DEFAULT_MODE) {
+// 在标题画面选中 mode 之后开始一局：每个玩家各按一次自己的动作键
+async function pressStartKeys(page, mode) {
   for (const { act } of PLAYER_KEYS[mode]) await page.keyboard.press(act);
 }
 
-// 用点按或点击开始一局的位置，world 坐标：每个玩家在自己那一侧各一个，这个高度上没有别的控件
-const startPoints = (mode = DEFAULT_MODE) => {
+// 选中 mode 之后，用点按或点击开始一局的位置，world 坐标：每个玩家在自己那一侧各一个，这个高度上没有别的控件
+const startPoints = (mode) => {
   const count = MODE_PLAYER_COUNTS[mode];
   return Array.from({ length: count }, (unused, index) => ({ x: (WORLD.width * (index + 0.5)) / count, y: WORLD.height * 0.7 }));
 };
+
+// 只用点按或点击开始 MAIN_MODE 的一局的全部位置：有选择的时候先是这个 mode 的按钮
+const readMainStartPoints = async (target) => [
+  ...(MODE_CHOICE_OFFERED ? [await readModeButtonCenter(target, MAIN_MODE)] : []),
+  ...startPoints(MAIN_MODE),
+];
 
 // 以下读取游戏状态的函数里，target 可以是 page，也可以是 page 里包含游戏的 frame
 
@@ -557,20 +563,20 @@ async function checkLayout(context, sizeLabel, locale, mode) {
 const isUnderCornerControls = ({ x, y }) => x >= CORNER_CONTROLS_LEFT_X && y <= CORNER_CONTROLS_BOTTOM_Y;
 
 // 按住一根手指，跟着玩家 1 那一侧最近的 GOAL 移动，直到玩家 1 得到一个，得分的数字也已经消失。
-// 抬起之前按住的时间超过 tap 的上限，所以抬起时玩家 1 没有动作
+// 时间由检查推进，手指每 3 步移动一次。抬起之前按住的时间超过 tap 的上限，所以抬起时玩家 1 没有动作
 async function scoreByFinger(target, touch, label) {
-  const checkClock = followRoundClock(label);
+  const { step, resume } = await takeOverTime(target);
   const area = WORLD.width / (await readRound(target)).players.length;
   const inReach = (point) => point.x < area && !isUnderCornerControls(point);
   const pressedAt = Date.now();
   let type = 'touchStart';
   for (let round = await readRound(target); round.players[0].gainCount === 0; round = await readRound(target)) {
-    checkClock(round);
     const goal = nearest(round.players[0], goalsOf(round).filter(inReach)) ?? round.players[0];
     await touch.fingers(type, [{ x: goal.x, y: goal.y, id: 1 }]);
     type = 'touchMove';
-    await target.waitForTimeout(50);
+    await step(3);
   }
+  await resume();
   await target.waitForTimeout(Math.max(0, pressedAt + TUNING.input.tapMilliseconds + 100 - Date.now()));
   await touch.fingers('touchEnd', []);
   await waitForGame(target, `${label}: the number of the score is gone`, () => window.describeEffects().effects.every(({ kind }) => kind !== 'gain text'));
@@ -846,17 +852,18 @@ async function assertOwnActKeys(page, target, label) {
   }
 }
 
-// 玩家 1 用自己的键得到第一个 GOAL，玩家 2 不动：玩家 1 的教学换成下一项，玩家 2 的教学留在原处
+// 玩家 1 用自己的键得到第一个 GOAL，玩家 2 不动：玩家 1 的教学换成下一项，玩家 2 的教学留在原处。
+// 时间由检查推进，每 3 步决定一次操作
 async function assertOneLessonEnds(page, locale) {
   const hold = createKeyHolder(page);
   const label = `the first ${GOAL} of player 1`;
-  const checkClock = followRoundClock(label);
+  const { step, resume } = await takeOverTime(page);
   for (let round = await readRound(page); round.players[0].gainCount === 0; round = await readRound(page)) {
-    checkClock(round);
     await hold(new Set(directionKeys(DUO_KEYS[0], COLLECTING_BOT(round, 0))));
-    await page.waitForTimeout(50);
+    await step(3);
   }
   await hold(new Set());
+  await resume();
   const recording = await readLessonRecording(page);
   assertLessons(recording, label, locale, 'keys');
   const [before, after] = [recording[0], recording.at(-1)];
@@ -1020,21 +1027,22 @@ try {
   const titleTweens = (await readSceneMotion(page, 'title')).tweens;
   assert.ok(titleTweens > 0, 'by default the start prompt on the title screen blinks');
 
-  assert.equal(await readTitleMode(page), DEFAULT_MODE, `the first offered mode, ${DEFAULT_MODE}, is the default`);
+  // CHECKED_MODE 是提供的 mode 里玩家最多的一个：两个人坐下来就按，得到两个人的一局
+  assert.equal(await readTitleMode(page), CHECKED_MODE, `the title screen opens with ${CHECKED_MODE} chosen, the offered mode with the most players`);
   if (MODE_CHOICE_OFFERED) {
-    for (const mode of [...OFFERED_MODES.slice(1), DEFAULT_MODE]) {
+    for (const mode of [...OFFERED_MODES.slice(1), MAIN_MODE]) {
       await chooseModeByKey(page, mode);
       assert.equal(await readTitleMode(page), mode, `the key ${OFFERED_MODES.indexOf(mode) + 1} chooses ${mode}`);
     }
-    passed(`${DEFAULT_MODE} is the default, and the keys 1 to ${OFFERED_MODES.length} choose ${OFFERED_MODES.join(', ')}`);
+    passed(`the title screen opens with ${CHECKED_MODE} chosen, and the keys 1 to ${OFFERED_MODES.length} choose ${OFFERED_MODES.join(', ')}`);
   }
 
-  const playerCount = MODE_PLAYER_COUNTS[DEFAULT_MODE];
-  await pressStartKeys(page);
+  const playerCount = MODE_PLAYER_COUNTS[MAIN_MODE];
+  await pressStartKeys(page, MAIN_MODE);
   await waitForScene(page, 'play');
   await startLessonRecording(page);
   assert.equal((await readRound(page)).players.length, playerCount, `the round has ${playerCount} players`);
-  passed(`${PLAYER_KEYS[DEFAULT_MODE].map((keys) => keys.act).join(' and ')} starts a round with ${DEFAULT_MODE}`);
+  passed(`${PLAYER_KEYS[MAIN_MODE].map((keys) => keys.act).join(' and ')} starts a round with ${MAIN_MODE}`);
 
   await waitForMuteTexture(page, 'play', 'sound-off');
   await page.keyboard.press('KeyM');
@@ -1093,10 +1101,11 @@ try {
   await waitForScene(page, 'play');
   passed('P pauses and resumes the round, and M mutes and unmutes while the round is paused');
 
-  // 用实际时间玩完的一局：玩家 1 由收集得分的 bot 操作
+  // 用实际时间玩完的一局：玩家 1 由收集得分的 bot 操作。bot 多久决定一次跟随机器的快慢，每次的成绩都不同；
+  // 用真实的按键得分、走到 GOAL 上面，由最后几局由检查推进的 seed 1 证明
   await startResultRecording(page);
   const hold = createKeyHolder(page);
-  const checkClock = followRoundClock(`a round with ${DEFAULT_MODE}`);
+  const checkClock = followRoundClock(`a round with ${MAIN_MODE}`);
   while (!(await sceneIsActive(page, 'over'))) {
     const round = await readRound(page);
     checkClock(round);
@@ -1110,12 +1119,10 @@ try {
   await hold(new Set());
   const result = await readResult(page);
   const [playerOneResult] = result.players;
-  assert.equal(result.mode, DEFAULT_MODE, 'the round was played in the default mode');
-  assert.ok(playerOneResult.score > 0, 'the bot scored during the round');
-  assert.ok(goalCount(playerOneResult) > 0, `player 1 reaches a ${GOAL} with real keys during the round`);
+  assert.equal(result.mode, MAIN_MODE, `the round was played with ${MAIN_MODE}`);
   passed(`a full round reaches the result screen (${result.reason}, player 1 score ${playerOneResult.score}, ${describeTally(playerOneResult)})`);
   const lessonRecording = await readLessonRecording(page);
-  assertLessons(lessonRecording, `a round with ${DEFAULT_MODE}`, 'en', 'keys');
+  assertLessons(lessonRecording, `a round with ${MAIN_MODE}`, 'en', 'keys');
   passed(`the lesson of player 1 reads ${describeLessons(lessonRecording, 0)}`);
 
   // 停留时间里按下动作键并一直按住：提示出现之后，这个键的重复事件不开始下一局
@@ -1400,7 +1407,7 @@ try {
     assert.equal(await frameHasFocus(), false, `${variant} frame: the game takes no focus before the player acts`);
 
     const canvasBox = await frame.locator('canvas').boundingBox();
-    for (const point of startPoints()) {
+    for (const point of await readMainStartPoints(frame)) {
       const { x, y } = toPagePoint(canvasBox, point.x, point.y);
       await host.mouse.click(x, y);
     }
@@ -1495,7 +1502,7 @@ try {
     const frame = host.frame({ name: 'game' });
     await waitForScene(frame, 'title');
     const touch = await createTouch(tablet, host, frame);
-    for (const { x, y } of startPoints()) await touch.tap(x, y);
+    for (const { x, y } of await readMainStartPoints(frame)) await touch.tap(x, y);
     await waitForScene(frame, 'play');
 
     // 键盘焦点在这里只测量并报告：README 的 Still open 记录了触摸 tap 之后 frame 的键盘焦点状态
@@ -1546,7 +1553,8 @@ try {
   await waitForScene(calmPage, 'title');
   await assertSceneStandsStill(calmPage, 'title', 'reduced motion, title screen');
 
-  await pressStartKeys(calmPage);
+  await chooseModeByKey(calmPage, MAIN_MODE);
+  await pressStartKeys(calmPage, MAIN_MODE);
   await waitForScene(calmPage, 'play');
   await waitForActReady(calmPage);
   await startEffectRecording(calmPage, 'actCount', 450);
@@ -1573,7 +1581,7 @@ try {
   const [target] = goalsOf(calmRoundStart)
     .filter((goal) => !isUnderCornerControls(goal))
     .map((goal) => {
-      const owner = DEFAULT_IS_SOLO || goal.x < WORLD.width / 2 ? 0 : 1;
+      const owner = MAIN_IS_SOLO || goal.x < WORLD.width / 2 ? 0 : 1;
       const player = calmRoundStart.players[owner];
       return { x: goal.x, y: goal.y, owner, distance: Math.hypot(goal.x - player.x, goal.y - player.y) };
     })
@@ -1693,9 +1701,9 @@ try {
   const startedByMuteTap = await touchPage.evaluate(() => window.game.scene.getScene('title').starting);
   assert.equal(startedByMuteTap, false, 'a tap on the mute control does not start the round');
 
-  for (const { x, y } of startPoints()) await tap(x, y);
+  for (const { x, y } of await readMainStartPoints(touchPage)) await tap(x, y);
   await waitForScene(touchPage, 'play');
-  passed(`${DEFAULT_IS_SOLO ? 'a tap starts' : 'a tap on each side starts'} a round`);
+  passed(`${MAIN_IS_SOLO ? 'a tap starts' : 'a tap on each side starts'} a round`);
 
   // 每个玩家的动作键都有作用之后才点按静音控件、按住手指，这样它们误触发的动作会留在 actCount 里。
   // 两个玩家时静音控件在玩家 2 的那一半，所以比较的是全部玩家
@@ -1885,7 +1893,7 @@ try {
     await waitForScene(turnPage, 'title');
     assert.equal((await readTurnHint(turnPage)).visible, false, `${locale}: no turn hint at 844x390`);
     const turnTouch = await createTouch(phone, turnPage);
-    for (const { x, y } of startPoints()) await turnTouch.tap(x, y);
+    for (const { x, y } of await readMainStartPoints(turnPage)) await turnTouch.tap(x, y);
     await waitForScene(turnPage, 'play');
 
     await turnPage.setViewportSize({ width: 390, height: 844 });
@@ -1916,34 +1924,43 @@ try {
     `on a touch phone held upright (390x844) the turn hint shows as page text (${turnSummaries.join(', ')}) and the round pauses; at 844x390 the hint is gone and the round continues`,
   );
 
-  // ---------- 桌面：由检查推进的一局，每一步都画出来与只计算不画，结果相同。得分的文字出现在玩家的图形旁边 ----------
+  // ---------- 桌面：每个 mode 由检查推进的一局。玩家 1 用真实的按键走到 GOAL 上面，得分的文字出现在玩家的图形旁边。
+  // CHECKED_MODE 玩两次，每一步都画出来与只计算不画，结果相同 ----------
   // 动作让图形变大或者变小的那一刻，图形的边缘可以移动这么多 world 像素
   const FIGURE_CHANGE_WORLD_PIXELS = 4;
-  const steppedResults = [];
   const steppedWords = [];
-  for (const stepsPerDrawing of [1, Infinity]) {
-    const steppedPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-    await watch(steppedPage, `one step in ${stepsPerDrawing} drawn`);
-    const stepper = await openStepped(steppedPage, `${baseUrl}?seed=1&lang=en`, stepsPerDrawing);
-    await startRound(steppedPage, stepper);
-    await startWordsRecording(steppedPage);
-    await playToEnd(steppedPage, stepper.step);
-    steppedResults.push(await readResult(steppedPage));
-    steppedWords.push(...(await readWordsRecording(steppedPage)));
-    await steppedPage.close();
+  for (const mode of OFFERED_MODES) {
+    const results = [];
+    for (const stepsPerDrawing of mode === CHECKED_MODE ? [Infinity, 1] : [Infinity]) {
+      const steppedPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+      await watch(steppedPage, `${mode}, one step in ${stepsPerDrawing} drawn`);
+      const stepper = await openStepped(steppedPage, `${baseUrl}?seed=1&lang=en`, stepsPerDrawing);
+      await startRound(steppedPage, stepper, mode);
+      await startWordsRecording(steppedPage);
+      await playToEnd(steppedPage, stepper.step, { mode });
+      results.push(await readResult(steppedPage));
+      steppedWords.push(...(await readWordsRecording(steppedPage)));
+      await steppedPage.close();
+    }
+    const [result, ...drawnResults] = results;
+    const [firstPlayer] = result.players;
+    assert.ok(firstPlayer.score > 0, `seed 1 with ${mode}: player 1 scores with real keys`);
+    assert.ok(goalCount(firstPlayer) > 0, `seed 1 with ${mode}: player 1 reaches a ${GOAL} with real keys`);
+    passed(
+      `seed 1 with ${mode}, moved by real keys, ends with ${result.players.map((player) => player.score).join(' and ')} (${result.reason}), player 1 ${describeTally(firstPlayer)}`,
+    );
+    for (const drawnResult of drawnResults) {
+      assert.deepEqual(drawnResult, result, `seed 1 with ${mode} ends the same with every step drawn and with none drawn`);
+      passed(`seed 1 with ${mode} ends the same with every step drawn and with none drawn`);
+    }
   }
-  const [drawnResult, computedResult] = steppedResults;
-  assert.deepEqual(computedResult, drawnResult, 'a round in stepped time ends the same with every step drawn and with none drawn');
-  passed(
-    `seed 1 with ${CHECKED_MODE} ends the same with every step drawn and with none drawn: ${drawnResult.players.map((player) => player.score).join(' and ')} (${drawnResult.reason})`,
-  );
   assert.ok(steppedWords.length > 0, 'the stepped rounds show words beside a player');
   for (const { words, covered, isInside } of steppedWords) {
     assert.ok(covered <= FIGURE_CHANGE_WORLD_PIXELS, `"${words}" leaves the figure of its player in view (${covered.toFixed(1)} world px of the figure are covered)`);
     assert.ok(isInside, `"${words}" stays inside the screen`);
   }
   const belowCount = steppedWords.filter(({ isBelow }) => isBelow).length;
-  passed(`in two stepped rounds ${steppedWords.length} gains and losses appear beside the figure of their player and stay inside the screen, ${belowCount} of them below it`);
+  passed(`in ${OFFERED_MODES.length + 1} stepped rounds ${steppedWords.length} gains and losses appear beside the figure of their player and stay inside the screen, ${belowCount} of them below it`);
 
   console.log('\nbrowser checks passed: no page errors, console errors or failed requests along the way');
 } finally {
