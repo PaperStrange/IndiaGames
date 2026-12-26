@@ -7,3 +7,14 @@ export const readAssets = () =>
   readdirSync(new URL('../src/assets/', import.meta.url))
     .filter((file) => file !== 'README.md' && !file.startsWith('.'))
     .map(describeAsset);
+
+// 找出 credits 里没有自己一行的文件，与那一行没有写出许可的文件。一行在反引号之间写出文件的名称，并写出作者给的许可，例如 licence: CC BY 4.0
+export const findUncredited = (files, credits) => {
+  const lines = credits.split('\n');
+  const entries = files.map((file) => ({ file, line: lines.find((line) => line.includes(`\`${file}\``)) }));
+  const namesOf = (found) => found.map(({ file }) => file);
+  return {
+    withoutLine: namesOf(entries.filter(({ line }) => line === undefined)),
+    withoutLicence: namesOf(entries.filter(({ line }) => line !== undefined && !/\blicence: *\S/i.test(line))),
+  };
+};

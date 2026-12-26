@@ -4,7 +4,7 @@ import test from 'node:test';
 import { PLAYER_LOOKS } from '../src/art.js';
 import { describeAsset, readFiles } from '../src/asset-names.js';
 import { EVENTS } from '../src/events.js';
-import { readAssets } from './asset-files.mjs';
+import { findUncredited, readAssets } from './asset-files.mjs';
 
 const CREDITS_HEADING = '\n## Credits\n';
 
@@ -27,18 +27,31 @@ test('files that cannot be read are all named, each with its reason', async () =
   });
 });
 
-test('every file in src/assets/ has a name of its own and its line in "Credits" of README.md', () => {
+test('a file without a line in the credits and a file whose line names no licence are both found', () => {
+  const credits = [
+    '- `mote.png`: a lamp, drawn by a neighbour with a pencil; licence: CC BY 4.0',
+    '- `over.mp3`: "Again!", spoken by a neighbour into a telephone',
+    '- `heart.png`: a heart, drawn by a neighbour with a pencil; licence: ',
+    'Every other picture is made by code; licence: MIT',
+  ].join('\n');
+  assert.deepEqual(findUncredited(['mote.png', 'over.mp3', 'heart.png', 'shade.png'], credits), {
+    withoutLine: ['shade.png'],
+    withoutLicence: ['over.mp3', 'heart.png'],
+  });
+});
+
+test('every file in src/assets/ has a name of its own and its line with a licence in "Credits" of README.md', () => {
   const assets = readAssets();
   for (const { file, name, kind } of assets) {
     const sameNames = assets.filter((asset) => asset.name === name && asset.kind === kind).map((asset) => asset.file);
     assert.deepEqual(sameNames, [file], `one ${kind} has the name "${name}"`);
   }
-  // 上传用的 source archive 带着 README.md，所以每个文件的来源与它在一起
+  // 上传用的 source archive 带着 README.md，所以每个文件的来源与许可同它在一起
   const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
   assert.ok(readme.includes(CREDITS_HEADING), `README.md has the section "${CREDITS_HEADING.trim()}"`);
-  const credits = readme.slice(readme.indexOf(CREDITS_HEADING));
-  const missing = assets.map(({ file }) => file).filter((file) => !credits.includes(`\`${file}\``));
-  assert.deepEqual(missing, [], 'these files of src/assets/ have no line in "Credits" of README.md');
+  const { withoutLine, withoutLicence } = findUncredited(assets.map(({ file }) => file), readme.slice(readme.indexOf(CREDITS_HEADING)));
+  assert.deepEqual(withoutLine, [], 'these files of src/assets/ have no line in "Credits" of README.md');
+  assert.deepEqual(withoutLicence, [], 'the lines of these files in "Credits" of README.md name no licence, for example "licence: CC BY 4.0"');
 });
 
 test('every recording in src/assets/ is the sound of an event, and the source names every picture', () => {
