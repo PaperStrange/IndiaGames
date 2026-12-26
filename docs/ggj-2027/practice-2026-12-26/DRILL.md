@@ -30,6 +30,7 @@ Evidence class: agents' texts and agent models. Nobody has played any of these p
 | Lost and Found | c, one repair, with the proposed values taken as they stood and no model run | 10:16:49 | 10:18:12 | 1.4 | 6 | no reading | no reading |
 | Lost and Found | d, second verdict | 10:18:38 | 10:20:02 | 1.4 | 5 | 59% | 8% |
 | Lost and Found | whole step | 09:58:18 | 10:20:02 | 21.7 | 45, the pick not included | from 47% to 59% | from 6% to 8% |
+| Lost and Found | further repair of pitches 3 and 2 by the row "What goes back" of the step on `main` | 10:20:32 | 10:21:33 | 1.0 | 6 | 60% | 8% |
 
 ## Cards
 

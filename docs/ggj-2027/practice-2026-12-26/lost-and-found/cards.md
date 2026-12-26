@@ -19,6 +19,6 @@
 | G-30 | Keep Your Head: the coat stand with a pumpkin. Trousers at Dawn: the free practice drop |
 | G-32 | Seeds 2 and 6. Trousers at Dawn: the garment pulled off the body. Keep Your Head: two lunges at once take off both heads |
 | G-33, G-34 | Nothing: no pitch has a pretence |
-| G-35 | Keep Your Head: the tongue under the winner's arm. Trousers at Dawn: the cushion. Mind the Glasses: the limp and the bow |
+| G-35 | Keep Your Head: the tongue under the winner's arm. Trousers at Dawn: the cushion. Mind the Glasses: the mark that drops off, the wobble and the bow |
 
 **Minutes of the card checks by the designer**: not measured. They were answered while `pitches.md` was written, and the clock readings around that step do not separate them.
