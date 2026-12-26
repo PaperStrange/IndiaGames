@@ -25,6 +25,7 @@ Evidence class: agents' texts and agent models. Nobody has played any of these p
 | Waves | c, one repair, with the whole list of pitch 1 measured again | 09:53:12 | 09:56:35 | 3.4 | 6 | 46% | 6% |
 | Waves | d, second verdict | 09:56:51 | 09:57:50 | 1.0 | 5 | 47% | 6% |
 | Waves | whole step | 09:35:21 | 09:57:50 | 22.5 | 45, the pick not included | from 30% to 47% | from 4% to 6% |
+| Lost and Found | a, seeds and pitches | 09:58:18 | 10:04:39 | 6.4 | 16 | 51% | 7% |
 
 ## Cards
 
