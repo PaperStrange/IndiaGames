@@ -46,7 +46,7 @@ For a field with little space:
 
 - [ ] The line on what existed before the jam is true: the starter's last date is filled in, and every other prepared part, such as a look or a sound, is named in the statement and in the spoken line.
 - [ ] The site's answer on code prepared beforehand has been read, with its date.
-- [ ] Every picture file and every sound file in the upload has been checked against the record of origin, "Credits and tools" of `DESIGN.md`, one by one. The sentence in brackets on picture and music generators stays only after this check. The reason is a real case in this project, where pictures from an image generator were found in a build.
+- [ ] Every picture file and every sound file in the upload has been checked against the record of origin, one by one: "Credits" of the game's `README.md` for each drawing and recording by a person, and "Credits and tools" of `DESIGN.md` for the tools and every other third-party item. The sentence in brackets on picture and music generators stays only after this check. The reason is a real case in this project, where pictures from an image generator were found in a build.
 - [ ] The cover and the pictures for the jam's page come from the game itself.
 - [ ] Each sentence is true for this game. Where a picture, a sound or a text came from another tool or person, the statement names it.
 - [ ] "Played every build" and "played each build" are true. The owner changes the words where they are not.
