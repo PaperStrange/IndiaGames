@@ -1,0 +1,13 @@
+
+┌──────────────────┬───────┬─────────────┐
+│ (index)          │ avoid │ promptSmall │
+├──────────────────┼───────┼─────────────┤
+│ designer         │ 46    │ 11          │
+│ prompt           │ 88    │ 57          │
+│ small            │ 47    │ 8           │
+│ promptSmallClose │ 86.5  │ 8.5         │
+│ promptSmallEdge  │ 84    │ 91          │
+│ promptSmallHunt  │ 89.5  │ 56          │
+│ avoid            │ 47.5  │ 8.5         │
+└──────────────────┴───────┴─────────────┘
+changes none Act = avoid {"honkFrom":9,"margin":0.5,"avoid":true}

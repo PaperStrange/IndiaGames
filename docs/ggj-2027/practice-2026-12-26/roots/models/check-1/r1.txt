@@ -1,0 +1,26 @@
+rules {"biteRatio":0,"biteMinFeet":5,"biteCost":2,"biteCooldown":1.5,"chewSeconds":0.25,"randomFirstSwing":true}
+candidate designer designer 53:43.5 | ahead 26.5:70 | aheadBold 14.5:83.5 | late 20.5:76.5 | growOnly 97:1 | atOnce 26:71.5 | prepared 51.5:43.5 | mash 100:0
+candidate ahead designer 65.5:31 | ahead 48:47 | aheadBold 29.5:67 | late 42.5:53 | growOnly 100:0 | atOnce 23:73.5 | prepared 70:28 | mash 100:0
+candidate aheadBold designer 83.5:15 | ahead 66:28 | aheadBold 51:44.5 | late 57.5:35 | growOnly 100:0 | atOnce 52.5:42.5 | prepared 88.5:7.5 | mash 100:0
+candidate late designer 72:23.5 | ahead 53:42.5 | aheadBold 43.5:53.5 | late 46.5:48.5 | growOnly 100:0 | atOnce 38:56.5 | prepared 81:16.5 | mash 100:0
+Act = aheadBold
+waits against Act: never 0:100 answer 0:100 Wait = answer
+row        Act | Wait | Stay behind
+Act        51:44.5 | 100:0 | 85:10.5
+Wait       0:100 | 0:0 | 0:100
+Behind     9.5:86.5 | 100:0 | 42.5:49.5
+clock bitePause 0.40 b 40:54.5 | 100:0 | 82:15.5
+clock heaveCooldown 0.80 b 41.5:51 | 100:0 | 82:14.5
+clock swing 1.00 b 34.5:62 | 100:0 | 81:15.5
+clock topple 1.50 b 41:52.5 | 100:0 | 84:13.5
+clock biteCooldown 1.50 b 41:52.5 | 100:0 | 84:13.5
+clock growthStep 0.25 b 31:63.5 | 100:0 | 72.5:22.5
+clock growthWhole 6.75 b 52:42.5 | 100:0 | 86:11
+Act:Act 1000 rounds 46.7:47.8 left seat wins 45.6
+prepared:atOnce 30:66.5 growOnly:atOnce 8.5:90
+N2 bites by 15 s % 100 per round 15.6 median first 2.55
+N2 topples by 15 s % 100 per round 13.9 median first 11.10
+Q6 Act day 15.8 night 21.6 sum 37.4 s = 50% longest stretch 3.45
+Q6 7.5 presses a second day 41.5 night 28.5 sum 70.0 s = 93% longest stretch 3.80
+E1 longest round 75.00 pairs 121
+E2 with leader 955 changed 222 turned by a press 222 of 1000

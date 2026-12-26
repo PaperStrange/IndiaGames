@@ -1,0 +1,25 @@
+changes none Act = edge {"honkFrom":9,"margin":0.2,"avoid":true,"pressShare":1}
+Act v designer 86.5
+Act v prompt 88.5
+Act v avoid 83.5
+Act v promptSmallEdge 54
+┌─────────────────────────────┬─────────────┬───────────────┬───────────────┐
+│ (index)                     │ Act         │ Wait (answer) │ Stay behind   │
+├─────────────────────────────┼─────────────┼───────────────┼───────────────┤
+│ Act                         │ '54 : 45.5' │ '100 : 0'     │ '100 : 0'     │
+│ Wait (answer)               │ '1 : 99'    │ '53.5 : 46'   │ '52 : 48'     │
+│ Stay behind                 │ '0 : 100'   │ '51 : 47.5'   │ '48.5 : 43.5' │
+│ swell / one duckling 0.5s b │ '54.5 : 45' │ '100 : 0'     │ '100 : 0'     │
+│ scatter lock 0.7s b         │ '54.5 : 45' │ '100 : 0'     │ '100 : 0'     │
+│ opening 1s b                │ '54.5 : 45' │ '100 : 0'     │ '100 : 0'     │
+│ protection 1.5s b           │ '54.5 : 45' │ '100 : 0'     │ '100 : 0'     │
+│ recharge 5s b               │ '54.5 : 45' │ '100 : 0'     │ '100 : 0'     │
+│ press to ready 5.5s b       │ '54.5 : 45' │ '100 : 0'     │ '100 : 0'     │
+│ photo 15s b                 │ '54 : 45.5' │ '100 : 0'     │ '100 : 0'     │
+│ whole growth 26s b          │ '54 : 45.5' │ '100 : 0'     │ '100 : 0'     │
+└─────────────────────────────┴─────────────┴───────────────┴───────────────┘
+N2 and Act {"row":54,"column":45.5,"draw":0.5,"early":92.5,"held":100,"times":"20.7","first":"7.2","longest":75,"idle":"74.3","idleRun":"5.45","honks":"13.9","honkHits":"10.6","flaps":"0.0"}
+Act v designer {"row":86.5,"column":13,"draw":0.5,"early":99,"held":100,"times":"19.3","first":"1.9","longest":75,"idle":"74.3","idleRun":"5.45","honks":"13.7","honkHits":"11.5","flaps":"0.0"}
+Act v never {"row":100,"column":0,"draw":0,"early":90,"held":100,"times":"4.0","first":"7.1","longest":75,"idle":"55.5","idleRun":"5.45","honks":"7.5","honkHits":"5.1","flaps":"0.0"} Act v answer {"row":100,"column":0,"draw":0,"early":94.5,"held":100,"times":"10.5","first":"7.0","longest":75,"idle":"74.3","idleRun":"5.45","honks":"11.6","honkHits":"9.0","flaps":"0.0"}
+Q6 mash v Act {"row":11.5,"column":88.5,"draw":0,"early":93.5,"held":100,"times":"15.0","first":"3.6","longest":75,"idle":"73.6","idleRun":"5.45","honks":"14.0","honkHits":"5.5","flaps":"0.0"}
+honkFrom 25 v 2 {"row":45,"column":55,"draw":0,"early":97.5,"held":100,"times":"18.7","first":"4.2","longest":75,"idle":"73.7","idleRun":"5.45","honks":"12.6","honkHits":"9.1","flaps":"0.0"}

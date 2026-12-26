@@ -1,0 +1,7 @@
+hugFrees=0
+hugFrees=0 restMin=1 restMax=6
+hugFrees=0 restMin=1 restMax=6 plateSlices=30
+hugFrees=0 restMin=0.5 restMax=6 plateSlices=40 slicesPerDepth=2
+hugFrees=0 restMin=1 restMax=7 plateSlices=40 grandmaGain=0.06
+hugFrees=0 slicesBase=0.5 slicesPerDepth=2.5 plateSlices=40 restMin=1 restMax=6
+hugFrees=0 grandmaSpeed=1.6 restMin=1 restMax=6 plateSlices=30
