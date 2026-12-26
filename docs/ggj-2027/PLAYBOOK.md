@@ -25,7 +25,7 @@ Agents can show that a game runs, that a round can be finished and that no error
 
 ## Six gates
 
-Six tests of a jam entry, taken from "What the awarded games share" and "What the study changes in our preparation" in [`RESEARCH.md`](RESEARCH.md). Each gate is a hypothesis from desk research: the column "From the study" holds what the study gives for it, and whether a trait earned an award is unknown. Gate 3 applies to a pitch for two players at one device. The pitch decides who plays, and for a one-player pitch the owner writes "does not apply" in its row. The hours are those of a 48-hour jam, and a rehearsal scales them to its time budget. Where the plan of a rehearsal names an hour for a gate, that hour counts: in [`REHEARSAL-2.md`](REHEARSAL-2.md) gate 4 stands at hour 3.
+Six tests of a jam entry, taken from "What the awarded games share" and "What the study changes in our preparation" in [`RESEARCH.md`](RESEARCH.md). Each gate is a hypothesis from desk research: the column "From the study" holds what the study gives for it, and whether a trait earned an award is unknown. Gate 3 applies to a pitch for two players at one device. The pitch decides who plays, and for a one-player pitch the owner writes "does not apply" in its row. The hours are those of a 48-hour jam, and a rehearsal scales them to its time budget. Where the plan of a rehearsal names an hour for a gate, that hour counts.
 
 A gate passes when people do what its row says, and the owner writes the result in the "Gates" table of the game's `DESIGN.md`. Agents prepare the build and the questions, and the results are written by the owner.
 
@@ -34,7 +34,7 @@ A gate passes when people do what its row says, and the owner writes the result 
 | 1. A premise that fits one sentence | A trait the awarded games share | A stranger hears the sentence once and says it back. | A person from outside the team who has not seen the game | Hour 0–1 as a draft, hour 20–24 with an outside person |
 | 2. The theme is the rule | A trait the awarded games share | A player names the theme after playing, with no hint. | Players from outside the team who have not heard the sentence | Hour 0–1 as a draft, hour 20–24 with outside players |
 | 3. Two players at one screen | 10 of the 42 awarded games are played at one shared screen, and two of five audience-voted winners with a known mechanic are two-player games at one computer | Two people finish a round on one laptop with no help. | Two people from outside the team | Hour 20–24 |
-| 4. Small, and finished | A trait the awarded games share: play lasts minutes | A full round, from start to restart, plays by hour 6. | The owner, on a build that passes `npm run check` | Hour 6 |
+| 4. Small, and finished | A trait the awarded games share: play lasts minutes | A full round, from start to restart, plays by hour 6 at the jam and by hour 3 on a rehearsal of one day. | The owner, on a build that passes `npm run check` | Hour 6, and hour 3 on a rehearsal of one day |
 | 5. One strength people remember | Sites give awards by category: art, audio, design and theme | Visitors name what stood out, and it is the one strength the owner named in the brief. | Visitors at the booth and the audience of the demo | The last hour before the demos, and the demos |
 | 6. Ready for the booth | At three sites of the study (Malta, Antwerp, Shenzhen 凉屋) people play the games at the end and then vote | A visitor starts, learns and restarts with no help, on a build that is full screen, has its sound on and reads from two metres. | A visitor at the booth | The last hour before the demos |
 
@@ -77,7 +77,7 @@ The right column of both tables is the exit test of a row and names what exists 
 - **At U** the owner uploads the newest version that could be submitted. A later version takes its place up to D−1, where the form lets a team change its files (owner to confirm). When U comes later than D−1, the last version is uploaded at U.
 - **When the site ends the work or closes the uploads earlier than D−1**, that hour takes the place of D−1, and the last change is committed one hour ahead of it.
 - **When the last version fails a check after D−2**, the version of the evening is the entry.
-- **When the machine is lost**, the newest version still stands at the play link and in the zips on the owner's laptop. A new session makes a missing package again from its source commit, as step 3 of `/checkpoint` says. On two practice games of December 2026 the package took 8 to 12 minutes and a played round of the unzipped file 2 more (automated demo QA).
+- **When the machine is lost**, the newest version still stands at the play link and in the zips on the owner's laptop. A new session makes a missing package again from its source commit, by the block "The same package again" in the game's `SUBMISSION.md`. On three practice games of December 2026 the package took 6 to 12 minutes and a played round of the unzipped file 2 more (automated demo QA).
 
 A rehearsal scales the hours up to the freeze to its time budget, and the plan of a rehearsal gives its last hours.
 

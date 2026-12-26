@@ -22,7 +22,7 @@ You meet the game the way a stranger would. Until your cold notes are written, l
 2. **Play through the real input path.** Serve the exact build and drive it with Playwright using real keyboard, mouse and touch events.
    - On the opening screen, before any input: record the text a player can read, and write down what that text says the game is, what wins, and what to press. "Unknown" is an answer. Then try it. After the first round write down once more what wins, and the second at which the screen showed it.
    - Measure the time and the number of inputs until the game responds, until the goal is stated or shown, and until the cost or effect of an action is shown.
-   - Play to an ending. Take a natural wrong turn and see whether recovery is possible. Restart or reload, and check that the game resets or resumes as it promises.
+   - Play to an ending. Set each number of the result screen beside what you saw happen in the round: on 26 December 2026 a result read "Hits 0" after hits that had moved points, and the full check had passed. Report each number that does not count what its label says, and each rule that decided the round before any screen had stated it. Take a natural wrong turn and see whether recovery is possible. Restart or reload, and check that the game resets or resumes as it promises.
 3. **Stress it.** Pause, mute, rapid input during transitions, reload during an action, portrait phone and very wide viewports, touch only, keyboard only with visible focus, reduced motion, 200% text, `ja` and `zh-Hans` for missing or overflowing text, blocked storage, console and network errors.
 4. **Compare with the intent.** Now read the design record and list what was intended and never reached the player through text, state or feedback.
 
