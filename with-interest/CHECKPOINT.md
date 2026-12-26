@@ -43,7 +43,7 @@ The plan in force is `docs/jam-readiness-2026-12-23/PLAN.md` on `main`, with the
 
 | Branch | Remote commit | State |
 |---|---|---|
-| `main` | `0129b55` | Holds pull requests #44 to #77, #79 to #94, #96 and #98. Pull requests #47 and #53 to #69 merged on 22 December 2026, #70 to #77 and #79 to #92 on 23 December, #93, #94, #96 and #98 by 26 December. This session read #96 and #98 back on 26 December: 6 of 6 and 3 of 3 files match. This session read #47, #53, #54, #56, #60, #61, #70, #73, #76, #77, #82, #84, #85, #86, #87, #88, #89 and #90 back from the Pages address: 21 of 21, 1 of 1, 3 of 3, 1 of 1, 5 of 5, 11 of 11, 15 of 15, 8 of 8, 7 of 7, 9 of 9, 6 of 6, 3 of 3, 1 of 1, 5 of 5, 2 of 2, 3 of 3, 3 of 3 and 2 of 2 files match. Pull requests #50, #51 and #52 merged on 21 December 2026 and were read back from the Pages address: 70 of 70 and 2 of 2 changed files match their merge commits. |
+| `main` | `d1312e9` | Holds pull requests #44 to #77, #79 to #94, #96, #98, #100 and #101. Pull requests #47 and #53 to #69 merged on 22 December 2026, #70 to #77 and #79 to #92 on 23 December, #93, #94, #96, #98, #100 and #101 by 26 December. This session read #96, #98, #100 and #101 back on 26 December: 6 of 6, 3 of 3, 6 of 6 and 7 of 7 files match. This session read #47, #53, #54, #56, #60, #61, #70, #73, #76, #77, #82, #84, #85, #86, #87, #88, #89 and #90 back from the Pages address: 21 of 21, 1 of 1, 3 of 3, 1 of 1, 5 of 5, 11 of 11, 15 of 15, 8 of 8, 7 of 7, 9 of 9, 6 of 6, 3 of 3, 1 of 1, 5 of 5, 2 of 2, 3 of 3, 3 of 3 and 2 of 2 files match. Pull requests #50, #51 and #52 merged on 21 December 2026 and were read back from the Pages address: 70 of 70 and 2 of 2 changed files match their merge commits. |
 | `with-interest` | the commit that holds this file | The borrow rule, the tuning in force, the feel pass, and records that agree with `src/tuning.js`. |
 | `research/with-interest-records-2026-12-22` | `d7d0dd1` | Card G-5 in `docs/knowledge/game-design.md` with the tuning in force and four bot runs. Pull request #53, merged on 22 December 2026. |
 | `plan/swarm-layer-2026-12-17` | `44ba687` | The wave layer, the producer, the market scout and the six gates. Pull request #47, merged on 22 December 2026. |
@@ -67,8 +67,9 @@ The plan in force is `docs/jam-readiness-2026-12-23/PLAN.md` on `main`, with the
 | `plan/gate-word-2026-12-26` | `e7557c9` | The game master's words as a gate, and the plan's state of 26 December. Pull request #96, merged on 26 December 2026 as `9749903`. |
 | `plan/credits-rule-2026-12-26` | `ab4d130` | Rule 10 of the playbook: the line of a drawing or a recording by a person stands in "Credits" of the game's `README.md`. Pull request #97, a draft with the verdict "ready", merged on 3 January directly after the stage build and together with #95. |
 | `research/jam-licence-2026-12-26` | `81a24c0` | The evidence class of each statement on the licence of a jam upload: `RESEARCH.md`, card M-1, `README.md`. Pull request #98, merged on 26 December 2026 as `0129b55`. |
-| `plan/restart-note-2026-12-26` | `52975ea` | A restart note and a package that survive the loss of a machine: `/checkpoint`, `/jam-ship`, `release-integrator`, the playbook, `SWARM.md`, cards T-17 to T-19. Pull request #100, a draft with the verdict "ready"; the lead merges it. |
-| `plan/gate-in-use-2026-12-26` | `8d9a8e9` | The gate for a pitch on measured conditions, the owner sees every pitch, the exit tests of Q6 and Q20, the reason why Q5 has no run. Pull request #101, a draft with the verdict "ready"; the lead merges it, by 30 December. |
+| `plan/restart-note-2026-12-26` | `52975ea` | A restart note and a package that survive the loss of a machine: `/checkpoint`, `/jam-ship`, `release-integrator`, the playbook, `SWARM.md`, cards T-17 to T-19. Pull request #100, merged on 26 December 2026 as `d1312e9`. |
+| `checkpoint/routine-queue-tools-2026-12-26` | `df49eb7` | The helper scripts of this session and the models behind the cards G-25 to G-28 and G-33 and behind the plan's row on the game master's words. `routine-queue-tools/README.md` gives each command. It stays out of `main`. |
+| `plan/gate-in-use-2026-12-26` | `8d9a8e9` | The gate for a pitch on measured conditions, the owner sees every pitch, the exit tests of Q6 and Q20, the reason why Q5 has no run. Pull request #101, merged on 26 December 2026 as `35f824a`. |
 | `design/depth-measurements-2026-12-23` | `abd5ea8` | The scripts and results behind A-32 and A-33. It stays out of `main`. |
 | `fix/starter-two-player-defects-2026-12-22` | `d28c9df` | Repairs of the starter's round for two, by the starter workshop. Pull request #63, merged on 22 December 2026. |
 | `plan/starter-readiness-2026-12-22` | `605edde` | The starter for a jam day with two people at one device: the quick check, the events, the lessons, the one file with its log, the full check. Pull request #66, merged on 22 December 2026, as are #68 (the engine built from its source files) and #69 (the looks Slant and House lights). |
@@ -101,14 +102,27 @@ The plan in force is `docs/jam-readiness-2026-12-23/PLAN.md` on `main`, with the
 - KF-48's target of 50 ms needs a physical GPU; headless software WebGL measured 50 to 150 ms.
 - No lead has followed the routines of pull request #70 through a day. Reading alone covers the parts that launch agents, take usage readings or publish a private page.
 
+## Outside git
+
+Every commit of this session is pushed. The next session is opened on `main`, and it writes its findings into this file. These files stand on the machine of this session alone, under the git-ignored folder `.scratch/run5/`:
+
+| What | How a later session gets it |
+|---|---|
+| The helper scripts and the models | Second copy on branch `checkpoint/routine-queue-tools-2026-12-26` at `df49eb7`: `git fetch origin checkpoint/routine-queue-tools-2026-12-26`, then `git show df49eb7:routine-queue-tools/README.md` |
+| The saved texts of the sources behind the cards G-20 to G-35 and M-1 | Read again at the addresses that each card names |
+| `gate-in-use-files/dataset/games.csv` | Downloaded again from the dataset that `docs/ggj-2027/RESEARCH.md` names |
+| The briefs, classifier outputs and texts of the pull requests | The texts and verdicts stand in the pull requests; the rest is lost with the machine and nothing needs it |
+| `.scratch/site-hours.md` with the clock times of the owner's site | The owner names them again |
+
+Stop values of the usage in force: no launch above 75% of the 5-hour window, 70% of the week on 31 December, 75% on 8 January, 40% on 22 January. The way to take the reading stands in `docs/ggj-2027/SWARM.md`, "The reading".
+
 ## Next steps, in order
 
 1. **Findings of the practice lead** that concern `.claude/`, `CLAUDE.md`, `PLAYBOOK.md` or `SWARM.md`: they arrive through the lead. Each is tried first and then repaired on a new branch from `main`, before the starter workshop names the commit of the day for 2 January.
 2. **Confirming reviews** of the pull requests that the other sessions open, as the lead asks for them. The lead merges on "ready". After each merge of a pull request of this session the changed files are read back from the Pages address.
 3. **Finished on 23 December**: package Q4, the new pitch step (pull request #76, `1c41705`, 7 of 7 files read back), package Q12, the routines for the hours of a jam site (pull request #77, `2fb9cfd`, 9 of 9 files read back), and the look row and the text row of a wave with the starter's layout check (pull request #82, `9b98d09`, 6 of 6 files read back), and the records of the owner's 3D request with the notebook studio's packages (pull request #84, `f33377e`, 3 of 3 files read back). Rehearsal 2 holds the first wave with these commands. The parts of the pitch step that came out of its trial on the theme "Ritual" have still to run once, in the practice lead's package Q6 on 28 December. The trial's files stand in the git-ignored folder `.scratch/run5/pitch-step/.scratch/kickoff-ritual/`.
-4. **Three pull requests are open: #97, #100 and #101.** After a merge the changed files are read back with `.scratch/run5/readback-wait.sh <merge commit> <main before it>` after `git fetch origin main`.
-   - **The gate for a pitch** (pull request #101, asked for by the lead on 26 December at 09:45 UTC): after its merge the readback of seven files and a report. The rehearsal desk follows with its lines by 31 December. The scripts behind the figures stand in the git-ignored folder `.scratch/run5/gate-in-use-files/` (`fisher_power.py`, `awarded_texts.py` with `dataset/games.csv`).
-   - **The restart note and the package** (pull request #100, asked for by the lead at 09:40 UTC): after its merge the readback of six files and a report.
+4. **One pull request is open, #97.** After a merge the changed files are read back with `.scratch/run5/readback-wait.sh <merge commit> <main before it>` after `git fetch origin main`.
+   - **The gate for a pitch** (pull request #101) and **the restart note and the package** (pull request #100) are merged. The rehearsal desk follows with its lines on the gate by 31 December.
    - **The owner's reading of the nine sentences** on 30 December and the note of 31 December: the sentences remembered and forgotten become one card in `docs/knowledge/game-design.md` on 31 December, for the designer of 2 January, and the plan records whether a sentence that was out was remembered.
    - **The licence of a jam upload**, asked for by the lead on 26 December at 09:23 UTC, is merged with pull request #98. The two pages behind the earlier rule stand as text in the git-ignored folder `.scratch/run5/licence-sources/`. Both state the rule in the present tense, so the owner reads the jam's policies page, the licence field of the form and the site's page before choosing on 4 January.
    - **For 3 January** (pull request #97): it is merged directly after the stage build of the starter, once the section "Credits" and step 3 of `src/assets/README.md` there also name the maker's licence, which is with the starter workshop. Then the readback of one file.
