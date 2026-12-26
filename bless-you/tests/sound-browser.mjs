@@ -1,5 +1,5 @@
 // 量出每个声音的大小与高低，并用真实的按键改变音量。声音由 sound-render.js 在页面里计算，Vite 的开发服务器提供它与 src/。
-// 通过说明：撞碎、受伤、一局结束比音乐大，两个玩家的声音一个低、一个高而且一样大，全部声音同时响也不超过上限，
+// 通过说明：吸满的喷嚏、打中、一局结束比音乐大，两个玩家的声音一个低、一个高而且一样大，全部声音同时响也不超过上限，
 // 音量的按键在每个画面上起作用。它证明不了声音好听，也证明不了在吵闹的房间里听得见，这两件事需要人来听。
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
@@ -39,7 +39,7 @@ async function checkLevels(page) {
   const measured = new Map();
   for (const name of names) {
     const players = [];
-    for (const player of [0, 1]) players.push(await measureTypical(page, [{ name, details: { player, combo: 1 } }]));
+    for (const player of [0, 1]) players.push(await measureTypical(page, [{ name, details: { player } }]));
     measured.set(name, players);
   }
 
@@ -59,7 +59,7 @@ async function checkLevels(page) {
     console.log(`ok   "${name}": player 1 ${show(first)}; player 2 ${show(second)}`);
   }
 
-  const everything = names.flatMap((name) => [0, 1].map((player) => ({ name, details: { player, combo: 8 } })));
+  const everything = names.flatMap((name) => [0, 1].map((player) => ({ name, details: { player } })));
   const threeTimes = [0, 0.1, 0.2].flatMap((seconds) => everything.map((sound) => ({ ...sound, seconds })));
   for (const [label, sounds] of [
     ['every sound of both players at once', everything],
