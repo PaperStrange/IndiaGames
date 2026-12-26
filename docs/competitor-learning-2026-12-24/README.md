@@ -36,7 +36,7 @@ All of this is inference and waits for a person who plays.
 1. **After a failure the game has most of what brings a second line in Line Rider**: a line that stays, a repair with ink, eraser or undo, a test without waiting, and on pages 1 and 2 a result at a visible place. A later version keeps these, and a 3D scene has to show the cross and the trail as clearly as the flat print does. Page 3 lacks the visible place: when the moth cannot pass, no mark shows which wall is still closed. A mark at that wall is a candidate for the next version.
 2. **After a success nothing on the page asks for a second line.** The page gives one task, the task is done, and the button turns the page. The sentence that invites another way stands behind the third page. This is the largest difference from Line Rider, and a change of look leaves it as it is.
 3. **The look of a line is no reason for a second line in any source read here.** The sources were chosen for the question of retries, so they prove nothing against a new look. One review names a neighbouring pleasure: the sweep of the hand while the line appears. [S] A furrow that opens under the pen during the stroke touches that pleasure; a furrow that appears after the stroke does not.
-4. **The rule should go on reading the shape.** Where any shape passes, reviewers drew single strokes to save effort. [S]
+4. **The rule should go on reading the shape.** Where any shape passes, one reviewer drew keys and axes as single lines to save effort. [S]
 5. **Tolerance has two sides.** Several players name the fragile rider as the pull, and one player gave up because every curve threw the rider off. [S] The Notebook's wide line is on the forgiving side; whether it leaves any tension is open.
 
 ## What the cold play can show
