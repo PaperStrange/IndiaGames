@@ -1,4 +1,4 @@
-import { addText, PALETTE, showChoice, SIZES } from './art.js';
+import { addCloud, addText, PALETTE, showChoice, SIZES } from './art.js';
 import { EVENTS } from './events.js';
 import { prefersReducedMotion } from './motion.js';
 import { playSound } from './sounds.js';
@@ -15,12 +15,14 @@ const WORDS_TRAVEL = 48;
 // 一件事发生了：播放它的声音，显示它的全部画面。id 是 src/events.js 里 EVENTS 的一项。
 // details 是这一次的情况，每种声音与 effect 从里面读取自己需要的部分：
 //   x, y      发生的位置，world 像素
-//   words     显示片刻的文字，例如 "+10"
+//   words     显示片刻的文字，例如 "+5"
 //   figure    得到 words 的那个图形，一个 sprite 或 image，words 出现在它的上方或者下方
 //   notice    显示 words 的一个 text，它有自己的位置
 //   player    这件事属于哪个玩家，编号从 0 开始
-//   combo     玩家现在的 combo
 //   mark      玩家身上的标记，一个 image
+//   head      { joltScale }，头的大小要乘的倍数，figure.js 每一帧读取它
+//   facing    喷嚏的方向，弧度；reach 喷嚏能到多远，world 像素
+//   from      germ 飞来的位置 { x, y }，count 是它们的数量
 //   buttons   { 选项: 按钮 }，chosen 是选中的选项
 //   data      交给下一个 scene 的数据
 export function happen(scene, id, details = {}) {
@@ -39,8 +41,8 @@ export function addSparks(scene) {
   });
 }
 
-// 减少动态效果时这两种 effect 没有画面，所以使用它们的事件同时有别的 effect。单元测试检查这一点
-export const MOTION_ONLY_EFFECTS = ['shake', 'flash'];
+// 减少动态效果时这些 effect 没有画面，所以使用它们的事件同时有别的 effect。单元测试检查这一点
+export const MOTION_ONLY_EFFECTS = ['shake', 'flash', 'jolt', 'germs'];
 
 export const EFFECTS = {
   // 粒子从事件的位置散开；减少动态效果时，是一个在原地停留片刻的静止图形
@@ -79,6 +81,39 @@ export const EFFECTS = {
     if (prefersReducedMotion()) return;
     const color = PALETTE.flash;
     scene.cameras.main.flash(milliseconds, (color >> 16) & 0xff, (color >> 8) & 0xff, color & 0xff);
+  },
+
+  // 喷嚏的云：从打喷嚏的人的中心散开的扇形，大小就是这次喷嚏能到的范围。它画在图形的下面，留在原处，然后消失
+  cloud(scene, { milliseconds }, { x, y, facing, reach }) {
+    const cloud = addCloud(scene, x, y, facing, reach);
+    scene.time.delayedCall(milliseconds, () => cloud.destroy());
+  },
+
+  // 头猛地变大，然后回到这口气的大小
+  jolt(scene, { milliseconds, scale }, { head }) {
+    if (prefersReducedMotion()) return;
+    scene.tweens.add({ targets: head, joltScale: { from: scale, to: 1 }, duration: milliseconds, ease: 'Back.easeOut' });
+  },
+
+  // germ 从 from 飞到 figure 现在的位置
+  germs(scene, { milliseconds }, { from, figure, count }) {
+    if (prefersReducedMotion()) return;
+    for (let index = 0; index < count; index += 1) {
+      const angle = index * 2.4;
+      const germ = scene.add.image(from.x + Math.cos(angle) * 18, from.y + Math.sin(angle) * 18, 'germ').setDepth(EFFECT_DEPTH);
+      const start = { x: germ.x, y: germ.y };
+      scene.tweens.addCounter({
+        from: 0,
+        to: 1,
+        duration: milliseconds,
+        delay: index * 20,
+        onUpdate: (tween) => {
+          const share = tween.getValue();
+          germ.setPosition(start.x + (figure.x - start.x) * share, start.y + (figure.y - start.y) * share);
+        },
+        onComplete: () => germ.destroy(),
+      });
+    }
   },
 
   // 玩家身上的标记显示片刻，出现时从大变小；减少动态效果时，它保持原来的大小

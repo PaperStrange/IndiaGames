@@ -4,7 +4,8 @@ import * as Tone from 'tone';
 // 哪一件事播放哪个声音写在 src/events.js 里。音量单位是 dB。
 //
 // 每个声音经过同一条路径：乐器 → limiter → ceiling → master（玩家的音量）→ Tone 的 destination（静音）→ 扬声器。
-// tests/sound-browser.mjs 计算每个声音并量出大小：撞碎、受伤、一局结束比音乐大，全部声音同时响也不超过 CEILING_DECIBELS。
+// 音乐的乐器在 limiter 之前先经过 musicVolume，脸变紫的时候它变小（见 quietMusic）。
+// tests/sound-browser.mjs 计算每个声音并量出大小：大喷嚏、打中、一局结束比音乐大，全部声音同时响也不超过 CEILING_DECIBELS。
 // 同一帧里可能触发多次的声音使用 PolySynth；噪声没有 PolySynth，它们通过 triggerNoise 触发。
 const MUSIC = {
   bpm: 112,
@@ -13,17 +14,19 @@ const MUSIC = {
 };
 
 // 每个玩家自己的声音，按玩家编号排列。同一件事在两个玩家身上用同样的音名、不同的音色与音区：
-// 玩家 1 用方波，低两个八度；玩家 2 用三角波。撞碎的鼓声与 dash 的噪声也一个低、一个高。
-// 失去生命的声音（hurt）对两个玩家使用同一种锯齿波，只有音区不同。
+// 玩家 1 用方波，低两个八度；玩家 2 用三角波。喷嚏的鼓声与噪声也一个低、一个高。
+// 被打中的声音（hit）对两个玩家使用同一种锯齿波，只有音区不同。
 //   semitones  音高移动的半音数
-//   thump      撞碎时的鼓声
-//   noise      dash 的噪声：type 是噪声的种类，filter 与 hertz 决定留下哪一部分
+//   thump      大喷嚏的鼓声
+//   noise      喷嚏的噪声：type 是噪声的种类，filter 与 hertz 决定留下哪一部分
 export const PLAYER_VOICES = [
   { oscillator: 'square', volume: -7, semitones: -24, thump: 'C2', noise: { type: 'pink', filter: 'lowpass', hertz: 700, volume: 9 } },
   { oscillator: 'triangle', volume: -4, semitones: 0, thump: 'C3', noise: { type: 'white', filter: 'highpass', hertz: 3000, volume: -8 } },
 ];
 
-const PICKUP_NOTES = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6'];
+// 脸变紫的时候音乐变小这么多，以及变小与恢复所用的时间
+const QUIET_MUSIC_DECIBELS = -18;
+const QUIET_MUSIC_SECONDS = 0.3;
 
 // 玩家的音量：最高一级是声音原来的大小，每低一级小 VOLUME_STEP_DECIBELS。没有声音的状态属于静音
 export const HIGHEST_VOLUME_LEVEL = 10;
@@ -51,6 +54,7 @@ export function createInstruments() {
   // WaveShaper 把超出 −1 到 1 的输入当作 −1 或 1，所以输出有确定的上限
   const ceiling = new Tone.WaveShaper(belowCeiling, 8192).connect(master);
   const limiter = new Tone.Limiter(LIMITER_THRESHOLD_DECIBELS).connect(ceiling);
+  const musicVolume = new Tone.Volume(0).connect(limiter);
 
   const voices = PLAYER_VOICES.map(({ oscillator, volume }) => {
     const voice = new Tone.PolySynth(Tone.Synth, {
@@ -94,16 +98,16 @@ export function createInstruments() {
     filter: { Q: 1, type: 'lowpass', rolloff: -24 },
     envelope: { attack: 0.01, decay: 0.15, sustain: 0.2, release: 0.1 },
     filterEnvelope: { attack: 0.01, decay: 0.1, sustain: 0.2, release: 0.1, baseFrequency: 120, octaves: 2.5 },
-  }).connect(limiter);
+  }).connect(musicVolume);
   bass.volume.value = -17;
 
   const hat = new Tone.NoiseSynth({
     noise: { type: 'white' },
     envelope: { attack: 0.001, decay: 0.03, sustain: 0, release: 0.01 },
-  }).connect(limiter);
+  }).connect(musicVolume);
   hat.volume.value = -27;
 
-  return { voices, whooshes, thump, buzz, horn, bass, hat, master };
+  return { voices, whooshes, thump, buzz, horn, bass, hat, musicVolume, master };
 }
 
 // NoiseSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
@@ -139,19 +143,27 @@ export const SOUNDS = {
     playVoice(instruments, player, ['C5'], '16n', now);
     playVoice(instruments, player, ['G5'], '16n', now + 0.09);
   },
-  // combo 越高，音高越高
-  pickup: (instruments, now, { player, combo }) => {
-    const note = PICKUP_NOTES[Math.min(PICKUP_NOTES.length - 1, combo - 1)];
-    playVoice(instruments, player, [note], '32n', now);
+  // 开始吸气：两个上升的音
+  breath: (instruments, now, { player }) => {
+    playVoice(instruments, player, ['G4'], '32n', now, 0.7);
+    playVoice(instruments, player, ['C5'], '32n', now + 0.06, 0.7);
   },
-  dash: ({ whooshes }, now, { player }) => triggerNoise(whooshes[player], '16n', now),
+  // 这口气满了：一个短而高的和音
+  full: (instruments, now, { player }) => playVoice(instruments, player, ['C6', 'G6'], '32n', now),
   // 相差半音的两个音同时响 0.05 秒
   refuse: (instruments, now, { player }) => playVoice(instruments, player, ['C#5', 'D5'], 0.05, now, 0.6),
-  smash: (instruments, now, { player }) => {
+  // 没有吸满的喷嚏是短的噪声，吸满的喷嚏再加上鼓声与一个高的音
+  early: ({ whooshes }, now, { player }) => triggerNoise(whooshes[player], '16n', now),
+  sneeze: (instruments, now, { player }) => {
+    triggerNoise(instruments.whooshes[player], '8n', now);
     instruments.thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '8n', now);
     playVoice(instruments, player, ['C6'], '32n', now);
   },
-  hurt: ({ buzz }, now, { player }) => {
+  // 送出了 germ：一个明亮的音
+  gave: (instruments, now, { player }) => playVoice(instruments, player, ['E5'], '16n', now + 0.05),
+  // 每个玩家多长出一个 germ
+  grow: (instruments, now, { player }) => playVoice(instruments, player, ['A4'], '32n', now, 0.7),
+  hit: ({ buzz }, now, { player }) => {
     buzz.triggerAttackRelease(inRegister(player, 'A4'), '8n', now);
     buzz.triggerAttackRelease(inRegister(player, 'E4'), '8n', now + 0.12);
   },
@@ -172,6 +184,14 @@ export function startMusic({ bass, hat }) {
 }
 
 let instruments;
+let isMusicQuiet = false;
+
+// isQuiet 为 true 时音乐变小，为 false 时恢复。startAudio 之前也可以调用
+export function quietMusic(isQuiet) {
+  if (isQuiet === isMusicQuiet) return;
+  isMusicQuiet = isQuiet;
+  if (instruments) instruments.musicVolume.volume.rampTo(isQuiet ? QUIET_MUSIC_DECIBELS : 0, QUIET_MUSIC_SECONDS);
+}
 
 // 浏览器在玩家的第一次手势之前让 AudioContext 保持 suspended。main.js 在每一次手势里调用 startAudio。
 // AudioContext 开始运行之后，乐器与音乐只创建一次。游戏的进行不等待声音：没有手势时一局照样开始，声音随后加入

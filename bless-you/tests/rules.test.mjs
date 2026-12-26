@@ -1,232 +1,274 @@
+// DESIGN.md 的 Rule 表的每一行在这里有一项检查。时间一步是 1/60 秒，与画面相同。
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
-import {
-  advanceRound,
-  canDash,
-  chasedPlayerIndex,
-  comboMultiplier,
-  createRoundState,
-  isDashRefused,
-  isIn,
-  isTap,
-  pickupMote,
-  pickupScore,
-  roundEndReason,
-  roundResult,
-  shadeSpawnDelay,
-  shadeSpeed,
-  smashScore,
-  startDash,
-  touchShade,
-} from '../src/rules.js';
+import { advanceRound, canBreathe, createRoundState, isTap, purpleShare, roundEndReason, roundResult, roundWinner, sneezeReach } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
 
-// 刚刚开始的一局，dash 还不能用的那段时间已经过去
-const createOpenRound = (mode) => advanceRound(createRoundState(mode, TUNING), TUNING.opening.safeSeconds, TUNING).round;
+const STEP_SECONDS = 1 / 60;
+const { field, breath, sneeze, hit, germs } = TUNING;
+const MIDDLE = { x: field.left + field.width / 2, y: field.top + field.height / 2 };
+const REST = { x: 0, y: 0, held: false, pressed: false, released: false };
+const HOLD = { ...REST, held: true };
+const near = (actual, wanted, label, tolerance = 0.01) => assert.ok(Math.abs(actual - wanted) <= tolerance, `${label}: ${actual}, wanted ${wanted}`);
 
-// 让玩家 index 连续被 shade 碰到，直到出局；每两次之间等过无敌时间
-function loseEveryLife(round, index) {
-  let current = round;
-  const outcomes = [];
-  while (isIn(current.players[index])) {
-    const touched = touchShade(current, index, TUNING);
-    outcomes.push(touched.outcome);
-    current = advanceRound(touched.round, TUNING.player.safeSeconds, TUNING).round;
-  }
-  return { round: current, outcomes };
+// 刚刚开始的一局，动作键已经有作用。changes[index] 改变玩家 index
+function createOpenRound(changes = [{}, {}]) {
+  const round = createRoundState('duo', TUNING);
+  return { ...round, openingSecondsLeft: 0, players: round.players.map((player, index) => ({ ...player, ...changes[index] })) };
 }
 
-test('every offered mode has a player count, and the first one is the default', () => {
-  assert.ok(OFFERED_MODES.length > 0);
-  for (const mode of OFFERED_MODES) assert.ok(MODE_PLAYER_COUNTS[mode] > 0, `${mode} has a player count`);
-  assert.equal(MODE_PLAYER_COUNTS.solo, 1);
+// 用同样的操作前进 seconds 秒，返回最后的 round 与途中全部的事件
+function run(round, inputs, seconds) {
+  let current = round;
+  const events = [];
+  for (let step = 0; step < Math.round(seconds / STEP_SECONDS); step += 1) {
+    const next = advanceRound(current, inputs, STEP_SECONDS, TUNING);
+    current = next.round;
+    events.push(...next.events);
+  }
+  return { round: current, events };
+}
+
+const typesOf = (events) => events.map(({ type }) => type);
+// 玩家 1 在中央朝右，玩家 2 在他右边 distance 远的地方
+const duelAt = (distance, first = {}, second = {}) =>
+  createOpenRound([{ ...MIDDLE, facing: 0, ...first }, { x: MIDDLE.x + distance, y: MIDDLE.y, facing: Math.PI, ...second }]);
+const FULL = { breathSeconds: breath.fullSeconds };
+const letGo = (round) => advanceRound(round, [REST, REST], STEP_SECONDS, TUNING);
+
+test('the game offers two players', () => {
+  assert.deepEqual(OFFERED_MODES, ['duo']);
   assert.equal(MODE_PLAYER_COUNTS.duo, 2);
+  assert.throws(() => createRoundState('no-such-mode', TUNING), /Unknown mode/);
 });
 
-test('a round holds one entry per player with full lives, and an unknown mode stops at once', () => {
-  const solo = createRoundState('solo', TUNING);
-  const duo = createRoundState('duo', TUNING);
-  assert.equal(solo.mode, 'solo');
-  assert.equal(solo.players.length, 1);
-  assert.equal(duo.players.length, 2);
-  for (const player of duo.players) {
-    assert.equal(player.score, 0);
-    assert.equal(player.lives, TUNING.player.lives);
-    assert.equal(player.dashSecondsLeft, 0);
-  }
-  assert.equal(duo.secondsLeft, TUNING.roundSeconds);
-  assert.throws(() => createRoundState('trio', TUNING), /Unknown mode "trio"/);
+test('Round: only the clock ends it, after 75 seconds', () => {
+  const almost = run(createRoundState('duo', TUNING), [REST, REST], 74.9).round;
+  assert.equal(roundEndReason(almost), null);
+  assert.equal(roundEndReason(run(almost, [REST, REST], 0.2).round), 'timeUp');
 });
 
-test('a mote counts for the player who touches it', () => {
-  const round = createRoundState('duo', TUNING);
-  const { round: after, gained } = pickupMote(round, 1, TUNING);
-  assert.equal(gained, pickupScore(1, TUNING));
-  assert.equal(after.players[1].score, gained);
-  assert.equal(after.players[1].collected, 1);
-  assert.equal(after.players[1].combo, 1);
-  assert.deepEqual(after.players[0], round.players[0]);
-  assert.equal(round.players[1].score, 0, 'the round passed in stays as it was');
+test('Field: the middle of a figure stays inside the walls', () => {
+  const corner = run(createOpenRound(), [{ ...REST, x: -1, y: -1 }, { ...REST, x: 1, y: 1 }], 5).round;
+  assert.deepEqual([corner.players[0].x, corner.players[0].y], [field.left, field.top]);
+  assert.deepEqual([corner.players[1].x, corner.players[1].y], [field.left + field.width, field.top + field.height]);
 });
 
-test("a shade's touch costs that player a life, and a dash breaks the shade instead", () => {
-  const round = createOpenRound('duo');
-  const hit = touchShade(round, 0, TUNING);
-  assert.equal(hit.outcome, 'hit');
-  assert.equal(hit.round.players[0].lives, TUNING.player.lives - 1);
-  assert.equal(hit.round.players[1].lives, TUNING.player.lives);
-  assert.equal(touchShade(hit.round, 0, TUNING).outcome, 'none', 'no second loss while the player is safe');
-
-  const dashing = startDash(round, 1, TUNING);
-  assert.equal(dashing.players[1].dashes, 1);
-  assert.equal(startDash(dashing, 1, TUNING), null, 'no second dash during the cooldown');
-  const smash = touchShade(dashing, 1, TUNING);
-  assert.equal(smash.outcome, 'smash');
-  assert.equal(smash.gained, smashScore(0, TUNING));
-  assert.equal(smash.round.players[1].lives, TUNING.player.lives);
-  assert.equal(smash.round.players[1].score, smash.gained);
+test('Start: 250 to each side of the middle, facing each other, and the figures pass through each other', () => {
+  const [first, second] = createRoundState('duo', TUNING).players;
+  assert.deepEqual([first.x, first.y, first.facing], [MIDDLE.x - 250, MIDDLE.y, 0]);
+  assert.deepEqual([second.x, second.y, second.facing], [MIDDLE.x + 250, MIDDLE.y, Math.PI]);
+  const crossed = run(createOpenRound(), [{ ...REST, x: 1 }, { ...REST, x: -1 }], 1).round.players;
+  assert.ok(crossed[0].x > crossed[1].x);
 });
 
-test('at the start of a round every dash is refused while the clock runs, and the first press after that time dashes', () => {
-  const { safeSeconds } = TUNING.opening;
-  assert.ok(safeSeconds > 0 && safeSeconds < TUNING.shade.firstSpawnSeconds, 'every player can dash before the first shade shows');
-  const fresh = createRoundState('duo', TUNING);
-  for (const seconds of [0, safeSeconds / 2, safeSeconds - 0.05]) {
-    const { round } = advanceRound(fresh, seconds, TUNING);
-    assert.equal(round.secondsLeft, TUNING.roundSeconds - seconds, 'the clock runs on');
-    for (const index of [0, 1]) {
-      assert.equal(canDash(round, index), false);
-      assert.equal(startDash(round, index, TUNING), null, `player ${index + 1} does not dash after ${seconds} seconds`);
-      assert.equal(isDashRefused(round, index), true, `the press of player ${index + 1} after ${seconds} seconds gets its answer`);
-    }
-  }
-  const open = createOpenRound('duo');
-  for (const index of [0, 1]) {
-    assert.equal(canDash(open, index), true);
-    assert.equal(startDash(open, index, TUNING).players[index].dashes, 1);
-  }
+test('Walk: 300 per second, 170 while breathing in, the same along a diagonal', () => {
+  const start = createOpenRound();
+  const walked = (input) => {
+    const { players } = run(start, [input, REST], 0.5).round;
+    return Math.hypot(players[0].x - start.players[0].x, players[0].y - start.players[0].y);
+  };
+  near(walked({ ...REST, x: 1 }), 150, 'walking');
+  near(walked({ ...REST, x: 1, y: 1 }), 150, 'walking along a diagonal');
+  near(walked({ ...HOLD, x: 1 }), 85, 'walking with a breath');
 });
 
-test('a dash is refused during the cooldown of a player who is in, and at no other time after the start', () => {
-  const round = createOpenRound('duo');
-  assert.equal(isDashRefused(round, 0), false, 'a player who can dash is not refused');
-  const dashing = startDash(round, 0, TUNING);
-  assert.equal(isDashRefused(dashing, 0), true);
-  assert.equal(isDashRefused(dashing, 1), false, 'the other player has a cooldown of their own');
-  assert.equal(isDashRefused({ ...dashing, finished: true }, 0), false, 'a finished round refuses nothing');
-  const cooled = advanceRound(dashing, TUNING.dash.cooldownSeconds, TUNING).round;
-  assert.equal(isDashRefused(cooled, 0), false, 'the cooldown is over');
-  const out = loseEveryLife(round, 0).round;
-  const outDuringCooldown = { ...out, players: [{ ...out.players[0], dashCooldownSecondsLeft: 0.1 }, out.players[1]] };
-  assert.equal(isDashRefused(outDuringCooldown, 0), false, 'a player who is out gets no answer');
+test('Facing: the last walked direction, kept while standing', () => {
+  const walked = run(createOpenRound(), [{ ...REST, y: 1 }, REST], 0.1).round;
+  assert.equal(walked.players[0].facing, Math.PI / 2);
+  assert.equal(run(walked, [REST, REST], 0.5).round.players[0].facing, Math.PI / 2);
 });
 
-test('a player without lives is out while the other plays on, and the round ends when every player is out', () => {
-  const round = createRoundState('duo', TUNING);
-  const first = loseEveryLife(round, 0);
-  assert.deepEqual(first.outcomes, [...Array(TUNING.player.lives - 1).fill('hit'), 'out']);
-  assert.equal(isIn(first.round.players[0]), false);
-  assert.equal(isIn(first.round.players[1]), true);
-  assert.equal(roundEndReason(first.round), null, 'the round goes on with one player in');
-  assert.equal(touchShade(first.round, 0, TUNING).outcome, 'none', 'a player who is out is no longer touched');
-  assert.equal(startDash(first.round, 0, TUNING), null, 'a player who is out does not dash');
-  assert.equal(pickupMote(first.round, 1, TUNING).round.players[1].collected, 1, 'the other player still gathers');
-
-  const second = loseEveryLife(first.round, 1);
-  assert.equal(roundEndReason(second.round), 'caught');
+test('Germs: 10 each at the start, and 1 more each at every 5 seconds', () => {
+  const start = createRoundState('duo', TUNING);
+  const germsOf = (round) => round.players.map((player) => player.germs);
+  assert.deepEqual(germsOf(start), [10, 10]);
+  const early = run(start, [REST, REST], 4.9);
+  assert.deepEqual(germsOf(early.round), [10, 10]);
+  const later = run(early.round, [REST, REST], 0.2);
+  assert.deepEqual(germsOf(later.round), [11, 11]);
+  assert.deepEqual(typesOf(later.events), ['grow']);
+  assert.deepEqual(germsOf(run(start, [REST, REST], 75.1).round), [24, 24]);
 });
 
-test('the round ends when the time is up', () => {
-  const round = createRoundState('duo', TUNING);
-  assert.equal(roundEndReason(round), null);
-  const { round: late } = advanceRound(round, TUNING.roundSeconds + 1, TUNING);
-  assert.equal(late.secondsLeft, 0);
-  assert.equal(roundEndReason(late), 'timeUp');
+test('Opening: the key works from 0.7 seconds, and a press before that is refused', () => {
+  const start = createRoundState('duo', TUNING);
+  assert.equal(canBreathe(start, 0), false);
+  const { events } = advanceRound(start, [{ ...REST, pressed: true, released: true }, REST], STEP_SECONDS, TUNING);
+  assert.deepEqual(events, [{ type: 'refused', player: 0 }]);
+  const held = run(start, [HOLD, REST], 0.65);
+  assert.equal(held.round.players[0].breathSeconds, null);
+  assert.ok(run(held.round, [HOLD, REST], 0.1).round.players[0].breathSeconds > 0, 'a key held through the opening starts the breath');
 });
 
-test('time runs down each timer, ends a combo after its window and asks for shades on schedule', () => {
-  const round = pickupMote(startDash(createOpenRound('solo'), 0, TUNING), 0, TUNING).round;
-  const step = advanceRound(round, TUNING.dash.seconds, TUNING);
-  assert.equal(step.round.players[0].dashSecondsLeft, 0);
-  assert.equal(step.round.players[0].combo, 1);
-  const later = advanceRound(step.round, TUNING.combo.windowSeconds, TUNING);
-  assert.equal(later.round.players[0].combo, 0);
-  assert.equal(later.round.players[0].dashCooldownSecondsLeft, 0);
-
-  const fresh = createRoundState('solo', TUNING);
-  assert.equal(advanceRound(fresh, TUNING.shade.firstSpawnSeconds / 2, TUNING).spawnShade, false);
-  const spawned = advanceRound(fresh, TUNING.shade.firstSpawnSeconds, TUNING);
-  assert.equal(spawned.spawnShade, true);
-  assert.equal(spawned.round.spawnSecondsLeft, shadeSpawnDelay(TUNING.shade.firstSpawnSeconds, TUNING));
+test('Breath: full at 2.5 seconds, and it bursts out by itself at 4.0 seconds', () => {
+  const almost = run(createOpenRound(), [HOLD, REST], 2.4);
+  assert.deepEqual(typesOf(almost.events), ['breath']);
+  const full = run(almost.round, [HOLD, REST], 0.2);
+  assert.deepEqual(typesOf(full.events), ['full']);
+  const held = run(full.round, [HOLD, REST], 1.35);
+  assert.deepEqual(held.events, []);
+  const burst = run(held.round, [HOLD, REST], 0.1);
+  assert.equal(burst.events[0].type, 'sneeze');
+  assert.equal(burst.events[0].full, true);
 });
 
-test('each shade chases the nearest player who is still in', () => {
-  const round = createRoundState('duo', TUNING);
-  const points = [{ x: 100, y: 100 }, { x: 900, y: 100 }];
-  assert.equal(chasedPlayerIndex({ x: 150, y: 120 }, points, round.players), 0);
-  assert.equal(chasedPlayerIndex({ x: 800, y: 120 }, points, round.players), 1);
-  const firstOut = loseEveryLife(round, 0).round;
-  assert.equal(chasedPlayerIndex({ x: 150, y: 120 }, points, firstOut.players), 1);
-  const bothOut = loseEveryLife(firstOut, 1).round;
-  assert.equal(chasedPlayerIndex({ x: 150, y: 120 }, points, bothOut.players), -1);
+test('Breath: one press and release between two steps is a small sneeze', () => {
+  const first = advanceRound(createOpenRound(), [{ ...REST, pressed: true, released: true }, REST], STEP_SECONDS, TUNING);
+  assert.deepEqual(typesOf(first.events), ['breath']);
+  const second = letGo(first.round);
+  assert.deepEqual(second.events.map(({ type, full }) => ({ type, full })), [{ type: 'sneeze', full: false }]);
 });
 
-test('the result gives each score, the total and the leader, or no leader for a tie', () => {
-  const round = createRoundState('duo', TUNING);
-  const ahead = pickupMote(pickupMote(round, 1, TUNING).round, 1, TUNING).round;
-  const led = roundResult(pickupMote(ahead, 0, TUNING).round, 'timeUp');
-  assert.equal(led.reason, 'timeUp');
-  assert.equal(led.mode, 'duo');
-  assert.deepEqual(
-    led.players.map((player) => player.score),
-    [pickupScore(1, TUNING), pickupScore(1, TUNING) + pickupScore(2, TUNING)],
-  );
-  assert.equal(led.total, led.players[0].score + led.players[1].score);
-  assert.equal(led.leader, 1);
-
-  const tied = roundResult(pickupMote(pickupMote(round, 0, TUNING).round, 1, TUNING).round, 'caught');
-  assert.equal(tied.players[0].score, tied.players[1].score);
-  assert.equal(tied.leader, null);
-
-  const solo = roundResult(pickupMote(createRoundState('solo', TUNING), 0, TUNING).round, 'timeUp');
-  assert.equal(solo.total, solo.players[0].score);
-  assert.equal(solo.leader, 0);
+test('Sneeze: it hits up to 30 degrees to each side of the facing direction', () => {
+  const at = (degrees) => {
+    const angle = (degrees * Math.PI) / 180;
+    return createOpenRound([{ ...MIDDLE, facing: 0, ...FULL }, { x: MIDDLE.x + Math.cos(angle) * 200, y: MIDDLE.y + Math.sin(angle) * 200 }]);
+  };
+  for (const degrees of [0, 29, -29]) assert.equal(letGo(at(degrees)).events[0].hit, true, `${degrees} degrees`);
+  for (const degrees of [31, -31, 180]) assert.equal(letGo(at(degrees)).events[0].hit, false, `${degrees} degrees`);
 });
 
-test('combo multiplier rises every step and stops at the maximum', () => {
-  assert.equal(comboMultiplier(0, TUNING), 1);
-  assert.equal(comboMultiplier(TUNING.combo.step, TUNING), 2);
-  assert.equal(comboMultiplier(TUNING.combo.step * 100, TUNING), TUNING.combo.maxMultiplier);
+test('Reach: from 90 to 280 with the breath, from middle to middle', () => {
+  assert.equal(sneezeReach(0, TUNING), 90);
+  assert.equal(sneezeReach(1.25, TUNING), 185);
+  assert.equal(sneezeReach(2.5, TUNING), 280);
+  assert.equal(sneezeReach(3.9, TUNING), 280);
+  assert.equal(letGo(duelAt(279, FULL)).events[0].hit, true);
+  assert.equal(letGo(duelAt(281, FULL)).events[0].hit, false);
+  assert.equal(letGo(duelAt(184, { breathSeconds: 1.25 })).events[0].hit, true);
+  assert.equal(letGo(duelAt(186, { breathSeconds: 1.25 })).events[0].hit, false);
 });
 
-test('scores scale with the combo multiplier', () => {
-  assert.equal(pickupScore(0, TUNING), TUNING.mote.score);
-  assert.equal(pickupScore(TUNING.combo.step, TUNING), TUNING.mote.score * 2);
-  assert.equal(smashScore(TUNING.combo.step, TUNING), TUNING.shade.smashScore * 2);
+test('Reach: with both on one spot the other one flies in the facing direction', () => {
+  const { round, events } = letGo(duelAt(0, { ...FULL, facing: Math.PI / 2 }));
+  assert.equal(events[0].hit, true);
+  const [, target] = run(round, [REST, REST], 0.4).round.players;
+  near(target.x, MIDDLE.x, 'x', 0.5);
+  near(target.y, MIDDLE.y + 160, 'y', 0.5);
 });
 
-test('shades speed up over the round and stop at the maximum speed', () => {
-  assert.equal(shadeSpeed(0, TUNING), TUNING.shade.speed);
-  assert.ok(shadeSpeed(10, TUNING) > shadeSpeed(0, TUNING));
-  assert.equal(shadeSpeed(100000, TUNING), TUNING.shade.maxSpeed);
+test('What moves: 5 germs with a full sneeze, 1 with an early one, never more than the sneezer has', () => {
+  const germsAfter = (first) => letGo(duelAt(80, first)).round.players.map((player) => player.germs);
+  assert.deepEqual(germsAfter(FULL), [5, 15]);
+  assert.deepEqual(germsAfter({ breathSeconds: 2.4 }), [9, 11]);
+  assert.deepEqual(germsAfter({ ...FULL, germs: 3 }), [0, 13]);
+  const { round, events } = letGo(duelAt(80, { ...FULL, germs: 0 }));
+  assert.deepEqual(round.players.map((player) => player.germs), [0, 10]);
+  assert.equal(events[1].moved, 0);
+  assert.equal(round.lastHitter, 0, 'a hit with no germ counts for the tie');
+  assert.ok(round.players[1].flySecondsLeft > 0, 'a hit with no germ blows the other one away');
 });
 
-test('shades spawn faster over the round and stop at the minimum delay', () => {
-  assert.equal(shadeSpawnDelay(0, TUNING), TUNING.shade.spawnSeconds);
-  assert.ok(shadeSpawnDelay(10, TUNING) < shadeSpawnDelay(0, TUNING));
-  assert.equal(shadeSpawnDelay(100000, TUNING), TUNING.shade.minSpawnSeconds);
+test('Hit: 160 straight away in 0.3 seconds, and 0.8 seconds without steering', () => {
+  const { round } = letGo(duelAt(100, FULL));
+  const flown = run(round, [REST, { ...REST, y: 1 }], 0.3).round.players[1];
+  near(flown.x, MIDDLE.x + 260, 'the flight', 0.5);
+  assert.equal(flown.y, MIDDLE.y);
+  const tumbling = run(round, [REST, { ...REST, y: 1 }], 0.75).round.players[1];
+  assert.equal(tumbling.y, MIDDLE.y);
+  assert.ok(run(round, [REST, { ...REST, y: 1 }], 0.9).round.players[1].y > MIDDLE.y);
 });
 
-test('a tap is short and nearly still', () => {
-  assert.equal(isTap(TUNING.input.tapMilliseconds, TUNING.input.tapTravel, TUNING), true);
-  assert.equal(isTap(TUNING.input.tapMilliseconds + 1, 0, TUNING), false);
-  assert.equal(isTap(0, TUNING.input.tapTravel + 1, TUNING), false);
+test('Hit: the flight stops at a wall without sliding', () => {
+  const right = field.left + field.width;
+  const round = createOpenRound([
+    { x: right - 100, y: MIDDLE.y - 40, facing: Math.atan2(40, 60), ...FULL },
+    { x: right - 40, y: MIDDLE.y },
+  ]);
+  const target = run(letGo(round).round, [REST, REST], 0.5).round.players[1];
+  near(target.x, right, 'the wall');
+  near(target.y, MIDDLE.y + (40 * 40) / 60, 'the place where the flight meets the wall', 0.5);
 });
 
-test('the tuning gives a round time, lives and motes, and a dash faster than the fastest shade', () => {
-  assert.ok(TUNING.roundSeconds > 0);
-  assert.ok(TUNING.player.lives > 0);
-  assert.ok(TUNING.mote.count > 0);
-  assert.ok(TUNING.dash.speed > TUNING.shade.maxSpeed);
+test('Protection: 1.2 seconds from the hit no sneeze hits, and the figure acts from 0.8 seconds', () => {
+  const { round } = letGo(duelAt(100, FULL));
+  const at = (seconds) => {
+    const later = run(round, [REST, REST], seconds).round;
+    const [first, second] = later.players;
+    return { ...later, players: [{ ...first, ...FULL, x: second.x - 100 }, second] };
+  };
+  assert.equal(letGo(at(1.1)).events[0].hit, false);
+  assert.equal(letGo(at(1.25)).events[0].hit, true);
+  const back = run(at(0.85), [HOLD, { ...HOLD, x: -1 }], 0.1).round.players[1];
+  assert.ok(back.safeSecondsLeft > 0 && back.breathSeconds > 0 && back.facing === Math.PI, 'it walks and breathes in while protected');
+});
+
+test('Breath of the one who is hit: it goes on filling, and a tumbling figure lets it go', () => {
+  const { round } = advanceRound(duelAt(100, FULL, { breathSeconds: 1 }), [REST, HOLD], STEP_SECONDS, TUNING);
+  const later = run(round, [REST, HOLD], 0.5).round;
+  near(later.players[1].breathSeconds, 1.5, 'the breath', 0.05);
+  assert.ok(later.players[1].tumbleSecondsLeft > 0);
+  const { events } = letGo(later);
+  assert.deepEqual([events[0].type, events[0].player, events[0].facing], ['sneeze', 1, Math.PI]);
+});
+
+test('Breath of the one who is hit: a breath starts and bursts during a tumble', () => {
+  const start = letGo(duelAt(100, FULL)).round;
+  assert.deepEqual(typesOf(run(start, [REST, HOLD], 0.1).events), ['breath']);
+  const { round } = advanceRound(duelAt(100, FULL, { breathSeconds: 3.7 }), [REST, HOLD], STEP_SECONDS, TUNING);
+  const burst = run(round, [REST, HOLD], 0.4);
+  assert.deepEqual(typesOf(burst.events).filter((type) => type === 'sneeze'), ['sneeze']);
+  assert.ok(burst.round.players[1].tumbleSecondsLeft > 0);
+});
+
+test('After a sneeze: the key rests 0.8 seconds while walking goes on, and a held key starts the next breath', () => {
+  const { round } = letGo(duelAt(400, FULL));
+  const pressed = advanceRound(round, [{ ...HOLD, pressed: true, x: 1 }, REST], STEP_SECONDS, TUNING);
+  assert.deepEqual(pressed.events, [{ type: 'refused', player: 0 }]);
+  const resting = run(pressed.round, [{ ...HOLD, x: 1 }, REST], 0.7);
+  assert.equal(resting.round.players[0].breathSeconds, null);
+  assert.ok(resting.round.players[0].x > MIDDLE.x + 200);
+  assert.deepEqual(typesOf(run(resting.round, [HOLD, REST], 0.1).events), ['breath']);
+});
+
+test('Two sneezes in the same step: both count, the germs cross and both fly', () => {
+  const { round, events } = letGo(duelAt(200, { ...FULL, germs: 3 }, { ...FULL, germs: 12 }));
+  assert.deepEqual(typesOf(events), ['sneeze', 'hit', 'sneeze', 'hit']);
+  assert.deepEqual(round.players.map((player) => player.germs), [3 - 3 + 5, 12 - 5 + 3]);
+  assert.ok(round.players.every(({ flySecondsLeft }) => flySecondsLeft > 0));
+  assert.equal(round.lastHitter, null);
+});
+
+test('Face: pink up to 1.0 second of breath, purple at 2.5 seconds', () => {
+  assert.equal(purpleShare(null, TUNING), 0);
+  assert.equal(purpleShare(1, TUNING), 0);
+  assert.equal(purpleShare(1.75, TUNING), 0.5);
+  assert.equal(purpleShare(2.5, TUNING), 1);
+  assert.equal(purpleShare(3.9, TUNING), 1);
+});
+
+test('Winner: fewer germs, then the last hit, otherwise a draw', () => {
+  const winner = (first, second, lastHitter) => roundWinner({ players: [{ germs: first }, { germs: second }], lastHitter });
+  assert.equal(winner(8, 12, 1), 0);
+  assert.equal(winner(12, 8, 0), 1);
+  assert.equal(winner(10, 10, 1), 1);
+  assert.equal(winner(10, 10, null), null);
+  const quiet = run(createRoundState('duo', TUNING), [REST, REST], 75.1).round;
+  assert.deepEqual(roundResult(quiet, 'timeUp'), {
+    reason: 'timeUp',
+    mode: 'duo',
+    players: [0, 1].map(() => ({ germs: 24, sneezes: 0, fullSneezes: 0, fullHits: 0 })),
+    winner: null,
+  });
+});
+
+test('the same inputs give the same round, and a step leaves the round before it alone', () => {
+  const start = createOpenRound();
+  const copy = structuredClone(start);
+  const inputs = [{ ...HOLD, x: 1 }, { ...HOLD, x: -1 }];
+  assert.deepEqual(run(start, inputs, 5), run(start, inputs, 5));
+  assert.deepEqual(start, copy);
+});
+
+test('the numbers are those of the rule table', () => {
+  assert.deepEqual([breath.holdSeconds, sneeze.restSeconds, hit.safeSeconds, germs.full, germs.early], [1.5, 0.8, 1.2, 5, 1]);
+});
+
+test('a tap is short and hardly travels', () => {
+  const { tapMilliseconds, tapTravel } = TUNING.input;
+  assert.equal(isTap(tapMilliseconds, tapTravel, TUNING), true);
+  assert.equal(isTap(tapMilliseconds + 1, 0, TUNING), false);
+  assert.equal(isTap(1, tapTravel + 1, TUNING), false);
 });

@@ -11,9 +11,12 @@ import { TUNING } from './tuning.js';
 //   id       这一项的名称
 //   control  做到它要用的动作，src/controls.js 的 controlLabelKeys 给出这个动作的控件名称
 //   textKey  locales.js 里的文字，{{control}} 是控件的名称
+//
+// walk 走了一小段路；hold 第一次吸满；blow 第一次用吸满的喷嚏打中对手
 export const LESSONS = [
-  { id: 'gather', control: 'steer', textKey: 'lessonGather' },
-  { id: 'smash', control: 'dash', textKey: 'lessonSmash' },
+  { id: 'walk', control: 'steer', textKey: 'lessonWalk' },
+  { id: 'hold', control: 'sneeze', textKey: 'lessonHold' },
+  { id: 'blow', control: 'sneeze', textKey: 'lessonBlow' },
 ];
 
 const TEXT_SIZE = 32;
@@ -29,9 +32,9 @@ export function nextLesson(learned) {
   return LESSONS.find(({ id }) => !learned.has(id));
 }
 
-// labelKeys[index] 是玩家 index 的控件名称：{ steer, dash }，值是 locales.js 里的 key。
-// 返回 { texts, learn, end }：texts[index] 是玩家 index 的那一行；learn(index, id) 表示玩家 index 做到了 id；
-// end(index) 收起玩家 index 的那一行，用在他离开场地的时候
+// labelKeys[index] 是玩家 index 的控件名称：{ steer, sneeze }，值是 locales.js 里的 key。
+// 返回 { texts, learn, learned }：texts[index] 是玩家 index 的那一行；learn(index, id) 表示玩家 index 做到了 id；
+// learned(index) 是他做到了的 id 的 Set
 export function addLessons(scene, labelKeys) {
   const { width, height } = TUNING.view;
   const playerCount = labelKeys.length;
@@ -74,5 +77,5 @@ export function addLessons(scene, labelKeys) {
   };
 
   lessons.forEach((lesson, index) => show(index));
-  return { texts: lessons.map(({ text }) => text), learn, end };
+  return { texts: lessons.map(({ text }) => text), learn, learned: (index) => lessons[index].learned };
 }

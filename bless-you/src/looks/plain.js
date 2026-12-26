@@ -1,44 +1,47 @@
-// 样例游戏的 look：深色背景上的几何图形。写法的说明在 src/look.js。
-// 两个玩家的轮廓不同（圆形与尖端朝上的三角形），也与 mote 的菱形、shade 的方块不同，识别角色不依赖颜色。
-const SIZE = 36;
-const CENTRE = SIZE / 2;
+// 平面的几何图形，深色背景。写法的说明在 src/look.js。
+// 两顶帽子的轮廓不同：Red 是带圆球的宽帽子，Yellow 是高的尖帽子，识别玩家不依赖颜色。
+const WIDTH = 48;
+const HEIGHT = 48;
+const CENTRE = WIDTH / 2;
+const LINE_WIDTH = 4;
 
-function fillCircle(context, ink, radius) {
-  context.fillStyle = ink;
-  context.beginPath();
-  context.arc(CENTRE, CENTRE, radius, 0, Math.PI * 2);
-  context.fill();
+// 宽帽子：半圆的帽身、下面的帽边与上面的圆球。outer 是外面一圈的颜色，inner 是里面的颜色
+function drawBobbleHat(context, outer, inner) {
+  const drawLayer = (ink, inset) => {
+    context.fillStyle = ink;
+    context.beginPath();
+    context.arc(CENTRE, 8, 8 - inset, 0, Math.PI * 2);
+    context.fill();
+    context.beginPath();
+    context.arc(CENTRE, 36, 22 - inset, Math.PI, 0);
+    context.fill();
+    context.fillRect(inset, 34 + inset, WIDTH - 2 * inset, 14 - 2 * inset);
+  };
+  drawLayer(outer, 0);
+  drawLayer(inner, LINE_WIDTH);
 }
 
-function strokeCircle(context, ink, lineWidth) {
-  context.strokeStyle = ink;
-  context.lineWidth = lineWidth;
-  context.beginPath();
-  context.arc(CENTRE, CENTRE, CENTRE - lineWidth / 2, 0, Math.PI * 2);
-  context.stroke();
+// 尖帽子：高而且窄的三角形
+function drawPointedHat(context, outer, inner) {
+  const drawLayer = (ink, inset) => {
+    context.fillStyle = ink;
+    context.beginPath();
+    context.moveTo(CENTRE, inset * 3);
+    context.lineTo(CENTRE + 15 - inset * 1.4, HEIGHT - inset);
+    context.lineTo(CENTRE - 15 + inset * 1.4, HEIGHT - inset);
+    context.closePath();
+    context.fill();
+  };
+  drawLayer(outer, 0);
+  drawLayer(inner, LINE_WIDTH);
 }
 
-// inset 是三角形的边向里缩进的距离
-function traceTriangle(context, inset) {
-  context.beginPath();
-  context.moveTo(CENTRE, inset * 1.6);
-  context.lineTo(SIZE - inset, SIZE - inset);
-  context.lineTo(inset, SIZE - inset);
-  context.closePath();
-}
-
-function fillTriangle(context, ink, inset) {
-  context.fillStyle = ink;
-  traceTriangle(context, inset);
-  context.fill();
-}
-
-function strokeTriangle(context, ink, lineWidth, inset) {
-  context.strokeStyle = ink;
-  context.lineWidth = lineWidth;
-  traceTriangle(context, inset);
-  context.stroke();
-}
+// 平时整顶帽子是玩家的颜色；动作键还不能用的时候只留下描边；吸满气的时候里面是最亮的颜色
+const createHat = (drawHat, ink, brightInk) => ({
+  normal: (context, inks) => drawHat(context, inks[ink], inks[ink]),
+  cooling: (context, inks) => drawHat(context, inks[ink], inks.night),
+  full: (context, inks) => drawHat(context, inks[ink], inks[brightInk]),
+});
 
 const nothing = () => {};
 
@@ -50,74 +53,45 @@ export const plain = {
     slate: '#262b3a',
     grey: '#9aa0b4',
     cream: '#f4f1de',
-    yellow: '#ffd166',
-    paleYellow: '#fff3b0',
-    green: '#8ac926',
-    paleGreen: '#e3f9b8',
+    red: '#ff4d4d',
+    yellow: '#ffd21f',
+    white: '#ffffff',
+    pink: '#ffc2c7',
+    purple: '#9a4dff',
+    green: '#3fae2a',
+    paleGreen: '#b9f27c',
     blue: '#7bdff2',
-    violet: '#9b5de5',
-    red: '#ef476f',
     black: '#000000',
   },
 
   roles: {
     ground: 'night',
     edge: 'night',
-    mote: 'blue',
-    shade: 'violet',
-    shadeEye: 'night',
-    spark: 'paleYellow',
-    heart: 'red',
+    face: 'pink',
+    purple: 'purple',
+    line: 'night',
+    body: 'cream',
+    germ: 'green',
+    cloud: 'paleGreen',
+    shield: 'white',
+    spark: 'paleGreen',
     control: 'cream',
-    flash: 'red',
+    flash: 'slate',
   },
 
   texts: {
-    title: { ink: 'yellow' },
+    title: { ink: 'paleGreen' },
     main: { ink: 'cream' },
     quiet: { ink: 'grey' },
-    gain: { ink: 'yellow', plate: 'night' },
-    loss: { ink: 'red', plate: 'night' },
-    chosen: { ink: 'night', plate: 'yellow' },
+    gain: { ink: 'blue', plate: 'night' },
+    loss: { ink: 'paleGreen', plate: 'night' },
+    chosen: { ink: 'night', plate: 'paleGreen' },
     other: { ink: 'cream', plate: 'slate' },
   },
 
-  figure: { width: SIZE, height: SIZE, centre: { x: CENTRE, y: CENTRE } },
+  figure: { width: WIDTH, height: HEIGHT, centre: { x: CENTRE, y: HEIGHT } },
 
-  // normal 平时；cooling 是 dash 还不能用的时候，里面是背景的颜色，只留下描边；
-  // dash 在玩家要求减少动态效果时代替放大：尺寸不变，核心更大，外面多一圈描边
-  players: [
-    {
-      normal(context, inks) {
-        fillCircle(context, inks.yellow, CENTRE);
-        fillCircle(context, inks.paleYellow, CENTRE * 0.45);
-      },
-      cooling(context, inks) {
-        fillCircle(context, inks.night, CENTRE);
-        strokeCircle(context, inks.yellow, 4);
-      },
-      dash(context, inks) {
-        fillCircle(context, inks.yellow, CENTRE);
-        fillCircle(context, inks.paleYellow, CENTRE * 0.75);
-        strokeCircle(context, inks.cream, 3);
-      },
-    },
-    {
-      normal(context, inks) {
-        fillTriangle(context, inks.green, 0);
-        fillTriangle(context, inks.paleGreen, 11);
-      },
-      cooling(context, inks) {
-        fillTriangle(context, inks.night, 0);
-        strokeTriangle(context, inks.green, 4, 3);
-      },
-      dash(context, inks) {
-        fillTriangle(context, inks.green, 0);
-        fillTriangle(context, inks.paleGreen, 6);
-        strokeTriangle(context, inks.cream, 3, 1.5);
-      },
-    },
-  ],
+  players: [createHat(drawBobbleHat, 'red', 'white'), createHat(drawPointedHat, 'yellow', 'white')],
 
   // 背景只有 ground 的颜色；暂停画面盖住正在进行的一局
   grounds: {

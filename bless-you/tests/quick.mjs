@@ -1,6 +1,6 @@
 // 快速检查（先运行 npm run build）：从 file:// 地址打开 dist/index.html，两个 bot 用真实的按键玩完一局，时间由检查一步一步推进。
 // 通过说明：一局能够开始、暂停、继续、结束并重新开始，每个玩家的按键同时起作用，途中没有任何错误。
-// 用法：node tests/quick.mjs [seed ...]，没有写 seed 时用 1。同一个 seed 每次都得到同样的得分。
+// 用法：node tests/quick.mjs [seed ...]，没有写 seed 时用 1。同一个 seed 每次都得到同样的一局。
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { TUNING } from '../src/tuning.js';
@@ -11,6 +11,9 @@ import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, createKeyHolder, isSceneActiv
 const startedAt = performance.now();
 const seeds = process.argv.length > 2 ? process.argv.slice(2) : ['1'];
 const playerIndexes = CHECKED_KEYS.map((keys, index) => index);
+
+// 一局结束时两个玩家的 germ 的总数：开始的数量，加上时钟走完之前每一次增加
+const GERMS_AT_END = CHECKED_KEYS.length * (TUNING.germs.start + Math.ceil(TUNING.roundSeconds / TUNING.germs.growSeconds) - 1);
 
 // 全部玩家在同一步里按动作键的次数
 const ACTS_TOGETHER = 5;
@@ -50,11 +53,11 @@ async function checkRound(browser, seed) {
   }
   await hold(new Set());
 
-  // 全部玩家在同一步里按自己的动作键。返回这之后每个玩家的动作次数
+  // 全部玩家在同一步里按下并放开自己的动作键：第一步开始吸气，第二步打喷嚏。返回这之后每个玩家打过的喷嚏
   const actTogether = async () => {
     await page.waitForTimeout(SOUND_END_MILLISECONDS);
     await pressTogether(page, CHECKED_KEYS.map((keys) => keys.act));
-    await step();
+    await step(2);
     return (await readRound(page)).players.map((player) => player.actCount);
   };
 
@@ -75,17 +78,20 @@ async function checkRound(browser, seed) {
   await step(6);
   assert.ok((await readRound(page)).secondsLeft < paused.secondsLeft, 'the round clock goes on after the pause');
 
-  await playToEnd(page, step);
-  const scores = (await readResult(page)).players.map((player) => player.score);
-  for (const index of playerIndexes) assert.ok(scores[index] > 0, `player ${index + 1} scores (${scores.join(' and ')})`);
+  // germ 只换主人，或者在时钟的每一次增加里长出来，所以两个玩家的总数总是一样
+  await playToEnd(page, step, { seed: Number(seed) });
+  const { players, winner } = await readResult(page);
+  const germCounts = players.map(({ germs }) => germs);
+  assert.equal(germCounts.reduce((sum, count) => sum + count, 0), GERMS_AT_END, `the germs of both players together (${germCounts.join(' and ')})`);
+  for (const index of playerIndexes) assert.ok(players[index].fullHits > 0, `player ${index + 1} lands a full sneeze (${players[index].fullHits})`);
 
-  // 结算画面停留之后，一次新的按下开始下一局，得分从 0 开始
+  // 结算画面停留之后，一次新的按下开始下一局，每个玩家的 germ 回到开始的数量
   await step(Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60));
   assert.ok(await isSceneActive(page, 'over'), 'the result screen stays until a new press');
   await page.keyboard.press(CHECKED_KEYS.at(-1).act);
   await waitForScene('play');
   await stepUntil('the next round runs', 1, (seconds) => window.describeRound().secondsLeft < seconds, TUNING.roundSeconds);
-  assert.deepEqual((await readRound(page)).players.map((player) => player.score), scores.map(() => 0), 'the next round starts with no score');
+  assert.deepEqual((await readRound(page)).players.map((player) => player.germs), playerIndexes.map(() => TUNING.germs.start), 'the next round starts with the germs of the start');
 
   // 玩家在结算画面上一前一后地按下时，后一次按下已经属于新的一局，它不会变成动作；这段时间过去之后，按下有作用
   if (OPENING_SECONDS > 0) {
@@ -94,14 +100,15 @@ async function checkRound(browser, seed) {
     assert.deepEqual(await actTogether(), playerIndexes.map(() => 1), 'every player acts once the opening of the next round is over');
   }
   await page.close();
-  return scores;
+  return { germCounts, winner, fullHits: players.map(({ fullHits }) => fullHits) };
 }
 
 const browser = await chromium.launch();
 try {
   for (const seed of seeds) {
-    const scores = await checkRound(browser, seed);
-    console.log(`ok   seed ${seed}: a round with ${CHECKED_MODE} from start to restart, scores ${scores.join('/')}`);
+    const { germCounts, winner, fullHits } = await checkRound(browser, seed);
+    const verdict = winner === null ? 'a draw' : `player ${winner + 1} wins`;
+    console.log(`ok   seed ${seed}: a round with ${CHECKED_MODE} from start to restart, germs ${germCounts.join('/')}, full hits ${fullHits.join('/')}, ${verdict}`);
   }
   console.log(`quick check passed in ${((performance.now() - startedAt) / 1000).toFixed(1)} s after the build`);
 } finally {

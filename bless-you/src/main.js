@@ -11,7 +11,7 @@ import { startSessionLog } from './session-log.js';
 import { startAudio } from './sounds.js';
 import { TUNING } from './tuning.js';
 
-// URL 开关：?lang=en|ja|zh-Hans 指定语言，?seed=7 让随机序列可以重现，?debug 显示 physics body，
+// URL 开关：?lang=en|ja|zh-Hans 指定语言，?seed=7 让随机序列可以重现，
 // ?look=<id> 换一个 look（由 art.js 读取）
 const params = new URLSearchParams(window.location.search);
 
@@ -37,11 +37,10 @@ const game = new Phaser.Game({
   autoFocus: false,
   seed: [params.get('seed') ?? String(Date.now())],
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  physics: { default: 'arcade', arcade: { debug: params.has('debug') } },
   // preventDefaultDown 为 false：canvas 上的 mousedown 保留浏览器的默认行为。
   // 游戏嵌入别的页面的 frame 时，玩家的第一次点击让这个 frame 获得键盘焦点。
   // 拖动鼠标时页面文字保持未选中，由 index.html 里的 user-select: none 负责
-  // activePointers 为 4：两个玩家时每人在自己的半边最多用两根手指（转向与 dash）
+  // activePointers 为 4：两个玩家时每人在自己的半边最多用两根手指（转向与喷嚏）
   input: { gamepad: true, activePointers: 4, mouse: { preventDefaultDown: false } },
   // 声音全部由 Tone.js 负责（见 sounds.js），Phaser 自带的 sound manager 不启动
   audio: { noAudio: true },

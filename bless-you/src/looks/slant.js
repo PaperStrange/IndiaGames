@@ -6,19 +6,18 @@
 // 文字都有自己的底板，白色的底板没有边，看得清的是它上面的黑字。
 // 观众要读的文字与生命值只用黑色与白色：投影出来的黄色不容易看清（docs/knowledge/art-direction.md 的 A-31）。
 // 操作说明是给两个玩家读的，它们留在黄色上。
-// 场地上的小对象是黑色的，它们的 edge 是白色，经过黑色的长板时靠这一圈看出来。
+// 场地上的图形都带黑边。红色与黄色各属于一个玩家的帽子。
 import { prefersReducedMotion } from '../motion.js';
 
-const SIZE = 100;
+const SIZE = 64;
 const CENTRE = SIZE / 2;
-const DISC_RADIUS = 38;
-const DIAMOND_HALF_WIDTH = 23;
-const DIAMOND_HALF_HEIGHT = 49;
+const DISC_RADIUS = 25;
+const DIAMOND_HALF_WIDTH = 17;
+const DIAMOND_HALF_HEIGHT = 31;
 
 // 每个玩家的长板。side 是它伸向的一侧：-1 是左边，1 是右边。angle 是弧度。
 // layers 从外到内排列：inset 是这一层的长边向里缩进的 world 像素，start 是它从离尖端多远的地方开始。
-// 玩家 2 的白色从 START_OF_WHITE 开始，所以两个玩家身后的尖端都是黑色：失去一条生命之后，starter 把玩家画成半透明，
-// 图形里的黑色在黑色的尖端上仍然是黑色
+// 玩家 2 的白色从 START_OF_WHITE 开始，所以两个玩家身后的尖端都是黑色
 const START_OF_WHITE = 30;
 const SLABS = [
   {
@@ -126,22 +125,28 @@ function addBurst(scene, inks) {
 export const slant = {
   id: 'slant',
 
-  // amber 只比 yellow 暗一点：失去一条生命之后，starter 把玩家画成半透明，
-  // 站在条纹边上的玩家，他的黑色混合了 yellow，与 amber 的对比度仍然有 3
+  // amber 只比 yellow 暗一点，场地上的图形站在条纹上也看得清
   inks: {
     yellow: '#ffd21a',
     amber: '#f8c60f',
     black: '#0c0c0c',
     white: '#ffffff',
+    red: '#e3202b',
+    pink: '#ffc2c7',
+    purple: '#7a1fd0',
+    green: '#1d7f1d',
   },
 
   roles: {
     ground: 'yellow',
-    mote: 'black',
-    shade: 'black',
-    shadeEye: 'yellow',
+    face: 'pink',
+    purple: 'purple',
+    line: 'black',
+    body: 'white',
+    germ: 'green',
+    cloud: 'green',
+    shield: 'black',
     spark: 'black',
-    heart: 'white',
     control: 'black',
     edge: 'white',
     flash: 'white',
@@ -159,46 +164,41 @@ export const slant = {
     other: { ink: 'black', plate: 'white', fontStyle: 'italic bold', angle: 1.5 },
   },
 
-  figure: { width: SIZE, height: SIZE, centre: { x: CENTRE, y: CENTRE } },
+  figure: { width: SIZE, height: SIZE, centre: { x: CENTRE, y: SIZE - 6 } },
 
-  // 玩家 1 是圆形，玩家 2 是高的菱形。最外一圈是黑色，它的里面是白色，所以在黄色、黑色与白色上都看得出边缘。
-  // cooling 的里面是背景的黄色，只留下描边；dash 的白色更宽，核心更大
+  // Red 的帽子是红色的圆形，Yellow 的帽子是黄色的高菱形，最外一圈都是黑色，所以在黄色与白色上都看得出边缘。
+  // cooling 的里面是黑色，只留下一圈玩家的颜色；full 的里面是白色
   players: [
     {
       normal(context, inks) {
         fillDisc(context, inks.black, DISC_RADIUS);
-        fillDisc(context, inks.white, DISC_RADIUS - 3);
-        fillDisc(context, inks.black, DISC_RADIUS - 10);
-        fillDisc(context, inks.yellow, 11);
+        fillDisc(context, inks.red, DISC_RADIUS - 4);
       },
       cooling(context, inks) {
         fillDisc(context, inks.black, DISC_RADIUS);
-        fillDisc(context, inks.white, DISC_RADIUS - 3);
-        fillDisc(context, inks.black, DISC_RADIUS - 8);
-        fillDisc(context, inks.yellow, DISC_RADIUS - 14);
+        fillDisc(context, inks.red, DISC_RADIUS - 4);
+        fillDisc(context, inks.black, DISC_RADIUS - 9);
       },
-      dash(context, inks) {
+      full(context, inks) {
         fillDisc(context, inks.black, DISC_RADIUS);
-        fillDisc(context, inks.white, DISC_RADIUS - 3);
-        fillDisc(context, inks.black, DISC_RADIUS - 17);
-        fillDisc(context, inks.yellow, 16);
+        fillDisc(context, inks.red, DISC_RADIUS - 4);
+        fillDisc(context, inks.white, DISC_RADIUS - 10);
       },
     },
     {
       normal(context, inks) {
         fillDiamond(context, inks.black, 1);
-        fillDiamond(context, inks.white, 0.72);
-        fillDiamond(context, inks.black, 0.3);
+        fillDiamond(context, inks.yellow, 0.72);
       },
       cooling(context, inks) {
         fillDiamond(context, inks.black, 1);
-        fillDiamond(context, inks.yellow, 0.66);
+        fillDiamond(context, inks.yellow, 0.72);
+        fillDiamond(context, inks.black, 0.42);
       },
-      dash(context, inks) {
+      full(context, inks) {
         fillDiamond(context, inks.black, 1);
-        fillDiamond(context, inks.white, 0.78);
-        fillDiamond(context, inks.black, 0.5);
-        fillDiamond(context, inks.yellow, 0.3);
+        fillDiamond(context, inks.yellow, 0.78);
+        fillDiamond(context, inks.white, 0.5);
       },
     },
   ],
@@ -221,10 +221,10 @@ export const slant = {
       drawStripes(scene.add.graphics(), inks);
       const slabs = SLABS.map((slab) => addSlab(scene, inks, slab).setVisible(false));
       const burst = addBurst(scene, inks).setVisible(false);
-      // 分数与生命值身后的两块黑板
+      // germ 的数量身后的两块黑板
       const boards = scene.add.graphics();
-      fillShape(boards, inks.black, [[0, 0], [420, 0], [392, 150], [0, 168]]);
-      fillShape(boards, inks.black, [[806, 0], [1092, 0], [1092, 164], [832, 150]]);
+      fillShape(boards, inks.black, [[0, 0], [420, 0], [405, 72], [0, 82]]);
+      fillShape(boards, inks.black, [[806, 0], [1092, 0], [1092, 82], [821, 72]]);
       drawControlCorner(boards, inks);
 
       return ({ players, secondsLeft, reducedMotion }) => {

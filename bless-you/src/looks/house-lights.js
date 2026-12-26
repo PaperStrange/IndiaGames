@@ -17,23 +17,21 @@ const TILE_PATTERNS = [
   ['.......', '..###..', '.#...#.', '#.....#', '#....##', '.#####.', '.......'],
   ['#.....#', '.......', '...#...', '..#.#..', '...#...', '.......', '#.....#'],
 ];
-const TILE_INKS = ['grey', 'coral', 'mint', 'cream'];
+const TILE_INKS = ['grey', 'red', 'yellow', 'cream'];
 
-// 玩家 1 是一只手摇铃，玩家 2 是一把伞。'#' 是玩家自己的颜色，'*' 总是奶油色。
-// 失去一条生命之后，starter 把玩家画成半透明，房间里有光照在画面上的时候，珊瑚色与背景的对比度低于 3，
-// 铃的边沿、铃锤与身上的一道反光因此是奶油色。画面的下边缘遮住铃锤与边沿的时候，反光还在画面里
-const BELL = ['...###...', '..#####..', '.#*#####.', '.#*#####.', '.#*#####.', '#########', '*********', '...***...', '....*....'];
-const UMBRELLA = ['....#....', '..#####..', '.#######.', '#########', '#.#.#.#.#', '....#....', '....#....', '..#.#....', '...##....'];
-const FIGURE_SIZE = PIXEL * 9;
+// Red 的帽子是带圆球的宽帽子，Yellow 的帽子是高的尖帽子。'#' 是玩家自己的颜色，'*' 总是奶油色
+const BOBBLE_HAT = ['.........', '.........', '...***...', '...***...', '..#####..', '.#######.', '.#######.', '#########', '*********'];
+const POINTED_HAT = ['....#....', '....#....', '...###...', '...###...', '...###...', '..#####..', '..#####..', '..#####..', '..*****..'];
+const HAT_PIXEL = 6;
+const HAT_SIZE = HAT_PIXEL * 9;
 
 // 每个玩家点亮的格子的 ink，以及他走几步能到的格子算作“下一步”
-const PLAYER_INKS = ['coral', 'mint'];
+const PLAYER_INKS = ['red', 'yellow'];
 const REACH_STEPS = 2;
 // 玩家与场地上的其他对象总是站在黑暗里：图形碰到的格子熄灭，所以亮着的方块不会贴着图形。
-// 三个数值都是从中心到边缘的 world 像素。FIGURE_HALF_SIZE 容得下 dash 时放大 1.25 倍的图形，
-// THING_HALF_SIZE 容得下 TUNING.shade.radius 再加上它的 edge
+// 三个数值都是从中心到边缘的 world 像素。FIGURE_HALF_SIZE 容得下保护的圆环
 const TILE_HALF_SIZE = PIXEL * 3.5;
-const FIGURE_HALF_SIZE = (FIGURE_SIZE / 2) * 1.25;
+const FIGURE_HALF_SIZE = 74;
 const THING_HALF_SIZE = 22;
 
 // 两个玩家的距离小于 MEET_NEAR（world 像素）时全部的灯打开，大于 MEET_FAR 时才关上。
@@ -76,15 +74,15 @@ function drawFigure(context, inks, rows, edgeInk, innerInk) {
       isFilled(rows, column - 1, row) && isFilled(rows, column + 1, row) && isFilled(rows, column, row - 1) && isFilled(rows, column, row + 1);
     const ownInk = isInner ? innerInk : edgeInk;
     context.fillStyle = inks[rows[row][column] === '*' ? 'cream' : ownInk];
-    context.fillRect(column * PIXEL, row * PIXEL, PIXEL, PIXEL);
+    context.fillRect(column * HAT_PIXEL, row * HAT_PIXEL, HAT_PIXEL, HAT_PIXEL);
   });
 }
 
-// cooling 的里面是背景的颜色，只留下轮廓与奶油色的方块；dash 的里面是最亮的颜色
+// cooling 的里面是背景的颜色，只留下轮廓与奶油色的方块；full 的里面是最亮的颜色
 const createPlayer = (rows, ink) => ({
   normal: (context, inks) => drawFigure(context, inks, rows, ink, ink),
   cooling: (context, inks) => drawFigure(context, inks, rows, ink, 'navy'),
-  dash: (context, inks) => drawFigure(context, inks, rows, ink, 'cream'),
+  full: (context, inks) => drawFigure(context, inks, rows, ink, 'cream'),
 });
 
 // ---- 背景，由 Phaser 的对象组成 ----
@@ -207,25 +205,32 @@ export const houseLights = {
   // 画面投影在有光的房间里时对比度变低：杂散光是白色亮度的 10% 时，这一对颜色仍然有 4.57
   inks: {
     navy: '#101a3a',
-    coral: '#ff7a59',
-    mint: '#b9f5dc',
+    red: '#ff5247',
+    yellow: '#ffd21f',
     cream: '#fff0c2',
     grey: '#424b72',
+    pink: '#ffc2c7',
+    purple: '#a566ff',
+    green: '#2f8f3a',
+    paleGreen: '#b9f27c',
   },
 
   roles: {
     ground: 'navy',
-    mote: 'cream',
-    shade: 'cream',
-    shadeEye: 'navy',
+    face: 'pink',
+    purple: 'purple',
+    line: 'navy',
+    body: 'cream',
+    germ: 'green',
+    cloud: 'paleGreen',
+    shield: 'cream',
     spark: 'cream',
-    heart: 'cream',
     control: 'cream',
     edge: 'navy',
     flash: 'grey',
   },
 
-  // 珊瑚色与薄荷色属于两个玩家，所以每个数字都是奶油色；失去的部分用反过来的颜色
+  // 红色与黄色属于两个玩家，所以每个数字都是奶油色；得到的 germ 用反过来的颜色
   texts: {
     title: { ink: 'cream', fontStyle: 'bold' },
     main: { ink: 'cream', fontStyle: 'bold' },
@@ -236,9 +241,9 @@ export const houseLights = {
     other: { ink: 'cream', plate: 'grey', fontStyle: 'bold' },
   },
 
-  figure: { width: FIGURE_SIZE, height: FIGURE_SIZE, centre: { x: FIGURE_SIZE / 2, y: FIGURE_SIZE / 2 } },
+  figure: { width: HAT_SIZE, height: HAT_SIZE, centre: { x: HAT_SIZE / 2, y: HAT_SIZE } },
 
-  players: [createPlayer(BELL, PLAYER_INKS[0]), createPlayer(UMBRELLA, PLAYER_INKS[1])],
+  players: [createPlayer(BOBBLE_HAT, PLAYER_INKS[0]), createPlayer(POINTED_HAT, PLAYER_INKS[1])],
 
   grounds: {
     // 玩家要求减少动态效果时，两个玩家的灯停在自己那一侧
@@ -268,8 +273,7 @@ export const houseLights = {
 
       return ({ players, things, secondsLeft, reducedMotion }) => {
         const seats = players.flatMap((player, index) => (player.isIn ? [{ index, cell: cellOf(player) }] : []));
-        // 这里得到的是上一帧画出来的位置，玩家在这一帧还会再移动一次，dash 时一次有 20 像素。
-        // 所以这个位置与照原来的速度再走一帧的位置都要站在黑暗里
+        // 这个位置与照原来的速度再走一帧的位置都要站在黑暗里
         const darkPlaces = players.flatMap(({ x, y, isIn }, index) => {
           const last = lastPlayers[index] ?? { x, y };
           return isIn ? [{ x, y }, { x: 2 * x - last.x, y: 2 * y - last.y }] : [];

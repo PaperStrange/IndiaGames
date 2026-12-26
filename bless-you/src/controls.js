@@ -36,32 +36,59 @@ export function onKeyPress(scene, keyName, action) {
 // 玩家 1 的左手放在 W A S D 上，拇指按空格键；玩家 2 的右手放在方向键上，按 Enter 键。
 // 两组按键没有共用的键，也不用修饰键（Shift、Ctrl、Alt、Meta）与浏览器自己使用的键
 export const DUO_KEYS = [
-  { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', dash: 'Space' },
-  { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight', dash: 'Enter' },
+  { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', sneeze: 'Space' },
+  { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight', sneeze: 'Enter' },
 ];
 
 // 每个键属于哪个玩家，session log 用它读懂一次游玩：KEY_OWNERS[一局的玩家人数][玩家编号] 是 { steer: [code], act: [code] }
-const ownKeys = ({ up, left, down, right, dash }) => ({ steer: [up, left, down, right], act: [dash] });
 export const KEY_OWNERS = {
-  1: [{ steer: DUO_KEYS.flatMap((keys) => ownKeys(keys).steer), act: ['Space'] }],
-  2: DUO_KEYS.map(ownKeys),
+  2: DUO_KEYS.map(({ up, left, down, right, sneeze }) => ({ steer: [up, left, down, right], act: [sneeze] })),
 };
 
-// 每个动作的控件显示给玩家的名称，值是 locales.js 里的 key。KEY_LABELS 的第一层是一局的玩家人数，第二层是玩家编号
-const KEY_LABELS = {
-  1: [{ steer: 'keysSteerSolo', dash: 'keySpace' }],
-  2: [
-    { steer: 'keysSteerPlayerOne', dash: 'keySpace' },
-    { steer: 'keysSteerPlayerTwo', dash: 'keyEnter' },
-  ],
-};
-const TOUCH_LABELS = { steer: 'fingerSteer', dash: 'fingerDash' };
-const PAD_LABELS = { steer: 'padSteer', dash: 'padDash' };
+// 每个动作的控件显示给玩家的名称，值是 locales.js 里的 key，按玩家编号排列
+const KEY_LABELS = [
+  { steer: 'keysSteerPlayerOne', sneeze: 'keySpace' },
+  { steer: 'keysSteerPlayerTwo', sneeze: 'keyEnter' },
+];
+const TOUCH_LABELS = { steer: 'fingerSteer', sneeze: 'fingerSneeze' };
+const PAD_LABELS = { steer: 'padSteer', sneeze: 'padSneeze' };
 
 // inputs[index] 是玩家 index 按下开始时使用的输入方式：'keys'（键盘或鼠标）、'touch' 或 'pad'。
-// 返回每个玩家的 { steer, dash }
+// 返回每个玩家的 { steer, sneeze }
 export function controlLabelKeys(inputs) {
-  return inputs.map((input, index) => ({ keys: KEY_LABELS[inputs.length][index], touch: TOUCH_LABELS, pad: PAD_LABELS })[input]);
+  return inputs.map((input, index) => ({ keys: KEY_LABELS[index], touch: TOUCH_LABELS, pad: PAD_LABELS })[input]);
+}
+
+// 每个玩家的动作键：按住吸气，放开打喷嚏。按住它的可以是一个键、一根手指或 gamepad 的按钮，source 是其中的一个。
+// 从第一个 source 按下，到最后一个 source 放开，算作按住一次。
+// takeInput(index) 返回 { held, pressed, released }，说明见 rules.js 的 advanceRound；pressed 与 released 读过一次之后重新开始记录。
+// 这个 scene 暂停或者页面失去焦点的时候，全部 source 都算作放开
+export function trackSneezeHolds(scene, playerCount) {
+  const holds = Array.from({ length: playerCount }, () => ({ sources: new Set(), pressed: false, released: false }));
+  const press = (index, source) => {
+    const hold = holds[index];
+    if (hold.sources.size === 0) hold.pressed = true;
+    hold.sources.add(source);
+  };
+  const release = (index, source) => {
+    const hold = holds[index];
+    if (hold.sources.delete(source) && hold.sources.size === 0) hold.released = true;
+  };
+  const releaseAll = () => {
+    for (const [index, { sources }] of holds.entries()) for (const source of [...sources]) release(index, source);
+  };
+  scene.game.events.on(Phaser.Core.Events.BLUR, releaseAll);
+  scene.events.on(Phaser.Scenes.Events.PAUSE, releaseAll);
+  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+    scene.game.events.off(Phaser.Core.Events.BLUR, releaseAll);
+    scene.events.off(Phaser.Scenes.Events.PAUSE, releaseAll);
+  });
+  const takeInput = (index) => {
+    const { sources, pressed, released } = holds[index];
+    Object.assign(holds[index], { pressed: false, released: false });
+    return { held: sources.size > 0, pressed, released };
+  };
+  return { press, release, takeInput };
 }
 
 // 按键盘上的物理位置（KeyboardEvent.code，例如 'KeyW'、'ArrowLeft'）读取按键，AZERTY 与 JIS 键盘上按键的位置保持不变。
@@ -79,6 +106,19 @@ export function trackHeldCodes(scene) {
   return held;
 }
 
+// 玩家 index 按住的方向键合成的方向。heldCodes 是 trackHeldCodes 的返回值
+export function readDirectionKeys(heldCodes, index) {
+  const { up, left, down, right } = DUO_KEYS[index];
+  const held = (code) => (heldCodes.has(code) ? 1 : 0);
+  return new Phaser.Math.Vector2(held(right) - held(left), held(down) - held(up));
+}
+
+// 玩家 index 的 gamepad 的左摇杆，没有 gamepad 或者摇杆在中间时长度是 0
+export function readStick(scene, index) {
+  const pad = scene.input.gamepad.getPad(index);
+  return pad && pad.leftStick.length() > TUNING.input.stickDeadZone ? pad.leftStick : Phaser.Math.Vector2.ZERO;
+}
+
 // 两个玩家时，画面的左半边属于玩家 1，右半边属于玩家 2。返回这个 pointer 所在一侧的玩家编号
 export function sideOfPointer(pointer) {
   return pointer.worldX < TUNING.view.width / 2 ? 0 : 1;
@@ -90,6 +130,13 @@ export function onCodePress(scene, code, action) {
     if (event.code !== code) return;
     event.stopPropagation();
     if (!event.repeat) action(event);
+  });
+}
+
+// 按物理位置 code 指定的键放开时，action 执行
+export function onCodeRelease(scene, code, action) {
+  scene.input.keyboard.on('keyup', (event) => {
+    if (event.code === code) action(event);
   });
 }
 
@@ -139,7 +186,7 @@ const VOLUME_KEYS = { Minus: -1, Equal: 1 };
 const VOLUME_TEXT_POSITION = { x: TUNING.view.width, y: cornerY + SIZES.touchTarget / 2 + 4 };
 
 // 这一行画在调用之前创建的对象上面，之后创建的对象下面：play scene 在背景之后、场地上的图形之前调用它，
-// 所以它从不遮住玩家、mote 与 shade；其他 scene 最后调用它
+// 所以它从不遮住玩家；其他 scene 最后调用它
 export function addVolumeKeys(scene) {
   const { x, y } = VOLUME_TEXT_POSITION;
   const text = addText(scene, x, y, '', SIZES.smallestText, 'other').setOrigin(1, 0).setVisible(false);

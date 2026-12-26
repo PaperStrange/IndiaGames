@@ -1,144 +1,130 @@
 // 全部浏览器检查通过这个文件认识游戏：每个玩家的按键、动作的名称、texture、一局的样子、代替玩家操作的 bot。
-// 换成新游戏时改写这个文件；其他检查只使用这里的名称。新游戏没有的内容（例如出局、被拒绝的动作），在 browser.mjs 里删去它的那一段检查。
-import { collectMotes, huntShades, walkIntoShades } from '../src/bots.js';
+// 换成新游戏时改写这个文件；其他检查只使用这里的名称。
+import { createBot, PLANS } from '../src/bots.js';
 import { TUNING } from '../src/tuning.js';
 
-const WASD_KEYS = { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD' };
-const ARROW_KEYS = { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight' };
-
-// 每个 mode 里每个玩家的按键（KeyboardEvent.code），按玩家编号排列。act 是动作键，在这个游戏里是 dash
+// 每个 mode 里每个玩家的按键（KeyboardEvent.code），按玩家编号排列。act 是动作键：按住吸气，放开打喷嚏。
+// 一次动作是按下再放开
 export const PLAYER_KEYS = {
-  solo: [{ ...ARROW_KEYS, act: 'Space' }],
   duo: [
-    { ...WASD_KEYS, act: 'Space' },
-    { ...ARROW_KEYS, act: 'Enter' },
+    { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', act: 'Space' },
+    { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight', act: 'Enter' },
   ],
 };
 
-// 检查的输出里使用的名称：动作（玩家 to dash，一个玩家 dashes），以及玩家走到上面就得分的对象
-export const ACT = 'dash';
-export const ACTS = 'dashes';
-export const GOAL = 'mote';
+// 检查的输出里使用的动作名称：玩家 to sneeze，一个玩家 sneezes
+export const ACT = 'sneeze';
+export const ACTS = 'sneezes';
 
-// 一次动作开始之后，这么多秒的游戏时间里不能再动作
-export const ACT_COOLDOWN_SECONDS = TUNING.dash.cooldownSeconds;
+// 一次动作结束之后，这么多秒的游戏时间里不能再动作
+export const ACT_COOLDOWN_SECONDS = TUNING.sneeze.restSeconds;
 
-// 一局开始之后，这么多秒的游戏时间里动作键还没有作用。动作键一开始就有作用的游戏写 0
+// 一局开始之后，这么多秒的游戏时间里动作键还没有作用
 export const OPENING_SECONDS = TUNING.opening.safeSeconds;
 
-// 一局开始之后，最多这么多秒的游戏时间里出现结算画面：一局的时钟，再加上结束时的停顿。时钟走完之后还有别的内容的游戏把它也算进来
+// 一局开始之后，最多这么多秒的游戏时间里出现结算画面：一局的时钟，再加上结束时的停顿
 export const LONGEST_ROUND_SECONDS = TUNING.roundSeconds + 1;
 
 // 一局能够结束的全部原因，也是结算画面的标题在 locales.js 里的 key
-export const END_REASONS = ['timeUp', 'caught'];
+export const END_REASONS = ['timeUp'];
 
-// 每个玩家平时、动作还不能用（一局刚刚开始时与冷却中）与减少动态效果时动作中的 texture，按玩家编号排列
+// 每个玩家的帽子平时、动作键还不能用（一局刚刚开始时与打过喷嚏之后）与吸满气时的 texture，按玩家编号排列
 export const PLAYER_TEXTURES = [
-  { usual: 'player', cooling: 'player-cooling', acting: 'player-dash' },
-  { usual: 'player-two', cooling: 'player-two-cooling', acting: 'player-two-dash' },
+  { usual: 'player', cooling: 'player-cooling', acting: 'player-full' },
+  { usual: 'player-two', cooling: 'player-two-cooling', acting: 'player-two-full' },
 ];
 
-// 画在玩家上面的标记的 texture，没有标记的游戏写 []。动作还不能用的时候按下动作键，被拒绝的标记显示出来
+// 画在玩家上面的标记的 texture。动作还不能用的时候按下动作键，被拒绝的标记显示出来
 export const MARK_TEXTURES = ['refused'];
 
-// 场地上其余图形的 texture。FIELD_TEXTURES 是玩家什么也不做时也会出现的图形，burst 只在一个事件之后短暂出现
-export const FIELD_TEXTURES = ['mote', 'shade'];
-export const THING_TEXTURES = [...FIELD_TEXTURES, 'burst'];
+// 场地上其余图形的 texture。FIELD_TEXTURES 是玩家什么也不做时也会出现的图形；
+// 头的颜色随着吸气改变，圆环是保护，cloud 是喷嚏，burst 只在一个事件之后短暂出现
+export const FIELD_TEXTURES = ['body', 'head-0', 'nose', 'germ'];
+export const THING_TEXTURES = [...FIELD_TEXTURES, 'head-1', 'head-2', 'head-3', 'head-4', 'head-5', 'head-full', 'shield', 'cloud', 'burst'];
 
-// 停在画面上的图标的 texture：生命值、静音控件的两个状态、结算画面停留时间里的圆点。两个玩家时，每个玩家平时的 texture 也是图标
-export const SIGN_TEXTURES = ['heart', 'sound-on', 'sound-off', 'wait-dot'];
+// 停在画面上的图标的 texture：静音控件的两个状态、结算画面停留时间里的圆点。每个玩家平时的帽子也是图标
+export const SIGN_TEXTURES = ['sound-on', 'sound-off', 'wait-dot'];
 
 // 画面上写的控件名称，值是 locales.js 里的 key。
 // ACT_KEY_NAMES 是两个玩家各自的动作键。LESSON_CONTROLS 是教学里的控件：keys 按一局的玩家人数与玩家编号排列，每一项的 key 是 LESSONS 里的 control
 export const ACT_KEY_NAMES = ['keySpace', 'keyEnter'];
 export const LESSON_CONTROLS = {
   keys: {
-    1: [{ steer: 'keysSteerSolo', dash: ACT_KEY_NAMES[0] }],
     2: [
-      { steer: 'keysSteerPlayerOne', dash: ACT_KEY_NAMES[0] },
-      { steer: 'keysSteerPlayerTwo', dash: ACT_KEY_NAMES[1] },
+      { steer: 'keysSteerPlayerOne', sneeze: ACT_KEY_NAMES[0] },
+      { steer: 'keysSteerPlayerTwo', sneeze: ACT_KEY_NAMES[1] },
     ],
   },
-  touch: { steer: 'fingerSteer', dash: 'fingerDash' },
+  touch: { steer: 'fingerSteer', sneeze: 'fingerSneeze' },
 };
 
-// 代替每个玩家操作的 bot，按玩家编号排列。每个 bot 是 (round, index) => { x, y, act }，说明见 src/bots.js。
-// COLLECTING_BOT 让玩家得分，LOSING_BOT 让玩家出局
-export const BOTS = [collectMotes, huntShades];
-export const COLLECTING_BOT = collectMotes;
-export const LOSING_BOT = walkIntoShades;
+// 代替两个玩家操作的 bot，说明见 src/bots.js。bot 记住对手过去的样子，所以每一局都用这个函数得到新的 bot，按玩家编号排列。
+// 玩家 1 使用 act 这种打法，玩家 2 使用 walkIn
+export const createBots = (seed) => [createBot(PLANS.act, seed * 2), createBot(PLANS.walkIn, seed * 2 + 1)];
 
 // src/sounds.js 里 SOUNDS 的名称。LOUD_SOUNDS 必须明显比音乐大；PLAYER_SOUNDS 属于一个玩家，两个玩家的声音高低不同
-export const LOUD_SOUNDS = ['smash', 'hurt', 'over'];
-export const PLAYER_SOUNDS = ['ready', 'pickup', 'dash', 'refuse', 'smash', 'hurt'];
-
-// 场地上全部的 GOAL
-export const goalsOf = (round) => round.motes;
-
-// 结算画面的 result 里一个玩家的成绩：走到 GOAL 上面的次数，以及写成输出里的文字
-export const goalCount = ({ collected }) => collected;
-export const describeTally = ({ collected, smashed }) => `motes ${collected}, shades ${smashed}`;
+export const LOUD_SOUNDS = ['sneeze', 'hit', 'over'];
+export const PLAYER_SOUNDS = ['ready', 'breath', 'full', 'refuse', 'early', 'sneeze', 'hit', 'gave', 'grow'];
 
 // 以下的函数在页面里执行，由 installGameReader 放进每一个页面。检查与页面里的记录器都通过它们认识游戏。
 //
 // describeRound() 返回正在进行的一局：
 //   mode, secondsLeft, elapsedSeconds
 //   players  按玩家编号排列，每一项是
-//     x, y             位置
-//     isIn             还在场上
-//     canAct           动作键现在有作用，动作一直有作用的游戏写 true；isActing 动作正在进行；actCount 动作发生过的次数
-//     lives, score     生命与得分；gainCount 得分的次数
-//     learned          做到了的教学（LESSONS 里的 id）
-//     texture, scale   玩家的图形；isShown 看得见；isTouchable 能碰到别的对象
-//     refusal          动作被拒绝时的标记：{ shows, x, y, scale }
-//     heartCount       显示着的生命值图标；hudAlphas 这个玩家那一侧 HUD 各部分的 alpha
-//     lesson           教学的那一行：{ text, left, right }，没有显示时 text 是 null
-//   motes, shades      场地上的对象，bot 根据它们决定操作
+//     x, y, facing      位置与方向（弧度）
+//     breathSeconds     已经吸了多少秒的气，没有吸气时是 null
+//     safeSecondsLeft, tumbleSecondsLeft   保护与翻倒剩下的时间
+//     germs             身体上的 germ；shownGermCount 是画出来的数量
+//     canAct            动作键现在有作用；actCount 是打过的喷嚏，fullCount 与 fullHitCount 是其中吸满的与打中的
+//     learned           做到了的教学（LESSONS 里的 id）
+//     texture           帽子；headTexture 与 headScale 是头；showsShield 表示保护的圆环看得见
+//     refusal           动作被拒绝时的标记：{ shows, x, y, scale }
+//     lesson            教学的那一行：{ text, left, right }，没有显示时 text 是 null
 function describeRound() {
   const play = window.game.scene.getScene('play');
-  const position = ({ x, y }) => ({ x, y });
   const { mode, secondsLeft, openingSecondsLeft, elapsedSeconds, players } = play.state;
   return {
     mode,
     secondsLeft,
     elapsedSeconds,
     players: players.map((player, index) => {
-      const sprite = play.playerSprites[index];
-      const mark = play.refusalMarks[index];
+      const { hat, mark, parts } = play.figures[index];
+      const partOf = (prefix) => parts().find(({ texture }) => texture.key.startsWith(prefix));
       const lessonText = play.lessons.texts[index];
       const { left, right } = lessonText.getBounds();
+      const { x, y, facing, breathSeconds, safeSecondsLeft, tumbleSecondsLeft, germs } = player;
       return {
-        ...position(sprite),
-        isIn: player.lives > 0,
-        canAct: player.lives > 0 && openingSecondsLeft === 0 && player.dashCooldownSecondsLeft === 0,
-        isActing: player.dashSecondsLeft > 0,
-        actCount: player.dashes,
-        lives: player.lives,
-        score: player.score,
-        gainCount: player.collected,
-        learned: [...(player.collected > 0 ? ['gather'] : []), ...(player.smashed > 0 ? ['smash'] : [])],
-        texture: sprite.texture.key,
-        scale: sprite.scaleX,
-        isShown: sprite.visible,
-        isTouchable: sprite.body.enable,
-        refusal: { shows: mark.visible, ...position(mark), scale: mark.scaleX },
-        heartCount: play.hearts[index].filter((heart) => heart.visible).length,
-        hudAlphas: play.playerHuds[index].parts.map((part) => part.alpha),
+        x,
+        y,
+        facing,
+        breathSeconds,
+        safeSecondsLeft,
+        tumbleSecondsLeft,
+        germs,
+        shownGermCount: play.children.list.filter((object) => object.texture?.key === 'germ' && object.depth === partOf('germ')?.depth).length,
+        canAct: openingSecondsLeft === 0 && breathSeconds === null && player.restSecondsLeft === 0,
+        actCount: player.sneezes,
+        fullCount: player.fullSneezes,
+        fullHitCount: player.fullHits,
+        learned: [...play.lessons.learned(index)],
+        texture: hat.texture.key,
+        headTexture: partOf('head').texture.key,
+        headScale: partOf('head').scaleX,
+        showsShield: partOf('shield').visible,
+        refusal: { shows: mark.visible, x: mark.x, y: mark.y, scale: mark.scaleX },
         lesson: { text: lessonText.visible ? lessonText.text : null, left, right },
       };
     }),
-    motes: play.motes.getChildren().map(position),
-    shades: play.shades.getChildren().map(position),
   };
 }
 
 // describeEffects() 返回此刻的效果：particleCount 存活的粒子数；effects 每一项是 { object, kind }，object 是 Phaser 的对象，
-// kind 是 'gain text'（得分的数字）、'loss text'（失去生命的 "-1"）或 'still burst'（静止的爆发图形）
+// kind 是 'gain text'（送出去的 germ，"-5"）、'loss text'（得到的 germ，"+5"）或 'still burst'（静止的爆发图形）
 function describeEffects() {
   const play = window.game.scene.getScene('play');
   const kindOf = (object) => {
-    if (object.type === 'Text' && object.text.startsWith('+')) return 'gain text';
-    if (object.type === 'Text' && object.text === '-1') return 'loss text';
+    if (object.type === 'Text' && /^-\d+$/.test(object.text)) return 'gain text';
+    if (object.type === 'Text' && /^\+\d+$/.test(object.text)) return 'loss text';
     if (object.type === 'Image' && object.texture.key === 'burst') return 'still burst';
     return null;
   };
@@ -148,9 +134,11 @@ function describeEffects() {
   };
 }
 
-// performAct(index) 让玩家 index 动作一次，与 gamepad 的动作按钮调用 play scene 的同一个函数
+// performAct(index) 让玩家 index 按下并放开动作键一次，与 gamepad 的动作按钮调用 play scene 的同样的函数
 function performAct(index) {
-  window.game.scene.getScene('play').dash(index);
+  const { sneezeHolds } = window.game.scene.getScene('play');
+  sneezeHolds.press(index, 'pad');
+  sneezeHolds.release(index, 'pad');
 }
 
 // learnLesson(index, id) 让玩家 index 的教学换成下一项，与他做到教学 id 时 play scene 调用的是同一个函数
@@ -158,22 +146,22 @@ function learnLesson(index, id) {
   window.game.scene.getScene('play').lessons.learn(index, id);
 }
 
-// endRound(reason) 让正在进行的一局结束，与时钟走完或者全部玩家出局时 play scene 调用的是同一个函数。reason 是 END_REASONS 的一项
+// endRound(reason) 让正在进行的一局结束，与时钟走完时 play scene 调用的是同一个函数。reason 是 END_REASONS 的一项
 function endRound(reason) {
   window.game.scene.getScene('play').finish(reason);
 }
 
 // listFigures() 返回此刻画在场地上的 Phaser 对象，文字不在里面：
-//   players  按玩家编号排列的玩家图形，已经出局的玩家是 null
+//   players  按玩家编号排列的玩家的帽子
 //   marks    画在一个玩家上面的标记，每一项是 { object, player }，player 是玩家的编号
 //   others   其余会移动或者很快消失的图形
 function listFigures() {
   const play = window.game.scene.getScene('play');
-  const stillBursts = window.describeEffects().effects.filter(({ kind }) => kind === 'still burst');
-  const others = [...play.motes.getChildren(), ...play.shades.getChildren(), ...stillBursts.map(({ object }) => object)];
+  const passing = play.children.list.filter((object) => ['cloud', 'burst'].includes(object.texture?.key));
+  const others = [...play.figures.flatMap(({ parts }) => parts()), ...passing];
   return {
-    players: play.playerSprites.map((sprite) => (sprite.visible ? sprite : null)),
-    marks: play.refusalMarks.map((object, player) => ({ object, player })).filter(({ object }) => object.visible),
+    players: play.figures.map(({ hat }) => hat),
+    marks: play.figures.map(({ mark }, player) => ({ object: mark, player })).filter(({ object }) => object.visible),
     others: others.filter(({ visible }) => visible),
   };
 }

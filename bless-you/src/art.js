@@ -16,20 +16,27 @@ export const PALETTE = Object.fromEntries(Object.entries(look.roles).map(([role,
 // 游戏以外的页面使用的颜色：canvas 四周的底色，与竖着拿设备时的提示文字
 export const PAGE_COLORS = { ground: look.inks[look.roles.ground], words: look.inks[look.texts.gain.ink] };
 
-// 每个玩家的 texture，按玩家编号排列：可以 dash 时的样子、dash 还不能用时的样子，以及减少动态效果时 dash 的样子
-export const PLAYER_LOOKS = [
-  { normal: 'player', cooling: 'player-cooling', dash: 'player-dash' },
-  { normal: 'player-two', cooling: 'player-two-cooling', dash: 'player-two-dash' },
+// 每个玩家的帽子的 texture，按玩家编号排列：平时、动作键还不能用时，以及吸满气时的样子
+export const HAT_LOOKS = [
+  { normal: 'player', cooling: 'player-cooling', full: 'player-full' },
+  { normal: 'player-two', cooling: 'player-two-cooling', full: 'player-two-full' },
 ];
 
-// 玩家图形的尺寸，以及碰撞用的圆的圆心在图形里的位置
+// 帽子的尺寸，以及它戴在头顶的那一点
 export const PLAYER_FIGURE = look.figure;
+
+// 头的 texture，从粉色（0）到紫色（HEAD_STAGE_COUNT - 1）。吸满气的头是 'head-full'
+export const HEAD_STAGE_COUNT = 6;
+export const headTexture = (stage) => `head-${stage}`;
+
+// 喷嚏的云画在背景的上面、玩家的图形的下面
+const CLOUD_DEPTH = 1;
 
 // 文字、触摸目标的尺寸下限，以及玩家标记的高度，单位是 world 像素。
 // 在 844×390 的横屏手机上 canvas 缩放到 0.54 倍：smallestText 显示为 15 CSS 像素，touchTarget 显示为 47 CSS 像素。
 export const SIZES = { smallestText: 28, touchTarget: 88, playerMark: 36 };
 
-// mote、shade、refused 与 burst 四周描边的宽度，单位是 world 像素，颜色是 role edge
+// refused 与 burst 四周描边的宽度，单位是 world 像素，颜色是 role edge
 const EDGE_WIDTH = 4;
 
 const FONT_FAMILY = "system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif";
@@ -76,8 +83,23 @@ export function showChoice(button, chosen) {
 
 // 玩家的标记：HUD 与结算画面上说明这一行属于哪个玩家，高度是 SIZES.playerMark
 export function addPlayerMark(scene, x, y, index) {
-  const mark = scene.add.image(x, y, PLAYER_LOOKS[index].normal);
+  const mark = scene.add.image(x, y, HAT_LOOKS[index].normal);
   return mark.setScale(SIZES.playerMark / mark.height);
+}
+
+// 喷嚏的云，从 (x, y) 朝 facing（弧度）散开，长度是 reach
+export function addCloud(scene, x, y, facing, reach) {
+  const cloud = scene.add.image(x, y, 'cloud').setOrigin(0, 0.5).setRotation(facing).setDepth(CLOUD_DEPTH);
+  return cloud.setScale(reach / cloud.width);
+}
+
+// 场地的墙：图形的中心停在 TUNING.field 的边上，线离它 WALL_GAP。下面的线离它近一点，教学的文字在线的下面
+const WALL_GAP = 34;
+const LOWER_WALL_GAP = 10;
+export function addWalls(scene) {
+  const { left, top, width, height } = TUNING.field;
+  const graphics = scene.add.graphics().lineStyle(4, PALETTE.control, 0.55);
+  graphics.strokeRect(left - WALL_GAP, top - WALL_GAP, width + 2 * WALL_GAP, height + WALL_GAP + LOWER_WALL_GAP);
 }
 
 // 画出一个画面的背景，sceneKey 是 'title'、'play'、'pause' 或 'over'。在这个 scene 的其他对象之前调用。
@@ -88,7 +110,7 @@ export function addGround(scene, sceneKey) {
 
 function createPlayerTextures(scene) {
   const { width, height } = PLAYER_FIGURE;
-  PLAYER_LOOKS.forEach((textureKeys, index) => {
+  HAT_LOOKS.forEach((textureKeys, index) => {
     for (const [state, key] of Object.entries(textureKeys)) {
       const texture = scene.textures.createCanvas(key, width, height);
       look.players[index][state](texture.getContext(), look.inks);
@@ -97,42 +119,86 @@ function createPlayerTextures(scene) {
   });
 }
 
+// 两种颜色混合，share 从 0（全部是 from）到 1（全部是 to）
+function mixColors(from, to, share) {
+  const channel = (shift) => Math.round(((from >> shift) & 0xff) * (1 - share) + ((to >> shift) & 0xff) * share);
+  return (channel(16) << 16) | (channel(8) << 8) | channel(0);
+}
+
+// 头、鼻子、身体、germ、喷嚏的云与保护的圆环
+function createFigureTextures(graphics) {
+  const generate = (key, width, height) => {
+    graphics.generateTexture(key, width, height);
+    graphics.clear();
+  };
+
+  // 头的半径是 24，四周的空处留给 'head-full' 的尖角
+  const headCentre = 40;
+  const drawHead = (color) => {
+    graphics.fillStyle(PALETTE.line).fillCircle(headCentre, headCentre, 26);
+    graphics.fillStyle(color).fillCircle(headCentre, headCentre, 23);
+  };
+  for (let stage = 0; stage < HEAD_STAGE_COUNT; stage += 1) {
+    drawHead(mixColors(PALETTE.face, PALETTE.purple, stage / (HEAD_STAGE_COUNT - 1)));
+    graphics.fillStyle(PALETTE.line).fillCircle(headCentre - 8, headCentre - 4, 3).fillCircle(headCentre + 8, headCentre - 4, 3);
+    graphics.fillRect(headCentre - 6, headCentre + 9, 12, 3);
+    generate(headTexture(stage), headCentre * 2, headCentre * 2);
+  }
+  // 吸满气的头：一圈尖角，两只睁大的眼睛
+  const spikeCount = 12;
+  const spikes = Array.from({ length: spikeCount * 2 }, (unused, index) => {
+    const radius = index % 2 === 0 ? 39 : 27;
+    const angle = (index * Math.PI) / spikeCount;
+    return { x: headCentre + Math.cos(angle) * radius, y: headCentre + Math.sin(angle) * radius };
+  });
+  graphics.fillStyle(PALETTE.shield).fillPoints(spikes, true);
+  drawHead(PALETTE.purple);
+  for (const eyeX of [-9, 9]) {
+    graphics.fillStyle(PALETTE.shield).fillCircle(headCentre + eyeX, headCentre - 4, 7);
+    graphics.fillStyle(PALETTE.line).fillCircle(headCentre + eyeX, headCentre - 4, 3);
+  }
+  generate('head-full', headCentre * 2, headCentre * 2);
+
+  graphics.fillStyle(PALETTE.line).fillTriangle(0, 0, 0, 24, 24, 12);
+  graphics.fillStyle(PALETTE.face).fillTriangle(3, 5, 3, 19, 17, 12);
+  generate('nose', 24, 24);
+
+  graphics.fillStyle(PALETTE.line).fillRoundedRect(0, 0, 60, 60, 26);
+  graphics.fillStyle(PALETTE.body).fillRoundedRect(3, 3, 54, 54, 23);
+  generate('body', 60, 60);
+
+  graphics.fillStyle(PALETTE.line).fillCircle(6, 6, 6);
+  graphics.fillStyle(PALETTE.germ).fillCircle(6, 6, 4.5);
+  generate('germ', 12, 12);
+
+  // 云的尖端在左边缘的中央，向右散开到最远的距离，角度与规则相同
+  const { longestReach, halfAngle } = TUNING.sneeze;
+  const cloudHalfHeight = Math.ceil(longestReach * Math.sin(halfAngle)) + 3;
+  const inset = 3;
+  graphics.fillStyle(PALETTE.cloud, 0.4).lineStyle(6, PALETTE.cloud);
+  graphics.slice(inset, cloudHalfHeight, longestReach - 2 * inset, -halfAngle, halfAngle).fillPath().strokePath();
+  graphics.fillStyle(PALETTE.cloud);
+  for (const [distance, dots] of [[110, 3], [170, 4], [230, 5]]) {
+    for (let dot = 0; dot < dots; dot += 1) {
+      const angle = halfAngle * 0.8 * ((2 * dot) / (dots - 1) - 1);
+      graphics.fillCircle(Math.cos(angle) * distance, cloudHalfHeight + Math.sin(angle) * distance, 8);
+    }
+  }
+  generate('cloud', longestReach, cloudHalfHeight * 2);
+
+  const shieldCentre = 74;
+  graphics.lineStyle(12, PALETTE.edge).strokeCircle(shieldCentre, shieldCentre, 66);
+  graphics.lineStyle(6, PALETTE.shield).strokeCircle(shieldCentre, shieldCentre, 66);
+  generate('shield', shieldCentre * 2, shieldCentre * 2);
+}
+
 export function createTextures(scene) {
   createPlayerTextures(scene);
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
-
-  // 菱形的边是斜的：边向外移动 EDGE_WIDTH 时，顶点向外移动它的 √2 倍
-  const moteRadius = TUNING.mote.radius;
-  const moteEdgeRadius = moteRadius + EDGE_WIDTH * Math.SQRT2;
-  const moteCentre = Math.ceil(moteEdgeRadius);
-  const fillDiamond = (color, radius) => {
-    graphics.fillStyle(color);
-    for (const tip of [-radius, radius]) {
-      graphics.fillTriangle(moteCentre, moteCentre + tip, moteCentre + radius, moteCentre, moteCentre - radius, moteCentre);
-    }
-  };
-  fillDiamond(PALETTE.edge, moteEdgeRadius);
-  fillDiamond(PALETTE.mote, moteRadius);
-  graphics.generateTexture('mote', moteCentre * 2, moteCentre * 2);
-  graphics.clear();
-
-  const shadeRadius = TUNING.shade.radius;
-  const shadeCornerRadius = 6;
-  const shadeSize = (shadeRadius + EDGE_WIDTH) * 2;
-  graphics.fillStyle(PALETTE.edge).fillRoundedRect(0, 0, shadeSize, shadeSize, shadeCornerRadius + EDGE_WIDTH);
-  graphics.fillStyle(PALETTE.shade).fillRoundedRect(EDGE_WIDTH, EDGE_WIDTH, shadeRadius * 2, shadeRadius * 2, shadeCornerRadius);
-  graphics.fillStyle(PALETTE.shadeEye);
-  for (const eyeX of [shadeRadius * 0.6, shadeRadius * 1.4]) graphics.fillCircle(EDGE_WIDTH + eyeX, EDGE_WIDTH + shadeRadius * 0.8, 3.5);
-  graphics.generateTexture('shade', shadeSize, shadeSize);
-  graphics.clear();
+  createFigureTextures(graphics);
 
   graphics.fillStyle(PALETTE.spark).fillCircle(4, 4, 4);
   graphics.generateTexture('spark', 8, 8);
-  graphics.clear();
-
-  graphics.fillStyle(PALETTE.heart);
-  graphics.fillCircle(8, 9, 8).fillCircle(22, 9, 8).fillTriangle(0, 12, 30, 12, 15, 30);
-  graphics.generateTexture('heart', 30, 30);
   graphics.clear();
 
   // 结算画面停留时间里的圆点：还没有亮的是一个圆环，亮起的是一个填满的圆
@@ -161,7 +227,7 @@ export function createTextures(scene) {
   graphics.generateTexture('sound-off', 48, 48);
   graphics.clear();
 
-  // 'refused' 显示在玩家身上，表示这次 dash 被拒绝：一个圆环，里面一条横线
+  // 'refused' 显示在玩家身上，表示动作键还没有作用：一个圆环，里面一条横线
   // growth 是这一层向外扩大的宽度：描边一层是 EDGE_WIDTH，图形自己是 0
   const refusedCentre = 30 + EDGE_WIDTH;
   const drawRefused = (color, growth) => {
