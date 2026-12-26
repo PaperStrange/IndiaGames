@@ -18,6 +18,15 @@ State at 20:30 UTC, for the session that continues the lead's work. The other fi
 
 `OWNER-ANSWERS-2026-12-22.md` holds the other answers of 22 December in the owner's words.
 
+## State on 26 December 2026, 09:15 UTC
+
+- The week began at 09:00 UTC; `seven_day` read 1% at 09:05 UTC, after the lead's first request. Its next reset is on 2 January 2027 at 09:00 UTC, the morning of rehearsal 2.
+- The owner is away over the holidays and reads the board afterwards. The lead sends no question; one short message tells what changed.
+- At work since 09:10 UTC by their wake-ups: the routine queue (one pull request with three stale lines, the decision on Q5 and the changed exit tests of Q6 and Q20), the rehearsal desk (the day of 2 January on `plan/rehearsal-2-day-2026-12-24`), the notebook studio (reading 3 on `research/notebook-drawing-journeys-2026-12-24`), and from 09:25 UTC the starter workshop (the review of the stage build's repairs at `713f7c3`). The look studio rests until the stage build is on `main`.
+- Q5 is decided without its run, on 26 December. The jam data cannot carry the test: the makers' texts have a median of 215 to 256 characters by year, a quarter to a third reach 400, and of the 22 games whose award a site announced, 17 are in the data and five have an English text of 400 characters or more; several names stand for more than one entry (five entries are called "Chromask"). A pitch in the drill's form written from such a text would be the designer's own work. The rule that an equal share would have given is adopted: no exit test counts the word "strong"; the game master's words are a gate (a pitch that reads "weak" after its repair is out); among the pitches that pass, the owner's memory of the sentences decides. The scripts and counts stand in the lead's container under `.scratch/q5/` (`select-material.py`, `list-awarded-texts.py`, `text-lengths.py`).
+- Q6, the second pitch drill, runs from 26 to 28 December with the practice lead on `checkpoint/pitch-drill-2-2026-12-26`: nine pitches on "Roots", "Waves" and "Lost and Found" through the pitch step, with three checks at once and a pitch for one person, the minutes of the card checks and the cards that changed something. Exit test: each theme gives, within 45 minutes, at least one pitch that passes the gate. The nine sentences go to the owner on 30 December without the agents' words.
+- The recovery step runs today with a fresh session on the cheaper model, opened on the practice day's branch: `session_01AqxdFfh4WjTeCqThXgWTcr`, "IndiaGames recovery test". It reads only the restart note first, rebuilds the package, and writes its findings beside those of the day; the lead closes it after its report.
+
 ## State for the holidays, 24 December 2026, 16:55 UTC
 
 - No session runs until the reset of 26 December, 09:00 UTC. The owner is away over the holidays, looks at the board afterwards and answers the open decisions then; the lead asks none of them again.
