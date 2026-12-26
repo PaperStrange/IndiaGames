@@ -141,6 +141,7 @@ Both players meet the same dangers by the rule; how many each meets in one round
 
 - Agent checks (what was run, on which commit): models of the rule in `docs/ggj-2027/practice-2026-12-26/models/`, 200 rounds a cell. The build of gate 4 is `682e3f4`: every suite of `npm run check` passed on it at hour 1:29 (automated demo QA), and the look check passed in three languages for `slant` and `house-lights`.
 - The game master's test of the riskiest assumption, by bots: between "Act" and "Act" 39.0% of the full sneezes miss, inside the 25% to 67% asked for. Bots see through no eyes, so the question stays open for people.
+- Cold play by one agent that had the session build of `58ebc9d` and the session sheet alone (automated demo QA, 16:16 to 16:26 UTC): start, three full rounds and restarts without help; the goal understood in round two; the words written for the theme were "Sneeze" and "Contagious". Repaired afterwards: the goal in every result line, and the line "hold" for a player who hardly walks. Open: a breath bursts out by itself at 4.0 s and no text says so; "Spikes? Let go!" shows while no breath is held; whether a page that loses its focus should pause.
 - Human sessions (on which build, each person as a label such as "visitor 1"): none yet
 
 ## Gates
@@ -172,6 +173,7 @@ Five lines after each rehearsal.
 ## Credits and tools
 
 - People:
-- AI tools used and for what: AI agents for the pitch, the rule models and this record
+- AI tools used and for what: AI agents for the pitch, the rule models, the code with the pictures it draws and the sounds it plays, the texts, the translations, the checks and this record
+- Licence: "Copyright (c) 2026 PaperStrange. All rights reserved.", a stand-in by the lead (option C3 of `docs/ggj-2027/REHEARSAL-3.md`). The owner's choice is open.
 - Third-party assets (name, author, licence, link): none
 - Libraries: Phaser, Tone.js, i18next, Vite (see `package.json` for versions and each package for its licence)

@@ -39,7 +39,7 @@ export class OverScene extends Phaser.Scene {
       lineText.setX(width / 2 + 24);
       addPlayerMark(this, lineText.getLeftCenter().x - 28, lineText.y, index);
     });
-    const verdict = fitWidth(addLine(0.65, this.describeVerdict(result), 40, 'gain'), 40, VERDICT_WIDTH);
+    const verdict = fitWidth(addLine(0.65, this.describeVerdict(result), 40, 'gain').setAlign('center'), 40, VERDICT_WIDTH);
     if (result.winner !== null) addPlayerMark(this, verdict.getLeftCenter().x - 28, verdict.y, result.winner);
     result.players.forEach(({ germs }, index) => {
       const pose = result.winner === null ? 'draw' : result.winner === index ? 'winner' : 'loser';
