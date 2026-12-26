@@ -2,20 +2,30 @@
 
 Kept by `producer`. The lead writes the "Result" line when a wave ends, the time of the reset and the next item when a night pauses, and the morning record when the usage reading allows no launch. The wave rules, the tiers and the usage budget are in `docs/ggj-2027/SWARM.md`. An unknown field stays visibly unknown.
 
-- Start of the clock (date and time, UTC; at the jam: the site's first hour, written as "jam"):
-- Time budget in hours (48 for a jam):
-- Weekly stop value, from the owner, for the weekly figure of the lead's model:
-- Weekly stop value, from the owner, for the weekly figure of all models:
-- Fields of the usage event that hold the weekly figure of the lead's model and the weekly figure of all models, from the owner:
-- Briefs the week holds at the start:
+- Start of the clock (date and time, UTC; at the jam: the site's first hour, written as "jam"): 26 December 2026, 14:11:46 UTC. Practice day of `docs/ggj-2027/REHEARSAL-2.md`, run without people
+- Time budget in hours (48 for a jam): 8 hours 40 minutes, hour 0:00 to 8:40 (22:51:46 UTC). "The day" ends at 9:25 with a pair; with nobody at the table it ends 45 minutes earlier ("With one person at 17:00, or with none")
+- Weekly stop value, from the owner, for the weekly figure of the lead's model: not named by the owner; none in force
+- Weekly stop value, from the owner, for the weekly figure of all models: not named by the owner; none in force
+- Fields of the usage event that hold the weekly figure of the lead's model and the weekly figure of all models, from the owner: not named by the owner. The event holds one weekly figure, `seven_day`, and one other scope
+- Briefs the week holds at the start: unknown, because the forecast needs the stop value of the lead's model and the field of its figure. Upper bound by calculation: 52 briefs, from (100 - 11) / 1.7, if `seven_day` is the figure of the lead's model and the week is used up to 100%
 
 ## Clock and usage
 
 | Time | Hour on the clock | Row of the schedule | Exit test of the row met | Gates "not tested" or "open" | 5-hour figure | Weekly figure, lead's model | Weekly figure, all models |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| 14:12 | 0:00 | 0:00, the draw to three pitches; began 14:11:46 | no | 1 to 4 not tested | 11% | unknown which field; `seven_day` 11% | unknown which field; other scope 7% |
+| 14:22 | 0:10 | 0:00, the draw to three pitches | no | 1 to 4 not tested | 15% | `seven_day` 12% | other scope 7% |
+| 14:34 | 0:22 | 0:00, the draw to three pitches | no | 1 to 4 not tested | 18% | `seven_day` 12% | other scope 7% |
+| 14:37 | 0:25 | 0:00, the draw to three pitches | no | 1 to 4 not tested | 19% | `seven_day` 12% | other scope 7% |
+| 14:44 | 0:32 | 0:00, the draw to three pitches; ended 14:41:00 (0:29). Wait for the owner's pick from 14:41 | yes, at 14:41:00: three pitches, all pass the gate | 1 to 4 not tested | 20% | `seven_day` 13% | other scope 7% |
+| 14:47 | 0:35 | Wait for the owner's pick | no pick yet | 1 to 4 not tested | 21% | `seven_day` 13% | other scope 7% |
+| 14:57 | 0:45 | 0:45, the pick and the scaffold. No answer by 14:56, so the 15-minute rule started pitch 1. Lost, cause owner: 15 minutes | no; the owner's pick stays open until gate 4 | 1 to 4 not tested | 22% | `seven_day` 13% | other scope 7% |
+| 15:00 | 0:48 | 0:45, the pick and the scaffold. Full check passed 14:58:13 (0:46), its suites side by side; `DESIGN.md` committed at `8935a5c` 15:00:15 | yes for the sentence, the verb and the full check in the new folder; the owner's pick is open | 1 to 4 not tested | not read | not read | not read |
+| 15:02 | 0:50 | 0:45, the round for two in plain shapes: `gameplay-engineer` started. The next row is gate 4 at hour 3:00 (17:11:46) | no | 1 to 4 not tested | not read; last reading 22% at 14:57 | not read | not read |
 
-Resets (the time of each, from the reading or from the owner):
+The two weekly columns hold the figures by the name of their field. Which column each belongs to is unknown until the owner names it.
+
+Resets (the time of each, from the reading or from the owner): 5-hour window 26 December 2026, 19:00 UTC (hour 4:48); weekly window 2 January 2027, 09:00 UTC. Both are upcoming; no launch has stopped.
 
 Changes the owner asked for (the time of the request, the time the change was checked in a browser):
 
