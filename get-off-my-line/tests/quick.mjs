@@ -75,9 +75,15 @@ async function checkRound(browser, seed) {
   await step(6);
   assert.ok((await readRound(page)).secondsLeft < paused.secondsLeft, 'the round clock goes on after the pause');
 
-  await playToEnd(page, step);
-  const scores = (await readResult(page)).players.map((player) => player.score);
-  for (const index of playerIndexes) assert.ok(scores[index] > 0, `player ${index + 1} scores (${scores.join(' and ')})`);
+  await playToEnd(page, step, { seed: Number(seed) });
+  const { players, winner } = await readResult(page);
+  const scores = players.map((player) => player.score);
+  for (const index of playerIndexes) {
+    const { score, tosses, gifts } = players[index];
+    assert.ok(tosses > 0, `player ${index + 1} throws the other one off (${players.map((player) => player.tosses).join(' and ')})`);
+    assert.equal(score, tosses * TUNING.toss.rivalPoints + gifts * TUNING.toss.ownPoints, `the score of player ${index + 1} is the sum of its tosses and gifts`);
+  }
+  assert.equal(winner, scores[0] === scores[1] ? null : scores[0] > scores[1] ? 0 : 1, `the result of ${scores.join(' to ')}`);
 
   // 结算画面停留之后，一次新的按下开始下一局，得分从 0 开始
   await step(Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60));
@@ -94,14 +100,15 @@ async function checkRound(browser, seed) {
     assert.deepEqual(await actTogether(), playerIndexes.map(() => 1), 'every player acts once the opening of the next round is over');
   }
   await page.close();
-  return scores;
+  return { scores, winner };
 }
 
 const browser = await chromium.launch();
 try {
   for (const seed of seeds) {
-    const scores = await checkRound(browser, seed);
-    console.log(`ok   seed ${seed}: a round with ${CHECKED_MODE} from start to restart, scores ${scores.join('/')}`);
+    const { scores, winner } = await checkRound(browser, seed);
+    const verdict = winner === null ? 'a draw' : `player ${winner + 1} wins`;
+    console.log(`ok   seed ${seed}: a round with ${CHECKED_MODE} from start to restart, scores ${scores.join('/')}, ${verdict}`);
   }
   console.log(`quick check passed in ${((performance.now() - startedAt) / 1000).toFixed(1)} s after the build`);
 } finally {
