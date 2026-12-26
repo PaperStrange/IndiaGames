@@ -23,7 +23,7 @@ import { addLessons } from '../lessons.js';
 import { PLAYER_NAME_KEYS } from '../locales.js';
 import { prefersReducedMotion } from '../motion.js';
 import { advanceRound, createRoundState, isTap, purpleShare, roundEndReason, roundResult } from '../rules.js';
-import { quietMusic } from '../sounds.js';
+import { quietMusic, stopBreaths } from '../sounds.js';
 import { TUNING } from '../tuning.js';
 
 const HUD_DEPTH = 10;
@@ -60,12 +60,17 @@ export class PlayScene extends Phaser.Scene {
     this.createInput();
     this.show();
 
-    // 暂停与离开这个 scene 的时候，音乐恢复原来的大小
-    const restoreMusic = () => quietMusic(false);
-    this.events.on(Phaser.Scenes.Events.PAUSE, restoreMusic);
+    // 暂停、页面失去焦点与离开这个 scene 的时候，正在吸的气已经中断：吸气的声音停下，音乐恢复原来的大小
+    const endBreathSounds = () => {
+      stopBreaths();
+      quietMusic(false);
+    };
+    this.game.events.on(Phaser.Core.Events.BLUR, endBreathSounds);
+    this.events.on(Phaser.Scenes.Events.PAUSE, endBreathSounds);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-      this.events.off(Phaser.Scenes.Events.PAUSE, restoreMusic);
-      restoreMusic();
+      this.game.events.off(Phaser.Core.Events.BLUR, endBreathSounds);
+      this.events.off(Phaser.Scenes.Events.PAUSE, endBreathSounds);
+      endBreathSounds();
     });
   }
 
