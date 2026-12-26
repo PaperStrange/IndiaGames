@@ -1,6 +1,6 @@
 # After the pair: two short extras
 
-For the owner, on one printed page beside the session sheet ([`gates-1-to-4.md`](gates-1-to-4.md)). Both extras come after the answers for the gates are complete, and each one happens only when the people at the table want it. Without them the day runs as the session sheet prints it. The Simplified Chinese and Japanese lines are drafts until a fluent person has read them.
+For the owner, on one printed page beside the session sheet ([`gates-1-to-4.md`](gates-1-to-4.md)). With the pair, both extras come after the answers for the gates are complete; with G1, the second one is done at hour 7 with the fourth person. Each one happens only when the people at the table want it. Without them the day runs as the session sheet prints it. The Simplified Chinese and Japanese lines are drafts until a fluent person has read them.
 
 **1. One round with a caller, between M and I.** The film of one more round can give two times that no source of the team holds: from a danger on the screen to the first call of a watcher, and from that call to the player's press. Card G-21 of `docs/knowledge/game-design.md` compares their sum with the seconds that the game leaves for a call. The round needs the voices on the film, so the owner decides on the morning (code R of [`REHEARSAL-2.md`](../REHEARSAL-2.md)), and each guest decides at the table.
 
@@ -26,7 +26,7 @@ The three times of each danger, the two differences and the words of the call go
 
 **2. One minute at a telephone, after I.** The starter lets go of every finger when a round pauses, and a check by real touch events passes in a browser without a screen. Two people with their fingers on one telephone is the one case that no agent can try.
 
-**With whom.** With G1, the fourth person at hour 7. Otherwise one guest after I: say T once. After a "no", the check waits for the next person at your table.
+**With whom.** With G1, the fourth person at hour 7, after the round with you: say T once. Otherwise one guest after I: say T once. After a "no", the check waits for the next person at your table.
 
 | | English | 简体中文（草稿） | 日本語（下書き） |
 |---|---|---|---|

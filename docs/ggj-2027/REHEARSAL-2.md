@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Date | Saturday 2 January 2027 (owner's direction, 22 December 2026: "plan as A", option A being this date) |
-| Purpose | A game a stranger finishes without help. It is the project's first session with people, and it tests gates 1 to 4 of the section "Six gates" in [`PLAYBOOK.md`](PLAYBOOK.md). |
+| Purpose | A game a stranger finishes without help. It is the project's first session with people that counts for the gates, and it tests gates 1 to 4 of the section "Six gates" in [`PLAYBOOK.md`](PLAYBOOK.md). |
 | Game | New, for two players at one device, made on the day from a practice theme |
 | Theme | Drawn when the clock starts |
 | Starter of the day | `74f68792171dcce02dee33eec2927adcdb34958c` of `main`, named on 23 December 2026. A later commit of `main` holds the same starter while `git diff --stat 74f6879 origin/main -- templates/game-starter scripts/new-game.sh` prints nothing. When the readings from the laptop lead to a repair, the commit with that repair is entered here by 31 December. |
@@ -73,7 +73,7 @@ The five limits, the three numbers, the eight questions and the two checks of th
 
 ## With one person at 17:00, or with none
 
-The invitations went out in a week of holidays. What the day gives depends on how many people who are new to the game sit down at the hour of the pair. Hours 0 to 7 are the same in each case: the draw, the pick, gate 4, the call, the wave, the cold play by an agent and the one file, and after the day the package of the game. They rehearse the team and need no guest.
+The people are invited in a week of holidays. What the day gives depends on how many people who are new to the game sit down at the hour of the pair. Hours 0 to 7 are the same in each case: the draw, the pick, gate 4, the call, the wave, the cold play by an agent and the one file, and after the day the package of the game. They rehearse the team and need no guest.
 
 **Who counts.** A guest counts, and so does a stand-in: a person in the house who has met neither the game of the day nor its pitch. The second person of the sitting can be one. Visitor 4 can be one while G2 holds, so on a morning with one guest the owner can move visitor 4 from the round of hour 7 to the second seat at the hour of the pair. A stand-in hears A1 to A3 and writes a card like a guest, and the sheet names the stand-in and which games of the team that person has met.
 
@@ -87,13 +87,13 @@ The invitations went out in a week of holidays. What the day gives depends on ho
 | Gate 3, a full round with no help | Tested, "passed by one pair"; with a stand-in the record says so | Not tested: the owner's keys show the game | Not tested |
 | M1, M2, M4, M5, M6, M8, M9 | Read for both | Read for the one person, marked "beside the owner" | Unknown |
 | M3 and M7: the share of each player, remarks and laughs | Read | Not tested | Not tested |
-| M11 and M12: frame gaps and keys held | From the session, with two yes to A3 | From the session, with the person's yes | From the owner's round at hour 7 |
+| M11 and M12: frame gaps and keys held | From the session, with two yes to A3 | From the session, with the person's yes | From the owner's round at hour 7, after which the owner presses 0 |
 | M15 and M16: the second game and the day after | Two cards, two messages | One card, one message; the owner sits in the second seat of Same Potato too | Unknown |
 | M17, the round with a caller | With R1 and two yes | Left out | Left out |
-| M18, the minute at a telephone | With one of the two, after I | With the person, after I | It waits for the next person at the owner's table |
+| M18, the minute at a telephone | With G1, the fourth person at hour 7; otherwise one of the two, after I | With G1, the fourth person at hour 7; otherwise the person, after I | With G1, the fourth person at hour 7; otherwise it waits for the next person at the owner's table |
 | The owner's minutes at the hour of the pair | 45 | 45 | None: the reading from two metres and the results begin at that hour, and the day ends 45 minutes earlier |
 
-**What moves to 10 January.** Pair A of rehearsal 3 meets the game cold at the booth, and [`REHEARSAL-3.md`](REHEARSAL-3.md) tests each gate of 1 to 4 that 2 January left open or untested. With one person on 2 January, gate 3, M3 and M7 move there. With nobody, gates 2 and 3 and every measure of the session move there, and the people of 10 January are the first who play a game for two of this team. The booth page of pair A takes the strokes of M7 when the sheets of rehearsal 3 are written on 5 to 7 January.
+**What moves to 10 January.** Pair A of rehearsal 3 meets the game cold at the booth, and [`REHEARSAL-3.md`](REHEARSAL-3.md) tests each gate of 1 to 4 that 2 January left open or untested. With one person on 2 January, gate 3, M3 and M7 move there. With nobody, gates 2 and 3 and every measure of the session move there, and the pair of 10 January is the first whose play counts for a gate. The booth page of pair A takes the strokes of M7 when the sheets of rehearsal 3 are written on 5 to 7 January.
 
 **The repairs of 4 to 8 January** are named by the readings that exist. With nobody at the table these are the cold play by an agent and the owner's own rounds, each under its label, and the check of a repair fails on the commit of hour 7.
 
