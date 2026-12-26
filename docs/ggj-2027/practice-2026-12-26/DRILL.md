@@ -16,6 +16,7 @@ Evidence class: agents' texts and agent models. Nobody has played any of these p
 |---|---|---|---|---|---|---|---|
 | Before the drill | | 09:10 | | | | 7% | 1% |
 | Roots | a, seeds and pitches | 09:10:35 | 09:20:11 | 9.6 | 16 | 18% | 2% |
+| Roots | b, three checks at the same time: 11.1, 11.1 and 6.5 minutes | 09:20:43 | 09:31:49 | 11.1 | 12 | 27% | 4% |
 
 ## Cards
 
@@ -23,6 +24,23 @@ Which card changed a seed, a pitch or a verdict, and the minutes that the card c
 
 | Theme | Pitch | Card | What it changed | Said by |
 |---|---|---|---|---|
+| Roots | seeds | G-32 | Two of the eight seeds exist because of it; neither became a pitch | Designer |
+| Roots | 1 | G-13 | The seed and the pitch | Designer |
+| Roots | 1 | G-6 | The price of a bite; in the check the number behind the word | Designer, game master |
+| Roots | 1 | G-18 | The word "repairable" and the repair of the key that rests | Game master |
+| Roots | 1, 2 | G-30 | What the first person does alone | Designer |
+| Roots | 1, 3 | G-35 | The part of the loser; in pitch 3 one line of the repair | Designer, game master |
+| Roots | 1 | G-20 | The feet are counted under the ground while the eyes are on the swing | Designer |
+| Roots | 2 | G-6 | The price of the big square; the price of the flap | Designer, game master |
+| Roots | 2 | G-16 | The winner is counted over five photos | Designer |
+| Roots | 2 | G-18 | The goose keeps walking; the flap of the repair | Designer, game master |
+| Roots | 2 | G-32 | The shared mishap when both honk | Designer |
+| Roots | 3 | G-6 | The word "repairable" and the repair of the hug | Game master |
+| Roots | 3 | G-16 | Grandma's rest; in the check the waiting plan that plays as well as it can | Designer, game master |
+| Roots | 3 | G-18 | The key wriggles during a hug | Designer |
+| Roots | all | G-21, G-22, G-25, G-26, G-33, G-34 | Nothing | Designer, game masters |
+
+Minutes of the card checks for Roots: the designer wrote the answers in 0.1 minute for each pitch, the reading and the models left out. The game master of pitch 1 needed 0.2 minutes after the reading, the one of pitch 3 needed 1.0 with a run of the model, and the one of pitch 2 did not measure it. The cards were read in one or two minutes together with the other files.
 
 ## Results
 
