@@ -112,7 +112,7 @@ Act against Act over 1000 rounds: 46.0 : 47.9, and the left seat wins 44.8%.
 
 **The verb**: honk. The hands steer a goose that gathers ducklings, and press to honk at the other goose. Until the next honk is ready, the same key flaps the wings.
 
-**The loop of 30 seconds**: gather → the ducklings line up as a square that grows row by row → get close and honk → the rival's square collapses to its front row, and the rest run about for both to catch → flap out of the ring of the answer → every 15 seconds a photographer takes a family photo, and the square has to be big at that moment.
+**The loop of 30 seconds**: gather → the ducklings line up as a square that grows row by row → get close and honk → the rival's square collapses to its front row, and the rest run about for both to catch → flap out of the ring of the answer → every 15 seconds a photographer takes a family photo. The square has to be big at that moment, and only a goose that has honked since the last photo is in it.
 
 **What a bystander sees in ten seconds**: two geese, each with a neat square of ducklings. They circle each other, one swells and honks. The other one's square bursts into a yellow crowd, one row stays, and both geese run for the crowd.
 
@@ -130,7 +130,11 @@ Act against Act over 1000 rounds: 46.0 : 47.9, and the left seat wins 44.8%.
 | Hit | Of a flock, the square root stays, rounded down: 16 become 4, 49 become 7. The rest scatter within 3 metres and can join either goose after 0.7 seconds |
 | After a hit | The goose cannot be hit for 1.5 seconds; it walks, gathers, flaps and honks. A honk that is already swelling goes off with its full reach |
 | Two honks that overlap | Both hit, and both squares collapse |
-| Winner | The most ducklings in all five photos together |
+| Photo | Counts the ducklings of a goose that has honked since the last photo, for the first photo since the start. A honk counts from the moment it goes off, with or without a hit. The other goose has 0 in this photo |
+| Sign on the screen | The number above the flock is grey, and a small camera with a closed lens stands beside it, until the goose has honked. Then the lens opens and the number turns yellow. In the photo a goose that has not honked stands with its back to the camera |
+| Winner | The most ducklings in all five photos together. The same sum is a draw, 1% of rounds between two Acts, and the last picture shows both geese in one frame |
+
+**The smallest flock**: with one duckling left a flap is free, and at 7.5 presses a second it adds about 2.6 metres a second. The speed does not pay: a player who flaps without a break and otherwise plays as Act has one duckling for 17 seconds of the round and wins 1.5 : 98.5 against Act, because each new duckling tumbles off again.
 
 **Highest against lowest (G-6)**: a honk takes 6 of 9 and 56 of 64. The goose with 64 pays with speed, 3.2 against 3.7 metres a second, and gets a longer honk, 3.6 against 2.85 metres. Two flaps cost 2 ducklings and can save 12 of 16 or 56 of 64; they help near the edge of the ring.
 
@@ -141,27 +145,32 @@ Act against Act over 1000 rounds: 46.0 : 47.9, and the left seat wins 44.8%.
 | N1, Act : Wait | 80.5 : 18.5 | Lead of 15 points | Met |
 | N2, a honk that collapses a square of 16 or more, by 15 seconds | 92.5% of rounds; 21.6 times a round; first at 7.2 seconds (median) | 90% | Met |
 | N3, at second 10 | Theme 2: the whole square of one goose, the single row of the other. Act 2: the honking goose, the scattering ducklings | One of each | Met |
-| Full preparation against acting at once | Does not apply: the sentence promises no preparation. A player who waits until the rival has 25, against one who honks at any flock of 2 or more: 46 : 53 | | |
-| E1, longest round | 75 seconds in every cell of the table below; the remaining pairs of plans are not measured | Ends by its clock | Met where measured |
+| Full preparation against acting at once | Does not apply: the sentence promises no preparation. A player who waits until the rival has 25, against Act: 46 : 53 | | |
+| E1, longest round | 75 seconds in all 378 pairs of 27 plans, 100 rounds each | Ends by its clock | Met |
 | E2, rounds of 1000 that a press turned in the last ten seconds | 114 | 100 | Met |
 
 ### The table for Q5
 
-| | Act | Wait | Stay behind |
-|---|---|---|---|
-| Act | 51 : 48 | 80.5 : 18.5 | 100 : 0 |
-| Wait | 18 : 81 | 53.5 : 46 | 82.5 : 16.5 |
-| Stay behind | 0 : 100 | 12 : 87 | 48.5 : 43 |
-| By the clock, every 0.5, 0.7, 1, 1.5, 5, 5.5, 15 and 26 s, plan b, each | 51 : 48 | 80.5 : 18.5 | 100 : 0 |
+| | Act | Wait | Once before each photo | Stay behind |
+|---|---|---|---|---|
+| Act | 51 : 48 | 80.5 : 18.5 | 75.5 : 24.5 | 100 : 0 |
+| Wait | 18 : 81 | 0 : 0, all draws | 46 : 53 | 45 : 51.5 |
+| Once before each photo | 27 : 72.5 | 51 : 48.5 | 49 : 50 | 100 : 0 |
+| Stay behind | 0 : 100 | 49.5 : 48.5 | 0 : 100 | 44 : 39 |
+| By the clock, every 0.5, 0.7 and 1 s, plan b, each | 57 : 42 | 76.5 : 23 | 74 : 25.5 | 100 : 0 |
+| By the clock, every 1.5 s, plan b | 49.5 : 49.5 | 77 : 22.5 | 71.5 : 27.5 | 100 : 0 |
+| By the clock, every 5 s, plan b | 51 : 48 | 79 : 21 | 71.5 : 28 | 100 : 0 |
+| By the clock, every 5.5 s, plan b | 52 : 47 | 78.5 : 21.5 | 71.5 : 28 | 100 : 0 |
+| By the clock, every 15 and 26 s, plan b, each | 51 : 48 | 80.5 : 18.5 | 75.5 : 24.5 | 100 : 0 |
 
 | Condition | Result | The sheet's limit | |
 |---|---|---|---|
 | 1. Act leads against Wait | 62 points | 15 points | Met |
-| 2. Two who wait win fewer rounds together than two who act | 99.5% against 99% | 10 points fewer | Missed: two who wait still gather, so their rounds have a winner |
+| 2. Two who wait win fewer rounds together than two who act | 0% against 99% | 10 points fewer | Met |
 | 3. Stay behind against Act, compared with Act against itself | 0% against 51% | At most equal; below 10 points more counts as equal | Met |
-| 4. By the clock against Act, best row | 51% against 51% | The same | Met |
+| 4. By the clock against Act, best row | 57% against 51% | The same | Met |
 
-**Act**: honk at 9 ducklings or more at once, 0.2 metres inside the ring, and keep away while the rival's honk is ready. **Wait**: answer each press with one press. **Stay behind**: stay small, and play for the lead in the last 15 seconds. Of two players with the same plan, the one who presses 0.3 metres earlier wins 68% of rounds.
+**Act**: honk at 9 ducklings or more at once, 0.2 metres inside the ring, and keep away while the rival's honk is ready. **Wait**: answer each press with one press; a player who never presses wins 0% against Act. **Once before each photo**: gather, chase the rival in the last 3 seconds before a photo and honk once, at the latest just before the photo. It is the strongest of three such plans; the one that honks where it stands wins 1.5%. Two players with this plan have a winner in 99% of rounds, with 5 honks each. **Stay behind**: stay small, and play for the lead in the last 15 seconds. Of two players with the same plan, the one who presses 0.3 metres earlier wins 68% of rounds.
 
 ### The questions
 
@@ -194,7 +203,7 @@ Act against Act over 1000 rounds: 46.0 : 47.9, and the left seat wins 44.8%.
 
 **Riskiest assumption**: the round stays interesting although a honk at a big flock is right nearly every time it is ready; the choice lies in the place, the way out and the price of a flap. **Test of one hour**: two people move one finger each on a table, gather coins and lay them as a square. On a beat every 5 seconds each may say "honk" when a hand-span away, and the other keeps one row. Between two beats a player may jump a thumb's width for one coin. Five rounds of one minute. The assumption stands when a player changes the way or pays for a jump because of a coming honk or photo, and says so.
 
-**Open**: condition 2 of Q5, and E1 for the remaining pairs of plans.
+**Open**: whether a stranger reads the closed lens as "honk first".
 
 ## Pitch 3: Just One Slice
 

@@ -33,6 +33,7 @@ Evidence class: agents' texts and agent models. Nobody has played any of these p
 | Lost and Found | further repair of pitches 3 and 2 by the row "What goes back" of the step on `main` | 10:20:32 | 10:21:33 | 1.0 | 6 | 60% | 8% |
 | Lost and Found | reading of both by a further game master | 10:21:57 | 10:23:27 | 1.5 | 5 | no reading | no reading |
 | Lost and Found | the change named for pitch 3, entered and measured | 10:23:47 | 10:28:41 | 4.9 | 7 | 62% | 8% |
+| Roots | further repair of pitch 2, with the change that the second verdict names | 10:29:07 | 10:33:48 | 4.7 | 6 | 63% | 8% |
 
 ## Cards
 
@@ -125,7 +126,7 @@ Roots meets the exit test with pitch 1, after 24.3 minutes. Pitch 3 meets it too
 
 | Theme | Pitch | Change | State |
 |---|---|---|---|
-| Roots | 2 | A photo counts a goose's ducklings only when this goose has honked since the last photo | not measured after the second verdict |
+| Roots | 2 | A photo counts a goose's ducklings only when this goose has honked since the last photo | entered and measured in 4.7 minutes: condition 2 of Q5 is met (two who wait have a winner in 0% of rounds, two who act in 99%), E1 75 seconds in all 378 pairs, every other condition met. A player who honks once before each photo loses to "Act" 27 to 72.5 |
 | Waves | 2 | The arm rests for 0.9 seconds after a raised hand and after an answer, in place of 0.3 | not measured after the second verdict |
 | Waves | 3 | Handing on lasts 3.6 seconds, six sounding beats, in place of 1.8 | not measured after the second verdict |
 | Lost and Found | 2 | A loose head leaves along the lunge that hit | entered: the check's model already had this direction for a head from the neck, and a chance turn of 34 degrees (standard deviation) for a head from under the arm; the tables stay valid; the further game master reads "strong" |

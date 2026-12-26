@@ -1,0 +1,2 @@
+ends0 no change
+E1 plans 27 pairs 94 rounds each 100, longest 75
