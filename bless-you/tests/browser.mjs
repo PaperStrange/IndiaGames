@@ -700,8 +700,8 @@ function assertFigures({ mismatches, seen }, label) {
 }
 
 // 从现在起记录一局里每一段新出现的 germ 的数字，用 readWordsRecording 取回记录。每一项是 { words, covered, isInside, isBelow }：
-// covered 是文字出现的时候它的底板盖住它的帽子的高度，world 像素；isInside 表示它从出现到消失都完整地在画面里；
-// isBelow 表示它出现在帽子的下方
+// covered 是文字出现的时候它的底板盖住它的玩家的 { hat, head, body } 各自的高度，world 像素；
+// isInside 表示它从出现到消失都完整地在画面里；isBelow 表示它出现在图形的中间的下方
 const startWordsRecording = (target) =>
   target.evaluate(() => {
     const recording = [];
@@ -710,17 +710,23 @@ const startWordsRecording = (target) =>
     window.game.events.on('poststep', () => {
       if (!window.game.scene.isActive('play')) return;
       const { width, height } = window.game.canvas;
-      const figures = window.listFigures().players;
-      const boxes = figures.map((figure) => figure.getBounds());
+      const figures = window.listFigureParts().map((parts) => {
+        const boxes = Object.entries(parts).map(([name, part]) => [name, part.getBounds()]);
+        const top = Math.min(...boxes.map(([, box]) => box.top));
+        const bottom = Math.max(...boxes.map(([, box]) => box.bottom));
+        return { boxes, top, bottom, centerX: parts.body.x };
+      });
       for (const { object, kind } of window.describeEffects().effects) {
         if (!kind.endsWith('text')) continue;
         const { left, top, right, bottom, centerX, centerY } = object.getBounds();
         if (!records.has(object)) {
-          // 文字从它的帽子的上边缘或者下边缘开始，所以边缘离它最近的帽子就是它的
-          const distanceTo = (box) => Math.hypot(box.centerX - centerX, Math.min(Math.abs(box.top - bottom), Math.abs(box.bottom - top)));
-          const [owner] = boxes.toSorted((one, other) => distanceTo(one) - distanceTo(other));
-          const covered = Math.max(0, Math.min(bottom, owner.bottom) - Math.max(top, owner.top));
-          const record = { words: object.text, covered, isInside: true, isBelow: centerY > owner.centerY };
+          // 文字从它的图形的上边缘或者下边缘开始，所以边缘离它最近的图形就是它的
+          const distanceTo = (figure) =>
+            Math.hypot(figure.centerX - centerX, Math.min(Math.abs(figure.top - bottom), Math.abs(figure.bottom - top)));
+          const [owner] = figures.toSorted((one, other) => distanceTo(one) - distanceTo(other));
+          const coveredHeight = (box) => Math.max(0, Math.min(bottom, box.bottom) - Math.max(top, box.top));
+          const covered = Object.fromEntries(owner.boxes.map(([name, box]) => [name, coveredHeight(box)]));
+          const record = { words: object.text, covered, isInside: true, isBelow: centerY > (owner.top + owner.bottom) / 2 };
           records.set(object, record);
           recording.push(record);
         }
@@ -730,6 +736,19 @@ const startWordsRecording = (target) =>
   });
 
 const readWordsRecording = (target) => target.evaluate(() => window.wordsRecording);
+
+// 图形翻倒的那一刻，图形的边缘可以移动这么多 world 像素
+const FIGURE_CHANGE_WORLD_PIXELS = 4;
+
+function assertWordsBesideFigures(records, label) {
+  assert.ok(records.length > 0, `${label}: words appear beside a player`);
+  for (const { words, covered, isInside } of records) {
+    for (const [part, height] of Object.entries(covered)) {
+      assert.ok(height <= FIGURE_CHANGE_WORLD_PIXELS, `${label}: "${words}" leaves the ${part} of its player in view (${height.toFixed(1)} world px of it are covered)`);
+    }
+    assert.ok(isInside, `${label}: "${words}" stays inside the screen`);
+  }
+}
 
 // 从现在起记录每一个飞行的 germ，用 readFlightRecording 取回记录：
 //   givenCount  送出去的 germ 的数字（"-5"）的总和
@@ -1973,9 +1992,61 @@ try {
     await breathPage.close();
   }
 
+  // ---------- 桌面：由检查推进的一局，两个玩家在上面的墙边吸满气。粒子散开，germ 的数字不盖住头与身体 ----------
+  if (DUO_OFFERED) {
+    const wallPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await watch(wallPage, 'full breaths at the top wall');
+    const stepper = await openStepped(wallPage, `${baseUrl}?seed=7&lang=en`);
+    const { step, stepUntil } = stepper;
+    await startRound(wallPage, stepper, 'duo');
+    await startWordsRecording(wallPage);
+    const [first, second] = DUO_KEYS;
+    const readParticleCount = () => wallPage.evaluate(() => window.describeEffects().particleCount);
+    const stepUntilNoParticle = () => stepUntil('the last particle is gone', 1, () => window.describeEffects().particleCount === 0);
+
+    // 两个玩家走到上面的墙，玩家 1 同时走到玩家 2 的旁边，最后面朝着他
+    for (const code of [first.up, first.right, second.up]) await wallPage.keyboard.down(code);
+    await stepUntil('both players stand at the top wall', 3, (top) => window.describeRound().players.every(({ y }) => y === top), TUNING.field.top);
+    for (const code of [first.up, second.up]) await wallPage.keyboard.up(code);
+    await stepUntil('player 1 stands beside player 2', 3, () => {
+      const [one, other] = window.describeRound().players;
+      return other.x - one.x < 120;
+    });
+    await wallPage.keyboard.up(first.right);
+
+    for (const { act } of DUO_KEYS) await wallPage.keyboard.down(act);
+    await step(5);
+    await stepUntilNoParticle();
+    await stepUntil('both players are full', 3, (seconds) => window.describeRound().players.every(({ breathSeconds }) => breathSeconds >= seconds), TUNING.breath.fullSeconds);
+    const fullParticleCount = await readParticleCount();
+    assert.ok(fullParticleCount > 0, 'by default a full breath sends out particles');
+
+    // 两个人都忍着的时候，每个人多长出一个 germ；粒子消失之后玩家 1 打中玩家 2
+    await stepUntil('a germ grows', 1.5, () => window.wordsRecording.length > 0);
+    const heads = (await readRound(wallPage)).players.map(({ headTexture }) => headTexture);
+    assert.deepEqual(heads, ['head-full', 'head-full'], 'the germs grow while both players hold a full breath');
+    await stepUntilNoParticle();
+    await wallPage.keyboard.up(first.act);
+    await step(2);
+    assert.equal((await readRound(wallPage)).players[0].fullHitCount, 1, `the full ${ACT} at the wall hits`);
+    const hitParticleCount = await readParticleCount();
+    assert.ok(hitParticleCount > 0, 'by default a hit sends out particles');
+    await wallPage.keyboard.up(second.act);
+    passed(`by default a full breath sends out particles (${fullParticleCount} for two players), and a hit as well (${hitParticleCount})`);
+
+    const wallWords = await readWordsRecording(wallPage);
+    assert.deepEqual(
+      wallWords.map(({ words }) => words).toSorted(),
+      ['+1', '+1', `+${TUNING.germs.full}`, `-${TUNING.germs.full}`].toSorted(),
+      'the growth and the hit show their numbers',
+    );
+    assertWordsBesideFigures(wallWords, 'at the top wall');
+    assert.ok(wallWords.every(({ isBelow }) => isBelow), 'at the top wall the numbers stand below the figures');
+    passed(`at the top wall ${wallWords.map(({ words }) => words).join(', ')} leave the hat, the full head and the body of their player in view`);
+    await wallPage.close();
+  }
+
   // ---------- 桌面：由检查推进的一局，每一步都画出来与只计算不画，结果相同。germ 的数字出现在玩家的图形旁边 ----------
-  // 图形翻倒的那一刻，图形的边缘可以移动这么多 world 像素
-  const FIGURE_CHANGE_WORLD_PIXELS = 4;
   const steppedResults = [];
   const steppedWords = [];
   const flownCounts = [];
@@ -2004,11 +2075,7 @@ try {
   );
   passed('in every step of two rounds the germ dots, the ring of protection and the full head show the state of the rules');
   passed(`in two stepped rounds one germ flies for each germ that changes its owner (${flownCounts.join(' and ')})`);
-  assert.ok(steppedWords.length > 0, 'the stepped rounds show words beside a player');
-  for (const { words, covered, isInside } of steppedWords) {
-    assert.ok(covered <= FIGURE_CHANGE_WORLD_PIXELS, `"${words}" leaves the figure of its player in view (${covered.toFixed(1)} world px of the figure are covered)`);
-    assert.ok(isInside, `"${words}" stays inside the screen`);
-  }
+  assertWordsBesideFigures(steppedWords, 'two stepped rounds');
   const belowCount = steppedWords.filter(({ isBelow }) => isBelow).length;
   passed(`in two stepped rounds ${steppedWords.length} gains and losses appear beside the figure of their player and stay inside the screen, ${belowCount} of them below it`);
 

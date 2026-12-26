@@ -2,7 +2,7 @@
 
 A duel for two people at one device, 75 seconds a round. Both figures have a cold. Hold the key to breathe in, let go to sneeze, and blow your germs onto the other one. The player with fewer germs at the end wins.
 
-The game runs in the browser: Phaser for scenes, input, particles and scaling, Tone.js for synthesized sound and music, i18next for English, Japanese and Simplified Chinese, and Vite for the build. Versions are pinned in `package.json`. The project holds no image or audio files. `DESIGN.md` is the design record, `WAVES.md` the clock and the wave cards, `FINDINGS.md` the findings of the practice day.
+The game runs in the browser: Phaser for scenes, input, particles and scaling, Tone.js for synthesized sound and music, i18next for English, Japanese and Simplified Chinese, and Vite for the build. Versions are pinned in `package.json`. The code draws the pictures and plays the sounds: the game holds no third-party pictures, sounds or fonts.
 
 ## The rule
 
@@ -16,7 +16,7 @@ The game runs in the browser: Phaser for scenes, input, particles and scaling, T
 | Pause or lost focus | A running breath ends without a sneeze and without a rest. A key, finger or button still held starts nothing; a new press starts a new breath |
 | Winner | Fewer germs. With equal germs, the player who landed the last hit; otherwise a draw |
 
-The whole table with every number stands in `DESIGN.md` under "Rule", and the numbers in `src/tuning.js`.
+Every number of the rule stands in `src/tuning.js`, and the rule itself in `src/rules.js`.
 
 ## Controls
 
@@ -61,7 +61,7 @@ node tests/bot-duels.mjs [rounds]          # the three plans of the bots against
 npm run build:engine   # writes engine/phaser.esm.min.js; only after a change of the version of Phaser
 ```
 
-A command that starts a browser needs `TMPDIR` set to an existing folder with an absolute path (see `CLAUDE.md`).
+The browser checks use Chromium, which `npx playwright install chromium` downloads. When the variable `TMPDIR` is set, it names an existing folder by its absolute path, without `..` in it.
 
 **One file**: `dist/index.html` opens by double click, without a server. The licence texts of the code inside it lie beside it, so the folder is passed on as a whole.
 
@@ -85,7 +85,6 @@ A command that starts a browser needs `TMPDIR` set to an existing folder with an
 | `src/looks/*.js`, `src/art.js`, `src/figure.js` | Colours and grounds, textures and text styles, the figure of a player with its germs | game-artist |
 | `src/sounds.js` | Instruments, sound effects, music, the volume and the mute state | audio-designer |
 | `src/locales.js` | All player-facing text in three languages | writer-localizer |
-| `DESIGN.md`, `WAVES.md` | The design record; the clock and the wave cards | game-designer; producer |
 
 ## How the pieces work
 
@@ -102,3 +101,11 @@ A command that starts a browser needs `TMPDIR` set to an existing folder with an
 - **Gamepad**: the checks call the functions behind the gamepad button. The browser's own gamepad events are unchecked.
 - **Touch inside a frame**: a tap starts the round and a held finger walks, and the frame gets no keyboard focus from the tap.
 - **Portrait phones**: the turn hint covers the canvas, whose text is too small there.
+
+## Licence
+
+Copyright (c) 2026 PaperStrange. All rights reserved.
+
+You may play this game. Every other use needs the permission of the copyright holder.
+
+The open-source libraries inside the game keep their own licences, which stand in the files beside it.

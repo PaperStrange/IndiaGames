@@ -173,6 +173,14 @@ export class PlayScene extends Phaser.Scene {
     if (reason !== null) this.finish(reason);
   }
 
+  // 玩家 index 的整个图形此刻的边界：帽子、头（吸满气时包括星形）、身体，以及看得见的保护的圆环
+  figureBounds(index) {
+    const { hat, parts } = this.figures[index];
+    const bounds = hat.getBounds();
+    for (const part of parts()) if (part.visible) Phaser.Geom.Rectangle.Union(bounds, part.getBounds(), bounds);
+    return bounds;
+  }
+
   // 规则报告的一件事变成声音与画面。before 是这一步之前的 round，喷嚏打中的位置从里面读取
   tell(event, before) {
     const { type, player } = event;
@@ -197,16 +205,17 @@ export class PlayScene extends Phaser.Scene {
         happen(this, 'hit', {
           ...placeOf(target),
           words: `+${moved}`,
+          bounds: this.figureBounds(target),
           figure: this.figures[target].hat,
           from: { x: sneezerPlace.x, y: sneezerPlace.y },
           count: moved,
         });
-        if (moved > 0) happen(this, 'gave', { ...placeOf(player), words: `-${moved}`, figure: this.figures[player].hat });
+        if (moved > 0) happen(this, 'gave', { ...placeOf(player), words: `-${moved}`, bounds: this.figureBounds(player) });
         if (full) this.lessons.learn(player, 'blow');
         break;
       }
       case 'grow':
-        this.figures.forEach(({ hat }, index) => happen(this, 'grow', { ...placeOf(index), words: '+1', figure: hat }));
+        this.figures.forEach((figure, index) => happen(this, 'grow', { ...placeOf(index), words: '+1', bounds: this.figureBounds(index) }));
         break;
       default:
         throw new Error(`Unknown event "${type}"`);

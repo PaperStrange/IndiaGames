@@ -16,7 +16,8 @@ const WORDS_TRAVEL = 48;
 // details 是这一次的情况，每种声音与 effect 从里面读取自己需要的部分：
 //   x, y      发生的位置，world 像素
 //   words     显示片刻的文字，例如 "+5"
-//   figure    得到 words 的那个图形，一个 sprite 或 image，words 出现在它的上方或者下方
+//   bounds    得到 words 的整个图形的边界，一个 Phaser 的 Rectangle，words 出现在它的上方或者下方
+//   figure    germ 飞向的图形，一个 image
 //   notice    显示 words 的一个 text，它有自己的位置
 //   player    这件事属于哪个玩家，编号从 0 开始
 //   mark      玩家身上的标记，一个 image
@@ -55,12 +56,12 @@ export const EFFECTS = {
     scene.sparks.explode(count, x, y);
   },
 
-  // 文字的底板从 figure 的上边缘开始，向上移动并逐渐淡出；上方的空间不够它移动时，它从 figure 的下边缘开始，向下移动。
-  // 所以图形露在外面，文字也一直在画面里。减少动态效果时它保持静止，到时间后消失
-  words(scene, { role }, { words, figure }) {
+  // 文字的底板从 bounds 的上边缘开始，向上移动并逐渐淡出；上方的空间不够它移动时，它从 bounds 的下边缘开始，向下移动。
+  // 所以整个图形露在外面，文字也一直在画面里。减少动态效果时它保持静止，到时间后消失
+  words(scene, { role }, { words, bounds }) {
     const text = addText(scene, 0, 0, words, SIZES.smallestText, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
     const { width, height } = text.getBounds();
-    const { centerX, top, bottom } = figure.getBounds();
+    const { centerX, top, bottom } = bounds;
     const rightmostX = scene.cameras.main.width - width / 2;
     const x = Math.min(Math.max(centerX, width / 2), rightmostX);
     const isAbove = top >= height + WORDS_TRAVEL;

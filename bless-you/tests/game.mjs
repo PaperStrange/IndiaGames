@@ -188,7 +188,26 @@ function listFigures() {
   };
 }
 
-const PAGE_FUNCTIONS = [describeRound, describeEffects, listFlyingGerms, pressAct, releaseAct, performAct, learnLesson, endRound, listFigures];
+// listFigureParts() 返回每个玩家的图形的三个部分 { hat, head, body }，都是 Phaser 的对象，按玩家编号排列。吸满气时 head 包括身后的星
+function listFigureParts() {
+  return window.game.scene.getScene('play').figures.map(({ hat, parts }) => {
+    const partOf = (prefix) => parts().find(({ texture }) => texture.key.startsWith(prefix));
+    return { hat, head: partOf('head'), body: partOf('body') };
+  });
+}
+
+const PAGE_FUNCTIONS = [
+  describeRound,
+  describeEffects,
+  listFlyingGerms,
+  pressAct,
+  releaseAct,
+  performAct,
+  learnLesson,
+  endRound,
+  listFigures,
+  listFigureParts,
+];
 
 // 在 page.goto 之前调用
 export const installGameReader = (page) => page.addInitScript(PAGE_FUNCTIONS.map((pageFunction) => `window.${pageFunction.name} = ${pageFunction};`).join('\n'));
