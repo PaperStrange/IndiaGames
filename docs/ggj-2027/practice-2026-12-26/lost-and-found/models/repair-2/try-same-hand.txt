@@ -1,0 +1,14 @@
+{"roundSeconds":60,"glassesSpeed":260,"flashPauseSeconds":0.5,"strideLength":150,"strideSeconds":0.65,"strideSpeedup":0.95,"minStrideSeconds":0.55,"footWobble":55,"footRadius":70,"shadowSeconds":0.55,"armLength":90,"patSeconds":1.1,"patDelaySeconds":0.3,"patRadius":65,"wearSeconds":1.5,"sneezeLength":620,"landSafeSeconds":0.6,"crackSafeSeconds":1,"crackPrice":1,"fullFlight":true,"keyAlways":true,"hurryLength":150,"hurryWobble":55,"kneelCallRadius":150,"noseLockSeconds":0.3,"reaction":0.25,"steerError":25,"recallSeconds":1.5,"cornerDelaySeconds":0.1}
+designer Act |  points 14.72 cracks 0.63 reunions 15.35 shortest 60 s key idle 20.56 s = 34.27% longest 0.51 s max 0.67 presses 31.38
+second Act   |  points 17.45 cracks 0.13 reunions 17.57 shortest 60 s key idle 28.41 s = 47.35% longest 0.57 s max 0.80 presses 46.04 | against designer Act 95 : 0.5
+Act is second | Act against Act with other hand errors 35.5 : 35.5
+  N2 near {"within15":94.5,"inRound":100,"perRound":11.4,"medianFirst":4.5}
+  N2 missed {"within15":94.5,"inRound":100,"perRound":11.3,"medianFirst":4.5}
+  N2 crushed {"within15":2.5,"inRound":11,"perRound":0.1,"medianFirst":24.6}
+  N2 found {"within15":100,"inRound":100,"perRound":17.6,"medianFirst":2.9}
+corner, stays | against Act 2.5 : 92 | against Wait 100 : 0 |  points 14.79 cracks 0.58 reunions 15.37 shortest 60 s key idle 21.45 s = 35.75% longest 0.63 s max 0.80 presses 34.02 | near {"within15":100,"inRound":100,"perRound":20.5,"medianFirst":3.2}
+corner, aside | against Act 33 : 44 | against Wait 100 : 0 |  points 17.31 cracks 0.16 reunions 17.47 shortest 60 s key idle 39.87 s = 66.45% longest 0.64 s max 0.80 presses 74.35 | near {"within15":93,"inRound":100,"perRound":10.4,"medianFirst":6}
+shortest leap, stays | against Act 1 : 92.5 | against Wait 100 : 0 |  points 14.73 cracks 0.66 reunions 15.38 shortest 60 s key idle 21.51 s = 35.85% longest 0.63 s max 0.80 presses 34.18 | near {"within15":100,"inRound":100,"perRound":20.2,"medianFirst":3.2}
+shortest leap, aside | against Act 30 : 41.5 | against Wait 100 : 0 |  points 17.22 cracks 0.13 reunions 17.35 shortest 60 s key idle 39.74 s = 66.23% longest 0.65 s max 0.80 presses 74.08 | near {"within15":92.5,"inRound":100,"perRound":10.4,"medianFirst":5.8}
+growth: 4 reunions, one step 3.4 s, whole 13.61 s, reached in 200 of 200 rounds
+clock 0.13 s | a 0 : 100 | b 6.5 : 80 | a: points 9.49 cracks 1.47 reunions 10.81 shortest 60 s key idle 56.17 s = 93.62% longest 0.74 s max 0.80 presses 108.85

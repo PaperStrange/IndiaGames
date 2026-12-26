@@ -1,0 +1,28 @@
+{"roundSeconds":60,"glassesSpeed":260,"flashPauseSeconds":0.6,"strideLength":150,"strideSeconds":0.65,"strideSpeedup":0.95,"minStrideSeconds":0.55,"footWobble":55,"footRadius":70,"shadowSeconds":0.55,"armLength":90,"patSeconds":1.1,"patDelaySeconds":0.3,"patRadius":65,"wearSeconds":1.5,"sneezeLength":620,"landSafeSeconds":0.6,"crackSafeSeconds":1,"crackPrice":1,"fullFlight":true,"keyAlways":true,"hurryLength":150,"hurryWobble":55,"kneelCallRadius":150,"noseLockSeconds":0.3,"reaction":0.25,"steerError":25,"recallSeconds":1.5,"cornerDelaySeconds":0}
+designer Act |  points 13.68 cracks 0.59 reunions 14.27 shortest 60 s key idle 21.99 s = 36.65% longest 0.6 s max 0.67 presses 29.16
+second Act   |  points 16.56 cracks 0.14 reunions 16.7 shortest 60 s key idle 31.23 s = 52.05% longest 0.66 s max 0.90 presses 43.63 | against designer Act 93 : 1.5
+Act is second | Act against Act with other hand errors 46.5 : 32.5
+  N2 near {"within15":96.5,"inRound":100,"perRound":10.7,"medianFirst":4.4}
+  N2 missed {"within15":96.5,"inRound":100,"perRound":10.6,"medianFirst":4.4}
+  N2 crushed {"within15":2.5,"inRound":14,"perRound":0.1,"medianFirst":38.2}
+  N2 found {"within15":100,"inRound":100,"perRound":16.7,"medianFirst":2.9}
+corner, stays | against Act 2 : 88 | against Wait 100 : 0 |  points 14.1 cracks 0.56 reunions 14.65 shortest 60 s key idle 23.59 s = 39.32% longest 0.63 s max 0.73 presses 32.81 | near {"within15":100,"inRound":100,"perRound":19.2,"medianFirst":3.2}
+corner, aside | against Act 25.5 : 47 | against Wait 100 : 0 |  points 16.1 cracks 0.16 reunions 16.25 shortest 60 s key idle 39.64 s = 66.06% longest 0.65 s max 0.90 presses 64.16 | near {"within15":95.5,"inRound":100,"perRound":11.1,"medianFirst":5.4}
+shortest leap, stays | against Act 3 : 88.5 | against Wait 100 : 0 |  points 14.12 cracks 0.44 reunions 14.56 shortest 60 s key idle 23.33 s = 38.89% longest 0.63 s max 0.77 presses 32.33 | near {"within15":100,"inRound":100,"perRound":19.4,"medianFirst":3.2}
+shortest leap, aside | against Act 24 : 54 | against Wait 100 : 0 |  points 15.97 cracks 0.22 reunions 16.18 shortest 60 s key idle 39.45 s = 65.76% longest 0.65 s max 0.90 presses 63.84 | near {"within15":93,"inRound":100,"perRound":10.9,"medianFirst":5.5}
+never presses, dodges |  points 0.2 cracks 0 reunions 0.2 shortest 60 s key idle 0.56 s = 0.93% longest 0.5 s max 0.50 presses 0 | against Act 0 : 100
+never presses, runs to the hands |  points 6.28 cracks 0.01 reunions 6.29 shortest 60 s key idle 2.32 s = 3.87% longest 0.5 s max 0.50 presses 0 | against Act 0 : 100
+nothing at all |  points 0.26 cracks 1.75 reunions 0.3 shortest 60 s key idle 0.59 s = 0.98% longest 0.5 s max 0.50 presses 0 | against Act 0 : 100
+late, Act in the last 15 s |  points 4.28 cracks 0.04 reunions 4.32 shortest 60 s key idle 7.53 s = 12.55% longest 0.61 s max 0.90 presses 9.91 | against Act 0 : 100
+late against runs to the hands 10 : 80.5
+growth: 4 reunions, one step 3.51 s, whole 14.06 s, reached in 200 of 200 rounds
+clock 0.13 s | a 0 : 99 | b 14 : 67 | a: points 11.06 cracks 0.87 reunions 11.85 shortest 60 s key idle 54.22 s = 90.37% longest 0.82 s max 0.90 presses 88.58
+clock 0.55 s | a 0 : 98 | b 18 : 63.5 | a: points 13.14 cracks 0.25 reunions 13.38 shortest 60 s key idle 32.3 s = 53.84% longest 0.72 s max 0.90 presses 47.91
+clock 0.60 s | a 0.5 : 97.5 | b 16.5 : 63 | a: points 13.04 cracks 0.2 reunions 13.23 shortest 60 s key idle 31.67 s = 52.78% longest 0.69 s max 0.90 presses 48.68
+clock 0.65 s | a 0.5 : 98 | b 19 : 61 | a: points 11.51 cracks 0.9 reunions 12.4 shortest 60 s key idle 53.04 s = 88.39% longest 0.82 s max 0.90 presses 86.97
+clock 0.30 s | a 1.5 : 94 | b 14 : 67 | a: points 13.3 cracks 0.33 reunions 13.63 shortest 60 s key idle 41.14 s = 68.57% longest 0.82 s max 0.90 presses 65.13
+clock 1.10 s | a 0 : 99.5 | b 35 : 34 | a: points 12.34 cracks 0.27 reunions 12.61 shortest 60 s key idle 31.45 s = 52.42% longest 0.79 s max 0.90 presses 47.52
+clock 1.50 s | a 0.5 : 98.5 | b 43 : 30 | a: points 13.05 cracks 0.14 reunions 13.18 shortest 60 s key idle 24.85 s = 41.41% longest 0.79 s max 0.90 presses 36.48
+clock 1.00 s | a 1 : 94.5 | b 38 : 42 | a: points 13.21 cracks 0.3 reunions 13.5 shortest 60 s key idle 36.1 s = 60.16% longest 0.75 s max 0.90 presses 57.22
+E1 longest round 60.00 s
+E2 this round against the own earlier round: leader at 50 s in 728 of 1000, did not win 130, turned by a press 121; rounds in which the presses after 50 s add points 848

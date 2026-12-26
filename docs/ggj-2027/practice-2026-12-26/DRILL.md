@@ -32,6 +32,7 @@ Evidence class: agents' texts and agent models. Nobody has played any of these p
 | Lost and Found | whole step | 09:58:18 | 10:20:02 | 21.7 | 45, the pick not included | from 47% to 59% | from 6% to 8% |
 | Lost and Found | further repair of pitches 3 and 2 by the row "What goes back" of the step on `main` | 10:20:32 | 10:21:33 | 1.0 | 6 | 60% | 8% |
 | Lost and Found | reading of both by a further game master | 10:21:57 | 10:23:27 | 1.5 | 5 | no reading | no reading |
+| Lost and Found | the change named for pitch 3, entered and measured | 10:23:47 | 10:28:41 | 4.9 | 7 | 62% | 8% |
 
 ## Cards
 
@@ -127,3 +128,6 @@ Roots meets the exit test with pitch 1, after 24.3 minutes. Pitch 3 meets it too
 | Roots | 2 | A photo counts a goose's ducklings only when this goose has honked since the last photo | not measured after the second verdict |
 | Waves | 2 | The arm rests for 0.9 seconds after a raised hand and after an answer, in place of 0.3 | not measured after the second verdict |
 | Waves | 3 | Handing on lasts 3.6 seconds, six sounding beats, in place of 1.8 | not measured after the second verdict |
+| Lost and Found | 2 | A loose head leaves along the lunge that hit | entered: the check's model already had this direction for a head from the neck, and a chance turn of 34 degrees (standard deviation) for a head from under the arm; the tables stay valid; the further game master reads "strong" |
+| Lost and Found | 3 | Every round lasts 60 seconds, and a crack takes one mark away | entered and measured in 1.0 minute: limit 3 is kept, all other conditions that apply are met; the further game master reads "repairable" and names the next line |
+| Lost and Found | 3 | Every flight ends 620 px from the man, turned inside the room where a wall stands in the way | entered and measured in 4.9 minutes, with the pause of a flash at 0.6 seconds in place of 0.5. Before it, a player who chose the shortest leap won 90.5 to 3.5 against "Act"; with it, 25.5 to 47. Every condition that applies is met. No game master has read the text after this change |

@@ -216,7 +216,7 @@ Kept: steering, two-player mode, the dash with its speed, pause and trail (value
 
 **The verb**: flash and hop aside. The hands steer the glasses and press to catch the light: "here I am".
 
-**The 30-second loop**: flash → the man turns and hurries to the spot → hop out from under his shoes, flash again to lead him → slip under his hands → he puts you on and beams → leap off his nose in a direction of your choice, or be sneezed away → his steps come quicker. In the model this takes a little under three seconds each time, and each reunion adds a mark to a row that stands beside the row of the best earlier round.
+**The 30-second loop**: flash → the man turns and hurries to the spot → hop out from under his shoes, flash again to lead him → slip under his hands → he puts you on and beams → leap off his nose in a direction of your choice, or be sneezed away → his steps come quicker. In the model this takes about three and a half seconds each time, and each reunion adds a mark to a row that stands beside the row of the best earlier round.
 
 **What a bystander sees in ten seconds**: a huge man with narrowed eyes feels his way through a room, a tiny pair of glasses winks at him, and his shoe comes down beside it.
 
@@ -227,9 +227,9 @@ Kept: steering, two-player mode, the dash with its speed, pause and trail (value
 | Room | 1280 × 720, glasses at (900, 420), man at (250, 300) |
 | Round | Always 60 s |
 | Glasses | 260 px/s |
-| Press, pause | A flash, every time, with a pause of 0.5 s |
+| Press, pause | A flash, every time, with a pause of 0.6 s |
 | Press while he walks | The newest flash is his goal, and he hurries: with no shadow on the floor, the next one appears at once |
-| Press while he kneels | Within 150 px of him his hands go to the flash and he kneels for 1.1 s again. Farther away, he gets up and walks to the flash |
+| Press while he kneels | Within 150 px of him his hands go to the flash and he kneels for 1.1 s again; the 0.3 s before his hands find start again too. Farther away, he gets up and walks to the flash |
 | Press on his nose | From 0.3 s on, the glasses leap 620 px in the direction the player steers |
 | The man without a flash | Walks to a place chosen by chance |
 | His steps | 150 px, one every 0.65 s; 5% quicker after each reunion, at the quickest 0.55 s, reached after four; each lands off its line by 55 px (standard deviation) |
@@ -237,12 +237,13 @@ Kept: steering, two-player mode, the dash with its speed, pause and trail (value
 | Shoe | Radius 70 px. Under it the glasses crack and one mark is taken away; the lowest count is zero. They cannot crack again for 1 s |
 | His hands | Within 90 px of the place he kneels for 1.1 s; after the first 0.3 s, glasses within 65 px of the place are found |
 | Reunion | One mark. With no press he sneezes the glasses 620 px away after 1.5 s, in a direction chosen by chance |
-| A flight | Takes 0 s: the glasses are at the landing place in the next step of the model, at least 60 px from a wall. Steering works from there at once, the key when its pause of 0.5 s is over (after a sneeze at once). For 0.6 s after the landing the glasses cannot crack; the picture of the flight is a trail drawn during that time |
+| A flight | Takes 0 s: the glasses are at the landing place in the next step of the model. Steering works from there at once, the key when its pause of 0.6 s is over (after a sneeze at once). For 0.6 s after the landing the glasses cannot crack; the picture of the flight is a trail drawn during that time |
+| A flight that meets a wall | Every leap and sneeze ends exactly 620 px from the man and at least 60 px from each wall. A direction that would end outside turns to the nearest one that ends inside |
 | A won round | More marks than the player's best earlier round |
 | The first round | Neither won nor lost: its row becomes the row to beat |
 | As many marks as the best round | A draw; the row to beat stays |
 
-The price of a press is the hurried step: whoever presses at every chance brings the shoe down on the glasses and pays with marks. One mark is about 2.8 s of play (60 s for 21.4 marks). By arithmetic (G-6): a person who answers the shadow after 0.25 s moves 78 px, and the shoe has a radius of 70 px.
+The price of a press is the hurried step: whoever presses at every chance brings the shoe down on the glasses and pays with marks. One mark is about 3.6 s of play (60 s for 16.6 marks). By arithmetic (G-6): a person who answers the shadow after 0.25 s moves 78 px, and the shoe has a radius of 70 px.
 
 ### Numbers
 
@@ -250,51 +251,53 @@ For one person the two results of the same round are compared: more marks agains
 
 | | Reached | Limit |
 |---|---|---|
-| N1 | "Act" 100 : 0 "Wait"; mean marks 21.4 and 6.2 | lead of 15 points |
-| N2 | The shoe comes down with less than 50 px between its edge and the glasses' centre and does not crack them: within 15 s in 100% of rounds, 18.3 times a round, first at second 4.4 (median) | 90% within 15 s |
+| N1 | "Act" 100 : 0 "Wait"; mean marks 16.6 and 6.3 | lead of 15 points |
+| N2 | The shoe comes down with less than 50 px between its edge and the glasses' centre and does not crack them: within 15 s in 96.5% of rounds, 10.6 times a round, first at second 4.4 (median) | 90% within 15 s |
 | N3 | Theme 2: the hands that feel over the floor, the winking glasses. Act 2: the shadow of the shoe, the print beside the glasses | one of each |
 | Preparation | Does not apply: the pitch promises no big act after a preparation | |
 | E1 | Each plan alone, 100 rounds, a player who presses and steers nothing included: every round lasts 60.0 s and gives a number of marks | ends at its clock or earlier |
-| E2 | Does not apply to a rival, because one person plays. Against an own earlier round with the same chance events: 146 of 1000 rounds turned by a press | 100 of 1000 |
+| E2 | Does not apply to a rival, because one person plays. Against an own earlier round with the same chance events: 121 of 1000 rounds turned by a press | 100 of 1000 |
 
 A real earlier round has other chance events, so the figure for E2 describes how open the end is.
 
-"Act" gets 1.1 cracks and 22.5 reunions a round. With an answer after 0.4 s: 3.2 cracks, 19.6 marks, N2 99.5%, and 7.5 presses a second lose 0 : 100 in plan a and 10.5 : 81.5 in plan b. Strangers may crack often; the marks that a crack takes are the first value to tune after a person has played.
+"Act" gets 0.1 cracks and 16.7 reunions a round. With an answer after 0.4 s: 1.1 cracks, 15.8 marks, N2 93.5%, and 7.5 presses a second lose 1.5 : 96.5 in plan a and 17.5 : 68 in plan b. Strangers may crack often; the marks that a crack takes are the first value to tune after a person has played.
 
 ### Table for Q5
 
 | | Act | Wait |
 |---|---|---|
-| Act | 38 : 40.5 | 100 : 0 |
+| Act | 46.5 : 32.5 | 100 : 0 |
 | Wait | 0 : 100 | the same round |
-| Late | 0 : 100 | 20.5 : 63.5 |
+| Late | 0 : 100 | 10 : 80.5 |
+| Leap into the corner, stand aside | 25.5 : 47 | 100 : 0 |
+| Leap into the corner, stay at the flash | 2 : 88 | 100 : 0 |
 
 | By the clock, against "Act" | Plan a | Plan b |
 |---|---|---|
-| Every 0.13 s (7.5 presses a second) | 0 : 100 | 3.5 : 87.5 |
-| Pause of the flash, 0.5 s | 0 : 100 | 3.5 : 87.5 |
-| Step, 0.65 s | 0 : 100 | 20.5 : 64.5 |
-| Shadow and quickest step, 0.55 s | 0 : 100 | 5 : 91.5 |
-| Until his hands find, and until the leap, 0.3 s | 0.5 : 98.5 | 3.5 : 87.5 |
-| Kneeling, 1.1 s | 0 : 100 | 31 : 52.5 |
-| On the nose, 1.5 s | 0 : 100 | 41 : 42 |
-| Protection after a crack, 1 s | 0 : 100 | 32 : 53.5 |
-| Protection after a flight, 0.6 s | 0 : 98.5 | 7.5 : 86.5 |
-| Growth, one step, 2.9 s | 0 : 100 | 38 : 40.5 |
-| Growth, whole, 11.7 s | 0 : 100 | 38 : 40.5 |
+| Every 0.13 s (7.5 presses a second) | 0 : 99 | 14 : 67 |
+| Pause of the flash and protection after a flight, 0.6 s | 0.5 : 97.5 | 16.5 : 63 |
+| Step, 0.65 s | 0.5 : 98 | 19 : 61 |
+| Shadow and quickest step, 0.55 s | 0 : 98 | 18 : 63.5 |
+| Until his hands find, and until the leap, 0.3 s | 1.5 : 94 | 14 : 67 |
+| Kneeling, 1.1 s | 0 : 99.5 | 35 : 34 |
+| On the nose, 1.5 s | 0.5 : 98.5 | 43 : 30 |
+| Protection after a crack, 1 s | 1 : 94.5 | 38 : 42 |
+| Growth, one step, 3.5 s | 0 : 100 | 46.5 : 32.5 |
+| Growth, whole, 14.1 s | 0 : 100 | 46.5 : 32.5 |
 
-7.5 presses a second, plan a, end with 10.1 marks against 21.4.
+7.5 presses a second, plan a, end with 11.1 marks against 16.6. "Leap into the corner" ends with 16.1 marks and 0.2 cracks when it stands aside, and with 14.1 marks and 0.6 cracks when it stays.
 
-- **"Act"**: approach him to 420 px and flash; wait 110 px beside the end of his way; go under his hands when he kneels. Flash again when the new place is at least 110 px closer to him, or after 1.5 s with no flash, while he is more than 240 px away. Leap towards the nearest wall.
+- **"Act"**: approach him to 420 px and flash; wait 110 px beside the end of his way; go under his hands when he kneels. Flash again when the new place is at least 110 px closer to him, or after 1.5 s with no flash, while he is more than 240 px away. Leap as soon as the hand can, in any direction, because every flight is equally long.
+- **"Leap into the corner"**: leaps towards the nearest corner the moment the key works and flashes again as soon as the pause is over.
 - **"Wait"**: never presses, dodges, and runs to the place where he kneels by chance.
 - **"Late"**: dodges for 45 s and plays "Act" for the last 15 s. It takes the place of "Stay behind", which does not apply: one person has nobody to trail, and no rule helps a trailing player.
 
 | Condition | Reached | Limit |
 |---|---|---|
 | 1. "Act" against "Wait" | lead 100 points | 15 points |
-| 2. Two who wait against two who act | Does not apply to pairs, because one person plays. Mean marks: "Act" 21.4, "Wait" 6.2 | "Act" higher |
-| 3. "Stay behind" | Does not apply, for the reason above. "Late" against "Act": 0% | 38%, "Act" against itself |
-| 4. "By the clock" against "Act" | highest row 41% | 38%, "Act" against itself; a difference below 10 points counts as equal |
+| 2. Two who wait against two who act | Does not apply to pairs, because one person plays. Mean marks: "Act" 16.6, "Wait" 6.3 | "Act" higher |
+| 3. "Stay behind" | Does not apply, for the reason above. "Late" against "Act": 0% | 46.5%, "Act" against itself |
+| 4. "By the clock" against "Act" | highest row 46.5% | 46.5%, "Act" against itself |
 
 ### Answers
 
@@ -303,7 +306,7 @@ A real earlier round has other chance events, so the figure for E2 describes how
 - **Q3**: the hands that search a hand's breadth away from the glasses.
 - **Q4**: two for steering and one for the action.
 - **Q5**: the flash, whose newest place is his goal, and the leap from his nose, from second 0.5 to the end.
-- **Q6**: "Act": 32.8 s, 54.7% of the round. At 7.5 presses a second: 56.2 s, 93.6%. The key works again at most 0.8 s after a press or a reunion. Steering works throughout, and on the nose it chooses the direction of the leap.
+- **Q6**: "Act": 31.2 s, 52.1% of the round. At 7.5 presses a second: 54.2 s, 90.4%. The key works again at most 0.9 s after a press or a reunion. Steering works throughout, and on the nose it chooses the direction of the leap.
 - **Q7**: the room sees which way the man turns while the player watches the place under the hands: "Shoe!" A hurried step can follow a flash after 0.55 s, so the call has to come when he turns.
 - **Q8**: a kneeling giant with narrowed eyes, his hand beside a tiny pair of glasses.
 
