@@ -22,6 +22,7 @@ Evidence class: agents' texts and agent models. Nobody has played any of these p
 | Roots | d, second verdict | 09:33:56 | 09:34:54 | 1.0 | 5 | 30% | 4% |
 | Roots | whole step | 09:10:35 | 09:34:54 | 24.3 | 45 with the owner's pick | from 7% to 30% | from 1% to 4% |
 | Waves | a, seeds and pitches | 09:35:21 | 09:41:11 | 5.8 | 16 | 37% | 5% |
+| Waves | b, three checks at the same time: 11.1, 8.8 and 3.9 minutes | 09:41:47 | 09:52:54 | 11.1 | 12 | 44% | 6% |
 
 ## Cards
 
@@ -44,8 +45,27 @@ Which card changed a seed, a pitch or a verdict, and the minutes that the card c
 | Roots | 3 | G-16 | Grandma's rest; in the check the waiting plan that plays as well as it can | Designer, game master |
 | Roots | 3 | G-18 | The key wriggles during a hug | Designer |
 | Roots | all | G-21, G-22, G-25, G-26, G-33, G-34 | Nothing | Designer, game masters |
+| Waves | seeds | G-32 | The mishap that threatens both in three seeds, one of them pitch 1 | Designer |
+| Waves | seeds | G-14 | One seed, which did not become a pitch | Designer |
+| Waves | 1 | G-15 | The rise before the drop; in the check the word (from "strong" to "repairable") and the repair | Designer, game master |
+| Waves | 1, 2 | G-6 | The strength of the water that comes back; a hand raised to a busy rival gives nothing | Designer |
+| Waves | 1, 2 | G-16 | A further waiting plan in the models | Designer, game master |
+| Waves | 1, 2 | G-18 | A press during the tumble counts; in the check of pitch 2 the shorter busy arm | Designer, game master |
+| Waves | 1, 2 | G-20 | The bicycle and the lanes of pitch 2; the danger from behind in pitch 1 | Designer |
+| Waves | 1, 2, 3 | G-21 | The seconds of each call; in the check of pitch 2 the 2 points of a bicycle hit | Designer, game master |
+| Waves | 3 | G-22 | The call names the kind of noise | Designer |
+| Waves | 3 | G-25 | The beat of 600 ms and the width of a press | Designer |
+| Waves | 3 | G-26 | The bar of three sounding beats and a silent one; in the check the length of the handing on | Designer, game master |
+| Waves | 2 | G-27 | The largest lead | Designer |
+| Waves | 1, 2 | G-30 | What the first person does alone | Designer |
+| Waves | 2 | G-33 | The form and the prices of the pretence. The check found a weakness that the card passes: a leader who pretends without pause | Designer, game master |
+| Waves | 2, 3 | G-35 | The turn that passes to the loser; the face that coughs | Designer, game master |
+| Waves | 3 | G-19 | The limit of four noises for one holder | Game master |
+| Waves | all | G-24, G-28, G-34 | Nothing | Designer, game masters |
 
 Minutes of the card checks for Roots: the designer wrote the answers in 0.1 minute for each pitch, the reading and the models left out. The game master of pitch 1 needed 0.2 minutes after the reading, the one of pitch 3 needed 1.0 with a run of the model, and the one of pitch 2 did not measure it. The cards were read in one or two minutes together with the other files.
+
+Minutes of the card checks for Waves: the designer wrote the answers in 0.1 minute for each pitch. The game master of pitch 2 needed 0.9 minutes and up to 0.8 more for a run of the model. The other two did not measure it: they used the cards while they planned the model.
 
 ## Results
 
