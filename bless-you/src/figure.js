@@ -39,6 +39,37 @@ const headStage = (breathSeconds) => {
   return share === 0 ? 0 : Math.min(stepCount, Math.floor(share * stepCount + 1e-6) + 1);
 };
 
+// 第 position 个 germ 离身体中心的偏移
+const germOffset = (position) => {
+  const distance = GERM_SPACING * Math.sqrt(position + 0.5);
+  return { x: Math.cos(position * GERM_TURN) * distance, y: BODY_Y + Math.sin(position * GERM_TURN) * distance };
+};
+
+// 结算画面上静止的图形：粉色的脸、平时的帽子与 germs 个 germ，大小是一局里的 RESULT_SCALE 倍。
+// 玩家 1 朝右，玩家 2 朝左。pose 是 'winner'、'loser' 或 'draw'，只有 'loser' 躺下，头朝画面的外侧
+const RESULT_SCALE = 1.6;
+export function addResultFigure(scene, index, { x, y, germs, pose }) {
+  const facing = index === 0 ? 0 : Math.PI;
+  const headY = NECK_Y - HEAD_RADIUS;
+  const noseDistance = HEAD_RADIUS - 6;
+  const { width, height, centre } = PLAYER_FIGURE;
+  const parts = [
+    scene.add.image(0, BODY_Y, 'body'),
+    ...Array.from({ length: germs }, (unused, position) => {
+      const offset = germOffset(position);
+      return scene.add.image(offset.x, offset.y, 'germ');
+    }),
+    scene.add.image(0, headY, headTexture(0)),
+    scene.add.image(Math.cos(facing) * noseDistance, headY, 'nose').setOrigin(0, 0.5).setRotation(facing),
+    scene.add.image(0, headY - HEAD_RADIUS + HAT_OVERLAP, HAT_LOOKS[index].normal).setOrigin(centre.x / width, centre.y / height),
+  ];
+  const lyingAngle = index === 0 ? -LYING_ANGLE : LYING_ANGLE;
+  return scene.add
+    .container(x, y, parts)
+    .setScale(RESULT_SCALE)
+    .setRotation(pose === 'loser' ? lyingAngle : 0);
+}
+
 export function createFigure(scene, index) {
   // 一个图形的各部分按 order 从下到上排列，玩家 2 的整个图形画在玩家 1 的上面
   const addPart = (texture, order) => scene.add.image(0, 0, texture).setDepth(FIGURE_DEPTH + index + order / 10);
@@ -93,8 +124,8 @@ export function createFigure(scene, index) {
     place(body, 0, BODY_Y);
     showGerms(player.germs);
     germs.forEach((germ, position) => {
-      const distance = GERM_SPACING * Math.sqrt(position + 0.5);
-      place(germ, Math.cos(position * GERM_TURN) * distance, BODY_Y + Math.sin(position * GERM_TURN) * distance);
+      const offset = germOffset(position);
+      place(germ, offset.x, offset.y);
     });
 
     const isBright = reducedMotion || Math.floor(safeSecondsLeft * SHIELD_BLINKS * 2) % 2 === 0;
