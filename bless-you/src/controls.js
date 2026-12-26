@@ -61,10 +61,11 @@ export function controlLabelKeys(inputs) {
 
 // 每个玩家的动作键：按住吸气，放开打喷嚏。按住它的可以是一个键、一根手指或 gamepad 的按钮，source 是其中的一个。
 // 从第一个 source 按下，到最后一个 source 放开，算作按住一次。
-// takeInput(index) 返回 { held, pressed, released }，说明见 rules.js 的 advanceRound；pressed 与 released 读过一次之后重新开始记录。
-// 这个 scene 暂停或者页面失去焦点的时候，全部 source 都算作放开
+// takeInput(index) 返回 { held, pressed, released, interrupted }，说明见 rules.js 的 advanceRound；held 以外的三项读过一次之后重新开始记录。
+// 这个 scene 暂停或者页面失去焦点的时候，每个玩家的按住都中断：正在吸的气消失，没有喷嚏。
+// 中断的时候还按着的 source 不再算作按住，重新按下之后才开始新的一口气
 export function trackSneezeHolds(scene, playerCount) {
-  const holds = Array.from({ length: playerCount }, () => ({ sources: new Set(), pressed: false, released: false }));
+  const holds = Array.from({ length: playerCount }, () => ({ sources: new Set(), pressed: false, released: false, interrupted: false }));
   const press = (index, source) => {
     const hold = holds[index];
     if (hold.sources.size === 0) hold.pressed = true;
@@ -74,19 +75,22 @@ export function trackSneezeHolds(scene, playerCount) {
     const hold = holds[index];
     if (hold.sources.delete(source) && hold.sources.size === 0) hold.released = true;
   };
-  const releaseAll = () => {
-    for (const [index, { sources }] of holds.entries()) for (const source of [...sources]) release(index, source);
+  const interruptAll = () => {
+    for (const hold of holds) {
+      hold.sources.clear();
+      Object.assign(hold, { pressed: false, released: false, interrupted: true });
+    }
   };
-  scene.game.events.on(Phaser.Core.Events.BLUR, releaseAll);
-  scene.events.on(Phaser.Scenes.Events.PAUSE, releaseAll);
+  scene.game.events.on(Phaser.Core.Events.BLUR, interruptAll);
+  scene.events.on(Phaser.Scenes.Events.PAUSE, interruptAll);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
-    scene.game.events.off(Phaser.Core.Events.BLUR, releaseAll);
-    scene.events.off(Phaser.Scenes.Events.PAUSE, releaseAll);
+    scene.game.events.off(Phaser.Core.Events.BLUR, interruptAll);
+    scene.events.off(Phaser.Scenes.Events.PAUSE, interruptAll);
   });
   const takeInput = (index) => {
-    const { sources, pressed, released } = holds[index];
-    Object.assign(holds[index], { pressed: false, released: false });
-    return { held: sources.size > 0, pressed, released };
+    const { sources, pressed, released, interrupted } = holds[index];
+    Object.assign(holds[index], { pressed: false, released: false, interrupted: false });
+    return { held: sources.size > 0, pressed, released, interrupted };
   };
   return { press, release, takeInput };
 }

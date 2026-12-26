@@ -1442,6 +1442,32 @@ try {
     passed(
       `in a ${variant} frame with two players the first click gives keyboard focus: D moves player 1 ${travel[0]} and ArrowLeft player 2 ${travel[1]} world px, together in ${together} frames, and ${DUO_ACT_KEYS.join(' and ')} ${ACT} each player`,
     );
+
+    // 玩家 1 吸气的时候，一次在宿主页面文字上的点击拿走 frame 的焦点；回到游戏的点击在玩家 2 那一侧
+    const [, secondStart] = startPoints('duo');
+    const secondSide = toPagePoint(canvasBox, secondStart.x, secondStart.y);
+    const { act } = DUO_KEYS[0];
+    await waitForActReady(frame);
+    const [beforeBlur] = (await readRound(frame)).players;
+    await host.keyboard.down(act);
+    await waitForBreath(frame, 0.3);
+    await host.getByText('Text of the host page below the frame.').click();
+    assert.equal(await frame.evaluate(() => document.hasFocus()), false, `${variant} frame: a click on the host page takes the focus`);
+    await waitForGame(frame, 'the lost focus ends the breath', () => window.describeRound().players[0].breathSeconds === null);
+    await host.mouse.click(secondSide.x, secondSide.y);
+    assert.equal(await frame.evaluate(() => document.hasFocus()), true, `${variant} frame: a click gives the focus back`);
+    await host.keyboard.down(act);
+    await host.waitForTimeout(300);
+    const [held] = (await readRound(frame)).players;
+    assert.equal(held.breathSeconds, null, `${variant} frame: ${act} still held starts no new breath`);
+    await host.keyboard.up(act);
+    await host.waitForTimeout(100);
+    const [afterBlur] = (await readRound(frame)).players;
+    assert.equal(afterBlur.actCount, beforeBlur.actCount, `${variant} frame: a lost focus during a breath sends no ${ACT}`);
+    await waitForActReady(frame);
+    await host.keyboard.press(act);
+    await waitForActCount(frame, beforeBlur.actCount + 1);
+    passed(`in a ${variant} frame a lost focus with ${act} held sends no ${ACT}; the held key starts nothing after the focus is back, and a new press ${ACTS}`);
     await host.close();
   }
 
@@ -1814,6 +1840,56 @@ try {
   passed(
     `on a touch phone held upright (390x844) the turn hint shows as page text (${turnSummaries.join(', ')}) and the round pauses; at 844x390 the hint is gone and the round continues`,
   );
+
+  // ---------- 桌面：由检查推进的一局，玩家 1 吸满了气的时候暂停 ----------
+  if (DUO_OFFERED) {
+    const breathPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await watch(breathPage, 'a pause during a breath');
+    const stepper = await openStepped(breathPage, `${baseUrl}?seed=7&lang=en`);
+    const { step, stepUntil, waitForScene: stepToScene } = stepper;
+    await startRound(breathPage, stepper, 'duo');
+    const [{ right, act }] = DUO_KEYS;
+    const readPlayers = async () => (await readRound(breathPage)).players;
+    const germLead = ([first, second]) => first.germs - second.germs;
+    const stepToFullBreath = () =>
+      stepUntil('player 1 is full', 3, (seconds) => window.describeRound().players[0].breathSeconds >= seconds, TUNING.breath.fullSeconds);
+
+    // 玩家 1 走到玩家 2 的面前，放开动作键的喷嚏一定能打中
+    await breathPage.keyboard.down(right);
+    await stepUntil('player 1 stands before player 2', 3, () => {
+      const [first, second] = window.describeRound().players;
+      return second.x - first.x < 120;
+    });
+    await breathPage.keyboard.up(right);
+    await stepUntilAllCanAct(stepper);
+
+    await breathPage.keyboard.down(act);
+    await stepToFullBreath();
+    await breathPage.keyboard.press('KeyP');
+    await stepToScene('pause');
+    await breathPage.keyboard.press('KeyP');
+    await stepToScene('play');
+    // 再次发送同一个 down：按住不放的键产生的重复事件
+    await breathPage.keyboard.down(act);
+    await step(30);
+    const resumed = await readPlayers();
+    assert.equal(resumed[0].breathSeconds, null, `the pause ends the breath, and ${act} still held starts no new one`);
+    await breathPage.keyboard.up(act);
+    await step(5);
+    const afterPause = await readPlayers();
+    assert.deepEqual(afterPause.map(({ actCount }) => actCount), [0, 0], `a pause with ${act} held sends no ${ACT}`);
+    assert.equal(germLead(afterPause), 0, 'a pause with a full breath hands over no germ');
+
+    await breathPage.keyboard.down(act);
+    await stepToFullBreath();
+    await breathPage.keyboard.up(act);
+    await step(2);
+    const afterSneeze = await readPlayers();
+    assert.equal(afterSneeze[0].fullHitCount, 1, `a new press of ${act} after the pause starts a breath that hits`);
+    assert.equal(germLead(afterSneeze), -2 * TUNING.germs.full, 'the hit hands over the germs of a full sneeze');
+    passed(`with ${act} held and a full breath, P and P again send no ${ACT} and hand over no germ; the held key starts nothing, and a new press works`);
+    await breathPage.close();
+  }
 
   // ---------- 桌面：由检查推进的一局，每一步都画出来与只计算不画，结果相同。germ 的数字出现在玩家的图形旁边 ----------
   // 图形翻倒的那一刻，图形的边缘可以移动这么多 world 像素
