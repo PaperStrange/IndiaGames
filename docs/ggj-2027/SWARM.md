@@ -22,7 +22,7 @@ flowchart LR
 
 | Phase | Routine | Seats | The owner's part | Exit test |
 |---|---|---|---|---|
-| Idea | `/jam-kickoff`, step 1 | `game-designer`, three `game-master` at once with one pitch each, a further `game-master` for the second verdict | Picks one pitch. | One sentence a stranger understands. One verb. Every number of [`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md) is filled in. |
+| Idea | `/jam-kickoff`, step 1 | `game-designer`, three `game-master` at once with one pitch each, a further `game-master` for the second verdict | Sees every pitch with its state and picks any one of them. | One sentence a stranger understands. One verb. Every number of [`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md) is filled in. The picked pitch passes the gate of `/jam-kickoff`, or the reason why it is out stands in `DESIGN.md` as the first open point. |
 | Grey-box | `/jam-kickoff`, steps 2 to 4 | `gameplay-engineer`, `art-director`, `game-designer`, `producer` | Performs the verb, says whether it is worth building on, picks a look stance and names the one strength. | `npm run check` passes. A yes, said out loud. |
 | Wave | `/jam-wave` | `producer`, then the seats on the wave card | Plays after each wave. Decides each cut. | The goal of the wave is playable, and the lead's `npm run check` passes after the last report. |
 | Check | `/playtest` | `playtester`, `game-master`, the owners of the repairs | Tries the two or three things an agent cannot judge. Watches a real player in silence. | A stranger finishes a round without help. |
@@ -101,7 +101,7 @@ A review takes its model and effort from `/pr-review`: `sonnet` at level `record
 |---|---|---|
 | `game-designer` | `game-master` | `pitches.md` with the rule of each pitch in numbers, N1 to N3 and the answers of the sheet |
 | Three `game-master`, one for each pitch | `game-designer` | A check file each, with the changes for the pitch and the tables measured with the changes in force |
-| A further `game-master` | The owner | `verdict.md` on the repaired pitches, shown beside them |
+| A further `game-master` | The owner | `verdict.md` on the repaired pitches. The lead shows every pitch with its state: it passes, or it is out with the reason in one line |
 | `game-designer` | `producer` | Must, Should, Could and "cut first" in `DESIGN.md` |
 | `art-director` | `game-artist` | The look direction in `DESIGN.md`, written after the owner's pick |
 | `gameplay-engineer` | `game-artist`, `audio-designer`, `writer-localizer` | The committed names: state object, texture names, sound names, text keys |
