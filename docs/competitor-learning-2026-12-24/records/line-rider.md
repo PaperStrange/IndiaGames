@@ -26,7 +26,7 @@ The comments are the words of people who chose to write under a review. They sho
 7. **Players ask for cheaper retries.** They want undo, a pause at the place of the next jump, and a way to skip the part that already works, so that "every time you add a new section you don't have to wait for 2 minutes until it gets there". The maker's answer is a flag that starts the ride from a chosen moment.
 8. **Other people give the score.** The maker: YouTube's view count "was a kind of 'high score' of the game". Players post videos under the review and answer each other with "beat that".
 9. **Goals from outside can also take the pleasure away.** The maker of tracks describes the pull as a question to oneself, "How do I make Bosh survive?", and says that competition "sucked the fun out of quirk".
-10. **Fixed levels are no cure by themselves.** The mobile version had start points, end points and flags. Its reviewer calls the building of a track "an interminable process of trial and error", and misses "the joy of dashing and sweeping the lines onto the screen".
+10. **Freedom without help is tiring, and the hand matters.** The mobile version has levels with flags to collect. Its reviewer finds the use of the special lines too free: "Without a scaffold, building a successful track is an interminable process of trial and error". On a phone's keys, "without the fluidity of mouse or stylus", the reviewer misses "the joy of dashing and sweeping the lines onto the screen".
 
 ## What the page reports
 
@@ -40,7 +40,7 @@ The comments are the words of people who chose to write under a review. They sho
 
 ## The earlier hands-on journey
 
-[E] An agent built a slope, a return ramp, a gap and a repair in version 2262.0 on 2 December 2026 ([record](https://github.com/PaperStrange/IndiaGames/blob/18b4ab092988029582044e79473eeeac724a78e2/docs/gamejam/next-iteration-2026-12-02/records/line-rider-agent-2026-12-02.md)). Two of its observations bear on the question. After the first slope worked, the agent set itself the next goal, a ride that comes back. And an undo during a paused ride put the rider back on the line at the same moment, so the repair could be judged at the place of the failure.
+[E] An agent built a slope, a return ramp, a gap and a repair in a local copy of the official version 2262.0 on 2 December 2026 ([record](https://github.com/PaperStrange/IndiaGames/blob/18b4ab092988029582044e79473eeeac724a78e2/docs/gamejam/next-iteration-2026-12-02/records/line-rider-agent-2026-12-02.md)). Two of its observations bear on the question. After the first slope worked, the agent went on to a ride that comes back; it had read the JayIsGames review before the play, and the review's list influenced that goal, so this is no sign of a goal that arises by itself. And an undo during a paused ride put the rider back on the line at the same moment, so the repair could be judged at the place of the failure.
 
 ## Reading of the notebook studio
 

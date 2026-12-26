@@ -18,12 +18,12 @@ No person played for this record. It rests on sources that agents read, on page 
 
 **Line Rider: the second line answers a visible result at a place on the first line.** The rider leaves the sled where the track is poor, the first line stays, and the next line goes on from there. Players then set the next goal themselves: a jump, a loop, a longer loop. Videos of other people's tracks raise that goal. [S, I]
 
-**Draw a Stickman: the second drawing comes because the story asks for the next object.** The page accepts any drawing that has a stroke. [C] Three of the reviews read here report that the shape does not matter, and two of these reviewers then stopped taking care over it. [S] What a drawing makes happen can still teach: a reviewer who had burned a landscape with a drawn fire acted with more care afterwards. [S]
+**Draw a Stickman: the second drawing comes because the story asks for the next object.** In episode 1 on the web no step compares the shape with the object asked for. [C] Four of the reviews read here report that the shape does not matter in the paid games, and two of these reviewers then took less care over it. [S] What a drawing makes happen can still teach: a reviewer who had burned a landscape with a drawn fire acted with more care afterwards. [S]
 
 | | Line Rider | Draw a Stickman | Tom's Notebook 0.3.1 |
 |---|---|---|---|
 | Does the rule read the shape of the line? | Yes [S, E] | No, in episode 1 on the web [C] | Yes, on a grid of cells [C] |
-| Where does a failure show? | In the picture, where the rider leaves the track; no text names it [Q, E] | A web episode has no failure [C]; in the paid game the figure's death resets the drawings [S] | Most failures show a cross where the water, the ash or the moth stopped; every failure brings one sentence that names the repair [C] |
+| Where does a failure show? | In the picture, where the rider leaves the track; no text names it [Q, E] | Episode 1 on the web never judges a shape [C]; in the paid game the figure's death resets the drawings [S] | Every failure brings one sentence that names the repair. A mark at the place appears for water that ran into ink, for ash that came in and for a damaged seed bank. A covered shoot, walls that are still closed and a water drop without ink get the sentence alone [C] |
 | What stays after a failure? | The whole track [E] | In the paid game the player draws the key again [S] | Every mark [C] |
 | Cost of a second try | The ride starts again from the beginning, or from a flag [Q] | The walk and every drawing of the level [S] | One press on the test button [C] |
 | Who sets the next goal? | The player, then other players [S] | The story [Q, E, S] | The page: one task on each of three pages [C] |
@@ -33,7 +33,7 @@ No person played for this record. It rests on sources that agents read, on page 
 
 All of this is inference and waits for a person who plays.
 
-1. **After a failure the game already has what brings a second line in Line Rider**: a result at a visible place, a line that stays, a repair with ink, eraser or undo, and a test without waiting. A later version keeps these four. A 3D scene has to show the cross and the place of the leak as clearly as the flat print does.
+1. **After a failure the game has most of what brings a second line in Line Rider**: a line that stays, a repair with ink, eraser or undo, a test without waiting, and on pages 1 and 2 a result at a visible place. A later version keeps these, and a 3D scene has to show the cross and the trail as clearly as the flat print does. Page 3 lacks the visible place: when the moth cannot pass, no mark shows which wall is still closed. A mark at that wall is a candidate for the next version.
 2. **After a success nothing on the page asks for a second line.** The page gives one task, the task is done, and the button turns the page. The sentence that invites another way stands behind the third page. This is the largest difference from Line Rider, and a change of look leaves it as it is.
 3. **The look of a line is no reason for a second line in any source read here.** The sources were chosen for the question of retries, so they prove nothing against a new look. One review names a neighbouring pleasure: the sweep of the hand while the line appears. [S] A furrow that opens under the pen during the stroke touches that pleasure; a furrow that appears after the stroke does not.
 4. **The rule should go on reading the shape.** Where any shape passes, reviewers drew single strokes to save effort. [S]

@@ -5,7 +5,7 @@
 The game is unchanged: development 0.3.1 is current. [What makes a player draw a second line](../competitor-learning-2026-12-24/README.md) records the journeys on Line Rider and Draw a Stickman. Evidence class: sources, page reports and page code read by agents, plus inference; no person played.
 
 - In Line Rider the second line answers a visible result at a place on the first line, and players set the next goal themselves. In Draw a Stickman the story asks for the next drawing, and any shape passes.
-- Tom's Notebook reads the shape of the line and shows where a test failed. After a page succeeds, nothing on that page asks for another line. A change of look leaves this as it is.
+- Tom's Notebook reads the shape of the line. Pages 1 and 2 mark most failures at their place; on page 3 no mark shows a wall that is still closed, and such a mark is a candidate for the next version. After a page succeeds, nothing on that page asks for another line. A change of look leaves this as it is.
 
 **Next:** the 3D version waits for two readings: the owner's answer to the sample (branch `design/notebook-furrow-sample-2026-12-23`), and one person at the owner's sitting who plays 0.3.1 cold. The record names three things to watch in that play. The record of origin and the statement on AI use follow, and the owner approves their wording. For people: the owner's eye on the water, a fluent reader for the new ja and zh-Hans sentences, and TN-17's first human observations.
 
