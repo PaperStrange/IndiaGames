@@ -1,6 +1,6 @@
 # Table questions for a pitch
 
-For the opening hour of rehearsal 2 and of the jam. The designer answers them for each of the three pitches before the owner sees them. The game master checks the answers, and the owner picks. The limits and questions are the team's hypotheses: people have played no build of this project yet.
+For the opening hour of rehearsal 2 and of the jam. The designer answers them for each of the three pitches before the owner sees them. The game master checks the answers, and the owner picks among the pitches that pass the gate of `/jam-kickoff`. The limits and questions are the team's hypotheses: people have played no build of this project yet.
 
 ## Five limits
 

@@ -14,11 +14,11 @@ For the lead, who sends it to the owner two days before a rehearsal. The owner r
 >
 > Copy and change: `Theme: ________. V123 G2 B1 R2`
 >
-> **2. 09:45, 10 minutes: the pick.** The team sends three pitches. Each has one sentence, three numbers from a small model, its answers to eight questions and the verdict of a second judge. You pick the one that is built today, and you name the one ranked next, which is built when your round at 12:00 says no.
+> **2. 09:45, 10 minutes: the pick.** The team works out three pitches and sends you those that pass a second judge: three, two or one. Each has one sentence, three numbers from a small model, its answers to eight questions and what that judge says about it. You pick the one that is built today, and you name the one ranked next, which is built when your round at 12:00 says no. When only one passes, you see that one, and it is built.
 >
 > Copy and change: `Pick 2, next 3`
 >
-> **3. 12:00, 15 minutes: your own round.** The lead sends the first build, in plain shapes. You play one full round from start to restart and work the keys of both players yourself. One question: is this worth building on? After a "no" the team builds the pitch you ranked next and asks you again at 14:15, and you tell the person of the call the new hour at once.
+> **3. 12:00, 15 minutes: your own round.** The lead sends the first build, in plain shapes. You play one full round from start to restart and work the keys of both players yourself. One question: is this worth building on? After a "no" the team builds the pitch you ranked next, or changes the verb when only one pitch had passed, and asks you again at 14:15, and you tell the person of the call the new hour at once.
 >
 > Copy one: `Gate 4: yes` or `Gate 4: no`
 >
