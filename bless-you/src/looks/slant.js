@@ -1,5 +1,5 @@
 // Slant：游戏像一个会还手的菜单。每个玩家是一条长板的尖端，长板从他自己那一侧伸出来，角度固定。
-// 长板、条纹与文字都倾斜。玩家靠近彼此时，他们身后出现一个有尖角的白色爆发图形。
+// 长板、条纹与文字都倾斜。有尖角的白色爆发图形只在标题与结算画面上：一局里有尖角的形状表示吸满的气。
 // 写法的说明在 src/look.js，这个 look 的来历在 docs/jam-readiness-2026-12-22/LOOK.md（编号 7）。
 //
 // 白色与黄色的对比度只有 1.45，所以背景里的白色形状与两个玩家都带黑边。
@@ -38,9 +38,6 @@ const BURST_LAYERS = [
   { ink: 'black', outer: 230, inner: 140 },
   { ink: 'white', outer: 206, inner: 129 },
 ];
-// 两个玩家的距离（world 像素）：小于 BURST_FAR 时爆发图形开始出现，到 BURST_NEAR 时是完整的大小
-const BURST_FAR = 260;
-const BURST_NEAR = 140;
 // 标题画面上的爆发图形结束在选择按钮的上方，白色的按钮因此留在黄色的背景上
 const TITLE_BURST_SCALE = 0.72;
 
@@ -220,24 +217,14 @@ export const slant = {
     play(scene, inks) {
       drawStripes(scene.add.graphics(), inks);
       const slabs = SLABS.map((slab) => addSlab(scene, inks, slab).setVisible(false));
-      const burst = addBurst(scene, inks).setVisible(false);
       // germ 的数量身后的两块黑板
       const boards = scene.add.graphics();
       fillShape(boards, inks.black, [[0, 0], [420, 0], [405, 72], [0, 82]]);
       fillShape(boards, inks.black, [[730, 0], [1092, 0], [1092, 82], [745, 72]]);
       drawControlCorner(boards, inks);
 
-      return ({ players, secondsLeft, reducedMotion }) => {
+      return ({ players }) => {
         players.forEach(({ x, y, isIn }, index) => slabs[index].setPosition(x, y).setVisible(isIn));
-
-        const [one, two] = players;
-        const together = two !== undefined && one.isIn && two.isIn;
-        const distance = together ? Math.hypot(one.x - two.x, one.y - two.y) : BURST_FAR;
-        const size = Math.min(1, Math.max(0, (BURST_FAR - distance) / (BURST_FAR - BURST_NEAR)));
-        burst.setVisible(size > 0);
-        if (size === 0) return;
-        const pulse = reducedMotion ? 0 : 0.04 * Math.sin(secondsLeft * Math.PI * 4);
-        burst.setPosition((one.x + two.x) / 2, (one.y + two.y) / 2).setScale(size * (1 + pulse));
       };
     },
 

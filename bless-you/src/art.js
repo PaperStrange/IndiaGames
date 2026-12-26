@@ -89,8 +89,9 @@ export function addPlayerMark(scene, x, y, index) {
 
 // 喷嚏的云，从 (x, y) 朝 facing（弧度）散开，长度是 reach
 export function addCloud(scene, x, y, facing, reach) {
-  const cloud = scene.add.image(x, y, 'cloud').setOrigin(0, 0.5).setRotation(facing).setDepth(CLOUD_DEPTH);
-  return cloud.setScale(reach / cloud.width);
+  const drawnReach = CLOUD_REACHES.reduce((nearest, value) => (Math.abs(value - reach) < Math.abs(nearest - reach) ? value : nearest));
+  const cloud = scene.add.image(x, y, 'cloud', drawnReach).setOrigin(0, 0.5).setRotation(facing).setDepth(CLOUD_DEPTH);
+  return cloud.setScale(reach / drawnReach);
 }
 
 // 场地的墙：图形的中心停在 TUNING.field 的边上，线离它 WALL_GAP。下面的线离它近一点，教学的文字在线的下面
@@ -123,6 +124,46 @@ function createPlayerTextures(scene) {
 function mixColors(from, to, share) {
   const channel = (shift) => Math.round(((from >> shift) & 0xff) * (1 - share) + ((to >> shift) & 0xff) * share);
   return (channel(16) << 16) | (channel(8) << 8) | channel(0);
+}
+
+// 喷嚏的云是规则里的扇形：尖端在左边缘的中央，向右到 reach，上下各 halfAngle。
+// texture 'cloud' 的每个 frame 画着一种 reach，线因此在短的喷嚏上也保持原来的宽度
+const CLOUD_REACH_STEP = 10;
+const CLOUD_REACHES = (() => {
+  const { shortestReach, longestReach } = TUNING.sneeze;
+  const count = Math.round((longestReach - shortestReach) / CLOUD_REACH_STEP) + 1;
+  return Array.from({ length: count }, (unused, index) => shortestReach + index * CLOUD_REACH_STEP);
+})();
+
+function createCloudTexture(graphics) {
+  const { halfAngle } = TUNING.sneeze;
+  // 扇形向里缩进 inset 之后的轮廓，apexY 是尖端的 y
+  const sector = (reach, apexY, inset) => {
+    const radius = reach - inset;
+    const edgeAngle = halfAngle - Math.asin(inset / radius);
+    const arc = Array.from({ length: 17 }, (unused, index) => {
+      const angle = edgeAngle * (index / 8 - 1);
+      return { x: Math.cos(angle) * radius, y: apexY + Math.sin(angle) * radius };
+    });
+    return [{ x: inset / Math.sin(halfAngle), y: apexY }, ...arc];
+  };
+
+  let top = 0;
+  const frames = CLOUD_REACHES.map((reach) => {
+    const height = 2 * Math.ceil(reach * Math.sin(halfAngle));
+    const apexY = top + height / 2;
+    graphics.fillStyle(PALETTE.cloud, 0.4).fillPoints(sector(reach, apexY, 9), true);
+    graphics.lineStyle(6, PALETTE.cloud).strokePoints(sector(reach, apexY, 6), true, true);
+    graphics.lineStyle(3, PALETTE.line).strokePoints(sector(reach, apexY, 1.5), true, true);
+    const frame = { reach, top, height };
+    // 两个 frame 之间留出空处，缩放的时候不会取到相邻的像素
+    top += height + 2;
+    return frame;
+  });
+  graphics.generateTexture('cloud', TUNING.sneeze.longestReach, top);
+  graphics.clear();
+  const texture = graphics.scene.textures.get('cloud');
+  for (const { reach, top: frameTop, height } of frames) texture.add(reach, 0, 0, frameTop, reach, height);
 }
 
 // 头、鼻子、身体、germ、喷嚏的云与保护的圆环
@@ -186,20 +227,7 @@ function createFigureTextures(graphics) {
   graphics.fillStyle(PALETTE.germ).fillCircle(6, 6, 4.5);
   generate('germ', 12, 12);
 
-  // 云的尖端在左边缘的中央，向右散开到最远的距离，角度与规则相同
-  const { longestReach, halfAngle } = TUNING.sneeze;
-  const cloudHalfHeight = Math.ceil(longestReach * Math.sin(halfAngle)) + 3;
-  const inset = 3;
-  graphics.fillStyle(PALETTE.cloud, 0.4).lineStyle(6, PALETTE.cloud);
-  graphics.slice(inset, cloudHalfHeight, longestReach - 2 * inset, -halfAngle, halfAngle).fillPath().strokePath();
-  graphics.fillStyle(PALETTE.cloud);
-  for (const [distance, dots] of [[110, 3], [170, 4], [230, 5]]) {
-    for (let dot = 0; dot < dots; dot += 1) {
-      const angle = halfAngle * 0.8 * ((2 * dot) / (dots - 1) - 1);
-      graphics.fillCircle(Math.cos(angle) * distance, cloudHalfHeight + Math.sin(angle) * distance, 8);
-    }
-  }
-  generate('cloud', longestReach, cloudHalfHeight * 2);
+  createCloudTexture(graphics);
 
   const shieldCentre = 74;
   graphics.lineStyle(12, PALETTE.edge).strokeCircle(shieldCentre, shieldCentre, 66);

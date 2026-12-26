@@ -18,12 +18,13 @@ const FULL_SCALE = 1.75;
 // 帽子戴得比头顶低一点
 const HAT_OVERLAP = 6;
 // germ 在身体上从中心向外排列，第 n 个离中心 GERM_SPACING × √n
-const GERM_SPACING = 5.4;
+// 第 16 个起露出身体的边缘
+const GERM_SPACING = 6.2;
 const GERM_TURN = 2.4;
 const LYING_ANGLE = Math.PI / 2;
 // 保护的圆环每秒明暗 SHIELD_BLINKS 次
 const SHIELD_BLINKS = 2.5;
-const SHIELD_DIM_ALPHA = 0.45;
+const SHIELD_DIM_ALPHA = 0.55;
 
 const headScale = ({ breathSeconds }) => {
   if (breathSeconds === null) return 1;
