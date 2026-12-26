@@ -1,6 +1,6 @@
 # Submission sheet
 
-Template. For each game, `release-integrator` copies it into the submission folder and fills the parts marked "team". The owner fills the parts marked "owner", uploads and submits.
+Template. For each game, `release-integrator` copies it into the submission folder and fills the parts marked "team". The owner fills the parts marked "owner", uploads and submits. The filled sheet is committed on the game's branch, and the repository is public, so four fields keep the word "owner" in every committed copy: the jam site, the members of the team, the address of the submission and the time of the upload. No other line of the sheet names the site, its place or its hours.
 
 globalgamejam.org refuses automated requests, so no agent has seen the jam's form. The fields below come from descriptions of the form on other pages (22 December 2026). Each one is marked **owner to confirm**: whether the field exists, its name, its limits and whether it is required.
 
@@ -19,8 +19,9 @@ globalgamejam.org refuses automated requests, so no agent has seen the jam's for
 
 | Field | Status | Filled by | Value |
 |---|---|---|---|
-| Jam site | owner to confirm | owner | The owner enters it in the form. |
-| Team name and members, as they shall appear in public | owner to confirm | owner | |
+| Jam site | owner to confirm | owner | owner |
+| Team name, as it shall appear in public | owner to confirm | owner | |
+| Members of the team | owner to confirm | owner | owner |
 | Name of the game | owner to confirm | team | |
 | Description: the one sentence, how the theme is the rule, the number of players, the keys for player 1 and player 2, gamepads, touch | owner to confirm | team | |
 | Theme | owner to confirm | team | |
@@ -86,7 +87,7 @@ The team replaces every bracket and removes each sentence that is untrue for thi
 
 **Credits**
 
-> Idea, decisions and playing: [owner's name as it shall appear]. Code, with the pictures it draws and the sounds it plays, texts and translations: AI agents (Claude). [Name]: [picture or music], [licence]. Played by people at [occasion]. Libraries: Phaser, Tone.js, i18next. Their licences stand in `third-party-notices.txt`, `phaser-parts-licenses.txt` and `vite-LICENSE.txt`, beside the game.
+> Idea, decisions and playing: [owner's name as it shall appear]. Code, with the pictures it draws and the sounds it plays, texts and translations: AI agents (Claude). [Name]: [picture or music], [licence]. Played before the upload by [number] people. Libraries: Phaser, Tone.js, i18next. Their licences stand in `third-party-notices.txt`, `phaser-parts-licenses.txt` and `vite-LICENSE.txt`, beside the game.
 
 **Licence**
 
@@ -130,4 +131,5 @@ A voter from elsewhere or a juror at home opens the link without the owner besid
 | A full round and a restart, with sound | |
 | Title, pictures and text are the ones of this sheet | |
 | Each downloaded zip has the SHA-256 above | |
-| Address of the page, and the time of the upload | |
+| Address of the submission | owner |
+| Time of the upload | owner |
