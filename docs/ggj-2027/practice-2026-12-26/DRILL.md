@@ -5,8 +5,9 @@ Evidence class: agents' texts and agent models. Nobody has played any of these p
 - Step under test: step 1 of `.claude/skills/jam-kickoff/SKILL.md` on `main` at `4c9397b`: eight seeds, three pitches, three checks at the same time, one repair, a second verdict.
 - Themes in this order: Roots, Waves, Lost and Found. Each theme gets a new designer and new game masters.
 - Of the three pitches of a theme, two are for two people at one device. One of the two uses a rule trick of the owner. The third is the free pitch and starts from outside the owner's taste. In Roots the trick is day and night, and the free pitch is for one person.
-- Gate: a pitch that reads "weak" after its repair is out. No count uses the word "strong".
-- Exit test: each theme gives, within 45 minutes, at least one pitch that passes the gate, and this record holds the minutes and the cards.
+- Gate: every pitch is shown to the owner with its state and its reason, and the owner picks any of them (the lead, 26 December, 09:43).
+- Exit test: each theme gives, within 45 minutes and before the pick, at least one pitch that meets the measured conditions and is above "weak". A theme that misses it names the row of the step that failed. This record holds the minutes and the cards.
+- The measured conditions: the final text keeps the limits that count for the pitch, meets the four conditions of Q5 and passes E1, with every cell measured.
 - Clock of a theme: from the launch of the designer to the second verdict. The 45 minutes of the step also hold the owner's pick, which this drill leaves out.
 - Roles: the session of the practice lead was opened on 23 December, so its agents start with the role texts of that day. Each brief tells the agent to read its role file of today's `main` first.
 
@@ -20,6 +21,7 @@ Evidence class: agents' texts and agent models. Nobody has played any of these p
 | Roots | c, one repair | 09:32:04 | 09:33:36 | 1.5 | 6 | not taken | not taken |
 | Roots | d, second verdict | 09:33:56 | 09:34:54 | 1.0 | 5 | 30% | 4% |
 | Roots | whole step | 09:10:35 | 09:34:54 | 24.3 | 45 with the owner's pick | from 7% to 30% | from 1% to 4% |
+| Waves | a, seeds and pitches | 09:35:21 | 09:41:11 | 5.8 | 16 | 37% | 5% |
 
 ## Cards
 
@@ -47,8 +49,18 @@ Minutes of the card checks for Roots: the designer wrote the answers in 0.1 minu
 
 ## Results
 
-| Theme | Pitch | Players | Trick of the owner | First word (row b) | Second word (row d) | Passes the gate |
-|---|---|---|---|---|---|---|
-| Roots | 1, Hands Off My Hammock | two | day and night | repairable | strong | yes |
-| Roots | 2, Front Row Only | two | none | repairable | repairable: misses condition 2 of Q5 | yes |
-| Roots | 3, Just One Slice | one | none | repairable | strong | yes |
+The state after the repair of row c. "Measured" says whether every cell of Q5 and E1 stands in the final text.
+
+| Theme | Pitch | Players | Trick of the owner | First word (row b) | Limits | Q5, four conditions | E1 | Measured | Second word (row d) |
+|---|---|---|---|---|---|---|---|---|---|
+| Roots | 1, Hands Off My Hammock | two | day and night | repairable | all five kept | all four met | passed | yes | strong |
+| Roots | 2, Front Row Only | two | none | repairable | all five kept | condition 2 missed: two who wait have a winner in 99.5% of rounds, two who act in 99% | 75 s in every measured cell | no: E1 for the remaining pairs | repairable |
+| Roots | 3, Just One Slice | one | none | repairable | 3 and 5 kept, the others do not apply | 1 met; 2, 3 and 4 met in the reading for one person that the check wrote down | passed | yes | strong |
+
+Roots meets the exit test with pitch 1, after 24.3 minutes. Pitch 3 meets it too in the reading for one person: the sheet compares conditions 3 and 4 with "Act" against itself, which has no value for a single player.
+
+### Changes that a second verdict named
+
+| Theme | Pitch | Change | State |
+|---|---|---|---|
+| Roots | 2 | A photo counts a goose's ducklings only when this goose has honked since the last photo | not measured after the second verdict |
