@@ -23,7 +23,7 @@ The game's folder holds `WAVES.md`. For a game that lacks it, `producer` writes 
 | A row that writes `tests/browser.mjs` | Before its commit, on the build of the quick check | `node tests/browser.mjs` |
 | The lead | When all reports are in and no agent runs | `npm run check` |
 
-The quick check takes seconds, and several checkouts can run it at once. In a fresh game from the starter, beside other work on the machine, the layout check took 47 seconds, the short look check 19 and 21 seconds and the whole look check 23 and 27 seconds (23 December 2026). The full check takes about 4 minutes on a machine that does nothing else, and took 7 to 9 minutes in the practice run of 22 December 2026 on a machine that other sessions used too. It belongs to the lead alone.
+The quick check takes seconds, and several checkouts can run it at once. In a fresh game from the starter, beside other work on the machine, the layout check took 47 seconds, the short look check 19 and 21 seconds and the whole look check 23 and 27 seconds (23 December 2026). The full check belongs to the lead alone. On a machine that does nothing else it takes about 4 minutes in the starter of rehearsal 2 (`74f6879`). In the stage build, which reaches `main` after rehearsal 2, it takes 6 to 7 minutes, and 8 to 10 with a look whose ground has many parts, such as Slant or House lights (measured by the starter workshop on 24 December 2026). In the practice run of 22 December 2026 it took 7 to 9 minutes on a machine that other sessions used too.
 
 ## The steps
 

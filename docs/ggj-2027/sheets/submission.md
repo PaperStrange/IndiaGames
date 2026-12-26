@@ -1,6 +1,6 @@
 # Submission sheet
 
-Template. For each game, `release-integrator` copies it into the submission folder and fills the parts marked "team". The owner fills the parts marked "owner", uploads and submits.
+Template. For each game, `release-integrator` copies it into the submission folder and fills the parts marked "team". The owner fills the parts marked "owner", uploads and submits. The filled sheet is committed on the game's branch, and the repository is public, so four fields keep the word "owner" in every committed copy: the jam site, the members of the team, the address of the submission and the time of the upload. No other line of the sheet names the site, its place or its hours.
 
 globalgamejam.org refuses automated requests, so no agent has seen the jam's form. The fields below come from descriptions of the form on other pages (22 December 2026). Each one is marked **owner to confirm**: whether the field exists, its name, its limits and whether it is required.
 
@@ -14,13 +14,31 @@ globalgamejam.org refuses automated requests, so no agent has seen the jam's for
 | Source zip, size and SHA-256 | team | |
 | The unzipped build was played by | team, and owner by hand | |
 | Languages, and which are unreviewed drafts | team | |
+| Sent to the owner, and saved by the owner on the laptop: both zips, `SHA256SUMS`, `captures/` and `round.mp4` | team, then owner | |
+
+**A second copy.** The machine of the lead's session can disappear with every file that is in no other place. The lead works in this order:
+
+1. The source commit is pushed before the packaging starts.
+2. Directly after the packaging, the lead sends both zips and `SHA256SUMS` to the owner in the chat, and the owner saves them on the laptop.
+3. The pictures and the recording are made, and the lead sends them the same way. The game's branch stays at the source commit until they exist, because `scripts/capture-play.mjs` stops on another commit.
+4. The lead writes the source commit and the hashes into the table above, commits this sheet as `SUBMISSION.md` in the game's folder and pushes it. The source zip leaves that file out. The sheet is committed and pushed again when the texts are filled in.
+
+**The same package again.** The script gives the same zips for the same commit, when Node, Git and the program `zip` have the same versions and settings. When the zips are lost, the lead makes them again from the source commit in the table, from the repository root, and compares the new `SHA256SUMS` with the hashes there:
+
+```sh
+mkdir -p .scratch/browser-files && export TMPDIR="$PWD/.scratch/browser-files"
+git worktree add --detach .scratch/again-<source commit> <source commit> &&
+  cd .scratch/again-<source commit> &&
+  scripts/package-submission.sh <game-folder> <game-id> .scratch/submission-kit
+```
 
 ## The form
 
 | Field | Status | Filled by | Value |
 |---|---|---|---|
-| Jam site | owner to confirm | owner | The owner enters it in the form. |
-| Team name and members, as they shall appear in public | owner to confirm | owner | |
+| Jam site | owner to confirm | owner | owner |
+| Team name, as it shall appear in public | owner to confirm | owner | |
+| Members of the team | owner to confirm | owner | owner |
 | Name of the game | owner to confirm | team | |
 | Description: the one sentence, how the theme is the rule, the number of players, the keys for player 1 and player 2, gamepads, touch | owner to confirm | team | |
 | Theme | owner to confirm | team | |
@@ -86,7 +104,7 @@ The team replaces every bracket and removes each sentence that is untrue for thi
 
 **Credits**
 
-> Idea, decisions and playing: [owner's name as it shall appear]. Code, with the pictures it draws and the sounds it plays, texts and translations: AI agents (Claude). [Name]: [picture or music], [licence]. Played by people at [occasion]. Libraries: Phaser, Tone.js, i18next. Their licences stand in `third-party-notices.txt`, `phaser-parts-licenses.txt` and `vite-LICENSE.txt`, beside the game.
+> Idea, decisions and playing: [owner's name as it shall appear]. Code, with the pictures it draws and the sounds it plays, texts and translations: AI agents (Claude). [Name]: [picture or music], [licence]. Played before the upload by [number] people. Libraries: Phaser, Tone.js, i18next. Their licences stand in `third-party-notices.txt`, `phaser-parts-licenses.txt` and `vite-LICENSE.txt`, beside the game.
 
 **Licence**
 
@@ -111,6 +129,7 @@ A voter from elsewhere or a juror at home opens the link without the owner besid
 
 ## Before the upload
 
+- [ ] The owner has read the licence terms on the jam's policies page, the licence field of the form and the page of the owner's site, and the chosen licence agrees with all three ([`REHEARSAL-3.md`](../REHEARSAL-3.md), "The licence line").
 - [ ] The licence stands in the same words in the form, on this sheet, in the game's `LICENSE` file and in "Credits and tools" of `DESIGN.md`.
 - [ ] `third-party-notices.txt` stands at the top of the build and at the play link. Together with the two licence files beside it, it names each open-source part with its licence and lists the sources for which Phaser states none. Vite writes it from the packages in the bundle. `phaser-parts-licenses.txt` covers the code inside Phaser's own file, and `vite-LICENSE.txt` covers the code that Vite adds.
 - [ ] Every other third-party item (picture, sound, font, text) has a source and a licence in "Credits and tools" of `DESIGN.md`.
@@ -129,4 +148,5 @@ A voter from elsewhere or a juror at home opens the link without the owner besid
 | A full round and a restart, with sound | |
 | Title, pictures and text are the ones of this sheet | |
 | Each downloaded zip has the SHA-256 above | |
-| Address of the page, and the time of the upload | |
+| Address of the submission | owner |
+| Time of the upload | owner |

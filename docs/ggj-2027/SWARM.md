@@ -2,7 +2,7 @@
 
 The swarm is this project's agent team working in waves: several agents at once, each on its own files, between two checks of the whole build. It serves the full cycle of a game, from the theme to the owner's decision to keep the game. [`PLAYBOOK.md`](PLAYBOOK.md) holds the 48 hours of a jam. This file holds the seats of each phase, the wave rules and the usage budget that the playbook and the routines use.
 
-One wave of four rows has run, in the practice run by agents of 22 December 2026 ([`REHEARSAL-2.md`](REHEARSAL-2.md), "Measured in the practice run"), and a pitch step with one designer and one check in the practice day of 23 December 2026 (`lovely-neighbours/FINDINGS.md` on branch `checkpoint/practice-run-lovely-neighbours-2026-12-23`). The pitch step with eight seeds, a check, a repair and a second verdict has run in a trial of the same day on the theme "Ritual", with the text of commit `e390f7f` on branch `plan/pitch-step-2026-12-23`: the seeds and three pitches in full, and the check, the repair and the second verdict on one of the pitches. The comparison of a full preparation with acting at once, the exchange of the starting sides and the three checks at the same time came from that trial and have still to run. The rules and figures of this file are hypotheses until the wave records of a rehearsal replace them.
+One wave of four rows has run, in the practice run by agents of 22 December 2026 ([`REHEARSAL-2.md`](REHEARSAL-2.md), "Measured in the practice run"), and a pitch step with one designer and one check in the practice day of 23 December 2026 (`lovely-neighbours/FINDINGS.md` on branch `checkpoint/practice-run-lovely-neighbours-2026-12-23`). The pitch step with eight seeds, three checks at the same time, a repair and a second verdict has run on three themes in the pitch drill of 26 December 2026 (`docs/ggj-2027/practice-2026-12-26/DRILL.md` on branch `checkpoint/pitch-drill-2-2026-12-26`): 21.7 to 24.3 minutes and 2 to 3 percentage points of the week for each theme, the work of every other session included. The rules and figures of this file are hypotheses until the wave records of a rehearsal replace them.
 
 ## The cycle
 
@@ -22,7 +22,7 @@ flowchart LR
 
 | Phase | Routine | Seats | The owner's part | Exit test |
 |---|---|---|---|---|
-| Idea | `/jam-kickoff`, step 1 | `game-designer`, three `game-master` at once with one pitch each, a further `game-master` for the second verdict | Picks one pitch. | One sentence a stranger understands. One verb. Every number of [`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md) is filled in. |
+| Idea | `/jam-kickoff`, step 1 | `game-designer`, three `game-master` at once with one pitch each, a further `game-master` for the second verdict | Sees every pitch with its state and picks any one of them. | One sentence a stranger understands. One verb. Every number of [`sheets/pitch-table-questions.md`](sheets/pitch-table-questions.md) is filled in. The picked pitch passes the gate of `/jam-kickoff`, or the reason why it is out stands in `DESIGN.md` as the first open point. |
 | Grey-box | `/jam-kickoff`, steps 2 to 4 | `gameplay-engineer`, `art-director`, `game-designer`, `producer` | Performs the verb, says whether it is worth building on, picks a look stance and names the one strength. | `npm run check` passes. A yes, said out loud. |
 | Wave | `/jam-wave` | `producer`, then the seats on the wave card | Plays after each wave. Decides each cut. | The goal of the wave is playable, and the lead's `npm run check` passes after the last report. |
 | Check | `/playtest` | `playtester`, `game-master`, the owners of the repairs | Tries the two or three things an agent cannot judge. Watches a real player in silence. | A stranger finishes a round without help. |
@@ -77,7 +77,7 @@ A review takes its model and effort from `/pr-review`: `sonnet` at level `record
 - **Records.** Every wave records the readings before and after it, and the minutes lost by cause (usage, check, push, owner), in `WAVES.md`. From the third recorded wave of a game, the producer plans with the mean of those records.
 - **A session for each game.** A jam or a rehearsal starts in a session opened for that game, from `main`, on that day. A session starts by name only the agents that stood on its branch when it was opened, and in the practice run of 22 December 2026 a general agent took the place of `producer`. A call of a lead in a long conversation costs about 2 percentage points of a 5-hour window and about 0.37 percentage points of the weekly figure of the lead's model (agent measurement, recorded under "Usage, measured" in `with-interest/CHECKPOINT.md` on branch `with-interest`).
 - **When launches stop.** Above a 5-hour reading of 75%, or once either weekly figure has reached the owner's stop value for it, new launches end. At a reading of 88% the lead stops the agents that still run and saves their rows. The lead takes the time of the reset from the reading or from the owner, and the producer enters that time in `WAVES.md` with the next card. Until the reset the owner plays, films a player who has agreed to it, talks to other jammers and writes the day's lessons.
-- **A stop saves every row.** A cloud session can lose its machine while it waits, and then the pushed commits are all that is left. For each stopped row the lead goes to the checkout of that row and pushes its state to a branch of its own:
+- **A stop saves every row.** A cloud session can lose its machine while it waits, and then the pushed commits are all that is left. Steps 2 and 3 of `/checkpoint` say what happens to a package and how the note names each commit. For each stopped row the lead goes to the checkout of that row and pushes its state to a branch of its own:
 
   ```sh
   git switch -c checkpoint/<slug>-wave-<number>-row-<number>-<YYYY-MM-DD>
@@ -101,7 +101,7 @@ A review takes its model and effort from `/pr-review`: `sonnet` at level `record
 |---|---|---|
 | `game-designer` | `game-master` | `pitches.md` with the rule of each pitch in numbers, N1 to N3 and the answers of the sheet |
 | Three `game-master`, one for each pitch | `game-designer` | A check file each, with the changes for the pitch and the tables measured with the changes in force |
-| A further `game-master` | The owner | `verdict.md` on the repaired pitches, shown beside them |
+| A further `game-master` | The owner | `verdict.md` on the repaired pitches. The lead shows every pitch with its state: it passes, or it is out with the reason in one line |
 | `game-designer` | `producer` | Must, Should, Could and "cut first" in `DESIGN.md` |
 | `art-director` | `game-artist` | The look direction in `DESIGN.md`, written after the owner's pick |
 | `gameplay-engineer` | `game-artist`, `audio-designer`, `writer-localizer` | The committed names: state object, texture names, sound names, text keys |

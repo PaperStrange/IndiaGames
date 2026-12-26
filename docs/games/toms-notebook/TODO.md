@@ -1,5 +1,9 @@
 # Tom’s Notebook — ink redesign and preserved baseline
 
+## Two drawing journeys · December 26
+
+**TN-12: active; the journeys on Line Rider and Draw a Stickman are recorded.** [What makes a player draw a second line](../../competitor-learning-2026-12-24/README.md) compares both games with version 0.3.1. After a failure the game keeps every line and tests again at once, and pages 1 and 2 mark most failures at their place; on page 3 no mark shows a wall that is still closed. After a success nothing on the page asks for another line. Evidence class: sources, page reports and page code read by agents; no person played. Still open in TN-12: a return on another day for Universal Paperclips, matched conditions for Sandspiel, and the audio of A Dance of Fire and Ice. [Handover](../../handover/toms-notebook.md).
+
 ## Version 0.3.1 · December 23
 
 **TN-30 to TN-32: done in development 0.3.1.** The water shows on top of the line on page 1, the build holds no picture from an image generator, and the sentences in the game say what it does. [Build manifest](builds/toms-notebook-0.3.1.json) · [Handover](../../handover/toms-notebook.md). Evidence class: automated demo QA in Chromium on emulated sizes. Open for people: the owner's eye on the water, a fluent reader for the new ja and zh-Hans sentences, and TN-17's first human observations, which can now use this version.

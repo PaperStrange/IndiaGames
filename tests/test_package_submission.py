@@ -64,15 +64,16 @@ class PackageSubmissionTest(unittest.TestCase):
         self.git("init", "--quiet")
         self.commit("Add the test game")
 
-    def git(self, *arguments):
+    def git(self, *arguments, **options):
         identity = ("-c", "user.name=Package test", "-c", "user.email=package-test@example.invalid", "-c", "commit.gpgsign=false")
         return subprocess.run(
-            ["git", "-C", str(self.game_folder), *identity, *arguments], check=True, capture_output=True, text=True
+            ["git", "-C", str(self.game_folder), *identity, *arguments], check=True, capture_output=True, text=True, **options
         ).stdout.strip()
 
-    def commit(self, subject):
+    def commit(self, subject, committer_date=None):
         self.git("add", "--all")
-        self.git("commit", "--quiet", "--message", subject)
+        dates = {"GIT_COMMITTER_DATE": committer_date} if committer_date else {}
+        self.git("commit", "--quiet", "--message", subject, env=os.environ | dates)
         # export-development.sh 在仓库的 .scratch/ 里为每个 commit 建立一个 build folder
         build_folder = SCRATCH / f"{PACKAGE_NAME}-{self.git('rev-parse', '--short', 'HEAD')}"
         self.addCleanup(shutil.rmtree, build_folder, ignore_errors=True)
@@ -103,6 +104,40 @@ class PackageSubmissionTest(unittest.TestCase):
 
         manifest = json.loads((self.submission_folder / f"{PACKAGE_NAME}.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["source_commit"], self.git("rev-parse", "HEAD"))
+
+    def test_one_commit_gives_the_same_package_on_every_run(self):
+        packages = []
+        for time_zone, umask in (("Asia/Tokyo", 0o022), ("America/New_York", 0o077)):
+            self.output_root = Path(self.temporary.name) / time_zone.replace("/", "-")
+            result = self.package(env=os.environ | {"TZ": time_zone}, preexec_fn=lambda: os.umask(umask))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            folder = self.output_root / "submission" / PACKAGE_NAME
+            packages.append({path.name: path.read_bytes() for path in folder.iterdir()})
+            # export-development.sh 拒绝已经存在的 build folder，第二次运行因此从头 build
+            shutil.rmtree(SCRATCH / f"{PACKAGE_NAME}-{self.git('rev-parse', '--short', 'HEAD')}")
+        first, second = packages
+        self.assertEqual(sorted(first), sorted(second))
+        for name in first:
+            self.assertTrue(first[name] == second[name], f"{name} differs between two runs")
+
+    def test_the_build_zip_holds_files_with_unusual_names(self):
+        names = ("two words.txt", "two\nlines.txt", "-dash.txt", "star*[1].txt")
+        for name in names:
+            (self.game_folder / "page" / name).write_text(name, encoding="utf-8")
+        self.commit("Add files with unusual names")
+        result = self.package()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        build = read_zip(self.submission_folder / f"{PACKAGE_NAME}-build.zip")
+        self.assertEqual({name: build[name].decode() for name in names}, {name: name for name in names})
+
+    def test_the_files_of_the_build_zip_carry_the_time_of_the_commit(self):
+        # zip 的时间精度是 2 秒，所以这里用偶数秒
+        (self.game_folder / "page" / "index.html").write_text("<!doctype html><title>Second</title>\n", encoding="utf-8")
+        self.commit("Change the page", committer_date="2026-12-20T09:00:02+00:00")
+        result = self.package()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with zipfile.ZipFile(self.submission_folder / f"{PACKAGE_NAME}-build.zip") as archive:
+            self.assertEqual({entry.date_time for entry in archive.infolist()}, {(2026, 12, 20, 9, 0, 2)})
 
     def test_the_source_leaves_out_the_records_of_the_team(self):
         records = (
