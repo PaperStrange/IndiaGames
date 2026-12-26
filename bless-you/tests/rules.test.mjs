@@ -8,7 +8,7 @@ import { TUNING } from '../src/tuning.js';
 const STEP_SECONDS = 1 / 60;
 const { field, breath, sneeze, hit, germs } = TUNING;
 const MIDDLE = { x: field.left + field.width / 2, y: field.top + field.height / 2 };
-const REST = { x: 0, y: 0, held: false, pressed: false, released: false };
+const REST = { x: 0, y: 0, held: false, pressed: false, released: false, interrupted: false };
 const HOLD = { ...REST, held: true };
 const near = (actual, wanted, label, tolerance = 0.01) => assert.ok(Math.abs(actual - wanted) <= tolerance, `${label}: ${actual}, wanted ${wanted}`);
 
@@ -119,6 +119,20 @@ test('Breath: one press and release between two steps is a small sneeze', () => 
   assert.deepEqual(typesOf(first.events), ['breath']);
   const second = letGo(first.round);
   assert.deepEqual(second.events.map(({ type, full }) => ({ type, full })), [{ type: 'sneeze', full: false }]);
+});
+
+test('Breath: an interruption ends it without a sneeze, and the next press starts a new one', () => {
+  for (const breathSeconds of [0.5, breath.fullSeconds, breath.fullSeconds + breath.holdSeconds]) {
+    const { round, events } = advanceRound(duelAt(80, { breathSeconds }), [{ ...REST, interrupted: true }, REST], STEP_SECONDS, TUNING);
+    assert.deepEqual(events, [], `a breath of ${breathSeconds} s`);
+    assert.equal(round.players[0].breathSeconds, null);
+    assert.deepEqual(round.players.map((player) => player.germs), [germs.start, germs.start]);
+    assert.equal(canBreathe(round, 0), true, 'the key needs no rest');
+  }
+  const both = advanceRound(duelAt(80, FULL, FULL), [{ ...REST, interrupted: true }, REST], STEP_SECONDS, TUNING);
+  assert.deepEqual(both.events.map(({ type, player }) => [type, player]), [['sneeze', 1], ['hit', 1]], 'only the breath of the interrupted player ends');
+  const again = advanceRound(duelAt(80, FULL), [{ ...HOLD, pressed: true, interrupted: true }, REST], STEP_SECONDS, TUNING);
+  assert.deepEqual(typesOf(again.events), ['breath']);
 });
 
 test('Sneeze: it hits up to 30 degrees to each side of the facing direction', () => {

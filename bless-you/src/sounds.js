@@ -1,4 +1,5 @@
 import * as Tone from 'tone';
+import { TUNING } from './tuning.js';
 
 // 全部声音与音乐，用 Tone.js 合成，项目里没有音频文件。
 // 哪一件事播放哪个声音写在 src/events.js 里。音量单位是 dB。
@@ -81,6 +82,34 @@ export function createInstruments() {
   }).connect(limiter);
   thump.volume.value = 0;
 
+  // 吸气：一个持续上升的音，长度与吸满的时间相同。放开键的时候由喷嚏的声音把它停掉
+  const breaths = PLAYER_VOICES.map(({ oscillator }) =>
+    new Tone.Synth({
+      oscillator: { type: oscillator },
+      envelope: { attack: 0.03, decay: 0, sustain: 1, release: 0.04 },
+    }).connect(limiter),
+  );
+
+  // 吸满喷嚏的长噪声，比 early 的噪声长得多
+  const blasts = PLAYER_VOICES.map(({ noise: { type, filter, hertz, volume } }) => {
+    const blast = new Tone.NoiseSynth({
+      noise: { type },
+      envelope: { attack: 0.004, decay: 0.45, sustain: 0, release: 0.05 },
+    }).chain(new Tone.Filter(hertz, filter), limiter);
+    blast.volume.value = volume;
+    return blast;
+  });
+
+  // 打中之后对手飞出去的下滑哨音
+  const flights = PLAYER_VOICES.map(() => {
+    const flight = new Tone.Synth({
+      oscillator: { type: 'triangle' },
+      envelope: { attack: 0.01, decay: 0, sustain: 1, release: 0.05 },
+    }).connect(limiter);
+    flight.volume.value = -8;
+    return flight;
+  });
+
   const buzz = new Tone.PolySynth(Tone.Synth, {
     oscillator: { type: 'sawtooth' },
     envelope: { attack: 0.005, decay: 0.18, sustain: 0, release: 0.08 },
@@ -107,27 +136,66 @@ export function createInstruments() {
   }).connect(musicVolume);
   hat.volume.value = -27;
 
-  return { voices, whooshes, thump, buzz, horn, bass, hat, musicVolume, master };
+  return { voices, whooshes, blasts, breaths, flights, thump, buzz, horn, bass, hat, musicVolume, master };
 }
 
-// NoiseSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
-// 同一时刻的第二次触发顺延 NOISE_START_GAP_SECONDS
-const NOISE_START_GAP_SECONDS = 0.002;
-const lastNoiseStartSeconds = new WeakMap();
+// NoiseSynth 与 Synth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
+// 同一时刻的第二次触发顺延 MONO_GAP_SECONDS
+const MONO_GAP_SECONDS = 0.002;
+const lastMonoSeconds = new WeakMap();
 
-function triggerNoise(noiseSynth, duration, now) {
-  const earliestSeconds = (lastNoiseStartSeconds.get(noiseSynth) ?? -Infinity) + NOISE_START_GAP_SECONDS;
-  const startSeconds = Math.max(now, earliestSeconds);
-  noiseSynth.triggerAttackRelease(duration, startSeconds);
-  lastNoiseStartSeconds.set(noiseSynth, startSeconds);
+function nextMonoSeconds(synth, now) {
+  const seconds = Math.max(now, (lastMonoSeconds.get(synth) ?? -Infinity) + MONO_GAP_SECONDS);
+  lastMonoSeconds.set(synth, seconds);
+  return seconds;
 }
+
+function triggerNoise(noiseSynth, duration, now, velocity = 1) {
+  noiseSynth.triggerAttackRelease(duration, nextMonoSeconds(noiseSynth, now), velocity);
+}
+
+// 重复出现的声音每一次在上下 VARY_CENTS 之内改变音高
+const VARY_CENTS = 60;
+const varied = (frequency) => frequency * 2 ** (((Math.random() * 2 - 1) * VARY_CENTS) / 1200);
 
 // 把音名移到这个玩家的音区
 const inRegister = (player, note) => Tone.Frequency(note).transpose(PLAYER_VOICES[player].semitones).toNote();
+const hertzInRegister = (player, note) => Tone.Frequency(inRegister(player, note)).toFrequency();
+
+// 从 fromNote 滑到 toNote，经过 seconds 秒
+function glide(synth, player, fromNote, toNote, seconds, now) {
+  const start = nextMonoSeconds(synth, now);
+  const pitchShift = varied(1);
+  synth.frequency.cancelScheduledValues(start);
+  synth.triggerAttackRelease(hertzInRegister(player, fromNote) * pitchShift, seconds, start);
+  synth.frequency.exponentialRampToValueAtTime(hertzInRegister(player, toNote) * pitchShift, start + seconds);
+  return start;
+}
+
+// 吸气时音量从 BREATH_QUIET_DECIBELS 升到 BREATH_LOUD_DECIBELS，与头一起变大。两个玩家的方波与三角波响度不同
+const BREATH_SECONDS = TUNING.breath.fullSeconds;
+const BREATH_DECIBELS = [
+  { quiet: -23, loud: -14 },
+  { quiet: -19, loud: -10 },
+];
+
+function playBreath({ breaths }, player, now) {
+  const synth = breaths[player];
+  const { quiet, loud } = BREATH_DECIBELS[player];
+  const start = glide(synth, player, 'G4', 'G5', BREATH_SECONDS, now);
+  synth.volume.cancelScheduledValues(start);
+  synth.volume.setValueAtTime(quiet, start);
+  synth.volume.linearRampToValueAtTime(loud, start + BREATH_SECONDS);
+}
+
+// 停掉正在响的吸气声
+function stopBreath({ breaths }, player, now) {
+  breaths[player].triggerRelease(nextMonoSeconds(breaths[player], now));
+}
 
 // 用这个玩家自己的声音播放 notes，它们同时响起。velocity 从 0 到 1，越小声音越小
-function playVoice({ voices }, player, notes, duration, now, velocity = 1) {
-  voices[player].triggerAttackRelease(notes.map((note) => inRegister(player, note)), duration, now, velocity);
+function playVoice({ voices }, player, notes, duration, now, velocity = 1, pitchShift = 1) {
+  voices[player].triggerAttackRelease(notes.map((note) => hertzInRegister(player, note) * pitchShift), duration, now, velocity);
 }
 
 // 每个声音是 (instruments, now, details) => void，details 说明见 src/feel.js 的 happen
@@ -143,31 +211,41 @@ export const SOUNDS = {
     playVoice(instruments, player, ['C5'], '16n', now);
     playVoice(instruments, player, ['G5'], '16n', now + 0.09);
   },
-  // 开始吸气：两个上升的音
-  breath: (instruments, now, { player }) => {
-    playVoice(instruments, player, ['G4'], '32n', now, 0.7);
-    playVoice(instruments, player, ['C5'], '32n', now + 0.06, 0.7);
+  // 开始吸气：上升一个八度、逐渐变大的音，一直到吸满
+  breath: (instruments, now, { player }) => playBreath(instruments, player, now),
+  // 这口气满了：上升的音停下，接着是两下很快的高和音。音高固定，玩家听到就认得
+  full: (instruments, now, { player }) => {
+    stopBreath(instruments, player, now);
+    playVoice(instruments, player, ['C6', 'G6', 'C7'], '32n', now);
+    playVoice(instruments, player, ['C6', 'G6', 'C7'], '16n', now + 0.08);
   },
-  // 这口气满了：一个短而高的和音
-  full: (instruments, now, { player }) => playVoice(instruments, player, ['C6', 'G6'], '32n', now),
   // 相差半音的两个音同时响 0.05 秒
-  refuse: (instruments, now, { player }) => playVoice(instruments, player, ['C#5', 'D5'], 0.05, now, 0.6),
-  // 没有吸满的喷嚏是短的噪声，吸满的喷嚏再加上鼓声与一个高的音
-  early: ({ whooshes }, now, { player }) => triggerNoise(whooshes[player], '16n', now),
+  refuse: (instruments, now, { player }) => playVoice(instruments, player, ['C#5', 'D5'], 0.05, now, 0.6, varied(1)),
+  // 没有吸满的喷嚏很短很轻：一小段噪声。吸满的喷嚏长而重：长噪声、鼓声与两个下行的音
+  early: (instruments, now, { player }) => {
+    stopBreath(instruments, player, now);
+    triggerNoise(instruments.whooshes[player], '16n', now);
+  },
   sneeze: (instruments, now, { player }) => {
-    triggerNoise(instruments.whooshes[player], '8n', now);
-    instruments.thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '8n', now);
+    stopBreath(instruments, player, now);
+    triggerNoise(instruments.blasts[player], '4n', now);
+    instruments.thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '4n', now);
     playVoice(instruments, player, ['C6'], '32n', now);
+    playVoice(instruments, player, ['G5'], '16n', now + 0.07);
   },
   // 送出了 germ：一个明亮的音
-  gave: (instruments, now, { player }) => playVoice(instruments, player, ['E5'], '16n', now + 0.05),
+  gave: (instruments, now, { player }) => playVoice(instruments, player, ['E5'], '16n', now + 0.05, 1, varied(1)),
   // 每个玩家多长出一个 germ
-  grow: (instruments, now, { player }) => playVoice(instruments, player, ['A4'], '32n', now, 0.7),
-  hit: ({ buzz }, now, { player }) => {
-    buzz.triggerAttackRelease(inRegister(player, 'A4'), '8n', now);
-    buzz.triggerAttackRelease(inRegister(player, 'E4'), '8n', now + 0.12);
+  grow: (instruments, now, { player }) => playVoice(instruments, player, ['A4'], '32n', now, 0.7, varied(1)),
+  // 打中：两个下行的锯齿波，之后是对手飞出去的下滑哨音，长度与飞行时间相同
+  hit: ({ buzz, flights }, now, { player }) => {
+    buzz.triggerAttackRelease(inRegister(player, 'A4'), '8n', now, 1);
+    buzz.triggerAttackRelease(inRegister(player, 'D#4'), '8n', now + 0.1);
+    glide(flights[player], player, 'C6', 'C5', TUNING.hit.flySeconds, now + 0.08);
   },
-  over: ({ thump, horn }, now) => {
+  over: (instruments, now) => {
+    const { thump, horn } = instruments;
+    for (const player of PLAYER_VOICES.keys()) stopBreath(instruments, player, now);
     thump.triggerAttackRelease('C2', '8n', now);
     horn.triggerAttackRelease('G4', '8n', now);
     horn.triggerAttackRelease('E4', '8n', now + 0.16);
@@ -229,6 +307,13 @@ export function playSound(name, details) {
     return;
   }
   waitingSounds = [...recentSounds(), { name, details, requestedAtMilliseconds: performance.now() }];
+}
+
+// 立刻停掉两个玩家的吸气声，一局暂停或页面失去焦点时调用。没有吸气声在响时什么也听不到
+export function stopBreaths() {
+  waitingSounds = waitingSounds.filter(({ name }) => name !== 'breath');
+  if (!instruments) return;
+  for (const player of PLAYER_VOICES.keys()) stopBreath(instruments, player, Tone.now());
 }
 
 // 音量升高或降低 steps 级，返回新的一级，startAudio 之前也可以改变。静音的时候改变音量，声音随之恢复
