@@ -112,7 +112,6 @@ Every commit of this session is pushed. The next session is opened on `main`, an
 | The saved texts of the sources behind the cards G-20 to G-35 and M-1 | Read again at the addresses that each card names |
 | `gate-in-use-files/dataset/games.csv` | Downloaded again from the dataset that `docs/ggj-2027/RESEARCH.md` names |
 | The briefs, classifier outputs and texts of the pull requests | The texts and verdicts stand in the pull requests; the rest is lost with the machine and nothing needs it |
-| `.scratch/site-hours.md` with the clock times of the owner's site | The owner names them again |
 
 Stop values of the usage in force: no launch above 75% of the 5-hour window, 70% of the week on 31 December, 75% on 8 January, 40% on 22 January. The way to take the reading stands in `docs/ggj-2027/SWARM.md`, "The reading".
 
