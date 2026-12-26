@@ -111,11 +111,20 @@ The state after the repair of row c. "Measured" says whether every cell of Q5 an
 | Lost and Found | 2, Keep Your Head | two | none | repairable | all five kept | all four met | passed | yes | repairable: the direction of a loose head is missing |
 | Lost and Found | 3, Mind the Glasses | one | none | repairable | 5 kept; 3 broken, because the third crack ends 10% of rounds before second 60; 1 and 2 do not apply | 1 and 4 met; 2 and 3 do not apply, with their reasons | passed | yes | repairable |
 
-What the gate marks as out:
+What the gate marks as out at this point, two of nine pitches:
 
+- Roots 2, Front Row Only: two players who wait have a winner as often as two who act (condition 2 of Q5), and E1 is not measured for the remaining pairs.
 - Lost and Found 3, Mind the Glasses: a round can end before 60 seconds (limit 3).
 
-- Roots 2, Front Row Only: two players who wait have a winner as often as two who act (condition 2 of Q5), and E1 is not measured for the remaining pairs. The step on `main` sends such a pitch back to the designer once more, with 11 minutes planned; Roots had 20.7 minutes left, and this drill ran the step as it stood at `4c9397b`, without that row.
+The row "What goes back" of the step on `main` sends such a pitch to the designer once more and then to a further game master. After it:
+
+| Theme | Pitch | Limits | Q5, four conditions | E1 | Measured | Word of the further reading | State |
+|---|---|---|---|---|---|---|---|
+| Roots | 2, Front Row Only | all five kept | all four met | 75 s in all 378 pairs | yes | strong | passes. The work took 6.0 minutes and ran at 10:29, after the 45 minutes of Roots: the row came to `main` after Roots had ended. Added to the 24.3 minutes of the step it gives 30.3 |
+| Lost and Found | 2, Keep Your Head | all five kept | all four met | passed | yes | strong | passes |
+| Lost and Found | 3, Mind the Glasses | 3 and 5 kept | 1 and 4 met; 2 and 3 do not apply, with their reasons | every round lasts 60 s | yes | repairable at minute 25.2, strong at minute 37.2 after one more measured change | passes, within the 45 minutes |
+
+Points that the last readings leave open for `DESIGN.md`: in Front Row Only a honk at the instant of a photo, a duckling that two geese reach together, the point from which the reach is measured, and the place of new ducklings; in Mind the Glasses the direction of a leap without steering, and which of two equally near directions is taken.
 
 Waves meets the exit test with pitches 1 and 2, after 22.5 minutes; pitch 3 meets it in the reading for a group.
 
@@ -132,4 +141,4 @@ Roots meets the exit test with pitch 1, after 24.3 minutes. Pitch 3 meets it too
 | Waves | 3 | Handing on lasts 3.6 seconds, six sounding beats, in place of 1.8 | not measured after the second verdict |
 | Lost and Found | 2 | A loose head leaves along the lunge that hit | entered: the check's model already had this direction for a head from the neck, and a chance turn of 34 degrees (standard deviation) for a head from under the arm; the tables stay valid; the further game master reads "strong" |
 | Lost and Found | 3 | Every round lasts 60 seconds, and a crack takes one mark away | entered and measured in 1.0 minute: limit 3 is kept, all other conditions that apply are met; the further game master reads "repairable" and names the next line |
-| Lost and Found | 3 | Every flight ends 620 px from the man, turned inside the room where a wall stands in the way | entered and measured in 4.9 minutes, with the pause of a flash at 0.6 seconds in place of 0.5. Before it, a player who chose the shortest leap won 90.5 to 3.5 against "Act"; with it, 25.5 to 47. Every condition that applies is met. No game master has read the text after this change |
+| Lost and Found | 3 | Every flight ends 620 px from the man, turned inside the room where a wall stands in the way | entered and measured in 4.9 minutes, with the pause of a flash at 0.6 seconds in place of 0.5. Before it, a player who chose the shortest leap won 90.5 to 3.5 against "Act"; with it, 25.5 to 47. Every condition that applies is met, and a further game master reads "strong" |
