@@ -29,7 +29,7 @@ The owner's goal is Global Game Jam 2027: a new game made from a surprise theme 
 - Jam week: 25–31 January 2027. Each site runs its own 48 hours inside the week. Prep Week with online sessions: 18–22 January 2027. The global theme is revealed on 24 January 2027 (owner to confirm).
 - Registration has been open since 1 December 2026 on globalgamejam.org.
 - Global Game Jam calls itself non-competitive. Awards are given by jam sites and sponsors, usually at a showcase where everyone plays the games.
-- Games are uploaded to globalgamejam.org under a licence that the team chooses, and the team grants the jam a perpetual right to host the game (owner to confirm). A browser game is submitted with a play link, source code is not required, and open-source parts need a text file that names their licence (owner to confirm).
+- Games are uploaded to globalgamejam.org. Since the jam of 2026 the team chooses the licence of its game and grants the jam a perpetual right to host it. No agent of this team has read the jam's own pages on this, so the owner confirms it there before choosing (`REHEARSAL-3.md`, "The licence line"). A browser game is submitted with a play link, source code is not required, and open-source parts need a text file that names their licence (owner to confirm).
 - The diversifiers of 2027 are announced in January 2027. A team selects up to four (owner to confirm).
 - The central policy allows AI tools. A jam site can set its own rule, and at least one site prohibits generative AI for 2027.
 
