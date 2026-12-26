@@ -70,7 +70,7 @@ git worktree add --detach .scratch/again-<source commit> <source commit> &&
 
 ## The texts, ready to copy
 
-The team replaces every bracket and removes each sentence that is untrue for this game. The owner reads each text once and copies it into its field. The Japanese and Simplified Chinese descriptions go below the English one, each under a line that calls it a draft until a fluent person has read it.
+The team replaces every bracket and removes each sentence that is untrue for this game. "Idea, decisions and playing" in the credits names the owner only for what the owner did; the table in `ai-statement.md` holds the sentences for the other cases. The owner reads each text once and copies it into its field. The Japanese and Simplified Chinese descriptions go below the English one, each under a line that calls it a draft until a fluent person has read it.
 
 **Name of the game**
 
@@ -109,6 +109,8 @@ The team replaces every bracket and removes each sentence that is untrue for thi
 **Licence**
 
 > [The name of the licence and the line with year and owner, word for word as in the game's `LICENSE` file.]
+
+The package of 2 January 2027 carries the stand-in "All rights reserved", because nothing of it is published; the owner's choice of 4 January is for the jam.
 
 **Source**
 

@@ -25,7 +25,7 @@ One line answers all of them, for example `T17 V123 G2 B1 R2`.
 
 **The rule for gate 2.** The theme word, a translation of it or a word of the same meaning counts. The owner judges the words on the cards and can change the rule on the session sheet before the pair comes.
 
-**Weekly stop values**, filled in by the owner on 1 January: the lead's model ______ %, all models ______ %. The owner on 22 December 2026: "Ignore the limit cause I have a full rest, focus on the target: winning the game!"
+**Weekly stop values**, filled in by the owner on 1 January: the lead's model ______ %, all models ______ %. They count for the week that opens on 2 January at 09:00 UTC, and no launch before that hour is measured against them. While a line is blank, no weekly stop value is in force for that figure, `WAVES.md` says "not named by the owner", and the readings of the 5-hour window alone stop launches. The owner on 22 December 2026: "Ignore the limit cause I have a full rest, focus on the target: winning the game!"
 
 ## The day
 
@@ -34,37 +34,74 @@ The hours count from the start of the day, and the owner names the start through
 | Clock | Hour | What happens | What exists at its end | The owner |
 |---|---|---|---|---|
 | 09:00 | 0:00 | The draw. `/jam-kickoff` with the theme: meanings, eight seeds, three pitches inside the five limits with the numbers and the table questions, one check for each pitch, one repair, the second verdict. | Eight seeds, and three pitches with their numbers and their answers, each with its state: it passes, or it is out with the reason in one line | Draws, types the theme: 5 minutes |
-| 09:45 | 0:45 | The pick. Branch, scaffold from the starter of the day, the round for two in plain shapes. | One sentence, one verb, one twist. The full check passes in the new folder. | Picks any of the three with `1`, `2` or `3`, and names the one ranked next when a pitch that passes is left: 10 minutes |
-| 12:00 | 3:00 | **Gate 4.** The owner plays a full round, start to restart, working both players' keys. "Worth building on?" | A yes, on a build that passes the full check. This build is the earliest standby build of the day. | 15 minutes |
+| 09:45 | 0:45 | The pick. Branch, scaffold from the starter of the day with the `LICENSE` of the day, the pitch written into `DESIGN.md`, the round for two in plain shapes. | One sentence, one verb, one twist. The full check passes in the new folder. | Picks any of the three with `1`, `2` or `3`, and names the one ranked next when a pitch that passes is left: 10 minutes |
+| 12:00 | 3:00 | **Gate 4.** The owner plays a full round, start to restart, working both players' keys. "Worth building on?" | A yes, on a build that passes the full check. This build is the earliest standby build of the day. The hour of this gate is 3 on this day, and the lead writes it into the "Gates" table of `DESIGN.md`. | 15 minutes |
 | 12:15 | 3:15 | **Gate 1.** The call to visitor 3: the sentence, said back, then the clip. Directly afterwards the look: the owner sees the game in both prepared looks and answers with a digit. | The answers in exact words. One look, or plain shapes. The accepted words for the theme. | Calls, picks the look, writes the accepted words on the session sheet and sends them to the lead: 15 minutes |
 | 12:30 | 3:30 | One wave (`/jam-wave`) with four rows: rules, figures and look, sounds, texts in three languages. | The wave is integrated, and the full check passes. | Free |
-| 14:45 | 5:45 | The cold play (`/playtest`) by an agent that has only the build and the session sheet. Repairs of what stopped it. | The full check passes on the commit for the pair. | Free |
+| 14:45 | 5:45 | The cold play (`/playtest`) by an agent that has only the build and the session sheet. Repairs by the rule for repairs below. | The findings are written down, and the chosen repairs are committed. | Free |
+| 15:20 | 6:20 | The independent review of the game, by an `independent-reviewer` that took no part in the day. Its repairs, and a second reading by the same reviewer. | No repair starts after 6:45. The full check passes on the commit for the pair. | Free |
 | 16:00 | 7:00 | The one file on the laptop. The owner plays a full round in English. Then the owner reads the title, the lessons and the result lines aloud once and changes what the owner would never say: five minutes. With G1 one more round follows with the fourth person: no notes and no talk of defects during it, and afterwards the owner writes down what was said and done. The standby rule is applied. | The file for the pair, two standby files and the file of Same Potato, opened once each | 30 minutes, with G1 45 minutes |
 | 17:00 | 8:00 | **Gates 2 and 3.** The pair, in the order of the sheet. Once the answers for the gates are complete, the pair plays Same Potato for five minutes, and each writes which of the two games they would show a friend. With R1 and a yes from both, one round with a caller follows. | The sheet, the cards, the log, the film | 45 minutes |
-| 17:45 | 8:45 | The owner reads the title and the result screen aloud from two metres. The owner writes the results and five lines of lessons. The log goes to the lead. `/jam-keep`, `/checkpoint`. | Results, measures and lessons in `DESIGN.md`, pushed | 40 minutes |
+| 17:45 | 8:45 | The owner reads the title and the result screen aloud from two metres. The owner writes the results and five lines of lessons. The log goes to the lead. | Results, measures and lessons in `DESIGN.md`, pushed | 40 minutes |
+| 17:45 | 8:45 | The package, at the same time: the lead runs `scripts/package-submission.sh` on the newest commit that passes the full check, then makes the pictures and the recording, and `release-integrator` writes the texts ([`sheets/submission.md`](sheets/submission.md)). Afterwards `/checkpoint`. | Both zips, with their hashes in the committed `SUBMISSION.md`. 20 minutes planned, 9.2 measured on 26 December | Nothing to do |
+
+- **Without an answer of the owner** the day goes on. The minutes count from the lead's message for that moment.
+
+| Moment | The lead waits | Then |
+|---|---|---|
+| The pick, 0:45 | 15 minutes | The scaffold starts on the pitch in first place. The owner's answer replaces that choice until gate 4. |
+| Gate 4, 3:00 | 15 minutes | The day goes on as after a yes, and gate 4 reads "not tested" until the owner has played. A yes that comes later counts, with the hour written beside it. A no that comes until 4:45 stops the wave: the lead saves its rows, and the rule for a no below starts at that minute, with the second round two hours and 15 minutes later. After 4:45 a no is written down, the pair plays the game of the day, and gate 4 reads "open". |
+| The call, 3:15 | It holds nothing up | The owner can make it at any hour before the pair sits down. Without it gate 1 reads "not tested". |
+| The look, 3:15 | 15 minutes | The rule for the look below decides. The owner's digit replaces that choice until the wave starts. |
+| The accepted words, 3:15 | 15 minutes | The lead writes the list by the rule for the words below. The owner can change it on the session sheet until the pair sits down. |
+| The laptop, 7:00 | It holds nothing up | The four files are sent. The words of the game stay as they are, and the standby rule names the file for the pair. |
+| The results, 8:45 | It holds nothing up | Every gate without a word of the owner reads "not tested". Nobody else writes a result. |
 
 - **The hour of the pair stays.** Whatever is late, the pair plays at the hour they were given, on the build that the standby rule names.
-- **The owner's words.** Players of games made in a similar way single out the words and the menus (the team's desk study of 23 December 2026, kept outside `main`: two games, about nine reviewers, read in part). The lead enters the owner's changes in three languages and runs the full check, which takes about nine minutes, and the owner plays one more round on the new file. When the time before the pair is too short for that, the pair plays the file the owner has already played, and the new words go into the next version.
+- **The owner's words.** Players of games made in a similar way single out the words and the menus (the team's desk study of 23 December 2026, kept outside `main`: two games, about nine reviewers, read in part). The lead enters the owner's changes in three languages and runs the full check, about nine minutes together (the full check alone took 2 to 4 minutes on a quiet machine on 26 December 2026), and the owner plays one more round on the new file. When the time before the pair is too short for that, the pair plays the file the owner has already played, and the new words go into the next version.
 - **The pick.** At 0:45 the owner sees all three pitches, each with its state, and picks any of them. The gate in step 1 of `/jam-kickoff` gives the state: it says whether a rule can be built as written. For the owner the lead numbers the pitches in the game master's order, those that pass ahead of those that are out, and a pitch that is tried later is number 4. When every pitch beside the picked one is out, the pitch ranked next is the one with the shortest list of open points, and the designer repairs it while the engineer builds the first. When the owner prefers one of the five other seeds, that seed is worked out and checked before the scaffold, and gate 4 moves by the same minutes: 23 for the checks and the repair, and the designer's writing.
 - **When no pitch passes,** one new pitch is tried once, within the limits of the section "Usage and checks". The owner picks among all pitches at 1:15 at the latest, and gate 4 moves by up to 30 minutes.
-- **Without an answer of the owner** the scaffold starts 15 minutes after the pitches were sent, on the pitch in first place. The owner's answer replaces that choice until gate 4.
 - **When gate 4 moves,** the call moves by the same minutes, and the owner tells visitor 3.
 - **After a no at gate 4** the engineer builds the verb of the pitch ranked next, or a changed verb of the same pitch when the owner prefers that. Gate 4 is asked again at hour 5:15, the call follows it, and the wave is left out. The owner tells visitor 3 the new hour directly after the no.
 - **After a no to the call, or with nobody at the telephone,** gate 1 reads "not tested".
 - **The clip.** Ten silent seconds of scripted play for two on the build of gate 4, as an MP4 file, with the title, the sentence and the theme absent. After `npm run build` the lead runs `node scripts/capture-play.mjs clip <game-folder> <game-folder>/dist .scratch/<game-id>-clip.mp4 --player <turns.mjs>`, where the engineer's `turns.mjs` plays the verb with both players' keys. The command lists every text on the screen during the clip, and the lead reads that list for the title, the sentence and the theme. The lead sends the clip to the owner at hour 3, and the owner sends it on during the call.
-- **The look.** The pair plays a look when the look reader passes on it: every text is read, the contrast is met, the two players have different outlines. Otherwise the pair plays the plain shapes.
+- **The look.** A look is offered when the look reader passes on it: every text is read, the contrast is met, the two players have different outlines. The lead runs `npm run check:look -- slant` and then `npm run check:look -- house-lights` in the game's folder, one after the other, because both write the same `dist/`. The owner answers with `1` for Slant, `2` for House lights or `3` for the plain shapes. Without a digit the pair plays Slant when both pass, the one that passes when one does, and the plain shapes when none does.
+- **The accepted words.** The owner's list counts. When it is blank, the lead writes one with the theme word, the words of the same meaning and the words that a player is likely to write first, in English, Japanese and Simplified Chinese, and marks it "list of the lead". It stands in `DESIGN.md` and on the session sheet before the pair sits down, and the owner judges the cards.
+- **The rule for repairs.** After the cold play and after the review the lead tries each finding on the build. A finding is repaired when it stops the game, keeps a stranger from the goal or the verb, covers a player or a text, or removes a check. The other findings are written into `DESIGN.md` for the days after. At most four repairs are made, in that order.
+- **What the review reads:** the whole difference between the scaffold and the commit after the cold play, the texts on every screen in both players' reach, the places where a text can cover a figure, and the list of checks of the starter against the list that still runs.
+- **The licence of the day.** The package stops at a commit without a `LICENSE`, and the owner chooses the licence of the jam on 4 January. For 2 January the lead commits this stand-in with the scaffold, because nothing of the day is published: "Copyright (c) 2027 PaperStrange. All rights reserved." The package stays with the team, and the owner uploads nothing.
 - **With the file of hour 7** the lead's message names two more things. The first is the danger that a watcher can call, taken from Q7 of the picked pitch, or the statement that the pitch holds none; with none, the round with a caller is left out. The second is the address of the same build as a private page, for the minute at a telephone.
 
 ### The standby rule, applied at hour 7
 
-The pair plays the newest commit that passes the full check and on which the owner has finished one round on the laptop. Two standby files lie beside it on the laptop, in this order:
+The pair plays the newest commit that passes the full check and on which the owner has finished one round on the laptop. When the owner has finished a round on none, the pair plays the newest commit that passes the full check. Four files lie on the laptop, each with a number and its commit in the name:
 
-1. The last earlier commit that passed. At the latest this is the build of gate 4.
-2. The starter's sample for two players.
+| File | What it is | Opened |
+|---|---|---|
+| `1-game-<commit>.html` | The build for the pair | For the pair |
+| `2-standby-<commit>.html` | The last earlier commit that passed. When no other exists, this is the build of gate 4. | When file 1 stops for the second time |
+| `3-sample-74f6879.html` | The starter's sample for two players. Its title opens with "1 player" chosen: the owner presses `2` each time it is opened or loaded again, and then both players press their keys. | When file 2 stops for the second time |
+| `4-same-potato-6742fce.html` | Same Potato, without the log | After the cards |
+
+The lead makes them from the repository root and sends them in one message. Files 1 to 3 keep the log, and all four open by a double click with no network. On 26 December 2026 these commands made the four files in 18 seconds, and each opened from its file address without a request to a server (automated demo QA).
+
+```sh
+git fetch origin checkpoint/practice-run-same-potato-2026-12-22
+mkdir -p .scratch/table/files
+make_file() {  # name, commit, folder, npm script, output
+  git worktree add --detach ".scratch/table/$1" "$2" &&
+    (cd ".scratch/table/$1/$3" && npm ci && npm run "$4") &&
+    cp ".scratch/table/$1/$3/$5" ".scratch/table/files/$1-${2:0:7}.html"
+}
+make_file 1-game <commit for the pair> <game-id> build:session dist-session/index.html
+make_file 2-standby <last earlier commit that passed> <game-id> build:session dist-session/index.html
+make_file 3-sample 74f6879 templates/game-starter build:session dist-session/index.html
+make_file 4-same-potato 6742fce same-potato build dist/index.html
+```
 
 When the sample is played, gate 2 reads "not tested", and gate 3 and every measure of the log stay testable. Gate 1 keeps the result of the call. M15 and M16 are recorded with the name of the sample and lead to no repair.
 
-**When the game stops in front of the pair:** press 0, which saves the log (with the pair's yes to it); load the page again, once; when it stops again, open the next standby file. A reload ahead of the key loses the log.
+**When the game stops in front of the pair:** press 0, which saves the log (with the pair's yes to it) as `session-<date and time>.json` in the browser's download folder; load the page again, once; when it stops again, open the next standby file. A reload ahead of the key loses the log. A page that is frozen saves nothing: after five seconds without a new file the owner loads the page again.
 
 ### Limits for the three pitches
 
@@ -72,8 +109,9 @@ The five limits, the three numbers, the eight questions and the two checks of th
 
 ### Usage and checks
 
-- 17 briefs: six of the pitch step (the designer, three game masters with one pitch each, the designer's repair, a further game master for the second verdict), engineer, producer, four of the wave, the cold play, up to four repairs. Twelve of them start in the opening five hours. The six of the pitch step are planned at 12 to 23 percentage points of the 5-hour window together, every other brief at 7. In the pitch drill of 26 December 2026 the six took 23, 17 and 12 points on three themes: 4 to 11 for the designer's seeds and pitches, 7 to 9 for the three checks together, 1 to 3 for the repair with the second verdict. The work of every other session is inside these readings. The eight briefs before the wave take 26 to 37 points together. The last two of them, the engineer and the producer, start together at a reading of 65% at most; the engineer alone starts at 75% at most. The window opens five hours before the wave, so its reset comes as the wave starts, and the four rows of the wave take 28 points of the new window. The plan is that no other session runs on 2 January; that day then measures each brief alone. Above a reading of 75%, or once a weekly figure has reached its stop value, no agent starts.
+- 22 briefs: six of the pitch step (the designer, three game masters with one pitch each, the designer's repair, a further game master for the second verdict), the text of `DESIGN.md`, engineer, look direction, producer, four of the wave, the cold play, up to four repairs, the review, the texts of the package, the lessons. Ten of them start before the wave. The six of the pitch step are planned at 12 to 23 percentage points of the 5-hour window together, every other brief at 7. In the pitch drill of 26 December 2026 the six took 23, 17 and 12 points on three themes: 4 to 11 for the designer's seeds and pitches, 7 to 9 for the three checks together, 1 to 3 for the repair with the second verdict. The work of every other session is inside these readings. The ten briefs before the wave take 40 to 51 points together. The engineer and the producer start together at a reading of 65% at most; the engineer alone starts at 75% at most. The window opens five hours before the wave, so its reset comes as the wave starts, and the four rows of the wave take 28 points of the new window. When the reset comes at another time, the four rows start in the window that is open at a reading of 50% at most, and above it they wait for the reset. The texts of the package and the lessons come last and wait for the next window when the reading is above 75%; the package itself is a script and needs no agent. The figures here are upper bounds. The practice day of 26 December used 25 briefs, at about 1.7 points each: 9 points for the pitch step, 9 for the wave, and 42 for the day. The plan is that no other session runs on 2 January; that day then measures each brief alone. Above a reading of 75%, or once a weekly figure has reached its stop value, no agent starts.
 - Four cases add briefs before the wave, planned at 7 points each. A pitch that still breaks a limit, misses a condition of Q5 or fails E1 after its repair takes two: the designer's second change and a new reading of it. When no pitch passes, the new pitch takes four, 28 points together: the designer, one check, the repair and the second verdict. One of the five other seeds that the owner prefers takes the same four. The repair of the pitch ranked next takes one, when that pitch is out. Each of them starts at a reading of 68% at most, so that the engineer can still start at 75%. Above 68% the lead says so, the owner picks among all pitches in the state they have, and the repair of the pitch ranked next waits for the new window. When the reading is above 65% at the pick, the engineer starts alone, and the producer follows in the new window.
+- `/jam-keep` runs on 3 January and has five briefs of its own, one after the other ("Afterwards", point 3).
 - An agent of the wave runs the quick check. The full check belongs to the lead and runs while no agent runs.
 
 ## With one person at 17:00, or with none
@@ -132,7 +170,7 @@ Seven practice themes remain: *Echo · Thaw · Threshold · Too Many · Unfold �
 - [x] The practice run is done, and its minutes stand in the table below.
 - [x] A fresh scaffold from the starter of the day passes the quick check and the full check, and the commit is named at the top of this file.
 - [ ] Both looks pass the look reader, or the day runs in plain shapes.
-- [ ] The sample for two players is on the laptop as one file, and so is Same Potato, in its build without the log.
+- [ ] The owner has files 3 and 4 of the standby rule, the sample and Same Potato, and has opened each once on the laptop, the sample with the key `2`.
 - [ ] The owner has one message with the owner's moments of the day.
 - [x] A fresh agent that holds the session sheet alone says what the owner does and says at ten clock times of the day, and nine of ten answers or more agree with a key written beforehand. On 26 December 2026 ten of ten agreed; the places that this agent found unclear were reworded afterwards (pull request #93).
 - [ ] The 5-hour window of 2 January opens five hours before the wave. On the evening of 31 December the lead schedules one small call for that moment, counted from the hour of the pair, which is 17:00 when the owner names no other.
@@ -163,6 +201,19 @@ The run took place on 22 December 2026 from 15:10 to 17:47 UTC, with the pitch S
 - **The one file** played a full round from its file address without a request to a server, and its log gave M1 to M6, M11 and M12.
 - **The cold play** left two findings of four that held as reported, one that held with other numbers, and one that the running game disproved. On the day the lead tries each finding on the build before a repair is briefed.
 
+**The practice day of 26 December 2026** ran the whole day once, without people, with the pitch Bless You! (theme "Transmission") on the starter of the day. Its record is `docs/ggj-2027/practice-2026-12-26/DAY.md` on branch `checkpoint/practice-run-bless-you-2026-12-26`. Evidence class: automated demo QA. An owner who takes time for an answer adds that time.
+
+| Row of the day | Minutes planned | Minutes measured |
+|---|---|---|
+| Draw to three pitches | 45 | 29 |
+| Pick to a full round that passes the full check | 135 | 40: scaffold with its full check 4, engineer 36 |
+| Clip and both looks | 15 | 1.3 |
+| The wave, integrated | 135 | 29, with the full check of the joined game 5; the look direction and the wave card before it 2.5 |
+| Cold play and repairs | 35 | 18: cold play 10.8, two repairs 7 |
+| Review, its repairs and the full check | 40 | 18: review 3.8, repairs with the second reading 10, full check 4 |
+| The files for the laptop | 15 | 1 |
+| The package | 20 | 9.2: the script with its full check 6.0, pictures 1.4, recording 1.8 |
+
 When a measured row is longer than its plan, hour 0 moves earlier by the difference, and the pair's hour stays.
 
 ## The readings, written before the day
@@ -179,7 +230,7 @@ When a measured row is longer than its plan, hour 0 moves earlier by the differe
 | M8 | Help: time, words asked, words given | The owner | Any help before the end of the first full round: gate 3 is open. |
 | M9 | Each player's word for the theme | The two cards | One accepted word passes gate 2. Both words are recorded. |
 | M10 | The sentence as said back, and what the clip showed | The owner, on the telephone | Gate 1 needs the verb and the twist. When the clip is described with no act between the two, the opening picture is a repair. |
-| M11 | Longest frame gap, and gaps above 50 ms | Log | The first reading on a physical laptop. More than one gap each second: a repair. |
+| M11 | Longest frame gap, and gaps above 50 ms | Log | The first reading on a physical laptop. The log holds only gaps above 50 ms: when the reader prints 0 ms, the record says "no gap above 50 ms". More than one gap each second: a repair. |
 | M12 | Most keys held at once | Log | Below what the film shows: a USB keyboard belongs to the booth. |
 | M13 | Minutes for each row of the day, usage for each brief, minutes of the owner | `producer`, in `WAVES.md` | They replace the figures of rehearsal 1 in the playbook. |
 | M14 | The smallest line read with ease from two metres | The owner | It sets the text size of the booth build. |
@@ -199,5 +250,5 @@ When a measured row is longer than its plan, hour 0 moves earlier by the differe
 
 1. The owner copies the results from the sheet into `DESIGN.md`, by labels only. The answers to the message of 3 January follow by 5 January in the same way. Paper, cards and film stay with the owner, outside the repository. The log stays under `.scratch/`, and the repository receives its measures. When a visitor asks for deletion, the owner deletes the film and the log, and the lead deletes its copy of the log on the same day.
 2. The game master turns the owner's words into cards, unchanged. The lead writes the cards on teamwork.
-3. `/jam-keep` puts the session, the measures and the lessons on one sheet, and the owner chooses keep, park or drop. The sheet states that it rests on one session.
+3. On 3 January `/jam-keep` puts the session, the measures and the lessons on one sheet. What people did comes from the owner's results of the evening before, so the routine asks the owner nothing on that point. The owner chooses keep, park or drop when it suits them, and until then the game stays as it is. The sheet states that it rests on one session. When nobody played on 2 January, the routine is left out, the choice stays open, and the session of 10 January is the first ground for it.
 4. With fewer than four gates passed, the producer proposes cuts, and the owner decides each one.
