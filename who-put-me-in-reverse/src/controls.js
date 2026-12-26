@@ -32,36 +32,29 @@ export function onKeyPress(scene, keyName, action) {
   });
 }
 
-// 两个玩家时每个玩家的按键，按玩家编号排列，用物理位置 code 给出。
-// 玩家 1 的左手放在 W A S D 上，拇指按空格键；玩家 2 的右手放在方向键上，按 Enter 键。
+// 每个玩家的按键，按玩家编号排列，用物理位置 code 给出：向左转、向右转，以及拉动拉杆。
+// 玩家 1 的左手放在 A 与 D 上，拇指按空格键；玩家 2 的右手放在方向键上，按 Enter 键。
 // 两组按键没有共用的键，也不用修饰键（Shift、Ctrl、Alt、Meta）与浏览器自己使用的键
 export const DUO_KEYS = [
-  { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', dash: 'Space' },
-  { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight', dash: 'Enter' },
+  { left: 'KeyA', right: 'KeyD', act: 'Space' },
+  { left: 'ArrowLeft', right: 'ArrowRight', act: 'Enter' },
 ];
 
 // 每个键属于哪个玩家，session log 用它读懂一次游玩：KEY_OWNERS[一局的玩家人数][玩家编号] 是 { steer: [code], act: [code] }
-const ownKeys = ({ up, left, down, right, dash }) => ({ steer: [up, left, down, right], act: [dash] });
-export const KEY_OWNERS = {
-  1: [{ steer: DUO_KEYS.flatMap((keys) => ownKeys(keys).steer), act: ['Space'] }],
-  2: DUO_KEYS.map(ownKeys),
-};
+export const KEY_OWNERS = { 2: DUO_KEYS.map(({ left, right, act }) => ({ steer: [left, right], act: [act] })) };
 
-// 每个动作的控件显示给玩家的名称，值是 locales.js 里的 key。KEY_LABELS 的第一层是一局的玩家人数，第二层是玩家编号
-const KEY_LABELS = {
-  1: [{ steer: 'keysSteerSolo', dash: 'keySpace' }],
-  2: [
-    { steer: 'keysSteerPlayerOne', dash: 'keySpace' },
-    { steer: 'keysSteerPlayerTwo', dash: 'keyEnter' },
-  ],
-};
-const TOUCH_LABELS = { steer: 'fingerSteer', dash: 'fingerDash' };
-const PAD_LABELS = { steer: 'padSteer', dash: 'padDash' };
+// 每个动作的控件显示给玩家的名称，值是 locales.js 里的 key。KEY_LABELS 按玩家编号排列
+const KEY_LABELS = [
+  { steer: 'keysSteerPlayerOne', act: 'keySpace' },
+  { steer: 'keysSteerPlayerTwo', act: 'keyEnter' },
+];
+const TOUCH_LABELS = { steer: 'fingerSteer', act: 'fingerAct' };
+const PAD_LABELS = { steer: 'padSteer', act: 'padAct' };
 
 // inputs[index] 是玩家 index 按下开始时使用的输入方式：'keys'（键盘或鼠标）、'touch' 或 'pad'。
-// 返回每个玩家的 { steer, dash }
+// 返回每个玩家的 { steer, act }
 export function controlLabelKeys(inputs) {
-  return inputs.map((input, index) => ({ keys: KEY_LABELS[inputs.length][index], touch: TOUCH_LABELS, pad: PAD_LABELS })[input]);
+  return inputs.map((input, index) => ({ keys: KEY_LABELS[index], touch: TOUCH_LABELS, pad: PAD_LABELS })[input]);
 }
 
 // 按键盘上的物理位置（KeyboardEvent.code，例如 'KeyW'、'ArrowLeft'）读取按键，AZERTY 与 JIS 键盘上按键的位置保持不变。
@@ -139,7 +132,7 @@ const VOLUME_KEYS = { Minus: -1, Equal: 1 };
 const VOLUME_TEXT_POSITION = { x: TUNING.view.width, y: cornerY + SIZES.touchTarget / 2 + 4 };
 
 // 这一行画在调用之前创建的对象上面，之后创建的对象下面：play scene 在背景之后、场地上的图形之前调用它，
-// 所以它从不遮住玩家、mote 与 shade；其他 scene 最后调用它
+// 所以它从不遮住车与鸭子；其他 scene 最后调用它
 export function addVolumeKeys(scene) {
   const { x, y } = VOLUME_TEXT_POSITION;
   const text = addText(scene, x, y, '', SIZES.smallestText, 'other').setOrigin(1, 0).setVisible(false);

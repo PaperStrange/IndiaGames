@@ -2,8 +2,10 @@
 // 两个玩家相遇时，全部的灯同时打开。
 // 写法的说明在 src/look.js，这个 look 的来历在 docs/jam-readiness-2026-12-22/LOOK.md（编号 8）。
 //
-// 背景与玩家都由边长 PIXEL 的方块组成。文字留在它自己的分辨率上，因为日文与中文的字形需要更多的像素。
+// 背景由边长 PIXEL 的方块组成。文字留在它自己的分辨率上，因为日文与中文的字形需要更多的像素。
 import { prefersReducedMotion } from '../motion.js';
+import { TUNING } from '../tuning.js';
+import { CAR_FIGURE, createCar } from './car.js';
 
 const PIXEL = 8;
 const CELL = PIXEL * 10;
@@ -17,24 +19,15 @@ const TILE_PATTERNS = [
   ['.......', '..###..', '.#...#.', '#.....#', '#....##', '.#####.', '.......'],
   ['#.....#', '.......', '...#...', '..#.#..', '...#...', '.......', '#.....#'],
 ];
-const TILE_INKS = ['grey', 'coral', 'mint', 'cream'];
-
-// 玩家 1 是一只手摇铃，玩家 2 是一把伞。'#' 是玩家自己的颜色，'*' 总是奶油色。
-// 失去一条生命之后，starter 把玩家画成半透明，房间里有光照在画面上的时候，珊瑚色与背景的对比度低于 3，
-// 铃的边沿、铃锤与身上的一道反光因此是奶油色。画面的下边缘遮住铃锤与边沿的时候，反光还在画面里
-const BELL = ['...###...', '..#####..', '.#*#####.', '.#*#####.', '.#*#####.', '#########', '*********', '...***...', '....*....'];
-const UMBRELLA = ['....#....', '..#####..', '.#######.', '#########', '#.#.#.#.#', '....#....', '....#....', '..#.#....', '...##....'];
-const FIGURE_SIZE = PIXEL * 9;
+const TILE_INKS = ['grey', 'coral', 'sky', 'cream'];
 
 // 每个玩家点亮的格子的 ink，以及他走几步能到的格子算作“下一步”
-const PLAYER_INKS = ['coral', 'mint'];
+const PLAYER_INKS = ['coral', 'sky'];
 const REACH_STEPS = 2;
-// 玩家与场地上的其他对象总是站在黑暗里：图形碰到的格子熄灭，所以亮着的方块不会贴着图形。
-// 三个数值都是从中心到边缘的 world 像素。FIGURE_HALF_SIZE 容得下 dash 时放大 1.25 倍的图形，
-// THING_HALF_SIZE 容得下 TUNING.shade.radius 再加上它的 edge
+// 从格子的中心到图案边缘的 world 像素
 const TILE_HALF_SIZE = PIXEL * 3.5;
-const FIGURE_HALF_SIZE = (FIGURE_SIZE / 2) * 1.25;
-const THING_HALF_SIZE = 22;
+// 岛与它四周这么宽的水里没有格子，所以落水的车也站在黑暗里
+const DARK_WATER_WIDTH = 56;
 
 // 两个玩家的距离小于 MEET_NEAR（world 像素）时全部的灯打开，大于 MEET_FAR 时才关上。
 // 灯每次至少亮 MEET_SECONDS 秒，所以整个画面不会快速闪烁
@@ -59,35 +52,13 @@ const FOOTLIGHT_GROUP = 4;
 const WALK_STEP_MILLISECONDS = 400;
 const WALK_PAUSE_STEPS = 5;
 
-// ---- 玩家的图形，画在 2D canvas 上 ----
-
-const isFilled = (rows, column, row) => ['#', '*'].includes(rows[row]?.[column]);
+// ---- 背景，由 Phaser 的对象组成 ----
 
 function eachFilled(rows, action) {
   rows.forEach((line, row) => {
-    for (let column = 0; column < line.length; column += 1) if (isFilled(rows, column, row)) action(column, row);
+    for (let column = 0; column < line.length; column += 1) if (line[column] === '#') action(column, row);
   });
 }
-
-// edgeInk 是轮廓上的方块的 ink，innerInk 是四边都有方块的那些方块的 ink；'*' 的方块在每一种状态里都是奶油色
-function drawFigure(context, inks, rows, edgeInk, innerInk) {
-  eachFilled(rows, (column, row) => {
-    const isInner =
-      isFilled(rows, column - 1, row) && isFilled(rows, column + 1, row) && isFilled(rows, column, row - 1) && isFilled(rows, column, row + 1);
-    const ownInk = isInner ? innerInk : edgeInk;
-    context.fillStyle = inks[rows[row][column] === '*' ? 'cream' : ownInk];
-    context.fillRect(column * PIXEL, row * PIXEL, PIXEL, PIXEL);
-  });
-}
-
-// cooling 的里面是背景的颜色，只留下轮廓与奶油色的方块；dash 的里面是最亮的颜色
-const createPlayer = (rows, ink) => ({
-  normal: (context, inks) => drawFigure(context, inks, rows, ink, ink),
-  cooling: (context, inks) => drawFigure(context, inks, rows, ink, 'navy'),
-  dash: (context, inks) => drawFigure(context, inks, rows, ink, 'cream'),
-});
-
-// ---- 背景，由 Phaser 的对象组成 ----
 
 const tileTexture = (pattern, ink) => `house-lights-tile-${pattern}-${ink}`;
 
@@ -128,8 +99,15 @@ function addTiles(scene, inks, cells, firstInk) {
 
 const cellRange = (from, to) => Array.from({ length: to - from + 1 }, (unused, index) => from + index);
 
+// 从岛的中心到这一格最近的一点的距离
+function distanceToIsland({ column, row }) {
+  const gapTo = (centre, cellCentre) => Math.max(0, Math.abs(centre - cellCentre) - TILE_HALF_SIZE);
+  return Math.hypot(gapTo(TUNING.island.x, (column + 0.5) * CELL), gapTo(TUNING.island.y, (row + 0.5) * CELL));
+}
+
 const PLAY_CELLS = cellRange(0, ROW_COUNT - 1)
   .flatMap((row) => cellRange(0, COLUMN_COUNT - 1).map((column) => ({ column, row })))
+  .filter((cell) => distanceToIsland(cell) > TUNING.island.radius + DARK_WATER_WIDTH)
   .filter(({ column, row }) => !PLAY_PANELS.some(({ left, right, top, bottom }) => column >= left && column <= right && row >= top && row <= bottom));
 
 // 标题画面四周的格子，按行走的顺序排列：从左边向上，沿着上边缘，再从右上角向下。
@@ -187,8 +165,8 @@ function inkOfCell({ column, row }, seats) {
   return ink;
 }
 
-// 中心在 (x, y) 的对象有没有碰到格子 tile 的图案
-const isTouching = (tile, { x, y }, halfWidth, halfHeight = halfWidth) =>
+// 中心在 (x, y) 的文字有没有碰到格子 tile 的图案
+const isTouching = (tile, { x, y, halfWidth, halfHeight }) =>
   Math.abs(tile.x - x) < TILE_HALF_SIZE + halfWidth && Math.abs(tile.y - y) < TILE_HALF_SIZE + halfHeight;
 
 // 画面上每一段没有底板的文字：{ x, y, halfWidth, halfHeight }，x 与 y 是它的中心
@@ -208,37 +186,39 @@ export const houseLights = {
   inks: {
     navy: '#101a3a',
     coral: '#ff7a59',
-    mint: '#b9f5dc',
+    sky: '#8fd3ff',
     cream: '#fff0c2',
     grey: '#424b72',
+    stage: '#25305a',
   },
 
   roles: {
     ground: 'navy',
-    mote: 'cream',
-    shade: 'cream',
-    shadeEye: 'navy',
+    island: 'stage',
+    shore: 'grey',
+    playerOne: 'coral',
+    playerTwo: 'sky',
+    duck: 'cream',
+    sign: 'cream',
     spark: 'cream',
-    heart: 'cream',
     control: 'cream',
     edge: 'navy',
     flash: 'grey',
   },
 
-  // 珊瑚色与薄荷色属于两个玩家，所以每个数字都是奶油色；失去的部分用反过来的颜色
+  // 珊瑚色与天蓝色属于两个玩家，所以每个数字都是奶油色
   texts: {
     title: { ink: 'cream', fontStyle: 'bold' },
     main: { ink: 'cream', fontStyle: 'bold' },
     quiet: { ink: 'cream' },
     gain: { ink: 'cream', plate: 'navy', fontStyle: 'bold' },
-    loss: { ink: 'navy', plate: 'cream', fontStyle: 'bold' },
     chosen: { ink: 'navy', plate: 'cream', fontStyle: 'bold' },
     other: { ink: 'cream', plate: 'grey', fontStyle: 'bold' },
   },
 
-  figure: { width: FIGURE_SIZE, height: FIGURE_SIZE, centre: { x: FIGURE_SIZE / 2, y: FIGURE_SIZE / 2 } },
+  figure: CAR_FIGURE,
 
-  players: [createPlayer(BELL, PLAYER_INKS[0]), createPlayer(UMBRELLA, PLAYER_INKS[1])],
+  players: PLAYER_INKS.map((paint, index) => createCar(index, { paint, dark: 'navy', lamp: 'cream' })),
 
   grounds: {
     // 玩家要求减少动态效果时，两个玩家的灯停在自己那一侧
@@ -264,17 +244,9 @@ export const houseLights = {
       const showFootlights = addFootlights(scene, inks);
       let allLit = false;
       let allLitUntilSecondsLeft = 0;
-      let lastPlayers = [];
 
-      return ({ players, things, secondsLeft, reducedMotion }) => {
+      return ({ players, secondsLeft, reducedMotion }) => {
         const seats = players.flatMap((player, index) => (player.isIn ? [{ index, cell: cellOf(player) }] : []));
-        // 这里得到的是上一帧画出来的位置，玩家在这一帧还会再移动一次，dash 时一次有 20 像素。
-        // 所以这个位置与照原来的速度再走一帧的位置都要站在黑暗里
-        const darkPlaces = players.flatMap(({ x, y, isIn }, index) => {
-          const last = lastPlayers[index] ?? { x, y };
-          return isIn ? [{ x, y }, { x: 2 * x - last.x, y: 2 * y - last.y }] : [];
-        });
-        lastPlayers = players;
         const distance = seats.length === 2 ? Math.hypot(players[0].x - players[1].x, players[0].y - players[1].y) : Infinity;
         if (!allLit && distance < MEET_NEAR) {
           allLit = true;
@@ -284,11 +256,7 @@ export const houseLights = {
         }
         const bareTexts = findBareTexts(scene);
         for (const tile of tiles) {
-          const isCovered =
-            darkPlaces.some((place) => isTouching(tile, place, FIGURE_HALF_SIZE)) ||
-            things.some((thing) => isTouching(tile, thing, THING_HALF_SIZE)) ||
-            bareTexts.some((text) => isTouching(tile, text, text.halfWidth, text.halfHeight));
-          if (isCovered) tile.light(null);
+          if (bareTexts.some((text) => isTouching(tile, text))) tile.light(null);
           else tile.light(allLit ? 'cream' : inkOfCell(tile, seats));
         }
         if (!reducedMotion) showFootlights(Math.floor((secondsLeft * 1000) / WALK_STEP_MILLISECONDS));

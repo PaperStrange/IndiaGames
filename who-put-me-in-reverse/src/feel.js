@@ -19,8 +19,7 @@ const WORDS_TRAVEL = 48;
 //   figure    得到 words 的那个图形，一个 sprite 或 image，words 出现在它的上方或者下方
 //   notice    显示 words 的一个 text，它有自己的位置
 //   player    这件事属于哪个玩家，编号从 0 开始
-//   combo     玩家现在的 combo
-//   mark      玩家身上的标记，一个 image
+//   mark      玩家身上或者旁边的标记，一个 image
 //   buttons   { 选项: 按钮 }，chosen 是选中的选项
 //   data      交给下一个 scene 的数据
 export function happen(scene, id, details = {}) {
