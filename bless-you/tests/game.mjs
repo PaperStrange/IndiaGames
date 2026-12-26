@@ -63,7 +63,7 @@ export const LESSON_CONTROLS = {
 export const createBots = (seed) => [createBot(PLANS.act, seed * 2), createBot(PLANS.walkIn, seed * 2 + 1)];
 
 // src/sounds.js 里 SOUNDS 的名称。LOUD_SOUNDS 必须明显比音乐大；PLAYER_SOUNDS 属于一个玩家，两个玩家的声音高低不同
-export const LOUD_SOUNDS = ['sneeze', 'hit', 'over'];
+export const LOUD_SOUNDS = ['full', 'sneeze', 'hit', 'over'];
 export const PLAYER_SOUNDS = ['ready', 'breath', 'full', 'refuse', 'early', 'sneeze', 'hit', 'gave', 'grow'];
 
 // 以下的函数在页面里执行，由 installGameReader 放进每一个页面。检查与页面里的记录器都通过它们认识游戏。
@@ -135,11 +135,27 @@ function describeEffects() {
   };
 }
 
-// performAct(index) 让玩家 index 按下并放开动作键一次，与 gamepad 的动作按钮调用 play scene 的同样的函数
+// listFlyingGerms() 返回此刻正在从一个玩家飞向另一个玩家的 germ，都是 Phaser 的对象。它们画在全部玩家的帽子上面
+function listFlyingGerms() {
+  const play = window.game.scene.getScene('play');
+  const highestHatDepth = Math.max(...play.figures.map(({ hat }) => hat.depth));
+  return play.children.list.filter((object) => object.texture?.key === 'germ' && object.depth > highestHatDepth);
+}
+
+// pressAct(index) 与 releaseAct(index) 让玩家 index 按住与放开动作键，
+// 与 gamepad 的动作按钮的 down 事件与 up 事件调用 play scene 的同样的函数
+function pressAct(index) {
+  window.game.scene.getScene('play').sneezeHolds.press(index, 'pad');
+}
+
+function releaseAct(index) {
+  window.game.scene.getScene('play').sneezeHolds.release(index, 'pad');
+}
+
+// performAct(index) 让玩家 index 按下并放开动作键一次
 function performAct(index) {
-  const { sneezeHolds } = window.game.scene.getScene('play');
-  sneezeHolds.press(index, 'pad');
-  sneezeHolds.release(index, 'pad');
+  window.pressAct(index);
+  window.releaseAct(index);
 }
 
 // learnLesson(index, id) 让玩家 index 的教学换成下一项，与他做到教学 id 时 play scene 调用的是同一个函数
@@ -172,7 +188,7 @@ function listFigures() {
   };
 }
 
-const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, learnLesson, endRound, listFigures];
+const PAGE_FUNCTIONS = [describeRound, describeEffects, listFlyingGerms, pressAct, releaseAct, performAct, learnLesson, endRound, listFigures];
 
 // 在 page.goto 之前调用
 export const installGameReader = (page) => page.addInitScript(PAGE_FUNCTIONS.map((pageFunction) => `window.${pageFunction.name} = ${pageFunction};`).join('\n'));

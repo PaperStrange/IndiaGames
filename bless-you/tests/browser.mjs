@@ -731,6 +731,36 @@ const startWordsRecording = (target) =>
 
 const readWordsRecording = (target) => target.evaluate(() => window.wordsRecording);
 
+// 从现在起记录每一个飞行的 germ，用 readFlightRecording 取回记录：
+//   givenCount  送出去的 germ 的数字（"-5"）的总和
+//   flights     每个飞行的 germ 一项 { from, to }，是它在第一步与最后一步里离每个玩家的帽子有多远，world 像素，按玩家编号排列
+const startFlightRecording = (target) =>
+  target.evaluate(() => {
+    const recording = { givenCount: 0, flights: [] };
+    window.flightRecording = recording;
+    const seenWords = new Set();
+    const flightOf = new Map();
+    window.game.events.on('poststep', () => {
+      if (!window.game.scene.isActive('play')) return;
+      for (const { object, kind } of window.describeEffects().effects) {
+        if (kind !== 'gain text' || seenWords.has(object)) continue;
+        seenWords.add(object);
+        recording.givenCount -= Number(object.text);
+      }
+      const hats = window.listFigures().players;
+      for (const germ of window.listFlyingGerms()) {
+        const distances = hats.map(({ x, y }) => Math.hypot(germ.x - x, germ.y - y));
+        if (!flightOf.has(germ)) {
+          flightOf.set(germ, { from: distances });
+          recording.flights.push(flightOf.get(germ));
+        }
+        flightOf.get(germ).to = distances;
+      }
+    });
+  });
+
+const readFlightRecording = (target) => target.evaluate(() => window.flightRecording);
+
 // 逐帧记录每个玩家的位置，持续 milliseconds 毫秒，并且至少记录 SMALLEST_RECORDING 帧；
 // 安装完成之后返回，用 finishMotionRecording 取回记录
 const SMALLEST_RECORDING = 10;
@@ -1880,6 +1910,7 @@ try {
     assert.deepEqual(afterPause.map(({ actCount }) => actCount), [0, 0], `a pause with ${act} held sends no ${ACT}`);
     assert.equal(germLead(afterPause), 0, 'a pause with a full breath hands over no germ');
 
+    await startFlightRecording(breathPage);
     await breathPage.keyboard.down(act);
     await stepToFullBreath();
     await breathPage.keyboard.up(act);
@@ -1888,6 +1919,41 @@ try {
     assert.equal(afterSneeze[0].fullHitCount, 1, `a new press of ${act} after the pause starts a breath that hits`);
     assert.equal(germLead(afterSneeze), -2 * TUNING.germs.full, 'the hit hands over the germs of a full sneeze');
     passed(`with ${act} held and a full breath, P and P again send no ${ACT} and hand over no germ; the held key starts nothing, and a new press works`);
+
+    // tween 跟随实际时间，所以 germ 飞行的时候由游戏自己的循环推进
+    await stepper.resume();
+    await waitForGame(breathPage, 'the germs have arrived', () => window.listFlyingGerms().length === 0);
+    await takeOverTime(breathPage);
+    const { flights } = await readFlightRecording(breathPage);
+    assert.equal(flights.length, TUNING.germs.full, 'one flying germ for each germ that a full hit moves');
+    for (const { from, to } of flights) {
+      assert.ok(from[0] < from[1], `a germ starts at the player who sneezed (${from.map(Math.round).join(' and ')} world px from the hats)`);
+      assert.ok(to[1] < to[0], `a germ arrives at the player who was hit (${to.map(Math.round).join(' and ')} world px from the hats)`);
+    }
+    passed(`a full hit sends ${flights.length} germs flying from the body of player 1 to player 2`);
+
+    // gamepad 的动作按钮：按住吸气，放开打喷嚏；暂停之后一直按着的按钮要重新按下
+    await stepUntilAllCanAct(stepper);
+    await breathPage.evaluate(() => window.pressAct(1));
+    await stepUntil('player 2 is full', 3, (seconds) => window.describeRound().players[1].breathSeconds >= seconds, TUNING.breath.fullSeconds);
+    assert.equal((await readPlayers())[1].actCount, 0, `a held button does not ${ACT}`);
+    await breathPage.evaluate(() => window.releaseAct(1));
+    await step(2);
+    const [, afterRelease] = await readPlayers();
+    assert.deepEqual([afterRelease.actCount, afterRelease.fullCount], [1, 1], `the release of the button is a full ${ACT}`);
+    await stepUntilAllCanAct(stepper);
+    await breathPage.evaluate(() => window.pressAct(1));
+    await step(30);
+    await breathPage.keyboard.press('KeyP');
+    await stepToScene('pause');
+    await breathPage.keyboard.press('KeyP');
+    await stepToScene('play');
+    await step(10);
+    assert.equal((await readPlayers())[1].breathSeconds, null, 'a pause ends the breath of a held button');
+    await breathPage.evaluate(() => window.releaseAct(1));
+    await step(2);
+    assert.equal((await readPlayers())[1].actCount, 1, `the button let go after the pause does not ${ACT}`);
+    passed(`the functions behind the gamepad button hold a breath until it is full and ${ACT} on release, and a pause ends the breath without a ${ACT}`);
     await breathPage.close();
   }
 
@@ -1896,6 +1962,7 @@ try {
   const FIGURE_CHANGE_WORLD_PIXELS = 4;
   const steppedResults = [];
   const steppedWords = [];
+  const flownCounts = [];
   for (const stepsPerDrawing of [1, Infinity]) {
     const steppedPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     await watch(steppedPage, `one step in ${stepsPerDrawing} drawn`);
@@ -1903,7 +1970,12 @@ try {
     await startRound(steppedPage, stepper);
     await startWordsRecording(steppedPage);
     await startFigureRecording(steppedPage);
+    await startFlightRecording(steppedPage);
     await playToEnd(steppedPage, stepper.step);
+    const { givenCount, flights } = await readFlightRecording(steppedPage);
+    assert.ok(givenCount > 0, 'germs change their owner during the round');
+    assert.equal(flights.length, givenCount, 'as many germs fly as change their owner');
+    flownCounts.push(flights.length);
     steppedResults.push(await readResult(steppedPage));
     steppedWords.push(...(await readWordsRecording(steppedPage)));
     assertFigures(await readFigureRecording(steppedPage), `one step in ${stepsPerDrawing} drawn`);
@@ -1915,6 +1987,7 @@ try {
     `seed 1 with ${CHECKED_MODE} ends the same with every step drawn and with none drawn: ${drawnResult.players.map((player) => player.germs).join(' and ')} germs (${drawnResult.reason})`,
   );
   passed('in every step of two rounds the germ dots, the ring of protection and the full head show the state of the rules');
+  passed(`in two stepped rounds one germ flies for each germ that changes its owner (${flownCounts.join(' and ')})`);
   assert.ok(steppedWords.length > 0, 'the stepped rounds show words beside a player');
   for (const { words, covered, isInside } of steppedWords) {
     assert.ok(covered <= FIGURE_CHANGE_WORLD_PIXELS, `"${words}" leaves the figure of its player in view (${covered.toFixed(1)} world px of the figure are covered)`);
