@@ -17,14 +17,30 @@ test('the ending of a file says whether it is a picture or a recording, and ever
   }
 });
 
-test('files that cannot be read are all named, each with its reason', async () => {
-  const readJson = async (url) => (await fetch(url)).json();
-  const readable = { mote: 'data:application/json,1', heart: 'data:application/json,2' };
-  assert.deepEqual(await readFiles(readable, 'picture', readJson), [['mote', 1], ['heart', 2]]);
-  await assert.rejects(readFiles({ over: 'data:application/json,', ...readable, hello: 'data:application/json,{' }, 'recording', readJson), ({ message }) => {
-    assert.match(message, /^src\/assets\/: no recording can be read from the file of "over" \(SyntaxError: .+\), "hello" \(SyntaxError: .+\)$/);
-    return true;
-  });
+test('pictures and recordings that cannot be read are all named in one error, each with its reason', async () => {
+  const read = async (url) => (await fetch(url)).json();
+  const pictures = { mote: 'data:application/json,1', heart: 'data:application/json,2' };
+  const recordings = { over: 'data:application/json,3' };
+  const groupsOf = (pictureUrls, recordingUrls) => [
+    { kind: 'picture', urls: pictureUrls, read },
+    { kind: 'recording', urls: recordingUrls, read },
+  ];
+  assert.deepEqual(await readFiles(groupsOf(pictures, recordings)), [[['mote', 1], ['heart', 2]], [['over', 3]]]);
+
+  const unreadable = 'data:application/json,{';
+  const messageOf = (groups) =>
+    readFiles(groups).then(
+      () => assert.fail('every file is read'),
+      ({ message }) => message.replaceAll(/\(SyntaxError: [^"]+?\)(?=[,;]|$)/g, '(reason)'),
+    );
+  assert.equal(
+    await messageOf(groupsOf(pictures, { ...recordings, hello: unreadable, smash: unreadable })),
+    'src/assets/: no recording can be read from the file of "hello" (reason), "smash" (reason)',
+  );
+  assert.equal(
+    await messageOf(groupsOf({ ...pictures, shade: unreadable }, { over: unreadable })),
+    'src/assets/: no picture can be read from the file of "shade" (reason); no recording can be read from the file of "over" (reason)',
+  );
 });
 
 test('a file without a line in the credits and a file whose line names no licence are both found', () => {

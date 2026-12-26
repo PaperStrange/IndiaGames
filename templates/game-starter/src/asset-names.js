@@ -13,12 +13,20 @@ export function describeAsset(file) {
   return { file, name, kind: picture === undefined ? 'recording' : 'picture' };
 }
 
-// 同时读取 urls（{ 名称: data URI }）里的每一个文件，返回 [名称, 内容] 的列表。read(url) 返回一个文件的内容，kind 见 describeAsset。
-// 有读不了的文件时抛出一个错误，它写出这些文件的名称与各自的原因
-export async function readFiles(urls, kind, read) {
-  const names = Object.keys(urls);
-  const results = await Promise.allSettled(names.map((name) => read(urls[name])));
-  const unreadable = names.flatMap((name, index) => (results[index].status === 'rejected' ? [`"${name}" (${results[index].reason})`] : []));
-  if (unreadable.length > 0) throw new Error(`src/assets/: no ${kind} can be read from the file of ${unreadable.join(', ')}`);
-  return names.map((name, index) => [name, results[index].value]);
+// 同时读取全部文件。groups 的每一项是 { kind, urls, read }：kind 见 describeAsset，urls 是 { 名称: data URI }，read(url) 返回一个文件的内容。
+// 按 groups 的顺序返回，每一项是 [名称, 内容] 的列表。有读不了的文件时抛出一个错误，它写出全部这样的文件的名称与各自的原因
+export async function readFiles(groups) {
+  const settledGroups = await Promise.all(
+    groups.map(async ({ kind, urls, read }) => {
+      const names = Object.keys(urls);
+      const results = await Promise.allSettled(names.map((name) => read(urls[name])));
+      return { kind, files: names.map((name, index) => ({ name, ...results[index] })) };
+    }),
+  );
+  const problems = settledGroups.flatMap(({ kind, files }) => {
+    const unreadable = files.filter(({ status }) => status === 'rejected').map(({ name, reason }) => `"${name}" (${reason})`);
+    return unreadable.length > 0 ? [`no ${kind} can be read from the file of ${unreadable.join(', ')}`] : [];
+  });
+  if (problems.length > 0) throw new Error(`src/assets/: ${problems.join('; ')}`);
+  return settledGroups.map(({ files }) => files.map(({ name, value }) => [name, value]));
 }

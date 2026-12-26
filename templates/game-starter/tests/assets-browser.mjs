@@ -1,6 +1,6 @@
 // 把一张图画与一段录音放进这个游戏的一份 copy 的 src/assets/，build 之后从 file:// 地址打开那一个文件，用真实的按键玩一局。
 // 通过说明：图画代替同名的 texture，按它自己的像素大小画在场地上；一局结束时听见的是录音；这个文件没有请求任何别的文件；
-// 浏览器读不了的录音让游戏停在开始的地方，错误里有它的名称。
+// 浏览器读不了的图画与录音让游戏停在开始的地方，错误里有它们的名称。
 // 先运行 npm run build：检查把两次 build 写出的文件名互相比较。
 // tests/assets/ 里的两个文件由 ffmpeg 生成：drawing.png 是四个不同颜色的长方形，voice.mp3 是 700 Hz 的正弦波，长 3 秒，音量很低
 import assert from 'node:assert/strict';
@@ -24,8 +24,8 @@ const COPY_FOLDER = '.scratch/assets-check';
 const inGame = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 const DRAWING = 'tests/assets/drawing.png';
 const VOICE = 'tests/assets/voice.mp3';
-// 一个不是录音的文件
-const NO_RECORDING = 'package.json';
+// 一个既不是图画也不是录音的文件
+const UNREADABLE = 'package.json';
 const pictureName = FIELD_TEXTURES[0];
 const recordingName = EVENTS.over.sound;
 
@@ -115,13 +115,15 @@ async function checkVoice(page, stepper) {
   console.log(`ok   the recording takes the place of the sound "${recordingName}": when the round ends, the loudest tone at the output goes from ${before.hertz.toFixed(0)} Hz to the ${VOICE_HERTZ} Hz of the recording`);
 }
 
-// copy 里有一个读不了的录音，所以这个页面必须出错，不用 page.mjs 的 watch 打开它
+// copy 里有一张读不了的图画与一段读不了的录音，所以这个页面必须出错，不用 page.mjs 的 watch 打开它
 async function checkUnreadable(browser) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   const [error] = await Promise.all([page.waitForEvent('pageerror'), page.goto(builtFileUrl(`${COPY_FOLDER}/dist`, { lang: 'en' }))]);
-  assert.ok(error.message.startsWith(`src/assets/: no recording can be read from the file of "${recordingName}" (`), `the page error names the file: ${error.message}`);
+  for (const [kind, name] of [['picture', pictureName], ['recording', recordingName]]) {
+    assert.ok(error.message.includes(`no ${kind} can be read from the file of "${name}" (`), `the page error names the ${kind}: ${error.message}`);
+  }
   assert.equal(await page.evaluate(() => window.game.scene.isActive('title')), false, 'the title screen stays away');
-  console.log(`ok   a file that is no recording stops the start of the game: ${error.message}`);
+  console.log(`ok   a picture and a recording that cannot be read stop the start of the game: ${error.message}`);
   await page.close();
 }
 
@@ -144,7 +146,7 @@ try {
   assert.deepEqual(requests, [url], 'the page reads one file, index.html');
   console.log('ok   both are inside index.html: the build writes the same files as without them, and the page reads index.html alone');
   await page.close();
-  await buildCopy({ [`${recordingName}.mp3`]: NO_RECORDING });
+  await buildCopy({ [`${pictureName}.png`]: UNREADABLE, [`${recordingName}.mp3`]: UNREADABLE });
   await checkUnreadable(browser);
   console.log('\nasset checks passed: no other page error, and no console error or failed request along the way');
 } finally {

@@ -226,6 +226,13 @@ function listLessons() {
   return window.game.scene.getScene('play').lessons.texts.filter(({ visible }) => visible);
 }
 
+// listHudTexts() 返回此刻显示着的 HUD 文字：时间、暂停控件、每个玩家的分数与 combo，每一项是 Phaser 的文字对象
+function listHudTexts() {
+  const { timeText, pauseControl, playerHuds } = window.game.scene.getScene('play');
+  const playerTexts = playerHuds.flatMap(({ scoreText, comboText }) => [scoreText, comboText]);
+  return [timeText, pauseControl, ...playerTexts].filter(({ visible }) => visible);
+}
+
 // recordImpacts() 在一局刚刚开始时调用，从那一刻起记下这一局，写进 window.impactRecord：
 //   impacts   画面的每一次震动，每一项是 { strength, secondsLeft, isOver }：震动的幅度、那一刻剩下的秒数、这一局是否已经结束
 //   moments   每一步之后的 { secondsLeft, players: [{ score }] }
@@ -263,7 +270,7 @@ function describeDemo() {
   };
 }
 
-const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, learnLesson, endRound, listFigures, listLessons, recordImpacts, describeDemo];
+const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, learnLesson, endRound, listFigures, listLessons, listHudTexts, recordImpacts, describeDemo];
 
 // 在 page.goto 之前调用
 export const installGameReader = (page) => page.addInitScript(PAGE_FUNCTIONS.map((pageFunction) => `window.${pageFunction.name} = ${pageFunction};`).join('\n'));

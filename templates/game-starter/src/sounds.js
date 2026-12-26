@@ -1,5 +1,4 @@
 import * as Tone from 'tone';
-import { readFiles } from './asset-names.js';
 
 // 全部声音与音乐，用 Tone.js 合成，src/assets/ 里同名的录音代替一个声音。
 // 哪一件事播放哪个声音写在 src/events.js 里。音量单位是 dB。
@@ -202,13 +201,15 @@ export const SOUNDS = {
 const RECORDING_PEAK_DECIBELS = -3;
 const recordings = new Map();
 
-// urls 是 { 名称: data URI }，见 src/assets.js
-export async function loadRecordings(urls) {
-  const decode = async (url) => {
-    const response = await fetch(url);
-    return Tone.getContext().decodeAudioData(await response.arrayBuffer());
-  };
-  for (const [name, buffer] of await readFiles(urls, 'recording', decode)) {
+// 录音文件的内容，url 是它的 data URI，见 src/assets.js
+export async function decodeRecording(url) {
+  const response = await fetch(url);
+  return Tone.getContext().decodeAudioData(await response.arrayBuffer());
+}
+
+// buffers 是 [名称, decodeRecording 的结果] 的列表
+export function addRecordings(buffers) {
+  for (const [name, buffer] of buffers) {
     const channels = Array.from({ length: buffer.numberOfChannels }, (unused, channel) => buffer.getChannelData(channel));
     const peak = channels.reduce((highest, samples) => samples.reduce((loudest, sample) => Math.max(loudest, Math.abs(sample)), highest), 0);
     if (peak === 0) throw new Error(`the recording "${name}" in src/assets/ is silent`);
