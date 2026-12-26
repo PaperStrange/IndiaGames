@@ -12,6 +12,8 @@ A pitch that breaks a limit is changed, as long as the change and its reading en
 4. Each player has one action key beside steering.
 5. The theme word stands nowhere on the screen, in none of the three languages, and neither does a word with the same meaning.
 
+The sheet is written for two people at one device. The free pitch of a kickoff, for one person or for a group with one device, keeps limits 3 and 5. For the free pitch, the table "How the sheet reads for the free pitch" in step 1 of `/jam-kickoff` says how a round won, "Wait", "Stay behind", "By the clock", N1, the four conditions, E1, E2, Q2, Q6 and Q8 are read for one person and for a group with one device.
+
 ## Three numbers before the handing over
 
 The designer writes these three beside each pitch before the game master sees it. The first two come from a small model of the rule that the designer runs, with 200 rounds each.
@@ -35,7 +37,7 @@ One line each, written beside the pitch. Q5 also takes the small table below. Q7
 | Q3 | Which picture shows the theme? | One thing on the screen whose behaviour is the theme | The link needs a sentence from the maker |
 | Q4 | How many keys does each person hold at once? | At most two for steering and one for the action | A key has to stay down while three others are pressed |
 | Q5 | Which act beats a rival who waits (card G-16)? | The name of the act, and the seconds of the round in which it exists | Waiting wins, or the act exists in the last moments only |
-| Q6 | For how many seconds of the round does a press change nothing, in the worst case of each player (card G-18)? | The larger value of two rhythms, the presses of "Act" and 7.5 presses a second: the seconds with every short pause of the key counted, their share of the round, and the second at which the key works again | A player who is out stays out until the round ends |
+| Q6 | For how many seconds of the round does a press change nothing, in the worst case of each player (card G-18)? | The larger value of two rhythms, the presses of "Act" and 7.5 presses a second: the seconds with every short pause of the key counted, their share of the round, and the second at which the key works again. A second counts as one without effect in every state of the game in which the rule ignores the key, such as a walk or a tumble | A player who is out stays out until the round ends |
 | Q7 | What does the room notice while a player's eyes are busy elsewhere, how many seconds later is the last press that still helps, and which word, beginning with the name of that player's figure, does the room call? | The thing and its place, away from the spot that the player has to watch; the seconds; the call, such as "Red, behind you!" | The danger appears beside the player's own figure, the word is an order with one right press, or the watchers can only cheer |
 | Q8 | Which last picture could a voter draw two hours later? | One picture with the two players in it, drawn in a few lines | The last picture is a table of points, or it could belong to another game |
 
@@ -62,6 +64,8 @@ With 200 rounds, chance alone moves a difference by at most about 14 points insi
 | Stay behind | | | |
 | By the clock, every ____ s, plan a / b | | | |
 | By the clock, every ____ s, plan a / b | | | |
+
+Every place where the model decides something that the text leaves open has its line in the rule.
 
 ## Two checks of the round
 
