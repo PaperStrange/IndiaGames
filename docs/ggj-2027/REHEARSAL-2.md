@@ -46,7 +46,7 @@ The hours count from the start of the day, and the owner names the start through
 | 17:45 | 8:45 | The owner reads the title and the result screen aloud from two metres. The owner writes the results and five lines of lessons. The log goes to the lead. | Results, measures and lessons in `DESIGN.md`, pushed | 40 minutes |
 | 17:45 | 8:45 | The package, at the same time: the lead runs `scripts/package-submission.sh` on the newest commit that passes the full check, then makes the pictures and the recording, and `release-integrator` writes the texts ([`sheets/submission.md`](sheets/submission.md)). Afterwards `/checkpoint`. | Both zips, with their hashes in the committed `SUBMISSION.md`. 20 minutes planned, 9.2 measured on 26 December | Nothing to do |
 
-- **Without an answer of the owner** the day goes on. The minutes count from the lead's message for that moment.
+- **Without an answer of the owner** the day goes on. The minutes count from the hour in the table, or from the lead's message for that moment when it comes later.
 
 | Moment | The lead waits | Then |
 |---|---|---|

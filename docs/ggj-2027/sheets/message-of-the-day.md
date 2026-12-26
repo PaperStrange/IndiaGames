@@ -24,7 +24,7 @@ For the lead, who sends it to the owner two days before a rehearsal. The owner r
 >
 > **3. 12:00, 15 minutes: your own round.** The lead sends the first build, in plain shapes. You play one full round from start to restart and work the keys of both players yourself. One question: is this worth building on? After a "no" the team builds the next pitch. When you like the game and dislike what the players do in it, you ask for a changed verb of the same pitch. In both cases you play again at 14:15, the call moves to 14:30, and you tell the person of the call the new hour at once. A new clip comes with the new build. After a second "no" the pair plays the new build all the same, and your "no" is written down.
 >
-> **You do not answer within 15 minutes:** the team goes on with this game. You can still play and answer later, and you write down the hour. A "no" until 13:15 still changes the game: you play again two hours and 15 minutes after it, in place of 14:15, and the call follows that round. A "no" after 13:15 is written down, and the pair plays this game.
+> **You do not answer by 12:15:** the team goes on with this game, and gate 4 reads "not tested" until you have played. You can still play and answer later, and you write down the hour. A "no" until 13:15 still changes the game: you play again two hours and 15 minutes after it, in place of 14:15, and the call follows that round. A "no" after 13:15 is written down, and the pair plays this game.
 >
 > Copy one: `Played. Worth it: yes`, `Played. Worth it: no` or `Played. Worth it: no, change the verb`
 >

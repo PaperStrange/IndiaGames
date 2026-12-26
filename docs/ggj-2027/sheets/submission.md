@@ -23,14 +23,21 @@ globalgamejam.org refuses automated requests, so no agent has seen the jam's for
 3. The pictures and the recording are made, and the lead sends them the same way. The game's branch stays at the source commit until they exist, because `scripts/capture-play.mjs` stops on another commit.
 4. The lead writes the source commit and the hashes into the table above, commits this sheet as `SUBMISSION.md` in the game's folder and pushes it. The source zip leaves that file out. The sheet is committed and pushed again when the texts are filled in.
 
-**The same package again.** The script gives the same zips for the same commit, when Node, Git and the program `zip` have the same versions and settings. When the zips are lost, the lead makes them again from the source commit in the table, from the repository root, and compares the new `SHA256SUMS` with the hashes there:
+**The same package again.** When the zips are lost, the lead makes them again from the source commit in the table with the block below, from the repository root. The restart note of a game names its branch and its source commit and points here for the commands. The packing runs the full check, so the machine needs the Chromium of Playwright ("Running things here" in `CLAUDE.md`). It took 6.0 minutes on 26 December 2026, and 7.3 on another machine with no npm packages stored beforehand.
 
 ```sh
 mkdir -p .scratch/browser-files && export TMPDIR="$PWD/.scratch/browser-files"
-git worktree add --detach .scratch/again-<source commit> <source commit> &&
+git fetch origin <branch> &&
+  git worktree add --detach .scratch/again-<source commit> <source commit> &&
   cd .scratch/again-<source commit> &&
-  scripts/package-submission.sh <game-folder> <game-id> .scratch/submission-kit
+  scripts/package-submission.sh <game-folder> <game-id> .scratch/submission-kit &&
+  git show origin/<branch>:<game-folder>/SUBMISSION.md > .scratch/recorded-sheet.md &&
+  while read -r hash file; do
+    if grep -q "$hash" .scratch/recorded-sheet.md; then echo "equal: $file"; else echo "different: $file"; fi
+  done < .scratch/submission-kit/submission/<game-id>-<version>/SHA256SUMS
 ```
+
+Three lines with "equal" show the same package. The script gives the same zips for the same commit when Node, Git and the program `zip` have the same settings and versions; Node 22.23.5 and 22.24.0 gave equal hashes on 26 December 2026. With other versions the lead packs all the same and compares. At a line with "different" the lead looks at the versions of the three programs first, and then plays the build and writes its new hashes into the table.
 
 ## The form
 
