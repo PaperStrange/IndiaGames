@@ -25,17 +25,16 @@ The owner's standing instruction: when remaining usage is low, stop new work at 
    - decisions waiting for the owner, and work reserved for humans (play sessions, listening, fluent review, devices, approval);
    - everything the owner paused, which stays paused.
 
-   **Every command names its commit by the id and runs with the scripts of that commit.** `git show <commit>:<path>` reads a routine as it stood that day, while `origin/main` and `HEAD` name whatever is newest on the day of the recovery. `scripts/package-submission.sh` packs `HEAD`, so a package is made again in a checkout of its source commit, from the top folder of the repository:
+   **Every command names its commit by the id and runs with the scripts of that commit.** `git show <commit>:<path>` reads a routine as it stood that day, while `origin/main` and `HEAD` name whatever is newest on the day of the recovery. The line with `TMPDIR` stands before every command that starts a browser (`CLAUDE.md`, "Running things here"). Run each command of the note that ends within a minute once, from the folder where its reader stands, before you commit the note.
 
-   ```sh
-   mkdir -p .scratch/browser-files && export TMPDIR="$PWD/.scratch/browser-files"
-   git fetch origin <branch>
-   git worktree add --detach .scratch/frozen <source commit>
-   cd .scratch/frozen
-   scripts/package-submission.sh ./<slug> <slug> ../<new output folder>
-   ```
+   **A package is made again by one block of commands.** It stands under "The same package again" in the game's filled sheet, a copy of `docs/ggj-2027/sheets/submission.md` with the branch, the source commit and the names of this package filled in: `git show origin/<branch>:<slug>/SUBMISSION.md`. The note points there and holds no block of its own. `scripts/package-submission.sh` packs `HEAD`, so the block works in a checkout of the source commit, and that checkout holds neither the note nor the hashes. The note therefore carries what the reader needs beside the block:
 
-   The script installs the packages and runs the full check itself. When the package is what the next session needs first, this is its first step, and a separate `npm run check` comes after it. The line with `TMPDIR` stands before every command that starts a browser (`CLAUDE.md`, "Running things here"). Run each command of the note that ends within a minute once, from the folder where its reader stands, before you commit the note.
+   - the three lines of `SHA256SUMS`, and the sentence that the last command of the block compares them with the sheet at the head of the branch;
+   - the versions that made the package, from `node --version`, `git --version` and `zip --version`, because the script promises the same hashes for the same versions and settings of these three. On 26 December 2026 Node 22.23.5 and 22.24.0 gave the same;
+   - that the full check inside needs Playwright with its Chromium (`CLAUDE.md`, "Running things here");
+   - the minutes. On 26 December 2026 the block took 7.3 minutes on a new machine whose npm cache held nothing, and 7.0 on a third one.
+
+   The script installs the packages and runs the full check itself. When the package is what the next session needs first, the block is its first step, and a separate `npm run check` comes after it.
 4. **Keep the records consistent.** When a task card changed state, update the game's `tasks.json` and `TODO.md` and run `python3 scripts/sync-dashboard.py`. When that is impossible, name the records that are behind.
 5. **Tell the owner** where the checkpoint is, the state of each branch, and the opening step for whoever continues.
 
