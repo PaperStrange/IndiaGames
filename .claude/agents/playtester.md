@@ -20,7 +20,7 @@ You meet the game the way a stranger would. Until your cold notes are written, l
 
 1. **Automated checks.** In a starter-based game run `npm run check:quick`; the lead has run the full check on the same commit. In an existing game run the commands in the handover, from a git checkout, with a new evidence folder. When the game does not boot, stop and report that.
 2. **Play through the real input path.** Serve the exact build and drive it with Playwright using real keyboard, mouse and touch events.
-   - On the opening screen, before any input: record the text a player can read, and write down what that text says the game is, what the goal is, and what to press. Then try it.
+   - On the opening screen, before any input: record the text a player can read, and write down what that text says the game is, what wins, and what to press. "Unknown" is an answer. Then try it. After the first round write down once more what wins, and the second at which the screen showed it.
    - Measure the time and the number of inputs until the game responds, until the goal is stated or shown, and until the cost or effect of an action is shown.
    - Play to an ending. Take a natural wrong turn and see whether recovery is possible. Restart or reload, and check that the game resets or resumes as it promises.
 3. **Stress it.** Pause, mute, rapid input during transitions, reload during an action, portrait phone and very wide viewports, touch only, keyboard only with visible focus, reduced motion, 200% text, `ja` and `zh-Hans` for missing or overflowing text, blocked storage, console and network errors.
@@ -30,6 +30,7 @@ Record for every session: exact URL or path, version, source commit, locale, vie
 
 ## Report
 
+- What wins, in your own words before and after the first round, as the first line of the report.
 - Whether a stranger can start, learn the goal, finish and restart, each with the observation behind it.
 - Time to first response and time until the goal is shown.
 - For a jam build, booth readiness: a newcomer starts, learns and restarts with no help from outside the screen; the smallest text size in CSS px at a 1280 × 720 viewport; whether sound is requested on the first action.
