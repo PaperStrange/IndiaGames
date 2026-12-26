@@ -44,7 +44,7 @@ Player 1: visitor ____ Player 2: visitor ____ / a stand-in / the owner, seated b
 | One says something to the other | | | |
 | A laugh or a shout | | | |
 
-**The game stops, or no key does anything for ten seconds:** 1. with every yes to A3, press 0, which saves the log; a frozen page saves none, so go on after five seconds; 2. load the page again, once; 3. when it stops again, open the next file, 2 and then 3. In file 3, the sample, press the key 2 each time before they play. Time: ______ File played: 1 / 2 / 3
+**The game stops, or no key does anything for ten seconds:** 1. with every yes to A3, press 0, which saves the log; a frozen page saves none, so go on after five seconds; 2. load the page again, once; 3. when it stops again, press 0 once more and open the next file, 2 and then 3. Each file is loaded again once. In file 3, the sample, press the key 2 each time before they play. Time: ______ File played: 1 / 2 / 3
 
 **5. A card and a pen for each player, before they talk.** Say F and wait until both have written. Say G and wait again. Then say H to both; visitor 1 answers first, then visitor 2. With every yes to A3, press 0: the file `session-<date and time>.json` lies in the browser's download folder. Stop the camera. The answers for the gates are complete: turn the page.
 
@@ -65,7 +65,7 @@ Second game (back of the page) played: yes / no / left out at minute ____ Thanks
 | 1 | The verb and the twist are both in what visitor 3 said back | | |
 | 2 | A player wrote an accepted word for the theme, with no hint | | |
 | 3 | The pair finished a full round, and the help table is blank up to its end | | |
-| 4 | The owner played start to restart by hour 3, on a build that passes the full check | | |
+| 4 | The owner played start to restart at hour 3, or at the later hour the lead gave for the first round, on a build that passes the full check | | |
 
 ## The second game and the spoken lines (back of the page)
 
