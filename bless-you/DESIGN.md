@@ -42,6 +42,7 @@ Every number here is the value of the model. Lengths are world pixels, times are
 | Sign of protection | The figure shows a clear sign for the whole 1.2 s, which stays visible during the 0.4 s of walking (for example a blinking outline) |
 | Breath of the one who is hit | It stays in and goes on filling. A tumbling figure can let it go, in the direction it faced before the hit |
 | After a sneeze | The key rests 0.8 s; walking goes on. A key held through the rest starts the breath when the rest ends |
+| Pause or lost focus | The breath leaves without a sneeze, and the key does not rest. After the round goes on, a new breath needs a new press |
 | Two sneezes in the same step | Both are judged on the positions, germs and protection from before the step. Both count: the germs cross and both figures fly |
 | Face | From 1.0 s of breath the face turns from pink towards purple and is fully purple at 2.5 s. The head swells during the whole breath |
 | Sign of "full" | At 2.5 s one sharp, unmistakable change: a flash, a jolt of the head and a short sound. A breath of 2.4 s moves 1 germ and one of 2.5 s moves 5 |
