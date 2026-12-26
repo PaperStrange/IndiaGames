@@ -5,10 +5,9 @@ Evidence class: agents' texts and agent models. Nobody has played any of these p
 - Step under test: step 1 of `.claude/skills/jam-kickoff/SKILL.md` on `main` at `4c9397b`: eight seeds, three pitches, three checks at the same time, one repair, a second verdict.
 - Themes in this order: Roots, Waves, Lost and Found. Each theme gets a new designer and new game masters.
 - Of the three pitches of a theme, two are for two people at one device. One of the two uses a rule trick of the owner. The third is the free pitch and starts from outside the owner's taste. In Roots the trick is day and night, and the free pitch is for one person.
-- Gate: every pitch is shown to the owner with its state and its reason, and the owner picks any of them (the lead, 26 December, 09:43).
-- Exit test: each theme gives, within 45 minutes and before the pick, at least one pitch that meets the measured conditions and is above "weak". A theme that misses it names the row of the step that failed. This record holds the minutes and the cards.
-- The measured conditions: the final text keeps the limits that count for the pitch, meets the four conditions of Q5 and passes E1, with every cell measured.
-- Clock of a theme: from the launch of the designer to the second verdict. The 45 minutes of the step also hold the owner's pick, which this drill leaves out.
+- Gate, step 1 of `/jam-kickoff` on `main` since `35f824a`: a pitch passes when its final text keeps the limits that count for it, meets the four conditions of Q5 and passes E1 with every cell measured, and its second verdict reads "strong" or "repairable". Every other pitch is out, with its reason. The owner sees every pitch with its state and picks any of them.
+- Exit test: each theme gives, within 45 minutes and before the pick, at least one pitch that passes the gate. A theme that misses it names the row of the step that failed. This record holds the minutes and the cards.
+- Clock of a theme: from the launch of the designer to the second verdict. The three checked pitches have 45 minutes, and the owner's pick has 10 minutes after them, which this drill leaves out.
 - Roles: the session of the practice lead was opened on 23 December, so its agents start with the role texts of that day. Each brief tells the agent to read its role file of today's `main` first.
 
 ## Minutes and readings
@@ -20,12 +19,12 @@ Evidence class: agents' texts and agent models. Nobody has played any of these p
 | Roots | b, three checks at the same time: 11.1, 11.1 and 6.5 minutes | 09:20:43 | 09:31:49 | 11.1 | 12 | 27% | 4% |
 | Roots | c, one repair | 09:32:04 | 09:33:36 | 1.5 | 6 | not taken | not taken |
 | Roots | d, second verdict | 09:33:56 | 09:34:54 | 1.0 | 5 | 30% | 4% |
-| Roots | whole step | 09:10:35 | 09:34:54 | 24.3 | 45 with the owner's pick | from 7% to 30% | from 1% to 4% |
+| Roots | whole step | 09:10:35 | 09:34:54 | 24.3 | 45, the pick not included | from 7% to 30% | from 1% to 4% |
 | Waves | a, seeds and pitches | 09:35:21 | 09:41:11 | 5.8 | 16 | 37% | 5% |
 | Waves | b, three checks at the same time: 11.1, 8.8 and 3.9 minutes | 09:41:47 | 09:52:54 | 11.1 | 12 | 44% | 6% |
 | Waves | c, one repair, with the whole list of pitch 1 measured again | 09:53:12 | 09:56:35 | 3.4 | 6 | 46% | 6% |
 | Waves | d, second verdict | 09:56:51 | 09:57:50 | 1.0 | 5 | 47% | 6% |
-| Waves | whole step | 09:35:21 | 09:57:50 | 22.5 | 45 with the owner's pick | from 30% to 47% | from 4% to 6% |
+| Waves | whole step | 09:35:21 | 09:57:50 | 22.5 | 45, the pick not included | from 30% to 47% | from 4% to 6% |
 
 ## Cards
 
@@ -82,6 +81,10 @@ The state after the repair of row c. "Measured" says whether every cell of Q5 an
 | Waves | 1, Bathtub Manners | two | preparation before one big hit | repairable | all five kept | all four met | passed | yes | strong |
 | Waves | 2, Not You | two | none | repairable | all five kept | all four met, one row with 1500 rounds | passed | yes | repairable: about one second for each result |
 | Waves | 3, Hold My Dragon | a group with one device | none | repairable | 3 and 5 kept, 1 and 2 do not apply, 4 has no meaning (one key) | all four met in the reading for a group that the check wrote down | passed | yes | repairable: 1.8 seconds to hand on a device |
+
+What the gate marks as out:
+
+- Roots 2, Front Row Only: two players who wait have a winner as often as two who act (condition 2 of Q5), and E1 is not measured for the remaining pairs. The step on `main` sends such a pitch back to the designer once more, with 11 minutes planned; Roots had 20.7 minutes left, and this drill ran the step as it stood at `4c9397b`, without that row.
 
 Waves meets the exit test with pitches 1 and 2, after 22.5 minutes; pitch 3 meets it in the reading for a group.
 
