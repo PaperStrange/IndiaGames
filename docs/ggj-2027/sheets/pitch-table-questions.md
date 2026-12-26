@@ -10,7 +10,7 @@ A pitch that breaks a limit is changed, as long as the change and its reading en
 2. Both act at the same time from the opening second.
 3. A round lasts 60 to 90 seconds.
 4. Each player has one action key beside steering.
-5. The theme word stands nowhere on the screen, in none of the three languages, and neither does a word with the same meaning.
+5. The theme word stands nowhere on the screen, in none of the three languages, and neither does a word with the same meaning. The title and the name of each thing that is counted are read once more with this question: would a person who has read only them write the theme? With a yes they are changed.
 
 The sheet is written for two people at one device. The free pitch of a kickoff, for one person or for a group with one device, keeps limits 3 and 5. For the free pitch, the table "How the sheet reads for the free pitch" in step 1 of `/jam-kickoff` says how a round won, "Wait", "Stay behind", "By the clock", N1, the four conditions, E1, E2, Q2, Q6 and Q8 are read for one person and for a group with one device.
 
@@ -35,18 +35,18 @@ One line each, written beside the pitch. Q5 also takes the small table below. Q7
 | Q1 | What is on the screen at second 3, at second 6 and at second 10? | Three pictures a passer-by could describe | Second 10 still explains or waits |
 | Q2 | What does one player do to the other within 15 seconds, and what does the other one shout? | An act and the words of the shout | Nobody has a reason to shout |
 | Q3 | Which picture shows the theme? | One thing on the screen whose behaviour is the theme | The link needs a sentence from the maker |
-| Q4 | How many keys does each person hold at once? | At most two for steering and one for the action | A key has to stay down while three others are pressed |
+| Q4 | How many keys does each person hold at once? | At most two for steering and one for the action. When the action key is held, also the fingers on one touch screen: two for each person, four together | A key has to stay down while three others are pressed |
 | Q5 | Which act beats a rival who waits (card G-16)? | The name of the act, and the seconds of the round in which it exists | Waiting wins, or the act exists in the last moments only |
 | Q6 | For how many seconds of the round does a press change nothing, in the worst case of each player (card G-18)? | The larger value of two rhythms, the presses of "Act" and 7.5 presses a second: the seconds with every short pause of the key counted, their share of the round, and the second at which the key works again. A second counts as one without effect in every state of the game in which the rule ignores the key, such as a walk or a tumble | A player who is out stays out until the round ends |
 | Q7 | What does the room notice while a player's eyes are busy elsewhere, how many seconds later is the last press that still helps, and which word, beginning with the name of that player's figure, does the room call? | The thing and its place, away from the spot that the player has to watch; the seconds; the call, such as "Red, behind you!" | The danger appears beside the player's own figure, the word is an order with one right press, or the watchers can only cheer |
 | Q8 | Which last picture could a voter draw two hours later? | One picture with the two players in it, drawn in a few lines | The last picture is a table of points, or it could belong to another game |
 
-**The table for Q5.** The game master writes the share of rounds that the row wins against the column, with at least 200 rounds for each cell; a draw counts for neither. The plans:
+**The table for Q5.** The game master writes the share of rounds that the row wins against the column, with at least 200 rounds for each cell; a draw counts for neither. Every model, the designer's included, runs at the 60 steps a second of the game, because the order of two plans can change with the step. The plans:
 
 - **"Act"** is the strongest plan found that a person could follow from what the screen shows, written down in words. The game master writes a second plan that looks further ahead than the designer's, and the stronger of the two is "Act".
-- **"Wait"** is the stronger of two plans, measured by the rounds won against "Act": a player who never presses, and a player who answers each press of the other one with one press.
+- **"Wait"** is the stronger of two plans, measured by the rounds won against "Act": a player who never presses, and a player who answers each press of the other one with one press, 0.3 seconds after it. Both steer as "Act" does. The 0.3 seconds stand for the time in which a person sees and presses, a hypothesis of the team.
 - **"Stay behind"** keeps a smaller score than the rival until the last help for the trailing player, and then acts. In a game without such help it acts in the last 15 seconds, or in the last full cycle of the game's clock when that is longer.
-- **"By the clock"** steers as "Act" does and presses the action key at a fixed interval. It has one row for each pause, protection and growth time in the rules, with that time as its interval. Each row is the stronger of two plans, measured by the rounds won against "Act", and names which one it is: (a) the presses at the interval replace all presses of "Act"; (b) "Act" keeps its own presses, and one more press comes whenever the interval has passed since the last one and the press gives away nothing that this player holds or could take.
+- **"By the clock"** steers as "Act" does and presses the action key at a fixed interval, counted from press to press. A key that is held stays down as long as "Act" holds it. It has one row for each pause, protection and growth time in the rules, with that time as its interval. Each row is the stronger of two plans, measured by the rounds won against "Act", and names which one it is: (a) the presses at the interval replace all presses of "Act"; (b) "Act" keeps its own presses, and one more press comes whenever the interval has passed since the last one and the press gives away nothing that this player holds or could take.
 
 The four conditions of Q5, all measured:
 
@@ -69,7 +69,7 @@ Every place where the model decides something that the text leaves open has its 
 
 ## Two checks of the round
 
-A round on a stage has to end, and it holds the room when the winner is open until late (finding 5 of the same study; each point has a single source). The game master answers both from the same model as Q5, with the same four plans and one more: "Undo", a player who takes back every act of the other one at once. In a game whose acts cannot be taken back, "Undo" is left out. Once the game runs, the bots of the game play the same plans.
+A round on a stage has to end, and it holds the room when the winner is open until late (finding 5 of the same study; each point has a single source). The game master answers both from the same model as Q5, with the same four plans and one more: "Undo", a player who takes back every act of the other one 0.3 seconds after it. In a game whose acts cannot be taken back, "Undo" is left out. Once the game runs, the bots of the game play the same plans.
 
 | | Check | How it is measured | Passed when | Result |
 |---|---|---|---|---|

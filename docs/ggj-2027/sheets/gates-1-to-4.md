@@ -6,7 +6,7 @@ Date: __________ Game and commit, as the lead's message with the file names them
 
 **1. Gate 4, the owner's own round.** Theme drawn at ______ Full round, start to restart, played at ______ Worth building on? yes / no
 
-**2. The call to visitor 3, directly after that yes.** Written before the call: the verb ______________ and the twist ______________. Say N1. With a yes, say N2, read the sentence once and write the answer word for word. Then send the clip of ten seconds and say N3.
+**2. The call to visitor 3, directly after that yes, or after a "no" that changes nothing more.** Written before the call: the verb ______________ and the twist ______________. Say N1. With a yes, say N2, read the sentence once and write the answer word for word. Then send the clip of ten seconds and say N3.
 
 The sentence as read: ________________________________________________________________________________
 
@@ -16,7 +16,7 @@ The sentence as read: __________________________________________________________
 
 **The 45 minutes.** Start a stopwatch when the pair sits down. Each part ends by: agreement 5, game 22, cards 32, second game 38, thanks 42.
 
-**3. The pair: agreement, before anything else.** Ask A1, A2 and A3. Accepted words for the theme, written before: ________________________
+**3. The pair: agreement, before anything else.** Before they sit down: file 1 open on its title, in English, and the volume as in your own round. Ask A1, A2 and A3. Accepted words for the theme, written before: ________________________
 
 | | A1: play | A2: film | A3: key log |
 |---|---|---|---|
@@ -27,9 +27,11 @@ After a "no" to A1 that person does not play. One "no" to A2 keeps the camera of
 
 **4. The pair plays cold.** The title is open. Say B, step behind them and stay silent. C answers any question. Say D when they ask for help, or when neither has pressed anything for 90 seconds, and give only the help they ask for. Only help you gave goes into the help table: C, and D answered with "keep trying", stay out. Say E after a result, when they turn to you or 60 seconds pass with no new round. A round that reaches the result screen is a full round. When they still play at minute 22, say S at the next result screen, at minute 24 at the latest, and write the minute and "still playing" under "Stopped at".
 
+**A key pressed by accident.** P pauses the game, and L changes the language on the title. When they have not put it right after ten seconds, press P once, or L until English shows, and say nothing. Write the time and "slip" beside the help table: it is no help.
+
 Player 1: visitor ____ Player 2: visitor ____ / a stand-in / the owner, seated beside the guest, who presses a key only after the guest has pressed one of that kind (gate 3: "not tested")
 
-| Said B at | Who pressed start | A full round ended | Next round, by whom, asked or unasked | Stopped at |
+| Said B at | Pressed start: first, second | Each full round ended at | Each next round: by whom, asked or unasked | Stopped at |
 |---|---|---|---|---|
 | <br>&nbsp; | | | | |
 
@@ -42,9 +44,9 @@ Player 1: visitor ____ Player 2: visitor ____ / a stand-in / the owner, seated b
 | One says something to the other | | | |
 | A laugh or a shout | | | |
 
-**The game stops:** 1. with every yes to A3, press 0, which saves the log; 2. load the page again, once; 3. when it stops again, open the next standby file. Time: ______ Standby played: no / last passing build / sample
+**The game stops, or no key does anything for ten seconds:** 1. with every yes to A3, press 0, which saves the log; a frozen page saves none, so go on after five seconds; 2. load the page again, once; 3. when it stops again, press 0 once more and open the next file, 2 and then 3. Each file is loaded again once. In file 3, the sample, press the key 2 each time before they play. Time: ______ File played: 1 / 2 / 3
 
-**5. A card and a pen for each player, before they talk.** Say F and wait until both have written. Say G and wait again. Then say H to both. With every yes to A3, press 0. Stop the camera. The answers for the gates are complete: turn the page.
+**5. A card and a pen for each player, before they talk.** Say F and wait until both have written. Say G and wait again. Then say H to both; visitor 1 answers first, then visitor 2. With every yes to A3, press 0: the file `session-<date and time>.json` lies in the browser's download folder. Stop the camera. The answers for the gates are complete: turn the page.
 
 | | Visitor 1, exact words | Visitor 2, exact words |
 |---|---|---|
@@ -63,11 +65,11 @@ Second game (back of the page) played: yes / no / left out at minute ____ Thanks
 | 1 | The verb and the twist are both in what visitor 3 said back | | |
 | 2 | A player wrote an accepted word for the theme, with no hint | | |
 | 3 | The pair finished a full round, and the help table is blank up to its end | | |
-| 4 | The owner played start to restart by hour 3, on a build that passes the full check | | |
+| 4 | The owner played start to restart at hour 3, or at the later hour the lead gave for the first round, on a build that passes the full check | | |
 
 ## The second game and the spoken lines (back of the page)
 
-**The second game: Same Potato, five minutes, after part 5.** Past minute 33 leave it out and go to M. Say K; after one "no", go to M. With a yes from both, open its file, press L until it shows the pair's language, and stay silent; C and D stay allowed. The camera stays off, and this file keeps no log. When it stops, load the page again, once. After five minutes, at a second stop or when they want to end, say S, then L, and wait until both have written on the back of their cards. "Neither" is an answer. Then say M to each, and I; two extras, a round with a caller before I and a minute at a telephone after it, stand on the page ["After the pair"](after-the-pair.md).
+**The second game: Same Potato, five minutes, after part 5.** Past minute 33 leave it out and go to M. Say K; after one "no", go to M. With a yes from both, open file 4, press L until it shows the pair's language, and stay silent; C and D stay allowed. The camera stays off, and this file keeps no log. When it stops, load the page again, once. After five minutes, at a second stop or when they want to end, say S, then L, and wait until both have written on the back of their cards. "Neither" is an answer. Then say M to each, and I; two extras, a round with a caller before I and a minute at a telephone after it, stand on the page ["After the pair"](after-the-pair.md).
 
 **The spoken lines.** A line for two people is said to both. A draft stays one until a fluent person has read it.
 

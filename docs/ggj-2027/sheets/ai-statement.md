@@ -18,6 +18,17 @@ These words stay out of every text about the game: "hand-drawn", "handcrafted", 
 >
 > Made with Phaser, Tone.js, i18next and Vite. [Third-party items with source and licence, or "No third-party pictures, sounds or fonts."]
 
+**Sentences for a game on which the owner has not decided or played, and for a rehearsal.** Each replaces the sentence above, or in the two sections below, that would be untrue.
+
+| When | The sentence |
+|---|---|
+| The owner has not chosen the idea | The agents proposed the idea and chose it. |
+| The owner has not chosen the look | The agents chose the look. |
+| The owner has not played a build | The owner has not played the game yet. |
+| No person outside the team has played | No person outside the team has played the game yet. |
+| A rehearsal, in place of "In the 48 hours" and "in these 48 hours" | On the practice day of [date] |
+| A rehearsal, in place of "Before the jam" and "before the jam" | Before the practice day |
+
 ## A short form
 
 For a field with little space:

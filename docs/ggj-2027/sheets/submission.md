@@ -23,14 +23,19 @@ globalgamejam.org refuses automated requests, so no agent has seen the jam's for
 3. The pictures and the recording are made, and the lead sends them the same way. The game's branch stays at the source commit until they exist, because `scripts/capture-play.mjs` stops on another commit.
 4. The lead writes the source commit and the hashes into the table above, commits this sheet as `SUBMISSION.md` in the game's folder and pushes it. The source zip leaves that file out. The sheet is committed and pushed again when the texts are filled in.
 
-**The same package again.** The script gives the same zips for the same commit, when Node, Git and the program `zip` have the same versions and settings. When the zips are lost, the lead makes them again from the source commit in the table, from the repository root, and compares the new `SHA256SUMS` with the hashes there:
+**The same package again.** When the zips are lost, the lead makes them again from the source commit in the table with the block below, from the repository root. A restart note that names the branch and the source commit can point here for the commands. The packing runs the full check, so the machine needs the Chromium of Playwright ("Running things here" in `CLAUDE.md`). It took 6.0 minutes on 26 December 2026, and 7.3 on another machine with no npm packages stored beforehand.
 
 ```sh
 mkdir -p .scratch/browser-files && export TMPDIR="$PWD/.scratch/browser-files"
+git fetch origin <branch>
 git worktree add --detach .scratch/again-<source commit> <source commit> &&
   cd .scratch/again-<source commit> &&
-  scripts/package-submission.sh <game-folder> <game-id> .scratch/submission-kit
+  scripts/package-submission.sh ./<slug> <slug> .scratch/submission-kit &&
+  cut -c1-64 .scratch/submission-kit/submission/<slug>-<version>/SHA256SUMS |
+  xargs -I{} git grep -c {} origin/<branch> -- <slug>/SUBMISSION.md
 ```
+
+`<slug>` is the game id, which is also the name of the game's folder. The last command prints three lines that end in `:1` when each new hash stands in this sheet at the head of the branch; with a missing hash it prints fewer and ends with status 123. The script gives the same zips for the same commit when Node, Git and the program `zip` have the same settings and versions; Node 22.23.5 and 22.24.0 gave equal hashes on 26 December 2026. With other versions the lead packs all the same and compares. With a missing hash the lead looks at the versions of the three programs first, and then plays the build and writes its new hashes into the table.
 
 ## The form
 
@@ -70,7 +75,7 @@ git worktree add --detach .scratch/again-<source commit> <source commit> &&
 
 ## The texts, ready to copy
 
-The team replaces every bracket and removes each sentence that is untrue for this game. The owner reads each text once and copies it into its field. The Japanese and Simplified Chinese descriptions go below the English one, each under a line that calls it a draft until a fluent person has read it.
+The team replaces every bracket and removes each sentence that is untrue for this game. "Idea, decisions and playing" in the credits names the owner only for what the owner did; the table in `ai-statement.md` holds the sentences for the other cases. The owner reads each text once and copies it into its field. The Japanese and Simplified Chinese descriptions go below the English one, each under a line that calls it a draft until a fluent person has read it.
 
 **Name of the game**
 
@@ -109,6 +114,8 @@ The team replaces every bracket and removes each sentence that is untrue for thi
 **Licence**
 
 > [The name of the licence and the line with year and owner, word for word as in the game's `LICENSE` file.]
+
+The package of 2 January 2027 carries the stand-in "All rights reserved", because nothing of it is published; the owner's choice of 4 January is for the jam.
 
 **Source**
 
