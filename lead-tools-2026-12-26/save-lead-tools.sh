@@ -28,4 +28,5 @@ git -C "$checkout" push -q origin "HEAD:$branch"
 echo "local  $(git -C "$checkout" rev-parse HEAD)"
 echo "remote $(git -C "$repository" ls-remote origin "refs/heads/$branch" | cut -f1)"
 echo "files in $folder: $(git -C "$checkout" ls-files "$folder" | wc -l)"
-echo "files there that name a model: $(git -C "$checkout" grep -l -i -e fable -e opus -e sonnet -e haiku -- "$folder" | wc -l)"
+# 要查的词放在这个 session 自己的文件里，每行一个，不随脚本进入 repository
+echo "files there that name a model: $(git -C "$checkout" grep -l -i -f "$scratch/model-words.txt" -- "$folder" | wc -l)"
