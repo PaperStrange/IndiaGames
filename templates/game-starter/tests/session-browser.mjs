@@ -10,8 +10,8 @@ import packageInfo from '../package.json' with { type: 'json' };
 import { LOCALES, resources } from '../src/locales.js';
 import { MODE_CONTROLS_KEYS, MODE_GOAL_KEYS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
-import { END_REASONS, readResult } from './game.mjs';
-import { openStepped, readAccessibilityTree, watch, watchAudio } from './page.mjs';
+import { END_REASONS, FIELD_TEXTURES, readResult } from './game.mjs';
+import { openStepped, readAccessibilityTree, readTextPlace, watch, watchAudio } from './page.mjs';
 import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, createKeyHolder, isSceneActive, playToEnd, startRound, stepToResult } from './play.mjs';
 import { describeMeasures, readMeasures } from './session-measures.mjs';
 
@@ -159,14 +159,19 @@ try {
   const stepper = await openStepped(page, builtFileUrl('dist-session', { lang: 'en', seed: 1 }));
   await startRound(page, stepper);
   let readingCount = 0;
+  const seenTextures = new Set();
   const stepAndReadGoal = async (count) => {
     await stepper.step(count);
     if (!(await isSceneActive(page, 'play'))) return;
     readingCount += 1;
-    assert.ok((await readTexts(page, 'play')).includes(goalOf('en', CHECKED_MODE)), `the goal shows during the whole round (reading ${readingCount})`);
+    const place = await readTextPlace(page, 'play', goalOf('en', CHECKED_MODE));
+    assert.ok(place !== null && place.isInside, `the goal shows during the whole round (reading ${readingCount})`);
+    assert.deepEqual(place.hides, [], `no figure passes under the goal (reading ${readingCount})`);
+    for (const texture of await page.evaluate(() => window.listFigures().others.map((object) => object.texture.key))) seenTextures.add(texture);
   };
   const acts = await playToEnd(page, stepAndReadGoal);
-  passed(`the session build shows the goal at each of ${readingCount} readings during a round with ${CHECKED_MODE}`);
+  assert.ok(FIELD_TEXTURES.every((texture) => seenTextures.has(texture)), `${FIELD_TEXTURES.join(' and ')} were on the field during the round`);
+  passed(`the session build shows the goal under every figure at each of ${readingCount} readings during a round with ${CHECKED_MODE}`);
   const { reason } = await readResult(page);
   await waitForLogFrame(page);
   await stepper.step(RESULT_HOLD_STEPS);

@@ -68,8 +68,9 @@ export class PlayScene extends Phaser.Scene {
     this.steerPointers = this.state.players.map(() => null);
     this.reducedMotion = prefersReducedMotion();
     this.updateGround = addGround(this, 'play');
-    // 音量的那一行在场地上的图形之前创建，图形从它的上面经过
+    // 音量的那一行与目标在场地上的图形之前创建，图形从它们的上面经过。目标在整局里都写在时钟的下面
     addVolumeKeys(this);
+    addText(this, width / 2, 66, t(MODE_GOAL_KEYS[data.mode]), SIZES.smallestText).setOrigin(0.5, 0);
 
     // sprite 的 x 与 y 是碰撞用的圆的圆心，图形可以比这个圆大
     const { width: figureWidth, height: figureHeight, centre } = PLAYER_FIGURE;
@@ -103,8 +104,6 @@ export class PlayScene extends Phaser.Scene {
 
   createHud(width) {
     this.timeText = addText(this, width / 2, 12, '', 30).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
-    // 目标在整局里都写在时钟的下面
-    addText(this, width / 2, 66, t(MODE_GOAL_KEYS[this.state.mode]), SIZES.smallestText).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
     // playerHuds[index] 是玩家 index 的分数、combo 与生命值；hearts[index] 是同一组生命值图标
     this.playerHuds =
       this.state.players.length === 1
