@@ -54,7 +54,7 @@ Every number here is the value of the model. Lengths are world pixels, times are
 All three see the other figure's place and breath 0.20 to 0.35 s late and decide every 0.07 to 0.15 s. They walk in eight directions. They let go only with a full breath, when the other one is within 0.9 of the reach, stands in the walking direction and is not protected. "Moving away" picks the direction that is farthest from the other one after 0.4 s and favours open floor over walls.
 
 - **Act**: keeps 320 away until its breath is full. Begins a breath only while the other one is not breathing in or is more than 420 away. Moves away when the other one's breath is within 0.6 s of full or past it and the distance is under 340, as long as its own breath is not full. Otherwise it walks at the other one.
-- **Walk in**: walks at the other one all the time, breathes in at every chance and lets go only with a full breath. It beats "Act" 62 to 38 in the model.
+- **Walk in**: walks at the other one all the time, breathes in at every chance and lets go only with a full breath. Against "Act" it wins 32.5 to 66.5 in the game's own rules at 60 steps a second (200 rounds, `tests/bot-duels.mjs`) and 62 to 38 in the pitch model at 30 steps a second: which plan leads depends on the step length.
 - **Wait**: answers each breath that the other one begins with one breath of its own. Keeps 380 away while its breath is not full and moves away from a nearly full one.
 
 ## Scope
@@ -99,7 +99,8 @@ Both players meet the same dangers by the rule; how many each meets in one round
 
 ## Evidence
 
-- Agent checks (what was run, on which commit): models of the rule in `docs/ggj-2027/practice-2026-12-26/models/`, 200 rounds a cell. No build of this game has been checked.
+- Agent checks (what was run, on which commit): models of the rule in `docs/ggj-2027/practice-2026-12-26/models/`, 200 rounds a cell. The build of gate 4 is `682e3f4`: every suite of `npm run check` passed on it at hour 1:29 (automated demo QA), and the look check passed in three languages for `slant` and `house-lights`.
+- The game master's test of the riskiest assumption, by bots: between "Act" and "Act" 39.0% of the full sneezes miss, inside the 25% to 67% asked for. Bots see through no eyes, so the question stays open for people.
 - Human sessions (on which build, each person as a label such as "visitor 1"): none yet
 
 ## Gates
