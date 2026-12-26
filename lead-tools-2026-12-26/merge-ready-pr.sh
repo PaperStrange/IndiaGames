@@ -17,8 +17,9 @@ base_commit=$(gh api "$repository/branches/main" --jq '.commit.sha')
 echo "pull request $number, head $head_commit, main $base_commit"
 
 # verdict 的第一行与 commit id 可以带 Markdown 的 ** 与 `：先去掉这两种标记再比较。
-# "ready" 之后只能是句号、换行或者结尾，所以 "ready after listed fixes" 不算
-verdicts=$(gh api "$repository/issues/$number/comments?per_page=100" --jq '[.[] | (.body | gsub("[*`]"; "")) | select(test("^Development review by an agent: ready(\\.|\n|$)")) | select(contains("Reviewed commit: '"$head_commit"'"))] | length')
+# 两种写法都算：第一行是 "ready"（之后只能是句号、换行或者结尾）并且另有一行 "Reviewed commit: <head>"；
+# 或者第一行直接是 "ready on <head>"。"ready after listed fixes" 两种都不符合
+verdicts=$(gh api "$repository/issues/$number/comments?per_page=100" --jq '[.[] | (.body | gsub("[*`]"; "")) | select((test("^Development review by an agent: ready(\\.|\n|$)") and contains("Reviewed commit: '"$head_commit"'")) or test("^Development review by an agent: ready on '"$head_commit"'"))] | length')
 if [ "$verdicts" = "0" ]; then
   echo "no 'ready' verdict for the head $head_commit in the conversation: not merged"
   exit 1
