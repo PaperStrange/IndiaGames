@@ -34,6 +34,7 @@ Evidence class: agents' texts and agent models. Nobody has played any of these p
 | Lost and Found | reading of both by a further game master | 10:21:57 | 10:23:27 | 1.5 | 5 | no reading | no reading |
 | Lost and Found | the change named for pitch 3, entered and measured | 10:23:47 | 10:28:41 | 4.9 | 7 | 62% | 8% |
 | Roots | further repair of pitch 2, with the change that the second verdict names | 10:29:07 | 10:33:48 | 4.7 | 6 | 63% | 8% |
+| Roots, Lost and Found | reading of Front Row Only and of Mind the Glasses by a further game master | 10:34:14 | 10:35:32 | 1.3 | 5 | 64% | 8% |
 
 ## Cards
 
