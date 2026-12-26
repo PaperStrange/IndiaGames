@@ -27,17 +27,15 @@ globalgamejam.org refuses automated requests, so no agent has seen the jam's for
 
 ```sh
 mkdir -p .scratch/browser-files && export TMPDIR="$PWD/.scratch/browser-files"
-git fetch origin <branch> &&
-  git worktree add --detach .scratch/again-<source commit> <source commit> &&
+git fetch origin <branch>
+git worktree add --detach .scratch/again-<source commit> <source commit> &&
   cd .scratch/again-<source commit> &&
-  scripts/package-submission.sh <game-folder> <game-id> .scratch/submission-kit &&
-  git show origin/<branch>:<game-folder>/SUBMISSION.md > .scratch/recorded-sheet.md &&
-  while read -r hash file; do
-    if grep -q "$hash" .scratch/recorded-sheet.md; then echo "equal: $file"; else echo "different: $file"; fi
-  done < .scratch/submission-kit/submission/<game-id>-<version>/SHA256SUMS
+  scripts/package-submission.sh ./<slug> <slug> .scratch/submission-kit &&
+  cut -c1-64 .scratch/submission-kit/submission/<slug>-<version>/SHA256SUMS |
+  xargs -I{} git grep -c {} origin/<branch> -- <slug>/SUBMISSION.md
 ```
 
-Three lines with "equal" show the same package. The script gives the same zips for the same commit when Node, Git and the program `zip` have the same settings and versions; Node 22.23.5 and 22.24.0 gave equal hashes on 26 December 2026. With other versions the lead packs all the same and compares. At a line with "different" the lead looks at the versions of the three programs first, and then plays the build and writes its new hashes into the table.
+`<slug>` is the game id, which is also the name of the game's folder. The last command prints three lines that end in `:1` when each new hash stands in this sheet at the head of the branch; with a missing hash it prints fewer and ends with status 123. The script gives the same zips for the same commit when Node, Git and the program `zip` have the same settings and versions; Node 22.23.5 and 22.24.0 gave equal hashes on 26 December 2026. With other versions the lead packs all the same and compares. With a missing hash the lead looks at the versions of the three programs first, and then plays the build and writes its new hashes into the table.
 
 ## The form
 
