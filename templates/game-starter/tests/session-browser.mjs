@@ -164,9 +164,11 @@ try {
     await stepper.step(count);
     if (!(await isSceneActive(page, 'play'))) return;
     readingCount += 1;
-    const place = await readTextPlace(page, 'play', goalOf('en', CHECKED_MODE));
-    assert.ok(place !== null && place.isInside, `the goal shows during the whole round (reading ${readingCount})`);
-    assert.deepEqual(place.hides, [], `no figure passes under the goal (reading ${readingCount})`);
+    const goal = goalOf('en', CHECKED_MODE);
+    assert.ok((await readTexts(page, 'play')).includes(goal), `the goal shows during the whole round (reading ${readingCount})`);
+    const { isInside, hides } = await readTextPlace(page, 'play', goal);
+    assert.ok(isInside, `the goal lies inside the screen (reading ${readingCount})`);
+    assert.deepEqual(hides, [], `no figure passes under the goal (reading ${readingCount})`);
     for (const texture of await page.evaluate(() => window.listFigures().others.map((object) => object.texture.key))) seenTextures.add(texture);
   };
   const acts = await playToEnd(page, stepAndReadGoal);
