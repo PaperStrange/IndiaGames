@@ -95,3 +95,23 @@ For the routine queue, which waits for this on G-21, G-23 and G-24.
 | G-21 | Yes | The purple face starts at 1.0 s of breath, and "full" has a sign of its own at 2.5 s. The window for a call is 1.5 s by the rule and 2.0 s in the model. A purple face that starts at "full" leaves 0.5 s. |
 | G-23 | Yes | The table of the round by seconds, and music that goes quiet while a face turns purple, which `audio-designer` then built. The rule scripts no second, so the table holds expected values. |
 | G-24 | Yes | Each danger has a line for each of the two players, and the figures are called Red and Yellow because a call needs a name. How many dangers each player meets was not measured. |
+
+## The hour of the pair, played by one agent in both seats
+
+Evidence class: automated demo QA. No line below is a guest's, and gates 1 to 4 read "not tested". Build `682c82c`, 16:39 to 16:44 UTC, English, 1280 x 720, real keys. The agent had the build and the session sheet. From second 42 of the play a script steered both figures, so scores and distances describe that script.
+
+| Measure | Reading of the log |
+|---|---|
+| M1 | 9.2 s from the title to the round |
+| M2 | Player 1 steers at 5.0 s and acts at 11.4 s, player 2 at 5.0 s and 15.3 s |
+| M3 | Round one 9 and 9 actions, last round 22 and 54 |
+| M4 | Round one finished after 75.7 s by the clock; 3 of 3 finished |
+| M5 | 20.3 s and 14.5 s on the result, with the agent's thinking time inside, ended by Space |
+| M6 | Two rounds started unasked |
+| M11 | No gap above 50 ms in 227 s, in a browser without a window |
+| M12 | 7 keys at once |
+| M7 to M10, M14 to M18 | Unknown, no person |
+
+- Written for the theme before anything was looked up: "Sneezing, or having a cold." and "Passing it on. Giving someone your cold." In the earlier cold play: "Sneeze." and "Contagious."
+- Would have asked: "is a high germ number good or bad?" at 24 s, "why did my sneeze do nothing?" at 57 s. The goal was guessed at 24 s from "+5" and "-5" and read at 85 s in the result.
+- Open after it: no text says how far a sneeze reaches; a round of early sneezes ends with "Big sneezes 0, Hits 0" although each moved a germ; the line "HOLD to breathe in" never says "longer"; Enter also starts the next round and no text says so.

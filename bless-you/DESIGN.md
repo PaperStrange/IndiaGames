@@ -29,7 +29,7 @@ Every number here is the value of the model. Lengths are world pixels, times are
 | Round | 75 s; only the clock ends it |
 | Field | 1000 x 520 with walls; a figure's middle stays inside it |
 | Start | The figures stand 250 to each side of the middle, at half height, facing each other. They pass through each other |
-| Walk | 300 per second in eight directions; 170 per second while breathing in |
+| Walk | 300 per second, 170 per second while breathing in. Keys give eight directions; a finger, the mouse and a stick give every angle, and the sneeze follows it |
 | Facing | The last walked direction. A figure that stands still keeps it |
 | Germs | Each figure starts with 10, drawn as green dots on its body. Each figure grows 1 more at every 5 s of the round |
 | Opening | The key works from 0.7 s |
