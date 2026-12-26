@@ -172,7 +172,7 @@ const readTexts = (page, sceneKey, onlyPassing) =>
   );
 
 // 场地上的每一个图形，返回 { players, marks, others }，每一项的形状见 readEach，players 与 marks 的每一项还有玩家的编号 player。
-// 量图形的那一刻，文字、图标与其余的图形都藏起来，底色是 look 画出的背景；标记的下面是它的玩家与玩家四周的背景
+// 量图形的那一刻，文字、图标与其余的图形都藏起来，底色是 look 画出的背景；标记的下面是 listFigures 给出的 under 与它四周的背景
 const readFigures = (page) =>
   page.evaluate((signs) => {
     const { players, marks, others } = window.listFigures();
@@ -182,7 +182,7 @@ const readFigures = (page) =>
     const read = window.readEach(
       [
         ...present,
-        ...marks.map(({ object, player }) => ({ object, under: [players[player]] })),
+        ...marks.map(({ object, under }) => ({ object, under: [under] })),
         ...others.map((object) => ({ object, under: [] })),
       ],
       overField,

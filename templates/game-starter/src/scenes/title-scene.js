@@ -4,7 +4,7 @@ import { addMuteControl, addVolumeKeys, controlLabelKeys, makeTouchTarget, onKey
 import { happen } from '../feel.js';
 import { currentLocale, switchToNextLocale, t } from '../i18n.js';
 import { LOCALE_NAMES } from '../locales.js';
-import { MODE_LABEL_KEYS, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../modes.js';
+import { DEFAULT_MODE, MODE_LABEL_KEYS, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import { startAudio } from '../sounds.js';
 import { TUNING } from '../tuning.js';
@@ -20,16 +20,17 @@ export class TitleScene extends Phaser.Scene {
     super('title');
   }
 
-  // data.mode 与 data.seats 是换语言之前的状态；第一次进入标题画面时用 OFFERED_MODES 的第一个
+  // data.mode 与 data.seats 是换语言之前的状态；第一次进入标题画面时用 DEFAULT_MODE
   create(data) {
     const { width, height } = TUNING.view;
     this.starting = false;
-    this.mode = data.mode ?? OFFERED_MODES[0];
+    this.mode = data.mode ?? DEFAULT_MODE;
     this.seats = data.seats ?? this.createSeats();
 
     addGround(this, 'title');
     addGameName(this, width / 2, height * 0.2, 120, 'title');
-    // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么
+    // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么。
+    // 怎样才算赢写在一局进行的时候与结算画面上（modes.js 的 MODE_GOAL_KEYS）
     if (!__SESSION_BUILD__) addText(this, width / 2, height * 0.36, t('tagline'), 32).setOrigin(0.5);
     const addSmallText = (x, y, content) => addText(this, x, y, content, SIZES.smallestText, 'quiet').setOrigin(0.5).setAlign('center');
     addSmallText(width - 24, height - 24, `v${__GAME_VERSION__}`).setOrigin(1, 1);

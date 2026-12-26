@@ -15,6 +15,7 @@ import {
 import { addSparks, happen } from '../feel.js';
 import { t } from '../i18n.js';
 import { addLessons } from '../lessons.js';
+import { MODE_GOAL_KEYS } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import {
   advanceRound,
@@ -102,6 +103,8 @@ export class PlayScene extends Phaser.Scene {
 
   createHud(width) {
     this.timeText = addText(this, width / 2, 12, '', 30).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
+    // 目标在整局里都写在时钟的下面
+    addText(this, width / 2, 66, t(MODE_GOAL_KEYS[this.state.mode]), SIZES.smallestText).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
     // playerHuds[index] 是玩家 index 的分数、combo 与生命值；hearts[index] 是同一组生命值图标
     this.playerHuds =
       this.state.players.length === 1

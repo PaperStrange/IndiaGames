@@ -8,11 +8,11 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import packageInfo from '../package.json' with { type: 'json' };
 import { LOCALES, resources } from '../src/locales.js';
-import { OFFERED_MODES } from '../src/modes.js';
+import { MODE_GOAL_KEYS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
-import { readResult } from './game.mjs';
+import { END_REASONS, readResult } from './game.mjs';
 import { openStepped, watch, watchAudio } from './page.mjs';
-import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, createKeyHolder, isSceneActive, playToEnd, startRound } from './play.mjs';
+import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, createKeyHolder, isSceneActive, playToEnd, startRound, stepToResult } from './play.mjs';
 import { describeMeasures, readMeasures } from './session-measures.mjs';
 
 const BUSY_MILLISECONDS = 150;
@@ -21,8 +21,13 @@ const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60)
 const NO_DOWNLOAD_MILLISECONDS = 1000;
 const passed = (label) => console.log(`ok   ${label}`);
 
-const readTitleTexts = (page) =>
-  page.evaluate(() => window.game.scene.getScene('title').children.list.filter((object) => object.type === 'Text' && object.visible).map((object) => object.text));
+// 一个 scene 上看得见的全部文字
+const readTexts = (page, sceneKey) =>
+  page.evaluate(
+    (key) => window.game.scene.getScene(key).children.list.filter((object) => object.type === 'Text' && object.visible && object.alpha === 1).map((object) => object.text),
+    sceneKey,
+  );
+const readTitleTexts = (page) => readTexts(page, 'title');
 
 // 记录在浏览器的每一帧看一次正在运行的 scene，而检查自己推进游戏的时间，所以 scene 换过之后等到下一帧过去再按键。
 // 记录先请求了这一帧，它的 callback 在这里的 callback 之前运行
@@ -111,12 +116,40 @@ try {
   }
   passed(`the title screen of the session build shows the title and no tagline in ${LOCALES.join(', ')}, and the log holds the language at the start and after a press of L`);
 
+  // ---------- session build：目标写在每一局里与每一个结算画面上 ----------
+  const goalOf = (lang, mode) => resources[lang].translation[MODE_GOAL_KEYS[mode]];
+  for (const lang of LOCALES) {
+    for (const mode of OFFERED_MODES) {
+      for (const endReason of END_REASONS) {
+        const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+        const label = `dist-session ${lang}, ${mode}, a round with the end "${endReason}"`;
+        await watch(page, label);
+        const goalStepper = await openStepped(page, builtFileUrl('dist-session', { lang, seed: 1 }), Infinity);
+        await startRound(page, goalStepper, mode);
+        assert.ok((await readTexts(page, 'play')).includes(goalOf(lang, mode)), `${label}: "${goalOf(lang, mode)}" shows when the round starts`);
+        await page.evaluate((reason) => window.endRound(reason), endReason);
+        await stepToResult(goalStepper, label);
+        assert.ok((await readTexts(page, 'over')).includes(goalOf(lang, mode)), `${label}: "${goalOf(lang, mode)}" shows on the result screen`);
+        await page.close();
+      }
+    }
+  }
+  passed(`the session build states the goal at the start of a round and on the result screen after ${END_REASONS.join(' and ')}, with ${OFFERED_MODES.join(' and ')}, in ${LOCALES.join(', ')}: ${OFFERED_MODES.map((mode) => `"${goalOf('en', mode)}"`).join(' and ')}`);
+
   // ---------- session build：一局，结算，再一局，然后保存 ----------
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await watch(page, 'dist-session');
   const stepper = await openStepped(page, builtFileUrl('dist-session', { lang: 'en', seed: 1 }));
   await startRound(page, stepper);
-  const acts = await playToEnd(page, stepper.step);
+  let readingCount = 0;
+  const stepAndReadGoal = async (count) => {
+    await stepper.step(count);
+    if (!(await isSceneActive(page, 'play'))) return;
+    readingCount += 1;
+    assert.ok((await readTexts(page, 'play')).includes(goalOf('en', CHECKED_MODE)), `the goal shows during the whole round (reading ${readingCount})`);
+  };
+  const acts = await playToEnd(page, stepAndReadGoal);
+  passed(`the session build shows the goal at each of ${readingCount} readings during a round with ${CHECKED_MODE}`);
   const { reason } = await readResult(page);
   await waitForLogFrame(page);
   await stepper.step(RESULT_HOLD_STEPS);

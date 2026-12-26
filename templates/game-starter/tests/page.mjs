@@ -1,10 +1,10 @@
 // 打开 build 出来的游戏，观察它的声音与错误，并让它的时间由检查推进。
 import assert from 'node:assert/strict';
+import { STEPS_PER_SECOND } from '../src/steps.js';
 import { installGameReader } from './game.mjs';
 
 // 页面没有载入的时候，等待在这么多毫秒之后结束
 const LOAD_MILLISECONDS = 120000;
-const STEPS_PER_SECOND = 60;
 
 // 在 page.goto 之前调用：页面里出现任何错误，检查的进程就在出错的那一刻终止；检查能够用 game.mjs 的函数读取游戏
 export async function watch(page, name) {
@@ -96,9 +96,35 @@ export async function takeOverTime(page, stepsPerDrawing = STEPS_PER_SECOND) {
   return { step, stepUntil, waitForScene, resume };
 }
 
-// 在 watch 之后调用：打开 url，等到标题画面出现，然后停下游戏自己的循环，返回值见 takeOverTime
-export async function openStepped(page, url, stepsPerDrawing) {
+// 停下游戏自己的循环，然后像一块每秒画 framesPerSecond 帧的屏幕那样推进游戏：每一帧调用一次 Phaser 的循环在每一帧调用的函数。
+// 返回的 step(count) 经过 count 步的时间，也就是 count / 60 秒，它必须是整数的帧
+export async function takeOverFrames(page, framesPerSecond) {
+  await page.evaluate((frameMilliseconds) => {
+    const { loop } = window.game;
+    let frameAt = loop.time;
+    loop.sleep();
+    window.passFrames = (count) => {
+      for (let index = 0; index < count; index += 1) {
+        frameAt += frameMilliseconds;
+        loop.callback(frameAt, frameMilliseconds);
+      }
+    };
+  }, 1000 / framesPerSecond);
+  return async (count) => {
+    const frameCount = (count * framesPerSecond) / STEPS_PER_SECOND;
+    assert.ok(Number.isInteger(frameCount), `${count} steps are a whole number of frames at ${framesPerSecond} frames a second`);
+    await page.evaluate((frames) => window.passFrames(frames), frameCount);
+  };
+}
+
+// 在 watch 之后调用：打开 url，等到标题画面出现
+export async function openTitle(page, url) {
   await page.goto(url);
   await page.waitForFunction(() => window.game?.scene.isActive('title'), null, { timeout: LOAD_MILLISECONDS });
+}
+
+// 在 watch 之后调用：打开 url，等到标题画面出现，然后停下游戏自己的循环，返回值见 takeOverTime
+export async function openStepped(page, url, stepsPerDrawing) {
+  await openTitle(page, url);
   return takeOverTime(page, stepsPerDrawing);
 }
