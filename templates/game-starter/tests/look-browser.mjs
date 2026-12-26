@@ -51,9 +51,9 @@ const signTextures = [...SIGN_TEXTURES, ...(CHECKED_KEYS.length > 1 ? PLAYER_TEX
 //   readEach(entries, others)      读 entries 里的每一个图形，每一项是 { object, under }。读一个图形的那一刻，它的四周没有 entries 与 others 里
 //                        其余的对象，under 里的除外：它们在这个图形的下面，两个画面里都有。
 //                        返回的每一项是 { texture, box, shown, ground }：shown 是有这个图形的画面，ground 是没有它的画面
-//   listTextsOverField() 一局进行的时候图形能够碰到的文字：得分与失去生命的数字、教学、HUD 的文字。每一项是 { text, meetings, readsContrast }：
-//                        meetings 是此刻与它重叠的图形，每一项是 { figure, isAtLetters, isAbove }，isAtLetters 表示图形的中心在笔画的位置上，
-//                        isAbove 表示图形画在文字的上面，只有这样的图形能够遮住笔画；
+//   listTextsOverField() 一局进行的时候图形能够碰到的文字：得分与失去生命的数字、教学、HUD 的文字。每一项是 { text, above, meetings, readsContrast }：
+//                        above 是场地上画在它上面的图形，它们与它相遇的时候会遮住笔画，相遇之前也在里面；
+//                        meetings 是此刻与它重叠的图形，每一项是 { figure, isAtLetters }，isAtLetters 表示图形的中心在笔画的位置上；
 //                        readsContrast 表示文字与它下面的图形之间的对比度也要量。教学只在文字的尺寸为 large 时这样量：
 //                        那时它停在场地的上半部分，每一局都有图形经过它。正在从 HUD 下面经过的数字不在里面
 const installPixelReader = (page, size) =>
@@ -142,9 +142,8 @@ const installPixelReader = (page, size) =>
       const { list } = window.game.scene.getScene('play').children;
       const isAbove = (figure, text) => figure.depth > text.depth || (figure.depth === text.depth && list.indexOf(figure) > list.indexOf(text));
       const describe = (text, readsContrast) => {
-        const met = figures.filter((figure) => touch(figure, text));
-        const meetings = met.map((figure) => ({ figure, isAtLetters: isAtLetters(figure, text), isAbove: isAbove(figure, text) }));
-        return { text, meetings, readsContrast };
+        const meetings = figures.filter((figure) => touch(figure, text)).map((figure) => ({ figure, isAtLetters: isAtLetters(figure, text) }));
+        return { text, above: figures.filter((figure) => isAbove(figure, text)), meetings, readsContrast };
       };
       const objects = list.filter((object) => object.visible && !figures.includes(object));
       const numbers = window.describeEffects().effects
@@ -247,7 +246,7 @@ const readFigures = (page) =>
 //   textures      玩家与场地上其余图形的 texture
 //   meetings      要量对比度的每一段文字与它碰到的每一个图形，每一项写成 "+10 meets mote"，图形的中心在笔画的位置上时写成
 //                 "+10 meets the middle of mote"，没有碰到图形时写成 "+10"
-//   hasTextBelow  有一段文字画在它碰到的图形下面，所以它的笔画可能被遮住
+//   raised        画在 listTextsOverField 的一段文字上面的图形，每一项是 { words, texture }
 const readShown = (page) =>
   page.evaluate(() => {
     if (!window.game.scene.isActive('play')) return null;
@@ -259,7 +258,7 @@ const readShown = (page) =>
       meetings: texts
         .filter(({ readsContrast }) => readsContrast)
         .flatMap(({ text, meetings }) => (meetings.length === 0 ? [text.text] : meetings.map((meeting) => describeMeeting(text.text, meeting)))),
-      hasTextBelow: texts.some(({ meetings }) => meetings.some(({ isAbove }) => isAbove)),
+      raised: texts.flatMap(({ text, above }) => above.map((figure) => ({ words: text.text, texture: figure.texture.key }))),
     };
   });
 
@@ -333,6 +332,7 @@ async function measureOverlaps(page) {
 
 // 一个 look 量到的全部数值：
 //   texts     每一项是 { place, words, contrast, isForAudience }，isForAudience 是文字的尺寸为 large 时观众要读的文字
+//   raised    画在一段文字上面的图形，每一项是 { place, words, texture }
 //   meetings  一段文字碰到一个图形的每一次，每一项是 { place, words, texture, hiddenShare }，hiddenShare 是图形的位置上被遮住的笔画的比例
 //   players   players[index] 是一个 Map，从 texture 的 key 到量到的最低对比度
 //   marks     marks[index] 是画在这个玩家上面的标记，与 players 的每一项形状相同
@@ -340,6 +340,7 @@ async function measureOverlaps(page) {
 //   overlaps  说明见 measureOverlaps，只有一个玩家时没有内容
 async function measureLook(browser, look) {
   const texts = [];
+  const raised = [];
   const meetings = [];
   const players = CHECKED_KEYS.map(() => new Map());
   const marks = CHECKED_KEYS.map(() => new Map());
@@ -406,7 +407,7 @@ async function measureLook(browser, look) {
     await stepper.step();
     // 每隔一段时间量一次图形与文字，场地上出现这一局还没有量过的图形时也量一次。
     // 要量对比度的文字第一次出现、第一次碰到一种图形、这种图形的中心第一次到了笔画位置上的时候，单独量图形能够碰到的文字。
-    // 有文字画在一个图形的下面时，每一次都量：图形遮住的可能只是经过途中的几个字母。
+    // 画图的顺序每一次都读：一局里没有相遇的图形与文字，在另一局里会相遇。
     // 两个 Set 只属于这个页面，所以量哪些时刻与别的页面前进得多快无关
     const measuredTextures = new Set(await measureFigures(page));
     const measuredMeetings = new Set();
@@ -416,9 +417,10 @@ async function measureLook(browser, look) {
       stepsLeft -= count;
       const shown = await readShown(page);
       if (shown === null) return;
+      for (const pair of shown.raised) raised.push({ place: `during a round, ${opened.size}, ${opened.lang}`, ...pair });
       const isMoment = stepsLeft <= 0 || shown.textures.some((texture) => !measuredTextures.has(texture));
       const showsNewMeeting = shown.meetings.some((meeting) => !measuredMeetings.has(meeting));
-      if (!isMoment && !showsNewMeeting && !shown.hasTextBelow) return;
+      if (!isMoment && !showsNewMeeting) return;
       for (const meeting of shown.meetings) measuredMeetings.add(meeting);
       await measureTexts(opened, 'play', 'during a round', { leavesOutStill: !isMoment });
       if (!isMoment) return;
@@ -482,11 +484,11 @@ async function measureLook(browser, look) {
     ...TEXT_SIZES.map((size) => measureTitleOverDemo(size, firstLang)),
   ]);
   const overlaps = CHECKED_KEYS.length > 1 ? await measureOutlines() : [];
-  return { texts, meetings, players, marks, things, signs, overlaps };
+  return { texts, raised, meetings, players, marks, things, signs, overlaps };
 }
 
 // 打印一个 look 量到的数值，返回它的全部问题
-function report(look, { texts, meetings, players, marks, things, signs, overlaps }) {
+function report(look, { texts, raised, meetings, players, marks, things, signs, overlaps }) {
   const problems = [];
   const print = (isWithin, line) => {
     if (!isWithin) problems.push(line);
@@ -522,11 +524,17 @@ function report(look, { texts, meetings, players, marks, things, signs, overlaps
     );
   }
 
-  const hidden = meetings.filter(({ hiddenShare }) => hiddenShare > FLOORS.hiddenShare).toSorted((first, second) => second.hiddenShare - first.hiddenShare);
-  for (const { place, words, texture, hiddenShare } of firstOfEach(hidden, ({ words, texture }) => `${words} ${texture}`)) {
-    print(false, `look ${look}: "${texture}" hides ${(hiddenShare * 100).toFixed(0)}% of the letters of "${words}" at its place (${place})`);
+  const describePair = ({ words, texture }) => `${words} ${texture}`;
+  for (const { place, words, texture } of firstOfEach(raised, describePair)) {
+    print(false, `look ${look}: "${texture}" is drawn above "${words}" and hides it when the two meet (${place})`);
   }
-  if (hidden.length === 0) print(true, `look ${look}: no figure hides letters of a score, a lesson or the HUD, measured ${meetings.length} times`);
+  const hidden = meetings.filter(({ hiddenShare }) => hiddenShare > FLOORS.hiddenShare).toSorted((first, second) => second.hiddenShare - first.hiddenShare);
+  for (const { place, words, texture, hiddenShare } of firstOfEach(hidden, describePair)) {
+    print(false, `look ${look}: ${(hiddenShare * 100).toFixed(0)}% of the letters of "${words}" are hidden at the place of "${texture}" (${place})`);
+  }
+  if (raised.length === 0 && hidden.length === 0) {
+    print(true, `look ${look}: every figure is drawn under each score, each lesson and each text of the HUD, and hides no letters in ${meetings.length} measured meetings`);
+  }
 
   const printFigures = (name, contrasts, place) => {
     const values = [...contrasts].map(([texture, contrast]) => `${texture} ${contrast.toFixed(2)}`).join(', ');
