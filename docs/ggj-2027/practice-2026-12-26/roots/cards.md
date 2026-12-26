@@ -4,14 +4,14 @@
 |---|---|
 | G-32 | Seeds S4 (the cover) and S5 (the tear) exist because of it. Pitch 2: when both honk, both squares collapse. |
 | G-13 | Seed S1 and pitch 1: two verbs on one clock, and a foot that carries over at dawn |
-| G-6 | Pitch 1: a bite costs 4 cells, and a short foot cannot bite a much longer one. Pitch 2: a long row lengthens the honk. |
-| G-16 | Pitch 2: the winner is counted over five photos, so staying small until the end wins 0.0%. Pitch 3: Grandma rests only after a narrow escape, so leaving early brings nothing. |
-| G-18 | Pitch 2: the honked goose keeps walking and gathering. Pitch 3: the key wriggles during a hug. |
+| G-6 | Pitch 1: a bite costs 4 cells and needs a foot of 5. Pitch 2: a long row lengthens the honk, and a flap costs one duckling. Pitch 3: the shoes stay deep during a hug, so a hug is no way out of the carpet. |
+| G-16 | Pitch 2: the winner is counted over five photos, so staying small until the end wins 0% against Act. Pitch 3: Grandma rests only after a narrow escape, and the waiting guest is measured with a walk to the door. |
+| G-18 | Pitch 1: each press chews the piece and shortens the recharge. Pitch 2: the key flaps while the honk recharges, and the honked goose keeps walking and gathering. Pitch 3: the key wriggles during a hug. |
 | G-20 | Pitch 1: the feet are counted under the ground while the eyes are on the swing |
 | G-21 | Nothing; the windows by the rule stand in Q7 |
 | G-22 | Nothing |
 | G-30 | Pitches 1 and 2: the free tree and the free goose can be bitten and honked at before the second person comes |
-| G-35 | Pitch 1: the tree on its back kicks. Pitch 3: the legs run in the air, and the flowerpot is the picture of the loss. |
+| G-35 | Pitch 1: the tree on its back kicks. Pitch 3: the threads pull the hugged guest back onto the shoes, and the flowerpot is the picture of the loss. |
 | G-25, G-26 | Nothing: no pitch asks for a press on a beat. The swing in pitch 1 can be seen, and its half lasts 1 second. |
 | G-33, G-34 | Nothing: no pitch holds a pretence |
 
@@ -34,7 +34,7 @@ The time runs from the end of the work before to the end of writing the answers 
 | G-21 | By the rule: Grandma walks 2.2 metres a second in a room 16 metres wide, so the call has up to 5 seconds, less the time that the shoes need to come free. |
 | G-22 | The room calls "Grandma!". The guest can pull now, or take one more slice and pull later. Which is better depends on her distance and on how deep the shoes are. |
 | G-30 | Does not apply: one person plays. |
-| G-35 | The hugged guest is lifted off the floor and the legs run in the air. The key wriggles, and each press shortens the hug by 0.15 seconds. The guest walks again after 2 seconds at the latest. |
+| G-35 | Grandma lifts the hugged guest, and the threads stretch like rubber. The key wriggles, and each press shortens the hug by 0.15 seconds. After 2 seconds at the latest the threads pull the guest back onto the shoes, and the key pulls again. |
 
 ## Checks of pitch 2, Front Row Only
 
@@ -45,7 +45,7 @@ The time runs from the end of the work before to the end of writing the answers 
 | G-21 | By the rule: from the swelling chest to the honk 0.5 seconds. The approach of the rival can be seen earlier, for about 1 second. |
 | G-22 | The room calls "Behind you!". The player can walk out of the ring, or honk back and make both squares collapse. Walking out saves the square only when the player steers away from the ring in time. |
 | G-30 | The first person leads ducklings around the pond and honks at the free goose, with no score and no loss. The press of the second person starts the round. |
-| G-35 | The honked goose turns a somersault, and the ducklings run over it. Its key gives a squeak that lifts its feathers, and steering works all the time. Its own honk works again at once if it was ready before the hit. |
+| G-35 | The honked goose turns a somersault, and the ducklings run over it. Steering works all the time, and its key honks or flaps at once. A honk that is already swelling goes off with its full reach. |
 | G-32 | The shared mishap: both honk in the same half second and both squares collapse. |
 
 ## Checks of pitch 1, Hands Off My Hammock
