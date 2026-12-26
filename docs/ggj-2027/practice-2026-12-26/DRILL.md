@@ -27,6 +27,9 @@ Evidence class: agents' texts and agent models. Nobody has played any of these p
 | Waves | whole step | 09:35:21 | 09:57:50 | 22.5 | 45, the pick not included | from 30% to 47% | from 4% to 6% |
 | Lost and Found | a, seeds and pitches | 09:58:18 | 10:04:39 | 6.4 | 16 | 51% | 7% |
 | Lost and Found | b, three checks at the same time: 5.9, 11.3 and 4.9 minutes | 10:05:16 | 10:16:34 | 11.3 | 12 | 58% | 8% |
+| Lost and Found | c, one repair, with the proposed values taken as they stood and no model run | 10:16:49 | 10:18:12 | 1.4 | 6 | no reading | no reading |
+| Lost and Found | d, second verdict | 10:18:38 | 10:20:02 | 1.4 | 5 | 59% | 8% |
+| Lost and Found | whole step | 09:58:18 | 10:20:02 | 21.7 | 45, the pick not included | from 47% to 59% | from 6% to 8% |
 
 ## Cards
 
@@ -99,12 +102,19 @@ The state after the repair of row c. "Measured" says whether every cell of Q5 an
 | Waves | 1, Bathtub Manners | two | preparation before one big hit | repairable | all five kept | all four met | passed | yes | strong |
 | Waves | 2, Not You | two | none | repairable | all five kept | all four met, one row with 1500 rounds | passed | yes | repairable: about one second for each result |
 | Waves | 3, Hold My Dragon | a group with one device | none | repairable | 3 and 5 kept, 1 and 2 do not apply, 4 has no meaning (one key) | all four met in the reading for a group that the check wrote down | passed | yes | repairable: 1.8 seconds to hand on a device |
+| Lost and Found | 1, Trousers at Dawn | two | day and night | repairable | all five kept | all four met; the second verdict reads plan b of "By the clock" as another plan than the sheet's, so that row has no number for the sheet's plan | passed | yes, with that one reading open | strong |
+| Lost and Found | 2, Keep Your Head | two | none | repairable | all five kept | all four met | passed | yes | repairable: the direction of a loose head is missing |
+| Lost and Found | 3, Mind the Glasses | one | none | repairable | 5 kept; 3 broken, because the third crack ends 10% of rounds before second 60; 1 and 2 do not apply | 1 and 4 met; 2 and 3 do not apply, with their reasons | passed | yes | repairable |
 
 What the gate marks as out:
+
+- Lost and Found 3, Mind the Glasses: a round can end before 60 seconds (limit 3).
 
 - Roots 2, Front Row Only: two players who wait have a winner as often as two who act (condition 2 of Q5), and E1 is not measured for the remaining pairs. The step on `main` sends such a pitch back to the designer once more, with 11 minutes planned; Roots had 20.7 minutes left, and this drill ran the step as it stood at `4c9397b`, without that row.
 
 Waves meets the exit test with pitches 1 and 2, after 22.5 minutes; pitch 3 meets it in the reading for a group.
+
+Lost and Found meets the exit test with pitches 1 and 2, after 21.7 minutes.
 
 Roots meets the exit test with pitch 1, after 24.3 minutes. Pitch 3 meets it too in the reading for one person: the sheet compares conditions 3 and 4 with "Act" against itself, which has no value for a single player.
 
