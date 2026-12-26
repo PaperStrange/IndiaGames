@@ -20,8 +20,7 @@ const TILE_PATTERNS = [
 const TILE_INKS = ['grey', 'coral', 'mint', 'cream'];
 
 // 玩家 1 是一只手摇铃，玩家 2 是一把伞。'#' 是玩家自己的颜色，'*' 总是奶油色。
-// 失去一条生命之后，starter 把玩家画成半透明，房间里有光照在画面上的时候，珊瑚色与背景的对比度低于 3，
-// 铃的边沿、铃锤与身上的一道反光因此是奶油色。画面的下边缘遮住铃锤与边沿的时候，反光还在画面里
+// 房间里有光照在画面上的时候，珊瑚色与背景的对比度变低，铃的边沿、铃锤与身上的一道反光因此是奶油色
 const BELL = ['...###...', '..#####..', '.#*#####.', '.#*#####.', '.#*#####.', '#########', '*********', '...***...', '....*....'];
 const UMBRELLA = ['....#....', '..#####..', '.#######.', '#########', '#.#.#.#.#', '....#....', '....#....', '..#.#....', '...##....'];
 const FIGURE_SIZE = PIXEL * 9;
@@ -30,11 +29,11 @@ const FIGURE_SIZE = PIXEL * 9;
 const PLAYER_INKS = ['coral', 'mint'];
 const REACH_STEPS = 2;
 // 玩家与场地上的其他对象总是站在黑暗里：图形碰到的格子熄灭，所以亮着的方块不会贴着图形。
-// 三个数值都是从中心到边缘的 world 像素。FIGURE_HALF_SIZE 容得下 dash 时放大 1.25 倍的图形，
-// THING_HALF_SIZE 容得下 TUNING.shade.radius 再加上它的 edge
+// 三个数值都是从中心到边缘的 world 像素。FIGURE_HALF_SIZE 容得下围着玩家的保护圆环，
+// THING_HALF_SIZE 容得下一个 bump 的一半宽度
 const TILE_HALF_SIZE = PIXEL * 3.5;
-const FIGURE_HALF_SIZE = (FIGURE_SIZE / 2) * 1.25;
-const THING_HALF_SIZE = 22;
+const FIGURE_HALF_SIZE = FIGURE_SIZE * 0.85;
+const THING_HALF_SIZE = 70;
 
 // 两个玩家的距离小于 MEET_NEAR（world 像素）时全部的灯打开，大于 MEET_FAR 时才关上。
 // 灯每次至少亮 MEET_SECONDS 秒，所以整个画面不会快速闪烁
@@ -80,11 +79,11 @@ function drawFigure(context, inks, rows, edgeInk, innerInk) {
   });
 }
 
-// cooling 的里面是背景的颜色，只留下轮廓与奶油色的方块；dash 的里面是最亮的颜色
+// cooling 的里面是背景的颜色，只留下轮廓与奶油色的方块；hop 的里面是最亮的颜色
 const createPlayer = (rows, ink) => ({
   normal: (context, inks) => drawFigure(context, inks, rows, ink, ink),
   cooling: (context, inks) => drawFigure(context, inks, rows, ink, 'navy'),
-  dash: (context, inks) => drawFigure(context, inks, rows, ink, 'cream'),
+  hop: (context, inks) => drawFigure(context, inks, rows, ink, 'cream'),
 });
 
 // ---- 背景，由 Phaser 的对象组成 ----
@@ -215,23 +214,21 @@ export const houseLights = {
 
   roles: {
     ground: 'navy',
-    mote: 'cream',
-    shade: 'cream',
-    shadeEye: 'navy',
+    line: 'cream',
+    bumpOne: 'coral',
+    bumpTwo: 'mint',
     spark: 'cream',
-    heart: 'cream',
     control: 'cream',
     edge: 'navy',
     flash: 'grey',
   },
 
-  // 珊瑚色与薄荷色属于两个玩家，所以每个数字都是奶油色；失去的部分用反过来的颜色
+  // 珊瑚色与薄荷色属于两个玩家，所以每个数字都是奶油色
   texts: {
     title: { ink: 'cream', fontStyle: 'bold' },
     main: { ink: 'cream', fontStyle: 'bold' },
     quiet: { ink: 'cream' },
     gain: { ink: 'cream', plate: 'navy', fontStyle: 'bold' },
-    loss: { ink: 'navy', plate: 'cream', fontStyle: 'bold' },
     chosen: { ink: 'navy', plate: 'cream', fontStyle: 'bold' },
     other: { ink: 'cream', plate: 'grey', fontStyle: 'bold' },
   },
@@ -268,8 +265,7 @@ export const houseLights = {
 
       return ({ players, things, secondsLeft, reducedMotion }) => {
         const seats = players.flatMap((player, index) => (player.isIn ? [{ index, cell: cellOf(player) }] : []));
-        // 这里得到的是上一帧画出来的位置，玩家在这一帧还会再移动一次，dash 时一次有 20 像素。
-        // 所以这个位置与照原来的速度再走一帧的位置都要站在黑暗里
+        // 玩家在这一帧还会再移动一次，所以这个位置与照原来的速度再走一帧的位置都要站在黑暗里
         const darkPlaces = players.flatMap(({ x, y, isIn }, index) => {
           const last = lastPlayers[index] ?? { x, y };
           return isIn ? [{ x, y }, { x: 2 * x - last.x, y: 2 * y - last.y }] : [];

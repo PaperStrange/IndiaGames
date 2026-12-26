@@ -16,20 +16,25 @@ export const PALETTE = Object.fromEntries(Object.entries(look.roles).map(([role,
 // 游戏以外的页面使用的颜色：canvas 四周的底色，与竖着拿设备时的提示文字
 export const PAGE_COLORS = { ground: look.inks[look.roles.ground], words: look.inks[look.texts.gain.ink] };
 
-// 每个玩家的 texture，按玩家编号排列：可以 dash 时的样子、dash 还不能用时的样子，以及减少动态效果时 dash 的样子
+// 每个玩家的 texture，按玩家编号排列：动作键有作用时的样子、还没有作用时的样子，以及在空中的样子
 export const PLAYER_LOOKS = [
-  { normal: 'player', cooling: 'player-cooling', dash: 'player-dash' },
-  { normal: 'player-two', cooling: 'player-two-cooling', dash: 'player-two-dash' },
+  { normal: 'player', cooling: 'player-cooling', hop: 'player-hop' },
+  { normal: 'player-two', cooling: 'player-two-cooling', hop: 'player-two-hop' },
 ];
 
-// 玩家图形的尺寸，以及碰撞用的圆的圆心在图形里的位置
+// 每个玩家送出的 bump 的 texture 与颜色的 role，按玩家编号排列
+export const BUMP_TEXTURES = ['bump', 'bump-two'];
+const BUMP_ROLES = ['bumpOne', 'bumpTwo'];
+const BUMP_SIZE = { width: 132, height: 44 };
+
+// 玩家图形的尺寸
 export const PLAYER_FIGURE = look.figure;
 
 // 文字、触摸目标的尺寸下限，以及玩家标记的高度，单位是 world 像素。
 // 在 844×390 的横屏手机上 canvas 缩放到 0.54 倍：smallestText 显示为 15 CSS 像素，touchTarget 显示为 47 CSS 像素。
 export const SIZES = { smallestText: 28, touchTarget: 88, playerMark: 36 };
 
-// mote、shade、refused 与 burst 四周描边的宽度，单位是 world 像素，颜色是 role edge
+// 场地上的图形四周描边的宽度，单位是 world 像素，颜色是 role edge
 const EDGE_WIDTH = 4;
 
 const FONT_FAMILY = "system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif";
@@ -97,42 +102,90 @@ function createPlayerTextures(scene) {
   });
 }
 
+// 每个玩家送出的 bump：绳子上一个隆起，外面是这个玩家的颜色，里面是他的标记，箭头指向右边。
+// 向左跑的 bump 使用左右翻转的同一个 texture，所以颜色与标记在折返之后保持不变
+const BUMP_CENTRE_X = BUMP_SIZE.width / 2;
+const BUMP_MARK_HEIGHT = 26;
+function createBumpTextures(scene) {
+  BUMP_TEXTURES.forEach((key, index) => {
+    const texture = scene.textures.createCanvas(key, BUMP_SIZE.width, BUMP_SIZE.height);
+    const context = texture.getContext();
+    const fillHump = (ink, radius) => {
+      context.fillStyle = look.inks[ink];
+      context.beginPath();
+      context.arc(BUMP_CENTRE_X, BUMP_SIZE.height, radius, Math.PI, 0);
+      context.fill();
+    };
+    const fillArrow = (ink, growth) => {
+      const middle = BUMP_SIZE.height - 20;
+      context.fillStyle = look.inks[ink];
+      context.beginPath();
+      context.moveTo(BUMP_CENTRE_X + 42 - growth, middle - 15 - growth);
+      context.lineTo(BUMP_SIZE.width - EDGE_WIDTH - 2 + growth, middle);
+      context.lineTo(BUMP_CENTRE_X + 42 - growth, middle + 15 + growth);
+      context.closePath();
+      context.fill();
+    };
+    const ownInk = look.roles[BUMP_ROLES[index]];
+    const humpRadius = BUMP_SIZE.height - EDGE_WIDTH;
+    fillHump(look.roles.edge, humpRadius + EDGE_WIDTH);
+    fillArrow(look.roles.edge, EDGE_WIDTH);
+    fillHump(ownInk, humpRadius);
+    fillArrow(ownInk, 0);
+    fillHump(look.roles.ground, humpRadius - 8);
+    const markScale = BUMP_MARK_HEIGHT / PLAYER_FIGURE.height;
+    context.translate(BUMP_CENTRE_X - (PLAYER_FIGURE.width * markScale) / 2, BUMP_SIZE.height - BUMP_MARK_HEIGHT - 2);
+    context.scale(markScale, markScale);
+    look.players[index].normal(context, look.inks);
+    texture.refresh();
+  });
+}
+
+// 绳子、两根柱子与两个夹子。lineY 是绳子的高度
+const LINE_WIDTH = 6;
+const POST_WIDTH = 16;
+export function addLine(scene, lineY) {
+  const { lineLeft } = TUNING.stage;
+  const { length, walkLow, walkHigh } = TUNING.line;
+  const graphics = scene.add.graphics();
+  graphics.fillStyle(PALETTE.line).fillRect(lineLeft, lineY - LINE_WIDTH / 2, length, LINE_WIDTH);
+  for (const x of [lineLeft - POST_WIDTH, lineLeft + length]) graphics.fillRect(x, lineY - 60, POST_WIDTH, 120);
+  return [walkLow, walkHigh].map((position) => scene.add.image(lineLeft + position, lineY, 'peg'));
+}
+
 export function createTextures(scene) {
   createPlayerTextures(scene);
+  createBumpTextures(scene);
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
 
-  // 菱形的边是斜的：边向外移动 EDGE_WIDTH 时，顶点向外移动它的 √2 倍
-  const moteRadius = TUNING.mote.radius;
-  const moteEdgeRadius = moteRadius + EDGE_WIDTH * Math.SQRT2;
-  const moteCentre = Math.ceil(moteEdgeRadius);
-  const fillDiamond = (color, radius) => {
-    graphics.fillStyle(color);
-    for (const tip of [-radius, radius]) {
-      graphics.fillTriangle(moteCentre, moteCentre + tip, moteCentre + radius, moteCentre, moteCentre - radius, moteCentre);
-    }
-  };
-  fillDiamond(PALETTE.edge, moteEdgeRadius);
-  fillDiamond(PALETTE.mote, moteRadius);
-  graphics.generateTexture('mote', moteCentre * 2, moteCentre * 2);
+  // 'peg' 夹在绳子上，表示猫只能走到这里
+  graphics.fillStyle(PALETTE.edge).fillRect(0, 0, 20 + EDGE_WIDTH * 2, 52 + EDGE_WIDTH * 2);
+  graphics.fillStyle(PALETTE.line).fillRect(EDGE_WIDTH, EDGE_WIDTH, 20, 52);
+  graphics.generateTexture('peg', 20 + EDGE_WIDTH * 2, 52 + EDGE_WIDTH * 2);
   graphics.clear();
 
-  const shadeRadius = TUNING.shade.radius;
-  const shadeCornerRadius = 6;
-  const shadeSize = (shadeRadius + EDGE_WIDTH) * 2;
-  graphics.fillStyle(PALETTE.edge).fillRoundedRect(0, 0, shadeSize, shadeSize, shadeCornerRadius + EDGE_WIDTH);
-  graphics.fillStyle(PALETTE.shade).fillRoundedRect(EDGE_WIDTH, EDGE_WIDTH, shadeRadius * 2, shadeRadius * 2, shadeCornerRadius);
-  graphics.fillStyle(PALETTE.shadeEye);
-  for (const eyeX of [shadeRadius * 0.6, shadeRadius * 1.4]) graphics.fillCircle(EDGE_WIDTH + eyeX, EDGE_WIDTH + shadeRadius * 0.8, 3.5);
-  graphics.generateTexture('shade', shadeSize, shadeSize);
+  // 'shield' 是保护期间围着猫的圆环
+  const shieldRadius = Math.round(Math.max(PLAYER_FIGURE.width, PLAYER_FIGURE.height) * 0.72);
+  const shieldCentre = shieldRadius + 5 + EDGE_WIDTH;
+  graphics.lineStyle(6 + EDGE_WIDTH * 2, PALETTE.edge).strokeCircle(shieldCentre, shieldCentre, shieldRadius);
+  graphics.lineStyle(6, PALETTE.control).strokeCircle(shieldCentre, shieldCentre, shieldRadius);
+  graphics.generateTexture('shield', shieldCentre * 2, shieldCentre * 2);
+  graphics.clear();
+
+  // 'bump-out' 显示在猫的旁边，表示它自己的 bump 还在绳子上，落地不送出新的：一个隆起，上面有一条斜线
+  const drawBumpOut = (color, growth) => {
+    graphics.lineStyle(5 + growth * 2, color);
+    graphics.beginPath().arc(30, 34, 15, Math.PI, 0).strokePath();
+    graphics.lineBetween(6 - growth, 34, 54 + growth, 34);
+    graphics.lineBetween(10 - growth, 44 + growth, 50 + growth, 8 - growth);
+  };
+  drawBumpOut(PALETTE.edge, EDGE_WIDTH);
+  drawBumpOut(PALETTE.control, 0);
+  graphics.generateTexture('bump-out', 60, 52);
   graphics.clear();
 
   graphics.fillStyle(PALETTE.spark).fillCircle(4, 4, 4);
   graphics.generateTexture('spark', 8, 8);
-  graphics.clear();
-
-  graphics.fillStyle(PALETTE.heart);
-  graphics.fillCircle(8, 9, 8).fillCircle(22, 9, 8).fillTriangle(0, 12, 30, 12, 15, 30);
-  graphics.generateTexture('heart', 30, 30);
   graphics.clear();
 
   // 结算画面停留时间里的圆点：还没有亮的是一个圆环，亮起的是一个填满的圆
@@ -161,7 +214,7 @@ export function createTextures(scene) {
   graphics.generateTexture('sound-off', 48, 48);
   graphics.clear();
 
-  // 'refused' 显示在玩家身上，表示这次 dash 被拒绝：一个圆环，里面一条横线
+  // 'refused' 显示在玩家身上，表示这次按键没有作用：一个圆环，里面一条横线
   // growth 是这一层向外扩大的宽度：描边一层是 EDGE_WIDTH，图形自己是 0
   const refusedCentre = 30 + EDGE_WIDTH;
   const drawRefused = (color, growth) => {

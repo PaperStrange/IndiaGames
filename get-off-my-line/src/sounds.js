@@ -4,7 +4,7 @@ import * as Tone from 'tone';
 // 哪一件事播放哪个声音写在 src/events.js 里。音量单位是 dB。
 //
 // 每个声音经过同一条路径：乐器 → limiter → ceiling → master（玩家的音量）→ Tone 的 destination（静音）→ 扬声器。
-// tests/sound-browser.mjs 计算每个声音并量出大小：撞碎、受伤、一局结束比音乐大，全部声音同时响也不超过 CEILING_DECIBELS。
+// tests/sound-browser.mjs 计算每个声音并量出大小：送出 bump、被抛下绳子、一局结束比音乐大，全部声音同时响也不超过 CEILING_DECIBELS。
 // 同一帧里可能触发多次的声音使用 PolySynth；噪声没有 PolySynth，它们通过 triggerNoise 触发。
 const MUSIC = {
   bpm: 112,
@@ -13,17 +13,15 @@ const MUSIC = {
 };
 
 // 每个玩家自己的声音，按玩家编号排列。同一件事在两个玩家身上用同样的音名、不同的音色与音区：
-// 玩家 1 用方波，低两个八度；玩家 2 用三角波。撞碎的鼓声与 dash 的噪声也一个低、一个高。
-// 失去生命的声音（hurt）对两个玩家使用同一种锯齿波，只有音区不同。
+// 玩家 1 用方波，低两个八度；玩家 2 用三角波。落地的鼓声与跳跃的噪声也一个低、一个高。
+// 被抛下绳子的声音（toss 与 echo）对两个玩家使用同一种锯齿波，只有音区不同。
 //   semitones  音高移动的半音数
-//   thump      撞碎时的鼓声
-//   noise      dash 的噪声：type 是噪声的种类，filter 与 hertz 决定留下哪一部分
+//   thump      落地送出 bump 时的鼓声
+//   noise      跳跃的噪声：type 是噪声的种类，filter 与 hertz 决定留下哪一部分
 export const PLAYER_VOICES = [
   { oscillator: 'square', volume: -7, semitones: -24, thump: 'C2', noise: { type: 'pink', filter: 'lowpass', hertz: 700, volume: 9 } },
   { oscillator: 'triangle', volume: -4, semitones: 0, thump: 'C3', noise: { type: 'white', filter: 'highpass', hertz: 3000, volume: -8 } },
 ];
-
-const PICKUP_NOTES = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6'];
 
 // 玩家的音量：最高一级是声音原来的大小，每低一级小 VOLUME_STEP_DECIBELS。没有声音的状态属于静音
 export const HIGHEST_VOLUME_LEVEL = 10;
@@ -139,21 +137,31 @@ export const SOUNDS = {
     playVoice(instruments, player, ['C5'], '16n', now);
     playVoice(instruments, player, ['G5'], '16n', now + 0.09);
   },
-  // combo 越高，音高越高
-  pickup: (instruments, now, { player, combo }) => {
-    const note = PICKUP_NOTES[Math.min(PICKUP_NOTES.length - 1, combo - 1)];
-    playVoice(instruments, player, [note], '32n', now);
-  },
-  dash: ({ whooshes }, now, { player }) => triggerNoise(whooshes[player], '16n', now),
+  hop: ({ whooshes }, now, { player }) => triggerNoise(whooshes[player], '16n', now),
   // 相差半音的两个音同时响 0.05 秒
   refuse: (instruments, now, { player }) => playVoice(instruments, player, ['C#5', 'D5'], 0.05, now, 0.6),
-  smash: (instruments, now, { player }) => {
+  send: (instruments, now, { player }) => {
     instruments.thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '8n', now);
     playVoice(instruments, player, ['C6'], '32n', now);
   },
-  hurt: ({ buzz }, now, { player }) => {
+  touchdown: (instruments, now, { player }) => playVoice(instruments, player, ['C5'], '32n', now),
+  swing: (instruments, now, { player }) => {
+    playVoice(instruments, player, ['E5'], '32n', now);
+    playVoice(instruments, player, ['A5'], '32n', now + 0.06);
+  },
+  climb: (instruments, now, { player }) => {
+    playVoice(instruments, player, ['C5'], '32n', now);
+    playVoice(instruments, player, ['E5'], '32n', now + 0.1);
+  },
+  turn: (instruments, now, { player }) => playVoice(instruments, player, ['G5'], '32n', now),
+  // 被对手的 bump 抛下绳子：两个音向下
+  toss: ({ buzz }, now, { player }) => {
     buzz.triggerAttackRelease(inRegister(player, 'A4'), '8n', now);
     buzz.triggerAttackRelease(inRegister(player, 'E4'), '8n', now + 0.12);
+  },
+  // 被自己的 bump 抛下绳子：三个音，向下再回来
+  echo: ({ buzz }, now, { player }) => {
+    ['A4', 'E4', 'A4'].forEach((note, index) => buzz.triggerAttackRelease(inRegister(player, note), '16n', now + index * 0.1));
   },
   over: ({ thump, horn }, now) => {
     thump.triggerAttackRelease('C2', '8n', now);

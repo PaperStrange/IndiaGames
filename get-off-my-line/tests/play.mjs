@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
-import { ACT_COOLDOWN_SECONDS, BOTS, END_REASONS, LONGEST_ROUND_SECONDS, OPENING_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
+import { ACT_COOLDOWN_SECONDS, createBots, END_REASONS, LONGEST_ROUND_SECONDS, OPENING_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
 
 // 只检查一个 mode 的检查使用它：提供两个玩家的 mode 时是这个 mode，否则是提供的那一个
 export const CHECKED_MODE = OFFERED_MODES.toSorted((first, second) => MODE_PLAYER_COUNTS[second] - MODE_PLAYER_COUNTS[first])[0];
@@ -102,8 +102,9 @@ export async function startNextRound(page, { waitForScene }, mode) {
   await waitForScene('play');
 }
 
-// 一步一步前进，直到每个玩家的动作键都有作用：一局刚刚开始的那段时间与每个玩家的冷却时间都已经过去。每个玩家都还在场上
-const LONGEST_ACT_WAIT_SECONDS = Math.max(OPENING_SECONDS, ACT_COOLDOWN_SECONDS);
+// 一步一步前进，直到每个玩家的动作键都有作用：一局刚刚开始的那段时间与每个玩家的冷却时间都已经过去。
+// 被抛下绳子的猫挂着 hang.seconds 秒，这段时间也包括在内
+const LONGEST_ACT_WAIT_SECONDS = Math.max(OPENING_SECONDS, ACT_COOLDOWN_SECONDS + TUNING.hang.seconds);
 export const stepUntilAllCanAct = ({ stepUntil }) =>
   stepUntil('every player can act', Math.ceil(LONGEST_ACT_WAIT_SECONDS + 0.1), () => window.describeRound().players.every(({ canAct }) => canAct));
 
@@ -112,17 +113,13 @@ export const stepToResult = ({ stepUntil }, label = 'a round without input') =>
   stepUntil(`${label}: the result screen shows`, LONGEST_ROUND_SECONDS, () => window.game.scene.isActive('over'));
 
 // bot 的决定要按住的方向键
-export function directionKeys(keys, { x, y }) {
-  const codes = [];
-  if (x !== 0) codes.push(x > 0 ? keys.right : keys.left);
-  if (y !== 0) codes.push(y > 0 ? keys.down : keys.up);
-  return codes;
-}
+const directionKeys = (keys, { x }) => (x === 0 ? [] : [x > 0 ? keys.right : keys.left]);
 
-// mode 的一局正在进行：每个玩家由自己的 bot 操作，直到这一局结束。返回每个玩家按动作键的次数
-export async function playToEnd(page, step, { mode = CHECKED_MODE, stepsPerDecision = STEPS_PER_DECISION } = {}) {
+// mode 的一局正在进行：每个玩家由自己的 bot 操作，直到这一局结束。返回每个玩家按动作键的次数。同一个 seed 每次都得到同样的一局
+export async function playToEnd(page, step, { mode = CHECKED_MODE, stepsPerDecision = STEPS_PER_DECISION, seed = 1 } = {}) {
   const hold = createKeyHolder(page);
   const playerKeys = PLAYER_KEYS[mode];
+  const bots = createBots(seed);
   const acts = playerKeys.map(() => 0);
   let roundSteps = 0;
   while (!(await isSceneActive(page, 'over'))) {
@@ -130,7 +127,7 @@ export async function playToEnd(page, step, { mode = CHECKED_MODE, stepsPerDecis
     const round = await readRound(page);
     const wanted = new Set();
     for (const [index, keys] of playerKeys.entries()) {
-      const decision = BOTS[index](round, index);
+      const decision = bots[index](round, index);
       for (const code of directionKeys(keys, decision)) wanted.add(code);
       if (decision.act) {
         await page.keyboard.press(keys.act);

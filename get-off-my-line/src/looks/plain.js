@@ -1,6 +1,6 @@
-// 样例游戏的 look：深色背景上的几何图形。写法的说明在 src/look.js。
-// 两个玩家的轮廓不同（圆形与尖端朝上的三角形），也与 mote 的菱形、shade 的方块不同，识别角色不依赖颜色。
-const SIZE = 36;
+// 这个游戏的 look：深色背景上的几何图形。写法的说明在 src/look.js。
+// 两个玩家的颜色是红色与蓝色，轮廓是圆形与尖端朝上的三角形，识别玩家不依赖颜色。
+const SIZE = 64;
 const CENTRE = SIZE / 2;
 
 function fillCircle(context, ink, radius) {
@@ -52,24 +52,22 @@ export const plain = {
     cream: '#f4f1de',
     yellow: '#ffd166',
     paleYellow: '#fff3b0',
-    green: '#8ac926',
-    paleGreen: '#e3f9b8',
-    blue: '#7bdff2',
-    violet: '#9b5de5',
-    red: '#ef476f',
+    red: '#ff5a5f',
+    paleRed: '#ffd9d6',
+    blue: '#4da3ff',
+    paleBlue: '#d8ecff',
     black: '#000000',
   },
 
   roles: {
     ground: 'night',
     edge: 'night',
-    mote: 'blue',
-    shade: 'violet',
-    shadeEye: 'night',
+    line: 'grey',
+    bumpOne: 'red',
+    bumpTwo: 'blue',
     spark: 'paleYellow',
-    heart: 'red',
     control: 'cream',
-    flash: 'red',
+    flash: 'yellow',
   },
 
   texts: {
@@ -77,44 +75,43 @@ export const plain = {
     main: { ink: 'cream' },
     quiet: { ink: 'grey' },
     gain: { ink: 'yellow', plate: 'night' },
-    loss: { ink: 'red', plate: 'night' },
     chosen: { ink: 'night', plate: 'yellow' },
     other: { ink: 'cream', plate: 'slate' },
   },
 
   figure: { width: SIZE, height: SIZE, centre: { x: CENTRE, y: CENTRE } },
 
-  // normal 平时；cooling 是 dash 还不能用的时候，里面是背景的颜色，只留下描边；
-  // dash 在玩家要求减少动态效果时代替放大：尺寸不变，核心更大，外面多一圈描边
+  // normal 平时；cooling 是动作键还没有作用的时候，里面是背景的颜色，只留下描边；
+  // hop 是在空中的时候：核心更大，外面多一圈描边
   players: [
     {
       normal(context, inks) {
-        fillCircle(context, inks.yellow, CENTRE);
-        fillCircle(context, inks.paleYellow, CENTRE * 0.45);
+        fillCircle(context, inks.red, CENTRE);
+        fillCircle(context, inks.paleRed, CENTRE * 0.45);
       },
       cooling(context, inks) {
         fillCircle(context, inks.night, CENTRE);
-        strokeCircle(context, inks.yellow, 4);
+        strokeCircle(context, inks.red, 7);
       },
-      dash(context, inks) {
-        fillCircle(context, inks.yellow, CENTRE);
-        fillCircle(context, inks.paleYellow, CENTRE * 0.75);
-        strokeCircle(context, inks.cream, 3);
+      hop(context, inks) {
+        fillCircle(context, inks.red, CENTRE);
+        fillCircle(context, inks.paleRed, CENTRE * 0.7);
+        strokeCircle(context, inks.cream, 4);
       },
     },
     {
       normal(context, inks) {
-        fillTriangle(context, inks.green, 0);
-        fillTriangle(context, inks.paleGreen, 11);
+        fillTriangle(context, inks.blue, 0);
+        fillTriangle(context, inks.paleBlue, 20);
       },
       cooling(context, inks) {
         fillTriangle(context, inks.night, 0);
-        strokeTriangle(context, inks.green, 4, 3);
+        strokeTriangle(context, inks.blue, 7, 5);
       },
-      dash(context, inks) {
-        fillTriangle(context, inks.green, 0);
-        fillTriangle(context, inks.paleGreen, 6);
-        strokeTriangle(context, inks.cream, 3, 1.5);
+      hop(context, inks) {
+        fillTriangle(context, inks.blue, 0);
+        fillTriangle(context, inks.paleBlue, 12);
+        strokeTriangle(context, inks.cream, 4, 3);
       },
     },
   ],
