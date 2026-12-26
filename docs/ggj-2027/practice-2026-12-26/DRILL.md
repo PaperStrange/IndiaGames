@@ -17,6 +17,9 @@ Evidence class: agents' texts and agent models. Nobody has played any of these p
 | Before the drill | | 09:10 | | | | 7% | 1% |
 | Roots | a, seeds and pitches | 09:10:35 | 09:20:11 | 9.6 | 16 | 18% | 2% |
 | Roots | b, three checks at the same time: 11.1, 11.1 and 6.5 minutes | 09:20:43 | 09:31:49 | 11.1 | 12 | 27% | 4% |
+| Roots | c, one repair | 09:32:04 | 09:33:36 | 1.5 | 6 | not taken | not taken |
+| Roots | d, second verdict | 09:33:56 | 09:34:54 | 1.0 | 5 | 30% | 4% |
+| Roots | whole step | 09:10:35 | 09:34:54 | 24.3 | 45 with the owner's pick | from 7% to 30% | from 1% to 4% |
 
 ## Cards
 
@@ -46,3 +49,6 @@ Minutes of the card checks for Roots: the designer wrote the answers in 0.1 minu
 
 | Theme | Pitch | Players | Trick of the owner | First word (row b) | Second word (row d) | Passes the gate |
 |---|---|---|---|---|---|---|
+| Roots | 1, Hands Off My Hammock | two | day and night | repairable | strong | yes |
+| Roots | 2, Front Row Only | two | none | repairable | repairable: misses condition 2 of Q5 | yes |
+| Roots | 3, Just One Slice | one | none | repairable | strong | yes |
