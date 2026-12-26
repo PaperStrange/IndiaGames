@@ -1,0 +1,64 @@
+# The message of the day
+
+For the lead, who sends it to the owner two days before a rehearsal. The owner reads it on a telephone, so it holds no table, and each moment stands alone: its clock time and its minutes, its context in one or two sentences, what the owner does, and the text to copy where there is one. The desk adds a section for each later rehearsal.
+
+## 2 January 2027
+
+**The lead fills in before sending:** the clock times, when the owner's answer to T names another hour than 17:00; the digit of each look in moment 4; and the place where the owner writes the results in moment 7.
+
+> **Saturday 2 January: your seven moments, 160 minutes in all.** The clock times assume that the pair sits down at 17:00. Between the moments the day is yours.
+>
+> Ready on the evening before: the seven slips in the bowl, the session sheet printed on both sides of one page, the page "After the pair", two cards, three pens, the camera on its stand, the laptop charged.
+>
+> **1. 09:00, 5 minutes: the draw.** Nobody has worked on any of the seven themes, so the day starts as cold as the jam will. You draw one slip, and the draw is final. In the same message you say who comes (V), whether the fourth person plays one round at 16:00 (G), what stands on the table (B), and whether one extra round is filmed with the voices of the room (R). G2, B1 and R2 are in force without a word from you.
+>
+> Copy and change: `Theme: ________. V123 G2 B1 R2`
+>
+> **2. 09:45, 10 minutes: the pick.** The team sends three pitches. Each has one sentence, three numbers from a small model, its answers to eight questions and the verdict of a second judge. You pick the one that is built today, and you name the one ranked next, which is built when your round at 12:00 says no.
+>
+> Copy and change: `Pick 2, next 3`
+>
+> **3. 12:00, 15 minutes: your own round.** The lead sends the first build, in plain shapes. You play one full round from start to restart and work the keys of both players yourself. One question: is this worth building on? After a "no" the team builds the pitch you ranked next and asks you again at 14:15, and you tell the person of the call the new hour at once.
+>
+> Copy one: `Gate 4: yes` or `Gate 4: no`
+>
+> **4. 12:15, 15 minutes: the call and the look.** The person of the call has seen nothing of the game. You write the verb and the twist on the session sheet, read the one sentence once on the telephone and write down, word for word, what comes back. Then you send the clip of ten silent seconds, which the lead sent you at 12:00, and write down what the person says the two players do to each other. It is the day's one test of whether the sentence carries the game. The lines N1 to N3 stand on the back of the session sheet. Directly afterwards the lead shows you the game in both prepared looks, and you choose one of them or the plain shapes. You also write on the session sheet which words you accept as the theme, and send them, so that the team can check that none of them stands on a screen. With nobody at the telephone the call reads "not tested", and the look and the words stay.
+>
+> Copy and change: `Look: __. Accepted words: ________, ________`
+>
+> **5. 16:00, 30 minutes: the file on the laptop.** The lead sends the one file that the pair will play. It opens by a double click and needs no network. You play one full round in English on the laptop of the evening. Then you read the title, the lessons and the result lines aloud once, for five minutes, and change what you would never say: in a small study of ours (two games, about nine reviewers), players of games made in this way singled out the words. The lead enters your words in three languages, which takes about nine minutes with its check, and you play one more round on the new file. When the time is too short for that, the pair plays the file you have already played. Two standby files and Same Potato lie beside it, and you open each of them once. With G1 the fourth person plays one round with you now, which adds 15 minutes: no notes during it, and afterwards you write down what was said and done. The minute at a telephone from the page "After the pair" follows, when that person wants it.
+>
+> Copy one: `Played. Words: none` or `Played. "old words" becomes "new words"`
+>
+> **6. 17:00, 45 minutes: the pair.** Two people who have never seen today's game play it together. The session sheet holds every line in its order. You say the lines as printed, step behind the players and stay silent. Start a stopwatch when they sit down: the agreement up to minute 5, the game up to minute 22, the cards up to minute 32, Same Potato up to minute 38, the last card and the thanks up to minute 42. When the game stops: the key 0 with their yes to the log, then load the page again once, then the next standby file. The page "After the pair" holds two extras for the end, one round with a caller and one minute at a telephone; each happens only when the people at the table want it.
+>
+> **7. 17:45, 40 minutes: the results.** You read the title and the result screen aloud from two metres and note the smallest line that you read with ease. Then you write the four results with the words or times that each rests on, and five lines of lessons, with labels such as "visitor 1" in the place of names. What people did is written by you alone, and the team turns your words into cards unchanged. The file that the key 0 saved goes to the lead. Paper, cards and film stay with you.
+>
+> Copy and fill in:
+>
+> `Gate 1: ____. Rests on: ____`
+> `Gate 2: ____. Rests on: ____`
+> `Gate 3: ____. Rests on: ____`
+> `Gate 4: ____. Rests on: ____`
+> `Two metres, smallest line read with ease: ____`
+> `Lessons: 1. ____ 2. ____ 3. ____ 4. ____ 5. ____`
+>
+> On 3 January one short message goes to each of the two players. It reaches you as an ask of its own, with its text.
+
+## The answer to the owner's opening message of 2 January
+
+The lead reads V in that message and answers with one of three lines. [`REHEARSAL-2.md`](../REHEARSAL-2.md), "With one person at 17:00, or with none", holds the readings behind them.
+
+**Two people come.**
+
+> Two people play at 17:00, and the day runs as printed.
+
+**One person comes.**
+
+> One person plays at 17:00, and the second seat is yours. At every screen and in the round you press a key only after the person has pressed a key of that kind, and you say nothing but C, D and E. The person's start, first move, first action, the end of the round and the card for the theme are read as planned and marked "beside the owner". Gate 3 reads "not tested", because your keys show the game; a pair that meets the game cold tests it on 10 January. You take the second seat of Same Potato too, when the person wants that game. The remarks between two players and the round with a caller are left out today.
+>
+> When a person in the house has seen neither this game nor its pitch, that person takes the second seat in your place, hears A1 to A3 and writes a card, and the day runs as for two. The fourth person can be that person: you move them from 16:00 to 17:00 and answer G2.
+
+**Nobody comes.**
+
+> Nobody plays at 17:00. Everything up to 16:30 runs as planned: the draw, your pick, your round at 12:00, the call, the file on the laptop with your round and your words. At 17:00 you read the screens from two metres and write the results, and the day ends 45 minutes earlier. Gates 2 and 3 read "not tested" and move to 10 January. The pair of that day is then the first whose play counts for a gate, so the seven invitations of 4 January weigh more. After your round at 16:00, press 0 and send me the file: it takes the place of the pair's log. The minute at a telephone waits for the next person at your table.

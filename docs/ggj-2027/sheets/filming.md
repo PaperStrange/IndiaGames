@@ -23,3 +23,5 @@ One film per session, made by the owner. It shows what hands and screen did in t
 - The owner watches it and writes what it shows, in words, under "Human sessions" in the game's `DESIGN.md`.
 - A person who asks for deletion gets it the same day.
 - Showing the film to anyone else needs a new yes from each person in it.
+
+**A round that is filmed for its voices** has an agreement of its own, after A2: line R of [`after-the-pair.md`](after-the-pair.md). One "no" leaves that round out.

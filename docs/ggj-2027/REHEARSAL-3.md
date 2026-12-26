@@ -17,7 +17,7 @@ This file is an outline. Its hours become a plan once the owner has named the ho
 | T | At what hour on Sunday is the demo? | **T** and the hour. Every other hour follows from it: the start is 23 hours earlier. Without an answer it is 15:00, with the start on Saturday at 16:00. |
 | V | Can you bring visitors who have never met the game? | **V1**: seven people (proposed). Pair A tries the booth. Pair B and three watchers come for the demo, with nothing seen before. Pair B plays the first showing, and watchers 1 and 2 hear it from the audience. Watcher 3 comes ten minutes later and plays the second showing with one of pair A. Pair B plays at the booth afterwards, which tries the reset of the table. Visitor 4 of `sheets/people.md` can be watcher 1 when this game is new to them; then you invite six. **V2** with another number: with six, watcher 2 is left out, and with five the second showing as well. Names stay with you. |
 | U | Where is the filling of a form practised? | **U1**: the play link, and a draft page on itch.io that only you can open (proposed: you fill in a form and upload once before the jam). You create the account and upload. **U2**: the play link alone. With both, the game becomes public at its play link when the lead merges its preview. |
-| C | Which licence does the game carry? | **C1**, **C2** or **C3** (proposed), from the section "The licence line", after reading the policies page of globalgamejam.org. |
+| C | Which licence does the game carry? | **C1**, **C2** or **C3** (proposed), from the section "The licence line", after the three readings that the section names. |
 | B | What stands on the table? | **B1** laptop alone, **B2** laptop with a monitor, with its size in inches |
 | S | What shows the demo? | **S1**: a television or a projector (proposed). **S2**: the screen of the booth, with the audience at the far end of the room. |
 
@@ -68,11 +68,11 @@ The owner picks with both numbers and with what the audience did in those second
 
 ### Questions to the owner's site
 
-[`sheets/site-questions.md`](sheets/site-questions.md) holds twelve questions: three went to the organisers on 22 December 2026, the owner sends six more in one follow-up, and the site's page shows the others. The two that weigh most: who decides the awards and by what, and which hours count as a team's working time.
+[`sheets/site-questions.md`](sheets/site-questions.md) holds thirteen questions: three went to the organisers on 22 December 2026, the owner sends six more in one follow-up, and the site's page shows the others. The two that weigh most: who decides the awards and by what, and which hours count as a team's working time.
 
 ## Gates 1 to 4
 
-A gate of 1 to 4 that is still open is tested on the same day. The round of a pair serves gate 3. Gate 2 is asked after "What stood out?", and for that pair the card on the table shows the title only. Gate 1 needs a person who has seen neither the game nor the card: watcher 2 answers it on arrival, before the demo. The two-metre reading of the booth page is watcher 2's as well, after the demo. Without watcher 2, gate 1 reads "not tested" and watcher 1 reads the booth from two metres. Gate 4 rests on the owner's own round.
+A gate of 1 to 4 that is still open or untested is tested on the same day. The round of a pair serves gate 3. Gate 2 is asked after "What stood out?", and for that pair the card on the table shows the title only. Gate 1 needs a person who has seen neither the game nor the card: watcher 2 answers it on arrival, before the demo. The two-metre reading of the booth page is watcher 2's as well, after the demo. Without watcher 2, gate 1 reads "not tested" and watcher 1 reads the booth from two metres. Gate 4 rests on the owner's own round.
 
 ## The package
 
@@ -119,7 +119,7 @@ The jam announces its diversifiers in January 2027, and a game can name up to fo
 
 ## The licence line
 
-The team chooses the licence, keeps its copyright, and gives the jam a lasting right to host the game (owner to confirm). The owner chooses the licence before the upload. It then stands, in the same words, in four places: the field of the submission form, the submission sheet, a `LICENSE` file in the game's folder (so the source archive carries it), and the section "Credits and tools" of the game's `DESIGN.md`. The `LICENSE` file is committed before `scripts/package-submission.sh` runs, and the script stops before the export when the commit has no `LICENSE` with text.
+The owner chooses the licence before the upload, from the three options below and with the jam's terms that the table under them reports. It then stands, in the same words, in four places: the field of the submission form, the submission sheet, a `LICENSE` file in the game's folder (so the source archive carries it), and the section "Credits and tools" of the game's `DESIGN.md`. The `LICENSE` file is committed before `scripts/package-submission.sh` runs, and the script stops before the export when the commit has no `LICENSE` with text.
 
 | Code | Licence | What other people may do |
 |---|---|---|
@@ -127,7 +127,20 @@ The team chooses the licence, keeps its copyright, and gives the jam a lasting r
 | C2 | CC BY-NC-SA 4.0 | Share and change the game with the owner's name on it, for no money, under the same licence. Creative Commons advises against its licences for program code. |
 | C3 | All rights reserved (proposed) | Play the game. Every other use needs the owner's word. More rights can be given later, and given rights stay given. |
 
-Before choosing C3 the owner checks it against the jam's policies page and its form: the project's records say that the team chooses the licence and grants the jam a right to host the game, and they come from search summaries (owner to confirm).
+### What the jam's terms say
+
+| | The rule | Evidence |
+|---|---|---|
+| The earlier rule | Every uploaded game stood under the Creative Commons licence with attribution, non-commercial use and share-alike. The makers kept the game as their intellectual property, with its commercial rights. The jam kept the game in its archive, with the source of many games, and could use it for promotion. The licence could not be taken back. | Desk research, two pages read in full on 24 December 2026. Wikipedia, "Global Game Jam", as edited on 23 November 2026 (https://en.wikipedia.org/wiki/Global_Game_Jam), section "Intellectual property": the games "remain the intellectual property of their creators", and it names version 3.0. Gorm Lai, "GameJam License" (https://gormlai.github.io/blog/gamejamlicense, footer of 2023): the uploaded package is hosted by the jam under version 4.0, and "The license cannot be retracted". The two pages differ on the version, and neither names a year in which the rule ended. |
+| Since the jam of 2026 | The team chooses the licence of its game and gives the jam a perpetual right to host the submission on its platform. | Search summaries of 22 and 24 December 2026 of two pages of globalgamejam.org, its policies page and its news item "Updating the License Terms for GGJ Game Submissions". The site refuses automated requests, so no agent has read either page. Search summaries of three site pages of 2026 beside them: one tells its jammers that the earlier licence is no longer required, and two still name a Creative Commons licence. Owner to confirm. |
+
+The three options hold under the rule since the jam of 2026. Before choosing, the owner reads two things on globalgamejam.org and one on the page of the owner's site:
+
+1. The policies page: does the team choose the licence in 2027, and which right does the jam take for hosting the game?
+2. The licence field of the submission form: is it a list or a free text, and does it take "All rights reserved"?
+3. The page of the owner's site: does it name a licence for the games made there (row 13 of [`sheets/site-questions.md`](sheets/site-questions.md))?
+
+**When the form or the site fixes the Creative Commons licence,** the upload carries it, and C2 is the licence of the game in all four places, with the version that the form names. It cannot be taken back for that upload. The owner then still chooses three things: whether the source archive goes up, where the form leaves it optional; which further rights the owner gives beside it, such as MIT for the code, because the copyright stays with the owner; and what happens to every later version, which the owner may keep, continue or sell under other terms. These three follow from the copyright that stays with the makers; they are the team's inference, and the words of the form decide.
 
 ## Ready beforehand
 

@@ -1,0 +1,45 @@
+# After the pair: two short extras
+
+For the owner, on one printed page beside the session sheet ([`gates-1-to-4.md`](gates-1-to-4.md)). With the pair, both extras come after the answers for the gates are complete; with G1, the second one is done at hour 7 with the fourth person. Each one happens only when the people at the table want it. Without them the day runs as the session sheet prints it. The Simplified Chinese and Japanese lines are drafts until a fluent person has read them.
+
+**1. One round with a caller, between M and I.** The film of one more round can give two times that no source of the team holds: from a danger on the screen to the first call of a watcher, and from that call to the player's press. Card G-21 of `docs/knowledge/game-design.md` compares their sum with the seconds that the game leaves for a call. The round needs the voices on the film, so the owner decides on the morning (code R of [`REHEARSAL-2.md`](../REHEARSAL-2.md)), and each guest decides at the table.
+
+**It takes place when all of these hold.** You chose R1 this morning. Two guests came. Both said yes to A2. The lead's message with the file names a danger that a watcher can call. After line M the stopwatch shows minute 42 or less. Otherwise say I.
+
+1. Say R. One "no", or one guest who hesitates, ends it there: say I.
+2. One guest keeps a seat. You take the other seat and play without a word. The other guest stands behind the players, where the camera hears them.
+3. The camera runs with its sound for this one round. Then say I.
+
+| | English | 简体中文（草稿） | 日本語（下書き） |
+|---|---|---|---|
+| R | One last round, if you both like: one of you plays against me, and the other stands behind us and calls out what they see, to help. I would film it with your voices, to measure how fast a call arrives. I keep the film to myself and delete it when you ask. If either of you would rather not, we stop here. | 如果你们俩都愿意，再来最后一局：一位和我对战，另一位站在我们身后，看到什么就喊出来，帮帮忙。这一局我想连声音一起录下来，用来测量喊声有多快传到。录像只有我自己看，你们说要删，我就删。只要有一位不太愿意，我们就到这里。 | お二人ともよければ、最後にもう一回だけ遊びませんか。お一人は私と対戦して、もう一人は後ろに立って、見えたことを声に出して助けてあげてください。声がどのくらい早く届くかを測るために、この一回を音声つきで撮影したいと思います。映像は私だけが見て、言っていただければ消します。どちらかお一人でも気が進まなければ、ここで終わりにします。 |
+
+**At home, with the film.** Stop the film at each danger and read its clock to half a second. A round without a call is written as "no call".
+
+| Danger, as the lead's message names it | Shows on the screen at | The first call begins at | The called player presses at | The call, exact words |
+|---|---|---|---|---|
+| <br>&nbsp; | | | | |
+| <br>&nbsp; | | | | |
+| <br>&nbsp; | | | | |
+
+The three times of each danger, the two differences and the words of the call go into "Human sessions" of the game's `DESIGN.md`, with labels in the place of names. The film and its sound stay with you, under the rules of [`filming.md`](filming.md). One watcher in one round gives a first figure, and the record says so.
+
+**2. One minute at a telephone, after I.** The starter lets go of every finger when a round pauses, and a check by real touch events passes in a browser without a screen. Two people with their fingers on one telephone is the one case that no agent can try.
+
+**With whom.** With G1, the fourth person at hour 7, after the round with you: say T once. Otherwise one guest after I: say T once. After a "no", the check waits for the next person at your table.
+
+| | English | 简体中文（草稿） | 日本語（下書き） |
+|---|---|---|---|
+| T | Do you have one more minute? I would like to try one thing on my telephone with you. | 你还有一分钟吗？我想请你和我一起，在我的手机上试一样东西。 | もう一分だけ、お時間はありますか。私のスマートフォンで、一緒に一つ試していただきたいことがあります。 |
+
+**Before.** The lead's private page of the game is open on the telephone, and the telephone lies sideways. One tap on each half starts a round for two.
+
+| Step | Reading |
+|---|---|
+| The other person keeps a finger down on the left half. You tap the pause control. The other person lifts the finger. | The round stays paused: yes / no |
+| You tap the pause screen once. | The round goes on: yes / no |
+| The other person holds a finger on the right half. | Player 2 follows the finger, and player 1 does not: yes / no |
+
+Telephone and browser: ________________________ Date: ____________ Nobody had the minute: ____
+
+Send the three readings to the lead. One "no" goes to the starter workshop as a defect, with the telephone and the browser.

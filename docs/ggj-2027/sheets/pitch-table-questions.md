@@ -26,7 +26,7 @@ The 90% and the 15 seconds are the team's hypotheses. With 200 rounds, chance mo
 
 ## Eight questions
 
-One line each, written beside the pitch. Q5 also takes the small table below. Q7 comes from finding 3 of the team's desk study of showings before an audience (23 December 2026, kept outside `main`). Q8 is the team's hypothesis: a vote may come hours after the demo. Cards G-16 and G-18 of `docs/knowledge/game-design.md`, both hypotheses, hold the reasons and the sources. For Q5 the rule under the table below decides: it counts rounds won.
+One line each, written beside the pitch. Q5 also takes the small table below. Q7 comes from finding 3 of the team's desk study of showings before an audience ([`SHOWING.md`](../../jam-readiness-2026-12-23/SHOWING.md), 23 December 2026) and from cards G-20 to G-24. Q8 is the team's hypothesis: a vote may come hours after the demo. Cards G-16, G-18 and G-20 to G-24 of `docs/knowledge/game-design.md`, all hypotheses, hold the reasons and the sources. For Q5 the rule under the table below decides: it counts rounds won.
 
 | | Question | A useful answer | The pitch is in doubt when |
 |---|---|---|---|
@@ -36,7 +36,7 @@ One line each, written beside the pitch. Q5 also takes the small table below. Q7
 | Q4 | How many keys does each person hold at once? | At most two for steering and one for the action | A key has to stay down while three others are pressed |
 | Q5 | Which act beats a rival who waits (card G-16)? | The name of the act, and the seconds of the round in which it exists | Waiting wins, or the act exists in the last moments only |
 | Q6 | For how many seconds of the round does a press change nothing, in the worst case of each player (card G-18)? | The larger value of two rhythms, the presses of "Act" and 7.5 presses a second: the seconds with every short pause of the key counted, their share of the round, and the second at which the key works again | A player who is out stays out until the round ends |
-| Q7 | What do the watchers see earlier than a player, and which one word do they shout that helps or hinders the player? | The thing they see, and the word | The watchers can only cheer |
+| Q7 | What does the room notice while a player's eyes are busy elsewhere, how many seconds later is the last press that still helps, and which word, beginning with the name of that player's figure, does the room call? | The thing and its place, away from the spot that the player has to watch; the seconds; the call, such as "Red, behind you!" | The danger appears beside the player's own figure, the word is an order with one right press, or the watchers can only cheer |
 | Q8 | Which last picture could a voter draw two hours later? | One picture with the two players in it, drawn in a few lines | The last picture is a table of points, or it could belong to another game |
 
 **The table for Q5.** The game master writes the share of rounds that the row wins against the column, with at least 200 rounds for each cell; a draw counts for neither. The plans:
