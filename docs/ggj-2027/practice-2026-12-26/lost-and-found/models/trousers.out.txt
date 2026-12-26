@@ -1,0 +1,10 @@
+{"cycles":6,"daySeconds":5,"nightSeconds":7,"trousersPoints":2,"otherPoints":1,"lastNightFactor":2,"daySpeed":420,"nightSpeed":300,"lightRadius":90,"reach":60,"dropPauseSeconds":0.5,"pressPauseSeconds":0.5,"throwLength":380}
+act against act | win 45.5 | lose 45.5 | draw 9 | points 19.51 : 19.48 | seconds 72 | key off, mean of the larger value 19.01
+   hidden {"within15":90.5,"inRound":100,"perRound":7,"medianFirst":6}
+   found {"within15":99,"inRound":100,"perRound":24.5,"medianFirst":5.6}
+   thrown {"within15":40,"inRound":99,"perRound":5.9,"medianFirst":18.3}
+   turned {"within15":0,"inRound":22,"perRound":0.2,"medianFirst":72}
+act against wait | win 89 | lose 5.5 | draw 5.5 | points 20.72 : 14.62 | seconds 72 | key off, mean of the larger value 17.52
+act against never | win 100 | lose 0 | draw 0 | points 27.87 : 0 | seconds 72 | key off, mean of the larger value 18.78
+wait against wait | win 0 | lose 0 | draw 100 | points 0 : 0 | seconds 72 | key off, mean of the larger value 2.33
+act against dropAtOnce | win 83 | lose 12.5 | draw 4.5 | points 24.37 : 19.65 | seconds 72 | key off, mean of the larger value 25.55

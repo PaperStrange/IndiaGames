@@ -1,0 +1,10 @@
+{"roundSeconds":75,"openingSeconds":0.7,"bodySpeed":360,"carrySpeed":320,"headSpeed":160,"dashSpeed":1100,"dashSeconds":0.2,"dashPauseSeconds":0.9,"hitRadius":50,"touchRadius":45,"knockSpeed":750,"rollDamping":1.7,"freeRollSeconds":0.5,"stumbleSeconds":0.5,"stumbleSpeed":160,"protectSeconds":1.2,"pointsPerSecond":1}
+act against act | win 49.5 | lose 40.5 | draw 10 | points 25.63 : 25.26 | key off, mean of the larger value 16.5 | leader at 10 s before the end does not win % 22.5
+   off {"within15":100,"inRound":100,"perRound":21.9,"medianFirst":1.2}
+   carried {"within15":100,"inRound":100,"perRound":31.1,"medianFirst":2.5}
+   both {"within15":7,"inRound":18,"perRound":0.2,"medianFirst":36.5}
+   backOn {"within15":100,"inRound":100,"perRound":20.3,"medianFirst":4.8}
+act against wait | win 88.5 | lose 8 | draw 3.5 | points 31.75 : 22.87 | key off, mean of the larger value 17.7 | leader at 10 s before the end does not win % 9
+act against still | win 87.5 | lose 9.5 | draw 3 | points 39.36 : 19.38 | key off, mean of the larger value 15.05 | leader at 10 s before the end does not win % 7.5
+act against never | win 100 | lose 0 | draw 0 | points 71.97 : 0 | key off, mean of the larger value 1.62 | leader at 10 s before the end does not win % 0
+wait against wait | win 0 | lose 0 | draw 100 | points 0 : 0 | key off, mean of the larger value 0.7 | leader at 10 s before the end does not win % 0

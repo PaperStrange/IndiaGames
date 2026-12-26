@@ -1,0 +1,9 @@
+{"roundSeconds":60,"glassesSpeed":260,"flashPauseSeconds":1,"strideLength":150,"strideSeconds":0.65,"strideSpeedup":0.95,"minStrideSeconds":0.35,"footWobble":55,"footRadius":70,"shadowSeconds":0.35,"armLength":90,"patSeconds":1.1,"patRadius":65,"wearSeconds":1.5,"sneezeLength":620,"cracksToEnd":3}
+act | finds 15.91 | cracks 1.7 | ended by cracks % 24.5
+wait | finds 0.23 | cracks 0.29 | ended by cracks % 0
+chase | finds 6.6 | cracks 0.28 | ended by cracks % 0
+act against wait | win 100 | lose 0
+act against chase | win 98 | lose 1.5
+   near {"within15":93.5,"inRound":100,"perRound":11,"medianFirst":6.2}
+   crushed {"within15":24,"inRound":88.5,"perRound":1.7,"medianFirst":24.2}
+   found {"within15":100,"inRound":100,"perRound":15.9,"medianFirst":4}
