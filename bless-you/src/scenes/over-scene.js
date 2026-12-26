@@ -1,8 +1,9 @@
 import * as Phaser from 'phaser';
-import { addGameName, addGround, addPlayerMark, addText, SIZES } from '../art.js';
+import { addGameName, addGround, addPlayerMark, addText, fitWidth, SIZES } from '../art.js';
 import { MODE_LABEL_KEYS } from '../modes.js';
 import { addMuteControl, addVolumeKeys, onKeyPress, onTap } from '../controls.js';
 import { happen } from '../feel.js';
+import { addResultFigure } from '../figure.js';
 import { t } from '../i18n.js';
 import { PLAYER_NAME_KEYS } from '../locales.js';
 import { prefersReducedMotion } from '../motion.js';
@@ -10,6 +11,10 @@ import { TUNING } from '../tuning.js';
 
 const WAIT_DOT_COUNT = 3;
 const WAIT_DOT_SPACING = 44;
+// 两个玩家在结算画面上的位置，玩家 1 在左边
+const RESULT_PLACES = [{ x: 160, y: 560 }, { x: 1120, y: 560 }];
+// 两个图形之间的文字的最大宽度：躺下的图形从中心向外延伸，文字与它相隔至少 24，左边还容得下胜者的帽子
+const VERDICT_WIDTH = 640;
 
 // 结算画面，最上面是游戏的名称。result 由 play scene 传入，形状见 rules.js 的 roundResult，再加上每个玩家的输入方式 inputs：
 // { reason, mode, players: [{ germs, sneezes, fullSneezes, fullHits }], winner, inputs }
@@ -34,7 +39,12 @@ export class OverScene extends Phaser.Scene {
       lineText.setX(width / 2 + 24);
       addPlayerMark(this, lineText.getLeftCenter().x - 28, lineText.y, index);
     });
-    addLine(0.65, this.describeVerdict(result), 40, 'gain');
+    const verdict = fitWidth(addLine(0.65, this.describeVerdict(result), 40, 'gain'), 40, VERDICT_WIDTH);
+    if (result.winner !== null) addPlayerMark(this, verdict.getLeftCenter().x - 28, verdict.y, result.winner);
+    result.players.forEach(({ germs }, index) => {
+      const pose = result.winner === null ? 'draw' : result.winner === index ? 'winner' : 'loser';
+      addResultFigure(this, index, { ...RESULT_PLACES[index], germs, pose });
+    });
     // 停留时间里，开始下一局的提示还没有出现，它的位置上是一排圆点
     this.againText = addLine(0.84, t('again'), 32).setVisible(false);
     this.waitDots = Array.from({ length: WAIT_DOT_COUNT }, (unused, index) =>

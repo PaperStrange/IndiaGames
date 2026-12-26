@@ -18,18 +18,57 @@ const FULL_SCALE = 1.75;
 // 帽子戴得比头顶低一点
 const HAT_OVERLAP = 6;
 // germ 在身体上从中心向外排列，第 n 个离中心 GERM_SPACING × √n
-const GERM_SPACING = 5.4;
+// 第 16 个起露出身体的边缘
+const GERM_SPACING = 6.2;
 const GERM_TURN = 2.4;
 const LYING_ANGLE = Math.PI / 2;
 // 保护的圆环每秒明暗 SHIELD_BLINKS 次
 const SHIELD_BLINKS = 2.5;
-const SHIELD_DIM_ALPHA = 0.45;
+const SHIELD_DIM_ALPHA = 0.55;
 
 const headScale = ({ breathSeconds }) => {
   if (breathSeconds === null) return 1;
   const share = Math.min(1, breathSeconds / TUNING.breath.fullSeconds);
   return BREATH_START_SCALE + (FULL_SCALE - BREATH_START_SCALE) * share;
 };
+
+// 脸开始变紫之后分成相等的几步，第一步在开始变紫的那一刻。加上的小数是浮点计算的误差
+const headStage = (breathSeconds) => {
+  const share = purpleShare(breathSeconds, TUNING);
+  const stepCount = HEAD_STAGE_COUNT - 1;
+  return share === 0 ? 0 : Math.min(stepCount, Math.floor(share * stepCount + 1e-6) + 1);
+};
+
+// 第 position 个 germ 离身体中心的偏移
+const germOffset = (position) => {
+  const distance = GERM_SPACING * Math.sqrt(position + 0.5);
+  return { x: Math.cos(position * GERM_TURN) * distance, y: BODY_Y + Math.sin(position * GERM_TURN) * distance };
+};
+
+// 结算画面上静止的图形：粉色的脸、平时的帽子与 germs 个 germ，大小是一局里的 RESULT_SCALE 倍。
+// 玩家 1 朝右，玩家 2 朝左。pose 是 'winner'、'loser' 或 'draw'，只有 'loser' 躺下，头朝画面的外侧
+const RESULT_SCALE = 1.6;
+export function addResultFigure(scene, index, { x, y, germs, pose }) {
+  const facing = index === 0 ? 0 : Math.PI;
+  const headY = NECK_Y - HEAD_RADIUS;
+  const noseDistance = HEAD_RADIUS - 6;
+  const { width, height, centre } = PLAYER_FIGURE;
+  const parts = [
+    scene.add.image(0, BODY_Y, 'body'),
+    ...Array.from({ length: germs }, (unused, position) => {
+      const offset = germOffset(position);
+      return scene.add.image(offset.x, offset.y, 'germ');
+    }),
+    scene.add.image(0, headY, headTexture(0)),
+    scene.add.image(Math.cos(facing) * noseDistance, headY, 'nose').setOrigin(0, 0.5).setRotation(facing),
+    scene.add.image(0, headY - HEAD_RADIUS + HAT_OVERLAP, HAT_LOOKS[index].normal).setOrigin(centre.x / width, centre.y / height),
+  ];
+  const lyingAngle = index === 0 ? -LYING_ANGLE : LYING_ANGLE;
+  return scene.add
+    .container(x, y, parts)
+    .setScale(RESULT_SCALE)
+    .setRotation(pose === 'loser' ? lyingAngle : 0);
+}
 
 export function createFigure(scene, index) {
   // 一个图形的各部分按 order 从下到上排列，玩家 2 的整个图形画在玩家 1 的上面
@@ -70,8 +109,7 @@ export function createFigure(scene, index) {
     const full = isFull(player, TUNING);
     const scale = headScale(player) * headMotion.joltScale;
     const headY = NECK_Y - HEAD_RADIUS * scale;
-    const stage = Math.round(purpleShare(breathSeconds, TUNING) * (HEAD_STAGE_COUNT - 1));
-    setTexture(head, full ? 'head-full' : headTexture(stage));
+    setTexture(head, full ? 'head-full' : headTexture(headStage(breathSeconds)));
     place(head, 0, headY).setScale(scale);
     // 鼻子指向喷嚏的方向；翻倒的时候方向也不改变
     const noseDistance = HEAD_RADIUS * scale - 6;
@@ -86,8 +124,8 @@ export function createFigure(scene, index) {
     place(body, 0, BODY_Y);
     showGerms(player.germs);
     germs.forEach((germ, position) => {
-      const distance = GERM_SPACING * Math.sqrt(position + 0.5);
-      place(germ, Math.cos(position * GERM_TURN) * distance, BODY_Y + Math.sin(position * GERM_TURN) * distance);
+      const offset = germOffset(position);
+      place(germ, offset.x, offset.y);
     });
 
     const isBright = reducedMotion || Math.floor(safeSecondsLeft * SHIELD_BLINKS * 2) % 2 === 0;
