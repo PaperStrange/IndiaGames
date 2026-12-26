@@ -113,7 +113,7 @@ export const stepToResult = ({ stepUntil }, label = 'a round without input') =>
   stepUntil(`${label}: the result screen shows`, LONGEST_ROUND_SECONDS, () => window.game.scene.isActive('over'));
 
 // bot 的决定要按住的方向键
-const directionKeys = (keys, { x }) => (x === 0 ? [] : [x > 0 ? keys.right : keys.left]);
+export const directionKeys = (keys, { x }) => (x === 0 ? [] : [x > 0 ? keys.right : keys.left]);
 
 // mode 的一局正在进行：每个玩家由自己的 bot 操作，直到这一局结束。返回每个玩家按动作键的次数。同一个 seed 每次都得到同样的一局
 export async function playToEnd(page, step, { mode = CHECKED_MODE, stepsPerDecision = STEPS_PER_DECISION, seed = 1 } = {}) {

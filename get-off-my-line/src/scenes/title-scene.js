@@ -35,7 +35,7 @@ export class TitleScene extends Phaser.Scene {
     addGround(this, 'title');
     addGameName(this, width / 2, height * 0.17, 120, 'title');
     // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么
-    if (!__SESSION_BUILD__) addText(this, width / 2, height * 0.31, t('tagline'), 32).setOrigin(0.5);
+    if (!__SESSION_BUILD__) addText(this, width / 2, height * 0.32, t('tagline'), 32).setOrigin(0.5);
     const addSmallText = (x, y, content) => addText(this, x, y, content, SIZES.smallestText, 'quiet').setOrigin(0.5).setAlign('center');
     addSmallText(width - 24, height - 24, `v${__GAME_VERSION__}`).setOrigin(1, 1);
 
@@ -46,17 +46,17 @@ export class TitleScene extends Phaser.Scene {
     this.heldCodes = trackHeldCodes(this);
 
     // 每个玩家的标记、动作键与操作说明在自己那一侧，共用的按键在下面一行
-    const startText = addText(this, width / 2, height * 0.605, t('startDuo'), 32).setOrigin(0.5);
+    const startText = addText(this, width / 2, height * 0.597, t('startDuo'), 32).setOrigin(0.5);
     const labelKeys = controlLabelKeys(['keys', 'keys']);
     // seatButtons[index] 显示玩家 index 要按的键，按下之后显示他已经准备好
     this.seatButtons = [t('controlsPlayerOne'), t('controlsPlayerTwo')].map((controls, index) => {
       const x = width * (0.25 + index * 0.5);
-      const button = addButton(this, x, height * 0.695, t('seatPress', { key: t(labelKeys[index].hop) }), 34).setOrigin(0.5);
+      const button = addButton(this, x, height * 0.698, t('seatPress', { key: t(labelKeys[index].hop) }), 34).setOrigin(0.5);
       addPlayerMark(this, button.getLeftCenter().x - SEAT_MARK_GAP, button.y, index);
-      addSmallText(x, height * 0.82, controls);
+      addSmallText(x, height * 0.826, controls);
       return button;
     });
-    addSmallText(width / 2, height * 0.925, t('controlsShared'));
+    addSmallText(width / 2, height * 0.931, t('controlsShared'));
     // 这行文字用闪烁来提示玩家可以开始；玩家要求减少动态效果时，它保持静止
     if (!prefersReducedMotion()) {
       this.tweens.add({ targets: startText, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });

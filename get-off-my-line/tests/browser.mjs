@@ -8,22 +8,17 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { LESSONS } from '../src/lessons.js';
-import { LOCALE_NAMES, LOCALES, resources } from '../src/locales.js';
+import { LOCALE_NAMES, LOCALES, PLAYER_NAME_KEYS, resources } from '../src/locales.js';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
 import {
   ACT,
   ACT_KEY_NAMES,
   ACTS,
-  COLLECTING_BOT,
-  describeTally,
-  GOAL,
-  goalCount,
-  goalsOf,
+  BUMP_TEXTURES,
+  createBots,
   LESSON_CONTROLS,
   LONGEST_ROUND_SECONDS,
-  LOSING_BOT,
-  OPENING_SECONDS,
   PLAYER_KEYS,
   PLAYER_TEXTURES,
   readResult,
@@ -49,21 +44,14 @@ const STALL_MILLISECONDS = 120000;
 const RESULT_HOLD_MILLISECONDS = TUNING.input.resultHoldSeconds * 1000;
 const passed = (label) => console.log(`ok   ${label}`);
 
-// 检查跟随 src/modes.js 的 OFFERED_MODES：第一个 mode 是默认值，没有选择的检查只在提供两个以上 mode 时运行，
-// 只为某个 mode 写的检查只在这个 mode 被提供时运行。其他检查都在默认 mode 里进行，操作的对象是玩家 1
+// 这个游戏只提供一个 mode，两个玩家。没有写明玩家的检查，操作的对象是玩家 1
 const DEFAULT_MODE = OFFERED_MODES[0];
-const MODE_CHOICE_OFFERED = OFFERED_MODES.length > 1;
-const DEFAULT_IS_SOLO = MODE_PLAYER_COUNTS[DEFAULT_MODE] === 1;
-// 标题画面的触摸目标：每个 mode 按钮（只在有选择时出现）、语言控件与静音控件
-const TITLE_TARGET_COUNT = (MODE_CHOICE_OFFERED ? OFFERED_MODES.length : 0) + 2;
-// 玩家 1 的 pointer 区域：一个玩家时是整个 world，两个玩家时是左半边
-const PLAYER_ONE_AREA = { left: 0, right: DEFAULT_IS_SOLO ? WORLD.width : WORLD.width / 2 };
+// 标题画面的触摸目标：语言控件与静音控件
+const TITLE_TARGET_COUNT = 2;
+// 玩家 1 的 pointer 区域是左半边
+const PLAYER_ONE_AREA = { left: 0, right: WORLD.width / 2 };
 const POINTER_EDGE_MARGIN = 20;
-// 右上角暂停与静音控件的 hit area 合在一起的左边缘与下边缘，留出几个 world 像素的余量（见 src/controls.js 的 CONTROL_POSITIONS）
-const CORNER_CONTROLS_LEFT_X = 1080;
-const CORNER_CONTROLS_BOTTOM_Y = 100;
-const DUO_OFFERED = OFFERED_MODES.includes('duo');
-// 默认 mode 里玩家 1 的按键，以及两个玩家时每个玩家的按键与动作键
+// 玩家 1 的按键，以及每个玩家的按键与动作键
 const PLAYER_ONE_KEYS = PLAYER_KEYS[DEFAULT_MODE][0];
 const DUO_KEYS = PLAYER_KEYS.duo;
 const DUO_ACT_KEYS = DUO_KEYS.map((keys) => keys.act);
@@ -77,11 +65,6 @@ function pointerBeside(x, distance) {
   const fits = (side) => x + side * distance >= low && x + side * distance <= high;
   const side = fits(preferred) || !fits(-preferred) ? preferred : -preferred;
   return { x: Math.min(high, Math.max(low, x + side * distance)), side };
-}
-
-// 在标题画面用数字键选择 mode；只提供一种 mode 时不需要选择
-async function chooseModeByKey(page, mode) {
-  if (MODE_CHOICE_OFFERED) await page.keyboard.press(`Digit${OFFERED_MODES.indexOf(mode) + 1}`);
 }
 
 // 开始一局：每个玩家各按一次自己的动作键
@@ -220,17 +203,16 @@ const waitForActCount = (target, count, playerIndex = 0) =>
     [count, playerIndex],
   );
 
-// 上一次动作已经结束，动作键现在有作用：一局刚刚开始的那段时间与冷却时间都已经过去
+// 动作键现在有作用：一局刚刚开始的那段时间与冷却时间都已经过去
 const waitForActReady = (target, playerIndex = 0) =>
-  waitForGame(
-    target,
-    `player ${playerIndex + 1} can ${ACT} again`,
-    (index) => {
-      const player = window.describeRound().players[index];
-      return !player.isActing && player.canAct;
-    },
-    playerIndex,
-  );
+  waitForGame(target, `player ${playerIndex + 1} can ${ACT} again`, (index) => window.describeRound().players[index].canAct, playerIndex);
+
+// 绳子上没有 bump，两只猫都站着而且能够跳起：接下来的检查不会被一个 bump 打断
+const waitForCalm = (target) =>
+  waitForGame(target, 'no bump runs and both cats stand on the line', () => {
+    const { players, bumps } = window.describeRound();
+    return bumps.length === 0 && players.every(({ place, canAct }) => place === 'line' && canAct);
+  });
 
 // 按住方向键、手指或鼠标按钮之后，等到玩家从 startX 出发移动了超过 SMALLEST_TRAVEL。side 是 1（向右）或 -1（向左）
 const SMALLEST_TRAVEL = 40;
@@ -269,11 +251,6 @@ const toPagePoint = (canvasBox, worldX, worldY) => ({
   x: canvasBox.x + (worldX / WORLD.width) * canvasBox.width,
   y: canvasBox.y + (worldY / WORLD.height) * canvasBox.height,
 });
-
-const nearest = (origin, objects) =>
-  objects
-    .map((object) => ({ ...object, distance: Math.hypot(object.x - origin.x, object.y - origin.y) }))
-    .sort((first, second) => first.distance - second.distance)[0];
 
 // 通过 CDP 发送真实的触摸事件。触摸点用 world 坐标给出：{ x, y, id }。
 // 游戏嵌入 frame 时，canvasOwner 是那个 frame
@@ -321,17 +298,17 @@ async function checkLiftKeepsPause(page, { fingers }, heldFinger) {
 
 const fillText = (text, values) => text.replace(/\{\{(\w+)\}\}/g, (match, name) => String(values[name]));
 
-// 玩家 index 此刻应该看到的教学：他还没有做到的第一项；全部做到或者出局之后没有文字，返回 null
-function expectedLesson(locale, input, playerCount, index, { isIn, learned }) {
+// 玩家 index 此刻应该看到的教学：他还没有做到的第一项；全部做到之后没有文字，返回 null
+function expectedLesson(locale, input, playerCount, index, { learned }) {
   const lesson = LESSONS.find(({ id }) => !learned.includes(id));
-  if (!isIn || lesson === undefined) return null;
+  if (lesson === undefined) return null;
   const texts = resources[locale].translation;
   const controls = input === 'touch' ? LESSON_CONTROLS.touch : LESSON_CONTROLS.keys[playerCount][index];
   return fillText(texts[lesson.textKey], { control: texts[controls[lesson.control]] });
 }
 
 // 从现在起逐帧观察教学，直到这一局结束。window.lessonRecording 里每一项是一次变化之后的样子：
-// 每个玩家的 { isIn, lives, gainCount, learned, text, left, right }，text 为 null 表示没有显示
+// 每个玩家的 { learned, text, left, right }，text 为 null 表示没有显示
 const startLessonRecording = (target) =>
   target.evaluate(() => {
     const scene = window.game.scene.getScene('play');
@@ -340,7 +317,7 @@ const startLessonRecording = (target) =>
     let last = '';
     const record = () => {
       if (!window.game.scene.isActive('play')) return;
-      const players = window.describeRound().players.map(({ isIn, lives, gainCount, learned, lesson }) => ({ isIn, lives, gainCount, learned, ...lesson }));
+      const players = window.describeRound().players.map(({ learned, lesson }) => ({ learned, ...lesson }));
       const now = JSON.stringify(players);
       if (now !== last) recording.push(players);
       last = now;
@@ -358,8 +335,7 @@ function assertLessons(recording, label, locale, input) {
   for (const players of recording) {
     players.forEach((player, index) => {
       const expected = expectedLesson(locale, input, players.length, index, player);
-      const { learned, lives } = player;
-      assert.equal(player.text, expected, `${label}: the lesson of player ${index + 1} who has learned "${learned.join(', ')}" and has ${lives} lives`);
+      assert.equal(player.text, expected, `${label}: the lesson of player ${index + 1} who has learned "${player.learned.join(', ')}"`);
       if (expected === null) return;
       const sideWidth = WORLD.width / players.length;
       assert.ok(
@@ -514,10 +490,6 @@ async function checkLayout(context, sizeLabel, locale, mode) {
     return layout;
   };
 
-  if (MODE_CHOICE_OFFERED) {
-    const button = await readModeButtonCenter(sizePage, mode);
-    await touch.tap(button.x, button.y);
-  }
   assert.equal(await readTitleMode(sizePage), mode);
   // 标题画面的触摸目标见 TITLE_TARGET_COUNT，play scene 的是暂停控件与静音控件，暂停与结算画面的是静音控件
   await measure('title', 'title', TITLE_TARGET_COUNT);
@@ -526,9 +498,9 @@ async function checkLayout(context, sizeLabel, locale, mode) {
   await startLessonRecording(sizePage);
   await measure('play', 'play', 2);
 
-  // 用手指带玩家 1 得到一个 GOAL，他的教学换成下一项之后再测量一次
-  await scoreByFinger(sizePage, touch, `${sizeLabel} ${locale} ${mode}`);
-  await measure('play', `play after the first ${GOAL}`, 2);
+  // 用手指带玩家 1 走一小段路，他的教学换成下一项之后再测量一次
+  await walkByFinger(sizePage, touch);
+  await measure('play', 'play after the first walk', 2);
 
   const pauseCenter = await readControlCenter(sizePage, 'play', 'pauseControl');
   await touch.tap(pauseCenter.x, pauseCenter.y);
@@ -541,7 +513,10 @@ async function checkLayout(context, sizeLabel, locale, mode) {
   await stepToRoundEnd(sizePage, `${sizeLabel} ${locale} ${mode}`);
   const lessonRecording = await readLessonRecording(sizePage);
   assertLessons(lessonRecording, `${sizeLabel} ${locale} ${mode}`, locale, 'touch');
-  assert.ok(lessonRecording.some(([first]) => first.gainCount > 0 && first.text !== null), `${sizeLabel} ${locale} ${mode}: player 1 sees the lesson after the first ${GOAL}`);
+  assert.ok(
+    lessonRecording.some(([first]) => first.learned.includes('walk') && first.text !== null),
+    `${sizeLabel} ${locale} ${mode}: player 1 sees the lesson after the first walk`,
+  );
   await measure('over', 'result', 1);
   await waitForAgainPrompt(sizePage);
   const promptLayout = await measure('over', 'result with the prompt', 1);
@@ -553,33 +528,19 @@ async function checkLayout(context, sizeLabel, locale, mode) {
   return `at ${sizeLabel} in ${locale} with mode ${mode}, every screen inside the viewport, each lesson on its player's side, the game named on the result screen: ${describeSizes(layouts)}`;
 }
 
-// 右上角的暂停与静音控件会接住按在它们上面的 pointer
-const isUnderCornerControls = ({ x, y }) => x >= CORNER_CONTROLS_LEFT_X && y <= CORNER_CONTROLS_BOTTOM_Y;
-
-// 按住一根手指，跟着玩家 1 那一侧最近的 GOAL 移动，直到玩家 1 得到一个，得分的数字也已经消失。
+// 在左半边的右边缘按住一根手指，直到玩家 1 朝它走过了教学要求的一小段路。
 // 抬起之前按住的时间超过 tap 的上限，所以抬起时玩家 1 没有动作
-async function scoreByFinger(target, touch, label) {
-  const checkClock = followRoundClock(label);
-  const area = WORLD.width / (await readRound(target)).players.length;
-  const inReach = (point) => point.x < area && !isUnderCornerControls(point);
-  const pressedAt = Date.now();
-  let type = 'touchStart';
-  for (let round = await readRound(target); round.players[0].gainCount === 0; round = await readRound(target)) {
-    checkClock(round);
-    const goal = nearest(round.players[0], goalsOf(round).filter(inReach)) ?? round.players[0];
-    await touch.fingers(type, [{ x: goal.x, y: goal.y, id: 1 }]);
-    type = 'touchMove';
-    await target.waitForTimeout(50);
-  }
-  await target.waitForTimeout(Math.max(0, pressedAt + TUNING.input.tapMilliseconds + 100 - Date.now()));
+async function walkByFinger(target, touch) {
+  await touch.fingers('touchStart', [{ x: PLAYER_ONE_AREA.right - POINTER_EDGE_MARGIN, y: WORLD.height / 2, id: 1 }]);
+  await waitForGame(target, 'player 1 walks toward the finger', () => window.describeRound().players[0].learned.includes('walk'));
+  await target.waitForTimeout(TUNING.input.tapMilliseconds + 100);
   await touch.fingers('touchEnd', []);
-  await waitForGame(target, `${label}: the number of the score is gone`, () => window.describeEffects().effects.every(({ kind }) => kind !== 'gain text'));
 }
 
 // 在页面里安装逐帧记录 play scene 效果的记录器，安装完成之后返回。
-// 记录从玩家 playerIndex 的 counter（describeRound 的 'actCount' 或 'gainCount'）增加的那一帧开始，持续 milliseconds 毫秒；
+// 记录从玩家 playerIndex 的 counter（describeRound 的 'actCount' 或 'score'）增加的那一帧开始，持续 milliseconds 毫秒；
 // 调用方随后触发事件，再用 finishEffectRecording 取回记录。
-// 每一帧记下存活的粒子数、运行中的 tween 数、这个玩家的缩放与 texture，以及 describeEffects 的每个效果的位置
+// 每一帧记下存活的粒子数、运行中的 tween 数、这个玩家的 texture，以及 describeEffects 的每个效果的位置
 const startEffectRecording = (target, counter, milliseconds, playerIndex = 0) =>
   target.evaluate(
     ([counterName, duration, index, frameLimit]) => {
@@ -601,7 +562,6 @@ const startEffectRecording = (target, counter, milliseconds, playerIndex = 0) =>
             frames.push({
               particleCount,
               tweens: scene.tweens.getTweens().length,
-              playerScale: player.scale,
               playerTexture: player.texture,
               effects: effects.map(({ object, kind }) => ({
                 id: ids.get(object),
@@ -664,77 +624,83 @@ const startRefusalRecording = (target, playerIndex) =>
 
 const finishRefusalRecording = (target) => target.evaluate(() => window.refusalRecording);
 
-// physics 在 update 之后移动玩家，标记晚一帧跟上。最长的一帧计 200 毫秒，玩家在这段时间里最多移动这么远
-const REFUSAL_LAG_WORLD_PIXELS = TUNING.player.maxSpeed * 0.2 + 10;
+const waitForTexture = (target, label, playerIndex, texture) =>
+  waitForGame(
+    target,
+    `${label}: the player shows ${texture}`,
+    ([index, expected]) => window.describeRound().players[index].texture === expected,
+    [playerIndex, texture],
+  );
 
-// 玩家 playerIndex 用动作键连续动作两次：第二次在冷却中，它不增加动作次数，玩家显示冷却中的 texture 与被拒绝的标记，
-// 冷却结束之后恢复平时的 texture。返回标记显示期间的逐帧记录
+// 玩家 playerIndex 用动作键连续动作两次：第二次的时候猫还在空中，它不增加动作次数，玩家显示被拒绝的标记。
+// 落地之后玩家显示动作键还没有作用时的 texture，然后恢复平时的 texture。返回标记显示期间的逐帧记录
 async function assertRefusedAct(page, key, playerIndex, label) {
   const textures = PLAYER_TEXTURES[playerIndex];
-  await waitForActReady(page, playerIndex);
+  await waitForCalm(page);
   const before = await readRound(page);
   const actCount = before.players[playerIndex].actCount + 1;
   await startRefusalRecording(page, playerIndex);
   await page.keyboard.press(key);
   await waitForActCount(page, actCount, playerIndex);
-  await waitForGame(page, `${label}: the ${ACT} ends`, (index) => !window.describeRound().players[index].isActing, playerIndex);
   await page.keyboard.press(key);
+  await waitForTexture(page, label, playerIndex, textures.cooling);
   const frames = await finishRefusalRecording(page);
   assert.equal((await readRound(page)).players[playerIndex].actCount, actCount, `${label}: the second press does not ${ACT}`);
-  assert.ok(frames.some((frame) => frame.playerTexture === textures.cooling), `${label}: the player shows the cooldown`);
-  assert.ok(frames.every((frame) => frame.distance < REFUSAL_LAG_WORLD_PIXELS), `${label}: the mark stays on the player`);
-  await waitForActReady(page, playerIndex);
-  await waitForGame(
-    page,
-    `${label}: the player shows ${textures.usual} after the cooldown`,
-    ([index, texture]) => window.describeRound().players[index].texture === texture,
-    [playerIndex, textures.usual],
-  );
+  assert.ok(frames.every((frame) => frame.distance === 0), `${label}: the mark stays on the player`);
+  await waitForTexture(page, label, playerIndex, textures.usual);
   return frames;
 }
 
-// 从现在起记录 play scene 里有玩家出局的每一帧，用 readOutRecording 取回记录。
-// 一帧是按玩家编号排列的数组，每一项是 describeRound 里这个玩家的 { isIn, lives, actCount, hudAlphas, heartCount } 与 refusalShows
-const startOutRecording = (target) =>
+// 从现在起在一局的每一步之后记录绳子上的画面，用 readStageRecording 取回记录。每一项是 { players, bumps }，形状见 game.mjs 的 describeRound
+const startStageRecording = (target) =>
   target.evaluate(() => {
-    const frames = [];
-    window.outRecording = frames;
+    const recording = [];
+    window.stageRecording = recording;
     window.game.events.on('poststep', () => {
       if (!window.game.scene.isActive('play')) return;
-      const { players } = window.describeRound();
-      if (players.every((player) => player.isIn)) return;
-      frames.push(
-        players.map(({ isIn, lives, actCount, hudAlphas, heartCount, refusal }) => ({ isIn, lives, actCount, hudAlphas, heartCount, refusalShows: refusal.shows })),
-      );
+      const { players, bumps } = window.describeRound();
+      recording.push({
+        players: players.map(({ position, place, safeSecondsLeft, showsShield, showsBumpOut }) => ({ position, place, safeSecondsLeft, showsShield, showsBumpOut })),
+        bumps,
+      });
     });
   });
 
-const readOutRecording = (target) => target.evaluate(() => window.outRecording);
+const readStageRecording = (target) => target.evaluate(() => window.stageRecording);
 
-// 从一个玩家出局的那一帧起，他那一侧一直是暗的，没有生命值图标，每一帧都相同；他的动作键没有作用，也没有标记。
-// 还在场上的玩家那一侧保持明亮
-function assertOutSign(frames, label) {
-  assert.ok(frames.length > 0, `${label}: a player is out while the round is watched`);
-  const firstOut = new Map();
-  for (const frame of frames) {
-    for (const [index, side] of frame.entries()) {
-      const name = `${label}, player ${index + 1}`;
-      assert.equal(side.heartCount, side.lives, `${name}: one heart for each life`);
-      if (side.isIn) {
-        assert.ok(side.hudAlphas.every((alpha) => alpha === 1), `${name}: the side of a player who is in stays bright (${side.hudAlphas})`);
-        continue;
-      }
-      if (!firstOut.has(index)) firstOut.set(index, side);
-      assert.ok(side.hudAlphas.every((alpha) => alpha < 0.5), `${name}: the side of a player who is out is dim (${side.hudAlphas})`);
-      assert.deepEqual(side, firstOut.get(index), `${name}: the sign of a player who is out stands still, and the ${ACT} key changes nothing`);
-      assert.equal(side.refusalShows, false, `${name}: a press of a player who is out shows no mark`);
+// 计算的位置与距离的误差
+const SMALLEST_DISTANCE = 1e-6;
+
+// 每一步之后画面都符合规则：两只猫之间的距离至少是 cat.gap；bump 一直是送出它的玩家的颜色与标记，折返之后也是，它的箭头指向它跑的方向；
+// 保护的圆环只在保护期间显示；自己的 bump 还在绳子上的时候，猫旁边有标记
+function assertStage(recording, label) {
+  const { cat } = TUNING;
+  for (const { players, bumps } of recording) {
+    const gap = players[1].position - players[0].position;
+    assert.ok(gap >= cat.gap - SMALLEST_DISTANCE, `${label}: the cats keep ${cat.gap} between them (${gap})`);
+    for (const { owner, direction, texture, isFlipped } of bumps) {
+      assert.equal(texture, BUMP_TEXTURES[owner], `${label}: a bump shows the player who sent it`);
+      assert.equal(isFlipped, direction === -1, `${label}: a bump points where it runs`);
+    }
+    for (const [index, player] of players.entries()) {
+      assert.equal(player.showsShield, player.safeSecondsLeft > 0, `${label}: the ring shows the protection of player ${index + 1}`);
+      assert.equal(player.showsBumpOut, bumps.some(({ owner }) => owner === index), `${label}: a sign shows that the bump of player ${index + 1} is still on the line`);
     }
   }
+  const count = (condition) => recording.filter(condition).length;
+  const seen = {
+    turnedBumps: count(({ bumps }) => bumps.some(({ hasTurned }) => hasTurned)),
+    rings: count(({ players }) => players.some(({ showsShield }) => showsShield)),
+    hanging: count(({ players }) => players.some(({ place }) => place === 'hang')),
+    closest: count(({ players }) => players[1].position - players[0].position < cat.gap + 1),
+  };
+  for (const [name, steps] of Object.entries(seen)) assert.ok(steps > 0, `${label}: the recording holds steps with ${name}`);
+  return seen;
 }
 
-// 从现在起记录一局里每一段新出现的得分与失去生命的文字，用 readWordsRecording 取回记录。每一项是 { words, covered, isInside, isBelow }：
-// covered 是文字出现的时候它的底板盖住它的玩家的图形的高度，world 像素；isInside 表示它从出现到消失都完整地在画面里；
-// isBelow 表示它出现在图形的下方。事件发生的那一刻，玩家的图形还在上一步的位置上，所以与上一步的图形比较
+// 从现在起记录一局里每一段新出现的得分的文字，用 readWordsRecording 取回记录。每一项是 { words, covered, isInside, isBelow }：
+// covered 是文字出现的时候它的底板盖住得分的玩家的图形的高度，world 像素；isInside 表示它从出现到消失都完整地在画面里；
+// isBelow 表示它出现在图形的下方
 const startWordsRecording = (target) =>
   target.evaluate(() => {
     const recording = [];
@@ -745,14 +711,14 @@ const startWordsRecording = (target) =>
       if (!window.game.scene.isActive('play')) return;
       const { width, height } = window.game.canvas;
       const figures = window.listFigures().players;
-      const now = window.describeRound().players.map(({ score, lives }, index) => ({ score, lives, box: figures[index]?.getBounds() ?? null }));
+      const now = window.describeRound().players.map(({ score }, index) => ({ score, box: figures[index].getBounds() }));
       for (const { object, kind } of window.describeEffects().effects) {
-        if (!kind.endsWith('text')) continue;
-        const { left, top, right, bottom, centerY } = object.getBounds();
+        if (kind !== 'gain text') continue;
+        const { left, top, right, bottom, centerX, centerY } = object.getBounds();
         if (!records.has(object)) {
-          const isOwner = (player, index) => (kind === 'gain text' ? now[index].score > player.score : now[index].lives < player.lives);
           const coveredHeight = ({ box }) => Math.max(0, Math.min(bottom, box.bottom) - Math.max(top, box.top));
-          const [owner] = before.filter(isOwner).sort((one, other) => coveredHeight(one) - coveredHeight(other));
+          const distanceTo = ({ box }) => Math.abs(box.centerX - centerX);
+          const [owner] = now.filter(({ score }, index) => score > before[index].score).sort((one, other) => distanceTo(one) - distanceTo(other));
           const record = { words: object.text, covered: coveredHeight(owner), isInside: true, isBelow: centerY > owner.box.centerY };
           records.set(object, record);
           recording.push(record);
@@ -817,13 +783,6 @@ async function holdKeysAndRecord(page, target, keys, milliseconds) {
   return finishMotionRecording(target);
 }
 
-// 标题画面上 mode 按钮中心的 world 坐标
-const readModeButtonCenter = (target, mode) =>
-  target.evaluate((key) => {
-    const center = window.game.scene.getScene('title').modeButtons[key].getCenter();
-    return { x: center.x, y: center.y };
-  }, mode);
-
 const readTitleMode = (target) => target.evaluate(() => window.game.scene.getScene('title').mode);
 
 // 结算画面上的全部文字
@@ -835,8 +794,7 @@ const readOverTexts = (target) =>
 // 两个玩家各自的动作键：按下一个玩家的键，只有这个玩家动作
 async function assertOwnActKeys(page, target, label) {
   for (const [index, key] of DUO_ACT_KEYS.entries()) {
-    await waitForActReady(target, 0);
-    await waitForActReady(target, 1);
+    await waitForCalm(target);
     const before = await readRound(target);
     await page.keyboard.press(key);
     await waitForActCount(target, before.players[index].actCount + 1, index);
@@ -846,52 +804,44 @@ async function assertOwnActKeys(page, target, label) {
   }
 }
 
-// 玩家 1 用自己的键得到第一个 GOAL，玩家 2 不动：玩家 1 的教学换成下一项，玩家 2 的教学留在原处
+// 玩家 1 用自己的键走一小段路，玩家 2 不动：玩家 1 的教学换成下一项，玩家 2 的教学留在原处
 async function assertOneLessonEnds(page, locale) {
-  const hold = createKeyHolder(page);
-  const label = `the first ${GOAL} of player 1`;
-  const checkClock = followRoundClock(label);
-  for (let round = await readRound(page); round.players[0].gainCount === 0; round = await readRound(page)) {
-    checkClock(round);
-    await hold(new Set(directionKeys(DUO_KEYS[0], COLLECTING_BOT(round, 0))));
-    await page.waitForTimeout(50);
-  }
-  await hold(new Set());
+  const label = 'the first walk of player 1';
+  await page.keyboard.down(DUO_KEYS[0].right);
+  await waitForGame(page, label, () => window.describeRound().players[0].learned.includes('walk'));
+  await page.keyboard.up(DUO_KEYS[0].right);
   const recording = await readLessonRecording(page);
   assertLessons(recording, label, locale, 'keys');
   const [before, after] = [recording[0], recording.at(-1)];
   assert.notEqual(after[0].text, before[0].text, `${label} ends the first lesson of player 1`);
-  assert.equal(after[1].gainCount, 0, `player 2 has no ${GOAL}`);
   assert.deepEqual(after[1], before[1], `${label} leaves the lesson of player 2 in place`);
   passed(`with real keys, ${label} turns "${before[0].text}" into "${after[0].text}", and player 2 still reads "${after[1].text}"`);
 }
 
-// 两个玩家在同一时刻动作。actTogether 让两个玩家同时动作一次；每一次之后两个玩家的动作次数都加一，
-// 并且游戏继续产生新的帧、这一局的时钟继续走。page error 由 watch 接住
-async function assertActsTogether(target, times, label, actTogether) {
+// 两个玩家在同一步里动作，时间由检查推进。actTogether 让两个玩家同时动作一次；每一次之后两个玩家的动作次数都加一，
+// 并且这一局的时钟继续走。page error 由 watch 接住
+async function assertActsTogether(page, stepper, times, label, actTogether) {
   for (let time = 1; time <= times; time += 1) {
-    await waitForActReady(target, 0);
-    await waitForActReady(target, 1);
-    const before = await readRound(target);
+    await stepUntilAllCanAct(stepper);
+    const before = await readRound(page);
     await actTogether();
-    for (const index of [0, 1]) await waitForActCount(target, before.players[index].actCount + 1, index);
-    await waitForGame(
-      target,
-      `${label}, time ${time}: the round clock goes on`,
-      (secondsBefore) => window.describeRound().secondsLeft < secondsBefore - 0.1,
-      before.secondsLeft,
+    await stepper.step(2);
+    const after = await readRound(page);
+    assert.deepEqual(
+      after.players.map(({ actCount }) => actCount),
+      before.players.map(({ actCount }) => actCount + 1),
+      `${label}, time ${time}: both players ${ACT}`,
     );
-    assert.equal(await sceneIsActive(target, 'play'), true, `${label}, time ${time}: the round goes on`);
+    assert.ok(after.secondsLeft < before.secondsLeft, `${label}, time ${time}: the round clock goes on`);
   }
 }
 
-// 减少动态效果时，记录下来的每一帧都必须没有粒子、没有 tween、player 不缩放，每个效果从出现到消失都停在原处
+// 减少动态效果时，记录下来的每一帧都必须没有粒子、没有 tween，每个效果从出现到消失都停在原处
 function assertStillEffects(frames, label, expectedKinds) {
   const firstSeen = new Map();
   for (const frame of frames) {
     assert.equal(frame.particleCount, 0, `${label}: no live particle`);
     assert.equal(frame.tweens, 0, `${label}: no running tween`);
-    assert.equal(frame.playerScale, 1, `${label}: the player keeps its size`);
     for (const effect of frame.effects) {
       if (!firstSeen.has(effect.id)) firstSeen.set(effect.id, effect);
       assert.deepEqual(effect, firstSeen.get(effect.id), `${label}: a ${effect.kind} stays exactly as it first appeared`);
@@ -901,38 +851,36 @@ function assertStillEffects(frames, label, expectedKinds) {
   for (const kind of expectedKinds) assert.ok(seenKinds.has(kind), `${label}: a ${kind} shows what happened`);
 }
 
-// 不操作，一步一步推进到结算画面，同时在每一步之后观察 play scene。
-// 返回观察到的步数、这段时间里玩家 1 失去的生命数，以及出现过 "-1"、静止爆发图形、camera shake、camera flash、粒子、tween 的步数
-async function watchUntilResult(page, label) {
+// 两个 bot 玩到结算画面，时间由检查推进，同时在每一步之后观察 play scene。
+// 返回观察到的步数，以及出现过得分的数字、静止爆发图形、离开原处的效果、camera shake、camera flash、粒子、tween 的步数
+async function watchBotsUntilResult(page) {
   await page.evaluate(() => {
     const scene = window.game.scene.getScene('play');
-    const livesAtStart = window.describeRound().players[0].lives;
-    const seen = {
-      steps: 0,
-      livesLost: 0,
-      lostLifeTextSteps: 0,
-      stillBurstSteps: 0,
-      shakeSteps: 0,
-      flashSteps: 0,
-      particleSteps: 0,
-      tweenSteps: 0,
-    };
+    const seen = { steps: 0, gainTextSteps: 0, stillBurstSteps: 0, movedEffectSteps: 0, shakeSteps: 0, flashSteps: 0, particleSteps: 0, tweenSteps: 0 };
     window.seenUntilResult = seen;
+    const firstPlaces = new Map();
     window.game.events.on('poststep', () => {
       if (!window.game.scene.isActive('play')) return;
       const camera = scene.cameras.main;
       const { particleCount, effects } = window.describeEffects();
+      const isMoved = ({ object }) => {
+        const place = [object.x, object.y, object.scaleX, object.alpha].join(' ');
+        if (!firstPlaces.has(object)) firstPlaces.set(object, place);
+        return firstPlaces.get(object) !== place;
+      };
       seen.steps += 1;
-      seen.livesLost = livesAtStart - window.describeRound().players[0].lives;
       if (camera.shakeEffect.isRunning) seen.shakeSteps += 1;
       if (camera.flashEffect.isRunning) seen.flashSteps += 1;
       if (particleCount > 0) seen.particleSteps += 1;
       if (scene.tweens.getTweens().length > 0) seen.tweenSteps += 1;
-      if (effects.some(({ kind }) => kind === 'loss text')) seen.lostLifeTextSteps += 1;
+      if (effects.some(({ kind }) => kind === 'gain text')) seen.gainTextSteps += 1;
       if (effects.some(({ kind }) => kind === 'still burst')) seen.stillBurstSteps += 1;
+      if (effects.filter(isMoved).length > 0) seen.movedEffectSteps += 1;
     });
   });
-  await stepToRoundEnd(page, label);
+  const stepper = await takeOverTime(page);
+  await playToEnd(page, stepper.step);
+  await stepper.resume();
   return page.evaluate(() => window.seenUntilResult);
 }
 
@@ -1020,14 +968,23 @@ try {
   const titleTweens = (await readSceneMotion(page, 'title')).tweens;
   assert.ok(titleTweens > 0, 'by default the start prompt on the title screen blinks');
 
-  assert.equal(await readTitleMode(page), DEFAULT_MODE, `the first offered mode, ${DEFAULT_MODE}, is the default`);
-  if (MODE_CHOICE_OFFERED) {
-    for (const mode of [...OFFERED_MODES.slice(1), DEFAULT_MODE]) {
-      await chooseModeByKey(page, mode);
-      assert.equal(await readTitleMode(page), mode, `the key ${OFFERED_MODES.indexOf(mode) + 1} chooses ${mode}`);
-    }
-    passed(`${DEFAULT_MODE} is the default, and the keys 1 to ${OFFERED_MODES.length} choose ${OFFERED_MODES.join(', ')}`);
+  assert.equal(await readTitleMode(page), DEFAULT_MODE, `the title screen offers ${DEFAULT_MODE}`);
+
+  // 标题画面上，每个玩家的方向键马上让自己的猫走动，另一只猫留在原处
+  const readTitleCats = () => page.evaluate(() => window.game.scene.getScene('title').stage.figures.map(({ sprite }) => sprite.x));
+  for (const [index, { left }] of DUO_KEYS.entries()) {
+    const before = await readTitleCats();
+    await page.keyboard.down(left);
+    await waitForGame(
+      page,
+      `${left} walks cat ${index + 1} on the title screen`,
+      ([cat, x]) => window.game.scene.getScene('title').stage.figures[cat].sprite.x < x - 20,
+      [index, before[index]],
+    );
+    await page.keyboard.up(left);
+    assert.equal((await readTitleCats())[1 - index], before[1 - index], `${left} leaves the other cat where it stands`);
   }
+  passed('on the title screen A walks the cat of player 1 and ArrowLeft the cat of player 2, before the round starts');
 
   const playerCount = MODE_PLAYER_COUNTS[DEFAULT_MODE];
   await pressStartKeys(page);
@@ -1056,16 +1013,17 @@ try {
   await page.keyboard.press(act);
   const livelyFrames = await finishEffectRecording(page);
   assert.ok(livelyFrames.some((frame) => frame.particleCount > 0), `by default a ${ACT} sends out particles`);
-  assert.ok(livelyFrames.some((frame) => frame.playerScale > 1), `by default the player grows during a ${ACT}`);
-  passed(`by default the start prompt blinks, and ${act} ${ACTS} with particles and a larger player`);
+  assert.ok(livelyFrames.some((frame) => frame.playerTexture === PLAYER_TEXTURES[0].acting), `the player shows the texture of a ${ACT} during it`);
+  passed(`by default the start prompt blinks, and ${act} ${ACTS} with particles and the texture of a ${ACT}`);
 
   const refusalFrames = await assertRefusedAct(page, act, 0, 'player 1');
   assert.ok(refusalFrames.some((frame) => frame.markScale > 1), `by default the mark of a refused ${ACT} moves`);
   passed(`a ${ACT} pressed during the cooldown is refused: player 1 shows the cooldown and a mark for ${refusalFrames.length} frames, and is itself again afterwards`);
 
-  // 'refuse' 是两个音，所以每一次被拒绝的按下创建两个 OscillatorNode
+  // 'refuse' 是两个音，所以每一次被拒绝的按下创建两个 OscillatorNode。规则在下一步读取一次按下，所以下一次按下等到它被读取之后
   const actCountBefore = (await readRound(page)).players[0].actCount;
-  const refusals = await pressAndCountOscillators(page, desktopAudio, act);
+  const waitForRules = () => waitForGame(page, 'the rules read the press', () => !window.game.scene.getScene('play').presses[0]);
+  const refusals = await pressAndCountOscillators(page, desktopAudio, act, waitForRules);
   const refusedPresses = refusals.presses - ((await readRound(page)).players[0].actCount - actCountBefore);
   assert.ok(refusedPresses >= refusals.presses / 2, `most presses in a row are refused (${refusedPresses} of ${refusals.presses})`);
   assert.ok(
@@ -1093,15 +1051,16 @@ try {
   await waitForScene(page, 'play');
   passed('P pauses and resumes the round, and M mutes and unmutes while the round is paused');
 
-  // 用实际时间玩完的一局：玩家 1 由收集得分的 bot 操作
+  // 用实际时间玩完的一局：玩家 1 由 bot 操作，玩家 2 不动
   await startResultRecording(page);
+  const [playerOneBot] = createBots(7);
   const hold = createKeyHolder(page);
   const checkClock = followRoundClock(`a round with ${DEFAULT_MODE}`);
   while (!(await sceneIsActive(page, 'over'))) {
     const round = await readRound(page);
     checkClock(round);
     if (round) {
-      const decision = COLLECTING_BOT(round, 0);
+      const decision = playerOneBot(round, 0);
       await hold(new Set(directionKeys(PLAYER_ONE_KEYS, decision)));
       if (decision.act) await page.keyboard.press(act);
     }
@@ -1111,9 +1070,8 @@ try {
   const result = await readResult(page);
   const [playerOneResult] = result.players;
   assert.equal(result.mode, DEFAULT_MODE, 'the round was played in the default mode');
-  assert.ok(playerOneResult.score > 0, 'the bot scored during the round');
-  assert.ok(goalCount(playerOneResult) > 0, `player 1 reaches a ${GOAL} with real keys during the round`);
-  passed(`a full round reaches the result screen (${result.reason}, player 1 score ${playerOneResult.score}, ${describeTally(playerOneResult)})`);
+  assert.ok(playerOneResult.tosses > 0, 'player 1 throws the other one off with real keys during the round');
+  passed(`a full round reaches the result screen (${result.reason}, player 1 score ${playerOneResult.score}, ${playerOneResult.tosses} tosses)`);
   const lessonRecording = await readLessonRecording(page);
   assertLessons(lessonRecording, `a round with ${DEFAULT_MODE}`, 'en', 'keys');
   passed(`the lesson of player 1 reads ${describeLessons(lessonRecording, 0)}`);
@@ -1163,14 +1121,12 @@ try {
   passed('a round starts without a gesture, and the first key press after that starts the sound');
   await quietContext.close();
 
-  // ---------- 桌面：两个玩家，键盘（提供 duo 时） ----------
-  if (DUO_OFFERED) {
+  // ---------- 桌面：两个玩家，键盘 ----------
+  {
     const duoPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     await watch(duoPage, 'two players, keyboard');
-    const { audio: duoAudio } = await watchAudio(duoPage.context(), duoPage);
     await duoPage.goto(`${baseUrl}?seed=7&lang=en`);
     await waitForScene(duoPage, 'title');
-    await chooseModeByKey(duoPage, 'duo');
     assert.deepEqual((await readSeats(duoPage)).ready, [false, false], 'no player is ready before a press');
 
     // 玩家 1 按两次，标题画面不变；玩家 2 按下之后一局才开始
@@ -1194,18 +1150,14 @@ try {
 
     const apartFrames = await holdKeysAndRecord(duoPage, duoPage, [DUO_KEYS[0].right, DUO_KEYS[1].left], 400);
     const apartCount = countFramesMovingApart(apartFrames, [{ x: 1, y: 0 }, { x: -1, y: 0 }]);
-    const verticalFrames = await holdKeysAndRecord(duoPage, duoPage, [DUO_KEYS[0].up, DUO_KEYS[1].down], 400);
-    const verticalCount = countFramesMovingApart(verticalFrames, [{ x: 0, y: -1 }, { x: 0, y: 1 }]);
     assert.ok(
       movedTogetherMostly(apartCount, apartFrames),
       `D and ArrowLeft held together move both players in the same frames (${apartCount} of ${apartFrames.length})`,
     );
-    assert.ok(
-      movedTogetherMostly(verticalCount, verticalFrames),
-      `W and ArrowDown held together move both players in the same frames (${verticalCount} of ${verticalFrames.length})`,
-    );
+    const verticalFrames = await holdKeysAndRecord(duoPage, duoPage, [DUO_KEYS[0].up, DUO_KEYS[0].down, DUO_KEYS[1].up, DUO_KEYS[1].down], 400);
+    for (const frame of verticalFrames) assert.deepEqual(frame, verticalFrames[0], 'the up and down keys leave both cats where they stand');
     passed(
-      `with two players, D + ArrowLeft move player 1 right and player 2 left in ${apartCount} of ${apartFrames.length} frames, W + ArrowDown move them up and down in ${verticalCount} of ${verticalFrames.length} frames`,
+      `with two players, D + ArrowLeft move player 1 right and player 2 left in ${apartCount} of ${apartFrames.length} frames, and W, S, ArrowUp and ArrowDown move nobody in ${verticalFrames.length} frames`,
     );
 
     await assertOwnActKeys(duoPage, duoPage, 'two players');
@@ -1214,84 +1166,49 @@ try {
     await assertRefusedAct(duoPage, DUO_ACT_KEYS[1], 1, 'player 2');
     passed(`with two players, a ${ACT} of player 2 during the cooldown shows the cooldown and the mark on player 2`);
 
-    // 两个 bot 同时用键盘玩：玩家 1 的 bot 让玩家 1 出局，玩家 2 的 bot 收集得分。时间由检查推进，每 3 步决定一次操作
+    // 两个 bot 同时用键盘玩。时间由检查推进，每 3 步决定一次操作
     const duoHold = createKeyHolder(duoPage);
     const pressBothActKeys = async () => {
       for (const key of DUO_ACT_KEYS) await duoPage.keyboard.press(key);
     };
     await startResultRecording(duoPage);
-    await startOutRecording(duoPage);
-    const duoBots = [LOSING_BOT, COLLECTING_BOT];
+    const duoBots = createBots(7);
     const { step, resume } = await takeOverTime(duoPage);
-    // 第一次看到有玩家出局的那一刻
-    let outSeen = null;
-    let outPresses = 0;
     for (let round = await readRound(duoPage); round !== null; round = await readRound(duoPage)) {
-      const outIndex = round.players.findIndex((player) => !player.isIn);
-      if (outIndex !== -1 && outSeen === null) {
-        outSeen = { round, outIndex };
-        const burst = await pressAndCountOscillators(duoPage, duoAudio, DUO_ACT_KEYS[outIndex], step);
-        assert.ok(burst.oscillators < burst.presses, `a ${ACT} press of a player who is out plays no sound (${burst.oscillators} oscillators for ${burst.presses} presses)`);
-        outPresses += burst.presses;
-      }
       const decisions = duoBots.map((bot, index) => bot(round, index));
       await duoHold(new Set(decisions.flatMap((decision, index) => directionKeys(DUO_KEYS[index], decision))));
-      // 出局的玩家继续按自己的动作键
-      if (outSeen !== null) {
-        await duoPage.keyboard.press(DUO_ACT_KEYS[outSeen.outIndex]);
-        outPresses += 1;
-      }
       // 最后一秒里两个玩家不停地按动作键，结算画面出现之后继续按
       if (round.secondsLeft < 1) await pressBothActKeys();
-      else if (decisions[1].act) await duoPage.keyboard.press(DUO_ACT_KEYS[1]);
+      else for (const [index, { act: presses }] of decisions.entries()) if (presses) await duoPage.keyboard.press(DUO_ACT_KEYS[index]);
       await step(3);
     }
     assert.equal(await sceneIsActive(duoPage, 'over'), true, 'the round for two reaches the result screen');
     await pressBothActKeys();
     await duoHold(new Set());
     await resume();
-    const outFrames = await readOutRecording(duoPage);
-    assert.ok(outSeen !== null, 'a player lost every life during the round');
-    const outNumber = outSeen.outIndex + 1;
-    const otherIndex = 1 - outSeen.outIndex;
-    const [outPlayer, otherPlayer] = [outSeen.round.players[outSeen.outIndex], outSeen.round.players[otherIndex]];
-    assert.equal(otherPlayer.isIn, true, `player ${otherIndex + 1} was still in when player ${outNumber} went out`);
-    assert.equal(outPlayer.isShown, false, `player ${outNumber} left the field`);
-    assert.equal(outPlayer.isTouchable, false, `player ${outNumber} no longer touches anything`);
-    assert.equal(otherPlayer.isShown, true, `player ${otherIndex + 1} stayed on the field`);
-    assert.ok(outSeen.round.secondsLeft > 0, `the round went on after player ${outNumber} was out`);
     const duoResult = await readResult(duoPage);
     const duoScores = duoResult.players.map((player) => player.score);
-    assert.equal(duoResult.total, duoScores[0] + duoScores[1], 'the total is the sum of both scores');
     // 结算画面写出的胜负与两个分数一致：分数高的玩家获胜，分数相同时是平局
-    const expectedLeader = duoScores[0] === duoScores[1] ? null : duoScores[0] > duoScores[1] ? 0 : 1;
-    assert.equal(duoResult.leader, expectedLeader, 'the leader is the player with the higher score');
+    const expectedWinner = duoScores[0] === duoScores[1] ? null : duoScores[0] > duoScores[1] ? 0 : 1;
+    assert.equal(duoResult.winner, expectedWinner, 'the winner is the player with the higher score');
     const overTexts = await readOverTexts(duoPage);
     for (const [index, player] of duoResult.players.entries()) {
-      assert.ok(overTexts.includes(fillText(english.resultPlayer, { number: index + 1, ...player })), `the result screen shows player ${index + 1}`);
+      const line = fillText(english.resultPlayer, { name: english[PLAYER_NAME_KEYS[index]], ...player });
+      assert.ok(overTexts.includes(line), `the result screen shows "${line}"`);
     }
-    assert.ok(overTexts.includes(fillText(english.resultTotal, { total: duoResult.total })), 'the result screen shows the total');
-    const verdict = expectedLeader === null ? english.resultTie : fillText(english.resultLeader, { number: expectedLeader + 1 });
+    const verdict = expectedWinner === null ? english.resultDraw : fillText(english.resultWinner, { name: english[PLAYER_NAME_KEYS[expectedWinner]] });
     assert.ok(overTexts.includes(verdict), `the result screen says "${verdict}"`);
     assert.ok(overTexts.includes(english.modeDuo), 'the result screen shows the mode');
-    passed(
-      `with two players, player ${outNumber} is out at ${Math.ceil(outSeen.round.secondsLeft)} s left while player ${otherIndex + 1} plays on; the result screen gives ${duoScores.join(' and ')}, the total ${duoResult.total} and "${verdict}" (${duoResult.reason})`,
-    );
+    passed(`with two players, the result screen gives ${duoScores.join(' and ')} and "${verdict}" (${duoResult.reason})`);
 
     const duoLessons = await readLessonRecording(duoPage);
     assertLessons(duoLessons, 'two players', 'en', 'keys');
     assert.ok(
-      duoLessons.some(([firstPlayer, secondPlayer]) => (firstPlayer.gainCount === 0) !== (secondPlayer.gainCount === 0)),
-      `one player has a ${GOAL} before the other`,
+      duoLessons.some(([firstPlayer, secondPlayer]) => firstPlayer.learned.length !== secondPlayer.learned.length),
+      'one player learns a lesson before the other',
     );
-    assert.ok(duoLessons.some((players) => !players[outSeen.outIndex].isIn), 'the lessons were observed after a player went out');
     passed(
       `with two players, every change of a lesson follows that player's own action, on that player's side: player 1 reads ${describeLessons(duoLessons, 0)}; player 2 reads ${describeLessons(duoLessons, 1)}`,
-    );
-
-    assertOutSign(outFrames, 'two players');
-    passed(
-      `with two players, the side of the player who is out stays dim and without hearts for ${outFrames.length} frames, and ${outPresses} presses of that player's ${ACT} key change nothing`,
     );
 
     // 两个玩家继续不停地按动作键，直到下一局开始
@@ -1322,7 +1239,6 @@ try {
     await watch(togetherPage, `two players ${ACT} together`);
     await togetherPage.goto(`${baseUrl}?seed=7&lang=en`);
     await waitForScene(togetherPage, 'title');
-    await chooseModeByKey(togetherPage, 'duo');
 
     // 玩家 2 先按下，换一次语言，他仍然是准备好的样子；玩家 1 按下之后一局开始
     await togetherPage.keyboard.press(DUO_ACT_KEYS[1]);
@@ -1343,12 +1259,13 @@ try {
 
     await startLessonRecording(togetherPage);
     await assertOneLessonEnds(togetherPage, 'ja');
+    const stepper = await takeOverTime(togetherPage);
     const keyTimes = 8;
-    await assertActsTogether(togetherPage, keyTimes, `${DUO_ACT_KEYS.join(' and ')} together`, () =>
+    await assertActsTogether(togetherPage, stepper, keyTimes, `${DUO_ACT_KEYS.join(' and ')} together`, () =>
       Promise.all(DUO_ACT_KEYS.map((key) => togetherPage.keyboard.press(key))),
     );
     const stepTimes = 3;
-    await assertActsTogether(togetherPage, stepTimes, `two ${ACTS} in one game step`, () =>
+    await assertActsTogether(togetherPage, stepper, stepTimes, `two ${ACTS} in one game step`, () =>
       togetherPage.evaluate(() => {
         window.game.events.once('step', () => {
           window.performAct(0);
@@ -1361,9 +1278,8 @@ try {
     );
 
     // 结算画面的提示出现之后，玩家 1 按下，下一局开始；玩家 2 紧接着按下，这次按下属于新的一局。
-    // 时间由检查推进，所以玩家 2 的按下一定在 OPENING_SECONDS 以内
-    if (OPENING_SECONDS > 0) {
-      const stepper = await takeOverTime(togetherPage);
+    // 时间由检查推进，所以玩家 2 的按下一定在一局刚刚开始的那段时间里
+    {
       const { step } = stepper;
       const readPlayers = async (name) => (await readRound(togetherPage)).players.map((player) => player[name]);
       await stepToResult(stepper);
@@ -1423,7 +1339,7 @@ try {
     );
 
     // 鼠标：按住是转向，拖动不选中任何文字，快速点击是动作。指针的位置选择在玩家 1 的区域里，朝区域中心的一侧
-    await waitForActReady(frame);
+    await waitForCalm(frame);
     const [beforeSteer] = (await readRound(frame)).players;
     const { x: steerX, side: steerSide } = pointerBeside(beforeSteer.x, 300);
     const steerPoint = toPagePoint(canvasBox, steerX, beforeSteer.y);
@@ -1450,8 +1366,8 @@ try {
     await host.close();
   }
 
-  // ---------- 桌面：两个玩家，游戏嵌入别的页面的 frame（提供 duo 时） ----------
-  for (const [variant, frameAttributes] of DUO_OFFERED ? Object.entries(FRAME_VARIANTS) : []) {
+  // ---------- 桌面：两个玩家，游戏嵌入别的页面的 frame ----------
+  for (const [variant, frameAttributes] of Object.entries(FRAME_VARIANTS)) {
     const host = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     await watch(host, `${variant} frame, two players`);
     await host.setContent(hostPage(frameAttributes));
@@ -1459,16 +1375,12 @@ try {
     await waitForScene(frame, 'title');
     assert.equal(await frame.evaluate(() => document.hasFocus()), false, `${variant} frame: no focus before the player acts`);
 
-    // 有选择时，第一次点击的位置在 "2 players" 按钮上：它选择两个玩家，同时让 frame 得到键盘焦点，然后两个玩家用按键开始。
-    // 只提供 duo 时，第一次点击的位置在玩家 1 那一侧，然后玩家 2 用按键开始
+    // 第一次点击的位置在玩家 1 那一侧，然后玩家 2 用按键开始
     const canvasBox = await frame.locator('canvas').boundingBox();
-    const firstClick = MODE_CHOICE_OFFERED ? await readModeButtonCenter(frame, 'duo') : startPoints('duo')[0];
+    const [firstClick] = startPoints('duo');
     const clickPoint = toPagePoint(canvasBox, firstClick.x, firstClick.y);
     await host.mouse.click(clickPoint.x, clickPoint.y);
     assert.equal(await frame.evaluate(() => document.hasFocus()), true, `${variant} frame: the first click gives the frame keyboard focus`);
-    if (MODE_CHOICE_OFFERED) {
-      assert.equal(await readTitleMode(frame), 'duo', `${variant} frame: a click on the button chooses two players`);
-    }
     await pressStartKeys(host, 'duo');
     await waitForScene(frame, 'play');
 
@@ -1523,19 +1435,18 @@ try {
   await tablet.close();
 
   // 两个玩家都不动的一局，与横屏版面的检查同时进行
-  const playTieRound = async () => {
-    const tiePage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-    await watch(tiePage, 'two players, tie');
-    await tiePage.goto(`${baseUrl}?seed=7&lang=en`);
-    await waitForScene(tiePage, 'title');
-    await chooseModeByKey(tiePage, 'duo');
-    await pressStartKeys(tiePage, 'duo');
-    await waitForScene(tiePage, 'play');
-    const seen = await watchUntilResult(tiePage, 'two players, tie');
-    const result = await readResult(tiePage);
-    const texts = await readOverTexts(tiePage);
-    await tiePage.close();
-    return { result, texts, seen };
+  const playDrawRound = async () => {
+    const drawPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await watch(drawPage, 'a round without input');
+    await drawPage.goto(`${baseUrl}?seed=7&lang=en`);
+    await waitForScene(drawPage, 'title');
+    await pressStartKeys(drawPage);
+    await waitForScene(drawPage, 'play');
+    await stepToRoundEnd(drawPage, 'a round without input');
+    const result = await readResult(drawPage);
+    const texts = await readOverTexts(drawPage);
+    await drawPage.close();
+    return { result, texts };
   };
 
   // ---------- 桌面：玩家要求减少动态效果 ----------
@@ -1546,7 +1457,10 @@ try {
   await waitForScene(calmPage, 'title');
   await assertSceneStandsStill(calmPage, 'title', 'reduced motion, title screen');
 
-  await pressStartKeys(calmPage);
+  await calmPage.keyboard.press(DUO_ACT_KEYS[0]);
+  await waitForGame(calmPage, 'player 1 is ready', () => window.game.scene.getScene('title').seats[0].ready);
+  await assertSceneStandsStill(calmPage, 'title', 'reduced motion, title screen with one player ready');
+  await calmPage.keyboard.press(DUO_ACT_KEYS[1]);
   await waitForScene(calmPage, 'play');
   await waitForActReady(calmPage);
   await startEffectRecording(calmPage, 'actCount', 450);
@@ -1557,6 +1471,7 @@ try {
     actFrames.some((frame) => frame.playerTexture === PLAYER_TEXTURES[0].acting),
     `reduced motion: the player shows the texture of a ${ACT} during it`,
   );
+  passed(`with reduced motion the title screen stands still, and a ${ACT} shows a still burst with no particle and no tween (${actFrames.length} frames observed)`);
 
   const calmRefusalFrames = await assertRefusedAct(calmPage, PLAYER_ONE_KEYS.act, 0, 'reduced motion, player 1');
   assert.ok(
@@ -1565,66 +1480,12 @@ try {
   );
   passed(`with reduced motion a refused ${ACT} shows a still mark on the player (${calmRefusalFrames.length} frames observed)`);
 
-  // 在一个 GOAL 上按住鼠标：游戏每一帧都让玩家朝指针移动，玩家沿直线经过这个 GOAL 并得到它，
-  // 转向由游戏自己逐帧完成，与测试读取状态的快慢无关。两个玩家时，它所在的半边决定由哪个玩家得到它。
-  // 记录得到它那一刻之后的画面，记录结束之后才松开鼠标
-  const calmRoundStart = await readRound(calmPage);
-  // 右上角的暂停与静音控件会接住按在它们上面的指针，那里的 GOAL 不选
-  const [target] = goalsOf(calmRoundStart)
-    .filter((goal) => !isUnderCornerControls(goal))
-    .map((goal) => {
-      const owner = DEFAULT_IS_SOLO || goal.x < WORLD.width / 2 ? 0 : 1;
-      const player = calmRoundStart.players[owner];
-      return { x: goal.x, y: goal.y, owner, distance: Math.hypot(goal.x - player.x, goal.y - player.y) };
-    })
-    .sort((first, second) => first.distance - second.distance);
-  const calmCanvas = await calmPage.locator('canvas').boundingBox();
-  const targetPoint = toPagePoint(calmCanvas, target.x, target.y);
-  await startEffectRecording(calmPage, 'gainCount', 450, target.owner);
-  await calmPage.mouse.move(targetPoint.x, targetPoint.y);
-  await calmPage.mouse.down();
-  const gainFrames = await finishEffectRecording(calmPage);
-  await calmPage.mouse.up();
-  assertStillEffects(gainFrames, `reduced motion, ${GOAL}`, ['still burst', 'gain text']);
-  passed(
-    `with reduced motion the title screen stands still, and a ${ACT} and a ${GOAL} show a still burst and still score text with no particle and no tween (${actFrames.length + gainFrames.length} frames observed)`,
-  );
-
-  // 两个玩家，减少动态效果：玩家 2 动作时换成动作的 texture，大小不变，没有粒子。
-  // 之后两个玩家都不动，推进到这一局结束。返回动作与玩家出局之后的逐帧记录
-  const playCalmDuoRound = async () => {
-    const calmDuoPage = await calmContext.newPage();
-    await watch(calmDuoPage, 'reduced motion, two players');
-    await calmDuoPage.goto(`${baseUrl}?seed=7&lang=en`);
-    await waitForScene(calmDuoPage, 'title');
-    await chooseModeByKey(calmDuoPage, 'duo');
-    await calmDuoPage.keyboard.press(DUO_ACT_KEYS[0]);
-    await waitForGame(calmDuoPage, 'player 1 is ready', () => window.game.scene.getScene('title').seats[0].ready);
-    await assertSceneStandsStill(calmDuoPage, 'title', 'reduced motion, title screen with one player ready');
-    await calmDuoPage.keyboard.press(DUO_ACT_KEYS[1]);
-    await waitForScene(calmDuoPage, 'play');
-    await startOutRecording(calmDuoPage);
-    for (const index of [0, 1]) await waitForActReady(calmDuoPage, index);
-    const [playerOne, playerTwo] = (await readRound(calmDuoPage)).players;
-    assert.equal(playerTwo.texture, PLAYER_TEXTURES[1].usual, 'player 2 has its own texture');
-    assert.notEqual(playerTwo.texture, playerOne.texture, 'the two players look different');
-    await startEffectRecording(calmDuoPage, 'actCount', 450, 1);
-    await calmDuoPage.keyboard.press(DUO_ACT_KEYS[1]);
-    const playerTwoActFrames = await finishEffectRecording(calmDuoPage);
-    await stepToRoundEnd(calmDuoPage, 'reduced motion, two players');
-    const calmOutFrames = await readOutRecording(calmDuoPage);
-    await calmDuoPage.close();
-    return { playerTwoActFrames, calmOutFrames };
-  };
-
-  // 不再操作，玩家会失去生命：画面不摇晃、不闪光，结算画面同样静止。
-  // 提供 duo 时，两个玩家的一局在另一个页面里同时进行
+  // 两个 bot 玩到这一局结束：有猫被抛下绳子的时候画面不摇晃、不闪光，结算画面同样静止
   await startResultRecording(calmPage);
-  const [calmRound, calmDuo] = await Promise.all([watchUntilResult(calmPage, 'reduced motion'), DUO_OFFERED ? playCalmDuoRound() : null]);
-  assert.ok(calmRound.livesLost > 0, 'reduced motion: the player loses a life while the round is watched');
-  assert.ok(calmRound.lostLifeTextSteps > 0, 'reduced motion: a lost life shows "-1"');
-  assert.ok(calmRound.stillBurstSteps > 0, 'reduced motion: a lost life shows a still burst');
-  for (const effect of ['shakeSteps', 'flashSteps', 'particleSteps', 'tweenSteps']) {
+  const calmRound = await watchBotsUntilResult(calmPage);
+  assert.ok(calmRound.gainTextSteps > 0, 'reduced motion: a toss shows the points');
+  assert.ok(calmRound.stillBurstSteps > 0, 'reduced motion: a toss shows a still burst');
+  for (const effect of ['movedEffectSteps', 'shakeSteps', 'flashSteps', 'particleSteps', 'tweenSteps']) {
     assert.equal(calmRound[effect], 0, `reduced motion: ${effect} over ${calmRound.steps} steps`);
   }
   await waitForAgainPrompt(calmPage);
@@ -1632,21 +1493,8 @@ try {
   await assertSceneStandsStill(calmPage, 'over', 'reduced motion, result screen with the prompt');
   passed(`with reduced motion the three dots of the result screen stand still until the prompt takes their place (${calmHoldFrameCount} frames observed)`);
   passed(
-    `with reduced motion losing ${calmRound.livesLost} lives shows "-1" and a still burst, with no camera shake, flash, particle or tween (${calmRound.steps} steps observed), and the result screen stands still`,
+    `with reduced motion every toss shows its points and a still burst, with no camera shake, flash, particle or tween (${calmRound.steps} steps observed), and the result screen stands still`,
   );
-
-  if (DUO_OFFERED) {
-    const { playerTwoActFrames, calmOutFrames } = calmDuo;
-    const { acting } = PLAYER_TEXTURES[1];
-    assertStillEffects(playerTwoActFrames, `reduced motion, player 2 ${ACT}`, ['still burst']);
-    assert.ok(
-      playerTwoActFrames.some((frame) => frame.playerTexture === acting),
-      `reduced motion: player 2 shows its own texture of a ${ACT} during it`,
-    );
-    passed(`with reduced motion player 2's ${ACT} shows the ${acting} texture at the usual size, a still burst and no particle (${playerTwoActFrames.length} frames)`);
-    assertOutSign(calmOutFrames, 'reduced motion, two players');
-    passed(`with reduced motion the side of a player who is out stays dim and without hearts, and stands still (${calmOutFrames.length} frames observed)`);
-  }
   await calmContext.close();
 
   // ---------- 手机横屏与 1280×800：每个画面的版面，三种语言与每个提供的 mode 各用一个页面，同时进行 ----------
@@ -1656,26 +1504,15 @@ try {
     ...LOCALES.flatMap((locale) => OFFERED_MODES.map((mode) => [phone, '844x390', locale, mode])),
     ...OFFERED_MODES.map((mode) => [desktopTouch, '1280x800', 'en', mode]),
   ];
-  // 平局的一局只在提供 duo 时进行
-  const [tie, ...sizeSummaries] = await Promise.all([
-    DUO_OFFERED ? playTieRound() : null,
-    ...layoutRuns.map((run) => checkLayout(...run)),
-  ]);
+  const [draw, ...sizeSummaries] = await Promise.all([playDrawRound(), ...layoutRuns.map((run) => checkLayout(...run))]);
   for (const summary of sizeSummaries) passed(summary);
   await desktopTouch.close();
 
   // 两个玩家都不动：两人都是 0 分，结算画面写出平局
-  if (DUO_OFFERED) {
-    assert.deepEqual(tie.result.players.map((player) => player.score), [0, 0], 'both players end with 0');
-    assert.equal(tie.result.leader, null, 'a tie has no leader');
-    assert.ok(tie.texts.includes(resources.en.translation.resultTie), 'the result screen names the tie');
-    passed(`with two players and equal scores the result screen names a tie (${tie.result.reason})`);
-
-    // 这一局里没有人操作，粒子只来自失去生命
-    assert.ok(tie.seen.lostLifeTextSteps > 0, 'a lost life shows "-1"');
-    assert.ok(tie.seen.particleSteps > 0, 'a lost life sends out particles');
-    passed(`by default a lost life shows "-1" and particles (${tie.seen.steps} steps observed)`);
-  }
+  assert.deepEqual(draw.result.players.map((player) => player.score), [0, 0], 'both players end with 0');
+  assert.equal(draw.result.winner, null, 'a draw has no winner');
+  assert.ok(draw.texts.includes(resources.en.translation.resultDraw), 'the result screen names the draw');
+  passed(`when nobody plays, both players end with 0 and the result screen names a draw (${draw.result.reason})`);
 
   // ---------- 手机横屏：触摸 ----------
   const touchPage = await phone.newPage();
@@ -1695,7 +1532,7 @@ try {
 
   for (const { x, y } of startPoints()) await tap(x, y);
   await waitForScene(touchPage, 'play');
-  passed(`${DEFAULT_IS_SOLO ? 'a tap starts' : 'a tap on each side starts'} a round`);
+  passed('a tap on each side starts a round');
 
   // 每个玩家的动作键都有作用之后才点按静音控件、按住手指，这样它们误触发的动作会留在 actCount 里。
   // 两个玩家时静音控件在玩家 2 的那一半，所以比较的是全部玩家
@@ -1770,22 +1607,13 @@ try {
   await waitForScene(touchPage, 'play');
   passed('on the result screen a finger held through the hold starts nothing, a tap on the mute control unmutes, and a tap elsewhere starts the next round');
 
-  // ---------- 手机横屏：两个玩家，触摸（提供 duo 时；按钮的检查只在有选择时进行） ----------
-  if (DUO_OFFERED) {
+  // ---------- 手机横屏：两个玩家，触摸 ----------
+  {
     const duoTouchPage = await phone.newPage();
     await watch(duoTouchPage, 'two players, touch');
     await duoTouchPage.goto(`${baseUrl}?seed=7&lang=en`);
     await waitForScene(duoTouchPage, 'title');
     const duoTouch = await createTouch(phone, duoTouchPage);
-    if (MODE_CHOICE_OFFERED) {
-      const duoButtonCenter = await readModeButtonCenter(duoTouchPage, 'duo');
-      for (const mode of [...OFFERED_MODES.filter((offered) => offered !== 'duo'), 'duo']) {
-        const button = mode === 'duo' ? duoButtonCenter : await readModeButtonCenter(duoTouchPage, mode);
-        await duoTouch.tap(button.x, button.y);
-        assert.equal(await readTitleMode(duoTouchPage), mode, `a tap on the button chooses ${mode}`);
-        assert.equal(await sceneIsActive(duoTouchPage, 'title'), true, 'a tap on a mode button does not start the round');
-      }
-    }
     // 玩家 2 先点按自己那一侧：标题画面留着，直到玩家 1 也点按
     const [leftStart, rightStart] = startPoints('duo');
     await duoTouch.tap(rightStart.x, rightStart.y);
@@ -1795,9 +1623,7 @@ try {
     await duoTouch.tap(leftStart.x, leftStart.y);
     await waitForScene(duoTouchPage, 'play');
     assert.equal((await readRound(duoTouchPage)).players.length, 2, 'the round started by tap has two players');
-    passed(
-      `${MODE_CHOICE_OFFERED ? 'a tap on a mode button chooses that mode without starting, ' : ''}a tap on one half alone starts no round for two, and a tap on each half starts it`,
-    );
+    passed('a tap on one half alone starts no round for two, and a tap on each half starts it');
 
     // 动作键有作用之后，两根手指同时按下：左半边的一根在玩家 1 的左边，右半边的一根在玩家 2 的右边
     for (const index of [0, 1]) await waitForActReady(duoTouchPage, index);
@@ -1825,12 +1651,14 @@ try {
     assert.equal(afterThirdFinger[0].actCount, 0, `a second finger in the right half does not ${ACT} player 1`);
 
     // 左半边一次快速 tap：只有玩家 1 动作
+    await waitForCalm(duoTouchPage);
     await duoTouch.tap(WORLD.width * 0.25, WORLD.height * 0.8);
     await waitForActCount(duoTouchPage, 1, 0);
     const afterLeftTap = (await readRound(duoTouchPage)).players;
     assert.equal(afterLeftTap[1].actCount, 1, `a tap in the left half does not ${ACT} player 2`);
     passed(`a second finger in the right half ${ACTS} only player 2, and a quick tap in the left half only player 1`);
 
+    await waitForCalm(duoTouchPage);
     // 玩家 1 的手指按着的时候这一局暂停，他在暂停画面上抬起手指。继续之后，按住右半边的手指只为玩家 2 转向，
     // 先向左，再向右：如果它也为玩家 1 转向，玩家 1 会向右移动
     for (const { pause, fingerX, side } of [
@@ -1917,19 +1745,22 @@ try {
   );
 
   // ---------- 桌面：由检查推进的一局，每一步都画出来与只计算不画，结果相同。得分的文字出现在玩家的图形旁边 ----------
-  // 动作让图形变大或者变小的那一刻，图形的边缘可以移动这么多 world 像素
+  // 文字的底板可以碰到图形的边缘这么多 world 像素
   const FIGURE_CHANGE_WORLD_PIXELS = 4;
   const steppedResults = [];
   const steppedWords = [];
+  let stageSteps;
   for (const stepsPerDrawing of [1, Infinity]) {
     const steppedPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     await watch(steppedPage, `one step in ${stepsPerDrawing} drawn`);
     const stepper = await openStepped(steppedPage, `${baseUrl}?seed=1&lang=en`, stepsPerDrawing);
     await startRound(steppedPage, stepper);
     await startWordsRecording(steppedPage);
+    await startStageRecording(steppedPage);
     await playToEnd(steppedPage, stepper.step);
     steppedResults.push(await readResult(steppedPage));
     steppedWords.push(...(await readWordsRecording(steppedPage)));
+    stageSteps = assertStage(await readStageRecording(steppedPage), `one step in ${stepsPerDrawing} drawn`);
     await steppedPage.close();
   }
   const [drawnResult, computedResult] = steppedResults;
@@ -1937,13 +1768,16 @@ try {
   passed(
     `seed 1 with ${CHECKED_MODE} ends the same with every step drawn and with none drawn: ${drawnResult.players.map((player) => player.score).join(' and ')} (${drawnResult.reason})`,
   );
+  passed(
+    `in every step of two rounds the cats keep their distance, a bump keeps the colour, the mark and the arrow of its sender (${stageSteps.turnedBumps} steps after the turn), and the signs for protection and for the own bump follow the rules (${stageSteps.rings} steps with a ring, ${stageSteps.hanging} with a hanging cat, ${stageSteps.closest} at the closest distance)`,
+  );
   assert.ok(steppedWords.length > 0, 'the stepped rounds show words beside a player');
   for (const { words, covered, isInside } of steppedWords) {
     assert.ok(covered <= FIGURE_CHANGE_WORLD_PIXELS, `"${words}" leaves the figure of its player in view (${covered.toFixed(1)} world px of the figure are covered)`);
     assert.ok(isInside, `"${words}" stays inside the screen`);
   }
   const belowCount = steppedWords.filter(({ isBelow }) => isBelow).length;
-  passed(`in two stepped rounds ${steppedWords.length} gains and losses appear beside the figure of their player and stay inside the screen, ${belowCount} of them below it`);
+  passed(`in two stepped rounds ${steppedWords.length} gains appear beside the figure of their player and stay inside the screen, ${belowCount} of them below it`);
 
   console.log('\nbrowser checks passed: no page errors, console errors or failed requests along the way');
 } finally {
