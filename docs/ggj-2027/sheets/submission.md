@@ -114,11 +114,12 @@ A voter from elsewhere or a juror at home opens the link without the owner besid
 - [ ] The owner has read the licence terms on the jam's policies page, the licence field of the form and the page of the owner's site, and the chosen licence agrees with all three ([`REHEARSAL-3.md`](../REHEARSAL-3.md), "The licence line").
 - [ ] The licence stands in the same words in the form, on this sheet, in the game's `LICENSE` file and in "Credits and tools" of `DESIGN.md`.
 - [ ] `third-party-notices.txt` stands at the top of the build and at the play link. Together with the two licence files beside it, it names each open-source part with its licence and lists the sources for which Phaser states none. Vite writes it from the packages in the bundle. `phaser-parts-licenses.txt` covers the code inside Phaser's own file, and `vite-LICENSE.txt` covers the code that Vite adds.
+- [ ] Every drawing and recording that a person made for the game has its line in "Credits" of the game's `README.md`: the name of the file, what it shows or says, who made it, with what, and the licence they gave, written after `licence:`. The unit tests stop on a file of `src/assets/` without a line, and on a line without a licence.
 - [ ] Every other third-party item (picture, sound, font, text) has a source and a licence in "Credits and tools" of `DESIGN.md`.
 - [ ] The play link shows the version on this sheet, a full round has been played there, and the list "One person alone at the play link" is ticked.
 - [ ] No bracket is left in the texts.
 - [ ] The owner's remarks and the words of visitors stand in no file of the source zip, comments in the code included. The script leaves out `DESIGN.md`, `WAVES.md` and the other working records; the team reads the list of the remaining files once.
-- [ ] Each third-party item is named with its source and licence in "Credits" of the form and in the game's `README.md`, because `DESIGN.md` stays out of the source zip.
+- [ ] "Credits" of the form and "Credits" of the game's `README.md` name the same drawings, recordings and third-party items, each with its maker or source and its licence. `README.md` travels in the source zip, and `DESIGN.md` stays out of it.
 - [ ] The statement of AI use matches what was done.
 - [ ] The names of people appear only as those people agreed.
 
