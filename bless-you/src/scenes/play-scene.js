@@ -28,7 +28,7 @@ import { TUNING } from '../tuning.js';
 
 const HUD_DEPTH = 10;
 // 每个玩家那一组 HUD 的左边缘（world 像素）。玩家 2 的一组结束在静音控件的左边
-const HUD_LEFT_X = [24, 836];
+const HUD_LEFT_X = [24, 760];
 
 // 一局：按住动作键吸气，放开打喷嚏，把 germ 喷到对手身上。规则在 rules.js，图形在 figure.js。
 // 每一件事的声音与画面写在 src/events.js 里，这里用 happen 说明发生了什么。

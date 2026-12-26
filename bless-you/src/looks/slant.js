@@ -224,7 +224,7 @@ export const slant = {
       // germ 的数量身后的两块黑板
       const boards = scene.add.graphics();
       fillShape(boards, inks.black, [[0, 0], [420, 0], [405, 72], [0, 82]]);
-      fillShape(boards, inks.black, [[806, 0], [1092, 0], [1092, 82], [821, 72]]);
+      fillShape(boards, inks.black, [[730, 0], [1092, 0], [1092, 82], [745, 72]]);
       drawControlCorner(boards, inks);
 
       return ({ players, secondsLeft, reducedMotion }) => {

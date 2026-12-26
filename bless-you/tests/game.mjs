@@ -34,12 +34,12 @@ export const PLAYER_TEXTURES = [
   { usual: 'player-two', cooling: 'player-two-cooling', acting: 'player-two-full' },
 ];
 
-// 画在玩家上面的标记的 texture。动作还不能用的时候按下动作键，被拒绝的标记显示出来
-export const MARK_TEXTURES = ['refused'];
+// 画在玩家身体上面的图形的 texture：germ，以及动作还不能用的时候按下动作键而显示出来的标记
+export const MARK_TEXTURES = ['germ', 'refused'];
 
 // 场地上其余图形的 texture。FIELD_TEXTURES 是玩家什么也不做时也会出现的图形；
 // 头的颜色随着吸气改变，圆环是保护，cloud 是喷嚏，burst 只在一个事件之后短暂出现
-export const FIELD_TEXTURES = ['body', 'head-0', 'nose', 'germ'];
+export const FIELD_TEXTURES = ['body', 'head-0', 'nose'];
 export const THING_TEXTURES = [...FIELD_TEXTURES, 'head-1', 'head-2', 'head-3', 'head-4', 'head-5', 'head-full', 'shield', 'cloud', 'burst'];
 
 // 停在画面上的图标的 texture：静音控件的两个状态、结算画面停留时间里的圆点。每个玩家平时的帽子也是图标
@@ -119,13 +119,14 @@ function describeRound() {
 }
 
 // describeEffects() 返回此刻的效果：particleCount 存活的粒子数；effects 每一项是 { object, kind }，object 是 Phaser 的对象，
-// kind 是 'gain text'（送出去的 germ，"-5"）、'loss text'（得到的 germ，"+5"）或 'still burst'（静止的爆发图形）
+// kind 是 'gain text'（送出去的 germ，"-5"）、'loss text'（得到的 germ，"+5"）、'still burst'（静止的爆发图形）或 'cloud'（喷嚏的云）
 function describeEffects() {
   const play = window.game.scene.getScene('play');
   const kindOf = (object) => {
     if (object.type === 'Text' && /^-\d+$/.test(object.text)) return 'gain text';
     if (object.type === 'Text' && /^\+\d+$/.test(object.text)) return 'loss text';
     if (object.type === 'Image' && object.texture.key === 'burst') return 'still burst';
+    if (object.type === 'Image' && object.texture.key === 'cloud') return 'cloud';
     return null;
   };
   return {
@@ -153,16 +154,21 @@ function endRound(reason) {
 
 // listFigures() 返回此刻画在场地上的 Phaser 对象，文字不在里面：
 //   players  按玩家编号排列的玩家的帽子
-//   marks    画在一个玩家上面的标记，每一项是 { object, player }，player 是玩家的编号
+//   marks    画在一个玩家身体上面的图形，每一项是 { object, player, under }，player 是玩家的编号，under 是他的身体。
+//            一个玩家的全部 germ 样子相同，所以只列出一个
 //   others   其余会移动或者很快消失的图形
 function listFigures() {
   const play = window.game.scene.getScene('play');
+  const isVisible = ({ visible }) => visible;
   const passing = play.children.list.filter((object) => ['cloud', 'burst'].includes(object.texture?.key));
-  const others = [...play.figures.flatMap(({ parts }) => parts()), ...passing];
+  const isGerm = (part) => part.texture.key === 'germ';
   return {
     players: play.figures.map(({ hat }) => hat),
-    marks: play.figures.map(({ mark }, player) => ({ object: mark, player })).filter(({ object }) => object.visible),
-    others: others.filter(({ visible }) => visible),
+    marks: play.figures.flatMap(({ mark, parts }, player) => {
+      const under = parts().find(({ texture }) => texture.key === 'body');
+      return [...parts().filter(isGerm), mark].filter(isVisible).map((object) => ({ object, player, under }));
+    }),
+    others: [...play.figures.flatMap(({ parts }) => parts().filter((part) => !isGerm(part))), ...passing].filter(isVisible),
   };
 }
 

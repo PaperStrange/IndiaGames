@@ -98,7 +98,7 @@ const WALL_GAP = 34;
 const LOWER_WALL_GAP = 10;
 export function addWalls(scene) {
   const { left, top, width, height } = TUNING.field;
-  const graphics = scene.add.graphics().lineStyle(4, PALETTE.control, 0.55);
+  const graphics = scene.add.graphics().lineStyle(4, PALETTE.control, 0.3);
   graphics.strokeRect(left - WALL_GAP, top - WALL_GAP, width + 2 * WALL_GAP, height + WALL_GAP + LOWER_WALL_GAP);
 }
 

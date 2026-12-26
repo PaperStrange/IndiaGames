@@ -48,14 +48,14 @@ export class TitleScene extends Phaser.Scene {
     this.seats = data.seats ?? this.createSeats();
 
     addGround(this, 'title');
-    addGameName(this, width / 2, height * 0.2, 120, 'title');
+    addGameName(this, width / 2, height * 0.17, 120, 'title');
     // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么
-    if (!__SESSION_BUILD__) addText(this, width / 2, height * 0.36, t('tagline'), 32).setOrigin(0.5);
+    if (!__SESSION_BUILD__) addText(this, width / 2, height * 0.335, t('tagline'), 32).setOrigin(0.5);
     const addSmallText = (x, y, content) => addText(this, x, y, content, SIZES.smallestText, 'quiet').setOrigin(0.5).setAlign('center');
     addSmallText(width - 24, height - 24, `v${__GAME_VERSION__}`).setOrigin(1, 1);
 
     // 每个玩家的标记、动作键与操作说明在自己那一侧，共用的按键在下面一行
-    const startText = addText(this, width / 2, height * 0.605, t('startDuo'), 32).setOrigin(0.5);
+    const startText = addText(this, width / 2, height * 0.598, t('startDuo'), 32).setOrigin(0.5);
     const labelKeys = controlLabelKeys(['keys', 'keys']);
     // seatButtons[index] 显示玩家 index 要按的键，按下之后显示他已经准备好
     this.seatButtons = [t('controlsPlayerOne'), t('controlsPlayerTwo')].map((controls, index) => {
