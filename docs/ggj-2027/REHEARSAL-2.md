@@ -6,7 +6,7 @@
 | Purpose | A game a stranger finishes without help. It is the project's first session with people that counts for the gates, and it tests gates 1 to 4 of the section "Six gates" in [`PLAYBOOK.md`](PLAYBOOK.md). |
 | Game | New, for two players at one device, made on the day from a practice theme |
 | Theme | Drawn when the clock starts |
-| Starter of the day | `74f68792171dcce02dee33eec2927adcdb34958c` of `main`, named on 23 December 2026. A later commit of `main` holds the same starter while `git diff --stat 74f6879 origin/main -- templates/game-starter scripts/new-game.sh` prints nothing. When the readings from the laptop lead to a repair, the commit with that repair is entered here by 31 December. |
+| Starter of the day | `fb3fd7b3e9355f66fa722def66ca3472ad16cbf8` of `main`, named on 26 December 2026. A later commit of `main` holds the same starter while `git diff --stat fb3fd7b origin/main -- templates/game-starter scripts/new-game.sh` prints nothing. When the readings from the laptop lead to a repair, the commit with that repair is entered here by 31 December. |
 | Sheets | [`people.md`](sheets/people.md), [`laptop-check.md`](sheets/laptop-check.md), [`two-tests-with-no-code.md`](sheets/two-tests-with-no-code.md) before the day; [`pitch-table-questions.md`](sheets/pitch-table-questions.md), [`gates-1-to-4.md`](sheets/gates-1-to-4.md), [`after-the-pair.md`](sheets/after-the-pair.md), [`filming.md`](sheets/filming.md) on the day; [`message-of-the-day.md`](sheets/message-of-the-day.md) for the lead, who sends it on 31 December |
 
 This file is a plan, and its thresholds are hypotheses until people play. The starter on `main` holds the one file that opens by double click, the log with its key 0, the quick check and the look reader. The results are written by the owner, in the "Gates" table of the game's `DESIGN.md`.
@@ -65,7 +65,7 @@ The hours count from the start of the day, and the owner names the start through
   3. When that answer agrees with the note, the lead sends the owner the line of [`sheets/message-of-the-day.md`](sheets/message-of-the-day.md) for the change of lead, and starts no work after it. A message of the owner that still reaches the former session is passed on to the new one unchanged.
   4. The lead reads its context after each finished row. At 300,000 tokens before hour 8 it launches no further brief, lets the running agents end, joins and pushes their work, and makes the change then, with the next three steps of that hour in the note. The change at hour 8 is then left out, unless the new session has reached 300,000 as well.
   5. With nobody at the table the change is made at hour 7:30, after the owner's round, and the new session speaks from hour 8 on.
-- **The owner's words.** Players of games made in a similar way single out the words and the menus (the team's desk study of 23 December 2026, kept outside `main`: two games, about nine reviewers, read in part). The lead enters the owner's changes in three languages and runs the full check, about nine minutes together (the full check alone took 2 to 4 minutes on a quiet machine on 26 December 2026), and the owner plays one more round on the new file. It takes the number 1 with its own commit in the name, and the owner deletes the former file 1. When the time before the pair is too short for that, the pair plays the file the owner has already played, and the new words go into the next version.
+- **The owner's words.** Players of games made in a similar way single out the words and the menus (the team's desk study of 23 December 2026, kept outside `main`: two games, about nine reviewers, read in part). The lead enters the owner's changes in three languages and runs the full check, about nine minutes together (the full check alone took 2.3 to 4 minutes on four processors on 26 December 2026), and the owner plays one more round on the new file. It takes the number 1 with its own commit in the name, and the owner deletes the former file 1. When the time before the pair is too short for that, the pair plays the file the owner has already played, and the new words go into the next version.
 - **The pick.** At 0:45 the owner sees all three pitches, each with its state, and picks any of them. The gate in step 1 of `/jam-kickoff` gives the state: it says whether a rule can be built as written. For the owner the lead numbers the pitches in the game master's order, those that pass ahead of those that are out, and a pitch that is tried later is number 4. When every pitch beside the picked one is out, the pitch ranked next is the one with the shortest list of open points, and the designer repairs it while the engineer builds the first. When the owner prefers one of the five other seeds, that seed is worked out and checked before the scaffold, and gate 4 moves by the same minutes: 23 for the checks and the repair, and the designer's writing.
 - **When no pitch passes,** one new pitch is tried once, within the limits of the section "Usage and checks". The owner picks among all pitches at 1:15 at the latest, and gate 4 moves by up to 30 minutes.
 - **When gate 4 moves,** the call, the look and the accepted words move by the same minutes, after a no as well, and the owner tells visitor 3.
@@ -87,7 +87,7 @@ The pair plays the newest commit that passes the full check and on which the own
 |---|---|---|
 | `1-game-<commit>.html` | The build for the pair | For the pair |
 | `2-standby-<commit>.html` | The last earlier commit that passed. When no other exists, this is the build of gate 4. | When file 1 stops for the second time |
-| `3-sample-74f6879.html` | The starter's sample for two players. Its title opens with "1 player" chosen: the owner presses `2` each time it is opened or loaded again, and then both players press their keys. | When file 2 stops for the second time |
+| `3-sample-fb3fd7b.html` | The starter's sample for two players. Its title opens with "2 players" chosen, and the round starts when both players have pressed their keys. | When file 2 stops for the second time |
 | `4-same-potato-6742fce.html` | Same Potato, without the log | After the cards |
 
 The lead makes them from the repository root and sends them in one message. Files 1 to 3 keep the log, and all four open by a double click with no network. On 26 December 2026 these commands made the four files in 18 seconds, and each opened from its file address without a request to a server (automated demo QA).
@@ -103,7 +103,7 @@ make_file() {  # name, commit, folder, npm script, output
 }
 make_file 1-game <commit for the pair> <game-id> build:session dist-session/index.html
 make_file 2-standby <last earlier commit that passed> <game-id> build:session dist-session/index.html
-make_file 3-sample 74f6879 templates/game-starter build:session dist-session/index.html
+make_file 3-sample fb3fd7b templates/game-starter build:session dist-session/index.html
 make_file 4-same-potato 6742fce same-potato build dist/index.html
 ```
 
@@ -178,7 +178,7 @@ Seven practice themes remain: *Echo · Thaw · Threshold · Too Many · Unfold �
 - [x] The practice run is done, and its minutes stand in the table below.
 - [x] A fresh scaffold from the starter of the day passes the quick check and the full check, and the commit is named at the top of this file.
 - [ ] Both looks pass the look reader, or the day runs in plain shapes.
-- [ ] The owner has files 3 and 4 of the standby rule, the sample and Same Potato, and has opened each once on the laptop, the sample with the key `2`.
+- [ ] The owner has files 3 and 4 of the standby rule, the sample and Same Potato, and has opened each once on the laptop.
 - [ ] The owner has one message with the owner's moments of the day.
 - [x] A fresh agent that holds the session sheet alone says what the owner does and says at ten clock times of the day, and nine of ten answers or more agree with a key written beforehand. On 26 December 2026 ten of ten agreed; the places that this agent found unclear were reworded afterwards (pull request #93). A second fresh agent read the moments that changed after the practice day, with the same result on the same day; the places that it found unclear were reworded afterwards (pull request #106).
 - [ ] The 5-hour window of 2 January opens five hours before the wave. On the evening of 31 December the lead schedules one small call for that moment, counted from the hour of the pair, which is 17:00 when the owner names no other.
@@ -209,7 +209,7 @@ The run took place on 22 December 2026 from 15:10 to 17:47 UTC, with the pitch S
 - **The one file** played a full round from its file address without a request to a server, and its log gave M1 to M6, M11 and M12.
 - **The cold play** left two findings of four that held as reported, one that held with other numbers, and one that the running game disproved. On the day the lead tries each finding on the build before a repair is briefed.
 
-**The practice day of 26 December 2026** ran the whole day once, without people, with the pitch Bless You! (theme "Transmission") on the starter of the day. Its record is `docs/ggj-2027/practice-2026-12-26/DAY.md` on branch `checkpoint/practice-run-bless-you-2026-12-26`. Evidence class: automated demo QA. An owner who takes time for an answer adds that time.
+**The practice day of 26 December 2026** ran the whole day once, without people, with the pitch Bless You! (theme "Transmission") on starter commit `74f6879`. Its record is `docs/ggj-2027/practice-2026-12-26/DAY.md` on branch `checkpoint/practice-run-bless-you-2026-12-26`. Evidence class: automated demo QA. An owner who takes time for an answer adds that time.
 
 | Row of the day | Minutes planned | Minutes measured |
 |---|---|---|
@@ -238,7 +238,7 @@ When a measured row is longer than its plan, hour 0 moves earlier by the differe
 | M8 | Help: time, words asked, words given | The owner | Any help before the end of the first full round: gate 3 is open. |
 | M9 | Each player's word for the theme | The two cards | One accepted word passes gate 2. Both words are recorded. |
 | M10 | The sentence as said back, and what the clip showed | The owner, on the telephone | Gate 1 needs the verb and the twist. When the clip is described with no act between the two, the opening picture is a repair. |
-| M11 | Longest frame gap, and gaps above 50 ms | Log | The first reading on a physical laptop. The log holds only gaps above 50 ms: when the reader prints 0 ms, the record says "no gap above 50 ms". More than one gap each second: a repair. |
+| M11 | Longest frame gap, and gaps above 50 ms | Log | The first reading on a physical laptop. The log holds only gaps above 50 ms; without one the reader prints "M11 no gap between two frames above 50 ms during a round", with the seconds played, and the record says the same. More than one gap each second: a repair. |
 | M12 | Most keys held at once | Log | Below what the film shows: a USB keyboard belongs to the booth. |
 | M13 | Minutes for each row of the day, usage for each brief, minutes of the owner | `producer`, in `WAVES.md` | They replace the figures of rehearsal 1 in the playbook. |
 | M14 | The smallest line read with ease from two metres | The owner | It sets the text size of the booth build. |
