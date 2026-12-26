@@ -1,45 +1,47 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { collectMotes, huntShades, walkIntoShades } from '../src/bots.js';
+import { createBot, createRandom, PLANS } from '../src/bots.js';
+import { playDuel } from './duel.mjs';
 
-const player = (changes = {}) => ({ x: 600, y: 300, isIn: true, canAct: true, ...changes });
-const field = (changes = {}) => ({ players: [player()], motes: [], shades: [], ...changes });
+const car = (changes = {}) => ({ x: 0, y: 0, heading: 0, steer: 0, gear: 1, ducks: 3, pulls: 0, isInWater: false, isKeyAwake: true, ...changes });
+const field = (players, elapsedSeconds = 10) => ({ elapsedSeconds, duck: { x: 0, y: -200 }, players });
 
-for (const bot of [collectMotes, huntShades]) {
-  test(`${bot.name} dashes at a shade that is near, and leaves it while the dash cools down`, () => {
-    const shades = [{ x: 700, y: 300 }];
-    assert.deepEqual(bot(field({ shades }), 0), { x: 1, y: 0, act: true });
-    assert.deepEqual(bot(field({ shades, players: [player({ canAct: false })] }), 0), { x: -1, y: 0, act: false });
-  });
-
-  test(`${bot.name} goes to the nearest mote when no shade is on the field`, () => {
-    const motes = [{ x: 100, y: 300 }, { x: 650, y: 200 }];
-    assert.deepEqual(bot(field({ motes }), 0), { x: 1, y: -1, act: false });
-  });
-
-  test(`${bot.name} rests when the player is out or nothing is on the field`, () => {
-    const motes = [{ x: 100, y: 300 }];
-    assert.deepEqual(bot(field({ motes, players: [player({ isIn: false })] }), 0), { x: 0, y: 0, act: false });
-    assert.deepEqual(bot(field(), 0), { x: 0, y: 0, act: false });
-  });
+// bot 看同一刻的场地，经过 seconds 秒，返回它第一次按动作键的时刻；没有按时返回 null
+function firstPress(plan, players, seconds) {
+  const bot = createBot(plan, createRandom(1));
+  bot(field(players(0), 10), 0);
+  for (let time = 1 / 60; time <= seconds; time += 1 / 60) if (bot(field(players(time), 10 + time), 0).act) return time;
+  return null;
 }
 
-test('a shade far away draws the hunter and leaves the collector at its motes', () => {
-  const far = field({ motes: [{ x: 700, y: 300 }], shades: [{ x: 100, y: 300 }] });
-  assert.deepEqual(collectMotes(far, 0), { x: 1, y: 0, act: false });
-  assert.deepEqual(huntShades(far, 0), { x: -1, y: 0, act: false });
-  assert.deepEqual(huntShades({ ...far, players: [player({ canAct: false })] }, 0), { x: 1, y: 0, act: false });
+test('act pulls when the rival has the water right behind, and leaves the lever alone when the rival is in the middle', () => {
+  // 车顶没有满，所以没有可以随便用掉的鸭子
+  const own = car({ x: -100, y: 0, heading: 0, gear: 1, ducks: 2 });
+  const atShore = car({ x: 250, y: 0, heading: 0, gear: -1 });
+  assert.ok(firstPress(PLANS.act, () => [own, atShore], 0.5) !== null);
+  assert.equal(firstPress(PLANS.act, () => [own, car({ x: 60, heading: Math.PI / 2, gear: -1 })], 0.5), null);
 });
 
-test('the losing bot walks into the nearest shade without a dash, and rests without one', () => {
-  const near = field({ motes: [{ x: 500, y: 300 }], shades: [{ x: 100, y: 300 }, { x: 640, y: 200 }] });
-  assert.deepEqual(walkIntoShades(near, 0), { x: 1, y: -1, act: false });
-  assert.deepEqual(walkIntoShades({ ...near, shades: [] }, 0), { x: 0, y: 0, act: false });
-  assert.deepEqual(walkIntoShades({ ...near, players: [player({ isIn: false })] }, 0), { x: 0, y: 0, act: false });
+test('act presses in vain with no duck when its own car is lost', () => {
+  const lost = car({ x: 265, y: 0, heading: 0, gear: 1, ducks: 0 });
+  assert.ok(firstPress(PLANS.act, () => [lost, car({ gear: -1 })], 0.5) !== null);
 });
 
-test('each bot plays the player whose number it is given', () => {
-  const motes = [{ x: 600, y: 100 }];
-  const players = [player({ isIn: false }), player({ x: 200, y: 100 })];
-  assert.deepEqual(collectMotes(field({ motes, players }), 1), { x: 1, y: 0, act: false });
+test('wait answers a pull of the rival after 0.28 to 0.48 s, once, and presses nothing by itself', () => {
+  const calm = [car(), car({ x: 100, gear: -1 })];
+  assert.equal(firstPress(PLANS.wait, () => calm, 3), null);
+  const answer = firstPress(PLANS.wait, (time) => [car({ gear: time > 0 ? -1 : 1 }), car({ x: 100, pulls: time > 0 ? 1 : 0 })], 3);
+  assert.ok(answer >= 0.28 && answer <= 0.48 + 2 / 60, `the answer comes after ${answer} s`);
+});
+
+test('never presses nothing for a whole round, and one seed gives one round', () => {
+  assert.equal(playDuel(['never', 'act'], 4).players[0].pulls, 0);
+  assert.deepEqual(playDuel(['act', 'act'], 2), playDuel(['act', 'act'], 2));
+});
+
+test('every direction of a bot is a key that a player has', () => {
+  const bot = createBot(PLANS.act, createRandom(1));
+  const { x, y } = bot(field([car(), car({ x: 100, gear: -1 })]), 0);
+  assert.ok([-1, 0, 1].includes(x));
+  assert.equal(y, 0);
 });

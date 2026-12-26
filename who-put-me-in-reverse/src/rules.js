@@ -1,187 +1,209 @@
 // 纯规则函数：只做计算，不依赖 Phaser，可以直接在 Node 里测试。
 // 一局的状态是一个对象（round），改变状态的函数都返回新的 round，传入的 round 保持不变。
+//
+// round：
+//   mode, finished
+//   secondsLeft, elapsedSeconds, openingSecondsLeft
+//   reverseIndex   此刻倒着开的那辆车的编号。前进与倒车只有这一个来源，所以每一刻恰好有一辆车倒着开，另一辆前进
+//   glow           { players, secondsLeft }：拉杆亮着的剩余时间，以及刚才拉动它的玩家的编号（同一步里两个人都拉时有两个）
+//   duck           { x, y, waitSecondsLeft }：岛上的鸭子，waitSecondsLeft 是 0 时可以拿走
+//   players        按玩家编号排列，见 createPlayerState
+//
+// 坐标以岛的中心为原点，x 向右，y 向下。heading 是车头的方向，0 朝右，数值变大时车头向司机的右边转。
 import { MODE_PLAYER_COUNTS } from './modes.js';
 
-export function createPlayerState(tuning) {
-  return {
-    score: 0,
-    lives: tuning.player.lives,
-    combo: 0,
-    comboSecondsLeft: 0,
-    collected: 0,
-    smashed: 0,
-    dashes: 0,
-    dashSecondsLeft: 0,
-    dashCooldownSecondsLeft: 0,
-    safeSecondsLeft: 0,
-  };
+// 规则总是一步一步前进，每一步是 1/60 秒的游戏时间
+export const STEP_SECONDS = 1 / 60;
+
+const TAU = Math.PI * 2;
+const STARTS = [
+  { side: -1, heading: -Math.PI / 2 },
+  { side: 1, heading: Math.PI / 2 },
+];
+
+const createPlayerState = ({ side, heading }, tuning) => ({
+  x: side * tuning.car.startDistance,
+  y: 0,
+  heading,
+  // 这一步的转向：-1 是左，1 是右
+  steer: 0,
+  turnedRadians: 0,
+  ducks: tuning.duck.atStart,
+  ducksTaken: 0,
+  points: 0,
+  pulls: 0,
+  restSecondsLeft: 0,
+  // 大于 0 时车在水里
+  waterSecondsLeft: 0,
+});
+
+// random 返回 0 到 1 之间的数，0 包括在内
+function placeDuck(random, waitSecondsLeft, tuning) {
+  const { nearest, farthest } = tuning.duck;
+  const angle = random() * TAU;
+  const distance = tuning.island.radius * (nearest + (farthest - nearest) * random());
+  return { x: Math.cos(angle) * distance, y: Math.sin(angle) * distance, waitSecondsLeft };
 }
 
 // mode 是 MODE_PLAYER_COUNTS 里的 id；players 按玩家编号排列，第 0 项是玩家 1
-export function createRoundState(mode, tuning) {
+export function createRoundState(mode, random, tuning) {
   const playerCount = MODE_PLAYER_COUNTS[mode];
   if (playerCount === undefined) throw new Error(`Unknown mode "${mode}"`);
   return {
     mode,
-    players: Array.from({ length: playerCount }, () => createPlayerState(tuning)),
-    secondsLeft: tuning.roundSeconds,
-    openingSecondsLeft: tuning.opening.safeSeconds,
-    elapsedSeconds: 0,
-    spawnSecondsLeft: tuning.shade.firstSpawnSeconds,
     finished: false,
+    secondsLeft: tuning.roundSeconds,
+    elapsedSeconds: 0,
+    openingSecondsLeft: tuning.opening.waitSeconds,
+    reverseIndex: 1,
+    glow: { players: [], secondsLeft: 0 },
+    duck: placeDuck(random, 0, tuning),
+    players: STARTS.slice(0, playerCount).map((start) => createPlayerState(start, tuning)),
   };
 }
 
-// 生命为 0 的玩家出局，离开场地，其他玩家继续
-export function isIn(player) {
-  return player.lives > 0;
+export const isInWater = (player) => player.waterSecondsLeft > 0;
+
+// 车沿车头的方向前进是 1，沿相反的方向倒着开是 -1
+export const gearOf = (round, index) => (round.reverseIndex === index ? -1 : 1);
+
+// 倒计时走一步。剩下不到半步的时候算作 0，所以累积的浮点误差不会让它多走一步
+function countDown(secondsLeft) {
+  const next = secondsLeft - STEP_SECONDS;
+  return next < STEP_SECONDS / 2 ? 0 : next;
 }
 
-function replacePlayer(round, index, player) {
-  return { ...round, players: round.players.map((current, position) => (position === index ? player : current)) };
+// 玩家 index 现在按下动作键的结果：'pull' 拉动拉杆，'quack' 车顶没有鸭子，'refused' 这个键还没有作用
+export function pressOutcome(round, index) {
+  const player = round.players[index];
+  if (player.ducks === 0) return 'quack';
+  return round.openingSecondsLeft > 0 || player.restSecondsLeft > 0 ? 'refused' : 'pull';
 }
 
-// 时间前进 seconds 秒。spawnShade 为 true 表示这一步要放出一个 shade，下一次的倒计时已经重新开始
-export function advanceRound(round, seconds, tuning) {
-  const players = round.players.map((player) => {
-    const comboSecondsLeft = player.combo > 0 ? player.comboSecondsLeft - seconds : player.comboSecondsLeft;
-    return {
-      ...player,
-      dashSecondsLeft: Math.max(0, player.dashSecondsLeft - seconds),
-      dashCooldownSecondsLeft: Math.max(0, player.dashCooldownSecondsLeft - seconds),
-      safeSecondsLeft: Math.max(0, player.safeSecondsLeft - seconds),
-      combo: player.combo > 0 && comboSecondsLeft <= 0 ? 0 : player.combo,
-      comboSecondsLeft,
-    };
+export const canPull = (round, index) => !round.finished && pressOutcome(round, index) === 'pull';
+
+// 车按 steer 与 gear 开 seconds 秒之后的位置与方向，bot 也用它预测
+export function drive({ x, y, heading }, steer, gear, seconds, tuning) {
+  const nextHeading = heading + steer * tuning.car.turnRadiansPerSecond * seconds;
+  const distance = gear * tuning.car.speed * seconds;
+  return { x: x + Math.cos(nextHeading) * distance, y: y + Math.sin(nextHeading) * distance, heading: nextHeading };
+}
+
+export const isOffIsland = ({ x, y }, tuning) => Math.hypot(x, y) > tuning.island.radius;
+
+const withPlayers = (round, change) => ({ ...round, players: round.players.map(change) });
+
+// 同一步里的按下都从这一步开始时的状态判断，所以两个人都拉动时各付一只鸭子，车的方向换了两次，与原来相同
+function applyPresses(round, inputs, happenings, tuning) {
+  const outcomes = inputs.map(({ pressed }, index) => (pressed ? pressOutcome(round, index) : null));
+  outcomes.forEach((outcome, player) => {
+    if (outcome !== null) happenings.push({ id: outcome, player });
   });
-  const elapsedSeconds = round.elapsedSeconds + seconds;
-  const spawnShade = round.spawnSecondsLeft - seconds <= 0;
+  const pullers = outcomes.flatMap((outcome, index) => (outcome === 'pull' ? [index] : []));
+  if (pullers.length === 0) return round;
+  const pulled = withPlayers(round, (player, index) =>
+    pullers.includes(index) ? { ...player, ducks: player.ducks - 1, pulls: player.pulls + 1, restSecondsLeft: tuning.lever.restSeconds } : player,
+  );
   return {
-    spawnShade,
+    ...pulled,
+    reverseIndex: pullers.length === 1 ? 1 - round.reverseIndex : round.reverseIndex,
+    glow: { players: pullers, secondsLeft: tuning.lever.glowSeconds },
+  };
+}
+
+// 岛上的车开一步。水里的车等待；等待结束的那一步，它回到中心，下一步开始开
+function moveCars(round, inputs, happenings, random, tuning) {
+  return withPlayers(round, (player, index) => {
+    if (isInWater(player)) {
+      const waterSecondsLeft = countDown(player.waterSecondsLeft);
+      if (waterSecondsLeft > 0) return { ...player, steer: 0, waterSecondsLeft };
+      happenings.push({ id: 'back', player: index });
+      const ducks = player.ducks === 0 ? tuning.duck.gift : player.ducks;
+      return { ...player, steer: 0, waterSecondsLeft, x: 0, y: 0, heading: random() * TAU, ducks };
+    }
+    const { steer } = inputs[index];
+    const pose = drive(player, steer, gearOf(round, index), STEP_SECONDS, tuning);
+    return { ...player, ...pose, steer, turnedRadians: player.turnedRadians + Math.abs(pose.heading - player.heading) };
+  });
+}
+
+// 离鸭子最近的车拿走它；两辆车一样近时由 random 决定。车顶已经满的车也拿走它
+function takeDuck(round, happenings, random, tuning) {
+  const { duck, players } = round;
+  if (duck.waitSecondsLeft > 0) return round;
+  const distances = players.map((player) => (isInWater(player) ? Infinity : Math.hypot(player.x - duck.x, player.y - duck.y)));
+  const nearest = Math.min(...distances);
+  if (nearest > tuning.duck.reach) return round;
+  const takers = distances.flatMap((distance, index) => (distance === nearest ? [index] : []));
+  const taker = takers.length === 1 ? takers[0] : takers[Math.floor(random() * takers.length)];
+  happenings.push({ id: 'duck', player: taker, x: duck.x, y: duck.y });
+  const taken = withPlayers(round, (player, index) =>
+    index === taker ? { ...player, ducks: Math.min(tuning.duck.roofLimit, player.ducks + 1), ducksTaken: player.ducksTaken + 1 } : player,
+  );
+  return { ...taken, duck: placeDuck(random, tuning.duck.waitSeconds, tuning) };
+}
+
+// 岛上的两辆车靠得太近时，沿着它们之间的连线各退一半。正好在同一点上的两辆车没有连线，它们自己开走
+function pushApart(round, tuning) {
+  const [first, second] = round.players;
+  if (isInWater(first) || isInWater(second)) return round;
+  const [dx, dy] = [second.x - first.x, second.y - first.y];
+  const distance = Math.hypot(dx, dy);
+  if (distance === 0 || distance >= tuning.car.gap) return round;
+  const share = (tuning.car.gap - distance) / 2 / distance;
+  return withPlayers(round, (player, index) => {
+    const side = index === 0 ? -1 : 1;
+    return { ...player, x: player.x + side * dx * share, y: player.y + side * dy * share };
+  });
+}
+
+// 离开岛的每辆车各自给另一个玩家一分，不论是谁拉动了拉杆
+function splash(round, happenings, tuning) {
+  const isSplashing = round.players.map((player) => !isInWater(player) && isOffIsland(player, tuning));
+  isSplashing.forEach((splashes, player) => {
+    if (splashes) happenings.push({ id: 'splash', player });
+  });
+  return withPlayers(round, (player, index) => ({
+    ...player,
+    waterSecondsLeft: isSplashing[index] ? tuning.car.waterSeconds : player.waterSecondsLeft,
+    points: player.points + (isSplashing[1 - index] ? 1 : 0),
+  }));
+}
+
+// 一局前进一步。inputs[index] 是 { steer, pressed }：steer 从 -1（左）到 1（右），pressed 表示这一步按下了动作键。
+// 返回 { round, happenings }，happenings 是这一步发生的事，按发生的次序排列，每一项是 { id, player }，
+// id 是 'pull'、'quack'、'refused'、'back'、'duck'（还有鸭子的 x 与 y）或 'splash'
+export function advanceRound(round, inputs, random, tuning) {
+  const happenings = [];
+  const pressed = applyPresses(round, inputs, happenings, tuning);
+  const moved = moveCars(pressed, inputs, happenings, random, tuning);
+  const taken = takeDuck(moved, happenings, random, tuning);
+  const splashed = splash(pushApart(taken, tuning), happenings, tuning);
+  const next = withPlayers(splashed, (player) => ({ ...player, restSecondsLeft: countDown(player.restSecondsLeft) }));
+  return {
+    happenings,
     round: {
-      ...round,
-      players,
-      elapsedSeconds,
-      secondsLeft: Math.max(0, round.secondsLeft - seconds),
-      openingSecondsLeft: Math.max(0, round.openingSecondsLeft - seconds),
-      spawnSecondsLeft: spawnShade ? shadeSpawnDelay(elapsedSeconds, tuning) : round.spawnSecondsLeft - seconds,
+      ...next,
+      secondsLeft: countDown(round.secondsLeft),
+      elapsedSeconds: round.elapsedSeconds + STEP_SECONDS,
+      openingSecondsLeft: countDown(round.openingSecondsLeft),
+      glow: { ...next.glow, secondsLeft: countDown(next.glow.secondsLeft) },
+      duck: { ...next.duck, waitSecondsLeft: countDown(next.duck.waitSecondsLeft) },
     },
   };
 }
 
-// 玩家 index 有机会 dash：他还在场上，这一局还没有结束
-const hasDash = (round, index) => !round.finished && isIn(round.players[index]);
-// 一局刚刚开始时，以及玩家自己的冷却中，dash 还不能用
-const isDashWaiting = (round, index) => round.openingSecondsLeft > 0 || round.players[index].dashCooldownSecondsLeft > 0;
+// 一局还在进行时返回 null，时间用完时是 'timeUp'
+export const roundEndReason = (round) => (round.secondsLeft === 0 ? 'timeUp' : null);
 
-// 现在按下 dash 有作用
-export function canDash(round, index) {
-  return hasDash(round, index) && !isDashWaiting(round, index);
-}
+const higher = ([first, second]) => (first > second ? 0 : 1);
 
-// dash 期间玩家无敌，碰到的 shade 被撞碎。dash 现在没有作用时返回 null
-export function startDash(round, index, tuning) {
-  if (!canDash(round, index)) return null;
-  const player = round.players[index];
-  return replacePlayer(round, index, {
-    ...player,
-    dashSecondsLeft: tuning.dash.seconds,
-    dashCooldownSecondsLeft: tuning.dash.cooldownSeconds,
-    dashes: player.dashes + 1,
-  });
-}
-
-// 还在场上的玩家在一局刚刚开始时或冷却中按下 dash，这次按下被拒绝，画面与声音给出回答
-export function isDashRefused(round, index) {
-  return hasDash(round, index) && isDashWaiting(round, index);
-}
-
-// mote 的分数归碰到它的玩家
-export function pickupMote(round, index, tuning) {
-  const player = round.players[index];
-  const combo = player.combo + 1;
-  const gained = pickupScore(combo, tuning);
-  const next = {
-    ...player,
-    combo,
-    comboSecondsLeft: tuning.combo.windowSeconds,
-    collected: player.collected + 1,
-    score: player.score + gained,
-  };
-  return { round: replacePlayer(round, index, next), gained };
-}
-
-// 玩家 index 碰到一个 shade。outcome：'smash' 撞碎 shade 并得分，'hit' 失去一条生命，
-// 'out' 失去最后一条生命而出局，'none' 什么也不发生（无敌时间里，或者玩家已经出局）
-export function touchShade(round, index, tuning) {
-  const player = round.players[index];
-  if (round.finished || !isIn(player)) return { round, outcome: 'none', gained: 0 };
-  if (player.dashSecondsLeft > 0) {
-    const gained = smashScore(player.combo, tuning);
-    const next = { ...player, smashed: player.smashed + 1, score: player.score + gained };
-    return { round: replacePlayer(round, index, next), outcome: 'smash', gained };
-  }
-  if (player.safeSecondsLeft > 0) return { round, outcome: 'none', gained: 0 };
-  const next = { ...player, lives: player.lives - 1, combo: 0, safeSecondsLeft: tuning.player.safeSeconds };
-  return { round: replacePlayer(round, index, next), outcome: isIn(next) ? 'hit' : 'out', gained: 0 };
-}
-
-// 每个 shade 追向离它最近、还没有出局的玩家。points 与 round.players 按同样的顺序排列。
-// 没有玩家留在场上时返回 -1
-export function chasedPlayerIndex(shade, points, players) {
-  let chosen = -1;
-  let chosenDistance = Infinity;
-  points.forEach((point, index) => {
-    if (!isIn(players[index])) return;
-    const distance = Math.hypot(point.x - shade.x, point.y - shade.y);
-    if (distance < chosenDistance) {
-      chosen = index;
-      chosenDistance = distance;
-    }
-  });
-  return chosen;
-}
-
-// 一局还在进行时返回 null。全部玩家出局是 'caught'，时间用完是 'timeUp'
-export function roundEndReason(round) {
-  if (!round.players.some(isIn)) return 'caught';
-  if (round.secondsLeft === 0) return 'timeUp';
-  return null;
-}
-
-// 结算：每个玩家的成绩、全部玩家的总分，以及得分最高的玩家编号（从 0 开始）；最高分相同时 leader 为 null
+// 结算：每个玩家的成绩、获胜的玩家编号，以及由什么决定：'points' 分数，'pulls' 分数相同时拉动拉杆的次数。平局时两项都是 null
 export function roundResult(round, reason) {
-  const players = round.players.map(({ score, collected, smashed }) => ({ score, collected, smashed }));
-  const scores = players.map((player) => player.score);
-  const best = Math.max(...scores);
-  const leaders = scores.flatMap((score, index) => (score === best ? [index] : []));
-  return {
-    reason,
-    mode: round.mode,
-    players,
-    total: scores.reduce((sum, score) => sum + score, 0),
-    leader: leaders.length === 1 ? leaders[0] : null,
-  };
-}
-
-export function comboMultiplier(combo, tuning) {
-  return Math.min(tuning.combo.maxMultiplier, 1 + Math.floor(combo / tuning.combo.step));
-}
-
-export function pickupScore(combo, tuning) {
-  return tuning.mote.score * comboMultiplier(combo, tuning);
-}
-
-export function smashScore(combo, tuning) {
-  return tuning.shade.smashScore * comboMultiplier(combo, tuning);
-}
-
-export function shadeSpeed(elapsedSeconds, tuning) {
-  return Math.min(tuning.shade.maxSpeed, tuning.shade.speed + tuning.shade.speedGain * elapsedSeconds);
-}
-
-export function shadeSpawnDelay(elapsedSeconds, tuning) {
-  return Math.max(tuning.shade.minSpawnSeconds, tuning.shade.spawnSeconds - tuning.shade.spawnSpeedup * elapsedSeconds);
+  const players = round.players.map(({ points, pulls, ducksTaken }) => ({ points, pulls, ducks: ducksTaken }));
+  const decidedBy = ['points', 'pulls'].find((name) => players[0][name] !== players[1][name]) ?? null;
+  const winner = decidedBy === null ? null : higher(players.map((player) => player[decidedBy]));
+  return { reason, mode: round.mode, players, winner, decidedBy };
 }
 
 // 一次点按是否算作 tap：按下时间短，并且手指几乎没有移动
