@@ -90,7 +90,7 @@ gantt
     Q18 last-day drill :2027-01-13, 2d
     Q20 opening drill :2027-01-20, 1d
     section Starter workshop
-    Q2 repairs and named commit :done, 2026-12-23, 1d
+    Q2 repairs and named commit :done, 2026-12-23, 4d
     Q7 to Q9 built :done, 2026-12-23, 1d
     Q7 to Q9 review, merge on 3 January :2026-12-23, 12d
     Q15 repairs and carrying :2027-01-04, 5d
