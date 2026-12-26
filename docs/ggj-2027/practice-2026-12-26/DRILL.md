@@ -26,6 +26,7 @@ Evidence class: agents' texts and agent models. Nobody has played any of these p
 | Waves | d, second verdict | 09:56:51 | 09:57:50 | 1.0 | 5 | 47% | 6% |
 | Waves | whole step | 09:35:21 | 09:57:50 | 22.5 | 45, the pick not included | from 30% to 47% | from 4% to 6% |
 | Lost and Found | a, seeds and pitches | 09:58:18 | 10:04:39 | 6.4 | 16 | 51% | 7% |
+| Lost and Found | b, three checks at the same time: 5.9, 11.3 and 4.9 minutes | 10:05:16 | 10:16:34 | 11.3 | 12 | 58% | 8% |
 
 ## Cards
 
@@ -65,10 +66,26 @@ Which card changed a seed, a pitch or a verdict, and the minutes that the card c
 | Waves | 2, 3 | G-35 | The turn that passes to the loser; the face that coughs | Designer, game master |
 | Waves | 3 | G-19 | The limit of four noises for one holder | Game master |
 | Waves | all | G-24, G-28, G-34 | Nothing | Designer, game masters |
+| Lost and Found | seeds | G-14 | One seed, which did not become a pitch | Designer |
+| Lost and Found | 1 | G-13 | The whole rule | Designer |
+| Lost and Found | seeds, 1, 2 | G-32 | Two seeds, one of them pitch 2; in the check of pitch 1 the garment pulled off the body, the main repair; in pitch 2 the shared mishap is counted | Designer, game masters |
+| Lost and Found | 2, 3 | G-6 | The speed of the thief; in the check of pitch 2 the word, a number and the repair; in the check of pitch 3 the time of the shadow | Designer, game masters |
+| Lost and Found | 1, 2 | G-16 | The waiting plan that steers like "Act" | Designer |
+| Lost and Found | 2, 3 | G-18 | The stumble with a working key; in the check of pitch 3 the key that works in every state | Designer, game master |
+| Lost and Found | 1, 2, 3 | G-20 | The answer to Q7 | Designer, game masters |
+| Lost and Found | 1, 2, 3 | G-21 | The seconds in Q7 | Designer |
+| Lost and Found | 1, 3 | G-22 | The call; with G-5 the price of a press in pitch 3 | Designer, game masters |
+| Lost and Found | 1 | G-24 | The name of the figure in front of the call | Game master |
+| Lost and Found | 1, 2 | G-30 | What the first person does alone | Designer |
+| Lost and Found | 1, 2, 3 | G-35 | The part of the loser | Designer |
+| Lost and Found | 3 | G-5, G-7 | The price of a press; the row of marks as an aim | Game master |
+| Lost and Found | all | G-15, G-17, G-25 to G-28, G-33, G-34 | Nothing | Designer, game masters |
 
 Minutes of the card checks for Roots: the designer wrote the answers in 0.1 minute for each pitch, the reading and the models left out. The game master of pitch 1 needed 0.2 minutes after the reading, the one of pitch 3 needed 1.0 with a run of the model, and the one of pitch 2 did not measure it. The cards were read in one or two minutes together with the other files.
 
 Minutes of the card checks for Waves: the designer wrote the answers in 0.1 minute for each pitch. The game master of pitch 2 needed 0.9 minutes and up to 0.8 more for a run of the model. The other two did not measure it: they used the cards while they planned the model.
+
+Minutes of the card checks for Lost and Found: the game master of pitch 1 needed 0.7 minutes with one run of the model, the one of pitch 2 needed 0.3. The designer and the game master of pitch 3 did not measure it.
 
 ## Results
 
