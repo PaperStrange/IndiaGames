@@ -44,9 +44,9 @@ The producer names the gates that are "not tested" or "open" on each clock line,
 
 Two counts lead through the jam. From the site's first hour to the feature freeze, hours count forwards. From the freeze on they count backwards from **D**, the hour when the demos start. **U** is the hour when the site opens the uploads. Sites in the study started on Friday evening and stopped development between 15:00 and 17:00 on Sunday, which is hour 45 to 47.
 
-The owner names the first hour, U and D at the start. Clock times of the owner's site stay out of every committed file: the lead keeps them in the git-ignored file `.scratch/site-hours.md`, and `WAVES.md` writes hours of the jam clock and hours before D. After a change of session the owner names them again.
+The owner names the first hour, U and D at the start. Clock times of the owner's site stay out of every committed file: the lead keeps them in the git-ignored file `.scratch/site-hours.md`, and `WAVES.md` writes hours of the jam clock and hours before D. After a change of session the owner names them again, and the restart note (`/checkpoint`) names the head of the game's branch, the source commit of the newest package by its id, and the SHA-256 of the zip that was uploaded.
 
-The right column of both tables is the exit test of a row and names what exists when the row ends. At any hour everything exists that the finished rows name, and every commit among it is pushed.
+The right column of both tables is the exit test of a row and names what exists when the row ends. At any hour everything exists that the finished rows name, and every commit among it is pushed. A package stands outside git and is lost with the machine, so its hashes are committed and its zips have a second place, the owner's laptop.
 
 ### From the site's first hour to the freeze
 
@@ -65,11 +65,11 @@ The right column of both tables is the exit test of a row and names what exists 
 | Hours before D | What happens | Exit test: what exists at the end of the row |
 |---|---|---|
 | D−20, the evening of day two | **Feature freeze.** The owner decides the open cut proposals. From here on the build changes through repairs, words and numbers. | The commit of the freeze, on which `npm run check` has passed |
-| D−20 to D−16 | Defects, the opening thirty seconds, title, end screen, credits, three languages complete. Then `/jam-ship` on this state. In its step 3 the owner reads the title, the lessons, the result lines, the menus, the settings and the text of the game's page aloud once and changes what the owner would never say. | **A version that could be submitted**: the build zip, whose unzipped copy has played a full round, the source zip, the captures, the submission sheet, the statement of AI use, and the play link that serves this version |
+| D−20 to D−16 | Defects, the opening thirty seconds, title, end screen, credits, three languages complete. Then `/jam-ship` on this state. In its step 3 the owner reads the title, the lessons, the result lines, the menus, the settings and the text of the game's page aloud once and changes what the owner would never say. | **A version that could be submitted**: the build zip, whose unzipped copy has played a full round, the source zip, the captures, the submission sheet, the statement of AI use, and the play link that serves this version. The build manifest and the filled sheet, with the source commit and the lines of `SHA256SUMS`, are committed and pushed, and both zips lie on the owner's laptop |
 | D−16 to D−8 | The owner sleeps. `/jam-night`: repairs of defects that a test reproduces, checks, a cold play. | The morning record in `WAVES.md`. The version of the evening is unchanged. |
 | D−8 to D−4 | The owner reads the morning record and plays the build. The one sentence is tested on two people ([`REHEARSAL-3.md`](REHEARSAL-3.md), "The card of the demo"). | The list of the last repairs, each one step for one agent, and the card of the demo in the owner's words |
 | D−4 to D−2 | The last repairs. **The last change is committed two hours before the demos.** | The commit of the last change, with a new version number in `package.json`, on which `npm run check` has passed |
-| D−2 to D−1 | `/jam-ship` on that commit. The owner uploads it and plays the uploaded build in a clean browser. | The uploaded build and the play link serve this version, and both play |
+| D−2 to D−1 | `/jam-ship` on that commit. The owner uploads it and plays the uploaded build in a clean browser. | The uploaded build and the play link serve this version, and both play. The manifest and the filled sheet of this version are committed and pushed, the sheet names the SHA-256 of the zip that was uploaded, and both zips lie on the owner's laptop |
 | D−1 to D | The booth and the large screen are set up ([`sheets/booth-setup.md`](sheets/booth-setup.md)). The owner does the demo once alone, with a clock. One visitor who has agreed is filmed at the booth. | Every line of the sheet is ticked. A visitor starts and restarts alone: gate 6, and the visitors' words for gate 5 |
 | D | The demo before the room (step 8 of `/jam-ship`), then the site's vote. | The demo page of [`sheets/gates-5-and-6.md`](sheets/gates-5-and-6.md) is filled in. Gate 5 |
 
@@ -77,6 +77,7 @@ The right column of both tables is the exit test of a row and names what exists 
 - **At U** the owner uploads the newest version that could be submitted. A later version takes its place up to D−1, where the form lets a team change its files (owner to confirm). When U comes later than D−1, the last version is uploaded at U.
 - **When the site ends the work or closes the uploads earlier than D−1**, that hour takes the place of D−1, and the last change is committed one hour ahead of it.
 - **When the last version fails a check after D−2**, the version of the evening is the entry.
+- **When the machine is lost**, the newest version still stands at the play link and in the zips on the owner's laptop. A new session makes a missing package again from its source commit, as step 3 of `/checkpoint` says. On two practice games of December 2026 the package took 8 to 12 minutes and a played round of the unzipped file 2 more (automated demo QA).
 
 A rehearsal scales the hours up to the freeze to its time budget, and the plan of a rehearsal gives its last hours.
 
