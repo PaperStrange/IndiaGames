@@ -15,6 +15,7 @@ Evidence class: agents' texts and agent models. Nobody has played any of these p
 | Theme | Row | Start | End | Minutes | Planned | 5-hour window after | Week after |
 |---|---|---|---|---|---|---|---|
 | Before the drill | | 09:10 | | | | 7% | 1% |
+| Roots | a, seeds and pitches | 09:10:35 | 09:20:11 | 9.6 | 16 | 18% | 2% |
 
 ## Cards
 
