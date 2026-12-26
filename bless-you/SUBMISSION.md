@@ -10,13 +10,14 @@ globalgamejam.org refuses automated requests, so no agent has seen the jam's for
 
 | Item | Filled by | Value |
 |---|---|---|
-| Game id and version | team | `bless-you`; version: after the packaging |
-| Source commit | team | after the packaging |
-| Build zip, size and SHA-256 | team | after the packaging |
-| Source zip, size and SHA-256 | team | after the packaging |
-| The unzipped build was played by | team, and owner by hand | after the packaging; owner |
+| Game id and version | team | `bless-you` 0.1.0 |
+| Source commit | team | `e4a2031a89cea92dd30e1a99fc3e479875fce2ae` |
+| Build zip, size and SHA-256 | team | `bless-you-0.1.0-build.zip`, 460457 bytes, `c2093bffa60502e9a1eb1c086b233924a29337b7b73b32da6b36843739ddcc04` |
+| Source zip, size and SHA-256 | team | `bless-you-0.1.0-source.zip`, 561018 bytes, `078cfcf33cb3462fc2928b88a398575e46bc166c93afc7828d93784c97c3f2df` |
+| Build manifest, SHA-256 | team | `bless-you-0.1.0.json`, `35c0df5dab0c138e4c7103178ade25fafd8455e88452c9eed3b05326a41e4272` |
+| The unzipped build was played by | team, and owner by hand | An agent's script, one full round on 26 December 2026 (automated demo QA); owner |
 | Languages, and which are unreviewed drafts | team | English; Japanese (draft); Simplified Chinese (draft) |
-| Sent to the owner, and saved by the owner on the laptop: both zips, `SHA256SUMS`, `captures/` and `round.mp4` | team, then owner | after the packaging; owner |
+| Sent to the owner, and saved by the owner on the laptop: both zips, `SHA256SUMS`, `captures/` and `round.mp4` | team, then owner | Skipped on the practice day: nothing was sent |
 
 **A second copy.** The machine of the lead's session can disappear with every file that is in no other place. The lead works in this order:
 

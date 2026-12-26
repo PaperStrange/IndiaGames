@@ -161,10 +161,10 @@ The six gates of `docs/ggj-2027/PLAYBOOK.md`, for a jam or rehearsal game. The o
 
 Filled in after each working session. The owner uses these numbers, together with market feedback, to judge whether Godot or Unity would serve better than the browser.
 
-- Brief or theme received → first playable:
-- Typical time from "change requested" to "change checked in a browser":
-- Hours spent on tooling, and on what:
-- What a player or visitor asked for that a browser canvas does poorly:
+- Brief or theme received → first playable: 1 hour 29 minutes to a full round that passes the full check, 15 of them a wait for the owner (26 December 2026)
+- Typical time from "change requested" to "change checked in a browser": 2, 7 and 10 minutes for the three repairs, without the full check of 4 minutes
+- Hours spent on tooling, and on what: unknown; one script that runs the browser suites side by side
+- What a player or visitor asked for that a browser canvas does poorly: nobody has played
 
 ## Lessons
 

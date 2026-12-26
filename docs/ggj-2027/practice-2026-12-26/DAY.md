@@ -115,3 +115,44 @@ Evidence class: automated demo QA. No line below is a guest's, and gates 1 to 4 
 - Written for the theme before anything was looked up: "Sneezing, or having a cold." and "Passing it on. Giving someone your cold." In the earlier cold play: "Sneeze." and "Contagious."
 - Would have asked: "is a high germ number good or bad?" at 24 s, "why did my sneeze do nothing?" at 57 s. The goal was guessed at 24 s from "+5" and "-5" and read at 85 s in the result.
 - Open after it: no text says how far a sneeze reaches; a round of early sneezes ends with "Big sneezes 0, Hits 0" although each moved a germ; the line "HOLD to breathe in" never says "longer"; Enter also starts the next round and no text says so.
+
+## Review, freeze and package
+
+| Step | Hour | Minutes | Result |
+|---|---|---|---|
+| Independent review of `682c82c` | 2:27 to 2:31 | 3.8 | "Repairs needed": a number text covers the player's face near the top wall, the check for particles is gone, a pointer to a left-out file in a text marked ready to copy |
+| Repairs, second reading | 2:31 to 2:41 | 10 | "Ready" |
+| **The frozen commit `e4a2031`** | 2:40:36 | | Pushed before the packaging |
+| `scripts/package-submission.sh` with the full check inside | to 2:46:38 | 6.0 | The package |
+| The pictures of one round on the unzipped build | after it | 1.4 | 26 pictures and a cover |
+| `round.mp4`, one round with its sound | after it | 1.8 | 84.6 s, 12 MB, mean level -23.1 dB, peak -4.6 dB |
+| **From the frozen commit to the finished package** | | **9.2** | The plan of rehearsal 3 has 20 |
+
+| File | SHA-256, first packing | Second packing |
+|---|---|---|
+| `bless-you-0.1.0-build.zip`, 460457 bytes | `c2093bffa60502e9a1eb1c086b233924a29337b7b73b32da6b36843739ddcc04` | the same |
+| `bless-you-0.1.0-source.zip`, 561018 bytes | `078cfcf33cb3462fc2928b88a398575e46bc166c93afc7828d93784c97c3f2df` | the same |
+| `bless-you-0.1.0.json` | `35c0df5dab0c138e4c7103178ade25fafd8455e88452c9eed3b05326a41e4272` | the same |
+
+- **The second packing** ran from the same commit in another checkout, as `submission.md` describes it, on the same machine with Node 22.24.0, Git 2.43.0 and Zip 3.0. It took 6.7 minutes beside the pictures. The commands of the sheet worked as printed. Another machine was not tried.
+- **Played after the packaging:** one full round from title to result on the unzipped build, by the script of the pictures. From its file address the unzipped `index.html` opened and started a round, without an error or a request to a server.
+- **The licence.** The package stops without a `LICENSE`. The lead wrote option C3 of `REHEARSAL-3.md`, "All rights reserved", as a stand-in, because it gives nothing away that cannot be taken back. The owner's choice is dated 4 January.
+- **Skipped: sending the zips.** The step "directly after the packaging, the lead sends both zips and `SHA256SUMS` to the owner" was not carried out. The owner would have received the two zips and `SHA256SUMS` at hour 2:47, and `captures/` with 26 pictures, `cover.png` and `round.mp4` at hour 2:55. The package exists on this machine alone, and the hashes above prove a new one made from `e4a2031`.
+- Nothing was published, and no pull request was opened.
+
+## Usage of the whole day
+
+| Time | Hour | 5-hour window | Week | After |
+|---|---|---|---|---|
+| 16:42:37 | 2:31 | 50% | 16% | review and the pair's hour |
+| 16:52:37 | 2:41 | 52% | 17% | lessons, repairs |
+| 16:58:29 | 2:47 | 53% | 17% | the package |
+
+From 11% to 53% of one 5-hour window and from 11% to 17% of the week, with 25 briefs (nine up to `DESIGN.md`, then engineer, producer twice, look direction, four rows, two plays, four repairs and texts, review, lessons; further messages to the same agent not counted) and the lead's calls inside: about 1.7 points a brief, where the plan has 7. The highest rate was the wave, 9 points in 25 minutes. No launch waited for usage, and no window ran out. No other work of the account is separated out of these readings.
+
+## What was left out
+
+- `/jam-keep`: no person played, so steps 1 and 3 to 7 have nothing to rest on. The measured speed stands in `bless-you/DESIGN.md`, "Iteration speed", and the lessons as drafts in `lessons.md`. No market view and no keep-or-drop sheet was made.
+- The hours of the day were not waited for. The day's work ended at hour 2:55, and the plan puts the pair at hour 8.
+- The owner's reading of the texts aloud, the round on the laptop and the measures M7 to M10 and M14 to M18.
+- The pot plant of the Should list, which needs a texture, and hats that fly off.

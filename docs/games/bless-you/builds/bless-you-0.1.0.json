@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "kind": "development-preview",
+  "official_release": false,
+  "game": "bless-you",
+  "version": "0.1.0",
+  "source_commit": "e4a2031a89cea92dd30e1a99fc3e479875fce2ae",
+  "build_inventory_sha256": "0ccdf454bcb6f0ae01d34d5e8047278b74ada599f8c204dafe1c985b9bf517af",
+  "build_files": {
+    "index.html": "e013608a4b5643ef6cb0694dd3738327af8e9ba29a0ac10c9dc898e67674757f",
+    "phaser-parts-licenses.txt": "dc1f2ea129e1d3f8b391775fac3aa3d70dafaef39b7cffdf6da53cc9c0852c7c",
+    "third-party-notices.txt": "4c94ed381a09f963f708b06f64d49587b484c77dddad00d8b3ea162163c5c071",
+    "vite-LICENSE.txt": "667e5b2e4df46cf3e8720232143469e2823c353f6efdfa7d1d2aea7ea327c277"
+  },
+  "build_bytes": 1751847,
+  "public_path": "development/bless-you/0.1.0/"
+}
