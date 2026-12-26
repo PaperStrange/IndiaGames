@@ -23,6 +23,9 @@ Evidence class: agents' texts and agent models. Nobody has played any of these p
 | Roots | whole step | 09:10:35 | 09:34:54 | 24.3 | 45 with the owner's pick | from 7% to 30% | from 1% to 4% |
 | Waves | a, seeds and pitches | 09:35:21 | 09:41:11 | 5.8 | 16 | 37% | 5% |
 | Waves | b, three checks at the same time: 11.1, 8.8 and 3.9 minutes | 09:41:47 | 09:52:54 | 11.1 | 12 | 44% | 6% |
+| Waves | c, one repair, with the whole list of pitch 1 measured again | 09:53:12 | 09:56:35 | 3.4 | 6 | 46% | 6% |
+| Waves | d, second verdict | 09:56:51 | 09:57:50 | 1.0 | 5 | 47% | 6% |
+| Waves | whole step | 09:35:21 | 09:57:50 | 22.5 | 45 with the owner's pick | from 30% to 47% | from 4% to 6% |
 
 ## Cards
 
@@ -76,6 +79,11 @@ The state after the repair of row c. "Measured" says whether every cell of Q5 an
 | Roots | 1, Hands Off My Hammock | two | day and night | repairable | all five kept | all four met | passed | yes | strong |
 | Roots | 2, Front Row Only | two | none | repairable | all five kept | condition 2 missed: two who wait have a winner in 99.5% of rounds, two who act in 99% | 75 s in every measured cell | no: E1 for the remaining pairs | repairable |
 | Roots | 3, Just One Slice | one | none | repairable | 3 and 5 kept, the others do not apply | 1 met; 2, 3 and 4 met in the reading for one person that the check wrote down | passed | yes | strong |
+| Waves | 1, Bathtub Manners | two | preparation before one big hit | repairable | all five kept | all four met | passed | yes | strong |
+| Waves | 2, Not You | two | none | repairable | all five kept | all four met, one row with 1500 rounds | passed | yes | repairable: about one second for each result |
+| Waves | 3, Hold My Dragon | a group with one device | none | repairable | 3 and 5 kept, 1 and 2 do not apply, 4 has no meaning (one key) | all four met in the reading for a group that the check wrote down | passed | yes | repairable: 1.8 seconds to hand on a device |
+
+Waves meets the exit test with pitches 1 and 2, after 22.5 minutes; pitch 3 meets it in the reading for a group.
 
 Roots meets the exit test with pitch 1, after 24.3 minutes. Pitch 3 meets it too in the reading for one person: the sheet compares conditions 3 and 4 with "Act" against itself, which has no value for a single player.
 
@@ -84,3 +92,5 @@ Roots meets the exit test with pitch 1, after 24.3 minutes. Pitch 3 meets it too
 | Theme | Pitch | Change | State |
 |---|---|---|---|
 | Roots | 2 | A photo counts a goose's ducklings only when this goose has honked since the last photo | not measured after the second verdict |
+| Waves | 2 | The arm rests for 0.9 seconds after a raised hand and after an answer, in place of 0.3 | not measured after the second verdict |
+| Waves | 3 | Handing on lasts 3.6 seconds, six sounding beats, in place of 1.8 | not measured after the second verdict |
