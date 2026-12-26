@@ -35,6 +35,8 @@ Evidence class: agents' texts and agent models. Nobody has played any of these p
 | Lost and Found | the change named for pitch 3, entered and measured | 10:23:47 | 10:28:41 | 4.9 | 7 | 62% | 8% |
 | Roots | further repair of pitch 2, with the change that the second verdict names | 10:29:07 | 10:33:48 | 4.7 | 6 | 63% | 8% |
 | Roots, Lost and Found | reading of Front Row Only and of Mind the Glasses by a further game master | 10:34:14 | 10:35:32 | 1.3 | 5 | 64% | 8% |
+| Waves | the changes named for pitches 2 and 3, entered and measured: 3.2 and 0.5 minutes | 10:35:55 | 10:39:37 | 3.7 | 8 | 65% | 9% |
+| Whole drill | | 09:10:35 | 10:39:37 | 89.0 | | from 7% to 65% | from 1% to 9% |
 
 ## Cards
 
@@ -137,8 +139,30 @@ Roots meets the exit test with pitch 1, after 24.3 minutes. Pitch 3 meets it too
 | Theme | Pitch | Change | State |
 |---|---|---|---|
 | Roots | 2 | A photo counts a goose's ducklings only when this goose has honked since the last photo | entered and measured in 4.7 minutes: condition 2 of Q5 is met (two who wait have a winner in 0% of rounds, two who act in 99%), E1 75 seconds in all 378 pairs, every other condition met. A player who honks once before each photo loses to "Act" 27 to 72.5 |
-| Waves | 2 | The arm rests for 0.9 seconds after a raised hand and after an answer, in place of 0.3 | not measured after the second verdict |
-| Waves | 3 | Handing on lasts 3.6 seconds, six sounding beats, in place of 1.8 | not measured after the second verdict |
+| Waves | 2 | The arm rests for 0.9 seconds after a raised hand and after an answer, in place of 0.3 | entered and measured in 3.2 minutes: 37.7 hands a round, all four conditions of Q5 and E1 met, N2 99.0%, E2 134. A player who mixes by chance is even with "Act" (45.9 to 48.7 in 1500 rounds), so reading the rival pays only against a habit; the designer changed the promise of the pitch accordingly. No game master has read the text after this change |
+| Waves | 3 | Handing on lasts 3.6 seconds, six sounding beats, in place of 1.8 | entered and measured in 0.5 minutes: the conditions of Q5 and E1 are met in the reading for a group, N2 92.5%. E2 is 81 of 1000 for a limit of 100 (56 in the second reading); at 3.0 seconds it is 98, at 2.4 seconds 115. E2 is outside the gate and is shown with its number, so 3.6 seconds stay in force. A person waits up to 39.6 seconds for the device. No game master has read the text after this change |
+
+## Gaps of the step
+
+- **For one person**: ten places in `roots/check-3.md` and twelve in `lost-and-found/check-3.md`, each with the wording that would have worked (section "The step"). Both checks met these: which result of a round counts, "Act" against itself with the same chance events, two who wait, "Wait" against a rival who is no player, "Stay behind" without a rival, E1 with every pair, and E2 without a leader.
+- **For a group with one device**: twelve places in `waves/check-3.md`, section "The step". The main ones: how one seat is compared with the others, the thresholds of 10 and 15 points when an even share is below 25%, whose presses are left out in E2 (108 and 64 for the two readings), and a limit for the wait of a person.
+- **An open rule passes the gate.** In Lost and Found the second verdict read Mind the Glasses while the rule left open what a wall does to a leap. The further reading asked for it, and the measurement found a plan that beat "Act" 90.5 to 3.5. The designers' models know what a rule does in such a case, and the text of a pitch has to say it. A line in the check would find it: "Name every place where the model decides something that the text leaves open."
+- **"By the clock", plan b**: in Trousers at Dawn, Not You, Front Row Only and Keep Your Head the added presses change few rounds or none, because "Act" already presses whenever it can. Condition 4 then says little about timing.
+- **No card changed a word in a second verdict** of row d. G-6 changed a word once, in the further reading of Mind the Glasses.
+- **The check against the cards takes less than one minute** where it was measured apart (0.1 to 1.0 minutes a pitch, up to 1.7 with a run of the model). Several agents did not take the time separately.
+
+## Departures
+
+- The designer of Roots read `RESEARCH.md` in part, and the one of Lost and Found left `docs/TEAM.md` closed and read the starter's README in part.
+- Several game masters read long cards cut short.
+- Some output of long runs was written under `/tmp` by the harness. The briefs since Waves send output into the models folder; one more case followed, a clock reading during the further repair of Roots.
+- The designer of Roots deleted two output files of runs that had timed out, made in the same task.
+- In the last task for Waves the runs for pitch 3 started before the text of pitch 2 was finished.
+- Three launches have no usage reading of their own, marked "no reading" or "not taken" in the table. The readings before and after them stand between 27% and 62%.
+
+## The owner's reading on 30 December
+
+`SENTENCES.md` holds the nine sentences alone, in the order of the SHA-256 of each title. `WORDS.md`, written and pushed before it, holds the title, theme, words, places and state of each line.
 | Lost and Found | 2 | A loose head leaves along the lunge that hit | entered: the check's model already had this direction for a head from the neck, and a chance turn of 34 degrees (standard deviation) for a head from under the arm; the tables stay valid; the further game master reads "strong" |
 | Lost and Found | 3 | Every round lasts 60 seconds, and a crack takes one mark away | entered and measured in 1.0 minute: limit 3 is kept, all other conditions that apply are met; the further game master reads "repairable" and names the next line |
 | Lost and Found | 3 | Every flight ends 620 px from the man, turned inside the room where a wall stands in the way | entered and measured in 4.9 minutes, with the pause of a flash at 0.6 seconds in place of 0.5. Before it, a player who chose the shortest leap won 90.5 to 3.5 against "Act"; with it, 25.5 to 47. Every condition that applies is met, and a further game master reads "strong" |

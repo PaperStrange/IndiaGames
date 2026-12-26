@@ -28,4 +28,4 @@ Evidence class: agents' texts and agent models. The words "strong" and "repairab
 | 8 | repairable | strong | none | first | passes |
 | 9 | repairable | repairable | strong | third, third, third | out after row d (limit 3: a round could end before 60 seconds); passes after one more repair |
 
-The designers' own recommendations before the second verdict: Hands Off My Hammock for Roots and Keep Your Head for Lost and Found; for Waves see the last section of `waves/pitches.md`. The reasons for each word stand in the verdict files of each theme's folder, and the numbers in `DRILL.md`.
+The designers' own recommendations before the second verdict: Hands Off My Hammock for Roots, Bathtub Manners for Waves and Keep Your Head for Lost and Found. The reasons for each word stand in the verdict files of each theme's folder, and the numbers in `DRILL.md`.
