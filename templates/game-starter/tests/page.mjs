@@ -45,6 +45,17 @@ export async function watchAudio(context, page) {
   return { audio, evaluate };
 }
 
+// 浏览器的 accessibility tree，屏幕阅读器读的就是它。返回 { pictures, texts }：
+// pictures 是每一张图片的名称，texts 是页面上的每一段文字，连续的空白算作一个空格
+export async function readAccessibilityTree(page) {
+  const devtools = await page.context().newCDPSession(page);
+  const { nodes } = await devtools.send('Accessibility.getFullAXTree');
+  await devtools.detach();
+  const namesOf = (roleName) =>
+    nodes.filter(({ ignored, role }) => !ignored && role.value === roleName).map(({ name }) => name.value.replace(/\s+/g, ' ').trim());
+  return { pictures: namesOf('image'), texts: namesOf('StaticText') };
+}
+
 // 停下游戏自己的循环。从这时起，游戏只在 step、stepUntil 与 waitForScene 里前进，每一步是 1/60 秒的游戏时间，
 // 所以结果与机器的快慢无关。按键照样是真实的事件，两次推进之间按下的键在同一步里起作用。
 // 每 stepsPerDrawing 步画出一步，其余的步只计算。resume 让游戏自己的循环从当前的状态继续

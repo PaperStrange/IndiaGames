@@ -37,8 +37,9 @@ Created $destination
 
 Edit these by hand:
   $slug/package.json      "name": "$slug"
-  $slug/index.html        <title>, and the aria-label of <div id="game">, which names the sample game's controls
-  $slug/src/locales.js    the "title" text in en, ja and zh-Hans, and "goalSolo" and "goalDuo": how a player wins, shown during every round and on the result screen
+  $slug/index.html        <title>
+  $slug/src/locales.js    the "title" text in en, ja and zh-Hans; "goalSolo" and "goalDuo", how a player wins, shown during every round and on the result screen;
+                          and the texts that begin with "controls", each player's keys on the title screen. The page gives all of them to a screen reader
   $slug/DESIGN.md         the design record
   $slug/README.md         it describes the starter and its sample game; rewrite it for this game
   $slug/src/rules.js      the rules, with their unit test tests/rules.test.mjs

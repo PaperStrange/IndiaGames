@@ -4,7 +4,7 @@ import { addMuteControl, addVolumeKeys, controlLabelKeys, makeTouchTarget, onKey
 import { happen } from '../feel.js';
 import { currentLocale, switchToNextLocale, t } from '../i18n.js';
 import { LOCALE_NAMES } from '../locales.js';
-import { DEFAULT_MODE, MODE_LABEL_KEYS, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../modes.js';
+import { DEFAULT_MODE, MODE_CONTROLS_KEYS, MODE_LABEL_KEYS, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import { startAudio } from '../sounds.js';
 import { TUNING } from '../tuning.js';
@@ -40,16 +40,16 @@ export class TitleScene extends Phaser.Scene {
     const soloStartText = addText(this, width / 2, height * 0.63, t('start'), 36).setOrigin(0.5);
     const duoStartText = addText(this, width / 2, height * 0.595, t('startDuo'), 32).setOrigin(0.5);
     const duoLabelKeys = controlLabelKeys(['keys', 'keys']);
-    const duoSides = [t('controlsPlayerOne'), t('controlsPlayerTwo')].map((controls, index) => {
+    const duoSides = MODE_CONTROLS_KEYS.duo.map((controlsKey, index) => {
       const x = width * (0.25 + index * 0.5);
       const button = addButton(this, x, height * 0.695, t('seatPress', { key: t(duoLabelKeys[index].dash) }), 34).setOrigin(0.5);
       const mark = addPlayerMark(this, button.getLeftCenter().x - SEAT_MARK_GAP, button.y, index);
-      return { button, mark, controlsText: addSmallText(x, height * 0.82, controls) };
+      return { button, mark, controlsText: addSmallText(x, height * 0.82, t(controlsKey)) };
     });
     // seatButtons[index] 显示玩家 index 要按的键，按下之后显示他已经准备好
     this.seatButtons = duoSides.map(({ button }) => button);
     this.startParts = {
-      1: [soloStartText, addSmallText(width / 2, height * 0.79, t('controls'))],
+      1: [soloStartText, ...MODE_CONTROLS_KEYS.solo.map((controlsKey) => addSmallText(width / 2, height * 0.79, t(controlsKey)))],
       2: [
         duoStartText,
         ...duoSides.flatMap(({ button, mark, controlsText }) => [button, mark, controlsText]),

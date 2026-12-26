@@ -8,10 +8,10 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import packageInfo from '../package.json' with { type: 'json' };
 import { LOCALES, resources } from '../src/locales.js';
-import { MODE_GOAL_KEYS, OFFERED_MODES } from '../src/modes.js';
+import { MODE_CONTROLS_KEYS, MODE_GOAL_KEYS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
 import { END_REASONS, readResult } from './game.mjs';
-import { openStepped, watch, watchAudio } from './page.mjs';
+import { openStepped, readAccessibilityTree, watch, watchAudio } from './page.mjs';
 import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, createKeyHolder, isSceneActive, playToEnd, startRound, stepToResult } from './play.mjs';
 import { describeMeasures, readMeasures } from './session-measures.mjs';
 
@@ -28,6 +28,17 @@ const readTexts = (page, sceneKey) =>
     sceneKey,
   );
 const readTitleTexts = (page) => readTexts(page, 'title');
+
+// 画面上的文字都画在 canvas 上。屏幕阅读器读得到的是页面文字：游戏的名称，每个 mode 的目标与每个玩家的按键
+async function assertAccessibleWords(page, lang, label) {
+  const translation = resources[lang].translation;
+  const { pictures, texts } = await readAccessibilityTree(page);
+  assert.deepEqual(pictures, [translation.title], `${label}: the game is one picture with the name of the game`);
+  for (const key of OFFERED_MODES.flatMap((mode) => [MODE_GOAL_KEYS[mode], ...MODE_CONTROLS_KEYS[mode]])) {
+    const words = translation[key].replace(/\s+/g, ' ');
+    assert.ok(texts.includes(words), `${label}: the accessibility tree holds "${words}"`);
+  }
+}
 
 // 记录在浏览器的每一帧看一次正在运行的 scene，而检查自己推进游戏的时间，所以 scene 换过之后等到下一帧过去再按键。
 // 记录先请求了这一帧，它的 callback 在这里的 callback 之前运行
@@ -84,6 +95,7 @@ try {
   });
   const publicStepper = await openStepped(publicPage, builtFileUrl('dist', { lang: 'en', seed: 1 }));
   assert.ok((await readTitleTexts(publicPage)).includes(resources.en.translation.tagline), 'the public build shows the tagline');
+  await assertAccessibleWords(publicPage, 'en', 'dist, title screen');
   await startRound(publicPage, publicStepper);
   await publicPage.waitForTimeout(300);
   assert.equal(audio.state, 'running', 'the sound runs in a page opened from a file');
@@ -105,11 +117,13 @@ try {
     const texts = await readTitleTexts(page);
     assert.ok(texts.includes(resources[lang].translation.title), `${lang}: the title shows`);
     assert.ok(!texts.includes(resources[lang].translation.tagline), `${lang}: the session build shows no tagline`);
+    await assertAccessibleWords(page, lang, `dist-session ${lang}, title screen`);
 
     // 按 L 换成下一种语言，两种语言都在记录里
     const nextLang = LOCALES[(LOCALES.indexOf(lang) + 1) % LOCALES.length];
     await page.keyboard.press('KeyL');
     await stepUntil(`the page switches to ${nextLang}`, 1, (locale) => document.documentElement.lang === locale, nextLang);
+    await assertAccessibleWords(page, nextLang, `dist-session, L from ${lang} to ${nextLang}`);
     const { languages } = readMeasures((await saveSession(page)).session);
     assert.deepEqual(languages.map(({ locale }) => locale), [lang, nextLang], `${lang}: the log holds the language at the start and the one chosen by L`);
     await page.close();
@@ -127,14 +141,17 @@ try {
         const goalStepper = await openStepped(page, builtFileUrl('dist-session', { lang, seed: 1 }), Infinity);
         await startRound(page, goalStepper, mode);
         assert.ok((await readTexts(page, 'play')).includes(goalOf(lang, mode)), `${label}: "${goalOf(lang, mode)}" shows when the round starts`);
+        await assertAccessibleWords(page, lang, `${label}, during the round`);
         await page.evaluate((reason) => window.endRound(reason), endReason);
         await stepToResult(goalStepper, label);
         assert.ok((await readTexts(page, 'over')).includes(goalOf(lang, mode)), `${label}: "${goalOf(lang, mode)}" shows on the result screen`);
+        await assertAccessibleWords(page, lang, `${label}, result screen`);
         await page.close();
       }
     }
   }
   passed(`the session build states the goal at the start of a round and on the result screen after ${END_REASONS.join(' and ')}, with ${OFFERED_MODES.join(' and ')}, in ${LOCALES.join(', ')}: ${OFFERED_MODES.map((mode) => `"${goalOf('en', mode)}"`).join(' and ')}`);
+  passed(`the accessibility tree holds the name of the game, the goal and the keys of each player in ${LOCALES.join(', ')}: on the title screen of both builds, after a press of L, during a round and on the result screen`);
 
   // ---------- session build：一局，结算，再一局，然后保存 ----------
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });

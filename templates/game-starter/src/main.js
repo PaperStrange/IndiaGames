@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
 import { PAGE_COLORS, PALETTE } from './art.js';
 import { KEY_OWNERS } from './controls.js';
+import { writeDescription } from './description.js';
 import { initI18n, onLocaleChange, t } from './i18n.js';
 import { BootScene } from './scenes/boot-scene.js';
 import { OverScene } from './scenes/over-scene.js';
@@ -24,6 +25,7 @@ const turnHint = document.getElementById('turn-hint');
 onLocaleChange((locale) => {
   document.documentElement.lang = locale;
   turnHint.textContent = t('turnHint');
+  writeDescription();
 });
 await initI18n();
 
