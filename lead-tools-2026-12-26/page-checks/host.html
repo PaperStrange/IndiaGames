@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Host for a page check</title>
+<style>html, body { height: 100%; margin: 0; } iframe { width: 100%; height: 100%; border: 0; display: block; }</style>
+</head>
+<body>
+<!-- 与 artifact 的宿主相同的方式：被检查的页面在 sandbox frame 里，地址由 ?page= 给出 -->
+<iframe name="page" sandbox="allow-scripts allow-same-origin allow-forms" allow="autoplay; fullscreen; gamepad"></iframe>
+<script type="module">
+const pagePath = new URLSearchParams(location.search).get('page');
+if (pagePath === null) throw new Error('host.html needs ?page=<path of the page>');
+document.querySelector('iframe').src = pagePath;
+</script>
+</body>
+</html>

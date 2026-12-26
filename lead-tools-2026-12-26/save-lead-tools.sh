@@ -1,0 +1,31 @@
+set -eu
+# 把 lead 自己的 helper scripts 提交到本 session 的开发分支：容器被回收后，另一个 session 可以取回它们。
+# board 的源文件留在 artifact 里（slug eaff0c18-1035-4125-a6d1-d4d66e9bd628），不进入 repository
+# 用法：save-lead-tools.sh "<commit subject>"
+
+repository=/home/user/IndiaGames
+scratch="$repository/.scratch"
+branch=ccr-b5f9f96b-8jmijd
+checkout="$scratch/save-jam-readiness"
+folder=lead-tools-2026-12-26
+subject=$1
+
+git -C "$repository" fetch -q origin "$branch"
+git -C "$checkout" merge -q --ff-only "origin/$branch"
+
+mkdir -p "$checkout/$folder/plan-board-check" "$checkout/$folder/page-checks" "$checkout/$folder/public-play" "$checkout/$folder/q5"
+cp "$scratch/merge-ready-pr.sh" "$scratch/readback-pages.sh" "$scratch/save-jam-readiness.sh" "$scratch/save-three-d.sh" "$scratch/save-lead-tools.sh" "$checkout/$folder/"
+cp "$scratch/plan-board-2/check/check.cjs" "$checkout/$folder/plan-board-check/"
+cp "$scratch/page-checks/check-pages.cjs" "$scratch/page-checks/host.html" "$checkout/$folder/page-checks/"
+cp "$scratch/notebook-public-check/play-public.cjs" "$scratch/session-build-check/smoke.cjs" "$checkout/$folder/public-play/"
+cp "$scratch"/q5/*.py "$scratch"/q5-challenge/*.py "$checkout/$folder/q5/"
+
+git -C "$checkout" add "$folder"
+trailers=$(cat "$scratch/commit-trailers.txt")
+git -C "$checkout" commit -q -m "$subject" -m "$trailers"
+git -C "$checkout" push -q origin "HEAD:$branch"
+
+echo "local  $(git -C "$checkout" rev-parse HEAD)"
+echo "remote $(git -C "$repository" ls-remote origin "refs/heads/$branch" | cut -f1)"
+echo "files in $folder: $(git -C "$checkout" ls-files "$folder" | wc -l)"
+echo "files there that name a model: $(git -C "$checkout" grep -l -i -e fable -e opus -e sonnet -e haiku -- "$folder" | wc -l)"
