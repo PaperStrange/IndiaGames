@@ -19,6 +19,10 @@ cp "$scratch/plan-board-2/check/check.cjs" "$checkout/$folder/plan-board-check/"
 cp "$scratch/page-checks/check-pages.cjs" "$scratch/page-checks/host.html" "$checkout/$folder/page-checks/"
 cp "$scratch/notebook-public-check/play-public.cjs" "$scratch/session-build-check/smoke.cjs" "$checkout/$folder/public-play/"
 cp "$scratch"/q5/*.py "$scratch"/q5-challenge/*.py "$checkout/$folder/q5/"
+# 三个 sketch 的页面：switch 页面、从记录的 commit 重新 build 的脚本、页面的 browser check；读 workflow journal 的脚本
+mkdir -p "$checkout/$folder/sketches-page" "$checkout/$folder/workflow-read"
+cp "$scratch/sketches/page/index.html" "$scratch/sketches/build-sketches.sh" "$scratch/sketches/check-page.cjs" "$scratch/sketches/run-check.sh" "$checkout/$folder/sketches-page/"
+cp "$scratch/workflow-read/print-results.py" "$checkout/$folder/workflow-read/"
 
 git -C "$checkout" add "$folder"
 trailers=$(cat "$scratch/commit-trailers.txt")

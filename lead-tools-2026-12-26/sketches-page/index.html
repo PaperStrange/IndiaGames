@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three sketches, one theme</title>
+<meta name="claude:search" content="Three small games for two players at one keyboard, each a first playable in plain shapes, built by agents from the past jam theme Transmission: Bless You!, a sneeze duel; Get Off My Line!, two cats on a washing line; Who Put Me in Reverse?, two cars and one lever. Buttons at the top switch between them. Made to try picking a jam game by playing instead of by reading three sentences.">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  /* 布局：上方一条工具栏，下方的游戏占满余下的高度。工具栏只用中性的颜色，颜色留给游戏 */
+  --bar: #14161c;
+  --line: #2b2e38;
+  --ink: #ecebe6;
+  --muted: #a3a4ae;
+  --chosen: #ecebe6;
+  --chosen-ink: #14161c;
+  --font-name: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--bar);
+  color: var(--ink);
+  font: 15px/1.4 var(--font-body);
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+}
+h1 {
+  margin: 0;
+  font: 600 16px/1.2 var(--font-name);
+  letter-spacing: 0.02em;
+}
+.sketches { display: flex; flex-wrap: wrap; gap: 6px; }
+.sketches button {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.sketches button:hover { border-color: var(--muted); }
+.sketches button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sketches button[aria-pressed="true"] {
+  border-color: var(--chosen);
+  background: var(--chosen);
+  color: var(--chosen-ink);
+}
+.about { flex-basis: 100%; margin: 0; font-size: 14px; }
+.about .keys { color: var(--muted); }
+iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Three sketches, one theme</h1>
+  <div class="sketches" role="group" aria-label="Sketch">
+    <button type="button" data-sketch="bless-you" aria-pressed="true">Bless You!</button>
+    <button type="button" data-sketch="get-off-my-line" aria-pressed="false">Get Off My Line!</button>
+    <button type="button" data-sketch="who-put-me-in-reverse" aria-pressed="false">Who Put Me in Reverse?</button>
+  </div>
+  <p class="about"><span id="sentence"></span> <span class="keys" id="keys"></span></p>
+</header>
+<iframe id="game" src="bless-you.html" data-sketch="bless-you" title="The chosen sketch" allow="autoplay; fullscreen; gamepad"></iframe>
+<script type="module">
+// 每个 sketch：owner 在挑选时会读到的那一句话，以及两位玩家的按键和胜负规则
+const SKETCHES = {
+  'bless-you': {
+    sentence: '“You both have a cold: save up one gigantic sneeze and blow it all into the other one.”',
+    keys: 'Click the game once. Left: W A S D to walk, hold Space and let go to sneeze. Right: arrow keys, hold Enter and let go. Fewer germs win.',
+  },
+  'get-off-my-line': {
+    sentence: '“Two cats on one washing line: jump, and your landing runs down the line, throws the other cat off, and comes back for you.”',
+    keys: 'Click the game once. Red: A D to walk, Space to hop. Blue: left and right arrows, Enter to hop. More points win.',
+  },
+  'who-put-me-in-reverse': {
+    sentence: '“Two cars that can’t stop share one lever that turns them both around: pull it when your friend has the pond behind.”',
+    keys: 'Click the game once and steer at once, the cars never stop. Red: A D to turn, Space pulls the lever. Blue: left and right arrows, Enter pulls it. More points win.',
+  },
+};
+const SKETCH_IDS = Object.keys(SKETCHES);
+const frame = document.getElementById('game');
+const sentence = document.getElementById('sentence');
+const keys = document.getElementById('keys');
+const buttons = [...document.querySelectorAll('button[data-sketch]')];
+
+// location.hash 写着要显示的 sketch；没有写，或者写的不是 sketch 的 id 时，显示第一个
+function sketchFromHash() {
+  const id = location.hash.slice(1);
+  return SKETCH_IDS.includes(id) ? id : SKETCH_IDS[0];
+}
+
+// 每个 sketch 是这个页面旁边的一个文件，换 sketch 就是让 frame 载入另一个文件
+function show(id) {
+  for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.sketch === id));
+  sentence.textContent = SKETCHES[id].sentence;
+  keys.textContent = SKETCHES[id].keys;
+  if (frame.dataset.sketch === id) return;
+  frame.dataset.sketch = id;
+  frame.src = `${id}.html`;
+}
+
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    location.hash = button.dataset.sketch;
+    show(button.dataset.sketch);
+  });
+}
+addEventListener('hashchange', () => show(sketchFromHash()));
+show(sketchFromHash());
+</script>
+</body>
+</html>
