@@ -63,7 +63,7 @@ A driver answers the rival's pull after 0.28 to 0.48 s. The plans are written ou
 
 ## Evidence
 
-- Agent checks (what was run, on which commit):
+- Agent checks (what was run, on which commit), automated demo QA: every step of `npm run check` passed on `fbe5fbc` in the look `plain`, with the five browser suites side by side. Bots in the game's own rules: "Act" against "Act" 49.0 to 50.1 over 2000 rounds, "Act" against "Wait" 97.5 to 1.5 over 200, `tests/bot-duels.mjs`. In "Act" against "Act" the key does nothing for 63% of the round. Order inside one step: presses, water or driving, duck, push, splash, timers.
 - Human sessions (on which build, each person as a label such as "visitor 1"): none yet
 
 ## Gates
@@ -83,7 +83,7 @@ The six gates of `docs/ggj-2027/PLAYBOOK.md`, for a jam or rehearsal game. The o
 
 Filled in after each working session. The owner uses these numbers, together with market feedback, to judge whether Godot or Unity would serve better than the browser.
 
-- Brief or theme received → first playable:
+- Brief or theme received → first playable: 34 minutes from the scaffold to a full round that passes the full check, built beside a second game (26 December 2026)
 - Typical time from "change requested" to "change checked in a browser":
 - Hours spent on tooling, and on what:
 - What a player or visitor asked for that a browser canvas does poorly:
@@ -95,6 +95,6 @@ Five lines after each rehearsal.
 ## Credits and tools
 
 - People:
-- AI tools used and for what:
+- AI tools used and for what: AI agents for the pitch, the rule models, the code with its plain shapes and starter sounds, the texts, the translations, the checks and this record
 - Third-party assets (name, author, licence, link): none
 - Libraries: Phaser, Tone.js, i18next, Vite (see `package.json` for versions and each package for its licence)

@@ -60,7 +60,7 @@ A hop starts 0.13 to 0.27 s before a bump arrives. A bump from the front is noti
 
 ## Evidence
 
-- Agent checks (what was run, on which commit):
+- Agent checks (what was run, on which commit), automated demo QA: every step of `npm run check` passed on `e3594fe` in the look `plain`, with the five browser suites side by side. Bots in the game's own rules, 200 rounds each: "Act" against "Act" 55.5 to 43.0, "Act" against "Wait" 83.0 to 13.0 (92.0 to 6.0 in the pitch model), `tests/bot-duels.mjs`. Order inside one step: timers, presses, walking, landings and climbs, bumps, tosses.
 - Human sessions (on which build, each person as a label such as "visitor 1"): none yet
 
 ## Gates
@@ -80,7 +80,7 @@ The six gates of `docs/ggj-2027/PLAYBOOK.md`, for a jam or rehearsal game. The o
 
 Filled in after each working session. The owner uses these numbers, together with market feedback, to judge whether Godot or Unity would serve better than the browser.
 
-- Brief or theme received → first playable:
+- Brief or theme received → first playable: 37 minutes from the scaffold to a full round that passes the full check, built beside a second game (26 December 2026)
 - Typical time from "change requested" to "change checked in a browser":
 - Hours spent on tooling, and on what:
 - What a player or visitor asked for that a browser canvas does poorly:
@@ -92,6 +92,6 @@ Five lines after each rehearsal.
 ## Credits and tools
 
 - People:
-- AI tools used and for what:
+- AI tools used and for what: AI agents for the pitch, the rule models, the code with its plain shapes and starter sounds, the texts, the translations, the checks and this record
 - Third-party assets (name, author, licence, link): none
 - Libraries: Phaser, Tone.js, i18next, Vite (see `package.json` for versions and each package for its licence)
