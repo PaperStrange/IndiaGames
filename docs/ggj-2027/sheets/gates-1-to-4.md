@@ -44,7 +44,7 @@ Player 1: visitor ____ Player 2: visitor ____ / a stand-in / the owner, seated b
 | One says something to the other | | | |
 | A laugh or a shout | | | |
 
-**The game stops, or no key does anything for ten seconds:** 1. with every yes to A3, press 0, which saves the log; a frozen page saves none, so go on after five seconds; 2. load the page again, once; 3. when it stops again, press 0 once more and open the next file, 2 and then 3. Each file is loaded again once. In file 3, the sample, press the key 2 each time before they play. Time: ______ File played: 1 / 2 / 3
+**The game stops, or no key does anything for ten seconds:** 1. with every yes to A3, press 0, which saves the log; a frozen page saves none, so go on after five seconds; 2. load the page again, once; 3. when it stops again, press 0 once more and open the next file, 2 and then 3. Each file is loaded again once. Time: ______ File played: 1 / 2 / 3
 
 **5. A card and a pen for each player, before they talk.** Say F and wait until both have written. Say G and wait again. Then say H to both; visitor 1 answers first, then visitor 2. With every yes to A3, press 0: the file `session-<date and time>.json` lies in the browser's download folder. Stop the camera. The answers for the gates are complete: turn the page.
 
