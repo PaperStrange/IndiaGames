@@ -1,0 +1,25 @@
+{"roundSeconds":60,"glassesSpeed":260,"flashPauseSeconds":0.5,"strideLength":150,"strideSeconds":0.65,"strideSpeedup":0.95,"minStrideSeconds":0.55,"footWobble":55,"footRadius":70,"shadowSeconds":0.55,"armLength":90,"patSeconds":1.1,"patDelaySeconds":0.3,"patRadius":65,"wearSeconds":1.5,"sneezeLength":620,"landSafeSeconds":0.6,"crackSafeSeconds":1,"cracksToEnd":3,"keyAlways":true,"hurryLength":150,"hurryWobble":55,"kneelCallRadius":150,"noseLockSeconds":0.3,"reaction":0.25,"steerError":25,"recallSeconds":1.5}
+designer Act |  points 20.14 cracks 1.27 endedByCracks 18% key idle 26.66 s = 46.91% longest 0.55 s max 0.73 presses 40.9
+second Act   |  points 22 cracks 1.03 endedByCracks 10% key idle 32.18 s = 54.69% longest 0.56 s max 0.80 presses 50.93 | against designer Act 69 : 20
+Act is second | Act against Act with other hand errors 42.5 : 37.5
+  N2 near {"within15":100,"inRound":100,"perRound":19,"medianFirst":4.4}
+  N2 missed {"within15":100,"inRound":100,"perRound":17.9,"medianFirst":4.4}
+  N2 crushed {"within15":13.5,"inRound":64,"perRound":1,"medianFirst":26.1}
+  N2 found {"within15":100,"inRound":100,"perRound":22,"medianFirst":2.9}
+never presses, dodges |  points 0.2 cracks 0 endedByCracks 0% key idle 0.56 s = 0.93% longest 0.5 s max 0.50 presses 0 | against Act 0 : 100
+never presses, runs to the hands |  points 6.2 cracks 0.02 endedByCracks 0% key idle 2.3 s = 3.84% longest 0.5 s max 0.50 presses 0 | against Act 0 : 100
+nothing at all |  points 0.24 cracks 1.62 endedByCracks 29.5% key idle 0.57 s = 1.09% longest 0.5 s max 0.50 presses 0 | against Act 0 : 100
+late, Act in the last 15 s |  points 5.32 cracks 0.24 endedByCracks 0.5% key idle 8.13 s = 13.55% longest 0.52 s max 0.80 presses 12.36 | against Act 0 : 100
+late against runs to the hands 23 : 60.5
+growth: 4 reunions, one step 2.92 s, whole 11.68 s, reached in 200 of 200 rounds
+clock 0.13 s | a 0.5 : 99.5 | b 7.5 : 87 | a: points 10.69 cracks 1.85 endedByCracks 32% key idle 51.33 s = 93.61% longest 0.75 s max 0.80 presses 99.09
+clock 0.55 s | a 0.5 : 99 | b 6 : 89.5 | a: points 9.27 cracks 1.95 endedByCracks 36% key idle 45.54 s = 83.03% longest 0.77 s max 0.80 presses 86.93
+clock 0.50 s | a 2 : 97 | b 7.5 : 87 | a: points 14.64 cracks 0.7 endedByCracks 3% key idle 32.15 s = 53.97% longest 0.7 s max 0.80 presses 57.75
+clock 0.65 s | a 0.5 : 99 | b 21 : 62.5 | a: points 12.83 cracks 1.35 endedByCracks 12.5% key idle 43.66 s = 75.9% longest 0.7 s max 0.80 presses 83
+clock 0.30 s | a 3 : 95 | b 7.5 : 87 | a: points 16.43 cracks 1.35 endedByCracks 14.5% key idle 45.8 s = 80.18% longest 0.72 s max 0.80 presses 86.66
+clock 1.10 s | a 1 : 98.5 | b 29 : 51 | a: points 13.39 cracks 0.63 endedByCracks 1% key idle 27.19 s = 45.46% longest 0.72 s max 0.80 presses 47
+clock 1.50 s | a 1 : 98.5 | b 43.5 : 38.5 | a: points 13.25 cracks 0.41 endedByCracks 0.5% key idle 21.54 s = 36.01% longest 0.68 s max 0.80 presses 36.31
+clock 1.00 s | a 1.5 : 96.5 | b 33.5 : 47.5 | a: points 14.36 cracks 0.65 endedByCracks 3% key idle 31.32 s = 52.48% longest 0.68 s max 0.80 presses 56.68
+clock 0.60 s | a 2.5 : 95 | b 11 : 85 | a: points 14.91 cracks 1.43 endedByCracks 17.5% key idle 42.03 s = 74.02% longest 0.71 s max 0.80 presses 79.67
+E1 longest round 60.00 s
+E2 this round against the own earlier round: leader at 50 s in 718 of 1000, did not win 155, turned by a press 146; rounds in which the presses after 50 s add points 913

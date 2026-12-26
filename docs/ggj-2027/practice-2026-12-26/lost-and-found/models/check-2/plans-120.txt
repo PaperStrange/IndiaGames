@@ -1,0 +1,19 @@
+{"roundSeconds":75,"openingSeconds":0.7,"bodySpeed":360,"carrySpeed":320,"headSpeed":160,"dashSpeed":1100,"dashSeconds":0.2,"dashPauseSeconds":0.9,"hitRadius":50,"touchRadius":45,"knockSpeed":750,"rollDamping":1.7,"freeRollSeconds":0.5,"stumbleSeconds":0.5,"stumbleSpeed":160,"protectSeconds":1.2,"missSpeed":120}
+near against ahead | row 1 | column 99 | draw 0 | points a round 48.3
+near against aheadTravel | row 0 | column 100 | draw 0 | points a round 53
+near against sprint | row 0 | column 100 | draw 0 | points a round 54.7
+near against sprintToHeads | row 0 | column 100 | draw 0 | points a round 41.3
+ahead against aheadTravel | row 8.5 | column 90.5 | draw 1 | points a round 46.1
+ahead against sprint | row 1 | column 99 | draw 0 | points a round 49.9
+ahead against sprintToHeads | row 27.5 | column 63.5 | draw 9 | points a round 44.5
+aheadTravel against sprint | row 21 | column 77.5 | draw 1.5 | points a round 51.4
+aheadTravel against sprintToHeads | row 80.5 | column 16.5 | draw 3 | points a round 46.8
+sprint against sprintToHeads | row 96 | column 2.5 | draw 1.5 | points a round 51.2
+Act = sprint
+Act against Act | row 49.5 | column 48 | draw 2.5 | points a round 54.1
+taken within 15 s 100 | a round 27.3 | first, median 2.1
+kept within 15 s 100 | a round 17.6 | first, median 3.0
+both within 15 s 27 | a round 1.9 | first, median 29.4
+key off, larger player 58 | presses a player 61
+Act against 7.5 presses a second | row 86.5 | column 10 | draw 3.5 | points a round 54.5
+key off at 7.5 a second 70.7

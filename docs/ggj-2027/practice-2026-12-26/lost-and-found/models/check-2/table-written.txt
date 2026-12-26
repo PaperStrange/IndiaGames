@@ -1,0 +1,17 @@
+{"roundSeconds":75,"openingSeconds":0.7,"bodySpeed":360,"carrySpeed":320,"headSpeed":160,"dashSpeed":1100,"dashSeconds":0.2,"dashPauseSeconds":0.9,"hitRadius":50,"touchRadius":45,"knockSpeed":750,"rollDamping":1.7,"freeRollSeconds":0.5,"stumbleSeconds":0.5,"stumbleSpeed":160,"protectSeconds":1.2,"missSpeed":360}
+Act = sprint
+Wait never against Act | row 0 | column 100 | draw 0 | points a round 72.2
+Wait answer against Act | row 7.5 | column 89.5 | draw 3 | points a round 54.5
+Wait away against Act | row 0 | column 100 | draw 0 | points a round 71.1
+Wait standNever against Act | row 0 | column 100 | draw 0 | points a round 72
+Wait standAnswer against Act | row 0 | column 100 | draw 0 | points a round 72
+Wait = answer
+Act against Act | row 50.5 | column 47 | draw 2.5 | points a round 58.1
+Act against Wait | row 93.5 | column 5 | draw 1.5 | points a round 54.2
+Act against Behind | row 81.5 | column 15.5 | draw 3 | points a round 56.4
+Wait against Act | row 7.5 | column 89.5 | draw 3 | points a round 54.5
+Wait against Wait | row 0 | column 0 | draw 100 | points a round 0
+Wait against Behind | row 20 | column 72.5 | draw 7.5 | points a round 10.4
+Behind against Act | row 13.5 | column 84 | draw 2.5 | points a round 56.8
+Behind against Wait | row 64 | column 26 | draw 10 | points a round 10.6
+Behind against Behind | row 47.5 | column 47.5 | draw 5 | points a round 9.9

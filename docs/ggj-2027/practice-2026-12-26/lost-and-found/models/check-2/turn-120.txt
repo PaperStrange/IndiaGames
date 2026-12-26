@@ -1,0 +1,3 @@
+{"roundSeconds":75,"openingSeconds":0.7,"bodySpeed":360,"carrySpeed":320,"headSpeed":160,"dashSpeed":1100,"dashSeconds":0.2,"dashPauseSeconds":0.9,"hitRadius":50,"touchRadius":45,"knockSpeed":750,"rollDamping":1.7,"freeRollSeconds":0.5,"stumbleSeconds":0.5,"stumbleSpeed":160,"protectSeconds":1.2,"missSpeed":120}
+Act = sprint
+E2 of 1000: changed 113 | turned by a press 112 | level at ten seconds 34

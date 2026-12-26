@@ -1,0 +1,9 @@
+{"roundSeconds":60,"glassesSpeed":260,"flashPauseSeconds":0.5,"strideLength":150,"strideSeconds":0.65,"strideSpeedup":0.95,"minStrideSeconds":0.55,"footWobble":55,"footRadius":70,"shadowSeconds":0.55,"armLength":90,"patSeconds":1.1,"patDelaySeconds":0.3,"patRadius":65,"wearSeconds":1.5,"sneezeLength":620,"landSafeSeconds":0.6,"crackSafeSeconds":1,"cracksToEnd":3,"keyAlways":true,"hurryLength":150,"hurryWobble":55,"kneelCallRadius":150,"noseLockSeconds":0.3,"reaction":0.4,"steerError":25,"recallSeconds":1.5}
+designer Act |  points 16.52 cracks 2.4 endedByCracks 60.5% key idle 22.09 s = 46.26% longest 0.57 s max 0.73 presses 33.83
+second Act   |  points 16.66 cracks 2.51 endedByCracks 66.5% key idle 24.86 s = 54.49% longest 0.58 s max 0.80 presses 39.32 | against designer Act 52.5 : 44
+Act is second | Act against Act with other hand errors 50.5 : 42
+  N2 near {"within15":100,"inRound":100,"perRound":14.4,"medianFirst":4.3}
+  N2 missed {"within15":99.5,"inRound":100,"perRound":11.9,"medianFirst":4.5}
+  N2 crushed {"within15":48,"inRound":98,"perRound":2.5,"medianFirst":16.2}
+  N2 found {"within15":99.5,"inRound":99.5,"perRound":16.7,"medianFirst":2.8}
+clock 0.13 s | a 14 : 85 | b 30 : 64 | a: points 8.37 cracks 2.71 endedByCracks 80% key idle 37.34 s = 93.55% longest 0.75 s max 0.80 presses 71.67

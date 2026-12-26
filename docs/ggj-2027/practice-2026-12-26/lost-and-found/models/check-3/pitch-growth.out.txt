@@ -1,0 +1,16 @@
+{"roundSeconds":60,"glassesSpeed":260,"flashPauseSeconds":1,"strideLength":150,"strideSeconds":0.65,"strideSpeedup":0.95,"minStrideSeconds":0.35,"footWobble":55,"footRadius":70,"shadowSeconds":0.35,"armLength":90,"patSeconds":1.1,"patDelaySeconds":0.3,"patRadius":65,"wearSeconds":1.5,"sneezeLength":620,"landSafeSeconds":0.6,"crackSafeSeconds":1,"cracksToEnd":3,"keyAlways":false,"hurryLength":150,"hurryWobble":55,"kneelCallRadius":150,"noseLockSeconds":0.3,"reaction":0.25,"steerError":25,"recallSeconds":1.5}
+designer Act |  points 14.7 cracks 2 endedByCracks 40.5% key idle 52.35 s = 99.03% longest 5.5 s max 10.07 presses 15.41
+second Act   |  points 15.79 cracks 1.5 endedByCracks 20.5% key idle 51.54 s = 91.1% longest 4.73 s max 8.40 presses 16.15 | against designer Act 45.5 : 34.5
+Act is second | Act against Act with other hand errors 16 : 18.5
+  N2 near {"within15":92.5,"inRound":100,"perRound":9.4,"medianFirst":6.4}
+  N2 missed {"within15":87,"inRound":99.5,"perRound":7.9,"medianFirst":7}
+  N2 crushed {"within15":27.5,"inRound":81,"perRound":1.5,"medianFirst":21.2}
+  N2 found {"within15":100,"inRound":100,"perRound":15.8,"medianFirst":2.9}
+never presses, dodges |  points 0.26 cracks 1.07 endedByCracks 10% key idle 19.32 s = 33.12% longest 1.31 s max 1.83 presses 0 | against Act 0 : 100
+never presses, runs to the hands |  points 6.15 cracks 0.94 endedByCracks 8% key idle 25.42 s = 43.31% longest 2.49 s max 2.63 presses 0 | against Act 1 : 98
+nothing at all |  points 0.24 cracks 1.62 endedByCracks 29.5% key idle 18.2 s = 33.18% longest 1.29 s max 1.83 presses 0 | against Act 0 : 100
+late, Act in the last 15 s |  points 3.62 cracks 1.24 endedByCracks 16.5% key idle 27.05 s = 46.26% longest 4.06 s max 7.27 presses 3.81 | against Act 1 : 98.5
+late against runs to the hands 7 : 87
+growth: 13 reunions, one step 3.52 s, whole 45.82 s, reached in 180 of 200 rounds
+clock 3.52 s | a 8 : 90.5 | b 34.5 : 31 | a: points 10.84 cracks 1.2 endedByCracks 11.5% key idle 38.83 s = 66.85% longest 4.71 s max 7.87 presses 7.5
+clock 45.82 s | a 3 : 94.5 | b 16 : 18.5 | a: points 6.67 cracks 1.27 endedByCracks 13.5% key idle 26.13 s = 45.3% longest 2.93 s max 5.53 presses 0.49

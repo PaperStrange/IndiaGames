@@ -1,0 +1,20 @@
+{"cycles":7,"daySeconds":4,"nightSeconds":5.5,"trousersPoints":2,"otherPoints":1,"lastNightFactor":2,"daySpeed":420,"nightSpeed":300,"lightRadius":90,"reach":60,"pauseSeconds":0.5,"throwLength":380,"tugReach":60} {"busyMemory":120,"lyingMemory":60,"thrownMemory":170,"reactionLow":0.15,"reactionHigh":0.4}
+ahead against near: 45.5 : 48.5
+Act = near
+act | act 47.5 : 47 | never 100 : 0 | answer 92 : 3.5 | stayBehind 75.5 : 15
+never | act 0 : 100 | never 0 : 0 | answer 0 : 0 | stayBehind 0 : 99.5
+answer | act 3.5 : 94.5 | never 0 : 0 | answer 0 : 0 | stayBehind 13 : 28.5
+stayBehind | act 15 : 79.5 | never 98.5 : 0 | answer 36.5 : 14 | stayBehind 25 : 19
+clock | act 0 : 100 | never 100 : 0 | answer 0 : 100 | stayBehind 22 : 74
+extra | act 0 : 100 | never 100 : 0 | answer 0 : 100 | stayBehind 22.5 : 71.5
+dropAtOnce | act 24 : 68.5 | never 100 : 0 | answer 96.5 : 1 | stayBehind 73.5 : 22
+hold | act 23 : 69.5 | never 100 : 0 | answer 83.5 : 8 | stayBehind 69.5 : 23.5
+N2 hiddenOne: within 15 s 100, per round 5.5, median first 5
+N2 hiddenBoth: within 15 s 90.5, per round 3, median first 5
+N2 found: within 15 s 99.5, per round 26.1, median first 5.6
+N2 thrown: within 15 s 85, per round 13.8, median first 4.5
+N2 tugged: within 15 s 25.5, per round 6, median first 24.8
+points a round 15.7
+Q6 act: 17.2 s; 7.5 presses a second: 61.8 s of 66.5
+E1 longest 66.50 s
+E2 {"noLeader":106,"leaderDoesNotWin":203,"turned":203}

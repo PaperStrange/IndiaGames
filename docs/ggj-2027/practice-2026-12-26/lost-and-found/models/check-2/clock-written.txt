@@ -1,0 +1,23 @@
+{"roundSeconds":75,"openingSeconds":0.7,"bodySpeed":360,"carrySpeed":320,"headSpeed":160,"dashSpeed":1100,"dashSeconds":0.2,"dashPauseSeconds":0.9,"hitRadius":50,"touchRadius":45,"knockSpeed":750,"rollDamping":1.7,"freeRollSeconds":0.5,"stumbleSeconds":0.5,"stumbleSpeed":160,"protectSeconds":1.2,"missSpeed":360}
+Act = sprint
+Wait = answer
+clock 0.2 plan a against Act | row 41 | column 52.5 | draw 6.5 | points a round 53.6
+clock 0.2 plan b against Act | row 50.5 | column 47 | draw 2.5 | points a round 58.1
+clock 0.2 plan b (the row) against Wait | row 93.5 | column 5 | draw 1.5 | points a round 54.2
+clock 0.2 plan b (the row) against Behind | row 81.5 | column 15.5 | draw 3 | points a round 56.4
+clock 0.5 plan a against Act | row 41.5 | column 57 | draw 1.5 | points a round 54.7
+clock 0.5 plan b against Act | row 50.5 | column 47 | draw 2.5 | points a round 58.1
+clock 0.5 plan b (the row) against Wait | row 93.5 | column 5 | draw 1.5 | points a round 54.2
+clock 0.5 plan b (the row) against Behind | row 81.5 | column 15.5 | draw 3 | points a round 56.4
+clock 0.7 plan a against Act | row 1.5 | column 98.5 | draw 0 | points a round 58.4
+clock 0.7 plan b against Act | row 50.5 | column 47 | draw 2.5 | points a round 58.1
+clock 0.7 plan b (the row) against Wait | row 93.5 | column 5 | draw 1.5 | points a round 54.2
+clock 0.7 plan b (the row) against Behind | row 81.5 | column 15.5 | draw 3 | points a round 56.4
+clock 0.9 plan a against Act | row 22 | column 75.5 | draw 2.5 | points a round 54.8
+clock 0.9 plan b against Act | row 50.5 | column 47 | draw 2.5 | points a round 58.1
+clock 0.9 plan b (the row) against Wait | row 93.5 | column 5 | draw 1.5 | points a round 54.2
+clock 0.9 plan b (the row) against Behind | row 81.5 | column 15.5 | draw 3 | points a round 56.4
+clock 1.2 plan a against Act | row 6.5 | column 93 | draw 0.5 | points a round 53.4
+clock 1.2 plan b against Act | row 50.5 | column 47 | draw 2.5 | points a round 58.1
+clock 1.2 plan b (the row) against Wait | row 93.5 | column 5 | draw 1.5 | points a round 54.2
+clock 1.2 plan b (the row) against Behind | row 81.5 | column 15.5 | draw 3 | points a round 56.4

@@ -1,0 +1,23 @@
+{"roundSeconds":75,"openingSeconds":0.7,"bodySpeed":360,"carrySpeed":320,"headSpeed":160,"dashSpeed":1100,"dashSeconds":0.2,"dashPauseSeconds":0.9,"hitRadius":50,"touchRadius":45,"knockSpeed":750,"rollDamping":1.7,"freeRollSeconds":0.5,"stumbleSeconds":0.5,"stumbleSpeed":160,"protectSeconds":1.2,"missSpeed":120}
+Act = sprint
+Wait = answer
+clock 0.2 plan a against Act | row 7 | column 92 | draw 1 | points a round 54.8
+clock 0.2 plan b against Act | row 49.5 | column 48 | draw 2.5 | points a round 54.1
+clock 0.2 plan b (the row) against Wait | row 70 | column 27.5 | draw 2.5 | points a round 52
+clock 0.2 plan b (the row) against Behind | row 81 | column 17 | draw 2 | points a round 51.5
+clock 0.5 plan a against Act | row 7.5 | column 92.5 | draw 0 | points a round 54.9
+clock 0.5 plan b against Act | row 49.5 | column 48 | draw 2.5 | points a round 54.1
+clock 0.5 plan b (the row) against Wait | row 70 | column 27.5 | draw 2.5 | points a round 52
+clock 0.5 plan b (the row) against Behind | row 81 | column 17 | draw 2 | points a round 51.5
+clock 0.7 plan a against Act | row 4 | column 96 | draw 0 | points a round 54.6
+clock 0.7 plan b against Act | row 49.5 | column 48 | draw 2.5 | points a round 54.1
+clock 0.7 plan b (the row) against Wait | row 70 | column 27.5 | draw 2.5 | points a round 52
+clock 0.7 plan b (the row) against Behind | row 81 | column 17 | draw 2 | points a round 51.5
+clock 0.9 plan a against Act | row 4.5 | column 94.5 | draw 1 | points a round 56.2
+clock 0.9 plan b against Act | row 49.5 | column 48 | draw 2.5 | points a round 54.1
+clock 0.9 plan b (the row) against Wait | row 70 | column 27.5 | draw 2.5 | points a round 52
+clock 0.9 plan b (the row) against Behind | row 81 | column 17 | draw 2 | points a round 51.5
+clock 1.2 plan a against Act | row 8.5 | column 91 | draw 0.5 | points a round 53.5
+clock 1.2 plan b against Act | row 49.5 | column 48 | draw 2.5 | points a round 54.1
+clock 1.2 plan b (the row) against Wait | row 70 | column 27.5 | draw 2.5 | points a round 52
+clock 1.2 plan b (the row) against Behind | row 81 | column 17 | draw 2 | points a round 51.5
