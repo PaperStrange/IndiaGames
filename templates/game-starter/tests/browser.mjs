@@ -563,20 +563,20 @@ async function checkLayout(context, sizeLabel, locale, mode) {
 const isUnderCornerControls = ({ x, y }) => x >= CORNER_CONTROLS_LEFT_X && y <= CORNER_CONTROLS_BOTTOM_Y;
 
 // 按住一根手指，跟着玩家 1 那一侧最近的 GOAL 移动，直到玩家 1 得到一个，得分的数字也已经消失。
-// 抬起之前按住的时间超过 tap 的上限，所以抬起时玩家 1 没有动作
+// 时间由检查推进，手指每 3 步移动一次。抬起之前按住的时间超过 tap 的上限，所以抬起时玩家 1 没有动作
 async function scoreByFinger(target, touch, label) {
-  const checkClock = followRoundClock(label);
+  const { step, resume } = await takeOverTime(target);
   const area = WORLD.width / (await readRound(target)).players.length;
   const inReach = (point) => point.x < area && !isUnderCornerControls(point);
   const pressedAt = Date.now();
   let type = 'touchStart';
   for (let round = await readRound(target); round.players[0].gainCount === 0; round = await readRound(target)) {
-    checkClock(round);
     const goal = nearest(round.players[0], goalsOf(round).filter(inReach)) ?? round.players[0];
     await touch.fingers(type, [{ x: goal.x, y: goal.y, id: 1 }]);
     type = 'touchMove';
-    await target.waitForTimeout(50);
+    await step(3);
   }
+  await resume();
   await target.waitForTimeout(Math.max(0, pressedAt + TUNING.input.tapMilliseconds + 100 - Date.now()));
   await touch.fingers('touchEnd', []);
   await waitForGame(target, `${label}: the number of the score is gone`, () => window.describeEffects().effects.every(({ kind }) => kind !== 'gain text'));
@@ -852,17 +852,18 @@ async function assertOwnActKeys(page, target, label) {
   }
 }
 
-// 玩家 1 用自己的键得到第一个 GOAL，玩家 2 不动：玩家 1 的教学换成下一项，玩家 2 的教学留在原处
+// 玩家 1 用自己的键得到第一个 GOAL，玩家 2 不动：玩家 1 的教学换成下一项，玩家 2 的教学留在原处。
+// 时间由检查推进，每 3 步决定一次操作
 async function assertOneLessonEnds(page, locale) {
   const hold = createKeyHolder(page);
   const label = `the first ${GOAL} of player 1`;
-  const checkClock = followRoundClock(label);
+  const { step, resume } = await takeOverTime(page);
   for (let round = await readRound(page); round.players[0].gainCount === 0; round = await readRound(page)) {
-    checkClock(round);
     await hold(new Set(directionKeys(DUO_KEYS[0], COLLECTING_BOT(round, 0))));
-    await page.waitForTimeout(50);
+    await step(3);
   }
   await hold(new Set());
+  await resume();
   const recording = await readLessonRecording(page);
   assertLessons(recording, label, locale, 'keys');
   const [before, after] = [recording[0], recording.at(-1)];
@@ -1100,7 +1101,8 @@ try {
   await waitForScene(page, 'play');
   passed('P pauses and resumes the round, and M mutes and unmutes while the round is paused');
 
-  // 用实际时间玩完的一局：玩家 1 由收集得分的 bot 操作
+  // 用实际时间玩完的一局：玩家 1 由收集得分的 bot 操作。bot 多久决定一次跟随机器的快慢，每次的成绩都不同；
+  // 用真实的按键得分、走到 GOAL 上面，由最后几局由检查推进的 seed 1 证明
   await startResultRecording(page);
   const hold = createKeyHolder(page);
   const checkClock = followRoundClock(`a round with ${MAIN_MODE}`);
@@ -1118,8 +1120,6 @@ try {
   const result = await readResult(page);
   const [playerOneResult] = result.players;
   assert.equal(result.mode, MAIN_MODE, `the round was played with ${MAIN_MODE}`);
-  assert.ok(playerOneResult.score > 0, 'the bot scored during the round');
-  assert.ok(goalCount(playerOneResult) > 0, `player 1 reaches a ${GOAL} with real keys during the round`);
   passed(`a full round reaches the result screen (${result.reason}, player 1 score ${playerOneResult.score}, ${describeTally(playerOneResult)})`);
   const lessonRecording = await readLessonRecording(page);
   assertLessons(lessonRecording, `a round with ${MAIN_MODE}`, 'en', 'keys');
@@ -1924,34 +1924,43 @@ try {
     `on a touch phone held upright (390x844) the turn hint shows as page text (${turnSummaries.join(', ')}) and the round pauses; at 844x390 the hint is gone and the round continues`,
   );
 
-  // ---------- 桌面：由检查推进的一局，每一步都画出来与只计算不画，结果相同。得分的文字出现在玩家的图形旁边 ----------
+  // ---------- 桌面：每个 mode 由检查推进的一局。玩家 1 用真实的按键走到 GOAL 上面，得分的文字出现在玩家的图形旁边。
+  // CHECKED_MODE 玩两次，每一步都画出来与只计算不画，结果相同 ----------
   // 动作让图形变大或者变小的那一刻，图形的边缘可以移动这么多 world 像素
   const FIGURE_CHANGE_WORLD_PIXELS = 4;
-  const steppedResults = [];
   const steppedWords = [];
-  for (const stepsPerDrawing of [1, Infinity]) {
-    const steppedPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-    await watch(steppedPage, `one step in ${stepsPerDrawing} drawn`);
-    const stepper = await openStepped(steppedPage, `${baseUrl}?seed=1&lang=en`, stepsPerDrawing);
-    await startRound(steppedPage, stepper);
-    await startWordsRecording(steppedPage);
-    await playToEnd(steppedPage, stepper.step);
-    steppedResults.push(await readResult(steppedPage));
-    steppedWords.push(...(await readWordsRecording(steppedPage)));
-    await steppedPage.close();
+  for (const mode of OFFERED_MODES) {
+    const results = [];
+    for (const stepsPerDrawing of mode === CHECKED_MODE ? [Infinity, 1] : [Infinity]) {
+      const steppedPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+      await watch(steppedPage, `${mode}, one step in ${stepsPerDrawing} drawn`);
+      const stepper = await openStepped(steppedPage, `${baseUrl}?seed=1&lang=en`, stepsPerDrawing);
+      await startRound(steppedPage, stepper, mode);
+      await startWordsRecording(steppedPage);
+      await playToEnd(steppedPage, stepper.step, { mode });
+      results.push(await readResult(steppedPage));
+      steppedWords.push(...(await readWordsRecording(steppedPage)));
+      await steppedPage.close();
+    }
+    const [result, ...drawnResults] = results;
+    const [firstPlayer] = result.players;
+    assert.ok(firstPlayer.score > 0, `seed 1 with ${mode}: player 1 scores with real keys`);
+    assert.ok(goalCount(firstPlayer) > 0, `seed 1 with ${mode}: player 1 reaches a ${GOAL} with real keys`);
+    passed(
+      `seed 1 with ${mode}, moved by real keys, ends with ${result.players.map((player) => player.score).join(' and ')} (${result.reason}), player 1 ${describeTally(firstPlayer)}`,
+    );
+    for (const drawnResult of drawnResults) {
+      assert.deepEqual(drawnResult, result, `seed 1 with ${mode} ends the same with every step drawn and with none drawn`);
+      passed(`seed 1 with ${mode} ends the same with every step drawn and with none drawn`);
+    }
   }
-  const [drawnResult, computedResult] = steppedResults;
-  assert.deepEqual(computedResult, drawnResult, 'a round in stepped time ends the same with every step drawn and with none drawn');
-  passed(
-    `seed 1 with ${CHECKED_MODE} ends the same with every step drawn and with none drawn: ${drawnResult.players.map((player) => player.score).join(' and ')} (${drawnResult.reason})`,
-  );
   assert.ok(steppedWords.length > 0, 'the stepped rounds show words beside a player');
   for (const { words, covered, isInside } of steppedWords) {
     assert.ok(covered <= FIGURE_CHANGE_WORLD_PIXELS, `"${words}" leaves the figure of its player in view (${covered.toFixed(1)} world px of the figure are covered)`);
     assert.ok(isInside, `"${words}" stays inside the screen`);
   }
   const belowCount = steppedWords.filter(({ isBelow }) => isBelow).length;
-  passed(`in two stepped rounds ${steppedWords.length} gains and losses appear beside the figure of their player and stay inside the screen, ${belowCount} of them below it`);
+  passed(`in ${OFFERED_MODES.length + 1} stepped rounds ${steppedWords.length} gains and losses appear beside the figure of their player and stay inside the screen, ${belowCount} of them below it`);
 
   console.log('\nbrowser checks passed: no page errors, console errors or failed requests along the way');
 } finally {
