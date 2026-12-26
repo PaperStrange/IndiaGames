@@ -18,6 +18,15 @@ Evidence class of everything here: automated demo QA, agents' texts and agent mo
 | Row d: second verdict | | 0:28 to 0:29 | 1.7 | `verdict.md`: three times "repairable" |
 | **Draw to three pitches with their state** | **0:00 to 0:45** | **0:00 to 0:29** | **29** | Three pitches that pass |
 | The wait for the owner, with the measurement of the named change | 0:45 to 0:55 | 0:30 to 0:45 | 15, of these 4 the measurement | The change kept |
+| Scaffold, names, `DESIGN.md`, full check | in the next row | 0:45 to 0:48 | 4 | The scaffold passes, `8935a5c` |
+| The round for two by `gameplay-engineer`, the head of `WAVES.md` by `producer` beside it | 0:55 to 3:00 | 0:50 to 1:26 | 36, of these 12 on failed checks | The full rule in plain shapes, `682e3f4` |
+| The lead's full check on it | in the row above | 1:26 to 1:29 | 3.3 | **The build of gate 4, 91 minutes ahead of hour 3:00.** Gate 4: not tested |
+| The clip and both looks | 3:15 | 1:30 to 1:32 | 0.3 for the clip, 1 for the two looks | A clip without title, sentence or theme. Gate 1: not tested. The look Slant, taken by the lead |
+| Look direction and wave card, side by side | in the next row | 1:32 to 1:35 | 2.5 | The section "Look direction", the card "Wave 1" |
+| **One wave with four rows** | **3:30 to 5:45** | **1:35 to 2:04** | **29**: texts 5, sounds 12, rules 21, figures and look 25, the joined game with its full check 5 | `58ebc9d` passes the full check |
+| The files of the table | 7:00 | 2:05 to 2:06 | 1 | Four files, each opened once without an error or a request to a server |
+| The cold play by an agent with the build and the session sheet | 5:45 | 2:04 to 2:15 | 10.8 | Seven findings, two of them repaired |
+| Two repairs, the lead's full check | to 7:00 | 2:16 to 2:27 | 7 and 4 | **The build for the pair, `682c82c`** |
 
 ## Usage
 
@@ -28,8 +37,14 @@ Evidence class of everything here: automated demo QA, agents' texts and agent mo
 | 14:34:21 | 0:23 | 18% | 12% | rows b |
 | 14:37:26 | 0:26 | 19% | 12% | row c |
 | 14:44:26 | 0:33 | 20% | 13% | row d and the measurement |
+| 14:57:28 | 0:46 | 22% | 13% | the scaffold |
+| 15:24:39 | **1:13** | 30% | 14% | 22 minutes of the engineer, the producer |
+| 15:41:35 | 1:30 | 32% | 14% | the build of gate 4 |
+| 16:08:01 | **1:56** | 42% | 15% | look direction, card, three rows of the wave and most of the fourth |
+| 16:22:59 | 2:11 | 45% | 16% | the wave, the texts of the submission, the cold play |
+| 16:33:45 | 2:22 | 47% | 16% | the two repairs |
 
-The pitch step took 9 points of the 5-hour window, where the plan has 12 to 23. The readings hold the work of every other session.
+The other weekly scope of the event read 7% all day. The pitch step took 9 points of the 5-hour window, where the plan has 12 to 23. The readings hold the work of every other session.
 
 ## The gate at work
 
@@ -57,3 +72,26 @@ The pitch step took 9 points of the 5-hour window, where the plan has 12 to 23. 
 > The five other ideas: 4 "I yawned at her, she yawned back, and she dropped the baby." 5 "We both dug in the same postbag in the dark, and I sent his hand to Peru." 6 "By day I bent his aerial, and at night his show came out of my television." 7 "I turned my glass to red, and the bridge under him was gone." 8 "I handed her Grandma's vase at a run, and she had no hand free."
 >
 > Copy one and change: `Pick 2, next 3` or `Idea 6`. Without an answer the team starts on 1 in 15 minutes, with 2 as the next one.
+
+## The moments of the owner, with nobody there
+
+| Moment | Rule in force without an answer | What the lead did |
+|---|---|---|
+| The pick, 0:45 | 15 minutes after the pitches, the pitch in first place | Followed |
+| Gate 4, 3:00 | none (F-18) | The wave started at once; gate 4 "not tested" |
+| Gate 1, 3:15 | "with nobody at the telephone, not tested" | Followed |
+| The look, 3:15 | none for two looks that pass (F-19) | Slant, named first |
+| The accepted words, 3:15 | none (F-20) | A list of the lead: infect, contagious, catch, spread, pass on, 感染, 传染, 传播, 伝染, うつす, and the theme word. The search in `src/locales.js` and `index.html` found none of them |
+| The owner's round and the reading aloud, 7:00 | none; the standby rule asks for the owner's round (F-27) | Left out; the newest commit that passes the full check goes on the table |
+| Gates 2 and 3, 8:00 | V nobody: not tested | One `playtester` in the seats, automated demo QA |
+| Results and `/jam-keep`, 8:45 | none (F-25) | See "What was left out" |
+
+## Cards that changed the design record
+
+For the routine queue, which waits for this on G-21, G-23 and G-24.
+
+| Card | Changed `DESIGN.md`? | What changed |
+|---|---|---|
+| G-21 | Yes | The purple face starts at 1.0 s of breath, and "full" has a sign of its own at 2.5 s. The window for a call is 1.5 s by the rule and 2.0 s in the model. A purple face that starts at "full" leaves 0.5 s. |
+| G-23 | Yes | The table of the round by seconds, and music that goes quiet while a face turns purple, which `audio-designer` then built. The rule scripts no second, so the table holds expected values. |
+| G-24 | Yes | Each danger has a line for each of the two players, and the figures are called Red and Yellow because a call needs a name. How many dangers each player meets was not measured. |
