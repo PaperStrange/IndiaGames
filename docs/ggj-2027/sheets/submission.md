@@ -23,7 +23,7 @@ globalgamejam.org refuses automated requests, so no agent has seen the jam's for
 3. The pictures and the recording are made, and the lead sends them the same way. The game's branch stays at the source commit until they exist, because `scripts/capture-play.mjs` stops on another commit.
 4. The lead writes the source commit and the hashes into the table above, commits this sheet as `SUBMISSION.md` in the game's folder and pushes it. The source zip leaves that file out. The sheet is committed and pushed again when the texts are filled in.
 
-**The same package again.** When the zips are lost, the lead makes them again from the source commit in the table with the block below, from the repository root. The restart note of a game names its branch and its source commit and points here for the commands. The packing runs the full check, so the machine needs the Chromium of Playwright ("Running things here" in `CLAUDE.md`). It took 6.0 minutes on 26 December 2026, and 7.3 on another machine with no npm packages stored beforehand.
+**The same package again.** When the zips are lost, the lead makes them again from the source commit in the table with the block below, from the repository root. A restart note that names the branch and the source commit can point here for the commands. The packing runs the full check, so the machine needs the Chromium of Playwright ("Running things here" in `CLAUDE.md`). It took 6.0 minutes on 26 December 2026, and 7.3 on another machine with no npm packages stored beforehand.
 
 ```sh
 mkdir -p .scratch/browser-files && export TMPDIR="$PWD/.scratch/browser-files"
