@@ -1,0 +1,37 @@
+{"RULE":{"roundSeconds":60,"lineLength":1000,"walkSpeed":160,"tossPoints":2,"echoPoints":1,"hopSeconds":0.42,"slamSeconds":0.42,"landRestSeconds":0.15,"bumpSpeed":560,"hangSeconds":1.2,"climbSeconds":0.5,"safeSeconds":0.6,"catGap":240,"startOffset":250,"openingSeconds":0.7,"postGap":200},"HAND":{"leadSeconds":0.2,"leadSpread":0.07,"seenFront":0.92,"seenBehind":0.8,"reactSeconds":0.25}}
+far / act: row 43.0%, column 51.5%, draw 5.5%
+-- G-36, Act = act
+far / act: row 43.0%, column 51.5%, draw 5.5%
+dodgeOnly / act: row 36.5%, column 56.0%, draw 7.5%
+dodgeSlam / act: row 36.5%, column 56.0%, draw 7.5%
+post / act: row 28.0%, column 66.5%, draw 5.5%
+farPost / act: row 37.5%, column 55.0%, draw 7.5%
+dodgePost / act: row 8.5%, column 90.0%, draw 1.5%
+crowd / act: row 81.0%, column 14.0%, draw 5.0%
+take / act: row 0.0%, column 100.0%, draw 0.0%
+always / act: row 9.0%, column 87.0%, draw 4.0%
+leadThenDodge / act: row 43.5%, column 51.0%, draw 5.5%
+mash / act: row 1.5%, column 98.5%, draw 0.0%
+-- G-36, Act = crowd
+act / crowd: row 18.0%, column 81.0%, draw 1.0%
+far / crowd: row 10.5%, column 86.0%, draw 3.5%
+dodgeOnly / crowd: row 11.5%, column 86.5%, draw 2.0%
+dodgeSlam / crowd: row 11.5%, column 86.5%, draw 2.0%
+post / crowd: row 11.0%, column 85.0%, draw 4.0%
+farPost / crowd: row 4.0%, column 94.0%, draw 2.0%
+dodgePost / crowd: row 1.5%, column 98.0%, draw 0.5%
+take / crowd: row 0.0%, column 100.0%, draw 0.0%
+always / crowd: row 3.5%, column 95.0%, draw 1.5%
+leadThenDodge / crowd: row 16.0%, column 83.0%, draw 1.0%
+mash / crowd: row 0.0%, column 99.5%, draw 0.5%
+-- Q5, Act = crowd
+crowd / crowd: row 45.5%, column 49.0%, draw 5.5%
+Act / Act: mean higher score 22.0, mean lower score 13.3
+never / crowd: row 0.0%, column 100.0%, draw 0.0%
+answer / crowd: row 11.0%, column 87.0%, draw 2.0%
+answerNow / crowd: row 0.0%, column 100.0%, draw 0.0%
+Wait = answer
+crowd / crowd: row 45.5%, column 49.0%, draw 5.5%
+crowd / answer: row 91.5%, column 5.5%, draw 3.0%
+crowd / behind: row 86.5%, column 12.5%, draw 1.0%
+answer / crowd: row 11.0%, column 87.0%, draw 2.0%

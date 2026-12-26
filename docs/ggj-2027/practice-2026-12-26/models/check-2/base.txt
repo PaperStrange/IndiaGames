@@ -1,0 +1,59 @@
+{"RULE":{"roundSeconds":75,"islandRadius":280,"speed":260,"turnRadiansPerSecond":3.6,"startOffset":130,"startDucks":3,"roofDucks":3,"pondDucks":1,"restSeconds":0.5,"duckNearest":0.55,"duckFarthest":0.85,"duckReach":44,"duckRestSeconds":1.5,"glowSeconds":1.5,"splashSeconds":1.2,"carGap":44,"openingSeconds":0.7,"creakSeconds":0,"emptyRefillSeconds":0,"isTieByPulls":true,"isEverySplashPoint":false},"HAND":{"replanSeconds":0.12,"lookSeconds":0.9,"answerLow":0.28,"answerHigh":0.48,"pressLow":0.05,"pressHigh":0.2,"tailRoom":110,"ownRoom":130,"fullRoofSeconds":3,"cautionRoom":130,"caution":1.5}}
+== Act: four candidates, and the odd plans of G-36
+edge-careful / edge-hunt: 47.0 to 51.5, draw 1.5 
+edge-center / edge-hunt: 72.0 to 28.0, draw 0.0 
+look-hunt / edge-hunt: 94.5 to 5.5, draw 0.0 
+look-careful / edge-hunt: 93.0 to 7.0, draw 0.0 
+look-center / edge-hunt: 60.5 to 39.5, draw 0.0 
+dive-edge / edge-hunt: 48.0 to 49.0, draw 3.0 
+dive-look / edge-hunt: 99.0 to 1.0, draw 0.0 
+save-2-edge / edge-hunt: 26.5 to 68.5, draw 5.0 
+save-3-edge / edge-hunt: 10.0 to 89.5, draw 0.5 
+save-2-look / edge-hunt: 21.0 to 79.0, draw 0.0 
+save-3-look / edge-hunt: 18.0 to 81.5, draw 0.5 
+-- Act is now dive-look
+edge-hunt / dive-look: 0.5 to 99.5, draw 0.0 
+edge-careful / dive-look: 1.0 to 99.0, draw 0.0 
+edge-center / dive-look: 1.0 to 99.0, draw 0.0 
+look-hunt / dive-look: 12.5 to 86.0, draw 1.5 
+look-careful / dive-look: 15.5 to 83.5, draw 1.0 
+look-center / dive-look: 1.5 to 98.5, draw 0.0 
+dive-edge / dive-look: 2.0 to 98.0, draw 0.0 
+save-2-edge / dive-look: 0.5 to 99.5, draw 0.0 
+save-3-edge / dive-look: 0.0 to 100.0, draw 0.0 
+save-2-look / dive-look: 1.0 to 99.0, draw 0.0 
+save-3-look / dive-look: 1.0 to 98.5, draw 0.5 
+== The Act of the tables: dive-look
+dive-look / dive-look: 47.0 to 51.0, draw 2.0 
+== Wait
+wait-never-hunt / dive-look: 0.0 to 100.0, draw 0.0 
+wait-answer-hunt / dive-look: 22.5 to 75.0, draw 2.5 
+wait-never-center / dive-look: 0.0 to 100.0, draw 0.0 
+wait-answer-center / dive-look: 0.5 to 99.0, draw 0.5 
+wait-never-careful / dive-look: 0.0 to 100.0, draw 0.0 
+wait-answer-careful / dive-look: 25.5 to 67.0, draw 7.5 
+-- Wait is wait-answer-careful
+== Table for Q5
+dive-look / wait-answer-careful: 64.5 to 32.0, draw 3.5 
+dive-look / stay-behind: 94.5 to 5.0, draw 0.5 
+wait-answer-careful / wait-answer-careful: 0.0 to 0.0, draw 100.0 
+wait-answer-careful / stay-behind: 27.0 to 57.0, draw 16.0 
+stay-behind / dive-look: 7.5 to 91.5, draw 1.0 
+stay-behind / wait-answer-careful: 56.0 to 26.0, draw 18.0 
+stay-behind / stay-behind: 49.5 to 44.0, draw 6.5 
+one duck on a roof takes 6.72 s for one Act
+clock-a-0.5 / dive-look: 22.5 to 77.5, draw 0.0 
+clock-b-0.5 / dive-look: 48.0 to 51.0, draw 1.0 
+-- rest, every 0.5 s: clock-b-0.5; b changes 193 of 200 rounds
+clock-b-0.5 / wait-answer-careful: 51.5 to 44.5, draw 4.0 
+clock-b-0.5 / stay-behind: 96.0 to 4.0, draw 0.0 
+clock-a-0.7 / dive-look: 31.0 to 69.0, draw 0.0 
+clock-b-0.7 / dive-look: 48.0 to 51.0, draw 1.0 
+-- opening, every 0.7 s: clock-b-0.7; b changes 193 of 200 rounds
+clock-b-0.7 / wait-answer-careful: 51.5 to 44.5, draw 4.0 
+clock-b-0.7 / stay-behind: 96.0 to 4.0, draw 0.0 
+clock-a-1.2 / dive-look: 23.5 to 76.0, draw 0.5 
+clock-b-1.2 / dive-look: 55.0 to 45.0, draw 0.0 
+-- splash, every 1.2 s: clock-b-1.2; b changes 150 of 200 rounds
+clock-b-1.2 / wait-answer-careful: 61.5 to 35.5, draw 3.0 
+clock-b-1.2 / stay-behind: 94.0 to 6.0, draw 0.0 

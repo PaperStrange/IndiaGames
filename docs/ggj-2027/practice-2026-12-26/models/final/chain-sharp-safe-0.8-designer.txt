@@ -1,0 +1,6 @@
+RULE {"roundSeconds":75,"width":1000,"height":520,"walkSpeed":300,"breathWalkSpeed":170,"startGerms":10,"growSeconds":5,"fullBreathSeconds":2.5,"holdSeconds":1.5,"smallReach":90,"fullReach":280,"smallGerms":1,"fullGerms":5,"sneezeRestSeconds":0.8,"tumbleSeconds":0.8,"safeSeconds":0.8,"blowDistance":160,"startOffset":250,"openingSeconds":0.7,"flySeconds":0.3,"canSneezeInTumble":true,"missGerms":0,"puddleGerms":0,"puddleSeconds":10,"puddleDistance":200,"puddleRadius":45,"puddleSeenShare":0.7}
+ACT = designer
+chain320 vs Act: 10.5 / 89.5 (draw 0.0); full hits 2740, followed by an early hit 13.0%, early hits after a full one, mean 0.17, longest 6
+chain320Behind vs Act: 42.5 / 57.5 (draw 0.0); full hits 3041, followed by an early hit 0.1%, early hits after a full one, mean 0.00, longest 2
+chainWalk vs Act: 36.0 / 64.0 (draw 0.0); full hits 2211, followed by an early hit 27.7%, early hits after a full one, mean 0.45, longest 8
+chainWalkBehind vs Act: 45.0 / 55.0 (draw 0.0); full hits 2395, followed by an early hit 12.9%, early hits after a full one, mean 0.17, longest 3

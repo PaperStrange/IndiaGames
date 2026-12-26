@@ -1,0 +1,36 @@
+{"RULE":{"roundSeconds":60,"lineLength":1000,"walkSpeed":160,"tossPoints":2,"echoPoints":0,"hopSeconds":0.42,"slamSeconds":0.42,"landRestSeconds":0.15,"bumpSpeed":560,"hangSeconds":1.2,"climbSeconds":0.5,"safeSeconds":0.6,"catGap":120,"startOffset":250,"openingSeconds":0.7,"postGap":200},"HAND":{"leadSeconds":0.2,"leadSpread":0.07,"seenFront":0.92,"seenBehind":0.8,"reactSeconds":0.25}}
+far / act: row 6.5%, column 89.0%, draw 4.5%
+-- G-36, Act = act
+far / act: row 6.5%, column 89.0%, draw 4.5%
+dodgeOnly / act: row 38.0%, column 53.0%, draw 9.0%
+dodgeSlam / act: row 38.0%, column 53.0%, draw 9.0%
+post / act: row 29.5%, column 56.5%, draw 14.0%
+farPost / act: row 41.0%, column 47.0%, draw 12.0%
+dodgePost / act: row 6.5%, column 86.0%, draw 7.5%
+crowd / act: row 43.0%, column 50.5%, draw 6.5%
+take / act: row 0.0%, column 100.0%, draw 0.0%
+always / act: row 2.5%, column 95.5%, draw 2.0%
+leadThenDodge / act: row 43.0%, column 48.0%, draw 9.0%
+mash / act: row 1.5%, column 97.5%, draw 1.0%
+-- Q5, Act = act
+act / act: row 47.5%, column 45.5%, draw 7.0%
+Act / Act: mean higher score 23.6, mean lower score 13.8
+never / act: row 0.0%, column 100.0%, draw 0.0%
+answer / act: row 39.0%, column 52.5%, draw 8.5%
+answerNow / act: row 0.0%, column 100.0%, draw 0.0%
+Wait = answer
+act / act: row 47.5%, column 45.5%, draw 7.0%
+act / answer: row 61.5%, column 34.5%, draw 4.0%
+act / behind: row 83.0%, column 12.5%, draw 4.5%
+answer / act: row 39.0%, column 52.5%, draw 8.5%
+answer / answer: row 0.0%, column 0.0%, draw 100.0%
+answer / behind: row 44.0%, column 46.0%, draw 10.0%
+behind / act: row 11.5%, column 82.5%, draw 6.0%
+behind / answer: row 47.0%, column 40.5%, draw 12.5%
+behind / behind: row 35.5%, column 45.5%, draw 19.0%
+never / never: row 0.0%, column 0.0%, draw 100.0%
+clock 0.1 s: a 100 to 0; b 2 to 96, added presses 39.5 a round
+clock 0.15 s: a 29 to 52.5; b 2 to 96, added presses 39.5 a round
+clock 0.42 s: a 0 to 100; b 4.5 to 91.5, added presses 37.4 a round
+clock 0.5 s: a 3.5 to 91.5; b 0 to 99.5, added presses 37.3 a round
+clock 0.6 s: a 0 to 100; b 0.5 to 98, added presses 35.7 a round

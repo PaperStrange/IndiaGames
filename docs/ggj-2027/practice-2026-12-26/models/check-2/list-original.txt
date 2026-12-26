@@ -1,0 +1,67 @@
+{"RULE":{"roundSeconds":75,"islandRadius":280,"speed":260,"turnRadiansPerSecond":3.6,"startOffset":130,"startDucks":3,"roofDucks":3,"pondDucks":1,"restSeconds":0.5,"duckNearest":0.55,"duckFarthest":0.85,"duckReach":44,"duckRestSeconds":1.5,"glowSeconds":1.5,"splashSeconds":1.2,"carGap":44,"openingSeconds":0.7,"creakSeconds":0,"emptyRefillSeconds":0,"isTieByPulls":true,"isEverySplashPoint":false,"isRestShared":false},"HAND":{"replanSeconds":0.12,"lookSeconds":0.9,"answerLow":0.28,"answerHigh":0.48,"pressLow":0.05,"pressHigh":0.2,"tailRoom":110,"ownRoom":130,"fullRoofSeconds":3,"cautionRoom":130,"caution":1.5}}
+== Act: four candidates, and the odd plans of G-36
+== The Act of the tables: dive-sure
+dive-sure / dive-sure: 53.0 to 46.0, draw 1.0 
+== Wait
+wait-never-hunt / dive-sure: 0.0 to 100.0, draw 0.0 
+wait-answer-hunt / dive-sure: 0.0 to 99.5, draw 0.5 
+wait-never-center / dive-sure: 0.0 to 100.0, draw 0.0 
+wait-answer-center / dive-sure: 0.5 to 99.5, draw 0.0 
+wait-never-careful / dive-sure: 0.0 to 100.0, draw 0.0 
+wait-answer-careful / dive-sure: 0.0 to 99.0, draw 1.0 
+-- Wait is wait-answer-center
+== Table for Q5
+dive-sure / wait-answer-center: 98.5 to 0.5, draw 1.0 
+dive-sure / stay-behind: 92.0 to 7.5, draw 0.5 
+wait-answer-center / wait-answer-center: 0.0 to 0.0, draw 100.0 
+wait-answer-center / stay-behind: 16.0 to 65.5, draw 18.5 
+stay-behind / dive-sure: 7.0 to 92.0, draw 1.0 
+stay-behind / wait-answer-center: 59.5 to 18.0, draw 22.5 
+stay-behind / stay-behind: 52.0 to 44.5, draw 3.5 
+one duck on a roof takes 6.32 s for one Act
+clock-a-0.5 / dive-sure: 18.5 to 81.0, draw 0.5 
+clock-b-0.5 / dive-sure: 48.0 to 51.0, draw 1.0 
+-- rest, every 0.5 s: clock-b-0.5; b changes 200 of 200 rounds
+clock-b-0.5 / wait-answer-center: 99.0 to 0.5, draw 0.5 
+clock-b-0.5 / stay-behind: 93.0 to 6.5, draw 0.5 
+clock-a-0.7 / dive-sure: 18.0 to 81.5, draw 0.5 
+clock-b-0.7 / dive-sure: 48.0 to 51.0, draw 1.0 
+-- opening, every 0.7 s: clock-b-0.7; b changes 200 of 200 rounds
+clock-b-0.7 / wait-answer-center: 99.0 to 0.5, draw 0.5 
+clock-b-0.7 / stay-behind: 93.0 to 6.5, draw 0.5 
+clock-a-1.2 / dive-sure: 15.0 to 85.0, draw 0.0 
+clock-b-1.2 / dive-sure: 52.5 to 46.5, draw 1.0 
+-- splash, every 1.2 s: clock-b-1.2; b changes 177 of 200 rounds
+clock-b-1.2 / wait-answer-center: 98.5 to 1.0, draw 0.5 
+clock-b-1.2 / stay-behind: 95.5 to 4.5, draw 0.0 
+clock-a-1.5 / dive-sure: 9.0 to 91.0, draw 0.0 
+clock-b-1.5 / dive-sure: 47.0 to 49.0, draw 4.0 
+-- glow, and duck rest, every 1.5 s: clock-b-1.5; b changes 159 of 200 rounds
+clock-b-1.5 / wait-answer-center: 99.0 to 0.5, draw 0.5 
+clock-b-1.5 / stay-behind: 91.5 to 7.0, draw 1.5 
+clock-a-6.32 / dive-sure: 0.0 to 100.0, draw 0.0 
+clock-b-6.32 / dive-sure: 53.5 to 45.5, draw 1.0 
+-- one duck, every 6.32 s: clock-b-6.32; b changes 28 of 200 rounds
+clock-b-6.32 / wait-answer-center: 97.5 to 1.5, draw 1.0 
+clock-b-6.32 / stay-behind: 93.5 to 5.5, draw 1.0 
+clock-a-18.97 / dive-sure: 0.0 to 100.0, draw 0.0 
+clock-b-18.97 / dive-sure: 53.0 to 46.0, draw 1.0 
+-- whole roof, every 18.97 s: clock-b-18.97; b changes 0 of 200 rounds
+clock-b-18.97 / wait-answer-center: 98.5 to 0.5, draw 1.0 
+clock-b-18.97 / stay-behind: 92.0 to 7.5, draw 0.5 
+== N2, Q6, modes
+N2 within 15 s 100.0%, middle first 2.2 s, 18.0 a round
+scores 10.3 to 8.0; own-fault splashes 0.4, accidents 11.4
+pulls forward: 19.6
+pulls reverse: 19.2
+pulls water: 15.3
+mash / dive-sure: 2.0 to 98.0, draw 0.0 
+Q6 dive-sure / dive-sure: worse player mean 46.9 s (62.6%), highest 57.0 s; longest single stretch mean 4.8 s, highest 7.6 s
+Q6 mash / mash: worse player mean 73.3 s (97.7%), highest 73.9 s; longest single stretch mean 11.5 s, highest 28.0 s
+Q6 mash / dive-sure: worse player mean 72.8 s (97.0%), highest 73.5 s; longest single stretch mean 7.2 s, highest 12.9 s
+== E1
+undo / dive-sure: 71.0 to 25.5, draw 3.5 
+dive-sure / undo: 25.0 to 69.5, draw 5.5 
+longest round 75.0 s in 107 cells
+== E2
+lead changed 136 of 1000, turned by a press 134, level at ten seconds 15

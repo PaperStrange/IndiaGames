@@ -1,0 +1,11 @@
+{"RULE":{"roundSeconds":75,"field":{"width":1000,"height":520},"walkSpeed":300,"breathWalkSpeed":170,"startGerms":10,"growSeconds":5,"fullBreathSeconds":1.6,"holdSeconds":1.5,"smallReach":130,"fullReach":330,"halfAngle":0.5235987755982988,"smallGerms":1,"fullGerms":5,"sneezeRestSeconds":0.5,"tumbleSeconds":0.6,"blowDistance":160,"safeSeconds":0.8,"startOffset":250,"openingSeconds":0.7},"HAND":{"answerLow":0.22,"answerHigh":0.4,"turnSeconds":0.12,"reachMargin":0.85}}
+Act / Act: row 27.5%, column 30.5%, draw 42.0%
+Act / Act (germs): mean higher score 27.4, mean lower score 20.6
+N1 Act / never: row 100.0%, column 0.0%, draw 0.0%
+N1 Act / answer: row 100.0%, column 0.0%, draw 0.0%
+Preparation: full breath / quick: row 23.5%, column 74.5%, draw 2.0%
+Act / mash: row 62.0%, column 37.5%, draw 0.5%
+never / never: row 0.0%, column 0.0%, draw 100.0%
+N2 full sneeze that hits: in 100.0% of rounds, 44.5 times a round, first at 2.7 s (middle), within 15 s in 100.0%
+Q6 Act: key without effect, worse player, mean 11.9 s (15.9%), highest round 12.7 s
+Q6 7.5 presses a second: key without effect, worse player, mean 53.7 s (71.5%), highest round 54.5 s

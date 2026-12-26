@@ -1,0 +1,68 @@
+{"RULE":{"roundSeconds":75,"islandRadius":280,"speed":260,"turnRadiansPerSecond":3.6,"startOffset":130,"startDucks":3,"roofDucks":3,"pondDucks":1,"restSeconds":0.5,"duckNearest":0.55,"duckFarthest":0.85,"duckReach":44,"duckRestSeconds":1.5,"glowSeconds":1.5,"splashSeconds":1.2,"carGap":44,"openingSeconds":0.7,"creakSeconds":0,"emptyRefillSeconds":0,"isTieByPulls":true,"isEverySplashPoint":true,"isRestShared":false},"HAND":{"replanSeconds":0.12,"lookSeconds":0.9,"answerLow":0.28,"answerHigh":0.48,"pressLow":0.05,"pressHigh":0.2,"tailRoom":110,"ownRoom":130,"fullRoofSeconds":3,"cautionRoom":130,"caution":1.5}}
+== Act: four candidates, and the odd plans of G-36
+look-hunt / edge-hunt: 93.5 to 6.5, draw 0.0 
+sure-hunt / edge-hunt: 97.5 to 2.5, draw 0.0 
+look-careful / edge-hunt: 92.5 to 7.5, draw 0.0 
+sure-careful / edge-hunt: 98.0 to 2.0, draw 0.0 
+look-center / edge-hunt: 67.5 to 32.5, draw 0.0 
+sure-center / edge-hunt: 89.0 to 11.0, draw 0.0 
+dive-look / edge-hunt: 31.0 to 69.0, draw 0.0 
+dive-sure / edge-hunt: 86.0 to 14.0, draw 0.0 
+save-2-look / edge-hunt: 19.5 to 80.0, draw 0.5 
+save-3-look / edge-hunt: 17.5 to 82.0, draw 0.5 
+-- Act is now sure-careful
+edge-hunt / sure-careful: 2.0 to 98.0, draw 0.0 
+look-hunt / sure-careful: 34.0 to 65.5, draw 0.5 
+sure-hunt / sure-careful: 49.5 to 49.5, draw 1.0 
+look-careful / sure-careful: 32.5 to 67.5, draw 0.0 
+look-center / sure-careful: 4.0 to 96.0, draw 0.0 
+sure-center / sure-careful: 19.5 to 80.5, draw 0.0 
+dive-look / sure-careful: 2.0 to 98.0, draw 0.0 
+dive-sure / sure-careful: 17.0 to 82.5, draw 0.5 
+save-2-look / sure-careful: 1.0 to 98.5, draw 0.5 
+save-3-look / sure-careful: 1.0 to 99.0, draw 0.0 
+== The Act of the tables: sure-careful
+sure-careful / sure-careful: 49.5 to 49.5, draw 1.0 
+== Wait
+wait-never-hunt / sure-careful: 0.0 to 100.0, draw 0.0 
+wait-answer-hunt / sure-careful: 0.5 to 97.5, draw 2.0 
+wait-never-center / sure-careful: 0.0 to 100.0, draw 0.0 
+wait-answer-center / sure-careful: 4.5 to 95.5, draw 0.0 
+wait-never-careful / sure-careful: 0.0 to 100.0, draw 0.0 
+wait-answer-careful / sure-careful: 0.0 to 98.5, draw 1.5 
+-- Wait is wait-answer-center
+== Table for Q5
+sure-careful / wait-answer-center: 97.5 to 2.0, draw 0.5 
+sure-careful / stay-behind: 92.5 to 7.0, draw 0.5 
+wait-answer-center / wait-answer-center: 0.0 to 0.0, draw 100.0 
+wait-answer-center / stay-behind: 38.0 to 51.5, draw 10.5 
+stay-behind / sure-careful: 7.0 to 93.0, draw 0.0 
+stay-behind / wait-answer-center: 44.0 to 44.0, draw 12.0 
+stay-behind / stay-behind: 52.0 to 44.5, draw 3.5 
+one duck on a roof takes 5.60 s for one Act
+clock-a-0.5 / sure-careful: 7.0 to 93.0, draw 0.0 
+clock-b-0.5 / sure-careful: 54.0 to 45.0, draw 1.0 
+-- rest, every 0.5 s: clock-b-0.5; b changes 200 of 200 rounds
+clock-b-0.5 / wait-answer-center: 99.0 to 0.5, draw 0.5 
+clock-b-0.5 / stay-behind: 95.5 to 4.5, draw 0.0 
+clock-a-0.7 / sure-careful: 13.0 to 87.0, draw 0.0 
+clock-b-0.7 / sure-careful: 54.0 to 45.0, draw 1.0 
+-- opening, every 0.7 s: clock-b-0.7; b changes 200 of 200 rounds
+clock-b-0.7 / wait-answer-center: 99.0 to 0.5, draw 0.5 
+clock-b-0.7 / stay-behind: 95.5 to 4.5, draw 0.0 
+clock-a-1.2 / sure-careful: 16.5 to 83.5, draw 0.0 
+clock-b-1.2 / sure-careful: 48.5 to 51.5, draw 0.0 
+-- splash, every 1.2 s: clock-b-1.2; b changes 179 of 200 rounds
+clock-b-1.2 / wait-answer-center: 98.5 to 1.0, draw 0.5 
+clock-b-1.2 / stay-behind: 93.0 to 6.5, draw 0.5 
+clock-a-1.5 / sure-careful: 5.0 to 95.0, draw 0.0 
+clock-b-1.5 / sure-careful: 52.5 to 45.5, draw 2.0 
+-- glow, and duck rest, every 1.5 s: clock-b-1.5; b changes 159 of 200 rounds
+clock-b-1.5 / wait-answer-center: 99.5 to 0.5, draw 0.0 
+clock-b-1.5 / stay-behind: 91.5 to 7.5, draw 1.0 
+clock-a-5.6 / sure-careful: 0.0 to 100.0, draw 0.0 
+clock-b-5.6 / sure-careful: 48.5 to 50.5, draw 1.0 
+-- one duck, every 5.6 s: clock-b-5.6; b changes 33 of 200 rounds
+clock-b-5.6 / wait-answer-center: 98.0 to 1.5, draw 0.5 
+clock-b-5.6 / stay-behind: 90.5 to 8.0, draw 1.5 
+clock-a-16.8 / sure-careful: 0.0 to 100.0, draw 0.0 

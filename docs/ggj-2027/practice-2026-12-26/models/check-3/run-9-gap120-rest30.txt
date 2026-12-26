@@ -1,0 +1,44 @@
+{"RULE":{"roundSeconds":60,"lineLength":1000,"walkSpeed":160,"tossPoints":2,"echoPoints":1,"hopSeconds":0.42,"slamSeconds":0.42,"landRestSeconds":0.3,"bumpSpeed":560,"hangSeconds":1.2,"climbSeconds":0.5,"safeSeconds":0.6,"catGap":120,"startOffset":250,"openingSeconds":0.7,"postGap":200},"HAND":{"leadSeconds":0.2,"leadSpread":0.07,"seenFront":0.92,"seenBehind":0.8,"reactSeconds":0.25}}
+far / act: row 5.0%, column 90.0%, draw 5.0%
+-- G-36, Act = act
+far / act: row 5.0%, column 90.0%, draw 5.0%
+dodgeOnly / act: row 39.5%, column 55.0%, draw 5.5%
+dodgeSlam / act: row 39.5%, column 55.0%, draw 5.5%
+post / act: row 19.0%, column 74.0%, draw 7.0%
+farPost / act: row 11.0%, column 86.0%, draw 3.0%
+dodgePost / act: row 10.5%, column 88.0%, draw 1.5%
+crowd / act: row 45.5%, column 52.0%, draw 2.5%
+take / act: row 0.0%, column 100.0%, draw 0.0%
+always / act: row 9.5%, column 86.5%, draw 4.0%
+leadThenDodge / act: row 44.0%, column 52.5%, draw 3.5%
+mash / act: row 0.0%, column 100.0%, draw 0.0%
+-- Q5, Act = act
+act / act: row 48.0%, column 49.0%, draw 3.0%
+Act / Act: mean higher score 25.4, mean lower score 15.3
+never / act: row 0.0%, column 100.0%, draw 0.0%
+answer / act: row 40.0%, column 55.0%, draw 5.0%
+answerNow / act: row 0.0%, column 100.0%, draw 0.0%
+Wait = answer
+act / act: row 48.0%, column 49.0%, draw 3.0%
+act / answer: row 62.0%, column 35.0%, draw 3.0%
+act / behind: row 87.0%, column 11.5%, draw 1.5%
+answer / act: row 40.0%, column 55.0%, draw 5.0%
+answer / answer: row 0.0%, column 0.0%, draw 100.0%
+answer / behind: row 46.5%, column 47.0%, draw 6.5%
+behind / act: row 13.5%, column 83.0%, draw 3.5%
+behind / answer: row 49.0%, column 42.5%, draw 8.5%
+behind / behind: row 38.5%, column 40.0%, draw 21.5%
+never / never: row 0.0%, column 0.0%, draw 100.0%
+clock 0.1 s: a 0 to 100; b 5.5 to 93.5, added presses 27.6 a round
+clock 0.15 s: a 0 to 100; b 5.5 to 93.5, added presses 27.6 a round
+clock 0.42 s: a 0 to 100; b 0 to 100, added presses 26.0 a round
+clock 0.5 s: a 0 to 100; b 1 to 99, added presses 25.0 a round
+clock 0.6 s: a 0 to 100; b 1 to 99, added presses 25.7 a round
+clock 0.7 s: a 0 to 100; b 4 to 95.5, added presses 17.4 a round
+clock 1.2 s: a 0 to 100; b 7.5 to 91, added presses 7.4 a round
+clock 1.4 s: a 7 to 91; b 51 to 45.5, added presses 7.3 a round
+clock 2.9 s: a 0 to 100; b 48 to 49, added presses 0.0 a round
+N2: in 100.0% of rounds, 18.3 times a round, first at 5.6 s (middle), within 15 s in 92.0%
+Q6 Act: key without effect, worse player, mean 35.5 s (59.2%), highest round 41.2 s
+Q6 mash: key without effect, worse player, mean 52.9 s (88.1%), highest round 52.9 s
+-- E1

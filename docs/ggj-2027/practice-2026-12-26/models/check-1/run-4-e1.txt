@@ -1,0 +1,3 @@
+RULE {"roundSeconds":75,"width":1000,"height":520,"walkSpeed":300,"breathWalkSpeed":170,"startGerms":10,"growSeconds":5,"fullBreathSeconds":2.5,"holdSeconds":1.5,"smallReach":90,"fullReach":280,"smallGerms":1,"fullGerms":5,"sneezeRestSeconds":0.8,"tumbleSeconds":0.8,"safeSeconds":0.8,"blowDistance":160,"startOffset":250,"openingSeconds":0.7,"flySeconds":0.3,"canSneezeInTumble":true,"missGerms":0,"puddleGerms":0,"puddleSeconds":10,"puddleDistance":200,"puddleRadius":45,"puddleSeenShare":0.7}
+ACT = counter320
+E1: 66 pairs, 6600 rounds, all end at 75 s with a winner or a draw

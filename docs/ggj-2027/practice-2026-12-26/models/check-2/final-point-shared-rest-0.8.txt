@@ -1,0 +1,43 @@
+{"RULE":{"roundSeconds":75,"islandRadius":280,"speed":260,"turnRadiansPerSecond":3.6,"startOffset":130,"startDucks":3,"roofDucks":3,"pondDucks":1,"restSeconds":0.8,"duckNearest":0.55,"duckFarthest":0.85,"duckReach":44,"duckRestSeconds":1.5,"glowSeconds":1.5,"splashSeconds":1.2,"carGap":44,"openingSeconds":0.7,"creakSeconds":0,"emptyRefillSeconds":0,"isTieByPulls":true,"isEverySplashPoint":true,"isRestShared":true},"HAND":{"replanSeconds":0.12,"lookSeconds":0.9,"answerLow":0.28,"answerHigh":0.48,"pressLow":0.05,"pressHigh":0.2,"tailRoom":110,"ownRoom":130,"fullRoofSeconds":3,"cautionRoom":130,"caution":1.5}}
+== Act: four candidates, and the odd plans of G-36
+look-hunt / edge-hunt: 100.0 to 0.0, draw 0.0 
+sure-hunt / edge-hunt: 93.0 to 6.5, draw 0.5 
+look-careful / edge-hunt: 100.0 to 0.0, draw 0.0 
+sure-careful / edge-hunt: 93.0 to 6.0, draw 1.0 
+look-center / edge-hunt: 87.0 to 13.0, draw 0.0 
+sure-center / edge-hunt: 97.0 to 3.0, draw 0.0 
+dive-look / edge-hunt: 97.5 to 2.5, draw 0.0 
+dive-sure / edge-hunt: 88.5 to 10.5, draw 1.0 
+save-2-look / edge-hunt: 78.0 to 20.5, draw 1.5 
+save-3-look / edge-hunt: 66.0 to 33.0, draw 1.0 
+-- Act is now look-hunt
+edge-hunt / look-hunt: 0.5 to 99.5, draw 0.0 
+sure-hunt / look-hunt: 8.0 to 91.5, draw 0.5 
+look-careful / look-hunt: 51.5 to 45.5, draw 3.0 
+sure-careful / look-hunt: 10.5 to 89.5, draw 0.0 
+look-center / look-hunt: 23.0 to 76.5, draw 0.5 
+sure-center / look-hunt: 10.5 to 89.5, draw 0.0 
+dive-look / look-hunt: 40.0 to 59.0, draw 1.0 
+dive-sure / look-hunt: 9.0 to 91.0, draw 0.0 
+save-2-look / look-hunt: 0.0 to 100.0, draw 0.0 
+save-3-look / look-hunt: 0.0 to 100.0, draw 0.0 
+== The Act of the tables: look-hunt
+look-hunt / look-hunt: 52.5 to 45.0, draw 2.5 
+== Wait
+wait-never-hunt / look-hunt: 0.0 to 100.0, draw 0.0 
+wait-answer-hunt / look-hunt: 0.0 to 100.0, draw 0.0 
+wait-never-center / look-hunt: 0.0 to 100.0, draw 0.0 
+wait-answer-center / look-hunt: 2.0 to 98.0, draw 0.0 
+wait-never-careful / look-hunt: 0.0 to 100.0, draw 0.0 
+wait-answer-careful / look-hunt: 0.5 to 99.5, draw 0.0 
+-- Wait is wait-answer-center
+== Table for Q5
+look-hunt / wait-answer-center: 99.0 to 0.5, draw 0.5 
+look-hunt / stay-behind: 91.5 to 7.0, draw 1.5 
+wait-answer-center / wait-answer-center: 0.0 to 0.0, draw 100.0 
+wait-answer-center / stay-behind: 39.0 to 47.5, draw 13.5 
+stay-behind / look-hunt: 7.0 to 92.5, draw 0.5 
+stay-behind / wait-answer-center: 48.0 to 38.5, draw 13.5 
+stay-behind / stay-behind: 47.5 to 47.5, draw 5.0 
+one duck on a roof takes 6.27 s for one Act
+clock-a-0.8 / look-hunt: 10.5 to 89.5, draw 0.0 

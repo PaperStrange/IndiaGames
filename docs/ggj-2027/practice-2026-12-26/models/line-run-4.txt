@@ -1,0 +1,10 @@
+{"RULE":{"roundSeconds":60,"lineLength":1000,"walkSpeed":160,"hopSeconds":0.5,"slamSeconds":0.1,"landRestSeconds":0.15,"bumpSpeed":480,"bumpReach":22,"bounces":1,"hangSeconds":1.2,"climbSeconds":0.5,"safeSeconds":0.6,"catGap":120,"startOffset":250,"openingSeconds":0.7},"HAND":{"leadSeconds":0.2,"leadSpread":0.07,"seenFront":0.92,"seenBehind":0.8,"clearSeconds":1,"followLow":0.28,"followHigh":0.7}}
+Act / Act: row 46.5%, column 46.0%, draw 7.5%
+Act / Act: mean higher score 8.7, mean lower score 5.4
+N1 Act / never: row 100.0%, column 0.0%, draw 0.0%
+N1 Act / answer: row 45.5%, column 45.0%, draw 9.5%
+N1 Act / mash: row 100.0%, column 0.0%, draw 0.0%
+never / never: row 0.0%, column 0.0%, draw 100.0%
+N2 toss by the rival's bump: in 100.0% of rounds, 11.0 times a round, first at 6.3 s (middle), within 15 s in 96.0%
+Q6 Act: key without effect, worse player, mean 11.1 s (18.5%), highest round 14.8 s
+Q6 7.5 presses a second: key without effect, worse player, mean 24.7 s (41.2%), highest round 24.7 s

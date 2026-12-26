@@ -1,0 +1,18 @@
+{"RULE":{"roundSeconds":75,"islandRadius":280,"speed":260,"turnRadiansPerSecond":3.6,"startOffset":130,"startDucks":3,"roofDucks":3,"pondDucks":0,"restSeconds":0.5,"duckNearest":0.55,"duckFarthest":0.85,"duckReach":44,"duckRestSeconds":1.5,"glowSeconds":1.5,"splashSeconds":1.2,"carGap":44,"openingSeconds":0.7,"creakSeconds":0,"emptyRefillSeconds":1.2,"isTieByPulls":true,"isEverySplashPoint":true},"HAND":{"replanSeconds":0.12,"lookSeconds":0.9,"answerLow":0.28,"answerHigh":0.48,"pressLow":0.05,"pressHigh":0.2,"tailRoom":110,"ownRoom":130,"fullRoofSeconds":3,"cautionRoom":130,"caution":1.5}}
+== Act: four candidates, and the odd plans of G-36
+edge-careful / edge-hunt: 46.5 to 51.5, draw 2.0 
+edge-center / edge-hunt: 97.0 to 3.0, draw 0.0 
+look-hunt / edge-hunt: 100.0 to 0.0, draw 0.0 
+look-careful / edge-hunt: 100.0 to 0.0, draw 0.0 
+look-center / edge-hunt: 100.0 to 0.0, draw 0.0 
+dive-edge / edge-hunt: 49.0 to 48.5, draw 2.5 
+dive-look / edge-hunt: 100.0 to 0.0, draw 0.0 
+save-2-edge / edge-hunt: 27.0 to 72.0, draw 1.0 
+save-3-edge / edge-hunt: 11.5 to 87.5, draw 1.0 
+save-2-look / edge-hunt: 13.0 to 87.0, draw 0.0 
+save-3-look / edge-hunt: 15.5 to 84.5, draw 0.0 
+-- Act is now look-hunt
+edge-hunt / look-hunt: 0.0 to 100.0, draw 0.0 
+edge-careful / look-hunt: 0.0 to 100.0, draw 0.0 
+edge-center / look-hunt: 0.5 to 99.5, draw 0.0 
+look-careful / look-hunt: 45.0 to 53.5, draw 1.5 

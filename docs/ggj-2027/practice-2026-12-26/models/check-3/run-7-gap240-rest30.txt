@@ -1,0 +1,49 @@
+{"RULE":{"roundSeconds":60,"lineLength":1000,"walkSpeed":160,"tossPoints":2,"echoPoints":1,"hopSeconds":0.42,"slamSeconds":0.42,"landRestSeconds":0.3,"bumpSpeed":560,"hangSeconds":1.2,"climbSeconds":0.5,"safeSeconds":0.6,"catGap":240,"startOffset":250,"openingSeconds":0.7,"postGap":200},"HAND":{"leadSeconds":0.2,"leadSpread":0.07,"seenFront":0.92,"seenBehind":0.8,"reactSeconds":0.25}}
+far / act: row 17.0%, column 76.0%, draw 7.0%
+-- G-36, Act = act
+far / act: row 17.0%, column 76.0%, draw 7.0%
+dodgeOnly / act: row 36.0%, column 56.5%, draw 7.5%
+dodgeSlam / act: row 36.0%, column 56.5%, draw 7.5%
+post / act: row 19.0%, column 74.0%, draw 7.0%
+farPost / act: row 11.0%, column 86.0%, draw 3.0%
+dodgePost / act: row 10.5%, column 88.0%, draw 1.5%
+crowd / act: row 79.0%, column 19.0%, draw 2.0%
+take / act: row 0.0%, column 100.0%, draw 0.0%
+always / act: row 13.0%, column 81.5%, draw 5.5%
+leadThenDodge / act: row 42.0%, column 54.0%, draw 4.0%
+mash / act: row 0.0%, column 100.0%, draw 0.0%
+-- G-36, Act = crowd
+act / crowd: row 15.0%, column 81.5%, draw 3.5%
+far / crowd: row 1.5%, column 98.5%, draw 0.0%
+dodgeOnly / crowd: row 9.5%, column 88.0%, draw 2.5%
+dodgeSlam / crowd: row 9.5%, column 88.0%, draw 2.5%
+post / crowd: row 23.0%, column 75.5%, draw 1.5%
+farPost / crowd: row 0.0%, column 100.0%, draw 0.0%
+dodgePost / crowd: row 18.5%, column 77.0%, draw 4.5%
+take / crowd: row 0.0%, column 100.0%, draw 0.0%
+always / crowd: row 3.5%, column 96.5%, draw 0.0%
+leadThenDodge / crowd: row 14.0%, column 82.0%, draw 4.0%
+mash / crowd: row 0.0%, column 99.0%, draw 1.0%
+-- Q5, Act = crowd
+crowd / crowd: row 41.5%, column 54.5%, draw 4.0%
+Act / Act: mean higher score 22.3, mean lower score 14.3
+never / crowd: row 0.0%, column 100.0%, draw 0.0%
+answer / crowd: row 9.0%, column 88.5%, draw 2.5%
+answerNow / crowd: row 0.0%, column 100.0%, draw 0.0%
+Wait = answer
+crowd / crowd: row 41.5%, column 54.5%, draw 4.0%
+crowd / answer: row 92.0%, column 6.0%, draw 2.0%
+crowd / behind: row 86.5%, column 12.5%, draw 1.0%
+answer / crowd: row 9.0%, column 88.5%, draw 2.5%
+answer / answer: row 0.0%, column 0.0%, draw 100.0%
+answer / behind: row 19.5%, column 67.0%, draw 13.5%
+behind / crowd: row 14.0%, column 81.5%, draw 4.5%
+behind / answer: row 65.5%, column 20.5%, draw 14.0%
+behind / behind: row 37.5%, column 39.0%, draw 23.5%
+never / never: row 0.0%, column 0.0%, draw 100.0%
+clock 0.1 s: a 0 to 100; b 12 to 86, added presses 28.7 a round
+clock 0.15 s: a 0 to 100; b 12 to 86, added presses 28.7 a round
+clock 0.42 s: a 0 to 100; b 1.5 to 98, added presses 26.9 a round
+clock 0.5 s: a 0 to 100; b 3.5 to 96, added presses 26.1 a round
+clock 0.6 s: a 0 to 100; b 2.5 to 97, added presses 26.4 a round
+clock 0.7 s: a 0 to 100; b 9.5 to 89.5, added presses 22.1 a round

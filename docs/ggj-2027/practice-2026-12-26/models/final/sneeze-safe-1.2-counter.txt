@@ -1,0 +1,73 @@
+RULE {"roundSeconds":75,"width":1000,"height":520,"walkSpeed":300,"breathWalkSpeed":170,"startGerms":10,"growSeconds":5,"fullBreathSeconds":2.5,"holdSeconds":1.5,"smallReach":90,"fullReach":280,"smallGerms":1,"fullGerms":5,"sneezeRestSeconds":0.8,"tumbleSeconds":0.8,"safeSeconds":1.2,"blowDistance":160,"startOffset":250,"openingSeconds":0.7,"flySeconds":0.3,"canSneezeInTumble":true,"missGerms":0,"puddleGerms":0,"puddleSeconds":10,"puddleDistance":200,"puddleRadius":45,"puddleSeenShare":0.7}
+ACT = counter
+-- plans of G-36 against Act: wins / losses
+designer        21.0 / 79.0 (draw 0.0)
+dodge300        10.5 / 89.5 (draw 0.0)
+dodge380        54.0 / 46.0 (draw 0.0)
+dodge450        49.5 / 50.5 (draw 0.0)
+dodgeOnly       7.0 / 93.0 (draw 0.0)
+careful         0.0 / 100.0 (draw 0.0)
+counter         48.5 / 51.5 (draw 0.0)
+counter320      84.0 / 16.0 (draw 0.0)
+hitAndRun       0.5 / 99.5 (draw 0.0)
+hitAndRunPlain  6.0 / 94.0 (draw 0.0)
+quick           32.5 / 67.5 (draw 0.0)
+prep20          8.5 / 91.5 (draw 0.0)
+prep40          14.0 / 86.0 (draw 0.0)
+prep60          25.5 / 74.5 (draw 0.0)
+prep80          2.0 / 98.0 (draw 0.0)
+burst           0.0 / 100.0 (draw 0.0)
+accept          0.0 / 100.0 (draw 0.0)
+mash            0.5 / 99.5 (draw 0.0)
+-- Q5. Wait = answer
+Act vs Act: 48.5 / 51.5 (draw 0.0)
+Act vs never: 100.0 / 0.0 (draw 0.0)
+Act vs answer: 59.0 / 41.0 (draw 0.0)
+Act vs behind: 100.0 / 0.0 (draw 0.0)
+never vs Act: 0.0 / 100.0 (draw 0.0)
+never vs never: 0.0 / 0.0 (draw 100.0)
+never vs answer: 0.0 / 0.0 (draw 100.0)
+never vs behind: 0.0 / 100.0 (draw 0.0)
+answer vs Act: 42.0 / 58.0 (draw 0.0)
+answer vs never: 0.0 / 0.0 (draw 100.0)
+answer vs answer: 0.0 / 0.0 (draw 100.0)
+answer vs behind: 44.5 / 55.5 (draw 0.0)
+behind vs Act: 0.0 / 100.0 (draw 0.0)
+behind vs never: 100.0 / 0.0 (draw 0.0)
+behind vs answer: 56.5 / 43.5 (draw 0.0)
+behind vs behind: 48.5 / 51.5 (draw 0.0)
+By the clock 0.7 s: a 0.0 / 100.0 (draw 0.0); b 48.5 / 51.5 (draw 0.0), added presses 0.0 a round; stronger b
+   vs answer: 59.0 / 41.0 (draw 0.0)
+   vs never: 100.0 / 0.0 (draw 0.0)
+   vs behind: 100.0 / 0.0 (draw 0.0)
+By the clock 0.8 s: a 0.0 / 100.0 (draw 0.0); b 48.5 / 51.5 (draw 0.0), added presses 0.0 a round; stronger b
+   vs answer: 59.0 / 41.0 (draw 0.0)
+   vs never: 100.0 / 0.0 (draw 0.0)
+   vs behind: 100.0 / 0.0 (draw 0.0)
+By the clock 1.2 s: a 0.0 / 100.0 (draw 0.0); b 48.5 / 51.5 (draw 0.0), added presses 0.0 a round; stronger b
+   vs answer: 59.0 / 41.0 (draw 0.0)
+   vs never: 100.0 / 0.0 (draw 0.0)
+   vs behind: 100.0 / 0.0 (draw 0.0)
+By the clock 1.5 s: a 0.0 / 100.0 (draw 0.0); b 48.5 / 51.5 (draw 0.0), added presses 0.0 a round; stronger b
+   vs answer: 59.0 / 41.0 (draw 0.0)
+   vs never: 100.0 / 0.0 (draw 0.0)
+   vs behind: 100.0 / 0.0 (draw 0.0)
+By the clock 2.5 s: a 0.0 / 100.0 (draw 0.0); b 48.5 / 51.5 (draw 0.0), added presses 0.0 a round; stronger b
+   vs answer: 59.0 / 41.0 (draw 0.0)
+   vs never: 100.0 / 0.0 (draw 0.0)
+   vs behind: 100.0 / 0.0 (draw 0.0)
+By the clock 4 s: a 0.0 / 100.0 (draw 0.0); b 48.5 / 51.5 (draw 0.0), added presses 0.0 a round; stronger b
+   vs answer: 59.0 / 41.0 (draw 0.0)
+   vs never: 100.0 / 0.0 (draw 0.0)
+   vs behind: 100.0 / 0.0 (draw 0.0)
+By the clock 5 s: a 0.0 / 100.0 (draw 0.0); b 48.5 / 51.5 (draw 0.0), added presses 0.0 a round; stronger b
+   vs answer: 59.0 / 41.0 (draw 0.0)
+   vs never: 100.0 / 0.0 (draw 0.0)
+   vs behind: 100.0 / 0.0 (draw 0.0)
+-- N2 within 15 s 100%, times 14.2, first (middle) 3.9 s
+full sneezes that miss 51.7%, longest time without a hit, mean 22.1 s; puddles stepped into 0.0 a round
+Act / quick 74.0 / 26.0 (draw 0.0)
+Q6 Act: 12.0 s (16.0%), highest 14.6
+Q6 mash: 59.2 s (78.9%), highest 59.7
+E1: 190 pairs, 19000 rounds, all end at 75 s with a winner or a draw
+E2: 1000 rounds with a leader, 132 changed, 132 turned by a press

@@ -1,0 +1,37 @@
+{"RULE":{"roundSeconds":60,"lineLength":1000,"walkSpeed":160,"tossPoints":2,"echoPoints":1,"hopSeconds":0.42,"slamSeconds":0.1,"landRestSeconds":0.15,"bumpSpeed":560,"hangSeconds":1.2,"climbSeconds":0.5,"safeSeconds":0.6,"catGap":120,"startOffset":250,"openingSeconds":0.7,"postGap":200},"HAND":{"leadSeconds":0.2,"leadSpread":0.07,"seenFront":0.92,"seenBehind":0.8,"reactSeconds":0.25}}
+far / act: row 39.5%, column 54.5%, draw 6.0%
+-- G-36, Act = act
+far / act: row 39.5%, column 54.5%, draw 6.0%
+dodgeOnly / act: row 39.5%, column 55.0%, draw 5.5%
+dodgeSlam / act: row 81.5%, column 17.0%, draw 1.5%
+post / act: row 28.0%, column 66.5%, draw 5.5%
+farPost / act: row 49.0%, column 46.5%, draw 4.5%
+dodgePost / act: row 8.5%, column 90.0%, draw 1.5%
+crowd / act: row 38.0%, column 58.0%, draw 4.0%
+take / act: row 0.0%, column 100.0%, draw 0.0%
+always / act: row 2.5%, column 97.0%, draw 0.5%
+leadThenDodge / act: row 47.5%, column 48.5%, draw 4.0%
+mash / act: row 4.5%, column 94.0%, draw 1.5%
+-- G-36, Act = dodgeSlam
+act / dodgeSlam: row 18.0%, column 81.0%, draw 1.0%
+far / dodgeSlam: row 38.5%, column 56.0%, draw 5.5%
+dodgeOnly / dodgeSlam: row 0.0%, column 0.0%, draw 100.0%
+post / dodgeSlam: row 37.5%, column 56.0%, draw 6.5%
+farPost / dodgeSlam: row 57.0%, column 38.0%, draw 5.0%
+dodgePost / dodgeSlam: row 0.0%, column 0.0%, draw 100.0%
+crowd / dodgeSlam: row 73.5%, column 14.0%, draw 12.5%
+take / dodgeSlam: row 0.0%, column 100.0%, draw 0.0%
+always / dodgeSlam: row 1.0%, column 97.0%, draw 2.0%
+leadThenDodge / dodgeSlam: row 22.5%, column 75.0%, draw 2.5%
+mash / dodgeSlam: row 22.5%, column 74.0%, draw 3.5%
+-- G-36, Act = crowd
+act / crowd: row 49.0%, column 49.0%, draw 2.0%
+far / crowd: row 18.0%, column 77.5%, draw 4.5%
+dodgeOnly / crowd: row 15.0%, column 74.0%, draw 11.0%
+dodgeSlam / crowd: row 15.0%, column 74.0%, draw 11.0%
+post / crowd: row 35.5%, column 62.0%, draw 2.5%
+farPost / crowd: row 26.5%, column 68.0%, draw 5.5%
+dodgePost / crowd: row 6.5%, column 87.5%, draw 6.0%
+take / crowd: row 0.0%, column 100.0%, draw 0.0%
+always / crowd: row 1.0%, column 99.0%, draw 0.0%
+leadThenDodge / crowd: row 48.5%, column 49.5%, draw 2.0%

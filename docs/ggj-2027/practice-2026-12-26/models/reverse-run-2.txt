@@ -1,0 +1,11 @@
+{"RULE":{"roundSeconds":75,"islandRadius":260,"speed":260,"turnRadiansPerSecond":2.6,"leverRestSeconds":1,"splashSeconds":1.2,"splashPoints":2,"duckPoints":1,"duckReach":36,"duckRestSeconds":1,"duckNearest":0.55,"duckFarthest":0.85,"carGap":44,"startOffset":130,"openingSeconds":0.7},"HAND":{"replanSeconds":0.12,"answerLow":0.28,"answerHigh":0.48,"pressLow":0.05,"pressHigh":0.2,"tailRoom":110,"ownRoom":130,"lookSeconds":0.9}}
+Act / Act: row 27.5%, column 27.5%, draw 45.0%
+Act / Act: mean higher score 2.0, mean lower score 1.0
+N1 Act / never: row 39.0%, column 12.5%, draw 48.5%
+N1 Act / answer: row 28.5%, column 23.5%, draw 48.0%
+N1 Act / center: row 28.5%, column 10.5%, draw 61.0%
+N1 Act / mash: row 0.0%, column 100.0%, draw 0.0%
+never / never: row 22.0%, column 28.0%, draw 50.0%
+N2 splash within 1.5 s of the rival's press: in 45.0% of rounds, 0.6 times a round, first at Infinity s (middle), within 15 s in 45.0%
+Q6 Act: key without effect, worse player, mean 1.3 s (1.7%), highest round 4.7 s
+Q6 7.5 presses a second: key without effect, worse player, mean 71.1 s (94.8%), highest round 71.1 s

@@ -1,0 +1,70 @@
+RULE {"roundSeconds":75,"width":1000,"height":520,"walkSpeed":300,"breathWalkSpeed":170,"startGerms":10,"growSeconds":5,"fullBreathSeconds":2.5,"holdSeconds":1.5,"smallReach":130,"fullReach":280,"smallGerms":1,"fullGerms":5,"sneezeRestSeconds":0.8,"tumbleSeconds":0.8,"safeSeconds":0.8,"blowDistance":160,"startOffset":250,"openingSeconds":0.7,"flySeconds":0.3,"canSneezeInTumble":true,"missGerms":0,"puddleGerms":0,"puddleSeconds":10,"puddleDistance":200,"puddleRadius":45,"puddleSeenShare":0.7}
+lead of designer over designer, dodge300, dodge380, counter, counter320, quick: 0, 67, 7, -53, 23, 100
+lead of dodge300 over designer, dodge300, dodge380, counter, counter320, quick: -50, 0, 57, -80, -7, -17
+lead of dodge380 over designer, dodge300, dodge380, counter, counter320, quick: 0, -40, 0, 13, 13, 23
+lead of counter over designer, dodge300, dodge380, counter, counter320, quick: 63, 87, -7, 0, -77, 20
+lead of counter320 over designer, dodge300, dodge380, counter, counter320, quick: -7, 7, 10, 73, 0, 7
+lead of quick over designer, dodge300, dodge380, counter, counter320, quick: -100, -7, -30, -7, 0, 0
+ACT = counter320
+-- plans of G-36 against Act: wins / losses
+designer        62.0 / 38.0 (draw 0.0)
+dodge300        42.0 / 58.0 (draw 0.0)
+dodge380        54.5 / 45.5 (draw 0.0)
+dodge450        54.5 / 45.5 (draw 0.0)
+dodgeOnly       25.0 / 75.0 (draw 0.0)
+careful         0.0 / 100.0 (draw 0.0)
+counter         13.0 / 87.0 (draw 0.0)
+counter320      48.5 / 51.5 (draw 0.0)
+hitAndRun       21.5 / 78.5 (draw 0.0)
+hitAndRunPlain  20.5 / 79.5 (draw 0.0)
+quick           47.0 / 53.0 (draw 0.0)
+prep20          8.5 / 91.5 (draw 0.0)
+prep40          15.0 / 85.0 (draw 0.0)
+prep60          32.5 / 67.5 (draw 0.0)
+prep80          3.5 / 96.5 (draw 0.0)
+burst           7.0 / 93.0 (draw 0.0)
+accept          0.0 / 100.0 (draw 0.0)
+mash            14.5 / 85.5 (draw 0.0)
+-- Q5. Wait = answer
+Act vs Act: 48.5 / 51.5 (draw 0.0)
+Act vs never: 100.0 / 0.0 (draw 0.0)
+Act vs answer: 76.0 / 24.0 (draw 0.0)
+Act vs behind: 100.0 / 0.0 (draw 0.0)
+never vs Act: 0.0 / 100.0 (draw 0.0)
+never vs never: 0.0 / 0.0 (draw 100.0)
+never vs answer: 0.0 / 0.0 (draw 100.0)
+never vs behind: 0.0 / 99.5 (draw 0.5)
+answer vs Act: 25.0 / 75.0 (draw 0.0)
+answer vs never: 0.0 / 0.0 (draw 100.0)
+answer vs answer: 0.0 / 0.0 (draw 100.0)
+answer vs behind: 45.0 / 55.0 (draw 0.0)
+behind vs Act: 0.0 / 100.0 (draw 0.0)
+behind vs never: 99.5 / 0.0 (draw 0.5)
+behind vs answer: 54.0 / 46.0 (draw 0.0)
+behind vs behind: 44.0 / 56.0 (draw 0.0)
+By the clock 0.3 s: a 0.0 / 100.0 (draw 0.0); b 48.5 / 51.5 (draw 0.0), added presses 0.0 a round; stronger b
+   vs Wait: 76.0 / 24.0 (draw 0.0)
+   vs behind: 100.0 / 0.0 (draw 0.0)
+By the clock 0.7 s: a 0.0 / 100.0 (draw 0.0); b 48.5 / 51.5 (draw 0.0), added presses 0.0 a round; stronger b
+   vs Wait: 76.0 / 24.0 (draw 0.0)
+   vs behind: 100.0 / 0.0 (draw 0.0)
+By the clock 0.8 s: a 0.0 / 100.0 (draw 0.0); b 48.5 / 51.5 (draw 0.0), added presses 0.0 a round; stronger b
+   vs Wait: 76.0 / 24.0 (draw 0.0)
+   vs behind: 100.0 / 0.0 (draw 0.0)
+By the clock 1.5 s: a 0.0 / 100.0 (draw 0.0); b 48.5 / 51.5 (draw 0.0), added presses 0.0 a round; stronger b
+   vs Wait: 76.0 / 24.0 (draw 0.0)
+   vs behind: 100.0 / 0.0 (draw 0.0)
+By the clock 2.5 s: a 3.5 / 96.5 (draw 0.0); b 48.5 / 51.5 (draw 0.0), added presses 0.0 a round; stronger b
+   vs Wait: 76.0 / 24.0 (draw 0.0)
+   vs behind: 100.0 / 0.0 (draw 0.0)
+By the clock 3.3 s: a 0.0 / 100.0 (draw 0.0); b 48.5 / 51.5 (draw 0.0), added presses 0.0 a round; stronger b
+   vs Wait: 76.0 / 24.0 (draw 0.0)
+   vs behind: 100.0 / 0.0 (draw 0.0)
+By the clock 4 s: a 1.0 / 99.0 (draw 0.0); b 48.5 / 51.5 (draw 0.0), added presses 0.0 a round; stronger b
+   vs Wait: 76.0 / 24.0 (draw 0.0)
+   vs behind: 100.0 / 0.0 (draw 0.0)
+By the clock 5 s: a 1.0 / 99.0 (draw 0.0); b 48.5 / 51.5 (draw 0.0), added presses 0.0 a round; stronger b
+   vs Wait: 76.0 / 24.0 (draw 0.0)
+   vs behind: 100.0 / 0.0 (draw 0.0)
+-- N2 within 15 s 100%, times 14.1, first (middle) 3.7 s
+full sneezes that miss 40.4%, longest time without a hit, mean 14.6 s; puddles stepped into 0.0 a round

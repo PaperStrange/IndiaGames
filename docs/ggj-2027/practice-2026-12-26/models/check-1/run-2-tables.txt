@@ -1,0 +1,48 @@
+RULE {"roundSeconds":75,"width":1000,"height":520,"walkSpeed":300,"breathWalkSpeed":170,"startGerms":10,"growSeconds":5,"fullBreathSeconds":2.5,"holdSeconds":1.5,"smallReach":130,"fullReach":280,"smallGerms":1,"fullGerms":5,"sneezeRestSeconds":0.8,"tumbleSeconds":0.8,"safeSeconds":0.8,"blowDistance":160,"startOffset":250,"openingSeconds":0.7,"flySeconds":0.3,"canSneezeInTumble":true,"missGerms":0,"puddleGerms":2,"puddleSeconds":10,"puddleDistance":200,"puddleRadius":45,"puddleSeenShare":0.7}
+lead of designer over designer, dodge300, dodge380, counter, counter320, quick: 0, 33, -23, -80, -3, 70
+lead of dodge300 over designer, dodge300, dodge380, counter, counter320, quick: -27, 0, -7, -70, 20, -37
+lead of dodge380 over designer, dodge300, dodge380, counter, counter320, quick: -27, -10, 0, 20, 47, 20
+lead of counter over designer, dodge300, dodge380, counter, counter320, quick: 77, 60, -50, 0, -30, 10
+lead of counter320 over designer, dodge300, dodge380, counter, counter320, quick: -7, -23, -47, 20, 0, -10
+lead of quick over designer, dodge300, dodge380, counter, counter320, quick: -83, 7, -33, -7, -17, 0
+ACT = dodge380
+-- plans of G-36 against Act: wins / losses
+designer        55.5 / 44.5 (draw 0.0)
+dodge300        54.5 / 45.5 (draw 0.0)
+dodge380        52.0 / 48.0 (draw 0.0)
+dodge450        34.0 / 66.0 (draw 0.0)
+dodgeOnly       13.5 / 86.5 (draw 0.0)
+careful         1.0 / 99.0 (draw 0.0)
+counter         27.5 / 72.5 (draw 0.0)
+counter320      26.5 / 73.5 (draw 0.0)
+hitAndRun       6.0 / 94.0 (draw 0.0)
+hitAndRunPlain  20.5 / 79.5 (draw 0.0)
+quick           38.5 / 61.5 (draw 0.0)
+prep20          10.5 / 89.5 (draw 0.0)
+prep40          27.5 / 72.5 (draw 0.0)
+prep60          0.5 / 99.5 (draw 0.0)
+prep80          0.0 / 100.0 (draw 0.0)
+burst           0.5 / 99.5 (draw 0.0)
+accept          0.0 / 100.0 (draw 0.0)
+mash            15.5 / 84.5 (draw 0.0)
+-- Q5. Wait = answer
+Act vs Act: 52.0 / 48.0 (draw 0.0)
+Act vs never: 100.0 / 0.0 (draw 0.0)
+Act vs answer: 59.0 / 41.0 (draw 0.0)
+Act vs behind: 100.0 / 0.0 (draw 0.0)
+never vs Act: 0.0 / 100.0 (draw 0.0)
+never vs never: 0.0 / 0.0 (draw 100.0)
+never vs answer: 0.0 / 0.0 (draw 100.0)
+never vs behind: 0.0 / 100.0 (draw 0.0)
+answer vs Act: 32.0 / 68.0 (draw 0.0)
+answer vs never: 0.0 / 0.0 (draw 100.0)
+answer vs answer: 0.0 / 0.0 (draw 100.0)
+answer vs behind: 51.5 / 48.5 (draw 0.0)
+behind vs Act: 0.0 / 100.0 (draw 0.0)
+behind vs never: 100.0 / 0.0 (draw 0.0)
+behind vs answer: 49.5 / 50.5 (draw 0.0)
+behind vs behind: 53.0 / 47.0 (draw 0.0)
+By the clock 0.3 s: a 0.0 / 100.0 (draw 0.0); b 52.0 / 48.0 (draw 0.0), added presses 0.0 a round; stronger b
+   vs Wait: 59.0 / 41.0 (draw 0.0)
+   vs behind: 100.0 / 0.0 (draw 0.0)
+By the clock 0.7 s: a 0.0 / 100.0 (draw 0.0); b 52.0 / 48.0 (draw 0.0), added presses 0.0 a round; stronger b

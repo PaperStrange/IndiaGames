@@ -1,0 +1,36 @@
+{"RULE":{"roundSeconds":75,"islandRadius":280,"speed":260,"turnRadiansPerSecond":3.6,"startOffset":130,"startDucks":3,"roofDucks":3,"pondDucks":1,"restSeconds":0.5,"duckNearest":0.55,"duckFarthest":0.85,"duckReach":44,"duckRestSeconds":1.5,"glowSeconds":1.5,"splashSeconds":1.2,"carGap":44,"openingSeconds":0.7,"creakSeconds":0,"emptyRefillSeconds":0,"isTieByPulls":true,"isEverySplashPoint":true,"isRestShared":true},"HAND":{"replanSeconds":0.12,"lookSeconds":0.9,"answerLow":0.28,"answerHigh":0.48,"pressLow":0.05,"pressHigh":0.2,"tailRoom":110,"ownRoom":130,"fullRoofSeconds":3,"cautionRoom":130,"caution":1.5}}
+== Act: four candidates, and the odd plans of G-36
+look-hunt / edge-hunt: 99.5 to 0.5, draw 0.0 
+sure-hunt / edge-hunt: 94.5 to 4.5, draw 1.0 
+look-careful / edge-hunt: 99.0 to 1.0, draw 0.0 
+sure-careful / edge-hunt: 93.0 to 6.5, draw 0.5 
+look-center / edge-hunt: 70.5 to 28.5, draw 1.0 
+sure-center / edge-hunt: 98.0 to 2.0, draw 0.0 
+dive-look / edge-hunt: 72.5 to 27.5, draw 0.0 
+dive-sure / edge-hunt: 92.0 to 8.0, draw 0.0 
+save-2-look / edge-hunt: 65.5 to 34.5, draw 0.0 
+save-3-look / edge-hunt: 59.0 to 41.0, draw 0.0 
+-- Act is now look-hunt
+edge-hunt / look-hunt: 1.0 to 99.0, draw 0.0 
+sure-hunt / look-hunt: 53.5 to 45.5, draw 1.0 
+look-careful / look-hunt: 52.0 to 47.0, draw 1.0 
+sure-careful / look-hunt: 58.0 to 41.5, draw 0.5 
+look-center / look-hunt: 12.0 to 88.0, draw 0.0 
+sure-center / look-hunt: 42.0 to 58.0, draw 0.0 
+dive-look / look-hunt: 15.0 to 84.5, draw 0.5 
+dive-sure / look-hunt: 28.5 to 69.5, draw 2.0 
+save-2-look / look-hunt: 2.5 to 97.5, draw 0.0 
+save-3-look / look-hunt: 1.5 to 98.5, draw 0.0 
+-- Act is now sure-careful
+edge-hunt / sure-careful: 4.5 to 95.0, draw 0.5 
+look-hunt / sure-careful: 44.0 to 55.0, draw 1.0 
+sure-hunt / sure-careful: 36.0 to 62.0, draw 2.0 
+look-careful / sure-careful: 42.5 to 56.5, draw 1.0 
+look-center / sure-careful: 17.5 to 82.5, draw 0.0 
+sure-center / sure-careful: 91.0 to 9.0, draw 0.0 
+dive-look / sure-careful: 14.5 to 84.5, draw 1.0 
+dive-sure / sure-careful: 32.0 to 62.5, draw 5.5 
+save-2-look / sure-careful: 1.0 to 99.0, draw 0.0 
+save-3-look / sure-careful: 2.5 to 97.5, draw 0.0 
+-- Act is now sure-center
+edge-hunt / sure-center: 3.5 to 96.5, draw 0.0 

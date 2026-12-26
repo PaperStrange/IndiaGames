@@ -1,0 +1,17 @@
+{"RULE":{"roundSeconds":75,"islandRadius":280,"speed":260,"turnRadiansPerSecond":3.6,"startOffset":130,"startDucks":3,"roofDucks":3,"pondDucks":1,"restSeconds":0.5,"duckNearest":0.55,"duckFarthest":0.85,"duckReach":44,"duckRestSeconds":1.5,"glowSeconds":1.5,"splashSeconds":1.2,"carGap":44,"openingSeconds":0.7,"creakSeconds":0,"emptyRefillSeconds":0,"isTieByPulls":true,"isEverySplashPoint":true,"isRestShared":false},"HAND":{"replanSeconds":0.12,"lookSeconds":0.9,"answerLow":0.28,"answerHigh":0.28,"pressLow":0.05,"pressHigh":0.2,"tailRoom":110,"ownRoom":130,"fullRoofSeconds":3,"cautionRoom":130,"caution":1.5}}
+== Act: four candidates, and the odd plans of G-36
+== The Act of the tables: sure-careful
+sure-careful / sure-careful: 50.0 to 46.5, draw 3.5 
+== Wait
+wait-never-hunt / sure-careful: 0.0 to 100.0, draw 0.0 
+wait-answer-hunt / sure-careful: 7.0 to 90.0, draw 3.0 
+wait-never-center / sure-careful: 0.0 to 100.0, draw 0.0 
+wait-answer-center / sure-careful: 9.5 to 90.5, draw 0.0 
+wait-never-careful / sure-careful: 0.0 to 100.0, draw 0.0 
+wait-answer-careful / sure-careful: 5.5 to 90.0, draw 4.5 
+-- Wait is wait-answer-center
+== Table for Q5
+sure-careful / wait-answer-center: 91.0 to 8.5, draw 0.5 
+sure-careful / stay-behind: 95.5 to 3.5, draw 1.0 
+wait-answer-center / wait-answer-center: 0.0 to 0.0, draw 100.0 
+wait-answer-center / stay-behind: 64.5 to 13.5, draw 22.0 
