@@ -16,17 +16,20 @@ globalgamejam.org refuses automated requests, so no agent has seen the jam's for
 | Languages, and which are unreviewed drafts | team | |
 | Sent to the owner, and saved by the owner on the laptop: both zips, `SHA256SUMS`, `captures/` and `round.mp4` | team, then owner | |
 
-**A second copy, directly after the package is made.** The machine of the lead's session can disappear with every file that is in no other place. So the lead does two things before any other step:
+**A second copy.** The machine of the lead's session can disappear with every file that is in no other place. The lead works in this order:
 
-1. The lead sends both zips and `SHA256SUMS` to the owner in the chat, and the owner saves them on the laptop. The pictures and the recording follow the same way as soon as they exist.
-2. The lead writes the source commit and the hashes into the table above and commits this sheet as `SUBMISSION.md` in the game's folder, on the game's branch. The source zip leaves that file out. The sheet is committed again when the texts are filled in.
+1. The source commit is pushed before the packaging starts.
+2. Directly after the packaging, the lead sends both zips and `SHA256SUMS` to the owner in the chat, and the owner saves them on the laptop.
+3. The pictures and the recording are made, and the lead sends them the same way. The game's branch stays at the source commit until they exist, because `scripts/capture-play.mjs` stops on another commit.
+4. The lead writes the source commit and the hashes into the table above, commits this sheet as `SUBMISSION.md` in the game's folder and pushes it. The source zip leaves that file out. The sheet is committed and pushed again when the texts are filled in.
 
-**The same package again.** The script gives the same zips for the same commit, with the same versions of Node and of the program `zip`. When the zips are lost, the lead makes them again from the source commit in the table, and compares the new `SHA256SUMS` with the hashes there:
+**The same package again.** The script gives the same zips for the same commit, when Node, Git and the program `zip` have the same versions and settings. When the zips are lost, the lead makes them again from the source commit in the table, from the repository root, and compares the new `SHA256SUMS` with the hashes there:
 
 ```sh
-git worktree add --detach .scratch/frozen <source commit>
-cd .scratch/frozen
-scripts/package-submission.sh <game-folder> <game-id> ../submission-kit-again
+mkdir -p .scratch/browser-files && export TMPDIR="$PWD/.scratch/browser-files"
+git worktree add --detach .scratch/again-<source commit> <source commit> &&
+  cd .scratch/again-<source commit> &&
+  scripts/package-submission.sh <game-folder> <game-id> .scratch/submission-kit
 ```
 
 ## The form

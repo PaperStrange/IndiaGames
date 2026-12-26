@@ -120,6 +120,16 @@ class PackageSubmissionTest(unittest.TestCase):
         for name in first:
             self.assertTrue(first[name] == second[name], f"{name} differs between two runs")
 
+    def test_the_build_zip_holds_files_with_unusual_names(self):
+        names = ("two words.txt", "two\nlines.txt", "-dash.txt", "star*[1].txt")
+        for name in names:
+            (self.game_folder / "page" / name).write_text(name, encoding="utf-8")
+        self.commit("Add files with unusual names")
+        result = self.package()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        build = read_zip(self.submission_folder / f"{PACKAGE_NAME}-build.zip")
+        self.assertEqual({name: build[name].decode() for name in names}, {name: name for name in names})
+
     def test_the_files_of_the_build_zip_carry_the_time_of_the_commit(self):
         # zip 的时间精度是 2 秒，所以这里用偶数秒
         (self.game_folder / "page" / "index.html").write_text("<!doctype html><title>Second</title>\n", encoding="utf-8")

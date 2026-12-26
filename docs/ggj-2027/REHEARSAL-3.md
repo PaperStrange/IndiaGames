@@ -86,7 +86,7 @@ node scripts/capture-play.mjs play <game-folder> .scratch/submission-kit/submiss
 node scripts/capture-play.mjs round <game-folder> .scratch/submission-kit/development/<game-id>/<version> .scratch/submission-kit/round.mp4 --locale <en, ja or zh-Hans> --player <module>
 ```
 
-The packaging comes first. It installs the game in a folder of its own and runs the full check there, so no `npm run check` goes ahead of it on that commit. As soon as the package exists, it gets a second copy: the zips go to the owner, and the hashes go into the game's branch ([`sheets/submission.md`](sheets/submission.md), "The build").
+The packaging comes first. It installs the game in a folder of its own and runs the full check there, so no `npm run check` goes ahead of it on that commit. As soon as the package exists, the lead sends the zips to the owner. After the pictures and the recording, the hashes are committed on the game's branch and pushed ([`sheets/submission.md`](sheets/submission.md), "The build").
 
 Measured on 23 December 2026 on the practice game Same Potato, whose round takes 78 seconds, with a test licence and no agent running (automated demo QA):
 
@@ -103,7 +103,7 @@ They make 15.2 minutes of the 20 from the frozen commit to the finished package.
 |---|---|---|
 | `<game-id>-<version>-build.zip` | `scripts/package-submission.sh`, through `scripts/export-development.sh` | The development export, with `index.html` and `third-party-notices.txt` at the top of the zip. The second file names the packages that Vite finds in the bundle, with their licences; `phaser-parts-licenses.txt` for the code inside Phaser's own file and `vite-LICENSE.txt` stand beside it. The packaging stops when `third-party-notices.txt` is missing. |
 | `<game-id>-<version>-source.zip` | the same | The game's folder at the source commit, without the team's working records: `DESIGN.md`, `WAVES.md`, `FINDINGS.md`, `RESTART.md`, `CHECKPOINT.md`, `SUBMISSION.md`, `AI-STATEMENT.md`, logs and saved session logs. The list stands in the script. |
-| `<game-id>-<version>.json`, `SHA256SUMS` | the same | The build manifest and the hashes of the three files. The same commit gives the same hashes, with the same versions of Node and of the program `zip`. |
+| `<game-id>-<version>.json`, `SHA256SUMS` | the same | The build manifest and the hashes of the three files. The same commit gives the same hashes, when Node, Git and the program `zip` have the same versions and settings. |
 | `captures/` | `scripts/capture-play.mjs` | Pictures of one round played by a script on the unzipped build, `cover.png`, and `captures.json` with where they come from |
 | `round.mp4` | `scripts/capture-play.mjs` | The title, one whole round and the result screen of the packaged build, with the sound of the game. It replaces a demo that fails on the stage (`sheets/booth-setup.md`) and stays outside the upload. |
 | Submission sheet | `release-integrator`, from [`sheets/submission.md`](sheets/submission.md) | Each field of the form, and what the owner has confirmed |

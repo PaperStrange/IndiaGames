@@ -6,7 +6,7 @@
 #   <game-id>-<version>.json           export 的 build manifest
 #   SHA256SUMS                         以上三个文件的 sha256
 # export 会安装依赖并运行游戏的全部检查，所以之前不需要另外运行 npm run check。
-# 使用相同版本的 Node 与 zip 时，同一个 commit 每次得到相同的 zip，因此可以用 sha256 证明重新做出的 zip 等于已经上传的 zip。
+# Node、Git 与 zip 的版本和设置都相同时，同一个 commit 每次得到相同的 zip，因此可以用 sha256 证明重新做出的 zip 等于已经上传的 zip。
 # 用法: scripts/package-submission.sh <game-folder> <game-id> <output-root>
 #   例: scripts/package-submission.sh ./lantern-on-loan lantern-on-loan .scratch/submission-kit
 set -euo pipefail
@@ -64,7 +64,7 @@ chmod 755 "$work_folder"
 export TZ=UTC
 commit_time="$(git -C "$source_folder" show --no-patch --format=%ct "$source_commit")"
 find "$export_folder" -type f -exec chmod 644 {} + -exec touch --date="@$commit_time" {} +
-(cd "$export_folder" && find . -type f | LC_ALL=C sort | zip -q -X "$work_folder/$package_name-build.zip" -@)
+(cd "$export_folder" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 zip -q -X "$work_folder/$package_name-build.zip")
 git -C "$source_folder" archive --format=zip --prefix="$package_name-source/" \
   --output="$work_folder/$package_name-source.zip" "$source_commit" -- . "${team_records[@]/#/:(exclude)}"
 cp "$output_root/$package_name.json" "$work_folder/"
