@@ -14,11 +14,15 @@ For the lead, who sends it to the owner two days before a rehearsal. The owner r
 >
 > Copy and change: `Theme: ________. V123 G2 B1 R2`
 >
-> **2. 09:45, 10 minutes: the pick.** The team sends three pitches. Each has one sentence, three numbers from a small model, its answers to eight questions, and its state: it passes, or it is out, with the reason in one line. The state says whether the rule can be built as written; whether the game is fun shows when people play it. You pick any of the three, one that is out included, and your pick is final. You also name the one ranked next, which is built when your round at 12:00 says no; when both others are out, `Pick 2` is enough, and the team takes the one with the fewest open points. When none of the three passes, the lead says so at 09:45, the team tries one more pitch, and you pick among all of them at 10:15 at the latest. You also see the team's five other ideas in two lines each; when you prefer one of them, write that, and the team works it out first, which moves your round at 12:00 by about half an hour or more. When no answer has come after 15 minutes, the team starts on the pitch in first place, and your answer still replaces it until 12:00.
+> **2. 09:45, 10 minutes: the pick.** The team sends three pitches, numbered 1 to 3 in the order in which it would build them, those that pass ahead of those that are out. Each has the one sentence that describes the game, a few numbers and answers behind it, and its state: it passes, or it is out, with the reason in one line. The state tells whether the rules of the game can be built as they are written. It tells nothing about fun, which shows when people play.
 >
-> Copy and change: `Pick 2, next 3`
+> You pick any of the three, one that is out included; its reason is then the first thing the team repairs. You also name the next one, which is built when you say no at 12:00. When both others are out, `Pick 2` is enough: the team takes the one that needs the fewest repairs and tells you which.
 >
-> **3. 12:00, 15 minutes: your own round.** The lead sends the first build, in plain shapes. You play one full round from start to restart and work the keys of both players yourself. One question: is this worth building on? After a "no" the team builds the pitch ranked next, or a changed verb of the same pitch when you write that, and asks you again at 14:15, and you tell the person of the call the new hour at once.
+> Three cases change this. **None of the three passes:** the lead says so at 09:45, the team tries a pitch 4, and you pick among all of them at 10:15 at the latest; your round then comes up to 30 minutes after 12:00. **You prefer one of the five other ideas,** which come with the pitches in two lines each: write its number, and the team works it out first; your round then comes half an hour or more after 12:00, and the lead tells you the hour. **You do not answer within 15 minutes:** the team starts on pitch 1, and your answer still replaces it until 12:00. When your round moves, the call after it moves by the same minutes, and you tell the person of the call.
+>
+> Copy one and change: `Pick 2, next 3` or `Idea 6`
+>
+> **3. 12:00, 15 minutes: your own round.** The lead sends the first build, in plain shapes. You play one full round from start to restart and work the keys of both players yourself. One question: is this worth building on? After a "no" the team builds the next pitch. When you like the game and dislike what the players do in it, you ask for a changed verb of the same pitch. In both cases you play again at 14:15, the call moves to 14:30, and you tell the person of the call the new hour at once.
 >
 > Copy one: `Gate 4: yes`, `Gate 4: no` or `Gate 4: no, change the verb`
 >
