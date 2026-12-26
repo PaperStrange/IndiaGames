@@ -115,11 +115,11 @@ The act of E2 is a full drop in the last ten seconds, worth 2 points, or a kick 
 | Round | 60 s; more points win; the lead is at most 8, one onlooker for each point |
 | Raised hand | Counts after 0.6 s; from 0.4 s on the picture shows whether it is a greeting or the hair. A key let go after 0.4 s is a greeting |
 | Greeting without an answer | 3 points for the greeter: the other one is rude |
-| Greeting with an answer in time | 1 point for the one who answered |
+| Greeting with an answer in time | 1 point for the one who answered. An answer is in time until the hand counts: the press comes before 0.6 s, also after the difference shows |
 | Hair, and the other one answered | 1 point for the pretender |
 | Hair, no answer | 1 point for the one who stayed cold |
 | Who raises next | The maker of a hand raises again 1.5 s after it sank, or as soon as the rival's next hand has sunk. Answering stays possible. A press in this time is kept: the finger twitches, and the arm goes up when the waiting ends; a new hand of the rival clears it |
-| Busy arm | 0.3 s after a raised hand and after an answer; a hand raised to a busy arm gives nothing to either player |
+| Busy arm | 0.9 s after a raised hand and after an answer; a hand raised to a busy arm gives nothing to either player |
 | Two hands within 0.15 s | A greeting of both, 0 points, when both may raise; for a player who is waiting, the press is an answer |
 | Bicycle | Two for each player, one between second 12 and 30 and one between 32 and 50, seen for 1.5 s in one lane; a hit keeps the arm busy for 0.8 s and gives the other player 2 points |
 | The end | A hand raised less than 0.6 s before the end gives nothing |
@@ -131,34 +131,44 @@ The act of E2 is a full drop in the last ten seconds, worth 2 points, or a kick 
 | | Result | The sheet asks for |
 |---|---|---|
 | N1 | "Act" 100, "Wait" 0 | a lead of 15 |
-| N2 | Somebody answers a hand that only went to the hair within 15 s in 100% of rounds; median 1.7 s; 25.3 times a round. With a simpler plan without memory 98.5%, and with that plan and eyes 0.1 to 0.2 s slower 95.0% | 90% |
+| N2 | Somebody answers a hand that only went to the hair within 15 s in 99.0% of rounds; median 2.2 s; 16.0 times among 37.7 hands a round. With a slower, simpler plan without memory 96.5%. With eyes 0.1 to 0.2 s slower: "Act" 93.5%, the simpler plan 89.0% | 90%; the simpler plan with slower eyes misses it by 1 point |
 | N3 | Theme 2 (the raised arm, the answering arm); act 2 (the hand in the hair, the red face) | 1 and 1 |
 
 **Q5**
 
 | Row | Act | Wait | Stay behind |
 |---|---|---|---|
-| Act | 43.5 (1500 rounds: 46.9) | 100 | 70.0 |
+| Act | 52.5 (1500 rounds: 48.7) | 100 | 79.0 |
 | Wait | 0 | 30.0 | 0 |
-| Stay behind | 26.5 | 98.5 | 40.0 |
-| Every 0.133 s, 7.5 presses a second, plan b | 48.5 | 100 | 76.5 |
-| Every 0.15 s, two hands together, plan b | 48.5 | 100 | 76.5 |
-| Every 0.3 s, the busy arm, plan b | 48.5 | 100 | 76.5 |
-| Every 0.4 s, the difference shows, plan b | 51.5 | 100 | 77.5 |
-| Every 0.6 s, one hand, plan b | 47.5 | 100 | 70.0 |
-| Every 0.8 s, the bicycle hit, plan b | 43.5 (1500 rounds: 48.6) | 100 | 69.5 |
-| Every 0.9 s, hand and busy arm, plan b | 52.5 | 100 | 73.5 |
-| Every 1.5 s, the waiting, plan b | 44.0 | 100 | 71.0 |
-| Every 2.1 s, hand and waiting, plan b | 54.0 (1500 rounds: 46.9) | 100 | 71.0 |
+| Stay behind | 21.5 | 98.5 | 37.5 |
+| Every 0.133 s, 7.5 presses a second, plan b | 50.5 (1500 rounds: 50.2) | 100 | 74.5 |
+| Every 0.15 s, two hands together, plan b | 50.5 (1500 rounds: 50.2) | 100 | 74.5 |
+| Every 0.4 s, the difference shows, plan b | 50.5 (1500 rounds: 50.2) | 100 | 74.5 |
+| Every 0.6 s, one hand, plan b | 50.5 (1500 rounds: 50.2) | 100 | 74.5 |
+| Every 0.8 s, the bicycle hit, plan b | 50.5 (1500 rounds: 50.2) | 100 | 74.5 |
+| Every 0.9 s, the busy arm, plan b | 50.0 (1500 rounds: 49.9) | 100 | 74.0 |
+| Every 1.5 s, the waiting, and hand with busy arm, plan b | 48.0 | 100 | 72.5 |
+| Every 2.1 s, hand and waiting, plan b | 47.5 | 100 | 75.0 |
 
-Plan a wins at most 24.0 against "Act", in the row of 0.8 s.
+Plan a wins at most 18.0 against "Act", in the row of 0.8 s.
+
+**Habit and chance.** "Mix" greets truly in one hand of three and answers two of three by chance, with no eye on the rival's habits, and raises as quickly as "Act".
+
+| Against "Act" | This player wins | "Act" wins |
+|---|---|---|
+| "Mix" as the row, 1500 rounds | 45.9 | 48.7 |
+| "Mix" as the column, 1500 rounds | 49.1 | 46.3 |
+| Always greets truly | 1.5 | 98.0 |
+| Always pretends | 9.5 | 87.5 |
+
+Reading pays against a player with a habit, and against a player who mixes by chance it brings nothing: the two are even.
 
 | Condition | Result | Limit |
 |---|---|---|
 | 1. "Act" beats "Wait" | lead of 100 points: passed | 15 |
-| 2. Two who wait win fewer rounds than two who act | 60 to 93.5 together; the 60 come from bicycle hits: passed | 10 |
-| 3. "Stay behind" is no better than "Act" | 26.5 to 43.5: passed | below 10 above |
-| 4. "By the clock" is no better than "Act" | highest row 48.6 to 46.9 with 1500 rounds: passed | below 10 above |
+| 2. Two who wait win fewer rounds than two who act | 60 to 96.5 together; the 60 come from bicycle hits: passed | 10 |
+| 3. "Stay behind" is no better than "Act" | 21.5 to 52.5: passed | below 10 above |
+| 4. "By the clock" is no better than "Act" | highest row 50.2 to 48.7 with 1500 rounds: passed | below 10 above |
 
 A full preparation does not apply: the pitch promises no act after a preparation.
 
@@ -167,7 +177,7 @@ A full preparation does not apply: the pitch promises no act after a preparation
 | | Result | The sheet asks for |
 |---|---|---|
 | E1 | 169 pairs, 100 rounds each: longest 60 s, a result in every round | every round ends at its clock |
-| E2 | 179 turned rounds of 1000 | 100 |
+| E2 | 134 turned rounds of 1000 | 100 |
 
 The act of E2 is a greeting that stays without an answer, 3 points.
 
@@ -178,7 +188,7 @@ The act of E2 is a greeting that stays without an answer, 3 points.
 - **Q3**: The raised arm itself.
 - **Q4**: At most two: one lane key and the action.
 - **Q5**: The raised hand, true or pretended, at each of a player's turns through the whole round.
-- **Q6**: "Act": 16.8 s, 28%; with the rest of the hair gesture after letting go 27.1 s, 45%. At 7.5 presses a second: 22.4 s, 37%, and 39.7 s, 66%. The key works again after at most 0.8 s.
+- **Q6**: "Act": 31.8 s, 53%; with the rest of the hair gesture after letting go 39.1 s, 65%. At 7.5 presses a second: 40.6 s, 68%, and 51.6 s, 86%. The key works again 0.9 s after a hand has sunk or an answer was given; with the rest of the hair gesture that is at most 1.4 s.
 - **Q7**: The room sees the hand at the same moment as the rival, and its share is the surprise, readable from the arm in the hair and the red face. It sees the bicycle earlier. The word: "Bike!", after the player's colour.
 - **Q8**: One person greets a lamp post with a red face; opposite, the other one combs their hair among eight onlookers.
 
@@ -186,11 +196,11 @@ The act of E2 is a greeting that stays without an answer, 3 points.
 
 - **The price of the pretence (G-33)**, counted in hits: a jump costs 1/3; an ignored pretence costs 1/3, times the 1/3 of an answered greeting, is 1/9. The price of the jump is higher. The prices balance at one true greeting in three hands and two answers in three.
 - **Eyes and danger (G-20)**: each player watches the rival's hand. The bicycle comes along their own pavement from the edge of the screen.
-- **The call (G-21, G-22)**: by the rule 1.5 s from the edge to the hit, less about 0.3 s for the change of lane, leaves 1.2 s; the window by the model is not measured. A player who avoids each bicycle wins 53.8 and one who is always hit 34.4 (1000 rounds each). "Red, bike!" names a fact, and the escape needs the player's own steering.
+- **The call (G-21, G-22)**: by the rule 1.5 s from the edge to the hit, less about 0.3 s for the change of lane, leaves 1.2 s; the window by the model is not measured. A player who avoids each bicycle wins 56.3 and one who is always hit 35.1 (1000 rounds each). "Red, bike!" names a fact, and the escape needs the player's own steering.
 - **The first person alone (G-30)**: they raise a hand to people who pass, and these answer, with no score and no loss. The press of the second one raises their arm in answer, and that starts the round.
-- **The loser's part (G-35)**: the red player keeps the stupid smile for 0.3 s, and then their own hand may go up while the pretender waits: the loser strikes back.
+- **The loser's part (G-35)**: the red player keeps the stupid smile for 0.9 s, long enough for the room to laugh; the key does nothing in that time. Then their own hand may go up at least 0.6 s before the pretender's: the loser strikes back.
 
-**The three product questions (hypotheses)**: Why play it: to embarrass a friend with a gesture both know. Why this one: a duel of manners in which kindness is the weapon. What is distinctive: the winner is the one who read the other person.
+**The three product questions (hypotheses)**: Why play it: to embarrass a friend with a gesture both know. Why this one: a duel of manners in which kindness is the weapon. What is distinctive: every habit of a friend becomes a weakness that the other one can read, and the cure is to be unpredictable.
 
 **First playable in 135 minutes**: replaced: `src/rules.js` (states of an arm, the four results, who raises next), `src/tuning.js`, the field of `play-scene.js`, `bots.js`, `lessons.js`, `events.js`, `tests/game.mjs` and the texts. Kept: scenes for title, pause and result, `controls.js` with a hold, two-player mode, looks, languages, volume and session log. Minute 45: two arms with their states and the waiting arm; minute 90: results, onlookers and faces; minute 135: bicycles, sound, a full round.
 
@@ -216,10 +226,11 @@ The act of E2 is a greeting that stays without an answer, 3 points.
 | Mirror | A press or a release counts within 130 ms on each side of the beat; one per beat |
 | Look ahead | The line shows 1.2 s ahead for the opening noise of a holder, then 0.9 s, then 0.6 s for the third and fourth |
 | Stars | 1, 3, 5 and 7 for the four noises of one holder, at most 16 in a turn; they lie on the dragon's belly |
-| Decision | One silent beat of 0.6 s: key down keeps, key up hands on and saves the pocket. A kept noise begins with the key down |
+| Decision | One silent beat; the key is read at its end, 0.6 s after the third beat: down keeps, up hands on and saves the pocket. A kept noise begins with the key down |
+| New holder | Begins with the key up; a key that is still down at the first beat of the opening noise makes no turn there, and that is a slip |
 | Longest hold | Four noises, then the dragon goes on by itself with the pocket saved |
 | Sneeze | At the first slip; the pocket is lost and the dragon goes on |
-| Handing on | 1.8 s: three sounding beats, then the next noise |
+| Handing on | 3.6 s: six sounding beats, then the next noise |
 | Order | The winner of a round begins last in the next one |
 
 **The plans.** A cell gives the share that one row player wins among three column players, with the average of each column player in brackets, 2000 rounds. An even share is 25 less the draws. "Act" keeps the dragon while the expected stars of going on are above the pocket; in the last turn it keeps until it is ahead. "Wait" never presses. "Stay behind" keeps one noise a turn until the last 20 s and then chases.
@@ -228,28 +239,28 @@ The act of E2 is a greeting that stays without an answer, 3 points.
 
 | | Result | The sheet asks for |
 |---|---|---|
-| N1 | One "Act" among three "Wait" 86.5; one "Wait" among three "Act" 0 | a lead of 15 |
-| N2 | A sneeze within 15 s in 95.0% of 200 rounds and 95.7% of 2000; median 3.6 s; 10.7 times a round. For a practised group, with 0.6 of the assumed errors, 63.0% | 90%; a practised group misses it |
+| N1 | One "Act" among three "Wait" 72.2; one "Wait" among three "Act" 0 | a lead of 15 |
+| N2 | A sneeze within 15 s in 92.5% of 200 rounds and 92.7% of 2000; median 3.6 s; 8.2 times a round. For a practised group, with 0.6 of the assumed errors, 61.0% of 200 and 58.9% of 2000; median 9.0 s | 90%; a practised group misses it |
 | N3 | Theme 1 or 2 (the noise line, its mirror line; flat between two noises); act 1 (the sooty face) | 1 and 1 |
 
 **Q5**
 
 | Row | Act | Wait | Stay behind |
 |---|---|---|---|
-| Act | 21.4 (22.7) | 86.5 (0) | 43.6 (17.8) |
-| Wait | 0 (30.7) | 0 (0) | 0 (31.5) |
-| Stay behind | 12.4 (26.6) | 100 (0) | 22.9 (23.9) |
-| Every 0.6 s, the beat, plan a with closed eyes | 4.8 (29.0) | 91.1 (0) | 13.1 (27.4) |
-| Every 1.8 s, the handing on, plan b; the same presses as "Act" | 21.4 | 86.5 | 43.6 |
-| Always one noise | 4.2 (29.2) | 100 (0) | 4.2 (28.9) |
-| Always four noises | 17.1 (24.4) | 48.3 (0) | 26.9 (23.0) |
+| Act | 20.9 (21.7) | 72.2 (0) | 37.9 (18.9) |
+| Wait | 0 (29.3) | 0 (0) | 0 (31.2) |
+| Stay behind | 14.1 (25.8) | 98.8 (0) | 23.6 (23.0) |
+| Every 0.6 s, the beat, plan a with closed eyes | 6.7 (27.6) | 73.3 (0) | 15.4 (26.5) |
+| Every 3.6 s, the handing on, plan b; the same presses as "Act" | 20.9 | 72.2 | 37.9 |
+| Always one noise | 8.8 (27.6) | 98.8 (0) | 6.5 (26.9) |
+| Always four noises | 14.2 (24.2) | 34.5 (0) | 20.9 (23.6) |
 
 | Condition | Result | Limit |
 |---|---|---|
-| 1. "Act" beats "Wait" | 86.5 to 0; against always one noise 62.4 to 4.2: passed | 15 |
-| 2. A group that waits wins fewer rounds than one that acts | 0 to 89.6 together: passed | 10 |
-| 3. "Stay behind" is no better than "Act" | 12.4 to 21.4: passed | below 10 above |
-| 4. "By the clock" is no better than "Act" | highest row beside plan b 17.1 to 21.4: passed | below 10 above |
+| 1. "Act" beats "Wait" | 72.2 to 0; against always one noise 51.9 to 8.8: passed | 15 |
+| 2. A group that waits wins fewer rounds than one that acts | 0 to 85.9 together: passed | 10 |
+| 3. "Stay behind" is no better than "Act" | 14.1 to 20.9: passed | below 10 above |
+| 4. "By the clock" is no better than "Act" | highest row beside plan b 14.2 to 20.9: passed | below 10 above |
 
 Stars for one turn on average: one noise 0.66, two 1.58, three 1.76, four 1.28. A full preparation does not apply: the pitch promises no big act after one.
 
@@ -258,7 +269,7 @@ Stars for one turn on average: one noise 0.66, two 1.58, three 1.76, four 1.28. 
 | | Result | The sheet asks for |
 |---|---|---|
 | E1 | All pairs of nine plans, 100 rounds each: longest 75.0 s, a result in every round | every round ends at its clock |
-| E2 | 108 turned rounds of 1000 when the three rivals of the leader leave out their presses; 64 when only the later winner does | 100; the second reading misses it |
+| E2 | 81 turned rounds of 1000 when the three rivals of the leader leave out their presses; 56 when only the later winner does. "Act" counts on 5 s for the turn of each player; a plan that counts the longer handing on: not measured | 100; both readings miss it |
 
 The act of E2 is a dragon kept for one more noise in the last ten seconds.
 
@@ -269,7 +280,7 @@ The act of E2 is a dragon kept for one more noise in the last ten seconds.
 - **Q3**: Two lines that mirror each other and become one flat line.
 - **Q4**: One key or one finger.
 - **Q5**: Keep it for one more noise, in every turn of the round.
-- **Q6**: For the holder at most the 1.8 s of each handing on. A waiting person has no key for 24.6 s in the middle round and 33.6 s in the worst, 45% of the round; for a practised group 36.0 s in the worst.
+- **Q6**: Between two holders the 3.6 s of each handing on. A waiting person has no key for 30.6 s in the middle round and 39.6 s in the worst, 53% of the round; for a practised group 39.6 s and 43.2 s, 58%. The calls of Q7 are that person's part.
 - **Q7**: The group sees the noise enter at the edge while the holder watches the beat. The words: "Flat!" for a level beat, "Keep!" or "Pass!" for the pocket.
 - **Q8**: One small dragon in two hands, a burst of fire, a round sooty face with two white eyes.
 
@@ -278,17 +289,17 @@ Limits 1 and 2 do not apply: one person acts at a time, against the dragon. Limi
 **What the cards ask**
 
 - **The width (G-25)**: 130 ms at a beat of 600 ms, where the card asks for 125 to 150 ms.
-- **The silent beat (G-26)**: three sounding beats before each silent one, and three sounding beats of handing on before a new holder's opening turn.
+- **The silent beat (G-26)**: three sounding beats before each silent one, and six sounding beats of handing on before a new holder's opening turn.
 - **Eyes and danger (G-20)**: the holder watches the spot where line and mirror meet; the next beat comes in at the edge of the screen.
 - **The call (G-21, G-22)**: a level beat shows 0.9 s ahead in the second noise and 0.6 s in the third and fourth. "Flat!" names a fact, and the hands decide.
 - **The first person alone (G-30)**: does not apply, because the card speaks of two at one device. A single person can play the opening noise with no loss.
-- **The loser's part (G-35)**: a sooty face stays beside the dragon until that person's next turn; during the 1.8 s of handing on, their key makes the face cough soot. The next person acts after that.
+- **The loser's part (G-35)**: a sooty face stays beside the dragon until that person's next turn; a press while the device is still in their hands makes the face cough soot. The next person acts after that.
 
 **The three product questions (hypotheses)**: Why play it: to see who loses their nerve. Why this one: the whole table plays with one device and no set of controllers. What is distinctive: silence is made by hand, and the ear hears it happen.
 
 **First playable in 135 minutes**: replaced: `src/rules.js` (forms of a noise, pocket, order of players), `src/tuning.js`, the field of `play-scene.js`, `bots.js`, `lessons.js`, `events.js`, `tests/game.mjs`, the sound of the noise and the texts. Kept: one-player mode as the input, scenes for title, pause and result, looks, languages, volume and session log. New: four marks for the players and the times taken from the clock of the sound. Minute 45: line, mirror and the measure of a press; minute 90: pocket, decision and handing on; minute 135: sneeze, sound, a full round.
 
-**Riskiest assumption**: 130 ms suits people who play for the first time; the model assumes a spread of 75 to 105 ms and 5 to 11% of beats misread. **One-hour test**: one page with the line and a click; two people do 60 beats each, a third of them in noises with a level beat. It holds when 75 to 90% of the beats count.
+**Riskiest assumption**: 130 ms suits people who play for the first time; the model assumes a spread of 75 to 105 ms and 5 to 11% of beats misread. **One-hour test**: one page with the line and a click; two people do 60 beats each, a third of them in noises with a level beat, and hand the device to each other ten times within six beats. It holds when 75 to 90% of the beats count and the next person's first press comes in time in at least eight of the ten.
 
 ## Recommendation
 

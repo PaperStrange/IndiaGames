@@ -1,0 +1,4 @@
+rules {"rounds":200,"roundSeconds":60,"handSeconds":0.6,"revealSeconds":0.4,"greetingBusySeconds":0.9,"hairBusySeconds":0.9,"answerBusySeconds":0.9,"ignoredGreeting":3,"answeredGreeting":1,"answeredHair":1,"ignoredHair":1,"raiseRestSeconds":1.5,"keepsPress":1,"mutualSeconds":0.15,"largestLead":8,"bikeBusySeconds":0.8,"bikePoints":2,"bikeHitShare":0.35,"sightLow":0.15,"sightHigh":0.55}
+balance: true share 0.333, answer share 0.667, value of a raise 0.333
+called / Act                 win 56.3 lose 40.0 draw 3.7 | N2 early 99.2 median 2.3 each 16.2 | dead of row 32.1s strict 38.9s raises 37.8 points 44.5
+uncalled / Act               win 35.1 lose 59.8 draw 5.1 | N2 early 99.2 median 2.3 each 15.8 | dead of row 32.2s strict 38.9s raises 37.5 points 47.5

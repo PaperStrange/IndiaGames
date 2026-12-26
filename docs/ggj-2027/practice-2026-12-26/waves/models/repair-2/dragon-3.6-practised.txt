@@ -1,0 +1,14 @@
+{"roundSeconds":75,"beat":0.6,"width":0.13,"handover":3.6,"pays":[1,3,5,7],"cap":4,"level":1,"error":0.6,"bias":0,"rounds":2000}
+noise passes 0.904 0.856 0.802 0.738 expected stars of keep 1..4 0.90 3.09 5.58 7.32
+act     act: 22.4 (20.8 each, draw 15.4) | far: 4.5 (23.8 each, draw 24.1) | wait: 99.9 (0.0 each, draw 0.1) | behind: 38.4 (19.3 each, draw 3.8) | one: 97.8 (0.1 each, draw 1.9)
+far     act: 54.9 (12.6 each, draw 7.3) | far: 17.6 (18.6 each, draw 26.6) | wait: 97.4 (0.0 each, draw 2.6) | behind: 57.8 (13.2 each, draw 2.6) | one: 88.5 (1.0 each, draw 8.6)
+wait    act: 0.0 (30.6 each, draw 8.3) | far: 0.0 (25.5 each, draw 23.6) | wait: 0.0 (0.0 each, draw 100.0) | behind: 0.0 (32.5 each, draw 2.5) | one: 0.0 (19.6 each, draw 41.2)
+behind  act: 24.4 (22.9 each, draw 7.1) | far: 6.3 (23.8 each, draw 22.1) | wait: 100.0 (0.0 each, draw 0.0) | behind: 21.9 (22.1 each, draw 11.6) | one: 70.6 (4.3 each, draw 16.6)
+one     act: 0.0 (29.7 each, draw 10.8) | far: 0.2 (25.4 each, draw 23.8) | wait: 100.0 (0.0 each, draw 0.0) | behind: 0.4 (31.5 each, draw 5.2) | one: 17.5 (16.5 each, draw 32.9)
+three   act: 41.8 (17.1 each, draw 6.8) | far: 14.3 (22.0 each, draw 19.7) | wait: 97.9 (0.0 each, draw 2.1) | behind: 52.1 (10.3 each, draw 17.1) | one: 94.5 (0.4 each, draw 4.3)
+whole   act: 54.4 (12.6 each, draw 7.8) | far: 16.4 (18.3 each, draw 28.8) | wait: 90.7 (0.0 each, draw 9.3) | behind: 57.0 (13.3 each, draw 3.0) | one: 84.4 (1.5 each, draw 11.0)
+never   act: 54.4 (12.6 each, draw 7.8) | far: 16.4 (18.3 each, draw 28.8) | wait: 90.7 (0.0 each, draw 9.3) | behind: 57.0 (13.3 each, draw 3.0) | one: 84.4 (1.5 each, draw 11.0)
+beat    act: 3.0 (25.9 each, draw 19.4) | far: 0.2 (24.9 each, draw 25.2) | wait: 91.6 (0.0 each, draw 8.4) | behind: 9.3 (28.8 each, draw 4.5) | one: 56.9 (2.3 each, draw 36.4)
+E1: longest round 75.0 s, rounds with a winner or a draw 8100 of 8100
+act x4: N2 37.0% of 200, 40.3% of 2000; median first 20.4; sneezes 2.2; E2 178 of 1000 (three muted), 125 (final winner muted), leader at ten in 337; longest wait median 28.8, 95% 31.2, max 31.2; longest turn 95% 7.2, max 9.6; wins by starting order 41.9/27.4/1.8/13.4; unequal turns 99.7%
+far x4: N2 61.0% of 200, 58.9% of 2000; median first 9.0; sneezes 3.6; E2 202 of 1000 (three muted), 69 (final winner muted), leader at ten in 654; longest wait median 39.6, 95% 43.2, max 43.2; longest turn 95% 9.6, max 9.6; wins by starting order 19.1/23.9/22.4/8.0; unequal turns 56.8%

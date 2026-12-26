@@ -1,0 +1,7 @@
+{"roundSeconds":60,"handSeconds":0.6,"busySeconds":0.9,"ignoredGreeting":3,"answeredGreeting":1,"answeredHair":1,"ignoredHair":1,"raiseRestSeconds":1.5,"mutualSeconds":0.15,"largestLead":8,"bikeBusySeconds":0.8,"bikePoints":2,"bikeHitShare":0.35,"sightLow":0.15,"sightHigh":0.55} 1500
+act / act: win 48.7 lose 46.7 draw 4.5 hands 37.7
+mix / act: win 45.9 lose 48.7 draw 5.3 hands 37.7
+act / mix: win 46.3 lose 49.1 draw 4.6 hands 37.7
+mix / mix: win 46.1 lose 49.0 draw 4.9 hands 37.7
+slowMix / act: win 26.9 lose 68.3 draw 4.8 hands 31.2
+act / slowMix: win 68.1 lose 25.9 draw 6.1 hands 31.2

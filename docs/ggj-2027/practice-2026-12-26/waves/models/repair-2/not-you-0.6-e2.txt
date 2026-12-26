@@ -1,0 +1,5 @@
+rules {"rounds":200,"roundSeconds":60,"handSeconds":0.6,"revealSeconds":0.4,"greetingBusySeconds":0.6,"hairBusySeconds":0.6,"answerBusySeconds":0.6,"ignoredGreeting":3,"answeredGreeting":1,"answeredHair":1,"ignoredHair":1,"raiseRestSeconds":1.5,"keepsPress":1,"mutualSeconds":0.15,"largestLead":8,"bikeBusySeconds":0.8,"bikePoints":2,"bikeHitShare":0.35,"sightLow":0.15,"sightHigh":0.55}
+balance: true share 0.333, answer share 0.667, value of a raise 0.333
+E2 act: leader does not win 141, turned by a press 111 of 1000
+E2 far: leader does not win 158, turned by a press 144 of 1000
+E2 swift: leader does not win 182, turned by a press 161 of 1000
