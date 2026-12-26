@@ -1,0 +1,71 @@
+{"rules":"{\"fullPoints\":2}","act":{"kind":"act","height":1,"ahead":0.7,"wallDistance":250,"extra":0},"part":"table"}
+act / act: 37 / 43 / 20 | points 56.6 own 1.9 early 100 median 2.1 times 27.1 | dead 27.0 rest+ 31.8 | longest 60.0
+act / never: 100 / 0 / 0 | points 50.0 own 0.0 early 100 median 2.0 times 25.0 | dead 0.0 rest+ 11.9 | longest 60.0
+act / dodge: 100 / 0 / 0 | points 54.9 own 7.6 early 100 median 3.1 times 22.4 | dead 12.6 rest+ 21.5 | longest 60.0
+act / reply: 98.5 / 1 / 0.5 | points 48.6 own 4.8 early 100 median 2.3 times 21.4 | dead 18.4 rest+ 24.6 | longest 60.0
+act / behind: 96.5 / 1 / 2.5 | points 48.2 own 3.2 early 100 median 3.1 times 21.7 | dead 18.4 rest+ 25.2 | longest 60.0
+never / act: 0 / 100 / 0 | points 50.0 own 0.0 early 100 median 2.0 times 25.0 | dead 12.1 rest+ 12.1 | longest 60.0
+never / never: 0 / 0 / 100 | points 0.0 own 0.0 early 0 median none times 0.0 | dead 0.0 rest+ 0.0 | longest 60.0
+never / dodge: 0 / 0 / 100 | points 0.0 own 0.0 early 0 median none times 0.0 | dead 0.0 rest+ 0.0 | longest 60.0
+never / reply: 0 / 0 / 100 | points 0.0 own 0.0 early 0 median none times 0.0 | dead 0.0 rest+ 0.0 | longest 60.0
+never / behind: 0 / 100 / 0 | points 10.7 own 0.1 early 0 median 47.0 times 5.3 | dead 2.9 rest+ 2.9 | longest 60.0
+dodge / act: 0 / 100 / 0 | points 54.9 own 7.6 early 100 median 3.1 times 22.3 | dead 12.6 rest+ 17.4 | longest 60.0
+dodge / never: 0 / 0 / 100 | points 0.0 own 0.0 early 0 median none times 0.0 | dead 0.0 rest+ 0.0 | longest 60.0
+dodge / dodge: 0 / 0 / 100 | points 0.0 own 0.0 early 0 median none times 0.0 | dead 0.0 rest+ 0.0 | longest 60.0
+dodge / reply: 0 / 0 / 100 | points 0.0 own 0.0 early 0 median none times 0.0 | dead 0.0 rest+ 0.0 | longest 60.0
+dodge / behind: 0 / 100 / 0 | points 11.9 own 0.5 early 0 median 48.1 times 5.6 | dead 3.4 rest+ 4.3 | longest 60.0
+reply / act: 1.5 / 98 / 0.5 | points 49.5 own 4.9 early 99 median 2.3 times 21.7 | dead 22.6 rest+ 27.3 | longest 60.0
+reply / never: 0 / 0 / 100 | points 0.0 own 0.0 early 0 median none times 0.0 | dead 0.0 rest+ 0.0 | longest 60.0
+reply / dodge: 0 / 0 / 100 | points 0.0 own 0.0 early 0 median none times 0.0 | dead 0.0 rest+ 0.0 | longest 60.0
+reply / reply: 0 / 0 / 100 | points 0.0 own 0.0 early 0 median none times 0.0 | dead 0.0 rest+ 0.0 | longest 60.0
+reply / behind: 28 / 58 / 14 | points 8.9 own 1.9 early 0 median 49.8 times 3.5 | dead 5.5 rest+ 7.0 | longest 60.0
+behind / act: 0.5 / 98.5 / 1 | points 49.6 own 3.1 early 100 median 3.1 times 22.4 | dead 23.2 rest+ 27.1 | longest 60.0
+behind / never: 100 / 0 / 0 | points 10.7 own 0.1 early 0 median 47.0 times 5.3 | dead 1.0 rest+ 3.3 | longest 60.0
+behind / dodge: 100 / 0 / 0 | points 11.8 own 0.4 early 0 median 48.1 times 5.6 | dead 1.9 rest+ 3.8 | longest 60.0
+behind / reply: 50.5 / 32.5 / 17 | points 8.1 own 2.1 early 0 median 50.2 times 3.0 | dead 4.8 rest+ 6.2 | longest 60.0
+behind / behind: 43.5 / 42.5 / 14 | points 8.8 own 1.6 early 0 median 50.0 times 3.5 | dead 5.5 rest+ 6.7 | longest 60.0
+1000 rounds, act / act: 41.5 / 39.4 / 19.1 | points 56.6 own 1.9 early 99.9 median 2.1 times 27.1 | dead 27.0 rest+ 31.8 | longest 60.0
+1000 rounds, clock rest b / act: 45 / 43.4 / 11.6 | points 48.4 own 1.7 early 99.8 median 3.6 times 23.2 | dead 26.1 rest+ 31.5 | longest 60.0
+hold / act: 13.5 / 77.5 / 9 | points 41.4 own 3.5 early 100 median 2.0 times 18.7 | dead 17.4 rest+ 21.7 | longest 60.0
+mash / act: 0 / 100 / 0 | points 49.1 own 0.6 early 100 median 2.1 times 24.1 | dead 25.1 rest+ 53.5 | longest 60.0
+quick 0.35 / act: 0 / 100 / 0 | points 39.8 own 5.5 early 100 median 3.4 times 15.0 | dead 21.3 rest+ 32.2 | longest 60.0
+clock 0.25 a / act: 1.5 / 78 / 20.5 | points 63.5 own 1.1 early 100 median 3.7 times 31.1 | dead 26.1 rest+ 31.4 | longest 60.0
+clock 0.25 b / act: 51.5 / 40 / 8.5 | points 46.5 own 1.9 early 100 median 3.6 times 22.1 | dead 26.1 rest+ 31.4 | longest 60.0
+clock 0.25 a / never: 100 / 0 / 0 | points 50.0 own 0.0 early 100 median 2.2 times 25.0 | dead 0.0 rest+ 11.9 | longest 60.0
+clock 0.25 b / never: 100 / 0 / 0 | points 50.0 own 0.0 early 100 median 2.2 times 25.0 | dead 0.0 rest+ 11.9 | longest 60.0
+clock 0.25 a / reply: 63.5 / 33.5 / 3 | points 62.1 own 3.7 early 100 median 2.4 times 27.4 | dead 26.6 rest+ 31.8 | longest 60.0
+clock 0.25 b / reply: 95.5 / 3 / 1.5 | points 49.2 own 5.0 early 99 median 3.8 times 21.4 | dead 22.2 rest+ 27.7 | longest 60.0
+clock 0.25 a / behind: 80 / 9.5 / 10.5 | points 59.9 own 3.9 early 100 median 3.4 times 25.7 | dead 21.3 rest+ 27.9 | longest 60.0
+clock 0.25 b / behind: 97.5 / 0.5 / 2 | points 48.6 own 3.1 early 100 median 3.2 times 22.0 | dead 20.3 rest+ 26.4 | longest 60.0
+clock 0.9 a / act: 0 / 100 / 0 | points 52.4 own 0.5 early 100 median 2.1 times 25.9 | dead 25.1 rest+ 30.5 | longest 60.0
+clock 0.9 b / act: 50 / 42 / 8 | points 47.7 own 1.9 early 99.5 median 3.5 times 22.8 | dead 26.1 rest+ 31.3 | longest 60.0
+clock 0.9 a / never: 100 / 0 / 0 | points 50.0 own 0.0 early 100 median 2.9 times 25.0 | dead 0.0 rest+ 11.8 | longest 60.0
+clock 0.9 b / never: 100 / 0 / 0 | points 50.0 own 0.0 early 100 median 2.4 times 25.0 | dead 0.0 rest+ 11.9 | longest 60.0
+clock 0.9 a / reply: 57.5 / 36 / 6.5 | points 61.3 own 4.0 early 100 median 3.0 times 26.8 | dead 21.3 rest+ 27.1 | longest 60.0
+clock 0.9 b / reply: 97.5 / 2 / 0.5 | points 48.4 own 5.1 early 99 median 3.9 times 21.1 | dead 22.2 rest+ 27.7 | longest 60.0
+clock 0.9 a / behind: 74.5 / 13.5 / 12 | points 58.6 own 3.8 early 100 median 4.0 times 25.0 | dead 21.7 rest+ 27.7 | longest 60.0
+clock 0.9 b / behind: 97 / 2 / 1 | points 48.8 own 2.9 early 100 median 3.2 times 22.3 | dead 19.4 rest+ 25.6 | longest 60.0
+clock 1 a / act: 0 / 100 / 0 | points 52.5 own 0.5 early 100 median 2.1 times 25.9 | dead 25.1 rest+ 30.5 | longest 60.0
+clock 1 b / act: 50 / 42 / 8 | points 47.7 own 1.9 early 99.5 median 3.5 times 22.8 | dead 26.1 rest+ 31.3 | longest 60.0
+clock 1 a / never: 100 / 0 / 0 | points 50.0 own 0.0 early 100 median 3.0 times 25.0 | dead 0.0 rest+ 11.7 | longest 60.0
+clock 1 b / never: 100 / 0 / 0 | points 50.0 own 0.0 early 100 median 2.4 times 25.0 | dead 0.0 rest+ 11.9 | longest 60.0
+clock 1 a / reply: 58 / 33.5 / 8.5 | points 61.0 own 4.0 early 100 median 3.1 times 26.6 | dead 22.3 rest+ 28.1 | longest 60.0
+clock 1 b / reply: 97.5 / 2 / 0.5 | points 48.4 own 5.1 early 99 median 3.9 times 21.1 | dead 22.2 rest+ 27.7 | longest 60.0
+clock 1 a / behind: 77 / 13.5 / 9.5 | points 58.7 own 3.7 early 100 median 4.1 times 25.2 | dead 21.3 rest+ 27.9 | longest 60.0
+clock 1 b / behind: 97 / 2 / 1 | points 48.8 own 2.9 early 100 median 3.2 times 22.3 | dead 19.4 rest+ 25.6 | longest 60.0
+clock 1.5 a / act: 0 / 100 / 0 | points 54.4 own 0.9 early 100 median 4.4 times 26.7 | dead 25.8 rest+ 29.8 | longest 60.0
+clock 1.5 b / act: 19 / 76 / 5 | points 51.8 own 2.6 early 100 median 3.3 times 24.0 | dead 26.1 rest+ 30.3 | longest 60.0
+clock 1.5 a / never: 100 / 0 / 0 | points 40.0 own 0.0 early 100 median 3.5 times 20.0 | dead 0.0 rest+ 9.1 | longest 60.0
+clock 1.5 b / never: 100 / 0 / 0 | points 43.2 own 0.1 early 100 median 2.4 times 21.6 | dead 1.0 rest+ 11.0 | longest 60.0
+clock 1.5 a / reply: 31 / 63.5 / 5.5 | points 54.0 own 7.3 early 100 median 6.2 times 23.1 | dead 20.3 rest+ 26.2 | longest 60.0
+clock 1.5 b / reply: 79.5 / 15.5 / 5 | points 44.7 own 6.1 early 89 median 5.5 times 18.8 | dead 21.3 rest+ 26.4 | longest 60.0
+clock 1.5 a / behind: 42 / 42.5 / 15.5 | points 55.5 own 5.4 early 100 median 4.6 times 23.7 | dead 20.3 rest+ 24.8 | longest 60.0
+clock 1.5 b / behind: 91 / 4.5 / 4.5 | points 49.0 own 4.2 early 100 median 3.2 times 21.5 | dead 23.2 rest+ 28.7 | longest 60.0
+clock 1.6 a / act: 0 / 100 / 0 | points 54.9 own 1.3 early 100 median 3.4 times 26.8 | dead 26.1 rest+ 30.1 | longest 60.0
+clock 1.6 b / act: 16 / 78.5 / 5.5 | points 51.9 own 3.1 early 99.5 median 3.3 times 23.8 | dead 26.1 rest+ 30.4 | longest 60.0
+clock 1.6 a / never: 100 / 0 / 0 | points 56.5 own 15.5 early 100 median 3.6 times 20.5 | dead 16.7 rest+ 21.2 | longest 60.0
+clock 1.6 b / never: 100 / 0 / 0 | points 43.4 own 0.5 early 100 median 2.4 times 21.5 | dead 2.9 rest+ 12.2 | longest 60.0
+clock 1.6 a / reply: 2.5 / 96 / 1.5 | points 60.5 own 9.5 early 95.5 median 6.4 times 24.4 | dead 21.3 rest+ 26.6 | longest 60.0
+clock 1.6 b / reply: 76.5 / 16.5 / 7 | points 43.1 own 6.8 early 88 median 5.5 times 17.7 | dead 21.3 rest+ 26.4 | longest 60.0
+clock 1.6 a / behind: 19 / 68 / 13 | points 59.4 own 9.0 early 100 median 4.7 times 22.0 | dead 21.4 rest+ 26.6 | longest 60.0
+clock 1.6 b / behind: 91.5 / 4 / 4.5 | points 47.0 own 4.7 early 100 median 3.2 times 20.4 | dead 22.3 rest+ 27.5 | longest 60.0

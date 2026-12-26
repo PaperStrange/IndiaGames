@@ -1,0 +1,13 @@
+{"roundSeconds":75,"beat":0.5,"width":0.125,"handover":1.5,"pays":[1,3,6],"cap":3,"level":1,"error":1,"rounds":2000}
+noise passes 0.635 0.575 0.473 0.389 expected stars of keep 1..4 0.63 1.46 1.72 1.07
+act     act: 22.4 (22.4 each, draw 10.4) | far: 15.9 (23.3 each, draw 14.2) | wait: 99.0 (0.0 each, draw 1.0) | behind: 45.4 (16.5 each, draw 5.2)
+far     act: 33.6 (20.2 each, draw 5.7) | far: 20.4 (20.7 each, draw 17.5) | wait: 88.1 (0.0 each, draw 11.9) | behind: 46.6 (16.7 each, draw 3.1)
+wait    act: 0.0 (30.7 each, draw 8.0) | far: 0.0 (28.9 each, draw 13.2) | wait: 0.0 (0.0 each, draw 100.0) | behind: 0.0 (31.6 each, draw 5.3)
+behind  act: 11.3 (26.5 each, draw 9.2) | far: 10.4 (25.1 each, draw 14.3) | wait: 100.0 (0.0 each, draw 0.0) | behind: 22.4 (24.1 each, draw 5.4)
+one     act: 0.3 (30.1 each, draw 9.4) | far: 3.9 (27.1 each, draw 14.9) | wait: 100.0 (0.0 each, draw 0.0) | behind: 4.7 (28.6 each, draw 9.6)
+three   act: 34.0 (20.0 each, draw 6.0) | far: 14.9 (21.3 each, draw 21.2) | wait: 79.0 (0.0 each, draw 21.0) | behind: 45.4 (17.1 each, draw 3.2)
+whole   act: 34.0 (20.0 each, draw 6.0) | far: 14.9 (21.3 each, draw 21.2) | wait: 79.0 (0.0 each, draw 21.0) | behind: 45.4 (17.1 each, draw 3.2)
+never   act: 34.0 (20.0 each, draw 6.0) | far: 14.9 (21.3 each, draw 21.2) | wait: 79.0 (0.0 each, draw 21.0) | behind: 45.4 (17.1 each, draw 3.2)
+beat    act: 4.0 (29.0 each, draw 9.1) | far: 3.1 (27.7 each, draw 13.9) | wait: 93.0 (0.0 each, draw 7.0) | behind: 12.0 (27.6 each, draw 5.3)
+act x4: N2 94.5% of 200, 95.7% of 2000; median first 3.0; sneezes 11.8; E2 205 of 1000 (three muted), 149 (final winner muted), leader at ten in 689; longest wait median 17.5, 95% 19.5, max 22.0; longest turn 95% 6.0, max 6.0; wins by starting order 24.4/23.6/20.6/20.9; unequal turns 77.2%
+far x4: N2 97.5% of 200, 97.3% of 2000; median first 3.0; sneezes 13.3; E2 109 of 1000 (three muted), 34 (final winner muted), leader at ten in 702; longest wait median 20.5, 95% 23.5, max 24.0; longest turn 95% 6.0, max 6.0; wins by starting order 23.1/21.4/18.9/19.0; unequal turns 74.0%

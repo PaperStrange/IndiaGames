@@ -1,0 +1,12 @@
+{"heightPower":2}
+{"kind":"act","height":0.92,"wallDistance":180,"ahead":0.7,"extra":0} mean lead 82.3 worst lead 5.0
+{"kind":"act","height":0.92,"wallDistance":180,"ahead":0.5,"extra":0} mean lead 80.1 worst lead -5.0
+{"kind":"act","height":0.8,"wallDistance":180,"ahead":0.7,"extra":0} mean lead 68.5 worst lead -67.5
+{"kind":"act","height":0.8,"wallDistance":180,"ahead":0.5,"extra":0} mean lead 57.9 worst lead -97.5
+{"kind":"act","height":0.92,"wallDistance":250,"ahead":0.7,"extra":0} mean lead 50.9 worst lead -55.0
+{"kind":"act","height":0.8,"wallDistance":250,"ahead":0.5,"extra":0} mean lead 48.2 worst lead -100.0
+{"kind":"act","height":0.8,"wallDistance":250,"ahead":0.7,"extra":0} mean lead 47.9 worst lead -100.0
+{"kind":"act","height":1,"wallDistance":250,"ahead":0.7,"extra":0} mean lead 46.2 worst lead -72.5
+{"kind":"act","height":1,"wallDistance":180,"ahead":0.7,"extra":0} mean lead 41.1 worst lead -100.0
+{"kind":"hold"} mean lead -6.0 worst lead -86.2
+{"kind":"act","height":1} mean lead -27.4 worst lead -100.0

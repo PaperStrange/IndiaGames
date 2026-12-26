@@ -1,0 +1,4 @@
+keep 1: act better 99.5%, wait better 0.0%, stars per player 4.0, sneeze within 15 s 79.5%, sneezes 7.7, median first 5.7, E2 310 of 1000
+keep 2: act better 81.0%, wait better 0.0%, stars per player 5.6, sneeze within 15 s 90.5%, sneezes 10.4, median first 3.6, E2 139 of 1000
+keep 3: act better 48.0%, wait better 0.0%, stars per player 4.8, sneeze within 15 s 97.0%, sneezes 11.8, median first 3.6, E2 105 of 1000
+keep 4: act better 37.5%, wait better 0.0%, stars per player 2.5, sneeze within 15 s 97.0%, sneezes 12.5, median first 3.6, E2 218 of 1000

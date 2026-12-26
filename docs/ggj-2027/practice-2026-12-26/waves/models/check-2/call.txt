@@ -1,0 +1,16 @@
+rules {"rounds":200,"roundSeconds":60,"handSeconds":0.6,"revealSeconds":0.4,"greetingBusySeconds":0.3,"hairBusySeconds":0.3,"answerBusySeconds":0.3,"ignoredGreeting":3,"answeredGreeting":1,"answeredHair":1,"ignoredHair":1,"raiseRestSeconds":1.5,"keepsPress":1,"mutualSeconds":0.15,"largestLead":8,"bikeBusySeconds":0.8,"bikePoints":0,"bikeHitShare":0.35,"sightLow":0.15,"sightHigh":0.55}
+balance: true share 0.333, answer share 0.667, value of a raise 0.333
+called / Act                 win 47.4 lose 46.8 draw 5.8 | N2 early 100.0 median 1.7 each 25.5 | dead of row 16.1s strict 27.8s raises 59.4 points 68.2
+uncalled / Act               win 42.7 lose 51.4 draw 5.9 | N2 early 99.9 median 1.7 each 24.8 | dead of row 16.9s strict 27.9s raises 58.6 points 66.3
+rules {"rounds":200,"roundSeconds":60,"handSeconds":0.6,"revealSeconds":0.4,"greetingBusySeconds":0.3,"hairBusySeconds":0.3,"answerBusySeconds":0.3,"ignoredGreeting":3,"answeredGreeting":1,"answeredHair":1,"ignoredHair":1,"raiseRestSeconds":1.5,"keepsPress":1,"mutualSeconds":0.15,"largestLead":8,"bikeBusySeconds":0.8,"bikePoints":1,"bikeHitShare":0.35,"sightLow":0.15,"sightHigh":0.55}
+balance: true share 0.333, answer share 0.667, value of a raise 0.333
+called / Act                 win 50.7 lose 43.2 draw 6.1 | N2 early 100.0 median 1.7 each 25.5 | dead of row 16.1s strict 27.8s raises 59.4 points 68.8
+uncalled / Act               win 39.2 lose 56.6 draw 4.2 | N2 early 99.9 median 1.7 each 24.8 | dead of row 16.9s strict 27.9s raises 58.6 points 68.8
+rules {"rounds":200,"roundSeconds":60,"handSeconds":0.6,"revealSeconds":0.4,"greetingBusySeconds":0.3,"hairBusySeconds":0.3,"answerBusySeconds":0.3,"ignoredGreeting":3,"answeredGreeting":1,"answeredHair":1,"ignoredHair":1,"raiseRestSeconds":1.5,"keepsPress":1,"mutualSeconds":0.15,"largestLead":8,"bikeBusySeconds":0.8,"bikePoints":2,"bikeHitShare":0.35,"sightLow":0.15,"sightHigh":0.55}
+balance: true share 0.333, answer share 0.667, value of a raise 0.333
+called / Act                 win 53.8 lose 40.2 draw 6.0 | N2 early 100.0 median 1.7 each 25.5 | dead of row 16.1s strict 27.8s raises 59.4 points 69.4
+uncalled / Act               win 34.4 lose 59.5 draw 6.1 | N2 early 99.9 median 1.7 each 24.8 | dead of row 16.9s strict 27.9s raises 58.6 points 71.2
+rules {"rounds":200,"roundSeconds":60,"handSeconds":0.6,"revealSeconds":0.4,"greetingBusySeconds":0.3,"hairBusySeconds":0.3,"answerBusySeconds":0.3,"ignoredGreeting":3,"answeredGreeting":1,"answeredHair":1,"ignoredHair":1,"raiseRestSeconds":1.5,"keepsPress":1,"mutualSeconds":0.15,"largestLead":8,"bikeBusySeconds":0.8,"bikePoints":3,"bikeHitShare":0.35,"sightLow":0.15,"sightHigh":0.55}
+balance: true share 0.333, answer share 0.667, value of a raise 0.333
+called / Act                 win 56.3 lose 38.7 draw 5.0 | N2 early 100.0 median 1.7 each 25.5 | dead of row 16.1s strict 27.8s raises 59.4 points 69.8
+uncalled / Act               win 30.6 lose 64.4 draw 5.0 | N2 early 99.9 median 1.7 each 24.8 | dead of row 16.9s strict 27.9s raises 58.6 points 73.2

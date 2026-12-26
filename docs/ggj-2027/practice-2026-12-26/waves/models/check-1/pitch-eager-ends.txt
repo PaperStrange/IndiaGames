@@ -1,0 +1,3 @@
+{"rules":"{}","act":{"kind":"act","height":1,"ahead":0.65,"wallDistance":250,"extra":0},"part":"ends"}
+E1: 289 pairs, 100 rounds each, longest 60 s
+E2: { turned: 104, counted: 733 }

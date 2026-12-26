@@ -1,0 +1,20 @@
+"pitch"
+full itself: 39.5 / 51 / 9.5  points 26.5 own 8.8 early 99
+hold: 47 / 40 / 13  points 23.1 own 5.5 early 99.5
+height 0.35: 0 / 100 / 0  points 31.4 own 8.6 early 100
+height 0.62: 8 / 86.5 / 5.5  points 30.4 own 7.2 early 99.5
+height 0.7: 14.5 / 71 / 14.5  points 32.2 own 9.1 early 98
+height 0.8: 39.5 / 48.5 / 12  points 29.9 own 8.6 early 96.5
+height 0.9: 31 / 53 / 16  points 28.3 own 9.1 early 93
+height 0.62 ahead 0.5: 12.5 / 78 / 9.5  points 30.0 own 7.7 early 100
+height 0.62 ahead 0.5 seat 250: 46 / 43 / 11  points 29.0 own 7.5 early 97.5
+height 0.62 ahead 0.65: 24 / 65.5 / 10.5  points 29.1 own 7.9 early 100
+height 0.62 ahead 0.65 seat 250: 52.5 / 36.5 / 11  points 28.4 own 8.2 early 97
+height 0.8 ahead 0.5: 46.5 / 39 / 14.5  points 29.0 own 8.8 early 94.5
+height 0.8 ahead 0.5 seat 250: 81.5 / 12.5 / 6  points 29.0 own 7.6 early 93
+height 0.8 ahead 0.65: 59 / 29 / 12  points 28.1 own 8.8 early 93
+height 0.8 ahead 0.65 seat 250: 90 / 6 / 4  points 27.8 own 8.2 early 92.5
+height 1 ahead 0.5: 51.5 / 37 / 11.5  points 25.6 own 8.8 early 99.5
+height 1 ahead 0.5 seat 250: 85 / 10 / 5  points 25.8 own 7.1 early 96
+height 1 ahead 0.65: 54.5 / 31.5 / 14  points 25.2 own 8.6 early 99
+height 1 ahead 0.65 seat 250: 85.5 / 8.5 / 6  points 25.0 own 7.4 early 95.5

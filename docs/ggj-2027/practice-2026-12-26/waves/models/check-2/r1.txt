@@ -1,0 +1,78 @@
+rules {"roundSeconds":60,"handSeconds":0.6,"revealSeconds":0.4,"greetingBusySeconds":0.8,"hairBusySeconds":0.5,"answerBusySeconds":0.6,"ignoredGreeting":3,"answeredGreeting":1,"answeredHair":1,"ignoredHair":1,"mutualSeconds":0.15,"largestLead":8,"bikeBusySeconds":0.8,"bikeHitShare":0.35,"sightLow":0.15,"sightHigh":0.55}
+balance: true share 0.333, answer share 0.667, value of a raise 0.333
+act / act                    win 53.5 lose 43.5 draw 3.0 | N2 early 99.0 median 3.0 each 14.4 | dead 20.2s raises 33.4 points 36.3
+far / act                    win 84.5 lose 11.5 draw 4.0 | N2 early 96.5 median 2.5 each 17.0 | dead 26.1s raises 40.3 points 41.7
+lock / act                   win 94.0 lose 5.0 draw 1.0 | N2 early 100.0 median 2.3 each 29.9 | dead 26.6s raises 49.6 points 41.5
+far / lock                   win 46.0 lose 47.0 draw 7.0 | N2 early 99.5 median 2.2 each 18.8 | dead 26.9s raises 47.0 points 49.1
+Act is lock
+Act / Act                    win 45.0 lose 45.5 draw 9.5 | N2 early 100.0 median 2.1 each 20.7 | dead 26.7s raises 50.5 points 52.1
+Act / never                  win 81.0 lose 5.0 draw 14.0 | N2 early 0.0 median undefined each 0.0 | dead 27.6s raises 45.9 points 68.8
+Act / answerAll              win 100.0 lose 0.0 draw 0.0 | N2 early 100.0 median 1.0 each 49.8 | dead 30.9s raises 51.5 points 9.4
+Act / read                   win 80.5 lose 5.0 draw 14.5 | N2 early 0.0 median undefined each 0.0 | dead 27.6s raises 45.9 points 68.8
+Act / behind                 win 70.5 lose 19.5 draw 10.0 | N2 early 100.0 median 3.9 each 19.2 | dead 26.9s raises 50.0 points 54.8
+never / Act                  win 2.5 lose 83.5 draw 14.0 | N2 early 0.0 median undefined each 0.0 | dead 27.3s raises 46.0 points 68.8
+never / never                win 0.0 lose 0.0 draw 100.0 | N2 early 0.0 median undefined each 0.0 | dead 1.6s raises 0.0 points 0.0
+never / answerAll            win 0.0 lose 0.0 draw 100.0 | N2 early 0.0 median undefined each 0.0 | dead 1.6s raises 0.0 points 0.0
+never / read                 win 0.0 lose 0.0 draw 100.0 | N2 early 0.0 median undefined each 0.0 | dead 1.6s raises 0.0 points 0.0
+never / behind               win 0.0 lose 100.0 draw 0.0 | N2 early 0.0 median undefined each 0.0 | dead 8.5s raises 9.4 points 12.3
+answerAll / Act              win 0.0 lose 100.0 draw 0.0 | N2 early 100.0 median 1.0 each 49.9 | dead 30.9s raises 51.4 points 9.4
+answerAll / never            win 0.0 lose 0.0 draw 100.0 | N2 early 0.0 median undefined each 0.0 | dead 1.6s raises 0.0 points 0.0
+answerAll / answerAll        win 0.0 lose 0.0 draw 100.0 | N2 early 0.0 median undefined each 0.0 | dead 1.6s raises 0.0 points 0.0
+answerAll / read             win 0.0 lose 0.0 draw 100.0 | N2 early 0.0 median undefined each 0.0 | dead 1.6s raises 0.0 points 0.0
+answerAll / behind           win 0.0 lose 100.0 draw 0.0 | N2 early 0.0 median 46.0 each 8.9 | dead 8.0s raises 10.5 points 9.4
+read / Act                   win 2.5 lose 83.0 draw 14.5 | N2 early 0.0 median undefined each 0.0 | dead 27.3s raises 46.0 points 68.8
+read / never                 win 0.0 lose 0.0 draw 100.0 | N2 early 0.0 median undefined each 0.0 | dead 1.6s raises 0.0 points 0.0
+read / answerAll             win 0.0 lose 0.0 draw 100.0 | N2 early 0.0 median undefined each 0.0 | dead 1.6s raises 0.0 points 0.0
+read / read                  win 0.0 lose 0.0 draw 100.0 | N2 early 0.0 median undefined each 0.0 | dead 1.6s raises 0.0 points 0.0
+read / behind                win 0.0 lose 100.0 draw 0.0 | N2 early 0.0 median undefined each 0.0 | dead 8.5s raises 9.4 points 12.3
+behind / Act                 win 15.5 lose 74.0 draw 10.5 | N2 early 100.0 median 3.9 each 19.1 | dead 27.1s raises 49.8 points 55.1
+behind / never               win 100.0 lose 0.0 draw 0.0 | N2 early 0.0 median undefined each 0.0 | dead 8.5s raises 9.4 points 12.1
+behind / answerAll           win 99.0 lose 0.5 draw 0.5 | N2 early 0.0 median 46.1 each 8.9 | dead 8.0s raises 10.6 points 9.4
+behind / read                win 100.0 lose 0.0 draw 0.0 | N2 early 0.0 median undefined each 0.0 | dead 8.5s raises 9.4 points 12.2
+behind / behind              win 52.5 lose 40.5 draw 7.0 | N2 early 0.0 median 47.4 each 4.3 | dead 8.3s raises 11.2 points 11.5
+liar / Act                   win 3.5 lose 95.5 draw 1.0 | N2 early 99.0 median 2.0 each 30.7 | dead 26.7s raises 49.8 points 40.9
+liar / never                 win 0.0 lose 100.0 draw 0.0 | N2 early 0.0 median undefined each 0.0 | dead 18.1s raises 30.9 points 8.0
+liar / answerAll             win 100.0 lose 0.0 draw 0.0 | N2 early 100.0 median 1.4 each 30.3 | dead 20.1s raises 31.0 points 8.3
+liar / read                  win 0.0 lose 100.0 draw 0.0 | N2 early 0.0 median undefined each 0.0 | dead 18.1s raises 30.9 points 8.0
+liar / behind                win 0.0 lose 99.5 draw 0.5 | N2 early 0.0 median 47.7 each 3.9 | dead 19.9s raises 33.4 points 15.1
+honest / Act                 win 4.5 lose 94.0 draw 1.5 | N2 early 99.0 median 2.3 each 29.7 | dead 26.7s raises 49.6 points 41.0
+honest / never               win 100.0 lose 0.0 draw 0.0 | N2 early 0.0 median undefined each 0.0 | dead 23.4s raises 26.9 points 8.0
+honest / answerAll           win 0.0 lose 100.0 draw 0.0 | N2 early 0.0 median undefined each 0.0 | dead 23.4s raises 26.9 points 8.6
+honest / read                win 100.0 lose 0.0 draw 0.0 | N2 early 0.0 median undefined each 0.0 | dead 23.4s raises 26.9 points 8.1
+honest / behind              win 40.5 lose 53.0 draw 6.5 | N2 early 91.5 median 4.6 each 13.0 | dead 24.0s raises 37.9 points 50.1
+clock 0.133 tap / Act        win 1.0 lose 99.0 draw 0.0 | N2 early 70.0 median 0.6 each 3.3 | dead 27.9s raises 65.1 points 14.5
+clock 0.133 hold / Act       win 44.0 lose 31.5 draw 24.5 | N2 early 0.0 median undefined each 0.0 | dead 34.5s raises 43.5 points 60.5
+clock 0.133 mix / Act        win 94.5 lose 3.0 draw 2.5 | N2 early 90.5 median 2.0 each 17.4 | dead 31.1s raises 52.7 points 46.3
+clock 0.133 b / Act          win 98.5 lose 0.5 draw 1.0 | N2 early 94.0 median 2.0 each 20.1 | dead 31.8s raises 49.8 points 51.0
+clock 0.15 tap / Act         win 0.5 lose 99.5 draw 0.0 | N2 early 70.0 median 0.6 each 3.3 | dead 27.9s raises 65.1 points 14.4
+clock 0.15 hold / Act        win 37.5 lose 40.5 draw 22.0 | N2 early 0.0 median undefined each 0.0 | dead 33.9s raises 46.2 points 50.5
+clock 0.15 mix / Act         win 94.5 lose 4.0 draw 1.5 | N2 early 91.5 median 2.0 each 17.5 | dead 31.1s raises 52.6 points 44.6
+clock 0.15 b / Act           win 98.5 lose 0.5 draw 1.0 | N2 early 94.0 median 2.0 each 20.1 | dead 31.8s raises 49.8 points 51.0
+clock 0.4 tap / Act          win 1.5 lose 98.5 draw 0.0 | N2 early 100.0 median 0.6 each 12.7 | dead 31.8s raises 47.0 points 15.4
+clock 0.4 hold / Act         win 0.0 lose 100.0 draw 0.0 | N2 early 90.0 median 3.6 each 13.3 | dead 33.9s raises 45.1 points 11.1
+clock 0.4 mix / Act          win 36.5 lose 63.0 draw 0.5 | N2 early 100.0 median 2.0 each 14.1 | dead 32.3s raises 46.2 points 21.1
+clock 0.4 b / Act            win 98.5 lose 0.5 draw 1.0 | N2 early 94.0 median 2.0 each 20.1 | dead 31.8s raises 49.8 points 51.0
+clock 0.5 tap / Act          win 0.5 lose 99.5 draw 0.0 | N2 early 100.0 median 0.6 each 7.0 | dead 32.0s raises 42.8 points 9.7
+clock 0.5 hold / Act         win 0.0 lose 100.0 draw 0.0 | N2 early 2.5 median 29.4 each 0.6 | dead 32.6s raises 41.1 points 4.0
+clock 0.5 mix / Act          win 21.0 lose 78.5 draw 0.5 | N2 early 81.0 median 0.6 each 7.6 | dead 32.2s raises 42.6 points 13.8
+clock 0.5 b / Act            win 98.5 lose 0.5 draw 1.0 | N2 early 94.0 median 2.0 each 20.1 | dead 31.8s raises 49.8 points 51.0
+clock 0.6 tap / Act          win 1.5 lose 98.5 draw 0.0 | N2 early 100.0 median 0.6 each 20.5 | dead 31.5s raises 50.5 points 15.7
+clock 0.6 hold / Act         win 0.0 lose 100.0 draw 0.0 | N2 early 96.0 median 2.1 each 25.5 | dead 34.5s raises 50.0 points 11.7
+clock 0.6 mix / Act          win 29.5 lose 70.0 draw 0.5 | N2 early 100.0 median 2.0 each 19.0 | dead 32.9s raises 49.5 points 18.4
+clock 0.6 b / Act            win 98.5 lose 0.5 draw 1.0 | N2 early 94.0 median 2.0 each 20.1 | dead 31.8s raises 49.8 points 51.0
+clock 0.8 tap / Act          win 0.5 lose 99.5 draw 0.0 | N2 early 100.0 median 0.6 each 18.8 | dead 31.3s raises 48.0 points 12.4
+clock 0.8 hold / Act         win 0.0 lose 100.0 draw 0.0 | N2 early 90.5 median 3.6 each 13.5 | dead 33.8s raises 45.2 points 11.0
+clock 0.8 mix / Act          win 16.5 lose 83.0 draw 0.5 | N2 early 100.0 median 1.7 each 17.2 | dead 32.3s raises 47.3 points 15.1
+clock 0.8 b / Act            win 98.5 lose 0.5 draw 1.0 | N2 early 94.0 median 2.0 each 20.1 | dead 31.8s raises 49.8 points 51.0
+clock 1.1 tap / Act          win 1.5 lose 97.5 draw 1.0 | N2 early 88.0 median 0.7 each 5.1 | dead 27.4s raises 55.4 points 18.0
+clock 1.1 hold / Act         win 24.5 lose 55.5 draw 20.0 | N2 early 79.5 median 7.8 each 11.2 | dead 26.8s raises 49.7 points 33.4
+clock 1.1 mix / Act          win 68.5 lose 24.0 draw 7.5 | N2 early 96.0 median 2.3 each 14.1 | dead 28.0s raises 50.5 points 42.0
+clock 1.1 b / Act            win 97.5 lose 0.5 draw 2.0 | N2 early 94.0 median 3.5 each 20.1 | dead 31.2s raises 49.6 points 50.7
+clock 1.4 tap / Act          win 4.0 lose 96.0 draw 0.0 | N2 early 100.0 median 2.4 each 25.2 | dead 25.7s raises 54.5 points 34.1
+clock 1.4 hold / Act         win 52.0 lose 21.5 draw 26.5 | N2 early 24.5 median 0.8 each 0.7 | dead 32.3s raises 45.7 points 58.2
+clock 1.4 mix / Act          win 47.5 lose 51.5 draw 1.0 | N2 early 100.0 median 2.4 each 19.2 | dead 28.4s raises 50.5 points 37.4
+clock 1.4 b / Act            win 83.5 lose 12.5 draw 4.0 | N2 early 98.5 median 2.4 each 17.1 | dead 27.4s raises 46.5 points 51.2
+E1 pairs 144, rounds without a result 0, longest round 60 s
+E2 act: leader does not win 143, turned by a press 106 of 1000
+E2 far: leader does not win 174, turned by a press 169 of 1000
+E2 lock: leader does not win 272, turned by a press 217 of 1000

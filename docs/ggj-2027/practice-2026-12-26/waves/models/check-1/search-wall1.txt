@@ -1,0 +1,20 @@
+"{\"keptAtWall\":1}"
+full itself: 42 / 45.5 / 12.5  points 35.4 own 15.2 early 99
+hold: 39 / 37.5 / 23.5  points 33.1 own 12.6 early 100
+height 0.35: 0.5 / 99 / 0.5  points 41.1 own 17.7 early 100
+height 0.62: 10 / 79 / 11  points 39.9 own 17.0 early 96.5
+height 0.7: 10.5 / 75.5 / 14  points 40.5 own 18.1 early 98
+height 0.8: 21.5 / 65 / 13.5  points 38.2 own 17.4 early 96.5
+height 0.9: 29 / 56.5 / 14.5  points 36.8 own 16.7 early 95
+height 0.62 ahead 0.5: 24.5 / 62 / 13.5  points 37.8 own 16.7 early 95.5
+height 0.62 ahead 0.5 seat 250: 65 / 23.5 / 11.5  points 38.9 own 15.5 early 98.5
+height 0.62 ahead 0.65: 42 / 41.5 / 16.5  points 36.0 own 15.7 early 97
+height 0.62 ahead 0.65 seat 250: 69 / 17.5 / 13.5  points 37.7 own 15.2 early 97
+height 0.8 ahead 0.5: 40.5 / 48 / 11.5  points 36.7 own 16.6 early 98
+height 0.8 ahead 0.5 seat 250: 76.5 / 14.5 / 9  points 36.9 own 15.9 early 99
+height 0.8 ahead 0.65: 46.5 / 36 / 17.5  points 35.3 own 15.9 early 96
+height 0.8 ahead 0.65 seat 250: 74.5 / 11 / 14.5  points 36.0 own 15.2 early 98.5
+height 1 ahead 0.5: 50.5 / 33.5 / 16  points 34.1 own 14.7 early 100
+height 1 ahead 0.5 seat 250: 71.5 / 18.5 / 10  points 34.0 own 13.7 early 99.5
+height 1 ahead 0.65: 55.5 / 28 / 16.5  points 34.0 own 14.6 early 99.5
+height 1 ahead 0.65 seat 250: 68 / 22.5 / 9.5  points 34.0 own 13.8 early 99
