@@ -152,7 +152,10 @@ export class PlayScene extends Phaser.Scene {
 
     const inputs = this.state.players.map((player, index) => {
       const { x, y } = this.readMove(index);
-      return { x, y, ...this.sneezeHolds.takeInput(index) };
+      const sneeze = this.sneezeHolds.takeInput(index);
+      // 按过喷嚏键的玩家不再需要 walk 这一项，走得不够远也换成下一项
+      if (sneeze.pressed) this.lessons.learn(index, 'walk');
+      return { x, y, ...sneeze };
     });
     const before = this.state;
     const { round, events } = advanceRound(before, inputs, delta / 1000, TUNING);

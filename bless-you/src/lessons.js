@@ -12,7 +12,7 @@ import { TUNING } from './tuning.js';
 //   control  做到它要用的动作，src/controls.js 的 controlLabelKeys 给出这个动作的控件名称
 //   textKey  locales.js 里的文字，{{control}} 是控件的名称
 //
-// walk 走了一小段路；hold 第一次吸满；blow 第一次用吸满的喷嚏打中对手
+// walk 走了一小段路，或者第一次按下喷嚏键；hold 第一次吸满；blow 第一次用吸满的喷嚏打中对手
 export const LESSONS = [
   { id: 'walk', control: 'steer', textKey: 'lessonWalk' },
   { id: 'hold', control: 'sneeze', textKey: 'lessonHold' },

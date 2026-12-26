@@ -873,6 +873,21 @@ async function assertOneLessonEnds(page, locale) {
   passed(`with real keys, ${label} turns "${before[0].text}" into "${after[0].text}", and player 2 still reads "${after[1].text}"`);
 }
 
+// 玩家 2 一步没走就按自己的动作键：他的教学从 walk 换到 hold，玩家 1 的教学留在原处
+async function assertPressEndsWalkLesson(page, locale) {
+  const label = `the first ${ACT} of player 2 before any walk`;
+  const before = (await readLessonRecording(page)).at(-1);
+  assert.deepEqual(before[1].learned, [], `${label}: player 2 starts from the first lesson`);
+  await page.keyboard.press(DUO_ACT_KEYS[1]);
+  await waitForGame(page, `${label}: player 2 learns walk`, () => window.describeRound().players[1].learned.includes('walk'));
+  const recording = await readLessonRecording(page);
+  assertLessons(recording, label, locale, 'keys');
+  const after = recording.at(-1);
+  assert.equal(after[1].text, expectedLesson(locale, 'keys', 2, 1, { learned: ['walk'] }), `${label} shows the lesson hold`);
+  assert.deepEqual(after[0], before[0], `${label} leaves the lesson of player 1 in place`);
+  passed(`with real keys, ${label} turns "${before[1].text}" into "${after[1].text}"`);
+}
+
 // 两个玩家在同一时刻动作。actTogether 让两个玩家同时动作一次；每一次之后两个玩家的动作次数都加一，
 // 并且游戏继续产生新的帧、这一局的时钟继续走。page error 由 watch 接住
 async function assertActsTogether(target, times, label, actTogether) {
@@ -1331,6 +1346,7 @@ try {
 
     await startLessonRecording(togetherPage);
     await assertOneLessonEnds(togetherPage, 'ja');
+    await assertPressEndsWalkLesson(togetherPage, 'ja');
     const keyTimes = 8;
     await assertActsTogether(togetherPage, keyTimes, `${DUO_ACT_KEYS.join(' and ')} together`, () =>
       Promise.all(DUO_ACT_KEYS.map((key) => togetherPage.keyboard.press(key))),
