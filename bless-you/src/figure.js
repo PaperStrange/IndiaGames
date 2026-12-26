@@ -31,6 +31,13 @@ const headScale = ({ breathSeconds }) => {
   return BREATH_START_SCALE + (FULL_SCALE - BREATH_START_SCALE) * share;
 };
 
+// 脸开始变紫之后分成相等的几步，第一步在开始变紫的那一刻。加上的小数是浮点计算的误差
+const headStage = (breathSeconds) => {
+  const share = purpleShare(breathSeconds, TUNING);
+  const stepCount = HEAD_STAGE_COUNT - 1;
+  return share === 0 ? 0 : Math.min(stepCount, Math.floor(share * stepCount + 1e-6) + 1);
+};
+
 export function createFigure(scene, index) {
   // 一个图形的各部分按 order 从下到上排列，玩家 2 的整个图形画在玩家 1 的上面
   const addPart = (texture, order) => scene.add.image(0, 0, texture).setDepth(FIGURE_DEPTH + index + order / 10);
@@ -70,8 +77,7 @@ export function createFigure(scene, index) {
     const full = isFull(player, TUNING);
     const scale = headScale(player) * headMotion.joltScale;
     const headY = NECK_Y - HEAD_RADIUS * scale;
-    const stage = Math.round(purpleShare(breathSeconds, TUNING) * (HEAD_STAGE_COUNT - 1));
-    setTexture(head, full ? 'head-full' : headTexture(stage));
+    setTexture(head, full ? 'head-full' : headTexture(headStage(breathSeconds)));
     place(head, 0, headY).setScale(scale);
     // 鼻子指向喷嚏的方向；翻倒的时候方向也不改变
     const noseDistance = HEAD_RADIUS * scale - 6;

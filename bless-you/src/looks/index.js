@@ -6,4 +6,4 @@ import { slant } from './slant.js';
 export const LOOKS = [plain, slant, houseLights];
 
 // 游戏使用的 look
-export const GAME_LOOK_ID = 'plain';
+export const GAME_LOOK_ID = 'slant';

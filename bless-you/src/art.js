@@ -132,31 +132,46 @@ function createFigureTextures(graphics) {
     graphics.clear();
   };
 
-  // 头的半径是 24，四周的空处留给 'head-full' 的尖角
+  // 头的半径是 24，四周的空处留给 'head-full' 的星形
   const headCentre = 40;
   const drawHead = (color) => {
     graphics.fillStyle(PALETTE.line).fillCircle(headCentre, headCentre, 26);
     graphics.fillStyle(color).fillCircle(headCentre, headCentre, 23);
   };
+  // 第 n 步混入 n/HEAD_STAGE_COUNT 的紫色；完全的紫色只属于 'head-full'
   for (let stage = 0; stage < HEAD_STAGE_COUNT; stage += 1) {
-    drawHead(mixColors(PALETTE.face, PALETTE.purple, stage / (HEAD_STAGE_COUNT - 1)));
+    drawHead(mixColors(PALETTE.face, PALETTE.purple, stage / HEAD_STAGE_COUNT));
     graphics.fillStyle(PALETTE.line).fillCircle(headCentre - 8, headCentre - 4, 3).fillCircle(headCentre + 8, headCentre - 4, 3);
     graphics.fillRect(headCentre - 6, headCentre + 9, 12, 3);
     generate(headTexture(stage), headCentre * 2, headCentre * 2);
   }
-  // 吸满气的头：一圈尖角，两只睁大的眼睛
-  const spikeCount = 12;
-  const spikes = Array.from({ length: spikeCount * 2 }, (unused, index) => {
-    const radius = index % 2 === 0 ? 39 : 27;
-    const angle = (index * Math.PI) / spikeCount;
-    return { x: headCentre + Math.cos(angle) * radius, y: headCentre + Math.sin(angle) * radius };
-  });
-  graphics.fillStyle(PALETTE.shield).fillPoints(spikes, true);
+  // 吸满气的头：身后一颗星，两只睁大的眼睛与张开的嘴。
+  // 星的尖角避开头顶（帽子在那里）与正下方（身上的 germ 在那里）。角度是度数，90 朝下
+  const tipDegrees = [30, 150, 192, 234, 306, 348];
+  const halfGapDegrees = 21;
+  const drawStar = (color, tipRadius, valleyRadius) => {
+    const corners = new Map();
+    for (const tip of tipDegrees) {
+      for (const [degrees, radius] of [[tip - halfGapDegrees, valleyRadius], [tip, tipRadius], [tip + halfGapDegrees, valleyRadius]]) {
+        corners.set((degrees + 360) % 360, radius);
+      }
+    }
+    const points = [...corners]
+      .toSorted(([first], [second]) => first - second)
+      .map(([degrees, radius]) => {
+        const angle = (degrees * Math.PI) / 180;
+        return { x: headCentre + Math.cos(angle) * radius, y: headCentre + Math.sin(angle) * radius };
+      });
+    graphics.fillStyle(color).fillPoints(points, true);
+  };
+  drawStar(PALETTE.shield, 39, 28);
+  drawStar(PALETTE.edge, 34.5, 25);
   drawHead(PALETTE.purple);
   for (const eyeX of [-9, 9]) {
-    graphics.fillStyle(PALETTE.shield).fillCircle(headCentre + eyeX, headCentre - 4, 7);
-    graphics.fillStyle(PALETTE.line).fillCircle(headCentre + eyeX, headCentre - 4, 3);
+    graphics.fillStyle(PALETTE.body).fillCircle(headCentre + eyeX, headCentre - 5, 7);
+    graphics.fillStyle(PALETTE.line).fillCircle(headCentre + eyeX, headCentre - 5, 3);
   }
+  graphics.fillStyle(PALETTE.body).fillEllipse(headCentre, headCentre + 11, 14, 10);
   generate('head-full', headCentre * 2, headCentre * 2);
 
   graphics.fillStyle(PALETTE.line).fillTriangle(0, 0, 0, 24, 24, 12);
