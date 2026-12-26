@@ -7,9 +7,9 @@ description: Decide what happens to a game after a jam or a rehearsal. Puts what
 
 Input: a game (slug or name).
 
-You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. Before the first launch, take the usage reading ("The reading" in `docs/ggj-2027/SWARM.md`). The agents of steps 2 to 4 write different files, so they start in one message, as many as "Wave size" in the same file allows. The agent of step 5 starts when their reports are in.
+You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. Before the first launch, take the usage reading ("The reading" in `docs/ggj-2027/SWARM.md`). The agents of steps 1 to 4 write different files, so they start in one message, as many as "Wave size" in the same file allows. The agent of step 5 starts when their reports are in.
 
-**In the closing row of a rehearsal or a jam** you launch no agent. The owner writes the lines of step 1, the results of the gates and five lines of lessons. You read the log with `npm run read:session -- <log file>`, enter its measures and the numbers of step 2 in `DESIGN.md`, commit and push. The routine goes on with step 3 on a later day.
+**In the closing row of a rehearsal or a jam** you launch no agent. The owner writes the lines of step 1, the results of the gates and five lines of lessons. You read the log with `npm run read:session -- <log file>`, enter its measures and the numbers of step 2 in `DESIGN.md`, commit and push. The routine goes on on a later day with the packet of step 1, where one is due, and with step 3.
 
 **When nobody from outside the team has played,** you ask the owner nothing about people. "Human sessions" in `DESIGN.md` reads "none yet" with the build, you enter the numbers of step 2, and the routine ends there. Steps 3 to 7 rest on what people did, and they wait for the first session.
 
