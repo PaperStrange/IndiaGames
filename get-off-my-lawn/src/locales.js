@@ -7,7 +7,7 @@ export const LOCALE_NAMES = { en: 'English', ja: '日本語', 'zh-Hans': '简体
 export const resources = {
   en: {
     translation: {
-      title: 'SPARK',
+      title: 'GET OFF MY LAWN',
       tagline: 'Gather the light. Dash through the dark.',
       start: 'Press Space or tap to start',
       startDuo: 'Both players press to start',
@@ -54,7 +54,7 @@ export const resources = {
   },
   ja: {
     translation: {
-      title: 'SPARK',
+      title: 'うちの芝生から出てけ！',
       tagline: '光を集めて、闇を突き抜けよう。',
       start: 'スペースキーかタップでスタート',
       startDuo: '2人とも押すとスタート',
@@ -101,7 +101,7 @@ export const resources = {
   },
   'zh-Hans': {
     translation: {
-      title: 'SPARK',
+      title: '别踩我家草坪',
       tagline: '收集光点，冲破黑暗。',
       start: '按空格键或点击屏幕开始',
       startDuo: '两个人都按下就开始',
