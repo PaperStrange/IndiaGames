@@ -215,7 +215,7 @@ Key 0 saved a log at both stops, because file 1 opens in truth. Each holds a tit
 | 6 | 5 | One field for "game and commit", and one for "full check passed", when the pair plays another file than the one written there. |
 | 7 | 47 | One field "Time" for two stops and one change, and no field for what the screen showed. |
 | 8 | 28, 67 | Whether the owner's reload and change of file count as help, on which gate 3 rests. |
-| 9 | 66, 67 | Whether gates 2 and 3 count for the game of the day when the pair played file 2, an earlier build. `REHEARSAL-2.md:109` answers this for file 3 alone. |
+| 9 | 66, 67 | Whether gates 2 and 3 count for the game of the day when the pair played file 2, an earlier build. `REHEARSAL-2.md:110` answers this for file 3 alone. |
 | 10 | 17 | Whether the lost minutes come out of the game or move every later limit. |
 | 11 | 49 | Which log belongs to the pair after key 0 on two files, and what happens to a log of file 1. |
 | 12 | 5, 26 | What to write when both say yes to the film and no camera runs. |
