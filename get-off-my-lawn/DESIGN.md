@@ -1,41 +1,154 @@
-# Game title
+# Get Off My Lawn
 
-The design record of this game. The fuller prompts live in `templates/game-demo/` (01 concept, 02 player journey, 03 systems, 04 art and UX); move into them when the game continues past its first playable. An unknown field stays visibly unknown.
-
-The starter's sample, Spark, is played by one person or by two at one device: each player gathers motes for their own score and loses their own lives, a player without lives leaves the field while the other plays on, and the result names the leader or a tie. State who plays this game under Brief, and fix the mode in `src/modes.js` when the game is for one or for two players only.
+The design record of this game. The full rule is pitch C in [`pitches.md`](../docs/ggj-2027/practice-7-2026-12-27/pitch-step/pitches.md), with one number set in this file: a hole closes **1.8 s** after it was ripped. All numbers here are agent models. Nobody has played the game, and every statement about fun or understanding is a hypothesis.
 
 ## Brief
 
-- Theme or brief:
-- Who it is for and why they would play:
-- Who plays (one person, or two at one device):
-- How it differs from what they could play today:
-- The distinctive experience (one sentence a stranger understands):
-- The verb (what the player's hands do every second):
-- The one strength visitors should remember (look, sound, design or use of the theme), named by the owner:
+- **Theme or brief:** "Repair", for the practice run of rehearsal 2 on 27 December 2026. The meaning in the rule is a term from picture editing, inpainting: a hole is filled with whatever stands around it.
+- **Who it is for and why they would play:** two people side by side at a booth. One press changes a whole patch of the screen, and the other one sees at once whose it became.
+- **Who plays:** two at one device, at the same time. `src/modes.js` offers two players only. No player leaves the field before the round ends.
+- **How it differs from what they could play today:** in a colouring game you paint. Here you break the ground, and the surroundings decide.
+- **The distinctive experience:** a hole whose result both can still turn while it is open.
+- **The one sentence:** "Rip a hole in the other one's lawn, and it grows back in the colour of its edge."
+- **The verb:** run along the border and rip.
+- **The goal in one line, on the screen:** "Most lawn wins!"
+- **A level end:** 140 to 140 at second 75 is a draw. The result shows the lawn as it ended, both gardeners on it, and names no winner. Two players who never press end so.
+- **The one strength visitors should remember, named by the owner:** open. Proposal of the designer: the lawn itself is the score, and every patch on it was a fight.
+
+**Accepted words of gate 2:** repair, fix, mend, restore, patch, patch up, heal, make whole again, put back together, and their forms ("fixing", "repaired", "mending"). None of them stands on the screen in any of the three languages. The words "grows back" stay off the screen too, because in Japanese and Chinese they come close to healing.
+
+## The keys
+
+| | Steering | Rip |
+|---|---|---|
+| Left gardener, red | W A S D | Space |
+| Right gardener, blue | Arrow keys | Enter |
+
+The rip is a tap; holding the key does nothing more. The title waits until both players have pressed their action key. Until then each gardener can walk about with no score, and a side that is missing shows its keys.
+
+## The rule in short
+
+`pitches.md` decides every case that is not named here.
+
+| Thing | Value |
+|---|---|
+| Round | 75 s, both start at once |
+| Field | x 80 to 1200, y 180 to 580; 28 columns, 10 rows, cells of 40 pixels; 140 cells for each colour |
+| Border at the start | x 640, moved by +80, +80, −80, −80, 0, 0, +80, +80, −80, −80 from the top row to the bottom row |
+| Gardeners | Start at (480, 380) and (800, 380), speed 260 on every ground |
+| Rip | A hole with a radius of 100, its middle 80 ahead of the figure, about 20 cells; the key works again after 1.2 s |
+| The other one in the hole | Thrown to 150 from the middle, 0.9 s at 40% of the speed, the key works |
+| A hole closes | After **1.8 s**, all in the colour with more closed cells between 100 and 140 from its middle; at equal numbers each cell keeps its former colour |
+| Open cells | Count for nobody in an edge, and with their former colour in the score |
+| Overlapping holes | A cell belongs to the later hole |
+| While a hole is open | Its rim glows in the colour that is ahead |
+| End | The colour with more cells wins. A colour with no cell left plays on to second 75 |
+
+A rip after second 73.2 closes no more. It still opens a hole of the other one again.
 
 ## Scope
 
-- Must (a complete loop: start, play, end, restart):
-- Should:
-- Could:
-- Cut first:
+- **Must** (start, play, end, restart; this is what the engineer builds now, because no wave follows): the title that waits for both players, with one line on how to play and the keys of both sides; the lawn in two colours that also differ in their pattern; both gardeners; the rip, the open hole, its rim in the colour that is ahead, the closing; the throw and the tumble; the clock and both counts; the goal line; the result with the lawn as it ended; one press for the next round. All text in English, Japanese and Simplified Chinese.
+- **Should:** a hole that closes from its edge to its middle, so that the eye sees where the colour comes from; a short sound for the rip, the throw and the closing, and a different one when the ground changes its owner; a faint ring that shows where the next hole will be.
+- **Could:** flowers on ground that has kept one colour for long; a gardener who shakes a fist on the last patch; touch areas for a tablet.
+- **Cut first:** the flowers, then the fist, then the ring. The colour of the rim stays, because it is the only sign of what a hole will do.
+
+## The first playable
+
+Kept from the starter: scenes, languages, two sets of keys, clock, result. Replaced: `src/rules.js`, `src/tuning.js`, their tests, the content of `src/scenes/play-scene.js`, the keys in `src/controls.js`. A grid of 280 squares, two circles, holes in black with a coloured rim.
+
+**Riskiest assumption:** people see before the press which colour the hole will take. Test of one hour: ask before ten presses which colour comes.
+
+## What a room can call
+
+The danger is a hole of the other player that would take at least 8 cells, judged by its edge at the moment of the rip. The figures come from "Act" against "Act", 200 rounds each, with holes that close after 1.8 s (`call-1.8.txt`, `g-danger-1.8.txt`).
+
+### The window of a call (card G-21): 1.0 s
+
+| A hole closes after | Window by the rule, for a player beside the hole | Window by the model | N2, limit 90% (1000 rounds) |
+|---|---|---|---|
+| 1.4 s | 1.4 s | 0.5 s | 95.5% (200 rounds) |
+| **1.8 s, in the rule** | 1.8 s | **1.0 s** | 92.2% |
+| 2.0 s | 2.0 s | not measured | 86.9% |
+
+The model at 1.8 s, against "Act". The uncalled player, who sees no hole of the rival, wins 1.5% of rounds.
+
+| The called player answers after | Rounds won : lost | Lead over the uncalled player |
+|---|---|---|
+| 0.5 s | 45.5 : 54.0 | 44.0 points |
+| 1.0 s | 13.5 : 85.5 | 12.0 |
+| 1.5 s | 3.0 : 97.0 | 1.5 |
+
+The 1.0 s hold the call and the press together, and with 0.3 s for the press 0.7 s are left for the room. That is short: the room will often be late, and most answers come from the players themselves. A longer hole breaks N2, so the number ends here.
+
+### The round in seconds (card G-23)
+
+A round holds 14 dangers in the middle case (10 to 19). Two of them lie more than 200 pixels from the threatened gardener, and these are the ones that a room sees first.
+
+| Second, middle case | What happens | What the room meets |
+|---|---|---|
+| 1.4 | First danger | A hole opens and its rim glows |
+| 4.9 | First patch of 8 cells or more changes hands | The result of a hole that nobody answered |
+| 5.7 | Second danger | From here a call can help a room that has seen the result |
+| 10.9, 16.5, 21.4, 26.2 | Third to sixth | The same, with changing sides |
+| to 75 | The others | 74.5% of rounds have one that begins in the last ten seconds |
+
+- **A first case at a small price:** met. In 93.5% of rounds a closing of 1 to 7 cells comes before the first one of 8 or more.
+- **A case turned round:** met. Each player meets at least three dangers in 95.0% of rounds.
+- **Seconds with nothing to call:** 52 of 75 in the middle case; the longest stretch lasts 12.1 s. The throws, about 26 in a round, fill them with something to laugh at and nothing to warn of.
+- **What everyone sees when a press has answered:** a second hole bites into the rim, the rim changes its colour, and the hole closes for the threatened side. A danger that passes by itself shows no second hole. Of the dangers 17.5% take 8 cells or more, 43.3% close for the threatened side or level, and 39.2% take fewer than 8.
+- **Sound:** the music goes down while such a hole is open, and the closing has the clearest sound.
+
+### What a call gives, and to whom (card G-24)
+
+| Danger | The call | What the called player gains | What the rival loses or learns |
+|---|---|---|---|
+| Blue's hole in red ground | "Red, top right!" | Red can rip the edge away, or let it go and rip where Blue is not. A saved hole is worth 8 to 20 cells | Blue learns that Red is coming, and can throw Red out when the key is back after 1.2 s |
+| Red's hole in blue ground | "Blue, bottom left!" | The same for Blue | The same for Red |
+| Both have a hole open at one border | "Both, middle!" | Each can bite into the other rim | The later hole owns the shared cells, so the last press decides |
+
+The table holds: a call helps one player and costs the other, and the maker of a hole has an act left. The two players meet nearly equally many dangers: the middle difference is 2 of 14. `writer-localizer` writes the calls in three languages with their syllables, and the owner says the longest one aloud with a stopwatch against 0.7 s.
+
+## Open points
+
+1. **Q6, in doubt: the key rests most of the round.** "Act" waits 60.5 s of 75 on average and 68.0 s at worst (91%), in pieces of 1.2 s. In 3.5% of rounds one colour is gone before the end, first at second 52.5, and from then on no press of that player changes anything.
+2. **Q7, in doubt: the window is short.** In 99% of the holes that take 8 cells or more a walk that starts after 1.0 s still arrives, in 88% one that starts after 1.5 s. The model of the call gives 1.0 s for call and press.
+3. **E2 has little room.** A press turned the lead in the last ten seconds in 108 of 1000 rounds and in 139 of 1000 others; the limit is 100. With a hole of 1.4 s the first reading was 127. The middle result is a gap of 74 cells, 177 to 103.
+4. **45% of the closings change nothing.** A stranger then sees a hole that closes as it was. With 1.4 s the share is 38%, so the longer hole costs 7 points here. Count at the first cold start whether people ask what the hole was for.
+5. **N2 has 2.2 points of room:** 92.2% of 1000 rounds. The bots of the build measure it again. When it falls below 90%, a hole that closes after 1.4 s is the value to return to.
+6. **Three numbers together, left out.** A hole of 2.2 s, a key of 0.6 s and 8 more cells in the edge for the one who ripped. With 40 rounds the lead changed in the last ten seconds in 27.5%, and N2 read 100.0%. Condition 4 fails: a player who adds a press whenever the key is free wins 73.0 : 26.0 against "Act", where "Act" against itself reads 48.0 : 50.5. It also makes 62 patches change in a round, which may read as noise.
+7. **The place decides, the moment little.** At 1.8 s a player who presses at the interval of the key wins 40.5 : 58.0 against "Act".
+8. **None of the owner's rule tricks is in this game.** It is the pitch from outside.
+9. **For the owner's hands:** before you press, do you know which colour the hole will take?
 
 ## Evidence
 
-- Agent checks (what was run, on which commit):
+- Agent checks (what was run, on which commit): the models of the rule with holes that close after 1.8 s, in `.scratch/kickoff-repair/models/call-C/`. No check has run on a build yet.
+
+| Part of the gate | Value | Limit |
+|---|---|---|
+| N1, "Act" : never pressing / : answering each press | 100.0 : 0.0 / 94.0 : 6.0 | lead of 15 |
+| N2 | 92.2% of 1000 rounds; 12.8 times a round, middle first time 4.9 s | 90% |
+| Condition 2, two who wait / two who act: rounds with a winner | 0% / 100% | 10 below |
+| Condition 3, "Stay behind" / "Act", each against "Act" | 7.5 / 46.5 | less than 10 above |
+| Condition 4, best row of "By the clock" / "Act" | 46.0 / 46.5 | less than 10 above |
+| E1 | All 2800 rounds (28 pairs of seven plans) end at second 75, 2488 with a winner and 312 a draw | 75 s |
+| E2 | 108 of 1000, 139 of 1000 others | 100 |
+| One player has every throw; the first four | 0 of 1000; 53 | information |
+
+- Three agents read a description of the rule without its name: none of three wrote an accepted word. They wrote "Hole", "Territory", "Border" and "Edge" (agents' answers). Gate 2 is therefore the gate that this game is most likely to miss.
 - Human sessions (on which build, each person as a label such as "visitor 1"): none yet
 
 ## Gates
 
-The six gates of `docs/ggj-2027/PLAYBOOK.md`, for a jam or rehearsal game. The owner writes each row: "not tested", "passed" or "open" (tested and unmet), with the date, the build and what happened. Gate 4 rests on the owner's own play. The other gates rest on people from outside the team, each written as a label such as "visitor 1". For a one-player pitch the row of gate 3 reads "does not apply". The hours count from the theme.
+The six gates of `docs/ggj-2027/PLAYBOOK.md`, for a jam or rehearsal game. The owner writes each row: "not tested", "passed" or "open" (tested and unmet), with the date, the build and what happened. Gate 4 rests on the owner's own play. The other gates rest on people from outside the team, each written as a label such as "visitor 1". The hours count from the theme.
 
 | Gate | Passed when | Result, written by the owner |
 |---|---|---|
 | 1. A premise that fits one sentence | A stranger hears the sentence once and says it back. | not tested |
 | 2. The theme is the rule | A player names the theme after playing, with no hint. | not tested |
 | 3. Two players at one screen (a pitch for two players) | Two people finish a round on one laptop with no help. | not tested |
-| 4. Small, and finished | A full round, from start to restart, plays by hour 6 of a 48-hour jam, and by hour 3 of a rehearsal of one day. | not tested |
+| 4. Small, and finished | A full round, from start to restart, plays by hour 4:28 of this day, the hour for the second game after the owner's no to the first one at 2:13. | not tested |
 | 5. One strength people remember | Visitors name what stood out, and it is the one strength the owner named in the brief. | not tested |
 | 6. Ready for the booth | A visitor starts, learns and restarts with no help, on a build that is full screen, has its sound on and reads from two metres. | not tested |
 
@@ -54,7 +167,7 @@ Five lines after each rehearsal.
 
 ## Credits and tools
 
-- People:
-- AI tools used and for what:
+- People: the owner, who ranked the pitches and decided on the first game
+- AI tools used and for what: AI agents worked in these roles: game designer (seeds, pitches, models of the rule, this record), game master (checks of the rule and the second verdict), gameplay engineer (code and tests), producer (clock and plan of the day), and a lead who coordinated them. Later roles are added when they have worked
 - Third-party assets (name, author, licence, link): none
 - Libraries: Phaser, Tone.js, i18next, Vite (see `package.json` for versions and each package for its licence)

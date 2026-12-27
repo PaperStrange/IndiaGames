@@ -1,0 +1,5 @@
+q5clock {"speed":260,"reach":80,"radius":100,"rim":140,"close":1.8,"pause":1.2,"tumble":0.9,"slow":0.4,"thrown":150,"moment":8,"seed":0,"bothPress":"left first","act":"far"}
+clock 1.2 a 40.5 : 58.0  b 38.5 : 60.5 (55.2 added presses)
+clock 1.8 a 0.0 : 100.0  b 46.0 : 54.0 (8.5 added presses)
+clock 0.9 a 0.0 : 100.0  b 38.5 : 60.5 (55.2 added presses)
+done 2026-12-27T12:27:00.782Z

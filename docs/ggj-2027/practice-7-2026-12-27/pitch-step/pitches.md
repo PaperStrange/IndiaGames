@@ -184,7 +184,7 @@ All three are for two people at one device, 75 seconds a round, one action key e
 
 **The verb.** Run along the border and rip.
 
-**The loop of 30 seconds.** Rip → the hole stands open for 1.4 s, and its edge shows which colour is ahead → it closes in your colour, or the other one rips the edge away first.
+**The loop of 30 seconds.** Rip → the hole stands open for 1.8 s, and its edge shows which colour is ahead → it closes in your colour, or the other one rips the edge away first.
 
 **The rule**
 
@@ -192,7 +192,7 @@ All three are for two people at one device, 75 seconds a round, one action key e
 2. Two gardeners, start at (480, 380) and (800, 380); speed 260 on every colour and across holes.
 3. A press rips a hole. Its middle is 80 pixels ahead of the figure in the last steered direction, also when it lies outside the field. All cells whose middle is within 100 become open, about 20. The key works again 1.2 s after the press. When both press in the same step, both holes are ripped; the later one is that of the left player in even steps and of the right one in odd steps.
 4. The other gardener within 100 of the middle of the hole at that instant is thrown out to 150 from its middle and tumbles for 0.9 s at 40% of the speed. With two rips in one step both throws are measured after both rips, from the places before any throw. A figure that would land outside is moved 20 inside the edge, also when that leaves it in the hole. A second throw starts the 0.9 s again. The key works during the tumble. The one who ripped never falls, and a figure in a hole that closes stays unharmed.
-5. A hole closes 1.4 s after it was ripped. The edge is every closed cell whose middle is more than 100 and at most 140 from the middle of the hole. The colour with more cells in the edge gets all cells of the hole. At equal numbers, or with no closed cell in the edge, each cell keeps its former colour. Cells outside the field count for nobody.
+5. A hole closes 1.8 s after it was ripped (card G-21; the tables below were measured with 1.4 s, those of 1.8 s stand in `get-off-my-lawn/DESIGN.md`). The edge is every closed cell whose middle is more than 100 and at most 140 from the middle of the hole. The colour with more cells in the edge gets all cells of the hole. At equal numbers, or with no closed cell in the edge, each cell keeps its former colour. Cells outside the field count for nobody.
 6. Open cells in the edge count for nobody. A cell that two holes contain belongs to the later one and closes with it. A hole whose cells all belong to later holes changes nothing. Of two holes that close in the same step the one ripped earlier closes first.
 7. The edge is counted at the moment of closing. While the hole is open its rim glows in the colour that is ahead. An open cell counts in the score with its former colour.
 8. At second 75 the colour with more cells wins. A hole that is due in the last step closes and counts; holes still open count with their former colours. Equal numbers are a draw. When one colour has no cell left, the round goes on to its end.

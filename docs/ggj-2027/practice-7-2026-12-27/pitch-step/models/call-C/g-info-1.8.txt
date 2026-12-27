@@ -1,0 +1,5 @@
+info {"speed":260,"reach":80,"radius":100,"rim":140,"close":1.8,"pause":1.2,"tumble":0.9,"slow":0.4,"thrown":150,"moment":8,"seed":0,"bothPress":"left first","act":"far"}
+N2 by 15 s 92.5%, times 12.8, for the ripper 73%, middle first 4.9 s
+Q6 rest mean 60.5 s, worst 68.0 s, presses a player 50.6, closings that change nothing 45%; final gap middle 74, largest 280
+Q7 holes that take 8 or more: 10.15 a round, farther than 200 px 33%, last start of the walk middle 1.80 s, still possible at 1.0 s 99%, at 1.5 s 88%, key back in time 100%
+done 2026-12-27T12:27:28.853Z

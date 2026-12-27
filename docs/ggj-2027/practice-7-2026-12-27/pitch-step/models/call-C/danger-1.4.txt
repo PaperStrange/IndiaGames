@@ -1,0 +1,12 @@
+danger {"speed":260,"reach":80,"radius":100,"rim":140,"close":1.4,"pause":1.2,"tumble":0.9,"slow":0.4,"thrown":150,"moment":8,"seed":0,"bothPress":"left first","act":"far"}
+dangers a round 11.00 / 16.00 / 21.00; farther than 200 px 1.00 / 3.00 / 5.00
+  danger 1 at 0.30 / 1.40 / 6.35 s
+  danger 2 at 1.55 / 5.40 / 14.00 s
+  danger 3 at 4.20 / 10.35 / 18.30 s
+  danger 4 at 7.55 / 14.45 / 25.55 s
+  danger 5 at 10.85 / 20.30 / 31.25 s
+  danger 6 at 14.45 / 23.75 / 35.60 s
+  ends: taken 24.8%, closes for the threatened side or level 40.1%, other (fewer than 8 cells) 35.0%; far ones not taken 63.4%
+  nothing to call: sum 48.55 / 54.45 / 61.00, longest 7.65 / 12.15 / 25.35
+  a change of 1 to 7 cells before the first of 8 in 92.5%; each player at least 3 dangers 95.5%, difference 0.00 / 2.00 / 6.00, fourth by second 50 99.5%, one in the last ten seconds 73.5%
+done 2026-12-27T12:21:28.763Z
