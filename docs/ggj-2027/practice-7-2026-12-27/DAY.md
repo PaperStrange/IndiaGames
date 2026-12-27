@@ -4,7 +4,17 @@ A practice run without people, led by one agent in one chat. Another session pla
 
 ## 1. The one chat
 
-Summaries of the context: written down as they come. The threshold of this session is 367,000 of 400,000 tokens.
+The threshold of this session is 367,000 of 400,000 tokens. `get_session` renews the figure `used_tokens` when a turn ends: at 13:19 and 13:21 UTC, after the summary, it still gave the last value from before it.
+
+### Summary 1, 13:18 UTC, hour 3:13
+
+- **Where in the day:** the second game had been reported at 13:18, and its full check had just started. The summary came inside the same turn, after the push of the note.
+- **Last reading before it:** 352,215 at 12:34 UTC, read at the start of a turn. The reading of the turn in which it came was 360,082.
+- **Pause:** 65 seconds at most, from the last commit before it (13:17:57) to the first command after it (13:19:02).
+- **What it took with it:** nothing that ran. The full check went on in the background, and its result was reported to the same chat.
+- **The first five things afterwards:** (1) the clock, the remote head beside field 1 of the note, the state of the check and this record were read; (2) `get_session`; (3) the rows of the day that are left in `REHEARSAL-2.md`; (4) one line to the owner about the pause; (5) this record. The routine of the present row, step 4 of `/jam-kickoff`, stood in the chat again without a call, because the harness gives a called skill back after a summary.
+- **Where I had to ask or guess:** in no place. The next step was field 9 of the note.
+- **What helped beside the note:** the summary itself held the readings of the clock, the usage and the numbers of the agents. A chat that begins again has the note and the files alone.
 
 ## 2. The context at the start of each row
 
@@ -15,10 +25,18 @@ Summaries of the context: written down as they come. The threshold of this sessi
 | 10:19 | 0:14 | Row b of the pitch step | 163,650 |
 | 10:43 | 0:38 | The message of the pick | 209,519 |
 | 10:52 | 0:47 | The pick | 224,104 |
+| 11:05 | 1:00 | The first playable is being built | 279,468 |
+| 11:47 | 1:42 | The first playable is reported, the full check starts | 288,200 |
+| 12:05 | 2:00 | The full check has passed, before the message of gate 4 | 315,510 |
+| 12:18 | 2:13 | The no at gate 4 | 336,408 |
+| 12:34 | 2:29 | The second game is being built, its `DESIGN.md` is in | 352,215 |
+| 13:18 | 3:13 | The second game is reported; the summary follows | 360,082 |
 
 ## 3. A fresh reader, three times
 
-Open.
+| Reader | When | Answered by the note | Answered by a file | Does not apply yet | Open | Report |
+|---|---|---|---|---|---|---|
+| 1 | 12:06 UTC, before the message of gate 4, commit `c216821` | 7 | 3 | 11 | 1 | `fresh-reader-1.md` |
 
 ## 4. A cold reader of three places
 
@@ -33,6 +51,17 @@ Open.
 | c. One repair | 6 | 7 | 10:34 to 10:41 |
 | d. Second verdict and three readers | 5 | 1 | 10:42 to 10:43 |
 | The pick, from the message to the answer | 10 | 9 | 10:43 to 10:52 |
+| Scaffold, names, and the change of the rule measured | inside the 135 up to gate 4 | 6 | 10:52 to 10:58 |
+| Full check of the scaffold: one suite failed | 2.3 to 4 | 5.6 | 10:58 to 11:04 |
+| First playable | inside the 135 | 43 | 11:05 to 11:47 |
+| `DESIGN.md`, beside the engineer | | 8 | 11:05 to 11:13 |
+| Full check: look plain failed on one text | 7 | 6.5 | 11:47 to 11:54 |
+| Repair of that text | 15 at most | 4.4 | 11:54 to 11:58 |
+| Full check, passed | 7 | 6.3 | 11:58 to 12:05 |
+| Gate 4, from the message to the no | 15 | 11 | 12:07 to 12:18 |
+| Second scaffold | | 1 | 12:18 to 12:20 |
+| Second game, first playable | | 58 | 12:20 to 13:18 |
+| Second `DESIGN.md`, beside the engineer | | 13.5 | 12:20 to 12:33 |
 
 | Before the launch of | UTC | 5-hour window | `seven_day` | Second weekly field |
 |---|---|---|---|---|
@@ -40,6 +69,10 @@ Open.
 | Row a | 10:05 | 0% | 52% | 36% |
 | Row b | 10:20 | 2% | 53% | 36% |
 | Rows c and d | 10:34 | 6% | 53% | 36% |
+| First engineer, `DESIGN.md`, producer | 11:04 | 9% (10:58) | 53% | 36% |
+| Repair of the pause text | 11:54 | 28% (11:47) | 56% | 36% |
+| Fresh reader 1, the owner's round | 12:07 | 31% (12:05) | 56% | 36% |
+| Second engineer, second `DESIGN.md` | 12:20 | 31% (12:05) | 56% | 36% |
 
 ## 6. The ten findings that would cost the most
 
