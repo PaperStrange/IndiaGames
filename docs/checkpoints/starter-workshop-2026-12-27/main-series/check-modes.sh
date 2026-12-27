@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 root="$PWD"
 name="$1"
 logs="$root/.scratch/logs/$name"
-export TMPDIR="$root/.scratch/browser-files"
+export TMPDIR="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/.scratch/browser-files"
 mkdir -p "$logs" "$TMPDIR"
 
 run_full_check() {
