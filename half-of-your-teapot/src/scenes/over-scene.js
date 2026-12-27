@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { addGameName, addGround, addPlayerMark, addText, SIZES } from '../art.js';
+import { addGameName, addGround, addPlayerMark, addText, PLAYER_LOOKS, SIZES } from '../art.js';
 import { MODE_GOAL_KEYS } from '../modes.js';
 import { addMuteControl, addVolumeKeys, onKeyPress, onTap } from '../controls.js';
 import { happen } from '../feel.js';
@@ -9,6 +9,7 @@ import { TUNING } from '../tuning.js';
 
 const WAIT_DOT_COUNT = 3;
 const WAIT_DOT_SPACING = 44;
+const POT_SCALE = 1.3;
 
 // 结算画面，最上面是游戏的名称。result 由 play scene 传入，形状见 rules.js 的 roundResult，再加上每个玩家的输入方式 inputs：
 // { reason, mode, players: [{ score, foreign, gathered, bigBumps }], leader, inputs }
@@ -31,6 +32,10 @@ export class OverScene extends Phaser.Scene {
       const lineText = addLine(0.36 + index * 0.1, t('resultPlayer', { number: index + 1, ...player }), 30);
       lineText.setX(width / 2 + 24);
       addPlayerMark(this, lineText.getLeftCenter().x - 28, lineText.y, index);
+    });
+    // 两个茶壶一样大，texture 里还是它们在一局结束时的样子
+    result.players.forEach((player, index) => {
+      this.add.image(width * (0.14 + index * 0.72), height * 0.68, PLAYER_LOOKS[index].normal).setScale(POT_SCALE);
     });
     const verdict = result.leader === null ? t('resultTie') : t('resultLeader', { number: result.leader + 1 });
     addLine(0.61, verdict, 44, 'gain');
