@@ -221,6 +221,8 @@ A more careful plan, which whistles only when all 12 birds believe, is as good a
 
 **Riskiest assumption.** Players notice why fewer birds come. One-hour test: twelve dots, one bread, one key each; after three rounds ask each person why the birds stayed.
 
+**Open point.** The plan that whistles only when all 12 birds believe does as well as "Act" and hides the refusing birds: "Act" wins 48.0% of 200 rounds against it with one step of belief after 9 s, and 45.5% with one step after 18 s, where E2 is 75 of 1000.
+
 ---
 
 ## Pitch 3: Yours, I Think
