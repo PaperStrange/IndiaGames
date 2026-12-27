@@ -1,0 +1,8 @@
+1.68 player 0 puffs, breath 1.00, gap 214, puts out 5, burning 5/5
+1.68 player 1 puffs, breath 1.00, gap 214, puts out 5, burning 5/5
+3.05 player 1 puffs, breath 0.31, gap 85, puts out 1, burning 3/3
+4.25 player 0 puffs, breath 1.00, gap 210, puts out 5, burning 2/3
+7.13 player 1 puffs, breath 1.00, gap 216, puts out 5, burning 3/5
+10.40 player 1 puffs, breath 1.00, gap 231, puts out 5, burning 5/5
+13.72 player 1 puffs, breath 1.00, gap 218, puts out 5, burning 5/5
+{"winner":1,"moments":[1.6833333333333333,1.6833333333333333,4.25,7.133333333333333,10.4,13.716666666666667],"idle":[1.0000000000000013,2.2666666666666635],"leaderAtTen":1,"slices":[2,4],"seconds":14}

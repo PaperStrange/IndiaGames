@@ -1,0 +1,55 @@
+
+Against "given" {"kind":"ahead","side":0,"afterLamp":0.8,"spread":0,"error":0.07,"minReach":8,"counter":true}
+ahead side 0 reach 12 after 0.6: wins 86.5 loses 13.5 draws 0.0
+ahead side 0 reach 12 after 0.3: wins 85.0 loses 15.0 draws 0.0
+ahead side 0 reach 12 after 0.95: wins 77.5 loses 22.5 draws 0.0
+ahead side 0 reach 12 after 1.1: wins 77.0 loses 23.0 draws 0.0
+ahead side 0 reach 12 after 1.3: wins 77.0 loses 23.0 draws 0.0
+ahead side 0 reach 12 after 1.5: wins 77.0 loses 23.0 draws 0.0
+ahead side 0 reach 12 after 0.8: wins 75.5 loses 24.5 draws 0.0
+ahead side 100 reach 12 after 0.3: wins 72.5 loses 27.5 draws 0.0
+ahead side 100 reach 12 after 0.6: wins 71.5 loses 28.5 draws 0.0
+ahead side 100 reach 12 after 1.1: wins 65.5 loses 34.5 draws 0.0
+ahead side 100 reach 12 after 1.3: wins 65.5 loses 34.5 draws 0.0
+ahead side 100 reach 12 after 1.5: wins 65.5 loses 34.5 draws 0.0
+ahead side 100 reach 12 after 0.05: wins 0.5 loses 99.5 draws 0.0
+ahead side 100 reach 8 after 0.05: wins 0.0 loses 100.0 draws 0.0
+mash after the lamp: wins 0.0 loses 100.0 draws 0.0
+
+Against "ahead side 0 reach 12 after 0.6" {"kind":"ahead","side":0,"afterLamp":0.6,"spread":0,"error":0.07,"minReach":12,"counter":true}
+ahead side 0 reach 12 after 0.3: wins 62.5 loses 37.5 draws 0.0
+ahead side 0 reach 12 after 0.6: wins 49.0 loses 51.0 draws 0.0
+ahead side 0 reach 12 after 1.1: wins 48.5 loses 51.5 draws 0.0
+ahead side 0 reach 12 after 1.3: wins 48.5 loses 51.5 draws 0.0
+ahead side 0 reach 12 after 1.5: wins 48.5 loses 51.5 draws 0.0
+ahead side 100 reach 12 after 0.3: wins 48.0 loses 52.0 draws 0.0
+ahead side 0 reach 12 after 0.95: wins 42.5 loses 57.5 draws 0.0
+ahead side 100 reach 12 after 1.1: wins 40.0 loses 60.0 draws 0.0
+ahead side 100 reach 12 after 1.3: wins 40.0 loses 60.0 draws 0.0
+ahead side 100 reach 12 after 1.5: wins 40.0 loses 60.0 draws 0.0
+ahead side 100 reach 12 after 0.6: wins 39.0 loses 61.0 draws 0.0
+ahead side 0 reach 12 after 0.8: wins 37.0 loses 63.0 draws 0.0
+ahead side 100 reach 8 after 0.05: wins 0.0 loses 100.0 draws 0.0
+only with bread: wins 0.0 loses 100.0 draws 0.0
+mash after the lamp: wins 0.0 loses 100.0 draws 0.0
+
+Against "ahead side 0 reach 12 after 0.3" {"kind":"ahead","side":0,"afterLamp":0.3,"spread":0,"error":0.07,"minReach":12,"counter":true}
+ahead side 0 reach 12 after 1.1: wins 56.5 loses 43.5 draws 0.0
+ahead side 0 reach 12 after 1.3: wins 56.0 loses 44.0 draws 0.0
+ahead side 0 reach 12 after 0.95: wins 52.5 loses 47.5 draws 0.0
+ahead side 0 reach 12 after 1.5: wins 51.0 loses 49.0 draws 0.0
+ahead side 0 reach 12 after 0.3: wins 50.5 loses 49.5 draws 0.0
+ahead side 100 reach 12 after 1.1: wins 48.0 loses 52.0 draws 0.0
+ahead side 100 reach 12 after 1.3: wins 47.5 loses 52.5 draws 0.0
+ahead side 100 reach 12 after 1.5: wins 43.0 loses 57.0 draws 0.0
+ahead side 100 reach 12 after 0.3: wins 41.5 loses 58.5 draws 0.0
+ahead side 0 reach 12 after 0.6: wins 41.0 loses 59.0 draws 0.0
+ahead side 0 reach 12 after 0.8: wins 40.5 loses 59.5 draws 0.0
+ahead side 100 reach 12 after 0.95: wins 40.5 loses 59.5 draws 0.0
+ahead side 100 reach 8 after 0.05: wins 0.0 loses 100.0 draws 0.0
+only with bread: wins 0.0 loses 100.0 draws 0.0
+mash after the lamp: wins 0.0 loses 100.0 draws 0.0
+no plan beats it
+worst lead 25.0: {"kind":"ahead","side":0,"afterLamp":0.3,"spread":0,"error":0.07,"minReach":12,"counter":true}; against itself moment by 15 s 100.0%, 19.8 a round, first 3.4 s; without bread by 15 s 99.5%, 14.4 a round, first 7.8 s; row: idle 4.1 s, idle or all birds deaf 39.5 s, longest idle 0.3 s, presses 13.8, breads 4.7; photos for nobody 9.2
+worst lead -18.0: {"kind":"ahead","side":0,"afterLamp":0.6,"spread":0,"error":0.07,"minReach":12,"counter":true}; against itself moment by 15 s 100.0%, 18.9 a round, first 3.7 s; without bread by 15 s 98.0%, 13.5 a round, first 8.1 s; row: idle 4.0 s, idle or all birds deaf 38.3 s, longest idle 0.3 s, presses 13.4, breads 4.6; photos for nobody 9.3
+worst lead -64.0: {"kind":"ahead","side":0,"afterLamp":0.8,"spread":0,"error":0.07,"minReach":8,"counter":true}; against itself moment by 15 s 100.0%, 19.1 a round, first 3.9 s; without bread by 15 s 99.0%, 12.7 a round, first 6.2 s; row: idle 3.8 s, idle or all birds deaf 24.7 s, longest idle 0.3 s, presses 13.0, breads 4.2; photos for nobody 3.9

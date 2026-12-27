@@ -1,0 +1,38 @@
+waiting plan never against Act: wins 0.0 loses 100.0 draws 0.0
+waiting plan answer against Act: wins 0.0 loses 100.0 draws 0.0
+Act {"kind":"ahead","side":0,"afterLamp":0.6,"spread":0,"error":0.07,"minReach":8,"counter":true}; Wait is answer
+clock 0.3: plan a wins 0.5 loses 99.5 draws 0.0; plan b wins 56.0 loses 44.0 draws 0.0
+clock 0.7: plan a wins 1.5 loses 98.5 draws 0.0; plan b wins 56.0 loses 44.0 draws 0.0
+clock 0.8: plan a wins 0.0 loses 100.0 draws 0.0; plan b wins 56.0 loses 44.0 draws 0.0
+clock 1.5: plan a wins 7.0 loses 93.0 draws 0.0; plan b wins 56.0 loses 44.0 draws 0.0
+clock 2.4: plan a wins 7.5 loses 92.5 draws 0.0; plan b wins 56.0 loses 44.0 draws 0.0
+clock 3: plan a wins 13.0 loses 87.0 draws 0.0; plan b wins 56.0 loses 44.0 draws 0.0
+clock 4.25: plan a wins 1.5 loses 98.5 draws 0.0; plan b wins 56.0 loses 44.0 draws 0.0
+clock 6: plan a wins 6.0 loses 94.0 draws 0.0; plan b wins 56.0 loses 44.0 draws 0.0
+clock 18: plan a wins 0.0 loses 100.0 draws 0.0; plan b wins 56.0 loses 44.0 draws 0.0
+
+Act | 56.0 | 100.0 | 75.5
+Wait | 0.0 | 0.0 | 0.0
+Stay behind | 29.5 | 100.0 | 55.5
+clock 0.3 a | 0.5 | 66.0 | 2.0
+clock 0.3 b | 56.0 | 100.0 | 75.5
+clock 0.7 a | 1.5 | 52.0 | 3.0
+clock 0.7 b | 56.0 | 100.0 | 75.5
+clock 0.8 a | 0.0 | 52.5 | 3.0
+clock 0.8 b | 56.0 | 100.0 | 75.5
+clock 1.5 a | 7.0 | 52.0 | 16.0
+clock 1.5 b | 56.0 | 100.0 | 75.5
+clock 2.4 a | 7.5 | 64.0 | 9.0
+clock 2.4 b | 56.0 | 100.0 | 75.5
+clock 3 a | 13.0 | 61.5 | 15.0
+clock 3 b | 56.0 | 100.0 | 75.5
+clock 4.25 a | 1.5 | 65.0 | 7.5
+clock 4.25 b | 56.0 | 100.0 | 75.5
+clock 6 a | 6.0 | 85.0 | 10.0
+clock 6 b | 56.0 | 100.0 | 75.5
+clock 18 a | 0.0 | 100.0 | 0.0
+clock 18 b | 56.0 | 100.0 | 75.5
+
+Act against Act: moment by 15 s 99.5%, 13.8 a round, first 3.9 s; without bread by 15 s 89.6%, 9.7 a round, first 6.8 s; whistle that some birds refuse by 15 s 98.1%, 8.1 a round; row: idle 3.0 s, idle or all birds deaf 18.1 s, longest idle 0.3 s, presses 9.9, breads 2.8; photos for nobody 1.7
+Act against Wait: moment by 15 s 61.0%, 7.5 a round, first 12.9 s; without bread by 15 s 47.0%, 4.5 a round, first 21.0 s; whistle that some birds refuse by 15 s 100.0%, 8.1 a round; row: idle 2.8 s, idle or all birds deaf 13.9 s, longest idle 0.3 s, presses 9.5, breads 2.9; photos for nobody 0.0
+7.5 presses a second against Act: wins 0.5 loses 99.5 draws 0.0; moment by 15 s 100.0%, 13.8 a round, first 2.4 s; without bread by 15 s 100.0%, 9.6 a round, first 2.9 s; whistle that some birds refuse by 15 s 100.0%, 222.8 a round; row: idle 71.7 s, idle or all birds deaf 71.8 s, longest idle 9.2 s, presses 228.0, breads 3.0; photos for nobody 0.2

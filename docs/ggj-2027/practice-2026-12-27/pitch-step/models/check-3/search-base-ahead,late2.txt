@@ -1,0 +1,9 @@
+rule {"roundSeconds":72,"rockSeconds":6,"walkSpeed":330,"shadowSpeed":400,"slapRange":105,"shoveSpeed":900,"shoveSeconds":0.3,"restSeconds":0.3,"missSlowSeconds":0.5,"missSlowFactor":0.4,"rockRadius":120,"startEggs":12,"lastRockEggs":1,"tieByLastRock":false,"guardSeconds":0,"swingSeconds":0}
+designer     ahead 7.5-86 | late2 3-96
+ahead        ahead 43.5-44 | late2 9-84
+late3        ahead 70-22 | late2 21.5-72.5
+late2        ahead 87.5-9 | late2 41-53
+late1        ahead 92.5-6.5 | late2 44.5-52.5
+early        ahead 24.5-59.5 | late2 1.5-97
+earlyLate2   ahead 80-12.5 | late2 28-66
+earlyLate1   ahead 79.5-15 | late2 26-67

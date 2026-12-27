@@ -1,0 +1,11 @@
+The pitches stand. Two pass: their rules can be built as they are written. One is out. Fun shows when people play. The numbers follow the order in which the team would build them.
+
+**1. Make a Wish** (passes, "strong") "Fill your cheeks and blow out the birthday cake on your friend's head, before your friend blows out yours." It uses your trick "stack, then strike". The theme in the rule: a flame that is out comes back only from another flame. Acting beats waiting 84 to 15. A cake goes dark within 15 seconds in every round. The key does nothing for 18% of the round. In 327 of 1000 rounds a press turns the last ten seconds. In doubt: a stranger may write "birthday" for the theme.
+
+**2. No Bread, Sorry** (passes, "repairable") "Whistle the pigeons off your friend's hat just before the photo, and hope they still believe that you have bread." It starts from outside what you have asked for. The theme in the rule: a trained answer fades when the reward stops. Acting beats waiting 100 to 0. Birds leave the other hat within 15 seconds in 90% of rounds, limit 90. The key does nothing for 4% of the round. 134 of 1000 rounds turn late. In doubt: a stranger may not see the theme, because a careful player never meets a bird that refuses. When you pick it, one change is measured first: belief comes back after 18 seconds in place of 9.
+
+**3. Yours, I Think** (out: pressing by a fixed beat wins 57.5 against 43.0, limit below 10 points more) "A giant rock is falling on your dinosaur, so slap your friend with your tail and it falls on them." The clearest picture of the theme. Acting beats waiting 92 to 4. The rock changes hands within 15 seconds in 97% of rounds. The key does nothing for 5% of the round. 140 of 1000 rounds turn late.
+
+The five other ideas: 4 "I keep shouting my word over yours, and now the whole village says mine." 5 "I kicked dust in front of your lighthouse, and your ship sailed into my harbour." 6 "You had only claws left, so I sent the shells and ate your whole beach." 7 "By day I built my candle wall, and by night you opened my window and the wind took it." 8 "I pulled your dancer into my dance, and then we both had nobody who knew the other one."
+
+Copy one and change: `Pick 2, next 3` or `Idea 6`. Without an answer the team starts on 1 in 15 minutes, with 2 as the next one.

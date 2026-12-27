@@ -1,0 +1,16 @@
+changed values: fullCandles=5; rounds 60; lead of the row in points, columns in the same order
+designer: 0 3 -100 -100 -100 -100 -100 -100 -100 -100 -100 -100 -100 -100 100 | worst -100
+designer+dodge: -3 0 -100 -100 -100 -100 -100 -100 -100 -100 -100 -100 -100 -100 100 | worst -100
+full: 100 100 0 0 0 0 0 0 0 0 0 0 100 100 100 | worst 0
+full+dodge: 100 100 0 0 0 0 0 0 0 0 0 0 100 100 100 | worst 0
+full+keep: 100 100 0 0 0 0 0 0 0 0 0 0 100 100 100 | worst 0
+ahead: 100 100 0 0 0 0 0 0 0 0 0 0 100 100 100 | worst 0
+ahead+dodge: 100 100 0 0 0 0 0 0 0 0 0 0 100 100 100 | worst 0
+ahead+keep: 100 100 0 0 0 0 0 0 0 0 0 0 100 100 100 | worst 0
+ahead+accept: 100 100 0 0 0 0 0 0 0 0 0 0 100 100 100 | worst 0
+ahead+stall: 100 100 0 0 0 0 0 0 0 0 0 0 100 100 100 | worst 0
+ahead+spite: 100 100 0 0 0 0 0 0 0 0 0 0 100 100 100 | worst 0
+ahead+stall+keep: 100 100 0 0 0 0 0 0 0 0 0 0 100 100 100 | worst 0
+loose: 100 100 -100 -100 -100 -100 -100 -100 -100 -100 -100 -100 0 -25 -97 | worst -100
+loose+dodge+keep: 100 100 -100 -100 -100 -100 -100 -100 -100 -100 -100 -100 25 0 -83 | worst -100
+half: -100 -100 -100 -100 -100 -100 -100 -100 -100 -100 -100 -100 97 83 0 | worst -100

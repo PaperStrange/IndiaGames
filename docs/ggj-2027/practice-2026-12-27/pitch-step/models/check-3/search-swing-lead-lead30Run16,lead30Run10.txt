@@ -1,0 +1,3 @@
+rule {"roundSeconds":72,"rockSeconds":6,"walkSpeed":330,"shadowSpeed":400,"slapRange":105,"shoveSpeed":900,"shoveSeconds":0.3,"restSeconds":0.3,"missSlowSeconds":0.5,"missSlowFactor":0.4,"rockRadius":120,"startEggs":13,"lastRockEggs":2,"tieByLastRock":false,"guardSeconds":0,"swingSeconds":0.2,"windSeconds":0,"answerSeconds":0.3}
+lead30Run16  lateRun1 35-57.5 | sweepRun1 46.5-47 | lead30Run1 43.5-51
+lead30Run10  lateRun1 56.5-40 | sweepRun1 55.5-38.5 | lead30Run1 55-38.5

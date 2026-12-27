@@ -1,0 +1,12 @@
+{
+  "name": "engine",
+  "private": true,
+  "scripts": {
+    "build": "webpack --config webpack.config.cjs"
+  },
+  "devDependencies": {
+    "terser-webpack-plugin": "5.4.0",
+    "webpack": "5.106.2",
+    "webpack-cli": "7.0.2"
+  }
+}

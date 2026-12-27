@@ -1,0 +1,17 @@
+rule {"roundSeconds":72,"rockSeconds":6,"walkSpeed":330,"shadowSpeed":400,"slapRange":105,"shoveSpeed":900,"shoveSeconds":0.3,"restSeconds":0.3,"missSlowSeconds":0.5,"missSlowFactor":0.4,"rockRadius":120,"startEggs":13,"lastRockEggs":2,"tieByLastRock":false,"guardSeconds":0,"swingSeconds":0.2,"windSeconds":0,"answerSeconds":0.3}
+lateRun1     lateRun1 47-47.5 | earlyLate1 74-23.5 | sweepRun1 50-45 | sweep1 74-23.5 | contactRun2 25-73.5
+lateRun2     lateRun1 31-62.5 | earlyLate1 62-32.5 | sweepRun1 46-49 | sweep1 78-21.5 | contactRun2 6-93.5
+early        lateRun1 0-100 | earlyLate1 0-100 | sweepRun1 0-100 | sweep1 0-100 | contactRun2 0-100
+earlyLate2   lateRun1 6-91.5 | earlyLate1 32-66 | sweepRun1 8.5-90 | sweep1 39.5-57.5 | contactRun2 7-92.5
+earlyLate1   lateRun1 26.5-67.5 | earlyLate1 45-54 | sweepRun1 21-76 | sweep1 56-39.5 | contactRun2 16-81.5
+earlyLateLast lateRun1 29.5-68.5 | earlyLate1 35-62.5 | sweepRun1 31-66 | sweep1 43-55 | contactRun2 26-72.5
+oddRunOnly   lateRun1 27-63.5 | earlyLate1 56.5-38.5 | sweepRun1 39-52.5 | sweep1 75.5-23 | contactRun2 4.5-95
+sweep2       lateRun1 4-94.5 | earlyLate1 25-73 | sweepRun1 6-93 | sweep1 29.5-68 | contactRun2 0.5-97.5
+sweep1       lateRun1 15.5-83 | earlyLate1 38.5-59 | sweepRun1 17-80 | sweep1 49.5-47.5 | contactRun2 12.5-86.5
+sweepRun2    lateRun1 24.5-67.5 | earlyLate1 53-42 | sweepRun1 35-58.5 | sweep1 73-25.5 | contactRun2 3-96.5
+sweepRun1    lateRun1 50-45.5 | earlyLate1 64-32.5 | sweepRun1 54-41 | sweep1 83-14.5 | contactRun2 15.5-83.5
+contact2     lateRun1 43.5-55 | earlyLate1 50-49 | sweepRun1 55.5-40.5 | sweep1 64-35 | contactRun2 41-56.5
+contact1     lateRun1 57-41.5 | earlyLate1 57.5-41 | sweepRun1 61.5-37 | sweep1 65.5-33.5 | contactRun2 52.5-44
+contactRun2  lateRun1 76-22 | earlyLate1 82.5-15.5 | sweepRun1 81-17 | sweep1 87-12 | contactRun2 44.5-54
+oddHammer    lateRun1 6-91.5 | earlyLate1 27-68 | sweepRun1 10-88 | sweep1 42-53 | contactRun2 0-99.5
+windRun1     lateRun1 41-52.5 | earlyLate1 65.5-29.5 | sweepRun1 47.5-48.5 | sweep1 84.5-14.5 | contactRun2 13.5-86.5

@@ -1,0 +1,13 @@
+changed values: fullCandles=5 darkFeeSeconds=4; rounds 40; lead of the row in points, columns in the same order
+designer: 0 -3 -100 -100 -100 -100 -100 -100 -100 -100 -100 -100 | worst -100
+designer+keep: 3 0 -100 -100 -100 -100 -100 -100 -100 -100 -100 -100 | worst -100
+ahead+keep: 100 100 0 -68 -75 -68 100 -90 -88 -68 100 100 | worst -90
+eager: 100 100 68 0 -5 15 100 -10 -70 15 100 100 | worst -70
+eager+keep: 100 100 75 5 0 10 100 -5 -50 10 100 100 | worst -50
+eager+dodge: 100 100 68 -15 -10 0 100 -10 -70 15 100 100 | worst -70
+eager+accept: 100 100 -100 -100 -100 -100 0 -100 -100 -100 100 100 | worst -100
+eager+stall: 100 100 90 10 5 10 100 0 10 10 100 100 | worst 0
+eager+spite: 100 100 88 70 50 70 100 -10 0 53 100 100 | worst -10
+eager full: 100 100 68 -15 -10 -15 100 -10 -53 0 100 100 | worst -53
+loose+dodge+keep: 100 100 -100 -100 -100 -100 -100 -100 -100 -100 0 5 | worst -100
+eager loose: 100 100 -100 -100 -100 -100 -100 -100 -100 -100 -5 0 | worst -100
