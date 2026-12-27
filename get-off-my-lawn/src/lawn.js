@@ -5,7 +5,7 @@ import { STEPS_PER_SECOND } from './steps.js';
 import { TUNING } from './tuning.js';
 
 // 草坪的画面：每个格子一个 image，洞的四周一圈发光的线，洞的中央一个标记说明它属于谁。
-// 线与洞里的草使用洞现在闭合时会变成的颜色；两种颜色一样多时线是 role figure 的颜色，洞里没有草。
+// 线与洞里的草使用洞现在闭合时会变成的颜色；两种颜色一样多时线是 role figure 的颜色，由短线组成，洞里没有草。
 const RIM_WIDTH = 7;
 const FRESH_SECONDS = 0.45;
 const SIGN_MARGIN = 26;
@@ -20,6 +20,28 @@ export const keepOnLawn = ({ x, y }) => ({
   x: clamp(x, left + SIGN_MARGIN, left + columns * cellSize - SIGN_MARGIN),
   y: clamp(y, top + SIGN_MARGIN, top + rows * cellSize - SIGN_MARGIN),
 });
+
+// 洞四周的线，每一项是 { x1, y1, x2, y2 }：洞的每个格子在与洞外相邻的每一边画一条，画在格子的里面。
+// ahead 是洞现在闭合时的颜色，那时线是完整的；ahead 是 null 时每一边只画中间的 DASH_LENGTH，所以两种颜色一样多的洞看得出来
+const DASH_LENGTH = 20;
+export function rimLines(open, holeId, ahead) {
+  const inset = RIM_WIDTH / 2;
+  const [start, end] = ahead === null ? [(cellSize - DASH_LENGTH) / 2, (cellSize + DASH_LENGTH) / 2] : [0, cellSize];
+  const lines = [];
+  open.forEach((cellHoleId, cell) => {
+    if (cellHoleId !== holeId) return;
+    const { x, y } = placeOf(cell);
+    const column = cell % columns;
+    const isOutside = (neighbour, isOnLawn) => !isOnLawn || open[neighbour] !== holeId;
+    const addLevelLine = (lineY) => lines.push({ x1: x + start, y1: lineY, x2: x + end, y2: lineY });
+    const addUprightLine = (lineX) => lines.push({ x1: lineX, y1: y + start, x2: lineX, y2: y + end });
+    if (isOutside(cell - columns, cell >= columns)) addLevelLine(y + inset);
+    if (isOutside(cell + columns, cell + columns < open.length)) addLevelLine(y + cellSize - inset);
+    if (isOutside(cell - 1, column > 0)) addUprightLine(x + inset);
+    if (isOutside(cell + 1, column < columns - 1)) addUprightLine(x + cellSize - inset);
+  });
+  return lines;
+}
 
 // 一局结束时的草坪与站在上面的两个园丁，缩小成一幅图，中心在 x 与 y。lawn 是 rules.js 的 roundResult 里的 lawn，
 // poses[index] 是玩家 index 的 texture
@@ -51,17 +73,7 @@ export function addLawn(scene, round) {
 
   const drawRim = (open, hole, ahead) => {
     rims.lineStyle(RIM_WIDTH, ahead === null ? PALETTE.figure : [PALETTE.playerOne, PALETTE.playerTwo][ahead]);
-    const inset = RIM_WIDTH / 2;
-    open.forEach((holeId, cell) => {
-      if (holeId !== hole.id) return;
-      const { x, y } = placeOf(cell);
-      const column = cell % columns;
-      const isOutside = (neighbour, isOnLawn) => !isOnLawn || open[neighbour] !== hole.id;
-      if (isOutside(cell - columns, cell >= columns)) rims.lineBetween(x, y + inset, x + cellSize, y + inset);
-      if (isOutside(cell + columns, cell + columns < open.length)) rims.lineBetween(x, y + cellSize - inset, x + cellSize, y + cellSize - inset);
-      if (isOutside(cell - 1, column > 0)) rims.lineBetween(x + inset, y, x + inset, y + cellSize);
-      if (isOutside(cell + 1, column < columns - 1)) rims.lineBetween(x + cellSize - inset, y, x + cellSize - inset, y + cellSize);
-    });
+    for (const { x1, y1, x2, y2 } of rimLines(open, hole.id, ahead)) rims.lineBetween(x1, y1, x2, y2);
   };
 
   const showSigns = (holes) => {
