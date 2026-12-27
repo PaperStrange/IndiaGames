@@ -1,0 +1,144 @@
+=== rebuild from the frozen commit ===
+{
+ "frozenCommit": "e4a2031a89cea92dd30e1a99fc3e479875fce2ae",
+ "commandsRun": [
+  "git show origin/checkpoint/practice-run-bless-you-2026-12-26:<path> for bless-you/CHECKPOINT.md, docs/ggj-2027/practice-2026-12-26/DAY.md, docs/ggj-2027/sheets/submission.md and the head of bless-you/SUBMISSION.md (branch head c9bc18b656e60b67367b71c876128fb123e5dd5e)",
+  "mkdir -p /home/user/IndiaGames/.scratch/bless-you-verify-run/browser-files /home/user/IndiaGames/.scratch/bless-you-verify-run/npm-cache",
+  "export TMPDIR=/home/user/IndiaGames/.scratch/bless-you-verify-run/browser-files",
+  "export npm_config_cache=/home/user/IndiaGames/.scratch/bless-you-verify-run/npm-cache",
+  "git worktree add --detach /home/user/IndiaGames/.scratch/bless-you-verify-run/checkout e4a2031 (from /home/user/IndiaGames; clock 17:14:54 UTC)",
+  "cd /home/user/IndiaGames/.scratch/bless-you-verify-run/checkout && scripts/package-submission.sh ./bless-you bless-you ../kit-again (exit code 0, ended 17:22:11 UTC; inside it: npm ci, npm run check, export, build manifest, both zips, SHA256SUMS)",
+  "sha256sum of the three files, sha256sum -c SHA256SUMS, and sha256sum -c against the three values of DAY.md (in /home/user/IndiaGames/.scratch/bless-you-verify-run/kit-again/submission/bless-you-0.1.0)",
+  "unzip -q bless-you-0.1.0-build.zip -d /home/user/IndiaGames/.scratch/bless-you-verify-run/build (finished by 17:22:23 UTC)",
+  "diff -r of the unzipped build against the export in kit-again/development/bless-you/0.1.0 (no difference)"
+ ],
+ "minutesFromCheckoutToPackage": 7.3,
+ "hashes": [
+  {
+   "file": "bless-you-0.1.0-build.zip",
+   "recorded": "c2093bffa60502e9a1eb1c086b233924a29337b7b73b32da6b36843739ddcc04",
+   "recordedIn": "docs/ggj-2027/practice-2026-12-26/DAY.md and bless-you/SUBMISSION.md at c9bc18b",
+   "computed": "c2093bffa60502e9a1eb1c086b233924a29337b7b73b32da6b36843739ddcc04",
+   "equal": true
+  },
+  {
+   "file": "bless-you-0.1.0-source.zip",
+   "recorded": "078cfcf33cb3462fc2928b88a398575e46bc166c93afc7828d93784c97c3f2df",
+   "recordedIn": "docs/ggj-2027/practice-2026-12-26/DAY.md and bless-you/SUBMISSION.md at c9bc18b",
+   "computed": "078cfcf33cb3462fc2928b88a398575e46bc166c93afc7828d93784c97c3f2df",
+   "equal": true
+  },
+  {
+   "file": "bless-you-0.1.0.json",
+   "recorded": "35c0df5dab0c138e4c7103178ade25fafd8455e88452c9eed3b05326a41e4272",
+   "recordedIn": "docs/ggj-2027/practice-2026-12-26/DAY.md and bless-you/SUBMISSION.md at c9bc18b",
+   "computed": "35c0df5dab0c138e4c7103178ade25fafd8455e88452c9eed3b05326a41e4272",
+   "equal": true
+  }
+ ],
+ "allEqual": true,
+ "checksPassed": "Automated demo QA. npm run check ran once, inside the packaging, exit code 0 at the first attempt: 64 of 64 unit tests, both Vite builds, and all five browser suites (layout, play, session, look, sound) passed. Versions here: Node 22.23.5, npm 10.9.9, Git 2.43.0, Zip 3.0, Playwright 1.63.0 with the preinstalled Chromium build 1243. The record names Node 22.24.0, Git 2.43.0 and Zip 3.0, so the hashes are equal with a different Node patch version. The full log is /home/user/IndiaGames/.scratch/bless-you-verify-run/package.log.",
+ "buildFolderAbsolutePath": "/home/user/IndiaGames/.scratch/bless-you-verify-run/build",
+ "entryFile": "index.html",
+ "stepsOfTheNoteThatFailedOrWereUnclear": [
+  "No command failed.",
+  "CHECKPOINT.md, 'Outside git': it says 'The hashes stand in SUBMISSION.md' and then moves the reader into the frozen checkout. In that checkout bless-you/SUBMISSION.md reads 'after the packaging' in place of the hashes, DAY.md there holds no hashes, and CHECKPOINT.md does not exist. The hashes stand only at the branch head. I read them there with git show.",
+  "CHECKPOINT.md gives no command and no file path for the comparison after the packing. The sheet says to compare the new SHA256SUMS with the hashes. I used sha256sum on the three files in kit-again/submission/bless-you-0.1.0/.",
+  "submission.md, 'The same package again', promises equal zips when Node, Git and zip have the same versions and settings. CHECKPOINT.md names no versions and does not say what to do when they differ; the versions stand only in DAY.md. This machine has Node 22.23.5 where the record has 22.24.0. I went on with it, and the hashes are equal.",
+  "Neither CHECKPOINT.md nor submission.md says that the packaging needs Playwright's Chromium. Only the game's README names 'npx playwright install chromium'. Here PLAYWRIGHT_BROWSERS_PATH was already set and Chromium was preinstalled, so no path variable was needed. A machine without Chromium was not tested.",
+  "CHECKPOINT.md and submission.md give two different command blocks for the same job: checkout .scratch/frozen with output ../kit-again, and checkout .scratch/again-<source commit> with output .scratch/submission-kit inside the checkout. Neither refers to the other. I followed the arguments of CHECKPOINT.md, the restart note.",
+  "CHECKPOINT.md states 6 minutes for the packing. Here it took 7.3 minutes from the start of the checkout, with an empty npm cache."
+ ],
+ "departuresFromTheRules": [
+  "The checkout stands in .scratch/bless-you-verify-run/checkout in place of the note's .scratch/frozen, and TMPDIR points to .scratch/bless-you-verify-run/browser-files in place of .scratch/browser-files, as this job orders.",
+  "I set npm_config_cache to a new folder under .scratch/bless-you-verify-run/, which the note does not have, so that npm wrote its files inside the job's folder. The install therefore started from an empty npm cache.",
+  "The note's git fetch line was left out, because the branch was already fetched.",
+  "Not made: captures/, cover.png and round.mp4. The job ends at the packing, and the record gives no hashes for them. Sending the files to the owner was skipped as ordered.",
+  "/tmp: I listed the names in /tmp twice to look for files written by the tests, which is a read under /tmp and breaks the rule. The command tool of this session also keeps its own output file for background commands under /tmp; the packaging log itself was redirected into the job's folder."
+ ],
+ "packageStands": true,
+ "oneSentence": "The package of \"Bless You!\" 0.1.0 was made again from e4a2031 on this machine in 7.3 minutes with all checks passing, and its build zip, source zip and manifest have exactly the three recorded SHA-256 values, although Node here is 22.23.5 and the record has 22.24.0."
+}
+=== cold play: reader ===
+{
+ "reachedARound": true,
+ "finishedARound": true,
+ "whatWinsAsUnderstoodBeforeTheFirstRound": "The player carrying the fewest germs at the end wins. You sneeze your germs onto your friend, and a bigger sneeze should be better. The opening screen does not say how long a round lasts, how many germs each player starts with, or what happens in a tie.",
+ "whereTheScreenSaidIt": "The line directly under the title on the opening screen, drawn on the canvas at about y 204 of 720, in 32 px text: \"Sneeze BIG on your friend. Fewest germs wins!\" The label on the game frame says the same: \"Sneeze your germs onto your friend. Fewest germs wins.\"",
+ "whatWinsAsUnderstoodAfterTheFirstRound": "The belief stayed the same: fewest germs when the 75-second clock reaches 0 wins. The round 1 results confirmed it with \"A draw! Fewest germs wins\". Round 2 added a rule that no earlier screen had stated: when germs are equal, the player who landed the last hit wins (\"Fewest germs: a tie! / Yellow wins: last hit\"). Rounds 2 and 3 also showed that a hit moves germs from the sneezer to the other player: 1 germ after a hold of about 2 seconds, and up to 5 once the hint says \"spikes? Let go!\".",
+ "bothPlayersCouldAct": true,
+ "keysEachPlayerUsed": "Player 1 (Red): D and A to walk, hold and release Space to sneeze; W and S were not tried. Player 2 (Yellow): Left Arrow to walk, hold and release Enter to sneeze; the other arrows were not tried. The opening screen names all of these keys in two columns, and hints at the bottom of the round repeat them. Each player also had to press their own key to start: Space changed the left prompt to \"Ready!\", then Enter started the round. P paused and resumed, and Space started the next round, both as the screen said.",
+ "roundsPlayed": 3,
+ "resultOfEachRound": [
+  "Round 1: draw. Red 24 germs, 4 big sneezes, 0 hits; Yellow 24 germs, 2 big sneezes, 0 hits. Text shown: \"A draw! Fewest germs wins\". No sneeze changed a germ count.",
+  "Round 2: Yellow won on the tie rule. Red 24 germs, 6 big sneezes, 0 hits; Yellow 24 germs, 1 big sneeze, 0 hits. Text shown: \"Fewest germs: a tie! / Yellow wins: last hit\". Each player had landed two 1-germ hits during the round.",
+  "Round 3: Red won. Red 11 germs, 3 big sneezes, 3 hits; Yellow 37 germs, 0 big sneezes, 0 hits. Text shown: \"Red wins! Fewest germs\". Yellow sneezed only once, on purpose, to give a clear winner."
+ ],
+ "blockers": [],
+ "confusions": [
+  "During every round, both players gained 1 germ every five seconds with only a \"+1\" shown, and no text explained why.",
+  "Throughout round 1, sneezes that missed gave no text saying they missed or that the players were too far apart, so the round ended with no hits and no stated reason.",
+  "During rounds, the hint \"Space: HOLD to breathe in\" stayed after sneezes held for about 1.2 and 2.3 seconds, so its text does not say how long to hold.",
+  "When a hold reached about 2.5 seconds, the hint became \"spikes? Let go!\", and no text said what the spikes are or that this sneeze moves up to 5 germs where a shorter one moves 1.",
+  "At the end of round 2, the last-hit tie rule appeared for the first time, after it had already decided the winner.",
+  "When round 1 started, the players were called Red and Yellow, while the opening screen text had never named a colour for either set of keys.",
+  "On the pause screen, the volume control was described as \"the two keys right of 0\", which does not name the keys."
+ ],
+ "defects": [
+  "At the end of round 2, the results showed \"Hits 0\" for both players and also said \"Yellow wins: last hit\", although four hits had moved germs during the round (captures 10-round2-end.png and 12-round2-results.png).",
+  "At the end of round 3, Red's results showed 3 hits after 5 of Red's sneezes had moved germs, and Yellow's showed 0 after 1 had; the pattern in all three rounds fits \"Hits\" counting only big sneezes, which the label does not say (capture 13-round3-end.png).",
+  "On every screen, the page's accessibility snapshot was empty, because all game text is drawn on a canvas and the descriptive label sits on a plain div without a role."
+ ],
+ "howThePlayWasDone": "Automated demo QA by an agent on 2026-12-26. Build v0.1.0 as shown on screen, served from /home/user/IndiaGames/.scratch/bless-you-verify-run/build at http://127.0.0.1:8151/. Headless Chromium through Playwright, 1280 x 720 viewport, en-US, real key-down and key-up events; no touch, other language or other viewport was tried. The source commit was not looked up. Scripts logged each change of on-screen text about every 100 ms, with gaps of several seconds between scripts while the clock ran. I could not see where the players stood, so distances were found by trial; the missed sneezes in rounds 1 and 2 may come from that, and a sighted pair may land hits sooner. The first key press got a response within about 0.14 seconds. No page error or failed request was logged. Look, sound and fun were not judged. Scripts, browser log and unopened captures are in /home/user/IndiaGames/.scratch/bless-you-verify-run/coldplay/. The server and browser I started are stopped.",
+ "departuresFromTheRules": [
+  "The page text and accessibility snapshot were empty, so I read the on-screen words from the displayed text objects of the running game (window.game): their content, position, size and visibility. This goes beyond the task's wording of page text and accessible layer; I read no rules, positions of players or other internal state.",
+  "I read the descriptive label on the game frame from the page markup before round 1; a sighted player would not see it, but it repeats what the opening screen says about the goal and the keys.",
+  "The command tool itself stored the output logs of my two background commands under /tmp; my own scripts, captures and TMPDIR stayed in the .scratch folder."
+ ],
+ "oneSentence": "Two newcomers can read the goal (fewest germs wins) and both sets of keys before starting, and three full rounds finished with real keys, but the results screen reports \\\"Hits 0\\\" after hits that moved germs and the last-hit tie rule appears only once it has decided a round."
+}
+=== cold play: presser ===
+{
+ "reachedARound": true,
+ "finishedARound": true,
+ "whatWinsAsUnderstoodBeforeTheFirstRound": "We each carry germs. I sneeze on my friend to give them germs, a big sneeze is better, and whoever has the fewest germs at the end wins. The opening screen did not tell me how long a round lasts, that a sneeze also takes germs off me, or how a sneeze becomes \"BIG\".",
+ "whereTheScreenSaidIt": "The line directly under the title on the opening screen: \"Sneeze BIG on your friend. Fewest germs wins!\" (32 px, centred, at y 204 to 279 of a 1280 x 720 view). The largest line is only the title \"BLESS YOU!\" (120 px). A player who reads strictly the largest line learns no goal from it and needs this second line.",
+ "whatWinsAsUnderstoodAfterTheFirstRound": "The same rule, now confirmed: the fewest germs when the 75 second timer ends. The result screen said \"Red wins! Fewest germs\" (23 against 25). Play added that each sneeze that reaches the friend takes one germ from me and gives it to them, and that both players also gain a germ about every 5 seconds. The value of a big sneeze (5 germs moved) became visible only in round 2. The tie rule (the last hit wins) became visible only on the result screen of round 2.",
+ "bothPlayersCouldAct": true,
+ "keysEachPlayerUsed": "Player 1 (Red, left): W A S D to walk, Space to join, hold Space and let go to sneeze. Player 2 (Yellow, right): arrow keys to walk, Enter to join, hold Enter and let go to sneeze. These are the keys people try first. The opening screen names them under each player's \"Press Space\" / \"Press Enter\" prompt, and the round repeats them as hints at the bottom of each side (\"W A S D: walk\", then \"Space: HOLD to breathe in\", then \"Space: spikes? Let go!\"). All eight walking keys and both sneeze keys had an effect. P paused and resumed. Space and Enter each started a new round from the result screen.",
+ "roundsPlayed": 3,
+ "resultOfEachRound": [
+  "Round 1 (both players used their keys, blind first attempts): Red 23 germs, Yellow 25. Screen: \"Red wins! Fewest germs\". Big sneezes 1 and 0, Hits 0 and 0. Capture 142.png.",
+  "Round 2 (both players traded big sneezes of 5 germs): Red 24, Yellow 24. Screen: \"Fewest germs: a tie! / Red wins: last hit\". Big sneezes 3 and 3, Hits 2 and 2. Capture 178.png.",
+  "Round 3 (Yellow attacked, Red only stood still and stepped away once with W): Red 40, Yellow 8. Screen: \"Yellow wins! Fewest germs\". Big sneezes 0 and 6, Hits 0 and 4. Capture 197.png.",
+  "A fourth round was started after a page reload to check the up and down keys and was left unfinished with 34 seconds on the timer."
+ ],
+ "blockers": [
+  "No blocker was met: every round started and all three rounds that were played through reached a result screen."
+ ],
+ "confusions": [
+  "Round 1, first exchange: after both walked toward each other for about a second they had passed each other, both long sneezes changed no germs, and no text said that they had missed or faced the wrong way.",
+  "Round 1: a short tap of Space, the first thing an impatient player tries, produced no text and no change in germs on either of two tries, one of them close to the friend and facing them.",
+  "Rounds 1 and 2: big sneezes let go about 300 px or more from the friend changed nothing while those at about 280 px or less moved 5 germs, and no text says how far a sneeze reaches.",
+  "Round 1: both germ counts rose by one about every 5 seconds without any action, and no text explains why.",
+  "Round 1 result: it reads \"Hits 0\" for both players although three small sneezes had visibly moved a germ (\"+1\" and \"-1\"), so \"Hits\" seems to count big sneezes only and the screen does not say so.",
+  "Round 2 result: the rule that the last hit decides a tie appears for the first time after the round is over.",
+  "Opening screen: after only Space was pressed, the left side showed \"Ready!\" and the game waited 12 seconds with no change, so a person alone must read the smaller prompt on the right to go on.",
+  "Round 3: Red's hint stayed at \"W A S D: walk\" for about 30 seconds while Yellow was scoring, because Red had not walked yet, so a passive player is not told about the sneeze key there."
+ ],
+ "defects": [
+  "The accessible layer is empty on the opening screen: Playwright's accessibility snapshot of the page returned nothing, and all game text is drawn on the canvas with no text equivalent in the page. Steps: open the page and take an accessibility snapshot of the body.",
+  "The page has a description with the goal and keys in an aria-label, but it sits on a plain div without a role and did not appear in that snapshot.",
+  "Minor wording mismatch: the result screen says \"Again? Press Space or tap\", yet Enter also starts the next round, and one press by one player starts it for both. Steps: finish a round, press Enter.",
+  "No console error, page error or failed request appeared during the whole session."
+ ],
+ "howThePlayWasDone": "Automated demo QA by one agent playing both sides, on 2026-12-26 (UTC). Build v0.1.0 as shown on screen, folder /home/user/IndiaGames/.scratch/bless-you-verify-run/build, served by my own python3 http.server at http://127.0.0.1:8152/. Preinstalled Chromium through Playwright, headless, 1280 x 720, locale en-US, English text, real key down and key up events. The source commit is unknown to me because I opened no record. The page has no readable HTML text and an empty accessible layer, so I read the words from the text objects that the running game was drawing on the canvas, limited to visible ones inside the view, with their size and position. I read no score variable, rule or setting. Player positions were inferred from where the \\\"+1\\\" and \\\"-1\\\" labels appeared, so facing and distance are estimates, and a sighted person would see them directly. Round 1 was cold. Rounds 2 and 3 used what round 1 had taught. Pauses between my commands let the timer run, so the scores say nothing about balance. Untested: touch, sound, other languages, other screen sizes, reduced motion. An agent cannot judge look, sound, fun or how quickly a person notices these texts. Captures were saved unopened in /home/user/IndiaGames/.scratch/bless-you-verify-run/cold/shots/, and the scripts are /home/user/IndiaGames/.scratch/bless-you-verify-run/cold/driver2.cjs and /home/user/IndiaGames/.scratch/bless-you-verify-run/cold/watch-down-keys.cjs. My server and browser are stopped.",
+ "departuresFromTheRules": [
+  "Reading the canvas text went through the exposed window.game object, which goes beyond the page's text and accessible layer named in the task. Both of those were empty, and my role file allows the game object.",
+  "My tool printed every visible line on each screen, so I saw the small key instructions that an impatient player might skip. The first key presses were still Space and then Enter.",
+  "The first listing of the parent folder showed me the names of sibling folders and of the build's files. I opened none of them.",
+  "TMPDIR was set to /home/user/IndiaGames/.scratch/bless-you-verify-run/cold/tmp for the browser driver. It was left unset for the python server, the small key-check script and curl, none of which was asked to write a temporary file.",
+  "The command tool itself stored the output of my background commands under /tmp/claude-0. I did not choose that place and did not read those files."
+ ],
+ "oneSentence": "Two newcomers can start with Space and Enter, learn from the line under the title that the fewest germs wins, and finish and restart rounds with their own keys, while the reach of a sneeze, a missed sneeze and the meaning of \\\"Hits\\\" are left unexplained in text."
+}
