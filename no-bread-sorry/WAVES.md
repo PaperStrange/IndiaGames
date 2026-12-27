@@ -2,24 +2,33 @@
 
 Kept by `producer`. The lead writes the "Result" line when a wave ends, the time of the reset and the next item when a night pauses, and the morning record when the usage reading allows no launch. The wave rules, the tiers and the usage budget are in `docs/ggj-2027/SWARM.md`. An unknown field stays visibly unknown.
 
-- Start of the clock (date and time, UTC; at the jam: the site's first hour, written as "jam"):
-- Time budget in hours (48 for a jam):
-- Weekly stop value, from the owner, for the weekly figure of the lead's model:
-- Weekly stop value, from the owner, for the weekly figure of all models:
-- Fields of the usage event that hold the weekly figure of the lead's model and the weekly figure of all models, from the owner:
-- Briefs the week holds at the start:
+- Start of the clock (date and time, UTC; at the jam: the site's first hour, written as "jam"): 27 December 2026, 00:05:39, when the theme "Extinction" was given (hour 0:00). A practice day that runs the plan `docs/ggj-2027/REHEARSAL-2.md`.
+- Time budget in hours (48 for a jam): about 9, the day of `REHEARSAL-2.md`; a moment that is ready early happens early
+- Weekly stop value, from the owner, for the weekly figure of the lead's model: not named by the owner
+- Weekly stop value, from the owner, for the weekly figure of all models: not named by the owner
+- Fields of the usage event that hold the weekly figure of the lead's model and the weekly figure of all models, from the owner: not named by the owner; the figures stand under the names of their fields ("week" and `usageScopes`)
+- Briefs the week holds at the start: 41 (no stop value, so the room is counted up to 100%: 71 percentage points from the highest weekly reading of 29%, divided by 1.7)
 
 ## Clock and usage
 
-| Time | Hour on the clock | Row of the schedule | Exit test of the row met | Gates "not tested" or "open" | 5-hour figure | Weekly figure, lead's model | Weekly figure, all models |
+| Time | Hour on the clock | Row of the schedule | Exit test of the row met | Gates "not tested" or "open" | 5-hour figure | Weekly figure, "week" | Weekly figure, `usageScopes` |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| 00:05 | 0:00 | 0:00, the draw | not yet | 1 to 6 not tested | 0% | 29% | 14% |
+| 00:14 | 0:08 | 0:00, the draw | not yet | 1 to 6 not tested | 2% | 29% | 14% |
+| 00:21 | 0:15 | 0:00, the draw | not yet | 1 to 6 not tested | 4% | 29% | 14% |
+| 00:29 | 0:23 | 0:00, the draw | not yet | 1 to 6 not tested | 6% | 29% | 14% |
+| 00:38 | 0:32 | 0:00, the draw | not yet | 1 to 6 not tested | 7% | 29% | 14% |
+| 00:39:28 | 0:33 | 0:00, the draw: pitches sent | yes | 1 to 6 not tested | no reading | no reading | no reading |
+| 00:47:28 | 0:41 | 0:45, the pick: "Pick 2, next 3", an answer scripted by the practice brief | not yet | 1 to 6 not tested | no reading | no reading | no reading |
+| 00:51:45 | 0:46 | 0:45, the pick: the scaffold passes the full check | yes, the full check | 1 to 6 not tested | no reading | no reading | no reading |
+| 00:54:56 | 0:49 | 0:45, the pick: `DESIGN.md` committed as `7e7ddcc` | yes | 1 to 6 not tested | no reading | no reading | no reading |
+| 00:56 | 0:50 | 0:45, the pick: engineer started on the round for two | yes | 1 to 6 not tested | no reading | no reading | no reading |
 
-Resets (the time of each, from the reading or from the owner):
+Resets (the time of each, from the reading or from the owner): the 5-hour window resets at 05:00 UTC (from the reading).
 
-Changes the owner asked for (the time of the request, the time the change was checked in a browser):
+Changes the owner asked for (the time of the request, the time the change was checked in a browser): none recorded
 
-Work on tools (what, from when to when):
+Work on tools (what, from when to when): none recorded
 
 ## Wave 1
 
