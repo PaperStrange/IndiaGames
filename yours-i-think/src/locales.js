@@ -21,7 +21,7 @@ export const resources = {
       turnHint: 'Turn your device sideways to play',
       language: 'Language (L): {{name}}',
       lessonRun: '{{control}}: run',
-      lessonSlap: '{{control}}: get close, slap: they get the shadow',
+      lessonSlap: '{{control}}: get close, pass the shadow on',
       lessonAway: '{{control}}: keep away from the shadow',
       keysSteerPlayerOne: 'W A S D',
       keysSteerPlayerTwo: 'Arrows',
