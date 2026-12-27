@@ -43,7 +43,7 @@ These keys hold for the build. The bump is a tap; holding the key does nothing m
 | A miss | One drop and 0.4 s at half speed; with three drops the rattle or glow ends at once |
 | A pot with 0 pieces | A handle on legs that plays on |
 
-Before the round the first person steers and bumps freely with no score, and the free side shows its keys. The first press of the action key by the second person starts the round.
+The title waits for the press of both players, and the round starts with the second one.
 
 ## Scope
 
@@ -135,10 +135,11 @@ Both limits are met. N2 stands 1.7 points above its limit. A bump of three drops
 7. **Plan or chore.** Does gathering three drops feel like a plan? This is the one thing to check with the owner's hands: when your lid rattles, do you wait for the glow or go at once, and did you decide that?
 8. **The owner's trick in part.** "Stack, then strike" is in the rule. The run of a roguelike, its growth steps and its money are not.
 9. **The room cannot always tell an answered danger from a miss** (card G-23, above).
+10. **A bare pot.** On the build 88 of 500 rounds between two bots end 24 to 0, and the middle gap at the end is 16 pieces (20 to 4). Whether the player with few pieces keeps playing gladly is a question for people.
 
 ## Evidence
 
-- Agent checks (what was run, on which commit): the models of the rule, with a rattle of 1.7 s: N1 100.0 : 0.0 against both kinds of waiting; conditions 1 to 4 of Q5 met; E1 75.00 s in 5500 rounds; E2 196 of 1000 (limit 100); the full preparation 59.5 : 37.0 against bumping after two drops. Outputs: `g21-*-1.7*.txt` in `models/check-B/` and `models/call-B/`, in the folder of the pitch step. No check has run on a build yet.
+- Agent checks (what was run, on which commit): the models of the rule, with a rattle of 1.7 s: N1 100.0 : 0.0 against both kinds of waiting; conditions 1 to 4 of Q5 met; E1 75.00 s in 5500 rounds; E2 196 of 1000 (limit 100); the full preparation 59.5 : 37.0 against bumping after two drops. Outputs: `g21-*-1.7*.txt` in `models/check-B/` and `models/call-B/`, in the folder of the pitch step. The checks of the first playable stand in `docs/ggj-2027/practice-7-2026-12-27/reports/engineer.md`.
 - Three agents read a description of the rule without its name: three of three wrote an accepted word, two of them as the first guess (agents' answers).
 - Human sessions (on which build, each person as a label such as "visitor 1"): none yet
 
