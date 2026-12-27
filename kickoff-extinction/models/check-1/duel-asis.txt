@@ -1,0 +1,13 @@
+changed values: none; rounds 40; lead of the row in points, columns in the same order
+designer: 0 -8 -20 -20 -20 -43 95 -5 100 -100 -100 -100 | worst -100
+designer+keep: 8 0 -18 -20 -20 -43 100 -5 100 -100 -100 -100 | worst -100
+ahead+keep: 20 18 0 -33 -33 -53 -13 -15 15 28 15 -70 | worst -70
+eager: 20 20 33 0 -15 -95 65 5 -55 100 -48 -10 | worst -95
+eager+keep: 20 20 33 15 0 -95 65 10 -40 100 -48 -10 | worst -95
+eager+dodge: 43 43 53 95 95 0 100 100 93 93 -55 -43 | worst -55
+eager+accept: -95 -100 13 -65 -65 -100 0 -48 -53 5 -83 -98 | worst -100
+eager+stall: 5 5 15 -5 -10 -100 48 0 10 100 -58 -38 | worst -100
+eager+spite: -100 -100 -15 55 40 -93 53 -10 0 88 -78 -83 | worst -100
+eager full: 100 100 -28 -100 -100 -93 -5 -100 -88 0 33 -25 | worst -100
+loose+dodge+keep: 100 100 -15 48 48 55 83 58 78 -33 0 -45 | worst -45
+eager loose: 100 100 70 10 10 43 98 38 83 25 45 0 | worst 0

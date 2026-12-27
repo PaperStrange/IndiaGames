@@ -1,0 +1,8 @@
+rule {"roundSeconds":72,"rockSeconds":6,"walkSpeed":330,"shadowSpeed":400,"slapRange":105,"shoveSpeed":900,"shoveSeconds":0.3,"restSeconds":0.3,"missSlowSeconds":0.5,"missSlowFactor":0.4,"rockRadius":120,"startEggs":12,"lastRockEggs":1,"tieByLastRock":false,"guardSeconds":0}
+designer     designer 43-45.5 | ahead 2-96 | late3 0-99.5 | late2 1-98 | late1 2-96 | hammer 7.5-88.5 | hammerLate2 7.5-86.5 | pinWall 31-50.5 | pinAlways 91.5-4.5 | runOnly 39-43.5 | shoveLate 1.5-95 | accept 100-0 | mash 100-0
+ahead        designer 96.5-1 | ahead 46.5-40 | late3 33.5-55 | late2 24.5-67.5 | late1 19.5-72 | hammer 76-16.5 | hammerLate2 58-34.5 | pinWall 93-4 | pinAlways 99-1 | runOnly 69.5-20 | shoveLate 43-44 | accept 100-0 | mash 100-0
+late3        designer 98.5-0.5 | ahead 57.5-29 | late3 41.5-45 | late2 33.5-56 | late1 47.5-41.5 | hammer 81-9.5 | hammerLate2 72.5-19.5 | pinWall 91-5 | pinAlways 96.5-2.5 | runOnly 75-13 | shoveLate 48.5-37 | accept 100-0 | mash 100-0
+
+real	1m40.008s
+user	1m12.013s
+sys	0m0.158s

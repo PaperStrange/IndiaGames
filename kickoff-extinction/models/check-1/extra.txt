@@ -1,0 +1,40 @@
+changed values: {}
+Act / Act: 46.5 : 49.0, moments 19.8, slices 9.9 : 9.9
+dark leader keeps dark / Act: 48.0 : 47.5, moments 18.8, slices 9.4 : 9.4
+steps back from big cheeks / Act: 50.5 : 43.5, moments 19.5, slices 9.8 : 9.7
+pushes the dark rival off / Act: 43.0 : 52.0, moments 21.4, slices 10.7 : 10.7
+pushes off and keeps dark / Act: 44.5 : 50.5, moments 20.1, slices 10.0 : 10.1
+lets the dark rival take a light / Act: 27.5 : 64.5, moments 25.5, slices 12.6 : 12.9
+dark player blows / Act: 1.0 : 99.0, moments 26.0, slices 6.2 : 12.0
+changed values: {"darkFeeSeconds":4}
+Act / Act: 46.5 : 49.0, moments 19.8, slices 9.9 : 9.9
+dark leader keeps dark / Act: 46.5 : 49.0, moments 19.8, slices 9.9 : 9.9
+steps back from big cheeks / Act: 50.5 : 43.5, moments 19.5, slices 9.8 : 9.7
+pushes the dark rival off / Act: 43.0 : 52.0, moments 21.4, slices 10.7 : 10.7
+pushes off and keeps dark / Act: 43.0 : 52.0, moments 21.4, slices 10.7 : 10.7
+lets the dark rival take a light / Act: 27.5 : 64.5, moments 25.5, slices 12.6 : 12.9
+dark player blows / Act: 1.0 : 99.0, moments 26.0, slices 6.2 : 12.0
+changed values: {"darkFeeSeconds":3}
+Act / Act: 47.0 : 48.5, moments 19.8, slices 9.9 : 9.9
+dark leader keeps dark / Act: 47.0 : 48.5, moments 19.8, slices 9.9 : 9.9
+steps back from big cheeks / Act: 50.5 : 43.5, moments 19.5, slices 9.8 : 9.7
+pushes the dark rival off / Act: 51.5 : 44.0, moments 21.4, slices 11.0 : 10.7
+pushes off and keeps dark / Act: 51.5 : 44.0, moments 21.4, slices 11.0 : 10.7
+lets the dark rival take a light / Act: 27.5 : 64.5, moments 25.5, slices 12.6 : 13.0
+dark player blows / Act: 1.0 : 99.0, moments 26.0, slices 6.2 : 12.0
+changed values: {"sparkPush":65}
+Act / Act: 48.5 : 47.5, moments 22.0, slices 11.0 : 11.0
+dark leader keeps dark / Act: 51.5 : 44.5, moments 20.0, slices 9.9 : 10.0
+steps back from big cheeks / Act: 50.0 : 46.5, moments 21.8, slices 10.9 : 10.9
+pushes the dark rival off / Act: 43.5 : 50.5, moments 23.8, slices 11.9 : 11.9
+pushes off and keeps dark / Act: 46.0 : 48.5, moments 22.2, slices 11.0 : 11.1
+lets the dark rival take a light / Act: 13.5 : 81.5, moments 26.9, slices 13.0 : 14.0
+dark player blows / Act: 2.5 : 96.5, moments 26.4, slices 7.1 : 12.4
+changed values: {"darkBreathSlows":1}
+Act / Act: 46.5 : 49.0, moments 19.8, slices 9.9 : 9.9
+dark leader keeps dark / Act: 48.0 : 47.5, moments 18.8, slices 9.4 : 9.4
+steps back from big cheeks / Act: 50.5 : 43.5, moments 19.5, slices 9.8 : 9.7
+pushes the dark rival off / Act: 43.0 : 52.0, moments 21.4, slices 10.7 : 10.7
+pushes off and keeps dark / Act: 44.5 : 50.5, moments 20.1, slices 10.0 : 10.1
+lets the dark rival take a light / Act: 27.5 : 64.5, moments 25.5, slices 12.6 : 12.9
+dark player blows / Act: 1.5 : 98.0, moments 18.4, slices 4.7 : 8.5

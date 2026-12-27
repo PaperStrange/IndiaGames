@@ -1,0 +1,19 @@
+
+Against "given" {"kind":"ahead","side":0,"afterLamp":0.6,"spread":0,"error":0.07,"minReach":8,"counter":true}
+ahead side 0 reach 8 after 0.6: wins 56.0 loses 44.0 draws 0.0
+ahead side 0 reach 12 after 0.3: wins 54.0 loses 46.0 draws 0.0
+ahead side 0 reach 12 after 0.6: wins 53.0 loses 47.0 draws 0.0
+ahead side 0 reach 4 after 0.6: wins 52.5 loses 47.5 draws 0.0
+ahead side 0 reach 8 after 0.3: wins 49.0 loses 51.0 draws 0.0
+ahead side 0 reach 12 after 0.8: wins 48.5 loses 51.5 draws 0.0
+ahead side 0 reach 4 after 0.95: wins 48.0 loses 52.0 draws 0.0
+ahead side 0 reach 8 after 0.95: wins 48.0 loses 52.0 draws 0.0
+ahead side 0 reach 12 after 0.95: wins 48.0 loses 52.0 draws 0.0
+ahead side 0 reach 12 after 1.1: wins 48.0 loses 52.0 draws 0.0
+no counter: wins 48.0 loses 52.0 draws 0.0
+ahead side 0 reach 4 after 1.1: wins 47.5 loses 52.5 draws 0.0
+designer: wins 6.0 loses 94.0 draws 0.0
+only with bread: wins 0.5 loses 99.5 draws 0.0
+mash after the lamp: wins 0.0 loses 100.0 draws 0.0
+no plan beats it
+worst lead Infinity: {"kind":"ahead","side":0,"afterLamp":0.6,"spread":0,"error":0.07,"minReach":8,"counter":true}; against itself moment by 15 s 100.0%, 13.8 a round, first 3.9 s; without bread by 15 s 90.0%, 9.7 a round, first 7.0 s; whistle that some birds refuse by 15 s 96.5%, 8.2 a round; row: idle 3.0 s, idle or all birds deaf 18.1 s, longest idle 0.3 s, presses 10.0, breads 2.9; photos for nobody 1.7

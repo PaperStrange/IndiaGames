@@ -1,0 +1,11 @@
+rule {"roundSeconds":72,"rockSeconds":6,"walkSpeed":330,"shadowSpeed":400,"slapRange":105,"shoveSpeed":900,"shoveSeconds":0.3,"restSeconds":0.3,"missSlowSeconds":0.5,"missSlowFactor":0.4,"rockRadius":120,"startEggs":13,"lastRockEggs":2,"tieByLastRock":false,"guardSeconds":0.6,"swingSeconds":0.25,"windSeconds":0}
+early        earlyLate2 3.5-96 | oddRunOnly 1.5-97.5
+earlyLate2   earlyLate2 48.5-47.5 | oddRunOnly 23.5-72
+earlyLate1   earlyLate2 49-45 | oddRunOnly 39-53.5
+earlyLateLast earlyLate2 10-88.5 | oddRunOnly 31-64.5
+oddRunOnly   earlyLate2 64.5-30 | oddRunOnly 44.5-44.5
+oddShoveLate earlyLate2 46.5-49 | oddRunOnly 25-67
+oddHammer    earlyLate2 24-70.5 | oddRunOnly 9-83.5
+oddPinWall   earlyLate2 9-88.5 | oddRunOnly 5.5-91.5
+late2        earlyLate2 20.5-77 | oddRunOnly 19-73
+accept       earlyLate2 0-100 | oddRunOnly 0-99.5

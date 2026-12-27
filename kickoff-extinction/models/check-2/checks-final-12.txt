@@ -1,0 +1,13 @@
+E2: leader did not win in 216 of 1000, turned by a press 214, no leader at ten seconds 0
+E1 Act: 12 pairs done, 4320 steps each; draws none
+E1 never: 11 pairs done, 4320 steps each; draws never 100%, Wait 100%, Undo 100%
+E1 Wait: 10 pairs done, 4320 steps each; draws Wait 100%, Undo 100%
+E1 Stay behind: 9 pairs done, 4320 steps each; draws none
+E1 Undo: 8 pairs done, 4320 steps each; draws Undo 100%
+E1 clock 0.3 a: 7 pairs done, 4320 steps each; draws none
+E1 clock 0.7 a: 6 pairs done, 4320 steps each; draws none
+E1 clock 0.8 a: 5 pairs done, 4320 steps each; draws none
+E1 clock 1.5 a: 4 pairs done, 4320 steps each; draws none
+E1 clock 3 a: 3 pairs done, 4320 steps each; draws none
+E1 clock 6 a: 2 pairs done, 4320 steps each; draws none
+E1 clock 18 a: 1 pairs done, 4320 steps each; draws none
