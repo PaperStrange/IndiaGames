@@ -2,7 +2,7 @@
 
 Written down on 27 December 2026 and sent to nobody. The game is commit `584490c`; the practice makes no private page, so its place stays blank.
 
-Time: [entered when the full check has passed]
+Time: 05:53:30 UTC, hour 5:48.
 
 > The four files for the laptop are ready. Please save them in one folder and open each once by a double click; none needs a network. The number in front is the order in which you may need them.
 >
@@ -11,7 +11,7 @@ Time: [entered when the full check has passed]
 > - `3-sample-fb3fd7b.html`: a small sample game for two.
 > - `4-same-potato-6742fce.html`: Same Potato, for after the cards.
 >
-> [The line on the full check is entered when it has ended.]
+> File 1 passed the full check, all suites in one run.
 >
 > Please play one full round of file 1 in English, with the keys of both players. Then read the title, the lessons and the result lines aloud once, and change what you would never say. Press 0 at the end and send me the file whose name starts with `session-`; it lies in the download folder of the browser.
 >
