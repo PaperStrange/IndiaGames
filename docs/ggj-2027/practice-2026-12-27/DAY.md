@@ -182,6 +182,44 @@ The head of the branch on the remote and the head of the new checkout were both 
 
 ## The standby rule
 
+File 1 was `1-game-17c4d85.html` and file 2 `2-standby-584490c.html`. File 1 opens; the failure was declared and brought about nowhere. The lead carried out the owner's steps with a script in the browser, and one `playtester` in both seats played file 2 with `gates-1-to-4.md` and `after-the-pair.md` alone.
+
+| Step | UTC | Minutes |
+|---|---|---|
+| The owner's second round, on the new file 1, is over; the hour of the pair begins | 06:07:15 | |
+| File 1 is declared as stopped; key 0 | 06:07:15 to 06:07:20 | 0.1 |
+| Loaded again once, declared as stopped again; key 0 | 06:07:21 to 06:07:26 | 0.1 |
+| File 2 stands on its title | 06:07:26 | |
+| Line B | 06:07:52 | 0.4 |
+| Both players ready | 06:08:05 | 0.2 |
+| Two full rounds, 8 to 4 and 7 to 3; the second one unasked | 06:08:05 to 06:10:46 | 2.7 |
+| The cards F, G and H; key 0 | 06:11:00 | 0.2 |
+| Same Potato, two rounds, and the card L | 06:11:09 to 06:14:12 | 3.1 |
+| The fault of file 1 counts as repaired | 06:22:15 | 15 after the first stop |
+
+From the first stop to a game on its title it took 11 seconds, ten of them the two waits of five seconds for the log. A person reads the sheet, finds the file and speaks to two guests meanwhile, so the figure is a lower bound.
+
+Key 0 saved a log at both stops, because file 1 opens in truth. Each holds a title and no round. On a page that does not open, the key has nothing to act on.
+
+**The play of file 2 (automated demo QA, one agent in both seats, cards written by the agent).** Goal understood at the first frame of the round, the verb after 2 seconds, the danger at the first lost egg after 6 seconds. No help was asked for, nothing stopped. The theme on the cards: "Passing your problem on to somebody else" and "Shadow"; neither is an accepted word. Gates 1 to 3 read "not tested". The card L: visitor 1 chose Same Potato, visitor 2 "Yours, I Think". The log: first round 15.7 s after the title, actions 23 and 39, then 46 and 51, 14.8 s on the result, one longest gap of 56 ms in 145.8 s, at most six keys held.
+
+**Where the sheets left the owner without an answer.** Line numbers of `docs/ggj-2027/sheets/gates-1-to-4.md`; `after-the-pair.md` holds nothing for this case.
+
+| No. | Line | What is missing |
+|---|---|---|
+| 1 | 47 | The rule is for a game that "stops" or takes no key for ten seconds. A file that never opens is not named: whether the rule applies, and whether to wait ten seconds. |
+| 2 | 47 | Whether key 0 does anything on a page that never opened, and that no file is normal there. |
+| 3 | 47, 28, 74 and below | What the owner says to the guests in front of a page that failed. No line covers the failure, the reload or the change of file, and the sheet says to stay silent and to add nothing. |
+| 4 | 28 | Whether B waits for file 2, or is said again when it was already said. |
+| 5 | 19, 72 | The title, English and the volume are set for file 1 alone. |
+| 6 | 5 | One field for "game and commit", and one for "full check passed", when the pair plays another file than the one written there. |
+| 7 | 47 | One field "Time" for two stops and one change, and no field for what the screen showed. |
+| 8 | 28, 67 | Whether the owner's reload and change of file count as help, on which gate 3 rests. |
+| 9 | 66, 67 | Whether gates 2 and 3 count for the game of the day when the pair played file 2, an earlier build. `REHEARSAL-2.md:109` answers this for file 3 alone. |
+| 10 | 17 | Whether the lost minutes come out of the game or move every later limit. |
+| 11 | 49 | Which log belongs to the pair after key 0 on two files, and what happens to a log of file 1. |
+| 12 | 5, 26 | What to write when both say yes to the film and no camera runs. |
+
 ## The reading of the two other forms
 
 One agent that had not seen this day read the plan, the sheets and the routines as the lead of a day with one guest and again with nobody, while the second game was built. It read and ran nothing. Its twelve places, each searched for in the files before it was listed, stand in `other-forms.md` beside this file with file and line. The lead has not checked them one by one. The costliest: no rule for a guest who cancels or stays away at 17:00; keep, park or drop waits for 10 January while the work of 4 January needs the choice; the measures that move to 10 January find no session build, no A3 and no key 0 at the booth.
