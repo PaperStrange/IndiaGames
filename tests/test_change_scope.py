@@ -1,3 +1,4 @@
+from dataclasses import replace
 import importlib.util
 import json
 import os
@@ -24,9 +25,6 @@ KNOWLEDGE_BASE_COMMIT = "996ce2734f0a347902ef10b0e819ed3990e25ed7"
 
 ALWAYS_SELECTED = ["release-gate-tests", "validate-release", "sync-dashboard", "markdown-links"]
 
-# 这个仓库自己的 .github/CODEOWNERS
-OWNERS = [CodeOwners((REPOSITORY / ".github" / "CODEOWNERS").read_text(encoding="utf-8"))]
-
 ITERATION_RANGE = "cccc..bbbb"
 PULL_REQUEST_RANGE = "aaaa..bbbb"
 
@@ -40,16 +38,26 @@ def load(name, path):
 
 scope = load("scope", SCRIPT)
 
+# base 与 head 都带有 main 的全部文件，pattern 来自这个仓库自己的 .github/CODEOWNERS
+OWNERS = CodeOwners((REPOSITORY / ".github" / "CODEOWNERS").read_text(encoding="utf-8"))
+MAIN_TREES = scope.TreeFacts(
+    code_owners={"base": OWNERS, "head": OWNERS},
+    check_scripts=frozenset(scope.MAIN_CHECK_SCRIPTS),
+    holds_display=True,
+)
+# base 与 head 都没有 CODEOWNERS、main 的检查脚本和 dashboard
+GAME_TREES = scope.TreeFacts(code_owners={}, check_scripts=frozenset(), holds_display=False)
 
-def check_ids(changes, new_publications=()):
-    checks = scope.select_checks(changes, list(new_publications), "origin/main", "bbbb")
+
+def check_ids(changes, new_publications=(), trees=MAIN_TREES):
+    checks = scope.select_checks(changes, list(new_publications), "origin/main", "bbbb", trees)
     return [check["id"] for check in checks]
 
 
 def classify_pull_request(changes, existing_packets=()):
     # 每个 path 计为 3 行新增、1 行删除
     line_counts = {path: (3, 1) for _, path in changes}
-    return scope.classify_pull_request(changes, line_counts, set(existing_packets), OWNERS)
+    return scope.classify_pull_request(changes, line_counts, set(existing_packets), MAIN_TREES)
 
 
 def reviewer_settings(level):
@@ -61,14 +69,14 @@ class PathGroupTests(unittest.TestCase):
         for path in ("index.html", "app.js", "styles.css", "assets/hub/icons/bell.svg",
                      "data/hub-presentation.json", "tests/hub/browser.mjs",
                      "docs/hub/requirements-and-evidence.md", "README.md", "docs/PUBLISHING.md"):
-            self.assertEqual(scope.path_group(path, OWNERS), "routine-hub", path)
+            self.assertEqual(scope.path_group(path, MAIN_TREES), "routine-hub", path)
 
     def test_paths_near_the_routine_hub_patterns_are_governed(self):
         for path in ("assets/shared/bell.svg", "data/source-manifest.json", "docs/README.md",
                      "docs/hub.md", "projects/index.html", "templates/game-starter/index.html",
                      "tests/test_change_scope.py", "CLAUDE.md", ".claude/skills/pr-review/SKILL.md",
                      "development/demo/0.1.0/index.html", "scripts/sync-dashboard.py"):
-            self.assertEqual(scope.path_group(path, OWNERS), "governed", path)
+            self.assertEqual(scope.path_group(path, MAIN_TREES), "governed", path)
 
     def test_codeowners_paths_are_owner_reviewed(self):
         for path in (".github/CODEOWNERS", ".github/workflows/release.yml",
@@ -77,20 +85,27 @@ class PathGroupTests(unittest.TestCase):
                      "templates/release-candidate/notes.md", "data/releases.json",
                      "releases/demo/1.0.0/build/index.html",
                      "release-candidates/demo/1.0.0/notes.md"):
-            self.assertEqual(scope.path_group(path, OWNERS), "owner-reviewed", path)
+            self.assertEqual(scope.path_group(path, MAIN_TREES), "owner-reviewed", path)
 
     def test_paths_near_the_codeowners_patterns_are_governed(self):
         for path in (".github/ISSUE_TEMPLATE/bug.md", "scripts/validate-release.py.md",
                      "docs/releases/notes.md", "docs/release-candidates/demo/notes.md",
                      "templates/release-candidate.md", "templates/game-demo/release-candidate/notes.md",
                      "data/releases.json.md", "development/demo/0.1.0/data/releases.json"):
-            self.assertEqual(scope.path_group(path, OWNERS), "governed", path)
+            self.assertEqual(scope.path_group(path, MAIN_TREES), "governed", path)
 
     def test_a_path_that_any_of_several_codeowners_files_lists_is_owner_reviewed(self):
-        owners = OWNERS + [CodeOwners("/docs/guarded/ @fixture-owner\n")]
-        self.assertEqual(scope.path_group("docs/guarded/rule.md", owners), "owner-reviewed")
-        self.assertEqual(scope.path_group("docs/RELEASE-POLICY.md", owners), "owner-reviewed")
-        self.assertEqual(scope.path_group("docs/guarded/rule.md", OWNERS), "governed")
+        trees = replace(MAIN_TREES, code_owners={
+            "base": OWNERS, "head": CodeOwners("/docs/guarded/ @fixture-owner\n")})
+        self.assertEqual(scope.path_group("docs/guarded/rule.md", trees), "owner-reviewed")
+        self.assertEqual(scope.path_group("docs/RELEASE-POLICY.md", trees), "owner-reviewed")
+        self.assertEqual(scope.path_group("docs/guarded/rule.md", MAIN_TREES), "governed")
+
+    def test_without_the_display_the_files_at_the_root_belong_to_the_game(self):
+        for path, level in (("index.html", "tools"), ("README.md", "records"),
+                            ("app.js", "tools"), (".github/workflows/game.yml", "tools")):
+            self.assertEqual(scope.path_group(path, GAME_TREES), "governed", path)
+            self.assertEqual(scope.path_level(path, GAME_TREES), level, path)
 
 
 class PullRequestTests(unittest.TestCase):
@@ -178,48 +193,48 @@ class LevelTests(unittest.TestCase):
     def test_markdown_documents_are_records(self):
         for path in ("docs/TEAM.md", "docs/handover/small-hours.md", "README.md",
                      "docs/PUBLISHING.md", "docs/hub/requirements-and-evidence.md"):
-            self.assertEqual(scope.path_level(path, OWNERS), "records", path)
+            self.assertEqual(scope.path_level(path, MAIN_TREES), "records", path)
 
     def test_tools(self):
         for path in ("scripts/sync-dashboard.py", "templates/game-starter/README.md",
                      ".claude/agents/independent-reviewer.md", "tests/test_change_scope.py",
                      "CLAUDE.md", "AGENTS.md", ".gitignore", "docs/hub/capture.png",
                      "docs/games/small-hours/tasks.json"):
-            self.assertEqual(scope.path_level(path, OWNERS), "tools", path)
+            self.assertEqual(scope.path_level(path, MAIN_TREES), "tools", path)
 
     def test_agent_instruction_files_are_tools_at_every_depth(self):
         for path in ("docs/games/AGENTS.md", "docs/games/CLAUDE.md",
                      "docs/handover/notes/AGENTS.md", "docs/hub/CLAUDE.md"):
-            self.assertEqual(scope.path_level(path, OWNERS), "tools", path)
+            self.assertEqual(scope.path_level(path, MAIN_TREES), "tools", path)
         for path in ("docs/games/MY-AGENTS.md", "docs/games/CLAUDE.md.md"):
-            self.assertEqual(scope.path_level(path, OWNERS), "records", path)
+            self.assertEqual(scope.path_level(path, MAIN_TREES), "records", path)
 
     def test_publication(self):
         for path in ("development/demo/0.2.0/index.html", "design-studies/board/board.html",
                      "projects/demo/index.html", "data/source-manifest.json",
                      "data/hub-presentation.json", "index.html", "app.js", "styles.css",
                      "assets/hub/icons/bell.svg", "tests/hub/browser.mjs"):
-            self.assertEqual(scope.path_level(path, OWNERS), "publication", path)
+            self.assertEqual(scope.path_level(path, MAIN_TREES), "publication", path)
 
     def test_owner_reviewed(self):
         for path in (".github/CODEOWNERS", "data/releases.json", "docs/RELEASE-POLICY.md",
                      "tests/test_release_gate.py", "releases/demo/1.0.0/notes.md"):
-            self.assertEqual(scope.path_level(path, OWNERS), "owner-reviewed", path)
+            self.assertEqual(scope.path_level(path, MAIN_TREES), "owner-reviewed", path)
 
     def test_the_highest_level_of_any_path_is_the_review_level(self):
         records = [("M", "docs/TEAM.md")]
         tools = records + [("M", "scripts/sync-dashboard.py")]
         publication = tools + [("A", "development/demo/0.2.0/index.html")]
         owner_reviewed = publication + [("M", "docs/RELEASE-POLICY.md")]
-        self.assertEqual(scope.review_level(records, OWNERS), "records")
-        self.assertEqual(scope.review_level(tools, OWNERS), "tools")
-        self.assertEqual(scope.review_level(publication, OWNERS), "publication")
-        self.assertEqual(scope.review_level(owner_reviewed, OWNERS), "owner-reviewed")
+        self.assertEqual(scope.review_level(records, MAIN_TREES), "records")
+        self.assertEqual(scope.review_level(tools, MAIN_TREES), "tools")
+        self.assertEqual(scope.review_level(publication, MAIN_TREES), "publication")
+        self.assertEqual(scope.review_level(owner_reviewed, MAIN_TREES), "owner-reviewed")
         self.assertEqual(
-            scope.review_level(list(reversed(owner_reviewed)), OWNERS), "owner-reviewed")
+            scope.review_level(list(reversed(owner_reviewed)), MAIN_TREES), "owner-reviewed")
 
     def test_an_iteration_without_paths_has_no_level(self):
-        self.assertIsNone(scope.review_level([], OWNERS))
+        self.assertIsNone(scope.review_level([], MAIN_TREES))
         self.assertIsNone(reviewer_settings(None))
 
 
@@ -283,11 +298,26 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(check_ids([("M", "docs/TEAM.md")]), ALWAYS_SELECTED)
         self.assertEqual(check_ids([]), ALWAYS_SELECTED)
 
+    def test_a_branch_without_the_check_scripts_of_main_runs_the_checks_of_its_game(self):
+        for changes in ([], [("M", "js/play.js")], [("M", "tests/test_pack.py")],
+                        [("M", "index.html"), ("M", "README.md")]):
+            self.assertEqual(
+                check_ids(changes, trees=GAME_TREES), ["markdown-links", "game-checks"], changes)
+
+    def test_a_branch_runs_each_check_of_main_whose_script_it_holds(self):
+        # master 带有前两个脚本，没有 dashboard
+        trees = replace(GAME_TREES, check_scripts=frozenset(
+            (scope.RELEASE_GATE_TESTS, scope.VALIDATE_RELEASE_SCRIPT)))
+        self.assertEqual(
+            check_ids([("M", "docs/TEAM.md")], trees=trees),
+            ["release-gate-tests", "validate-release", "markdown-links"])
+
     def test_every_check_is_a_command_or_a_procedure(self):
         changes = [("M", "templates/game-starter/src/rules.js"), ("M", "scripts/new-game.sh"),
                    ("M", "scripts/sync-dashboard.py"), ("M", "app.js"), ("M", "docs/TEAM.md"),
                    ("A", "development/demo/0.2.0/index.html")]
-        checks = scope.select_checks(changes, ["development/demo/0.2.0/"], "origin/main", "bbbb")
+        checks = scope.select_checks(
+            changes, ["development/demo/0.2.0/"], "origin/main", "bbbb", MAIN_TREES)
         self.assertEqual(len(checks), 9)
         kinds = {}
         for check in checks:
@@ -318,7 +348,7 @@ class CheckTests(unittest.TestCase):
                    ("M", "templates/game-starter/src/rules.js"), ("M", "scripts/new-game.sh"),
                    ("M", "scripts/sync-dashboard.py"), ("M", "app.js")]
         checks = {check["id"]: check for check in scope.select_checks(
-            changes, [publication], "origin/main", "bbbb")}
+            changes, [publication], "origin/main", "bbbb", MAIN_TREES)}
         self.assertEqual(checks["markdown-links"]["paths"], [markdown])
         self.assertEqual(checks[f"publication:{publication}"]["paths"], [publication])
         for check in checks.values():
@@ -329,13 +359,13 @@ class CheckTests(unittest.TestCase):
 
     def test_validate_release_names_the_base(self):
         checks = {check["id"]: check for check in scope.select_checks(
-            [("M", "docs/TEAM.md")], [], "origin/master", "bbbb")}
+            [("M", "docs/TEAM.md")], [], "origin/master", "bbbb", MAIN_TREES)}
         self.assertEqual(checks["validate-release"]["command"],
                          "python3 scripts/validate-release.py --base-ref origin/master")
 
     def markdown_links(self, changes):
         checks = {check["id"]: check for check in scope.select_checks(
-            changes, [], "origin/main", "bbbb")}
+            changes, [], "origin/main", "bbbb", MAIN_TREES)}
         return checks["markdown-links"]
 
     def test_markdown_links_lists_the_added_and_modified_markdown_of_the_iteration(self):
@@ -361,7 +391,7 @@ class CheckTests(unittest.TestCase):
 
     def test_scaffold_and_export_names_a_new_folder_for_each_run(self):
         checks = {check["id"]: check for check in scope.select_checks(
-            [("M", "scripts/new-game.sh")], [], "origin/main", "0123456789abcdef0123")}
+            [("M", "scripts/new-game.sh")], [], "origin/main", "0123456789abcdef0123", MAIN_TREES)}
         command = checks["scaffold-and-export"]["command"]
         # 目录名在运行时由时刻与 process id 组成，clone 与 export 都写入这个目录
         self.assertTrue(command.startswith(
@@ -385,7 +415,7 @@ class CheckTests(unittest.TestCase):
 
     def test_hub_browser_command_carries_the_evidence_folder_and_the_browser_paths(self):
         checks = {check["id"]: check for check in scope.select_checks(
-            [("M", "app.js")], [], "origin/main", "0123456789abcdef0123")}
+            [("M", "app.js")], [], "origin/main", "0123456789abcdef0123", MAIN_TREES)}
         command = checks["hub-browser"]["command"]
         self.assertIn("HUB_EVIDENCE_DIR=.scratch/hub-evidence-0123456789ab-", command)
         self.assertIn(f"PLAYWRIGHT_MODULE={scope.PLAYWRIGHT_MODULE} ", command)
@@ -417,7 +447,7 @@ class CheckTests(unittest.TestCase):
         changes = [("M", "docs/TEAM.md"), ("A", "docs/hub/capture.png")]
         line_counts = {"docs/TEAM.md": (12, 3), "docs/hub/capture.png": (0, 0), "app.js": (9, 9)}
         result = scope.classify_iteration(
-            changes, line_counts, [], OWNERS,
+            changes, line_counts, [], MAIN_TREES,
             ITERATION_RANGE, PULL_REQUEST_RANGE, "origin/main", "bbbb")
         self.assertEqual(result["counts"], {"files": 2, "inserted_lines": 12, "deleted_lines": 3})
         self.assertEqual(result["level"], "tools")
@@ -522,6 +552,9 @@ class SyntheticRepositoryTests(unittest.TestCase):
         self.write("docs/TEAM.md", "team\n")
         self.write("docs/guarded/rule.md", "rule\n")
         self.write("data/source-manifest.json", "{}\n")
+        for path in ("tests/test_release_gate.py", "scripts/validate-release.py",
+                     "scripts/sync-dashboard.py"):
+            self.write(path, "CHECK = 1\n")
         self.main_commit = self.commit("Synthetic main fixture")
         self.git("checkout", "-b", "work")
 
@@ -603,7 +636,7 @@ class SyntheticRepositoryTests(unittest.TestCase):
              {"status": "A", "path": "index.html", "group": "routine-hub"},
              {"status": "A", "path": "scripts/gate.py", "group": "owner-reviewed"},
              {"status": "A", "path": "scripts/tool.py", "group": "governed"},
-             {"status": "A", "path": "scripts/validate-release.py", "group": "governed"}],
+             {"status": "M", "path": "scripts/validate-release.py", "group": "governed"}],
         )
         self.assertTrue(result["pull_request"]["governed"])
         self.assertEqual(
@@ -821,6 +854,84 @@ class SyntheticRepositoryTests(unittest.TestCase):
         )
         self.assertNotEqual(completed.returncode, 0)
         self.assertEqual(completed.stdout, "")
+
+    def start_game_branch(self):
+        # game branch 与 main 没有共同的 commit，带有游戏自己的 index.html 与 workflow，
+        # 没有 CODEOWNERS、dashboard 的数据文件和 main 的检查脚本
+        self.git("checkout", "--orphan", "the-game")
+        self.git("rm", "-r", "-f", ".")
+        self.write("README.md", "game\n")
+        self.write("index.html", "<p>game</p>\n")
+        self.write(".github/workflows/game.yml", "name: game\n")
+        self.write("scripts/pack.py", "PACK = 1\n")
+        self.commit("Synthetic game branch")
+        self.git("checkout", "-b", "fix/game")
+
+    def test_a_pull_request_to_a_game_branch_is_classified_without_the_files_of_main(self):
+        self.start_game_branch()
+        self.write("README.md", "game\nwith a line\n")
+        self.write("index.html", "<p>game, repaired</p>\n")
+        self.write(".github/workflows/game.yml", "name: game check\n")
+        self.write("scripts/pack.py", "PACK = 2\n")
+        self.commit("Synthetic repair of the game")
+
+        result = run_classifier(self.root, "--base", "the-game", "--head", "fix/game")
+        self.assertEqual(result["trees"], {"code_owners": [], "holds_display": False})
+        self.assertEqual(
+            result["pull_request"]["paths"],
+            [{"status": "M", "path": ".github/workflows/game.yml", "group": "governed"},
+             {"status": "M", "path": "README.md", "group": "governed"},
+             {"status": "M", "path": "index.html", "group": "governed"},
+             {"status": "M", "path": "scripts/pack.py", "group": "governed"}],
+        )
+        self.assertTrue(result["pull_request"]["governed"])
+        self.assertEqual(result["pull_request"]["owner_reviewed_paths"], [])
+        self.assertEqual(
+            [entry["level"] for entry in result["iteration"]["paths"]],
+            ["tools", "records", "tools", "tools"],
+        )
+        self.assertEqual(result["iteration"]["level"], "tools")
+        checks = {check["id"]: check for check in result["iteration"]["checks"]}
+        self.assertEqual(list(checks), ["markdown-links", "game-checks"])
+        self.assertEqual(checks["game-checks"]["kind"], "procedure")
+        self.assertEqual(
+            checks["game-checks"]["paths"],
+            [".github/workflows/game.yml", "README.md", "index.html", "scripts/pack.py"],
+        )
+
+    def test_a_codeowners_file_that_the_pull_request_adds_or_removes_is_read_from_its_tree(self):
+        self.start_game_branch()
+        self.write("docs/guarded/rule.md", "rule\n")
+        self.write(".github/CODEOWNERS", FIXTURE_CODE_OWNERS)
+        with_owners = self.commit("Synthetic CODEOWNERS on the game branch")
+        added = run_classifier(self.root, "--base", "the-game", "--head", "fix/game")
+        self.assertEqual(added["trees"]["code_owners"], ["head"])
+        self.assertEqual(
+            added["pull_request"]["owner_reviewed_paths"],
+            [".github/CODEOWNERS", "docs/guarded/rule.md"],
+        )
+
+        self.git("rm", ".github/CODEOWNERS")
+        self.write("docs/guarded/rule.md", "rule\nchanged\n")
+        self.commit("Synthetic removal of CODEOWNERS")
+        removed = run_classifier(self.root, "--base", with_owners, "--head", "fix/game")
+        self.assertEqual(removed["trees"]["code_owners"], ["base"])
+        self.assertEqual(
+            removed["pull_request"]["owner_reviewed_paths"],
+            [".github/CODEOWNERS", "docs/guarded/rule.md"],
+        )
+        self.assertEqual(removed["iteration"]["level"], "owner-reviewed")
+
+    def test_a_check_stays_selected_when_the_pull_request_deletes_its_script(self):
+        self.git("rm", "tests/test_release_gate.py", "scripts/validate-release.py",
+                 "scripts/sync-dashboard.py")
+        self.commit("Synthetic removal of the check scripts")
+        result = run_classifier(self.root, "--base", "main", "--head", "work")
+        self.assertEqual(result["trees"], {"code_owners": ["base", "head"], "holds_display": True})
+        self.assertEqual(
+            [check["id"] for check in result["iteration"]["checks"]],
+            ALWAYS_SELECTED + ["python-unit-tests"],
+        )
 
 
 if __name__ == "__main__":
