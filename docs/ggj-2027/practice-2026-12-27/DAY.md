@@ -33,6 +33,7 @@ Evidence class of everything here: automated demo QA, agents' texts and agent mo
 | The call to visitor 3 | after gate 4 | 2:29 | none | Clip and sentence ready; nobody stands in for the visitor, gate 1 reads "not tested" |
 | The look and the accepted words | after gate 4 | 2:28 to 2:32 | 3.7, the checks included | `2`, House lights, `544d7e2`; the list of the lead in `DESIGN.md`; no text holds the theme word or an accepted word in its three languages |
 | The cold play and the review, side by side | 5:45 to 6:20 | 2:32 to 2:41 | 9; the review alone 3 | "not ready", four findings; the cold play adds one to the second of them and one to the first |
+| The four repairs by the engineer who built the game | before 6:45 | 2:41 to 3:01 | 20 | `b6e6950` |
 
 The four repairs, chosen by the rule of the day: the slap lesson names closeness and reaches a player who never walks; the rock hangs in sight from the start of each shadow with the number of eggs it takes; shadow and ring lie under the texts; the quick check asks for a shadow passed on. The lead read the places of the last three in the code before the brief. The other findings stand in `yours-i-think/DESIGN.md`, "For the days after". The machine of the session restarted at about 02:42 UTC during the cold play. Every file was there afterwards; the `playtester` lost one log and played its two rounds again.
 
@@ -61,8 +62,13 @@ The findings of the round on `53415d3`, reported by the agent and untried by the
 | 01:38:13 | 1:32 | 18% | 31% | the change of lead, the full check |
 | 01:40:03 | 1:34 | 19% | 31% | the gate 4 message |
 | 02:30:57 | 2:25 | 26% | 32% | the second game, its design record, the reading of the other forms |
+| 02:54:14 | 2:49 | 44% | 35% | the cold play and the review; the repairs run |
+| 03:00:41 | 2:55 | 61% | 37% | the repairs run |
+| 03:07:39 | 3:02 | 72% | 39% | the four repairs; the second reading runs |
 
-The other weekly scope of the event read 14% at every reading. The readings hold the work of every other session.
+From 02:31 to 03:08 one engineer worked for 20 minutes, one agent played, and one reviewed. How much of the 46 points belongs to other sessions is unknown.
+
+The other weekly scope of the event read 14% up to 01:31 and 25% at 03:07. The readings hold the work of every other session.
 
 ## The gate at work
 
