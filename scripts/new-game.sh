@@ -39,6 +39,7 @@ Edit these by hand:
   $slug/package.json      "name": "$slug"
   $slug/index.html        <title>
   $slug/src/locales.js    the "title" text in en, ja and zh-Hans; "goalSolo" and "goalDuo", how a player wins, shown during every round and on the result screen;
+                          the "tagline", which the build for a session with people leaves out, so TAGLINE_RULES in tests/game.mjs names the lesson that says each of its rules;
                           and the texts that begin with "controls", each player's keys on the title screen. The page gives all of them to a screen reader
   $slug/DESIGN.md         the design record
   $slug/README.md         it describes the starter and its sample game; rewrite it for this game

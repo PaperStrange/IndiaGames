@@ -23,7 +23,6 @@ import {
   GOAL,
   goalCount,
   goalsOf,
-  LESSON_CONTROLS,
   LONGEST_ROUND_SECONDS,
   LOSING_BOT,
   OPENING_SECONDS,
@@ -33,8 +32,21 @@ import {
   readRound,
 } from './game.mjs';
 import { openStepped, takeOverTime, watch, watchAudio } from './page.mjs';
-import { CHECKED_MODE, createKeyHolder, directionKeys, playToEnd, startRound, stepToResult, stepUntilAllCanAct, stepUntilCanAct } from './play.mjs';
+import {
+  assertBuildIsCurrent,
+  CHECKED_MODE,
+  createKeyHolder,
+  directionKeys,
+  fillText,
+  lessonWords,
+  playToEnd,
+  startRound,
+  stepToResult,
+  stepUntilAllCanAct,
+  stepUntilCanAct,
+} from './play.mjs';
 
+assertBuildIsCurrent('dist');
 const root = fileURLToPath(new URL('..', import.meta.url));
 const server = await preview({ root, preview: { host: '127.0.0.1', port: 8201 } });
 const baseUrl = server.resolvedUrls.local[0];
@@ -341,15 +353,10 @@ async function checkLiftKeepsPause(page, { fingers }, heldFinger) {
   assert.equal(await sceneIsActive(page, 'pause'), true, 'a finger held into the pause leaves the round paused when it lifts');
 }
 
-const fillText = (text, values) => text.replace(/\{\{(\w+)\}\}/g, (match, name) => String(values[name]));
-
 // 玩家 index 此刻应该看到的教学：他还没有做到的第一项；全部做到或者出局之后没有文字，返回 null
 function expectedLesson(locale, input, playerCount, index, { isIn, learned }) {
   const lesson = LESSONS.find(({ id }) => !learned.includes(id));
-  if (!isIn || lesson === undefined) return null;
-  const texts = resources[locale].translation;
-  const controls = input === 'touch' ? LESSON_CONTROLS.touch : LESSON_CONTROLS.keys[playerCount][index];
-  return fillText(texts[lesson.textKey], { control: texts[controls[lesson.control]] });
+  return isIn && lesson !== undefined ? lessonWords(lesson, locale, input, playerCount, index) : null;
 }
 
 // 从现在起逐帧观察教学，直到这一局结束。window.lessonRecording 里每一项是一次变化之后的样子：

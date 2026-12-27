@@ -62,6 +62,11 @@ export const LESSON_CONTROLS = {
   touch: { steer: 'fingerSteer', dash: 'fingerDash' },
 };
 
+// session build 的标题画面不显示 tagline，所以 tagline 说出的每一条规则都要在一局进行的时候再说一次。
+// 每一项的 key 是英文 tagline 的一部分，全部 key 用空格连起来就是整个 tagline。
+// 值是说出同一条规则的那一项教学（LESSONS 里的 id）；由目标的那一行说出时写 'goal'，这一部分没有说出规则时写 null
+export const TAGLINE_RULES = { 'Gather the light.': 'gather', 'Dash through the dark.': 'smash' };
+
 // 代替每个玩家操作的 bot，按玩家编号排列。每个 bot 是 (round, index) => { x, y, act }，说明见 src/bots.js。
 // COLLECTING_BOT 让玩家得分，LOSING_BOT 让玩家出局
 export const BOTS = [collectMotes, huntShades];

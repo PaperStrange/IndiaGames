@@ -13,7 +13,20 @@ import { GAME_LOOK_ID } from '../src/looks/index.js';
 import { ACT_COOLDOWN_SECONDS, MARK_TEXTURES, PLAYER_TEXTURES, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
 import { FLOORS, LARGEST_REACH, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
-import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, playToEnd, stepToResult, stepUntilAllCanAct, visitEndings, visitRound, visitTitles } from './play.mjs';
+import {
+  assertBuildIsCurrent,
+  builtFileUrl,
+  CHECKED_KEYS,
+  CHECKED_MODE,
+  playToEnd,
+  stepToResult,
+  stepUntilAllCanAct,
+  visitEndings,
+  visitRound,
+  visitTitles,
+} from './play.mjs';
+
+assertBuildIsCurrent('dist');
 
 // 一局进行的时候，每隔这么多步量一次
 const STEPS_BETWEEN_MOMENTS = 90;
@@ -62,7 +75,11 @@ const installPixelReader = (page) =>
     window.readAreas = (areas) => {
       const { game } = window;
       const { gl } = game.renderer;
+      const readClock = () => (game.scene.isActive('play') ? window.describeRound().elapsedSeconds : null);
+      const drawnAt = readClock();
       game.step(game.loop.time, 0);
+      // 一局按 update 的次数计时的时候，比较的两个画面来自不同的时刻，量出的对比度没有意义
+      if (readClock() !== drawnAt) throw new Error('the round moves on in a step with a delta of 0: count its time with the delta of update');
       return areas.map(({ left, top, width, height }) => {
         const rowLength = width * 4;
         // WebGL 从最下面的一行开始数
