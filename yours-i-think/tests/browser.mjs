@@ -10,6 +10,7 @@ import { preview } from 'vite';
 import { LESSONS } from '../src/lessons.js';
 import { LOCALE_NAMES, LOCALES, resources } from '../src/locales.js';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
+import { secondsToRock } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
 import {
   ACT,
@@ -618,64 +619,54 @@ const startEffectRecording = (target, counter, milliseconds, playerIndex = 0) =>
 
 const finishEffectRecording = (target) => target.evaluate(() => window.effectRecording);
 
-// 等待玩家 playerIndex 身上出现动作被拒绝的标记，然后逐帧记录，直到标记消失；安装完成之后返回，用 finishRefusalRecording 取回记录。
-// 每一帧记下标记与玩家之间的距离、标记的缩放、玩家的 texture 与运行中的 tween 数
-const startRefusalRecording = (target, playerIndex) =>
-  target.evaluate(([index, act, frameLimit]) => {
-    window.refusalRecording = new Promise((resolve, reject) => {
-      const scene = window.game.scene.getScene('play');
-      const lastFrame = window.game.loop.frame + frameLimit;
-      const frames = [];
-      const step = () => {
-        const { x, y, texture, refusal } = window.describeRound().players[index];
-        if (refusal.shows) {
-          frames.push({
-            distance: Math.hypot(refusal.x - x, refusal.y - y),
-            markScale: refusal.scale,
-            playerTexture: texture,
-            tweens: scene.tweens.getTweens().length,
-          });
-        } else if (frames.length > 0) {
-          resolve(frames);
-          return;
-        }
-        if (window.game.loop.frame > lastFrame) {
-          reject(new Error(`a ${act} of player ${index + 1} during the cooldown shows an answer that ends within ${frameLimit} game frames (${frames.length} frames)`));
-          return;
-        }
-        requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-  }, [playerIndex, ACT, FRAME_LIMIT]);
+// 玩家 playerIndex 此刻的画面：动作被拒绝的标记是否显示，标记与玩家之间的距离、标记的缩放、玩家的 texture 与运行中的 tween 数
+const readRefusalFrame = (target, playerIndex) =>
+  target.evaluate((index) => {
+    const { x, y, texture, refusal } = window.describeRound().players[index];
+    return {
+      markShows: refusal.shows,
+      distance: Math.hypot(refusal.x - x, refusal.y - y),
+      markScale: refusal.scale,
+      playerTexture: texture,
+      tweens: window.game.scene.getScene('play').tweens.getTweens().length,
+    };
+  }, playerIndex);
 
-const finishRefusalRecording = (target) => target.evaluate(() => window.refusalRecording);
+// 石头落下会提前结束停顿。两次动作在离下一块石头至少这么多秒的时候开始，它们与标记在石头落下之前结束
+const REFUSAL_CLEAR_SECONDS = 1;
 
 // 标记与玩家在同一步里移动，两个位置之间最多相差这么多 world 像素
 const REFUSAL_LAG_WORLD_PIXELS = 1;
 
 // 玩家 playerIndex 用动作键连续动作两次：第二次在停顿的时候，它不增加动作次数，玩家显示停顿中的 texture 与被拒绝的标记，
-// 停顿结束之后恢复平时的 texture。返回标记显示期间的逐帧记录
+// 停顿结束之后恢复平时的 texture。返回标记显示期间的逐帧记录。
+// 时间由检查推进，每一步都画出来并且记录，所以每一台机器记录到同样的帧
 async function assertRefusedAct(page, key, playerIndex, label) {
   const textures = PLAYER_TEXTURES[playerIndex];
-  await waitForActReady(page, playerIndex);
-  const before = await readRound(page);
-  const actCount = before.players[playerIndex].actCount + 1;
-  await startRefusalRecording(page, playerIndex);
+  const readActCount = async () => (await readRound(page)).players[playerIndex].actCount;
+  const stepper = await takeOverTime(page, 1);
+  await stepUntilAllCanAct(stepper);
+  while (secondsToRock(await readRound(page), TUNING) < REFUSAL_CLEAR_SECONDS) await stepper.step();
+  const actCount = (await readActCount()) + 1;
   await page.keyboard.press(key);
-  await waitForActCount(page, actCount, playerIndex);
+  await stepper.step();
+  assert.equal(await readActCount(), actCount, `${label}: the first press starts a ${ACT}`);
+
   await page.keyboard.press(key);
-  const frames = await finishRefusalRecording(page);
-  assert.equal((await readRound(page)).players[playerIndex].actCount, actCount, `${label}: the second press does not ${ACT}`);
+  await stepper.step();
+  const frames = [];
+  for (let frame = await readRefusalFrame(page, playerIndex); frame.markShows; frame = await readRefusalFrame(page, playerIndex)) {
+    frames.push(frame);
+    assert.ok(frames.length < FRAME_LIMIT, `${label}: the mark of a refused ${ACT} ends within ${FRAME_LIMIT} game frames`);
+    await stepper.step();
+  }
+  assert.equal(await readActCount(), actCount, `${label}: the second press does not ${ACT}`);
   assert.ok(frames.some((frame) => frame.playerTexture === textures.cooling), `${label}: the player shows the cooldown`);
   assert.ok(frames.every((frame) => frame.distance < REFUSAL_LAG_WORLD_PIXELS), `${label}: the mark stays on the player`);
-  await waitForActReady(page, playerIndex);
-  await waitForGame(
-    page,
-    `${label}: the player shows ${textures.usual} after the cooldown`,
-    ([index, texture]) => window.describeRound().players[index].texture === texture,
-    [playerIndex, textures.usual],
-  );
+  await stepUntilAllCanAct(stepper);
+  const { playerTexture } = await readRefusalFrame(page, playerIndex);
+  assert.equal(playerTexture, textures.usual, `${label}: the player shows ${textures.usual} after the cooldown`);
+  await stepper.resume();
   return frames;
 }
 
