@@ -3,13 +3,16 @@
 Written by an agent, the second lead of the practice day ("Practice 5" in `docs/jam-readiness-2026-12-23/PLAN.md`), because its context reaches 300,000 of 400,000 tokens (`docs/ggj-2027/REHEARSAL-2.md`, "The change of lead", point 4). It takes the place of `no-bread-sorry/CHECKPOINT.md`, of which one section stays in force: "What the practice brief asks, beyond the files". Read that section in full.
 
 - **Game of the day:** "Yours, I Think", id and folder `yours-i-think`. "No Bread, Sorry" got the scripted "no" at gate 4 and is a record.
-- **Commit that the pair plays:** `b6e6950`, or the last commit with a repair of the second reading where the line "State of the last row" below names one. Commits after it change records only.
+- **Commit that the pair plays:** the game of `b6e6950` with the repair of one check named under "State of the last row"; that commit does not exist yet.
 - **Branch:** `checkpoint/practice-run-no-bread-sorry-2026-12-27` on the remote, for both games. In a new checkout: `git switch -c yours-i-think`, and push with `git push origin yours-i-think:checkpoint/practice-run-no-bread-sorry-2026-12-27`.
 - **Findings:** `no-bread-sorry/FINDINGS.md`, for the whole day; the next number stands below its last row (F-27 or later). **Record of the day:** `docs/ggj-2027/practice-2026-12-27/DAY.md`. **Clock:** hour 0:00 is 00:05:39 UTC.
 
 ## State of the last row
 
-The same reviewer reads the four repairs a second time since 03:07 UTC. The lead's full check has not run on `b6e6950`; it follows the reading.
+- The same reviewer read the four repairs: "ready", provided the full check passes. Its two leftovers belong into "For the days after" of `DESIGN.md`: the lesson of the slap no longer says "when the shadow is on you", and the falling last rock overlaps the lower edge of the goal line by up to about 20 px for under 0.5 s when the player stands at the upper edge (`src/scenes/play-scene.js:319`).
+- **The full check on `b6e6950` failed at 03:15 UTC.** One suite stopped: `tests/browser.mjs:670`, "player 1: the player shows the cooldown". The other suites passed. The game suite passed when it ran alone at 03:21. So no single full check has passed on this commit, and `b88f4ba` is the newest commit that has one.
+- What is known of the cause: the resting texture stands for 0.1 s, between the end of the swing (0.2 s) and the end of the rest (0.3 s), and the check looks for it only in the drawn frames in which the mark of the refusal is visible. In that run the machine was slow: the frame suite took 421 s, and 154 s at 02:28. That the slow machine is the cause is a likely reading and unproven.
+- **Before step 1:** `gameplay-engineer` makes this one check independent of the speed of the machine, in stepped time as the other suites do, without a looser demand: the player has to show the resting texture. Then the full check has to pass in one run. The commit of that repair is the commit for the pair. The package runs the full check again and would stop at the same place.
 
 ## The next three steps
 

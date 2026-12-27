@@ -34,6 +34,8 @@ Evidence class of everything here: automated demo QA, agents' texts and agent mo
 | The look and the accepted words | after gate 4 | 2:28 to 2:32 | 3.7, the checks included | `2`, House lights, `544d7e2`; the list of the lead in `DESIGN.md`; no text holds the theme word or an accepted word in its three languages |
 | The cold play and the review, side by side | 5:45 to 6:20 | 2:32 to 2:41 | 9; the review alone 3 | "not ready", four findings; the cold play adds one to the second of them and one to the first |
 | The four repairs by the engineer who built the game | before 6:45 | 2:41 to 3:01 | 20 | `b6e6950` |
+| The second reading by the same reviewer | before 6:45 | 3:01 to 3:03 | 1.2 | "ready", provided the full check passes |
+| The full check on `b6e6950` | 6:45 to 7:00 | 3:03 to 3:10 | 7.1 | Failed in one check of the game suite; the suite alone passed afterwards in 5.4 minutes |
 
 The four repairs, chosen by the rule of the day: the slap lesson names closeness and reaches a player who never walks; the rock hangs in sight from the start of each shadow with the number of eggs it takes; shadow and ring lie under the texts; the quick check asks for a shadow passed on. The lead read the places of the last three in the code before the brief. The other findings stand in `yours-i-think/DESIGN.md`, "For the days after". The machine of the session restarted at about 02:42 UTC during the cold play. Every file was there afterwards; the `playtester` lost one log and played its two rounds again.
 
