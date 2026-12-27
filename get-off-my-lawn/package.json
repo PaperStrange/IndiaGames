@@ -15,6 +15,7 @@
     "browser:frames": "node tests/frames-browser.mjs",
     "browser:session": "node tests/session-browser.mjs",
     "browser:look": "node tests/look-browser.mjs",
+    "browser:result": "node tests/result-browser.mjs",
     "browser:sound": "node tests/sound-browser.mjs",
     "check": "npm test && npm run build && npm run build:session && npm run test:browser",
     "check:quick": "npm test && npm run build && node tests/quick.mjs",

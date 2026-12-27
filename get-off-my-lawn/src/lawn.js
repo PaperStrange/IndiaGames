@@ -21,6 +21,21 @@ export const keepOnLawn = ({ x, y }) => ({
   y: clamp(y, top + SIGN_MARGIN, top + rows * cellSize - SIGN_MARGIN),
 });
 
+// 一局结束时的草坪与站在上面的两个园丁，缩小成一幅图，中心在 x 与 y。lawn 是 rules.js 的 roundResult 里的 lawn，
+// poses[index] 是玩家 index 的 texture
+export function addLawnPicture(scene, { owner, gardeners }, { x, y, scale, poses }) {
+  const centreX = left + (columns * cellSize) / 2;
+  const centreY = top + (rows * cellSize) / 2;
+  const cells = owner.map((player, cell) => {
+    const place = placeOf(cell);
+    return scene.make.image({ x: place.x - centreX, y: place.y - centreY, key: LAWN_TEXTURE, frame: cellFrame({ owner: player }), origin: 0, add: false });
+  });
+  const figures = gardeners.map((gardener, index) =>
+    scene.make.image({ x: gardener.x - centreX, y: gardener.y - centreY, key: poses[index], add: false }),
+  );
+  return scene.add.container(x, y, [...cells, ...figures]).setScale(scale);
+}
+
 // 在背景之后、其他图形之前调用。返回 { show, freshen, signs }：show(round) 画出这一刻的草坪；
 // freshen(cells) 让这些格子明亮 FRESH_SECONDS 秒；signs 是一个 Map，从洞的 id 到它中央的标记
 export function addLawn(scene, round) {

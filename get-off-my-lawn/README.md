@@ -42,6 +42,7 @@ node tests/measure-rounds.mjs      # 1000 rounds of two bots, without a browser
 | `src/events.js`, `src/feel.js`, `src/sounds.js` | What happens, how it looks in motion and with reduced motion, and how it sounds for each player |
 | `src/looks/` | The three looks. `gardener.js` draws the two gardeners, one tall and one wide, and `lawn-cells.js` the two patterns of the lawn |
 | `tests/game.mjs` | What every browser check knows about this game |
+| `tests/result-browser.mjs` | The check that the result screen shows the lawn and both gardeners as the round ended, apart from every text |
 | `tests/clip-turns.mjs` | The keys of both players for a clip by `scripts/capture-play.mjs` |
 
 The other files come from `templates/game-starter`, and its `README.md` explains them.

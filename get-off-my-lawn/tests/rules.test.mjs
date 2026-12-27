@@ -169,6 +169,7 @@ test('a round lasts 75 seconds, and its result names the leader or a draw', () =
   const draw = roundResult(round, 'timeUp');
   assert.equal(draw.leader, null);
   assert.deepEqual(draw.players[0], { score: 140, share: 50, rips: 0, tosses: 0, wonCells: 0 });
+  assert.deepEqual(draw.lawn, { owner: round.owner, gardeners: [{ x: 480, y: 380 }, { x: 800, y: 380 }] });
   assert.equal(roundResult({ ...round, ...lawnOf((column) => (column < 10 ? 0 : 1)) }, 'timeUp').leader, 1);
 });
 

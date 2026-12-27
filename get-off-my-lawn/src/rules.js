@@ -277,6 +277,7 @@ export function roundResult(round, reason) {
     mode: round.mode,
     players: round.players.map(({ rips, tosses, wonCells }, index) => ({ score: counts[index], share: shares[index], rips, tosses, wonCells })),
     leader: leaderOf(round),
+    lawn: { owner: round.owner, gardeners: round.players.map(({ x, y }) => ({ x, y })) },
   };
 }
 
