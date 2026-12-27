@@ -22,6 +22,23 @@ Evidence class of everything here: automated demo QA, agents' texts and agent mo
 | Scaffold, installation, full check | in the next row | 0:44 to 0:46 | 2.5 | The scaffold passes |
 | Names, `DESIGN.md` | in the next row | 0:46 to 0:49 | 3 | `7e7ddcc` |
 | The round for two by `gameplay-engineer`; beside it the head of `WAVES.md` and the repair of pitch 3 (9 minutes) | 0:55 to 3:00 | 0:50 to 1:26 | 36, of these about 13 on failed checks | `53415d3`, a full round in plain shapes |
+| The change of lead | 8:00 | 1:26 to 1:29 | 2.5 | The new lead has the day |
+| The lead's full check of the first playable, installation included | in the row before | 1:29 to 1:33 | 3.7 | Passed on `59ad1da`, whose game is that of `53415d3` |
+| The clip | in the next row | 1:33 | 0.3 | Ten seconds; title, sentence and theme absent from the list of texts |
+| **Gate 4, first build:** the message with its question | 3:00 | 1:33, message at 01:39:00 UTC | 10 until the answer | `message-gate-4.md`; the round by a `playtester`, start to restart, twice |
+| Scaffold of the second game, names, quick check | after the no | 1:43 to 1:44 | 0.6 | `d1758ec` |
+
+## The ten minutes before the "no"
+
+The lead acted as one who does not know the answer, by step 4 of `/jam-kickoff` (`SKILL.md:113`).
+
+| What was started | Minutes | After the "no" |
+|---|---|---|
+| Both looks read side by side: Slant and House lights pass | 0.7 | Useless; the second game needs a new reading |
+| `art-director`: the look direction for Slant, 73 lines in `no-bread-sorry/DESIGN.md` | 1.7 | Useless |
+| `playtester`: the round of gate 4 | 4.5 | Four findings on a game that is turned down. Two of them went into the brief of the second game: texts over figures, and numbers over the heads that cover each other |
+
+The findings of the round on `53415d3`, reported by the agent and untried by the lead: the number over a whistle reads "12/12" while no bird flies; figures walk under the goal line; numbers cover each other; one player alone starts the next round from the result.
 
 ## Usage
 
@@ -33,6 +50,8 @@ Evidence class of everything here: automated demo QA, agents' texts and agent mo
 | 00:38:07 | 0:32 | 7% | 29% | row d and the second change |
 | 00:54:43 | 0:49 | 9% | 30% | the measurement, the scaffold, `DESIGN.md` |
 | 01:31:10 | 1:26 | 14% | 30% | the round for two, the repair of pitch 3 |
+| 01:38:13 | 1:32 | 18% | 31% | the change of lead, the full check |
+| 01:40:03 | 1:34 | 19% | 31% | the gate 4 message |
 
 The other weekly scope of the event read 14% at every reading. The readings hold the work of every other session.
 
@@ -49,6 +68,7 @@ What the owner would have been shown at 00:39:28 stands in `message-pitches.md` 
 | Answer of the owner | When | What had been started | What it changed |
 |---|---|---|---|
 | `Pick 2, next 3` | 00:47:28 | Nothing: the pitch in first place had no named change to measure | The game of the day is "No Bread, Sorry". A designer repairs "Yours, I Think" while the first game is built |
+| `Gate 4: no` | 01:49:00 | The look direction for Slant, both looks read, the clip, the round by the `playtester` | "Yours, I Think" is built in a folder of its own on the same remote branch; the wave is left out |
 
 ## The change of lead
 
