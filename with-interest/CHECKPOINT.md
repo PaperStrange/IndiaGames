@@ -72,6 +72,7 @@ The plan in force is `docs/jam-readiness-2026-12-23/PLAN.md` on `main`, with the
 | `plan/gate-in-use-2026-12-26` | `8d9a8e9` | The gate for a pitch on measured conditions, the owner sees every pitch, the exit tests of Q6 and Q20, the reason why Q5 has no run. Pull request #101, merged on 26 December 2026 as `35f824a`. |
 | `research/drill-lessons-2026-12-26` | `217f55a` | The lessons of the pitch drill: what each design card changed, card G-36, the reading of the pitch sheet for one person and for a group, the results of Q6 and the times of Q20. Pull request #103, merged on 26 December 2026 as `54b8478`. |
 | `plan/practice-day-lessons-2026-12-26` | `4d16992` | The findings of the practice day "Bless You!" in the routines, the roles, `SWARM.md` and the playbook, the packages Practice 3 to Practice 6 in the plan, one place for the commands of a package. Pull request #107, merged on 26 December 2026 as `ac5909e`. |
+| `plan/practice-5-lessons-2026-12-27` | `ec9ba45` | Four repairs from the review of pull request #111: the scope classifier and `/pr-review` for a pull request to a game branch, the line that sets `TMPDIR`, the state of the notebook game's check. No pull request yet: it opens when the findings of Practice 5 for the routines are in the branch, and it is on `main` by 31 December, 20:00 UTC. |
 | `design/depth-measurements-2026-12-23` | `abd5ea8` | The scripts and results behind A-32 and A-33. It stays out of `main`. |
 | `fix/starter-two-player-defects-2026-12-22` | `d28c9df` | Repairs of the starter's round for two, by the starter workshop. Pull request #63, merged on 22 December 2026. |
 | `plan/starter-readiness-2026-12-22` | `605edde` | The starter for a jam day with two people at one device: the quick check, the events, the lessons, the one file with its log, the full check. Pull request #66, merged on 22 December 2026, as are #68 (the engine built from its source files) and #69 (the looks Slant and House lights). |
@@ -83,7 +84,7 @@ The plan in force is `docs/jam-readiness-2026-12-23/PLAN.md` on `main`, with the
 | `memorable-moments-game` | `a41c0b1` | Small Hours with every kept card, version 0.4.0. |
 | `vivid-2.5d-photo-game` | `e23ca57` | Keeper's Frame with every kept card, version 0.4.0. KF-48 is repaired in part; KF-49 waits on a fluent reader. |
 | `the-thirteenth-bell` | `9e87e12` | The Thirteenth Bell with every kept card, version 0.5.0. |
-| `toms_notebook` | `359699a` | Tom's Notebook, version 0.3.1, public since 23 December (pull requests #78 and #81). |
+| `toms_notebook` | `020634b` | Tom's Notebook, version 0.3.1, public since 23 December (pull requests #78 and #81). Its check asks for that version since pull request #111 of 27 December. |
 
 ## Done, with the check that shows it
 
