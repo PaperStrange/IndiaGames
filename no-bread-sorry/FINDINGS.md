@@ -13,7 +13,7 @@ The numbers are those of `bless-you/FINDINGS.md` on branch `checkpoint/practice-
 | F-1 | holds in use | No stop value was named, `WAVES.md` says so, and no launch waited |
 | F-2 | holds in use | The figures stand under the names of their fields; see F-8 below for the question itself |
 | F-3 | holds in use | A page of 100 at 00:25 held no usage event, and the page before it held one |
-| F-4 | open | The stand-in `LICENSE` is committed with the scaffold; the package comes later |
+| F-4 | holds in use | The package accepted the stand-in `LICENSE`, and the day has a row and minutes for the package |
 | F-5 | holds in use | Line 28 names the week that counts |
 | F-6 | holds in use | Saved after each row on `checkpoint/kickoff-extinction-2026-12-27`; the block runs as printed |
 | F-7 | returned | The scaffold kept to the 2.3 to 4 minutes of the files. The built game took 3.2 at 02:25, and 5.6 to 7.1 on four processors in the four runs from 03:03 on |
@@ -39,10 +39,10 @@ The numbers are those of `bless-you/FINDINGS.md` on branch `checkpoint/practice-
 | F-27 | holds in use | The rule names the build for both cases, and it chose files 1 and 2 |
 | F-28 | holds in use | The block made three files in 13 seconds and file 1 in under 10; each opened from its file address with no error and no request |
 | F-29 | holds in use | The goal line stands in the round and on the result of the session build |
-| F-30 | open | |
+| F-30 | holds in use | The table of sentences for an owner who has not decided or played, and for a rehearsal, filled the statement. Both spoken answers and the credits have no such sentence yet |
 | F-31 | holds in use | Four repairs, chosen by the rule |
 | F-32 | holds in use | "M11 no gap between two frames above 50 ms during a round" |
-| F-33 | open | |
+| F-33 | holds in use | Each of the named moments has its line on the sheet; the new gaps stand in F-33 of this day |
 | F-34 | open | The titles and counters of the pitches were read against limit 5; the words of a cold player come later |
 | F-35 | holds in use | The review ran at its hour and found four things, all repaired |
 | F-36 | holds in use | `src/steps.js` turns every frame rate into steps of 1/60 s |

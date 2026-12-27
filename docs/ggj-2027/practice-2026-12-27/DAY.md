@@ -245,7 +245,7 @@ Made from `17c4d85`, the commit of file 1, in a checkout of its own under `.scra
 
 ## Whether the new starter held
 
-- **The goal line in the session build:** it stands in the round from the first frame and on the result. Both cold players of file 2 named what wins from that line alone.
+- **The goal line in the session build:** it stands in the round from the first frame and on the result. The agent that played both seats of file 2 cold named what wins from that line alone.
 - **The sample for two:** file 3 opens with two players chosen; Space and Enter start a round for both.
 - **The time of the full check:** 2.5 minutes for the scaffold with its installation, 3.2 for the built game at 02:25, and 5.6 to 7.1 in the four runs from 03:03 on. The files say 2.3 to 4.
 - **The checks:** two of the four runs from 03:03 on stopped at checks of the starter's game suite that wait in real time between two actions (F-27, F-29). With both repaired, two runs and the run inside the package passed one after the other. The two repairs took 35 minutes at hour 5 to 6, after the last repair that the plan allows.
