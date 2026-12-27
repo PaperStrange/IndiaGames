@@ -16,7 +16,7 @@ Branch `design/looks-large-screen-2026-12-23`, pull request #80:
 
 Run on the package branch, with the starter of `main`: the full `npm run check` with House lights and with Slant as `GAME_LOOK_ID` (57 unit tests, layout, browser, session, look and sound checks), whole rounds with the seeds 1, 2 and 3, and the two checks of `main`. `GAME_LOOK_ID` is `plain` in the branch.
 
-The measurements stand on the checkout `.scratch/looks-stage/` (never pushed): the starter of `plan/starter-demo-build-2026-12-23` at `59a14ef` with the two look files of `dad7a4d`, and `tests/look-browser.mjs` changed there to read `large` in three languages. `values/` holds the outputs:
+The measurements stand on the branch `checkpoint/look-studio-state-2026-12-27` at `1e86ae4`, for measuring only and never merged (checkout `.scratch/looks-stage/`): the starter of `plan/starter-demo-build-2026-12-23` at `59a14ef` with the two look files of `dad7a4d`, and `tests/look-browser.mjs` changed there to read `large` in three languages. `values/` holds the outputs:
 
 - `look-*.out`: the three looks in the usual size and three languages, and in `large` in English;
 - `after-*.out`: Slant and House lights in both sizes and three languages, exit 0 at 0, 5% and 10%;
