@@ -79,6 +79,16 @@ The row of card A-30 is the owner's pick from twelve moving samples that the loo
 | 22 December 2026 | Look families 2 blocks, 3 low-poly 3D, 4 anime cel shading, 5 painted washes, 7 neon line on black, 8 flat poster colour, 9 shadow silhouette, 11 two-ink print, 13 soft pastel, 15 type as the picture | Left | The same two sentences | A-20 |
 | 22 December 2026 | Five of twelve looks for the jam game: 2 One unbroken line, 3 Lamp behind glass, 7 Slant, 8 House lights, 9 Cut house | Picked | "I would like to pick 2,3,7,8,9 from twelve jam look provided by the subsession named indiaGames look studio." | A-30 |
 
+## Samples the owner tried
+
+A sample is a page that the team made for one question, before any work in a game. Evidence class of every row: Owner's direction.
+
+| Date | Sample | How the owner tried it | The owner's answer | The owner's words | Card |
+|---|---|---|---|---|---|
+| 24 December 2026 | "Print and Furrow" of Tom's Notebook: one drawn line in two views, flat as in version 0.3.1 and as a groove in a leaf of paper that takes light. The question: in which of the two views would you draw a second line? | On a phone, one look of about ten minutes | "F: No second line in either" | "Well I want to state a little more concise on the 3D expression I am looking for: referred to the screen recording video, I' d like to inspire you with the vivid interaction with a 3D notebook, just acting like interact book with a real people's hand. Thats much more funny than write in a flat notebook and keep waiting for the ink appearance" | A-36, A-38 |
+| 24 December 2026 | The same | The same | | "This the sample is bored for me and hard to understand the reason why it is chosen" | A-37 |
+| 24 December 2026 | The same | The same | | "The hand on a book is just a metaphor, a real hand is not a must-have thing while you could simulate the feeling by using 3D modeling and animation" | A-36 |
+
 ## Play list
 
 Compiled by `game-master` on 20 December 2026 for the owner's weekly play: jam-made games in the three genres the owner knows well, each playable in a browser with no download. The owner plays them and writes three sentences per game in the table "Play notes" below. They are on the list to be played. Recreating any of them is forbidden; what the team may take from them is a structure, through a card.
