@@ -22,7 +22,8 @@ export async function watch(page, name) {
 // 通过 CDP 观察 page 的 AudioContext，在 page.goto 之前调用。
 // audio.state 是浏览器报告的状态，audio.nodeCount 是到现在为止创建的 AudioNode 数量，
 // audio.oscillatorCount 是其中的 OscillatorNode 数量：src/sounds.js 里每一个有音高的音至少创建一个，噪声不创建。
-// evaluate 执行 expression 时没有用户手势；Playwright 自己的 evaluate 与 waitForFunction 会被浏览器算作手势
+// evaluate 执行 expression 时没有用户手势；Playwright 自己的 evaluate 与 waitForFunction 会被浏览器算作手势。
+// countOscillators 执行 expression，返回它创建的 OscillatorNode 数量
 export async function watchAudio(context, page) {
   const devtools = await context.newCDPSession(page);
   const audio = { state: null, nodeCount: 0, oscillatorCount: 0 };
@@ -42,7 +43,18 @@ export async function watchAudio(context, page) {
     assert.equal(exceptionDetails, undefined, `${expression}: ${exceptionDetails?.exception?.description}`);
     return result.value;
   };
-  return { audio, evaluate };
+  // expression 自己创建的 OscillatorNode 数量。页面在 expression 的前后各调用一次 markOscillators，这两个事件与 WebAudio 的事件
+  // 按发生的次序到达；expression 在一次 task 里执行完，音乐在别的 task 里创建的不会算进来
+  const oscillatorMarks = [];
+  devtools.on('Runtime.bindingCalled', ({ name }) => name === 'markOscillators' && oscillatorMarks.push(audio.oscillatorCount));
+  const countOscillators = async (expression) => {
+    await devtools.send('Runtime.addBinding', { name: 'markOscillators' });
+    oscillatorMarks.length = 0;
+    await evaluate(`markOscillators(''); ${expression}; markOscillators('');`);
+    const [before, after] = oscillatorMarks;
+    return after - before;
+  };
+  return { audio, evaluate, countOscillators };
 }
 
 // 浏览器的 accessibility tree，屏幕阅读器读的就是它。返回 { pictures, texts }：
