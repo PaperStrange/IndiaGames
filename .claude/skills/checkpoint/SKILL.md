@@ -11,7 +11,7 @@ The owner's standing instruction: when remaining usage is low, stop new work at 
 
 ## The note of the day
 
-On a jam day or a rehearsal the lead writes the section "Now" at the top of `CHECKPOINT.md` in the folder of the game after every finished row, commits it and pushes it. Until the game has a folder, the file stands in `.scratch/kickoff-<theme>/` and is saved with the commands of "Saved after each row" in `/jam-kickoff`. "Now" holds the present state alone: each version replaces the one before it, which git keeps, and the dated sections of a restart record below it stay as they are. The file is public. It has ten fields, always in this order, and a field without content reads "none":
+On a jam day or a rehearsal the lead writes the section "Now" at the top of `CHECKPOINT.md` in the folder of the game after every finished row and after every answer of the owner, commits it and pushes it. Until the game has a folder, the file stands in `.scratch/kickoff-<theme>/` and is saved with the commands of "Saved after each row" in `/jam-kickoff`. "Now" holds the present state alone: each version replaces the one before it, which git keeps, and the dated sections of a restart record below it stay as they are. The file is public. It has ten fields, always in this order, and a field without content reads "none":
 
 1. the commit that the pair, or a visitor, would play now;
 2. the last commit that passed the full check;
