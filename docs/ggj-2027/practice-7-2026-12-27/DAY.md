@@ -32,6 +32,7 @@ The threshold of this session is 367,000 of 400,000 tokens. `get_session` renews
 | 12:34 | 2:29 | The second game is being built, its `DESIGN.md` is in | 352,215 |
 | 13:18 | 3:13 | The second game is reported; the summary follows | 360,082 |
 | 13:27 | 3:22 | The full check has passed, before the second message of gate 4 | 151,076 |
+| 13:34 | 3:29 | The yes at gate 4 | 193,931 |
 
 ## 3. A fresh reader, three times
 
@@ -71,6 +72,7 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 | Second game, first playable | | 58 | 12:20 to 13:18 |
 | Second `DESIGN.md`, beside the engineer | | 13.5 | 12:20 to 12:33 |
 | Full check of the second game, passed | 7 | 9.1 | 13:18 to 13:27 |
+| The second gate 4, from the message to the yes | 15 | 6 | 13:28 to 13:34 |
 
 | Before the launch of | UTC | 5-hour window | `seven_day` | Second weekly field |
 |---|---|---|---|---|
