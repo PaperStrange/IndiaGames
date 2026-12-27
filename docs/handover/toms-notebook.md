@@ -1,5 +1,9 @@
 # Continue Tom’s Notebook: The Margin Garden
 
+## The check of the branch · December 27, 2026
+
+The game is unchanged: development 0.3.1 is current. `.github/workflows/notebook-game.yml` on `toms_notebook` names version 0.3.1 in its two version lines since pull request #111, merge commit `020634b`, and its check `standalone-game` passes on that commit with the export step. The next version of the game needs its number in the same two lines. The file lies outside `game/`, so the change needs the owner's word.
+
 ## Two drawing journeys for TN-12 · December 26, 2026
 
 The game is unchanged: development 0.3.1 is current. [What makes a player draw a second line](../competitor-learning-2026-12-24/README.md) records the journeys on Line Rider and Draw a Stickman. Evidence class: sources, page reports and page code read by agents, plus inference; no person played.

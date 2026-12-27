@@ -1,13 +1,32 @@
 ---
 name: checkpoint
-description: Write a restart checkpoint and update the handover so another session can continue without this conversation. Use when the owner says usage or allowance is low, asks to stop, pause or hand over, or at the end of a working session with unfinished work.
+description: Write a restart checkpoint and update the handover so another session can continue without this conversation. Use when the owner says usage or allowance is low, asks to stop, pause or hand over, or at the end of a working session with unfinished work. Its section "The note of the day" is also used on a jam day or a rehearsal, after every finished row and every answer of the owner, while the work goes on.
 ---
 
 # Checkpoint
 
-The owner's standing instruction: when remaining usage is low, stop new work at a safe boundary and leave a restart record. Once this skill is invoked, no new work starts.
+The owner's standing instruction: when remaining usage is low, stop new work at a safe boundary and leave a restart record. Once this skill is invoked for a stop, a pause or a handover, no new work starts. The note of the day is written between two rows, and the work goes on.
 
 `AGENTS.md` and `CLAUDE.md` govern every step.
+
+## The note of the day
+
+On a jam day or a rehearsal the lead writes the section "Now" at the top of `CHECKPOINT.md` in the folder of the game after every finished row and after every answer of the owner, commits it and pushes it. Until the game has a folder, the file stands in `.scratch/kickoff-<theme>/` and is saved with the commands of "Saved after each row" in `/jam-kickoff`. "Now" holds the present state alone: each version replaces the one before it, which git keeps, and the dated sections of a restart record below it stay as they are. The file is public. It has ten fields, always in this order, and a field without content reads "none":
+
+1. the commit that the pair, or a visitor, would play now;
+2. the last commit that passed the full check;
+3. the commit of each numbered file that the owner has;
+4. the owner's answers of the day, word for word, each with its hour on the clock of the day. Names of people, contact details and everything on the owner's site stay out, with "[left out]" in their place. The clock times of the site stand in the git-ignored file `.scratch/site-hours.md` alone, and field 10 names that file;
+5. the game id, the folder, the local and the remote branch of the game, and the same for the pitch ranked next;
+6. what runs now: each agent with its id, its files and the end of its clock limit, and each message to yourself with its id; and each agent that has reported and may be resumed, with its id, such as the designer of the pitches and the engineer of the build;
+7. what may start while an answer is awaited;
+8. what happens when the check that runs now fails;
+9. the next three steps, each with its commands and the routine or the row of the plan that describes it, and the file and the next number for the findings of the day;
+10. the files outside git, each with the command that makes it again or the place of its second copy.
+
+After an automatic summary you read this note, the rows of the plan that are left and the routine of the present row again. You compare the head of the branch on the remote with fields 1, 2 and 9, and go on in the same chat with the first of the next steps. A session that takes over does the same. At the end of the day the steps below make a dated section from it.
+
+## The restart record
 
 1. **Reach a safe boundary.** Finish the edit in hand, or restore the file to its earlier state by editing it by hand, so that every touched branch builds and its quick checks pass. Stop each server, watcher and background agent you started. A long suite that cannot finish in the time left is recorded as unchecked.
 2. **Preserve.** Commit coherent work on the branch it belongs to, push normally, and confirm the remote commit. Force-pushing, resetting, stashing and deleting are forbidden. Changes that belong to someone else, or whose purpose is unclear, stay as they are and are listed in the checkpoint. A cloud session can lose its machine, and everything outside git is lost with it. Commit a script that found a defect. For a package, commit its filled sheet with the source commit and the lines of `SHA256SUMS`, commit its build manifest, and give the owner both zips for the laptop. "Jam submission package" in `.claude/agents/release-integrator.md` gives the path of both records and the four fields that keep the word "owner", because the repository is public.
@@ -25,7 +44,7 @@ The owner's standing instruction: when remaining usage is low, stop new work at 
    - decisions waiting for the owner, and work reserved for humans (play sessions, listening, fluent review, devices, approval);
    - everything the owner paused, which stays paused.
 
-   **Every command names its commit by the id and runs with the scripts of that commit.** `git show <commit>:<path>` reads a routine as it stood that day, while `origin/main` and `HEAD` name whatever is newest on the day of the recovery. The line with `TMPDIR` stands before every command that starts a browser (`CLAUDE.md`, "Running things here"). Run each command of the note that ends within a minute once, from the folder where its reader stands, before you commit the note.
+   **Every command names its commit by the id and runs with the scripts of that commit.** `git show <commit>:<path>` reads a routine as it stood that day, while `origin/main` and `HEAD` name whatever is newest on the day of the recovery. The line with `TMPDIR` stands before every command that runs npm or starts a browser (`CLAUDE.md`, "Running things here"). Run each command of the note that ends within a minute once, from the folder where its reader stands, before you commit the note.
 
    **A package is made again by one block of commands.** It stands under "The same package again" in the game's filled sheet, a copy of `docs/ggj-2027/sheets/submission.md` with the branch, the source commit and the names of this package filled in: `git show origin/<branch>:<slug>/SUBMISSION.md`. The note points there and holds no block of its own. `scripts/package-submission.sh` packs `HEAD`, so the block works in a checkout of the source commit, and that checkout holds neither the note nor the hashes. The note therefore carries what the reader needs beside the block:
 
