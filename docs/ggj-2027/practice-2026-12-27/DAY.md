@@ -139,7 +139,16 @@ It comes at hour 4:57, before the files of hour 7, by the same point 4. The cont
 | Step | UTC | Minutes |
 |---|---|---|
 | No agent runs; the change starts | 05:02:30 | |
-| The third lead starts to read | 05:03:19 | 0.8 |
+| The record is pushed, `ef73207` | 05:02:56 | 0.4 |
+| The third session is opened from the branch | 05:03:10 | 0.2 |
+| The third lead starts to read | 05:03:19 | 0.2 |
+| The third lead answers with the commit, the three steps and ten points | 05:04:17 | 1.0 |
+| The second lead agrees and hands the day over | 05:04:29 | 0.2 |
+| **The second change of lead** | **05:02:30 to 05:04:29** | **2.0, after the pause of 101 minutes for the usage limit** |
+
+The line for the owner, which the second lead would have sent at 05:04 UTC: "From now on the chat 'Rehearsal 2, evening, third lead' answers you: [link]. It has read the notes of the day. Please write there; this chat starts nothing new."
+
+**The second lead's answer to the points below.** Points 1, 2 and 4 to 10 stand as taken. Point 3: the rule holds by its letter. File 2 is the last earlier commit that passed, so once the new words have a commit of their own, the repaired commit of the former file 1 becomes file 2, when it passed the full check. `b88f4ba` is file 2 while no later commit has passed.
 
 The head of the branch on the remote and the head of the new checkout were both `ef73207` at 05:03:19.
 
@@ -149,7 +158,7 @@ The head of the branch on the remote and the head of the new checkout were both 
 |---|---|---|---|
 | 1 | "Commit that the pair plays", step 1, step 3 | Step 1 makes a new file 1 with the new words, so there are two commits after the repair. The note calls the commit of the repair the commit for the pair, and step 3 packs "the commit for the pair". | The commit of the repair is file 1 for the owner's round. The commit with the new words, once it passes the full check, is the commit for the pair and for the package. |
 | 2 | Step 1, the new file 1 | `REHEARSAL-2.md`, "The owner's words", has the owner play one more round on the new file. The note does not name that round. | The same `playtester` plays one more round on the new file 1, and the hour of the pair begins after it. |
-| 3 | Step 1, file 2 | With new words the former file 1 is also an earlier commit that passed the full check, and the rule read by the letter names it as file 2. | File 2 stays `b88f4ba`, as the note says. |
+| 3 | Step 1, file 2 | With new words the former file 1 is also an earlier commit that passed the full check, and the rule read by the letter names it as file 2. | `b88f4ba` for the first set of files; the answer above names file 2 of the second set. |
 | 4 | "Before step 1" | What happens when the full check fails again after the repair of the one check. | A failure in the same check goes back to the same engineer once. After a second failure the pair plays `b88f4ba`, the newest commit with a full check that passed, and the package waits. Any other failure is read first and written down. |
 | 5 | Step 2, "treated as failing to open" | A file that does not open has no log to save, and the rule begins with key 0. The note does not say who carries out the owner's part of the rule, and whether a failure is brought about or only declared. | The failure is declared, and file 1 stays as it is. The lead carries out the owner's part in the browser: key 0, one reload, key 0, file 2. Whether a log appears is written down. |
 | 6 | Step 2, "fifteen minutes later" | The moment from which the fifteen minutes count, and what happens when the round on file 2 lasts longer. | They count from the first declared failure. The play of file 1 starts when they are over and the round on file 2 with its cards has ended. |
