@@ -45,10 +45,11 @@ const STEPS_PER_READING = 12;
 const lookIds = process.argv.length > 2 ? process.argv.slice(2) : LOOKS.map(({ id }) => id);
 const signTextures = [...SIGN_TEXTURES, ...PLAYER_TEXTURES.map(({ usual }) => usual)];
 
-// 让游戏前进 steps 步，然后读出一个 scene 里停着的全部文字与图标，返回 { width, height, items }：width 与 height 是 world 的尺寸。
-// 每一项是 { name, corners, fontSize }，corners 是按顺序排列的四个角，倾斜的文字的角也倾斜，fontSize 是文字的字号（world 像素），图标的是 null。
+// 让游戏前进 steps 步，然后读出一个 scene，返回 { width, height, items, texts }：width 与 height 是 world 的尺寸。
 // 前进之后这个 scene 已经结束时返回 null。
-// 场地上的图形与得分这样的文字从别的文字下面经过，所以不在里面
+//   items  停着的全部文字与图标，每一项是 { name, corners }，corners 是按顺序排列的四个角，倾斜的文字的角也倾斜。
+//          场地上的图形与得分这样的文字从别的文字下面经过，所以不在里面
+//   texts  全部文字，得分这样的文字也在里面，每一项是 { name, fontSize }，fontSize 是字号（world 像素）
 const stepAndReadLayout = (page, sceneKey, steps) =>
   page.evaluate(
     ([key, stepCount, textures, smallestAlpha]) => {
@@ -59,35 +60,36 @@ const stepAndReadLayout = (page, sceneKey, steps) =>
       const passing = key === 'play' ? window.describeEffects().effects.map(({ object }) => object) : [];
       const moving = new Set([...players, ...marks.map(({ object }) => object), ...others, ...passing]);
       const isText = ({ type }) => type === 'Text';
-      const isStill = (object) =>
+      const isShown = (object) =>
         object.visible &&
         object.alpha >= smallestAlpha &&
-        !moving.has(object) &&
         (isText(object) ? object.text.trim() !== '' : object.type === 'Image' && textures.includes(object.texture.key));
-      const items = scenes
-        .getScene(key)
-        .children.list.filter(isStill)
+      const nameOf = (object) => (isText(object) ? object.text.replaceAll('\n', ' / ') : object.texture.key);
+      const shown = scenes.getScene(key).children.list.filter(isShown);
+      const items = shown
+        .filter((object) => !moving.has(object))
         .map((object) => ({
-          name: isText(object) ? object.text.replaceAll('\n', ' / ') : object.texture.key,
+          name: nameOf(object),
           corners: [object.getTopLeft(), object.getTopRight(), object.getBottomRight(), object.getBottomLeft()].map(({ x, y }) => ({ x, y })),
-          fontSize: isText(object) ? parseFloat(object.style.fontSize) * object.scaleY : null,
         }));
-      return { width: canvas.width, height: canvas.height, items };
+      const texts = shown.filter(isText).map((object) => ({ name: nameOf(object), fontSize: parseFloat(object.style.fontSize) * object.scaleY }));
+      return { width: canvas.width, height: canvas.height, items, texts };
     },
     [sceneKey, steps, signTextures, SMALLEST_ALPHA],
   );
 
 // 一个画面的全部问题，每一项是 { pair, depth, words }：pair 相同的问题是同样两段内容的同一个问题，数字的变化不算作不同，
 // depth 是重叠、越过边缘或者字号不足的像素，words 是写出来的那一句话
-function findProblems({ width, height, items }) {
+function findProblems({ width, height, items, texts }) {
   const problems = [];
   const add = (names, depth, words) => problems.push({ pair: names.join(' and ').replaceAll(/\d+/g, '0'), depth, words });
   const phoneScale = Math.min(PHONE_VIEWPORT.width / width, PHONE_VIEWPORT.height / height);
-  for (const [index, { name, corners, fontSize }] of items.entries()) {
+  for (const { name, fontSize } of texts) {
     const cssPixels = fontSize * phoneScale;
-    if (fontSize !== null && cssPixels < FLOORS.textCssPixels) {
-      add([name, 'its size'], FLOORS.textCssPixels - cssPixels, `"${name}" is ${cssPixels.toFixed(1)} CSS px on a phone of ${PHONE_NAME}, below ${FLOORS.textCssPixels}`);
-    }
+    const missing = FLOORS.textCssPixels - cssPixels;
+    if (missing > 0) add([name, 'its size'], missing, `"${name}" is ${cssPixels.toFixed(1)} CSS px on a phone of ${PHONE_NAME}, below ${FLOORS.textCssPixels}`);
+  }
+  for (const [index, { name, corners }] of items.entries()) {
     const past = Math.max(...corners.flatMap(({ x, y }) => [-x, -y, x - width, y - height]));
     if (past >= SMALLEST_OVERLAP_PIXELS) add([name, 'the edge'], past, `"${name}" reaches ${Math.ceil(past)} px past the edge of the screen`);
     for (const other of items.slice(index + 1)) {
