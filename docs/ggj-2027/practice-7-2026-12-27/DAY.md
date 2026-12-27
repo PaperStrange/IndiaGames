@@ -35,6 +35,7 @@ The threshold of this session is 367,000 of 400,000 tokens. `get_session` renews
 | 13:34 | 3:29 | The yes at gate 4 | 193,931 |
 | 14:23 | 4:18 | The repair of House lights is reported | 237,091 |
 | 14:59 | 4:54 | The full check has passed on House lights | 275,155 |
+| 15:50 | 5:45 | The cold play and the review start | 284,425 |
 
 ## 3. A fresh reader, three times
 
@@ -97,6 +98,8 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 | Second engineer, second `DESIGN.md` | 12:20 | 31% (12:05) | 56% | 36% |
 | Fresh reader 2, the cold reader, the owner's second round | 13:28 | 50% (13:17) | 59% | 36% |
 | Look direction, repair of House lights | 13:49 | 52% (13:34) | 59% | 36% |
+| End of the first window | 14:59 | 58% | 60% | 36% |
+| The cold play, the review | 15:51 | 6% (new window since 15:00) | 61% | 36% |
 
 ## 6. The ten findings that would cost the most
 
