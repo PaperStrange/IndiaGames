@@ -11,7 +11,7 @@ import { TUNING } from '../tuning.js';
 const WAIT_DOT_COUNT = 3;
 const WAIT_DOT_SPACING = 44;
 // 草坪的图的中心的高度与大小。靠近边缘的园丁高出草坪大约 20 个 world 像素，图的上下为他们留出空间
-const LAWN_PICTURE = { heightFraction: 0.378, scale: 0.5 };
+const LAWN_PICTURE = { heightFraction: 0.381, scale: 0.48 };
 
 // 结算画面，最上面是游戏的名称。result 由 play scene 传入，形状见 rules.js 的 roundResult，再加上每个玩家的输入方式 inputs：
 // { reason, mode, players: [{ score, share, rips, tosses, wonCells }], leader, lawn: { owner, gardeners }, inputs }
@@ -34,7 +34,7 @@ export class OverScene extends Phaser.Scene {
     const addLine = (heightFraction, content, size, role) =>
       addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5);
     addGameName(this, width / 2, height * 0.062, 36);
-    addLine(0.15, t(result.reason), 42, 'title');
+    addLine(0.158, t(result.reason), 42, 'title');
     // 每个玩家一行成绩，玩家的标记在这一行的左边
     result.players.forEach((player, index) => {
       const lineText = addLine(0.598 + index * 0.078, t('resultPlayer', { number: index + 1, ...player }), 30);
