@@ -1,0 +1,4 @@
+2026-12-27T10:30:52.547Z ends {"lungeEvery":1.1,"driftTime":0.6,"shoveCd":1.4,"holderSpeed":180} Gfar
+N2 Gfar: by 15 s  97.4% of 1000, any 100.0%, robs  15.8, shoves  22.9, cork flies  16.9, middle first   4.4 s
+Q6 act: mean  57.6 s, worst  65.4 s ( 87.2%), longest run of rest 1.63 s
+Q6 7.5 a second: mean  69.0 s, worst  69.6 s ( 92.8%), longest run of rest 3.63 s

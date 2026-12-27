@@ -1,0 +1,1 @@
+q5rest {"speed":260,"reach":80,"radius":100,"rim":140,"close":1.4,"pause":1.2,"tumble":0.9,"slow":0.4,"thrown":150,"moment":8,"seed":0,"bothPress":"left first","act":"far"}

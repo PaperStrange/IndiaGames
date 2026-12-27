@@ -1,0 +1,11 @@
+2026-12-27T10:31:04.596Z e2 {} Gfar
+E1 longest 0.00 s, draws 0 of 0
+after 0 rounds: lead lost 0, turned 0, same thief every time 0, first four thefts 0, free cork every time 0, first four free corks 0
+after 100 rounds: lead lost 39, turned 39, same thief every time 2, first four thefts 1, free cork every time 0, first four free corks 4
+after 200 rounds: lead lost 75, turned 75, same thief every time 3, first four thefts 3, free cork every time 0, first four free corks 9
+after 300 rounds: lead lost 120, turned 120, same thief every time 6, first four thefts 8, free cork every time 0, first four free corks 12
+after 400 rounds: lead lost 163, turned 163, same thief every time 7, first four thefts 10, free cork every time 1, first four free corks 16
+after 500 rounds: lead lost 198, turned 198, same thief every time 7, first four thefts 13, free cork every time 1, first four free corks 18
+after 600 rounds: lead lost 235, turned 235, same thief every time 10, first four thefts 15, free cork every time 1, first four free corks 25
+after 700 rounds: lead lost 282, turned 282, same thief every time 10, first four thefts 18, free cork every time 1, first four free corks 33
+after 800 rounds: lead lost 323, turned 323, same thief every time 12, first four thefts 21, free cork every time 1, first four free corks 40

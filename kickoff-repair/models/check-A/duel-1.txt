@@ -1,0 +1,9 @@
+2026-12-27T10:21:48.527Z duel {} G
+row against column, won : lost, 200 rounds
+D        D  46.0 :  48.5 | G  45.5 :  50.0 | Gfight  57.5 :  34.5 | Gcalm  41.5 :  57.0 | Gchain  47.0 :  47.5 | Gnear  48.0 :  48.0 | Gfar  42.0 :  54.5 | Gcamp  61.0 :  36.5 | Gdash  57.0 :  34.5 | Gaccept  40.0 :  58.0
+G        G  46.5 :  51.5 | Gfight  58.0 :  32.0 | Gcalm  44.0 :  51.0 | Gchain  53.5 :  37.0 | Gnear  49.0 :  49.0 | Gfar  40.0 :  54.5 | Gcamp  60.0 :  28.0 | Gdash  60.0 :  29.0 | Gaccept  44.5 :  52.5
+Gfight   Gfight  41.0 :  45.0 | Gnear  30.0 :  63.5
+Gcalm    Gfight  67.0 :  28.5 | Gcalm  51.5 :  48.0 | Gchain  49.5 :  41.0 | Gnear  53.5 :  45.5 | Gfar  44.5 :  52.0 | Gcamp  55.5 :  32.0 | Gdash  65.0 :  29.0
+Gchain   Gfight  48.0 :  42.0 | Gchain  51.0 :  42.5 | Gnear  46.5 :  49.0 | Gfar  40.0 :  53.5 | Gdash  49.5 :  39.5
+Gnear    Gnear  47.0 :  50.5
+Gfar     Gfight  64.0 :  25.0 | Gnear  53.0 :  41.0 | Gfar  50.5 :  42.5

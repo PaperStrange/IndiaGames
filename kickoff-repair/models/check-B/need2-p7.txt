@@ -1,0 +1,2 @@
+2026-12-27T10:30:34.159Z search act.fear=3 act.jab=1 act.hop=150 atPress=1 evenSwap=1 rattle=1.5 startDrops=1 drops=6 piece3=7 Act {"need":3,"hop":150,"late":3,"guard":0,"fear":3,"jab":1,"early":0,"aim":60,"lag":18}
+need 2                     40.0 : 58.0

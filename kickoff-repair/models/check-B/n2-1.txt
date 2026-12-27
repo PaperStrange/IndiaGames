@@ -1,0 +1,5 @@
+2026-12-27T10:23:34.647Z n2  Act {"need":3,"hop":0,"late":3,"guard":0,"fear":0,"jab":0,"early":0,"aim":60,"lag":18}
+N2 six pieces by 15 s 100%, times a round 11.7, middle first 3.87 s, all hits 16.1
+Q7 third drop to hit: 10% 1.20, middle 1.23, 90% 1.45 s
+growth: one drop 1.17 s, whole with rattle 6.25 s
+Q6 Act rest: mean 7.6 s, worst 12.8 s

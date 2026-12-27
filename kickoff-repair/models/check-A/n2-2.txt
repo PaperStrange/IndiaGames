@@ -1,0 +1,4 @@
+2026-12-27T10:23:45.568Z n2 {} D,G,Gfar,Gcalm,Gfarcalm,Gaccept
+N2 D: by 15 s  88.8% of 1000, any 100.0%, robs  10.6, shoves  20.9, cork flies   9.9, middle first   5.5 s
+N2 G: by 15 s  81.9% of 1000, any 100.0%, robs   9.4, shoves  23.1, cork flies  11.7, middle first   6.2 s
+N2 Gfar: by 15 s  80.4% of 1000, any  99.9%, robs   8.6, shoves  27.9, cork flies  12.7, middle first   7.8 s

@@ -1,0 +1,3 @@
+2026-12-27T10:23:45.490Z duel {} G
+row against column, won : lost, 200 rounds
+D        D  59.0 :  40.0 | G  33.0 :  66.5 | Gfight  42.0 :  54.5 | Gcalm  58.5 :  41.0 | Gchain  68.0 :  25.5 | Gnear  46.5 :  53.0 | Gfar  34.0 :  61.5 | Gcamp  51.5 :  43.5 | Gdash  40.0 :  57.5 | Gfarcalm  55.5 :  42.5 | Gfarcamp  36.5 :  60.0 | Gaccept  89.5 :  10.5

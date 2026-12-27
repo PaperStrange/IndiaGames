@@ -1,0 +1,5 @@
+2026-12-27T10:24:58.159Z n2 act.fear=1 act.jab=1 act.hop=150 Act {"need":3,"hop":150,"late":3,"guard":0,"fear":1,"jab":1,"early":0,"aim":60,"lag":18}
+N2 six pieces by 15 s 95.5%, times a round 9.4, middle first 4.23 s, all hits 35.5
+Q7 third drop to hit: 10% 1.20, middle 1.30, 90% 1.58 s
+growth: one drop 0.82 s, whole with rattle 4.13 s
+Q6 Act rest: mean 30.1 s, worst 41.6 s

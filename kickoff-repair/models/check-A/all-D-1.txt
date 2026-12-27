@@ -1,0 +1,6 @@
+2026-12-27T10:23:45.537Z all {} D
+Act = D
+act : act        59.0 :  40.0
+act : never     100.0 :   0.0   act : answer 100.0 :   0.0
+never : never     0.0 :   0.0   answer : answer   0.0 :   0.0
+behind (lag 1000000000) : act  21.5 :  78.5  act : behind  80.5 :  19.0  : never 100.0 :   0.0  never :   0.0 : 100.0  : answer  93.5 :   6.5  : behind  54.5 :  44.5

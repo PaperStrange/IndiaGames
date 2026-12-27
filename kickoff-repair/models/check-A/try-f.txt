@@ -1,0 +1,4 @@
+2026-12-27T10:26:28.888Z n2 {"shoveCd":1.4,"holdLimit":8,"holderSpeed":195} D,G,Gfar
+N2 D: by 15 s  95.3% of 300, any 100.0%, robs  11.7, shoves  18.3, cork flies   9.6, middle first   4.7 s
+N2 G: by 15 s  88.3% of 300, any 100.0%, robs  11.4, shoves  18.5, cork flies  12.3, middle first   6.5 s
+N2 Gfar: by 15 s  84.0% of 300, any 100.0%, robs  10.2, shoves  22.5, cork flies  11.2, middle first   6.8 s

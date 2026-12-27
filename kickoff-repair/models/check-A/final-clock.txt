@@ -1,0 +1,3 @@
+2026-12-27T10:30:05.194Z clock {"lungeEvery":1.1,"driftTime":0.6,"shoveCd":1.4,"holderSpeed":180} Gfar
+clock 6 : act  a   0.0 : 100.0  b  49.0 :  50.0 rounds with an added press 0 of 200
+clock 1.1 : act  a  29.0 :  71.0  b  48.0 :  51.0 rounds with an added press 3 of 200

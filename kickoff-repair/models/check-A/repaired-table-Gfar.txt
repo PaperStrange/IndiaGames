@@ -1,0 +1,5 @@
+2026-12-27T10:27:39.572Z table {"lungeEvery":1.1,"driftTime":0.6,"shoveCd":1.1,"holderSpeed":195} Gfar
+Act = Gfar
+act : act        47.5 :  51.0
+act : never     100.0 :   0.0   act : answer 100.0 :   0.0
+never : never     0.0 :   0.0   answer : answer   0.0 :   0.0

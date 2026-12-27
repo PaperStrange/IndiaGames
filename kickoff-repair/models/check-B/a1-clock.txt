@@ -1,0 +1,12 @@
+2026-12-27T10:26:12.141Z clock act.fear=3 act.jab=1 act.hop=150 Act {"need":3,"hop":150,"late":3,"guard":0,"fear":3,"jab":1,"early":0,"aim":60,"lag":18}
+N2 six pieces by 15 s 93%, times a round 8.2, middle first 5.10 s, all hits 32.2
+Q7 third drop to hit: 10% 1.20, middle 1.33, 90% 1.67 s
+growth: one drop 0.92 s, whole with rattle 4.52 s
+Q6 Act rest: mean 29.3 s, worst 40.8 s
+clock 0.4 : Act  a 5.0 : 93.0  b 36.5 : 58.5  b changes 111 rounds; row b against Wait 100.0 : 0.0, behind 66.5 : 24.5
+clock 0.7 : Act  a 2.5 : 97.5  b 36.5 : 58.5  b changes 111 rounds; row b against Wait 100.0 : 0.0, behind 66.5 : 24.5
+clock 0.8 : Act  a 5.0 : 93.0  b 36.5 : 58.5  b changes 111 rounds; row b against Wait 100.0 : 0.0, behind 66.5 : 24.5
+clock 1 : Act  a 4.0 : 95.5  b 39.5 : 57.0  b changes 109 rounds; row b against Wait 100.0 : 0.0, behind 70.5 : 27.0
+clock 1.2 : Act  a 2.5 : 97.5  b 38.5 : 58.0  b changes 105 rounds; row b against Wait 100.0 : 0.0, behind 72.5 : 25.5
+clock 0.92 : Act  a 4.0 : 95.5  b 39.0 : 56.5  b changes 105 rounds; row b against Wait 100.0 : 0.0, behind 65.5 : 31.5
+clock 4.52 : Act  a 2.0 : 98.0  b 46.5 : 47.0  b changes 15 rounds; row b against Wait 100.0 : 0.0, behind 80.0 : 17.0
