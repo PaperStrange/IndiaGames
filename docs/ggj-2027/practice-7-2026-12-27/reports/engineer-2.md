@@ -45,6 +45,21 @@ With holes of 1.4 seconds, rules and bots gave the same course as the game maste
 
 `node scripts/capture-play.mjs clip get-off-my-lawn get-off-my-lawn/dist <clip.mp4> --from 3 --seconds 10 --player get-off-my-lawn/tests/clip-turns.mjs`. With these keys both players end their lessons early: in two of two clips from second 1 no lesson stood on the screen at any moment of the clip, and so in both clips from second 6. The lists of texts hold "OFF!" and wins of eight cells or more. The bots play in real time, so every clip is another round: check the list of texts of the clip that is used.
 
+## House lights, 13:48 to 14:25 UTC
+
+The owner picked House lights. Its texts are bold, and a line that is wider than its side of the screen gets a smaller size. Four changes, one commit each:
+
+| Commit | Change | Measured |
+|---|---|---|
+| `11a4c12` | The English lesson reads "go where colours meet" | The smallest text at 844 x 390 is 15.2 CSS pixels in each language; limit 14 |
+| `48aa1ab` | The result screen shows the lawn as it ended, half as large, with both gardeners where they stood: the winner with raised arms, the other one tumbled. The other texts of the result moved closer together, "Time!" has 42 pixels and the name of the game 36 | `tests/result-browser.mjs`: the cells equal those of the round, and no text touches the lawn or a gardener, in three looks and three languages |
+| `05a9d14` | The rim of an even hole is broken into dashes of 20 pixels | `tests/lawn.test.mjs`: 50% of an even rim is drawn, 100% with a colour ahead |
+| `2b9c692` | The marks of the lawn are navy in House lights; `ember` and `moss` are gone | 3.20 and 3.60 to 1 on their cells, by the art director's calculation |
+
+Passed on `2b9c692`: `check:quick` (63 unit tests), `check:layout`, `check:look` in full form for plain, slant and house-lights, `result-browser`, `browser`, `frames-browser`, `build:session` with `session-browser`. `browser:result` is part of `npm run check` from now on.
+
+No check of a look measures the size of a text. `check:look` measures contrast, `check:layout` measures overlaps and the edges of the screen, and `tests/browser.mjs` measures the size, in the look of the game alone. A size limit of 14 CSS pixels at 844 x 390 in `check:layout`, which reads every look and language, would show such a line before the owner picks a look. This belongs in the starter.
+
 ## Choices where the rule leaves room
 
 - The key works while a player stumbles, as the pitch says; the figure then shows the stumble.
