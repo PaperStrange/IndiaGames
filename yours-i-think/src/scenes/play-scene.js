@@ -8,7 +8,6 @@ import {
   LAST_ROCK_SCALE,
   PLAYER_FIGURE,
   PLAYER_LOOKS,
-  ROCK_RADIUS,
   SIZES,
 } from '../art.js';
 import {
@@ -41,9 +40,9 @@ const HUDS = [
 const HUD_CENTRE_Y = 33;
 const GOAL_CENTRE_Y = 94;
 
-// 石头落下的时候从旁边的上方进来：离玩家的横向与纵向距离。它停在 HUD 的文字下面
-const ROCK_APPROACH = { x: 170, y: 150 };
-const HUD_BOTTOM_Y = 112;
+// 石头悬在目标那一行的下面，这是它的上边缘。落下的时候它画在玩家的上面
+const HANGING_ROCK_TOP = 132;
+const FALLING_ROCK_DEPTH = 1;
 
 // 头上的图形离玩家的中心多高；压扁的图形与坑在脚下多低
 const HEAD_OFFSET = 44;
@@ -97,6 +96,8 @@ export class PlayScene extends Phaser.Scene {
   // 按从下到上的顺序创建场地上其余的图形
   createField() {
     const { players } = this.state;
+    this.rock = this.addHidden('rock');
+    this.rockText = addText(this, 0, 0, '', SIZES.smallestText, 'loss').setOrigin(0.5).setVisible(false);
     this.flats = players.map((player, index) => this.addHidden(FLAT_TEXTURES[index]));
     const { width, height, centre } = PLAYER_FIGURE;
     this.playerSprites = players.map(({ x, y }, index) =>
@@ -110,7 +111,6 @@ export class PlayScene extends Phaser.Scene {
     this.swings = players.map(() => this.addHidden('swing'));
     // refusalMarks[index] 在玩家 index 的按下没有作用时显示片刻
     this.refusalMarks = players.map(({ x, y }) => this.add.image(x, y, 'refused').setVisible(false));
-    this.rock = this.addHidden('rock');
     this.sparks = addSparks(this);
     // flatUntilSeconds[index] 之前，玩家 index 被压扁的样子留在地上
     this.flatUntilSeconds = players.map(() => -Infinity);
@@ -293,30 +293,31 @@ export class PlayScene extends Phaser.Scene {
     this.flats[index].setVisible(elapsedSeconds < this.flatUntilSeconds[index]);
   }
 
-  // 影子跟着它下面的玩家，时钟的圆在 6 秒里缩小到玩家身上；石头在最后一刻从旁边的上方落下
+  // 影子跟着它下面的玩家，时钟的圆在 6 秒里缩小到玩家身上；石头悬在这个玩家的上方，在最后一刻落下
   drawShadow() {
     const { shadowOwner, isRockWarned, rockIndex } = this.state;
     const hasShadow = shadowOwner !== null;
-    this.shadow.setVisible(hasShadow);
-    this.shadowClock.setVisible(hasShadow);
-    const secondsLeft = secondsToRock(this.state, TUNING);
-    const isFalling = hasShadow && secondsLeft < TUNING.show.rockFallSeconds;
-    this.rock.setVisible(isFalling);
+    for (const object of [this.shadow, this.shadowClock, this.rock, this.rockText]) object.setVisible(hasShadow);
     if (!hasShadow) return;
 
+    const secondsLeft = secondsToRock(this.state, TUNING);
     const { x, y } = this.state.players[shadowOwner];
     const suffix = isRockWarned ? '-warn' : '';
     const share = secondsLeft / TUNING.rock.gapSeconds;
     this.shadow.setTexture(`shadow${suffix}`).setPosition(x, y);
     this.shadowClock.setTexture(`shadow-clock${suffix}`).setPosition(x, y).setScale(CLOCK_END_SCALE + (1 - CLOCK_END_SCALE) * share);
-    if (!isFalling) return;
-    const scale = isLastRock(rockIndex, TUNING) ? LAST_ROCK_SCALE : 1;
-    const fallShare = secondsLeft / TUNING.show.rockFallSeconds;
-    const side = x < TUNING.view.width / 2 ? 1 : -1;
-    const highestY = HUD_BOTTOM_Y + (ROCK_RADIUS + 4) * scale;
-    this.rock
-      .setScale(scale)
-      .setPosition(x + side * ROCK_APPROACH.x * fallShare, Math.max(highestY, y - ROCK_APPROACH.y * fallShare));
+    const isLast = isLastRock(rockIndex, TUNING);
+    const scale = isLast ? LAST_ROCK_SCALE : 1;
+    // 从 0 到 1，石头从悬着的位置落到玩家身上
+    const fallShare = Math.max(0, 1 - secondsLeft / TUNING.show.rockFallSeconds);
+    this.rock.setTexture(`rock${suffix}`).setScale(scale);
+    this.rockText.setText(`-${isLast ? TUNING.rock.lastEggs : TUNING.rock.eggs}`).setScale(scale);
+    const halfSize = this.rock.displayWidth / 2;
+    const hangingY = HANGING_ROCK_TOP + halfSize;
+    const rockX = Phaser.Math.Clamp(x, halfSize, TUNING.view.width - halfSize);
+    for (const object of [this.rock, this.rockText]) {
+      object.setPosition(rockX, hangingY + (y - hangingY) * fallShare).setDepth(fallShare > 0 ? FALLING_ROCK_DEPTH : 0);
+    }
   }
 
   drawHud() {

@@ -700,7 +700,9 @@ const startEggRecording = (target) =>
       });
       scoresBefore = scores;
       const { list } = window.game.scene.getScene('play').children;
-      const texts = list.filter((object) => object.type === 'Text' && object.visible);
+      // 石头上的数字跟着石头落到玩家身上，tests/field-browser.mjs 检查它落下之前的位置
+      const passing = window.listPassing();
+      const texts = list.filter((object) => object.type === 'Text' && object.visible && !passing.includes(object));
       const isDrawnAbove = (upper, lower) => upper.depth > lower.depth || (upper.depth === lower.depth && list.indexOf(upper) > list.indexOf(lower));
       for (const figure of window.listFigures().players) {
         const box = figure.getBounds();

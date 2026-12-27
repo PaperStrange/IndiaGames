@@ -47,6 +47,7 @@ export const THING_TEXTURES = [
   'shadow-warn',
   'shadow-clock-warn',
   'rock',
+  'rock-warn',
   'player-flat',
   'player-two-flat',
   'shell',
@@ -142,6 +143,12 @@ function describeEffects() {
   };
 }
 
+// listPassing() 返回此刻从停着的文字旁边经过的 Phaser 对象：全部效果，以及石头上的数字
+function listPassing() {
+  const { rockText } = window.game.scene.getScene('play');
+  return [...window.describeEffects().effects.map(({ object }) => object), ...(rockText.visible ? [rockText] : [])];
+}
+
 // performAct(index) 让玩家 index 动作一次，与 gamepad 的动作按钮调用 play scene 的同一个函数
 function performAct(index) {
   window.game.scene.getScene('play').slap(index);
@@ -170,7 +177,7 @@ function listFigures() {
   };
 }
 
-const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, learnLesson, endRound, listFigures];
+const PAGE_FUNCTIONS = [describeRound, describeEffects, listPassing, performAct, learnLesson, endRound, listFigures];
 
 // 在 page.goto 之前调用
 export const installGameReader = (page) =>

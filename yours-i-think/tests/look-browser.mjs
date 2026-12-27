@@ -113,7 +113,7 @@ const installPixelReader = (page) =>
       const objects = window.game.scene.getScene('play').children.list.filter(({ visible }) => visible);
       const { players, marks, others } = window.listFigures();
       const figures = [...players, ...marks.map(({ object }) => object), ...others].filter((object) => object !== null);
-      const passing = window.describeEffects().effects.map(({ object }) => object);
+      const passing = window.listPassing();
       const touch = (first, second) => meet(first.getBounds(), second.getBounds());
       const isUnderLetters = (figure, text) => {
         const { left, top, right, bottom } = text.getBounds();
@@ -121,11 +121,14 @@ const installPixelReader = (page) =>
         const { centerX, centerY } = figure.getBounds();
         return centerX > left + padding.left && centerX < right - padding.right && centerY > top + padding.top && centerY < bottom - padding.bottom;
       };
+      // depth 相同时，children.list 里靠后的对象画在上面。悬着的石头上的数字被玩家挡住的时候不读它
+      const isDrawnLater = (figure, text) => figure.depth === text.depth && objects.indexOf(figure) > objects.indexOf(text);
       const listUnder = (text) =>
         figures.filter((figure) => touch(figure, text)).map((figure) => ({ texture: figure.texture.key, isUnderLetters: isUnderLetters(figure, text) }));
       return passing
         .filter((object) => object.type === 'Text' && object.alpha >= smallestAlpha)
         .filter((text) => !objects.some((object) => object.depth > text.depth && touch(object, text)))
+        .filter((text) => !figures.some((figure) => isDrawnLater(figure, text) && touch(figure, text)))
         .map((text) => ({ text, under: listUnder(text) }));
     };
   }, [LARGEST_REACH, SMALLEST_ALPHA]);
@@ -138,7 +141,7 @@ const readTexts = (page, sceneKey, onlyPassing) =>
     ([key, smallestAlpha, leavesOutStill]) => {
       const scene = window.game.scene.getScene(key);
       const { players, marks, others } = key === 'play' ? window.listFigures() : { players: [], marks: [], others: [] };
-      const passing = key === 'play' ? window.describeEffects().effects.map(({ object }) => object) : [];
+      const passing = key === 'play' ? window.listPassing() : [];
       const isStill = (object) =>
         object.type === 'Text' && object.visible && object.alpha >= smallestAlpha && object.text.trim() !== '' && !passing.includes(object);
       const stillTexts = leavesOutStill ? [] : scene.children.list.filter(isStill);

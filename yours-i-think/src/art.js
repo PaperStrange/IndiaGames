@@ -44,7 +44,7 @@ const CLOCK_RING_WIDTH = 18;
 const SHADOW_FILL_ALPHA = 0.22;
 // 最后一块石头与它的坑画得更大
 export const LAST_ROCK_SCALE = 1.7;
-export const ROCK_RADIUS = 38;
+const ROCK_RADIUS = 38;
 
 const FONT_FAMILY = "system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif";
 const BUTTON_PADDING = { x: 28, y: 18 };
@@ -146,6 +146,19 @@ function fillWithEdge(graphics, color, edgeColor, points) {
 const ROCK_OUTLINE = [1, 0.86, 0.98, 0.82, 0.96, 0.9, 1, 0.84, 0.95, 0.88];
 const ROCK_HOLES = [{ x: -13, y: -10, radius: 7 }, { x: 12, y: -3, radius: 5 }, { x: -3, y: 15, radius: 6 }];
 
+function createRockTexture(graphics, texture, color, edgeColor) {
+  const centre = ROCK_RADIUS + EDGE_WIDTH;
+  const points = ROCK_OUTLINE.map((share, index) => {
+    const angle = (index / ROCK_OUTLINE.length) * Math.PI * 2;
+    return [centre + Math.cos(angle) * ROCK_RADIUS * share, centre + Math.sin(angle) * ROCK_RADIUS * share];
+  });
+  fillWithEdge(graphics, color, edgeColor, points);
+  graphics.fillStyle(edgeColor);
+  for (const { x, y, radius } of ROCK_HOLES) graphics.fillCircle(centre + x, centre + y, radius);
+  graphics.generateTexture(texture, centre * 2, centre * 2);
+  graphics.clear();
+}
+
 // 尾巴扫过的一块扇形，从 SWING_INNER_RADIUS 到够得着的距离，尾端更窄。scene 让它绕玩家转一圈
 const SWING_INNER_RADIUS = 46;
 const SWING_ANGLE = Math.PI * 0.42;
@@ -155,16 +168,8 @@ function createFieldTextures(graphics) {
   createShadowTextures(graphics, '', PALETTE.shadow, PALETTE.edge, EDGE_WIDTH);
   createShadowTextures(graphics, '-warn', PALETTE.warn, PALETTE.lightEdge, EDGE_WIDTH * 2);
 
-  const rockCentre = ROCK_RADIUS + EDGE_WIDTH;
-  const rockPoints = ROCK_OUTLINE.map((share, index) => {
-    const angle = (index / ROCK_OUTLINE.length) * Math.PI * 2;
-    return [rockCentre + Math.cos(angle) * ROCK_RADIUS * share, rockCentre + Math.sin(angle) * ROCK_RADIUS * share];
-  });
-  fillWithEdge(graphics, PALETTE.rock, PALETTE.edge, rockPoints);
-  graphics.fillStyle(PALETTE.edge);
-  for (const { x, y, radius } of ROCK_HOLES) graphics.fillCircle(rockCentre + x, rockCentre + y, radius);
-  graphics.generateTexture('rock', rockCentre * 2, rockCentre * 2);
-  graphics.clear();
+  createRockTexture(graphics, 'rock', PALETTE.rock, PALETTE.edge);
+  createRockTexture(graphics, 'rock-warn', PALETTE.warn, PALETTE.lightEdge);
 
   // 坑：一圈隆起的边，里面是背景的颜色
   graphics.fillStyle(PALETTE.edge).fillEllipse(56, 28, 112, 56);

@@ -36,7 +36,7 @@ const stepAndReadLayout = (page, sceneKey, steps) =>
       const { canvas, scene: scenes } = window.game;
       if (!scenes.isActive(key)) return null;
       const { players, marks, others } = key === 'play' ? window.listFigures() : { players: [], marks: [], others: [] };
-      const passing = key === 'play' ? window.describeEffects().effects.map(({ object }) => object) : [];
+      const passing = key === 'play' ? window.listPassing() : [];
       const moving = new Set([...players, ...marks.map(({ object }) => object), ...others, ...passing]);
       const isText = ({ type }) => type === 'Text';
       const isStill = (object) =>
