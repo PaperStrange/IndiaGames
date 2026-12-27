@@ -116,6 +116,8 @@ The head of the branch on the remote and the head of the new checkout were both 
 
 ## The reading of the two other forms
 
+One agent that had not seen this day read the plan, the sheets and the routines as the lead of a day with one guest and again with nobody, while the second game was built. It read and ran nothing. Its twelve places, each searched for in the files before it was listed, stand in `other-forms.md` beside this file with file and line. The lead has not checked them one by one. The costliest: no rule for a guest who cancels or stays away at 17:00; keep, park or drop waits for 10 January while the work of 4 January needs the choice; the measures that move to 10 January find no session build, no A3 and no key 0 at the booth.
+
 ## The package
 
 ## Whether the new starter held
