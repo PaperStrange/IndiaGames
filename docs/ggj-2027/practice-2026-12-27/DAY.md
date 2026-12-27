@@ -36,6 +36,7 @@ Evidence class of everything here: automated demo QA, agents' texts and agent mo
 | The four repairs by the engineer who built the game | before 6:45 | 2:41 to 3:01 | 20 | `b6e6950` |
 | The second reading by the same reviewer | before 6:45 | 3:01 to 3:03 | 1.2 | "ready", provided the full check passes |
 | The full check on `b6e6950` | 6:45 to 7:00 | 3:03 to 3:10 | 7.1 | Failed in one check of the game suite; the suite alone passed afterwards in 5.4 minutes |
+| The pause for the usage limit, no agent running | not planned | 3:16 to 4:57 | 101 | Reading of 79% at 03:21:36 UTC; the window reset at 05:00 |
 
 The four repairs, chosen by the rule of the day: the slap lesson names closeness and reaches a player who never walks; the rock hangs in sight from the start of each shadow with the number of eggs it takes; shadow and ring lie under the texts; the quick check asks for a shadow passed on. The lead read the places of the last three in the code before the brief. The other findings stand in `yours-i-think/DESIGN.md`, "For the days after". The machine of the session restarted at about 02:42 UTC during the cold play. Every file was there afterwards; the `playtester` lost one log and played its two rounds again.
 
@@ -130,6 +131,14 @@ The head of the branch on the remote and the head of the new checkout were both 
 | 10 | "The standby rule, for real" | The hour of the pair on a day that runs ahead of its plan. | The hour of the pair is the moment at which the four files are ready and the owner's round of hour 7 is over. |
 | 11 | "Usage" | The context of the new session. `get_session` answered 0 tokens while the first turn ran, so point 4 of "The change of lead" cannot be followed inside a long first turn. | The reading is taken again at the start of the next turn. |
 | 12 | "Branch" | The line for the owner about the change of lead: which of the two leads writes it down. | The former lead, as point 3 of "The change of lead" says. |
+
+### The second change of lead
+
+It comes at hour 4:57, before the files of hour 7, by the same point 4. The context of the second lead read 156,262 tokens at 01:34, 205,779 at 01:49, 235,759 at 02:25, 252,076 at 02:34, 268,451 at 02:47 and 284,881 at 03:07, of 400,000. The restart note was written at 03:07 while the reviewer read, and completed at 03:21 after the failed full check.
+
+| Step | UTC | Minutes |
+|---|---|---|
+| No agent runs; the change starts | 05:02:30 | |
 
 ## The standby rule
 
