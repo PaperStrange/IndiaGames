@@ -139,6 +139,22 @@ The table holds: a call helps one player and costs the other, and the maker of a
 - Three agents read a description of the rule without its name: none of three wrote an accepted word. They wrote "Hole", "Territory", "Border" and "Edge" (agents' answers). Gate 2 is therefore the gate that this game is most likely to miss.
 - Human sessions (on which build, each person as a label such as "visitor 1"): none yet
 
+## Measured on the build
+
+`src/rules.js` with "Act" for both seats, holes that close after 1.8 s, `node tests/measure-rounds.mjs 1000 <first seed>`, about 32 seconds for each set of 1000 rounds. Bots against bots; no person has played.
+
+| Number | Limit | Model | Build, seeds from 5000 | from 20000 | from 40000 |
+|---|---|---|---|---|---|
+| N2, 8 cells or more change by second 15 | 90% | 92.2% | 93.2% | 91.3% | 92.4% |
+| Such holes in a round | | 12.8 | 12.7 | 12.8 | 13.0 |
+| E2, rounds of 1000 turned by a press in the last ten seconds | 100 | 108 and 139 | 130 | 108 | 135 |
+| Closings that change no cell | | 45% | 44.1% | 44.1% | 43.8% |
+| Middle gap at the end | | 74 cells | 76 | 82 | 82 |
+| One colour gone before the end | | 3.5% | 4.7% | 5.1% | 4.5% |
+| Draws | | | 10 | 8 | 4 |
+
+Both limits hold in all three sets. With holes that close after 1.4 s, rules and bots of the build gave the same course as the model in 100 of 100 rounds.
+
 ## Gates
 
 The six gates of `docs/ggj-2027/PLAYBOOK.md`, for a jam or rehearsal game. The owner writes each row: "not tested", "passed" or "open" (tested and unmet), with the date, the build and what happened. Gate 4 rests on the owner's own play. The other gates rest on people from outside the team, each written as a label such as "visitor 1". The hours count from the theme.
