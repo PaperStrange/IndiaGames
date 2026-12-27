@@ -1,6 +1,6 @@
 ---
 name: checkpoint
-description: Write a restart checkpoint and update the handover so another session can continue without this conversation. Use when the owner says usage or allowance is low, asks to stop, pause or hand over, or at the end of a working session with unfinished work. Its section "The note of the day" is also used on a jam day or a rehearsal, after every finished row, while the work goes on.
+description: Write a restart checkpoint and update the handover so another session can continue without this conversation. Use when the owner says usage or allowance is low, asks to stop, pause or hand over, or at the end of a working session with unfinished work. Its section "The note of the day" is also used on a jam day or a rehearsal, after every finished row and every answer of the owner, while the work goes on.
 ---
 
 # Checkpoint
