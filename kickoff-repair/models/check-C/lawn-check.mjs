@@ -267,6 +267,12 @@ if (job === 'q5clock') {
 if (job === 'clockA' || job === 'clockB') {
   for (const every of clocks) console.log(`${job} ${every}`, duel({ kind: job === 'clockA' ? 'clock' : 'clockB', every }, act));
 }
+if (job === 'columns') {
+  console.log('act:behind', duel(act, behind), ' never:behind', duel(never, behind), ' answer:behind', duel(answer, behind));
+  for (const every of clocks) for (const [name, column] of [['never', never], ['answer', answer], ['behind', behind]]) {
+    console.log(`clockB ${every} : ${name}`, duel({ kind: 'clockB', every }, column));
+  }
+}
 if (job === 'e1') {
   const list = [act, never, answer, behind, ...clocks.map((every) => ({ kind: 'clock', every }))];
   let rounds = 0, draws = 0, wins = 0;

@@ -321,11 +321,19 @@ const mode = process.argv[2], style = process.argv[4] ?? 'G';
 console.log(new Date().toISOString(), mode, process.argv[3] ?? '{}', style);
 if (mode === 'duel') duel();
 if (mode === 'n2') for (const x of style.split(',')) console.log(n2(x, Number(process.argv[5] ?? 1000)));
-if (mode === 'e2') ends(style);
+if (mode === 'e2' || mode === 'e1') ends(style);
 if (mode === 'behind') console.log('behind : act', show(cell({ style, kind: 'behind', lag: 1e9 }, { style })));
 if (mode === 'clock') for (const every of process.argv[5].split(',').map(Number)) {
   const a = { style, kind: 'clock', every }, b = { ...a, keep: true }, bb = cell(b, { style });
   console.log(`clock ${every} : act  a`, show(cell(a, { style })), ' b', show(bb), `rounds with an added press ${bb.changed} of 200`);
+}
+if (mode === 'columns') {
+  const answer = { style, kind: 'answer' }, behind = { style, kind: 'behind', lag: 1e9 };
+  console.log('behind : answer', show(cell(behind, answer)), ' behind : behind', show(cell(behind, behind)), ' act : behind', show(cell({ style }, behind)), ' answer : behind', show(cell(answer, behind)));
+  for (const every of [0.25, 0.6, 0.8, 1.1, 1.4, 2, 6]) {
+    const row = { style, kind: 'clock', every, keep: every !== 6 };
+    console.log(`clock ${every} ${row.keep ? 'b' : 'a'} : answer`, show(cell(row, answer)), ' : behind', show(cell(row, behind)));
+  }
 }
 if (mode === 'table') table(style);
 if (mode === 'ends') { console.log(n2(style, 1000, 70000)); rest(style); ends(style); }

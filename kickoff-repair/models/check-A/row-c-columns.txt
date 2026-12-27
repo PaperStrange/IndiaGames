@@ -1,0 +1,9 @@
+2026-12-27T10:36:11.654Z columns {"lungeEvery":1.1,"driftTime":0.6,"shoveCd":1.4,"holderSpeed":180} Gfar
+behind : answer 100.0 :   0.0  behind : behind  44.5 :  51.5  act : behind  93.0 :   7.0  answer : behind   0.0 : 100.0
+clock 0.25 b : answer 100.0 :   0.0  : behind  93.0 :   7.0
+clock 0.6 b : answer 100.0 :   0.0  : behind  93.0 :   7.0
+clock 0.8 b : answer 100.0 :   0.0  : behind  93.0 :   7.0
+clock 1.1 b : answer 100.0 :   0.0  : behind  93.0 :   7.0
+clock 1.4 b : answer 100.0 :   0.0  : behind  93.0 :   7.0
+clock 2 b : answer 100.0 :   0.0  : behind  93.0 :   7.0
+clock 6 a : answer  77.5 :  22.5  : behind   0.5 :  99.5
