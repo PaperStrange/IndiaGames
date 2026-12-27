@@ -9,7 +9,7 @@ The design record of this game. The full rule is pitch C in [`pitches.md`](../do
 - **Who plays:** two at one device, at the same time. `src/modes.js` offers two players only. No player leaves the field before the round ends.
 - **How it differs from what they could play today:** in a colouring game you paint. Here you break the ground, and the surroundings decide.
 - **The distinctive experience:** a hole whose result both can still turn while it is open.
-- **The one sentence:** "Rip a hole in the other one's lawn, and it grows back in the colour of its edge."
+- **The one sentence:** "Rip a hole in the other one's lawn, and it closes in the colour of its edge."
 - **The verb:** run along the border and rip.
 - **The goal in one line, on the screen:** "Most lawn wins!"
 - **A level end:** 140 to 140 at second 75 is a draw. The result shows the lawn as it ended, both gardeners on it, and names no winner. Two players who never press end so.

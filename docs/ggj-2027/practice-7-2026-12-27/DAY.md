@@ -31,16 +31,24 @@ The threshold of this session is 367,000 of 400,000 tokens. `get_session` renews
 | 12:18 | 2:13 | The no at gate 4 | 336,408 |
 | 12:34 | 2:29 | The second game is being built, its `DESIGN.md` is in | 352,215 |
 | 13:18 | 3:13 | The second game is reported; the summary follows | 360,082 |
+| 13:27 | 3:22 | The full check has passed, before the second message of gate 4 | 151,076 |
 
 ## 3. A fresh reader, three times
 
 | Reader | When | Answered by the note | Answered by a file | Does not apply yet | Open | Report |
 |---|---|---|---|---|---|---|
 | 1 | 12:06 UTC, before the message of gate 4, commit `c216821` | 7 | 3 | 11 | 1 | `fresh-reader-1.md` |
+| 2 | 13:28 UTC, after the first playable of the second game, commit `0774dc1` | 7 | 5 | 10 | 0 | `fresh-reader-2.md` |
+
+Reader 2 also named 14 things that the next step of the note left to ask or guess, and two statements of the note that were out of date: an engineer to stop who had already reported, and an hour two minutes ahead of its commit. Of the ten places that did not apply yet, six were answered for their hour by `REHEARSAL-2.md`; four were not: who plays the owner's part when a file fails, from when the way back to file 1 counts, whether an agent that has played may play the pair, and how the bots' log is made.
 
 ## 4. A cold reader of three places
 
-Open.
+Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's reading).
+
+1. **The page of file 1 never shows its title.** The reader waits ten seconds, says X, writes down the stop, closes the page without the key 0 and without a reload, and opens file 2. English, volume, A1 to A3, the camera and B follow, and the pair plays at about minute 3. The way is the one that the plan means. The order of X and the agreement was a guess (F-14).
+2. **Eight lost minutes.** The game ends at 30 in place of 22, S comes at 32 at the latest, the cards end at 40, and the second game is left out, because 33 stays. The agreement at 13 and the thanks at 42 were guesses (F-15).
+3. **The chat, from moment 1.** The owner is told that one chat, "Rehearsal 2", takes the theme and holds the whole day, that it pauses once or twice for about a minute and says so, and that after ten minutes without an answer the message goes into the project lead's chat (F-17 for what stayed open).
 
 ## 5. The clock and the usage
 
@@ -62,6 +70,7 @@ Open.
 | Second scaffold | | 1 | 12:18 to 12:20 |
 | Second game, first playable | | 58 | 12:20 to 13:18 |
 | Second `DESIGN.md`, beside the engineer | | 13.5 | 12:20 to 12:33 |
+| Full check of the second game, passed | 7 | 9.1 | 13:18 to 13:27 |
 
 | Before the launch of | UTC | 5-hour window | `seven_day` | Second weekly field |
 |---|---|---|---|---|
@@ -73,6 +82,7 @@ Open.
 | Repair of the pause text | 11:54 | 28% (11:47) | 56% | 36% |
 | Fresh reader 1, the owner's round | 12:07 | 31% (12:05) | 56% | 36% |
 | Second engineer, second `DESIGN.md` | 12:20 | 31% (12:05) | 56% | 36% |
+| Fresh reader 2, the cold reader, the owner's second round | 13:28 | 50% (13:17) | 59% | 36% |
 
 ## 6. The ten findings that would cost the most
 
