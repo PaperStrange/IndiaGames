@@ -110,8 +110,8 @@ A round holds 14 dangers in the middle case (10 to 19). Two of them lie more tha
 
 | Danger | The call | What the called player gains | What the rival loses or learns |
 |---|---|---|---|
-| Blue's hole in red ground | "Red, top right!" | Red can rip the edge away, or let it go and rip where Blue is not. A saved hole is worth 8 to 20 cells | Blue learns that Red is coming, and can throw Red out when the key is back after 1.2 s |
-| Red's hole in blue ground | "Blue, bottom left!" | The same for Blue | The same for Red |
+| Blue's hole in red ground | "Player 1, top right!" | Red can rip the edge away, or let it go and rip where Blue is not. A saved hole is worth 8 to 20 cells | Blue learns that Red is coming, and can throw Red out when the key is back after 1.2 s |
+| Red's hole in blue ground | "Player 2, bottom left!" | The same for Blue | The same for Red |
 | Both have a hole open at one border | "Both, middle!" | Each can bite into the other rim | The later hole owns the shared cells, so the last press decides |
 
 The table holds: a call helps one player and costs the other, and the maker of a hole has an act left. The two players meet nearly equally many dangers: the middle difference is 2 of 14. `writer-localizer` writes the calls in three languages with their syllables, and the owner says the longest one aloud with a stopwatch against 0.7 s.
@@ -161,6 +161,33 @@ The table holds: a call helps one player and costs the other, and the maker of a
 | Draws | | | 10 | 8 | 4 |
 
 Both limits hold in all three sets. With holes that close after 1.4 s, rules and bots of the build gave the same course as the model in 100 of 100 rounds.
+
+## Look direction
+
+House lights: the theatre is dark, the lawn is the lit stage, and cream light belongs to whoever acts. The owner's pick, 27 December 2026: "2". Sources of the numbers: **(m)** measured on 27 December 2026, from the inks of `src/looks/house-lights.js` with the contrast formula of WCAG; **(c)** `node tests/look-browser.mjs --short house-lights`, English, on the build in `dist/`; **(r)** read in a source file. How the picture feels is for the owner's eye.
+
+- **The brightest thing** is cream (lightness 0.875 of 1, m): the ring around each gardener, the mark of the next hole, the sign in a hole, the texts. The eye finds the two people first. On the lawn no large area is cream. Mint comes close (0.808) and coral stays at 0.359, so the right player's rims shine more than the left player's (m).
+- **The two lawns:** left rust with a V of three squares in each cell, right teal with a cross of five (r). The hues differ; the lightness hardly does, 1.13 to 1 (m). The pattern therefore carries the difference for a person who does not see the hues, and it has to be strong.
+- **The two gardeners:** left coral, tall, pointed hat; right mint, short and broad, wide hat. Both wear a cream ring of 4 pixels inside a navy edge of 4.5 (r). Their outlines share 0.46 to 0.56 of the joint area (c); the limit is 0.6. The right side is mint on the screen, so a call says "Player 2" or "green", and "blue" in this file means the right gardener.
+- **An open hole** is navy, a light that went out. Its rim of 7 pixels (r) has the colour that is ahead, and inside it the V or the cross of that colour grows in three stages. At equal numbers the rim is cream and the inside stays dark. The sign in the middle is the hat of the player who ripped it.
+
+| Pair | Must reach | Now |
+|---|---|---|
+| Every text on its ground | 4.5; 7 for texts that the room reads | 7.45 lowest (c) |
+| Gardener on the ground, in every state | 3 | 4.18 lowest (c) |
+| Mark of the next hole, sign, equals sign, burst | 3 | 4.18, 6.65, 4.18, 3.63 (c) |
+| Rim on the open hole: coral, mint, cream | 3 | 6.65, 13.94, 15.03 (m) |
+| Open hole beside the lawn: rust, teal | 3 | 3.20, 3.60 (m) |
+| Mark of a lawn on its cell: left, right | 3 | **1.47, 1.57** (m) |
+| Rim "equal" against rim "right player ahead" | 3, or a different shape | **1.08**, same shape (m, r) |
+
+**Off the screen:** a tenth ink (the look holds nine, r); lit tiles, clouds or scenery around the lawn during a round; soft glows and gradients; a colour as the only sign of anything; any word of the theme.
+
+**Three changes that would do most for the look, in this order:**
+
+1. **An even rim is broken into dashes.** `src/lawn.js`, `drawRim`. Test: with `ahead` null, 40% to 60% of the rim's length is drawn, in pieces of at most 20 pixels; with a colour ahead, 100%.
+2. **The marks of the lawn become switched-off lamps.** `src/looks/house-lights.js`, `bladeOne` and `bladeTwo` take the ink `navy`; `ember` and `moss` leave the list. Test: both marks reach 3 on their cell (navy gives 3.20 and 3.60, m), seven inks remain, and `npm run check:look -- house-lights` passes.
+3. **The next hole is lit before the press.** This is the idea of the look, "only what a player can reach next is lit"; today a cross alone marks the middle. `src/looks/lawn-cells.js` gets a cell whose V or cross is cream, and `src/lawn.js` shows it on the cells that a rip would open now. Test: in a round of two bots the lit cells equal the cells of the next rip at every reading, none is lit for a player whose key rests, and both gardeners still reach 3.
 
 ## Gates
 
