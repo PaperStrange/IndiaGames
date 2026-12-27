@@ -26,7 +26,7 @@ These rules hold for every message of a rehearsal day and of the jam.
 >
 > Ready on the evening before: the seven slips in the bowl, the page "Session sheet" and the page "After the pair", each printed on both sides, two cards, three pens, the camera on its stand, the laptop charged. You need the laptop at 12:00, at 16:00 and at 17:00.
 >
-> **1. 09:00, 5 minutes: the draw.** Nobody has worked on any of the seven themes, so the day starts as cold as the jam will. You draw one slip, and the draw is final. You type the theme in the chat "Rehearsal 2", which is open and waits for you: [link]. The clock starts when you send that message; when it comes later than 09:00, every hour below moves by the same minutes, and 17:00 stays. The whole day, the results of the evening included, is written in this one chat. Once or twice it pauses for about a minute to put its notes in order, and it tells you so.
+> **1. 09:00, 5 minutes: the draw.** Nobody has worked on any of the seven themes, so the day starts as cold as the jam will. You draw one slip, and the draw is final. You type the theme in the chat "Rehearsal 2", which is open and waits for you: [link]. The clock starts when you send that message; when it comes later than 09:00, every hour before 16:00 moves by the same minutes; 16:00 and 17:00 stay. The whole day, the results of the evening included, is written in this one chat. Once or twice it pauses for about a minute to put its notes in order, and it tells you so.
 >
 > The same line says four things about the day. V12: your two friends play at 17:00; write V123 when a third person takes the telephone call of moment 4. G2: nobody else plays before them; write G1 when a fourth person plays one round with you at 16:00. B1: the laptop stands alone on the table; write B2 with a USB keyboard, or B3 with a USB keyboard and two gamepads. R2: no extra round is filmed; write R1 for one more round filmed with the voices of the room, when the players agree. When somebody cancels later in the day, you send `One comes` or `Nobody comes`, and the chat answers with what changes.
 >
@@ -92,7 +92,7 @@ These rules hold for every message of a rehearsal day and of the jam.
 >
 > *The four gates.* You fill in the table in part 6 of the session sheet by hand, then type it into the chat with the form below. Each result is one of three words: passed, open (tested and unmet) or not tested. After it you write the words or the times on which it rests. Gate 4 asks only whether you played a full round of a build that had passed its checks, at 12:00 or at a later hour of the day, which you write beside it; whether it was worth it is your answer of moment 3. A gate that you do not write about reads "not tested". Five lines of lessons close the evening: what you would do in another way at the jam.
 >
-> While you write, the team packs the game that your friends played, as it would for the jam. Nothing of it is published, and you upload nothing. The packed game comes with its pictures and its recording as an attachment, and you save it on the laptop as the second copy. When a newer build passed its checks after 16:00, the message names it, and you may ask for that one too.
+> While you write, the team packs the game that your friends played, or file 1 when they played no build of it, as it would for the jam. Nothing of it is published, and you upload nothing. The packed game comes with its pictures and its recording as an attachment, and you save it on the laptop as the second copy. When a newer build passed its checks after 16:00, the message names it, and you may ask for that one too.
 >
 > Copy and fill in:
 >
@@ -109,13 +109,13 @@ These rules hold for every message of a rehearsal day and of the jam.
 
 ## The choice between two files
 
-For the case of [`REHEARSAL-2.md`](../REHEARSAL-2.md), "A choice between two files". The lead fills in every line for both files. A file keeps its number until the owner has chosen; the chosen one is then sent again as file 1.
+For the case of [`REHEARSAL-2.md`](../REHEARSAL-2.md), "A choice between two files". The lead fills in every line for both files. A file keeps its number until the owner has chosen. After `Take file 2` both are sent again: the chosen one as file 1, the other as file 2.
 
-> Two builds passed all checks, and you have played both. Which one do your friends play? Needed by [hour].
+> Two builds passed all checks. Which one do your friends play? Needed by [hour].
 >
-> File 1, [name]: it has [what file 2 lacks]. Weak places: [each one, in the words of a player].
+> File 1, [name]: it has [what file 2 lacks]. Weak places: [each one, in the words of a player]. You have played it: [yes / no].
 >
-> File 2, [name]: it has [what file 1 lacks]. Weak places: [each one, in the words of a player, those of file 1 that it shares included].
+> File 2, [name]: it has [what file 1 lacks]. Weak places: [each one, in the words of a player, those of file 1 that it shares included]. You have played it: [yes / no].
 >
 > Our advice: file [1 / 2], because [reason]. Without an answer your friends play file 1.
 >
@@ -149,6 +149,6 @@ The lead reads V in that message and answers with one of three lines. When `One 
 
 > Nobody plays at 17:00. Everything up to 16:30 runs as planned: the draw, your pick, your round at 12:00, the call, the file on the laptop with your round and your words. At 17:00 you read the screens from two metres and write the results, and the day ends 45 minutes earlier. Gates 2 and 3 read "not tested" and move to 10 January. The pair of that day is then the first whose play counts for a gate, so the seven invitations of 4 January weigh more. The file of the key 0 from your round at 16:00 takes the place of the pair's log. The minute at a telephone waits for the next person at your table.
 >
-> On 3 January you still choose keep, park or drop, from your own round and the team's measurements. The sheet says "made without players" beside your choice, and 10 January may change it. With G1 the round of the fourth person at 16:00 stands on that sheet too, and it says "rests on one person beside the owner". No message goes to players on that day.
+> On 3 January you still choose keep, park or drop, from your own round and the team's measurements. The sheet says "made without players" beside your choice, and 10 January may change it. With G1 the round of the fourth person at 16:00 stands on that sheet, and in the place of these words it says "rests on one person beside the owner". No message goes to players on that day.
 >
 > When a person in the house has seen neither this game nor its pitch, that person can play at 17:00 with you, and the day runs as for one. The fourth person can be that person. Then send `One comes`.

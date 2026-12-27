@@ -36,5 +36,5 @@ For 2 January at 16:00, when no second person was free for the sitting by 31 Dec
 | Not loud enough | A loudspeaker with a cable stands on the table. |
 | "No" to the sound | The reason, in that person's words, goes to `audio-designer`. |
 | A line not read in step 4 | The line's size goes to the starter workshop, for the booth build after rehearsal 2. |
-| A line that sounds wrong | It is corrected before 31 December, in the owner's words. |
-| The log shows more than one frame gap above 50 ms each second | It becomes one of the repairs of 30 and 31 December. |
+| A line that sounds wrong | It is corrected in the owner's words, in the next build that the owner receives. |
+| The log shows more than one frame gap above 50 ms each second | It goes to the starter workshop as a repair for the next starter. |
