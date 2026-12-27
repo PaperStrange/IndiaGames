@@ -46,6 +46,9 @@ Evidence class of everything here: automated demo QA, agents' texts and agent mo
 | The owner's round on file 1 by a `playtester`, with the answer to the words | 7:00 to 7:30 | 5:48 to 5:52 | 5 | `Played. "Most eggs left wins! Equal eggs: a draw." becomes "Most eggs left wins! Same number? Draw!"`, an agent's proposal |
 | The new words entered in three languages | in the row before, about 9 with the full check | 5:53 | 0.4 | `17c4d85` |
 | The full check on the new words, and the second set of files 1 and 2 | in the row before | 5:53 to 5:59 | 5.6 and 0.3 | Passed. `1-game-17c4d85.html`, `2-standby-584490c.html` |
+| The owner's second round, by the same `playtester` | in the row before | 5:59 to 6:01 | 2 | The new line whole in three languages; nothing stopped |
+| **The hour of the pair with the standby rule** | 8:00 | 6:01 to 6:08 | 7 | Two rounds of file 2, the cards, Same Potato; see "The standby rule" |
+| The package with its full check, pictures and recording | 8:45 | 6:09 to 6:17 | 7.7 | Three hashes, 26 pictures, `round.mp4` |
 
 The four repairs, chosen by the rule of the day: the slap lesson names closeness and reaches a player who never walks; the rock hangs in sight from the start of each shadow with the number of eggs it takes; shadow and ring lie under the texts; the quick check asks for a shadow passed on. The lead read the places of the last three in the code before the brief. The other findings stand in `yours-i-think/DESIGN.md`, "For the days after". The machine of the session restarted at about 02:42 UTC during the cold play. Every file was there afterwards; the `playtester` lost one log and played its two rounds again.
 
@@ -226,4 +229,24 @@ One agent that had not seen this day read the plan, the sheets and the routines 
 
 ## The package
 
+Made from `17c4d85`, the commit of file 1, in a checkout of its own under `.scratch/`, so the records of the day could be committed and pushed meanwhile. Nothing is sent and nothing is published.
+
+| Step | UTC | Minutes |
+|---|---|---|
+| `scripts/package-submission.sh`, checkout, installation and full check included | 06:15:13 to 06:20:48 | 5.6 |
+| The pictures and the recording, a try that stopped: the checkout had no npm packages | 06:20:57 | 0.1, and 0.1 for the installation |
+| 26 pictures with the cover, and `round.mp4`, side by side | 06:21:05 to 06:22:57 | 1.9 |
+
+| File | SHA-256 |
+|---|---|
+| `yours-i-think-0.1.0-build.zip` | `15c20e03497525b0b3a66ff75c5ddec8d28dc9ab3d8904364847c2711d5b6ace` |
+| `yours-i-think-0.1.0-source.zip` | `a956539939f33316d9a9a66b860e21bb08c0f9c7d29fadf0b7b08ffbfabf4b6d` |
+| `yours-i-think-0.1.0.json` | `abf2e9a706ccd688d51a1a17d645741c13b688f15b23709d874df43096df3d5e` |
+
 ## Whether the new starter held
+
+- **The goal line in the session build:** it stands in the round from the first frame and on the result. Both cold players of file 2 named what wins from that line alone.
+- **The sample for two:** file 3 opens with two players chosen; Space and Enter start a round for both.
+- **The time of the full check:** 2.5 minutes for the scaffold with its installation, 3.2 for the built game at 02:25, and 5.6 to 7.1 in the four runs from 03:03 on. The files say 2.3 to 4.
+- **The checks:** two of the four runs from 03:03 on stopped at checks of the starter's game suite that wait in real time between two actions (F-27, F-29). With both repaired, two runs and the run inside the package passed one after the other. The two repairs took 35 minutes at hour 5 to 6, after the last repair that the plan allows.
+- **What the game had to work around:** 7 lines of `tests/look-browser.mjs` for a number that a player walks in front of, and the places of F-11 where the starter's texts and checks speak of its own sample.
