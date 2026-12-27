@@ -22,7 +22,8 @@ export async function watch(page, name) {
 // 通过 CDP 观察 page 的 AudioContext，在 page.goto 之前调用。
 // audio.state 是浏览器报告的状态，audio.nodeCount 是到现在为止创建的 AudioNode 数量，
 // audio.oscillatorCount 是其中的 OscillatorNode 数量：src/sounds.js 里每一个有音高的音至少创建一个，噪声不创建。
-// evaluate 执行 expression 时没有用户手势；Playwright 自己的 evaluate 与 waitForFunction 会被浏览器算作手势
+// evaluate 执行 expression 时没有用户手势；Playwright 自己的 evaluate 与 waitForFunction 会被浏览器算作手势。
+// pressAndCountOscillators 在 takeOverTime 接管时间之后使用：它按一次 key，让游戏前进一步，返回游戏因此创建的 OscillatorNode 数量
 export async function watchAudio(context, page) {
   const devtools = await context.newCDPSession(page);
   const audio = { state: null, nodeCount: 0, oscillatorCount: 0 };
@@ -42,7 +43,24 @@ export async function watchAudio(context, page) {
     assert.equal(exceptionDetails, undefined, `${expression}: ${exceptionDetails?.exception?.description}`);
     return result.value;
   };
-  return { audio, evaluate };
+  // 页面调用 markOscillators，它的事件与 WebAudio 的事件按发生的次序到达，所以每一次记下的数量就是那一刻的数量。
+  // 游戏在按键的事件里或者在下一步里发出声音，这两段各在一个 task 里执行完，前后各记一次；
+  // 音乐在别的 task 里创建的 OscillatorNode 不会算进来。
+  // 事件里的第一个 listener 在 capture 阶段执行，第二个最晚加入，所以游戏的 listener 在两者之间。
+  // binding 只属于已经打开的页面，所以每一次计数之前添加它，重复添加没有影响
+  let oscillatorMarks = [];
+  devtools.on('Runtime.bindingCalled', () => oscillatorMarks.push(audio.oscillatorCount));
+  const pressAndCountOscillators = async (key) => {
+    await devtools.send('Runtime.addBinding', { name: 'markOscillators' });
+    oscillatorMarks = [];
+    await evaluate("for (const capture of [true, false]) addEventListener('keydown', () => markOscillators(''), { capture, once: true })");
+    await page.keyboard.press(key);
+    await evaluate("markOscillators(''); window.stepGame(); markOscillators('')");
+    assert.equal(oscillatorMarks.length, 4, `${key}: the page marks the start and the end of the key event and of the step`);
+    const [keyStart, keyEnd, stepStart, stepEnd] = oscillatorMarks;
+    return keyEnd - keyStart + (stepEnd - stepStart);
+  };
+  return { audio, evaluate, pressAndCountOscillators };
 }
 
 // 浏览器的 accessibility tree，屏幕阅读器读的就是它。返回 { pictures, texts }：
@@ -132,10 +150,23 @@ export async function takeOverTime(page, stepsPerDrawing = STEPS_PER_SECOND) {
 }
 
 // 停下游戏自己的循环，然后像一块每秒画 framesPerSecond 帧的屏幕那样推进游戏：每一帧调用一次 Phaser 的循环在每一帧调用的函数。
-// 返回的 step(count) 经过 count 步的时间，也就是 count / 60 秒，它必须是整数的帧
+// 返回的 step(count) 经过 count 步的时间，也就是 count / 60 秒，它必须是整数的帧。
+// 画一帧的时间随 look 增加，所以每一秒的游戏时间里只画出一步，其余的步只计算。
+// 画与不画得到同样的一局，这由 browser.mjs 的最后几局证明
 export async function takeOverFrames(page, framesPerSecond) {
   await page.evaluate((frameMilliseconds) => {
-    const { loop } = window.game;
+    const { game } = window;
+    const { loop } = game;
+    const drawStep = game.step.bind(game);
+    let nextDrawingAt = -Infinity;
+    game.step = (stepAt, stepMilliseconds) => {
+      if (stepAt < nextDrawingAt) {
+        game.headlessStep(stepAt, stepMilliseconds);
+        return;
+      }
+      nextDrawingAt = stepAt + 1000;
+      drawStep(stepAt, stepMilliseconds);
+    };
     let frameAt = loop.time;
     loop.sleep();
     window.passFrames = (count) => {

@@ -103,9 +103,13 @@ export async function startNextRound(page, { waitForScene }, mode) {
 }
 
 // 一步一步前进，直到每个玩家的动作键都有作用：一局刚刚开始的那段时间与每个玩家的冷却时间都已经过去。每个玩家都还在场上
-const LONGEST_ACT_WAIT_SECONDS = Math.max(OPENING_SECONDS, ACT_COOLDOWN_SECONDS);
+const LONGEST_ACT_WAIT_SECONDS = Math.ceil(Math.max(OPENING_SECONDS, ACT_COOLDOWN_SECONDS) + 0.1);
 export const stepUntilAllCanAct = ({ stepUntil }) =>
-  stepUntil('every player can act', Math.ceil(LONGEST_ACT_WAIT_SECONDS + 0.1), () => window.describeRound().players.every(({ canAct }) => canAct));
+  stepUntil('every player can act', LONGEST_ACT_WAIT_SECONDS, () => window.describeRound().players.every(({ canAct }) => canAct));
+
+// 一步一步前进，直到玩家 playerIndex 的动作键有作用。他还在场上，另一个玩家可以已经出局
+export const stepUntilCanAct = ({ stepUntil }, playerIndex) =>
+  stepUntil(`player ${playerIndex + 1} can act`, LONGEST_ACT_WAIT_SECONDS, (index) => window.describeRound().players[index].canAct, playerIndex);
 
 // 一步一步前进，直到这一局的结算画面出现，没有人操作。label 是错误信息里这一局的名称
 export const stepToResult = ({ stepUntil }, label = 'a round without input') =>

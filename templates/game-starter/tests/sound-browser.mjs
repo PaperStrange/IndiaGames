@@ -91,17 +91,18 @@ const readName = (page, sceneKey, name) =>
   );
 
 // 游戏的名称很长时，标题画面与结算画面仍然容得下它与最宽的一行音量：每种语言，每个 look。
-// 名称加在 src/locales.js 的末尾，与新游戏的作者改写 title 的结果相同
-async function checkLongNames(context, url) {
+// 名称加在 src/locales.js 的末尾，与新游戏的作者改写 title 的结果相同。这个文件的内容直接向 server 要，不经过网络连接
+async function checkLongNames(context, server) {
+  const url = server.resolvedUrls.local[0];
+  const { code } = await server.transformRequest('/src/locales.js');
+  const renames = Object.entries(LONG_NAMES).map(([lang, name]) => `resources['${lang}'].translation.title = ${JSON.stringify(name)};`);
+  const body = [code, ...renames].join('\n');
   const sizes = [];
   for (const { id: look } of LOOKS) {
     for (const [lang, name] of Object.entries(LONG_NAMES)) {
       const page = await context.newPage();
       await watch(page, `a long name, ${look}, ${lang}`);
-      await page.route('**/src/locales.js*', async (route) => {
-        const response = await route.fetch();
-        await route.fulfill({ response, body: `${await response.text()}\nresources['${lang}'].translation.title = ${JSON.stringify(name)};\n` });
-      });
+      await page.route('**/src/locales.js*', (route) => route.fulfill({ contentType: 'text/javascript', body }));
       const stepper = await openStepped(page, `${url}?lang=${lang}&seed=1&look=${look}`);
       const checkScreen = async (sceneKey) => {
         for (const code of ['Equal', 'Equal']) await page.keyboard.press(code);
@@ -199,7 +200,7 @@ try {
   await watch(page, 'sound');
   const stepper = await openStepped(page, `${server.resolvedUrls.local[0]}?lang=en&seed=1`);
   await checkVolumeKeys(page, stepper, () => checkLevels(page));
-  await checkLongNames(context, server.resolvedUrls.local[0]);
+  await checkLongNames(context, server);
   console.log('\nsound checks passed: no page errors, console errors or failed requests along the way');
 } finally {
   await browser.close();
