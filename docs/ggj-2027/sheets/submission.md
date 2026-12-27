@@ -32,7 +32,7 @@ git worktree add --detach .scratch/pack-<source commit> <source commit> &&
   scripts/package-submission.sh ./<slug> <slug> .scratch/submission-kit &&
   npm --prefix <slug> ci &&
   node scripts/capture-play.mjs play <slug> .scratch/submission-kit/submission/<slug>-<version> &&
-  node scripts/capture-play.mjs round <slug> .scratch/submission-kit/development/<slug>/<version> .scratch/submission-kit/round.mp4 --locale <en, ja or zh-Hans> --player <module>
+  node scripts/capture-play.mjs round <slug> .scratch/submission-kit/development/<slug>/<version> .scratch/submission-kit/round.mp4 --locale <en, ja or zh-Hans> --player <slug>/tests/clip-turns.mjs
 ```
 
 **The same package again.** When the zips are lost, the lead makes them again from the source commit in the table with the block below, from the repository root. A restart note that names the branch and the source commit can point here for the commands. The packing runs the full check, so the machine needs the Chromium of Playwright ("Running things here" in `CLAUDE.md`). It took 6.0 minutes on 26 December 2026, and 7.3 on another machine with no npm packages stored beforehand.

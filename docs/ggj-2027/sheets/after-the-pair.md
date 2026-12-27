@@ -1,6 +1,30 @@
-# After the pair: two short extras
+# After the pair: two questions and two short extras
 
-For the owner, on one printed page beside the session sheet ([`gates-1-to-4.md`](gates-1-to-4.md)). With the pair, both extras come after the answers for the gates are complete; with G1, the second one is done at hour 7 with the fourth person. Each one happens only when the people at the table want it. Without them the day runs as the session sheet prints it. The Simplified Chinese and Japanese lines are drafts until a fluent person has read them.
+For the owner, printed on both sides of one page, beside the session sheet ([`gates-1-to-4.md`](gates-1-to-4.md)). The sound and how the game was made come every time, after the cards and the second game and before M. The two extras happen only when the people at the table want them; with G1, the second one is done at hour 7 with the fourth person. The Simplified Chinese and Japanese lines are drafts until a fluent person has read them.
+
+**The sound.** Say O to each.
+
+| | English | 简体中文（草稿） | 日本語（下書き） |
+|---|---|---|---|
+| O | About the first game: would you leave the sound on? Why, or why not? | 说说第一个游戏：你会一直开着声音玩吗？为什么？ | 最初のゲームのことです。音は、つけたままにしますか。それはなぜですか。 |
+
+**How the game was made.** Say it in your own words, in one or two sentences, and only what is true today: you made this game today, one person with a team of AI agents, and what you decided yourself. Then wait, ask nothing, and write down the first words of each.
+
+| | Visitor 1, exact words | Visitor 2, exact words |
+|---|---|---|
+| O: the sound | yes / no: | yes / no: |
+| First words on how it was made | <br>&nbsp; | |
+
+Then go on with M and I of the session sheet.
+
+**With one guest: the lines A1 and B.** You sit beside the guest and play the other side. Say these two in the place of A1 and B of the session sheet. Every other English line is said as printed; the Chinese and Japanese ones are spoken to one person.
+
+| | English | 简体中文（草稿） | 日本語（下書き） |
+|---|---|---|---|
+| A1 | Would you like to play a game with me? It takes about 45 minutes with a few questions at the end. You can stop at any time. | 你想和我一起玩一个游戏吗？加上最后几个问题，大约四十五分钟。中途随时可以停。 | 私と一緒に、ゲームをしてみませんか。最後の質問も入れて、四十五分くらいです。途中でいつでもやめられます。 |
+| B | Please play the way you would at home. I play the other side and only follow: I press a key after you have pressed one. The game is being tested, and I stay quiet while we play. | 请像在家里一样玩。我玩另一边，只跟着你：你按了键，我才按。这是在测试游戏，玩的时候我不说话。 | おうちにいるときのように遊んでください。私はもう一人の側で、あなたがキーを押した後にだけ押します。これはゲームのテストです。遊んでいる間、私は黙っています。 |
+
+## The two extras (back of the page)
 
 **1. One round with a caller, between M and I.** The film of one more round can give two times that no source of the team holds: from a danger on the screen to the first call of a watcher, and from that call to the player's press. Card G-21 of `docs/knowledge/game-design.md` compares their sum with the seconds that the game leaves for a call. The round needs the voices on the film, so the owner decides on the morning (code R of [`REHEARSAL-2.md`](../REHEARSAL-2.md)), and each guest decides at the table.
 
@@ -43,10 +67,3 @@ The three times of each danger, the two differences and the words of the call go
 Telephone and browser: ________________________ Date: ____________ Nobody had the minute: ____
 
 Send the three readings to the lead. One "no" goes to the starter workshop as a defect, with the telephone and the browser.
-
-**With one guest: the lines A1 and B.** You sit beside the guest and play the other side. Say these two in the place of A1 and B of the session sheet. Every other English line is said as printed; the Chinese and Japanese ones are spoken to one person.
-
-| | English | 简体中文（草稿） | 日本語（下書き） |
-|---|---|---|---|
-| A1 | Would you like to play a game with me? It takes about 45 minutes with a few questions at the end. You can stop at any time. | 你想和我一起玩一个游戏吗？加上最后几个问题，大约四十五分钟。中途随时可以停。 | 私と一緒に、ゲームをしてみませんか。最後の質問も入れて、四十五分くらいです。途中でいつでもやめられます。 |
-| B | Please play the way you would at home. I play the other side and only follow: I press a key after you have pressed one. The game is being tested, and I stay quiet while we play. | 请像在家里一样玩。我玩另一边，只跟着你：你按了键，我才按。这是在测试游戏，玩的时候我不说话。 | おうちにいるときのように遊んでください。私はもう一人の側で、あなたがキーを押した後にだけ押します。これはゲームのテストです。遊んでいる間、私は黙っています。 |

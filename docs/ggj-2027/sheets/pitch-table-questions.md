@@ -9,7 +9,7 @@ A pitch that breaks a limit is changed, as long as the change and its reading en
 1. Two people act on each other.
 2. Both act at the same time from the opening second.
 3. A round lasts 60 to 90 seconds.
-4. Each player has one action key beside steering.
+4. Each player has one action key beside steering: Space beside W, A, S and D for player 1, Enter beside the arrows for player 2. The check of the owner's laptop measures these ten keys.
 5. The theme word stands nowhere on the screen, in none of the three languages, and neither does a word with the same meaning. The title and the name of each thing that is counted are read once more with this question: would a person who has read only them write the theme? With a yes they are changed.
 
 The sheet is written for two people at one device. The free pitch of a kickoff, for one person or for a group with one device, keeps limits 3 and 5. For the free pitch, the table "How the sheet reads for the free pitch" in step 1 of `/jam-kickoff` says how a round won, "Wait", "Stay behind", "By the clock", N1, the four conditions, E1, E2, Q2, Q6 and Q8 are read for one person and for a group with one device.
