@@ -1,0 +1,6 @@
+rule {"roundSeconds":72,"rockSeconds":6,"walkSpeed":330,"shadowSpeed":400,"slapRange":105,"shoveSpeed":900,"shoveSeconds":0.3,"restSeconds":0.3,"missSlowSeconds":0.5,"missSlowFactor":0.4,"rockRadius":120,"startEggs":13,"lastRockEggs":2,"tieByLastRock":false,"guardSeconds":0,"swingSeconds":0,"windSeconds":0,"answerSeconds":0.3}
+late2        late2 44-53.5 | late1 38.5-59.5 | lateRun2 12-84.5 | lateRun1 10.5-87.5
+late1        late2 56-39.5 | late1 50-49 | lateRun2 25-72.5 | lateRun1 17.5-77.5
+lateRun2     late2 83.5-11.5 | late1 71.5-24.5 | lateRun2 52-38.5 | lateRun1 37-57
+lateRun1     late2 92-6.5 | late1 80-16 | lateRun2 59.5-34 | lateRun1 43-52
+contactRun2  late2 95-4.5 | late1 84.5-14 | lateRun2 95-3.5 | lateRun1 81.5-17

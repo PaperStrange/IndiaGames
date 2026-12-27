@@ -1,0 +1,14 @@
+rule {"roundSeconds":72,"rockSeconds":6,"walkSpeed":330,"shadowSpeed":400,"slapRange":105,"shoveSpeed":900,"shoveSeconds":0.3,"restSeconds":0.3,"missSlowSeconds":0.5,"missSlowFactor":0.4,"rockRadius":120,"startEggs":13,"lastRockEggs":2,"tieByLastRock":false,"guardSeconds":0,"swingSeconds":0,"windSeconds":0,"answerSeconds":0.3}
+late2        late2 44-53.5 | contact2 43.5-55
+contact2     late2 62-36 | contact2 49.5-48.5
+late1        late2 56-39.5 | contact2 30.5-68
+late3        late2 2-97 | contact2 22.5-73.5
+early        late2 0-100 | contact2 0-100
+earlyLate2   late2 21.5-74.5 | contact2 14.5-84.5
+earlyLate1   late2 34.5-62 | contact2 20-79.5
+runOnly      late2 12.5-79 | contact2 0-100
+contactRun2  late2 95-4.5 | contact2 49-49.5
+contact1     late2 62-36 | contact2 53.5-44
+oddHammer    late2 29-65.5 | contact2 25-74
+pinWall      late2 1.5-98.5 | contact2 0-100
+designer     late2 0-100 | contact2 0-100
