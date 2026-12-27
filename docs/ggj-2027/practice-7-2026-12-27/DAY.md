@@ -90,6 +90,7 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 | Full check of `31864f6`, House lights, passed | 7 | 9.8 | 14:50 to 14:59 |
 | The review: "not ready" | 25 | 5.5 | 15:51 to 15:56 |
 | The cold play | 35 | 13 | 15:51 to 16:04 |
+| Four repairs, second engineer | 25 | 34 | 15:57 to 16:31 |
 | The round in the owner's place, by an agent | | 9 | 13:28 to 13:37 |
 
 | Before the launch of | UTC | 5-hour window | `seven_day` | Second weekly field |

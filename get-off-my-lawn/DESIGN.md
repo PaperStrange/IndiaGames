@@ -47,7 +47,7 @@ The rip is a tap; holding the key does nothing more. The title waits until both 
 | The other one in the hole | Thrown to 150 from the middle, 0.9 s at 40% of the speed, the key works |
 | A hole closes | After **1.8 s**, all in the colour with more closed cells between 100 and 140 from its middle; at equal numbers each cell keeps its former colour |
 | Open cells | Count for nobody in an edge, and with their former colour in the score |
-| Overlapping holes | A cell belongs to the later hole |
+| Overlapping holes | Between the two players a cell belongs to the later hole. A new hole takes no cell of an open hole of the same player |
 | While a hole is open | Its rim glows in the colour that is ahead |
 | End | The colour with more cells wins. A colour with no cell left plays on to second 75 |
 
@@ -152,15 +152,22 @@ The table holds: a call helps one player and costs the other, and the maker of a
 
 | Number | Limit | Model | Build, seeds from 5000 | from 20000 | from 40000 |
 |---|---|---|---|---|---|
-| N2, 8 cells or more change by second 15 | 90% | 92.2% | 93.2% | 91.3% | 92.4% |
-| Such holes in a round | | 12.8 | 12.7 | 12.8 | 13.0 |
-| E2, rounds of 1000 turned by a press in the last ten seconds | 100 | 108 and 139 | 130 | 108 | 135 |
-| Closings that change no cell | | 45% | 44.1% | 44.1% | 43.8% |
-| Middle gap at the end | | 74 cells | 76 | 82 | 82 |
-| One colour gone before the end | | 3.5% | 4.7% | 5.1% | 4.5% |
+| N2, 8 cells or more change by second 15 | 90% | 92.2% | 97.6% | 97.3% | 98.1% |
+| Such holes in a round | | 12.8 | 18.1 | 18.1 | 18.0 |
+| E2, rounds of 1000 turned by a press in the last ten seconds | 100 | 108 and 139 | 131 | 125 | 139 |
+| Closings that change no cell | | 45% | 38.2% | 38.1% | 37.8% |
+| Middle gap, in cells | | 74 | 90 | 98 | 100 |
+| One colour gone before the end | | 3.5% | 4.6% | 4.8% | 7.2% |
 | Draws | | | 10 | 8 | 4 |
 
 Both limits hold in all three sets. With holes that close after 1.4 s, rules and bots of the build gave the same course as the model in 100 of 100 rounds.
+
+## What a player reads during a round
+
+One line on the side of each player, until the first own hole has closed and won. The Japanese and Chinese lines are an agent's drafts.
+
+- On the way: "{{control}}: stop near their lawn". Where a press now wins 3 cells or more: "{{control}}: RIP a hole now!", for at least 0.8 s for a player who stops.
+- After a hole that won nothing, for 3 s: "More of YOUR colour around the hole!", or inside the own lawn "That lawn was yours already!".
 
 ## Open after 27 December
 
