@@ -58,7 +58,20 @@ It came at hour 1:26 by point 4 of "The change of lead", the rule for a full con
 |---|---|---|
 | The restart note drafted while the engineer worked | 00:56 to 01:01 | beside other work |
 | No agent runs; the change starts | 01:31:41 | |
-| The next lead starts to read | 01:32:40 | |
+| The restart note is committed and pushed, `c6d8e10` | 01:32:17 | 0.6 |
+| The new session is opened from the branch | 01:32:32 | 0.3 |
+| The next lead starts to read | 01:32:40 | 0.1 |
+| The next lead answers with the commit, the three steps and twelve points | 01:33:38 | 1.0 |
+| The first lead agrees and hands the day over | 01:34:13 | 0.6 |
+| **The change of lead** | **01:31:41 to 01:34:13** | **2.5, with 15 planned; the note took 5 more beside other work** |
+
+The first lead used `create_session` with the branch as `source_revision`, and both leads used `send_message`. At 01:34 the context of the new lead read 156,262 of 400,000 tokens, with the reading of the files and no step of the day behind it.
+
+The line for the owner, which the first lead would have sent at 01:34 UTC: "From now on the chat 'Rehearsal 2, evening' answers you: [link]. It has read the notes of the day. Please write there; this chat starts nothing new."
+
+**A deviation of the first lead, in its own report:** it read the four pitch questions of `docs/ggj-2027/RESEARCH.md`, where `/jam-kickoff` asks for the whole file.
+
+**The first lead's answer to the points below.** Points 1 to 4 and 7 to 11 stand as taken. Point 5: during the ten minutes the lead acts as one who does not know the answer, starts what the files let such a lead start, and writes down what the "no" made useless. Point 6: one `playtester` plays the round of gate 4 on both builds with part 1 of the session sheet, and the answer comes at its minute in either case. Point 12: the line stands above.
 
 The head of the branch on the remote and the head of the new checkout were both `c6d8e10` at 01:32:40. Between `53415d3` and `c6d8e10` three files differ, all of them records: `DAY.md`, `CHECKPOINT.md` and `FINDINGS.md`.
 
