@@ -18,15 +18,27 @@ globalgamejam.org refuses automated requests, so no agent has seen the jam's for
 
 **A second copy.** The machine of the lead's session can disappear with every file that is in no other place. The lead works in this order:
 
-1. The source commit is pushed before the packaging starts.
+1. The source commit is pushed before the packaging starts. The package is made in a checkout of its own, with the block below this list, so the game's branch can take new commits meanwhile.
 2. Directly after the packaging, the lead sends both zips and `SHA256SUMS` to the owner in the chat, and the owner saves them on the laptop.
-3. The pictures and the recording are made, and the lead sends them the same way. The game's branch stays at the source commit until they exist, because `scripts/capture-play.mjs` stops on another commit.
+3. The pictures and the recording are made, and the lead sends them the same way. The checkout of the package stays at the source commit until they exist, because `scripts/capture-play.mjs` stops on another commit.
 4. The lead writes the source commit and the hashes into the table above, commits this sheet as `SUBMISSION.md` in the game's folder and pushes it. The source zip leaves that file out. The sheet is committed and pushed again when the texts are filled in.
+
+**The package in its own checkout**, from the repository root. `npm ci` stands between the packing and the pictures, because the packing installs its npm packages in another folder and the pictures need them in this one.
+
+```sh
+export TMPDIR="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/.scratch/browser-files" && mkdir -p "$TMPDIR"
+git worktree add --detach .scratch/pack-<source commit> <source commit> &&
+  cd .scratch/pack-<source commit> &&
+  scripts/package-submission.sh ./<slug> <slug> .scratch/submission-kit &&
+  npm --prefix <slug> ci &&
+  node scripts/capture-play.mjs play <slug> .scratch/submission-kit/submission/<slug>-<version> &&
+  node scripts/capture-play.mjs round <slug> .scratch/submission-kit/development/<slug>/<version> .scratch/submission-kit/round.mp4 --locale <en, ja or zh-Hans> --player <module>
+```
 
 **The same package again.** When the zips are lost, the lead makes them again from the source commit in the table with the block below, from the repository root. A restart note that names the branch and the source commit can point here for the commands. The packing runs the full check, so the machine needs the Chromium of Playwright ("Running things here" in `CLAUDE.md`). It took 6.0 minutes on 26 December 2026, and 7.3 on another machine with no npm packages stored beforehand.
 
 ```sh
-mkdir -p .scratch/browser-files && export TMPDIR="$PWD/.scratch/browser-files"
+export TMPDIR="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/.scratch/browser-files" && mkdir -p "$TMPDIR"
 git fetch origin <branch>
 git worktree add --detach .scratch/again-<source commit> <source commit> &&
   cd .scratch/again-<source commit> &&

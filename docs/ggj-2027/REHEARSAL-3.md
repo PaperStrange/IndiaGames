@@ -74,12 +74,14 @@ The owner picks with both numbers and with what the audience did in those second
 
 A gate of 1 to 4 that is still open or untested is tested on the same day. The round of a pair serves gate 3. Gate 2 is asked after "What stood out?", and for that pair the card on the table shows the title only. Gate 1 needs a person who has seen neither the game nor the card: watcher 2 answers it on arrival, before the demo. The two-metre reading of the booth page is watcher 2's as well, after the demo. Without watcher 2, gate 1 reads "not tested" and watcher 1 reads the booth from two metres. Gate 4 rests on the owner's own round.
 
+**When measures of 2 January are still open** ([`REHEARSAL-2.md`](REHEARSAL-2.md), "What moves to 10 January"), pair A plays the build that keeps the log, made with `npm run build:session` from the commit of the booth. The owner says A3 of the session sheet beside L and presses 0 after the last round of the pair, with a yes from both. The strokes of M7 stand on the booth page of pair A. The gates of that round are recorded with the name of this build, and pair B and the watchers see the build of the upload.
+
 ## The package
 
 From the repository root, with the game's branch checked out:
 
 ```sh
-mkdir -p .scratch/browser-files && export TMPDIR="$PWD/.scratch/browser-files"
+export TMPDIR="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/.scratch/browser-files" && mkdir -p "$TMPDIR"
 scripts/package-submission.sh <game-folder> <game-id> .scratch/submission-kit
 npm --prefix <game-folder> ci
 node scripts/capture-play.mjs play <game-folder> .scratch/submission-kit/submission/<game-id>-<version>

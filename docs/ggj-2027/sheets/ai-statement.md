@@ -28,6 +28,15 @@ These words stay out of every text about the game: "hand-drawn", "handcrafted", 
 | No person outside the team has played | No person outside the team has played the game yet. |
 | A rehearsal, in place of "In the 48 hours" and "in these 48 hours" | On the practice day of [date] |
 | A rehearsal, in place of "Before the jam" and "before the jam" | Before the practice day |
+| The credits, when the owner has not chosen the idea or played | Idea, code, with the pictures it draws and the sounds it plays, texts and translations: AI agents (Claude). Published by [owner's name as it shall appear]. |
+
+**The spoken answers in the same cases.** The sentence "I chose the idea, played every build and decided what stayed" of the first spoken answer is replaced by the lines that are true. The first spoken answer of a rehearsal is otherwise said as it stands, and the second one opens with "Before the practice day" and ends with "on the practice day".
+
+| When | English | 简体中文（草稿） | 日本語（下書き） |
+|---|---|---|---|
+| The owner has not chosen the idea | The agents proposed the idea and chose it. | 想法是它们提出来、也是它们选定的。 | アイデアを出したのも、選んだのもAIです。 |
+| The owner has not played a build | I have not played it myself yet. | 我自己还没有玩过。 | 私自身は、まだ遊んでいません。 |
+| The owner has chosen the idea and played some builds | I chose the idea and played some of the builds. | 想法由我来选，其中几个版本我亲手玩过。 | アイデアを選んだのは私で、いくつかの版は自分で遊びました。 |
 
 ## A short form
 

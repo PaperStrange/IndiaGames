@@ -43,3 +43,10 @@ The three times of each danger, the two differences and the words of the call go
 Telephone and browser: ________________________ Date: ____________ Nobody had the minute: ____
 
 Send the three readings to the lead. One "no" goes to the starter workshop as a defect, with the telephone and the browser.
+
+**With one guest: the lines A1 and B.** You sit beside the guest and play the other side. Say these two in the place of A1 and B of the session sheet. Every other line is said as printed.
+
+| | English | 简体中文（草稿） | 日本語（下書き） |
+|---|---|---|---|
+| A1 | Would you like to play a game with me? It takes about 45 minutes with a few questions at the end. You can stop at any time. | 你想和我一起玩一个游戏吗？加上最后几个问题，大约四十五分钟。中途随时可以停。 | 私と一緒に、ゲームをしてみませんか。最後の質問も入れて、四十五分くらいです。途中でいつでもやめられます。 |
+| B | Please play the way you would at home. I play the other side and only follow: I press a key after you have pressed one. The game is being tested, and I stay quiet while we play. | 请像在家里一样玩。我玩另一边，只跟着你：你按了键，我才按。这是在测试游戏，玩的时候我不说话。 | おうちにいるときのように遊んでください。私はもう一人の側で、あなたがキーを押した後にだけ押します。これはゲームのテストです。遊んでいる間、私は黙っています。 |
