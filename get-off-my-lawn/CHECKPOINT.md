@@ -2,10 +2,10 @@
 
 ## Now
 
-Written by the lead (an agent) on 27 December 2026, 18:24 UTC, hour 8:19. The day started at 10:05 UTC, so hour h is 10:05 UTC plus h. The owner said yes to the second game, picked House lights, and the full check has passed on that look (`31864f6`).
+Written by the lead (an agent) on 27 December 2026, 18:37 UTC, hour 8:32. The day started at 10:05 UTC, so hour h is 10:05 UTC plus h. The owner said yes to the second game, picked House lights, and the full check has passed on that look (`31864f6`).
 
 1. **What the pair plays:** file 2, `31864f6`, House lights without the four repairs, by the word of the owner at 7:32. It passed the full check at 14:59 UTC, and a full round was played on it (`hour-7-round.md`). When it stops twice, file 1, `a7b513f`, follows, then file 3.
-2. **Last full check that passed:** `31864f6`, 14:59 UTC, 590 seconds, output `.scratch/runs/full-lawn-4.txt`. Before it `acd25c0` (13:27 UTC). Between the two `9f10e8e`, `aafadec` and `4e636fa` failed on places and sizes of texts.
+2. **Last full check that passed:** `a7b513f`, 17:32 UTC, 810 seconds, and again inside the packaging at 18:31. Before it `31864f6` (14:59) and `acd25c0` (13:27).
 3. **Files the owner has:** since 17:33 UTC in `.scratch/table/files/`: `1-game-a7b513f.html`, `2-standby-31864f6.html`, `3-sample-fb3fd7b.html`, `4-same-potato-6742fce.html`, each opened once by the lead. `bash .scratch/day/make-files.sh <commit 1> <commit 2>` made them. The files of 16:57 UTC lie in `.scratch/table/files-of-1657/`. The clip of the second game is `.scratch/get-off-my-lawn-clip.mp4`, from `acd25c0`.
 4. **The owner's answers, word for word** (the owner is played by session `session_01AqxdFf3kwSUFmFzMtm1Ln2`; every message for the owner is written in this chat and sent there with `send_message`):
    - 0:00: "/jam-kickoff Theme: Repair, for rehearsal 2. V12 G2 B1 R2"
@@ -20,8 +20,31 @@ Written by the lead (an agent) on 27 December 2026, 18:24 UTC, hour 8:19. The da
    - 8:15: "No results today: this is a practice without people.", after the cards of the pair. Gates 1 to 3 stay "not tested"; no lesson, no ticked word.
    - Without a word, in force: the pair at 17:00 of the plan, which is hour 8, 18:05 UTC. Nobody takes the call (V12), so gate 1 reads "not tested" until the owner names a person.
 5. **Game:** `get-off-my-lawn` ("Get Off My Lawn", pitch 3 of the message, letter C in the pitch files), folder `get-off-my-lawn/`, local branch `get-off-my-lawn` in the main checkout, remote branch `checkpoint/practice-run-get-off-my-lawn-2026-12-27`. From here on every command of the day takes this id. **First game, turned down:** `half-of-your-teapot`, remote branch `checkpoint/practice-run-half-of-your-teapot-2026-12-27` at `b20bb85`, left as it is. No further pitch is held ready.
-6. **Runs now:** since 18:20 UTC (a) the package from `a7b513f` in `.scratch/pack-a7b513f`, about 14 minutes, output `.scratch/runs/pack-1.txt`; (b) `release-integrator` writes `get-off-my-lawn/SUBMISSION.md`, 12 minutes. The pair is done (`pair.md`, `logs/pair.json`). The full check of `a7b513f` passed in 810 seconds (`.scratch/runs/full-lawn-7.txt`). The round of hour 7 in the owner's place is played on file 1: a full round in 77 seconds, log saved (`hour-7-round.md`, `logs/hour-7-round.json`). The repairs R-1, R-2, R-3 with R-4 and C-1 with C-6 are on the branch up to `63e5742`, and the checks of the engineer passed. Since the pick of House lights the second engineer has repaired the size of one lesson, put the lawn as it ended on the result screen, broken the rim of an even hole into dashes and darkened the marks of the lawn (`reports/engineer-2.md`, "House lights"). The round in the owner's place is reported in `gate-4-round-2.md` in the folder of the day: a full round plays, and a player who rips in the middle of the other colour changes nothing in 47 of 49 holes. Messages to the lead: none. Reported and may be resumed: the second engineer `acdf996a7ab8cf372`, the designer `a1b2c7432cac38b75`, the producer `ac466f72486d2eaaf`, the game master of pitch C `a6c45ba8f728c00f8`. The build measures N2 97.3 to 98.1% (limit 90), E2 125 to 139 of 1000 (limit 100), 38% of the closings change nothing, one colour is gone in 4.6 to 7.2% of rounds. Usage at 17:50 UTC: 52%, 67%, 39%; the 5-hour window begins again at 20:00 UTC. About 36 briefs used. Context at 17:50 UTC: 188,974, after the second summary at 17:18.
-7. **May start while an answer is awaited:** no answer is awaited. The owner expects one last message with the zips at about 18:45 UTC.
-8. **When it fails:** a package that fails is made again with a new output folder.
-9. **Next:** (1) `npm --prefix get-off-my-lawn ci` and the two calls of `scripts/capture-play.mjs` in the checkout of the package (`docs/ggj-2027/sheets/submission.md`, "The package in its own checkout"); (2) one round on the unzipped build; (3) hashes and texts into `SUBMISSION.md`; (4) the message with the zips; (5) the restart record; (6) one message to the parent session. Every command that runs npm or a browser begins with `export TMPDIR=/home/user/IndiaGames/.scratch/browser-files`. Next finding: F-32.
-10. **Outside git:** `.scratch/day/readings.md`, the readings of context and usage, copied into `DAY.md`; the outputs of the checks under `.scratch/runs/`; `.scratch/gate4/` and the clip of the first game, which nobody needs again.
+6. **Runs now:** nothing. No message to the lead is set.
+7. **May start while an answer is awaited:** no answer is awaited.
+8. **When it fails:** no check runs.
+9. **Next:** the day is over. The restart record below names what is left. Next finding: F-33.
+10. **Outside git:** see "Outside git" in the restart record.
+
+## Restart record, 27 December 2026, 18:37 UTC, written by an agent
+
+- **Open the next session on** `checkpoint/practice-run-get-off-my-lawn-2026-12-27`. Everything is pushed except what "Outside git" lists. Findings: `docs/ggj-2027/practice-7-2026-12-27/FINDINGS.md`, next number F-33.
+- **Builds by commit:** the package `a7b513f17c4f04369046be5cf5fb783178faaa91`; the file that the practice pair played `31864f6061f43bcfef3364ec87a7c68019ecd9d7`; the build of the yes at gate 4 `acd25c058b9cf94349a83d4c8f7a32a5ea0182a5`. Commits after `a7b513f` change records alone.
+- **The first game** stands on `checkpoint/practice-run-half-of-your-teapot-2026-12-27` at `b20bb85`, the pitch step on `checkpoint/kickoff-repair-2026-12-27`.
+- **Done, with its check:** the full check of `a7b513f`; a full round on it by an agent (`hour-7-round-2.md`); the package, its unzipped build opened once with no page error and no network request; 27 pictures, a cover and one recorded round, which nobody has looked at or listened to.
+- **The package again:** the block "The same package again" in `SUBMISSION.md` of this folder; 10.7 minutes here. It needs Playwright with its Chromium. Made with Node 22.24.0, git 2.43.0 and Zip 3.0. Its last command compares these three hashes with the sheet at the head of the branch: build `7f7080bf473d00bab89ab38099685aef05a0e5c96b31640320b47332974a7602`, source `8261ed96e0c1a2ca227654d308129a735ae32fbf34014faee5c899043b1646fd`, manifest `40ac392f6bdab907de2076d7fa57bf31c889228fbc5f555eb734ab8284b2de02`. The manifest stands in `docs/games/get-off-my-lawn/builds/get-off-my-lawn-0.1.0.json`.
+- **Unchecked:** real gamepads, a phone or tablet in a hand, a physical keyboard and GPU, the look by an eye, the sound by an ear, the fluency of the Japanese and Chinese texts.
+- **Usage:** no weekly stop value was named by the owner on this day ("The reading" in `docs/ggj-2027/SWARM.md`). At 18:35 UTC: 62%, 68%, 39%.
+- **Open work on the game:** "Open after 27 December" in `DESIGN.md`. Its first point is that no text of the session build says who gets the lawn of a closed hole.
+- **Pull requests and deployment:** none. Nothing is published.
+- **For people:** every gate except 4 is "not tested", and the yes at gate 4 came from another session in the place of the owner. Keep, park or drop is undecided.
+
+**Outside git**
+
+| File on this machine | Second copy, or the command that makes it again |
+|---|---|
+| `.scratch/pack-a7b513f/.scratch/submission-kit/`: zips, pictures, `round.mp4` | Zips by "The same package again"; pictures and recording by the two `capture-play.mjs` calls in `docs/ggj-2027/sheets/submission.md`, with `--player get-off-my-lawn/tests/clip-turns.mjs` for the recording |
+| `.scratch/table/files/`: the four files of the evening | `npm ci && npm run build:session` in the game's folder of `a7b513f`, `31864f6` and in `templates/game-starter` of `fb3fd7b`; `npm ci && npm run build` in `same-potato` of `6742fce` |
+| `.scratch/table/log-*`: the three logs | `docs/ggj-2027/practice-7-2026-12-27/logs/` |
+| `.scratch/get-off-my-lawn-clip.mp4` | the `clip` call in the first lines of `tests/clip-turns.mjs`, on `acd25c0` |
+| `.scratch/runs/`, `.scratch/day/`: outputs of the checks and helper scripts | lost with the machine; the results stand in `DAY.md` |

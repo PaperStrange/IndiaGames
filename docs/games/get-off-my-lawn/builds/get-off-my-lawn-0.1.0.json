@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "kind": "development-preview",
+  "official_release": false,
+  "game": "get-off-my-lawn",
+  "version": "0.1.0",
+  "source_commit": "a7b513f17c4f04369046be5cf5fb783178faaa91",
+  "build_inventory_sha256": "7091f132fec59375da88387d448d54e31547ae5455270df14e5d9c29bcaabcd8",
+  "build_files": {
+    "index.html": "e45cbe730c39af13f5ad533d59a2842584d3052dca3fb4b74edbe2f20cc905fa",
+    "phaser-parts-licenses.txt": "dc1f2ea129e1d3f8b391775fac3aa3d70dafaef39b7cffdf6da53cc9c0852c7c",
+    "third-party-notices.txt": "4c94ed381a09f963f708b06f64d49587b484c77dddad00d8b3ea162163c5c071",
+    "vite-LICENSE.txt": "667e5b2e4df46cf3e8720232143469e2823c353f6efdfa7d1d2aea7ea327c277"
+  },
+  "build_bytes": 1747523,
+  "public_path": "development/get-off-my-lawn/0.1.0/"
+}

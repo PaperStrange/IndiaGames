@@ -50,6 +50,7 @@ The threshold of this session is 367,000 of 400,000 tokens. `get_session` renews
 | 15:57 | 5:52 | The review is in, the repairs start | 307,661 |
 | 16:50 | 6:45 | The reading before the files of hour 7 | 341,202 |
 | 17:50 | 7:45 | The reading before the pair, after summary 2 | 188,974 |
+| 18:22 | 8:17 | The last turn before the package | 242,978 |
 
 ## 3. A fresh reader, three times
 
@@ -115,6 +116,9 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 | The new files 1 and 2 | | 0.8 | 17:32 to 17:33 |
 | The round on the new file 1 in the owner's place | | 5 | 17:33 to 17:38 |
 | The pair, by one agent in both seats | 45 | 15 | 18:05 to 18:20 |
+| The package with its full check, both zips and the manifest | 20 with the two rows below | 10.7 | 18:20 to 18:31 |
+| 27 pictures with a cover, and one recorded round | | 3.7 | 18:31 to 18:35 |
+| The texts of the package, beside it | | 1.6 | 18:21 to 18:22 |
 
 | Before the launch of | UTC | 5-hour window | `seven_day` | Second weekly field |
 |---|---|---|---|---|
@@ -132,6 +136,23 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 | The cold play, the review | 15:51 | 6% (new window since 15:00) | 61% | 36% |
 | Before the files of hour 7 | 16:45 | 28% | 64% | 38% |
 | Before the pair | 17:50 | 52% | 67% | 39% |
+| The package stands | 18:35 | 62% | 68% | 39% |
+
+**The end.** The package stood at 18:35 UTC, hour 8:30, 15 minutes ahead of the row that makes it. The pair took 15 of its 45 minutes, because an agent speaks to nobody. About 38 briefs ran. The day took 16 points of `seven_day` and 3 of the second weekly field, with every other session of the account in the same figures.
+
+| File of the package, from `a7b513f` | SHA-256 |
+|---|---|
+| `get-off-my-lawn-0.1.0-build.zip` | `7f7080bf473d00bab89ab38099685aef05a0e5c96b31640320b47332974a7602` |
+| `get-off-my-lawn-0.1.0-source.zip` | `8261ed96e0c1a2ca227654d308129a735ae32fbf34014faee5c899043b1646fd` |
+| `get-off-my-lawn-0.1.0.json` | `40ac392f6bdab907de2076d7fa57bf31c889228fbc5f555eb734ab8284b2de02` |
+
+**Five lessons of the lead** (an agent's, beside "none given" of the owner):
+
+1. One chat carried the day from the draw to the package through two summaries. The first one took 58 seconds, the second none that could be noticed.
+2. The note of the day and the remote branch were enough for three fresh readers: none of the 22 places was left open. The next steps still held guesses.
+3. The full check decided the evening. It ran 12 times on the two games, the packaging included, and failed 7 times, and two of the failures lay in the check.
+4. The review and the cold play found in 13 minutes what the pitch step, the bots and two rounds had passed. They belong directly after the first playable of a game.
+5. A choice given to the owner carries both sides in the same message.
 
 ## 6. The ten findings that would cost the most
 
