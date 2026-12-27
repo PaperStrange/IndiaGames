@@ -28,7 +28,7 @@ Then go on with M and I of the session sheet.
 
 **1. One round with a caller, between M and I.** The film of one more round can give two times that no source of the team holds: from a danger on the screen to the first call of a watcher, and from that call to the player's press. Card G-21 of `docs/knowledge/game-design.md` compares their sum with the seconds that the game leaves for a call. The round needs the voices on the film, so the owner decides on the morning (code R of [`REHEARSAL-2.md`](../REHEARSAL-2.md)), and each guest decides at the table.
 
-**It takes place when all of these hold.** You chose R1 this morning. Two guests came. Both said yes to A2. The lead's message with the file names a danger that a watcher can call. After line M the stopwatch shows minute 42 or less. Otherwise say I.
+**It takes place when all of these hold.** You chose R1 this morning. Two guests came. Both said yes to A2. The lead's third message of 16:00 names a danger that a watcher can call. After line M the stopwatch shows minute 42 or less. Otherwise say I.
 
 1. Say R. One "no", or one guest who hesitates, ends it there: say I.
 2. One guest keeps a seat. You take the other seat and play without a word. The other guest stands behind the players, where the camera hears them.
