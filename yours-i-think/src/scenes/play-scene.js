@@ -72,8 +72,9 @@ export class PlayScene extends Phaser.Scene {
     this.reducedMotion = prefersReducedMotion();
 
     this.updateGround = addGround(this, 'play');
-    // 音量的那一行、目标与教学在场地上的图形之前创建，图形从它们的上面经过。目标在整局里都写在时钟的下面
+    // 创建的次序就是从下到上的次序：音量的那一行、地上的坑与影子、目标与教学、其余的图形。目标在整局里都写在时钟的下面
     addVolumeKeys(this);
+    this.createGroundMarks();
     addText(this, width / 2, GOAL_CENTRE_Y, t(MODE_GOAL_KEYS[data.mode]), SIZES.smallestText, 'other').setOrigin(0.5);
     this.lessons = addLessons(this, controlLabelKeys(this.inputs));
     this.createField();
@@ -82,14 +83,21 @@ export class PlayScene extends Phaser.Scene {
     this.draw();
   }
 
-  // 按从下到上的顺序创建场地上的图形
+  addHidden(texture) {
+    return this.add.image(0, 0, texture).setVisible(false);
+  }
+
+  // 平铺在地上的坑、影子与它的时钟
+  createGroundMarks() {
+    this.craters = Array.from({ length: TUNING.rock.count }, () => this.addHidden('crater'));
+    this.shadow = this.addHidden('shadow');
+    this.shadowClock = this.addHidden('shadow-clock');
+  }
+
+  // 按从下到上的顺序创建场地上其余的图形
   createField() {
     const { players } = this.state;
-    const addHidden = (texture) => this.add.image(0, 0, texture).setVisible(false);
-    this.craters = Array.from({ length: TUNING.rock.count }, () => addHidden('crater'));
-    this.shadow = addHidden('shadow');
-    this.shadowClock = addHidden('shadow-clock');
-    this.flats = players.map((player, index) => addHidden(FLAT_TEXTURES[index]));
+    this.flats = players.map((player, index) => this.addHidden(FLAT_TEXTURES[index]));
     const { width, height, centre } = PLAYER_FIGURE;
     this.playerSprites = players.map(({ x, y }, index) =>
       this.add
@@ -97,12 +105,12 @@ export class PlayScene extends Phaser.Scene {
         .setOrigin(centre.x / width, centre.y / height)
         .setFlipX(index === 1),
     );
-    this.shells = players.map(() => addHidden('shell'));
-    this.slowMarks = players.map(() => addHidden('slow'));
-    this.swings = players.map(() => addHidden('swing'));
+    this.shells = players.map(() => this.addHidden('shell'));
+    this.slowMarks = players.map(() => this.addHidden('slow'));
+    this.swings = players.map(() => this.addHidden('swing'));
     // refusalMarks[index] 在玩家 index 的按下没有作用时显示片刻
     this.refusalMarks = players.map(({ x, y }) => this.add.image(x, y, 'refused').setVisible(false));
-    this.rock = addHidden('rock');
+    this.rock = this.addHidden('rock');
     this.sparks = addSparks(this);
     // flatUntilSeconds[index] 之前，玩家 index 被压扁的样子留在地上
     this.flatUntilSeconds = players.map(() => -Infinity);

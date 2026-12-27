@@ -13,8 +13,9 @@ npm run build:session  # writes dist-session/index.html, the file for a session 
 npm run check:quick    # unit tests, build and one round by two bots in stepped time; run it after every change
 npm run check:layout   # build, then every text or sign that overlaps another or leaves the screen, in every look and language
 npm run check:look -- slant house-lights plain   # build, then the contrasts of each named look
-npm run check          # unit tests, both builds, then the six browser suites side by side
+npm run check          # unit tests, both builds, then the seven browser suites side by side
 node tests/browser.mjs # the full game suite, after npm run build
+node tests/field-browser.mjs # the field in every step of a round, after npm run build
 ```
 
 Every command that starts a browser needs the variable `TMPDIR` to name an existing folder.
@@ -38,7 +39,7 @@ A round starts when both players have pressed their slap key on the title screen
 - **Rules** (`src/rules.js`): `stepRound(round, seconds, inputs, tuning)` is pure. It returns the next round and the list of what happened in this step (`swing`, `pass`, `rock` and so on). `tests/rules.test.mjs` holds one test for each row of the table "The rule in numbers".
 - **Play scene** (`src/scenes/play-scene.js`): reads the input of both players, calls `stepRound` once per step, draws the round and hands every happening to `happen` (`src/feel.js`). `src/events.js` gives each happening its sound and its effects.
 - **The shadow**: the outer edge of the disc is the 120 world px within which a rock also takes an egg from the other player. The ring on it closes during the six seconds and is the clock. In the last two seconds both are white.
-- **The field** of the figures reaches from y 166 to y 590 (`field` in `src/tuning.js`), so the HUD above and the lessons below stay clear. The goal line, the lessons and the volume line are drawn under every figure.
+- **The field** of the figures reaches from y 166 to y 590 (`field` in `src/tuning.js`), so the HUD above and the lessons below stay clear. The goal line and the lessons are drawn above the craters, the shadow and its ring, and under every other figure. The volume line is drawn under every figure.
 - **Figures**: `src/looks/figures.js` holds the outlines of both players for the looks `plain` and `slant`; `house-lights` has its own in pixels. A screen names the players by number alone.
 - **Bots** (`src/bots.js`): `playAct` is the policy "Act" of the pitch, and both bots of the checks play it. `playChase` keeps both players close together for the recorded clip (`tests/turns.mjs`).
 - **What the checks know** of this game stands in `tests/game.mjs`.

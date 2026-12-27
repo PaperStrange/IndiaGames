@@ -55,6 +55,9 @@ export const THING_TEXTURES = [
   'burst',
 ];
 
+// 平铺在地上的图形，它们画在目标与教学的文字下面。其余的图形画在这些文字上面
+export const GROUND_TEXTURES = ['crater', 'shadow', 'shadow-clock', 'shadow-warn', 'shadow-clock-warn'];
+
 // 停在画面上的图标的 texture：领先的玩家的标记、静音控件的两个状态、结算画面停留时间里的圆点。每个玩家平时的 texture 也是图标
 export const SIGN_TEXTURES = ['lead', 'sound-on', 'sound-off', 'wait-dot'];
 

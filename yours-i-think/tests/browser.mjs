@@ -681,7 +681,8 @@ async function assertRefusedAct(page, key, playerIndex, label) {
 
 // 从现在起观察一局里的蛋，用 readEggRecording 取回记录 { steps, losses, wrongLeads, coverings }：
 // losses 是每一次少了蛋，每一项是 { player, loss, lossText }，lossText 是那一刻写在这个玩家的 HUD 里的数字；
-// wrongLeads 是领先的标记与蛋的数量不一致的步数；coverings 是画在一个玩家的图形上面并且盖住他的文字
+// wrongLeads 是领先的标记与蛋的数量不一致的步数；coverings 是画在一个玩家的图形上面并且盖住他的文字。
+// 哪一个画在上面，由 depth 与 children.list 里的次序一起决定
 const startEggRecording = (target) =>
   target.evaluate(() => {
     const recording = { steps: 0, losses: [], wrongLeads: 0, coverings: [] };
@@ -698,13 +699,15 @@ const startEggRecording = (target) =>
         if (players[player].isLeadShown !== score > scores[1 - player]) recording.wrongLeads += 1;
       });
       scoresBefore = scores;
-      const texts = window.game.scene.getScene('play').children.list.filter((object) => object.type === 'Text' && object.visible);
+      const { list } = window.game.scene.getScene('play').children;
+      const texts = list.filter((object) => object.type === 'Text' && object.visible);
+      const isDrawnAbove = (upper, lower) => upper.depth > lower.depth || (upper.depth === lower.depth && list.indexOf(upper) > list.indexOf(lower));
       for (const figure of window.listFigures().players) {
         const box = figure.getBounds();
         for (const text of texts) {
           const { left, right, top, bottom } = text.getBounds();
           const isOver = left < box.right && right > box.left && top < box.bottom && bottom > box.top;
-          if (isOver && text.depth > figure.depth) recording.coverings.push(text.text);
+          if (isOver && isDrawnAbove(text, figure)) recording.coverings.push(text.text);
         }
       }
     });

@@ -12,6 +12,7 @@
     "test:browser": "run-p --continue-on-error --aggregate-output \"browser:*\"",
     "browser:layout": "node tests/layout-browser.mjs",
     "browser:game": "node tests/browser.mjs",
+    "browser:field": "node tests/field-browser.mjs",
     "browser:frames": "node tests/frames-browser.mjs",
     "browser:session": "node tests/session-browser.mjs",
     "browser:look": "node tests/look-browser.mjs",
