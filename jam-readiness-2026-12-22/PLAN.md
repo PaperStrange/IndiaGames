@@ -7,7 +7,7 @@ The plan joins four plans written from four angles (the showcase, the clock, the
 ## From the owner, 22 December 2026
 
 - "Ignore the limit cause I have a full rest, focus on the target: winning the game!"
-- "Maybe you should assign more tasks to the subsession using opus 5.6 instead of running all by your self. Make sure all sub session have a clear mindset of its own work and context"
+- "Maybe you should assign more tasks to the subsession [on the cheaper model] instead of running all by your self. Make sure all sub session have a clear mindset of its own work and context"
 - Rehearsal 2: "plan as A", which was Saturday 2 January 2027.
 - The other answers of the day are in `OWNER-ANSWERS-2026-12-22.md`.
 

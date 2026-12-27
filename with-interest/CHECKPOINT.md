@@ -1,13 +1,13 @@
 # Checkpoint — 21 December 2026, 08:15 UTC
 
-Written by the routine-queue lead, a sub-session on Opus created on 20 December 2026 by the project's lead session at the owner's instruction. The 5-hour window resets at 10:50 UTC; the weekly figure stands at 63%. The next run of the routine queue starts at 10:55 UTC.
+Written by the routine-queue lead, a sub-session on the cheaper model created on 20 December 2026 by the project's lead session at the owner's instruction. The 5-hour window resets at 10:50 UTC; the weekly figure stands at 63%. The next run of the routine queue starts at 10:55 UTC.
 
 The owner, 21 December 2026: "Merge pr #50, #51 and ensure there is no open pr left."
 
 ## The owner's words that govern this work
 
 - 14 December 2026, 16:51 UTC: "Keep an eye on the running tasks before 5hour allowance is approaching at 95% or more".
-- 16 December 2026: "Set up an automatic task when 5 hour limit gone away and ignore the limit of fable only, push forward your work hardly cause the date is urging for the GGJ". The goal is Global Game Jam 2027 (25 to 31 January 2027).
+- 16 December 2026: "Set up an automatic task when 5 hour limit gone away and ignore the limit of [the lead's model] only, push forward your work hardly cause the date is urging for the GGJ". The goal is Global Game Jam 2027 (25 to 31 January 2027).
 - 18 December 2026, the look per game: "For my choice, I would like to pick 3122 for each game" (recorded in `docs/polish-sprint-2026-12-16/LOOK.md`).
 - 20 December 2026: "Merge pr 46 and 48, keep all the cards" (all 52 cards of `docs/polish-sprint-2026-12-16/CARDS.md` are kept) and "Yes, push the repaired cards onto the game branches" (by fast-forward, as each topic passes its game's checks).
 - 20 December 2026, 05:28 UTC, the owner's role in the jam: "Source and player".
@@ -66,8 +66,8 @@ The owner, 21 December 2026: "Merge pr #50, #51 and ensure there is no open pr l
 - 20 December, the 5-hour window and the weekly figure of the lead's model: 04:53 UTC 2% and 0%; 05:00 21% and 4%; 05:14 38% and 5%; 05:26 60% and 9%; 05:33 78% and 12%; 09:55 5% and 16%; 10:25 39% and 21%; 15:00 0% and 22%; 15:54 57% and 29%.
 - 20 December, 15:55 to 16:15 UTC, the routine-queue sub-session: four agents with clock limits, beside the parent's last agents, took the 5-hour window from 58% to 75%.
 - 20 December, 19:55 to 23:25 UTC, the routine-queue sub-session alone: about thirty agents, at most five at a time, each with a clock limit, took the 5-hour window from 0% to 74% and the weekly figure from 50% to 61%. In that time they finished the 52 cards, four new versions, two pull requests with two review rounds each, and the jam track's records and studies.
-- A call of the lead in its long conversation costs about 2 points of the 5-hour window and about 0.37 points of the weekly figure of the lead's model. An agent on Opus costs about a quarter of a point of the window per minute and nothing of that weekly figure.
-- Since 20 December a sub-session on Opus leads the routine queue. Agents carry clock limits in their briefs, work in one checkout each, and hand over to each other through files or commit subjects.
+- A call of the lead in its long conversation costs about 2 points of the 5-hour window and about 0.37 points of the weekly figure of the lead's model. An agent on the cheaper model costs about a quarter of a point of the window per minute and nothing of that weekly figure.
+- Since 20 December a sub-session on the cheaper model leads the routine queue. Agents carry clock limits in their briefs, work in one checkout each, and hand over to each other through files or commit subjects.
 
 For a jam: narrow briefs that name files and commands, agents on a model that leaves the lead's weekly allowance alone, and a lead that launches and integrates.
 
