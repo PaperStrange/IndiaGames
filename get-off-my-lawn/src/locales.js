@@ -19,7 +19,7 @@ export const resources = {
       goalDuo: 'Most lawn wins!',
       turnHint: 'Turn your device sideways to play',
       language: 'Language (L): {{name}}',
-      lessonBorder: '{{control}}: walk to where the colours meet',
+      lessonBorder: '{{control}}: go where colours meet',
       lessonRip: '{{control}}: RIP a hole now!',
       keysSteerPlayerOne: 'W A S D',
       keysSteerPlayerTwo: 'Arrows',
