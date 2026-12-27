@@ -1,7 +1,7 @@
 // 读出每个画面的布局（先运行 npm run build）：在每个 look、每种语言与每个提供的 mode 里打开每一个画面，bot 玩完一局，
 // 途中每 0.2 秒读一次，所以只显示片刻的通知也在里面。然后读出一局的每一种结束的结算画面，以及用键盘、手指与 gamepad 开始的一局的全部教学。
 // 最后在一个名称很长的 build 里读出标题画面与结算画面，这样改写名称的人知道画面容得下多长的名称。
-// 通过说明：停着的文字与图标都在画面里，互相不重叠，倾斜的文字按它自己的四个角计算。
+// 通过说明：停着的文字与图标都在画面里，互相不重叠，倾斜的文字按它自己的四个角计算；每一段文字在横屏手机上都不小于 FLOORS.textCssPixels。
 // 用法：node tests/layout-browser.mjs [look 的 id ...]，没有写 id 时检查 src/looks/index.js 里的每一个 look。
 // 全部 look 的全部问题一起打印出来，有问题的时候以错误结束。
 import assert from 'node:assert/strict';
@@ -13,7 +13,7 @@ import { LOCALES } from '../src/locales.js';
 import { LOOKS } from '../src/looks/index.js';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { END_REASONS, PLAYER_TEXTURES, SIGN_TEXTURES } from './game.mjs';
-import { overlapDepth } from './look-measures.mjs';
+import { FLOORS, overlapDepth, PHONE_VIEWPORT } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
 import {
   assertBuildIsCurrent,
@@ -31,6 +31,7 @@ import {
 assertBuildIsCurrent('dist');
 const startedAt = performance.now();
 const VIEWPORT = { width: 1280, height: 720 };
+const PHONE_NAME = `${PHONE_VIEWPORT.width}x${PHONE_VIEWPORT.height}`;
 // 每种语言里一个很长的游戏名称，以及写着这些名称的 build 所在的文件夹
 const LONG_NAMES = { en: 'THE LANTERN KEEPERS OF HOLLOW BAY', ja: '月あかりの入り江と小さな灯台守たち', 'zh-Hans': '月光海湾与小小灯塔守护人的漫长一夜' };
 const LONG_NAMES_FOLDER = '.scratch/long-names';
@@ -45,7 +46,8 @@ const lookIds = process.argv.length > 2 ? process.argv.slice(2) : LOOKS.map(({ i
 const signTextures = [...SIGN_TEXTURES, ...PLAYER_TEXTURES.map(({ usual }) => usual)];
 
 // 让游戏前进 steps 步，然后读出一个 scene 里停着的全部文字与图标，返回 { width, height, items }：width 与 height 是 world 的尺寸。
-// 每一项是 { name, corners }，corners 是按顺序排列的四个角，倾斜的文字的角也倾斜。前进之后这个 scene 已经结束时返回 null。
+// 每一项是 { name, corners, fontSize }，corners 是按顺序排列的四个角，倾斜的文字的角也倾斜，fontSize 是文字的字号（world 像素），图标的是 null。
+// 前进之后这个 scene 已经结束时返回 null。
 // 场地上的图形与得分这样的文字从别的文字下面经过，所以不在里面
 const stepAndReadLayout = (page, sceneKey, steps) =>
   page.evaluate(
@@ -68,6 +70,7 @@ const stepAndReadLayout = (page, sceneKey, steps) =>
         .map((object) => ({
           name: isText(object) ? object.text.replaceAll('\n', ' / ') : object.texture.key,
           corners: [object.getTopLeft(), object.getTopRight(), object.getBottomRight(), object.getBottomLeft()].map(({ x, y }) => ({ x, y })),
+          fontSize: isText(object) ? parseFloat(object.style.fontSize) * object.scaleY : null,
         }));
       return { width: canvas.width, height: canvas.height, items };
     },
@@ -75,11 +78,16 @@ const stepAndReadLayout = (page, sceneKey, steps) =>
   );
 
 // 一个画面的全部问题，每一项是 { pair, depth, words }：pair 相同的问题是同样两段内容的同一个问题，数字的变化不算作不同，
-// depth 是重叠或者越过边缘的像素，words 是写出来的那一句话
+// depth 是重叠、越过边缘或者字号不足的像素，words 是写出来的那一句话
 function findProblems({ width, height, items }) {
   const problems = [];
   const add = (names, depth, words) => problems.push({ pair: names.join(' and ').replaceAll(/\d+/g, '0'), depth, words });
-  for (const [index, { name, corners }] of items.entries()) {
+  const phoneScale = Math.min(PHONE_VIEWPORT.width / width, PHONE_VIEWPORT.height / height);
+  for (const [index, { name, corners, fontSize }] of items.entries()) {
+    const cssPixels = fontSize * phoneScale;
+    if (fontSize !== null && cssPixels < FLOORS.textCssPixels) {
+      add([name, 'its size'], FLOORS.textCssPixels - cssPixels, `"${name}" is ${cssPixels.toFixed(1)} CSS px on a phone of ${PHONE_NAME}, below ${FLOORS.textCssPixels}`);
+    }
     const past = Math.max(...corners.flatMap(({ x, y }) => [-x, -y, x - width, y - height]));
     if (past >= SMALLEST_OVERLAP_PIXELS) add([name, 'the edge'], past, `"${name}" reaches ${Math.ceil(past)} px past the edge of the screen`);
     for (const other of items.slice(index + 1)) {
@@ -206,7 +214,10 @@ try {
     for (const { lang, problems } of ofLook) for (const { words, screen } of problems) console.log(`FAIL look ${look}: ${words} (${screen}, ${lang})`);
     if (ofLook.some(({ problems }) => problems.length > 0)) continue;
     const layoutCount = ofLook.reduce((sum, entry) => sum + entry.layoutCount, 0);
-    console.log(`ok   look ${look}: in ${layoutCount} layouts every text and sign is inside the screen and apart from the others, also with a long name of the game`);
+    console.log(
+      `ok   look ${look}: in ${layoutCount} layouts every text and sign is inside the screen and apart from the others, ` +
+        `and every text has ${FLOORS.textCssPixels} CSS px or more on a phone of ${PHONE_NAME}, also with a long name of the game`,
+    );
   }
   const problemCount = checked.reduce((sum, { problems }) => sum + problems.length, 0);
   assert.equal(problemCount, 0, `${problemCount} problems in the layouts`);

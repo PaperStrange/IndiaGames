@@ -64,7 +64,7 @@ Then:
 After every change:
   npm run check:quick
 After every change to a text, its size or its place, and after every change to a look:
-  npm run check:layout    lists every text or sign that overlaps another or leaves the screen, in every look and language
+  npm run check:layout    lists every text or sign that overlaps another or leaves the screen, and every text too small for a phone, in every look and language
 After every change to a look, in English alone:
   npm run check:look -- --short
 When the look is finished:
