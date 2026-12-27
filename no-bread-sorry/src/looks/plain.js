@@ -127,7 +127,7 @@ export const plain = {
     play: () => nothing,
     pause(scene, inks) {
       const { width, height } = scene.scale;
-      scene.add.rectangle(width / 2, height / 2, width, height, inks.black, 0.6);
+      scene.add.rectangle(width / 2, height / 2, width, height, inks.black, 0.88);
     },
     over: nothing,
   },

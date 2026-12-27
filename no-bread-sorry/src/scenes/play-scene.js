@@ -22,7 +22,7 @@ import { TUNING } from '../tuning.js';
 
 const HUD_DEPTH = 10;
 // 每个玩家那一组 HUD 的左边缘（world 像素）
-const HUD_LEFT_X = [24, 836];
+const HUD_LEFT_X = [24, 804];
 const CAMERA_PLACE = { x: 556, y: 40 };
 const CLOCK_LEFT_X = 604;
 const GOAL_LINE_Y = 78;
@@ -102,7 +102,7 @@ export class PlayScene extends Phaser.Scene {
   createHud() {
     // 相机在上边缘的中央，时钟在它的右边
     this.cameraImage = this.add.image(CAMERA_PLACE.x, CAMERA_PLACE.y, 'camera').setDepth(HUD_DEPTH);
-    this.emptyMark = this.add.image(CAMERA_PLACE.x, CAMERA_PLACE.y, 'refused').setDepth(HUD_DEPTH).setVisible(false);
+    this.emptyMark = this.add.image(CAMERA_PLACE.x, CAMERA_PLACE.y, 'photo-nobody').setDepth(HUD_DEPTH).setVisible(false);
     this.timeText = addText(this, CLOCK_LEFT_X, 12, '', 30).setDepth(HUD_DEPTH);
     // 每个玩家的标记与照片的数量在自己那一侧
     this.photoTexts = HUD_LEFT_X.map((left, index) => {

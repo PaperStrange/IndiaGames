@@ -227,6 +227,17 @@ function createCameraTextures(graphics) {
   drawCorners(PALETTE.lamp, 0);
   graphics.generateTexture('photo-frame', size, size);
   graphics.clear();
+
+  // photo-nobody 盖住相机：一个叉号，表示没有人得到照片
+  const drawCross = (color, growth) => {
+    const near = 10 - growth / 2;
+    const far = 46 + growth / 2;
+    graphics.lineStyle(8 + growth * 2, color).lineBetween(near, near, far, far).lineBetween(far, near, near, far);
+  };
+  drawCross(PALETTE.edge, EDGE_WIDTH);
+  drawCross(PALETTE.lamp, 0);
+  graphics.generateTexture('photo-nobody', 56, 56);
+  graphics.clear();
 }
 
 export function createTextures(scene) {
@@ -268,7 +279,7 @@ export function createTextures(scene) {
   graphics.generateTexture('sound-off', 48, 48);
   graphics.clear();
 
-  // 'refused' 显示在玩家身上，表示这次按下没有作用；显示在相机上，表示没有人得到照片：一个圆环，里面一条横线
+  // 'refused' 显示在玩家身上，表示这次按下没有作用：一个圆环，里面一条横线
   // growth 是这一层向外扩大的宽度：描边一层是 EDGE_WIDTH，图形自己是 0
   const refusedCentre = 30 + EDGE_WIDTH;
   const drawRefused = (color, growth) => {

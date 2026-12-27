@@ -37,12 +37,24 @@ export const PLAYER_TEXTURES = [
 // 画在玩家上面的标记的 texture。动作还不能用的时候按下动作键，被拒绝的标记显示出来
 export const MARK_TEXTURES = ['refused'];
 
-// 场地上其余图形的 texture。FIELD_TEXTURES 是玩家什么也不做时也会出现的图形，其余的在玩家行动之后出现
+// 场地上其余图形的 texture。FIELD_TEXTURES 是玩家什么也不做时同时出现的图形，
+// 其余的在玩家行动之后出现，或者随着相机的灯与照片轮流出现
 export const FIELD_TEXTURES = ['bird', 'bread', 'hat', 'belief'];
-export const THING_TEXTURES = [...FIELD_TEXTURES, 'bird-flying', 'bird-pecking', 'bird-refusing', 'belief-out', 'photo-frame', 'burst'];
+export const THING_TEXTURES = [
+  ...FIELD_TEXTURES,
+  'camera',
+  'camera-lit',
+  'photo-nobody',
+  'bird-flying',
+  'bird-pecking',
+  'bird-refusing',
+  'belief-out',
+  'photo-frame',
+  'burst',
+];
 
-// 停在画面上的图标的 texture：相机的两个状态、静音控件的两个状态、结算画面停留时间里的圆点。每个玩家平时的 texture 也是图标
-export const SIGN_TEXTURES = ['camera', 'camera-lit', 'sound-on', 'sound-off', 'wait-dot'];
+// 停在画面上的图标的 texture：静音控件的两个状态、结算画面停留时间里的圆点。每个玩家平时的 texture 也是图标
+export const SIGN_TEXTURES = ['sound-on', 'sound-off', 'wait-dot'];
 
 // 画面上写的控件名称，值是 locales.js 里的 key。
 // ACT_KEY_NAMES 是两个玩家各自的动作键。LESSON_CONTROLS 是教学里的控件：keys 按一局的玩家人数与玩家编号排列，每一项的 key 是 LESSONS 里的 control
@@ -153,6 +165,7 @@ function listFigures() {
   const play = window.game.scene.getScene('play');
   const stillBursts = window.describeEffects().effects.filter(({ kind }) => kind === 'still burst');
   const others = [
+    play.cameraImage,
     play.breadImage,
     ...play.hats,
     ...play.pocketBreads,

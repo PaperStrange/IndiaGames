@@ -224,7 +224,7 @@ export const slant = {
       // 照片数量身后的两块黑板，以及相机与时钟身后的白板
       const boards = scene.add.graphics();
       fillShape(boards, inks.black, [[0, 0], [420, 0], [404, 72], [0, 84]]);
-      fillShape(boards, inks.black, [[806, 0], [1092, 0], [1092, 80], [818, 72]]);
+      fillShape(boards, inks.black, [[790, 0], [1092, 0], [1092, 80], [796, 72]]);
       fillShape(boards, inks.black, [[500, 0], [786, 0], [780, 80], [508, 76]]);
       fillShape(boards, inks.white, [[506, 0], [780, 0], [774, 74], [514, 70]]);
       drawControlCorner(boards, inks);
