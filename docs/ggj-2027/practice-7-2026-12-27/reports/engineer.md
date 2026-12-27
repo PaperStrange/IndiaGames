@@ -42,7 +42,7 @@ Rules and bot were compared with the game master's model at a rattle of 1.5 seco
 
 ## Entries for other owners
 
-- **game-designer**: `DESIGN.md` says that the first person steers and bumps freely before the round. The title of this build waits for both presses, as in the starter. This needs a decision. The line "No check has run on a build yet" under "Evidence" is out of date. The bots' round of seed 1 ends 0 to 24, so a shut-out can happen; how often was not counted.
+- **game-designer**: `DESIGN.md` says that the first person steers and bumps freely before the round. The title of this build waits for both presses, as in the starter. This needs a decision. The line "No check has run on a build yet" under "Evidence" is out of date. With "Act" for both seats 88 of 500 rounds end 24 to 0, and the middle gap at the end is 16 pieces (20 to 4), so one pot is often almost bare.
 - **audio-designer**: all sounds are placeholders. The music does not go down while a lid rattles, which `DESIGN.md` asks for. The rattle stands about 2 dB above the music; whether it is heard in a room needs a person's ear.
 - **game-artist**: `src/looks/pot.js` draws both pots in plain shapes for every look; the size of the seams on a large screen is open.
 - **writer-localizer**: `src/locales.js`, all three languages. `tests/locales.test.mjs` stops on the word of the theme and words with the same meaning. The sentence "Your teapot is falling apart" shows on the public title and stays out of the session build.
