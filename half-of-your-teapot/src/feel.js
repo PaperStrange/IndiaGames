@@ -1,4 +1,4 @@
-import { addText, PALETTE, showChoice, SIZES } from './art.js';
+import { addText, PIECE_TEXTURES, showChoice, SIZES } from './art.js';
 import { EVENTS } from './events.js';
 import { prefersReducedMotion } from './motion.js';
 import { playSound } from './sounds.js';
@@ -11,16 +11,24 @@ const STILL_BURST_MILLISECONDS = 350;
 const STILL_BURST_COUNT = 8;
 const WORDS_MILLISECONDS = 600;
 const WORDS_TRAVEL = 48;
+// 飞行的碎片从对手四周这么远的一圈出发，一块接一块。静止的一行在两个茶壶的上方
+const FLIGHT_SPREAD = 60;
+const FLIGHT_GAP_MILLISECONDS = 25;
+const STILL_FLIGHT_MILLISECONDS = 600;
+const STILL_FLIGHT_HEIGHT = 80;
 
 // 一件事发生了：播放它的声音，显示它的全部画面。id 是 src/events.js 里 EVENTS 的一项。
 // details 是这一次的情况，每种声音与 effect 从里面读取自己需要的部分：
 //   x, y      发生的位置，world 像素
-//   words     显示片刻的文字，例如 "+10"
+//   words     显示片刻的文字，例如 "+8"
 //   figure    得到 words 的那个图形，一个 sprite 或 image，words 出现在它的上方或者下方
 //   notice    显示 words 的一个 text，它有自己的位置
 //   player    这件事属于哪个玩家，编号从 0 开始
-//   combo     玩家现在的 combo
+//   drops     玩家现在有几滴蜜
+//   progress  盖子响着的时间已经过去了多大一部分，0 到 1
 //   mark      玩家身上的标记，一个 image
+//   sign      玩家四周的图形，一个 image
+//   from      碎片出发的位置，origins 是每一块碎片原来的主人
 //   buttons   { 选项: 按钮 }，chosen 是选中的选项
 //   data      交给下一个 scene 的数据
 export function happen(scene, id, details = {}) {
@@ -39,8 +47,8 @@ export function addSparks(scene) {
   });
 }
 
-// 减少动态效果时这两种 effect 没有画面，所以使用它们的事件同时有别的 effect。单元测试检查这一点
-export const MOTION_ONLY_EFFECTS = ['shake', 'flash'];
+// 减少动态效果时这种 effect 没有画面，所以使用它的事件同时有别的 effect。单元测试检查这一点
+export const MOTION_ONLY_EFFECTS = ['shake'];
 
 export const EFFECTS = {
   // 粒子从事件的位置散开；减少动态效果时，是一个在原地停留片刻的静止图形
@@ -75,12 +83,6 @@ export const EFFECTS = {
     if (!prefersReducedMotion()) scene.cameras.main.shake(milliseconds, strength);
   },
 
-  flash(scene, { milliseconds }) {
-    if (prefersReducedMotion()) return;
-    const color = PALETTE.flash;
-    scene.cameras.main.flash(milliseconds, (color >> 16) & 0xff, (color >> 8) & 0xff, color & 0xff);
-  },
-
   // 玩家身上的标记显示片刻，出现时从大变小；减少动态效果时，它保持原来的大小
   mark(scene, { milliseconds }, { x, y, mark }) {
     mark.setPosition(x, y).setVisible(true);
@@ -89,6 +91,40 @@ export const EFFECTS = {
     if (prefersReducedMotion()) return;
     scene.tweens.killTweensOf(mark);
     scene.tweens.add({ targets: mark, scale: { from: 1.4, to: 1 }, duration: 120 });
+  },
+
+  // 茶壶四周的图形从这时起一直显示，scene 在这个状态结束时把它藏起来。每一次发生时它从大变小；减少动态效果时，它保持原来的大小
+  sign(scene, settings, { sign }) {
+    sign.setVisible(true);
+    if (prefersReducedMotion()) return;
+    scene.tweens.killTweensOf(sign);
+    scene.tweens.add({ targets: sign, scale: { from: 1.15, to: 1 }, duration: 110 });
+  },
+
+  // 碎片离开对手，飞到 figure 身上；减少动态效果时，它们在两个茶壶之间排成一行，停留片刻。
+  // origins 的每一项是一块碎片原来的主人，from 是对手被撞到的位置
+  flight(scene, { milliseconds }, { from, figure, origins }) {
+    const isStill = prefersReducedMotion();
+    origins.forEach((origin, index) => {
+      const share = (index + 1) / (origins.length + 1);
+      if (isStill) {
+        const piece = scene.add.image(from.x + (figure.x - from.x) * share, from.y + (figure.y - from.y) * share - STILL_FLIGHT_HEIGHT, PIECE_TEXTURES[origin]);
+        scene.time.delayedCall(STILL_FLIGHT_MILLISECONDS, () => piece.destroy());
+        return;
+      }
+      const angle = share * Math.PI * 2;
+      const piece = scene.add.image(from.x + Math.cos(angle) * FLIGHT_SPREAD, from.y + Math.sin(angle) * FLIGHT_SPREAD, PIECE_TEXTURES[origin]);
+      scene.tweens.add({
+        targets: piece,
+        x: figure.x,
+        y: figure.y,
+        angle: 360,
+        delay: index * FLIGHT_GAP_MILLISECONDS,
+        duration: milliseconds,
+        ease: 'Back.easeIn',
+        onComplete: () => piece.destroy(),
+      });
+    });
   },
 
   // 一段文字在它自己的位置显示片刻，然后隐藏

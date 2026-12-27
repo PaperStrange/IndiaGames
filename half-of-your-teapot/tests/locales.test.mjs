@@ -10,6 +10,16 @@ test('the three required locales are present', () => {
   assert.deepEqual(Object.keys(LOCALE_NAMES).sort(), [...LOCALES].sort());
 });
 
+// 主题的词与意思相同的词：玩家自己说出主题，所以画面上哪里都没有它们
+const THEME_WORDS =
+  /repair|\bfix|mend|restor|patch|heal|whole again|back together|kintsugi|修|補|补|繕|缮|直す|直し|直そ|なお[すしそ]|治|元通り|元どおり|つなぎ合わ|継|複原|复原|還原|还原|癒|愈|金継|リペア|粘好|拼好|拼回/i;
+
+test('no text says the word of the theme or a word with the same meaning', () => {
+  for (const locale of LOCALES) {
+    for (const [key, text] of Object.entries(resources[locale].translation)) assert.doesNotMatch(text, THEME_WORDS, `${locale}.${key}`);
+  }
+});
+
 test('every locale has the same keys, text for every key and the same placeholders', () => {
   const english = resources.en.translation;
   for (const locale of LOCALES) {

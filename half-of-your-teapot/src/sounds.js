@@ -4,7 +4,7 @@ import * as Tone from 'tone';
 // 哪一件事播放哪个声音写在 src/events.js 里。音量单位是 dB。
 //
 // 每个声音经过同一条路径：乐器 → limiter → ceiling → master（玩家的音量）→ Tone 的 destination（静音）→ 扬声器。
-// tests/sound-browser.mjs 计算每个声音并量出大小：撞碎、受伤、一局结束比音乐大，全部声音同时响也不超过 CEILING_DECIBELS。
+// tests/sound-browser.mjs 计算每个声音并量出大小：crash、lose、over 比音乐大，全部声音同时响也不超过 CEILING_DECIBELS。
 // 同一帧里可能触发多次的声音使用 PolySynth；噪声没有 PolySynth，它们通过 triggerNoise 触发。
 const MUSIC = {
   bpm: 112,
@@ -13,17 +13,21 @@ const MUSIC = {
 };
 
 // 每个玩家自己的声音，按玩家编号排列。同一件事在两个玩家身上用同样的音名、不同的音色与音区：
-// 玩家 1 用方波，低两个八度；玩家 2 用三角波。撞碎的鼓声与 dash 的噪声也一个低、一个高。
-// 失去生命的声音（hurt）对两个玩家使用同一种锯齿波，只有音区不同。
+// 玩家 1 用方波，低两个八度；玩家 2 用三角波。撞到对手的鼓声与 bump 的噪声也一个低、一个高。
+// 失去碎片的声音（lose）对两个玩家使用同一种锯齿波，只有音区不同；盖子的声音（rattle）也是这样。
 //   semitones  音高移动的半音数
-//   thump      撞碎时的鼓声
-//   noise      dash 的噪声：type 是噪声的种类，filter 与 hertz 决定留下哪一部分
+//   thump      撞到对手的鼓声
+//   noise      bump 的噪声：type 是噪声的种类，filter 与 hertz 决定留下哪一部分
 export const PLAYER_VOICES = [
   { oscillator: 'square', volume: -7, semitones: -24, thump: 'C2', noise: { type: 'pink', filter: 'lowpass', hertz: 700, volume: 9 } },
   { oscillator: 'triangle', volume: -4, semitones: 0, thump: 'C3', noise: { type: 'white', filter: 'highpass', hertz: 3000, volume: -8 } },
 ];
 
-const PICKUP_NOTES = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6'];
+// 第一、第二与第三滴蜜
+const GATHER_NOTES = ['C5', 'E5', 'G5'];
+// 盖子的声音，按玩家编号排列
+const RATTLE_NOTES = ['A4', 'A5'];
+const RATTLE_RISE_SEMITONES = 7;
 
 // 玩家的音量：最高一级是声音原来的大小，每低一级小 VOLUME_STEP_DECIBELS。没有声音的状态属于静音
 export const HIGHEST_VOLUME_LEVEL = 10;
@@ -89,6 +93,14 @@ export function createInstruments() {
   }).connect(limiter);
   horn.volume.value = -8;
 
+  const lid = new Tone.PolySynth(Tone.FMSynth, {
+    harmonicity: 1.41,
+    modulationIndex: 6,
+    envelope: { attack: 0.001, decay: 0.07, sustain: 0, release: 0.03 },
+    modulationEnvelope: { attack: 0.001, decay: 0.05, sustain: 0, release: 0.03 },
+  }).connect(limiter);
+  lid.volume.value = -8;
+
   const bass = new Tone.MonoSynth({
     oscillator: { type: 'square' },
     filter: { Q: 1, type: 'lowpass', rolloff: -24 },
@@ -103,7 +115,7 @@ export function createInstruments() {
   }).connect(limiter);
   hat.volume.value = -27;
 
-  return { voices, whooshes, thump, buzz, horn, bass, hat, master };
+  return { voices, whooshes, thump, buzz, horn, lid, bass, hat, master };
 }
 
 // NoiseSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
@@ -132,29 +144,45 @@ export const SOUNDS = {
     horn.triggerAttackRelease('C4', '16n', now);
     horn.triggerAttackRelease('G4', '8n', now + 0.12);
   },
-  choose: ({ voices }, now) => voices[1].triggerAttackRelease('E5', '32n', now),
   // 音量改变之后播放，让人听到新的大小
   volume: ({ voices }, now) => voices[1].triggerAttackRelease(['C5', 'G5'], '16n', now, 0.6),
   ready: (instruments, now, { player }) => {
     playVoice(instruments, player, ['C5'], '16n', now);
     playVoice(instruments, player, ['G5'], '16n', now + 0.09);
   },
-  // combo 越高，音高越高
-  pickup: (instruments, now, { player, combo }) => {
-    const note = PICKUP_NOTES[Math.min(PICKUP_NOTES.length - 1, combo - 1)];
-    playVoice(instruments, player, [note], '32n', now);
+  // 每多一滴蜜，音高升高一级
+  gather: (instruments, now, { player, drops = 1 }) => playVoice(instruments, player, [GATHER_NOTES[drops - 1]], '32n', now),
+  // 盖子碰着茶壶，像金属一样的短音。它一下接一下地响，越接近发光，音高越高
+  rattle: ({ lid }, now, { player, progress = 0 }) => {
+    const pitch = Tone.Frequency(RATTLE_NOTES[player]).transpose(Math.round(progress * RATTLE_RISE_SEMITONES));
+    lid.triggerAttackRelease(pitch.toFrequency(), 0.03, now);
   },
-  dash: ({ whooshes }, now, { player }) => triggerNoise(whooshes[player], '16n', now),
+  glow: (instruments, now, { player }) => {
+    playVoice(instruments, player, ['C6'], '16n', now);
+    playVoice(instruments, player, ['G6'], '8n', now + 0.08);
+  },
+  bump: ({ whooshes }, now, { player }) => triggerNoise(whooshes[player], '16n', now),
   // 相差半音的两个音同时响 0.05 秒
   refuse: (instruments, now, { player }) => playVoice(instruments, player, ['C#5', 'D5'], 0.05, now, 0.6),
-  smash: (instruments, now, { player }) => {
+  miss: (instruments, now, { player }) => {
+    playVoice(instruments, player, ['E5'], '32n', now, 0.7);
+    playVoice(instruments, player, ['B4'], '16n', now + 0.08, 0.7);
+  },
+  shove: ({ thump }, now, { player }) => thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '16n', now, 0.4),
+  chip: (instruments, now, { player }) => {
+    instruments.thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '16n', now, 0.6);
+    playVoice(instruments, player, ['A5'], '32n', now);
+  },
+  crash: (instruments, now, { player }) => {
     instruments.thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '8n', now);
     playVoice(instruments, player, ['C6'], '32n', now);
+    playVoice(instruments, player, ['E6', 'G6'], '16n', now + 0.1);
   },
-  hurt: ({ buzz }, now, { player }) => {
+  lose: ({ buzz }, now, { player }) => {
     buzz.triggerAttackRelease(inRegister(player, 'A4'), '8n', now);
     buzz.triggerAttackRelease(inRegister(player, 'E4'), '8n', now + 0.12);
   },
+  lead: ({ voices }, now) => voices[1].triggerAttackRelease(['E5', 'B5'], '16n', now, 0.6),
   over: ({ thump, horn }, now) => {
     thump.triggerAttackRelease('C2', '8n', now);
     horn.triggerAttackRelease('G4', '8n', now);

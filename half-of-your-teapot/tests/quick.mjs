@@ -77,15 +77,18 @@ async function checkRound(browser, seed) {
 
   await playToEnd(page, step);
   const scores = (await readResult(page)).players.map((player) => player.score);
-  for (const index of playerIndexes) assert.ok(scores[index] > 0, `player ${index + 1} scores (${scores.join(' and ')})`);
+  assert.equal(scores.reduce((sum, score) => sum + score, 0), TUNING.pot.allPieces, `no piece is lost in the round (${scores.join(' and ')})`);
+  const { players } = await readResult(page);
+  assert.ok(players.some(({ foreign }) => foreign > 0), 'a pot wears pieces of the other one');
+  assert.ok(players.some(({ bigBumps }) => bigBumps > 0), 'a bump of three honey drops hits');
 
-  // 结算画面停留之后，一次新的按下开始下一局，得分从 0 开始
+  // 结算画面停留之后，一次新的按下开始下一局，每个茶壶又有同样多的碎片
   await step(Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60));
   assert.ok(await isSceneActive(page, 'over'), 'the result screen stays until a new press');
   await page.keyboard.press(CHECKED_KEYS.at(-1).act);
   await waitForScene('play');
   await stepUntil('the next round runs', 1, (seconds) => window.describeRound().secondsLeft < seconds, TUNING.roundSeconds);
-  assert.deepEqual((await readRound(page)).players.map((player) => player.score), scores.map(() => 0), 'the next round starts with no score');
+  assert.deepEqual((await readRound(page)).players.map((player) => player.score), scores.map(() => TUNING.pot.startPieces), 'the next round starts with the same pieces for both');
 
   // 玩家在结算画面上一前一后地按下时，后一次按下已经属于新的一局，它不会变成动作；这段时间过去之后，按下有作用
   if (OPENING_SECONDS > 0) {

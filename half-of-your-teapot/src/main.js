@@ -10,10 +10,10 @@ import { PlayScene } from './scenes/play-scene.js';
 import { TitleScene } from './scenes/title-scene.js';
 import { startSessionLog } from './session-log.js';
 import { startAudio } from './sounds.js';
-import { countSteps, FIRST_REST_MILLISECONDS, STEP_MILLISECONDS, STEPS_PER_SECOND } from './steps.js';
+import { countSteps, FIRST_REST_MILLISECONDS, STEP_MILLISECONDS } from './steps.js';
 import { TUNING } from './tuning.js';
 
-// URL 开关：?lang=en|ja|zh-Hans 指定语言，?seed=7 让随机序列可以重现，?debug 显示 physics body，
+// URL 开关：?lang=en|ja|zh-Hans 指定语言，?seed=7 让随机序列可以重现，
 // ?look=<id> 换一个 look（由 art.js 读取）
 const params = new URLSearchParams(window.location.search);
 
@@ -59,7 +59,6 @@ const game = new SteppedGame({
   autoFocus: false,
   seed: [params.get('seed') ?? String(Date.now())],
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  physics: { default: 'arcade', arcade: { fps: STEPS_PER_SECOND, debug: params.has('debug') } },
   // preventDefaultDown 为 false：canvas 上的 mousedown 保留浏览器的默认行为。
   // 游戏嵌入别的页面的 frame 时，玩家的第一次点击让这个 frame 获得键盘焦点。
   // 拖动鼠标时页面文字保持未选中，由 index.html 里的 user-select: none 负责

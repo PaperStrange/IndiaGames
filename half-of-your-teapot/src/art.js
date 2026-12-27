@@ -1,5 +1,7 @@
 import { t } from './i18n.js';
 import { chooseLook } from './look.js';
+import { DEFAULT_MODE } from './modes.js';
+import { createRoundState } from './rules.js';
 import { TUNING } from './tuning.js';
 
 // 画面的全部颜色、文字与图形。颜色、文字的样子、玩家的图形与背景来自一个 look（见 src/look.js），其余图形在这里绘制。
@@ -16,21 +18,27 @@ export const PALETTE = Object.fromEntries(Object.entries(look.roles).map(([role,
 // 游戏以外的页面使用的颜色：canvas 四周的底色，与竖着拿设备时的提示文字
 export const PAGE_COLORS = { ground: look.inks[look.roles.ground], words: look.inks[look.texts.gain.ink] };
 
-// 每个玩家的 texture，按玩家编号排列：可以 dash 时的样子、dash 还不能用时的样子，以及减少动态效果时 dash 的样子
+// 每个玩家的 texture，按玩家编号排列：可以 bump 时的样子、bump 还不能用时的样子，以及减少动态效果时 bump 的样子
 export const PLAYER_LOOKS = [
   { normal: 'player', cooling: 'player-cooling', dash: 'player-dash' },
   { normal: 'player-two', cooling: 'player-two-cooling', dash: 'player-two-dash' },
 ];
 
-// 玩家图形的尺寸，以及碰撞用的圆的圆心在图形里的位置
+// 玩家图形的尺寸，以及茶壶身体的中心在图形里的位置
 export const PLAYER_FIGURE = look.figure;
 
 // 文字、触摸目标的尺寸下限，以及玩家标记的高度，单位是 world 像素。
 // 在 844×390 的横屏手机上 canvas 缩放到 0.54 倍：smallestText 显示为 15 CSS 像素，touchTarget 显示为 47 CSS 像素。
 export const SIZES = { smallestText: 28, touchTarget: 88, playerMark: 36 };
 
-// mote、shade、refused 与 burst 四周描边的宽度，单位是 world 像素，颜色是 role edge
+// 飞行的碎片的 texture，按碎片原来的主人排列
+export const PIECE_TEXTURES = ['piece', 'piece-two'];
+
+// 蜜滴、碎片、尖刺、圆环、refused 与 burst 四周描边的宽度，单位是 world 像素，颜色是 role edge
 const EDGE_WIDTH = 4;
+// 茶壶四周的尖刺与圆环：到中心的距离，以及圆环的宽度
+const SIGN_RADIUS = 72;
+const SIGN_WIDTH = 12;
 
 const FONT_FAMILY = "system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif";
 const BUTTON_PADDING = { x: 28, y: 18 };
@@ -86,14 +94,21 @@ export function addGround(scene, sceneKey) {
   return look.grounds[sceneKey](scene, INK_NUMBERS);
 }
 
+// 画出玩家 index 的三种图形，appearance 说明见 src/looks/pot.js。HUD 与结算画面上的标记使用同一个 texture，所以它们也显示这个样子
+export function drawPlayer(scene, index, appearance) {
+  for (const [state, key] of Object.entries(PLAYER_LOOKS[index])) {
+    const texture = scene.textures.get(key);
+    look.players[index][state](texture.getContext(), look.inks, appearance);
+    texture.refresh();
+  }
+}
+
 function createPlayerTextures(scene) {
-  const { width, height } = PLAYER_FIGURE;
+  const { players } = createRoundState(DEFAULT_MODE, 0, TUNING);
   PLAYER_LOOKS.forEach((textureKeys, index) => {
-    for (const [state, key] of Object.entries(textureKeys)) {
-      const texture = scene.textures.createCanvas(key, width, height);
-      look.players[index][state](texture.getContext(), look.inks);
-      texture.refresh();
-    }
+    for (const key of Object.values(textureKeys)) scene.textures.createCanvas(key, PLAYER_FIGURE.width, PLAYER_FIGURE.height);
+    const { slots, drops } = players[index];
+    drawPlayer(scene, index, { slots, drops, lid: 'closed' });
   });
 }
 
@@ -101,38 +116,54 @@ export function createTextures(scene) {
   createPlayerTextures(scene);
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
 
-  // 菱形的边是斜的：边向外移动 EDGE_WIDTH 时，顶点向外移动它的 √2 倍
-  const moteRadius = TUNING.mote.radius;
-  const moteEdgeRadius = moteRadius + EDGE_WIDTH * Math.SQRT2;
-  const moteCentre = Math.ceil(moteEdgeRadius);
-  const fillDiamond = (color, radius) => {
-    graphics.fillStyle(color);
-    for (const tip of [-radius, radius]) {
-      graphics.fillTriangle(moteCentre, moteCentre + tip, moteCentre + radius, moteCentre, moteCentre - radius, moteCentre);
-    }
+  // 蜜滴：下面是圆形，上面有一个尖
+  const honeyCentre = 24;
+  const drawHoney = (color, growth) => {
+    graphics.fillStyle(color).fillCircle(honeyCentre, honeyCentre + 5, 13 + growth);
+    graphics.fillTriangle(honeyCentre, honeyCentre - 19 - growth, honeyCentre + 12 + growth, honeyCentre + 1, honeyCentre - 12 - growth, honeyCentre + 1);
   };
-  fillDiamond(PALETTE.edge, moteEdgeRadius);
-  fillDiamond(PALETTE.mote, moteRadius);
-  graphics.generateTexture('mote', moteCentre * 2, moteCentre * 2);
+  drawHoney(PALETTE.edge, EDGE_WIDTH);
+  drawHoney(PALETTE.honey, 0);
+  graphics.generateTexture('honey', honeyCentre * 2, honeyCentre * 2);
   graphics.clear();
 
-  const shadeRadius = TUNING.shade.radius;
-  const shadeCornerRadius = 6;
-  const shadeSize = (shadeRadius + EDGE_WIDTH) * 2;
-  graphics.fillStyle(PALETTE.edge).fillRoundedRect(0, 0, shadeSize, shadeSize, shadeCornerRadius + EDGE_WIDTH);
-  graphics.fillStyle(PALETTE.shade).fillRoundedRect(EDGE_WIDTH, EDGE_WIDTH, shadeRadius * 2, shadeRadius * 2, shadeCornerRadius);
-  graphics.fillStyle(PALETTE.shadeEye);
-  for (const eyeX of [shadeRadius * 0.6, shadeRadius * 1.4]) graphics.fillCircle(EDGE_WIDTH + eyeX, EDGE_WIDTH + shadeRadius * 0.8, 3.5);
-  graphics.generateTexture('shade', shadeSize, shadeSize);
+  // 飞行的碎片：一块弯曲的梯形，每个玩家的颜色各一种，玩家 2 的碎片上有一个圆点
+  [PALETTE.pieceOne, PALETTE.pieceTwo].forEach((color, index) => {
+    const corners = [[5, 8], [17, 4], [29, 8], [23, 28], [17, 26], [11, 28]].map(([x, y]) => ({ x, y }));
+    graphics.lineStyle(EDGE_WIDTH * 2, PALETTE.edge).strokePoints(corners, true, true);
+    graphics.fillStyle(color).fillPoints(corners, true);
+    if (index === 1) graphics.fillStyle(PALETTE.hollow).fillCircle(17, 15, 3);
+    graphics.generateTexture(PIECE_TEXTURES[index], 34, 34);
+    graphics.clear();
+  });
+
+  // 盖子响着的时候，茶壶四周有一圈尖刺；发光的时候是一个完整的圆环
+  const signCentre = SIGN_RADIUS + SIGN_WIDTH / 2 + EDGE_WIDTH;
+  const spikeCount = 14;
+  const drawSpikes = (color, growth) => {
+    graphics.lineStyle(7 + growth * 2, color);
+    for (let spike = 0; spike < spikeCount; spike += 1) {
+      const angle = (spike * Math.PI * 2) / spikeCount;
+      const [inner, outer] = [SIGN_RADIUS - SIGN_WIDTH - growth, SIGN_RADIUS + SIGN_WIDTH / 2 + growth];
+      graphics.lineBetween(
+        signCentre + Math.cos(angle) * inner,
+        signCentre + Math.sin(angle) * inner,
+        signCentre + Math.cos(angle) * outer,
+        signCentre + Math.sin(angle) * outer,
+      );
+    }
+  };
+  drawSpikes(PALETTE.edge, EDGE_WIDTH);
+  drawSpikes(PALETTE.rattle, 0);
+  graphics.generateTexture('rattle', signCentre * 2, signCentre * 2);
+  graphics.clear();
+  graphics.lineStyle(SIGN_WIDTH + EDGE_WIDTH * 2, PALETTE.edge).strokeCircle(signCentre, signCentre, SIGN_RADIUS);
+  graphics.lineStyle(SIGN_WIDTH, PALETTE.glow).strokeCircle(signCentre, signCentre, SIGN_RADIUS);
+  graphics.generateTexture('glow', signCentre * 2, signCentre * 2);
   graphics.clear();
 
   graphics.fillStyle(PALETTE.spark).fillCircle(4, 4, 4);
   graphics.generateTexture('spark', 8, 8);
-  graphics.clear();
-
-  graphics.fillStyle(PALETTE.heart);
-  graphics.fillCircle(8, 9, 8).fillCircle(22, 9, 8).fillTriangle(0, 12, 30, 12, 15, 30);
-  graphics.generateTexture('heart', 30, 30);
   graphics.clear();
 
   // 结算画面停留时间里的圆点：还没有亮的是一个圆环，亮起的是一个填满的圆
@@ -161,7 +192,7 @@ export function createTextures(scene) {
   graphics.generateTexture('sound-off', 48, 48);
   graphics.clear();
 
-  // 'refused' 显示在玩家身上，表示这次 dash 被拒绝：一个圆环，里面一条横线
+  // 'refused' 显示在玩家身上，表示这次 bump 被拒绝：一个圆环，里面一条横线
   // growth 是这一层向外扩大的宽度：描边一层是 EDGE_WIDTH，图形自己是 0
   const refusedCentre = 30 + EDGE_WIDTH;
   const drawRefused = (color, growth) => {

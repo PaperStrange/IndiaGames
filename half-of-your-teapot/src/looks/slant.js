@@ -4,21 +4,15 @@
 //
 // 白色与黄色的对比度只有 1.45，所以背景里的白色形状与两个玩家都带黑边。
 // 文字都有自己的底板，白色的底板没有边，看得清的是它上面的黑字。
-// 观众要读的文字与生命值只用黑色与白色：投影出来的黄色不容易看清（docs/knowledge/art-direction.md 的 A-31）。
+// 观众要读的文字只用黑色与白色：投影出来的黄色不容易看清（docs/knowledge/art-direction.md 的 A-31）。
 // 操作说明是给两个玩家读的，它们留在黄色上。
 // 场地上的小对象是黑色的，它们的 edge 是白色，经过黑色的长板时靠这一圈看出来。
 import { prefersReducedMotion } from '../motion.js';
-
-const SIZE = 100;
-const CENTRE = SIZE / 2;
-const DISC_RADIUS = 38;
-const DIAMOND_HALF_WIDTH = 23;
-const DIAMOND_HALF_HEIGHT = 49;
+import { createPot, POT_FIGURE } from './pot.js';
 
 // 每个玩家的长板。side 是它伸向的一侧：-1 是左边，1 是右边。angle 是弧度。
 // layers 从外到内排列：inset 是这一层的长边向里缩进的 world 像素，start 是它从离尖端多远的地方开始。
-// 玩家 2 的白色从 START_OF_WHITE 开始，所以两个玩家身后的尖端都是黑色：失去一条生命之后，starter 把玩家画成半透明，
-// 图形里的黑色在黑色的尖端上仍然是黑色
+// 玩家 2 的白色从 START_OF_WHITE 开始，所以两个玩家身后的尖端都是黑色
 const START_OF_WHITE = 30;
 const SLABS = [
   {
@@ -50,30 +44,19 @@ const SLIDE_MILLISECONDS = 280;
 const TITLE_SLAB_START = 760;
 const TITLE_SLAB_END = 120;
 
-// ---- 玩家的图形，画在 2D canvas 上 ----
-
-function fillDisc(context, ink, radius) {
-  context.fillStyle = ink;
-  context.beginPath();
-  context.arc(CENTRE, CENTRE, radius, 0, Math.PI * 2);
-  context.fill();
-}
-
-// scale 是菱形相对于完整大小的比例。菱形的倾斜角度与玩家 2 的长板相同
-function fillDiamond(context, ink, scale) {
-  const { angle } = SLABS[1];
-  const turn = (x, y) => [CENTRE + x * Math.cos(angle) - y * Math.sin(angle), CENTRE + x * Math.sin(angle) + y * Math.cos(angle)];
-  const halfWidth = DIAMOND_HALF_WIDTH * scale;
-  const halfHeight = DIAMOND_HALF_HEIGHT * scale;
-  context.fillStyle = ink;
-  context.beginPath();
-  context.moveTo(...turn(0, -halfHeight));
-  context.lineTo(...turn(halfWidth, 0));
-  context.lineTo(...turn(0, halfHeight));
-  context.lineTo(...turn(-halfWidth, 0));
-  context.closePath();
-  context.fill();
-}
+const roles = {
+  ground: 'yellow',
+  edge: 'white',
+  honey: 'black',
+  pieceOne: 'red',
+  pieceTwo: 'blue',
+  seam: 'yellow',
+  hollow: 'black',
+  rattle: 'black',
+  glow: 'black',
+  spark: 'black',
+  control: 'black',
+};
 
 // ---- 背景，由 Phaser Graphics 绘制 ----
 
@@ -126,26 +109,17 @@ function addBurst(scene, inks) {
 export const slant = {
   id: 'slant',
 
-  // amber 只比 yellow 暗一点：失去一条生命之后，starter 把玩家画成半透明，
-  // 站在条纹边上的玩家，他的黑色混合了 yellow，与 amber 的对比度仍然有 3
+  // red 与 blue 只属于两个茶壶的碎片，它们在 yellow 与 black 上的对比度都在 3 以上
   inks: {
     yellow: '#ffd21a',
     amber: '#f8c60f',
     black: '#0c0c0c',
     white: '#ffffff',
+    red: '#cc2a1e',
+    blue: '#2563d6',
   },
 
-  roles: {
-    ground: 'yellow',
-    mote: 'black',
-    shade: 'black',
-    shadeEye: 'yellow',
-    spark: 'black',
-    heart: 'white',
-    control: 'black',
-    edge: 'white',
-    flash: 'white',
-  },
+  roles,
 
   texts: {
     title: { ink: 'white', plate: 'black', fontStyle: 'italic 900', angle: -3 },
@@ -159,49 +133,10 @@ export const slant = {
     other: { ink: 'black', plate: 'white', fontStyle: 'italic bold', angle: 1.5 },
   },
 
-  figure: { width: SIZE, height: SIZE, centre: { x: CENTRE, y: CENTRE } },
+  figure: POT_FIGURE,
 
-  // 玩家 1 是圆形，玩家 2 是高的菱形。最外一圈是黑色，它的里面是白色，所以在黄色、黑色与白色上都看得出边缘。
-  // cooling 的里面是背景的黄色，只留下描边；dash 的白色更宽，核心更大
-  players: [
-    {
-      normal(context, inks) {
-        fillDisc(context, inks.black, DISC_RADIUS);
-        fillDisc(context, inks.white, DISC_RADIUS - 3);
-        fillDisc(context, inks.black, DISC_RADIUS - 10);
-        fillDisc(context, inks.yellow, 11);
-      },
-      cooling(context, inks) {
-        fillDisc(context, inks.black, DISC_RADIUS);
-        fillDisc(context, inks.white, DISC_RADIUS - 3);
-        fillDisc(context, inks.black, DISC_RADIUS - 8);
-        fillDisc(context, inks.yellow, DISC_RADIUS - 14);
-      },
-      dash(context, inks) {
-        fillDisc(context, inks.black, DISC_RADIUS);
-        fillDisc(context, inks.white, DISC_RADIUS - 3);
-        fillDisc(context, inks.black, DISC_RADIUS - 17);
-        fillDisc(context, inks.yellow, 16);
-      },
-    },
-    {
-      normal(context, inks) {
-        fillDiamond(context, inks.black, 1);
-        fillDiamond(context, inks.white, 0.72);
-        fillDiamond(context, inks.black, 0.3);
-      },
-      cooling(context, inks) {
-        fillDiamond(context, inks.black, 1);
-        fillDiamond(context, inks.yellow, 0.66);
-      },
-      dash(context, inks) {
-        fillDiamond(context, inks.black, 1);
-        fillDiamond(context, inks.white, 0.78);
-        fillDiamond(context, inks.black, 0.5);
-        fillDiamond(context, inks.yellow, 0.3);
-      },
-    },
-  ],
+  // 缺口是黑色的，茶壶的外面有一圈白色，所以在黄色、黑色与白色上都看得出边缘
+  players: [createPot(0, roles), createPot(1, roles)],
 
   grounds: {
     // 两条长板从两侧冲进来，在标题的身后相撞；玩家要求减少动态效果时，它们从一开始就在相撞的位置
@@ -219,20 +154,19 @@ export const slant = {
 
     play(scene, inks) {
       drawStripes(scene.add.graphics(), inks);
-      const slabs = SLABS.map((slab) => addSlab(scene, inks, slab).setVisible(false));
+      const slabs = SLABS.map((slab) => addSlab(scene, inks, slab));
       const burst = addBurst(scene, inks).setVisible(false);
-      // 分数与生命值身后的两块黑板
+      // 每个玩家的碎片数量身后的两块黑板
       const boards = scene.add.graphics();
       fillShape(boards, inks.black, [[0, 0], [420, 0], [392, 150], [0, 168]]);
       fillShape(boards, inks.black, [[806, 0], [1092, 0], [1092, 164], [832, 150]]);
       drawControlCorner(boards, inks);
 
       return ({ players, secondsLeft, reducedMotion }) => {
-        players.forEach(({ x, y, isIn }, index) => slabs[index].setPosition(x, y).setVisible(isIn));
+        players.forEach(({ x, y }, index) => slabs[index].setPosition(x, y));
 
         const [one, two] = players;
-        const together = two !== undefined && one.isIn && two.isIn;
-        const distance = together ? Math.hypot(one.x - two.x, one.y - two.y) : BURST_FAR;
+        const distance = Math.hypot(one.x - two.x, one.y - two.y);
         const size = Math.min(1, Math.max(0, (BURST_FAR - distance) / (BURST_FAR - BURST_NEAR)));
         burst.setVisible(size > 0);
         if (size === 0) return;
