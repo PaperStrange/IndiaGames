@@ -1,0 +1,48 @@
+rule {"roundSeconds":72,"rockSeconds":6,"walkSpeed":330,"shadowSpeed":400,"slapRange":105,"shoveSpeed":900,"shoveSeconds":0.3,"restSeconds":0.3,"missSlowSeconds":0.5,"missSlowFactor":0.4,"rockRadius":120,"startEggs":13,"lastRockEggs":2,"tieByLastRock":false,"guardSeconds":0,"swingSeconds":0.2,"windSeconds":0,"answerSeconds":0.3}
+Act = lead30Run9; Wait = answer
+never / Act: wins 0 loses 100 draws 0 | moment by 15 s 77%, 9.0 a round, first 11.4 s | idle mean 0.0 most 0.0 s | extra presses 0.0
+answer / Act: wins 5.5 loses 89.5 draws 5 | moment by 15 s 77%, 9.1 a round, first 11.4 s | idle mean 2.5 most 4.0 s | extra presses 0.0
+clock 0.2 plan a / Act: wins 0 loses 100 draws 0 | moment by 15 s 100%, 11.5 a round, first 5.4 s | idle mean 66.9 most 67.5 s | extra presses 0.0
+clock 0.2 plan b / Act: wins 44.5 loses 52 draws 3.5 | moment by 15 s 91.5%, 10.4 a round, first 5.4 s | idle mean 3.5 most 4.8 s | extra presses 9.9
+clock 0.2 plan b after 0.2 s of seeing / Act: wins 36 loses 60.5 draws 3.5 | moment by 15 s 91.5%, 11.4 a round, first 5.4 s | idle mean 3.2 most 5.6 s | extra presses 2.9
+clock 0.2 plan b after 0.2 s of seeing / Wait: wins 100 loses 0 draws 0 | moment by 15 s 71.5%, 9.5 a round, first 11.4 s | idle mean 3.4 most 4.6 s | extra presses 4.5
+clock 0.2 plan b after 0.2 s of seeing / StayBehind: wins 78 loses 17 draws 5 | moment by 15 s 76%, 10.1 a round, first 11.3 s | idle mean 3.9 most 5.5 s | extra presses 3.1
+clock 0.3 plan a / Act: wins 0 loses 100 draws 0 | moment by 15 s 100%, 11.5 a round, first 5.4 s | idle mean 66.1 most 67.2 s | extra presses 0.0
+clock 0.3 plan b / Act: wins 44.5 loses 52 draws 3.5 | moment by 15 s 91.5%, 10.4 a round, first 5.4 s | idle mean 3.5 most 4.8 s | extra presses 9.9
+clock 0.3 plan b after 0.2 s of seeing / Act: wins 37 loses 59.5 draws 3.5 | moment by 15 s 91.5%, 11.3 a round, first 5.4 s | idle mean 3.2 most 5.6 s | extra presses 2.9
+clock 0.3 plan b after 0.2 s of seeing / Wait: wins 99.5 loses 0 draws 0.5 | moment by 15 s 71.5%, 9.5 a round, first 11.4 s | idle mean 3.3 most 4.5 s | extra presses 4.3
+clock 0.3 plan b after 0.2 s of seeing / StayBehind: wins 80.5 loses 16.5 draws 3 | moment by 15 s 76%, 10.2 a round, first 11.3 s | idle mean 3.9 most 5.5 s | extra presses 3.0
+clock 0.5 plan a / Act: wins 0 loses 100 draws 0 | moment by 15 s 100%, 11.5 a round, first 5.4 s | idle mean 40.6 most 42.2 s | extra presses 0.0
+clock 0.5 plan b / Act: wins 44.5 loses 52 draws 3.5 | moment by 15 s 91.5%, 10.4 a round, first 5.4 s | idle mean 3.5 most 4.8 s | extra presses 9.9
+clock 0.5 plan b after 0.2 s of seeing / Act: wins 37 loses 59 draws 4 | moment by 15 s 91.5%, 11.3 a round, first 5.4 s | idle mean 3.2 most 5.6 s | extra presses 2.7
+clock 0.5 plan b after 0.2 s of seeing / Wait: wins 98 loses 0.5 draws 1.5 | moment by 15 s 71.5%, 9.4 a round, first 11.4 s | idle mean 3.0 most 4.0 s | extra presses 2.6
+clock 0.5 plan b after 0.2 s of seeing / StayBehind: wins 79 loses 15.5 draws 5.5 | moment by 15 s 76%, 10.2 a round, first 11.3 s | idle mean 3.8 most 5.4 s | extra presses 2.3
+clock 6 plan a / Act: wins 1 loses 98.5 draws 0.5 | moment by 15 s 77.5%, 9.3 a round, first 11.3 s | idle mean 3.1 most 3.1 s | extra presses 0.0
+clock 6 plan b / Act: wins 51.5 loses 45.5 draws 3 | moment by 15 s 91.5%, 10.7 a round, first 5.4 s | idle mean 3.5 most 5.2 s | extra presses 7.0
+clock 6 plan b after 0.2 s of seeing / Act: wins 38.5 loses 57 draws 4.5 | moment by 15 s 91.5%, 11.3 a round, first 5.4 s | idle mean 3.2 most 5.6 s | extra presses 1.9
+clock 6 plan b after 0.2 s of seeing / Wait: wins 95 loses 2.5 draws 2.5 | moment by 15 s 71.5%, 9.4 a round, first 11.4 s | idle mean 2.9 most 4.0 s | extra presses 2.7
+clock 6 plan b after 0.2 s of seeing / StayBehind: wins 82 loses 15.5 draws 2.5 | moment by 15 s 76%, 10.1 a round, first 11.3 s | idle mean 3.7 most 5.4 s | extra presses 1.7
+Act / Act: wins 45 loses 51 draws 4 | moment by 15 s 91.5%, 11.3 a round, first 5.4 s | idle mean 3.1 most 5.6 s | extra presses 0.0
+Act / Wait: wins 93 loses 3.5 draws 3.5 | moment by 15 s 76%, 9.5 a round, first 11.4 s | idle mean 2.6 most 4.0 s | extra presses 0.0
+Act / StayBehind: wins 87 loses 8.5 draws 4.5 | moment by 15 s 76%, 10.1 a round, first 11.4 s | idle mean 3.4 most 5.4 s | extra presses 0.0
+Wait / Act: wins 5.5 loses 89.5 draws 5 | moment by 15 s 77%, 9.1 a round, first 11.4 s | idle mean 2.5 most 4.0 s | extra presses 0.0
+Wait / Wait: wins 24.5 loses 25.5 draws 50 | moment by 15 s 0%, 0.0 a round, first 99.0 s | idle mean 0.0 most 0.0 s | extra presses 0.0
+Wait / StayBehind: wins 23 loses 65 draws 12 | moment by 15 s 0%, 2.2 a round, first 65.3 s | idle mean 0.5 most 1.1 s | extra presses 0.0
+StayBehind / Act: wins 14 loses 79.5 draws 6.5 | moment by 15 s 77%, 10.1 a round, first 11.4 s | idle mean 1.6 most 3.4 s | extra presses 0.0
+StayBehind / Wait: wins 59.5 loses 24 draws 16.5 | moment by 15 s 0%, 2.2 a round, first 65.3 s | idle mean 0.6 most 1.4 s | extra presses 0.0
+StayBehind / StayBehind: wins 44.5 loses 49 draws 6.5 | moment by 15 s 0%, 2.8 a round, first 59.4 s | idle mean 0.8 most 1.8 s | extra presses 0.0
+Clock 0.2 b / Act: wins 44.5 loses 52 draws 3.5 | moment by 15 s 91.5%, 10.4 a round, first 5.4 s | idle mean 3.5 most 4.8 s | extra presses 9.9
+Clock 0.2 b / Wait: wins 100 loses 0 draws 0 | moment by 15 s 79.5%, 8.9 a round, first 11.2 s | idle mean 3.1 most 4.0 s | extra presses 9.6
+Clock 0.2 b / StayBehind: wins 87.5 loses 9 draws 3.5 | moment by 15 s 79.5%, 9.5 a round, first 11.3 s | idle mean 3.2 most 4.2 s | extra presses 9.9
+Clock 0.3 b / Act: wins 44.5 loses 52 draws 3.5 | moment by 15 s 91.5%, 10.4 a round, first 5.4 s | idle mean 3.5 most 4.8 s | extra presses 9.9
+Clock 0.3 b / Wait: wins 100 loses 0 draws 0 | moment by 15 s 79.5%, 8.9 a round, first 11.2 s | idle mean 3.1 most 4.0 s | extra presses 9.6
+Clock 0.3 b / StayBehind: wins 87.5 loses 9 draws 3.5 | moment by 15 s 79.5%, 9.5 a round, first 11.3 s | idle mean 3.2 most 4.2 s | extra presses 9.9
+Clock 0.5 b / Act: wins 44.5 loses 52 draws 3.5 | moment by 15 s 91.5%, 10.4 a round, first 5.4 s | idle mean 3.5 most 4.8 s | extra presses 9.9
+Clock 0.5 b / Wait: wins 100 loses 0 draws 0 | moment by 15 s 79.5%, 8.9 a round, first 11.2 s | idle mean 3.1 most 4.0 s | extra presses 9.6
+Clock 0.5 b / StayBehind: wins 87.5 loses 9 draws 3.5 | moment by 15 s 79.5%, 9.5 a round, first 11.3 s | idle mean 3.2 most 4.2 s | extra presses 9.9
+Clock 6 b / Act: wins 51.5 loses 45.5 draws 3 | moment by 15 s 91.5%, 10.7 a round, first 5.4 s | idle mean 3.5 most 5.2 s | extra presses 7.0
+Clock 6 b / Wait: wins 100 loses 0 draws 0 | moment by 15 s 80.5%, 9.4 a round, first 11.3 s | idle mean 3.1 most 4.0 s | extra presses 6.8
+Clock 6 b / StayBehind: wins 88 loses 9 draws 3 | moment by 15 s 80%, 10.0 a round, first 11.3 s | idle mean 3.7 most 5.2 s | extra presses 7.0
+mash 7.5 / Act: wins 0 loses 100 draws 0 | moment by 15 s 100%, 11.5 a round, first 5.4 s | idle mean 67.7 most 68.0 s | extra presses 0.0
+E1: longest 72 s, lowest eggs 0, 45 pairs: Act/Act 46-51-3; Act/Wait 97-1-2; Act/StayBehind 85-11-4; Act/Undo 92-5-3; Act/Clock 0.2 b 42-52-6; Act/Clock 0.3 b 42-52-6; Act/Clock 0.5 b 42-52-6; Act/Clock 6 b 46-53-1; Act/Nothing 99-0-1; Wait/Wait 22-30-48; Wait/StayBehind 19-69-12; Wait/Undo 22-30-48; Wait/Clock 0.2 b 0-100-0; Wait/Clock 0.3 b 0-100-0; Wait/Clock 0.5 b 0-100-0; Wait/Clock 6 b 0-100-0; Wait/Nothing 22-30-48; StayBehind/StayBehind 46-48-6; StayBehind/Undo 62-26-12; StayBehind/Clock 0.2 b 8-84-8; StayBehind/Clock 0.3 b 8-84-8; StayBehind/Clock 0.5 b 8-84-8; StayBehind/Clock 6 b 12-85-3; StayBehind/Nothing 78-13-9; Undo/Undo 22-30-48; Undo/Clock 0.2 b 0-100-0; Undo/Clock 0.3 b 0-100-0; Undo/Clock 0.5 b 0-100-0; Undo/Clock 6 b 0-100-0; Undo/Nothing 22-30-48; Clock 0.2 b/Clock 0.2 b 49-51-0; Clock 0.2 b/Clock 0.3 b 49-51-0; Clock 0.2 b/Clock 0.5 b 49-51-0; Clock 0.2 b/Clock 6 b 43-55-2; Clock 0.2 b/Nothing 100-0-0; Clock 0.3 b/Clock 0.3 b 49-51-0; Clock 0.3 b/Clock 0.5 b 49-51-0; Clock 0.3 b/Clock 6 b 43-55-2; Clock 0.3 b/Nothing 100-0-0; Clock 0.5 b/Clock 0.5 b 49-51-0; Clock 0.5 b/Clock 6 b 43-55-2; Clock 0.5 b/Nothing 100-0-0; Clock 6 b/Clock 6 b 53-45-2; Clock 6 b/Nothing 100-0-0; Nothing/Nothing 22-30-48
+E2: level at ten 44, lost leads 111, turned by a press 102 of 1000, draws at the end 45

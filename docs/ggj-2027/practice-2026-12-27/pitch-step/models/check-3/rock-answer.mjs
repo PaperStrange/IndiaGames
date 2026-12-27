@@ -29,6 +29,15 @@ const PLANS = {
   lead30Run14: { ...ahead, lead: 0.3, engageAt: 1.4, shoveAt: 0 },
   lead30Run16: { ...ahead, lead: 0.3, engageAt: 1.6, shoveAt: 0 },
   lead30Run10: { ...ahead, lead: 0.3, engageAt: 1, shoveAt: 0 },
+  lead30Run8: { ...ahead, lead: 0.3, engageAt: 0.8, shoveAt: 0 },
+  lead30Run9: { ...ahead, lead: 0.3, engageAt: 0.9, shoveAt: 0 },
+  lead30Run7: { ...ahead, lead: 0.3, engageAt: 0.7, shoveAt: 0 },
+  lead35Run9: { ...ahead, lead: 0.35, engageAt: 0.9, shoveAt: 0 },
+  lead20Run9: { ...ahead, engageAt: 0.9, shoveAt: 0 },
+  lead35Run10: { ...ahead, lead: 0.35, engageAt: 1, shoveAt: 0 },
+  lead25Run10: { ...ahead, lead: 0.25, engageAt: 1, shoveAt: 0 },
+  lead30Both10: { ...ahead, lead: 0.3, engageAt: 1 },
+  lead30Shove1: { ...ahead, lead: 0.3, engageAt: 1, shoveAt: 1 },
   lead20Run14: { ...ahead, engageAt: 1.4, shoveAt: 0 },
   lead20Run16: { ...ahead, engageAt: 1.6, shoveAt: 0 },
   lead20Run10: { ...ahead, engageAt: 1, shoveAt: 0 },
@@ -289,7 +298,7 @@ if (mode === 'search') {
   const names = Object.keys(PLANS);
   const against = (process.argv[4] ?? names.join(',')).split(',');
   const chosen = process.argv[5] ? process.argv[5].split(',') : names;
-  for (const row of chosen) console.log(`${row.padEnd(12)} ${against.map((column) => { const result = cell(PLANS[row], PLANS[column]); return `${column} ${result.row}-${result.column}`; }).join(' | ')}`);
+  for (const row of chosen) console.log(`${row.padEnd(12)} ${against.map((column) => { const result = cell(PLANS[row], PLANS[column], Number(process.argv[6] ?? 200)); return `${column} ${result.row}-${result.column}`; }).join(' | ')}`);
 } else {
   const act = PLANS[process.argv[4]];
   const make = (extra) => ({ ...act, ...extra });
