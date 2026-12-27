@@ -58,6 +58,26 @@ It came at hour 1:26 by point 4 of "The change of lead", the rule for a full con
 |---|---|---|
 | The restart note drafted while the engineer worked | 00:56 to 01:01 | beside other work |
 | No agent runs; the change starts | 01:31:41 | |
+| The next lead starts to read | 01:32:40 | |
+
+The head of the branch on the remote and the head of the new checkout were both `c6d8e10` at 01:32:40. Between `53415d3` and `c6d8e10` three files differ, all of them records: `DAY.md`, `CHECKPOINT.md` and `FINDINGS.md`.
+
+**Where the restart note left the next lead to ask or to guess.** Written before any step of the day. The last column is what the next lead does without a further word.
+
+| No. | Place in `CHECKPOINT.md` | What is missing | What the next lead takes |
+|---|---|---|---|
+| 1 | Step 2, "with the link"; "nothing is published" | Step 4 of `/jam-kickoff` makes the link in a cloud session by publishing `dist/` as a private page. The note does not say whether a private page counts as published, or what stands in the message where the link belongs. | No page is made. The message names the commit and the place of the link, and the ten minutes count from the time at which the message is written down. |
+| 2 | "In progress", last sentence; step 3 | Folder, branch and game id of the second game. The note names the gap and leaves it open, and step 3 cannot start without them. | A folder `yours-i-think/` with that game id, from `scripts/new-game.sh`, on this same remote branch. The folder of the first game stays as it is. |
+| 3 | Step 3 | Who writes `DESIGN.md` and `WAVES.md` of the second game, and whether the cards G-21, G-23 and G-24 are worked out for it. For the first game this was a row of its own before the engineer. | The lead makes the scaffold and the names. `game-designer` writes `DESIGN.md` with the three cards while the engineer builds from the section of pitch 3. The clock stays in the `WAVES.md` of the first game. |
+| 4 | Step 1 | What happens when the full check fails. The engineer who knows the code ended with the first session and cannot be resumed. | A new `gameplay-engineer` repairs it, and the message for gate 4 waits for a full check that passes. |
+| 5 | "The answers of the owner", gate 4 | What may start during the ten minutes. The lead already knows that the answer is "no". | Nothing starts, and the preparation of the second game counts from the answer. |
+| 6 | "Where the owner has to play a round" | Whether a `playtester` plays the round of gate 4, which the owner plays before the answer "no", and the round before the later "yes". The answers come after ten and five minutes, and the cold play of 26 December took 10.8. | The answers come at their minute without a round by an agent. The `playtester` plays the round of hour 7. |
+| 7 | "The answers of the owner" | The call to visitor 3. The replacement is named for the owner and for the pair, and for no visitor on the telephone. | The clip and the sentence are made ready with their time, nobody plays visitor 3, and gate 1 reads "not tested". |
+| 8 | "The answers of the owner", the look | What counts when the look that stands second, House lights, does not pass the look reader. | The rule for the look in `REHEARSAL-2.md`: the look that passes, or the plain shapes. |
+| 9 | "The standby rule, for real" | Which commit is file 2 after a "no" at gate 4: an earlier commit of the second game, or the first game, which the owner turned down. | An earlier commit of the second game that passed the full check. When none exists, the build of its gate 4. |
+| 10 | "The standby rule, for real" | The hour of the pair on a day that runs ahead of its plan. | The hour of the pair is the moment at which the four files are ready and the owner's round of hour 7 is over. |
+| 11 | "Usage" | The context of the new session. `get_session` answered 0 tokens while the first turn ran, so point 4 of "The change of lead" cannot be followed inside a long first turn. | The reading is taken again at the start of the next turn. |
+| 12 | "Branch" | The line for the owner about the change of lead: which of the two leads writes it down. | The former lead, as point 3 of "The change of lead" says. |
 
 ## The standby rule
 
