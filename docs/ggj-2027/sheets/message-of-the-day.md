@@ -10,7 +10,9 @@ For the lead, who sends it to the owner two days before a rehearsal. The owner r
 >
 > Ready on the evening before: the seven slips in the bowl, the session sheet printed on both sides of one page, the page "After the pair", two cards, three pens, the camera on its stand, the laptop charged.
 >
-> **1. 09:00, 5 minutes: the draw.** Nobody has worked on any of the seven themes, so the day starts as cold as the jam will. You draw one slip, and the draw is final. You type the theme in the chat "Rehearsal 2", which waits for you: [link]. The clock starts with that message, and the whole day, the results of the evening included, is written in this one chat. Once or twice it pauses for about a minute to put its notes in order, and it tells you so. When the link does not open, or the chat has given no answer for ten minutes, write your message in the chat of the project lead: [link]. You are then told where the day goes on. In the same message you say who comes (V), whether the fourth person plays one round at 16:00 (G), what stands on the table (B), and whether one extra round is filmed with the voices of the room (R). `V123` says that all three people come: 1 and 2 play at 17:00, and 3 takes the call; `V12` says that nobody takes the call yet. V12 (your two friends), G2 (no fourth person), B1 (the laptop alone) and R2 (no extra round) are in force without a word from you. When somebody cancels later in the day, you send `One comes` or `Nobody comes`, and the lead answers with what changes.
+> **1. 09:00, 5 minutes: the draw.** Nobody has worked on any of the seven themes, so the day starts as cold as the jam will. You draw one slip, and the draw is final. You type the theme in the chat "Rehearsal 2", which waits for you: [link]. The clock starts with that message, and the whole day, the results of the evening included, is written in this one chat. Once or twice it pauses for about a minute to put its notes in order, and it tells you so. In your first message you also say who comes (V), whether the fourth person plays one round at 16:00 (G), what stands on the table (B), and whether one extra round is filmed with the voices of the room (R). `V123` says that all three people come: 1 and 2 play at 17:00, and 3 takes the call; `V12` says that nobody takes the call yet. V12 (your two friends), G2 (no fourth person), B1 (the laptop alone) and R2 (no extra round) are in force without a word from you. When somebody cancels later in the day, you send `One comes` or `Nobody comes`, and the lead answers with what changes.
+>
+> When the link does not open, or the chat has given no answer for ten minutes at any hour of the day, write your message in the chat of the project lead: [link]. You are then told where the day goes on.
 >
 > The second line is optional. It says at which reading of the weekly usage the team stops new work, and which of the two figures belongs to the main model: the first stands at [__] % on 31 December, the second at [__] %, and both start again from zero on 2 January at 09:00 UTC. Compare them with the usage page of your account. Without this line no weekly stop is in force.
 >
@@ -59,7 +61,7 @@ For the lead, who sends it to the owner two days before a rehearsal. The owner r
 >
 > On 3 January one short message goes to each of the two players. The chat "Rehearsal 2" sends you its text at 10:00, ready to copy. On the same day the team puts the evening on one sheet, and you choose keep, park or drop for the game when it suits you.
 
-## The line for the change of lead
+## The line for a chat that gives no answer
 
 For a chat "Rehearsal 2" that has given no answer for ten minutes ([`REHEARSAL-2.md`](../REHEARSAL-2.md), "The lead's session"). The owner has written into the project lead's chat, and the project lead answers there with this line once the new session has read `CHECKPOINT.md`.
 
