@@ -55,7 +55,8 @@ export const plain = {
     play: () => nothing,
     pause(scene, inks) {
       const { width, height } = scene.scale;
-      scene.add.rectangle(width / 2, height / 2, width, height, inks.black, 0.6);
+      // 文字没有底板，蜜滴与茶壶可以正好在它们的下面。这个浓度下，白色的图形上面的 grey 文字对比度也在 4.5 以上
+      scene.add.rectangle(width / 2, height / 2, width, height, inks.black, 0.8);
     },
     over: nothing,
   },
