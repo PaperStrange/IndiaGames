@@ -93,6 +93,7 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 | Second `DESIGN.md`, beside the engineer | | 13.5 | 12:20 to 12:33 |
 | Full check of the second game, passed | 7 | 9.1 | 13:18 to 13:27 |
 | The second gate 4, from the message to the yes | 15 | 6 | 13:28 to 13:34 |
+| The round in the owner's place, by an agent | | 9 | 13:28 to 13:37 |
 | The look and the words, from the message to the answer | 15 | 4 | 13:35 to 13:39 |
 | Full check with House lights: one suite failed | 7 | 8.1 | 13:40 to 13:48 |
 | Look direction, by `art-director` | | 2 | 13:49 to 13:51 |
@@ -108,12 +109,12 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 | Full check of `e28f716`: one frame of the browser suite was missed | 7 | 9.1 | 16:36 to 16:45 |
 | Second full check of `e28f716`: another place of the browser suite failed | 7 | 10.3 | 16:45 to 16:55 |
 | The four files, made and opened | | 0.6 | 16:56 to 16:57 |
+| The round of hour 7 in the owner's place | 30 | 5 | 16:57 to 17:02 |
 | Why the browser suite failed, and its repair | | 22 | 16:56 to 17:18 |
 | Full check of `a7b513f`: passed | | 13.5 | 17:19 to 17:32 |
 | The new files 1 and 2 | | 0.8 | 17:32 to 17:33 |
 | The round on the new file 1 in the owner's place | | 5 | 17:33 to 17:38 |
-| The round of hour 7 in the owner's place | 30 | 5 | 16:57 to 17:02 |
-| The round in the owner's place, by an agent | | 9 | 13:28 to 13:37 |
+| The pair, by one agent in both seats | 45 | 15 | 18:05 to 18:20 |
 
 | Before the launch of | UTC | 5-hour window | `seven_day` | Second weekly field |
 |---|---|---|---|---|
@@ -134,4 +135,17 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 
 ## 6. The ten findings that would cost the most
 
-Open. The full list stands in `FINDINGS.md`.
+By the minutes or the understanding that they would take from the owner or the two guests, the largest first. The full text of each stands in `FINDINGS.md`.
+
+| | Finding | What it would cost | Owner of the file |
+|---|---|---|---|
+| 1 | F-30, the session build hides the one sentence that states the rule | Both guests: 45 minutes on a game whose rule no text gives them | Starter workshop, Rehearsal desk |
+| 2 | F-28, the full check failed twice on a build that was right | The owner's file with four repairs came 35 minutes late, and the pair did not get it | Starter workshop |
+| 3 | F-27, no check of a pitch plays a person who stands still and presses | A guest who does the plain thing wins nothing; found 2 hours and 38 minutes after the first playable | Routine queue |
+| 4 | F-29, the choice between two files has no text | The owner took the file with more weak places for the pair | Rehearsal desk |
+| 5 | F-20, 2 hours and 15 minutes lie idle after an early yes, and the review then finds four repairs with an hour left | The time in which findings 2 and 3 could have been settled | Rehearsal desk |
+| 6 | F-14 and F-16, a file that shows no title while the guests sit there | The first minutes with the guests are guesses of the owner | Rehearsal desk |
+| 7 | F-19, the full check takes 9 to 14 minutes where the plan has 7 | Each repair before the files of hour 7 | Rehearsal desk |
+| 8 | F-9, the lesson in the clip prints the verb | The answer of the person on the telephone, and gate 1 with it | Rehearsal desk |
+| 9 | F-17, the line to copy says V123 when V12 is meant | A third person is announced who does not come | Rehearsal desk |
+| 10 | F-22, a look is offered before its text is measured on a phone | 50 minutes of repair after the owner's pick | Rehearsal desk |

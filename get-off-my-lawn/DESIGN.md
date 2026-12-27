@@ -168,7 +168,34 @@ One line on the side of each player, until the first own hole has closed and won
 - On the way: "{{control}}: stop near their lawn". Where a press now wins 3 cells or more: "{{control}}: RIP a hole now!", for at least 0.8 s for a player who stops.
 - After a hole that won nothing, for 3 s: "More of YOUR colour around the hole!", or inside the own lawn "That lawn was yours already!".
 
+## The practice pair of 27 December, by an agent
+
+Automated demo QA: one agent in both seats, scripted keys, commit `31864f6`, 18:05 to 18:19 UTC. No gate rests on it. The whole record with the cards word for word is `docs/ggj-2027/practice-7-2026-12-27/pair.md`, the log `logs/pair.json` beside it.
+
+| Measure | Value | Against the reading written before the day |
+|---|---|---|
+| M1, title to the start | 22.9 s | above 20 s; the agent read the screen by script |
+| M2, first steering and first act | player 1 4.6 and 5.6 s, player 2 4.6 and 5.4 s | within the limit |
+| M3, acts in round 1 and in round 4 | 86 and 85, 26 and 20 | within the limit |
+| M4 | 4 of 4 rounds finished, the first after 76.3 s | finished |
+| M5, seconds on the result screen | 33.4, 21.1 and 18.2 | within the limit |
+| M6, rounds started unasked | 3 | within the limit |
+| M7, M8, M10, M14, M16 to M18 | unknown; M8: no help | a person is needed |
+| M9, the theme | "Neighbours", "Borders"; "Holes", "Turf war" | no accepted word |
+| M11 | longest gap 78 ms, 17 above 50 ms in 304.9 s | within the limit; no physical laptop |
+| M12 | 4 keys at once | a physical keyboard is open |
+| M15 | one card for Same Potato, one for this game | |
+
+In rounds 1 and 2 the scripts stood still for long parts. Rounds 3 and 4 were played throughout.
+
 ## Open after 27 December
+
+The first four come from the practice pair on `31864f6`; the build `a7b513f` holds four repairs that this pair did not meet.
+
+- Who gets the lawn of a closed hole stands in no text of the session build. One seat guessed it in round 4, the other never knew. The line after a hole that won nothing (`a7b513f`) says a part of it.
+- "+4" has one colour for both players, so a gain of the other player reads as the own one.
+- "Threw the other one out 26x" reads as a score, and 26 throws lost against 4.
+- "Press Space or tap to play again" leaves out Enter, which works.
 
 Findings of the review (`review.md`) and of the cold play (`cold-play.md`) of 27 December 2026 in `docs/ggj-2027/practice-7-2026-12-27/`, automated demo QA, that were not repaired on that day:
 
