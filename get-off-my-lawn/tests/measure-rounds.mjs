@@ -3,7 +3,7 @@
 //   E2  最后十秒里领先者改变，并且改变来自落后者的一次按键的局，界限是 1000 局里 100 局（docs/ggj-2027/sheets/pitch-table-questions.md）
 //   结束时两边相差的格子的中位数，以及一种颜色在结束之前消失的局的比例
 // 它量的是 bot（agent model），证明不了人也这样玩。每个处理器核心用一个 worker 玩一部分局，每一局只由 seed 决定。
-// 用法：node tests/measure-rounds.mjs [局数]
+// 用法：node tests/measure-rounds.mjs [局数] [第一局的 seed]
 import { availableParallelism } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
@@ -23,7 +23,7 @@ const FIRST_SEED = 20000;
 const LAST_SECONDS_STEP = (TUNING.roundSeconds - E2_SECONDS) * STEPS_PER_SECOND;
 
 // 两个 bot 玩完一局。mutedPlayer 从还剩 E2_SECONDS 秒起不再按动作键，继续转向。
-// 返回 { leader, leaderBefore, gap, takenSeconds, wipedAtSeconds }：leaderBefore 是还剩 E2_SECONDS 秒时的领先者，
+// 返回 { leader, leaderBefore, gap, takenSeconds, wipedAtSeconds, closings }：closings 是让格子换主人与没有让格子换主人的闭合各有几次，leaderBefore 是还剩 E2_SECONDS 秒时的领先者，
 // takenSeconds 是每一次至少 N2_CELLS 个格子换主人的时刻，wipedAtSeconds 是一种颜色第一次消失的时刻
 export function playRound(seed, mutedPlayer = null) {
   const bots = [createActBot(seed * 7 + 2), createActBot(seed * 7 + 3)];
@@ -31,6 +31,7 @@ export function playRound(seed, mutedPlayer = null) {
   let leaderBefore = null;
   let wipedAtSeconds = null;
   const takenSeconds = [];
+  const closings = { changing: 0, calm: 0 };
   while (!round.finished) {
     if (round.stepCount === LAST_SECONDS_STEP) leaderBefore = leaderOf(round);
     const orders = bots.map((bot, index) => {
@@ -40,14 +41,16 @@ export function playRound(seed, mutedPlayer = null) {
     const step = advanceRound(round, orders, TUNING);
     round = step.round;
     for (const { id, changedCells } of step.happenings) {
+      if (id === 'calm') closings.calm += 1;
       if (id !== 'grow') continue;
+      closings.changing += 1;
       const seconds = round.stepCount / STEPS_PER_SECOND;
       if (changedCells.length >= N2_CELLS) takenSeconds.push(seconds);
       if (wipedAtSeconds === null && countCells(round).includes(0)) wipedAtSeconds = seconds;
     }
   }
   const [first, second] = countCells(round);
-  return { leader: leaderOf(round), leaderBefore, gap: Math.abs(first - second), takenSeconds, wipedAtSeconds };
+  return { leader: leaderOf(round), leaderBefore, gap: Math.abs(first - second), takenSeconds, wipedAtSeconds, closings };
 }
 
 // 一局的全部数值。isTurned：最后十秒里领先者改变，而落后者不再按动作键的同一局里它没有改变
@@ -68,10 +71,10 @@ function runWorker(seeds) {
   });
 }
 
-async function report(roundCount) {
+async function report(roundCount, firstSeed) {
   const startedAt = performance.now();
   const workerCount = Math.min(roundCount, availableParallelism());
-  const seeds = Array.from({ length: roundCount }, (unused, index) => FIRST_SEED + index);
+  const seeds = Array.from({ length: roundCount }, (unused, index) => firstSeed + index);
   const parts = Array.from({ length: workerCount }, (unused, part) => seeds.filter((seed) => seed % workerCount === part));
   const rounds = (await Promise.all(parts.map(runWorker))).flat();
   const shareOf = (condition) => rounds.filter(condition).length / roundCount;
@@ -90,8 +93,10 @@ async function report(roundCount) {
   );
   const wiped = shareOf(({ wipedAtSeconds }) => wipedAtSeconds !== null);
   console.log(`the middle gap at the end is ${middleOf(rounds.map(({ gap }) => gap))} cells, and one colour is gone before the end in ${percent(wiped)} of the rounds`);
+  const sumOf = (name) => rounds.reduce((sum, { closings }) => sum + closings[name], 0);
+  console.log(`${percent(sumOf('calm') / (sumOf('calm') + sumOf('changing')))} of the holes that close change no cell`);
   console.log(`measured in ${((performance.now() - startedAt) / 1000).toFixed(1)} s (bots against bots, agent model)`);
 }
 
 if (!isMainThread) parentPort.postMessage(workerData.seeds.map(measureRound));
-else if (process.argv[1] === fileURLToPath(import.meta.url)) await report(Number(process.argv[2] ?? 1000));
+else if (process.argv[1] === fileURLToPath(import.meta.url)) await report(Number(process.argv[2] ?? 1000), Number(process.argv[3] ?? FIRST_SEED));

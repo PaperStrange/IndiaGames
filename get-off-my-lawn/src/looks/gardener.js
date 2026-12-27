@@ -4,7 +4,7 @@
 const SIZE = 120;
 export const GARDENER_FIGURE = { width: SIZE, height: SIZE, centre: { x: SIZE / 2, y: SIZE / 2 } };
 
-const EDGE_WIDTH = 13;
+const EDGE_WIDTH = 17;
 const RING_WIDTH = 8;
 const ARM_WIDTH = 7;
 
