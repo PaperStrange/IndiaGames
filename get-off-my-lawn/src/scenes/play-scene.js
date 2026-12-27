@@ -21,7 +21,7 @@ import { prefersReducedMotion } from '../motion.js';
 import { advanceRound, canRip, createRoundState, holeCentre, isRipping, isTap, isTumbling, lawnShares, leaderOf, roundResult, secondsLeft } from '../rules.js';
 import { TUNING } from '../tuning.js';
 
-// 从下到上：草坪、洞的标记（lawn.js 的 SIGN_DEPTH）、玩家、玩家身上的标记、粒子与文字（feel.js）、HUD
+// 从下到上：草坪、洞的标记（lawn.js 的 SIGN_DEPTH）、片刻的文字（feel.js 的 WORDS_DEPTH）、玩家、玩家身上的标记、粒子、HUD
 const PLAYER_DEPTH = 2;
 const MARK_DEPTH = 3;
 const SPARK_DEPTH = 4;

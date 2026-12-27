@@ -5,8 +5,8 @@ import { prefersReducedMotion } from './motion.js';
 import { playSound } from './sounds.js';
 
 // 事件的画面。每种 effect 都有两个样子：平时的样子，以及玩家要求减少动态效果时静止的样子
-// 经过 HUD 的文字从 HUD 的下面经过，时间与分数始终看得见
-const EFFECT_DEPTH = 9;
+// 片刻的文字在草坪与洞的标记上面，在两个园丁与 HUD 的下面，所以园丁、时间与分数始终看得见
+const WORDS_DEPTH = SIGN_DEPTH + 0.5;
 const STILL_BURST_MILLISECONDS = 350;
 // 粒子是这么多个的时候，代替它们的静止图形是原来的大小；粒子越多，图形越大
 const STILL_BURST_COUNT = 8;
@@ -58,7 +58,7 @@ export const EFFECTS = {
   // 文字的底板从 box 的上边缘开始，向上移动并逐渐淡出；上方的空间不够它移动时，它从 box 的下边缘开始，向下移动。
   // 所以 box 里的图形露在外面，文字也一直在画面里。减少动态效果时它保持静止，到时间后消失
   words(scene, { role }, { words, box }) {
-    const text = addText(scene, 0, 0, words, WORDS_SIZE, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
+    const text = addText(scene, 0, 0, words, WORDS_SIZE, role).setOrigin(0.5).setDepth(WORDS_DEPTH);
     const { width, height } = text.getBounds();
     const { centerX, top, bottom } = box;
     const rightmostX = scene.cameras.main.width - width / 2;

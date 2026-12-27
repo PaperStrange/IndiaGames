@@ -699,14 +699,18 @@ async function assertRefusedAct(page, key, playerIndex, label) {
   return frames;
 }
 
-// 从现在起记录一局里每一段新出现的文字，用 readWordsRecording 取回记录。每一项是 { words, covered, isInside, isBelow }：
-// isInside 表示它从出现到消失都完整地在画面里。被扔出去的文字（"OFF!"）属于在这一步里被扔出去的玩家：covered 是文字出现的时候
-// 它的底板盖住这个玩家的图形的高度，world 像素；isBelow 表示它出现在图形的下方。赢得格子的文字（"+8"）属于一个洞，covered 是 0
+// 从现在起记录一局里每一段新出现的文字，用 readWordsRecording 取回记录。每一项是 { words, covered, isUnder, isInside, isBelow }：
+// covered 是它从出现到消失，底板盖住任何一个园丁的图形最深的一次，world 像素；画在园丁下面的底板盖不住他。
+// isUnder 表示它与一个园丁重叠过，并且画在他的下面；isInside 表示它一直完整地在画面里。
+// isBelow 表示被扔出去的文字（"OFF!"）出现在这一步里被扔出去的玩家的下方
 const startWordsRecording = (target) =>
   target.evaluate(() => {
     const recording = [];
     window.wordsRecording = recording;
     const records = new Map();
+    // Phaser 先画 depth 小的，depth 相同时先画列表里在前的
+    const { list } = window.game.scene.getScene('play').children;
+    const isDrawnOver = (one, other) => (one.depth === other.depth ? list.indexOf(one) > list.indexOf(other) : one.depth > other.depth);
     let before = null;
     window.game.events.on('poststep', () => {
       if (!window.game.scene.isActive('play')) return;
@@ -716,18 +720,24 @@ const startWordsRecording = (target) =>
       for (const { object, kind } of window.describeEffects().effects) {
         if (!kind.endsWith('text')) continue;
         const { left, top, right, bottom, centerY } = object.getBounds();
+        const overlapWith = (box) => Math.max(0, Math.min(right - box.left, box.right - left, bottom - box.top, box.bottom - top));
         if (!records.has(object)) {
-          const record = { words: object.text, covered: 0, isInside: true, isBelow: false };
+          const record = { words: object.text, covered: 0, isUnder: false, isInside: true, isBelow: false };
           if (kind === 'loss text') {
-            const coveredHeight = ({ box }) => Math.max(0, Math.min(bottom, box.bottom) - Math.max(top, box.top));
-            const [owner] = now.filter(({ falls }, index) => falls > before[index].falls).sort((one, other) => coveredHeight(one) - coveredHeight(other));
-            record.covered = coveredHeight(owner);
+            const [owner] = now.filter(({ falls }, index) => falls > before[index].falls).sort((one, other) => overlapWith(one.box) - overlapWith(other.box));
             record.isBelow = centerY > owner.box.centerY;
           }
           records.set(object, record);
           recording.push(record);
         }
-        if (left < 0 || top < 0 || right > width || bottom > height) records.get(object).isInside = false;
+        const record = records.get(object);
+        figures.forEach((figure, index) => {
+          const overlap = overlapWith(now[index].box);
+          if (overlap === 0) return;
+          if (isDrawnOver(object, figure)) record.covered = Math.max(record.covered, overlap);
+          else record.isUnder = true;
+        });
+        if (left < 0 || top < 0 || right > width || bottom > height) record.isInside = false;
       }
       before = now;
     });
@@ -1859,8 +1869,6 @@ try {
 
   // ---------- 桌面：每个 mode 由检查推进的一局。两个玩家用真实的按键赢得草坪，被扔出去的文字出现在玩家的图形旁边。
   // CHECKED_MODE 玩两次，每一步都画出来与只计算不画，结果相同 ----------
-  // 动作让图形变大或者变小的那一刻，图形的边缘可以移动这么多 world 像素
-  const FIGURE_CHANGE_WORLD_PIXELS = 4;
   const steppedWords = [];
   for (const mode of OFFERED_MODES) {
     const results = [];
@@ -1889,11 +1897,13 @@ try {
   }
   assert.ok(steppedWords.length > 0, 'the stepped rounds show words beside a player');
   for (const { words, covered, isInside } of steppedWords) {
-    assert.ok(covered <= FIGURE_CHANGE_WORLD_PIXELS, `"${words}" leaves the figure of its player in view (${covered.toFixed(1)} world px of the figure are covered)`);
+    assert.equal(covered, 0, `"${words}" leaves both gardeners in view (${covered.toFixed(1)} world px of a figure are covered)`);
     assert.ok(isInside, `"${words}" stays inside the screen`);
   }
+  const underCount = steppedWords.filter(({ isUnder }) => isUnder).length;
+  assert.ok(underCount > 0, 'some words meet a gardener, so the check of the drawing order has something to measure');
   const belowCount = steppedWords.filter(({ isBelow }) => isBelow).length;
-  passed(`in ${OFFERED_MODES.length + 1} stepped rounds ${steppedWords.length} words stay inside the screen, and those of a throw appear beside the figure of the player who was thrown, ${belowCount} of them below it`);
+  passed(`in ${OFFERED_MODES.length + 1} stepped rounds ${steppedWords.length} words stay inside the screen and cover no gardener: ${underCount} of them meet one and pass under the figure. ${belowCount} words of a throw appear below the player who was thrown`);
 
   console.log('\nbrowser checks passed: no page errors, console errors or failed requests along the way');
 } finally {
