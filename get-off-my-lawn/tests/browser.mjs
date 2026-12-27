@@ -14,6 +14,7 @@ import { colourAhead } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
 import {
   ACT,
+  ACT_COOLDOWN_SECONDS,
   ACT_KEY_NAMES,
   ACTS,
   ALL_CELLS,
@@ -206,10 +207,25 @@ function followRoundClock(label) {
   };
 }
 
-// 不操作，一步一步推进到这一局的结算画面，然后让游戏自己的循环继续
-async function stepToRoundEnd(page, label) {
+// 结算画面出现的那一帧，游戏自己的循环停下，直到 resumeResult：在这之间按下的键总是在停留时间里，与机器的快慢无关
+const stopAtResult = (target) =>
+  target.evaluate(() => {
+    const { events, loop, scene } = window.game;
+    const stop = () => {
+      if (!scene.isActive('over')) return;
+      events.off('poststep', stop);
+      loop.sleep();
+    };
+    events.on('poststep', stop);
+  });
+
+const resumeResult = (target) => target.evaluate(() => window.game.loop.wake(true));
+
+// 不操作，一步一步推进到这一局的结算画面，执行 actInHold()，然后让游戏自己的循环继续，所以 actInHold 的操作总是在停留时间里
+async function stepToRoundEnd(page, label, actInHold = async () => {}) {
   const stepper = await takeOverTime(page);
   await stepToResult(stepper, label);
+  await actInHold();
   await stepper.resume();
 }
 
@@ -638,55 +654,51 @@ const startEffectRecording = (target, counter, milliseconds, playerIndex = 0) =>
 
 const finishEffectRecording = (target) => target.evaluate(() => window.effectRecording);
 
-// 等待玩家 playerIndex 身上出现动作被拒绝的标记，然后逐帧记录，直到标记消失；安装完成之后返回，用 finishRefusalRecording 取回记录。
-// 每一帧记下标记与玩家之间的距离、标记的缩放、玩家的 texture 与运行中的 tween 数
+// 从现在起，在玩家 playerIndex 身上的动作被拒绝的标记出现的每一帧记录一项，直到标记消失。window.refusalRecording 是 { isOver, frames }：
+// 每一项记下标记与玩家之间的距离、标记的缩放、玩家的 texture 与运行中的 tween 数
 const startRefusalRecording = (target, playerIndex) =>
-  target.evaluate(([index, act, frameLimit]) => {
-    window.refusalRecording = new Promise((resolve, reject) => {
-      const scene = window.game.scene.getScene('play');
-      const lastFrame = window.game.loop.frame + frameLimit;
-      const frames = [];
-      const step = () => {
-        const { x, y, texture, refusal } = window.describeRound().players[index];
-        if (refusal.shows) {
-          frames.push({
-            distance: Math.hypot(refusal.x - x, refusal.y - y),
-            markScale: refusal.scale,
-            playerTexture: texture,
-            tweens: scene.tweens.getTweens().length,
-          });
-        } else if (frames.length > 0) {
-          resolve(frames);
-          return;
-        }
-        if (window.game.loop.frame > lastFrame) {
-          reject(new Error(`a ${act} of player ${index + 1} during the cooldown shows an answer that ends within ${frameLimit} game frames (${frames.length} frames)`));
-          return;
-        }
-        requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    });
-  }, [playerIndex, ACT, FRAME_LIMIT]);
-
-const finishRefusalRecording = (target) => target.evaluate(() => window.refusalRecording);
+  target.evaluate((index) => {
+    const { events, scene: scenes } = window.game;
+    const recording = { isOver: false, frames: [] };
+    window.refusalRecording = recording;
+    const record = () => {
+      const { x, y, texture, refusal } = window.describeRound().players[index];
+      if (refusal.shows) {
+        recording.frames.push({
+          distance: Math.hypot(refusal.x - x, refusal.y - y),
+          markScale: refusal.scale,
+          playerTexture: texture,
+          tweens: scenes.getScene('play').tweens.getTweens().length,
+        });
+      } else if (recording.frames.length > 0) {
+        recording.isOver = true;
+        events.off('poststep', record);
+      }
+    };
+    events.on('poststep', record);
+  }, playerIndex);
 
 // 标记与玩家之间允许的距离：玩家在 200 毫秒里走过的路
 const REFUSAL_LAG_WORLD_PIXELS = TUNING.gardener.speed * 0.2 + 10;
 
 // 玩家 playerIndex 用动作键连续动作两次：第二次在冷却中，它不增加动作次数，玩家显示冷却中的 texture 与被拒绝的标记，
-// 冷却结束之后恢复平时的 texture。返回标记显示期间的逐帧记录
+// 冷却结束之后恢复平时的 texture。返回标记显示期间的逐帧记录。
+// 冷却只有 ACT_COOLDOWN_SECONDS 秒的游戏时间，所以这段时间由检查推进，每一步都画出来：第二次按下总是在动作的图形结束的那一步，与机器的快慢无关
 async function assertRefusedAct(page, key, playerIndex, label) {
   const textures = PLAYER_TEXTURES[playerIndex];
   await waitForActReady(page, playerIndex);
+  const { step, stepUntil, resume } = await takeOverTime(page, 1);
   const before = await readRound(page);
   const actCount = before.players[playerIndex].actCount + 1;
   await startRefusalRecording(page, playerIndex);
   await page.keyboard.press(key);
-  await waitForActCount(page, actCount, playerIndex);
-  await waitForGame(page, `${label}: the ${ACT} ends`, (index) => !window.describeRound().players[index].isActing, playerIndex);
+  await step();
+  assert.equal((await readRound(page)).players[playerIndex].actCount, actCount, `${label}: the first press starts a ${ACT}`);
+  await stepUntil(`${label}: the ${ACT} ends`, ACT_COOLDOWN_SECONDS, (index) => !window.describeRound().players[index].isActing, playerIndex);
   await page.keyboard.press(key);
-  const frames = await finishRefusalRecording(page);
+  await stepUntil(`${label}: a ${ACT} during the cooldown shows an answer that ends`, ACT_COOLDOWN_SECONDS, () => window.refusalRecording.isOver);
+  await resume();
+  const { frames } = await page.evaluate(() => window.refusalRecording);
   assert.equal((await readRound(page)).players[playerIndex].actCount, actCount, `${label}: the second press does not ${ACT}`);
   assert.ok(frames.some((frame) => frame.playerTexture === textures.cooling), `${label}: the player shows the cooldown`);
   assert.ok(frames.every((frame) => frame.distance < REFUSAL_LAG_WORLD_PIXELS), `${label}: the mark stays on the player`);
@@ -1101,6 +1113,7 @@ try {
   // 用实际时间玩完的一局：玩家 1 由 bot 操作。bot 多久决定一次跟随机器的快慢，每次的成绩都不同；
   // 用真实的按键赢得草坪，由最后几局由检查推进的 seed 1 证明
   await startResultRecording(page);
+  await stopAtResult(page);
   const [playerOneBot] = createBots();
   const hold = createKeyHolder(page);
   const checkClock = followRoundClock(`a round with ${MAIN_MODE}`);
@@ -1125,6 +1138,8 @@ try {
 
   // 停留时间里按下动作键并一直按住：提示出现之后，这个键的重复事件不开始下一局
   await page.keyboard.down(act);
+  assert.equal((await readResultRecording(page)).promptAt, null, 'the key goes down during the hold');
+  await resumeResult(page);
   await waitForAgainPrompt(page);
   await page.keyboard.down(act);
   await page.waitForTimeout(300);
@@ -1713,10 +1728,8 @@ try {
   await waitForScene(touchPage, 'play');
   passed('a finger held into the pause leaves the round paused when it lifts, and the next tap resumes');
 
-  // 不再操作，推进到这一局结束
-  await stepToRoundEnd(touchPage, 'touch');
-  // 停留时间里按下的手指，在提示出现之后才抬起
-  await fingers('touchStart', [{ x: WORLD.width / 2, y: WORLD.height / 2, id: 1 }]);
+  // 不再操作，推进到这一局结束。停留时间里按下的手指，在提示出现之后才抬起
+  await stepToRoundEnd(touchPage, 'touch', () => fingers('touchStart', [{ x: WORLD.width / 2, y: WORLD.height / 2, id: 1 }]));
   await waitForAgainPrompt(touchPage);
   await fingers('touchEnd', []);
   await touchPage.waitForTimeout(300);
