@@ -224,7 +224,7 @@ When the week's reading on the evening of 28 December stands above 35%, the open
 6. The game master that gives the second verdicts of Q6 has seen no earlier verdict.
 7. The nine sentences of 30 December stand without words, ranks, themes or notes, in an order fixed beforehand, and read complete with no other page open.
 8. The physical things: two gamepads, a USB keyboard, a large screen on 10 January and the adapter for the laptop.
-9. On 3 January: whether the owner continues the game or starts a new one. The carrying in Q15 and the invitations of 4 January depend on the answer. After a day without a pair the owner chooses from their own round and the team's measurements, the choice is recorded as made without players, and the session of 10 January may change it (decided by the lead on 27 December).
+9. On 3 January: whether the owner continues the game or starts a new one. The carrying in Q15 and the invitations of 4 January depend on the answer. After a day without a pair the owner chooses on this day as well, from their own round, what a single guest did and the team's measurements. The record says whether one person or nobody had played, and the session of 10 January may change the choice (decided by the lead on 27 December).
 10. The language in which the demo is spoken, and a fluent reader for the title, the sentence, the lessons and the result screen by 8 January.
 
 ## Records
