@@ -113,7 +113,7 @@ The pair plays the newest commit that passes the full check and on which the own
 | `3-sample-79aa0ff.html` | The starter's sample for two players. Its title opens with "2 players" chosen, and the round starts when both players have pressed their keys. | When file 2 stops for the second time, or shows no title |
 | `4-same-potato-6742fce.html` | Same Potato, without the log | After the cards |
 
-The lead makes them from the repository root, opens each one once with the script below, and attaches all four to one message in the chat; the owner saves them on the laptop. File 1 also comes as the link of a private page, for a look on the telephone. Files 1 to 3 keep the log, and all four open by a double click with no network. On 26 December 2026 these commands made the four files in 18 seconds, and each opened from its file address without a request to a server (automated demo QA).
+The lead makes them from the repository root, opens each one once with the script below, and attaches all four to one message in the chat; the owner saves them on the laptop. File 1 also comes as the link of a private page, for a look on the telephone. Files 1 to 3 keep the log, and all four open by a double click with no network. On 26 December 2026 the same commands, with the starter commit of that day, made the four files in 18 seconds, and each opened from its file address without a request to a server; on 27 December file 3 from `79aa0ff` did so too (automated demo QA).
 
 ```sh
 export TMPDIR="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/.scratch/browser-files" && mkdir -p "$TMPDIR"
