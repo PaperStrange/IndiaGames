@@ -27,6 +27,9 @@ Evidence class of everything here: automated demo QA, agents' texts and agent mo
 | The clip | in the next row | 1:33 | 0.3 | Ten seconds; title, sentence and theme absent from the list of texts |
 | **Gate 4, first build:** the message with its question | 3:00 | 1:33, message at 01:39:00 UTC | 10 until the answer | `message-gate-4.md`; the round by a `playtester`, start to restart, twice |
 | Scaffold of the second game, names, quick check | after the no | 1:43 to 1:44 | 0.6 | `d1758ec` |
+| The round for two of the second game by `gameplay-engineer`, with sounds, texts in three languages and three looks; beside it `DESIGN.md` (5.6 minutes) and the reading of the other forms | until 5:15 | 1:44 to 2:19 | 34.6, about 7 of them lost (the engineer's estimate) | `b88f4ba` |
+| The lead's full check and the clip | in the next row | 2:19 to 2:23 | 3.5 | Passed; title, sentence and theme absent from the list of texts |
+| **Gate 4, second build** | 5:15 | 2:23, message at 02:29:00 UTC | 5 until the answer | `message-gate-4-second.md`, `Played. Worth it: yes` |
 
 ## The ten minutes before the "no"
 
