@@ -157,8 +157,9 @@ export class PlayScene extends Phaser.Scene {
     return move.limit(1);
   }
 
-  update() {
-    if (this.state.finished) return;
+  // main.js 每一步给出的 deltaMilliseconds 是 STEP_MILLISECONDS；只重新画出画面、时间不前进的时候是 0
+  update(time, deltaMilliseconds) {
+    if (this.state.finished || deltaMilliseconds === 0) return;
     const orders = this.presses.map((press, index) => {
       const { x, y } = this.readMove(index);
       return { x, y, press: press !== null, aim: press?.aim };
