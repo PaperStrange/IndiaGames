@@ -10,6 +10,7 @@ import { preview } from 'vite';
 import { lessonNow } from '../src/lessons.js';
 import { LOCALE_NAMES, LOCALES, resources } from '../src/locales.js';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
+import { colourAhead } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
 import {
   ACT,
@@ -527,7 +528,7 @@ async function checkLayout(context, sizeLabel, locale, mode) {
   await startLessonRecording(sizePage);
   await measure('play', 'play', 2);
 
-  // 用手指带玩家 1 撕开第一个有用的洞，他的教学消失之后再测量一次
+  // 用手指带玩家 1 撕洞，直到第一个洞为他赢得格子，他的教学消失之后再测量一次
   await learnByFinger(sizePage, touch);
   await measure('play', 'play after the lessons of player 1', 2);
 
@@ -556,7 +557,7 @@ async function checkLayout(context, sizeLabel, locale, mode) {
   return `at ${sizeLabel} in ${locale} with mode ${mode}, every screen inside the viewport, each lesson on its player's side, the game named on the result screen: ${describeSizes(layouts)}`;
 }
 
-// 玩家 1 的 bot 操作两根手指，直到玩家 1 撕开第一个有用的洞：一根手指按住，停在玩家 1 要去的方向上，另一根在左半边按下就是撕洞。
+// 玩家 1 的 bot 操作两根手指，直到玩家 1 的第一个洞为他赢得格子：一根手指按住，停在玩家 1 要去的方向上，另一根在左半边按下就是撕洞。
 // 时间由检查推进，手指每 3 步移动一次。抬起之前按住的时间超过 tap 的上限，所以抬起时玩家 1 没有动作
 const FINGER_DISTANCE = 120;
 const RIP_FINGER = { x: 200, y: 660, id: 2 };
@@ -826,12 +827,20 @@ async function assertOwnActKeys(page, target, label) {
   }
 }
 
-// 玩家 1 的 bot 用 keys 操作，直到玩家 1 撕开第一个有用的洞，玩家 2 不动。时间由检查推进，每 3 步决定一次操作
-async function ripFirstGoodHole(page, keys) {
+// 玩家 1 的一个洞为他赢得过格子
+const hasWonHole = ({ players }) => players[0].learned.length > 0;
+// 玩家 1 有一个打开着的洞，它现在闭合时为他赢得格子
+const hasWinningHoleOpen = (round) =>
+  round.holes.some(
+    (hole) => hole.player === 0 && colourAhead(round, hole, TUNING) === 0 && round.open.some((id, cell) => id === hole.id && round.owner[cell] === 1),
+  );
+
+// 玩家 1 的 bot 用 keys 操作，直到 isDone(round)，玩家 2 不动。时间由检查推进，每 3 步决定一次操作
+async function playAloneUntil(isDone, page, keys) {
   const hold = createKeyHolder(page);
   const [bot] = createBots();
   const { step, resume } = await takeOverTime(page);
-  for (let round = await readRound(page); round.players[0].learned.length === 0; round = await readRound(page)) {
+  for (let round = await readRound(page); !isDone(round); round = await readRound(page)) {
     const decision = bot(round, 0);
     await hold(new Set(directionKeys(keys, decision)));
     if (decision.act) await page.keyboard.press(keys.act);
@@ -841,10 +850,10 @@ async function ripFirstGoodHole(page, keys) {
   await resume();
 }
 
-// 玩家 1 用自己的键撕开第一个有用的洞：玩家 1 的教学消失，玩家 2 的教学留在画面上
+// 玩家 1 用自己的键撕洞，第一个洞为他赢得格子之后，玩家 1 的教学消失，玩家 2 的教学留在画面上
 async function assertOneLessonEnds(page, locale) {
-  const label = 'the first good hole of player 1';
-  await ripFirstGoodHole(page, DUO_KEYS[0]);
+  const label = 'the first hole that wins for player 1';
+  await playAloneUntil(hasWonHole, page, DUO_KEYS[0]);
   const recording = await readLessonRecording(page);
   assertLessons(recording, label, locale, 'keys');
   const after = recording.at(-1);
@@ -1540,8 +1549,8 @@ try {
   );
   passed(`with reduced motion a refused ${ACT} shows a still mark on the player (${calmRefusalFrames.length} frames observed)`);
 
-  // 玩家 1 撕开一个有用的洞，记录它闭合、格子换主人那一刻之后的画面
-  await ripFirstGoodHole(calmPage, PLAYER_ONE_KEYS);
+  // 玩家 1 有一个能赢得格子的洞打开着，记录它闭合、格子换主人那一刻之后的画面
+  await playAloneUntil(hasWinningHoleOpen, calmPage, PLAYER_ONE_KEYS);
   await startEffectRecording(calmPage, 'gainCount', 450);
   const gainFrames = await finishEffectRecording(calmPage);
   assertStillEffects(gainFrames, 'reduced motion, a hole that wins cells', ['gain text']);
