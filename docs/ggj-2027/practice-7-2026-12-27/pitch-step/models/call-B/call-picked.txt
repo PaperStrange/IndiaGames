@@ -1,0 +1,22 @@
+2026-12-27T11:05:27.292Z the rule as picked
+G-21 uncalled : Act 24.0 : 75.5
+G-21 called after 0.5 s : Act 45.5 : 50.0, lead over uncalled 21.5, against the uncalled one 75.0 : 24.0
+G-21 called after 1 s : Act 47.5 : 47.5, lead over uncalled 23.5, against the uncalled one 75.0 : 23.0
+G-21 called after 1.5 s : Act 32.5 : 67.0, lead over uncalled 8.5, against the uncalled one 54.5 : 43.0
+G-21 called after 2 s : Act 27.5 : 71.0, lead over uncalled 3.5, against the uncalled one 49.0 : 51.0
+G-21 called after 2.5 s : Act 24.0 : 74.5, lead over uncalled 0.0, against the uncalled one 44.0 : 54.5
+ends of a danger for uncalled: miss 25.8%, hit 66.3%, open 3.2%, lost 4.5%, early 0.2% of 2102
+ends of a danger for called 0.5: miss 58.2%, hit 36.5%, lost 2.7%, early 0.6%, open 2.1% of 2439
+ends of a danger for called 1: hit 37.9%, miss 55.9%, lost 3.4%, open 2.0%, early 0.8% of 2369
+ends of a danger for Act: hit 39.8%, miss 53.6%, lost 3.9%, early 0.8%, open 1.9% of 2374
+G-23 dangers a round 21.00 / 24.00 / 27.00 (tenth, middle, ninth tenth)
+  danger 1 starts at 0.65 / 0.93 / 1.42 s, in 100.0% of rounds
+  danger 2 starts at 1.07 / 2.08 / 5.18 s, in 100.0% of rounds
+  danger 3 starts at 3.53 / 5.38 / 9.48 s, in 100.0% of rounds
+  danger 4 starts at 5.28 / 8.58 / 13.25 s, in 100.0% of rounds
+  danger 5 starts at 8.08 / 11.87 / 16.77 s, in 100.0% of rounds
+  danger 6 starts at 10.55 / 15.15 / 20.57 s, in 100.0% of rounds
+  length of a danger 1.50 / 1.87 / 2.15 s
+  seconds with nothing to call: sum 32.57 / 37.10 / 41.58, longest 3.65 / 4.88 / 6.90
+  first hit with 3 drops 2.43 / 4.18 / 13.30, first hit with 1 or 2 drops 1.58 / 4.32 / 10.30, small one before the big one in 52.8%
+G-24 each player at least 2 dangers 100.0%, at least 3 100.0%, difference between the two 1.00 / 3.00 / 9.00; fourth danger by second 50 100.0%, a danger in the last ten seconds 100.0%

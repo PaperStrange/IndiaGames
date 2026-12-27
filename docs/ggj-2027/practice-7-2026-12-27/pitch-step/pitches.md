@@ -8,8 +8,8 @@ All three are for two people at one device, 75 seconds a round, one action key e
 | Origin | Card G-32 | The owner's trick "Stack, then strike" | Outside what the owner has asked for | |
 | N1, "Act" against never pressing | 100.0 : 0.0 | 100.0 : 0.0 | 100.0 : 0.0 | lead of 15 |
 | N1, "Act" against answering each press | 100.0 : 0.0 | 100.0 : 0.0 | 100.0 : 0.0 | lead of 15 |
-| N2, by second 15 | 97.4% of 1000 rounds | 91.7% of 1000 rounds | 95.5% of 200 rounds | 90% |
-| N2, times in a round; middle first time | 15.8; 4.4 s | 7.2; 4.3 s | 17.7; 4.0 s | |
+| N2, by second 15 | 97.4% of 1000 rounds | 91.4% of 1000 rounds, 90.8% of 2000 others | 95.5% of 200 rounds | 90% |
+| N2, times in a round; middle first time | 15.8; 4.4 s | 6.7; 3.9 s | 17.7; 4.0 s | |
 | N3, things that show the theme / the act | 2 / 2 | 2 / 2 | 2 / 2 | 1 / 1 |
 | E2, rounds of 1000 turned by a press | 442 | 196 | 127 | 100 |
 
@@ -113,14 +113,14 @@ All three are for two people at one device, 75 seconds a round, one action key e
 
 **The loop of 30 seconds.** Three drops → the lid rattles and the pot glows → bump: eight pieces of the other pot jump over and stick to yours → you are dry again and the other one is gathering.
 
-**The owner's trick (card G-15).** Drops 1, 2 and 3 make a bump worth 1, 2 and 8 pieces. Three single bumps bring 3 pieces, one prepared bump brings 8. The full preparation wins 87.0 : 12.5 against bumping at once, 83.5 : 16.5 against bumping after one drop and 64.0 : 33.0 after two. The run of a roguelike, its growth steps and its money are not in the pitch.
+**The owner's trick (card G-15).** Drops 1, 2 and 3 make a bump worth 1, 2 and 8 pieces. Three single bumps bring 3 pieces, one prepared bump brings 8. The full preparation wins 79.5 : 19.0 against bumping at once, 74.5 : 23.5 against bumping after one drop and 59.5 : 37.0 after two. The run of a roguelike, its growth steps and its money are not in the pitch.
 
 **The rule**
 
 1. Field: y 170 to 590. Two teapots on legs, radius 36, start at (340, 380) and (940, 380), speed 250.
 2. Each pot starts with 12 pieces of china of its own colour, with visible gaps, and with 1 drop of honey. The 24 pieces are all there are. The most pieces at second 75 win; 12 to 12 is a draw. A pot with 0 pieces is a handle on legs and plays on as before.
 3. Six drops of honey lie on the table, each at a random place at least 150 from both pots and 40 inside the edge. A pot whose middle comes within 44 takes one, up to three; the nearer pot gets it, and at the same distance chance decides. A pot takes none during its bump. A drop under a thrown pot is taken in the same step. A new drop appears 1.0 s after one was taken.
-4. With the third drop the lid rattles for 1.5 s. Until it stops, the pot bumps as one with two drops. After that it glows and is ready. A third drop that is gathered again rattles for 1.5 s again.
+4. With the third drop the lid rattles for 1.7 s. Until it stops, the pot bumps as one with two drops. After that it glows and is ready. A third drop that is gathered again rattles for 1.7 s again.
 5. A press starts a bump at 780 a second for 0.22, 0.26, 0.30 or 0.36 s with 0, 1, 2 or 3 working drops: about 172, 203, 234 or 281 pixels. The working drops are fixed at the press for the whole bump. The key works again 0.8 s after the press. A wobble or a slow walk does not slow a bump.
 6. A bumping pot within 72 of the other one hits. With 0, 1, 2 or 3 working drops 0, 1, 2 or 8 pieces come over and stick, at most as many as the other pot has. The bumper has 0 drops afterwards, its bump ends, and its key rests for the remainder of the 0.8 s with no slow walk.
 7. The hit pot is thrown 180 straight away and wobbles for 0.7 s at half speed, also after a bump with 0 drops; its key works all the time. Its own bump ends, with no drop lost and no slow walk for the miss. It cannot be hit for 1.2 s, and it may bump and hit in that time. It loses as many drops as the bumper had working. A pot with three drops, rattling or glowing, loses none to a bump with fewer than three, and its rattle runs on.
@@ -128,19 +128,18 @@ All three are for two people at one device, 75 seconds a round, one action key e
 9. A bump that hits nothing costs one drop and 0.4 s at half speed. With 0 drops it costs the slow walk alone. A bump that meets a pot in its safe 1.2 s passes through; when the safe time ends while they touch, it hits. When a pot with three drops misses, rattling or glowing, it has two drops left and its rattle or glow ends at once.
 10. Pieces count at the touch. A bump under way at second 75 brings nothing.
 
-**Tables** (`p8-*.txt`, `row-c-*.txt` in `models/check-B/`). "Act": gathers three drops and waits for the glow; bumps earlier at a pot with more drops; travels by empty bumps to a drop more than 150 away; keeps out of the lines of a pot that is about to glow.
+**Tables** (`g21-*-1.7*.txt` in `models/check-B/`, `call-1.7.txt` and `fresh.txt` in `models/call-B/`). "Act": gathers three drops and waits for the glow; bumps earlier at a pot with more drops; travels by empty bumps to a drop more than 150 away; keeps out of the lines of a pot that is about to glow.
 
 | Row | Act | Wait | Stay behind |
 |---|---|---|---|
-| Act | 52.0 : 44.0 | 100.0 : 0.0 | 73.0 : 25.5 |
-| Wait | 0.0 : 100.0 | 0.0 : 0.0 | 0.5 : 99.5 |
-| Stay behind | 30.5 : 65.5 | 99.0 : 1.0 | 47.5 : 47.5 |
-| Clock 0.4, 0.7 and 0.8 s, b each (a 2.0 : 98.0 each) | 45.5 : 53.5 | 100.0 : 0.0 | 59.0 : 37.5 |
-| Clock 1.0 s (new drop), b (a 2.5 : 97.5) | 41.0 : 55.5 | 99.5 : 0.5 | 64.5 : 32.5 |
-| Clock 1.2 s (safe time), b (a 2.0 : 98.0) | 50.5 : 48.5 | 100.0 : 0.0 | 68.0 : 31.0 |
-| Clock 1.5 s (rattle), b (a 0.0 : 100.0) | 45.0 : 50.5 | 100.0 : 0.0 | 73.0 : 25.0 |
-| Clock 0.83 s (one drop), b (a 1.0 : 99.0) | 46.0 : 50.5 | 100.0 : 0.0 | 70.0 : 26.5 |
-| Clock 4.67 s (whole growth), b (a 8.0 : 91.5) | 49.5 : 46.5 | 100.0 : 0.0 | 74.0 : 24.5 |
+| Act | 50.5 : 45.5 | 100.0 : 0.0 | 75.0 : 22.0 |
+| Wait | 0.0 : 100.0 | 0.0 : 0.0 | 0.0 : 100.0 |
+| Stay behind | 28.0 : 71.5 | 100.0 : 0.0 | 49.5 : 45.0 |
+| Clock 0.4, 0.7, 0.8 and 0.82 s (slow walk, wobble, key, one drop), b each (a at best 3.5 : 95.5) | 37.5 : 56.5 | 100.0 : 0.0 | 68.5 : 28.5 |
+| Clock 1.0 s (new drop), b (a 2.0 : 97.5) | 44.0 : 54.5 | 99.5 : 0.0 | 71.0 : 28.0 |
+| Clock 1.2 s (safe time), b (a 4.0 : 96.0) | 47.0 : 50.5 | 100.0 : 0.0 | 66.5 : 31.0 |
+| Clock 1.7 s (rattle), b (a 1.5 : 98.5) | 48.0 : 48.0 | 100.0 : 0.0 | 77.0 : 19.5 |
+| Clock 4.93 s (whole growth), b (a 7.0 : 93.0) | 49.5 : 45.5 | 100.0 : 0.0 | 75.0 : 22.0 |
 
 "Wait" is the player who answers each press; never pressing gives the same 0.0 : 100.0 against "Act".
 
@@ -148,12 +147,12 @@ All three are for two people at one device, 75 seconds a round, one action key e
 |---|---|---|
 | Condition 1 | "Act" leads "Wait" by 100 points | 15 |
 | Condition 2 | Two who wait 0.0%, two who act 96.0% | 10 below |
-| Condition 3 | 30.5 against 52.0 | less than 10 above |
-| Condition 4 | Best row 50.5 against 52.0 | less than 10 above |
+| Condition 3 | 28.0 against 50.5 | less than 10 above |
+| Condition 4 | Best row 49.5 against 50.5 | less than 10 above |
 | E1 | Longest round 75.00 s in 5500 rounds (55 pairs of ten plans), each with a winner or a draw | 75 s |
 | E2 | 196 of 1000 | 100 |
-| Same player has every big hit; the first four | 14 of 1000 (1.4%); 112 (11.2%) | information |
-| Same player has every third drop; the first four | 0 of 1000 (0.0%); 102 (10.2%) | information |
+| Same player has every big hit; the first four | 20 of 1000 (2.0%); 120 (12.0%) | information |
+| Same player has every third drop; the first four | 0 of 1000 (0.0%); 96 (9.6%) | information |
 
 **Product questions (hypotheses).** Why play: the growing pot in two colours shows what you have taken. Why this over the alternatives: a ramming game takes points away; here the points are seen on the body of the winner. Distinctive: you put yourself together from the other player.
 
@@ -167,13 +166,13 @@ All three are for two people at one device, 75 seconds a round, one action key e
 | Q3 | A gap in the red pot, closed by a blue piece with a golden seam. It needs seams that can be seen at a radius of 36 pixels |
 | Q4 | Two for steering, a tapped action key |
 | Q5 | The bump with three drops, from about second 3 to second 75 |
-| Q6 | "Act": the key rests 29.4 s on average, 41.6 s at worst (55%). At 7.5 presses a second it rests all 75 s, in pieces of 0.8 s. The longest rest is 0.8 s, and nobody is out |
-| Q7 | The rattling lid of the other pot, while the eyes are on the next drop. From the third drop to the hit: 1.50 s in the fastest tenth, 1.65 s in the middle, 2.00 s in the slowest tenth; the last press that helps comes just before the hit. The call: "Blue, hot pot behind you!" Blue can run, step off the line, or bump first for one or two pieces and throw the hot pot back. Whether a room calls in this time is a question for the rehearsal |
+| Q6 | "Act": the key rests 28.7 s on average, 44.8 s at worst (60%). At 7.5 presses a second it rests all 75 s, in pieces of 0.8 s. The longest rest is 0.8 s, and nobody is out |
+| Q7 | The rattling lid of the other pot, while the eyes are on the next drop. From the third drop to the hit: 1.72 s in the fastest tenth, 1.85 s in the middle, 2.15 s in the slowest tenth. An answer up to 1.5 s after the third drop still helps, call and press together. The call: "Blue, hot pot behind you!" Blue can run, step off the line, or bump first for one or two pieces and throw the hot pot back. Whether a room calls in this time is a question for the rehearsal |
 | Q8 | A huge pot in two colours beside a handle on two legs |
 | Loser's part (G-35) | Wobbles off with fewer pieces; the key still bumps during the 0.7 s |
 | Act for E2 | The bump with three drops: a change of 16 in the gap |
 
-**Open point.** With 0 drops, empty bumps in a row travel at about 333 a second against 250 on foot. It gives a dry pot a use for its key, and it looks like the mistake that the hour test counts. A bump of 0.10 s with 0 drops was measured in its place (`change-B.md`): the empty bumps that hit nothing went from 16.32 to 30.78 a round, with a goal of 8.16 at most, so rule 5 keeps 0.22 s.
+**Open point.** With 0 drops, empty bumps in a row travel at about 333 a second against 250 on foot. It gives a dry pot a use for its key, and it looks like the mistake that the hour test counts. A bump of 0.10 s with 0 drops was measured in its place with a rattle of 1.5 s (`change-B.md`): the empty bumps that hit nothing went from 16.32 to 30.78 a round, with a goal of 8.16 at most, so rule 5 keeps 0.22 s.
 
 **First playable.** Kept as in A. Two circles with 24 dots on them, six yellow dots, a ring that shows the rattle.
 
@@ -250,4 +249,4 @@ N2 counts a closing that turns at least 8 cells, two fifths of a hole.
 
 ## Recommendation
 
-**Pitch B.** I expect the clearest answer to "what did you do to the other one": the winner wears it. The theme is on the body of both figures all the time, the owner's trick pays (64.0 : 33.0 against the next best preparation), its key rests least of the three, and I expect its last picture to be the easiest to draw from memory. Pitch A has the simplest rule and the most open end (442 of 1000) and is the fastest to build. Pitch C is the most unusual one and asks the most of a stranger. The thing to check with your own hands in B: does gathering three drops feel like a plan or like a chore?
+**Pitch B.** I expect the clearest answer to "what did you do to the other one": the winner wears it. The theme is on the body of both figures all the time, the owner's trick pays (59.5 : 37.0 against the next best preparation), its key rests least of the three, and I expect its last picture to be the easiest to draw from memory. Pitch A has the simplest rule and the most open end (442 of 1000) and is the fastest to build. Pitch C is the most unusual one and asks the most of a stranger. The thing to check with your own hands in B: does gathering three drops feel like a plan or like a chore?

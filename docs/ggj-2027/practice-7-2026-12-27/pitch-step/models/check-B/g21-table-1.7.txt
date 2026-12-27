@@ -1,0 +1,20 @@
+2026-12-27T11:09:50.230Z table atPress=1 evenSwap=1 startDrops=1 piece3=8 drops=6 rattle=1.7 act.fear=3 act.jab=1 act.hop=150 Act {"need":3,"hop":150,"hopGain":110,"shove":0,"late":3,"guard":0,"fear":3,"jab":1,"early":0,"aim":60,"lag":18}
+N2 six pieces by 15 s 88.5%, times a round 6.7, middle first 3.85 s, all hits 32.9
+Q7 third drop to hit: 10% 1.72, middle 1.85, 90% 2.15 s
+growth: one drop 0.82 s, whole with rattle 4.93 s
+Q6 Act rest: mean 28.7 s, worst 44.8 s
+Act : Act                    50.5 : 45.5
+never : Act                  0.0 : 100.0
+answer : Act                 0.0 : 100.0
+Wait below is answer
+Act : never                  100.0 : 0.0
+Act : answer                 100.0 : 0.0
+Wait : Wait                  0.0 : 0.0
+Wait : behind                0.0 : 100.0
+behind : Act                 28.0 : 71.5
+behind : Wait                100.0 : 0.0
+behind : behind              49.5 : 45.0
+Act : behind                 75.0 : 22.0
+Act full : need 0            79.5 : 19.0
+Act full : need 1            74.5 : 23.5
+Act full : need 2            59.5 : 37.0
