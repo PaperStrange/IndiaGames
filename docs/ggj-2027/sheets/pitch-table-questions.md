@@ -9,7 +9,7 @@ A pitch that breaks a limit is changed, as long as the change and its reading en
 1. Two people act on each other.
 2. Both act at the same time from the opening second.
 3. A round lasts 60 to 90 seconds.
-4. Each player has one action key beside steering.
+4. Each player has one action key beside steering: Space beside W, A, S and D for player 1, Enter beside the arrows for player 2. The check of the owner's laptop measures these ten keys.
 5. The theme word stands nowhere on the screen, in none of the three languages, and neither does a word with the same meaning. The title and the name of each thing that is counted are read once more with this question: would a person who has read only them write the theme? With a yes they are changed.
 
 The sheet is written for two people at one device. The free pitch of a kickoff, for one person or for a group with one device, keeps limits 3 and 5. For the free pitch, the table "How the sheet reads for the free pitch" in step 1 of `/jam-kickoff` says how a round won, "Wait", "Stay behind", "By the clock", N1, the four conditions, E1, E2, Q2, Q6 and Q8 are read for one person and for a group with one device.
@@ -47,6 +47,8 @@ One line each, written beside the pitch. Q5 also takes the small table below. Q7
 - **"Wait"** is the stronger of two plans, measured by the rounds won against "Act": a player who never presses, and a player who answers each press of the other one with one press, 0.3 seconds after it. Both steer as "Act" does. The 0.3 seconds stand for the time in which a person sees and presses, a hypothesis of the team.
 - **"Stay behind"** keeps a smaller score than the rival until the last help for the trailing player, and then acts. In a game without such help it acts in the last 15 seconds, or in the last full cycle of the game's clock when that is longer.
 - **"By the clock"** steers as "Act" does and presses the action key at a fixed interval, counted from press to press. A key that is held stays down as long as "Act" holds it. It has one row for each pause, protection and growth time in the rules, with that time as its interval. Each row is the stronger of two plans, measured by the rounds won against "Act", and names which one it is: (a) the presses at the interval replace all presses of "Act"; (b) "Act" keeps its own presses, and one more press comes whenever the interval has passed since the last one and the press gives away nothing that this player holds or could take. When plan (b) adds no press that changes a round, its figures repeat those of "Act" and say nothing about timing. The row then takes plan (a), with the words "(b) adds no press", and condition 4 is read on plan (a).
+
+**The press of a newcomer** is read beside the table, before the conditions. One player stands where the round begins, never steers and presses the action key whenever it is free; the other plays "Act", over 200 rounds. The game master writes two things: what each press of the player who stands does by the rules, and how many of these presses give that player something or take something from the other. When the rules cancel these presses every time, the first thing that a stranger tries shows nothing. The designer then changes the rule, or writes the lesson that sends the player to the place where the press works. The outcome stands in the pitch beside Q5.
 
 The four conditions of Q5, all measured:
 

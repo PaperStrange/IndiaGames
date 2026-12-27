@@ -12,6 +12,7 @@ globalgamejam.org refuses automated requests, so no agent has seen the jam's for
 | Source commit | team | |
 | Build zip, size and SHA-256 | team | |
 | Source zip, size and SHA-256 | team | |
+| Versions that made the zips: `node --version`, `git --version`, `zip -v` (its second line) | team | |
 | The unzipped build was played by | team, and owner by hand | |
 | Languages, and which are unreviewed drafts | team | |
 | Sent to the owner, and saved by the owner on the laptop: both zips, `SHA256SUMS`, `captures/` and `round.mp4` | team, then owner | |
@@ -32,10 +33,10 @@ git worktree add --detach .scratch/pack-<source commit> <source commit> &&
   scripts/package-submission.sh ./<slug> <slug> .scratch/submission-kit &&
   npm --prefix <slug> ci &&
   node scripts/capture-play.mjs play <slug> .scratch/submission-kit/submission/<slug>-<version> &&
-  node scripts/capture-play.mjs round <slug> .scratch/submission-kit/development/<slug>/<version> .scratch/submission-kit/round.mp4 --locale <en, ja or zh-Hans> --player <module>
+  node scripts/capture-play.mjs round <slug> .scratch/submission-kit/development/<slug>/<version> .scratch/submission-kit/round.mp4 --locale <en, ja or zh-Hans> --player <slug>/tests/clip-turns.mjs
 ```
 
-**The same package again.** When the zips are lost, the lead makes them again from the source commit in the table with the block below, from the repository root. A restart note that names the branch and the source commit can point here for the commands. The packing runs the full check, so the machine needs the Chromium of Playwright ("Running things here" in `CLAUDE.md`). It took 6.0 minutes on 26 December 2026, and 7.3 on another machine with no npm packages stored beforehand.
+**The same package again.** This sheet is committed after the source commit, so it stands at the head of the game's branch: `git show origin/<branch>:<slug>/SUBMISSION.md`. When the zips are lost, the lead makes them again from the source commit in the table with the block below, from the repository root. A restart note that names the branch and the source commit can point here for the commands. The packing runs the full check, so the machine needs the Chromium of Playwright ("Running things here" in `CLAUDE.md`). It took 6.0 minutes on 26 December 2026, and 7.3 on another machine with no npm packages stored beforehand.
 
 ```sh
 export TMPDIR="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/.scratch/browser-files" && mkdir -p "$TMPDIR"
@@ -47,7 +48,7 @@ git worktree add --detach .scratch/again-<source commit> <source commit> &&
   xargs -I{} git grep -c {} origin/<branch> -- <slug>/SUBMISSION.md
 ```
 
-`<slug>` is the game id, which is also the name of the game's folder. The last command prints three lines that end in `:1` when each new hash stands in this sheet at the head of the branch; with a missing hash it prints fewer and ends with status 123. The script gives the same zips for the same commit when Node, Git and the program `zip` have the same settings and versions; Node 22.23.5 and 22.24.0 gave equal hashes on 26 December 2026. With other versions the lead packs all the same and compares. With a missing hash the lead looks at the versions of the three programs first, and then plays the build and writes its new hashes into the table.
+`<slug>` is the game id, which is also the name of the game's folder. The last command prints three lines that end in `:1` when each new hash stands in this sheet at the head of the branch; with a missing hash it prints fewer and ends with status 123. The script gives the same zips for the same commit when Node, Git and the program `zip` have the same settings and versions; Node 22.23.5 and 22.24.0 gave equal hashes on 26 December 2026. With other versions the lead packs all the same and compares. With a missing hash the lead compares the versions of the three programs with the row in the table first, and then plays the build and writes its new hashes into the table.
 
 ## The form
 
