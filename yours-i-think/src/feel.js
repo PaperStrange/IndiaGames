@@ -1,25 +1,18 @@
-import { addText, PALETTE, showChoice, SIZES } from './art.js';
+import { PALETTE, showChoice } from './art.js';
 import { EVENTS } from './events.js';
 import { prefersReducedMotion } from './motion.js';
 import { playSound } from './sounds.js';
 
 // 事件的画面。每种 effect 都有两个样子：平时的样子，以及玩家要求减少动态效果时静止的样子
-// 经过 HUD 的文字从 HUD 的下面经过，时间与分数始终看得见
-const EFFECT_DEPTH = 9;
 const STILL_BURST_MILLISECONDS = 350;
 // 粒子是这么多个的时候，代替它们的静止图形是原来的大小；粒子越多，图形越大
 const STILL_BURST_COUNT = 8;
-const WORDS_MILLISECONDS = 600;
-const WORDS_TRAVEL = 48;
 
 // 一件事发生了：播放它的声音，显示它的全部画面。id 是 src/events.js 里 EVENTS 的一项。
 // details 是这一次的情况，每种声音与 effect 从里面读取自己需要的部分：
 //   x, y      发生的位置，world 像素
-//   words     显示片刻的文字，例如 "+10"
-//   figure    得到 words 的那个图形，一个 sprite 或 image，words 出现在它的上方或者下方
-//   notice    显示 words 的一个 text，它有自己的位置
+//   notice    显示片刻的一个 text，它有自己的位置；words 是它的文字，例如 "-1"
 //   player    这件事属于哪个玩家，编号从 0 开始
-//   combo     玩家现在的 combo
 //   mark      玩家身上的标记，一个 image
 //   buttons   { 选项: 按钮 }，chosen 是选中的选项
 //   data      交给下一个 scene 的数据
@@ -51,24 +44,6 @@ export const EFFECTS = {
       return;
     }
     scene.sparks.explode(count, x, y);
-  },
-
-  // 文字的底板从 figure 的上边缘开始，向上移动并逐渐淡出；上方的空间不够它移动时，它从 figure 的下边缘开始，向下移动。
-  // 所以图形露在外面，文字也一直在画面里。减少动态效果时它保持静止，到时间后消失
-  words(scene, { role }, { words, figure }) {
-    const text = addText(scene, 0, 0, words, SIZES.smallestText, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
-    const { width, height } = text.getBounds();
-    const { centerX, top, bottom } = figure.getBounds();
-    const rightmostX = scene.cameras.main.width - width / 2;
-    const x = Math.min(Math.max(centerX, width / 2), rightmostX);
-    const isAbove = top >= height + WORDS_TRAVEL;
-    text.setPosition(x, isAbove ? top - height / 2 : bottom + height / 2);
-    if (prefersReducedMotion()) {
-      scene.time.delayedCall(WORDS_MILLISECONDS, () => text.destroy());
-      return;
-    }
-    const endY = text.y + (isAbove ? -WORDS_TRAVEL : WORDS_TRAVEL);
-    scene.tweens.add({ targets: text, y: endY, alpha: 0, duration: WORDS_MILLISECONDS, onComplete: () => text.destroy() });
   },
 
   shake(scene, { milliseconds, strength }) {

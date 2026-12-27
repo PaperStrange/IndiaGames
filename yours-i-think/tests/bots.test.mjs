@@ -1,45 +1,72 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { collectMotes, huntShades, walkIntoShades } from '../src/bots.js';
+import { playAct, playChase } from '../src/bots.js';
+import { createRoundState, roundEndReason, roundResult, stepRound } from '../src/rules.js';
+import { TUNING } from '../src/tuning.js';
+import { createRandom } from './random.mjs';
 
-const player = (changes = {}) => ({ x: 600, y: 300, isIn: true, canAct: true, ...changes });
-const field = (changes = {}) => ({ players: [player()], motes: [], shades: [], ...changes });
+const STEP = 1 / 60;
 
-for (const bot of [collectMotes, huntShades]) {
-  test(`${bot.name} dashes at a shade that is near, and leaves it while the dash cools down`, () => {
-    const shades = [{ x: 700, y: 300 }];
-    assert.deepEqual(bot(field({ shades }), 0), { x: 1, y: 0, act: true });
-    assert.deepEqual(bot(field({ shades, players: [player({ canAct: false })] }), 0), { x: -1, y: 0, act: false });
-  });
+// 第一块石头落下之前 secondsBeforeRock 秒的一刻，玩家 1 有影子，两人相距 gap
+const moment = (gap, secondsBeforeRock) => {
+  const round = createRoundState('duo', () => 0, TUNING);
+  const players = round.players.map((player, index) => ({ ...player, x: 500 + index * gap }));
+  return { ...round, players, openingSecondsLeft: 0, elapsedSeconds: TUNING.rock.gapSeconds - secondsBeforeRock };
+};
 
-  test(`${bot.name} goes to the nearest mote when no shade is on the field`, () => {
-    const motes = [{ x: 100, y: 300 }, { x: 650, y: 200 }];
-    assert.deepEqual(bot(field({ motes }), 0), { x: 1, y: -1, act: false });
-  });
-
-  test(`${bot.name} rests when the player is out or nothing is on the field`, () => {
-    const motes = [{ x: 100, y: 300 }];
-    assert.deepEqual(bot(field({ motes, players: [player({ isIn: false })] }), 0), { x: 0, y: 0, act: false });
-    assert.deepEqual(bot(field(), 0), { x: 0, y: 0, act: false });
-  });
+// 两个 bot 玩完一局，返回 { result, passSeconds }
+function playRound(bots, seed) {
+  let round = createRoundState('duo', createRandom(seed), TUNING);
+  const passSeconds = [];
+  while (roundEndReason(round) === null) {
+    const inputs = bots.map((bot, index) => {
+      const { x, y, act } = bot(round, index);
+      const length = Math.hypot(x, y) || 1;
+      return { x: x / length, y: y / length, act };
+    });
+    const step = stepRound(round, STEP, inputs, TUNING);
+    round = step.round;
+    for (const { id } of step.happenings) if (id === 'pass') passSeconds.push(round.elapsedSeconds);
+  }
+  return { result: roundResult(round, 'timeUp'), passSeconds };
 }
 
-test('a shade far away draws the hunter and leaves the collector at its motes', () => {
-  const far = field({ motes: [{ x: 700, y: 300 }], shades: [{ x: 100, y: 300 }] });
-  assert.deepEqual(collectMotes(far, 0), { x: 1, y: 0, act: false });
-  assert.deepEqual(huntShades(far, 0), { x: -1, y: 0, act: false });
-  assert.deepEqual(huntShades({ ...far, players: [player({ canAct: false })] }, 0), { x: 1, y: 0, act: false });
+test('"Act" with the shadow stays within 190 until 0.8 s before the rock, then runs in', () => {
+  assert.deepEqual(playAct(moment(300, 3), 0), { x: 1, y: 0, act: false });
+  assert.deepEqual(playAct(moment(150, 3), 0), { x: -1, y: 0, act: false });
+  assert.deepEqual(playAct(moment(150, 0.7), 0), { x: 1, y: 0, act: false });
+  assert.deepEqual(playAct(moment(99, 0.7), 0), { x: 1, y: 0, act: true });
 });
 
-test('the losing bot walks into the nearest shade without a dash, and rests without one', () => {
-  const near = field({ motes: [{ x: 500, y: 300 }], shades: [{ x: 100, y: 300 }, { x: 640, y: 200 }] });
-  assert.deepEqual(walkIntoShades(near, 0), { x: 1, y: -1, act: false });
-  assert.deepEqual(walkIntoShades({ ...near, shades: [] }, 0), { x: 0, y: 0, act: false });
-  assert.deepEqual(walkIntoShades({ ...near, players: [player({ isIn: false })] }, 0), { x: 0, y: 0, act: false });
+test('"Act" sees the touch coming, and leaves the key alone while it rests', () => {
+  const round = moment(130, 0.7);
+  const closing = { ...round, players: [{ ...round.players[0], velocityX: 400 }, round.players[1]] };
+  assert.equal(playAct(round, 0).act, false);
+  assert.equal(playAct(closing, 0).act, true);
+  const resting = { ...closing, players: [{ ...closing.players[0], restSecondsLeft: 0.1 }, closing.players[1]] };
+  assert.equal(playAct(resting, 0).act, false);
 });
 
-test('each bot plays the player whose number it is given', () => {
-  const motes = [{ x: 600, y: 100 }];
-  const players = [player({ isIn: false }), player({ x: 200, y: 100 })];
-  assert.deepEqual(collectMotes(field({ motes, players }), 1), { x: 1, y: 0, act: false });
+test('"Act" without the shadow runs from the rival and never slaps', () => {
+  const decision = playAct(moment(99, 0.7), 1);
+  assert.equal(decision.act, false);
+  assert.equal(decision.x, 1);
+});
+
+test('the chasing bot slaps when it has the shadow and the rival is in range', () => {
+  assert.deepEqual(playChase(moment(100, 3), 0), { x: 0, y: 0, act: true });
+  assert.deepEqual(playChase(moment(100, 3), 1), { x: 0, y: 0, act: false });
+  assert.deepEqual(playChase(moment(300, 3), 1), { x: -1, y: 0, act: false });
+});
+
+test('two who play "Act" both win rounds, and the shadow is passed on in nearly every round', () => {
+  const wins = [0, 0];
+  let roundsWithPass = 0;
+  for (let seed = 1; seed <= 60; seed += 1) {
+    const { result, passSeconds } = playRound([playAct, playAct], seed);
+    if (passSeconds.length > 0) roundsWithPass += 1;
+    if (result.leader !== null) wins[result.leader] += 1;
+  }
+  assert.ok(roundsWithPass >= 57, `the shadow is passed on in ${roundsWithPass} of 60 rounds`);
+  assert.ok(wins.every((count) => count > 12), `each player wins rounds (${wins.join(' and ')} of 60)`);
 });

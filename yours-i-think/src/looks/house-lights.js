@@ -19,22 +19,49 @@ const TILE_PATTERNS = [
 ];
 const TILE_INKS = ['grey', 'coral', 'mint', 'cream'];
 
-// 玩家 1 是一只手摇铃，玩家 2 是一把伞。'#' 是玩家自己的颜色，'*' 总是奶油色。
-// 失去一条生命之后，starter 把玩家画成半透明，房间里有光照在画面上的时候，珊瑚色与背景的对比度低于 3，
-// 铃的边沿、铃锤与身上的一道反光因此是奶油色。画面的下边缘遮住铃锤与边沿的时候，反光还在画面里
-const BELL = ['...###...', '..#####..', '.#*#####.', '.#*#####.', '.#*#####.', '#########', '*********', '...***...', '....*....'];
-const UMBRELLA = ['....#....', '..#####..', '.#######.', '#########', '#.#.#.#.#', '....#....', '....#....', '..#.#....', '...##....'];
-const FIGURE_SIZE = PIXEL * 9;
+// 玩家 1 直立，玩家 2 又长又低，都面向右边。'#' 是玩家自己的颜色，'*' 总是奶油色，身体里的 '.' 是眼睛
+const UPRIGHT = [
+  '......######..',
+  '......##.####.',
+  '......#######.',
+  '......######..',
+  '......###.....',
+  '......######..',
+  '.....####..#..',
+  '#...######....',
+  '##.#######....',
+  '##########....',
+  '.#########....',
+  '..#####.##....',
+  '....##..##....',
+  '....***.***...',
+];
+const LONG = [
+  '..............',
+  '..............',
+  '..............',
+  '....#..#..#...',
+  '...#########..',
+  '..###########.',
+  '.#########.###',
+  '##############',
+  '#.##########..',
+  '...###..###...',
+  '...##...##....',
+  '...***..***...',
+  '..............',
+  '..............',
+];
+const FIGURE_PIXEL = 6;
+const FIGURE_SIZE = FIGURE_PIXEL * UPRIGHT.length;
 
 // 每个玩家点亮的格子的 ink，以及他走几步能到的格子算作“下一步”
 const PLAYER_INKS = ['coral', 'mint'];
 const REACH_STEPS = 2;
 // 玩家与场地上的其他对象总是站在黑暗里：图形碰到的格子熄灭，所以亮着的方块不会贴着图形。
-// 三个数值都是从中心到边缘的 world 像素。FIGURE_HALF_SIZE 容得下 dash 时放大 1.25 倍的图形，
-// THING_HALF_SIZE 容得下 TUNING.shade.radius 再加上它的 edge
+// 两个数值都是从中心到边缘的 world 像素，FIGURE_HALF_SIZE 在图形之外多留一个方块
 const TILE_HALF_SIZE = PIXEL * 3.5;
-const FIGURE_HALF_SIZE = (FIGURE_SIZE / 2) * 1.25;
-const THING_HALF_SIZE = 22;
+const FIGURE_HALF_SIZE = FIGURE_SIZE / 2 + PIXEL;
 
 // 两个玩家的距离小于 MEET_NEAR（world 像素）时全部的灯打开，大于 MEET_FAR 时才关上。
 // 灯每次至少亮 MEET_SECONDS 秒，所以整个画面不会快速闪烁
@@ -45,12 +72,10 @@ const MEET_SECONDS = 1;
 // 没有底板的文字也总是在黑暗里：它身后的格子在一局进行时熄灭，文字移动、出现或者换了内容之后也是这样。
 // TEXT_MARGIN 是文字左右两边保持黑暗的 world 像素，容得下教学文字左边的玩家标记
 const TEXT_MARGIN = PIXEL * 6;
-// 分数、时间、控件与教学文字平时的位置在一局里一直没有格子，文字不在的时候也是这样。
+// 蛋的数量、时间、目标、控件与教学文字平时的位置在一局里一直没有格子，文字不在的时候也是这样。
 // 每一项是 { 起始列, 结束列, 起始行, 结束行 }，结束的一列与一行也包括在内
 const PLAY_PANELS = [
-  { left: 0, right: 4, top: 0, bottom: 1 },
-  { left: 6, right: 9, top: 0, bottom: 0 },
-  { left: 10, right: 15, top: 0, bottom: 1 },
+  { left: 0, right: 15, top: 0, bottom: 1 },
   { left: 0, right: 15, top: 8, bottom: 8 },
 ];
 
@@ -76,15 +101,15 @@ function drawFigure(context, inks, rows, edgeInk, innerInk) {
       isFilled(rows, column - 1, row) && isFilled(rows, column + 1, row) && isFilled(rows, column, row - 1) && isFilled(rows, column, row + 1);
     const ownInk = isInner ? innerInk : edgeInk;
     context.fillStyle = inks[rows[row][column] === '*' ? 'cream' : ownInk];
-    context.fillRect(column * PIXEL, row * PIXEL, PIXEL, PIXEL);
+    context.fillRect(column * FIGURE_PIXEL, row * FIGURE_PIXEL, FIGURE_PIXEL, FIGURE_PIXEL);
   });
 }
 
-// cooling 的里面是背景的颜色，只留下轮廓与奶油色的方块；dash 的里面是最亮的颜色
+// cooling 的里面是背景的颜色，只留下轮廓与奶油色的方块；swing 的里面是最亮的颜色
 const createPlayer = (rows, ink) => ({
   normal: (context, inks) => drawFigure(context, inks, rows, ink, ink),
   cooling: (context, inks) => drawFigure(context, inks, rows, ink, 'navy'),
-  dash: (context, inks) => drawFigure(context, inks, rows, ink, 'cream'),
+  swing: (context, inks) => drawFigure(context, inks, rows, ink, 'cream'),
 });
 
 // ---- 背景，由 Phaser 的对象组成 ----
@@ -211,17 +236,23 @@ export const houseLights = {
     mint: '#b9f5dc',
     cream: '#fff0c2',
     grey: '#424b72',
+    lavender: '#9aa3dc',
+    white: '#ffffff',
   },
 
   roles: {
     ground: 'navy',
-    mote: 'cream',
-    shade: 'cream',
-    shadeEye: 'navy',
-    spark: 'cream',
-    heart: 'cream',
-    control: 'cream',
     edge: 'navy',
+    lightEdge: 'navy',
+    shadow: 'lavender',
+    warn: 'white',
+    rock: 'cream',
+    crater: 'lavender',
+    shell: 'cream',
+    swing: 'cream',
+    lead: 'cream',
+    spark: 'cream',
+    control: 'cream',
     flash: 'grey',
   },
 
@@ -238,7 +269,7 @@ export const houseLights = {
 
   figure: { width: FIGURE_SIZE, height: FIGURE_SIZE, centre: { x: FIGURE_SIZE / 2, y: FIGURE_SIZE / 2 } },
 
-  players: [createPlayer(BELL, PLAYER_INKS[0]), createPlayer(UMBRELLA, PLAYER_INKS[1])],
+  players: [createPlayer(UPRIGHT, PLAYER_INKS[0]), createPlayer(LONG, PLAYER_INKS[1])],
 
   grounds: {
     // 玩家要求减少动态效果时，两个玩家的灯停在自己那一侧
@@ -264,17 +295,9 @@ export const houseLights = {
       const showFootlights = addFootlights(scene, inks);
       let allLit = false;
       let allLitUntilSecondsLeft = 0;
-      let lastPlayers = [];
 
       return ({ players, things, secondsLeft, reducedMotion }) => {
         const seats = players.flatMap((player, index) => (player.isIn ? [{ index, cell: cellOf(player) }] : []));
-        // 这里得到的是上一帧画出来的位置，玩家在这一帧还会再移动一次，dash 时一次有 20 像素。
-        // 所以这个位置与照原来的速度再走一帧的位置都要站在黑暗里
-        const darkPlaces = players.flatMap(({ x, y, isIn }, index) => {
-          const last = lastPlayers[index] ?? { x, y };
-          return isIn ? [{ x, y }, { x: 2 * x - last.x, y: 2 * y - last.y }] : [];
-        });
-        lastPlayers = players;
         const distance = seats.length === 2 ? Math.hypot(players[0].x - players[1].x, players[0].y - players[1].y) : Infinity;
         if (!allLit && distance < MEET_NEAR) {
           allLit = true;
@@ -285,8 +308,8 @@ export const houseLights = {
         const bareTexts = findBareTexts(scene);
         for (const tile of tiles) {
           const isCovered =
-            darkPlaces.some((place) => isTouching(tile, place, FIGURE_HALF_SIZE)) ||
-            things.some((thing) => isTouching(tile, thing, THING_HALF_SIZE)) ||
+            players.some((player) => player.isIn && isTouching(tile, player, FIGURE_HALF_SIZE)) ||
+            things.some((thing) => isTouching(tile, thing, thing.halfSize)) ||
             bareTexts.some((text) => isTouching(tile, text, text.halfWidth, text.halfHeight));
           if (isCovered) tile.light(null);
           else tile.light(allLit ? 'cream' : inkOfCell(tile, seats));

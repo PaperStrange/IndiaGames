@@ -1,232 +1,291 @@
+// 规则表 "The rule in numbers" 的每一行都有一个 test
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
-import {
-  advanceRound,
-  canDash,
-  chasedPlayerIndex,
-  comboMultiplier,
-  createRoundState,
-  isDashRefused,
-  isIn,
-  isTap,
-  pickupMote,
-  pickupScore,
-  roundEndReason,
-  roundResult,
-  shadeSpawnDelay,
-  shadeSpeed,
-  smashScore,
-  startDash,
-  touchShade,
-} from '../src/rules.js';
+import { canSlap, createRoundState, distanceBetween, isTap, leaderOf, roundEndReason, roundResult, stepRound } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
 
-// 刚刚开始的一局，dash 还不能用的那段时间已经过去
-const createOpenRound = (mode) => advanceRound(createRoundState(mode, TUNING), TUNING.opening.safeSeconds, TUNING).round;
+const STEP = 1 / 60;
+const REST = { x: 0, y: 0, act: false };
+const PRESS = { ...REST, act: true };
+const { slap, rock } = TUNING;
 
-// 让玩家 index 连续被 shade 碰到，直到出局；每两次之间等过无敌时间
-function loseEveryLife(round, index) {
+const stepsOf = (seconds) => Math.round(seconds * 60);
+const isClose = (actual, expected, label) => assert.ok(Math.abs(actual - expected) < 1e-6, `${label}: ${actual}, expected ${expected}`);
+
+// 前进 count 步，每一步使用同样的 inputs。返回 { round, happenings }
+function run(round, count, inputs = [REST, REST]) {
   let current = round;
-  const outcomes = [];
-  while (isIn(current.players[index])) {
-    const touched = touchShade(current, index, TUNING);
-    outcomes.push(touched.outcome);
-    current = advanceRound(touched.round, TUNING.player.safeSeconds, TUNING).round;
+  const happenings = [];
+  for (let index = 0; index < count; index += 1) {
+    const step = stepRound(current, STEP, inputs, TUNING);
+    current = step.round;
+    happenings.push(...step.happenings);
   }
-  return { round: current, outcomes };
+  return { round: current, happenings };
 }
 
-test('every offered mode has a player count, and the first one is the default', () => {
-  assert.ok(OFFERED_MODES.length > 0);
-  for (const mode of OFFERED_MODES) assert.ok(MODE_PLAYER_COUNTS[mode] > 0, `${mode} has a player count`);
-  assert.equal(MODE_PLAYER_COUNTS.solo, 1);
-  assert.equal(MODE_PLAYER_COUNTS.duo, 2);
-});
+// 动作键已经有作用的一局。places 是两个玩家的位置，owner 是影子下面的玩家
+function open(places, owner = 0) {
+  const { round } = run(createRoundState('duo', () => 0, TUNING), stepsOf(TUNING.opening.safeSeconds));
+  return { ...round, shadowOwner: owner, players: round.players.map((player, index) => ({ ...player, ...places[index] })) };
+}
 
-test('a round holds one entry per player with full lives, and an unknown mode stops at once', () => {
-  const solo = createRoundState('solo', TUNING);
-  const duo = createRoundState('duo', TUNING);
-  assert.equal(solo.mode, 'solo');
-  assert.equal(solo.players.length, 1);
-  assert.equal(duo.players.length, 2);
-  for (const player of duo.players) {
-    assert.equal(player.score, 0);
-    assert.equal(player.lives, TUNING.player.lives);
-    assert.equal(player.dashSecondsLeft, 0);
-  }
-  assert.equal(duo.secondsLeft, TUNING.roundSeconds);
-  assert.throws(() => createRoundState('trio', TUNING), /Unknown mode "trio"/);
-});
+const near = [{ x: 600, y: 360 }, { x: 700, y: 360 }];
+const far = [{ x: 300, y: 360 }, { x: 900, y: 360 }];
+const idsOf = (happenings) => happenings.map(({ id }) => id);
+const press = (round, ...indexes) => stepRound(round, STEP, [0, 1].map((index) => (indexes.includes(index) ? PRESS : REST)), TUNING);
 
-test('a mote counts for the player who touches it', () => {
-  const round = createRoundState('duo', TUNING);
-  const { round: after, gained } = pickupMote(round, 1, TUNING);
-  assert.equal(gained, pickupScore(1, TUNING));
-  assert.equal(after.players[1].score, gained);
-  assert.equal(after.players[1].collected, 1);
-  assert.equal(after.players[1].combo, 1);
-  assert.deepEqual(after.players[0], round.players[0]);
-  assert.equal(round.players[1].score, 0, 'the round passed in stays as it was');
-});
+// 前进到 rockIndex 号石头落下之前的那一步
+const runToRock = (round, rockIndex = round.rockIndex) => run(round, stepsOf((rockIndex + 1) * rock.gapSeconds - round.elapsedSeconds) - 1).round;
 
-test("a shade's touch costs that player a life, and a dash breaks the shade instead", () => {
-  const round = createOpenRound('duo');
-  const hit = touchShade(round, 0, TUNING);
-  assert.equal(hit.outcome, 'hit');
-  assert.equal(hit.round.players[0].lives, TUNING.player.lives - 1);
-  assert.equal(hit.round.players[1].lives, TUNING.player.lives);
-  assert.equal(touchShade(hit.round, 0, TUNING).outcome, 'none', 'no second loss while the player is safe');
-
-  const dashing = startDash(round, 1, TUNING);
-  assert.equal(dashing.players[1].dashes, 1);
-  assert.equal(startDash(dashing, 1, TUNING), null, 'no second dash during the cooldown');
-  const smash = touchShade(dashing, 1, TUNING);
-  assert.equal(smash.outcome, 'smash');
-  assert.equal(smash.gained, smashScore(0, TUNING));
-  assert.equal(smash.round.players[1].lives, TUNING.player.lives);
-  assert.equal(smash.round.players[1].score, smash.gained);
-});
-
-test('at the start of a round every dash is refused while the clock runs, and the first press after that time dashes', () => {
-  const { safeSeconds } = TUNING.opening;
-  assert.ok(safeSeconds > 0 && safeSeconds < TUNING.shade.firstSpawnSeconds, 'every player can dash before the first shade shows');
-  const fresh = createRoundState('duo', TUNING);
-  for (const seconds of [0, safeSeconds / 2, safeSeconds - 0.05]) {
-    const { round } = advanceRound(fresh, seconds, TUNING);
-    assert.equal(round.secondsLeft, TUNING.roundSeconds - seconds, 'the clock runs on');
-    for (const index of [0, 1]) {
-      assert.equal(canDash(round, index), false);
-      assert.equal(startDash(round, index, TUNING), null, `player ${index + 1} does not dash after ${seconds} seconds`);
-      assert.equal(isDashRefused(round, index), true, `the press of player ${index + 1} after ${seconds} seconds gets its answer`);
-    }
-  }
-  const open = createOpenRound('duo');
-  for (const index of [0, 1]) {
-    assert.equal(canDash(open, index), true);
-    assert.equal(startDash(open, index, TUNING).players[index].dashes, 1);
-  }
-});
-
-test('a dash is refused during the cooldown of a player who is in, and at no other time after the start', () => {
-  const round = createOpenRound('duo');
-  assert.equal(isDashRefused(round, 0), false, 'a player who can dash is not refused');
-  const dashing = startDash(round, 0, TUNING);
-  assert.equal(isDashRefused(dashing, 0), true);
-  assert.equal(isDashRefused(dashing, 1), false, 'the other player has a cooldown of their own');
-  assert.equal(isDashRefused({ ...dashing, finished: true }, 0), false, 'a finished round refuses nothing');
-  const cooled = advanceRound(dashing, TUNING.dash.cooldownSeconds, TUNING).round;
-  assert.equal(isDashRefused(cooled, 0), false, 'the cooldown is over');
-  const out = loseEveryLife(round, 0).round;
-  const outDuringCooldown = { ...out, players: [{ ...out.players[0], dashCooldownSecondsLeft: 0.1 }, out.players[1]] };
-  assert.equal(isDashRefused(outDuringCooldown, 0), false, 'a player who is out gets no answer');
-});
-
-test('a player without lives is out while the other plays on, and the round ends when every player is out', () => {
-  const round = createRoundState('duo', TUNING);
-  const first = loseEveryLife(round, 0);
-  assert.deepEqual(first.outcomes, [...Array(TUNING.player.lives - 1).fill('hit'), 'out']);
-  assert.equal(isIn(first.round.players[0]), false);
-  assert.equal(isIn(first.round.players[1]), true);
-  assert.equal(roundEndReason(first.round), null, 'the round goes on with one player in');
-  assert.equal(touchShade(first.round, 0, TUNING).outcome, 'none', 'a player who is out is no longer touched');
-  assert.equal(startDash(first.round, 0, TUNING), null, 'a player who is out does not dash');
-  assert.equal(pickupMote(first.round, 1, TUNING).round.players[1].collected, 1, 'the other player still gathers');
-
-  const second = loseEveryLife(first.round, 1);
-  assert.equal(roundEndReason(second.round), 'caught');
-});
-
-test('the round ends when the time is up', () => {
-  const round = createRoundState('duo', TUNING);
+test('Round: it ends at 72 s with the twelfth rock', () => {
+  const start = createRoundState('duo', () => 0, TUNING);
+  const { round, happenings } = run(start, 72 * 60 - 1);
   assert.equal(roundEndReason(round), null);
-  const { round: late } = advanceRound(round, TUNING.roundSeconds + 1, TUNING);
-  assert.equal(late.secondsLeft, 0);
-  assert.equal(roundEndReason(late), 'timeUp');
+  assert.equal(happenings.filter(({ id }) => id === 'rock').length, 11);
+  const last = stepRound(round, STEP, [REST, REST], TUNING);
+  assert.equal(roundEndReason(last.round), 'timeUp');
+  assert.ok(idsOf(last.happenings).includes('lastRock'));
+  assert.equal(last.round.shadowOwner, null);
 });
 
-test('time runs down each timer, ends a combo after its window and asks for shades on schedule', () => {
-  const round = pickupMote(startDash(createOpenRound('solo'), 0, TUNING), 0, TUNING).round;
-  const step = advanceRound(round, TUNING.dash.seconds, TUNING);
-  assert.equal(step.round.players[0].dashSecondsLeft, 0);
-  assert.equal(step.round.players[0].combo, 1);
-  const later = advanceRound(step.round, TUNING.combo.windowSeconds, TUNING);
-  assert.equal(later.round.players[0].combo, 0);
-  assert.equal(later.round.players[0].dashCooldownSecondsLeft, 0);
-
-  const fresh = createRoundState('solo', TUNING);
-  assert.equal(advanceRound(fresh, TUNING.shade.firstSpawnSeconds / 2, TUNING).spawnShade, false);
-  const spawned = advanceRound(fresh, TUNING.shade.firstSpawnSeconds, TUNING);
-  assert.equal(spawned.spawnShade, true);
-  assert.equal(spawned.round.spawnSecondsLeft, shadeSpawnDelay(TUNING.shade.firstSpawnSeconds, TUNING));
+test('Start: the places, 14 eggs, and chance decides who has the first shadow', () => {
+  const round = createRoundState('duo', () => 0.49, TUNING);
+  assert.deepEqual(round.players.map(({ x, y, eggs }) => ({ x, y, eggs })), [{ x: 400, y: 360, eggs: 14 }, { x: 880, y: 360, eggs: 14 }]);
+  assert.equal(round.shadowOwner, 0);
+  assert.equal(createRoundState('duo', () => 0.5, TUNING).shadowOwner, 1);
+  assert.throws(() => createRoundState('solo', () => 0, TUNING), /Unknown mode "solo"/);
 });
 
-test('each shade chases the nearest player who is still in', () => {
-  const round = createRoundState('duo', TUNING);
-  const points = [{ x: 100, y: 100 }, { x: 900, y: 100 }];
-  assert.equal(chasedPlayerIndex({ x: 150, y: 120 }, points, round.players), 0);
-  assert.equal(chasedPlayerIndex({ x: 800, y: 120 }, points, round.players), 1);
-  const firstOut = loseEveryLife(round, 0).round;
-  assert.equal(chasedPlayerIndex({ x: 150, y: 120 }, points, firstOut.players), 1);
-  const bothOut = loseEveryLife(firstOut, 1).round;
-  assert.equal(chasedPlayerIndex({ x: 150, y: 120 }, points, bothOut.players), -1);
+test('Walking speed: 330 a second, 400 with the shadow, inside the field', () => {
+  const walk = { x: 0, y: 1, act: false };
+  const places = [{ x: 300, y: 170 }, { x: 900, y: 170 }];
+  const { round } = run(open(places, 1), 60, [walk, walk]);
+  isClose(round.players[0].y - 170, 330, 'without the shadow');
+  isClose(round.players[1].y - 170, 400, 'with the shadow');
+  const { players } = run(open(places), 180, [{ x: -1, y: 0, act: false }, { x: 1, y: 0, act: false }]).round;
+  assert.deepEqual(players.map(({ x }) => x), [TUNING.field.left, TUNING.field.right]);
 });
 
-test('the result gives each score, the total and the leader, or no leader for a tie', () => {
-  const round = createRoundState('duo', TUNING);
-  const ahead = pickupMote(pickupMote(round, 1, TUNING).round, 1, TUNING).round;
-  const led = roundResult(pickupMote(ahead, 0, TUNING).round, 'timeUp');
-  assert.equal(led.reason, 'timeUp');
-  assert.equal(led.mode, 'duo');
-  assert.deepEqual(
-    led.players.map((player) => player.score),
-    [pickupScore(1, TUNING), pickupScore(1, TUNING) + pickupScore(2, TUNING)],
-  );
-  assert.equal(led.total, led.players[0].score + led.players[1].score);
-  assert.equal(led.leader, 1);
-
-  const tied = roundResult(pickupMote(pickupMote(round, 0, TUNING).round, 1, TUNING).round, 'caught');
-  assert.equal(tied.players[0].score, tied.players[1].score);
-  assert.equal(tied.leader, null);
-
-  const solo = roundResult(pickupMote(createRoundState('solo', TUNING), 0, TUNING).round, 'timeUp');
-  assert.equal(solo.total, solo.players[0].score);
-  assert.equal(solo.leader, 0);
+test('Slap: one press is one swing, 105 is included, and no aim is needed', () => {
+  for (const place of [{ x: 705, y: 360 }, { x: 495, y: 360 }, { x: 600, y: 465 }, { x: 600, y: 255 }]) {
+    const { round, happenings } = press(open([{ x: 600, y: 360 }, place], 1), 0);
+    assert.deepEqual(idsOf(happenings), ['swing', 'shove']);
+    assert.equal(round.players[0].slaps, 1);
+  }
+  assert.deepEqual(idsOf(press(open([{ x: 600, y: 360 }, { x: 705.1, y: 360 }]), 0).happenings), ['swing']);
 });
 
-test('combo multiplier rises every step and stops at the maximum', () => {
-  assert.equal(comboMultiplier(0, TUNING), 1);
-  assert.equal(comboMultiplier(TUNING.combo.step, TUNING), 2);
-  assert.equal(comboMultiplier(TUNING.combo.step * 100, TUNING), TUNING.combo.maxMultiplier);
+test('Swing: the step of the press and the 12 steps after it, the first step in range hits', () => {
+  // 玩家 2 走进够得着的范围：在第 after 步之后第一次进入
+  const strikeAfter = (after) => {
+    let { round, happenings } = press(open(far), 0);
+    const ids = idsOf(happenings);
+    for (let step = 1; step <= 14; step += 1) {
+      if (step === after) round = { ...round, players: [round.players[0], { ...round.players[1], x: 400 }] };
+      ({ round, happenings } = stepRound(round, STEP, [REST, REST], TUNING));
+      ids.push(...idsOf(happenings));
+    }
+    return ids;
+  };
+  assert.deepEqual(strikeAfter(12), ['swing', 'pass']);
+  assert.deepEqual(strikeAfter(13), ['swing', 'miss']);
+  assert.deepEqual(strikeAfter(1), ['swing', 'pass']);
 });
 
-test('scores scale with the combo multiplier', () => {
-  assert.equal(pickupScore(0, TUNING), TUNING.mote.score);
-  assert.equal(pickupScore(TUNING.combo.step, TUNING), TUNING.mote.score * 2);
-  assert.equal(smashScore(TUNING.combo.step, TUNING), TUNING.shade.smashScore * 2);
+test('Swing: the figure walks on at its speed, and being hit or being under the rock ends it', () => {
+  const right = { x: 1, y: 0, act: false };
+  const started = press(open(far), 0).round;
+  isClose(run(started, 6, [right, REST]).round.players[0].x - 300, 40, 'a swinging player walks at 400');
+
+  // 玩家 1 摆动着尾巴被还手打中
+  const shoved = press(open(near, 1), 0).round;
+  const swinging = { ...shoved, players: [{ ...shoved.players[0], swingSecondsLeft: 0.1, x: 400 }, shoved.players[1]] };
+  const answered = press(swinging, 1).round;
+  assert.ok(answered.players[0].slideSecondsLeft > 0);
+  assert.equal(answered.players[0].swingSecondsLeft, 0);
+
+  const beforeRock = runToRock(open(far));
+  const landed = press(beforeRock, 0);
+  assert.equal(landed.round.players[0].swingSecondsLeft, 0);
+  assert.deepEqual(idsOf(run(landed.round, 20).happenings), []);
 });
 
-test('shades speed up over the round and stop at the maximum speed', () => {
-  assert.equal(shadeSpeed(0, TUNING), TUNING.shade.speed);
-  assert.ok(shadeSpeed(10, TUNING) > shadeSpeed(0, TUNING));
-  assert.equal(shadeSpeed(100000, TUNING), TUNING.shade.maxSpeed);
+test('A slap that hits: the other slides 135 in 0.3 s, steering rests, and one spot sends it to the right', () => {
+  const { round } = press(open(near), 0);
+  const up = { x: 0, y: -1, act: false };
+  const slid = run(round, stepsOf(slap.slideSeconds), [REST, up]).round;
+  isClose(slid.players[1].x - near[1].x, 135, 'the slide');
+  assert.equal(slid.players[1].y, near[1].y);
+  assert.ok(run(slid, 1, [REST, up]).round.players[1].y < near[1].y, 'steering is back after the slide');
+  const { round: together } = press(open([near[0], near[0]]), 0);
+  isClose(run(together, 18).round.players[1].x - near[0].x, 135, 'from one spot');
 });
 
-test('shades spawn faster over the round and stop at the minimum delay', () => {
-  assert.equal(shadeSpawnDelay(0, TUNING), TUNING.shade.spawnSeconds);
-  assert.ok(shadeSpawnDelay(10, TUNING) < shadeSpawnDelay(0, TUNING));
-  assert.equal(shadeSpawnDelay(100000, TUNING), TUNING.shade.minSpawnSeconds);
+test('Answer: within 0.3 s it always hits, both slide, and it cannot be answered', () => {
+  // 玩家 2 有影子，玩家 1 把他推开；还手把影子传给玩家 1
+  const shoved = press(open(near, 1), 0).round;
+  const { round, happenings } = press(run(shoved, 16).round, 1);
+  assert.deepEqual(idsOf(happenings), ['answer', 'pass']);
+  assert.ok(distanceBetween(...round.players) > slap.range, 'the answer hits beyond the range of a slap');
+  assert.equal(round.shadowOwner, 0);
+  assert.ok(round.players.every(({ slideSecondsLeft }) => slideSecondsLeft > 0), 'both slide');
+  assert.deepEqual(idsOf(press(run(round, 5).round, 0).happenings), ['refused']);
+  assert.ok(round.players[0].slideWay.x < 0, 'the answer pushes back along the line of the first slap');
+  assert.deepEqual(idsOf(press(run(shoved, 17).round, 1).happenings), ['swing'], 'when the slide is over, a press is a slap of its own');
+
+  // 刚刚得到影子的玩家还手之后，影子还在他身上
+  const passed = press(open(near), 0).round;
+  assert.equal(passed.shadowOwner, 1);
+  const kept = press(run(passed, 3).round, 1);
+  assert.deepEqual(idsOf(kept.happenings), ['answer']);
+  assert.equal(kept.round.shadowOwner, 1);
 });
 
-test('a tap is short and nearly still', () => {
-  assert.equal(isTap(TUNING.input.tapMilliseconds, TUNING.input.tapTravel, TUNING), true);
-  assert.equal(isTap(TUNING.input.tapMilliseconds + 1, 0, TUNING), false);
-  assert.equal(isTap(0, TUNING.input.tapTravel + 1, TUNING), false);
+test('Answer: a resting key gives none', () => {
+  const both = open(near, 1);
+  const resting = { ...both, players: [both.players[0], { ...both.players[1], restSecondsLeft: 0.3 }] };
+  assert.deepEqual(idsOf(press(press(resting, 0).round, 1).happenings), ['refused']);
 });
 
-test('the tuning gives a round time, lives and motes, and a dash faster than the fastest shade', () => {
-  assert.ok(TUNING.roundSeconds > 0);
-  assert.ok(TUNING.player.lives > 0);
-  assert.ok(TUNING.mote.count > 0);
-  assert.ok(TUNING.dash.speed > TUNING.shade.maxSpeed);
+test('Slide at a wall: the part along the wall goes on', () => {
+  const places = [{ x: 1140, y: 300 }, { x: 1200, y: 380 }];
+  const slid = run(press(open(places), 0).round, 18).round.players[1];
+  assert.equal(slid.x, TUNING.field.right);
+  isClose(slid.y - 380, 135 * 0.8, 'the slide along the wall');
+});
+
+test('A hit during a slide or a slow walk counts, starts a new slide, and the shadow jumps', () => {
+  for (const state of [{ slideSecondsLeft: 0.1, slideWay: { x: 0, y: 1 } }, { slowSecondsLeft: 0.4 }]) {
+    const round = open(near);
+    const { round: struck, happenings } = press({ ...round, players: [round.players[0], { ...round.players[1], ...state }] }, 0);
+    assert.deepEqual(idsOf(happenings), ['swing', 'pass']);
+    assert.equal(struck.shadowOwner, 1);
+    assert.equal(struck.players[1].slideSecondsLeft, slap.slideSeconds);
+  }
+});
+
+test('Passing on: a slap with the shadow passes it at once, a slap without it only shoves', () => {
+  assert.equal(press(open(near, 0), 0).round.shadowOwner, 1);
+  assert.equal(press(open(near, 1), 0).round.shadowOwner, 1);
+});
+
+test('A slap that misses: 40% of the speed for 0.5 s from the end of the swing, a new miss starts it again', () => {
+  const right = { x: 1, y: 0, act: false };
+  for (const [owner, speed] of [[0, 400], [1, 330]]) {
+    const missed = run(press(open(far, owner), 0).round, 12).round;
+    isClose(missed.players[0].slowSecondsLeft, 0.5, 'the slow walk');
+    const slow = run(missed, 30, [right, REST]).round;
+    isClose(slow.players[0].x - 300, speed * 0.4 * 0.5, `at ${speed}`);
+    isClose(run(slow, 60, [right, REST]).round.players[0].x - slow.players[0].x, speed, 'the full speed is back');
+  }
+  const again = run(press(run(press(open(far), 0).round, 18).round, 0).round, 12);
+  assert.ok(idsOf(again.happenings).includes('miss'));
+  isClose(again.round.players[0].slowSecondsLeft, 0.5, 'after the second miss');
+});
+
+test('Key after a slap: it rests for 0.3 s from the press', () => {
+  const pressed = press(open(far), 0).round;
+  assert.deepEqual(idsOf(press(run(pressed, 16).round, 0).happenings), ['refused']);
+  assert.deepEqual(idsOf(press(run(pressed, 17).round, 0).happenings), ['swing']);
+});
+
+test('Rocks: one lands every 6 s on the player with the shadow, and a slap in that step counts first', () => {
+  const start = createRoundState('duo', () => 0, TUNING);
+  let round = start;
+  const times = [];
+  while (roundEndReason(round) === null) {
+    const step = stepRound(round, STEP, [REST, REST], TUNING);
+    for (const { id } of step.happenings) if (['rock', 'lastRock'].includes(id)) times.push(Math.round(step.round.elapsedSeconds));
+    round = step.round;
+  }
+  assert.deepEqual(times, Array.from({ length: 12 }, (unused, index) => (index + 1) * 6));
+
+  const { round: slapped, happenings } = press(runToRock(open([{ x: 600, y: 360 }, { x: 704, y: 360 }])), 0);
+  assert.deepEqual(idsOf(happenings).slice(0, 3), ['swing', 'pass', 'rock']);
+  assert.equal(slapped.craters[0].x, 704);
+});
+
+test('Rocks: the warning comes once, 2 s before each rock', () => {
+  const { round, happenings } = run(createRoundState('duo', () => 0, TUNING), 239);
+  assert.deepEqual(idsOf(happenings), []);
+  assert.deepEqual(idsOf(stepRound(round, STEP, [REST, REST], TUNING).happenings), ['warn']);
+});
+
+test('Under the rock: 1 egg for the player with the shadow, and for the other within 120', () => {
+  const eggsAt = (distance) => run(runToRock(open([{ x: 600, y: 360 }, { x: 600 + distance, y: 360 }])), 1).round.players.map(({ eggs }) => eggs);
+  assert.deepEqual(eggsAt(120), [13, 13]);
+  assert.deepEqual(eggsAt(120.1), [13, 14]);
+});
+
+test('The twelfth rock takes 3 eggs from each one it hits', () => {
+  for (const [distance, expected] of [[120, [11, 11]], [121, [11, 14]]]) {
+    const round = open([{ x: 600, y: 360 }, { x: 600 + distance, y: 360 }]);
+    const last = { ...round, rockIndex: 11, elapsedSeconds: 72 - STEP, secondsLeft: STEP };
+    const landed = stepRound(last, STEP, [REST, REST], TUNING);
+    assert.deepEqual(landed.round.players.map(({ eggs }) => eggs), expected);
+    assert.equal(landed.round.craters[0].isLast, true);
+  }
+});
+
+test('After the rock: swing, rest, slide and slow walk end for the one that was hit, the other keeps them', () => {
+  const busy = { restSecondsLeft: 0.2, slowSecondsLeft: 0.4, slideSecondsLeft: 0.2, slideWay: { x: 0, y: 1 } };
+  const before = runToRock(open(far));
+  const { players } = run({ ...before, players: before.players.map((player) => ({ ...player, ...busy })) }, 1).round;
+  assert.deepEqual([players[0].restSecondsLeft, players[0].slowSecondsLeft, players[0].slideSecondsLeft, players[0].swingSecondsLeft], [0, 0, 0, 0]);
+  isClose(players[0].hatchedAtSeconds, 6, 'the next one hatches at the landing');
+  assert.equal(players[1].hatchedAtSeconds, -Infinity);
+  assert.ok(players[1].restSecondsLeft > 0 && players[1].slowSecondsLeft > 0 && players[1].slideSecondsLeft > 0);
+});
+
+test('Next shadow: it falls on the player who did not have the last one, also when both were hit', () => {
+  for (const places of [far, near]) for (const owner of [0, 1]) assert.equal(run(runToRock(open(places, owner)), 1).round.shadowOwner, 1 - owner);
+});
+
+test('Two slaps in one step: both count, both slide, and the shadow changes sides once', () => {
+  for (const owner of [0, 1]) {
+    const { round, happenings } = press(open(near, owner), 0, 1);
+    assert.equal(round.shadowOwner, 1 - owner);
+    assert.ok(round.players.every(({ slideSecondsLeft }) => slideSecondsLeft === slap.slideSeconds));
+    assert.deepEqual(idsOf(happenings).filter((id) => id !== 'swing').sort(), ['pass', 'shove']);
+  }
+});
+
+test('Craters stay where the rocks landed until the end', () => {
+  const { round } = run(createRoundState('duo', () => 0, TUNING), 72 * 60);
+  assert.deepEqual(round.craters.map(({ x }) => x), Array.from({ length: 12 }, (unused, index) => (index % 2 === 0 ? 400 : 880)));
+});
+
+test('Winner: more eggs, equal eggs are a draw, and an egg count reaches 0 at the last rock alone', () => {
+  const round = open(far);
+  const withEggs = (...eggs) => ({ ...round, players: round.players.map((player, index) => ({ ...player, eggs: eggs[index] })) });
+  assert.equal(leaderOf(withEggs(5, 4)), 0);
+  assert.equal(leaderOf(withEggs(4, 5)), 1);
+  assert.equal(roundResult(withEggs(4, 4), 'timeUp').leader, null);
+  const together = open([near[0], near[0]]);
+  const end = run(together, 72 * 60 - stepsOf(together.elapsedSeconds) - 1).round;
+  assert.deepEqual(end.players.map(({ eggs }) => eggs), [3, 3]);
+  assert.deepEqual(run(end, 1).round.players.map(({ eggs }) => eggs), [0, 0]);
+});
+
+test('Opening: the key has no effect yet, and the press is answered', () => {
+  const start = createRoundState('duo', () => 0, TUNING);
+  assert.equal(canSlap(start, 0), false);
+  assert.deepEqual(idsOf(press(start, 0, 1).happenings), ['refused', 'refused']);
+  assert.equal(canSlap(open(far), 0), true);
+});
+
+test('Lessons: only the own walk counts, and an escape needs it', () => {
+  const right = { x: 1, y: 0, act: false };
+  const walked = run(runToRock(open(far)), 1, [REST, right]).round;
+  assert.equal(walked.players[1].escapes, 0);
+  const moving = run(run(open(far), 60, [REST, right]).round, 300).round;
+  assert.equal(moving.players[1].escapes, 1);
+  assert.equal(run(press(open(near), 0).round, 18).round.players[1].walkedDistance, 0);
+});
+
+test('a tap is short and stays in place', () => {
+  assert.equal(isTap(250, 24, TUNING), true);
+  assert.equal(isTap(251, 0, TUNING), false);
+  assert.equal(isTap(100, 25, TUNING), false);
 });
