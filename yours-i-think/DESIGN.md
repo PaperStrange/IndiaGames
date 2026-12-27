@@ -158,9 +158,20 @@ The call starts with the player's colour. `writer-localizer` writes the calls in
 - **Riskiest assumption**: the slap in the last second feels like the player's own doing. Test of one hour: the plain shapes of Must, three rounds, and after each lost egg the player says "my mistake" or "bad luck".
 - **For the owner's own hands**: when the rock turns white over you, is there time to decide, and does the slap feel like your own doing?
 
+**For the days after**, from the review and the cold play on `544d7e2`, both by agents:
+
+- One rock takes an egg from each player when both stand within its reach: 8 of 12 rocks in one round of the cold play and 5 of 12 in two others. No text says it. To watch with people: do they notice, and do they call it fair?
+- "Slaps" on the result counts every swing, also one that touches nobody: 193 slaps with 0 shadows passed on for a player who hammered the key.
+- The result names Space alone for the next round, and Enter starts it as well.
+- The lesson "keep away from the shadow" can stand while the shadow is on that same player.
+- The field of the build is y 166 to 590, and the model's was 60 to 660. The build's bots pass the shadow on by second 15 in 87.8% of 1000 rounds, below the 90% of N2. The bot test counts a pass at any second of the round.
+- The slap rests in the first 0.7 s of a round.
+- A nest with a missing egg, footprints in the crater, and music that goes quiet under the white rock are design texts that the build does not hold.
+- Both seats of the cold play, two agents' guesses in one run, wrote "passing the blame" and "shadow" for the theme. The accepted words were not among them.
+
 ## Evidence
 
-- Agent checks (what was run, on which commit): agent models of the rule only, on 27 December 2026. The rule, its limits and its tables: `docs/ggj-2027/practice-2026-12-27/pitch-step/models/check-3/rock-answer.mjs` with the plan `lead30Run8`. The windows of a call and the run of the roles: a copy of that model with a called player, in `.scratch/design-b/` (outside the repository). This record names no check of a build.
+- Agent checks (what was run, on which commit): agent models of the rule only, on 27 December 2026. The rule, its limits and its tables: `docs/ggj-2027/practice-2026-12-27/pitch-step/models/check-3/rock-answer.mjs` with the plan `lead30Run8`. The windows of a call and the run of the roles: a copy of that model with a called player, in `docs/ggj-2027/practice-2026-12-27/models-design-b/`. The build of gate 4, `b88f4ba`, passed the full check; `544d7e2` with House lights passed the quick, layout, look and game checks and was reviewed and played cold by agents (automated demo QA).
 - Human sessions (on which build, each person as a label such as "visitor 1"): none yet
 
 ## Gates

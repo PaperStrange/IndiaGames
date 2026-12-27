@@ -32,6 +32,9 @@ Evidence class of everything here: automated demo QA, agents' texts and agent mo
 | **Gate 4, second build** | 5:15 | 2:23, message at 02:29:00 UTC | 5 until the answer | `message-gate-4-second.md`, `Played. Worth it: yes` |
 | The call to visitor 3 | after gate 4 | 2:29 | none | Clip and sentence ready; nobody stands in for the visitor, gate 1 reads "not tested" |
 | The look and the accepted words | after gate 4 | 2:28 to 2:32 | 3.7, the checks included | `2`, House lights, `544d7e2`; the list of the lead in `DESIGN.md`; no text holds the theme word or an accepted word in its three languages |
+| The cold play and the review, side by side | 5:45 to 6:20 | 2:32 to 2:41 | 9; the review alone 3 | "not ready", four findings; the cold play adds one to the second of them and one to the first |
+
+The four repairs, chosen by the rule of the day: the slap lesson names closeness and reaches a player who never walks; the rock hangs in sight from the start of each shadow with the number of eggs it takes; shadow and ring lie under the texts; the quick check asks for a shadow passed on. The lead read the places of the last three in the code before the brief. The other findings stand in `yours-i-think/DESIGN.md`, "For the days after". The machine of the session restarted at about 02:42 UTC during the cold play. Every file was there afterwards; the `playtester` lost one log and played its two rounds again.
 
 ## The ten minutes before the "no"
 

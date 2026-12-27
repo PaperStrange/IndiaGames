@@ -1,0 +1,13 @@
+rule {"roundSeconds":72,"rockSeconds":6,"walkSpeed":330,"shadowSpeed":400,"slapRange":105,"shoveSpeed":900,"shoveSeconds":0.3,"restSeconds":0.3,"missSlowSeconds":0.5,"missSlowFactor":0.4,"rockRadius":120,"startEggs":14,"lastRockEggs":3,"tieByLastRock":false,"guardSeconds":0,"swingSeconds":0.2,"windSeconds":0,"answerSeconds":0.3}
+Act: 200 rounds 48.5-47.5 | 1000 rounds 49-47.3, 10.7 passes
+carrier misses every danger: 200 rounds 0-100 | 1000 rounds 0-100, 9.3 passes
+carrier called after 1.7, runs in as Act: 200 rounds 5-92.5 | 1000 rounds 4.8-92.5, 9.5 passes
+carrier called after 1.7, runs in at once: 200 rounds 5-92.5 | 1000 rounds 4.8-92.5, 9.5 passes
+carrier called after 2, runs in as Act: 200 rounds 0-100 | 1000 rounds 0-100, 9.3 passes
+carrier called after 2, runs in at once: 200 rounds 0-100 | 1000 rounds 0-100, 9.3 passes
+runner stands through every danger: 200 rounds 3.5-95.5 | 1000 rounds 5.2-94.1, 12.0 passes
+runner called after 0.5: 200 rounds 30.5-65 | 1000 rounds 36.1-60.3, 11.2 passes
+runner called after 1: 200 rounds 44-49 | 1000 rounds 44.4-50.8, 11.0 passes
+runner called after 1.5: 200 rounds 3.5-95.5 | 1000 rounds 5.2-94.1, 12.0 passes
+runner called after 2: 200 rounds 3.5-95.5 | 1000 rounds 5.2-94.1, 12.0 passes
+passes by seconds left {"0.4":6466,"0.6":2380,"0.2":1148,"0.0":702}, total 10696, rocks with two or more passes 309, rounds with one 273 of 1000
