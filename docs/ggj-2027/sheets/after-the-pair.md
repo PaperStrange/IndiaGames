@@ -1,18 +1,18 @@
 # After the pair: two questions and two short extras
 
-For the owner, printed on both sides of one page, beside the session sheet ([`gates-1-to-4.md`](gates-1-to-4.md)). The sound and how the game was made come every time, after the cards and the second game and before M. The two extras happen only when the people at the table want them; with G1, the second one is done at hour 7 with the fourth person. The Simplified Chinese and Japanese lines are drafts until a fluent person has read them.
+For the owner, printed on both sides of one page, beside the session sheet ([`gates-1-to-4.md`](gates-1-to-4.md)). The sound and how the game was made come every time, after the cards and the second game and before M. The two extras happen only when the people at the table want them; with G1, the second one is done at 16:00 with the fourth person. The Simplified Chinese and Japanese lines are drafts until a fluent person has read them.
 
-**The sound.** Say O to each.
+**The sound.** Say W to each.
 
 | | English | 简体中文（草稿） | 日本語（下書き） |
 |---|---|---|---|
-| O | About the first game: would you leave the sound on? Why, or why not? | 说说第一个游戏：你会一直开着声音玩吗？为什么？ | 最初のゲームのことです。音は、つけたままにしますか。それはなぜですか。 |
+| W | About the first game: would you leave the sound on? Why, or why not? | 说说第一个游戏：你会一直开着声音玩吗？为什么？ | 最初のゲームのことです。音は、つけたままにしますか。それはなぜですか。 |
 
 **How the game was made.** Say it in your own words, in one or two sentences, and only what is true today: you made this game today, one person with a team of AI agents, and what you decided yourself. Then wait, ask nothing, and write down the first words of each.
 
 | | Visitor 1, exact words | Visitor 2, exact words |
 |---|---|---|
-| O: the sound | yes / no: | yes / no: |
+| W: the sound | yes / no: | yes / no: |
 | First words on how it was made | <br>&nbsp; | |
 
 Then go on with M and I of the session sheet.
@@ -28,10 +28,10 @@ Then go on with M and I of the session sheet.
 
 **1. One round with a caller, between M and I.** The film of one more round can give two times that no source of the team holds: from a danger on the screen to the first call of a watcher, and from that call to the player's press. Card G-21 of `docs/knowledge/game-design.md` compares their sum with the seconds that the game leaves for a call. The round needs the voices on the film, so the owner decides on the morning (code R of [`REHEARSAL-2.md`](../REHEARSAL-2.md)), and each guest decides at the table.
 
-**It takes place when all of these hold.** You chose R1 this morning. Two guests came. Both said yes to A2. The lead's third message of 16:00 names a danger that a watcher can call. After line M the stopwatch shows minute 42 or less. Otherwise say I.
+**It takes place when all of these hold.** You chose R1 this morning. Two guests came. Both said yes to A2. The lead's third message of 16:00 names a danger that a watcher can call. After line M the stopwatch shows minute 41 or less, so that the round ends by minute 45. Otherwise say I.
 
 1. Say R. One "no", or one guest who hesitates, ends it there: say I.
-2. One guest keeps a seat. You take the other seat and play without a word. The other guest stands behind the players, where the camera hears them.
+2. Open the file that they played, and start the camera again. One guest keeps a seat. You take the other seat and play without a word. The other guest stands behind the players, where the camera hears them.
 3. The camera runs with its sound for this one round. Then say I.
 
 | | English | 简体中文（草稿） | 日本語（下書き） |
@@ -50,7 +50,7 @@ The three times of each danger, the two differences and the words of the call go
 
 **2. One minute at a telephone, after I.** The starter lets go of every finger when a round pauses, and a check by real touch events passes in a browser without a screen. Two people with their fingers on one telephone is the one case that no agent can try.
 
-**With whom.** With G1, the fourth person at hour 7, after the round with you: say T once. Otherwise one guest after I: say T once. After a "no", the check waits for the next person at your table.
+**With whom.** With G1, the fourth person at 16:00, after the round with you: say T once. Otherwise one guest after I: say T once. After a "no", the check waits for the next person at your table.
 
 | | English | 简体中文（草稿） | 日本語（下書き） |
 |---|---|---|---|
