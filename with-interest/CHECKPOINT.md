@@ -1,6 +1,6 @@
-# Checkpoint — 26 December 2026, 21:30 UTC
+# Checkpoint — 27 December 2026, 03:05 UTC
 
-Written by the routine-queue session, a sub-session created on 20 December 2026 by the project's lead session at the owner's instruction. The 5-hour window is shared by all sessions of the owner; it stood at 31% at 21:29 UTC and resets at 00:00 UTC. The week stood at 25% and resets on 2 January at 09:00 UTC. The owner is away over the holidays and is asked nothing. The next steps stand under "Next steps", point 4.
+Written by the routine-queue session, a sub-session created on 20 December 2026 by the project's lead session at the owner's instruction. The 5-hour window is shared by all sessions of the owner; the last reading, 40% on 26 December at 21:40 UTC, belongs to a window that ended at 00:00 UTC. The week stood at 26% then and resets on 2 January at 09:00 UTC. The owner is back since 27 December and speaks through the lead. The next steps stand under "Next steps", point 4.
 
 The plan in force is `docs/jam-readiness-2026-12-23/PLAN.md` on `main`, with the packages Q1 to Q20 up to the jam week. The plan of 22 December, `docs/jam-readiness-2026-12-22/PLAN.md`, holds the packages P0 to P16 and the table of who owns which file.
 
@@ -68,7 +68,7 @@ The plan in force is `docs/jam-readiness-2026-12-23/PLAN.md` on `main`, with the
 | `plan/credits-rule-2026-12-26` | `ab4d130` | Rule 10 of the playbook: the line of a drawing or a recording by a person stands in "Credits" of the game's `README.md`. Pull request #97, a draft with the verdict "ready", merged on 3 January directly after the stage build and together with #95. |
 | `research/jam-licence-2026-12-26` | `81a24c0` | The evidence class of each statement on the licence of a jam upload: `RESEARCH.md`, card M-1, `README.md`. Pull request #98, merged on 26 December 2026 as `0129b55`. |
 | `plan/restart-note-2026-12-26` | `52975ea` | A restart note and a package that survive the loss of a machine: `/checkpoint`, `/jam-ship`, `release-integrator`, the playbook, `SWARM.md`, cards T-17 to T-19. Pull request #100, merged on 26 December 2026 as `d1312e9`. |
-| `checkpoint/routine-queue-tools-2026-12-26` | `df49eb7` | The helper scripts of this session and the models behind the cards G-25 to G-28 and G-33 and behind the plan's row on the game master's words. `routine-queue-tools/README.md` gives each command. It stays out of `main`. |
+| `checkpoint/routine-queue-tools-2026-12-26` | `20fc891` | The helper scripts of this session, the survey of all checkouts, the trials behind #103 and #107, and the models behind the cards G-25 to G-28 and G-33 and behind the plan's row on the game master's words. `routine-queue-tools/README.md` gives each command. It stays out of `main`. |
 | `plan/gate-in-use-2026-12-26` | `8d9a8e9` | The gate for a pitch on measured conditions, the owner sees every pitch, the exit tests of Q6 and Q20, the reason why Q5 has no run. Pull request #101, merged on 26 December 2026 as `35f824a`. |
 | `research/drill-lessons-2026-12-26` | `217f55a` | The lessons of the pitch drill: what each design card changed, card G-36, the reading of the pitch sheet for one person and for a group, the results of Q6 and the times of Q20. Pull request #103, merged on 26 December 2026 as `54b8478`. |
 | `plan/practice-day-lessons-2026-12-26` | `4d16992` | The findings of the practice day "Bless You!" in the routines, the roles, `SWARM.md` and the playbook, the packages Practice 3 to Practice 6 in the plan, one place for the commands of a package. Pull request #107, merged on 26 December 2026 as `ac5909e`. |
@@ -106,11 +106,11 @@ The plan in force is `docs/jam-readiness-2026-12-23/PLAN.md` on `main`, with the
 
 ## Outside git
 
-Every commit of this session is pushed. The next session is opened on `main`, and it writes its findings into this file. These files stand on the machine of this session alone, under the git-ignored folder `.scratch/run5/`:
+Every commit of this session is pushed. The survey of 27 December at 03:00 UTC (`sync-survey.sh`, at the owner's request to have everything in step with the remote) found in every worktree of this machine: no tracked file with a change, no commit that a remote branch lacks, no stash. The next session is opened on `main`, and it writes its findings into this file. These files stand on the machine of this session alone, under the git-ignored folder `.scratch/run5/`:
 
 | What | How a later session gets it |
 |---|---|
-| The helper scripts and the models | Second copy on branch `checkpoint/routine-queue-tools-2026-12-26` at `df49eb7`: `git fetch origin checkpoint/routine-queue-tools-2026-12-26`, then `git show df49eb7:routine-queue-tools/README.md` |
+| The helper scripts and the models | Second copy on branch `checkpoint/routine-queue-tools-2026-12-26` at `20fc891`: `git fetch origin checkpoint/routine-queue-tools-2026-12-26`, then `git show 20fc891:routine-queue-tools/README.md` |
 | The saved texts of the sources behind the cards G-20 to G-35 and M-1 | Read again at the addresses that each card names |
 | `gate-in-use-files/dataset/games.csv` | Downloaded again from the dataset that `docs/ggj-2027/RESEARCH.md` names |
 | The briefs, classifier outputs and texts of the pull requests | The texts and verdicts stand in the pull requests; the rest is lost with the machine and nothing needs it |
