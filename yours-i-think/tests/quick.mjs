@@ -76,7 +76,10 @@ async function checkRound(browser, seed) {
   assert.ok((await readRound(page)).secondsLeft < paused.secondsLeft, 'the round clock goes on after the pause');
 
   await playToEnd(page, step);
-  const scores = (await readResult(page)).players.map(scoreOf);
+  const result = await readResult(page);
+  const scores = result.players.map(scoreOf);
+  const passCount = result.players.reduce((sum, { passes }) => sum + passes, 0);
+  assert.ok(passCount > 0, 'a slap hits and passes the shadow on during a round');
   for (const index of playerIndexes) {
     assert.ok(scores[index] >= 0 && scores[index] < START_SCORE, `player ${index + 1} loses eggs in a round (${scores.join(' and ')} are left)`);
   }
@@ -96,14 +99,14 @@ async function checkRound(browser, seed) {
     assert.deepEqual(await actTogether(), playerIndexes.map(() => 1), 'every player acts once the opening of the next round is over');
   }
   await page.close();
-  return scores;
+  return { scores, passCount };
 }
 
 const browser = await chromium.launch();
 try {
   for (const seed of seeds) {
-    const scores = await checkRound(browser, seed);
-    console.log(`ok   seed ${seed}: a round with ${CHECKED_MODE} from start to restart, scores ${scores.join('/')}`);
+    const { scores, passCount } = await checkRound(browser, seed);
+    console.log(`ok   seed ${seed}: a round with ${CHECKED_MODE} from start to restart, scores ${scores.join('/')}, ${passCount} shadows passed on`);
   }
   console.log(`quick check passed in ${((performance.now() - startedAt) / 1000).toFixed(1)} s after the build`);
 } finally {
