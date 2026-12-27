@@ -1,12 +1,12 @@
 # The message with the four files, hour 7
 
-Written down on 27 December 2026 and sent to nobody. The game is commit `c5e0356`; the practice makes no private page, so its place stays blank.
+Written down on 27 December 2026 and sent to nobody. The game is commit `584490c`; the practice makes no private page, so its place stays blank.
 
 Time: [entered when the full check has passed]
 
 > The four files for the laptop are ready. Please save them in one folder and open each once by a double click; none needs a network. The number in front is the order in which you may need them.
 >
-> - `1-game-c5e0356.html`: "Yours, I Think", the game for the pair.
+> - `1-game-584490c.html`: "Yours, I Think", the game for the pair.
 > - `2-standby-b88f4ba.html`: an earlier build of it, the one you played at gate 4.
 > - `3-sample-fb3fd7b.html`: a small sample game for two.
 > - `4-same-potato-6742fce.html`: Same Potato, for after the cards.
