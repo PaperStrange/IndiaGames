@@ -113,6 +113,79 @@ Times are means; each gap varies from 3.6 to 5 s.
 
 The first two calls help one player and cost the other. The rule is the same for both sides, so over many rounds each meets equally many; one single round can give one player more of them. A whistle 0.6 s after the lamp cannot be taken back before the photo (0.6 + 1.5 + 0.7 = 2.8 s, the longest lamp), so the second danger exists only after an early whistle. The call starts with the player's colour. `writer-localizer` writes the calls in three languages, and the owner says the longest one with a stopwatch against 1.3 s.
 
+## Look direction
+
+**The pick**: `slant`, the lead's choice while the owner has not answered (27 December 2026). It stands first in `docs/ggj-2027/REHEARSAL-2.md` and is one of the owner's five picks of 22 December 2026 (card A-30). The owner's answer replaces this line. Nobody has looked at a picture: the ratios are worked out from the colour values, the sizes are read from the code, and "I expect" marks a guess about how it feels.
+
+**The stance in one sentence**: two liars lean on the picture from both sides with everything they have, and twelve small birds decide.
+
+**What a visitor notices at a glance** (I expect): two long tilted slabs that point at two hats full of pigeons.
+
+### Palette and text pairs
+
+Four inks, all in `src/looks/slant.js`: `yellow` #ffd21a (the ground), `amber` #f8c60f (stripes in the ground), `black` #0c0c0c, `white` #ffffff. The white of a room is added to both colours of a pair at 5% and 10% (card A-31).
+
+| Pair | Carries | 0 | 5% | 10% |
+|---|---|---|---|---|
+| White on black, black on white | Every word the room reads, the photo counts, the clock, the goal line, buttons, "8/12", "+1" | 19.56 | 10.61 | 7.48 |
+| Black on yellow | Instructions for the two players (`quiet`) and every figure on the field | 13.49 | 7.47 | 5.36 |
+| Black on amber | Figures that cross a stripe, no words | 12.18 | 6.79 | 4.91 |
+| White on yellow | Nothing alone. Each white shape on the ground has a black rim | 1.45 | 1.42 | 1.40 |
+
+### Sizes
+
+In world pixels of 1280 × 720; a phone of 844 × 390 shows them at 0.54.
+
+| Thing | Size | Floor |
+|---|---|---|
+| Smallest text; clock and photo counts | 28; 30 | 28, which is 15 CSS px on the phone |
+| Touch target | 88 | 88, which is 47 CSS px on the phone |
+| Player; hat; bird; bread | 100 × 100; 116 × 32; 48 × 48; 44 × 30 | As now |
+| Mark of belief below the player | 18 | As now, always in the picture |
+| Notch of belief in the slab | 24 × 34, centres 112, 148 and 184 from the tip | New |
+| Burst behind the lit camera | Radius 166 at the black tips | New |
+
+Tilt: slab of player 1 at -0.15 rad, slab of player 2 at 0.19 rad, words between -3 and 1.5 degrees. Birds, hats, bread and camera stand at 0 degrees.
+
+### Detail budget
+
+Two things are drawn with care: **the pigeon** (its four poses) and **the camera** (dark and lit). A drawn part is one body, limb or mark, and parts repeated in a loop count once. The pigeon and the camera hold 5 to 7 parts each. Every other figure holds 4 or fewer.
+
+### What the picture shows of the rule
+
+| State | Where the player reads it |
+|---|---|
+| Belief, 3 to 0 | Notches in the slab, as many as steps of belief, and the marks below the player. A whistle without bread takes one from both in the same step. At 0 the slab is bare |
+| Whether a bird believes | A standing bird can hear, a pecking bird cannot, and a refusing bird turns to the player with a cross over its head. "4/12" stands on a black plate that tilts against the others |
+| Whose hat the birds sit on | The hat stands on its player: disc with a flat crown, diamond with a wedge crown. A bird in flight has open wings and sits on no hat |
+| Lamp | Off: the camera on its white board. On: a white burst with a black rim opens behind the camera, in one step, and closes with the photo |
+| Photo | Four corners frame the winner. A cross covers the camera when nobody gets it |
+| Bread | On the square, or beside the player who carries it |
+
+A notch leaves the picture when player 1 stands left of about x 197 or player 2 right of about x 1084. The title and the result screen show all 3 notches. The marks below the player hold the state there.
+
+### The rule that breaks harmony on purpose
+
+Everything in Slant is a straight bar that leans. **The lamp opens the one shape with points in all directions**, at the camera and nowhere else on the play screen, with no easing. It comes 17 times a round for 2.0 to 2.8 s, about 57% of the time by the mean of the numbers above, and the dark lamp between two photos is its rest. The slabs, whose places the players set, stay as they are while it is open. The starter opened this burst when the two players came close; in this game closeness means nothing, so the burst belongs to the lamp.
+
+### What changes, and how each change is checked
+
+`game-artist` changes the two files of the look. `gameplay-engineer` passes the state in `src/scenes/play-scene.js` and describes the new fields in the head of `src/look.js`.
+
+| File and place | Change | Check |
+|---|---|---|
+| `src/looks/index.js`, `GAME_LOOK_ID` | `'slant'` | The game without `?look=` opens in `slant` |
+| `play-scene.js`, `showRound`, the call of `updateGround` | Each player also carries `belief`; the round also carries `isLampOn` from `isLampOn(state)` | Both values equal the round state at every step |
+| `slant.js`, `addSlab`, `NOTCH_COUNT` | 3 notches of 24 × 34 at 112, 148 and 184, each an object of its own; the one farthest from the tip goes out first | For belief 3, 2, 1, 0 the visible notches are 3, 2, 1, 0 for each player; notch against slab 19.56 |
+| `slant.js`, `grounds.play` | The burst stands at the camera (556, 40) at scale 0.72 and is visible while `isLampOn`; `BURST_FAR`, `BURST_NEAR` and the pulse go | Over a round: steps with a visible burst equal steps with the lamp on. Two players at one place with the lamp off: no burst. The picture is the same with reduced motion |
+| `art.js`, `createHatTexture`, `PLAYER_LOOKS` | Two textures in the same 116 × 32: player 1 a flat crown, player 2 a wedge crown at full height on one side and at the brim on the other. The key joins `PLAYER_LOOKS` as `hat`, and `createField` in `play-scene.js` reads it | Overlap of the two crowns above the brim at most 0.6 of their union; seats of the birds unchanged |
+| `art.js`, `createBirdTextures`, `createCameraTextures` | Stay as they are: they fill the detail budget | Parts counted: 5 to 7 each, all others 4 or fewer |
+| Both files, whole | No colour outside the four inks | Every colour comes from `inks`; `node --test tests/looks.test.mjs` passes |
+
+After the changes the look reader runs again (`npm run check:look -- slant`): text at 4.5 or more, figures at 3 or more, overlap of the two player outlines at most 0.6. It also reads a moment with the lamp on and all 12 birds on one hat (card A-26).
+
+**Only people can settle**: whether the lit camera is seen from two metres, whether the notches are read as belief, whether birds and bread, both black, are told apart in a hurry, and whether a burst on more than half of the round is still a signal. On an LED wall the yellow ground stands against the advice of two makers (card A-31).
+
 ## Open points
 
 - **The careful plan hides the theme.** A plan that whistles only when all 12 birds believe does as well as "Act", and when both play it no bird refuses in the whole round. With the numbers in force "Act" wins 45.5% against it (54.5% for the careful plan; 56.0% when it stands in the row). With one step of belief after 18 s and the pitch's lamp "Act" also wins 45.5%, against 48.0% with 9 s, and the leader is turned in 75 of 1000 rounds, below the limit of 100. So 9 s stays. To watch at the first human play: do people ever whistle at belief 2 or 1?
