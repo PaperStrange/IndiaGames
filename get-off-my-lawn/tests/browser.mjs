@@ -335,9 +335,9 @@ const startLessonRecording = (target) =>
     let last = '';
     const record = () => {
       if (!window.game.scene.isActive('play')) return;
-      const { stepCount, owner, open, players } = window.describeRound();
+      const { stepCount, owner, open, holes, players } = window.describeRound();
       const now = JSON.stringify({ owner, open, players });
-      if (now !== last) recording.push(JSON.stringify({ stepCount, owner, open, players }));
+      if (now !== last) recording.push(JSON.stringify({ stepCount, owner, open, holes, players }));
       last = now;
     };
     record();

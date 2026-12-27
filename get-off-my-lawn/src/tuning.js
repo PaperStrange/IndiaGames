@@ -12,7 +12,7 @@ export const TUNING = {
   hole: { reach: 80, radius: 100, rimRadius: 140, openSeconds: 1.8, restSeconds: 1.2 },
   // 被撕洞的一击甩出去的玩家：到洞中心的距离，踉跄的时间，以及这段时间里的速度的比例
   toss: { distance: 150, tumbleSeconds: 0.9, tumbleSpeedFactor: 0.4 },
-  // 教学在一次撕洞至少赢得这么多格子的时候才请玩家按下动作键
-  lesson: { smallestGain: 8 },
+  // 教学在一次撕洞至少赢得这么多格子的时候才请玩家按下动作键。起点能赢得 2 个，所以一局从说明位置的那一行开始
+  lesson: { smallestGain: 3 },
   input: { tapMilliseconds: 250, tapTravel: 24, steerDeadZone: 24, stickDeadZone: 0.25, resultHoldSeconds: 2 },
 };
