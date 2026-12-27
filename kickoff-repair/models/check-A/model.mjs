@@ -75,7 +75,11 @@ function advance(s, out) {
       s.holder = 1 - h; s.held = 0; s.ring = null; s.robs.push([s.t, 1 - h]);
       C.lunge = 0; C.drift = 0; C.cd = T.hitCd; C.grace = T.grace; H.spin = T.spin;
       put(H, H.x - u.x * T.shove, H.y - u.y * T.shove);
-    } else if (H.lunge > 0 && C.safe <= 0) {
+    } else if (H.lunge > 0 && C.safe <= 0 && (!T.pushWait || H.grace <= 1e-9)) {
+      if (H.grace > 1e-9) s.early = (s.early ?? 0) + 1;
+      s.run = s.runKey === `${h}/${s.robs.length}/${s.plugs.length}` ? s.run + 1 : 1;
+      s.runKey = `${h}/${s.robs.length}/${s.plugs.length}`;
+      s.longRun = Math.max(s.longRun ?? 0, s.run);
       H.lunge = 0; H.drift = 0; H.cd = T.shoveCd; C.spin = T.spin; C.water = Math.min(100, C.water + T.shoveWater); C.safe = T.shoveSafe; s.shoves++;
       put(C, C.x + u.x * T.shove, C.y + u.y * T.shove);
     }
