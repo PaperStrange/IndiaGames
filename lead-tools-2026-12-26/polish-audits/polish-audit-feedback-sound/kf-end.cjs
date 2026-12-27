@@ -1,0 +1,23 @@
+const fs = require('fs');
+const { open, snap, measure } = require('./lib.cjs');
+(async () => {
+  const { browser, page, logs } = await open('keepers-frame');
+  const T = (n) => page.getByText(n, { exact: false }).first();
+  await T('The Unfinished Postcard').click(); await page.waitForTimeout(800);
+  await T('Look at the workbench').click();
+  for (const n of ['The cancelled timetable', 'A postcard with paint', 'Two architectural sketches']) await T(n).click();
+  await page.locator('input[type=range]').focus();
+  for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+  const m1 = await measure(page, 'overshoot ArrowRight to notch 4', () => page.keyboard.press('ArrowRight'), 900);
+  const dis = await page.locator('[data-action=reveal]').isDisabled();
+  const m2 = await measure(page, 'ArrowLeft back to notch 3', () => page.keyboard.press('ArrowLeft'), 900);
+  const dis2 = await page.locator('[data-action=reveal]').isDisabled();
+  const m3 = await measure(page, 'Read the completed picture', () => T('Read the completed picture').click(), 1500);
+  const s = await snap(page);
+  const fin = await page.evaluate(() => ({ ctx: window.__audit.ctxCreated, src: window.__audit.sources, osc: window.__audit.oscillators, play: window.__audit.play }));
+  for (const m of [m1, m2, m3]) console.log(m.label, '| first', m.firstMutMs, 'last', m.lastMutMs, 'anim', m.animStart, 'trans', m.transRun, '| +', m.added.slice(0, 160));
+  console.log('revealDisabledAt4', dis, 'at3', dis2, JSON.stringify(fin));
+  console.log(s.text.slice(0, 1000)); console.log(JSON.stringify(s.ctrls.map((c) => c.text)));
+  fs.writeFileSync('out/keepers-frame-end.json', JSON.stringify({ m1, m2, m3, dis, dis2, fin, text: s.text.slice(0, 1000) }, null, 1));
+  await browser.close();
+})();

@@ -1,0 +1,34 @@
+const fs = require('fs');
+const crypto = require('crypto');
+const { open, snap, measure, idleProbe } = require('./lib.cjs');
+const IDS = ['runLabel', 'chapter', 'sceneText', 'objectiveTitle', 'forecastState', 'forecastClue', 'forecastMemory', 'mapCaption', 'mapClockPhase', 'squareStatusTitle', 'squareStatusText', 'planTitle', 'planClock', 'planFracture', 'planMomentum', 'planOutcome', 'result', 'resultText', 'timer', 'loopMetric', 'actionMetric', 'momentum', 'fractureTrack', 'satchel', 'carried', 'scars', 'journal', 'eventTitle', 'eventModal'];
+(async () => {
+  const { browser, page, logs } = await open('thirteenth-bell');
+  const R = [];
+  const T = (name) => page.getByText(name, { exact: false }).first();
+  const hud = () => page.evaluate((ids) => Object.fromEntries(ids.map((i) => { const e = document.getElementById(i); if (!e) return [i, null]; const hidden = e.hidden || getComputedStyle(e).display === 'none'; return [i, hidden ? '(hidden)' : e.innerText.replace(/\s+/g, ' ').trim().slice(0, 140)]; })), IDS);
+  const act = async (label, fn, wait) => {
+    const h0 = await hud();
+    const m = await measure(page, label, fn, wait);
+    const h1 = await hud();
+    m.hudChanged = Object.keys(h1).filter((k) => h0[k] !== h1[k] && k !== 'timer').map((k) => k + ': ' + JSON.stringify(h0[k]).slice(0, 50) + ' -> ' + JSON.stringify(h1[k]).slice(0, 80));
+    R.push(m);
+    console.log(label, '|first', m.firstMutMs, 'last', m.lastMutMs, 'snd', m.src + m.osc + m.play, 'anim', m.animStart, 'trans', m.transRun, 'running', m.animsAfterWait, '\n    HUD', m.hudChanged.join(' || ').slice(0, 600));
+  };
+  const idle0 = await idleProbe(page, 3000); R.push({ label: 'IDLE title 3s', ...idle0 });
+  await act('open How to play (click)', () => page.locator('#rulesBtn').click());
+  await act('close How to play via Escape', () => page.keyboard.press('Escape'));
+  await act('language select via keyboard -> next', async () => { await page.locator('select.locale-choice').first().focus(); await page.keyboard.press('ArrowDown'); });
+  await act('language select via keyboard -> back', async () => { await page.keyboard.press('ArrowUp'); });
+  await act('Begin Original run', () => page.locator('#startBtn').click(), 900);
+  const idle1 = await idleProbe(page, 3000); R.push({ label: 'IDLE in play 3s', ...idle1 });
+  await act('choose prediction (Bell Square masked crowd)', () => T('Bell Square draws a masked crowd').click());
+  await act('click a district (Bell Square)', () => page.locator('button.place.p-square').click(), 900);
+  const ev = await snap(page); R.push({ label: 'controls after district click', ctrls: ev.ctrls.map((c) => c.text) });
+  await act('encounter option: Help Mina move the crate', () => T('Help Mina move the crate').click(), 1200);
+  await act('Continue the day', () => page.locator('#continueBtn').click(), 1200);
+  await act('click a district (North Gate)', () => page.locator('button.place.p-gate').click(), 900);
+  const ev2 = await snap(page); R.push({ label: 'controls after gate click', ctrls: ev2.ctrls.map((c) => c.text) });
+  fs.writeFileSync('out/thirteenth-bell-partial.json', JSON.stringify({ R, logs }, null, 1));
+  await browser.close();
+})();

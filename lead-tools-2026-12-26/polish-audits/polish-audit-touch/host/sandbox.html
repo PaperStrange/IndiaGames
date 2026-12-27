@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Host (sandboxed iframe)</title></head>
+<body style="margin:0;font:16px sans-serif">
+<p id="host-text">Host page above the game.</p>
+<button id="host-button" type="button">Host button</button>
+<div id="slot"></div>
+<script>
+  // 从 ?src= 读取游戏地址，放进 sandbox="allow-scripts allow-same-origin" 的 iframe（先设 sandbox 再设 src）
+  const frame = document.createElement('iframe');
+  frame.id = 'game';
+  frame.width = '1100';
+  frame.height = '680';
+  frame.style.border = '1px solid #888';
+  frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+  frame.src = new URLSearchParams(location.search).get('src');
+  document.getElementById('slot').append(frame);
+</script>
+</body>
+</html>

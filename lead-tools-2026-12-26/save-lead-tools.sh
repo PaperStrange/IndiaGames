@@ -27,6 +27,9 @@ cp "$scratch/workflow-read/print-results.py" "$scratch/workflow-read/bless-you-v
 mkdir -p "$checkout/$folder/sync-check" "$checkout/$folder/ggj-study"
 cp "$scratch"/sync-check/*.sh "$checkout/$folder/sync-check/"
 cp "$scratch"/ggj-study/scripts/* "$checkout/$folder/ggj-study/"
+# main 上 16 December 的三份 audit 提到的脚本和页面：只取前两层目录里的脚本和 html，保留各自的子目录
+mkdir -p "$checkout/$folder/polish-audits"
+(cd "$scratch" && find polish-audit-feedback polish-audit-feedback-sound polish-audit-first-minute polish-audit-touch -maxdepth 2 -type f \( -name '*.js' -o -name '*.cjs' -o -name '*.mjs' -o -name '*.sh' -o -name '*.py' -o -name '*.html' \) -exec cp --parents {} "$checkout/$folder/polish-audits/" \;)
 
 git -C "$checkout" add "$folder"
 trailers=$(cat "$scratch/commit-trailers.txt")
