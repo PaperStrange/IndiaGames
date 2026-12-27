@@ -75,6 +75,7 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 | The second gate 4, from the message to the yes | 15 | 6 | 13:28 to 13:34 |
 | The look and the words, from the message to the answer | 15 | 4 | 13:35 to 13:39 |
 | Full check with House lights: one suite failed | 7 | 8.1 | 13:40 to 13:48 |
+| Look direction, by `art-director` | | 2 | 13:49 to 13:51 |
 | The round in the owner's place, by an agent | | 9 | 13:28 to 13:37 |
 
 | Before the launch of | UTC | 5-hour window | `seven_day` | Second weekly field |
@@ -88,6 +89,7 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 | Fresh reader 1, the owner's round | 12:07 | 31% (12:05) | 56% | 36% |
 | Second engineer, second `DESIGN.md` | 12:20 | 31% (12:05) | 56% | 36% |
 | Fresh reader 2, the cold reader, the owner's second round | 13:28 | 50% (13:17) | 59% | 36% |
+| Look direction, repair of House lights | 13:49 | 52% (13:34) | 59% | 36% |
 
 ## 6. The ten findings that would cost the most
 
