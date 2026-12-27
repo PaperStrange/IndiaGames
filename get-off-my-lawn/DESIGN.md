@@ -15,7 +15,14 @@ The design record of this game. The full rule is pitch C in [`pitches.md`](../do
 - **A level end:** 140 to 140 at second 75 is a draw. The result shows the lawn as it ended, both gardeners on it, and names no winner. Two players who never press end so.
 - **The one strength visitors should remember, named by the owner:** open. Proposal of the designer: the lawn itself is the score, and every patch on it was a fight.
 
-**Accepted words of gate 2:** repair, fix, mend, restore, patch, patch up, heal, make whole again, put back together, and their forms ("fixing", "repaired", "mending"). None of them stands on the screen in any of the three languages. The words "grows back" stay off the screen too, because in Japanese and Chinese they come close to healing.
+**The look:** House lights. The owner's answer in the chat, 27 December 2026, 13:39 UTC: "2".
+
+**Accepted words of gate 2, list of the lead**, because the owner's answer named no word. The owner can change it until the pair sits down.
+
+- Part 1, these count. English: the words below. Japanese: 修理, 修復, 直す, 補修, つくろう, 元通り, 治す. Simplified Chinese: 修理, 修复, 修补, 补, 复原, 恢复, 愈合. The Japanese and Chinese words are an agent's draft.
+- Part 2, each one counts only when the owner has ticked it: hole, hole filling, filling in, closing, growing back, regrowth, lawn care; territory, border, turf war, stealing land, tearing up. The words of the cold play are added after it.
+
+The words of the pitch: repair, fix, mend, restore, patch, patch up, heal, make whole again, put back together, and their forms ("fixing", "repaired", "mending"). None of them stands on the screen in any of the three languages. The words "grows back" stay off the screen too, because in Japanese and Chinese they come close to healing.
 
 ## The keys
 
