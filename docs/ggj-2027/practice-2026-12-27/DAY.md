@@ -139,6 +139,24 @@ It comes at hour 4:57, before the files of hour 7, by the same point 4. The cont
 | Step | UTC | Minutes |
 |---|---|---|
 | No agent runs; the change starts | 05:02:30 | |
+| The third lead starts to read | 05:03:19 | 0.8 |
+
+The head of the branch on the remote and the head of the new checkout were both `ef73207` at 05:03:19.
+
+**Where the restart note left the third lead to ask or to guess.** Written before any step of the day. The last column is what the third lead does without a further word.
+
+| No. | Place in `yours-i-think/CHECKPOINT.md` | What is missing | What the third lead takes |
+|---|---|---|---|
+| 1 | "Commit that the pair plays", step 1, step 3 | Step 1 makes a new file 1 with the new words, so there are two commits after the repair. The note calls the commit of the repair the commit for the pair, and step 3 packs "the commit for the pair". | The commit of the repair is file 1 for the owner's round. The commit with the new words, once it passes the full check, is the commit for the pair and for the package. |
+| 2 | Step 1, the new file 1 | `REHEARSAL-2.md`, "The owner's words", has the owner play one more round on the new file. The note does not name that round. | The same `playtester` plays one more round on the new file 1, and the hour of the pair begins after it. |
+| 3 | Step 1, file 2 | With new words the former file 1 is also an earlier commit that passed the full check, and the rule read by the letter names it as file 2. | File 2 stays `b88f4ba`, as the note says. |
+| 4 | "Before step 1" | What happens when the full check fails again after the repair of the one check. | A failure in the same check goes back to the same engineer once. After a second failure the pair plays `b88f4ba`, the newest commit with a full check that passed, and the package waits. Any other failure is read first and written down. |
+| 5 | Step 2, "treated as failing to open" | A file that does not open has no log to save, and the rule begins with key 0. The note does not say who carries out the owner's part of the rule, and whether a failure is brought about or only declared. | The failure is declared, and file 1 stays as it is. The lead carries out the owner's part in the browser: key 0, one reload, key 0, file 2. Whether a log appears is written down. |
+| 6 | Step 2, "fifteen minutes later" | The moment from which the fifteen minutes count, and what happens when the round on file 2 lasts longer. | They count from the first declared failure. The play of file 1 starts when they are over and the round on file 2 with its cards has ended. |
+| 7 | Step 2, "the pair's cold play of file 1 follows" | Whether the `playtester` who has just played file 2, an earlier build of the same game, plays file 1 as well. That play would no longer be cold. | A new `playtester` plays file 1. With the one of the owner's round that makes three. That a real pair would know the game by then is written down as a finding. |
+| 8 | Step 2, "with bots for the numbers" | Which bots play, on which build, for how many rounds, and by which command their log is made. | The two bots "Act" of `src/bots.js` play the session build of file 1 in the browser, and `npm run read:session` reads the log that key 0 saves. The way is looked up in `tests/session-browser.mjs` and `tests/play.mjs` when the step comes. |
+| 9 | Step 1, "enters it in three languages" | Who writes the Japanese and Chinese wording of the changed line. | The lead, as `REHEARSAL-2.md` says, marked as an agent's draft. |
+| 10 | "Findings", the next number | `FINDINGS.md` holds two tables whose numbers both begin at F-1, and its first table runs to F-36. | The day's own table ends at F-28, so the next finding is F-29. |
 
 ## The standby rule
 
