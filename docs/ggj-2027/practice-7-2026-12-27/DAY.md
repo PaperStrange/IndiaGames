@@ -36,6 +36,7 @@ The threshold of this session is 367,000 of 400,000 tokens. `get_session` renews
 | 14:23 | 4:18 | The repair of House lights is reported | 237,091 |
 | 14:59 | 4:54 | The full check has passed on House lights | 275,155 |
 | 15:50 | 5:45 | The cold play and the review start | 284,425 |
+| 15:57 | 5:52 | The review is in, the repairs start | 307,661 |
 
 ## 3. A fresh reader, three times
 
@@ -43,8 +44,11 @@ The threshold of this session is 367,000 of 400,000 tokens. `get_session` renews
 |---|---|---|---|---|---|---|
 | 1 | 12:06 UTC, before the message of gate 4, commit `c216821` | 7 | 3 | 11 | 1 | `fresh-reader-1.md` |
 | 2 | 13:28 UTC, after the first playable of the second game, commit `0774dc1` | 7 | 5 | 10 | 0 | `fresh-reader-2.md` |
+| 3 | 16:04 UTC, during the repairs, before the files of hour 7, commit `f80d4c1` | 8 | 5 | 9 | 0 | `fresh-reader-3.md` |
 
 Reader 2 also named 14 things that the next step of the note left to ask or guess, and two statements of the note that were out of date: an engineer to stop who had already reported, and an hour two minutes ahead of its commit. Of the ten places that did not apply yet, six were answered for their hour by `REHEARSAL-2.md`; four were not: who plays the owner's part when a file fails, from when the way back to file 1 counts, whether an agent that has played may play the pair, and how the bots' log is made.
+
+Reader 3: of the nine places that did not apply yet, seven were answered for their hour and two in part (whether a stop at the table is declared, and who gives the numbers of the pair). It took the note for wrong in three places: "the owner has played" where an agent had played, the hour 16:42 beside 16:40, and the hour at which the fourth repair began.
 
 ## 4. A cold reader of three places
 
@@ -84,6 +88,8 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 | Full check of `4e636fa`: the layout suite failed on the place of a text | 7 | 7.7 | 14:34 to 14:41 |
 | The places of the result screen, set by the lead | | 8 | 14:41 to 14:49 |
 | Full check of `31864f6`, House lights, passed | 7 | 9.8 | 14:50 to 14:59 |
+| The review: "not ready" | 25 | 5.5 | 15:51 to 15:56 |
+| The cold play | 35 | 13 | 15:51 to 16:04 |
 | The round in the owner's place, by an agent | | 9 | 13:28 to 13:37 |
 
 | Before the launch of | UTC | 5-hour window | `seven_day` | Second weekly field |

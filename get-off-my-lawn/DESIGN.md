@@ -20,7 +20,7 @@ The design record of this game. The full rule is pitch C in [`pitches.md`](../do
 **Accepted words of gate 2, list of the lead**, because the owner's answer named no word. The owner can change it until the pair sits down.
 
 - Part 1, these count. English: the words below. Japanese: 修理, 修復, 直す, 補修, つくろう, 元通り, 治す. Simplified Chinese: 修理, 修复, 修补, 补, 复原, 恢复, 愈合. The Japanese and Chinese words are an agent's draft.
-- Part 2, each one counts only when the owner has ticked it: hole, hole filling, filling in, closing, growing back, regrowth, lawn care; territory, border, turf war, stealing land, tearing up. The words of the cold play are added after it.
+- Part 2, each one counts only when the owner has ticked it: hole, hole filling, filling in, closing, growing back, regrowth, lawn care; territory, border, turf war, stealing land, tearing up. From the cold play: borders, filling the gap, digging.
 
 The words of the pitch: repair, fix, mend, restore, patch, patch up, heal, make whole again, put back together, and their forms ("fixing", "repaired", "mending"). None of them stands on the screen in any of the three languages. The words "grows back" stay off the screen too, because in Japanese and Chinese they come close to healing.
 
@@ -162,6 +162,18 @@ The table holds: a call helps one player and costs the other, and the maker of a
 
 Both limits hold in all three sets. With holes that close after 1.4 s, rules and bots of the build gave the same course as the model in 100 of 100 rounds.
 
+## Open after 27 December
+
+Findings of the review (`review.md`) and of the cold play (`cold-play.md`) of 27 December 2026 in `docs/ggj-2027/practice-7-2026-12-27/`, automated demo QA, that were not repaired on that day:
+
+- Both players who press on through the end lose sight of the result after 2.7 s, and one player's key starts the next round (C-2).
+- The first press after a restart counts at once: an Enter 0.1 s after the restart by Space rips a hole (R-5). The starter's pause of 0.7 s is switched off, and its two checks with it.
+- A hole ripped in the last 1.8 s counts as a hole and changes nothing, while its rim shows a colour (R-6, C-3).
+- A steering key that is held before the round starts does nothing until it is pressed again (R-7).
+- The Japanese title calls the act やぶる and the lesson calls it 穴をあける; a fluent reader decides (R-8).
+- The result screen names Space alone; Enter starts the next round too (R-9, C-4).
+- The music stays at its level while a dangerous hole is open, and the cells of the next hole are not lit (third change of the look direction) (R-10).
+
 ## Look direction
 
 House lights: the theatre is dark, the lawn is the lit stage, and cream light belongs to whoever acts. The owner's pick, 27 December 2026: "2". Sources of the numbers: **(m)** measured on 27 December 2026, from the inks of `src/looks/house-lights.js` with the contrast formula of WCAG; **(c)** `node tests/look-browser.mjs --short house-lights`, English, on the build in `dist/`; **(r)** read in a source file. How the picture feels is for the owner's eye.
@@ -178,8 +190,8 @@ House lights: the theatre is dark, the lawn is the lit stage, and cream light be
 | Mark of the next hole, sign, equals sign, burst | 3 | 4.18, 6.65, 4.18, 3.63 (c) |
 | Rim on the open hole: coral, mint, cream | 3 | 6.65, 13.94, 15.03 (m) |
 | Open hole beside the lawn: rust, teal | 3 | 3.20, 3.60 (m) |
-| Mark of a lawn on its cell: left, right | 3 | **1.47, 1.57** (m) |
-| Rim "equal" against rim "right player ahead" | 3, or a different shape | **1.08**, same shape (m, r) |
+| Mark of a lawn on its cell: left, right | 3 | 3.20, 3.60 (m, calculated) |
+| Rim "equal" against rim "right player ahead" | 3, or a different shape | 1.08, the even rim is dashed (m, r) |
 
 **Off the screen:** a tenth ink (the look holds nine, r); lit tiles, clouds or scenery around the lawn during a round; soft glows and gradients; a colour as the only sign of anything; any word of the theme.
 
