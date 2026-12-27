@@ -38,7 +38,7 @@ node tests/measure-rounds.mjs      # 1000 rounds of two bots, without a browser
 | `src/tuning.js`, `src/rules.js` | The numbers and the rule: the lawn, the holes, the throw, the end. The rule has no chance in it, so the same presses give the same round |
 | `src/bots.js` | "Act", the way of playing that the pitch describes. It sees everything of the other player 0.3 seconds late |
 | `src/scenes/play-scene.js`, `src/lawn.js` | A round on the screen, and the lawn with its holes, rims and owner signs |
-| `src/lessons.js` | One line for each player: stop near the other lawn, and rip as soon as a hole there would win three cells. It leaves with that player's first such hole |
+| `src/lessons.js` | One line for each player: stop near the other lawn, and rip as soon as a hole there would win three cells. After a hole that won nothing it says why for three seconds. It leaves with that player's first hole that wins |
 | `src/events.js`, `src/feel.js`, `src/sounds.js` | What happens, how it looks in motion and with reduced motion, and how it sounds for each player |
 | `src/looks/` | The three looks. `gardener.js` draws the two gardeners, one tall and one wide, and `lawn-cells.js` the two patterns of the lawn |
 | `tests/game.mjs` | What every browser check knows about this game |

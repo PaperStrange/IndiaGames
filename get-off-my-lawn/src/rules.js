@@ -107,7 +107,10 @@ function createPlayer(index, { gardener }) {
     tumbleUntilStep: 0,
     // 以下的数量只用于教学、画面与结算
     rips: 0,
-    goodRips: 0,
+    // 自己撕开的洞里，闭合时为自己赢得格子的有几个
+    wonHoles: 0,
+    // 最近一个没有为他赢得格子的洞：{ atStep, reason }，reason 见 missReason；还没有时是 null
+    miss: null,
     refusals: 0,
     tosses: 0,
     falls: 0,
@@ -195,6 +198,15 @@ function tossPlayer(player, hole, stepCount, { field, gardener, toss }) {
   };
 }
 
+// 一个洞没有为撕开它的玩家赢得格子的原因：'rim' 洞边上他的颜色不够多，'own' 洞里的格子本来就是他的
+const missReason = (hole, colour) => (colour === hole.player ? 'own' : 'rim');
+
+// player 撕开的 hole 闭合之后的他，colour 与 changedCells 来自 closeHole
+function countClosing(player, hole, colour, changedCells, atStep) {
+  if (colour === hole.player && changedCells.length > 0) return { ...player, wonHoles: player.wonHoles + 1 };
+  return { ...player, miss: { atStep, reason: missReason(hole, colour) } };
+}
+
 // 前进一步。orders[index] 是玩家 index 的操作 { x, y, press, aim }：x 与 y 是长度不超过 1 的移动向量，
 // press 表示他在这一步按下了动作键，aim 是长度为 1 的方向，写出它时洞在这个方向上。
 // 返回 { round, happenings }，happenings 按发生的次序排列，每一项是下面的一种：
@@ -221,7 +233,6 @@ export function advanceRound(round, orders, tuning) {
       happenings.push({ id: 'refused', player: index });
       continue;
     }
-    const isGood = gainAt({ owner, open, holes, players }, index, tuning) >= tuning.lesson.smallestGain;
     lastHoleId += 1;
     const hole = { id: lastHoleId, player: index, ...holeCentre(players[index], tuning), bornAtStep: stepCount };
     if (newHoles.length === 0) open = open.slice();
@@ -232,7 +243,6 @@ export function advanceRound(round, orders, tuning) {
       ...player,
       readyAtStep: stepCount + toSteps(tuning.hole.restSeconds),
       rips: player.rips + 1,
-      goodRips: player.goodRips + (isGood ? 1 : 0),
     };
     happenings.push({ id: 'rip', player: index, hole });
   }
@@ -262,6 +272,7 @@ export function advanceRound(round, orders, tuning) {
         players = players.with(colour, { ...players[colour], wonCells: players[colour].wonCells + changedCells.length });
         happenings.push({ id: 'grow', player: colour, by: hole.player, hole, changedCells });
       } else if (closedCount > 0) happenings.push({ id: 'calm', player: hole.player, hole });
+      if (closedCount > 0) players = players.with(hole.player, countClosing(players[hole.player], hole, colour, changedCells, nextStepCount));
     }
     holes = holes.slice(dueCount);
     const leader = leaderOf({ owner });

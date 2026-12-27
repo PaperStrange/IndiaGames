@@ -70,16 +70,36 @@ test('the lesson asks for a press while a press wins enough cells, and at no oth
   assert.equal(lessonNow(roundWith({ ...goodPlace, x: 1000 }), 0).id, 'border', 'the edge belongs to the other one');
 });
 
-test('the lessons of a player end with a good hole of that player alone', () => {
-  const learned = roundWith({ ...goodPlace, goodRips: 1 });
-  assert.equal(lessonNow(learned, 0), null);
-  assert.equal(lessonNow(learned, 1).id, 'border');
+// 玩家 1 在 changes 写出的位置撕一个洞，两个玩家都站着不动。返回洞闭合之后 seconds 秒里两个玩家读到的教学的 id，每一步一项
+function lessonsAfterHole(changes, seconds) {
+  const rest = { x: 0, y: 0, press: false };
+  let { round } = advanceRound(roundWith(changes), [{ ...rest, press: true }, rest], TUNING);
+  while (round.holes.length > 0) round = advanceRound(round, [rest, rest], TUNING).round;
+  return Array.from({ length: seconds * STEPS_PER_SECOND }, () => {
+    const ids = [0, 1].map((index) => lessonNow(round, index)?.id ?? null);
+    round = advanceRound(round, [rest, rest], TUNING).round;
+    return ids;
+  });
+}
+
+test('a hole that wins ends the lessons of that player alone', () => {
+  assert.ok(lessonsAfterHole(goodPlace, 4).every(([first, second]) => first === null && second === 'border'));
 });
 
-test('every lesson names the control of the player in every language', () => {
+test('a hole that wins nothing brings the reason for 3 seconds, on the side of that player alone', () => {
+  for (const [changes, reason] of [[{ x: 1000 }, 'rim'], [{ x: 200 }, 'own']]) {
+    const read = lessonsAfterHole(changes, 4);
+    read.forEach(([first, second], step) => {
+      assert.equal(first, step < 3 * STEPS_PER_SECOND ? reason : 'border', `step ${step}`);
+      assert.equal(second, 'border');
+    });
+  }
+});
+
+test('every lesson that asks for an action names its control in every language, and every reason stands alone', () => {
   for (const locale of LOCALES) {
-    for (const { id, textKey } of LESSONS) {
-      assert.ok(resources[locale].translation[textKey]?.includes('{{control}}'), `${locale}: the text of "${id}" holds {{control}}`);
+    for (const { id, control, textKey } of LESSONS) {
+      assert.equal(resources[locale].translation[textKey].includes('{{control}}'), control !== null, `${locale}: the text of "${id}"`);
     }
   }
 });

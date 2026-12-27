@@ -87,7 +87,7 @@ export const describeTally = ({ share, rips, tosses, wonCells }) => `${share}% o
 //   players  按玩家编号排列，每一项有 src/rules.js 里这个玩家的全部数值，再加上
 //     canAct           动作键现在有作用；isActing 图形正在显示动作；actCount 动作发生过的次数
 //     score            格子的数量；gainCount 赢得过的格子
-//     learned          他已经学会的教学的 id：撕开第一个有用的洞之后是全部，在那之前一项也没有
+//     learned          他已经学会的教学的 id：他的第一个洞为他赢得格子之后是全部，在那之前一项也没有
 //     texture, scale   玩家的图形
 //     refusal          动作被拒绝时的标记：{ shows, x, y, scale }
 //     hudText          草坪的百分比的那一行
@@ -117,7 +117,7 @@ function describeRound() {
         actCount: player.rips,
         score: owner.filter((cellOwner) => cellOwner === index).length,
         gainCount: player.wonCells,
-        learned: player.goodRips > 0 ? LESSON_LIST.map(({ id }) => id) : [],
+        learned: player.wonHoles > 0 ? LESSON_LIST.map(({ id }) => id) : [],
         texture: sprite.texture.key,
         scale: sprite.scaleX,
         refusal: { shows: mark.visible, x: mark.x, y: mark.y, scale: mark.scaleX },
