@@ -7,14 +7,27 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import packageInfo from '../package.json' with { type: 'json' };
+import { LESSONS } from '../src/lessons.js';
 import { LOCALES, resources } from '../src/locales.js';
 import { MODE_CONTROLS_KEYS, MODE_GOAL_KEYS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
-import { END_REASONS, FIELD_TEXTURES, readResult } from './game.mjs';
+import { END_REASONS, FIELD_TEXTURES, readResult, readRound, TAGLINE_RULES } from './game.mjs';
 import { openStepped, readAccessibilityTree, readTextPlace, watch, watchAudio } from './page.mjs';
-import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, createKeyHolder, isSceneActive, playToEnd, startRound, stepToResult } from './play.mjs';
+import {
+  assertBuildIsCurrent,
+  builtFileUrl,
+  CHECKED_KEYS,
+  CHECKED_MODE,
+  createKeyHolder,
+  isSceneActive,
+  lessonWords,
+  playToEnd,
+  startRound,
+  stepToResult,
+} from './play.mjs';
 import { describeMeasures, readMeasures } from './session-measures.mjs';
 
+for (const folder of ['dist', 'dist-session']) assertBuildIsCurrent(folder);
 const BUSY_MILLISECONDS = 150;
 const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60);
 // 这段时间里没有开始下载，就说明 0 键没有保存任何文件
@@ -53,6 +66,24 @@ async function saveSession(page) {
   assert.match(download.suggestedFilename(), /^session-[\dTZ-]+\.json$/);
   const file = await download.path();
   return { file, session: JSON.parse(readFileSync(file, 'utf8')) };
+}
+
+// session build 的标题画面不显示 tagline，所以 tagline 的每一条规则由一局里的文字说出。
+// shownLessons 是这一局里显示过的全部教学的文字，goal 是目标的那一行。返回每一部分与说出它的文字
+function readTaughtRules(shownLessons, goal) {
+  const { tagline } = resources.en.translation;
+  assert.equal(Object.keys(TAGLINE_RULES).join(' '), tagline, 'the parts in TAGLINE_RULES of tests/game.mjs, one after the other, are the English tagline');
+  const describeRule = ([part, source]) => {
+    if (source === null) return `"${part}" states no rule`;
+    if (source === 'goal') return `"${part}" by the goal "${goal}"`;
+    const lesson = LESSONS.find(({ id }) => id === source);
+    assert.ok(lesson !== undefined, `TAGLINE_RULES: "${source}" is a lesson in LESSONS`);
+    const words = CHECKED_KEYS.map((keys, index) => lessonWords(lesson, 'en', 'keys', CHECKED_KEYS.length, index));
+    const shown = words.find((text) => shownLessons.has(text));
+    assert.ok(shown !== undefined, `the title of the session build leaves out "${part}", and its lesson "${words[0]}" never shows during a round`);
+    return `"${part}" by the lesson "${shown}"`;
+  };
+  return Object.entries(TAGLINE_RULES).map(describeRule);
 }
 
 // 记录里的 commit 是这个 checkout 的历史里的一个 commit。检查进行的时候可以有新的 commit，所以它不一定是最新的一个
@@ -160,10 +191,12 @@ try {
   await startRound(page, stepper);
   let readingCount = 0;
   const seenTextures = new Set();
+  const shownLessons = new Set();
   const stepAndReadGoal = async (count) => {
     await stepper.step(count);
     if (!(await isSceneActive(page, 'play'))) return;
     readingCount += 1;
+    for (const { lesson } of (await readRound(page)).players) shownLessons.add(lesson.text);
     const goal = goalOf('en', CHECKED_MODE);
     assert.ok((await readTexts(page, 'play')).includes(goal), `the goal shows during the whole round (reading ${readingCount})`);
     const { isInside, hides } = await readTextPlace(page, 'play', goal);
@@ -174,6 +207,7 @@ try {
   const acts = await playToEnd(page, stepAndReadGoal);
   assert.ok(FIELD_TEXTURES.every((texture) => seenTextures.has(texture)), `${FIELD_TEXTURES.join(' and ')} were on the field during the round`);
   passed(`the session build shows the goal under every figure at each of ${readingCount} readings during a round with ${CHECKED_MODE}`);
+  passed(`the round of the session build teaches what its title leaves out: ${readTaughtRules(shownLessons, goalOf('en', CHECKED_MODE)).join('; ')}`);
   const { reason } = await readResult(page);
   await waitForLogFrame(page);
   await stepper.step(RESULT_HOLD_STEPS);

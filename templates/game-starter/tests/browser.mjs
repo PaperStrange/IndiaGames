@@ -23,7 +23,6 @@ import {
   GOAL,
   goalCount,
   goalsOf,
-  LESSON_CONTROLS,
   LONGEST_ROUND_SECONDS,
   LOSING_BOT,
   OPENING_SECONDS,
@@ -32,17 +31,30 @@ import {
   readResult,
   readRound,
 } from './game.mjs';
+import { FLOORS, PHONE_VIEWPORT } from './look-measures.mjs';
 import { openStepped, takeOverTime, watch, watchAudio } from './page.mjs';
-import { CHECKED_MODE, createKeyHolder, directionKeys, playToEnd, startRound, stepToResult, stepUntilAllCanAct, stepUntilCanAct } from './play.mjs';
+import {
+  assertBuildIsCurrent,
+  CHECKED_MODE,
+  createKeyHolder,
+  directionKeys,
+  fillText,
+  lessonWords,
+  playToEnd,
+  startRound,
+  stepToResult,
+  stepUntilAllCanAct,
+  stepUntilCanAct,
+} from './play.mjs';
 
+assertBuildIsCurrent('dist');
 const root = fileURLToPath(new URL('..', import.meta.url));
 const server = await preview({ root, preview: { host: '127.0.0.1', port: 8201 } });
 const baseUrl = server.resolvedUrls.local[0];
 const browser = await chromium.launch();
 
 const WORLD = TUNING.view;
-// 功能性文字与触摸目标在 844×390 的横屏手机上的尺寸下限
-const SMALLEST_TEXT_CSS_PIXELS = 14;
+// 触摸目标在 PHONE_VIEWPORT 这样的横屏手机上的尺寸下限；文字的下限是 FLOORS.textCssPixels
 const SMALLEST_TARGET_CSS_PIXELS = 44;
 // 游戏对一次输入的回答需要几帧，与机器的快慢无关。处理器很忙的时候一帧可以长达几秒，
 // 所以等待的限度按游戏的帧计算。600 帧是每秒 60 帧时的十秒
@@ -341,15 +353,10 @@ async function checkLiftKeepsPause(page, { fingers }, heldFinger) {
   assert.equal(await sceneIsActive(page, 'pause'), true, 'a finger held into the pause leaves the round paused when it lifts');
 }
 
-const fillText = (text, values) => text.replace(/\{\{(\w+)\}\}/g, (match, name) => String(values[name]));
-
 // 玩家 index 此刻应该看到的教学：他还没有做到的第一项；全部做到或者出局之后没有文字，返回 null
 function expectedLesson(locale, input, playerCount, index, { isIn, learned }) {
   const lesson = LESSONS.find(({ id }) => !learned.includes(id));
-  if (!isIn || lesson === undefined) return null;
-  const texts = resources[locale].translation;
-  const controls = input === 'touch' ? LESSON_CONTROLS.touch : LESSON_CONTROLS.keys[playerCount][index];
-  return fillText(texts[lesson.textKey], { control: texts[controls[lesson.control]] });
+  return isIn && lesson !== undefined ? lessonWords(lesson, locale, input, playerCount, index) : null;
 }
 
 // 从现在起逐帧观察教学，直到这一局结束。window.lessonRecording 里每一项是一次变化之后的样子：
@@ -494,8 +501,8 @@ function assertLayout(layout, label, expectedTargetCount) {
   assert.equal(layout.targets.length, expectedTargetCount, `${label}: number of touch targets`);
   for (const text of layout.texts) {
     assert.ok(
-      text.fontCssPixels >= SMALLEST_TEXT_CSS_PIXELS,
-      `${label}: "${text.name}" is ${text.fontCssPixels.toFixed(1)} CSS px, below ${SMALLEST_TEXT_CSS_PIXELS}`,
+      text.fontCssPixels >= FLOORS.textCssPixels,
+      `${label}: "${text.name}" is ${text.fontCssPixels.toFixed(1)} CSS px, below ${FLOORS.textCssPixels}`,
     );
     assert.ok(insideWorld(text), `${label}: "${text.name}" reaches outside the world (${range(text)})`);
   }
@@ -1650,7 +1657,7 @@ try {
   await calmContext.close();
 
   // ---------- 手机横屏与 1280×800：每个画面的版面，三种语言与每个提供的 mode 各用一个页面，同时进行 ----------
-  const phone = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
+  const phone = await browser.newContext({ viewport: PHONE_VIEWPORT, hasTouch: true, isMobile: true });
   const desktopTouch = await browser.newContext({ viewport: { width: 1280, height: 800 }, hasTouch: true });
   const layoutRuns = [
     ...LOCALES.flatMap((locale) => OFFERED_MODES.map((mode) => [phone, '844x390', locale, mode])),
@@ -1895,7 +1902,7 @@ try {
     const portraitHint = await readTurnHint(turnPage);
     assert.equal(portraitHint.visible, true, `${locale}: the turn hint shows at 390x844`);
     assert.equal(portraitHint.text, resources[locale].translation.turnHint, `${locale}: the turn hint is in the page language`);
-    assert.ok(portraitHint.fontCssPixels >= SMALLEST_TEXT_CSS_PIXELS, `${locale}: the turn hint is ${portraitHint.fontCssPixels} CSS px`);
+    assert.ok(portraitHint.fontCssPixels >= FLOORS.textCssPixels, `${locale}: the turn hint is ${portraitHint.fontCssPixels} CSS px`);
     const secondsWhenTurned = (await readRound(turnPage)).secondsLeft;
     await turnPage.waitForTimeout(400);
     const secondsLater = (await readRound(turnPage)).secondsLeft;

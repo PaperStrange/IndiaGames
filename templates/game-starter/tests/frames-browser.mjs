@@ -7,8 +7,9 @@ import { chromium } from 'playwright';
 import { STEPS_PER_SECOND } from '../src/steps.js';
 import { readResult, readRound } from './game.mjs';
 import { openTitle, takeOverFrames, watch } from './page.mjs';
-import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, chooseMode, isSceneActive, playToEnd } from './play.mjs';
+import { assertBuildIsCurrent, builtFileUrl, CHECKED_KEYS, CHECKED_MODE, chooseMode, isSceneActive, playToEnd } from './play.mjs';
 
+assertBuildIsCurrent('dist');
 const startedAt = performance.now();
 // 第一个是比较的标准
 const SCREENS = [60, 15, 30, 75, 120];
