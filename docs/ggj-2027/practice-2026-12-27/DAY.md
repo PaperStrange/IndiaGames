@@ -30,6 +30,8 @@ Evidence class of everything here: automated demo QA, agents' texts and agent mo
 | The round for two of the second game by `gameplay-engineer`, with sounds, texts in three languages and three looks; beside it `DESIGN.md` (5.6 minutes) and the reading of the other forms | until 5:15 | 1:44 to 2:19 | 34.6, about 7 of them lost (the engineer's estimate) | `b88f4ba` |
 | The lead's full check and the clip | in the next row | 2:19 to 2:23 | 3.5 | Passed; title, sentence and theme absent from the list of texts |
 | **Gate 4, second build** | 5:15 | 2:23, message at 02:29:00 UTC | 5 until the answer | `message-gate-4-second.md`, `Played. Worth it: yes` |
+| The call to visitor 3 | after gate 4 | 2:29 | none | Clip and sentence ready; nobody stands in for the visitor, gate 1 reads "not tested" |
+| The look and the accepted words | after gate 4 | 2:28 to 2:32 | 3.7, the checks included | `2`, House lights, `544d7e2`; the list of the lead in `DESIGN.md`; no text holds the theme word or an accepted word in its three languages |
 
 ## The ten minutes before the "no"
 
@@ -55,6 +57,7 @@ The findings of the round on `53415d3`, reported by the agent and untried by the
 | 01:31:10 | 1:26 | 14% | 30% | the round for two, the repair of pitch 3 |
 | 01:38:13 | 1:32 | 18% | 31% | the change of lead, the full check |
 | 01:40:03 | 1:34 | 19% | 31% | the gate 4 message |
+| 02:30:57 | 2:25 | 26% | 32% | the second game, its design record, the reading of the other forms |
 
 The other weekly scope of the event read 14% at every reading. The readings hold the work of every other session.
 
@@ -72,6 +75,8 @@ What the owner would have been shown at 00:39:28 stands in `message-pitches.md` 
 |---|---|---|---|
 | `Pick 2, next 3` | 00:47:28 | Nothing: the pitch in first place had no named change to measure | The game of the day is "No Bread, Sorry". A designer repairs "Yours, I Think" while the first game is built |
 | `Gate 4: no` | 01:49:00 | The look direction for Slant, both looks read, the clip, the round by the `playtester` | "Yours, I Think" is built in a folder of its own on the same remote branch; the wave is left out |
+| `Played. Worth it: yes` for "Yours, I Think" | 02:34:00 | Both looks read (both pass), the clip, the round by the `playtester` | The day goes on with this game |
+| The look: `2`, House lights | 02:34 | Nothing | `GAME_LOOK_ID` is `house-lights` |
 
 ## The change of lead
 
