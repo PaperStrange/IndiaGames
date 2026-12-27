@@ -1,0 +1,4 @@
+rule {"roundSeconds":72,"rockSeconds":6,"walkSpeed":330,"shadowSpeed":400,"slapRange":105,"shoveSpeed":900,"shoveSeconds":0.3,"restSeconds":0.3,"missSlowSeconds":0.5,"missSlowFactor":0.4,"rockRadius":120,"startEggs":14,"lastRockEggs":3,"tieByLastRock":false,"guardSeconds":0,"swingSeconds":0.2,"windSeconds":0,"answerSeconds":0.3}
+longest run of the same first holder: middle round 8, 90% 12 | one player starts all 12: 180 | one player starts the first 4: 512 | fewer starts of the two, mean 2.5 | leader at 62 does not win 117 of 1000
+Act / Act: wins 48.5 loses 47.5 draws 4 | moment by 15 s 90.5%, 10.9 a round, first 5.5 s | idle mean 3.0 most 5.8 s | extra presses 0.0
+Act / Wait (answer): wins 91 loses 5.5 draws 3.5 | moment by 15 s 72.5%, 9.0 a round, first 11.5 s | idle mean 2.3 most 3.4 s | extra presses 0.0
