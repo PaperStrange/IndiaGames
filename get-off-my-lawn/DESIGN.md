@@ -158,7 +158,6 @@ The table holds: a call helps one player and costs the other, and the maker of a
 | Closings that change no cell | | 45% | 38.2% | 38.1% | 37.8% |
 | Middle gap, in cells | | 74 | 90 | 98 | 100 |
 | One colour gone before the end | | 3.5% | 4.6% | 4.8% | 7.2% |
-| Draws | | | 10 | 8 | 4 |
 
 Both limits hold in all three sets. With holes that close after 1.4 s, rules and bots of the build gave the same course as the model in 100 of 100 rounds.
 
@@ -179,6 +178,8 @@ Findings of the review (`review.md`) and of the cold play (`cold-play.md`) of 27
 - A steering key that is held before the round starts does nothing until it is pressed again (R-7).
 - The Japanese title calls the act やぶる and the lesson calls it 穴をあける; a fluent reader decides (R-8).
 - The result screen names Space alone; Enter starts the next round too (R-9, C-4).
+- "That lawn was yours already!" also shows when a later hole of the rival has taken the cells of the rival out of the hole: 14 of 1491 and 34 of 604 such lines in bot rounds (S-1).
+- The request to rip helps a player who stops at once in 36 of 38 walks and one who stops 0.4 s later in 12 of 38 (R-2).
 - The music stays at its level while a dangerous hole is open, and the cells of the next hole are not lit (third change of the look direction) (R-10).
 
 ## Look direction

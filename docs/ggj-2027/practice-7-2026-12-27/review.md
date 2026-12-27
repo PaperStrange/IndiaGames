@@ -61,3 +61,29 @@
 | Other dropped checks (lives, out of the round, total, score by touch) | Each belongs to a part that this game does not have | read it |
 
 Left for people: play by two, the ear on every sound, fluent reading, a real keyboard with keys of both players held, a tablet or phone. I ran no full check and opened no picture. The scripts of this review are in `.scratch/review-lawn/`.
+
+## Second reading
+
+27 December 2026, 16:31 to 16:36 UTC. Read: the difference from `31864f6` to `512dc58` in `get-off-my-lawn/`, with the four repairs. Tried on both builds made from `512dc58` in `.scratch/review-lawn/`, and on `src/rules.js` in Node. The 67 unit tests pass. I did not run the full check or the browser suites. `dist/` and `dist-session/` in the game folder still hold `31864f6`; the file for the pair has to come from the new build.
+
+**Verdict: ready for the play of the pair, once the full check passes on this commit.** Agent checks only; human play and release approval remain separate.
+
+| Finding | State | How it was tried |
+|---|---|---|
+| R-1 | Resolved | Standing at x 540 and pressing each 1.2 s or each 1.5 s for a whole round now wins the 9 cells, as one press does (149 to 131). In the session build 30 s of pressing where the request first appears (x 484) win 4 cells. 1000 bot rounds from seed 20000: N2 97.3%, E2 125, as the engineer reports |
+| R-2 | Resolved for a player who stops at once; a limit stays | The request appears in 20 of 20 walks at my ten heights, and of 400 random walkers none ends a round without a winning hole (45 before). While a player walks on it still passes in 0.02 to 0.48 s. At 19 heights for each player, a press 0.4 s after a stop wins in 36 of 38 walks when the player stops at once, in 26 when the stop comes 0.2 s after the request, and in 12 when it comes 0.4 s after. The player who misses now reads why |
+| R-3 | Resolved | One bot round on the new build: 69 plates, 41 meetings of a plate with the frame of a gardener, none drawn over one |
+| R-4 | Resolved | Read: `tests/browser.mjs` measures every plate against both gardeners over its whole life, asks for 0, and fails when no plate meets a gardener |
+| C-1, C-6 | Resolved, with one rare untrue case (S-1) | Real keys at 844 x 390 in three languages: "own" on the side of player 1 and "rim" on the side of player 2 at the same moment, each for the player who ripped |
+
+**S-1. "That lawn was yours already!" is not true in every case.** `src/rules.js`, `missReason`. When a later hole of the rival takes the rival cells out of the hole, only own cells are left to close, and the line then speaks of own lawn although the player ripped into the lawn of the other one. In 150 rounds of two random walkers this was 14 of 1491 such lines, and in 150 rounds of a walker against "Act" 34 of 604. When the rival takes every cell, no line comes. The line "More of YOUR colour around the hole!" was true wherever it showed: the edge was equal or belonged to the rival. Resolved when a hole that lost cells to the rival gets no line or its own line. It is rare and does not stop the pair; for the list in `DESIGN.md`.
+
+**S-2. One row of DESIGN.md is old.** "Measured on the build", row "Draws": 10, 8, 4 are the numbers from before the repairs. Seed 20000 now gives 6.
+
+What worked before and still works:
+
+- Start, pause in the stop after the end, result, restart by Space and the saved log ran in the new session build without a page error.
+- Holes of both players: the later one still owns the shared cells (read, and unit test). Seats: 300 bot rounds replayed with the seats swapped differ by 2.07 cells on average, with a standard error of 1.97, so no advantage is shown.
+- The last 1.8 seconds: a hole of second 73.20 closes and counts, one of 73.22 does not, as before.
+- Texts at 844 x 390 in House lights: the new lines have 16.2 to 17.3 CSS pixels and stay on the side of their player in all three languages.
+- R-5 to R-10 stand in `DESIGN.md` as open; R-5 still behaves as described.
