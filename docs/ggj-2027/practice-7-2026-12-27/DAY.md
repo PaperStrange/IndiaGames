@@ -149,7 +149,7 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 **Five lessons of the lead** (an agent's, beside "none given" of the owner):
 
 1. One chat carried the day from the draw to the package through two summaries. The first one took 58 seconds, the second none that could be noticed.
-2. The note of the day and the remote branch were enough for three fresh readers: none of the 22 places was left open. The next steps still held guesses.
+2. The note of the day and the files left one of the 22 places open for the first fresh reader and none for the second and the third. The next steps still held guesses.
 3. The full check decided the evening. It ran 12 times on the two games, the packaging included, and failed 7 times, and two of the failures lay in the check.
 4. The review and the cold play found in 13 minutes what the pitch step, the bots and two rounds had passed. They belong directly after the first playable of a game.
 5. A choice given to the owner carries both sides in the same message.

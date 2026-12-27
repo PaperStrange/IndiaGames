@@ -2,7 +2,7 @@
 
 ## Now
 
-Written by the lead (an agent) on 27 December 2026, 18:37 UTC, hour 8:32. The day started at 10:05 UTC, so hour h is 10:05 UTC plus h. The owner said yes to the second game, picked House lights, and the full check has passed on that look (`31864f6`).
+Written by the lead (an agent) on 27 December 2026, 18:36 UTC, hour 8:31. The day started at 10:05 UTC, so hour h is 10:05 UTC plus h. The owner said yes to the second game, picked House lights, and the full check has passed on that look (`31864f6`).
 
 1. **What the pair plays:** file 2, `31864f6`, House lights without the four repairs, by the word of the owner at 7:32. It passed the full check at 14:59 UTC, and a full round was played on it (`hour-7-round.md`). When it stops twice, file 1, `a7b513f`, follows, then file 3.
 2. **Last full check that passed:** `a7b513f`, 17:32 UTC, 810 seconds, and again inside the packaging at 18:31. Before it `31864f6` (14:59) and `acd25c0` (13:27).
@@ -26,7 +26,7 @@ Written by the lead (an agent) on 27 December 2026, 18:37 UTC, hour 8:32. The da
 9. **Next:** the day is over. The restart record below names what is left. Next finding: F-33.
 10. **Outside git:** see "Outside git" in the restart record.
 
-## Restart record, 27 December 2026, 18:37 UTC, written by an agent
+## Restart record, 27 December 2026, 18:36 UTC, written by an agent
 
 - **Open the next session on** `checkpoint/practice-run-get-off-my-lawn-2026-12-27`. Everything is pushed except what "Outside git" lists. Findings: `docs/ggj-2027/practice-7-2026-12-27/FINDINGS.md`, next number F-33.
 - **Builds by commit:** the package `a7b513f17c4f04369046be5cf5fb783178faaa91`; the file that the practice pair played `31864f6061f43bcfef3364ec87a7c68019ecd9d7`; the build of the yes at gate 4 `acd25c058b9cf94349a83d4c8f7a32a5ea0182a5`. Commits after `a7b513f` change records alone.
