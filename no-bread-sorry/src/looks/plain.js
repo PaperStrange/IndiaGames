@@ -1,5 +1,5 @@
-// 样例游戏的 look：深色背景上的几何图形。写法的说明在 src/look.js。
-// 两个玩家的轮廓不同（圆形与尖端朝上的三角形），也与 mote 的菱形、shade 的方块不同，识别角色不依赖颜色。
+// Plain：深色背景上的几何图形。写法的说明在 src/look.js。
+// 两个玩家的轮廓不同（圆形与尖端朝上的三角形），识别玩家不依赖颜色。
 const SIZE = 36;
 const CENTRE = SIZE / 2;
 
@@ -55,7 +55,7 @@ export const plain = {
     green: '#8ac926',
     paleGreen: '#e3f9b8',
     blue: '#7bdff2',
-    violet: '#9b5de5',
+    orange: '#f4a259',
     red: '#ef476f',
     black: '#000000',
   },
@@ -63,13 +63,15 @@ export const plain = {
   roles: {
     ground: 'night',
     edge: 'night',
-    mote: 'blue',
-    shade: 'violet',
-    shadeEye: 'night',
+    bread: 'orange',
+    bird: 'blue',
+    birdEye: 'night',
+    hat: 'grey',
+    belief: 'blue',
+    lamp: 'red',
     spark: 'paleYellow',
-    heart: 'red',
     control: 'cream',
-    flash: 'red',
+    flash: 'cream',
   },
 
   texts: {
@@ -84,8 +86,8 @@ export const plain = {
 
   figure: { width: SIZE, height: SIZE, centre: { x: CENTRE, y: CENTRE } },
 
-  // normal 平时；cooling 是 dash 还不能用的时候，里面是背景的颜色，只留下描边；
-  // dash 在玩家要求减少动态效果时代替放大：尺寸不变，核心更大，外面多一圈描边
+  // normal 平时；cooling 是还不能吹哨的时候，里面是背景的颜色，只留下描边；
+  // whistle 是吹哨的时候：尺寸不变，核心更大，外面多一圈描边
   players: [
     {
       normal(context, inks) {
@@ -96,7 +98,7 @@ export const plain = {
         fillCircle(context, inks.night, CENTRE);
         strokeCircle(context, inks.yellow, 4);
       },
-      dash(context, inks) {
+      whistle(context, inks) {
         fillCircle(context, inks.yellow, CENTRE);
         fillCircle(context, inks.paleYellow, CENTRE * 0.75);
         strokeCircle(context, inks.cream, 3);
@@ -111,7 +113,7 @@ export const plain = {
         fillTriangle(context, inks.night, 0);
         strokeTriangle(context, inks.green, 4, 3);
       },
-      dash(context, inks) {
+      whistle(context, inks) {
         fillTriangle(context, inks.green, 0);
         fillTriangle(context, inks.paleGreen, 6);
         strokeTriangle(context, inks.cream, 3, 1.5);

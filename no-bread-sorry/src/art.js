@@ -1,6 +1,5 @@
 import { t } from './i18n.js';
 import { chooseLook } from './look.js';
-import { TUNING } from './tuning.js';
 
 // 画面的全部颜色、文字与图形。颜色、文字的样子、玩家的图形与背景来自一个 look（见 src/look.js），其余图形在这里绘制。
 // 图形在启动时绘制成 texture，项目里没有图片文件。
@@ -16,20 +15,23 @@ export const PALETTE = Object.fromEntries(Object.entries(look.roles).map(([role,
 // 游戏以外的页面使用的颜色：canvas 四周的底色，与竖着拿设备时的提示文字
 export const PAGE_COLORS = { ground: look.inks[look.roles.ground], words: look.inks[look.texts.gain.ink] };
 
-// 每个玩家的 texture，按玩家编号排列：可以 dash 时的样子、dash 还不能用时的样子，以及减少动态效果时 dash 的样子
+// 每个玩家的 texture，按玩家编号排列：平时的样子、还不能吹哨时的样子，以及吹哨时的样子
 export const PLAYER_LOOKS = [
-  { normal: 'player', cooling: 'player-cooling', dash: 'player-dash' },
-  { normal: 'player-two', cooling: 'player-two-cooling', dash: 'player-two-dash' },
+  { normal: 'player', cooling: 'player-cooling', whistle: 'player-whistle' },
+  { normal: 'player-two', cooling: 'player-two-cooling', whistle: 'player-two-whistle' },
 ];
 
-// 玩家图形的尺寸，以及碰撞用的圆的圆心在图形里的位置
+// 玩家图形的尺寸
 export const PLAYER_FIGURE = look.figure;
+
+// 场地上其余图形的尺寸，单位是 world 像素：帽子的宽与高，一块面包与一个 belief 标记的宽
+export const FIELD_SIZES = { hat: { width: 116, height: 32 }, bread: 44, belief: 18 };
 
 // 文字、触摸目标的尺寸下限，以及玩家标记的高度，单位是 world 像素。
 // 在 844×390 的横屏手机上 canvas 缩放到 0.54 倍：smallestText 显示为 15 CSS 像素，touchTarget 显示为 47 CSS 像素。
 export const SIZES = { smallestText: 28, touchTarget: 88, playerMark: 36 };
 
-// mote、shade、refused 与 burst 四周描边的宽度，单位是 world 像素，颜色是 role edge
+// 场地上每个图形四周描边的宽度，单位是 world 像素，颜色是 role edge
 const EDGE_WIDTH = 4;
 
 const FONT_FAMILY = "system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif";
@@ -97,42 +99,147 @@ function createPlayerTextures(scene) {
   });
 }
 
+// 画两层：先是描边，每个形状向外扩大 EDGE_WIDTH，颜色是 role edge；再是图形自己。
+// drawLayer(growth) 画出全部形状，growth 是这一层扩大的宽度
+function fillWithEdge(graphics, color, drawLayer) {
+  graphics.fillStyle(PALETTE.edge);
+  drawLayer(EDGE_WIDTH);
+  graphics.fillStyle(color);
+  drawLayer(0);
+}
+
+// 鸟的四种样子，都面向右边，画面中央是鸟的身体：
+//   bird           站着，听得见哨声
+//   bird-flying    张开翅膀
+//   bird-pecking   低头吃，听不见哨声
+//   bird-refusing  站着，头上有一个叉号
+const BIRD_SIZE = 48;
+function createBirdTextures(graphics) {
+  const centre = BIRD_SIZE / 2;
+  const drawBody = (growth) => {
+    graphics.fillEllipse(centre - 2, centre + 4, 22 + growth * 2, 15 + growth * 2);
+    graphics.fillTriangle(centre - 8, centre + 6 + growth, centre - 8, centre - growth, centre - 17 - growth, centre - 3 - growth);
+  };
+  const drawHead = (x, y) => (growth) => graphics.fillCircle(centre + x, centre + y, 6.5 + growth);
+  // 嘴的颜色与描边相同的地方看不出来，所以它与身体同色，从描边的外面伸出来
+  const drawRaisedBeak = (growth) => graphics.fillTriangle(centre + 11, centre - 9 - growth, centre + 11, centre - 1 + growth, centre + 20 + growth, centre - 4);
+  const drawLoweredBeak = (growth) => graphics.fillTriangle(centre + 7 - growth, centre + 10, centre + 15 + growth, centre + 10, centre + 13, centre + 20 + growth);
+  const drawWing = (growth) => graphics.fillTriangle(centre - 9 - growth, centre + 1, centre + 6 + growth, centre + 1, centre - 7, centre - 19 - growth);
+
+  const drawBird = (parts, eye) => {
+    fillWithEdge(graphics, PALETTE.bird, (growth) => parts.forEach((draw) => draw(growth)));
+    graphics.fillStyle(PALETTE.birdEye).fillCircle(centre + eye.x, centre + eye.y, 2);
+  };
+  const finish = (key) => {
+    graphics.generateTexture(key, BIRD_SIZE, BIRD_SIZE);
+    graphics.clear();
+  };
+  const raisedParts = [drawBody, drawHead(8, -4), drawRaisedBeak];
+  const raisedEye = { x: 9, y: -5 };
+  drawBird(raisedParts, raisedEye);
+  finish('bird');
+  drawBird([...raisedParts, drawWing], raisedEye);
+  finish('bird-flying');
+  drawBird([drawBody, drawHead(10, 6), drawLoweredBeak], { x: 11, y: 5 });
+  finish('bird-pecking');
+
+  drawBird(raisedParts, raisedEye);
+  const drawCross = (color, growth) => {
+    graphics.lineStyle(4 + growth * 2, color);
+    const reach = 5 + growth / 2;
+    const [x, y] = [centre - 10, 11];
+    graphics.lineBetween(x - reach, y - reach, x + reach, y + reach).lineBetween(x + reach, y - reach, x - reach, y + reach);
+  };
+  drawCross(PALETTE.edge, 3);
+  drawCross(PALETTE.control, 0);
+  finish('bird-refusing');
+}
+
+// 帽子是一条宽的帽檐与它上面的帽身，鸟站在帽身的上面
+function createHatTexture(graphics) {
+  const { width, height } = FIELD_SIZES.hat;
+  fillWithEdge(graphics, PALETTE.hat, (growth) => {
+    graphics.fillRoundedRect(24 - growth, EDGE_WIDTH - growth, width - 48 + growth * 2, height - 12 + growth, 6);
+    graphics.fillRoundedRect(EDGE_WIDTH - growth, height - 14 - growth, width - EDGE_WIDTH * 2 + growth * 2, 10 + growth * 2, 5);
+  });
+  graphics.generateTexture('hat', width, height);
+  graphics.clear();
+}
+
+// 一条面包，上面有三道切口
+function createBreadTexture(graphics) {
+  const width = FIELD_SIZES.bread;
+  const height = 30;
+  fillWithEdge(graphics, PALETTE.bread, (growth) => {
+    graphics.fillRoundedRect(EDGE_WIDTH - growth, EDGE_WIDTH - growth, width - EDGE_WIDTH * 2 + growth * 2, height - EDGE_WIDTH * 2 + growth * 2, 10);
+  });
+  graphics.lineStyle(3, PALETTE.edge);
+  for (const x of [13, 21, 29]) graphics.lineBetween(x + 2, 8, x - 2, 16);
+  graphics.generateTexture('bread', width, height);
+  graphics.clear();
+}
+
+// belief 标记：亮着的是一个填满的圆，熄灭的是一个圆环
+function createBeliefTextures(graphics) {
+  const centre = FIELD_SIZES.belief / 2;
+  const edgeWidth = 2;
+  graphics.fillStyle(PALETTE.edge).fillCircle(centre, centre, centre);
+  graphics.fillStyle(PALETTE.belief).fillCircle(centre, centre, centre - edgeWidth);
+  graphics.generateTexture('belief', centre * 2, centre * 2);
+  graphics.fillStyle(PALETTE.edge).fillCircle(centre, centre, centre - edgeWidth - 2);
+  graphics.generateTexture('belief-out', centre * 2, centre * 2);
+  graphics.clear();
+}
+
+// 相机，它的灯在右上角：熄灭的灯是一个圆环，亮着的灯填满，四周有光线。
+// photo-frame 是围住得到照片的玩家的四个角
+function createCameraTextures(graphics) {
+  const drawCamera = () => {
+    graphics.fillStyle(PALETTE.control).fillRoundedRect(2, 18, 48, 34, 6).fillRect(10, 11, 16, 8);
+    graphics.fillStyle(PALETTE.ground).fillCircle(26, 35, 12);
+    graphics.fillStyle(PALETTE.control).fillCircle(26, 35, 6);
+  };
+  const lamp = { x: 58, y: 14 };
+  drawCamera();
+  graphics.lineStyle(3, PALETTE.control).strokeCircle(lamp.x, lamp.y, 7);
+  graphics.generateTexture('camera', 72, 56);
+  graphics.clear();
+
+  drawCamera();
+  graphics.fillStyle(PALETTE.lamp).fillCircle(lamp.x, lamp.y, 9);
+  graphics.lineStyle(3, PALETTE.lamp);
+  graphics.lineBetween(lamp.x + 9, lamp.y - 9, lamp.x + 13, lamp.y - 13).lineBetween(lamp.x + 9, lamp.y + 9, lamp.x + 13, lamp.y + 13);
+  graphics.lineBetween(lamp.x - 9, lamp.y - 9, lamp.x - 13, lamp.y - 13);
+  graphics.generateTexture('camera-lit', 72, 56);
+  graphics.clear();
+
+  const size = 150;
+  const drawCorners = (color, growth) => {
+    graphics.fillStyle(color);
+    const length = 34 + growth * 2;
+    const thickness = 6 + growth * 2;
+    const far = size - EDGE_WIDTH + growth;
+    const near = EDGE_WIDTH - growth;
+    for (const x of [near, far - length]) for (const y of [near, far - thickness]) graphics.fillRect(x, y, length, thickness);
+    for (const x of [near, far - thickness]) for (const y of [near, far - length]) graphics.fillRect(x, y, thickness, length);
+  };
+  drawCorners(PALETTE.edge, EDGE_WIDTH);
+  drawCorners(PALETTE.lamp, 0);
+  graphics.generateTexture('photo-frame', size, size);
+  graphics.clear();
+}
+
 export function createTextures(scene) {
   createPlayerTextures(scene);
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
-
-  // 菱形的边是斜的：边向外移动 EDGE_WIDTH 时，顶点向外移动它的 √2 倍
-  const moteRadius = TUNING.mote.radius;
-  const moteEdgeRadius = moteRadius + EDGE_WIDTH * Math.SQRT2;
-  const moteCentre = Math.ceil(moteEdgeRadius);
-  const fillDiamond = (color, radius) => {
-    graphics.fillStyle(color);
-    for (const tip of [-radius, radius]) {
-      graphics.fillTriangle(moteCentre, moteCentre + tip, moteCentre + radius, moteCentre, moteCentre - radius, moteCentre);
-    }
-  };
-  fillDiamond(PALETTE.edge, moteEdgeRadius);
-  fillDiamond(PALETTE.mote, moteRadius);
-  graphics.generateTexture('mote', moteCentre * 2, moteCentre * 2);
-  graphics.clear();
-
-  const shadeRadius = TUNING.shade.radius;
-  const shadeCornerRadius = 6;
-  const shadeSize = (shadeRadius + EDGE_WIDTH) * 2;
-  graphics.fillStyle(PALETTE.edge).fillRoundedRect(0, 0, shadeSize, shadeSize, shadeCornerRadius + EDGE_WIDTH);
-  graphics.fillStyle(PALETTE.shade).fillRoundedRect(EDGE_WIDTH, EDGE_WIDTH, shadeRadius * 2, shadeRadius * 2, shadeCornerRadius);
-  graphics.fillStyle(PALETTE.shadeEye);
-  for (const eyeX of [shadeRadius * 0.6, shadeRadius * 1.4]) graphics.fillCircle(EDGE_WIDTH + eyeX, EDGE_WIDTH + shadeRadius * 0.8, 3.5);
-  graphics.generateTexture('shade', shadeSize, shadeSize);
-  graphics.clear();
+  createBirdTextures(graphics);
+  createHatTexture(graphics);
+  createBreadTexture(graphics);
+  createBeliefTextures(graphics);
+  createCameraTextures(graphics);
 
   graphics.fillStyle(PALETTE.spark).fillCircle(4, 4, 4);
   graphics.generateTexture('spark', 8, 8);
-  graphics.clear();
-
-  graphics.fillStyle(PALETTE.heart);
-  graphics.fillCircle(8, 9, 8).fillCircle(22, 9, 8).fillTriangle(0, 12, 30, 12, 15, 30);
-  graphics.generateTexture('heart', 30, 30);
   graphics.clear();
 
   // 结算画面停留时间里的圆点：还没有亮的是一个圆环，亮起的是一个填满的圆
@@ -161,7 +268,7 @@ export function createTextures(scene) {
   graphics.generateTexture('sound-off', 48, 48);
   graphics.clear();
 
-  // 'refused' 显示在玩家身上，表示这次 dash 被拒绝：一个圆环，里面一条横线
+  // 'refused' 显示在玩家身上，表示这次按下没有作用；显示在相机上，表示没有人得到照片：一个圆环，里面一条横线
   // growth 是这一层向外扩大的宽度：描边一层是 EDGE_WIDTH，图形自己是 0
   const refusedCentre = 30 + EDGE_WIDTH;
   const drawRefused = (color, growth) => {

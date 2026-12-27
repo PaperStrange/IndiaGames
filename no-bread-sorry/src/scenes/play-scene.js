@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { addGround, addPlayerMark, addText, PLAYER_FIGURE, PLAYER_LOOKS, SIZES } from '../art.js';
+import { addGround, addPlayerMark, addText, FIELD_SIZES, fitWidth, PLAYER_FIGURE, PLAYER_LOOKS, SIZES } from '../art.js';
 import {
   addMuteControl,
   addVolumeKeys,
@@ -17,37 +17,35 @@ import { t } from '../i18n.js';
 import { addLessons } from '../lessons.js';
 import { MODE_GOAL_KEYS } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
-import {
-  advanceRound,
-  canDash,
-  chasedPlayerIndex,
-  comboMultiplier,
-  createRoundState,
-  isDashRefused,
-  isIn,
-  isTap,
-  pickupMote,
-  roundEndReason,
-  roundResult,
-  shadeSpeed,
-  startDash,
-  touchShade,
-} from '../rules.js';
+import { canHear, canWhistle, createRoundState, isLampOn, isLanded, isRefusing, isTap, isWhistling, roundEndReason, roundResult, stepRound } from '../rules.js';
 import { TUNING } from '../tuning.js';
 
 const HUD_DEPTH = 10;
-// 每个玩家出现的位置，以 world 宽度的比例给出；按 mode 的玩家人数选择
-const START_X_FRACTIONS = { 1: [0.5], 2: [0.3, 0.7] };
-// 两个玩家时，每个玩家那一组 HUD 的左边缘（world 像素）。玩家 2 的一组结束在静音控件的左边
-const DUO_HUD_LEFT_X = [24, 836];
-const OUT_HUD_ALPHA = 0.35;
+// 每个玩家那一组 HUD 的左边缘（world 像素）
+const HUD_LEFT_X = [24, 836];
+const CAMERA_PLACE = { x: 556, y: 40 };
+const CLOCK_LEFT_X = 604;
+const GOAL_LINE_Y = 78;
+const GOAL_LINE_WIDTH = 800;
 
-// 碰撞用的圆在图形的中央，图形四周的描边不参加碰撞
-const centreCircle = (image, radius) => image.body.setCircle(radius, image.width / 2 - radius, image.height / 2 - radius);
+// 鸟在帽子上的位置：每一排 ROW_LENGTH 只，相邻两只的距离是 COLUMN_GAP，相邻两排的距离是 ROW_GAP（world 像素）
+const ROW_LENGTH = 6;
+const COLUMN_GAP = 19;
+const ROW_GAP = 18;
+// 帽子的中心不高于这个 y，两排鸟因此留在画面里
+const HIGHEST_HAT_Y = 52;
+const BELIEF_GAP = 22;
+const SCREEN_MARGIN = 14;
+// 飞行的路线比直线高出的最大距离
+const FLIGHT_RISE = 90;
+// 一局开始时鸟站在这些格子里，每只在自己的格子里随机移动一点
+const SQUARE = { left: 190, top: 210, columns: 6, columnWidth: 180, rowHeight: 300, spread: 50 };
 
-// 样例游戏：收集 mote，用 dash 撞碎 shade，坚持到时间结束。
-// 换成新游戏时，替换这个文件里的规则；输入、HUD、结算的写法可以沿用。
-// 每一件事的声音与画面写在 src/events.js 里，这里用 happen 说明发生了什么。
+const HALF_FIGURE_WIDTH = PLAYER_FIGURE.width / 2;
+const HALF_FIGURE_HEIGHT = PLAYER_FIGURE.height / 2;
+
+// 两个玩家争夺广场上的鸟。规则在 rules.js，这个 scene 读取输入、每一步调用一次 stepRound，再把新的 round 画出来。
+// 每一件事的声音与画面写在 src/events.js 里，这里用 happen 说明发生了什么
 export class PlayScene extends Phaser.Scene {
   constructor() {
     super('play');
@@ -56,60 +54,61 @@ export class PlayScene extends Phaser.Scene {
   // data 来自标题画面或结算画面：mode 是 MODE_PLAYER_COUNTS 里的 id，
   // inputs[index] 是玩家 index 按下开始时使用的输入方式，见 controls.js 的 controlLabelKeys
   create(data) {
-    const { width, height } = TUNING.view;
+    const { width } = TUNING.view;
     this.inputs = data.inputs;
 
-    // 一局的全部可变状态，形状见 rules.js 的 createRoundState。scene 每次 start 都会重新执行 create，状态随之重建。
-    // 规则函数返回新的 round，scene 每次都把 this.state 换成新的 round
-    this.state = createRoundState(data.mode, TUNING);
-    const playerCount = this.state.players.length;
-    this.facings = this.state.players.map(() => new Phaser.Math.Vector2(1, 0));
+    // 一局的全部可变状态，形状见 rules.js 的 createRoundState。scene 每次 start 都会重新执行 create，状态随之重建
+    this.state = createRoundState(data.mode, () => Phaser.Math.RND.frac(), TUNING);
     // steerPointers[index] 是正在为玩家 index 转向的 pointer
     this.steerPointers = this.state.players.map(() => null);
+    // whistlePresses[index] 表示玩家 index 按下了动作键，下一步的规则处理它
+    this.whistlePresses = this.state.players.map(() => false);
     this.reducedMotion = prefersReducedMotion();
     this.updateGround = addGround(this, 'play');
     // 音量的那一行与目标在场地上的图形之前创建，图形从它们的上面经过。目标在整局里都写在时钟的下面
     addVolumeKeys(this);
-    addText(this, width / 2, 66, t(MODE_GOAL_KEYS[data.mode]), SIZES.smallestText).setOrigin(0.5, 0);
+    const goalText = addText(this, width / 2, GOAL_LINE_Y, t(MODE_GOAL_KEYS[data.mode]), SIZES.smallestText).setOrigin(0.5, 0);
+    fitWidth(goalText, SIZES.smallestText, GOAL_LINE_WIDTH);
 
-    // sprite 的 x 与 y 是碰撞用的圆的圆心，图形可以比这个圆大
-    const { width: figureWidth, height: figureHeight, centre } = PLAYER_FIGURE;
-    const radius = TUNING.player.radius;
-    this.playerSprites = START_X_FRACTIONS[playerCount].map((fraction, index) => {
-      const sprite = this.physics.add.image(width * fraction, height / 2, PLAYER_LOOKS[index].normal);
-      sprite.setOrigin(centre.x / figureWidth, centre.y / figureHeight);
-      sprite.body.setCircle(radius, centre.x - radius, centre.y - radius);
-      sprite.body.setMaxSpeed(TUNING.player.maxSpeed);
-      sprite.setCollideWorldBounds(true).setDamping(true).setDrag(TUNING.player.damping);
-      return sprite;
-    });
-
-    this.motes = this.physics.add.group();
-    this.shades = this.physics.add.group();
-    for (let index = 0; index < TUNING.mote.count; index += 1) this.spawnMote();
-    this.playerSprites.forEach((sprite, index) => {
-      this.physics.add.overlap(sprite, this.motes, (player, mote) => this.collectMote(index, mote));
-      this.physics.add.overlap(sprite, this.shades, (player, shade) => this.touchShade(index, shade));
-    });
-
+    this.createField();
     this.sparks = addSparks(this);
-
-    // refusalMarks[index] 在玩家 index 的 dash 被拒绝时显示片刻
+    // refusalMarks[index] 在玩家 index 的动作键没有作用时显示片刻；photoFrame 围住得到照片的玩家；emptyMark 盖住相机，表示没有人得到照片
     this.refusalMarks = this.playerSprites.map((sprite) => this.add.image(sprite.x, sprite.y, 'refused').setVisible(false));
-
-    this.createHud(width);
+    this.photoFrame = this.add.image(0, 0, 'photo-frame').setVisible(false);
+    this.createHud();
     this.lessons = addLessons(this, controlLabelKeys(this.inputs));
     this.createInput();
+    this.showRound();
   }
 
-  createHud(width) {
-    this.timeText = addText(this, width / 2, 12, '', 30).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
-    // playerHuds[index] 是玩家 index 的分数、combo 与生命值；hearts[index] 是同一组生命值图标
-    this.playerHuds =
-      this.state.players.length === 1
-        ? [this.createSoloHud()]
-        : DUO_HUD_LEFT_X.map((left, index) => this.createDuoHud(index, left));
-    this.hearts = this.playerHuds.map((hud) => hud.hearts);
+  createField() {
+    const { left, top, columns, columnWidth, rowHeight, spread } = SQUARE;
+    const { players, birds } = this.state;
+    const jitter = () => Phaser.Math.RND.between(-spread, spread);
+    this.breadImage = this.add.image(0, 0, 'bread');
+    this.hats = players.map(() => this.add.image(0, 0, 'hat'));
+    this.playerSprites = players.map(({ x, y }, index) => this.add.image(x, y, PLAYER_LOOKS[index].normal));
+    this.pocketBreads = players.map(() => this.add.image(0, 0, 'bread'));
+    // beliefMarks[index][step] 亮着，表示玩家 index 的 belief 大于 step
+    this.beliefMarks = players.map(() => Array.from({ length: TUNING.belief.full }, () => this.add.image(0, 0, 'belief')));
+    // flightStarts[position] 是编号 position 的鸟最近一次起飞的地方，还没有飞过的鸟站在那里
+    this.flightStarts = birds.map((bird, position) => ({
+      x: left + (position % columns) * columnWidth + jitter(),
+      y: top + Math.floor(position / columns) * rowHeight + jitter(),
+    }));
+    this.birdImages = this.flightStarts.map(({ x, y }) => this.add.image(x, y, 'bird'));
+  }
+
+  createHud() {
+    // 相机在上边缘的中央，时钟在它的右边
+    this.cameraImage = this.add.image(CAMERA_PLACE.x, CAMERA_PLACE.y, 'camera').setDepth(HUD_DEPTH);
+    this.emptyMark = this.add.image(CAMERA_PLACE.x, CAMERA_PLACE.y, 'refused').setDepth(HUD_DEPTH).setVisible(false);
+    this.timeText = addText(this, CLOCK_LEFT_X, 12, '', 30).setDepth(HUD_DEPTH);
+    // 每个玩家的标记与照片的数量在自己那一侧
+    this.photoTexts = HUD_LEFT_X.map((left, index) => {
+      addPlayerMark(this, left + 20, 36, index).setDepth(HUD_DEPTH);
+      return addText(this, left + 52, 12, '', 30).setDepth(HUD_DEPTH);
+    });
 
     // 触屏设备没有 P 键与 M 键，用这两个控件暂停与静音
     const { x, y } = CONTROL_POSITIONS.pause;
@@ -118,40 +117,9 @@ export class PlayScene extends Phaser.Scene {
     this.muteControl = addMuteControl(this).setDepth(HUD_DEPTH);
   }
 
-  // 一个玩家：分数与 combo 在左上角，生命值排列在静音控件的左边
-  createSoloHud() {
-    const scoreText = addText(this, 24, 12, '', 30).setDepth(HUD_DEPTH);
-    const comboText = addText(this, 24, 70, '', SIZES.smallestText, 'gain').setDepth(HUD_DEPTH);
-    const firstHeartX = CONTROL_POSITIONS.mute.x - SIZES.touchTarget / 2 - 32;
-    const hearts = [];
-    for (let index = 0; index < TUNING.player.lives; index += 1) {
-      hearts.push(this.add.image(firstHeartX - index * 38, 36, 'heart').setDepth(HUD_DEPTH));
-    }
-    return { scoreText, comboText, hearts, parts: [scoreText, comboText] };
-  }
-
-  // 两个玩家：每个玩家的标记、分数、生命值与 combo 在自己那一侧，left 是这一组的左边缘
-  createDuoHud(index, left) {
-    const mark = addPlayerMark(this, left + 20, 36, index).setDepth(HUD_DEPTH);
-    const scoreText = addText(this, left + 52, 12, '', 30).setDepth(HUD_DEPTH);
-    const hearts = [];
-    for (let life = 0; life < TUNING.player.lives; life += 1) {
-      hearts.push(this.add.image(left + 20 + life * 38, 84, 'heart').setDepth(HUD_DEPTH));
-    }
-    const comboText = addText(this, left + 4, 104, '', SIZES.smallestText, 'gain').setDepth(HUD_DEPTH);
-    return { scoreText, comboText, hearts, parts: [mark, scoreText, comboText] };
-  }
-
-  // 一个玩家时方向键与 W A S D 都操作这个玩家；两个玩家时每个玩家用 DUO_KEYS 里自己的一组键
   createInput() {
-    this.cursors = this.input.keyboard.createCursorKeys();
-    this.keys = this.input.keyboard.addKeys('W,A,S,D');
-    if (this.state.players.length === 1) {
-      onKeyPress(this, 'SPACE', () => this.dash(0));
-    } else {
-      this.heldCodes = trackHeldCodes(this);
-      DUO_KEYS.forEach((keys, index) => onCodePress(this, keys.dash, () => this.dash(index)));
-    }
+    this.heldCodes = trackHeldCodes(this);
+    DUO_KEYS.forEach((keys, index) => onCodePress(this, keys.whistle, () => this.pressWhistle(index)));
     onKeyPress(this, 'P', () => this.pauseRound());
     this.input.on('pointerdown', (pointer, currentlyOver) => this.onPointerDown(pointer, currentlyOver));
     this.input.on('pointerup', (pointer) => this.onPointerUp(pointer));
@@ -160,209 +128,178 @@ export class PlayScene extends Phaser.Scene {
     const releaseFingers = () => this.steerPointers.fill(null);
     this.events.on(Phaser.Scenes.Events.PAUSE, releaseFingers);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off(Phaser.Scenes.Events.PAUSE, releaseFingers));
-    // gamepad 的 0 号按钮是 A（Xbox）或 ×（PlayStation）
+    // gamepad 的 0 号按钮是 A（Xbox）或 ×（PlayStation）。0 号 gamepad 属于玩家 1，1 号属于玩家 2
     this.input.gamepad.on('down', (pad, button) => {
-      // 两个玩家时 0 号 gamepad 属于玩家 1，1 号属于玩家 2
-      const index = this.state.players.length === 1 ? 0 : pad.index;
-      if (button.index === 0 && index < this.state.players.length) this.dash(index);
+      if (button.index === 0 && pad.index < this.state.players.length) this.pressWhistle(pad.index);
     });
   }
 
-  // 一个玩家时整个画面属于这个玩家；两个玩家时，在画面左半边按下的 pointer 属于玩家 1，右半边的属于玩家 2。
-  // 每个玩家第一个按下的 pointer 负责转向；它按住期间，同一个玩家的其他 pointer 按下就是 dash
+  pressWhistle(index) {
+    this.whistlePresses[index] = true;
+  }
+
+  // 在画面左半边按下的 pointer 属于玩家 1，右半边的属于玩家 2。
+  // 每个玩家第一个按下的 pointer 负责转向；它按住期间，同一个玩家的其他 pointer 按下就是吹哨
   onPointerDown(pointer, currentlyOver) {
     if (currentlyOver.length > 0) return;
-    const index = this.state.players.length === 1 ? 0 : sideOfPointer(pointer);
+    const index = sideOfPointer(pointer);
     const steerPointer = this.steerPointers[index];
     if (steerPointer && steerPointer.isDown && pointer !== steerPointer) {
-      this.dash(index);
+      this.pressWhistle(index);
       return;
     }
     this.steerPointers[index] = pointer;
   }
 
-  // 转向的 pointer 如果只是一次 tap，就朝向 tap 的位置 dash
+  // 转向的 pointer 如果只是一次 tap，就是吹哨
   onPointerUp(pointer) {
     const index = this.steerPointers.indexOf(pointer);
     if (index === -1) return;
     this.steerPointers[index] = null;
-    if (!isTap(pointer.getDuration(), pointer.getDistance(), TUNING)) return;
-    const sprite = this.playerSprites[index];
-    const toPointer = new Phaser.Math.Vector2(pointer.worldX - sprite.x, pointer.worldY - sprite.y);
-    this.dash(index, toPointer.lengthSq() > 0 ? toPointer.normalize() : this.facings[index]);
+    if (isTap(pointer.getDuration(), pointer.getDistance(), TUNING)) this.pressWhistle(index);
   }
 
   // 把玩家 index 的键盘、gamepad 摇杆、转向 pointer 合成一个长度不超过 1 的移动向量
   readMove(index) {
-    const move = this.state.players.length === 1 ? this.readSoloKeys() : this.readDuoKeys(index);
+    const keys = DUO_KEYS[index];
+    const held = (code) => (this.heldCodes.has(code) ? 1 : 0);
+    const move = new Phaser.Math.Vector2(held(keys.right) - held(keys.left), held(keys.down) - held(keys.up));
     const pad = this.input.gamepad.getPad(index);
     if (pad && pad.leftStick.length() > TUNING.input.stickDeadZone) move.add(pad.leftStick);
     const steerPointer = this.steerPointers[index];
     if (steerPointer && steerPointer.isDown) {
-      const sprite = this.playerSprites[index];
-      const toPointer = new Phaser.Math.Vector2(steerPointer.worldX - sprite.x, steerPointer.worldY - sprite.y);
+      const { x, y } = this.state.players[index];
+      const toPointer = new Phaser.Math.Vector2(steerPointer.worldX - x, steerPointer.worldY - y);
       if (toPointer.length() > TUNING.input.steerDeadZone) move.add(toPointer.normalize());
     }
     return move.limit(1);
   }
 
-  readSoloKeys() {
-    const { cursors, keys } = this;
-    return new Phaser.Math.Vector2(
-      (cursors.right.isDown || keys.D.isDown ? 1 : 0) - (cursors.left.isDown || keys.A.isDown ? 1 : 0),
-      (cursors.down.isDown || keys.S.isDown ? 1 : 0) - (cursors.up.isDown || keys.W.isDown ? 1 : 0),
-    );
-  }
-
-  readDuoKeys(index) {
-    const keys = DUO_KEYS[index];
-    const held = (code) => (this.heldCodes.has(code) ? 1 : 0);
-    return new Phaser.Math.Vector2(held(keys.right) - held(keys.left), held(keys.down) - held(keys.up));
-  }
-
   update(time, delta) {
     if (this.state.finished) return;
-
+    const inputs = this.whistlePresses.map((whistles, index) => ({ move: this.readMove(index), whistles }));
+    this.whistlePresses.fill(false);
     const before = this.state;
-    const step = advanceRound(before, delta / 1000, TUNING);
-    this.state = step.round;
-
-    this.playerSprites.forEach((sprite, index) => {
-      if (!sprite.active) return;
-      const move = this.readMove(index);
-      if (move.lengthSq() > 0) this.facings[index].copy(move).normalize();
-      if (before.players[index].dashSecondsLeft > 0) {
-        if (this.state.players[index].dashSecondsLeft === 0) this.endDash(index);
-      } else {
-        sprite.setAcceleration(move.x * TUNING.player.acceleration, move.y * TUNING.player.acceleration);
-        this.showDashReadiness(index);
-      }
-      this.refusalMarks[index].setPosition(sprite.x, sprite.y);
-      sprite.setAlpha(this.state.players[index].safeSecondsLeft > 0 ? 0.5 : 1);
+    const { round, happenings } = stepRound(before, delta / 1000, inputs, TUNING);
+    this.state = round;
+    // 这一步里起飞的鸟从它们现在的位置出发
+    round.birds.forEach(({ landsAt }, position) => {
+      if (landsAt === before.birds[position].landsAt) return;
+      const { x, y } = this.birdImages[position];
+      this.flightStarts[position] = { x, y };
     });
+    this.showRound();
+    for (const happening of happenings) this.showHappening(happening);
 
-    const speed = shadeSpeed(this.state.elapsedSeconds, TUNING);
-    for (const shade of this.shades.getChildren()) {
-      const chased = chasedPlayerIndex(shade, this.playerSprites, this.state.players);
-      if (chased !== -1) this.physics.moveToObject(shade, this.playerSprites[chased], speed);
+    const reason = roundEndReason(round);
+    if (reason !== null) this.finish(reason);
+  }
+
+  // happening 的形状见 rules.js 的 stepRound
+  showHappening({ type, player, believers, winner }) {
+    if (type === 'lamp') {
+      happen(this, 'lamp', CAMERA_PLACE);
+      return;
     }
-    if (step.spawnShade) this.spawnShade();
+    if (type === 'photo') {
+      this.showPhoto(winner);
+      return;
+    }
+    const { x, y } = this.state.players[player];
+    if (type === 'resting') happen(this, 'refused', { x, y, player, mark: this.refusalMarks[player] });
+    if (type === 'bread') {
+      happen(this, 'bread', { x, y, player });
+      this.lessons.learn(player, 'bread');
+    }
+    if (type === 'whistle') {
+      const details = { x, y, player, words: `${believers}/${TUNING.bird.count}`, area: this.areaOf(player) };
+      if (believers === TUNING.bird.count) happen(this, 'whistle', details);
+      else happen(this, 'doubtedWhistle', details);
+      this.lessons.learn(player, 'whistle');
+    }
+  }
 
+  showPhoto(winner) {
+    if (winner === null) {
+      happen(this, 'emptyPhoto', { ...CAMERA_PLACE, mark: this.emptyMark });
+      return;
+    }
+    const { x, y } = this.state.players[winner];
+    happen(this, 'photo', { x, y, player: winner, words: '+1', mark: this.photoFrame, area: this.areaOf(winner) });
+  }
+
+  // 玩家 index 的图形、帽子、帽子上的鸟与 belief 标记一起占据的矩形
+  areaOf(index) {
+    const { x } = this.playerSprites[index];
+    const top = this.hats[index].y - FIELD_SIZES.hat.height / 2 - 2 * ROW_GAP;
+    const bottom = this.beliefMarks[index][0].y + FIELD_SIZES.belief / 2;
+    return new Phaser.Geom.Rectangle(x - (ROW_LENGTH * COLUMN_GAP) / 2, top, ROW_LENGTH * COLUMN_GAP, bottom - top);
+  }
+
+  // 把 this.state 画出来。每一步调用一次，画面只取决于这一刻的状态
+  showRound() {
+    const { state } = this;
+    const { width, height } = TUNING.view;
+    this.timeText.setText(t('time', { seconds: Math.ceil(state.secondsLeft) }));
+    this.cameraImage.setTexture(isLampOn(state) ? 'camera-lit' : 'camera');
+    this.breadImage.setVisible(state.bread !== null);
+    if (state.bread !== null) this.breadImage.setPosition(state.bread.x, state.bread.y);
+
+    state.players.forEach((player, index) => {
+      const { x, y, hasBread, belief, photos } = player;
+      const looks = PLAYER_LOOKS[index];
+      const look = isWhistling(player, TUNING) ? looks.whistle : canWhistle(state, index) ? looks.normal : looks.cooling;
+      this.playerSprites[index].setTexture(look).setPosition(x, y);
+      this.refusalMarks[index].setPosition(x, y);
+      this.hats[index].setPosition(x, Math.max(HIGHEST_HAT_Y, y - HALF_FIGURE_HEIGHT - FIELD_SIZES.hat.height / 4));
+      const pocketX = Math.min(x + HALF_FIGURE_WIDTH + FIELD_SIZES.bread / 2, width - SCREEN_MARGIN);
+      this.pocketBreads[index].setVisible(hasBread).setPosition(pocketX, y);
+      const beliefY = Math.min(y + HALF_FIGURE_HEIGHT + FIELD_SIZES.belief, height - SCREEN_MARGIN);
+      this.beliefMarks[index].forEach((mark, step) => {
+        mark.setTexture(step < belief ? 'belief' : 'belief-out').setPosition(x + (step - 1) * BELIEF_GAP, beliefY);
+      });
+      this.photoTexts[index].setText(t('photoCount', { number: index + 1, photos }));
+    });
+    this.showBirds();
+
+    const { players, bread } = state;
     this.updateGround({
-      players: this.playerSprites.map(({ x, y }, index) => ({ x, y, isIn: isIn(this.state.players[index]) })),
-      things: [...this.motes.getChildren(), ...this.shades.getChildren()].map(({ x, y }) => ({ x, y })),
-      secondsLeft: this.state.secondsLeft,
+      players: players.map(({ x, y }) => ({ x, y, isIn: true })),
+      things: [
+        ...this.birdImages.map(({ x, y }) => ({ x, y })),
+        ...this.hats.flatMap(({ x, y }) => [{ x: x - COLUMN_GAP, y }, { x: x + COLUMN_GAP, y }]),
+        ...this.beliefMarks.flat().map(({ x, y }) => ({ x, y })),
+        ...this.pocketBreads.filter(({ visible }) => visible).map(({ x, y }) => ({ x, y })),
+        ...(bread === null ? [] : [bread]),
+      ],
+      secondsLeft: state.secondsLeft,
       reducedMotion: this.reducedMotion,
     });
-    this.refreshHud();
-    this.finishIfOver();
   }
 
-  // dash 期间玩家无敌，碰到的 shade 会被撞碎。direction 省略时沿玩家最后移动的方向
-  dash(index, direction = this.facings[index]) {
-    const next = startDash(this.state, index, TUNING);
-    const sprite = this.playerSprites[index];
-    if (next === null) {
-      if (isDashRefused(this.state, index)) happen(this, 'refused', { x: sprite.x, y: sprite.y, player: index, mark: this.refusalMarks[index] });
-      return;
-    }
-    this.state = next;
-    sprite.body.setMaxSpeed(TUNING.dash.speed);
-    sprite.setAcceleration(0, 0);
-    sprite.setVelocity(direction.x * TUNING.dash.speed, direction.y * TUNING.dash.speed);
-    // dash 状态要看得出来：玩家放大；玩家要求减少动态效果时，换成同样尺寸的 dash texture
-    if (this.reducedMotion) sprite.setTexture(PLAYER_LOOKS[index].dash);
-    else sprite.setScale(1.25);
-    happen(this, 'dash', { x: sprite.x, y: sprite.y, player: index });
-  }
-
-  endDash(index) {
-    const sprite = this.playerSprites[index];
-    sprite.body.setMaxSpeed(TUNING.player.maxSpeed);
-    sprite.setScale(1);
-    this.showDashReadiness(index);
-  }
-
-  // dash 还不能用的玩家只留下描边（一局刚刚开始时与冷却中），能够 dash 时是平时的样子
-  showDashReadiness(index) {
-    const sprite = this.playerSprites[index];
-    const looks = PLAYER_LOOKS[index];
-    const look = canDash(this.state, index) ? looks.normal : looks.cooling;
-    if (sprite.texture.key !== look) sprite.setTexture(look);
-  }
-
-  spawnMote() {
-    const { width, height } = TUNING.view;
-    const margin = TUNING.mote.edgeMargin;
-    const mote = this.motes.create(
-      Phaser.Math.RND.between(margin, width - margin),
-      Phaser.Math.RND.between(margin, height - margin),
-      'mote',
-    );
-    centreCircle(mote, TUNING.mote.radius);
-  }
-
-  // shade 从 world 的四条边之一出现
-  spawnShade() {
-    const { width, height } = TUNING.view;
-    const radius = TUNING.shade.radius;
-    const side = Phaser.Math.RND.between(0, 3);
-    const x = side === 0 ? radius : side === 1 ? width - radius : Phaser.Math.RND.between(radius, width - radius);
-    const y = side === 2 ? radius : side === 3 ? height - radius : Phaser.Math.RND.between(radius, height - radius);
-    const shade = this.shades.create(x, y, 'shade');
-    centreCircle(shade, radius);
-  }
-
-  collectMote(index, mote) {
-    if (this.state.finished) return;
-    const { round, gained } = pickupMote(this.state, index, TUNING);
-    this.state = round;
-    const figure = this.playerSprites[index];
-    happen(this, 'pickup', { x: mote.x, y: mote.y, words: `+${gained}`, figure, player: index, combo: round.players[index].combo });
-    this.lessons.learn(index, 'gather');
-    mote.destroy();
-    this.spawnMote();
-  }
-
-  touchShade(index, shade) {
-    const { round, outcome, gained } = touchShade(this.state, index, TUNING);
-    if (outcome === 'none') return;
-    this.state = round;
-    const sprite = this.playerSprites[index];
-    if (outcome === 'smash') {
-      happen(this, 'smash', { x: shade.x, y: shade.y, words: `+${gained}`, figure: sprite, player: index });
-      this.lessons.learn(index, 'smash');
-      shade.destroy();
-      return;
-    }
-
-    this.hearts[index][round.players[index].lives].setVisible(false);
-    happen(this, outcome === 'out' ? 'out' : 'hurt', { x: sprite.x, y: sprite.y, words: '-1', figure: sprite, player: index });
-    shade.destroy();
-    // 出局的玩家离开场地：sprite 隐藏，physics body 停用，overlap 不再发生。
-    // 他的 HUD 从这一刻起变暗；最后一个玩家出局时这一局同时结束，update 不再刷新 HUD，所以在这里刷新
-    if (outcome === 'out') {
-      this.steerPointers[index] = null;
-      this.refusalMarks[index].setVisible(false);
-      this.lessons.end(index);
-      sprite.disableBody(true, true);
-      this.refreshHud();
-    }
-    this.finishIfOver();
-  }
-
-  refreshHud() {
-    const state = this.state;
-    const solo = state.players.length === 1;
-    this.timeText.setText(t('time', { seconds: Math.ceil(state.secondsLeft) }));
-    state.players.forEach((player, index) => {
-      const hud = this.playerHuds[index];
-      const multiplier = comboMultiplier(player.combo, TUNING);
-      const scoreLabel = solo ? t('score', { score: player.score }) : t('playerScore', { number: index + 1, score: player.score });
-      hud.scoreText.setText(scoreLabel);
-      hud.comboText.setText(multiplier > 1 ? t('combo', { multiplier }) : '').setVisible(multiplier > 1);
-      // 出局的玩家那一侧变暗
-      for (const part of hud.parts) part.setAlpha(isIn(player) ? 1 : OUT_HUD_ALPHA);
+  // 鸟的样子说明它的状态：站着，飞着，低头吃（听不见哨声），或者转向它拒绝的玩家
+  showBirds() {
+    const { state } = this;
+    const heldCounts = state.players.map(() => 0);
+    state.birds.forEach((bird, position) => {
+      const image = this.birdImages[position];
+      const start = this.flightStarts[position];
+      const place = { ...start };
+      if (bird.owner !== null) {
+        const seat = heldCounts[bird.owner];
+        heldCounts[bird.owner] += 1;
+        const hat = this.hats[bird.owner];
+        const seatX = hat.x + ((seat % ROW_LENGTH) - (ROW_LENGTH - 1) / 2) * COLUMN_GAP;
+        const seatY = hat.y - FIELD_SIZES.hat.height / 2 - Math.floor(seat / ROW_LENGTH) * ROW_GAP;
+        const flown = isLanded(state, bird) ? 1 : 1 - (bird.landsAt - state.elapsedSeconds) / TUNING.bird.flightSeconds;
+        place.x = Phaser.Math.Linear(start.x, seatX, flown);
+        place.y = Phaser.Math.Linear(start.y, seatY, flown) - Math.sin(flown * Math.PI) * FLIGHT_RISE;
+        if (!isLanded(state, bird)) image.setFlipX(seatX < start.x);
+      }
+      image.setPosition(place.x, Math.max(SCREEN_MARGIN, place.y));
+      if (isRefusing(state, bird)) image.setTexture('bird-refusing').setFlipX(state.players[bird.refusedPlayer].x < place.x);
+      else if (!isLanded(state, bird)) image.setTexture('bird-flying');
+      else image.setTexture(canHear(state, bird) ? 'bird' : 'bird-pecking');
     });
   }
 
@@ -371,17 +308,9 @@ export class PlayScene extends Phaser.Scene {
     this.scene.launch('pause', { mode: this.state.mode });
   }
 
-  // 时间用完或者全部玩家出局时结束这一局
-  finishIfOver() {
-    const reason = roundEndReason(this.state);
-    if (this.state.finished || reason === null) return;
-    this.finish(reason);
-  }
-
   // reason 是 roundEndReason 返回的原因，也是结算画面的标题在 locales.js 里的 key
   finish(reason) {
     this.state = { ...this.state, finished: true };
-    this.physics.pause();
     happen(this, 'over', { data: { ...roundResult(this.state, reason), inputs: this.inputs } });
   }
 }

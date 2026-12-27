@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { TUNING } from '../src/tuning.js';
-import { OPENING_SECONDS, readResult, readRound } from './game.mjs';
+import { OPENING_SECONDS, readResult, readRound, scoreOf } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
 import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, createKeyHolder, isSceneActive, playToEnd, startRound, stepUntilAllCanAct } from './play.mjs';
 
@@ -76,7 +76,7 @@ async function checkRound(browser, seed) {
   assert.ok((await readRound(page)).secondsLeft < paused.secondsLeft, 'the round clock goes on after the pause');
 
   await playToEnd(page, step);
-  const scores = (await readResult(page)).players.map((player) => player.score);
+  const scores = (await readResult(page)).players.map(scoreOf);
   for (const index of playerIndexes) assert.ok(scores[index] > 0, `player ${index + 1} scores (${scores.join(' and ')})`);
 
   // 结算画面停留之后，一次新的按下开始下一局，得分从 0 开始

@@ -4,7 +4,7 @@
 //
 // 白色与黄色的对比度只有 1.45，所以背景里的白色形状与两个玩家都带黑边。
 // 文字都有自己的底板，白色的底板没有边，看得清的是它上面的黑字。
-// 观众要读的文字与生命值只用黑色与白色：投影出来的黄色不容易看清（docs/knowledge/art-direction.md 的 A-31）。
+// 观众要读的文字只用黑色与白色：投影出来的黄色不容易看清（docs/knowledge/art-direction.md 的 A-31）。
 // 操作说明是给两个玩家读的，它们留在黄色上。
 // 场地上的小对象是黑色的，它们的 edge 是白色，经过黑色的长板时靠这一圈看出来。
 import { prefersReducedMotion } from '../motion.js';
@@ -17,8 +17,7 @@ const DIAMOND_HALF_HEIGHT = 49;
 
 // 每个玩家的长板。side 是它伸向的一侧：-1 是左边，1 是右边。angle 是弧度。
 // layers 从外到内排列：inset 是这一层的长边向里缩进的 world 像素，start 是它从离尖端多远的地方开始。
-// 玩家 2 的白色从 START_OF_WHITE 开始，所以两个玩家身后的尖端都是黑色：失去一条生命之后，starter 把玩家画成半透明，
-// 图形里的黑色在黑色的尖端上仍然是黑色
+// 玩家 2 的白色从 START_OF_WHITE 开始，所以两个玩家身后的尖端都是黑色
 const START_OF_WHITE = 30;
 const SLABS = [
   {
@@ -126,8 +125,7 @@ function addBurst(scene, inks) {
 export const slant = {
   id: 'slant',
 
-  // amber 只比 yellow 暗一点：失去一条生命之后，starter 把玩家画成半透明，
-  // 站在条纹边上的玩家，他的黑色混合了 yellow，与 amber 的对比度仍然有 3
+  // amber 只比 yellow 暗一点，条纹因此留在背景里
   inks: {
     yellow: '#ffd21a',
     amber: '#f8c60f',
@@ -137,11 +135,13 @@ export const slant = {
 
   roles: {
     ground: 'yellow',
-    mote: 'black',
-    shade: 'black',
-    shadeEye: 'yellow',
+    bread: 'black',
+    bird: 'black',
+    birdEye: 'yellow',
+    hat: 'black',
+    belief: 'black',
+    lamp: 'black',
     spark: 'black',
-    heart: 'white',
     control: 'black',
     edge: 'white',
     flash: 'white',
@@ -162,7 +162,7 @@ export const slant = {
   figure: { width: SIZE, height: SIZE, centre: { x: CENTRE, y: CENTRE } },
 
   // 玩家 1 是圆形，玩家 2 是高的菱形。最外一圈是黑色，它的里面是白色，所以在黄色、黑色与白色上都看得出边缘。
-  // cooling 的里面是背景的黄色，只留下描边；dash 的白色更宽，核心更大
+  // cooling 的里面是背景的黄色，只留下描边；whistle 的白色更宽，核心更大
   players: [
     {
       normal(context, inks) {
@@ -177,7 +177,7 @@ export const slant = {
         fillDisc(context, inks.black, DISC_RADIUS - 8);
         fillDisc(context, inks.yellow, DISC_RADIUS - 14);
       },
-      dash(context, inks) {
+      whistle(context, inks) {
         fillDisc(context, inks.black, DISC_RADIUS);
         fillDisc(context, inks.white, DISC_RADIUS - 3);
         fillDisc(context, inks.black, DISC_RADIUS - 17);
@@ -194,7 +194,7 @@ export const slant = {
         fillDiamond(context, inks.black, 1);
         fillDiamond(context, inks.yellow, 0.66);
       },
-      dash(context, inks) {
+      whistle(context, inks) {
         fillDiamond(context, inks.black, 1);
         fillDiamond(context, inks.white, 0.78);
         fillDiamond(context, inks.black, 0.5);
@@ -221,10 +221,12 @@ export const slant = {
       drawStripes(scene.add.graphics(), inks);
       const slabs = SLABS.map((slab) => addSlab(scene, inks, slab).setVisible(false));
       const burst = addBurst(scene, inks).setVisible(false);
-      // 分数与生命值身后的两块黑板
+      // 照片数量身后的两块黑板，以及相机与时钟身后的白板
       const boards = scene.add.graphics();
-      fillShape(boards, inks.black, [[0, 0], [420, 0], [392, 150], [0, 168]]);
-      fillShape(boards, inks.black, [[806, 0], [1092, 0], [1092, 164], [832, 150]]);
+      fillShape(boards, inks.black, [[0, 0], [420, 0], [404, 72], [0, 84]]);
+      fillShape(boards, inks.black, [[806, 0], [1092, 0], [1092, 80], [818, 72]]);
+      fillShape(boards, inks.black, [[500, 0], [786, 0], [780, 80], [508, 76]]);
+      fillShape(boards, inks.white, [[506, 0], [780, 0], [774, 74], [514, 70]]);
       drawControlCorner(boards, inks);
 
       return ({ players, secondsLeft, reducedMotion }) => {

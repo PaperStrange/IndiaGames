@@ -4,7 +4,7 @@ import * as Tone from 'tone';
 // 哪一件事播放哪个声音写在 src/events.js 里。音量单位是 dB。
 //
 // 每个声音经过同一条路径：乐器 → limiter → ceiling → master（玩家的音量）→ Tone 的 destination（静音）→ 扬声器。
-// tests/sound-browser.mjs 计算每个声音并量出大小：撞碎、受伤、一局结束比音乐大，全部声音同时响也不超过 CEILING_DECIBELS。
+// tests/sound-browser.mjs 计算每个声音并量出大小：照片与一局结束比音乐大，全部声音同时响也不超过 CEILING_DECIBELS。
 // 同一帧里可能触发多次的声音使用 PolySynth；噪声没有 PolySynth，它们通过 triggerNoise 触发。
 const MUSIC = {
   bpm: 112,
@@ -13,17 +13,13 @@ const MUSIC = {
 };
 
 // 每个玩家自己的声音，按玩家编号排列。同一件事在两个玩家身上用同样的音名、不同的音色与音区：
-// 玩家 1 用方波，低两个八度；玩家 2 用三角波。撞碎的鼓声与 dash 的噪声也一个低、一个高。
-// 失去生命的声音（hurt）对两个玩家使用同一种锯齿波，只有音区不同。
+// 玩家 1 用方波，低两个八度；玩家 2 用三角波。得到照片的鼓声也一个低、一个高。
 //   semitones  音高移动的半音数
-//   thump      撞碎时的鼓声
-//   noise      dash 的噪声：type 是噪声的种类，filter 与 hertz 决定留下哪一部分
+//   thump      得到照片时的鼓声
 export const PLAYER_VOICES = [
-  { oscillator: 'square', volume: -7, semitones: -24, thump: 'C2', noise: { type: 'pink', filter: 'lowpass', hertz: 700, volume: 9 } },
-  { oscillator: 'triangle', volume: -4, semitones: 0, thump: 'C3', noise: { type: 'white', filter: 'highpass', hertz: 3000, volume: -8 } },
+  { oscillator: 'square', volume: -7, semitones: -24, thump: 'C2' },
+  { oscillator: 'triangle', volume: -4, semitones: 0, thump: 'C3' },
 ];
-
-const PICKUP_NOTES = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6'];
 
 // 玩家的音量：最高一级是声音原来的大小，每低一级小 VOLUME_STEP_DECIBELS。没有声音的状态属于静音
 export const HIGHEST_VOLUME_LEVEL = 10;
@@ -61,14 +57,12 @@ export function createInstruments() {
     return voice;
   });
 
-  const whooshes = PLAYER_VOICES.map(({ noise: { type, filter, hertz, volume } }) => {
-    const whoosh = new Tone.NoiseSynth({
-      noise: { type },
-      envelope: { attack: 0.002, decay: 0.12, sustain: 0, release: 0.03 },
-    }).chain(new Tone.Filter(hertz, filter), limiter);
-    whoosh.volume.value = volume;
-    return whoosh;
-  });
+  // 相机快门的一声
+  const shutter = new Tone.NoiseSynth({
+    noise: { type: 'white' },
+    envelope: { attack: 0.001, decay: 0.07, sustain: 0, release: 0.02 },
+  }).chain(new Tone.Filter(1800, 'highpass'), limiter);
+  shutter.volume.value = -6;
 
   const thump = new Tone.PolySynth(Tone.MembraneSynth, {
     pitchDecay: 0.04,
@@ -76,12 +70,6 @@ export function createInstruments() {
     envelope: { attack: 0.001, decay: 0.22, sustain: 0, release: 0.1 },
   }).connect(limiter);
   thump.volume.value = 0;
-
-  const buzz = new Tone.PolySynth(Tone.Synth, {
-    oscillator: { type: 'sawtooth' },
-    envelope: { attack: 0.005, decay: 0.18, sustain: 0, release: 0.08 },
-  }).connect(limiter);
-  buzz.volume.value = -4;
 
   const horn = new Tone.PolySynth(Tone.Synth, {
     oscillator: { type: 'fatsquare', count: 3, spread: 18 },
@@ -103,7 +91,7 @@ export function createInstruments() {
   }).connect(limiter);
   hat.volume.value = -27;
 
-  return { voices, whooshes, thump, buzz, horn, bass, hat, master };
+  return { voices, shutter, thump, horn, bass, hat, master };
 }
 
 // NoiseSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
@@ -132,29 +120,34 @@ export const SOUNDS = {
     horn.triggerAttackRelease('C4', '16n', now);
     horn.triggerAttackRelease('G4', '8n', now + 0.12);
   },
-  choose: ({ voices }, now) => voices[1].triggerAttackRelease('E5', '32n', now),
   // 音量改变之后播放，让人听到新的大小
   volume: ({ voices }, now) => voices[1].triggerAttackRelease(['C5', 'G5'], '16n', now, 0.6),
   ready: (instruments, now, { player }) => {
     playVoice(instruments, player, ['C5'], '16n', now);
     playVoice(instruments, player, ['G5'], '16n', now + 0.09);
   },
-  // combo 越高，音高越高
-  pickup: (instruments, now, { player, combo }) => {
-    const note = PICKUP_NOTES[Math.min(PICKUP_NOTES.length - 1, combo - 1)];
-    playVoice(instruments, player, [note], '32n', now);
+  lamp: ({ voices }, now) => voices[1].triggerAttackRelease('B5', '32n', now, 0.7),
+  // 相信的哨声向上走，不相信的哨声向下走
+  whistle: (instruments, now, { player }) => {
+    playVoice(instruments, player, ['G5'], '32n', now);
+    playVoice(instruments, player, ['C6'], '16n', now + 0.08);
   },
-  dash: ({ whooshes }, now, { player }) => triggerNoise(whooshes[player], '16n', now),
+  doubtedWhistle: (instruments, now, { player }) => {
+    playVoice(instruments, player, ['G5'], '32n', now);
+    playVoice(instruments, player, ['D#5'], '16n', now + 0.08);
+  },
   // 相差半音的两个音同时响 0.05 秒
   refuse: (instruments, now, { player }) => playVoice(instruments, player, ['C#5', 'D5'], 0.05, now, 0.6),
-  smash: (instruments, now, { player }) => {
+  bread: (instruments, now, { player }) => {
+    playVoice(instruments, player, ['E5'], '32n', now);
+    playVoice(instruments, player, ['A5'], '32n', now + 0.06);
+  },
+  photo: (instruments, now, { player }) => {
+    triggerNoise(instruments.shutter, '32n', now);
     instruments.thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '8n', now);
-    playVoice(instruments, player, ['C6'], '32n', now);
+    playVoice(instruments, player, ['C5', 'E5', 'G5'], '16n', now + 0.05);
   },
-  hurt: ({ buzz }, now, { player }) => {
-    buzz.triggerAttackRelease(inRegister(player, 'A4'), '8n', now);
-    buzz.triggerAttackRelease(inRegister(player, 'E4'), '8n', now + 0.12);
-  },
+  emptyPhoto: ({ shutter }, now) => triggerNoise(shutter, '32n', now),
   over: ({ thump, horn }, now) => {
     thump.triggerAttackRelease('C2', '8n', now);
     horn.triggerAttackRelease('G4', '8n', now);
