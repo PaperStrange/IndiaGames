@@ -13,7 +13,7 @@ A practice game of 27 December 2026 for two people at one device. Every number a
 - How it differs from what they could play today (hypothesis): nobody needs a sentence before the first act. Passing a danger on before the clock runs out is a well-known party structure; the shove, the shared crater and the changing roles are what this game adds.
 - The distinctive experience (one sentence a stranger understands): "A giant rock is falling on your dinosaur, so slap your friend with your tail and it falls on them." This is what the booth says aloud; its word "dinosaur" stays off the screen.
 - The verb (what the player's hands do every second): chase or run, and slap with the tail. Two keys for steering, one short press.
-- The goal in one line: "Most eggs left wins! Equal eggs: a draw." The second half is the rule for equal eggs: no further count decides. The line stands under the clock and on the result screen (`goalDuo`).
+- The goal in one line: "Most eggs left wins! Same number? Draw!" (an agent's proposal of hour 7, in the place of the owner's words). The second half is the rule for equal eggs: no further count decides. The line stands under the clock and on the result screen (`goalDuo`).
 - The one strength visitors should remember (look, sound, design or use of the theme), named by the owner: open
 
 **Product questions (hypotheses).**
@@ -165,6 +165,9 @@ The call starts with the player's colour. `writer-localizer` writes the calls in
 - The result names Space alone for the next round, and Enter starts it as well.
 - The lesson "keep away from the shadow" can stand while the shadow is on that same player.
 - The field of the build is y 166 to 590, and the model's was 60 to 660. The build's bots pass the shadow on by second 15 in 87.8% of 1000 rounds, below the 90% of N2. The bot test counts a pass at any second of the round.
+- The lesson of the slap no longer says when it helps: it also shows to the player without the shadow, and it leaves out the word "slap" that the title uses for the same key.
+- The last rock, falling, overlaps the lower edge of the goal line by up to about 20 px for under 0.5 s when the player stands at the upper edge (`src/scenes/play-scene.js`).
+- The line "Shadow on you? Get close, slap, and it is theirs." is absent from the session build, as every line that explains the game. The owner's round of hour 7 is played on that build, so nobody reads this line aloud before it is published.
 - The slap rests in the first 0.7 s of a round.
 - A nest with a missing egg, footprints in the crater, and music that goes quiet under the white rock are design texts that the build does not hold.
 - Both seats of the cold play, two agents' guesses in one run, wrote "passing the blame" and "shadow" for the theme. The accepted words were not among them.
