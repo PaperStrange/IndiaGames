@@ -60,6 +60,28 @@ Passed on `2b9c692`: `check:quick` (63 unit tests), `check:layout`, `check:look`
 
 No check of a look measures the size of a text. `check:look` measures contrast, `check:layout` measures overlaps and the edges of the screen, and `tests/browser.mjs` measures the size, in the look of the game alone. A size limit of 14 CSS pixels at 844 x 390 in `check:layout`, which reads every look and language, would show such a line before the owner picks a look. This belongs in the starter.
 
+## Four changes after the review and the cold play, 15:58 to 16:30 UTC
+
+Automated engineering evidence. The bots are an agent model, and no person has played.
+
+| Change | Measured |
+|---|---|
+| A new hole leaves the cells of an open hole of the same player to that hole. Between the two players the later hole owns the shared cells | Player 1 stands at x 541, y 380 and presses each time the key is free: the first hole closes after 1.8 s and wins its cells (`tests/rules.test.mjs`) |
+| The first line reads "stop near their lawn", and "RIP a hole now!" shows while a hole would win three cells or more | The request appears in 20 of 20 walks straight ahead. It stands 0.8 s for a player who stops when it appears, and a press at its start or its end wins three cells or more (`tests/lessons.test.mjs`). A player who stops 0.25 s after it appears still has it in 14 of 20 walks |
+| After an own hole that won nothing, and until the first own hole that wins, the line of that player says why for 3 seconds: "More of YOUR colour around the hole!", or "That lawn was yours already!" for a hole inside the own lawn | Real keys, public build and session build: the line stands on the side of player 1 alone, and the usual line is back after 3 s. The smallest lesson at 844 x 390 is 15.7 CSS pixels over three looks and three languages |
+| "+N" and "OFF!" are drawn under both gardeners | `tests/browser.mjs`: 133 of 168 words meet a gardener, and none covers one |
+
+The numbers of the rule, 1000 rounds from each of the seeds 5000, 20000 and 40000 (`tests/measure-rounds.mjs`):
+
+| | Before | After |
+|---|---|---|
+| N2, eight cells or more by second 15 (limit 90%) | 93.2, 91.3, 92.4% | 97.6, 97.3, 98.1% |
+| Such closings in a round | 12.7, 12.8, 13.0 | 18.1, 18.1, 18.0 |
+| E2, rounds turned by a press in the last ten seconds (limit 100) | 130, 108, 135 | 131, 125, 139 |
+| Closings that change nothing | 44.1, 44.1, 43.8% | 38.2, 38.1, 37.8% |
+| Middle gap at the end, cells | 76, 82, 82 | 90, 98, 100 |
+| One colour gone before the end | 4.7, 5.1, 4.5% | 4.6, 4.8, 7.2% |
+
 ## Choices where the rule leaves room
 
 - The key works while a player stumbles, as the pitch says; the figure then shows the stumble.
