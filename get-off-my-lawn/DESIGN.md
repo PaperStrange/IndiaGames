@@ -24,7 +24,7 @@ The design record of this game. The full rule is pitch C in [`pitches.md`](../do
 | Left gardener, red | W A S D | Space |
 | Right gardener, blue | Arrow keys | Enter |
 
-The rip is a tap; holding the key does nothing more. The title waits until both players have pressed their action key. Until then each gardener can walk about with no score, and a side that is missing shows its keys.
+The rip is a tap; holding the key does nothing more. The title waits until both players have pressed their action key.
 
 ## The rule in short
 
@@ -123,7 +123,7 @@ The table holds: a call helps one player and costs the other, and the maker of a
 
 ## Evidence
 
-- Agent checks (what was run, on which commit): the models of the rule with holes that close after 1.8 s, in `.scratch/kickoff-repair/models/call-C/`. No check has run on a build yet.
+- Agent checks (what was run, on which commit): the models of the rule with holes that close after 1.8 s, in `docs/ggj-2027/practice-7-2026-12-27/pitch-step/models/call-C/`. The checks of the first playable stand in `docs/ggj-2027/practice-7-2026-12-27/reports/engineer-2.md`.
 
 | Part of the gate | Value | Limit |
 |---|---|---|
