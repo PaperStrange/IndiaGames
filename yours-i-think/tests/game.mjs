@@ -91,7 +91,7 @@ export const describeTally = ({ eggs, slaps, passes }) => `eggs ${eggs}, slaps $
 // describeRound() 返回正在进行的一局：rules.js 的 round 的全部内容（bot 根据它决定操作），以及
 //   players  按玩家编号排列，每一项是规则里的内容，再加上
 //     canAct           动作键现在有作用；isActing 尾巴正在摆动；actCount 动作发生过的次数
-//     score            剩下的蛋；gainCount 完成了走路的教学时是 1，之前是 0
+//     score            剩下的蛋；gainCount 自己走完了教学里的那段路时是 1，之前是 0
 //     learned          做到了的教学（LESSONS 里的 id）
 //     texture, scale   玩家的图形
 //     refusal          动作被拒绝时的标记：{ shows, x, y, scale }
@@ -116,7 +116,7 @@ function describeRound() {
         actCount: player.slaps,
         score: player.eggs,
         gainCount: hasWalked ? 1 : 0,
-        learned: [...(hasWalked ? ['run'] : []), ...(player.passes > 0 ? ['slap'] : []), ...(player.escapes > 0 ? ['away'] : [])],
+        learned: [...(hasWalked || round.elapsedSeconds >= window.RUN_LESSON_SECONDS ? ['run'] : []),...(player.passes > 0 ? ['slap'] : []), ...(player.escapes > 0 ? ['away'] : [])],
         texture: sprite.texture.key,
         scale: sprite.scaleX,
         refusal: { shows: mark.visible, x: mark.x, y: mark.y, scale: mark.scaleX },
@@ -174,6 +174,7 @@ export const installGameReader = (page) =>
   page.addInitScript(
     [
       `window.WALK_LESSON_DISTANCE = ${TUNING.lesson.walkDistance};`,
+      `window.RUN_LESSON_SECONDS = ${TUNING.lesson.runSeconds};`,
       ...PAGE_FUNCTIONS.map((pageFunction) => `window.${pageFunction.name} = ${pageFunction};`),
     ].join('\n'),
   );

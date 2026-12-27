@@ -21,8 +21,9 @@ export const TUNING = {
     missSpeedShare: 0.4,
   },
   rock: { gapSeconds: 6, count: 12, range: 120, eggs: 1, lastEggs: 3, warnSeconds: 2 },
-  // 教学：玩家自己走了这么远，就算会走了；两块石头之间走了这么远并且没有被砸到，就算会躲了
-  lesson: { walkDistance: 200 },
+  // 教学：玩家自己走了这么远，就算会走了；两块石头之间走了这么远并且没有被砸到，就算会躲了。
+  // 站着不动的玩家在开始之后 runSeconds 秒看到下一项
+  lesson: { walkDistance: 200, runSeconds: 4 },
   // 只影响画面：石头落下的样子、被压扁的图形与头上的蛋壳显示的时间
   show: { rockFallSeconds: 0.6, flatSeconds: 1.2, shellSeconds: 1.2 },
   input: { tapMilliseconds: 250, tapTravel: 24, steerDeadZone: 24, stickDeadZone: 0.25, resultHoldSeconds: 2 },

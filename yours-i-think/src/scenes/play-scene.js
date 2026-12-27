@@ -25,7 +25,7 @@ import {
 } from '../controls.js';
 import { addSparks, happen } from '../feel.js';
 import { t } from '../i18n.js';
-import { addLessons } from '../lessons.js';
+import { addLessons, learnedLessons } from '../lessons.js';
 import { MODE_GOAL_KEYS } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import { canSlap, createRoundState, isLastRock, isTap, leaderOf, roundEndReason, roundResult, secondsToRock, stepRound } from '../rules.js';
@@ -246,10 +246,8 @@ export class PlayScene extends Phaser.Scene {
   }
 
   learnLessons() {
-    this.state.players.forEach(({ walkedDistance, passes, escapes }, index) => {
-      if (walkedDistance >= TUNING.lesson.walkDistance) this.lessons.learn(index, 'run');
-      if (passes > 0) this.lessons.learn(index, 'slap');
-      if (escapes > 0) this.lessons.learn(index, 'away');
+    this.state.players.forEach((player, index) => {
+      for (const id of learnedLessons(player, this.state.elapsedSeconds, TUNING)) this.lessons.learn(index, id);
     });
   }
 

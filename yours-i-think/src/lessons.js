@@ -4,7 +4,7 @@ import { TUNING } from './tuning.js';
 
 // 每个玩家自己的教学：一行文字，显示在这个玩家那一侧的下边缘，写着这个玩家自己的控件。
 // 玩家自己做到了这一项，这一行就换成他还没有做到的下一项；全部做到之后，这一行消失。
-// 一个玩家的动作只改变他自己的那一行。
+// 一个玩家的动作只改变他自己的那一行。run 在几秒之后也算做到，所以站着不动的玩家也会读到 slap。
 // scene 在玩家做到一项的时候调用 learn(index, id)。
 //
 //   id       这一项的名称：run 自己走了一段路；slap 自己把影子传了出去；away 走开了，石头没有砸到自己
@@ -26,6 +26,16 @@ const SIDE_MARGIN = 12;
 // learned 是已经做到的 id 的 Set。返回还没有做到的第一项，全部做到时返回 undefined
 export function nextLesson(learned) {
   return LESSONS.find(({ id }) => !learned.has(id));
+}
+
+// player 是 round.players 的一项，elapsedSeconds 是一局开始之后的时间。返回这个玩家此刻做到了的 id
+export function learnedLessons({ walkedDistance, passes, escapes }, elapsedSeconds, { lesson }) {
+  const isLearned = {
+    run: walkedDistance >= lesson.walkDistance || elapsedSeconds >= lesson.runSeconds,
+    slap: passes > 0,
+    away: escapes > 0,
+  };
+  return LESSONS.map(({ id }) => id).filter((id) => isLearned[id]);
 }
 
 // labelKeys[index] 是玩家 index 的控件名称：{ steer, slap }，值是 locales.js 里的 key。

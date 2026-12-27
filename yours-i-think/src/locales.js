@@ -9,7 +9,7 @@ export const resources = {
   en: {
     translation: {
       title: 'Yours, I Think',
-      tagline: 'Is the shadow on you? One slap and it is theirs.',
+      tagline: 'Shadow on you? Get close, slap, and it is theirs.',
       startDuo: 'Both players press to start',
       seatPress: 'Press {{key}} or tap here',
       seatReady: 'Ready',
@@ -21,7 +21,7 @@ export const resources = {
       turnHint: 'Turn your device sideways to play',
       language: 'Language (L): {{name}}',
       lessonRun: '{{control}}: run',
-      lessonSlap: '{{control}}: slap when the shadow is on you',
+      lessonSlap: '{{control}}: get close, slap: they get the shadow',
       lessonAway: '{{control}}: keep away from the shadow',
       keysSteerPlayerOne: 'W A S D',
       keysSteerPlayerTwo: 'Arrows',
@@ -47,7 +47,7 @@ export const resources = {
   ja: {
     translation: {
       title: 'たぶん、きみの',
-      tagline: '影が来た？ ペシッとたたけば、もう相手のもの。',
+      tagline: '影が来た？ 近づいてたたけば、もう相手のもの。',
       startDuo: '2人とも押すとスタート',
       seatPress: '{{key}} かここをタップ',
       seatReady: '準備OK',
@@ -59,7 +59,7 @@ export const resources = {
       turnHint: '端末を横向きにして遊んでください',
       language: '言語 (L): {{name}}',
       lessonRun: '{{control}}: 走る',
-      lessonSlap: '{{control}}: 影が自分の上に来たらたたく',
+      lessonSlap: '{{control}}: 近づいてたたくと影が相手へ',
       lessonAway: '{{control}}: 影から離れる',
       keysSteerPlayerOne: 'W A S D',
       keysSteerPlayerTwo: '矢印キー',
@@ -85,7 +85,7 @@ export const resources = {
   'zh-Hans': {
     translation: {
       title: '我觉得是你的',
-      tagline: '影子在你头上？拍一下，它就归对方了。',
+      tagline: '影子在你头上？靠近对方拍一下，它就归对方了。',
       startDuo: '两个人都按下就开始',
       seatPress: '{{key}}或点击这里',
       seatReady: '准备好了',
@@ -97,7 +97,7 @@ export const resources = {
       turnHint: '请把设备横过来再玩',
       language: '语言 (L)：{{name}}',
       lessonRun: '{{control}}：跑动',
-      lessonSlap: '{{control}}：影子在你头上时拍打对方',
+      lessonSlap: '{{control}}：靠近再拍，影子就归对方',
       lessonAway: '{{control}}：离影子远一点',
       keysSteerPlayerOne: 'W A S D',
       keysSteerPlayerTwo: '方向键',
