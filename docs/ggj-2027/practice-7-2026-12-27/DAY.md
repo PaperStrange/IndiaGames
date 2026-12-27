@@ -94,6 +94,8 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 | Four repairs, second engineer | 25 | 34 | 15:57 to 16:31 |
 | Second reading: "ready" once the full check passes | 10 | 5 | 16:31 to 16:36 |
 | Full check of `e28f716`: one frame of the browser suite was missed | 7 | 9.1 | 16:36 to 16:45 |
+| Second full check of `e28f716`: another place of the browser suite failed | 7 | 10.3 | 16:45 to 16:55 |
+| The four files, made and opened | | 0.6 | 16:56 to 16:57 |
 | The round in the owner's place, by an agent | | 9 | 13:28 to 13:37 |
 
 | Before the launch of | UTC | 5-hour window | `seven_day` | Second weekly field |
