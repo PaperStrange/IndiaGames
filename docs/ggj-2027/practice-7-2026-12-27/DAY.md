@@ -4,7 +4,7 @@ A practice run without people, led by one agent in one chat. Another session pla
 
 ## 1. The one chat
 
-The threshold of this session is 367,000 of 400,000 tokens. `get_session` renews the figure `used_tokens` when a turn ends: at 13:19 and 13:21 UTC, after the summary, it still gave the last value from before it.
+The threshold of this session is 367,000 of 400,000 tokens. `get_session` renews the figure `used_tokens` when a turn ends: in two calls at 13:19 UTC, after the summary, it still gave the last value from before it.
 
 ### Summary 1, 13:18 UTC, hour 3:13
 
