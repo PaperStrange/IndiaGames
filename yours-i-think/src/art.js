@@ -117,11 +117,11 @@ function createPlayerTextures(scene) {
 }
 
 // 影子：一个半透明的圆与它的边。时钟：一个同样大的圆环，scene 让它缩小。suffix 区分平时的样子与变白的样子
-function createShadowTextures(graphics, suffix, color, edgeColor) {
-  const centre = SHADOW_RADIUS + EDGE_WIDTH;
+function createShadowTextures(graphics, suffix, color, edgeColor, edgeWidth) {
+  const centre = SHADOW_RADIUS + edgeWidth;
   const strokeRing = (width) => {
     const radius = SHADOW_RADIUS - width / 2;
-    graphics.lineStyle(width + EDGE_WIDTH * 2, edgeColor).strokeCircle(centre, centre, radius);
+    graphics.lineStyle(width + edgeWidth * 2, edgeColor).strokeCircle(centre, centre, radius);
     graphics.lineStyle(width, color).strokeCircle(centre, centre, radius);
   };
   graphics.fillStyle(color, SHADOW_FILL_ALPHA).fillCircle(centre, centre, SHADOW_RADIUS);
@@ -152,8 +152,8 @@ const SWING_ANGLE = Math.PI * 0.42;
 const SWING_CORNERS = 9;
 
 function createFieldTextures(graphics) {
-  createShadowTextures(graphics, '', PALETTE.shadow, PALETTE.edge);
-  createShadowTextures(graphics, '-warn', PALETTE.warn, PALETTE.lightEdge);
+  createShadowTextures(graphics, '', PALETTE.shadow, PALETTE.edge, EDGE_WIDTH);
+  createShadowTextures(graphics, '-warn', PALETTE.warn, PALETTE.lightEdge, EDGE_WIDTH * 2);
 
   const rockCentre = ROCK_RADIUS + EDGE_WIDTH;
   const rockPoints = ROCK_OUTLINE.map((share, index) => {
@@ -201,8 +201,8 @@ function createFieldTextures(graphics) {
   graphics.clear();
 
   // 领先的玩家旁边的王冠
-  graphics.fillStyle(PALETTE.lead).fillPoints([[2, 28], [2, 6], [11, 15], [18, 2], [25, 15], [34, 6], [34, 28]].map(([x, y]) => ({ x, y })), true);
-  graphics.generateTexture('lead', 36, 30);
+  fillWithEdge(graphics, PALETTE.lead, PALETTE.lightEdge, [[5, 31], [5, 9], [14, 18], [21, 5], [28, 18], [37, 9], [37, 31]]);
+  graphics.generateTexture('lead', 42, 36);
   graphics.clear();
 }
 

@@ -39,7 +39,7 @@ async function checkLevels(page) {
   const measured = new Map();
   for (const name of names) {
     const players = [];
-    for (const player of [0, 1]) players.push(await measureTypical(page, [{ name, details: { player, combo: 1 } }]));
+    for (const player of [0, 1]) players.push(await measureTypical(page, [{ name, details: { player } }]));
     measured.set(name, players);
   }
 
@@ -59,7 +59,7 @@ async function checkLevels(page) {
     console.log(`ok   "${name}": player 1 ${show(first)}; player 2 ${show(second)}`);
   }
 
-  const everything = names.flatMap((name) => [0, 1].map((player) => ({ name, details: { player, combo: 8 } })));
+  const everything = names.flatMap((name) => [0, 1].map((player) => ({ name, details: { player } })));
   const threeTimes = [0, 0.1, 0.2].flatMap((seconds) => everything.map((sound) => ({ ...sound, seconds })));
   for (const [label, sounds] of [
     ['every sound of both players at once', everything],
@@ -132,7 +132,7 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
     const notice = await readTextPlace(page, sceneKey, volumeWords(level));
     assert.deepEqual(notice, { isInside: true, covers: [], hides: [] }, `${sceneKey} screen: ${code} shows "${volumeWords(level)}" beside every other text and under every figure`);
   };
-  const loudnessNow = async () => (await measureSounds(page, [{ name: 'choose', details: {} }])).loudness;
+  const loudnessNow = async () => (await measureSounds(page, [{ name: 'ready', details: { player: 0 } }])).loudness;
 
   await page.keyboard.press('Control+Minus');
   await step(2);

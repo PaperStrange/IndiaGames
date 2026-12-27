@@ -38,8 +38,8 @@ const HUDS = [
   { markX: 40, textX: 66, leadX: 296, lossX: 320 },
   { markX: 850, textX: 876, leadX: 808, lossX: 728 },
 ];
-const HUD_CENTRE_Y = 29;
-const GOAL_Y = 53;
+const HUD_CENTRE_Y = 27;
+const GOAL_CENTRE_Y = 88;
 
 // 石头落下的时候从旁边的上方进来：离玩家的横向与纵向距离。它停在 HUD 的文字下面
 const ROCK_APPROACH = { x: 170, y: 150 };
@@ -72,10 +72,11 @@ export class PlayScene extends Phaser.Scene {
     this.reducedMotion = prefersReducedMotion();
 
     this.updateGround = addGround(this, 'play');
-    // 音量的那一行在场地上的图形之前创建，图形从它的上面经过
+    // 音量的那一行与目标在场地上的图形之前创建，图形从它们的上面经过。目标在整局里都写在时钟的下面
     addVolumeKeys(this);
+    addText(this, width / 2, GOAL_CENTRE_Y, t(MODE_GOAL_KEYS[data.mode]), SIZES.smallestText, 'other').setOrigin(0.5);
     this.createField();
-    this.createHud(width, data.mode);
+    this.createHud(width);
     this.lessons = addLessons(this, controlLabelKeys(this.inputs));
     this.createInput();
     this.draw();
@@ -107,10 +108,8 @@ export class PlayScene extends Phaser.Scene {
     this.flatUntilSeconds = players.map(() => -Infinity);
   }
 
-  createHud(width, mode) {
+  createHud(width) {
     this.timeText = addText(this, width / 2, HUD_CENTRE_Y, '', 30).setOrigin(0.5).setDepth(HUD_DEPTH);
-    // 目标在整局里都写在时钟的下面，底板让它在经过的影子上也读得清
-    addText(this, width / 2, GOAL_Y, t(MODE_GOAL_KEYS[mode]), SIZES.smallestText, 'other').setOrigin(0.5, 0).setDepth(HUD_DEPTH);
     const huds = HUDS.map(({ markX, textX, leadX, lossX }, index) => {
       addPlayerMark(this, markX, HUD_CENTRE_Y, index).setDepth(HUD_DEPTH);
       return {
