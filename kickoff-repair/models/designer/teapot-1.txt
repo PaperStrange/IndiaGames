@@ -1,0 +1,15 @@
+B teapot 2026-12-27T10:08:53.651Z
+N1 act : never   100.0 : 0.0
+N1 act : answer  100.0 : 0.0
+act : act        45.5 : 52.5
+never : never    0.0 : 0.0
+answer : answer  0.0 : 0.0
+behind : act     0.0 : 100.0
+clock 1 : act  6.0 : 94.0
+clock 0.7 : act  9.0 : 91.0
+clock 1.2 : act  14.5 : 85.0
+clock 0.4 : act  14.5 : 85.0
+full : at once   28.0 : 70.5
+full : after one 44.0 : 55.5
+full : after two 58.5 : 40.0
+N2 by 15 s 97.5%, in the round 100.0%, times a round 16.9, middle first 3.8 s
