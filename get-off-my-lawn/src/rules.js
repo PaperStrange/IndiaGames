@@ -4,7 +4,8 @@
 //
 // 草坪是两个长度为 columns × rows 的 array，格子的编号是 row × columns + column：
 //   owner[cell]  这个格子属于哪个玩家，0 或 1。洞里的格子保留它原来的主人，直到洞闭合
-//   open[cell]   盖住这个格子的洞的 id，0 表示格子是闭合的。两个洞都盖住的格子属于后撕的一个
+//   open[cell]   盖住这个格子的洞的 id，0 表示格子是闭合的。两个玩家的洞都盖住的格子属于后撕的一个，
+//                同一个玩家的两个洞都盖住的格子属于先撕的一个，所以每个洞都在自己的时刻闭合
 // 两个 array 只在改变的那一步复制，没有改变时前后两个 round 共用它们。
 import { MODE_PLAYER_COUNTS } from './modes.js';
 import { STEPS_PER_SECOND } from './steps.js';
@@ -51,9 +52,13 @@ export const colourAhead = (lawn, hole, tuning) => colourOfLead(rimLead(lawn, ho
 
 // 以下两个函数直接改变 lawn，它是 { owner, open }，调用的一方先复制需要保留的 array
 
-export function openHole(lawn, hole, tuning) {
+const holeIdsOf = (holes, index) => holes.filter(({ player }) => player === index).map(({ id }) => id);
+
+// openHoles 是已经打开着的洞；hole 不占用同一个玩家的洞里的格子
+export function openHole(lawn, hole, openHoles, tuning) {
+  const ownIds = holeIdsOf(openHoles, hole.player);
   visitCells(hole, tuning.hole.radius, tuning, (cell) => {
-    lawn.open[cell] = hole.id;
+    if (!ownIds.includes(lawn.open[cell])) lawn.open[cell] = hole.id;
   });
 }
 
@@ -76,13 +81,14 @@ export function closeHole(lawn, hole, tuning) {
 export const holeCentre = ({ x, y, faceX, faceY }, { hole }) => ({ x: x + faceX * hole.reach, y: y + faceY * hole.reach });
 
 // 玩家 index 现在撕洞，并且洞边从此不变时，他会赢得对方的几个格子
-export function gainAt({ owner, open, players }, index, tuning) {
+export function gainAt({ owner, open, holes, players }, index, tuning) {
   const centre = holeCentre(players[index], tuning);
   const lead = rimLead({ owner, open }, centre, tuning);
   if (colourOfLead(lead) !== index) return 0;
+  const ownIds = holeIdsOf(holes, index);
   let gain = 0;
   visitCells(centre, tuning.hole.radius, tuning, (cell) => {
-    if (owner[cell] !== index) gain += 1;
+    if (owner[cell] !== index && !ownIds.includes(open[cell])) gain += 1;
   });
   return gain;
 }
@@ -215,11 +221,11 @@ export function advanceRound(round, orders, tuning) {
       happenings.push({ id: 'refused', player: index });
       continue;
     }
-    const isGood = gainAt({ owner, open, players }, index, tuning) >= tuning.lesson.smallestGain;
+    const isGood = gainAt({ owner, open, holes, players }, index, tuning) >= tuning.lesson.smallestGain;
     lastHoleId += 1;
     const hole = { id: lastHoleId, player: index, ...holeCentre(players[index], tuning), bornAtStep: stepCount };
     if (newHoles.length === 0) open = open.slice();
-    openHole({ owner, open }, hole, tuning);
+    openHole({ owner, open }, hole, holes, tuning);
     newHoles.push(hole);
     const player = players[index];
     players[index] = {

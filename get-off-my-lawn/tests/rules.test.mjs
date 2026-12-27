@@ -108,7 +108,33 @@ test('an edge with as many cells of both colours leaves every cell as it is', ()
   assert.deepEqual(result.round.owner, start.owner);
 });
 
-test('a cell under two holes belongs to the one ripped last', () => {
+test('a player who stands still and presses each time the key is free wins the cells', () => {
+  let round = roundWith([{ x: 541, y: 380 }, { x: 1160 }]);
+  const expected = gainAt(round, 0, TUNING);
+  assert.ok(expected >= TUNING.lesson.smallestGain);
+  const closedAt = [];
+  while (!round.finished) {
+    const result = advanceRound(round, [canRip(round, 0) ? RIP : REST, REST], TUNING);
+    round = result.round;
+    for (const { id, changedCells } of result.happenings) if (id === 'grow') closedAt.push([round.stepCount, changedCells.length]);
+  }
+  assert.deepEqual(closedAt[0], [holeSteps(TUNING), expected]);
+  assert.ok(countCells(round)[0] >= 140 + expected);
+});
+
+test('a new hole leaves the cells of an open hole of the same player to that hole', () => {
+  const start = roundWith([{ x: 480 }, { x: 1160 }]);
+  const first = advance(start, [RIP, REST], toSteps(HOLE.restSeconds)).round;
+  const moved = { ...first, players: first.players.with(0, { ...first.players[0], x: 540 }) };
+  const second = advance(moved, [RIP, REST], 1).round;
+  first.open.forEach((id, cell) => id === 1 && assert.equal(second.open[cell], 1));
+  assert.ok(second.open.includes(2));
+  const afterFirst = advance(second, [REST, REST], holeSteps(TUNING) - toSteps(HOLE.restSeconds) - 1).round;
+  assert.deepEqual(afterFirst.holes.map(({ id }) => id), [2]);
+  assert.ok(!afterFirst.open.includes(1));
+});
+
+test('a cell under holes of both players belongs to the one ripped last', () => {
   const start = roundWith([{ x: 480 }, { x: 720 }]);
   const first = advance(start, [RIP, REST], 10).round;
   const second = advance(first, [REST, RIP], 1).round;

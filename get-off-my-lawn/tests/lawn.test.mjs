@@ -27,7 +27,7 @@ const lengthOf = ({ x1, y1, x2, y2 }) => Math.hypot(x2 - x1, y2 - y1);
 
 for (const place of PLACES) {
   const lawn = { owner: Array(cellCount(TUNING)).fill(0), open: Array(cellCount(TUNING)).fill(0) };
-  openHole(lawn, { id: HOLE_ID, ...place }, TUNING);
+  openHole(lawn, { id: HOLE_ID, player: 0, ...place }, [], TUNING);
   const whole = rimLength(lawn.open);
   const drawnLength = (lines) => lines.reduce((sum, line) => sum + lengthOf(line), 0);
 

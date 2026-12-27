@@ -23,7 +23,8 @@ const FIRST_SEED = 20000;
 const LAST_SECONDS_STEP = (TUNING.roundSeconds - E2_SECONDS) * STEPS_PER_SECOND;
 
 // 两个 bot 玩完一局。mutedPlayer 从还剩 E2_SECONDS 秒起不再按动作键，继续转向。
-// 返回 { leader, leaderBefore, gap, takenSeconds, wipedAtSeconds, closings }：closings 是让格子换主人与没有让格子换主人的闭合各有几次，leaderBefore 是还剩 E2_SECONDS 秒时的领先者，
+// 返回 { leader, leaderBefore, gap, takenSeconds, wipedAtSeconds, closings }：closings 是让格子换主人的闭合、没有让格子换主人的闭合各有几次，
+// 以及有几个洞到时间的时候没有自己的格子；leaderBefore 是还剩 E2_SECONDS 秒时的领先者，
 // takenSeconds 是每一次至少 N2_CELLS 个格子换主人的时刻，wipedAtSeconds 是一种颜色第一次消失的时刻
 export function playRound(seed, mutedPlayer = null) {
   const bots = [createActBot(seed * 7 + 2), createActBot(seed * 7 + 3)];
@@ -50,6 +51,7 @@ export function playRound(seed, mutedPlayer = null) {
     }
   }
   const [first, second] = countCells(round);
+  closings.empty = round.lastHoleId - round.holes.length - closings.changing - closings.calm;
   return { leader: leaderOf(round), leaderBefore, gap: Math.abs(first - second), takenSeconds, wipedAtSeconds, closings };
 }
 
@@ -94,7 +96,7 @@ async function report(roundCount, firstSeed) {
   const wiped = shareOf(({ wipedAtSeconds }) => wipedAtSeconds !== null);
   console.log(`the middle gap at the end is ${middleOf(rounds.map(({ gap }) => gap))} cells, and one colour is gone before the end in ${percent(wiped)} of the rounds`);
   const sumOf = (name) => rounds.reduce((sum, { closings }) => sum + closings[name], 0);
-  console.log(`${percent(sumOf('calm') / (sumOf('calm') + sumOf('changing')))} of the holes that close change no cell`);
+  console.log(`${percent(sumOf('calm') / (sumOf('calm') + sumOf('changing')))} of the holes that close change no cell, and ${(sumOf('empty') / roundCount).toFixed(1)} holes in a round reach their time without a cell of their own`);
   console.log(`measured in ${((performance.now() - startedAt) / 1000).toFixed(1)} s (bots against bots, agent model)`);
 }
 

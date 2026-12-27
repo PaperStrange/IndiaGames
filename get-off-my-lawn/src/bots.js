@@ -72,7 +72,7 @@ function foresee(newHoles) {
     if (coming.length > 0 && coming[0].bornAtStep <= closesAtStep) {
       const hole = coming.shift();
       if (hole.bornAtStep >= ROUND_STEPS) continue;
-      openHole(scratch, hole, TUNING);
+      openHole(scratch, hole, waiting, TUNING);
       waiting.push(hole);
       continue;
     }
@@ -115,7 +115,7 @@ export function createActBot(seed) {
       leadWithout = foresee(ownHoles);
     }
     const worthOf = (centre, bornAtStep) => {
-      const hole = { ...centre, id: PLANNED_HOLE_ID, bornAtStep };
+      const hole = { ...centre, id: PLANNED_HOLE_ID, player: index, bornAtStep };
       const gain = (sign * (foresee([...ownHoles, hole]) - leadWithout)) / 2;
       return Math.hypot(rival.x - centre.x, rival.y - centre.y) < HOLE.radius ? gain + TOSS_WORTH : gain;
     };
