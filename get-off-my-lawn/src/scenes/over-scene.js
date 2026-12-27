@@ -33,7 +33,7 @@ export class OverScene extends Phaser.Scene {
     addLawnPicture(this, result.lawn, { x: width / 2, y: height * LAWN_PICTURE.heightFraction, scale: LAWN_PICTURE.scale, poses });
     const addLine = (heightFraction, content, size, role) =>
       addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5);
-    addGameName(this, width / 2, height * 0.053, 36);
+    addGameName(this, width / 2, height * 0.062, 36);
     addLine(0.15, t(result.reason), 42, 'title');
     // 每个玩家一行成绩，玩家的标记在这一行的左边
     result.players.forEach((player, index) => {
