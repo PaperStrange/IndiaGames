@@ -37,6 +37,7 @@ The threshold of this session is 367,000 of 400,000 tokens. `get_session` renews
 | 14:59 | 4:54 | The full check has passed on House lights | 275,155 |
 | 15:50 | 5:45 | The cold play and the review start | 284,425 |
 | 15:57 | 5:52 | The review is in, the repairs start | 307,661 |
+| 16:50 | 6:45 | The reading before the files of hour 7 | 341,202 |
 
 ## 3. A fresh reader, three times
 
@@ -92,6 +93,7 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 | The cold play | 35 | 13 | 15:51 to 16:04 |
 | Four repairs, second engineer | 25 | 34 | 15:57 to 16:31 |
 | Second reading: "ready" once the full check passes | 10 | 5 | 16:31 to 16:36 |
+| Full check of `e28f716`: one frame of the browser suite was missed | 7 | 9.1 | 16:36 to 16:45 |
 | The round in the owner's place, by an agent | | 9 | 13:28 to 13:37 |
 
 | Before the launch of | UTC | 5-hour window | `seven_day` | Second weekly field |
@@ -108,6 +110,7 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 | Look direction, repair of House lights | 13:49 | 52% (13:34) | 59% | 36% |
 | End of the first window | 14:59 | 58% | 60% | 36% |
 | The cold play, the review | 15:51 | 6% (new window since 15:00) | 61% | 36% |
+| Before the files of hour 7 | 16:45 | 28% | 64% | 38% |
 
 ## 6. The ten findings that would cost the most
 
