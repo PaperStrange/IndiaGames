@@ -1,6 +1,6 @@
 # Submission sheet: Get Off My Lawn 0.1.0
 
-The filled copy of `docs/ggj-2027/sheets/submission.md` for the practice day of 27 December 2026. Nothing is published or uploaded. Fields of the owner keep the word "owner". A field marked LEAD waits for the finished package.
+The filled copy of `docs/ggj-2027/sheets/submission.md` for the practice day of 27 December 2026. Nothing is published or uploaded. Fields of the owner keep the word "owner".
 
 ## The build
 
@@ -8,12 +8,12 @@ The filled copy of `docs/ggj-2027/sheets/submission.md` for the practice day of 
 |---|---|---|
 | Game id and version | team | `get-off-my-lawn` 0.1.0 |
 | Source commit | team | `a7b513f17c4f04369046be5cf5fb783178faaa91` |
-| Build zip, size and SHA-256 | team | `get-off-my-lawn-0.1.0-build.zip`, LEAD: size and SHA-256 |
-| Source zip, size and SHA-256 | team | `get-off-my-lawn-0.1.0-source.zip`, LEAD: size and SHA-256 |
-| Build manifest, SHA-256 | team | `get-off-my-lawn-0.1.0.json`, LEAD: SHA-256 |
-| The unzipped build was played by | team, and owner by hand | LEAD: which agent, how, and with what result. By hand: owner |
+| Build zip, size and SHA-256 | team | `get-off-my-lawn-0.1.0-build.zip`, 459596 bytes, `7f7080bf473d00bab89ab38099685aef05a0e5c96b31640320b47332974a7602` |
+| Source zip, size and SHA-256 | team | `get-off-my-lawn-0.1.0-source.zip`, 567619 bytes, `8261ed96e0c1a2ca227654d308129a735ae32fbf34014faee5c899043b1646fd` |
+| Build manifest, SHA-256 | team | `get-off-my-lawn-0.1.0.json`, 780 bytes, `40ac392f6bdab907de2076d7fa57bf31c889228fbc5f555eb734ab8284b2de02` |
+| The unzipped build was played by | team, and owner by hand | `scripts/capture-play.mjs play`, one full round of 77.5 seconds with random keys from title to result, automated demo QA. Opened once from its file address: title shown, no page error, no network request. By hand: owner |
 | Languages, and which are unreviewed drafts | team | English; Japanese (draft) and Simplified Chinese (draft), both written by an agent and read by no fluent person |
-| Sent to the owner, and saved by the owner on the laptop: both zips, `SHA256SUMS`, `captures/` and `round.mp4` | team, then owner | LEAD: what was sent. Saved on the laptop: owner |
+| Sent to the owner, and saved by the owner on the laptop: both zips, `SHA256SUMS`, `captures/` and `round.mp4` | team, then owner | The places of all files on the machine of the practice day. Saved on the laptop: owner |
 
 **The same package again**, from the repository root. The last command prints three lines that end in `:1` when the three hashes above are filled in and match.
 
@@ -168,7 +168,7 @@ No upload follows. A ticked line was checked by an agent in the files.
 - [x] The game holds no other third-party item: no picture, sound or font file is in its folder.
 - [ ] The play link shows this version: none, nothing is published.
 - [x] No bracket is left in the texts.
-- [ ] The list of the files in the source zip has been read once: LEAD.
+- [x] The list of the files in the source zip has been read once by the lead: code, tests, engine, licences, no working record.
 - [ ] The statement of AI use matches what was done: drafted from `DESIGN.md` and the record of the day; owner approves.
 - [x] No person is named on this sheet. "PaperStrange" stands in the licence line.
 
