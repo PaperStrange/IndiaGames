@@ -16,6 +16,17 @@ The threshold of this session is 367,000 of 400,000 tokens. `get_session` renews
 - **Where I had to ask or guess:** in no place. The next step was field 9 of the note.
 - **What helped beside the note:** the summary itself held the readings of the clock, the usage and the numbers of the agents. A chat that begins again has the note and the files alone.
 
+### Summary 2, 17:18:52 UTC, hour 7:13
+
+- **Where in the day:** the engineer had just reported the repair of the browser suite, and the full check of the newer build was the next step. The owner had the four files of 16:57 and had answered "ok".
+- **Last reading before it:** 341,202 at 16:50 UTC. The harness wrote 367,537 at the summary itself.
+- **Pause:** none that a person can notice. The harness had written the summary beforehand, at about 16:08 UTC, and put it in place in 0.05 seconds. The first command ran 6 seconds later. The first summary of the day took 58 seconds.
+- **What it held:** the state of 16:08 UTC, and after it every message from 16:07 to 17:18 word for word. The summary spoke of repairs that were running, and the messages behind it showed that they were done.
+- **What it took with it:** nothing. No agent and no check ran at that moment.
+- **The first five things afterwards:** (1) the clock and the pull of the repaired check; (2) the message to myself for 17:27 removed; (3) the full check started; (4) the note written from a checkout of its own and pushed; (5) the state told to the owner in this chat.
+- **Where I had to ask or guess:** in no place.
+- **What went by unnoticed:** I saw the summary only at the reading of 17:50, in the lower number, and confirmed it in the record of the harness. The rule "tell the owner in one line about the pause" was met at 16:50, before it came. The note was not read again, because the messages of the last 70 minutes stood in the chat.
+
 ## 2. The context at the start of each row
 
 | UTC | Hour | Row | Context used |
@@ -38,6 +49,7 @@ The threshold of this session is 367,000 of 400,000 tokens. `get_session` renews
 | 15:50 | 5:45 | The cold play and the review start | 284,425 |
 | 15:57 | 5:52 | The review is in, the repairs start | 307,661 |
 | 16:50 | 6:45 | The reading before the files of hour 7 | 341,202 |
+| 17:50 | 7:45 | The reading before the pair, after summary 2 | 188,974 |
 
 ## 3. A fresh reader, three times
 
@@ -118,6 +130,7 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 | End of the first window | 14:59 | 58% | 60% | 36% |
 | The cold play, the review | 15:51 | 6% (new window since 15:00) | 61% | 36% |
 | Before the files of hour 7 | 16:45 | 28% | 64% | 38% |
+| Before the pair | 17:50 | 52% | 67% | 39% |
 
 ## 6. The ten findings that would cost the most
 
