@@ -28,3 +28,16 @@ Time: 05:53:30 UTC, hour 5:48.
 > The same build as a private page, for the minute at a telephone: [the address would stand here]
 >
 > Copy one: `Played. Words: none` or `Played. "old words" becomes "new words"`
+
+## The answer, and the message with the new words
+
+The answer came at 05:58 UTC from a `playtester`, as an agent's proposal: `Played. "Most eggs left wins! Equal eggs: a draw." becomes "Most eggs left wins! Same number? Draw!"`
+
+Time: 06:04:48 UTC, hour 5:59. Written down and sent to nobody.
+
+> Your words are in the game in three languages, and the new file passed the full check. Please delete both files whose names start with 1 and 2, and save these two in their place:
+>
+> - `1-game-17c4d85.html`: the game for the pair, with your words.
+> - `2-standby-584490c.html`: the build you have just played.
+>
+> Please play one more round on the new file 1. The Japanese line and the Chinese line are drafts.

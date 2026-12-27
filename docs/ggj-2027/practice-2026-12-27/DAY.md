@@ -45,6 +45,7 @@ Evidence class of everything here: automated demo QA, agents' texts and agent mo
 | **The files of hour 7** and the message | 7:00 | 5:47 to 5:48 | 0.3 for file 1 | Four files, each opened once from its file address; `message-hour-7.md` |
 | The owner's round on file 1 by a `playtester`, with the answer to the words | 7:00 to 7:30 | 5:48 to 5:52 | 5 | `Played. "Most eggs left wins! Equal eggs: a draw." becomes "Most eggs left wins! Same number? Draw!"`, an agent's proposal |
 | The new words entered in three languages | in the row before, about 9 with the full check | 5:53 | 0.4 | `17c4d85` |
+| The full check on the new words, and the second set of files 1 and 2 | in the row before | 5:53 to 5:59 | 5.6 and 0.3 | Passed. `1-game-17c4d85.html`, `2-standby-584490c.html` |
 
 The four repairs, chosen by the rule of the day: the slap lesson names closeness and reaches a player who never walks; the rock hangs in sight from the start of each shadow with the number of eggs it takes; shadow and ring lie under the texts; the quick check asks for a shadow passed on. The lead read the places of the last three in the code before the brief. The other findings stand in `yours-i-think/DESIGN.md`, "For the days after". The machine of the session restarted at about 02:42 UTC during the cold play. Every file was there afterwards; the `playtester` lost one log and played its two rounds again.
 
@@ -79,6 +80,7 @@ The findings of the round on `53415d3`, reported by the agent and untried by the
 | 05:03:19 | 4:58 | 1% | 41% | the reset at 05:00; the second change of lead |
 | 05:21:53 | 5:16 | 15% | 43% | the repair of the refused slap |
 | 05:27:37 | 5:22 | 16% | 43% | the full check |
+| 05:56:19 | 5:51 | 21% | 44% | the second repair, the full check; the owner's round runs |
 
 From 02:31 to 03:08 one engineer worked for 20 minutes, one agent played, and one reviewed. How much of the 46 points belongs to other sessions is unknown.
 
