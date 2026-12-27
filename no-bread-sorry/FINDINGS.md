@@ -16,9 +16,9 @@ The numbers are those of `bless-you/FINDINGS.md` on branch `checkpoint/practice-
 | F-4 | open | The stand-in `LICENSE` is committed with the scaffold; the package comes later |
 | F-5 | holds in use | Line 28 names the week that counts |
 | F-6 | holds in use | Saved after each row on `checkpoint/kickoff-extinction-2026-12-27`; the block runs as printed |
-| F-7 | holds in use | Installation and full check of the scaffold together 2.5 minutes, range in the files 2.3 to 4 |
+| F-7 | returned | The scaffold kept to the 2.3 to 4 minutes of the files. The built game took 3.2 at 02:25, and 5.6 to 7.1 on four processors in the four runs from 03:03 on |
 | F-8 | holds in use | All three checks used the same "Wait" with its 0.3 s |
-| F-9 | open | No circle of plans was reported today; the text of `.claude/agents/game-master.md` is unread |
+| F-9 | not reached today | `.claude/agents/game-master.md:24` ends the search at the second change; no circle of plans was reported today |
 | F-10 | holds in use | Every row counts from press to press |
 | F-11 | holds in use | After row c no cell read "not measured" |
 | F-12 | holds in use | The change named for the picked pitch missed its purpose (48.0% before, 45.5% after) and stayed out |
@@ -27,25 +27,25 @@ The numbers are those of `bless-you/FINDINGS.md` on branch `checkpoint/practice-
 | F-15 | holds in use | Each place in the order came with its reason |
 | F-16 | holds in use | Gate 4 reads hour 3 in the scaffold and in the plan |
 | F-17 | not reached today | The window opened by itself at 00:00 UTC |
-| F-18 | open | |
-| F-19 | open | |
-| F-20 | open | |
-| F-21 | open | |
+| F-18 | not reached today | The rule of 15 minutes for gate 4 stands in both files; each answer came before they were over |
+| F-19 | not reached today | The rule for two looks that pass stands in the plan; the digit of the look came |
+| F-20 | holds in use | The lead wrote the list by its rule, and the search for the words ran on it |
+| F-21 | holds in use | The plan names both looks and their commands; both were read, one after the other |
 | F-22 | holds in use | Every model ran at 60 steps a second |
-| F-23 | open | |
-| F-24 | open | |
-| F-25 | open | |
-| F-26 | open | |
-| F-27 | open | |
-| F-28 | open | |
-| F-29 | open | |
+| F-23 | holds in use | `listFigures` names the part under each mark. For another case, a number that a player walks in front of, this game changed 7 lines of `tests/look-browser.mjs` |
+| F-24 | not reached today | The wave was left out after the "no", so no wave card stood beside a look direction |
+| F-25 | not reached today | `/jam-keep` belongs to 3 January |
+| F-26 | holds in use | File 3 opens for two players; Space and Enter start a round for both, with the goal line |
+| F-27 | holds in use | The rule names the build for both cases, and it chose files 1 and 2 |
+| F-28 | holds in use | The block made three files in 13 seconds and file 1 in under 10; each opened from its file address with no error and no request |
+| F-29 | holds in use | The goal line stands in the round and on the result of the session build |
 | F-30 | open | |
-| F-31 | open | |
-| F-32 | open | |
+| F-31 | holds in use | Four repairs, chosen by the rule |
+| F-32 | holds in use | "M11 no gap between two frames above 50 ms during a round" |
 | F-33 | open | |
 | F-34 | open | The titles and counters of the pitches were read against limit 5; the words of a cold player come later |
-| F-35 | open | |
-| F-36 | open | |
+| F-35 | holds in use | The review ran at its hour and found four things, all repaired |
+| F-36 | holds in use | `src/steps.js` turns every frame rate into steps of 1/60 s |
 
 ## The findings of this day
 
