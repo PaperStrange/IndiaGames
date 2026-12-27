@@ -1,13 +1,32 @@
 ---
 name: checkpoint
-description: Write a restart checkpoint and update the handover so another session can continue without this conversation. Use when the owner says usage or allowance is low, asks to stop, pause or hand over, or at the end of a working session with unfinished work.
+description: Write a restart checkpoint and update the handover so another session can continue without this conversation. Use when the owner says usage or allowance is low, asks to stop, pause or hand over, or at the end of a working session with unfinished work. Its section "The note of the day" is also used on a jam day or a rehearsal, after every finished row, while the work goes on.
 ---
 
 # Checkpoint
 
-The owner's standing instruction: when remaining usage is low, stop new work at a safe boundary and leave a restart record. Once this skill is invoked, no new work starts.
+The owner's standing instruction: when remaining usage is low, stop new work at a safe boundary and leave a restart record. Once this skill is invoked for a stop, a pause or a handover, no new work starts. The note of the day is written between two rows, and the work goes on.
 
 `AGENTS.md` and `CLAUDE.md` govern every step.
+
+## The note of the day
+
+On a jam day or a rehearsal the lead writes `CHECKPOINT.md` in the folder of the game after every finished row, commits it and pushes it. Until the game has a folder, the note stands in `.scratch/kickoff-<theme>/` and is saved with the commands of "Saved after each row" in `/jam-kickoff`. The note holds the present state alone, and each version replaces the one before it, which git keeps. It has ten fields, always in this order, and a field without content reads "none":
+
+1. the commit that the pair, or a visitor, would play now;
+2. the last commit that passed the full check;
+3. the commit of each numbered file that the owner has;
+4. the owner's answers of the day, word for word, each with its hour;
+5. the game id, the folder, the local and the remote branch of the game, and the same for the pitch ranked next;
+6. what runs now: each agent with its id, its files and the end of its clock limit, and each message to yourself with its id;
+7. what may start while an answer is awaited;
+8. what happens when the check that runs now fails;
+9. the next three steps, each with its commands and the routine or the row of the plan that describes it;
+10. the files outside git, each with the command that makes it again or the place of its second copy.
+
+After an automatic summary you read this note, the rows of the plan that are left and the routine of the present row again. You compare the head of the branch on the remote with fields 1, 2 and 9, and go on in the same chat with the first of the next steps. A session that takes over does the same. At the end of the day the steps below make the restart record from the note.
+
+## The restart record
 
 1. **Reach a safe boundary.** Finish the edit in hand, or restore the file to its earlier state by editing it by hand, so that every touched branch builds and its quick checks pass. Stop each server, watcher and background agent you started. A long suite that cannot finish in the time left is recorded as unchecked.
 2. **Preserve.** Commit coherent work on the branch it belongs to, push normally, and confirm the remote commit. Force-pushing, resetting, stashing and deleting are forbidden. Changes that belong to someone else, or whose purpose is unclear, stay as they are and are listed in the checkpoint. A cloud session can lose its machine, and everything outside git is lost with it. Commit a script that found a defect. For a package, commit its filled sheet with the source commit and the lines of `SHA256SUMS`, commit its build manifest, and give the owner both zips for the laptop. "Jam submission package" in `.claude/agents/release-integrator.md` gives the path of both records and the four fields that keep the word "owner", because the repository is public.

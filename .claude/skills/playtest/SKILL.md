@@ -7,7 +7,7 @@ description: Check and cold-play a game build. Run its automated checks, have th
 
 Input: a game. One of the five existing games (by name, id or branch) or the slug of a starter-based game. When the name fits more than one game, ask the owner which one.
 
-You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. Before the first launch, take the usage reading ("The reading" in `docs/ggj-2027/SWARM.md`).
+You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. Before the first launch, take the usage reading ("The reading" in `docs/ggj-2027/SWARM.md`). On a jam day or a rehearsal "One lead, one chat" in the same file holds: you read a file when its step begins, every brief asks for a report of at most ten lines, and the note of the day (`/checkpoint`) follows after the routine.
 
 1. **Identify the build.** Existing game: read its `docs/handover/<game-id>.md` on `main` for the branch, the checks and the current version, then make a real checkout, because the browser suites record the commit:
 

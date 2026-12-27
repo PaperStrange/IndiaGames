@@ -7,7 +7,7 @@ description: Decide what happens to a game after a jam or a rehearsal. Puts what
 
 Input: a game (slug or name).
 
-You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. Before the first launch, take the usage reading ("The reading" in `docs/ggj-2027/SWARM.md`). The agents of steps 1 to 4 write different files, so they start in one message, as many as "Wave size" in the same file allows. The agent of step 5 starts when their reports are in.
+You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. Before the first launch, take the usage reading ("The reading" in `docs/ggj-2027/SWARM.md`). The agents of steps 1 to 4 write different files, so they start in one message, as many as "Wave size" in the same file allows. The agent of step 5 starts when their reports are in. Every brief asks for a report of at most ten lines, and you read a file when its step begins ("One lead, one chat" in the same file).
 
 **In the closing row of a rehearsal or a jam** you launch no agent. The owner writes the lines of step 1, the results of the gates and five lines of lessons. You read the log with `npm run read:session -- <log file>`, enter its measures and the numbers of step 2 in `DESIGN.md`, commit and push. The routine goes on on a later day with the packet of step 1, where one is due, and with step 3.
 

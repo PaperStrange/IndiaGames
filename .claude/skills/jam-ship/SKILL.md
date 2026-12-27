@@ -7,7 +7,7 @@ description: Publish a game build. Final checks, independent review, a versioned
 
 Input: a game (slug or name) and what the owner wants published: a **jam submission package**, a **development preview on the dashboard**, or both. When the owner has not said which, ask. Both are development builds. An official release follows the separate human-gated path in `docs/RELEASE-POLICY.md`.
 
-You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. Before the first launch, take the usage reading ("The reading" in `docs/ggj-2027/SWARM.md`).
+You are the lead. `AGENTS.md` and `CLAUDE.md` govern every step. Before the first launch, take the usage reading ("The reading" in `docs/ggj-2027/SWARM.md`). On a jam day or a rehearsal "One lead, one chat" in the same file holds: you read the sheet of a step when the step begins, every brief asks for a report of at most ten lines, and the note of the day (`/checkpoint`) is written and pushed after steps 4, 5 and 7.
 
 At a jam the routine runs twice on the last stretch, at the hours of "The last day, counted back from the demos" in `docs/ggj-2027/PLAYBOOK.md`. On the evening of day two, steps 1 to 7 make a version that could be submitted. The commit of the last change also raises the version in `package.json`, because an export refuses a version that exists. Steps 4 to 7 run on that commit, and step 8 follows. When that version fails a check, the version of the evening is the entry.
 
