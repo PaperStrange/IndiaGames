@@ -1,0 +1,5 @@
+act against never: row wins 100.0%, column wins 0.0%, draws 0.0% | moment by second 15 in 0.0% of rounds, 0.0 a round, first at undefined s (middle round) | key without effect for the row 0.5 s a round | points of both 137.8
+act against answer: row wins 100.0%, column wins 0.0%, draws 0.0% | moment by second 15 in 0.0% of rounds, 0.0 a round, first at undefined s (middle round) | key without effect for the row 0.5 s a round | points of both 137.8
+act against act: row wins 42.5%, column wins 40.5%, draws 17.0% | moment by second 15 in 100.0% of rounds, 10.9 a round, first at 9.7 s (middle round) | key without effect for the row 10.5 s a round | points of both 137.8
+act against mash: row wins 100.0%, column wins 0.0%, draws 0.0% | moment by second 15 in 100.0% of rounds, 3.3 a round, first at 3.6 s (middle round) | key without effect for the row 1.4 s a round | points of both 137.8
+never against never: row wins 0.0%, column wins 0.0%, draws 100.0% | moment by second 15 in 0.0% of rounds, 0.0 a round, first at undefined s (middle round) | key without effect for the row 0.0 s a round | points of both 0.0
