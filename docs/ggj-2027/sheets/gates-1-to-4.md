@@ -44,7 +44,7 @@ Player 1: visitor ____ Player 2: visitor ____ / a stand-in / the owner, seated b
 | One says something to the other | | | |
 | A laugh or a shout | | | |
 
-**The game stops, no key does anything for ten seconds, or a file shows no title after ten seconds:** say X. 1. With every yes to A3, press 0, which saves the log; a frozen page saves none, so go on after five seconds. Where no title ever showed, leave the 0 out. 2. Load the page again, once. 3. At the second stop press 0 once more and open the next file, 2 and then 3; set English and the volume. Each file is loaded again once. B is said once only, when a title shows. None of this is help. The stopwatch goes on. First stop at ______ The screen showed: ______________ File played: 1 / 2 / 3
+**The game stops, no key does anything for ten seconds, or a file shows no title after ten seconds:** say X at each stop; before the guests are there, say nothing. 1. With every yes to A3, press 0, which saves the log; a frozen page saves none, so go on after five seconds. Where no title ever showed, leave the 0 out. 2. Load the page again, once. 3. At the second stop press 0 once more and open the next file, 2 and then 3; set English and the volume. Each file is loaded again once. B is said once only, when a title shows. None of this is help. The stopwatch goes on. First stop at ______ The screen showed: ______________ File played: 1 / 2 / 3
 
 **5. A card and a pen for each player, before they talk.** Say F and wait until both have written. Say G and wait again. Then say H to both; visitor 1 answers first, then visitor 2. With every yes to A3, press 0: the file `session-<date and time>.json` lies in the browser's download folder. Stop the camera. The answers for the gates are complete: turn the page.
 

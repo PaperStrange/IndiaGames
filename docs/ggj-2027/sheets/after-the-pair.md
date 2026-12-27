@@ -44,7 +44,7 @@ Telephone and browser: ________________________ Date: ____________ Nobody had th
 
 Send the three readings to the lead. One "no" goes to the starter workshop as a defect, with the telephone and the browser.
 
-**With one guest: the lines A1 and B.** You sit beside the guest and play the other side. Say these two in the place of A1 and B of the session sheet. Every other line is said as printed.
+**With one guest: the lines A1 and B.** You sit beside the guest and play the other side. Say these two in the place of A1 and B of the session sheet. Every other English line is said as printed; the Chinese and Japanese ones are spoken to one person.
 
 | | English | 简体中文（草稿） | 日本語（下書き） |
 |---|---|---|---|

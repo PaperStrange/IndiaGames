@@ -125,7 +125,7 @@ When the sample is played, gate 2 reads "not tested", and gate 3 and every measu
 - A file that shows no title after ten seconds: it holds no log, and the key 0 does nothing there. The owner loads the page again, once, and after ten more seconds opens the next standby file.
 - On each new file the owner sets English and the volume before the pair goes on. B is said once in the evening, in front of the first file that shows its title. The line X, the reload and the change of file are no help and stay out of the help table.
 - The stopwatch goes on, and the limits of the parts stay. The lost minutes come out of the second game.
-- Every saved file goes to the lead. The lead reads each one, and the log with the first full round is the log of the pair.
+- Every saved file goes to the lead. The lead reads each one. Of the files saved after the pair sat down, the one with the first full round is the log of the pair.
 
 **The pair stays on the file that works.** No repair of file 1 starts while they are at the table, and they do not go back to it: they know the game by then, and a second start would answer no question of a first play. After they have left, the owner tells the lead what the screen showed. The fault is the first repair of 4 January, and the texts of the package name it.
 
@@ -201,7 +201,7 @@ Seven practice themes remain: *Echo · Thaw · Threshold · Too Many · Unfold �
 - [ ] Both looks pass the look reader, or the day runs in plain shapes.
 - [ ] The owner has files 3 and 4 of the standby rule, the sample and Same Potato, and has opened each once on the laptop.
 - [ ] The owner has one message with the owner's moments of the day and the link of the chat "Rehearsal 2".
-- [x] A fresh agent that holds the session sheet alone says what the owner does and says at ten clock times of the day, and nine of ten answers or more agree with a key written beforehand. On 26 December 2026 ten of ten agreed; the places that this agent found unclear were reworded afterwards (pull request #93). A second fresh agent read the moments that changed after the practice day, with the same result on the same day; the places that it found unclear were reworded afterwards (pull request #106).
+- [x] A fresh agent that holds the session sheet alone says what the owner does and says at ten clock times of the day, and nine of ten answers or more agree with a key written beforehand. On 26 December 2026 ten of ten agreed; the places that this agent found unclear were reworded afterwards (pull request #93). A second fresh agent read the moments that changed after the practice day, with the same result on the same day; the places that it found unclear were reworded afterwards (pull request #106). A third fresh agent read the message of the day, the session sheet and "After the pair" on 27 December: ten of ten agreed, and the six places that it found unclear were reworded afterwards.
 - [ ] The 5-hour window of 2 January opens five hours before the wave. On the evening of 31 December the lead schedules one small call for that moment, counted from the hour of the pair, which is 17:00 when the owner names no other.
 
 **1 January.** Every session rests and no scheduled task runs, so that the 5-hour window is free when the clock starts. The starter, the sheets and the readings below stay unchanged until the pair has played.
