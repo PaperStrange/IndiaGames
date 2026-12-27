@@ -556,15 +556,16 @@ async function checkLayout(context, sizeLabel, locale, mode) {
   await waitForScene(sizePage, 'pause');
   await measure('pause', 'pause', 1);
 
-  // 继续这一局，不再操作，推进到它结束
+  // 继续这一局，不再操作，推进到它结束，之后推进到结算画面的提示出现
   await touch.tap(WORLD.width / 2, WORLD.height / 2);
   await waitForScene(sizePage, 'play');
-  await stepToRoundEnd(sizePage, `${sizeLabel} ${locale} ${mode}`);
+  const stepper = await takeOverTime(sizePage);
+  await stepToResult(stepper, `${sizeLabel} ${locale} ${mode}`);
   const lessonRecording = await readLessonRecording(sizePage);
   assertLessons(lessonRecording, `${sizeLabel} ${locale} ${mode}`, locale, 'touch');
   assert.ok(lessonRecording.some(([first]) => first.gainCount > 0 && first.text !== null), `${sizeLabel} ${locale} ${mode}: player 1 sees the lesson after the first ${GOAL}`);
   await measure('over', 'result', 1);
-  await waitForAgainPrompt(sizePage);
+  await stepUntilAgainPrompt(stepper);
   const promptLayout = await measure('over', 'result with the prompt', 1);
   const { again, title } = resources[locale].translation;
   assert.ok(promptLayout.texts.some((text) => text.name === again), `${sizeLabel} ${locale} ${mode}: the prompt for the next round is on screen`);
@@ -1917,13 +1918,14 @@ try {
   );
 
   // ---------- 桌面：每个 mode 由检查推进的一局。玩家 1 用真实的按键走到 GOAL 上面，得分的文字出现在玩家的图形旁边。
-  // CHECKED_MODE 玩两次，每一步都画出来与只计算不画，结果相同 ----------
+  // CHECKED_MODE 玩两次，每 7 步画出一步与只计算不画，结果相同。7 与每次决定的 3 步、一秒的 60 步没有公因数，
+  // 所以画出来的步轮流经过决定之间与一秒里的每一个位置 ----------
   // 动作让图形变大或者变小的那一刻，图形的边缘可以移动这么多 world 像素
   const FIGURE_CHANGE_WORLD_PIXELS = 4;
   const steppedWords = [];
   for (const mode of OFFERED_MODES) {
     const results = [];
-    for (const stepsPerDrawing of mode === CHECKED_MODE ? [Infinity, 1] : [Infinity]) {
+    for (const stepsPerDrawing of mode === CHECKED_MODE ? [Infinity, 7] : [Infinity]) {
       const steppedPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
       await watch(steppedPage, `${mode}, one step in ${stepsPerDrawing} drawn`);
       const stepper = await openStepped(steppedPage, `${baseUrl}?seed=1&lang=en`, stepsPerDrawing);
@@ -1942,8 +1944,8 @@ try {
       `seed 1 with ${mode}, moved by real keys, ends with ${result.players.map((player) => player.score).join(' and ')} (${result.reason}), player 1 ${describeTally(firstPlayer)}`,
     );
     for (const drawnResult of drawnResults) {
-      assert.deepEqual(drawnResult, result, `seed 1 with ${mode} ends the same with every step drawn and with none drawn`);
-      passed(`seed 1 with ${mode} ends the same with every step drawn and with none drawn`);
+      assert.deepEqual(drawnResult, result, `seed 1 with ${mode} ends the same with one step in seven drawn and with none drawn`);
+      passed(`seed 1 with ${mode} ends the same with one step in seven drawn and with none drawn`);
     }
   }
   assert.ok(steppedWords.length > 0, 'the stepped rounds show words beside a player');

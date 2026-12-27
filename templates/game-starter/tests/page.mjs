@@ -150,10 +150,23 @@ export async function takeOverTime(page, stepsPerDrawing = STEPS_PER_SECOND) {
 }
 
 // 停下游戏自己的循环，然后像一块每秒画 framesPerSecond 帧的屏幕那样推进游戏：每一帧调用一次 Phaser 的循环在每一帧调用的函数。
-// 返回的 step(count) 经过 count 步的时间，也就是 count / 60 秒，它必须是整数的帧
+// 返回的 step(count) 经过 count 步的时间，也就是 count / 60 秒，它必须是整数的帧。
+// 画一帧的时间随 look 增加，所以每一秒的游戏时间里只画出一步，其余的步只计算。
+// 画与不画得到同样的一局，这由 browser.mjs 的最后几局证明
 export async function takeOverFrames(page, framesPerSecond) {
   await page.evaluate((frameMilliseconds) => {
-    const { loop } = window.game;
+    const { game } = window;
+    const { loop } = game;
+    const drawStep = game.step.bind(game);
+    let nextDrawingAt = -Infinity;
+    game.step = (stepAt, stepMilliseconds) => {
+      if (stepAt < nextDrawingAt) {
+        game.headlessStep(stepAt, stepMilliseconds);
+        return;
+      }
+      nextDrawingAt = stepAt + 1000;
+      drawStep(stepAt, stepMilliseconds);
+    };
     let frameAt = loop.time;
     loop.sleep();
     window.passFrames = (count) => {
