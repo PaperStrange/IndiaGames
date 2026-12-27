@@ -1,0 +1,14 @@
+2026-12-27T10:45:35.630Z table {"lungeEvery":1.1,"driftTime":0.6,"shoveCd":1.4,"holderSpeed":180} Gdash
+Act = Gdash
+act : act        45.0 :  52.0
+act : never     100.0 :   0.0   act : answer 100.0 :   0.0
+never : never     0.0 :   0.0   answer : answer   0.0 :   0.0
+behind (lag 1000000000) : act  11.0 :  89.0  act : behind  91.5 :   8.5  : never 100.0 :   0.0  never :   0.0 : 100.0  : answer  99.5 :   0.5  : behind  51.0 :  46.5
+behind (lag 20) : act  42.5 :  55.5  act : behind  50.5 :  46.0  : never 100.0 :   0.0  never :   0.0 : 100.0  : answer  99.5 :   0.5  : behind  51.0 :  46.5
+clock 1.1 : act  a  27.5 :  72.5  b  45.0 :  52.0 (rounds with an added press 0)  stronger a
+clock 0.6 : act  a  26.0 :  74.0  b  45.0 :  52.0 (rounds with an added press 0)  stronger a
+clock 0.8 : act  a   1.0 :  99.0  b  45.0 :  52.0 (rounds with an added press 0)  stronger a
+clock 0.25 : act  a  21.5 :  76.0  b  45.0 :  52.0 (rounds with an added press 0)  stronger a
+clock 1.4 : act  a   0.5 :  99.5  b  45.0 :  52.0 (rounds with an added press 0)  stronger a
+clock 2 : act  a   0.0 : 100.0  b  45.0 :  52.0 (rounds with an added press 0)  stronger a
+clock 6 : act  a   0.0 : 100.0  b  45.0 :  52.0 (rounds with an added press 0)  stronger a

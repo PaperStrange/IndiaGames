@@ -1,0 +1,2 @@
+2026-12-27T10:46:55.782Z chain {"lungeEvery":1.1,"driftTime":0.6,"shoveCd":1.4,"holderSpeed":180} Gfardash
+longest chain of pushes in one holding 4; rounds by their longest chain {"1":2,"2":227,"3":315,"4":456}; pushes during the 0.8 s  13.7 a round

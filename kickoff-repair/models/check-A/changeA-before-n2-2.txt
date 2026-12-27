@@ -1,0 +1,5 @@
+2026-12-27T10:44:25.258Z n2 {"lungeEvery":1.1,"driftTime":0.6,"shoveCd":1.4,"holderSpeed":180} Gdash,Gfight,Gfarfight,Gfardash
+N2 Gdash: by 15 s  91.3% of 1000, any 100.0%, robs  12.2, shoves  22.1, cork flies  20.6, middle first   5.0 s
+N2 Gfight: by 15 s  90.4% of 1000, any 100.0%, robs  11.8, shoves  22.3, cork flies  20.4, middle first   6.2 s
+N2 Gfarfight: by 15 s  92.4% of 1000, any 100.0%, robs  12.4, shoves  22.7, cork flies  21.9, middle first   6.3 s
+N2 Gfardash: by 15 s  95.3% of 1000, any 100.0%, robs  13.5, shoves  22.7, cork flies  21.6, middle first   4.0 s

@@ -1,0 +1,3 @@
+2026-12-27T10:46:10.067Z rest {"lungeEvery":1.1,"driftTime":0.6,"shoveCd":1.4,"holderSpeed":180,"pushWait":1} Gdash
+Q6 act: mean  59.7 s, worst  67.9 s ( 90.6%), longest run of rest 1.63 s
+Q6 7.5 a second: mean  68.6 s, worst  68.9 s ( 91.9%), longest run of rest 2.87 s

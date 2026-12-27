@@ -1,0 +1,9 @@
+2026-12-27T10:44:25.257Z duel {"lungeEvery":1.1,"driftTime":0.6,"shoveCd":1.4,"holderSpeed":180,"pushWait":1} Gfar,Gdash,Gfight,Gfarfight,Gfardash,G,Gcamp
+row against column, won : lost, 200 rounds
+G        G  49.0 :  49.5 | Gcamp  49.0 :  43.0 | Gdash  33.0 :  62.5 | Gfar  39.0 :  59.0 | Gfardash  31.5 :  66.0 | Gfarfight  33.0 :  65.0 | Gfight  34.5 :  62.5
+Gcamp    Gcamp  42.5 :  50.0 | Gdash  32.0 :  64.0 | Gfar  36.0 :  61.0 | Gfardash  34.0 :  62.5 | Gfarfight  32.5 :  63.0 | Gfight  35.5 :  61.5
+Gdash    Gdash  49.5 :  47.0 | Gfar  59.0 :  35.0 | Gfardash  43.0 :  52.0 | Gfarfight  49.0 :  47.5 | Gfight  51.5 :  45.0
+Gfar     Gfar  48.0 :  51.5 | Gfardash  47.0 :  50.0 | Gfarfight  41.5 :  57.0 | Gfight  47.0 :  50.0
+Gfardash Gfardash  49.5 :  46.5 | Gfarfight  54.0 :  44.0 | Gfight  49.5 :  46.0
+Gfarfight Gfarfight  41.5 :  55.5 | Gfight  51.0 :  44.0
+Gfight   Gfight  49.0 :  49.5

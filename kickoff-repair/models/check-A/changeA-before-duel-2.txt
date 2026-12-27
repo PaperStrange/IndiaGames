@@ -1,0 +1,4 @@
+2026-12-27T10:45:06.884Z against {"lungeEvery":1.1,"driftTime":0.6,"shoveCd":1.4,"holderSpeed":180} Gfar
+Gchain : Gfar   6.5 :  92.5
+Gfarcalm : Gfar   7.0 :  93.0
+Gaccept : Gfar   0.5 :  99.5

@@ -131,6 +131,9 @@ const STYLES = {
   Gfar: { range: 210, brave: 0.5, fight: 210, ring: 1, flee: 1 },
   Gcamp: { range: 175, brave: 1, fight: 185, ring: 3, flee: 0.3 },
   Gdash: { range: 175, brave: 1, fight: 185, ring: 1, flee: 1, dash: true },
+  Gfarfight: { range: 210, brave: 1, fight: 210, ring: 1, flee: 1 },
+  Gfardash: { range: 210, brave: 1, fight: 210, ring: 1, flee: 1, dash: true },
+  Gfarblind: { range: 210, brave: 0.5, fight: 210, ring: 1, flee: 1, blind: true },
   Gfarcalm: { range: 210, brave: 0, fight: 0, ring: 1, flee: 1 },
   Gfarcamp: { range: 210, brave: 0.5, fight: 210, ring: 2, flee: 1 },
   Gaccept: { range: 175, brave: 0, fight: 0, ring: 3, flee: 0 },
@@ -181,6 +184,8 @@ function decide(s, i, b, m, style, rng) {
   if (b.holder === i) {
     if (st.brave > m.dare) {
       const hit = strike(st.fight);
+      // 自己的 0.8 s 可以预见：冲刺到达时推不动对手就不按
+      if (T.pushWait && !st.blind && me.grace > Math.max(0, d - T.touch) / T.lungeSpeed) hit.press = false;
       if (hit.press) return hit;
       if (st.flee === 0 && !b.ring) return pass(hit);
     }
@@ -339,6 +344,17 @@ if (mode === 'columns') {
     console.log(`clock ${every} ${row.keep ? 'b' : 'a'} : answer`, show(cell(row, answer)), ' : behind', show(cell(row, behind)));
   }
 }
+if (mode === 'chain') {
+  // 同一次持塞期间，同一人连续推撞的次数
+  let longest = 0, early = 0; const by = {};
+  for (let k = 0; k < 1000; k++) {
+    const { s } = play([{ style }, { style }], 60000 + k), c = s.longRun ?? 0;
+    longest = Math.max(longest, c); early += s.early ?? 0; by[c] = (by[c] ?? 0) + 1;
+  }
+  console.log(`longest chain of pushes in one holding ${longest}; rounds by their longest chain ${JSON.stringify(by)}; pushes during the 0.8 s ${f1(early / 1000)} a round`);
+}
+if (mode === 'against') for (const x of process.argv[5].split(',')) console.log(`${x} : ${style}`, show(cell({ style: x }, { style })));
+if (mode === 'rest') rest(style);
 if (mode === 'table') table(style);
 if (mode === 'ends') { console.log(n2(style, 1000, 70000)); rest(style); ends(style); }
 if (mode === 'all') { table(style); console.log(n2(style)); console.log(n2(style, 1000, 70000)); ends(style); rest(style); }

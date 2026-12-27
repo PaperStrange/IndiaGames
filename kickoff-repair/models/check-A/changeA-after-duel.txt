@@ -1,0 +1,9 @@
+2026-12-27T10:43:51.729Z against {"lungeEvery":1.1,"driftTime":0.6,"shoveCd":1.4,"holderSpeed":180,"pushWait":1} Gfar
+Gfarblind : Gfar  38.0 :  59.0
+G : Gfar  39.0 :  59.0
+Gfight : Gfar  58.0 :  38.0
+Gfarcalm : Gfar  10.5 :  89.5
+D : Gfar   7.0 :  93.0
+Gchain : Gfar  10.0 :  87.0
+Gcamp : Gfar  36.0 :  61.0
+Gdash : Gfar  59.0 :  35.0
