@@ -263,6 +263,8 @@ Filled in after each working session. The owner uses these numbers, together wit
 
 Five lines after each rehearsal.
 
+27 December 2026, the practice day: "No results today: this is a practice without people." (the owner, played by another session, 18:20 UTC). No lesson of the owner, no smallest line from two metres, no ticked word.
+
 ## Credits and tools
 
 - People: the owner, who ranked the pitches and decided on the first game
