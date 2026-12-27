@@ -520,12 +520,14 @@ function describeSizes(layouts) {
 }
 
 // 一个 locale 与一个 mode 在 context 的 viewport 上的版面：用触摸依次走过标题、play、暂停与结算画面，
-// 每个画面都测量并检查，返回汇总出来的一句话
+// 每个画面都测量并检查，返回汇总出来的一句话。这样的页面有许多个同时打开，
+// 所以时间从标题画面开始就由检查推进，每个页面只画出少数几步
 async function checkLayout(context, sizeLabel, locale, mode) {
   const sizePage = await context.newPage();
   await watch(sizePage, `sizes ${sizeLabel} ${locale} ${mode}`);
   await sizePage.goto(`${baseUrl}?seed=7&lang=${locale}`);
   await waitForScene(sizePage, 'title');
+  const stepper = await takeOverTime(sizePage);
   const touch = await createTouch(context, sizePage);
   const layouts = [];
   const measure = async (sceneKey, label, expectedTargetCount) => {
@@ -543,23 +545,22 @@ async function checkLayout(context, sizeLabel, locale, mode) {
   // 标题画面的触摸目标见 TITLE_TARGET_COUNT，play scene 的是暂停控件与静音控件，暂停与结算画面的是静音控件
   await measure('title', 'title', TITLE_TARGET_COUNT);
   for (const { x, y } of startPoints(mode)) await touch.tap(x, y);
-  await waitForScene(sizePage, 'play');
+  await stepper.waitForScene('play');
   await startLessonRecording(sizePage);
   await measure('play', 'play', 2);
 
   // 用手指带玩家 1 得到一个 GOAL，他的教学换成下一项之后再测量一次
-  await scoreByFinger(sizePage, touch, `${sizeLabel} ${locale} ${mode}`);
+  await scoreByFinger(sizePage, stepper, touch);
   await measure('play', `play after the first ${GOAL}`, 2);
 
   const pauseCenter = await readControlCenter(sizePage, 'play', 'pauseControl');
   await touch.tap(pauseCenter.x, pauseCenter.y);
-  await waitForScene(sizePage, 'pause');
+  await stepper.waitForScene('pause');
   await measure('pause', 'pause', 1);
 
   // 继续这一局，不再操作，推进到它结束，之后推进到结算画面的提示出现
   await touch.tap(WORLD.width / 2, WORLD.height / 2);
-  await waitForScene(sizePage, 'play');
-  const stepper = await takeOverTime(sizePage);
+  await stepper.waitForScene('play');
   await stepToResult(stepper, `${sizeLabel} ${locale} ${mode}`);
   const lessonRecording = await readLessonRecording(sizePage);
   assertLessons(lessonRecording, `${sizeLabel} ${locale} ${mode}`, locale, 'touch');
@@ -579,9 +580,9 @@ async function checkLayout(context, sizeLabel, locale, mode) {
 const isUnderCornerControls = ({ x, y }) => x >= CORNER_CONTROLS_LEFT_X && y <= CORNER_CONTROLS_BOTTOM_Y;
 
 // 按住一根手指，跟着玩家 1 那一侧最近的 GOAL 移动，直到玩家 1 得到一个，得分的数字也已经消失。
-// 时间由检查推进，手指每 3 步移动一次。抬起之前按住的时间超过 tap 的上限，所以抬起时玩家 1 没有动作
-async function scoreByFinger(target, touch, label) {
-  const { step, resume } = await takeOverTime(target);
+// 时间由检查推进，手指每 3 步移动一次。抬起之前按住的时间超过 tap 的上限，所以抬起时玩家 1 没有动作。
+// 数字的 tween 跟随实际时间，所以数字消失之前一步一步前进；一局结束的时候它也消失，这里的循环一定会结束
+async function scoreByFinger(target, { step }, touch) {
   const area = WORLD.width / (await readRound(target)).players.length;
   const inReach = (point) => point.x < area && !isUnderCornerControls(point);
   const pressedAt = Date.now();
@@ -592,10 +593,10 @@ async function scoreByFinger(target, touch, label) {
     type = 'touchMove';
     await step(3);
   }
-  await resume();
   await target.waitForTimeout(Math.max(0, pressedAt + TUNING.input.tapMilliseconds + 100 - Date.now()));
   await touch.fingers('touchEnd', []);
-  await waitForGame(target, `${label}: the number of the score is gone`, () => window.describeEffects().effects.every(({ kind }) => kind !== 'gain text'));
+  const showsGain = () => target.evaluate(() => window.describeEffects().effects.some(({ kind }) => kind === 'gain text'));
+  while (await showsGain()) await step();
 }
 
 // 时间由检查推进的时候，从此刻起前进 stepCount 步，返回此刻与每一步之后 play scene 的效果。
@@ -1920,7 +1921,7 @@ try {
   // ---------- 桌面：每个 mode 由检查推进的一局。玩家 1 用真实的按键走到 GOAL 上面，得分的文字出现在玩家的图形旁边。
   // CHECKED_MODE 玩两次，每 7 步画出一步与只计算不画，结果相同。7 与每次决定的 3 步、一秒的 60 步没有公因数，
   // 所以画出来的步轮流经过决定之间与一秒里的每一个位置 ----------
-  // 动作让图形变大或者变小的那一刻，图形的边缘可以移动这么多 world 像素
+  // 得分与失去生命的文字出现时最多盖住玩家的图形这么多 world 像素，动作改变图形大小的那一刻有这样的重叠
   const FIGURE_CHANGE_WORLD_PIXELS = 4;
   const steppedWords = [];
   for (const mode of OFFERED_MODES) {
