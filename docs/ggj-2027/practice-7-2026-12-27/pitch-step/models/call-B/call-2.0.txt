@@ -1,0 +1,22 @@
+2026-12-27T11:05:27.297Z rattle=2.0 startDrops=1
+G-21 uncalled : Act 24.0 : 73.0
+G-21 called after 0.5 s : Act 46.0 : 48.5, lead over uncalled 22.0, against the uncalled one 73.0 : 24.5
+G-21 called after 1 s : Act 50.5 : 45.0, lead over uncalled 26.5, against the uncalled one 73.5 : 25.0
+G-21 called after 1.5 s : Act 56.5 : 41.0, lead over uncalled 32.5, against the uncalled one 80.5 : 16.5
+G-21 called after 2 s : Act 24.5 : 73.5, lead over uncalled 0.5, against the uncalled one 56.0 : 41.5
+G-21 called after 2.5 s : Act 26.0 : 71.5, lead over uncalled 2.0, against the uncalled one 45.5 : 54.5
+ends of a danger for uncalled: lost 7.8%, hit 66.1%, miss 21.9%, open 3.9%, early 0.4% of 1880
+ends of a danger for called 0.5: lost 4.1%, miss 57.4%, hit 35.6%, open 2.3%, early 0.6% of 2143
+ends of a danger for called 1: lost 4.3%, miss 56.4%, hit 36.8%, early 0.6%, open 2.0% of 2130
+ends of a danger for Act: lost 5.9%, hit 37.2%, miss 53.9%, open 2.4%, early 0.7% of 2104
+G-23 dangers a round 18.00 / 21.00 / 24.00 (tenth, middle, ninth tenth)
+  danger 1 starts at 0.65 / 0.93 / 1.42 s, in 100.0% of rounds
+  danger 2 starts at 1.07 / 2.03 / 5.68 s, in 100.0% of rounds
+  danger 3 starts at 4.03 / 5.90 / 9.98 s, in 100.0% of rounds
+  danger 4 starts at 5.88 / 9.65 / 14.10 s, in 100.0% of rounds
+  danger 5 starts at 8.98 / 13.15 / 18.38 s, in 100.0% of rounds
+  danger 6 starts at 12.23 / 16.93 / 22.23 s, in 100.0% of rounds
+  length of a danger 2.00 / 2.37 / 2.65 s
+  seconds with nothing to call: sum 28.38 / 33.07 / 37.45, longest 3.62 / 4.87 / 6.88
+  first hit with 3 drops 2.95 / 4.23 / 15.63, first hit with 1 or 2 drops 1.58 / 4.45 / 9.63, small one before the big one in 57.3%
+G-24 each player at least 2 dangers 100.0%, at least 3 99.9%, difference between the two 1.00 / 3.00 / 8.00; fourth danger by second 50 100.0%, a danger in the last ten seconds 99.7%
