@@ -1,45 +1,46 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
-import { collectMotes, huntShades, walkIntoShades } from '../src/bots.js';
+import test from 'node:test';
+import { createActBot } from '../src/bots.js';
+import { createRoundState, gainAt } from '../src/rules.js';
+import { TUNING } from '../src/tuning.js';
+import { measureRound, playRound } from './measure-rounds.mjs';
 
-const player = (changes = {}) => ({ x: 600, y: 300, isIn: true, canAct: true, ...changes });
-const field = (changes = {}) => ({ players: [player()], motes: [], shades: [], ...changes });
-
-for (const bot of [collectMotes, huntShades]) {
-  test(`${bot.name} dashes at a shade that is near, and leaves it while the dash cools down`, () => {
-    const shades = [{ x: 700, y: 300 }];
-    assert.deepEqual(bot(field({ shades }), 0), { x: 1, y: 0, act: true });
-    assert.deepEqual(bot(field({ shades, players: [player({ canAct: false })] }), 0), { x: -1, y: 0, act: false });
-  });
-
-  test(`${bot.name} goes to the nearest mote when no shade is on the field`, () => {
-    const motes = [{ x: 100, y: 300 }, { x: 650, y: 200 }];
-    assert.deepEqual(bot(field({ motes }), 0), { x: 1, y: -1, act: false });
-  });
-
-  test(`${bot.name} rests when the player is out or nothing is on the field`, () => {
-    const motes = [{ x: 100, y: 300 }];
-    assert.deepEqual(bot(field({ motes, players: [player({ isIn: false })] }), 0), { x: 0, y: 0, act: false });
-    assert.deepEqual(bot(field(), 0), { x: 0, y: 0, act: false });
-  });
+// 一局刚刚开始的样子，玩家 1 换上 changes
+function roundWith(changes, rest = {}) {
+  const round = createRoundState('duo', TUNING);
+  return { ...round, ...rest, players: round.players.with(0, { ...round.players[0], ...changes }) };
 }
+const goodPlace = { x: 540, y: 280 };
 
-test('a shade far away draws the hunter and leaves the collector at its motes', () => {
-  const far = field({ motes: [{ x: 700, y: 300 }], shades: [{ x: 100, y: 300 }] });
-  assert.deepEqual(collectMotes(far, 0), { x: 1, y: 0, act: false });
-  assert.deepEqual(huntShades(far, 0), { x: -1, y: 0, act: false });
-  assert.deepEqual(huntShades({ ...far, players: [player({ canAct: false })] }, 0), { x: 1, y: 0, act: false });
+test('the same seed gives the same round, and another seed another one', () => {
+  assert.deepEqual(measureRound(3), measureRound(3));
+  assert.notDeepEqual(playRound(3), playRound(4));
 });
 
-test('the losing bot walks into the nearest shade without a dash, and rests without one', () => {
-  const near = field({ motes: [{ x: 500, y: 300 }], shades: [{ x: 100, y: 300 }, { x: 640, y: 200 }] });
-  assert.deepEqual(walkIntoShades(near, 0), { x: 1, y: -1, act: false });
-  assert.deepEqual(walkIntoShades({ ...near, shades: [] }, 0), { x: 0, y: 0, act: false });
-  assert.deepEqual(walkIntoShades({ ...near, players: [player({ isIn: false })] }, 0), { x: 0, y: 0, act: false });
+test('a bot rips where its hole wins cells, and keeps its key in the middle of its own lawn', () => {
+  assert.ok(gainAt(roundWith(goodPlace), 0, TUNING) >= 8);
+  assert.equal(createActBot(1)(roundWith(goodPlace), 0).act, true);
+  assert.equal(createActBot(1)(roundWith({ x: 200 }), 0).act, false);
 });
 
-test('each bot plays the player whose number it is given', () => {
-  const motes = [{ x: 600, y: 100 }];
-  const players = [player({ isIn: false }), player({ x: 200, y: 100 })];
-  assert.deepEqual(collectMotes(field({ motes, players }), 1), { x: 1, y: 0, act: false });
+test('a bot waits while its key rests', () => {
+  assert.equal(createActBot(1)(roundWith({ ...goodPlace, readyAtStep: 1 }), 0).act, false);
+});
+
+test('a bot sees a change of the lawn 0.3 seconds late', () => {
+  const bot = createActBot(1);
+  const ownLawn = createRoundState('duo', TUNING).owner.map(() => 0);
+  assert.equal(bot(roundWith(goodPlace, { owner: ownLawn }), 0).act, false, 'a hole wins nothing in a lawn of one colour');
+  for (let stepCount = 3; stepCount <= 18; stepCount += 3) {
+    assert.equal(bot(roundWith(goodPlace, { stepCount }), 0).act, false, `${stepCount - 3} steps after the change`);
+  }
+  assert.equal(bot(roundWith(goodPlace, { stepCount: 21 }), 0).act, true, '18 steps after the change');
+});
+
+test('a round is left as it was by the bots', () => {
+  const round = createRoundState('duo', TUNING);
+  const before = structuredClone(round);
+  createActBot(1)(round, 0);
+  createActBot(2)(round, 1);
+  assert.deepEqual(round, before);
 });

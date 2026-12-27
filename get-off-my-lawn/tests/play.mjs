@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
-import { ACT_COOLDOWN_SECONDS, BOTS, END_REASONS, LONGEST_ROUND_SECONDS, OPENING_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
+import { ACT_COOLDOWN_SECONDS, createBots, END_REASONS, LONGEST_ROUND_SECONDS, OPENING_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
 
 // 只检查一个 mode 的检查使用它：提供两个玩家的 mode 时是这个 mode，否则是提供的那一个
 export const CHECKED_MODE = OFFERED_MODES.toSorted((first, second) => MODE_PLAYER_COUNTS[second] - MODE_PLAYER_COUNTS[first])[0];
@@ -111,11 +111,11 @@ export const stepUntilAllCanAct = ({ stepUntil }) =>
 export const stepToResult = ({ stepUntil }, label = 'a round without input') =>
   stepUntil(`${label}: the result screen shows`, LONGEST_ROUND_SECONDS, () => window.game.scene.isActive('over'));
 
-// bot 的决定要按住的方向键
+// bot 的决定要按住的方向键。八个方向的每个分量是 0、0.71 或者 1，带有浮点误差
 export function directionKeys(keys, { x, y }) {
   const codes = [];
-  if (x !== 0) codes.push(x > 0 ? keys.right : keys.left);
-  if (y !== 0) codes.push(y > 0 ? keys.down : keys.up);
+  if (Math.abs(x) > 0.5) codes.push(x > 0 ? keys.right : keys.left);
+  if (Math.abs(y) > 0.5) codes.push(y > 0 ? keys.down : keys.up);
   return codes;
 }
 
@@ -123,6 +123,7 @@ export function directionKeys(keys, { x, y }) {
 export async function playToEnd(page, step, { mode = CHECKED_MODE, stepsPerDecision = STEPS_PER_DECISION } = {}) {
   const hold = createKeyHolder(page);
   const playerKeys = PLAYER_KEYS[mode];
+  const bots = createBots();
   const acts = playerKeys.map(() => 0);
   let roundSteps = 0;
   while (!(await isSceneActive(page, 'over'))) {
@@ -130,13 +131,14 @@ export async function playToEnd(page, step, { mode = CHECKED_MODE, stepsPerDecis
     const round = await readRound(page);
     const wanted = new Set();
     for (const [index, keys] of playerKeys.entries()) {
-      const decision = BOTS[index](round, index);
+      const decision = bots[index](round, index);
       for (const code of directionKeys(keys, decision)) wanted.add(code);
       if (decision.act) {
         await page.keyboard.press(keys.act);
         acts[index] += 1;
       }
     }
+    // 方向键与动作键在同一步里到达，所以洞在这一次决定的方向上
     await hold(wanted);
     await step(stepsPerDecision);
     roundSteps += stepsPerDecision;

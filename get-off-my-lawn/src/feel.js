@@ -1,5 +1,6 @@
-import { addText, PALETTE, showChoice, SIZES } from './art.js';
+import { addText, showChoice } from './art.js';
 import { EVENTS } from './events.js';
+import { SIGN_DEPTH } from './lawn.js';
 import { prefersReducedMotion } from './motion.js';
 import { playSound } from './sounds.js';
 
@@ -11,16 +12,17 @@ const STILL_BURST_MILLISECONDS = 350;
 const STILL_BURST_COUNT = 8;
 const WORDS_MILLISECONDS = 600;
 const WORDS_TRAVEL = 48;
+const WORDS_SIZE = 32;
 
 // 一件事发生了：播放它的声音，显示它的全部画面。id 是 src/events.js 里 EVENTS 的一项。
 // details 是这一次的情况，每种声音与 effect 从里面读取自己需要的部分：
 //   x, y      发生的位置，world 像素
-//   words     显示片刻的文字，例如 "+10"
-//   figure    得到 words 的那个图形，一个 sprite 或 image，words 出现在它的上方或者下方
+//   words     显示片刻的文字，例如 "+8"
+//   box       words 出现在它的上方或者下方：{ centerX, top, bottom }，例如一个图形的 getBounds()
 //   notice    显示 words 的一个 text，它有自己的位置
-//   player    这件事属于哪个玩家，编号从 0 开始
-//   combo     玩家现在的 combo
+//   player    声音属于哪个玩家，编号从 0 开始
 //   mark      玩家身上的标记，一个 image
+//   lawn      addLawn 的返回值，changedCells 是换了主人的格子
 //   buttons   { 选项: 按钮 }，chosen 是选中的选项
 //   data      交给下一个 scene 的数据
 export function happen(scene, id, details = {}) {
@@ -39,8 +41,8 @@ export function addSparks(scene) {
   });
 }
 
-// 减少动态效果时这两种 effect 没有画面，所以使用它们的事件同时有别的 effect。单元测试检查这一点
-export const MOTION_ONLY_EFFECTS = ['shake', 'flash'];
+// 减少动态效果时这种 effect 没有画面，所以使用它的事件同时有别的 effect。单元测试检查这一点
+export const MOTION_ONLY_EFFECTS = ['shake'];
 
 export const EFFECTS = {
   // 粒子从事件的位置散开；减少动态效果时，是一个在原地停留片刻的静止图形
@@ -53,12 +55,12 @@ export const EFFECTS = {
     scene.sparks.explode(count, x, y);
   },
 
-  // 文字的底板从 figure 的上边缘开始，向上移动并逐渐淡出；上方的空间不够它移动时，它从 figure 的下边缘开始，向下移动。
-  // 所以图形露在外面，文字也一直在画面里。减少动态效果时它保持静止，到时间后消失
-  words(scene, { role }, { words, figure }) {
-    const text = addText(scene, 0, 0, words, SIZES.smallestText, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
+  // 文字的底板从 box 的上边缘开始，向上移动并逐渐淡出；上方的空间不够它移动时，它从 box 的下边缘开始，向下移动。
+  // 所以 box 里的图形露在外面，文字也一直在画面里。减少动态效果时它保持静止，到时间后消失
+  words(scene, { role }, { words, box }) {
+    const text = addText(scene, 0, 0, words, WORDS_SIZE, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
     const { width, height } = text.getBounds();
-    const { centerX, top, bottom } = figure.getBounds();
+    const { centerX, top, bottom } = box;
     const rightmostX = scene.cameras.main.width - width / 2;
     const x = Math.min(Math.max(centerX, width / 2), rightmostX);
     const isAbove = top >= height + WORDS_TRAVEL;
@@ -75,12 +77,6 @@ export const EFFECTS = {
     if (!prefersReducedMotion()) scene.cameras.main.shake(milliseconds, strength);
   },
 
-  flash(scene, { milliseconds }) {
-    if (prefersReducedMotion()) return;
-    const color = PALETTE.flash;
-    scene.cameras.main.flash(milliseconds, (color >> 16) & 0xff, (color >> 8) & 0xff, color & 0xff);
-  },
-
   // 玩家身上的标记显示片刻，出现时从大变小；减少动态效果时，它保持原来的大小
   mark(scene, { milliseconds }, { x, y, mark }) {
     mark.setPosition(x, y).setVisible(true);
@@ -89,6 +85,18 @@ export const EFFECTS = {
     if (prefersReducedMotion()) return;
     scene.tweens.killTweensOf(mark);
     scene.tweens.add({ targets: mark, scale: { from: 1.4, to: 1 }, duration: 120 });
+  },
+
+  // 等号在洞的位置停留片刻，出现时从大变小；减少动态效果时，它保持原来的大小
+  stamp(scene, { milliseconds }, { x, y }) {
+    const stamp = scene.add.image(x, y, 'calm').setDepth(SIGN_DEPTH);
+    scene.time.delayedCall(milliseconds, () => stamp.destroy());
+    if (!prefersReducedMotion()) scene.tweens.add({ targets: stamp, scale: { from: 1.3, to: 1 }, duration: 120 });
+  },
+
+  // 换了主人的格子明亮片刻，减少动态效果时也是这样：格子的颜色只改变两次
+  freshen(scene, settings, { lawn, changedCells }) {
+    lawn.freshen(changedCells);
   },
 
   // 一段文字在它自己的位置显示片刻，然后隐藏

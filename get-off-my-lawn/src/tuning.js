@@ -2,30 +2,17 @@
 // 长度单位是 world 像素（world 为 1280×720），时间单位是秒。
 export const TUNING = {
   view: { width: 1280, height: 720 },
-  roundSeconds: 30,
-  // 一局开始之后的这段时间里 dash 还不能用：两个玩家一前一后按下开始时，后一次按下不会用掉一次 dash。时钟与移动照常进行
-  opening: { safeSeconds: 0.7 },
-  player: {
-    radius: 18,
-    acceleration: 3000,
-    maxSpeed: 420,
-    damping: 0.02,
-    lives: 3,
-    safeSeconds: 1.2,
-  },
-  dash: { speed: 1240, seconds: 0.16, cooldownSeconds: 0.7 },
-  mote: { radius: 9, count: 6, score: 10, edgeMargin: 60 },
-  combo: { windowSeconds: 1.6, step: 3, maxMultiplier: 5 },
-  shade: {
-    radius: 16,
-    firstSpawnSeconds: 2,
-    spawnSeconds: 2.4,
-    minSpawnSeconds: 0.9,
-    spawnSpeedup: 0.05,
-    speed: 110,
-    speedGain: 4,
-    maxSpeed: 260,
-    smashScore: 50,
-  },
+  // 草坪：columns × rows 个正方形的格子，left 与 top 是左上角
+  field: { left: 80, top: 180, columns: 28, rows: 10, cellSize: 40 },
+  // 开始时的边界：每一行的边界在 x 加上 shifts 里这一行的数值，左边属于玩家 1
+  border: { x: 640, shifts: [80, 80, -80, -80, 0, 0, 80, 80, -80, -80] },
+  roundSeconds: 75,
+  gardener: { speed: 260, startX: [480, 800], startY: 380, edgeMargin: 20 },
+  // reach 是洞的中心到撕洞的玩家的距离。中心离洞的中心 radius 以内的格子打开，radius 与 rimRadius 之间的格子是洞边
+  hole: { reach: 80, radius: 100, rimRadius: 140, openSeconds: 1.8, restSeconds: 1.2 },
+  // 被撕洞的一击甩出去的玩家：到洞中心的距离，踉跄的时间，以及这段时间里的速度的比例
+  toss: { distance: 150, tumbleSeconds: 0.9, tumbleSpeedFactor: 0.4 },
+  // 教学在一次撕洞至少赢得这么多格子的时候才请玩家按下动作键
+  lesson: { smallestGain: 8 },
   input: { tapMilliseconds: 250, tapTravel: 24, steerDeadZone: 24, stickDeadZone: 0.25, resultHoldSeconds: 2 },
 };

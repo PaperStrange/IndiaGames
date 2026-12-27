@@ -132,7 +132,7 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
     const notice = await readTextPlace(page, sceneKey, volumeWords(level));
     assert.deepEqual(notice, { isInside: true, covers: [], hides: [] }, `${sceneKey} screen: ${code} shows "${volumeWords(level)}" beside every other text and under every figure`);
   };
-  const loudnessNow = async () => (await measureSounds(page, [{ name: 'choose', details: {} }])).loudness;
+  const loudnessNow = async () => (await measureSounds(page, [{ name: 'lead', details: {} }])).loudness;
 
   await page.keyboard.press('Control+Minus');
   await step(2);

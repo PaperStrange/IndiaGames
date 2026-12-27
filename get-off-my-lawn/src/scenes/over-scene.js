@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
-import { addGameName, addGround, addPlayerMark, addText, SIZES } from '../art.js';
-import { MODE_GOAL_KEYS, MODE_LABEL_KEYS } from '../modes.js';
+import { addGameName, addGround, addPlayerMark, addText, PLAYER_LOOKS, SIZES } from '../art.js';
+import { MODE_GOAL_KEYS } from '../modes.js';
 import { addMuteControl, addVolumeKeys, onKeyPress, onTap } from '../controls.js';
 import { happen } from '../feel.js';
 import { t } from '../i18n.js';
@@ -9,9 +9,10 @@ import { TUNING } from '../tuning.js';
 
 const WAIT_DOT_COUNT = 3;
 const WAIT_DOT_SPACING = 44;
+const GARDENER_SCALE = 1.6;
 
 // 结算画面，最上面是游戏的名称。result 由 play scene 传入，形状见 rules.js 的 roundResult，再加上每个玩家的输入方式 inputs：
-// { reason, mode, players: [{ score, collected, smashed }], total, leader, inputs }
+// { reason, mode, players: [{ score, share, rips, tosses, wonCells }], leader, inputs }
 export class OverScene extends Phaser.Scene {
   constructor() {
     super('over');
@@ -22,29 +23,28 @@ export class OverScene extends Phaser.Scene {
     this.result = result;
 
     addGround(this, 'over');
-    const solo = result.players.length === 1;
     const addLine = (heightFraction, content, size, role) =>
       addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5);
     addGameName(this, width / 2, height * 0.06, 40);
-    addLine(solo ? 0.3 : 0.19, t(result.reason), 76, result.reason === 'caught' ? 'loss' : 'title');
-    addLine(solo ? 0.42 : 0.31, t(MODE_LABEL_KEYS[result.mode]), SIZES.smallestText, 'quiet');
-    if (solo) {
-      addLine(0.5, t('result', result.players[0]), 34);
-    } else {
-      // 每个玩家一行成绩，玩家的标记在这一行的左边
-      result.players.forEach((player, index) => {
-        const lineText = addLine(0.415 + index * 0.09, t('resultPlayer', { number: index + 1, ...player }), 30);
-        lineText.setX(width / 2 + 24);
-        addPlayerMark(this, lineText.getLeftCenter().x - 28, lineText.y, index);
-      });
-      addLine(0.6, t('resultTotal', { total: result.total }), 30);
-      const verdict = result.leader === null ? t('resultTie') : t('resultLeader', { number: result.leader + 1 });
-      addLine(0.69, verdict, 36, 'gain');
-    }
+    addLine(0.19, t(result.reason), 76, 'title');
+    // 每个玩家一行成绩，玩家的标记在这一行的左边
+    result.players.forEach((player, index) => {
+      const lineText = addLine(0.36 + index * 0.1, t('resultPlayer', { number: index + 1, ...player }), 30);
+      lineText.setX(width / 2 + 24);
+      addPlayerMark(this, lineText.getLeftCenter().x - 28, lineText.y, index);
+    });
+    // 获胜的园丁举着手，另一个摔倒；平局的时候两个人都站着
+    result.players.forEach((player, index) => {
+      const looks = PLAYER_LOOKS[index];
+      const pose = result.leader === null ? looks.normal : result.leader === index ? looks.acting : looks.tumbling;
+      this.add.image(width * (0.14 + index * 0.72), height * 0.68, pose).setScale(GARDENER_SCALE);
+    });
+    const verdict = result.leader === null ? t('resultTie') : t('resultLeader', { number: result.leader + 1 });
+    addLine(0.61, verdict, 44, 'gain');
     // 成绩的下面写着怎样才算赢，平局的时候也是这样
-    addLine(solo ? 0.59 : 0.77, t(MODE_GOAL_KEYS[result.mode]), SIZES.smallestText);
+    addLine(0.73, t(MODE_GOAL_KEYS[result.mode]), SIZES.smallestText);
     // 停留时间里，开始下一局的提示还没有出现，它的位置上是一排圆点
-    this.againText = addLine(solo ? 0.7 : 0.86, t('again'), 32).setVisible(false);
+    this.againText = addLine(0.86, t('again'), 32).setVisible(false);
     this.waitDots = Array.from({ length: WAIT_DOT_COUNT }, (unused, index) =>
       this.add.image(width / 2 + (index - (WAIT_DOT_COUNT - 1) / 2) * WAIT_DOT_SPACING, this.againText.y, 'wait-dot'),
     );

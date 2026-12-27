@@ -1,6 +1,6 @@
 import { t } from './i18n.js';
 import { chooseLook } from './look.js';
-import { TUNING } from './tuning.js';
+import { CELL_SIZE, GROWTH_STAGES } from './looks/lawn-cells.js';
 
 // 画面的全部颜色、文字与图形。颜色、文字的样子、玩家的图形与背景来自一个 look（见 src/look.js），其余图形在这里绘制。
 // 图形在启动时绘制成 texture，项目里没有图片文件。
@@ -16,20 +16,23 @@ export const PALETTE = Object.fromEntries(Object.entries(look.roles).map(([role,
 // 游戏以外的页面使用的颜色：canvas 四周的底色，与竖着拿设备时的提示文字
 export const PAGE_COLORS = { ground: look.inks[look.roles.ground], words: look.inks[look.texts.gain.ink] };
 
-// 每个玩家的 texture，按玩家编号排列：可以 dash 时的样子、dash 还不能用时的样子，以及减少动态效果时 dash 的样子
+// 每个玩家的 texture，按玩家编号排列：平时、动作键还不能用的时候、撕洞的那一刻、摔倒的时候
 export const PLAYER_LOOKS = [
-  { normal: 'player', cooling: 'player-cooling', dash: 'player-dash' },
-  { normal: 'player-two', cooling: 'player-two-cooling', dash: 'player-two-dash' },
+  { normal: 'player', cooling: 'player-cooling', acting: 'player-acting', tumbling: 'player-tumbling' },
+  { normal: 'player-two', cooling: 'player-two-cooling', acting: 'player-two-acting', tumbling: 'player-two-tumbling' },
 ];
 
-// 玩家图形的尺寸，以及碰撞用的圆的圆心在图形里的位置
+// 玩家图形的尺寸，以及园丁的位置在图形里的点
 export const PLAYER_FIGURE = look.figure;
 
 // 文字、触摸目标的尺寸下限，以及玩家标记的高度，单位是 world 像素。
 // 在 844×390 的横屏手机上 canvas 缩放到 0.54 倍：smallestText 显示为 15 CSS 像素，touchTarget 显示为 47 CSS 像素。
 export const SIZES = { smallestText: 28, touchTarget: 88, playerMark: 36 };
 
-// mote、shade、refused 与 burst 四周描边的宽度，单位是 world 像素，颜色是 role edge
+// 洞中央的标记的 texture，按撕开洞的玩家排列
+export const SIGN_TEXTURES = ['sign', 'sign-two'];
+
+// aim、calm、refused 与 burst 四周描边的宽度，单位是 world 像素，颜色是 role hole
 const EDGE_WIDTH = 4;
 
 const FONT_FAMILY = "system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif";
@@ -87,52 +90,89 @@ export function addGround(scene, sceneKey) {
 }
 
 function createPlayerTextures(scene) {
-  const { width, height } = PLAYER_FIGURE;
   PLAYER_LOOKS.forEach((textureKeys, index) => {
     for (const [state, key] of Object.entries(textureKeys)) {
-      const texture = scene.textures.createCanvas(key, width, height);
+      const texture = scene.textures.createCanvas(key, PLAYER_FIGURE.width, PLAYER_FIGURE.height);
       look.players[index][state](texture.getContext(), look.inks);
       texture.refresh();
     }
   });
 }
 
+// 草坪的一个格子能够有的全部样子，说明见 src/looks/lawn-cells.js
+const GROWTH = Array.from({ length: GROWTH_STAGES }, (unused, index) => index + 1);
+const CELL_KINDS = [
+  ...[0, 1].flatMap((owner) => [{ owner, isFresh: false }, { owner, isFresh: true }]),
+  ...[null, 0, 1].flatMap((ahead) => GROWTH.map((stage) => ({ ahead, stage }))),
+];
+
+// 每一种样子在 LAWN_TEXTURE 里有一个 frame，这个函数返回它的名称
+export const LAWN_TEXTURE = 'lawn';
+export const cellFrame = ({ owner, isFresh = false, ahead, stage }) =>
+  owner === undefined ? `hole-${ahead ?? 'same'}-${stage}` : `lawn-${owner}-${isFresh ? 'fresh' : 'usual'}`;
+
+// 格子在同一个 texture 里排成一行，整块草坪因此只需要一次 draw call
+function createLawnTexture(scene) {
+  const texture = scene.textures.createCanvas(LAWN_TEXTURE, CELL_KINDS.length * CELL_SIZE, CELL_SIZE);
+  const context = texture.getContext();
+  CELL_KINDS.forEach((kind, position) => {
+    const x = position * CELL_SIZE;
+    context.save();
+    context.translate(x, 0);
+    look.drawCell(context, look.inks, kind);
+    context.restore();
+    texture.add(cellFrame(kind), 0, x, 0, CELL_SIZE, CELL_SIZE);
+  });
+  texture.refresh();
+}
+
 export function createTextures(scene) {
   createPlayerTextures(scene);
+  createLawnTexture(scene);
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
 
-  // 菱形的边是斜的：边向外移动 EDGE_WIDTH 时，顶点向外移动它的 √2 倍
-  const moteRadius = TUNING.mote.radius;
-  const moteEdgeRadius = moteRadius + EDGE_WIDTH * Math.SQRT2;
-  const moteCentre = Math.ceil(moteEdgeRadius);
-  const fillDiamond = (color, radius) => {
-    graphics.fillStyle(color);
-    for (const tip of [-radius, radius]) {
-      graphics.fillTriangle(moteCentre, moteCentre + tip, moteCentre + radius, moteCentre, moteCentre - radius, moteCentre);
-    }
+  // 洞中央的标记说明它是谁撕开的：玩家 1 是他的尖帽子，玩家 2 是他的宽边帽子
+  const signCentre = 24;
+  const drawPointedHat = (color, growth) => {
+    graphics.fillStyle(color).fillTriangle(signCentre, 4 - growth, signCentre + 16 + growth * 1.6, 40 + growth, signCentre - 16 - growth * 1.6, 40 + growth);
   };
-  fillDiamond(PALETTE.edge, moteEdgeRadius);
-  fillDiamond(PALETTE.mote, moteRadius);
-  graphics.generateTexture('mote', moteCentre * 2, moteCentre * 2);
+  const drawWideHat = (color, growth) => {
+    graphics.fillStyle(color).fillEllipse(signCentre, 30, 36 + growth * 2, 11 + growth * 2);
+    graphics.fillEllipse(signCentre, 23, 20 + growth * 2, 16 + growth * 2);
+  };
+  [drawPointedHat, drawWideHat].forEach((drawHat, index) => {
+    drawHat(PALETTE.hole, 5);
+    drawHat(PALETTE.figure, 1);
+    graphics.generateTexture(SIGN_TEXTURES[index], signCentre * 2, signCentre * 2);
+    graphics.clear();
+  });
+
+  // 'aim' 在玩家的前面，是他现在撕洞时洞的中心
+  const aimCentre = 20;
+  const drawAim = (color, growth) => {
+    graphics.lineStyle(6 + growth * 2, color);
+    const reach = 12 + growth;
+    graphics.lineBetween(aimCentre - reach, aimCentre, aimCentre + reach, aimCentre);
+    graphics.lineBetween(aimCentre, aimCentre - reach, aimCentre, aimCentre + reach);
+  };
+  drawAim(PALETTE.hole, EDGE_WIDTH);
+  drawAim(PALETTE.figure, 0);
+  graphics.generateTexture('aim', aimCentre * 2, aimCentre * 2);
   graphics.clear();
 
-  const shadeRadius = TUNING.shade.radius;
-  const shadeCornerRadius = 6;
-  const shadeSize = (shadeRadius + EDGE_WIDTH) * 2;
-  graphics.fillStyle(PALETTE.edge).fillRoundedRect(0, 0, shadeSize, shadeSize, shadeCornerRadius + EDGE_WIDTH);
-  graphics.fillStyle(PALETTE.shade).fillRoundedRect(EDGE_WIDTH, EDGE_WIDTH, shadeRadius * 2, shadeRadius * 2, shadeCornerRadius);
-  graphics.fillStyle(PALETTE.shadeEye);
-  for (const eyeX of [shadeRadius * 0.6, shadeRadius * 1.4]) graphics.fillCircle(EDGE_WIDTH + eyeX, EDGE_WIDTH + shadeRadius * 0.8, 3.5);
-  graphics.generateTexture('shade', shadeSize, shadeSize);
+  // 'calm' 显示在一个闭合之后没有格子换主人的洞上：一个等号
+  const calmCentre = 26;
+  const drawCalm = (color, growth) => {
+    graphics.lineStyle(8 + growth * 2, color);
+    for (const y of [calmCentre - 9, calmCentre + 9]) graphics.lineBetween(calmCentre - 16 - growth, y, calmCentre + 16 + growth, y);
+  };
+  drawCalm(PALETTE.hole, EDGE_WIDTH);
+  drawCalm(PALETTE.figure, 0);
+  graphics.generateTexture('calm', calmCentre * 2, calmCentre * 2);
   graphics.clear();
 
   graphics.fillStyle(PALETTE.spark).fillCircle(4, 4, 4);
   graphics.generateTexture('spark', 8, 8);
-  graphics.clear();
-
-  graphics.fillStyle(PALETTE.heart);
-  graphics.fillCircle(8, 9, 8).fillCircle(22, 9, 8).fillTriangle(0, 12, 30, 12, 15, 30);
-  graphics.generateTexture('heart', 30, 30);
   graphics.clear();
 
   // 结算画面停留时间里的圆点：还没有亮的是一个圆环，亮起的是一个填满的圆
@@ -161,15 +201,15 @@ export function createTextures(scene) {
   graphics.generateTexture('sound-off', 48, 48);
   graphics.clear();
 
-  // 'refused' 显示在玩家身上，表示这次 dash 被拒绝：一个圆环，里面一条横线
+  // 'refused' 显示在玩家身上，表示这次按下没有作用：一个圆环，里面一条横线
   // growth 是这一层向外扩大的宽度：描边一层是 EDGE_WIDTH，图形自己是 0
   const refusedCentre = 30 + EDGE_WIDTH;
   const drawRefused = (color, growth) => {
     graphics.lineStyle(5 + growth * 2, color).strokeCircle(refusedCentre, refusedCentre, 27.5);
     graphics.lineBetween(refusedCentre - 14 - growth, refusedCentre, refusedCentre + 14 + growth, refusedCentre);
   };
-  drawRefused(PALETTE.edge, EDGE_WIDTH);
-  drawRefused(PALETTE.control, 0);
+  drawRefused(PALETTE.hole, EDGE_WIDTH);
+  drawRefused(PALETTE.figure, 0);
   graphics.generateTexture('refused', refusedCentre * 2, refusedCentre * 2);
   graphics.clear();
 
@@ -186,7 +226,7 @@ export function createTextures(scene) {
       graphics.lineBetween(inner.x, inner.y, outer.x, outer.y);
     }
   };
-  drawRays(PALETTE.edge, EDGE_WIDTH);
+  drawRays(PALETTE.hole, EDGE_WIDTH);
   drawRays(PALETTE.spark, 0);
   graphics.generateTexture('burst', burstCentre * 2, burstCentre * 2);
 

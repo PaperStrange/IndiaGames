@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { TUNING } from '../src/tuning.js';
-import { OPENING_SECONDS, readResult, readRound } from './game.mjs';
+import { ALL_CELLS, OPENING_SECONDS, readResult, readRound, START_SCORES } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
 import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, createKeyHolder, isSceneActive, playToEnd, startRound, stepUntilAllCanAct } from './play.mjs';
 
@@ -76,16 +76,19 @@ async function checkRound(browser, seed) {
   assert.ok((await readRound(page)).secondsLeft < paused.secondsLeft, 'the round clock goes on after the pause');
 
   await playToEnd(page, step);
-  const scores = (await readResult(page)).players.map((player) => player.score);
-  for (const index of playerIndexes) assert.ok(scores[index] > 0, `player ${index + 1} scores (${scores.join(' and ')})`);
+  const { players } = await readResult(page);
+  const scores = players.map((player) => player.score);
+  assert.equal(scores.reduce((sum, score) => sum + score, 0), ALL_CELLS, `every cell belongs to a player (${scores.join(' and ')})`);
+  for (const [index, player] of players.entries()) assert.ok(player.wonCells > 0, `player ${index + 1} wins lawn with holes`);
+  assert.ok(players.some(({ tosses }) => tosses > 0), 'a hole throws the other player out');
 
-  // 结算画面停留之后，一次新的按下开始下一局，得分从 0 开始
+  // 结算画面停留之后，一次新的按下开始下一局，每个玩家又有一半草坪
   await step(Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60));
   assert.ok(await isSceneActive(page, 'over'), 'the result screen stays until a new press');
   await page.keyboard.press(CHECKED_KEYS.at(-1).act);
   await waitForScene('play');
   await stepUntil('the next round runs', 1, (seconds) => window.describeRound().secondsLeft < seconds, TUNING.roundSeconds);
-  assert.deepEqual((await readRound(page)).players.map((player) => player.score), scores.map(() => 0), 'the next round starts with no score');
+  assert.deepEqual((await readRound(page)).players.map((player) => player.score), START_SCORES, 'the next round starts with half of the lawn for each');
 
   // 玩家在结算画面上一前一后地按下时，后一次按下已经属于新的一局，它不会变成动作；这段时间过去之后，按下有作用
   if (OPENING_SECONDS > 0) {
