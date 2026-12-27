@@ -109,6 +109,21 @@ A round holds 23 dangers in the middle case (20 to 26), and each lasts about 2.1
 
 The table holds: a call helps one player and costs the other, and the maker of the plan has an act left. The two players do not meet equally many dangers in one round: the middle difference is 4 of 23. `writer-localizer` writes the calls in three languages with their syllables, and the owner says the longest one aloud with a stopwatch against 1.2 s.
 
+## Measured on the build
+
+Bots against bots on `src/rules.js`, "Act" for both seats with 0.3 s reaction, a rattle of 1.7 s, 1000 rounds for each number, run with `node tests/measure-rounds.mjs` on 27 December 2026 (automated demo QA, no people).
+
+| Number | Limit | Model | Build |
+|---|---|---|---|
+| N2, rounds in which a bump of three drops takes eight pieces by second 15 | 90% | 91.4% | **91.7%** |
+| N2, bumps of three drops that take eight pieces, in a round | | 6.7 | 6.4 |
+| N2, all bumps of three drops that hit, in a round | | | 8.7 |
+| N2, the first bump for eight pieces in the middle case | | 3.9 s | 4.7 s |
+| E2, rounds turned by a press in the last ten seconds | 100 of 1000 | 196 | **211** |
+| Draws | | 32 of 1000 | 31 of 1000 |
+
+Both limits are met. N2 stands 1.7 points above its limit. A bump of three drops takes fewer than eight pieces when the other pot holds fewer.
+
 ## Open points
 
 1. **N2 has little room.** Eight pieces jump over by second 15 in 91.4% of 1000 rounds and in 90.8% of 2000 other rounds; the limit is 90%. A set of 200 rounds read 88.5%. With a rattle of 1.5 s the first two readings were 91.7% and 93.7%, so the longer window costs up to 3 points. New players will be later than "Act". The bots of the build measure N2 again. When it falls below 90%, the values to try first are eight drops on the table in place of six; with a rattle of 1.8 s they gave 93.0%.

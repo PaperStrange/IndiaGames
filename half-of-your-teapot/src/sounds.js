@@ -99,7 +99,7 @@ export function createInstruments() {
     envelope: { attack: 0.001, decay: 0.07, sustain: 0, release: 0.03 },
     modulationEnvelope: { attack: 0.001, decay: 0.05, sustain: 0, release: 0.03 },
   }).connect(limiter);
-  lid.volume.value = -8;
+  lid.volume.value = 0;
 
   const bass = new Tone.MonoSynth({
     oscillator: { type: 'square' },

@@ -46,12 +46,20 @@ export function playRound(seed, mutedPlayer = null) {
 export function measureN2(roundCount) {
   let inTime = 0;
   let bigBumpCount = 0;
+  let fullBumpCount = 0;
+  const firstSeconds = [];
   for (let index = 0; index < roundCount; index += 1) {
     const { bigBumpSeconds } = playRound(N2_FIRST_SEED + index);
+    // 对手剩下的碎片少于八块时，三滴蜜的 bump 带走的也少于八块
+    const fullBumps = bigBumpSeconds.filter(({ pieces }) => pieces === TUNING.bump.piecesByDrops.at(-1));
+    const firstAt = fullBumps[0]?.at ?? Infinity;
     bigBumpCount += bigBumpSeconds.length;
-    if (bigBumpSeconds.some(({ at, pieces }) => at <= N2_SECONDS && pieces === TUNING.bump.piecesByDrops.at(-1))) inTime += 1;
+    fullBumpCount += fullBumps.length;
+    firstSeconds.push(firstAt);
+    if (firstAt <= N2_SECONDS) inTime += 1;
   }
-  return { share: inTime / roundCount, bigBumpsPerRound: bigBumpCount / roundCount };
+  const middleFirstSeconds = firstSeconds.toSorted((one, other) => one - other)[Math.floor(roundCount / 2)];
+  return { share: inTime / roundCount, bigBumpsPerRound: bigBumpCount / roundCount, fullBumpsPerRound: fullBumpCount / roundCount, middleFirstSeconds };
 }
 
 export function measureE2(roundCount) {
@@ -72,7 +80,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const roundCount = Number(process.argv[2] ?? 1000);
   const n2 = measureN2(roundCount);
   const share = (n2.share * 100).toFixed(1);
-  console.log(`N2 ${n2.share >= N2_SMALLEST_SHARE ? 'within' : 'misses'} its limit: a bump of three drops takes eight pieces by second ${N2_SECONDS} in ${share}% of ${roundCount} rounds (limit ${N2_SMALLEST_SHARE * 100}%), ${n2.bigBumpsPerRound.toFixed(1)} bumps of three drops hit in a round`);
+  console.log(`N2 ${n2.share >= N2_SMALLEST_SHARE ? 'within' : 'misses'} its limit: a bump of three drops takes eight pieces by second ${N2_SECONDS} in ${share}% of ${roundCount} rounds (limit ${N2_SMALLEST_SHARE * 100}%), ${n2.bigBumpsPerRound.toFixed(1)} bumps of three drops hit in a round, ${n2.fullBumpsPerRound.toFixed(1)} of them take eight pieces, the first in the middle case at second ${n2.middleFirstSeconds.toFixed(1)}`);
   const e2 = measureE2(roundCount);
   console.log(`E2 ${e2.turned >= roundCount * E2_SMALLEST_SHARE ? 'within' : 'misses'} its limit: a press turned ${e2.turned} of ${roundCount} rounds in the last ${E2_SECONDS} seconds (limit ${roundCount * E2_SMALLEST_SHARE}), ${e2.draws} draws`);
   console.log(`measured in ${((performance.now() - startedAt) / 1000).toFixed(1)} s (bots against bots, agent model)`);

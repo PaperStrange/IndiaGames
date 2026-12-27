@@ -35,7 +35,7 @@ npm run build:engine   # writes engine/phaser.esm.min.js from the npm package ph
 
 The game's own clock moves in the same steps of 1/60 second on every screen: `delta` in `update`, `this.time` for a delayed call, and the physics. `src/steps.js` counts the steps that each frame of the screen has to make up for: one at 60 frames a second, two at 30, and one in every second frame at 120. So a round with the same seed and the same presses is the same round on a slow and on a fast screen, and it is the round that the checks play. Phaser decides how much time a frame brings: a frame longer than 200 ms counts as a usual one, so the round waits while the machine stands still, and while the window is without focus, and in the first 120 frames after the page opens or the window gets its focus back, a frame counts as at most one step, so on a screen slower than 60 frames a second the clock of the round runs slower for that time. The times that Phaser keeps for a key or a pointer (`timeDown`, `downTime`) come from the clock of the browser, so a rule about how long something is held adds up `delta`. A tween follows the clock on the wall, so a rule never waits for a tween.
 
-URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable random sequence, `?look=plain` for a look of `src/looks/` by its id, `?debug` to draw the physics bodies.
+URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable random sequence, `?look=plain` for a look of `src/looks/` by its id.
 
 ## Files and their owners
 
@@ -106,11 +106,18 @@ In two-player mode the keys are read by their physical position (`KeyboardEvent.
 - **Languages**: each language uses only its own text (`fallbackLng: false`), and `t()` in `src/i18n.js` throws when a key is missing in the active language.
 - **Tests** read the running game through `window.game`, the Phaser game instance. `tests/quick.mjs` and `tests/session-browser.mjs` open the built files from their `file://` address; `tests/browser.mjs` drives the build from a local server with real keyboard, mouse and touch events: a full round by keyboard in each mode, the game inside a plain and a sandboxed frame in each mode, reduced motion for both players, sizes on a landscape phone in three languages and two modes, touch play from the first tap to the next round, two simultaneous touches, and the turn hint. Its waits follow the game, so that they hold on a busy machine. The first round by keyboard is played in real time, so its scores differ from run to run, and the check asks it for the clock, the end, the lessons and the result screen. Every other wait for the end of a round or for a first mote moves the game forward in steps of 1/60 second (`takeOverTime` in `tests/page.mjs`), and the answer to an input may take 600 game frames (`FRAME_LIMIT`). The last checks play seed 1 in each mode and ask for a score and a mote that player 1 reaches with real keys, and for every gain and loss inside the screen and beside the figure of its player. The mode with the most players plays it once more with every step drawn and has to end with the same result. `tests/frames-browser.mjs` plays seed 1 with the bots at 15, 30, 60, 75 and 120 frames a second, by calling the function that Phaser's loop calls in every frame, and asks for the same round at every moment. The keys, names and textures of this game stand in `tests/game.mjs`, which all browser suites share. `npm run test:browser` runs the suites side by side with `run-p` of `npm-run-all2`: each suite prints its lines together when it ends, a suite that stops leaves the others running, and the command then ends with an error that names it.
 
-## The sample game
+## This game
 
-Spark: gather motes, dash through shades, last thirty seconds, alone or with a second player at the same device. It shows the intended level of feedback: every dash press of a player who is in the round gets an answer in sound and on the screen, a refused press included, and every gain or loss shows its number.
+Half of Your Teapot, for two players at one device, 75 seconds a round. Each pot gathers honey and bumps the other one; the pieces that come off jump over and stay in the colour of their first owner, with a golden line around them. The third drop makes the lid rattle for 1.7 seconds, then the pot glows and its bump takes up to eight pieces. The pot with the most pieces wins. `DESIGN.md` holds the rule, its numbers and what was measured.
 
-## What has been checked
+- `src/looks/pot.js` draws both pots for every look: 24 slots, the honey inside, the lid. `drawPlayer` in `src/art.js` writes the picture again when a pot changes.
+- `src/rules.js` moves the whole round one step at a time (`advanceRound`), without the physics of Phaser, and returns what happened. `tests/field.mjs` turns a round into what a bot sees.
+- `node tests/measure-rounds.mjs` measures N2 and E2 on 1000 rounds each, in about 50 seconds.
+- `tests/clip-turns.mjs` plays the ten seconds of the clip (`--player` of `scripts/capture-play.mjs`).
+
+The sections above and below describe the starter, and their examples (motes, shades, dashes, lives) belong to its sample.
+
+## What has been checked on the starter
 
 By an agent on 2026-12-26, as automated demo QA in headless Chromium: 61 unit tests pass, both builds succeed, and 3 layout checks, 72 browser checks, 1 check of the frame rates, 11 session checks, 9 checks of the look `plain` and 12 sound checks pass with no page error, console error or failed request beyond the one error that a session check raises on purpose.
 

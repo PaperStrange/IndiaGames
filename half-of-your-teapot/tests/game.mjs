@@ -197,11 +197,14 @@ const PAGE_NUMBERS = {
   FULL_DROPS: TUNING.honey.fullDrops,
 };
 
+// 把以上的函数放进页面的 script。page.evaluate(READER_SCRIPT) 把它们放进已经打开的页面
+export const READER_SCRIPT = [
+  `window.gameNumbers = ${JSON.stringify(PAGE_NUMBERS)};`,
+  ...PAGE_FUNCTIONS.map((pageFunction) => `window.${pageFunction.name} = ${pageFunction};`),
+].join('\n');
+
 // 在 page.goto 之前调用
-export const installGameReader = (page) =>
-  page.addInitScript(
-    [`window.gameNumbers = ${JSON.stringify(PAGE_NUMBERS)};`, ...PAGE_FUNCTIONS.map((pageFunction) => `window.${pageFunction.name} = ${pageFunction};`)].join('\n'),
-  );
+export const installGameReader = (page) => page.addInitScript(READER_SCRIPT);
 
 // 正在进行或者暂停着的一局，形状见 describeRound；没有这样的一局时返回 null。target 可以是 page，也可以是 page 里包含游戏的 frame
 export const readRound = (target) =>
