@@ -1,0 +1,2 @@
+rule {"roundSeconds":72,"rockSeconds":6,"walkSpeed":330,"shadowSpeed":400,"slapRange":105,"shoveSpeed":900,"shoveSeconds":0.3,"restSeconds":0.3,"missSlowSeconds":0.5,"missSlowFactor":0.4,"rockRadius":120,"startEggs":13,"lastRockEggs":2,"tieByLastRock":false,"guardSeconds":0,"swingSeconds":0.2,"windSeconds":0,"answerSeconds":0.3}
+lead30Run7   lead30Run10 57.5-38.2 | lead30Run9 48.3-46.6 | lead30Run8 43.2-52.6 | lead30Run7 50.2-46.8

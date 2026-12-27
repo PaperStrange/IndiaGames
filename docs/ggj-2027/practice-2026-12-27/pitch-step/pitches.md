@@ -7,15 +7,15 @@ What counts for all three: the world is 1280 × 720 pixels, and figures stay bet
 | | 1 Make a Wish | 2 No Bread, Sorry | 3 Yours, I Think | Limit of the sheet |
 |---|---|---|---|---|
 | Meaning | The verb: to put out a flame | Psychology: a trained answer fades without reward | The object: a kind of animal ends | |
-| N1, "Act" to "Wait" | 83.5 to 15.0 | 100.0 to 0.0 | 92.0 to 3.5 | Lead of 15 points |
-| N2, moment by second 15 | 100.0% | 90.0% (89.6% in 1000 rounds) | 97.0% | 90% of rounds |
+| N1, "Act" to "Wait" | 83.5 to 15.0 | 100.0 to 0.0 | 91.0 to 5.5 | Lead of 15 points |
+| N2, moment by second 15 | 100.0% | 90.0% (89.6% in 1000 rounds) | 90.5% | 90% of rounds |
 | N3, theme / act at second 10 | 2 / 2 | 2 / 2 | 3 / 2 | 1 / 1 |
 | Condition 1 | Met | Met | Met | Lead of 15 points |
 | Condition 2 | Met | Met | Met | 10 points |
 | Condition 3 | Met | Met | Met | Below 10 points |
-| Condition 4 | Met | Met | Missed: 57.5 against 43.0 | Below 10 points |
+| Condition 4 | Met | Met | Met: 54.0 against 48.5 | Below 10 points |
 | E1 | Passed | Passed | Passed | Ends at its clock |
-| E2, rounds turned by a press | 327 of 1000 | 134 of 1000 | 140 of 1000 | 100 of 1000 |
+| E2, rounds turned by a press | 327 of 1000 | 134 of 1000 | 111 of 1000 | 100 of 1000 |
 
 The column of pitch 3 shows "Act" with a person's delay.
 
@@ -240,35 +240,36 @@ A more careful plan, which whistles only when all 12 birds believe, is as good a
 | Part | Value |
 |---|---|
 | Round | 72 s, ends by its clock with the twelfth rock |
-| Start | x 400 and x 880, y 360; 13 eggs in each nest; chance decides who has the first shadow |
+| Start | x 400 and x 880, y 360; 14 eggs in each nest; chance decides who has the first shadow |
 | Walking speed | 330 a second; 400 with the shadow |
-| Slap | One press, one slap; holding the key adds none. A full circle around the figure, range 105, exactly 105 included. It needs no aim |
+| Slap | One press, one swing of the tail; holding the key adds none. A full circle around the figure, range 105, exactly 105 included. It needs no aim |
+| Swing | Lasts 0.2 s: the step of the press and the 12 steps after it. It hits in the first of these steps in which the other one is within 105, and ends with that hit. The figure walks on at its speed and can steer. A swing also ends when its player is hit or lies under the rock. When both swings hit in the same step, both count |
 | A slap that hits | The other one slides away: 900 a second at first, down to 0 over 0.3 s, about 135 in all. During the slide steering rests, and the key works for one answer (next line). When both stand on one spot, the slide goes to the right |
 | Answer to a slap | A figure that was hit can slap back within 0.3 s, the length of its slide, when its own key is not resting. The answer counts from the spot of the hit, so it always hits, and it belongs to the same step as the first slap: both slide, and the shadow changes sides at most once. A hit player who had the shadow passes it on by the answer; one who has just received it keeps it. An answer cannot be answered |
 | Slide at a wall | The wall stops the part of the slide towards it; the slide along the wall goes on for the rest of the 0.3 s |
 | A hit during a slide or a slow walk | Counts, starts a new slide of 0.3 s, and the shadow jumps |
 | Passing on | When the slapping player has the shadow, it jumps to the other one at once. A slap without the shadow only shoves the other one off |
-| A slap that misses | The player spins and walks at 40% of the speed for 0.5 s; the 40% count for the speed with the shadow too. A new slap is allowed after the rest, and a new miss starts the 0.5 s again |
-| Key after a slap | Rests for 0.3 s |
+| A slap that misses | Only a swing that runs its 0.2 s without a hit is a miss. At its end the player spins and walks at 40% of the speed for 0.5 s; the 40% count for the speed with the shadow too. A new slap is allowed after the rest, and a new miss starts the 0.5 s again |
+| Key after a slap | Rests for 0.3 s, counted from the press, so 0.1 s longer than the swing |
 | Rocks | One lands every 6 s, at 6, 12, … 72 s, exactly on the player with the shadow. A slap in the step of the landing counts first |
 | Under the rock | The player with the shadow loses 1 egg. The other one loses 1 egg too when within 120, exactly 120 included |
-| The twelfth rock | Larger to look at, and it takes 2 eggs from each one it hits. The 120 stay |
-| After the rock | For each one that was hit, the next one hatches on the spot, and rest, slide and slow walk end at once. A player who was not hit keeps them |
+| The twelfth rock | Larger to look at, and it takes 3 eggs from each one it hits. The 120 stay |
+| After the rock | For each one that was hit, the next one hatches on the spot, and swing, rest, slide and slow walk end at once. A player who was not hit keeps them |
 | Next shadow | Falls on the player who did not have the last one, also when both were hit |
 | Two slaps in one step | Both count: both slide, and the shadow changes sides once |
 | Craters | Picture only; they stay on the ground until the end of the round |
-| Winner | More eggs left; with equal numbers a draw. A nest can reach 0 only at the last rock (13 − 11 − 2), so nobody is out early |
+| Winner | More eggs left; with equal numbers a draw. A nest can reach 0 only at the last rock (14 − 11 − 3), so nobody is out early |
 
-**"Act" in words.** With the shadow, stay within 190 of the rival until 1.2 s before the rock, then run in and slap. Without it, run in the direction that keeps the most distance over the next 1.2 s, and do not slap. The player sees the touch coming 0.2 s ahead and presses 0.1 to 0.3 s after that, as a person can from the shadow, the clock of the rock and the gap between two tails. This plan wins 59.5 to 34.0 against the same plan that runs in 2 s before the rock.
+**"Act" in words.** With the shadow, stay within 190 of the rival until 0.8 s before the rock, then run in and slap. Without it, run in the direction that keeps the most distance over the next 1.2 s, and do not slap. The player sees the touch coming 0.3 s ahead and presses 0.1 to 0.3 s after that, so the tail is already swinging when the two meet. In 1000 rounds this plan wins 54.1 to 42.4 against the same plan that runs in at 0.7 s, 51.7 to 44.4 against 0.9 s and 59.1 to 36.3 against 1.0 s.
 
-A player who slaps in the very step of 1/60 s in which the ranges touch, runs in at 2 s and never slaps without the shadow wins 81.5 to 17.0 against "Act". No person reaches that step, but an exact press weighs much in this game.
+A player who slaps in the very step of 1/60 s in which the ranges touch, runs in at 1.2 s and also slaps without the shadow wins 73.5 to 24.0 against "Act". No person reaches that step. The same exact player who runs in at 2 s and never slaps without the shadow wins 47.0 to 49.0.
 
 ### The three numbers
 
 | | "Act" with a person's delay | Limit |
 |---|---|---|
-| N1, "Act" to "Wait" | 92.0 to 3.5 | Lead of 15 points |
-| N2, a slap passes the shadow on by second 15 | 97.0%, 13.0 a round, first at 5.1 s | 90% |
+| N1, "Act" to "Wait" | 91.0 to 5.5 | Lead of 15 points |
+| N2, a slap passes the shadow on by second 15 | 90.5%, 10.9 a round, first at 5.5 s | 90% |
 | N3, theme / act | 3 / 2 | 1 / 1 |
 
 N3, the theme: the falling rock; the crater with footprints that end in it; the nest with an egg missing. The act: the swinging tail; the shadow in the middle of its jump to the other dinosaur.
@@ -277,29 +278,27 @@ N3, the theme: the falling rock; the crater with footprints that end in it; the 
 
 | | Act | Wait | Stay behind |
 |---|---|---|---|
-| Act | 43.0 to 52.0 | 92.0 to 3.5 | 83.0 to 11.5 |
-| Wait (one press, 0.3 s after each slap) | 4.0 to 92.0 | 0.0 to 0.0 | 19.0 to 67.5 |
-| Stay behind | 13.5 to 78.5 | 72.0 to 13.0 | 42.0 to 47.0 |
-| By the clock, 0.3 s (rest, slide, answer), plan b, added press in the step of the touch | 57.5 to 41.0 | 100.0 to 0.0 | 93.5 to 5.0 |
-| By the clock, 0.5 s (slow walk), the same | 57.5 to 41.0 | 100.0 to 0.0 | 93.0 to 5.5 |
-| By the clock, 6 s (rock), the same | 54.5 to 44.0 | 100.0 to 0.0 | 90.0 to 6.5 |
-| By the clock, 0.3 s, plan b, added press after 0.2 s of seeing | 29.0 to 65.5 | 100.0 to 0.0 | 79.5 to 15.0 |
-| By the clock, 0.5 s, the same | 28.0 to 66.0 | 99.5 to 0.0 | 81.0 to 13.5 |
-| By the clock, 6 s, the same | 34.5 to 57.5 | 100.0 to 0.0 | 80.0 to 15.0 |
+| Act | 48.5 to 47.5 | 91.0 to 5.5 | 79.0 to 17.0 |
+| Wait (one press, 0.3 s after each slap) | 8.0 to 89.5 | 27.5 to 26.5 | 26.5 to 65.0 |
+| Stay behind | 15.5 to 81.5 | 64.0 to 24.5 | 47.5 to 50.0 |
+| By the clock, 0.2 s (swing), 0.3 s (rest, slide, answer) and 0.5 s (slow walk), three rows with equal values, plan b, added press in the step of the touch | 46.5 to 51.5 | 100.0 to 0.0 | 85.0 to 13.0 |
+| By the clock, 6 s (rock), the same | 54.0 to 43.5 | 99.5 to 0.5 | 89.5 to 7.0 |
 
-Plan a wins at most 1.0 against "Act" in every row.
+Plan a wins 0.0 against "Act" in every row. With 0.2 s of seeing before the added press, plan b wins 34.5 at 0.2 s, 35.0 at 0.3 s, 36.0 at 0.5 s and 38.5 at 6 s against "Act".
 
 | Condition | Value | Limit | Result |
 |---|---|---|---|
-| 1 "Act" against "Wait" | Lead 88.5 points | 15 | Met |
-| 2 Two who act against two who wait | 95.0% to 0.0% of rounds have a winner | 10 points | Met |
-| 3 "Stay behind" against "Act" | 13.5 against 43.0 | Below 10 points more | Met |
-| 4 "By the clock" against "Act" | Highest row 57.5 against 43.0, 14.5 points more. With 0.2 s of seeing before the added press 34.5 against 43.0 | Below 10 points more | Missed by the press in the step of the touch |
+| 1 "Act" against "Wait" | Lead 85.5 points | 15 | Met |
+| 2 Two who act against two who wait | 96.0% to 54.0% of rounds have a winner | 10 points | Met |
+| 3 "Stay behind" against "Act" | 15.5 against 48.5 | Below 10 points more | Met |
+| 4 "By the clock" against "Act" | Highest row 54.0 against 48.5, 5.5 points more | Below 10 points more | Met in each row |
+
+Two who wait can have a winner without a slap: the player with the shadow runs in, and a rock that lands within 120 of the other one costs both an egg.
 
 ### E1 and E2
 
-- **E1**, limit: every round ends at its clock with a winner or a draw. Passed: 36 pairs of plans, "Undo" and two who press nothing included, the longest round 72 s.
-- **E2**, limit 100 of 1000. The act is the slap that passes on the last shadow before the twelfth rock. The leader at second 62 does not win in 150 of 1000 rounds, and a press turned 140. Passed.
+- **E1**, limit: every round ends at its clock with a winner or a draw. Passed: 45 pairs of plans, "Undo" and two who press nothing included, the longest round 72 s.
+- **E2**, limit 100 of 1000. The act is the slap that passes on the last shadow before the twelfth rock. The leader at second 62 does not win in 126 of 1000 rounds, and a press turned 111. Passed.
 
 ### Q1 to Q8
 
@@ -307,9 +306,9 @@ Plan a wins at most 1.0 against "Act" in every row.
 - **Q2**: One slaps the falling rock onto the other. The other shouts "No! Take it back!"
 - **Q3**: A dinosaur under a falling rock, and a nest that has one egg fewer after each. A stranger needs no sentence.
 - **Q4**: Two keys for steering and one short press. Two fingers each on one touch screen.
-- **Q5**: The slap with the shadow, in about the last 1.2 s of each rock, twelve times a round. In the open the shadow cannot be handed back before the rock lands. In doubt in one part: a slap without the shadow lets the other one answer and pass the shadow on, so the runner does better without the key.
-- **Q6**: With the presses of "Act" 3.6 s (5%), at most 5.6 s; with 7.5 presses a second 68.0 s (94%), rests and slides counted. The key works again after 0.3 s. A player who hammers the key wins no round.
-- **Q7**: The rock falls at the upper edge of the screen and turns white in its last 2 s, while both players watch each other. With 0.3 s for the press, 1.7 s remain. Call: "Green, the rock!" The answer stays open: a slap from too far makes the player slow for 0.5 s, and one that is too early gives the other the time to slap back.
+- **Q5**: The slap with the shadow, in about the last 0.8 s of each rock, twelve times a round. In the open the shadow cannot be handed back before the rock lands. In doubt in one part: a slap without the shadow lets the other one answer and pass the shadow on, so the runner does better without the key.
+- **Q6**: With the presses of "Act" 3.0 s (4%), at most 5.8 s; with 7.5 presses a second 68.0 s (94%), rests and slides counted. The key works again after 0.3 s. A player who hammers the key wins no round.
+- **Q7**: The rock falls at the upper edge of the screen and turns white in its last 2 s, while both players watch each other. With 0.3 s for the press, 1.7 s remain. Call: "Green, the rock!" The answer stays open: a slap more than 0.2 s before the touch makes the player slow for 0.5 s, and one that is too early gives the other the time to slap back.
 - **Q8**: Two dinosaurs, one flat in a hole and one with its tail still in the air.
 - **The part of the loser (G-35)**: the flat dinosaur peels off the ground, and a small one with a piece of shell on its head hatches in its place and can slap at once. When both were near, both are flat.
 - **The first person alone (G-30)**: runs about and slaps a pebble around, with no score. The press of the second person cracks the second egg, and the first rock appears.
@@ -322,7 +321,7 @@ Plan a wins at most 1.0 against "Act" in every row.
 
 **First playable on the starter.** Kept: movement, keys and touch areas, clock, result, pause, languages. Replaced: the dash by the slap, which reuses its rest time and its feedback; the shades by one shadow with a clock of 6 s. Left out: the motes. The score counts eggs.
 
-**Riskiest assumption.** The slap in the last two seconds feels like the player's own doing. One-hour test: two circles, a shadow and a clock of 6 s; two people play three rounds, and after each lost egg they say "my mistake" or "bad luck".
+**Riskiest assumption.** The slap in the last second feels like the player's own doing. One-hour test: two circles, a shadow and a clock of 6 s; two people play three rounds, and after each lost egg they say "my mistake" or "bad luck".
 
 ---
 
@@ -330,6 +329,6 @@ Plan a wins at most 1.0 against "Act" in every row.
 
 **Pitch 1, Make a Wish.** Its conditions hold with one plan that a person can follow, a press turns 327 of 1000 rounds in the last ten seconds, and preparation beats acting at once. It carries the owner's rule trick, and the key matters from the first second. Its doubt is Q3: a stranger may see a birthday and miss the theme, so the smoke and the jumping light need the first hour of the look.
 
-Pitch 2 comes second: it is the most unusual rule and meets the four conditions, with Q3 and Q6 in doubt and N2 on its limit. Pitch 3 comes third. It shows the theme most clearly and needs the fewest new parts on the starter, but it misses condition 4: its result depends on how exactly people press at the touch. Dinosaurs under a rock are also the nearest reading of the theme, so other entries may show the same picture.
+Pitch 2 comes second: it is the most unusual rule and meets the four conditions, with Q3 and Q6 in doubt and N2 on its limit. Pitch 3 comes third. It shows the theme most clearly and needs the fewest new parts on the starter, and it meets the gate narrowly: its result depends on how exactly people press at the touch. Dinosaurs under a rock are also the nearest reading of the theme, so other entries may show the same picture.
 
 What the owner should check with their own hands: when the other one's cheeks are full, do you see it in time, and do you step back or blow first?
