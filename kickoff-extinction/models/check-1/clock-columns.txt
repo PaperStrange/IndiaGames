@@ -1,0 +1,14 @@
+clockA 0.5 s | Act 34.5 to 61.5 | Wait 58.5 to 38.0 | Stay behind 99.5 to 0.5
+clockB 0.5 s | Act 38.5 to 59.5 | Wait 66.5 to 29.5 | Stay behind 99.5 to 0.5
+clockA 0.6 s | Act 41.5 to 52.5 | Wait 54.0 to 40.5 | Stay behind 99.0 to 1.0
+clockB 0.6 s | Act 40.0 to 58.0 | Wait 67.0 to 29.0 | Stay behind 99.5 to 0.5
+clockA 1 s | Act 18.5 to 79.0 | Wait 51.0 to 45.5 | Stay behind 99.5 to 0.5
+clockB 1 s | Act 40.5 to 57.5 | Wait 67.5 to 28.0 | Stay behind 100.0 to 0.0
+clockA 1.2 s | Act 3.5 to 96.0 | Wait 33.5 to 65.0 | Stay behind 98.5 to 1.5
+clockB 1.2 s | Act 42.0 to 56.0 | Wait 62.0 to 35.0 | Stay behind 100.0 to 0.0
+clockA 2.5 s | Act 0.0 to 100.0 | Wait 12.5 to 85.5 | Stay behind 57.0 to 34.0
+clockB 2.5 s | Act 44.5 to 50.5 | Wait 75.0 to 23.0 | Stay behind 100.0 to 0.0
+clockA 4 s | Act 0.0 to 100.0 | Wait 23.0 to 69.5 | Stay behind 49.5 to 41.5
+clockB 4 s | Act 48.5 to 46.5 | Wait 81.0 to 17.0 | Stay behind 100.0 to 0.0
+clockA 10 s | Act 0.0 to 100.0 | Wait 7.5 to 73.5 | Stay behind 3.0 to 92.5
+clockB 10 s | Act 46.5 to 49.0 | Wait 83.5 to 15.0 | Stay behind 100.0 to 0.0
