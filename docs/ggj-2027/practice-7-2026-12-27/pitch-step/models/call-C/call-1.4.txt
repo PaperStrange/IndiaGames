@@ -1,0 +1,6 @@
+call {"speed":260,"reach":80,"radius":100,"rim":140,"close":1.4,"pause":1.2,"tumble":0.9,"slow":0.4,"thrown":150,"moment":8,"seed":0,"bothPress":"left first","act":"far"}
+uncalled : Act 1.5 : 98.5
+called after 0.5 s : Act 43.5 : 56.5, lead over the uncalled one 42.0
+called after 1 s : Act 10.0 : 90.0, lead over the uncalled one 8.5
+called after 1.5 s : Act 1.0 : 99.0, lead over the uncalled one -0.5
+done 2026-12-27T12:22:34.505Z

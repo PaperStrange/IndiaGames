@@ -1,0 +1,4 @@
+q5rest {"speed":260,"reach":80,"radius":100,"rim":140,"close":1.8,"pause":1.2,"tumble":0.9,"slow":0.4,"thrown":150,"moment":8,"seed":0,"bothPress":"left first","act":"far"}
+never:never 0.0 : 0.0  answer:never 0.0 : 0.0  answer:answer 0.0 : 0.0
+behind:never 100.0 : 0.0  behind:answer 80.5 : 17.0  behind:behind 42.0 : 56.0
+done 2026-12-27T12:29:50.070Z

@@ -1,0 +1,3 @@
+e1 {"speed":260,"reach":80,"radius":100,"rim":140,"close":1.8,"pause":1.2,"tumble":0.9,"slow":0.4,"thrown":150,"moment":8,"seed":0,"bothPress":"left first","act":"far"}
+E1 pairs 28, rounds 2800, wins 2488, draws 312, longest 75.0 s
+done 2026-12-27T12:31:49.651Z
