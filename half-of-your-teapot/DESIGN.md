@@ -152,7 +152,7 @@ The six gates of `docs/ggj-2027/PLAYBOOK.md`, for a jam or rehearsal game. The o
 | 1. A premise that fits one sentence | A stranger hears the sentence once and says it back. | not tested |
 | 2. The theme is the rule | A player names the theme after playing, with no hint. | not tested |
 | 3. Two players at one screen (a pitch for two players) | Two people finish a round on one laptop with no help. | not tested |
-| 4. Small, and finished | A full round, from start to restart, plays by hour 3 of this day. | not tested |
+| 4. Small, and finished | A full round, from start to restart, plays by hour 3 of this day. | "Gate 4: no" (the owner's part, played by a session of the practice run, in the chat, 27 December 2026, hour 2:13, on `a3406c2`; no person has played) |
 | 5. One strength people remember | Visitors name what stood out, and it is the one strength the owner named in the brief. | not tested |
 | 6. Ready for the booth | A visitor starts, learns and restarts with no help, on a build that is full screen, has its sound on and reads from two metres. | not tested |
 
