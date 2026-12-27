@@ -7,7 +7,7 @@ The plan in force is `docs/jam-readiness-2026-12-23/PLAN.md` on `main`, with the
 ## The owner's decisions, in the owner's words
 
 - 14 December 2026, 16:51 UTC: "Keep an eye on the running tasks before 5hour allowance is approaching at 95% or more".
-- 16 December 2026: "Set up an automatic task when 5 hour limit gone away and ignore the limit of fable only, push forward your work hardly cause the date is urging for the GGJ". The goal is Global Game Jam 2027 (25 to 31 January 2027).
+- 16 December 2026: "Set up an automatic task when 5 hour limit gone away and ignore the limit of [the lead's model] only, push forward your work hardly cause the date is urging for the GGJ". The goal is Global Game Jam 2027 (25 to 31 January 2027).
 - 18 December 2026, the look per dashboard game: "For my choice, I would like to pick 3122 for each game" (recorded in `docs/polish-sprint-2026-12-16/LOOK.md`).
 - 20 December 2026: "Merge pr 46 and 48, keep all the cards" (all 52 cards of `docs/polish-sprint-2026-12-16/CARDS.md` are kept) and "Yes, push the repaired cards onto the game branches" (by fast-forward, as each topic passes its game's checks).
 - 20 December 2026, 05:28 UTC, the owner's role in the jam: "Source and player".
@@ -158,8 +158,8 @@ Stop values of the usage in force: no launch above 75% of the 5-hour window, 70%
 - 22 December, the 5-hour window: 97% at 03:10 UTC and its limit at 03:12 UTC, with all sessions of the owner at work; 16% at 07:36 UTC, 29% at 07:44 UTC after one review of six minutes, 46% at 07:55 UTC after one study and its review, 85% at 08:30 UTC after four more reviews, each beside the other sessions. After the reset, 1% at 12:35 UTC and 16% at 12:52 UTC with two pull requests and their four review passes.
 - 23 December, the 5-hour window with several sessions of the owner at work: 12% at 00:56 UTC, 22% at 01:05, 49% at 01:20, 65% at 01:32 and 68% at 01:34. In that time this session wrote package P9 and ran three review passes, whose two agents took about 10 and 12 minutes. The weekly figures went from 43% and 46% to 51% and 50%. After the reset at 03:30, the plan's pull request with three review passes went with the window from 1% at 03:34 to 19% at 03:44 and with the weekly figures from 55% and 53% to 57% and 54%.
 - 23 December, the afternoon, several sessions of the owner at work, the 5-hour window with the weekly figure of the lead's model: 66% and 81% at 16:36 UTC, 72% and 82% at 16:44, 75% and 82% at 16:49. The other weekly figure stood at 62% and 63%. From 15:35 to 16:34 UTC this session brought two pull requests from text to readback, with a trial of the pitch step in four launches and seven review passes.
-- A call of the lead in its long conversation costs about 2 points of the 5-hour window and about 0.37 points of the weekly figure of the lead's model. An agent on Opus costs about a quarter of a point of the window per minute and nothing of that weekly figure.
-- Since 20 December a sub-session on Opus leads the routine queue. Agents carry clock limits in their briefs, work in one checkout each, and hand over to each other through files or commit subjects.
+- A call of the lead in its long conversation costs about 2 points of the 5-hour window and about 0.37 points of the weekly figure of the lead's model. An agent on the cheaper model costs about a quarter of a point of the window per minute and nothing of that weekly figure.
+- Since 20 December a sub-session on the cheaper model leads the routine queue. Agents carry clock limits in their briefs, work in one checkout each, and hand over to each other through files or commit subjects.
 
 For a jam: narrow briefs that name files and commands, agents on a model that leaves the lead's weekly allowance alone, and a lead that launches and integrates.
 
