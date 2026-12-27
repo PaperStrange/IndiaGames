@@ -54,7 +54,7 @@ export const resources = {
       controlsPlayerTwo: '2P   移動: 矢印キー   口笛: Enter\nタッチ: 画面の右半分',
       controlsShared: 'ポーズ: P   ミュート: M',
       modeDuo: '2人で遊ぶ',
-      goalDuo: '写真が多いほうの勝ち！ 同じ枚数なら、最後に写真を取った人の勝ち。',
+      goalDuo: '写真が多いほうの勝ち！ 同点なら最後の1枚で決まる。',
       turnHint: '端末を横向きにして遊んでください',
       language: '言語 (L): {{name}}',
       lessonBread: '{{control}}: パンを取る',

@@ -399,13 +399,14 @@ const readSeats = (target) =>
 
 // 很快地连续按十次 key，返回按下的次数与这段时间里创建的 OscillatorNode 数量。
 // 这段时间很短，音乐在里面最多创建几个，所以数量说明这些按下有没有声音。
-// 时间由检查推进时，answer 是推进游戏的函数，每一次按下之后调用它
-async function pressAndCountOscillators(page, audio, key, answer = async () => {}) {
+// 规则在每一步里把同一个玩家的按下合成一次，所以每一次按下之后等待游戏前进一步
+async function pressAndCountOscillators(page, audio, key) {
   const presses = 10;
   const countBefore = audio.oscillatorCount;
   for (let press = 0; press < presses; press += 1) {
     await page.keyboard.press(key);
-    await answer();
+    const { secondsLeft } = await readRound(page);
+    await waitForGame(page, 'the round goes on after a press', (secondsBefore) => window.describeRound().secondsLeft < secondsBefore, secondsLeft);
   }
   await page.waitForTimeout(100);
   return { presses, oscillators: audio.oscillatorCount - countBefore };
