@@ -30,7 +30,7 @@ These rules hold for every message of a rehearsal day and of the jam.
 >
 > The same line says four things about the day. V12: your two friends play at 17:00; write V123 when a third person takes the telephone call of moment 4. G2: nobody else plays before them; write G1 when a fourth person plays one round with you at 16:00. B1: the laptop stands alone on the table; write B2 with a USB keyboard, or B3 with a USB keyboard and two gamepads. R2: no extra round is filmed; write R1 for one more round filmed with the voices of the room, when the players agree. When somebody cancels later in the day, you send `One comes` or `Nobody comes`, and the chat answers with what changes.
 >
-> **When this chat is silent.** You have written, and ten minutes later no answer has come, or the link does not open: write the same message in the second chat, "the project lead": [link]. It tells you where the day goes on. When that one is silent for ten minutes too, open a new chat on the repository IndiaGames, branch `main`, and send: `Lead rehearsal 2. Find the newest CHECKPOINT.md of today and go on from it.` The clock keeps the hour of your very first message.
+> **When this chat is silent.** You have written, and ten minutes later no answer has come, or the link does not open: write the same message in the second chat, "the project lead": [link]. It tells you where the day goes on, and from then on you leave the first chat without an answer. When that one is silent for ten minutes too, open a new chat on the repository IndiaGames, branch `main`, and send: `Lead rehearsal 2. Find the newest CHECKPOINT.md of today and go on from it.` The clock keeps the hour of your very first message.
 >
 > The second line is optional, and our advice is to leave it out. It names a weekly reading at which the team starts no new work; what is built by then stays playable, and your friends play it. The two weekly figures of your account stand at [__] % and [__] % on 31 December, and both start again from zero on 2 January at 09:00 UTC. Without the line no weekly stop is in force.
 >
@@ -123,9 +123,13 @@ For the case of [`REHEARSAL-2.md`](../REHEARSAL-2.md), "A choice between two fil
 
 ## The line for a chat that gives no answer
 
-For a chat "Rehearsal 2" that has given no answer for ten minutes ([`REHEARSAL-2.md`](../REHEARSAL-2.md), "The lead's session"). The owner has written into the project lead's chat, and the project lead answers there with this line once the new session has read `CHECKPOINT.md`.
+For a chat "Rehearsal 2" that has given no answer for ten minutes ([`REHEARSAL-2.md`](../REHEARSAL-2.md), "The lead's session"). The owner has sent the same message once more into the project lead's chat, and the project lead answers there with this line once the new session has read `CHECKPOINT.md`.
 
-> The day goes on in a new chat: [link]. It has read the notes of the day up to [the last finished step]. Please write there from now on, and send once more what the first chat left without an answer.
+> The day goes on in a new chat: [link]. It has read the notes of the day up to [the last finished step], and it has your last message. Please write there from now on. When the first chat writes again, please leave it without an answer.
+
+The first message of the new lead arrives together with this line, in the new chat. It answers the owner's last message and three questions:
+
+> I lead the day from here on. The hours: [they stay / what moves, and to which hour]. The game for your friends: [its name and the version that is saved and passed the checks, with its known weak place]. What is lost: [the work that was running, and what happens with it now]. Your next moment: [hour and task].
 
 ## The answer to the owner's opening message of 2 January
 
