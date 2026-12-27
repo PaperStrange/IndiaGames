@@ -267,7 +267,8 @@ Five lines after each rehearsal.
 
 ## Credits and tools
 
-- People: the owner, who ranked the pitches and decided on the first game
-- AI tools used and for what: AI agents worked in these roles: game designer (seeds, pitches, models of the rule, this record), game master (checks of the rule and the second verdict), gameplay engineer (code and tests), producer (clock and plan of the day), and a lead who coordinated them. Later roles are added when they have worked
+- People: none on this practice day. Another session of the practice run answered in the place of the owner: the pick, the two answers at gate 4, the look and the file of the pair
+- AI tools used and for what: AI agents worked in these roles: game designer (seeds, pitches, models of the rule, this record), game master (checks of the rule and the second verdict), gameplay engineer (code and tests), producer (clock and plan of the day), and art director (look direction), playtester (rounds in the place of the owner, the cold play, both seats of the pair), independent reviewer, release integrator (texts of the package), and a lead who coordinated them
 - Third-party assets (name, author, licence, link): none
+- Licence: "Copyright (c) 2027 PaperStrange. All rights reserved.", the stand-in of a rehearsal
 - Libraries: Phaser, Tone.js, i18next, Vite (see `package.json` for versions and each package for its licence)
