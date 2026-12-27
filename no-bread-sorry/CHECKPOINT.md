@@ -2,9 +2,9 @@
 
 Written by an agent, the lead of the practice day ("Practice 5" in `docs/jam-readiness-2026-12-23/PLAN.md`), because its context passed 300,000 of 400,000 tokens (`docs/ggj-2027/REHEARSAL-2.md`, "The change of lead", point 4).
 
-- **Commit to play next:** COMMIT_PENDING, the first playable, gate 4 not asked yet.
+- **Commit to play next:** `53415d3`, the first playable of "No Bread, Sorry", gate 4 not asked yet. The commits after it change records only.
 - **Branch:** `checkpoint/practice-run-no-bread-sorry-2026-12-27` on the remote. The session of the next lead is opened from it. The local branch is named `no-bread-sorry` and is pushed with `git push origin no-bread-sorry:checkpoint/practice-run-no-bread-sorry-2026-12-27`.
-- **Findings:** `no-bread-sorry/FINDINGS.md`, next number F-11. **Record of the day:** `docs/ggj-2027/practice-2026-12-27/DAY.md`. **Clock:** hour 0:00 is 00:05:39 UTC.
+- **Findings:** `no-bread-sorry/FINDINGS.md`, next number F-12. **Record of the day:** `docs/ggj-2027/practice-2026-12-27/DAY.md`. **Clock:** hour 0:00 is 00:05:39 UTC.
 
 ## The next three steps
 
@@ -51,7 +51,7 @@ The lead of this practice got these rules in its brief. They hold for the rest o
 
 ## Changed and unchecked
 
-FIRST_PLAYABLE_PENDING
+`53415d3`: a full round for two from title to restart, built by `gameplay-engineer` in 36 minutes (00:55 to 01:31 UTC). The engineer ran each suite once, one after another, and all passed; the lead's `npm run check` with the suites side by side has not run on it. The engineer raised one limit of a check, `FIGURE_CHANGE_WORLD_PIXELS` in `tests/browser.mjs`, from 4 to about 6.7 pixels: a number may cover that much of a figure when it appears. The review reads this place. `no-bread-sorry/tests/turns.mjs` plays the clip.
 
 ## In progress
 
@@ -59,7 +59,7 @@ Nothing runs. Pitch 3 "Yours, I Think" was repaired while the first game was bui
 
 ## Usage
 
-"The reading" in `docs/ggj-2027/SWARM.md`; no weekly stop value is in force. Last reading 00:54:43 UTC: 9% of the 5-hour window, 30% of the week. Briefs so far: 13 launches or resumed rows (designer 3, game masters 3, second verdict 1, reading of pitch 3 1, named change 1, `DESIGN.md` 1, repair of pitch 3 1, engineer 1, producer 1).
+"The reading" in `docs/ggj-2027/SWARM.md`; no weekly stop value is in force. Last reading 01:31:10 UTC: 14% of the 5-hour window, 30% of the week. Each session reads the events of its own id. Briefs so far: 13 launches or resumed rows (designer 3, game masters 3, second verdict 1, reading of pitch 3 1, named change 1, `DESIGN.md` 1, repair of pitch 3 1, engineer 1, producer 1).
 
 ## Outside git
 
