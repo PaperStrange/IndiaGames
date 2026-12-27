@@ -23,7 +23,7 @@ The numbers are those of `bless-you/FINDINGS.md` on branch `checkpoint/practice-
 | F-11 | holds in use | After row c no cell read "not measured" |
 | F-12 | holds in use | The change named for the picked pitch missed its purpose (48.0% before, 45.5% after) and stayed out |
 | F-13 | holds in use | Each pitch counts the fingers on a touch screen in Q4 |
-| F-14 | open | Count of the briefs, below in `DAY.md` |
+| F-14 | returned | The plan counts 22 briefs and has no count for a day with a "no" at gate 4. This day used 30: 13 of the first lead, 10 of the second, 7 of the third |
 | F-15 | holds in use | Each place in the order came with its reason |
 | F-16 | holds in use | Gate 4 reads hour 3 in the scaffold and in the plan |
 | F-17 | not reached today | The window opened by itself at 00:00 UTC |
@@ -43,7 +43,7 @@ The numbers are those of `bless-you/FINDINGS.md` on branch `checkpoint/practice-
 | F-31 | holds in use | Four repairs, chosen by the rule |
 | F-32 | holds in use | "M11 no gap between two frames above 50 ms during a round" |
 | F-33 | holds in use | Each of the named moments has its line on the sheet; the new gaps stand in F-33 of this day |
-| F-34 | open | The titles and counters of the pitches were read against limit 5; the words of a cold player come later |
+| F-34 | returned | Title and counters give no answer away. The words that came first in three cold plays by agents stand on no list of accepted words: "passing the blame", "shadow", "Passing your problem on to somebody else", "Passing the problem on to somebody else", "Hot potato". The list guesses the words of the picture, and the players wrote what they did |
 | F-35 | holds in use | The review ran at its hour and found four things, all repaired |
 | F-36 | holds in use | `src/steps.js` turns every frame rate into steps of 1/60 s |
 

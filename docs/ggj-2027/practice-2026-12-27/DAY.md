@@ -49,6 +49,8 @@ Evidence class of everything here: automated demo QA, agents' texts and agent mo
 | The owner's second round, by the same `playtester` | in the row before | 5:59 to 6:01 | 2 | The new line whole in three languages; nothing stopped |
 | **The hour of the pair with the standby rule** | 8:00 | 6:01 to 6:08 | 7 | Two rounds of file 2, the cards, Same Potato; see "The standby rule" |
 | The package with its full check, pictures and recording | 8:45 | 6:09 to 6:17 | 7.7 | Three hashes, 26 pictures, `round.mp4` |
+| The cold play of file 1; beside it the texts of the package by `release-integrator` (2.5 minutes) | 8:00 to 8:45 | 6:17 to 6:23 | 5 | Two rounds and the cards; `yours-i-think/SUBMISSION.md` |
+| **The day is over** | 9:25 | 6:23 | 383 from the draw, 101 of them the pause for the usage limit | |
 
 The four repairs, chosen by the rule of the day: the slap lesson names closeness and reaches a player who never walks; the rock hangs in sight from the start of each shadow with the number of eggs it takes; shadow and ring lie under the texts; the quick check asks for a shadow passed on. The lead read the places of the last three in the code before the brief. The other findings stand in `yours-i-think/DESIGN.md`, "For the days after". The machine of the session restarted at about 02:42 UTC during the cold play. Every file was there afterwards; the `playtester` lost one log and played its two rounds again.
 
@@ -84,6 +86,7 @@ The findings of the round on `53415d3`, reported by the agent and untried by the
 | 05:21:53 | 5:16 | 15% | 43% | the repair of the refused slap |
 | 05:27:37 | 5:22 | 16% | 43% | the full check |
 | 05:56:19 | 5:51 | 21% | 44% | the second repair, the full check; the owner's round runs |
+| 06:28:37 | 6:23 | 24% | 44% | the end of the day |
 
 From 02:31 to 03:08 one engineer worked for 20 minutes, one agent played, and one reviewed. How much of the 46 points belongs to other sessions is unknown.
 
@@ -222,6 +225,14 @@ Key 0 saved a log at both stops, because file 1 opens in truth. Each holds a tit
 | 10 | 17 | Whether the lost minutes come out of the game or move every later limit. |
 | 11 | 49 | Which log belongs to the pair after key 0 on two files, and what happens to a log of file 1. |
 | 12 | 5, 26 | What to write when both say yes to the film and no camera runs. |
+
+### File 1, after the fault counted as repaired
+
+A third `playtester` that had seen nothing played `1-game-17c4d85.html` in both seats from 06:23:46 to 06:27:56 UTC (automated demo QA). Two full rounds, 8 to 6 and a draw at 3 to 3; no page error and no gap above 50 ms in 145.9 s. The cards for the theme: "Passing the problem on to somebody else" and "Hot potato", neither an accepted word. Its steering stood still in the last two seconds before each rock, so the scores say nothing about the rule, and M1, M2 and M5 of its log measure its script.
+
+The plays of file 2 and file 1 name two places alike: no sentence says that the last rock takes three eggs, or that Enter starts the next round as well. The play of file 1 adds that no text says that one rock can hit both, and that the lesson to pass the shadow on also shows to the player who has none.
+
+**The bots for the numbers.** The two bots "Act" played two rounds of the same file in real time: 6 to 5 and 8 to 5, each round 73 s, 3 or 4 slaps a player, the shadow passed on 4 times in each round, one gap of 52 ms in 145.9 s, no page error. The model of the pitch passes it on 10.9 times (F-35).
 
 ## The reading of the two other forms
 

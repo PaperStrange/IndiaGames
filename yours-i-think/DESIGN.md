@@ -161,6 +161,8 @@ The call starts with the player's colour. `writer-localizer` writes the calls in
 **For the days after**, from the review and the cold play on `544d7e2`, both by agents:
 
 - One rock takes an egg from each player when both stand within its reach: 8 of 12 rocks in one round of the cold play and 5 of 12 in two others. No text says it. To watch with people: do they notice, and do they call it fair?
+- The last rock takes three eggs, and only "-3" at the rock says so, about 6 s before it lands. The cold plays of `584490c` and `17c4d85` by agents both named this.
+- The words that agents wrote for the theme in three cold plays name the act: passing a problem on, shadow, hot potato.
 - "Slaps" on the result counts every swing, also one that touches nobody: 193 slaps with 0 shadows passed on for a player who hammered the key.
 - The result names Space alone for the next round, and Enter starts it as well.
 - The lesson "keep away from the shadow" can stand while the shadow is on that same player.
@@ -174,7 +176,7 @@ The call starts with the player's colour. `writer-localizer` writes the calls in
 
 ## Evidence
 
-- Agent checks (what was run, on which commit): agent models of the rule only, on 27 December 2026. The rule, its limits and its tables: `docs/ggj-2027/practice-2026-12-27/pitch-step/models/check-3/rock-answer.mjs` with the plan `lead30Run8`. The windows of a call and the run of the roles: a copy of that model with a called player, in `docs/ggj-2027/practice-2026-12-27/models-design-b/`. The build of gate 4, `b88f4ba`, passed the full check; `544d7e2` with House lights passed the quick, layout, look and game checks and was reviewed and played cold by agents (automated demo QA).
+- Agent checks (what was run, on which commit): agent models of the rule only, on 27 December 2026. The rule, its limits and its tables: `docs/ggj-2027/practice-2026-12-27/pitch-step/models/check-3/rock-answer.mjs` with the plan `lead30Run8`. The windows of a call and the run of the roles: a copy of that model with a called player, in `docs/ggj-2027/practice-2026-12-27/models-design-b/`. The build of gate 4, `b88f4ba`, passed the full check; `544d7e2` with House lights passed the quick, layout, look and game checks and was reviewed and played cold by agents (automated demo QA). `17c4d85` passed the full check twice, once inside the package, and was played by agents for two full rounds cold; its hashes stand in `SUBMISSION.md`.
 - Human sessions (on which build, each person as a label such as "visitor 1"): none yet
 
 ## Gates
