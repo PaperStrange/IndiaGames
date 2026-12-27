@@ -51,3 +51,7 @@ One thread holds two seams, and each stitch on one side pulls the other side ope
 ## The three that become pitches
 
 S1 is pitch A, S2 is pitch B (the owner's rule trick) and S3 is pitch C (from outside what the owner has asked for). Each has an act that is visible in the opening seconds, a rule that is the theme, and two figures with one key each.
+
+## The numbers in the message to the owner
+
+S1 is pitch 1 (A, My Cork Now), S2 is pitch 2 (B, Half of Your Teapot), S3 is pitch 3 (C, Get Off My Lawn). S4 is idea 5, S5 is idea 6, S6 is idea 7, S7 is idea 8, S8 is idea 9.
