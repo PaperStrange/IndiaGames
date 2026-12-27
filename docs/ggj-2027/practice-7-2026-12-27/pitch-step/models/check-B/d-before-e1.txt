@@ -1,0 +1,2 @@
+2026-12-27T10:56:10.012Z e1 atPress=1 evenSwap=1 rattle=1.5 startDrops=1 drops=6 piece3=8 act.fear=3 act.jab=1 act.hop=150 Act {"need":3,"hop":150,"hopGain":110,"shove":0,"late":3,"guard":0,"fear":3,"jab":1,"early":0,"aim":60,"lag":18}
+E1 5500 rounds, longest 75.00 s

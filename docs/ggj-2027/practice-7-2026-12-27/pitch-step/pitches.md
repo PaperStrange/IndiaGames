@@ -125,7 +125,7 @@ All three are for two people at one device, 75 seconds a round, one action key e
 6. A bumping pot within 72 of the other one hits. With 0, 1, 2 or 3 working drops 0, 1, 2 or 8 pieces come over and stick, at most as many as the other pot has. The bumper has 0 drops afterwards, its bump ends, and its key rests for the remainder of the 0.8 s with no slow walk.
 7. The hit pot is thrown 180 straight away and wobbles for 0.7 s at half speed, also after a bump with 0 drops; its key works all the time. Its own bump ends, with no drop lost and no slow walk for the miss. It cannot be hit for 1.2 s, and it may bump and hit in that time. It loses as many drops as the bumper had working. A pot with three drops, rattling or glowing, loses none to a bump with fewer than three, and its rattle runs on.
 8. Both bump and touch in the same step: both hits count with the drops fixed at the press. Each pot gives the pieces that it owed before the clash, at most as many as it had then, and both are thrown.
-9. A bump that hits nothing costs one drop and 0.4 s at half speed. With 0 drops it costs the slow walk alone. A bump that meets a pot in its safe 1.2 s passes through; when the safe time ends while they touch, it hits.
+9. A bump that hits nothing costs one drop and 0.4 s at half speed. With 0 drops it costs the slow walk alone. A bump that meets a pot in its safe 1.2 s passes through; when the safe time ends while they touch, it hits. When a pot with three drops misses, rattling or glowing, it has two drops left and its rattle or glow ends at once.
 10. Pieces count at the touch. A bump under way at second 75 brings nothing.
 
 **Tables** (`p8-*.txt`, `row-c-*.txt` in `models/check-B/`). "Act": gathers three drops and waits for the glow; bumps earlier at a pot with more drops; travels by empty bumps to a drop more than 150 away; keeps out of the lines of a pot that is about to glow.
@@ -173,7 +173,7 @@ All three are for two people at one device, 75 seconds a round, one action key e
 | Loser's part (G-35) | Wobbles off with fewer pieces; the key still bumps during the 0.7 s |
 | Act for E2 | The bump with three drops: a change of 16 in the gap |
 
-**Open point.** With 0 drops, empty bumps in a row travel at about 333 a second against 250 on foot. It gives a dry pot a use for its key, and it looks like the mistake that the hour test counts.
+**Open point.** With 0 drops, empty bumps in a row travel at about 333 a second against 250 on foot. It gives a dry pot a use for its key, and it looks like the mistake that the hour test counts. A bump of 0.10 s with 0 drops was measured in its place (`change-B.md`): the empty bumps that hit nothing went from 16.32 to 30.78 a round, with a goal of 8.16 at most, so rule 5 keeps 0.22 s.
 
 **First playable.** Kept as in A. Two circles with 24 dots on them, six yellow dots, a ring that shows the rattle.
 

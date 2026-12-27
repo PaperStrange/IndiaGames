@@ -1,0 +1,9 @@
+2026-12-27T10:53:58.220Z search2 atPress=1 evenSwap=1 rattle=1.5 startDrops=1 drops=6 piece3=8 bump0=0.10 act.fear=3 act.jab=1 act.hop=60 act.hopGain=40 Act {"need":3,"hop":60,"hopGain":40,"shove":0,"late":3,"guard":0,"fear":3,"jab":1,"early":0,"aim":60,"lag":18}
+hop 60 gain 40             51.0 : 48.0
+hop 150 gain 60            54.0 : 43.5
+shove 1                    47.0 : 48.0
+fear 2                     49.0 : 49.0
+aim 45                     51.5 : 47.0
+need 2                     26.5 : 70.5
+aim 45 late 1.5 shove 1    53.5 : 45.5
+early                      14.5 : 82.5
