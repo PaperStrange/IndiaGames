@@ -81,6 +81,7 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 | Full check of `aafadec`: the sound suite failed on the place of a name | 7 | 9 | 14:23 to 14:32 |
 | Full check of `4e636fa`: the layout suite failed on the place of a text | 7 | 7.7 | 14:34 to 14:41 |
 | The places of the result screen, set by the lead | | 8 | 14:41 to 14:49 |
+| Full check of `31864f6`, House lights, passed | 7 | 9.8 | 14:50 to 14:59 |
 | The round in the owner's place, by an agent | | 9 | 13:28 to 13:37 |
 
 | Before the launch of | UTC | 5-hour window | `seven_day` | Second weekly field |
