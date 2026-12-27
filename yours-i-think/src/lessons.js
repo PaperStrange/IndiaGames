@@ -22,7 +22,6 @@ const BOTTOM_MARGIN = 20;
 const MARK_GAP = 28;
 const MARK_SHIFT = (MARK_GAP + SIZES.playerMark / 2) / 2;
 const SIDE_MARGIN = 12;
-const LESSON_DEPTH = 10;
 
 // learned 是已经做到的 id 的 Set。返回还没有做到的第一项，全部做到时返回 undefined
 export function nextLesson(learned) {
@@ -38,8 +37,8 @@ export function addLessons(scene, labelKeys) {
   const widestText = width / playerCount - 2 * SIDE_MARGIN - 2 * MARK_SHIFT;
   const lessons = labelKeys.map((labels, index) => {
     const x = (width * (index + 0.5)) / playerCount + MARK_SHIFT;
-    const text = addText(scene, x, height - BOTTOM_MARGIN, '', TEXT_SIZE, 'other').setOrigin(0.5, 1).setDepth(LESSON_DEPTH);
-    const mark = addPlayerMark(scene, x, text.y, index).setDepth(LESSON_DEPTH);
+    const text = addText(scene, x, height - BOTTOM_MARGIN, '', TEXT_SIZE, 'other').setOrigin(0.5, 1);
+    const mark = addPlayerMark(scene, x, text.y, index);
     return { labels, text, mark, learned: new Set() };
   });
 

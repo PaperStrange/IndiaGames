@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { isDeepStrictEqual } from 'node:util';
 import { chromium } from 'playwright';
 import { STEPS_PER_SECOND } from '../src/steps.js';
-import { readResult, readRound } from './game.mjs';
+import { readResult, readRound, scoreOf } from './game.mjs';
 import { openTitle, takeOverFrames, watch } from './page.mjs';
 import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, chooseMode, isSceneActive, playToEnd } from './play.mjs';
 
@@ -47,7 +47,7 @@ try {
     assert.equal(differsAt, -1, `at ${framesPerSecond} frames a second the round is another one than at ${SCREENS[0]}, ${secondsAt.toFixed(2)} seconds after its start`);
     assert.deepEqual(result, standard.result, `at ${framesPerSecond} frames a second the round ends as at ${SCREENS[0]}`);
   }
-  const scores = standard.result.players.map(({ score }) => score).join(' and ');
+  const scores = standard.result.players.map(scoreOf).join(' and ');
   console.log(
     `ok   seed 1 with ${CHECKED_MODE} is the same round at ${SCREENS.toSorted((first, second) => first - second).join(', ')} frames a second: ${standard.moments.length} moments compared, scores ${scores} (${standard.result.reason})`,
   );
