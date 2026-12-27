@@ -33,6 +33,7 @@ The threshold of this session is 367,000 of 400,000 tokens. `get_session` renews
 | 13:18 | 3:13 | The second game is reported; the summary follows | 360,082 |
 | 13:27 | 3:22 | The full check has passed, before the second message of gate 4 | 151,076 |
 | 13:34 | 3:29 | The yes at gate 4 | 193,931 |
+| 14:23 | 4:18 | The repair of House lights is reported | 237,091 |
 
 ## 3. A fresh reader, three times
 
@@ -76,6 +77,7 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 | The look and the words, from the message to the answer | 15 | 4 | 13:35 to 13:39 |
 | Full check with House lights: one suite failed | 7 | 8.1 | 13:40 to 13:48 |
 | Look direction, by `art-director` | | 2 | 13:49 to 13:51 |
+| Repair of the text size and three changes, second engineer | | 34 | 13:49 to 14:23 |
 | The round in the owner's place, by an agent | | 9 | 13:28 to 13:37 |
 
 | Before the launch of | UTC | 5-hour window | `seven_day` | Second weekly field |
