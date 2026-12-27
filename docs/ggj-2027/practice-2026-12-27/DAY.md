@@ -41,6 +41,10 @@ Evidence class of everything here: automated demo QA, agents' texts and agent mo
 | The check of a refused slap repaired by a `gameplay-engineer`; beside it files 2, 3 and 4 of the standby rule (13 seconds, each opened once from its file address, no error and no request) | not planned | 4:59 to 5:16 | 16 | `c5e0356` |
 | The full check on `9595c20`, whose game and checks are those of `c5e0356` | 6:45 to 7:00 | 5:16 to 5:22 | 6.1 | Failed in one other check of the game suite, F-29; the repaired check passed |
 | That check and five more of its kind repaired by the same engineer | not planned | 5:22 to 5:41 | 19 | `584490c`; all browser suites side by side passed in 5.3 minutes |
+| The full check on `584490c` | 6:45 to 7:00 | 5:41 to 5:47 | 6.0 | Passed in one run, the first since `b88f4ba` |
+| **The files of hour 7** and the message | 7:00 | 5:47 to 5:48 | 0.3 for file 1 | Four files, each opened once from its file address; `message-hour-7.md` |
+| The owner's round on file 1 by a `playtester`, with the answer to the words | 7:00 to 7:30 | 5:48 to 5:52 | 5 | `Played. "Most eggs left wins! Equal eggs: a draw." becomes "Most eggs left wins! Same number? Draw!"`, an agent's proposal |
+| The new words entered in three languages | in the row before, about 9 with the full check | 5:53 | 0.4 | `17c4d85` |
 
 The four repairs, chosen by the rule of the day: the slap lesson names closeness and reaches a player who never walks; the rock hangs in sight from the start of each shadow with the number of eggs it takes; shadow and ring lie under the texts; the quick check asks for a shadow passed on. The lead read the places of the last three in the code before the brief. The other findings stand in `yours-i-think/DESIGN.md`, "For the days after". The machine of the session restarted at about 02:42 UTC during the cold play. Every file was there afterwards; the `playtester` lost one log and played its two rounds again.
 
