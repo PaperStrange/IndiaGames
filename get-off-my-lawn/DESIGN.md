@@ -179,6 +179,7 @@ Findings of the review (`review.md`) and of the cold play (`cold-play.md`) of 27
 - The Japanese title calls the act やぶる and the lesson calls it 穴をあける; a fluent reader decides (R-8).
 - The result screen names Space alone; Enter starts the next round too (R-9, C-4).
 - "That lawn was yours already!" also shows when a later hole of the rival has taken the cells of the rival out of the hole: 14 of 1491 and 34 of 604 such lines in bot rounds (S-1).
+- Once a seat has won a hole, no line says why a later one won nothing. A player who stood still for 10 seconds won 6 and 2 cells with the first hole and nothing with the next eight and seven. The request to rip stood for at most 0.3 s while a player walked, and one press during it won nothing (`hour-7-round-2.md`).
 - The request to rip helps a player who stops at once in 36 of 38 walks and one who stops 0.4 s later in 12 of 38 (R-2).
 - The music stays at its level while a dangerous hole is open, and the cells of the next hole are not lit (third change of the look direction) (R-10).
 
