@@ -44,7 +44,7 @@ For the owner. The message goes to three people from outside the team who have s
 
 ## The message for 3 January 2027
 
-It goes to visitors 1 and 2, each alone, when they said yes to M on the session sheet. When the pair played one game, the message says "the game", 这个游戏 or そのゲーム in the place of "the first game", 第一个游戏 or 最初のゲーム. The owner copies the answers word for word into the two lines below, on the owner's own printed page. No answer by the evening of 4 January is written as "no answer", and nobody is asked twice.
+It goes to visitors 1 and 2, each alone, when they said yes to M on the session sheet. When the pair played one game, the message says "the game", 这个游戏 or そのゲーム in the place of "the first game", 第一个游戏 or 最初のゲーム. The owner copies the answers word for word into the two lines below, on the owner's own printed page. When one guest played with the owner, the message leaves out the words on the other player: "or asking the other player", ，也不要问另一位玩家 and 、もう一人の人に聞いたり. No answer by the evening of 4 January is written as "no answer", and nobody is asked twice.
 
 **English**
 
@@ -71,7 +71,7 @@ It goes to visitors 1 and 2, each alone, when they said yes to M on the session 
 
 ## The list of fresh people
 
-Each person can be new once. After a person has seen a build, heard its sentence or played a test of a pitch, that person is no longer fresh for a later session. One exception: visitor 4 can be watcher 1 of rehearsal 3 when its game is new to them, with no test of its pitch and no round of it before. Eleven people come or play up to rehearsal 3, seven of them on 10 January. The test of the one sentence takes two people on the telephone that morning, for two minutes each. With another game than on 2 January they are visitors 1 and 3, and a second try takes visitor 2 and caller 1: twelve people at most. With the same game they are callers 1 and 2, and a second try takes callers 3 and 4: thirteen people, or fifteen with the second try. Names and contact details stay with the owner, on paper or on the owner's own device; this page holds labels.
+Each person can be new once. After a person has seen a build, heard its sentence or played a test of a pitch, that person is no longer fresh for a later session. One exception: visitor 4 can be watcher 1 of rehearsal 3 when its game is new to them, with no test of its pitch and no round of it before. Eleven people come or play up to rehearsal 3, seven of them on 10 January. The test of the one sentence takes two people on the telephone that morning, for two minutes each. With another game than on 2 January they are visitors 1 and 3, and a second try takes visitor 2 and caller 1: twelve people at most. With the same game they are callers 1 and 2, and a second try takes callers 3 and 4: thirteen people, or fifteen with the second try. A visitor of 2 January who did not come, and has heard nothing of the game, is still fresh and can take a seat of 10 January, which leaves one invitation fewer. Names and contact details stay with the owner, on paper or on the owner's own device; this page holds labels.
 
 | Label | Used for | When | Has said yes | Language | Used on |
 |---|---|---|---|---|---|
