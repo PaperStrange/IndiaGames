@@ -1,0 +1,12 @@
+C lawn 2026-12-27T10:10:24.687Z
+N1 act : never   100.0 : 0.0
+N1 act : answer  94.0 : 5.5
+act : act        47.5 : 52.5
+never : never    0.0 : 0.0
+answer : answer  0.0 : 0.0
+behind : act     1.0 : 99.0
+clock 1.2 a : act  17.0 : 82.0  b : act  17.0 : 82.0
+clock 1.6 a : act  9.5 : 90.5  b : act  40.0 : 59.5
+clock 0.9 a : act  0.0 : 100.0  b : act  45.5 : 53.5
+N2 by 15 s 87.0%, in the round 100.0%, times a round 11.5, middle first 6.9 s
+E2 lead lost 125, turned by a press 113 of 1000

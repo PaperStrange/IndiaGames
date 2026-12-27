@@ -1,0 +1,13 @@
+2026-12-27T10:26:29.765Z search act.fear=3 act.jab=1 act.hop=150 Act {"need":3,"hop":150,"late":3,"guard":0,"fear":3,"jab":1,"early":0,"aim":60,"lag":18}
+need 0                     18.5 : 81.0
+need 2                     34.5 : 64.0
+fear 3                     47.0 : 46.5
+jab 2                      35.5 : 61.0
+hop 150                    47.0 : 46.5
+late 6                     42.0 : 54.0
+aim 70                     45.0 : 52.0
+fear+hop+guard+early       29.0 : 67.0
+jab 0                      25.0 : 73.0
+hop 0                      33.0 : 64.0
+hop 220                    49.0 : 48.0
+late 1.5                   50.5 : 45.5

@@ -1,0 +1,1 @@
+info {"speed":260,"reach":80,"radius":100,"rim":140,"close":2.2,"pause":0.6,"tumble":0.9,"slow":0.4,"thrown":150,"moment":8,"seed":8,"bothPress":"left first","act":"far"}

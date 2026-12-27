@@ -1,0 +1,3 @@
+2026-12-27T10:31:03.919Z e2 act.fear=3 act.jab=1 act.hop=150 atPress=1 evenSwap=1 rattle=1.5 startDrops=1 drops=6 piece3=8 Act {"need":3,"hop":150,"late":3,"guard":0,"fear":3,"jab":1,"early":0,"aim":60,"lag":18}
+E2 lead lost 197, turned 196 of 1000; draws 24
+roles of 1000: big hits all by one player 14, first four 112; third drop all by one 0, first four 102

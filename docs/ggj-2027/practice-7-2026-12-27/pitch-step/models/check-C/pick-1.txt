@@ -1,0 +1,6 @@
+pick {"speed":260,"reach":80,"radius":100,"rim":140,"close":1.4,"pause":1.2,"tumble":0.9,"slow":0.4,"thrown":150,"moment":8,"bothPress":"left first","act":"far"}
+far against far 54.5 : 45.0
+reply against far 40.0 : 60.0
+quick against far 54.0 : 45.5
+hunter against far 15.5 : 83.5
+done 2026-12-27T10:24:48.750Z

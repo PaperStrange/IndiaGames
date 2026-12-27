@@ -1,0 +1,4 @@
+2026-12-27T10:25:47.800Z n2 {"shoveCd":1.4} D,G,Gfar
+N2 D: by 15 s  90.7% of 300, any 100.0%, robs   9.8, shoves  16.6, cork flies   8.5, middle first   5.2 s
+N2 G: by 15 s  85.3% of 300, any 100.0%, robs   9.3, shoves  17.4, cork flies  10.4, middle first   6.0 s
+N2 Gfar: by 15 s  80.0% of 300, any 100.0%, robs   8.6, shoves  20.4, cork flies  10.5, middle first   7.4 s

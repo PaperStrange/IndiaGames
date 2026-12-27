@@ -1,0 +1,14 @@
+2026-12-27T10:43:51.729Z e2 {"lungeEvery":1.1,"driftTime":0.6,"shoveCd":1.4,"holderSpeed":180,"pushWait":1} Gfar
+E1 longest 0.00 s, draws 0 of 0
+after 0 rounds: lead lost 0, turned 0, same thief every time 0, first four thefts 0, free cork every time 0, first four free corks 0
+after 100 rounds: lead lost 47, turned 47, same thief every time 0, first four thefts 1, free cork every time 0, first four free corks 8
+after 200 rounds: lead lost 87, turned 87, same thief every time 0, first four thefts 3, free cork every time 0, first four free corks 13
+after 300 rounds: lead lost 131, turned 131, same thief every time 0, first four thefts 3, free cork every time 0, first four free corks 22
+after 400 rounds: lead lost 176, turned 176, same thief every time 0, first four thefts 5, free cork every time 0, first four free corks 26
+after 500 rounds: lead lost 222, turned 222, same thief every time 0, first four thefts 6, free cork every time 0, first four free corks 31
+after 600 rounds: lead lost 265, turned 265, same thief every time 0, first four thefts 7, free cork every time 0, first four free corks 36
+after 700 rounds: lead lost 308, turned 308, same thief every time 0, first four thefts 7, free cork every time 0, first four free corks 49
+after 800 rounds: lead lost 346, turned 346, same thief every time 0, first four thefts 9, free cork every time 0, first four free corks 56
+after 900 rounds: lead lost 387, turned 387, same thief every time 0, first four thefts 10, free cork every time 0, first four free corks 64
+E2 lead lost 428, turned by a press 428 of 1000
+roles of 1000: same thief every time 0, first four thefts 11 (rounds with four 1000); free cork every time 0, first four free corks 72 (rounds with four 1000)

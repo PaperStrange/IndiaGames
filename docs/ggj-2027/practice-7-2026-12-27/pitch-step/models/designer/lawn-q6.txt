@@ -1,0 +1,2 @@
+Q6 act: mean 59.2 s, worst 67.2 s of 75, longest pause 1.20 s
+Q6 7.5 a second: mean 75.0 s, worst 75.0 s of 75, longest pause 75.00 s

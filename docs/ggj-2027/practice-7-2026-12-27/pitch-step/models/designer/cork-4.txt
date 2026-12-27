@@ -1,0 +1,15 @@
+A cork 2026-12-27T10:12:57.791Z
+N1 act : never   100.0 : 0.0
+N1 act : answer  100.0 : 0.0
+act : act        51.0 : 49.0
+never : never    0.0 : 0.0
+answer : answer  0.0 : 0.0
+behind : act     16.5 : 83.0
+clock 1.4 a : act  17.0 : 83.0  b : act  39.5 : 60.5
+clock 0.9 a : act  6.5 : 93.5  b : act  30.5 : 69.0
+clock 0.8 a : act  12.5 : 87.5  b : act  28.0 : 72.0
+clock 0.6 a : act  7.0 : 93.0  b : act  26.5 : 73.5
+clock 2 a : act  2.5 : 97.5  b : act  42.0 : 58.0
+clock 6 a : act  0.0 : 100.0  b : act  53.5 : 46.0
+N2 by 15 s 91.5%, in the round 100.0%, times a round 12.4, middle first 4.9 s
+E2 lead lost 386, turned by a press 384 of 1000

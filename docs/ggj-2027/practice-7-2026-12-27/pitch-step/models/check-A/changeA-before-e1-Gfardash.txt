@@ -1,0 +1,14 @@
+2026-12-27T10:46:22.740Z e1 {"lungeEvery":1.1,"driftTime":0.6,"shoveCd":1.4,"holderSpeed":180} Gfardash
+E1 longest 75.00 s, draws 321 of 2100
+after 0 rounds: lead lost 0, turned 0, same thief every time 0, first four thefts 0, free cork every time 0, first four free corks 0
+after 100 rounds: lead lost 52, turned 52, same thief every time 0, first four thefts 7, free cork every time 0, first four free corks 6
+after 200 rounds: lead lost 93, turned 93, same thief every time 0, first four thefts 9, free cork every time 0, first four free corks 12
+after 300 rounds: lead lost 133, turned 133, same thief every time 0, first four thefts 14, free cork every time 0, first four free corks 19
+after 400 rounds: lead lost 181, turned 181, same thief every time 0, first four thefts 18, free cork every time 0, first four free corks 25
+after 500 rounds: lead lost 225, turned 225, same thief every time 0, first four thefts 21, free cork every time 0, first four free corks 34
+after 600 rounds: lead lost 264, turned 264, same thief every time 0, first four thefts 27, free cork every time 0, first four free corks 39
+after 700 rounds: lead lost 311, turned 311, same thief every time 0, first four thefts 30, free cork every time 0, first four free corks 43
+after 800 rounds: lead lost 355, turned 355, same thief every time 0, first four thefts 34, free cork every time 0, first four free corks 48
+after 900 rounds: lead lost 398, turned 398, same thief every time 1, first four thefts 40, free cork every time 0, first four free corks 55
+E2 lead lost 451, turned by a press 451 of 1000
+roles of 1000: same thief every time 1, first four thefts 44 (rounds with four 999); free cork every time 0, first four free corks 60 (rounds with four 1000)

@@ -1,0 +1,2 @@
+2026-12-27T10:43:51.739Z n2 {"lungeEvery":1.1,"driftTime":0.6,"shoveCd":1.4,"holderSpeed":180} Gfar
+N2 Gfar: by 15 s  96.5% of 1000, any 100.0%, robs  15.8, shoves  22.7, cork flies  17.0, middle first   4.5 s

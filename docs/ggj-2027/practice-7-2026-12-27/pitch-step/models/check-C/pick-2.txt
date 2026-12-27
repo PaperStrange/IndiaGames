@@ -1,0 +1,6 @@
+pick {"speed":260,"reach":80,"radius":100,"rim":140,"close":1.4,"pause":1.2,"tumble":0.9,"slow":0.4,"thrown":150,"moment":8,"bothPress":"left first","act":"far"}
+edge against far 0.5 : 99.5
+after against far 0.5 : 99.5
+designer against far 18.0 : 81.5
+late against far 6.0 : 93.5
+done 2026-12-27T10:24:30.590Z

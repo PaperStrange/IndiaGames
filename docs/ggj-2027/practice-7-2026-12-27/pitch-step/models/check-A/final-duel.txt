@@ -1,0 +1,5 @@
+2026-12-27T10:29:51.134Z duel {"lungeEvery":1.1,"driftTime":0.6,"shoveCd":1.4,"holderSpeed":180} Gfar,Gfight,G
+row against column, won : lost, 200 rounds
+G        G  50.0 :  49.0 | Gfar  40.0 :  57.5 | Gfight  41.0 :  54.5
+Gfar     Gfar  49.0 :  50.0 | Gfight  50.0 :  47.5
+Gfight   Gfight  44.0 :  50.5

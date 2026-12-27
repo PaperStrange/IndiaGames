@@ -1,0 +1,17 @@
+2026-12-27T10:22:02.321Z search  Act {"need":3,"hop":0,"late":3,"guard":0,"fear":0,"jab":0,"early":0,"aim":60,"lag":18}
+need 0                     30.0 : 68.5
+need 1                     37.5 : 60.5
+need 2                     39.5 : 57.0
+fear 1                     70.5 : 24.5
+fear 3                     67.5 : 28.0
+jab 1                      75.0 : 23.0
+jab 2                      68.0 : 25.5
+early                      34.0 : 60.0
+hop 150                    60.5 : 31.5
+guard 10                   33.5 : 56.5
+late 6                     38.0 : 58.5
+aim 45                     49.0 : 45.0
+aim 70                     45.0 : 50.0
+fear+jab1+hop              89.0 : 8.5
+fear+hop+guard+early       51.5 : 36.5
+drops seen without delay   86.0 : 9.5

@@ -1,0 +1,6 @@
+scan {"speed":260,"reach":80,"radius":100,"rim":140,"close":1.4,"pause":1.2,"tumble":0.9,"slow":0.4,"thrown":150,"moment":8,"seed":0,"bothPress":"left first","act":"far"}
+{} rest 60.3 s, lead lost 12.5%, N2 95.0%, times 17.4, gap 92, rounds at 280: 2
+{"seed":4} rest 53.7 s, lead lost 2.5%, N2 100.0%, times 25.9, gap 260, rounds at 280: 3
+{"pause":0.8,"close":1.8} rest 57.3 s, lead lost 15.0%, N2 97.5%, times 12.0, gap 80, rounds at 280: 3
+{"pause":0.8,"close":1.8,"seed":4} rest 34.2 s, lead lost 0.0%, N2 100.0%, times 23.6, gap 268, rounds at 280: 4
+done 2026-12-27T10:24:51.576Z

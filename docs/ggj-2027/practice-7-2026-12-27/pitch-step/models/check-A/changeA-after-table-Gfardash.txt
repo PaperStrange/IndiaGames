@@ -1,0 +1,14 @@
+2026-12-27T10:46:33.183Z table {"lungeEvery":1.1,"driftTime":0.6,"shoveCd":1.4,"holderSpeed":180,"pushWait":1} Gfardash
+Act = Gfardash
+act : act        49.5 :  46.5
+act : never     100.0 :   0.0   act : answer 100.0 :   0.0
+never : never     0.0 :   0.0   answer : answer   0.0 :   0.0
+behind (lag 1000000000) : act   5.0 :  95.0  act : behind  95.0 :   5.0  : never 100.0 :   0.0  never :   0.0 : 100.0  : answer 100.0 :   0.0  : behind  46.0 :  52.0
+behind (lag 20) : act  46.0 :  49.5  act : behind  65.0 :  33.5  : never 100.0 :   0.0  never :   0.0 : 100.0  : answer 100.0 :   0.0  : behind  46.0 :  52.0
+clock 1.1 : act  a  20.0 :  80.0  b  49.5 :  46.5 (rounds with an added press 0)  stronger a
+clock 0.6 : act  a   6.0 :  94.0  b  49.5 :  46.5 (rounds with an added press 0)  stronger a
+clock 0.8 : act  a   0.5 :  99.5  b  49.5 :  46.5 (rounds with an added press 0)  stronger a
+clock 0.25 : act  a   7.0 :  93.0  b  49.5 :  46.5 (rounds with an added press 0)  stronger a
+clock 1.4 : act  a   0.0 : 100.0  b  49.5 :  46.5 (rounds with an added press 0)  stronger a
+clock 2 : act  a   0.0 : 100.0  b  49.5 :  46.5 (rounds with an added press 0)  stronger a
+clock 6 : act  a   0.0 : 100.0  b  49.5 :  46.5 (rounds with an added press 0)  stronger a
