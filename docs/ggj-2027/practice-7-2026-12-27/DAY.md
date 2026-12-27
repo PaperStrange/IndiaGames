@@ -74,6 +74,7 @@ Report: `cold-reader-three-places.md`, 13:28 UTC, one minute of work (an agent's
 | Full check of the second game, passed | 7 | 9.1 | 13:18 to 13:27 |
 | The second gate 4, from the message to the yes | 15 | 6 | 13:28 to 13:34 |
 | The look and the words, from the message to the answer | 15 | 4 | 13:35 to 13:39 |
+| Full check with House lights: one suite failed | 7 | 8.1 | 13:40 to 13:48 |
 | The round in the owner's place, by an agent | | 9 | 13:28 to 13:37 |
 
 | Before the launch of | UTC | 5-hour window | `seven_day` | Second weekly field |
