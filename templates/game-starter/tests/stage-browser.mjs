@@ -85,6 +85,13 @@ async function clickControl(page, sceneKey, controlName) {
   await page.mouse.click(x, y);
 }
 
+// 鼠标指针的位置上可以点按的对象，由 Phaser 判断点按时使用的同一个函数读取
+const readControlsUnderPointer = (page, sceneKey) =>
+  page.evaluate((key) => {
+    const { input } = window.game.scene.getScene(key);
+    return input.hitTestPointer(input.activePointer).map((object) => object.text ?? object.texture.key);
+  }, sceneKey);
+
 const pressPad = (page, sceneKey, pad, button) =>
   page.evaluate(([key, padIndex, buttonIndex]) => window.game.scene.getScene(key).pressPad(padIndex, buttonIndex), [sceneKey, pad, button]);
 
@@ -282,7 +289,9 @@ async function checkWaysBack(mode) {
 
   // 在暂停画面或结算画面上按下、一直按住到标题画面的 pointer，抬起时没有玩家因此准备好；重新点按才算。
   // freeSpot 在左半边，三个画面在那里都没有控件
-  const freeSpot = { x: VIEWPORT.width * 0.1, y: VIEWPORT.height * 0.8 };
+  const freeSpot = { x: VIEWPORT.width * 0.1, y: VIEWPORT.height * 0.5 };
+  const assertFreeSpot = async (sceneKey) =>
+    assert.deepEqual(await readControlsUnderPointer(page, sceneKey), [], `${mode}: the ${sceneKey} screen has no control at ${freeSpot.x}, ${freeSpot.y}`);
   for (const sceneKey of ['pause', 'over']) {
     await startRoundWith(opened, mode);
     if (sceneKey === 'pause') await pauseByKey(opened);
@@ -291,10 +300,12 @@ async function checkWaysBack(mode) {
       await waitForAgainPrompt(opened);
     }
     await page.mouse.move(freeSpot.x, freeSpot.y);
+    await assertFreeSpot(sceneKey);
     await page.mouse.down();
     await step(2);
     await page.keyboard.press('KeyT');
     await assertFreshTitle(opened, `T with a held pointer on the ${sceneKey} screen, ${mode}`);
+    await assertFreeSpot('title');
     await page.mouse.up();
     await assertFreshTitle(opened, `the held pointer from the ${sceneKey} screen lifts on the title, ${mode}`);
   }

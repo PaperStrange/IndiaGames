@@ -165,20 +165,27 @@ In two-player mode the keys are read by their physical position (`KeyboardEvent.
 
 ## The checks in a game with other rules
 
-Five files of `tests/` ask for rules of the sample. A new game rewrites these places for its own rules, or deletes them where it has no such rule, in the step in which it replaces `src/rules.js`. A search for the names finds each of them.
+Seven files of `tests/` ask for rules of the sample. A new game rewrites these places for its own rules, or deletes them where it has no such rule, in the step in which it replaces `src/rules.js`. A search for the names finds each of them. A check that stops at another place says in its message what it asks for, and the game treats that place in the same way.
 
 | Rule of the sample | Where the checks ask for it |
 |---|---|
-| Players lose lives, and a player without lives is out while the other plays on | `tests/browser.mjs`: `startOutRecording`, `assertOutSign`, `LOSING_BOT` and everything that reads `outSeen` in the round for two; `livesLost` and `lostLifeTextSteps` of `watchUntilResult`; `isIn` in `expectedLesson` |
+| Keys, a mouse button or a finger held down move their player, and in a round for two player 1 starts in the left half and player 2 in the right | `tests/browser.mjs`: `waitForTravel`, `SMALLEST_TRAVEL`, `holdKeysAndRecord`, `duoStart`; `tests/quick.mjs`: `travel`; `tests/session-browser.mjs`: `firstSteerSeconds` |
+| A press of a player who can act is a dash of this player alone, in the same step, by key, tap, second finger or gamepad | `tests/browser.mjs`, `tests/quick.mjs` and `tests/stage-browser.mjs`: `actCount` |
+| A dash sends out particles and makes its player larger. With reduced motion a still burst shows a dash and a mote, and the texture `acting` shows the dash | `tests/browser.mjs`: `livelyFrames`, `assertStillEffects`, `acting` |
+| Each player reads the first lesson that this player has not done yet. The first mote ends the first lesson, and the next one shows | `tests/browser.mjs`: `expectedLesson`, `assertOneLessonEnds`, `lessonRecording` |
+| Players lose lives, and a player without lives is out while the other plays on | `tests/browser.mjs`: `startOutRecording`, `assertOutSign`, `LOSING_BOT` and everything that reads `outSeen` in the round for two; `livesLost`, `lostLifeTextSteps`, `stillBurstSteps` and `particleSteps` of `watchUntilResult`; `isIn` in `expectedLesson` |
 | The result gives each score, their total, and the leader or a tie | `tests/browser.mjs`: `duoResult`, `playTieRound` |
 | A player gathers things on the field and scores by touching them | `tests/browser.mjs`: `scoreByFinger`, `COLLECTING_BOT`, `goalsOf`, and `firstPlayer.score` with `goalCount` in the rounds of seed 1 |
 | A mote lies on the field when a round starts | `tests/stage-browser.mjs`: `goalsOf` in `checkDemoIsApart` |
+| The first texture of `FIELD_TEXTURES` is on the field within five seconds, upright and at the size of its picture | `tests/assets-browser.mjs`: `checkDrawing` |
+| The first act of the demo comes within five seconds, and the demo has ten events or more in ten seconds | `tests/stage-browser.mjs`: `FIRST_ACT_SECONDS`, `eventCount` |
 | Each bot ends its round with a score above 0, and the next round starts at 0 | `tests/quick.mjs`: `scores` |
 | A round has a clock that runs down, stands still during a pause and is full again in the next round | `tests/browser.mjs`, `tests/quick.mjs` and `tests/stage-browser.mjs`: `secondsLeft` |
 | A round goes through each of its phases once, in their order | `tests/browser.mjs`: `ROUND_PHASES` and `readPhaseRecording` in the rounds of seed 1 |
 | The music gets faster through the last seconds of the clock | `tests/sound-browser.mjs`: `checkMusicEnding` |
 | The strongest impact shows at each change of the lead in the last seconds and at the end of a round | `tests/rounds-browser.mjs`: `checkImpacts` and `LAST_SECONDS`, with `findDecisiveActs` of `tests/game.mjs` |
-| A dash that is not ready is refused, with a mark and a sound of two notes | `tests/browser.mjs`: `assertRefusedAct`, `pressInARow` |
+| The end of a round shows a ring that grows, with reduced motion a ring of one size | `tests/browser.mjs`: `waveScales` |
+| A dash that is not ready is refused, with a mark, the texture `cooling` and a sound of two notes | `tests/browser.mjs`: `assertRefusedAct`, `pressInARow`, `readPlayers` |
 | Every gain and every loss writes a number beside its player | `tests/browser.mjs`: `startWordsRecording`, which finds the owner of a number by `score` and `lives` |
 | The number of a gain or a loss covers at most 4 world px of its player when it appears | `tests/browser.mjs`: `FIGURE_CHANGE_WORLD_PIXELS`. A game whose action changes the size of a figure by more can need a higher limit |
 | A pickup has a `combo`, and choosing a mode has the sound `choose` | `tests/sound-browser.mjs`: the `details` with `combo`, and `choose` in `checkVolumeKeys`. Write the details of your events and any sound of your game |
