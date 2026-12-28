@@ -1,5 +1,9 @@
 # Tom’s Notebook — ink redesign and preserved baseline
 
+## The build tool of the next version · December 28
+
+**TN-33: proposed.** `npm audit` in `game/` names one package, the build tool `vite` 8.0.13, with the severity critical: its development server can be attacked when it is open to a network. The scripts of the game open that server on `127.0.0.1` only, and the built game does not contain it. The next version of the game is built with vite 8.4.6 or later. Its number also goes into lines 35 and 36 of `.github/workflows/notebook-game.yml` on `toms_notebook`, for which the owner gives the word.
+
 ## Two drawing journeys · December 26
 
 **TN-12: active; the journeys on Line Rider and Draw a Stickman are recorded.** [What makes a player draw a second line](../../competitor-learning-2026-12-24/README.md) compares both games with version 0.3.1. After a failure the game keeps every line and tests again at once, and pages 1 and 2 mark most failures at their place; on page 3 no mark shows a wall that is still closed. After a success nothing on the page asks for another line. Evidence class: sources, page reports and page code read by agents; no person played. Still open in TN-12: a return on another day for Universal Paperclips, matched conditions for Sandspiel, and the audio of A Dance of Fire and Ice. [Handover](../../handover/toms-notebook.md).
