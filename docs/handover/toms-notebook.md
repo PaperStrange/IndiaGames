@@ -4,13 +4,15 @@
 
 The game is unchanged: development 0.3.1 is current. The owner decided on December 28, 2026: "Park 3D until after the jam". No 3D work on this game takes place before the jam (January 25 to 31, 2027), and the packages T4 to T8 for version 0.4.0 do not start ([plan](../jam-readiness-2026-12-23/PLAN.md), "Packages of the notebook studio").
 
-**Next:** T3, the record of origin and the statement on AI use, on January 3 to 5, 2027, with the owner's approval of the wording on January 6. After the jam the owner decides what follows. A new sample of a book that answers the hand, and a flat change that gives the line something to lose, are both open until then. One person who plays 0.3.1 cold at the owner's table is still awaited.
+**The record of origin (T3):** [`docs/origin/README.md`](../origin/README.md) holds who built the game, its two generated pictures of versions 0.1.0 to 0.3.0, and the statement for version 0.3.1 and later, whose wording the owner approved on December 28, 2026 (pull request #122).
+
+**Next:** After the jam the owner decides what follows. A new sample of a book that answers the hand, and a flat change that gives the line something to lose, are both open until then. One person who plays 0.3.1 cold at the owner's table is still awaited.
 
 ## The owner's answer to the live sample · December 27, 2026
 
 The game is unchanged: development 0.3.1 is current. The owner tried the sample "Print and Furrow" on a phone on December 24, 2026 and answered "F: No second line in either". The owner's further words stand in [`play-notes.md`](../knowledge/play-notes.md), "Samples the owner tried", and the lessons in cards A-36 to A-38 of [`art-direction.md`](../knowledge/art-direction.md): the 3D that the owner asks for is the book itself as an object that answers the hand, a sample shows at once what it is about, and the ink of the present game stays behind the pen.
 
-**Next:** the packages T4 to T8 for version 0.4.0 do not start ([plan](../jam-readiness-2026-12-23/PLAN.md), "Packages of the notebook studio"). What follows for 3D is the owner's decision and is open. The record of origin and the statement on AI use (T3) stand on 3 to 5 January, with the owner's approval of the wording on 6 January. One person who plays 0.3.1 cold at the owner's table is still awaited.
+**Next:** the packages T4 to T8 for version 0.4.0 do not start ([plan](../jam-readiness-2026-12-23/PLAN.md), "Packages of the notebook studio"). What follows for 3D is the owner's decision and is open. The record of origin and the statement on AI use (T3) are done since December 28, 2026. One person who plays 0.3.1 cold at the owner's table is still awaited.
 
 ## The check of the branch · December 27, 2026
 

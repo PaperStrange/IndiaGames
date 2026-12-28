@@ -244,7 +244,8 @@
       "pr": 17,
       "url": "https://github.com/PaperStrange/IndiaGames/pull/17",
       "head": "f2a90c242350ea1a3d9d9ffdd9cccf9d777a286c",
-      "status": "draft_human_review_required",
+      "status": "closed_without_merge",
+      "closed_at": "2026-12-21T07:58:01Z",
       "authored_tests_passed": 64,
       "independent_targeted_reruns_passed": 11,
       "independent_review": "https://github.com/PaperStrange/IndiaGames/blob/f2a90c242350ea1a3d9d9ffdd9cccf9d777a286c/docs/governance/locale-device-evidence-2026-11-06/NOTEBOOK-INDEPENDENT-REVIEW.md",
@@ -263,7 +264,7 @@
         "adopted": false
       }
     },
-    "status_check_scope": "December 2 PR34 review and redesign work. Main branch API returned protected:false; draft PR17 remains open and unadopted. No human qualification claim.",
+    "status_check_scope": "December 2 PR34 review and redesign work. Main branch API returned protected:false. PR17 was closed without a merge on December 21, and its policy draft is unadopted. No human qualification claim.",
     "main_protection_check": {
       "date_utc": "2026-12-02",
       "protected": false,
@@ -1520,6 +1521,26 @@
       ],
       "focus": "Polish sprint, 16 December 2026",
       "completion_note": "Automated demo QA in Chromium measures the A-4 floors, in development 0.4.0. The owner's eye judges the look."
+    },
+    {
+      "id": "SH-46",
+      "lane": "memorable",
+      "perspective": "Words",
+      "priority": "P2",
+      "status": "proposed",
+      "owner_role": "writer-localizer",
+      "title": "Describe the opening picture as it is drawn",
+      "deliverable": "In the next version, the text that a screen reader speaks for the picture of the opening screen names what the look Shadow Screen draws.",
+      "acceptance_criteria": [
+        "The entry hero.art in memorable-moments-game/play/messages.js names, in en, ja and zh-Hans, the lit amber screen, the two puppets on rods and the visitor that art() in views.js draws.",
+        "The game's unit tests and browser suites pass on the source commit of the version.",
+        "The published versions keep every byte: the change comes with a new version number."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/games/small-hours/TODO.md",
+      "human_participants_required": false,
+      "completion_evidence": [],
+      "focus": "Next version of the game"
     },
     {
       "id": "KF-01",
