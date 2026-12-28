@@ -2,6 +2,14 @@
 
 **The hub, the online playable demo site "the Dream Of a Quantum", is live at [paperstrange.github.io/IndiaGames](https://paperstrange.github.io/IndiaGames/), served from `main` / root. The repository owner manually made that Pages switch.** A dashboard deployment is separate from an official game release; the release registry remains empty.
 
+## Pictures of the current versions and the statement on who made the games · December 28
+
+The dashboard shows one capture of the current development version of each game: Small Hours 0.4.0, Vivid 0.4.0, The Thirteenth Bell 0.5.0 and Tom's Notebook 0.3.1. The owner agreed on 28 December 2026 to show captures of the current versions on the dashboard. The owner's eye on the four pictures is open. The [capture record](hub/current-version-pictures-2026-12-28/README.md) gives the address, the steps and the measurements of each one, and the [list of the hub's pictures](../assets/hub/README.md) names every picture of the folder. The earlier captures stay, and the first town map of The Thirteenth Bell stays as an archived picture at the owner's word.
+
+Below the four game cards the dashboard shows the statement "Who made these games". On 28 December 2026 the owner approved its wording and agreed to show it on the front page. The two paragraphs are those under "A line for the public demo site" in the [record of origin](origin/README.md), word for word, and the words "How each game was made" link to that record.
+
+Every published game build, design study, task card and release record keeps its bytes. This is a routine-hub change. The pull request from the branch `hub/current-version-pictures-2026-12-28` records the independent review and the CI result, and the readback of the deployed files is added there after the merge.
+
 ## The name of the site · December 22
 
 The owner named the online playable demo site "the Dream Of a Quantum" on 22 December 2026. The dashboard shows the name in its title and its header, written as the owner wrote it. The project and the repository are called IndiaGames, and the address stays paperstrange.github.io/IndiaGames. Every published game build, design study, task card and release record keeps its bytes. The pull request from the branch `hub/site-name-2026-12-22` records the independent review and the CI result, and the readback of the deployed files is added there after the merge.
