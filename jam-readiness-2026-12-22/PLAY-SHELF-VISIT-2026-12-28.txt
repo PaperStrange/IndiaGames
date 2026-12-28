@@ -1,0 +1,74 @@
+## owner notes of the builder
+ - Seven of the eleven games need two people at one device. Only With Interest and the three Spark entries can be played alone.
+ - Hold the phone sideways. The newer games ask for this themselves when the phone is upright; With Interest was made before that hint existed.
+ - Two-player games on a laptop: the left player uses W A S D and Space, the right player the arrow keys and Enter. Both press their action key to start. Get Off My Line! and Who Put Me in Reverse? use only A D and the left and right arrows. Same Potato uses only Space and Enter.
+ - Two-player games on a phone: each player has one half of the screen. Hold a finger to move and tap quickly to act; both halves need a tap to start. In both versions of Bless You!, one finger walks and a second finger, held and let go, sneezes.
+ - Who Put Me in Reverse?: the cars never stop, and without steering both are in the water after about one second. Steer at once.
+ - Spark opens with one player chosen. Press 2 or tap '2 players' for two.
+ - Only a keyboard has the volume keys, the two keys to the right of 0. With Interest has no volume keys, and its mute is the key M alone, so on a phone use the phone's own volume. The other games show a mute sign to tap.
+ - With Interest has small text on a phone held sideways: its control line is about 12 CSS pixels, by calculation from its source. The 14 pixel rule was measured on the shelf itself.
+ - On a laptop the keys work as soon as a game opens from the list. When a game is opened by its own address, click it once first.
+ - The control 'List', at the top left on a sideways screen and above the game on an upright one, ends the game and its sound at once, without a question. A running round is lost.
+ - Open for people: how the drawn pictures on the shelf look, how the sounds are, and play on a real phone. All checks ran in Chromium on this machine, with Safari and real devices untested.
+ - For the lead: publish everything in the folder except check/. The page loads nothing from other hosts. Licence text files lie only beside Bless You! (finished) and Get Off My Lawn, because the other source folders hold none. The detached worktree .scratch/yours-build is still there.
+## the visitor: the list itself
+Automated demo QA by an agent, 28 December 2026: Chromium through Playwright, emulated touch and viewports, locale en, served at http://127.0.0.1:8931/. Every game shows v0.1.0. The page names no source commit, so I cannot give one. Prior knowledge: the project's general instructions name several of these games; I read no game file, handover or design record. I read game text and object positions through window.game, opened no screenshot, and did not judge look, sound or fun.
+
+What works
+- The list shows 11 entries under four headings. Each has a sentence on the game, a player count and a length, and the text is 14 px or larger. The page fits both widths, and on the phone I scrolled down to the lower rows.
+- All 11 entries opened, started, ended and restarted at both sizes. The first start press was enough to begin or to show "Ready".
+- "List" stays visible at the top left, also during a round. It returned me every time, to the same place in the list with the same entry focused, and the game was removed from the page.
+- The browser's Back button during a round also returns to the list (tried on the phone). Reloading inside Same Potato reopens that game.
+- On the laptop, keys work without a click into the game first, and the "tap here" prompts also take mouse clicks. Pause and continue work: P on the laptop in every entry, and II on the phone in ten. I did not try Same Potato's drawn pause button on the phone. Shift+Tab then Enter reaches "List" with a visible 4 px outline; Escape does nothing.
+- Console: no error, no failed request, no missing file.
+- Pixel statistics show a drawn picture in every played round, so no canvas was empty. The three sketches' result screens, With Interest and Spark, plain are mostly one dark colour (91 to 98 percent of the picture).
+
+What bothered me, most damaging first
+1. Phone: touches beside the picture do nothing. That is the left 105 px (the 60 px "List" strip plus a 45 px band) and the right 46 px of 844. Taps there on the title screen started nothing in any entry, and a held finger there did not move the red player in either Bless You!. The texts say "left half of the screen" and "right half of the screen", and a person's thumbs may rest exactly there. To reproduce: open any entry at 844 by 390 and tap at (82,300) or (822,300). For the gameplay engineer; a real phone in a hand should confirm it.
+2. Both Bless You! entries: "Hits 0" on the result after more than 20 sneezes that each moved germs. Captures: purpose-laptop-bless-you-result.png and purpose-laptop-sketch-bless-you-result.png. To reproduce: stand close, hold Space for 1.9 seconds, let go, and repeat until the time ends. For the gameplay engineer and the writer.
+3. With Interest: the result can vanish about a second after the end when the player is still tapping, and an upright phone gets no request to turn. For the gameplay engineer.
+
+Smaller points
+- Seven of the 11 entries need two players. The card says so, but a visitor alone has to press both sides to see a round.
+- "Bless You!" and "Bless You!, finished" stand on one list with nearly the same text. A visitor cannot tell which one to pick, or what the word "finished" means for the other entries.
+- "Tap a game to play it. Hold a phone sideways." is also what laptop visitors read.
+
+For a person to try by hand: two people on one real phone with thumbs at the edges, and whether two hands fit on it; the sound of each entry, and whether it stops on return to the list.
+
+Scripts, logs and captures: /home/user/IndiaGames/.scratch/play-shelf-visit/. I changed nothing in the served folder and stopped my server by its process id.
+## the visitor: blocking
+## the visitor: each entry
+ - Bless You! (sketch) | phone start/finish: True True | laptop start/finish: True True | back: True
+      Nothing blocked me. "I blew on the other one all round. Every sneeze moved a germ from me to them, and it ended 1 germ to 47. The result still says Hits 0." In my rounds only sneezes held for about 2.6 seconds counted as hits: five of those gave Hits 5, and 24 held for 1.9 seconds gave Hits 0. No text explains this. "Both of us also get +1 again and again with no sneeze, and nothing says why." On the phone the text says to use the left half, but a finger kept in that half never brings red close to yellow. Sliding the finger past the middle works, and no text says so.
+      console: None. Only the browser's own notice about slow reading of the canvas ("GPU stall due to ReadPixels").
+ - Get Off My Line! (sketch) | phone start/finish: True True | laptop start/finish: True True | back: True
+      Nothing blocked me. The hints changed as I played: walk, then hop, then hop over every bump, yours too. "The first bump moves someone before I know what I did." The goal, more points, shows as a number during the round and as a sentence only on the result screen.
+      console: None. Only the GPU stall notice.
+ - Who Put Me in Reverse? (sketch) | phone start/finish: True True | laptop start/finish: True True | back: True
+      Nothing blocked me. "Each of us got a point within the first seconds, before we had done anything on purpose." The label "Duck 2/3" appears in the picture without an explanation. The result lists "Pulls" and "Ducks", and it does not say what they are worth.
+      console: None. Only the GPU stall notice.
+ - Bless You!, finished | phone start/finish: True True | laptop start/finish: True True | back: True
+      Nothing blocked me. It has the same puzzle as the sketch: 23 sneezes, nearly all of which moved a germ, ended 2 to 46 with "Big sneezes 0, Hits 0". Five full sneezes gave Hits 5. Both players also gain +1 again and again without a stated reason. The hint "spikes? Let go!" appears only after a long enough hold, and a player who lets go early keeps seeing "HOLD to breathe in". On the phone, reaching the other player needs a finger slid past the middle, while the text says left side and right side.
+      console: None. Only the GPU stall notice.
+ - Same Potato | phone start/finish: True True | laptop start/finish: True True | back: True
+      Nothing blocked me. "Once the round starts there are only numbers: 10, then 1000 and 1000, then +12 and -12. No words tell me when to press." It is the only two-player entry with no written hint during the round; it uses pictures of hands and keys. The rule stands only on the title screen. That more coins win became clear to me only on the result screen (Player 2 wins, Coins 1228).
+      console: None. Only the GPU stall notice.
+ - Lovely Neighbours | phone start/finish: True True | laptop start/finish: True True | back: True
+      Nothing blocked me. When I moved about without a plan, both of us stayed at 0 for almost the whole round: 0 to 0 on the phone, 1 to 1 on the laptop. When I followed the hints (cart, own yard, act) I scored 41 on the phone and 8 on the laptop. "I hung socks and the score stayed 0 until morning." The line "Morning: socks are counted" explains it afterwards. The numbers 1, 2 and 3 over the yards have no explanation in text.
+      console: None. Only the GPU stall notice.
+ - Get Off My Lawn | phone start/finish: True True | laptop start/finish: True True | back: True
+      Nothing blocked me. The goal "Most lawn wins!" stays on the screen all round. "I kept pressing and it kept saying: That lawn was yours already!" On the phone, 61 holes by two aimless players moved the score by 1 point, to 51% against 49%.
+      console: None. Only the GPU stall notice.
+ - With Interest | phone start/finish: True True | laptop start/finish: True True | back: True
+      Nothing blocked me. "The dark caught you" ended aimless rounds after 8 seconds (laptop) and 16 seconds (phone), and no text said beforehand that touching the dark ends the round. "I was still tapping when I lost, and the score was gone after about a second." The result takes a tap or key at once, while every other entry waits about 2 seconds. With the phone upright it shows no request to turn the phone; the three other entries I tried upright do. It has the smallest text of all entries: the controls line comes to about 12 CSS pixels and the version number to about 10 on the phone.
+      console: None. Only the GPU stall notice.
+ - Spark, plain | phone start/finish: True True | laptop start/finish: True True | back: True
+      Nothing blocked me with 1 or 2 players. Aimless rounds ended with "The dark caught you" after 13 to 26 seconds of the 30. A "-1" appears on contact, and no text says how many contacts I have left. "With two players it says both Together 170 and Player 1 wins. Are we a team or rivals?"
+      console: None. Only the GPU stall notice.
+ - Spark, Slant | phone start/finish: True True | laptop start/finish: True True | back: True
+      Nothing blocked me with 1 or 2 players. It has the same words and the same open questions as Spark, plain: no text for how many contacts are left, and "Together" beside "Player 2 wins".
+      console: None. Only the GPU stall notice.
+ - Spark, House lights | phone start/finish: True True | laptop start/finish: True True | back: True
+      Nothing blocked me with 1 or 2 players. It has the same words and the same open questions as Spark, plain.
+      console: None. Only the GPU stall notice.
+## sections: build:shelf, play:first-visit
