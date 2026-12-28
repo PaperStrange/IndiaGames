@@ -4,7 +4,7 @@
 
 The game is unchanged: development 0.3.1 is current. The owner decided on December 28, 2026: "Park 3D until after the jam". No 3D work on this game takes place before the jam (January 25 to 31, 2027), and the packages T4 to T8 for version 0.4.0 do not start ([plan](../jam-readiness-2026-12-23/PLAN.md), "Packages of the notebook studio").
 
-**Next:** T3, the record of origin and the statement on AI use, in work since December 28, 2026; the owner approves the wording when it is reported. After the jam the owner decides what follows. A new sample of a book that answers the hand, and a flat change that gives the line something to lose, are both open until then. One person who plays 0.3.1 cold at the owner's table is still awaited.
+**Next:** T3, the record of origin and the statement on AI use (pull request #122, reviewed as "ready" on December 28, 2026), is merged once the owner has approved its wording. After the jam the owner decides what follows. A new sample of a book that answers the hand, and a flat change that gives the line something to lose, are both open until then. One person who plays 0.3.1 cold at the owner's table is still awaited.
 
 ## The owner's answer to the live sample · December 27, 2026
 
