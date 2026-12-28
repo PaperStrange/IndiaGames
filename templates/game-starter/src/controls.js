@@ -141,13 +141,14 @@ export function makeTouchTarget(gameObject) {
 // 浏览器允许这个页面进入全屏。别的页面用 frame 嵌入游戏而没有允许全屏时，以及 iPhone 上，返回 false
 export const canFillScreen = () => (document.fullscreenEnabled ?? document.webkitFullscreenEnabled) === true;
 
-// 左下角的一行控件，每个控件是一段可以点按的文字。返回的函数在这一行的右边加入一个控件。
+// 靠着画面左边的一行控件，每个控件是一段可以点按的文字，bottom 是这一行的下边缘（world 像素）。
+// 返回的函数在这一行的右边加入一个控件。
 // 一局的画面可能在这一行的下面，所以文字的 role 是 gain：它在每个 look 里都有底板。
 // 点按要在这个控件上按下，也在它上面抬起：从一局里按住到现在的手指在这里抬起时，不起作用
 const ROW_CONTROL_GAP = 28;
-export function createControlRow(scene) {
+export const LOWEST_ROW_BOTTOM = TUNING.view.height - 24;
+export function createControlRow(scene, bottom) {
   let left = 24;
-  const bottom = TUNING.view.height - 24;
   return (label, action) => {
     const text = addText(scene, left, bottom, label, bySize(SIZES.smallestText), 'gain').setOrigin(0, 1);
     const control = makeTouchTarget(text);
@@ -166,10 +167,10 @@ export function createControlRow(scene) {
   };
 }
 
-// 回到标题画面的控件，在左下角；T 键与 gamepad 的 back 按钮执行同一个 leave
-export function addTitleControl(scene, leave) {
+// 回到标题画面的控件，单独在左边的一行里；T 键与 gamepad 的 back 按钮执行同一个 leave
+export function addTitleControl(scene, bottom, leave) {
   onKeyPress(scene, 'T', leave);
-  return createControlRow(scene)(t('toTitle'), leave);
+  return createControlRow(scene, bottom)(t('toTitle'), leave);
 }
 
 const muteTexture = (muted) => (muted ? 'sound-off' : 'sound-on');

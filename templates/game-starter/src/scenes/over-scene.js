@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { addGameName, addGround, addPlayerMark, addText, SIZES } from '../art.js';
 import { MODE_GOAL_KEYS, MODE_LABEL_KEYS } from '../modes.js';
-import { addMuteControl, addTitleControl, addVolumeKeys, listenToPads, onKeyPress, onTap } from '../controls.js';
+import { addMuteControl, addTitleControl, addVolumeKeys, listenToPads, LOWEST_ROW_BOTTOM, onKeyPress, onTap } from '../controls.js';
 import { happen } from '../feel.js';
 import { t } from '../i18n.js';
 import { prefersReducedMotion } from '../motion.js';
@@ -130,7 +130,7 @@ export class OverScene extends Phaser.Scene {
     const { mode, inputs } = this.result;
     const nextRound = () => leaveOnce('start', { mode, inputs });
     const toTitle = () => leaveOnce('leave', {});
-    this.titleControl = addTitleControl(this, toTitle);
+    this.titleControl = addTitleControl(this, LOWEST_ROW_BOTTOM, toTitle);
     listenToPads(this, { again: nextRound, leave: toTitle });
     if (this.againText === null) return;
 

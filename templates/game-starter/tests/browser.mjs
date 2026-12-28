@@ -1802,6 +1802,7 @@ try {
   await tap(WORLD.width / 2, WORLD.height / 2);
   await waitForScene(touchPage, 'play');
   passed('on the result screen a finger held through the hold starts nothing, a tap on the mute control unmutes, and a tap elsewhere starts the next round');
+  await touchPage.close();
 
   // ---------- 手机横屏：两个玩家，触摸（提供 duo 时；按钮的检查只在有选择时进行） ----------
   if (DUO_OFFERED) {
@@ -1887,19 +1888,7 @@ try {
     await duoTouchPage.close();
   }
 
-  // ---------- 手机竖屏：canvas 完整显示；文字与触摸目标的尺寸只测量并报告 ----------
-  await touchPage.setViewportSize({ width: 390, height: 844 });
-  await waitForGame(touchPage, 'the canvas follows the portrait viewport', () => document.querySelector('canvas').getBoundingClientRect().width <= window.innerWidth);
-  const portrait = await measureLayout(touchPage, 'play');
-  assert.ok(
-    portrait.canvas.width <= 390 && portrait.canvas.width > 300 && portrait.canvas.height <= 844,
-    'the canvas fits a portrait phone',
-  );
-  passed(
-    `the canvas fits a portrait phone: at 390x844 it is ${Math.round(portrait.canvas.width)}x${Math.round(portrait.canvas.height)} CSS px, ${describeSizes([portrait])}`,
-  );
-
-  // ---------- 手机竖屏：横过来的提示，三种语言 ----------
+  // ---------- 手机竖屏，三种语言：canvas 完整显示，横过来的提示出现，一局暂停；文字与触摸目标的尺寸只测量并报告 ----------
   const readTurnHint = (target) =>
     target.evaluate(() => {
       const hint = document.getElementById('turn-hint');
@@ -1911,6 +1900,7 @@ try {
       };
     });
   const turnSummaries = [];
+  const uprightLayouts = [];
   for (const locale of LOCALES) {
     const turnPage = await phone.newPage();
     await watch(turnPage, `turn hint ${locale}`);
@@ -1923,6 +1913,16 @@ try {
 
     await turnPage.setViewportSize({ width: 390, height: 844 });
     await waitForScene(turnPage, 'pause');
+    await waitForGame(turnPage, `${locale}: the canvas follows the upright viewport`, () => window.game.canvas.getBoundingClientRect().width <= window.innerWidth);
+    // 暂停画面的后面看得见停着的那一局，所以两个 scene 都测量
+    for (const sceneKey of ['play', 'pause']) {
+      const upright = await measureLayout(turnPage, sceneKey);
+      const { width, height } = upright.canvas;
+      assert.ok(width <= 390 && width > 300 && height <= 844, `${locale}: the canvas fits an upright phone, it is ${width}x${height} CSS px`);
+      assert.ok(upright.texts.length > 0, `${locale}: the ${sceneKey} scene shows text on an upright phone`);
+      assert.ok(upright.targets.length > 0, `${locale}: the ${sceneKey} scene has a touch target on an upright phone`);
+      uprightLayouts.push(upright);
+    }
     const portraitHint = await readTurnHint(turnPage);
     assert.equal(portraitHint.visible, true, `${locale}: the turn hint shows at 390x844`);
     assert.equal(portraitHint.text, resources[locale].translation.turnHint, `${locale}: the turn hint is in the page language`);
@@ -1945,6 +1945,10 @@ try {
     turnSummaries.push(`${locale} ${portraitHint.fontCssPixels} CSS px`);
     await turnPage.close();
   }
+  const [{ canvas: uprightCanvas }] = uprightLayouts;
+  passed(
+    `the canvas fits an upright phone: at 390x844 it is ${Math.round(uprightCanvas.width)}x${Math.round(uprightCanvas.height)} CSS px, ${describeSizes(uprightLayouts)}`,
+  );
   passed(
     `on a touch phone held upright (390x844) the turn hint shows as page text (${turnSummaries.join(', ')}) and the round pauses; at 844x390 the hint is gone and the round continues`,
   );

@@ -7,6 +7,7 @@ import {
   controlLabelKeys,
   createControlRow,
   listenToPads,
+  LOWEST_ROW_BOTTOM,
   makeTouchTarget,
   onKeyPress,
   onTap,
@@ -124,7 +125,7 @@ export class TitleScene extends Phaser.Scene {
     }
     this.showStartParts();
 
-    const addControl = createControlRow(this);
+    const addControl = createControlRow(this, LOWEST_ROW_BOTTOM);
     this.languageText = addControl(t('language', { name: LOCALE_NAMES[currentLocale()] }), () => this.changeLanguage());
     this.textSizeText = addControl(t('textSize', { name: t(TEXT_SIZE_NAME_KEYS[currentTextSize()]) }), () => this.changeTextSize());
     if (canFillScreen()) {

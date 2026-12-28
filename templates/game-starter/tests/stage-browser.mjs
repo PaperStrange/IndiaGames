@@ -647,7 +647,10 @@ async function checkFrameWithoutFullScreen() {
   const texts = await frame.evaluate(() => window.game.scene.getScene('title').children.list.filter(({ type }) => type === 'Text').map(({ text }) => text));
   assert.ok(texts.includes(resources.en.translation.tagline));
   assert.ok(!texts.includes(resources.en.translation.fullScreen), 'a frame that forbids the full screen shows no control for it');
-  passed('inside a frame that forbids the full screen the title screen shows no control for it');
+  const description = await frame.locator('#game-description').textContent();
+  assert.ok(description.includes(resources.en.translation.toTitle), 'the text about the game names the key back to the title');
+  assert.ok(!description.includes(resources.en.translation.fullScreen), 'a frame that forbids the full screen names no key for it in the text about the game');
+  passed('inside a frame that forbids the full screen the title screen shows no control for it, and the text about the game names no key for it');
   await context.close();
 }
 

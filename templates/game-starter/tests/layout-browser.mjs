@@ -1,6 +1,6 @@
 // 读出每个画面的布局（先运行 npm run build）：在每个 look、每种语言、每种文字尺寸与每个提供的 mode 里打开每一个画面，bot 玩完一局，
 // 途中每 0.2 秒读一次，所以只显示片刻的通知也在里面。然后读出一局的每一种结束的结算画面、全部玩家连续得分时的 HUD，
-// 以及用键盘、手指与 gamepad 开始的一局的全部教学。
+// 以及用键盘、手指与 gamepad 开始的一局的全部教学，后两种各在暂停画面的后面再读一次。
 // 最后在一个名称很长的 build 里读出标题画面与结算画面，这样改写名称的人知道画面容得下多长的名称。
 // 通过说明：停着的文字与图标都在画面里，互相不重叠，倾斜的文字按它自己的四个角计算；每一段文字在横屏手机上都不小于 FLOORS.textCssPixels；
 // 文字尺寸是 large 时，每一段文字都不小于 room-texts.mjs 的 SMALLEST_LARGE_TEXTS，教学在画面的上半部分。
@@ -63,7 +63,8 @@ const signTextures = [...SIGN_TEXTURES, ...PLAYER_TEXTURES.map(({ usual }) => us
 // width 与 height 是 world 的尺寸，isInWindow 是整个画面都在窗口里，scale 是一个 world 像素显示为多少 CSS 像素。
 // 前进之后这个 scene 已经结束时返回 null。
 //   items  停着的全部文字与图标，每一项是 { name, corners }，corners 是按顺序排列的四个角，倾斜的文字的角也倾斜。
-//          场地上的图形与得分这样的文字从别的文字下面经过，所以不在里面
+//          场地上的图形与得分这样的文字从别的文字下面经过，所以不在里面。
+//          暂停画面的后面看得见停着的那一局，所以读暂停画面时，那一局的 items 也在里面
 //   texts  全部文字，得分这样的文字也在里面，每一项是 { name, fontSize }，fontSize 是字号（world 像素）
 const stepAndReadLayout = (page, sceneKey, steps) =>
   page.evaluate(
@@ -71,8 +72,9 @@ const stepAndReadLayout = (page, sceneKey, steps) =>
       for (let index = 0; index < stepCount; index += 1) window.stepGame();
       const { canvas, scene: scenes } = window.game;
       if (!scenes.isActive(key)) return null;
-      const { players, marks, others } = key === 'play' ? window.listFigures() : { players: [], marks: [], others: [] };
-      const passing = key === 'play' ? window.describeEffects().effects.map(({ object }) => object) : [];
+      const isRoundShown = key === 'play' || key === 'pause';
+      const { players, marks, others } = isRoundShown ? window.listFigures() : { players: [], marks: [], others: [] };
+      const passing = isRoundShown ? window.describeEffects().effects.map(({ object }) => object) : [];
       const moving = new Set([...players, ...marks.map(({ object }) => object), ...others, ...passing]);
       const isText = ({ type }) => type === 'Text';
       const isShown = (object) =>
@@ -80,14 +82,21 @@ const stepAndReadLayout = (page, sceneKey, steps) =>
         object.alpha >= smallestAlpha &&
         (isText(object) ? object.text.trim() !== '' : object.type === 'Image' && textures.includes(object.texture.key));
       const nameOf = (object) => (isText(object) ? object.text.replaceAll('\n', ' / ') : object.texture.key);
-      const shown = scenes.getScene(key).children.list.filter(isShown);
-      const items = shown
-        .filter((object) => !moving.has(object))
-        .map((object) => ({
-          name: nameOf(object),
-          corners: [object.getTopLeft(), object.getTopRight(), object.getBottomRight(), object.getBottomLeft()].map(({ x, y }) => ({ x, y })),
-        }));
-      const texts = shown.filter(isText).map((object) => ({ name: nameOf(object), fontSize: parseFloat(object.style.fontSize) * object.scaleY }));
+      const listShown = (shownKey) => scenes.getScene(shownKey).children.list.filter(isShown);
+      const listItems = (shownKey) =>
+        listShown(shownKey)
+          .filter((object) => !moving.has(object))
+          .map((object) => ({
+            name: nameOf(object),
+            corners: [object.getTopLeft(), object.getTopRight(), object.getBottomRight(), object.getBottomLeft()].map(({ x, y }) => ({ x, y })),
+          }));
+      const items = listItems(key);
+      if (key === 'pause') {
+        // 暂停画面的静音控件正好在那一局的静音控件上面，看得见的只有一个
+        const seen = new Set(items.map((item) => JSON.stringify(item)));
+        items.push(...listItems('play').filter((item) => !seen.has(JSON.stringify(item))));
+      }
+      const texts = listShown(key).filter(isText).map((object) => ({ name: nameOf(object), fontSize: parseFloat(object.style.fontSize) * object.scaleY }));
       const { left, top, right, bottom, width } = canvas.getBoundingClientRect();
       const isInWindow = left >= 0 && top >= 0 && right <= window.innerWidth && bottom <= window.innerHeight;
       return { width: canvas.width, height: canvas.height, isInWindow, scale: width / canvas.width, items, texts };
@@ -191,13 +200,23 @@ async function checkLayouts(browser, { look, size, lang }) {
       await stepper.waitForScene('title');
     };
 
+    // 让一局前进 steps 步，读出它，再读出它后面跟着的暂停画面，然后继续这一局
+    const readRoundAndPause = async (steps, screen) => {
+      keepProblems(await stepAndReadLayout(page, 'play', steps), screen);
+      await page.keyboard.press('KeyP');
+      await stepper.waitForScene('pause');
+      keepProblems(await stepAndReadLayout(page, 'pause', 0), `pause screen, ${screen}`);
+      await page.keyboard.press('KeyP');
+      await stepper.waitForScene('play');
+    };
+
     // 一局刚刚开始，全部玩家一起连续得分，每次之后读一次，所以 HUD 里由连续得分决定的每一种文字都读到。读完之后回到标题画面
     const readGains = async (mode) => {
       for (let count = 0; count < GOALS_FOR_EVERY_HUD_TEXT; count += 1) {
         await page.evaluate((playerCount) => {
           for (let index = 0; index < playerCount; index += 1) window.gatherGoal(index);
         }, MODE_PLAYER_COUNTS[mode]);
-        keepProblems(await stepAndReadLayout(page, 'play', 1), `gains in a row, ${mode}`);
+        await readRoundAndPause(1, `gains in a row, ${mode}`);
       }
       await leaveRound();
     };
@@ -205,7 +224,7 @@ async function checkLayouts(browser, { look, size, lang }) {
     // 一局刚刚开始，一项接一项地读出全部教学：每个玩家做到了一项，他的那一行就换成下一项。way 是开始这一局的方式。读完之后回到标题画面
     const readLessons = async (mode, way) => {
       for (const { id } of LESSONS) {
-        keepProblems(await stepAndReadLayout(page, 'play', 0), `the lesson "${id}", started by ${way}, ${mode}`);
+        await readRoundAndPause(0, `the lesson "${id}", started by ${way}, ${mode}`);
         await page.evaluate(([playerCount, lessonId]) => {
           for (let index = 0; index < playerCount; index += 1) window.learnLesson(index, lessonId);
         }, [MODE_PLAYER_COUNTS[mode], id]);
