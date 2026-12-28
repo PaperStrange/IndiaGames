@@ -126,3 +126,20 @@ A review takes its model and effort from `/pr-review`: `sonnet` at level `record
 ## Where the swarm runs
 
 The swarm runs in the Claude Code session that works on this repository. The main session is the lead, and every seat is a subagent defined in `.claude/agents/`. Subagents report to the lead, and the lead speaks with the owner.
+
+## Sessions, pages and levels
+
+Between two jam days the project runs in several sessions. These rules hold since 28 December 2026.
+
+1. **One lead and three standing sessions.** The lead has the one chat in which the owner reads and answers. Three sessions stand beside it: routines and plan, starter and looks, plans and sheets of the rehearsals. Each owns its files, and "Who owns what" in the [plan of 22 December](../jam-readiness-2026-12-22/PLAN.md) names them. A fourth session stands only while a separate product has a package.
+2. **Everything else is a run session.** One run has one session: a practice day, a drill, a rehearsal. Its brief says when it ends. The lead archives it on the day its report is processed, once its branch holds every commit.
+3. **A brief holds six parts:** why the work is done, the files that the session or the agent owns, the exit test, the form of the report, when the work ends, and the level (rule 10).
+4. **State lives in files.** Every standing session keeps a note on its branch and rewrites the part that changed after each finished step. Every commit is pushed at once.
+5. **A standing session is replaced from its note** before its context passes 400,000 tokens ("The reading of the context" above gives the call). The lead archives the former session ahead of the first task of the new one. The new session reads the note and tells the lead every place at which it had to ask or to guess, and it repairs these places in the note.
+6. **Orders and merges go through the lead.** Two standing sessions write to each other only to settle a border between their files, and tell the lead in their next report. A message carries its reason, the files, the date and the answer that is wanted.
+7. **A second pair of eyes checks the work:** a review before every merge, a fresh reader for a note, and for a record a second agent that tries to refute it.
+8. **A report has at most ten lines,** and the rest stands in a file. Several things go in one message, because each message wakes its reader.
+9. **The lead cleans up** after every run and at each weekly reset of the usage. The board lists the sessions that stay, what each one owns and when each one wakes next.
+10. **The level follows the work.** The level is the model and the effort, and every brief names it. Judgement that no command can check takes the strongest model at high effort: a plan, a pick, a review at level `publication`, the lead of a jam day, an attempt to refute. Work that a test judges takes the middle one: a repair, an export, a record, a source read for its statements. Lookups, lists and counts take the smallest. A level goes up after a check has failed at the lower one. "Tiers" gives the model for the rows of a wave, and `/pr-review` the one for a review.
+11. **The team learns on a fixed rhythm.** At each weekly reset one new primary source on agent teams or on the tools of the team is studied (`/learn`, at most five cards in [`team-craft.md`](../knowledge/team-craft.md)). A new method runs once on a practice day before it enters a routine. A source that is worth the owner's own reading goes to the owner with one line.
+12. **A page has a last day.** The jam plan board is the one standing page. Every other private page is made with the day on which it goes. A page that is replaced, or whose question is answered, is deleted; the lead gives the reason in the chat, and the owner confirms each deletion. The games to play share one page. Pages that the owner's other chats have made stay as they are.
