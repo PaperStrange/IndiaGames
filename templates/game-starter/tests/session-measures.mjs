@@ -9,7 +9,8 @@
 //   isRunning        保存记录的时候，最后一局仍在进行
 //   results          每一次结算画面一项：{ seconds, endedBy }，还没有离开时都是 null；M5
 //   restarts         结算画面之后开始的每一局一项：结算画面出现之后经过的秒数；M6
-//   longestGapMilliseconds, gapCount, playSeconds   M11：一局进行期间的停顿
+//   longestGapMilliseconds, gapCount, playSeconds   M11：一局进行期间的停顿。记录里只有超过 50 毫秒的停顿，
+//                    一次也没有时 longestGapMilliseconds 是 null
 //   mostKeys         M12：{ codes, atSeconds }，按住的键最多的那一刻
 //   languages        页面打开时的语言，以及每一次换成的语言：{ atSeconds, locale }
 //   errors           页面错误：{ atSeconds, message }
@@ -154,7 +155,7 @@ export function readMeasures({ entries, keyOwners, tapMilliseconds, savedAtMilli
     isRunning,
     results,
     restarts,
-    longestGapMilliseconds: gaps.length === 0 ? 0 : Math.max(...gaps),
+    longestGapMilliseconds: gaps.length === 0 ? null : Math.max(...gaps),
     gapCount: gaps.length,
     playSeconds,
     mostKeys,
@@ -193,7 +194,9 @@ export function describeMeasures(session) {
         : `M4  the first full round is round ${rounds.indexOf(firstFull) + 1}: ${show(firstFull.seconds)} long, ended by "${firstFull.reason}"; ${rounds.filter((round) => round.reason !== null).length} of ${rounds.length} rounds were finished`,
       `M5  seconds on the result screen: ${results.map((result) => (result.seconds === null ? 'still open' : `${show(result.seconds)}, ended by ${result.endedBy}`)).join('; ') || 'none'}`,
       `M6  rounds started after a result: ${restarts.length}${restarts.length === 0 ? '' : ` (${restarts.map(show).join(', ')} after the result showed)`}`,
-      `M11 longest gap between two frames during a round: ${measures.longestGapMilliseconds} ms; ${measures.gapCount} above 50 ms in ${show(playSeconds)} (${(measures.gapCount / playSeconds).toFixed(2)} each second)`,
+      measures.gapCount === 0
+        ? `M11 no gap between two frames above 50 ms during a round, in ${show(playSeconds)}`
+        : `M11 longest gap between two frames during a round: ${measures.longestGapMilliseconds} ms; ${measures.gapCount} above 50 ms in ${show(playSeconds)} (${(measures.gapCount / playSeconds).toFixed(2)} each second)`,
     );
   }
   lines.push(

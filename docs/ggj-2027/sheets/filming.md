@@ -2,7 +2,7 @@
 
 One film per session, made by the owner. It shows what hands and screen did in the same moment, which the sheet cannot hold.
 
-**Agreement.** The camera is switched on after each person in the picture or within hearing has said yes to line A2 of [`gates-1-to-4.md`](gates-1-to-4.md) (line M of [`gates-5-and-6.md`](gates-5-and-6.md) at a booth). One "no" keeps the camera off, and the session goes on as planned. For a person under 18, a parent or guardian agrees as well. Anyone may ask to stop the film at any time.
+**Agreement.** The camera is switched on after each person in the picture or within hearing has said yes to line A2 of [`gates-1-to-4.md`](gates-1-to-4.md) (line V of [`gates-5-and-6.md`](gates-5-and-6.md) at a booth). One "no" keeps the camera off, and the session goes on as planned. For a person under 18, a parent or guardian agrees as well. Anyone may ask to stop the film at any time.
 
 **In the frame**
 
@@ -23,3 +23,5 @@ One film per session, made by the owner. It shows what hands and screen did in t
 - The owner watches it and writes what it shows, in words, under "Human sessions" in the game's `DESIGN.md`.
 - A person who asks for deletion gets it the same day.
 - Showing the film to anyone else needs a new yes from each person in it.
+
+**A round that is filmed for its voices** has an agreement of its own, after A2: line R of [`after-the-pair.md`](after-the-pair.md). One "no" leaves that round out.

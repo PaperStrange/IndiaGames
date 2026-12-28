@@ -6,8 +6,19 @@ import { chromium } from 'playwright';
 import { TUNING } from '../src/tuning.js';
 import { OPENING_SECONDS, readResult, readRound } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
-import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, createKeyHolder, isSceneActive, playToEnd, startRound, stepUntilAllCanAct } from './play.mjs';
+import {
+  assertBuildIsCurrent,
+  builtFileUrl,
+  CHECKED_KEYS,
+  CHECKED_MODE,
+  createKeyHolder,
+  isSceneActive,
+  playToEnd,
+  startRound,
+  stepUntilAllCanAct,
+} from './play.mjs';
 
+assertBuildIsCurrent('dist');
 const startedAt = performance.now();
 const seeds = process.argv.length > 2 ? process.argv.slice(2) : ['1'];
 const playerIndexes = CHECKED_KEYS.map((keys, index) => index);
