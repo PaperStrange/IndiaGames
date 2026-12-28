@@ -26,20 +26,25 @@ Brought up to date on 28 December 2026. The current version is 0.3.1.
    - `tests/export.test.mjs`, the default version;
    - the seven browser suites, the default of `--mount`;
    - `scripts/export.mjs`, the text on its use;
-   - `README.md`, its title, its description of the version and its commands.
+   - `README.md`, its title, its description of the version and its commands. Its sentence on the hosted versions also takes the last published version.
+
+   The command also lists `ASSETS.md`, which keeps its number: the sentence there tells from which version the build holds no generated picture. This note is brought up to date by hand.
 2. Ask for the owner's word on `.github/workflows/notebook-game.yml`. Lines 35 and 36 hold the version as literal text and change with every version. The file lies outside `game/`, so this word is needed each time. With it, change both lines on the same working branch: `standalone-game` fails while they name another version than `package.json`.
 3. Do card TN-33 and the cards chosen for the version.
 4. Run every check of the section "How to run" on the committed source.
 5. Export from the committed source, then prepare `development/toms-notebook/<version>/` on a branch from `main`, with its build manifest, the task cards, the dashboard data, the handover section and the game's row in the record of origin (`docs/origin/README.md`, once it is on `main`).
-6. Run `/pr-review` on both branches until the verdict reads "ready". The lead merges, in this order:
-   1. The game branch, with a merge commit, so that the source commit of the export stays in the history of `toms_notebook`.
-   2. On the branch for `main`, `reviewed_head` of this game in `data/source-manifest.json` takes that merge commit. The dashboard check `tests/hub/browser.mjs` passes, and this change is reviewed.
-   3. The branch for `main`.
+6. Review and merge in this order. The lead does both merges.
+   1. Run `/pr-review` on the game branch until the verdict reads "ready". It is merged with a merge commit, so that the source commit of the export stays in the history of `toms_notebook`.
+   2. On the branch for `main`, set `reviewed_head` of this game in `data/source-manifest.json` to that merge commit and `qa_source_commit` to the source commit of the export.
+   3. Run the dashboard check `tests/hub/browser.mjs`, then `/pr-review` on the branch for `main` until the verdict reads "ready". It is merged after that.
 7. Read the published files back from the public address and compare their hashes with the build manifest, as `docs/PUBLISHING.md` on `main` describes.
 
 ## A change without a new version
 
-Every merge into `toms_notebook` moves its head, so `reviewed_head` in `data/source-manifest.json` on `main` takes the new merge commit afterwards. The dashboard check compares the two.
+The dashboard check on `main` makes two comparisons with the head of `toms_notebook`, both from the entry of this game in `data/source-manifest.json`:
+
+- `reviewed_head` equals that head. After every merge into `toms_notebook` it takes the new merge commit.
+- The paths in `runtime_scope` are the same at `qa_source_commit` and at that head. A change in `game/docs/` passes when `runtime_scope` leaves that folder out with `:(exclude)game/docs/**`. After a change anywhere else in `game/`, run the checks again and set `qa_source_commit` to the commit they ran on.
 
 ## How to run
 
