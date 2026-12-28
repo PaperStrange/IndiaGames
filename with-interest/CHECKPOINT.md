@@ -1,4 +1,4 @@
-# Checkpoint — 28 December 2026, 19:31 UTC
+# Checkpoint — 28 December 2026, 19:36 UTC
 
 Written by the routine-queue session, a standing sub-session of the project's lead session. The session in charge was opened on 28 December 2026 from `main` and from this file; it follows the session of 20 December, which is archived. The owner speaks through the lead (`send_message` to `@parent`), and the 5-hour window is shared by all sessions of the owner.
 
@@ -13,11 +13,11 @@ Set 1 is finished: pull request #119 is on `main` as `0d98781` and was read back
 **Set 2 is due on `main` by 30 December, 18:00 UTC**, in two pull requests, each with its own `/pr-review` and one message to the lead that asks for the merge. The lead merges. The freeze is 31 December.
 
 1. **Pull request "sessions and plan"**, branch `plan/session-system-2026-12-28`, checkout `.scratch/session-system`.
-   - Done at `a536ba2`, which holds `main` at `f67e5df`: the table "Who owns what", the rules R11-a to R11-e, the section "Sessions, pages and levels" in `docs/ggj-2027/SWARM.md`, the cards T-22 to T-26, the dates that moved on 28 December (Practice 6, T3, the sheets of rehearsal 3, the closing review of the stage build, the usage section, the chart), and `SHOWING.md`, whose table names sections of files. The dates come from line 91 and the lines after it in the lead's `RESTART.md` on `ccr-b5f9f96b-8jmijd`.
-   - Done there from the lead's message of 19:31 UTC on 28 December: the bullet "How the games were made" in `CLAUDE.md` with the three generated pictures, the owner's yes to the record of origin (T3), and card T-27 with the owner's word on the archived town map. These lines name `docs/origin/README.md` and the archived picture as they stand after two merges that the lead announces: #122, and the lead's change of the dashboard. The bullet is compared with `main` after both.
+   - Done at `44d6849`, which holds `main` at `51c1e1f`: the table "Who owns what", the rules R11-a to R11-e, the section "Sessions, pages and levels" in `docs/ggj-2027/SWARM.md`, the cards T-22 to T-26, the dates that moved on 28 December (Practice 6, T3, the sheets of rehearsal 3, the closing review of the stage build, the usage section, the chart), and `SHOWING.md`, whose table names sections of files. The dates come from line 91 and the lines after it in the lead's `RESTART.md` on `ccr-b5f9f96b-8jmijd`.
+   - Done there from the lead's message of 19:31 UTC on 28 December: the bullet "How the games were made" in `CLAUDE.md` with the three generated pictures, the owner's yes to the record of origin (T3), and card T-27 with the owner's word on the archived town map. #122 is on `main` as `51c1e1f`; T3 is recorded as done, and the notebook studio's session as closed (the lead's message of 19:34 UTC). The lead's change of the dashboard is still in work, and the lead announces its merge; the bullet is compared with `main` after it.
    - Its first review, on `41984df`, reads "ready after listed fixes"; its six findings are repaired, the first of them (when hour 0:00 begins) through #125.
-   - `validate-release` and the diagram check pass on `a536ba2`; all checks run again on the commit of the review.
-   - Open: the lead's message after the start of Practice 6 (28 December, 21:00 UTC) is compared with the dates. `main` is merged in once more after the two merges above, and the scope file `.scratch/pr-session-system/scope-2.json` is written again for the head. Then one second review over everything (`--since 41984df`, checkout `.scratch/review-session`), the draft pull request with `.scratch/pr-session-system/description.md`, and the request for the merge.
+   - `validate-release` and the diagram check pass on `44d6849`; all checks run again on the commit of the review.
+   - Open: the lead's message after the start of Practice 6 (28 December, 21:00 UTC) is compared with the dates. `main` is merged in once more after the merge of the dashboard change, and the scope file `.scratch/pr-session-system/scope-2.json` is written again for the head. Then one second review over everything (`--since 41984df`, checkout `.scratch/review-session`), the draft pull request with `.scratch/pr-session-system/description.md`, and the request for the merge.
 2. **Pull request "lessons from play"**, branch `research/play-lessons-2026-12-28`, checkout `.scratch/play-lessons`.
    - Finished: pull request #124 is on `main` as `f67e5df` and was read back on 28 December at 19:28 UTC, 4 of 4 files.
    - It holds G-39 to G-42 with lines in G-21, G-23, G-24 and G-36, the owner's remark as G-43, the first study of the indie watch (PEAK) as G-44 and G-45, and the lines in `/jam-kickoff`, `.claude/agents/writer-localizer.md` and rule 3 of the playbook.
@@ -42,10 +42,10 @@ Rules of the lead for this session, in force since 28 December, 18:58 UTC: no ag
 
 | Branch | Remote commit | State |
 |---|---|---|
-| `main` | `f67e5df` | Holds every pull request up to #125 except the open ones: #95, #97, #105 and #122 (the record of origin, T3). #117 merged as `79aa0ff`, #118 as `9544599` on 27 December, both read back by the lead. |
+| `main` | `51c1e1f` | Holds every pull request up to #125 except the open ones: #95, #97 and #105. #117 merged as `79aa0ff`, #118 as `9544599` on 27 December, both read back by the lead. |
 | `with-interest` | the commit that holds this file | The borrow rule, the tuning in force, the feel pass, and records that agree with `src/tuning.js`. |
 | `plan/hours-of-the-run-2026-12-28` | `2e8a966` | Pull request #125, merged on 28 December as `3d6b060`. |
-| `plan/session-system-2026-12-28` | `a536ba2` | Set 2, sessions and plan. Waits for the dates of Practice 6, for #122 and for the lead's change of the dashboard; no pull request yet. |
+| `plan/session-system-2026-12-28` | `44d6849` | Set 2, sessions and plan. Waits for the dates of Practice 6 and for the lead's change of the dashboard; no pull request yet. |
 | `research/play-lessons-2026-12-28` | `420e50a` | Set 2, lessons from play. Pull request #124, merged on 28 December as `f67e5df`. |
 | `plan/note-in-utc-2026-12-28` | `244e9cd` | Pull request #119, merged on 28 December as `0d98781`. |
 | `plan/credits-rule-2026-12-26` | `ab4d130` | Pull request #97, a draft with the verdict "ready"; merged on 3 January. |
