@@ -8,16 +8,16 @@ Written on 23 December 2026 by an agent of the lead's planning panel, as ground 
 
 | Already established | Where |
 |---|---|
-| Site awards come from the sites and sponsors, each with its own method; eight sites with their methods and categories | `docs/ggj-2027/RESEARCH.md`, lines 35 to 52 |
-| 42 awarded games; the shared traits: one-sentence premise, theme as rule, people in the room, an unusual way to play, small and finished, more than one strength rewarded | the same, lines 54 to 125 |
-| 12 of 42 awarded games are for several people; two of five audience-voted winners are for two at one computer | the same, line 121; card G-3 in `docs/knowledge/game-design.md` |
-| Ernest Adams: judges disagree with each other, and he weighted completeness most | the same, line 216 |
-| At one site audience members play on stage during the showcase, and a vote follows | the same, line 49 |
-| Central AI policy, one site that prohibits generative AI, and the sentiment of 2024 | the same, lines 218 to 227 |
-| Six gates; "the screen reads from two metres"; ten seconds of watching | `docs/ggj-2027/PLAYBOOK.md`, lines 26 to 41 and 73 |
-| The demo is the main form, the booth the second; the card of the demo has four parts; two volunteers play; the round ends on a screen with the name of the game | `docs/ggj-2027/REHEARSAL-3.md`, lines 41 to 54 |
-| Reading from the back of the room, sound at the back, a stopwatch, and the question "What was the game called?" | `docs/ggj-2027/sheets/gates-5-and-6.md`, lines 48 to 96 |
-| Loudspeaker with a cable, two gamepads tried in the game, a local file without internet, full screen | `docs/ggj-2027/sheets/booth-setup.md`, lines 7 to 26 |
+| Site awards come from the sites and sponsors, each with its own method; eight sites with their methods and categories | `docs/ggj-2027/RESEARCH.md`, "How winning works" |
+| 42 awarded games; the shared traits: one-sentence premise, theme as rule, people in the room, an unusual way to play, small and finished, more than one strength rewarded | the same, "Site-awarded games, 2024–2026" |
+| 12 of 42 awarded games are for several people; two of five audience-voted winners are for two at one computer | the same, "What the awarded games share"; card G-3 in `docs/knowledge/game-design.md` |
+| Ernest Adams: judges disagree with each other, and he weighted completeness most | the same, "Jam games that reached the market" |
+| At one site audience members play on stage during the showcase, and a vote follows | the same, "How winning works" |
+| Central AI policy, one site that prohibits generative AI, and the sentiment of 2024 | the same, "AI tools" |
+| Six gates; "the screen reads from two metres"; ten seconds of watching | `docs/ggj-2027/PLAYBOOK.md`, "Six gates" and rule 7 of "Rules" |
+| The demo is the main form, the booth the second; the card of the demo has four parts; two volunteers play; the round ends on a screen with the name of the game | `docs/ggj-2027/REHEARSAL-3.md`, "The two forms of showing the game" |
+| Reading from the back of the room, sound at the back, a stopwatch, and the question "What was the game called?" | `docs/ggj-2027/sheets/gates-5-and-6.md`, "Demo on a large screen" |
+| Loudspeaker with a cable, two gamepads tried in the game, a local file without internet, full screen | `docs/ggj-2027/sheets/booth-setup.md` |
 | Players in one room police the rules, blame each other, and need time to talk; the social act comes ahead of the rule | cards G-9 to G-12 and G-19 in `docs/knowledge/game-design.md` |
 | A browser build needs no download at a booth; one jam game grew from a filmed playthrough | cards M-2 and M-3 in `docs/knowledge/market.md` |
 
