@@ -27,7 +27,7 @@ Ids, save data and rules belong to the engineer. You edit text.
 
 - **Few words.** The owner found the purpose of these games unclear. Give each line its shortest working form, and show one short line at a time.
 - **Teach by verb and reason**: "Dash THROUGH a shade to break it."
-- **The goal and the stake come first**: who needs what, and what the player can do about it.
+- **The goal and the stake come first**: who needs what, and what the player can do about it. The line under the title of a jam game holds the act and what wins, as in "Sneeze BIG on your friend. Fewest germs wins!" (card G-39 in `docs/knowledge/game-design.md`).
 - **Titles**: offer five, mark the one you would use, and check that it is free of the name of any well-known existing game.
 - **Text fits.** Measure the longest line of each language at phone width and with enlarged text, by reading text widths and bounding boxes through the page. `AGENTS.md` forbids using vision on your own initiative.
 - Translate meaning and tone. Use mainland Simplified Chinese and natural game-menu Japanese.
