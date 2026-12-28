@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "kind": "automated-game-capture-provenance",
+  "served_commit": "71397a75b6c76d7557166d4a92776f45b88e61da",
+  "browser": "Chromium 158.0.8127.88",
+  "captures": [
+    {
+      "game": "small-hours",
+      "version": "0.4.0",
+      "file": "small-hours-opening-0-4-0.png",
+      "kind": "automated_game_capture",
+      "captured_at": "2026-12-28T19:41:29.877Z",
+      "play_link": "Small Hours: Play 0.4.0 development, not an official release",
+      "address": "/IndiaGames/development/small-hours/0.4.0/",
+      "page_title": "Small Hours · Memorable Moments",
+      "locale": "en",
+      "steps": [
+        "Open the dashboard",
+        "Click the play link of Small Hours",
+        "Scroll down with the mouse wheel to the opening picture"
+      ],
+      "viewport": {
+        "width": 744,
+        "height": 900
+      },
+      "device_scale_factor": 1,
+      "scrolled_y": 492,
+      "world_selector": ".hero-visual",
+      "world_box": {
+        "left": 137,
+        "top": 255.953125,
+        "width": 470,
+        "height": 389.03125
+      },
+      "region": {
+        "left": 56,
+        "top": 228,
+        "width": 633,
+        "height": 444
+      },
+      "game_source_commit": "a41c0b1221fe8c30934fccea9e63d277d86ba2a6",
+      "build_sha256": "ca16e9474aa52e737ccba653c845f48ad721628d655d43345266ae7dbcc243e1",
+      "sha256": "69bc10970bc72d810a59e1ae536fc81d485aeeaaadfbc7e6d4a13b1e6f986f2c",
+      "bytes": 40276,
+      "texts_in_region": [
+        "some moments don’t need a plan.",
+        "No perfect answers.",
+        "Just a little time together.",
+        "a story only you two could make"
+      ],
+      "accessibility_tree_selector": ".hero-visual",
+      "accessibility_tree": "- text: some moments don’t need a plan.\n- img \"An illustrated table under an evening window, with two cups and a keepsake card\"\n- text: No perfect answers. Just a little time together. a story only you two could make",
+      "requests_outside_site": 0,
+      "page_errors": 0,
+      "retouching": false,
+      "width": 633,
+      "height": 444,
+      "measurements": {
+        "distinct_colours": 1534,
+        "largest_share_of_one_colour": 0.6293,
+        "brightness_standard_deviation": 73.0,
+        "brightness_standard_deviation_of_quarters": [
+          71.0,
+          76.5,
+          72.6,
+          71.5
+        ],
+        "share_of_look_colours": {
+          "#F0B23E": 0.2707,
+          "#FFF1C9": 0.0029,
+          "#1E120B": 0.6293,
+          "#A5281B": 0.0,
+          "#1F5F58": 0.0
+        }
+      }
+    },
+    {
+      "game": "keepers-frame",
+      "version": "0.4.0",
+      "file": "vivid-iona-opening-0-4-0.png",
+      "kind": "automated_game_capture",
+      "captured_at": "2026-12-28T19:41:35.545Z",
+      "play_link": "Vivid: Play 0.4.0 development, not an official release",
+      "address": "/IndiaGames/development/keepers-frame/0.4.0/#iona",
+      "page_title": "Vivid — Small worlds, lasting traces",
+      "locale": "en",
+      "steps": [
+        "Open the dashboard",
+        "Click the play link of Vivid",
+        "Click the first story card, \"A Place for the Promise\"",
+        "Scroll down with the mouse wheel to the harbour"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "device_scale_factor": 1,
+      "scrolled_y": 166,
+      "world_selector": "#tableau",
+      "world_box": {
+        "left": 72,
+        "top": 312.265625,
+        "width": 738.71875,
+        "height": 437.59375
+      },
+      "region": {
+        "left": 72,
+        "top": 292,
+        "width": 739,
+        "height": 478
+      },
+      "game_source_commit": "e23ca570cabd45db3df5ae13aaa86516026b19d3",
+      "build_sha256": "ac4bcb17be5a8c610d17fbd106db9e9236c39f5fa08b6d5c8cb949fee8214d7d",
+      "sha256": "b544747ccd1f608f3547824a431d9a646266e12f2ade8fcb3ea455fc7c150c6e",
+      "bytes": 38845,
+      "texts_in_region": [
+        "The harbour answers your light",
+        "Your lamp",
+        "West · shoals",
+        "East · channel",
+        "Last ferry",
+        "Home quay",
+        "⌁",
+        "Route mark",
+        "• ━ •",
+        "Signal plate",
+        "The ferry is waiting outside the harbour. Read the two harbour marks, aim the lamp, then signal."
+      ],
+      "accessibility_tree_selector": "#tableau",
+      "accessibility_tree": "- heading \"The harbour answers your light\" [level=2]\n- text: Your lamp West · shoals East · channel Last ferry Home quay Route mark Signal plate\n- paragraph: The ferry is waiting outside the harbour. Read the two harbour marks, aim the lamp, then signal.",
+      "requests_outside_site": 0,
+      "page_errors": 0,
+      "retouching": false,
+      "width": 739,
+      "height": 478,
+      "measurements": {
+        "distinct_colours": 754,
+        "largest_share_of_one_colour": 0.6166,
+        "brightness_standard_deviation": 84.2,
+        "brightness_standard_deviation_of_quarters": [
+          90.5,
+          90.7,
+          69.1,
+          71.4
+        ],
+        "share_of_look_colours": {
+          "#1746A2": 0.6166,
+          "#F6F4EC": 0.3056,
+          "#D7261E": 0.0009,
+          "#F2C300": 0.0001,
+          "#111111": 0.0427
+        }
+      }
+    },
+    {
+      "game": "thirteenth-bell",
+      "version": "0.5.0",
+      "file": "bell-town-0-5-0.png",
+      "kind": "automated_game_capture",
+      "captured_at": "2026-12-28T19:41:41.146Z",
+      "play_link": "The Thirteenth Bell: Play 0.5.0 development, not an official release",
+      "address": "/IndiaGames/development/thirteenth-bell/0.5.0/?mode=contrast",
+      "page_title": "The 13th Bell — Solo Time-Loop Adventure",
+      "locale": "en",
+      "steps": [
+        "Open the dashboard",
+        "Click the play link of The Thirteenth Bell",
+        "Click \"Begin Contrast run\"",
+        "Scroll down with the mouse wheel to the town"
+      ],
+      "viewport": {
+        "width": 1200,
+        "height": 900
+      },
+      "device_scale_factor": 1,
+      "scrolled_y": 550,
+      "world_selector": "#townMap",
+      "world_box": {
+        "left": 34,
+        "top": 136.65625,
+        "width": 775.5625,
+        "height": 626.96875
+      },
+      "region": {
+        "left": 20,
+        "top": 128,
+        "width": 804,
+        "height": 644
+      },
+      "game_source_commit": "9e87e1299eb0e198e573dc6abe67213244133e62",
+      "build_sha256": "54eac3b3c50759a4c2cb2093f93794a8a8d64bc32f9a7691ef36b62c8d39cff8",
+      "sha256": "4879b8a321646bd86c411955b62da50f28b30fa0f85496a8454507619c5bb466",
+      "bytes": 103220,
+      "texts_in_region": [
+        "Loop I · The ordinary morning",
+        "01",
+        "Bell Square",
+        "02",
+        "North Gate",
+        "03",
+        "Glassworks",
+        "04",
+        "Saint Orra's Hospice",
+        "05",
+        "Flooded Archive",
+        "06",
+        "Underbell",
+        "01–06: inspect a district · Filled mark: visited this loop"
+      ],
+      "accessibility_tree_selector": "#townMap",
+      "accessibility_tree": "- text: Loop I · The ordinary morning\n- button \"Bell Square · Inspect\": Bell Square\n- button \"North Gate · Inspect\": North Gate\n- button \"Glassworks · Inspect\": Glassworks\n- button \"Saint Orra's Hospice · Inspect\": Saint Orra's Hospice\n- button \"Flooded Archive · Inspect\": Flooded Archive\n- button \"Underbell · Inspect\": Underbell\n- text: \"01–06: inspect a district · Filled mark: visited this loop\"",
+      "requests_outside_site": 0,
+      "page_errors": 0,
+      "retouching": false,
+      "width": 804,
+      "height": 644,
+      "measurements": {
+        "distinct_colours": 1548,
+        "largest_share_of_one_colour": 0.3783,
+        "brightness_standard_deviation": 39.3,
+        "brightness_standard_deviation_of_quarters": [
+          38.3,
+          36.7,
+          40.9,
+          41.0
+        ],
+        "share_of_look_colours": {
+          "#0C0C10": 0.3783,
+          "#B5122E": 0.1222,
+          "#0E7C66": 0.1676,
+          "#E6A21A": 0.0382,
+          "#5C2E91": 0.2448
+        }
+      }
+    },
+    {
+      "game": "toms-notebook",
+      "version": "0.3.1",
+      "file": "toms-notebook-opening-0-3-1.png",
+      "kind": "automated_game_capture",
+      "captured_at": "2026-12-28T19:41:45.578Z",
+      "play_link": "Tom’s Notebook: Play 0.3.1 development, not an official release",
+      "address": "/IndiaGames/development/toms-notebook/0.3.1/",
+      "page_title": "The Margin Garden — Tom’s Notebook",
+      "locale": "en",
+      "steps": [
+        "Open the dashboard",
+        "Click the play link of Tom’s Notebook"
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 1080
+      },
+      "device_scale_factor": 1,
+      "scrolled_y": 0,
+      "world_selector": "#ink",
+      "world_box": {
+        "left": 414.078125,
+        "top": 274.78125,
+        "width": 958.921875,
+        "height": 592.09375
+      },
+      "region": {
+        "left": 411,
+        "top": 271,
+        "width": 966,
+        "height": 599
+      },
+      "game_source_commit": "55cdd4e54adf899f9f3792c7814ef86e8d8e827d",
+      "build_sha256": "ab3a6f8274687b17b56a9c9801e04797c1578c1ac1bf026771b5c61a3e1858a4",
+      "sha256": "d5d070cb3b35d60e5625b32b5465fe4fbc679c350535bdc031bc7a10cf5d9f06",
+      "bytes": 27364,
+      "texts_in_region": [
+        "water",
+        "thirsty blot",
+        "seed"
+      ],
+      "accessibility_tree_selector": "main",
+      "accessibility_tree": "- main:\n  - paragraph: A small world, made by your hand.\n  - heading \"The Margin Garden\" [level=1]\n  - paragraph: A garden is fading in the margins. Give it water, shelter its new shoots, then open a way for its first visitor. Your marks become the world.\n  - navigation \"Your three folios\":\n    - button \"01 / A way for water\"\n    - button \"02 / A little shelter\" [disabled]\n    - button \"03 / An open invitation\" [disabled]\n  - complementary:\n    - heading \"01 / A way for water\" [level=2]\n    - paragraph: One drop remains. The thirsty seed waits on the other side of an ink blot.\n    - paragraph: Draw a continuous ink line from the water drop to the seed. Go around the dark blot, then release the water.\n    - group \"Interactive ink page\":\n      - button \"Ink\" [pressed]\n      - button \"Eraser\"\n      - button \"Undo last mark\" [disabled]\n      - button \"Restore this page\"\n    - paragraph: \"Nib position: 80, 260 · up\"\n  - status:\n    - paragraph: The page is waiting for your mark.\n  - button \"Release water\"\n  - text: 0 marks\n  - paragraph: \"Keyboard: focus the page. Arrows move; Space lowers/lifts the nib; D draws; E erases; Enter tests. Shift + arrow moves farther.\"",
+      "requests_outside_site": 0,
+      "page_errors": 0,
+      "retouching": false,
+      "width": 966,
+      "height": 599,
+      "measurements": {
+        "distinct_colours": 629,
+        "largest_share_of_one_colour": 0.9212,
+        "brightness_standard_deviation": 49.2,
+        "brightness_standard_deviation_of_quarters": [
+          49.5,
+          47.9,
+          49.8,
+          48.6
+        ],
+        "share_of_look_colours": {
+          "#E7E5DE": 0.9212,
+          "#FF4FA3": 0.0014,
+          "#00878F": 0.0069,
+          "#002A5B": 0.0,
+          "#1C1C1C": 0.0579
+        }
+      }
+    }
+  ]
+}
