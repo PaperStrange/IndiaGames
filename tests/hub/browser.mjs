@@ -22,7 +22,7 @@ const gameFolders = ['small-hours', 'keepers-frame', 'thirteenth-bell', 'toms-no
 const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const blob = object => execFileSync('git', ['show', object], { cwd: root, maxBuffer: 16 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
-const inputFiles = ['index.html', 'app.js', 'styles.css', 'data/hub-presentation.json', 'data/tasks.json', 'data/source-manifest.json', 'data/releases.json', 'tests/hub/browser.mjs', ...gameFolders.map(folder => `docs/games/${folder}/tasks.json`)];
+const inputFiles = ['index.html', 'app.js', 'styles.css', 'data/hub-presentation.json', 'data/tasks.json', 'data/source-manifest.json', 'data/releases.json', 'tests/hub/browser.mjs', 'docs/origin/README.md', ...gameFolders.map(folder => `docs/games/${folder}/tasks.json`)];
 const report = { observed_at: observedAt, method: 'Local Chromium dashboard integration, direct/project mounts, responsive layouts, keyboard and navigation, immutable asset/source checks. No human session, game regression, physical-device or deployed-site claim.', viewport_groups: [], extra_scenarios: [], static_checks: [], images: [], links: [], errors: [], screenshots: [], input_sha256: {} };
 let server, browser, activePage, created = false;
 const allLinks = new Map();
@@ -231,6 +231,46 @@ async function noOverflow(page, label) {
   return bounds;
 }
 
+const relativeLuminance = css => css.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => value / 255).map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4).reduce((sum, value, index) => sum + value * [.2126, .7152, .0722][index], 0);
+
+function contrastRatio(color, background) {
+  const [lighter, darker] = [relativeLuminance(color), relativeLuminance(background)].sort((a, b) => b - a);
+  return (lighter + .05) / (darker + .05);
+}
+
+const wordCount = text => text.split(/\s+/).filter(Boolean).length;
+
+async function checkOriginStatement(page) {
+  const section = page.locator('#origin');
+  assert.equal(await section.isVisible(), true);
+  assert.equal(await page.locator('details #origin').count(), 0, 'The statement is readable without opening a panel');
+  const paragraphs = section.locator(':scope > p');
+  const texts = await paragraphs.allTextContents();
+  assert.equal(texts.length, 2);
+  // 页面文字必须与 docs/origin/README.md 中 owner 批准的 quote 逐字相同
+  const record = await readFile(join(root, 'docs/origin/README.md'), 'utf8');
+  const approvedQuote = '### A line for the public demo site\n\n' + texts.map(text => '> ' + text).join('\n>\n') + '\n\n';
+  assert.ok(record.includes(approvedQuote), 'The statement equals the approved wording in docs/origin/README.md');
+  const recordLink = section.locator('a');
+  assert.equal(await recordLink.innerText(), 'How each game was made');
+  assert.equal(await recordLink.getAttribute('href'), githubRoot + 'blob/main/docs/origin/README.md');
+  await page.locator('#project-grid summary').last().focus();
+  await page.keyboard.press('Tab');
+  assert.equal(await recordLink.evaluate(link => link === document.activeElement), true, 'The Tab key leads from the last game card to the link of the statement');
+  const styles = await section.locator(':scope > p, a').evaluateAll(elements => elements.map(element => {
+    let painted = element;
+    while (getComputedStyle(painted).backgroundColor === 'rgba(0, 0, 0, 0)') painted = painted.parentElement;
+    const style = getComputedStyle(element);
+    return { color: style.color, background: getComputedStyle(painted).backgroundColor, fontSizePx: parseFloat(style.fontSize) };
+  }));
+  const bodyFontSizePx = await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize));
+  for (const style of styles) {
+    assert.ok(style.fontSizePx >= bodyFontSizePx, 'The statement has at least the size of the body text');
+    assert.ok(contrastRatio(style.color, style.background) >= 4.5, 'The statement needs readable contrast against its background');
+  }
+  return wordCount(await section.innerText());
+}
+
 async function revealImages(page) {
   // Visit the images as a scrolling reader would so lazy/async images are painted in captures.
   for (const image of await page.locator('.project-image').all()) {
@@ -312,10 +352,8 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       }
       const playStyles = await page.locator('.project-links a.play-link').evaluateAll(links => links.map(link => ({ color: getComputedStyle(link).color, background: getComputedStyle(link).backgroundColor, height: link.getBoundingClientRect().height })));
       assert.equal(playStyles.length, 4);
-      const luminance = css => css.match(/[\d.]+/g).slice(0, 3).map(Number).map(value => value / 255).map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4).reduce((sum, value, index) => sum + value * [.2126, .7152, .0722][index], 0);
       for (const style of playStyles) {
-        const values = [luminance(style.color), luminance(style.background)].sort((a, b) => b - a);
-        assert.ok((values[0] + .05) / (values[1] + .05) >= 4.5, 'Play-link text needs readable contrast against its computed background');
+        assert.ok(contrastRatio(style.color, style.background) >= 4.5, 'Play-link text needs readable contrast against its computed background');
         assert.ok(style.height >= 44, 'Play link must retain a usable target height');
       }
       assert.equal(await page.locator('#localization-rows tr').count(), laneIds.length);
@@ -335,9 +373,12 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       const imageStates = await page.locator('#project-grid .project-image').evaluateAll(images => images.map(image => ({ loaded: image.complete && image.naturalWidth > 0, src: image.getAttribute('src'), alt: image.getAttribute('alt') })));
       assert.ok(imageStates.every(image => image.loaded && image.alt?.trim()));
       assert.deepEqual(imageStates.map(image => image.src.replace(/^\.\//, '')).sort(), presentation.projects.filter(project => project.image).map(project => project.image.src).sort());
-      group.visible_words = (await page.locator('body').innerText()).split(/\s+/).filter(Boolean).length;
+      group.origin_statement_words = await checkOriginStatement(page);
+      group.visible_words = wordCount(await page.locator('body').innerText());
       group.overview_height_px = await page.evaluate(() => document.documentElement.scrollHeight);
-      assert.ok(group.visible_words <= 650, `${id}: ${group.visible_words} overview words exceeds 650`);
+      // origin statement 的文字由 owner 批准且逐字检查，650 词的上限适用于页面的其余文字
+      const dashboardWords = group.visible_words - group.origin_statement_words;
+      assert.ok(dashboardWords <= 650, `${id}: ${dashboardWords} overview words beside the origin statement exceed 650`);
       await noOverflow(page, id + ' overview');
       assert.equal(await page.locator('#launch-readiness').isVisible(), true);
       assert.equal(await page.locator('#risk-date').getAttribute('datetime'), tasks.snapshot_date_utc);
@@ -374,7 +415,7 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       const overviewShot = id + '-overview.jpg';
       await page.screenshot({ path: join(out, overviewShot), type: 'jpeg', quality: 78, fullPage: true });
       report.screenshots.push(overviewShot);
-      group.checks.push('Default overview has four projects with genuine loaded images or explicit pending capture states, correct human denominators, empty release registry, launch timeline, exact served data and <=650 visible words.');
+      group.checks.push('Default overview has four projects with genuine loaded images or explicit pending capture states, correct human denominators, empty release registry, launch timeline, exact served data, the approved origin statement with its link, and <=650 visible words beside that statement.');
 
       await page.locator('#board-link').click();
       await page.locator('#tasks').waitFor({ state: 'visible' });
@@ -455,7 +496,7 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       assert.equal(await page.locator('#evidence-details').getAttribute('open'), '');
       await collectLinks(page);
       await noOverflow(page, id + ' expanded evidence');
-      for (const anchor of ['projects', 'releases', 'design-kit', 'evidence']) {
+      for (const anchor of ['projects', 'origin', 'releases', 'design-kit', 'evidence']) {
         await page.evaluate(hash => { location.hash = hash; }, anchor);
         await page.waitForFunction(() => !document.querySelector('#overview-view').hidden);
         assert.equal(await page.locator('#' + anchor).isVisible(), true);

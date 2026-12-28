@@ -110,6 +110,9 @@ button, a, td, th { overflow-wrap: anywhere; }
 .image-details summary { padding: 12px 0; min-height: 44px; color: var(--muted); font-size: 12px; cursor: pointer; }
 .image-details p { font-size: 12px; padding-bottom: 10px; }
 .image-details a { padding-block: 5px; display: inline-block; }
+.origin-statement > p { max-width: 760px; }
+.origin-statement > p + p { margin-top: 14px; }
+.origin-statement a { font-weight: 600; }
 .readiness-table { border-collapse: collapse; width: 100%; background: var(--card); border: 1px solid var(--line); table-layout: fixed; }
 .readiness-table th, .readiness-table td { text-align: left; vertical-align: middle; padding: 16px 18px; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
 .readiness-table thead th { background: #e9ebdf; font-size: 12px; font-weight: 700; color: #53604b; }
