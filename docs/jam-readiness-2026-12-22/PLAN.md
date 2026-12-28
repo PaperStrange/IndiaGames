@@ -15,15 +15,16 @@ The plan joins four plans written from four angles (the showcase, the clock, the
 
 ## Who owns what
 
-One writer for each file. A session that needs a change in another session's files asks the lead.
+This table is the one place that says which session owns which file, in force since 28 December 2026. One writer for each file. A session that needs a change in another session's files asks the lead.
 
 | Session | Owns |
 |---|---|
-| Lead | The plan, the decisions with the owner, the final check and the merge of each pull request, the hand-over between sessions |
-| Starter workshop | `templates/game-starter/` and the scripts `new-game.sh`, `export-development.sh`, `write-build-manifest.py` |
-| Look studio | The look study, the look options for the owner, `docs/knowledge/art-direction.md`, [`LOOK.md`](LOOK.md), and the look files `templates/game-starter/src/looks/` once the workshop has made their seam |
-| Rehearsal desk | `docs/ggj-2027/REHEARSAL-2.md`, `REHEARSAL-3.md`, `docs/ggj-2027/sheets/`, the practice run, and the submission scripts `package-submission.sh` and `capture-play.mjs` |
-| Routine queue | Confirming reviews, the checkpoint, `CLAUDE.md`, `.claude/`, `docs/knowledge/game-design.md`, `play-notes.md` and `team-craft.md`, and the edits to `docs/ggj-2027/README.md`, `RESEARCH.md`, `PLAYBOOK.md` and `SWARM.md` |
+| Lead | The decisions with the owner, the messages to the owner, the board, the final check and the merge of each pull request, the start and the end of every session |
+| Routine queue | `CLAUDE.md`, `.claude/`, all of `docs/knowledge/` (an agent of the keeper's role writes the cards of each file), both plans (this file and [the plan of 23 December](../jam-readiness-2026-12-23/PLAN.md)), and `README.md`, `RESEARCH.md`, `PLAYBOOK.md` and `SWARM.md` in `docs/ggj-2027/` |
+| Starter workshop | `templates/game-starter/` with the look files in `src/looks/` and their measurements in [`LOOK.md`](LOOK.md), and the scripts `new-game.sh`, `export-development.sh` and `write-build-manifest.py` |
+| Rehearsal desk | `REHEARSAL-2.md`, `REHEARSAL-3.md` and `sheets/` in `docs/ggj-2027/`, and the scripts `package-submission.sh`, `capture-play.mjs` and `open-table-files.mjs` |
+| Notebook studio, while Tom's Notebook has a package | `game/` on the branch `toms_notebook`, and the packages T1 to T8 |
+| A run session: a practice day, a drill, a rehearsal | Its own checkpoint branch or the branch of its game, from its opening task until its report is processed |
 
 ## Before rehearsal 2
 
