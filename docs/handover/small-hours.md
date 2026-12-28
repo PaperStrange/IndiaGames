@@ -1,5 +1,9 @@
 # Small Hours — standalone next-agent handover
 
+## A proposed card for the next version · December 28, 2026
+
+The game is unchanged: development 0.4.0 is current. Card SH-46 ([`tasks.json`](../games/small-hours/tasks.json)) is proposed: in the next version the text that a screen reader speaks for the picture of the opening screen, `hero.art` in `memorable-moments-game/play/messages.js`, names what the look Shadow Screen draws, in English, Japanese and Simplified Chinese.
+
 ## Polish sprint version 0.4.0 · December 20, 2026
 
 Development 0.4.0 holds the fourteen polish sprint cards SH-32 to SH-45 (`docs/polish-sprint-2026-12-16/CARDS.md`), the Shadow Screen look `small-hours-c` and a quiet Tone.js sound for each action, with a mute control on every screen. Not an official release.
