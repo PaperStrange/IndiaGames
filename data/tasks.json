@@ -4934,6 +4934,27 @@
       ],
       "focus": "Version 0.3.1, 23 December 2026",
       "completion_note": "Unit check by an agent, in development 0.3.1. The new ja and zh-Hans sentences are drafts until a fluent reader reviews them."
+    },
+    {
+      "id": "TN-33",
+      "lane": "notebook",
+      "perspective": "Engineering",
+      "priority": "P1",
+      "status": "proposed",
+      "owner_role": "gameplay-engineer",
+      "title": "Build the next version with a repaired vite",
+      "deliverable": "The next version of the game is built with vite 8.4.6 or later, and the two version numbers in the check of the branch follow the game.",
+      "acceptance_criteria": [
+        "npm audit in game/ names no advisory. With vite 8.0.13 it names one package with the severity critical, about the development server.",
+        "The game's checks pass on the source commit of the version: npm test, npm run build, npm run test:export and the seven browser suites (browser, touch-browser, first-minute-browser, feedback-browser, words-browser, look-browser, sound-browser).",
+        "The export passes its own checks and has a new version number, because another vite can change the bytes of the build. The published versions 0.1.0 to 0.3.1 keep every byte.",
+        "Lines 35 and 36 of .github/workflows/notebook-game.yml on toms_notebook name the new version, and the check standalone-game passes. The file lies outside game/, so the owner gives the word for this change."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/games/toms-notebook/TODO.md",
+      "human_participants_required": false,
+      "completion_evidence": [],
+      "focus": "Next version of the game"
     }
   ]
 }
