@@ -20,12 +20,26 @@ Brought up to date on 28 December 2026. The current version is 0.3.1.
 
 ## Steps of the next version
 
-1. Cut a working branch from `toms_notebook` and set the new number in `package.json` and `package-lock.json`.
-2. Ask for the owner's word on `.github/workflows/notebook-game.yml`: lines 35 and 36 hold the version as literal text and change with every version. The file lies outside `game/`, so this word is needed each time.
+1. Cut a working branch from `toms_notebook` and set the new number in every place that holds it. `grep -rn "0\.3\.1" game --exclude-dir=node_modules --exclude-dir=dist` lists them:
+   - `package.json` and `package-lock.json`;
+   - `src/ink/content.ts`, the line `preview` in en, ja and zh-Hans, which the player sees;
+   - `tests/export.test.mjs`, the default version;
+   - the seven browser suites, the default of `--mount`;
+   - `scripts/export.mjs`, the text on its use;
+   - `README.md`, its title, its description of the version and its commands.
+2. Ask for the owner's word on `.github/workflows/notebook-game.yml`. Lines 35 and 36 hold the version as literal text and change with every version. The file lies outside `game/`, so this word is needed each time. With it, change both lines on the same working branch: `standalone-game` fails while they name another version than `package.json`.
 3. Do card TN-33 and the cards chosen for the version.
 4. Run every check of the section "How to run" on the committed source.
-5. Export from the committed source, then bring `development/toms-notebook/<version>/` to `main` on a branch of its own, with its build manifest, the task cards, the dashboard data, the handover section and the row in the record of origin.
-6. `/pr-review` on both branches until the verdict reads "ready". The lead merges. The game branch is merged with a merge commit, so that the source commit of the export stays in the history of `toms_notebook`.
+5. Export from the committed source, then prepare `development/toms-notebook/<version>/` on a branch from `main`, with its build manifest, the task cards, the dashboard data, the handover section and the game's row in the record of origin (`docs/origin/README.md`, once it is on `main`).
+6. Run `/pr-review` on both branches until the verdict reads "ready". The lead merges, in this order:
+   1. The game branch, with a merge commit, so that the source commit of the export stays in the history of `toms_notebook`.
+   2. On the branch for `main`, `reviewed_head` of this game in `data/source-manifest.json` takes that merge commit. The dashboard check `tests/hub/browser.mjs` passes, and this change is reviewed.
+   3. The branch for `main`.
+7. Read the published files back from the public address and compare their hashes with the build manifest, as `docs/PUBLISHING.md` on `main` describes.
+
+## A change without a new version
+
+Every merge into `toms_notebook` moves its head, so `reviewed_head` in `data/source-manifest.json` on `main` takes the new merge commit afterwards. The dashboard check compares the two.
 
 ## How to run
 
