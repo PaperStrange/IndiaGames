@@ -15,7 +15,7 @@ Written on 23 December 2026 by an agent of the lead's planning panel, as ground 
 | At one site audience members play on stage during the showcase, and a vote follows | the same, "How winning works" |
 | Central AI policy, one site that prohibits generative AI, and the sentiment of 2024 | the same, "AI tools" |
 | Six gates; "the screen reads from two metres"; ten seconds of watching | `docs/ggj-2027/PLAYBOOK.md`, "Six gates" and rule 7 of "Rules" |
-| The demo is the main form, the booth the second; the card of the demo has four parts; two volunteers play; the round ends on a screen with the name of the game | `docs/ggj-2027/REHEARSAL-3.md`, "The two forms of showing the game" |
+| The demo is the main form, the booth the second; the card of the demo has five parts; two volunteers play; the round ends on a screen with the name of the game | `docs/ggj-2027/REHEARSAL-3.md`, "The two forms of showing the game" |
 | Reading from the back of the room, sound at the back, a stopwatch, and the question "What was the game called?" | `docs/ggj-2027/sheets/gates-5-and-6.md`, "Demo on a large screen" |
 | Loudspeaker with a cable, two gamepads tried in the game, a local file without internet, full screen | `docs/ggj-2027/sheets/booth-setup.md` |
 | Players in one room police the rules, blame each other, and need time to talk; the social act comes ahead of the rule | cards G-9 to G-12 and G-19 in `docs/knowledge/game-design.md` |
