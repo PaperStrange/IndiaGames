@@ -1,4 +1,5 @@
 import argparse
+from dataclasses import dataclass
 import json
 from pathlib import PurePosixPath
 import shlex
@@ -19,6 +20,16 @@ ROUTINE_HUB_FOLDERS = ("assets/hub/", "tests/hub/", "docs/hub/")
 
 # owner-reviewed 的 path 由这个文件的 pattern 决定，pattern 的匹配交给 codeowners library
 CODE_OWNERS_PATH = ".github/CODEOWNERS"
+
+# main 的检查脚本。四个较早的 game branch 不带有它们，那里的检查来自游戏的 handover
+RELEASE_GATE_TESTS = "tests/test_release_gate.py"
+VALIDATE_RELEASE_SCRIPT = "scripts/validate-release.py"
+SYNC_DASHBOARD_SCRIPT = "scripts/sync-dashboard.py"
+MAIN_CHECK_SCRIPTS = (RELEASE_GATE_TESTS, VALIDATE_RELEASE_SCRIPT, SYNC_DASHBOARD_SCRIPT)
+
+# 带有这个数据文件的 tree 带有公开展示的 dashboard。
+# 在其他 tree 中，根目录的 index.html 与 README.md 属于游戏自己
+DISPLAY_FILE = "data/source-manifest.json"
 
 # 已经公开的目录，以及其中一个 packet 的路径由几段组成
 # 例如 development/<game-id>/<version>/ 是三段，design-studies/<packet>/ 是两段
@@ -135,15 +146,26 @@ REVIEWER_SETTINGS = {
 }
 
 
-def matches_owner_reviewed(path, code_owners):
-    # code_owners: 若干个 CodeOwners；path 匹配其中任何一个的 pattern 就需要 owner 本人审查
-    return any(owners.of(path) for owners in code_owners)
+@dataclass(frozen=True)
+class TreeFacts:
+    # base 与 head 两个 tree 带有什么。base 或 head 之一带有一个文件，就算带有它：
+    # pull request 新增的文件只在 head 上，它删除的文件只在 base 上
+    code_owners: dict  # {"base" 或 "head": CodeOwners}，只列出带有 CODEOWNERS 的 tree
+    check_scripts: frozenset  # MAIN_CHECK_SCRIPTS 中带有的那些
+    holds_display: bool
 
 
-def path_group(path, code_owners):
-    if matches_owner_reviewed(path, code_owners):
+def matches_owner_reviewed(path, trees):
+    # path 匹配任何一个 CODEOWNERS 的 pattern 就需要 owner 本人审查
+    return any(owners.of(path) for owners in trees.code_owners.values())
+
+
+def path_group(path, trees):
+    if matches_owner_reviewed(path, trees):
         return "owner-reviewed"
-    if path in ROUTINE_HUB_FILES or path.startswith(ROUTINE_HUB_FOLDERS):
+    if trees.holds_display and (
+        path in ROUTINE_HUB_FILES or path.startswith(ROUTINE_HUB_FOLDERS)
+    ):
         return "routine-hub"
     return "governed"
 
@@ -172,11 +194,11 @@ def count_changes(changes, line_counts):
     }
 
 
-def classify_pull_request(changes, line_counts, existing_packets, code_owners):
+def classify_pull_request(changes, line_counts, existing_packets, trees):
     # changes: [(status, path)]，来自 merge-base..head
     # existing_packets: base 上已经存在的 packet 集合
     paths = [
-        {"status": status, "path": path, "group": path_group(path, code_owners)}
+        {"status": status, "path": path, "group": path_group(path, trees)}
         for status, path in changes
     ]
     published_bytes_changed = []
@@ -220,10 +242,10 @@ def is_markdown(path):
     return path.lower().endswith(".md")
 
 
-def path_level(path, code_owners):
-    if matches_owner_reviewed(path, code_owners):
+def path_level(path, trees):
+    if matches_owner_reviewed(path, trees):
         return "owner-reviewed"
-    if path.startswith(PUBLICATION_FOLDERS) or is_dashboard_file(path):
+    if path.startswith(PUBLICATION_FOLDERS) or (trees.holds_display and is_dashboard_file(path)):
         return "publication"
     if (
         path in TOOL_FILES
@@ -235,9 +257,9 @@ def path_level(path, code_owners):
     return "records"
 
 
-def review_level(changes, code_owners):
+def review_level(changes, trees):
     # 选取所有 path 中最高的 level；没有任何 path 时返回 None
-    levels = [path_level(path, code_owners) for _, path in changes]
+    levels = [path_level(path, trees) for _, path in changes]
     if not levels:
         return None
     return max(levels, key=LEVELS.index)
@@ -289,50 +311,67 @@ def scaffold_command(head):
     )
 
 
-def select_checks(changes, new_publications, base_ref, head):
+def select_checks(changes, new_publications, base_ref, head, trees):
     # changes 是 iteration 的改动；new_publications 来自整个 pull request
     # 一个 check 是 kind "command"，带有固定的 command；或者是 kind "procedure"，带有 steps 与 paths。
     # pull request 中的 path 只出现在 paths 之中，作为数据交给 reviewer，从不进入 command
     paths = [path for _, path in changes]
-    checks = [
-        {
+    main_checks = {
+        RELEASE_GATE_TESTS: {
             "id": "release-gate-tests",
             "kind": "command",
             "command": "python3 -m unittest discover -s tests -p 'test_release_gate.py'",
-            "reason": "runs for every review",
+            "reason": "runs for every review of a branch that holds the script",
             "expect": "the last line is OK",
         },
-        {
+        VALIDATE_RELEASE_SCRIPT: {
             "id": "validate-release",
             "kind": "command",
             "command": f"python3 scripts/validate-release.py --base-ref {shlex.quote(base_ref)}",
-            "reason": "runs for every review",
+            "reason": "runs for every review of a branch that holds the script",
             "expect": "exit status 0",
         },
-        {
+        SYNC_DASHBOARD_SCRIPT: {
             "id": "sync-dashboard",
             "kind": "command",
             "command": 'python3 scripts/sync-dashboard.py && test -z "$(git status --porcelain)"',
-            "reason": "runs for every review",
+            "reason": "runs for every review of a branch that holds the script",
             "expect": "exit status 0: the generated dashboard data equals the committed data",
         },
-        {
-            "id": "markdown-links",
+    }
+    checks = [
+        check for script, check in main_checks.items() if script in trees.check_scripts
+    ]
+    checks.append({
+        "id": "markdown-links",
+        "kind": "procedure",
+        "steps": [
+            "Open each Markdown file in paths at the head commit.",
+            "Follow every relative link in it to the path that the link names.",
+        ],
+        "paths": [
+            path for status, path in changes if status in ("A", "M") and is_markdown(path)
+        ],
+        "reason": "runs for every review",
+        "expect": (
+            f"every relative link leads to a path that exists at {head}; "
+            "a procedure with an empty paths list passes"
+        ),
+    })
+    if not trees.check_scripts:
+        checks.append({
+            "id": "game-checks",
             "kind": "procedure",
             "steps": [
-                "Open each Markdown file in paths at the head commit.",
-                "Follow every relative link in it to the path that the link names.",
+                "Find the handover of the game of the base branch in the table of "
+                "docs/handover/README.md on origin/main.",
+                "Take the newest section of that handover that gives check commands, and run "
+                "each of them in the folder it names of a checkout of the head commit.",
             ],
-            "paths": [
-                path for status, path in changes if status in ("A", "M") and is_markdown(path)
-            ],
-            "reason": "runs for every review",
-            "expect": (
-                f"every relative link leads to a path that exists at {head}; "
-                "a procedure with an empty paths list passes"
-            ),
-        },
-    ]
+            "paths": paths,
+            "reason": "the base and the head hold none of the check scripts of main",
+            "expect": "every command ends with exit status 0",
+        })
 
     starter_paths = [path for path in paths if path.startswith(GAME_STARTER_FOLDER)]
     if starter_paths:
@@ -361,7 +400,8 @@ def select_checks(changes, new_publications, base_ref, head):
         path for path in paths
         if path.endswith(".py") and path.startswith(PYTHON_TEST_FOLDERS)
     ]
-    if python_paths:
+    # 没有 main 的检查脚本时，Python 测试属于 game-checks
+    if python_paths and trees.check_scripts:
         checks.append({
             "id": "python-unit-tests",
             "kind": "command",
@@ -371,7 +411,7 @@ def select_checks(changes, new_publications, base_ref, head):
         })
 
     dashboard_paths = [path for path in paths if is_dashboard_input(path)]
-    if dashboard_paths:
+    if dashboard_paths and trees.holds_display:
         checks.append({
             "id": "hub-browser",
             "kind": "command",
@@ -409,21 +449,21 @@ def select_checks(changes, new_publications, base_ref, head):
 
 
 def classify_iteration(
-    changes, line_counts, new_publications, code_owners,
+    changes, line_counts, new_publications, trees,
     iteration_range, pull_request_range, base_ref, head,
 ):
     # changes: [(status, path)]，iteration 范围内属于这个 pull request 的改动
     # new_publications 来自整个 pull request
-    level = review_level(changes, code_owners)
+    level = review_level(changes, trees)
     return {
         "paths": [
-            {"status": status, "path": path, "level": path_level(path, code_owners)}
+            {"status": status, "path": path, "level": path_level(path, trees)}
             for status, path in changes
         ],
         "counts": count_changes(changes, line_counts),
         "level": level,
         "reviewer": reviewer_settings(level, iteration_range, pull_request_range),
-        "checks": select_checks(changes, new_publications, base_ref, head),
+        "checks": select_checks(changes, new_publications, base_ref, head, trees),
     }
 
 
@@ -471,8 +511,24 @@ def read_existing_packets(commit):
     return published_packets_of(paths)
 
 
-def read_code_owners(commit):
-    return CodeOwners(git("show", f"{commit}:{CODE_OWNERS_PATH}"))
+def holds_file(commit, path):
+    return bool(git("ls-tree", "--full-tree", "--name-only", commit, "--", path))
+
+
+def read_tree_facts(base, head):
+    commits = {"base": base, "head": head}
+    return TreeFacts(
+        code_owners={
+            name: CodeOwners(git("show", f"{commit}:{CODE_OWNERS_PATH}"))
+            for name, commit in commits.items()
+            if holds_file(commit, CODE_OWNERS_PATH)
+        },
+        check_scripts=frozenset(
+            script for script in MAIN_CHECK_SCRIPTS
+            if any(holds_file(commit, script) for commit in commits.values())
+        ),
+        holds_display=any(holds_file(commit, DISPLAY_FILE) for commit in commits.values()),
+    )
 
 
 def main():
@@ -487,15 +543,14 @@ def main():
     head = resolve_commit(arguments.head)
     base = resolve_commit(arguments.base)
     merge_base = git("merge-base", base, head).strip()
-    # head 上的 pattern 包含这个 pull request 新增的，base 上的 pattern 包含它删除的
-    code_owners = [read_code_owners(head), read_code_owners(base)]
+    trees = read_tree_facts(base, head)
     pull_request_changes = read_changes(merge_base, head)
     pull_request = classify_pull_request(
         pull_request_changes,
         read_line_counts(merge_base, head),
         # base 在 merge-base 之后公开的 packet 同样已经存在
         read_existing_packets(merge_base) | read_existing_packets(base),
-        code_owners,
+        trees,
     )
 
     if arguments.since is None:
@@ -525,7 +580,7 @@ def main():
         iteration_changes,
         read_line_counts(diff_from, head),
         pull_request["new_publications"],
-        code_owners,
+        trees,
         iteration_range,
         pull_request_range,
         arguments.base,
@@ -536,6 +591,10 @@ def main():
         "head": head,
         "merge_base": merge_base,
         "since": since,
+        "trees": {
+            "code_owners": list(trees.code_owners),
+            "holds_display": trees.holds_display,
+        },
         "pull_request": {"range": pull_request_range, **pull_request},
         "iteration": {"range": iteration_range, **iteration},
     }

@@ -1,8 +1,11 @@
 // 用真实的按键玩游戏，由各个浏览器检查共同使用。
 import assert from 'node:assert/strict';
+import { readdirSync, statSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { resources } from '../src/locales.js';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
-import { ACT_COOLDOWN_SECONDS, BOTS, END_REASONS, LONGEST_ROUND_SECONDS, OPENING_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
+import { ACT_COOLDOWN_SECONDS, BOTS, END_REASONS, LESSON_CONTROLS, LONGEST_ROUND_SECONDS, OPENING_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
 
 // 只检查一个 mode 的检查使用它：提供两个玩家的 mode 时是这个 mode，否则是提供的那一个
 export const CHECKED_MODE = OFFERED_MODES.toSorted((first, second) => MODE_PLAYER_COUNTS[second] - MODE_PLAYER_COUNTS[first])[0];
@@ -11,11 +14,37 @@ export const CHECKED_KEYS = PLAYER_KEYS[CHECKED_MODE];
 // bot 每 3 步（50 毫秒的游戏时间）决定一次操作。只需要走过每一种画面的检查传入更大的 stepsPerDecision
 const STEPS_PER_DECISION = 3;
 
-// build 出来的 index.html 的 file:// 地址，与双击它时浏览器打开的地址相同。folder 是 'dist' 或 'dist-session'
+// 一个 build 由这些文件与文件夹建立
+export const SOURCE_PATHS = ['index.html', 'package.json', 'vite.config.js', 'engine/phaser.esm.min.js', 'public', 'src'];
+const BUILD_COMMANDS = { dist: 'npm run build', 'dist-session': 'npm run build:session' };
+
+// 读取 build 的每个检查在开始的时候调用。build 比它的源码旧的时候停下，因为检查会读到改动之前的游戏。
+// 文件夹本身的时间也比较，所以删去一个文件也算作改动
+export function assertBuildIsCurrent(folder) {
+  const absolute = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
+  const changedAt = (path) => statSync(absolute(path)).mtimeMs;
+  const listPaths = (path) =>
+    statSync(absolute(path)).isDirectory() ? [path, ...readdirSync(absolute(path), { recursive: true }).map((name) => `${path}/${name}`)] : [path];
+  const builtAt = changedAt(`${folder}/index.html`);
+  const newer = SOURCE_PATHS.flatMap(listPaths).filter((path) => changedAt(path) > builtAt);
+  assert.equal(newer.length, 0, `${folder}/ is older than ${newer.join(', ')}: run "${BUILD_COMMANDS[folder]}" first`);
+}
+
+// build 出来的 index.html 的 file:// 地址，与双击它时浏览器打开的地址相同。folder 是 'dist'、'dist-session' 或者一个检查自己建立的文件夹
 export function builtFileUrl(folder, parameters) {
   const url = new URL(`../${folder}/index.html`, import.meta.url);
   url.search = new URLSearchParams(parameters).toString();
   return url.href;
+}
+
+// locales.js 里的一段文字，{{name}} 换成 values 里的值
+export const fillText = (text, values) => text.replace(/\{\{(\w+)\}\}/g, (match, name) => String(values[name]));
+
+// 玩家 index 读到的一项教学（LESSONS 的一项）的文字，写着这个玩家自己的控件。input 是 'keys' 或 'touch'
+export function lessonWords({ textKey, control }, lang, input, playerCount, index) {
+  const texts = resources[lang].translation;
+  const controls = input === 'touch' ? LESSON_CONTROLS.touch : LESSON_CONTROLS.keys[playerCount][index];
+  return fillText(texts[textKey], { control: texts[controls[control]] });
 }
 
 // 返回的函数让按住的键正好等于 wanted
@@ -104,9 +133,13 @@ export async function startAnotherRound(page, stepper, mode) {
 }
 
 // 一步一步前进，直到每个玩家的动作键都有作用：一局刚刚开始的那段时间与每个玩家的冷却时间都已经过去。每个玩家都还在场上
-const LONGEST_ACT_WAIT_SECONDS = Math.max(OPENING_SECONDS, ACT_COOLDOWN_SECONDS);
+const LONGEST_ACT_WAIT_SECONDS = Math.ceil(Math.max(OPENING_SECONDS, ACT_COOLDOWN_SECONDS) + 0.1);
 export const stepUntilAllCanAct = ({ stepUntil }) =>
-  stepUntil('every player can act', Math.ceil(LONGEST_ACT_WAIT_SECONDS + 0.1), () => window.describeRound().players.every(({ canAct }) => canAct));
+  stepUntil('every player can act', LONGEST_ACT_WAIT_SECONDS, () => window.describeRound().players.every(({ canAct }) => canAct));
+
+// 一步一步前进，直到玩家 playerIndex 的动作键有作用。他还在场上，另一个玩家可以已经出局
+export const stepUntilCanAct = ({ stepUntil }, playerIndex) =>
+  stepUntil(`player ${playerIndex + 1} can act`, LONGEST_ACT_WAIT_SECONDS, (index) => window.describeRound().players[index].canAct, playerIndex);
 
 // 一步一步前进，直到这一局的结算画面出现，没有人操作。label 是错误信息里这一局的名称
 export const stepToResult = ({ stepUntil }, label = 'a round without input') =>

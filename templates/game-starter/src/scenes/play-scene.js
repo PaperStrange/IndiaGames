@@ -16,6 +16,7 @@ import {
 import { addSparks, happen } from '../feel.js';
 import { t } from '../i18n.js';
 import { addLessons } from '../lessons.js';
+import { MODE_GOAL_KEYS } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import {
   advanceRound,
@@ -48,7 +49,8 @@ const OUT_HUD_ALPHA = 0.35;
 // 失去一条生命之后的一段时间里玩家无敌，他的图形变淡
 const SAFE_ALPHA = 0.7;
 // HUD 的两种版面（见 src/text-size.js），单位是 world 像素。duoLeftX 是两个玩家时每个玩家那一组的左边缘，
-// 玩家 2 的一组结束在静音控件的左边；其余的 x 从这一组的左边缘算起。
+// 玩家 2 的一组结束在静音控件的左边；其余的 x 从这一组的左边缘算起。goal 是写着怎样才算赢的一行，
+// 它在画面的中央，large 里它比时钟宽，所以在两个玩家的那几行的下面。
 // isShort 为 true 时，两个玩家的分数只写数字，玩家的标记说明它属于谁，combo 只写倍数
 const HUD_LAYOUTS = {
   usual: {
@@ -58,6 +60,7 @@ const HUD_LAYOUTS = {
     duoScoreX: 52,
     heartsY: 84,
     combo: { x: 4, soloY: 70, duoY: 104, size: SIZES.smallestText.usual },
+    goal: { y: 66, size: SIZES.smallestText.usual },
     isShort: false,
   },
   large: {
@@ -66,7 +69,8 @@ const HUD_LAYOUTS = {
     mark: { x: 28, y: 54, height: 56 },
     duoScoreX: 68,
     heartsY: 140,
-    combo: { x: 128, soloY: 102, duoY: 102, size: 56 },
+    combo: { x: 140, soloY: 102, duoY: 102, size: 56 },
+    goal: { y: 168, size: 56 },
     isShort: true,
   },
 };
@@ -100,8 +104,9 @@ export class PlayScene extends Phaser.Scene {
     this.steerPointers = this.state.players.map(() => null);
     this.reducedMotion = prefersReducedMotion();
     this.updateGround = addGround(this, 'play');
-    // 音量的那一行在场地上的图形之前创建，图形从它的上面经过
+    // 音量的那一行与目标在场地上的图形之前创建，图形从它们的上面经过
     addVolumeKeys(this);
+    this.createGoal(data.mode);
 
     // sprite 的 x 与 y 是碰撞用的圆的圆心，图形可以比这个圆大
     const { width: figureWidth, height: figureHeight, centre } = PLAYER_FIGURE;
@@ -146,6 +151,12 @@ export class PlayScene extends Phaser.Scene {
 
   createLessons() {
     return addLessons(this, controlLabelKeys(this.inputs));
+  }
+
+  // 怎样才算赢，在整局里都写在时钟的下面
+  createGoal(mode) {
+    const { y, size } = bySize(HUD_LAYOUTS).goal;
+    addText(this, TUNING.view.width / 2, y, t(MODE_GOAL_KEYS[mode]), size).setOrigin(0.5, 0);
   }
 
   createHud() {

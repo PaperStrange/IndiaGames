@@ -66,6 +66,11 @@ export const LESSON_CONTROLS = {
   touch: { steer: 'fingerSteer', dash: 'fingerDash' },
 };
 
+// session build 的标题画面不显示 tagline，所以 tagline 说出的每一条规则都要在一局进行的时候再说一次。
+// 每一项的 key 是英文 tagline 的一部分，全部 key 用空格连起来就是整个 tagline。
+// 值是说出同一条规则的那一项教学（LESSONS 里的 id）；由目标的那一行说出时写 'goal'，这一部分没有说出规则时写 null
+export const TAGLINE_RULES = { 'Gather the light.': 'gather', 'Dash through the dark.': 'smash' };
+
 // 代替每个玩家操作的 bot，按玩家编号排列。每个 bot 是 (round, index) => { x, y, act }，说明见 src/bots.js。
 // COLLECTING_BOT 让玩家得分，LOSING_BOT 让玩家出局
 export const BOTS = [collectMotes, huntShades];
@@ -112,6 +117,10 @@ export const findDecisiveActs = (moments) =>
 // src/sounds.js 里 SOUNDS 的名称，或者 src/assets/ 里录音的名称。LOUD_SOUNDS 必须明显比音乐大；PLAYER_SOUNDS 属于一个玩家，两个玩家的声音高低不同
 export const LOUD_SOUNDS = ['smash', 'overtake', 'hurt', 'over'];
 export const PLAYER_SOUNDS = ['ready', 'pickup', 'dash', 'refuse', 'smash', 'overtake', 'hurt'];
+
+// 一个玩家连续走到这么多个 GOAL 上面之后，HUD 里由连续得分决定的每一种文字都已经显示过：在这个游戏里是 combo 的每一个倍数。
+// HUD 里没有这种文字的游戏写 0
+export const GOALS_FOR_EVERY_HUD_TEXT = TUNING.combo.step * (TUNING.combo.maxMultiplier - 1);
 
 // 场地上全部的 GOAL
 export const goalsOf = (round) => round.motes;
@@ -196,6 +205,12 @@ function performAct(index) {
   window.game.scene.getScene('play').dash(index);
 }
 
+// gatherGoal(index) 让玩家 index 收集场地上的一个 mote，与他碰到 mote 时 play scene 调用的是同一个函数
+function gatherGoal(index) {
+  const play = window.game.scene.getScene('play');
+  play.collectMote(index, play.motes.getFirstAlive());
+}
+
 // learnLesson(index, id) 让玩家 index 的教学换成下一项，与他做到教学 id 时 play scene 调用的是同一个函数
 function learnLesson(index, id) {
   window.game.scene.getScene('play').lessons.learn(index, id);
@@ -208,7 +223,8 @@ function endRound(reason) {
 
 // listFigures() 返回此刻画在场地上的 Phaser 对象，文字不在里面：
 //   players  按玩家编号排列的玩家图形，已经出局的玩家是 null
-//   marks    画在一个玩家上面的标记，每一项是 { object, player }，player 是玩家的编号
+//   marks    画在一个玩家上面的标记，每一项是 { object, player, under }，player 是玩家的编号，under 是标记下面的图形。
+//            一个玩家由几个图形组成的游戏，players 写出代表他的那一个，under 写出标记画在上面的那一个，其余的写在 others 里
 //   others   其余会移动或者很快消失的图形
 function listFigures() {
   const play = window.game.scene.getScene('play');
@@ -216,7 +232,7 @@ function listFigures() {
   const others = [...play.motes.getChildren(), ...play.shades.getChildren(), ...passing.filter(({ type }) => type === 'Image')];
   return {
     players: play.playerSprites.map((sprite) => (sprite.visible ? sprite : null)),
-    marks: play.refusalMarks.map((object, player) => ({ object, player })).filter(({ object }) => object.visible),
+    marks: play.refusalMarks.map((object, player) => ({ object, player, under: play.playerSprites[player] })).filter(({ object }) => object.visible),
     others: others.filter(({ visible }) => visible),
   };
 }
@@ -270,7 +286,19 @@ function describeDemo() {
   };
 }
 
-const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, learnLesson, endRound, listFigures, listLessons, listHudTexts, recordImpacts, describeDemo];
+const PAGE_FUNCTIONS = [
+  describeRound,
+  describeEffects,
+  performAct,
+  gatherGoal,
+  learnLesson,
+  endRound,
+  listFigures,
+  listLessons,
+  listHudTexts,
+  recordImpacts,
+  describeDemo,
+];
 
 // 在 page.goto 之前调用
 export const installGameReader = (page) => page.addInitScript(PAGE_FUNCTIONS.map((pageFunction) => `window.${pageFunction.name} = ${pageFunction};`).join('\n'));

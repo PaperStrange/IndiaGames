@@ -9,9 +9,10 @@ import { IMPACTS } from '../src/feel.js';
 import { TUNING } from '../src/tuning.js';
 import { findDecisiveActs, isActBetweenPlayers, nameGain, OTHER_PAIRS, PLAYING_PAIRS, readResult, ROUND_BOTS } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
-import { builtFileUrl, CHECKED_KEYS, CHECKED_MODE, playToEnd, startRound } from './play.mjs';
+import { assertBuildIsCurrent, builtFileUrl, CHECKED_KEYS, CHECKED_MODE, playToEnd, startRound } from './play.mjs';
 import { findFirstAct, findLeadChanges } from './round-measures.mjs';
 
+assertBuildIsCurrent('dist');
 const LAST_SECONDS = TUNING.ending.seconds;
 const STRONGEST = Math.max(...Object.values(IMPACTS).map(({ shake }) => shake.strength));
 

@@ -138,6 +138,9 @@ export function makeTouchTarget(gameObject) {
   return gameObject.setInteractive({ hitArea, hitAreaCallback: Phaser.Geom.Rectangle.Contains, useHandCursor: true });
 }
 
+// 浏览器允许这个页面进入全屏。别的页面用 frame 嵌入游戏而没有允许全屏时，以及 iPhone 上，返回 false
+export const canFillScreen = () => (document.fullscreenEnabled ?? document.webkitFullscreenEnabled) === true;
+
 // 左下角的一行控件，每个控件是一段可以点按的文字。返回的函数在这一行的右边加入一个控件。
 // 一局的画面可能在这一行的下面，所以文字的 role 是 gain：它在每个 look 里都有底板。
 // 点按要在这个控件上按下，也在它上面抬起：从一局里按住到现在的手指在这里抬起时，不起作用

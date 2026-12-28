@@ -1,11 +1,11 @@
 import * as Phaser from 'phaser';
 import { DEMO_BOTS } from '../bots.js';
-import { DEMO_MODE, MODE_PLAYER_COUNTS } from '../modes.js';
+import { DEFAULT_MODE, MODE_PLAYER_COUNTS } from '../modes.js';
 import { roundEndReason } from '../rules.js';
 import { TUNING } from '../tuning.js';
 import { PlayScene } from './play-scene.js';
 
-// 标题画面后面的演示：bot 玩着真实的一局，规则与画面都来自 PlayScene，没有声音、HUD 与教学，也不接收玩家的输入。
+// 标题画面后面的演示：bot 玩着真实的一局，规则与画面都来自 PlayScene，没有声音、目标的那一行、HUD 与教学，也不接收玩家的输入。
 // 标题画面打开它，也关闭它。每一局的随机序列相同，所以两个玩家第一次相遇的样子每次都一样（见 TUNING.demo）
 export class DemoScene extends PlayScene {
   constructor() {
@@ -16,7 +16,7 @@ export class DemoScene extends PlayScene {
   create() {
     this.input.enabled = false;
     this.input.keyboard.enabled = false;
-    super.create({ mode: DEMO_MODE, inputs: Array.from({ length: MODE_PLAYER_COUNTS[DEMO_MODE] }, () => 'keys') });
+    super.create({ mode: DEFAULT_MODE, inputs: Array.from({ length: MODE_PLAYER_COUNTS[DEFAULT_MODE] }, () => 'keys') });
   }
 
   createRound(mode) {
@@ -27,6 +27,8 @@ export class DemoScene extends PlayScene {
   createRandom() {
     return new Phaser.Math.RandomDataGenerator([TUNING.demo.seed]);
   }
+
+  createGoal() {}
 
   createHud() {}
 

@@ -133,6 +133,20 @@ test('gamepads: one player owns every gamepad, two players own the first and the
   ]);
 });
 
+test('M11 names the longest gap, and says so when no gap was above the 50 ms from which the log keeps one', () => {
+  const play = (gaps) =>
+    createSession(20000, [
+      enter(0, 'title'),
+      enter(1000, 'play', { mode: 'solo', inputs: ['keys'] }),
+      ...gaps.map((milliseconds, index) => [2000 + index * 1000, 'gap', { milliseconds }]),
+      enter(11000, 'over', { reason: 'timeUp' }),
+    ]);
+  const describeGaps = (session) => describeMeasures(session).filter((line) => line.startsWith('M11'));
+  assert.equal(readMeasures(play([])).longestGapMilliseconds, null);
+  assert.deepEqual(describeGaps(play([])), ['M11 no gap between two frames above 50 ms during a round, in 10.0 s']);
+  assert.deepEqual(describeGaps(play([60, 90])), ['M11 longest gap between two frames during a round: 90 ms; 2 above 50 ms in 10.0 s (0.20 each second)']);
+});
+
 test('an unfinished round and a page error are named, with the last ten seconds of the log', () => {
   const session = createSession(30000, [
     enter(0, 'title'),

@@ -6,6 +6,9 @@
 // 每个 scene 在 create 里用 bySize 取出自己的版面；换成新游戏时改写各个 scene 里的版面
 export const TEXT_SIZES = ['usual', 'large'];
 
+// 每一种尺寸的名称在 locales.js 里的 key
+export const TEXT_SIZE_NAME_KEYS = { usual: 'textSizeUsual', large: 'textSizeLarge' };
+
 // search 是 URL 的查询部分
 export function chooseTextSize(search) {
   const size = new URLSearchParams(search).get('size') ?? TEXT_SIZES[0];

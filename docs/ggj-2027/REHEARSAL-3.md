@@ -74,16 +74,18 @@ The owner picks with both numbers and with what the audience did in those second
 
 A gate of 1 to 4 that is still open or untested is tested on the same day. The round of a pair serves gate 3. Gate 2 is asked after "What stood out?", and for that pair the card on the table shows the title only. Gate 1 needs a person who has seen neither the game nor the card: watcher 2 answers it on arrival, before the demo. The two-metre reading of the booth page is watcher 2's as well, after the demo. Without watcher 2, gate 1 reads "not tested" and watcher 1 reads the booth from two metres. Gate 4 rests on the owner's own round.
 
+**When measures of 2 January are still open** ([`REHEARSAL-2.md`](REHEARSAL-2.md), "What moves to 10 January"), pair A plays the build that keeps the log, made with `npm run build:session` from the commit of the booth. The owner says A3 of the session sheet beside L and presses 0 after the last round of the pair, with a yes from both. The strokes of M7 stand on the booth page of pair A. The gates of that round are recorded with the name of this build, and pair B and the watchers see the build of the upload.
+
 ## The package
 
 From the repository root, with the game's branch checked out:
 
 ```sh
-mkdir -p .scratch/browser-files && export TMPDIR="$PWD/.scratch/browser-files"
+export TMPDIR="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/.scratch/browser-files" && mkdir -p "$TMPDIR"
 scripts/package-submission.sh <game-folder> <game-id> .scratch/submission-kit
 npm --prefix <game-folder> ci
 node scripts/capture-play.mjs play <game-folder> .scratch/submission-kit/submission/<game-id>-<version>
-node scripts/capture-play.mjs round <game-folder> .scratch/submission-kit/development/<game-id>/<version> .scratch/submission-kit/round.mp4 --locale <en, ja or zh-Hans> --player <module>
+node scripts/capture-play.mjs round <game-folder> .scratch/submission-kit/development/<game-id>/<version> .scratch/submission-kit/round.mp4 --locale <en, ja or zh-Hans> --player <game-folder>/tests/clip-turns.mjs
 ```
 
 The packaging comes first. It installs the game in a folder of its own and runs the full check there, so no `npm run check` goes ahead of it on that commit. As soon as the package exists, the lead sends the zips to the owner. After the pictures and the recording, the hashes are committed on the game's branch and pushed ([`sheets/submission.md`](sheets/submission.md), "The build").
@@ -108,7 +110,7 @@ They make 15.2 minutes of the 20 from the frozen commit to the finished package.
 | `round.mp4` | `scripts/capture-play.mjs` | The title, one whole round and the result screen of the packaged build, with the sound of the game. It replaces a demo that fails on the stage (`sheets/booth-setup.md`) and stays outside the upload. |
 | Submission sheet | `release-integrator`, from [`sheets/submission.md`](sheets/submission.md) | Each field of the form, and what the owner has confirmed |
 
-- The script plays with random directions and action keys. `--player <module>` hands it a player that knows the game and gives better moments.
+- The script plays with random directions and action keys. `--player <game-folder>/tests/clip-turns.mjs`, the file that the engineer writes with the first playable, hands it a player that knows the game and gives better moments.
 - `round.mp4` is in the language of the room. The owner watches it to its end with the sound on. When the round is dull, the lead records another one under a new name.
 - The owner picks the cover: `node scripts/capture-play.mjs cover <game-folder> <capture.png> <new-cover.png> --size <width>x<height>` cuts it from any capture into a file with a new name, such as `cover-chosen.png`.
 - **The build is one file.** `index.html` from the game starter holds the whole game and opens by a double click, without a server and without the internet. `?lang=en`, `ja` or `zh-Hans` behind the address chooses the language. The licence texts lie beside it, so the folder is passed on as a whole. The booth opens the file on the laptop (`sheets/booth-setup.md`), and the description tells a person who downloads it how to start it. A game from an older starter, such as `with-interest`, needs a web server.

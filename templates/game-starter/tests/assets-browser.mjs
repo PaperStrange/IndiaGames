@@ -11,14 +11,14 @@ import { build } from 'vite';
 import { EVENTS } from '../src/events.js';
 import { FIELD_TEXTURES } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
-import { builtFileUrl, startRound, stepToResult } from './play.mjs';
+import { assertBuildIsCurrent, builtFileUrl, SOURCE_PATHS, startRound, stepToResult } from './play.mjs';
 
+assertBuildIsCurrent('dist');
 const VOICE_HERTZ = 700;
 const LARGEST_HERTZ_DIFFERENCE = 10;
 // 一个像素与图画相同：每个颜色 channel 相差不超过 LARGEST_CHANNEL_DIFFERENCE
 const LARGEST_CHANNEL_DIFFERENCE = 12;
 const SMALLEST_SAME_SHARE = 0.9;
-const COPIED = ['index.html', 'package.json', 'vite.config.js', 'engine/phaser.esm.min.js', 'public', 'src'];
 const COPY_FOLDER = '.scratch/assets-check';
 
 const inGame = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
@@ -33,7 +33,7 @@ const recordingName = EVENTS.over.sound;
 async function buildCopy(assets) {
   rmSync(inGame(COPY_FOLDER), { recursive: true, force: true });
   const ownAssets = inGame('src/assets');
-  for (const path of COPIED) cpSync(inGame(path), inGame(`${COPY_FOLDER}/${path}`), { recursive: true, filter: (source) => source !== ownAssets });
+  for (const path of SOURCE_PATHS) cpSync(inGame(path), inGame(`${COPY_FOLDER}/${path}`), { recursive: true, filter: (source) => source !== ownAssets });
   mkdirSync(inGame(`${COPY_FOLDER}/src/assets`));
   for (const [file, source] of Object.entries(assets)) cpSync(inGame(source), inGame(`${COPY_FOLDER}/src/assets/${file}`));
   await build({ root: inGame(COPY_FOLDER), configFile: inGame(`${COPY_FOLDER}/vite.config.js`), logLevel: 'warn' });

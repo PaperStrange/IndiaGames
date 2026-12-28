@@ -37,8 +37,10 @@ Created $destination
 
 Edit these by hand:
   $slug/package.json      "name": "$slug"
-  $slug/index.html        <title>, and the aria-label of <div id="game">, which names the sample game's controls
-  $slug/src/locales.js    the "title" text in en, ja and zh-Hans
+  $slug/index.html        <title>
+  $slug/src/locales.js    the "title" text in en, ja and zh-Hans; "goalSolo" and "goalDuo", how a player wins, shown during every round and on the result screen;
+                          the "tagline", which the build for a session with people leaves out, so TAGLINE_RULES in tests/game.mjs names the lesson that says each of its rules;
+                          and the texts that begin with "controls", each player's keys on the title screen. The page gives all of them to a screen reader
   $slug/DESIGN.md         the design record
   $slug/README.md         it describes the starter and its sample game; rewrite it for this game and keep the section "Credits"
   $slug/LICENSE           a new file with the licence that the owner chose; scripts/package-submission.sh asks for it
@@ -71,7 +73,7 @@ After every change:
   npm run check:quick
 After every change to a text, its size or its place, and after every change to a look:
   npm run check:layout    lists every text or sign that overlaps another or leaves the screen, in every look and language and in both text sizes,
-                          and every text of a large screen that is smaller than the room needs
+                          and every text too small for a phone or for the room in front of a large screen
 After every change to a look, in English alone:
   npm run check:look -- --short
 When the look is finished:

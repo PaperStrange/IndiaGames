@@ -4,9 +4,12 @@
 // box 是画面里的一个矩形 { x, y, width, height }，单位是像素，可以带小数，超出画面的部分不计。
 
 // 每一项的界限。三个对比度来自 WCAG 2.2 的 1.4.3、1.4.6 与 1.4.11：roomTextContrast 用于文字的尺寸是 large 时观众要读的文字，
-// figureContrast 用于玩家、场地上其余的图形与画面上的图标。outlineOverlap 与 hiddenShare 是上限，也是团队自己的约定，没有外部来源；
-// hiddenShare 是一个图形的位置上被它遮住的笔画的比例
-export const FLOORS = { textContrast: 4.5, roomTextContrast: 7, figureContrast: 3, outlineOverlap: 0.6, hiddenShare: 0.05 };
+// figureContrast 用于玩家、场地上其余的图形与画面上的图标。其余的三项是团队自己的约定，没有外部来源：
+//   outlineOverlap   两个玩家的外形重叠的上限
+//   hiddenShare      一个图形的位置上被它遮住的笔画的比例的上限
+//   textCssPixels    一段文字在 PHONE_VIEWPORT 这样的横屏手机上最小的字号，单位是 CSS 像素
+export const FLOORS = { textContrast: 4.5, roomTextContrast: 7, figureContrast: 3, outlineOverlap: 0.6, hiddenShare: 0.05, textCssPixels: 14 };
+export const PHONE_VIEWPORT = { width: 844, height: 390 };
 
 // 两个画面在一个像素上的差距到这么多，就算这个像素属于被改变的对象；小于它的是取整的误差
 const SMALLEST_CHANGE = 8;

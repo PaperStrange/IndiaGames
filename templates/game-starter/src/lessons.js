@@ -18,11 +18,11 @@ export const LESSONS = [
 ];
 
 // 两种版面（见 src/text-size.js），单位是 world 像素。y 是这一行的下边缘（originY 是 1）或者上边缘（originY 是 0）。
-// large 里它在 HUD 的下面、画面的上半部分：前面的人的头会挡住画面的下半部分。
+// large 里它在 HUD 与写着怎样才算赢的那一行的下面、画面的上半部分：前面的人的头会挡住画面的下半部分。
 // 玩家、mote 与 shade 常常经过那里，所以它在 large 里有底板，它们从底板的下面经过
 const LAYOUTS = {
   usual: { y: TUNING.view.height - 20, originY: 1, size: 32, hasPlate: false },
-  large: { y: 192, originY: 0, size: 36, hasPlate: true },
+  large: { y: 264, originY: 0, size: 36, hasPlate: true },
 };
 // 标记的中心与文字左边缘之间的距离。文字向右移动 MARK_SHIFT，标记与文字一起处在这一侧的中央
 const MARK_GAP = 28;

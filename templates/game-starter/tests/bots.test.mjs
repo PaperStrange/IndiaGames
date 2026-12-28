@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { collectMotes, DEMO_BOTS, huntShades, walkIntoShades } from '../src/bots.js';
-import { DEMO_MODE, MODE_PLAYER_COUNTS } from '../src/modes.js';
+import { DEFAULT_MODE, MODE_PLAYER_COUNTS } from '../src/modes.js';
 
 const player = (changes = {}) => ({ x: 600, y: 300, isIn: true, canAct: true, ...changes });
 const field = (changes = {}) => ({ players: [player()], motes: [], shades: [], ...changes });
@@ -40,7 +40,7 @@ test('the losing bot walks into the nearest shade without a dash, and rests with
 });
 
 test('the demo behind the title has a bot for each of its players', () => {
-  assert.ok(DEMO_BOTS.length >= MODE_PLAYER_COUNTS[DEMO_MODE]);
+  assert.ok(DEMO_BOTS.length >= MODE_PLAYER_COUNTS[DEFAULT_MODE]);
 });
 
 test('each bot plays the player whose number it is given', () => {

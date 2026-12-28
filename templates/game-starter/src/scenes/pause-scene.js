@@ -8,14 +8,15 @@ import { bySize } from '../text-size.js';
 import { TUNING } from '../tuning.js';
 
 // 两种版面（见 src/text-size.js）：每一行文字的中心占画面高度的比例，与它的字号（world 像素）。
-// details 是给玩家自己看的几行说明，large 省略它们
+// details 是给玩家自己看的几行说明，large 省略它们。play scene 的文字变暗之后仍然看得见，
+// 所以 large 的两行在它的目标与教学的下面，那里没有别的文字
 const LAYOUTS = {
   usual: {
     paused: { y: 0.38, size: 72 },
     resume: { y: 0.53, size: 30 },
     details: { modeY: 0.63, soundY: 0.72, padY: 0.81, size: SIZES.smallestText.usual },
   },
-  large: { paused: { y: 0.4, size: 120 }, resume: { y: 0.62, size: 56 }, details: null },
+  large: { paused: { y: 0.59, size: 120 }, resume: { y: 0.81, size: 56 }, details: null },
 };
 
 // 覆盖在 play scene 上方的暂停画面；play scene 在此期间处于 paused 状态

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DEMO_MODE, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
+import { DEFAULT_MODE, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import {
   advanceRound,
   canDash,
@@ -42,16 +42,16 @@ function loseEveryLife(round, index) {
   return { round: current, outcomes };
 }
 
-test('every offered mode has a player count, and the first one is the default', () => {
+test('every offered mode has a player count', () => {
   assert.ok(OFFERED_MODES.length > 0);
   for (const mode of OFFERED_MODES) assert.ok(MODE_PLAYER_COUNTS[mode] > 0, `${mode} has a player count`);
   assert.equal(MODE_PLAYER_COUNTS.solo, 1);
   assert.equal(MODE_PLAYER_COUNTS.duo, 2);
 });
 
-test('the demo behind the title uses the offered mode with the most players', () => {
-  assert.ok(OFFERED_MODES.includes(DEMO_MODE));
-  assert.equal(MODE_PLAYER_COUNTS[DEMO_MODE], Math.max(...OFFERED_MODES.map((mode) => MODE_PLAYER_COUNTS[mode])));
+test('the title screen opens with the offered mode that has the most players', () => {
+  assert.ok(OFFERED_MODES.includes(DEFAULT_MODE));
+  assert.equal(MODE_PLAYER_COUNTS[DEFAULT_MODE], Math.max(...OFFERED_MODES.map((mode) => MODE_PLAYER_COUNTS[mode])));
 });
 
 test('a round holds one entry per player with full lives, and an unknown mode stops at once', () => {

@@ -13,20 +13,20 @@ import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { LOCALES, resources } from '../src/locales.js';
 import { GAME_LOOK_ID } from '../src/looks/index.js';
-import { DEMO_MODE, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
+import { DEFAULT_MODE, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
+import { STEPS_PER_SECOND } from '../src/steps.js';
 import { TEXT_SIZES } from '../src/text-size.js';
 import { TUNING } from '../src/tuning.js';
 import { ACT, FIRST_ACT_REACH_WORLD_PIXELS, GOAL, goalsOf, PLAYER_KEYS, PLAYER_RADIUS_WORLD_PIXELS, readDemo, readRound } from './game.mjs';
 import { openStepped, watch, watchAudio } from './page.mjs';
-import { builtFileUrl, isSceneActive, stepToResult, stepUntilAllCanAct } from './play.mjs';
+import { assertBuildIsCurrent, builtFileUrl, isSceneActive, stepToResult, stepUntilAllCanAct } from './play.mjs';
 import { readMeasures } from './session-measures.mjs';
 
-const STEPS_PER_SECOND = 60;
+for (const folder of ['dist', 'dist-session']) assertBuildIsCurrent(folder);
 const FIRST_ACT_SECONDS = 5;
-// 演示的第一件事在这些帧率下都要合格
-const FRAME_RATES = [30, 60, 144];
 const VIEWPORT = { width: 1280, height: 720 };
-const DEFAULT_MODE = OFFERED_MODES[0];
+// 标题画面打开的时候没有选中的一个 mode。只提供一个 mode 时是那一个
+const OTHER_MODE = OFFERED_MODES.find((mode) => mode !== DEFAULT_MODE) ?? DEFAULT_MODE;
 const RESULT_HOLD_SECONDS = TUNING.input.resultHoldSeconds;
 const IDLE_SECONDS = TUNING.idle.titleSeconds;
 const READY_SECONDS = TUNING.input.readySeconds;
@@ -44,11 +44,11 @@ const server = await preview({ root: fileURLToPath(new URL('..', import.meta.url
 const browser = await chromium.launch();
 
 // 打开标题画面，时间由检查推进。返回 page 与 takeOverTime 的函数
-async function openTitle(label, parameters, { folder = 'dist', reducedMotion = 'no-preference', stepsPerSecond = STEPS_PER_SECOND } = {}) {
+async function openTitle(label, parameters, { folder = 'dist', reducedMotion = 'no-preference' } = {}) {
   const context = await browser.newContext({ viewport: VIEWPORT, reducedMotion });
   const page = await context.newPage();
   await watch(page, label);
-  const stepper = await openStepped(page, builtFileUrl(folder, { lang: 'en', seed: 1, ...parameters }), undefined, stepsPerSecond);
+  const stepper = await openStepped(page, builtFileUrl(folder, { lang: 'en', seed: 1, ...parameters }));
   await stepper.step(2);
   return { context, page, ...stepper };
 }
@@ -122,8 +122,8 @@ async function assertFreshTitle(opened, label) {
 }
 
 // ---------- 演示 ----------
-// 走到演示的下一次开始。标题画面打开时的那一次演示有一段在真实的时间里进行，它的每一步长短不一；
-// 从下一次开始起，每一步都由检查推进，所以每次的结果相同
+// 走到演示的下一次开始。标题画面打开时的那一次演示有一段在真实的时间里进行，检查接管的时候它走到了哪里，与机器的快慢有关；
+// 从下一次开始起，每一步都由检查推进，所以演示的第一件事一定在检查的眼前发生
 async function waitForNewDemo({ stepUntil }) {
   await stepUntil('the demo has begun', 2, () => window.describeDemo()?.elapsedSeconds > 0.5);
   await stepUntil('the demo begins again', TUNING.demo.seconds + 1, () => window.describeDemo()?.elapsedSeconds < 0.1);
@@ -136,8 +136,8 @@ async function checkFirstAct(opened, label) {
   await stepUntil(`${label}: the first act of the demo`, FIRST_ACT_SECONDS, () => window.describeDemo().firstAct);
   const demo = await readDemo(page);
   assert.ok(demo.elapsedSeconds <= FIRST_ACT_SECONDS, `${label}: the first act comes after ${demo.elapsedSeconds.toFixed(2)} s`);
-  assert.equal(demo.mode, DEMO_MODE, `${label}: the demo shows the mode with the most players`);
-  assert.equal(demo.positions.length, MODE_PLAYER_COUNTS[DEMO_MODE]);
+  assert.equal(demo.mode, DEFAULT_MODE, `${label}: the demo shows the mode with the most players`);
+  assert.equal(demo.positions.length, MODE_PLAYER_COUNTS[DEFAULT_MODE]);
   if (demo.positions.length > 1) {
     const [one, two] = demo.positions;
     const distance = Math.hypot(one.x - two.x, one.y - two.y);
@@ -155,24 +155,19 @@ async function checkFirstAct(opened, label) {
 
 async function checkDemo(look) {
   // 每种语言与每种尺寸的文字宽度不同，它们都不遮住第一件事。默认的 mode 是没有人操作时的标题画面
+  const seconds = [];
   for (const size of TEXT_SIZES) {
     for (const lang of LOCALES) {
       const opened = await openTitle(`demo, ${look} ${size} ${lang}`, { look, size, lang });
       const texts = (await readBoxes(opened.page, 'title')).map(({ name }) => name);
       const { title, tagline } = resources[lang].translation;
       for (const words of [title, tagline]) assert.ok(texts.includes(words), `${look} ${size} ${lang}: "${words}" stands in front of the demo`);
-      await checkFirstAct(opened, `${look} ${size} ${lang}`);
+      seconds.push((await checkFirstAct(opened, `${look} ${size} ${lang}`)).elapsedSeconds);
       await opened.context.close();
     }
   }
-  const acts = [];
-  for (const stepsPerSecond of FRAME_RATES) {
-    const opened = await openTitle(`demo at ${stepsPerSecond} frames per second`, { look }, { stepsPerSecond });
-    acts.push({ stepsPerSecond, ...(await checkFirstAct(opened, `${look} at ${stepsPerSecond} frames per second`)) });
-    await opened.context.close();
-  }
-  const moments = acts.map(({ stepsPerSecond, elapsedSeconds }) => `${elapsedSeconds.toFixed(2)} s at ${stepsPerSecond} frames per second`).join(', ');
-  passed(`look ${look}: the demo with ${DEMO_MODE} shows its first act in the open after ${moments}, in ${LOCALES.join(', ')} and in the text sizes ${TEXT_SIZES.join(' and ')}`);
+  assert.equal(new Set(seconds).size, 1, `${look}: the first act comes at the same moment each time (${seconds.join(', ')})`);
+  passed(`look ${look}: the demo with ${DEFAULT_MODE} shows its first act in the open after ${seconds[0].toFixed(2)} s, in ${LOCALES.join(', ')} and in the text sizes ${TEXT_SIZES.join(' and ')}`);
 }
 
 async function checkDemoIsApart() {
@@ -184,7 +179,7 @@ async function checkDemoIsApart() {
   await step(3 * STEPS_PER_SECOND);
   const untouched = await readDemo(page);
   await waitForNewDemo(opened);
-  const held = PLAYER_KEYS[DEMO_MODE].map(({ up }) => up);
+  const held = PLAYER_KEYS[DEFAULT_MODE].map(({ up }) => up);
   for (const code of held) await page.keyboard.down(code);
   await step(3 * STEPS_PER_SECOND);
   for (const code of held) await page.keyboard.up(code);
@@ -404,10 +399,9 @@ async function checkIdle() {
   await step(2);
   const settings = await readSettings();
 
-  const lastMode = OFFERED_MODES.at(-1);
   // 标题画面上有人留下的样子：选择了另一个 mode。只提供一个 mode 时，标题画面没有这样的样子
   if (OFFERED_MODES.length > 1) {
-    await chooseMode(page, lastMode);
+    await chooseMode(page, OTHER_MODE);
     const traces = await readTitle(page);
     assert.notDeepEqual(traces, FRESH_TITLE);
     await step(almost);
@@ -429,7 +423,7 @@ async function checkIdle() {
     passed(`after ${IDLE_SECONDS} s without input the title screen forgets the chosen mode, and any key or held pointer starts the count again`);
   }
 
-  await startRoundWith(opened, lastMode);
+  await startRoundWith(opened, OTHER_MODE);
   await step(STEPS_PER_SECOND);
   await pauseByKey(opened);
   await step(almost);
@@ -437,7 +431,7 @@ async function checkIdle() {
   await step(2 * STEPS_PER_SECOND);
   await assertFreshTitle(opened, `${IDLE_SECONDS} s without input on the pause screen`);
 
-  await startRoundWith(opened, lastMode);
+  await startRoundWith(opened, OTHER_MODE);
   await stepToResult(opened);
   await page.keyboard.press('KeyK');
   await step(almost);
@@ -449,7 +443,7 @@ async function checkIdle() {
   await opened.context.close();
 
   const session = await openTitle('idle in the session file', {}, { folder: 'dist-session' });
-  await startRoundWith(session, lastMode);
+  await startRoundWith(session, OTHER_MODE);
   await pauseByKey(session);
   await session.step(2 * IDLE_SECONDS * STEPS_PER_SECOND);
   assert.ok(await isSceneActive(session.page, 'pause'), 'the pause screen of the session file stays');
@@ -620,7 +614,6 @@ async function checkFullScreen() {
   }
   passed(`${ways.map(({ name }) => name).join(' and ')} on the title screen enter and leave the full screen, and a round keeps it`);
   await opened.context.close();
-
 }
 
 // 打开游戏之后只按一次 F 键：画面进入全屏，声音也开始
@@ -666,11 +659,11 @@ async function checkTextSize() {
   const { page, step } = opened;
   const readLabel = () => page.evaluate(() => window.game.scene.getScene('title').textSizeText.text);
   assert.equal(await readLabel(), labelOf(usual));
-  await chooseMode(page, OFFERED_MODES.at(-1));
+  await chooseMode(page, OTHER_MODE);
   await page.keyboard.press('KeyB');
   await step(2);
   assert.equal(await readLabel(), labelOf(large));
-  assert.equal((await readTitle(page)).mode, OFFERED_MODES.at(-1), 'the chosen mode stays when the text size changes');
+  assert.equal((await readTitle(page)).mode, OTHER_MODE, 'the chosen mode stays when the text size changes');
   await startRoundWith(opened, DEFAULT_MODE);
   await pauseByKey(opened);
   await page.keyboard.press('KeyT');
