@@ -2,28 +2,61 @@
 
 | | |
 |---|---|
-| Date | Saturday 9 to Sunday 10 January 2027. The booth and the demo are on Sunday. |
+| Date | The technical part on Saturday 9 and Sunday 10 January 2027. The visitors' part, with the booth and the demo, on Sunday 10 January; it can move once, to Sunday 17 January. |
 | Purpose | The last quarter of the jam, practised once: export, submission package, play link, practice upload, mock booth, and the demo on a large screen. It tests gates 5 and 6 of the section "Six gates" in [`PLAYBOOK.md`](PLAYBOOK.md). |
 | Game | The game that the owner's decisions after rehearsal 2 leave |
 | Length | Half of the jam: 24 hours by the clock, with a night's sleep in them |
-| Sheets | [`sheets/submission.md`](sheets/submission.md) and [`sheets/ai-statement.md`](sheets/ai-statement.md) for the package; [`sheets/stage-and-bag.md`](sheets/stage-and-bag.md) for the two minutes by seconds, the troubles on the stage and the bag; `sheets/gates-5-and-6.md` for the booth and the demo; `sheets/booth-setup.md` and `sheets/filming.md` for the booth |
+| Sheets | [`sheets/submission.md`](sheets/submission.md) and [`sheets/ai-statement.md`](sheets/ai-statement.md) for the package; [`sheets/stage-and-bag.md`](sheets/stage-and-bag.md) for the two minutes by seconds, the troubles on the stage and the bag; [`sheets/gates-5-and-6.md`](sheets/gates-5-and-6.md) for the booth, the demo and the cards; [`sheets/booth-setup.md`](sheets/booth-setup.md) and [`sheets/filming.md`](sheets/filming.md) for the booth; [`sheets/people.md`](sheets/people.md) for the invitation; [`sheets/people-readings.md`](sheets/people-readings.md) for how many people each reading needs |
 
-This file is an outline. Its hours become a plan once the owner has named the hour of the demo. The results are written by the owner, in the "Gates" table of the game's `DESIGN.md`.
+Without another hour of the owner the demo is at 15:00, and the clock times below hold. The results are written by the owner, in the "Gates" table of the game's `DESIGN.md`.
 
 ## Questions for the owner
 
 | Code | Question | Answers |
 |---|---|---|
 | T | At what hour on Sunday is the demo? | **T** and the hour. Every other hour follows from it: the start is 23 hours earlier. Without an answer it is 15:00, with the start on Saturday at 16:00. |
-| V | Can you bring visitors who have never met the game? | **V1**: seven people (proposed). Pair A tries the booth. Pair B and three watchers come for the demo, with nothing seen before. Pair B plays the first showing, and watchers 1 and 2 hear it from the audience. Watcher 3 comes ten minutes later and plays the second showing with one of pair A. Pair B plays at the booth afterwards, which tries the reset of the table. Visitor 4 of `sheets/people.md` can be watcher 1 when this game is new to them; then you invite six. **V2** with another number: with six, watcher 2 is left out, and with five the second showing as well. Names stay with you. |
+| V | How many people who have never met the game can come on each Sunday? | One line by the evening of 6 January, such as `V 10: 4, 17: 3`. Somebody who can do both days counts on both. Names stay with you. "The two parts" says what follows. |
 | U | Where is the filling of a form practised? | **U1**: the play link, and a draft page on itch.io that only you can open (proposed: you fill in a form and upload once before the jam). You create the account and upload. **U2**: the play link alone. With both, the game becomes public at its play link when the lead merges its preview. |
 | C | Which licence does the game carry? | **C1**, **C2** or **C3** (proposed), from the section "The licence line", after the three readings that the section names. |
 | B | What stands on the table? | **B1** laptop alone, **B2** laptop with a monitor, with its size in inches |
 | S | What shows the demo? | **S1**: a television or a projector (proposed). **S2**: the screen of the booth, with the audience at the far end of the room. |
 
+## The two parts
+
+**The technical part stays on 9 and 10 January, whoever comes.** It is every row of "The hours" up to the demo that the owner gives alone: repairs, waves, the night, the freeze, the package, the play link, the practice upload, the set-up of the booth, the large screen. It needs the owner and no visitor.
+
+**The visitors' part is the mock booth and the demo, 100 minutes.** It runs by the number of people who are new to the game:
+
+| New people | Pair A, the booth, 14:20 | The demo, 15:00 | What the day can test |
+|---|---|---|---|
+| Seven | Two people, cold. One of them then practises for the second showing. | Showing 1: pair B plays; watchers 1 and 2 sit in the audience. Showing 2: watcher 3 comes at 15:10, waits outside, and plays with the practised player. Then pair B plays at the booth, which tries the reset of the table. | Gates 1, 5 and 6, both ways to choose the players, and gates 2 and 3 where they are open |
+| Six | The same | As with seven, without watcher 2. Watcher 1 takes the readings of watcher 2. | The same |
+| Five | The same | Showing 1 alone, with pair B and watcher 1. Watcher 1 takes the readings of watcher 2. | The same, without the second way |
+| Four | Two people, cold. One of them practises. | One showing: visitor 3 plays with the practised player, and visitor 4 watches as watcher 1. Then visitors 3 and 4 play at the booth. | Gates 1, 5 and 6, and gates 2 and 3 where they are open. The seconds of two newcomers come from the first round of pair A. |
+| Three | The same | One showing: visitor 3 plays with the practised player. The other one of pair A is the audience. | Gates 1 and 6, gates 2 and 3 where they are open, and gate 5 by one person |
+| Two | Two people, cold. Before they sit down, one of them reads the title screen from two metres. | One showing for practice: both play, and they know the game. | Gate 6, with the play screen read by a person who has played; gate 5 from their cards of the booth; gates 2 and 3 where they are open |
+| One | Left out | The visitor is the audience, and the owner plays the round with the keys of both players. The visitor writes the card and reads the screens from the back of the room. Then the two play at the booth, with the owner in the second seat. | Gate 1, and gate 5 by one person. Gate 6 reads "not tested". |
+| None | Left out | The owner gives the demo alone, with a clock. | No gate. "Not tested" stands beside each. |
+
+**One move, to 17 January.** The owner decides on the evening of 6 January from the two numbers of V:
+
+- With four people or more on 10 January, the visitors' part stays there.
+- With fewer than four on 10 January and more on 17 January, it moves. Those who can come on both days come on 17 January, and each person comes once.
+- With the same number on both days it stays on 10 January.
+
+On the day itself the part runs with the people who are there, by the row of their number. When nobody comes on 10 January and at least one person has said yes to 17 January, the part moves then. It moves once. On 17 January it runs by the same table with the newest commit that has passed the full check, from the file on the laptop, and needs the large screen again.
+
+| | Visitors on 10 January | Visitors on 17 January |
+|---|---|---|
+| The question a day later | 11 January | 18 January |
+| Repairs that the visitors name | At most four, from 11 to 15 January | At most two, from 18 to 20 January |
+| Repairs from 11 to 15 January | The visitors' | At most two, from the technical part, answers from afar and the owner's own rounds, each under its label |
+
+On 21 January one commit is named for the jam, and nothing changes in the starter after it, so no visitor's reading after 17 January can change it.
+
 ## The hours
 
-One jam hour becomes 30 minutes. The night takes eight of the 24 hours, and the rows between the opening and the feature freeze share the time that remains. The clock times are an example in the owner's local time, with a start at 16:00. The upload is ready one hour before the demo.
+One jam hour becomes 30 minutes. The night takes eight of the 24 hours, and the rows between the opening and the feature freeze share the time that remains. The clock times are in the owner's local time, with a start at 16:00 and the demo at 15:00. Counted back from the demo: the play link opens two and a half hours before, the last change is committed two hours before, and the practice upload is done one hour before. The table shows the day with seven visitors; "The two parts" says what changes with fewer.
 
 | On the clock | Example | What happens | Exit test |
 |---|---|---|---|
@@ -31,12 +64,16 @@ One jam hour becomes 30 minutes. The night takes eight of the 24 hours, and the 
 | 4:00–7:00 | 20:00–23:00 | Waves (`/jam-wave`), the strength ahead of everything else. The night list. | Still worth playing. Still passes. |
 | 7:00–15:00 | 23:00–07:00 | The owner sleeps. `/jam-night`. | Each committed item passed its check. |
 | 15:00–18:00 | 07:00–10:00 | The owner reviews the night's work. Content and feel, `/playtest`. | Each addition is on the Should list. |
-| 18:00–20:30 | 10:00–12:30 | Feature freeze. Defects, the opening thirty seconds, three languages complete. The owner tests the one sentence (section "The card of the demo"). The owner reads the title, the lessons and the result lines aloud once, five minutes, and changes what the owner would never say. | The opening explains itself. The result screen shows the name of the game. The third person tells the sentence back. |
-| 20:30–22:00 | 12:30–14:00 | **The last code change is committed by 21:00 on the clock (13:00), two hours before the demo.** A defect found later is written down, and the demo runs without its repair. `/jam-ship`: review, package, captures, the recording of one round, submission sheet, statement of AI use. The lead merges the development preview once its review reads "ready" and its checks pass, which opens the play link. With U1 the owner does the practice upload. | **Uploaded one hour before the demo.** The play link serves this version, and it plays in a clean browser. |
-| 22:00–22:20 | 14:00–14:20 | The booth is set up from `sheets/booth-setup.md`. The large screen shows the title screen with sound, and `round.mp4` plays on it once. The owner does the demo once alone, with a clock, from plugging in to the name of the game, and plays the round with the keys of both players. | Every line of the sheet is ticked. The demo takes two minutes, and two minutes and a quarter with a round of 90 seconds. |
-| 22:20–23:00 | 14:20–15:00 | The mock booth: pair A for 20 minutes, with one booth page. Then one of pair A practises for the second showing. | The booth page is filled in. **Gate 6**, with the two-metre reading that follows the demo. |
-| 23:00–23:30 | 15:00–15:30 | **The demo, shown twice.** Pair B and watchers 1 and 2 arrive for the first showing and have seen nothing of the game. Pair B are the two volunteers. The two watchers and pair A are the audience. Directly after the closing word the owner asks watcher 1 and one of pair B the two questions of the demo page. Watcher 3 arrives at 15:10, waits outside the room, and plays the second showing with the practised player of pair A. Both showings use the same card and the same clock, and after the second one the owner asks watcher 3 the two questions. Then watcher 1 reads the screens from the back of the room. The owner resets the table, pair B plays at the booth, and watcher 2 reads its title screen and its play screen from two metres. | One demo page for each showing is filled in, and one booth page for pair B, marked "has met the game before". **Gate 5**, with the answers of both forms. Gate 6 rests on the round of pair A and on watcher 2's reading. |
+| 18:00–20:30 | 10:00–12:30 | Feature freeze. Defects, the opening thirty seconds, three languages complete. The owner tests the one sentence (section "The card of the demo"). The owner reads the title, the lessons and the result lines aloud once, five minutes, and changes what the owner would never say. `/jam-ship` starts on the frozen commit at 19:15 on the clock (11:15). The lead merges its development preview once the review reads "ready" and the checks pass. | The opening explains itself. The result screen shows the name of the game. The third person tells the sentence back. **The play link of the frozen version plays in a clean browser at 20:30 on the clock (12:30), two and a half hours before the demo.** |
+| 20:30–22:00 | 12:30–14:00 | **The last code change is committed by 21:00 on the clock (13:00), two hours before the demo,** with a new version number. A defect found later is written down, and the demo runs without its repair. `/jam-ship` on that commit: review, package, captures, the recording of one round, submission sheet, statement of AI use, and a new play link. Without a change after 12:30 the frozen version is the last one. With U1 the owner does the practice upload, which takes a quarter of an hour or less. | **Uploaded one hour before the demo.** The newest play link serves the bytes of the package, and it plays in a clean browser. |
+| 22:00–22:20 | 14:00–14:20 | The booth is set up from `sheets/booth-setup.md`. The large screen shows the title screen with sound, and `round.mp4` plays on it once. The owner does the demo once alone, with a clock, from plugging in to the name of the game, and plays the round with the keys of both players. **This demo has one trouble, caused on purpose** ("The trouble"). | Every line of the sheet is ticked. From the opening word to the closing word the demo takes 105 seconds or less with a round of 60 seconds, and the trouble ends within 30 seconds. |
+| 22:20–23:00 | 14:20–15:00 | The mock booth: pair A for 20 minutes, with one booth page. Each of the two writes a card. Then one of pair A practises for the second showing. | The booth page is filled in. **Gate 6**, with the two-metre reading that follows the demo. |
+| 23:00–23:30 | 15:00–15:30 | **The demo, shown twice.** Pair B and watchers 1 and 2 arrive for the first showing and have seen nothing of the game. Watcher 2 answers gate 1 on arrival, then looks at the title screen of the laptop for two seconds, out of sight of pair B and watcher 1 ("Gates 1 to 4"). Pair B are the two volunteers. The two watchers and pair A are the audience. Directly after the closing word pair B and the two watchers each write a card, before anybody talks. Watcher 3 arrives at 15:10, waits outside the room, plays the second showing with the practised player of pair A, and then writes a card. Both showings use the same words and the same clock. Then watcher 1 reads the screens from the back of the room. The owner resets the table, pair B plays at the booth, and watcher 2 reads its title screen and its play screen from two metres. | One demo page for each showing is filled in, and one booth page for pair B, marked "has met the game before". Seven cards are written. **Gate 5** rests on the cards of those who met the game in the demo. Gate 6 rests on the round of pair A and on watcher 2's reading. |
 | 23:30–24:00 | 15:30–16:00 | The owner's results and five lines of lessons, `/jam-keep`, `/checkpoint`. | Results and lessons are in `DESIGN.md`, pushed. |
+
+**The trouble.** The owner writes three slips and draws one before the demo alone: "the picture is gone" (the cable of the large screen comes out), "no sound" (the key M), "a small picture" (the browser leaves full screen). The owner causes it once the title screen shows, starts a second clock, and repairs it by the table of [`sheets/stage-and-bag.md`](sheets/stage-and-bag.md). After 30 seconds `round.mp4` starts. The trouble has its own time on the demo page and stands outside the 105 seconds. When somebody of the house is there, that person draws the slip and causes the trouble unannounced.
+
+**A day later** each visitor who said yes to line Q gets one message, the text of 3 January in [`sheets/people.md`](sheets/people.md) with "the game" in the place of "the first game". The answers go onto the owner's page word for word.
 
 ## The two forms of showing the game
 
@@ -57,14 +94,14 @@ The card has five parts: the call for the players, the one sentence, the name of
 
 **The one sentence is tested on Sunday morning.** The owner says it once to a listener. The listener tells it to a third person, out of the owner's hearing, and the third person tells the owner what the game is about. It passes when who the two players are, and what one does to the other, are still in it. After a "no" the owner changes the words and tries them with two other people. Telephone calls serve as well. The listener and the third person have not met this game, and neither of them is a visitor of the day. `sheets/people.md` names who they are, for another game than that of rehearsal 2 and for the same one.
 
-**Who plays is decided by a number.** On both showings the owner presses "lap" when the round starts and again at the first act of one player against the other. That act is named on the demo page beforehand; it is the answer to Q2 of `sheets/pitch-table-questions.md`.
+**Who plays is decided by a number.** On each showing the owner presses "lap" when the round starts and again at the first act of one player against the other. That act is named on the demo page beforehand; it is the answer to Q2 of `sheets/pitch-table-questions.md`.
 
 | Showing | Who plays | Seconds from the start of the round to the first act |
 |---|---|---|
 | 1 | Pair B: two guests | |
 | 2 | Watcher 3 and one of pair A: one guest and one practised player | |
 
-The owner picks with both numbers and with what the audience did in those seconds. Each number comes from a single round, and the audience of the second showing has seen the game once.
+With one showing, the first round of pair A at the booth gives the number for two newcomers; it stands on their booth page. The owner picks with both numbers and with what the audience did in those seconds. Each number comes from a single round, and the audience of the second showing has seen the game once.
 
 ### Questions to the owner's site
 
@@ -72,7 +109,9 @@ The owner picks with both numbers and with what the audience did in those second
 
 ## Gates 1 to 4
 
-A gate of 1 to 4 that is still open or untested is tested on the same day. The round of a pair serves gate 3. Gate 2 is asked after "What stood out?", and for that pair the card on the table shows the title only. Gate 1 needs a person who has seen neither the game nor the card: watcher 2 answers it on arrival, before the demo. The two-metre reading of the booth page is watcher 2's as well, after the demo. Without watcher 2, gate 1 reads "not tested" and watcher 1 reads the booth from two metres. Gate 4 rests on the owner's own round.
+A gate of 1 to 4 that is still open or untested is tested on the same day. The round of a pair serves gate 3. Gate 2 is asked after the cards, and for that pair the card on the table shows the title only. Gate 1 needs a person who has seen neither the game nor the card: watcher 2 answers it on arrival, before the demo. The two-metre reading of the booth page is watcher 2's as well, after the demo. Without watcher 2, watcher 1 does both, and with three visitors or one that person does them. Gate 4 rests on the owner's own round.
+
+**Two seconds of the title (card G-29).** After gate 1 the same person looks at the title screen on the laptop for two seconds, out of sight of those who play the demo. The owner covers it and asks where the hands of each player go. Both places are written on the demo page. With nobody for gate 1 this line reads "not tested".
 
 **When measures of 2 January are still open** ([`REHEARSAL-2.md`](REHEARSAL-2.md), "What moves to 10 January"), pair A plays the build that keeps the log, made with `npm run build:session` from the commit of the booth. The owner says A3 of the session sheet beside L and presses 0 after the last round of the pair, with a yes from both. The strokes of M7 stand on the booth page of pair A. The gates of that round are recorded with the name of this build, and pair B and the watchers see the build of the upload.
 
@@ -159,7 +198,8 @@ The three options hold under the rule since the jam of 2026. Before choosing, th
 - [ ] The two scripts have run once on the game, and one round has been recorded with its sound.
 - [ ] Two people have agreed to a telephone call on Sunday morning for the test of the one sentence, and two more are in reserve.
 - [ ] The owner has read the submission form on globalgamejam.org, which refuses automated requests, and has corrected the fields of the submission sheet.
-- [ ] Visitors have been invited for the mock booth, with the words "Come and try a new game".
+- [ ] The invitation for both Sundays has been sent by 30 December ([`sheets/people.md`](sheets/people.md)), and the two numbers of V are with the lead on the evening of 6 January.
+- [ ] The large screen is there on 10 January, and on 17 January as well when the visitors' part moves.
 
 ## Measured
 
@@ -167,7 +207,10 @@ The three options hold under the rule since the jam of 2026. Before choosing, th
 |---|---|
 | Freeze to a complete package, and package to a play link that plays | "Iteration speed" in `DESIGN.md` |
 | The demo, from plugging in to the name of the game | The demo page of `sheets/gates-5-and-6.md` |
-| Start of the round to the first act of one player against the other, for both showings | The same page |
+| Start of the round to the first act of one player against the other, for each showing | The same page |
+| The trouble caused on purpose, from its start to its end | The same page, for the demo alone |
+| The practice upload, from the open form to the uploaded build | "Iteration speed" in `DESIGN.md` |
+| The seven cards and the answers a day later | "Human sessions" in `DESIGN.md`, by labels |
 | Booth set-up, from the bare table to a round played by the owner | "Iteration speed" in `DESIGN.md` |
 | The reset of the table, from the first touch to the title screen ready for pair B | The booth page of pair B, beside its date |
 | Gates 5 and 6 | "Gates" in `DESIGN.md`, in the owner's own hand |
