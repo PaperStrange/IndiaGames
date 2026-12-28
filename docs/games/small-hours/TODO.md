@@ -1,5 +1,9 @@
 # Small Hours — unchanged-baseline pilot
 
+## The text for the opening picture · December 28
+
+**SH-46: proposed.** In development 0.4.0 the picture of the opening screen shows a lit amber screen with two puppets on rods and a visitor. The text that a screen reader speaks for it, `hero.art` in `messages.js`, names a table under an evening window with two cups and a keepsake card, in all three languages. The next version of the game takes a text that names the picture; its Japanese and Chinese are drafts until a fluent person reads them. Evidence class: source code read by an agent.
+
 ## Polish sprint · December 20
 
 **SH-32 to SH-45: done in development 0.4.0.** The fourteen cards the owner kept on 20 December 2026 from the [polish sprint](../../polish-sprint-2026-12-16/CARDS.md) are on `memorable-moments-game` and in the export `development/small-hours/0.4.0/`. Evidence class: automated demo QA in Chromium on emulated sizes; no person played, listened or looked. What each card leaves for a person stays open: the owner's ear on the sounds (the listening list is `memorable-moments-game/play/sounds.js`), the owner's eye on the Shadow Screen look and the motion, a fluent reader for the new ja and zh-Hans lines, a person with a screen reader, and a physical phone. [Handover](../../handover/small-hours.md).

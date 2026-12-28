@@ -1522,6 +1522,26 @@
       "completion_note": "Automated demo QA in Chromium measures the A-4 floors, in development 0.4.0. The owner's eye judges the look."
     },
     {
+      "id": "SH-46",
+      "lane": "memorable",
+      "perspective": "Words",
+      "priority": "P2",
+      "status": "proposed",
+      "owner_role": "writer-localizer",
+      "title": "Describe the opening picture as it is drawn",
+      "deliverable": "In the next version, the text that a screen reader speaks for the picture of the opening screen names what the look Shadow Screen draws.",
+      "acceptance_criteria": [
+        "The entry hero.art in memorable-moments-game/play/messages.js names, in en, ja and zh-Hans, the lit amber screen, the two puppets on rods and the visitor that art() in views.js draws.",
+        "The game's unit tests and browser suites pass on the source commit of the version.",
+        "The published versions keep every byte: the change comes with a new version number."
+      ],
+      "depends_on": [],
+      "source_plan": "docs/games/small-hours/TODO.md",
+      "human_participants_required": false,
+      "completion_evidence": [],
+      "focus": "Next version of the game"
+    },
+    {
       "id": "KF-01",
       "perspective": "Game design",
       "priority": "P0",
