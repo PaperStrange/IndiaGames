@@ -17,7 +17,8 @@ git -C "$checkout" merge -q --ff-only "origin/$branch"
 
 mkdir -p "$checkout/$folder"
 for source in "$@"; do
-  cp "$source"/*.md "$checkout/$folder/"
+  # 记录既有 .md 也有 .txt（workflow 的原始结果），两种都要进入分支
+  cp "$source"/*.md "$source"/*.txt "$checkout/$folder/"
 done
 
 git -C "$checkout" add "$folder"

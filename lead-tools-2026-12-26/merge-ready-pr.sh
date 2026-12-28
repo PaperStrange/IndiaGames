@@ -1,7 +1,7 @@
 set -eu
 # 用法：merge-ready-pr.sh <pull request number>
 # 按 owner 2026-12-21 的指示（"... ensure there is no open pr left."）merge 一个已经 review 为 ready 的 pull request：
-# 要求 conversation 里有针对当前 head 的 "ready" verdict、release-gate 通过、没有 review comment；然后 merge、读回 Pages、记录结果
+# 要求 conversation 里有针对当前 head 的 "ready" verdict、release-gate 通过、自动 reviewer 已经结束、没有 review comment；然后 merge、读回 Pages、记录结果
 
 number="$1"
 # 第二个参数是 merge method（merge 或 squash）；squash 时第三个参数是 commit 的 subject
@@ -45,6 +45,9 @@ if [ "$conclusion" != "success" ]; then
   echo "release-gate conclusion: ${conclusion:-none}: not merged"
   exit 1
 fi
+
+# 自动 reviewer 还在 review 时等它结束；它的 finding 以 review comment 的形式出现，由下面一步拦住
+bash /home/user/IndiaGames/.scratch/wait-automatic-review.sh "$number"
 
 review_comments=$(gh api "$repository/pulls/$number/comments" --jq 'length')
 if [ "$review_comments" != "0" ]; then
