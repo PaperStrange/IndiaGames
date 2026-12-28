@@ -12,7 +12,7 @@ Read `AGENTS.md` first. It holds the owner's mandatory rules for language, code 
 
 - `<game-folder>/WAVES.md`: the clock, the usage readings, the owner's requests and the work on tools with their times, the wave cards, the night list and the cut proposals.
 
-The lead writes three things there: the "Result" line when a wave ends, the time of the reset and the next item when a night pauses, and the morning record when the usage reading allows no launch.
+The lead writes three things there: the "Result" line when a wave ends, the hour of the reset and the next item when a night pauses, and the morning record when the usage reading allows no launch.
 
 The scope tiers in `DESIGN.md` belong to `game-designer`. Game files belong to their owners. You read them and you plan from them.
 
