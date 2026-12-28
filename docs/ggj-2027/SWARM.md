@@ -129,7 +129,7 @@ The swarm runs in the Claude Code session that works on this repository. The mai
 
 ## Sessions, pages and levels
 
-Between two jam days the project runs in several sessions. These rules hold since 28 December 2026.
+Between two jam days the project runs in several sessions. These rules hold since 28 December 2026. The cards T-22 to T-26 in [`team-craft.md`](../knowledge/team-craft.md) give the owner's words, the sources with their limits, and what is the team's own choice. Rules 9 and 11 are the team's own, without a source.
 
 1. **One lead and three standing sessions.** The lead has the one chat in which the owner reads and answers. Three sessions stand beside it: routines and plan, starter and looks, plans and sheets of the rehearsals. Each owns its files, and "Who owns what" in the [plan of 22 December](../jam-readiness-2026-12-22/PLAN.md) names them. A fourth session stands only while a separate product has a package.
 2. **Everything else is a run session.** One run has one session: a practice day, a drill, a rehearsal. Its brief says when it ends. The lead archives it on the day its report is processed, once its branch holds every commit.
