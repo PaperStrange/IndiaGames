@@ -1801,7 +1801,8 @@
       "pr": 17,
       "url": "https://github.com/PaperStrange/IndiaGames/pull/17",
       "head": "f2a90c242350ea1a3d9d9ffdd9cccf9d777a286c",
-      "status": "draft_human_review_required",
+      "status": "closed_without_merge",
+      "closed_at": "2026-12-21T07:58:01Z",
       "authored_tests_passed": 64,
       "independent_targeted_reruns_passed": 11,
       "independent_review": "https://github.com/PaperStrange/IndiaGames/blob/f2a90c242350ea1a3d9d9ffdd9cccf9d777a286c/docs/governance/locale-device-evidence-2026-11-06/NOTEBOOK-INDEPENDENT-REVIEW.md",
@@ -1820,7 +1821,7 @@
         "adopted": false
       }
     },
-    "status_check_scope": "December 2 PR34 review and redesign work. Main branch API returned protected:false; draft PR17 remains open and unadopted. No human qualification claim.",
+    "status_check_scope": "December 2 PR34 review and redesign work. Main branch API returned protected:false. PR17 was closed without a merge on December 21, and its policy draft is unadopted. No human qualification claim.",
     "main_protection_check": {
       "date_utc": "2026-12-02",
       "protected": false,
