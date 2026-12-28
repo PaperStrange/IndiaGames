@@ -1,0 +1,330 @@
+=== read:guidance-of-the-model-maker ===
+{
+ "sources": [
+  {
+   "title": "How we built our multi-agent research system",
+   "address": "https://www.anthropic.com/engineering/multi-agent-research-system",
+   "read_in_full": true,
+   "note": "Published Jun 13, 2025. Describes a research product, and says most coding tasks have fewer truly parallelizable tasks than research. Figures: a lead with subagents beat a single agent by 90.2% on the authors' internal research evaluation; token usage alone explained 80% of the variance on BrowseComp. The page gives no failure rate and no rule on closing sessions. It also reports early failures: 50 subagents for simple queries and agents 'distracting each other with excessive updates'.",
+   "findings": [
+    {
+     "rule": "Cost: agents use about 4 times and multi-agent systems about 15 times the tokens of a chat.",
+     "words": "agents typically use about 4× more tokens than chat interactions, and multi-agent systems use about 15× more tokens than chats"
+    },
+    {
+     "rule": "How many: the number of agents follows the task: 1 agent with 3-10 tool calls for simple fact-finding, 2-4 subagents with 10-15 calls each for comparisons, more than 10 for complex research.",
+     "words": "Simple fact-finding requires just 1 agent with 3-10 tool calls, direct comparisons might need 2-4 subagents with 10-15 calls each"
+    },
+    {
+     "rule": "What an agent is given at the start: an objective, an output format, guidance on tools and sources, and task boundaries.",
+     "words": "Each subagent needs an objective, an output format, guidance on the tools and sources to use, and clear task boundaries."
+    },
+    {
+     "rule": "What goes wrong: without detailed task descriptions, agents repeat each other's work or leave gaps; in one example 2 subagents duplicated work.",
+     "words": "Without detailed task descriptions, agents duplicate work, leave gaps, or fail to find necessary information."
+    },
+    {
+     "rule": "State beyond the context: agents summarize each completed phase and store the essentials in external memory before the next task.",
+     "words": "agents summarize completed work phases and store essential information in external memory before proceeding to new tasks"
+    },
+    {
+     "rule": "Handover: near the context limit, an agent can start fresh subagents with clean contexts and keep continuity through handoffs.",
+     "words": "When context limits approach, agents can spawn fresh subagents with clean contexts while maintaining continuity through careful handoffs."
+    },
+    {
+     "rule": "Reporting: subagents store their work in external systems and pass the coordinator only light references, which reduces information loss and token overhead.",
+     "words": "Subagents call tools to store their work in external systems, then pass lightweight references back to the coordinator."
+    },
+    {
+     "rule": "Where it does not fit: work in which all agents share one context or depend on each other in many ways.",
+     "words": "domains that require all agents to share the same context or involve many dependencies between agents are not a good fit"
+    }
+   ]
+  },
+  {
+   "title": "Effective context engineering for AI agents",
+   "address": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+   "read_in_full": true,
+   "note": "Published Sep 29, 2025. The page gives no number of agents to run at once, no rule on file ownership, no rule on closing sessions and no cost in money.",
+   "findings": [
+    {
+     "rule": "What goes wrong: recall of information becomes less accurate as the context window fills, across all models.",
+     "words": "as the number of tokens in the context window increases, the model’s ability to accurately recall information from that context decreases"
+    },
+    {
+     "rule": "What an agent is given: the smallest set of high-signal tokens that makes the wanted outcome likely; the page adds that minimal does not necessarily mean short.",
+     "words": "find the smallest set of high-signal tokens that maximize the likelihood of your desired outcome"
+    },
+    {
+     "rule": "Loading: agents hold light identifiers such as file paths, stored queries and links, and load the data when they need it.",
+     "words": "maintain lightweight identifiers (file paths, stored queries, web links, etc.) and use these references to dynamically load data into context at runtime"
+    },
+    {
+     "rule": "State beyond the context: the agent regularly writes notes outside the context window and reads them back later, for example a NOTES.md file.",
+     "words": "the agent regularly writes notes persisted to memory outside of the context window"
+    },
+    {
+     "rule": "Compaction: a conversation near its limit is summarized and continued in a new context window; Claude Code keeps the summary plus the five most recently accessed files.",
+     "words": "taking a conversation nearing the context window limit, summarizing its contents, and reinitiating a new context window with the summary"
+    },
+    {
+     "rule": "Risk of compaction: summarizing too aggressively can lose context whose importance shows only later.",
+     "words": "overly aggressive compaction can result in the loss of subtle but critical context whose importance only becomes apparent later"
+    },
+    {
+     "rule": "Reporting: a subagent may use tens of thousands of tokens and returns a condensed summary, often 1,000-2,000 tokens.",
+     "words": "returns only a condensed, distilled summary of its work (often 1,000-2,000 tokens)"
+    },
+    {
+     "rule": "Choice of method: compaction suits long back-and-forth, note-taking suits iterative development with milestones, and multi-agent setups suit parallel research and analysis.",
+     "words": "Note-taking excels for iterative development with clear milestones"
+    }
+   ]
+  },
+  {
+   "title": "Orchestrate teams of Claude Code sessions (Claude Code documentation, agent teams)",
+   "address": "https://code.claude.com/docs/en/agent-teams",
+   "read_in_full": true,
+   "note": "Read as the site's Markdown edition of the page (same address with .md). The feature is experimental and disabled by default, and spawning teammates requires an interactive session. The page describes teammates spawned by one lead; for separate sessions the user runs, it points to another page, cross-session messaging, which was not read. No failure rate is given. Also stated: any teammate can message any other by name; a message from another agent cannot answer a permission prompt for the user; one team per session; teammates cannot spawn teammates; the lead is fixed; 'Task status can lag'.",
+   "findings": [
+    {
+     "rule": "How many: start with 3-5 teammates; the page adds that three focused teammates often outperform five scattered ones, and suggests 5-6 tasks per teammate.",
+     "words": "Start with 3-5 teammates for most workflows. This balances parallel work with manageable coordination."
+    },
+    {
+     "rule": "File ownership: each teammate owns a different set of files, because two editing the same file causes overwrites.",
+     "words": "Two teammates editing the same file leads to overwrites. Break the work so each teammate owns a different set of files."
+    },
+    {
+     "rule": "What a teammate is given: it loads CLAUDE.md, MCP servers and skills plus the lead's spawn prompt, and nothing of the lead's conversation, so task details go into the prompt.",
+     "words": "A teammate also receives the spawn prompt from the lead. The lead's conversation history does not carry over."
+    },
+    {
+     "rule": "Cost: token use grows linearly with the number of teammates, and a single session is more cost-effective for routine tasks.",
+     "words": "Token costs scale linearly: each teammate has its own context window and consumes tokens independently."
+    },
+    {
+     "rule": "When to use a single session or subagents: sequential tasks, edits to the same file, or work with many dependencies.",
+     "words": "For sequential tasks, same-file edits, or work with many dependencies, a single session or subagents are more effective."
+    },
+    {
+     "rule": "Reporting: a teammate that finishes and stops notifies the lead automatically, with its final answer included.",
+     "words": "when a teammate finishes and stops, it automatically notifies the lead and includes its final answer in the notification"
+    },
+    {
+     "rule": "Closing: the lead sends the shutdown request, and the teammate approves it or rejects it with an explanation.",
+     "words": "The lead sends a shutdown request. The teammate can approve, exiting gracefully, or reject with an explanation."
+    },
+    {
+     "rule": "Supervision: a team left unattended for too long is more likely to waste effort, so progress is checked and redirected.",
+     "words": "Letting a team run unattended for too long increases the risk of wasted effort."
+    }
+   ]
+  },
+  {
+   "title": "Create custom subagents (Claude Code documentation, subagents)",
+   "address": "https://code.claude.com/docs/en/sub-agents",
+   "read_in_full": true,
+   "note": "Read as the site's Markdown edition of the page (same address with .md), in four parts. The page covers helpers inside one session; for many independent sessions it points to its background agents page, which was not read. Other numbers: default limit of 64 concurrent subagents on a machine with more than 4 GB of memory and 32 otherwise (from v2.1.349); nesting up to three layers by default; transcripts deleted after 30 days by default. The page gives no failure rate and no rule on who owns which file; for isolation it offers a separate git worktree per subagent.",
+   "findings": [
+    {
+     "rule": "When to use one: for a side task whose output would flood the main conversation; only the summary returns.",
+     "words": "the subagent does that work in its own context and returns only the summary"
+    },
+    {
+     "rule": "When to use separate sessions: work that must keep running in parallel or exceeds one context window.",
+     "words": "For work that needs to keep running in parallel or won't fit in one context window, run it in separate sessions"
+    },
+    {
+     "rule": "What it is given: a fresh context without the conversation history, invoked skills or files already read; it works from a delegation message. A fork is the exception and inherits the conversation.",
+     "words": "Claude composes a delegation message that summarizes the task, and the subagent works from there."
+    },
+    {
+     "rule": "Cost of reports: many subagents returning detailed results fill the main conversation, and each spends tokens of its own.",
+     "words": "Running many subagents that each return detailed results can consume significant context, and each subagent spends tokens of its own while it runs."
+    },
+    {
+     "rule": "Continuing work: a new invocation creates a new instance, while a resumed subagent keeps its full conversation history.",
+     "words": "Each subagent invocation creates a new instance rather than continuing an earlier one. To continue an existing subagent's work, ask Claude to resume it."
+    },
+    {
+     "rule": "State beyond the context: the memory field gives a subagent a directory that lasts across conversations; the first 200 lines or 25KB of its MEMORY.md are loaded, and project scope is the recommended default.",
+     "words": "The `memory` field gives the subagent a persistent directory that survives across conversations."
+    },
+    {
+     "rule": "Scope of a role: each subagent has one specific task, with only the tools it needs.",
+     "words": "Design focused subagents: each subagent should excel at one specific task"
+    },
+    {
+     "rule": "Clearing the list: the row of a subagent that finishes successfully is removed at once; a failed or stopped one stays for 30 seconds.",
+     "words": "When a subagent finishes successfully, Claude Code removes its row immediately."
+    }
+   ]
+  }
+ ]
+}
+=== read:other-teams-and-failures ===
+{
+ "sources": [
+  {
+   "title": "Why Do Multi-Agent LLM Systems Fail? (arXiv 2503.13657v3, 26 October 2025)",
+   "address": "https://arxiv.org/html/2503.13657",
+   "read_in_full": true,
+   "note": "Read from the title to the last appendix (A to N) as text; the abstract page was also fetched. Pictures were not viewed, so the category totals printed in Figure 1 were not read. Added up by this reader from the mode shares in Section 4: system design issues 44.2%, inter-agent misalignment 32.35%, task verification 23.5% (together about 100%). The page gives no recommended number of agents, no rule on file ownership and no running cost of such teams; its only costs are for its own annotation of traces (Table 9: 0.37 to 4.14 per trace by framework, no currency sign in the table). The body reports +15.6% for the added check; Table 5 shows this as 25.0 to 40.6 on ProgramDev-v0, on 32 tasks.",
+   "findings": [
+    {
+     "rule": "Failure rate: the seven open-source systems studied failed on 41% to 86.7% of their tasks, on different benchmarks that the paper says are not directly comparable; the dataset holds 1642 annotated runs.",
+     "words": "\"Our empirical analysis reveals 41% to 86.7% failure rate on 7 state-of-the-art (SOTA) open-source MAS\""
+    },
+    {
+     "rule": "Group 1, System Design Issues, five modes: FM-1.1 Disobey task specification 11.8%; FM-1.2 Disobey role specification 1.5%; FM-1.3 Step repetition 15.7% (the largest of all 14); FM-1.4 Loss of conversation history 2.80%; FM-1.5 Unaware of termination conditions 12.4%.",
+     "words": "\"Failures in FC1 occur during execution but often reflect flaws in pre-execution design choices regarding system architecture, prompt instructions, or state management.\""
+    },
+    {
+     "rule": "Group 2, Inter-Agent Misalignment, six modes: FM-2.1 Conversation reset 2.20%; FM-2.2 Fail to ask for clarification 6.80%; FM-2.3 Task derailment 7.40%; FM-2.4 Information withholding 0.85%; FM-2.5 Ignored other agent's input 1.90%; FM-2.6 Reasoning-action mismatch 13.2%.",
+     "words": "\"the collapse of 'theory of mind' [48], where agents fail to accurately model other agents' informational needs\""
+    },
+    {
+     "rule": "Group 3, Task Verification, three modes: FM-3.1 Premature termination 6.20%; FM-3.2 No or incomplete verification 8.20%; FM-3.3 Incorrect verification 9.10%. Checks are needed at several levels, for low-level correctness and for the high-level goal.",
+     "words": "\"many existing verifiers perform only superficial checks, despite being prompted to perform thorough verification\""
+    },
+    {
+     "rule": "When a run ends and who closes it: in the ChatDev trial only superior agents could finalize a conversation, and in a second trial the process ended only when the CTO agent confirmed all reviews, with a maximum number of rounds. Task success rose from 25.0% to 34.4% with better role prompts and to 40.6% with the new structure.",
+     "words": "\"The process now terminates only when the CTO agent confirms that all reviews are properly satisfied, with a maximum iteration cutoff to prevent infinite loops.\""
+    },
+    {
+     "rule": "Two failures appear almost only in failed runs: not knowing when to stop (FM-1.5) and withholding information (FM-2.4); verification failures also appear in successful runs.",
+     "words": "\"appear almost exclusively in failed runs, suggesting they are critical bugs that are highly likely to derail the task\""
+    },
+    {
+     "rule": "What an agent is given and how agents talk: roles and instructions should be clearly specified, agents should be simple and well-defined, and a standardized message form is a complementary strategy because free text leads to ambiguity.",
+     "words": "\"A modular approach with simple, well-defined agents, rather than complex, multitasked ones, enhances performance and simplifies debugging\""
+    },
+    {
+     "rule": "The structure of the team matters beside the model: with the same model, changes to workflow and prompts gave at most 15.6% improvement, and the authors state that completion rates still remain low.",
+     "words": "\"many MAS failures arise from the challenges in organizational design and agent coordination rather than the limitations of individual agents\""
+    }
+   ]
+  },
+  {
+   "title": "Don't Build Multi-Agents (Cognition, 12 June 2025)",
+   "address": "https://cognition.com/blog/dont-build-multi-agents",
+   "read_in_full": true,
+   "note": "The given address on cognition.ai redirects to cognition.com; the whole article was read there. Diagrams were not viewed. The article is an argument from the author's experience and gives no measurements, no costs, no number of agents and no rule on closing sessions. Its statements on agents in general and on Claude Code are dated 2025 (June 2025 for Claude Code).",
+   "findings": [
+    {
+     "rule": "Principle 1: an agent that receives work should receive the full trace of the earlier work; a copy of the task text alone is insufficient.",
+     "words": "\"Share context, and share full agent traces, not just individual messages\""
+    },
+    {
+     "rule": "Principle 2: every action holds unspoken decisions, and agents that cannot see each other's work make decisions that conflict.",
+     "words": "\"Actions carry implicit decisions, and conflicting decisions carry bad results\""
+    },
+    {
+     "rule": "How many at once: the simplest way to keep both principles is one agent that works in a single line, with continuous context.",
+     "words": "\"The simplest way to follow the principles is to just use a single-threaded linear agent\""
+    },
+    {
+     "rule": "State beyond the context window: for truly long tasks, a separate model compresses the history into key details, events and decisions; the author calls this hard to get right and says a limit is still reached eventually.",
+     "words": "\"whose key purpose is to compress a history of actions & conversation into key details, events, and decisions\""
+    },
+    {
+     "rule": "What a subagent is for: in the example of Claude Code (June 2025), the subagent answers a well-defined question, writes no code and does not work in parallel with the main agent.",
+     "words": "\"the subtask agent is usually only tasked with answering a question, not writing any code\""
+    },
+    {
+     "rule": "Benefit of such a subagent: its investigation stays out of the main agent's history, so the main agent can work longer.",
+     "words": "\"all the subagent's investigative work does not need to remain in the history of the main agent, allowing for longer traces\""
+    },
+    {
+     "rule": "Agents talking among themselves to settle differences: the author says that in 2025 this gives fragile systems, because decisions are too dispersed and context is shared too little.",
+     "words": "\"in 2025, running multiple agents in collaboration only results in fragile systems\""
+    },
+    {
+     "rule": "The decision on a change and the change itself are now more often made by one model in one step, because handing over a described edit led to misread instructions.",
+     "words": "\"Today, the edit decision-making and applying are more often done by a single model in one action.\""
+    }
+   ]
+  },
+  {
+   "title": "MetaGPT: Meta Programming for a Multi-Agent Collaborative Framework (arXiv 2308.00352v7, 1 November 2024)",
+   "address": "https://arxiv.org/html/2308.00352",
+   "read_in_full": true,
+   "note": "Read from the title to the end of the appendices as text; the abstract page was also fetched. Pictures were not viewed. The page disagrees with itself on running time: the text gives 503 seconds for MetaGPT, while Table 1 gives 541 seconds with executable feedback and 503 without. Two results are small samples: the comparison of roles uses two tasks, and the main comparison on SoftwareDev uses seven tasks. The page gives no rule on ending a session. It names as a limitation that users find it a challenge to interrupt a running agent or to set its starting point (checkpoint).",
+   "findings": [
+    {
+     "rule": "How work is handed over: agents pass on documents and diagrams in a set format for each role. The chain is Product Manager (requirements document), Architect (file lists, data structures, interface definitions, sequence flow diagram), Project Manager (task list), Engineer (code), QA Engineer (tests).",
+     "words": "\"agents in MetaGPT communicate through documents and diagrams (structured outputs) rather than dialogue\""
+    },
+    {
+     "rule": "What the agents share: one message pool that holds the structured messages of all agents, where any agent reads what it needs without asking another agent and waiting.",
+     "words": "\"Any agent can directly retrieve required information from the shared pool, eliminating the need to inquire about other agents and await their responses.\""
+    },
+    {
+     "rule": "Who receives what: each agent subscribes to the messages that its role needs, because giving everything to everyone overloads it.",
+     "words": "\"Sharing all information with every agent can lead to information overload.\""
+    },
+    {
+     "rule": "When an agent starts: it acts only once every document it depends on has arrived, and the agents work in sequence.",
+     "words": "\"an agent activates its action only after receiving all its prerequisite dependencies\""
+    },
+    {
+     "rule": "What an agent is given at the start: a name, a profile, a goal and constraints for its role, together with specific context and skills. Each code file is treated as a separate task assigned to Engineers.",
+     "words": "\"we specify the agent's profile, which includes their name, profile, goal, and constraints for each role\""
+    },
+    {
+     "rule": "Checking by execution with a limit: the Engineer writes and runs unit tests and repairs the code for at most 3 retries. This added 4.2% and 5.4% on two benchmarks and lowered human corrections from 2.25 to 0.83.",
+     "words": "\"This iterative testing process continues until the test is passed or a maximum of 3 retries is reached.\""
+    },
+    {
+     "rule": "Cost and number of roles: going from 1 to 4 agents raised the expense from $0.915 to $1.385, lowered human revisions from 10 to 2.5 and raised executability from 1.0 to 4.0 (scale 1 to 4). Tokens were 31,255 against 19,292 for ChatDev, and 124.3 against 248.9 per line of code.",
+     "words": "\"While more roles slightly increase the expenses, the overall performance improves noticeably\""
+    },
+    {
+     "rule": "State across projects (an outlook in the appendix, described as an initial implementation): each agent summarizes the feedback of earlier projects into long-term memory and updates its own constraint prompt before the next project.",
+     "words": "\"The summarized information is stored in long-term memory such that it can be inherited by future constraint prompt updates.\""
+    }
+   ]
+  },
+  {
+   "title": "Building effective agents (Anthropic, 19 December 2024)",
+   "address": "https://www.anthropic.com/engineering/building-effective-agents",
+   "read_in_full": true,
+   "note": "Whole article read, with both appendices; diagrams were not viewed. The page now opens with a note that much of the tooling it describes has changed since December 2024 and points to newer pages, which were not read. It gives no number of agents, no cost figures, no failure rates, and no rule on file ownership or on closing sessions.",
+   "findings": [
+    {
+     "rule": "Start with the simplest solution and add complexity only when it demonstrably improves results.",
+     "words": "\"we recommend finding the simplest solution possible, and only increasing complexity when needed\""
+    },
+    {
+     "rule": "Cost: agent systems take more time and money in exchange for better results, and autonomy brings higher costs and errors that build on each other. No figures are given.",
+     "words": "\"The autonomous nature of agents means higher costs, and the potential for compounding errors.\""
+    },
+    {
+     "rule": "Lead and workers: one central model breaks the task down, delegates the parts and joins the results; this suits complex tasks whose parts cannot be predicted, such as changes to many files.",
+     "words": "\"a central LLM dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results\""
+    },
+    {
+     "rule": "When to work in parallel: when the parts are independent and speed matters, or when several views or attempts are needed for confidence.",
+     "words": "\"Parallelization is effective when the divided subtasks can be parallelized for speed, or when multiple perspectives or attempts are needed\""
+    },
+    {
+     "rule": "When an agent ends: at completion of the task, or at a set stopping condition such as a maximum number of rounds.",
+     "words": "\"it's also common to include stopping conditions (such as a maximum number of iterations) to maintain control\""
+    },
+    {
+     "rule": "Reporting to the human: an agent may pause at checkpoints or when something blocks it.",
+     "words": "\"Agents can then pause for human feedback at checkpoints or when encountering blockers.\""
+    },
+    {
+     "rule": "Progress is judged from the environment at each step, such as tool results or code execution.",
+     "words": "\"it's crucial for the agents to gain \"ground truth\" from the environment at each step\""
+    },
+    {
+     "rule": "Automated tests check that code works, and a human review remains necessary for the wider requirements.",
+     "words": "\"human review remains crucial for ensuring solutions align with broader system requirements\""
+    }
+   ]
+  }
+ ]
+}

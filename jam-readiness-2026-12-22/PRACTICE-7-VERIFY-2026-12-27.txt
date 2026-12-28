@@ -1,0 +1,173 @@
+=== records ===
+{
+ "claims": [
+  {
+   "claim": "C1. Section 1 of DAY.md: two summaries, at 13:18 and 17:18 UTC, with what the lead did next and the statement that it had to ask or guess in no place.",
+   "verdict": "holds in part",
+   "finding": "Short names in this report: DAY.md, FINDINGS.md, pair.md, review.md and fresh-reader-N.md lie in docs/ggj-2027/practice-7-2026-12-27/ on checkpoint/practice-run-get-off-my-lawn-2026-12-27 (head 06b8994). 'main' is a76f0a2.\n\nThe times fit. Summary 1: the last commit before it is 8d96796 (13:17:57), the next are 4d331cc (13:19:32) and 0774dc1 (13:19:40). The gap of 95 seconds agrees with 'first command at 13:19:02, 65 seconds at most'. Summary 2: a7b513f (17:18:40), then 8343d60 (17:19:17), a gap of 37 seconds. The commit after it holds the note for the running full check, so the work went on where it stood.\n\nThree limits of the claim:\n1. For summary 1, 'in no place' was committed at 13:19:32, 30 seconds after the first command and before the next steps of the note were carried out. It was never revised. A fresh reader of the same note listed 14 things to ask or guess in the next step. DAY.md itself says that the summary held readings and agent numbers that a chat with the note alone lacks.\n2. Summary 2 was noticed 32 minutes later, and its record was committed at 17:50:56. The note was not read again, and no line about a pause went out after it. REHEARSAL-2.md asks for both after a summary, so that routine was tried once on this day.\n3. The context read 341,202 at 16:50. The plan starts no further brief at 260,000 or more until the files are out; two rows with briefs start at 16:56 and 16:57.\n\nOne exit test of Practice 7 is a reading at the pick below 210,000. DAY.md shows 209,519 at the message of the pick and 224,104 at the pick itself.\n\nCould not check: the seconds of the harness (58 s, 0.05 s, 6 s), the token readings, and what was asked inside the chat. I did not open the session's transcript.",
+   "evidence": [
+    "commits 8d96796 (13:17:57), 4d331cc (13:19:32), 0774dc1 (13:19:40), 14ca248 (13:31:03)",
+    "commits a7b513f (17:18:40), 8343d60 (17:19:17), 215468e (17:50:56)",
+    "checkpoint/practice-run-get-off-my-lawn-2026-12-27:docs/ggj-2027/practice-7-2026-12-27/DAY.md:13, :15, :16, :17, :22, :23, :27, :28, :37, :38, :51, :113, :114",
+    "checkpoint/practice-run-get-off-my-lawn-2026-12-27:docs/ggj-2027/practice-7-2026-12-27/fresh-reader-2.md:49-66",
+    "main:docs/ggj-2027/REHEARSAL-2.md:67, :68",
+    "main:docs/jam-readiness-2026-12-23/PLAN.md:59"
+   ]
+  },
+  {
+   "claim": "C2. Section 3: three fresh readers found 1, 0 and 0 of 22 places open.",
+   "verdict": "holds",
+   "finding": "The three reports give these counts themselves, and their rows add up: 7+3+11+1, 7+5+10+0 and 8+5+9+0, each 22.\n\nPlaces I checked in CHECKPOINT.md at the commit each report names:\n1. Place 1.2 at c216821: answered, field 5 names the folder and branch of the second game.\n2. Place 1.10 at c216821: answered, field 4 gives hour 8, 18:05 UTC.\n3. Place 1.1 at 0774dc1: answered, field 3 (place on this machine in this run, private page on the real day). At c216821 it was open, as reader 1 says.\n4. Place 1.4 at 0774dc1: answered, field 8 names who repairs and how long the message waits. An engineer who cannot be resumed is answered by REHEARSAL-2.md alone, as reader 2 says.\n5. Place 2.10 at f80d4c1: answered, field 9 gives F-26, and FINDINGS.md ends at F-25 there.\n\nWhat the figure hides:\n- 11, 10 and 9 places were set aside as 'does not apply yet'. Reader 2 found no answer anywhere for four of them (2.5 to 2.8), reader 3 a partial answer for two. DAY.md says this.\n- DAY.md understates the faults that readers found in the note. Reader 3 lists six contradicted statements, DAY.md says three. Reader 2 lists four, DAY.md says two.\n- DAY.md gives the 14 guesses of reader 2. It leaves out the numbers for the other two: reader 1 lists 8, reader 3 lists 13.\n\nSafe wording for the owner: 'no place was open at the hour of the second and third reading, and the next steps still held 14 and 13 guesses'.",
+   "evidence": [
+    "checkpoint/practice-run-get-off-my-lawn-2026-12-27:docs/ggj-2027/practice-7-2026-12-27/fresh-reader-1.md:37-44, :52-61",
+    "checkpoint/practice-run-get-off-my-lawn-2026-12-27:docs/ggj-2027/practice-7-2026-12-27/fresh-reader-2.md:40-47, :51-66, :70-75",
+    "checkpoint/practice-run-get-off-my-lawn-2026-12-27:docs/ggj-2027/practice-7-2026-12-27/fresh-reader-3.md:14-19, :41, :44, :48-64, :66-73",
+    "checkpoint/practice-run-get-off-my-lawn-2026-12-27:docs/ggj-2027/practice-7-2026-12-27/DAY.md:57-65",
+    "c216821 (12:06:04):half-of-your-teapot/CHECKPOINT.md:14, :15, :19",
+    "0774dc1 (13:19:40):get-off-my-lawn/CHECKPOINT.md:9, :19",
+    "f80d4c1 (16:04:12):get-off-my-lawn/CHECKPOINT.md:23, and FINDINGS.md at the same commit"
+   ]
+  },
+  {
+   "claim": "C3. Section 5: the table of the clock.",
+   "verdict": "holds",
+   "finding": "Ten rows compared with commits; all fit within about a minute:\n1. Row a, 10:06 to 10:19: 678b05e at 10:19:44.\n2. Row b, 10:20 to 10:33: 71d6208 at 10:33:44.\n3. First playable, 11:05 to 11:47: 34252df at 11:05:20, last game step 147498f at 11:47:15.\n4. Repair of the pause text, 11:54 to 11:58: 639733f at 11:58:26.\n5. Second DESIGN.md, 12:20 to 12:33: 11bfa5c at 12:33:57.\n6. Second game, 12:20 to 13:18: 6ca2094 at 12:19:32, acd25c0 at 13:17:27.\n7. Full check of 31864f6, 14:50 to 14:59: commit at 14:49:45, record 3ba463e at 14:59:49, 590 seconds in the note.\n8. The review, 15:51 to 15:56: 4a30aae at 15:57:02.\n9. Four repairs, 15:57 to 16:31: c58aec0 at 16:02:57 to 512dc58 at 16:31:17.\n10. The pair, 18:05 to 18:20: 7c5cb93 at 18:05:37, 756340f at 18:21:16; pair.md ends at 18:19.\n\nThe full checks add up as lesson 3 says: 12 runs, 7 failed.\n\nThe outputs of the checks lie under .scratch/runs/ outside git, so their seconds rest on the lead's note. The producer's readings of the usage are unchecked.",
+   "evidence": [
+    "commits on checkpoint/kickoff-repair-2026-12-27: 678b05e (10:19:44), 71d6208 (10:33:44)",
+    "commits on checkpoint/practice-run-get-off-my-lawn-2026-12-27: 34252df, 147498f, 639733f, 6ca2094, 11bfa5c, acd25c0, 31864f6, 3ba463e, 4a30aae, c58aec0, 512dc58, 7c5cb93, 756340f, with the times above",
+    "checkpoint/practice-run-get-off-my-lawn-2026-12-27:docs/ggj-2027/practice-7-2026-12-27/DAY.md:79-121, :153",
+    "checkpoint/practice-run-get-off-my-lawn-2026-12-27:docs/ggj-2027/practice-7-2026-12-27/pair.md:1",
+    "f80d4c1:get-off-my-lawn/CHECKPOINT.md:8 (590 seconds)"
+   ]
+  },
+  {
+   "claim": "C4. Section 6: the ten findings that would cost the most.",
+   "verdict": "holds in part",
+   "finding": "All ten name a real gap in the files on main. The descriptions are right in full for ranks 1, 2, 4, 7, 9 and 10, and in part for 3, 5, 6 and 8. The stated cost or cause needs a correction in eight of them before it is passed on; only 7 and 9 can go out as written. Details stand in the table of the ten.\n\nThe corrections that change the message to the owner:\n- Rank 2: the repaired file missed the pair because of rank 4. File 1 (a7b513f) passed at 17:32 and stood as the file of the pair at 17:37, 28 minutes before the pair; the answer 'Take file 2' replaced it.\n- Rank 5: the 2 hours and 15 minutes were free of planned rows, and work ran in them until 14:59. Nothing ran for 51 minutes.\n- Rank 8: gate 1 does not rest on the clip.\n- Rank 1: the pair played the build without the four repairs. The packaged build has a line that says a part of the rule.\n\nPull request 114 touches five files under templates/game-starter/ and no other file. It repairs rank 2 and shortens the check of rank 7. GitHub reports it as merged at 18:39:12 UTC on 27 December (merge commit 7b1fc4a), three minutes after the last commit of the day. REHEARSAL-2.md on a76f0a2 still names fb3fd7b as the starter of 2 January, so the repair reaches that day only when a newer commit is entered there.\n\nReturned from the day before: rank 2 and rank 7 in full, rank 6 in part.\n\nOne more correction outside the ten: F-15 says that the move of minute 5 is left open. REHEARSAL-2.md:129 says 'every limit up to the cards moves by the lost minutes'; only the printed sheet lacks it.",
+   "evidence": [
+    "checkpoint/practice-run-get-off-my-lawn-2026-12-27:docs/ggj-2027/practice-7-2026-12-27/DAY.md:161-172",
+    "687a576 (17:36:57):get-off-my-lawn/CHECKPOINT.md:7 and b1eabbf (17:38:06), the same field changed to file 2",
+    "git diff --stat a76f0a2...origin/fix/starter-slow-machine-2026-12-27 (head 6d3f79d): README.md, tests/browser.mjs, tests/page.mjs, tests/play.mjs, tests/sound-browser.mjs",
+    "GitHub REST answer for pull request 114: merged true, merged_at 2026-12-27T18:39:12Z, merge commit 7b1fc4a",
+    "main:docs/ggj-2027/REHEARSAL-2.md:9, :129"
+   ]
+  },
+  {
+   "claim": "C5. FINDINGS.md holds 32 findings, each with the owner of its file.",
+   "verdict": "holds in part",
+   "finding": "There are 32 findings, F-1 to F-32, and every row names an owner. One owner is wrong by 'Who owns what': F-27 cites REHEARSAL-2.md alone, which belongs to the rehearsal desk, and names the routine queue. Its repair would go into the pitch sheet, which the rehearsal desk also owns, and into step 1 of /jam-kickoff, which the routine queue owns. Five more rows cite files of two owners and name one of them: F-6, F-8, F-10, F-23 and F-25. F-30 names both of its owners.\n\nOne finding follows from the practice setup alone: F-10. In F-18 one of the named gaps does. Four more (F-12, F-21, F-29, F-31) were set off by the wording or the choice of the agent in the owner's place, and the gap in the files stays on a day with the owner.",
+   "evidence": [
+    "checkpoint/practice-run-get-off-my-lawn-2026-12-27:docs/ggj-2027/practice-7-2026-12-27/FINDINGS.md:7-38 (F-n stands in line n+6)",
+    "main:docs/jam-readiness-2026-12-22/PLAN.md:20-26",
+    "checkpoint/practice-run-get-off-my-lawn-2026-12-27:docs/ggj-2027/practice-7-2026-12-27/FINDINGS.md:33 (F-27)"
+   ]
+  }
+ ],
+ "ten_findings": [
+  {
+   "id": "Rank 1: F-30, the session build hides the sentence that states the rule",
+   "describes_file_rightly": "Yes for the file. main:templates/game-starter/src/scenes/title-scene.js:34 shows the tagline only outside the session build, and main:docs/ggj-2027/REHEARSAL-2.md:91 lists the hidden sentences for the owner to read aloud, without asking whether the lessons still teach the rule. The starter does this on purpose (main:templates/game-starter/README.md:28).\nThe cost is too high: the game has minutes 5 to 22 of the 45 (main:docs/ggj-2027/sheets/gates-1-to-4.md:17). The evidence is one agent in both seats on 31864f6 (pair.md:9, :88). The package a7b513f adds the line 'More of YOUR colour around the hole!', which says a part of the rule (get-off-my-lawn/DESIGN.md:195 on the practice branch).",
+   "repaired_in_pull_request_114": "No. title-scene.js is unchanged in the pull request.",
+   "returned_from_the_day_before": "No. F-32 of the day before concerns the same hidden sentence with another consequence: nobody reads it before the package (checkpoint/practice-run-no-bread-sorry-2026-12-27:no-bread-sorry/FINDINGS.md:84). REHEARSAL-2.md:91 repaired that one."
+  },
+  {
+   "id": "Rank 2: F-28, the full check failed twice on a build that was right",
+   "describes_file_rightly": "Yes. FINDINGS.md:34 leaves open whether the starter has the same two places; it has. main:templates/game-starter/tests/browser.mjs:678-700 presses during the cooldown in real time, and :1106-1130 reads the lesson record before it presses during the hold of the result. :1764-1768 does the same with a finger.\nTwo corrections. The failing moment of the cooldown place was not caught (8343d60:get-off-my-lawn/CHECKPOINT.md, field 6), so its cause is an inference. The pair missed the repaired file through the answer 'Take file 2': a7b513f passed at 17:32 and stood as the file of the pair at 17:37 (687a576). The delay of about 35 minutes counts from the files of 16:57.",
+   "repaired_in_pull_request_114": "Yes, both places and the finger. fix/starter-slow-machine-2026-12-27:templates/game-starter/tests/browser.mjs:679-697 steps the cooldown, :1091 and :1114-1121 stop the game at the result and step the hold, :1757-1765 steps the touch case. I read the code and ran nothing. Its README says that the full check passed on one processor core in 9 minutes.",
+   "returned_from_the_day_before": "Yes. F-27 (the refused press) and F-29 (presses in a row, with the key and the finger held through the result found by reading), checkpoint/practice-run-no-bread-sorry-2026-12-27:no-bread-sorry/FINDINGS.md:79 and :81. The pull request was opened at 09:28 UTC, before the draw at 10:05, and was unmerged during the day."
+  },
+  {
+   "id": "Rank 3: F-27, no check of a pitch plays a person who stands still and presses",
+   "describes_file_rightly": "In part. The gap is real, and the cited places are where it was found: main:docs/ggj-2027/REHEARSAL-2.md:44 and :84 say nothing on pitches. The gap itself stands in main:docs/ggj-2027/sheets/pitch-table-questions.md:47 and :49, where 'Wait' and 'By the clock' steer as 'Act' does, and in main:.claude/skills/jam-kickoff/SKILL.md:55-56.\nThe time of 2 hours and 38 minutes is right (13:18 to 15:56). 'Wins nothing' holds for presses each 1.2 or 1.5 seconds; one press, or one each 1.9 seconds, won 9 cells (review.md:12).",
+   "repaired_in_pull_request_114": "No.",
+   "returned_from_the_day_before": "No."
+  },
+  {
+   "id": "Rank 4: F-29, the choice between two files has no text",
+   "describes_file_rightly": "Yes, no such text exists: main:docs/ggj-2027/sheets/message-of-the-day.md:43-45 has no form for it. The files also offer no such choice, because main:docs/ggj-2027/REHEARSAL-2.md:95 decides the file by rule. The offer 'Take file 2.' came from the lead (accd13a, 17:33:44, get-off-my-lawn/CHECKPOINT.md, field 7). The repair can therefore be to leave the offer out, or to name what the older file lacks, as :86 asks after a failed check.",
+   "repaired_in_pull_request_114": "No.",
+   "returned_from_the_day_before": "No. F-30 of the day before concerns the numbers of the files after new words (no-bread-sorry/FINDINGS.md:82)."
+  },
+  {
+   "id": "Rank 5: F-20, 2 hours and 15 minutes idle after an early yes",
+   "describes_file_rightly": "In part. main:docs/ggj-2027/REHEARSAL-2.md:77 leaves out the wave and starts the cold play and the review at 5:45 at the earliest, and no line says what the lead does with hours won.\n'Lie idle' is contradicted by the clock of the day: look, look direction, repair and three full checks ran from 13:35 to 14:59 (DAY.md:98-105). FINDINGS.md:31 gives 51 minutes in which nothing ran. The stand-in answered within minutes, so a day with the owner may win fewer hours.",
+   "repaired_in_pull_request_114": "No.",
+   "returned_from_the_day_before": "No. The day before did not wait for the hours of the plan (docs/ggj-2027/practice-2026-12-27/DAY.md:7 on its branch). Its F-16 and F-25 concern the work of the wave and the place of the cold play after a 'no' (no-bread-sorry/FINDINGS.md:68, :77)."
+  },
+  {
+   "id": "Rank 6: F-14 and F-16, a file that shows no title while the guests sit there",
+   "describes_file_rightly": "In part. main:docs/ggj-2027/sheets/gates-1-to-4.md:19 heads the agreement 'before anything else', :47 says 'B is said once only, when a title shows', gives no start for the ten seconds, and stops at file 3.\nOne half of F-16 is answered on the second page: main:docs/ggj-2027/sheets/after-the-pair.md:7 lists every condition of the round with a caller, and :29 places the telephone after line I; the second game is no condition.\nThe case is narrow: :19 has file 1 open on its title before the guests sit down, and every file is opened once at hour 7 (REHEARSAL-2.md:45).",
+   "repaired_in_pull_request_114": "No.",
+   "returned_from_the_day_before": "In part. F-33 of the day before found the same case at the same line 47 (no-bread-sorry/FINDINGS.md:85). Its main questions are answered on main; what is open now is a narrower rest."
+  },
+  {
+   "id": "Rank 7: F-19, the full check takes 9 to 14 minutes where the plan has 7",
+   "describes_file_rightly": "Yes. main:docs/ggj-2027/REHEARSAL-2.md:90 says 'The day counts with 7'. The runs on the second game took 7.7 to 13.5 minutes (DAY.md:95, :99, :102, :103, :105, :110, :111, :115); from 16:36 on they took 9.1 to 13.5.",
+   "repaired_in_pull_request_114": "In part. The pull request draws fewer steps, and its README gives 2 minutes for the sample and 4 for a finished game with rounds of 72 seconds in House lights (fix/starter-slow-machine-2026-12-27:templates/game-starter/README.md:30). The 7 in the plan is untouched, and the new time under a day's load is unmeasured.",
+   "returned_from_the_day_before": "Yes. F-7 stands there as 'returned' already, with 5.6 to 7.1 minutes (no-bread-sorry/FINDINGS.md:19), so this is its third day."
+  },
+  {
+   "id": "Rank 8: F-9, the lesson in the clip prints the verb",
+   "describes_file_rightly": "In part. main:docs/ggj-2027/REHEARSAL-2.md:81 checks the texts of the clip for the title, the sentence and the theme alone, so a lesson with the verb passes.\nThe cost 'and gate 1 with it' is wrong. Gate 1 rests on what visitor 3 says back after the sentence (main:docs/ggj-2027/sheets/gates-1-to-4.md:65), and the clip is sent after that (:9). The visitor has heard the sentence with the verb before the clip starts. What is lost is the answer to N3 and the second half of M10 (REHEARSAL-2.md:279).",
+   "repaired_in_pull_request_114": "No.",
+   "returned_from_the_day_before": "No. That day recorded the clip as free of title, sentence and theme (docs/ggj-2027/practice-2026-12-27/DAY.md:27 on its branch) and did not look for the verb."
+  },
+  {
+   "id": "Rank 9: F-17, the line to copy says V123 when V12 is meant",
+   "describes_file_rightly": "Yes. main:docs/ggj-2027/sheets/message-of-the-day.md:19 prints V123, and :13 has V12 in force without a word. The example in main:docs/ggj-2027/REHEARSAL-2.md:16 also prints V123. Visitor 3 takes a telephone call, so no chair stays free; the lead would expect a call that nobody takes. The two open points on the ten minutes at :15 are right too.",
+   "repaired_in_pull_request_114": "No.",
+   "returned_from_the_day_before": "No. That day used V123 on purpose. F-21 there concerns who opens the chat (no-bread-sorry/FINDINGS.md:73)."
+  },
+  {
+   "id": "Rank 10: F-22, a look is offered before its text is measured on a phone",
+   "describes_file_rightly": "Yes. main:docs/ggj-2027/REHEARSAL-2.md:82 offers a look when the look reader passes. The limit of 14 CSS pixels stands in main:templates/game-starter/tests/browser.mjs:42 and :482, a suite that opens the look of the build alone.\nThe 50 minutes are not carried by the record. The size was repaired in 11a4c12 at 13:58:08, 10 minutes after the failed check. The rest of the 34 minutes went into three changes of the look (DAY.md:101), and later checks failed on places of texts.\nThe engineer names the repair for the starter: a size limit in check:layout (reports/engineer-2.md:61). The finding therefore also concerns the starter workshop.",
+   "repaired_in_pull_request_114": "No. The size limit still runs on the look of the build alone.",
+   "returned_from_the_day_before": "No."
+  }
+ ],
+ "findings_per_owner": "As named in FINDINGS.md, 32 in all: rehearsal desk 15 (F-5, F-9, F-12, F-14, F-15, F-16, F-17, F-19, F-20, F-21, F-22, F-26, F-29, F-31, F-32); routine queue 12 (F-1, F-2, F-3, F-4, F-6, F-8, F-10, F-11, F-13, F-18, F-25, F-27); starter workshop 4 (F-7, F-23, F-24, F-28); starter workshop and rehearsal desk together 1 (F-30). With F-27 moved to the owner of its cited file: rehearsal desk 16, routine queue 11, starter workshop 4, shared 1.",
+ "other_owner": [
+  "F-27 (FINDINGS.md:33): names the routine queue; its only cited file, docs/ggj-2027/REHEARSAL-2.md, belongs to the rehearsal desk (main:docs/jam-readiness-2026-12-22/PLAN.md:25).",
+  "F-6 (FINDINGS.md:12), in part: names the routine queue for the skill; REHEARSAL-2.md, row 0:45, belongs to the rehearsal desk.",
+  "F-8 (FINDINGS.md:14), in part: names the routine queue for the skill; REHEARSAL-2.md, 'The look', belongs to the rehearsal desk.",
+  "F-10 (FINDINGS.md:16), in part: names the routine queue for /checkpoint; the file cited first, REHEARSAL-2.md, row 3:00, belongs to the rehearsal desk.",
+  "F-23 (FINDINGS.md:29), in part: names the starter workshop for the sound suite; .claude/skills/jam-wave/SKILL.md belongs to the routine queue.",
+  "F-25 (FINDINGS.md:31), in part: names the routine queue for SWARM.md; docs/ggj-2027/sheets/message-of-the-day.md belongs to the rehearsal desk."
+ ],
+ "setup_only": [
+  "F-10, setup alone: the open question was how a file on this machine reaches a stand-in through send_message (fresh-reader-1.md:14, :54). On the real day step 4 of /jam-kickoff answers it with a private page (main:.claude/skills/jam-kickoff/SKILL.md:118), and the note says the same since 0774dc1 (get-off-my-lawn/CHECKPOINT.md:9).",
+  "F-18, one part only: 'who plays the pair' arises because no person took part. The usage reading, the start of the 15 minutes and the commit for the review stay open on a day with the owner.",
+  "Set off by the agent in the owner's place, with a gap in the files that stays on a day with the owner: F-12 (the form 'Gate 4: no'), F-21 ('2' and 'ok'), F-29 ('Take file 2', given without a reason), F-31 (which build is packed after that answer). This is my judgement, because no person has used these texts."
+ ]
+}
+=== rebuild-package ===
+{
+ "build_zip_equal": true,
+ "source_zip_equal": true,
+ "manifest_equal": true,
+ "values": "All three rebuilt files are equal to the table in section 5 of DAY.md, and also to get-off-my-lawn/SUBMISSION.md at the branch tip.\n1. get-off-my-lawn-0.1.0-build.zip (459596 bytes): record 7f7080bf473d00bab89ab38099685aef05a0e5c96b31640320b47332974a7602; rebuilt 7f7080bf473d00bab89ab38099685aef05a0e5c96b31640320b47332974a7602.\n2. get-off-my-lawn-0.1.0-source.zip (567619 bytes): record 8261ed96e0c1a2ca227654d308129a735ae32fbf34014faee5c899043b1646fd; rebuilt 8261ed96e0c1a2ca227654d308129a735ae32fbf34014faee5c899043b1646fd.\n3. get-off-my-lawn-0.1.0.json (780 bytes): record 40ac392f6bdab907de2076d7fa57bf31c889228fbc5f555eb734ab8284b2de02; rebuilt 40ac392f6bdab907de2076d7fa57bf31c889228fbc5f555eb734ab8284b2de02. It is also byte-identical to docs/games/get-off-my-lawn/builds/get-off-my-lawn-0.1.0.json at the branch tip.",
+ "index_html_path": "/home/user/IndiaGames/.scratch/p7v-play/index.html",
+ "package_minutes": "8.1 (8 min 7.7 s, 18:39:22 to 18:47:30 UTC), with npm ci, the full check, both zips and the manifest. The day record gives 10.7.",
+ "commands": [
+  "cd /home/user/IndiaGames && git fetch origin checkpoint/practice-run-get-off-my-lawn-2026-12-27",
+  "git show origin/checkpoint/practice-run-get-off-my-lawn-2026-12-27:<path> for docs/ggj-2027/practice-7-2026-12-27/DAY.md, get-off-my-lawn/SUBMISSION.md and get-off-my-lawn/README.md; git grep -n package-submission a7b513f; git show a7b513f:<path> for scripts/package-submission.sh, scripts/export-development.sh, get-off-my-lawn/package.json and docs/ggj-2027/REHEARSAL-2.md (line 48)",
+  "export TMPDIR=\"$(dirname \"$(git rev-parse --path-format=absolute --git-common-dir)\")/.scratch/browser-files\" && mkdir -p \"$TMPDIR\" .scratch/p7v-run   (TMPDIR = /home/user/IndiaGames/.scratch/browser-files, 44 characters; the line was repeated before the package command)",
+  "git worktree add --detach .scratch/p7v a7b513f17c4f04369046be5cf5fb783178faaa91",
+  "cd .scratch/p7v/get-off-my-lawn && npm install > ../../p7v-run/npm-install.txt 2>&1   (exit 0, no tracked file changed)",
+  "cd /home/user/IndiaGames/.scratch/p7v && time scripts/package-submission.sh ./get-off-my-lawn get-off-my-lawn .scratch/submission-kit > ../p7v-run/package.txt 2>&1   (exit 0; run in the background, times in ../p7v-run/time.txt)",
+  "cd /home/user/IndiaGames && sha256sum .scratch/p7v/.scratch/submission-kit/submission/get-off-my-lawn-0.1.0/*",
+  "cut -c1-64 .scratch/p7v/.scratch/submission-kit/submission/get-off-my-lawn-0.1.0/SHA256SUMS | xargs -I{} git grep -c {} origin/checkpoint/practice-run-get-off-my-lawn-2026-12-27 -- get-off-my-lawn/SUBMISSION.md   (three lines ending in :1; the same search in DAY.md also gave three)",
+  "git show origin/checkpoint/practice-run-get-off-my-lawn-2026-12-27:docs/games/get-off-my-lawn/builds/get-off-my-lawn-0.1.0.json | cmp - .scratch/p7v/.scratch/submission-kit/submission/get-off-my-lawn-0.1.0/get-off-my-lawn-0.1.0.json   (same)",
+  "mkdir .scratch/p7v-play && unzip -q .scratch/p7v/.scratch/submission-kit/submission/get-off-my-lawn-0.1.0/get-off-my-lawn-0.1.0-build.zip -d .scratch/p7v-play"
+ ],
+ "guesses": [
+  "No argument of the package command was guessed: the block \"The same package again\" in get-off-my-lawn/SUBMISSION.md gives the full command. I used the folder .scratch/p7v from the task in place of its .scratch/again-a7b513f.",
+  "SUBMISSION.md is missing from commit a7b513f, because it was committed later. It has to be read from the branch tip with git show; a reader who looks only inside the worktree does not find the block. The checkpoint skill at a7b513f explains this.",
+  "The game's README.md names neither the package command nor SUBMISSION.md. The row in REHEARSAL-2.md names scripts/package-submission.sh without its three arguments and points to the general sheet sheets/submission.md.",
+  "Installation: the README says npm install, while the block in SUBMISSION.md has no install step. The script runs its own npm ci in a separate folder (.scratch/p7v/.scratch/get-off-my-lawn-0.1.0-a7b513f), so the npm install in the worktree was done because the task asked for it, and the package did not use it.",
+  "No file read says which Node, Git and zip versions the practice day used, although the script says that equal zips need equal versions. This run used Node 22.23.5, npm 10.9.9, Git 2.43.0 and Zip 3.0."
+ ],
+ "notes": "Rebuild by an agent, automated. The full check inside the package command passed: 67 unit tests, 0 failed, and the browser suites, with exit code 0. I did not open or play the unzipped index.html; its SHA-256 (e45cbe730c39af13f5ad533d59a2842584d3052dca3fb4b74edbe2f20cc905fa) equals the value in the manifest.\n\nThe equal hashes show that the same commit gives the same bytes in this environment. I did not establish whether this is the same machine as on the practice day, so this run is no evidence for another computer or other tool versions.\n\nLeft in place: worktree /home/user/IndiaGames/.scratch/p7v; package /home/user/IndiaGames/.scratch/p7v/.scratch/submission-kit/submission/get-off-my-lawn-0.1.0; logs /home/user/IndiaGames/.scratch/p7v-run/npm-install.txt, package.txt and time.txt. The primary checkout is still on main with no changed tracked file; nothing was pushed.\n\nThe background runner of the session also kept its own output file under /tmp, which held only the times. The command output itself is in the logs above."
+}
+=== cold-play ===
+"**Automated demo QA (agent), 27 December 2026.** \"Get Off My Lawn\" v0.1.0, `file:///home/user/IndiaGames/.scratch/p7v-play/index.html`, `en`, 1280 × 720, headless Chromium, scripted real key events. No pictures viewed; positions and tile colours were read from `window.game`.\n\nWhat wins, before play: unknown. The title names an action and no goal. After round 1: most lawn at 0:00, stated at the first moment of play.\n\n**1. Title screen, in order**\n- \"GET OFF MY LAWN\"\n- \"Rip a hole in the other one's lawn, and it closes in the colour of its edge.\"\n- \"Both players press to start\"\n- \"Press Space or tap here\" / \"Press Enter or tap here\"\n- \"Player 1 Move: W A S D Rip: Space Touch: left half of the screen\"\n- \"Player 2 Move: arrows Rip: Enter Touch: right half of the screen\"\n- \"Pause: P Mute: M\", \"Language (L): English\", \"v0.1.0\"\n\n**2. Three rounds (75 s each)**\n\n| Round | Result | What happened |\n|---|---|---|\n| 1, plain: walk at the other, rip | P2 wins 53:47, 42 holes each | The bots moved in step and threw each other out 42 times each. Few rips won lawn. |\n| 2, P1 still, only Space | Draw 50:50, holes 52:42 | Each won +2 within 2 s, then nobody won a tile for 73 s. |\n| 3, both rip where their own colour surrounds the hole | P2 wins 54:46, holes 33:35 | Gains up to +17 per hole. The lead changed many times, the last time with 3 s left. |\n\nThe reason given each time was \"Time!\", the winner line and \"Most lawn wins!\".\n\nI repeated rounds 1 and 2 with uneven timing. Plain play gave P1 55:45 and 52:48. Standing still gave another 50:50 draw. In that draw P2 won no more than P1, who only pressed Space.\n\n**3. Does the screen say why?**\n- It says who won and by how much. It does not say why holes went one way.\n- The result shows \"Holes 42\" beside 47%. It counts every hole ripped, including those that won nothing, so a player may read it as success.\n- From the result alone, a player would rip more often or throw the other one out more. Neither won lawn in rounds 1 and 2.\n- The useful advice appears only during play, as a hint: \"More of YOUR colour around the hole!\"\n- \"Threw the other one out\" matched the \"OFF!\" marks I counted (23+30=53, 6+14=20).\n\n**4. The rule sentence**\nFirst read on the title: \"Rip a hole in the other one's lawn, and it closes in the colour of its edge.\" The clearer form is the hint above, first seen 2.3 s into round 1.\n\n**Most damaging problem:** a player's hints end for the rest of the round at that player's first gain, even a lucky +2.\n- In round 2 the clear sentence never appeared. The remaining 73 s of failed rips had no words.\n- In a repeat, P2 won +5 at 2.3 s and never saw it.\n- To reproduce: start a round, win any tile, then rip deep in the other lawn.\n- Capture: `/home/user/IndiaGames/.scratch/p7v-cold/captures/round2-p1-still.png` (result screen).\n- Role: game designer with writer.\n\n**5. Where I had to guess**\n- The goal, until play began.\n- \"Colour of its edge\": whether all of the edge or most of it counts, and what a tie does.\n- Hole size and where it opens. An aim mark stands two tiles ahead, with no words.\n- \"OFF!\": the word does not say who was thrown, or whether it earns anything. It moved no percentage itself.\n- \"W A S D: stop near their lawn\": how near, and why stop.\n- What ripping your own lawn does. \"That lawn was yours already!\" answers this, but only sometimes.\n- A mark without words appears when a rip is refused.\n- The restart prompt names only Space, though Enter also works.\n\nConsole: no errors. Two browser warnings that sound waits for a first key, plus graphics-driver performance warnings.\n\n**6. Restart without a mouse**\nWorks with Space or Enter; one key is enough. \"Press Space or tap to play again\" appears 1.3 s after the result, and mashed Space was ignored until then. The next round is live about 1.4 s after the result, reset to 75 s and 50:50.\n\n**What worked:** first response about 0.1 s; round live about 0.05 s after the second key; pause and resume; smallest text 28 px.\n\n**Not checked:** touch, phone sizes, `ja`, `zh-Hans`.\n\n**An agent cannot judge** fun, look, sound or whether people understand the hole's colour preview. For the owner to try with a second person:\n1. Does the second person say the edge rule aloud after one round?\n2. Does standing still and mashing Space feel like a fair draw?\n3. Do both see who \"OFF!\" refers to?\n\nLogs and scripts: `/home/user/IndiaGames/.scratch/p7v-cold/` (`rounds.txt`, `more.txt`, `count.txt`)."
