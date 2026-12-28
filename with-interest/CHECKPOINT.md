@@ -31,6 +31,8 @@ Set 1 is finished: pull request #119 is on `main` as `0d98781` and was read back
 
 After each merge of a pull request of this session the changed files are read back from the Pages address with the script `routine-queue-tools/readback-wait.sh <merge commit> <main before it>` of branch `checkpoint/routine-queue-tools-2026-12-26` (`a3d320a`): `git worktree add --detach .scratch/tools a3d320a`, `git fetch origin main`, then run it from the root of the main checkout.
 
+The repository's automatic reviewer: its state read "failed", by its own usage limit, on every pull request from #53 to #118, and reads "completed" from #119 on (the lead's message of 28 December, 21:05 UTC). The lead's merge scripts read this state for the head commit before each merge. On #128 it finished without a finding.
+
 ## What this session owns
 
 `CLAUDE.md`, `.claude/`, all of `docs/knowledge/` (each file's cards are written by its keeper, launched by this session), `docs/ggj-2027/README.md`, `RESEARCH.md`, `PLAYBOOK.md` and `SWARM.md`, both plans (`docs/jam-readiness-2026-12-22/PLAN.md` and `docs/jam-readiness-2026-12-23/PLAN.md`) and this file. It confirms the reviews that the lead asks for. The other sessions and their files stand in the table "Who owns what".
