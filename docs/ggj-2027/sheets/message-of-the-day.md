@@ -147,7 +147,7 @@ The lead reads V in that message and answers with one of three lines. When `One 
 
 **Nobody comes.**
 
-> Nobody plays at 17:00. Everything up to 16:30 runs as planned: the draw, your pick, your round at 12:00, the call, the file on the laptop with your round and your words. At 17:00 you read the screens from two metres and write the results, and the day ends 45 minutes earlier. Gates 2 and 3 read "not tested" and move to 10 January. The pair of that day is then the first whose play counts for a gate, so the seven invitations of 4 January weigh more. The file of the key 0 from your round at 16:00 takes the place of the pair's log. The minute at a telephone waits for the next person at your table.
+> Nobody plays at 17:00. Everything up to 16:30 runs as planned: the draw, your pick, your round at 12:00, the call, the file on the laptop with your round and your words. At 17:00 you read the screens from two metres and write the results, and the day ends 45 minutes earlier. Gates 2 and 3 read "not tested" and move to the visitors of rehearsal 3, on 10 or 17 January. That pair is then the first whose play counts for a gate, so the invitation for those two Sundays weighs more. The file of the key 0 from your round at 16:00 takes the place of the pair's log. The minute at a telephone waits for the next person at your table.
 >
 > On 3 January you still choose keep, park or drop, from your own round and the team's measurements. The sheet says "made without players" beside your choice, and 10 January may change it. With G1 the round of the fourth person at 16:00 stands on that sheet, and in the place of these words it says "rests on one person beside the owner". No message goes to players on that day.
 >
