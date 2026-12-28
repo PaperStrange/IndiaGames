@@ -129,7 +129,7 @@ gantt
     T1 live sample :done, 2026-12-23, 1d
     Reading 3 for T4 :done, 2026-12-24, 3d
     Reading 1 for T4 :done, 2026-12-24, 1d
-    T3 record of origin :active, 2026-12-28, 3d
+    T3 record of origin :done, 2026-12-28, 1d
 ```
 
 T4 to T8 have no dates: 3D in Tom's Notebook is parked until after the jam (the owner, 28 December).
@@ -155,7 +155,7 @@ Agents show that a thing runs. Each package that is still open names the reading
 | Q19 | None of its own: it takes in what people said at both rehearsals |
 | Q20 | The owner picks the pitch of each theme by its picture first |
 | Practice 6 | None: agents alone. The owner sees the three pitches with their pictures afterwards |
-| T3 | The owner approves the wording when the package is reported |
+| T3 | The owner approved the wording on 28 December |
 | T4 to T8 | The owner's decision after the jam, and five minutes of a second person with version 0.3.1 |
 
 ### When fewer people play than planned
@@ -178,7 +178,7 @@ They come from a study of 23 December by agents: four ground sheets, three direc
 |---|---|---|---|---|
 | T2 | Version 0.3.1, ahead of any 3D: the running water of page 1 shows on top of the drawn line; two pictures from an image generator leave the build (`materials/vellum-alpha-02.webp` and `materials/leather-alpha-02.webp`, recorded in `docs/ui-art-2026-12-03/catalog.json`); the sentence beside the save button says where the garden is saved; the sentences on pressure, "glowing" and "amber" say what the game does. | 23 December | Done on 23 December, pull request #81 | At least 95% of the water's route is visible. A search finds no picture from a generator, and no "AI" beside the save button in three languages. All seven browser suites pass. Earlier versions keep every byte, and the public page serves the merged bytes. |
 | T1 | The live sample, a private page: pages 1 and 3 of the game as "Furrow" and as "Print" behind one switch, with the same line in both. Its source and its checks stand in `docs/notebook-furrow-sample-2026-12-23/` on branch `design/notebook-furrow-sample-2026-12-23`. | 23 December | Done on 23 December. The owner tried it on a telephone on 24 December and answered "F: No second line in either" | The verdict of the sample equals the game's own rule for 20 stored drawings. Colours, the edge of the line, the pen, the leaf, reduced motion, text sizes and the case without WebGL pass their checks in headless Chromium. No frame time was measured on a real telephone. |
-| T3 | The record of origin and the statement on AI: one table for all games (who built each, with which tools, which files were generated), and a proposed line for the public demo site. | 28 December | Reviewed as "ready" on 28 December (pull request #122); merged once the owner has answered | A reviewer with a fresh context checks each sentence against a file and finds none untrue or missing. The owner approves the wording when the package is reported. |
+| T3 | The record of origin and the statement on AI: one table for all games (who built each, with which tools, which files were generated), and a proposed line for the public demo site. | 28 December | The owner approved the wording on 28 December (pull request #122) | A reviewer with a fresh context checks each sentence against a file and finds none untrue or missing. The owner approves the wording. |
 | T4 | The scene: height, light, joins that agree with the rule in both directions, the order of the water, the leaf, and the loss of the graphics context. | Parked until after the jam | | The scene checks pass on all three pages. After a lost context the game is played to its end in 2D. |
 | T5 | The connection to the game: drawing, test, page turn, keyboard, loading, export with the licence of three.js. | With T4 | | The full route in three languages at desktop, telephone and tablet sizes, by mouse, touch and keys. The opening stroke is accepted before the scene is ready. |
 | T6 | Pages 2 and 3, the garden, growth where the player bent the line, and the changed look record. | With T4 | | The checks of colour, edge and visibility pass on every page and in the garden. |
@@ -203,7 +203,7 @@ Each ask reaches the owner on its day in one message with its context and its te
 
 **When the owner's time runs short, the asks give way in this order:**
 
-1. the weekly play notes on other makers' games, the approval of the notebook's statement on AI (T3) and the word on Same Potato;
+1. the weekly play notes on other makers' games and the word on Same Potato;
 2. the nine sentences;
 3. the two small points for 2 January: whether a third person takes the short call, and the days of 25 to 31 January at the site;
 4. the play parts of the sitting at the laptop;
@@ -221,7 +221,6 @@ These keep their dates: five minutes on the keyboard and the sound before the pa
 | after 31 December, by 17 January | 20, an estimate | Once the three sketches of Practice 4 stand: play them with a second person, two rounds each, and say whether the jam picks by playing. | So far the owner picks a pitch from its text. Three plain games on the same theme show whether playing leads to another pick. The answer goes into the pitch step from 18 January on, before the opening drill of 20 January. |
 | 3 January | 5, an estimate | Say whether the game of 2 January goes to the public demo site, so that friends from afar can play it. The question comes with the choice to keep, park or drop the game. | The page is public and its bytes stay for good. With a yes the owner tries the link on a telephone before it goes out, and answers count until 7 January. |
 | 4 January | 15, an estimate | Arrange a large screen with its cable, choose the licence. | Rehearsal 3 needs a screen. The licence decides what other people may do with the game; three licences come with one line each and the team's proposal. |
-| asked on 28 December | 5, an estimate | Approve the wording of the record of origin (T3). Say which tool made the first version of The Thirteenth Bell, whether a person wrote part of its story, and whether the site's statement goes on the front page. | The record says of each game who built it and with which tools, and only the owner knows how that first version came about. |
 | 6 January, evening | 2, an estimate | One line with the number of people who are new to the game and can come on each of the two Sundays, such as `V 10: 4, 17: 3`. | The number decides which day the visitors' part takes and which form it has ("When fewer people play than planned"). |
 | 7 January | 10 | The kit check: both gamepads, the USB keyboard, a screen with its cable or adapter and the sound, connected to the laptop with the stage build, by a short list that arrives that day. | On 10 January these parts work together in front of the visitors, so they meet three days ahead of it. |
 | 9 to 11 January | 245, an estimate | Rehearsal 3 with two demos, both gamepads tried in the game, one message on the 11th. | The last day of the jam, practised once: link, upload, large screen, one minute of speech. |
