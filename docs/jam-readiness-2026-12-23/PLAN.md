@@ -178,14 +178,14 @@ They come from a study of 23 December by agents: four ground sheets, three direc
 |---|---|---|---|---|
 | T2 | Version 0.3.1, ahead of any 3D: the running water of page 1 shows on top of the drawn line; two pictures from an image generator leave the build (`materials/vellum-alpha-02.webp` and `materials/leather-alpha-02.webp`, recorded in `docs/ui-art-2026-12-03/catalog.json`); the sentence beside the save button says where the garden is saved; the sentences on pressure, "glowing" and "amber" say what the game does. | 23 December | Done on 23 December, pull request #81 | At least 95% of the water's route is visible. A search finds no picture from a generator, and no "AI" beside the save button in three languages. All seven browser suites pass. Earlier versions keep every byte, and the public page serves the merged bytes. |
 | T1 | The live sample, a private page: pages 1 and 3 of the game as "Furrow" and as "Print" behind one switch, with the same line in both. Its source and its checks stand in `docs/notebook-furrow-sample-2026-12-23/` on branch `design/notebook-furrow-sample-2026-12-23`. | 23 December | Done on 23 December. The owner tried it on a telephone on 24 December and answered "F: No second line in either" | The verdict of the sample equals the game's own rule for 20 stored drawings. Colours, the edge of the line, the pen, the leaf, reduced motion, text sizes and the case without WebGL pass their checks in headless Chromium. No frame time was measured on a real telephone. |
-| T3 | The record of origin and the statement on AI: one table for all games (who built each, with which tools, which files were generated), and a proposed line for the public demo site. | 28 December | The owner approved the wording on 28 December (pull request #122) | A reviewer with a fresh context checks each sentence against a file and finds none untrue or missing. The owner approves the wording. |
+| T3 | The record of origin and the statement on AI: one table for all games (who built each, with which tools, which files were generated), and a proposed line for the public demo site. | 28 December | Done on 28 December, pull request #122, with the owner's yes to the wording: [`docs/origin/README.md`](../origin/README.md) | A reviewer with a fresh context checks each sentence against a file and finds none untrue or missing. The owner approves the wording. |
 | T4 | The scene: height, light, joins that agree with the rule in both directions, the order of the water, the leaf, and the loss of the graphics context. | Parked until after the jam | | The scene checks pass on all three pages. After a lost context the game is played to its end in 2D. |
 | T5 | The connection to the game: drawing, test, page turn, keyboard, loading, export with the licence of three.js. | With T4 | | The full route in three languages at desktop, telephone and tablet sizes, by mouse, touch and keys. The opening stroke is accepted before the scene is ready. |
 | T6 | Pages 2 and 3, the garden, growth where the player bent the line, and the changed look record. | With T4 | | The checks of colour, edge and visibility pass on every page and in the garden. |
 | T7 | Sounds for the join, the paper, the leaf and the water. | With T4 | | Each event has one sound within its time, none ahead of the player's opening gesture and none when muted. The owner's ear answers afterwards. |
 | T8 | Version 0.4.0: a cold play by an agent, review, publication, readback, handover. | With T4 | | "Ready" on the exact commit, and the served bytes equal the merged commit. |
 
-**The owner decided on 28 December: "Park 3D until after the jam".** No 3D work on Tom's Notebook takes place before the jam, and T4 to T8 do not start. T3, the record of origin, is the one package of this section before the jam. After the jam the owner decides what follows. A new sample of a book that answers the hand, and a flat change that gives the line something to lose, are both open until then.
+**The owner decided on 28 December: "Park 3D until after the jam".** No 3D work on Tom's Notebook takes place before the jam, and T4 to T8 do not start. T3, the record of origin, is done since that day, and no other package of this section runs before the jam. After the jam the owner decides what follows. A new sample of a book that answers the hand, and a flat change that gives the line something to lose, are both open until then.
 
 T4 to T8 rest on three readings. The first and the third are in, and the first is no yes to The Furrow.
 
@@ -193,9 +193,7 @@ T4 to T8 rest on three readings. The first and the third are in, and the first i
 2. **A person who plays version 0.3.1 cold**, at the owner's sitting with a second person by 31 December. That person opens the game before anything else and plays for five minutes. The owner says nothing and notes where the person stopped and whether they started another page without being asked. The half page for it is `COLD-PLAY.md` in the folder of the sample. When the sitting comes later than 31 December, the reading waits for the next person at the owner's table. A friend from afar who plays the public version and answers three questions gives a reading of its own, marked "from afar, not watched" (R11-d).
 3. **Two journeys of card TN-12**, Line Rider and Draw a Stickman: what makes a player draw a second line there? Done by the notebook studio on 26 December, pull request #94, from sources read in full and from what a page reports without a picture ([record](../competitor-learning-2026-12-24/README.md)). After a success, nothing on a page of Tom's Notebook asks for a second line, and a change of look leaves this as it is. The record names three things to watch in reading 2.
 
-When the owner decides after the jam for a new sample, a scene or a flat change, the lead gives the packages new texts, tests and dates.
-
-The notebook studio rests on 1 and 2 January and from 9 to 12 January, and starts nothing from 18 January until the jam week is over. When usage is short, it stops ahead of every Q package.
+The notebook studio's session is closed since 28 December. When the owner decides after the jam for a new sample, a scene or a flat change, the lead gives the packages new texts, tests and dates and opens a new session for them.
 
 ## The owner's part
 
@@ -263,7 +261,7 @@ Whether Same Potato goes to the public demo site waits for the owner's word afte
 
 ## When a date is missed
 
-The T packages leave ahead of every other package. Practice 6 leaves after them. The Q packages leave last, in this order: the second reading of Q13, the play on the title in Q7, the second demo of Q16. Q1, Q2, Q14, Q15, the review and the merge of Q7 to Q9 on 3 January, and the freeze of 22 January keep their dates.
+Practice 6 leaves ahead of every other package. The Q packages leave after it, in this order: the second reading of Q13, the play on the title in Q7, the second demo of Q16. Q1, Q2, Q14, Q15, the review and the merge of Q7 to Q9 on 3 January, and the freeze of 22 January keep their dates.
 
 The jam's dates are fixed, and Tom's Notebook has no fixed date before 25 January.
 

@@ -12,7 +12,7 @@ The game is unchanged: development 0.3.1 is current. The owner decided on Decemb
 
 The game is unchanged: development 0.3.1 is current. The owner tried the sample "Print and Furrow" on a phone on December 24, 2026 and answered "F: No second line in either". The owner's further words stand in [`play-notes.md`](../knowledge/play-notes.md), "Samples the owner tried", and the lessons in cards A-36 to A-38 of [`art-direction.md`](../knowledge/art-direction.md): the 3D that the owner asks for is the book itself as an object that answers the hand, a sample shows at once what it is about, and the ink of the present game stays behind the pen.
 
-**Next:** the packages T4 to T8 for version 0.4.0 do not start ([plan](../jam-readiness-2026-12-23/PLAN.md), "Packages of the notebook studio"). What follows for 3D is the owner's decision and is open. The record of origin and the statement on AI use (T3) stand on 3 to 5 January, with the owner's approval of the wording on 6 January. One person who plays 0.3.1 cold at the owner's table is still awaited.
+**Next:** the packages T4 to T8 for version 0.4.0 do not start ([plan](../jam-readiness-2026-12-23/PLAN.md), "Packages of the notebook studio"). What follows for 3D is the owner's decision and is open. The record of origin and the statement on AI use (T3) are done since December 28, 2026. One person who plays 0.3.1 cold at the owner's table is still awaited.
 
 ## The check of the branch · December 27, 2026
 
