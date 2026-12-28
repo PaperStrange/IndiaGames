@@ -1,5 +1,21 @@
 # Continue Tom’s Notebook: The Margin Garden
 
+## The owner parks 3D until after the jam · December 28, 2026
+
+The game is unchanged: development 0.3.1 is current. The owner decided on December 28, 2026: "Park 3D until after the jam". No 3D work on this game takes place before the jam (January 25 to 31, 2027), and the packages T4 to T8 for version 0.4.0 do not start ([plan](../jam-readiness-2026-12-23/PLAN.md), "Packages of the notebook studio").
+
+**Next:** T3, the record of origin and the statement on AI use, on January 3 to 5, 2027, with the owner's approval of the wording on January 6. After the jam the owner decides what follows. A new sample of a book that answers the hand, and a flat change that gives the line something to lose, are both open until then. One person who plays 0.3.1 cold at the owner's table is still awaited.
+
+## The owner's answer to the live sample · December 27, 2026
+
+The game is unchanged: development 0.3.1 is current. The owner tried the sample "Print and Furrow" on a phone on December 24, 2026 and answered "F: No second line in either". The owner's further words stand in [`play-notes.md`](../knowledge/play-notes.md), "Samples the owner tried", and the lessons in cards A-36 to A-38 of [`art-direction.md`](../knowledge/art-direction.md): the 3D that the owner asks for is the book itself as an object that answers the hand, a sample shows at once what it is about, and the ink of the present game stays behind the pen.
+
+**Next:** the packages T4 to T8 for version 0.4.0 do not start ([plan](../jam-readiness-2026-12-23/PLAN.md), "Packages of the notebook studio"). What follows for 3D is the owner's decision and is open. The record of origin and the statement on AI use (T3) stand on 3 to 5 January, with the owner's approval of the wording on 6 January. One person who plays 0.3.1 cold at the owner's table is still awaited.
+
+## The check of the branch · December 27, 2026
+
+The game is unchanged: development 0.3.1 is current. `.github/workflows/notebook-game.yml` on `toms_notebook` names version 0.3.1 in its two version lines since pull request #111, merge commit `020634b`, and its check `standalone-game` passes on that commit with the export step. The next version of the game needs its number in the same two lines. The file lies outside `game/`, so the change needs the owner's word.
+
 ## Two drawing journeys for TN-12 · December 26, 2026
 
 The game is unchanged: development 0.3.1 is current. [What makes a player draw a second line](../competitor-learning-2026-12-24/README.md) records the journeys on Line Rider and Draw a Stickman. Evidence class: sources, page reports and page code read by agents, plus inference; no person played.

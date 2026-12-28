@@ -15,6 +15,7 @@ import {
 import { addSparks, happen } from '../feel.js';
 import { t } from '../i18n.js';
 import { addLessons } from '../lessons.js';
+import { MODE_GOAL_KEYS } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import {
   advanceRound,
@@ -67,8 +68,9 @@ export class PlayScene extends Phaser.Scene {
     this.steerPointers = this.state.players.map(() => null);
     this.reducedMotion = prefersReducedMotion();
     this.updateGround = addGround(this, 'play');
-    // 音量的那一行在场地上的图形之前创建，图形从它的上面经过
+    // 音量的那一行与目标在场地上的图形之前创建，图形从它们的上面经过。目标在整局里都写在时钟的下面
     addVolumeKeys(this);
+    addText(this, width / 2, 66, t(MODE_GOAL_KEYS[data.mode]), SIZES.smallestText).setOrigin(0.5, 0);
 
     // sprite 的 x 与 y 是碰撞用的圆的圆心，图形可以比这个圆大
     const { width: figureWidth, height: figureHeight, centre } = PLAYER_FIGURE;

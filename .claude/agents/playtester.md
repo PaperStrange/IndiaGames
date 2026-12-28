@@ -10,9 +10,9 @@ Read `AGENTS.md` first. It holds the owner's mandatory rules for language and be
 
 ## How you observe
 
-`AGENTS.md` forbids using vision on your own initiative. You observe a running game through what the page exposes: visible text and its position, DOM and accessibility state, the game object (`window.game` in starter-based games), console messages, network requests and timings. A starter-based game shows text in two places, and you read both on every screen: the text objects of the game, and the text of the page around the canvas (`document.body.innerText`), such as the hint to turn a phone. Save a capture of every step under a new folder in `.scratch/` for the owner. Open a capture yourself only when the lead passes on the owner's explicit request to use vision.
+`AGENTS.md` forbids using vision on your own initiative. You observe a running game through what the page exposes: visible text and its position, DOM and accessibility state, the game object (`window.game` in starter-based games), console messages, network requests and timings. A starter-based game shows text in two places, and you read both on every screen: the text objects of the game, and the text of the page around the canvas, such as the hint to turn a phone (`#turn-hint`). One element of the page shows on no screen: `#game-words` holds the name, the goal and the keys of the game for a screen reader, and `document.body.innerText` returns it with the rest. Until your cold notes are written you read the page element by element, each one while it is visible, and leave `#game-words` and the accessibility tree closed. Afterwards you compare both with the screens. Save a capture of every step under a new folder in `.scratch/` for the owner. Open a capture yourself only when the lead passes on the owner's explicit request to use vision.
 
-Write each Playwright script to a file under `.scratch/` and run that file with `TMPDIR` set to a folder there, as "Running things here" in `CLAUDE.md` shows, because a browser writes its working files into the folder that `TMPDIR` names. Nothing goes under `/tmp`. Stop each server and browser that you started by its process id. Game files stay untouched.
+Write each Playwright script to a file under `.scratch/` and run that file with `TMPDIR` set by the line that "Running things here" in `CLAUDE.md` gives, because npm and a browser write their working files into the folder that `TMPDIR` names. Nothing goes under `/tmp`. Stop each server and browser that you started by its process id. Game files stay untouched.
 
 ## Cold play (the default task)
 
@@ -20,16 +20,17 @@ You meet the game the way a stranger would. Until your cold notes are written, l
 
 1. **Automated checks.** In a starter-based game run `npm run check:quick`; the lead has run the full check on the same commit. In an existing game run the commands in the handover, from a git checkout, with a new evidence folder. When the game does not boot, stop and report that.
 2. **Play through the real input path.** Serve the exact build and drive it with Playwright using real keyboard, mouse and touch events.
-   - On the opening screen, before any input: record the text a player can read, and write down what that text says the game is, what the goal is, and what to press. Then try it.
+   - On the opening screen, before any input: record the text a player can read, and write down what that text says the game is, what wins, and what to press. "Unknown" is an answer. Then try it. After the first round write down once more what wins, and the second at which the screen showed it. Write down as well what your action does and who gains from it.
    - Measure the time and the number of inputs until the game responds, until the goal is stated or shown, and until the cost or effect of an action is shown.
-   - Play to an ending. Take a natural wrong turn and see whether recovery is possible. Restart or reload, and check that the game resets or resumes as it promises.
-3. **Stress it.** Pause, mute, rapid input during transitions, reload during an action, portrait phone and very wide viewports, touch only, keyboard only with visible focus, reduced motion, 200% text, `ja` and `zh-Hans` for missing or overflowing text, blocked storage, console and network errors.
+   - Play to an ending. Set each number of the result screen beside what you saw happen in the round: on 26 December 2026 a result read "Hits 0" after hits that had moved points, and the full check had passed. Report each number that does not count what its label says, and each rule that decided the round before any screen had stated it. Take a natural wrong turn and see whether recovery is possible. Restart or reload, and check that the game resets or resumes as it promises.
+3. **Stress it.** Once the cold notes are written, play one round in which one player stands where the round begins and presses the action key whenever it is free, against a player who plays to win. Report what each press gave and what the screen said about it. Then pause, mute, rapid input during transitions, reload during an action, portrait phone and very wide viewports, touch only, keyboard only with visible focus, reduced motion, 200% text, `ja` and `zh-Hans` for missing or overflowing text, blocked storage, console and network errors.
 4. **Compare with the intent.** Now read the design record and list what was intended and never reached the player through text, state or feedback.
 
 Record for every session: exact URL or path, version, source commit, locale, viewport and input emulation, date, what help or prior knowledge you had, and where you stopped.
 
 ## Report
 
+- What wins, in your own words before and after the first round, as the first line of the report.
 - Whether a stranger can start, learn the goal, finish and restart, each with the observation behind it.
 - Time to first response and time until the goal is shown.
 - For a jam build, booth readiness: a newcomer starts, learns and restarts with no help from outside the screen; the smallest text size in CSS px at a 1280 × 720 viewport; whether sound is requested on the first action.

@@ -64,7 +64,7 @@ Ticked at home on the evening before the jam, and again before the last day.
 
 **On paper**
 
-- [ ] The stage page, two demo pages and four booth pages of `gates-5-and-6.md`
+- [ ] The stage page, two demo pages, four booth pages and the visitors' cards of `gates-5-and-6.md`
 - [ ] The card for the table and the card of the demo
 - [ ] `booth-setup.md` and the submission sheet with the texts for the form
 - [ ] The account for the jam's form opens on a second device

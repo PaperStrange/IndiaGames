@@ -62,6 +62,11 @@ export const LESSON_CONTROLS = {
   touch: { steer: 'fingerSteer', dash: 'fingerDash' },
 };
 
+// session build 的标题画面不显示 tagline，所以 tagline 说出的每一条规则都要在一局进行的时候再说一次。
+// 每一项的 key 是英文 tagline 的一部分，全部 key 用空格连起来就是整个 tagline。
+// 值是说出同一条规则的那一项教学（LESSONS 里的 id）；由目标的那一行说出时写 'goal'，这一部分没有说出规则时写 null
+export const TAGLINE_RULES = { 'Gather the light.': 'gather', 'Dash through the dark.': 'smash' };
+
 // 代替每个玩家操作的 bot，按玩家编号排列。每个 bot 是 (round, index) => { x, y, act }，说明见 src/bots.js。
 // COLLECTING_BOT 让玩家得分，LOSING_BOT 让玩家出局
 export const BOTS = [collectMotes, huntShades];
@@ -165,7 +170,8 @@ function endRound(reason) {
 
 // listFigures() 返回此刻画在场地上的 Phaser 对象，文字不在里面：
 //   players  按玩家编号排列的玩家图形，已经出局的玩家是 null
-//   marks    画在一个玩家上面的标记，每一项是 { object, player }，player 是玩家的编号
+//   marks    画在一个玩家上面的标记，每一项是 { object, player, under }，player 是玩家的编号，under 是标记下面的图形。
+//            一个玩家由几个图形组成的游戏，players 写出代表他的那一个，under 写出标记画在上面的那一个，其余的写在 others 里
 //   others   其余会移动或者很快消失的图形
 function listFigures() {
   const play = window.game.scene.getScene('play');
@@ -173,7 +179,7 @@ function listFigures() {
   const others = [...play.motes.getChildren(), ...play.shades.getChildren(), ...stillBursts.map(({ object }) => object)];
   return {
     players: play.playerSprites.map((sprite) => (sprite.visible ? sprite : null)),
-    marks: play.refusalMarks.map((object, player) => ({ object, player })).filter(({ object }) => object.visible),
+    marks: play.refusalMarks.map((object, player) => ({ object, player, under: play.playerSprites[player] })).filter(({ object }) => object.visible),
     others: others.filter(({ visible }) => visible),
   };
 }
