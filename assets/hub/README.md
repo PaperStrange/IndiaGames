@@ -27,8 +27,8 @@ available through its pinned `source_url`. Where `captured_at` is null, the
 record dates the evidence run and gives no exact time for the single frame.
 
 The four earlier captures have the same details in the version of that manifest
-that was committed together with the picture. The two pictures from an image
-generator are recorded in
+that was committed together with the picture. The origin of
+`vellum-alpha-02.webp` is recorded in
 [the asset catalog of 3 December 2026](../../docs/ui-art-2026-12-03/catalog.json).
 
 Preserve each game's existing content and art rights when reusing these files;
