@@ -19,7 +19,7 @@ The game's folder holds `WAVES.md`. For a game that lacks it, `producer` writes 
 | A row that writes `src/looks/` or `src/art.js` | After every change to a look or a texture | `npm run check:layout` and `npm run check:look -- --short <look id>` |
 | The same row | At its end, before its last commit | `npm run check:look -- <look id>` |
 | A row that writes `src/locales.js` | After every change to a text | `npm run check:layout` |
-| A row that moves a text or changes its size in `src/scenes/` | After every such change | `npm run check:layout`. In a game from the starter of `fb3fd7b` a change of the title or the result screen also takes `node tests/sound-browser.mjs`, which measures the place of the game's name there |
+| A row that moves a text or changes its size in `src/scenes/` | After every such change | `npm run check:layout`, which also measures the place of a long name of the game on the title and the result screen |
 | A row that writes `src/sounds.js` | Before its commit | `node tests/sound-browser.mjs` |
 | A row that writes `tests/browser.mjs` | Before its commit, on the build of the quick check | `node tests/browser.mjs` |
 | The lead | When all reports are in and no agent runs | `npm run check` |
