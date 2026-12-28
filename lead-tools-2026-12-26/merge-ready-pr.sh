@@ -29,6 +29,10 @@ if [ "$(gh api "$repository/pulls/$number" --jq '.draft')" = "true" ]; then
   gh api -X POST "$repository/pulls/$number/ccr/ready_for_review" > /dev/null
 fi
 
+# 自动 reviewer 在 pull request 打开或者标记为 ready 之后才开始：等它对当前 head 的 review 结束。
+# 它的 finding 以 review comment 的形式出现，由后面一步拦住
+bash /home/user/IndiaGames/.scratch/wait-automatic-review.sh "$number"
+
 # draft 标记为 ready 会触发新的 release-gate：每 15 秒读取一次，直到全部 release-gate 都有 conclusion，最多 24 次
 attempt=0
 conclusion=""
@@ -45,9 +49,6 @@ if [ "$conclusion" != "success" ]; then
   echo "release-gate conclusion: ${conclusion:-none}: not merged"
   exit 1
 fi
-
-# 自动 reviewer 还在 review 时等它结束；它的 finding 以 review comment 的形式出现，由下面一步拦住
-bash /home/user/IndiaGames/.scratch/wait-automatic-review.sh "$number"
 
 review_comments=$(gh api "$repository/pulls/$number/comments" --jq 'length')
 if [ "$review_comments" != "0" ]; then
