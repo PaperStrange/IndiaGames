@@ -101,7 +101,7 @@ After the jam, `/jam-keep` puts what people did with the build, the team's measu
 
 1. **Playable every hour.** When the build has been broken for an hour, additions stop until it runs.
 2. **One verb.** A second mechanic enters once the first is worth playing.
-3. **Scope in three tiers**: Must, Should, Could, written at hour 1 in `DESIGN.md`. Cuts start from the bottom.
+3. **Scope in three tiers**: Must, Should, Could, written at hour 1 in `DESIGN.md`. Cuts start from the bottom. One line beside them names the act and the thing that stands against it. An addition to the rules of the game enters Should or Could when it works on one of the two, and its entry says on which and what would be funny to watch (card G-45 in `docs/knowledge/game-design.md`).
 4. **Feel before content.** Sound, a visible response and a number on every action come before a second level.
 5. **Teaching happens on the game screen.** One line that disappears once the player has done the thing.
 6. **The theme is the rule.** The pitch names the meaning of the theme that the mechanic is built on.
