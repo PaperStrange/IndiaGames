@@ -8,7 +8,7 @@ For the owner and the lead. Friends can be on holiday or late with an answer. Th
 
 | Reading | The smallest number that counts | Who can stand in | The last day | Without it |
 |---|---|---|---|---|
-| Two people finish a round with no help (gate 3), and name the theme (gate 2) | One pair that is new to the game, watched | A person of the house who has met neither the game nor its pitch takes one seat. One guest beside the owner gives gate 2 alone. | 2 January; then the visitors' part of rehearsal 3 on 10 or 17 January | "Not tested". Both gates are asked again in the 48 hours, at hour 20 to 24. |
+| Two people finish a round with no help (gate 3), and name the theme (gate 2) | One pair that is new to the game, watched | A person of the house who has met neither the game nor its pitch takes one seat. One guest beside the owner gives gate 2 alone. A pair at an open evening gives gate 3 alone ([`open-evening.md`](open-evening.md)). | 2 January; then the visitors' part of rehearsal 3 on 10 or 17 January | "Not tested". Both gates are asked again in the 48 hours, at hour 20 to 24. |
 | One sentence said back (gate 1) | One person who has not seen the game | By telephone, from any place | The same | The owner tests the sentence at the jam before it goes onto the card. |
 | A laugh or a shout within 30 seconds, and another round unasked | One pair, watched | A pair at an open evening ([`open-evening.md`](open-evening.md)) | The same | The repairs begin with the opening thirty seconds, from the owner's own round. |
 | The name of the game a day later | One person | A pair from afar ([`from-afar.md`](from-afar.md)) | The day after the last session, at the latest 18 January | The name keeps its size on the title and on the result screen. |
@@ -24,7 +24,7 @@ For the owner and the lead. Friends can be on holiday or late with an answer. Th
 | Starts, learns and restarts with no help (gate 6) | One pair that is new to the game, at the booth | Nobody: with the owner in a seat the gate reads "not tested" | The same | The booth of the jam is the first test, in its last hour before the demos. |
 | The screens read from two metres and from the back of the room | One person who has not played | A person who has played reads them, marked "has played". The owner alone gives the smallest line read with ease. | The same | The sizes stay as the starter has them. |
 | The first act of one player against the other, in seconds | One round of two newcomers | The first round of the pair at the booth, from the log or the stopwatch | The same | One guest and one practised player play the demo at the jam. |
-| The one sentence, passed from a listener to a third person | Two people, by telephone | Two others, once | The morning of the same day | The owner chooses the words. |
+| The one sentence, passed from a listener to a third person | Two people, by telephone | Two others, once | The morning of 10 January | The owner chooses the words. |
 | Two gamepads in the game | The owner alone, with one gamepad after the other | One more person | 7 January; at the latest 10 January | Both players use the keyboard. |
 
 ## Other readings

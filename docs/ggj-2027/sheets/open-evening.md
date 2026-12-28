@@ -1,6 +1,6 @@
 # A visit to an open evening at the owner's site
 
-For the owner, printed on both sides of one page: the laptop on the front, the rest on the back. The visit lies between rehearsal 2 and rehearsal 3 and shows the game of 2 January 2027 to two people who have never seen it, for about 25 minutes. Whether you go is open. Blank form: people are labels, and the words are theirs. The Simplified Chinese and Japanese lines are drafts until a fluent person has read them.
+For the owner, printed on both sides of one page: the laptop on the front, the rest on the back. The visit shows the game of 2 January 2027 to two people who have never seen it, for about 25 minutes. Whether you go is open. Blank form: people are labels, and the words are theirs. The Simplified Chinese and Japanese lines are drafts until a fluent person has read them.
 
 Game and commit, as the lead's message names them: ________________________
 

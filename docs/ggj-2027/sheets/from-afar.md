@@ -11,7 +11,7 @@ For the owner. Friends who are on holiday can play a game of ours where they are
 | Plays | The game of 2 January, two people in the same room at one laptop, or at one telephone held sideways | Tom's Notebook 0.3.1, on a telephone or a laptop |
 | Who fits | Two people who have met neither this game nor its sentence and take no other part in [`people.md`](people.md) | A person who has never seen this game. A person who takes a seat with another game later still fits. |
 | From | The day on which you have said yes to the public page and tried the link | Now |
-| Counts until | The evening of 7 January 2027. A later answer is kept and serves the work after rehearsal 3. | The same |
+| Counts until | The evening of 7 January 2027. A later answer is kept and serves the work after rehearsal 3. | No last day: the jam does not need this answer. |
 
 ## Before a pair gets the link
 

@@ -31,9 +31,9 @@ Without another hour of the owner the demo is at 15:00, and the clock times belo
 |---|---|---|---|
 | Seven | Two people, cold. One of them then practises for the second showing. | Showing 1: pair B plays; watchers 1 and 2 sit in the audience. Showing 2: watcher 3 comes at 15:10, waits outside, and plays with the practised player. Then pair B plays at the booth, which tries the reset of the table. | Gates 1, 5 and 6, both ways to choose the players, and gates 2 and 3 where they are open |
 | Six | The same | As with seven, without watcher 2. Watcher 1 takes the readings of watcher 2. | The same |
-| Five | The same | Showing 1 alone, with pair B and watcher 1. Watcher 1 takes the readings of watcher 2. | The same, without the second way |
-| Four | Two people, cold. One of them practises. | One showing: the third person plays with the practised player, and the fourth is watcher 1 and takes the readings of watcher 2. Then the third and the fourth play at the booth. | Gates 1, 5 and 6, and gates 2 and 3 where they are open. The seconds of two newcomers come from the first round of pair A. |
-| Three | The same | One showing: the third person answers gate 1 on arrival, reads the title of the booth from two metres, and plays with the practised player. The other one of pair A is the audience. | Gates 1 and 6, gates 2 and 3 where they are open, and gate 5 by one person |
+| Five | Two people, cold; nobody practises | Showing 1 alone, with pair B and watcher 1. Watcher 1 takes the readings of watcher 2. Then pair B plays at the booth. | The same, without the second way to choose the players |
+| Four | Two people, cold. One of them practises. | One showing: the third person plays with the practised player, and the fourth is watcher 1 and takes the readings of watcher 2. Then pair A plays one more round at the booth while the fourth reads its title screen and its play screen from two metres, and after that the third and the fourth play. | Gates 1, 5 and 6, and gates 2 and 3 where they are open. The seconds of two newcomers come from the first round of pair A. |
+| Three | Two people, cold. One of them practises. | One showing: the third person answers gate 1 on arrival, looks at the title for two seconds, reads it aloud from two metres, and plays with the practised player. The other one of pair A is the audience. After the demo pair A plays one more round at the booth, and the third person reads the play screen from two metres. | Gate 1; gate 6, with the play screen read by a person who has played; gates 2 and 3 where they are open; gate 5 by one person |
 | Two | Two people, cold. Before they sit down, one of them reads the title screen from two metres. | One showing for practice: both play, and they know the game. | Gate 6, with the play screen read by a person who has played; gate 5 from their cards of the booth; gates 2 and 3 where they are open |
 | One | Left out | The visitor is the audience, and the owner plays the round with the keys of both players. The visitor writes the card and reads the screens from the back of the room. Then the two play at the booth, with the owner in the second seat. | Gate 1, and gate 5 by one person. Gate 6 reads "not tested". |
 | None | Left out | The owner gives the demo alone, with a clock. | No gate. "Not tested" stands beside each. |
@@ -48,6 +48,7 @@ On the day itself the part runs with the people who are there, by the row of the
 
 | | Visitors on 10 January | Visitors on 17 January |
 |---|---|---|
+| The closing row of "The hours" | All of it on 10 January | On 10 January the lessons of the technical part and `/checkpoint`; on 17 January the results of the gates, the lessons of the visitors' part and `/jam-keep` |
 | The question a day later | 11 January | 18 January |
 | Repairs that the visitors name | At most four, from 11 to 15 January | At most two, from 18 to 20 January |
 | Repairs from 11 to 15 January | The visitors' | At most two, from the technical part, answers from afar and the owner's own rounds, each under its label |
@@ -101,7 +102,7 @@ The card has five parts: the call for the players, the one sentence, the name of
 | 1 | Pair B: two guests | |
 | 2 | Watcher 3 and one of pair A: one guest and one practised player | |
 
-With one showing, the first round of pair A at the booth gives the number for two newcomers; it stands on their booth page. The owner picks with both numbers and with what the audience did in those seconds. Each number comes from a single round, and the audience of the second showing has seen the game once.
+With four visitors or three, the first round of pair A at the booth gives the number for two newcomers; it stands on their booth page. With five, pair B gives that number in the demo, and the number for one guest and one practised player reads "not tested". The owner picks with the numbers that exist and with what the audience did in those seconds. Each number comes from a single round, and the audience of the second showing has seen the game once.
 
 ### Questions to the owner's site
 
