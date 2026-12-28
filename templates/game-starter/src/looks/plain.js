@@ -57,6 +57,7 @@ export const plain = {
     blue: '#7bdff2',
     violet: '#9b5de5',
     red: '#ef476f',
+    paleRed: '#ff7d93',
     black: '#000000',
   },
 
@@ -77,7 +78,7 @@ export const plain = {
     main: { ink: 'cream' },
     quiet: { ink: 'grey' },
     gain: { ink: 'yellow', plate: 'night' },
-    loss: { ink: 'red', plate: 'night' },
+    loss: { ink: 'paleRed', plate: 'night' },
     chosen: { ink: 'night', plate: 'yellow' },
     other: { ink: 'cream', plate: 'slate' },
   },

@@ -5,7 +5,7 @@ export const MODE_PLAYER_COUNTS = { solo: 1, duo: 2 };
 // 只写一个 mode 时（例如 ['duo']），标题画面不显示选择，每一局都用这个 mode
 export const OFFERED_MODES = ['solo', 'duo'];
 
-// 标题画面打开的时候已经选中的 mode：提供的 mode 里玩家最多的一个
+// 标题画面打开的时候已经选中的 mode，它后面的演示也用这个 mode：提供的 mode 里玩家最多的一个
 export const DEFAULT_MODE = OFFERED_MODES.reduce((most, mode) => (MODE_PLAYER_COUNTS[mode] > MODE_PLAYER_COUNTS[most] ? mode : most));
 
 // 每个 mode 显示给玩家的文字在 locales.js 里的 key

@@ -1,19 +1,24 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
+import { DEFAULT_MODE, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import {
   advanceRound,
   canDash,
   chasedPlayerIndex,
   comboMultiplier,
   createRoundState,
+  endingProgress,
   isDashRefused,
+  isDecisive,
   isIn,
   isTap,
   pickupMote,
   pickupScore,
+  ROUND_PHASES,
   roundEndReason,
+  roundPhase,
   roundResult,
+  settleLead,
   shadeSpawnDelay,
   shadeSpeed,
   smashScore,
@@ -37,11 +42,16 @@ function loseEveryLife(round, index) {
   return { round: current, outcomes };
 }
 
-test('every offered mode has a player count, and the first one is the default', () => {
+test('every offered mode has a player count', () => {
   assert.ok(OFFERED_MODES.length > 0);
   for (const mode of OFFERED_MODES) assert.ok(MODE_PLAYER_COUNTS[mode] > 0, `${mode} has a player count`);
   assert.equal(MODE_PLAYER_COUNTS.solo, 1);
   assert.equal(MODE_PLAYER_COUNTS.duo, 2);
+});
+
+test('the title screen opens with the offered mode that has the most players', () => {
+  assert.ok(OFFERED_MODES.includes(DEFAULT_MODE));
+  assert.equal(MODE_PLAYER_COUNTS[DEFAULT_MODE], Math.max(...OFFERED_MODES.map((mode) => MODE_PLAYER_COUNTS[mode])));
 });
 
 test('a round holds one entry per player with full lives, and an unknown mode stops at once', () => {
@@ -143,6 +153,58 @@ test('the round ends when the time is up', () => {
   const { round: late } = advanceRound(round, TUNING.roundSeconds + 1, TUNING);
   assert.equal(late.secondsLeft, 0);
   assert.equal(roundEndReason(late), 'timeUp');
+});
+
+test('a round goes through its phases in order: the opening, the play and the last seconds', () => {
+  const { opening, ending, roundSeconds } = TUNING;
+  assert.ok(opening.safeSeconds + ending.seconds < roundSeconds, 'each phase has its own time');
+  const phaseAfter = (seconds) => roundPhase(advanceRound(createRoundState('duo', TUNING), seconds, TUNING).round, TUNING);
+  assert.deepEqual([0, opening.safeSeconds, roundSeconds - ending.seconds].map(phaseAfter), ROUND_PHASES);
+  assert.equal(phaseAfter(opening.safeSeconds / 2), 'opening');
+  assert.equal(phaseAfter(roundSeconds - ending.seconds - 0.1), 'playing');
+  assert.equal(phaseAfter(roundSeconds), 'ending');
+});
+
+test('the progress of the ending runs from 0 to 1, and before the ending there is none', () => {
+  const { ending, roundSeconds } = TUNING;
+  const progressAfter = (seconds) => endingProgress(advanceRound(createRoundState('duo', TUNING), seconds, TUNING).round, TUNING);
+  assert.deepEqual([0, roundSeconds - ending.seconds - 0.1].map(progressAfter), [null, null]);
+  assert.deepEqual([ending.seconds, ending.seconds / 2, 0].map((secondsLeft) => progressAfter(roundSeconds - secondsLeft)), [0, 0.5, 1]);
+});
+
+test('the gains of one step are decisive when they take the lead from the other player in the ending', () => {
+  const pickUp = (index) => (round) => pickupMote(round, index, TUNING).round;
+  const smash = (index) => (round) => touchShade(startDash(round, index, TUNING), index, TUNING).round;
+  // 一步里的得分按顺序发生，全部算完之后决定谁领先
+  const playStep = (before, ...gains) => {
+    const scored = gains.reduce((round, gain) => gain(round), before);
+    const after = settleLead(scored);
+    return { after, isDecisive: isDecisive(scored, after, TUNING) };
+  };
+  const inEnding = advanceRound(createRoundState('duo', TUNING), TUNING.roundSeconds - TUNING.ending.seconds, TUNING).round;
+  const first = playStep(inEnding, pickUp(0));
+  assert.equal(first.isDecisive, false, 'the first player who leads takes the lead from nobody');
+  const tied = playStep(first.after, pickUp(1));
+  assert.equal(tied.isDecisive, false, 'a tie leaves the lead where it was');
+  assert.equal(playStep(tied.after, pickUp(0)).isDecisive, false, 'the player who led before the tie leads on');
+  assert.equal(playStep(tied.after, smash(1)).isDecisive, true, 'a broken shade counts as well');
+  const overtaken = playStep(tied.after, pickUp(1));
+  assert.equal(overtaken.isDecisive, true);
+  assert.equal(overtaken.after.lastLeader, 1, 'the player who did it leads now');
+
+  // 同一步里两个玩家都得分：玩家 1 的得分先算，他只在两次计算之间领先
+  assert.equal(playStep(overtaken.after, smash(0), smash(1)).isDecisive, false, 'the leader before the step leads after it');
+  const drawn = playStep(overtaken.after, smash(0), smash(1), pickUp(0));
+  assert.deepEqual(drawn.after.players.map(({ score }) => score), [70, 70]);
+  assert.equal(drawn.isDecisive, false, 'the step ends in a tie');
+  assert.equal(playStep(drawn.after, pickUp(1)).isDecisive, false, 'the leader before the tie leads on');
+  assert.equal(playStep(drawn.after, pickUp(0)).isDecisive, true);
+
+  const early = playStep(playStep(createOpenRound('duo'), pickUp(0)).after, pickUp(1)).after;
+  assert.equal(playStep(early, pickUp(1)).isDecisive, false, 'before the ending there is time to answer');
+
+  const alone = advanceRound(createRoundState('solo', TUNING), TUNING.roundSeconds - TUNING.ending.seconds, TUNING).round;
+  assert.equal(playStep(playStep(alone, pickUp(0)).after, pickUp(0)).isDecisive, false, 'a player alone has nobody to overtake');
 });
 
 test('time runs down each timer, ends a combo after its window and asks for shades on schedule', () => {

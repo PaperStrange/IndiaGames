@@ -10,6 +10,7 @@ import packageInfo from '../package.json' with { type: 'json' };
 import { LESSONS } from '../src/lessons.js';
 import { LOCALES, resources } from '../src/locales.js';
 import { MODE_CONTROLS_KEYS, MODE_GOAL_KEYS, OFFERED_MODES } from '../src/modes.js';
+import { TEXT_SIZE_NAME_KEYS, TEXT_SIZES } from '../src/text-size.js';
 import { TUNING } from '../src/tuning.js';
 import { END_REASONS, FIELD_TEXTURES, readResult, readRound, TAGLINE_RULES } from './game.mjs';
 import { openStepped, readAccessibilityTree, readTextPlace, watch, watchAudio } from './page.mjs';
@@ -19,6 +20,7 @@ import {
   CHECKED_KEYS,
   CHECKED_MODE,
   createKeyHolder,
+  fillText,
   isSceneActive,
   lessonWords,
   playToEnd,
@@ -42,13 +44,22 @@ const readTexts = (page, sceneKey) =>
   );
 const readTitleTexts = (page) => readTexts(page, 'title');
 
-// 画面上的文字都画在 canvas 上。屏幕阅读器读得到的是页面文字：游戏的名称，每个 mode 的目标与每个玩家的按键
-async function assertAccessibleWords(page, lang, label) {
+// 一局里内容是 words 的文字有几个 tween
+const countTweensOf = (page, words) =>
+  page.evaluate((content) => {
+    const { children, tweens } = window.game.scene.getScene('play');
+    return tweens.getTweensOf(children.list.find((object) => object.text === content)).length;
+  }, words);
+
+// 画面上的文字都画在 canvas 上。屏幕阅读器读得到的是页面文字：游戏的名称，每个 mode 的目标与每个玩家的按键，
+// 文字的尺寸（size 是 TEXT_SIZES 的一项），全屏与回到标题画面的按键
+async function assertAccessibleWords(page, lang, label, size = TEXT_SIZES[0]) {
   const translation = resources[lang].translation;
   const { pictures, texts } = await readAccessibilityTree(page);
   assert.deepEqual(pictures, [translation.title], `${label}: the game is one picture with the name of the game`);
-  for (const key of OFFERED_MODES.flatMap((mode) => [MODE_GOAL_KEYS[mode], ...MODE_CONTROLS_KEYS[mode]])) {
-    const words = translation[key].replace(/\s+/g, ' ');
+  const keys = [...OFFERED_MODES.flatMap((mode) => [MODE_GOAL_KEYS[mode], ...MODE_CONTROLS_KEYS[mode]]), 'fullScreen', 'toTitle'];
+  const wanted = [...keys.map((key) => translation[key]), fillText(translation.textSize, { name: translation[TEXT_SIZE_NAME_KEYS[size]] })];
+  for (const words of wanted.map((text) => text.replace(/\s+/g, ' '))) {
     assert.ok(texts.includes(words), `${label}: the accessibility tree holds "${words}"`);
   }
 }
@@ -144,7 +155,7 @@ try {
   for (const lang of LOCALES) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     await watch(page, `dist-session ${lang}`);
-    const { stepUntil } = await openStepped(page, builtFileUrl('dist-session', { lang }));
+    const { step, stepUntil } = await openStepped(page, builtFileUrl('dist-session', { lang }));
     const texts = await readTitleTexts(page);
     assert.ok(texts.includes(resources[lang].translation.title), `${lang}: the title shows`);
     assert.ok(!texts.includes(resources[lang].translation.tagline), `${lang}: the session build shows no tagline`);
@@ -155,6 +166,11 @@ try {
     await page.keyboard.press('KeyL');
     await stepUntil(`the page switches to ${nextLang}`, 1, (locale) => document.documentElement.lang === locale, nextLang);
     await assertAccessibleWords(page, nextLang, `dist-session, L from ${lang} to ${nextLang}`);
+    // 换语言之后标题画面在下一步里重新建立，B 键在这之后按下
+    await step(2);
+    await page.keyboard.press('KeyB');
+    await step(2);
+    await assertAccessibleWords(page, nextLang, `dist-session ${nextLang}, after a press of B`, 'large');
     const { languages } = readMeasures((await saveSession(page)).session);
     assert.deepEqual(languages.map(({ locale }) => locale), [lang, nextLang], `${lang}: the log holds the language at the start and the one chosen by L`);
     await page.close();
@@ -182,7 +198,7 @@ try {
     }
   }
   passed(`the session build states the goal at the start of a round and on the result screen after ${END_REASONS.join(' and ')}, with ${OFFERED_MODES.join(' and ')}, in ${LOCALES.join(', ')}: ${OFFERED_MODES.map((mode) => `"${goalOf('en', mode)}"`).join(' and ')}`);
-  passed(`the accessibility tree holds the name of the game, the goal and the keys of each player in ${LOCALES.join(', ')}: on the title screen of both builds, after a press of L, during a round and on the result screen`);
+  passed(`the accessibility tree holds the name of the game, the goal, the keys of each player, the text size and the keys for the full screen and the title screen in ${LOCALES.join(', ')}: on the title screen of both builds, after a press of L and of B, during a round and on the result screen`);
 
   // ---------- session build：一局，结算，再一局，然后保存 ----------
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
@@ -202,11 +218,12 @@ try {
     const { isInside, hides } = await readTextPlace(page, 'play', goal);
     assert.ok(isInside, `the goal lies inside the screen (reading ${readingCount})`);
     assert.deepEqual(hides, [], `no figure passes under the goal (reading ${readingCount})`);
+    assert.equal(await countTweensOf(page, goal), 0, `the goal keeps still (reading ${readingCount})`);
     for (const texture of await page.evaluate(() => window.listFigures().others.map((object) => object.texture.key))) seenTextures.add(texture);
   };
-  const acts = await playToEnd(page, stepAndReadGoal);
+  const { acts } = await playToEnd(page, stepAndReadGoal);
   assert.ok(FIELD_TEXTURES.every((texture) => seenTextures.has(texture)), `${FIELD_TEXTURES.join(' and ')} were on the field during the round`);
-  passed(`the session build shows the goal under every figure at each of ${readingCount} readings during a round with ${CHECKED_MODE}`);
+  passed(`the session build shows the goal, still and under every figure, at each of ${readingCount} readings during a round with ${CHECKED_MODE}`);
   passed(`the round of the session build teaches what its title leaves out: ${readTaughtRules(shownLessons, goalOf('en', CHECKED_MODE)).join('; ')}`);
   const { reason } = await readResult(page);
   await waitForLogFrame(page);

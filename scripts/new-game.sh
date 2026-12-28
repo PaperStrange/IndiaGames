@@ -42,21 +42,29 @@ Edit these by hand:
                           the "tagline", which the build for a session with people leaves out, so TAGLINE_RULES in tests/game.mjs names the lesson that says each of its rules;
                           and the texts that begin with "controls", each player's keys on the title screen. The page gives all of them to a screen reader
   $slug/DESIGN.md         the design record
-  $slug/README.md         it describes the starter and its sample game; rewrite it for this game
+  $slug/README.md         it describes the starter and its sample game; rewrite it for this game and keep the section "Credits"
+  $slug/LICENSE           a new file with the licence that the owner chose; scripts/package-submission.sh asks for it
   $slug/src/rules.js      the rules, with their unit test tests/rules.test.mjs
-  $slug/src/tuning.js     every tuning number
+  $slug/src/tuning.js     every tuning number; demo.seed picks the round that the bots play behind the title
   $slug/src/scenes/play-scene.js
                           the round: what is on the field, and what the players do to it
   $slug/src/scenes/title-scene.js
                           a sentence that explains the game stays inside the __SESSION_BUILD__ condition
+  $slug/src/scenes/demo-scene.js
+                          the demo behind the title, played by DEMO_BOTS of src/bots.js; change it together with the round
+  $slug/src/scenes/*.js   LAYOUTS of the title, the pause and the result: usual, and large for a room that watches
   $slug/src/lessons.js    what each player is taught during a round, in which order
   $slug/src/events.js     what happens in the game, each event with its sound and its effects
   $slug/src/sounds.js     every instrument and sound, and the sound that belongs to each player
   $slug/src/looks/        one file per look; index.js lists the looks and names the look of the game; remove the looks that the game does not use
   $slug/src/art.js        the textures of the things on the field, in the colours of the look
+  $slug/src/assets/       drawings and recordings by people; its README.md gives the names, the sizes and the line for "Credits"
   $slug/src/bots.js       how a bot plays each player, with its unit test tests/bots.test.mjs; change it together with the rules
-  $slug/tests/game.mjs    the keys, the names, the textures and the sounds of this game, how the browser checks read a round, every way in which it can end, the bot of each player;
-                          change it together with the rules
+  $slug/tests/game.mjs    the keys, the names, the textures and the sounds of this game, how the browser checks read a round and the demo,
+                          every way in which a round can end, the bot of each player, the act between the players, the decisive acts;
+                          change it together with the rules and with its unit test tests/game.test.mjs
+  $slug/tests/room-texts.mjs
+                          which texts the room reads on a large screen
   $slug/tests/browser.mjs remove the parts that check what this game does not have, such as a refused action or a player who is out
 
 Then:
@@ -64,11 +72,16 @@ Then:
 After every change:
   npm run check:quick
 After every change to a text, its size or its place, and after every change to a look:
-  npm run check:layout    lists every text or sign that overlaps another or leaves the screen, and every text too small for a phone, in every look and language
+  npm run check:layout    lists every text or sign that overlaps another or leaves the screen, in every look and language and in both text sizes,
+                          and every text too small for a phone or for the room in front of a large screen
 After every change to a look, in English alone:
   npm run check:look -- --short
 When the look is finished:
   npm run check:look      measures the texts, the players, the other figures and the signs on every screen; a look id at the end measures another look
+After a change to the rules or the bots:
+  npm run play:rounds     prints when the players meet and when the lead last changes, round by round
+Before a booth or a stage:
+  npm run check:stage     the demo, the ways back to the title, full screen; dist/index.html is the file, ?size=large the text size for a stage
 For people who play while somebody watches:
   npm run build:session   writes dist-session/index.html, which opens by double click; the key 0 saves the log
 NEXT

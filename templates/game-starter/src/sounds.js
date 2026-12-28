@@ -1,26 +1,52 @@
 import * as Tone from 'tone';
 
-// 全部声音与音乐，用 Tone.js 合成，项目里没有音频文件。
+// 全部声音与音乐，用 Tone.js 合成，src/assets/ 里同名的录音代替一个声音。
 // 哪一件事播放哪个声音写在 src/events.js 里。音量单位是 dB。
 //
 // 每个声音经过同一条路径：乐器 → limiter → ceiling → master（玩家的音量）→ Tone 的 destination（静音）→ 扬声器。
-// tests/sound-browser.mjs 计算每个声音并量出大小：撞碎、受伤、一局结束比音乐大，全部声音同时响也不超过 CEILING_DECIBELS。
+// tests/sound-browser.mjs 计算每个声音并量出大小：撞碎、受伤、决定胜负、一局结束比音乐大，全部声音同时响也不超过 CEILING_DECIBELS。
 // 同一帧里可能触发多次的声音使用 PolySynth；噪声没有 PolySynth，它们通过 triggerNoise 触发。
 const MUSIC = {
   bpm: 112,
   bass: ['C2', null, null, 'C2', null, null, 'G1', null, 'A#1', null, null, 'A#1', null, 'G1', null, null],
   hat: [null, null, 'x', null, null, null, 'x', null, null, null, 'x', null, null, 'x', 'x', null],
 };
+// 一局的最后几秒里音乐上升：速度逐渐到 bpm，每一步都有 hat，低音依次经过 parts，每一部分升高 semitones 个半音。
+// 人耳听较高的低音更灵敏，所以低音的 velocity（平时是 1）逐渐降低。音乐因此与平时一样大，每个声音仍然比它大
+const MUSIC_ENDING = {
+  bpm: 144,
+  parts: [
+    { semitones: 3, velocity: 0.9 },
+    { semitones: 5, velocity: 0.85 },
+    { semitones: 7, velocity: 0.8 },
+    { semitones: 10, velocity: 0.75 },
+  ],
+};
 
 // 每个玩家自己的声音，按玩家编号排列。同一件事在两个玩家身上用同样的音名、不同的音色与音区：
 // 玩家 1 用方波，低两个八度；玩家 2 用三角波。撞碎的鼓声与 dash 的噪声也一个低、一个高。
 // 失去生命的声音（hurt）对两个玩家使用同一种锯齿波，只有音区不同。
-//   semitones  音高移动的半音数
-//   thump      撞碎时的鼓声
-//   noise      dash 的噪声：type 是噪声的种类，filter 与 hertz 决定留下哪一部分
+//   semitones      音高移动的半音数
+//   thump          撞碎时的鼓声
+//   recordingRate  播放录音的速度，速度越快声音越高
+//   noise          dash 的噪声：type 是噪声的种类，filter 与 hertz 决定留下哪一部分
 export const PLAYER_VOICES = [
-  { oscillator: 'square', volume: -7, semitones: -24, thump: 'C2', noise: { type: 'pink', filter: 'lowpass', hertz: 700, volume: 9 } },
-  { oscillator: 'triangle', volume: -4, semitones: 0, thump: 'C3', noise: { type: 'white', filter: 'highpass', hertz: 3000, volume: -8 } },
+  {
+    oscillator: 'square',
+    volume: -7,
+    semitones: -24,
+    thump: 'C2',
+    recordingRate: 1,
+    noise: { type: 'pink', filter: 'lowpass', hertz: 700, volume: 9 },
+  },
+  {
+    oscillator: 'triangle',
+    volume: -4,
+    semitones: 0,
+    thump: 'C3',
+    recordingRate: 1.6,
+    noise: { type: 'white', filter: 'highpass', hertz: 3000, volume: -8 },
+  },
 ];
 
 const PICKUP_NOTES = ['C5', 'D5', 'E5', 'G5', 'A5', 'C6', 'D6', 'E6'];
@@ -103,7 +129,7 @@ export function createInstruments() {
   }).connect(limiter);
   hat.volume.value = -27;
 
-  return { voices, whooshes, thump, buzz, horn, bass, hat, master };
+  return { voices, whooshes, thump, buzz, horn, bass, hat, limiter, master };
 }
 
 // NoiseSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
@@ -151,6 +177,14 @@ export const SOUNDS = {
     instruments.thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '8n', now);
     playVoice(instruments, player, ['C6'], '32n', now);
   },
+  // 三个音一个比一个高，第一个音带着撞碎时的鼓声，最后一个音留得最久
+  overtake: (instruments, now, { player }) => {
+    const [first, second, last] = ['C5', 'E5', 'G5'].map((note) => inRegister(player, note));
+    instruments.thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '8n', now);
+    instruments.horn.triggerAttackRelease(first, '16n', now);
+    instruments.horn.triggerAttackRelease(second, '16n', now + 0.09);
+    instruments.horn.triggerAttackRelease(last, '4n', now + 0.18);
+  },
   hurt: ({ buzz }, now, { player }) => {
     buzz.triggerAttackRelease(inRegister(player, 'A4'), '8n', now);
     buzz.triggerAttackRelease(inRegister(player, 'E4'), '8n', now + 0.12);
@@ -163,11 +197,74 @@ export const SOUNDS = {
   },
 };
 
+// 录音：名称 → { buffer, gain }。gain 让每段录音最大的 sample 都是 RECORDING_PEAK_DECIBELS，所以录音时离话筒多远没有关系
+const RECORDING_PEAK_DECIBELS = -3;
+const recordings = new Map();
+
+// 录音文件的内容，url 是它的 data URI，见 src/assets.js
+export async function decodeRecording(url) {
+  const response = await fetch(url);
+  return Tone.getContext().decodeAudioData(await response.arrayBuffer());
+}
+
+// buffers 是 [名称, decodeRecording 的结果] 的列表
+export function addRecordings(buffers) {
+  for (const [name, buffer] of buffers) {
+    const channels = Array.from({ length: buffer.numberOfChannels }, (unused, channel) => buffer.getChannelData(channel));
+    const peak = channels.reduce((highest, samples) => samples.reduce((loudest, sample) => Math.max(loudest, Math.abs(sample)), highest), 0);
+    if (peak === 0) throw new Error(`the recording "${name}" in src/assets/ is silent`);
+    recordings.set(name, { buffer, gain: Tone.dbToGain(RECORDING_PEAK_DECIBELS) / peak });
+  }
+}
+
+// 每次播放都有自己的 ToneBufferSource，同一段录音因此可以与它自己重叠
+function playRecording({ limiter }, { buffer, gain }, now, { player = 0 }) {
+  const source = new Tone.ToneBufferSource({ url: buffer, playbackRate: PLAYER_VOICES[player].recordingRate });
+  source.connect(limiter).start(now, 0, undefined, gain);
+}
+
+// 名称是 name 的声音：有这个名称的录音时是录音，否则是 SOUNDS 的一项
+export function triggerSound(instruments, name, now, details) {
+  if (recordings.has(name)) playRecording(instruments, recordings.get(name), now, details);
+  else SOUNDS[name](instruments, now, details);
+}
+
+// 音乐的第 step 步：{ bpm, bass, velocity, hasHat }，bass 是低音的音名，没有低音的时候是 null，velocity 是低音的力度。
+// endingProgress 见 setMusicEnding
+export function musicStep(step, endingProgress) {
+  const bass = MUSIC.bass[step];
+  if (endingProgress === null) return { bpm: MUSIC.bpm, bass, velocity: 1, hasHat: MUSIC.hat[step] !== null };
+  const { bpm, parts } = MUSIC_ENDING;
+  const { semitones, velocity } = parts[Math.min(parts.length - 1, Math.floor(endingProgress * parts.length))];
+  return {
+    bpm: MUSIC.bpm + (bpm - MUSIC.bpm) * endingProgress,
+    bass: bass === null ? null : Tone.Frequency(bass).transpose(semitones).toNote(),
+    velocity,
+    hasHat: true,
+  };
+}
+
+let musicEndingProgress = null;
+
+// play scene 在每一帧说明一局的 ending 过去了多少，从 0 到 1；null 是 ending 之外的时间，音乐是平时的样子
+export function setMusicEnding(endingProgress) {
+  musicEndingProgress = endingProgress;
+}
+
 export function startMusic({ bass, hat }) {
   const transport = Tone.getTransport();
-  transport.bpm.value = MUSIC.bpm;
-  new Tone.Sequence((time, note) => bass.triggerAttackRelease(note, '16n', time), MUSIC.bass, '16n').start(0);
-  new Tone.Sequence((time) => hat.triggerAttackRelease('32n', time), MUSIC.hat, '16n').start(0);
+  let currentBpm = MUSIC.bpm;
+  transport.bpm.value = currentBpm;
+  const playStep = (time, step) => {
+    const music = musicStep(step, musicEndingProgress);
+    if (music.bpm !== currentBpm) {
+      transport.bpm.setValueAtTime(music.bpm, time);
+      currentBpm = music.bpm;
+    }
+    if (music.bass !== null) bass.triggerAttackRelease(music.bass, '16n', time, music.velocity);
+    if (music.hasHat) hat.triggerAttackRelease('32n', time);
+  };
+  new Tone.Sequence(playStep, [...MUSIC.bass.keys()], '16n').start(0);
   transport.start();
 }
 
@@ -205,7 +302,7 @@ function playWaitingSounds() {
 
 export function playSound(name, details) {
   if (isAudioRunning()) {
-    SOUNDS[name](instruments, Tone.now(), details);
+    triggerSound(instruments, name, Tone.now(), details);
     return;
   }
   waitingSounds = [...recentSounds(), { name, details, requestedAtMilliseconds: performance.now() }];

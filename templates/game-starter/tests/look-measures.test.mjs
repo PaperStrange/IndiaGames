@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { contrast, measureFigure, measureMark, measureText, outlineOverlap, overlapDepth } from './look-measures.mjs';
+import { contrast, measureFigure, measureHiddenShare, measureMark, measureText, outlineOverlap, overlapDepth } from './look-measures.mjs';
 
 const BLACK = [0, 0, 0];
 const WHITE = [255, 255, 255];
@@ -28,6 +28,18 @@ test('the contrast of two colours is that of WCAG', () => {
   near(contrast(0.4, 0.4), 1);
 });
 
+test('light of the room on the picture lowers every contrast', () => {
+  near(contrast(0, 1, 0.1), 1.15 / 0.15);
+  near(contrast(0.4, 0.4, 0.1), 1);
+  const ground = paint(60, 40, () => BLACK);
+  const isInSquare = (x, y) => x >= 20 && x < 40 && y >= 10 && y < 30;
+  const square = (ink) => paint(60, 40, (x, y) => (isInSquare(x, y) ? ink : BLACK));
+  const box = { x: 20, y: 10, width: 20, height: 20 };
+  for (const measure of [measureFigure, measureMark]) near(measure(square(WHITE), ground, box, 0.1), 1.15 / 0.15);
+  const words = (ink) => paint(60, 40, (x, y) => (isStroke(x, y) ? ink : BLACK));
+  near(measureText(words(WHITE), words(RED), WHOLE, 0.1), 1.15 / 0.15);
+});
+
 test('a text is measured against what lies around its strokes', () => {
   const words = (ink, ground) => paint(60, 40, (x, y) => (isStroke(x, y) ? ink : ground(x, y)));
   const measure = (ink, ground) => measureText(words(ink, ground), words(RED, ground), WHOLE);
@@ -46,6 +58,33 @@ test('a text that does not show is not read', () => {
   assert.equal(measureText(covered, covered, WHOLE), null);
 });
 
+test('a figure over a text hides the strokes at its place, and a figure under the text hides none', () => {
+  // 左边的位置有一个白色的图形
+  const place = { x: 10, y: 8, width: 12, height: 24 };
+  const isInFigure = (x, y) => x >= place.x && x < place.x + place.width && y >= place.y && y < place.y + place.height;
+  // inkInFigure(ink) 是笔画在图形的位置上显示的颜色
+  const pictures = (inkInFigure) => {
+    const [shown, recoloured] = [GREY, RED].map((ink) =>
+      paint(60, 40, (x, y) => {
+        if (inkInFigure === null || !isInFigure(x, y)) return isStroke(x, y) ? ink : BLACK;
+        return isStroke(x, y) ? inkInFigure(ink) : WHITE;
+      }),
+    );
+    return { shown, recoloured };
+  };
+  const alone = pictures(null);
+  const under = pictures((ink) => ink);
+  const over = pictures(() => WHITE);
+  const halfClear = pictures((ink) => ink.map((value) => (value + 255) / 2));
+  assert.equal(measureHiddenShare(alone, under, place), 0);
+  assert.equal(measureHiddenShare(alone, over, place), 1);
+  assert.equal(measureHiddenShare(alone, halfClear, place), 1, 'a half clear figure dims the strokes under it');
+  near(measureHiddenShare(alone, over, WHOLE), 0.3);
+
+  const leftOfWords = { x: 0, y: 0, width: 8, height: 40 };
+  assert.equal(measureHiddenShare(alone, over, leftOfWords), null, 'no stroke stands there');
+});
+
 test('a figure is measured by its clearest part against the ring around it', () => {
   const ground = paint(60, 40, () => BLACK);
   const isInRing = (x, y, inner) => {
@@ -58,6 +97,16 @@ test('a figure is measured by its clearest part against the ring around it', () 
   near(measureFigure(figure(WHITE, 8), ground, box), 21);
   near(measureFigure(figure(GREY, 0), ground, box), 4.69);
   assert.equal(measureFigure(ground, ground, box), 1);
+});
+
+test('a figure on two colours is measured against the ring, and the seam between the colours has no weight', () => {
+  // 左边是黑色，右边是白色，图形下面的交界处是一条灰色。灰色的亮度在黑色与白色的中间，它只占一圈里的几个像素
+  const twoColours = (x) => (x < 29 ? BLACK : x > 31 ? WHITE : GREY);
+  const isInFigure = (x, y) => Math.hypot(x - 30, y - 20) <= 6;
+  const ground = paint(60, 40, twoColours);
+  const box = { x: 24, y: 14, width: 12, height: 12 };
+  const shown = paint(60, 40, (x, y) => (isInFigure(x, y) ? GREY : twoColours(x)));
+  near(measureFigure(shown, ground, box), 4.48);
 });
 
 test('a mark on a figure is measured against what it covers', () => {

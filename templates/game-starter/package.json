@@ -16,10 +16,15 @@
     "browser:session": "node tests/session-browser.mjs",
     "browser:look": "node tests/look-browser.mjs",
     "browser:sound": "node tests/sound-browser.mjs",
+    "browser:assets": "node tests/assets-browser.mjs",
+    "browser:stage": "node tests/stage-browser.mjs",
+    "browser:rounds": "node tests/rounds-browser.mjs",
     "check": "npm test && npm run build && npm run build:session && npm run test:browser",
     "check:quick": "npm test && npm run build && node tests/quick.mjs",
     "check:layout": "npm run build && node tests/layout-browser.mjs",
     "check:look": "npm run build && node tests/look-browser.mjs",
+    "check:stage": "npm run build && npm run build:session && node tests/stage-browser.mjs",
+    "play:rounds": "npm run build && node tests/rounds-browser.mjs 1 2 3",
     "read:session": "node tests/read-session-log.mjs",
     "build:engine": "npm ci --prefix engine && npm run build --prefix engine"
   },
@@ -30,6 +35,7 @@
   },
   "devDependencies": {
     "npm-run-all2": "8.0.4",
+    "p-map": "7.1.2",
     "phaser": "4.2.1",
     "playwright": "1.63.0",
     "vite": "8.4.1",

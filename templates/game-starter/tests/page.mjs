@@ -1,10 +1,16 @@
 // 打开 build 出来的游戏，观察它的声音与错误，并让它的时间由检查推进。
 import assert from 'node:assert/strict';
+import { availableParallelism } from 'node:os';
+import pMap from 'p-map';
 import { STEPS_PER_SECOND } from '../src/steps.js';
 import { installGameReader } from './game.mjs';
 
 // 页面没有载入的时候，等待在这么多毫秒之后结束
 const LOAD_MILLISECONDS = 120000;
+
+// 每一项用一个页面检查，check(item) 自己打开并关闭它，返回按 items 的次序排列的结果。
+// 同时打开的页面与处理器核心一样多：在核心少的机器上，许多页面一起载入会让每一个都超过 LOAD_MILLISECONDS
+export const checkOnPages = (items, check) => pMap(items, check, { concurrency: availableParallelism() });
 
 // 在 page.goto 之前调用：页面里出现任何错误，检查的进程就在出错的那一刻终止；检查能够用 game.mjs 的函数读取游戏
 export async function watch(page, name) {
@@ -13,7 +19,8 @@ export async function watch(page, name) {
   const stop = (problem) => {
     throw new Error(`${name}: ${problem}`);
   };
-  page.on('pageerror', (error) => stop(`page error: ${error.stack}`));
+  // 浏览器自己抛出的一些错误没有 stack，例如 DOMException，所以名称与内容另外写出
+  page.on('pageerror', ({ name: kind, message, stack }) => stop(`page error: ${kind}: ${message}\n${stack}`));
   page.on('console', (message) => message.type() === 'error' && stop(`console error: ${message.text()}`));
   page.on('requestfailed', (request) => stop(`request failed: ${request.url()}`));
   page.on('response', (response) => response.status() >= 400 && stop(`${response.status()}: ${response.url()}`));

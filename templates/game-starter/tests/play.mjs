@@ -15,7 +15,7 @@ export const CHECKED_KEYS = PLAYER_KEYS[CHECKED_MODE];
 const STEPS_PER_DECISION = 3;
 
 // 一个 build 由这些文件与文件夹建立
-const SOURCE_PATHS = ['index.html', 'package.json', 'vite.config.js', 'engine/phaser.esm.min.js', 'public', 'src'];
+export const SOURCE_PATHS = ['index.html', 'package.json', 'vite.config.js', 'engine/phaser.esm.min.js', 'public', 'src'];
 const BUILD_COMMANDS = { dist: 'npm run build', 'dist-session': 'npm run build:session' };
 
 // 读取 build 的每个检查在开始的时候调用。build 比它的源码旧的时候停下，因为检查会读到改动之前的游戏。
@@ -95,7 +95,7 @@ export async function visitTitles(page, visit) {
   }
 }
 
-// 从标题画面开始：mode 的一局的开始、暂停画面、结算画面，以及出现了提示的结算画面。
+// 从标题画面开始：mode 的一局的开始、暂停画面、结算画面，以及停留时间过去之后的结算画面。
 // playRound() 在暂停之后执行，它结束的时候结算画面已经出现
 const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60);
 export async function visitRound(page, stepper, mode, visit, playRound) {
@@ -111,13 +111,13 @@ export async function visitRound(page, stepper, mode, visit, playRound) {
   await playRound();
   await visit('over', `result screen, ${mode}`);
   await step(RESULT_HOLD_STEPS);
-  await visit('over', `result screen with the prompt, ${mode}`);
+  await visit('over', `result screen after the hold, ${mode}`);
 }
 
-// 从出现了提示的结算画面开始：一局能够有的每一种结束的结算画面
+// 从停留时间过去之后的结算画面开始：一局能够有的每一种结束的结算画面
 export async function visitEndings(page, stepper, mode, visit) {
   for (const reason of END_REASONS) {
-    await startNextRound(page, stepper, mode);
+    await startAnotherRound(page, stepper, mode);
     await page.evaluate((endReason) => window.endRound(endReason), reason);
     await stepToResult(stepper, `a round with the end "${reason}"`);
     await visit('over', `result screen after the end "${reason}", ${mode}`);
@@ -125,10 +125,11 @@ export async function visitEndings(page, stepper, mode, visit) {
   }
 }
 
-// 出现了提示的结算画面：一个玩家按下动作键，下一局开始
-export async function startNextRound(page, { waitForScene }, mode) {
-  await page.keyboard.press(PLAYER_KEYS[mode][0].act);
-  await waitForScene('play');
+// 从停留时间过去之后的结算画面开始 mode 的一局。它经过标题画面，因为只有 T 键在两种文字尺寸里都离开结算画面
+export async function startAnotherRound(page, stepper, mode) {
+  await page.keyboard.press('KeyT');
+  await stepper.waitForScene('title');
+  await startRound(page, stepper, mode);
 }
 
 // 一步一步前进，直到每个玩家的动作键都有作用：一局刚刚开始的那段时间与每个玩家的冷却时间都已经过去。每个玩家都还在场上
@@ -152,18 +153,25 @@ export function directionKeys(keys, { x, y }) {
   return codes;
 }
 
-// mode 的一局正在进行：每个玩家由自己的 bot 操作，直到这一局结束。返回每个玩家按动作键的次数
-export async function playToEnd(page, step, { mode = CHECKED_MODE, stepsPerDecision = STEPS_PER_DECISION } = {}) {
+// 与 playUntil 相同，直到这一局结束
+export const playToEnd = (page, step, options) => playUntil(page, step, () => isSceneActive(page, 'over'), options);
+
+// mode 的一局正在进行：每个玩家由 bots 里自己的 bot 用按键操作，直到 isReached() 成立，之后放开全部的键。
+// 每次决定之前执行 observe(round)，round 是这一刻的 describeRound。
+// 返回 { acts, steps }：每个玩家按动作键的次数，以及推进了多少步
+export async function playUntil(page, step, isReached, options = {}) {
+  const { mode = CHECKED_MODE, bots = BOTS, stepsPerDecision = STEPS_PER_DECISION, observe = () => {}, label = 'a round by bots' } = options;
   const hold = createKeyHolder(page);
   const playerKeys = PLAYER_KEYS[mode];
   const acts = playerKeys.map(() => 0);
-  let roundSteps = 0;
-  while (!(await isSceneActive(page, 'over'))) {
-    assert.ok(roundSteps <= LONGEST_ROUND_SECONDS * 60, `the result screen shows within ${LONGEST_ROUND_SECONDS} seconds of the game`);
+  let steps = 0;
+  while (!(await isReached())) {
+    assert.ok(steps <= LONGEST_ROUND_SECONDS * 60, `${label}: the awaited moment comes within ${LONGEST_ROUND_SECONDS} seconds of the game`);
     const round = await readRound(page);
+    observe(round);
     const wanted = new Set();
     for (const [index, keys] of playerKeys.entries()) {
-      const decision = BOTS[index](round, index);
+      const decision = bots[index](round, index);
       for (const code of directionKeys(keys, decision)) wanted.add(code);
       if (decision.act) {
         await page.keyboard.press(keys.act);
@@ -172,8 +180,8 @@ export async function playToEnd(page, step, { mode = CHECKED_MODE, stepsPerDecis
     }
     await hold(wanted);
     await step(stepsPerDecision);
-    roundSteps += stepsPerDecision;
+    steps += stepsPerDecision;
   }
   await hold(new Set());
-  return acts;
+  return { acts, steps };
 }

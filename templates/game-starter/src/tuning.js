@@ -5,6 +5,8 @@ export const TUNING = {
   roundSeconds: 30,
   // 一局开始之后的这段时间里 dash 还不能用：两个玩家一前一后按下开始时，后一次按下不会用掉一次 dash。时钟与移动照常进行
   opening: { safeSeconds: 0.7 },
+  // 一局最后的这段时间，背景能够为它改变样子（见 src/rules.js 的 roundPhase）
+  ending: { seconds: 10 },
   player: {
     radius: 18,
     acceleration: 3000,
@@ -27,5 +29,19 @@ export const TUNING = {
     maxSpeed: 260,
     smashScore: 50,
   },
-  input: { tapMilliseconds: 250, tapTravel: 24, steerDeadZone: 24, stickDeadZone: 0.25, resultHoldSeconds: 2 },
+  // readySeconds 是标题画面上准备好的玩家等待另一个玩家的时间，pointerRestSeconds 之后停着的鼠标指针消失
+  input: {
+    tapMilliseconds: 250,
+    tapTravel: 24,
+    steerDeadZone: 24,
+    stickDeadZone: 0.25,
+    resultHoldSeconds: 2,
+    readySeconds: 15,
+    pointerRestSeconds: 2,
+  },
+  // 没有任何输入的时间到了 titleSeconds，游戏回到标题画面，下一个人从头开始。session log 写着玩家停下来的时间，用它决定这个数值
+  idle: { titleSeconds: 60 },
+  // 标题画面后面的演示：bot 玩的一局，seconds 秒之后重新开始。seed 决定它的随机序列，
+  // firstSpawnSeconds 是第一个 shade 出现的时间。这两个数值一起决定两个玩家第一次相遇的样子，改变之后运行 npm run check:stage
+  demo: { seed: 'spark-9015', seconds: 20, firstSpawnSeconds: 0.3 },
 };

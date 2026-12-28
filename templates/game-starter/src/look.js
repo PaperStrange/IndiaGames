@@ -17,8 +17,9 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //   grounds  { title, play, pause, over }，每一项是 (scene, inks) => void，在画面的其他对象之前画出背景；
 //            这里的 inks 是 { 名称: 0xrrggbb }，Phaser 的对象使用这种写法。
 //            play 返回一个函数，一局进行的时候每一帧用这一刻的情况调用它：
-//            { players: [{ x, y, isIn }], things: [{ x, y }], secondsLeft, reducedMotion }，
-//            things 是场地上每个 mote 与每个 shade 的中心
+//            { phase, players: [{ x, y, isIn }], things: [{ x, y }], secondsLeft, reducedMotion }，
+//            phase 是一局的阶段，src/rules.js 里 ROUND_PHASES 的一项；things 是场地上每个 mote 与每个 shade 的中心。
+//            背景要表现的每一个状态都由 play-scene.js 用名称给出，look 不读取 src/tuning.js
 export const ROLES = ['ground', 'edge', 'mote', 'shade', 'shadeEye', 'spark', 'heart', 'control', 'flash'];
 
 // title 大标题；main 正文；quiet 次要的说明；gain 得到的分数、combo、领先的玩家与可以点按的文字；loss 失去的生命与失败；

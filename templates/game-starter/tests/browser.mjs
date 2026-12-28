@@ -11,6 +11,7 @@ import { preview } from 'vite';
 import { LESSONS } from '../src/lessons.js';
 import { LOCALE_NAMES, LOCALES, resources } from '../src/locales.js';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
+import { ROUND_PHASES } from '../src/rules.js';
 import { STEPS_PER_SECOND } from '../src/steps.js';
 import { TUNING } from '../src/tuning.js';
 import {
@@ -32,7 +33,7 @@ import {
   readRound,
 } from './game.mjs';
 import { FLOORS, PHONE_VIEWPORT } from './look-measures.mjs';
-import { openStepped, takeOverTime, watch, watchAudio } from './page.mjs';
+import { checkOnPages, openStepped, takeOverTime, watch, watchAudio } from './page.mjs';
 import {
   assertBuildIsCurrent,
   CHECKED_MODE,
@@ -69,8 +70,8 @@ const passed = (label) => console.log(`ok   ${label}`);
 const MAIN_MODE = OFFERED_MODES[0];
 const MODE_CHOICE_OFFERED = OFFERED_MODES.length > 1;
 const MAIN_IS_SOLO = MODE_PLAYER_COUNTS[MAIN_MODE] === 1;
-// 标题画面的触摸目标：每个 mode 按钮（只在有选择时出现）、语言控件与静音控件
-const TITLE_TARGET_COUNT = (MODE_CHOICE_OFFERED ? OFFERED_MODES.length : 0) + 2;
+// 标题画面的触摸目标：每个 mode 按钮（只在有选择时出现），语言、文字尺寸、全屏与静音的控件
+const TITLE_TARGET_COUNT = (MODE_CHOICE_OFFERED ? OFFERED_MODES.length : 0) + 4;
 // 玩家 1 的 pointer 区域：一个玩家时是整个 world，两个玩家时是左半边
 const PLAYER_ONE_AREA = { left: 0, right: MAIN_IS_SOLO ? WORLD.width : WORLD.width / 2 };
 const POINTER_EDGE_MARGIN = 20;
@@ -549,7 +550,8 @@ async function checkLayout(context, sizeLabel, locale, mode) {
     await touch.tap(button.x, button.y);
   }
   assert.equal(await readTitleMode(sizePage), mode);
-  // 标题画面的触摸目标见 TITLE_TARGET_COUNT，play scene 的是暂停控件与静音控件，暂停与结算画面的是静音控件
+  // 标题画面的触摸目标见 TITLE_TARGET_COUNT，play scene 的是暂停控件与静音控件，暂停画面的是静音控件与回到标题的控件。
+  // 结算画面一开始只有静音控件，停留时间过去之后也有回到标题的控件
   await measure('title', 'title', TITLE_TARGET_COUNT);
   for (const { x, y } of startPoints(mode)) await touch.tap(x, y);
   await stepper.waitForScene('play');
@@ -563,7 +565,7 @@ async function checkLayout(context, sizeLabel, locale, mode) {
   const pauseCenter = await readControlCenter(sizePage, 'play', 'pauseControl');
   await touch.tap(pauseCenter.x, pauseCenter.y);
   await stepper.waitForScene('pause');
-  await measure('pause', 'pause', 1);
+  await measure('pause', 'pause', 2);
 
   // 继续这一局，不再操作，推进到它结束，之后推进到结算画面的提示出现
   await touch.tap(WORLD.width / 2, WORLD.height / 2);
@@ -574,7 +576,7 @@ async function checkLayout(context, sizeLabel, locale, mode) {
   assert.ok(lessonRecording.some(([first]) => first.gainCount > 0 && first.text !== null), `${sizeLabel} ${locale} ${mode}: player 1 sees the lesson after the first ${GOAL}`);
   await measure('over', 'result', 1);
   await stepUntilAgainPrompt(stepper);
-  const promptLayout = await measure('over', 'result with the prompt', 1);
+  const promptLayout = await measure('over', 'result with the prompt', 2);
   const { again, title } = resources[locale].translation;
   assert.ok(promptLayout.texts.some((text) => text.name === again), `${sizeLabel} ${locale} ${mode}: the prompt for the next round is on screen`);
   assert.ok(promptLayout.texts.some((text) => text.name === title), `${sizeLabel} ${locale} ${mode}: the result screen names the game`);
@@ -778,6 +780,21 @@ const startWordsRecording = (target) =>
 
 const readWordsRecording = (target) => target.evaluate(() => window.wordsRecording);
 
+// 从现在起记录一局的背景收到的阶段，每换一个阶段记录一次，用 readPhaseRecording 取回记录
+const startPhaseRecording = (target) =>
+  target.evaluate(() => {
+    const play = window.game.scene.getScene('play');
+    const { updateGround } = play;
+    const recording = [];
+    window.phaseRecording = recording;
+    play.updateGround = (moment) => {
+      if (recording.at(-1) !== moment.phase) recording.push(moment.phase);
+      updateGround(moment);
+    };
+  });
+
+const readPhaseRecording = (target) => target.evaluate(() => window.phaseRecording);
+
 // 两个玩家在同一帧里各自朝自己的方向移动的帧数。directions[index] 是 { x, y }，分量为 -1、0 或 1
 function countFramesMovingApart(frames, directions) {
   let count = 0;
@@ -903,7 +920,8 @@ function assertStillEffects(frames, label, expectedKinds) {
 }
 
 // 不操作，一步一步推进到结算画面，同时在每一步之后观察 play scene。
-// 返回观察到的步数、这段时间里玩家 1 失去的生命数，以及出现过 "-1"、静止爆发图形、camera shake、camera flash、粒子、tween 的步数
+// 返回观察到的步数、这段时间里玩家 1 失去的生命数，出现过 "-1"、静止爆发图形、camera shake、camera flash、粒子、tween 的步数，
+// 以及圆环出现过的每一种大小
 async function watchUntilResult(page, label) {
   await page.evaluate(() => {
     const scene = window.game.scene.getScene('play');
@@ -917,6 +935,7 @@ async function watchUntilResult(page, label) {
       flashSteps: 0,
       particleSteps: 0,
       tweenSteps: 0,
+      waveScales: [],
     };
     window.seenUntilResult = seen;
     window.game.events.on('poststep', () => {
@@ -931,6 +950,7 @@ async function watchUntilResult(page, label) {
       if (scene.tweens.getTweens().length > 0) seen.tweenSteps += 1;
       if (effects.some(({ kind }) => kind === 'loss text')) seen.lostLifeTextSteps += 1;
       if (effects.some(({ kind }) => kind === 'still burst')) seen.stillBurstSteps += 1;
+      for (const { object, kind } of effects) if (kind === 'wave' && !seen.waveScales.includes(object.scale)) seen.waveScales.push(object.scale);
     });
   });
   await stepToRoundEnd(page, label);
@@ -1634,12 +1654,13 @@ try {
   for (const effect of ['shakeSteps', 'flashSteps', 'particleSteps', 'tweenSteps']) {
     assert.equal(calmRound[effect], 0, `reduced motion: ${effect} over ${calmRound.steps} steps`);
   }
+  assert.equal(calmRound.waveScales.length, 1, `reduced motion: the end of the round shows a ring of one size: ${calmRound.waveScales.join(', ')}`);
   await waitForAgainPrompt(calmPage);
   const calmHoldFrameCount = assertResultHold(await readResultRecording(calmPage), 'reduced motion', true);
   await assertSceneStandsStill(calmPage, 'over', 'reduced motion, result screen with the prompt');
   passed(`with reduced motion the three dots of the result screen stand still until the prompt takes their place (${calmHoldFrameCount} frames observed)`);
   passed(
-    `with reduced motion losing ${calmRound.livesLost} lives shows "-1" and a still burst, with no camera shake, flash, particle or tween (${calmRound.steps} steps observed), and the result screen stands still`,
+    `with reduced motion losing ${calmRound.livesLost} lives shows "-1" and a still burst, and the end of the round a still ring, with no camera shake, flash, particle or tween (${calmRound.steps} steps observed), and the result screen stands still`,
   );
 
   if (DUO_OFFERED) {
@@ -1656,7 +1677,7 @@ try {
   }
   await calmContext.close();
 
-  // ---------- 手机横屏与 1280×800：每个画面的版面，三种语言与每个提供的 mode 各用一个页面，同时进行 ----------
+  // ---------- 手机横屏与 1280×800：每个画面的版面，三种语言与每个提供的 mode 各用一个页面 ----------
   const phone = await browser.newContext({ viewport: PHONE_VIEWPORT, hasTouch: true, isMobile: true });
   const desktopTouch = await browser.newContext({ viewport: { width: 1280, height: 800 }, hasTouch: true });
   const layoutRuns = [
@@ -1664,9 +1685,9 @@ try {
     ...OFFERED_MODES.map((mode) => [desktopTouch, '1280x800', 'en', mode]),
   ];
   // 平局的一局只在提供 duo 时进行
-  const [tie, ...sizeSummaries] = await Promise.all([
+  const [tie, sizeSummaries] = await Promise.all([
     DUO_OFFERED ? playTieRound() : null,
-    ...layoutRuns.map((run) => checkLayout(...run)),
+    checkOnPages(layoutRuns, (run) => checkLayout(...run)),
   ]);
   for (const summary of sizeSummaries) passed(summary);
   await desktopTouch.close();
@@ -1681,7 +1702,10 @@ try {
     // 这一局里没有人操作，粒子只来自失去生命
     assert.ok(tie.seen.lostLifeTextSteps > 0, 'a lost life shows "-1"');
     assert.ok(tie.seen.particleSteps > 0, 'a lost life sends out particles');
-    passed(`by default a lost life shows "-1" and particles (${tie.seen.steps} steps observed)`);
+    const { waveScales } = tie.seen;
+    assert.ok(waveScales.length > 1, 'the end of the round shows a ring that moves');
+    assert.deepEqual(waveScales, waveScales.toSorted((first, second) => first - second), 'the ring grows from its first size to its last');
+    passed(`by default a lost life shows "-1" and particles, and the end of the round a ring that grows (${tie.seen.steps} steps observed)`);
   }
 
   // ---------- 手机横屏：触摸 ----------
@@ -1697,7 +1721,7 @@ try {
   await tap(titleMute.x, titleMute.y);
   await waitForMuteTexture(touchPage, 'title', 'sound-off');
   await waitUntil(() => touchAudio.state === 'running', 'the first tap, on the mute control, starts the audio context');
-  const startedByMuteTap = await touchPage.evaluate(() => window.game.scene.getScene('title').starting);
+  const startedByMuteTap = await touchPage.evaluate(() => window.game.scene.getScene('title').leaving);
   assert.equal(startedByMuteTap, false, 'a tap on the mute control does not start the round');
 
   for (const { x, y } of await readMainStartPoints(touchPage)) await tap(x, y);
@@ -1778,6 +1802,7 @@ try {
   await tap(WORLD.width / 2, WORLD.height / 2);
   await waitForScene(touchPage, 'play');
   passed('on the result screen a finger held through the hold starts nothing, a tap on the mute control unmutes, and a tap elsewhere starts the next round');
+  await touchPage.close();
 
   // ---------- 手机横屏：两个玩家，触摸（提供 duo 时；按钮的检查只在有选择时进行） ----------
   if (DUO_OFFERED) {
@@ -1863,19 +1888,7 @@ try {
     await duoTouchPage.close();
   }
 
-  // ---------- 手机竖屏：canvas 完整显示；文字与触摸目标的尺寸只测量并报告 ----------
-  await touchPage.setViewportSize({ width: 390, height: 844 });
-  await waitForGame(touchPage, 'the canvas follows the portrait viewport', () => document.querySelector('canvas').getBoundingClientRect().width <= window.innerWidth);
-  const portrait = await measureLayout(touchPage, 'play');
-  assert.ok(
-    portrait.canvas.width <= 390 && portrait.canvas.width > 300 && portrait.canvas.height <= 844,
-    'the canvas fits a portrait phone',
-  );
-  passed(
-    `the canvas fits a portrait phone: at 390x844 it is ${Math.round(portrait.canvas.width)}x${Math.round(portrait.canvas.height)} CSS px, ${describeSizes([portrait])}`,
-  );
-
-  // ---------- 手机竖屏：横过来的提示，三种语言 ----------
+  // ---------- 手机竖屏，三种语言：canvas 完整显示，横过来的提示出现，一局暂停；文字与触摸目标的尺寸只测量并报告 ----------
   const readTurnHint = (target) =>
     target.evaluate(() => {
       const hint = document.getElementById('turn-hint');
@@ -1887,6 +1900,7 @@ try {
       };
     });
   const turnSummaries = [];
+  const uprightLayouts = [];
   for (const locale of LOCALES) {
     const turnPage = await phone.newPage();
     await watch(turnPage, `turn hint ${locale}`);
@@ -1899,6 +1913,16 @@ try {
 
     await turnPage.setViewportSize({ width: 390, height: 844 });
     await waitForScene(turnPage, 'pause');
+    await waitForGame(turnPage, `${locale}: the canvas follows the upright viewport`, () => window.game.canvas.getBoundingClientRect().width <= window.innerWidth);
+    // 暂停画面的后面看得见停着的那一局，所以两个 scene 都测量
+    for (const sceneKey of ['play', 'pause']) {
+      const upright = await measureLayout(turnPage, sceneKey);
+      const { width, height } = upright.canvas;
+      assert.ok(width <= 390 && width > 300 && height <= 844, `${locale}: the canvas fits an upright phone, it is ${width}x${height} CSS px`);
+      assert.ok(upright.texts.length > 0, `${locale}: the ${sceneKey} scene shows text on an upright phone`);
+      assert.ok(upright.targets.length > 0, `${locale}: the ${sceneKey} scene has a touch target on an upright phone`);
+      uprightLayouts.push(upright);
+    }
     const portraitHint = await readTurnHint(turnPage);
     assert.equal(portraitHint.visible, true, `${locale}: the turn hint shows at 390x844`);
     assert.equal(portraitHint.text, resources[locale].translation.turnHint, `${locale}: the turn hint is in the page language`);
@@ -1921,6 +1945,10 @@ try {
     turnSummaries.push(`${locale} ${portraitHint.fontCssPixels} CSS px`);
     await turnPage.close();
   }
+  const [{ canvas: uprightCanvas }] = uprightLayouts;
+  passed(
+    `the canvas fits an upright phone: at 390x844 it is ${Math.round(uprightCanvas.width)}x${Math.round(uprightCanvas.height)} CSS px, ${describeSizes(uprightLayouts)}`,
+  );
   passed(
     `on a touch phone held upright (390x844) the turn hint shows as page text (${turnSummaries.join(', ')}) and the round pauses; at 844x390 the hint is gone and the round continues`,
   );
@@ -1939,9 +1967,11 @@ try {
       const stepper = await openStepped(steppedPage, `${baseUrl}?seed=1&lang=en`, stepsPerDrawing);
       await startRound(steppedPage, stepper, mode);
       await startWordsRecording(steppedPage);
+      await startPhaseRecording(steppedPage);
       await playToEnd(steppedPage, stepper.step, { mode });
       results.push(await readResult(steppedPage));
       steppedWords.push(...(await readWordsRecording(steppedPage)));
+      assert.deepEqual(await readPhaseRecording(steppedPage), ROUND_PHASES, `seed 1 with ${mode}: the ground of a round learns each phase once, in its order`);
       await steppedPage.close();
     }
     const [result, ...drawnResults] = results;
@@ -1963,6 +1993,7 @@ try {
   }
   const belowCount = steppedWords.filter(({ isBelow }) => isBelow).length;
   passed(`in ${OFFERED_MODES.length + 1} stepped rounds ${steppedWords.length} gains and losses appear beside the figure of their player and stay inside the screen, ${belowCount} of them below it`);
+  passed(`the ground of each of these rounds learns its phases in their order: ${ROUND_PHASES.join(', ')}`);
 
   console.log('\nbrowser checks passed: no page errors, console errors or failed requests along the way');
 } finally {
