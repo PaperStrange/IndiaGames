@@ -268,7 +268,10 @@ async function checkOriginStatement(page) {
     assert.ok(style.fontSizePx >= bodyFontSizePx, 'The statement has at least the size of the body text');
     assert.ok(contrastRatio(style.color, style.background) >= 4.5, 'The statement needs readable contrast against its background');
   }
-  return wordCount(await section.innerText());
+  // 返回的词数只包含已断言的文字：标题与两个段落
+  const visibleText = await section.innerText();
+  assert.deepEqual(visibleText.split(/\n+/), ['Who made these games', ...texts], 'The block shows its heading and the two approved paragraphs, and no other text');
+  return wordCount(visibleText);
 }
 
 async function revealImages(page) {
@@ -376,9 +379,9 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       group.origin_statement_words = await checkOriginStatement(page);
       group.visible_words = wordCount(await page.locator('body').innerText());
       group.overview_height_px = await page.evaluate(() => document.documentElement.scrollHeight);
-      // origin statement 的文字由 owner 批准且逐字检查，650 词的上限适用于页面的其余文字
+      // origin statement 的 block 连同标题已逐字检查，650 词的上限适用于页面的其余文字
       const dashboardWords = group.visible_words - group.origin_statement_words;
-      assert.ok(dashboardWords <= 650, `${id}: ${dashboardWords} overview words beside the origin statement exceed 650`);
+      assert.ok(dashboardWords <= 650, `${id}: ${dashboardWords} overview words beside the origin block with its heading exceed 650`);
       await noOverflow(page, id + ' overview');
       assert.equal(await page.locator('#launch-readiness').isVisible(), true);
       assert.equal(await page.locator('#risk-date').getAttribute('datetime'), tasks.snapshot_date_utc);
@@ -415,7 +418,7 @@ async function checkJourney(base, tasks, manifest, presentation, releases) {
       const overviewShot = id + '-overview.jpg';
       await page.screenshot({ path: join(out, overviewShot), type: 'jpeg', quality: 78, fullPage: true });
       report.screenshots.push(overviewShot);
-      group.checks.push('Default overview has four projects with genuine loaded images or explicit pending capture states, correct human denominators, empty release registry, launch timeline, exact served data, the approved origin statement with its link, and <=650 visible words beside that statement.');
+      group.checks.push('Default overview has four projects with genuine loaded images or explicit pending capture states, correct human denominators, empty release registry, launch timeline, exact served data, the approved origin statement with its link, and <=650 visible words beside that block with its heading.');
 
       await page.locator('#board-link').click();
       await page.locator('#tasks').waitFor({ state: 'visible' });

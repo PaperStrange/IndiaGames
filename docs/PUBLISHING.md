@@ -4,7 +4,7 @@
 
 ## Pictures of the current versions and the statement on who made the games · December 28
 
-The dashboard shows one capture of the current development version of each game: Small Hours 0.4.0, Vivid 0.4.0, The Thirteenth Bell 0.5.0 and Tom's Notebook 0.3.1. The owner agreed to these captures on 28 December 2026. The [capture record](hub/current-version-pictures-2026-12-28/README.md) gives the address, the steps and the measurements of each one, and the [list of the hub's pictures](../assets/hub/README.md) names every picture of the folder. The earlier captures stay, and the first town map of The Thirteenth Bell stays as an archived picture at the owner's word.
+The dashboard shows one capture of the current development version of each game: Small Hours 0.4.0, Vivid 0.4.0, The Thirteenth Bell 0.5.0 and Tom's Notebook 0.3.1. The owner agreed on 28 December 2026 to show captures of the current versions on the dashboard. The owner's eye on the four pictures is open. The [capture record](hub/current-version-pictures-2026-12-28/README.md) gives the address, the steps and the measurements of each one, and the [list of the hub's pictures](../assets/hub/README.md) names every picture of the folder. The earlier captures stay, and the first town map of The Thirteenth Bell stays as an archived picture at the owner's word.
 
 Below the four game cards the dashboard shows the statement "Who made these games". On 28 December 2026 the owner approved its wording and agreed to show it on the front page. The two paragraphs are those under "A line for the public demo site" in the [record of origin](origin/README.md), word for word, and the words "How each game was made" link to that record.
 

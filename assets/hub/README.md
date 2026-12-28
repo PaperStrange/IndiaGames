@@ -2,10 +2,12 @@
 
 This folder holds thirteen pictures and the site's icon. Twelve pictures are
 automated captures of the games, and one is an archived town map. Each picture
-is a byte-for-byte copy of a file that is committed in this repository, and none
-was retouched or cropped for this dashboard. The captures serve as presentation
-assets: they show no human participant and are no evidence of a human playtest
-or of a physical device.
+is a byte-for-byte copy of a file that is committed in this repository, and no
+picture was changed after its capture. The four captures of 28 December 2026 each
+show one region of the browser window, as the
+[capture record](../../docs/hub/current-version-pictures-2026-12-28/README.md)
+describes. The captures serve as presentation assets: they show no human
+participant and are no evidence of a human playtest or of a physical device.
 
 Of all pictures in the folder, only the archived town map comes from an image
 generator. Two captures show a version of Tom's Notebook whose paper is a
