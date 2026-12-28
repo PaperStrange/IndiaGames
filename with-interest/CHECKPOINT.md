@@ -1,4 +1,4 @@
-# Checkpoint — 28 December 2026, 19:58 UTC
+# Checkpoint — 28 December 2026, 20:50 UTC
 
 Written by the routine-queue session, a standing sub-session of the project's lead session. The session in charge was opened on 28 December 2026 from `main` and from this file; it follows the session of 20 December, which is archived. The owner speaks through the lead (`send_message` to `@parent`), and the 5-hour window is shared by all sessions of the owner.
 
@@ -13,13 +13,14 @@ Set 1 is finished: pull request #119 is on `main` as `0d98781` and was read back
 **Set 2 goes to `main` on 28 December: the lead is asked for the merge before 23:15 UTC.** `main` is frozen for Practice 6 from 23:45 UTC on 28 December to 00:00 UTC on 31 December; the next merges are possible on 31 December between 00:00 and 18:00 UTC, and the freeze for rehearsal 2 begins at 20:00 UTC that day. Each pull request has its own `/pr-review` and one message to the lead that asks for the merge. The lead merges. During Practice 6 this session launches one agent at a time, and only while the 5-hour window reads below 40%.
 
 1. **Pull request "sessions and plan"**, branch `plan/session-system-2026-12-28`, checkout `.scratch/session-system`.
-   - Done at `78c4f5f`, which holds `main` at `71397a7`: the table "Who owns what", the rules R11-a to R11-e, the section "Sessions, pages and levels" in `docs/ggj-2027/SWARM.md`, the cards T-22 to T-26, the dates that moved on 28 December (Practice 6, T3, the sheets of rehearsal 3, the closing review of the stage build, the usage section, the chart), and `SHOWING.md`, whose table names sections of files. The dates come from line 91 and the lines after it in the lead's `RESTART.md` on `ccr-b5f9f96b-8jmijd`.
-   - Done there from the lead's message of 19:31 UTC on 28 December: the bullet "How the games were made" in `CLAUDE.md` with the three generated pictures, the owner's yes to the record of origin (T3), and card T-27 with the owner's word on the archived town map. #122 is on `main` as `51c1e1f`; T3 is recorded as done, and the notebook studio's session as closed (the lead's message of 19:34 UTC). The lead's change of the dashboard is still in work, and the lead announces its merge; the bullet is compared with `main` after it.
+   - Done at `a23239b`, which holds `main` at `9df53f4`: the table "Who owns what", the rules R11-a to R11-e, the section "Sessions, pages and levels" in `docs/ggj-2027/SWARM.md`, the cards T-22 to T-26, the dates that moved on 28 December (Practice 6, T3, the sheets of rehearsal 3, the closing review of the stage build, the usage section, the chart), and `SHOWING.md`, whose table names sections of files. The dates come from line 91 and the lines after it in the lead's `RESTART.md` on `ccr-b5f9f96b-8jmijd`.
+   - Done there from the lead's message of 19:31 UTC on 28 December: the bullet "How the games were made" in `CLAUDE.md` with the three generated pictures, the owner's yes to the record of origin (T3), and card T-27 with the owner's word on the archived town map. #122 is on `main` as `51c1e1f`; T3 is recorded as done, and the notebook studio's session as closed (the lead's message of 19:34 UTC). The lead's change of the dashboard is on `main` as `9df53f4` (pull request #127), and the bullet agrees with it.
    - Its first review, on `41984df`, reads "ready after listed fixes"; its six findings are repaired, the first of them (when hour 0:00 begins) through #125.
    - Done there from the lead's message of 19:54 UTC: the hours of Practice 6 and the freeze of `main`, the usage rule during the run, and the proposed card SH-46 (the text for the opening picture of Small Hours) with `data/tasks.json`.
    - Done there as well: what the visitor saw (`PLAY-SHELF-VISIT-2026-12-28.txt` on `ccr-b5f9f96b-8jmijd`) stands as evidence in the cards G-39, G-41 and G-42, written by an agent of the role `game-master` and compared with the report by this session.
-   - The diagram check passes on `78c4f5f`; all checks run on the commit of the review.
-   - Open: the lead's change of the dashboard (branch `hub/current-version-pictures-2026-12-28`) is merged first. `main` is then merged in once more, and the sentence of the root `README.md` with "127 of 174 cards" takes 175, because SH-46 is the 175th card. The scope file `.scratch/pr-session-system/scope-2.json` is written again for the head. Then one second review over everything (`--since 41984df`, checkout `.scratch/review-session`), the draft pull request with `.scratch/pr-session-system/description.md`, and the request for the merge.
+   - Done there from the lead's message of 20:43 UTC: `data/source-manifest.json` records pull request #17 as closed without a merge, and the root `README.md` counts 175 cards.
+   - All checks pass on `a23239b`: the release gate tests, `validate-release`, `sync-dashboard`, the diagram check and the browser suite of the dashboard. The scope file `.scratch/pr-session-system/scope-2.json` belongs to this head.
+   - In work since 20:48 UTC: the second review over the whole change (checkout `.scratch/review-session`). Then follow the draft pull request with `.scratch/pr-session-system/description.md`, both verdicts as comments, the check `release-gate`, and the request for the merge before 23:15 UTC.
 2. **Pull request "lessons from play"**, branch `research/play-lessons-2026-12-28`, checkout `.scratch/play-lessons`.
    - Finished: pull request #124 is on `main` as `f67e5df` and was read back on 28 December at 19:28 UTC, 4 of 4 files.
    - It holds G-39 to G-42 with lines in G-21, G-23, G-24 and G-36, the owner's remark as G-43, the first study of the indie watch (PEAK) as G-44 and G-45, and the lines in `/jam-kickoff`, `.claude/agents/writer-localizer.md` and rule 3 of the playbook.
@@ -44,20 +45,20 @@ Rules of the lead for this session, in force since 28 December, 18:58 UTC: no ag
 
 | Branch | Remote commit | State |
 |---|---|---|
-| `main` | `71397a7` | Holds every pull request up to #126 except the open ones: #95, #97 and #105. #117 merged as `79aa0ff`, #118 as `9544599` on 27 December, both read back by the lead. |
+| `main` | `9df53f4` | Holds every pull request up to #127 except the open ones: #95, #97 and #105. #117 merged as `79aa0ff`, #118 as `9544599` on 27 December, both read back by the lead. |
 | `with-interest` | the commit that holds this file | The borrow rule, the tuning in force, the feel pass, and records that agree with `src/tuning.js`. |
 | `plan/hours-of-the-run-2026-12-28` | `2e8a966` | Pull request #125, merged on 28 December as `3d6b060`. |
-| `plan/session-system-2026-12-28` | `78c4f5f` | Set 2, sessions and plan. Waits for the lead's change of the dashboard; no pull request yet. |
+| `plan/session-system-2026-12-28` | `a23239b` | Set 2, sessions and plan. In its second review; no pull request yet. |
 | `research/play-lessons-2026-12-28` | `420e50a` | Set 2, lessons from play. Pull request #124, merged on 28 December as `f67e5df`. |
 | `plan/note-in-utc-2026-12-28` | `244e9cd` | Pull request #119, merged on 28 December as `0d98781`. |
-| `plan/credits-rule-2026-12-26` | `ab4d130` | Pull request #97, a draft with the verdict "ready"; merged on 3 January. |
+| `plan/credits-rule-2026-12-26` | `ce0ea6e` | Pull request #97, a draft with the verdict "ready"; merged on 3 January. |
 | `checkpoint/routine-queue-tools-2026-12-26` | `a3d320a` | The helper scripts, the trials and the models of the routine queue. `routine-queue-tools/README.md` gives each command. It stays out of `main`. |
 | `design/depth-measurements-2026-12-23` | `abd5ea8` | The scripts and results behind the art cards A-32 and A-33. It stays out of `main`. |
 | `ccr-b5f9f96b-8jmijd` | moves with every record | The lead's records, folder `jam-readiness-2026-12-22/`. |
 | `memorable-moments-game` | `a41c0b1` | Small Hours 0.4.0. |
 | `vivid-2.5d-photo-game` | `e23ca57` | Keeper's Frame 0.4.0. KF-48 is repaired in part; KF-49 waits on a fluent reader. |
 | `the-thirteenth-bell` | `9e87e12` | The Thirteenth Bell 0.5.0. |
-| `toms_notebook` | `020634b` | Tom's Notebook 0.3.1. |
+| `toms_notebook` | `6e652b9` | Tom's Notebook 0.3.1. Its restart note, `game/docs/RESTART.md`, holds the state of 28 December. |
 
 The starter of rehearsal 2 is `79aa0ff` (pull request #117).
 
