@@ -1,6 +1,6 @@
 # Captures of the current versions · December 28, 2026
 
-Four pictures for the dashboard, one for each game, made from the published development versions Small Hours 0.4.0, Keeper's Frame (Vivid) 0.4.0, The Thirteenth Bell 0.5.0 and Tom's Notebook 0.3.1. Each shows the first screen on which the world of the game is visible. The owner asked on 28 December 2026 for captures of the current versions on the dashboard.
+Four pictures for the dashboard, one for each game, made from the published development versions Small Hours 0.4.0, Keeper's Frame (Vivid) 0.4.0, The Thirteenth Bell 0.5.0 and Tom's Notebook 0.3.1. Each shows the first screen on which the world of the game is visible. The owner agreed on 28 December 2026 to show captures of the current versions on the dashboard.
 
 Evidence class: automated demo QA. The captures show that each version opens and draws its first world in Chromium on this day. They are no human session and no evidence from a physical device.
 
