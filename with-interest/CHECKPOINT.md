@@ -1,4 +1,4 @@
-# Checkpoint — 28 December 2026, 19:20 UTC
+# Checkpoint — 28 December 2026, 19:16 UTC
 
 Written by the routine-queue session, a standing sub-session of the project's lead session. The session in charge was opened on 28 December 2026 from `main` and from this file; it follows the session of 20 December, which is archived. The owner speaks through the lead (`send_message` to `@parent`), and the 5-hour window is shared by all sessions of the owner.
 
@@ -13,14 +13,15 @@ Set 1 is finished: pull request #119 is on `main` as `0d98781` and was read back
 **Set 2 is due on `main` by 30 December, 18:00 UTC**, in two pull requests, each with its own `/pr-review` and one message to the lead that asks for the merge. The lead merges. The freeze is 31 December.
 
 1. **Pull request "sessions and plan"**, branch `plan/session-system-2026-12-28`, checkout `.scratch/session-system`.
-   - Done at `1130236`: the table "Who owns what", the rules R11-a to R11-e in the plan and in `CLAUDE.md`, the section "Sessions, pages and levels" in `docs/ggj-2027/SWARM.md`.
-   - Open: cards from T-22 in `docs/knowledge/team-craft.md` on the session system, at most five. Sources on branch `ccr-b5f9f96b-8jmijd`, folder `jam-readiness-2026-12-22/`: `RESTART.md` ("The session system"), `AGENT-TEAM-PRACTICES-2026-12-28.txt` and `AGENT-TEAM-PRACTICES-SECOND-LOOK-2026-12-28.md`. A card quotes a sentence only as one of these files gives it, names the limit of its page, and marks the team's own choices as the team's own. Rules 9 and 11 have no source. A brief holds six parts.
-   - Open: the first line of the note of the day reads "hour 0:00 stands in `.scratch/site-hours.md`" on a rehearsal as on the jam, and its rows give hours of the run (the lead's decision of 28 December, 19:06 UTC). The place is "The note of the day" in `.claude/skills/checkpoint/SKILL.md`, with the sentences in `SWARM.md` that name the file. The rehearsal desk changes its lines in `REHEARSAL-2.md`.
-   - Open: the dates that moved on 28 December, in the plan (Practice 6, T3, the review of the stage build, the usage section, the chart) and in `CLAUDE.md`. The lead sends them once Practice 6 has started.
+   - Done at `41984df`: the table "Who owns what", the rules R11-a to R11-e, the section "Sessions, pages and levels" in `docs/ggj-2027/SWARM.md`, the cards T-22 to T-26, the rule on hour 0:00 in `/checkpoint` and the `producer` agent, and the dates that moved on 28 December (Practice 6, T3, the sheets of rehearsal 3, the closing review of the stage build, the usage section, the chart). The dates come from line 91 and the lines after it in the lead's `RESTART.md` on `ccr-b5f9f96b-8jmijd`.
+   - The checks of `main` pass on `41984df`, and its first review runs since 19:15 UTC in `.scratch/review-session`.
+   - Open: the verdict and its repairs, then the draft pull request with `.scratch/pr-session-system/description.md`. The lead's message after the start of Practice 6 (28 December, 21:00 UTC) is compared with the dates before the merge is asked for.
+   - The rehearsal desk has the wording for the one line that the rule on hour 0:00 touches: point 7 of its list in `REHEARSAL-2.md` (line 78).
 2. **Pull request "lessons from play"**, branch `research/play-lessons-2026-12-28`, checkout `.scratch/play-lessons`.
-   - Done at `cf4cd29` by the game master: G-39 to G-42, and lines in G-21, G-23, G-24 and G-36.
-   - At work since 19:15 UTC: the first study of the indie watch, with the owner's remark of 28 December as card G-43.
-   - Open: two lines in `/jam-kickoff` (the table of reasons why an act gives nothing; the line for each number of the result screen) and one in `.claude/agents/writer-localizer.md` (the line under the title holds the act and what wins). Two lines for `docs/ggj-2027/sheets/pitch-table-questions.md` go to the rehearsal desk through the lead.
+   - Done at `77cfd57`: G-39 to G-42 with lines in G-21, G-23, G-24 and G-36, the owner's remark as G-43, the first study of the indie watch (PEAK) as G-44 and G-45, and the lines in `/jam-kickoff`, `.claude/agents/writer-localizer.md` and rule 3 of the playbook. The seven quotations of G-44 and G-45 were found a second time on their pages.
+   - The checks of `main` pass on `77cfd57`, and its first review runs since 19:13 UTC in `.scratch/review-play`.
+   - Open: the verdict and its repairs, then the draft pull request with `.scratch/pr-play-lessons/description.md`.
+   - Three lines for `docs/ggj-2027/sheets/pitch-table-questions.md` go to the rehearsal desk through the lead, with the request for the merge. Under "The press of a newcomer": "Where a point needs a mistake of the rival, two players of "Act" without any error of the eye or the hand play 200 rounds, and the share of rounds without a point is written down." In row E1: "In a round of two players who neither steer nor press, the second at which one of them first loses something is written down; below five seconds the designer changes the start." Before "A question for one of the seeds": "A rule with more than one price. When two or more mishaps of one rule cost a player something, the pitch names the one thing on the screen that all of these costs come out of, at best the thing that the act itself spends. A pitch that keeps several counts writes beside each which player reads it and when."
 3. **31 December, 10:12 UTC** (a reminder of this session): the card from the nine sentences, once the lead has sent the owner's words. The titles and states of the nine stand in `WORDS.md` in `docs/ggj-2027/practice-2026-12-26/` on `checkpoint/pitch-drill-2-2026-12-26`. The plan records whether a sentence that was out was remembered.
 4. **1 January**: nothing runs.
 5. **3 January**: pull request #97 (rule 10 of the playbook) is merged by the lead directly after the stage build (#105) and #95, once "Credits" and step 3 of `src/assets/README.md` name the maker's licence. This session then reads one file back.
@@ -41,10 +42,10 @@ Rules of the lead for this session, in force since 28 December, 18:58 UTC: no ag
 
 | Branch | Remote commit | State |
 |---|---|---|
-| `main` | `0d98781` | Holds every pull request up to #119 except the open ones: #95, #97, #105 and #120. #117 merged as `79aa0ff`, #118 as `9544599` on 27 December, both read back by the lead. |
+| `main` | `0d98781` | Holds every pull request up to #119 except the open ones: #95, #97, #105, #120 and #122 (the record of origin, T3). #117 merged as `79aa0ff`, #118 as `9544599` on 27 December, both read back by the lead. |
 | `with-interest` | the commit that holds this file | The borrow rule, the tuning in force, the feel pass, and records that agree with `src/tuning.js`. |
-| `plan/session-system-2026-12-28` | `1130236` | Set 2, sessions and plan. No pull request yet. |
-| `research/play-lessons-2026-12-28` | `cf4cd29` | Set 2, lessons from play. No pull request yet. |
+| `plan/session-system-2026-12-28` | `41984df` | Set 2, sessions and plan. In its first review; no pull request yet. |
+| `research/play-lessons-2026-12-28` | `77cfd57` | Set 2, lessons from play. In its first review; no pull request yet. |
 | `plan/note-in-utc-2026-12-28` | `244e9cd` | Pull request #119, merged on 28 December as `0d98781`. |
 | `plan/credits-rule-2026-12-26` | `ab4d130` | Pull request #97, a draft with the verdict "ready"; merged on 3 January. |
 | `checkpoint/routine-queue-tools-2026-12-26` | `a3d320a` | The helper scripts, the trials and the models of the routine queue. `routine-queue-tools/README.md` gives each command. It stays out of `main`. |
