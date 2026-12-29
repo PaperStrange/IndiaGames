@@ -43,7 +43,7 @@ export class OverScene extends Phaser.Scene {
     addLine(0.69, t(MODE_GOAL_KEYS[mode]), SIZES.smallestText);
     // 停留时间里，开始下一局的提示还没有出现，它的位置上是一排圆点。输的玩家先追，这一行一直在
     const { firstHunter } = nextRoundOf(this.tally);
-    if (firstHunter !== null) addLine(0.765,t('huntsNext', { name: fullNameOf(t, mode, firstHunter) }), SIZES.smallestText);
+    if (firstHunter !== null) addLine(0.765, t('huntsNext', { name: fullNameOf(t, mode, firstHunter) }), SIZES.smallestText);
     this.againText = addLine(0.85, t('again'), 32).setVisible(false);
     this.leaveText = addLine(0.94, t('leave'), SIZES.smallestText, 'quiet').setVisible(false);
     this.waitDots = Array.from({ length: WAIT_DOT_COUNT }, (unused, index) =>
