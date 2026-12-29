@@ -61,6 +61,7 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 | 01:54 | 1:54 | 52% | 38% | 27% | | |
 | 02:00, gate 4 | 2:00 | 53% | 38% | 27% | 364,313, the last value before the first summary | none |
 | 02:16, the answer at gate 4 | 2:16 | 56% | 39% | 28% | 163,468 | `7c9484e4-83cb-43aa-a908-731974a2bb10` |
+| 02:24, the look | 2:24 | 59% | 39% | 29% | | |
 
 ## Night lists
 
