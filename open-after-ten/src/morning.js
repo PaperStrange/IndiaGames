@@ -44,7 +44,7 @@ export function openMorning(scene, week, labels, onOpen) {
   let isOpen = false;
 
   const signs = Object.fromEntries(
-    WAYS.map((way) => [way, makeTouchTarget(addPlate(scene, SIGN_X[way], SIGN_Y, { width: 320, height: 88, words: t(SIGN_KEYS[way]), size: 40, icon: wantTexture(way) }))]),
+    WAYS.map((way) => [way, makeTouchTarget(addPlate(scene, SIGN_X[way], SIGN_Y, { width: 320, height: 88, words: t(SIGN_KEYS[way]), size: 40, icon: wantTexture(way), hasPointer: true }))]),
   );
   objects.push(...Object.values(signs));
 

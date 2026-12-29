@@ -100,14 +100,16 @@ export const houseLights = {
     mint: '#b9f5dc',
     cream: '#fff0c2',
     grey: '#424b72',
+    slate: '#6673a6',
   },
 
+  // grey 属于背景与文字的底板；玩家要看清的暗色图形使用更亮的 slate，它对 navy 的对比度在 3 以上
   roles: {
     ground: 'navy',
     edge: 'navy',
     wild: 'coral',
     sealed: 'mint',
-    body: 'grey',
+    body: 'slate',
     spark: 'cream',
     control: 'cream',
   },
