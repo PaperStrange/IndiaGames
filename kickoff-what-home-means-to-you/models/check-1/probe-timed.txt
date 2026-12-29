@@ -1,0 +1,12 @@
+[act=timed8 against=patient]
+timed8 v patient: 91.5 to 8.5, draw 0.0; throws 21.6, warm 39.2 / 19.6, lead changed late 4 of 200
+[act=timed5 against=patient]
+timed5 v patient: 94.0 to 6.0, draw 0.0; throws 21.3, warm 40.4 / 18.9, lead changed late 2 of 200
+[act=timed8 clock=0.38]
+timed8 v timed8: 34.5 to 61.0, draw 4.5; throws 20.1, warm 26.8 / 34.8, lead changed late 28 of 200
+[act=timed8 clock=1.2]
+timed8 v timed8: 32.0 to 62.0, draw 6.0; throws 20.1, warm 27.0 / 34.7, lead changed late 24 of 200
+[act=timed5 clock=0.38]
+timed5 v timed5: 46.0 to 47.0, draw 7.0; throws 20.2, warm 27.3 / 34.3, lead changed late 28 of 200
+[act=timed8]
+timed8 v timed8: 48.0 to 44.5, draw 7.5; throws 21.5, warm 30.7 / 30.1, lead changed late 43 of 200

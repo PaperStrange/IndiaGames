@@ -1,5 +1,23 @@
 rule {"round":60,"fill":0.7,"keep":1.5,"breath":0.35,"dashSmall":0.14,"dashFull":0.38,"stand":0.35,"standSmall":0.35,"hitStand":0.15,"walk":230,"holdWalk":130,"dashSpeed":640,"pushSpeed":450,"push":0.2,"throwSpeed":900,"throwTime":0.5,"snow":1.2,"dig":0.12,"shield":0.6,"double":2,"octant":1,"eye":25,"clash":2,"margin":1}
-Act patient v Act: 46.0 to 43.0, draw 11.0
-N2 hole by 15 s 100.0, per round 5.0, middle first 2.1, throws 22.3, warm 30.5
-Act v never: 100.0 to 0.0, draw 0.0; Act v answer: 100.0 to 0.0, draw 0.0
-Wait is never; Wait v Wait 7.5 to 10.5, draw 82.0; Act v behind 69.0 to 26.5, draw 4.5; Wait v behind 11.0 to 89.0, draw 0.0; behind v behind 43.0 to 46.0, draw 11.0
+Act timed5 v Act: 51.5 to 43.5, draw 5.0
+N2 hole by 15 s 100.0, per round 5.4, middle first 2.0, throws 21.3, warm 30.6
+Act v never: 100.0 to 0.0, draw 0.0; Act v answer: 98.5 to 1.5, draw 0.0
+Wait is answer; Wait v Wait 7.5 to 10.5, draw 82.0; Act v behind 79.0 to 11.5, draw 9.5; Wait v behind 6.0 to 93.0, draw 1.0; behind v behind 43.0 to 39.5, draw 17.5
+clock 0.14: a 0.0 to 100.0, draw 0.0 (a); b 44.0 to 47.0, draw 9.0, extra presses 59.3; stronger b: v Act 44
+clock 0.15: a 0.0 to 100.0, draw 0.0 (a); b 44.0 to 51.5, draw 4.5, extra presses 55.5; stronger b: v Act 44
+clock 0.2: a 0.0 to 100.0, draw 0.0 (a); b 36.5 to 53.5, draw 10.0, extra presses 46.3; stronger b: v Act 36.5
+clock 0.35: a 0.0 to 100.0, draw 0.0 (a); b 48.0 to 46.0, draw 6.0, extra presses 37.9; stronger b: v Act 48
+clock 0.38: a 0.0 to 100.0, draw 0.0 (a); b 48.5 to 45.0, draw 6.5, extra presses 38.1; stronger b: v Act 48.5
+clock 0.5: a 0.0 to 100.0, draw 0.0 (a); b 49.0 to 42.5, draw 8.5, extra presses 30.5; stronger b: v Act 49
+clock 0.6: a 0.0 to 100.0, draw 0.0 (a); b 53.0 to 40.5, draw 6.5, extra presses 30.4; stronger b: v Act 53
+clock 0.7: a 0.0 to 100.0, draw 0.0 (a); b 38.0 to 53.0, draw 9.0, extra presses 28.7; stronger b: v Act 38
+clock 1.2: a 0.0 to 100.0, draw 0.0 (a); b 49.0 to 44.5, draw 6.5, extra presses 23.0; stronger b: v Act 49
+clock 1.5: a 0.0 to 100.0, draw 0.0 (a); b 39.5 to 51.5, draw 9.0, extra presses 20.3; stronger b: v Act 39.5
+clock 2.2: a 2.5 to 97.5, draw 0.0 (a); b 58.0 to 34.0, draw 8.0, extra presses 16.7; stronger b: v Act 58
+odd quick v Act: 0.0 to 99.5, draw 0.5
+odd charge40 v Act: 0.0 to 100.0, draw 0.0
+odd charge80 v Act: 0.0 to 100.0, draw 0.0
+odd designer v Act: 0.5 to 99.5, draw 0.0
+odd aheadEvade v Act: 0.0 to 100.0, draw 0.0
+odd aheadEarly v Act: 22.0 to 78.0, draw 0.0
+odd aheadEarlyEvade v Act: 21.0 to 78.5, draw 0.5

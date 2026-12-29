@@ -27,3 +27,4 @@ Q6 Act: mean 11.7 s, worst 13.1 s of 60, longest stretch 1.23 s
 Q6 7.5 presses a second: mean 44.1 s, worst 54.6 s of 60, longest stretch 1.00 s
 no error: rounds without a point 0 of 200, throws 36.0
 E1 8 plans, every pair 100 rounds: longest 60.00 s, unnamed 0, draws 121; two still players: 0.0 to 0.0, draw 100.0, first loss at -1
+E2 of 1000: changed 83, turned by a press 83. All throws by one player 0; first four by one player 0 (rounds with four: 1000); seat 1 throws first 1000

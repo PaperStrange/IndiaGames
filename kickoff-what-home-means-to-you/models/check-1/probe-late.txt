@@ -1,0 +1,10 @@
+[act=patientLate against=patient]
+patientLate v patient: 1.0 to 99.0, draw 0.0; throws 22.0, warm 16.1 / 41.5, lead changed late 1 of 200
+[act=patientNear against=patient]
+patientNear v patient: 0.5 to 99.5, draw 0.0; throws 17.6, warm 4.1 / 61.4, lead changed late 1 of 200
+[act=patientLate clock=0.38]
+patientLate v patientLate: 0.0 to 99.5, draw 0.5; throws 21.1, warm 16.3 / 43.9, lead changed late 6 of 200
+[act=patientNear clock=0.38]
+patientNear v patientNear: 55.5 to 41.0, draw 3.5; throws 20.3, warm 31.4 / 26.0, lead changed late 21 of 200
+[act=patientNear]
+patientNear v patientNear: 42.0 to 52.0, draw 6.0; throws 21.5, warm 25.8 / 27.1, lead changed late 37 of 200

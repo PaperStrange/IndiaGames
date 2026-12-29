@@ -1,0 +1,4 @@
+act v act 52.0 : 48.0 (draw 0.0); N2 100.0%, 98.7 a round, first 3.3 s; presses 30.5, guards 0.0; cats 2.4; free cats inside a yard 0.1 cat-seconds
+stand v act 0.0 : 100.0 (draw 0.0); presses 63.0, bring a cat 1.0, take from the rival 0.0, guard 0.0; cats 0.0 : 9.0
+wait never v act 0.0 : 100.0 (draw 0.0)
+wait answer v act 0.0 : 100.0 (draw 0.0)

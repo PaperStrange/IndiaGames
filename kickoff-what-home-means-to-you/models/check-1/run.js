@@ -5,7 +5,7 @@ const [mode, ...pairs] = process.argv.slice(2);
 const given = Object.fromEntries(pairs.map((pair) => pair.split('=')));
 const actName = given.act ?? 'ahead';
 const rule = { ...DEFAULT_RULE };
-for (const [key, value] of Object.entries(given)) if (!['act', 'against', 'pairs'].includes(key)) rule[key] = Number(value);
+for (const [key, value] of Object.entries(given)) if (!['act', 'against', 'pairs', 'clock'].includes(key)) rule[key] = Number(value);
 const plan = (kind, more = {}) => ({ kind, act: actName, ...more });
 const percent = (count, rounds) => ((100 * count) / rounds).toFixed(1);
 
@@ -24,7 +24,7 @@ const mean = (cellOut, pick) => (cellOut.results.reduce((sum, r) => sum + pick(r
 console.log(`rule ${JSON.stringify(rule)}`);
 if (mode === 'pair') {
   // 一个格子：Act 对 against
-  const out = cell(plan('act'), { kind: 'act', act: given.against ?? actName });
+  const out = cell(plan('act'), given.clock ? plan('clockB', { every: Number(given.clock) }) : { kind: 'act', act: given.against ?? actName });
   const last = out.results.filter((r) => r.leaderAtTen >= 0 && r.winner !== r.leaderAtTen).length;
   console.log(`${actName} v ${given.against ?? actName}: ${out.text}; throws ${mean(out, (r) => r.throws.length)}, warm ${mean(out, (r) => r.me.warm)} / ${mean(out, (r) => r.other.warm)}, lead changed late ${last} of 200`);
 } else if (mode === 'find') {

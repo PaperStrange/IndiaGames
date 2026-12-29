@@ -164,7 +164,7 @@ function decideAct(me, rival, w, rule, o) {
     return { steer, hold: true };
   }
   const wantsHold = o.early
-    ? gap < o.holdGap && !['thrown'].includes(rival.state)
+    ? gap < o.holdGap && rival.state !== 'thrown' && !(rival.state === 'snow' && rival.left > (o.snowLeft ?? 9))
     : gap < o.holdGap && canHit;
   if (wantsHold && me.state === 'walk') {
     me.waitUntil = w.time + o.charge + noise(w.seed, seatOf(me) * 4 + 4, w.tick) * o.dare;
@@ -184,6 +184,10 @@ export const ACT_OPTIONS = {
   patient10: { charge: 1.0, dare: 0, holdGap: 420, simple: false, evade: false, early: true },
   patient15: { charge: 1.5, dare: 0, holdGap: 420, simple: false, evade: false, early: true },
   patientMixed: { charge: 0.9, dare: 0.6, holdGap: 420, simple: false, evade: false, early: true },
+  patientLate: { charge: 1.2, dare: 0, holdGap: 420, simple: false, evade: false, early: false },
+  timed8: { charge: 1.2, dare: 0, holdGap: 460, simple: false, evade: false, early: true, snowLeft: 0.8 },
+  timed5: { charge: 1.2, dare: 0, holdGap: 460, simple: false, evade: false, early: true, snowLeft: 0.5 },
+  patientNear: { charge: 1.2, dare: 0, holdGap: 330, simple: false, evade: false, early: true },
   morePatient: { charge: 1.8, dare: 0, holdGap: 420, simple: false, evade: false, early: true },
   quick: { charge: 0.017, dare: 0, holdGap: 130, simple: false, evade: false, early: false },
   charge40: { charge: 0.28, dare: 0, holdGap: 200, simple: false, evade: false, early: false },
