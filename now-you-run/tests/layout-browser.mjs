@@ -1,5 +1,5 @@
 // 读出每个画面的布局（先运行 npm run build）：在每个 look、每种语言与每个提供的 mode 里打开每一个画面，bot 玩完一局，
-// 途中每 0.2 秒读一次，所以只显示片刻的通知也在里面。然后读出一局的每一种结束的结算画面，以及用键盘、手指与 gamepad 开始的一局的全部教学。
+// 途中每 0.2 秒读一次，所以只显示片刻的通知也在里面。然后读出一局的每一种结束的结算画面，以及第三局的名字与全部教学。
 // 最后在一个名称很长的 build 里读出标题画面与结算画面，这样改写名称的人知道画面容得下多长的名称。
 // 通过说明：停着的文字与图标都在画面里，互相不重叠，倾斜的文字按它自己的四个角计算；每一段文字在横屏手机上都不小于 FLOORS.textCssPixels。
 // 用法：node tests/layout-browser.mjs [look 的 id ...]，没有写 id 时检查 src/looks/index.js 里的每一个 look。
@@ -18,7 +18,6 @@ import { openStepped, watch } from './page.mjs';
 import {
   assertBuildIsCurrent,
   builtFileUrl,
-  chooseMode,
   playToEnd,
   startNextRound,
   startRound,
@@ -35,7 +34,7 @@ const PHONE_NAME = `${PHONE_VIEWPORT.width}x${PHONE_VIEWPORT.height}`;
 // 每种语言里一个很长的游戏名称，以及写着这些名称的 build 所在的文件夹
 const LONG_NAMES = { en: 'THE LANTERN KEEPERS OF HOLLOW BAY', ja: '月あかりの入り江と小さな灯台守たち', 'zh-Hans': '月光海湾与小小灯塔守护人的漫长一夜' };
 const LONG_NAMES_FOLDER = '.scratch/long-names';
-// 比这个更透明的文字是游戏有意变暗的内容，例如出局的玩家那一侧，不要求看得清
+// 比这个更透明的文字正在淡出，不要求看得清
 const SMALLEST_ALPHA = 0.5;
 // 不到一个像素的重叠是取整的误差
 const SMALLEST_OVERLAP_PIXELS = 1;
@@ -43,13 +42,13 @@ const SMALLEST_OVERLAP_PIXELS = 1;
 const STEPS_PER_READING = 12;
 
 const lookIds = process.argv.length > 2 ? process.argv.slice(2) : LOOKS.map(({ id }) => id);
-const signTextures = [...SIGN_TEXTURES, ...PLAYER_TEXTURES.map(({ usual }) => usual)];
+const signTextures = [...SIGN_TEXTURES, ...PLAYER_TEXTURES.flatMap((looks) => Object.values(looks).map(({ usual }) => usual))];
 
 // 让游戏前进 steps 步，然后读出一个 scene，返回 { width, height, items, texts }：width 与 height 是 world 的尺寸。
 // 前进之后这个 scene 已经结束时返回 null。
 //   items  停着的全部文字与图标，每一项是 { name, corners }，corners 是按顺序排列的四个角，倾斜的文字的角也倾斜。
-//          场地上的图形与得分这样的文字从别的文字下面经过，所以不在里面
-//   texts  全部文字，得分这样的文字也在里面，每一项是 { name, fontSize }，fontSize 是字号（world 像素）
+//          场地上的图形、动物上面的字与得分这样的文字经过别的文字，所以不在里面
+//   texts  全部文字，经过的文字也在里面，每一项是 { name, fontSize }，fontSize 是字号（world 像素）
 const stepAndReadLayout = (page, sceneKey, steps) =>
   page.evaluate(
     ([key, stepCount, textures, smallestAlpha]) => {
@@ -57,7 +56,7 @@ const stepAndReadLayout = (page, sceneKey, steps) =>
       const { canvas, scene: scenes } = window.game;
       if (!scenes.isActive(key)) return null;
       const { players, marks, others } = key === 'play' ? window.listFigures() : { players: [], marks: [], others: [] };
-      const passing = key === 'play' ? window.describeEffects().effects.map(({ object }) => object) : [];
+      const passing = key === 'play' ? [...window.describeEffects().effects.map(({ object }) => object), ...window.listMovingTexts()] : [];
       const moving = new Set([...players, ...marks.map(({ object }) => object), ...others, ...passing]);
       const isText = ({ type }) => type === 'Text';
       const isShown = (object) =>
@@ -110,12 +109,6 @@ function buildLongNames() {
   return build({ root: fileURLToPath(new URL('..', import.meta.url)), logLevel: 'warn', plugins: [longNames], build: { outDir: LONG_NAMES_FOLDER } });
 }
 
-// 玩家 index 用手指或者 gamepad 开始一局。Playwright 没有 gamepad，按下它的按钮时游戏执行的是标题画面的 pressStart
-const WAYS_TO_START = {
-  finger: (page, index, playerCount) => page.touchscreen.tap((VIEWPORT.width * (index + 0.5)) / playerCount, VIEWPORT.height * 0.7),
-  gamepad: (page, index) => page.evaluate((seat) => window.game.scene.getScene('title').pressStart(seat, 'pad'), index),
-};
-
 // 一个 look 与一种语言的全部布局，返回 { problems, layoutCount }。
 // problems 是一个 Map，从画面的名称与 pair 到这个画面上重叠最多的那一刻的问题
 async function checkLayouts(browser, look, lang) {
@@ -123,7 +116,7 @@ async function checkLayouts(browser, look, lang) {
   let layoutCount = 0;
 
   const open = async (folder = 'dist') => {
-    const context = await browser.newContext({ viewport: VIEWPORT, reducedMotion: 'reduce', hasTouch: true });
+    const context = await browser.newContext({ viewport: VIEWPORT, reducedMotion: 'reduce' });
     const page = await context.newPage();
     await watch(page, `${look} ${lang}`);
     // 布局来自对象的位置，不来自像素，所以画面只画第一步
@@ -139,10 +132,10 @@ async function checkLayouts(browser, look, lang) {
     return { context, page, stepper, keepProblems };
   };
 
-  // 一局刚刚开始，一项接一项地读出全部教学：每个玩家做到了一项，他的那一行就换成下一项。way 是开始这一局的方式
-  const readLessons = async (page, keepProblems, mode, way) => {
+  // 一局刚刚开始，一项接一项地读出全部教学：每个玩家做到了一项，他的那一行就换成下一项。这一局的名字也还在画面上
+  const readLessons = async (page, keepProblems, mode) => {
     for (const { id } of LESSONS) {
-      keepProblems(await stepAndReadLayout(page, 'play', 0), `the lesson "${id}", started by ${way}, ${mode}`);
+      keepProblems(await stepAndReadLayout(page, 'play', 0), `the lesson "${id}" at the start of the third round, ${mode}`);
       await page.evaluate(([playerCount, lessonId]) => {
         for (let index = 0; index < playerCount; index += 1) window.learnLesson(index, lessonId);
       }, [MODE_PLAYER_COUNTS[mode], id]);
@@ -165,18 +158,7 @@ async function checkLayouts(browser, look, lang) {
     await visitRound(page, stepper, mode, visit, () => playToEnd(page, stepAndKeep, { mode, stepsPerDecision: STEPS_PER_READING }));
     await visitEndings(page, stepper, mode, visit);
     await startNextRound(page, stepper, mode);
-    await readLessons(page, keepProblems, mode, 'keys');
-    await context.close();
-  };
-
-  // 用 way 开始 mode 的一局，读出写着这种控件的名称的教学
-  const readLessonsStartedBy = async (way, mode) => {
-    const { context, page, stepper, keepProblems } = await open();
-    await chooseMode(page, mode);
-    const playerCount = MODE_PLAYER_COUNTS[mode];
-    for (let index = 0; index < playerCount; index += 1) await WAYS_TO_START[way](page, index, playerCount);
-    await stepper.waitForScene('play');
-    await readLessons(page, keepProblems, mode, way);
+    await readLessons(page, keepProblems, mode);
     await context.close();
   };
 
@@ -197,10 +179,7 @@ async function checkLayouts(browser, look, lang) {
     await context.close();
   };
 
-  for (const mode of OFFERED_MODES) {
-    await readScreens(mode);
-    for (const way of Object.keys(WAYS_TO_START)) await readLessonsStartedBy(way, mode);
-  }
+  for (const mode of OFFERED_MODES) await readScreens(mode);
   await readLongName();
   return { problems: [...problems.values()], layoutCount };
 }

@@ -23,11 +23,11 @@ const HUD_DEPTH = 10;
 // 动物上面的字画在动物与 pad 的上面，得分的下面
 const SIGN_DEPTH = 8;
 // 每个玩家那一组 HUD 的左边缘（world 像素）。玩家 2 的一组结束在静音控件的左边
-const HUD_LEFT_X = [24, 858];
+const HUD_LEFT_X = [24, 830];
 const GOAL_Y = 102;
 // 名字与说明在场地的中央，pad 之间
-const ROUND_NAME_Y = 398;
-const ROUND_LINE_Y = 466;
+const ROUND_NAME_Y = 390;
+const ROUND_LINE_Y = 474;
 // 动物的中心与它上面的字的中心之间的距离。动物的位置高于 SIGN_BELOW_Y 时，字换到它的下面，HUD 因此始终看得见
 const SIGN_DISTANCE = 84;
 const SIGN_BELOW_Y = 280;

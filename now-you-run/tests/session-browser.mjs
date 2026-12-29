@@ -78,7 +78,7 @@ function readTaughtRules(shownLessons, goal) {
     if (source === 'goal') return `"${part}" by the goal "${goal}"`;
     const lesson = LESSONS.find(({ id }) => id === source);
     assert.ok(lesson !== undefined, `TAGLINE_RULES: "${source}" is a lesson in LESSONS`);
-    const words = CHECKED_KEYS.map((keys, index) => lessonWords(lesson, 'en', 'keys', CHECKED_KEYS.length, index));
+    const words = CHECKED_KEYS.map((keys, index) => lessonWords(lesson, 'en', index));
     const shown = words.find((text) => shownLessons.has(text));
     assert.ok(shown !== undefined, `the title of the session build leaves out "${part}", and its lesson "${words[0]}" never shows during a round`);
     return `"${part}" by the lesson "${shown}"`;
@@ -285,7 +285,7 @@ try {
   await touchStepper.waitForScene('play');
   await waitForLogFrame(touchPage);
   const { session: touchSession } = await saveSession(touchPage);
-  assert.deepEqual(readMeasures(touchSession).rounds.map((round) => round.inputs), [CHECKED_KEYS.map(() => 'touch')]);
+  assert.deepEqual(readMeasures(touchSession).rounds.map((round) => round.inputs), [CHECKED_KEYS.map(() => 'keys')], 'the players who started by finger play by keys');
   assert.deepEqual(
     touchSession.entries.filter(({ type }) => type === 'pointerdown').map(({ kind, x }) => ({ kind, x })),
     tapPoints.map((x) => ({ kind: 'touch', x })),
