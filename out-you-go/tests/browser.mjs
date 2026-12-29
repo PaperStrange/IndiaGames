@@ -908,23 +908,63 @@ async function countStillSteps(page, stepper, stepCount) {
   return longest;
 }
 
-// 写着两份蓄力的文字里，每种颜色的像素数与它们横坐标的平均值
-const readInkPlaces = (page, inks) =>
+// 在写着两份蓄力的文字出现的那一步，记下每种颜色的像素数与它们横坐标的平均值，写进 window.inkPlaces。
+// 文字的淡出是 Phaser 的 tween，tween 按 Date.now() 前进，与 stepper 的步数无关，所以文字在它出现的那一步里读取
+const recordInkPlaces = (page, inks) =>
   page.evaluate((colors) => {
     const scene = window.game.scene.getScene('play');
-    const sign = scene.children.list.find((object) => object.type === 'Text' && /\d\.\d\d.*\d\.\d\d/.test(object.text));
-    const { data, width } = sign.context.getImageData(0, 0, sign.canvas.width, sign.canvas.height);
-    return colors.map((color) => {
-      const wanted = [1, 3, 5].map((start) => Number.parseInt(color.slice(start, start + 2), 16));
-      const columns = [];
-      for (let index = 0; index < data.length; index += 4) {
-        if (wanted.every((value, channel) => data[index + channel] === value)) columns.push((index / 4) % width);
-      }
-      return { count: columns.length, meanX: columns.reduce((sum, column) => sum + column, 0) / columns.length };
-    });
+    window.inkPlaces = null;
+    const readSign = () => {
+      const sign = scene.children.list.find((object) => object.type === 'Text' && /\d\.\d\d.*\d\.\d\d/.test(object.text));
+      if (!sign) return;
+      scene.events.off('postupdate', readSign);
+      const { data, width } = sign.context.getImageData(0, 0, sign.canvas.width, sign.canvas.height);
+      window.inkPlaces = colors.map((color) => {
+        const wanted = [1, 3, 5].map((start) => Number.parseInt(color.slice(start, start + 2), 16));
+        const columns = [];
+        for (let index = 0; index < data.length; index += 4) {
+          if (wanted.every((value, channel) => data[index + channel] === value)) columns.push((index / 4) % width);
+        }
+        return { count: columns.length, meanX: columns.reduce((sum, column) => sum + column, 0) / columns.length };
+      });
+    };
+    scene.events.on('postupdate', readSign);
   }, inks);
 
 // 朝着没有开口的墙走：说明走开口的那段文字在走着撞墙的整段时间里停在图形上面，松开键或者转身走开就消失
+// 玩家 2 在标题画面按下 Enter 并一直按住：一局开始之后，这个键的重复事件开始他的蓄力，松开就是一次冲撞。
+// 暂停时按着的键在继续之后只送来重复事件，它不开始蓄力
+async function assertHeldStart(baseUrl) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  await watch(page, 'a key held from the title screen');
+  await page.goto(`${baseUrl}?seed=7&lang=en`);
+  await waitForScene(page, 'title');
+  await page.keyboard.press(ACT_KEYS[0]);
+  await page.keyboard.down(ACT_KEYS[1]);
+  await waitForScene(page, 'play');
+  assert.deepEqual((await readRound(page)).players.map(({ runUpSeconds }) => runUpSeconds), [0, 0], 'the round opens without a run-up');
+  // Playwright 对已经按住的键再调用一次 down，就发送一个 repeat 为 true 的 keydown
+  await page.keyboard.down(ACT_KEYS[1]);
+  await waitForGame(page, 'the key held from the title loads player 2', () => window.describeRound().players[1].runUpSeconds > 0);
+  assert.equal((await readRound(page)).players[0].runUpSeconds, 0, 'the held key loads player 2 only');
+  await page.keyboard.up(ACT_KEYS[1]);
+  await waitForActCount(page, 1, 1);
+  await waitForActReady(page, 1);
+
+  await page.keyboard.down(ACT_KEYS[1]);
+  await waitForGame(page, 'a new press loads player 2', () => window.describeRound().players[1].runUpSeconds > 0);
+  await page.keyboard.press('KeyP');
+  await waitForScene(page, 'pause');
+  await page.keyboard.press('KeyP');
+  await waitForScene(page, 'play');
+  await page.keyboard.down(ACT_KEYS[1]);
+  await page.waitForTimeout(200);
+  assert.equal((await readRound(page)).players[1].runUpSeconds, 0, 'a key held through a pause starts no run-up');
+  await page.keyboard.up(ACT_KEYS[1]);
+  await page.close();
+  passed('a key held from the title screen into the round starts the run-up of its player, and a key held through a pause starts none');
+}
+
 async function assertGapSign(baseUrl, texts) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await watch(page, 'the sign of a walk against a wall');
@@ -1024,10 +1064,11 @@ async function assertLostReasons(baseUrl, texts) {
   assert.deepEqual(lessonsOfLoser.slice(1), [texts.lessonLonger, texts.lessonAside], 'the loser reads about the longer hold, then about the step aside');
 
   await holdAndRelease(page, stepper, FACE_TO_FACE, [FULL_RUN_UP_STEPS + 20, FULL_RUN_UP_STEPS + 4]);
+  await recordInkPlaces(page, [tornSampler.inks.green, tornSampler.inks.blue]);
   const stillSteps = await countStillSteps(page, stepper, 30);
   // 0.15 秒是 9 步
   assert.ok(stillSteps >= 8 && stillSteps <= 9, `in a clash with a longer hold both figures stand still for 0.15 s: ${stillSteps} steps`);
-  const [green, blue] = await readInkPlaces(page, [tornSampler.inks.green, tornSampler.inks.blue]);
+  const [green, blue] = await page.evaluate(() => window.inkPlaces);
   assert.ok(green.count > 30 && blue.count > 30 && green.meanX < blue.meanX, `the number of each player has that player's colour: ${JSON.stringify({ green, blue })}`);
   passed(`with real keys, a clash with a longer hold keeps both figures still for ${stillSteps} steps, and its numbers are green (${green.count} px) and blue (${blue.count} px)`);
   await stepper.stepUntil('player 2 gets up from the snow', 4, () => window.describeRound().players[1].state === 'foot');
@@ -1494,6 +1535,7 @@ try {
 
   await assertLostReasons(baseUrl, english);
   await assertGapSign(baseUrl, english);
+  await assertHeldStart(baseUrl);
 
   // ---------- 桌面：游戏嵌入别的页面的 frame，键盘与鼠标 ----------
   for (const [variant, frameAttributes] of Object.entries(FRAME_VARIANTS)) {
