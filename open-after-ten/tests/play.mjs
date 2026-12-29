@@ -39,10 +39,10 @@ export function builtFileUrl(folder, parameters) {
 // locales.js 里的一段文字，{{name}} 换成 values 里的值
 export const fillText = (text, values) => text.replace(/\{\{(\w+)\}\}/g, (match, name) => String(values[name]));
 
-// 玩家读到的一项教学（LESSONS 的一项）的文字，写着玩家自己的控件。input 是 'keys' 或 'touch'
+// 玩家读到的一项教学（LESSONS 的一项）的文字，写着玩家自己的控件。input 是 'keys'、'touch' 或 'pad'
 export function lessonWords({ textKey, control }, lang, input, playerCount, index) {
   const texts = resources[lang].translation;
-  const controls = input === 'touch' ? LESSON_CONTROLS.touch : LESSON_CONTROLS.keys[playerCount][index];
+  const controls = input === 'keys' ? LESSON_CONTROLS.keys[playerCount][index] : LESSON_CONTROLS[input];
   return fillText(texts[textKey], { control: texts[controls[control]] });
 }
 
