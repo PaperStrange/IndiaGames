@@ -30,7 +30,8 @@ const HUD_LEFT_X = [22, 742];
 const LEADS_OFFSET_X = 218;
 // 身上的时钟在脚的下面，头的上面留给片刻显示的文字
 const CLOCK_OFFSET_Y = 74;
-const FINALE_SIGN_OFFSET_Y = -66;
+// 最后十秒的 "×2" 在一局的时钟的左边
+const FINALE_SIGN_PLACE = { x: 500, y: 32 };
 const FINALE_FIRE_SCALE = 1.35;
 
 // 没有结果的冲撞的原因（rules.js 的 missReason）与画面上说明它的文字
@@ -64,7 +65,6 @@ export class PlayScene extends Phaser.Scene {
 
     addRoom(this);
     this.fire = addFire(this);
-    this.finaleText = addText(this, TUNING.fire.x, TUNING.fire.y + FINALE_SIGN_OFFSET_Y, '', 36, 'gain').setOrigin(0.5).setDepth(2).setVisible(false);
     this.holes = [];
 
     this.people = this.state.players.map((player, index) => addPerson(this, index, PERSON_DEPTH));
@@ -86,6 +86,7 @@ export class PlayScene extends Phaser.Scene {
 
   createHud(width) {
     this.timeText = addText(this, width / 2, 8, '', 30).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
+    this.finaleText = addText(this, FINALE_SIGN_PLACE.x, FINALE_SIGN_PLACE.y, '', 32, 'gain').setOrigin(0.5).setDepth(HUD_DEPTH).setVisible(false);
     this.playerHuds = HUD_LEFT_X.map((left, index) => {
       const mark = addPlayerMark(this, left + 18, 32, index).setDepth(HUD_DEPTH);
       const warmText = addText(this, left + 46, 8, '', 32).setDepth(HUD_DEPTH);

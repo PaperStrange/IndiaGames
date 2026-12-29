@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createActBot, createStandAndPressBot, createStillBot } from '../src/bots.js';
+import { createActBot, createAsideBot, createStandAndPressBot, createStillBot } from '../src/bots.js';
 import { createRoundState, leaderOf } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
 import { playRound } from './simulate.mjs';
@@ -29,6 +29,19 @@ test('the bot of "Act" beats a player who does nothing, from both seats', () => 
     bots[seat] = createActBot(3);
     assert.equal(leaderOf(playRound(bots).players, TUNING), seat);
   }
+});
+
+test('the bot of "Aside" steps to the side of a rival whose face turns red', () => {
+  const start = createRoundState('duo', TUNING);
+  const { fire } = TUNING;
+  const [player, rival] = start.players;
+  const facing = { ...start, players: [{ ...player, x: fire.x - 100, y: fire.y }, { ...rival, x: fire.x + 100, y: fire.y, runUpSeconds: 1 / 60 }] };
+  const bot = createAsideBot(1);
+  assert.equal(bot(facing, 0).act, false);
+  const later = { ...facing, elapsedSeconds: 0.4, players: [facing.players[0], { ...facing.players[1], runUpSeconds: 0.4 }] };
+  const { x, y, act } = bot(later, 0);
+  assert.deepEqual([x, Math.abs(y), act], [0, 1, false]);
+  assert.ok(playRound([createAsideBot(1), createAsideBot(1)]).openings.length > TUNING.doorways.length);
 });
 
 test('the bot walks to the fire while the rival is far away', () => {
