@@ -218,7 +218,7 @@ export class PlayScene extends Phaser.Scene {
     this.timeText.setText(t('time', { seconds: Math.ceil(secondsLeft) }));
     players.forEach((player, index) => {
       const { x, y } = player;
-      this.people[index].show(player, Math.min(1, player.runUpSeconds / TUNING.runUp.fullSeconds));
+      this.people[index].show(player);
       this.shields[index].setPosition(x, y).setVisible(player.safeSecondsLeft > 0);
       this.refusalMarks[index].setPosition(x, y);
       const warmSeconds = tenthsOf(player.warmSeconds);

@@ -256,4 +256,37 @@ Five lines after the run: open.
 
 ## Numbers of the build
 
-open
+Measured on 29 December 2026 with `node tests/measure-rounds.mjs`: `src/rules.js` with the bots of `src/bots.js`, 60 steps a second, 1000 rounds for each line with the seeds 20000 to 20999, one press in the snow digs 0.08 seconds. Automated engineering evidence. Nobody has played.
+
+| | "Act" against "Act" | Model | "Aside" against "Aside" | Model | Limit |
+|---|---|---|---|---|---|
+| N2, rounds with a new hole by second 15 | 100.0% | 100% | 100.0% | 99.9% | 90%: kept |
+| New holes in a round | 6.1 | | 7.5 | | |
+| Throws in a round | 19.1 | 20.4 | 15.1 | 15.3 | |
+| Warm seconds, player 1 / player 2 | 29.3 / 30.0 | 30.0 for each | 28.3 / 29.1 | 29.2 for each | |
+| Rounds won, player 1 / player 2 / draw | 47.0 / 47.1 / 5.9% | | 48.2 / 48.4 / 3.4% | 50.2 / 47.3 / 2.5% | |
+| E2, rounds turned by a press in the last ten seconds | 192 of 1000 | 189 | 210 of 1000 | 188 | 100: kept |
+| First throw, player 1 / player 2 / both at once | 41.6 / 43.1 / 15.3% | 59% player 1 | 45.9 / 52.1 / 2.0% | | |
+| The first four throws by one player | 20.9% of rounds | 14.7% | 37.6% of rounds | | |
+
+With the first value of a press, 0.12 seconds, the model gave 21.0 throws, 30.4 warm seconds for each player and an E2 of 228.
+
+E2 counts a round in which the leader at the start of the last ten seconds does not win, and in which that leader wins when the other player presses nothing in these ten seconds.
+
+"Aside" against "Act", the seats exchanged on every second round: 81.7 to 15.9%, draws 2.4% (model 89.9 to 8.4%).
+
+### What a dash gave, in the build
+
+| Result of a dash | "Act", 14.7 dashes a round | "Aside", 10.9 dashes a round |
+|---|---|---|
+| Throws the rival | 57.5% | 68.3% |
+| The rival's run-up was longer | 30.4% | 12.0% |
+| Two run-ups of equal length | 7.7% | 1.0% |
+| Missed | 3.0% | 10.6% |
+| A wall was in the way | 1.4% | 8.1% |
+| Out of breath, for each player and round | 2.4 times | 5.1 times |
+| No clock runs: both inside / nobody inside | 5.3 s / 4.2 s | 9.3 s / 1.9 s |
+
+### A player who stands where the round begins and presses
+
+200 rounds against "Act", 7.5 presses a second, 450 presses a round. 15.9% of the presses gave something: 66.8 dug in the snow, 1.9 hit the rival and 3.0 carried the player inside. No round passed without such a press. The player won no round, with 0.1 warm seconds against 65.7.
