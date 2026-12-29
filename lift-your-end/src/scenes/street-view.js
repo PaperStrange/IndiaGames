@@ -1,5 +1,7 @@
-import { addGround, drawArms, drawPane, paneEnd, PLAYER_FIGURE, poseTexture, signalTexture, vehicleTexture } from '../art.js';
+import { addGround, drawArms, drawPane, drawShards, paneEnd, PLAYER_FIGURE, poseTexture, signalTexture, vehicleTexture } from '../art.js';
 import { prefersReducedMotion } from '../motion.js';
+import { NO_INPUT } from '../rules.js';
+import { strainPoses } from '../sign-figures.js';
 
 // 把 rules.js 的一个 round 画出来：车、玻璃、两个人、手臂的力气、车道的箭头。play scene 与标题画面的试搬都使用它。
 // 车身的图形与规则里的车身一样大，人不会与车身重叠，所以人画在全部车的上面；玻璃在车与人之间，从不遮住头。
@@ -25,8 +27,6 @@ export class StreetView {
     this.signal = null;
     this.signalSecondsLeft = 0;
     this.vehicleImages = new Map();
-    // poses[player] 是手臂的画法使用的姿势
-    this.poses = ['stand', 'stand'];
     this.walkedDistances = [0, 0];
     this.places = round.workers.map(({ x, y }) => ({ x, y }));
 
@@ -53,7 +53,7 @@ export class StreetView {
     this.armsGraphics = scene.add.graphics().setDepth(STREET_DEPTHS.arms);
     // marks[player] 是头顶的警告标记，由 happen 的 mark 显示片刻
     this.marks = round.workers.map(() => scene.add.image(0, 0, 'warning').setDepth(STREET_DEPTHS.mark).setVisible(false));
-    this.update(round, 0);
+    this.update(round, 0, [NO_INPUT, NO_INPUT]);
   }
 
   showSignal(kind, seconds) {
@@ -62,7 +62,10 @@ export class StreetView {
     this.signalImage.setTexture(signalTexture(kind)).setVisible(true);
   }
 
-  update(round, seconds) {
+  // inputs 是得到这个 round 的那一步的操作，形状与 rules.js 的 step 相同
+  update(round, seconds, inputs) {
+    this.strains = round.phase === 'carry' ? strainPoses(round.workers, inputs) : [null, null];
+    this.poses = this.strains.map((strain) => strain ?? 'stand');
     if (this.updateGround !== undefined) this.updateStreet(round, seconds);
     this.updatePane(round);
     round.workers.forEach((worker, player) => this.updateFigure(round, worker, player));
@@ -105,13 +108,11 @@ export class StreetView {
   updatePane(round) {
     const isBroken = round.phase === 'smashed';
     this.crack.setVisible(isBroken);
-    this.paneGraphics.setAlpha(isBroken ? 0.5 : 1);
     if (isBroken) {
       // 碎了的玻璃留在地上，裂纹在打碎它的那一端
-      const { ends } = round.lastSmash;
-      drawPane(this.paneGraphics, ends, ends, 0);
-      const { x, y } = smashPlace(round.lastSmash);
-      this.crack.setPosition(x, y);
+      const place = smashPlace(round.lastSmash);
+      drawShards(this.paneGraphics, round.lastSmash.ends, place);
+      this.crack.setPosition(place.x, place.y);
       return;
     }
     drawPane(this.paneGraphics, round.workers.map(paneEnd), round.workers, Math.min(2, round.pane.vehiclesUnder));
@@ -131,6 +132,10 @@ export class StreetView {
       // 被车碰到的人倒下，搭档双手抱头；其他原因里两个人的姿势相同
       const { cause, player: hitPlayer } = round.lastSmash;
       figure.setTexture(poseTexture(player, SMASH_POSES[cause === 'worker' && player !== hitPlayer ? 'low' : cause]));
+      return;
+    }
+    if (this.strains[player] !== null) {
+      figure.setTexture(poseTexture(player, this.strains[player]));
       return;
     }
     const isUp = worker.height >= 0.5;

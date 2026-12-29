@@ -66,8 +66,9 @@ export class TitleScene extends Phaser.Scene {
   }
 
   update() {
-    this.practice = stepPractice(this.practice, readInputs(), 1 / STEPS_PER_SECOND);
-    this.street.update(this.practice, 1 / STEPS_PER_SECOND);
+    const inputs = readInputs();
+    this.practice = stepPractice(this.practice, inputs, 1 / STEPS_PER_SECOND);
+    this.street.update(this.practice, 1 / STEPS_PER_SECOND, inputs);
   }
 
   showSeats() {
