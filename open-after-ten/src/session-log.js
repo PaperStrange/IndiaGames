@@ -8,7 +8,8 @@
 //   scene                     scene: 开始运行的 scene，data: 传给它的数据（play 的 mode 与 inputs，over 的 result）
 //   sceneend                  scene: 不再运行的 scene；暂停也算不再运行
 //   keydown, keyup            code: KeyboardEvent.code
-//   pointerdown, pointerup    pointer: 编号，kind: 'mouse'、'touch' 或 'pen'，x: 位置占页面宽度的比例，0 到 1
+//   pointerdown, pointerup    pointer: 编号，kind: 'mouse'、'touch' 或 'pen'，x: 位置占页面宽度的比例，0 到 1；
+//                             y: 位置占画面（canvas）高度的比例，画面之外小于 0 或大于 1
 //   padbutton                 pad 与 button: 编号，pressed
 //   padstick                  pad: 编号，moved: stick 是否离开了中间
 //   blur                      页面失去焦点，按住的键与手指从这时起不再算数
@@ -69,9 +70,11 @@ export function startSessionLog(game, keyOwners, input) {
     if (!SAVE_CODES.includes(code)) add('keyup', { code });
   });
   for (const type of ['pointerdown', 'pointerup', 'pointercancel']) {
-    listen(type, ({ pointerId, pointerType, clientX }) => {
+    listen(type, ({ pointerId, pointerType, clientX, clientY }) => {
       const x = Number((clientX / window.innerWidth).toFixed(3));
-      add(type === 'pointerdown' ? 'pointerdown' : 'pointerup', { pointer: pointerId, kind: pointerType, x });
+      const { top, height } = game.canvas.getBoundingClientRect();
+      const y = Number(((clientY - top) / height).toFixed(3));
+      add(type === 'pointerdown' ? 'pointerdown' : 'pointerup', { pointer: pointerId, kind: pointerType, x, y });
     });
   }
   window.addEventListener('blur', () => add('blur'));
