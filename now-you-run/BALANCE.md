@@ -30,7 +30,7 @@ The full tables stand in [`BALANCE-TABLES.md`](BALANCE-TABLES.md), written by `n
 
 ## The three changes for an evening with guests
 
-In each of them every plan has a listed plan that beats it. A change that names the cheese has no effect in Cheese Party, which sets its own cheese.
+In each of them every plan has a listed plan that beats it. The best plan is `runAndEat` in all three, and `turnAndHunt` beats it by 6 points with `tired-paws`, 16 with `slow-hunter` and 9 with `cheese-heap`. A change that names the cheese has no effect in Cheese Party, which sets its own cheese.
 
 | `?change=` | What changes | `runAndEat` : `guardThePad` | `turnAndHunt` : `runAndEat` | `guardThePad` : `turnAndHunt` | Use it when |
 |---|---|---|---|---|---|
