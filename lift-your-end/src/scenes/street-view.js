@@ -1,11 +1,12 @@
-import { addGround, drawArms, drawPane, drawShards, paneEnd, PLAYER_FIGURE, poseTexture, signalTexture, vehicleTexture } from '../art.js';
+import { addGround, drawArms, drawPane, drawShards, paneEnd, PLAYER_FIGURE, poseTexture, vehicleTexture } from '../art.js';
 import { prefersReducedMotion } from '../motion.js';
 import { NO_INPUT } from '../rules.js';
 import { strainPoses } from '../sign-figures.js';
 
 // 把 rules.js 的一个 round 画出来：车、玻璃、两个人、手臂的力气、车道的箭头。play scene 与标题画面的试搬都使用它。
 // 车身的图形与规则里的车身一样大，人不会与车身重叠，所以人画在全部车的上面；玻璃在车与人之间，从不遮住头。
-export const STREET_DEPTHS = { building: 1, lesson: 2, arrow: 3, vehicle: 4, pane: 10, figure: 20, arms: 30, mark: 40, signal: 45 };
+// 裂纹在地上，车从它的上面开过
+export const STREET_DEPTHS = { building: 1, lesson: 2, arrow: 3, crack: 3.5, vehicle: 4, pane: 10, figure: 20, arms: 30, mark: 40, notice: 45 };
 
 const WALK_FRAME_DISTANCE = 26;
 const STILL_DISTANCE = 0.2;
@@ -14,8 +15,8 @@ const ARROW_DISTANCE = 32;
 const TRUCK_SIGN_DISTANCE = { lane: 50, edge: 48 };
 const SMASH_POSES = { worker: 'smashWorker', low: 'smashLow', tall: 'smashTall', slide: 'smashSlide' };
 // head 是图标的中心到脚的距离，edge 是它到 HUD 的距离
-const PARTNER_SIGN_DISTANCE = { head: 195, edge: 34 };
-const SIGNAL_PLACE = { x: 640, y: 140 };
+const PARTNER_SIGN_DISTANCE = { head: 185, edge: 22 };
+const PARTNER_SIGN_SCALE = 0.6;
 // 警告的中心到脚的距离，它放大的一刻的一半大小，以及它在头的旁边时离人的中线的距离
 const MARK_PLACE = { aboveFeet: 208, halfSize: 40, aside: 54 };
 
@@ -32,9 +33,10 @@ export class StreetView {
     this.reducedMotion = prefersReducedMotion();
     this.signal = null;
     this.signalSecondsLeft = 0;
+    this.signalX = 0;
     this.vehicleImages = new Map();
     this.walkedDistances = [0, 0];
-    this.partnerSign = hasPartnerSign ? scene.add.image(0, 0, 'partner-sign').setDepth(STREET_DEPTHS.mark) : null;
+    this.partnerSign = hasPartnerSign ? scene.add.image(0, 0, 'partner-sign').setScale(PARTNER_SIGN_SCALE).setDepth(STREET_DEPTHS.mark) : null;
     this.highestSignY = hudHeight + PARTNER_SIGN_DISTANCE.edge;
     this.places = round.workers.map(({ x, y }) => ({ x, y }));
 
@@ -42,7 +44,6 @@ export class StreetView {
       this.updateGround = addGround(scene, 'play');
       scene.add.image(150, hudHeight + 76, 'shop').setDepth(STREET_DEPTHS.building);
       scene.add.image(round.tuning.view.width - 110, hudHeight + 96, 'van').setDepth(STREET_DEPTHS.building);
-      this.signalImage = scene.add.image(SIGNAL_PLACE.x, SIGNAL_PLACE.y, signalTexture('smash')).setDepth(STREET_DEPTHS.signal).setVisible(false);
     }
     this.hudHeight = hudHeight;
     this.truckSigns = hasStreet ? this.addTruckSigns(round, hudHeight) : [];
@@ -55,7 +56,7 @@ export class StreetView {
         )
       : [];
     this.paneGraphics = scene.add.graphics().setDepth(STREET_DEPTHS.pane);
-    this.crack = scene.add.image(0, 0, 'crack').setDepth(STREET_DEPTHS.pane).setVisible(false);
+    this.crack = scene.add.image(0, 0, 'crack').setDepth(STREET_DEPTHS.crack).setVisible(false);
     const { width, height, centre } = PLAYER_FIGURE;
     this.figures = round.workers.map((worker, player) =>
       scene.add.image(worker.x, worker.y, poseTexture(player, 'stand')).setOrigin(centre.x / width, centre.y / height).setFlipX(player === 1),
@@ -77,10 +78,12 @@ export class StreetView {
       });
   }
 
-  showSignal(kind, seconds) {
+  // signalX 是这件事发生的 x
+  showSignal(kind, seconds, signalX) {
     this.signal = kind;
     this.signalSecondsLeft = seconds;
-    this.signalImage.setTexture(signalTexture(kind)).setVisible(true);
+    this.signalX = signalX;
+    this.updateGround({ signal: kind, signalX });
   }
 
   // inputs 是得到这个 round 的那一步的操作，形状与 rules.js 的 step 相同
@@ -96,11 +99,8 @@ export class StreetView {
 
   updateStreet({ vehicles, lanes, tuning }, seconds) {
     this.signalSecondsLeft -= seconds;
-    if (this.signal !== null && this.signalSecondsLeft <= 0) {
-      this.signal = null;
-      this.signalImage.setVisible(false);
-    }
-    this.updateGround({ signal: this.signal });
+    if (this.signalSecondsLeft <= 0) this.signal = null;
+    this.updateGround({ signal: this.signal, signalX: this.signalX });
 
     const seen = new Set();
     for (const { id, kind, lane, y } of vehicles) {

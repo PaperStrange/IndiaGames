@@ -10,13 +10,14 @@ import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { createWorkerBot, PEOPLE } from '../src/bots.js';
 import { LOCALE_NAMES, LOCALES, resources } from '../src/locales.js';
+import { GAME_LOOK_ID, LOOKS } from '../src/looks/index.js';
 import { NO_INPUT } from '../src/rules.js';
 import { seedAfter, SITTING_ROUNDS } from '../src/sitting.js';
 import { STEPS_PER_SECOND } from '../src/steps.js';
 import { TUNING, tuningForRound } from '../src/tuning.js';
 import { codesForInputs, findScript, LONGEST_ROUND_SECONDS, PLAYER_KEYS, readPractice, readResult, readRound, scriptHappenings, scriptRound } from './game.mjs';
 import { FLOORS, PHONE_VIEWPORT } from './look-measures.mjs';
-import { openStepped, openTitle, takeOverTime, watch, watchAudio } from './page.mjs';
+import { openStepped, openTitle, readAccessibilityTree, takeOverTime, watch, watchAudio } from './page.mjs';
 import {
   asJson,
   assertBuildIsCurrent,
@@ -183,7 +184,9 @@ async function checkOutcomes() {
     const result = await readResult(page);
     assert.equal(result.reason, reason);
     await assertShows(page, 'over', ENGLISH[reason]);
-    await assertShows(page, 'over', fillText(ENGLISH.resultPanes, { delivered, needed: panesNeeded }));
+    const { texts: spokenTexts } = await readAccessibilityTree(page);
+    const spokenCount = fillText(ENGLISH.resultPanes, { delivered, needed: panesNeeded });
+    assert.ok(spokenTexts.includes(spokenCount), `a screen reader reads "${spokenCount}"`);
     await assertShows(page, 'over', fillText(ENGLISH.sittingCount, { street, pair }));
     const outlines = await page.evaluate(() => window.game.scene.getScene('over').children.list.filter(({ type }) => type === 'Image').map(({ texture }) => texture.key));
     assert.equal(outlines.filter((key) => key === 'outline-full').length, delivered, 'the result shows one full outline for each delivered pane');
@@ -241,6 +244,8 @@ async function checkHappenings() {
       const { street, sparks } = window.game.scene.getScene('play');
       return {
         signal: street.signal,
+        groundColor: `#${window.listStreet().ground.fillColor.toString(16).padStart(6, '0')}`,
+        signalShapeCount: window.listStreet().signalShapes.length,
         crackShows: street.crack.visible,
         poses: street.figures.map(({ texture }) => texture.key.split('-').slice(2).join('-')),
         marks: street.marks.map(({ visible }) => visible),
@@ -252,6 +257,7 @@ async function checkHappenings() {
 
   const { context, page, stepper } = await openGame('every smash');
   const roundNames = { plainStreet: ['low', 'tired', 'slideFirst', 'slideSecond', 'worker'], truckStreet: ['tall'] };
+  const { inks } = LOOKS.find(({ id }) => id === GAME_LOOK_ID);
   const seenCauses = [];
   let seed = 7;
   for (const [roundNumber, roundName] of SITTING_ROUNDS.entries()) {
@@ -280,6 +286,8 @@ async function checkHappenings() {
             assert.equal(now.phase, 'smashed');
             assert.deepEqual({ cause: tally.smashes.at(-1).cause, player: tally.smashes.at(-1).player }, { cause, player }, 'the tally names the cause and the end');
             assert.equal(view.signal, 'smash');
+            assert.equal(view.groundColor, inks.red, 'the whole ground is red');
+            assert.equal(view.signalShapeCount, 1, 'one bank shows the shape of a smash');
             assert.ok(view.crackShows, 'the crack shows');
             assert.ok(view.particleCount > 0, 'a smash sends out particles');
             assert.equal(view.poses[player ?? 0], poses[cause], `the figure shows its pose for "${cause}"`);

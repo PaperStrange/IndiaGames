@@ -12,7 +12,8 @@ import { SECOND_VERSION, TUNING } from './tuning.js';
 const EDGE_MARGIN = 8;
 const CONTROL_GAP = 8;
 const cornerX = TUNING.view.width - EDGE_MARGIN - SIZES.touchTarget / 2;
-const cornerY = EDGE_MARGIN + SIZES.touchTarget / 2;
+// 点按的范围从画面的上边缘开始，图标因此在 play scene 的 HUD 的高度里
+const cornerY = SIZES.touchTarget / 2;
 
 export const CONTROL_POSITIONS = {
   pause: { x: cornerX, y: cornerY },

@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
-import { addGameName, addGround, addText, fitWidth, SIZES } from '../art.js';
+import { addCountPlate, addGameName, addGround, addText, fitWidth, SIZES } from '../art.js';
 import { addMuteControl, addSecondVersionKeys, addVolumeKeys, makeTouchTarget, onKeyPress, onTap } from '../controls.js';
+import { describeResult } from '../description.js';
 import { happen } from '../feel.js';
 import { t } from '../i18n.js';
 import { prefersReducedMotion } from '../motion.js';
@@ -14,6 +15,8 @@ const WAIT_DOT_SPACING = 44;
 const HEADLINE_WIDTH = 760;
 const OUTLINE_SCALE = 1.8;
 const OUTLINE_SPACING = 110;
+// 两块计数的路牌的中心到画面中线的距离
+const COUNT_PLATE_OFFSET = 155;
 
 // 结算画面：两个人一起赢了这条街，或者街赢了。result 由 play scene 传入，形状见 play-scene.js 的 createResult
 export class OverScene extends Phaser.Scene {
@@ -36,13 +39,17 @@ export class OverScene extends Phaser.Scene {
       const x = width / 2 + (index - (panesNeeded - 1) / 2) * OUTLINE_SPACING;
       this.add.image(x, height * 0.355, index < delivered ? 'outline-full' : 'outline').setScale(OUTLINE_SCALE);
     }
-    addLine(0.458, t('resultPanes', { delivered, needed: panesNeeded }), 36);
-    fitWidth(addLine(0.56, t('sittingCount', { street: sitting.streetWins, pair: sitting.pairWins }), 52, 'chosen'), 52, HEADLINE_WIDTH);
-    addLine(0.655, roundNameWords(result.roundName), SIZES.smallestText, 'quiet');
-    this.readSecondVersion = addSecondVersionKeys(this, width / 2, height * 0.725, result.secondVersion);
+    // 轮廓已经画出送到了几块玻璃，这一句由屏幕阅读器读出
+    describeResult(t('resultPanes', { delivered, needed: panesNeeded }));
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => describeResult(''));
+    addCountPlate(this, width / 2 - COUNT_PLATE_OFFSET, height * 0.5, 'street', sitting.streetWins);
+    addCountPlate(this, width / 2 + COUNT_PLATE_OFFSET, height * 0.5, 'pair', sitting.pairWins);
+    addLine(0.638, t('sittingCount', { street: sitting.streetWins, pair: sitting.pairWins }), 32, 'title');
+    addLine(0.712, roundNameWords(result.roundName), SIZES.smallestText, 'title');
+    this.readSecondVersion = addSecondVersionKeys(this, width / 2, height * 0.787, result.secondVersion);
 
     // 停留时间里，开始下一局的提示还没有出现，它的位置上是一排圆点
-    this.againText = addLine(0.86, t('again'), 32).setVisible(false);
+    this.againText = addLine(0.873, t('again'), 32).setVisible(false);
     this.waitDots = Array.from({ length: WAIT_DOT_COUNT }, (unused, index) =>
       this.add.image(width / 2 + (index - (WAIT_DOT_COUNT - 1) / 2) * WAIT_DOT_SPACING, this.againText.y, 'wait-dot'),
     );

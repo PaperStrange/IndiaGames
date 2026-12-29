@@ -28,7 +28,6 @@ export const poseTexture = (index, pose) => `${PLAYER_TEXTURE_NAMES[index]}-${po
 
 // heading 是 1（向下开，露出正面）或 -1（向上开，露出背面）
 export const vehicleTexture = (kind, heading) => `vehicle-${kind}${heading < 0 ? '-back' : ''}`;
-export const signalTexture = (kind) => `signal-${kind}`;
 
 // 文字、触摸目标的尺寸下限，以及玩家标记的高度，单位是 world 像素。
 // 在 844×390 的横屏手机上 canvas 缩放到 0.54 倍：smallestText 显示为 15 CSS 像素，touchTarget 显示为 47 CSS 像素。
@@ -83,6 +82,20 @@ export function showChoice(button, chosen) {
 export function addPlayerMark(scene, x, y, index) {
   const mark = scene.add.image(x, y, poseTexture(index, 'mark'));
   return mark.setScale(SIZES.playerMark / mark.height);
+}
+
+// 结算画面上的一块计数的路牌，中心在 x 与 y：白边的黑牌，左边是这一方的图形，右边是它赢的局数。side 是 'street'（一辆车）或 'pair'（两个人）
+const COUNT_PLATE = { width: 290, height: 130, corner: 16, border: 7 };
+const COUNT_NUMBER = { x: 98, size: 96, widest: 90 };
+export function addCountPlate(scene, x, y, side, count) {
+  const { width, height, corner, border } = COUNT_PLATE;
+  const [left, top] = [x - width / 2, y - height / 2];
+  const plate = scene.add.graphics();
+  plate.fillStyle(PALETTE.control).fillRoundedRect(left, top, width, height, corner);
+  plate.fillStyle(PALETTE.edge).fillRoundedRect(left + border, top + border, width - border * 2, height - border * 2, corner - border);
+  if (side === 'street') scene.add.image(x - 48, y, vehicleTexture('car', 1)).setScale(0.72);
+  else for (const index of [0, 1]) addPlayerMark(scene, x - 90 + index * 92, y, index).setScale(0.42).setFlipX(index === 1);
+  fitWidth(addText(scene, x + COUNT_NUMBER.x, y, `${count}`, COUNT_NUMBER.size, 'gain').setOrigin(0.5), COUNT_NUMBER.size, COUNT_NUMBER.widest);
 }
 
 // 画出一个画面的背景，sceneKey 是 'title'、'play'、'pause' 或 'over'。在这个 scene 的其他对象之前调用。
@@ -161,10 +174,10 @@ export function drawShards(graphics, ends, place) {
   }
 }
 
-// 两个人的手臂，从肩膀到玻璃，以及每个人脚下的手臂力气：一条横杠，力气越少越短；用完之后整条是红色。力气满着的时候不画。
+// 两个人的手臂，从肩膀到玻璃，以及每个人脚下的手臂力气：一条横杠，力气越少越短；用完之后整条是红色。力气还剩 shownBelow 或更多的时候不画。
 // 力气快要用完与用完之后，头的两边有汗水。workers 是空的数组时，什么也不画。
 // bodyPoses[player] 是这个人的身体的姿势，POSES 里的一项
-const ARMS_BAR = { width: 60, height: 8, belowFeet: 6, frame: 3 };
+const ARMS_BAR = { width: 60, height: 8, belowFeet: 6, frame: 3, shownBelow: 0.75 };
 const SWEAT_SECONDS = 1.4;
 const SWEAT_PLACES = [{ x: -30, y: -146 }, { x: -38, y: -124 }, { x: 32, y: -134 }];
 export function drawArms(graphics, workers, armSeconds, bodyPoses = ['stand', 'stand']) {
@@ -173,7 +186,7 @@ export function drawArms(graphics, workers, armSeconds, bodyPoses = ['stand', 's
   workers.forEach(({ x, y, height, armSecondsLeft, tiredSecondsLeft }, player) => {
     const turn = turnOf(workers, player);
     paintParts(painter, player, layOutCarrying(player, height, turn, bodyPoses[player]).arms, x, y);
-    if (armSecondsLeft === armSeconds) return;
+    if (tiredSecondsLeft === 0 && armSecondsLeft >= armSeconds * ARMS_BAR.shownBelow) return;
     const { width, height: barHeight, belowFeet, frame } = ARMS_BAR;
     const [left, top] = [x - width / 2, y + belowFeet];
     graphics.fillStyle(PALETTE.control).fillRect(left - frame, top - frame, width + frame * 2, barHeight + frame * 2);
@@ -255,7 +268,7 @@ function createVehicleTextures(graphics) {
   graphics.clear();
 }
 
-// 街上的标记：箭头（没有车与有车要来）、裂纹、警告、车道口的卡车牌、商店与货车、电脑搭档的牌子、两种信号
+// 街上的标记：箭头（没有车与有车要来）、裂纹、警告、车道口的卡车牌、商店与货车、电脑搭档的牌子
 function createStreetTextures(graphics) {
   // 没有车时箭头只有轮廓；有车要来时，它是白边红牌上填满的箭头
   const arrow = [{ x: 14, y: 4 }, { x: 34, y: 4 }, { x: 34, y: 26 }, { x: 44, y: 26 }, { x: 24, y: 48 }, { x: 4, y: 26 }, { x: 14, y: 26 }];
@@ -307,16 +320,18 @@ function createStreetTextures(graphics) {
   graphics.generateTexture('turn-sign', 76, 88);
   graphics.clear();
 
-  graphics.fillStyle(PALETTE.control).fillRect(0, 26, 180, 84);
+  // 商店与停着的货车是白边的黑色图形，白色的车因此只有开着的车。商店有黑白条纹的遮阳棚
+  graphics.fillStyle(PALETTE.control).fillRect(0, 0, 180, 110);
   graphics.fillStyle(PALETTE.edge).fillRect(6, 32, 168, 72);
-  for (let stripe = 0; stripe < 6; stripe += 1) graphics.fillStyle(stripe % 2 === 0 ? PALETTE.control : PALETTE.safe).fillRect(stripe * 30, 0, 30, 30);
+  for (let stripe = 0; stripe < 3; stripe += 1) graphics.fillRect(stripe * 60 + 26, 5, 28, 21);
   graphics.lineStyle(4, PALETTE.glass).strokeRect(20, 44, 60, 40).strokeRect(98, 44, 60, 60);
   graphics.generateTexture('shop', 180, 110);
   graphics.clear();
 
-  graphics.fillStyle(PALETTE.control).fillRoundedRect(0, 8, 126, 78, 8).fillRoundedRect(120, 32, 56, 54, 8);
-  graphics.fillStyle(PALETTE.edge).fillRect(134, 40, 32, 20).fillCircle(36, 90, 16).fillCircle(140, 90, 16);
-  graphics.lineStyle(4, PALETTE.edge).strokeRect(24, 24, 70, 36);
+  graphics.fillStyle(PALETTE.control).fillRoundedRect(0, 8, 126, 78, 8).fillRoundedRect(114, 32, 62, 54, 8).fillCircle(36, 88, 19).fillCircle(140, 88, 19);
+  graphics.fillStyle(PALETTE.edge).fillRoundedRect(6, 14, 114, 66, 5).fillRoundedRect(110, 38, 60, 42, 5).fillCircle(36, 88, 13).fillCircle(140, 88, 13);
+  graphics.fillStyle(PALETTE.control).fillRect(132, 45, 30, 15).fillCircle(36, 88, 4).fillCircle(140, 88, 4);
+  graphics.lineStyle(4, PALETTE.glass).strokeRect(24, 26, 70, 36);
   graphics.generateTexture('van', 180, 110);
   graphics.clear();
 
@@ -326,17 +341,6 @@ function createStreetTextures(graphics) {
   graphics.generateTexture('partner-sign', 76, 60);
   graphics.clear();
 
-  // 打碎是圆形的路牌与叉号，送到是方形的路牌与对号
-  graphics.fillStyle(PALETTE.control).fillCircle(60, 60, 60);
-  graphics.fillStyle(PALETTE.danger).fillCircle(60, 60, 52);
-  graphics.lineStyle(14, PALETTE.control).lineBetween(36, 36, 84, 84).lineBetween(84, 36, 36, 84);
-  graphics.generateTexture(signalTexture('smash'), 120, 120);
-  graphics.clear();
-  graphics.fillStyle(PALETTE.control).fillRoundedRect(4, 4, 112, 112, 14);
-  graphics.fillStyle(PALETTE.safe).fillRoundedRect(12, 12, 96, 96, 8);
-  graphics.lineStyle(14, PALETTE.control).strokePoints([{ x: 30, y: 62 }, { x: 52, y: 84 }, { x: 90, y: 38 }]);
-  graphics.generateTexture(signalTexture('delivered'), 120, 120);
-  graphics.clear();
 }
 
 // HUD 与控件：玻璃的轮廓（还没有送到与送到了）、结算画面的圆点、静音控件

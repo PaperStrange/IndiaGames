@@ -67,8 +67,9 @@ export const EFFECTS = {
   },
 
   // 地面换成红色或绿色，路牌上出现它自己的图形。颜色只换一次，两种动态设置里相同
-  signal(scene, { kind, milliseconds }) {
-    scene.street.showSignal(kind, milliseconds / 1000);
+  signal(scene, { kind, milliseconds }, { places }) {
+    const middleX = places.reduce((sum, { x }) => sum + x, 0) / places.length;
+    scene.street.showSignal(kind, milliseconds / 1000, middleX);
   },
 
   // 玩家身上的标记显示片刻，出现时从大变小；减少动态效果时，它保持原来的大小

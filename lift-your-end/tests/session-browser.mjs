@@ -187,7 +187,7 @@ try {
   }
   passed(`the title screen of the session build shows the title and no tagline in ${LOCALES.join(', ')}, and the log holds the language at the start and after a press of L`);
 
-  // ---------- session build：目标写在一局里，做到了多少写在结算画面上 ----------
+  // ---------- session build：目标写在一局里，做到了多少由结算画面的轮廓与屏幕阅读器的文字说出 ----------
   for (const lang of LOCALES) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     const label = `dist-session ${lang}`;
@@ -200,7 +200,11 @@ try {
     await stepToResult(goalStepper, label);
     const { delivered, panesNeeded } = await readResult(page);
     const count = fillText(resources[lang].translation.resultPanes, { delivered, needed: panesNeeded });
-    assert.ok((await readTexts(page, 'over')).includes(count), `${label}: "${count}" shows on the result screen`);
+    const { texts: spokenTexts } = await readAccessibilityTree(page);
+    assert.ok(spokenTexts.includes(count), `${label}: a screen reader reads "${count}" on the result screen`);
+    const outlines = await page.evaluate(() => window.game.scene.getScene('over').children.list.filter(({ type }) => type === 'Image').map(({ texture }) => texture.key));
+    assert.equal(outlines.filter((key) => key === 'outline-full').length, delivered, `${label}: one full outline for each whole pane`);
+    assert.equal(outlines.filter((key) => key === 'outline').length, panesNeeded - delivered);
     await assertAccessibleWords(page, lang, `${label}, result screen`);
     await page.close();
   }

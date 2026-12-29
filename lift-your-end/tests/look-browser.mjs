@@ -24,14 +24,15 @@ assertBuildIsCurrent('dist');
 
 // 比这个更透明的文字是游戏有意变暗的内容，不要求看得清
 const SMALLEST_ALPHA = 0.5;
-// 停在画面上的图标。wait-dot-lit 只在有动态效果的时候出现，这里的页面要求减少动态效果；两块信号牌与场地上的图形一起量
-const MEASURED_SIGNS = SIGN_TEXTURES.filter((texture) => texture !== 'wait-dot-lit' && !texture.startsWith('signal-'));
+// 停在画面上的图标。wait-dot-lit 只在有动态效果的时候出现，这里的页面要求减少动态效果
+const MEASURED_SIGNS = SIGN_TEXTURES.filter((texture) => texture !== 'wait-dot-lit');
 // 'mark' 是文字旁边的小人，它与图标一起量
 // pull 是被同伴拖着的人，tow 是往前拖的人
 const STREET_POSES = [...FIGURE_POSES.filter((pose) => pose !== 'mark'), 'pull', 'tow'];
 const OFFERED_VEHICLES = [...new Set(SITTING_ROUNDS.flatMap((roundName) => ROUNDS[roundName].laneKinds))];
 // 一局里至少要量到的图形。没有车要来的箭头（'arrow'）有意变暗，不在里面
-const EXPECTED_THINGS = [...OFFERED_VEHICLES.map((kind) => `vehicle-${kind}`), 'vehicle-car-back','arrow-lit', 'crack', 'signal-smash', 'signal-delivered', 'shop', 'van', 'warning'];
+const EXPECTED_THINGS = [...OFFERED_VEHICLES.map((kind) => `vehicle-${kind}`), 'vehicle-car-back','arrow-lit', 'crack', 'shop', 'van', 'warning', 'signal-shape'];
+const SIGNAL_KINDS = ['smash', 'delivered'];
 
 const startedAt = performance.now();
 const { values: options, positionals } = parseArgs({ options: { short: { type: 'boolean', default: false } }, allowPositionals: true });
@@ -146,8 +147,9 @@ const readSigns = (page, sceneKey, textures) =>
 const readThings = (page, known) =>
   page.evaluate((knownNames) => {
     const { canvas } = window.game;
-    const { things, marks, passing, players, pane } = window.listStreet();
-    const { signal } = window.game.scene.getScene('play').street;
+    const { things, marks, passing, players, pane, signalShapes } = window.listStreet();
+    const { street, state } = window.game.scene.getScene('play');
+    const { signal, signalX } = street;
     const isInside = ({ x, y, width, height }) => x >= 0 && y >= 0 && x + width <= canvas.width && y + height <= canvas.height;
     const entries = [
       ...things.map((object) => ({ object, under: [], isMark: false })),
@@ -155,12 +157,22 @@ const readThings = (page, known) =>
       ...passing.filter(({ type }) => type === 'Image').map((object) => ({ object, under: [pane], isMark: true })),
     ];
     const seen = new Set(knownNames);
-    return entries.flatMap(({ object, under, isMark }) => {
+    // 地面上的信号图形在离这件事远的那一边岸上。它与地面在同一层，所以量它的那一刻它也藏起来一次
+    const { bankWidth } = state.tuning.street;
+    const farBank = { x: signalX < canvas.width / 2 ? canvas.width - bankWidth : 0, y: 300, width: bankWidth, height: 280 };
+    const shapes = signalShapes.map((shape) => ({
+      name: `signal-shape at the signal ${signal}`,
+      texture: 'signal-shape',
+      isMark: false,
+      ...window.readWith([...window.listField(), shape], [shape], [], [farBank])[0],
+    }));
+    const figures = entries.flatMap(({ object, under, isMark }) => {
       const name = `${object.texture.key}${signal === null ? '' : ` at the signal ${signal}`}`;
       if (seen.has(name) || !isInside(window.boxOf(object))) return [];
       seen.add(name);
       return [{ name, texture: object.texture.key, isMark, ...window.readWith(window.listField(), [object], under, [window.boxOf(object)])[0] }];
     });
+    return [...figures, ...shapes];
   }, known);
 
 // 让 street 画出一局的一个状态，它与正在进行的一局只有这里写出的不同。heights 是两端的高度，places 是两个人脚下的位置。
@@ -180,7 +192,7 @@ const installStates = (page) =>
         lastSmash: cause === null ? null : { cause, player: cause === 'tall' ? null : 0, ends: places },
       };
       play.street.update(round, 0, inputs);
-      play.street.updateGround({ signal });
+      play.street.updateGround({ signal, signalX: places[0].x });
       poseNames.forEach((name, player) => play.street.figures[player].setTexture(`${window.PLAYER_TEXTURE_NAMES[player]}-${name}`));
     };
   });
@@ -448,6 +460,7 @@ function report(look, { texts, players, panes, things, signs, overlaps, wrongPoi
   printContrasts('the pane in every state', panes);
   const measuredThings = new Set([...things.keys()].map((name) => name.split(' at the signal ')[0]));
   assert.deepEqual(EXPECTED_THINGS.filter((texture) => !measuredThings.has(texture)), [], `look ${look}: every figure of the street is measured`);
+  for (const kind of SIGNAL_KINDS) assert.ok(things.has(`signal-shape at the signal ${kind}`), `look ${look}: the shape on the far bank at the signal ${kind} is measured`);
   printContrasts('the other figures of the street', new Map([...things].filter(([name]) => name.split(' ')[0] !== 'arrow')));
   assert.deepEqual([...signs.keys()].sort(), MEASURED_SIGNS.toSorted(), `look ${look}: every sign is measured`);
   printContrasts('the signs', signs);
