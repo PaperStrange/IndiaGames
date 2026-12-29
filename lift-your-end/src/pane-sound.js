@@ -122,7 +122,7 @@ export function planCreak(player, random) {
   let start = 0;
   let gap = between(random, 0.075, 0.095);
   for (let count = 0; count < 5; count += 1) {
-    grains.push(grain('creak', start, shifted(player === 0 ? 330 : 520, count + between(random, -0.4, 0.4)), 0.6 + count * 0.1, 0.035));
+    grains.push(grain('creak', start, shifted(player === 0 ? 330 : 660, count + between(random, -0.4, 0.4)), 0.6 + count * 0.1, 0.035));
     start += gap;
     gap *= 0.8;
   }
