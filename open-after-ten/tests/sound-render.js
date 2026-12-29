@@ -82,12 +82,11 @@ export const measureSounds = async (sounds, { withMusic = false, renderedSeconds
     }),
   );
 
-// 噪声每一次都不同。把同样的声音计算 RENDERING_COUNT 次，每一个数值各自取中间的那一次
-const RENDERING_COUNT = 15;
-export async function measureTypical(sounds) {
+// 噪声每一次都不同。把同样的声音计算 renderingCount 次，每一个数值各自取中间的那一次
+export async function measureTypical(sounds, renderingCount) {
   const measured = [];
-  for (let count = 0; count < RENDERING_COUNT; count += 1) measured.push(await measureSounds(sounds));
-  const middleOf = (field) => measured.map((sound) => sound[field]).toSorted((first, second) => first - second)[Math.floor(RENDERING_COUNT / 2)];
+  for (let count = 0; count < renderingCount; count += 1) measured.push(await measureSounds(sounds));
+  const middleOf = (field) => measured.map((sound) => sound[field]).toSorted((first, second) => first - second)[Math.floor(renderingCount / 2)];
   return Object.fromEntries(Object.keys(measured[0]).map((field) => [field, middleOf(field)]));
 }
 

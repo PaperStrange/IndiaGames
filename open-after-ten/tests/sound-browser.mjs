@@ -11,6 +11,9 @@ import { openStepped, readTextPlace, watch } from './page.mjs';
 import { startRound, stepToResult } from './play.mjs';
 
 const CUT_DETAILS = { wild: { way: 'wild', cutNumber: 1 }, sealed: { way: 'sealed', cutNumber: 1 } };
+const RENDERING_COUNT = 15;
+// 每一刀随机选一种果子，四种果子的高低相差很大，所以比较 wild 与 sealed 需要更多次
+const CUT_RENDERING_COUNT = 101;
 const CUT_ABOVE_MUSIC_DECIBELS = [4, 9];
 const LONGEST_CUT_SECONDS = 0.3;
 const LOUD_ABOVE_CUT_DECIBELS = 4;
@@ -25,7 +28,8 @@ const show = ({ loudness, hertz }) => `${loudness.toFixed(1)} LKFS, ${hertz.toFi
 const measureReference = (page) => page.evaluate(async () => (await import('/tests/sound-render.js')).measureReference());
 const measureSounds = (page, sounds, options) =>
   page.evaluate(async ([list, settings]) => (await import('/tests/sound-render.js')).measureSounds(list, settings), [sounds, options]);
-const measureTypical = (page, sounds) => page.evaluate(async (list) => (await import('/tests/sound-render.js')).measureTypical(list), sounds);
+const measureTypical = (page, sounds, renderingCount) =>
+  page.evaluate(async ([list, count]) => (await import('/tests/sound-render.js')).measureTypical(list, count), [sounds, renderingCount]);
 
 async function checkLevels(page) {
   const reference = await measureReference(page);
@@ -34,8 +38,8 @@ async function checkLevels(page) {
   const names = await page.evaluate(async () => (await import('/tests/sound-render.js')).soundNames);
   const music = await measureSounds(page, [], { withMusic: true, renderedSeconds: 5 });
   const measured = new Map();
-  for (const name of names) measured.set(name, await measureTypical(page, [{ name, details: CUT_DETAILS.wild }]));
-  const cuts = { wild: measured.get('cut'), sealed: await measureTypical(page, [{ name: 'cut', details: CUT_DETAILS.sealed }]) };
+  for (const name of names) measured.set(name, await measureTypical(page, [{ name, details: CUT_DETAILS.wild }], name === 'cut' ? CUT_RENDERING_COUNT : RENDERING_COUNT));
+  const cuts = { wild: measured.get('cut'), sealed: await measureTypical(page, [{ name: 'cut', details: CUT_DETAILS.sealed }], CUT_RENDERING_COUNT) };
   for (const [name, sound] of measured) console.log(`     "${name}": ${show(sound)}, ${(sound.loudness - music.loudness).toFixed(1)} dB above the music`);
 
   for (const [way, sound] of Object.entries(cuts)) {
