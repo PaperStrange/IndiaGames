@@ -1,4 +1,4 @@
-import { addText, showChoice, SIZES } from './art.js';
+import { addText, colorParts, showChoice, SIZES } from './art.js';
 import { EVENTS } from './events.js';
 import { prefersReducedMotion } from './motion.js';
 import { playSound } from './sounds.js';
@@ -20,7 +20,8 @@ const TICK_SCALE = 1.25;
 //   x, y      发生的位置，world 像素
 //   words     显示片刻的文字，例如 "OUT!"
 //   bounds    words 属于的那个图形或者那两个图形占据的 Phaser.Geom.Rectangle，words 出现在它的上方或者下方
-//   signs     一件事有几段文字的时候代替 words 与 bounds：每一项是 { words, bounds, player, isBelow }，isBelow 为 true 时文字在图形的下面
+//   signs     一件事有几段文字的时候代替 words 与 bounds：每一项是 { words, bounds, player, isBelow }，isBelow 为 true 时文字在图形的下面；
+//             还可以有 role 与 parts，parts 是另用颜色的几段字，见 art.js 的 colorParts
 //   role      src/look.js 的 TEXT_ROLES 的一项，代替 EVENTS 里 words 的 role
 //   notice    显示 words 的一个 text，它有自己的位置
 //   player    这件事属于哪个玩家，编号从 0 开始
@@ -51,11 +52,12 @@ export function addChips(scene) {
 // 每个 scene 里每个玩家正在显示的那段文字。新的文字出现时，同一个玩家的上一段文字消失，所以两段文字从不重叠
 const signsByScene = new WeakMap();
 
-function showSign(scene, { words, bounds, player, isBelow = false }, role, milliseconds) {
+function showSign(scene, { words, parts, bounds, player, isBelow = false }, role, milliseconds) {
   const signs = signsByScene.get(scene) ?? new Map();
   signsByScene.set(scene, signs);
   signs.get(player)?.destroy();
   const text = addText(scene, 0, 0, words, SIZES.smallestText, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
+  if (parts !== undefined) colorParts(text, parts);
   text.once('destroy', () => scene.tweens.killTweensOf(text));
   signs.set(player, text);
   const { width, height } = text.getBounds();
@@ -91,7 +93,7 @@ export const EFFECTS = {
   // 文字的底板从 bounds 的上边缘开始，向上移动并逐渐淡出；上方的空间不够它移动时，它从 bounds 的下边缘开始，向下移动。
   // 所以图形露在外面，文字也一直在画面里。减少动态效果时它保持静止，到时间后消失
   words(scene, { role, milliseconds = WORDS_MILLISECONDS }, details) {
-    for (const sign of details.signs ?? [details]) showSign(scene, sign, details.role ?? role, milliseconds);
+    for (const sign of details.signs ?? [details]) showSign(scene, sign, sign.role ?? details.role ?? role, milliseconds);
   },
 
   // 一个或几个标记叠在一起，在一个位置停留片刻。它没有移动，所以减少动态效果时也是这样

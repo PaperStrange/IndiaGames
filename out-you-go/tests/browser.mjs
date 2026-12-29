@@ -10,6 +10,7 @@ import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { nextLesson } from '../src/lessons.js';
 import { LOCALE_NAMES, LOCALES, resources } from '../src/locales.js';
+import { tornSampler } from '../src/looks/torn-sampler.js';
 import { leaderOf, tenthsOf } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
 import {
@@ -828,6 +829,13 @@ const FACE_TO_FACE = [
 // 没有把对手扔出去的一次冲撞在画面上写出自己的原因。places 按玩家编号写出冲撞之前的位置与状态；
 // holdSteps[index] 是玩家 index 用真实的按键蓄力多少步，两个玩家在同一步里松开，0 表示不按
 async function dashFrom(page, stepper, places, holdSteps) {
+  await holdAndRelease(page, stepper, places, holdSteps);
+  const frames = await recordEffects(page, stepper, 40, 0);
+  return { frames, words: wordsIn(frames) };
+}
+
+// 把两个玩家放到 places，用真实的按键按住 holdSteps 步，再在同一步里松开
+async function holdAndRelease(page, stepper, places, holdSteps) {
   await page.evaluate((changes) => {
     const scene = window.game.scene.getScene('play');
     const rested = { state: 'foot', stateSecondsLeft: 0, safeSecondsLeft: 0, runUpSeconds: 0 };
@@ -841,9 +849,40 @@ async function dashFrom(page, stepper, places, holdSteps) {
     await stepper.step((starts[order + 1]?.at ?? longest) - at);
   }
   for (const { key } of starts) await page.keyboard.up(key);
-  const frames = await recordEffects(page, stepper, 40, 0);
-  return { frames, words: wordsIn(frames) };
 }
+
+// 逐步走过一次有胜负的相撞，返回图形停在原地、而规则里输的人已经飞走的最长连续步数
+async function countStillSteps(page, stepper, stepCount) {
+  let [longest, current, previous] = [0, 0];
+  for (let step = 0; step < stepCount; step += 1) {
+    await stepper.step();
+    const now = await page.evaluate(() => {
+      const scene = window.game.scene.getScene('play');
+      const { state, x } = scene.state.players[1];
+      return { isFlying: state === 'flying', drawnAt: scene.people.map(({ body }) => `${body.x},${body.y}`).join(), x };
+    });
+    current = now.isFlying && previous?.drawnAt === now.drawnAt && previous.x !== now.x ? current + 1 : 0;
+    longest = Math.max(longest, current);
+    previous = now;
+  }
+  return longest;
+}
+
+// 写着两份蓄力的文字里，每种颜色的像素数与它们横坐标的平均值
+const readInkPlaces = (page, inks) =>
+  page.evaluate((colors) => {
+    const scene = window.game.scene.getScene('play');
+    const sign = scene.children.list.find((object) => object.type === 'Text' && /\d\.\d\d.*\d\.\d\d/.test(object.text));
+    const { data, width } = sign.context.getImageData(0, 0, sign.canvas.width, sign.canvas.height);
+    return colors.map((color) => {
+      const wanted = [1, 3, 5].map((start) => Number.parseInt(color.slice(start, start + 2), 16));
+      const columns = [];
+      for (let index = 0; index < data.length; index += 4) {
+        if (wanted.every((value, channel) => data[index + channel] === value)) columns.push((index / 4) % width);
+      }
+      return { count: columns.length, meanX: columns.reduce((sum, column) => sum + column, 0) / columns.length };
+    });
+  }, inks);
 
 async function assertLostReasons(baseUrl, texts) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
@@ -866,6 +905,15 @@ async function assertLostReasons(baseUrl, texts) {
     lessonsOfLoser.push(await readLoserLesson());
   }
   assert.deepEqual(lessonsOfLoser.slice(1), [texts.lessonLonger, texts.lessonAside], 'the loser reads about the longer hold, then about the step aside');
+
+  await holdAndRelease(page, stepper, FACE_TO_FACE, [FULL_RUN_UP_STEPS + 20, FULL_RUN_UP_STEPS + 4]);
+  const stillSteps = await countStillSteps(page, stepper, 30);
+  // 0.15 秒是 9 步
+  assert.ok(stillSteps >= 8 && stillSteps <= 9, `in a clash with a longer hold both figures stand still for 0.15 s: ${stillSteps} steps`);
+  const [green, blue] = await readInkPlaces(page, [tornSampler.inks.green, tornSampler.inks.blue]);
+  assert.ok(green.count > 30 && blue.count > 30 && green.meanX < blue.meanX, `the number of each player has that player's colour: ${JSON.stringify({ green, blue })}`);
+  passed(`with real keys, a clash with a longer hold keeps both figures still for ${stillSteps} steps, and its numbers are green (${green.count} px) and blue (${blue.count} px)`);
+  await stepper.stepUntil('player 2 gets up from the snow', 4, () => window.describeRound().players[1].state === 'foot');
 
   const full = FULL_RUN_UP_STEPS + 4;
   const { words: sameWords } = await dashFrom(page, stepper, FACE_TO_FACE, [full, full]);

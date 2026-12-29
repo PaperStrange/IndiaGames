@@ -174,7 +174,8 @@ const readTexts = (page, sceneKey, onlyPassing) =>
         const inks = texts.map(({ style }) => style.color);
         const hideAgain = (index) => window.hide([texts[index].setColor(inks[index])]);
         const shown = window.readApart(footprints, (index) => window.show([texts[index]]), hideAgain);
-        const recoloured = window.readApart(footprints, (index) => window.show([texts[index].setColor(farthest(inks[index]))]), hideAgain);
+        // 几种颜色的文字按它的 baseColor 挑换上的颜色，换色后全部笔画是同一种颜色
+        const recoloured = window.readApart(footprints, (index) => window.show([texts[index].setColor(farthest(texts[index].getData('baseColor') ?? inks[index]))]), hideAgain);
         return texts.map((text, index) => ({
           words: text.text,
           box: footprints[index][0].box,

@@ -74,6 +74,35 @@ export function addText(scene, x, y, content, size, role = 'main') {
   return scene.add.text(x, y, content, style).setAngle(angle);
 }
 
+// 让 text 里的几段字各用一个 role 的颜色。parts 的每一项是 { words, role }，按它们在文字里出现的顺序排列。
+// 一个 role 的颜色取它的 plate 与 ink 里和这段文字的 plate 不同的一个。整段文字仍是一个 text，颜色由一个硬边的 gradient 给出
+export function colorParts(text, parts) {
+  const { context, padding, style, width } = text;
+  const content = text.text;
+  const plate = style.backgroundColor;
+  const baseColor = style.color;
+  style.syncFont(text.canvas, context);
+  const gradient = context.createLinearGradient(0, 0, width, 0);
+  const paint = (from, to, color) => {
+    gradient.addColorStop(from / width, color);
+    gradient.addColorStop(to / width, color);
+  };
+  let cursor = 0;
+  let paintedTo = 0;
+  for (const { words, role } of parts) {
+    const start = content.indexOf(words, cursor);
+    cursor = start + words.length;
+    const [from, to] = [start, cursor].map((end) => padding.left + context.measureText(content.slice(0, end)).width);
+    const { ink, plate: ownPlate } = look.texts[role];
+    paint(paintedTo, from, baseColor);
+    paint(from, to, look.inks[ownPlate] === plate ? look.inks[ink] : look.inks[ownPlate]);
+    paintedTo = to;
+  }
+  paint(paintedTo, width, baseColor);
+  // style.color 从此是 gradient，需要单一颜色的地方读 baseColor
+  return text.setColor(gradient).setData('baseColor', baseColor);
+}
+
 // 让 text 的宽度不超过 widestWidth。size 是最大的字号，文字更宽的时候字号按比例变小
 export function fitWidth(text, size, widestWidth) {
   text.setFontSize(size);

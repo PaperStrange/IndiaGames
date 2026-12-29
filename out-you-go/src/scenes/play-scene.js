@@ -38,6 +38,8 @@ import { addPerson } from '../person.js';
 import { aloneInside, createRoundState, dropRunUps, isFinale, isTap, isWithinWalls, leaderOf, roundEndReason, roundResult, stepRound, tenthsOf } from '../rules.js';
 import { TUNING } from '../tuning.js';
 
+// 蓄力更久的一方赢下相撞时，两个人的图形停在原地这么久。只停画面，规则与它的时钟照常前进
+const CLASH_STILL_SECONDS = 0.15;
 const HUD_DEPTH = 10;
 // 时钟与合上的圆环在两个人的图形下面
 const CLOCK_DEPTH = 2;
@@ -110,6 +112,7 @@ export class PlayScene extends Phaser.Scene {
     // 规则函数返回新的 round，scene 每次都把 this.state 换成新的 round
     this.state = createRoundState(data.mode, TUNING);
     this.reducedMotion = prefersReducedMotion();
+    this.stillSecondsLeft = 0;
     this.updateGround = addGround(this, 'play');
     // 音量的那一行与目标在场地上的图形之前创建，图形从它们的上面经过。目标在整局里都写在时钟的下面
     addVolumeKeys(this);
@@ -272,6 +275,9 @@ export class PlayScene extends Phaser.Scene {
     if (this.state.finished || delta === 0) return;
     const { round, events } = stepRound(this.state, this.takeInputs(), delta / 1000, TUNING);
     this.state = round;
+    // 这一步不重画两个人，他们保留相撞前一步的样子：冲撞的姿势与红脸
+    const isLongerClash = events.some(({ id, winner, isFullClash }) => id === 'clash' && isFullClash && winner !== null);
+    this.stillSecondsLeft = isLongerClash ? CLASH_STILL_SECONDS : Math.max(0, this.stillSecondsLeft - delta / 1000);
     this.showRound();
     for (const event of events) this.report(event);
     this.raiseWords();
@@ -293,7 +299,8 @@ export class PlayScene extends Phaser.Scene {
     this.timeText.setText(t('time', { seconds: Math.ceil(secondsLeft) }));
     players.forEach((player, index) => {
       const { x, y } = player;
-      this.people[index].show(player, { elapsedSeconds: this.state.elapsedSeconds, reducedMotion: this.reducedMotion });
+      // 浮点数相减的余数小于半步时算作已经停够
+      if (this.stillSecondsLeft < 0.001) this.people[index].show(player, { elapsedSeconds: this.state.elapsedSeconds, reducedMotion: this.reducedMotion });
       this.shields[index].setPosition(x, y).setVisible(player.safeSecondsLeft > 0);
       this.refusalMarks[index].setPosition(x, y);
       this.standRings[index].setPosition(x, y).setTexture(ringOf(player)).setVisible(player.state === 'standing');
@@ -409,13 +416,25 @@ export class PlayScene extends Phaser.Scene {
     const loser = 1 - winner;
     const isLoserBelow = this.state.players[loser].y > this.state.players[winner].y;
     const secondsOf = (index) => holds[index].toFixed(2);
+    const [longer, shorter] = [secondsOf(winner), secondsOf(loser)];
     happen(this, 'clash', {
       ...middle,
       stampPlace: this.people[winner].face,
       role: CLOCK_ROLES[winner],
       // 两段文字在两个人的两边，互不遮挡
       signs: [
-        { words: t('signHolds', { longer: secondsOf(winner), shorter: secondsOf(loser) }), bounds, player: loser, isBelow: isLoserBelow },
+        {
+          words: t('signHolds', { longer, shorter }),
+          // 每个数字是它主人的颜色，中间的字是平常的颜色
+          role: 'gain',
+          parts: [
+            { words: longer, role: CLOCK_ROLES[winner] },
+            { words: shorter, role: CLOCK_ROLES[loser] },
+          ],
+          bounds,
+          player: loser,
+          isBelow: isLoserBelow,
+        },
         { words: t('signLonger'), bounds: boundsOf(winner), player: winner, isBelow: !isLoserBelow },
       ],
     });
