@@ -3,7 +3,7 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 
 # Now
 
-Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ442hx5hJr3h91f`), at 16:04 UTC on 29 December, hour 16:04.
+Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ442hx5hJr3h91f`), at 16:05 UTC on 29 December, hour 16:05.
 
 1. The commit that the pair would play now: `5f5a698a`, the whole wave 1 and night items 1 and 2, in the look Torn Sampler. Version 0.1.0 on the title.
 2. The last commit that passed the full check: `5f5a698a`, whose game files passed on `d7089f44` at 08:22 UTC, hour 8:22, in 4 minutes.
@@ -21,6 +21,7 @@ Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ44
    - Hour 7:05, the two cuts: "Cut A, the extras: Cut it. Cut B, the shorter night: No answer from me: go on by your own rule." By the rule in the question both cuts are made.
    - Hour 8:00: "Good night. I am back at hour 16:00, 16:00 UTC on 29 December."
    - Hour 16:00: "Good morning. I am back." It crossed with the three questions sent at hour 15:59.
+   - Hour 16:04, the three decisions of the morning record: "No answer from me: go on by your own rule." By the rule in the question the choices 1a, 2a and 3a count: only throws that hit someone inside are counted, the one inside is drawn on top with a clear sign, and the button makes no hop for a short moment after the snow.
    - Hour 4:05 "Are you there?" and hour 4:30 "How is it going?": neither reached a lead. The second one was answered at hour 5:04 with the first message of the new lead, which asks for no answer and names hour 7:30 as the next moment.
 5. The game: id `out-you-go`, folder `out-you-go/`, local branch `out-you-go`, remote branch `checkpoint/practice-run-out-you-go-2026-12-29`. Every push names it: `git push origin HEAD:checkpoint/practice-run-out-you-go-2026-12-29`. The pitch ranked next: 2, That's My Cat!, id `thats-my-cat`, its branch would be `checkpoint/practice-run-thats-my-cat-2026-12-29`; no branch exists. Its text stands in `docs/ggj-2027/practice-6-2026-12-29/kickoff/pitches.md`. The pitch step also stands on `checkpoint/kickoff-what-home-means-to-you-2026-12-29`.
 6. Next sign by 17:04 UTC on 29 December, hour 17:04.
@@ -30,7 +31,7 @@ Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ44
    - Reported, and may be resumed: `gameplay-engineer` `acfd7a2c8b15f89cb` (night item 9), `playtester` `a79e3ff75b71be7eb` (night item 7), `playtester` `a22d95f05a19f52d4` (night item 4), `release-integrator` `a9c0124831a1a329c` (night item 3), `gameplay-engineer` `acc7ac81747bc3290` (night item 2), `gameplay-engineer` `a4d6c23ee94762700` (night item 1), `gameplay-engineer` `a07856a6823b9ee15` (row 1 and the bots), `playtester` `a78c2a1919fa81185` (`reports/wave-1-round-1.md`), `producer` `a8f655b5621c55844` (`WAVES.md`), `game-designer` `adbccf14ef7a979b7` (`DESIGN.md`), `writer-localizer` `a7686a88c87042fff` (row 3), `audio-designer` `aa5e8ea7d306a6f19` (row 5), `game-artist` `a5c64489203dc5e54` (row 8), `a48e453094b7a0bf6` (row 7), `a4fe03d6c272393b1` (row 6), `a8ade5f33a3a00515` (row 4).
    - Wave 1 is closed at `769bc36e`. `fire-left`, `fire-right`, `fire-high`, `breath`, `key-up` and `key-down` are stand-ins until look step 7, and the theme in the room is look step 8. Both belong to wave 2 at hour 16:00.
    - Usage at 16:00 UTC, hour 16:00: `five_hour` 3%, reset at 20:20 UTC, hour 20:20; `seven_day` 61%; `usageScopes` 40%. Context: 318,804 of a window of 400,000, threshold 367,000, `after_boundary` `cf94608d-41be-4d9c-be73-c6990978b60c`. A summary can come in wave 2.
-7. From the owner's side the three decisions are open (`Decisions: 1a 2a 3a`); without an answer by hour 16:20 the choices a count. They are built after both packages. The owner's side was told so at hour 16:03 and hears from the lead at about hour 17:30. The project lead confirmed the stop at 70% of `seven_day` at hour 16:03.
+7. No answer is awaited. The three decisions stand as 1a, 2a, 3a (field 4) and are built after both packages, while `seven_day` reads below 70%, the value that the project lead confirmed at hour 16:03. The owner's side hears from the lead at about hour 17:30.
 8. When the agent of the package is gone, a new one starts the packing again from `f55d651f`, whose game files equal `5f5a698a` with a new version number.
 9. The order of the project lead, hour 16:03 (16:03 UTC on 29 December), in force from now. Findings go into `docs/ggj-2027/practice-6-2026-12-29/FINDINGS.md`, next number F-19; the clock into `DAY.md` beside it; `write-note.sh`, then `save-records.sh "<message>"` in the same folder.
    - 1. Both packages of the exit test by `/jam-ship`, each from a frozen commit, with its minutes and hashes, and one of them made a second time by a fresh agent in a fresh checkout with equal hashes.
