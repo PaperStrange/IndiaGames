@@ -5,28 +5,36 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //
 //   id       URL 开关 ?look=<id> 使用的名称，kebab-case
 //   inks     { 名称: '#rrggbb' }，这个 look 的全部颜色。其他部分只写颜色的名称
-//   roles    { role: ink 的名称 }，ROLES 里的每一项。mote、shade、心形、控件等图形由 art.js 按 role 上色。
-//            edge 是 mote、shade、refused 与 burst 四周一圈描边的颜色，让它们在明暗不同的背景上都看得出边缘
+//   roles    { role: ink 的名称 }，ROLES 里的每一项。玻璃、车、箭头、控件等图形由 art.js 按 role 上色
 //   texts    { role: { ink, plate, fontStyle, angle } }，TEXT_ROLES 里的每一项。
 //            plate 是文字底板的 ink，PLATED_TEXT_ROLES 以外的 role 可以省略它；
 //            fontStyle 是 'bold'、'italic' 等，angle 是倾斜的角度，这两项都可以省略
-//   figure   { width, height, centre: { x, y } }，玩家图形的尺寸，单位是 world 像素。
-//            centre 是碰撞用的圆在图形里的圆心，圆的半径是 TUNING.player.radius
-//   players  两个玩家，每个是 { normal, cooling, dash }：平时、dash 还不能用的时候（一局刚刚开始时与冷却中）、减少动态效果时的 dash。
-//            每一项是 (context, inks) => void，在 figure 大小的 canvas 2D context 里画出图形；inks 是上面的 inks
+//   figure   { width, height, centre: { x, y } }，人的图形的尺寸，单位是 world 像素。centre 是两脚之间的位置，规则里人就在这一点
+//   players  两个玩家，每个是 (context, inks, pose) => void，在 figure 大小的 canvas 2D context 里画出一个姿势，人面向右。
+//            pose 是 FIGURE_POSES 里的一项；inks 是上面的 inks
 //   grounds  { title, play, pause, over }，每一项是 (scene, inks) => void，在画面的其他对象之前画出背景；
 //            这里的 inks 是 { 名称: 0xrrggbb }，Phaser 的对象使用这种写法。
-//            play 返回一个函数，一局进行的时候每一帧用这一刻的情况调用它：
-//            { players: [{ x, y, isIn }], things: [{ x, y }], secondsLeft, reducedMotion }，
-//            things 是场地上每个 mote 与每个 shade 的中心
-export const ROLES = ['ground', 'edge', 'mote', 'shade', 'shadeEye', 'spark', 'heart', 'control', 'flash'];
+//            play 返回一个函数，一局进行的时候每一步调用它：{ signal }，signal 是 'smash'、'delivered' 或 null
+export const ROLES = ['ground', 'street', 'edge', 'vehicle', 'vehicleMark', 'danger', 'safe', 'glass', 'spark', 'control'];
 
-// title 大标题；main 正文；quiet 次要的说明；gain 得到的分数、combo、领先的玩家与可以点按的文字；loss 失去的生命与失败；
-// chosen 与 other 是可以选择的按钮：选中的一个与其余的。音量的那一行也使用 other。
-// 后四项都要有 plate：得分与失去的生命从玩家与场地的图形上面经过，按钮与音量的那一行也不属于背景
+// title 大标题；main 正文；quiet 次要的说明；gain 送到一块玻璃与可以点按的文字；loss 打碎与失败；
+// chosen 与 other 是可以选择的按钮：选中的一个与其余的。音量的那一行也使用 other。后四项都要有 plate
 export const TEXT_ROLES = ['title', 'main', 'quiet', 'gain', 'loss', 'chosen', 'other'];
 
-const PLAYER_STATES = ['normal', 'cooling', 'dash'];
+// 站立与两个走路的姿势，手放低时与举起时各一组；最后四个是打碎时的姿势，每种原因一个
+export const FIGURE_POSES = [
+  'stand',
+  'walkOne',
+  'walkTwo',
+  'liftStand',
+  'liftWalkOne',
+  'liftWalkTwo',
+  'smashWorker',
+  'smashLow',
+  'smashTall',
+  'smashSlide',
+];
+
 const GROUND_SCENES = ['title', 'play', 'pause', 'over'];
 const PLATED_TEXT_ROLES = ['gain', 'loss', 'chosen', 'other'];
 const PARTS = ['inks', 'roles', 'texts', 'figure', 'players', 'grounds'];
@@ -62,9 +70,7 @@ export function checkLook(look) {
     checkInk(text.ink, `texts.${role}.ink`);
     if (text.plate !== undefined || PLATED_TEXT_ROLES.includes(role)) checkInk(text.plate, `texts.${role}.plate`);
   }
-  for (const index of [0, 1]) {
-    for (const state of PLAYER_STATES) checkFunction(look.players[index]?.[state], `players[${index}].${state}`);
-  }
+  for (const index of [0, 1]) checkFunction(look.players[index], `players[${index}]`);
   for (const key of GROUND_SCENES) checkFunction(look.grounds[key], `grounds.${key}`);
   return look;
 }

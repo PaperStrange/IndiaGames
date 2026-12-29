@@ -1,6 +1,6 @@
 // 让两个机器人打完一局，并记下表格需要的数。
-import { createRoundState, overlapsVehicle, step } from './carry.js';
-import { createEchoBot, createHoldingBot, createIdleBot, createRandomBot, createWorkerBot, PEOPLE, STEP_SECONDS } from './bots.js';
+import { createRoundState, overlapsVehicle, step } from '../src/rules.js';
+import { createEchoBot, createHoldingBot, createIdleBot, createRandomBot, createWorkerBot, PEOPLE, STEP_SECONDS } from '../src/bots.js';
 
 function pairOf(plan, lifts = 'timed') {
   return ({ seed, person }) => [0, 1].map((player) => createWorkerBot({ plan, player, seed: seed * 7 + player * 104729, person, lifts }));

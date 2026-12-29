@@ -1,8 +1,8 @@
 // 检查搬运的物理：node lift-your-end/model/physics.mjs [局数]
-import { createRandomBot, STEP_SECONDS } from './bots.js';
-import { createRoundState, step } from './carry.js';
+import { createRandomBot, STEP_SECONDS } from '../src/bots.js';
+import { createRoundState, step } from '../src/rules.js';
+import { ROUND_ORDER, TUNING } from '../src/tuning.js';
 import { countOverlaps } from './play.js';
-import { ROUND_ORDER, TUNING } from './tuning.js';
 
 const SEED = 4071;
 const rounds = Number(process.argv[2] ?? 1000);

@@ -1,5 +1,5 @@
 // 快速试数：node lift-your-end/model/try.mjs <局数> <none 或 SECOND_VERSION 的名字,名字> [局名,局名]
-import { ROUND_ORDER } from './tuning.js';
+import { ROUND_ORDER } from '../src/tuning.js';
 import { PLANS, playMany } from './play.js';
 
 const rounds = Number(process.argv[2]);

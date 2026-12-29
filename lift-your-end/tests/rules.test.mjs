@@ -1,232 +1,209 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
-import {
-  advanceRound,
-  canDash,
-  chasedPlayerIndex,
-  comboMultiplier,
-  createRoundState,
-  isDashRefused,
-  isIn,
-  isTap,
-  pickupMote,
-  pickupScore,
-  roundEndReason,
-  roundResult,
-  shadeSpawnDelay,
-  shadeSpeed,
-  smashScore,
-  startDash,
-  touchShade,
-} from '../src/rules.js';
-import { TUNING } from '../src/tuning.js';
+import { countOverlaps, playMany, playRound } from '../model/play.js';
+import { createRandomBot } from '../src/bots.js';
+import { createRoundState, NO_INPUT, step, workerPositions } from '../src/rules.js';
+import { ROUND_ORDER } from '../src/tuning.js';
 
-// 刚刚开始的一局，dash 还不能用的那段时间已经过去
-const createOpenRound = (mode) => advanceRound(createRoundState(mode, TUNING), TUNING.opening.safeSeconds, TUNING).round;
+const STEP_SECONDS = 1 / 60;
+const LIFT = { ...NO_INPUT, lift: true };
+const walk = (x, y, lift = false) => ({ x, y, lift });
 
-// 让玩家 index 连续被 shade 碰到，直到出局；每两次之间等过无敌时间
-function loseEveryLife(round, index) {
-  let current = round;
-  const outcomes = [];
-  while (isIn(current.players[index])) {
-    const touched = touchShade(current, index, TUNING);
-    outcomes.push(touched.outcome);
-    current = advanceRound(touched.round, TUNING.player.safeSeconds, TUNING).round;
-  }
-  return { round: current, outcomes };
+const distance = (first, second) => Math.hypot(first.x - second.x, first.y - second.y);
+const near = (actual, expected, room, message) => assert.ok(Math.abs(actual - expected) <= room, `${message ?? 'value'}: ${actual} is within ${room} of ${expected}`);
+
+// 没有车的街，玻璃在 pose 的位置。vehicles 是另外放上去的车
+function quietStreet(pose = {}, vehicles = [], roundName = 'plainStreet') {
+  const round = createRoundState(roundName, 1);
+  const placed = { ...round.pose, ...pose };
+  const places = workerPositions(placed, round.tuning);
+  return {
+    ...round,
+    pose: placed,
+    workers: round.workers.map((worker, player) => ({ ...worker, ...places[player] })),
+    lanes: round.lanes.map((lane) => ({ ...lane, nextVehicleSeconds: Infinity })),
+    vehicles: vehicles.map((vehicle, index) => ({ id: 1000 + index, underPane: false, ...vehicle })),
+  };
 }
 
-test('every offered mode has a player count, and the first one is the default', () => {
-  assert.ok(OFFERED_MODES.length > 0);
-  for (const mode of OFFERED_MODES) assert.ok(MODE_PLAYER_COUNTS[mode] > 0, `${mode} has a player count`);
-  assert.equal(MODE_PLAYER_COUNTS.solo, 1);
-  assert.equal(MODE_PLAYER_COUNTS.duo, 2);
-});
-
-test('a round holds one entry per player with full lives, and an unknown mode stops at once', () => {
-  const solo = createRoundState('solo', TUNING);
-  const duo = createRoundState('duo', TUNING);
-  assert.equal(solo.mode, 'solo');
-  assert.equal(solo.players.length, 1);
-  assert.equal(duo.players.length, 2);
-  for (const player of duo.players) {
-    assert.equal(player.score, 0);
-    assert.equal(player.lives, TUNING.player.lives);
-    assert.equal(player.dashSecondsLeft, 0);
+// 每一步的按键由 readInputs(第几步, round) 给出。返回最后的 round 与全部 event
+function run(start, seconds, readInputs) {
+  let round = start;
+  const events = [];
+  for (let count = 0; count < Math.round(seconds / STEP_SECONDS); count += 1) {
+    const result = step(round, readInputs(count, round), STEP_SECONDS);
+    round = result.round;
+    events.push(...result.events.map((event) => ({ ...event, atSeconds: round.elapsedSeconds })));
   }
-  assert.equal(duo.secondsLeft, TUNING.roundSeconds);
-  assert.throws(() => createRoundState('trio', TUNING), /Unknown mode "trio"/);
-});
+  return { round, events };
+}
 
-test('a mote counts for the player who touches it', () => {
-  const round = createRoundState('duo', TUNING);
-  const { round: after, gained } = pickupMote(round, 1, TUNING);
-  assert.equal(gained, pickupScore(1, TUNING));
-  assert.equal(after.players[1].score, gained);
-  assert.equal(after.players[1].collected, 1);
-  assert.equal(after.players[1].combo, 1);
-  assert.deepEqual(after.players[0], round.players[0]);
-  assert.equal(round.players[1].score, 0, 'the round passed in stays as it was');
-});
+const ofType = (events, type) => events.filter((event) => event.type === type);
 
-test("a shade's touch costs that player a life, and a dash breaks the shade instead", () => {
-  const round = createOpenRound('duo');
-  const hit = touchShade(round, 0, TUNING);
-  assert.equal(hit.outcome, 'hit');
-  assert.equal(hit.round.players[0].lives, TUNING.player.lives - 1);
-  assert.equal(hit.round.players[1].lives, TUNING.player.lives);
-  assert.equal(touchShade(hit.round, 0, TUNING).outcome, 'none', 'no second loss while the player is safe');
-
-  const dashing = startDash(round, 1, TUNING);
-  assert.equal(dashing.players[1].dashes, 1);
-  assert.equal(startDash(dashing, 1, TUNING), null, 'no second dash during the cooldown');
-  const smash = touchShade(dashing, 1, TUNING);
-  assert.equal(smash.outcome, 'smash');
-  assert.equal(smash.gained, smashScore(0, TUNING));
-  assert.equal(smash.round.players[1].lives, TUNING.player.lives);
-  assert.equal(smash.round.players[1].score, smash.gained);
-});
-
-test('at the start of a round every dash is refused while the clock runs, and the first press after that time dashes', () => {
-  const { safeSeconds } = TUNING.opening;
-  assert.ok(safeSeconds > 0 && safeSeconds < TUNING.shade.firstSpawnSeconds, 'every player can dash before the first shade shows');
-  const fresh = createRoundState('duo', TUNING);
-  for (const seconds of [0, safeSeconds / 2, safeSeconds - 0.05]) {
-    const { round } = advanceRound(fresh, seconds, TUNING);
-    assert.equal(round.secondsLeft, TUNING.roundSeconds - seconds, 'the clock runs on');
-    for (const index of [0, 1]) {
-      assert.equal(canDash(round, index), false);
-      assert.equal(startDash(round, index, TUNING), null, `player ${index + 1} does not dash after ${seconds} seconds`);
-      assert.equal(isDashRefused(round, index), true, `the press of player ${index + 1} after ${seconds} seconds gets its answer`);
+test('with random keys the pane keeps its length, nobody overlaps a vehicle and nobody leaves the field', () => {
+  for (let index = 0; index < 30; index += 1) {
+    const bots = [createRandomBot(index * 2 + 1), createRandomBot(index * 2 + 2)];
+    let round = createRoundState(ROUND_ORDER[index % ROUND_ORDER.length], index);
+    const { field, worker, pane } = round.tuning;
+    while (!round.finished) {
+      ({ round } = step(round, bots.map((decide) => decide()), STEP_SECONDS));
+      assert.equal(countOverlaps(round), 0, `seed ${index}, second ${round.elapsedSeconds}: no overlap`);
+      if (round.phase !== 'carry') continue;
+      near(distance(...round.workers), pane.length, 1e-6, 'the length of the pane');
+      for (const { x, y } of round.workers) {
+        assert.ok(x >= field.left + worker.radius - 1e-6 && x <= field.right - worker.radius + 1e-6);
+        assert.ok(y >= field.top + worker.radius - 1e-6 && y <= field.bottom - worker.radius + 1e-6);
+      }
     }
   }
-  const open = createOpenRound('duo');
-  for (const index of [0, 1]) {
-    assert.equal(canDash(open, index), true);
-    assert.equal(startDash(open, index, TUNING).players[index].dashes, 1);
+});
+
+test('two who pull straight apart move nothing', () => {
+  const start = quietStreet();
+  const { round } = run(start, 3, () => [walk(-1, 0), walk(1, 0)]);
+  round.workers.forEach((worker, player) => assert.equal(distance(worker, start.workers[player]), 0));
+});
+
+test('both the same way walk at full speed, one alone along the pane drags at half speed, one alone across it swings the own end', () => {
+  const start = quietStreet({ x: 180, y: 470 });
+  const { walkSpeed } = start.tuning.worker;
+  const speedOf = (inputs) => {
+    const first = run(start, 0.5, () => inputs).round;
+    const second = step(first, inputs, STEP_SECONDS).round;
+    return second.workers.map((worker, player) => distance(worker, first.workers[player]) / STEP_SECONDS);
+  };
+  for (const speed of speedOf([walk(1, 0), walk(1, 0)])) near(speed, walkSpeed, 2);
+  for (const speed of speedOf([NO_INPUT, walk(1, 0)])) near(speed, walkSpeed / 2, 2);
+  const beginning = run(start, 0.2, () => [NO_INPUT, walk(0, 1)]).round;
+  assert.ok(distance(beginning.workers[1], start.workers[1]) > 6 * distance(beginning.workers[0], start.workers[0]));
+});
+
+test('the first vehicle reaches the glass at second 4 on every street', () => {
+  for (const roundName of ROUND_ORDER) {
+    for (const seed of [1, 7, 99]) {
+      let round = createRoundState(roundName, seed);
+      assert.ok(round.vehicles.every(({ lane }) => lane !== 0), 'the first lane starts empty');
+      const { startY } = round.tuning.pane;
+      const front = () => Math.max(-Infinity, ...round.vehicles.filter(({ lane }) => lane === 0).map(({ y, kind }) => y + round.tuning.vehicles[kind].length / 2));
+      while (front() < startY) ({ round } = step(round, [NO_INPUT, NO_INPUT], STEP_SECONDS));
+      near(round.elapsedSeconds, 4, 2.5 * STEP_SECONDS, `${roundName}, seed ${seed}`);
+    }
   }
 });
 
-test('a dash is refused during the cooldown of a player who is in, and at no other time after the start', () => {
-  const round = createOpenRound('duo');
-  assert.equal(isDashRefused(round, 0), false, 'a player who can dash is not refused');
-  const dashing = startDash(round, 0, TUNING);
-  assert.equal(isDashRefused(dashing, 0), true);
-  assert.equal(isDashRefused(dashing, 1), false, 'the other player has a cooldown of their own');
-  assert.equal(isDashRefused({ ...dashing, finished: true }, 0), false, 'a finished round refuses nothing');
-  const cooled = advanceRound(dashing, TUNING.dash.cooldownSeconds, TUNING).round;
-  assert.equal(isDashRefused(cooled, 0), false, 'the cooldown is over');
-  const out = loseEveryLife(round, 0).round;
-  const outDuringCooldown = { ...out, players: [{ ...out.players[0], dashCooldownSecondsLeft: 0.1 }, out.players[1]] };
-  assert.equal(isDashRefused(outDuringCooldown, 0), false, 'a player who is out gets no answer');
+test('a lift counts as together within 0.25 seconds, as late after that, and carries the strength of the pane', () => {
+  const liftsAt = (firstStep, secondStep) =>
+    ofType(run(quietStreet(), 1, (count) => [count >= firstStep ? LIFT : NO_INPUT, count >= secondStep ? LIFT : NO_INPUT]).events, 'lift').map(
+      ({ player, strength, together, late }) => ({ player, strength, together, late }),
+    );
+  const alone = (player) => ({ player, strength: 1, together: false, late: false });
+  assert.deepEqual(liftsAt(0, 12), [alone(0), { ...alone(1), together: true }]);
+  assert.deepEqual(liftsAt(12, 0), [alone(1), { ...alone(0), together: true }]);
+  assert.deepEqual(liftsAt(5, 5), [alone(0), { ...alone(1), together: true }], 'the same step counts once');
+  assert.deepEqual(liftsAt(0, 18), [alone(0), { ...alone(1), late: true }]);
 });
 
-test('a player without lives is out while the other plays on, and the round ends when every player is out', () => {
-  const round = createRoundState('duo', TUNING);
-  const first = loseEveryLife(round, 0);
-  assert.deepEqual(first.outcomes, [...Array(TUNING.player.lives - 1).fill('hit'), 'out']);
-  assert.equal(isIn(first.round.players[0]), false);
-  assert.equal(isIn(first.round.players[1]), true);
-  assert.equal(roundEndReason(first.round), null, 'the round goes on with one player in');
-  assert.equal(touchShade(first.round, 0, TUNING).outcome, 'none', 'a player who is out is no longer touched');
-  assert.equal(startDash(first.round, 0, TUNING), null, 'a player who is out does not dash');
-  assert.equal(pickupMote(first.round, 1, TUNING).round.players[1].collected, 1, 'the other player still gathers');
+// 玻璃横在第一条车道的上面，两个人站在车道的两侧，一辆车从上面开过来
+const acrossLaneOne = (kind = 'car', roundName = 'plainStreet') => quietStreet({ x: 380, y: 470 }, [{ lane: 0, kind, heading: 1, y: 150 }], roundName);
 
-  const second = loseEveryLife(first.round, 1);
-  assert.equal(roundEndReason(second.round), 'caught');
+test('a car passes under two high ends, leaves a stripe and makes the next lift stronger', () => {
+  const { round, events } = run(acrossLaneOne(), 2, (count) => (count < 90 ? [LIFT, LIFT] : count < 100 ? [NO_INPUT, NO_INPUT] : [LIFT, NO_INPUT]));
+  assert.equal(ofType(events, 'passedUnder').length, 1);
+  assert.equal(round.pane.vehiclesUnder, 1);
+  assert.equal(ofType(events, 'lift').at(-1).strength, 2);
+  assert.equal(round.smashed, 0);
 });
 
-test('the round ends when the time is up', () => {
-  const round = createRoundState('duo', TUNING);
-  assert.equal(roundEndReason(round), null);
-  const { round: late } = advanceRound(round, TUNING.roundSeconds + 1, TUNING);
-  assert.equal(late.secondsLeft, 0);
-  assert.equal(roundEndReason(late), 'timeUp');
+test('the four causes of a smash, each with the end that broke the pane', () => {
+  const smashOf = (start, inputs) => {
+    const { round, events } = run(start, 2, () => inputs);
+    const { cause, player } = ofType(events, 'smash')[0];
+    assert.equal(round.smashed, 1);
+    assert.equal(round.lastSmash.cause, cause);
+    assert.equal(round.lastSmash.ends.length, 2);
+    return { cause, player };
+  };
+  assert.deepEqual(smashOf(acrossLaneOne(), [NO_INPUT, NO_INPUT]), { cause: 'low', player: null });
+  // 一端刚刚放低的时候车到了
+  const oneEndLow = acrossLaneOne();
+  const closeCar = { ...oneEndLow.vehicles[0], y: 330 };
+  assert.deepEqual(smashOf({ ...oneEndLow, vehicles: [closeCar] }, [NO_INPUT, LIFT]), { cause: 'low', player: 0 });
+  assert.deepEqual(smashOf(acrossLaneOne('truck', 'truckStreet'), [LIFT, LIFT]), { cause: 'tall', player: null });
+  assert.deepEqual(smashOf(quietStreet(), [LIFT, NO_INPUT]), { cause: 'slide', player: 1 });
+  assert.deepEqual(smashOf(quietStreet({ x: 250, y: 470 }, [{ lane: 0, kind: 'car', heading: 1, y: 150 }]), [LIFT, LIFT]), { cause: 'worker', player: 1 });
 });
 
-test('time runs down each timer, ends a combo after its window and asks for shades on schedule', () => {
-  const round = pickupMote(startDash(createOpenRound('solo'), 0, TUNING), 0, TUNING).round;
-  const step = advanceRound(round, TUNING.dash.seconds, TUNING);
-  assert.equal(step.round.players[0].dashSecondsLeft, 0);
-  assert.equal(step.round.players[0].combo, 1);
-  const later = advanceRound(step.round, TUNING.combo.windowSeconds, TUNING);
-  assert.equal(later.round.players[0].combo, 0);
-  assert.equal(later.round.players[0].dashCooldownSecondsLeft, 0);
-
-  const fresh = createRoundState('solo', TUNING);
-  assert.equal(advanceRound(fresh, TUNING.shade.firstSpawnSeconds / 2, TUNING).spawnShade, false);
-  const spawned = advanceRound(fresh, TUNING.shade.firstSpawnSeconds, TUNING);
-  assert.equal(spawned.spawnShade, true);
-  assert.equal(spawned.round.spawnSecondsLeft, shadeSpawnDelay(TUNING.shade.firstSpawnSeconds, TUNING));
+test('a crooked pane creaks after 0.3 seconds and slides after 0.6, and level ends calm it', () => {
+  const { events } = run(quietStreet(), 1.2, () => [NO_INPUT, LIFT]);
+  const [creak] = ofType(events, 'creak');
+  const [slide] = ofType(events, 'smash');
+  assert.equal(creak.player, 0);
+  near(slide.atSeconds - creak.atSeconds, 0.3, 2 * STEP_SECONDS);
+  const saved = run(quietStreet(), 1.2, (count) => [count < 24 ? NO_INPUT : LIFT, LIFT]);
+  assert.equal(ofType(saved.events, 'smash').length, 0);
 });
 
-test('each shade chases the nearest player who is still in', () => {
-  const round = createRoundState('duo', TUNING);
-  const points = [{ x: 100, y: 100 }, { x: 900, y: 100 }];
-  assert.equal(chasedPlayerIndex({ x: 150, y: 120 }, points, round.players), 0);
-  assert.equal(chasedPlayerIndex({ x: 800, y: 120 }, points, round.players), 1);
-  const firstOut = loseEveryLife(round, 0).round;
-  assert.equal(chasedPlayerIndex({ x: 150, y: 120 }, points, firstOut.players), 1);
-  const bothOut = loseEveryLife(firstOut, 1).round;
-  assert.equal(chasedPlayerIndex({ x: 150, y: 120 }, points, bothOut.players), -1);
+test('after a smash both stand with a new pane where this one had come from, 2 seconds later', () => {
+  const start = quietStreet();
+  const { round, events } = run(start, 3.2, (count) => (count < 60 ? [LIFT, NO_INPUT] : [NO_INPUT, NO_INPUT]));
+  const [smash] = ofType(events, 'smash');
+  const [newPane] = ofType(events, 'newPane');
+  near(newPane.atSeconds - smash.atSeconds, 2, 2 * STEP_SECONDS);
+  assert.equal(round.phase, 'carry');
+  assert.deepEqual(round.workers.map(({ x, y }) => ({ x, y })), start.workers.map(({ x, y }) => ({ x, y })));
 });
 
-test('the result gives each score, the total and the leader, or no leader for a tie', () => {
-  const round = createRoundState('duo', TUNING);
-  const ahead = pickupMote(pickupMote(round, 1, TUNING).round, 1, TUNING).round;
-  const led = roundResult(pickupMote(ahead, 0, TUNING).round, 'timeUp');
-  assert.equal(led.reason, 'timeUp');
-  assert.equal(led.mode, 'duo');
-  assert.deepEqual(
-    led.players.map((player) => player.score),
-    [pickupScore(1, TUNING), pickupScore(1, TUNING) + pickupScore(2, TUNING)],
-  );
-  assert.equal(led.total, led.players[0].score + led.players[1].score);
-  assert.equal(led.leader, 1);
-
-  const tied = roundResult(pickupMote(pickupMote(round, 0, TUNING).round, 1, TUNING).round, 'caught');
-  assert.equal(tied.players[0].score, tied.players[1].score);
-  assert.equal(tied.leader, null);
-
-  const solo = roundResult(pickupMote(createRoundState('solo', TUNING), 0, TUNING).round, 'timeUp');
-  assert.equal(solo.total, solo.players[0].score);
-  assert.equal(solo.leader, 0);
+test('arms give out after 4 seconds, rest, and come back', () => {
+  const { round, events } = run(quietStreet(), 5.5, (count) => (count < 270 ? [LIFT, LIFT] : [NO_INPUT, NO_INPUT]));
+  const tired = ofType(events, 'tired');
+  assert.deepEqual(tired.map(({ player }) => player), [0, 1]);
+  near(tired[0].atSeconds, 4, 2 * STEP_SECONDS);
+  assert.ok(round.workers.every(({ armSecondsLeft, tiredSecondsLeft }) => armSecondsLeft > 1 && tiredSecondsLeft === 0));
 });
 
-test('combo multiplier rises every step and stops at the maximum', () => {
-  assert.equal(comboMultiplier(0, TUNING), 1);
-  assert.equal(comboMultiplier(TUNING.combo.step, TUNING), 2);
-  assert.equal(comboMultiplier(TUNING.combo.step * 100, TUNING), TUNING.combo.maxMultiplier);
+test('a pane counts when both have left the last lane, and the next one goes back in the same hands', () => {
+  const { round, events } = run(quietStreet({ x: 800 }), 2, () => [walk(1, 0), walk(1, 0)]);
+  assert.equal(round.delivered, 1);
+  assert.equal(round.direction, -1);
+  assert.equal(ofType(events, 'delivered')[0].count, 1);
+  assert.equal(ofType(events, 'newPane').length, 1);
+  assert.ok(round.workers[0].x < round.workers[1].x, 'both keep their ends');
 });
 
-test('scores scale with the combo multiplier', () => {
-  assert.equal(pickupScore(0, TUNING), TUNING.mote.score);
-  assert.equal(pickupScore(TUNING.combo.step, TUNING), TUNING.mote.score * 2);
-  assert.equal(smashScore(TUNING.combo.step, TUNING), TUNING.shade.smashScore * 2);
+test('the last pane wins the round at once, and the clock ends every other round', () => {
+  const almost = { ...quietStreet({ x: 800 }), delivered: 2 };
+  const won = run(almost, 3, () => [walk(1, 0), walk(1, 0)]);
+  assert.deepEqual(ofType(won.events, 'roundOver').map((event) => event.won), [true]);
+  assert.ok(won.round.elapsedSeconds < 3);
+  const idle = run(quietStreet(), 61, () => [NO_INPUT, NO_INPUT]);
+  assert.deepEqual(ofType(idle.events, 'roundOver').map((event) => event.won), [false]);
+  near(idle.round.elapsedSeconds, 60, 2 * STEP_SECONDS);
 });
 
-test('shades speed up over the round and stop at the maximum speed', () => {
-  assert.equal(shadeSpeed(0, TUNING), TUNING.shade.speed);
-  assert.ok(shadeSpeed(10, TUNING) > shadeSpeed(0, TUNING));
-  assert.equal(shadeSpeed(100000, TUNING), TUNING.shade.maxSpeed);
+test('one player alone never wins, and holding both lift keys all the time hardly ever does', () => {
+  const soloPlans = ['dragIdleFile', 'dragIdleSide', 'dragIdleDash', 'dragHolderFile', 'leadFollowerFile', 'leadFollowerSide', 'leadFollowerDash', 'leadRandomFile', 'leadRandomSide'];
+  for (const plan of soloPlans) assert.equal(playMany({ roundName: 'plainStreet', plan, people: 'practised', rounds: 20, seed: 1 }).wins, 0, plan);
+  assert.ok(playMany({ roundName: 'plainStreet', plan: 'underHoldAlways', people: 'practised', rounds: 20, seed: 1 }).wins <= 1);
+  assert.ok(playMany({ roundName: 'plainStreet', plan: 'under', people: 'practised', rounds: 20, seed: 1 }).wins >= 17);
 });
 
-test('shades spawn faster over the round and stop at the minimum delay', () => {
-  assert.equal(shadeSpawnDelay(0, TUNING), TUNING.shade.spawnSeconds);
-  assert.ok(shadeSpawnDelay(10, TUNING) < shadeSpawnDelay(0, TUNING));
-  assert.equal(shadeSpawnDelay(100000, TUNING), TUNING.shade.minSpawnSeconds);
+test('the same seed and keys give the same last state, and step leaves the state it is given as it was', () => {
+  const play = () => playRound({ roundName: 'plainStreet', plan: 'under', people: 'strangers', seed: 5, roundNumber: 0 }).round;
+  assert.deepEqual(play(), play());
+  const round = createRoundState('plainStreet', 5);
+  const copy = structuredClone(round);
+  step(round, [LIFT, walk(1, 1)], STEP_SECONDS);
+  assert.deepEqual(round, copy);
 });
 
-test('a tap is short and nearly still', () => {
-  assert.equal(isTap(TUNING.input.tapMilliseconds, TUNING.input.tapTravel, TUNING), true);
-  assert.equal(isTap(TUNING.input.tapMilliseconds + 1, 0, TUNING), false);
-  assert.equal(isTap(0, TUNING.input.tapTravel + 1, TUNING), false);
-});
-
-test('the tuning gives a round time, lives and motes, and a dash faster than the fastest shade', () => {
-  assert.ok(TUNING.roundSeconds > 0);
-  assert.ok(TUNING.player.lives > 0);
-  assert.ok(TUNING.mote.count > 0);
-  assert.ok(TUNING.dash.speed > TUNING.shade.maxSpeed);
+test('the second version changes the next round by its names', () => {
+  assert.equal(createRoundState('plainStreet', 1).panesNeeded, 3);
+  assert.equal(createRoundState('truckStreet', 1).panesNeeded, 2);
+  const changed = createRoundState('plainStreet', 1, ['onePaneMore', 'heavierGlass', 'quickShoes']);
+  assert.equal(changed.panesNeeded, 4);
+  assert.equal(changed.tuning.worker.response, 9);
+  assert.equal(changed.tuning.worker.walkSpeed, 310);
+  assert.equal(createRoundState('truckStreet', 1, ['quickShoes']).tuning.worker.walkSpeed, 270);
+  assert.throws(() => createRoundState('plainStreet', 1, ['noSuchChange']), /Unknown second version/);
+  assert.throws(() => createRoundState('noSuchStreet', 1), /Unknown round/);
 });

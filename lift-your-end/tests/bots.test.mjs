@@ -1,45 +1,48 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { collectMotes, huntShades, walkIntoShades } from '../src/bots.js';
+import { playMany } from '../model/play.js';
+import { createEchoBot, createHoldingBot, createIdleBot, createRandomBot, createWorkerBot, PEOPLE } from '../src/bots.js';
+import { createRoundState, NO_INPUT } from '../src/rules.js';
 
-const player = (changes = {}) => ({ x: 600, y: 300, isIn: true, canAct: true, ...changes });
-const field = (changes = {}) => ({ players: [player()], motes: [], shades: [], ...changes });
+const ROUNDS = 40;
+const shareWon = (options) => playMany({ roundName: 'plainStreet', plan: 'under', people: 'practised', rounds: ROUNDS, seed: 20261229, ...options }).wins / ROUNDS;
 
-for (const bot of [collectMotes, huntShades]) {
-  test(`${bot.name} dashes at a shade that is near, and leaves it while the dash cools down`, () => {
-    const shades = [{ x: 700, y: 300 }];
-    assert.deepEqual(bot(field({ shades }), 0), { x: 1, y: 0, act: true });
-    assert.deepEqual(bot(field({ shades, players: [player({ canAct: false })] }), 0), { x: -1, y: 0, act: false });
-  });
-
-  test(`${bot.name} goes to the nearest mote when no shade is on the field`, () => {
-    const motes = [{ x: 100, y: 300 }, { x: 650, y: 200 }];
-    assert.deepEqual(bot(field({ motes }), 0), { x: 1, y: -1, act: false });
-  });
-
-  test(`${bot.name} rests when the player is out or nothing is on the field`, () => {
-    const motes = [{ x: 100, y: 300 }];
-    assert.deepEqual(bot(field({ motes, players: [player({ isIn: false })] }), 0), { x: 0, y: 0, act: false });
-    assert.deepEqual(bot(field(), 0), { x: 0, y: 0, act: false });
-  });
-}
-
-test('a shade far away draws the hunter and leaves the collector at its motes', () => {
-  const far = field({ motes: [{ x: 700, y: 300 }], shades: [{ x: 100, y: 300 }] });
-  assert.deepEqual(collectMotes(far, 0), { x: 1, y: 0, act: false });
-  assert.deepEqual(huntShades(far, 0), { x: -1, y: 0, act: false });
-  assert.deepEqual(huntShades({ ...far, players: [player({ canAct: false })] }, 0), { x: 1, y: 0, act: false });
+test('a worker bot answers with whole keys from the state alone', () => {
+  const round = createRoundState('plainStreet', 3);
+  for (const player of [0, 1]) {
+    const decide = createWorkerBot({ plan: 'under', player, seed: 1, person: PEOPLE.practised });
+    const { x, y, lift } = decide(round, round);
+    assert.ok([-1, 0, 1].includes(x) && [-1, 0, 1].includes(y));
+    assert.equal(typeof lift, 'boolean');
+  }
 });
 
-test('the losing bot walks into the nearest shade without a dash, and rests without one', () => {
-  const near = field({ motes: [{ x: 500, y: 300 }], shades: [{ x: 100, y: 300 }, { x: 640, y: 200 }] });
-  assert.deepEqual(walkIntoShades(near, 0), { x: 1, y: -1, act: false });
-  assert.deepEqual(walkIntoShades({ ...near, shades: [] }, 0), { x: 0, y: 0, act: false });
-  assert.deepEqual(walkIntoShades({ ...near, players: [player({ isIn: false })] }, 0), { x: 0, y: 0, act: false });
+test('a worker bot rests while no pane is in the hands', () => {
+  const round = { ...createRoundState('plainStreet', 3), phase: 'smashed' };
+  const decide = createWorkerBot({ plan: 'under', player: 0, seed: 1, person: PEOPLE.practised });
+  assert.deepEqual(decide(round, round), NO_INPUT);
 });
 
-test('each bot plays the player whose number it is given', () => {
-  const motes = [{ x: 600, y: 100 }];
-  const players = [player({ isIn: false }), player({ x: 200, y: 100 })];
-  assert.deepEqual(collectMotes(field({ motes, players }), 1), { x: 1, y: 0, act: false });
+test('the idle bot presses nothing, the holding bot only lifts, the echo bot copies the steering later', () => {
+  assert.deepEqual(createIdleBot()(), NO_INPUT);
+  assert.deepEqual(createHoldingBot()(), { ...NO_INPUT, lift: true });
+  const echo = createEchoBot(2 / 60);
+  const right = { x: 1, y: 0, lift: true };
+  assert.deepEqual([1, 2, 3].map(() => echo(null, null, right)), [NO_INPUT, NO_INPUT, { x: 1, y: 0, lift: false }]);
+});
+
+test('the random bot gives the same keys for the same seed', () => {
+  const keysOf = (seed) => {
+    const decide = createRandomBot(seed);
+    return Array.from({ length: 300 }, () => decide());
+  };
+  assert.deepEqual(keysOf(4), keysOf(4));
+  assert.notDeepEqual(keysOf(4), keysOf(5));
+});
+
+test('the practised pair wins most rounds, strangers fewer, and trucks ask for the turn', () => {
+  const practised = shareWon({});
+  assert.ok(practised >= 0.85, `practised ${practised}`);
+  assert.ok(shareWon({ people: 'strangers' }) < practised);
+  assert.ok(shareWon({ roundName: 'truckStreet', plan: 'choose' }) >= shareWon({ roundName: 'truckStreet' }) + 0.5);
 });

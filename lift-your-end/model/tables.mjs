@@ -1,8 +1,8 @@
 // 打印机器人的表格：node lift-your-end/model/tables.mjs <plans|solo|second> [每格局数]
 import { availableParallelism } from 'node:os';
 import { isMainThread, parentPort, Worker } from 'node:worker_threads';
+import { SECOND_VERSION } from '../src/tuning.js';
 import { playMany } from './play.js';
-import { SECOND_VERSION } from './tuning.js';
 
 const SEED = 20261229;
 const PAIRS = ['practised', 'strangers', 'clumsyStrangers'];

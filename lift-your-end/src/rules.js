@@ -1,190 +1,424 @@
-// 纯规则函数：只做计算，不依赖 Phaser，可以直接在 Node 里测试。
-// 一局的状态是一个对象（round），改变状态的函数都返回新的 round，传入的 round 保持不变。
-import { MODE_PLAYER_COUNTS } from './modes.js';
+// 纯规则函数：只做计算，不依赖 Phaser。step 返回新的 round，传入的 round 保持不变。
+// 两个工人握着一块刚性的玻璃。玻璃的 pose（中心、角度、速度、转速）是唯一的来源，
+// 工人的位置由 pose 算出，所以两人之间的距离始终等于玻璃的长度，两人对拉时也没有来回修正。
+import { tuningForRound } from './tuning.js';
 
-export function createPlayerState(tuning) {
-  return {
-    score: 0,
-    lives: tuning.player.lives,
-    combo: 0,
-    comboSecondsLeft: 0,
-    collected: 0,
-    smashed: 0,
-    dashes: 0,
-    dashSecondsLeft: 0,
-    dashCooldownSecondsLeft: 0,
-    safeSecondsLeft: 0,
-  };
+const NO_MOVE = { x: 0, y: 0 };
+
+// mulberry32：返回 [0, 1) 的数与下一个 seed
+export function nextRandom(seed) {
+  const nextSeed = (seed + 0x6d2b79f5) >>> 0;
+  let mixed = nextSeed;
+  mixed = Math.imul(mixed ^ (mixed >>> 15), mixed | 1);
+  mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
+  return { value: ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296, seed: nextSeed };
 }
 
-// mode 是 MODE_PLAYER_COUNTS 里的 id；players 按玩家编号排列，第 0 项是玩家 1
-export function createRoundState(mode, tuning) {
-  const playerCount = MODE_PLAYER_COUNTS[mode];
-  if (playerCount === undefined) throw new Error(`Unknown mode "${mode}"`);
-  return {
-    mode,
-    players: Array.from({ length: playerCount }, () => createPlayerState(tuning)),
-    secondsLeft: tuning.roundSeconds,
-    openingSecondsLeft: tuning.opening.safeSeconds,
+export function laneBounds(laneIndex, tuning) {
+  const { bankWidth, laneWidth, islandWidth } = tuning.street;
+  const left = bankWidth + laneIndex * (laneWidth + islandWidth);
+  return { left, right: left + laneWidth, center: left + laneWidth / 2 };
+}
+
+export function workerPositions(pose, tuning) {
+  const halfX = (Math.cos(pose.angle) * tuning.pane.length) / 2;
+  const halfY = (Math.sin(pose.angle) * tuning.pane.length) / 2;
+  return [
+    { x: pose.x - halfX, y: pose.y - halfY },
+    { x: pose.x + halfX, y: pose.y + halfY },
+  ];
+}
+
+function clamp(value, low, high) {
+  return Math.min(high, Math.max(low, value));
+}
+
+// 新玻璃在出发的一侧，两人前后站成一排，玩家 1 在左，玩家 2 在右
+function depotPose(direction, tuning) {
+  const { left, right } = tuning.field;
+  const reach = tuning.worker.radius + tuning.pane.length / 2 + 1;
+  return { x: direction > 0 ? left + reach : right - reach, y: tuning.pane.startY, angle: 0, velocityX: 0, velocityY: 0, spin: 0 };
+}
+
+function createWorkers(pose, tuning) {
+  return workerPositions(pose, tuning).map((position) => ({
+    ...position,
+    lifting: false,
+    liftedSeconds: 0,
+    height: 0,
+    armSecondsLeft: tuning.lift.armSeconds,
+    tiredSecondsLeft: 0,
+  }));
+}
+
+function createPane() {
+  return { tiltSeconds: 0, tiltPlayer: null, vehiclesUnder: 0 };
+}
+
+function drawGap(kind, seed, tuning) {
+  const { gapSeconds, longGapSeconds, longGapShare } = tuning.traffic[kind];
+  const choice = nextRandom(seed);
+  const [low, high] = choice.value < longGapShare ? longGapSeconds : gapSeconds;
+  const amount = nextRandom(choice.seed);
+  return { seconds: low + (high - low) * amount.value, seed: amount.seed };
+}
+
+// 清空第一条车道，让它的第一辆车在 firstAtGlassSeconds 时开到新玻璃所在的高度
+function openFirstLane(round) {
+  const { tuning } = round;
+  const { entryDistance, firstAtGlassSeconds } = tuning.traffic;
+  const lanes = round.lanes.map((lane, index) => {
+    if (index !== 0) return lane;
+    const distanceInView = lane.heading > 0 ? tuning.pane.startY : tuning.view.height - tuning.pane.startY;
+    const driveSeconds = (entryDistance + distanceInView) / tuning.vehicles[lane.kind].speed;
+    return { ...lane, nextVehicleSeconds: firstAtGlassSeconds - driveSeconds };
+  });
+  return { ...round, lanes, vehicles: round.vehicles.filter((vehicle) => vehicle.lane !== 0) };
+}
+
+// secondVersion：tuning.js 里 SECOND_VERSION 的名字的数组
+export function createRoundState(roundName, seed, secondVersion = []) {
+  const tuning = tuningForRound(roundName, secondVersion);
+  const pose = depotPose(1, tuning);
+  let round = {
+    roundName,
+    tuning,
+    randomSeed: seed >>> 0,
     elapsedSeconds: 0,
-    spawnSecondsLeft: tuning.shade.firstSpawnSeconds,
+    secondsLeft: tuning.roundSeconds,
+    panesNeeded: tuning.targetPanes + tuning.extraPanes,
+    direction: 1,
+    delivered: 0,
+    smashed: 0,
+    smashedBy: [0, 0],
+    // 最近一次打碎：{ cause, player, ends }，ends 是那一刻玻璃两端脚下的位置
+    lastSmash: null,
+    phase: 'carry',
+    phaseSecondsLeft: 0,
+    pose,
+    workers: createWorkers(pose, tuning),
+    pane: createPane(),
+    lanes: tuning.laneKinds.map((kind, index) => ({
+      kind,
+      heading: tuning.street.laneHeadings[index],
+      ...laneBounds(index, tuning),
+      nextVehicleSeconds: 0,
+    })),
+    vehicles: [],
+    nextVehicleId: 1,
     finished: false,
+    won: false,
   };
-}
-
-// 生命为 0 的玩家出局，离开场地，其他玩家继续
-export function isIn(player) {
-  return player.lives > 0;
-}
-
-function replacePlayer(round, index, player) {
-  return { ...round, players: round.players.map((current, position) => (position === index ? player : current)) };
-}
-
-// 时间前进 seconds 秒。spawnShade 为 true 表示这一步要放出一个 shade，下一次的倒计时已经重新开始
-export function advanceRound(round, seconds, tuning) {
-  const players = round.players.map((player) => {
-    const comboSecondsLeft = player.combo > 0 ? player.comboSecondsLeft - seconds : player.comboSecondsLeft;
-    return {
-      ...player,
-      dashSecondsLeft: Math.max(0, player.dashSecondsLeft - seconds),
-      dashCooldownSecondsLeft: Math.max(0, player.dashCooldownSecondsLeft - seconds),
-      safeSecondsLeft: Math.max(0, player.safeSecondsLeft - seconds),
-      combo: player.combo > 0 && comboSecondsLeft <= 0 ? 0 : player.combo,
-      comboSecondsLeft,
-    };
+  // 每条车道的第一辆车错开出发，再让车流先走 8 秒，开局时街上已经有车
+  const lanes = round.lanes.map((lane) => {
+    const start = nextRandom(round.randomSeed);
+    round = { ...round, randomSeed: start.seed };
+    return { ...lane, nextVehicleSeconds: start.value * 2 };
   });
-  const elapsedSeconds = round.elapsedSeconds + seconds;
-  const spawnShade = round.spawnSecondsLeft - seconds <= 0;
-  return {
-    spawnShade,
-    round: {
-      ...round,
-      players,
-      elapsedSeconds,
-      secondsLeft: Math.max(0, round.secondsLeft - seconds),
-      openingSecondsLeft: Math.max(0, round.openingSecondsLeft - seconds),
-      spawnSecondsLeft: spawnShade ? shadeSpawnDelay(elapsedSeconds, tuning) : round.spawnSecondsLeft - seconds,
-    },
-  };
+  round = { ...round, lanes };
+  for (let count = 0; count < 8 * 60; count += 1) round = advanceTraffic(round, 1 / 60, []).round;
+  return openFirstLane(round);
 }
 
-// 玩家 index 有机会 dash：他还在场上，这一局还没有结束
-const hasDash = (round, index) => !round.finished && isIn(round.players[index]);
-// 一局刚刚开始时，以及玩家自己的冷却中，dash 还不能用
-const isDashWaiting = (round, index) => round.openingSecondsLeft > 0 || round.players[index].dashCooldownSecondsLeft > 0;
-
-// 现在按下 dash 有作用
-export function canDash(round, index) {
-  return hasDash(round, index) && !isDashWaiting(round, index);
+// 车头所在的 y。heading 为 1 时向下开，y 是车身中心
+function vehicleShape(vehicle, tuning) {
+  return tuning.vehicles[vehicle.kind];
 }
 
-// dash 期间玩家无敌，碰到的 shade 被撞碎。dash 现在没有作用时返回 null
-export function startDash(round, index, tuning) {
-  if (!canDash(round, index)) return null;
-  const player = round.players[index];
-  return replacePlayer(round, index, {
-    ...player,
-    dashSecondsLeft: tuning.dash.seconds,
-    dashCooldownSecondsLeft: tuning.dash.cooldownSeconds,
-    dashes: player.dashes + 1,
-  });
+export function overlapsVehicle(position, vehicle, round) {
+  const shape = vehicleShape(vehicle, round.tuning);
+  const { radius } = round.tuning.worker;
+  const nearX = clamp(position.x, round.lanes[vehicle.lane].center - shape.width / 2, round.lanes[vehicle.lane].center + shape.width / 2);
+  const nearY = clamp(position.y, vehicle.y - shape.length / 2, vehicle.y + shape.length / 2);
+  // 1e-6 只吸收浮点误差，刚好碰到不算重叠
+  return Math.hypot(position.x - nearX, position.y - nearY) < radius - 1e-6;
 }
 
-// 还在场上的玩家在一局刚刚开始时或冷却中按下 dash，这次按下被拒绝，画面与声音给出回答
-export function isDashRefused(round, index) {
-  return hasDash(round, index) && isDashWaiting(round, index);
+// 车沿自己的方向走 distance 之后会不会压到工人；返回碰到之前还能走的距离
+function freeDistance(vehicle, distance, position, round) {
+  const shape = vehicleShape(vehicle, round.tuning);
+  const { radius } = round.tuning.worker;
+  const sideDistance = Math.max(0, Math.abs(position.x - round.lanes[vehicle.lane].center) - shape.width / 2);
+  if (sideDistance >= radius) return distance;
+  const ahead = (position.y - vehicle.y) * vehicle.heading;
+  if (ahead <= 0) return distance;
+  const contact = ahead - shape.length / 2 - Math.sqrt(radius * radius - sideDistance * sideDistance);
+  return Math.min(distance, Math.max(0, contact));
 }
 
-// mote 的分数归碰到它的玩家
-export function pickupMote(round, index, tuning) {
-  const player = round.players[index];
-  const combo = player.combo + 1;
-  const gained = pickupScore(combo, tuning);
-  const next = {
-    ...player,
-    combo,
-    comboSecondsLeft: tuning.combo.windowSeconds,
-    collected: player.collected + 1,
-    score: player.score + gained,
-  };
-  return { round: replacePlayer(round, index, next), gained };
-}
-
-// 玩家 index 碰到一个 shade。outcome：'smash' 撞碎 shade 并得分，'hit' 失去一条生命，
-// 'out' 失去最后一条生命而出局，'none' 什么也不发生（无敌时间里，或者玩家已经出局）
-export function touchShade(round, index, tuning) {
-  const player = round.players[index];
-  if (round.finished || !isIn(player)) return { round, outcome: 'none', gained: 0 };
-  if (player.dashSecondsLeft > 0) {
-    const gained = smashScore(player.combo, tuning);
-    const next = { ...player, smashed: player.smashed + 1, score: player.score + gained };
-    return { round: replacePlayer(round, index, next), outcome: 'smash', gained };
-  }
-  if (player.safeSecondsLeft > 0) return { round, outcome: 'none', gained: 0 };
-  const next = { ...player, lives: player.lives - 1, combo: 0, safeSecondsLeft: tuning.player.safeSeconds };
-  return { round: replacePlayer(round, index, next), outcome: isIn(next) ? 'hit' : 'out', gained: 0 };
-}
-
-// 每个 shade 追向离它最近、还没有出局的玩家。points 与 round.players 按同样的顺序排列。
-// 没有玩家留在场上时返回 -1
-export function chasedPlayerIndex(shade, points, players) {
-  let chosen = -1;
-  let chosenDistance = Infinity;
-  points.forEach((point, index) => {
-    if (!isIn(players[index])) return;
-    const distance = Math.hypot(point.x - shade.x, point.y - shade.y);
-    if (distance < chosenDistance) {
-      chosen = index;
-      chosenDistance = distance;
+// 车流前进一步。车碰到工人时停在碰到的位置，后面的车排队；返回被碰到的工人编号
+function advanceTraffic(round, seconds, workers) {
+  const { tuning } = round;
+  const { entryDistance, queueDistance } = tuning.traffic;
+  let { randomSeed, nextVehicleId } = round;
+  const hits = [];
+  const vehicles = [];
+  const lanes = round.lanes.map((lane, laneIndex) => {
+    let frontRear = Infinity;
+    for (const vehicle of round.vehicles) {
+      if (vehicle.lane !== laneIndex) continue;
+      const shape = vehicleShape(vehicle, tuning);
+      let distance = shape.speed * seconds;
+      const travelled = vehicle.y * lane.heading;
+      distance = Math.min(distance, Math.max(0, frontRear - queueDistance - shape.length / 2 - travelled));
+      workers.forEach((worker, player) => {
+        const free = freeDistance(vehicle, distance, worker, round);
+        if (free < distance) {
+          distance = free;
+          hits.push(player);
+        }
+      });
+      const y = vehicle.y + distance * lane.heading;
+      frontRear = y * lane.heading - shape.length / 2;
+      const hasLeft = lane.heading > 0 ? y > tuning.view.height + shape.length : y < -shape.length;
+      if (!hasLeft) vehicles.push({ ...vehicle, y });
     }
+    const nextVehicleSeconds = lane.nextVehicleSeconds - seconds;
+    if (nextVehicleSeconds > 0) return { ...lane, nextVehicleSeconds };
+    const shape = tuning.vehicles[lane.kind];
+    const startDistance = entryDistance + shape.length / 2;
+    const y = lane.heading > 0 ? -startDistance : tuning.view.height + startDistance;
+    // 入口还排着队时，新车等到队伍前进之后再出发
+    if (frontRear - queueDistance - shape.length / 2 < y * lane.heading) return { ...lane, nextVehicleSeconds: 0 };
+    vehicles.push({ id: nextVehicleId, lane: laneIndex, kind: lane.kind, heading: lane.heading, y, underPane: false });
+    nextVehicleId += 1;
+    const gap = drawGap(lane.kind, randomSeed, tuning);
+    randomSeed = gap.seed;
+    return { ...lane, nextVehicleSeconds: shape.length / shape.speed + gap.seconds };
   });
-  return chosen;
+  return { round: { ...round, lanes, vehicles, randomSeed, nextVehicleId }, hits };
 }
 
-// 一局还在进行时返回 null。全部玩家出局是 'caught'，时间用完是 'timeUp'
-export function roundEndReason(round) {
-  if (!round.players.some(isIn)) return 'caught';
-  if (round.secondsLeft === 0) return 'timeUp';
-  return null;
+function readMove(input) {
+  const length = Math.hypot(input.x, input.y);
+  return length > 1 ? { x: input.x / length, y: input.y / length } : { x: input.x, y: input.y };
 }
 
-// 结算：每个玩家的成绩、全部玩家的总分，以及得分最高的玩家编号（从 0 开始）；最高分相同时 leader 为 null
-export function roundResult(round, reason) {
-  const players = round.players.map(({ score, collected, smashed }) => ({ score, collected, smashed }));
-  const scores = players.map((player) => player.score);
-  const best = Math.max(...scores);
-  const leaders = scores.flatMap((score, index) => (score === best ? [index] : []));
+// 举起自己这一端：高度、手臂的力气与疲劳
+function advanceWorker(worker, input, seconds, tuning) {
+  const { lift } = tuning;
+  const tiredSecondsLeft = Math.max(0, worker.tiredSecondsLeft - seconds);
+  const lifting = Boolean(input.lift) && tiredSecondsLeft === 0;
+  const armChange = lifting ? -seconds : seconds * lift.armRecovery;
+  const armSecondsLeft = clamp(worker.armSecondsLeft + armChange, 0, lift.armSeconds);
+  const heightChange = (lifting ? seconds : -seconds) / lift.raiseSeconds;
   return {
-    reason,
-    mode: round.mode,
-    players,
-    total: scores.reduce((sum, score) => sum + score, 0),
-    leader: leaders.length === 1 ? leaders[0] : null,
+    ...worker,
+    lifting,
+    liftedSeconds: lifting ? worker.liftedSeconds + seconds : 0,
+    height: clamp(worker.height + heightChange, 0, 1),
+    armSecondsLeft,
+    tiredSecondsLeft: armSecondsLeft === 0 && lifting ? lift.tiredSeconds : tiredSecondsLeft,
   };
 }
 
-export function comboMultiplier(combo, tuning) {
-  return Math.min(tuning.combo.maxMultiplier, 1 + Math.floor(combo / tuning.combo.step));
+// 每个工人想要自己这一端以某个速度移动。两端速度的平均值推动中心，垂直于玻璃的速度差转动玻璃，
+// 沿着玻璃的速度差互相抵消。一个人横着走只移动自己这一端，一个人往前拖则两端都以一半的速度前进。
+function advancePose(pose, workers, inputs, seconds, tuning) {
+  const { walkSpeed, liftedWalkFactor, response, radius } = tuning.worker;
+  const wishes = inputs.map((input, player) => {
+    const move = readMove(input);
+    const speed = walkSpeed * (workers[player].lifting ? liftedWalkFactor : 1);
+    return { x: move.x * speed, y: move.y * speed };
+  });
+  const across = { x: -Math.sin(pose.angle), y: Math.cos(pose.angle) };
+  const wantedX = (wishes[0].x + wishes[1].x) / 2;
+  const wantedY = (wishes[0].y + wishes[1].y) / 2;
+  const wantedSpin = ((wishes[1].x - wishes[0].x) * across.x + (wishes[1].y - wishes[0].y) * across.y) / tuning.pane.length;
+  const share = 1 - Math.exp(-response * seconds);
+  const next = {
+    velocityX: pose.velocityX + (wantedX - pose.velocityX) * share,
+    velocityY: pose.velocityY + (wantedY - pose.velocityY) * share,
+    spin: pose.spin + (wantedSpin - pose.spin) * share,
+  };
+  next.angle = pose.angle + next.spin * seconds;
+  next.x = pose.x + next.velocityX * seconds;
+  next.y = pose.y + next.velocityY * seconds;
+  // 场地的边界只平移中心，长度不变；朝边界的速度归零
+  const halfX = Math.abs((Math.cos(next.angle) * tuning.pane.length) / 2) + radius;
+  const halfY = Math.abs((Math.sin(next.angle) * tuning.pane.length) / 2) + radius;
+  const { field } = tuning;
+  const x = clamp(next.x, field.left + halfX, field.right - halfX);
+  const y = clamp(next.y, field.top + halfY, field.bottom - halfY);
+  return {
+    ...next,
+    x,
+    y,
+    velocityX: x === next.x ? next.velocityX : 0,
+    velocityY: y === next.y ? next.velocityY : 0,
+  };
 }
 
-export function pickupScore(combo, tuning) {
-  return tuning.mote.score * comboMultiplier(combo, tuning);
+// 线段（玻璃）与车身矩形相交：Liang-Barsky
+export function paneCrossesVehicle(ends, vehicle, round) {
+  const shape = vehicleShape(vehicle, round.tuning);
+  const { center } = round.lanes[vehicle.lane];
+  const deltaX = ends[1].x - ends[0].x;
+  const deltaY = ends[1].y - ends[0].y;
+  let enter = 0;
+  let leave = 1;
+  const edges = [
+    [-deltaX, ends[0].x - (center - shape.width / 2)],
+    [deltaX, center + shape.width / 2 - ends[0].x],
+    [-deltaY, ends[0].y - (vehicle.y - shape.length / 2)],
+    [deltaY, vehicle.y + shape.length / 2 - ends[0].y],
+  ];
+  for (const [slope, distance] of edges) {
+    if (slope === 0 && distance < 0) return false;
+    if (slope < 0) enter = Math.max(enter, distance / slope);
+    if (slope > 0) leave = Math.min(leave, distance / slope);
+  }
+  return enter < leave;
 }
 
-export function smashScore(combo, tuning) {
-  return tuning.shade.smashScore * comboMultiplier(combo, tuning);
+// cause：'worker'（工人被车碰到）、'low'（玻璃太低）、'tall'（车太高）、'slide'（一端滑落）
+function smash(round, cause, player, events) {
+  events.push({ type: 'smash', cause, player });
+  const smashedBy = round.smashedBy.map((count, index) => count + (index === player ? 1 : 0));
+  return {
+    ...round,
+    smashed: round.smashed + 1,
+    smashedBy,
+    lastSmash: { cause, player, ends: round.workers.map(({ x, y }) => ({ x, y })) },
+    phase: 'smashed',
+    phaseSecondsLeft: round.tuning.pane.smashSeconds,
+    workers: round.workers.map((worker) => ({ ...worker, lifting: false, liftedSeconds: 0, height: 0 })),
+  };
 }
 
-export function shadeSpeed(elapsedSeconds, tuning) {
-  return Math.min(tuning.shade.maxSpeed, tuning.shade.speed + tuning.shade.speedGain * elapsedSeconds);
+// 倒下的工人滑到最近的路边，离开车道
+function slideOut(worker, round, seconds) {
+  const { radius, slideOutSpeed } = round.tuning.worker;
+  const lane = round.lanes.find(({ left, right }) => worker.x > left - radius && worker.x < right + radius);
+  if (lane === undefined) return worker;
+  const goalX = worker.x < lane.center ? lane.left - radius : lane.right + radius;
+  const distance = clamp(goalX - worker.x, -slideOutSpeed * seconds, slideOutSpeed * seconds);
+  return { ...worker, x: worker.x + distance };
 }
 
-export function shadeSpawnDelay(elapsedSeconds, tuning) {
-  return Math.max(tuning.shade.minSpawnSeconds, tuning.shade.spawnSeconds - tuning.shade.spawnSpeedup * elapsedSeconds);
+function startNewPane(round, events) {
+  events.push({ type: 'newPane' });
+  const pose = depotPose(round.direction, round.tuning);
+  return { ...round, phase: 'carry', phaseSecondsLeft: 0, pose, workers: createWorkers(pose, round.tuning), pane: createPane() };
 }
 
-// 一次点按是否算作 tap：按下时间短，并且手指几乎没有移动
-export function isTap(durationMilliseconds, travel, tuning) {
-  return durationMilliseconds <= tuning.input.tapMilliseconds && travel <= tuning.input.tapTravel;
+function advanceSmashed(round, seconds, events) {
+  const workers = round.workers.map((worker) => slideOut(worker, round, seconds));
+  const next = advanceTraffic({ ...round, workers }, seconds, workers).round;
+  const phaseSecondsLeft = round.phaseSecondsLeft - seconds;
+  return phaseSecondsLeft > 0 ? { ...next, phaseSecondsLeft } : startNewPane(next, events);
 }
+
+function noteLifts(before, workers, pane, tuning, events) {
+  workers.forEach((worker, player) => {
+    if (!worker.lifting || before[player].lifting) return;
+    const partner = workers[1 - player];
+    // 两人在同一步按下时只有玩家 2 的事件带 together，一次合举只响一次
+    const isFirstOfTwo = player === 0 && partner.lifting && !before[1].lifting;
+    const isSecondOfTwo = !isFirstOfTwo && partner.lifting;
+    const isInTime = partner.liftedSeconds <= tuning.lift.togetherSeconds;
+    events.push({
+      type: 'lift',
+      player,
+      strength: Math.min(tuning.lift.maxStrength, 1 + pane.vehiclesUnder),
+      together: isSecondOfTwo && isInTime,
+      late: isSecondOfTwo && !isInTime,
+    });
+  });
+}
+
+// 手臂用完了力气：'tired'
+function noteTired(before, workers, events) {
+  workers.forEach((worker, player) => {
+    if (worker.tiredSecondsLeft > 0 && before[player].tiredSecondsLeft === 0) events.push({ type: 'tired', player });
+  });
+}
+
+function advanceTilt(pane, workers, seconds, tuning, events) {
+  const { clearHeight, creakSeconds } = tuning.lift;
+  const isHigh = workers.map((worker) => worker.height >= clearHeight);
+  if (isHigh[0] === isHigh[1]) return { ...pane, tiltSeconds: 0, tiltPlayer: null };
+  // tiltPlayer 是低的那一端
+  const tiltPlayer = isHigh[0] ? 1 : 0;
+  const tiltSeconds = pane.tiltSeconds + seconds;
+  if (pane.tiltSeconds < creakSeconds && tiltSeconds >= creakSeconds) events.push({ type: 'creak', player: tiltPlayer });
+  return { ...pane, tiltSeconds, tiltPlayer };
+}
+
+function advanceCarry(round, inputs, seconds, events) {
+  const { tuning } = round;
+  const lifted = round.workers.map((worker, player) => advanceWorker(worker, inputs[player], seconds, tuning));
+  noteLifts(round.workers, lifted, round.pane, tuning, events);
+  noteTired(round.workers, lifted, events);
+  const pose = advancePose(round.pose, lifted, inputs, seconds, tuning);
+  const places = workerPositions(pose, tuning);
+  const walkedInto = places.findIndex((place) => round.vehicles.some((vehicle) => overlapsVehicle(place, vehicle, round)));
+  if (walkedInto >= 0) {
+    // 工人自己走进车身：两人停在上一步的位置，车也不再向前压过去
+    const stopped = smash({ ...round, workers: lifted }, 'worker', walkedInto, events);
+    return advanceTraffic(stopped, seconds, stopped.workers).round;
+  }
+  const workers = lifted.map((worker, player) => ({ ...worker, ...places[player] }));
+  const traffic = advanceTraffic({ ...round, pose, workers }, seconds, workers);
+  let next = { ...traffic.round, pane: advanceTilt(round.pane, workers, seconds, tuning, events) };
+  if (traffic.hits.length > 0) return smash(next, 'worker', traffic.hits[0], events);
+  if (next.pane.tiltSeconds > tuning.lift.slideSeconds) return smash(next, 'slide', next.pane.tiltPlayer, events);
+
+  const lowPlayer = workers[0].height <= workers[1].height ? 0 : 1;
+  const isClear = workers[lowPlayer].height >= tuning.lift.clearHeight;
+  for (const vehicle of next.vehicles) {
+    const isCrossing = paneCrossesVehicle(workers, vehicle, next);
+    if (isCrossing && !vehicleShape(vehicle, tuning).fitsUnder) return smash(next, 'tall', null, events);
+    if (isCrossing && !isClear) {
+      const bothLow = workers[1 - lowPlayer].height < tuning.lift.clearHeight;
+      return smash(next, 'low', bothLow ? null : lowPlayer, events);
+    }
+    if (isCrossing === vehicle.underPane) continue;
+    const vehiclesUnder = next.pane.vehiclesUnder + (isCrossing ? 0 : 1);
+    if (!isCrossing) events.push({ type: 'passedUnder', vehicle: vehicle.id, count: vehiclesUnder });
+    next = {
+      ...next,
+      pane: { ...next.pane, vehiclesUnder },
+      vehicles: next.vehicles.map((other) => (other.id === vehicle.id ? { ...other, underPane: isCrossing } : other)),
+    };
+  }
+  return deliverWhenAcross(next, events);
+}
+
+function deliverWhenAcross(round, events) {
+  const { tuning, workers, direction } = round;
+  const lastLane = direction > 0 ? round.lanes[round.lanes.length - 1] : round.lanes[0];
+  const edge = direction > 0 ? lastLane.right + tuning.worker.radius : lastLane.left - tuning.worker.radius;
+  if (!workers.every((worker) => (worker.x - edge) * direction >= 0)) return round;
+  const delivered = round.delivered + 1;
+  events.push({ type: 'delivered', count: delivered });
+  // 下一块玻璃在这一侧交到同样的手里，方向相反，走在前面的人因此每块换一次
+  return { ...round, delivered, direction: -direction, phase: 'handover', phaseSecondsLeft: tuning.pane.handoverSeconds };
+}
+
+function advanceHandover(round, seconds, events) {
+  const next = advanceTraffic(round, seconds, round.workers).round;
+  const phaseSecondsLeft = round.phaseSecondsLeft - seconds;
+  if (phaseSecondsLeft > 0) return { ...next, phaseSecondsLeft };
+  events.push({ type: 'newPane' });
+  const pose = { ...round.pose, velocityX: 0, velocityY: 0, spin: 0 };
+  return { ...next, phase: 'carry', phaseSecondsLeft: 0, pose, workers: createWorkers(pose, round.tuning), pane: createPane() };
+}
+
+// inputs：[{ x, y, lift }, { x, y, lift }]，x 与 y 在 -1 与 1 之间，lift 表示键正被按住
+export function step(state, inputs, seconds) {
+  if (state.finished) return { round: state, events: [] };
+  const events = [];
+  let round = state;
+  if (state.phase === 'smashed') round = advanceSmashed(state, seconds, events);
+  else if (state.phase === 'handover') round = advanceHandover(state, seconds, events);
+  else round = advanceCarry(state, inputs, seconds, events);
+
+  const secondsLeft = Math.max(0, state.secondsLeft - seconds);
+  const won = round.delivered >= round.panesNeeded;
+  const finished = won || secondsLeft < 1e-9;
+  if (finished) events.push({ type: 'roundOver', won });
+  return { round: { ...round, elapsedSeconds: state.elapsedSeconds + seconds, secondsLeft, finished, won }, events };
+}
+
+export const NO_INPUT = { ...NO_MOVE, lift: false };
