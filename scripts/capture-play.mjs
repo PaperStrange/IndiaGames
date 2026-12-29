@@ -40,6 +40,7 @@ const CLIP_FRAMES_PER_SECOND = 30;
 // round 的录像里标题与结果画面停留的时间，观众在这段时间里读出游戏的名字
 const RECORDED_TITLE_MILLISECONDS = 3000;
 const RECORDED_RESULT_MILLISECONDS = 6000;
+const LONGEST_RECORDER_START_MILLISECONDS = 15_000;
 // round 的录像开头的 mark（见 makeMark）：开始之前的等待、黑色与白色各自持续的时间、在前多少秒里寻找它、从变成白色之后多久裁起
 const MARK_LEAD_MILLISECONDS = 1000;
 const MARK_MILLISECONDS = 300;
@@ -218,7 +219,9 @@ async function recordClip(gameFolder, buildFolder, clipPath, options) {
 
 // 在 page.goto 之前调用。游戏的 AudioNode 连接到扬声器的时候，同一个声音也送进 window.roundSound 的 stream。
 // 录音使用自己的 AudioContext，因为录像从标题画面开始，那时游戏的 AudioContext 还没有运行。
-// gameSound 的 gain 在 mark 结束之前是 0：标题画面可以有音乐，录音文件里的第一个声音仍然是 mark
+// gameSound 的 gain 在 mark 结束之前是 0：标题画面可以有音乐，录音文件里的第一个声音仍然是 mark。
+// gameSources 保存每一个 MediaStreamAudioSourceNode：录音的 AudioContext 开始运行之前，没有变量引用的 source 会被浏览器的
+// garbage collection 清除，之后 gameSound 没有输入，MediaRecorder 等不到 start 事件，录音里也没有游戏的声音
 const collectSound = (page) =>
   page.addInitScript(() => {
     const connect = AudioNode.prototype.connect;
@@ -226,30 +229,36 @@ const collectSound = (page) =>
     const output = context.createMediaStreamDestination();
     const gameSound = new GainNode(context, { gain: 0 });
     connect.call(gameSound, output);
-    window.roundSound = { context, output, gameSound, stream: output.stream };
+    const gameSources = [];
+    window.roundSound = { context, output, gameSound, gameSources, stream: output.stream };
     AudioNode.prototype.connect = function connectAndCollect(target, ...channels) {
       const connected = connect.call(this, target, ...channels);
       if (this.context instanceof AudioContext && target === this.context.destination) {
         const branch = this.context.createMediaStreamDestination();
         connect.call(this, branch);
-        connect.call(context.createMediaStreamSource(branch.stream), gameSound);
+        const source = context.createMediaStreamSource(branch.stream);
+        connect.call(source, gameSound);
+        gameSources.push(source);
       }
       return connected;
     };
   });
 
 const startSoundRecording = (page) =>
-  page.evaluate(async () => {
+  page.evaluate(async (longestMilliseconds) => {
     const { context, stream } = window.roundSound;
     await context.resume();
     const recorder = new MediaRecorder(stream, { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 192_000 });
     const parts = [];
     recorder.addEventListener('dataavailable', ({ data }) => parts.push(data));
-    const started = new Promise((resolve) => recorder.addEventListener('start', resolve, { once: true }));
+    const started = new Promise((resolve, reject) => {
+      recorder.addEventListener('start', resolve, { once: true });
+      setTimeout(() => reject(new Error(`the sound recording did not start within ${longestMilliseconds / 1000} s`)), longestMilliseconds);
+    });
     recorder.start();
     await started;
     window.roundRecording = { recorder, parts };
-  });
+  }, LONGEST_RECORDER_START_MILLISECONDS);
 
 // 画面与声音是两个文件。画面从黑色变成白色的同一刻开始一个音（mark），它在两个文件里标出同一个时间，写 MP4 时按照它让两者同步。
 // 录像开始之前先用黑色盖住页面，直到 mark：这段时间里标题画面怎样变化，录像里都看不见。等两帧，黑色已经画出来

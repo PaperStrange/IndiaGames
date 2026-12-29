@@ -57,20 +57,56 @@ function showLightTitle() {
   }, 20);
 }
 
+// 在 build 的页面里运行：标题画面出现之后创建许多马上不再使用的 element，直到浏览器的 garbage collection 清除了一个没有变量引用的
+// MediaStreamAudioSourceNode。script 在开始录音之前等待标题画面 1 秒，清除在这段时间里发生。
+// 一局开始时它仍然存在，这个 build 就没有检查到任何事，页面因此报告错误，script 停止
+function collectGarbageOnTitle() {
+  const ELEMENTS_PER_STEP = 20_000;
+  const STEP_MILLISECONDS = 5;
+  const context = new AudioContext();
+  const makeUnheldSource = () => new WeakRef(context.createMediaStreamSource(context.createMediaStreamDestination().stream));
+  let unheldSource;
+  const timer = setInterval(() => {
+    const scenes = window.game?.scene;
+    if (scenes?.isActive('play')) {
+      clearInterval(timer);
+      throw new Error('no garbage collection ran on the title screen');
+    }
+    if (!scenes?.isActive('title')) return;
+    unheldSource ??= makeUnheldSource();
+    for (let count = 0; count < ELEMENTS_PER_STEP; count += 1) document.createElement('div').append('text');
+    if (unheldSource.deref() === undefined) clearInterval(timer);
+  }, STEP_MILLISECONDS);
+}
+
 const passed = (label) => console.log(`ok   ${label}`);
 const run = (build, path, ...parameters) => spawnSync('node', [SCRIPT, 'round', gameFolder, build, path, ...parameters], { encoding: 'utf8' });
+// 复制 build，并让它的页面另外运行 pageFunction
+function copyBuildWith(pageFunction, name) {
+  const folder = join(outputFolder, name);
+  cpSync(buildFolder, folder, { recursive: true });
+  appendFileSync(join(folder, 'index.html'), `<script>(${pageFunction})()</script>\n`);
+  return folder;
+}
+const SECONDS_LABEL = 'Seconds in the recording: ';
+const readRoundSeconds = (stdout) => JSON.parse(stdout.trim().split('\n').at(-1).slice(SECONDS_LABEL.length));
 // ffmpeg 的 filter 把量出的数值写到 stderr
 function measure(path, ...parameters) {
   const { status, stderr } = spawnSync('ffmpeg', ['-hide_banner', '-i', path, ...parameters, '-f', 'null', '-'], { encoding: 'utf8' });
   assert.equal(status, 0, stderr);
   return stderr;
 }
+// 一局里最响的一刻，单位是 dB
+function checkRoundSound(path, { round_start: start, result }) {
+  const [, loudest] = measure(path, '-ss', String(start), '-t', String(result - start), '-af', 'volumedetect').match(/max_volume: (-?[\d.]+) dB/);
+  assert.ok(Number(loudest) > -20 && Number(loudest) <= 0, `the loudest moment of the round is ${loudest} dB`);
+  return loudest;
+}
 
 mkdirSync(outputFolder);
 const recorded = run(buildFolder, roundPath, ...playerOption);
 assert.equal(recorded.status, 0, recorded.stderr);
-const SECONDS_LABEL = 'Seconds in the recording: ';
-const seconds = JSON.parse(recorded.stdout.trim().split('\n').at(-1).slice(SECONDS_LABEL.length));
+const seconds = readRoundSeconds(recorded.stdout);
 
 const { streams, format } = JSON.parse(
   execFileSync('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', roundPath], { encoding: 'utf8' }),
@@ -87,9 +123,13 @@ assert.ok(duration > seconds.result + 5, `the recording lasts ${duration} s and 
 passed(`the recording is ${duration.toFixed(1)} s of h264 at 1280 x 720 with aac sound, ${format.size} bytes`);
 passed(`it holds the title, a round from second ${seconds.round_start} to ${seconds.result}, and the result screen`);
 
-const [, loudest] = measure(roundPath, '-ss', String(seconds.round_start), '-t', String(seconds.result - seconds.round_start), '-af', 'volumedetect').match(/max_volume: (-?[\d.]+) dB/);
-assert.ok(Number(loudest) > -20 && Number(loudest) <= 0, `the loudest moment of the round is ${loudest} dB`);
-passed(`the round has sound, ${loudest} dB at its loudest moment`);
+passed(`the round has sound, ${checkRoundSound(roundPath, seconds)} dB at its loudest moment`);
+
+const collectedPath = join(outputFolder, 'collected.mp4');
+const collected = run(copyBuildWith(collectGarbageOnTitle, 'garbage-collection-build'), collectedPath, ...playerOption);
+assert.equal(collected.status, 0, collected.stderr);
+const collectedLoudest = checkRoundSound(collectedPath, readRoundSeconds(collected.stdout));
+passed(`a round has sound after a garbage collection on the title screen, ${collectedLoudest} dB at its loudest moment`);
 
 // mpdecimate 去掉与前一张相同的画面，剩下的张数说明画面有多流畅
 const roundSeconds = seconds.result - seconds.round_start;
@@ -100,11 +140,8 @@ assert.ok(picturesPerSecond >= LEAST_PICTURES_PER_SECOND, `${picturesPerSecond.t
 passed(`${picturesPerSecond.toFixed(1)} different pictures each second of the round`);
 
 // 画面与声音是否同步，在标题画面从黑色变成接近白色并且有声音的 build 上检查：它与 script 的 mark 最相似
-const lightBuildFolder = join(outputFolder, 'light-title-build');
-cpSync(buildFolder, lightBuildFolder, { recursive: true });
-appendFileSync(join(lightBuildFolder, 'index.html'), `<script>(${showLightTitle})()</script>\n`);
 const marksPath = join(outputFolder, 'marks.mp4');
-const marked = run(lightBuildFolder, marksPath, '--player', fileURLToPath(new URL('./flash-and-tone-player.mjs', import.meta.url)));
+const marked = run(copyBuildWith(showLightTitle, 'light-title-build'), marksPath, '--player', fileURLToPath(new URL('./flash-and-tone-player.mjs', import.meta.url)));
 assert.equal(marked.status, 0, marked.stderr);
 // ffprobe 把 ffmpeg 的 filter 在每一帧量出的数值写成 JSON
 const readMeasures = (source, key) =>
