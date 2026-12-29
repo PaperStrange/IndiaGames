@@ -114,7 +114,8 @@ const lastNoiseStartSeconds = new WeakMap();
 
 function triggerNoise(noiseSynth, duration, now) {
   const earliestSeconds = (lastNoiseStartSeconds.get(noiseSynth) ?? -Infinity) + NOISE_START_GAP_SECONDS;
-  const startSeconds = Math.max(now, earliestSeconds);
+  // 页面停顿的时候 now 可能已经过去，Tone.js 会把过去的时间改成此刻，所以这里也用此刻计算
+  const startSeconds = Math.max(now, earliestSeconds, Tone.immediate());
   noiseSynth.triggerAttackRelease(duration, startSeconds);
   lastNoiseStartSeconds.set(noiseSynth, startSeconds);
 }
