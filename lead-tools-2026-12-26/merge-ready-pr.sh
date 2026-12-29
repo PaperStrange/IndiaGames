@@ -61,9 +61,11 @@ if [ "$method" = "squash" ]; then
     echo "a squash needs the subject of its commit as the third argument"
     exit 1
   fi
-  merge_commit=$(gh api -X PUT "$repository/pulls/$number/merge" -f merge_method=squash -f sha="$head_commit" -f commit_title="$squash_subject (#$number)" -f commit_message="$trailers" --jq '.sha')
+  merge_commit=$(gh api -X PUT "$repository/pulls/$number/merge" -H "Time-Zone: Etc/UTC" -f merge_method=squash -f sha="$head_commit" -f commit_title="$squash_subject (#$number)" -f commit_message="$trailers" --jq '.sha')
 else
-  merge_commit=$(gh api -X PUT "$repository/pulls/$number/merge" -f merge_method=merge -f sha="$head_commit" --jq '.sha')
+  # GitHub 给 merge commit 写上账号最后已知的时区；Time-Zone 这个 header 让它写 UTC
+  merge_commit=$(gh api -X PUT "$repository/pulls/$number/merge" -H "Time-Zone: Etc/UTC" -f merge_method=merge -f sha="$head_commit" --jq '.sha')
+  echo "offset of the merge commit: $(gh api "$repository/commits/$merge_commit" --jq '.commit.author.date')"
 fi
 echo "merged as $merge_commit"
 
