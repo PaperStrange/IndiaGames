@@ -94,9 +94,10 @@ const GREEN = {
     '...K.K.K.', '..KKKKKKK', '....GGGGG', '....GWGWG', '...GGGGGG', '..GGGWWWG', '.GGG.GGG.',
     '.GG..GG..', 'WKWK.GG..', 'WKWKWGG..', '.GGGGG...', '.G..G....', '.G..G....', '.GG.GG...',
   ],
+  // 贴在墙上：瘦长，两臂竖直向上
   flat: [
-    '.K.K.K.K.', '.KKKKKKK.', 'G.KKKKK.G', 'G.KKKKK.G', 'GG.KKK.GG', '.G.GGG.G.', '.GGGGGGG.', '...GGG...',
-    '...GGG...', '..WKWKW..', '..WKWKW..', '..GG.GG..', '.GG...GG.', '.G.....G.', 'GG.....GG', 'G.......G',
+    'G.K.K.G', 'G.KKK.G', 'G.KKK.G', 'G.KKK.G', 'GGKKKGG', '.GGGGG.', '..GGG..', '..GGG..',
+    '..GGG..', '.WKWKW.', '.WKWKW.', '..G.G..', '..G.G..', '..G.G..', '..G.G..', '.GG.GG.',
   ],
 };
 
@@ -136,9 +137,10 @@ const BLUE = {
     '.....KK....KK..', '....KKKKKKKKK..', '..BBBBBBBBBBBBB', '.BBBBBBBWBBBWBB', 'BBBBBBBBBBBBBBB',
     'BBBBBBBBBWWWBBB', 'BB.BBBBBBBBBBBB', 'WWWWWWWWWW...BB', 'WKWWKWWKWW.BBB.', 'BBB....BBB.....',
   ],
+  // 贴在墙上：矮宽，两臂向两边平伸，两腿叉开
   flat: [
-    'KK.......KK', 'KKKKKKKKKKK', 'B.KKKKKKK.B', 'B.KKKKKKK.B', 'BB.KKKKK.BB', '.BBBBBBBBB.', '..BBBBBBB..',
-    '..BBBBBBB..', '..WWWWWWW..', '..WKWKWKW..', '..BB...BB..', '.BB.....BB.', 'BBB.....BBB',
+    '..KK.....KK..', '..KKKKKKKKK..', '...KKKKKKK...', '....KKKKK....', 'BBBBBBBBBBBBB', 'BBBBBBBBBBBBB', '...BBBBBBB...',
+    '...WWWWWWW...', '...WKWKWKW...', '..BBB...BBB..', 'BBB.......BBB',
   ],
 };
 
@@ -274,6 +276,47 @@ export function bakeThreads(context, curves, inks) {
   }
 }
 
+// ---- 事件的图形 ----
+
+// size × size 针的正方形表格。letterAt 收到这一针的中心离表格中心的距离（单位是针）与角度（从正上方顺时针，0 到 360）
+const roundTable = (size, letterAt) =>
+  Array.from({ length: size }, (unused, row) =>
+    Array.from({ length: size }, (other, column) => {
+      const [across, down] = [column + 0.5 - size / 2, row + 0.5 - size / 2];
+      const degrees = ((Math.atan2(across, -down) * 180) / Math.PI + 360) % 360;
+      return letterAt(Math.hypot(across, down), degrees);
+    }).join(''),
+  );
+
+const isBetween = (value, low, high) => value >= low && value < high;
+
+// 围住蓄力更久的那张脸：红色的圈，外面一圈白边
+export const FACE_RING_TABLE = roundTable(18, (distance) => {
+  if (isBetween(distance, 6.6, 7.9)) return 'R';
+  return isBetween(distance, 7.9, 9) ? 'W' : '.';
+});
+
+// 合上的圆环，从正上方开始顺时针，每张多四分之一
+export const RING_CLOSE_TABLES = [1, 2, 3, 4].map((quarters) =>
+  roundTable(16, (distance, degrees) => (isBetween(distance, 6.4, 7.9) && degrees < quarters * 90 ? 'K' : '.')),
+);
+
+// 保护圈：白色的雪片，8 个缺口。第二张的缺口在第一张的两个缺口中间
+export const SHIELD_TABLES = [0, 22.5].map((turnDegrees) =>
+  roundTable(19, (distance, degrees) => (isBetween(distance, 8.1, 9.5) && (degrees + turnDegrees) % 45 >= 14 ? 'W' : '.')),
+);
+
+// 八个角的星，白色的心
+export const STAR_TABLE = roundTable(15, (distance, degrees) => {
+  if (distance < 2.2) return 'W';
+  const point = Math.abs(Math.cos((degrees * Math.PI) / 45)) ** 4;
+  return distance < 3.6 + 3.9 * point ? 'R' : '.';
+});
+
+export const PUFF_TABLE = [
+  '....WWWW....', '..WWWWWWWW..', '..WWWWWWWWW.', '.WWWWWWWWWWW', 'WWWWWWWWWWWW', 'WWWWWWWWWWWW', 'WWWWWWWWWWW.', '.WWWW.WWWWW.', '..WW...WWW..',
+];
+
 // ---- 绣布背景 ----
 
 export const DRIFTS = [
@@ -388,11 +431,11 @@ function faceTexture(table, hasMargin) {
 // 两个玩家的走动、蓄力、斜着冲撞、踢腿与脸，key 与 src/art.js 的 PLAYER_LOOKS 和 FACE_TEXTURES 相同
 const peopleTextures = Object.fromEntries(
   ['', '-two'].flatMap((suffix, index) => {
-    const { walk, runUp, dashDiagonal, snowKick } = FIGURES[index];
+    const { walk, runUp, dashDiagonal, snowKick, flat } = FIGURES[index];
     const { calm, warm, red, redder1, redder2, redder3, cold } = FACES[index];
     const face = `face${suffix}`;
     return [
-      ...Object.entries({ walk, 'run-up': runUp, 'run-up-step': RUN_UP_STEPS[index], 'dash-diagonal': dashDiagonal, 'snow-kick': snowKick }).map(([pose, table]) => [
+      ...Object.entries({ walk, 'run-up': runUp, 'run-up-step': RUN_UP_STEPS[index], 'dash-diagonal': dashDiagonal, 'snow-kick': snowKick, flat }).map(([pose, table]) => [
         `player${suffix}-${pose}`,
         figureTexture(table),
       ]),
@@ -475,6 +518,12 @@ export const tornSampler = {
     'rug-one': tableTexture(RUGS[0]),
     'rug-two': tableTexture(RUGS[1]),
     fire: tableTexture(FIRE_TABLE),
+    ring: tableTexture(FACE_RING_TABLE),
+    ...Object.fromEntries(RING_CLOSE_TABLES.map((table, index) => [`ring-close-${index + 1}`, tableTexture(table)])),
+    shield: tableTexture(SHIELD_TABLES[0]),
+    'shield-turned': tableTexture(SHIELD_TABLES[1]),
+    star: tableTexture(STAR_TABLE),
+    puff: tableTexture(PUFF_TABLE),
     ...Object.fromEntries(MOTIFS.map((table, index) => [`motif-${index + 1}`, tableTexture(table)])),
   },
 

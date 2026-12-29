@@ -61,6 +61,9 @@ const CLOCK_ROLES = ['gainOne', 'gainTwo'];
 const FINALE_SIGN_PLACE = { x: 500, y: 32 };
 const FINALE_FIRE_SCALE = 1.35;
 const FIRE_FLICKER_SECONDS = 0.2;
+// 保护圈的两张图轮换的间隔
+const SHIELD_TEXTURES = ['shield', 'shield-turned'];
+const SHIELD_FRAME_SECONDS = 0.15;
 
 // 没有结果的冲撞的原因（rules.js 的 missReason）、画面上说明它的文字，以及它在 src/events.js 里的名称
 const MISS_TEXT_KEYS = { down: 'missDown', safe: 'missSafe', small: 'missSmall', wall: 'missWall', nobody: 'missNobody' };
@@ -297,11 +300,13 @@ export class PlayScene extends Phaser.Scene {
     const leader = leaderOf(players, TUNING);
     const alone = aloneInside(players, TUNING);
     this.timeText.setText(t('time', { seconds: Math.ceil(secondsLeft) }));
+    // 减少动态效果时保护圈不轮换
+    const shieldTexture = SHIELD_TEXTURES[this.reducedMotion ? 0 : Math.floor(this.state.elapsedSeconds / SHIELD_FRAME_SECONDS) % 2];
     players.forEach((player, index) => {
       const { x, y } = player;
       // 浮点数相减的余数小于半步时算作已经停够
       if (this.stillSecondsLeft < 0.001) this.people[index].show(player, { elapsedSeconds: this.state.elapsedSeconds, reducedMotion: this.reducedMotion });
-      this.shields[index].setPosition(x, y).setVisible(player.safeSecondsLeft > 0);
+      this.shields[index].setPosition(x, y).setTexture(shieldTexture).setVisible(player.safeSecondsLeft > 0);
       this.refusalMarks[index].setPosition(x, y);
       this.standRings[index].setPosition(x, y).setTexture(ringOf(player)).setVisible(player.state === 'standing');
       const warmSeconds = tenthsOf(player.warmSeconds);

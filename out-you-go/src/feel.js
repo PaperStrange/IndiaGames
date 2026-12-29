@@ -96,9 +96,10 @@ export const EFFECTS = {
     for (const sign of details.signs ?? [details]) showSign(scene, sign, sign.role ?? details.role ?? role, milliseconds);
   },
 
-  // 一个或几个标记叠在一起，在一个位置停留片刻。它没有移动，所以减少动态效果时也是这样
-  stamp(scene, { textures, milliseconds }, { x, y, stampPlace = { x, y } }) {
+  // 一个或几个标记叠在一起，在一个位置停留片刻。写了 rise 的标记在这段时间里向上移动这么多 world 像素；减少动态效果时不动
+  stamp(scene, { textures, milliseconds, rise = 0 }, { x, y, stampPlace = { x, y } }) {
     const stamps = textures.map((texture) => scene.add.image(stampPlace.x, stampPlace.y, texture).setDepth(EFFECT_DEPTH));
+    if (rise > 0 && !prefersReducedMotion()) scene.tweens.add({ targets: stamps, y: stampPlace.y - rise, duration: milliseconds });
     scene.time.delayedCall(milliseconds, () => stamps.forEach((stamp) => stamp.destroy()));
   },
 

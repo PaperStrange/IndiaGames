@@ -33,6 +33,19 @@ test('the look is complete', () => {
   assert.equal(checkLook(tornSampler), tornSampler);
 });
 
+test('the signs of the events are stitched, each in the size of the look direction', () => {
+  const sizes = {
+    ring: [108, 108], star: [90, 90], puff: [72, 54], shield: [114, 114], 'shield-turned': [114, 114],
+    ...Object.fromEntries([1, 2, 3, 4].map((step) => [`ring-close-${step}`, [96, 96]])),
+    'player-flat': [100, 100], 'player-two-flat': [100, 100],
+  };
+  for (const [key, size] of Object.entries(sizes)) {
+    const texture = tornSampler.textures[key];
+    assert.ok(texture !== undefined, `${key} is drawn by the look`);
+    assert.deepEqual([texture.width, texture.height], size, key);
+  }
+});
+
 test('every letter has an ink and every row of a table has the same length', () => {
   for (const { name, table } of [...SMALL_TABLES, ...RUG_TABLES]) {
     for (const row of table) {
@@ -75,7 +88,7 @@ test('the outlines of the two players differ in every figure state', () => {
   const overlaps = Object.keys(one).map((state) => `${state} ${outlineOverlap(withMargin(one[state]), withMargin(two[state])).toFixed(2)}`);
   for (const entry of overlaps) {
     const [state, overlap] = entry.split(' ');
-    if (['stand', 'tired', 'dash', 'fly', 'snow', 'snowKick'].includes(state)) assert.ok(Number(overlap) <= FLOORS.outlineOverlap, overlaps.join(', '));
+    if (['stand', 'tired', 'dash', 'fly', 'snow', 'snowKick', 'flat'].includes(state)) assert.ok(Number(overlap) <= FLOORS.outlineOverlap, overlaps.join(', '));
   }
 });
 

@@ -894,6 +894,14 @@ async function assertLostReasons(baseUrl, texts) {
   const stepper = await takeOverTime(page, 1);
   const holdsPattern = new RegExp(`^${fillText(texts.signHolds, { longer: '(\\d\\.\\d\\d)', shorter: '(\\d\\.\\d\\d)' })}$`);
   const readLoserLesson = async () => (await readRound(page)).players[1].lesson.text;
+  // 记下整个过程里画面上出现过的图形
+  await page.evaluate(() => {
+    const scene = window.game.scene.getScene('play');
+    window.seenTextures = new Set();
+    scene.events.on('postupdate', () => {
+      for (const { type, visible, texture } of scene.children.list) if (type === 'Image' && visible) window.seenTextures.add(texture.key);
+    });
+  });
 
   const lessonsOfLoser = [await readLoserLesson()];
   for (let clash = 1; clash <= 2; clash += 1) {
@@ -953,6 +961,10 @@ async function assertLostReasons(baseUrl, texts) {
   await stepper.step(3);
   assert.ok((await readRound(page)).players[0].runUpSeconds > 0, 'a held key starts the run-up when the ring is closed');
   await page.keyboard.up(ACT_KEYS[0]);
+  // 第 1、2、4、6、9 行各自的图形
+  const signTextures = ['ring', 'star', 'puff', 'player-flat', 'ring-close-1', 'ring-close-4'];
+  const seen = await page.evaluate((keys) => keys.filter((key) => window.seenTextures.has(key)), signTextures);
+  assert.deepEqual(seen, signTextures, 'each of the rows 1, 2, 4, 6 and 9 shows its picture');
   await page.close();
   passed(
     `with real keys a lost throw names its reason: "${texts.signLonger}" with both holds, "${texts.signSame}", ${reasons.map(({ sign }) => `"${sign}"`).join(', ')} and a ring that closes in ${ringTextures.size} steps; the loser of two clashes reads "${lessonsOfLoser[1].replaceAll('\n', ' ')}" and then "${lessonsOfLoser[2].replaceAll('\n', ' ')}"`,

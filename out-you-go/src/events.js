@@ -30,7 +30,7 @@ export const EVENTS = {
   missWall: { sound: 'missWall', effects: { words: { role: 'loss' }, blink: { milliseconds: 1000 }, shake: { milliseconds: 100, strength: 0.004 } } },
   blocked: { sound: 'blocked', effects: { words: { role: 'loss' }, blink: { milliseconds: 1000 } } },
   // 对手刚刚站起来，冲撞穿过了他：他身上有一团雪
-  missSafe: { sound: 'missSafe', effects: { words: { role: 'loss' }, stamp: { textures: ['puff'], milliseconds: 400 } } },
+  missSafe: { sound: 'missSafe', effects: { words: { role: 'loss' }, stamp: { textures: ['puff'], milliseconds: 400, rise: 12 } } },
   missNobody: { sound: 'missNobody', effects: { words: { role: 'loss' } } },
   // 两张红脸相撞，蓄力更久的一方赢：圆环围住他的脸，输的玩家上面写着两份蓄力的时间
   clash: { sound: 'clash', effects: { burst: { count: 14 }, stamp: { textures: ['ring'], milliseconds: 500 }, words: { role: 'gain', milliseconds: 1200 } } },
