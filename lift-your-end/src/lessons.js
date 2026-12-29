@@ -21,7 +21,6 @@ export const WALK_LESSON_SECONDS = 0.6;
 const TEXT_SIZE = 28;
 const BOTTOM_MARGIN = 12;
 const SIDE_MARGIN = 10;
-const MARK_GAP = 8;
 
 // learned 是已经做到的 id 的 Set。返回还没有做到的第一项，全部做到时返回 undefined
 export function nextLesson(learned) {
@@ -34,11 +33,11 @@ export function nextLesson(learned) {
 export function addLessons(scene, labelKeys, learned, depth) {
   const { width, height } = TUNING.view;
   const { bankWidth } = TUNING.street;
-  const widestText = bankWidth - 2 * SIDE_MARGIN - SIZES.playerMark - MARK_GAP;
+  const widestText = bankWidth - 2 * SIDE_MARGIN;
   const lessons = labelKeys.map((labels, index) => {
-    const left = index === 0 ? SIDE_MARGIN : width - bankWidth + SIDE_MARGIN;
-    const text = addText(scene, left + SIZES.playerMark + MARK_GAP, height - BOTTOM_MARGIN, '', TEXT_SIZE).setOrigin(0, 1).setDepth(depth);
-    const mark = addPlayerMark(scene, left + SIZES.playerMark / 2, 0, index).setDepth(depth);
+    const x = index === 0 ? bankWidth / 2 : width - bankWidth / 2;
+    const text = addText(scene, x, height - BOTTOM_MARGIN, '', TEXT_SIZE).setOrigin(0.5, 1).setAlign('center').setDepth(depth);
+    const mark = addPlayerMark(scene, x, 0, index).setDepth(depth);
     return { labels, text, mark, learned: new Set(learned[index]) };
   });
 
@@ -49,7 +48,7 @@ export function addLessons(scene, labelKeys, learned, depth) {
     if (lesson === undefined) return;
     text.setText(t(lesson.textKey, { control: t(labels[lesson.control]) }));
     fitWidth(text, TEXT_SIZE, widestText);
-    mark.setY(text.getLeftCenter().y);
+    mark.setY(text.getTopCenter().y - SIZES.playerMark / 2);
   };
 
   const learn = (index, id) => {

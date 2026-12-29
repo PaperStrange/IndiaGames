@@ -58,11 +58,8 @@ export const EFFECTS = {
     const rightmostX = scene.cameras.main.width - width / 2;
     const x = Math.min(Math.max(wordsPlace.x, width / 2), rightmostX);
     text.setPosition(x, Math.max(wordsPlace.y, WORDS_TOP + WORDS_TRAVEL + height / 2));
-    if (prefersReducedMotion()) {
-      scene.time.delayedCall(milliseconds, () => text.destroy());
-      return;
-    }
-    scene.tweens.add({ targets: text, y: text.y - WORDS_TRAVEL, duration: milliseconds, ease: 'Cubic.easeOut', onComplete: () => text.destroy() });
+    scene.time.delayedCall(milliseconds, () => text.destroy());
+    if (!prefersReducedMotion()) scene.tweens.add({ targets: text, y: text.y - WORDS_TRAVEL, duration: milliseconds, ease: 'Cubic.easeOut' });
   },
 
   shake(scene, { milliseconds, strength }) {

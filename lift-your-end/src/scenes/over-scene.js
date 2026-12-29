@@ -24,7 +24,7 @@ export class OverScene extends Phaser.Scene {
     this.result = result;
     const { delivered, panesNeeded, sitting } = result;
 
-    addGround(this, 'over');
+    addGround(this, 'over', result);
     const addLine = (heightFraction, content, size, role) => addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5);
     addGameName(this, width / 2, height * 0.06, 40);
     addLine(0.2, t(result.reason), 72, result.won ? 'gain' : 'loss');
