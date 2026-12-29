@@ -301,21 +301,12 @@ function createStreetTextures(graphics) {
   graphics.generateTexture('crack', crackCentre * 2, crackCentre * 2);
   graphics.clear();
 
-  // 三角形的路牌，从外到内是白边、红边与白底
-  const drawTriangleSign = (size) => {
-    const height = size * 0.92;
-    for (const [color, inset] of [[PALETTE.control, 0], [PALETTE.danger, 4], [PALETTE.control, 11]]) {
-      graphics.fillStyle(color).fillTriangle(size / 2, inset * 2, size - inset * 1.75, height - inset, inset * 1.75, height - inset);
-    }
-  };
-  drawTriangleSign(64);
+  // 警告：三角形的路牌，从外到内是白边、红边与白底，里面是感叹号
+  for (const [color, inset] of [[PALETTE.control, 0], [PALETTE.danger, 4], [PALETTE.control, 11]]) {
+    graphics.fillStyle(color).fillTriangle(32, inset * 2, 64 - inset * 1.75, 59 - inset, inset * 1.75, 59 - inset);
+  }
   graphics.fillStyle(PALETTE.edge).fillRect(29, 24, 6, 13).fillRect(29, 40, 6, 6);
   graphics.generateTexture('warning', 64, 59);
-  graphics.clear();
-
-  drawTriangleSign(88);
-  graphics.fillStyle(PALETTE.vehicleMark).fillRect(33, 32, 22, 26).fillRect(29, 60, 30, 6).fillCircle(34, 67, 3).fillCircle(54, 67, 3);
-  graphics.generateTexture('truck-sign', 88, 81);
   graphics.clear();
 
   // 卡车道的牌子：红色的三角形，里面是顺着车道的玻璃与旁边的卡车
@@ -345,15 +336,6 @@ function createStreetTextures(graphics) {
   wayPainter.line('edge', [...wayArrow, wayArrow[0]], 8);
   wayPainter.shape('fill', wayArrow);
   graphics.generateTexture('way-arrow', 128, 80);
-  graphics.clear();
-
-  // 转玻璃的教学：黑色的车道，玻璃顺着车道，两个人在它的两端
-  graphics.fillStyle(PALETTE.control).fillRoundedRect(0, 0, 76, 88, 8);
-  graphics.fillStyle(PALETTE.edge).fillRect(12, 6, 52, 76);
-  graphics.lineStyle(8, PALETTE.glass).lineBetween(38, 24, 38, 64);
-  graphics.fillStyle(PALETTE.control).fillCircle(38, 18, 9).fillCircle(38, 70, 9);
-  graphics.fillStyle(PALETTE.danger).fillTriangle(46, 36, 60, 44, 46, 52);
-  graphics.generateTexture('turn-sign', 76, 88);
   graphics.clear();
 
   // 商店与停着的货车是白边的黑色图形，白色的车因此只有开着的车。商店有黑白条纹的遮阳棚
