@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 import { STEPS_PER_SECOND } from '../src/steps.js';
 import { readResult, readRound } from './game.mjs';
 import { openTitle, takeOverFrames, watch } from './page.mjs';
-import { assertBuildIsCurrent, builtFileUrl, CHECKED_KEYS, CHECKED_MODE, chooseMode, isSceneActive, playToEnd } from './play.mjs';
+import { assertBuildIsCurrent, builtFileUrl, CHECKED_KEYS, CHECKED_MODE, isSceneActive, playToEnd } from './play.mjs';
 
 assertBuildIsCurrent('dist');
 const startedAt = performance.now();
@@ -22,7 +22,6 @@ async function playOnScreen(browser, framesPerSecond) {
   await watch(page, `${framesPerSecond} frames a second`);
   await openTitle(page, builtFileUrl('dist', { lang: 'en', seed: 1 }));
   const step = await takeOverFrames(page, framesPerSecond);
-  await chooseMode(page, CHECKED_MODE);
   for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
   await step(STEPS_PER_DECISION);
   assert.ok(await isSceneActive(page, 'play'), `${framesPerSecond} frames a second: the round starts`);
@@ -30,12 +29,22 @@ async function playOnScreen(browser, framesPerSecond) {
   const stepAndKeep = async (count) => {
     await step(count);
     const round = await readRound(page);
-    if (round !== null) moments.push(round);
+    if (round === null) return;
+    // 刀的位置由 tween 移动，tween 跟随实际时间，规则从不读取它
+    const { x, y, ...knife } = round.knife;
+    moments.push({ ...round, knife });
   };
   await playToEnd(page, stepAndKeep, { stepsPerDecision: STEPS_PER_DECISION });
   const result = await readResult(page);
   await page.close();
   return { moments, result };
+}
+
+// 两个时刻里不同的部分，写成 [路径, 标准的值, 另一块屏幕的值]
+function diff(standard, other, path = '') {
+  if (isDeepStrictEqual(standard, other)) return [];
+  if (standard === null || other === null || typeof standard !== 'object') return [[path, standard, other]];
+  return Object.keys({ ...standard, ...other }).flatMap((key) => diff(standard[key], other[key], `${path}.${key}`));
 }
 
 const browser = await chromium.launch();
@@ -45,12 +54,14 @@ try {
     const framesPerSecond = SCREENS[index + 1];
     const differsAt = standard.moments.findIndex((moment, position) => !isDeepStrictEqual(moment, moments[position]));
     const secondsAt = ((Math.max(0, differsAt) + 1) * STEPS_PER_DECISION) / STEPS_PER_SECOND;
+    if (differsAt !== -1) console.log(diff(standard.moments[differsAt], moments[differsAt]));
     assert.equal(differsAt, -1, `at ${framesPerSecond} frames a second the round is another one than at ${SCREENS[0]}, ${secondsAt.toFixed(2)} seconds after its start`);
     assert.deepEqual(result, standard.result, `at ${framesPerSecond} frames a second the round ends as at ${SCREENS[0]}`);
   }
-  const scores = standard.result.players.map(({ score }) => score).join(' and ');
+  const { income, servedWays, lostCount, reason } = standard.result;
+  assert.ok(servedWays.length > 0, 'the compared round serves neighbours');
   console.log(
-    `ok   seed 1 with ${CHECKED_MODE} is the same round at ${SCREENS.toSorted((first, second) => first - second).join(', ')} frames a second: ${standard.moments.length} moments compared, scores ${scores} (${standard.result.reason})`,
+    `ok   seed 1 with ${CHECKED_MODE} is the same round at ${SCREENS.toSorted((first, second) => first - second).join(', ')} frames a second: ${standard.moments.length} moments compared, ${income} coins earned, ${servedWays.length} served, ${lostCount} left in the dark (${reason})`,
   );
   console.log(`\nframe checks passed in ${((performance.now() - startedAt) / 1000).toFixed(1)} seconds`);
 } finally {

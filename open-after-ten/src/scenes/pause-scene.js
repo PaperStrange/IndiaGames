@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { addGround, addText, SIZES } from '../art.js';
-import { addMuteControl, addVolumeKeys, onKeyPress, onTap } from '../controls.js';
+import { addMuteControl, addVolumeKeys, onKeyPress, onPadPress, onTap, PAD_BUTTONS } from '../controls.js';
 import { t } from '../i18n.js';
 import { TUNING } from '../tuning.js';
 
@@ -23,6 +23,9 @@ export class PauseScene extends Phaser.Scene {
 
     onKeyPress(this, 'P', () => this.resumeRound());
     onTap(this, () => this.resumeRound());
+    onPadPress(this, (button) => {
+      if (Object.values(PAD_BUTTONS).includes(button)) this.resumeRound();
+    });
   }
 
   resumeRound() {
