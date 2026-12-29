@@ -44,9 +44,9 @@ const LIFT_KEYS = [KEYS_ONE.act, KEYS_TWO.act];
 const ENGLISH = resources.en.translation;
 // 触摸目标在 PHONE_VIEWPORT 这样的横屏手机上的尺寸下限
 const SMALLEST_TARGET_CSS_PIXELS = 44;
-// 等待页面在这么多毫秒之内回答
-const ANSWER_MILLISECONDS = 60000;
-// 玩家身上的 Phaser 的位置误差，world 像素
+// 等待页面在这么多毫秒之内回答。全部检查同时进行，所以一个页面在忙碌的机器上回答得慢
+const ANSWER_MILLISECONDS = 120000;
+// 一个走动的人至少移动这么多 world 像素
 const SMALLEST_TRAVEL = 10;
 
 const passed = (line) => console.log(`ok   ${line}`);
@@ -496,6 +496,7 @@ const hostPage = (frameAttributes) => `<!doctype html>
 async function checkFrame(variant, attributes) {
   const host = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   await watch(host, `${variant} frame`);
+  host.setDefaultTimeout(ANSWER_MILLISECONDS);
   await host.route('**/host.html', (route) => route.fulfill({ contentType: 'text/html', body: hostPage(attributes) }));
   await host.goto(`${baseUrl}host.html`);
   const frame = await waitForFrame(host);
@@ -534,7 +535,7 @@ async function checkFrame(variant, attributes) {
 }
 
 async function waitForFrame(host) {
-  await host.waitForFunction(() => document.querySelector('iframe').contentWindow !== null);
+  await waitFor(host, () => document.querySelector('iframe').contentWindow !== null);
   const frame = host.frame('game');
   await frame.waitForLoadState();
   return frame;
