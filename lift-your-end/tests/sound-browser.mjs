@@ -44,6 +44,7 @@ async function checkLevels(page) {
 
   const names = await page.evaluate(async () => (await import('/tests/sound-render.js')).soundNames);
   const music = await measureSounds(page, [], { withMusic: true, renderedSeconds: 5 });
+  assert.ok(Number.isFinite(music.loudness), 'the music sounds in the calculated samples');
   const measured = new Map();
   for (const name of names) {
     const players = [];
@@ -105,8 +106,8 @@ async function checkLevels(page) {
 
 const volumeWords = (level) => resources.en.translation.volume.replace('{{level}}', level).replace('{{highest}}', 10);
 
-// 用真实的按键把音量升到最高，在每个画面上降低一级，并量出声音真的变小
-async function checkVolumeKeys(page, stepper, checkAtHighest) {
+// 用真实的按键把音量升到最高，在每个画面上降低一级，并量出声音真的变小。最后音量回到最高
+async function checkVolumeKeys(page, stepper) {
   const { step, waitForScene } = stepper;
   const press = async (sceneKey, code, level) => {
     await page.keyboard.press(code);
@@ -120,7 +121,6 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
   await step(2);
   for (const shown of [7, 8]) assert.equal(await readTextPlace(page, 'title', volumeWords(shown)), null, 'Ctrl and Minus, the zoom of the browser, leave the volume alone');
   for (const level of [9, 10, 10]) await press('title', 'Equal', level);
-  await checkAtHighest();
   const highest = await loudnessNow();
 
   const screens = {
@@ -166,6 +166,7 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
   await press('over', 'Equal', 2);
   assert.equal(await isMuteShown(), false, 'a volume key ends the mute');
   console.log(`ok   the volume text leaves after ${NOTICE_SECONDS} seconds, the lowest level still sounds, and a volume key ends the mute`);
+  for (level = 3; level <= 10; level += 1) await press('over', 'Equal', level);
 }
 
 const server = await createServer({ server: { host: '127.0.0.1', port: 8210 }, logLevel: 'warn' });
@@ -179,7 +180,8 @@ try {
     if (message.text().includes('Note dropped')) throw new Error(`sound: ${message.text()}`);
   });
   const stepper = await openStepped(page, `${server.resolvedUrls.local[0]}?lang=en&seed=1`);
-  await checkVolumeKeys(page, stepper, () => checkLevels(page));
+  await checkVolumeKeys(page, stepper);
+  await checkLevels(page);
   console.log('\nsound checks passed: no page errors, console errors or failed requests along the way');
 } finally {
   await browser.close();

@@ -1,8 +1,8 @@
 // 用真实的键盘、鼠标与触摸事件驱动 build 出来的游戏（先运行 npm run build）。
 // 通过说明：build 能运行，一局能从标题画面开始，由两个人的按键玩到赢与输，再重新开始；每一种打碎都能发生，
 // 暂停、静音、语言、改动的数值、减少动态效果、点按与横屏手机都符合要求。它证明不了游戏好玩。
-// 'the clock of the machine' 用实际时间玩完一局。其他检查由检查自己一步一步推进（page.mjs 的 takeOverTime），
-// 所以它们在慢的机器上得到同样的结果。每一项检查有自己的页面，全部同时进行。
+// realtime 用实际时间玩完一局，在最后进行。其他检查由检查自己一步一步推进（page.mjs 的 takeOverTime），
+// 所以它们在慢的机器上得到同样的结果。每一项检查有自己的页面，它们同时进行。
 // 用法：node tests/browser.mjs [检查的名称 ...]，名称是 CHECKS 的 key，没有写的时候进行全部检查。
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
@@ -44,9 +44,9 @@ const LIFT_KEYS = [KEYS_ONE.act, KEYS_TWO.act];
 const ENGLISH = resources.en.translation;
 // 触摸目标在 PHONE_VIEWPORT 这样的横屏手机上的尺寸下限
 const SMALLEST_TARGET_CSS_PIXELS = 44;
-// 等待页面在这么多毫秒之内回答
-const ANSWER_MILLISECONDS = 60000;
-// 玩家身上的 Phaser 的位置误差，world 像素
+// 等待页面在这么多毫秒之内回答。全部检查同时进行，所以一个页面在忙碌的机器上回答得慢
+const ANSWER_MILLISECONDS = 120000;
+// 一个走动的人至少移动这么多 world 像素
 const SMALLEST_TRAVEL = 10;
 
 const passed = (line) => console.log(`ok   ${line}`);
@@ -496,6 +496,7 @@ const hostPage = (frameAttributes) => `<!doctype html>
 async function checkFrame(variant, attributes) {
   const host = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   await watch(host, `${variant} frame`);
+  host.setDefaultTimeout(ANSWER_MILLISECONDS);
   await host.route('**/host.html', (route) => route.fulfill({ contentType: 'text/html', body: hostPage(attributes) }));
   await host.goto(`${baseUrl}host.html`);
   const frame = await waitForFrame(host);
@@ -534,7 +535,7 @@ async function checkFrame(variant, attributes) {
 }
 
 async function waitForFrame(host) {
-  await host.waitForFunction(() => document.querySelector('iframe').contentWindow !== null);
+  await waitFor(host, () => document.querySelector('iframe').contentWindow !== null);
   const frame = host.frame('game');
   await frame.waitForLoadState();
   return frame;
@@ -686,7 +687,9 @@ const CHECKS = {
 const chosen = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(CHECKS);
 
 try {
-  await Promise.all(chosen.map((name) => CHECKS[name]()));
+  // 用实际时间的一局在别的检查之后进行，别的页面不占用它的时间
+  await Promise.all(chosen.filter((name) => name !== 'realtime').map((name) => CHECKS[name]()));
+  if (chosen.includes('realtime')) await CHECKS.realtime();
   console.log(`\nbrowser checks passed in ${((performance.now() - startedAt) / 1000).toFixed(1)} seconds: no page errors, console errors or failed requests along the way`);
 } finally {
   await browser.close();
