@@ -827,13 +827,19 @@ async function checkPhone(browser, lang, mode) {
       return { shows: !hint.hidden && hint.getBoundingClientRect().height > 0, words: hint.textContent, cssPixels: parseFloat(getComputedStyle(hint).fontSize) };
     });
   assert.equal((await readHint()).shows, false, `${label}: a phone held sideways sees no hint`);
-  await page.setViewportSize({ width: PHONE_VIEWPORT.height, height: PHONE_VIEWPORT.width });
+  // 浏览器按自己的时间送出 resize 事件，与游戏前进了多少步无关，所以等到 canvas 占满新的 viewport
+  const turnPhone = async (viewport) => {
+    await page.setViewportSize(viewport);
+    const canvasWidth = Math.floor(Math.min(viewport.width, (viewport.height * WORLD.width) / WORLD.height));
+    await waitUntil(page, (width) => Math.abs(window.game.canvas.getBoundingClientRect().width - width) <= 1, canvasWidth);
+  };
+  await turnPhone({ width: PHONE_VIEWPORT.height, height: PHONE_VIEWPORT.width });
   await step();
   await waitForScene('pause');
   const hint = await readHint();
   assert.deepEqual({ shows: hint.shows, words: hint.words }, { shows: true, words: texts.turnHint }, `${label}: an upright phone asks for a turn`);
   assert.ok(hint.cssPixels >= FLOORS.textCssPixels, `${label}: the hint has ${hint.cssPixels} CSS px`);
-  await page.setViewportSize(PHONE_VIEWPORT);
+  await turnPhone(PHONE_VIEWPORT);
   await step();
   await waitForScene('play');
   assert.equal((await readHint()).shows, false, `${label}: the hint is gone after the turn`);
