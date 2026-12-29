@@ -3,7 +3,7 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 
 # Now
 
-Practice 6, written by an agent, the lead, at 02:08 UTC on 29 December, hour 2:08.
+Practice 6, written by an agent, the lead, at 02:20 UTC on 29 December, hour 2:20.
 
 1. The commit that the pair would play now: `20e8cdc8`, the first playable, drawn with plain shapes.
 2. The last commit that passed the full check: `20e8cdc8`, at 01:58 UTC, hour 1:58, in 3 minutes and 14 seconds.
@@ -16,15 +16,15 @@ Practice 6, written by an agent, the lead, at 02:08 UTC on 29 December, hour 2:0
    - Hour 2:16, gate 4, from the report of an agent that played (automated demo QA): "Played. Worth it: yes"
 5. The game: id `out-you-go`, folder `out-you-go/`, local branch `out-you-go`, remote branch `checkpoint/practice-run-out-you-go-2026-12-29`. Every push names it: `git push origin HEAD:checkpoint/practice-run-out-you-go-2026-12-29`. The pitch ranked next: 2, That's My Cat!, id `thats-my-cat`, its branch would be `checkpoint/practice-run-thats-my-cat-2026-12-29`; no branch exists. Its text stands in `docs/ggj-2027/practice-6-2026-12-29/kickoff/pitches.md`. The pitch step also stands on `checkpoint/kickoff-what-home-means-to-you-2026-12-29`.
 6. Next sign by 02:52 UTC on 29 December, hour 2:52.
-   - `playtester`, launched at 02:20 UTC, clock limit until 02:42 UTC, hour 2:42: the first cold play, on `.scratch/cold-1/index.html`, the session build of `20e8cdc8`. It writes `reports/cold-play-1.md` in the records folder of the lead's checkout, and the lead pushes it.
-   - `independent-reviewer`, launched at 02:20 UTC, clock limit until 02:42 UTC, hour 2:42: the difference `200f1e37` to `20e8cdc8`. It writes `reports/review-1.md` in the same way.
-   - A message to the lead, named "Practice 6: end of the wait for the look", comes at 02:36 UTC, hour 2:36.
+   - `playtester` `a8f816d2da0a260d5`, launched at 02:18 UTC, clock limit until 02:42 UTC, hour 2:42: the first cold play, on `.scratch/cold-1/index.html`, the session build of `20e8cdc8`. It writes `reports/cold-play-1.md` in the records folder of the lead's checkout, and the lead pushes it.
+   - `independent-reviewer` `a449c59f2091ad7e6`, launched at 02:18 UTC, clock limit until 02:42 UTC, hour 2:42: the difference `200f1e37` to `20e8cdc8`. It writes `reports/review-1.md` in the same way.
+   - A message to the lead, named "Practice 6: end of the wait for the look", `trig_01MgS6un7hFKUJe618yPeys4`, comes at 02:36 UTC, hour 2:36.
    - Reported, and may be resumed: `playtester` `a4a12b6eb6b93b1f6` (`reports/gate-4-round-1.md`, hour 2:05), `gameplay-engineer` `a928a9de30cb39df6` (first playable, hour 1:55), `game-designer` `a1238faa97b4914ee` (`DESIGN.md`, hour 1:12), `art-director` `a7ab108ecb3cec539` (three looks, hour 0:59), `producer` `a5f711e9ffa1e0aa8` (`WAVES.md`, hour 0:54), the designer of the pitches `abb7ae3fa36a39e6b`, the game masters of the checks `a5950a75b05c35ccd` (1), `a0abb1306043df776` (2), `a03d115f1f4b563fe` (3).
    - The three looks stand in `docs/ggj-2027/practice-6-2026-12-29/looks/`: 1 Torn Sampler, 2 Light Gets Out, 3 Redrawn Plan, in the art director's order. Its `README.md` holds the two sentences and the captures of each. They go to the owner's side after a yes at gate 4.
    - Usage at 02:16 UTC: `five_hour` 56%, reset at 04:40 UTC, hour 4:40; `seven_day` 39%; `usageScopes` 28%. Context 163,468 of a threshold of 367,000. One automatic summary so far, at 02:05 UTC, hour 2:05; `after_boundary` is `7c9484e4-83cb-43aa-a908-731974a2bb10`.
 7. Awaited from the owner's side: the look and the one strength, asked at 02:20 UTC, hour 2:20. Without an answer by 02:35 UTC, hour 2:35, Torn Sampler (1) is taken and the strength stays open. The owner's side names no weekly stop. The project lead's value for this run is 70% on a weekly figure.
 8. No check runs. Gate 4 is due at hour 6:00. The pair would play the copy of field 3.
-9. The next three steps. Findings go into `docs/ggj-2027/practice-6-2026-12-29/FINDINGS.md`, next number F-7; the clock into `DAY.md` beside it. `.scratch/practice-6/save-records.sh "<message>"` commits the note and the records folder, merges the remote branch and pushes.
+9. The next three steps. Findings go into `docs/ggj-2027/practice-6-2026-12-29/FINDINGS.md`, next number F-8; the clock into `DAY.md` beside it. `.scratch/practice-6/save-records.sh "<message>"` commits the note and the records folder, merges the remote branch and pushes.
    - `/jam-kickoff`, step 4, "After a yes": the look goes into field 4, then `art-director` `a7ab108ecb3cec539` writes the look direction in `DESIGN.md`. The next question to the owner's side is the choice among the three ways to carry the theme (`DESIGN.md`), before hour 8:00.
    - The two reports are pushed when they arrive, and each finding is tried on the build: the first cold play (`/playtest`, step 3, report `reports/cold-play-1.md`) and the first review (`independent-reviewer`, difference `200f1e3` to `20e8cdc8`, report `reports/review-1.md`). After a no: That's My Cat!, by "After a no" in step 4.
    - `/jam-wave out-you-go` with the repairs of both reports and the open drawn parts first. The engineer names them: both faces stopping with a ring, the star at "Same!", the puff on a protected rival, the flat figure and the shaking wall, footprints and stumble, the blue face, the closing ring, the drawn key, the bending fire, the quiet in the snow. Open for the owner's side in time: the one strength and one of three ways to carry the theme (`DESIGN.md`), before the rest at hour 8:00.
