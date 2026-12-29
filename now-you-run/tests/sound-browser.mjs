@@ -52,7 +52,7 @@ async function checkLevels(page) {
       const players = [];
       for (const player of [0, 1]) {
         const sounds = [{ name, details: { player, animal } }];
-        // 带噪声或变化的声音取九次计算中间的那一次，其余的声音每次都相同
+        // 带噪声或变化的声音取很多次计算中间的那一次，其余的声音每次都相同
         players.push(await (NOISY_SOUNDS.includes(name) ? measureTypical(page, sounds) : measureSounds(page, sounds)));
       }
       measured.set(labelOf(name, animal), players);
@@ -155,6 +155,35 @@ async function checkRealPresses(page, stepper) {
   console.log('ok   every sound plays twice at the same moment in the running AudioContext without an error');
 }
 
+// 声音设备的时钟不等 JavaScript，所以一次触发的途中时间会继续走。这里在一帧里触发很多次 pounce，每一次之间停顿一点，
+// 每几次之后让页面停顿更久，音乐因此要补上停顿里的音。任何错误由 watch 报告
+const STRESS_FRAMES = 40;
+const STRESS_POUNCES = 5;
+const STRESS_REST_MILLISECONDS = 160;
+const STRESS_STALL_MILLISECONDS = 1200;
+async function checkCrowdedFrames(page) {
+  await page.evaluate(
+    async ({ frameCount, pounceCount, restMilliseconds, stallMilliseconds, kinds }) => {
+      const { playSound } = await import('/src/sounds.js');
+      const stall = (milliseconds) => {
+        const end = performance.now() + milliseconds;
+        while (performance.now() < end);
+      };
+      for (let frame = 0; frame < frameCount; frame += 1) {
+        for (let press = 0; press < pounceCount; press += 1) {
+          for (const player of [0, 1]) playSound('pounce', { player, animal: kinds[(frame + press) % kinds.length] });
+          stall(press % 3);
+        }
+        if (frame % 8 === 7) stall(stallMilliseconds);
+        await new Promise((resolve) => setTimeout(resolve, restMilliseconds));
+      }
+    },
+    { frameCount: STRESS_FRAMES, pounceCount: STRESS_POUNCES, restMilliseconds: STRESS_REST_MILLISECONDS, stallMilliseconds: STRESS_STALL_MILLISECONDS, kinds: ANIMALS },
+  );
+  await page.waitForTimeout(500);
+  console.log(`ok   ${STRESS_FRAMES} crowded frames with ${2 * STRESS_POUNCES} pounces each, and stalls of ${STRESS_STALL_MILLISECONDS / 1000} s with the music, without an error`);
+}
+
 const volumeWords = (level) => resources.en.translation.volume.replace('{{level}}', level).replace('{{highest}}', 10);
 
 // 用真实的按键把音量升到最高，在每个画面上降低一级，并量出声音真的变小
@@ -239,6 +268,7 @@ try {
   };
   const real = await open('real presses');
   await checkRealPresses(real.page, real.stepper);
+  await checkCrowdedFrames(real.page);
   await real.page.close();
   const levels = await open('sound');
   await checkVolumeKeys(levels.page, levels.stepper, () => checkLevels(levels.page));

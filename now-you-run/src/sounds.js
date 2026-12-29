@@ -25,8 +25,8 @@ const MUSIC = {
 //   knockNote      大象的低沉一击
 //   thump          抓到时的鼓声
 export const PLAYER_VOICES = [
-  { oscillator: 'square', volume: -7, semitones: -24, clawSemitones: -12, clawVolume: -13, tickHertz: 1400,knockNote: 'E2', thump: 'C2' },
-  { oscillator: 'triangle', volume: -4, semitones: 0, clawSemitones: 0, clawVolume: -13, tickHertz: 2300,knockNote: 'C#3', thump: 'C3' },
+  { oscillator: 'square', volume: -7, semitones: -24, clawSemitones: -12, clawVolume: -13, tickHertz: 1250, knockNote: 'E2', thump: 'C2' },
+  { oscillator: 'triangle', volume: -4, semitones: 0, clawSemitones: 0, clawVolume: -13, tickHertz: 2600, knockNote: 'C#3', thump: 'C3' },
 ];
 
 // 爪子 click 的泛音只有第 1、4、9 个
@@ -152,9 +152,12 @@ const lastNoiseStartSeconds = new WeakMap();
 
 function triggerNoise(noiseSynth, duration, time, velocity) {
   const earliestSeconds = (lastNoiseStartSeconds.get(noiseSynth) ?? -Infinity) + NOISE_START_GAP_SECONDS;
-  const startSeconds = Math.max(time, earliestSeconds);
+  // 页面停顿的时候 time 可能已经过去，Tone.js 会把过去的时间改成此刻，所以这里也用此刻计算
+  const startSeconds = Math.max(time, earliestSeconds, Tone.immediate());
   noiseSynth.triggerAttackRelease(duration, startSeconds, velocity);
-  lastNoiseStartSeconds.set(noiseSynth, startSeconds);
+  // 声音设备的时钟不等 JavaScript：触发的途中它可能走过 startSeconds，真正的开始就更晚。
+  // 触发之后再读一次，记下的时间总不早于真正的开始
+  lastNoiseStartSeconds.set(noiseSynth, Math.max(startSeconds, Tone.immediate()));
 }
 
 // 把音名移到这个玩家的音区
@@ -237,9 +240,11 @@ export const SOUNDS = {
 export function startMusic({ bass, lead, hat }) {
   const transport = Tone.getTransport();
   transport.bpm.value = MUSIC.bpm;
-  new Tone.Sequence((time, note) => bass.triggerAttackRelease(note, '16n', time), MUSIC.bass, '8n').start(0);
-  new Tone.Sequence((time, note) => lead.triggerAttackRelease(note, '16n', time), MUSIC.lead, '8n').start(0);
-  new Tone.Sequence((time) => hat.triggerAttackRelease('32n', time), MUSIC.hat, '8n').start(0);
+  // 页面停顿之后，Sequence 一次补上停顿里的全部音，它们会在同一时刻开始，Tone.js 因此抛出错误。所以跳过时间已经过去的音
+  const isPast = (time) => time < Tone.immediate();
+  new Tone.Sequence((time, note) => isPast(time) || bass.triggerAttackRelease(note, '16n', time), MUSIC.bass, '8n').start(0);
+  new Tone.Sequence((time, note) => isPast(time) || lead.triggerAttackRelease(note, '16n', time), MUSIC.lead, '8n').start(0);
+  new Tone.Sequence((time) => isPast(time) || hat.triggerAttackRelease('32n', time), MUSIC.hat, '8n').start(0);
   transport.start();
 }
 

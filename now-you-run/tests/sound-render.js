@@ -93,7 +93,7 @@ export const measureSounds = async (sounds, { withMusic = false, renderedSeconds
   );
 
 // 噪声与 pounce 的变化每一次都不同。把同样的声音计算 RENDERING_COUNT 次，返回响度在中间的那一次，hertz 取中间值，lengthSeconds 取最长的
-const RENDERING_COUNT = 9;
+const RENDERING_COUNT = 15;
 export async function measureTypical(sounds) {
   const measured = [];
   for (let count = 0; count < RENDERING_COUNT; count += 1) measured.push(await measureSounds(sounds));
