@@ -106,6 +106,8 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 | 06:35, after row 6 | 6:35 | 19% | 52% | 40% | | |
 | 06:56, before row 8 | 6:56 | 20% | 52% | 40% | 356,177 at 07:12 | no such field |
 | 07:44, the good night | 7:44 | 23% | 53% | 40% | 134,633 | `cf94608d-41be-4d9c-be73-c6990978b60c` |
+| 07:58, before night item 2 | 7:58 | 24% | 53% | 40% | | |
+| 08:18, before night item 3 | 8:18 | 26% | 53% | 40% | | |
 
 ## Night lists
 
