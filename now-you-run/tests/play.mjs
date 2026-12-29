@@ -138,10 +138,6 @@ const LONGEST_ACT_WAIT_SECONDS = Math.ceil(Math.max(OPENING_SECONDS, ACT_COOLDOW
 export const stepUntilAllCanAct = ({ stepUntil }) =>
   stepUntil('every player can act', LONGEST_ACT_WAIT_SECONDS, () => window.describeRound().players.every(({ canAct }) => canAct));
 
-// 一步一步前进，直到玩家 playerIndex 的动作键有作用
-export const stepUntilCanAct = ({ stepUntil }, playerIndex) =>
-  stepUntil(`player ${playerIndex + 1} can act`, LONGEST_ACT_WAIT_SECONDS, (index) => window.describeRound().players[index].canAct, playerIndex);
-
 // 一步一步前进，直到这一局的结算画面出现，没有人操作。label 是错误信息里这一局的名称
 export const stepToResult = ({ stepUntil }, label = 'a round without input') =>
   stepUntil(`${label}: the result screen shows`, LONGEST_ROUND_SECONDS, () => window.game.scene.isActive('over'));
@@ -154,13 +150,13 @@ export function directionKeys(keys, { x, y }) {
   return codes;
 }
 
-// mode 的一局正在进行：每个玩家由自己的 bot 操作，直到这一局结束。返回每个玩家按动作键的次数
-export async function playToEnd(page, step, { mode = CHECKED_MODE, stepsPerDecision = STEPS_PER_DECISION } = {}) {
+// mode 的一局正在进行：每个玩家由自己的 bot 操作，直到这一局结束，或者经过 seconds 秒的游戏时间。返回每个玩家按动作键的次数
+export async function playToEnd(page, step, { mode = CHECKED_MODE, stepsPerDecision = STEPS_PER_DECISION, seconds = Infinity } = {}) {
   const hold = createKeyHolder(page);
   const playerKeys = PLAYER_KEYS[mode];
   const acts = playerKeys.map(() => 0);
   let roundSteps = 0;
-  while (!(await isSceneActive(page, 'over'))) {
+  while (roundSteps < seconds * 60 && !(await isSceneActive(page, 'over'))) {
     assert.ok(roundSteps <= LONGEST_ROUND_SECONDS * 60, `the result screen shows within ${LONGEST_ROUND_SECONDS} seconds of the game`);
     const round = await readRound(page);
     const wanted = new Set();
