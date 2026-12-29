@@ -100,7 +100,7 @@ function findProblems({ width, height, items, touchAreas }) {
   }
   for (const [index, { name, kind, group, corners }] of items.entries()) {
     const past = Math.max(...corners.flatMap(({ x, y }) => [-x, -y, x - width, y - height]));
-    if (past >= SMALLEST_OVERLAP_PIXELS) add([name, 'the edge'], past, `"${name}" reaches ${Math.ceil(past)} px past the edge of the screen`);
+    if (past >= SMALLEST_OVERLAP_PIXELS) add([name, 'the edge'], past, `"${name}" at ${Math.round(corners[0].x)}, ${Math.round(corners[0].y)} reaches ${Math.ceil(past)} px past the edge of the screen`);
     for (const other of items.slice(index + 1)) {
       if (kind === 'figure' && other.kind === 'figure') continue;
       if (group !== null && group === other.group) continue;
