@@ -16,8 +16,9 @@ function urgency(neighbour, { light }) {
   return thanksSeconds > 0 ? thanksSeconds : 100 + neighbour.lightSecondsLeft;
 }
 
-// 接下来要服务的 place。没有人等着的时候去架子前面切招牌上的果子，架子满了就留在原来的地方
+// 接下来要服务的 place。第一个人来之前留在原来的地方；之后没有人等着的时候去架子前面切招牌上的果子，架子满了就留在原来的地方
 function chooseTarget(round, rules, isAvoidingMoths) {
+  if (round.arrivedCount === 0) return round.place;
   const waiting = round.seats.flatMap((neighbour, seat) => {
     if (neighbour === null || (isAvoidingMoths && neighbour.way === 'wild')) return [];
     return [{ seat, urgency: urgency(neighbour, rules) }];
