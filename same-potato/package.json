@@ -1,6 +1,6 @@
 {
   "name": "same-potato",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,6 +13,7 @@
     "check": "npm test && npm run build && npm run build:session && npm run test:browser",
     "check:quick": "npm test && npm run build && node tests/quick.mjs",
     "check:look": "npm run build && node tests/look-browser.mjs",
+    "balance": "node tests/balance.mjs",
     "read:session": "node tests/read-session-log.mjs"
   },
   "dependencies": {

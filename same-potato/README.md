@@ -9,13 +9,13 @@ Phaser runs the scenes, the input, the particles and the scaling, Tone.js makes 
 - There is one potato, and its price is written on it. The price starts at 10, grows by 32 percent each second and jumps by 8 percent with each sale.
 - A press of either player moves the potato to the other hand. The taker pays the price that is written on it, and whoever pressed gives up a tenth of that price to the neighbour: a seller receives a tenth less, a buyer who grabs pays a tenth more. Coins move between the two purses and never appear or disappear. For one second the amount stands beside both purses, with a minus for the payer and a plus for the receiver.
 - The potato flies for 0.35 seconds. A press in the first 0.7 seconds of a round, during the flight, or between two potatoes, changes nothing in the round and gets a small answer: the hand moves, a mark shows on it, and a short sound plays.
-- Each potato has a hidden limit between 20 and 1,000, drawn evenly on a logarithmic scale. When the price passes it, the potato bursts in the hand that holds it. A potato that passes its limit in flight bursts when it reaches its buyer. Nothing on the screen or in the sound depends on the limit before the burst.
+- Each potato has a hidden limit between 20 and 200, drawn evenly on a logarithmic scale. When the price passes it, the potato bursts in the hand that holds it. A potato that passes its limit in flight bursts when it reaches its buyer. Nothing on the screen or in the sound depends on the limit before the burst.
 - A burst moves no coin, because its holder paid when the potato arrived. A crossed coin beside the burst potato shows what this holder paid for it, and 0 for a potato that appeared in that hand.
 - After 1.5 seconds a new potato appears in the loser's hand, free of charge. The round clock runs on.
 - The round lasts 75 seconds. The bell bursts the last potato, and the richer player wins; equal purses are a tie. A buyer who cannot pay the written price pays every coin that is left, and a player without coins ends the round at once.
 - The first holder and every limit come from Phaser's seeded random source, so `?seed=7` repeats a round for the same presses at the same moments.
 
-Every number stands in `src/tuning.js`.
+Every number stands in `src/tuning.js`. This version is called "Small Potatoes": [`BALANCE.md`](BALANCE.md) compares its best plan with that of version 0.1.0.
 
 ## Commands
 
@@ -29,6 +29,7 @@ npm run test:browser   # plays both builds in Chromium with real key, mouse and 
 npm run check          # unit tests, both builds and the browser suites, in that order
 npm run check:quick    # unit tests, build and one round by two bots in stepped time
 npm run check:look -- <look ids>   # build, then measures each named look on every screen
+npm run balance        # the tables of BALANCE.md: plans against each other, 600 rounds a cell
 npm run read:session -- <session-*.json>   # prints the measures of a saved session
 ```
 

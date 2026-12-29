@@ -13,7 +13,7 @@ export const TUNING = {
     saleJump: 0.08,
     // 看不见的上限在这两个价格之间，按对数均匀分布
     lowestLimit: 20,
-    highestLimit: 1000,
+    highestLimit: 200,
     // 按键的玩家让给对方的部分，占价格的比例
     feeShare: 0.1,
     flightSeconds: 0.35,

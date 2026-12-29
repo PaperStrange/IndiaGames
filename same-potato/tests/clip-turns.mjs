@@ -10,8 +10,8 @@ const LAST_SECONDS = 5;
 const REACTION_MILLISECONDS = { shortest: 250, longest: 450 };
 // 每个玩家想价格的范围：玩家 1 留得久一点，玩家 2 买得贵一点
 const PRICE_HABITS = [
-  { grabBelow: { shortest: 70, longest: 100 }, sellFrom: { shortest: 210, longest: 280 } },
-  { grabBelow: { shortest: 80, longest: 140 }, sellFrom: { shortest: 170, longest: 260 } },
+  { grabBelow: { shortest: 30, longest: 50 }, sellFrom: { shortest: 60, longest: 100 } },
+  { grabBelow: { shortest: 40, longest: 60 }, sellFrom: { shortest: 55, longest: 90 } },
 ];
 // 买一次付写着的价格与让给对方的部分
 const COST_SHARE = 1 + TUNING.potato.feeShare;

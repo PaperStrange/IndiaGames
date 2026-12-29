@@ -14,7 +14,7 @@ const LAST_SECONDS = 5;
 
 // 低于 grabBelow 的 potato 从对方手里买来，自己手里的涨到 sellFrom 就卖掉。
 // 看到 potato 之后过 reactionSeconds 才按键；付完会没有 coin 的时候不买
-const createTrader = ({ grabBelow, sellFrom, reactionSeconds }) => (table, index) => {
+export const createTrader = ({ grabBelow, sellFrom, reactionSeconds }) => (table, index) => {
   const { canTrade, secondsLeft, potato, players } = table;
   if (!canTrade || potato.heldSeconds < reactionSeconds) return REST;
   const isLast = secondsLeft <= LAST_SECONDS;
@@ -24,15 +24,15 @@ const createTrader = ({ grabBelow, sellFrom, reactionSeconds }) => (table, index
 };
 
 // 有计划的玩家：便宜的时候买，留到价格明显上涨之后卖
-export const tradeByPlan = createTrader({ grabBelow: 90, sellFrom: 250, reactionSeconds: 0.4 });
+export const tradeByPlan = createTrader({ grabBelow: 40, sellFrom: 60, reactionSeconds: 0.4 });
 
 // 大胆的玩家：贵的也买，留到更高的价格
-export const tradeBoldly = createTrader({ grabBelow: 170, sellFrom: 320, reactionSeconds: 0.55 });
+export const tradeBoldly = createTrader({ grabBelow: 60, sellFrom: 90, reactionSeconds: 0.55 });
 
-// 花光 coin 的玩家：便宜的时候交给对方，变贵之后买回来，一直留到它爆开。检查用它看一个玩家没有 coin 之后的样子
-const DEAR_PRICE = 200;
-export function buyWhenDear({ canTrade, potato }, index) {
-  if (!canTrade) return REST;
-  const isHolder = potato.holder === index;
-  return isHolder === potato.price < DEAR_PRICE ? PRESS : REST;
+// 花光 coin 的玩家：只要按键有作用就按，每一次都让给对方一部分；拿到贵的 potato 之后一直留到它爆开。
+// 检查用它看一个玩家没有 coin 之后的样子
+const DEAR_PRICE = 120;
+export function tradeWithoutRest({ canTrade, potato }, index) {
+  const keeps = potato.holder === index && potato.price >= DEAR_PRICE;
+  return canTrade && !keeps ? PRESS : REST;
 }

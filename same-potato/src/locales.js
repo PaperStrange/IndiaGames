@@ -9,6 +9,7 @@ export const resources = {
   en: {
     translation: {
       title: 'SAME POTATO',
+      roundName: 'Small Potatoes',
       tagline: 'Resell the same potato for more. It bursts on somebody who already paid.',
       startDuo: 'Both players press to start',
       seatPress: 'Press {{key}} or tap here',
@@ -36,6 +37,7 @@ export const resources = {
   ja: {
     translation: {
       title: 'SAME POTATO',
+      roundName: '小さなポテト',
       tagline: '同じポテトをどんどん高く売り合おう。破裂するのは、もう払った人の手の中。',
       startDuo: '2人とも押すとスタート',
       seatPress: '{{key}} かここをタップ',
@@ -63,6 +65,7 @@ export const resources = {
   'zh-Hans': {
     translation: {
       title: 'SAME POTATO',
+      roundName: '小土豆',
       tagline: '同一个土豆互相转卖，越卖越贵，直到在某人手里爆开，而这个人已经付了钱。',
       startDuo: '两个人都按下就开始',
       seatPress: '{{key}}或点击这里',

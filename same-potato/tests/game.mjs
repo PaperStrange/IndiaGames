@@ -1,6 +1,6 @@
 // 全部浏览器检查通过这个文件认识游戏：每个玩家的键、动作的名称、texture、一局的样子、代替玩家操作的 bot。
 // 其他检查只使用这里的名称。
-import { buyWhenDear, tradeBoldly, tradeByPlan } from '../src/bots.js';
+import { tradeBoldly, tradeByPlan, tradeWithoutRest } from '../src/bots.js';
 import { TUNING } from '../src/tuning.js';
 
 // 每个 mode 里每个玩家的键（KeyboardEvent.code），按玩家编号排列。act 是动作键，在这个游戏里让 potato 换手
@@ -31,8 +31,8 @@ export const ACT_KEY_NAMES = ['keySpace', 'keyEnter'];
 // 代替每个玩家操作的 bot，按玩家编号排列。每个 bot 是 (round, index) => { act }，说明见 src/bots.js。
 // LOSING_BOTS 让玩家 1 花光 coin：用 LOSING_SEED 玩的一局因此提前结束。tuning.js 的数值改变之后，可能需要另一个 seed
 export const BOTS = [tradeByPlan, tradeBoldly];
-export const LOSING_BOTS = [buyWhenDear, tradeBoldly];
-export const LOSING_SEED = 12;
+export const LOSING_BOTS = [tradeWithoutRest, tradeBoldly];
+export const LOSING_SEED = 2;
 
 // src/sounds.js 里 SOUNDS 的名称。LOUD_SOUNDS 必须明显比音乐大；PLAYER_SOUNDS 属于一个玩家，两个玩家的声音高低不同
 export const LOUD_SOUNDS = ['burst', 'bell', 'broke'];
