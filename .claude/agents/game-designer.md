@@ -63,4 +63,4 @@ Recommend one and give the reason. The owner picks.
 - Cite a web page only after reading the whole page.
 - You can reason about fun and you cannot feel it. Write "I expect", name the one thing the owner should check with their own hands, and label your own play as agent play.
 - Rules, art, audio and text files belong to their owners. Pass requests for them to the lead.
-- Intermediate files go under `.scratch/`. You write each script with the editing tool; `AGENTS.md` forbids heredocs. Each run writes its output into a file in the folder for models, and you read that file.
+- Intermediate files go under `.scratch/`. You write each script with the editing tool; `AGENTS.md` forbids heredocs. Each run writes its output into a file in the folder for models, and you read that file. When a number that a script measured enters `DESIGN.md`, the script goes into `models/` of the game's folder in the same commit, and `DESIGN.md` names it beside the number.

@@ -20,13 +20,27 @@ On a jam day or a rehearsal the lead writes the section "Now" at the top of `CHE
 5. the game id, the folder, the local and the remote branch of the game, and the same for the pitch ranked next. The remote branch can carry another name than the game, and every push of the day names it in full;
 6. what runs now: each agent with its id, its files, the end of its clock limit and the full name of the branch to which it pushes each commit, and each message to yourself with its id and its minute; each agent that has reported and may be resumed, with its id, such as the designer of the pitches and the engineer of the build; and the last usage reading and the value of `after_boundary`, each with its minute;
 7. what may start while an answer is awaited;
-8. what happens when the check that runs now fails, and what happens when an agent of field 6 is gone with its machine: which work starts again, until which minute a new start still makes sense, and what the pair plays without it;
+8. what happens when the check that runs now fails, and, for each agent that runs in field 6, by its id, what happens when it is gone with its machine: which work starts again, until which minute a new start still makes sense, and what the pair plays without it;
 9. the next three steps. Each one names its routine and step, or its row of the plan ("`/playtest`, step 5" or "row 6:20"), the commit on which it begins, its commands, the minute from which each of its waits counts, and who does the parts that people do on another day. A tool that a step needs stands in a commit: a script of `scripts/`, such as `scripts/open-table-files.mjs`, or one that you have committed with the records of the day. Beside the steps stand the file and the next number for the findings of the day;
 10. the files outside git, each with the command that makes it again or the place of its second copy, the files that a step of field 9 names among them.
 
 Before you push the note, read the first step of field 9 as somebody who has this file and the repository and nothing else, and write in what such a reader would have to ask. On 27 December 2026 the fresh readers of a practice day checked 22 places at which earlier leads had been left without an answer. At the second and the third reading none was open and 10 and 9 were not yet due, and the next steps still left 14 and 13 things to guess.
 
-After an automatic summary you read this note, the rows of the plan that are left and the routine of the present row again. You compare the head of the branch on the remote with fields 1, 2 and 9, tell the owner in one line about the pause, and go on in the same chat with the first of the next steps. A summary can pass without a sign, and a new value of `after_boundary` shows it ("One lead, one chat" in `docs/ggj-2027/SWARM.md`). A session that takes over does the same. When the project's lead has opened it, it tells that lead with `send_message` to `@parent` that it has read the note, ahead of its first step. At the end of the day the steps below make a dated section from it.
+Three commands check fields 8, 9 and 10 before each push, in the folder of the note:
+
+```sh
+grep -o '\.scratch/[^` ,;]*' CHECKPOINT.md | sort -u
+grep -oE '^\| F-[0-9]+' <file of the findings> | sort -t- -k2 -n | tail -n 1
+grep -n '<id of an agent that runs>' CHECKPOINT.md
+```
+
+- The first one lists every place outside git that the note names. Each of them stands in field 10, with the command that makes it again or the place of its second copy, and a script that a step of field 9 runs stands in a commit.
+- The second one prints the last number that the findings hold. Field 9 names the number after it.
+- The third one, run for each agent that runs, prints a line of field 8 beside the one of field 6.
+
+On 29 December 2026 a session took over from a note of hour 2:49 and had to guess at four places. Run on that note, the three commands show three of them: a script that no commit held, a number of the findings that was taken, and a running agent without a line in field 8.
+
+After an automatic summary you read the messages that stand behind the text of the summary, this note, the rows of the plan that are left and the routine of the present row again. An open point of the summary counts as open once these messages and the note say so too, because the text of a summary can describe an earlier state. You compare the head of the branch on the remote with fields 1, 2 and 9, tell the owner in one line about the pause, and go on in the same chat with the first of the next steps. A summary can pass without a sign, and a new value of `after_boundary` shows it ("One lead, one chat" in `docs/ggj-2027/SWARM.md`). A session that takes over does the same. When the project's lead has opened it, it tells that lead with `send_message` to `@parent` that it has read the note, ahead of its first step. At the end of the day the steps below make a dated section from it.
 
 ## The restart record
 
