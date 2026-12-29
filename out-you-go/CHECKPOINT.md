@@ -3,7 +3,7 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 
 # Now
 
-Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ442hx5hJr3h91f`), at 07:59 UTC on 29 December, hour 7:59.
+Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ442hx5hJr3h91f`), at 08:00 UTC on 29 December, hour 8:00.
 
 1. The commit that the pair would play now: `9fa79a21`, the whole wave 1 and night item 1, in the look Torn Sampler. Version 0.1.0 on the title.
 2. The last commit that passed the full check: `9fa79a21`, whose game files passed on `b4ac19d8` at 07:58 UTC, hour 7:58, in 4 minutes.
@@ -19,6 +19,7 @@ Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ44
    - Hour 6:57, when the game explains that the longer hold wins: "No answer from me: go on by your own rule." By the rule in the question version 1 is built in the night: the sign also comes the first time both faces are red.
    - Hour 7:01, a question on the two cuts: "Which list holds each of the two: Must, Should, Could or cut first?" Answered at hour 7:02: the extras stand in Could, three of them also at the head of "Cut first"; the shorter night stands in none of the four lists.
    - Hour 7:05, the two cuts: "Cut A, the extras: Cut it. Cut B, the shorter night: No answer from me: go on by your own rule." By the rule in the question both cuts are made.
+   - Hour 8:00: "Good night. I am back at hour 16:00, 16:00 UTC on 29 December."
    - Hour 4:05 "Are you there?" and hour 4:30 "How is it going?": neither reached a lead. The second one was answered at hour 5:04 with the first message of the new lead, which asks for no answer and names hour 7:30 as the next moment.
 5. The game: id `out-you-go`, folder `out-you-go/`, local branch `out-you-go`, remote branch `checkpoint/practice-run-out-you-go-2026-12-29`. Every push names it: `git push origin HEAD:checkpoint/practice-run-out-you-go-2026-12-29`. The pitch ranked next: 2, That's My Cat!, id `thats-my-cat`, its branch would be `checkpoint/practice-run-thats-my-cat-2026-12-29`; no branch exists. Its text stands in `docs/ggj-2027/practice-6-2026-12-29/kickoff/pitches.md`. The pitch step also stands on `checkpoint/kickoff-what-home-means-to-you-2026-12-29`.
 6. Next sign by 08:40 UTC on 29 December, hour 8:40.
