@@ -1,0 +1,10 @@
+[keep=2]
+timed5 v timed5: 47.3 to 46.3, draw 6.5; throws 21.4, warm 30.5 / 31.0, lead changed late 83 of 400
+[keep=2 clock=2.2]
+timed5 v timed5: 16.5 to 78.8, draw 4.8; throws 19.9, warm 24.1 / 36.3, lead changed late 59 of 400
+[keep=2 clock=0.6]
+timed5 v timed5: 10.3 to 86.8, draw 3.0; throws 20.4, warm 23.8 / 38.0, lead changed late 31 of 400
+[keep=1 clock=2.2]
+timed5 v timed5: 60.8 to 31.5, draw 7.8; throws 18.6, warm 32.0 / 27.2, lead changed late 84 of 400
+[keep=1]
+timed5 v timed5: 48.3 to 44.5, draw 7.3; throws 21.0, warm 30.3 / 29.8, lead changed late 87 of 400

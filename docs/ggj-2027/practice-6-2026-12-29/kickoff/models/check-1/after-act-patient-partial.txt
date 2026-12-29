@@ -1,0 +1,25 @@
+rule {"round":60,"fill":0.7,"keep":1.5,"breath":0.35,"dashSmall":0.14,"dashFull":0.38,"stand":0.35,"standSmall":0.35,"hitStand":0.15,"walk":230,"holdWalk":130,"dashSpeed":640,"pushSpeed":450,"push":0.2,"throwSpeed":900,"throwTime":0.5,"snow":1.2,"dig":0.12,"shield":0.6,"double":2,"octant":1,"eye":25,"clash":2,"margin":1}
+Act patient v Act: 46.0 to 43.0, draw 11.0
+N2 hole by 15 s 100.0, per round 5.0, middle first 2.1, throws 22.3, warm 30.5
+Act v never: 100.0 to 0.0, draw 0.0; Act v answer: 100.0 to 0.0, draw 0.0
+Wait is never; Wait v Wait 7.5 to 10.5, draw 82.0; Act v behind 69.0 to 26.5, draw 4.5; Wait v behind 11.0 to 89.0, draw 0.0; behind v behind 43.0 to 46.0, draw 11.0
+clock 0.14: a 0.0 to 100.0, draw 0.0 (a); b 32.0 to 61.0, draw 7.0, extra presses 59.9; stronger b: v Act 32
+clock 0.15: a 0.0 to 100.0, draw 0.0 (a); b 37.0 to 57.0, draw 6.0, extra presses 54.9; stronger b: v Act 37
+clock 0.2: a 0.0 to 100.0, draw 0.0 (a); b 29.5 to 69.0, draw 1.5, extra presses 46.5; stronger b: v Act 29.5
+clock 0.35: a 0.0 to 100.0, draw 0.0 (a); b 56.5 to 34.0, draw 9.5, extra presses 34.5; stronger b: v Act 56.5
+clock 0.38: a 0.0 to 100.0, draw 0.0 (a); b 63.0 to 28.5, draw 8.5, extra presses 34.8; stronger b: v Act 63
+clock 0.5: a 0.0 to 100.0, draw 0.0 (a); b 55.0 to 37.0, draw 8.0, extra presses 28.4; stronger b: v Act 55
+clock 0.6: a 0.0 to 100.0, draw 0.0 (a); b 59.0 to 33.0, draw 8.0, extra presses 28.4; stronger b: v Act 59
+clock 0.7: a 0.0 to 100.0, draw 0.0 (a); b 59.0 to 31.0, draw 10.0, extra presses 28.1; stronger b: v Act 59
+clock 1.2: a 0.0 to 100.0, draw 0.0 (a); b 62.0 to 30.0, draw 8.0, extra presses 21.9; stronger b: v Act 62
+clock 1.5: a 0.0 to 100.0, draw 0.0 (a); b 46.5 to 46.0, draw 7.5, extra presses 21.0; stronger b: v Act 46.5
+clock 2.2: a 0.0 to 100.0, draw 0.0 (a); b 58.0 to 39.0, draw 3.0, extra presses 10.7; stronger b: v Act 58
+odd quick v Act: 0.0 to 100.0, draw 0.0
+odd charge40 v Act: 0.0 to 100.0, draw 0.0
+odd charge80 v Act: 0.0 to 100.0, draw 0.0
+odd designer v Act: 0.0 to 100.0, draw 0.0
+odd aheadEvade v Act: 0.0 to 100.0, draw 0.0
+odd aheadEarly v Act: 28.5 to 68.0, draw 3.5
+odd aheadEarlyEvade v Act: 25.5 to 71.0, draw 3.5
+odd patient v Act: 46.0 to 43.0, draw 11.0
+odd morePatient v Act: 7.0 to 93.0, draw 0.0

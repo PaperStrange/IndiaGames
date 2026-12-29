@@ -1,0 +1,32 @@
+rule {"round":60,"fill":0.7,"keep":1,"breath":0.35,"dashSmall":0.14,"dashFull":0.38,"stand":0.35,"standSmall":0.35,"hitStand":0.15,"walk":230,"holdWalk":130,"dashSpeed":640,"pushSpeed":450,"push":0.2,"throwSpeed":900,"throwTime":0.5,"snow":1.2,"dig":0.12,"shield":0.6,"double":2,"octant":1,"eye":25,"clash":2,"margin":1}
+Act timed5 v Act: 49.0 to 44.0, draw 7.0
+N2 hole by 15 s 100.0, per round 5.2, middle first 2.0, throws 21.0, warm 30.4
+Act v never: 100.0 to 0.0, draw 0.0; Act v answer: 99.5 to 0.0, draw 0.5
+Wait is never; Wait v Wait 7.5 to 10.5, draw 82.0; Act v behind 74.5 to 20.5, draw 5.0; Wait v behind 5.0 to 95.0, draw 0.0; behind v behind 43.5 to 39.5, draw 17.0
+clock 0.14: a 0.0 to 100.0, draw 0.0 (a); b 3.0 to 97.0, draw 0.0, extra presses 71.9; stronger b: v Act 3
+clock 0.15: a 0.0 to 100.0, draw 0.0 (a); b 3.0 to 97.0, draw 0.0, extra presses 70.1; stronger b: v Act 3
+clock 0.2: a 0.0 to 100.0, draw 0.0 (a); b 2.5 to 97.5, draw 0.0, extra presses 54.5; stronger b: v Act 2.5
+clock 0.35: a 0.0 to 100.0, draw 0.0 (a); b 5.0 to 94.5, draw 0.5, extra presses 40.6; stronger b: v Act 5
+clock 0.38: a 0.0 to 100.0, draw 0.0 (a); b 3.5 to 95.5, draw 1.0, extra presses 41.2; stronger b: v Act 3.5
+clock 0.5: a 0.0 to 100.0, draw 0.0 (a); b 2.5 to 97.0, draw 0.5, extra presses 33.5; stronger b: v Act 2.5
+clock 0.6: a 0.0 to 100.0, draw 0.0 (a); b 4.0 to 95.5, draw 0.5, extra presses 31.7; stronger b: v Act 4
+clock 0.7: a 0.0 to 100.0, draw 0.0 (a); b 6.0 to 93.5, draw 0.5, extra presses 28.8; stronger b: v Act 6
+clock 1.2: a 0.0 to 100.0, draw 0.0 (a); b 5.0 to 95.0, draw 0.0, extra presses 21.6; stronger b: v Act 5
+clock 1.5: a 0.0 to 99.5, draw 0.5 (a); b 4.0 to 96.0, draw 0.0, extra presses 17.7; stronger b: v Act 4
+clock 2.2: a 1.0 to 99.0, draw 0.0 (a); b 32.5 to 59.5, draw 8.0, extra presses 14.9; stronger b: v Act 32.5
+odd quick v Act: 0.0 to 99.5, draw 0.5
+odd charge40 v Act: 0.0 to 100.0, draw 0.0
+odd charge80 v Act: 0.0 to 100.0, draw 0.0
+odd designer v Act: 0.5 to 99.5, draw 0.0
+odd aheadEvade v Act: 0.5 to 99.5, draw 0.0
+odd aheadEarly v Act: 22.5 to 77.0, draw 0.5
+odd aheadEarlyEvade v Act: 21.0 to 78.5, draw 0.5
+odd patient v Act: 6.5 to 91.5, draw 2.0
+odd morePatient v Act: 0.0 to 100.0, draw 0.0
+newcomer v Act: 0.0 to 100.0, draw 0.0 | per round: dashes 103.9, enters 3.5, hits on Act 12.0, digs 35.0, ignored 0.0, warm 0.2 v 63.2; rounds with an entry 200, with a hit 53 of 200
+newcomerHold v Act: 0.0 to 100.0, draw 0.0 | per round: dashes 35.3, enters 1.5, hits on Act 0.3, digs 50.2, ignored 35.3, warm 0.2 v 66.2; rounds with an entry 200, with a hit 22 of 200
+Q6 Act: mean 9.7 s, worst 11.9 s of 60, longest stretch 1.23 s
+Q6 7.5 presses a second: mean 44.7 s, worst 55.4 s of 60, longest stretch 1.00 s
+no error: rounds without a point 0 of 200, throws 20.0
+E1 8 plans, every pair 100 rounds: longest 60.00 s, unnamed 0, draws 411; two still players: 0.0 to 0.0, draw 100.0, first loss at -1
+E2 of 1000: changed 228, turned by a press 228. All throws by one player 6; first four by one player 141 (rounds with four: 999); seat 1 throws first 594

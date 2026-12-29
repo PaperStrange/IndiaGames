@@ -1,0 +1,19 @@
+far 2 1 0 .5 50: wins 40 loses 60 draw 0 of 100; cats 2.5 : 3.3; presses 21.6
+far 2 .5 0 .5 50: wins 28 loses 72 draw 0 of 100; cats 2.0 : 3.1; presses 20.3
+far 1 1 .5 1 50: wins 30 loses 70 draw 0 of 100; cats 2.3 : 3.0; presses 25.7
+far 2 1 .5 .2 50: wins 50 loses 50 draw 0 of 100; cats 2.7 : 2.2; presses 25.5
+far 3 1 .5 .5 50: wins 16 loses 84 draw 0 of 100; cats 1.4 : 4.0; presses 17.1
+far 3 1 .5 .2 50: wins 44 loses 56 draw 0 of 100; cats 2.4 : 3.0; presses 21.5
+far 2 2 1 .5 50: wins 62 loses 38 draw 0 of 100; cats 3.0 : 2.0; presses 24.0
+far 2 2 1 .2 50: wins 58 loses 42 draw 0 of 100; cats 2.8 : 1.9; presses 26.4
+far 5 1 .5 .2 50: wins 20 loses 80 draw 0 of 100; cats 1.5 : 3.9; presses 17.4
+far 2 1 .5 .5 0: wins 47 loses 53 draw 0 of 100; cats 3.0 : 3.0; presses 22.0
+near: wins 2 loses 98 draw 0 of 100; cats 0.8 : 5.5; presses 17.2
+spot home 0: wins 0 loses 100 draw 0 of 100; cats 0.0 : 9.0; presses 63.0
+spot home 100: wins 0 loses 100 draw 0 of 100; cats 0.0 : 9.0; presses 63.0
+spot home 200: wins 0 loses 100 draw 0 of 100; cats 0.0 : 9.0; presses 63.0
+spot away from 0: wins 0 loses 100 draw 0 of 100; cats 0.0 : 7.8; presses 63.0
+spot away from 10: wins 0 loses 100 draw 0 of 100; cats 0.0 : 6.9; presses 63.0
+spot away from 60: wins 0 loses 100 draw 0 of 100; cats 0.0 : 6.0; presses 63.0
+spot away from 70: wins 0 loses 100 draw 0 of 100; cats 0.0 : 7.0; presses 63.0
+undo: wins 27 loses 69 draw 4 of 100; cats 2.0 : 3.7; presses 17.7

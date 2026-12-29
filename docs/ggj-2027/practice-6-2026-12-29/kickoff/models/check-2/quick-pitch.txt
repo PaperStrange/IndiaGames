@@ -1,0 +1,9 @@
+act v act 45.0 : 53.0 (draw 2.0); N2 100.0%, 96.8 a round, first 3.3 s; presses 25.6, guards 0.0; cats 2.6; free cats inside a yard 0.2 cat-seconds
+stand v act 0.0 : 100.0 (draw 0.0); presses 63.0, bring a cat 1.1, take from the rival 0.0, guard 0.0; cats 0.0 : 9.0
+wait never v act 0.0 : 100.0 (draw 0.0)
+wait answer v act 0.0 : 100.0 (draw 0.0)
+behind v act 46.0 : 53.0 (draw 1.0)
+clock 1.2: a v act 59.5 : 38.5 (draw 2.0); b v act 45.5 : 53.5 (draw 1.0), b changes 103 rounds
+clock 2.5: a v act 0.0 : 98.5 (draw 1.5); b v act 42.0 : 55.0 (draw 3.0), b changes 58 rounds
+clock 5: a v act 0.0 : 100.0 (draw 0.0); b v act 45.0 : 53.0 (draw 2.0), b changes 2 rounds
+E2 changed 410, turned by a press 410 of 1000

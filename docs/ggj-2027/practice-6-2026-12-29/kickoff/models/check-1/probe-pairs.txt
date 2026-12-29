@@ -1,0 +1,7 @@
+[clash=0] aheadEarly v aheadEarly: 45.5 to 54.5, draw 0.0; throws 35.7, warm 6.8 / 7.3, lead changed late 18 of 200
+[clash=1] aheadEarly v aheadEarly: 52.0 to 48.0, draw 0.0; throws 20.1, warm 34.1 / 32.4, lead changed late 12 of 200
+[clash=2] aheadEarly v aheadEarly: 50.5 to 49.5, draw 0.0; throws 23.2, warm 31.7 / 30.2, lead changed late 34 of 200
+[clash=1 against=ahead] aheadEarly v ahead: 95.5 to 4.5, draw 0.0; throws 20.0, warm 56.7 / 5.9, lead changed late 3 of 200
+[clash=2 against=ahead] aheadEarly v ahead: 100.0 to 0.0, draw 0.0; throws 21.4, warm 58.2 / 2.4, lead changed late 0 of 200
+[clash=2 against=aheadEarlyEvade] aheadEarly v aheadEarlyEvade: 54.5 to 45.5, draw 0.0; throws 23.3, warm 31.9 / 29.9, lead changed late 34 of 200
+[clash=2 standSmall=0.15 against=quick] aheadEarly v quick: 100.0 to 0.0, draw 0.0; throws 20.2, warm 65.6 / 0.4, lead changed late 0 of 200

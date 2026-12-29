@@ -1,0 +1,38 @@
+<title>The top and bottom strips</title>
+<title>The garden on the near side of the gate</title>
+<title>The street</title>
+<title>The edge of the field</title>
+<title>The clock panel</title>
+<text x="155" y="101" style="font:bold 48px Arial, sans-serif" text-anchor="middle" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#ffffff"><title>Seconds left on the clock</title>Time 65</text>
+<title>Seconds left on the clock</title>
+<title>The arm counter panel</title>
+<text x="615" y="99" style="font:bold 40px Arial, sans-serif" text-anchor="middle" textLength="330" lengthAdjust="spacingAndGlyphs" fill="#1d1a2b"><title>Count of parcels on the arms</title>On your arms: 0</text>
+<title>Count of parcels on the arms</title>
+<title>The car counter panel</title>
+<text x="1050" y="99" style="font:bold 40px Arial, sans-serif" text-anchor="middle" textLength="360" lengthAdjust="spacingAndGlyphs" fill="#1d1a2b"><title>Count of parcels in the car</title>Boxes in the car: 8</text>
+<title>Count of parcels in the car</title>
+<title>The lit doorway behind the women</title>
+<title>The open garden gate</title>
+<title>The drop circle around the car</title>
+<title>The waiting car with its boot open and eight parcels inside</title>
+<title>The sound of the car horn</title>
+<text x="1124" y="262" style="font:bold 44px Arial, sans-serif" text-anchor="middle" textLength="130" lengthAdjust="spacingAndGlyphs" fill="#a3213a"><title>Horn sound</title>BEEP!</text>
+<title>Horn sound</title>
+<title>First woman running in with open arms and a parcel</title>
+<text x="388" y="388" style="font:bold 30px Arial, sans-serif" text-anchor="middle" textLength="76" lengthAdjust="spacingAndGlyphs" fill="#1d1a2b"><title>Name of the first woman</title>Rosa</text>
+<title>Name of the first woman</title>
+<title>Second woman running in with open arms and a parcel</title>
+<text x="522" y="564" style="font:bold 30px Arial, sans-serif" text-anchor="middle" textLength="57" lengthAdjust="spacingAndGlyphs" fill="#1d1a2b"><title>Name of the second woman</title>Ida</text>
+<title>Name of the second woman</title>
+<title>Third woman running in with open arms and a parcel</title>
+<text x="640" y="376" style="font:bold 30px Arial, sans-serif" text-anchor="middle" textLength="57" lengthAdjust="spacingAndGlyphs" fill="#1d1a2b"><title>Name of the third woman</title>Bea</text>
+<title>Name of the third woman</title>
+<title>Fourth woman running in with open arms and a parcel</title>
+<text x="694" y="558" style="font:bold 30px Arial, sans-serif" text-anchor="middle" textLength="76" lengthAdjust="spacingAndGlyphs" fill="#1d1a2b"><title>Name of the fourth woman</title>Nell</text>
+<title>Name of the fourth woman</title>
+<title>The player at the garden gate, calling out with one hand raised</title>
+<title>The speech bubble of the player</title>
+<text x="903" y="222" style="font:bold 36px Arial, sans-serif" text-anchor="middle" textLength="250" lengthAdjust="spacingAndGlyphs" fill="#1d1a2b"><title>Words of the player</title>Right, I'm off!</text>
+<title>Words of the player</title>
+<text x="640" y="660" style="font:bold 42px Arial, sans-serif" text-anchor="middle" textLength="900" lengthAdjust="spacingAndGlyphs" fill="#1d1a2b"><title>Goal of the round</title>Get as many boxes into the car as you can!</text>
+<title>Goal of the round</title>

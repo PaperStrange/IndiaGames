@@ -1,0 +1,2 @@
+timed5 v timed5: 95.5 to 4.5, draw 0.0; throws 17.1, warm 43.6 / 15.3, lead changed late 5 of 200
+timed5 v timed5: 91.5 to 5.0, draw 3.5; throws 19.2, warm 36.6 / 22.0, lead changed late 12 of 200

@@ -1,0 +1,5 @@
+act v act: act won 0%, lost 0% | act: middle 107, good round (107) 54.5%, presses 18.3, spilled 6.9, squeezes 5.4 | moment by 15 s 100%, per round 15.7, middle first 2.1
+act v never: act won 100%, lost 0% | never: middle 51, good round (107) 0%, presses 0.0, spilled 55.3, squeezes 14.8 | moment by 15 s 100%, per round 13.6, middle first 5.3
+act v answer: act won 97.5%, lost 1% | answer: middle 88, good round (107) 1%, presses 9.7, spilled 18.3, squeezes 5.2 | moment by 15 s 100%, per round 13.7, middle first 5.3
+act v clock: act won 94.5%, lost 5% | clock: middle 95, good round (107) 0%, presses 146.0, spilled 0.0, squeezes 0.0 | moment by 15 s 0%, per round 0.0, middle first none
+act v stand: act won 100%, lost 0% | stand: middle 0, good round (107) 0%, presses 146.0, spilled 0.0, squeezes 0.0 | moment by 15 s 0%, per round 0.0, middle first none
