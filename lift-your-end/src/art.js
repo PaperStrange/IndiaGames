@@ -27,7 +27,7 @@ const ART_POSES = ['pull', 'tow', 'mark', ...Object.values(TIRED_NAMES)];
 // 玩家 index 的一个姿势的 texture，pose 是 look.js 的 FIGURE_POSES 或者 ART_POSES 里的一项
 export const poseTexture = (index, pose) => `${PLAYER_TEXTURE_NAMES[index]}-${pose}`;
 
-// 手臂的力气还剩这么久的时候，人低下头，头的后面有汗水；力气用完之后也是这样。手与玻璃留在规则给出的高度
+// 手臂的力气还剩 tiringSeconds 的时候，人低下头（手臂举高的时候头向后仰），头的后面有汗水；力气用完之后也是这样。手与玻璃留在规则给出的高度
 const hasTiredArms = ({ armSecondsLeft, tiredSecondsLeft }) => tiredSecondsLeft > 0 || armSecondsLeft <= TUNING.lift.tiringSeconds;
 // 抬着玻璃的人 worker 的 texture，pose 是他平时的姿势：'stand'、'liftWalkOne'、'pull' 等
 export const carryTexture = (index, pose, worker) => poseTexture(index, hasTiredArms(worker) ? TIRED_NAMES[pose] : pose);
@@ -185,6 +185,8 @@ export function drawShards(graphics, ends, place) {
 // bodyPoses[player] 是这个人的身体的姿势，POSES 里的一项
 const ARMS_BAR = { width: 60, height: 8, belowFeet: 6, frame: 3, shownBelow: 0.75 };
 const SWEAT_PLACES = [{ x: -30, y: -160 }, { x: -46, y: -144 }, { x: -34, y: -124 }];
+// 手臂举高的时候头向后仰，汗水往外让开这么多
+const SWEAT_BESIDE_HEAD = 10;
 export function drawArms(graphics, workers, armSeconds, bodyPoses = ['stand', 'stand']) {
   graphics.clear();
   const painter = graphicsPainter(graphics, INK_NUMBERS);
@@ -201,8 +203,9 @@ export function drawArms(graphics, workers, armSeconds, bodyPoses = ['stand', 's
     else graphics.fillStyle(PALETTE.control).fillRect(left, top, (width * armSecondsLeft) / armSeconds, barHeight);
     if (!hasTiredArms(worker)) return;
     const side = turn < 0 ? -1 : 1;
+    const aside = height >= 0.5 ? SWEAT_BESIDE_HEAD : 0;
     for (const place of SWEAT_PLACES) {
-      const [dropX, dropY] = [x + place.x * side, y + place.y];
+      const [dropX, dropY] = [x + (place.x - aside) * side, y + place.y];
       for (const [color, growth] of [[PALETTE.edge, 3], [PALETTE.control, 0]]) {
         graphics.fillStyle(color).fillCircle(dropX, dropY, 6 + growth);
         graphics.fillTriangle(dropX - 5 - growth, dropY - 3, dropX + 5 + growth, dropY - 3, dropX, dropY - 15 - growth);

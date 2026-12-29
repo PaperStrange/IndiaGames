@@ -219,13 +219,19 @@ try {
   const secondSeed = seedAfter(SEED);
   const secondStreet = SITTING_ROUNDS[1 % SITTING_ROUNDS.length];
   const pairScript = scriptRound({ seed: secondSeed, roundName: secondStreet });
+  const NEXT_PANE_LINE = resources.en.translation.nextPaneBack;
   let readingCount = 0;
+  let nextPaneReadings = 0;
   const shownLessons = new Set();
   const visitGoal = (goal) => async (fromStep, stepCount) => {
     await stepper.step(Math.ceil(stepCount / 2));
     readingCount += 1;
     for (const lesson of (await readRound(page)).lessons) if (lesson !== null) shownLessons.add(lesson);
-    const place = await readTextPlace(page, 'play', goal);
+    // 这次坐下来送到第一块玻璃之后的片刻里，同一个位置写着下一块往哪里送
+    const { goalLine } = await readRound(page);
+    if (goalLine === NEXT_PANE_LINE) nextPaneReadings += 1;
+    else assert.equal(goalLine, goal);
+    const place = await readTextPlace(page, 'play', goalLine);
     assert.deepEqual(place, { isInside: true, covers: [], hiddenBy: [] }, `the goal shows beside every other text and above every figure (reading ${readingCount})`);
   };
   await startRound(page, stepper);
@@ -243,7 +249,8 @@ try {
   await playScript(page, stepper, pairScript, visitGoal(goalOf('en', secondStreet)));
   await stepToResult(stepper, 'the round of the bots');
   const secondResult = await readResult(page);
-  passed(`the goal shows beside every text and above every figure at each of ${readingCount} readings during two rounds of the session build`);
+  assert.ok(nextPaneReadings > 0 && nextPaneReadings < readingCount / 4, `the line about the next pane shows for a moment: ${nextPaneReadings} of ${readingCount} readings`);
+  passed(`the goal, or for a moment the way of the next pane, shows beside every text and above every figure at each of ${readingCount} readings during two rounds of the session build`);
 
   // 标题画面不显示 tagline，两个玩家从一局里的教学知道自己的键与要做的事
   const { translation } = resources.en;

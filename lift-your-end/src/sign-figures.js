@@ -50,11 +50,14 @@ const CARRYING_BODIES = {
   pull: POSES.pull,
   tow: POSES.tow,
 };
-// 力气快要用完的人：同样的身体，头向前低下。TIRED_NAMES 从平时的名称到低着头的名称，例如 'stand' 到 'standTired'
+// 力气快要用完的人：同样的身体，头向前低下；手臂举高的时候头向后仰，离开手臂。TIRED_NAMES 从平时的名称到低着头的名称，例如 'stand' 到 'standTired'
 export const TIRED_NAMES = Object.fromEntries(Object.keys(CARRYING_BODIES).map((name) => [name, `${name}Tired`]));
+const HEAD_BESIDE_ARMS = -24;
 export const CARRYING_POSES = {
   ...CARRYING_BODIES,
-  ...Object.fromEntries(Object.entries(CARRYING_BODIES).map(([name, body]) => [TIRED_NAMES[name], { ...body, head: POSES.tired.head }])),
+  ...Object.fromEntries(
+    Object.entries(CARRYING_BODIES).map(([name, body]) => [TIRED_NAMES[name], { ...body, head: name.startsWith('lift') ? HEAD_BESIDE_ARMS : POSES.tired.head }]),
+  ),
 };
 
 export const SMASH_POSES = { worker: 'smashWorker', low: 'smashLow', tall: 'smashTall', slide: 'smashSlide' };

@@ -39,7 +39,7 @@ Size: 4 rows, from the reading at hour 0:34 (5%, `seven_day` 70%). Planned start
 
 After the last report the lead runs `npm run check` (hour 1:55 to 2:10) and names the minute and the one question for a person's hands.
 
-Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner):
+Result: the first playable round stood at hour 1:10 (`1d7b7269`), 13 minutes after the row began. The rows of round 2, round 3, the count and the computer partner followed in the same stretch, so the two waves ran as one, and the cold play came on `e2b37c4e`. The lead ran the check once, at the end of the build (wave 2). Readings: week 70% before, 72% at hour 1:39; 5-hour window 5% before, 11% at hour 1:39. Points per brief: at most 0.5 of the week. Minutes lost: none to usage or push; the start-time fault of the starter's sound cost one repair row (F-1).
 
 ## Wave 2
 

@@ -73,6 +73,17 @@ function findWayBack() {
   }
   throw new Error('no seed brings one pane across side by side and half of the way back');
 }
+// 第一块玻璃在一局的最后 NEXT_PANE_STEPS 步里送到，返回 { seed, script }
+function findLateDelivery() {
+  for (let seed = 1; seed < 201; seed += 1) {
+    const script = scriptRound({ seed, plan: 'sideways', people: 'strangers' });
+    const first = script.events.find(({ type }) => type === 'delivered');
+    if (first !== undefined && first.step < script.stepCount && first.step > script.stepCount - NEXT_PANE_STEPS) return { seed, script };
+  }
+  throw new Error('no seed brings the first pane at the end of the round');
+}
+// 下一块往哪里送的那一句显示 2.6 秒
+const NEXT_PANE_STEPS = 2.6 * STEPS_PER_SECOND;
 // 站在安全岛上的人离车道至少这么远
 const ISLAND_MARGIN = 35;
 
@@ -716,16 +727,35 @@ async function checkWay() {
   await startRound(page, stepper);
   await waitForClock(stepper);
   const newPaneStep = steps.delivered + Math.ceil(TUNING.pane.handoverSeconds * STEPS_PER_SECOND) + 2;
+  const goalLine = fillText(ENGLISH.goal, { panes: ENGLISH.panesThree, seconds: TUNING.roundSeconds });
+  // 箭头停在没有车的地方，不碰到文字、牌子与建筑
+  const assertArrowPlace = async () => {
+    const { arrowPlace } = await readRound(page);
+    if (arrowPlace !== null) assert.deepEqual(arrowPlace.covers, [], `the arrow at ${arrowPlace.x} stands apart from the lanes, the words and the signs`);
+  };
+  const nextPaneEnd = steps.delivered + NEXT_PANE_STEPS;
+  // 除了各个时刻，每 10 步也停一次，读箭头的位置
+  const everyTenSteps = Array.from({ length: Math.floor(steps.onIsland / 10) }, (unused, index) => (index + 1) * 10);
+  const moments = [steps.delivered - 1, steps.delivered, newPaneStep, nextPaneEnd - 2, nextPaneEnd + 2, steps.crossed];
   await playScript(page, stepper, cutScript(script, steps.onIsland), async () => {}, {
-    stops: [steps.delivered - 1, steps.delivered, newPaneStep, steps.crossed],
+    stops: [...new Set([...moments, ...everyTenSteps])].toSorted((first, second) => first - second),
     atStop: async (stop) => {
-      const { way, words } = await readRound(page);
-      if (stop === steps.delivered - 1) assert.equal(way.goal, 'right', 'the building on the right is the goal of the first pane');
-      if (stop === steps.delivered) {
-        const count = fillText(ENGLISH.deliveredCount, { delivered: 1, needed: TUNING.targetPanes });
-        assert.deepEqual(words, [`${count}\n${ENGLISH.nextPaneBack}`], 'the first delivery says where the next pane goes');
+      await assertArrowPlace();
+      const { way, words, goalLine: shownLine, arrowPlace } = await readRound(page);
+      if (stop === steps.delivered - 1) {
+        assert.equal(way.goal, 'right', 'the building on the right is the goal of the first pane');
+        assert.equal(shownLine, goalLine);
       }
-      if (stop === newPaneStep) assert.deepEqual(way, { arrow: -1, goal: 'left' }, 'the arrow and the marked building show the way back');
+      if (stop === steps.delivered) {
+        assert.deepEqual(words, [fillText(ENGLISH.deliveredCount, { delivered: 1, needed: TUNING.targetPanes })], 'the street shows the count');
+        assert.equal(shownLine, ENGLISH.nextPaneBack, 'the first delivery says where the next pane goes, in the place of the goal');
+      }
+      if (stop === nextPaneEnd - 2) assert.equal(shownLine, ENGLISH.nextPaneBack);
+      if (stop === nextPaneEnd + 2) assert.equal(shownLine, goalLine, 'after 2.6 seconds the goal is back');
+      if (stop === newPaneStep) {
+        assert.deepEqual(way, { arrow: -1, goal: 'left' }, 'the arrow and the marked building show the way back');
+        assert.ok(Math.abs(arrowPlace.x - 770) <= 5, `the arrow stands on the island in front of the pair: ${arrowPlace.x}`);
+      }
       if (stop === steps.crossed) assert.equal(way.arrow, null, 'the arrow leaves behind the first lane');
     },
   });
@@ -735,7 +765,30 @@ async function checkWay() {
   const { way, round } = await readRound(page);
   assert.equal(round.delivered, 1);
   assert.deepEqual(way, { arrow: -1, goal: 'left' }, 'after four seconds without way the arrow is back');
-  passed('after the first delivery the words, the arrow and the marked building name the way back; the arrow leaves behind the first lane and returns after 4 seconds without way');
+  await assertArrowPlace();
+  passed('after the first delivery the line at the top, the arrow and the marked building name the way back; the arrow stands on the strips without cars, leaves behind the first lane and returns after 4 seconds without way');
+  await context.close();
+  await checkLateDelivery(goalLine);
+}
+
+// 一局在这 2.6 秒里结束：目标立刻回来，下一局从目标开始
+async function checkLateDelivery(goalLine) {
+  const { seed, script } = findLateDelivery();
+  const { context, page, stepper } = await openGame('a first delivery at the end of the round', { parameters: { seed } });
+  await startRound(page, stepper);
+  await waitForClock(stepper);
+  await playScript(page, stepper, script, async () => {}, {
+    stops: [script.stepCount - 1],
+    atStop: async () => assert.equal((await readRound(page)).goalLine, ENGLISH.nextPaneBack),
+  });
+  const { round, goalLine: lastLine } = await readRound(page);
+  assert.ok(round.finished);
+  assert.equal(lastLine, goalLine, 'the goal is back when the round ends');
+  await stepToResult(stepper);
+  await stepper.step(RESULT_HOLD_STEPS);
+  await startNextRound(page, stepper);
+  assert.notEqual((await readRound(page)).goalLine, ENGLISH.nextPaneBack, 'the next round starts with its goal');
+  passed('a round that ends within the 2.6 seconds after the first delivery shows its goal again');
   await context.close();
 }
 
@@ -807,6 +860,10 @@ async function checkHelp() {
         assert.ok(poses.every((pose) => pose.endsWith('Tired')), `both heads hang: ${poses}`);
       }
       if (stop === tiredStep) assert.deepEqual(words, [ENGLISH.smashArms, ENGLISH.smashArms], 'the words say that the arms gave out');
+      if (smashSteps.includes(stop)) {
+        const marks = await page.evaluate(() => window.game.scene.getScene('play').street.marks.map(({ visible }) => visible));
+        assert.deepEqual(marks, [false, false], 'no warning stands beside the words of a smash');
+      }
       if (stop === smashSteps[0]) {
         assert.ok(words.includes(ENGLISH.smashArms) && !words.includes(ENGLISH.smashLow), `the smash names the arms: ${words}`);
         assert.deepEqual(lessons, [null, null], 'every lesson is learned');
