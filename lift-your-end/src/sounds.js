@@ -192,10 +192,14 @@ export const SOUNDS = {
 export function startMusic({ bass, motif, tap }) {
   const transport = Tone.getTransport();
   transport.bpm.value = MUSIC.bpm;
-  const playNote = (synth) => (time, note) => startInOrder(synth, time, (seconds) => synth.triggerAttackRelease(note, '8n', seconds));
+  // 页面停顿之后，Sequence 一次补上停顿里的全部音。时间已经过去的音跳过
+  const playInTime = (synth, play) => (time, note) => {
+    if (time >= synth.context.currentTime) startInOrder(synth, time, (seconds) => play(note, seconds));
+  };
+  const playNote = (synth) => playInTime(synth, (note, seconds) => synth.triggerAttackRelease(note, '8n', seconds));
   new Tone.Sequence(playNote(bass), MUSIC.bass, '8n').start(0);
   new Tone.Sequence(playNote(motif), MUSIC.motif, '8n').start(0);
-  new Tone.Sequence((time) => startInOrder(tap, time, (seconds) => tap.triggerAttackRelease('32n', seconds)), MUSIC.tap, '8n').start(0);
+  new Tone.Sequence(playInTime(tap, (note, seconds) => tap.triggerAttackRelease('32n', seconds)), MUSIC.tap, '8n').start(0);
   transport.start();
 }
 
