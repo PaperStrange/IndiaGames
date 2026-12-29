@@ -1,0 +1,45 @@
+<title>Night sky strip above the field</title>
+<title>Dark strip below the field</title>
+<title>The snowy field</title>
+<title>A snowy pine tree</title>
+<title>A snowy pine tree</title>
+<title>A snowy pine tree</title>
+<title>A snowflake</title>
+<title>A snowflake</title>
+<title>A snowflake</title>
+<title>A snowflake</title>
+<title>A snowflake</title>
+<title>A snowflake</title>
+<title>A snowflake</title>
+<title>A snowflake</title>
+<title>A snowflake</title>
+<title>Warm lit floor of the wooden square</title>
+<title>A wooden wall</title>
+<title>A wooden wall</title>
+<title>A wooden wall</title>
+<title>A wooden wall</title>
+<title>A wooden wall</title>
+<title>A hole in the wall in the shape of a body</title>
+<title>The dent in the snow where the blue player was stuck</title>
+<title>Footprints of the blue player running back to the hole</title>
+<title>The fire</title>
+<title>The red player taking a run-up toward the blue player</title>
+<title>The blue player, back from the snow, taking a run-up toward the red player</title>
+<title>Arrow on the floor: the red player is about to dash right</title>
+<title>Arrow on the floor: the blue player is about to dash left</title>
+<title>Name tag of the red player</title>
+<text x="543" y="544" font-family="Arial, sans-serif" font-weight="bold" font-size="34" fill="#ffffff" text-anchor="middle">RED</text>
+<title>Name tag of the blue player</title>
+<text x="737" y="544" font-family="Arial, sans-serif" font-weight="bold" font-size="34" fill="#ffffff" text-anchor="middle">BLUE</text>
+<title>Shout above the two players</title>
+<text x="640" y="232" font-family="Arial, sans-serif" font-weight="bold" font-size="40" fill="#1a1210" text-anchor="middle">HNNNG!</text>
+<title>Counter of warm seconds of the red player</title>
+<text x="230" y="98" font-family="Arial, sans-serif" font-weight="bold" font-size="42" fill="#ffffff" text-anchor="middle">RED warm 5.8 s</text>
+<title>Clock with the seconds left</title>
+<text x="640" y="105" font-family="Arial, sans-serif" font-weight="bold" font-size="62" fill="#1a1210" text-anchor="middle">50</text>
+<title>Counter of warm seconds of the blue player</title>
+<text x="1050" y="98" font-family="Arial, sans-serif" font-weight="bold" font-size="42" fill="#ffffff" text-anchor="middle">BLUE warm 1.2 s</text>
+<title>Goal line</title>
+<text x="640" y="643" font-family="Arial, sans-serif" font-weight="bold" font-size="38" fill="#ffffff" text-anchor="middle">Be alone by the fire. Throw the other one through the wall!</text>
+<title>Lesson about the key</title>
+<text x="640" y="695" font-family="Arial, sans-serif" font-weight="bold" font-size="32" fill="#ffd57d" text-anchor="middle">Hold your key to run up. Let go to dash!</text>
