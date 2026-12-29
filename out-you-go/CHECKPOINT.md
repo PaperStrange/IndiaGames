@@ -3,7 +3,7 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 
 # Now
 
-Practice 6, written by an agent, the lead, at 01:14 UTC on 29 December, hour 1:14.
+Practice 6, written by an agent, the lead, at 01:41 UTC on 29 December, hour 1:41.
 
 1. The commit that the pair would play now: none. The scaffold holds the sample game of the starter under the new name.
 2. The last commit that passed the full check: `200f1e3`, the scaffold.
@@ -14,15 +14,15 @@ Practice 6, written by an agent, the lead, at 01:14 UTC on 29 December, hour 1:1
    - Hour 0:42, a question on the pick: "Which of the three builds on one of my rule tricks: build by day and hold by night, the circle of counters, or buffs that set up one big hit?" Answered at hour 0:43: game 1 builds on the third trick, idea 8 on the first.
    - Hour 0:47, the pick: "Pick 1, next 2"
 5. The game: id `out-you-go`, folder `out-you-go/`, local branch `out-you-go`, remote branch `checkpoint/practice-run-out-you-go-2026-12-29`. Every push names it: `git push origin HEAD:checkpoint/practice-run-out-you-go-2026-12-29`. The pitch ranked next: 2, That's My Cat!, id `thats-my-cat`, its branch would be `checkpoint/practice-run-thats-my-cat-2026-12-29`; no branch exists. Its text stands in `docs/ggj-2027/practice-6-2026-12-29/kickoff/pitches.md`. The pitch step also stands on `checkpoint/kickoff-what-home-means-to-you-2026-12-29`.
-6. Next sign by 01:45 UTC on 29 December, hour 1:45.
-   - Step 3 of `/jam-kickoff`, four agents launched at 00:55 UTC. Each works in its own checkout and pushes each commit to the remote branch of field 5.
-   - A message to the lead at 01:40 UTC, `trig_012vxUQq2WY5zDz9mBYsNPAf`.
+6. Next sign by 02:20 UTC on 29 December, hour 2:20.
+   - Step 3 of `/jam-kickoff`, launched at 00:53 UTC. The engineer alone still runs. It works in its own checkout and pushes each commit to the remote branch of field 5; its commit at 01:39 UTC was `479ef60`, with the browser checks rewritten for this game.
+   - A message to the lead at 02:13 UTC, named "Practice 6: end of the engineer's clock"; `list_triggers` gives its id.
    - `gameplay-engineer` `a928a9de30cb39df6`: checkout `.scratch/engineer`, the first playable with plain shapes, clock limit until 02:10 UTC, hour 2:10. It also pushes unfinished steps to `checkpoint/out-you-go-greybox-2026-12-29`.
    - `game-designer` `a1238faa97b4914ee` has reported at hour 1:12 and may be resumed. `DESIGN.md` is filled. A press in the snow digs 0.08 seconds; the figures are Green and Yellow; "Aside" is the second bot. The lead passed this on to the engineer at hour 1:13.
    - `art-director` `a7ab108ecb3cec539` has reported at hour 0:59 and may be resumed. The three looks stand in `docs/ggj-2027/practice-6-2026-12-29/looks/`, commit `3c52b9e`: 1 Torn Sampler, 2 Light Gets Out, 3 Redrawn Plan, in the art director's order. They go to the owner's side after a yes at gate 4.
    - `producer` `a5f711e9ffa1e0aa8` has reported at hour 0:54 and may be resumed. `WAVES.md` holds the head, the clock and the plan up to the freeze; its forecast is 93 briefs under 70% of `seven_day`, and the plan counts 73 up to the demos.
    - May be resumed: the designer of the pitches `abb7ae3fa36a39e6b`, the game masters of the checks `a5950a75b05c35ccd` (1), `a0abb1306043df776` (2), `a03d115f1f4b563fe` (3).
-   - Usage at 00:47 UTC: `five_hour` 28%, reset at 04:40 UTC, hour 4:40; `seven_day` 31%; `usageScopes` 23%. Context 282,325 of a threshold of 367,000. `after_boundary` has no value: no summary so far.
+   - Usage at 01:40 UTC: `five_hour` 48%, reset at 04:40 UTC, hour 4:40; `seven_day` 37%; `usageScopes` 26%. Context 339,287 of a threshold of 367,000, read at 01:40 UTC, so the first summary is near. `after_boundary` has no value: no summary so far.
 7. No answer is awaited. The owner's side names no weekly stop. The project lead's value for this run is 70% on a weekly figure.
 8. When an agent of field 6 is gone with its machine, a new one of the same role starts from the head of the remote branch, the engineer from `checkpoint/out-you-go-greybox-2026-12-29` when that branch is newer. Gate 4 is due at hour 6:00; a new start of the engineer makes sense until hour 4:30.
 9. The next three steps. Findings go into `docs/ggj-2027/practice-6-2026-12-29/FINDINGS.md`, next number F-7; the clock into `DAY.md` beside it.
