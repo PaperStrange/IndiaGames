@@ -566,7 +566,7 @@ const readTargets = (page, sceneKey) =>
     const scale = canvasBox.width / window.game.config.width;
     const targets = window.game.scene
       .getScene(key)
-      .children.list.filter(({ input }) => input?.enabled)
+      .children.list.filter(({ input, visible }) => visible && input?.enabled)
       .map((object) => {
         const area = object.input.hitArea;
         const left = object.x + (area.x - object.displayOriginX) * object.scaleX;
@@ -596,13 +596,19 @@ async function checkTouch(locale, viewport) {
     await tap(x, y);
     await step(2);
   };
-  const [LEFT, RIGHT] = [{ x: 320, y: 560 }, { x: 960, y: 560 }];
+  const [LEFT, RIGHT] = [{ x: 320, y: 400 }, { x: 960, y: 400 }];
   const isPaused = () => isSceneActive(page, 'pause');
 
-  await assertTargets(page, 'title', label, 2);
+  // 静音、语言、玩家 2 由谁担任的文字与图标
+  await assertTargets(page, 'title', label, 4);
   await tapAt(await readControl(page, 'title', 'muteControl'));
   assert.equal(await readMuteTexture(page, 'title'), 'sound-off');
   assert.deepEqual(await readSeats(page), [false, false], 'a tap on the mute control readies nobody');
+  for (const partner of ['computer', 'person']) {
+    await tapAt(await readControl(page, 'title', 'partnerText'));
+    assert.equal(await page.evaluate(() => window.game.scene.getScene('title').partner), partner, 'a tap changes who plays player 2');
+    assert.ok(await isSceneActive(page, 'title'), 'a tap on the partner starts no round');
+  }
   await tapAt(LEFT);
   await step(30);
   assert.deepEqual(await readSeats(page), [true, false], 'a tap on the left half readies player 1');
@@ -661,6 +667,8 @@ async function checkTouch(locale, viewport) {
   await fingers('touchEnd', []);
   await step(6);
   assert.ok(await isSceneActive(page, 'over'), 'a tap during the hold and a finger held through it start nothing');
+  // 停留之后多出回到标题画面的文字
+  await assertTargets(page, 'over', label, 2);
   await tapAt(await readControl(page, 'over', 'muteControl'));
   assert.ok(await isSceneActive(page, 'over'), 'a tap on the mute control keeps the result screen');
   await tapAt(LEFT);
