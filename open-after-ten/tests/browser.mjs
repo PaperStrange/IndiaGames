@@ -137,11 +137,12 @@ async function createMouse(page, canvasOwner = page) {
   return { press, release: () => page.mouse.up(), move };
 }
 
-// 真实的触摸事件，通过 CDP 发送。press 与 release 写出此刻按着的全部手指，按它们的次序编号
+// 真实的触摸事件，通过 CDP 发送。press 写出此刻按着的全部手指，release 写出要抬起的手指，什么也没有写时全部抬起。
+// 一根手指是 world 坐标的一点；同时有几根手指时，每一根有自己的 id
 async function createFinger(page, canvasOwner = page) {
   const devtools = await page.context().newCDPSession(page);
   const toPage = await createPointMap(canvasOwner);
-  const send = (type, points) => devtools.send('Input.dispatchTouchEvent', { type, touchPoints: points.map((point, id) => ({ ...toPage(point), id })) });
+  const send = (type, points) => devtools.send('Input.dispatchTouchEvent', { type, touchPoints: points.map((point) => ({ ...toPage(point), id: point.id ?? 0 })) });
   return { press: (...points) => send('touchStart', points), release: (...points) => send('touchEnd', points) };
 }
 
@@ -739,11 +740,12 @@ async function checkUpright(lang) {
   assert.equal((await readHint()).isShown, false, `${lang}: the hint goes away`);
 
   // 一根手指按着柜台，另一根点按暂停。按着的手指抬起之后仍然暂停，新的一次点按才继续
-  const heldFinger = { x: 640, y: COUNTER_Y };
+  const heldFinger = { x: 640, y: COUNTER_Y, id: 0 };
   const pauseControl = (await readScreen(page, 'play')).targets.find(({ name }) => name === 'II');
+  const pauseFinger = { x: pauseControl.x, y: pauseControl.y, id: 1 };
   await finger.press(heldFinger);
-  await finger.press(heldFinger, pauseControl);
-  await finger.release(heldFinger);
+  await finger.press(heldFinger, pauseFinger);
+  await finger.release(pauseFinger);
   await waitForScene('pause');
   await finger.release();
   await page.waitForTimeout(300);
