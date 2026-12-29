@@ -84,9 +84,6 @@ async function checkComputer(browser) {
   const after = await readPractice(page);
   assert.ok(after.workers[1].y < before.workers[1].y, 'on the title the computer follows player 1');
 
-  await page.keyboard.press(CHECKED_KEYS[1].act);
-  await stepper.step(10);
-  assert.ok(await page.evaluate(() => window.game.scene.isActive('title')), 'the lift key of player 2 starts nothing');
   await page.keyboard.press(CHECKED_KEYS[0].act);
   await stepper.waitForScene('play');
 
@@ -94,10 +91,10 @@ async function checkComputer(browser) {
   for (const [index, roundName] of SITTING_ROUNDS.entries()) {
     if (index > 0) await startNextRound(page, stepper);
     await waitForClock(stepper);
-    const { lessons } = await readRound(page);
+    const { lessons, panesGiven } = await readRound(page);
     assert.equal(lessons.length, 1, 'only player 1 has lessons');
     assert.ok(await page.evaluate(() => window.game.scene.getScene('play').street.partnerSign.visible), 'the sign of the computer is over its figure');
-    const script = scriptRound({ roundName, seed, plan: 'withPartner' });
+    const script = scriptRound({ roundName, seed, panesGiven, plan: 'withPartner' });
     assert.deepEqual(await playScript(page, stepper, script), asJson(script.round), `${roundName}: the computer decides the same in Node and in the browser`);
     await stepToResult(stepper, `${roundName} with the computer`);
     wins[script.round.won ? 'pair' : 'street'] += 1;
@@ -124,10 +121,56 @@ async function checkComputer(browser) {
   console.log(`ok   the computer as player 2 on every street: ${wins.pair} won, ${wins.street} lost`);
 }
 
+// 选着电脑的时候，第二个人按下 Enter 就坐下：在标题画面上先按、与玩家 1 同时按，或者在街名显示的时候按
+async function checkSeat(browser) {
+  const [spaceKey, enterKey] = CHECKED_KEYS.map(({ act }) => act);
+  const openWithComputer = async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await watch(page, 'the seat of the second person');
+    const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed: 5 }));
+    await choosePartner(page, stepper);
+    await checkCount(page, 'title', fillText(WORDS.seatTake, { key: WORDS.keyEnter }), 'the seat of the computer says how to take it');
+    return { page, stepper };
+  };
+  const assertTwoPeople = async (page, label) => {
+    const { partner, inputs } = await readRoundData(page);
+    assert.deepEqual({ partner, inputs }, { partner: 'person', inputs: ['keys', 'keys'] }, `${label}: two people play`);
+    assert.equal((await readRound(page)).lessons.length, 2, `${label}: both have lessons`);
+    await page.close();
+  };
+
+  for (const keys of [[enterKey, spaceKey], [spaceKey, enterKey]]) {
+    const { page, stepper } = await openWithComputer();
+    for (const key of keys) await page.keyboard.press(key);
+    await stepper.waitForScene('play');
+    await assertTwoPeople(page, `${keys.join(' and ')} at once`);
+  }
+
+  const first = await openWithComputer();
+  await first.page.keyboard.press(enterKey);
+  await first.stepper.step(20);
+  assert.deepEqual(await first.page.evaluate(() => window.game.scene.getScene('title').seats.map(({ ready }) => ready)), [false, true], 'the second person sits and is ready');
+  await first.page.keyboard.press(spaceKey);
+  await first.stepper.waitForScene('play');
+  await assertTwoPeople(first.page, 'Enter, then Space');
+
+  const late = await openWithComputer();
+  await late.page.keyboard.press(spaceKey);
+  await late.stepper.waitForScene('play');
+  assert.equal((await readRoundData(late.page)).partner, 'computer');
+  await late.stepper.step(40);
+  await late.page.keyboard.press(enterKey);
+  await late.stepper.step(3);
+  await late.stepper.waitForScene('play');
+  await assertTwoPeople(late.page, 'Enter while the name of the street shows');
+  console.log('ok   Enter takes the seat of the computer: before Space, together with it, and while the name of the street shows');
+}
+
 const browser = await chromium.launch();
 try {
   await checkPair(browser);
   await checkComputer(browser);
+  await checkSeat(browser);
 } finally {
   await browser.close();
 }

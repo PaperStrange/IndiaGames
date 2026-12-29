@@ -76,9 +76,19 @@ Each cell gives practised and strangers [M].
 |---|---|---|---|---|---|
 | 1 | "Plain Street" | The plain rule, three panes | 96%, 72% | 84%, 35% | the same as one behind the other |
 | 2 | "Rush Hour: lift again and again" | 1.4 to 1.8 seconds between cars, 2.0 to 2.6 in 15%, three panes | 94%, 62% | 7%, 4% | the same as one behind the other |
-| 3 | "Trucks: too tall! Turn the glass." | Lanes one and three carry trucks with 2.4 to 2.8 seconds between them; 1.4 to 1.6 seconds between the cars of the middle lane; two panes | 7%, 5% | 0%, 2% | 95%, 45% |
+| 3 | "Trucks: too tall!", "Trucks: turn the glass. Cars: lift it." | Lanes one and three carry trucks with 2.4 to 2.8 seconds between them; 1.4 to 1.6 seconds between the cars of the middle lane; two panes | 7%, 5% | 0%, 2% | 95%, 45% |
 
-On Truck Street the next best plan is a pair that stays one behind the other and waits for a gap for the whole pane: 70% (strangers 21%), 24 points behind the turn for both kinds of pair [M]. Clumsier strangers win 46% of round 1, 38% of round 2 and 30% of round 3 with the best plan of each. Round 1 is therefore won by the two kinds of strangers in 72% and 46% of the rounds; which of them a real pair is, only people show. After round 3 the list starts again with round 2. The sign with the shape of the truck stands at both ends of its lane from the first moment of the round, and the line under the name says the rule in words.
+On Truck Street the next best plan is a pair that stays one behind the other and waits for a gap for the whole pane: 70% (strangers 21%), 24 points behind the turn for both kinds of pair [M]. Clumsier strangers win 46% of round 1, 38% of round 2 and 30% of round 3 with the best plan of each. Round 1 is therefore won by the two kinds of strangers in 72% and 46% of the rounds; which of them a real pair is, only people show. After round 3 the list starts again with round 2. On Truck Street each lane has a sign at both ends for the whole round: the truck lanes a pane along the lane beside a truck, the car lane a pane across it with a car under it. The line under the name says both rules in words. The lesson of the turn has two halves: behind the first truck lane, passed side by side, it says "turn it back, then lift for the cars", until a car has passed under the glass or the car lane lies behind both.
+
+**Help after lost rounds.** After two rounds lost in a row the street asks for one pane fewer, never for less than one, until the pair wins (`HELP` in `src/tuning.js`). The line before the round says so: "The street gives you one: two panes". With one pane fewer, strangers and clumsy strangers win [M, table 7 of `model/TABLES.md`]:
+
+| Round | Strangers, the plain goal | Strangers, one fewer | Clumsy strangers, the plain goal | Clumsy strangers, one fewer |
+|---|---|---|---|---|
+| 1 | 72% | 93% | 47% | 76% |
+| 2 | 62% | 90% | 37% | 71% |
+| 3 | 45% | 87% | 30% | 74% |
+
+**What the street says while the pair plays** (`HINTS` in `src/tuning.js`). The building that the pane goes to has a frame as long as the pane is carried. An arrow on the ground in front of the pair shows the way from each new pane on until both are behind the first lane, and again when the pane has made no way for 4 seconds. The first delivery of a sitting says "Next pane: back the other way!". In the last 1.4 seconds of the arms the heads hang and sweat flies; then "Arms tired!" stands at that player, and a pane lost by it says "Arms gave out!". The second smash of one kind in a round brings back the lesson that prevents it. A pair that has stood for 5 seconds sees a frame blink around its lesson; with reduced motion the frame stands still.
 
 ### The sound of the lift
 

@@ -17,7 +17,7 @@ export const END_REASONS = ['beatStreet', 'streetWins'];
 
 // 两个 bot 在 Node 里用 src/rules.js 玩完一局，返回这一局的按键与最后的状态。
 // changes 的每一项是 { fromStep, codes }：从第 fromStep 步起按住的键正好是 codes（Set）。
-// events 是全部的 event，每一项还有 step：它在前进这么多步之后出现在画面上
+// events 是全部的 event，每一项还有 step：它在前进这么多步之后出现在画面上。onStep(round, stepCount) 在每一步之后执行
 export function scriptRound({ roundName = 'plainStreet', seed, secondVersion = [], panesGiven = 0, plan = 'under', people = 'practised', onStep = () => {} }) {
   const changes = [];
   const allEvents = [];
@@ -95,6 +95,17 @@ const oneLifts = (player) => () => NO_HANDS.map((input, index) => ({ ...input, l
 export const HAPPENINGS = {
   // 两个人都站在车道外面，玻璃低低地横在第一条车道上
   low: { type: 'smash', details: { cause: 'low' }, decide: walkTo(firstIsland) },
+  // 第一条车道的车靠近时，两个人举起玻璃让它从下面开过
+  passedUnder: {
+    type: 'passedUnder',
+    details: {},
+    decide(round) {
+      const lift = round.vehicles.some(({ lane, y }) => lane === 0 && Math.abs(y - round.pose.y) < 300);
+      return walkTo(firstIsland)(round).map((input) => ({ ...input, lift }));
+    },
+  },
+  // 两个人一直举着，停在第一条车道的两边，手臂用完力气的时候车开过来
+  armsGaveOut: { type: 'smash', details: { cause: 'low' }, decide: (round) => walkTo(firstIsland)(round).map((input) => ({ ...input, lift: true })) },
   tall: { type: 'smash', details: { cause: 'tall' }, decide: walkTo(firstIsland) },
   // 走在前面的人站在车道中间
   worker: { type: 'smash', details: { cause: 'worker' }, decide: walkTo(({ lanes }) => lanes[0].center) },
@@ -168,7 +179,7 @@ function describePractice() {
 //   players   两个人的图形，按玩家编号排列
 //   marks     此刻显示在人头顶的警告标记，每一项是 { object, player }
 //   pane, arms  画着玻璃与两个人的力气的 Graphics
-//   things    场地上其余的图形：车、箭头、裂纹、卡车牌、商店与货车
+//   things    场地上其余的图形：车、箭头、裂纹、车道的牌子、指路的箭头、商店与货车
 //   ground    地面的矩形，打碎与送到的时候它换颜色
 //   signalShapes  地面上此刻显示的信号图形，每一项是一个 Graphics
 //   passing   显示片刻的文字与爆发图形，它们在街的上面、HUD 的下面
@@ -177,7 +188,7 @@ function listStreet() {
   const { figures, marks, paneGraphics, armsGraphics } = play.street;
   const shown = play.children.list.filter(({ visible }) => visible);
   const passing = shown.filter(({ type, depth }) => (type === 'Text' || type === 'Image') && depth > marks[0].depth && depth < play.timeText.depth);
-  const thingTextures = ['vehicle-', 'arrow', 'crack', 'shop', 'van', 'truck-sign'];
+  const thingTextures = ['vehicle-', 'arrow', 'crack', 'shop', 'van', 'lane-sign', 'way-arrow'];
   const onGround = shown.filter(({ depth }) => depth === 0);
   return {
     ground: onGround.find(({ type }) => type === 'Rectangle'),

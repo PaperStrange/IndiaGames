@@ -25,7 +25,8 @@ const SHAKE_MARGIN = 40;
 const GOAL_PLACE = { x: 8, y: 32, widest: 472 };
 // 时钟的每一段上面是这一段时间里要送到的玻璃：玻璃已经填满而下面的一段还是白色，两个人就领先
 const CLOCK_BAR = { x: 540, y: 44, width: 420, height: 13 };
-const OUTLINE_Y = 19;
+const OUTLINE_Y = 23;
+const OUTLINE_SCALE = 0.84;
 const TIME_PLACE = { x: 974, y: 32 };
 const BANNER = { nameY: 250, lineY: 340 };
 // 街让出一块玻璃的那一句，在街名与说明的下面
@@ -89,7 +90,7 @@ export class PlayScene extends Phaser.Scene {
     this.goalText = fitWidth(goal, SIZES.smallestText, GOAL_PLACE.widest).setOrigin(0, 0.5).setDepth(HUD_DEPTH);
     const { panesNeeded } = this.state;
     this.outlines = Array.from({ length: panesNeeded }, (unused, index) =>
-      this.add.image(CLOCK_BAR.x + (CLOCK_BAR.width * (index + 0.5)) / panesNeeded, OUTLINE_Y, 'outline').setDepth(HUD_DEPTH),
+      this.add.image(CLOCK_BAR.x + (CLOCK_BAR.width * (index + 0.5)) / panesNeeded, OUTLINE_Y, 'outline').setScale(OUTLINE_SCALE).setDepth(HUD_DEPTH),
     );
     this.clockGraphics = this.add.graphics().setDepth(HUD_DEPTH);
     this.timeText = addText(this, TIME_PLACE.x, TIME_PLACE.y, '', 34).setOrigin(0, 0.5).setDepth(HUD_DEPTH);

@@ -1,9 +1,8 @@
-import { addGround, drawArms, drawPane, drawShards, paneEnd, PLAYER_FIGURE, poseTexture, vehicleTexture } from '../art.js';
+import { addGround, carryTexture, drawArms, drawPane, drawShards, paneEnd, PLAYER_FIGURE, poseTexture, vehicleTexture } from '../art.js';
 import { prefersReducedMotion } from '../motion.js';
 import { NO_INPUT } from '../rules.js';
 import { strainPoses } from '../sign-figures.js';
-import { HINTS } from '../tuning.js';
-import { addLaneSigns, WaySigns } from './way-signs.js';
+import { WaySigns } from './way-signs.js';
 
 // 把 rules.js 的一个 round 画出来：车、玻璃、两个人、手臂的力气、车道的箭头。play scene 与标题画面的试搬都使用它。
 // 车身的图形与规则里的车身一样大，人不会与车身重叠，所以人画在全部车的上面；玻璃在车与人之间，从不遮住头。
@@ -14,17 +13,14 @@ const WALK_FRAME_DISTANCE = 26;
 const STILL_DISTANCE = 0.2;
 const FACING_DISTANCE = 24;
 const ARROW_DISTANCE = 32;
-const TRUCK_SIGN_DISTANCE = { lane: 50, edge: 48 };
+const TRUCK_SIGN_DISTANCE = { lane: 50, edge: 60 };
+const CAR_SIGN_FROM_EDGE = 116;
 const SMASH_POSES = { worker: 'smashWorker', low: 'smashLow', tall: 'smashTall', slide: 'smashSlide' };
 // head 是图标的中心到脚的距离，edge 是它到 HUD 的距离
 const PARTNER_SIGN_DISTANCE = { head: 185, edge: 22 };
 const PARTNER_SIGN_SCALE = 0.6;
 // 警告的中心到脚的距离，它放大的一刻的一半大小，以及它在头的旁边时离人的中线的距离
-const MARK_PLACE = { aboveFeet: 208, halfSize: 40, aside: 54 };
-
-// 举着的手臂快要没有力气的时候，身体左右抖动
-const TREMBLE = { distance: 4, stepSeconds: 0.05 };
-const isFailing = ({ lifting, armSecondsLeft, tiredSecondsLeft }) => tiredSecondsLeft > 0 || (lifting && armSecondsLeft <= HINTS.failingSeconds);
+const MARK_PLACE = { aboveFeet: 208, halfSize: 40, aside: 68 };
 
 const middle = ([first, second]) => ({ x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 });
 
@@ -51,10 +47,10 @@ export class StreetView {
       const shop = scene.add.image(150, hudHeight + 76, 'shop').setDepth(STREET_DEPTHS.building);
       const van = scene.add.image(round.tuning.view.width - 110, hudHeight + 96, 'van').setDepth(STREET_DEPTHS.building);
       this.waySigns = new WaySigns(scene, { left: shop, right: van });
-      addLaneSigns(scene, round, hudHeight, STREET_DEPTHS.building);
     }
     this.hudHeight = hudHeight;
     this.truckSigns = hasStreet ? this.addTruckSigns(round, hudHeight) : [];
+    if (this.truckSigns.length > 0) this.addCarSigns(round, hudHeight);
     this.arrows = hasStreet
       ? round.lanes.map(({ center, heading }) =>
           scene.add
@@ -82,8 +78,17 @@ export class StreetView {
       .filter(({ kind }) => !tuning.vehicles[kind].fitsUnder)
       .flatMap(({ center, left, right }) => {
         const x = center < width / 2 ? right + TRUCK_SIGN_DISTANCE.lane : left - TRUCK_SIGN_DISTANCE.lane;
-        return [hudHeight + TRUCK_SIGN_DISTANCE.edge, height - TRUCK_SIGN_DISTANCE.edge].map((y) => this.scene.add.image(x, y, 'truck-sign').setDepth(STREET_DEPTHS.building));
+        return [hudHeight + TRUCK_SIGN_DISTANCE.edge, height - TRUCK_SIGN_DISTANCE.edge].map((y) => this.scene.add.image(x, y, 'lane-sign-truck').setDepth(STREET_DEPTHS.building));
       });
+  }
+
+  // 有卡车道的街上，玻璃过得去的车道两端也各有一块牌子，在车道的地面上，车从它的上面开过
+  addCarSigns({ lanes, tuning }, hudHeight) {
+    for (const { center } of lanes.filter(({ kind }) => tuning.vehicles[kind].fitsUnder)) {
+      for (const y of [hudHeight + CAR_SIGN_FROM_EDGE, tuning.view.height - CAR_SIGN_FROM_EDGE]) {
+        this.scene.add.image(center, y, 'lane-sign-car').setDepth(STREET_DEPTHS.building);
+      }
+    }
   }
 
   // signalX 是这件事发生的 x
@@ -96,9 +101,7 @@ export class StreetView {
 
   // inputs 是得到这个 round 的那一步的操作，形状与 rules.js 的 step 相同。showsWay 为 true 时出现指路的箭头
   update(round, seconds, inputs, showsWay = false) {
-    const strains = round.phase === 'carry' ? strainPoses(round.workers, inputs) : [null, null];
-    // 手臂快要没有力气的样子代替别的样子，直到力气用完之后的休息结束
-    this.strains = strains.map((strain, player) => (round.phase === 'carry' && isFailing(round.workers[player]) ? 'tired' : strain));
+    this.strains = round.phase === 'carry' ? strainPoses(round.workers, inputs) : [null, null];
     this.poses = this.strains.map((strain) => strain ?? 'stand');
     if (this.updateGround !== undefined) {
       this.updateStreet(round, seconds);
@@ -188,19 +191,16 @@ export class StreetView {
       return;
     }
     if (this.strains[player] !== null) {
-      figure.setTexture(poseTexture(player, this.strains[player]));
-      if (worker.lifting && this.strains[player] === 'tired' && !this.reducedMotion) {
-        figure.x += Math.floor(worker.armSecondsLeft / TREMBLE.stepSeconds) % 2 === 0 ? TREMBLE.distance : -TREMBLE.distance;
-      }
+      figure.setTexture(carryTexture(player, this.strains[player], worker));
       return;
     }
     const isUp = worker.height >= 0.5;
     if (moved < STILL_DISTANCE || this.reducedMotion) {
-      figure.setTexture(poseTexture(player, isUp ? 'liftStand' : 'stand'));
+      figure.setTexture(carryTexture(player, isUp ? 'liftStand' : 'stand', worker));
       return;
     }
     this.walkedDistances[player] += moved;
     const frame = Math.floor(this.walkedDistances[player] / WALK_FRAME_DISTANCE) % 2 === 0 ? 'One' : 'Two';
-    figure.setTexture(poseTexture(player, `${isUp ? 'liftWalk' : 'walk'}${frame}`));
+    figure.setTexture(carryTexture(player, `${isUp ? 'liftWalk' : 'walk'}${frame}`, worker));
   }
 }

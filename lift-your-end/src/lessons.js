@@ -20,7 +20,7 @@ import { HINTS, TUNING } from './tuning.js';
 //   lift     两个人一起举着，一辆车从下面开过
 export const LESSONS = [
   { id: 'walk', control: 'steer', textKey: 'lessonWalk' },
-  { id: 'turn', control: 'steer', textKey: 'lessonTurn', laneKind: 'truck', sign: 'turn-sign', second: { textKey: 'lessonTurnBack', sign: 'lane-sign-car' } },
+  { id: 'turn', control: 'steer', textKey: 'lessonTurn', laneKind: 'truck', sign: 'lane-sign-truck',second: { textKey: 'lessonTurnBack', sign: 'lane-sign-car' } },
   { id: 'lift', control: 'lift', textKey: 'lessonLift' },
 ];
 

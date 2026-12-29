@@ -168,11 +168,11 @@ export function readMeasures({ entries, keyOwners, tapMilliseconds, savedAtMilli
 const show = (value) => (value === null ? 'never' : `${value.toFixed(1)} s`);
 
 // 一局在街上发生的事写成一行。tally 的时间与 dragSeconds 是一局自己的时钟，暂停与街名显示的时间不算
-function describeStreet({ seed, roundName, secondVersion, won, delivered, panesNeeded, tally }, index) {
+function describeStreet({ seed, roundName, secondVersion, won, delivered, panesNeeded, panesGiven, tally }, index) {
   const { smashes, lifts, togetherShare, firstPassedSeconds, dragSeconds } = tally;
   const describeSmash = ({ cause, player, atSeconds }) => `${cause}${player === null ? '' : ` at the end of player ${player + 1}`} at ${show(atSeconds)}`;
   return [
-    `round ${index + 1}: ${roundName}, seed ${seed}${secondVersion.length === 0 ? '' : `, with ${secondVersion.join(' and ')}`}, ${won ? 'won' : 'lost'} with ${delivered} of ${panesNeeded} panes`,
+    `round ${index + 1}: ${roundName}, seed ${seed}${secondVersion.length === 0 ? '' : `, with ${secondVersion.join(' and ')}`}, ${won ? 'won' : 'lost'} with ${delivered} of ${panesNeeded} panes${panesGiven > 0 ? ` (${panesGiven} given by the street)` : ''}`,
     `smashed ${smashes.length}${smashes.length === 0 ? '' : ` (${smashes.map(describeSmash).join(', ')})`}`,
     `${lifts} lifts${togetherShare === null ? '' : `, ${Math.round(togetherShare * 100)}% together`}`,
     firstPassedSeconds === null ? 'no car passed under the glass' : `first car under the glass at ${show(firstPassedSeconds)}`,

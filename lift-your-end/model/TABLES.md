@@ -178,3 +178,28 @@ Player 2 is the partner of the game (`src/partner.js`): the values of the practi
 | truckStreet | practised | 84.0% | 1.78 | 2.25 | 1.23 | 0.38 | 0.61 | 0.03 | 31.5 | 58% |
 | truckStreet | strangers | 69.0% | 1.57 | 3.44 | 1.60 | 0.44 | 1.29 | 0.10 | 35.8 | 57% |
 | truckStreet | clumsyStrangers | 59.0% | 1.43 | 3.79 | 1.46 | 0.70 | 1.48 | 0.15 | 34.8 | 57% |
+
+## 7. One pane fewer after two lost rounds in a row
+
+Command: `node lift-your-end/model/tables.mjs given 600`, seed 20261229, 600 rounds a row. A row with "1 pane given" asks for one pane fewer than the street has (`HELP` in `src/tuning.js`).
+
+| Round, second version | Plan | Pair | Won | Panes delivered | Panes smashed | of it: worker hit | of it: pane low | of it: truck too tall | of it: slid off | Second of the win | Delivered or smashed by second 10 | Same, or a car has passed under | Lifts within 0.25 s | Longest time without influence (s) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| plainStreet | under | practised | 96.3% | 2.95 | 0.28 | 0.25 | 0.02 | 0.00 | 0.01 | 34.7 | 81.5% | 100.0% | 82% | 2.02 |
+| plainStreet, 1 pane given | under | practised | 99.2% | 1.99 | 0.19 | 0.17 | 0.01 | 0.00 | 0.01 | 22.6 | 81.5% | 100.0% | 81% | 2.02 |
+| plainStreet | under | strangers | 72.2% | 2.65 | 1.86 | 1.50 | 0.32 | 0.00 | 0.05 | 42.1 | 69.5% | 100.0% | 61% | 2.02 |
+| plainStreet, 1 pane given | under | strangers | 93.0% | 1.93 | 1.32 | 1.06 | 0.23 | 0.00 | 0.03 | 30.9 | 69.5% | 100.0% | 61% | 2.02 |
+| plainStreet | under | clumsyStrangers | 46.5% | 2.18 | 3.15 | 2.16 | 0.88 | 0.00 | 0.11 | 45.3 | 73.8% | 100.0% | 53% | 2.02 |
+| plainStreet, 1 pane given | under | clumsyStrangers | 75.8% | 1.72 | 2.44 | 1.70 | 0.66 | 0.00 | 0.09 | 34.7 | 73.8% | 100.0% | 53% | 2.02 |
+| rushHour | under | practised | 93.8% | 2.93 | 0.21 | 0.19 | 0.02 | 0.00 | 0.00 | 36.0 | 74.0% | 100.0% | 84% | 2.02 |
+| rushHour, 1 pane given | under | practised | 99.3% | 1.99 | 0.15 | 0.14 | 0.01 | 0.00 | 0.00 | 24.1 | 74.0% | 100.0% | 83% | 2.02 |
+| rushHour | under | strangers | 62.3% | 2.51 | 1.88 | 1.44 | 0.40 | 0.00 | 0.03 | 43.6 | 66.7% | 100.0% | 64% | 2.02 |
+| rushHour, 1 pane given | under | strangers | 89.5% | 1.88 | 1.33 | 1.04 | 0.28 | 0.00 | 0.01 | 32.6 | 66.7% | 100.0% | 64% | 2.02 |
+| rushHour | under | clumsyStrangers | 37.3% | 2.05 | 3.33 | 2.24 | 1.02 | 0.00 | 0.07 | 45.6 | 72.2% | 100.0% | 55% | 2.02 |
+| rushHour, 1 pane given | under | clumsyStrangers | 71.3% | 1.67 | 2.58 | 1.73 | 0.79 | 0.00 | 0.06 | 36.0 | 72.2% | 100.0% | 55% | 2.02 |
+| truckStreet | choose | practised | 95.0% | 1.95 | 1.68 | 1.05 | 0.24 | 0.33 | 0.06 | 28.5 | 100.0% | 100.0% | 61% | 2.02 |
+| truckStreet, 1 pane given | choose | practised | 99.8% | 1.00 | 0.60 | 0.26 | 0.04 | 0.26 | 0.04 | 12.0 | 100.0% | 100.0% | 49% | 2.02 |
+| truckStreet | choose | strangers | 45.3% | 1.32 | 5.31 | 2.17 | 0.69 | 2.24 | 0.22 | 38.3 | 85.8% | 100.0% | 49% | 2.02 |
+| truckStreet, 1 pane given | choose | strangers | 87.2% | 0.87 | 2.83 | 0.88 | 0.35 | 1.43 | 0.18 | 21.9 | 85.8% | 100.0% | 41% | 2.02 |
+| truckStreet | choose | clumsyStrangers | 30.2% | 1.04 | 6.36 | 2.47 | 1.03 | 2.58 | 0.28 | 39.9 | 87.2% | 99.5% | 42% | 2.02 |
+| truckStreet, 1 pane given | choose | clumsyStrangers | 73.7% | 0.74 | 4.03 | 1.30 | 0.65 | 1.83 | 0.24 | 24.2 | 87.2% | 99.5% | 36% | 2.02 |

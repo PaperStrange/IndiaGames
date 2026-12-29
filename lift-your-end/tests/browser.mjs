@@ -14,8 +14,9 @@ import { GAME_LOOK_ID, LOOKS } from '../src/looks/index.js';
 import { NO_INPUT } from '../src/rules.js';
 import { seedAfter, SITTING_ROUNDS } from '../src/sitting.js';
 import { STEPS_PER_SECOND } from '../src/steps.js';
-import { TUNING, tuningForRound } from '../src/tuning.js';
-import { codesForInputs, findScript, LONGEST_ROUND_SECONDS, PLAYER_KEYS, readPractice, readResult, readRound, scriptHappenings, scriptRound } from './game.mjs';
+import { HELP, HINTS, TUNING, tuningForRound } from '../src/tuning.js';
+import { createTurnWatch, watchTurn } from '../src/turn-watch.js';
+import { codesForInputs, cutScript, findScript, LONGEST_ROUND_SECONDS, PLAYER_KEYS, readPractice, readResult, readRound, scriptHappenings, scriptRound } from './game.mjs';
 import { FLOORS, PHONE_VIEWPORT } from './look-measures.mjs';
 import { openStepped, openTitle, readAccessibilityTree, takeOverTime, watch, watchAudio } from './page.mjs';
 import {
@@ -52,6 +53,28 @@ const SMALLEST_TRAVEL = 10;
 
 const passed = (line) => console.log(`ok   ${line}`);
 const gameUrl = (parameters = {}) => `${baseUrl}?${new URLSearchParams({ seed: 7, lang: 'en', ...parameters })}`;
+
+// 两个人并排送到第一块玻璃，再往回走过一条车道，站在安全岛上。返回 { seed, script, steps }，steps 是各个时刻的步数
+function findWayBack() {
+  for (let seed = 7; seed < 207; seed += 1) {
+    const steps = { delivered: null, crossed: null, onIsland: null };
+    const script = scriptRound({
+      seed,
+      plan: 'sideways',
+      onStep({ workers, lanes, direction, delivered, smashed, phase }, stepCount) {
+        if (delivered !== 1 || smashed > 0) return;
+        steps.delivered ??= stepCount;
+        if (direction !== -1 || phase !== 'carry') return;
+        if (workers.every(({ x }) => x <= lanes[2].left)) steps.crossed ??= stepCount;
+        if (workers.every(({ x }) => x < lanes[2].left - ISLAND_MARGIN && x > lanes[1].right + ISLAND_MARGIN)) steps.onIsland ??= stepCount;
+      },
+    });
+    if (steps.onIsland !== null && steps.onIsland < (TUNING.roundSeconds - 8) * STEPS_PER_SECOND) return { seed, script, steps };
+  }
+  throw new Error('no seed brings one pane across side by side and half of the way back');
+}
+// 站在安全岛上的人离车道至少这么远
+const ISLAND_MARGIN = 35;
 
 // 打开一个由检查推进的页面，返回 { context, page, stepper }
 async function openGame(name, { parameters, contextOptions = {}, stepsPerDrawing } = {}) {
@@ -271,7 +294,8 @@ async function checkHappenings() {
     const names = roundNames[round.roundName];
     if (names !== undefined) {
       await waitForClock(stepper);
-      const script = scriptHappenings({ roundName: round.roundName, seed, names });
+      const { panesGiven } = await readRound(page);
+      const script = scriptHappenings({ roundName: round.roundName, seed, names, panesGiven });
       const notable = script.events.filter(({ type }) => type === 'smash' || type === 'tired');
       const played = await playScript(page, stepper, script, async () => {}, {
         stops: [...new Set(notable.map(({ step }) => step))],
@@ -685,11 +709,143 @@ async function checkTouch(locale, viewport) {
   passed(`${label}: taps start, pause, mute, resume and restart; every touch target has ${SMALLEST_TARGET_CSS_PIXELS} CSS px or more; held upright the hint shows and the round pauses`);
 }
 
+// ---------- 下一块玻璃的方向：箭头、目标建筑的边框、第一次送到时的文字 ----------
+async function checkWay() {
+  const { seed, script, steps } = findWayBack();
+  const { context, page, stepper } = await openGame('the way of the next pane', { parameters: { seed } });
+  await startRound(page, stepper);
+  await waitForClock(stepper);
+  const newPaneStep = steps.delivered + Math.ceil(TUNING.pane.handoverSeconds * STEPS_PER_SECOND) + 2;
+  await playScript(page, stepper, cutScript(script, steps.onIsland), async () => {}, {
+    stops: [steps.delivered - 1, steps.delivered, newPaneStep, steps.crossed],
+    atStop: async (stop) => {
+      const { way, words } = await readRound(page);
+      if (stop === steps.delivered - 1) assert.equal(way.goal, 'right', 'the building on the right is the goal of the first pane');
+      if (stop === steps.delivered) {
+        const count = fillText(ENGLISH.deliveredCount, { delivered: 1, needed: TUNING.targetPanes });
+        assert.deepEqual(words, [`${count}\n${ENGLISH.nextPaneBack}`], 'the first delivery says where the next pane goes');
+      }
+      if (stop === newPaneStep) assert.deepEqual(way, { arrow: -1, goal: 'left' }, 'the arrow and the marked building show the way back');
+      if (stop === steps.crossed) assert.equal(way.arrow, null, 'the arrow leaves behind the first lane');
+    },
+  });
+  await stepper.step((HINTS.noWaySeconds - 1) * STEPS_PER_SECOND);
+  assert.equal((await readRound(page)).way.arrow, null, 'the arrow stays away while the pair rests for a moment');
+  await stepper.step(1.5 * STEPS_PER_SECOND);
+  const { way, round } = await readRound(page);
+  assert.equal(round.delivered, 1);
+  assert.deepEqual(way, { arrow: -1, goal: 'left' }, 'after four seconds without way the arrow is back');
+  passed('after the first delivery the words, the arrow and the marked building name the way back; the arrow leaves behind the first lane and returns after 4 seconds without way');
+  await context.close();
+}
+
+// ---------- 站着不动、手臂用完力气、教学再次出现、街让出一块、转玻璃的后一半 ----------
+async function checkHelp() {
+  const scriptSecond = (seed) => scriptHappenings({ roundName: SITTING_ROUNDS[1], seed: seedAfter(seed), names: ['passedUnder', 'armsGaveOut', 'low'] });
+  // 一共打碎两次，都是玻璃太低。第一次的时候手臂正在休息，在这之前有车从玻璃下面开过
+  const isWanted = ({ events }) => {
+    const smashes = events.filter(({ type }) => type === 'smash');
+    const [first] = smashes;
+    const tired = events.find(({ type }) => type === 'tired');
+    const isResting = tired !== undefined && first.step > tired.step && first.step - tired.step < TUNING.lift.tiredSeconds * STEPS_PER_SECOND;
+    return smashes.length === 2 && isResting && events.some(({ type, step }) => type === 'passedUnder' && step < first.step);
+  };
+  // 第三局，以及转玻璃的前一半与后一半做到的步数
+  const scriptThird = (seed) => {
+    let turnWatch = createTurnWatch();
+    const turnSteps = { turned: null, done: null };
+    const script = scriptRound({
+      roundName: SITTING_ROUNDS[2],
+      seed: seedAfter(seedAfter(seed)),
+      plan: 'choose',
+      panesGiven: HELP.panesGiven,
+      onStep(round, stepCount) {
+        turnWatch = watchTurn(turnWatch, round);
+        if (turnWatch.turned) turnSteps.turned ??= stepCount;
+        if (turnWatch.done) turnSteps.done ??= stepCount;
+      },
+    });
+    return { script, turnSteps };
+  };
+  // 两个人并排走过卡车道之后还要过小汽车道；最多打碎一次，所以没有教学再次出现
+  const hasBothHalves = ({ script, turnSteps }) => turnSteps.done > turnSteps.turned && script.events.filter(({ type }) => type === 'smash').length <= 1;
+  const seed = Array.from({ length: 200 }, (unused, index) => index + 1).find((candidate) => isWanted(scriptSecond(candidate)) && hasBothHalves(scriptThird(candidate)));
+  const { context, page, stepper } = await openGame('help', { parameters: { seed } });
+  await startRound(page, stepper);
+  await waitForClock(stepper);
+  await stepper.step((HINTS.noWaySeconds - 0.2) * STEPS_PER_SECOND);
+  assert.equal((await readRound(page)).way.arrow, null);
+  await stepper.step(0.4 * STEPS_PER_SECOND);
+  const standing = await readRound(page);
+  assert.equal(standing.way.arrow, 1, 'a pair that stands at the start sees the arrow after 4 seconds');
+  assert.equal(standing.lessonFrameShows, false);
+  await stepper.step((HINTS.standSeconds - HINTS.noWaySeconds) * STEPS_PER_SECOND);
+  assert.equal((await readRound(page)).lessonFrameShows, true, 'after 5 seconds the lesson is framed');
+  await page.keyboard.down(KEYS_ONE.up);
+  await stepper.step(6);
+  assert.equal((await readRound(page)).lessonFrameShows, false, 'the frame leaves with the first step');
+  await page.keyboard.up(KEYS_ONE.up);
+  await stepToResult(stepper);
+  await stepper.step(RESULT_HOLD_STEPS);
+
+  await startNextRound(page, stepper);
+  assert.equal((await readRound(page)).panesGiven, 0, 'one lost round gives nothing');
+  await waitForClock(stepper);
+  const script = scriptSecond(seed);
+  const smashSteps = script.events.filter(({ type }) => type === 'smash').map(({ step }) => step);
+  const tiredStep = script.events.find(({ type }) => type === 'tired').step;
+  const liftLessons = [ENGLISH.keySpace, ENGLISH.keyEnter].map((control) => fillText(ENGLISH.lessonLift, { control }));
+  await playScript(page, stepper, script, async () => {}, {
+    stops: [tiredStep - 30, tiredStep, ...smashSteps],
+    atStop: async (stop) => {
+      const { words, poses, lessons } = await readRound(page);
+      if (stop === tiredStep - 30) assert.ok(poses.every((pose) => pose.endsWith('Tired')), `both heads hang before the arms give out: ${poses}`);
+      if (stop === tiredStep) assert.deepEqual(words, [ENGLISH.armsTired, ENGLISH.armsTired], 'the words stand at each player');
+      if (stop === smashSteps[0]) {
+        assert.ok(words.includes(ENGLISH.smashArms) && !words.includes(ENGLISH.smashLow), `the smash names the arms: ${words}`);
+        assert.deepEqual(lessons, [null, null], 'every lesson is learned');
+      }
+      if (stop === smashSteps[1]) {
+        assert.ok(words.includes(ENGLISH.smashLow), `the smash names the low pane: ${words}`);
+        assert.deepEqual(lessons, liftLessons, 'the second smash of one kind brings its lesson back');
+      }
+    },
+  });
+  await stepToResult(stepper);
+  await stepper.step(RESULT_HOLD_STEPS);
+
+  await startNextRound(page, stepper);
+  await assertShows(page, 'play', ENGLISH.givenOne);
+  await assertShows(page, 'play', ENGLISH.lineTruckStreet);
+  const third = await readRound(page);
+  assert.deepEqual([third.panesGiven, third.round.panesNeeded], [1, 1], 'after two lost rounds the street asks for one pane fewer');
+  await waitForClock(stepper);
+  const { script: turnScript, turnSteps } = scriptThird(seed);
+  const steerLessons = (textKey) => [ENGLISH.keysSteerPlayerOne, ENGLISH.keysSteerPlayerTwo].map((control) => fillText(ENGLISH[textKey], { control }));
+  assert.deepEqual(third.lessons, steerLessons('lessonTurn'));
+  const played = await playScript(page, stepper, turnScript, async () => {}, {
+    stops: [turnSteps.turned, turnSteps.done],
+    atStop: async (stop) => {
+      const { lessons } = await readRound(page);
+      if (stop === turnSteps.turned) assert.deepEqual(lessons, steerLessons('lessonTurnBack'), 'behind the first truck lane the lesson says its second half');
+      else assert.deepEqual(lessons, [null, null], 'the lesson leaves with the car lane');
+    },
+  });
+  assert.deepEqual(played, asJson(turnScript.round));
+  await stepToResult(stepper);
+  const { panesGiven, panesNeeded, sitting } = await readResult(page);
+  assert.deepEqual([panesGiven, panesNeeded, sitting.lossesInRow], [1, 1, turnScript.round.won ? 0 : 3], 'the result holds the number of panes asked for');
+  passed('a standing pair sees the arrow and the framed lesson; tired arms change the figure, say so and name the smash; a second low pane brings the lesson back; two lost rounds take one pane away; the turn has its second half');
+  await context.close();
+}
+
 const CHECKS = {
   title: checkTitle,
   versions: checkSecondVersions,
   outcomes: checkOutcomes,
   smashes: checkHappenings,
+  way: checkWay,
+  help: checkHelp,
   pause: checkPause,
   calm: () => checkMotion('reduce'),
   motion: () => checkMotion('no-preference'),
