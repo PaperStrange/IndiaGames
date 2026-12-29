@@ -76,12 +76,29 @@ export const measureSounds = async (sounds, { withMusic = false, renderedSeconds
     }),
   );
 
-// 噪声每一次都不同。把同样的声音计算 RENDERING_COUNT 次，返回响度在中间的那一次
+// 噪声每一次都不同。把同样的声音计算 RENDERING_COUNT 次，每一个数值都返回次序在中间的那一个
 const RENDERING_COUNT = 9;
 export async function measureTypical(sounds) {
   const measured = [];
   for (let count = 0; count < RENDERING_COUNT; count += 1) measured.push(await measureSounds(sounds));
-  return measured.toSorted((first, second) => first.loudness - second.loudness)[Math.floor(RENDERING_COUNT / 2)];
+  const middleOf = (name) => measured.map((values) => values[name]).toSorted((first, second) => first - second)[Math.floor(RENDERING_COUNT / 2)];
+  return { loudness: middleOf('loudness'), peakDecibels: middleOf('peakDecibels'), hertz: middleOf('hertz') };
+}
+
+// 同一个声音计算 RENDERING_COUNT 次，返回其中最长的一次的秒数：从声音开始，到最后一段不低于最响的一段 −30 dB。每段 10 毫秒
+export async function measureLongest(name, details) {
+  const partLength = SAMPLE_RATE / 100;
+  let longestSeconds = 0;
+  for (let count = 0; count < RENDERING_COUNT; count += 1) {
+    const samples = await render(1.5, () => SOUNDS[name](createInstruments(), START_SECONDS, details));
+    const energies = Array.from({ length: samples.length / partLength }, (value, part) =>
+      samples.subarray(part * partLength, (part + 1) * partLength).reduce((sum, sample) => sum + sample * sample, 0),
+    );
+    const smallestEnergy = Math.max(...energies) / 1000;
+    const lastPart = energies.findLastIndex((energy) => energy >= smallestEnergy);
+    longestSeconds = Math.max(longestSeconds, (lastPart + 1) / 100 - START_SECONDS);
+  }
+  return longestSeconds;
 }
 
 // 标准给出的参考：一个声道里 0 dBFS、997 Hz 的正弦波是 −3.01 LKFS

@@ -22,7 +22,7 @@ const TONE_LAYERS = {
   ring1: { type: 'sine', attack: RISE_SECONDS, decay: 0.35, volume: -12 },
   ring2: { type: 'sine', attack: RISE_SECONDS, decay: 0.18, volume: -12 },
   ring3: { type: 'sine', attack: RISE_SECONDS, decay: 0.08, volume: -12 },
-  shard: { type: 'sine', attack: 0.001, decay: 0.12, volume: -10, voices: 128 },
+  shard: { type: 'sine', attack: 0.001, decay: 0.12, volume: -10 },
   clang: { type: 'square', attack: 0.001, decay: 0.25, volume: -12 },
   chime: { type: 'triangle', attack: 0.003, decay: 0.45, volume: -6 },
   shiver: { type: 'sine', attack: 0.004, decay: 0.06, volume: -14 },
@@ -60,7 +60,8 @@ function belowCeiling(value) {
   return Math.sign(value) * (CEILING_BEND + room * Math.tanh((size - CEILING_BEND) / room));
 }
 
-function createTone({ type, attack, decay, volume, voices = 64 }, output) {
+// voices 是同时响着的音的上限，远高于一局里能出现的数目，音不会被丢掉
+function createTone({ type, attack, decay, volume, voices = 256 }, output) {
   const synth = new Tone.PolySynth(Tone.Synth, {
     oscillator: { type },
     envelope: { attack, decay, sustain: 0, release: 0.03 },
@@ -98,7 +99,7 @@ export function createInstruments() {
     octaves: 4,
     envelope: { attack: 0.001, decay: 0.22, sustain: 0, release: 0.1 },
   }).connect(limiter);
-  thud.maxPolyphony = 64;
+  thud.maxPolyphony = 256;
   thud.volume.value = 0;
 
   // 界面的短音与手臂的叹气、输掉时的低音
@@ -119,17 +120,24 @@ export function createInstruments() {
   return { tones, noises, ticks, thud, dry, buzz, bass, motif, tap, master, previousLift: [undefined, undefined] };
 }
 
-// NoiseSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
-// 同一时刻的第二次触发顺延 NOISE_START_GAP_SECONDS
-const NOISE_START_GAP_SECONDS = 0.002;
-const lastNoiseStartSeconds = new WeakMap();
+// NoiseSynth、Synth、MonoSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
+// 过去的时间会被 Tone.js 移到 context.currentTime，所以这里先做同样的事，再与上一次拉开 START_GAP_SECONDS。
+// 计算与开始之间 currentTime 还可能前进，记录的是两者中较晚的一个。全部单声部乐器都经过 startInOrder
+const START_GAP_SECONDS = 0.002;
+const lastStartSeconds = new WeakMap();
+
+function startInOrder(synth, seconds, start) {
+  const earliestSeconds = (lastStartSeconds.get(synth) ?? -Infinity) + START_GAP_SECONDS;
+  const startSeconds = Math.max(seconds, earliestSeconds, synth.context.currentTime);
+  start(startSeconds);
+  lastStartSeconds.set(synth, Math.max(startSeconds, synth.context.currentTime));
+}
 
 function triggerNoise({ synth, filter }, { pitch, length, loudness }, seconds) {
-  const earliestSeconds = (lastNoiseStartSeconds.get(synth) ?? -Infinity) + NOISE_START_GAP_SECONDS;
-  const startSeconds = Math.max(seconds, earliestSeconds);
-  filter.frequency.setValueAtTime(pitch, startSeconds);
-  synth.triggerAttackRelease(length, startSeconds, loudness);
-  lastNoiseStartSeconds.set(synth, startSeconds);
+  startInOrder(synth, seconds, (startSeconds) => {
+    filter.frequency.setValueAtTime(pitch, startSeconds);
+    synth.triggerAttackRelease(length, startSeconds, loudness);
+  });
 }
 
 // 按 pane-sound.js 的列表演奏。player 决定 tick 用哪一个 NoiseSynth
@@ -184,9 +192,14 @@ export const SOUNDS = {
 export function startMusic({ bass, motif, tap }) {
   const transport = Tone.getTransport();
   transport.bpm.value = MUSIC.bpm;
-  new Tone.Sequence((time, note) => bass.triggerAttackRelease(note, '8n', time), MUSIC.bass, '8n').start(0);
-  new Tone.Sequence((time, note) => motif.triggerAttackRelease(note, '8n', time), MUSIC.motif, '8n').start(0);
-  new Tone.Sequence((time) => tap.triggerAttackRelease('32n', time), MUSIC.tap, '8n').start(0);
+  // 页面停顿之后，Sequence 一次补上停顿里的全部音。时间已经过去的音跳过
+  const playInTime = (synth, play) => (time, note) => {
+    if (time >= synth.context.currentTime) startInOrder(synth, time, (seconds) => play(note, seconds));
+  };
+  const playNote = (synth) => playInTime(synth, (note, seconds) => synth.triggerAttackRelease(note, '8n', seconds));
+  new Tone.Sequence(playNote(bass), MUSIC.bass, '8n').start(0);
+  new Tone.Sequence(playNote(motif), MUSIC.motif, '8n').start(0);
+  new Tone.Sequence(playInTime(tap, (note, seconds) => tap.triggerAttackRelease('32n', seconds)), MUSIC.tap, '8n').start(0);
   transport.start();
 }
 
