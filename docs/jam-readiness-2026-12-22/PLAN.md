@@ -2,7 +2,7 @@
 
 The iteration between 22 December 2026 and rehearsal 2 on Saturday 2 January 2027, with what follows up to Prep Week, which starts on 18 January. The target is the owner's: an award at a Global Game Jam 2027 site, with a new browser game made in 48 hours.
 
-The plan joins four plans written from four angles (the showcase, the clock, the owner's taste, a sceptic who builds least) and two judgements of them, on six maps of the same day. Those working records are on branch `ccr-b5f9f96b-8jmijd`, folder `jam-readiness-2026-12-22/`. Evidence class of all of it: desk work and automated runs by agents. On 22 December no person outside the team had played a build of this project. The six gates of [`PLAYBOOK.md`](../ggj-2027/PLAYBOOK.md) are the team's best guess at what an entry needs; no record shows that passing them raises the chance of an award.
+The plan joins four plans written from four angles (the showcase, the clock, the owner's taste, a sceptic who builds least) and two judgements of them, on six maps of the same day. Those working records are on branch `ccr-b5f9f96b-8jmijd`, folder `jam-readiness-2026-12-22/`. Evidence class of all of it: desk work and automated runs by agents. On 22 December no person outside the team had played a game built on the jam starter. The six gates of [`PLAYBOOK.md`](../ggj-2027/PLAYBOOK.md) are the team's best guess at what an entry needs; no record shows that passing them raises the chance of an award.
 
 ## From the owner, 22 December 2026
 
