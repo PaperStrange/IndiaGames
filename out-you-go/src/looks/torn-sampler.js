@@ -1,0 +1,376 @@
+// Torn Sampler：游戏是一幅挂在墙上的十字绣，每次扔人都把它扯破。说明在 DESIGN.md 的 "Look direction: Torn Sampler"。
+// 场地上的图形是字母表格 (table)：一行是一个字符串，一个字母是一针，'.' 表示没有绣。bakeTable 把表格画到 canvas 上。
+import { PERSON_FIGURE } from './people.js';
+
+export const STITCH = 6;
+
+// 六种线
+const INKS = { cloth: '#e6d5ae', snow: '#ffffff', dark: '#24140f', red: '#a8142a', blue: '#1c3f86', green: '#17603a' };
+
+// 'C' 是露出来的布，画成整格的底色
+export const LETTER_INKS = { K: 'dark', W: 'snow', R: 'red', B: 'blue', G: 'green', C: 'cloth' };
+
+const STITCH_INSET = 1.3;
+const THREAD_WIDTH = 4;
+const EDGE_WIDTH = 3;
+
+const mirror = (table) => table.map((row) => [...row].reverse().join(''));
+
+export const tableSize = (table) => ({ width: table[0].length * STITCH, height: table.length * STITCH });
+
+// 把 table 画到 context 上，左上角在 x 与 y（world 像素）。
+// hasMargin 让每一针的四周有一格布，图形因此与墙和另一个人分开。
+// 白色的针在左边或下边没有别的针时，那一边加一条蓝色的回针 (back stitch)，白色在布上才看得清
+export function bakeTable(context, table, inks, { x = 0, y = 0, hasMargin = true } = {}) {
+  const cells = table.flatMap((line, row) =>
+    [...line].flatMap((letter, column) => (letter === '.' ? [] : [{ letter, row, column, left: x + column * STITCH, top: y + row * STITCH }])),
+  );
+  if (hasMargin) {
+    context.fillStyle = inks.cloth;
+    for (const { left, top } of cells) context.fillRect(left - STITCH, top - STITCH, STITCH * 3, STITCH * 3);
+  }
+  context.lineCap = 'round';
+  context.lineWidth = EDGE_WIDTH;
+  for (const { letter, left, top } of cells) {
+    const ink = inks[LETTER_INKS[letter]];
+    if (letter === 'C') {
+      context.fillStyle = ink;
+      context.fillRect(left, top, STITCH, STITCH);
+      continue;
+    }
+    const near = STITCH_INSET;
+    const far = STITCH - STITCH_INSET;
+    context.strokeStyle = ink;
+    context.beginPath();
+    context.moveTo(left + near, top + near);
+    context.lineTo(left + far, top + far);
+    context.moveTo(left + far, top + near);
+    context.lineTo(left + near, top + far);
+    context.stroke();
+  }
+  context.fillStyle = inks.blue;
+  for (const { letter, row, column, left, top } of cells) {
+    if (letter !== 'W') continue;
+    if ((table[row][column - 1] ?? '.') === '.') context.fillRect(left - 1, top, EDGE_WIDTH, STITCH);
+    if ((table[row + 1]?.[column] ?? '.') === '.') context.fillRect(left, top + STITCH - 2, STITCH, EDGE_WIDTH);
+  }
+}
+
+// ---- 两个人 ----
+
+// 玩家 1 (Green) 高而瘦，头发竖起，短裤有竖条
+const GREEN_HEAD = ['..K.K.K.K..', '..KKKKKKK..', '...GGGGG...', '...GWGWG...', '...GGGGG...', '...GWWWG...', '....GGG....'];
+const GREEN_STAND = [...GREEN_HEAD, '.GGGGGGGGG.', 'GG..GGG..GG', '....GGG....', '...WKWKW...', '...WKWKW...', '...GG.GG...', '...G...G...', '...G...G...', '...GG..GG..'];
+const GREEN = {
+  stand: GREEN_STAND,
+  walk: [...GREEN_STAND.slice(0, 12), '...GG.GG...', '..GG...G...', '.GG....G...', 'GG.....GG..'],
+  runUp: [
+    '..K.K.K.K...', '..KKKKKKK...', '...GGGGG....', '...GWGWG....', '...GGGGG....', '...GWWWG....', '....GGG.....', 'GGGGGGG.....',
+    'GG..GGG.....', '....GGGGG...', '...WKWKW....', '..WKWKWW....', '..GG...GGG..', '.GG......GG.', '.GGG.....GGG',
+  ],
+  dash: [
+    '..........K.K.K.', '.........KKKKKK.', '..........GGGGG.', '..........GWGWG.', '..........GGGGGG', 'G.........GWWWGG', 'GG.GWKWGGGGGGGG.', '.GGGWKW.........',
+  ],
+  dashDiagonal: [
+    '..........K.K.', '.........KKKKK', '.........GGGGG', '.........GWGWG', '.........GGGGG', '.......GGGWWWG', '......GGGGGG..',
+    '.....GGGG...GG', '....WKGG......', 'GGGWKWK.......', '.GGKWK........', '....GG........', '....GG........', '...GGG........',
+  ],
+  fly: [
+    '....K.K.K.K....', 'G...KKKKKKK...G', 'GG...GGGGG...GG', '.GG..GWGWG..GG.', '..GG.GGGGG.GG..', '...GGGKKKGGG...', '....GGKKKGG....', '.....GGGGG.....',
+    '......GGG......', '.....WKWKW.....', '.....WKWKW.....', '....GGG.GGG....', '...GG.....GG...', '..GG.......GG..', '.GG.........GG.', 'GG...........GG',
+  ],
+  snow: [
+    '.GG...GG.', '..G...G..', '..G...G..', '..GG..G..', '...G..G..', '...G.GG..', '...G.G...', '...G.G...',
+    '..WKWKW..', '..WKWKW..', '..WKWKW..', '.WWWWWW..', 'WWWWWWWWW',
+  ],
+  snowKick: [
+    'GG.....GG', '.G.....G.', '.GG...GG.', '..G...G..', '..GG..G..', '...G.GG..', '...G.G...', '...G.G...',
+    '..WKWKW..', '..WKWKW..', '..WKWKW..', '.WWWWWW..', 'WWWWWWWWW',
+  ],
+  tired: [
+    '...K.K.K.', '..KKKKKKK', '....GGGGG', '....GWGWG', '...GGGGGG', '..GGGWWWG', '.GGG.GGG.',
+    '.GG..GG..', 'WKWK.GG..', 'WKWKWGG..', '.GGGGG...', '.G..G....', '.G..G....', '.GG.GG...',
+  ],
+  flat: [
+    '.K.K.K.K.', '.KKKKKKK.', 'G.KKKKK.G', 'G.KKKKK.G', 'GG.KKK.GG', '.G.GGG.G.', '.GGGGGGG.', '...GGG...',
+    '...GGG...', '..WKWKW..', '..WKWKW..', '..GG.GG..', '.GG...GG.', '.G.....G.', 'GG.....GG', 'G.......G',
+  ],
+};
+
+// 玩家 2 (Blue) 矮而圆，头上两个发髻，短裤有圆点
+const BLUE_STAND = [
+  '.KK.......KK.', 'KKKKKKKKKKKKK', '..BBBBBBBBB..', '..BBWBBBWBB..', '..BBBBBBBBB..', '..BBBWWWBBB..', '.BBBBBBBBBBB.',
+  'BBBBBBBBBBBBB', 'B.BBBBBBBBB.B', '..WWWWWWWWW..', '..WKWWKWWKW..', '...BB...BB...', '..BBB...BBB..',
+];
+const BLUE = {
+  stand: BLUE_STAND,
+  walk: [...BLUE_STAND.slice(0, 11), '..BB.....BB..', '.BBB......BBB'],
+  runUp: [
+    '.KK.......KK.', 'KKKKKKKKKKKKK', '..BBBBBBBBB..', '..BBWBBBWBB..', '..BBBBBBBBB..', 'BBBBBWWWBBB..', 'BBBBBBBBBBB..',
+    'BB.BBBBBBBBB.', '...BBBBBBBBB.', '..WWWWWWWWW..', '..WKWWKWWKW..', '.BBB.....BBB.', 'BBB......BBBB',
+  ],
+  dash: [
+    '..KK......KK.', '.KKKKKKKKKKK.', '..BBBBBBBBBB.', '..BBWBBBWBBB.', '.BBBBBBBBBBBB', 'BBBBBWWWBBBBB', 'BBBBBBBBBBBBB',
+    'BBBBBBBBBBBBB', 'BBBBBBBBBBBB.', '.WWWWWWWWBBB.', '.WKWWKWWK....', 'BBB...BBB....', 'BB....BB.....',
+  ],
+  dashDiagonal: [
+    '.......KK.....', '......KKKKKK..', '.......BBBBBKK', '......BBWBBKKK', '.....BBBBBBBKK', '....BBBBWBBWB.', '...WBBBBBBBB..',
+    '..WKWBBWWWBB..', '.WWKWWBBBBB.BB', 'BWKWWKWBB....B', 'BBWWKWW.......', 'BB.WWW........', '...BBB........', '..BBB.........',
+  ],
+  fly: [
+    '...KK......KK...', '..KKKKKKKKKKKK..', 'BBBBBBBBBBBBBBBB', 'BBBBWWBBBBWWBBBB', '..BBWWBBBBWWBB..', '..BBBBKKKKBBBB..',
+    '..BBBBKKKKBBBB..', '..BBBBBBBBBBBB..', '..WWWWWWWWWWWW..', 'BBWKWWKWWKWWKWBB', 'BB............BB',
+  ],
+  snow: [
+    'BBB.........BBB', '.BBB.......BBB.', '..BBBB...BBBB..', '...BBBB.BBBB...', '..WWWWWWWWWWW..',
+    '..WKWWKWKWWKW..', '..WWWWWWWWWWW..', '..WKWWKWKWWKW..', 'WWWWWWWWWWWWWWW',
+  ],
+  snowKick: [
+    '.BBB.......BBB.', 'BBB.........BBB', '.BBBB.....BBBB.', '...BBBB.BBBB...', '..WWWWWWWWWWW..',
+    '..WKWWKWKWWKW..', '..WWWWWWWWWWW..', '..WKWWKWKWWKW..', 'WWWWWWWWWWWWWWW',
+  ],
+  tired: [
+    '.....KK....KK..', '....KKKKKKKKK..', '..BBBBBBBBBBBBB', '.BBBBBBBWBBBWBB', 'BBBBBBBBBBBBBBB',
+    'BBBBBBBBBWWWBBB', 'BB.BBBBBBBBBBBB', 'WWWWWWWWWW...BB', 'WKWWKWWKWW.BBB.', 'BBB....BBB.....',
+  ],
+  flat: [
+    'KK.......KK', 'KKKKKKKKKKK', 'B.KKKKKKK.B', 'B.KKKKKKK.B', 'BB.KKKKK.BB', '.BBBBBBBBB.', '..BBBBBBB..',
+    '..BBBBBBB..', '..WWWWWWW..', '..WKWKWKW..', '..BB...BB..', '.BB.....BB.', 'BBB.....BBB',
+  ],
+};
+
+export const FIGURES = [GREEN, BLUE];
+
+// 表格在 100 × 100 的玩家图形里居中时，左上角的位置
+export function figureOrigin(table) {
+  const { width, height } = tableSize(table);
+  return { x: Math.floor((PERSON_FIGURE.width - width) / 2), y: Math.floor((PERSON_FIGURE.height - height) / 2) };
+}
+
+// 每个姿势里脸的中心所在的针 [column, row]；snow 与 flat 看不到脸
+const FACE_STITCHES = [
+  { stand: [5, 4], walk: [5, 4], runUp: [5, 4], dash: [12, 4], dashDiagonal: [11, 4], fly: [7, 4], tired: [6, 4] },
+  { stand: [6, 4], walk: [6, 4], runUp: [6, 4], dash: [6, 4], dashDiagonal: [9, 4], fly: [7, 4], tired: [10, 4] },
+];
+
+// 脸的中心，单位是玩家图形里的 world 像素
+export const FACE_CENTRES = FACE_STITCHES.map((poses, index) =>
+  Object.fromEntries(
+    Object.entries(poses).map(([pose, [column, row]]) => {
+      const { x, y } = figureOrigin(FIGURES[index][pose]);
+      return [pose, { x: x + (column + 0.5) * STITCH, y: y + (row + 0.5) * STITCH }];
+    }),
+  ),
+);
+
+// ---- 脸：heat 0 是 calm，0.1 到 0.9 是 warm，蓄满是 red，之后是 redder，喘不过气是 cold ----
+
+export const FACES = [
+  {
+    calm: ['GGGGG', 'GWGWG', 'GGGGG', 'GWWWG', 'GGGGG'],
+    warm: ['GGGGG', 'GWGWG', 'RRRRR', 'RRRRR', 'RRRRR'],
+    red: ['.RRRRR.', 'RRRRRRR', 'RWWRWWR', 'RRRRRRR', 'RWWWWWR', 'RWRWRWR', '.RRRRR.'],
+    redder: ['R.RRRRR.R', '.RRRRRRR.', 'RRWWRWWRR', '.RRRRRRR.', 'RRRRRRRRR', '.RWWWWWR.', 'RRWRWRWRR', '.RRRRRRR.', '..RRRRR..'],
+    cold: ['.WWWWW.', 'WWWWWWW', 'WKWWWKW', 'WWWWWWW', 'WWBBBWW', 'WWBWBWW', '.WWWWW.'],
+  },
+  {
+    calm: ['BBBBBBB', 'BWBBBWB', 'BBBBBBB', 'BBWWWBB', 'BBBBBBB'],
+    warm: ['BBBBBBB', 'BWBBBWB', 'RRRRRRR', 'RRRRRRR', 'RRRRRRR'],
+    red: ['.RRRRRRR.', 'RRRRRRRRR', 'RWWRRRWWR', 'RRRRRRRRR', 'RWWWWWWWR', 'RWRWRWRWR', '.RRRRRRR.'],
+    redder: ['R.RRRRRRR.R', '.RRRRRRRRR.', 'RRWWRRRWWRR', '.RRRRRRRRR.', 'RRRRRRRRRRR', '.RWWWWWWWR.', 'RRWRWRWRWRR', '.RRRRRRRRR.', '..RRRRRRR..'],
+    cold: ['.WWWWWWW.', 'WWWWWWWWW', 'WKKWWWKKW', 'WWWWWWWWW', 'WWWBBBWWW', 'WWWBWBWWW', '.WWWWWWW.'],
+  },
+];
+
+// ---- 场地上的东西 ----
+
+const RUG_COLUMNS = 46;
+const RUG_ROWS = 21;
+const patternTable = (letter, isStitched) =>
+  Array.from({ length: RUG_ROWS }, (unused, row) => Array.from({ length: RUG_COLUMNS }, (other, column) => (isStitched(column, row) ? letter : '.')).join(''));
+
+// 地毯的花纹属于独自在屋里的那个人：玩家 1 是菱形格，玩家 2 是一排排小十字。大约每 8 针绣 1 针
+export const RUGS = [
+  patternTable('G', (column, row) => (column + row) % 16 === 0 || (column - row + RUG_ROWS * 16) % 16 === 0),
+  patternTable('B', (column, row) => Math.abs((column % 8) - 3) + Math.abs((row % 5) - 2) <= 1),
+];
+
+export const FIRE_TABLE = [
+  '.....R.....', '....RR..R..', '..R.RRR.R..', '..RRRRRRR..', '.RRRRWRRRR.', '.RRRWWRRRR.', 'RRRWWWWRRR.',
+  'RRRWWWWWRRR', '.RRWWWWWRR.', '..RRWWWRR..', 'KKKKKKKKKKK', '.KKK...KKK.', 'KK.......KK',
+];
+export const FIRE_TABLE_MIRRORED = mirror(FIRE_TABLE);
+
+// 洞是飞行时的身体：里面是露出的布，边缘是深色的针，每隔几针留一个缺口
+const holeTable = (body) =>
+  body.map((line, row) =>
+    [...line]
+      .map((letter, column) => {
+        if (letter === '.') return '.';
+        const isRim = [body[row - 1]?.[column], body[row + 1]?.[column], line[column - 1], line[column + 1]].some((next) => (next ?? '.') === '.');
+        return isRim && (column + 2 * row) % 4 !== 0 ? 'K' : 'C';
+      })
+      .join(''),
+  );
+export const HOLES = FIGURES.map(({ fly }) => holeTable(fly));
+
+// 扯断的线是画面里仅有的光滑曲线。三束，每束画在 72 × 96 里；每条是 [x0, y0, cx, cy, x, y]
+export const THREADS = [
+  [[6, 8, 40, 14, 30, 46], [8, 16, 62, 30, 48, 78], [6, 30, 4, 56, 22, 70]],
+  [[6, 12, 52, 2, 56, 36], [6, 24, 28, 44, 14, 66], [8, 36, 48, 54, 38, 90], [6, 8, 22, 22, 44, 20]],
+  [[6, 40, 30, 12, 62, 24], [6, 48, 58, 56, 60, 88], [6, 56, 2, 80, 26, 86]],
+];
+
+export function bakeThreads(context, curves, inks) {
+  context.strokeStyle = inks.dark;
+  context.lineWidth = THREAD_WIDTH;
+  context.lineCap = 'round';
+  for (const [x0, y0, controlX, controlY, x, y] of curves) {
+    context.beginPath();
+    context.moveTo(x0, y0);
+    context.quadraticCurveTo(controlX, controlY, x, y);
+    context.stroke();
+  }
+}
+
+// ---- 绣布背景 ----
+
+export const DRIFTS = [
+  ['.WW..', 'WWWWW'],
+  ['..WW.', 'WWW..'],
+  ['.WWW..', 'WWWWWW'],
+];
+export const TREE = ['....B....', '...BBB...', '..BWWBB..', '...BBB...', '..BBBBB..', '.BWWBBBB.', '..BBBBB..', '.BBBBBBB.', 'BBWWWBBBB', '....K....', '....K....'];
+// 边框的图案：带烟囱的尖顶、心、钥匙、松树
+export const MOTIFS = [
+  ['...R.R.', '..RRRR.', '.RRRRR.', 'RRRRRRR', '.RWRWR.', '.RRRRR.', '.RRWRR.'],
+  ['.......', '.BB.BB.', 'BBBBBBB', 'BBBBBBB', '.BBBBB.', '..BBB..', '...B...'],
+  ['.RRR...', '.R.R...', '.RRR...', '..R....', '..R....', '..RRR..', '..RR...'],
+  ['...B...', '..BBB..', '..BBB..', '.BBBBB.', '.BBBBB.', 'BBBBBBB', '...B...'],
+];
+
+// 场地的雪堆分在 8 × 5 个位置上，屋子里面的位置空着
+const DRIFT_PLACES = Array.from({ length: 48 }, (unused, index) => ({
+  x: 48 + (index % 8) * 156 + ((index * 5) % 9) * STITCH,
+  y: 180 + Math.floor(index / 8) * 72 + ((index * 7) % 6) * STITCH,
+})).filter(({ x, y }) => x < 414 || x > 840 || y < 234 || y > 504);
+const TREE_PLACES = [[96, 240], [222, 456], [354, 516], [1164, 222], [984, 504]];
+
+const snap = (value) => Math.round(value / STITCH) * STITCH;
+
+function drawCloth(context, inks, width, height) {
+  context.fillStyle = inks.cloth;
+  context.fillRect(0, 0, width, height);
+  // 布的织孔
+  context.fillStyle = inks.dark;
+  for (let x = 0; x < width; x += STITCH) for (let y = 0; y < height; y += STITCH) context.fillRect(x, y, 0.7, 0.7);
+  // 左右两边的红色锯齿
+  for (let row = 0; row * STITCH < height; row += 1) {
+    const offset = [0, 1, 2, 1][row % 4] * STITCH;
+    for (const x of [6 + offset, 1266 - offset]) bakeTable(context, ['R'], inks, { x, y: row * STITCH, hasMargin: false });
+  }
+}
+
+function drawField(context, inks) {
+  DRIFT_PLACES.forEach(({ x, y }, index) => bakeTable(context, DRIFTS[index % DRIFTS.length], inks, { x: snap(x), y: snap(y), hasMargin: false }));
+  for (const [x, y] of TREE_PLACES) bakeTable(context, TREE, inks, { x, y });
+  // 顶上两侧各三个图案，底边一整排
+  [300, 360, 420, 816, 876, 936].forEach((x, index) => bakeTable(context, MOTIFS[index % MOTIFS.length], inks, { x, y: 114, hasMargin: false }));
+  for (let index = 0; index < 20; index += 1) {
+    bakeTable(context, MOTIFS[index % MOTIFS.length].slice(1), inks, { x: 42 + index * 60, y: 594, hasMargin: false });
+  }
+}
+
+// 背景的内容不会改变，只在第一次用到时画成一个 texture
+function addSampler(scene, key, hasField) {
+  if (!scene.textures.exists(key)) {
+    const { width, height } = scene.scale;
+    const texture = scene.textures.createCanvas(key, width, height);
+    drawCloth(texture.getContext(), INKS, width, height);
+    if (hasField) drawField(texture.getContext(), INKS);
+    texture.refresh();
+  }
+  scene.add.image(0, 0, key).setOrigin(0);
+}
+
+const PAUSE_LABEL = { width: 900, height: 420 };
+
+// ---- look ----
+
+const onSnow = { ink: 'dark', plate: 'snow', fontStyle: 'bold' };
+const onThread = (plate) => ({ ink: 'snow', plate, fontStyle: 'bold' });
+
+// 这个 look 的接口只让玩家的五种姿势进入游戏
+const POSE_OF_STATE = { normal: 'stand', tired: 'tired', dash: 'dash', fly: 'fly', snow: 'snow' };
+
+export const tornSampler = {
+  id: 'torn-sampler',
+
+  inks: INKS,
+
+  roles: {
+    ground: 'cloth',
+    edge: 'snow',
+    floor: 'cloth',
+    wall: 'dark',
+    light: 'cloth',
+    fire: 'red',
+    fireHeart: 'snow',
+    face: 'snow',
+    faceHot: 'red',
+    faceInk: 'dark',
+    chip: 'dark',
+    control: 'dark',
+  },
+
+  texts: {
+    title: onSnow,
+    main: onSnow,
+    quiet: onSnow,
+    gain: onSnow,
+    loss: onThread('dark'),
+    chosen: onThread('red'),
+    other: onSnow,
+    // 正在走动的时钟与 "+1"，按玩家的线上色
+    gainOne: onThread('green'),
+    gainTwo: onThread('blue'),
+  },
+
+  fontFamily: "Georgia, 'Noto Serif', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'Songti SC', serif",
+
+  figure: PERSON_FIGURE,
+
+  players: FIGURES.map((figure) =>
+    Object.fromEntries(
+      Object.entries(POSE_OF_STATE).map(([state, pose]) => [state, (context, inks) => bakeTable(context, figure[pose], inks, figureOrigin(figure[pose]))]),
+    ),
+  ),
+
+  grounds: {
+    title(scene) {
+      addSampler(scene, 'sampler-plain', false);
+    },
+    play(scene) {
+      addSampler(scene, 'sampler-cloth', true);
+      return () => {};
+    },
+    // 一块带深色针脚的布盖在正在进行的一局上
+    pause(scene, inks) {
+      const { width, height } = scene.scale;
+      const left = (width - PAUSE_LABEL.width) / 2;
+      const top = (height - PAUSE_LABEL.height) / 2;
+      const graphics = scene.add.graphics();
+      graphics.fillStyle(inks.cloth).fillRect(left, top, PAUSE_LABEL.width, PAUSE_LABEL.height);
+      graphics.lineStyle(EDGE_WIDTH, inks.dark);
+      for (let x = left + 12; x < left + PAUSE_LABEL.width - 12; x += 18) {
+        for (const y of [top + 8, top + PAUSE_LABEL.height - 8]) graphics.lineBetween(x, y, x + 10, y);
+      }
+      for (let y = top + 12; y < top + PAUSE_LABEL.height - 12; y += 18) {
+        for (const x of [left + 8, left + PAUSE_LABEL.width - 8]) graphics.lineBetween(x, y, x, y + 10);
+      }
+    },
+    over(scene) {
+      addSampler(scene, 'sampler-plain', false);
+    },
+  },
+};
