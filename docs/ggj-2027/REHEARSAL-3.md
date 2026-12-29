@@ -207,6 +207,8 @@ The three options hold under the rule since the jam of 2026. Before choosing, th
 | Measure | Where it is recorded |
 |---|---|
 | Freeze to a complete package, and package to a play link that plays | "Iteration speed" in `DESIGN.md` |
+| The night, 7:00 to 15:00: the minutes in which an agent or a check ran, the minutes without an agent, how often the lead woke in those minutes, and the rows of the night list left open. The first run of Practice 6 gives 102 minutes of work, 392 minutes without an agent and no necessary row open | "Morning record" in `WAVES.md` |
+| An automatic summary of the lead's chat while the night list runs: its minute, what the lead asked or did a second time after it, and the rows it left open. When none comes, the line reads "none came" | "Morning record" in `WAVES.md` |
 | The demo, from plugging in to the name of the game | The demo page of `sheets/gates-5-and-6.md` |
 | Start of the round to the first act of one player against the other, for each showing | The same page |
 | The trouble caused on purpose, from its start to its end | The same page, for the demo alone |
