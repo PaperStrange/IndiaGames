@@ -47,7 +47,7 @@ Exit test of the wave: the lead's `npm run check` passes with no agent running. 
 
 Items that wait: repairs from the full check and the cold play, the check of the build with the network off, the file and its SHA-256 on the branch for the table (from hour 4:30 only this).
 
-Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner):
+Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): `npm run check` passed on `e9b454a` at hour 1:11 in 3 minutes 45 seconds. Rows ended after 9 (session), 11 (texts), 26 (browser) and 31 minutes (layout and look). Readings: 5-hour 1% at hour 0:17 and 3% at hour 0:56, week 69% at both, other weekly figure 44% at both. Lost: none to usage, push or the owner; about 5 minutes of the lead to new model figures after the seat repair.
 
 ## Night list
 
