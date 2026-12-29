@@ -22,10 +22,11 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 | Standstill: the former lead had ended | none | 02:51 UTC, 2:51 | 05:03 UTC, 5:03 | 132 |
 | Wave 1, rows 1 to 6, with the full check | 8:00 to 20:00 | 05:05 UTC, 5:05 | 06:45 UTC, 6:45 | 100 |
 | Round of wave 1, the question on the rule, the two cuts | after each wave | 06:46 UTC, 6:46 | 07:05 UTC, 7:05 | 19 |
+| Wave 1, rows 7 and 8, with the full check and the third copy | 8:00 to 20:00 | 06:46 UTC, 6:46 | 07:44 UTC, 7:44 | 58 |
 
 ## The takeover
 
-The former lead, `session_01AqxdFgeAR9UyB3YqKaZ6x8`, pushed for the last time at 02:51 UTC, hour 2:51. The new lead, `session_01AqxdFgcJ442hx5hJr3h91f`, was opened at 05:02:58 UTC. The part "asked or guessed" is completed at the end of wave 1.
+The former lead, `session_01AqxdFgeAR9UyB3YqKaZ6x8`, pushed for the last time at 02:51 UTC, hour 2:51. The new lead, `session_01AqxdFgcJ442hx5hJr3h91f`, was opened at 05:02:58 UTC..
 
 | Moment | Time in UTC | Hour |
 |---|---|---|
@@ -49,6 +50,8 @@ Asked or guessed, with the place that should have answered:
 - T-2: what `save-records.sh` did: guessed from its one sentence. The same file, fields 9 and 10, lines 28 and 32.
 - T-3: which hours the rows of the wave take after a stop of two hours, and which rows reach the owner's side before its rest: guessed. `out-you-go/WAVES.md`, "Wave 1", the paragraph after the table, which names hour 7:15 as the end for every row.
 - T-4: the next number of the findings: read from the table, because the note named a number that was taken. `out-you-go/CHECKPOINT.md`, field 9, line 28.
+
+Written at the end of wave 1, 07:44 UTC, hour 7:44: the four places above are all that the lead wrote down in that wave.
 
 ## Summaries
 
@@ -79,6 +82,7 @@ The lead read the three word lists. No agent looked at a picture.
 |---|---|---|---|---|---|---|---|
 | 1, first playable, gate 4 | `20e8cdc8` | `out-you-go-20e8cdc.html` | 1,735,220 | `30e27f5ce71c316377f57565a5970c2fa3938f6b096abbced68651f66a611b51` | "Out You Go!", title after 0.5 s, no error, no request to a server | yes | 02:07 UTC, 2:07 |
 | 2, rows 1 to 6 of wave 1 | `65d4d2db` | `out-you-go-65d4d2d.html` | 1,762,970 | `c04d2b85b6671512fc1d5ca76dad056bef5b40794f681804703fc198e0c46e7a` | "Out You Go!", title after 0.5 s, no error, no request to a server | yes | 06:54 UTC, 6:54 |
+| 3, the whole wave 1 | `769bc36e` | `out-you-go-769bc36.html` | 1,769,166 | `4b1d25bdccff244d0d85f562035344a7fbfd7069329d396875773c079de8fe5b` | "Out You Go!", title after 0.6 s, no error, no request to a server | yes | 07:45 UTC, 7:45 |
 
 ## Usage readings
 
@@ -101,6 +105,7 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 | 06:02, before row 6 | 6:02 | 13% | 50% | 39% | 283,742 | no such field |
 | 06:35, after row 6 | 6:35 | 19% | 52% | 40% | | |
 | 06:56, before row 8 | 6:56 | 20% | 52% | 40% | 356,177 at 07:12 | no such field |
+| 07:44, the good night | 7:44 | 23% | 53% | 40% | 134,633 | `cf94608d-41be-4d9c-be73-c6990978b60c` |
 
 ## Night lists
 
