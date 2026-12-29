@@ -107,6 +107,9 @@ test('a lost clash brings "longer" back after the red faces showed it', () => {
   const lost = run(faceToFace, [REST, REST], 12);
   assert.equal(lost.players[1].clashesLostInARow, 1);
   assert.equal(nextLesson(new Set(['dig']), lost.players[1])?.id, 'longer');
+  // 赢的玩家没有这项教学
+  assert.equal(lost.players[0].clashesLostInARow, 0);
+  assert.equal(nextLesson(new Set(['dig']), lost.players[0])?.id, 'hold');
 });
 
 test('every lesson has its text in every language, and it names the control of the player where the lesson has one', () => {

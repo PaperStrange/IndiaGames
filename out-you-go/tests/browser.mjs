@@ -8,7 +8,6 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
-import { nextLesson } from '../src/lessons.js';
 import { LOCALE_NAMES, LOCALES, resources } from '../src/locales.js';
 import { tornSampler } from '../src/looks/torn-sampler.js';
 import { leaderOf, tenthsOf } from '../src/rules.js';
@@ -20,6 +19,7 @@ import {
   ACTS,
   createBots,
   describeTally,
+  lessonDue,
   LONGEST_ROUND_SECONDS,
   PLAYER_KEYS,
   PLAYER_TEXTURES,
@@ -335,7 +335,7 @@ function assertLessons(recording, label, locale, input) {
   for (const players of recording) {
     players.forEach((player, index) => {
       const { state, clashesLostInARow, learned, text, left, right } = player;
-      const lesson = nextLesson(new Set(learned), player);
+      const lesson = lessonDue(player);
       const expected = lesson === undefined ? null : lessonWords(lesson, locale, input, players.length, index);
       const situation = `who has learned "${learned.join(', ')}", has lost ${clashesLostInARow} clashes in a row and is in the state "${state}"`;
       assert.equal(text, expected, `${label}: the lesson of player ${index + 1}, ${situation}`);
@@ -660,15 +660,34 @@ async function assertRunUp(page, key, playerIndex, texts) {
 
 // 从现在起记录一局的每一步，用 readRoundRecording 取回记录：
 //   seconds   每一步 { secondsLeft, warm, clocks, pausedClocks, warmTexts, isLeading, openings, holes }，中间的几项按玩家编号排列
-//   words     每一段片刻显示的文字：{ words, covered, isInside }，covered 是它出现时盖住图形的高度的最小值，isInside 表示它一直在画面里
+//   words     每一段玩家上面的文字：{ words, owner, covered, coveredOther, isInside }。owner 是它所属玩家的编号，两个人共有的是 null；
+//             covered 是它盖住自己玩家图形的高度（共有的文字按两个图形里较大的算），coveredOther 是盖住另一个图形的高度，只用于输出。
+//             片刻显示的文字量它出现的那一步；走着撞墙时停着的文字（gapSigns）量它显示的每一步，取最大值。isInside 表示它一直在画面里
 //   motion    出现过 camera shake、camera flash、粒子、tween、静止的爆发图形的步数
 const startRoundRecording = (target) =>
-  target.evaluate(() => {
+  target.evaluate((englishTexts) => {
     const play = window.game.scene.getScene('play');
     const recording = { seconds: [], words: [], motion: { shake: 0, flash: 0, particles: 0, tweens: 0, stillBursts: 0 } };
     window.roundRecording = recording;
     const records = new Map();
-    window.game.events.on('poststep', () => {
+    // 一段文字属于谁，由让它出现的那件事决定，与文字放在哪里无关。检查在真实的 report 外面记下每件事创建的文字
+    const owners = new Map();
+    const ownerOf = ({ id, winner, isFullClash, player }, words, texts) => {
+      if (id !== 'clash') return player;
+      if (winner === null) return null;
+      return isFullClash && words === texts.signLonger ? winner : 1 - winner;
+    };
+    // 记录开始之前已经在画面上的文字不在记录里
+    const earlier = new Set(window.describeEffects().effects.map(({ object }) => object));
+    const report = play.report;
+    play.report = function (event) {
+      const before = new Set(this.children.list);
+      report.call(this, event);
+      for (const object of this.children.list) {
+        if (object.type === 'Text' && !before.has(object)) owners.set(object, ownerOf(event, object.text, englishTexts));
+      }
+    };
+    const onStep = () => {
       if (!window.game.scene.isActive('play')) return;
       const { players, openings, secondsLeft } = window.describeRound();
       const { particleCount, effects } = window.describeEffects();
@@ -692,18 +711,35 @@ const startRoundRecording = (target) =>
       const { width, height } = window.game.canvas;
       const figures = window.listFigures().players.map((figure) => figure.getBounds());
       for (const { object, kind } of effects) {
-        if (kind !== 'words') continue;
+        if (kind !== 'words' || earlier.has(object)) continue;
         const { left, top, right, bottom } = object.getBounds();
-        if (!records.has(object)) {
-          const covered = Math.min(...figures.map((box) => Math.max(0, Math.min(bottom, box.bottom) - Math.max(top, box.top))));
-          const record = { words: object.text, covered, isInside: true };
-          records.set(object, record);
-          recording.words.push(record);
+        const standingFor = play.gapSigns.indexOf(object);
+        const isStanding = standingFor !== -1;
+        if (!records.has(object) || isStanding) {
+          const owner = isStanding ? standingFor : owners.get(object);
+          if (owner === undefined) throw new Error(`No player owns the words "${object.text}"`);
+          // 图形与文字都高出或低于对方时算作没有盖住
+          const coverOf = (box) => (right > box.left && left < box.right ? Math.max(0, Math.min(bottom, box.bottom) - Math.max(top, box.top)) : 0);
+          const covers = figures.map(coverOf);
+          const covered = owner === null ? Math.max(...covers) : covers[owner];
+          const coveredOther = owner === null ? 0 : covers[1 - owner];
+          if (!records.has(object)) {
+            records.set(object, { words: object.text, owner, covered: 0, coveredOther: 0, isStanding, isInside: true });
+            recording.words.push(records.get(object));
+          }
+          const record = records.get(object);
+          record.covered = Math.max(record.covered, covered);
+          record.coveredOther = Math.max(record.coveredOther, coveredOther);
         }
         if (left < 0 || top < 0 || right > width || bottom > height) records.get(object).isInside = false;
       }
+    };
+    window.game.events.on('poststep', onStep);
+    play.events.once('shutdown', () => {
+      window.game.events.off('poststep', onStep);
+      delete play.report;
     });
-  });
+  }, resources.en.translation);
 
 const readRoundRecording = (target) => target.evaluate(() => window.roundRecording);
 
@@ -733,11 +769,13 @@ function assertClocks({ seconds }, label) {
 const LARGEST_COVER_WORLD_PIXELS = 4;
 function assertWords({ words }, label) {
   assert.ok(words.length > 0, `${label}: words show beside the players`);
-  for (const { words: content, covered, isInside } of words) {
-    assert.ok(covered <= LARGEST_COVER_WORLD_PIXELS, `${label}: "${content}" leaves the figure in view (${covered.toFixed(1)} world px are covered)`);
+  for (const { words: content, owner, covered, isInside } of words) {
+    const whose = owner === null ? 'both figures' : `the figure of player ${owner + 1}`;
+    assert.ok(covered <= LARGEST_COVER_WORLD_PIXELS, `${label}: "${content}" leaves ${whose} in view (${covered.toFixed(1)} world px are covered)`);
     assert.ok(isInside, `${label}: "${content}" stays inside the screen`);
   }
-  return [...new Set(words.map(({ words: content }) => `"${content}"`))].join(', ');
+  const largest = (values) => Math.max(...values).toFixed(1);
+  return `${[...new Set(words.map(({ words: content }) => `"${content}"`))].join(', ')}; the largest cover of the own figure is ${largest(words.map(({ covered }) => covered))} world px (limit ${LARGEST_COVER_WORLD_PIXELS}), of the other figure ${largest(words.map(({ coveredOther }) => coveredOther))}`;
 }
 
 // 两个玩家在同一帧里各自朝自己的方向移动的帧数。directions[index] 是 { x, y }，分量为 -1、0 或 1
@@ -913,6 +951,7 @@ async function assertGapSign(baseUrl, texts) {
     assert.deepEqual(await readSigns(), overFigure, `0.6 s after the stop "${texts.missWall}" stands over the figure`);
   };
 
+  await startRoundRecording(page);
   // 从开始的位置向下走到开口以下，再一直向右走到墙边
   await page.keyboard.down(PLAYER_ONE_KEYS.down);
   await waitForGame(page, 'player 1 is below the doorway', (y) => window.describeRound().players[0].y >= y, TUNING.doorways[0].y + 70);
@@ -932,8 +971,11 @@ async function assertGapSign(baseUrl, texts) {
   await page.waitForTimeout(100);
   assert.deepEqual(await readSigns(), [], `a walk away from the wall ends "${texts.missWall}"`);
   await page.keyboard.up(PLAYER_ONE_KEYS.left);
+  const recording = await readRoundRecording(page);
+  assert.ok(recording.words.some(({ isStanding }) => isStanding), `the standing "${texts.missWall}" was measured`);
+  const measured = assertWords(recording, 'a walk against a wall');
   await page.close();
-  passed(`with real keys, "${texts.missWall}" stands over the figure for as long as it walks against the closed wall, and goes when the key is up or the figure walks away`);
+  passed(`with real keys, "${texts.missWall}" stands over the figure for as long as it walks against the closed wall, and goes when the key is up or the figure walks away: ${measured}`);
 }
 
 async function assertLostReasons(baseUrl, texts) {
@@ -955,6 +997,15 @@ async function assertLostReasons(baseUrl, texts) {
     });
   });
 
+  await startRoundRecording(page);
+  await startLessonRecording(page);
+  // 规则只说给输的一方：它显示在玩家 2 自己那一侧，赢的玩家 1 读不到
+  const assertOnlyLoserReads = async (rule, label) => {
+    const [winner, loser] = (await readRound(page)).players.map(({ lesson }) => lesson);
+    assert.equal(loser.text, rule, `${label}: the loser reads the rule`);
+    assert.ok(loser.left >= WORLD.width / 2 && loser.right <= WORLD.width, `${label}: the rule lies on the loser's side (x ${Math.round(loser.left)}..${Math.round(loser.right)})`);
+    assert.ok(![texts.lessonLonger, texts.lessonAside].includes(winner.text), `${label}: the winner does not read the rule (${winner.text})`);
+  };
   const lessonsOfLoser = [await readLoserLesson()];
   for (let clash = 1; clash <= 2; clash += 1) {
     const { words } = await dashFrom(page, stepper, FACE_TO_FACE, [FULL_RUN_UP_STEPS + 20, FULL_RUN_UP_STEPS + 4]);
@@ -962,8 +1013,14 @@ async function assertLostReasons(baseUrl, texts) {
     assert.ok(Number(longer) > Number(shorter), `clash ${clash}: ${longer} is longer than ${shorter}`);
     assert.ok(words.has(texts.signLonger), `clash ${clash} says "${texts.signLonger}" at the winner`);
     await stepper.stepUntil('player 2 gets up from the snow', 4, () => window.describeRound().players[1].state === 'foot');
+    // 两张红脸带来的那几秒过去之后，规则还在，因为他输了这次相撞
+    await stepper.stepUntil('the lesson of the red faces runs out', TUNING.lessons.redFacesSeconds + 1, () =>
+      window.describeRound().players.every(({ redFacesLessonSecondsLeft }) => redFacesLessonSecondsLeft === 0),
+    );
     lessonsOfLoser.push(await readLoserLesson());
+    await assertOnlyLoserReads(clash === 1 ? texts.lessonLonger : texts.lessonAside, `after clash ${clash}`);
   }
+  assertLessons(await readLessonRecording(page), 'two lost clashes', 'en', 'keys');
   assert.deepEqual(lessonsOfLoser.slice(1), [texts.lessonLonger, texts.lessonAside], 'the loser reads about the longer hold, then about the step aside');
 
   await holdAndRelease(page, stepper, FACE_TO_FACE, [FULL_RUN_UP_STEPS + 20, FULL_RUN_UP_STEPS + 4]);
@@ -1017,6 +1074,8 @@ async function assertLostReasons(baseUrl, texts) {
   const signTextures = ['ring', 'star', 'puff', 'player-flat', 'ring-close-1', 'ring-close-4'];
   const seen = await page.evaluate((keys) => keys.filter((key) => window.seenTextures.has(key)), signTextures);
   assert.deepEqual(seen, signTextures, 'each of the rows 1, 2, 4, 6 and 9 shows its picture');
+  const measured = assertWords(await readRoundRecording(page), 'the reason of a lost throw');
+  passed(`words beside two figures that stand close: ${measured}`);
   await page.close();
   passed(
     `with real keys a lost throw names its reason: "${texts.signLonger}" with both holds, "${texts.signSame}", ${reasons.map(({ sign }) => `"${sign}"`).join(', ')} and a ring that closes in ${ringTextures.size} steps; the loser of two clashes reads "${lessonsOfLoser[1].replaceAll('\n', ' ')}" and then "${lessonsOfLoser[2].replaceAll('\n', ' ')}"`,
@@ -1808,9 +1867,11 @@ try {
     const stepper = await openStepped(steppedPage, `${baseUrl}?seed=1&lang=en`, stepsPerDrawing);
     await startRound(steppedPage, stepper);
     await startRoundRecording(steppedPage);
+    await startLessonRecording(steppedPage);
     await playToEnd(steppedPage, stepper.step);
     results.push(await readResult(steppedPage));
     const recording = await readRoundRecording(steppedPage);
+    assertLessons(await readLessonRecording(steppedPage), label, 'en', 'keys');
     const runningSteps = assertClocks(recording, label);
     const words = assertWords(recording, label);
     const holeCount = recording.seconds.at(-1).holes;

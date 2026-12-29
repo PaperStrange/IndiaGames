@@ -71,6 +71,23 @@ export const LESSON_CONTROLS = {
   touch: { steer: 'fingerSteer', hold: 'fingerHold', tap: 'fingerTap' },
 };
 
+// DESIGN.md 的 "What a player is told, and when"：按表的次序，每一项是一个教学、它的文字、文字里的控件与它的时机。
+// 检查用这张表算出应该显示的教学，与画面上的文字比较，所以它不使用 src/lessons.js
+const LESSON_TABLE = [
+  { id: 'dig', textKey: 'lessonDig', control: 'tap', hasMoment: ({ state }) => state === 'snow' },
+  { id: 'aside', textKey: 'lessonAside', hasMoment: ({ clashesLostInARow }) => clashesLostInARow >= 2 },
+  {
+    id: 'longer',
+    textKey: 'lessonLonger',
+    hasMoment: ({ clashesLostInARow, redFacesLessonSecondsLeft }) => clashesLostInARow >= 1 || redFacesLessonSecondsLeft > 0,
+  },
+  { id: 'hold', textKey: 'lessonHold', control: 'hold', hasMoment: () => true },
+  { id: 'warm', textKey: 'lessonWarm', control: 'steer', hasMoment: () => true },
+];
+
+// player 是 describeRound 的一个玩家。返回此刻应该显示的教学 { id, textKey, control }：时机已到、还没有做到的第一项；没有时返回 undefined
+export const lessonDue = (player) => LESSON_TABLE.find(({ id, hasMoment }) => !player.learned.includes(id) && hasMoment(player));
+
 // session build 的标题画面不显示 tagline，所以 tagline 说出的每一条规则都要在一局进行的时候再说一次。
 // 每一项的 key 是英文 tagline 的一部分，全部 key 用空格连起来就是整个 tagline。
 // 值是说出同一条规则的那一项教学（LESSONS 里的 id）；由目标的那一行说出时写 'goal'，这一部分没有说出规则时写 null
@@ -115,7 +132,7 @@ export const describeTally = ({ warmSeconds, throws }) => `${warmSeconds.toFixed
 //   mode, secondsLeft, elapsedSeconds, openings
 //   players  按玩家编号排列，每一项是 src/rules.js 的玩家状态，再加上
 //     canAct           按下动作键能够开始蓄力；isActing 冲撞正在进行；actCount 冲撞发生过的次数
-//     learned          做到了的教学（LESSONS 里的 id）
+//     learned          做到了的教学的 id，由这一局里玩家的次数按照 DESIGN.md 算出，不读 lessons.js 的记录
 //     texture          玩家的图形；faceTexture 与 faceTint 是脸的图形与颜色
 //     refusal          按下没有作用时的标记：{ shows, x, y, scale }
 //     clock            身上的时钟，没有显示时是 null；warmText HUD 里的那一行；isLeading HUD 写着他领先
@@ -140,7 +157,8 @@ function describeRound() {
         canAct: player.state === 'foot' && player.runUpSeconds === 0,
         isActing: player.state === 'dashing',
         actCount: player.dashes,
-        learned: play.lessons.learnedBy(index),
+        // 挖 3 下、把对手扔出去一次、攒到 3.0 的温暖。三个次数在一局里只增不减
+        learned: [['dig', player.digs >= 3], ['hold', player.throws > 0], ['warm', player.warmSeconds >= 3]].filter(([, isDone]) => isDone).map(([id]) => id),
         texture: body.texture.key,
         faceTexture: face.texture.key,
         faceTint: face.tintTopLeft,
