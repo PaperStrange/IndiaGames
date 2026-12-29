@@ -31,24 +31,35 @@ const ANIMAL_SHAPES = {
       eyes: [[-9, 6], [9, 6]],
       details: [[-27, -23, 11, 11, 0, Math.PI * 2], [27, -23, 11, 11, 0, Math.PI * 2]],
     },
-    // 尖耳朵，扁圆的脸，右边竖着一条长尾巴
+    // 尖耳朵，宽而扁的脸，两边各有一根胡须，嘴是两段小弧
     cat: {
       trace(context) {
-        addEllipse(context, -15, 15, 26, 22);
-        addPolygon(context, [[-40, 10], [-39, -36], [-18, -5]]);
-        addPolygon(context, [[-12, -5], [9, -36], [10, 10]]);
-        addPolygon(context, [[6, 31], [34, 28], [37, -46], [47, -46], [46, 36], [34, 43], [6, 40]]);
+        addEllipse(context, 0, 23, 45, 23);
+        addPolygon(context, [[-45, 24], [-47, -43], [-13, 4]]);
+        addPolygon(context, [[13, 4], [47, -43], [45, 24]]);
       },
-      eyes: [[-24, 13], [-6, 13]],
-      details: [],
+      eyes: [[-18, 17], [18, 17]],
+      details: [
+        [-5, 30, 5, 5, 0, Math.PI],
+        [5, 30, 5, 5, 0, Math.PI],
+        [-32, 31, 12, 3, Math.PI, Math.PI * 1.7],
+        [32, 31, 12, 3, Math.PI * 1.3, Math.PI * 2],
+      ],
     },
-    // 宽大的耳朵，长鼻子向下垂，末端向右弯
+    // 宽大的耳朵，长鼻子向下垂，末端向右上方卷起
     elephant: {
       trace(context) {
         addEllipse(context, -32, -13, 17, 29);
         addEllipse(context, 32, -13, 17, 29);
         addCircle(context, 0, -18, 24);
-        addPolygon(context, [[-12, -4], [12, -4], [9, 33], [27, 33], [27, 47], [-7, 47]]);
+        context.moveTo(-13, -4);
+        context.lineTo(13, -4);
+        context.quadraticCurveTo(5, 34, 14, 34);
+        context.quadraticCurveTo(21, 34, 20, 24);
+        context.lineTo(33, 22);
+        context.quadraticCurveTo(35, 48, 12, 48);
+        context.quadraticCurveTo(-12, 48, -13, -4);
+        context.closePath();
       },
       eyes: [[-9, -15], [9, -15]],
       details: [[-33, -13, 14, 27, -1.1, 1.1], [33, -13, 14, 27, Math.PI - 1.1, Math.PI + 1.1]],
@@ -96,11 +107,13 @@ const ANIMAL_SHAPES = {
 };
 
 const EYE_RADIUS = 5;
-const EYE_RIM = 4;
+const CLOSED_EYE_RADIUS = 6;
+const EYE_RIM = 5;
 const DETAIL_WIDTH = 4;
 // 条纹向右上方倾斜。每 STRIPE_PERIOD 像素里有 STRIPE_WIDTH 像素是条纹
-const STRIPE_PERIOD = 18;
-const STRIPE_WIDTH = 8;
+// 条纹比它们之间的距离窄得多，动物因此保持自己的颜色
+const STRIPE_PERIOD = 20;
+const STRIPE_WIDTH = 6;
 
 function drawStripes(context, ink) {
   context.strokeStyle = ink;
@@ -114,8 +127,9 @@ function drawStripes(context, ink) {
 }
 
 // 在 (x, y) 画出一只动物。layers 从外到内排列，每一层是 { ink, growth }：growth 是这一层向外扩大的宽度。
-// stripeInk 在最里面一层上画斜条纹；eyeInk 省略时没有眼睛与里面的线；eyeRimInk 是眼睛四周的一圈，省略时没有
-export function drawAnimal(context, animal, { x, y, scale = 1, pose = 'face', layers, stripeInk, eyeInk, eyeRimInk }) {
+// stripeInk 在最里面一层上画斜条纹；eyeInk 省略时没有眼睛与里面的线；eyeRimInk 是眼睛四周的一圈，省略时没有；
+// isAsleep 表示眼睛闭着，每只眼睛是一段向下弯的弧
+export function drawAnimal(context, animal, { x, y, scale = 1, pose = 'face', layers, stripeInk, eyeInk, eyeRimInk, isAsleep = false }) {
   const { trace, eyes, details } = ANIMAL_SHAPES[pose][animal];
   context.save();
   context.translate(x, y);
@@ -155,7 +169,16 @@ export function drawAnimal(context, animal, { x, y, scale = 1, pose = 'face', la
       context.fill();
     };
     if (eyeRimInk !== undefined) fillEyes(eyeRimInk, EYE_RADIUS + EYE_RIM);
-    fillEyes(eyeInk, EYE_RADIUS);
+    if (isAsleep) {
+      context.beginPath();
+      for (const [eyeX, eyeY] of eyes) {
+        context.moveTo(eyeX + CLOSED_EYE_RADIUS, eyeY - 2);
+        context.arc(eyeX, eyeY - 2, CLOSED_EYE_RADIUS, 0, Math.PI);
+      }
+      context.stroke();
+    } else {
+      fillEyes(eyeInk, EYE_RADIUS);
+    }
   }
   context.restore();
 }

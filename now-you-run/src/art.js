@@ -98,9 +98,9 @@ export function addPlayerMark(scene, x, y, index) {
 }
 
 // 画出一个画面的背景，sceneKey 是 'title'、'play'、'pause' 或 'over'。在这个 scene 的其他对象之前调用。
-// play 的返回值是每一帧调用的函数，说明见 src/look.js 的 grounds
+// play 的返回值是每一帧调用的函数，说明见 src/look.js 的 grounds。背景里需要动物的 look 从 PLAYER_LOOKS 得到它们的 texture
 export function addGround(scene, sceneKey) {
-  return look.grounds[sceneKey](scene, INK_NUMBERS);
+  return look.grounds[sceneKey](scene, INK_NUMBERS, PLAYER_LOOKS);
 }
 
 // 新建一个 canvas texture，draw(context) 在里面画出图形
@@ -131,7 +131,7 @@ function fillCircle(context, ink, x, y, radius) {
 }
 
 const PAD_EDGE_WIDTH = 5;
-const PAD_ANIMAL_SCALE = 0.72;
+const PAD_ANIMAL_SCALE = 0.66;
 // 圆环与 pad 之间留出一圈背景，两者始终分得开
 const PAD_RING_GAP = 8;
 // 圆环是黑色的，两边带 edge 颜色的边，在黑色的长板上也看得见
