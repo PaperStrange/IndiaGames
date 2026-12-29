@@ -39,6 +39,13 @@ All values stand in `src/tuning.js`.
 2. The slab behind the hunter is wide, and the slab behind the one who runs is thin.
 3. The picture that turns the chase round carries a ring.
 
+## What the screen teaches
+
+- The opening of a usual round asks "Who runs from whom?" and answers it in one line, which also stands on the pause screen.
+- The line at the bottom fits the role of its player. The one who runs reads "step on the ring and hunt", the hunter reads "run into the other one". Each line leaves once its player has done it, and the pounce comes last.
+- A hunter who runs over the picture with the ring becomes the one who is hunted. This is a rule of the game: the hunter has to go round it, and a plan that does so wins more rounds.
+- The round pauses when the window loses the keyboard. On the result screen a hand that presses all the time stays there, and the next round starts with a press after half a second of rest.
+
 ## The two quiet spots
 
 - **Two people who only run and eat** still meet 6.7 catches in a round, because a catch makes the caught one the hunter.

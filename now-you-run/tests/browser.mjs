@@ -168,8 +168,9 @@ function assertRecordedRound(frames, mode, label) {
         assert.equal(player.lesson, null, `${at}: the computer has no lesson`);
         return;
       }
-      const done = { turn: didTurn[index], pounce: player.pounces > 0 };
-      const next = LESSONS.find(({ id }) => !done[id]);
+      const done = { turn: didTurn[index], catch: player.catches > 0, pounce: player.pounces > 0 };
+      const isHunter = hunterIndex(frame) === index;
+      const next = LESSONS.find(({ id, role }) => !done[id] && (role === 'any' || (role === 'hunter') === isHunter));
       const expected = next === undefined ? null : lessonWords(next, 'en', mode, index);
       assert.equal(player.lesson.text, expected, `${at}: the lesson of player ${index + 1} follows what this player did`);
       if (expected === null) return;
@@ -308,7 +309,7 @@ async function checkTitle(browser) {
   // 名字的时间：时钟静止，按键没有作用，拒绝的标记显示出来
   await step();
   const opening = await readTexts(page, 'play');
-  assert.ok([english.roundPlain, english.roundPlainLine].every((words) => opening.includes(words)), 'the round opens with its name and its line');
+  assert.ok([english.roundPlain, english.whoRuns].every((words) => opening.includes(words)), 'the round opens with its name and its line');
   await page.keyboard.down(DUO_KEYS[0].right);
   for (const { act } of DUO_KEYS) await page.keyboard.press(act);
   await step(2);
@@ -323,7 +324,7 @@ async function checkTitle(browser) {
   const opened = await readRound(page);
   assert.equal(opened.players[1 - hunterIndex(opened)].sign, english.nowYouRun, 'the start of the clock says who runs');
   await step();
-  assert.ok(!(await readTexts(page, 'play')).includes(english.roundPlainLine), 'the name is gone once the clock runs');
+  assert.ok(!(await readTexts(page, 'play')).includes(english.whoRuns), 'the name is gone once the clock runs');
   passed(`a round opens with ${OPENING_SECONDS} seconds of its name, in which a press shows the mark of a refusal and nobody moves`);
   await page.close();
 }
@@ -464,21 +465,25 @@ async function checkCatchAndCheese(browser) {
 }
 
 async function checkLessons(browser) {
-  const { page, stepper, read, becomeHunter } = await openDuel(browser, 'lessons');
-  const [turn, pounce] = LESSONS;
+  const { page, stepper, read, becomeHunter, catchRival } = await openDuel(browser, 'lessons');
+  const [turn, catchOther, pounce] = LESSONS;
   const readLessons = async () => (await read()).players.map(({ lesson }) => lesson.text);
   const words = (lesson, index) => lessonWords(lesson, 'en', 'duo', index);
-  assert.deepEqual(await readLessons(), [words(turn, 0), words(turn, 1)], 'both players begin with the first lesson, each with the own keys');
   // 现在没有在追的玩家踩上有圆环的 pad
   const learner = 1 - hunterIndex(await read());
   const other = 1 - learner;
-  const expect = (ofLearner) => PLAYER_INDEXES.map((index) => (index === learner ? ofLearner : words(turn, other)));
+  const expect = (ofLearner, ofOther) => PLAYER_INDEXES.map((index) => (index === learner ? ofLearner : ofOther));
+  assert.deepEqual(await readLessons(), expect(words(turn, learner), words(catchOther, other)), 'the runner reads how to turn the chase, the hunter how to catch, each with the own keys');
   await becomeHunter(learner);
-  assert.deepEqual(await readLessons(), expect(words(pounce, learner)), 'a step on the ring moves on the lesson of that player alone');
+  assert.deepEqual(await readLessons(), expect(words(catchOther, learner), words(turn, other)), 'the lines change places with the roles');
+  await catchRival(learner);
+  assert.equal((await readLessons())[learner], words(pounce, learner), 'after a turn and a catch the pounce is left');
+  await stepUntilAllCanAct(stepper);
   await page.keyboard.press(DUO_KEYS[learner].act);
   await stepper.step();
-  assert.deepEqual(await readLessons(), expect(null), 'a pounce ends the lessons of that player alone');
-  passed('the lessons follow what each player did, one after the other');
+  assert.equal((await readLessons())[learner], null, 'a pounce ends the lessons of that player');
+  assert.notEqual((await readLessons())[other], null, 'the other player still has a lesson');
+  passed('each lesson fits the role of its player and follows what this player did');
   await page.close();
 }
 
@@ -934,10 +939,14 @@ async function checkFrame(browser, baseUrl, variant) {
   await host.keyboard.down(DUO_KEYS[0].right);
   await waitForTravel(frame, 0, start);
   await host.getByText('Text of the host page').click();
-  await waitForStop(frame, 0);
+  await waitUntil(frame, () => window.game.scene.isActive('pause'));
   assert.equal(await hasFocus(), false, `${label}: a click outside takes the keyboard away`);
   await host.keyboard.up(DUO_KEYS[0].right);
-  passed(`${label}: a click starts and brings the keyboard, and a click outside the game releases the held key`);
+  const { x, y } = await toPagePoint(frame, MIDDLE);
+  await host.mouse.click(x, y);
+  await waitForStop(frame, 0);
+  assert.equal(await isSceneActive(frame, 'play'), true, `${label}: a click on the game goes on with the round`);
+  passed(`${label}: a click starts and brings the keyboard, a click outside the game pauses the round, and a click on the game goes on with the held key released`);
   await host.close();
 }
 

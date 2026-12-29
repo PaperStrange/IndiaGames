@@ -2,7 +2,7 @@
 
 A chase for two people at one keyboard, in one HTML file. The elephant fears the mouse, the mouse fears the cat and the cat fears the elephant. Step on a picture to become that animal, and catch the one who fears you. A catch gives 3 points, a piece of cheese gives 1 to the one who runs, and a round lasts at most 60 seconds.
 
-`DESIGN.md` holds the design, `BALANCE.md` the tables of the model, `CHECKPOINT.md` the state of the work.
+`DESIGN.md` holds the design, `BALANCE.md` the tables of the model, `PLAYTEST.md` the cold play by an agent with a decision on each finding, `CHECKPOINT.md` the state of the work.
 
 ## Play
 

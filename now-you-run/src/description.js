@@ -20,6 +20,7 @@ export function writeDescription() {
         createElement('p', t(MODE_GOAL_KEYS[mode])),
         ...MODE_CONTROLS_KEYS[mode].map((key) => createElement('p', t(key))),
       ]),
+      createElement('p', t('whoRuns')),
       createElement('p', t('controlsShared')),
       createElement('p', t('soundKeys')),
       createElement('p', t('language', { name: LOCALE_NAMES[currentLocale()] })),

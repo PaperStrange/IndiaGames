@@ -139,6 +139,12 @@ export class PlayScene extends Phaser.Scene {
       isComputer(this.round.mode, index) ? createComputer(PLANS[COMPUTER_PLAN], index, STEPS_PER_SECOND) : null,
     );
     onKeyPress(this, 'P', () => this.pauseRound());
+    // 键盘离开游戏的时候一局暂停，时钟因此等玩家回来
+    const pauseOnBlur = () => {
+      if (this.scene.isActive()) this.pauseRound();
+    };
+    this.game.events.on(Phaser.Core.Events.BLUR, pauseOnBlur);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.game.events.off(Phaser.Core.Events.BLUR, pauseOnBlur));
   }
 
   // 玩家 index 按下 pounce，它在下一步里发生
@@ -186,6 +192,7 @@ export class PlayScene extends Phaser.Scene {
       if (this.scoreMarks[index].texture.key !== looks.normal) this.scoreMarks[index].setTexture(looks.normal);
     });
     this.separateSigns();
+    this.lessons.follow(hunter);
 
     const turning = turningAnimal(this.state);
     for (const { animal, ring } of this.pads) ring.setVisible(animal === turning);
@@ -252,7 +259,10 @@ export class PlayScene extends Phaser.Scene {
       if (hunter === player) this.learn(player, 'turn');
     }
     if (id === 'eat') happen(this, 'eat', { x, y, player, ...gained });
-    if (id === 'catch') happen(this, 'catch', { x, y, player, ...gained });
+    if (id === 'catch') {
+      happen(this, 'catch', { x, y, player, ...gained });
+      this.learn(player, 'catch');
+    }
     if (id === 'home') happen(this, 'home', { player, ...nowYouRun });
     if (id === 'over') this.finish();
   }

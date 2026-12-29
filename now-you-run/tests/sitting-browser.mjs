@@ -66,7 +66,13 @@ async function checkSitting(browser) {
       assert.ok((await markY(loser)) < before, `${label}: the animal of the loser hops`);
       assert.ok(await isSceneActive(page, 'over'), `${label}: the result stays while it hops`);
     }
-    await step(HOLD_STEPS);
+    // 一直连续按键的手留在结算画面上，停下 pressRestSeconds 之后的一次按下才开始下一局
+    for (let stepsLeft = HOLD_STEPS + 60; stepsLeft > 0; stepsLeft -= 12) {
+      await page.keyboard.press('Space');
+      await step(12);
+    }
+    assert.ok(await isSceneActive(page, 'over'), `${label}: the result stays while a key is pressed all the time`);
+    await step(Math.ceil(TUNING.input.pressRestSeconds * 60));
   }
 
   await page.keyboard.press('KeyT');

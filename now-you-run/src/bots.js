@@ -118,6 +118,14 @@ export const PLANS = {
   guardThePad: createPlan({ chases: FAR, guards: true, flees: 220, turns: NEAR_PAD, leaps: LEAP_NEAR }),
   // 不管多远，先去 pad
   padFirst: createPlan({ chases: FAR, guards: false, flees: 220, turns: FAR, leaps: LEAP_NEAR }),
+  // 从来不追：总是走向 cheese，被追的时候去踩有圆环的 pad
+  neverHunt: (view, index) => {
+    const player = view.players[index];
+    const rival = view.players[1 - index];
+    if (hunterIndex(view) === 1 - index) return walkTo(player, findPad(HUNTER_OF[rival.animal], player));
+    const cheese = chooseCheese(view, player, rival);
+    return cheese === null ? REST : walkTo(player, cheese);
+  },
   // 只用动作键：站着不动，能扑就扑
   oneKey: (view, index) => ({ x: 0, y: 0, act: canPounce(view, index) }),
   stand: () => REST,

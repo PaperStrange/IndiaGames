@@ -33,12 +33,13 @@ export const TUNING = {
   pad: { radius: 46 },
   cheese: { count: 4, eatDistance: 44, score: 1, returnSeconds: 4, padDistance: 110, playerDistance: 150 },
   // tapMilliseconds 与 stickDeadZone 由 session log 使用
-  input: { tapMilliseconds: 250, stickDeadZone: 0.25, resultHoldSeconds: 2 },
+  // pressRestSeconds：结算画面上，与前一次按下至少相隔这么久的一次按下才开始下一局
+  input: { tapMilliseconds: 250, stickDeadZone: 0.25, resultHoldSeconds: 2, pressRestSeconds: 0.5 },
 };
 
 // 有名字的局。nameKey 与 lineKey 是 locales.js 里的 key，changes 是它改变的数值，形状与 TUNING 的一部分相同
 export const ROUNDS = {
-  plain: { nameKey: 'roundPlain', lineKey: 'roundPlainLine', changes: {} },
+  plain: { nameKey: 'roundPlain', lineKey: 'whoRuns', changes: {} },
   cheeseParty: { nameKey: 'roundCheeseParty', lineKey: 'roundCheesePartyLine', changes: { cheese: { count: 5, returnSeconds: 3 } } },
 };
 // 第一局、第二局、第三局……用哪一个，走完之后从头开始

@@ -13,12 +13,14 @@ The full tables stand in [`BALANCE-TABLES.md`](BALANCE-TABLES.md), written by `n
 | `guardThePad` | Stand near the picture that the other one needs |
 | `makePeace` | Become the same animal, so that nobody hunts |
 | `padFirst` | Always run for the nearest useful picture |
+| `neverHunt` | Never hunt: go to the cheese, and to the ring when I am hunted |
 | `oneKey`, `stand` | Pounce on the spot; do nothing |
 
 ## The usual round
 
 - **The best plan is `guardThePad`**: its worst result is the smallest of all plans. **`runAndEat` beats it 54 : 42**, a lead of 12 points.
 - `turnAndHunt` beats `runAndEat` 60 : 37, and `guardThePad` beats `turnAndHunt` 70 : 25. So the three plans make a circle.
+- **Never hunting** beats `turnAndHunt` 68 : 28, is level with `guardThePad` (48 : 49) and loses 9 : 89 to `runAndEat`. So a player who never hunts loses to one who eats as well and hunts when the turn comes. The same holds in Cheese Party (5 : 93) and in the three changes (9 : 88, 7 : 89, 6 : 91).
 - One key alone and standing still win no round against the three plans of the circle.
 - Two equal plans win 51 : 46 by seat.
 - Every round has a catch or a change of animal by second 10. The first one comes at a median of 1.4 seconds after the clock starts, and by 2.6 seconds in 90 of 100 rounds.

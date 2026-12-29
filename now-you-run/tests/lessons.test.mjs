@@ -5,13 +5,18 @@ import { LOCALES, resources } from '../src/locales.js';
 
 const ids = LESSONS.map(({ id }) => id);
 
-test('a player learns the lessons in their order, one at a time', () => {
-  ids.forEach((id, position) => assert.equal(nextLesson(new Set(ids.slice(0, position))).id, id));
-  assert.equal(nextLesson(new Set(ids)), undefined);
+const nextId = (learned, isHunter) => nextLesson(new Set(learned), isHunter)?.id;
+
+test('each role has its own lesson first, and the pounce after it', () => {
+  assert.equal(nextId([], true), 'catch');
+  assert.equal(nextId([], false), 'turn');
+  assert.equal(nextId(['catch'], true), 'pounce');
+  assert.equal(nextId(['turn'], false), 'pounce');
+  for (const isHunter of [true, false]) assert.equal(nextId(ids, isHunter), undefined);
 });
 
-test('a lesson a player already did on the way is left out', () => {
-  assert.equal(nextLesson(new Set(ids.slice(1))).id, ids[0]);
+test('the hunter never reads the lesson about the picture with the ring', () => {
+  for (const learned of [[], ['catch'], ['pounce'], ['catch', 'pounce']]) assert.notEqual(nextId(learned, true), 'turn');
   assert.equal(new Set(ids).size, ids.length, 'every lesson has its own id');
 });
 
