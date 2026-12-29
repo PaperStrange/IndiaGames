@@ -27,7 +27,7 @@ const CLOCK_DEPTH = 5;
 const MARK_DEPTH = 6;
 // 每个玩家那一组 HUD 的左边缘（world 像素）：标记、温暖的时间与 "leads"。玩家 2 的一组结束在静音控件的左边
 const HUD_LEFT_X = [22, 742];
-const LEADS_OFFSET_X = 218;
+const LEADS_OFFSET_X = 250;
 // 身上的时钟在脚的下面，头的上面留给片刻显示的文字
 const CLOCK_OFFSET_Y = 74;
 // 最后十秒的 "×2" 在一局的时钟的左边
@@ -89,7 +89,7 @@ export class PlayScene extends Phaser.Scene {
     this.finaleText = addText(this, FINALE_SIGN_PLACE.x, FINALE_SIGN_PLACE.y, '', 32, 'gain').setOrigin(0.5).setDepth(HUD_DEPTH).setVisible(false);
     this.playerHuds = HUD_LEFT_X.map((left, index) => {
       const mark = addPlayerMark(this, left + 18, 32, index).setDepth(HUD_DEPTH);
-      const warmText = addText(this, left + 46, 8, '', 32).setDepth(HUD_DEPTH);
+      const warmText = addText(this, left + 46, 8, '', SIZES.smallestText).setDepth(HUD_DEPTH);
       const leadsText = addText(this, left + LEADS_OFFSET_X, 8, t('leads'), SIZES.smallestText, 'gain').setDepth(HUD_DEPTH);
       return { mark, warmText, leadsText };
     });
