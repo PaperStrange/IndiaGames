@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { CLAWS, CLICK_DETUNE_SEMITONES, planPounce } from '../src/claws.js';
 import { ANIMALS } from '../src/rules.js';
-import { SECOND_VERSIONS, TUNING } from '../src/tuning.js';
+import { SECOND_VERSIONS, tuneRound, TUNING } from '../src/tuning.js';
 
 const PRESSES = 1000;
 const SEMITONE = 1;
 const LONGEST_RUN_SECONDS = 0.3;
-const SHORTEST_COOLDOWN_SECONDS = Math.min(TUNING.pounce.cooldownSeconds, SECOND_VERSIONS['quick-paws'].pounce.cooldownSeconds);
+const SHORTEST_COOLDOWN_SECONDS = Math.min(...Object.keys(SECOND_VERSIONS).map((id) => tuneRound('plain', id).pounce.cooldownSeconds), TUNING.pounce.cooldownSeconds);
 const CLAW_COUNTS = { mouse: 5, cat: 3, elephant: 2 };
 const LOWEST_PITCHES = { mouse: 100, cat: 88, elephant: 64 };
 

@@ -1,6 +1,6 @@
 1. **The feeling is payback.** It comes within the first 3 seconds of the clock in 9 of 10 rounds of the model, at the moment when the one who runs steps on a picture and turns round. A watcher sees it by one sign: the words "RUN!" and "CATCH!" over the two animals change places, and the wide slab and the thin slab change sides.
 2. **The best plan is to guard the picture that the other one needs, and it is beaten by "just run and eat cheese"**, 54 : 42 in 600 rounds of the model, a lead of 12 points. "Just run and eat" is beaten by "step on every picture and hunt", 60 : 37, and that one by the guard, 70 : 25. The tables stand in [`BALANCE.md`](BALANCE.md).
-3. **Three numbers may be changed while guests are there.** Each is one line of `SECOND_VERSIONS` in `src/tuning.js`, the address switch `?change=<name>` turns it on, and `BALANCE.md` holds its table: `hungry-times` (cheese comes back after 8 seconds and three pieces lie on the floor), `fat-catch` (a catch gives 5), `quick-paws` (the pounce rests for 0.8 seconds).
+3. **Three numbers may be changed while guests are there.** Each is one line of `SECOND_VERSIONS` in `src/tuning.js`, the address switch `?change=<name>` turns it on, and `BALANCE.md` holds its table: `tired-paws` (the pounce rests for 2.2 seconds), `slow-hunter` (the hunter runs at 340), `cheese-heap` (six pieces of cheese, each back after 6 seconds).
 
 # Now YOU Run!
 

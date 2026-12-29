@@ -46,9 +46,9 @@ export const ROUND_ORDER = ['plain', 'plain', 'cheeseParty'];
 
 // 客人在场的时候可以换上的三个数值，每一个都用 tests/balance.mjs 检查过。URL 开关 ?change=<名称> 换上其中一个
 export const SECOND_VERSIONS = {
-  'hungry-times': { cheese: { count: 3, returnSeconds: 8 } },
-  'fat-catch': { catch: { score: 5 } },
-  'quick-paws': { pounce: { cooldownSeconds: 0.8 } },
+  'tired-paws': { pounce: { cooldownSeconds: 2.2 } },
+  'slow-hunter': { player: { huntSpeed: 340 } },
+  'cheese-heap': { cheese: { count: 6, returnSeconds: 6 } },
 };
 
 function applyChanges(tuning, changes) {

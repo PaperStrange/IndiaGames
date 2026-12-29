@@ -8,7 +8,7 @@ A chase for two people at one keyboard, in one HTML file. The elephant fears the
 
 Player 1 runs with W, A, S, D and pounces with Space. Player 2 runs with the arrows and pounces with Enter. P pauses, M mutes, L changes the language, and the two keys right of 0 change the volume. A tap starts, pauses and starts again.
 
-Address switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable random sequence, `?change=hungry-times|fat-catch|quick-paws` for one of the changes that `SECOND_VERSIONS` in `src/tuning.js` lists.
+Address switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable random sequence, `?change=tired-paws|slow-hunter|cheese-heap` for one of the changes that `SECOND_VERSIONS` in `src/tuning.js` lists.
 
 ## Commands
 
