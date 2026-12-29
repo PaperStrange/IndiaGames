@@ -8,6 +8,9 @@ export const PLAYER_KEYS = {
   solo: [{ up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight', act: 'Space' }],
 };
 
+// gamepad 标准布局的按钮编号，与 src/controls.js 的 PAD_BUTTONS 相同；那个文件需要浏览器，这里不能读取它
+export const PAD_BUTTONS = { cut: 0, pause: 9 };
+
 // 一局是一夜。一局开始之后，最多这么多秒的游戏时间里出现结算画面：早上，一夜的时钟，再加上结束时的停顿
 export const LONGEST_ROUND_SECONDS = TUNING.morningSeconds + TUNING.roundSeconds + 1;
 
