@@ -1,6 +1,6 @@
 // 读出每个画面的布局（先运行 npm run build）：在每个 look、每种语言与每个提供的 mode 里打开每一个画面，bot 玩完一局，
 // 途中每 0.2 秒读一次，所以只显示片刻的通知也在里面。然后读出一局的每一种结束的结算画面，以及第三局的名字与全部教学。
-// 最后在一个名称很长的 build 里读出标题画面与结算画面，这样改写名称的人知道画面容得下多长的名称。
+// 再读出计数有两位数的标题画面与结算画面。最后在一个名称很长的 build 里读出标题画面与结算画面，这样改写名称的人知道画面容得下多长的名称。
 // 通过说明：停着的文字与图标都在画面里，互相不重叠，倾斜的文字按它自己的四个角计算；每一段文字在横屏手机上都不小于 FLOORS.textCssPixels。
 // 用法：node tests/layout-browser.mjs [look 的 id ...]，没有写 id 时检查 src/looks/index.js 里的每一个 look。
 // 全部 look 的全部问题一起打印出来，有问题的时候以错误结束。
@@ -22,6 +22,7 @@ import {
   startNextRound,
   startRound,
   stepToResult,
+  stepUntilPrompt,
   visitEndings,
   visitRound,
   visitTitles,
@@ -162,6 +163,25 @@ async function checkLayouts(browser, look, lang) {
     await context.close();
   };
 
+  // 玩过很多局之后，每个 mode 的计数都有两位数：结算画面，以及按 T 键回到的标题画面
+  const readLongTally = async () => {
+    const { context, page, stepper, keepProblems } = await open();
+    const visit = async (sceneKey, screen) => keepProblems(await stepAndReadLayout(page, sceneKey, 1), `${screen}, after many rounds`);
+    await page.evaluate(([modes, wins, draws]) => modes.forEach((mode) => window.setTally(mode, wins, draws)), [OFFERED_MODES, [18, 19], 10]);
+    for (const mode of OFFERED_MODES) {
+      await startRound(page, stepper, mode);
+      await page.evaluate((reason) => window.endRound(reason), END_REASONS[0]);
+      await stepToResult(stepper);
+      await visit('over', `result screen, ${mode}`);
+      await stepUntilPrompt(stepper);
+      await visit('over', `result screen with the prompt, ${mode}`);
+      await page.keyboard.press('KeyT');
+      await stepper.waitForScene('title');
+    }
+    await visitTitles(page, visit);
+    await context.close();
+  };
+
   // 名称很长的标题画面与结算画面，音量在最高的一级，那一行在这时最宽
   const readLongName = async () => {
     const { context, page, stepper, keepProblems } = await open(LONG_NAMES_FOLDER);
@@ -180,6 +200,7 @@ async function checkLayouts(browser, look, lang) {
   };
 
   for (const mode of OFFERED_MODES) await readScreens(mode);
+  await readLongTally();
   await readLongName();
   return { problems: [...problems.values()], layoutCount };
 }

@@ -78,7 +78,7 @@ function readTaughtRules(shownLessons, goal) {
     if (source === 'goal') return `"${part}" by the goal "${goal}"`;
     const lesson = LESSONS.find(({ id }) => id === source);
     assert.ok(lesson !== undefined, `TAGLINE_RULES: "${source}" is a lesson in LESSONS`);
-    const words = CHECKED_KEYS.map((keys, index) => lessonWords(lesson, 'en', index));
+    const words = CHECKED_KEYS.map((keys, index) => lessonWords(lesson, 'en', CHECKED_MODE, index));
     const shown = words.find((text) => shownLessons.has(text));
     assert.ok(shown !== undefined, `the title of the session build leaves out "${part}", and its lesson "${words[0]}" never shows during a round`);
     return `"${part}" by the lesson "${shown}"`;
