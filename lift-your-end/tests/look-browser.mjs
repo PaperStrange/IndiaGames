@@ -11,9 +11,10 @@ import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { LOCALES } from '../src/locales.js';
 import { FIGURE_POSES } from '../src/look.js';
-import { GAME_LOOK_ID } from '../src/looks/index.js';
+import { GAME_LOOK_ID, LOOKS } from '../src/looks/index.js';
 import { SITTING_ROUNDS } from '../src/sitting.js';
 import { ROUNDS } from '../src/tuning.js';
+import { listFigurePoints } from './figure-points.mjs';
 import { PLAYER_TEXTURE_NAMES, SIGN_TEXTURES } from './game.mjs';
 import { FLOORS, LARGEST_REACH, maskOf, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
@@ -26,10 +27,11 @@ const SMALLEST_ALPHA = 0.5;
 // 停在画面上的图标。wait-dot-lit 只在有动态效果的时候出现，这里的页面要求减少动态效果；两块信号牌与场地上的图形一起量
 const MEASURED_SIGNS = SIGN_TEXTURES.filter((texture) => texture !== 'wait-dot-lit' && !texture.startsWith('signal-'));
 // 'mark' 是文字旁边的小人，它与图标一起量
-const STREET_POSES = FIGURE_POSES.filter((pose) => pose !== 'mark');
+// pull 是被同伴拖着的人，tow 是往前拖的人
+const STREET_POSES = [...FIGURE_POSES.filter((pose) => pose !== 'mark'), 'pull', 'tow'];
 const OFFERED_VEHICLES = [...new Set(SITTING_ROUNDS.flatMap((roundName) => ROUNDS[roundName].laneKinds))];
 // 一局里至少要量到的图形。没有车要来的箭头（'arrow'）有意变暗，不在里面
-const EXPECTED_THINGS = [...OFFERED_VEHICLES.map((kind) => `vehicle-${kind}`), 'arrow-lit', 'crack', 'signal-smash', 'signal-delivered', 'shop', 'van', 'warning'];
+const EXPECTED_THINGS = [...OFFERED_VEHICLES.map((kind) => `vehicle-${kind}`), 'vehicle-car-back','arrow-lit', 'crack', 'signal-smash', 'signal-delivered', 'shop', 'van', 'warning'];
 
 const startedAt = performance.now();
 const { values: options, positionals } = parseArgs({ options: { short: { type: 'boolean', default: false } }, allowPositionals: true });
@@ -215,6 +217,30 @@ const readPose = (page, player, pose, { x, signal, vehicle }) =>
     [player, pose, x, FEET_Y, signal, vehicle ?? null, SMASH_CAUSES[pose] ?? null],
   );
 
+// 'mark' 的 texture 里的几个像素，places 从图形的左上角量起。每一项是 [red, green, blue, alpha]
+const readMarkPixels = (page, player, places) =>
+  page.evaluate(
+    ([name, wanted]) =>
+      wanted.map(({ x, y }) => {
+        const { red, green, blue, alpha } = window.game.textures.getPixel(x, y, name);
+        return [red, green, blue, alpha];
+      }),
+    [`${PLAYER_TEXTURE_NAMES[player]}-mark`, places],
+  );
+
+// 头顶、脸与两只手的像素是不是姿势的数据算出的颜色。readPixels 得到从脚底的中心量起的位置，返回那里的像素，每一项是 [red, green, blue, alpha]。
+// 返回颜色不同的位置，每一项是一句话
+const LARGEST_COLOR_STEP = 8;
+async function compareFigurePoints(inks, player, pose, readPixels) {
+  const { points } = listFigurePoints(player, pose);
+  const pixels = await readPixels(points);
+  return points.flatMap(({ name, ink }, index) => {
+    const wanted = [1, 3, 5].map((at) => Number.parseInt(inks[ink].slice(at, at + 2), 16));
+    const isSame = pixels[index][3] === 255 && wanted.every((value, channel) => Math.abs(value - pixels[index][channel]) <= LARGEST_COLOR_STEP);
+    return isSame ? [] : [`player ${player + 1}, ${pose}, ${name}: ${pixels[index].join(' ')} in place of ${ink}`];
+  });
+}
+
 // 玻璃的一种状态：两个人站在相邻两条车道的中间，玻璃横过整个安全岛。返回 { 底色: { shown, ground } }
 const PANE_STATES = { low: { heights: [0, 0] }, crooked: { heights: [1, 0] }, high: { heights: [1, 1] }, broken: { heights: [0, 0], cause: 'low' } };
 const readPane = (page, { heights, cause = null }, signal, vehicles) =>
@@ -272,6 +298,7 @@ const readTiltedSquares = (page) =>
 //   panes     从 '状态 on 底色' 到对比度
 //   things    场地上其余的图形，signs 停在画面上的图标，都从名称到量到的最低对比度
 //   overlaps  两个人在每一种姿势里的外形有多像，每一项是 { pose, overlap }
+//   wrongPoints  头顶、脸与手的颜色与姿势的数据不同的地方，每一项是一句话
 async function measureLook(browser, look) {
   const texts = [];
   const things = new Map();
@@ -336,6 +363,8 @@ async function measureLook(browser, look) {
     const players = PLAYER_TEXTURE_NAMES.map(() => new Map());
     const panes = new Map();
     const overlaps = [];
+    const wrongPoints = [];
+    const { inks, figure } = LOOKS.find(({ id }) => id === look);
     const { context, page, stepper } = await open(checkedLocales[0], 1);
     await startRound(page, stepper);
     await waitForClock(stepper);
@@ -346,11 +375,24 @@ async function measureLook(browser, look) {
           const { shown, ground } = await readPose(page, player, pose, place);
           const measure = place.vehicle === undefined ? measureFigure : measureMark;
           players[player].set(`${pose} on ${place.ground}`, measure(shown, ground, shown.box));
-          if (place.ground === 'island') outlines.push(maskOf(shown, ground));
+          if (place.ground !== 'island') continue;
+          outlines.push(maskOf(shown, ground));
+          // 玩家 2 面向左边。蓝色的地面与两个人的颜色都不同，少画的部分因此看得出来
+          const side = player === 0 ? 1 : -1;
+          const readPixels = async (points) =>
+            points.map(({ x, y }) => {
+              const [column, row] = [Math.floor(shown.box.x + 110 + side * x), Math.floor(shown.box.y + 235 + y)];
+              return [0, 1, 2, 3].map((channel) => shown.data[(row * shown.width + column) * 4 + channel]);
+            });
+          wrongPoints.push(...(await compareFigurePoints(inks, player, pose, readPixels)));
         }
       }
       // 玩家 2 面向左边，翻转之后两个人面向同一边
       overlaps.push({ pose, overlap: outlineOverlap(outlines[0], mirror(outlines[1])) });
+    }
+    for (const player of players.keys()) {
+      const readPixels = (points) => readMarkPixels(page, player, points.map(({ x, y }) => ({ x: Math.floor(figure.centre.x + x), y: Math.floor(figure.centre.y + y) })));
+      wrongPoints.push(...(await compareFigurePoints(inks, player, 'mark', readPixels)));
     }
     for (const [state, settings] of Object.entries(PANE_STATES)) {
       for (const signal of [null, ...(state === 'broken' ? ['smash'] : ['delivered'])]) {
@@ -361,7 +403,7 @@ async function measureLook(browser, look) {
       }
     }
     await context.close();
-    return { players, panes, overlaps };
+    return { players, panes, overlaps, wrongPoints };
   };
 
   const [states] = await Promise.all([measureStates(), ...checkedLocales.flatMap((lang) => createTours().map((tour) => measureTour(lang, tour)))]);
@@ -371,7 +413,7 @@ async function measureLook(browser, look) {
 const mirror = ({ width, height, mask }) => ({ width, height, mask: mask.map((value, index) => mask[index - 2 * (index % width) + width - 1]) });
 
 // 打印一个 look 量到的数值，返回它的全部问题
-function report(look, { texts, players, panes, things, signs, overlaps }) {
+function report(look, { texts, players, panes, things, signs, overlaps, wrongPoints }) {
   const problems = [];
   const print = (isWithin, line) => {
     if (!isWithin) problems.push(line);
@@ -401,6 +443,8 @@ function report(look, { texts, players, panes, things, signs, overlaps }) {
     print(lowOnes.length === 0, `look ${look}: ${name}, ${contrasts.size} measured, ${lowOnes.length === 0 ? 'the lowest' : 'too low'}: ${values} (floor ${FLOORS.figureContrast} to 1)`);
   };
   for (const [index, contrasts] of players.entries()) printContrasts(`player ${index + 1} in every pose`, contrasts);
+  const poseCount = STREET_POSES.length + 1;
+  print(wrongPoints.length === 0, `look ${look}: the head, the face and both hands of the two players in ${poseCount} poses${wrongPoints.length === 0 ? ' have the colours of the pose data' : `: ${wrongPoints.join('; ')}`}`);
   printContrasts('the pane in every state', panes);
   const measuredThings = new Set([...things.keys()].map((name) => name.split(' at the signal ')[0]));
   assert.deepEqual(EXPECTED_THINGS.filter((texture) => !measuredThings.has(texture)), [], `look ${look}: every figure of the street is measured`);

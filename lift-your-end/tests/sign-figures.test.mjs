@@ -1,17 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { carryPose, FIGURES, layOutCarrying, layOutFigure, POSES, strainPoses } from '../src/sign-figures.js';
+import { distanceToSegment } from './figure-points.mjs';
 import { FLOORS, outlineOverlap } from './look-measures.mjs';
 
 const SIZE = 320;
 const FEET = { x: SIZE / 2, y: 240 };
-
-function distanceToSegment(x, y, from, to) {
-  const [deltaX, deltaY] = [to.x - from.x, to.y - from.y];
-  const length = deltaX * deltaX + deltaY * deltaY;
-  const share = length === 0 ? 0 : Math.min(1, Math.max(0, ((x - from.x) * deltaX + (y - from.y) * deltaY) / length));
-  return Math.hypot(x - from.x - deltaX * share, y - from.y - deltaY * share);
-}
 
 // 小人连同描边占据的像素。箱子与安全帽的里面由 outlineOf 填满
 function rasterize(player, pose, turn) {

@@ -78,7 +78,7 @@ export const EFFECTS = {
     mark.setData('hideTimer', scene.time.delayedCall(milliseconds, () => mark.setVisible(false)));
     if (prefersReducedMotion()) return;
     scene.tweens.killTweensOf(mark);
-    scene.tweens.add({ targets: mark, scale: { from: 1.4, to: 1 }, duration: 120 });
+    scene.tweens.add({ targets: mark, scale: { from: 1.2, to: 1 }, duration: 120 });
   },
 
   // 一段文字在它自己的位置显示片刻，然后隐藏

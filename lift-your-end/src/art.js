@@ -26,7 +26,8 @@ const ART_POSES = ['pull', 'tow', 'mark'];
 // 玩家 index 的一个姿势的 texture，pose 是 look.js 的 FIGURE_POSES 或者 ART_POSES 里的一项
 export const poseTexture = (index, pose) => `${PLAYER_TEXTURE_NAMES[index]}-${pose}`;
 
-export const vehicleTexture = (kind) => `vehicle-${kind}`;
+// heading 是 1（向下开，露出正面）或 -1（向上开，露出背面）
+export const vehicleTexture = (kind, heading) => `vehicle-${kind}${heading < 0 ? '-back' : ''}`;
 export const signalTexture = (kind) => `signal-${kind}`;
 
 // 文字、触摸目标的尺寸下限，以及玩家标记的高度，单位是 world 像素。
@@ -198,8 +199,8 @@ export function drawClock(graphics, { x, y, width, height }, usedShare, partCoun
   graphics.lineStyle(3, PALETTE.control).strokeRect(x, y, width, height);
   for (let part = 1; part < partCount; part += 1) {
     const lineX = x + (width * part) / partCount;
-    graphics.lineStyle(8, PALETTE.edge).lineBetween(lineX, y - 5, lineX, y + height + 5);
-    graphics.lineStyle(3, PALETTE.control).lineBetween(lineX, y - 5, lineX, y + height + 5);
+    graphics.lineStyle(8, PALETTE.edge).lineBetween(lineX, y - 3, lineX, y + height + 3);
+    graphics.lineStyle(3, PALETTE.control).lineBetween(lineX, y - 3, lineX, y + height + 3);
   }
 }
 
@@ -214,34 +215,43 @@ function createPlayerTextures(scene) {
   });
 }
 
-// 车正面朝着玩家，图形与规则里的车身一样大。卡车 240 高，是人的一倍半
+// 图形与规则里的车身一样大。卡车 240 高，是人的一倍半
 function createVehicleTextures(graphics) {
   const { car, truck } = TUNING.vehicles;
   const drawBody = ({ width, length }, edgeColor, edgeWidth) => {
     graphics.fillStyle(edgeColor).fillRoundedRect(0, 0, width, length, 14);
     graphics.fillStyle(PALETTE.vehicle).fillRoundedRect(edgeWidth, edgeWidth, width - edgeWidth * 2, length - edgeWidth * 2, 10);
   };
-  // 小汽车：窄的车顶与车窗，宽的车身，两只圆灯，两个轮子
+  // 小汽车：窄的车顶与车窗，宽的车身，两个轮子。向下开的车露出正面：两只圆灯与一条横线；向上开的露出背面：两只红色的方灯与一块车牌
   const { width: carWidth, length: carLength } = car;
   const cabin = [{ x: 20, y: 4 }, { x: carWidth - 20, y: 4 }, { x: carWidth - 6, y: 62 }, { x: 6, y: 62 }];
-  graphics.fillStyle(PALETTE.edge).fillPoints(cabin, true).fillRoundedRect(0, 52, carWidth, 72, 14);
-  graphics.lineStyle(8, PALETTE.edge).strokePoints(cabin, true, true);
-  graphics.fillStyle(PALETTE.edge).fillRoundedRect(4, 108, 26, 32, 6).fillRoundedRect(carWidth - 30, 108, 26, 32, 6);
-  graphics.fillStyle(PALETTE.vehicle).fillPoints(cabin, true).fillRoundedRect(4, 56, carWidth - 8, 64, 11);
-  graphics.fillRoundedRect(8, 118, 18, 18, 4).fillRoundedRect(carWidth - 26, 118, 18, 18, 4);
-  graphics.fillStyle(PALETTE.vehicleMark).fillPoints([{ x: 26, y: 14 }, { x: carWidth - 26, y: 14 }, { x: carWidth - 17, y: 50 }, { x: 17, y: 50 }], true);
+  const drawCar = () => {
+    graphics.fillStyle(PALETTE.edge).fillPoints(cabin, true).fillRoundedRect(0, 52, carWidth, 72, 14);
+    graphics.lineStyle(8, PALETTE.edge).strokePoints(cabin, true, true);
+    graphics.fillStyle(PALETTE.edge).fillRoundedRect(4, 108, 26, 32, 6).fillRoundedRect(carWidth - 30, 108, 26, 32, 6);
+    graphics.fillStyle(PALETTE.vehicle).fillPoints(cabin, true).fillRoundedRect(4, 56, carWidth - 8, 64, 11);
+    graphics.fillRoundedRect(8, 118, 18, 18, 4).fillRoundedRect(carWidth - 26, 118, 18, 18, 4);
+    graphics.fillStyle(PALETTE.vehicleMark).fillPoints([{ x: 26, y: 14 }, { x: carWidth - 26, y: 14 }, { x: carWidth - 17, y: 50 }, { x: 17, y: 50 }], true);
+  };
+  drawCar();
   graphics.fillCircle(21, 80, 9).fillCircle(carWidth - 21, 80, 9).fillRect(14, 102, carWidth - 28, 8);
-  graphics.generateTexture(vehicleTexture('car'), carWidth, carLength);
+  graphics.generateTexture(vehicleTexture('car', 1), carWidth, carLength);
+  graphics.clear();
+  drawCar();
+  graphics.fillRect((carWidth - 28) / 2, 96, 28, 12);
+  graphics.fillStyle(PALETTE.danger).fillRect(10, 76, 18, 12).fillRect(carWidth - 28, 76, 18, 12);
+  graphics.generateTexture(vehicleTexture('car', -1), carWidth, carLength);
   graphics.clear();
 
-  // 卡车：红边的高箱子，下面是车头。箱子上的向上箭头与横线表示它太高
+  // 卡车：红边的高箱子，下面是车头。箱子上是量高度的标记：两条横线，中间是一条两端都有箭头的竖线
   drawBody(truck, PALETTE.danger, 9);
   const middleX = truck.width / 2;
   graphics.fillStyle(PALETTE.vehicleMark);
-  graphics.fillRect(20, 20, 60, 9).fillTriangle(middleX, 34, middleX + 25, 66, middleX - 25, 66).fillRect(middleX - 8, 64, 16, 56);
+  graphics.fillRect(middleX - 30, 18, 60, 7).fillRect(middleX - 30, 119, 60, 7).fillRect(middleX - 6, 47, 12, 50);
+  graphics.fillTriangle(middleX, 29, middleX + 20, 49, middleX - 20, 49).fillTriangle(middleX, 115, middleX + 20, 95, middleX - 20, 95);
   graphics.fillRect(9, 134, truck.width - 18, 6).fillRoundedRect(20, 150, 60, 34, 5);
   graphics.fillCircle(27, 204, 8).fillCircle(truck.width - 27, 204, 8).fillRect(42, 200, 16, 8).fillRect(20, 220, 60, 6);
-  graphics.generateTexture(vehicleTexture('truck'), truck.width, truck.length);
+  graphics.generateTexture(vehicleTexture('truck', 1),truck.width, truck.length);
   graphics.clear();
 }
 

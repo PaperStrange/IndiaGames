@@ -19,8 +19,10 @@ const STEP_SECONDS = 1 / STEPS_PER_SECOND;
 const HUD_DEPTH = 90;
 const HUD_HEIGHT = 64;
 const GOAL_PLACE = { x: 8, y: 32, widest: 472 };
-const OUTLINES = { x: 506, y: 32, spacing: 54 };
-const CLOCK_BAR = { x: 706, y: 19, width: 280, height: 26 };
+// 时钟的每一段上面是这一段时间里要送到的玻璃：玻璃已经填满而下面的一段还是白色，两个人就领先
+const CLOCK_BAR = { x: 540, y: 44, width: 420, height: 13 };
+const OUTLINE_Y = 19;
+const TIME_PLACE = { x: 974, y: 32 };
 const BANNER = { nameY: 250, lineY: 340 };
 // 打碎的文字向上移动之后，仍然在街上方的信号牌的下面
 const SMASH_WORDS_TOP = 290;
@@ -69,11 +71,12 @@ export class PlayScene extends Phaser.Scene {
     this.add.rectangle(0, 0, width, HUD_HEIGHT, PALETTE.edge).setOrigin(0).setDepth(HUD_DEPTH);
     const goal = addText(this, GOAL_PLACE.x, GOAL_PLACE.y, goalWords(this.roundName, this.roundData.secondVersion), SIZES.smallestText);
     this.goalText = fitWidth(goal, SIZES.smallestText, GOAL_PLACE.widest).setOrigin(0, 0.5).setDepth(HUD_DEPTH);
-    this.outlines = Array.from({ length: this.state.panesNeeded }, (unused, index) =>
-      this.add.image(OUTLINES.x + index * OUTLINES.spacing, OUTLINES.y, 'outline').setDepth(HUD_DEPTH),
+    const { panesNeeded } = this.state;
+    this.outlines = Array.from({ length: panesNeeded }, (unused, index) =>
+      this.add.image(CLOCK_BAR.x + (CLOCK_BAR.width * (index + 0.5)) / panesNeeded, OUTLINE_Y, 'outline').setDepth(HUD_DEPTH),
     );
     this.clockGraphics = this.add.graphics().setDepth(HUD_DEPTH);
-    this.timeText = addText(this, CLOCK_BAR.x + CLOCK_BAR.width + 14, OUTLINES.y, '', 34).setOrigin(0, 0.5).setDepth(HUD_DEPTH);
+    this.timeText = addText(this, TIME_PLACE.x, TIME_PLACE.y, '', 34).setOrigin(0, 0.5).setDepth(HUD_DEPTH);
 
     // 触屏设备没有 P 键与 M 键，用这两个控件暂停与静音
     const { x, y } = CONTROL_POSITIONS.pause;

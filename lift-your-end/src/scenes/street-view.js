@@ -16,6 +16,8 @@ const SMASH_POSES = { worker: 'smashWorker', low: 'smashLow', tall: 'smashTall',
 // head 是图标的中心到脚的距离，edge 是它到 HUD 的距离
 const PARTNER_SIGN_DISTANCE = { head: 195, edge: 34 };
 const SIGNAL_PLACE = { x: 640, y: 140 };
+// 警告的中心到脚的距离，它放大的一刻的一半大小，以及它在头的旁边时离人的中线的距离
+const MARK_PLACE = { aboveFeet: 208, halfSize: 40, aside: 54 };
 
 const middle = ([first, second]) => ({ x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 });
 
@@ -42,7 +44,8 @@ export class StreetView {
       scene.add.image(round.tuning.view.width - 110, hudHeight + 96, 'van').setDepth(STREET_DEPTHS.building);
       this.signalImage = scene.add.image(SIGNAL_PLACE.x, SIGNAL_PLACE.y, signalTexture('smash')).setDepth(STREET_DEPTHS.signal).setVisible(false);
     }
-    if (hasStreet) this.addTruckSigns(round, hudHeight);
+    this.hudHeight = hudHeight;
+    this.truckSigns = hasStreet ? this.addTruckSigns(round, hudHeight) : [];
     this.arrows = hasStreet
       ? round.lanes.map(({ center, heading }) =>
           scene.add
@@ -66,13 +69,12 @@ export class StreetView {
   // 玻璃过不去的车道，两端各有一块牌子，立在旁边的安全岛上，紧靠着这条车道
   addTruckSigns({ lanes, tuning }, hudHeight) {
     const { width, height } = tuning.view;
-    for (const { kind, center, left, right } of lanes) {
-      if (tuning.vehicles[kind].fitsUnder) continue;
-      const x = center < width / 2 ? right + TRUCK_SIGN_DISTANCE.lane : left - TRUCK_SIGN_DISTANCE.lane;
-      for (const y of [hudHeight + TRUCK_SIGN_DISTANCE.edge, height - TRUCK_SIGN_DISTANCE.edge]) {
-        this.scene.add.image(x, y, 'truck-sign').setDepth(STREET_DEPTHS.building);
-      }
-    }
+    return lanes
+      .filter(({ kind }) => !tuning.vehicles[kind].fitsUnder)
+      .flatMap(({ center, left, right }) => {
+        const x = center < width / 2 ? right + TRUCK_SIGN_DISTANCE.lane : left - TRUCK_SIGN_DISTANCE.lane;
+        return [hudHeight + TRUCK_SIGN_DISTANCE.edge, height - TRUCK_SIGN_DISTANCE.edge].map((y) => this.scene.add.image(x, y, 'truck-sign').setDepth(STREET_DEPTHS.building));
+      });
   }
 
   showSignal(kind, seconds) {
@@ -104,7 +106,7 @@ export class StreetView {
     for (const { id, kind, lane, y } of vehicles) {
       seen.add(id);
       if (!this.vehicleImages.has(id)) {
-        this.vehicleImages.set(id, this.scene.add.image(lanes[lane].center, y, vehicleTexture(kind)).setDepth(STREET_DEPTHS.vehicle));
+        this.vehicleImages.set(id, this.scene.add.image(lanes[lane].center, y, vehicleTexture(kind, lanes[lane].heading)).setDepth(STREET_DEPTHS.vehicle));
       }
       this.vehicleImages.get(id).setY(y);
     }
@@ -137,14 +139,29 @@ export class StreetView {
     drawPane(this.paneGraphics, round.workers.map(paneEnd), round.workers, Math.min(2, round.pane.vehiclesUnder));
   }
 
+  // 警告在头的上面。头顶的地方不够高的时候，它在头的旁边：离最近的卡车牌远的一侧；没有卡车牌的街上是背向同伴的一侧
+  placeMark({ workers, tuning }, worker, player) {
+    const { aboveFeet, halfSize, aside } = MARK_PLACE;
+    const highestY = this.hudHeight + halfSize;
+    const y = worker.y - aboveFeet;
+    if (y >= highestY) {
+      this.marks[player].setPosition(worker.x, y);
+      return;
+    }
+    const nearestSign = this.truckSigns.toSorted((first, second) => Math.abs(first.x - worker.x) - Math.abs(second.x - worker.x))[0];
+    const side = worker.x < (nearestSign ?? workers[1 - player]).x ? -1 : 1;
+    const x = Math.min(Math.max(worker.x + side * aside, halfSize), tuning.view.width - halfSize);
+    this.marks[player].setPosition(x, highestY);
+  }
+
   updateFigure(round, worker, player) {
     const figure = this.figures[player];
     const before = this.places[player];
     const moved = Math.hypot(worker.x - before.x, worker.y - before.y);
     this.places[player] = { x: worker.x, y: worker.y };
     figure.setPosition(worker.x, worker.y).setDepth(STREET_DEPTHS.figure + worker.y / 1000);
-    this.marks[player].setPosition(worker.x, worker.y - 190);
-    // 警告标记与 partner-sign 在同一个位置，警告显示的片刻里只有警告
+    this.placeMark(round, worker, player);
+    // 警告标记与 partner-sign 靠得很近，警告显示的片刻里只有警告
     if (player === 1 && this.partnerSign !== null) {
       this.partnerSign.setPosition(worker.x, Math.max(worker.y - PARTNER_SIGN_DISTANCE.head, this.highestSignY)).setVisible(!this.marks[player].visible);
     }
