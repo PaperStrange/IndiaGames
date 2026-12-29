@@ -13,7 +13,7 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 | Pitch step, row b: three checks | 0:16 to 0:28 | 00:13 UTC, 0:13 | 00:32 UTC, 0:32 | 19 |
 | Pitch step, row c: the repair, with the open cells | 0:28 to 0:34 | 00:32 UTC, 0:32 | 00:37 UTC, 0:37 | 5 |
 | Pitch step, row d: verdict, readers, pictures | 0:34 to 0:39 | 00:37 UTC, 0:37 | 00:38 UTC, 0:38 | 2 |
-| Message of the pick | by 0:45 | 00:38 UTC, 0:38 | open | |
+| The pick: "Pick 1, next 2" | 0:45 to 0:55 | 00:38 UTC, 0:38 | 00:47 UTC, 0:47 | 9 |
 
 ## Summaries
 

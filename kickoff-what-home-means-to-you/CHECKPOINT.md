@@ -12,6 +12,7 @@ Practice 6, written by an agent, the lead, at 00:40 UTC on 29 December, hour 0:4
    - Hour 0:00: "/jam-kickoff Theme: What home means to you. The first hour of my site has begun: hour 0:00 is 00:00 UTC on 29 December. Uploads open at hour 46:00, which is 22:00 UTC on 30 December. Demos start at hour 48:00, which is 00:00 UTC on 31 December. I rest from hour 8:00 to 16:00 and from hour 32:00 to 40:00."
    - Hour 0:05, on the weekly stop values: "No weekly stop from me."
    - Hour 0:42, a question on the pick: "Which of the three builds on one of my rule tricks: build by day and hold by night, the circle of counters, or buffs that set up one big hit?" Answered at hour 0:43: game 1 builds on the third trick, idea 8 on the first.
+   - Hour 0:47, the pick: "Pick 1, next 2"
 5. Game id: none until the pick. The kickoff stands in `.scratch/kickoff-what-home-means-to-you/` and on the remote branch `checkpoint/kickoff-what-home-means-to-you-2026-12-29`.
 6. Next sign by 01:00 UTC on 29 December, hour 1:00.
    - No agent runs. The message of the pick went out at 00:38 UTC, hour 0:38. A message to the lead ends the wait at 00:55 UTC, `trig_019PRKtuMy23xi4Fb95SPuz4`.
