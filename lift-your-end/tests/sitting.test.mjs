@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createPractice, stepPractice } from '../src/practice.js';
-import { NO_INPUT } from '../src/rules.js';
-import { afterRound, createSitting, createSittings, roundNameAt, seedAfter } from '../src/sitting.js';
+import { createRoundState, NO_INPUT } from '../src/rules.js';
+import { afterRound, createSitting, createSittings, panesGivenIn, roundNameAt, seedAfter } from '../src/sitting.js';
 import { countStep, createTally, togetherShare } from '../src/tally.js';
 import { ROUND_ORDER } from '../src/tuning.js';
 
@@ -16,13 +16,27 @@ test('the streets come in their order, and after the last one the list starts ag
 
 test('a sitting counts the rounds of the street and of the pair, and keeps what each player learned', () => {
   const learned = [['walk'], ['walk', 'lift']];
-  const sitting = afterRound(afterRound(createSitting(), true, [[], []]), false, learned);
-  assert.deepEqual(sitting, { roundNumber: 2, streetWins: 1, pairWins: 1, learned });
+  const first = afterRound(createSitting(), { won: true, delivered: 3, learned: [[], []] });
+  const sitting = afterRound(first, { won: false, delivered: 1, learned });
+  assert.deepEqual(sitting, { roundNumber: 2, streetWins: 1, pairWins: 1, lossesInRow: 1, panesDelivered: 4, learned });
+});
+
+test('after two rounds lost in a row the street asks for one pane fewer until the pair wins, and never for less than one', () => {
+  let sitting = createSitting();
+  const given = [false, false, false, true, false].map((won) => {
+    sitting = afterRound(sitting, { won, delivered: 0, learned: [[], []] });
+    return panesGivenIn(sitting);
+  });
+  assert.deepEqual(given, [0, 1, 1, 0, 0]);
+  assert.equal(createRoundState('plainStreet', 1, [], 1).panesNeeded, 2);
+  assert.equal(createRoundState('truckStreet', 1, [], 1).panesNeeded, 1);
+  assert.equal(createRoundState('truckStreet', 1, [], 5).panesNeeded, 1);
+  assert.equal(createRoundState('plainStreet', 1, ['onePaneMore'], 1).panesNeeded, 3);
 });
 
 test('a new sitting starts both counts from zero, and a round changes one of them only', () => {
   const sittings = createSittings();
-  const played = { ...sittings, person: afterRound(sittings.person, false, [['walk'], []]) };
+  const played = { ...sittings, person: afterRound(sittings.person, { won: false, delivered: 0, learned: [['walk'], []] }) };
   assert.deepEqual(played.computer, createSitting());
   assert.equal(played.person.streetWins, 1);
   assert.deepEqual(createSittings(), { person: createSitting(), computer: createSitting() });

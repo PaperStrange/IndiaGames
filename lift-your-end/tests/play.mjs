@@ -152,7 +152,8 @@ async function runWonTour(page, stepper, visit, visitRound) {
     await page.keyboard.press('KeyP');
     await stepper.waitForScene('play');
     await waitForClock(stepper);
-    const script = scriptRound({ roundName, seed, secondVersion: SECOND_VERSION_NAMES, plan: STREET_PLANS[roundName] });
+    const { panesGiven } = await readRound(page);
+    const script = scriptRound({ roundName, seed, secondVersion: SECOND_VERSION_NAMES, panesGiven, plan: STREET_PLANS[roundName] });
     const options = visitRound(script);
     assert.deepEqual(await playScript(page, stepper, script, options.visit, options), asJson(script.round), `${roundName}: the same round in Node and in the browser`);
     await stepToResult(stepper, roundName);
@@ -164,8 +165,10 @@ async function runWonTour(page, stepper, visit, visitRound) {
 async function runLostTour(page, stepper, visit, visitRound) {
   await readyThenStart(page, stepper, visit, 1);
   const playHappenings = async (roundName, seed, names) => {
+    await visit('play', `the name of ${roundName}`);
     await waitForClock(stepper);
-    const script = scriptHappenings({ roundName, seed, names });
+    const { panesGiven } = await readRound(page);
+    const script = scriptHappenings({ roundName, seed, names, panesGiven });
     const options = visitRound(script);
     assert.deepEqual(await playScript(page, stepper, script, options.visit, options), asJson(script.round), `${roundName}: the same round in Node and in the browser`);
     await stepToResult(stepper, roundName);

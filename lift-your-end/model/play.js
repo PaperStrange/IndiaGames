@@ -46,11 +46,11 @@ export const PLANS = {
   leadRandomSide: soloWith('sideways', (seed) => createRandomBot(seed * 13 + 5), 1),
 };
 
-export function playRound({ roundName, plan, people, seed, roundNumber, secondVersion = [], watch }) {
+export function playRound({ roundName, plan, people, seed, roundNumber, secondVersion = [], panesGiven = 0, watch }) {
   const person = PEOPLE[people];
   const bots = PLANS[plan]({ seed, person, roundNumber, roundName });
   const delaySteps = Math.round(person.reactionSeconds / STEP_SECONDS);
-  let round = createRoundState(roundName, seed, secondVersion);
+  let round = createRoundState(roundName, seed, secondVersion, panesGiven);
   const past = [round];
   const report = { firstResultSeconds: Infinity, firstActSeconds: Infinity, longestIdleSeconds: 0, causes: {}, together: 0, lifts: 0 };
   let idleSeconds = 0;
@@ -77,10 +77,10 @@ export function playRound({ roundName, plan, people, seed, roundNumber, secondVe
   return { round, report };
 }
 
-export function playMany({ roundName, plan, people, rounds, seed, secondVersion = [] }) {
+export function playMany({ roundName, plan, people, rounds, seed, secondVersion = [], panesGiven = 0 }) {
   const total = { rounds, wins: 0, delivered: 0, smashed: 0, resultBySecondTen: 0, actBySecondTen: 0, longestIdleSeconds: 0, causes: {}, winSeconds: 0, lifts: 0, together: 0 };
   for (let roundNumber = 0; roundNumber < rounds; roundNumber += 1) {
-    const { round, report } = playRound({ roundName, plan, people, seed: seed + roundNumber * 7919, roundNumber, secondVersion });
+    const { round, report } = playRound({ roundName, plan, people, seed: seed + roundNumber * 7919, roundNumber, secondVersion, panesGiven });
     if (round.won) {
       total.wins += 1;
       total.winSeconds += round.elapsedSeconds;

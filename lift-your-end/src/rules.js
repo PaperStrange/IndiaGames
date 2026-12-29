@@ -78,8 +78,11 @@ function openFirstLane(round) {
   return { ...round, lanes, vehicles: round.vehicles.filter((vehicle) => vehicle.lane !== 0) };
 }
 
+// 这一局要送到的玻璃。panesGiven 是街让给两个人的块数（见 sitting.js 的 panesGivenIn），至少留下一块
+export const panesNeededFor = ({ targetPanes, extraPanes }, panesGiven) => Math.max(1, targetPanes + extraPanes - panesGiven);
+
 // secondVersion：tuning.js 里 SECOND_VERSION 的名字的数组
-export function createRoundState(roundName, seed, secondVersion = []) {
+export function createRoundState(roundName, seed, secondVersion = [], panesGiven = 0) {
   const tuning = tuningForRound(roundName, secondVersion);
   const pose = depotPose(1, tuning);
   let round = {
@@ -88,7 +91,7 @@ export function createRoundState(roundName, seed, secondVersion = []) {
     randomSeed: seed >>> 0,
     elapsedSeconds: 0,
     secondsLeft: tuning.roundSeconds,
-    panesNeeded: tuning.targetPanes + tuning.extraPanes,
+    panesNeeded: panesNeededFor(tuning, panesGiven),
     direction: 1,
     delivered: 0,
     smashed: 0,

@@ -54,6 +54,16 @@ export const TUNING = {
   input: { tapMilliseconds: 250, stickDeadZone: 0.25, resultHoldSeconds: 2 },
 };
 
+// 连续输了 lossesInRow 局之后，街让出 panesGiven 块玻璃，直到两个人赢一局
+export const HELP = { lossesInRow: 2, panesGiven: 1 };
+
+// 一局里的提示，单位是秒：
+//   noWaySeconds  玻璃这么久没有朝目标前进 wayDistance（world 像素），箭头再次出现
+//   standSeconds   两个人这么久没有动，当前的教学开始闪动
+//   failingSeconds 手臂的力气还剩这么多的时候，人的样子变了
+//   smashesToRecall 一局里同一种错误第几次打碎玻璃时，已经学会的教学再次出现
+export const HINTS = { noWaySeconds: 4, wayDistance: 40, standSeconds: 5, failingSeconds: 1.4, smashesToRecall: 2 };
+
 // 标题画面上试着搬的一块玻璃：没有车，场地留出两侧的文字，歪着举也不会滑落
 export const PRACTICE_CHANGES = {
   field: { left: 330, right: 950, top: 310, bottom: 620 },

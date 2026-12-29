@@ -33,6 +33,7 @@ export class TitleScene extends Phaser.Scene {
   create(data) {
     const { width, height } = TUNING.view;
     this.starting = false;
+    this.seatTaken = false;
     this.partner = data.partner ?? 'person';
     const isComputer = this.partner === 'computer';
     this.seats =
@@ -51,8 +52,9 @@ export class TitleScene extends Phaser.Scene {
     this.seatButtons = COLUMN_X.map((x) => addButton(this, x, 350, '', SEAT_SIZE).setOrigin(0.5));
     this.showSeats();
     MODE_CONTROLS_KEYS[DEFAULT_MODE].forEach((key, index) => {
-      if (index === 1 && isComputer) return;
-      addText(this, COLUMN_X[index], 480, t(key), SIZES.smallestText).setOrigin(0.5).setAlign('center');
+      // 电脑坐着的位置写着第二个人怎样坐下
+      const words = index === 1 && isComputer ? t('seatTake', { key: t(CONTROL_LABEL_KEYS[1].lift) }) : t(key);
+      addText(this, COLUMN_X[index], 480, words, SIZES.smallestText).setOrigin(0.5).setAlign('center');
     });
     addText(this, width / 2, height - 24, t('controlsShared'), SIZES.smallestText, 'quiet').setOrigin(0.5, 1);
     addText(this, width - 24, height - 24, `v${__GAME_VERSION__}`, SIZES.smallestText, 'quiet').setOrigin(1, 1);
@@ -89,6 +91,13 @@ export class TitleScene extends Phaser.Scene {
     if (this.decidePartner !== null) inputs[1] = this.decidePartner(inputs[0]);
     this.practice = stepPractice(this.practice, inputs, 1 / STEPS_PER_SECOND);
     this.street.update(this.practice, 1 / STEPS_PER_SECOND, inputs);
+    if (this.starting) return;
+    // 重新显示之前按下的键仍然有效：新的画面收到同一个 seats
+    if (this.seats.every(({ ready }) => ready)) this.startRound();
+    else if (this.seatTaken) {
+      this.seatTaken = false;
+      happen(this, 'changePartner', { data: { seats: this.seats, partner: this.partner, secondVersion: this.readSecondVersion() } });
+    }
   }
 
   showSeats() {
@@ -138,15 +147,19 @@ export class TitleScene extends Phaser.Scene {
     this.scene.restart({ seats: this.seats, partner: this.partner, secondVersion: this.readSecondVersion() });
   }
 
-  // 玩家 index 按下了开始。两个玩家都按下的那一刻，一局开始
+  // 玩家 index 按下了开始。两个玩家都按下之后，update 在同一步里开始一局。
+  // 玩家 2 由电脑担任的时候，第二个人按下 Enter 就代替电脑坐下；玩家 1 还没有按下时，update 用新的搭档重新显示标题画面
   pressStart(index, input) {
-    if (this.starting || this.seats[index].ready) return;
+    if (this.starting) return;
+    const takesSeat = this.seats[index].input === 'computer';
+    if (this.seats[index].ready && !takesSeat) return;
     this.seats[index] = { ready: true, input };
-    this.showSeats();
-    if (this.seats.every(({ ready }) => ready)) {
-      this.startRound();
-      return;
+    if (takesSeat) {
+      this.partner = 'person';
+      this.seatTaken = true;
     }
+    this.showSeats();
+    if (this.seatTaken || this.seats.every(({ ready }) => ready)) return;
     happen(this, 'ready', { player: index, buttons: this.seatButtons, chosen: String(index) });
   }
 

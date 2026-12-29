@@ -12,6 +12,8 @@ const STILL_BURST_COUNT = 12;
 const WORDS_TRAVEL = 30;
 // 文字的上边缘不高过这里，HUD 在它的上面
 const WORDS_TOP = 72;
+const WORDS_NAME = 'passing-words';
+const areOverlapping = (one, two) => one.left < two.right && two.left < one.right && one.top < two.bottom + WORDS_TRAVEL && two.top < one.bottom + WORDS_TRAVEL;
 
 // 一件事发生了：播放它的声音，显示它的全部画面。id 是 src/events.js 里 EVENTS 的一项。
 // details 是这一次的情况，每种声音与 effect 从里面读取自己需要的部分：
@@ -57,7 +59,12 @@ export const EFFECTS = {
     const { width, height } = text.getBounds();
     const rightmostX = scene.cameras.main.width - width / 2;
     const x = Math.min(Math.max(wordsPlace.x, width / 2), rightmostX);
-    text.setPosition(x, Math.max(wordsPlace.y, WORDS_TOP + WORDS_TRAVEL + height / 2));
+    text.setPosition(x, Math.max(wordsPlace.y, WORDS_TOP + WORDS_TRAVEL + height / 2)).setAlign('center').setName(WORDS_NAME);
+    // 新的文字代替它压住的较早的文字
+    const area = text.getBounds();
+    for (const earlier of scene.children.getAll('name', WORDS_NAME)) {
+      if (earlier !== text && areOverlapping(area, earlier.getBounds())) earlier.destroy();
+    }
     scene.time.delayedCall(milliseconds, () => text.destroy());
     if (!prefersReducedMotion()) scene.tweens.add({ targets: text, y: text.y - WORDS_TRAVEL, duration: milliseconds, ease: 'Cubic.easeOut' });
   },

@@ -26,6 +26,16 @@ test('one behind the other, a step back, a smash and a car lane teach nothing', 
   assert.equal(follow([at(640, 640), at(720, 720)]), false, 'the middle lane carries cars');
 });
 
+test('the second half ends with a car under the glass or behind the car lane, and a smash begins again with the first half', () => {
+  const pastTruck = [at(290, 290), at(380, 380), at(460, 470)];
+  const watchOf = (rounds) => rounds.reduce(watchTurn, createTurnWatch());
+  assert.equal(watchOf(pastTruck).done, false);
+  assert.equal(watchOf([...pastTruck, at(510, 640)]).done, false, 'one of the two is in the car lane');
+  assert.equal(watchOf([...pastTruck, at(720, 760)]).done, true, 'both are behind the car lane');
+  assert.equal(watchOf([...pastTruck, at(510, 760, { pane: { ...start.pane, vehiclesUnder: 1 } })]).done, true, 'a car passed under');
+  assert.deepEqual(watchOf([...pastTruck, at(510, 640, { phase: 'smashed' })]), createTurnWatch());
+});
+
 test('the pair that turns the glass learns it in a played round, the pair that stays one behind the other never does', () => {
   for (const seed of [1, 2, 3, 4, 5]) {
     assert.equal(turnedInRound('choose', seed), true, `choose, seed ${seed}`);

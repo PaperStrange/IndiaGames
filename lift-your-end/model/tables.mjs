@@ -1,7 +1,8 @@
-// 打印机器人的表格：node lift-your-end/model/tables.mjs <plans|solo|second|partner> [每格局数]
+// 打印机器人的表格：node lift-your-end/model/tables.mjs <plans|solo|second|partner|given> [每格局数]
 import { availableParallelism } from 'node:os';
 import { isMainThread, parentPort, Worker } from 'node:worker_threads';
-import { ROUND_ORDER, SECOND_VERSION } from '../src/tuning.js';
+import { bestPlanFor } from '../src/partner.js';
+import { HELP, ROUND_ORDER, SECOND_VERSION } from '../src/tuning.js';
 import { playMany } from './play.js';
 
 const SEED = 20261229;
@@ -26,6 +27,11 @@ function cellsFor(section, rounds) {
     ];
   }
   if (section === 'partner') return ROUND_ORDER.flatMap((roundName) => across(roundName, ['withPartner'], PAIRS));
+  if (section === 'given') {
+    return ROUND_ORDER.flatMap((roundName) =>
+      PAIRS.flatMap((people) => [0, HELP.panesGiven].map((panesGiven) => ({ ...cell(roundName, bestPlanFor(roundName), people), panesGiven }))),
+    );
+  }
   if (section === 'solo') return [...across('plainStreet', SOLO_PLANS, ['practised']), ...across('truckStreet', SOLO_PLANS, ['practised'])];
   if (section === 'second') {
     return SECOND_VERSION.flatMap(({ name, roundNames }) => roundNames.flatMap((roundName) => across(roundName, roundName === 'truckStreet' ? TRUCK_PLANS : TWO_PLANS, ['practised', 'strangers'], [name])));
@@ -39,7 +45,8 @@ function printRow(cell, total) {
   const causes = ['worker', 'low', 'tall', 'slide'].map((cause) => mean(total.causes[cause] ?? 0));
   const winSeconds = total.wins > 0 ? (total.winSeconds / total.wins).toFixed(1) : 'none';
   const together = total.lifts > 0 ? `${((200 * total.together) / total.lifts).toFixed(0)}%` : 'none';
-  const cells = [[cell.roundName, ...cell.secondVersion].join(', '), cell.plan, cell.people, percent(total.wins), mean(total.delivered), mean(total.smashed), ...causes, winSeconds, percent(total.resultBySecondTen), percent(total.actBySecondTen), together, total.longestIdleSeconds.toFixed(2)];
+  const given = cell.panesGiven > 0 ? [`${cell.panesGiven} pane given`] : [];
+  const cells = [[cell.roundName, ...cell.secondVersion, ...given].join(', '), cell.plan, cell.people, percent(total.wins), mean(total.delivered), mean(total.smashed), ...causes, winSeconds, percent(total.resultBySecondTen), percent(total.actBySecondTen), together, total.longestIdleSeconds.toFixed(2)];
   console.log(`| ${cells.join(' | ')} |`);
 }
 

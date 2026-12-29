@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { LESSONS, nextLesson } from '../src/lessons.js';
+import { countSmash, GAP_LESSON, LESSONS, nextLesson } from '../src/lessons.js';
 import { LOCALES, resources } from '../src/locales.js';
 
 const ids = LESSONS.map(({ id }) => id);
@@ -16,9 +16,18 @@ test('a lesson a player already did on the way is left out', () => {
 });
 
 test('every lesson names the control of the player in every language', () => {
+  const textKeys = [...LESSONS, GAP_LESSON].flatMap(({ textKey, second }) => (second === undefined ? [textKey] : [textKey, second.textKey]));
   for (const locale of LOCALES) {
-    for (const { id, textKey } of LESSONS) {
-      assert.ok(resources[locale].translation[textKey]?.includes('{{control}}'), `${locale}: the text of "${id}" holds {{control}}`);
-    }
+    for (const textKey of textKeys) assert.ok(resources[locale].translation[textKey]?.includes('{{control}}'), `${locale}: "${textKey}" holds {{control}}`);
   }
+});
+
+test('every second smash of one kind brings the lesson back that prevents it', () => {
+  let counts = {};
+  const recalled = ['low', 'worker', 'slide', 'low', 'worker', 'tall', 'low', 'tall'].map((cause) => {
+    const result = countSmash(counts, cause);
+    counts = result.counts;
+    return result.recalledId;
+  });
+  assert.deepEqual(recalled, [null, null, 'lift', null, 'gap', null, 'lift', 'turn']);
 });

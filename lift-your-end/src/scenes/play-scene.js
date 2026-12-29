@@ -4,15 +4,17 @@ import { addMuteControl, addVolumeKeys, CONTROL_POSITIONS, makeTouchTarget, onKe
 import { addSparks, happen } from '../feel.js';
 import { t } from '../i18n.js';
 import { CONTROL_LABEL_KEYS } from '../keys.js';
-import { addLessons, WALK_LESSON_SECONDS } from '../lessons.js';
+import { addLessons, countSmash, WALK_LESSON_SECONDS } from '../lessons.js';
 import { createPartner } from '../partner.js';
-import { goalWords, roundLineWords, roundNameWords } from '../round-words.js';
+import { givenWords, goalWords, roundLineWords, roundNameWords } from '../round-words.js';
 import { createRoundState, step } from '../rules.js';
-import { afterRound, roundNameAt } from '../sitting.js';
+import { afterRound, panesGivenIn, roundNameAt } from '../sitting.js';
+import { smashTextKey } from '../smash-words.js';
 import { STEPS_PER_SECOND } from '../steps.js';
 import { countStep, createTally, togetherShare } from '../tally.js';
 import { TUNING } from '../tuning.js';
 import { createTurnWatch, watchTurn } from '../turn-watch.js';
+import { createWayWatch, isWaiting, showsWay, watchWay } from '../way-watch.js';
 import { smashPlace, STREET_DEPTHS, StreetView } from './street-view.js';
 
 const STEP_SECONDS = 1 / STEPS_PER_SECOND;
@@ -26,7 +28,9 @@ const CLOCK_BAR = { x: 540, y: 44, width: 420, height: 13 };
 const OUTLINE_Y = 19;
 const TIME_PLACE = { x: 974, y: 32 };
 const BANNER = { nameY: 250, lineY: 340 };
-const SMASH_TEXT_KEYS = { worker: 'smashWorker', low: 'smashLow', tall: 'smashTall', slide: 'smashSlide' };
+// 街让出一块玻璃的那一句，在街名与说明的下面
+const GIVEN_Y = 410;
+const TIRED_WORDS_ABOVE_FEET = 250;
 
 // 一局：每一步把两个玩家的操作交给 rules.js 的 step，画出它返回的 round，把每个 event 交给 happen。
 // 每一件事的声音与画面写在 src/events.js 里。
@@ -46,7 +50,8 @@ export class PlayScene extends Phaser.Scene {
     this.roundData = data;
     this.roundName = roundNameAt(data.sitting.roundNumber);
     // 规则函数返回新的 round，scene 每一步都把 this.state 换成新的 round
-    this.state = createRoundState(this.roundName, data.seed, data.secondVersion);
+    this.panesGiven = panesGivenIn(data.sitting);
+    this.state = createRoundState(this.roundName, data.seed, data.secondVersion, this.panesGiven);
     this.tally = createTally();
     this.walkedSeconds = [0, 0];
     this.introSecondsLeft = TUNING.intro.seconds;
@@ -58,18 +63,29 @@ export class PlayScene extends Phaser.Scene {
     // 电脑担任的玩家 2 没有教学
     this.lessons = addLessons(this, isComputer ? CONTROL_LABEL_KEYS.slice(0, 1) : CONTROL_LABEL_KEYS, data.sitting.learned, this.state.tuning.laneKinds, STREET_DEPTHS.lesson);
     this.turnWatch = createTurnWatch();
+    this.wayWatch = createWayWatch();
+    this.smashCounts = {};
     this.sparks = addSparks(this);
     this.createHud(width);
     this.banner = [
       addText(this, width / 2, BANNER.nameY, roundNameWords(this.roundName), 72, 'chosen'),
       addText(this, width / 2, BANNER.lineY, roundLineWords(this.roundName), 36, 'other'),
+      ...(this.panesGiven > 0 ? [addText(this, width / 2, GIVEN_Y, givenWords(this.state.panesNeeded), 36, 'gain')] : []),
     ].map((text) => text.setOrigin(0.5).setDepth(HUD_DEPTH));
     onKeyPress(this, 'P', () => this.pauseRound());
+    if (isComputer) onKeyPress(this, 'ENTER', () => this.takeSeat());
+  }
+
+  // 街名还显示着的时候，第二个人按下 Enter：他代替电脑坐下，两个人自己的一局重新开始
+  takeSeat() {
+    if (this.introSecondsLeft <= 0) return;
+    const sitting = this.registry.get('sittings').person;
+    happen(this, 'start', { data: { ...this.roundData, partner: 'person', inputs: [this.roundData.inputs[0], 'keys'], sitting } });
   }
 
   createHud(width) {
     this.add.rectangle(-SHAKE_MARGIN, -SHAKE_MARGIN, width + SHAKE_MARGIN * 2, HUD_HEIGHT + SHAKE_MARGIN, PALETTE.edge).setOrigin(0).setDepth(HUD_DEPTH);
-    const goal = addText(this, GOAL_PLACE.x, GOAL_PLACE.y, goalWords(this.roundName, this.roundData.secondVersion), SIZES.smallestText);
+    const goal = addText(this, GOAL_PLACE.x, GOAL_PLACE.y, goalWords(this.roundName, this.roundData.secondVersion, this.panesGiven), SIZES.smallestText);
     this.goalText = fitWidth(goal, SIZES.smallestText, GOAL_PLACE.widest).setOrigin(0, 0.5).setDepth(HUD_DEPTH);
     const { panesNeeded } = this.state;
     this.outlines = Array.from({ length: panesNeeded }, (unused, index) =>
@@ -103,7 +119,9 @@ export class PlayScene extends Phaser.Scene {
     this.tally = countStep(this.tally, before, round, inputs, events, STEP_SECONDS);
     if (before.phase === 'carry') this.noteWalking(inputs);
     this.noteTurning(round);
-    this.street.update(round, STEP_SECONDS, inputs);
+    this.wayWatch = watchWay(this.wayWatch, round, events, STEP_SECONDS);
+    this.lessons.showWaiting(isWaiting(this.wayWatch));
+    this.street.update(round, STEP_SECONDS, inputs, showsWay(this.wayWatch));
     this.refreshHud();
     for (const event of events) this.showEvent(event);
   }
@@ -119,7 +137,21 @@ export class PlayScene extends Phaser.Scene {
 
   noteTurning(round) {
     this.turnWatch = watchTurn(this.turnWatch, round);
-    if (this.turnWatch.turned) for (const player of this.lessons.texts.keys()) this.lessons.learn(player, 'turn');
+    this.lessons.showSecond(this.turnWatch.turned && !this.turnWatch.done);
+    if (this.turnWatch.done) this.learnTogether('turn');
+  }
+
+  learnTogether(id) {
+    for (const player of this.lessons.texts.keys()) this.lessons.learn(player, id);
+  }
+
+  // 同一种错误第二次打碎玻璃：解决它的教学再次出现
+  noteSmash(cause) {
+    const { counts, recalledId } = countSmash(this.smashCounts, cause);
+    this.smashCounts = counts;
+    if (recalledId === null) return;
+    if (recalledId === 'turn') this.turnWatch = createTurnWatch();
+    this.lessons.recall(recalledId);
   }
 
   // event 是 rules.js 的 step 返回的一项
@@ -133,22 +165,33 @@ export class PlayScene extends Phaser.Scene {
         break;
       case 'passedUnder':
         happen(this, 'passedUnder', { ...event, places: [paneMiddle] });
-        for (const player of this.lessons.texts.keys()) this.lessons.learn(player, 'lift');
+        this.learnTogether('lift');
         break;
       case 'creak':
         happen(this, 'creak', { ...event, mark: this.street.marks[event.player] });
         break;
       case 'tired':
-        happen(this, 'tired', { ...event, mark: this.street.marks[event.player] });
+        happen(this, 'tired', {
+          ...event,
+          mark: this.street.marks[event.player],
+          words: t('armsTired'),
+          wordsPlace: { x: workers[event.player].x, y: workers[event.player].y - TIRED_WORDS_ABOVE_FEET },
+        });
         break;
       case 'smash': {
         const place = smashPlace(lastSmash);
-        happen(this, 'smash', { ...event, places: [place], words: t(SMASH_TEXT_KEYS[event.cause]), wordsPlace: { x: place.x, y: place.y - 200 } });
+        happen(this, 'smash', { ...event, places: [place], words: t(smashTextKey(this.state)), wordsPlace: { x: place.x, y: place.y - 200 } });
+        this.noteSmash(event.cause);
         break;
       }
-      case 'delivered':
-        happen(this, 'delivered', { ...event, places: ends, words: t('deliveredCount', { delivered, needed: panesNeeded }), wordsPlace: { x: paneMiddle.x, y: paneMiddle.y - 160 } });
+      case 'delivered': {
+        this.learnTogether('gap');
+        const isFirst = this.roundData.sitting.panesDelivered === 0 && delivered === 1 && panesNeeded > 1;
+        const count = t('deliveredCount', { delivered, needed: panesNeeded });
+        const words = isFirst ? `${count}\n${t('nextPaneBack')}` : count;
+        happen(this, isFirst ? 'firstDelivered' : 'delivered', { ...event, places: ends, words, wordsPlace: { x: paneMiddle.x, y: paneMiddle.y - 160 } });
         break;
+      }
       case 'newPane':
         happen(this, 'newPane', { ...event, places: ends });
         break;
@@ -183,10 +226,11 @@ export class PlayScene extends Phaser.Scene {
       won,
       delivered,
       panesNeeded,
+      panesGiven: this.panesGiven,
       smashed,
       elapsedSeconds,
       tally: { ...this.tally, togetherShare: togetherShare(this.tally) },
-      sitting: afterRound(sitting, won, this.lessons.readLearned()),
+      sitting: afterRound(sitting, { won, delivered, learned: this.lessons.readLearned() }),
     };
   }
 

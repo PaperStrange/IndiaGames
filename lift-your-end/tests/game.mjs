@@ -18,7 +18,7 @@ export const END_REASONS = ['beatStreet', 'streetWins'];
 // 两个 bot 在 Node 里用 src/rules.js 玩完一局，返回这一局的按键与最后的状态。
 // changes 的每一项是 { fromStep, codes }：从第 fromStep 步起按住的键正好是 codes（Set）。
 // events 是全部的 event，每一项还有 step：它在前进这么多步之后出现在画面上
-export function scriptRound({ roundName = 'plainStreet', seed, secondVersion = [], plan = 'under', people = 'practised' }) {
+export function scriptRound({ roundName = 'plainStreet', seed, secondVersion = [], panesGiven = 0, plan = 'under', people = 'practised', onStep = () => {} }) {
   const changes = [];
   const allEvents = [];
   let stepCount = 0;
@@ -30,6 +30,7 @@ export function scriptRound({ roundName = 'plainStreet', seed, secondVersion = [
     seed,
     roundNumber: 0,
     secondVersion,
+    panesGiven,
     watch(before, after, events, inputs) {
       // withPartner：玩家 2 是游戏自己的搭档，按键只有玩家 1 的
       const codes = codesForInputs(plan === 'withPartner' ? inputs.slice(0, 1) : inputs);
@@ -37,10 +38,14 @@ export function scriptRound({ roundName = 'plainStreet', seed, secondVersion = [
       heldCodes = codes;
       stepCount += 1;
       allEvents.push(...events.map((event) => ({ ...event, step: stepCount })));
+      onStep(after, stepCount);
     },
   });
   return { changes, stepCount, round, report, events: allEvents };
 }
+
+// script 的前 stepCount 步
+export const cutScript = ({ changes }, stepCount) => ({ changes: changes.filter(({ fromStep }) => fromStep < stepCount), stepCount });
 
 // 两个人的操作（rules.js 的 step 的 inputs）需要按住的键
 export const codesForInputs = (inputs) => new Set(inputs.flatMap(({ x, y, lift }, index) => codesFor(PLAYER_KEYS.duo[index], x, y, lift)));
@@ -99,10 +104,10 @@ export const HAPPENINGS = {
 };
 
 // 在 Node 里让 names 里的事（HAPPENINGS 的 key）依次发生，返回值与 scriptRound 相同，这一局在最后一件事之后还没有结束
-export function scriptHappenings({ roundName = 'plainStreet', seed, names }) {
+export function scriptHappenings({ roundName = 'plainStreet', seed, names, panesGiven = 0 }) {
   const changes = [];
   const events = [];
-  let round = createRoundState(roundName, seed);
+  let round = createRoundState(roundName, seed, [], panesGiven);
   let stepCount = 0;
   let heldCodes = null;
   for (const name of names) {
@@ -130,9 +135,23 @@ export function scriptHappenings({ roundName = 'plainStreet', seed, names }) {
 //   introSecondsLeft  街名还要显示多久，大于 0 时 round 静止
 //   tally             见 src/tally.js
 //   lessons           每个玩家看到的教学文字，没有显示时是 null
+//   lessonFrameShows  两个人站着不动，教学四周的边框显示着
+//   way               指路的图形：arrow 是箭头指的方向（1 向右，-1 向左，没有显示时是 null），goal 是有边框的建筑（'left' 或 'right'）
+//   words             街上此刻显示片刻的文字
+//   poses             两个人的姿势
+//   panesGiven        街让出的玻璃
 function describeRound() {
   const play = window.game.scene.getScene('play');
+  const { arrow, frames } = play.street.waySigns;
   return {
+    lessonFrameShows: play.lessons.frame.visible,
+    way: {
+      arrow: arrow.visible ? (arrow.flipX ? -1 : 1) : null,
+      goal: Object.keys(frames).find((side) => frames[side].visible) ?? null,
+    },
+    words: play.children.getAll('name', 'passing-words').map(({ text }) => text),
+    poses: play.street.figures.map(({ texture }) => texture.key.split('-').slice(2).join('-')),
+    panesGiven: play.panesGiven,
     round: play.state,
     introSecondsLeft: play.introSecondsLeft,
     tally: play.tally,

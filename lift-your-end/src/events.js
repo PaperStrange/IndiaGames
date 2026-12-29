@@ -25,7 +25,7 @@ export const EVENTS = {
   // 一端高一端低，玻璃快要滑落。标记在低的一端
   creak: { sound: 'creak', effects: { mark: { milliseconds: 300 } } },
   // 手臂用完了力气
-  tired: { sound: 'tired', effects: { mark: { milliseconds: 600 } } },
+  tired: { sound: 'tired', effects: { mark: { milliseconds: 600 }, words: { role: 'loss', milliseconds: 1200 } } },
   smash: {
     sound: 'smash',
     effects: {
@@ -38,6 +38,11 @@ export const EVENTS = {
   delivered: {
     sound: 'delivered',
     effects: { signal: { kind: 'delivered', milliseconds: 500 }, words: { role: 'gain', milliseconds: 1000 }, burst: { count: 16 } },
+  },
+  // 这次坐下来送到的第一块玻璃，文字还说出下一块往哪里送。它代替 delivered
+  firstDelivered: {
+    sound: 'delivered',
+    effects: { signal: { kind: 'delivered', milliseconds: 500 }, words: { role: 'gain', milliseconds: 2600 }, burst: { count: 16 } },
   },
   newPane: { sound: 'newPane', effects: { burst: { count: 6 } } },
   // 一局结束。停顿一下，让两个人看到最后一刻，然后显示结算画面

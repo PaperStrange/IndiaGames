@@ -75,7 +75,8 @@ async function checkRound(browser, seed) {
     await startNextRound(page, stepper);
     await waitForClock(stepper);
     nextSeed = seedAfter(nextSeed);
-    const next = scriptRound({ roundName, seed: nextSeed, plan: STREET_PLANS[roundName] });
+    const { panesGiven } = await readRound(page);
+    const next = scriptRound({ roundName, seed: nextSeed, panesGiven, plan: STREET_PLANS[roundName] });
     const nextPlayed = await playScript(page, stepper, next, pauseOnce);
     assert.ok(hasPaused, 'the second round was paused');
     assert.deepEqual(nextPlayed, JSON.parse(JSON.stringify(next.round)), `${roundName} follows its own seed, and the pause changes nothing`);
