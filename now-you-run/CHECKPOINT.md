@@ -2,12 +2,12 @@ hour 0:00 stands in `.scratch/site-hours.md`
 
 # Now YOU Run!: the note of the day
 
-Written by an agent, the lead of this build session, at hour 2:22.
+Written by an agent, the lead of this build session, at hour 2:46.
 
 ## Now
 
 1. **Playable now:** `88f4173c` on `now-you-run`. Two players or one against the computer, claws on wood, the look Slant, the changed round in round three, the count across the sitting, and hints that fit the role of each player.
-2. **Last commit that passed the full check:** `88f4173c`, three times in a row. The commit after it changes this note alone.
+2. **Last commit that passed the full check:** `88829302`, three times in a row. The commit after it changes this note alone. Between `88f4173c`, the commit of the file, and `88829302` the game and its build are the same, and one check and this note differ.
 3. **Files for the owner:** `files/now-you-run-1-88f4173c.html` with `files/SHA256SUMS` on branch `checkpoint/genre-demo-file-now-you-run-2026-12-29`. The owner has not received it from this session.
 4. **The owner's answers of the day:** none. The project's lead gave the brief with its decisions: keys alone with a tap to start, pause and restart; the look Slant; no agent other than the `art-director` opens a picture.
 5. **Game id** `now-you-run`, folder `now-you-run/`, local and remote branch `now-you-run`. The pitch ranked next: none.
