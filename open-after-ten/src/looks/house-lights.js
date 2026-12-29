@@ -7,8 +7,13 @@ import { prefersReducedMotion } from '../motion.js';
 const PIXEL = 8;
 
 // 街道上的窗户，两排。每扇窗是一个邻居的家：得到光的人回家点亮一扇，光熄灭的人家里留下一扇黑的
-const WINDOWS = { rowCount: 2, columnCount: 12, width: 48, height: 32, spacingX: 72, spacingY: 48, top: 124 };
+const WINDOWS = { rowCount: 2, columnCount: 12, width: 48, height: 32, spacingX: 68, spacingY: 48 };
 const WINDOW_COUNT = WINDOWS.rowCount * WINDOWS.columnCount;
+const WINDOWS_WIDTH = (WINDOWS.columnCount - 1) * WINDOWS.spacingX + WINDOWS.width;
+// 每个画面里窗户的上边缘与左边缘，left 是 null 时窗户在画面的中间。
+// 一夜里它们在最好的星期与飞蛾的位置的右边、招牌的左边；账本上它们在前四行与故事之间
+const STREETS = { title: { top: 24, left: null }, play: { top: 124, left: 264 }, over: { top: 372, left: null } };
+const LONGEST_PAGE_WITH_STREET = 4;
 
 // 柜台：上边缘是一条亮线，下面是一块深色的木头，一直到画面的下边缘。柜台是街上唯一的暖色的面。
 // 每个画面一项：top 是柜台的上边缘，seamY 是木头上面一排接缝的位置，null 是没有接缝
@@ -53,10 +58,10 @@ function drawKnife(context, inks, { fill, bladeBottom }) {
 const range = (count) => Array.from({ length: count }, (unused, index) => index);
 
 // 返回的函数按 inkNames 给每扇窗上色，null 是熄灭的窗
-function addWindows(scene, inks, top) {
-  const left = (scene.scale.width - (WINDOWS.columnCount - 1) * WINDOWS.spacingX) / 2;
+function addWindows(scene, inks, { top, left }) {
+  const firstX = (left ?? (scene.scale.width - WINDOWS_WIDTH) / 2) + WINDOWS.width / 2;
   const panes = range(WINDOW_COUNT).map((index) => {
-    const x = left + (index % WINDOWS.columnCount) * WINDOWS.spacingX;
+    const x = firstX + (index % WINDOWS.columnCount) * WINDOWS.spacingX;
     const y = top + WINDOWS.height / 2 + Math.floor(index / WINDOWS.columnCount) * WINDOWS.spacingY;
     scene.add.rectangle(x, y, WINDOWS.width, WINDOWS.height, inks.grey);
     const pane = scene.add.rectangle(x, y, WINDOWS.width - PIXEL, WINDOWS.height - PIXEL, inks.navy);
@@ -65,6 +70,15 @@ function addWindows(scene, inks, top) {
     return pane;
   });
   return (inkNames) => panes.forEach((pane, index) => pane.setFillStyle(inks[inkNames[index] ?? 'navy']));
+}
+
+// 一夜里每扇窗的颜色，形状与 addWindows 返回的函数的参数相同。熄灭的人关掉一扇窗，从最后点亮的一扇开始。
+// ending 是 'rentPaid' 时整条街亮起来，是 'shopClosed' 时整条街熄灭，一夜还没有结束时是 null
+const WAY_INKS = { wild: 'coral', sealed: 'mint' };
+function nightWindows({ servedWays, lostCount, ending }) {
+  if (ending === 'shopClosed') return [];
+  const lit = servedWays.slice(0, Math.max(0, servedWays.length - lostCount)).map((way) => WAY_INKS[way]);
+  return ending === 'rentPaid' ? range(WINDOW_COUNT).map((index) => lit[index] ?? 'cream') : lit;
 }
 
 // 舞台前沿的一排小灯，每 FOOTLIGHT_GROUP 盏里有一盏亮着。phase 改变时，亮着的灯移动一格
@@ -138,7 +152,7 @@ export const houseLights = {
 
   grounds: {
     title(scene, inks) {
-      const show = addWindows(scene, inks, 24);
+      const show = addWindows(scene, inks, STREETS.title);
       addCounter(scene, inks, COUNTERS.title);
       const showFootlights = addFootlights(scene, inks);
       show(titleWindows(TITLE_LIT_AT_REST));
@@ -156,16 +170,11 @@ export const houseLights = {
     },
 
     play(scene, inks) {
-      const showWindows = addWindows(scene, inks, WINDOWS.top);
+      const showWindows = addWindows(scene, inks, STREETS.play);
       addCounter(scene, inks, COUNTERS.play);
       const showFootlights = addFootlights(scene, inks);
-      const windowInks = { wild: 'coral', sealed: 'mint' };
       return ({ servedWays, lostCount, secondsLeft, ending, reducedMotion }) => {
-        // 熄灭的人关掉一扇窗，从最后点亮的一扇开始
-        const lit = servedWays.slice(0, Math.max(0, servedWays.length - lostCount)).map((way) => windowInks[way]);
-        // 付清房租，整条街亮起来；店关门，整条街熄灭
-        if (ending === 'rentPaid') showWindows(range(WINDOW_COUNT).map((index) => lit[index] ?? 'cream'));
-        else showWindows(ending === 'shopClosed' ? [] : lit);
+        showWindows(nightWindows({ servedWays, lostCount, ending }));
         if (!reducedMotion) showFootlights(Math.floor((secondsLeft * 1000) / WALK_STEP_MILLISECONDS));
       };
     },
@@ -174,7 +183,10 @@ export const houseLights = {
       scene.add.rectangle(640, 360, 1280, 720, inks.navy, 0.85);
     },
 
+    // 账本还短的时候，下面是这一夜结束时的街道。scene.result 是账本的最后一行，见 over-scene.js
     over(scene, inks) {
+      const { nightNumber, servedWays, lostCount, reason } = scene.result;
+      if (nightNumber <= LONGEST_PAGE_WITH_STREET) addWindows(scene, inks, STREETS.over)(nightWindows({ servedWays, lostCount, ending: reason }));
       addCounter(scene, inks, COUNTERS.over);
       addFootlights(scene, inks);
     },
