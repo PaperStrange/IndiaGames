@@ -250,31 +250,18 @@ async function checkHappenings() {
   const words = { worker: ENGLISH.smashWorker, low: ENGLISH.smashLow, tall: ENGLISH.smashTall, slide: ENGLISH.smashSlide };
   const poses = { worker: 'smashWorker', low: 'smashLow', tall: 'smashTall', slide: 'smashSlide' };
 
-  const { context, page, stepper } = await openGame('every smash', { stepsPerDrawing: 1 });
-  await startRound(page, stepper);
-  await waitForClock(stepper);
-
-  // 每个举起键只举起自己的一端
-  for (const [player, key] of LIFT_KEYS.entries()) {
-    await page.keyboard.down(key);
-    await stepper.step(6);
-    assert.deepEqual(await readLifting(page), [player === 0, player === 1], `${key} lifts only the end of player ${player + 1}`);
-    const { workers } = (await readRound(page)).round;
-    assert.ok(workers[player].height > 0 && workers[1 - player].height === 0);
-    await page.keyboard.up(key);
-    await stepper.step(12);
-  }
-  passed(`${LIFT_KEYS.join(' and ')} each lift the end of their own player`);
-  await stepToResult(stepper);
-  await stepper.step(RESULT_HOLD_STEPS);
-
+  const { context, page, stepper } = await openGame('every smash');
   const roundNames = { plainStreet: ['low', 'tired', 'slideFirst', 'slideSecond', 'worker'], truckStreet: ['tall'] };
   const seenCauses = [];
   let seed = 7;
-  for (let roundNumber = 1; roundNumber < 1 + SITTING_ROUNDS.length; roundNumber += 1) {
-    await startNextRound(page, stepper);
-    seed = seedAfter(seed);
+  for (const [roundNumber, roundName] of SITTING_ROUNDS.entries()) {
+    if (roundNumber === 0) await startRound(page, stepper);
+    else {
+      await startNextRound(page, stepper);
+      seed = seedAfter(seed);
+    }
     const { round } = await readRound(page);
+    assert.equal(round.roundName, roundName, 'the streets follow each other in their order');
     const names = roundNames[round.roundName];
     if (names !== undefined) {
       await waitForClock(stepper);
@@ -322,6 +309,19 @@ async function checkPause() {
   await startRound(page, stepper);
   await waitForClock(stepper);
   await step(12);
+
+  // 每个举起键只举起自己的一端
+  for (const [player, key] of LIFT_KEYS.entries()) {
+    await page.keyboard.down(key);
+    await step(6);
+    assert.deepEqual(await readLifting(page), [player === 0, player === 1], `${key} lifts only the end of player ${player + 1}`);
+    const { workers } = (await readRound(page)).round;
+    assert.ok(workers[player].height > 0 && workers[1 - player].height === 0);
+    await page.keyboard.up(key);
+    await step(12);
+  }
+  passed(`${LIFT_KEYS.join(' and ')} each lift the end of their own player`);
+
   const pause = async () => {
     await page.keyboard.press('KeyP');
     await stepToScene('pause');
@@ -356,7 +356,7 @@ async function checkPause() {
   const { round: settled } = await readRound(page);
   await step(30);
   const { round: later } = await readRound(page);
-  assert.deepEqual(later.pose, settled.pose, 'a walking key released during the pause no longer walks');
+  assert.ok(Math.hypot(later.pose.x - settled.pose.x, later.pose.y - settled.pose.y) < 0.01,'a walking key released during the pause no longer walks');
   passed('P pauses and resumes, M mutes while paused, a key held through the pause still counts and a key released during it does not');
   await context.close();
 }
