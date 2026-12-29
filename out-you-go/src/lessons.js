@@ -14,7 +14,11 @@ import { TUNING } from './tuning.js';
 export const LESSONS = [
   { id: 'dig', control: 'tap', textKey: 'lessonDig', hasMoment: ({ state }) => state === 'snow', isDone: ({ digs }) => digs >= 3 },
   { id: 'aside', textKey: 'lessonAside', hasMoment: ({ clashesLostInARow }) => clashesLostInARow >= 2 },
-  { id: 'longer', textKey: 'lessonLonger', hasMoment: ({ clashesLostInARow }) => clashesLostInARow >= 1 },
+  {
+    id: 'longer',
+    textKey: 'lessonLonger',
+    hasMoment: ({ clashesLostInARow, redFacesLessonSecondsLeft }) => clashesLostInARow >= 1 || redFacesLessonSecondsLeft > 0,
+  },
   { id: 'hold', control: 'hold', textKey: 'lessonHold', hasMoment: () => true, isDone: ({ throws }) => throws > 0 },
   { id: 'warm', control: 'steer', textKey: 'lessonWarm', hasMoment: () => true, isDone: ({ warmSeconds }) => warmSeconds >= 3 },
 ];

@@ -52,20 +52,29 @@ export function addChips(scene) {
 // 每个 scene 里每个玩家正在显示的那段文字。新的文字出现时，同一个玩家的上一段文字消失，所以两段文字从不重叠
 const signsByScene = new WeakMap();
 
-function showSign(scene, { words, parts, bounds, player, isBelow = false }, role, milliseconds) {
-  const signs = signsByScene.get(scene) ?? new Map();
-  signsByScene.set(scene, signs);
-  signs.get(player)?.destroy();
+// 玩家 index 此刻有没有一段片刻显示的文字
+export const hasSign = (scene, player) => Boolean(signsByScene.get(scene)?.get(player)?.active);
+
+// 在 bounds 的上方显示一段文字，上方的空间不够它移动或者 isBelow 为 true 时放在下方。返回 { text, isAbove }
+export function addSign(scene, { words, bounds, isBelow = false }, role) {
   const text = addText(scene, 0, 0, words, SIZES.smallestText, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
-  if (parts !== undefined) colorParts(text, parts);
-  text.once('destroy', () => scene.tweens.killTweensOf(text));
-  signs.set(player, text);
   const { width, height } = text.getBounds();
   const { centerX, top, bottom } = bounds;
   const rightmostX = scene.cameras.main.width - width / 2;
   const x = Math.min(Math.max(centerX, width / 2), rightmostX);
   const isAbove = !isBelow && top - height - WORDS_TRAVEL >= WORDS_TOP;
   text.setPosition(x, isAbove ? top - height / 2 : bottom + height / 2);
+  return { text, isAbove };
+}
+
+function showSign(scene, sign, role, milliseconds) {
+  const signs = signsByScene.get(scene) ?? new Map();
+  signsByScene.set(scene, signs);
+  signs.get(sign.player)?.destroy();
+  const { text, isAbove } = addSign(scene, sign, role);
+  if (sign.parts !== undefined) colorParts(text, sign.parts);
+  text.once('destroy', () => scene.tweens.killTweensOf(text));
+  signs.set(sign.player, text);
   if (prefersReducedMotion()) {
     scene.time.delayedCall(milliseconds, () => text.destroy());
     return;

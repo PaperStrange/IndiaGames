@@ -32,6 +32,8 @@ export const TUNING = {
   // 按住动作键蓄力：fullSeconds 之后蓄满，再过 staysFullSeconds 喘不过气，蓄力消失，站住 breathlessSeconds。
   // 喘不过气之前的 lastBreathSeconds，画面说明要松开。蓄满之后每过 steamSeconds，脸的两边各多一团蒸汽
   runUp: { fullSeconds: 0.7, staysFullSeconds: 1, breathlessSeconds: 0.35, lastBreathSeconds: 0.3, steamSeconds: 0.25 },
+  // 两张脸第一次都红时，蓄力较短的一方读"蓄力更久的一方扔出对方"，停留这么久
+  lessons: { redFacesSeconds: 3 },
   dash: { speed: 640, smallSeconds: 0.14, fullSeconds: 0.38, standSeconds: 0.35, standAfterHitSeconds: 0.15, hitDistance: 50 },
   // 没有蓄满的冲撞把对手推开，蓄满的冲撞把对手扔出去
   push: { speed: 450, seconds: 0.2 },
