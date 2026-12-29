@@ -1,1 +1,7 @@
-act v act: row 54.5%, column 45.5%, draw 0.0% | moment by 15 s 100.0%, per round 25.0, middle first second 1.8 | warm0 29.4, warm1 28.1, throws 25.0, smallHits 0.0, openings 4.3
+act v act: row 50.5%, column 49.5%, draw 0.0% | moment by 15 s 97.5%, per round 7.3, middle first second 2.1 | warm0 28.3, warm1 27.8, throws 18.4, smallHits 0.0, openings 9.3, throwsFromInside 18.4
+act v never: row 100.0%, column 0.0%, draw 0.0% | moment by 15 s 99.0%, per round 4.9, middle first second 2.4 | warm0 29.3, warm1 29.3, throws 15.6, smallHits 0.0, openings 6.9, throwsFromInside 15.6
+act v answer: row 100.0%, column 0.0%, draw 0.0% | moment by 15 s 99.5%, per round 4.8, middle first second 2.4 | warm0 27.0, warm1 26.9, throws 17.7, smallHits 0.0, openings 6.8, throwsFromInside 17.7
+act v quick: row 100.0%, column 0.0%, draw 0.0% | moment by 15 s 99.5%, per round 6.0, middle first second 3.2 | warm0 27.6, warm1 27.5, throws 15.8, smallHits 18.4, openings 8.0, throwsFromInside 15.8
+act v stand: row 100.0%, column 0.0%, draw 0.0% | moment by 15 s 100.0%, per round 3.3, middle first second 2.3 | warm0 32.7, warm1 32.8, throws 7.9, smallHits 0.3, openings 5.3, throwsFromInside 7.9
+never v never: row 0.0%, column 0.0%, draw 100.0% | moment by 15 s 0.0%, per round 0.0, middle first second none | warm0 0.0, warm1 0.0, throws 0.0, smallHits 0.0, openings 2.0, throwsFromInside 0.0
+E2 of 1000: lead changed 185, turned by a press 177

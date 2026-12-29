@@ -1,7 +1,7 @@
-act v act: row 47.0%, column 53.0%, draw 0.0% | moment by 15 s 100.0%, per round 271.5, middle first second 2.8 | lives0 1.7, lives1 1.6, presses0 25.6, presses1 25.6, moved 63.4
-act v never: row 100.0%, column 0.0%, draw 0.0% | moment by 15 s 100.0%, per round 3.0, middle first second 5.5 | lives0 4.5, lives1 4.5, presses0 1.4, presses1 1.5, moved 6.3
-act v answer: row 100.0%, column 0.0%, draw 0.0% | moment by 15 s 97.0%, per round 23.3, middle first second 5.5 | lives0 4.5, lives1 4.5, presses0 4.5, presses1 4.5, moved 19.1
-act v clock: row 64.5%, column 35.5%, draw 0.0% | moment by 15 s 100.0%, per round 312.3, middle first second 3.2 | lives0 1.6, lives1 1.4, presses0 60.4, presses1 60.5, moved 155.4
-act v stand: row 100.0%, column 0.0%, draw 0.0% | moment by 15 s 100.0%, per round 3.3, middle first second 6.2 | lives0 4.5, lives1 4.5, presses0 48.4, presses1 48.5, moved 18.8
-never v never: row 0.0%, column 0.0%, draw 100.0% | moment by 15 s 0.0%, per round 0.0, middle first second none | lives0 3.0, lives1 3.0, presses0 0.0, presses1 0.0, moved 0.0
-E2 of 1000: lead changed 250, turned by a press 250
+act v act: row 52.0%, column 47.5%, draw 0.5% | moment by 15 s 100.0%, per round 79.8, middle first second 3.3 | lives0 3.3, lives1 3.6, presses0 21.1, presses1 21.2, moved 82.7
+act v never: row 100.0%, column 0.0%, draw 0.0% | moment by 15 s 100.0%, per round 2.0, middle first second 6.1 | lives0 4.5, lives1 4.5, presses0 2.1, presses1 2.2, moved 7.0
+act v answer: row 96.0%, column 1.5%, draw 2.5% | moment by 15 s 100.0%, per round 82.0, middle first second 5.3 | lives0 2.9, lives1 3.1, presses0 17.1, presses1 17.1, moved 84.0
+act v clock: row 76.5%, column 23.0%, draw 0.5% | moment by 15 s 100.0%, per round 76.6, middle first second 3.1 | lives0 3.3, lives1 3.5, presses0 41.2, presses1 41.5, moved 79.4
+act v stand: row 100.0%, column 0.0%, draw 0.0% | moment by 15 s 100.0%, per round 3.0, middle first second 5.4 | lives0 4.5, lives1 4.5, presses0 33.6, presses1 33.6, moved 8.0
+never v never: row 0.0%, column 0.0%, draw 100.0% | moment by 15 s 0.0%, per round 0.0, middle first second none | lives0 2.0, lives1 2.0, presses0 0.0, presses1 0.0, moved 0.0
+E2 of 1000: lead changed 282, turned by a press 282

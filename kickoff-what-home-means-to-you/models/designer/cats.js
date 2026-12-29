@@ -8,6 +8,7 @@ const RULE = {
   callRadius: 170,
   callPauseSeconds: 1.2,
   earsSeconds: 2.5,
+  catsPerCall: 3,
   followSeconds: 5,
   catSpeed: 300,
   catGap: 46,
@@ -90,16 +91,19 @@ export function playRound(plans, seed, silentSeat = -1) {
         me.pause = RULE.callPauseSeconds;
         presses[me.index] += 1;
         world.pressTimes[me.index].push(world.time);
+        me.heardBy = world.cats
+          .filter((cat) => distance(cat, me) < RULE.callRadius && cat.ears - STEP <= 0 && cat.lives !== me.index)
+          .sort((a, b) => distance(a, me) - distance(b, me))
+          .slice(0, RULE.catsPerCall);
         callers.push(me);
       }
     }
     for (const cat of world.cats) {
       cat.ears -= STEP;
-      const heard = callers.filter((me) => distance(me, cat) < RULE.callRadius && cat.ears <= 0);
+      const heard = callers.filter((me) => me.heardBy.includes(cat));
       if (heard.length > 0) {
         const me = heard.reduce((a, b) => (distance(a, cat) <= distance(b, cat) ? a : b));
-        if (cat.lives === 1 - me.index || cat.follows === 1 - me.index) momentTimes.push(world.time);
-        if (cat.lives === me.index) continue;
+        if (cat.lives === 1 - me.index) momentTimes.push(world.time);
         cat.follows = me.index;
         cat.lives = -1;
         cat.left = RULE.followSeconds;

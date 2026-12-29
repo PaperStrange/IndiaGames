@@ -15,11 +15,11 @@ const RULE = {
   callRadius: 380,
   callPauseSeconds: 0.5,
   hugDistance: 44,
-  boxSeconds: 0.9,
+  boxSeconds: 1.5,
   squeezeFrom: 1.3,
   squeezeSpread: 2.2,
   warningSeconds: 0.45,
-  dizzySeconds: 1.6,
+  dizzySeconds: 2.4,
   safeSeconds: 0.5,
 };
 const REACTION = 0.3;

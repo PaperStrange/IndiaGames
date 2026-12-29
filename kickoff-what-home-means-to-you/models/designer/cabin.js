@@ -1,9 +1,10 @@
 import { STEP, FIELD, clamp, createRandom, countTurned, describePair, directionTo, distance, runPair } from './common.js';
 
 const RULE = {
-  roundSeconds: 75,
+  roundSeconds: 60,
   cabin: { left: 460, right: 820, top: 268, bottom: 488 },
-  openingHalfWidth: 45,
+  openingHalfWidth: 32,
+  cleanFlightHalfWidth: 12,
   bodyRadius: 22,
   walkSpeed: 230,
   holdSpeed: 130,
@@ -19,6 +20,8 @@ const RULE = {
   throwSpeed: 900,
   throwSeconds: 0.5,
   snowSeconds: 1.2,
+  finalSeconds: 10,
+  finalFactor: 2,
   digPerPress: 0.12,
   shieldSeconds: 0.6,
 };
@@ -53,7 +56,7 @@ function moveBody(body, dx, dy, openings, breaksWalls) {
   };
   const wall = crossedWall(body, after);
   if (wall !== null) {
-    const isOpen = openings.some((o) => o.side === wall.side && Math.abs(o.along - wall.along) <= RULE.openingHalfWidth);
+    const isOpen = openings.some((o) => o.side === wall.side && Math.abs(o.along - wall.along) <= (breaksWalls ? RULE.cleanFlightHalfWidth : RULE.openingHalfWidth));
     if (!isOpen && !breaksWalls) return false;
     if (!isOpen) openings.push(wall);
   }
@@ -117,16 +120,17 @@ export function playRound(plans, seed, silentSeat = -1) {
   const random = createRandom(seed);
   const world = {
     time: 0,
-    openings: [{ side: 'left', along: 378, x: 460, y: 378 }, { side: 'right', along: 378, x: 820, y: 378 }],
+    openings: [{ side: 'left', along: 302, x: 460, y: 302 }, { side: 'right', along: 454, x: 820, y: 454 }],
     pressTimes: [[], []],
   };
   const players = [0, 1].map((index) => ({
-    index, x: index === 0 ? 300 : 980, y: 378, state: 'walk', left: 0, hold: 0, wasHeld: false, shield: 0,
+    index, x: index === 0 ? 300 : 980, y: index === 0 ? 302 : 454, state: 'walk', left: 0, hold: 0, wasHeld: false, shield: 0,
     dash: { x: index === 0 ? 1 : -1, y: 0 }, power: 0, warm: 0, waitUntil: 0.3 + random() * 0.2, digAt: 0,
   }));
   const momentTimes = [];
   const throws = [0, 0];
   let smallHits = 0;
+  let throwsFromInside = 0;
   let lastAlone = -1;
   let leaderBeforeEnd = -1;
   const leader = () => {
@@ -163,9 +167,16 @@ export function playRound(plans, seed, silentSeat = -1) {
         } else if (!order.hold && me.hold > 0) release(me);
       } else {
         me.left -= STEP;
+        // 小推不打断蓄力
+        if (me.state === 'pushed' && order.hold && me.hold > 0) me.hold += STEP;
         if (me.state === 'dash') moveBody(me, me.dash.x * RULE.dashSpeed * STEP, me.dash.y * RULE.dashSpeed * STEP, world.openings, false);
         if (me.state === 'pushed') moveBody(me, me.dash.x * RULE.smallPushSpeed * STEP, me.dash.y * RULE.smallPushSpeed * STEP, world.openings, false);
-        if (me.state === 'thrown') moveBody(me, me.dash.x * RULE.throwSpeed * STEP, me.dash.y * RULE.throwSpeed * STEP, world.openings, true);
+        if (me.state === 'thrown') {
+          const openingsBefore = world.openings.length;
+          moveBody(me, me.dash.x * RULE.throwSpeed * STEP, me.dash.y * RULE.throwSpeed * STEP, world.openings, true);
+          // 承诺的瞬间：身体在墙上留下新的洞
+          if (world.openings.length > openingsBefore) momentTimes.push(world.time);
+        }
         // 人在雪里连按：每秒 5 次
         const isDigging = plans[me.index] !== 'never' && !(silentSeat === me.index && world.time >= RULE.roundSeconds - 10);
         if (me.state === 'snow' && isDigging && world.time >= me.digAt) {
@@ -188,10 +199,10 @@ export function playRound(plans, seed, silentSeat = -1) {
       });
       const hit = (me, other, direction) => {
         other.dash = direction;
-        other.hold = 0;
+        if (me.power === 1) other.hold = 0;
         other.state = me.power === 1 ? 'thrown' : 'pushed';
         other.left = me.power === 1 ? RULE.throwSeconds : RULE.smallPushSeconds;
-        if (me.power === 1) { throws[me.index] += 1; if (isInside(other)) momentTimes.push(world.time); } else smallHits += 1;
+        if (me.power === 1) { throws[me.index] += 1; if (isInside(other)) throwsFromInside += 1; } else smallHits += 1;
       };
       const directions = players.map((me) => ({ ...me.dash }));
       const powers = players.map((me) => me.power);
@@ -210,12 +221,12 @@ export function playRound(plans, seed, silentSeat = -1) {
     const inside = players.map((me) => isInside(me) && me.state !== 'thrown');
     if (inside[0] !== inside[1]) {
       lastAlone = inside[0] ? 0 : 1;
-      players[lastAlone].warm += STEP;
+      players[lastAlone].warm += STEP * (world.time >= RULE.roundSeconds - RULE.finalSeconds ? RULE.finalFactor : 1);
     }
   }
   return {
     winner: leader(), momentTimes, leaderBeforeEnd,
-    info: { warm0: players[0].warm, warm1: players[1].warm, throws: throws[0] + throws[1], smallHits, openings: world.openings.length },
+    info: { warm0: players[0].warm, warm1: players[1].warm, throws: throws[0] + throws[1], smallHits, openings: world.openings.length, throwsFromInside },
   };
 }
 
