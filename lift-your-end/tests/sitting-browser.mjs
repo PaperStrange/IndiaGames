@@ -111,7 +111,14 @@ async function checkComputer(browser) {
 
   await backToTitle(page, stepper);
   await checkCount(page, 'title', countWords(wins.street, wins.pair), 'the count with the computer');
-  await choosePartner(page, stepper);
+  // 视口与 world 一样大，所以图标的 world 坐标就是页面上的位置
+  const sign = await page.evaluate(() => {
+    const { x, y } = window.game.scene.getScene('title').partnerSign;
+    return { x, y };
+  });
+  await page.mouse.click(sign.x, sign.y);
+  await stepper.step(2);
+  await checkCount(page, 'title', WORDS.partnerKey.replace('{{key}}', 'C'), 'after a click on the sign');
   assert.ok(!(await showsCount(page)), 'the count of two people stays apart');
   await page.close();
   console.log(`ok   the computer as player 2 on every street: ${wins.pair} won, ${wins.street} lost`);
