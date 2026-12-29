@@ -112,7 +112,8 @@ export const warningSign = {
 
   texts: {
     title: { ink: 'white', fontStyle: 'bold' },
-    main: { ink: 'white', plate: 'black', fontStyle: 'bold' },
+    // 普通的粗细：HUD 里的目标文字因此放得下，在手机上仍然大于 14 CSS 像素
+    main: { ink: 'white', plate: 'black' },
     quiet: { ink: 'white', plate: 'black' },
     gain: { ink: 'white', plate: 'black', fontStyle: 'bold' },
     loss: { ink: 'black', plate: 'white', fontStyle: 'bold' },

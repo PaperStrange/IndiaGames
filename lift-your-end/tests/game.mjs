@@ -49,8 +49,11 @@ function codesFor(keys, x, y, lift) {
   return codes;
 }
 
+// 两个人的图形的 texture 是 '<名称>-<姿势>'，姿势是 src/look.js 的 FIGURE_POSES 里的一项
+export const PLAYER_TEXTURE_NAMES = ['player-one', 'player-two'];
+
 // 停在画面上的图标的 texture。前两个是教学旁边的玩家标记
-export const SIGN_TEXTURES = ['player-one-stand', 'player-two-stand', 'sound-on', 'sound-off', 'outline', 'outline-full', 'wait-dot', 'wait-dot-lit', 'signal-smash', 'signal-delivered'];
+export const SIGN_TEXTURES = ['player-one-mark', 'player-two-mark','sound-on', 'sound-off', 'outline', 'outline-full', 'wait-dot', 'wait-dot-lit', 'signal-smash', 'signal-delivered'];
 
 // 每条街最好的走法，bot 用它玩这条街
 export const STREET_PLANS = { plainStreet: 'under', rushHour: 'under', truckStreet: 'choose' };
