@@ -1,26 +1,27 @@
-import { addText, PALETTE, showChoice, SIZES } from './art.js';
+import { addText, showChoice, SIZES } from './art.js';
 import { EVENTS } from './events.js';
 import { prefersReducedMotion } from './motion.js';
 import { playSound } from './sounds.js';
 
 // 事件的画面。每种 effect 都有两个样子：平时的样子，以及玩家要求减少动态效果时静止的样子
-// 经过 HUD 的文字从 HUD 的下面经过，时间与分数始终看得见
-const EFFECT_DEPTH = 9;
+// 经过 HUD 的文字从 HUD 的下面经过，时间与玻璃的数量始终看得见
+const EFFECT_DEPTH = 50;
 const STILL_BURST_MILLISECONDS = 350;
 // 粒子是这么多个的时候，代替它们的静止图形是原来的大小；粒子越多，图形越大
-const STILL_BURST_COUNT = 8;
-const WORDS_MILLISECONDS = 600;
-const WORDS_TRAVEL = 48;
+const STILL_BURST_COUNT = 12;
+const WORDS_TRAVEL = 30;
+// 文字的上边缘不高过这里，HUD 在它的上面
+const WORDS_TOP = 72;
 
 // 一件事发生了：播放它的声音，显示它的全部画面。id 是 src/events.js 里 EVENTS 的一项。
 // details 是这一次的情况，每种声音与 effect 从里面读取自己需要的部分：
-//   x, y      发生的位置，world 像素
-//   words     显示片刻的文字，例如 "+10"
-//   figure    得到 words 的那个图形，一个 sprite 或 image，words 出现在它的上方或者下方
+//   places    [{ x, y }]，发生的位置，world 像素
+//   words     显示片刻的文字，中心在 wordsPlace: { x, y }
 //   notice    显示 words 的一个 text，它有自己的位置
-//   player    这件事属于哪个玩家，编号从 0 开始
-//   combo     玩家现在的 combo
-//   mark      玩家身上的标记，一个 image
+//   player    这件事属于哪个玩家，编号从 0 开始；不属于一个人的时候是 null
+//   strength, together, late   一次举起，见 rules.js 的 noteLifts
+//   cause     玻璃打碎的原因：'worker'、'low'、'tall'、'slide'
+//   mark      玩家身上的标记，一个 image，已经在它的位置上
 //   buttons   { 选项: 按钮 }，chosen 是选中的选项
 //   data      交给下一个 scene 的数据
 export function happen(scene, id, details = {}) {
@@ -31,59 +32,51 @@ export function happen(scene, id, details = {}) {
 
 // burst 使用的粒子。显示 burst 的 scene 在 create 里执行 this.sparks = addSparks(this)
 export function addSparks(scene) {
-  return scene.add.particles(0, 0, 'spark', {
-    speed: { min: 80, max: 360 },
-    lifespan: 350,
-    scale: { start: 1, end: 0 },
-    emitting: false,
-  });
+  return scene.add
+    .particles(0, 0, 'spark', { speed: { min: 80, max: 360 }, lifespan: 350, scale: { start: 1, end: 0 }, emitting: false })
+    .setDepth(EFFECT_DEPTH);
 }
 
-// 减少动态效果时这两种 effect 没有画面，所以使用它们的事件同时有别的 effect。单元测试检查这一点
-export const MOTION_ONLY_EFFECTS = ['shake', 'flash'];
+// 减少动态效果时这种 effect 没有画面，所以使用它的事件同时有别的 effect。单元测试检查这一点
+export const MOTION_ONLY_EFFECTS = ['shake'];
 
 export const EFFECTS = {
-  // 粒子从事件的位置散开；减少动态效果时，是一个在原地停留片刻的静止图形
-  burst(scene, { count }, { x, y }) {
-    if (prefersReducedMotion()) {
-      const stillBurst = scene.add.image(x, y, 'burst').setScale(count / STILL_BURST_COUNT);
-      scene.time.delayedCall(STILL_BURST_MILLISECONDS, () => stillBurst.destroy());
-      return;
+  // 粒子从每个位置散开；减少动态效果时，是在原地停留片刻的静止图形
+  burst(scene, { count }, { places }) {
+    for (const { x, y } of places) {
+      if (prefersReducedMotion()) {
+        const stillBurst = scene.add.image(x, y, 'burst').setScale(count / STILL_BURST_COUNT).setDepth(EFFECT_DEPTH);
+        scene.time.delayedCall(STILL_BURST_MILLISECONDS, () => stillBurst.destroy());
+      } else scene.sparks.explode(count, x, y);
     }
-    scene.sparks.explode(count, x, y);
   },
 
-  // 文字的底板从 figure 的上边缘开始，向上移动并逐渐淡出；上方的空间不够它移动时，它从 figure 的下边缘开始，向下移动。
-  // 所以图形露在外面，文字也一直在画面里。减少动态效果时它保持静止，到时间后消失
-  words(scene, { role }, { words, figure }) {
-    const text = addText(scene, 0, 0, words, SIZES.smallestText, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
+  // 文字向上移动一小段，整段都留在画面里、HUD 的下面。减少动态效果时它保持静止，到时间后消失
+  words(scene, { role, milliseconds }, { words, wordsPlace }) {
+    const text = addText(scene, 0, 0, words, SIZES.eventText, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
     const { width, height } = text.getBounds();
-    const { centerX, top, bottom } = figure.getBounds();
     const rightmostX = scene.cameras.main.width - width / 2;
-    const x = Math.min(Math.max(centerX, width / 2), rightmostX);
-    const isAbove = top >= height + WORDS_TRAVEL;
-    text.setPosition(x, isAbove ? top - height / 2 : bottom + height / 2);
+    const x = Math.min(Math.max(wordsPlace.x, width / 2), rightmostX);
+    text.setPosition(x, Math.max(wordsPlace.y, WORDS_TOP + WORDS_TRAVEL + height / 2));
     if (prefersReducedMotion()) {
-      scene.time.delayedCall(WORDS_MILLISECONDS, () => text.destroy());
+      scene.time.delayedCall(milliseconds, () => text.destroy());
       return;
     }
-    const endY = text.y + (isAbove ? -WORDS_TRAVEL : WORDS_TRAVEL);
-    scene.tweens.add({ targets: text, y: endY, alpha: 0, duration: WORDS_MILLISECONDS, onComplete: () => text.destroy() });
+    scene.tweens.add({ targets: text, y: text.y - WORDS_TRAVEL, duration: milliseconds, ease: 'Cubic.easeOut', onComplete: () => text.destroy() });
   },
 
   shake(scene, { milliseconds, strength }) {
     if (!prefersReducedMotion()) scene.cameras.main.shake(milliseconds, strength);
   },
 
-  flash(scene, { milliseconds }) {
-    if (prefersReducedMotion()) return;
-    const color = PALETTE.flash;
-    scene.cameras.main.flash(milliseconds, (color >> 16) & 0xff, (color >> 8) & 0xff, color & 0xff);
+  // 地面换成红色或绿色，路牌上出现它自己的图形。颜色只换一次，两种动态设置里相同
+  signal(scene, { kind, milliseconds }) {
+    scene.street.showSignal(kind, milliseconds / 1000);
   },
 
   // 玩家身上的标记显示片刻，出现时从大变小；减少动态效果时，它保持原来的大小
-  mark(scene, { milliseconds }, { x, y, mark }) {
-    mark.setPosition(x, y).setVisible(true);
+  mark(scene, { milliseconds }, { mark }) {
+    mark.setVisible(true);
     mark.getData('hideTimer')?.remove();
     mark.setData('hideTimer', scene.time.delayedCall(milliseconds, () => mark.setVisible(false)));
     if (prefersReducedMotion()) return;

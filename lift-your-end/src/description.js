@@ -1,6 +1,8 @@
 import { currentLocale, t } from './i18n.js';
 import { LOCALE_NAMES } from './locales.js';
-import { MODE_CONTROLS_KEYS, MODE_GOAL_KEYS, MODE_LABEL_KEYS, OFFERED_MODES } from './modes.js';
+import { MODE_CONTROLS_KEYS, MODE_LABEL_KEYS, OFFERED_MODES } from './modes.js';
+import { goalWords } from './round-words.js';
+import { ROUND_ORDER } from './tuning.js';
 
 function createElement(tagName, words) {
   const element = document.createElement(tagName);
@@ -17,7 +19,7 @@ export function writeDescription() {
     .replaceChildren(
       ...OFFERED_MODES.flatMap((mode) => [
         createElement('h2', t(MODE_LABEL_KEYS[mode])),
-        createElement('p', t(MODE_GOAL_KEYS[mode])),
+        createElement('p', goalWords(ROUND_ORDER[0], [])),
         ...MODE_CONTROLS_KEYS[mode].map((key) => createElement('p', t(key))),
       ]),
       createElement('p', t('controlsShared')),

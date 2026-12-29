@@ -1,39 +1,42 @@
-// 游戏里发生的每一件事，以及它的声音与画面。scene 只说明发生了什么：happen(this, 'pickup', details)（见 src/feel.js）。
+// 游戏里发生的每一件事，以及它的声音与画面。scene 只说明发生了什么：happen(this, 'lift', details)（见 src/feel.js）。
 // 加入一件新的事：在这里写一行。单元测试检查每一行都有声音，也都有画面。
 //
 //   sound    src/sounds.js 里 SOUNDS 的名称
 //   effects  { 名称: 数值 }，名称是 src/feel.js 里 EFFECTS 的一项，数值决定它的强弱与长短。
 //            减少动态效果时每种 effect 的样子也写在 feel.js 里
-const LOST_LIFE_EFFECTS = {
-  burst: { count: 12 },
-  words: { role: 'loss' },
-  shake: { milliseconds: 200, strength: 0.01 },
-  flash: { milliseconds: 120 },
-};
-
+// 从 lift 到 newPane 的 id 与 rules.js 的 step 返回的 event.type 相同
 export const EVENTS = {
   // 任何画面上改变音量
   volume: { sound: 'volume', effects: { notice: { milliseconds: 1500 } } },
   // 一局开始，从标题画面或者从结算画面
   start: { sound: 'start', effects: { openScene: { key: 'play', delayMilliseconds: 0 } } },
-  // 标题画面上选择玩家人数
+  // 打开或关闭 SECOND_VERSION 的一项
   choose: { sound: 'choose', effects: { fillChoice: {} } },
   // 标题画面上，两个玩家中的一个按下了开始，另一个还没有按
   ready: { sound: 'ready', effects: { fillChoice: {} } },
-  // 玩家得到一个 mote
-  pickup: { sound: 'pickup', effects: { burst: { count: 8 }, words: { role: 'gain' } } },
-  dash: { sound: 'dash', effects: { burst: { count: 12 } } },
-  // 一局刚刚开始时或冷却中按下 dash，这次按下没有作用
-  refused: { sound: 'refuse', effects: { mark: { milliseconds: 300 } } },
-  // 玩家用 dash 撞碎一个 shade
+  // 一端举起。同时举起的那一次（together）在两端都有画面
+  lift: { sound: 'lift', effects: { burst: { count: 6 } } },
+  // 一辆车从玻璃下面开过
+  passedUnder: { sound: 'passedUnder', effects: { burst: { count: 10 } } },
+  // 一端高一端低，玻璃快要滑落。标记在低的一端
+  creak: { sound: 'creak', effects: { mark: { milliseconds: 300 } } },
+  // 手臂用完了力气
+  tired: { sound: 'tired', effects: { mark: { milliseconds: 600 } } },
   smash: {
     sound: 'smash',
-    effects: { burst: { count: 16 }, words: { role: 'gain' }, shake: { milliseconds: 120, strength: 0.006 } },
+    effects: {
+      signal: { kind: 'smash', milliseconds: 500 },
+      words: { role: 'loss', milliseconds: 1600 },
+      burst: { count: 24 },
+      shake: { milliseconds: 180, strength: 0.008 },
+    },
   },
-  // 玩家失去一条生命
-  hurt: { sound: 'hurt', effects: LOST_LIFE_EFFECTS },
-  // 玩家失去最后一条生命，离开场地
-  out: { sound: 'hurt', effects: LOST_LIFE_EFFECTS },
-  // 一局结束。停顿一下，让玩家看到最后一刻，然后显示结算画面
-  over: { sound: 'over', effects: { openScene: { key: 'over', delayMilliseconds: 700 } } },
+  delivered: {
+    sound: 'delivered',
+    effects: { signal: { kind: 'delivered', milliseconds: 500 }, words: { role: 'gain', milliseconds: 1000 }, burst: { count: 16 } },
+  },
+  newPane: { sound: 'newPane', effects: { burst: { count: 6 } } },
+  // 一局结束。停顿一下，让两个人看到最后一刻，然后显示结算画面
+  roundWon: { sound: 'roundWon', effects: { openScene: { key: 'over', delayMilliseconds: 1000 } } },
+  roundLost: { sound: 'roundLost', effects: { openScene: { key: 'over', delayMilliseconds: 1000 } } },
 };

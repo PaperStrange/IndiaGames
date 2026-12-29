@@ -23,7 +23,8 @@ test('each locale returns its own text and fills the placeholders', async () => 
     await switchTo(locale);
     assert.equal(announcedLocales.at(-1), locale);
     assert.equal(t('paused'), resources[locale].translation.paused);
-    assert.equal(t('score', { score: 120 }), resources[locale].translation.score.replace('{{score}}', '120'));
+    const filled = resources[locale].translation.sittingCount.replace('{{street}}', '2').replace('{{pair}}', '3');
+    assert.equal(t('sittingCount', { street: 2, pair: 3 }), filled);
   }
 });
 
