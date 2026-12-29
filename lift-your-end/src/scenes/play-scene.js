@@ -33,7 +33,7 @@ const BANNER = { nameY: 250, lineY: 340 };
 const GIVEN_Y = 410;
 const TIRED_WORDS_ABOVE_FEET = 250;
 // 文字离开搭档这么远，两个人同时累了的时候，两段文字并排显示
-const TIRED_WORDS_ASIDE = 24;
+const TIRED_WORDS_ASIDE = 44;
 const tiredWordsPlace = (workers, player) => ({
   x: workers[player].x + Math.sign(workers[player].x - workers[1 - player].x) * TIRED_WORDS_ASIDE,
   y: workers[player].y - TIRED_WORDS_ABOVE_FEET,
