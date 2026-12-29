@@ -254,6 +254,52 @@ export function addOpeningFrame(scene, { x, y, side }) {
   return scene.add.rectangle(x, y, width, height).setStrokeStyle(OPENING_FRAME.thickness, PALETTE.control).setDepth(FIELD_DEPTH).setVisible(false);
 }
 
+// ---- 结算画面里缩小一半的屋子 ----
+
+export const ROOM_CENTRE = { x: (TUNING.walls.left + TUNING.walls.right) / 2, y: (TUNING.walls.top + TUNING.walls.bottom) / 2 };
+// 赢的人站在地毯上火的左边，输的人的两条腿在各自那一侧的墙外
+const ROOM_WINNER_PLACE = { x: 556, y: 380 };
+const ROOM_SNOW_PLACES = [{ x: TUNING.walls.left - 90, y: 440 }, { x: TUNING.walls.right + 90, y: 440 }];
+const ROOM_PICTURE_SCALE = 0.5;
+
+// 中心在 x 与 y 的屋子。holes 的每一项是 { x, y, texture }，leader 是赢的玩家，平局时是 null。
+// 返回 { room, place, ties }：room 是缩放过的 container；place(point) 把场地上的坐标换成 container 里的坐标；
+// ties 的每一项是 { from, body }，从输的玩家最新的洞边到他的腿，坐标在 container 里
+export function addRoomPicture(scene, x, y, { holes, leader }) {
+  const { walls, fire } = TUNING;
+  const room = scene.add.container(x, y).setScale(ROOM_PICTURE_SCALE);
+  const place = (point) => ({ x: point.x - ROOM_CENTRE.x, y: point.y - ROOM_CENTRE.y });
+  const add = (point, texture) => {
+    const image = scene.make.image({ ...place(point), key: texture }, false);
+    room.add(image);
+    return image;
+  };
+  const margin = look.wallThickness / 2;
+  add({ x: 0, y: 0 }, look.roomPicture)
+    .setOrigin(0)
+    .setCrop(walls.left - margin, walls.top - margin, walls.right - walls.left + 2 * margin, walls.bottom - walls.top + 2 * margin);
+  if (leader !== null) add(RUG_CENTRE, RUG_TEXTURES[leader]);
+  add(fire, 'fire');
+  const rims = holes.map(({ x: holeX, y: holeY, texture }, count) => {
+    const player = HOLE_TEXTURES.indexOf(texture);
+    add({ x: holeX, y: holeY }, texture);
+    const rim = holeRimOf(holeX, holeY, player);
+    add(rim, `threads-${(count % 3) + 1}`).setOrigin(LOOSE_END_ORIGIN.x, LOOSE_END_ORIGIN.y);
+    return { player, rim };
+  });
+  const ties = [];
+  ROOM_SNOW_PLACES.forEach((snow, player) => {
+    if (player === leader) {
+      add(ROOM_WINNER_PLACE, PLAYER_LOOKS[player].normal);
+      return;
+    }
+    add(snow, PLAYER_LOOKS[player].snow);
+    const latest = rims.findLast((hole) => hole.player === player);
+    if (latest !== undefined) ties.push({ from: place(latest.rim), body: place(snow) });
+  });
+  return { room, place, ties };
+}
+
 // 画出一个画面的背景，sceneKey 是 'title'、'play'、'pause' 或 'over'。在这个 scene 的其他对象之前调用。
 // play 的返回值是每一帧调用的函数，说明见 src/look.js 的 grounds
 export function addGround(scene, sceneKey) {

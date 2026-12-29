@@ -1,7 +1,8 @@
 import * as Phaser from 'phaser';
-import { addGameName, addGround, addPlayerMark, addText, SIZES } from '../art.js';
+import { addBorder, addGameName, addGround, addPlayerMark, addRoomPicture, addSeams, addText, HAS_ROOM_PICTURE, SIZES } from '../art.js';
+import { drawThreads } from './play-scene.js';
 import { MODE_GOAL_KEYS, MODE_LABEL_KEYS, PLAYER_NAME_KEYS } from '../modes.js';
-import { addMuteControl, addVolumeKeys, onKeyPress, onTap } from '../controls.js';
+import { addMuteControl, addVolumeKeys, onKeyPress, onTap, VOLUME_AREA } from '../controls.js';
 import { happen } from '../feel.js';
 import { t } from '../i18n.js';
 import { prefersReducedMotion } from '../motion.js';
@@ -10,9 +11,38 @@ import { TUNING } from '../tuning.js';
 
 const WAIT_DOT_COUNT = 3;
 const WAIT_DOT_SPACING = 44;
+// 每一行的纵坐标（world 像素）与大字的字号，mode 与 holes 是 { x, y }。
+// room 的版式在两个玩家的行之间留出缩小一半的屋子，mode 与洞数写在屋子两边
+const PLAIN_ROWS = {
+  name: 43,
+  reason: 137,
+  reasonSize: 72,
+  mode: { x: 640, y: 216 },
+  players: [277, 342],
+  holes: { x: 640, y: 400 },
+  verdict: 461,
+  verdictSize: 44,
+  goal: 547,
+  again: 634,
+};
+const ROOM_ROWS = {
+  name: 43,
+  reason: 126,
+  reasonSize: 64,
+  mode: { x: 280, y: 322 },
+  players: [206, 474],
+  room: 322,
+  holes: { x: 1000, y: 322 },
+  verdict: 532,
+  verdictSize: 40,
+  goal: 604,
+  again: 672,
+};
+const ROWS = HAS_ROOM_PICTURE ? ROOM_ROWS : PLAIN_ROWS;
+const WINNER_ROLES = ['gainOne', 'gainTwo'];
 
-// 结算画面，最上面是游戏的名称。result 由 play scene 传入，形状见 rules.js 的 roundResult，再加上每个玩家的输入方式 inputs：
-// { reason, mode, players: [{ warmSeconds, throws }], newHoles, leader, inputs }
+// 结算画面，最上面是游戏的名称。result 由 play scene 传入，形状见 rules.js 的 roundResult，再加上每个玩家的输入方式 inputs
+// 与墙上的洞 holes：{ reason, mode, players: [{ warmSeconds, throws }], newHoles, leader, inputs, holes: [{ x, y, texture }] }
 export class OverScene extends Phaser.Scene {
   constructor() {
     super('over');
@@ -23,32 +53,43 @@ export class OverScene extends Phaser.Scene {
     this.result = result;
 
     addGround(this, 'over');
-    const addLine = (heightFraction, content, size, role) =>
-      addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5).setAlign('center');
-    addGameName(this, width / 2, height * 0.06, 40);
-    addLine(0.19, t(result.reason), 72, 'title');
-    addLine(0.3, t(MODE_LABEL_KEYS[result.mode]), SIZES.smallestText, 'quiet');
+    if (HAS_ROOM_PICTURE) {
+      const { room, ties } = addRoomPicture(this, width / 2, ROWS.room, result);
+      const thread = this.make.graphics({}, false);
+      drawThreads(thread, ties, true);
+      room.add(thread);
+    }
+    const addLine = (y, content, size, role) => addText(this, width / 2, y, content, size, role).setOrigin(0.5).setAlign('center');
+    const name = addGameName(this, width / 2, ROWS.name, 40);
+    addLine(ROWS.reason, t(result.reason), ROWS.reasonSize, 'title');
+    addLine(ROWS.mode.y, t(MODE_LABEL_KEYS[result.mode]), SIZES.smallestText, 'quiet').setX(ROWS.mode.x);
     // 每个玩家一行成绩，玩家的标记在这一行的左边
-    result.players.forEach(({ warmSeconds, throws }, index) => {
-      const lineText = addLine(0.385 + index * 0.09, t('resultPlayer', { name: t(PLAYER_NAME_KEYS[index]), seconds: tenthsOf(warmSeconds), throws }), 34);
+    const playerTexts = result.players.map(({ warmSeconds, throws }, index) => {
+      const lineText = addLine(ROWS.players[index], t('resultPlayer', { name: t(PLAYER_NAME_KEYS[index]), seconds: tenthsOf(warmSeconds), throws }), 34);
       lineText.setX(width / 2 + 24);
       addPlayerMark(this, lineText.getLeftCenter().x - 28, lineText.y, index);
+      return [lineText, index];
     });
     // 洞属于两个人，所以是一个数字
-    addLine(0.555, t('resultHoles', { count: result.newHoles }), SIZES.smallestText, 'quiet');
+    addLine(ROWS.holes.y, t('resultHoles', { count: result.newHoles }), SIZES.smallestText, 'quiet').setX(ROWS.holes.x);
     const verdict = result.leader === null ? t('resultTie') : t('resultLeader', { name: t(PLAYER_NAME_KEYS[result.leader]) });
-    addLine(0.64, verdict, 44, 'gain');
+    // 有屋子的版式里判定的底板是赢家的颜色，平局用正文的样子
+    const roomRole = result.leader === null ? 'main' : WINNER_ROLES[result.leader];
+    const verdictText = addLine(ROWS.verdict, verdict, ROWS.verdictSize, HAS_ROOM_PICTURE ? roomRole : 'gain');
+    if (result.leader !== null) playerTexts.push([verdictText, result.leader]);
     // 成绩的下面写着怎样才算赢，平局的时候也是这样
-    addLine(0.76, t(MODE_GOAL_KEYS[result.mode]), SIZES.smallestText);
+    addLine(ROWS.goal, t(MODE_GOAL_KEYS[result.mode]), SIZES.smallestText);
     // 停留时间里，开始下一局的提示还没有出现，它的位置上是一排圆点
-    this.againText = addLine(0.88, t('again'), 32).setVisible(false);
+    this.againText = addLine(ROWS.again, t('again'), 32).setVisible(false);
     this.waitDots = Array.from({ length: WAIT_DOT_COUNT }, (unused, index) =>
       this.add.image(width / 2 + (index - (WAIT_DOT_COUNT - 1) / 2) * WAIT_DOT_SPACING, this.againText.y, 'wait-dot'),
     );
     this.reducedMotion = prefersReducedMotion();
 
     this.muteControl = addMuteControl(this);
+    addBorder(this, [VOLUME_AREA]);
     addVolumeKeys(this);
+    addSeams(this, { name, players: playerTexts });
     // 结算画面停留 resultHoldSeconds 之后，新的一次按下才开始下一局
     this.holdTimer = this.time.delayedCall(TUNING.input.resultHoldSeconds * 1000, () => this.acceptRestart());
   }

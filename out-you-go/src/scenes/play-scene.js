@@ -74,7 +74,7 @@ const THREAD_FOOT_OFFSET_Y = 24;
 const THREAD_POINTS = 24;
 
 // ties 的每一项是 { from, body }：从洞边 from 到玩家 body 的一条线。isTight 时线拉直。返回每条线的终点
-function drawThreads(graphics, ties, isTight) {
+export function drawThreads(graphics, ties, isTight) {
   graphics.clear();
   return ties.map(({ from, body }) => {
     const start = new Phaser.Math.Vector2(from.x, from.y);
