@@ -1,0 +1,1 @@
+act v act: row 54.5%, column 45.5%, draw 0.0% | moment by 15 s 100.0%, per round 25.0, middle first second 1.8 | warm0 29.4, warm1 28.1, throws 25.0, smallHits 0.0, openings 4.3
