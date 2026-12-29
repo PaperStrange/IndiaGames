@@ -80,7 +80,7 @@ Each cell gives practised and strangers [M].
 
 On Truck Street the next best plan is a pair that stays one behind the other and waits for a gap for the whole pane: 70% (strangers 21%), 24 points behind the turn for both kinds of pair [M]. Clumsier strangers win 46% of round 1, 38% of round 2 and 30% of round 3 with the best plan of each. Round 1 is therefore won by the two kinds of strangers in 72% and 46% of the rounds; which of them a real pair is, only people show. After round 3 the list starts again with round 2. On Truck Street each lane has a sign at both ends for the whole round: the truck lanes a pane along the lane beside a truck, the car lane a pane across it with a car under it. The line under the name says both rules in words. The lesson of the turn has two halves: behind the first truck lane, passed side by side, it says "turn it back, then lift for the cars", until a car has passed under the glass or the car lane lies behind both.
 
-**Help after lost rounds.** After two rounds lost in a row the street asks for one pane fewer, never for less than one, until the pair wins (`HELP` in `src/tuning.js`). The line before the round says so: "The street gives you one: two panes". With one pane fewer, strangers and clumsy strangers win [M, table 7 of `model/TABLES.md`]:
+**Help after lost rounds.** After two rounds lost in a row the street asks for one pane fewer, never for less than one, until the pair wins (`HELP` in `src/tuning.js`). The line before the round says so: "Street goes easy: only two panes". With one pane fewer, strangers and clumsy strangers win [M, table 7 of `model/TABLES.md`]:
 
 | Round | Strangers, the plain goal | Strangers, one fewer | Clumsy strangers, the plain goal | Clumsy strangers, one fewer |
 |---|---|---|---|---|
