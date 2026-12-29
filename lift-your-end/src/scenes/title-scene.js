@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { addButton, addGameName, addGround, addText, showChoice, SIZES } from '../art.js';
+import { addButton, addGameName, addGround, addText, fitWidth, showChoice, SIZES } from '../art.js';
 import { addMuteControl, addSecondVersionKeys, addVolumeKeys, keepPageStill, makeTouchTarget, onKeyPress, readInputs, sideOfPointer } from '../controls.js';
 import { happen } from '../feel.js';
 import { currentLocale, switchToNextLocale, t } from '../i18n.js';
@@ -8,13 +8,16 @@ import { LOCALE_NAMES } from '../locales.js';
 import { DEFAULT_MODE, MODE_CONTROLS_KEYS, MODE_PLAYER_COUNTS } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import { createPractice, stepPractice } from '../practice.js';
-import { createSitting } from '../sitting.js';
+import { createSittings } from '../sitting.js';
 import { STEPS_PER_SECOND } from '../steps.js';
 import { TUNING } from '../tuning.js';
 import { StreetView } from './street-view.js';
 
 // 每个玩家的一列文字的中心，在试搬的场地（PRACTICE_CHANGES）的两侧
 const COLUMN_X = [165, 1115];
+const COLUMN_WIDTH = 316;
+// 一列文字的下面、画面最下面一行的上面
+const BELOW_COLUMN_Y = 602;
 
 // 标题画面。中间的两个人立刻跟着各自的键走动、举起；两个人都按下自己的举起键（或者点按自己那一侧）之后一局开始。
 export class TitleScene extends Phaser.Scene {
@@ -52,11 +55,14 @@ export class TitleScene extends Phaser.Scene {
     addVolumeKeys(this);
     this.readSecondVersion = addSecondVersionKeys(this, width / 2, 270, data.secondVersion ?? []);
 
+    this.addCount();
+
     this.practice = createPractice();
     this.street = new StreetView(this, this.practice, { hasStreet: false, hudHeight: 0 });
 
     keepPageStill(this);
     onKeyPress(this, 'L', () => this.changeLanguage());
+    onKeyPress(this, 'N', () => this.startNewSitting());
     onKeyPress(this, 'SPACE', () => this.pressStart(0, 'keys'));
     onKeyPress(this, 'ENTER', () => this.pressStart(1, 'keys'));
     // currentlyOver 里有对象，表示这次点按的位置在语言控件或静音控件上，它只操作那个控件
@@ -77,6 +83,23 @@ export class TitleScene extends Phaser.Scene {
       button.setText(ready ? t('seatReady') : t('seatPress', { key: t(CONTROL_LABEL_KEYS[index].lift) }));
       showChoice(button, ready);
     });
+  }
+
+  // 已经玩过的局数，以及让它从零开始的键；还没有玩过一局时不显示
+  addCount() {
+    const { roundNumber, streetWins, pairWins } = this.registry.get('sittings').person;
+    const words = [t('sittingCount', { street: streetWins, pair: pairWins }), t('newSitting')].join('\n');
+    const text = addText(this, COLUMN_X[0], BELOW_COLUMN_Y, words, SIZES.smallestText, 'other').setAlign('center');
+    this.countText = makeTouchTarget(fitWidth(text, SIZES.smallestText, COLUMN_WIDTH).setOrigin(0.5)).setVisible(roundNumber > 0);
+    this.countText.on('pointerup', () => this.startNewSitting());
+  }
+
+  // 新的一次坐下来：计数、教学与街的次序都从头开始
+  startNewSitting() {
+    if (!this.countText.visible) return;
+    this.registry.set('sittings', createSittings());
+    this.countText.setVisible(false);
+    happen(this, 'choose', { buttons: {}, chosen: 'newSitting' });
   }
 
   async changeLanguage() {
@@ -102,8 +125,8 @@ export class TitleScene extends Phaser.Scene {
       data: {
         mode: DEFAULT_MODE,
         inputs: this.seats.map(({ input }) => input),
-        sitting: createSitting(),
-        seed: this.registry.get('firstSeed'),
+        sitting: this.registry.get('sittings').person,
+        seed: this.registry.get('nextSeed'),
         secondVersion: this.readSecondVersion(),
       },
     });

@@ -10,7 +10,9 @@ export const EVENTS = {
   volume: { sound: 'volume', effects: { notice: { milliseconds: 1500 } } },
   // 一局开始，从标题画面或者从结算画面
   start: { sound: 'start', effects: { openScene: { key: 'play', delayMilliseconds: 0 } } },
-  // 打开或关闭 SECOND_VERSION 的一项
+  // 从结算画面回到标题画面
+  backToTitle: { sound: 'choose', effects: { openScene: { key: 'title', delayMilliseconds: 0 } } },
+  // 打开或关闭 SECOND_VERSION 的一项，或者在标题画面上重新开始计数
   choose: { sound: 'choose', effects: { fillChoice: {} } },
   // 标题画面上，两个玩家中的一个按下了开始，另一个还没有按
   ready: { sound: 'ready', effects: { fillChoice: {} } },

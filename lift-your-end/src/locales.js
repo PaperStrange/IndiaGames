@@ -55,6 +55,8 @@ export const resources = {
       resultPanes: 'Whole panes: {{delivered}} of {{needed}}',
       sittingCount: 'Street: {{street}}   You two: {{pair}}',
       again: 'Press Space or Enter for the next round',
+      toTitle: 'T: title screen',
+      newSitting: 'N: count from zero',
     },
   },
   ja: {
@@ -107,6 +109,8 @@ export const resources = {
       resultPanes: '無事に運んだガラス: {{needed}}枚中{{delivered}}枚',
       sittingCount: '道: {{street}}   ふたり: {{pair}}',
       again: 'スペースか Enter で次のラウンド',
+      toTitle: 'T: タイトルへ',
+      newSitting: 'N: 0から数える',
     },
   },
   'zh-Hans': {
@@ -159,6 +163,8 @@ export const resources = {
       resultPanes: '完整的玻璃：{{delivered}} / {{needed}}',
       sittingCount: '马路：{{street}}   你们：{{pair}}',
       again: '按空格键或 Enter 键开始下一局',
+      toTitle: 'T：回到标题画面',
+      newSitting: 'N：从零开始计数',
     },
   },
 };

@@ -113,7 +113,7 @@ const SECOND_VERSION_CODES = ['Digit7', 'Digit8', 'Digit9'];
 // visit(sceneKey, screen) 在每一个画面上执行；visitRound(script) 在每一局的时钟开始之前执行，script 是这一局的按键，
 // 它返回 playScript 的 { visit, stops, atStop }。
 //   won    三项改动的数值都打开，bot 依次玩完每一条提供的街，第一局赢
-//   lost   没有改动，每一种打碎与力气用完依次发生，这一局输。第三条街提供的时候，它的打碎也发生
+//   lost   没有改动，每一种打碎与力气用完依次发生，这一局输。第三条街提供的时候，它的打碎也发生。最后回到带着局数的标题画面
 export function createTours() {
   const first = findScript({ seed: 1, won: true, secondVersion: SECOND_VERSION_NAMES });
   return [
@@ -180,6 +180,14 @@ async function runLostTour(page, stepper, visit, visitRound) {
     else await stepToResult(stepper, roundName);
     await stepper.step(RESULT_HOLD_STEPS);
   }
+  await backToTitle(page, stepper);
+  await visit('title', 'title screen with the count of rounds');
+}
+
+// 结算画面停留之后，按 T 键回到标题画面
+export async function backToTitle(page, { waitForScene }) {
+  await page.keyboard.press('KeyT');
+  await waitForScene('title');
 }
 
 const readRoundData = (page) => page.evaluate(() => window.game.scene.getScene('play').roundData);

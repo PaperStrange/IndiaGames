@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createPractice, stepPractice } from '../src/practice.js';
 import { NO_INPUT } from '../src/rules.js';
-import { afterRound, createSitting, roundNameAt, seedAfter } from '../src/sitting.js';
+import { afterRound, createSitting, createSittings, roundNameAt, seedAfter } from '../src/sitting.js';
 import { countStep, createTally, togetherShare } from '../src/tally.js';
 import { ROUND_ORDER } from '../src/tuning.js';
 
@@ -18,6 +18,14 @@ test('a sitting counts the rounds of the street and of the pair, and keeps what 
   const learned = [['walk'], ['walk', 'lift']];
   const sitting = afterRound(afterRound(createSitting(), true, [[], []]), false, learned);
   assert.deepEqual(sitting, { roundNumber: 2, streetWins: 1, pairWins: 1, learned });
+});
+
+test('a new sitting starts both counts from zero, and a round changes one of them only', () => {
+  const sittings = createSittings();
+  const played = { ...sittings, person: afterRound(sittings.person, false, [['walk'], []]) };
+  assert.deepEqual(played.computer, createSitting());
+  assert.equal(played.person.streetWins, 1);
+  assert.deepEqual(createSittings(), { person: createSitting(), computer: createSitting() });
 });
 
 test('each round has its own seed, and the same first seed gives the same ones', () => {
