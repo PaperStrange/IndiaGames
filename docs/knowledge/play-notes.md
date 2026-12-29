@@ -115,7 +115,7 @@ The column "Week's outside choice" holds "Yes" for the one thing of the week tha
 
 ### Play logs
 
-A play log is the owner's account of a play with a game of this team, alone or with other people, in the owner's words. Evidence class of every row: Human session, told by the owner. The team writes the column "What the log leaves open": it names the facts that the words do not give, and only the owner or a player can supply them.
+A play log is the owner's account of a play with a game of this team, alone or with other people, in the owner's words. Evidence class of a play with other people: Human session, told by the owner. Evidence class of a play of the owner alone: Owner's direction, under the label "the owner's own round". The team writes the column "What the log leaves open": it names the facts that the words do not give, and only the owner or a player can supply them.
 
 | Date | Game | Where and with whom | The owner's words | What the log leaves open | Cards |
 |---|---|---|---|---|---|
