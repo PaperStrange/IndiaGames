@@ -25,6 +25,8 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 | Wave 1, rows 7 and 8, with the full check and the third copy | 8:00 to 20:00 | 06:46 UTC, 6:46 | 07:44 UTC, 7:44 | 58 |
 | First rest: four night lists | rest | 07:44 UTC, 7:44 | 09:26 UTC, 9:26 | 102 |
 | First rest: no agent, the lead waits | rest | 09:26 UTC, 9:26 | 15:58 UTC, 15:58 | 392 |
+| Package 1, 0.2.0, with its repair and the second packing | 16:00 to 18:00 | 16:04 UTC, 16:04 | 16:54 UTC, 16:54 | 50 |
+| Package 2, 0.3.0 | 16:00 to 18:00 | 16:54 UTC, 16:54 | 17:04 UTC, 17:04 | 10 |
 
 ## The takeover
 
@@ -87,6 +89,7 @@ The lead read the three word lists. No agent looked at a picture.
 | 2, rows 1 to 6 of wave 1 | `65d4d2db` | `out-you-go-65d4d2d.html` | 1,762,970 | `c04d2b85b6671512fc1d5ca76dad056bef5b40794f681804703fc198e0c46e7a` | "Out You Go!", title after 0.5 s, no error, no request to a server | yes | 06:54 UTC, 6:54 |
 | 3, the whole wave 1 | `769bc36e` | `out-you-go-769bc36.html` | 1,769,166 | `4b1d25bdccff244d0d85f562035344a7fbfd7069329d396875773c079de8fe5b` | "Out You Go!", title after 0.6 s, no error, no request to a server | yes | 07:45 UTC, 7:45 |
 | 4, the first night | `5f5a698a` | `out-you-go-5f5a698.html` | 1,770,045 | `2a30549472c32a05db8813ce1d92a36897585b446c577aceda302fe6a8d4e579` | "Out You Go!", title after 0.6 s, no error, no request to a server | yes | 16:00 UTC, 16:00 |
+| 5, the last package, 0.3.0 | `1390f000` | `out-you-go-0.3.0-1390f00.html` | 1,770,218 | `5776a8ce2af56eeefd1ef3e0d9b251fc8564f2393df6968679bbe72d99e64e9d` | "Out You Go!", title after 0.7 s, no error, no request to a server | yes | 17:05 UTC, 17:05 |
 
 ## Usage readings
 
