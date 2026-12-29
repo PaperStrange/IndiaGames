@@ -39,11 +39,6 @@ export const EVENTS = {
     sound: 'delivered',
     effects: { signal: { kind: 'delivered', milliseconds: 500 }, words: { role: 'gain', milliseconds: 1000 }, burst: { count: 16 } },
   },
-  // 这次坐下来送到的第一块玻璃，文字还说出下一块往哪里送。它代替 delivered
-  firstDelivered: {
-    sound: 'delivered',
-    effects: { signal: { kind: 'delivered', milliseconds: 500 }, words: { role: 'gain', milliseconds: 2600 }, burst: { count: 16 } },
-  },
   newPane: { sound: 'newPane', effects: { burst: { count: 6 } } },
   // 一局结束。停顿一下，让两个人看到最后一刻，然后显示结算画面
   roundWon: { sound: 'roundWon', effects: { openScene: { key: 'over', delayMilliseconds: 1000 } } },

@@ -23,6 +23,8 @@ const HUD_HEIGHT = 64;
 // HUD 的底板伸到画面外面，震动的时候边缘没有缝
 const SHAKE_MARGIN = 40;
 const GOAL_PLACE = { x: 8, y: 32, widest: 472 };
+// 这次坐下来送到第一块玻璃之后，下一块往哪里送的那一句代替目标，显示这么久
+const NEXT_PANE_SECONDS = 2.6;
 // 时钟的每一段上面是这一段时间里要送到的玻璃：玻璃已经填满而下面的一段还是白色，两个人就领先
 const CLOCK_BAR = { x: 540, y: 44, width: 420, height: 13 };
 const OUTLINE_Y = 23;
@@ -86,8 +88,11 @@ export class PlayScene extends Phaser.Scene {
 
   createHud(width) {
     this.add.rectangle(-SHAKE_MARGIN, -SHAKE_MARGIN, width + SHAKE_MARGIN * 2, HUD_HEIGHT + SHAKE_MARGIN, PALETTE.edge).setOrigin(0).setDepth(HUD_DEPTH);
-    const goal = addText(this, GOAL_PLACE.x, GOAL_PLACE.y, goalWords(this.roundName, this.roundData.secondVersion, this.panesGiven), SIZES.smallestText);
-    this.goalText = fitWidth(goal, SIZES.smallestText, GOAL_PLACE.widest).setOrigin(0, 0.5).setDepth(HUD_DEPTH);
+    const addGoalLine = (words, role) =>
+      fitWidth(addText(this, GOAL_PLACE.x, GOAL_PLACE.y, words, SIZES.smallestText, role), SIZES.smallestText, GOAL_PLACE.widest).setOrigin(0, 0.5).setDepth(HUD_DEPTH);
+    this.goalText = addGoalLine(goalWords(this.roundName, this.roundData.secondVersion, this.panesGiven), 'main');
+    this.nextPaneText = addGoalLine(t('nextPaneBack'), 'chosen');
+    this.showNextPane(0);
     const { panesNeeded } = this.state;
     this.outlines = Array.from({ length: panesNeeded }, (unused, index) =>
       this.add.image(CLOCK_BAR.x + (CLOCK_BAR.width * (index + 0.5)) / panesNeeded, OUTLINE_Y, 'outline').setScale(OUTLINE_SCALE).setDepth(HUD_DEPTH),
@@ -102,6 +107,13 @@ export class PlayScene extends Phaser.Scene {
     this.muteControl = addMuteControl(this).setDepth(HUD_DEPTH);
     addVolumeKeys(this, HUD_DEPTH);
     this.refreshHud();
+  }
+
+  // 下一块往哪里送的那一句显示 seconds 秒，之后目标回来；0 立刻换回目标
+  showNextPane(seconds) {
+    this.nextPaneSecondsLeft = seconds;
+    this.nextPaneText.setVisible(seconds > 0);
+    this.goalText.setVisible(seconds <= 0);
   }
 
   update() {
@@ -124,6 +136,7 @@ export class PlayScene extends Phaser.Scene {
     this.lessons.showWaiting(isWaiting(this.wayWatch));
     this.street.update(round, STEP_SECONDS, inputs, showsWay(this.wayWatch));
     this.refreshHud();
+    if (this.nextPaneSecondsLeft > 0) this.showNextPane(this.nextPaneSecondsLeft - STEP_SECONDS);
     for (const event of events) this.showEvent(event);
   }
 
@@ -188,15 +201,16 @@ export class PlayScene extends Phaser.Scene {
       case 'delivered': {
         this.learnTogether('gap');
         const isFirst = this.roundData.sitting.panesDelivered === 0 && delivered === 1 && panesNeeded > 1;
-        const count = t('deliveredCount', { delivered, needed: panesNeeded });
-        const words = isFirst ? `${count}\n${t('nextPaneBack')}` : count;
-        happen(this, isFirst ? 'firstDelivered' : 'delivered', { ...event, places: ends, words, wordsPlace: { x: paneMiddle.x, y: paneMiddle.y - 160 } });
+        if (isFirst) this.showNextPane(NEXT_PANE_SECONDS);
+        const words = t('deliveredCount', { delivered, needed: panesNeeded });
+        happen(this, 'delivered', { ...event, places: ends, words, wordsPlace: { x: paneMiddle.x, y: paneMiddle.y - 160 } });
         break;
       }
       case 'newPane':
         happen(this, 'newPane', { ...event, places: ends });
         break;
       case 'roundOver':
+        this.showNextPane(0);
         if (event.won) happen(this, 'roundWon', { data: this.createResult() });
         else happen(this, 'roundLost', { data: this.createResult() });
         break;

@@ -32,6 +32,8 @@ const SMALLEST_ALPHA = 0.5;
 const SMALLEST_OVERLAP_PIXELS = 1;
 // 显示 0.2 秒以上的文字都会读到
 const STEPS_PER_READING = 12;
+// 停着的图标，加上指路的箭头：它也离开全部文字
+const LAYOUT_TEXTURES = [...SIGN_TEXTURES, 'way-arrow'];
 
 const lookIds = process.argv.length > 2 ? process.argv.slice(2) : LOOKS.map(({ id }) => id);
 
@@ -65,7 +67,7 @@ const stepAndReadLayout = (page, sceneKey, steps) =>
       const texts = shown.filter(isText).map((object) => ({ name: nameOf(object), fontSize: parseFloat(object.style.fontSize) * object.scaleY }));
       return { width: canvas.width, height: canvas.height, items, texts };
     },
-    [sceneKey, steps, SIGN_TEXTURES, SMALLEST_ALPHA],
+    [sceneKey, steps, LAYOUT_TEXTURES, SMALLEST_ALPHA],
   );
 
 // 一个画面的全部问题，每一项是 { pair, depth, words }：pair 相同的问题是同样两段内容的同一个问题，数字的变化不算作不同，
@@ -105,9 +107,9 @@ function listExpectedWords(lang) {
   const { translation } = resources[lang];
   const lessons = CONTROL_LABEL_KEYS.flatMap((labels) => LESSONS.map(({ control, textKey }) => fillText(translation[textKey], { control: translation[labels[control]] })));
   const smashKeys = ['smashWorker', 'smashLow', 'smashSlide', ...(SITTING_ROUNDS.includes('truckStreet') ? ['smashTall'] : [])];
-  const firstDelivered = `${fillText(translation.deliveredCount, { delivered: 1, needed: 4 })}\n${translation.nextPaneBack}`;
+  const firstDelivered = [fillText(translation.deliveredCount, { delivered: 1, needed: 4 }), translation.nextPaneBack];
   const secondHalves = LESSONS.filter(({ second }) => second !== undefined).map(({ control, second }) => fillText(translation[second.textKey], { control: translation[CONTROL_LABEL_KEYS[0][control]] }));
-  return [...lessons, ...secondHalves, ...smashKeys.map((key) => translation[key]), translation.armsTired, firstDelivered].map((words) => words.replaceAll('\n', ' / '));
+  return [...lessons, ...secondHalves, ...smashKeys.map((key) => translation[key]), translation.armsTired, ...firstDelivered].map((words) => words.replaceAll('\n', ' / '));
 }
 
 // 一个 look 与一种语言的全部布局，返回 { problems, layoutCount }。

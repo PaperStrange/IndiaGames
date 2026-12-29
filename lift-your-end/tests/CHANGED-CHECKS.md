@@ -9,6 +9,7 @@ Each line: what the starter checked → what this game checks.
 - Lessons started by finger and by gamepad, learned by a call → lessons learned by walking and by a car that passes under; the names of keys are the only ones this game shows.
 - Every offered mode → every offered street (`SITTING_ROUNDS`) in the one mode, and the title with one player ready and with the keys 7, 8 and 9 on.
 - Words of a gain or a loss were left out → words of an event have to show, and stay apart from the HUD and the lessons.
+- Added: the way arrow stays apart from every text.
 
 ## tests/look-browser.mjs
 
@@ -34,6 +35,7 @@ Each line: what the starter checked → what this game checks.
 - Bot rounds with a decision every few steps → scripted keys from the bots of `src/bots.js`, and the last state is compared with the same round in Node, also with one step in seven drawn and with none drawn.
 - The numbers in the tuning → the keys 7, 8 and 9 on the title and on the result screen, with their round compared in Node.
 - Held keys on lost focus → also a key released during a pause.
+- The first delivery: its count on the street, "Next pane: back the other way!" for 2.6 seconds in the place of the goal, and the goal again afterwards or when the round ends within that time. The way arrow is read every 10 steps and touches no lane, word, sign or building.
 - `node tests/browser.mjs <name>` runs one section.
 
 ## tests/sitting-browser.mjs
@@ -52,6 +54,7 @@ Each line: what the starter checked → what this game checks.
 - One round and the second one running → a round with smashes, a round of the bots on the next street, and the third running.
 - The number of actions and the end of the round → also the seed, the street, the panes, each smash with cause and end, the lifts, the share made together, the first car under the glass, and the seconds of dragging. They are compared with the numbers counted from the keys in Node; the seconds of dragging are only checked to be there.
 - `npm run read:session` prints one more line for each finished round.
+- The goal at every reading of a round → the goal, and `nextPaneBack` in its place for a moment after the first delivery of the sitting, both apart from every text and above every figure.
 - The goal on the result screen → the panes delivered and needed: in outlines on this screen, and as a sentence in the accessibility tree.
 - Each part of the tagline taught by a lesson or the goal → the walking and the lifting lesson of each player, with the names of the own keys. The tagline states no rule.
 - Ends of a round forced with `endRound` → ends reached by playing.

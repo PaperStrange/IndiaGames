@@ -148,13 +148,25 @@ export function scriptHappenings({ roundName = 'plainStreet', seed, names, panes
 //   lessons           每个玩家看到的教学文字，没有显示时是 null
 //   lessonFrameShows  两个人站着不动，教学四周的边框显示着
 //   way               指路的图形：arrow 是箭头指的方向（1 向右，-1 向左，没有显示时是 null），goal 是有边框的建筑（'left' 或 'right'）
+//   arrowPlace        箭头显示的时候是 { x, covers }：x 是它的中心，covers 是它碰到的车道、文字与停在街上的图形；没有显示时是 null
+//   goalLine          左上角此刻显示的那一句，目标或者下一块往哪里送
 //   words             街上此刻显示片刻的文字
 //   poses             两个人的姿势
 //   panesGiven        街让出的玻璃
 function describeRound() {
   const play = window.game.scene.getScene('play');
   const { arrow, frames } = play.street.waySigns;
+  const readArrowPlace = () => {
+    const box = arrow.getBounds();
+    const touches = ({ left, right, top, bottom }) => left < box.right && right > box.left && top < box.bottom && bottom > box.top;
+    const isStanding = ({ type, texture, visible }) => visible && (type === 'Text' || (type === 'Image' && /^(lane-sign|shop|van|arrow|player-.*-mark)/.test(texture.key)));
+    const things = play.children.list.filter(isStanding).map((object) => ({ name: object.text ?? object.texture.key, bounds: object.getBounds() }));
+    const lanes = play.state.lanes.map(({ left, right }, lane) => ({ name: `lane ${lane}`, bounds: { left, right, top: 0, bottom: window.game.canvas.height } }));
+    return { x: arrow.x, covers: [...things, ...lanes].filter(({ bounds }) => touches(bounds)).map(({ name }) => name) };
+  };
   return {
+    arrowPlace: arrow.visible ? readArrowPlace() : null,
+    goalLine: [play.goalText, play.nextPaneText].filter(({ visible }) => visible).map(({ text }) => text).join(' | '),
     lessonFrameShows: play.lessons.frame.visible,
     way: {
       arrow: arrow.visible ? (arrow.flipX ? -1 : 1) : null,

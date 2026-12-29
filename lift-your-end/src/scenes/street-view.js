@@ -177,6 +177,8 @@ export class StreetView {
     this.places[player] = { x: worker.x, y: worker.y };
     figure.setPosition(worker.x, worker.y).setDepth(STREET_DEPTHS.figure + worker.y / 1000);
     this.placeMark(round, worker, player);
+    // 玻璃碎了的时候，警告让出地方给打碎的原因
+    if (round.phase === 'smashed') this.marks[player].setVisible(false);
     // 警告标记与 partner-sign 靠得很近，警告显示的片刻里只有警告
     if (player === 1 && this.partnerSign !== null) {
       this.partnerSign.setPosition(worker.x, Math.max(worker.y - PARTNER_SIGN_DISTANCE.head, this.highestSignY)).setVisible(!this.marks[player].visible);
