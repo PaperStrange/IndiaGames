@@ -1,6 +1,6 @@
 # Play notes
 
-Kept by `game-master`. The card format and the evidence classes are in [`README.md`](README.md). This file holds what the owner gives the team as source and player: the looks the owner names, the owner's weekly play notes, and the rule tricks from the genres the owner knows well. The team turns each entry into cards in `art-direction.md` or `game-design.md` the same day.
+Kept by `game-master`. The card format and the evidence classes are in [`README.md`](README.md). This file holds what the owner gives the team as source and player: the looks the owner names, the owner's weekly play notes, the owner's logs of a play with other people, and the rule tricks from the genres the owner knows well. The team turns each entry into cards in `art-direction.md`, `game-design.md` or `market.md` the same day.
 
 ## The owner's role
 
