@@ -1,0 +1,31 @@
+
+1000 rounds, "Act" against "Act"
+N2, a new hole by second 15: 100.0% of rounds; holes in a round 8.6
+throws in a round 18.7; warm seconds: player 1 28.8, player 2 30.7
+won by player 1 44.6%, by player 2 51.4%, draws 4.0%
+E2, rounds turned by a press in the last ten seconds: 175 of 1000 (the leader changed in 180)
+first throw: player 1 51.7%, player 2 47.5%, both at once 0.8%, nobody 0.0%
+the first four throws by one player in 35.9% of rounds
+dashes of a player in a round 15.1: throw 55.0%, shorter run-up 23.3%, wall 10.6%, nobody 8.2%, same 2.8%
+out of breath 4.9 times a player and round; no clock runs: both inside 5.3 s, nobody inside 3.9 s
+
+1000 rounds, "Aside" against "Aside"
+N2, a new hole by second 15: 100.0% of rounds; holes in a round 8.7
+throws in a round 13.8; warm seconds: player 1 30.8, player 2 29.9
+won by player 1 48.8%, by player 2 45.7%, draws 5.5%
+E2, rounds turned by a press in the last ten seconds: 204 of 1000 (the leader changed in 209)
+first throw: player 1 50.6%, player 2 48.6%, both at once 0.8%, nobody 0.0%
+the first four throws by one player in 15.5% of rounds
+dashes of a player in a round 12.8: throw 53.5%, nobody 23.0%, wall 16.1%, shorter run-up 7.1%, same 0.3%
+out of breath 5.7 times a player and round; no clock runs: both inside 6.3 s, nobody inside 2.0 s
+
+1000 rounds each
+"Aside" against "Act": 69.9% to 27.9%; throws 10.9 to 5.6
+"Act" 0.15 s late against "Act": 32.7% to 64.7%; throws 8.3 to 9.8
+"Aside" 0.15 s late against "Act": 67.6% to 29.1%; throws 11.5 to 5.3
+"Act" 0.3 s late against "Act": 2.9% to 96.5%; throws 5.1 to 13.7
+"Aside" 0.3 s late against "Act": 50.4% to 46.7%; throws 8.9 to 6.8
+
+200 rounds of a player who stands where the round begins and presses, against "Act"
+presses in a round 450.0; gave something 4.8%: digs 17.1, hits 2.1, entries 2.4
+rounds in which no press gave something: 0; rounds won 0; warm seconds 0.0 against 65.4
