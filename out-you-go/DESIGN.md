@@ -181,7 +181,6 @@ Each picture is a table of letters, one letter for one stitch, as `LONG`, `ROUND
 | Ring that closes | `ring-close-1` to `ring-close-4` (new) | 96 × 96 | A quarter, half, three quarters, full ring in `dark` | One step every 0.0875 s |
 | Star | `star` (new) | 90 × 90 | Eight points in `red`, white heart | Shown for 0.5 s |
 | Puff, breath | `puff`, `breath` (new) | 72 × 54, 48 × 36 | White cloud with the blue edge | Shown for 0.4 s, moves up by two stitches |
-| Footprints | `print` (new) | 18 × 12 | Two blue stitches | One every 0.1 s of a missed full dash, at most 24 on the field, the oldest goes |
 
 **The room.** The walls are three stitches (18 px) of `dark`; the two doorways are gaps with a cut end. The floor is bare cloth inside the walls.
 
@@ -222,7 +221,7 @@ All four are half crosses, a single diagonal for each stitch. They read lighter 
 | Small dash | `push`, `miss` with `small` | `puff` at the feet, "Hold longer!" |
 | Dash into a wall | `missWall` (new) | `player-flat`, the wall piece next to it shows six white stitches for 0.2 s, "Use a hole!" |
 | Dash at a protected rival | `missSafe` (new) | `puff` on the rival's ring, "Snowed in!" |
-| Missed | `missNobody` (new) | Footprints along the dash, `player-tired`, "Missed!" |
+| Missed | `missNobody` (new) | `player-tired`, "Missed!" |
 | Out of breath | `breathless` | `face-cold` and `breath` |
 | Stand after a dash | State `standing` | `ring-close-1` to `-4` in 0.35 s; it is complete when the key works again |
 | Holding the key in the snow | `holdInSnow` | The legs stop, `key-up` and `key-down` change beside them |
@@ -243,7 +242,7 @@ Every step is for one agent, in at most 30 minutes. The minutes are estimates. E
 | 4. Torn wall and thread | 25 | `src/art.js`, `src/looks/torn-sampler.js`, `src/scenes/play-scene.js` | `hole`, `hole-two`, `threads-1` to `-3`, the long thread | After a throw one hole and one thread object exist, the end of the long thread lies within 30 px of the thrown body, and the thread is gone when the player is inside | Must |
 | 5. Labels, title, result | 30 | `src/art.js`, `src/scenes/title-scene.js`, `over-scene.js`, `pause-scene.js`, `play-scene.js` | `label`, the border, the room in half size | `npm run check:layout` , which also draws the long names in three languages: nothing overlaps, no text is below 28 px; `npm run check:look` | Must; the half-size room can go |
 | 6. Reasons, first part | 25 | `src/events.js`, `src/feel.js`, `src/scenes/play-scene.js`, `src/art.js`, `tests/events.test.mjs` | `stamp`, `clashSame`, `missSafe`, `missWall`; `ring`, `star`, `puff`, `ring-close-1` to `-4`, `player-flat` | `tests/events.test.mjs`: every event has a sound and a picture. A round with fixed states reads the right key for rows 1, 2, 4, 6 and 9 | Must for `ring`, `star` and `puff` |
-| 7. Reasons, second part | 25 | The same as step 6, and `src/person.js` | `missNobody`; `print`, `breath`, `key-up`, `key-down`, `fire-left`, `fire-right`, `fire-high` | The same for rows 7, 8, 10 and 11; never more than 24 prints | Can go, from the end: prints, bending fire, breath |
+| 7. Reasons, second part | 25 | The same as step 6, and `src/person.js` | `missNobody`; `breath`, `key-up`, `key-down`, `fire-left`, `fire-right`, `fire-high` | The same for rows 7, 8, 10 and 11 | Can go, from the end: bending fire, breath |
 | 8. The theme in the room | 15 | `src/looks/torn-sampler.js`, `src/art.js`, `src/scenes/play-scene.js`, `src/feel.js` | Coats, slippers, marks, `mug`, `mug-two` | The box of no part meets a doorway or the fire; each mug is back in its place 0.2 s after a throw | Only with a yes of the owner's side |
 
 Steps 1 to 6 come to 160 minutes, and all eight to 200. All of them change `src/art.js`, so they run one after the other.
@@ -313,11 +312,9 @@ An addition to the rules works on the throw or on the hole. Its entry says on wh
 - The first throw of a round in slow motion for 0.3 seconds, so that the room sees the case.
 
 **Could**
-- *Works on the hole:* each hole keeps the pose of its throw, with the colour of its maker. Funny to watch: people point at their own hole.
-- *Works on the throw:* after five throws a plank of the wall hangs loose and drops on the next one who passes, as a picture without effect on the rule. Funny to watch: a hat of wood.
-- Footprints in the snow; a coat of snow that melts at the fire; a second place with other doorways.
+Empty since hour 7:05. A session in the owner's place decided it: "Cut A, the extras: Cut it." No person answered.
 
-**Cut first, from the top:** the second place, the loose plank, the footprints, the slow motion, the snowman, the picture of its own for the small dash.
+**Cut first, from the top:** the slow motion, the snowman, the picture of its own for the small dash.
 
 ## Three ways to carry the theme without saying it
 
@@ -367,7 +364,7 @@ When two reasons are true at once, the higher row shows its sign.
 | 4 | The rival cannot be hit | In the snow: the dash passes over two kicking legs, "Still in the snow!". Protected: a white outline of snow on the rival for the 0.6 seconds, and the dash leaves a white puff on it, "Snowed in!" | none | none | 0.2% (snow) |
 | 5 | The run-up was too short (every small dash, hit or miss) | A pale face and a small puff of dust: "Hold longer!" | none | 93.2%, of which 2.6% push the rival | none |
 | 6 | A wall was in the way | The figure is flat against the wall for the rest of the dash, and the wall shakes: "Use a gap!" | 1.2% | 1.1% | 40.1% |
-| 7 | Missed: a full dash with nobody in reach | A long trail of footprints and a stumble: "Missed!" | 1.3% | none | 33.7% |
+| 7 | Missed: a full dash with nobody in reach | A stumble with the hands on the knees: "Missed!" | 1.3% | none | 33.7% |
 | 8 | Out of breath, 1.7 seconds after the press | The face turns from red to white with blue lips and a cloud of breath: "Out of breath!" | 1.6 a round, 9.5% of all run-ups | none | none |
 | 9 | Standing after a dash | The figure bends over, hands on its knees, with a ring that closes in 0.35 seconds; a key held then starts the run-up when the ring is closed | no press | 342 presses a round, 76% of all | 34.9 presses a round |
 | 10 | Holding the key in the snow | The legs stop kicking, and the drawn key goes up and down: "Press, press!" | does not occur | does not occur | does not occur |
