@@ -19,6 +19,9 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 | Gate 4: "Played. Worth it: yes", from an agent's round | 6:00 at the latest | 01:58 UTC, 1:58 | 02:16 UTC, 2:16 | 18 |
 | The look (Torn Sampler), the strength (look), the theme (picture), with the look direction | 8:00 at the latest | 02:18 UTC, 2:18 | 02:29 UTC, 2:29 | 11 |
 | First cold play and first review | 8:00 at the latest | 02:18 UTC, 2:18 | 02:32 UTC, 2:32 | 14 |
+| Standstill: the former lead had ended | none | 02:51 UTC, 2:51 | 05:03 UTC, 5:03 | 132 |
+| Wave 1, rows 1 to 6, with the full check | 8:00 to 20:00 | 05:05 UTC, 5:05 | 06:45 UTC, 6:45 | 100 |
+| Round of wave 1, the question on the rule, the two cuts | after each wave | 06:46 UTC, 6:46 | 07:05 UTC, 7:05 | 19 |
 
 ## The takeover
 
@@ -54,6 +57,7 @@ The session at 23:45 UTC on 28 December: 109,362 tokens used, a window of 400,00
 | Time | Last reading before it | Pause | First five things done after it | Where the lead had to ask or to guess | What it lost |
 |---|---|---|---|---|---|
 | 02:05 UTC, hour 2:05, in the row of gate 4 | 364,313 | Under 1 minute: the last command before it ended at 02:05:03, the first one after it ran at 02:05:58 | 1. One line on the pause in the chat, with the tree and the note read. 2. The brief read. 3. The kickoff routine read. 4. This file read, with the session record and the usage. 5. The note renewed and pushed at 02:06:24 | Nothing was asked. One place needed a look: whether the checkouts of the engineer and the art director were removed | The wording of the message rules and of the later steps of the routine, read again. The note still named an agent and a message that were gone, and the summary said so |
+| 07:13 UTC, hour 7:13, in wave 1, one minute after the launch of row 8. First summary of the new lead | 356,177 at 07:12 UTC, of a window of 400,000 | Under 2 minutes: row 8 was launched at 07:13, and the first command after the summary pushed at 07:13 | 1. The fields of the note written anew; the call was refused, because the file had not been read since the summary. 2. The clock and the usage rows pushed (`116eb1e7`). 3. The fields read and written again. 4. This file, the brief and the night routine read. 5. The note renewed and pushed, and one line on the pause | Nothing was asked and nothing was guessed | The reading state of every file, so that a file needs a new look before its next change. For three minutes the pushed note named row 7 as running |
 
 The field `after_boundary` was absent at 02:06 UTC, in the first turn after the summary, and held `7c9484e4-83cb-43aa-a908-731974a2bb10` at 02:16 UTC, with 163,468 tokens used.
 
@@ -95,6 +99,8 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 | 05:03, the takeover | 5:03 | 3%, resets at 09:40 | 47% | 37% | 0 in the first turn | |
 | 05:31, before rows 3 to 5 | 5:31 | 9% | 49% | 38% | 246,746 at 05:35, of a window of 400,000; no threshold in the answer | no such field |
 | 06:02, before row 6 | 6:02 | 13% | 50% | 39% | 283,742 | no such field |
+| 06:35, after row 6 | 6:35 | 19% | 52% | 40% | | |
+| 06:56, before row 8 | 6:56 | 20% | 52% | 40% | 356,177 at 07:12 | no such field |
 
 ## Night lists
 
