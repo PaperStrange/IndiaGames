@@ -164,6 +164,18 @@ The list ends at about hour 10:30 (10:30 UTC), which is before hour 14:30. A fur
 
 List 2 ends at about hour 11:15. After it the lead waits for the return at hour 16:00.
 
+List 3, written at 08:48 UTC, hour 8:48, from 09:00 UTC, hour 9:00. Items run one after another, with branches, checks and commits as in list 1.
+
+| Item | Agent | Writes | Step | Branch | Command that judges it | Tier | Clock limit, minutes | Result |
+|---|---|---|---|---|---|---|---|---|
+| 6 | `gameplay-engineer` | `docs/ggj-2027/practice-6-2026-12-29/reports/night-3-6.md` | Run the bot tables on the head, since `src/rules.js` and `src/tuning.js` changed in item 1, and set each number beside "Numbers of the build" and "Stepping aside, in the build" in `DESIGN.md`. No tuning: `DESIGN.md` names no tuning range. When the result is bad (a number differs, or N2 is under 92% or E2 under 120), the lead records the item as open with both numbers, for wave 2 | `checkpoint/out-you-go-night-6-2026-12-29` | `node tests/measure-rounds.mjs`: N2 at 92% or more and E2 at 120 or more for both bots, and the report names every number that differs | measure | 15 | |
+| 7 | `playtester` | `docs/ggj-2027/practice-6-2026-12-29/reports/night-3-7.md` | Second cold play of the export of item 3, `5f5a698a` (automated demo QA). The brief says that figures, walls and openings are what a person sees and may be read from the running game. The player reads no design, source, test, finding or earlier report. When the result is bad (no throw hits, or the report misses a part), the lead records the item as open and launches no third cold play in this rest; a suspected defect goes to item 8 | `checkpoint/out-you-go-night-7-2026-12-29` | The report holds three full rounds with a restart by key, at least one throw that hits, each defect with its steps, and the console errors | build | 35 | |
+| 8 | `gameplay-engineer` | the files of `out-you-go/src/` and `out-you-go/tests/` that the defect needs | Only when item 7 shows a defect that a test can reproduce: repair it. Otherwise "no item" and nothing is launched. When the result is bad, the same agent repairs once; after a second failure it restores its files by editing them, and the item is recorded as open | `checkpoint/out-you-go-night-8-2026-12-29` | The new test fails before the repair and passes after it; then `npm run check` | build | 30 | |
+
+List 3 ends at about hour 10:00 (10:00 UTC) without item 8, and at about hour 10:40 (10:40 UTC) with it. Both are before hour 14:30.
+
+Forecast of the week at hour 8:40 (08:40 UTC): `seven_day` reads 55%, so 15 points are left up to 70%. Night items 1 to 4 took 2 points with the lead's calls, 0.5 for each brief, which gives 30 briefs; the rate of hour 6:48, 0.71 for each brief, gives 21. List 3 with this card takes up to 4 briefs. The 9 briefs of the two packages stay protected, and wave 2, the second playtest, the freeze and the second rest, 8 briefs together, still fit at 21 (4 + 9 + 8 = 21). `five_hour` reads 30% at hour 8:40 and resets at hour 9:40 (09:40 UTC).
+
 Morning record:
 
 ## Cut proposals
