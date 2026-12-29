@@ -110,7 +110,7 @@ export const describeTally = ({ warmSeconds, throws }) => `${warmSeconds.toFixed
 //   players  按玩家编号排列，每一项是 src/rules.js 的玩家状态，再加上
 //     canAct           按下动作键能够开始蓄力；isActing 冲撞正在进行；actCount 冲撞发生过的次数
 //     learned          做到了的教学（LESSONS 里的 id）
-//     texture          玩家的图形；faceTint 脸的颜色
+//     texture          玩家的图形；faceTexture 与 faceTint 是脸的图形与颜色
 //     refusal          按下没有作用时的标记：{ shows, x, y, scale }
 //     clock            身上的时钟，没有显示时是 null；warmText HUD 里的那一行；isLeading HUD 写着他领先
 //     lesson           教学：{ text, left, right }，没有显示时 text 是 null
@@ -136,6 +136,7 @@ function describeRound() {
         actCount: player.dashes,
         learned: play.lessons.learnedBy(index),
         texture: body.texture.key,
+        faceTexture: face.texture.key,
         faceTint: face.tintTopLeft,
         refusal: { shows: mark.visible, x: mark.x, y: mark.y, scale: mark.scaleX },
         clock: clock.visible ? clock.text : null,

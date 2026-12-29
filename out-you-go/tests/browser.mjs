@@ -632,7 +632,8 @@ async function assertRunUp(page, key, playerIndex, texts) {
   const half = await readPlayer();
   const fullFrames = await recordEffects(page, stepper, FULL_RUN_UP_STEPS / 2 + 2, playerIndex);
   const full = await readPlayer();
-  assert.equal(new Set([before, half, full].map(({ faceTint }) => faceTint)).size, 3, 'the colour of the face follows the run-up');
+  // 玩家看到的是 texture 与 tint 合起来的样子
+  assert.equal(new Set([before, half, full].map(({ faceTexture, faceTint }) => `${faceTexture} ${faceTint}`)).size, 3, 'the face follows the run-up');
   assert.ok(wordsIn(fullFrames).has(texts.signFull), `a full run-up shows "${texts.signFull}"`);
   await page.keyboard.up(key);
   await stepper.step();
