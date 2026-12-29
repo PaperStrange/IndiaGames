@@ -52,7 +52,7 @@ test('no table is wider or higher than 16 stitches, and the rug has its own size
 test('both players have every figure state and every face', () => {
   const states = ['stand', 'walk', 'runUp', 'dash', 'dashDiagonal', 'fly', 'snow', 'snowKick', 'tired', 'flat'];
   for (const figure of FIGURES) assert.deepEqual(Object.keys(figure), states);
-  for (const faces of FACES) assert.deepEqual(Object.keys(faces), ['calm', 'warm', 'red', 'redder', 'cold']);
+  for (const faces of FACES) assert.deepEqual(Object.keys(faces), ['calm', 'warm', 'red', 'redder1', 'redder2', 'redder3', 'cold']);
   for (const centres of FACE_CENTRES) assert.deepEqual(Object.keys(centres), states.filter((state) => !['snow', 'snowKick', 'flat'].includes(state)));
   assert.equal(THREADS.length, 3);
 });

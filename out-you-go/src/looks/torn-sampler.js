@@ -163,23 +163,44 @@ export const FACE_CENTRES = FACE_STITCHES.map((poses, index) =>
   ),
 );
 
-// ---- 脸：heat 0 是 calm，0.1 到 0.9 是 warm，蓄满是 red，之后是 redder，喘不过气是 cold ----
+// ---- 脸：heat 0 是 calm，0.1 到 0.9 是 warm，蓄满是 red，按住越久两边的蒸汽越多 (redder1 到 redder3)，喘不过气是 cold ----
+
+// 每一团蒸汽是上下两针，数字是它在表格里开始的行，从下往上增加
+const PUFF_ROWS = [6, 3, 0];
+
+// 脸的四周各加一针宽的位置，两边各放 puffCount 团蒸汽
+function withSteam(face, puffCount) {
+  const blank = '.'.repeat(face[0].length);
+  const steamRows = PUFF_ROWS.slice(0, puffCount).flatMap((row) => [row, row + 1]);
+  return [blank, ...face, blank].map((line, row) => {
+    const steam = steamRows.includes(row) ? 'R' : '.';
+    return `${steam}${line}${steam}`;
+  });
+}
+
+const facesOf = ({ calm, warm, red, cold }) => ({
+  calm,
+  warm,
+  red,
+  redder1: withSteam(red, 1),
+  redder2: withSteam(red, 2),
+  redder3: withSteam(red, 3),
+  cold,
+});
 
 export const FACES = [
-  {
+  facesOf({
     calm: ['GGGGG', 'GWGWG', 'GGGGG', 'GWWWG', 'GGGGG'],
     warm: ['GGGGG', 'GWGWG', 'RRRRR', 'RRRRR', 'RRRRR'],
     red: ['.RRRRR.', 'RRRRRRR', 'RWWRWWR', 'RRRRRRR', 'RWWWWWR', 'RWRWRWR', '.RRRRR.'],
-    redder: ['R.RRRRR.R', '.RRRRRRR.', 'RRWWRWWRR', '.RRRRRRR.', 'RRRRRRRRR', '.RWWWWWR.', 'RRWRWRWRR', '.RRRRRRR.', '..RRRRR..'],
     cold: ['.WWWWW.', 'WWWWWWW', 'WKWWWKW', 'WWWWWWW', 'WWBBBWW', 'WWBWBWW', '.WWWWW.'],
-  },
-  {
+  }),
+  facesOf({
     calm: ['BBBBBBB', 'BWBBBWB', 'BBBBBBB', 'BBWWWBB', 'BBBBBBB'],
     warm: ['BBBBBBB', 'BWBBBWB', 'RRRRRRR', 'RRRRRRR', 'RRRRRRR'],
     red: ['.RRRRRRR.', 'RRRRRRRRR', 'RWWRRRWWR', 'RRRRRRRRR', 'RWWWWWWWR', 'RWRWRWRWR', '.RRRRRRR.'],
-    redder: ['R.RRRRRRR.R', '.RRRRRRRRR.', 'RRWWRRRWWRR', '.RRRRRRRRR.', 'RRRRRRRRRRR', '.RWWWWWWWR.', 'RRWRWRWRWRR', '.RRRRRRRRR.', '..RRRRRRR..'],
     cold: ['.WWWWWWW.', 'WWWWWWWWW', 'WKKWWWKKW', 'WWWWWWWWW', 'WWWBBBWWW', 'WWWBWBWWW', '.WWWWWWW.'],
-  },
+  }),
 ];
 
 // ---- 场地上的东西 ----
