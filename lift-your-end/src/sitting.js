@@ -1,5 +1,7 @@
-// 一次坐下来连续玩的几局，纯函数。sitting 在 scene 之间传递：
+// 一次坐下来连续玩的几局，纯函数。sitting 是：
 //   { roundNumber: 第几局，从 0 开始, streetWins, pairWins, learned: [玩家 1 做到的教学 id, 玩家 2 的] }
+// 与人一起玩、与电脑一起玩各有自己的 sitting。game.registry 的 'sittings' 是 { person, computer }，
+// 从结算画面回到标题画面之后它们仍然在那里，标题画面的 N 键让两个都从头开始。
 import { nextRandom } from './rules.js';
 import { ROUND_ORDER } from './tuning.js';
 
@@ -7,6 +9,8 @@ import { ROUND_ORDER } from './tuning.js';
 export const SITTING_ROUNDS = ROUND_ORDER;
 
 export const createSitting = () => ({ roundNumber: 0, streetWins: 0, pairWins: 0, learned: [[], []] });
+
+export const createSittings = () => ({ person: createSitting(), computer: createSitting() });
 
 // 全部街道玩过一遍之后，从第二条街重新开始
 export function roundNameAt(roundNumber, roundNames = SITTING_ROUNDS) {

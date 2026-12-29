@@ -136,11 +136,10 @@ export function addSecondVersionKeys(scene, x, y, turnedOn) {
 const VOLUME_KEYS = { Minus: -1, Equal: 1 };
 const VOLUME_TEXT_POSITION = { x: TUNING.view.width, y: cornerY + SIZES.touchTarget / 2 + 4 };
 
-// 这一行画在调用之前创建的对象上面，之后创建的对象下面：play scene 在背景之后、场地上的图形之前调用它，
-// 所以它从不遮住街上的人；其他 scene 最后调用它
-export function addVolumeKeys(scene) {
+// depth 是这一行的 depth：play scene 给出 HUD 的 depth，它在街上全部图形的上面。其他 scene 的对象都在 0，那里最后调用它
+export function addVolumeKeys(scene, depth = 0) {
   const { x, y } = VOLUME_TEXT_POSITION;
-  const text = addText(scene, x, y, '', SIZES.smallestText, 'other').setOrigin(1, 0).setVisible(false);
+  const text = addText(scene, x, y, '', SIZES.smallestText, 'other').setOrigin(1, 0).setDepth(depth).setVisible(false);
   for (const [code, steps] of Object.entries(VOLUME_KEYS)) {
     onCodePress(scene, code, ({ ctrlKey, metaKey }) => {
       // 与 Ctrl 或 Command 一起按下的时候，这两个键是浏览器自己的缩放

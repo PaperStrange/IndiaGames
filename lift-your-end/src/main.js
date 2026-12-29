@@ -10,6 +10,7 @@ import { PauseScene } from './scenes/pause-scene.js';
 import { PlayScene } from './scenes/play-scene.js';
 import { TitleScene } from './scenes/title-scene.js';
 import { startSessionLog } from './session-log.js';
+import { createSittings } from './sitting.js';
 import { startAudio } from './sounds.js';
 import { countSteps, FIRST_REST_MILLISECONDS, STEP_MILLISECONDS } from './steps.js';
 import { TUNING } from './tuning.js';
@@ -76,7 +77,9 @@ const game = new SteppedGame({
   },
   scene: [BootScene, TitleScene, PlayScene, PauseScene, OverScene],
 });
-game.registry.set('firstSeed', firstSeed);
+// 标题画面开始的下一局用这个 seed，结算画面每一次把它换成再下一局的 seed
+game.registry.set('nextSeed', firstSeed);
+game.registry.set('sittings', createSittings());
 trackHeldCodes();
 
 // 声音从浏览器算作用户手势的第一次输入开始，与这次输入在游戏里有没有动作无关。

@@ -5,6 +5,7 @@ import { addSparks, happen } from '../feel.js';
 import { t } from '../i18n.js';
 import { CONTROL_LABEL_KEYS } from '../keys.js';
 import { addLessons, WALK_LESSON_SECONDS } from '../lessons.js';
+import { createPartner } from '../partner.js';
 import { goalWords, roundLineWords, roundNameWords } from '../round-words.js';
 import { createRoundState, step } from '../rules.js';
 import { afterRound, roundNameAt } from '../sitting.js';
@@ -34,6 +35,7 @@ export class PlayScene extends Phaser.Scene {
 
   // data 来自标题画面或结算画面：
   //   mode, inputs   一局的 mode，以及每个玩家的输入方式，session log 用它们读懂记录
+  //   partner        'person' 或 'computer'，玩家 2 由谁担任，见 partner.js
   //   sitting        见 sitting.js，说明这是第几局
   //   seed           这一局的随机序列，同样的 seed 与同样的按键得到同样的一局
   //   secondVersion  打开的 SECOND_VERSION 的名称
@@ -47,8 +49,12 @@ export class PlayScene extends Phaser.Scene {
     this.walkedSeconds = [0, 0];
     this.introSecondsLeft = TUNING.intro.seconds;
 
-    this.street = new StreetView(this, this.state, { hasStreet: true, hudHeight: HUD_HEIGHT });
-    this.lessons = addLessons(this, CONTROL_LABEL_KEYS, data.sitting.learned, this.state.tuning.laneKinds, STREET_DEPTHS.lesson);
+    const isComputer = data.partner === 'computer';
+    this.decidePartner = isComputer ? createPartner({ roundName: this.roundName, seed: data.seed }) : null;
+
+    this.street = new StreetView(this, this.state, { hasStreet: true, hudHeight: HUD_HEIGHT, hasPartnerSign: isComputer });
+    // 电脑担任的玩家 2 没有教学
+    this.lessons = addLessons(this, isComputer ? CONTROL_LABEL_KEYS.slice(0, 1) : CONTROL_LABEL_KEYS, data.sitting.learned, this.state.tuning.laneKinds, STREET_DEPTHS.lesson);
     this.turnWatch = createTurnWatch();
     this.sparks = addSparks(this);
     this.createHud(width);
@@ -74,7 +80,7 @@ export class PlayScene extends Phaser.Scene {
     this.pauseControl = makeTouchTarget(addText(this, x, y, 'II', 36).setOrigin(0.5).setDepth(HUD_DEPTH));
     this.pauseControl.on('pointerup', () => this.pauseRound());
     this.muteControl = addMuteControl(this).setDepth(HUD_DEPTH);
-    addVolumeKeys(this);
+    addVolumeKeys(this, HUD_DEPTH);
     this.refreshHud();
   }
 
@@ -88,6 +94,7 @@ export class PlayScene extends Phaser.Scene {
 
     const before = this.state;
     const inputs = readInputs();
+    if (this.decidePartner !== null) inputs[1] = this.decidePartner(before);
     const { round, events } = step(before, inputs, STEP_SECONDS);
     this.state = round;
     this.tally = countStep(this.tally, before, round, inputs, events, STEP_SECONDS);
@@ -99,16 +106,17 @@ export class PlayScene extends Phaser.Scene {
   }
 
   noteWalking(inputs) {
-    inputs.forEach(({ x, y }, player) => {
-      if (x === 0 && y === 0) return;
+    for (const player of this.lessons.texts.keys()) {
+      const { x, y } = inputs[player];
+      if (x === 0 && y === 0) continue;
       this.walkedSeconds[player] += STEP_SECONDS;
       if (this.walkedSeconds[player] >= WALK_LESSON_SECONDS) this.lessons.learn(player, 'walk');
-    });
+    }
   }
 
   noteTurning(round) {
     this.turnWatch = watchTurn(this.turnWatch, round);
-    if (this.turnWatch.turned) for (const player of round.workers.keys()) this.lessons.learn(player, 'turn');
+    if (this.turnWatch.turned) for (const player of this.lessons.texts.keys()) this.lessons.learn(player, 'turn');
   }
 
   // event 是 rules.js 的 step 返回的一项
@@ -122,7 +130,7 @@ export class PlayScene extends Phaser.Scene {
         break;
       case 'passedUnder':
         happen(this, 'passedUnder', { ...event, places: [paneMiddle] });
-        for (const player of workers.keys()) this.lessons.learn(player, 'lift');
+        for (const player of this.lessons.texts.keys()) this.lessons.learn(player, 'lift');
         break;
       case 'creak':
         happen(this, 'creak', { ...event, mark: this.street.marks[event.player] });
@@ -160,10 +168,11 @@ export class PlayScene extends Phaser.Scene {
   // 结算画面与 session log 收到的数据。reason 是结算画面的标题在 locales.js 里的 key；sitting 已经算进这一局
   createResult() {
     const { won, delivered, panesNeeded, smashed, elapsedSeconds } = this.state;
-    const { mode, inputs, sitting, seed, secondVersion } = this.roundData;
+    const { mode, partner, inputs, sitting, seed, secondVersion } = this.roundData;
     return {
       reason: won ? 'beatStreet' : 'streetWins',
       mode,
+      partner,
       inputs,
       seed,
       secondVersion,
@@ -180,6 +189,6 @@ export class PlayScene extends Phaser.Scene {
 
   pauseRound() {
     this.scene.pause();
-    this.scene.launch('pause');
+    this.scene.launch('pause', { partner: this.roundData.partner });
   }
 }

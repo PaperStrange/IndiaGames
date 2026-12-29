@@ -53,7 +53,7 @@ export const EFFECTS = {
 
   // 文字向上移动一小段，整段都留在画面里、HUD 的下面。减少动态效果时它保持静止，到时间后消失
   words(scene, { role, milliseconds }, { words, wordsPlace }) {
-    const text = addText(scene, 0, 0, words, SIZES.eventText, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
+    const text = addText(scene, 0, 0, words, SIZES.eventText, role).setOrigin(0.5).setDepth(EFFECT_DEPTH + 1);
     const { width, height } = text.getBounds();
     const rightmostX = scene.cameras.main.width - width / 2;
     const x = Math.min(Math.max(wordsPlace.x, width / 2), rightmostX);

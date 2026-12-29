@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { addGameName, addGround, addText, fitWidth, SIZES } from '../art.js';
-import { addMuteControl, addSecondVersionKeys, addVolumeKeys, onKeyPress, onTap } from '../controls.js';
+import { addMuteControl, addSecondVersionKeys, addVolumeKeys, makeTouchTarget, onKeyPress, onTap } from '../controls.js';
 import { happen } from '../feel.js';
 import { t } from '../i18n.js';
 import { prefersReducedMotion } from '../motion.js';
@@ -25,6 +25,8 @@ export class OverScene extends Phaser.Scene {
     const { width, height } = TUNING.view;
     this.result = result;
     const { delivered, panesNeeded, sitting } = result;
+    this.registry.set('sittings', { ...this.registry.get('sittings'), [result.partner]: sitting });
+    this.registry.set('nextSeed', seedAfter(result.seed));
 
     addGround(this, 'over', result);
     const addLine = (heightFraction, content, size, role) => addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5);
@@ -34,9 +36,9 @@ export class OverScene extends Phaser.Scene {
       const x = width / 2 + (index - (panesNeeded - 1) / 2) * OUTLINE_SPACING;
       this.add.image(x, height * 0.355, index < delivered ? 'outline-full' : 'outline').setScale(OUTLINE_SCALE);
     }
-    addLine(0.465, t('resultPanes', { delivered, needed: panesNeeded }), 36);
-    addLine(0.555, t('sittingCount', { street: sitting.streetWins, pair: sitting.pairWins }), 32);
-    addLine(0.635, roundNameWords(result.roundName), SIZES.smallestText, 'quiet');
+    addLine(0.458, t('resultPanes', { delivered, needed: panesNeeded }), 36);
+    fitWidth(addLine(0.56, t('sittingCount', { street: sitting.streetWins, pair: sitting.pairWins }), 52, 'chosen'), 52, HEADLINE_WIDTH);
+    addLine(0.655, roundNameWords(result.roundName), SIZES.smallestText, 'quiet');
     this.readSecondVersion = addSecondVersionKeys(this, width / 2, height * 0.725, result.secondVersion);
 
     // 停留时间里，开始下一局的提示还没有出现，它的位置上是一排圆点
@@ -44,6 +46,7 @@ export class OverScene extends Phaser.Scene {
     this.waitDots = Array.from({ length: WAIT_DOT_COUNT }, (unused, index) =>
       this.add.image(width / 2 + (index - (WAIT_DOT_COUNT - 1) / 2) * WAIT_DOT_SPACING, this.againText.y, 'wait-dot'),
     );
+    this.titleText = makeTouchTarget(addText(this, 24, height - 24, t('toTitle'), SIZES.smallestText, 'other').setOrigin(0, 1)).setVisible(false);
     this.reducedMotion = prefersReducedMotion();
 
     this.muteControl = addMuteControl(this);
@@ -68,15 +71,24 @@ export class OverScene extends Phaser.Scene {
       this.tweens.add({ targets: this.againText, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
     }
 
-    let starting = false;
-    const nextRound = () => {
-      if (starting) return;
-      starting = true;
-      const { mode, inputs, sitting, seed } = this.result;
-      happen(this, 'start', { data: { mode, inputs, sitting, seed: seedAfter(seed), secondVersion: this.readSecondVersion() } });
+    this.titleText.setVisible(true);
+
+    let leaving = false;
+    const leave = (eventName, readData) => {
+      if (leaving) return;
+      leaving = true;
+      happen(this, eventName, { data: readData() });
     };
+    const nextRound = () =>
+      leave('start', () => {
+        const { mode, partner, inputs, sitting, seed } = this.result;
+        return { mode, partner, inputs, sitting, seed: seedAfter(seed), secondVersion: this.readSecondVersion() };
+      });
+    const backToTitle = () => leave('backToTitle', () => ({ partner: this.result.partner, secondVersion: this.readSecondVersion() }));
     onKeyPress(this, 'SPACE', nextRound);
     onKeyPress(this, 'ENTER', nextRound);
     onTap(this, nextRound);
+    onKeyPress(this, 'T', backToTitle);
+    this.titleText.on('pointerup', backToTitle);
   }
 }

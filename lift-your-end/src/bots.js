@@ -15,6 +15,11 @@ export const PEOPLE = {
 
 const LIFT_LEAD_SECONDS = 0.7;
 const FOLLOW_LEAD_SECONDS = 0.9;
+// 搭档的速度至少是全速的这么多，才算他自己往前走：alone 是自己站着的时候，together 是自己也在走的时候。
+// 被玻璃拖着的人是全速的一半
+const LEAD_SHARE = { alone: 0.25, together: 0.62 };
+const LEAD_MEMORY_SECONDS = 0.2;
+const FOLLOWER_MARGIN_SECONDS = -0.05;
 const KEY_DEAD_ZONE = 8;
 const ALIGNED_DISTANCE = 45;
 
@@ -73,9 +78,10 @@ const STYLE_PLANS = {
 };
 
 // lifts：'timed' 看车举起，'always' 一直按住，'never' 从不举起
-export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', speedShare = 1, leadsAlone = false }) {
+// followsPartner：由搭档带头，见 keysFor
+export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', speedShare = 1, leadsAlone = false, followsPartner = false }) {
   const dice = createDice(seed);
-  const memory = { goal: null, restX: 0, partnerRestX: 0, paneCount: -1, otherSeconds: 0, vehicleLead: new Map(), gapError: 0, gapErrorSeconds: 0, together: false };
+  const memory = { seenPartnerX: undefined, leadSeconds: 0, restSeconds: 0, goal: null, restX: 0, partnerRestX: 0, paneCount: -1, otherSeconds: 0, vehicleLead: new Map(), gapError: 0, gapErrorSeconds: 0, together: false };
 
   function styleFor(kind) {
     const style = STYLE_PLANS[plan](kind);
@@ -157,7 +163,8 @@ export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', s
     const lastZone = lanes.length;
     const partnerMoves = other.inLane || partner.x - memory.partnerRestX > 14;
     // 先走的人要多留一点时间：搭档看见之前，玻璃只有一半的速度
-    const margin = partnerMoves ? 0.05 : person.marginSeconds;
+    // 跟着走的人相信带头的人为自己那条车道做的判断，只看自己面前的这一条，并且只在一定来不及的时候留下
+    const margin = followsPartner ? FOLLOWER_MARGIN_SECONDS : partnerMoves ? 0.05 : person.marginSeconds;
     const upright = { top: seen.tuning.field.top + 60, bottom: seen.tuning.field.top + 60 + seen.tuning.pane.length };
     const sideY = player === 0 ? upright.top : upright.bottom;
     const cross = (zone, y) => ({ x: stationX(view, zone), y, zone });
@@ -212,7 +219,7 @@ export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', s
       if (mine.zone === lastZone) return other.inLane ? { x: me.x + 60, y: me.y } : hold;
       const lane = lanes[mine.zone];
       if (styleFor(lane.kind) === 'side') return hold;
-      const partnerClear = other.inLane || isClear(view, seen, lanes[partnerZone], partner.x, partner.y, partner.y, margin);
+      const partnerClear = followsPartner || other.inLane || isClear(view, seen, lanes[partnerZone], partner.x, partner.y, partner.y, margin);
       return partnerClear && canEnter(lane) ? cross(mine.zone + 1, partner.y) : hold;
     }
     // 我在后面。搭档正走在我面前的车道里：跟到路边，不让他独自拖着玻璃
@@ -225,12 +232,56 @@ export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', s
     if (partnerZone > mine.zone + 1 || other.inLane) return cross(mine.zone + 1, me.y);
     const next = lanes[mine.zone + 1];
     if (styleFor(next.kind) === 'side') return cross(mine.zone + 1, me.y < partner.y ? upright.top : upright.bottom);
-    return isClear(view, seen, next, partner.x, partner.y, partner.y, margin) ? cross(mine.zone + 1, me.y) : hold;
+    return followsPartner || isClear(view, seen, next, partner.x, partner.y, partner.y, margin) ? cross(mine.zone + 1, me.y) : hold;
+  }
+
+  // 搭档此刻有没有自己往前走：看他在画面上的速度。玻璃会拖着他走，所以自己当时也在走的时候，要求的速度更高
+  const ownMoves = [];
+  function watchLead(seen, partner) {
+    const { walkSpeed, liftedWalkFactor } = seen.tuning.worker;
+    const fullSpeed = (walkSpeed * seen.workers.reduce((sum, { lifting }) => sum + (lifting ? liftedWalkFactor : 1), 0)) / seen.workers.length;
+    const hadMoved = ownMoves.length > 0 && ownMoves[0] > 0;
+    const isLeading = (partner.x - memory.seenPartnerX) / STEP_SECONDS > fullSpeed * (hadMoved ? LEAD_SHARE.together : LEAD_SHARE.alone);
+    memory.seenPartnerX = partner.x;
+    memory.leadSeconds = isLeading ? LEAD_MEMORY_SECONDS : memory.leadSeconds - STEP_SECONDS;
+  }
+
+  function noteOwnMove(forward) {
+    ownMoves.push(forward);
+    if (ownMoves.length > Math.round(person.reactionSeconds / STEP_SECONDS)) ownMoves.shift();
+  }
+
+  // 车刚刚开过，自己放下了：搭档在画面上还举着，是因为画面晚了一个反应时间，这段时间里不跟着举
+  function followsLift(seen, ownLift) {
+    memory.restSeconds = ownLift ? person.reactionSeconds + 0.05 : memory.restSeconds - STEP_SECONDS;
+    return ownLift || (memory.restSeconds <= 0 && seen.workers[1 - player].lifting);
+  }
+
+  // 朝 goal 走的按键。followsPartner 的人只有在搭档往前走的时候才开进下一条车道，并且跟着搭档举起
+  function keysFor(view, seen, now, me, partner, goal) {
+    const move = keysToward(me, goal);
+    const lift = wantsLift(view, seen, me, partner);
+    if (!followsPartner) return { x: move.x * now.direction, y: move.y, lift };
+    const { zone, inLane } = zoneOf(me.x, view.lanes);
+    // 搭档已经走完全部车道，或者站在前面等着并排走下一条车道：这时由我走到他旁边去
+    const other = zoneOf(partner.x, view.lanes);
+    const isExpected = other.zone === view.lanes.length || (!other.inLane && other.zone > zone && styleFor(view.lanes[other.zone].kind) === 'side');
+    // 出发的路边上，连走近第一条车道也等他带头；第一条车道要并排走的时候，自己先走到他旁边
+    const leavesPlace = goal.zone > zone || (zone === 0 && styleFor(view.lanes[0].kind) === 'file');
+    const isWaiting = !inLane && !isExpected && leavesPlace && memory.leadSeconds <= 0;
+    const forward = isWaiting ? Math.min(0, move.x) : move.x;
+    noteOwnMove(forward);
+    return { x: forward * now.direction, y: move.y, lift: followsLift(seen, lift) };
   }
 
   return function decide(seen, now) {
     startPane(now);
-    if (now.phase !== 'carry' || seen.phase !== 'carry' || seen.direction !== now.direction) return NO_INPUT;
+    if (now.phase !== 'carry' || seen.phase !== 'carry' || seen.direction !== now.direction) {
+      memory.seenPartnerX = undefined;
+      memory.leadSeconds = 0;
+      ownMoves.length = 0;
+      return NO_INPUT;
+    }
     memory.otherSeconds -= STEP_SECONDS;
     memory.gapErrorSeconds -= STEP_SECONDS;
     if (memory.gapErrorSeconds <= 0) {
@@ -240,6 +291,7 @@ export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', s
     const view = lookAhead(seen, person);
     const me = lookAhead(now, person).position(player);
     const partner = view.position(1 - player);
+    if (followsPartner) watchLead(seen, partner);
 
     if (memory.goal !== null && me.x >= memory.goal.x - KEY_DEAD_ZONE) memory.goal = null;
     if (memory.goal !== null && memory.goal.zone > 0) {
@@ -254,12 +306,10 @@ export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', s
       const goal = chooseGoal(view, seen, me, partner);
       if (goal.zone !== undefined) memory.goal = goal;
       memory.lastPartnerX = partner.x;
-      const move = keysToward(me, goal);
-      return { x: move.x * now.direction, y: move.y, lift: wantsLift(view, seen, me, partner) };
+      return keysFor(view, seen, now, me, partner, goal);
     }
     memory.lastPartnerX = partner.x;
-    const move = keysToward(me, memory.goal);
-    return { x: move.x * now.direction, y: move.y, lift: wantsLift(view, seen, me, partner) };
+    return keysFor(view, seen, now, me, partner, memory.goal);
   };
 }
 
