@@ -1,0 +1,51 @@
+Checks on hand-built positions: passed
+
+1000 rounds, "Act" against "Act", seeds 20000 to 20999
+D1 counted throws 17876; rounds without one 0; still flying at the end of a round 143
+D1 thrown one stood outside before the hit | all rounds 32.4% (5792) | median of a round 33.3% | highest of a round 72.2%
+D1 throw led to a new hole | all rounds 41.3% (7378) | median of a round 43.8% | highest of a round 100.0%
+D1 throw moved the thrown one from inside to outside | all rounds 67.5% (12071) | median of a round 66.7% | highest of a round 100.0%
+D2 share of the seconds of a round | all rounds 0.5% | median of a round 0.0% | highest of a round 29.0%
+D2 times it begins | all rounds 773 (0.77 a round) | median of a round 0 | highest of a round 21
+D2 longest stretch | all rounds 1.033 s | median of a round 0.000 s | highest of a round 1.033 s
+D2 rounds in which it happens 28.6%
+
+1000 rounds, "Aside" against "Aside", seeds 20000 to 20999
+D1 counted throws 13697; rounds without one 0; still flying at the end of a round 111
+D1 thrown one stood outside before the hit | all rounds 18.0% (2471) | median of a round 15.4% | highest of a round 87.5%
+D1 throw led to a new hole | all rounds 63.3% (8670) | median of a round 64.3% | highest of a round 100.0%
+D1 throw moved the thrown one from inside to outside | all rounds 81.9% (11213) | median of a round 84.6% | highest of a round 100.0%
+D2 share of the seconds of a round | all rounds 0.8% | median of a round 0.3% | highest of a round 27.8%
+D2 times it begins | all rounds 2505 (2.50 a round) | median of a round 2 | highest of a round 23
+D2 longest stretch | all rounds 0.983 s | median of a round 0.100 s | highest of a round 0.983 s
+D2 rounds in which it happens 68.5%
+
+1000 rounds, pressing player (stops 0.3 s after getting up) against "Act", seat changes each round
+D3 stays in the snow 9590; got up 9438; round ended in the snow 152
+D3 presses after being free, a stay | mean 2.13 | median 2 | highest 3
+D3 presses after being free | all rounds 20058 | median of a round 20 | highest of a round 66
+D3 press gave nothing: refused | all rounds 76.4% (15328) | median of a round 15 | highest of a round 49
+D3 press gave nothing: run-up ended without a dash | all rounds 0.0% (0) | median of a round 0 | highest of a round 0
+D3 press gave throw or push while still holding, no dash | all rounds 0.0% (0) | median of a round 0 | highest of a round 0
+D3 press gave short dash | all rounds 23.6% (4730) | median of a round 5 | highest of a round 17
+D3 press gave full dash | all rounds 0.0% (0) | median of a round 0 | highest of a round 0
+D3 result of a press: miss: small | all rounds 23.5% (4723) | median of a round 5 | highest of a round 17
+D3 dashes from these presses with no result when the round or the dash ended: 7
+D3 dashes from a press made in the snow and still held on getting up (outside the presses above): 4703, 0.50 a stay
+D3 such a dash: short dash, miss: small 99.7% (4691)
+D3 such a dash: short dash, no result 0.3% (12)
+
+1000 rounds, pressing player (stops 0.15 s after getting up) against "Act", seat changes each round
+D3 stays in the snow 9590; got up 9438; round ended in the snow 152
+D3 presses after being free, a stay | mean 1.00 | median 1 | highest 1
+D3 presses after being free | all rounds 9421 | median of a round 10 | highest of a round 28
+D3 press gave nothing: refused | all rounds 49.8% (4691) | median of a round 5 | highest of a round 13
+D3 press gave nothing: run-up ended without a dash | all rounds 0.0% (0) | median of a round 0 | highest of a round 0
+D3 press gave throw or push while still holding, no dash | all rounds 0.0% (0) | median of a round 0 | highest of a round 0
+D3 press gave short dash | all rounds 50.2% (4730) | median of a round 5 | highest of a round 17
+D3 press gave full dash | all rounds 0.0% (0) | median of a round 0 | highest of a round 0
+D3 result of a press: miss: small | all rounds 50.1% (4723) | median of a round 5 | highest of a round 17
+D3 dashes from these presses with no result when the round or the dash ended: 7
+D3 dashes from a press made in the snow and still held on getting up (outside the presses above): 4703, 0.50 a stay
+D3 such a dash: short dash, miss: small 99.7% (4691)
+D3 such a dash: short dash, no result 0.3% (12)
