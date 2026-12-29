@@ -5,7 +5,8 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. Hour 48:00 is 00:00 UTC on 31 Decemb
 | Who | Session |
 |---|---|
 | Night watcher (this session) | `session_01AqxdFeuBWEKpcZ9MBMc2pT` |
-| Lead under watch | `session_01AqxdFgeAR9UyB3YqKaZ6x8` |
+| Lead under watch, since 05:03 UTC on 29 December, hour 5:03 | `session_01AqxdFgcJ442hx5hJr3h91f`, https://claude.ai/code/session_01AqxdFgcJ442hx5hJr3h91f |
+| Former lead, up to hour 5:03, archived | `session_01AqxdFgeAR9UyB3YqKaZ6x8` |
 | Owner's side | `session_01AqxdFgdTGEsYqqzsjYUNZZ` |
 | Project lead | `session_01AqxdFhAkSAYYgUK22aG5dg` |
 
@@ -21,3 +22,18 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. Hour 48:00 is 00:00 UTC on 31 Decemb
 | 02:01 UTC on 29 December, hour 2:01 | `checkpoint/practice-run-out-you-go-2026-12-29`, note `out-you-go/CHECKPOINT.md` at `2f7fae1`, 01:59 UTC | `2f7fae1`, 01:59 UTC on 29 December, `checkpoint/practice-run-out-you-go-2026-12-29` | `SESSION_STATUS_RUNNING`, `SESSION_STATUS_BUCKET_WORKING`, 01:59 UTC on 29 December | 646350 | Next sign by 02:21 UTC on 29 December, hour 2:21. | 5-hour 0.53, reset 04:40 UTC on 29 December; week 0.38 (`seven_day`) and 0.27 (`usageScopes`), reset 09:00 UTC on 2 January | moved | Row written. No message sent. |
 | 03:01 UTC on 29 December, hour 3:01 | `checkpoint/practice-run-out-you-go-2026-12-29`, note `out-you-go/CHECKPOINT.md` at `6b60c54`, 02:51 UTC | `aab312c`, 02:51 UTC on 29 December, `checkpoint/practice-run-out-you-go-2026-12-29` | `SESSION_STATUS_RUNNING`, `SESSION_STATUS_BUCKET_WORKING`, 02:51 UTC on 29 December | 1048326 | Next sign by 03:41 UTC on 29 December, hour 3:41. | 5-hour 0.66, reset 04:40 UTC on 29 December; week 0.41 (`seven_day`) and 0.30 (`usageScopes`), reset 09:00 UTC on 2 January | moved | Row written. No message sent. |
 | 04:01 UTC on 29 December, hour 4:01 | `checkpoint/practice-run-out-you-go-2026-12-29`, note `out-you-go/CHECKPOINT.md` at `6b60c54`, 02:51 UTC | `aab312c`, 02:51 UTC on 29 December, `checkpoint/practice-run-out-you-go-2026-12-29` (the same as in the last row) | `SESSION_STATUS_ARCHIVED`, `SESSION_STATUS_BUCKET_COMPLETED`, 02:51 UTC on 29 December | 1053458 | Next sign by 03:41 UTC on 29 December, hour 3:41. | 5-hour 0.78, reset 04:40 UTC on 29 December; week 0.44 (`seven_day`) and 0.33 (`usageScopes`), reset 09:00 UTC on 2 January | moved, by `output_tokens` alone: 5132 more than in the last row | Row written. No message sent. The session of the lead is archived and no commit has come since 02:51 UTC. Reading 4 stands ahead of reading 7 and holds for an archived session as well, so this wake counts as no silent reading. |
+| 05:01 UTC on 29 December, hour 5:01 | `checkpoint/practice-run-out-you-go-2026-12-29`, note `out-you-go/CHECKPOINT.md` at `6b60c54`, 02:51 UTC | `aab312c`, 02:51 UTC on 29 December, `checkpoint/practice-run-out-you-go-2026-12-29` | former lead: `SESSION_STATUS_ARCHIVED`, `SESSION_STATUS_BUCKET_COMPLETED`, 02:51 UTC on 29 December | former lead: 1053458 | Next sign by 03:41 UTC on 29 December, hour 3:41. | 5-hour 0.03, reset 09:40 UTC on 29 December; week 0.47 (`seven_day`) and 0.37 (`usageScopes`), reset 09:00 UTC on 2 January | silent, the first silent reading; takeover ordered by the project lead at hour 4:58 | Takeover. Its minutes stand in the section "The takeover of hour 5:03". |
+
+## The takeover of hour 5:03
+
+The project lead ordered it at 04:58 UTC on 29 December, hour 4:58, ahead of a second silent reading. The order reached this session at 05:01 UTC, hour 5:01.
+
+| Minute (UTC, hour of the run) | Step |
+|---|---|
+| 05:01, hour 5:01 | The order was read. The state of the former lead was read again: archived, no commit since 02:51 UTC. |
+| 05:01, hour 5:01 | `interrupt_session` on the former lead: refused, "Cannot send events to inactive session". |
+| 05:01, hour 5:01 | `list_triggers` with `enabled` true: no scheduled task carries the id of the former lead. None was turned off. |
+| 05:01, hour 5:01 | First line to the project lead: delivered. |
+| 05:02, hour 5:02 | `create_session`: `session_01AqxdFgcJ442hx5hJr3h91f`, https://claude.ai/code/session_01AqxdFgcJ442hx5hJr3h91f, created at 05:02:58 UTC from the run's branch, on the model of this session and with the default effort of the tool. |
+
+The last message of the owner's side, from its `RECORD.md`: "How is it going?", tried at 04:30 UTC, hour 4:30; the sending failed, because the chat of the former lead was archived. "Are you there?", tried at 04:05 UTC, hour 4:05, failed in the same way. The last message that reached the former lead: "No answer from me: go on by your own rule.", 02:28 UTC, hour 2:28.
