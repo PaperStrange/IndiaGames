@@ -1,4 +1,4 @@
-# Checkpoint — 28 December 2026, 21:01 UTC
+# Checkpoint — 29 December 2026, 17:00 UTC
 
 Written by the routine-queue session, a standing sub-session of the project's lead session. The session in charge was opened on 28 December 2026 from `main` and from this file; it follows the session of 20 December, which is archived. The owner speaks through the lead (`send_message` to `@parent`), and the 5-hour window is shared by all sessions of the owner.
 
@@ -21,13 +21,19 @@ Set 1 is finished: pull request #119 is on `main` as `0d98781` and was read back
    - Finished: pull request #124 is on `main` as `f67e5df` and was read back on 28 December at 19:28 UTC, 4 of 4 files.
    - It holds G-39 to G-42 with lines in G-21, G-23, G-24 and G-36, the owner's remark as G-43, the first study of the indie watch (PEAK) as G-44 and G-45, and the lines in `/jam-kickoff`, `.claude/agents/writer-localizer.md` and rule 3 of the playbook.
    - Its three lines for `docs/ggj-2027/sheets/pitch-table-questions.md` are on `main` since pull request #126 of the rehearsal desk: "The press of a newcomer", row E1 and "A rule with more than one price".
-3. **31 December, 10:12 UTC** (a reminder of this session): the card from the nine sentences, once the lead has sent the owner's words. The titles and states of the nine stand in `WORDS.md` in `docs/ggj-2027/practice-2026-12-26/` on `checkpoint/pitch-drill-2-2026-12-26`. The plan records whether a sentence that was out was remembered.
-4. **1 January**: nothing runs.
-5. **3 January**: pull request #97 (rule 10 of the playbook) is merged by the lead directly after the stage build (#105) and #95, once "Credits" and step 3 of `src/assets/README.md` name the maker's licence. This session then reads one file back.
-6. **The indie watch**, from the owner's remark of 28 December, until 22 January: two studies a week, on Tuesday and Friday, each of one recent indie or jam game that players praised. The keeper changes in turn: game design, look, market. At most five cards, each tied to a change in the pitch step, the look files or the gates. The first study (PEAK) is done. The next ones follow a reminder of this session at 11:23 UTC: 5 January `art-director`, 8 January `market-scout`, 12 January `game-master`, 15 January `art-director`, 19 January `market-scout`. After the last one the reminder is deleted.
-7. **After the rehearsals**: the pair's words as cards by 6 January, the visitors' words as cards two days after the visitors' part of rehearsal 3 (10 or 17 January), the lessons into the routines from 18 to 20 January. Nothing changes after 22 January.
-8. **By 17 January**, when the owner decides that the jam picks by playing: the wording for `/jam-kickoff`, the playbook and row Q20 stands in `PICK-BY-PLAYING.md`, "Proposed wording", at `77987f4` on `checkpoint/pick-by-playing-2026-12-26`.
-9. **At the next run of the day**: the lead of the day writes down which cards changed the `DESIGN.md`, and card G-37 (the reading of the theme) is tried with a designer who writes the cards. Its first trial stands in `routine-queue-tools/trials/theme-cards.md` at `a3d320a`.
+3. **The play log of 28 December**, the lead's order of 29 December, 16:52 UTC, branch `research/first-play-with-friends-2026-12-29`, checkout `.scratch/play-log`, scope files, description and verdicts in `.scratch/pr-play-log/`.
+   - It holds the owner's words on a play with friends ("Play logs" in `play-notes.md`), the cards G-46 to G-48 and M-9, and in the plan and `CLAUDE.md`: the count board in Q15 (4 to 8 January), the video call for one friend from afar in Q16, and the condition for new feature packages as met.
+   - It becomes a draft pull request once its review reads "ready". The lead merges it on 31 December from 00:00 UTC on; then the changed files are read back.
+   - The name of the game is open: the lead has asked the owner and passes it on. It then takes the place of "A game for two from the play shelf, not yet named" in the table "Play logs", and the words on an unnamed game in the cards and in `CLAUDE.md` follow.
+   - The files of 2 January stay as they are. After that day, for package Q19: the changes that G-46, G-47 and M-9 name for `/jam-kickoff` and `sheets/submission.md`.
+   - 4 to 8 January: the starter workshop builds the count board. 5 January: the rehearsal desk writes the video call into its sheets.
+4. **31 December, 10:12 UTC** (a reminder of this session): the card from the nine sentences, once the lead has sent the owner's words. The titles and states of the nine stand in `WORDS.md` in `docs/ggj-2027/practice-2026-12-26/` on `checkpoint/pitch-drill-2-2026-12-26`. The plan records whether a sentence that was out was remembered.
+5. **1 January**: nothing runs.
+6. **3 January**: pull request #97 (rule 10 of the playbook) is merged by the lead directly after the stage build (#105) and #95, once "Credits" and step 3 of `src/assets/README.md` name the maker's licence. This session then reads one file back.
+7. **The indie watch**, from the owner's remark of 28 December, until 22 January: two studies a week, on Tuesday and Friday, each of one recent indie or jam game that players praised. The keeper changes in turn: game design, look, market. At most five cards, each tied to a change in the pitch step, the look files or the gates. The first study (PEAK) is done. The next ones follow a reminder of this session at 11:23 UTC: 5 January `art-director`, 8 January `market-scout`, 12 January `game-master`, 15 January `art-director`, 19 January `market-scout`. After the last one the reminder is deleted.
+8. **After the rehearsals**: the pair's words as cards by 6 January, the visitors' words as cards two days after the visitors' part of rehearsal 3 (10 or 17 January), the lessons into the routines from 18 to 20 January. Nothing changes after 22 January.
+9. **By 17 January**, when the owner decides that the jam picks by playing: the wording for `/jam-kickoff`, the playbook and row Q20 stands in `PICK-BY-PLAYING.md`, "Proposed wording", at `77987f4` on `checkpoint/pick-by-playing-2026-12-26`.
+10. **At the next run of the day**: the lead of the day writes down which cards changed the `DESIGN.md`, and card G-37 (the reading of the theme) is tried with a designer who writes the cards. Its first trial stands in `routine-queue-tools/trials/theme-cards.md` at `a3d320a`.
 
 After each merge of a pull request of this session the changed files are read back from the Pages address with the script `routine-queue-tools/readback-wait.sh <merge commit> <main before it>` of branch `checkpoint/routine-queue-tools-2026-12-26` (`a3d320a`): `git worktree add --detach .scratch/tools a3d320a`, `git fetch origin main`, then run it from the root of the main checkout.
 
@@ -45,6 +51,7 @@ Rules of the lead for this session, in force since 28 December, 18:58 UTC: no ag
 |---|---|---|
 | `main` | `9473968` | Holds every pull request up to #128 except the open ones: #95, #97 and #105. #117 merged as `79aa0ff`, #118 as `9544599` on 27 December, both read back by the lead. |
 | `with-interest` | the commit that holds this file | The borrow rule, the tuning in force, the feel pass, and records that agree with `src/tuning.js`. |
+| `research/first-play-with-friends-2026-12-29` | moves with the review | The play log of 28 December, its cards and the plan's lines. A draft pull request follows the review. |
 | `plan/hours-of-the-run-2026-12-28` | `2e8a966` | Pull request #125, merged on 28 December as `3d6b060`. |
 | `plan/session-system-2026-12-28` | `b9e027d` | Set 2, sessions and plan. Pull request #128, merged on 28 December as `9473968`. |
 | `research/play-lessons-2026-12-28` | `420e50a` | Set 2, lessons from play. Pull request #124, merged on 28 December as `f67e5df`. |
@@ -89,7 +96,10 @@ The starter of rehearsal 2 is `79aa0ff` (pull request #117).
 - 28 December 2026, usage: "Now then the subscription plan has been updated, move on ahead".
 - 28 December 2026, Practice 6 and the study of indie makers: "Go ahead with the run, show me the play shelf when ready: swarm it, crush it and then win it. Never overestimate the creation from indie game designers and watch out, learn from those frequently". The lead reads the last sentence as "never underestimate"; the owner knows this reading.
 
-The words of 28 December reached this session through the lead's records.
+- 29 December 2026, on a play with friends the evening before: the complete words stand in `docs/knowledge/play-notes.md`, "Play logs", on `research/first-play-with-friends-2026-12-29`.
+- 29 December 2026: yes to one friend from afar who watches both demos of rehearsal 3 through a video call.
+
+The words of 28 and 29 December reached this session through the lead's records and messages.
 
 Everything the owner paused stays paused: the legacy candidate URL repair, the Briar & Barter preview server, inviting an additional code owner.
 
