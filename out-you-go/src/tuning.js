@@ -39,7 +39,8 @@ export const TUNING = {
   push: { speed: 450, seconds: 0.2 },
   throw: { speed: 900, seconds: 0.5 },
   // 落在雪里的时间，每按一次动作键缩短 digSeconds；站起来之后的 safeSeconds 里不会被撞到。
-  // 露在雪外面的两条腿每 kickSeconds 踢一次。动作键在雪里一直按着 holdHintSeconds，画面说明要一下一下地按
-  snow: { seconds: 1.2, digSeconds: 0.08, safeSeconds: 0.6, kickSeconds: 0.2, holdHintSeconds: 0.3 },
+  // 露在雪外面的两条腿每 kickSeconds 踢一次。动作键在雪里一直按着 holdHintSeconds，画面说明要一下一下地按。
+  // 在雪里或者站起来之后的 noHopSeconds 里开始的一次按下，没有蓄满就松开时没有冲撞。noHopSeconds 可以在 0.15 到 0.5 之间调整
+  snow: { seconds: 1.2, digSeconds: 0.08, safeSeconds: 0.6, noHopSeconds: 0.3, kickSeconds: 0.2, holdHintSeconds: 0.3 },
   input: { tapMilliseconds: 250, tapTravel: 24, steerDeadZone: 24, stickDeadZone: 0.25, resultHoldSeconds: 2 },
 };

@@ -50,6 +50,10 @@ function createPlayerState({ x, y, facing }) {
     // 从按下动作键算起的蓄力时间，0 表示没有蓄力
     runUpSeconds: 0,
     safeSecondsLeft: 0,
+    // 从雪里站起来之后，按下还会算作挖雪的剩余时间，以及最近一次按下是否在雪里或者在这段时间里开始：
+    // 这样的一次按下没有蓄满就松开时，没有冲撞
+    noHopSecondsLeft: 0,
+    pressGivesNoHop: false,
     // 这一次在雪里待了多久，以及其中动作键一直按着的时间
     snowSeconds: 0,
     heldInSnowSeconds: 0,
@@ -64,7 +68,8 @@ function createPlayerState({ x, y, facing }) {
     warmSeconds: 0,
     dashes: 0,
     fullDashes: 0,
-    // 只有对手一个人飞出去才算一次
+    // 只有对手一个人飞出去才算一次。allThrows 是全部的次数，throws 是对手被撞到时站在四面墙里面的次数，结算写出 throws
+    allThrows: 0,
     throws: 0,
     // 自己上一次扔出对手之后，输掉的两张红脸的相撞的次数
     clashesLostInARow: 0,
@@ -215,6 +220,10 @@ function stepOnFoot(player, { x, y, isHeld, isPressed }, seconds, openings, tuni
     return stand({ ...next, runUpSeconds: 0 }, tuning.runUp.breathlessSeconds);
   }
   if (!isHeld && next.runUpSeconds > 0) {
+    if (next.pressGivesNoHop && !isFullRunUp(next.runUpSeconds, tuning)) {
+      addEvent('refused');
+      return { ...next, runUpSeconds: 0 };
+    }
     next = startDash(next, tuning);
     addEvent(next.dash.isFull ? 'bigDash' : 'dash');
   }
@@ -269,7 +278,7 @@ function leaveState(player, tuning, addEvent) {
   if (player.state !== 'snow') return onFoot;
   addEvent('standUp');
   const toFire = toEightDirections({ x: tuning.fire.x - player.x, y: tuning.fire.y - player.y });
-  return { ...onFoot, facing: toFire ?? player.facing, safeSecondsLeft: tuning.snow.safeSeconds };
+  return { ...onFoot, facing: toFire ?? player.facing, safeSecondsLeft: tuning.snow.safeSeconds, noHopSecondsLeft: tuning.snow.noHopSeconds };
 }
 
 const isDashing = ({ state }) => state === 'dashing';
@@ -327,7 +336,10 @@ function resolveHits(players, openings, tuning, addEvent) {
       addEvent(throwsRival[index] ? 'throw' : 'push', index, { inClash: clash !== null });
       if (isDashing(player)) next = { ...next, dash: { ...next.dash, hasHit: true } };
       if (!strikes[1 - index]) next = stand({ ...next, runUpSeconds: 0 }, tuning.dash.standAfterHitSeconds);
-      if (throwsRival[index] && !strikes[1 - index]) next = { ...next, throws: next.throws + 1, clashesLostInARow: 0 };
+      if (throwsRival[index] && !strikes[1 - index]) {
+        const throws = next.throws + (isWithinWalls(rival, tuning) ? 1 : 0);
+        next = { ...next, allThrows: next.allThrows + 1, throws, clashesLostInARow: 0 };
+      }
     }
     if (!strikes[1 - index]) return next;
     if (!throwsRival[1 - index]) return { ...next, state: 'pushed', stateSecondsLeft: tuning.push.seconds, direction: rival.direction };
@@ -377,8 +389,11 @@ export function stepRound(round, inputs, seconds, tuning) {
 
   const moved = round.players.map((player, index) => {
     const add = (id) => addEvent(id, index);
+    const { isPressed } = inputs[index];
     const current = {
       ...player,
+      pressGivesNoHop: isPressed ? player.state === 'snow' || player.noHopSecondsLeft > SAME_SECONDS : player.pressGivesNoHop,
+      noHopSecondsLeft: Math.max(0, player.noHopSecondsLeft - seconds),
       safeSecondsLeft: Math.max(0, player.safeSecondsLeft - seconds),
       wallHintSecondsLeft: Math.max(0, player.wallHintSecondsLeft - seconds),
       redFacesLessonSecondsLeft: Math.max(0, player.redFacesLessonSecondsLeft - seconds),

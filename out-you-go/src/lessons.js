@@ -19,7 +19,7 @@ export const LESSONS = [
     textKey: 'lessonLonger',
     hasMoment: ({ clashesLostInARow, redFacesLessonSecondsLeft }) => clashesLostInARow >= 1 || redFacesLessonSecondsLeft > 0,
   },
-  { id: 'hold', control: 'hold', textKey: 'lessonHold', hasMoment: () => true, isDone: ({ throws }) => throws > 0 },
+  { id: 'hold', control: 'hold', textKey: 'lessonHold', hasMoment: () => true, isDone: ({ allThrows }) => allThrows > 0 },
   { id: 'warm', control: 'steer', textKey: 'lessonWarm', hasMoment: () => true, isDone: ({ warmSeconds }) => warmSeconds >= 3 },
 ];
 

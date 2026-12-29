@@ -849,7 +849,7 @@ async function assertOneLessonEnds(page, locale) {
   await step(FULL_RUN_UP_STEPS);
   await page.keyboard.up(ACT_KEYS[0]);
   await step(20);
-  assert.equal((await readRound(page)).players[0].throws, 1, `${label} hits player 2`);
+  assert.equal((await readRound(page)).players[0].allThrows, 1, `${label} hits player 2`);
   await stepUntil('player 2 gets up from the snow', 4, () => window.describeRound().players[1].state === 'foot');
   const recording = await readLessonRecording(page);
   await resume();

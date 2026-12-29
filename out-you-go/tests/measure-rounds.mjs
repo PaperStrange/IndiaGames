@@ -46,7 +46,14 @@ function measureRound(createBot, seed, silent = null) {
       seen[isInside(round.players[0]) ? 'bothSeconds' : 'nobodySeconds'] += STEP_SECONDS;
     },
   });
-  return { ...seen, warm: last.players.map(({ warmSeconds }) => warmSeconds), winner: leaderOf(last.players, TUNING) };
+  return {
+    ...seen,
+    warm: last.players.map(({ warmSeconds }) => warmSeconds),
+    // 结算写出的次数，以及对手一个人飞出去的全部次数
+    counted: last.players.map(({ throws }) => throws),
+    single: last.players.map(({ allThrows }) => allThrows),
+    winner: leaderOf(last.players, TUNING),
+  };
 }
 
 function reportPlan(name, createBot) {
@@ -57,6 +64,11 @@ function reportPlan(name, createBot) {
   console.log(`\n${roundCount} rounds, "${name}" against "${name}"`);
   console.log(`N2, a new hole by second ${HOLE_BY_SECONDS}: ${shareOf(({ holes }) => holes[0] <= HOLE_BY_SECONDS)} of rounds; holes in a round ${meanOf(({ holes }) => holes.length)}`);
   console.log(`throws in a round ${meanOf(({ throwers }) => throwers.length)}; warm seconds: player 1 ${meanOf(({ warm }) => warm[0])}, player 2 ${meanOf(({ warm }) => warm[1])}`);
+  const countedMean = meanOf(({ counted }) => sum(counted));
+  const singleMean = meanOf(({ single }) => sum(single));
+  const decided = rounds.filter(({ winner }) => winner !== null);
+  const loserAhead = decided.filter(({ counted, winner }) => counted[1 - winner] > counted[winner]).length;
+  console.log(`throws on the result ${countedMean} of ${singleMean} in which one player flew; the loser has the higher count in ${share(loserAhead, decided.length)} of ${decided.length} decided rounds`);
   const wonBy = (owner) => shareOf(({ winner }) => winner === owner);
   console.log(`won by player 1 ${wonBy(0)}, by player 2 ${wonBy(1)}, draws ${wonBy(null)}`);
 
@@ -94,7 +106,7 @@ function reportAgainstAct(name, createBot) {
     bots[seat] = createBot(seed);
     const { players } = playRound(bots);
     const leader = leaderOf(players, TUNING);
-    return { hasWon: leader === seat, hasLost: leader === 1 - seat, own: players[seat].throws, against: players[1 - seat].throws };
+    return { hasWon: leader === seat, hasLost: leader === 1 - seat, own: players[seat].allThrows, against: players[1 - seat].allThrows };
   });
   const shareOf = (key) => share(rounds.filter((round) => round[key]).length, roundCount);
   const throwsOf = (key) => mean(rounds.map((round) => round[key]));

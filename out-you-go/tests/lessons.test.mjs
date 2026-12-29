@@ -36,7 +36,7 @@ test('a player at the start of a round has learned nothing, and each lesson is d
   const doneBy = (changes) => LESSONS.filter(({ isDone }) => isDone?.({ ...player, ...changes })).map(({ id }) => id);
   assert.deepEqual(doneBy({}), []);
   assert.deepEqual(doneBy({ fullDashes: 1 }), [], 'a full dash that hits nobody teaches nothing yet');
-  assert.deepEqual(doneBy({ throws: 1 }), ['hold']);
+  assert.deepEqual(doneBy({ allThrows: 1 }), ['hold'], 'a throw outside the walls counts here as well');
   assert.deepEqual(doneBy({ warmSeconds: 3 }), ['warm']);
   assert.deepEqual(doneBy({ digs: 3 }), ['dig']);
 });

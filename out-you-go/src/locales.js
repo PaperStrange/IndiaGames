@@ -121,7 +121,7 @@ export const resources = {
       soundKeys: '音量: 数字の 0 の右にある2つのキー   ミュート: M',
       volume: '音量 {{level}} / {{highest}}',
       timeUp: 'タイムアップ！',
-      resultPlayer: '{{name}}   ぬくもり {{seconds}}   投げ飛ばし ×{{throws}}',
+      resultPlayer: '{{name}}   ぬくもり {{seconds}}   放り出し ×{{throws}}',
       resultHoles: '新しい穴 {{count}}',
       resultLeader: '{{name}}の勝ち',
       resultTie: '引き分け: 差は1.0未満',

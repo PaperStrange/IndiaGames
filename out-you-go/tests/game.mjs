@@ -131,7 +131,7 @@ export const describeTally = ({ warmSeconds, throws }) => `${warmSeconds.toFixed
 // describeRound() 返回正在进行的一局：
 //   mode, secondsLeft, elapsedSeconds, openings
 //   players  按玩家编号排列，每一项是 src/rules.js 的玩家状态，再加上
-//     canAct           按下动作键能够开始蓄力；isActing 冲撞正在进行；actCount 冲撞发生过的次数
+//     canAct           按下动作键再松开会有一次冲撞；isActing 冲撞正在进行；actCount 冲撞发生过的次数
 //     learned          做到了的教学的 id，由这一局里玩家的次数按照 DESIGN.md 算出，不读 lessons.js 的记录
 //     texture          玩家的图形；faceTexture 与 faceTint 是脸的图形与颜色
 //     refusal          按下没有作用时的标记：{ shows, x, y, scale }
@@ -154,11 +154,11 @@ function describeRound() {
       const { left, right } = lessonText.getBounds();
       return {
         ...player,
-        canAct: player.state === 'foot' && player.runUpSeconds === 0,
+        canAct: player.state === 'foot' && player.runUpSeconds === 0 && player.noHopSecondsLeft === 0,
         isActing: player.state === 'dashing',
         actCount: player.dashes,
         // 挖 3 下、把对手扔出去一次、攒到 3.0 的温暖。三个次数在一局里只增不减
-        learned: [['dig', player.digs >= 3], ['hold', player.throws > 0], ['warm', player.warmSeconds >= 3]].filter(([, isDone]) => isDone).map(([id]) => id),
+        learned: [['dig', player.digs >= 3], ['hold', player.allThrows > 0], ['warm', player.warmSeconds >= 3]].filter(([, isDone]) => isDone).map(([id]) => id),
         texture: body.texture.key,
         faceTexture: face.texture.key,
         faceTint: face.tintTopLeft,

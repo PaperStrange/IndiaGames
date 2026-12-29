@@ -30,7 +30,7 @@ The design record of this game, id `out-you-go`. The rule in numbers stands in p
 2. A run-up is full after 0.7 seconds, stays full for 1.0 second, and then the breath is gone. A full dash throws the rival 450 pixels through every wall, and a small one pushes 90 pixels.
 3. **Both red: the longer hold throws the other one.** The holds are compared at the moment in which the two touch, and a player who still holds the key counts as well: whoever dashes into a red face with the longer hold flies back the way they came. The one who throws stands for 0.15 seconds, and the own run-up is used up. With equal holds and both dashing, both fly.
 4. A wall protects. A dash hits only when the straight line between the two figures crosses no wall, or crosses it at a doorway or a hole.
-5. The thrown one is in the snow for 1.2 seconds, and each press takes 0.08 seconds off. After standing up nothing hits this player for 0.6 seconds.
+5. The thrown one is in the snow for 1.2 seconds, and each press takes 0.08 seconds off. After standing up nothing hits this player for 0.6 seconds. A press that begins in the snow, or within 0.3 seconds after standing up (`snow.noHopSeconds`, range 0.15 to 0.5), gives no dash when it is let go before the run-up is full; held until the face is red, it gives the full dash.
 6. A lead of at least 1.0 wins. A smaller lead is a draw. The comparison uses the tenths that the screen shows, so 28.8 against 27.8 is a win.
 
 **Three answers to a red face**: hold longer, wait until the rival's breath is gone (a stand of 0.35 seconds), or step aside and hit back. The step aside gains most at the moment of getting up from the snow in front of a rival who already holds, and against a rival who lets go early ("Stepping aside, in the build").
@@ -44,7 +44,7 @@ A lesson is a line at the player's own side. The first lesson in this table whos
 | 1 | `dig`: "Space fast: dig yourself out!" | In the snow | Three digs |
 | 2 | `aside`: "Thrown again? Step ASIDE of the dash, then hit back!" | Two full clashes lost since the own last throw. It already shows in the snow once `dig` is done, so that it is read before the player gets up | The own next throw. It comes back with the next two losses |
 | 3 | `longer`: "Both red? The longer hold throws!" | One full clash lost since the own last throw; in the snow as `aside`. Also the first time in a round that both faces are red, for the one whose hold is shorter, and for both when the holds are equal: once per player and round, for 3 seconds, also after a key is let go | After a lost clash: the own next throw, and it comes back with the next loss. For the red faces: after 3 seconds |
-| 4 | `hold`: "Hold Space until your face is RED. Let go TOWARDS the other!" | From the first second | The first own throw |
+| 4 | `hold`: "Hold Space until your face is RED. Let go TOWARDS the other!" | From the first second | The first own throw, wherever the other one stood |
 | 5 | `warm`: "Arrows: go inside. Your warmth grows while you are ALONE!" | After `hold` | 3.0 of warmth |
 
 The signs over the figures:
@@ -71,7 +71,7 @@ The order on the screen is the order of the table (G-41). Shares come from 944 d
 | Number | What it counts | Every act that adds to it | Loser has the higher one |
 |---|---|---|---|
 | "Warmth", first and largest, one decimal and no unit | 1 for each second alone inside, 2 in the last ten seconds, so 70 at most | Being alone inside. A throw adds nothing by itself | Never: it decides |
-| "Threw out" with "×" and the count | Throws after which the other one alone flew | A full dash that hits, or a longer hold that a dash runs into. "Same!" counts for nobody | 6.3%, counted with "Same!" for both; the build measures it again |
+| "Threw out" with "×" and the count | Throws after which the other one alone flew, and who stood inside the walls when hit | A full dash that hits, or a longer hold that a dash runs into, against a rival inside. "Same!" counts for nobody, and a throw at a rival outside flies as always and adds nothing | 10.5% of 960 decided rounds of the build, "Act" against "Act"; 15.1% of 945 with "Aside" |
 | "New holes" (Should), one number for both players | Holes that thrown bodies made in this round, without the two doorways | A thrown body that crosses a wall away from every opening | Does not apply: it belongs to both |
 
 The holes stand as one number for both, because counted for each player the loser has the higher one in 54.9% of rounds. The result also shows the walls as the round left them, with every hole. A draw reads "A draw: less than 1.0 apart". The restart line reads "Press Space or Enter, or tap, to play again", and one press by either player starts the next round.
@@ -263,7 +263,7 @@ Whether white with a blue edge reads as snow and cold, whether Blue and the dark
 | 2 M | Rule 4, a wall protects | `resolveHits`: no hit when `crossedWall` between the two finds a wall away from every opening by more than `opening.halfWidth` | Unit test: from y 240 outside against y 288 inside nothing happens; through a doorway the hit counts |
 | 3 M | Rule 6, the tenths decide | `leaderOf` in `src/rules.js` | 28.80 against 27.85 has a winner; 28.7 against 27.8 is a draw |
 | 4 M | "Same!" counts for nobody | The count `throws` in `resolveHits` | After "Same!" both counts are unchanged |
-| 5 M | Two counters: full clashes lost since the own last throw, and in a row the lessons of "What a player is told, and when" in that order | `src/rules.js` (`clashesLostInARow`), `src/lessons.js`; `hold` is done with `throws > 0` | Unit test: a player who never wins a clash reads `longer` after the first loss and `aside` after the second one, with 0 of warmth. A round of a player who lets go at 0.72 s against "Act" shows both |
+| 5 M | Two counters: full clashes lost since the own last throw, and in a row the lessons of "What a player is told, and when" in that order | `src/rules.js` (`clashesLostInARow`), `src/lessons.js`; `hold` is done with `allThrows > 0` | Unit test: a player who never wins a clash reads `longer` after the first loss and `aside` after the second one, with 0 of warmth. A round of a player who lets go at 0.72 s against "Act" shows both |
 | 6 M | Signs: "RED!" at 0.7 s, "LET GO!" at 1.4 s, the two holds after a clash | A new event `lastBreath` in `stepOnFoot`, a new number `runUp.lastBreathSeconds: 0.3`, `report` in `src/scenes/play-scene.js`, `src/events.js` | `tests/events.test.mjs`; in a round with fixed keys the winner's number is always the larger one |
 | 7 M | Steam by length of the hold | `heatOf` in `src/person.js`; steps of 0.25 s from 0.7 s on. In step 3 of the look build `face-redder` gets one, two and three puffs | Holds of 0.8, 1.0, 1.25 and 1.5 s read four different pictures |
 | 8 M | A walk against a wall | A new event `blocked` after 0.5 s of steering in which the figure moved less than 2 px at a wall away from every opening, again after 3 s; `player.blockedSeconds: 0.5` in `src/tuning.js`; openings blink twice, or stand out for 1 s with reduced motion | From the start, down to y 378 and then straight on: "Use a gap!" within 0.6 s of the stop |
@@ -284,7 +284,7 @@ Whether white with a blue edge reads as snow and cold, whether Blue and the dark
 | `signHolds`, in place of `signRedder` | {{longer}} beats {{shorter}} | {{longer}} が {{shorter}} に勝ち | {{longer}} 胜过 {{shorter}} |
 | `signLonger`, new | Longer hold! | 長くためた！ | 按得更久！ |
 | `missWall`, also for the walk | Use a gap! | すき間を通れ！ | 从缺口走！ |
-| `resultPlayer` | {{name}}   Warmth {{seconds}}   Threw out ×{{throws}} | {{name}}   ぬくもり {{seconds}}   投げ飛ばし ×{{throws}} | {{name}}   暖意 {{seconds}}   扔出 ×{{throws}} |
+| `resultPlayer` | {{name}}   Warmth {{seconds}}   Threw out ×{{throws}} | {{name}}   ぬくもり {{seconds}}   放り出し ×{{throws}} | {{name}}   暖意 {{seconds}}   扔出 ×{{throws}} |
 | `resultTie` | A draw: less than 1.0 apart | 引き分け: 差は1.0未満 | 平局：差距不到1.0 |
 | `again` | Press Space or Enter, or tap, to play again | スペースか Enter、またはタップでもう一度 | 按空格键或 Enter 键，或点击屏幕，再来一局 |
 
@@ -370,7 +370,7 @@ When two reasons are true at once, the higher row shows its sign.
 | 10 | Holding the key in the snow | The legs stop kicking, and the drawn key goes up and down: "Press, press!" | does not occur | does not occur | does not occur |
 | 11 | Both are inside, or nobody is, so no clock runs | Both clocks on the figures turn grey with a pause sign; with two inside, the fire bends from one to the other | both 4.0 s and nobody 5.2 s a round | both 4.9 s, nobody 1.2 s | both 2.3 s, nobody 1.7 s |
 
-Row 1 is the reason that a good player meets most often, so its sign comes before the others in the build. For "Presser" the rows 3, 5 and 6 add up to 99.9%, by rounding. A press while the figure is pushed or flies counts in row 9.
+Row 1 is the reason that a good player meets most often, so its sign comes before the others in the build. For "Presser" the rows 3, 5 and 6 add up to 99.9%, by rounding. A press while the figure is pushed or flies counts in row 9. A press that belongs to the digging and is let go early (rule 5) shows the mark of a refused press, the ring with a bar, with its sound.
 
 ## The three longer checks
 
@@ -548,6 +548,9 @@ Measured on 29 December 2026 with `node tests/measure-rounds.mjs`: `src/rules.js
 | N2, rounds with a new hole by second 15 | 100.0% | 100.0% | 92%: kept |
 | New holes in a round | 8.6 | 8.7 | |
 | Throws in a round | 18.7 | 13.8 | |
+| Throws after which one player alone flew | 17.9 | 13.7 | |
+| Of these on the result, the thrown one stood inside | 12.2 | 11.3 | |
+| Decided rounds in which the loser has the higher "Threw out" | 10.5% of 960 | 15.1% of 945 | |
 | Warm seconds, player 1 / player 2 | 28.8 / 30.7 | 30.8 / 29.9 | |
 | Rounds won, player 1 / player 2 / draw | 44.6 / 51.4 / 4.0% | 48.8 / 45.7 / 5.5% | |
 | E2, rounds turned by a press in the last ten seconds | 175 of 1000 | 204 of 1000 | 120: kept |
@@ -565,7 +568,7 @@ One player against an "Act" in time, 1000 rounds each, the seats exchanged on ev
 | | "Aside" | "Act" 0.15 s late | "Aside" 0.15 s late | "Act" 0.3 s late | "Aside" 0.3 s late |
 |---|---|---|---|---|---|
 | Rounds won / lost | 69.9 / 27.9% | 32.7 / 64.7% | 67.6 / 29.1% | 2.9 / 96.5% | 50.4 / 46.7% |
-| Throws, own / against | 10.9 / 5.6 | 8.3 / 9.8 | 11.5 / 5.3 | 5.1 / 13.7 | 8.9 / 6.8 |
+| Throws after which one player alone flew, own / against | 10.9 / 5.6 | 8.3 / 9.8 | 11.5 / 5.3 | 5.1 / 13.7 | 8.9 / 6.8 |
 
 "Aside" also steps to the side when it gets up from the snow in front of a rival who already holds. Without this step it reads 49.0 to 47.7% against "Act".
 
@@ -592,4 +595,4 @@ The lead depends on how "Act" uses "lets go earlier only when it seems to hold l
 
 ### A player who stands where the round begins and presses
 
-200 rounds against "Act", 7.5 presses a second, 450 presses a round. 4.8% of the presses gave something: 17.1 dug in the snow, 2.1 hit the rival and 2.4 carried the player inside. No round passed without such a press. The player won no round, with 0.0 warm seconds against 65.4.
+200 rounds against "Act", 7.5 presses a second, 450 presses a round. 4.2% of the presses gave something: 14.9 dug in the snow, 1.7 hit the rival and 2.2 carried the player inside. No round passed without such a press. The player won no round, with 0.0 warm seconds against 65.6.

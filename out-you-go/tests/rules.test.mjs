@@ -208,6 +208,45 @@ test('each press in the snow shortens it, and a player who got up cannot be hit 
   assert.equal(last.players[1].state, 'foot');
 });
 
+test('a throw counts for the result only when the thrown player stood within the walls', () => {
+  const runUpSeconds = TUNING.runUp.fullSeconds;
+  const throwAt = (x, y) => run(createRound({ x, y, facing: { x: 1, y: 0 }, runUpSeconds }, { x: x + 80, y }), [REST, REST], 60).round.players;
+  const [inside, thrownInside] = throwAt(fire.x - 40, fire.y);
+  assert.deepEqual([inside.throws, inside.allThrows, thrownInside.state], [1, 1, 'snow']);
+  const [outside, thrownOutside] = throwAt(200, 540);
+  assert.deepEqual([outside.throws, outside.allThrows, thrownOutside.state], [0, 1, 'snow']);
+});
+
+test('a press that begins in the snow or just after it gives no short dash, and a full hold dashes', () => {
+  const press = { ...HOLD, isPressed: true };
+  const gotUp = run(createRound({ x: 200, y: 540, state: 'snow', stateSecondsLeft: STEP_SECONDS }), [REST, REST], 1).round;
+  assert.equal(gotUp.players[0].state, 'foot');
+  // 站起来 waitSeconds 之后按下，按住 holdSeconds 再松开
+  const dashAfter = (waitSeconds, holdSeconds) => {
+    const waited = run(gotUp, [REST, REST], stepsIn(waitSeconds)).round;
+    const held = run(run(waited, [press, REST], 1).round, [HOLD, REST], stepsIn(holdSeconds) - 1).round;
+    return run(held, [REST, REST], 1);
+  };
+  for (const waitSeconds of [0, 0.15, TUNING.snow.noHopSeconds - STEP_SECONDS]) {
+    const { round, events } = dashAfter(waitSeconds, 0.2);
+    assert.deepEqual([round.players[0].state, round.players[0].dashes, round.players[0].runUpSeconds], ['foot', 0, 0], `${waitSeconds} s`);
+    assert.deepEqual(idsOf(events, 0), ['refused'], `${waitSeconds} s`);
+  }
+  assert.deepEqual(idsOf(dashAfter(0.35, 0.2).events, 0), ['dash']);
+  assert.deepEqual(idsOf(dashAfter(0.1, TUNING.runUp.fullSeconds).events, 0), ['bigDash']);
+
+  // 在雪里按下，一直按到站起来之后
+  const inSnow = createRound({ x: 200, y: 540, state: 'snow', stateSecondsLeft: 0.2 });
+  const heldSinceSnow = (holdSeconds) => run(run(run(inSnow, [press, REST], 1).round, [HOLD, REST], stepsIn(holdSeconds)).round, [REST, REST], 1);
+  const early = heldSinceSnow(0.5);
+  assert.deepEqual([early.round.players[0].state, early.round.players[0].dashes], ['foot', 0]);
+  assert.deepEqual(idsOf(early.events, 0), ['refused']);
+  assert.deepEqual(idsOf(heldSinceSnow(1).events, 0), ['bigDash']);
+
+  // 一次按下与松开都在一步里
+  assert.equal(run(gotUp, [PRESS, REST], 1).round.players[0].dashes, 0);
+});
+
 test('a dash that hits nobody tells its reason', () => {
   const dash = (player, rival) => run(createRound({ facing: { x: 1, y: 0 }, ...player }, rival), [REST, REST], 40).events.find(({ id }) => id === 'miss').reason;
   const full = TUNING.runUp.fullSeconds;
