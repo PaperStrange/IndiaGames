@@ -109,20 +109,29 @@ export function directionKeys(keys, { x, y }) {
   return codes;
 }
 
-// mode 的一局正在进行：玩家由 bot 操作，直到这一局结束。每个决定里的每个键按一次。返回按动作键的次数
-export async function playToEnd(page, step, { mode = CHECKED_MODE, stepsPerDecision = STEPS_PER_DECISION } = {}) {
-  const [keys] = PLAYER_KEYS[mode];
-  const bot = createBot();
+// 用键盘做出 bot 的一个决定，每个键按一次
+async function performWithKeys(page, keys, decision) {
+  for (const code of directionKeys(keys, decision)) await page.keyboard.press(code);
+  if (decision.act) await page.keyboard.press(keys.act);
+}
+
+// mode 的一局正在进行：玩家由 bot 操作，直到这一局结束。返回按动作键的次数。
+// perform(decision, round) 做出一个决定，没有写的时候使用键盘
+export async function playToEnd(page, step, options = {}) {
+  const {
+    mode = CHECKED_MODE,
+    stepsPerDecision = STEPS_PER_DECISION,
+    bot = createBot(),
+    perform = (decision) => performWithKeys(page, PLAYER_KEYS[mode][0], decision),
+  } = options;
   let actCount = 0;
   let roundSteps = 0;
   while (!(await isSceneActive(page, 'over'))) {
     assert.ok(roundSteps <= LONGEST_ROUND_SECONDS * 60, `the result screen shows within ${LONGEST_ROUND_SECONDS} seconds of the game`);
-    const decision = bot(await readRound(page));
-    for (const code of directionKeys(keys, decision)) await page.keyboard.press(code);
-    if (decision.act) {
-      await page.keyboard.press(keys.act);
-      actCount += 1;
-    }
+    const round = await readRound(page);
+    const decision = bot(round);
+    await perform(decision, round);
+    if (decision.act) actCount += 1;
     await step(stepsPerDecision);
     roundSteps += stepsPerDecision;
   }
