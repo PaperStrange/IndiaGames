@@ -7,6 +7,7 @@ export const STREET_DEPTHS = { building: 1, lesson: 2, arrow: 3, vehicle: 4, pan
 
 const WALK_FRAME_DISTANCE = 26;
 const STILL_DISTANCE = 0.2;
+const FACING_DISTANCE = 24;
 const ARROW_DISTANCE = 32;
 const SMASH_POSES = { worker: 'smashWorker', low: 'smashLow', tall: 'smashTall', slide: 'smashSlide' };
 const SIGNAL_PLACE = { x: 640, y: 140 };
@@ -24,6 +25,8 @@ export class StreetView {
     this.signal = null;
     this.signalSecondsLeft = 0;
     this.vehicleImages = new Map();
+    // poses[player] 是手臂的画法使用的姿势
+    this.poses = ['stand', 'stand'];
     this.walkedDistances = [0, 0];
     this.places = round.workers.map(({ x, y }) => ({ x, y }));
 
@@ -63,7 +66,8 @@ export class StreetView {
     if (this.updateGround !== undefined) this.updateStreet(round, seconds);
     this.updatePane(round);
     round.workers.forEach((worker, player) => this.updateFigure(round, worker, player));
-    drawArms(this.armsGraphics, round.workers, round.tuning.lift.armSeconds);
+    // 玻璃碎了的时候没有手臂
+    drawArms(this.armsGraphics, round.phase === 'smashed' ? [] : round.workers, round.tuning.lift.armSeconds, this.poses);
   }
 
   updateStreet({ vehicles, lanes, tuning }, seconds) {
@@ -120,8 +124,13 @@ export class StreetView {
     this.places[player] = { x: worker.x, y: worker.y };
     figure.setPosition(worker.x, worker.y).setDepth(STREET_DEPTHS.figure + worker.y / 1000);
     this.marks[player].setPosition(worker.x, worker.y - 190);
+    // 两个人面向对方；玻璃接近竖直时保持原来的方向
+    const side = round.workers[1 - player].x - worker.x;
+    if (Math.abs(side) > FACING_DISTANCE) figure.setFlipX(side < 0);
     if (round.phase === 'smashed') {
-      figure.setTexture(poseTexture(player, SMASH_POSES[round.lastSmash.cause]));
+      // 被车碰到的人倒下，搭档双手抱头；其他原因里两个人的姿势相同
+      const { cause, player: hitPlayer } = round.lastSmash;
+      figure.setTexture(poseTexture(player, SMASH_POSES[cause === 'worker' && player !== hitPlayer ? 'low' : cause]));
       return;
     }
     const isUp = worker.height >= 0.5;
@@ -129,7 +138,6 @@ export class StreetView {
       figure.setTexture(poseTexture(player, isUp ? 'liftStand' : 'stand'));
       return;
     }
-    if (Math.abs(worker.x - before.x) > STILL_DISTANCE) figure.setFlipX(worker.x < before.x);
     this.walkedDistances[player] += moved;
     const frame = Math.floor(this.walkedDistances[player] / WALK_FRAME_DISTANCE) % 2 === 0 ? 'One' : 'Two';
     figure.setTexture(poseTexture(player, `${isUp ? 'liftWalk' : 'walk'}${frame}`));

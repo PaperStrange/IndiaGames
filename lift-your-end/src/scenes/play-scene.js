@@ -16,7 +16,7 @@ import { smashPlace, STREET_DEPTHS, StreetView } from './street-view.js';
 const STEP_SECONDS = 1 / STEPS_PER_SECOND;
 const HUD_DEPTH = 90;
 const HUD_HEIGHT = 64;
-const GOAL_PLACE = { x: 14, y: 32, widest: 430 };
+const GOAL_PLACE = { x: 8, y: 32, widest: 446 };
 const OUTLINES = { x: 480, y: 32, spacing: 54 };
 const CLOCK_BAR = { x: 706, y: 19, width: 280, height: 26 };
 const BANNER = { nameY: 250, lineY: 340 };

@@ -5,13 +5,14 @@
 //   dragSeconds           两个人沿着玻璃往相反的方向用力的时间
 export const createTally = () => ({ smashes: [], lifts: 0, togetherLifts: 0, firstPassedSeconds: null, dragSeconds: 0 });
 
-// 两个人想走的方向沿着玻璃相反。只有四舍五入误差那么小的分量不算
+// 两个人的用力沿着玻璃相反，每个人至少有一半的力气朝着玻璃的方向
+const LEAST_PULL = 0.5;
 function pullsApart({ workers }, inputs) {
   const deltaX = workers[1].x - workers[0].x;
   const deltaY = workers[1].y - workers[0].y;
   const length = Math.hypot(deltaX, deltaY);
-  const [first, second] = inputs.map((input) => (input.x * deltaX + input.y * deltaY) / length);
-  return first * second < -0.01;
+  const [first, second] = inputs.map((input) => (input.x * deltaX + input.y * deltaY) / length / Math.max(1, Math.hypot(input.x, input.y)));
+  return first * second < 0 && Math.min(Math.abs(first), Math.abs(second)) >= LEAST_PULL;
 }
 
 export function countStep(tally, before, after, inputs, events, seconds) {
