@@ -1,31 +1,40 @@
 // 全部可调数值。规则与 scene 只读取这里的值。
-// 长度单位是 world 像素（world 为 1280×720），时间单位是秒。
+// 长度单位是 world 像素（world 为 1280×720），时间单位是秒，速度是每秒的 world 像素。位置是图形的中心。
 export const TUNING = {
   view: { width: 1280, height: 720 },
-  roundSeconds: 30,
-  // 一局开始之后的这段时间里 dash 还不能用：两个玩家一前一后按下开始时，后一次按下不会用掉一次 dash。时钟与移动照常进行
-  opening: { safeSeconds: 0.7 },
-  player: {
-    radius: 18,
-    acceleration: 3000,
-    maxSpeed: 420,
-    damping: 0.02,
-    lives: 3,
-    safeSeconds: 1.2,
+  roundSeconds: 60,
+  // 最后的这段时间里，每一秒温暖的时间按 factor 倍计算
+  finale: { seconds: 10, factor: 2 },
+  // 领先达到 winningLeadSeconds 才算赢，更小的领先是平局
+  winningLeadSeconds: 1,
+  field: { left: 30, right: 1250, top: 166, bottom: 590 },
+  // 有火的地方的四面墙
+  walls: { left: 460, right: 820, top: 268, bottom: 488 },
+  fire: { x: 640, y: 378 },
+  opening: {
+    // 图形的中心在离开口中点这么近的地方可以通过墙
+    halfWidth: 32,
+    // 飞出去的身体在离每个开口的中点都超过这个距离的地方穿过墙时，留下一个新的洞
+    newHoleDistance: 12,
   },
-  dash: { speed: 1240, seconds: 0.16, cooldownSeconds: 0.7 },
-  mote: { radius: 9, count: 6, score: 10, edgeMargin: 60 },
-  combo: { windowSeconds: 1.6, step: 3, maxMultiplier: 5 },
-  shade: {
-    radius: 16,
-    firstSpawnSeconds: 2,
-    spawnSeconds: 2.4,
-    minSpawnSeconds: 0.9,
-    spawnSpeedup: 0.05,
-    speed: 110,
-    speedGain: 4,
-    maxSpeed: 260,
-    smashScore: 50,
-  },
+  // 一局开始时就有的两个开口，side 是它所在的墙
+  doorways: [
+    { x: 460, y: 302, side: 'left' },
+    { x: 820, y: 454, side: 'right' },
+  ],
+  // 每个玩家开始的位置与面向的方向，按玩家编号排列
+  starts: [
+    { x: 300, y: 302, facing: { x: 1, y: 0 } },
+    { x: 980, y: 454, facing: { x: -1, y: 0 } },
+  ],
+  player: { radius: 22, walkSpeed: 230, runUpWalkSpeed: 130 },
+  // 按住动作键蓄力：fullSeconds 之后蓄满，再过 staysFullSeconds 喘不过气，蓄力消失，站住 breathlessSeconds
+  runUp: { fullSeconds: 0.7, staysFullSeconds: 1, breathlessSeconds: 0.35 },
+  dash: { speed: 640, smallSeconds: 0.14, fullSeconds: 0.38, standSeconds: 0.35, standAfterHitSeconds: 0.15, hitDistance: 50 },
+  // 没有蓄满的冲撞把对手推开，蓄满的冲撞把对手扔出去
+  push: { speed: 450, seconds: 0.2 },
+  throw: { speed: 900, seconds: 0.5 },
+  // 落在雪里的时间，每按一次动作键缩短 digSeconds；站起来之后的 safeSeconds 里不会被撞到
+  snow: { seconds: 1.2, digSeconds: 0.12, safeSeconds: 0.6 },
   input: { tapMilliseconds: 250, tapTravel: 24, steerDeadZone: 24, stickDeadZone: 0.25, resultHoldSeconds: 2 },
 };

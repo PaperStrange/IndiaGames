@@ -1,0 +1,16 @@
+rule {"round":60,"fill":0.7,"keep":1,"breath":0.35,"dashSmall":0.14,"dashFull":0.38,"stand":0.35,"standSmall":0.35,"hitStand":0.15,"walk":230,"holdWalk":130,"dashSpeed":640,"pushSpeed":450,"push":0.2,"throwSpeed":900,"throwTime":0.5,"snow":1.2,"dig":0.08,"shield":0.6,"double":2,"octant":1,"eye":25,"clash":2,"margin":1}
+landing: uncalled v Act 9.0 to 91.0, draw 0.0; dangers a round 5.8
+  reply act, rounds won (more than uncalled): 0 s 51.5 (42.5); 0.25 s 51.5 (42.5); 0.5 s 51.5 (42.5); 0.75 s 37.5 (28.5); 1 s 9.5 (0.5); 1.25 s 0.0 (-9.0); 1.5 s 0.5 (-8.5); 2 s 1.0 (-8.0); 2.5 s 2.0 (-7.0)
+  reply first, rounds won (more than uncalled): 0 s 35.5 (26.5); 0.25 s 35.5 (26.5); 0.5 s 35.5 (26.5); 0.75 s 29.5 (20.5); 1 s 26.0 (17.0); 1.25 s 1.5 (-7.5); 1.5 s 0.0 (-9.0); 2 s 1.0 (-8.0); 2.5 s 1.0 (-8.0)
+  reply aside, rounds won (more than uncalled): 0 s 92.0 (83.0); 0.25 s 92.0 (83.0); 0.5 s 92.0 (83.0); 0.75 s 86.5 (77.5); 1 s 28.0 (19.0); 1.25 s 25.5 (16.5); 1.5 s 27.0 (18.0); 2 s 25.5 (16.5); 2.5 s 5.0 (-4.0)
+return: uncalled v Act 9.0 to 91.0, draw 0.0; dangers a round 5.7
+  reply act, rounds won (more than uncalled): 0 s 9.5 (0.5); 0.25 s 0.5 (-8.5); 0.5 s 0.0 (-9.0); 0.75 s 0.0 (-9.0); 1 s 0.0 (-9.0); 1.25 s 0.5 (-8.5); 1.5 s 2.5 (-6.5); 2 s 5.0 (-4.0); 2.5 s 9.0 (0.0)
+  reply first, rounds won (more than uncalled): 0 s 27.5 (18.5); 0.25 s 16.5 (7.5); 0.5 s 0.0 (-9.0); 0.75 s 0.0 (-9.0); 1 s 0.0 (-9.0); 1.25 s 0.5 (-8.5); 1.5 s 1.5 (-7.5); 2 s 4.0 (-5.0); 2.5 s 9.0 (0.0)
+  reply aside, rounds won (more than uncalled): 0 s 26.5 (17.5); 0.25 s 26.5 (17.5); 0.5 s 26.0 (17.0); 0.75 s 26.5 (17.5); 1 s 26.0 (17.0); 1.25 s 19.5 (10.5); 1.5 s 10.0 (1.0); 2 s 5.5 (-3.5); 2.5 s 9.0 (0.0)
+redFace: uncalled v Act 43.0 to 49.5, draw 7.5; dangers a round 5.3
+  reply act, rounds won (more than uncalled): 0 s 54.0 (11.0); 0.25 s 46.0 (3.0); 0.5 s 27.0 (-16.0); 0.75 s 38.0 (-5.0); 1 s 36.5 (-6.5); 1.25 s 39.5 (-3.5); 1.5 s 45.0 (2.0); 2 s 43.5 (0.5); 2.5 s 43.0 (0.0)
+  reply first, rounds won (more than uncalled): 0 s 40.0 (-3.0); 0.25 s 32.0 (-11.0); 0.5 s 24.5 (-18.5); 0.75 s 28.0 (-15.0); 1 s 32.5 (-10.5); 1.25 s 40.5 (-2.5); 1.5 s 45.0 (2.0); 2 s 43.5 (0.5); 2.5 s 43.0 (0.0)
+  reply aside, rounds won (more than uncalled): 0 s 90.0 (47.0); 0.25 s 89.5 (46.5); 0.5 s 89.0 (46.0); 0.75 s 89.0 (46.0); 1 s 87.0 (44.0); 1.25 s 78.5 (35.5); 1.5 s 56.5 (13.5); 2 s 43.5 (0.5); 2.5 s 43.0 (0.0)
+redder: uncalled v Act 54.0 to 41.5, draw 4.5; dangers a round 7.9
+  reply first, rounds won (more than uncalled): 0 s 77.0 (23.0); 0.25 s 77.0 (23.0); 0.5 s 76.0 (22.0); 0.75 s 52.5 (-1.5); 1 s 47.0 (-7.0); 1.25 s 54.0 (0.0); 1.5 s 54.0 (0.0); 2 s 54.0 (0.0); 2.5 s 54.0 (0.0)
+  reply aside, rounds won (more than uncalled): 0 s 14.5 (-39.5); 0.25 s 17.0 (-37.0); 0.5 s 29.5 (-24.5); 0.75 s 39.5 (-14.5); 1 s 57.5 (3.5); 1.25 s 53.0 (-1.0); 1.5 s 53.0 (-1.0); 2 s 54.0 (0.0); 2.5 s 54.0 (0.0)

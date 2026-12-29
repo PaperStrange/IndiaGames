@@ -1,0 +1,51 @@
+rule {"round":60,"fill":0.7,"keep":1,"breath":0.35,"dashSmall":0.14,"dashFull":0.38,"stand":0.35,"standSmall":0.35,"hitStand":0.15,"walk":230,"holdWalk":130,"dashSpeed":640,"pushSpeed":450,"push":0.2,"throwSpeed":900,"throwTime":0.5,"snow":1.2,"dig":0.12,"shield":0.6,"double":2,"octant":1,"eye":25,"clash":2,"margin":1}
+act: dashes a round 15.5, rounds won 45.6
+  full throw: 55.2% (8.6 a round)
+  full shorterRunUp: 30.3% (4.7 a round)
+  full bothFly: 12.1% (1.9 a round)
+  full missed: 1.4% (0.2 a round)
+  full wall: 1.0% (0.2 a round)
+  out of breath 1.5 a round; presses in a stand or a flight 0.0 a round
+  throws by this player 10.4 a round; the rival lands inside 0.0%, of these alone 0.0% of all
+  seconds of 60 with both inside 4.0, with nobody inside 5.2
+  loser higher in throws: 7.7% of 927
+  loser higher in thrownOut: 76.8% of 927
+  loser higher in longestWarm: 35.3% of 927
+  loser higher in holes: 53.3% of 927
+mash: dashes a round 82.1, rounds won 0.0
+  small missed: 92.0% (75.5 a round)
+  small smallAgainstFull: 4.7% (3.9 a round)
+  small push: 2.5% (2.0 a round)
+  small wall: 0.8% (0.7 a round)
+  out of breath 0.0 a round; presses in a stand or a flight 350.5 a round
+  throws by this player 0.0 a round; the rival lands inside NaN%, of these alone NaN% of all
+  seconds of 60 with both inside 5.0, with nobody inside 1.2
+  loser higher in throws: 0.0% of 1000
+  loser higher in thrownOut: 100.0% of 1000
+  loser higher in longestWarm: 0.1% of 1000
+  loser higher in holes: 100.0% of 1000
+newcomer: dashes a round 101.0, rounds won 0.0
+  small wall: 52.6% (53.1 a round)
+  small missed: 37.7% (38.1 a round)
+  small push: 7.6% (7.7 a round)
+  small smallAgainstFull: 2.1% (2.1 a round)
+  out of breath 0.0 a round; presses in a stand or a flight 0.0 a round
+  throws by this player 0.0 a round; the rival lands inside NaN%, of these alone NaN% of all
+  seconds of 60 with both inside 4.5, with nobody inside 0.7
+  loser higher in throws: 0.0% of 994
+  loser higher in thrownOut: 100.0% of 994
+  loser higher in longestWarm: 0.0% of 994
+  loser higher in holes: 100.0% of 994
+newcomerHold: dashes a round 35.1, rounds won 0.0
+  full wall: 40.6% (14.3 a round)
+  full missed: 33.2% (11.6 a round)
+  full shorterRunUp: 25.1% (8.8 a round)
+  full throw: 0.9% (0.3 a round)
+  full snow: 0.2% (0.1 a round)
+  out of breath 0.0 a round; presses in a stand or a flight 35.4 a round
+  throws by this player 0.3 a round; the rival lands inside 0.0%, of these alone 0.0% of all
+  seconds of 60 with both inside 2.3, with nobody inside 1.7
+  loser higher in throws: 0.0% of 1000
+  loser higher in thrownOut: 99.7% of 1000
+  loser higher in longestWarm: 0.0% of 1000
+  loser higher in holes: 98.1% of 1000
