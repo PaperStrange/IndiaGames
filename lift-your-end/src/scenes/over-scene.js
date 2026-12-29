@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { addGameName, addGround, addText, SIZES } from '../art.js';
+import { addGameName, addGround, addText, fitWidth, SIZES } from '../art.js';
 import { addMuteControl, addSecondVersionKeys, addVolumeKeys, onKeyPress, onTap } from '../controls.js';
 import { happen } from '../feel.js';
 import { t } from '../i18n.js';
@@ -10,6 +10,8 @@ import { TUNING } from '../tuning.js';
 
 const WAIT_DOT_COUNT = 3;
 const WAIT_DOT_SPACING = 44;
+// 居中的标题停在右边那一行音量的左边
+const HEADLINE_WIDTH = 760;
 const OUTLINE_SCALE = 1.8;
 const OUTLINE_SPACING = 110;
 
@@ -27,7 +29,7 @@ export class OverScene extends Phaser.Scene {
     addGround(this, 'over', result);
     const addLine = (heightFraction, content, size, role) => addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5);
     addGameName(this, width / 2, height * 0.06, 40);
-    addLine(0.2, t(result.reason), 72, result.won ? 'gain' : 'loss');
+    fitWidth(addLine(0.2, t(result.reason), 72, result.won ? 'gain' : 'loss'), 72, HEADLINE_WIDTH);
     for (let index = 0; index < panesNeeded; index += 1) {
       const x = width / 2 + (index - (panesNeeded - 1) / 2) * OUTLINE_SPACING;
       this.add.image(x, height * 0.355, index < delivered ? 'outline-full' : 'outline').setScale(OUTLINE_SCALE);

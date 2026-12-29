@@ -288,6 +288,15 @@ function createStreetTextures(graphics) {
   graphics.generateTexture('truck-sign', 88, 81);
   graphics.clear();
 
+  // 转玻璃的教学：黑色的车道，玻璃顺着车道，两个人在它的两端
+  graphics.fillStyle(PALETTE.control).fillRoundedRect(0, 0, 76, 88, 8);
+  graphics.fillStyle(PALETTE.edge).fillRect(12, 6, 52, 76);
+  graphics.lineStyle(8, PALETTE.glass).lineBetween(38, 24, 38, 64);
+  graphics.fillStyle(PALETTE.control).fillCircle(38, 18, 9).fillCircle(38, 70, 9);
+  graphics.fillStyle(PALETTE.danger).fillTriangle(46, 36, 60, 44, 46, 52);
+  graphics.generateTexture('turn-sign', 76, 88);
+  graphics.clear();
+
   graphics.fillStyle(PALETTE.control).fillRect(0, 26, 180, 84);
   graphics.fillStyle(PALETTE.edge).fillRect(6, 32, 168, 72);
   for (let stripe = 0; stripe < 6; stripe += 1) graphics.fillStyle(stripe % 2 === 0 ? PALETTE.control : PALETTE.safe).fillRect(stripe * 30, 0, 30, 30);

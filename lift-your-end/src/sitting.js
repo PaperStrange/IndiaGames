@@ -3,8 +3,8 @@
 import { nextRandom } from './rules.js';
 import { ROUND_ORDER } from './tuning.js';
 
-// 现在玩的街，按次序。ROUND_ORDER 的其余街道做好之后，在这里加入
-export const SITTING_ROUNDS = ROUND_ORDER.slice(0, 1);
+// 一次坐下来玩的街，按次序
+export const SITTING_ROUNDS = ROUND_ORDER;
 
 export const createSitting = () => ({ roundNumber: 0, streetWins: 0, pairWins: 0, learned: [[], []] });
 

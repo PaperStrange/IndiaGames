@@ -11,6 +11,7 @@ const WALK_FRAME_DISTANCE = 26;
 const STILL_DISTANCE = 0.2;
 const FACING_DISTANCE = 24;
 const ARROW_DISTANCE = 32;
+const TRUCK_SIGN_DISTANCE = { lane: 50, edge: 48 };
 const SMASH_POSES = { worker: 'smashWorker', low: 'smashLow', tall: 'smashTall', slide: 'smashSlide' };
 const SIGNAL_PLACE = { x: 640, y: 140 };
 
@@ -36,6 +37,7 @@ export class StreetView {
       scene.add.image(round.tuning.view.width - 110, hudHeight + 96, 'van').setDepth(STREET_DEPTHS.building);
       this.signalImage = scene.add.image(SIGNAL_PLACE.x, SIGNAL_PLACE.y, signalTexture('smash')).setDepth(STREET_DEPTHS.signal).setVisible(false);
     }
+    if (hasStreet) this.addTruckSigns(round, hudHeight);
     this.arrows = hasStreet
       ? round.lanes.map(({ center, heading }) =>
           scene.add
@@ -54,6 +56,18 @@ export class StreetView {
     // marks[player] 是头顶的警告标记，由 happen 的 mark 显示片刻
     this.marks = round.workers.map(() => scene.add.image(0, 0, 'warning').setDepth(STREET_DEPTHS.mark).setVisible(false));
     this.update(round, 0, [NO_INPUT, NO_INPUT]);
+  }
+
+  // 玻璃过不去的车道，两端各有一块牌子，立在旁边的安全岛上，紧靠着这条车道
+  addTruckSigns({ lanes, tuning }, hudHeight) {
+    const { width, height } = tuning.view;
+    for (const { kind, center, left, right } of lanes) {
+      if (tuning.vehicles[kind].fitsUnder) continue;
+      const x = center < width / 2 ? right + TRUCK_SIGN_DISTANCE.lane : left - TRUCK_SIGN_DISTANCE.lane;
+      for (const y of [hudHeight + TRUCK_SIGN_DISTANCE.edge, height - TRUCK_SIGN_DISTANCE.edge]) {
+        this.scene.add.image(x, y, 'truck-sign').setDepth(STREET_DEPTHS.building);
+      }
+    }
   }
 
   showSignal(kind, seconds) {

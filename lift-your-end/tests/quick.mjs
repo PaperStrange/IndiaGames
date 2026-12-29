@@ -4,8 +4,8 @@
 // 用法：node tests/quick.mjs [seed ...]，没有写 seed 时用 1。
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import { seedAfter } from '../src/sitting.js';
-import { readPractice, readResult, readRound, scriptRound } from './game.mjs';
+import { seedAfter, SITTING_ROUNDS } from '../src/sitting.js';
+import { readPractice, readResult, readRound, scriptRound, STREET_PLANS } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
 import {
   assertBuildIsCurrent,
@@ -67,19 +67,23 @@ async function checkRound(browser, seed) {
   assert.equal(result.won, script.round.won);
   assert.equal(result.tally.lifts, script.report.lifts);
 
-  // 结算画面停留之后，一次新的按下开始下一局
-  await step(RESULT_HOLD_STEPS);
-  assert.ok(await isSceneActive(page, 'over'), 'the result screen stays until a new press');
-  await startNextRound(page, stepper);
-  await waitForClock(stepper);
-  const next = scriptRound({ seed: seedAfter(seed) });
-  const nextPlayed = await playScript(page, stepper, next, pauseOnce);
-  assert.ok(hasPaused, 'the second round was paused');
-  assert.deepEqual(nextPlayed, JSON.parse(JSON.stringify(next.round)), 'the second round follows its own seed, and the pause changes nothing');
-  await stepToResult(stepper, 'the second round');
-  const { sitting } = await readResult(page);
-  assert.equal(sitting.roundNumber, 2);
-  assert.equal(sitting.streetWins + sitting.pairWins, 2);
+  // 结算画面停留之后，一次新的按下开始下一局，它在次序里的下一条街上
+  let nextSeed = seed;
+  for (const [index, roundName] of SITTING_ROUNDS.slice(1).entries()) {
+    await step(RESULT_HOLD_STEPS);
+    assert.ok(await isSceneActive(page, 'over'), 'the result screen stays until a new press');
+    await startNextRound(page, stepper);
+    await waitForClock(stepper);
+    nextSeed = seedAfter(nextSeed);
+    const next = scriptRound({ roundName, seed: nextSeed, plan: STREET_PLANS[roundName] });
+    const nextPlayed = await playScript(page, stepper, next, pauseOnce);
+    assert.ok(hasPaused, 'the second round was paused');
+    assert.deepEqual(nextPlayed, JSON.parse(JSON.stringify(next.round)), `${roundName} follows its own seed, and the pause changes nothing`);
+    await stepToResult(stepper, roundName);
+    const { sitting } = await readResult(page);
+    assert.equal(sitting.roundNumber, index + 2);
+    assert.equal(sitting.streetWins + sitting.pairWins, index + 2);
+  }
   await page.close();
   return result;
 }
@@ -88,7 +92,7 @@ const browser = await chromium.launch();
 try {
   for (const seed of seeds) {
     const { won, delivered, panesNeeded, elapsedSeconds, tally } = await checkRound(browser, seed);
-    console.log(`ok   seed ${seed}: from the title over two rounds, the first ${won ? 'won' : 'lost'} with ${delivered} of ${panesNeeded} panes after ${elapsedSeconds.toFixed(1)} s, ${tally.lifts} lifts, together ${(100 * tally.togetherShare).toFixed(0)}%, ${tally.smashes.length} smashed`);
+    console.log(`ok   seed ${seed}: from the title over every street, the first ${won ? 'won' : 'lost'} with ${delivered} of ${panesNeeded} panes after ${elapsedSeconds.toFixed(1)} s, ${tally.lifts} lifts, together ${(100 * tally.togetherShare).toFixed(0)}%, ${tally.smashes.length} smashed`);
   }
   console.log(`quick check passed in ${((performance.now() - startedAt) / 1000).toFixed(1)} s after the build`);
 } finally {
