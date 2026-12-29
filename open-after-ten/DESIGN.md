@@ -2,16 +2,16 @@
 
 **The feeling: worry.** It comes at about second 6 of the first night, when a waiting neighbour is down to two blocks of light and the machine part begins to blink. The sign that a watcher sees: the player leaves the person in front of them half served, turns to the one who blinks, or says "wait, wait". (A hypothesis until people play.)
 
-**The best plan is** to read both lines of the morning news, hang the sign that they favour, and on night 7 the sign that the neighbours' gifts favour: 473 coins at the end of the week with a practised hand and 147 with a newcomer's. **It is beaten by** nothing in the model that keeps one sign: always WILD ends with 420 and 109, always SEALED with 262 and 4. Inside a night the best plan under WILD is to serve one wild cut after another, and it is beaten by the moths, which come after a counted number of wild cuts: on night 7 a player who turns away earns 142, and one who cuts on earns 132. (Agent model, 200 nights and 100 weeks a cell, `node tests/measure-week.mjs 200 100`.)
+**The best plan is** to read both lines of the morning news, hang the sign that they favour, and on night 7 the sign that the neighbours' gifts favour: 481 coins at the end of the week with a practised hand and 148 with a newcomer's. The plans that keep one sign end lower: always WILD with 406 and 82, always SEALED with 274 and 6. **It is beaten by** the same plan with a second blade bought on the way: 502 and 198. Inside a night the best plan under WILD is one wild cut after another, and it is beaten by turning away from the moths, which come after a counted number of wild cuts: on night 7 a player who turns away earns 147, and one who cuts on earns 134. (Agent model, 200 nights and 100 weeks a cell, `node tests/measure-week.mjs 200 100`.)
 
 **Three numbers of a second version**, to change while guests are there. They stand in `SECOND_VERSION` at the end of `src/tuning.js`, and `node tests/measure-second.mjs` measured each one alone (100 nights, 60 weeks a cell).
 
 | Number | From → to | Change it when | The best plan and the best other plan, practised | The same, newcomer | Newcomer's weeks that stay open |
 |---|---|---|---|---|---|
-| none | | | 473 / 417 | 143 / 110 | 100% |
-| `knife.cleanSeconds` | 0.15 → 0.2 | three presses in a row miss the glow | 492 / 434 | 152 / 109 | 100% |
-| `moths.arriveSeconds` | 2 to 4 → 3 to 5 | nobody turns away from the moths | 464 / 412 | 141 / 101 | 100% |
-| `rents` | 35 … 140 → 40, 65, 80, 100, 120, 135, 150 | the rent is paid every night without a worry | 418 / 362 | 88 / 57 | 98% |
+| none | | | 480 / 413 | 151 / 97 | 100% |
+| `knife.cleanSeconds` | 0.15 → 0.2 | three presses in a row miss the glow | 487 / 416 | 155 / 97 | 100% |
+| `moths.arriveSeconds` | 2 to 4 → 3 to 5 | nobody turns away from the moths | 467 / 403 | 144 / 93 | 100% |
+| `rents` | 40 … 150 → 45, 70, 90, 110, 130, 150, 165 | the rent is paid every night without a worry | 410 / 343 | 81 / 32 | 100% |
 
 The question for people: **"Was there anything you did not want to lose?"**
 
@@ -52,7 +52,7 @@ Every person, line, drawing, sound and rule text is the team's own.
 4. The player turns with Left and Right or by a tap. A begun piece waits in front of its owner. At the left end is the shelf, where two pieces can be cut ahead; any press hands a ready piece over.
 5. **The moths.** Each finished wild cut brings one moth to the lamp, and each finished sealed piece sends one away. The places at the lamp can be counted: six on a usual night. When they are full, the swarm arrives within 2 to 4 seconds. With a wild piece under the knife the moths drink 5 blocks of light from every waiting person and cover the board for 6 seconds. In front of a sealed customer or at the shelf the player is safe, and the swarm passes.
 6. From second 36 people come faster.
-7. At the end the rent is due: 35, 60, 75, 90, 110, 125, 140. When the till cannot pay, the shop closes and the week is over.
+7. At the end the rent is due: 40, 65, 80, 100, 120, 135, 150. When the till cannot pay, the shop closes and the week is over.
 
 ## The morning, up to 15 seconds
 
@@ -61,12 +61,12 @@ From night 2 on: two lines of news, the sign on the door, and at most one tool. 
 | Night | Money line | Other line | What changes |
 |---|---|---|---|
 | 1 `opening` | | | |
-| 2 `moth-week` | Sealed fruit costs 2 less. | Moth week: they swarm after 3 wild cuts. | sealed cost 1, 3 places at the lamp |
-| 3 `weak-power` | Wild pays 3 more. | Weak power: the glow is slow, and moths drink nothing. | a pass every 2 seconds, the maker takes twice as long |
-| 4 `swarm-night` | Wild pays 1 more. | Swarm night: they come after every wild cut. | 1 place |
-| 5 `pay-day` | Sealed pays 6 more. | Cold wind: they swarm only after 8 wild cuts. | 8 places |
-| 6 `rain` | Sealed pays 1 more. | Rain: few people want sealed fruit. | under SEALED people come 4 times as slowly, 4 places |
-| 7 `lights-out` | Wild pays 1 more. | All lamps are off. After 2 wild cuts the moths drink everything. | 2 places, 8 blocks, the board is covered for 8 seconds |
+| 2 `moth-week` | Sealed fruit costs you 2 less. | Moth week: they swarm after 3 wild cuts. | sealed cost 1, 3 places at the lamp |
+| 3 `weak-power` | Wild pays 3 more. | Weak power: slow glow, slow maker. Moths drink nothing. | a pass every 2 seconds, the maker takes twice as long |
+| 4 `swarm-night` | Wild pays 1 more. | Swarm night: moths swarm after very few wild cuts. | 1 place |
+| 5 `pay-day` | Sealed pays 6 more. | Cold wind: they swarm only after many wild cuts. | 8 places |
+| 6 `rain` | Sealed pays 1 more. | Rain: under a SEALED sign, few people come. | under SEALED people come 4 times as slowly, 4 places |
+| 7 `lights-out` | Wild pays 1 more. | All lamps are off. Moths swarm soon and drink all the light. | 2 places, 8 blocks, the board is covered for 8 seconds |
 
 | Tool | What it does | Price |
 |---|---|---|
@@ -77,7 +77,7 @@ From night 2 on: two lines of news, the sign on the door, and at most one tool. 
 | Story | The second answer | What stays in the shop |
 |---|---|---|
 | `hand`, Wenna | SEALED | `vine`: nine ready wild pieces a night |
-| | WILD | `cutting-hand`: twelve times a night a hand joins the first cut of a sealed piece |
+| | WILD | `cutting-hand`: fifteen times a night a hand joins the first cut of a sealed piece |
 | `lamp`, Osric | GIVE IT | `street-lamp`: two more places at the lamp |
 | | SAY NO | `dark-street`: sealed pays 2 more, wild 1 less |
 
@@ -89,39 +89,39 @@ Bots play the build's own rules. "Practised": looks 0.5 seconds at a person and 
 
 | Night, no tools | Practised, wild / sealed | Lead | Newcomer, wild / sealed | Lead |
 |---|---|---|---|---|
-| opening | 144 / 134 | wild 7% | 94 / 97 | sealed 3% |
-| moth-week | 145 / 161 | sealed 12% | 93 / 118 | sealed 28% |
-| weak-power | 134 / 73 | wild 84% | 115 / 53 | wild 118% |
-| swarm-night | 106 / 135 | sealed 27% | 66 / 97 | sealed 47% |
-| pay-day | 173 / 213 | sealed 23% | 120 / 158 | sealed 32% |
-| rain | 145 / 29 | wild 393% | 93 / 28 | wild 233% |
-| lights-out | 142 / 137 | wild 4% | 89 / 99 | sealed 12% |
+| opening | 149 / 142 | wild 4% | 98 / 101 | sealed 4% |
+| moth-week | 150 / 172 | sealed 15% | 97 / 124 | sealed 28% |
+| weak-power | 138 / 70 | wild 99% | 123 / 52 | wild 137% |
+| swarm-night | 106 / 143 | sealed 35% | 65 / 101 | sealed 54% |
+| pay-day | 178 / 227 | sealed 27% | 124 / 168 | sealed 35% |
+| rain | 150 / 39 | wild 281% | 98 / 38 | wild 160% |
+| lights-out | 147 / 145 | wild 1% | 90 / 104 | sealed 15% |
 
 | The week, no tools | Practised, coins (weeks that stay open) | Newcomer |
 |---|---|---|
-| reads both lines and the own shop | 473 (100%) | 147 (100%) |
-| follows the money line | 348 (100%) | 72 (96%) |
-| follows the other line | 421 (100%) | 101 (100%) |
-| always wild | 420 (100%) | 109 (100%) |
-| always sealed | 262 (100%) | 4 (23%) |
-| turns every night, sealed first | 359 (100%) | 50 (96%) |
-| turns every night, wild first | 323 (100%) | 44 (90%) |
-| the wrong sign every night | 206 (100%) | 0 (4%) |
+| reads both lines and the own shop | 481 (100%) | 148 (100%) |
+| follows the money line | 355 (100%) | 71 (97%) |
+| follows the other line | 417 (100%) | 95 (100%) |
+| always wild | 406 (100%) | 82 (99%) |
+| always sealed | 274 (100%) | 6 (33%) |
+| turns every night, sealed first | 359 (100%) | 33 (87%) |
+| turns every night, wild first | 324 (100%) | 44 (90%) |
+| the wrong sign every night | 199 (100%) | 0 (0%) |
 
 | Night 7 with two gifts | Practised, wild / sealed | Newcomer, wild / sealed |
 |---|---|---|
-| vine and street-lamp | 161 / 137 | 114 / 100 |
-| cutting-hand and dark-street | 133 / 167 | 83 / 141 |
-| cutting-hand and street-lamp | 160 / 143 | 104 / 121 |
-| vine and dark-street | 139 / 160 | 101 / 117 |
+| vine and street-lamp | 166 / 146 | 119 / 104 |
+| cutting-hand and dark-street | 137 / 181 | 84 / 155 |
+| cutting-hand and street-lamp | 166 / 155 | 109 / 132 |
+| vine and dark-street | 143 / 170 | 104 / 123 |
 
 | One tool in the week, coins | none | maker | second-blade | basket |
 |---|---|---|---|---|
-| practised, always wild | 420 | 443 | 416 | 473 |
-| practised, reads both lines and the own shop | 473 | 478 | 497 | 487 |
-| newcomer, reads both lines and the own shop | 147 | 180 | 197 | 136 |
+| practised, always wild | 406 | 428 | 400 | 452 |
+| practised, reads both lines and the own shop | 481 | 493 | 502 | 492 |
+| newcomer, reads both lines and the own shop | 148 | 184 | 198 | 128 |
 
-Two places where the model shows a weak rule: on `swarm-night` a practised hand that cuts on under WILD earns 127, and one that turns away 106, so there the moths are a bet that pays; and a basket costs a newcomer more than it brings within one week.
+Two places where the model shows a weak rule: on `swarm-night` a practised hand that cuts on under WILD earns 133, and one that turns away 106, so there the moths are a bet that pays; and a basket costs a newcomer more than it brings within one week.
 
 `npm test` stops when one of these no longer holds: each sign leads by 15% on two or more of the nights 2 to 6; the best plan ends the week 10% above every other plan; the gifts decide the sign of night 7; turning away from the swarm pays on night 7; a newcomer has the first coin by second 7.5 on nine nights of ten; a player who does nothing closes on night 1.
 

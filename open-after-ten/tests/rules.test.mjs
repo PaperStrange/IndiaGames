@@ -65,6 +65,13 @@ function cut(round, cutCount, rules = WILD_RULES) {
   return { round: current, happenings };
 }
 
+test('with the knife at the shelf the first neighbour takes the first seat', () => {
+  const atShelf = turnTo(createRoundState(WILD_RULES, 10), SHELF).round;
+  const { round, happenings } = advance(atShelf, arrival.firstSeconds + STEP);
+  assert.deepEqual(happenings.map(({ id, seat }) => [id, seat]), [['arrive', 0]]);
+  assert.deepEqual(round.seats.map((neighbour) => neighbour !== null), [true, false, false]);
+});
+
 test('the first neighbour comes after the opening, wants the fruit of the sign and faces the knife with every block lit', () => {
   for (const sign of ['wild', 'sealed']) {
     const rules = nightRules({ sign });

@@ -514,7 +514,7 @@ export class PlayScene extends Phaser.Scene {
     });
     const isCovering = moths.coverSecondsLeft > 0;
     const phase = this.reducedMotion ? 0 : elapsedSeconds;
-    const nearness = isFlying && !this.reducedMotion ? 1 -moths.swarmSecondsLeft / arriveSeconds[1] : 1;
+    const nearness = isFlying && !this.reducedMotion ? 1 - moths.swarmSecondsLeft / arriveSeconds[1] : 1;
     this.swarm.forEach((image, index) => {
       image.setVisible(isFlying || isCovering);
       if (!isFlying && !isCovering) return;
