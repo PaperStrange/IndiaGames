@@ -48,7 +48,7 @@ export function addText(scene, x, y, content, size, role = 'main') {
     fontStyle,
     color: look.inks[ink],
     backgroundColor: plate === undefined ? null : look.inks[plate],
-    padding: plate === undefined ? { top: 8, bottom: 8 } : { x: 14, y: 8 },
+    padding: plate === undefined ? { top: 8, bottom: 8 } : { x: 10, y: 8 },
   };
   return scene.add.text(x, y, content, style).setAngle(angle);
 }
@@ -271,10 +271,10 @@ function createStreetTextures(graphics) {
   graphics.generateTexture('crack', crackCentre * 2, crackCentre * 2);
   graphics.clear();
 
-  // 三角形的路牌，从外到内是黑边、红边与白底
+  // 三角形的路牌，从外到内是白边、红边与白底
   const drawTriangleSign = (size) => {
     const height = size * 0.92;
-    for (const [color, inset] of [[PALETTE.edge, 0], [PALETTE.danger, 3], [PALETTE.control, 11]]) {
+    for (const [color, inset] of [[PALETTE.control, 0], [PALETTE.danger, 4], [PALETTE.control, 11]]) {
       graphics.fillStyle(color).fillTriangle(size / 2, inset * 2, size - inset * 1.75, height - inset, inset * 1.75, height - inset);
     }
   };
