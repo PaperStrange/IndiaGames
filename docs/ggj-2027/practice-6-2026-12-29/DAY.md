@@ -40,7 +40,7 @@ The lead read the three word lists. No agent looked at a picture.
 
 | Gate or wave | Commit | Name | Bytes | SHA-256 | Output of the command | Network off | The owner's side was told |
 |---|---|---|---|---|---|---|---|
-| 1, first playable, gate 4 | `20e8cdc8` | `out-you-go-20e8cdc.html` | 1,735,220 | `30e27f5ce71c316377f57565a5970c2fa3938f6b096abbced68651f66a611b51` | "Out You Go!", title after 0.5 s, no error, no request to a server | yes | open |
+| 1, first playable, gate 4 | `20e8cdc8` | `out-you-go-20e8cdc.html` | 1,735,220 | `30e27f5ce71c316377f57565a5970c2fa3938f6b096abbced68651f66a611b51` | "Out You Go!", title after 0.5 s, no error, no request to a server | yes | 02:07 UTC, 2:07 |
 
 ## Usage readings
 
@@ -55,6 +55,7 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 | 00:47, the pick | 0:47 | 28% | 31% | 23% | 282,325 | none |
 | 01:40 | 1:40 | 48% | 37% | 26% | 339,287 | none |
 | 01:54 | 1:54 | 52% | 38% | 27% | | |
+| 02:00, gate 4 | 2:00 | 53% | 38% | 27% | 364,313, the last value before the first summary | none, also after the summary |
 
 ## Night lists
 
