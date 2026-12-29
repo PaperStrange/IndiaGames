@@ -5,13 +5,14 @@
 // 计数、第三局、T 键与 N 键、单人的一局由 sitting-browser.mjs 检查，文字之间的距离由 layout-browser.mjs 检查。
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { LESSONS } from '../src/lessons.js';
 import { LOCALES, resources } from '../src/locales.js';
 import { MODE_GOAL_KEYS, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { hunterIndex, PREY, roundResult, step as stepRules, turningAnimal } from '../src/rules.js';
-import { STEP_MILLISECONDS, STEPS_PER_SECOND } from '../src/steps.js';
+import { STEP_MILLISECONDS } from '../src/steps.js';
 import { SECOND_VERSIONS, tuneRound, TUNING } from '../src/tuning.js';
 import { ACT_KEY_NAMES, BOTS, cheesesOn, OPENING_SECONDS, PLAYER_KEYS, PLAYER_TEXTURES, readResult, readRound } from './game.mjs';
 import { FLOORS, PHONE_VIEWPORT } from './look-measures.mjs';
@@ -555,17 +556,14 @@ async function checkSound(browser) {
   await page.close();
 }
 
-// 两个 bot 用真实的按键玩一局。Node 里的规则收到同样的操作，每一次决定之后两边的 round 完全相同
-async function checkSameRoundInNode(browser) {
-  const page = await browser.newPage({ viewport: DESKTOP });
-  await watch(page, 'the same round in Node');
-  // 每 31 步画出一步，其余的步只计算，画与不画得到同样的一局。31 与 STEPS_PER_DECISION 没有公因数，所以画出来的步轮流经过决定之间的每一个位置
-  const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed: 1 }), 31);
-  await startRound(page, stepper, 'duo');
-  await startRecording(page);
-  const tuning = tuneRound('plain');
+// 两个 bot 用真实的按键玩 seconds 秒。Node 里的规则从同样的 round 开始，使用 tuning，收到同样的操作，每一次决定之后两边的 round 完全相同。
+// 返回 Node 里最后的 round（twin），比较的次数，以及使用平时的数值时有没有在某一刻得到别的 round（differsFromUsual）
+async function playWithTwin(page, stepper, tuning, label, seconds = Infinity) {
   const readState = () => page.evaluate(() => window.game.scene.getScene('play').state);
+  const usual = tuneRound('plain');
   let twin = await readState();
+  let usualTwin = twin;
+  let differsFromUsual = false;
   let momentCount = 0;
   const stepBoth = async (count) => {
     // playToEnd 从同样的 round 得到同样的决定，并且已经按下了相应的键
@@ -573,13 +571,27 @@ async function checkSameRoundInNode(browser) {
     const inputs = PLAYER_INDEXES.map((index) => BOTS[index](seen, index));
     await stepper.step(count);
     for (let position = 0; position < count; position += 1) {
-      twin = stepRules(twin, inputs.map((input) => ({ ...input, act: input.act && position === 0 })), SECONDS_PER_STEP, tuning).round;
+      const stepInputs = inputs.map((input) => ({ ...input, act: input.act && position === 0 }));
+      twin = stepRules(twin, stepInputs, SECONDS_PER_STEP, tuning).round;
+      usualTwin = stepRules(usualTwin, stepInputs, SECONDS_PER_STEP, usual).round;
     }
+    differsFromUsual ||= !isDeepStrictEqual(usualTwin, twin);
     if (!(await isSceneActive(page, 'play'))) return;
     momentCount += 1;
-    assert.deepEqual(await readState(), twin, `${twin.elapsedSeconds.toFixed(2)} s: the browser and Node have the same round`);
+    assert.deepEqual(await readState(), twin, `${label}, ${twin.elapsedSeconds.toFixed(2)} s: the browser and Node have the same round`);
   };
-  await playToEnd(page, stepBoth, { mode: 'duo', stepsPerDecision: STEPS_PER_DECISION });
+  await playToEnd(page, stepBoth, { mode: 'duo', stepsPerDecision: STEPS_PER_DECISION, seconds });
+  return { twin, differsFromUsual, momentCount };
+}
+
+async function checkSameRoundInNode(browser) {
+  const page = await browser.newPage({ viewport: DESKTOP });
+  await watch(page, 'the same round in Node');
+  // 每 31 步画出一步，其余的步只计算，画与不画得到同样的一局。31 与 STEPS_PER_DECISION 没有公因数，所以画出来的步轮流经过决定之间的每一个位置
+  const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed: 1 }), 31);
+  await startRound(page, stepper, 'duo');
+  await startRecording(page);
+  const { twin, momentCount } = await playWithTwin(page, stepper, tuneRound('plain'), 'duo, seed 1');
   const result = await readResult(page);
   const { reason, mode, players, leader } = result;
   assert.deepEqual({ reason, mode, players, leader }, roundResult(twin), 'the result is the one of the rules in Node');
@@ -642,39 +654,21 @@ async function checkRestart(browser) {
   await page.close();
 }
 
-// ?change= 的每一项：打开那一局，用按键做出它改变的事
+// ?change= 的每一项：一局的前面几秒符合改变之后的数值，用平时的数值得到的是另一局
+const CHANGE_SECONDS = 12;
 async function checkChanges(browser) {
-  const checks = {
-    'hungry-times': async ({ tuning, read }) => {
-      assert.equal(cheesesOn(await read()).length, tuning.cheese.count);
-      return `${tuning.cheese.count} pieces of cheese`;
-    },
-    'fat-catch': async ({ tuning, catchRival }) => {
-      const { before, after } = await catchRival(0);
-      assert.equal(after.players[0].score - before.players[0].score, tuning.catch.score);
-      return `a catch gives ${tuning.catch.score}`;
-    },
-    'quick-paws': async ({ tuning, page, stepper, read }) => {
-      await page.keyboard.press(DUO_KEYS[0].act);
-      await stepper.step(Math.round(tuning.pounce.cooldownSeconds * STEPS_PER_SECOND) + 2);
-      await page.keyboard.press(DUO_KEYS[0].act);
-      await stepper.step();
-      assert.equal((await read()).players[0].pounces, 2);
-      return `a second pounce after ${tuning.pounce.cooldownSeconds} s`;
-    },
-  };
-  assert.deepEqual(Object.keys(checks).sort(), Object.keys(SECOND_VERSIONS).sort(), 'every change has a check');
-  const outcomes = await Promise.all(
-    Object.entries(checks).map(async ([change, check]) => {
-      const duel = await openDuel(browser, `change ${change}`, { change });
-      const [part, values] = Object.entries(SECOND_VERSIONS[change])[0];
-      assert.ok(Object.entries(values).every(([name, value]) => TUNING[part][name] !== value), `${change} differs from the usual game`);
-      const outcome = await check(duel);
-      await duel.page.close();
-      return `${change}: ${outcome}`;
+  const changes = Object.keys(SECOND_VERSIONS);
+  await Promise.all(
+    changes.map(async (change) => {
+      const label = `?change=${change}`;
+      const { page, stepper, tuning, read } = await openDuel(browser, label, { change });
+      assert.equal(cheesesOn(await read()).length, tuning.cheese.count, `${label}: the cheese on the field`);
+      const { differsFromUsual } = await playWithTwin(page, stepper, tuning, label, CHANGE_SECONDS);
+      assert.ok(differsFromUsual,`${label}: the same keys give another round than in the usual game`);
+      await page.close();
     }),
   );
-  passed(`?change= works (${outcomes.join('; ')})`);
+  passed(`?change= with ${changes.join(', ')} each gives the round that its values give in Node, and another one than the usual game`);
 }
 
 // 减少动态效果：每个画面都没有 tween、粒子与震动，每个效果停在它出现的位置。每个 mode 玩一局
