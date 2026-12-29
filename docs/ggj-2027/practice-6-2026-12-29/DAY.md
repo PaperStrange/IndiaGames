@@ -19,6 +19,9 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 | Gate 4: "Played. Worth it: yes", from an agent's round | 6:00 at the latest | 01:58 UTC, 1:58 | 02:16 UTC, 2:16 | 18 |
 | The look (Torn Sampler), the strength (look), the theme (picture), with the look direction | 8:00 at the latest | 02:18 UTC, 2:18 | 02:29 UTC, 2:29 | 11 |
 | First cold play and first review | 8:00 at the latest | 02:18 UTC, 2:18 | 02:32 UTC, 2:32 | 14 |
+| Standstill: the former lead had ended | none | 02:51 UTC, 2:51 | 05:03 UTC, 5:03 | 132 |
+| Wave 1, rows 1 to 6, with the full check | 8:00 to 20:00 | 05:05 UTC, 5:05 | 06:45 UTC, 6:45 | 100 |
+| Round of wave 1, the question on the rule, the two cuts | after each wave | 06:46 UTC, 6:46 | 07:05 UTC, 7:05 | 19 |
 
 ## The takeover
 
@@ -95,6 +98,8 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 | 05:03, the takeover | 5:03 | 3%, resets at 09:40 | 47% | 37% | 0 in the first turn | |
 | 05:31, before rows 3 to 5 | 5:31 | 9% | 49% | 38% | 246,746 at 05:35, of a window of 400,000; no threshold in the answer | no such field |
 | 06:02, before row 6 | 6:02 | 13% | 50% | 39% | 283,742 | no such field |
+| 06:35, after row 6 | 6:35 | 19% | 52% | 40% | | |
+| 06:56, before row 8 | 6:56 | 20% | 52% | 40% | 356,177 at 07:12 | no such field |
 
 ## Night lists
 
