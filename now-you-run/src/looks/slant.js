@@ -51,13 +51,30 @@ const TITLE_SLAB_END = 120;
 
 // ---- 玩家的图形，画在 2D canvas 上 ----
 
-// 三层：最外一圈 outer，它的里面是另一种颜色 rim，中间是动物自己的颜色 fill。
-// 两圈一黑一白，所以在黄色、黑色与白色上都看得出边缘
-const FIGURE_GROWTHS = [10, 6, 0];
-function drawFigure(context, inks, animal, fills, eye) {
+// 三层：最外一圈，它里面的一圈，中间是动物自己的颜色。
+// 每个图形里都有黑与白两种颜色，所以在黄色、琥珀色、黑色与白色上都看得出它
+const FIGURE_GROWTHS = [8, 4, 0];
+// fills 从外到内。玩家 1 是正面的头，玩家 2 是侧面的全身
+function drawFigure(context, inks, pose, animal, fills, { eye, eyeRim, stripes }) {
   const layers = fills.map((ink, index) => ({ ink: inks[ink], growth: FIGURE_GROWTHS[index] }));
-  drawAnimal(context, animal, { x: CENTRE, y: CENTRE, layers, eyeInk: inks[eye] });
+  drawAnimal(context, animal, {
+    x: CENTRE,
+    y: CENTRE,
+    pose,
+    layers,
+    stripeInk: inks[stripes],
+    eyeInk: inks[eye],
+    eyeRimInk: inks[eyeRim],
+  });
 }
+
+const playerFigures = (pose, { normal, cooling, dash }) =>
+  Object.fromEntries(
+    Object.entries({ normal, cooling, dash }).map(([state, [fills, details]]) => [
+      state,
+      (context, inks, animal) => drawFigure(context, inks, pose, animal, fills, details),
+    ]),
+  );
 
 // ---- 背景，由 Phaser Graphics 绘制 ----
 
@@ -146,18 +163,18 @@ export const slant = {
 
   figure: { width: SIZE, height: SIZE, centre: { x: CENTRE, y: CENTRE } },
 
-  // 玩家 1 的动物是黑色的，玩家 2 的是白色的。cooling 的里面是背景的黄色，只留下描边；dash 的外圈与平时相反
+  // 玩家 1 的动物是黑色的，玩家 2 的是白色的。cooling 的身上有斜条纹；dash 的外圈与平时相反
   players: [
-    {
-      normal: (context, inks, animal) => drawFigure(context, inks, animal, ['black', 'white', 'black'], 'yellow'),
-      cooling: (context, inks, animal) => drawFigure(context, inks, animal, ['white', 'black', 'yellow'], 'black'),
-      dash: (context, inks, animal) => drawFigure(context, inks, animal, ['black', 'yellow', 'black'], 'white'),
-    },
-    {
-      normal: (context, inks, animal) => drawFigure(context, inks, animal, ['white', 'black', 'white'], 'black'),
-      cooling: (context, inks, animal) => drawFigure(context, inks, animal, ['black', 'white', 'yellow'], 'black'),
-      dash: (context, inks, animal) => drawFigure(context, inks, animal, ['yellow', 'black', 'white'], 'yellow'),
-    },
+    playerFigures('face', {
+      normal: [['black', 'white', 'black'], { eye: 'yellow' }],
+      cooling: [['white', 'black', 'yellow'], { eye: 'black', eyeRim: 'white', stripes: 'black' }],
+      dash: [['black', 'yellow', 'black'], { eye: 'white' }],
+    }),
+    playerFigures('side', {
+      normal: [['white', 'black', 'white'], { eye: 'black' }],
+      cooling: [['black', 'white', 'white'], { eye: 'white', eyeRim: 'black', stripes: 'black' }],
+      dash: [['yellow', 'black', 'white'], { eye: 'black', eyeRim: 'yellow' }],
+    }),
   ],
 
   grounds: {
