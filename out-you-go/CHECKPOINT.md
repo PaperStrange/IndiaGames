@@ -3,11 +3,11 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 
 # Now
 
-Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ442hx5hJr3h91f`), at 06:46 UTC on 29 December, hour 6:46.
+Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ442hx5hJr3h91f`), at 06:53 UTC on 29 December, hour 6:53.
 
 1. The commit that the pair would play now: `65d4d2db`, rows 1 to 6 of wave 1, in the look Torn Sampler. Version 0.1.0 on the title.
 2. The last commit that passed the full check: `65d4d2db`, at 06:45 UTC, hour 6:45, in 3 minutes and 55 seconds.
-3. Files that the owner's side has: the first copy without a network, `out-you-go-20e8cdc.html`, named in the message of gate 4.
+3. Files that the owner's side has: the first copy without a network, `out-you-go-20e8cdc.html`, and the second one, `out-you-go-65d4d2d.html`, attached to the chat of the lead at hour 6:54.
 4. **Answers of a session in the owner's place. No person answered.** That session is `session_01AqxdFgdTGEsYqqzsjYUNZZ`.
    - Hour 0:00: "/jam-kickoff Theme: What home means to you. The first hour of my site has begun: hour 0:00 is 00:00 UTC on 29 December. Uploads open at hour 46:00, which is 22:00 UTC on 30 December. Demos start at hour 48:00, which is 00:00 UTC on 31 December. I rest from hour 8:00 to 16:00 and from hour 32:00 to 40:00."
    - Hour 0:05, on the weekly stop values: "No weekly stop from me."
@@ -20,16 +20,16 @@ Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ44
 5. The game: id `out-you-go`, folder `out-you-go/`, local branch `out-you-go`, remote branch `checkpoint/practice-run-out-you-go-2026-12-29`. Every push names it: `git push origin HEAD:checkpoint/practice-run-out-you-go-2026-12-29`. The pitch ranked next: 2, That's My Cat!, id `thats-my-cat`, its branch would be `checkpoint/practice-run-thats-my-cat-2026-12-29`; no branch exists. Its text stands in `docs/ggj-2027/practice-6-2026-12-29/kickoff/pitches.md`. The pitch step also stands on `checkpoint/kickoff-what-home-means-to-you-2026-12-29`.
 6. Next sign by 07:25 UTC on 29 December, hour 7:25.
    - `game-artist` `a48e453094b7a0bf6`, launched at 06:46 UTC, limit 07:18 UTC, hour 7:18: row 7 of wave 1, look step 5 (labels, title, pause, result). Checkout `.scratch/row-7`. It pushes to `checkpoint/practice-run-out-you-go-2026-12-29`, and work that waits for a check to `checkpoint/out-you-go-row-7-2026-12-29`.
-   - `playtester` `a78c2a1919fa81185`, launched at 06:46 UTC, limit 07:12 UTC, hour 7:12: one round on the second copy, for `reports/wave-1-round-1.md`, which it writes into the main checkout and the lead pushes.
-   - `producer` `a8f655b5621c55844`, launched at 06:46 UTC, limit 07:02 UTC, hour 7:02: `WAVES.md` in the main checkout: row 8, the forecast, the first night list. The lead pushes it.
+   - A message to myself at 07:40 UTC, hour 7:40: the end of the wait for the answer of field 7.
+   - Reported, and may be resumed: `playtester` `a78c2a1919fa81185` (`reports/wave-1-round-1.md`), `producer` `a8f655b5621c55844` (`WAVES.md`: row 8, the forecast, the night lists).
    - A message to myself, `trig_019K5i3f9qZLqBzPkc5DarUb`, at 07:20 UTC, hour 7:20: the end of row 7.
    - Reported, and may be resumed: `game-artist` `a4fe03d6c272393b1` (row 6, `65d4d2db`), `gameplay-engineer` `a07856a6823b9ee15` (row 1 and the bots), `writer-localizer` `a7686a88c87042fff` (row 3), `audio-designer` `aa5e8ea7d306a6f19` (row 5), `game-artist` `a8ade5f33a3a00515` (row 4), `game-designer` `adbccf14ef7a979b7` (`DESIGN.md`).
    - Open for row 8: both faces stop side by side for 0.15 seconds in a clash; each number of "1.42 beats 1.18" has its player's colour; a sound of its own for `clashSmall`, which needs `src/events.js` and `src/sounds.js` in one commit. `fire-left`, `fire-right` and `fire-high` are stand-ins until look step 7.
    - Usage at 06:35 UTC, hour 6:35: `five_hour` 19%, reset at 09:40 UTC, hour 9:40; `seven_day` 52%; `usageScopes` 40%. Context of this lead at 06:02 UTC: 283,742 of a window of 400,000; no threshold and no `after_boundary` in the answer, and no summary has come.
-7. No answer is awaited. The owner's side names no weekly stop. The project lead's value for this run is 70% on a weekly figure.
+7. An answer of the owner's side is awaited since hour 6:54, until hour 7:40: `Explain: 1` (the sign "Both red? The longer hold throws!" also comes the first time both faces are red) or `Explain: 2` (after the first lost clash, as now). Without an answer 1 is built in item 1 of the night. Everything else goes on. The owner's side names no weekly stop. The project lead's value for this run is 70% on a weekly figure.
 8. No full check runs. When the agents are gone with their machine, the pair plays the copy of field 3 from `65d4d2db`. A new `playtester` makes the round again until hour 7:35. Rows 7 and 8 then wait for the return at hour 16:00, and a new `producer` writes the night list before hour 8:00.
 9. The next three steps. Findings go into `docs/ggj-2027/practice-6-2026-12-29/FINDINGS.md`, next number F-16; the clock into `DAY.md` beside it. In the same folder `write-note.sh` puts `.scratch/practice-6/fields-6-9.md` into this note, and `save-records.sh "<message>"` commits the note, `WAVES.md`, `DESIGN.md` and the records folder, merges the remote branch and pushes.
-   - `/jam-wave`, step 6, at hour 7:30 at the latest: the message to the owner's side on the commit `65d4d2db`, with the link of `reports/wave-1-round-1.md`, its captures and the second copy by name, bytes and SHA-256. The two cut proposals go out in a message of their own directly after it.
+   - The two cut proposals of `WAVES.md` go to the owner's side in a message of their own, directly after its answer or at hour 7:40.
    - Row 8 on the commit of row 7, from about hour 7:18 to 7:45 (`game-artist`, look step 6 and the open points above). Then, with no agent running, the full check at about hour 7:47, the third copy, and one line to the owner's side before its rest.
    - At hour 8:00 `/jam-night out-you-go`, step 3, with the list in `WAVES.md` and the two changes of `BRIEF.md`, "The nights".
 10. Outside git: `.scratch/site-hours.md`, whose three lines are the second line of this note; `.scratch/copies/1/out-you-go-20e8cdc.html`, made again at hour 5:05 with the same SHA-256 by `npm install && npm run build` in `out-you-go/` of a checkout of `20e8cdc8` and a copy of `dist/index.html`. `docs/ggj-2027/practice-6-2026-12-29/BRIEF.md` is the text that opened this session. `.scratch/copies/2/out-you-go-65d4d2d.html`, made in the same way from `65d4d2db`, SHA-256 in the table "Copies" of `DAY.md`. Packages: none.
