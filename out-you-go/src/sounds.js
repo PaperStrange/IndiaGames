@@ -104,7 +104,7 @@ export function createInstruments() {
     octaves: 1.5,
     envelope: { attack: 0.001, decay: 0.11, sustain: 0, release: 0.05 },
   }).connect(limiter);
-  legs.volume.value = -3;
+  legs.volume.value = 0;
 
   // 两张红脸相撞的金属声
   const bell = new Tone.PolySynth(Tone.FMSynth, {
@@ -113,7 +113,7 @@ export function createInstruments() {
     envelope: { attack: 0.002, decay: 0.3, sustain: 0, release: 0.2 },
     modulationEnvelope: { attack: 0.002, decay: 0.2, sustain: 0.1, release: 0.2 },
   }).connect(limiter);
-  bell.volume.value = -8;
+  bell.volume.value = -3;
 
   // 火窜高：低的噪声慢慢涨起，filter 同时打开
   const flareFilter = new Tone.Filter(300, 'lowpass').connect(limiter);
@@ -241,14 +241,14 @@ export const SOUNDS = {
   refuse: (instruments, now, { player }) => playVoice(instruments, player, ['C#5', 'D5'], 0.05, now, 0.6),
   // 一方赢的相撞：一声金属撞击，随后是更高的一声，赢家占了上风
   clash: ({ thump, bell }, now) => {
-    thump.triggerAttackRelease('G2', '16n', now);
+    thump.triggerAttackRelease('G2', '16n', now, 0.4);
     bell.triggerAttackRelease('G4', '16n', now);
     bell.triggerAttackRelease('D6', '8n', now + 0.18);
   },
   // 一样长的相撞：完全相同的金属和音响两次
   clashSame: ({ thump, bell }, now) => {
     for (const delaySeconds of [0, 0.24]) {
-      thump.triggerAttackRelease('G2', '16n', now + delaySeconds);
+      thump.triggerAttackRelease('G2', '16n', now + delaySeconds, 0.4);
       bell.triggerAttackRelease(['E5', 'F5'], '16n', now + delaySeconds);
     }
   },
