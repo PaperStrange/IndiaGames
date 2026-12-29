@@ -23,7 +23,8 @@ All numbers are agent models. Commands and full tables: `check-1.md`, `check-2.m
 - Word of row b: repairable. Reason: two full dashes threw both players, so the cabin warmed nobody for most of the round; three changes, all entered, repair it.
 - Newcomer who stands and presses: wins 0 of 200 rounds; 36% of the presses do something; the first lesson is "Hold!".
 - Roles: one player makes the first four throws in 14.1% of rounds, every throw in 0.6%. Player 1 has the first throw in 59.4%, in part by the order of the model.
-- Not measured: plan a of the clock rows 1.0 s and 1.7 s; the clock rows against "Wait" and "Stay behind"; E1 pairs of the other clock rows; the conditions with the two earlier plans as "Act".
+- Clock rows 1.0 s and 1.7 s, plan a: 0 to 100 each. E1 covers all 153 pairs of 17 plans.
+- Not measured: the clock rows against "Wait" and "Stay behind"; the conditions with the two earlier plans as "Act".
 - Still open: do strangers see that only the one who is alone inside scores?
 
 ## 2. That's My Cat!

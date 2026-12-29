@@ -79,7 +79,7 @@ In the tables a cell reads "rounds won by the row / rounds won by the column", i
 | N2 | A thrown body breaks a new hole into a wall by second 15 in 100% of rounds, 5.2 times a round, first at second 2.0 in the middle round | 90%: kept |
 | N3 | Theme 2: the lit cabin in the snow, the figure at the fire. Act 3: the hole in the shape of a body, the flying figure, the legs in the snow | One of each: kept |
 | Full preparation against "at once" | 100 / 0 | More rounds: kept |
-| E1 | Longest round 60.0 s, a winner or a draw in every round of the pairs of eight plans | Kept |
+| E1 | Longest round 60.0 s, a winner or a draw in every round of the 153 pairs of 17 plans, 100 rounds each; the rows by the clock play plan (b) | Kept |
 | E2 | 228 of 1000 rounds turned by a press | 100: kept |
 | Rounds without a point, two players of "Act" without errors | 0 of 200 | Half: kept |
 | "Act" against "Act" | 21.0 throws a round, 30.4 warm seconds for each player | |
@@ -104,9 +104,9 @@ In the tables a cell reads "rounds won by the row / rounds won by the column", i
 | 0.5 s, flight | 0 / 100 | 2.5 / 97.0 |
 | 0.6 s, protection | 0 / 100 | 4.0 / 95.5 |
 | 0.7 s, run-up | 0 / 100 | 6.0 / 93.5 |
-| 1.0 s, full run-up stays | not measured | 4.5 / 95.5 |
+| 1.0 s, full run-up stays | 0 / 100 | 4.5 / 95.5 |
 | 1.2 s, snow | 0 / 100 | 5.0 / 95.0 |
-| 1.7 s, run-up and stay | not measured | 5.0 / 91.5 |
+| 1.7 s, run-up and stay | 0 / 100 | 5.0 / 91.5 |
 | 2.2 s, a longer interval | 1.0 / 99.0 | 32.5 / 59.5 |
 
 | Condition | Measured | Limit |
