@@ -34,7 +34,8 @@ export const TUNING = {
   // 没有蓄满的冲撞把对手推开，蓄满的冲撞把对手扔出去
   push: { speed: 450, seconds: 0.2 },
   throw: { speed: 900, seconds: 0.5 },
-  // 落在雪里的时间，每按一次动作键缩短 digSeconds；站起来之后的 safeSeconds 里不会被撞到
-  snow: { seconds: 1.2, digSeconds: 0.12, safeSeconds: 0.6 },
+  // 落在雪里的时间，每按一次动作键缩短 digSeconds；站起来之后的 safeSeconds 里不会被撞到。
+  // 露在雪外面的两条腿每 kickSeconds 踢一次。动作键在雪里一直按着 holdHintSeconds，画面说明要一下一下地按
+  snow: { seconds: 1.2, digSeconds: 0.08, safeSeconds: 0.6, kickSeconds: 0.2, holdHintSeconds: 0.3 },
   input: { tapMilliseconds: 250, tapTravel: 24, steerDeadZone: 24, stickDeadZone: 0.25, resultHoldSeconds: 2 },
 };

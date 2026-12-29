@@ -172,6 +172,8 @@ export const SOUNDS = {
     triggerNoise(whooshes[player], '16n', now);
     thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '32n', now, 0.3);
   },
+  // 露在雪外面的腿踢一次
+  kick: (instruments, now, { player }) => playVoice(instruments, player, ['A4', 'E4'], 0.04, now, 0.5),
   dig: ({ whooshes }, now, { player }) => triggerNoise(whooshes[player], '32n', now),
   standUp: (instruments, now, { player }) => {
     playVoice(instruments, player, ['E5'], '32n', now);

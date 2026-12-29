@@ -12,6 +12,7 @@ export const plain = {
     slate: '#262b3a',
     brown: '#43291a',
     grey: '#9aa0b4',
+    paleGrey: '#c6cbdb',
     snow: '#dfe9f5',
     cream: '#f4f1de',
     yellow: '#ffd166',
@@ -41,7 +42,7 @@ export const plain = {
   texts: {
     title: { ink: 'yellow' },
     main: { ink: 'cream' },
-    quiet: { ink: 'grey' },
+    quiet: { ink: 'paleGrey' },
     gain: { ink: 'yellow', plate: 'night' },
     loss: { ink: 'paleRed', plate: 'night' },
     chosen: { ink: 'night', plate: 'yellow' },

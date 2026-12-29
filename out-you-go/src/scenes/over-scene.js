@@ -26,8 +26,8 @@ export class OverScene extends Phaser.Scene {
     const addLine = (heightFraction, content, size, role) =>
       addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5).setAlign('center');
     addGameName(this, width / 2, height * 0.06, 40);
-    addLine(0.18, t(result.reason), 72, 'title');
-    addLine(0.29, t(MODE_LABEL_KEYS[result.mode]), SIZES.smallestText, 'quiet');
+    addLine(0.19, t(result.reason), 72, 'title');
+    addLine(0.3, t(MODE_LABEL_KEYS[result.mode]), SIZES.smallestText, 'quiet');
     // 每个玩家一行成绩，玩家的标记在这一行的左边
     result.players.forEach(({ warmSeconds, throws }, index) => {
       const lineText = addLine(0.385 + index * 0.09, t('resultPlayer', { number: index + 1, seconds: tenthsOf(warmSeconds), throws }), 34);
