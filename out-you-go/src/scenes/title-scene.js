@@ -36,7 +36,7 @@ export class TitleScene extends Phaser.Scene {
     addSmallText(width / 2, height * 0.511, t(MODE_LABEL_KEYS[this.mode]));
 
     // 每个玩家的标记、动作键与操作说明在自己那一侧，共用的按键在下面一行
-    const startText = addText(this, width / 2, height * 0.58, t('startDuo'), 32).setOrigin(0.5);
+    const startText = addText(this, width / 2, height * 0.588, t('startDuo'), 32).setOrigin(0.5);
     const labelKeys = controlLabelKeys(this.seats.map(() => 'keys'));
     // seatButtons[index] 显示玩家 index 要按的键，按下之后显示他已经准备好
     this.seatButtons = MODE_CONTROLS_KEYS[this.mode].map((controlsKey, index) => {
