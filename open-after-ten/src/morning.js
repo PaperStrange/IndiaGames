@@ -11,9 +11,15 @@ const SIGN_KEYS = { wild: 'signWild', sealed: 'signSealed' };
 const TOOL_KEYS = { maker: 'toolMaker', 'second-blade': 'toolBlade', basket: 'toolBasket' };
 
 const SIGN_X = { wild: 460, sealed: 820 };
-const SIGN_Y = 428;
-const TOOL_Y = 536;
+// 从上到下的每一行。第几夜写在街道的窗户上面，其余的在窗户的下面
+const TITLE_Y = 152;
+const NEWS_Y = [234, 288];
+const SIGN_LABEL_Y = 342;
+const SIGN_Y = 418;
+const TOOL_Y = 520;
 const TOOL_SPACING = 150;
+const TOOL_TEXT_Y = 600;
+const OPEN_Y = 662;
 const WIDEST_LINE = 1000;
 
 // 早上：两行消息，选门上的招牌，选一件工具，然后开门。时间走完的时候门自己打开，那时什么也不买。
@@ -30,9 +36,9 @@ export function openMorning(scene, week, labels, onOpen) {
     return text;
   };
 
-  addLine(240, t('morning', { number: week.nightNumber }), 40, 'title');
-  night.news.forEach((key, index) => addLine(292 + index * 40, t(key), 32));
-  addLine(372, t('signOnDoor'), SIZES.smallestText, 'quiet');
+  addLine(TITLE_Y, t('morning', { number: week.nightNumber }), 36, 'gain');
+  night.news.forEach((key, index) => addLine(NEWS_Y[index], t(key), 30));
+  addLine(SIGN_LABEL_Y, t('signOnDoor'), SIZES.smallestText, 'quiet');
 
   const state = { sign: week.sign, toolIndex: 0, secondsLeft: TUNING.morningSeconds };
   let isOpen = false;
@@ -55,8 +61,8 @@ export function openMorning(scene, week, labels, onOpen) {
     }),
   );
   objects.push(toolFrame, ...icons.values());
-  const toolText = addLine(612, '', SIZES.smallestText);
-  const openText = addText(scene, centre, 676, '', 34, 'gain').setOrigin(0.5);
+  const toolText = addLine(TOOL_TEXT_Y, '', SIZES.smallestText);
+  const openText = addText(scene, centre, OPEN_Y, '', 34, 'gain').setOrigin(0.5);
   objects.push(openText);
 
   const refresh = () => {

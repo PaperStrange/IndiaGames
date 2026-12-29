@@ -13,8 +13,13 @@ const WAIT_DOT_SPACING = 44;
 
 // 账本的一页：每一夜一行。COLUMNS 是每一列的 x
 const COLUMNS = { night: 330, sign: 440, income: 600, rent: 770, coins: 940 };
-const HEADER_Y = 176;
+const HEADER_Y = 172;
+const FIRST_LINE_Y = 217;
 const LINE_HEIGHT = 40;
+// 七行之后的三行：故事，最好的一个星期与结局，下个星期的房租
+const STORY_Y = 508;
+const BEST_Y = 563;
+const HIGHER_RENT_Y = 617;
 const WIDEST_LINE = 1200;
 
 // 结算画面是账本的一页，最上面是游戏的名称。result 由 play scene 传入：账本最后一行的内容，再加上 mode 与 inputs。
@@ -34,7 +39,7 @@ export class OverScene extends Phaser.Scene {
     const addLine = (y, content, size, role) => fitWidth(addText(this, width / 2, y, content, size, role).setOrigin(0.5), size, WIDEST_LINE);
     addGameName(this, width / 2, 34, 34);
     const titleKey = result.reason === 'rentPaid' && isLastPage ? 'weekDone' : result.reason;
-    addLine(102, t(titleKey, { number: result.nightNumber }), 56, 'title');
+    addLine(104, t(titleKey, { number: result.nightNumber }), 50, 'title');
     this.addPage(ledger.lines);
     this.addStoryLine(ledger);
     this.addFooter(ledger, isLastPage, addLine);
@@ -58,13 +63,15 @@ export class OverScene extends Phaser.Scene {
     addCell(COLUMNS.income, HEADER_Y, t('ledgerIncome'), 'quiet');
     addCell(COLUMNS.rent, HEADER_Y, t('ledgerRent'), 'quiet');
     addCell(COLUMNS.coins, HEADER_Y, t('ledgerCoins'), 'quiet');
+    // 每一行只有数字，字形不需要上下的余量
+    const addNumber = (x, y, content) => addCell(x, y, content).setPadding(0, 1);
     lines.forEach(({ nightNumber, sign, income, rent, coins, reason }, index) => {
-      const y = HEADER_Y + (index + 1) * LINE_HEIGHT;
-      addCell(COLUMNS.night, y, String(nightNumber));
+      const y = FIRST_LINE_Y + index * LINE_HEIGHT;
+      addNumber(COLUMNS.night, y, String(nightNumber));
       this.add.image(COLUMNS.sign, y, wantTexture(sign)).setScale(0.5);
-      addCell(COLUMNS.income, y, `${income < 0 ? '−' : '+'}${Math.abs(income)}`);
-      addCell(COLUMNS.rent, y, reason === 'rentPaid' ? `−${rent}` : String(rent));
-      addCell(COLUMNS.coins, y, String(coins));
+      addNumber(COLUMNS.income, y, `${income < 0 ? '−' : '+'}${Math.abs(income)}`);
+      addNumber(COLUMNS.rent, y, reason === 'rentPaid' ? `−${rent}` : String(rent));
+      addNumber(COLUMNS.coins, y, String(coins));
     });
   }
 
@@ -79,7 +86,7 @@ export class OverScene extends Phaser.Scene {
       ...told.filter(({ beat }) => beat !== 'end').map(({ story }) => t('storyReturn', { name: t(storyById(story).nameKey) })),
     ];
     if (words.length === 0) return;
-    fitWidth(addText(this, TUNING.view.width / 2, 526, words[0], 30).setOrigin(0.5), 30, WIDEST_LINE);
+    fitWidth(addText(this, TUNING.view.width / 2, STORY_Y, words[0], 30).setOrigin(0.5), 30, WIDEST_LINE);
   }
 
   // 店里的工具；星期结束的时候是这场游玩里最好的一个星期与看见过的结局
@@ -92,9 +99,9 @@ export class OverScene extends Phaser.Scene {
       ...(bestCoins === null ? [] : [t('bestWeek', { coins: bestCoins })]),
       t('endingsFound', { done: endings.length, all: ENDING_COUNT }),
     ];
-    addLine(574, words.join('   '), 32);
+    addLine(BEST_Y, words.join('   '), 32);
     const isRentRising = this.result.reason === 'rentPaid' && week.coins >= TUNING.higherRent.fromCoins;
-    if (isRentRising) addLine(620, t('rentHigher'), SIZES.smallestText, 'quiet');
+    if (isRentRising) addLine(HIGHER_RENT_Y, t('rentHigher'), SIZES.smallestText, 'quiet');
   }
 
   // 圆点在停留时间里一个接一个亮起；玩家要求减少动态效果时，它们保持静止

@@ -81,11 +81,18 @@ const SLICE_GAP = 18;
 const BLINK_BLOCKS = 2;
 const BLINK_SECONDS = 0.5;
 
-const LAMP = { x: 44, y: 184, perchX: 92, perchSpacing: 30, rowY: [168, 202], rowLength: 5 };
+const LAMP = { x: 44, y: 192, perchX: 92, perchSpacing: 30, rowY: [178, 210], rowLength: 5 };
 const SHELF_Y = 268;
-const SPEECH_Y = 268;
-const VINE = { y: 224, fromX: 320, spacing: 80 };
-const FAREWELL_FIGURE = { x: 1206, y: 330, scale: 0.6 };
+// 消息在街道的窗户上面，说的话在它的下面、邻居的上面。两者都从 NOTICE_LEFT 开始，灯与架子在它的左边
+const NOTICE_LEFT = 252;
+const ALARM_Y = 152;
+const SPEECH_Y = 245;
+// 藤挂在架子的下面，两行
+const VINE = { fromX: 70, spacing: 40, rowY: [324, 358], rowLength: 5 };
+// 告别的人站在柜台的最右边
+const FAREWELL_FIGURE = { x: 1238, y: 474, scale: 0.5 };
+// 有故事的客人的两块牌子，在客人的下面、教学那一行的上面
+const ANSWER_PLATE = { width: 330, height: 82, y: [517, 602] };
 const SIGN_KEYS = { wild: 'signWild', sealed: 'signSealed' };
 
 const random = () => Phaser.Math.RND.frac();
@@ -165,7 +172,7 @@ export class PlayScene extends Phaser.Scene {
     this.shelfObjects = [board, ...this.shelfPieces];
 
     this.vinePieces = range(TUNING.gifts.vine.pieces).map((index) =>
-      this.add.image(VINE.fromX + index * VINE.spacing, VINE.y, wantTexture('wild')).setScale(0.56),
+      this.add.image(VINE.fromX + (index % VINE.rowLength) * VINE.spacing, VINE.rowY[Math.floor(index / VINE.rowLength)], wantTexture('wild')).setScale(0.5),
     );
     // 切了一半、放在主人前面等着的果子
     this.waitingPieces = this.state.seats.map((neighbour, seat) =>
@@ -201,16 +208,16 @@ export class PlayScene extends Phaser.Scene {
 
   createHud(width) {
     this.timeText = addText(this, width / 2, 12, '', 30).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
-    this.coinsText = addText(this, 24, 12, '', 36).setDepth(HUD_DEPTH);
-    addText(this, 24, 60, t('rentDue', { coins: rentOf(this.week) }), SIZES.smallestText).setDepth(HUD_DEPTH);
+    this.coinsText = addText(this, 24, 4, '', 36).setDepth(HUD_DEPTH);
+    addText(this, 24, 64,t('rentDue', { coins: rentOf(this.week) }), SIZES.smallestText).setDepth(HUD_DEPTH);
     const { bestCoins } = this.ledger;
-    if (bestCoins !== null) addText(this, 24, 98, t('bestWeek', { coins: bestCoins }), SIZES.smallestText, 'quiet').setDepth(HUD_DEPTH);
-    this.doorSign = addText(this, 1168, 190, '', 34, 'other').setOrigin(0.5).setDepth(HUD_DEPTH);
+    if (bestCoins !== null) addText(this, 24, 114, t('bestWeek', { coins: bestCoins }), SIZES.smallestText, 'quiet').setDepth(HUD_DEPTH);
+    this.doorSign = addText(this, 1168, 188,'', 34, 'other').setOrigin(0.5).setDepth(HUD_DEPTH);
     this.showShop();
 
     // 有名字的人说的话，与飞蛾的消息，每一种只有一行
     this.speech = addText(this, 0, SPEECH_Y, '', SIZES.smallestText, 'gain').setOrigin(0.5).setDepth(SPEECH_DEPTH).setVisible(false);
-    this.alarm = addText(this, width / 2, 164, '', 40, 'loss').setOrigin(0.5).setDepth(HUD_DEPTH).setVisible(false);
+    this.alarm = addText(this, width / 2, ALARM_Y, '', 40, 'loss').setOrigin(0.5).setDepth(HUD_DEPTH).setVisible(false);
     this.farewellFigure = this.add.image(FAREWELL_FIGURE.x, FAREWELL_FIGURE.y, bodyTexture('baker')).setOrigin(0.5, 1).setScale(FAREWELL_FIGURE.scale).setVisible(false);
 
     // 触屏设备没有 P 键与 M 键，用这两个控件暂停与静音
@@ -362,18 +369,19 @@ export class PlayScene extends Phaser.Scene {
     figure.destroy();
   }
 
-  // 一句话写在说话的人上面，整行留在画面里
+  // 一句话写在说话的人上面，整行留在架子与画面的右边缘之间
   speak(eventId, x, nameKey, lineKey, details = {}) {
     const words = t('speech', { name: t(nameKey), words: t(lineKey) });
     happen(this, eventId, { ...details, notice: this.speech, words });
-    fitWidth(this.speech, SIZES.smallestText, 1000);
-    const half = this.speech.width / 2 + 12;
-    this.speech.setX(Math.min(Math.max(x, half), TUNING.view.width - half));
+    const right = TUNING.view.width - 12;
+    fitWidth(this.speech, SIZES.smallestText, right - NOTICE_LEFT);
+    const half = this.speech.width / 2;
+    this.speech.setX(Math.min(Math.max(x, NOTICE_LEFT + half), right - half));
   }
 
   warn(eventId, textKey) {
     happen(this, eventId, { notice: this.alarm, words: t(textKey) });
-    fitWidth(this.alarm, 40, 900);
+    fitWidth(this.alarm, 40, TUNING.view.width - 2 * NOTICE_LEFT);
   }
 
   // 离开的邻居的图形由 effect 移走，这个位置空出来
@@ -442,7 +450,8 @@ export class PlayScene extends Phaser.Scene {
     this.answerPlates = answers.map((answer, choice) => {
       const words = `${choice === 0 ? '↑' : '↓'} ${t(signKeys[answer])}`;
       const icon = answer in SIGN_KEYS ? wantTexture(answer) : null;
-      const plate = addPlate(this, this.placeX(this.state.place), choice === 0 ? 506 : 600, { width: 330, height: 88, words, size: 36, icon });
+      const { width, height, y } = ANSWER_PLATE;
+      const plate = addPlate(this, this.placeX(this.state.place), y[choice], { width, height, words, size: 36, icon });
       plate.setChosen(true).setDepth(MARK_DEPTH);
       makeTouchTarget(plate).on('pointerdown', () => this.answer(choice));
       return plate;
