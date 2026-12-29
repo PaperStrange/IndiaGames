@@ -13,6 +13,7 @@ Practice 6, written by an agent, the lead, at 02:08 UTC on 29 December, hour 2:0
    - Hour 0:05, on the weekly stop values: "No weekly stop from me."
    - Hour 0:42, a question on the pick: "Which of the three builds on one of my rule tricks: build by day and hold by night, the circle of counters, or buffs that set up one big hit?" Answered at hour 0:43: game 1 builds on the third trick, idea 8 on the first.
    - Hour 0:47, the pick: "Pick 1, next 2"
+   - Hour 2:16, gate 4, from the report of an agent that played (automated demo QA): "Played. Worth it: yes"
 5. The game: id `out-you-go`, folder `out-you-go/`, local branch `out-you-go`, remote branch `checkpoint/practice-run-out-you-go-2026-12-29`. Every push names it: `git push origin HEAD:checkpoint/practice-run-out-you-go-2026-12-29`. The pitch ranked next: 2, That's My Cat!, id `thats-my-cat`, its branch would be `checkpoint/practice-run-thats-my-cat-2026-12-29`; no branch exists. Its text stands in `docs/ggj-2027/practice-6-2026-12-29/kickoff/pitches.md`. The pitch step also stands on `checkpoint/kickoff-what-home-means-to-you-2026-12-29`.
 6. Next sign by 02:30 UTC on 29 December, hour 2:30.
    - No agent runs. A message to the lead, named "Practice 6: end of the wait at gate 4", comes at 02:25 UTC, hour 2:25, and ends the wait of field 7.
