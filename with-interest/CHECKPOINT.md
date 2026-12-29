@@ -1,4 +1,4 @@
-# Checkpoint — 29 December 2026, 18:20 UTC
+# Checkpoint — 29 December 2026, 18:15 UTC
 
 Written by the routine-queue session, a standing sub-session of the project's lead session. The session in charge was opened on 28 December 2026 from `main` and from this file; it follows the session of 20 December, which is archived. The owner speaks through the lead (`send_message` to `@parent`), and the 5-hour window is shared by all sessions of the owner.
 
@@ -14,7 +14,7 @@ Set 1 is finished: pull request #119 is on `main` as `0d98781` and was read back
 
 **The work in hand: the findings of Practice 6**, the lead's order of 29 December, 17:51 UTC, due before the freeze. Branch `plan/practice-6-findings-2026-12-29`, checkout `.scratch/practice-6-findings`, cut from `44e25e6` of #129.
 - Done and pushed as `0e1e184`: the row "Practice 6" and the section "What Practice 6 measured" in the plan, the 22 findings with their owners, and the changes in five routines, three roles, `SWARM.md` and `CLAUDE.md`, with the three open remarks of #129.
-- Running since 18:14 UTC: one `independent-reviewer` on `0e1e184`. When it is gone with its machine, a new review starts on the head of the branch with the classifier (`--since 44e25e6`).
+- Running since 18:10 UTC: one `independent-reviewer` on `0e1e184`. When it is gone with its machine, a new review starts on the head of the branch with the classifier (`--since 44e25e6`).
 - Then: repairs, the draft pull request with the text of `.scratch/practice-6/description.md` (written again from the commits when the machine is lost), its subscription, and one message to the lead with the number of the pull request, the ten findings that would cost the owner or the guests the most, the three small changes in `/jam-kickoff`, the proposals for the lead's findings, and F-20: whether the change of `scripts/capture-play.mjs` goes to `main` before the freeze.
 - F-20 was measured on 29 December: on the title screen of Out You Go! the sound recorder gave no start within 15 seconds in 16 of 20 trials with the script of `main`, and it started in 20 of 20 with `reports/capture-play-silent-title.diff` of the run's branch. On the starter's sample it started in all 40.
 
@@ -30,7 +30,7 @@ Set 1 is finished: pull request #119 is on `main` as `0d98781` and was read back
 3. **The play log of 28 December**, the lead's order of 29 December, 16:52 UTC, branch `research/first-play-with-friends-2026-12-29`, checkout `.scratch/play-log`, scope files, description and verdicts in `.scratch/pr-play-log/`.
    - It holds the owner's words on a play with friends ("Play logs" in `play-notes.md`), the cards G-46 to G-49 and M-9, and in the plan and `CLAUDE.md`: the count board in Q15 (4 to 8 January), the video call for one friend from afar in Q16, the condition for new feature packages as met, and what of the sitting at the laptop is still open. The two games are the starter's sample at `79aa0ff` (8 rounds) and Same Potato at `6742fce` (5 rounds, for two players only).
    - It also holds "The pair of 2 January" in the plan (the same two friends come to rehearsal 2, with the labels for gate 3, M1, M2, the choice and file 3), the owner's own round of Tom's Notebook 0.3.1 as card G-50 with a section in that game's handover, and the owner's description of the friend's word on sound in G-49.
-   - Pull request #129, a draft since 29 December, 17:06 UTC, with the verdict "ready" on `44e25e6` and `release-gate` at success. The lead merges it on 29 December in the evening (its word of 17:51 UTC); then its ten files are read back (`main` before it: `9473968`, unless another merge comes first). A reminder of this session asks for it at 19:07 UTC.
+   - Finished: pull request #129 is on `main` as `3e72fd5` and was read back on 29 December at 18:12 UTC, 10 of 10 files.
    - For the rehearsal desk, sent to the lead: "until a person other than the owner has played the game" in `REHEARSAL-2.md` line 189 and `sheets/people-readings.md` line 48 means the game of 2 January, while rule 5 of the plan reads the condition as met; the change belongs to 3 January. `sheets/pitch-table-questions.md` line 3 says that people have played no build of this project yet.
    - Also for the rehearsal desk, after 2 January: `REHEARSAL-2.md` line 247 says of Same Potato that nobody has played it. Line 137 says that gate 3 stays testable with the sample; for the pair of 2 January the plan's line holds ahead of it.
    - The files of 2 January stay as they are. After that day, for package Q19: the changes that G-46, G-47 and M-9 name for `/jam-kickoff` and `sheets/submission.md`.
@@ -57,9 +57,9 @@ Rules of the lead for this session, in force since 28 December, 18:58 UTC: no ag
 
 | Branch | Remote commit | State |
 |---|---|---|
-| `main` | `9473968` | Holds every pull request up to #128 except the open ones: #95, #97 and #105. #117 merged as `79aa0ff`, #118 as `9544599` on 27 December, both read back by the lead. |
+| `main` | `3e72fd5` | Holds every pull request up to #129 except the open ones: #95, #97 and #105. #117 merged as `79aa0ff`, #118 as `9544599` on 27 December, both read back by the lead. |
 | `with-interest` | the commit that holds this file | The borrow rule, the tuning in force, the feel pass, and records that agree with `src/tuning.js`. |
-| `research/first-play-with-friends-2026-12-29` | `44e25e6` | The play log of 28 December, the owner's own round of 29 December, their cards and the plan's lines. Pull request #129, a draft with the verdict "ready". |
+| `research/first-play-with-friends-2026-12-29` | `44e25e6` | The play log of 28 December, the owner's own round of 29 December, their cards and the plan's lines. Pull request #129, merged on 29 December as `3e72fd5`. |
 | `plan/practice-6-findings-2026-12-29` | `0e1e184` | The findings of Practice 6 in the plan and the routines, in review. No pull request yet. |
 | `checkpoint/practice-run-out-you-go-2026-12-29` | `09379cd` | Practice 6, first run: the game Out You Go! and the records of the lead. It stays out of `main`, as the two branches of the watcher (`0376a7b`) and the stand-in (`5d8adaa`) do. |
 | `plan/hours-of-the-run-2026-12-28` | `2e8a966` | Pull request #125, merged on 28 December as `3d6b060`. |
