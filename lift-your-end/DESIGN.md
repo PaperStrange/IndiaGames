@@ -75,7 +75,7 @@ Each cell gives practised and strangers [M].
 | Round | Name and line | What changes | One behind the other | Side by side | Turn for trucks, lift for cars |
 |---|---|---|---|---|---|
 | 1 | "Plain Street" | The plain rule, three panes | 96%, 72% | 84%, 35% | the same as one behind the other |
-| 2 | "Rush Hour: the gaps are shorter" | 1.4 to 1.8 seconds between cars, 2.0 to 2.6 in 15%, three panes | 94%, 62% | 7%, 4% | the same as one behind the other |
+| 2 | "Rush Hour: lift again and again" | 1.4 to 1.8 seconds between cars, 2.0 to 2.6 in 15%, three panes | 94%, 62% | 7%, 4% | the same as one behind the other |
 | 3 | "Trucks: too tall! Turn the glass." | Lanes one and three carry trucks with 2.4 to 2.8 seconds between them; 1.4 to 1.6 seconds between the cars of the middle lane; two panes | 7%, 5% | 0%, 2% | 95%, 45% |
 
 On Truck Street the next best plan is a pair that stays one behind the other and waits for a gap for the whole pane: 70% (strangers 21%), 24 points behind the turn for both kinds of pair [M]. Clumsier strangers win 46% of round 1, 38% of round 2 and 30% of round 3 with the best plan of each. Round 1 is therefore won by the two kinds of strangers in 72% and 46% of the rounds; which of them a real pair is, only people show. After round 3 the list starts again with round 2. The sign with the shape of the truck stands at both ends of its lane from the first moment of the round, and the line under the name says the rule in words.
