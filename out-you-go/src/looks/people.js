@@ -14,7 +14,7 @@ const OUTLINE_WIDTH = 3;
 // 每一种姿势里头的中心，按玩家编号排列。snow 里头在雪的下面
 export const FACE_PLACES = [
   { normal: { x: 50, y: 17 }, tired: { x: 54, y: 25 }, dash: { x: 78, y: 27 }, fly: { x: 50, y: 19 } },
-  { normal: { x: 50, y: 28 }, tired: { x: 54, y: 34 }, dash: { x: 78, y: 40 }, fly: { x: 50, y: 24 } },
+  { normal: { x: 50, y: 28 }, tired: { x: 54, y: 34 }, dash: { x: 78, y: 46 }, fly: { x: 50, y: 24 } },
 ];
 
 const circle = (ink, x, y, radius) => ({ ink, x, y, radiusX: radius, radiusY: radius });
@@ -46,12 +46,12 @@ const POSES = [
       head(0, 'tired'),
     ],
     dash: [
-      limb('skin', 8, [30, 62], [8, 76]),
-      limb('skin', 8, [32, 66], [18, 92]),
-      limb('skin', 7, [62, 42], [94, 48]),
-      limb('skin', 7, [60, 46], [90, 60]),
-      limb('skin', 22, [60, 42], [42, 56]),
-      limb('pants', 22, [36, 60], [33, 62]),
+      limb('skin', 8, [28, 50], [6, 44]),
+      limb('skin', 8, [28, 54], [5, 64]),
+      limb('skin', 7, [62, 40], [95, 34]),
+      limb('skin', 7, [60, 44], [95, 48]),
+      limb('skin', 20, [62, 40], [42, 48]),
+      limb('pants', 20, [36, 50], [32, 51]),
       head(0, 'dash'),
     ],
     fly: [
@@ -90,12 +90,12 @@ const POSES = [
       head(1, 'tired'),
     ],
     dash: [
-      limb('skin', 11, [22, 66], [6, 78]),
-      limb('skin', 11, [32, 74], [22, 92]),
-      limb('skin', 10, [66, 60], [93, 66]),
-      limb('skin', 10, [60, 70], [86, 80]),
-      ellipse('skin', 50, 60, 30, 20),
-      limb('pants', 18, [26, 62], [32, 74]),
+      limb('skin', 11, [26, 74], [10, 88]),
+      limb('skin', 11, [40, 80], [30, 93]),
+      limb('skin', 10, [70, 66], [92, 70]),
+      limb('skin', 10, [62, 74], [84, 86]),
+      ellipse('skin', 52, 65, 29, 22),
+      limb('pants', 18, [30, 66], [36, 79]),
       head(1, 'dash'),
     ],
     fly: [

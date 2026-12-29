@@ -24,15 +24,20 @@ export const EVENTS = {
   bigDash: { sound: 'bigDash', effects: { burst: { count: 12 } } },
   // 冲撞结束，没有撞到对手，文字写出原因
   miss: { sound: 'miss', effects: { words: { role: 'loss' } } },
-  // 两个冲撞的玩家相撞
-  clash: { sound: 'clash', effects: { burst: { count: 14 } } },
-  // 短的冲撞推开对手，长的冲撞把对手扔出去
-  push: { sound: 'push', effects: { burst: { count: 8 } } },
+  // 两个冲撞的玩家相撞，文字写出谁赢了，为什么
+  clash: { sound: 'clash', effects: { burst: { count: 14 }, words: { role: 'gain' } } },
+  // 短的冲撞推开对手，文字说明要按得更久；长的冲撞把对手扔出去。
+  // 相撞的时候，文字已经由 clash 写出，所以接着发生的是 clashPush 与 clashThrow
+  push: { sound: 'push', effects: { burst: { count: 8 }, words: { role: 'loss' } } },
   throw: { sound: 'throw', effects: { words: { role: 'gain' }, shake: { milliseconds: 160, strength: 0.008 } } },
+  clashPush: { sound: 'push', effects: { burst: { count: 8 } } },
+  clashThrow: { sound: 'throw', effects: { burst: { count: 8 }, shake: { milliseconds: 160, strength: 0.008 } } },
   // 被扔出去的身体在墙上留下一个洞
   hole: { sound: 'hole', effects: { burst: { count: 20 } } },
-  // 头朝下插进雪里，一次一次地挖，然后站起来
+  // 头朝下插进雪里，两条腿一直在踢，一次一次地挖，然后站起来。按住动作键不放的时候，文字说明要一下一下地按
   land: { sound: 'land', effects: { burst: { count: 12 } } },
+  kick: { sound: 'kick', effects: { burst: { count: 3 } } },
+  holdInSnow: { sound: 'refuse', effects: { words: { role: 'loss' } } },
   dig: { sound: 'dig', effects: { burst: { count: 5 } } },
   standUp: { sound: 'standUp', effects: { burst: { count: 8 } } },
   // 冲撞、站住或者飞行的时候按下动作键，这次按下没有作用

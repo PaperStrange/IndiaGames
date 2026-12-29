@@ -212,8 +212,8 @@ const readFigures = (page) =>
   }, signTextures);
 
 // 正在进行的一局里画着的内容：players[index] 是玩家 index 的 texture，看不见的玩家是 null；others 是场地上其余图形的 texture；
-// passings 是每一段经过图形的文字与它下面的每一个图形，每一项写成 "+10 over mote"，图形的中心在笔画的下面时写成
-// "+10 over the middle of mote"，下面没有图形时写成 "+10"。没有正在进行的一局时返回 null
+// passings 是每一段经过图形的文字与它下面的每一个图形，每一项写成 "OUT! over player"，图形的中心在笔画的下面时写成
+// "OUT! over the middle of player"，下面没有图形时写成 "OUT!"。没有正在进行的一局时返回 null
 const readShown = (page) =>
   page.evaluate(() => {
     if (!window.game.scene.isActive('play')) return null;

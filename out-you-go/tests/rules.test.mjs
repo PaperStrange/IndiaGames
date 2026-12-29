@@ -210,11 +210,26 @@ test('each press in the snow shortens it, and a player who got up cannot be hit 
 test('a dash that hits nobody tells its reason', () => {
   const dash = (player, rival) => run(createRound({ facing: { x: 1, y: 0 }, ...player }, rival), [REST, REST], 40).events.find(({ id }) => id === 'miss').reason;
   const full = TUNING.runUp.fullSeconds;
-  assert.equal(dash({ x: 200, y: 540, runUpSeconds: full }, { x: 1100, y: 540 }), 'far');
+  assert.equal(dash({ x: 200, y: 540, runUpSeconds: full }, { x: 1100, y: 540 }), 'nobody');
   assert.equal(dash({ x: 200, y: 540, runUpSeconds: 0.1 }, { x: 400, y: 540 }), 'small');
-  assert.equal(dash({ x: 200, y: 540, runUpSeconds: full }, { x: 200, y: 200 }), 'aside');
   assert.equal(dash({ x: walls.left - 40, y: walls.bottom - 30, runUpSeconds: full }, { x: fire.x, y: walls.bottom - 30 }), 'wall');
   assert.equal(dash({ x: 200, y: 540, runUpSeconds: full }, { x: 300, y: 540, state: 'snow', stateSecondsLeft: 5 }), 'down');
+});
+
+test('a clash says whether both run-ups were full, and the hits in it belong to the clash', () => {
+  const { fullSeconds } = TUNING.runUp;
+  for (const [runUps, isFullClash, hit] of [[[1, fullSeconds], true, 'throw'], [[0.2, fullSeconds], false, 'throw'], [[0.2, 0.3], false, 'push']]) {
+    const { events } = run(faceToFace(120, runUps), [REST, REST], 20);
+    assert.equal(events.find(({ id }) => id === 'clash').isFullClash, isFullClash);
+    assert.equal(events.find(({ id }) => id === hit).inClash, true);
+  }
+});
+
+test('the legs in the snow kick, and a key held down there is told to press', () => {
+  const { events } = run(createRound({ x: 200, y: 540, state: 'snow', stateSecondsLeft: TUNING.snow.seconds }), [HOLD, REST], stepsIn(TUNING.snow.seconds) - 1);
+  const ids = idsOf(events, 0);
+  assert.equal(ids.filter((id) => id === 'kick').length, Math.ceil(TUNING.snow.seconds / TUNING.snow.kickSeconds) - 1);
+  assert.equal(ids.filter((id) => id === 'holdInSnow').length, 1);
 });
 
 test('a press that cannot work is refused', () => {

@@ -188,6 +188,36 @@ export function createActBot(seed) {
   };
 }
 
+// "Aside"：对手的脸开始变红的时候，自己走着、没有蓄力，就在 STEP_ASIDE_AFTER_SECONDS 之后向旁边让开，
+// 等对手冲空之后再蓄力；其余的时间与 "Act" 相同
+const STEP_ASIDE_AFTER_SECONDS = 0.3;
+const JUST_STARTED_SECONDS = 0.05;
+export function createAsideBot(seed) {
+  const act = createActBot(seed);
+  // 这一次危险开始的时间，没有危险时是 null
+  let dangerSince = null;
+
+  return (round, index) => {
+    const player = round.players[index];
+    const rival = round.players[1 - index];
+    const decision = act(round, index);
+    const isOver = rival.state === 'standing' || isUntouchable(rival.state) || player.state === 'pushed' || isUntouchable(player.state);
+    const isWalking = player.state === 'foot' && player.runUpSeconds === 0;
+    if (dangerSince !== null && isOver) dangerSince = null;
+    else if (dangerSince === null && isWalking && rival.runUpSeconds > 0 && rival.runUpSeconds < JUST_STARTED_SECONDS) dangerSince = round.elapsedSeconds;
+    if (dangerSince === null) return decision;
+
+    if (round.elapsedSeconds - dangerSince < STEP_ASIDE_AFTER_SECONDS - 1e-6) {
+      return { ...toward(player, isWithinWalls(player, TUNING) ? fire : nextPointToFire(player, round.openings)), act: false };
+    }
+    if (!isWalking || rival.state !== 'foot') return decision;
+    // 与对手的方向垂直的两个方向里，选择离火更近的那一个
+    const toRival = { x: rival.x - player.x, y: rival.y - player.y };
+    const side = (player.x - fire.x) * toRival.y - (player.y - fire.y) * toRival.x >= 0 ? 1 : -1;
+    return { ...toward(REST, { x: -toRival.y * side, y: toRival.x * side }), act: false };
+  };
+}
+
 // 站在一局开始的地方，从不转向，不停地按动作键：检查用它看一个新来的人按键之后得到什么
 const NEWCOMER_PRESS_SECONDS = 2 / 15;
 export function createStandAndPressBot() {

@@ -85,6 +85,7 @@ export const PLAYER_SOUNDS = [
   'throw',
   'hole',
   'land',
+  'kick',
   'dig',
   'standUp',
   'refuse',

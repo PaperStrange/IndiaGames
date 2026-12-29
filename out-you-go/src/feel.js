@@ -19,7 +19,7 @@ const TICK_SCALE = 1.25;
 // details 是这一次的情况，每种声音与 effect 从里面读取自己需要的部分：
 //   x, y      发生的位置，world 像素
 //   words     显示片刻的文字，例如 "OUT!"
-//   figure    words 属于的那个图形，一个 sprite 或 image，words 出现在它的上方或者下方
+//   bounds    words 属于的那个图形或者那两个图形占据的 Phaser.Geom.Rectangle，words 出现在它的上方或者下方
 //   notice    显示 words 的一个 text，它有自己的位置
 //   player    这件事属于哪个玩家，编号从 0 开始
 //   mark      玩家身上的标记，一个 image
@@ -58,12 +58,12 @@ export const EFFECTS = {
     scene.chips.explode(count, x, y);
   },
 
-  // 文字的底板从 figure 的上边缘开始，向上移动并逐渐淡出；上方的空间不够它移动时，它从 figure 的下边缘开始，向下移动。
+  // 文字的底板从 bounds 的上边缘开始，向上移动并逐渐淡出；上方的空间不够它移动时，它从 bounds 的下边缘开始，向下移动。
   // 所以图形露在外面，文字也一直在画面里。减少动态效果时它保持静止，到时间后消失
-  words(scene, { role }, { words, figure }) {
+  words(scene, { role }, { words, bounds }) {
     const text = addText(scene, 0, 0, words, SIZES.smallestText, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
     const { width, height } = text.getBounds();
-    const { centerX, top, bottom } = figure.getBounds();
+    const { centerX, top, bottom } = bounds;
     const rightmostX = scene.cameras.main.width - width / 2;
     const x = Math.min(Math.max(centerX, width / 2), rightmostX);
     const isAbove = top - height - WORDS_TRAVEL >= WORDS_TOP;

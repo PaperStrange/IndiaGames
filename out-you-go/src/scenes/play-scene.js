@@ -30,11 +30,16 @@ const HUD_LEFT_X = [22, 742];
 const LEADS_OFFSET_X = 218;
 // 身上的时钟在脚的下面，头的上面留给片刻显示的文字
 const CLOCK_OFFSET_Y = 74;
-const FINALE_SIGN_OFFSET_Y = -66;
+// 最后十秒的 "×2" 在一局的时钟的左边
+const FINALE_SIGN_PLACE = { x: 500, y: 32 };
 const FINALE_FIRE_SCALE = 1.35;
 
 // 没有结果的冲撞的原因（rules.js 的 missReason）与画面上说明它的文字
-const MISS_TEXT_KEYS = { safe: 'missSafe', down: 'missDown', wall: 'missWall', small: 'missSmall', far: 'missFar', aside: 'missAside' };
+const MISS_TEXT_KEYS = { down: 'missDown', safe: 'missSafe', small: 'missSmall', wall: 'missWall', nobody: 'missNobody' };
+// 两个冲撞的玩家相撞之后，推开与扔出去是 src/events.js 里的这两件事
+const CLASH_EVENTS = { push: 'clashPush', throw: 'clashThrow' };
+// 两个人都在火旁边的时候，两个停住的时钟之间至少留出这么多 world 像素
+const PAUSED_CLOCKS_GAP = { x: 124, y: 46 };
 
 // 两个人都想独自待在火旁边：按住动作键蓄力，松开就冲撞，把对方扔出墙外。规则都在 src/rules.js 里，
 // 这个 scene 读取输入，每一步执行一次规则，把新的状态画出来，并且用 happen 说明发生了什么（声音与画面写在 src/events.js 里）
@@ -56,11 +61,10 @@ export class PlayScene extends Phaser.Scene {
     this.updateGround = addGround(this, 'play');
     // 音量的那一行与目标在场地上的图形之前创建，图形从它们的上面经过。目标在整局里都写在时钟的下面
     addVolumeKeys(this);
-    addText(this, width / 2, 62, t(MODE_GOAL_KEYS[data.mode]), SIZES.smallestText).setOrigin(0.5, 0).setAlign('center');
+    addText(this, width / 2, 70, t(MODE_GOAL_KEYS[data.mode]), SIZES.smallestText).setOrigin(0.5, 0).setAlign('center');
 
     addRoom(this);
     this.fire = addFire(this);
-    this.finaleText = addText(this, TUNING.fire.x, TUNING.fire.y + FINALE_SIGN_OFFSET_Y, '', 36, 'gain').setOrigin(0.5).setDepth(2).setVisible(false);
     this.holes = [];
 
     this.people = this.state.players.map((player, index) => addPerson(this, index, PERSON_DEPTH));
@@ -70,6 +74,8 @@ export class PlayScene extends Phaser.Scene {
     this.refusalMarks = this.state.players.map(() => addMark('refused'));
     // clocks[index] 在玩家 index 独自在火旁边的时候显示他的温暖的时间
     this.clocks = this.state.players.map(() => addText(this, 0, 0, '', 32, 'gain').setOrigin(0.5).setDepth(CLOCK_DEPTH).setVisible(false));
+    // pausedClocks[index] 在两个人都在里面或者都在外面的时候代替它：灰色，前面是暂停的符号，没有人的时间在走
+    this.pausedClocks = this.state.players.map(() => addText(this, 0, 0, '', SIZES.smallestText, 'other').setOrigin(0.5).setDepth(CLOCK_DEPTH).setVisible(false));
     this.chips = addChips(this);
 
     this.createHud(width);
@@ -80,6 +86,7 @@ export class PlayScene extends Phaser.Scene {
 
   createHud(width) {
     this.timeText = addText(this, width / 2, 8, '', 30).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
+    this.finaleText = addText(this, FINALE_SIGN_PLACE.x, FINALE_SIGN_PLACE.y, '', 32, 'gain').setOrigin(0.5).setDepth(HUD_DEPTH).setVisible(false);
     this.playerHuds = HUD_LEFT_X.map((left, index) => {
       const mark = addPlayerMark(this, left + 18, 32, index).setDepth(HUD_DEPTH);
       const warmText = addText(this, left + 46, 8, '', 32).setDepth(HUD_DEPTH);
@@ -211,11 +218,12 @@ export class PlayScene extends Phaser.Scene {
     this.timeText.setText(t('time', { seconds: Math.ceil(secondsLeft) }));
     players.forEach((player, index) => {
       const { x, y } = player;
-      this.people[index].show(player, Math.min(1, player.runUpSeconds / TUNING.runUp.fullSeconds));
+      this.people[index].show(player);
       this.shields[index].setPosition(x, y).setVisible(player.safeSecondsLeft > 0);
       this.refusalMarks[index].setPosition(x, y);
       const warmSeconds = tenthsOf(player.warmSeconds);
       this.clocks[index].setPosition(x, y + CLOCK_OFFSET_Y).setText(warmSeconds).setVisible(alone === index);
+      this.pausedClocks[index].setPosition(x + this.pausedClockShift(index), y + CLOCK_OFFSET_Y).setText(t('clockPaused', { seconds: warmSeconds })).setVisible(alone === -1);
       const { warmText, leadsText } = this.playerHuds[index];
       warmText.setText(t('playerWarm', { number: index + 1, seconds: warmSeconds }));
       leadsText.setVisible(leader === index);
@@ -225,15 +233,30 @@ export class PlayScene extends Phaser.Scene {
     this.updateGround({ players: players.map(({ x, y }) => ({ x, y })), secondsLeft, reducedMotion: this.reducedMotion });
   }
 
+  // 两个玩家靠得很近时，两个停住的时钟向两边让开。返回玩家 index 的时钟水平移动的距离
+  pausedClockShift(index) {
+    const { [index]: player, [1 - index]: rival } = this.state.players;
+    if (Math.abs(player.y - rival.y) >= PAUSED_CLOCKS_GAP.y) return 0;
+    const isLeft = player.x === rival.x ? index === 0 : player.x < rival.x;
+    const missing = Math.max(0, PAUSED_CLOCKS_GAP.x - Math.abs(player.x - rival.x));
+    return isLeft ? -missing / 2 : missing / 2;
+  }
+
   // 规则在这一步里返回的一件事：它的声音与画面。洞留在墙上，直到一局结束
-  report({ id, player, x, y, reason }) {
+  report({ id, player, x, y, reason, inClash, winner, isFullClash }) {
     if (id === 'finale') {
       happen(this, 'finale', { notice: this.finaleText, words: t('signFinale', { factor: TUNING.finale.factor }) });
       return;
     }
     if (id === 'clash') {
       const [one, two] = this.state.players;
-      happen(this, 'clash', { x: (one.x + two.x) / 2, y: (one.y + two.y) / 2 });
+      // 文字写在输的玩家上面；没有人赢的时候写在两个人的上面
+      const bounds =
+        winner === null
+          ? Phaser.Geom.Rectangle.Union(this.people[0].body.getBounds(), this.people[1].body.getBounds())
+          : this.people[1 - winner].body.getBounds();
+      const equalWords = winner === null ? t('signSame') : t('signRedder');
+      happen(this, 'clash', { x: (one.x + two.x) / 2, y: (one.y + two.y) / 2, bounds, words: isFullClash ? equalWords : t('missSmall') });
       return;
     }
     if (id === 'hole') {
@@ -245,14 +268,16 @@ export class PlayScene extends Phaser.Scene {
       full: () => t('signFull'),
       breathless: () => t('signBreathless'),
       throw: () => t('signThrow'),
+      push: () => t('missSmall'),
       miss: () => t(MISS_TEXT_KEYS[reason]),
+      holdInSnow: () => t('signPress'),
     };
     const place = this.state.players[player];
-    happen(this, id, {
+    happen(this, inClash ? CLASH_EVENTS[id] : id, {
       x: place.x,
       y: place.y,
       player,
-      figure: this.people[player].body,
+      bounds: this.people[player].body.getBounds(),
       mark: this.refusalMarks[player],
       clock: this.clocks[player],
       words: words[id]?.(),

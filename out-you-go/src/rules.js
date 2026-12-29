@@ -47,6 +47,9 @@ function createPlayerState({ x, y, facing }) {
     // 从按下动作键算起的蓄力时间，0 表示没有蓄力
     runUpSeconds: 0,
     safeSecondsLeft: 0,
+    // 这一次在雪里待了多久，以及其中动作键一直按着的时间
+    snowSeconds: 0,
+    heldInSnowSeconds: 0,
     // dashing、pushed 与 flying 时移动的方向
     direction: null,
     // 最近一次冲撞：{ isFull, runUpSeconds, from, hasHit, isStoppedByWall, passed }，
@@ -117,23 +120,17 @@ function flyThroughWalls(from, dx, dy, openings, tuning) {
   return { ...to, hole: makesHole ? crossing : null };
 }
 
-// 一次没有撞到对手的冲撞为什么没有结果，返回一个原因的 id，画面上的说明见 src/events.js：
+// 一次没有撞到对手的冲撞为什么没有结果，返回一个原因的 id，画面上的说明见 src/scenes/play-scene.js 的 MISS_TEXT_KEYS。
+// 几个原因同时成立时，返回写在前面的那一个：
+//   down    对手正在飞或者插在雪里，冲撞从他上面经过
 //   safe    对手刚刚站起来，冲撞穿过了他
-//   down    对手正在飞或者插在雪里
-//   wall    墙挡住了冲撞
-//   small   对手就在前面，蓄力没有满，所以冲撞太短
-//   far     对手就在前面，蓄满的冲撞也到不了
-//   aside   对手不在冲撞的方向上
-export function missReason(player, rival, tuning) {
-  const { dash, direction } = player;
-  if (dash.passed !== null) return dash.passed;
-  const toRival = { x: rival.x - dash.from.x, y: rival.y - dash.from.y };
-  const ahead = toRival.x * direction.x + toRival.y * direction.y;
-  const beside = Math.abs(toRival.x * direction.y - toRival.y * direction.x);
-  if (dash.isStoppedByWall) return 'wall';
-  if (ahead <= 0 || beside >= tuning.dash.hitDistance) return 'aside';
-  if (dash.isFull) return 'far';
-  return ahead <= tuning.dash.speed * tuning.dash.fullSeconds + tuning.dash.hitDistance ? 'small' : 'far';
+//   small   蓄力没有满，所以冲撞太短
+//   wall    墙挡住了蓄满的冲撞
+//   nobody  蓄满的冲撞经过的地方没有人
+export function missReason({ passed, isFull, isStoppedByWall }) {
+  if (passed !== null) return passed;
+  if (!isFull) return 'small';
+  return isStoppedByWall ? 'wall' : 'nobody';
 }
 
 const stand = (player, seconds) => ({ ...player, state: 'standing', stateSecondsLeft: seconds, direction: null });
@@ -189,6 +186,9 @@ function stepOnFoot(player, { x, y, isHeld, isPressed }, seconds, openings, tuni
   return next;
 }
 
+// 在雪里待了 snowSeconds 之后，露在外面的两条腿踢过的次数
+export const kickCount = (snowSeconds, { snow }) => Math.floor(snowSeconds / snow.kickSeconds + SAME_SECONDS);
+
 // 有时限的状态走一步。hole 由飞行的身体留下
 function stepTimedState(player, input, seconds, openings, tuning, addEvent) {
   let next = { ...player, stateSecondsLeft: player.stateSecondsLeft - seconds };
@@ -206,9 +206,17 @@ function stepTimedState(player, input, seconds, openings, tuning, addEvent) {
     const flight = flyThroughWalls(player, direction.x * tuning.throw.speed * seconds, direction.y * tuning.throw.speed * seconds, openings, tuning);
     hole = flight.hole;
     next = { ...next, x: flight.x, y: flight.y };
-  } else if (player.state === 'snow' && input.isPressed) {
-    addEvent('dig');
-    next = { ...next, stateSecondsLeft: next.stateSecondsLeft - tuning.snow.digSeconds, digs: player.digs + 1 };
+  } else if (player.state === 'snow') {
+    const snowSeconds = player.snowSeconds + seconds;
+    if (kickCount(snowSeconds, tuning) > kickCount(player.snowSeconds, tuning)) addEvent('kick');
+    const heldSeconds = input.isHeld && !input.isPressed ? player.heldInSnowSeconds + seconds : 0;
+    const isLong = (value) => value >= tuning.snow.holdHintSeconds - SAME_SECONDS;
+    if (isLong(heldSeconds) && !isLong(player.heldInSnowSeconds)) addEvent('holdInSnow');
+    next = { ...next, snowSeconds, heldInSnowSeconds: heldSeconds };
+    if (input.isPressed) {
+      addEvent('dig');
+      next = { ...next, stateSecondsLeft: next.stateSecondsLeft - tuning.snow.digSeconds, digs: player.digs + 1 };
+    }
   }
   if (input.isPressed && !WORKING_STATES.includes(player.state)) addEvent('refused');
   if (next.stateSecondsLeft <= SAME_SECONDS) next = leaveState(next, tuning, addEvent);
@@ -219,7 +227,7 @@ function stepTimedState(player, input, seconds, openings, tuning, addEvent) {
 function leaveState(player, tuning, addEvent) {
   if (player.state === 'flying') {
     addEvent('land');
-    return { ...player, state: 'snow', stateSecondsLeft: tuning.snow.seconds, direction: null };
+    return { ...player, state: 'snow', stateSecondsLeft: tuning.snow.seconds, snowSeconds: 0, heldInSnowSeconds: 0, direction: null };
   }
   if (player.state === 'dashing') return stand(player, tuning.dash.standSeconds);
   const onFoot = { ...player, state: 'foot', stateSecondsLeft: 0, direction: null };
@@ -243,14 +251,15 @@ function resolveHits(players, tuning, addEvent) {
     else if (first.isFull && Math.abs(first.runUpSeconds - second.runUpSeconds) > SAME_SECONDS) {
       strikes = [first.runUpSeconds > second.runUpSeconds, second.runUpSeconds > first.runUpSeconds];
     }
-    addEvent('clash', null, { winner: strikes[0] === strikes[1] ? null : strikes.indexOf(true) });
+    addEvent('clash', null, { winner: strikes[0] === strikes[1] ? null : strikes.indexOf(true), isFullClash: first.isFull && second.isFull });
   }
+  const inClash = players.every(isDashing) && strikes.includes(true);
   return players.map((player, index) => {
     const rival = rivalOf(index);
     const passes = isDashing(player) && !isTouchable(rival);
     let next = passes ? { ...player, dash: { ...player.dash, passed: rival.safeSecondsLeft > 0 ? 'safe' : 'down' } } : player;
     if (strikes[index]) {
-      addEvent(player.dash.isFull ? 'throw' : 'push', index, { rival: 1 - index });
+      addEvent(player.dash.isFull ? 'throw' : 'push', index, { inClash });
       next = { ...next, throws: next.throws + (player.dash.isFull ? 1 : 0), dash: { ...next.dash, hasHit: true } };
       if (!strikes[1 - index]) next = stand(next, tuning.dash.standAfterHitSeconds);
     }
@@ -299,7 +308,7 @@ export function stepRound(round, inputs, seconds, tuning) {
   const players = resolveHits(moved, tuning, addEvent);
   players.forEach((player, index) => {
     const hasEnded = round.players[index].state === 'dashing' && player.state === 'standing';
-    if (hasEnded && !player.dash.hasHit) addEvent('miss', index, { reason: missReason({ ...player, direction: round.players[index].direction }, players[1 - index], tuning) });
+    if (hasEnded && !player.dash.hasHit) addEvent('miss', index, { reason: missReason(player.dash) });
   });
 
   const warm = aloneInside(players, tuning);
