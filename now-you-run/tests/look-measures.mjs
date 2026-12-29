@@ -5,7 +5,8 @@
 // 每一项的界限。两个对比度来自 WCAG 2.2 的 1.4.3 与 1.4.11，figureContrast 用于玩家、场地上其余的图形与画面上的图标；
 // textCssPixels 是一段文字在 PHONE_VIEWPORT 这样的横屏手机上最小的字号，单位是 CSS 像素。
 // outlineOverlap 与 textCssPixels 是团队自己的约定，没有外部来源
-export const FLOORS = { textContrast: 4.5, figureContrast: 3, outlineOverlap: 0.6, textCssPixels: 14 };
+// turnShare 与 turnRatio：追与跑反过来的那一下，0.2 秒里至少改变这么多的画面，并且至少是平常一秒的这么多倍
+export const FLOORS = { textContrast: 4.5, figureContrast: 3, outlineOverlap: 0.6, textCssPixels: 14, turnShare: 0.15, turnRatio: 2 };
 export const PHONE_VIEWPORT = { width: 844, height: 390 };
 
 // 两个画面在一个像素上的差距到这么多，就算这个像素属于被改变的对象；小于它的是取整的误差

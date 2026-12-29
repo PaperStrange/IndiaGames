@@ -1,4 +1,4 @@
-// Slant：游戏像一个会还手的菜单。每个玩家是一条长板的尖端，长板从他自己那一侧伸出来，角度固定。
+// Slant：游戏像一个会还手的菜单。每个玩家是一条长板的尖端，长板从他自己那一侧伸出来。
 // 长板、条纹与文字都倾斜。追的玩家身后的长板很宽，跑的玩家身后的很窄；追与跑反过来的时候，两条长板交换宽度。
 // 玩家靠近彼此时，他们身后出现一个有尖角的白色爆发图形。有人被抓到时，黄色的地面变成白色。
 // 写法的说明在 src/look.js，这个 look 的来历在 docs/jam-readiness-2026-12-22/LOOK.md（编号 7）。
@@ -13,23 +13,27 @@ import { prefersReducedMotion } from '../motion.js';
 const SIZE = 124;
 const CENTRE = SIZE / 2;
 
-// 每个玩家的长板。side 是它伸向的一侧：-1 是左边，1 是右边。angle 是弧度。
+// 每个玩家的长板。side 是它伸向的一侧：-1 是左边，1 是右边。
+// angle 是标题与结算画面上的倾斜角度，单位是弧度；farY 是一局里长板远端的高度，远端固定，尖端跟着玩家。
 // layers 从外到内排列：inset 是这一层的长边向里缩进的 world 像素，start 是它从离尖端多远的地方开始
 const SLABS = [
   {
     side: -1,
     angle: -0.15,
+    farY: 540,
     layers: [{ ink: 'black', inset: 0, start: 0 }, { ink: 'white', inset: 3, start: 3 }, { ink: 'black', inset: 7, start: 7 }],
   },
-  { side: 1, angle: 0.19, layers: [{ ink: 'black', inset: 0, start: 0 }, { ink: 'white', inset: 5, start: 5 }] },
+  { side: 1, angle: 0.19, farY: 250, layers: [{ ink: 'black', inset: 0, start: 0 }, { ink: 'white', inset: 5, start: 5 }] },
 ];
+// 一局里长板远端的横坐标，在画面外面
+const SLAB_FAR_X = { '-1': -240, 1: 1520 };
 const SLAB_LENGTH = 1520;
 const SLAB_TIP_HALF_HEIGHT = 30;
 const SLAB_FAR_HALF_HEIGHT = 80;
 // 长板的宽度相对于平时的倍数：追的玩家、谁也不追谁的时候、跑的玩家
-const HUNTER_WIDTH = 2;
+const HUNTER_WIDTH = 3.2;
 const CALM_WIDTH = 0.8;
-const RUNNER_WIDTH = 0.4;
+const RUNNER_WIDTH = 0.3;
 // 宽度从一个数值换到另一个需要的时间
 const WIDTH_CHANGE_SECONDS = 0.12;
 
@@ -41,6 +45,8 @@ const BURST_LAYERS = [
 // 两个玩家的距离（world 像素）：小于 BURST_FAR 时爆发图形开始出现，到 BURST_NEAR 时是完整的大小
 const BURST_FAR = 260;
 const BURST_NEAR = 140;
+// 一局里爆发图形的大小。它跟着两个玩家移动，太大的时候平常的一秒也有很多画面在变
+const PROXIMITY_BURST_SCALE = 0.55;
 // 标题画面上的爆发图形结束在选择按钮的上方，白色的按钮因此留在黄色的背景上
 const TITLE_BURST_SCALE = 0.72;
 
@@ -93,20 +99,23 @@ function drawControlCorner(graphics, inks) {
   fillShape(graphics, inks.white, [[1084, 0], [1280, 0], [1280, 107], [1098, 96]]);
 }
 
-// 长板的尖端在 (0, 0)，用 setPosition 把它移到玩家的位置。width 是相对于平时的倍数，黑边与白边的宽度保持不变
-function drawSlab(graphics, inks, { side, layers }, width) {
+// 长板的尖端在 (0, 0)，用 setPosition 把它移到玩家的位置。far 是远端中点相对于尖端的位置，
+// width 是相对于平时的倍数，黑边与白边的宽度保持不变
+function drawSlab(graphics, inks, { side, layers }, width, far) {
   graphics.clear();
   for (const { ink, inset, start } of layers) {
-    const near = side * start;
-    const far = side * SLAB_LENGTH;
-    const tip = SLAB_TIP_HALF_HEIGHT * width - inset;
+    const nearX = side * start;
+    const nearY = (far.y * nearX) / far.x;
+    const tip = Math.max(0, SLAB_TIP_HALF_HEIGHT * width - inset);
     const end = SLAB_FAR_HALF_HEIGHT * width - inset;
-    fillShape(graphics, inks[ink], [[near, -tip], [far, -end], [far, end], [near, tip]]);
+    fillShape(graphics, inks[ink], [[nearX, nearY - tip], [far.x, far.y - end], [far.x, far.y + end], [nearX, nearY + tip]]);
   }
   return graphics;
 }
 
-const addSlab = (scene, inks, slab) => drawSlab(scene.add.graphics().setRotation(slab.angle), inks, slab, 1);
+// 标题与结算画面上的长板是一个固定的图形，整体倾斜
+const addSlab = (scene, inks, slab) =>
+  drawSlab(scene.add.graphics().setRotation(slab.angle), inks, slab, 1, { x: slab.side * SLAB_LENGTH, y: 0 });
 
 function addBurst(scene, inks) {
   const graphics = scene.add.graphics();
@@ -195,7 +204,7 @@ export const slant = {
       const decidedGround = scene.add.rectangle(640, 360, 1280, 720, inks.white).setVisible(false);
       const stripes = scene.add.graphics();
       drawStripes(stripes, inks);
-      const slabs = SLABS.map((slab) => addSlab(scene, inks, slab));
+      const slabs = SLABS.map(() => scene.add.graphics());
       const burst = addBurst(scene, inks).setVisible(false);
       // 分数身后的两块黑板
       const boards = scene.add.graphics();
@@ -213,12 +222,11 @@ export const slant = {
         drawnAtSeconds = secondsLeft;
         const largestChange = (passedSeconds * (HUNTER_WIDTH - RUNNER_WIDTH)) / WIDTH_CHANGE_SECONDS;
         players.forEach(({ x, y }, index) => {
-          slabs[index].setPosition(x, y);
           const wanted = slabWidth(hunter, index);
           const width = widths[index] ?? wanted;
-          const next = reducedMotion ? wanted : width + Math.min(largestChange, Math.max(-largestChange, wanted - width));
-          if (next !== widths[index]) drawSlab(slabs[index], inks, SLABS[index], next);
-          widths[index] = next;
+          widths[index] = reducedMotion ? wanted : width + Math.min(largestChange, Math.max(-largestChange, wanted - width));
+          const slab = SLABS[index];
+          drawSlab(slabs[index].setPosition(x, y), inks, slab, widths[index], { x: SLAB_FAR_X[slab.side] - x, y: slab.farY - y });
         });
 
         const [one, two] = players;
@@ -227,7 +235,7 @@ export const slant = {
         burst.setVisible(size > 0);
         if (size === 0) return;
         const pulse = reducedMotion ? 0 : 0.04 * Math.sin(secondsLeft * Math.PI * 4);
-        burst.setPosition((one.x + two.x) / 2, (one.y + two.y) / 2).setScale(size * (1 + pulse));
+        burst.setPosition((one.x + two.x) / 2, (one.y + two.y) / 2).setScale(PROXIMITY_BURST_SCALE * size * (1 + pulse));
       };
     },
 
