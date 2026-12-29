@@ -398,16 +398,23 @@ function createShopTextures(graphics) {
     graphics.clear();
   }
 
-  // 飞蛾：两对翅膀与一个身体；'perch' 是灯旁边空着的一个位置
-  const drawMoth = (color, growth) => {
-    graphics.fillStyle(color);
-    graphics.fillPoints([{ x: 18 - growth, y: 15 }, { x: 3 - growth, y: 3 - growth }, { x: 5 - growth, y: 18 + growth }], true);
-    graphics.fillPoints([{ x: 18 + growth, y: 15 }, { x: 33 + growth, y: 3 - growth }, { x: 31 + growth, y: 18 + growth }], true);
-    graphics.fillEllipse(12, 22, 12 + 2 * growth, 10 + 2 * growth).fillEllipse(24, 22, 12 + 2 * growth, 10 + 2 * growth);
+  // 飞蛾停着的样子：两片向下张开的翅膀，每一片上有一个圆斑，中间是身体，头上有两根触角；'perch' 是灯旁边空着的一个位置。
+  // 只写左边，右边是它的镜像
+  const mothMiddle = 18;
+  const drawMoth = (color, lineWidth) => {
+    graphics.fillStyle(color).lineStyle(lineWidth, color);
+    for (const side of [-1, 1]) {
+      const at = (distance, y) => ({ x: mothMiddle + side * distance, y });
+      const wing = [at(2, 10), at(9, 9), at(15, 21), at(12, 26), at(7, 25), at(2, 21)];
+      graphics.fillPoints(wing, true).strokePoints(wing, true, true);
+      graphics.lineBetween(mothMiddle + side, 8, mothMiddle + side * 7, 3);
+    }
+    graphics.fillEllipse(mothMiddle, 17, 5 + lineWidth, 19 + lineWidth);
   };
-  drawMoth(PALETTE.edge, 3);
-  drawMoth(PALETTE.spark, 0);
-  graphics.fillStyle(PALETTE.edge).fillRect(16.5, 8, 3, 18);
+  drawMoth(PALETTE.edge, 6);
+  drawMoth(PALETTE.spark, 2);
+  graphics.fillStyle(PALETTE.edge).fillCircle(mothMiddle - 8, 19, 2.5).fillCircle(mothMiddle + 8, 19, 2.5);
+  graphics.lineStyle(1.5, PALETTE.edge).lineBetween(mothMiddle - 4, 11, mothMiddle - 4, 24).lineBetween(mothMiddle + 4, 11, mothMiddle + 4, 24);
   graphics.generateTexture('moth', 36, 32);
   graphics.clear();
 
