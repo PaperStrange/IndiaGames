@@ -111,6 +111,7 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 | 08:28, before night item 4 | 8:28 | 28% | 54% | 40% | | |
 | 08:40, after night item 4 | 8:40 | 30% | 55% | 40% | 214,407 at 08:47 | `cf94608d-41be-4d9c-be73-c6990978b60c` |
 | 09:02, during night item 7 | 9:02 | 33% | 55% | 40% | | |
+| 09:13, before night item 9 | 9:13 | 34% | 55% | 40% | | |
 
 ## Night lists
 
@@ -118,7 +119,7 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 |---|---|---|---|---|
 | 1, first rest | 07:44 UTC, 7:44 | 08:45 UTC, 8:45 | 4 of 4: `9fa79a21`, `5f5a698a`, the reports `night-1-3.md` and `night-1-4.md` | None |
 | 2, first rest | 08:45 UTC, 8:45 | 08:47 UTC, 8:47 | No item: no defect that a test reproduces | None |
-| 3, first rest | 08:48 UTC, 8:48 | 09:14 UTC, 9:14 | 2 of 3: the reports `night-3-6.md` and `night-3-7.md`. Item 8 had no launch, because no defect against the design was found | None |
+| 3, first rest | 08:48 UTC, 8:48 | 09:12 UTC, 9:12 | 2 of 3: the reports `night-3-6.md` and `night-3-7.md`. Item 8 had no launch, because no defect against the design was found | None |
 
 ## Packages
 

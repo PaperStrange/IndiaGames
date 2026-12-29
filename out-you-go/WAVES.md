@@ -176,7 +176,7 @@ List 3 ends at about hour 10:00 (10:00 UTC) without item 8, and at about hour 10
 
 Forecast of the week at hour 8:40 (08:40 UTC): `seven_day` reads 55%, so 15 points are left up to 70%. Night items 1 to 4 took 2 points with the lead's calls, 0.5 for each brief, which gives 30 briefs; the rate of hour 6:48, 0.71 for each brief, gives 21. List 3 with this card takes up to 4 briefs. The 9 briefs of the two packages stay protected, and wave 2, the second playtest, the freeze and the second rest, 8 briefs together, still fit at 21 (4 + 9 + 8 = 21). `five_hour` reads 30% at hour 8:40 and resets at hour 9:40 (09:40 UTC).
 
-List 4, written at 09:15 UTC, hour 9:15, from 09:20 UTC, hour 9:20. One item, with branch, check and commit as in list 1.
+List 4, written at 09:13 UTC, hour 9:13, from 09:14 UTC, hour 9:14. One item, with branch, check and commit as in list 1.
 
 | Item | Agent | Writes | Step | Branch | Command that judges it | Tier | Clock limit, minutes | Result |
 |---|---|---|---|---|---|---|---|---|
