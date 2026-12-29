@@ -15,6 +15,7 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 | Pitch step, row d: verdict, readers, pictures | 0:34 to 0:39 | 00:37 UTC, 0:37 | 00:38 UTC, 0:38 | 2 |
 | The pick: "Pick 1, next 2" | 0:45 to 0:55 | 00:38 UTC, 0:38 | 00:47 UTC, 0:47 | 9 |
 | Branch and scaffold, with the names and the full check | 1:00 to 2:00 | 00:47 UTC, 0:47 | 00:52 UTC, 0:52 | 5 |
+| First playable, with the design record and three looks | 1:00 to 6:00 | 00:53 UTC, 0:53 | 01:58 UTC, 1:58 | 65 |
 
 ## Summaries
 
@@ -39,6 +40,7 @@ The lead read the three word lists. No agent looked at a picture.
 
 | Gate or wave | Commit | Name | Bytes | SHA-256 | Output of the command | Network off | The owner's side was told |
 |---|---|---|---|---|---|---|---|
+| 1, first playable, gate 4 | `20e8cdc8` | `out-you-go-20e8cdc.html` | 1,735,220 | `30e27f5ce71c316377f57565a5970c2fa3938f6b096abbced68651f66a611b51` | "Out You Go!", title after 0.5 s, no error, no request to a server | yes | open |
 
 ## Usage readings
 
@@ -52,6 +54,7 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 | 00:32 | 0:32 | 22% | 29% | 22% | | |
 | 00:47, the pick | 0:47 | 28% | 31% | 23% | 282,325 | none |
 | 01:40 | 1:40 | 48% | 37% | 26% | 339,287 | none |
+| 01:54 | 1:54 | 52% | 38% | 27% | | |
 
 ## Night lists
 
