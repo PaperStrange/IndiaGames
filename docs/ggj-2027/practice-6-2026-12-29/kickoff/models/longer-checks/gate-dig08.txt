@@ -1,0 +1,9 @@
+rule {"round":60,"fill":0.7,"keep":1,"breath":0.35,"dashSmall":0.14,"dashFull":0.38,"stand":0.35,"standSmall":0.35,"hitStand":0.15,"walk":230,"holdWalk":130,"dashSpeed":640,"pushSpeed":450,"push":0.2,"throwSpeed":900,"throwTime":0.5,"snow":1.2,"dig":0.08,"shield":0.6,"double":2,"octant":1,"eye":25,"clash":2,"margin":1}
+Act v Act 47.8 to 46.6, draw 5.6, mean of the seats 47.2; N2 100.0; throws 20.4; warm for each 30.0
+condition 1: Act v never 100.0 to 0.0, draw 0.0; answer v Act 0.1 to 99.9, draw 0.0
+condition 2: a winner in 21.1 of waiting rounds, 94.4 of acting rounds
+condition 3: behind v Act 13.4 to 82.0, draw 4.6, limit 47.2
+condition 4, plan b, 200 rounds: 0.14 s 1.0; 0.15 s 1.0; 0.2 s 1.0; 0.35 s 1.0; 0.38 s 3.5; 0.5 s 1.0; 0.6 s 2.5; 0.7 s 3.5; 1 s 1.0; 1.2 s 3.0; 1.7 s 5.5; 2.2 s 27.5; limit 47.2
+2.2 s over 1000 rounds: 28.2 to 66.5, draw 5.3
+full preparation: small dash at once v Act 0.0 to 99.5, draw 0.5
+E2 189 of 1000

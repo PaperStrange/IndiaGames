@@ -1,0 +1,5 @@
+rule {"round":60,"fill":0.7,"keep":1,"breath":0.35,"dashSmall":0.14,"dashFull":0.38,"stand":0.35,"standSmall":0.35,"hitStand":0.15,"walk":230,"holdWalk":130,"dashSpeed":640,"pushSpeed":450,"push":0.2,"throwSpeed":900,"throwTime":0.5,"snow":1.2,"dig":0.12,"shield":0.6,"double":2,"octant":1,"eye":25,"clash":2,"margin":1}
+Act digging 7.5 a second v Act digging five a second: 53.4 to 39.4, draw 7.2; lead 14.0
+Act digging 10 a second v Act digging five a second: 56.8 to 37.1, draw 6.1; lead 19.7
+Act digging 2.5 a second v Act digging five a second: 40.9 to 51.0, draw 8.1; lead -10.1
+Act digging none v Act digging five a second: 36.6 to 57.7, draw 5.7; lead -21.1

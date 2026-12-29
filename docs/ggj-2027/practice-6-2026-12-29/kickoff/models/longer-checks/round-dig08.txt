@@ -1,0 +1,12 @@
+rule {"round":60,"fill":0.7,"keep":1,"breath":0.35,"dashSmall":0.14,"dashFull":0.38,"stand":0.35,"standSmall":0.35,"hitStand":0.15,"walk":230,"holdWalk":130,"dashSpeed":640,"pushSpeed":450,"push":0.2,"throwSpeed":900,"throwTime":0.5,"snow":1.2,"dig":0.08,"shield":0.6,"double":2,"octant":1,"eye":25,"clash":2,"margin":1}
+seconds of 60: one alone 50.8, both inside 4.0, nobody 5.2
+returns a round: seat 1 10.0, seat 2 9.9
+first rise from the snow at second: n 1000, 10% 3.23, middle 3.25, 90% 3.30
+from the rise to the own next full dash: n 18401, 10% 1.73, middle 2.15, 90% 4.42
+returns that end with the next throw of the same player: 33.3%
+seconds between two throws: n 21167, 10% 0.92, middle 2.95, 90% 3.75
+landing 1 to 8 in the middle round: 2.4, 5.3, 8.6, 11.3, 14.4, 17.1, 20.2, 23.0
+rounds in which one player makes the first four throws: 14.7%
+rounds in which each player has been thrown at least twice by second 50: 97.6%
+rounds in which a throw in the last ten seconds: 99.6%
+rounds in which the leader at second 50 loses or draws: 18.7%
