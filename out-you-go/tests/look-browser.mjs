@@ -583,6 +583,36 @@ async function checkSamplerField(browser) {
   assert.ok(new Set(angles).size > 1, 'some pictures are turned');
   console.log(`ok   torn-sampler: ${angles.length} pictures of dashes and a flight, angles ${[...new Set(angles)].join(', ')}`);
 
+  // 从屋里向上扔出玩家 1：墙上多一个洞和一束线，长线的终点在他身边；他回到屋里之后长线收起
+  const readThreads = () =>
+    page.evaluate(() => {
+      const play = window.game.scene.getScene('play');
+      const [player] = play.state.players;
+      return {
+        holes: play.holes.length,
+        looseEnds: play.looseEnds.length,
+        distances: play.threadEnds.map((end) => Math.hypot(end.x - player.x, end.y - player.y)),
+        drawn: play.longThread.commandBuffer.length > 0,
+      };
+    });
+  const movePlayers = (changes) =>
+    page.evaluate(([first]) => {
+      const play = window.game.scene.getScene('play');
+      const [one, two] = play.state.players;
+      const rest = { state: 'foot', runUpSeconds: 0, stateSecondsLeft: 0, safeSecondsLeft: 0, direction: null };
+      play.state = { ...play.state, players: [{ ...one, ...rest, ...first }, { ...two, ...rest, x: 1080, y: 560 }] };
+      play.showRound();
+    }, [changes]);
+  await movePlayers({ state: 'flying', x: 640, y: 320, stateSecondsLeft: TUNING.throw.seconds, direction: { x: 0, y: -1 } });
+  await stepper.step(Math.ceil(TUNING.throw.seconds * 60) + 2);
+  const thrown = await readThreads();
+  assert.deepEqual([thrown.holes, thrown.looseEnds, thrown.distances.length, thrown.drawn], [1, 1, 1, true], 'a throw leaves one hole, one loose end and one long thread');
+  assert.ok(thrown.distances[0] <= 30, `the long thread ends ${thrown.distances[0].toFixed(0)} px from the thrown body`);
+  await movePlayers({ x: 640, y: 320 });
+  const home = await readThreads();
+  assert.deepEqual([home.looseEnds, home.distances.length, home.drawn], [1, 0, false], 'the long thread is gone when the player is inside');
+  console.log(`ok   torn-sampler: a throw leaves 1 hole and 1 loose end, the long thread ends ${thrown.distances[0].toFixed(0)} px from the body and is gone inside`);
+
   const flips = await page.evaluate(() => {
     const play = window.game.scene.getScene('play');
     return [false, true].map((reducedMotion) => {

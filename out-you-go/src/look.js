@@ -26,6 +26,8 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //   stitchSize  可以省略。图形按格子画成的 look 写出格子的边长：src/person.js 把身体放在整格上，只按 90 度转动身体，
 //            用换 texture 代替脸的 tint 与缩放；textures 要画出 art.js 的 PLAYER_LOOKS 与 FACE_TEXTURES 里的新姿势与脸
 //   facePlaces  可以省略。按玩家编号排列，每一项是 { 姿势: { x, y } }，脸的中心在玩家图形里的坐标
+//   holeRims  可以省略。按玩家编号排列的 { x, y }：洞边线头的位置，从洞的中心算起。写了它的 look 在洞上挂松开的线，
+//            屋外的玩家身上有一条连到他最新的洞的长线
 //   textures 可以省略。{ texture 的 key: { width, height, draw(context, inks) } }，代替 art.js 里同名的图形。
 //            有 'rug-one' 与 'rug-two' 的 look，独自在屋里的玩家有地毯
 export const ROLES = ['ground', 'edge', 'floor', 'wall', 'light', 'fire', 'fireHeart', 'face', 'faceHot', 'faceInk', 'chip', 'control'];

@@ -1,5 +1,21 @@
 import * as Phaser from 'phaser';
-import { addFire, addGround, addHole, addOpeningFrame, addPlayerMark, addRoom, addRug, addText, RING_CLOSE_TEXTURES, SIZES } from '../art.js';
+import {
+  addFire,
+  addGround,
+  addHole,
+  addLongThread,
+  addLooseEnd,
+  addOpeningFrame,
+  addPlayerMark,
+  addRoom,
+  addRug,
+  addText,
+  holeRimOf,
+  LONG_THREAD,
+  PALETTE,
+  RING_CLOSE_TEXTURES,
+  SIZES,
+} from '../art.js';
 import {
   addMuteControl,
   addVolumeKeys,
@@ -18,7 +34,7 @@ import { addLessons } from '../lessons.js';
 import { MODE_GOAL_KEYS, PLAYER_NAME_KEYS } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import { addPerson } from '../person.js';
-import { aloneInside, createRoundState, dropRunUps, isFinale, isTap, leaderOf, roundEndReason, roundResult, stepRound, tenthsOf } from '../rules.js';
+import { aloneInside, createRoundState, dropRunUps, isFinale, isTap, isWithinWalls, leaderOf, roundEndReason, roundResult, stepRound, tenthsOf } from '../rules.js';
 import { TUNING } from '../tuning.js';
 
 const HUD_DEPTH = 10;
@@ -50,6 +66,24 @@ const MISS_EVENTS = { down: 'miss', safe: 'missSafe', small: 'miss', wall: 'miss
 const CLASH_EVENTS = { push: 'clashPush', throw: 'clashThrow' };
 // 两个人都在火旁边的时候，两个停住的时钟之间至少留出这么多 world 像素
 const PAUSED_CLOCKS_GAP = { x: 124, y: 46 };
+
+// 长线是一条向下垂的曲线，终点在玩家脚下
+const THREAD_SAG = 60;
+const THREAD_FOOT_OFFSET_Y = 24;
+const THREAD_POINTS = 24;
+
+// ties 的每一项是 { from, body }：从洞边 from 到玩家 body 的一条线。isTight 时线拉直。返回每条线的终点
+function drawThreads(graphics, ties, isTight) {
+  graphics.clear();
+  return ties.map(({ from, body }) => {
+    const start = new Phaser.Math.Vector2(from.x, from.y);
+    const end = new Phaser.Math.Vector2(body.x, body.y + THREAD_FOOT_OFFSET_Y);
+    const control = start.clone().lerp(end, 0.5).add({ x: 0, y: isTight ? 0 : THREAD_SAG });
+    graphics.lineStyle(LONG_THREAD.width, PALETTE.wall);
+    new Phaser.Curves.QuadraticBezier(start, control, end).draw(graphics, THREAD_POINTS);
+    return { x: end.x, y: end.y };
+  });
+}
 
 // 站住的玩家四周的圆环，每过四分之一的站住的时间多合上四分之一。剩下的时间比较短的时候，它从中间的一步开始
 function ringOf({ stateSecondsLeft }) {
@@ -84,6 +118,12 @@ export class PlayScene extends Phaser.Scene {
     this.showRug = addRug(this);
     this.fire = addFire(this);
     this.holes = [];
+    // looseEnds 是每个洞边松开的线。threadStarts[index] 是玩家 index 身上长线的起点，他回到屋里之后是 null；
+    // threadEnds 是此刻画出的长线的终点
+    this.looseEnds = [];
+    this.longThread = addLongThread(this);
+    this.threadStarts = this.state.players.map(() => null);
+    this.threadEnds = [];
     this.openingFrames = this.state.openings.map((opening) => addOpeningFrame(this, opening));
 
     this.people = this.state.players.map((player, index) => addPerson(this, index, PERSON_DEPTH));
@@ -260,10 +300,21 @@ export class PlayScene extends Phaser.Scene {
       this.lessons.follow(index, player);
     });
     this.showRug(alone);
+    this.showThreads();
     // 火焰每隔 FIRE_FLICKER_SECONDS 左右翻转一次；减少动态效果时不动
     const isMirrored = !this.reducedMotion && Math.floor(this.state.elapsedSeconds / FIRE_FLICKER_SECONDS) % 2 === 1;
     this.fire.setFlipX(isMirrored).setScale(isFinale(this.state, TUNING) ? FINALE_FIRE_SCALE : 1);
     this.updateGround({ players: players.map(({ x, y }) => ({ x, y })), secondsLeft, reducedMotion: this.reducedMotion });
+  }
+
+  // 长线从玩家最新的洞连到他身上，他回到屋里时收起。一局结束时线拉直
+  showThreads() {
+    const ties = [];
+    this.state.players.forEach((player, index) => {
+      if (player.state !== 'flying' && isWithinWalls(player, TUNING)) this.threadStarts[index] = null;
+      if (this.threadStarts[index] !== null) ties.push({ from: this.threadStarts[index], body: player });
+    });
+    this.threadEnds = drawThreads(this.longThread, ties, this.state.finished);
   }
 
   // 玩家 index 的时钟的纵坐标
@@ -298,6 +349,11 @@ export class PlayScene extends Phaser.Scene {
     if (id === 'hole') {
       this.holes.push(addHole(this, x, y, player));
       this.openingFrames.push(addOpeningFrame(this, event));
+      const rim = holeRimOf(x, y, player);
+      if (rim !== undefined) {
+        this.looseEnds.push(addLooseEnd(this, rim, this.looseEnds.length, this.reducedMotion));
+        this.threadStarts[player] = rim;
+      }
       happen(this, 'hole', { x, y, player });
       return;
     }
@@ -366,6 +422,7 @@ export class PlayScene extends Phaser.Scene {
   // 一局结束。reason 是 roundEndReason 返回的原因，也是结算画面的标题在 locales.js 里的 key
   finish(reason) {
     this.state = { ...this.state, finished: true };
+    this.showThreads();
     happen(this, 'over', { data: { ...roundResult(this.state, reason, TUNING), inputs: this.inputs } });
   }
 }

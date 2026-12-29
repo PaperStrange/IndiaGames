@@ -8,7 +8,8 @@ export const STITCH = 6;
 const INKS = { cloth: '#e6d5ae', snow: '#ffffff', dark: '#24140f', red: '#a8142a', blue: '#1c3f86', green: '#17603a' };
 
 // 'C' 是露出来的布，画成整格的底色
-export const LETTER_INKS = { K: 'dark', W: 'snow', R: 'red', B: 'blue', G: 'green', C: 'cloth' };
+// 'k' 是半针，只绣一条斜线
+export const LETTER_INKS = { K: 'dark', k: 'dark', W: 'snow', R: 'red', B: 'blue', G: 'green', C: 'cloth' };
 
 const STITCH_INSET = 1.3;
 const THREAD_WIDTH = 4;
@@ -42,8 +43,10 @@ export function bakeTable(context, table, inks, { x = 0, y = 0, hasMargin = true
     const far = STITCH - STITCH_INSET;
     context.strokeStyle = ink;
     context.beginPath();
-    context.moveTo(left + near, top + near);
-    context.lineTo(left + far, top + far);
+    if (letter !== 'k') {
+      context.moveTo(left + near, top + near);
+      context.lineTo(left + far, top + far);
+    }
     context.moveTo(left + far, top + near);
     context.lineTo(left + near, top + far);
     context.stroke();
@@ -238,11 +241,19 @@ const holeTable = (body) =>
       .map((letter, column) => {
         if (letter === '.') return '.';
         const isRim = [body[row - 1]?.[column], body[row + 1]?.[column], line[column - 1], line[column + 1]].some((next) => (next ?? '.') === '.');
-        return isRim && (column + 2 * row) % 4 !== 0 ? 'K' : 'C';
+        if (!isRim || (column + 2 * row) % 4 === 0) return 'C';
+        return (column * 3 + row) % 9 === 0 ? 'k' : 'K';
       })
       .join(''),
   );
 export const HOLES = FIGURES.map(({ fly }) => holeTable(fly));
+
+// 松开的线挂在洞边最靠下的半针上。坐标从洞的中心算起
+const holeRims = HOLES.map((table) => {
+  const row = table.findLastIndex((line) => line.includes('k'));
+  const { x, y } = figureOrigin(table);
+  return { x: x + (table[row].indexOf('k') + 0.5) * STITCH - PERSON_FIGURE.width / 2, y: y + (row + 0.5) * STITCH - PERSON_FIGURE.height / 2 };
+});
 
 // 扯断的线是画面里仅有的光滑曲线。三束，每束画在 72 × 96 里；每条是 [x0, y0, cx, cy, x, y]
 export const THREADS = [
@@ -440,9 +451,13 @@ export const tornSampler = {
 
   stitchSize: STITCH,
   facePlaces,
+  holeRims,
 
   textures: {
     ...peopleTextures,
+    hole: figureTexture(HOLES[0]),
+    'hole-two': figureTexture(HOLES[1]),
+    ...Object.fromEntries(THREADS.map((curves, index) => [`threads-${index + 1}`, { width: 72, height: 96, draw: (context, inks) => bakeThreads(context, curves, inks) }])),
     'rug-one': tableTexture(RUGS[0]),
     'rug-two': tableTexture(RUGS[1]),
     fire: tableTexture(FIRE_TABLE),

@@ -157,6 +157,24 @@ export const addFire = (scene) => scene.add.image(TUNING.fire.x, TUNING.fire.y, 
 // 玩家 index 的身体在墙上留下的洞，中心在 x 与 y
 export const addHole = (scene, x, y, index) => scene.add.image(x, y, HOLE_TEXTURES[index]).setDepth(FIELD_DEPTH);
 
+// 有 holeRims 的 look：每个洞上挂一束松开的线，屋外的人身上拴着一条长线
+const LOOSE_END_ORIGIN = { x: 6 / 72, y: 8 / 96 };
+const LOOSE_END_SWING = { degrees: 4, milliseconds: 900 };
+export const LONG_THREAD = { depth: FIELD_DEPTH + 0.5, width: 4 };
+
+// 玩家 index 在 (x, y) 撞出的洞边上线头的位置
+export const holeRimOf = (x, y, index) => (look.holeRims === undefined ? undefined : { x: x + look.holeRims[index].x, y: y + look.holeRims[index].y });
+
+// 洞边松开的线，count 决定用三束里的哪一束。减少动态效果时不摆动
+export function addLooseEnd(scene, { x, y }, count, reducedMotion) {
+  const { degrees, milliseconds } = LOOSE_END_SWING;
+  const end = scene.add.image(x, y, `threads-${(count % 3) + 1}`).setOrigin(LOOSE_END_ORIGIN.x, LOOSE_END_ORIGIN.y).setDepth(FIELD_DEPTH);
+  if (!reducedMotion) scene.tweens.add({ targets: end.setAngle(-degrees), angle: degrees, duration: milliseconds, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  return end;
+}
+
+export const addLongThread = (scene) => scene.add.graphics().setDepth(LONG_THREAD.depth);
+
 // 一个开口四周的边框，平时看不见，feel.js 的 blink 让它显示片刻
 const OPENING_FRAME = { thickness: 5, width: 44 };
 export function addOpeningFrame(scene, { x, y, side }) {
