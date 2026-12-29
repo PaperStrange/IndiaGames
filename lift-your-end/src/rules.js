@@ -341,9 +341,10 @@ function noteLifts(before, workers, pane, tuning, events) {
   });
 }
 
-// 手臂用完了力气：'tired'
-function noteTired(before, workers, events) {
+// 举着的手臂的力气降到 tiringSeconds：'tiring'，力气恢复到它以上之后才会再有一次。手臂用完了力气：'tired'
+function noteTired(before, workers, { tiringSeconds }, events) {
   workers.forEach((worker, player) => {
+    if (worker.lifting && before[player].armSecondsLeft > tiringSeconds && worker.armSecondsLeft <= tiringSeconds) events.push({ type: 'tiring', player });
     if (worker.tiredSecondsLeft > 0 && before[player].tiredSecondsLeft === 0) events.push({ type: 'tired', player });
   });
 }
@@ -363,7 +364,7 @@ function advanceCarry(round, inputs, seconds, events) {
   const { tuning } = round;
   const lifted = round.workers.map((worker, player) => advanceWorker(worker, inputs[player], seconds, tuning));
   noteLifts(round.workers, lifted, round.pane, tuning, events);
-  noteTired(round.workers, lifted, events);
+  noteTired(round.workers, lifted, tuning.lift, events);
   const pose = advancePose(round.pose, lifted, inputs, seconds, tuning);
   const places = workerPositions(pose, tuning);
   const walkedInto = places.findIndex((place) => round.vehicles.some((vehicle) => overlapsVehicle(place, vehicle, round)));

@@ -28,8 +28,7 @@ const ART_POSES = ['pull', 'tow', 'mark', ...Object.values(TIRED_NAMES)];
 export const poseTexture = (index, pose) => `${PLAYER_TEXTURE_NAMES[index]}-${pose}`;
 
 // 手臂的力气还剩这么久的时候，人低下头，头的后面有汗水；力气用完之后也是这样。手与玻璃留在规则给出的高度
-const TIRED_ARM_SECONDS = 1.4;
-const hasTiredArms = ({ armSecondsLeft, tiredSecondsLeft }) => tiredSecondsLeft > 0 || armSecondsLeft <= TIRED_ARM_SECONDS;
+const hasTiredArms = ({ armSecondsLeft, tiredSecondsLeft }) => tiredSecondsLeft > 0 || armSecondsLeft <= TUNING.lift.tiringSeconds;
 // 抬着玻璃的人 worker 的 texture，pose 是他平时的姿势：'stand'、'liftWalkOne'、'pull' 等
 export const carryTexture = (index, pose, worker) => poseTexture(index, hasTiredArms(worker) ? TIRED_NAMES[pose] : pose);
 

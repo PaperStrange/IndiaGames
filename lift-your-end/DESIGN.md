@@ -88,7 +88,7 @@ On Truck Street the next best plan is a pair that stays one behind the other and
 | 2 | 62% | 90% | 37% | 71% |
 | 3 | 45% | 87% | 30% | 74% |
 
-**What the street says while the pair plays** (`HINTS` in `src/tuning.js`). The building that the pane goes to has a frame as long as the pane is carried. An arrow on the ground in front of the pair shows the way from each new pane on until both are behind the first lane, and again when the pane has made no way for 4 seconds. The first delivery of a sitting says "Next pane: back the other way!". In the last 1.4 seconds of the arms the heads hang and sweat flies; then "Arms tired!" stands at that player, and a pane lost by it says "Arms gave out!". The second smash of one kind in a round brings back the lesson that prevents it. A pair that has stood for 5 seconds sees a frame blink around its lesson; with reduced motion the frame stands still.
+**What the street says while the pair plays** (`HINTS` in `src/tuning.js`). The building that the pane goes to has a frame as long as the pane is carried. An arrow on the ground in front of the pair shows the way from each new pane on until both are behind the first lane, and again when the pane has made no way for 4 seconds. The first delivery of a sitting says "Next pane: back the other way!". When a lifted end has 1.4 seconds of strength left (`tiringSeconds`), "Arms tired!" stands at that player, the head hangs and sweat flies. When the arms are empty, and when a pane is lost by it, the words are "Arms gave out!". The second smash of one kind in a round brings back the lesson that prevents it. A pair that has stood for 5 seconds sees a frame blink around its lesson; with reduced motion the frame stands still.
 
 ### The sound of the lift
 

@@ -794,13 +794,19 @@ async function checkHelp() {
   const script = scriptSecond(seed);
   const smashSteps = script.events.filter(({ type }) => type === 'smash').map(({ step }) => step);
   const tiredStep = script.events.find(({ type }) => type === 'tired').step;
+  // 两个人在同一步举起，所以也在同一步变累
+  const tiringStep = script.events.findLast(({ type, step }) => type === 'tiring' && step < tiredStep).step;
   const liftLessons = [ENGLISH.keySpace, ENGLISH.keyEnter].map((control) => fillText(ENGLISH.lessonLift, { control }));
   await playScript(page, stepper, script, async () => {}, {
-    stops: [tiredStep - 30, tiredStep, ...smashSteps],
+    stops: [tiringStep - 1, tiringStep, tiredStep, ...smashSteps],
     atStop: async (stop) => {
       const { words, poses, lessons } = await readRound(page);
-      if (stop === tiredStep - 30) assert.ok(poses.every((pose) => pose.endsWith('Tired')), `both heads hang before the arms give out: ${poses}`);
-      if (stop === tiredStep) assert.deepEqual(words, [ENGLISH.armsTired, ENGLISH.armsTired], 'the words stand at each player');
+      if (stop === tiringStep - 1) assert.ok(!words.includes(ENGLISH.armsTired) && !poses.some((pose) => pose.endsWith('Tired')), `nobody is tired before: ${words}, ${poses}`);
+      if (stop === tiringStep) {
+        assert.deepEqual(words, [ENGLISH.armsTired, ENGLISH.armsTired], 'the words stand at each player while the glass is still up');
+        assert.ok(poses.every((pose) => pose.endsWith('Tired')), `both heads hang: ${poses}`);
+      }
+      if (stop === tiredStep) assert.deepEqual(words, [ENGLISH.smashArms, ENGLISH.smashArms], 'the words say that the arms gave out');
       if (stop === smashSteps[0]) {
         assert.ok(words.includes(ENGLISH.smashArms) && !words.includes(ENGLISH.smashLow), `the smash names the arms: ${words}`);
         assert.deepEqual(lessons, [null, null], 'every lesson is learned');

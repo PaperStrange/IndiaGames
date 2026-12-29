@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { countOverlaps, playMany, playRound } from '../model/play.js';
 import { createRandomBot } from '../src/bots.js';
 import { createRoundState, NO_INPUT, step, workerPositions } from '../src/rules.js';
-import { ROUND_ORDER } from '../src/tuning.js';
+import { PRACTICE_CHANGES, ROUND_ORDER, TUNING } from '../src/tuning.js';
 
 const STEP_SECONDS = 1 / 60;
 const LIFT = { ...NO_INPUT, lift: true };
@@ -24,6 +24,12 @@ function quietStreet(pose = {}, vehicles = [], roundName = 'plainStreet') {
     lanes: round.lanes.map((lane) => ({ ...lane, nextVehicleSeconds: Infinity })),
     vehicles: vehicles.map((vehicle, index) => ({ id: 1000 + index, underPane: false, ...vehicle })),
   };
+}
+
+// 一个人单独举着，玻璃也不会滑落，与标题画面上试着搬的玻璃一样
+function quietStreetWithoutSlide() {
+  const round = quietStreet();
+  return { ...round, tuning: { ...round.tuning, lift: { ...round.tuning.lift, ...PRACTICE_CHANGES.lift } } };
 }
 
 // 每一步的按键由 readInputs(第几步, round) 给出。返回最后的 round 与全部 event
@@ -159,6 +165,44 @@ test('arms give out after 4 seconds, rest, and come back', () => {
   assert.deepEqual(tired.map(({ player }) => player), [0, 1]);
   near(tired[0].atSeconds, 4, 2 * STEP_SECONDS);
   assert.ok(round.workers.every(({ armSecondsLeft, tiredSecondsLeft }) => armSecondsLeft > 1 && tiredSecondsLeft === 0));
+});
+
+test('a lifting worker tires once per hold, and again only after the arms have recovered', () => {
+  // holds 是 [从第几步起, 到第几步为止] 的数组，玩家 2 在这些步里举着
+  const tiringOf = (seconds, holds) =>
+    ofType(run(quietStreetWithoutSlide(), seconds, (count) => [NO_INPUT, holds.some(([from, until]) => count >= from && count < until) ? LIFT : NO_INPUT]).events, 'tiring');
+  const { armSeconds, tiringSeconds } = TUNING.lift;
+  const once = tiringOf(4.5, [[0, 270]]);
+  assert.deepEqual(once.map(({ player }) => player), [1]);
+  near(once[0].atSeconds, armSeconds - tiringSeconds, 2 * STEP_SECONDS);
+  // 剩下 1 秒时放下 0.1 秒，力气还在 tiringSeconds 以下
+  assert.equal(tiringOf(3.6, [[0, 180], [186, 216]]).length, 1);
+  // 放下 1 秒，力气恢复到 2.5 秒
+  assert.equal(tiringOf(6, [[0, 180], [240, 360]]).length, 2);
+  assert.equal(tiringOf(4.5, []).length, 0);
+});
+
+test('the moment at which arms tire changes nothing in a round', () => {
+  const follow = (roundName, seed, tiringSeconds) => {
+    const random = createRandomBot(seed);
+    const partner = createRandomBot(seed + 1000);
+    const start = createRoundState(roundName, seed);
+    let round = { ...start, tuning: { ...start.tuning, lift: { ...start.tuning.lift, tiringSeconds } } };
+    const events = [];
+    while (!round.finished) {
+      const result = step(round, [random(round, 0), partner(round, 1)].map((input) => ({ ...input, lift: input.lift || Math.floor(round.elapsedSeconds) % 6 < 5 })), STEP_SECONDS);
+      round = result.round;
+      events.push(...result.events);
+    }
+    const { tuning, ...state } = round;
+    return { state, tiringCount: ofType(events, 'tiring').length, events: events.filter(({ type }) => type !== 'tiring') };
+  };
+  for (const [index, roundName] of ROUND_ORDER.entries()) {
+    const told = follow(roundName, index + 1, TUNING.lift.tiringSeconds);
+    const silent = follow(roundName, index + 1, -1);
+    assert.ok(told.tiringCount > 0 && silent.tiringCount === 0, `${roundName}: ${told.tiringCount} events, none below zero`);
+    assert.deepEqual([told.state, told.events], [silent.state, silent.events]);
+  }
 });
 
 test('a pane counts when both have left the last lane, and the next one goes back in the same hands', () => {

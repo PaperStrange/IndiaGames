@@ -30,6 +30,8 @@ export const TUNING = {
     armSeconds: 4,
     armRecovery: 1.5,
     tiredSeconds: 1,
+    // 举着的手臂的力气只剩这么久的时候，人的样子变了，文字说出他累了
+    tiringSeconds: 1.4,
     slideSeconds: 0.6,
     // 玻璃歪了这么久，响起滑落之前的警告
     creakSeconds: 0.3,

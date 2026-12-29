@@ -32,6 +32,12 @@ const BANNER = { nameY: 250, lineY: 340 };
 // 街让出一块玻璃的那一句，在街名与说明的下面
 const GIVEN_Y = 410;
 const TIRED_WORDS_ABOVE_FEET = 250;
+// 文字离开搭档这么远，两个人同时累了的时候，两段文字并排显示
+const TIRED_WORDS_ASIDE = 24;
+const tiredWordsPlace = (workers, player) => ({
+  x: workers[player].x + Math.sign(workers[player].x - workers[1 - player].x) * TIRED_WORDS_ASIDE,
+  y: workers[player].y - TIRED_WORDS_ABOVE_FEET,
+});
 
 // 一局：每一步把两个玩家的操作交给 rules.js 的 step，画出它返回的 round，把每个 event 交给 happen。
 // 每一件事的声音与画面写在 src/events.js 里。
@@ -171,12 +177,19 @@ export class PlayScene extends Phaser.Scene {
       case 'creak':
         happen(this, 'creak', { ...event, mark: this.street.marks[event.player] });
         break;
+      case 'tiring':
+        happen(this, 'tiring', {
+          ...event,
+          words: t('armsTired'),
+          wordsPlace: tiredWordsPlace(workers, event.player),
+        });
+        break;
       case 'tired':
         happen(this, 'tired', {
           ...event,
           mark: this.street.marks[event.player],
-          words: t('armsTired'),
-          wordsPlace: { x: workers[event.player].x, y: workers[event.player].y - TIRED_WORDS_ABOVE_FEET },
+          words: t('smashArms'),
+          wordsPlace: tiredWordsPlace(workers, event.player),
         });
         break;
       case 'smash': {

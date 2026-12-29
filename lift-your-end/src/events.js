@@ -24,6 +24,8 @@ export const EVENTS = {
   passedUnder: { sound: 'passedUnder', effects: { burst: { count: 10 } } },
   // 一端高一端低，玻璃快要滑落。标记在低的一端
   creak: { sound: 'creak', effects: { mark: { milliseconds: 300 } } },
+  // 举着的手臂快要没有力气，文字在这个人的上面。声音与玻璃滑落之前的警告相同
+  tiring: { sound: 'creak', effects: { words: { role: 'loss', milliseconds: 1200 } } },
   // 手臂用完了力气
   tired: { sound: 'tired', effects: { mark: { milliseconds: 600 }, words: { role: 'loss', milliseconds: 1200 } } },
   smash: {
