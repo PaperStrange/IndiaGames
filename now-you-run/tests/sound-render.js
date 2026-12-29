@@ -55,9 +55,25 @@ function pitchOf(samples, peak) {
   return ((crossings - 1) / 2) * (SAMPLE_RATE / (last - first));
 }
 
+const ENVELOPE_SECONDS = 0.005;
+const LENGTH_FLOOR_DECIBELS = 30;
+
+// 从声音开始，到它最后一次比自己最响的时刻小 LENGTH_FLOOR_DECIBELS 以内为止的时间
+function lengthOf(samples) {
+  const windowLength = Math.round(ENVELOPE_SECONDS * SAMPLE_RATE);
+  const levels = [];
+  for (let start = 0; start < samples.length; start += windowLength) {
+    const window = samples.subarray(start, start + windowLength);
+    levels.push(Math.sqrt(window.reduce((energy, sample) => energy + sample * sample, 0) / window.length));
+  }
+  const floor = Math.max(...levels) * 10 ** (-LENGTH_FLOOR_DECIBELS / 20);
+  const lastIndex = levels.findLastIndex((level) => level > floor);
+  return ((lastIndex + 1) * windowLength) / SAMPLE_RATE - START_SECONDS;
+}
+
 async function measure(samples) {
   const peak = samples.reduce((highest, sample) => Math.max(highest, Math.abs(sample)), 0);
-  return { loudness: await loudnessOf(samples), peakDecibels: decibels(peak), hertz: pitchOf(samples, peak) };
+  return { loudness: await loudnessOf(samples), peakDecibels: decibels(peak), hertz: pitchOf(samples, peak), lengthSeconds: lengthOf(samples) };
 }
 
 const render = async (seconds, play) => (await Tone.Offline(play, seconds, 1, SAMPLE_RATE)).getChannelData(0);
@@ -66,7 +82,7 @@ export const soundNames = Object.keys(SOUNDS);
 
 // 在玩家现在的音量下计算声音。sounds 的每一项是 { name, details, seconds }，name 是 SOUNDS 的名称，
 // seconds 是它开始的时间，没有写的时候是 0。
-// 返回 { loudness, peakDecibels, hertz }：最响的 0.1 秒的响度，最大的 sample，声音的高低
+// 返回 { loudness, peakDecibels, hertz, lengthSeconds }：最响的 0.1 秒的响度，最大的 sample，声音的高低，声音的长短
 export const measureSounds = async (sounds, { withMusic = false, renderedSeconds = 1 } = {}) =>
   measure(
     await render(renderedSeconds, () => {
@@ -76,12 +92,13 @@ export const measureSounds = async (sounds, { withMusic = false, renderedSeconds
     }),
   );
 
-// 噪声每一次都不同。把同样的声音计算 RENDERING_COUNT 次，返回响度在中间的那一次
+// 噪声与 pounce 的变化每一次都不同。把同样的声音计算 RENDERING_COUNT 次，返回响度在中间的那一次，hertz 取中间值，lengthSeconds 取最长的
 const RENDERING_COUNT = 9;
 export async function measureTypical(sounds) {
   const measured = [];
   for (let count = 0; count < RENDERING_COUNT; count += 1) measured.push(await measureSounds(sounds));
-  return measured.toSorted((first, second) => first.loudness - second.loudness)[Math.floor(RENDERING_COUNT / 2)];
+  const middleBy = (key) => measured.toSorted((first, second) => first[key] - second[key])[Math.floor(RENDERING_COUNT / 2)];
+  return { ...middleBy('loudness'), hertz: middleBy('hertz').hertz, lengthSeconds: Math.max(...measured.map(({ lengthSeconds }) => lengthSeconds)) };
 }
 
 // 标准给出的参考：一个声道里 0 dBFS、997 Hz 的正弦波是 −3.01 LKFS

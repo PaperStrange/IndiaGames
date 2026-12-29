@@ -134,7 +134,8 @@ const PAD_EDGE_WIDTH = 5;
 const PAD_ANIMAL_SCALE = 0.72;
 // 圆环与 pad 之间留出一圈背景，两者始终分得开
 const PAD_RING_GAP = 8;
-const PAD_RING_WIDTH = 7;
+// 圆环是黑色的，两边带 edge 颜色的边，在黑色的长板上也看得见
+const PAD_RING_WIDTH = 8;
 
 // pad 是一个圆，里面是踩上去就会成为的动物；'pad-ring' 是它外面的圆环
 function createPadTextures(scene) {
@@ -153,14 +154,16 @@ function createPadTextures(scene) {
     });
   }
 
-  const ringRadius = radius + PAD_RING_GAP + PAD_RING_WIDTH / 2;
-  const centre = Math.ceil(ringRadius + PAD_RING_WIDTH);
+  const ringRadius = radius + PAD_RING_GAP + PAD_RING_WIDTH / 2 + EDGE_WIDTH;
+  const centre = Math.ceil(ringRadius + PAD_RING_WIDTH / 2 + EDGE_WIDTH + 2);
   createCanvasTexture(scene, 'pad-ring', centre * 2, centre * 2, (context) => {
-    context.strokeStyle = inkOf('padRing');
-    context.lineWidth = PAD_RING_WIDTH;
-    context.beginPath();
-    context.arc(centre, centre, ringRadius, 0, Math.PI * 2);
-    context.stroke();
+    for (const [role, width] of [['edge', PAD_RING_WIDTH + EDGE_WIDTH * 2], ['padRing', PAD_RING_WIDTH]]) {
+      context.strokeStyle = inkOf(role);
+      context.lineWidth = width;
+      context.beginPath();
+      context.arc(centre, centre, ringRadius, 0, Math.PI * 2);
+      context.stroke();
+    }
   });
 }
 
