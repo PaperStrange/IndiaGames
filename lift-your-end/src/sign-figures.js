@@ -38,6 +38,18 @@ export const POSES = {
   cheer: pose({ lean: -4, head: -10, pack: 50, arms: [[-140, -152], [140, 152]], legs: [[-12, -12], [52, -10]] }),
 };
 
+// 抬着玻璃的人的 texture 只有身体，这里是每个 texture 的身体来自哪个姿势。手臂由 layOutCarrying 另外算出
+export const CARRYING_BODIES = {
+  stand: 'stand',
+  walkOne: 'walkOne',
+  walkTwo: 'walkTwo',
+  liftStand: 'lifted',
+  liftWalkOne: 'walkOne',
+  liftWalkTwo: 'walkTwo',
+  pull: 'pull',
+  tow: 'tow',
+};
+
 export const SMASH_POSES = { worker: 'smashWorker', low: 'smashLow', tall: 'smashTall', slide: 'smashSlide' };
 
 const mix = (from, to, share) => from + (to - from) * share;
@@ -198,6 +210,14 @@ export const canvasPainter = (context, inks) => {
   };
   return {
     line(ink, points, width) {
+      // canvas 2D 不画长度为零的线，一个点是一个圆
+      if (points.length === 1) {
+        context.fillStyle = inks[ink];
+        context.beginPath();
+        context.arc(points[0].x, points[0].y, width / 2, 0, Math.PI * 2);
+        context.fill();
+        return;
+      }
       Object.assign(context, { strokeStyle: inks[ink], lineWidth: width, lineCap: 'round', lineJoin: 'round' });
       trace(points);
       context.stroke();

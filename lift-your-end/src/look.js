@@ -14,8 +14,9 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //            pose 是 FIGURE_POSES 里的一项；inks 是上面的 inks
 //   grounds  { title, play, pause, over }，每一项是 (scene, inks) => void，在画面的其他对象之前画出背景；
 //            这里的 inks 是 { 名称: 0xrrggbb }，Phaser 的对象使用这种写法。
-//            play 返回一个函数，一局进行的时候每一步调用它：{ signal }，signal 是 'smash'、'delivered' 或 null
-export const ROLES = ['ground', 'street', 'edge', 'vehicle', 'vehicleMark', 'danger', 'safe', 'glass', 'spark', 'control'];
+//            play 返回一个函数，一局进行的时候每一步调用它：{ signal, signalX }，
+//            signal 是 'smash'、'delivered' 或 null，signalX 是这件事发生的 x（world 像素）
+export const ROLES = ['ground', 'street', 'edge', 'vehicle', 'vehicleMark', 'danger', 'glass', 'spark', 'control'];
 
 // title 大标题；main 正文；quiet 次要的说明；gain 送到一块玻璃与可以点按的文字；loss 打碎与失败；
 // chosen 与 other 是可以选择的按钮：选中的一个与其余的。音量的那一行也使用 other。后四项都要有 plate

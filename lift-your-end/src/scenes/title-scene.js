@@ -62,14 +62,14 @@ export class TitleScene extends Phaser.Scene {
     this.languageText.on('pointerup', () => this.changeLanguage());
     this.muteControl = addMuteControl(this);
     // 在街上的图形的上面，试搬的人在这个 scene 里也有 depth
-    addVolumeKeys(this, STREET_DEPTHS.signal);
+    addVolumeKeys(this, STREET_DEPTHS.notice);
     this.readSecondVersion = addSecondVersionKeys(this, width / 2, 270, data.secondVersion ?? []);
 
     this.addCount();
     this.addPartnerChoice(isComputer);
 
     this.practice = createPractice();
-    this.street = new StreetView(this, this.practice, { hasStreet: false, hudHeight: 0, hasPartnerSign: isComputer });
+    this.street = new StreetView(this, this.practice, { hasStreet: false, hudHeight: 0 });
     this.decidePartner = isComputer ? createPracticePartner() : null;
 
     keepPageStill(this);

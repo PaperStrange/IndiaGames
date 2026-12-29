@@ -62,7 +62,7 @@ export const PLAYER_SOUNDS = ['lift', 'ready', 'tired', 'creak'];
 export const PLAYER_TEXTURE_NAMES = ['player-one', 'player-two'];
 
 // 停在画面上的图标的 texture。前两个是教学旁边的玩家标记
-export const SIGN_TEXTURES = ['player-one-mark', 'player-two-mark','sound-on', 'sound-off', 'outline', 'outline-full', 'wait-dot', 'wait-dot-lit', 'signal-smash', 'signal-delivered', 'partner-sign'];
+export const SIGN_TEXTURES = ['player-one-mark', 'player-two-mark','sound-on', 'sound-off', 'outline', 'outline-full', 'wait-dot', 'wait-dot-lit', 'partner-sign'];
 
 // 每条街最好的走法，bot 用它玩这条街
 export const STREET_PLANS = { plainStreet: 'under', rushHour: 'under', truckStreet: 'choose' };
@@ -149,15 +149,20 @@ function describePractice() {
 //   players   两个人的图形，按玩家编号排列
 //   marks     此刻显示在人头顶的警告标记，每一项是 { object, player }
 //   pane, arms  画着玻璃与两个人的力气的 Graphics
-//   things    场地上其余的图形：车、箭头、裂纹、信号牌、商店与货车
+//   things    场地上其余的图形：车、箭头、裂纹、卡车牌、商店与货车
+//   ground    地面的矩形，打碎与送到的时候它换颜色
+//   signalShapes  地面上此刻显示的信号图形，每一项是一个 Graphics
 //   passing   显示片刻的文字与爆发图形，它们在街的上面、HUD 的下面
 function listStreet() {
   const play = window.game.scene.getScene('play');
-  const { figures, marks, paneGraphics, armsGraphics, signalImage } = play.street;
+  const { figures, marks, paneGraphics, armsGraphics } = play.street;
   const shown = play.children.list.filter(({ visible }) => visible);
-  const passing = shown.filter(({ type, depth }) => (type === 'Text' || type === 'Image') && depth > signalImage.depth && depth < play.timeText.depth);
-  const thingTextures = ['vehicle-', 'arrow', 'crack', 'signal-', 'shop', 'van', 'truck-sign'];
+  const passing = shown.filter(({ type, depth }) => (type === 'Text' || type === 'Image') && depth > marks[0].depth && depth < play.timeText.depth);
+  const thingTextures = ['vehicle-', 'arrow', 'crack', 'shop', 'van', 'truck-sign'];
+  const onGround = shown.filter(({ depth }) => depth === 0);
   return {
+    ground: onGround.find(({ type }) => type === 'Rectangle'),
+    signalShapes: onGround.filter(({ type }) => type === 'Graphics'),
     players: figures,
     marks: marks.map((object, player) => ({ object, player })).filter(({ object }) => object.visible),
     pane: paneGraphics,
