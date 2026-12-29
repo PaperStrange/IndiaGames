@@ -1,6 +1,6 @@
 # Look pass of 29 December 2026
 
-By the art director, on commit `e2b37c4e`, version 0.1.0, English. An agent looked at pictures of this demo, with the owner's word of 29 December 2026 for this pass. Rounds were played by bots with real keys: 24 pictures at 1280 × 720 and three at 640 × 360. Evidence class: agent's look at pictures, plus the values named below. "I expect" marks what no person has confirmed. Whether anyone finds it funny, good-looking or clear is open.
+By the art director, on commit `e2b37c4e`, version 0.1.0, English. An agent looked at pictures of this demo, with the owner's word of 29 December 2026 for this pass. Rounds were played by bots with real keys: 22 pictures at 1280 × 720 and three at 640 × 360. Evidence class: agent's look at pictures, plus the values named below. "I expect" marks what no person has confirmed. Whether anyone finds it funny, good-looking or clear is open.
 
 ## The questions
 
@@ -19,7 +19,7 @@ By the art director, on commit `e2b37c4e`, version 0.1.0, English. An agent look
 
 ### Needed before people play
 
-**1. The two men have no heads.** *Every moment with a figure: title, round, lessons, all four smashes.* The helmet floats above an empty gap, and player 2 ends at the shoulders. The result screen shows both heads. Cause: a head is a line with one point; `graphicsPainter` draws a circle at every point, and `canvasPainter` strokes a line of length zero, which the browser leaves out. In the texture `player-one-stand` the pixel in the face (110, 51) has alpha 0, and so has (110, 52) in `player-two-stand`.
+**1. The two men have no heads.** *Every moment with a figure: title, round, lessons, all four smashes.* The helmet floats above a gap, and player 2 ends at the shoulders. The result screen shows both heads. Cause: a head is a line with one point; `graphicsPainter` draws a circle at every point, and `canvasPainter` strokes a line of length zero, which the browser leaves out. In the texture `player-one-stand` the pixel in the face (110, 51) has alpha 0, and so has (110, 52) in `player-two-stand`.
 *File:* `src/sign-figures.js`, `canvasPainter`, method `line`. After `context.stroke()`, for a list with one point: `context.beginPath()`, `context.arc(points[0].x, points[0].y, width / 2, 0, Math.PI * 2)`, `context.fillStyle = inks[ink]`, `context.fill()`.
 *Check:* in the browser, the pixel at `layOutFigure(player, POSES.stand, 1).head`, moved 6 down, is `#ffffff` for player 1 and `#0b0f14` for player 2. The present unit test measures its own drawing and stays green without a head.
 *After the repair,* look again at the lifted pose and at the pane along the street: I expect the arms of the lifted pose to cross the face, which a sign can bear.
@@ -59,4 +59,4 @@ By the art director, on commit `e2b37c4e`, version 0.1.0, English. An agent look
 
 ## Open for people
 
-Whether a stranger reads second 10 without help, whether the falls are funny with heads on, and whether the glass has weight. After finding 1 is repaired, the pictures of this pass no longer show the figures as players will see them, so the figures need one more look.
+Whether a stranger reads second 10 without help, whether the accidents are funny with heads on, and whether the glass has weight. After finding 1 is repaired, the pictures of this pass no longer show the figures as players will see them, so the figures need one more look.
