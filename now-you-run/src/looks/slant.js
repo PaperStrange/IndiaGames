@@ -1,0 +1,232 @@
+// Slant：游戏像一个会还手的菜单。每个玩家是一条长板的尖端，长板从他自己那一侧伸出来，角度固定。
+// 长板、条纹与文字都倾斜。追的玩家身后的长板很宽，跑的玩家身后的很窄；追与跑反过来的时候，两条长板交换宽度。
+// 玩家靠近彼此时，他们身后出现一个有尖角的白色爆发图形。有人被抓到时，黄色的地面变成白色。
+// 写法的说明在 src/look.js，这个 look 的来历在 docs/jam-readiness-2026-12-22/LOOK.md（编号 7）。
+//
+// 白色与黄色的对比度只有 1.45，所以背景里的白色形状与两个玩家都带黑边。
+// 文字都有自己的底板，白色的底板没有边，看得清的是它上面的黑字。
+// 观众要读的文字只用黑色与白色：投影出来的黄色不容易看清（docs/knowledge/art-direction.md 的 A-31）。
+// 操作说明是给两个玩家读的，它们留在黄色上。
+import { drawAnimal } from '../animals.js';
+import { prefersReducedMotion } from '../motion.js';
+
+const SIZE = 124;
+const CENTRE = SIZE / 2;
+
+// 每个玩家的长板。side 是它伸向的一侧：-1 是左边，1 是右边。angle 是弧度。
+// layers 从外到内排列：inset 是这一层的长边向里缩进的 world 像素，start 是它从离尖端多远的地方开始
+const SLABS = [
+  {
+    side: -1,
+    angle: -0.15,
+    layers: [{ ink: 'black', inset: 0, start: 0 }, { ink: 'white', inset: 3, start: 3 }, { ink: 'black', inset: 7, start: 7 }],
+  },
+  { side: 1, angle: 0.19, layers: [{ ink: 'black', inset: 0, start: 0 }, { ink: 'white', inset: 5, start: 5 }] },
+];
+const SLAB_LENGTH = 1520;
+const SLAB_TIP_HALF_HEIGHT = 30;
+const SLAB_FAR_HALF_HEIGHT = 80;
+// 长板的宽度相对于平时的倍数：追的玩家、谁也不追谁的时候、跑的玩家
+const HUNTER_WIDTH = 2;
+const CALM_WIDTH = 0.8;
+const RUNNER_WIDTH = 0.4;
+// 宽度从一个数值换到另一个需要的时间
+const WIDTH_CHANGE_SECONDS = 0.12;
+
+const BURST_TIPS = 13;
+const BURST_LAYERS = [
+  { ink: 'black', outer: 230, inner: 140 },
+  { ink: 'white', outer: 206, inner: 129 },
+];
+// 两个玩家的距离（world 像素）：小于 BURST_FAR 时爆发图形开始出现，到 BURST_NEAR 时是完整的大小
+const BURST_FAR = 260;
+const BURST_NEAR = 140;
+// 标题画面上的爆发图形结束在选择按钮的上方，白色的按钮因此留在黄色的背景上
+const TITLE_BURST_SCALE = 0.72;
+
+// 标题画面上，两条长板的尖端从离中心 TITLE_SLAB_START 的地方滑到离中心 TITLE_SLAB_END 的地方，单位是 world 像素
+const SLIDE_MILLISECONDS = 280;
+const TITLE_SLAB_START = 760;
+const TITLE_SLAB_END = 120;
+
+// ---- 玩家的图形，画在 2D canvas 上 ----
+
+// 三层：最外一圈 outer，它的里面是另一种颜色 rim，中间是动物自己的颜色 fill。
+// 两圈一黑一白，所以在黄色、黑色与白色上都看得出边缘
+const FIGURE_GROWTHS = [10, 6, 0];
+function drawFigure(context, inks, animal, fills, eye) {
+  const layers = fills.map((ink, index) => ({ ink: inks[ink], growth: FIGURE_GROWTHS[index] }));
+  drawAnimal(context, animal, { x: CENTRE, y: CENTRE, layers, eyeInk: inks[eye] });
+}
+
+// ---- 背景，由 Phaser Graphics 绘制 ----
+
+function fillShape(graphics, ink, corners) {
+  graphics.fillStyle(ink).fillPoints(corners.map(([x, y]) => ({ x, y })), true);
+}
+
+function drawStripes(graphics, inks) {
+  fillShape(graphics, inks.amber, [[0, 256], [1280, 148], [1280, 192], [0, 312]]);
+  fillShape(graphics, inks.amber, [[0, 660], [1280, 428], [1280, 504], [0, 732]]);
+}
+
+// 右上角的控件是黑色的，它们身后是一块带黑边的白板
+function drawControlCorner(graphics, inks) {
+  fillShape(graphics, inks.black, [[1076, 0], [1280, 0], [1280, 116], [1092, 104]]);
+  fillShape(graphics, inks.white, [[1084, 0], [1280, 0], [1280, 107], [1098, 96]]);
+}
+
+// 长板的尖端在 (0, 0)，用 setPosition 把它移到玩家的位置。width 是相对于平时的倍数，黑边与白边的宽度保持不变
+function drawSlab(graphics, inks, { side, layers }, width) {
+  graphics.clear();
+  for (const { ink, inset, start } of layers) {
+    const near = side * start;
+    const far = side * SLAB_LENGTH;
+    const tip = SLAB_TIP_HALF_HEIGHT * width - inset;
+    const end = SLAB_FAR_HALF_HEIGHT * width - inset;
+    fillShape(graphics, inks[ink], [[near, -tip], [far, -end], [far, end], [near, tip]]);
+  }
+  return graphics;
+}
+
+const addSlab = (scene, inks, slab) => drawSlab(scene.add.graphics().setRotation(slab.angle), inks, slab, 1);
+
+function addBurst(scene, inks) {
+  const graphics = scene.add.graphics();
+  for (const { ink, outer, inner } of BURST_LAYERS) {
+    const corners = Array.from({ length: BURST_TIPS * 2 }, (unused, index) => {
+      const angle = 0.2 + (index * Math.PI) / BURST_TIPS;
+      const radius = index % 2 === 0 ? outer : inner;
+      return [Math.sin(angle) * radius, -Math.cos(angle) * radius];
+    });
+    fillShape(graphics, inks[ink], corners);
+  }
+  return graphics;
+}
+
+// 玩家 index 身后的长板应有的宽度
+function slabWidth(hunter, index) {
+  if (hunter === null) return CALM_WIDTH;
+  return hunter === index ? HUNTER_WIDTH : RUNNER_WIDTH;
+}
+
+export const slant = {
+  id: 'slant',
+
+  inks: {
+    yellow: '#ffd21a',
+    amber: '#f8c60f',
+    black: '#0c0c0c',
+    white: '#ffffff',
+  },
+
+  roles: {
+    ground: 'yellow',
+    cheese: 'black',
+    cheeseHole: 'yellow',
+    pad: 'white',
+    padSign: 'black',
+    padRing: 'black',
+    spark: 'black',
+    control: 'black',
+    edge: 'white',
+  },
+
+  texts: {
+    title: { ink: 'white', plate: 'black', fontStyle: 'italic 900', angle: -3 },
+    main: { ink: 'white', plate: 'black', fontStyle: 'italic bold', angle: -1.5 },
+    quiet: { ink: 'black', plate: 'yellow', fontStyle: 'bold', angle: -1 },
+    gain: { ink: 'black', plate: 'white', fontStyle: 'italic 900', angle: -1.5 },
+    // 追的一方在白色的底板上，跑的一方在黑色的底板上，并且向相反的方向倾斜
+    loss: { ink: 'white', plate: 'black', fontStyle: 'italic bold', angle: 1.5 },
+    // 选中的按钮与其余的按钮向相反的方向倾斜，与两条长板一样
+    chosen: { ink: 'white', plate: 'black', fontStyle: 'italic bold', angle: -1.5 },
+    other: { ink: 'black', plate: 'white', fontStyle: 'italic bold', angle: 1.5 },
+  },
+
+  figure: { width: SIZE, height: SIZE, centre: { x: CENTRE, y: CENTRE } },
+
+  // 玩家 1 的动物是黑色的，玩家 2 的是白色的。cooling 的里面是背景的黄色，只留下描边；dash 的外圈与平时相反
+  players: [
+    {
+      normal: (context, inks, animal) => drawFigure(context, inks, animal, ['black', 'white', 'black'], 'yellow'),
+      cooling: (context, inks, animal) => drawFigure(context, inks, animal, ['white', 'black', 'yellow'], 'black'),
+      dash: (context, inks, animal) => drawFigure(context, inks, animal, ['black', 'yellow', 'black'], 'white'),
+    },
+    {
+      normal: (context, inks, animal) => drawFigure(context, inks, animal, ['white', 'black', 'white'], 'black'),
+      cooling: (context, inks, animal) => drawFigure(context, inks, animal, ['black', 'white', 'yellow'], 'black'),
+      dash: (context, inks, animal) => drawFigure(context, inks, animal, ['yellow', 'black', 'white'], 'yellow'),
+    },
+  ],
+
+  grounds: {
+    // 两条长板从两侧冲进来，在标题的身后相撞；玩家要求减少动态效果时，它们从一开始就在相撞的位置
+    title(scene, inks) {
+      drawStripes(scene.add.graphics(), inks);
+      const isStill = prefersReducedMotion();
+      const burst = addBurst(scene, inks).setPosition(640, 150).setScale(isStill ? TITLE_BURST_SCALE : 0);
+      const slabs = SLABS.map((slab) => addSlab(scene, inks, slab).setPosition(640 + slab.side * (isStill ? TITLE_SLAB_END : TITLE_SLAB_START), 150));
+      if (isStill) return;
+      slabs.forEach((slab, index) => {
+        scene.tweens.add({ targets: slab, x: 640 + SLABS[index].side * TITLE_SLAB_END, duration: SLIDE_MILLISECONDS, ease: 'Cubic.easeIn' });
+      });
+      scene.tweens.add({ targets: burst, scale: TITLE_BURST_SCALE, delay: SLIDE_MILLISECONDS, duration: 120, ease: 'Back.easeOut' });
+    },
+
+    play(scene, inks) {
+      const decidedGround = scene.add.rectangle(640, 360, 1280, 720, inks.white).setVisible(false);
+      const stripes = scene.add.graphics();
+      drawStripes(stripes, inks);
+      const slabs = SLABS.map((slab) => addSlab(scene, inks, slab));
+      const burst = addBurst(scene, inks).setVisible(false);
+      // 分数身后的两块黑板
+      const boards = scene.add.graphics();
+      fillShape(boards, inks.black, [[0, 0], [270, 0], [252, 84], [0, 98]]);
+      fillShape(boards, inks.black, [[826, 0], [1092, 0], [1092, 96], [846, 84]]);
+      drawControlCorner(boards, inks);
+
+      // widths[index] 是玩家 index 身后的长板现在的宽度，还没有画过的时候是 null
+      const widths = [null, null];
+      let drawnAtSeconds = null;
+      return ({ players, hunter, isDecided, secondsLeft, reducedMotion }) => {
+        decidedGround.setVisible(isDecided);
+        stripes.setVisible(!isDecided);
+        const passedSeconds = drawnAtSeconds === null ? 0 : drawnAtSeconds - secondsLeft;
+        drawnAtSeconds = secondsLeft;
+        const largestChange = (passedSeconds * (HUNTER_WIDTH - RUNNER_WIDTH)) / WIDTH_CHANGE_SECONDS;
+        players.forEach(({ x, y }, index) => {
+          slabs[index].setPosition(x, y);
+          const wanted = slabWidth(hunter, index);
+          const width = widths[index] ?? wanted;
+          const next = reducedMotion ? wanted : width + Math.min(largestChange, Math.max(-largestChange, wanted - width));
+          if (next !== widths[index]) drawSlab(slabs[index], inks, SLABS[index], next);
+          widths[index] = next;
+        });
+
+        const [one, two] = players;
+        const distance = hunter === null ? BURST_FAR : Math.hypot(one.x - two.x, one.y - two.y);
+        const size = Math.min(1, Math.max(0, (BURST_FAR - distance) / (BURST_FAR - BURST_NEAR)));
+        burst.setVisible(size > 0);
+        if (size === 0) return;
+        const pulse = reducedMotion ? 0 : 0.04 * Math.sin(secondsLeft * Math.PI * 4);
+        burst.setPosition((one.x + two.x) / 2, (one.y + two.y) / 2).setScale(size * (1 + pulse));
+      };
+    },
+
+    // 正在进行的一局变暗，一块倾斜的黄板放在它的上面
+    pause(scene, inks) {
+      scene.add.rectangle(640, 360, 1280, 720, inks.black, 0.6);
+      const board = scene.add.graphics();
+      fillShape(board, inks.black, [[-20, 214], [1300, 150], [1300, 566], [-20, 618]]);
+      fillShape(board, inks.yellow, [[-20, 230], [1300, 166], [1300, 550], [-20, 602]]);
+      drawControlCorner(board, inks);
+    },
+
+    over(scene, inks) {
+      drawStripes(scene.add.graphics(), inks);
+      SLABS.forEach((slab) => addSlab(scene, inks, slab).setPosition(640 + slab.side * 480, 560));
+      addBurst(scene, inks).setPosition(640, 170);
+    },
+  },
+};

@@ -1,0 +1,45 @@
+1. **The feeling is payback.** It comes within the first 3 seconds of the clock in 9 of 10 rounds of the model, at the moment when the one who runs steps on a picture and turns round. A watcher sees it by one sign: the words "RUN!" and "CATCH!" over the two animals change places, and the wide slab and the thin slab change sides.
+2. **The best plan is to guard the picture that the other one needs, and it is beaten by "just run and eat cheese"**, 54 : 42 in 600 rounds of the model, a lead of 12 points. "Just run and eat" is beaten by "step on every picture and hunt", 60 : 37, and that one by the guard, 70 : 25. The tables stand in [`BALANCE.md`](BALANCE.md).
+3. **Three numbers may be changed while guests are there.** Each is one line of `SECOND_VERSIONS` in `src/tuning.js`, the address switch `?change=<name>` turns it on, and `BALANCE.md` holds its table: `hungry-times` (cheese comes back after 8 seconds and three pieces lie on the floor), `fat-catch` (a catch gives 5), `quick-paws` (the pounce rests for 0.8 seconds).
+
+# Now YOU Run!
+
+A chase for two people at one keyboard. The written design comes from the shared direction of the genre demos (`docs/genre-demos-2026-12-29/BRIEFS.md` on branch `checkpoint/genre-demos-direction-2026-12-29`). Every sentence here on how something is felt or understood is a hypothesis until people have played.
+
+## Brief
+
+- Who plays: two people at one device, with keys alone. A tap starts, pauses and restarts.
+- The verb: run, and pounce.
+- The distinctive experience: the one who hunts you is one step on a picture away from being hunted by you.
+- The rule in one sentence: the elephant fears the mouse, the mouse fears the cat and the cat fears the elephant. Step on a picture to become that animal, and catch the one who fears you.
+- The goal line, on the screen in every round: a catch gives 3, a piece of cheese gives 1, most points win.
+- The strength that visitors should remember: open, named by the owner.
+
+## The rules in numbers
+
+All values stand in `src/tuning.js`.
+
+- A round lasts at most 60 seconds: 2 seconds for its name, then 57 seconds of clock and the pause after it.
+- **The mouse catches the elephant, the cat catches the mouse, the elephant catches the cat.** Two equal animals pass each other.
+- **Only the one who runs eats.** The hunter cannot eat. When both are the same animal, nobody hunts and both eat.
+- Two cats, one elephant and one mouse lie on the floor as pictures, mirrored left and right, so both seats are equal: 51 : 46 between equal plans in 600 rounds of the model.
+- A catch gives 3. The animals stand still for 0.5 seconds, both go home, and the one who was caught hunts next with a new pair of animals chosen by chance.
+- A pounce is a leap of 145 world pixels in 0.16 seconds, and the key rests for 1.6 seconds.
+
+## Who hunts, seen at every moment
+
+1. A word over each animal: "CATCH!" over the hunter, "RUN!" over the one who runs, "EAT!" over both when nobody hunts.
+2. The slab behind the hunter is wide, and the slab behind the one who runs is thin.
+3. The picture that turns the chase round carries a ring.
+
+## The two quiet spots
+
+- **Two people who only run and eat** still meet 6.7 catches in a round, because a catch makes the caught one the hunter.
+- **Two people who both make peace** by stepping on the same picture get 0.7 catches in a round. This plan loses 1 : 99 to "just run and eat", and it stays in the game under this name.
+
+## Scope
+
+- Must: the chase, its sound and the sign of who hunts; start, pause, end, restart.
+- Should: the changed round in round three, the count board across the sitting.
+- Could: a seat for the computer on the title.
+- Cut first: the seat for the computer.

@@ -1,0 +1,240 @@
+import * as Phaser from 'phaser';
+import { addGround, addPlayerMark, addText, PAD_TEXTURES, PLAYER_FIGURE, PLAYER_LOOKS, setTextRole, SIZES } from '../art.js';
+import {
+  addMuteControl,
+  addVolumeKeys,
+  CONTROL_POSITIONS,
+  DUO_KEYS,
+  KEY_LABEL_KEYS,
+  makeTouchTarget,
+  onCodePress,
+  onKeyPress,
+  trackHeldCodes,
+} from '../controls.js';
+import { addSparks, happen } from '../feel.js';
+import { t } from '../i18n.js';
+import { addLessons } from '../lessons.js';
+import { MODE_GOAL_KEYS } from '../modes.js';
+import { prefersReducedMotion } from '../motion.js';
+import { canPounce, createRoundState, hunterIndex, roundResult, step, turningAnimal } from '../rules.js';
+import { roundNameOf, ROUNDS, tuneRound, TUNING } from '../tuning.js';
+
+const HUD_DEPTH = 10;
+// 动物上面的字画在动物与 pad 的上面，得分的下面
+const SIGN_DEPTH = 8;
+// 每个玩家那一组 HUD 的左边缘（world 像素）。玩家 2 的一组结束在静音控件的左边
+const HUD_LEFT_X = [24, 858];
+const GOAL_Y = 102;
+// 名字与说明在场地的中央，pad 之间
+const ROUND_NAME_Y = 398;
+const ROUND_LINE_Y = 466;
+// 动物的中心与它上面的字的中心之间的距离。动物的位置高于 SIGN_BELOW_Y 时，字换到它的下面，HUD 因此始终看得见
+const SIGN_DISTANCE = 84;
+const SIGN_BELOW_Y = 280;
+const RING_PULSE_MILLISECONDS = 420;
+
+// 追的、跑的、谁也不追谁的动物上面写的字：文字的 role 与 locales.js 里的 key
+const SIGNS = {
+  hunts: { role: 'gain', textKey: 'signHunts' },
+  runs: { role: 'loss', textKey: 'signRuns' },
+  calm: { role: 'other', textKey: 'signCalm' },
+};
+const signOf = (hunter, index) => (hunter === null ? 'calm' : hunter === index ? 'hunts' : 'runs');
+
+// 一局。规则在 rules.js 里计算，这里读取按键、画出 this.state，并且用 happen 说明发生了什么。
+// 每一件事的声音与画面写在 src/events.js 里。
+export class PlayScene extends Phaser.Scene {
+  constructor() {
+    super('play');
+  }
+
+  // data 来自标题画面或结算画面：
+  //   mode         MODE_PLAYER_COUNTS 里的 id
+  //   inputs       每个人使用的输入方式，session log 读取它
+  //   roundNumber  这是第几局，从 1 开始
+  //   firstHunter  先追的玩家编号，null 表示由随机决定
+  create(data) {
+    const { width } = TUNING.view;
+    this.round = data;
+    this.roundName = roundNameOf(data.roundNumber);
+    // ?change=<名称> 换上 tuning.js 的 SECOND_VERSIONS 里的一项
+    this.tuning = tuneRound(this.roundName, new URLSearchParams(window.location.search).get('change'));
+    // 一局的全部可变状态，形状见 rules.js 的 createRoundState。每一步都换成 step 返回的新的 round
+    this.state = createRoundState(data.mode, this.tuning, Phaser.Math.RND.integer(), data.firstHunter);
+    // pressed[index] 表示玩家 index 在上一步之后按下了 pounce
+    this.pressed = this.state.players.map(() => false);
+    this.reducedMotion = prefersReducedMotion();
+
+    this.updateGround = addGround(this, 'play');
+    // 音量的那一行与目标在场地上的图形之前创建，图形从它们的上面经过。目标在整局里都写在时钟的下面
+    addVolumeKeys(this);
+    addText(this, width / 2, GOAL_Y, t(MODE_GOAL_KEYS[data.mode]), SIZES.smallestText).setOrigin(0.5, 0);
+
+    this.createField();
+    this.sparks = addSparks(this);
+    this.createPlayers();
+    this.createHud();
+    this.lessons = addLessons(this, KEY_LABEL_KEYS);
+    this.createInput();
+    this.drawRound();
+  }
+
+  createField() {
+    const { x, y } = this.tuning.pads[0];
+    this.pads = this.tuning.pads.map((pad) => ({
+      animal: pad.animal,
+      image: this.add.image(pad.x, pad.y, PAD_TEXTURES[pad.animal]),
+      ring: this.add.image(pad.x, pad.y, 'pad-ring'),
+    }));
+    // 圆环慢慢地变大再变小；玩家要求减少动态效果时，它保持静止
+    if (!this.reducedMotion) {
+      const rings = this.pads.map(({ ring }) => ring);
+      this.tweens.add({ targets: rings, scale: { from: 1, to: 1.12 }, duration: RING_PULSE_MILLISECONDS, yoyo: true, repeat: -1 });
+    }
+    this.cheeseImages = this.state.cheeses.map(() => this.add.image(x, y, 'cheese'));
+    const { nameKey, lineKey } = ROUNDS[this.roundName];
+    const { width } = TUNING.view;
+    this.introTexts = [
+      addText(this, width / 2, ROUND_NAME_Y, t(nameKey), 56, 'title').setOrigin(0.5).setDepth(HUD_DEPTH),
+      addText(this, width / 2, ROUND_LINE_Y, t(lineKey), 30).setOrigin(0.5).setDepth(HUD_DEPTH),
+    ];
+  }
+
+  createPlayers() {
+    const { width, height, centre } = PLAYER_FIGURE;
+    this.playerSprites = this.state.players.map(({ x, y, animal }, index) =>
+      this.add.image(x, y, PLAYER_LOOKS[index][animal].normal).setOrigin(centre.x / width, centre.y / height),
+    );
+    this.signTexts = this.state.players.map(({ x, y }) => addText(this, x, y, '', SIZES.smallestText, 'other').setOrigin(0.5).setDepth(SIGN_DEPTH));
+    // refusalMarks[index] 在玩家 index 的 pounce 被拒绝时显示片刻
+    this.refusalMarks = this.playerSprites.map((sprite) => this.add.image(sprite.x, sprite.y, 'refused').setVisible(false));
+  }
+
+  createHud() {
+    this.timeText = addText(this, TUNING.view.width / 2, 12, '', 40).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
+    this.scoreTexts = HUD_LEFT_X.map((left, index) => {
+      addPlayerMark(this, left + 20, 44, index).setDepth(HUD_DEPTH);
+      return addText(this, left + 52, 14, '', 40).setDepth(HUD_DEPTH);
+    });
+    // 点按这个控件也能暂停
+    const { x, y } = CONTROL_POSITIONS.pause;
+    this.pauseControl = makeTouchTarget(addText(this, x, y, 'II', 36).setOrigin(0.5).setDepth(HUD_DEPTH));
+    this.pauseControl.on('pointerup', () => this.pauseRound());
+    this.muteControl = addMuteControl(this).setDepth(HUD_DEPTH);
+  }
+
+  // 每个玩家用 DUO_KEYS 里自己的一组键
+  createInput() {
+    this.heldCodes = trackHeldCodes(this);
+    DUO_KEYS.forEach((keys, index) => onCodePress(this, keys.dash, () => this.pounce(index)));
+    onKeyPress(this, 'P', () => this.pauseRound());
+  }
+
+  // 玩家 index 按下 pounce，它在下一步里发生
+  pounce(index) {
+    this.pressed[index] = true;
+  }
+
+  readInput(index) {
+    const keys = DUO_KEYS[index];
+    const held = (code) => (this.heldCodes.has(code) ? 1 : 0);
+    return { x: held(keys.right) - held(keys.left), y: held(keys.down) - held(keys.up), act: this.pressed[index] };
+  }
+
+  update(time, delta) {
+    // delta 是 0 的一步只重新画出同样的画面，按下的键留给下一步
+    if (this.state.endReason !== null || delta === 0) return;
+    const inputs = this.state.players.map((player, index) => this.readInput(index));
+    this.pressed.fill(false);
+    const { round, events } = step(this.state, inputs, delta / 1000, this.tuning);
+    this.state = round;
+    this.drawRound();
+    for (const event of events) this.show(event);
+  }
+
+  drawRound() {
+    const { players, cheeses, introSecondsLeft, pauseSecondsLeft, secondsLeft } = this.state;
+    const hunter = hunterIndex(this.state);
+    const { homeSeconds } = this.tuning.catch;
+
+    players.forEach((player, index) => {
+      const sprite = this.playerSprites[index].setPosition(player.x, player.y);
+      const looks = PLAYER_LOOKS[index][player.animal];
+      const isPouncing = player.pounceSecondsLeft > 0;
+      // pounce 要看得出来：动物放大；玩家要求减少动态效果时，换成同样尺寸的 dash texture。
+      // 只有冷却中的动物留下描边：名字的时间里与有人被抓到时，两个动物是平时的样子
+      const isCooling = !canPounce(this.state, index) && player.restSecondsLeft > 0;
+      const look = isPouncing ? (this.reducedMotion ? looks.dash : looks.normal) : isCooling ? looks.cooling : looks.normal;
+      if (sprite.texture.key !== look) sprite.setTexture(look);
+      sprite.setScale(isPouncing && !this.reducedMotion ? 1.25 : 1);
+      this.refusalMarks[index].setPosition(player.x, player.y);
+      this.drawSign(index, signOf(hunter, index));
+      this.scoreTexts[index].setText(t('playerScore', { number: index + 1, score: player.score }));
+    });
+
+    const turning = turningAnimal(this.state);
+    for (const { animal, ring } of this.pads) ring.setVisible(animal === turning);
+    this.cheeseImages.forEach((image, index) => {
+      const { x, y, restSecondsLeft } = cheeses[index];
+      image.setPosition(x, y).setVisible(restSecondsLeft === 0);
+    });
+    for (const text of this.introTexts) text.setVisible(introSecondsLeft > 0);
+    this.timeText.setText(t('time', { seconds: Math.ceil(secondsLeft) }));
+
+    this.updateGround({
+      players: players.map(({ x, y }) => ({ x, y })),
+      hunter,
+      isDecided: pauseSecondsLeft > homeSeconds,
+      secondsLeft,
+      reducedMotion: this.reducedMotion,
+    });
+  }
+
+  drawSign(index, sign) {
+    const text = this.signTexts[index];
+    const { x, y } = this.state.players[index];
+    if (text.getData('sign') !== sign) {
+      const { role, textKey } = SIGNS[sign];
+      text.setData('sign', sign).setText(t(textKey));
+      setTextRole(text, role);
+    }
+    const halfWidth = text.width / 2;
+    const signX = Math.min(TUNING.view.width - halfWidth, Math.max(halfWidth, x));
+    text.setPosition(signX, y < SIGN_BELOW_Y ? y + SIGN_DISTANCE : y - SIGN_DISTANCE);
+  }
+
+  // 把规则报告的一件事交给 happen，details 是这件事的声音与画面需要的内容。事件的说明见 rules.js 的 step
+  show(event) {
+    const { id, player, x, y } = event;
+    const figure = this.playerSprites[player];
+    const { animal } = this.state.players[player];
+    const hunter = hunterIndex(this.state);
+    const nowYouRun = { words: t('nowYouRun'), figure: this.playerSprites[1 - (hunter ?? 0)] };
+    const gained = { words: `+${event.gained}`, figure };
+    if (id === 'go') happen(this, 'go', nowYouRun);
+    if (id === 'pounce') {
+      happen(this, 'pounce', { x, y, player, animal });
+      this.lessons.learn(player, 'pounce');
+    }
+    if (id === 'refused') happen(this, 'refused', { x, y, player, mark: this.refusalMarks[player] });
+    if (id === 'turn') {
+      if (hunter === null) happen(this, 'calm', { x, y, player });
+      else happen(this, 'turn', { x, y, player, ...nowYouRun });
+      if (hunter === player) this.lessons.learn(player, 'turn');
+    }
+    if (id === 'eat') happen(this, 'eat', { x, y, player, ...gained });
+    if (id === 'catch') happen(this, 'catch', { x, y, player, ...gained });
+    if (id === 'home') happen(this, 'home', { player, ...nowYouRun });
+    if (id === 'over') this.finish();
+  }
+
+  pauseRound() {
+    this.scene.pause();
+    this.scene.launch('pause', { mode: this.state.mode });
+  }
+
+  // 时钟走完，结算画面随后出现。round 是标题画面或结算画面交给这一局的数据，结算画面用它开始下一局
+  finish() {
+    happen(this, 'over', { data: { ...roundResult(this.state), ...this.round } });
+  }
+}
