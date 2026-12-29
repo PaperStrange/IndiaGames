@@ -3,7 +3,7 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 
 # Now
 
-Practice 6, written by an agent, the lead, at 02:20 UTC on 29 December, hour 2:20.
+Practice 6, written by an agent, the lead, at 02:31 UTC on 29 December, hour 2:31.
 
 1. The commit that the pair would play now: `20e8cdc8`, the first playable, drawn with plain shapes.
 2. The last commit that passed the full check: `20e8cdc8`, at 01:58 UTC, hour 1:58, in 3 minutes and 14 seconds.
@@ -16,11 +16,11 @@ Practice 6, written by an agent, the lead, at 02:20 UTC on 29 December, hour 2:2
    - Hour 2:16, gate 4, from the report of an agent that played (automated demo QA): "Played. Worth it: yes"
    - Hour 2:24, the look and the strength: "No pick from me: take the look that your art director puts first. Strength: look". The look is therefore 1, Torn Sampler.
 5. The game: id `out-you-go`, folder `out-you-go/`, local branch `out-you-go`, remote branch `checkpoint/practice-run-out-you-go-2026-12-29`. Every push names it: `git push origin HEAD:checkpoint/practice-run-out-you-go-2026-12-29`. The pitch ranked next: 2, That's My Cat!, id `thats-my-cat`, its branch would be `checkpoint/practice-run-thats-my-cat-2026-12-29`; no branch exists. Its text stands in `docs/ggj-2027/practice-6-2026-12-29/kickoff/pitches.md`. The pitch step also stands on `checkpoint/kickoff-what-home-means-to-you-2026-12-29`.
-6. Next sign by 02:52 UTC on 29 December, hour 2:52.
-   - `playtester` `a8f816d2da0a260d5`, launched at 02:18 UTC, clock limit until 02:42 UTC, hour 2:42: the first cold play, on `.scratch/cold-1/index.html`, the session build of `20e8cdc8`. It writes `reports/cold-play-1.md` in the records folder of the lead's checkout, and the lead pushes it.
+6. Next sign by 03:05 UTC on 29 December, hour 3:05.
+   - `game-designer` `a1238faa97b4914ee`, resumed at 02:30 UTC, clock limit until 02:55 UTC, hour 2:55: the rule for two red faces, the words for the one who loses, labels of the result, in `DESIGN.md`, pushed to `checkpoint/practice-run-out-you-go-2026-12-29`.
    - `independent-reviewer` `a449c59f2091ad7e6`, launched at 02:18 UTC, clock limit until 02:42 UTC, hour 2:42: the difference `200f1e37` to `20e8cdc8`. It writes `reports/review-1.md` in the same way.
-   - `art-director` `a7ab108ecb3cec539`, resumed at 02:26 UTC, clock limit until 02:42 UTC, hour 2:42: the look direction of Torn Sampler in `DESIGN.md`, pushed to `checkpoint/practice-run-out-you-go-2026-12-29`.
-   - A message to the lead, named "Practice 6: end of the wait for the theme", comes at 02:43 UTC, hour 2:43.
+   - A message to the lead, named "Practice 6: end of the wait for the theme", `trig_019r8ZvCsvqbLzwJx1TgZfEJ`, comes at 02:43 UTC, hour 2:43.
+   - Reported since hour 2:28, and may be resumed: `playtester` `a8f816d2da0a260d5` (`reports/cold-play-1.md`), `art-director` `a7ab108ecb3cec539` (look direction in `DESIGN.md`, `cbf5a507`: six inks, the players are Green and Blue, eight steps of 200 minutes that all change `src/art.js`).
    - Reported, and may be resumed: `playtester` `a4a12b6eb6b93b1f6` (`reports/gate-4-round-1.md`, hour 2:05), `gameplay-engineer` `a928a9de30cb39df6` (first playable, hour 1:55), `game-designer` `a1238faa97b4914ee` (`DESIGN.md`, hour 1:12), `art-director` `a7ab108ecb3cec539` (three looks, hour 0:59), `producer` `a5f711e9ffa1e0aa8` (`WAVES.md`, hour 0:54), the designer of the pitches `abb7ae3fa36a39e6b`, the game masters of the checks `a5950a75b05c35ccd` (1), `a0abb1306043df776` (2), `a03d115f1f4b563fe` (3).
    - The three looks stand in `docs/ggj-2027/practice-6-2026-12-29/looks/`: 1 Torn Sampler, 2 Light Gets Out, 3 Redrawn Plan, in the art director's order. Its `README.md` holds the two sentences and the captures of each. They go to the owner's side after a yes at gate 4.
    - Usage at 02:16 UTC: `five_hour` 56%, reset at 04:40 UTC, hour 4:40; `seven_day` 39%; `usageScopes` 28%. Context 163,468 of a threshold of 367,000. One automatic summary so far, at 02:05 UTC, hour 2:05; `after_boundary` is `7c9484e4-83cb-43aa-a908-731974a2bb10`.
