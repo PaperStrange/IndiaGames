@@ -168,8 +168,8 @@ function receiveCustomer(next, seconds, rules, random, happenings) {
   const freeSeats = next.seats.flatMap((neighbour, seat) => (neighbour === null ? [seat] : []));
   // 位置都坐满的时候，这个人继续往前走
   if (freeSeats.length === 0) return;
-  // 第一个人站到刀的前面，后面的人随机坐一个空位
-  const seat = next.arrivedCount === 0 ? next.place : freeSeats[Math.floor(random() * freeSeats.length)];
+  // 第一个人站到刀的前面，刀在架子前面的时候坐第一个位置；后面的人随机坐一个空位
+  const seat = next.arrivedCount === 0 ? Math.max(0, next.place) : freeSeats[Math.floor(random() * freeSeats.length)];
   const neighbour = createNeighbour(pickCustomer(next, rules, random), rules);
   next.seats = replaceAt(next.seats, seat, neighbour);
   next.arrivedCount += 1;

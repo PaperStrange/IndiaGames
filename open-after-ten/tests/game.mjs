@@ -38,6 +38,7 @@ export const SIGN_TEXTURES = ['sound-on', 'sound-off', 'wait-dot'];
 export const LESSON_CONTROLS = {
   keys: { 1: [{ cut: 'keySpace', turn: 'keyTurn' }] },
   touch: { cut: 'fingerCut', turn: 'fingerTurn' },
+  pad: { cut: 'padCut', turn: 'padTurn' },
 };
 
 // session build 的标题画面不显示 tagline，所以 tagline 说出的每一条规则都要在一局进行的时候再说一次。
