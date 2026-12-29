@@ -1,6 +1,6 @@
 import { t } from './i18n.js';
 import { chooseLook, FIGURE_POSES } from './look.js';
-import { graphicsPainter, layOutCarrying, paintParts } from './sign-figures.js';
+import { graphicsPainter, layOutCarrying, paintParts, TIRED_NAMES } from './sign-figures.js';
 import { TUNING } from './tuning.js';
 
 // 画面的全部颜色、文字与图形。颜色、文字的样子、人的图形与背景来自一个 look（见 src/look.js），其余图形在这里绘制。
@@ -22,9 +22,16 @@ export const PLAYER_FIGURE = look.figure;
 
 const PLAYER_TEXTURE_NAMES = ['player-one', 'player-two'];
 // 除了 FIGURE_POSES，每个玩家还有这些图形：pull 是被同伴拖着的人，tow 是往前拖的人，mark 是文字前面的小人
-const ART_POSES = ['pull', 'tow', 'mark'];
+// TIRED_NAMES 的值是同样的身体低着头的图形
+const ART_POSES = ['pull', 'tow', 'mark', ...Object.values(TIRED_NAMES)];
 // 玩家 index 的一个姿势的 texture，pose 是 look.js 的 FIGURE_POSES 或者 ART_POSES 里的一项
 export const poseTexture = (index, pose) => `${PLAYER_TEXTURE_NAMES[index]}-${pose}`;
+
+// 手臂的力气还剩这么久的时候，人低下头，头的后面有汗水；力气用完之后也是这样。手与玻璃留在规则给出的高度
+const TIRED_ARM_SECONDS = 1.4;
+const hasTiredArms = ({ armSecondsLeft, tiredSecondsLeft }) => tiredSecondsLeft > 0 || armSecondsLeft <= TIRED_ARM_SECONDS;
+// 抬着玻璃的人 worker 的 texture，pose 是他平时的姿势：'stand'、'liftWalkOne'、'pull' 等
+export const carryTexture = (index, pose, worker) => poseTexture(index, hasTiredArms(worker) ? TIRED_NAMES[pose] : pose);
 
 // heading 是 1（向下开，露出正面）或 -1（向上开，露出背面）
 export const vehicleTexture = (kind, heading) => `vehicle-${kind}${heading < 0 ? '-back' : ''}`;
@@ -95,7 +102,7 @@ export function addCountPlate(scene, x, y, side, count) {
   plate.fillStyle(PALETTE.edge).fillRoundedRect(left + border, top + border, width - border * 2, height - border * 2, corner - border);
   if (side === 'street') scene.add.image(x - 48, y, vehicleTexture('car', 1)).setScale(0.72);
   else for (const index of [0, 1]) addPlayerMark(scene, x - 90 + index * 92, y, index).setScale(0.42).setFlipX(index === 1);
-  fitWidth(addText(scene, x + COUNT_NUMBER.x, y, `${count}`, COUNT_NUMBER.size, 'gain').setOrigin(0.5), COUNT_NUMBER.size, COUNT_NUMBER.widest);
+  fitWidth(addText(scene, x + COUNT_NUMBER.x, y, `${count}`, COUNT_NUMBER.size, 'title').setOrigin(0.5), COUNT_NUMBER.size, COUNT_NUMBER.widest);
 }
 
 // 画出一个画面的背景，sceneKey 是 'title'、'play'、'pause' 或 'over'。在这个 scene 的其他对象之前调用。
@@ -175,15 +182,15 @@ export function drawShards(graphics, ends, place) {
 }
 
 // 两个人的手臂，从肩膀到玻璃，以及每个人脚下的手臂力气：一条横杠，力气越少越短；用完之后整条是红色。力气还剩 shownBelow 或更多的时候不画。
-// 力气快要用完与用完之后，头的两边有汗水。workers 是空的数组时，什么也不画。
+// 力气快要用完与用完之后，头的后面有汗水，见 hasTiredArms。workers 是空的数组时，什么也不画。
 // bodyPoses[player] 是这个人的身体的姿势，POSES 里的一项
 const ARMS_BAR = { width: 60, height: 8, belowFeet: 6, frame: 3, shownBelow: 0.75 };
-const SWEAT_SECONDS = 1.4;
-const SWEAT_PLACES = [{ x: -30, y: -146 }, { x: -38, y: -124 }, { x: 32, y: -134 }];
+const SWEAT_PLACES = [{ x: -30, y: -160 }, { x: -46, y: -144 }, { x: -34, y: -124 }];
 export function drawArms(graphics, workers, armSeconds, bodyPoses = ['stand', 'stand']) {
   graphics.clear();
   const painter = graphicsPainter(graphics, INK_NUMBERS);
-  workers.forEach(({ x, y, height, armSecondsLeft, tiredSecondsLeft }, player) => {
+  workers.forEach((worker, player) => {
+    const { x, y, height, armSecondsLeft, tiredSecondsLeft } = worker;
     const turn = turnOf(workers, player);
     paintParts(painter, player, layOutCarrying(player, height, turn, bodyPoses[player]).arms, x, y);
     if (tiredSecondsLeft === 0 && armSecondsLeft >= armSeconds * ARMS_BAR.shownBelow) return;
@@ -193,7 +200,7 @@ export function drawArms(graphics, workers, armSeconds, bodyPoses = ['stand', 's
     graphics.fillStyle(PALETTE.edge).fillRect(left, top, width, barHeight);
     if (tiredSecondsLeft > 0) graphics.fillStyle(PALETTE.danger).fillRect(left, top, width, barHeight);
     else graphics.fillStyle(PALETTE.control).fillRect(left, top, (width * armSecondsLeft) / armSeconds, barHeight);
-    if (tiredSecondsLeft === 0 && armSecondsLeft > SWEAT_SECONDS) return;
+    if (!hasTiredArms(worker)) return;
     const side = turn < 0 ? -1 : 1;
     for (const place of SWEAT_PLACES) {
       const [dropX, dropY] = [x + place.x * side, y + place.y];
@@ -268,7 +275,7 @@ function createVehicleTextures(graphics) {
   graphics.clear();
 }
 
-// 街上的标记：箭头（没有车与有车要来）、裂纹、警告、车道口的卡车牌、商店与货车、电脑搭档的牌子
+// 街上的标记：箭头（没有车与有车要来）、裂纹、警告、车道口的牌子、下一块玻璃的方向、商店与货车、电脑搭档的牌子
 function createStreetTextures(graphics) {
   // 没有车时箭头只有轮廓；有车要来时，它是白边红牌上填满的箭头
   const arrow = [{ x: 14, y: 4 }, { x: 34, y: 4 }, { x: 34, y: 26 }, { x: 44, y: 26 }, { x: 24, y: 48 }, { x: 4, y: 26 }, { x: 14, y: 26 }];
@@ -309,6 +316,35 @@ function createStreetTextures(graphics) {
   drawTriangleSign(88);
   graphics.fillStyle(PALETTE.vehicleMark).fillRect(33, 32, 22, 26).fillRect(29, 60, 30, 6).fillCircle(34, 67, 3).fillCircle(54, 67, 3);
   graphics.generateTexture('truck-sign', 88, 81);
+  graphics.clear();
+
+  // 卡车道的牌子：红色的三角形，里面是顺着车道的玻璃与旁边的卡车
+  for (const [color, side, top, bottom] of [[PALETTE.control, 0, 0, 104], [PALETTE.danger, 7, 8, 100], [PALETTE.control, 16, 26, 93]]) {
+    graphics.fillStyle(color).fillTriangle(44, top, 88 - side, bottom, side, bottom);
+  }
+  graphics.lineStyle(3, PALETTE.edge).strokeRect(31, 62, 6, 28);
+  graphics.fillStyle(PALETTE.edge).fillRect(42, 66, 17, 21).fillRect(43, 86, 5, 6).fillRect(53, 86, 5, 6);
+  graphics.fillStyle(PALETTE.control).fillRect(45, 79, 11, 4);
+  graphics.generateTexture('lane-sign-truck', 88, 104);
+  graphics.clear();
+
+  // 小汽车道的牌子：白圈的蓝色圆盘，里面是横着的玻璃与从它下面开过的车
+  graphics.fillStyle(PALETTE.control).fillCircle(44, 44, 44);
+  graphics.fillStyle(PALETTE.ground).fillCircle(44, 44, 38);
+  graphics.fillStyle(PALETTE.control).fillRect(17, 22, 54, 9);
+  graphics.fillPoints([{ x: 34, y: 38 }, { x: 54, y: 38 }, { x: 59, y: 51 }, { x: 29, y: 51 }], true);
+  graphics.fillRoundedRect(25, 50, 38, 15, 4).fillRect(28, 64, 9, 6).fillRect(51, 64, 9, 6);
+  graphics.fillStyle(PALETTE.ground).fillPoints([{ x: 37, y: 41 }, { x: 51, y: 41 }, { x: 54, y: 49 }, { x: 34, y: 49 }], true);
+  graphics.fillCircle(32, 57, 3).fillCircle(56, 57, 3);
+  graphics.generateTexture('lane-sign-car', 88, 88);
+  graphics.clear();
+
+  // 下一块玻璃去哪一边：躺在地上的白色箭头，指向右边，向左的时候由 scene 翻转
+  const wayArrow = [{ x: 6, y: 25 }, { x: 68, y: 25 }, { x: 68, y: 7 }, { x: 121, y: 40 }, { x: 68, y: 73 }, { x: 68, y: 55 }, { x: 6, y: 55 }];
+  const wayPainter = graphicsPainter(graphics, { edge: PALETTE.edge, fill: PALETTE.control });
+  wayPainter.line('edge', [...wayArrow, wayArrow[0]], 8);
+  wayPainter.shape('fill', wayArrow);
+  graphics.generateTexture('way-arrow', 128, 80);
   graphics.clear();
 
   // 转玻璃的教学：黑色的车道，玻璃顺着车道，两个人在它的两端

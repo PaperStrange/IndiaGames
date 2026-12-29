@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { carryPose, FIGURES, layOutCarrying, layOutFigure, POSES, strainPoses } from '../src/sign-figures.js';
+import { carryPose, CARRYING_POSES, FIGURES, layOutCarrying, layOutFigure, POSES, strainPoses } from '../src/sign-figures.js';
 import { distanceToSegment } from './figure-points.mjs';
 import { FLOORS, outlineOverlap } from './look-measures.mjs';
 
@@ -28,7 +28,7 @@ function rasterize(player, pose, turn) {
 
 test('the outlines of the two players differ in every pose and every direction', (context) => {
   const problems = [];
-  for (const [name, pose] of [...Object.entries(POSES), ['half lifted', carryPose('walkOne', 0.5)]]) {
+  for (const [name, pose] of [...Object.entries({ ...POSES, ...CARRYING_POSES }), ['half lifted', carryPose('walkOne', 0.5)]]) {
     const values = [];
     for (const [turnOne, turnTwo] of [[1, 1], [1, -1], [0.5, 0.5], [0.5, -0.5], [0, 0]]) {
       values.push(outlineOverlap(rasterize(0, pose, turnOne), rasterize(1, pose, turnTwo)));

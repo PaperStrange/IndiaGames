@@ -28,7 +28,8 @@ const SMALLEST_ALPHA = 0.5;
 const MEASURED_SIGNS = SIGN_TEXTURES.filter((texture) => texture !== 'wait-dot-lit');
 // 'mark' 是文字旁边的小人，它与图标一起量
 // pull 是被同伴拖着的人，tow 是往前拖的人
-const STREET_POSES = [...FIGURE_POSES.filter((pose) => pose !== 'mark'), 'pull', 'tow'];
+// 名称以 Tired 结尾的是力气快要用完的人
+const STREET_POSES = [...FIGURE_POSES.filter((pose) => pose !== 'mark'), 'pull', 'tow', 'standTired', 'liftStandTired', 'liftWalkOneTired', 'liftWalkTwoTired'];
 const OFFERED_VEHICLES = [...new Set(SITTING_ROUNDS.flatMap((roundName) => ROUNDS[roundName].laneKinds))];
 // 一局里至少要量到的图形。没有车要来的箭头（'arrow'）有意变暗，不在里面
 const EXPECTED_THINGS = [...OFFERED_VEHICLES.map((kind) => `vehicle-${kind}`), 'vehicle-car-back','arrow-lit', 'crack', 'shop', 'van', 'warning', 'signal-shape'];

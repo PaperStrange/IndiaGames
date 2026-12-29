@@ -3,7 +3,7 @@
 // 街上的状态也不依赖颜色：打碎时地面是红色，远处的岸上是一个带斜杠的圆；送到时是绿色与一个带对号的方形。
 // 文字写在黑色或白色的底板上，像路牌下面的说明牌：地面换成红色与绿色的时候，它们的对比度不变。
 import { laneBounds } from '../rules.js';
-import { canvasPainter, CARRYING_BODIES, graphicsPainter, layOutFigure, paintParts, POSES } from '../sign-figures.js';
+import { canvasPainter, CARRYING_POSES,graphicsPainter, layOutFigure, paintParts, POSES } from '../sign-figures.js';
 import { TUNING } from '../tuning.js';
 
 // 图形比人宽，倒下的人也放得下
@@ -13,8 +13,8 @@ const FIGURE = { width: 220, height: 194, centre: { x: 110, y: 186 } };
 // mark 是一行文字前面的小人，它与打碎的姿势一样有自己的手臂
 function drawPlayer(player) {
   return (context, inks, name) => {
-    const isCarrying = Object.hasOwn(CARRYING_BODIES, name);
-    const pose = isCarrying ? POSES[CARRYING_BODIES[name]] : POSES[name === 'mark' ? 'stand' : name];
+    const isCarrying = Object.hasOwn(CARRYING_POSES, name);
+    const pose = isCarrying ? CARRYING_POSES[name] : POSES[name === 'mark' ? 'stand' : name];
     const parts = layOutFigure(player, pose, 1).parts.filter(({ layer }) => !isCarrying || layer !== 'arm');
     paintParts(canvasPainter(context, inks), player, parts, FIGURE.centre.x, FIGURE.centre.y);
   };
