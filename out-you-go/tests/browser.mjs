@@ -69,7 +69,7 @@ const KEYS = PLAYER_KEYS[CHECKED_MODE];
 const ACT_KEYS = KEYS.map((keys) => keys.act);
 const [PLAYER_ONE_KEYS] = KEYS;
 // 英语里两个玩家的名字，按玩家编号排列
-const PLAYER_NAMES = ['Green', 'Yellow'];
+const PLAYER_NAMES = ['Green', 'Blue'];
 // 用点按或点击开始一局的位置，world 坐标：每个玩家在自己那一侧各一个，这个高度上没有别的控件
 const START_POINTS = KEYS.map((keys, index) => ({ x: WORLD.width * (0.25 + index * 0.5), y: WORLD.height * 0.7 }));
 
