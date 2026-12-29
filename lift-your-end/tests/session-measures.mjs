@@ -3,8 +3,9 @@
 //
 // readMeasures 返回：
 //   secondsToStart   M1：从标题画面出现到第一局开始
-//   rounds           每一局一项：{ mode, inputs, startedAtSeconds, seconds, reason, players }
-//                    没有结束的一局 seconds 与 reason 是 null
+//   rounds           每一局一项：{ mode, inputs, startedAtSeconds, seconds, reason, result, players }
+//                    没有结束的一局 seconds、reason 与 result 是 null
+//                    result 是结算画面收到的数据，形状见 src/scenes/play-scene.js 的 createResult
 //                    players[index] 是 { firstSteerSeconds, firstActSeconds, acts }，从这一局开始计算；M2、M3、M4
 //   isRunning        保存记录的时候，最后一局仍在进行
 //   results          每一次结算画面一项：{ seconds, endedBy }，还没有离开时都是 null；M5
@@ -121,11 +122,11 @@ export function readMeasures({ entries, keyOwners, tapMilliseconds, savedAtMilli
         restarts.push(seconds(at - result.shownAt));
         closeResult(at);
       }
-      rounds.push({ mode, inputs, startedAtSeconds: seconds(at), seconds: null, reason: null, players: null });
+      rounds.push({ mode, inputs, startedAtSeconds: seconds(at), seconds: null, reason: null, result: null, players: null });
       current = { startedAt: at, players: followPlayers(at, keyOwners[inputs.length], tapMilliseconds, heldCodes) };
     },
-    over(at, { reason }) {
-      Object.assign(rounds.at(-1), { seconds: seconds(at - current.startedAt), reason });
+    over(at, data) {
+      Object.assign(rounds.at(-1), { seconds: seconds(at - current.startedAt), reason: data.reason, result: data });
       closeRound(at);
       result = { shownAt: at, lastInput: null };
     },
@@ -166,6 +167,19 @@ export function readMeasures({ entries, keyOwners, tapMilliseconds, savedAtMilli
 
 const show = (value) => (value === null ? 'never' : `${value.toFixed(1)} s`);
 
+// 一局在街上发生的事写成一行。tally 的时间与 dragSeconds 是一局自己的时钟，暂停与街名显示的时间不算
+function describeStreet({ seed, roundName, secondVersion, won, delivered, panesNeeded, tally }, index) {
+  const { smashes, lifts, togetherShare, firstPassedSeconds, dragSeconds } = tally;
+  const describeSmash = ({ cause, player, atSeconds }) => `${cause}${player === null ? '' : ` at the end of player ${player + 1}`} at ${show(atSeconds)}`;
+  return [
+    `round ${index + 1}: ${roundName}, seed ${seed}${secondVersion.length === 0 ? '' : `, with ${secondVersion.join(' and ')}`}, ${won ? 'won' : 'lost'} with ${delivered} of ${panesNeeded} panes`,
+    `smashed ${smashes.length}${smashes.length === 0 ? '' : ` (${smashes.map(describeSmash).join(', ')})`}`,
+    `${lifts} lifts${togetherShare === null ? '' : `, ${Math.round(togetherShare * 100)}% together`}`,
+    firstPassedSeconds === null ? 'no car passed under the glass' : `first car under the glass at ${show(firstPassedSeconds)}`,
+    `one end dragged the other for ${show(dragSeconds)}`,
+  ].join('; ');
+}
+
 // 每一项数值写成一行。entries 的最后十秒只在最后一局没有结束时写出来
 export function describeMeasures(session) {
   const measures = readMeasures(session);
@@ -201,6 +215,7 @@ export function describeMeasures(session) {
   }
   lines.push(
     `M12 most keys held at once: ${mostKeys.codes.length}${mostKeys.codes.length === 0 ? '' : ` (${mostKeys.codes.join(', ')}) at ${show(mostKeys.atSeconds)}`}`,
+    ...rounds.flatMap(({ result }, index) => (result?.tally === undefined ? [] : [describeStreet(result, index)])),
     `page errors: ${errors.length === 0 ? 'none' : errors.map(({ atSeconds, message }) => `${message} at ${show(atSeconds)}`).join('; ')}`,
   );
   if (measures.isRunning) {

@@ -53,6 +53,11 @@ function codesFor(keys, x, y, lift) {
 }
 
 // 两个人的图形的 texture 是 '<名称>-<姿势>'，姿势是 src/look.js 的 FIGURE_POSES 里的一项
+// 主要的动作的声音，少见的事的声音（比主要的动作更响），以及两个玩家各有一个音高的声音
+export { MAIN_ACTION } from '../src/pane-sound.js';
+export const LOUD_SOUNDS = ['smash', 'delivered', 'roundWon', 'roundLost'];
+export const PLAYER_SOUNDS = ['lift', 'ready', 'tired', 'creak'];
+
 export const PLAYER_TEXTURE_NAMES = ['player-one', 'player-two'];
 
 // 停在画面上的图标的 texture。前两个是教学旁边的玩家标记

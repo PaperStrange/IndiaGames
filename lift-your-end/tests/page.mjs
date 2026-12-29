@@ -75,7 +75,7 @@ export async function readAccessibilityTree(page) {
 }
 
 // 画面上内容是 words 的那一段文字的位置，画面上没有它时返回 null。isInside 表示它整个在画面里；covers 是与它重叠的其他文字；
-// hides 是场地上画在它下面的图形的 texture，图形走到它的位置时会被它遮住。
+// hiddenBy 是街上画在它上面并且与它重叠的图形的 texture。HUD 有自己的底板，车从底板的下面开过。
 // Phaser 按 depth 画出对象，depth 相同时按它们在 children.list 里的次序
 export const readTextPlace = (page, sceneKey, words) =>
   page.evaluate(
@@ -86,13 +86,14 @@ export const readTextPlace = (page, sceneKey, words) =>
       if (found === undefined) return null;
       const { left, right, top, bottom } = found.getBounds();
       const others = texts.filter((text) => text !== found).map((text) => ({ words: text.text, bounds: text.getBounds() }));
-      const { players, marks, others: things } = key === 'play' ? window.listFigures() : { players: [], marks: [], others: [] };
-      const figures = [...players, ...marks.map(({ object }) => object), ...things].filter((object) => object !== null);
-      const isDrawnBelow = (object) => object.depth < found.depth || (object.depth === found.depth && list.indexOf(object) < list.indexOf(found));
+      const { players, marks, things } = key === 'play' ? window.listStreet() : { players: [], marks: [], things: [] };
+      const figures = [...players, ...marks.map(({ object }) => object), ...things];
+      const overlaps = (bounds) => bounds.left < right && bounds.right > left && bounds.top < bottom && bounds.bottom > top;
+      const isDrawnAbove = (object) => object.depth > found.depth || (object.depth === found.depth && list.indexOf(object) > list.indexOf(found));
       return {
         isInside: left >= 0 && top >= 0 && right <= window.game.scale.width && bottom <= window.game.scale.height,
-        covers: others.filter(({ bounds }) => bounds.left < right && bounds.right > left && bounds.top < bottom && bounds.bottom > top).map((other) => other.words),
-        hides: figures.filter(isDrawnBelow).map((object) => object.texture.key),
+        covers: others.filter(({ bounds }) => overlaps(bounds)).map((other) => other.words),
+        hiddenBy: figures.filter((object) => isDrawnAbove(object) && overlaps(object.getBounds())).map((object) => object.texture.key),
       };
     },
     [sceneKey, words],

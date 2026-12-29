@@ -7,11 +7,14 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import packageInfo from '../package.json' with { type: 'json' };
-import { LESSONS } from '../src/lessons.js';
+import { CONTROL_LABEL_KEYS } from '../src/keys.js';
 import { LOCALES, resources } from '../src/locales.js';
-import { MODE_CONTROLS_KEYS, MODE_GOAL_KEYS, OFFERED_MODES } from '../src/modes.js';
-import { TUNING } from '../src/tuning.js';
-import { END_REASONS, FIELD_TEXTURES, readResult, readRound, TAGLINE_RULES } from './game.mjs';
+import { MODE_CONTROLS_KEYS } from '../src/modes.js';
+import { seedAfter, SITTING_ROUNDS } from '../src/sitting.js';
+import { STEPS_PER_SECOND } from '../src/steps.js';
+import { togetherShare } from '../src/tally.js';
+import { tuningForRound } from '../src/tuning.js';
+import { readResult, readRound, scriptHappenings, scriptRound } from './game.mjs';
 import { openStepped, readAccessibilityTree, readTextPlace, watch, watchAudio } from './page.mjs';
 import {
   assertBuildIsCurrent,
@@ -19,17 +22,20 @@ import {
   CHECKED_KEYS,
   CHECKED_MODE,
   createKeyHolder,
+  fillText,
   isSceneActive,
-  lessonWords,
-  playToEnd,
+  playScript,
+  RESULT_HOLD_STEPS,
   startRound,
   stepToResult,
+  waitForClock,
 } from './play.mjs';
 import { describeMeasures, readMeasures } from './session-measures.mjs';
 
 for (const folder of ['dist', 'dist-session']) assertBuildIsCurrent(folder);
 const BUSY_MILLISECONDS = 150;
-const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60);
+const SEED = 7;
+const PANE_COUNT_KEYS = { 2: 'panesTwo', 3: 'panesThree', 4: 'panesFour' };
 // 这段时间里没有开始下载，就说明 0 键没有保存任何文件
 const NO_DOWNLOAD_MILLISECONDS = 1000;
 const passed = (label) => console.log(`ok   ${label}`);
@@ -42,13 +48,20 @@ const readTexts = (page, sceneKey) =>
   );
 const readTitleTexts = (page) => readTexts(page, 'title');
 
-// 画面上的文字都画在 canvas 上。屏幕阅读器读得到的是页面文字：游戏的名称，每个 mode 的目标与每个玩家的按键
+// 一条街的目标
+function goalOf(lang, roundName) {
+  const { translation } = resources[lang];
+  const { targetPanes, roundSeconds } = tuningForRound(roundName, []);
+  return fillText(translation.goal, { panes: translation[PANE_COUNT_KEYS[targetPanes]], seconds: roundSeconds });
+}
+
+// 画面上的文字都画在 canvas 上。屏幕阅读器读得到的是页面文字：游戏的名称，第一条街的目标与每个玩家的按键
 async function assertAccessibleWords(page, lang, label) {
-  const translation = resources[lang].translation;
+  const { translation } = resources[lang];
   const { pictures, texts } = await readAccessibilityTree(page);
   assert.deepEqual(pictures, [translation.title], `${label}: the game is one picture with the name of the game`);
-  for (const key of OFFERED_MODES.flatMap((mode) => [MODE_GOAL_KEYS[mode], ...MODE_CONTROLS_KEYS[mode]])) {
-    const words = translation[key].replace(/\s+/g, ' ');
+  const controls = MODE_CONTROLS_KEYS[CHECKED_MODE].map((key) => translation[key].replace(/\s+/g, ' '));
+  for (const words of [goalOf(lang, SITTING_ROUNDS[0]), ...controls]) {
     assert.ok(texts.includes(words), `${label}: the accessibility tree holds "${words}"`);
   }
 }
@@ -68,22 +81,33 @@ async function saveSession(page) {
   return { file, session: JSON.parse(readFileSync(file, 'utf8')) };
 }
 
-// session build 的标题画面不显示 tagline，所以 tagline 的每一条规则由一局里的文字说出。
-// shownLessons 是这一局里显示过的全部教学的文字，goal 是目标的那一行。返回每一部分与说出它的文字
-function readTaughtRules(shownLessons, goal) {
-  const { tagline } = resources.en.translation;
-  assert.equal(Object.keys(TAGLINE_RULES).join(' '), tagline, 'the parts in TAGLINE_RULES of tests/game.mjs, one after the other, are the English tagline');
-  const describeRule = ([part, source]) => {
-    if (source === null) return `"${part}" states no rule`;
-    if (source === 'goal') return `"${part}" by the goal "${goal}"`;
-    const lesson = LESSONS.find(({ id }) => id === source);
-    assert.ok(lesson !== undefined, `TAGLINE_RULES: "${source}" is a lesson in LESSONS`);
-    const words = CHECKED_KEYS.map((keys, index) => lessonWords(lesson, 'en', 'keys', CHECKED_KEYS.length, index));
-    const shown = words.find((text) => shownLessons.has(text));
-    assert.ok(shown !== undefined, `the title of the session build leaves out "${part}", and its lesson "${words[0]}" never shows during a round`);
-    return `"${part}" by the lesson "${shown}"`;
+// 每个玩家在 script 里按下举起键的次数
+const countLifts = ({ changes }) =>
+  CHECKED_KEYS.map(({ act }) => changes.filter(({ codes }, index) => codes.has(act) && !changes[index - 1]?.codes.has(act)).length);
+
+// 从 script 的 events 数出一局的 tally 里的数，与记录里由游戏自己数出的对照
+function countEvents({ events }) {
+  const ofType = (wanted) => events.filter(({ type }) => type === wanted);
+  const lifts = ofType('lift').length;
+  const togetherLifts = ofType('lift').filter(({ together }) => together).length;
+  const [firstPassed] = ofType('passedUnder');
+  return {
+    smashes: ofType('smash').map(({ cause, player }) => ({ cause, player })),
+    lifts,
+    togetherShare: togetherShare({ lifts, togetherLifts }),
+    firstPassedSeconds: firstPassed === undefined ? null : firstPassed.step / STEPS_PER_SECOND,
   };
-  return Object.entries(TAGLINE_RULES).map(describeRule);
+}
+
+function assertTally(tally, script, label) {
+  const expected = countEvents(script);
+  assert.deepEqual(tally.smashes.map(({ cause, player }) => ({ cause, player })), expected.smashes, `${label}: every smash with its cause and its end`);
+  const smashSteps = script.events.filter(({ type }) => type === 'smash').map(({ step }) => step);
+  for (const [index, { atSeconds }] of tally.smashes.entries()) assert.ok(Math.abs(atSeconds - smashSteps[index] / STEPS_PER_SECOND) < 0.02, `${label}: the moment of smash ${index + 1}`);
+  assert.equal(tally.lifts, expected.lifts, `${label}: lifts`);
+  assert.equal(tally.togetherShare, expected.togetherShare, `${label}: share of the lifts made together`);
+  if (expected.firstPassedSeconds === null) assert.equal(tally.firstPassedSeconds, null);
+  else assert.ok(Math.abs(tally.firstPassedSeconds - expected.firstPassedSeconds) < 0.02, `${label}: the first car under the glass`);
 }
 
 // 记录里的 commit 是这个 checkout 的历史里的一个 commit。检查进行的时候可以有新的 commit，所以它不一定是最新的一个
@@ -130,7 +154,9 @@ try {
   await startRound(publicPage, publicStepper);
   await publicPage.waitForTimeout(300);
   assert.equal(audio.state, 'running', 'the sound runs in a page opened from a file');
-  await playToEnd(publicPage, publicStepper.step);
+  await waitForClock(publicStepper);
+  await playScript(publicPage, publicStepper, scriptRound({ seed: 1 }));
+  await stepToResult(publicStepper, 'the round of the public build');
   await publicStepper.step(RESULT_HOLD_STEPS);
   await publicPage.keyboard.press(CHECKED_KEYS[0].act);
   await publicStepper.waitForScene('play');
@@ -161,57 +187,71 @@ try {
   }
   passed(`the title screen of the session build shows the title and no tagline in ${LOCALES.join(', ')}, and the log holds the language at the start and after a press of L`);
 
-  // ---------- session build：目标写在每一局里与每一个结算画面上 ----------
-  const goalOf = (lang, mode) => resources[lang].translation[MODE_GOAL_KEYS[mode]];
+  // ---------- session build：目标写在一局里，做到了多少写在结算画面上 ----------
   for (const lang of LOCALES) {
-    for (const mode of OFFERED_MODES) {
-      for (const endReason of END_REASONS) {
-        const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-        const label = `dist-session ${lang}, ${mode}, a round with the end "${endReason}"`;
-        await watch(page, label);
-        const goalStepper = await openStepped(page, builtFileUrl('dist-session', { lang, seed: 1 }), Infinity);
-        await startRound(page, goalStepper, mode);
-        assert.ok((await readTexts(page, 'play')).includes(goalOf(lang, mode)), `${label}: "${goalOf(lang, mode)}" shows when the round starts`);
-        await assertAccessibleWords(page, lang, `${label}, during the round`);
-        await page.evaluate((reason) => window.endRound(reason), endReason);
-        await stepToResult(goalStepper, label);
-        assert.ok((await readTexts(page, 'over')).includes(goalOf(lang, mode)), `${label}: "${goalOf(lang, mode)}" shows on the result screen`);
-        await assertAccessibleWords(page, lang, `${label}, result screen`);
-        await page.close();
-      }
-    }
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    const label = `dist-session ${lang}`;
+    await watch(page, label);
+    const goalStepper = await openStepped(page, builtFileUrl('dist-session', { lang, seed: SEED }), Infinity);
+    await startRound(page, goalStepper);
+    const goal = goalOf(lang, SITTING_ROUNDS[0]);
+    assert.ok((await readTexts(page, 'play')).includes(goal), `${label}: "${goal}" shows when the round starts`);
+    await assertAccessibleWords(page, lang, `${label}, during the round`);
+    await stepToResult(goalStepper, label);
+    const { delivered, panesNeeded } = await readResult(page);
+    const count = fillText(resources[lang].translation.resultPanes, { delivered, needed: panesNeeded });
+    assert.ok((await readTexts(page, 'over')).includes(count), `${label}: "${count}" shows on the result screen`);
+    await assertAccessibleWords(page, lang, `${label}, result screen`);
+    await page.close();
   }
-  passed(`the session build states the goal at the start of a round and on the result screen after ${END_REASONS.join(' and ')}, with ${OFFERED_MODES.join(' and ')}, in ${LOCALES.join(', ')}: ${OFFERED_MODES.map((mode) => `"${goalOf('en', mode)}"`).join(' and ')}`);
+  passed(`the session build states the goal during a round and the panes on the result screen in ${LOCALES.join(', ')}`);
   passed(`the accessibility tree holds the name of the game, the goal and the keys of each player in ${LOCALES.join(', ')}: on the title screen of both builds, after a press of L, during a round and on the result screen`);
 
-  // ---------- session build：一局，结算，再一局，然后保存 ----------
+  // ---------- session build：每一种打碎的一局，bot 的一局，再开始一局，然后保存 ----------
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await watch(page, 'dist-session');
-  const stepper = await openStepped(page, builtFileUrl('dist-session', { lang: 'en', seed: 1 }));
-  await startRound(page, stepper);
+  const stepper = await openStepped(page, builtFileUrl('dist-session', { lang: 'en', seed: SEED }));
+  const smashScript = scriptHappenings({ seed: SEED, names: ['low', 'tired', 'slideFirst', 'worker'] });
+  const secondSeed = seedAfter(SEED);
+  const secondStreet = SITTING_ROUNDS[1 % SITTING_ROUNDS.length];
+  const pairScript = scriptRound({ seed: secondSeed, roundName: secondStreet });
   let readingCount = 0;
-  const seenTextures = new Set();
   const shownLessons = new Set();
-  const stepAndReadGoal = async (count) => {
-    await stepper.step(count);
-    if (!(await isSceneActive(page, 'play'))) return;
+  const visitGoal = (goal) => async (fromStep, stepCount) => {
+    await stepper.step(Math.ceil(stepCount / 2));
     readingCount += 1;
-    for (const { lesson } of (await readRound(page)).players) shownLessons.add(lesson.text);
-    const goal = goalOf('en', CHECKED_MODE);
-    assert.ok((await readTexts(page, 'play')).includes(goal), `the goal shows during the whole round (reading ${readingCount})`);
-    const { isInside, hides } = await readTextPlace(page, 'play', goal);
-    assert.ok(isInside, `the goal lies inside the screen (reading ${readingCount})`);
-    assert.deepEqual(hides, [], `no figure passes under the goal (reading ${readingCount})`);
-    for (const texture of await page.evaluate(() => window.listFigures().others.map((object) => object.texture.key))) seenTextures.add(texture);
+    for (const lesson of (await readRound(page)).lessons) if (lesson !== null) shownLessons.add(lesson);
+    const place = await readTextPlace(page, 'play', goal);
+    assert.deepEqual(place, { isInside: true, covers: [], hiddenBy: [] }, `the goal shows beside every other text and above every figure (reading ${readingCount})`);
   };
-  const acts = await playToEnd(page, stepAndReadGoal);
-  assert.ok(FIELD_TEXTURES.every((texture) => seenTextures.has(texture)), `${FIELD_TEXTURES.join(' and ')} were on the field during the round`);
-  passed(`the session build shows the goal under every figure at each of ${readingCount} readings during a round with ${CHECKED_MODE}`);
-  passed(`the round of the session build teaches what its title leaves out: ${readTaughtRules(shownLessons, goalOf('en', CHECKED_MODE)).join('; ')}`);
-  const { reason } = await readResult(page);
+  await startRound(page, stepper);
+  await waitForClock(stepper);
+  await waitForLogFrame(page);
+  await playScript(page, stepper, smashScript, visitGoal(goalOf('en', SITTING_ROUNDS[0])));
+  await stepToResult(stepper, 'the round of every smash');
+  const firstResult = await readResult(page);
   await waitForLogFrame(page);
   await stepper.step(RESULT_HOLD_STEPS);
-  await page.keyboard.press(CHECKED_KEYS.at(-1).act);
+  await page.keyboard.press(CHECKED_KEYS[1].act);
+  await stepper.waitForScene('play');
+  await waitForClock(stepper);
+  await waitForLogFrame(page);
+  await playScript(page, stepper, pairScript, visitGoal(goalOf('en', secondStreet)));
+  await stepToResult(stepper, 'the round of the bots');
+  const secondResult = await readResult(page);
+  passed(`the goal shows beside every text and above every figure at each of ${readingCount} readings during two rounds of the session build`);
+
+  // 标题画面不显示 tagline，两个玩家从一局里的教学知道自己的键与要做的事
+  const { translation } = resources.en;
+  for (const [index, { steer, lift }] of CONTROL_LABEL_KEYS.entries()) {
+    for (const words of [fillText(translation.lessonWalk, { control: translation[steer] }), fillText(translation.lessonLift, { control: translation[lift] })]) {
+      assert.ok(shownLessons.has(words), `the lesson "${words}" of player ${index + 1} shows during a round`);
+    }
+  }
+  passed('the rounds of the session build teach each player to walk and to lift with the own keys');
+  await waitForLogFrame(page);
+  await stepper.step(RESULT_HOLD_STEPS);
+  await page.keyboard.press(CHECKED_KEYS[0].act);
   await stepper.waitForScene('play');
   await waitForLogFrame(page);
 
@@ -239,35 +279,53 @@ try {
 
   const { file, session } = await saveSession(page);
   const measures = readMeasures(session);
-  const [firstRound, secondRound] = measures.rounds;
+  const [firstRound, secondRound, thirdRound] = measures.rounds;
+  const acts = [smashScript, pairScript].map(countLifts);
   assert.equal(session.game, packageInfo.name);
   assert.equal(session.version, packageInfo.version);
   assertCommit(session.commit);
   assert.deepEqual(measures.languages.map(({ locale }) => locale), ['en'], 'the log holds the language of the session');
   assert.ok(measures.secondsToStart > 0, 'M1: the seconds from the title to the first round');
-  assert.equal(measures.rounds.length, 2, 'the log holds two rounds');
-  assert.equal(firstRound.mode, CHECKED_MODE);
-  assert.equal(firstRound.reason, reason, 'M4: the log holds how the first round ended');
-  assert.deepEqual(firstRound.players.map((player) => player.acts), acts, 'M3: the log counts every press of each action key in the first round');
-  for (const [index, player] of firstRound.players.entries()) {
-    assert.ok(player.firstSteerSeconds !== null && player.firstActSeconds !== null, `M2: player ${index + 1} steers and acts in the first round`);
+  assert.equal(measures.rounds.length, 3, 'the log holds three rounds');
+  for (const [index, [round, result, street, seed]] of [
+    [firstRound, firstResult, SITTING_ROUNDS[0], SEED],
+    [secondRound, secondResult, secondStreet, secondSeed],
+  ].entries()) {
+    const label = `round ${index + 1}`;
+    assert.equal(round.mode, CHECKED_MODE);
+    assert.deepEqual(round.result, result, `${label}: the log holds what the result screen shows`);
+    assert.equal(round.reason, result.reason, `M4: the log holds how ${label} ended`);
+    assert.deepEqual({ seed: round.result.seed, roundName: round.result.roundName }, { seed, roundName: street }, `${label}: the seed and the street`);
+    assert.deepEqual(round.players.map((player) => player.acts), acts[index], `M3: the log counts every press of each lift key in ${label}`);
+    for (const [player, { firstSteerSeconds, firstActSeconds }] of round.players.entries()) {
+      assert.ok(firstSteerSeconds !== null && firstActSeconds !== null, `M2: player ${player + 1} steers and lifts in ${label}`);
+    }
+    assert.ok(round.result.tally.dragSeconds >= 0);
   }
-  assert.deepEqual(measures.results.map(({ endedBy }) => endedBy), [CHECKED_KEYS.at(-1).act], 'M5: the log holds the key that ended the result screen');
-  assert.equal(measures.restarts.length, 1, 'M6: one round started after a result');
-  assert.equal(measures.isRunning, true, 'the second round was still running');
-  assert.deepEqual(secondRound.players.map((player) => player.acts), CHECKED_KEYS.map(() => 1), 'M3: the actions of the last round');
+  // 第一局的按键停下之后，两个人站在原处，玻璃还能被车打碎，所以只对照按键期间的打碎
+  const { tally: firstTally } = firstRound.result;
+  const scriptedSmashes = smashScript.events.filter(({ type }) => type === 'smash').length;
+  assertTally({ ...firstTally, smashes: firstTally.smashes.slice(0, scriptedSmashes) }, smashScript, 'round 1');
+  assertTally(secondRound.result.tally, pairScript, 'round 2');
+  assert.deepEqual({ won: secondResult.won, delivered: secondResult.delivered }, { won: pairScript.round.won, delivered: pairScript.round.delivered });
+  passed(`the log holds the seed, the street, the panes, ${firstTally.smashes.length} and ${secondResult.tally.smashes.length} smashes with cause and end, the lifts and the share made together, as counted from the keys`);
+
+  assert.deepEqual(measures.results.map(({ endedBy }) => endedBy), [CHECKED_KEYS[1].act, CHECKED_KEYS[0].act], 'M5: the log holds the key that ended each result screen');
+  assert.equal(measures.restarts.length, 2, 'M6: two rounds started after a result');
+  assert.equal(measures.isRunning, true, 'the third round was still running');
+  assert.deepEqual(thirdRound.players.map((player) => player.acts), CHECKED_KEYS.map(() => 1), 'M3: the actions of the last round');
   assert.ok(measures.longestGapMilliseconds >= BUSY_MILLISECONDS, `M11: the longest gap is at least the ${BUSY_MILLISECONDS} ms in which the page was busy (${measures.longestGapMilliseconds} ms)`);
   assert.deepEqual(new Set(measures.mostKeys.codes), new Set(heldTogether), 'M12: the most keys held at once');
   assert.deepEqual(measures.errors, [], 'the session had no page error');
-  passed(`the key 0 saves a log that agrees with the ${acts.join(' and ')} action presses, the result "${reason}", the restart by ${CHECKED_KEYS.at(-1).act} and the ${heldTogether.length} keys held at once`);
+  passed(`the key 0 saves a log that agrees with the ${acts.map((counts) => counts.join(' and ')).join(', then ')} presses of the lift keys, both results, the restarts and the ${heldTogether.length} keys held at once`);
 
   const printed = execFileSync(process.execPath, [fileURLToPath(new URL('read-session-log.mjs', import.meta.url)), file], { encoding: 'utf8' });
   assert.equal(printed.trimEnd(), describeMeasures(session).join('\n'));
-  for (const start of ['session of ', 'language: en', 'M1 ', 'M2 ', 'M3 ', 'M4 ', 'M5 ', 'M6 ', 'M11', 'M12', 'page errors']) {
+  for (const start of ['session of ', 'language: en', 'M1 ', 'M2 ', 'M3 ', 'M4 ', 'M5 ', 'M6 ', 'M11', 'M12', 'round 1: ', 'round 2: ', 'page errors']) {
     assert.ok(printed.split('\n').some((line) => line.startsWith(start)), `the reader prints ${start.trim()}`);
   }
-  passed('npm run read:session prints the build with its commit, the language, M1 to M6, M11, M12 and the page errors:');
-  for (const line of printed.split('\n').filter((text) => /^(session|language|M\d|page)/.test(text))) console.log(`       ${line}`);
+  passed('npm run read:session prints the build with its commit, the language, M1 to M6, M11, M12, one line for each finished round and the page errors:');
+  for (const line of printed.split('\n').filter((text) => /^(session|language|M\d|round|page)/.test(text))) console.log(`       ${line}`);
   await page.close();
 
   // ---------- session build：每个玩家用手指开始一局 ----------
@@ -276,7 +334,6 @@ try {
   const touchPage = await tablet.newPage();
   await watch(touchPage, 'dist-session touch');
   const touchStepper = await openStepped(touchPage, builtFileUrl('dist-session', { lang: 'en', seed: 1 }));
-  if (OFFERED_MODES.length > 1) await touchPage.keyboard.press(`Digit${OFFERED_MODES.indexOf(CHECKED_MODE) + 1}`);
   const tapPoints = CHECKED_KEYS.map((keys, index) => (index + 0.5) / CHECKED_KEYS.length);
   for (const x of tapPoints) {
     await touchPage.touchscreen.tap(1280 * x, 720 * 0.7);
