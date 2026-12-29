@@ -23,12 +23,21 @@ Every finished piece of work is on the remote. The container of the workshop hol
 5. **The pull request after the stage build**, by the lead's messages of 28 December:
    - `templates/game-starter/WAVES.md`, lines 5 and 40: the start of a wave in hours of the run, counted from hour 0:00, the minute in which the owner's message with the theme arrives. `producer.md` and `/checkpoint` on `main` hold the same rule.
    - Touches beside the picture: at 844 x 390 with touch, taps at x 30 and x 820 on the title screen and in a round of a starter game that fills the window. The first step finds out what the starter does with the bands beside its own picture. The repair passes a check that taps in both bands and sees the title start and a player move; after it a real phone in a person's hand confirms it. The reading comes from a page with games in a frame: `jam-readiness-2026-12-22/PLAY-SHELF-VISIT-2026-12-28.txt` on the branch `ccr-b5f9f96b-8jmijd`.
-6. **4 to 8 January (Q15)**: at most four repairs that the pair names, each with a check that fails on the commit the pair played; the stage build carried by hand into the game of rehearsal 3; one commit named for 9 January by the evening of the 8th. The first new package of these days is a count board across rounds (`CLAUDE.md` on `main`).
+6. **4 to 8 January (Q15)**: at most four repairs that the pair names, each with a check that fails on the commit the pair played; the stage build carried by hand into the game of rehearsal 3; one commit named for 9 January by the evening of the 8th. The first new package of these days is a count board across rounds (`CLAUDE.md` on `main`). One exists on the branch `now-you-run`, in `now-you-run/src/tally.js` and `now-you-run/src/scenes/tally-line.js`; it is read before the board of the starter is designed.
 7. **By 12 January**, four findings from the build of `open-after-ten` that the lead handed over on 29 December:
    - A sound that picks a random variant needs many renderings before its pitch is compared: with 15 the check failed once in about nine runs, with 101 it passed in all 11 runs.
    - A gamepad could not pause the game; in that game button 9 pauses now.
    - The browser suites assume two players and a score. A game for one player with a ledger had to rewrite most of `browser.mjs`.
    - One passed full check did not prove a commit: `36c0a7d` passed and failed five minutes later. Two runs before a file goes to a table took under eight minutes.
+
+   Findings from the build of Now YOU Run! (branch `now-you-run` at `de22177c`), handed over by the lead on 29 December:
+   - Points on the field fade by the clock of the machine while the checks move the clock of the game: a check read a "+1" after it had faded and failed once. That build records the words at every step. The suites of the starter are searched for the same pattern, together with F-19 below.
+   - A sound that is measured close to its limit fails by chance: a gap in pitch read 1.49 against a limit of 1.5. That build made the gap wider and takes 15 measurements.
+   - A lesson on the screen needs a role when the players have different goals: a hint for the hunted player went to the hunter.
+   - The clock of a round runs on in the starter when the window loses the keyboard; that build pauses.
+   - That build asks for half a second of rest before a press leaves the result screen.
+
+   For the pair of 2 January to name or leave: a key held through a pause does nothing afterwards. The starter does this on purpose and a check asks for it; a cold play by an agent called it a defect. It stays until a person's hands say otherwise.
 
    And two findings of Practice 6 (`docs/jam-readiness-2026-12-23/PLAN.md` on `main`, "What Practice 6 measured"):
    - F-14: the sample card in `templates/game-starter/WAVES.md` names `tests/browser.mjs` for the row of a new look.
