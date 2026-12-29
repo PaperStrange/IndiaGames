@@ -211,8 +211,10 @@ export const SOUNDS = {
 export function startMusic({ bass, hat }) {
   const transport = Tone.getTransport();
   transport.bpm.value = MUSIC.bpm;
-  new Tone.Sequence((time, note) => bass.triggerAttackRelease(note, '8n', time), MUSIC.bass, '16n').start(0);
-  new Tone.Sequence((time) => hat.triggerAttackRelease('32n', time), MUSIC.hat, '16n').start(0);
+  // 页面停顿之后，Sequence 一次补上停顿里的全部音，它们会在同一时刻开始，Tone.js 因此抛出错误。所以跳过时间已经过去的音
+  const isPast = (time) => time < Tone.immediate();
+  new Tone.Sequence((time, note) => isPast(time) || bass.triggerAttackRelease(note, '8n', time), MUSIC.bass, '16n').start(0);
+  new Tone.Sequence((time) => isPast(time) || hat.triggerAttackRelease('32n', time), MUSIC.hat, '16n').start(0);
   transport.start();
 }
 
