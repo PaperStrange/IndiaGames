@@ -15,7 +15,7 @@ git -C "$checkout" merge -q --ff-only "origin/$branch"
 
 mkdir -p "$checkout/$folder/plan-board-check" "$checkout/$folder/page-checks" "$checkout/$folder/public-play" "$checkout/$folder/q5"
 cp "$scratch/merge-ready-pr.sh" "$scratch/merge-notebook-pr.sh" "$scratch/wait-automatic-review.sh" "$scratch/readback-pages.sh" "$scratch/save-jam-readiness.sh" "$scratch/save-three-d.sh" "$scratch/save-lead-tools.sh" "$checkout/$folder/"
-cp "$scratch/plan-board-2/check/check.cjs" "$checkout/$folder/plan-board-check/"
+cp "$scratch/board-3/check/check.cjs" "$scratch/board-3/check/views.cjs" "$scratch/board-3/check/data-diff.cjs" "$scratch/board-3/check/heights.cjs" "$checkout/$folder/plan-board-check/"
 cp "$scratch/page-checks/check-pages.cjs" "$scratch/page-checks/host.html" "$checkout/$folder/page-checks/"
 cp "$scratch/notebook-public-check/play-public.cjs" "$scratch/session-build-check/smoke.cjs" "$checkout/$folder/public-play/"
 cp "$scratch"/q5/*.py "$scratch"/q5-challenge/*.py "$checkout/$folder/q5/"
