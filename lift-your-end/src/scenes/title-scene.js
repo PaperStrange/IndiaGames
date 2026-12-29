@@ -31,8 +31,8 @@ export class TitleScene extends Phaser.Scene {
     addGround(this, 'title');
     addGameName(this, width / 2, 66, 92, 'title');
     // 解释游戏的文字写在这个条件里：session build 的玩家自己说出他们看到了什么
-    if (!__SESSION_BUILD__) addText(this, width / 2, 148, t('tagline'), 32).setOrigin(0.5);
-    const startText = addText(this, width / 2, 206, t('startDuo'), 32).setOrigin(0.5);
+    if (!__SESSION_BUILD__) addText(this, width / 2, 160, t('tagline'), 32).setOrigin(0.5);
+    const startText = addText(this, width / 2, 216, t('startDuo'), 32).setOrigin(0.5);
     // 这行文字用闪烁来提示玩家可以开始；玩家要求减少动态效果时，它保持静止
     if (!prefersReducedMotion()) this.tweens.add({ targets: startText, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
 
@@ -50,7 +50,7 @@ export class TitleScene extends Phaser.Scene {
     this.languageText.on('pointerup', () => this.changeLanguage());
     this.muteControl = addMuteControl(this);
     addVolumeKeys(this);
-    this.readSecondVersion = addSecondVersionKeys(this, width / 2, 258, data.secondVersion ?? []);
+    this.readSecondVersion = addSecondVersionKeys(this, width / 2, 270, data.secondVersion ?? []);
 
     this.practice = createPractice();
     this.street = new StreetView(this, this.practice, { hasStreet: false, hudHeight: 0 });
