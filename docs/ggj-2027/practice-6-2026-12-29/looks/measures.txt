@@ -1,0 +1,58 @@
+Agent measurement in headless Chromium, on the held moment.
+
+Look 1, Torn Sampler
+pass  inks, 5 at most: 5
+pass  text "warm": 17.77 to 1, 17.3 CSS px
+pass  text "5.8 s": 17.77 to 1, 28.2 CSS px
+pass  text "warm": 17.77 to 1, 17.3 CSS px
+pass  text "1.2 s": 17.77 to 1, 28.2 CSS px
+pass  text "24": 17.77 to 1, 41.2 CSS px
+pass  text "Be alone by the fire. Throw the other one through the wall!": 17.77 to 1, 18.4 CSS px
+pass  text "Hold your key to run up. Let go to dash!": 17.77 to 1, 15.2 CSS px
+pass  figure one: 5.18 to 1
+pass  figure two: 6.99 to 1
+pass  figure legs: 6.90 to 1
+pass  shared outline of the two players, 0.6 at most: 0.42
+pass  overlaps of texts and figures: none
+pass  outside the picture: none
+
+Look 2, Light Gets Out
+pass  inks, 5 at most: 5
+pass  text "24": 16.12 to 1, 43.3 CSS px
+pass  text "warm": 11.11 to 1, 18.4 CSS px
+pass  text "5.8 s": 11.11 to 1, 31.4 CSS px
+pass  text "warm": 16.12 to 1, 18.4 CSS px
+pass  text "1.2 s": 16.12 to 1, 31.4 CSS px
+pass  text "Be alone by the fire. Throw the other one through the wall!": 16.12 to 1, 20.6 CSS px
+pass  text "Hold your key to run up. Let go to dash!": 11.11 to 1, 17.3 CSS px
+pass  figure one: 11.11 to 1
+pass  figure two: 11.11 to 1
+pass  figure legs: 10.22 to 1
+pass  shared outline of the two players, 0.6 at most: 0.50
+pass  overlaps of texts and figures: none
+pass  outside the picture: none
+
+Look 3, Redrawn Plan
+pass  inks, 5 at most: 5
+pass  text "4.5 m": 12.35 to 1, 19.5 CSS px
+pass  text "warm": 16.19 to 1, 17.3 CSS px
+pass  text "5.8 s": 16.19 to 1, 29.2 CSS px
+pass  text "warm": 16.19 to 1, 17.3 CSS px
+pass  text "1.2 s": 16.19 to 1, 29.2 CSS px
+pass  text "24": 12.35 to 1, 43.3 CSS px
+pass  text "Be alone by the fire. Throw the other one through the wall!": 16.19 to 1, 17.9 CSS px
+pass  text "Hold your key to run up. Let go to dash!": 12.35 to 1, 16.2 CSS px
+pass  figure one: 16.19 to 1
+pass  figure two: 12.35 to 1
+pass  figure legs: 12.35 to 1
+pass  shared outline of the two players, 0.6 at most: 0.58
+pass  overlaps of texts and figures: none
+pass  outside the picture: none
+
+The page at 844 x 390
+pass  smallest text of the page: 18 CSS px
+pass  height of the button: 48 CSS px
+pass  sideways overflow: 0 px
+pass  words that name the theme: none
+info  mean time to issue one frame, looks 1 to 3: 3.09, 2.44, 2.65 ms
+pass  errors and requests to a network: none
