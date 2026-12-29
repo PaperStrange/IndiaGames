@@ -1,0 +1,66 @@
+import * as Phaser from 'phaser';
+import { addGameName, addGround, addText, SIZES } from '../art.js';
+import { addMuteControl, addVolumeKeys, makeTouchTarget, onKeyPress } from '../controls.js';
+import { happen } from '../feel.js';
+import { currentLocale, switchToNextLocale, t } from '../i18n.js';
+import { LOCALE_NAMES } from '../locales.js';
+import { OFFERED_MODES } from '../modes.js';
+import { prefersReducedMotion } from '../motion.js';
+import { startAudio } from '../sounds.js';
+import { TUNING } from '../tuning.js';
+
+// 标题画面。一次按下就开始
+export class TitleScene extends Phaser.Scene {
+  constructor() {
+    super('title');
+  }
+
+  create() {
+    const { width, height } = TUNING.view;
+    this.starting = false;
+
+    addGround(this, 'title');
+    addGameName(this, width / 2, height * 0.3, 104, 'title');
+    // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么。
+    // tagline 说出的每一条规则在一局里再说一次，tests/game.mjs 的 TAGLINE_RULES 写出在哪里
+    if (!__SESSION_BUILD__) addText(this, width / 2, height * 0.45, t('tagline'), 32).setOrigin(0.5);
+    const addSmallText = (x, y, content) => addText(this, x, y, content, SIZES.smallestText, 'quiet').setOrigin(0.5).setAlign('center');
+    addSmallText(width - 24, height - 24, `v${__GAME_VERSION__}`).setOrigin(1, 1);
+
+    const startText = addText(this, width / 2, height * 0.63, t('start'), 36).setOrigin(0.5);
+    addSmallText(width / 2, height * 0.79, t('controls'));
+    // 这行文字用闪烁来提示玩家可以开始；玩家要求减少动态效果时，它保持静止
+    if (!prefersReducedMotion()) this.tweens.add({ targets: startText, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
+
+    const languageLabel = t('language', { name: LOCALE_NAMES[currentLocale()] });
+    this.languageText = makeTouchTarget(addText(this, 24, height - 24, languageLabel, SIZES.smallestText, 'gain').setOrigin(0, 1));
+    this.languageText.on('pointerup', () => this.changeLanguage());
+    this.muteControl = addMuteControl(this);
+    addVolumeKeys(this);
+
+    onKeyPress(this, 'L', () => this.changeLanguage());
+    onKeyPress(this, 'SPACE', () => this.startRound('keys'));
+    onKeyPress(this, 'ENTER', () => this.startRound('keys'));
+    // currentlyOver 里有对象，表示这次点按的位置在语言控件或静音控件上，它只操作那个控件
+    this.input.on('pointerup', (pointer, currentlyOver) => {
+      if (currentlyOver.length === 0) this.startRound(pointer.wasTouch ? 'touch' : 'keys');
+    });
+    // gamepad 的按钮没有 DOM 事件，所以在这里调用 startAudio。浏览器不把按钮算作手势时，声音从下一次按键或点按开始
+    this.input.gamepad.on('down', () => {
+      startAudio();
+      this.startRound('pad');
+    });
+  }
+
+  async changeLanguage() {
+    await switchToNextLocale();
+    this.scene.restart();
+  }
+
+  // input 是玩家按下开始时使用的输入方式，见 controls.js 的 CONTROL_LABELS
+  startRound(input) {
+    if (this.starting) return;
+    this.starting = true;
+    happen(this, 'start', { data: { mode: OFFERED_MODES[0], inputs: [input] } });
+  }
+}

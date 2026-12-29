@@ -1,0 +1,2 @@
+# 生成的文件：每个系统上的字节都相同，diff 里不显示内容
+engine/phaser.esm.min.js -text -diff linguist-generated
