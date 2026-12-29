@@ -232,6 +232,11 @@ function listWallPieces(thickness) {
   return pieces;
 }
 
+// 架子上的两个杯子，按玩家编号排列。MUG_PLACES 是中心
+export const MUG_TEXTURES = ['mug', 'mug-two'];
+export const MUG_PLACES = [{ x: 712, y: 301 }, { x: 748, y: 301 }];
+export const addMugs = (scene) => MUG_PLACES.map(({ x, y }, index) => scene.add.image(x, y, MUG_TEXTURES[index]).setDepth(FIELD_DEPTH));
+
 // 画出地板与四面墙。自己画墙的 look 在背景里已经画好了它们
 export function addRoom(scene) {
   if (look.wallThickness !== undefined) return;
@@ -312,6 +317,7 @@ export function addRoomPicture(scene, x, y, { holes, leader }) {
     .setCrop(walls.left - margin, walls.top - margin, walls.right - walls.left + 2 * margin, walls.bottom - walls.top + 2 * margin);
   if (leader !== null) add(RUG_CENTRE, RUG_TEXTURES[leader]);
   add(fire, 'fire');
+  MUG_PLACES.forEach((mug, index) => add(mug, MUG_TEXTURES[index]));
   const rims = holes.map(({ x: holeX, y: holeY, texture }, count) => {
     const player = HOLE_TEXTURES.indexOf(texture);
     add({ x: holeX, y: holeY }, texture);
@@ -470,6 +476,13 @@ function createSignTextures(scene, graphics) {
           .fillRect(35 - growth, 8 - growth, 8 + 2 * growth, 16);
       }),
     ),
+  );
+  // 杯子，把手朝外
+  MUG_TEXTURES.forEach((key, index) =>
+    generate(key, 24, 24, () => {
+      const [bodyLeft, handleLeft] = index === 0 ? [0, 16] : [6, 0];
+      graphics.fillStyle(PALETTE.control).fillRect(bodyLeft, 0, 18, 24).fillRect(handleLeft, 6, 8, 12);
+    }),
   );
   generateCloud('puff', 72, 54, 17);
   generateCloud('breath', 48, 36, 11);

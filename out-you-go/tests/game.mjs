@@ -53,7 +53,7 @@ export const FIELD_TEXTURES = ['fire', 'face', 'face-two'];
 const RED_FACE_TEXTURES = ['face', 'face-two'].flatMap((face) => ['red', 'redder-1', 'redder-2', 'redder-3'].map((heat) => `${face}-${heat}`));
 const RING_TEXTURES = [1, 2, 3, 4].map((step) => `ring-close-${step}`);
 const OTHER_FACE_TEXTURES = ['face', 'face-two'].flatMap((face) => [`${face}-warm`, `${face}-cold`]);
-export const THING_TEXTURES = [...FIELD_TEXTURES, ...RED_FACE_TEXTURES, ...OTHER_FACE_TEXTURES, ...RING_TEXTURES, 'hole', 'hole-two', 'shield', 'burst'];
+export const THING_TEXTURES = [...FIELD_TEXTURES, ...RED_FACE_TEXTURES, ...OTHER_FACE_TEXTURES, ...RING_TEXTURES, 'hole', 'hole-two', 'shield', 'burst', 'inside-one', 'inside-two', 'mug', 'mug-two'];
 
 // 停在画面上的图标的 texture：静音控件的两个状态、结算画面停留时间里的圆点。每个玩家平时的 texture 也是图标
 export const SIGN_TEXTURES = ['sound-on', 'sound-off', 'wait-dot'];
@@ -213,7 +213,7 @@ function endRound(reason) {
 function listFigures() {
   const play = window.game.scene.getScene('play');
   const stillBursts = window.describeEffects().effects.filter(({ kind }) => kind === 'still burst');
-  const others = [play.fire, ...play.holes, ...play.people.map(({ face }) => face), ...play.shields, ...play.standRings, ...stillBursts.map(({ object }) => object)];
+  const others = [play.fire, ...play.mugs, play.insideSign, ...play.holes,...play.people.map(({ face }) => face), ...play.shields, ...play.standRings, ...stillBursts.map(({ object }) => object)];
   return {
     players: play.people.map(({ body }) => body),
     marks: play.refusalMarks.map((object, player) => ({ object, player, under: play.people[player].body })).filter(({ object }) => object.visible),

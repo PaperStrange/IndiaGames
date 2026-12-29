@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { checkLook } from '../src/look.js';
+import { TUNING } from '../src/tuning.js';
 import {
   DRIFTS,
   FACE_CENTRES,
@@ -11,6 +12,8 @@ import {
   HOLES,
   LETTER_INKS,
   MOTIFS,
+  MUG_TABLES,
+  ROOM_PARTS,
   RUGS,
   STITCH,
   THREADS,
@@ -90,6 +93,36 @@ test('the outlines of the two players differ in every figure state', () => {
     const [state, overlap] = entry.split(' ');
     if (['stand', 'tired', 'dash', 'fly', 'snow', 'snowKick', 'flat'].includes(state)) assert.ok(Number(overlap) <= FLOORS.outlineOverlap, overlaps.join(', '));
   }
+});
+
+const meets = (one, other) =>
+  one.x < other.x + other.width && other.x < one.x + one.width && one.y < other.y + other.height && other.y < one.y + one.height;
+const boxAround = ({ x, y }, width, height) => ({ x: x - width / 2, y: y - height / 2, width, height });
+
+// 杯子跳起时高出一针，所以它们的盒子向上多一针。MUG_PLACES 与 src/art.js 相同
+const MUG_CENTRES = [{ x: 712, y: 301 }, { x: 748, y: 301 }];
+const PART_BOXES = [
+  ...ROOM_PARTS.map(({ id, x, y, table }) => ({ id, x, y, width: table[0].length * STITCH, height: table.length * STITCH })),
+  ...MUG_TABLES.map((table, index) => {
+    const box = boxAround(MUG_CENTRES[index], table[0].length * STITCH, table.length * STITCH);
+    return { id: `mug ${index + 1}`, ...box, y: box.y - STITCH, height: box.height + STITCH };
+  }),
+];
+
+test('no part of the room meets a doorway, the fire, the rug or a wall', () => {
+  const { walls, doorways, fire, opening } = TUNING;
+  const thickness = tornSampler.wallThickness;
+  const acrossWidth = walls.right - walls.left + thickness;
+  const downHeight = walls.bottom - walls.top + thickness;
+  const taken = [
+    ...[walls.top, walls.bottom].map((y) => ({ x: walls.left - thickness / 2, y: y - thickness / 2, width: acrossWidth, height: thickness })),
+    ...[walls.left, walls.right].map((x) => ({ x: x - thickness / 2, y: walls.top - thickness / 2, width: thickness, height: downHeight })),
+    ...doorways.map((doorway) => boxAround(doorway, thickness, opening.halfWidth * 2)),
+    // 最后十秒火焰放大到 1.35 倍
+    boxAround(fire, FIRE_TABLE[0].length * STITCH * 1.35, FIRE_TABLE.length * STITCH * 1.35),
+    boxAround({ x: 640, y: 394 }, RUGS[0][0].length * STITCH, RUGS[0].length * STITCH),
+  ];
+  for (const part of PART_BOXES) assert.deepEqual(taken.filter((box) => meets(part, box)), [], part.id);
 });
 
 const luminance = (color, stray) => {

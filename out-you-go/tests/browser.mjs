@@ -26,7 +26,7 @@ import {
   readResult,
   readRound,
 } from './game.mjs';
-import { FLOORS, PHONE_VIEWPORT } from './look-measures.mjs';
+import { FLOORS, measureFigure, PHONE_VIEWPORT } from './look-measures.mjs';
 import { openStepped, takeOverTime, watch, watchAudio } from './page.mjs';
 import {
   assertBuildIsCurrent,
@@ -1001,6 +1001,99 @@ async function assertInsideOnTop(baseUrl) {
   await page.close();
 }
 
+// 玩家 1 蓄满扔出玩家 2：两个杯子立刻抬起一针，MUG_BACK_STEPS 步 (0.2 秒) 之后回到原处。减少动态效果时不动
+const MUG_BACK_STEPS = 12;
+async function assertMugs(baseUrl, reducedMotion) {
+  const label = reducedMotion ? 'reduced motion' : 'default';
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, reducedMotion: reducedMotion ? 'reduce' : 'no-preference' });
+  await watch(page, `mugs, ${label}`);
+  const stepper = await openStepped(page, `${baseUrl}?seed=7&lang=en`);
+  await startRound(page, stepper);
+  const read = () =>
+    page.evaluate(() => {
+      const scene = window.game.scene.getScene('play');
+      return { mugs: scene.mugs.map(({ y }) => y), throws: scene.state.players[0].allThrows };
+    });
+  const home = (await read()).mugs;
+  const near = [FACE_TO_FACE[0], { ...FACE_TO_FACE[1], x: FACE_TO_FACE[0].x + 90 }];
+  await holdAndRelease(page, stepper, near, [FULL_RUN_UP_STEPS, 0]);
+  let now = await read();
+  for (let count = 0; now.throws === 0 && count < 60; count += 1) {
+    await stepper.step();
+    now = await read();
+  }
+  assert.equal(now.throws, 1, `${label}: player 1 throws player 2`);
+  if (reducedMotion) {
+    assert.deepEqual(now.mugs, home, `${label}: the mugs stay still`);
+    passed('with reduced motion a throw leaves both mugs still');
+  } else {
+    assert.deepEqual(now.mugs, home.map((y) => y - 6), `${label}: both mugs are one stitch up right after the throw`);
+    let steps = 0;
+    while (now.mugs[0] !== home[0] && steps < MUG_BACK_STEPS) {
+      await stepper.step();
+      steps += 1;
+      now = await read();
+    }
+    assert.deepEqual(now.mugs, home, `${label}: both mugs are back within 0.2 s`);
+    passed(`a throw lifts both mugs from y ${home.join(' and ')} by 6 px, and they are back after ${steps} steps of 1/60 s`);
+  }
+  await page.close();
+}
+
+// 屋里每一件东西上面站一个人时的对比度。每一项是玩家中心的位置
+const PART_PLACES = [
+  { part: 'the coats', x: 537, y: 304 },
+  { part: 'the mugs and the shelf', x: 730, y: 304 },
+  { part: 'the slippers', x: 537, y: 464 },
+  { part: 'the pencil marks', x: 483, y: 394 },
+];
+
+async function assertFiguresOnParts(baseUrl) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  await watch(page, 'figures on the parts of the room');
+  const stepper = await openStepped(page, `${baseUrl}?seed=7&lang=en`);
+  await startRound(page, stepper);
+  const measured = [];
+  for (const { part, x, y } of PART_PLACES) {
+    for (const player of [0, 1]) {
+      const pictures = await page.evaluate(
+        ([place, index]) => {
+          const scene = window.game.scene.getScene('play');
+          const players = scene.state.players.map((other, seat) => ({ ...other, ...(seat === index ? place : { x: 200, y: 540 }) }));
+          scene.state = { ...scene.state, players };
+          scene.showRound();
+          const { game } = window;
+          const { gl } = game.renderer;
+          const { body, face } = scene.people[index];
+          const bounds = body.getBounds();
+          const [left, top] = [Math.floor(bounds.x) - 12, Math.floor(bounds.y) - 12];
+          const [width, height] = [Math.ceil(bounds.width) + 24, Math.ceil(bounds.height) + 24];
+          const read = () => {
+            game.step(game.loop.time, 0);
+            // WebGL 从最下面的一行开始数
+            const upward = new Uint8Array(width * height * 4);
+            gl.readPixels(left, game.canvas.height - top - height, width, height, gl.RGBA, gl.UNSIGNED_BYTE, upward);
+            return Array.from({ length: height }, (unused, row) => [...upward.subarray((height - 1 - row) * width * 4, (height - row) * width * 4)]).flat();
+          };
+          const shown = read();
+          for (const object of [body, face]) scene.cameras.main.ignore(object);
+          const ground = read();
+          for (const object of [body, face]) object.cameraFilter &= ~scene.cameras.main.id;
+          const box = { x: bounds.x - left, y: bounds.y - top, width: bounds.width, height: bounds.height };
+          return { width, height, box, shown, ground };
+        },
+        [{ x, y, state: 'foot' }, player],
+      );
+      const { width, height, box, shown, ground } = pictures;
+      const contrast = measureFigure({ width, height, data: shown }, { width, height, data: ground }, box);
+      assert.ok(contrast >= FLOORS.figureContrast, `player ${player + 1} in front of ${part}: ${contrast.toFixed(2)} to 1`);
+      measured.push(`${part} ${player + 1}: ${contrast.toFixed(2)}`);
+    }
+  }
+  passed(`a figure in front of each part of the room keeps ${FLOORS.figureContrast} to 1 or more (${measured.join(', ')})`);
+  await page.close();
+}
+
 // 玩家 2 在标题画面按下 Enter 并一直按住：一局开始之后，这个键的重复事件开始他的蓄力，松开就是一次冲撞。
 // 暂停时按着的键在继续之后只送来重复事件，它不开始蓄力
 async function assertHeldStart(baseUrl) {
@@ -1606,6 +1699,9 @@ try {
   await assertGapSign(baseUrl, english);
   await assertHeldStart(baseUrl);
   await assertInsideOnTop(baseUrl);
+  await assertMugs(baseUrl, false);
+  await assertMugs(baseUrl, true);
+  await assertFiguresOnParts(baseUrl);
 
   // ---------- 桌面：游戏嵌入别的页面的 frame，键盘与鼠标 ----------
   for (const [variant, frameAttributes] of Object.entries(FRAME_VARIANTS)) {

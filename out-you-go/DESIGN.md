@@ -189,7 +189,7 @@ Each picture is a table of letters, one letter for one stitch, as `LONG`, `ROUND
 
 **The torn wall.** A hole removes the dark stitches in the shape of the flying body. Two or three stitches at its rim are half crosses, and one of `threads-1` to `threads-3` hangs there until the round ends. The long thread runs from the rim to the foot of the thrown player, lies on the snow while the legs kick, and is drawn in when the player comes back inside. It shows where this player will come from.
 
-**A place for the theme.** The owner's side is being asked whether a picture carries it. The place is kept free of the rug and of every sign, and the cloth stays bare there when the answer is no.
+**A place for the theme.** The room shows that it is the home of both: each pair is one green and one blue. The place is kept free of the rug, the fire and the doorways.
 
 | Part | Where | How it is stitched |
 |---|---|---|

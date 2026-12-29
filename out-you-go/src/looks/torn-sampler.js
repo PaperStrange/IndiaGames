@@ -8,8 +8,8 @@ export const STITCH = 6;
 const INKS = { cloth: '#e6d5ae', snow: '#ffffff', dark: '#24140f', red: '#a8142a', blue: '#1c3f86', green: '#17603a' };
 
 // 'C' 是露出来的布，画成整格的底色
-// 'k' 是半针，只绣一条斜线
-export const LETTER_INKS = { K: 'dark', k: 'dark', W: 'snow', R: 'red', B: 'blue', G: 'green', C: 'cloth' };
+// 小写字母是半针，只绣一条斜线
+export const LETTER_INKS = { K: 'dark', k: 'dark', W: 'snow', R: 'red', B: 'blue', b: 'blue', G: 'green', g: 'green', C: 'cloth' };
 
 const STITCH_INSET = 1.3;
 const THREAD_WIDTH = 4;
@@ -43,7 +43,7 @@ export function bakeTable(context, table, inks, { x = 0, y = 0, hasMargin = true
     const far = STITCH - STITCH_INSET;
     context.strokeStyle = ink;
     context.beginPath();
-    if (letter !== 'k') {
+    if (letter !== letter.toLowerCase()) {
       context.moveTo(left + near, top + near);
       context.lineTo(left + far, top + far);
     }
@@ -349,6 +349,25 @@ export const DRIFT_PLACES = Array.from({ length: 56 }, (unused, index) => ({
 })).filter(({ x, y }) => (x < 414 || x > 840 || y < 234 || y > 504) && !isUnderTree({ x, y }));
 const WALL_STITCHES = 3;
 
+// ---- 屋里的东西：全部是半针，看上去是平的，人从上面走过。每一对是一绿一蓝 ----
+
+const PENCIL_MARKS = ['g.', '.b', 'g.', '.b', 'g.', '..', '.b', '..', 'g.', '..', '..', '.b', '..', 'g.', '..', '..'];
+
+// x 与 y 是表格左上角的位置。它们缝在 sampler-cloth 上，杯子是单独的图形 (mug, mug-two)
+export const ROOM_PARTS = [
+  { id: 'coat-one', x: 502, y: 283, table: ['..k..', '.ggg.', 'ggggg', 'ggggg', '.ggg.', '.ggg.', '.g.g.'] },
+  { id: 'coat-two', x: 544, y: 283, table: ['..k..', '.bbb.', 'bbbbb', 'bbbbb', 'bbbbb', 'b.b.b', '.....'] },
+  { id: 'shelf', x: 694, y: 313, table: ['kkkkkkkkkkkk'] },
+  { id: 'slippers-one', x: 502, y: 461, table: ['g..g', 'g..g'] },
+  { id: 'slippers-two', x: 550, y: 461, table: ['b..b', 'b..b'] },
+  { id: 'pencil-marks', x: 472, y: 346, table: PENCIL_MARKS },
+];
+
+export const MUG_TABLES = [
+  ['ggg.', 'gggg', 'gggg', 'ggg.'],
+  ['.bbb', 'bbbb', 'bbbb', '.bbb'],
+];
+
 function drawCloth(context, inks, width, height) {
   context.fillStyle = inks.cloth;
   context.fillRect(0, 0, width, height);
@@ -374,6 +393,7 @@ function drawWalls(context, inks, pieces) {
 function drawField(context, inks) {
   DRIFT_PLACES.forEach(({ x, y }, index) => bakeTable(context, DRIFTS[index % DRIFTS.length], inks, { x, y, hasMargin: false }));
   for (const [x, y] of TREE_PLACES) bakeTable(context, TREE, inks, { x, y });
+  for (const { table, x, y } of ROOM_PARTS) bakeTable(context, table, inks, { x, y, hasMargin: false });
   // 顶上两侧各三个图案，底边一整排
   [300, 360, 420, 816, 876, 936].forEach((x, index) => bakeTable(context, MOTIFS[index % MOTIFS.length], inks, { x, y: 114, hasMargin: false }));
   for (let index = 0; index < 20; index += 1) {
@@ -524,6 +544,8 @@ export const tornSampler = {
     'shield-turned': tableTexture(SHIELD_TABLES[1]),
     star: tableTexture(STAR_TABLE),
     puff: tableTexture(PUFF_TABLE),
+    mug: tableTexture(MUG_TABLES[0]),
+    'mug-two': tableTexture(MUG_TABLES[1]),
     // 屋里人头旁的小房子：边框里带烟囱的尖顶，用他自己的线色，四周有一格布
     'inside-one': faceTexture(MOTIFS[0].map((row) => row.replaceAll('R', 'G')), true),
     'inside-two': faceTexture(MOTIFS[0].map((row) => row.replaceAll('R', 'B')), true),

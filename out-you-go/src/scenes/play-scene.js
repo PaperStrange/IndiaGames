@@ -5,6 +5,7 @@ import {
   addHole,
   addLongThread,
   addLooseEnd,
+  addMugs,
   addOpeningFrame,
   addPlayerMark,
   addRoom,
@@ -14,6 +15,7 @@ import {
   holeRimOf,
   INSIDE_SIGN_TEXTURES,
   LONG_THREAD,
+  MUG_PLACES,
   PALETTE,
   RING_CLOSE_TEXTURES,
   SIZES,
@@ -54,6 +56,9 @@ const EFFECT_DEPTH = 9;
 const INSIDE_COVER_DISTANCE = 44;
 const INSIDE_DEPTH = MARK_DEPTH + 0.5;
 const INSIDE_SIGN_OFFSET = { x: 84, y: -24 };
+// 每一次扔人，两个杯子跳起一针，过这么久落回
+const MUG_LIFT_PIXELS = 6;
+const MUG_LIFT_MILLISECONDS = 150;
 // 每个玩家那一组 HUD 的左边缘（world 像素）：标记、温暖的时间与 "leads"。玩家 2 的一组结束在静音控件的左边
 const HUD_LEFT_X = [22, 742];
 const LEADS_OFFSET_X = 250;
@@ -130,6 +135,8 @@ export class PlayScene extends Phaser.Scene {
 
     addRoom(this);
     this.showRug = addRug(this);
+    this.mugs = addMugs(this);
+    this.mugDrop = null;
     this.fire = addFire(this);
     this.holes = [];
     // looseEnds 是每个洞边松开的线。threadStarts[index] 是玩家 index 身上长线的起点，他回到屋里之后是 null；
@@ -431,8 +438,9 @@ export class PlayScene extends Phaser.Scene {
       happen(this, 'hole', { x, y, player });
       return;
     }
+    if (id === 'throw') this.liftMugs();
     const words = {
-      full: () => t('signFull'),
+      full:() => t('signFull'),
       lastBreath: () => t('signLastBreath'),
       breathless: () => t('signBreathless'),
       throw: () => t('signThrow'),
@@ -455,6 +463,15 @@ export class PlayScene extends Phaser.Scene {
       clock: this.clocks[player],
       words: words[id]?.(),
     });
+  }
+
+  // 计时用 scene 的 clock。上一次还没有落下时重新计时。减少动态效果时杯子不动
+  liftMugs() {
+    if (this.reducedMotion) return;
+    const setLift = (lift) => this.mugs.forEach((mug, index) => mug.setY(MUG_PLACES[index].y - lift));
+    this.mugDrop?.remove();
+    setLift(MUG_LIFT_PIXELS);
+    this.mugDrop = this.time.delayedCall(MUG_LIFT_MILLISECONDS, () => setLift(0));
   }
 
   // 两份蓄力互相比较的结果，winner、isFullClash 与 holds 见 rules.js 的 decideHits

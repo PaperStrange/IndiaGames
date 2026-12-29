@@ -381,6 +381,22 @@ async function measureLook(browser, look) {
         play.state = window.savedRound;
         play.showRound();
       });
+      // 屋里人的小房子只在两个人隔墙叠在一起时出现，两个座位各摆出一次
+      for (const seat of [0, 1]) {
+        await page.evaluate((inside) => {
+          const play = window.game.scene.getScene('play');
+          window.savedRound = play.state;
+          const places = [{ x: 640, y: 270 }, { x: 640, y: 267.5 }];
+          play.state = { ...play.state, players: play.state.players.map((player, index) => ({ ...player, state: 'foot', ...places[index === inside ? 0 : 1] })) };
+          play.showRound();
+        }, seat);
+        await measureFigures(page);
+        await page.evaluate(() => {
+          const play = window.game.scene.getScene('play');
+          play.state = window.savedRound;
+          play.showRound();
+        });
+      }
       // 两个人都一直按到喘不过气，白色的脸出现在场地上
       for (const { act } of CHECKED_KEYS) await page.keyboard.down(act);
       await step(Math.ceil((TUNING.runUp.fullSeconds + TUNING.runUp.staysFullSeconds) * 60) + 3);
