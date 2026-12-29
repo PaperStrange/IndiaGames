@@ -1,0 +1,52 @@
+rule: as written
+Act: place nearest aunt, load 8, full 8, hold 1.6, exit warning, call at 3
+best with place nearest aunt, load 8, full 8, hold 1.6, exit warning, call at 3: mean 129.3
+best with place 1130, load 1, full 8, hold 1.6, exit warning, call at 4: mean 126.8
+best with place 1035, load 1, full 8, hold 999, exit warning, call at 4: mean 129.2
+best with hold 0.1: mean 114.0
+best with hold 0.8: mean 100.0
+best with hold 1.6: mean 129.3
+best with hold 999: mean 129.2
+best with call at 0: mean 123.6
+best with call at 1: mean 125.4
+best with call at 2: mean 125.9
+best with call at 3: mean 129.3
+best with call at 4: mean 129.2
+good round 130; N2 within 15 s 100%, per round 18.9, middle first 1.67
+Act, other errors of the hand | won 23% lost 24.5% against Act | middle 130, good round 60.5% | presses 23.9, loads 35.6, given 130.5, spilled 0.5, squeezes 0.7, mean x 1058
+Designer Act | won 0.5% lost 99% against Act | middle 110, good round 0% | presses 18.1, loads 29.2, given 115.9, spilled 6.4, squeezes 5.0, mean x 1002
+Wait, never presses | won 0% lost 100% against Act | middle 54, good round 0% | presses 0.0, loads 13.3, given 108.8, spilled 53.8, squeezes 14.8, mean x 912
+Wait, slips at raised arms | won 0% lost 100% against Act | middle 90, good round 0% | presses 10.1, loads 15.1, given 107.3, spilled 17.2, squeezes 4.8, mean x 927
+Wait, slips 0.3 s after each hug starts | won 0% lost 100% against Act | middle 93, good round 0% | presses 51.0, loads 38.0, given 93.0, spilled 0.0, squeezes 0.0, mean x 998
+Wait, never presses, nearest aunt | won 0% lost 100% against Act | middle 54, good round 0% | presses 0.0, loads 13.3, given 108.8, spilled 53.8, squeezes 14.8, mean x 912
+Wait, slips at raised arms, nearest aunt | won 0% lost 100% against Act | middle 90, good round 0% | presses 10.1, loads 15.1, given 107.3, spilled 17.2, squeezes 4.8, mean x 927
+Late | won 0% lost 100% against Act | middle 24, good round 0% | presses 5.8, loads 3.0, given 109.0, spilled 85.0, squeezes 12.5, mean x 433
+Clock 0.45 s (a) | won 0% lost 100% against Act | middle 108, good round 0% | presses 145.0, loads 55.0, given 108.0, spilled 0.0, squeezes 0.0, mean x 1059
+Clock 0.45 s (b), changes 194 rounds | won 13.5% lost 83.5% against Act | middle 126, good round 18.5% | presses 90.0, loads 37.7, given 126.6, spilled 0.5, squeezes 0.7, mean x 1045
+Clock 0.50 s (a) | won 0% lost 100% against Act | middle 108, good round 0% | presses 145.0, loads 53.0, given 108.0, spilled 0.0, squeezes 0.0, mean x 1064
+Clock 0.50 s (b), changes 194 rounds | won 13.5% lost 83.5% against Act | middle 126, good round 18.5% | presses 90.0, loads 37.7, given 126.6, spilled 0.5, squeezes 0.7, mean x 1045
+Clock 1.50 s (a) | won 0% lost 100% against Act | middle 91, good round 0% | presses 49.0, loads 44.1, given 91.0, spilled 0.0, squeezes 0.0, mean x 1027
+Clock 1.50 s (b), changes 184 rounds | won 21% lost 71% against Act | middle 129, good round 30.5% | presses 43.2, loads 39.2, given 127.9, spilled 0.5, squeezes 0.8, mean x 1051
+Clock 1.30 s (a) | won 0% lost 100% against Act | middle 101, good round 0% | presses 57.0, loads 51.0, given 101.0, spilled 0.0, squeezes 0.0, mean x 1049
+Clock 1.30 s (b), changes 191 rounds | won 15% lost 80.5% against Act | middle 125, good round 21% | presses 45.0, loads 40.0, given 126.2, spilled 0.6, squeezes 0.9, mean x 1047
+Clock 2.40 s (a) | won 0% lost 100% against Act | middle 92, good round 0% | presses 31.0, loads 20.4, given 104.4, spilled 12.5, squeezes 5.7, mean x 950
+Clock 2.40 s (b), changes 189 rounds | won 16.5% lost 78% against Act | middle 128, good round 31.5% | presses 34.0, loads 40.7, given 127.2, spilled 0.6, squeezes 0.8, mean x 1049
+Clock 3.50 s (a) | won 0% lost 100% against Act | middle 74, good round 0% | presses 21.0, loads 18.9, given 84.5, spilled 10.7, squeezes 3.5, mean x 981
+Clock 3.50 s (b) adds no press that changes a round
+Clock 2.40 s (a) | won 0% lost 100% against Act | middle 92, good round 0% | presses 31.0, loads 20.4, given 104.4, spilled 12.5, squeezes 5.7, mean x 950
+Clock 2.40 s (b), changes 189 rounds | won 17% lost 77.5% against Act | middle 128, good round 31.5% | presses 33.9, loads 40.7, given 127.3, spilled 0.6, squeezes 0.9, mean x 1049
+Clock 2.50 s (a) | won 0% lost 100% against Act | middle 107, good round 0% | presses 29.0, loads 30.3, given 110.7, spilled 5.8, squeezes 2.3, mean x 1008
+Clock 2.50 s (b), changes 190 rounds | won 19% lost 76% against Act | middle 128, good round 31.5% | presses 32.8, loads 41.0, given 127.3, spilled 0.6, squeezes 0.9, mean x 1049
+Odd: accepts every squeeze, calls | won 0% lost 100% against Act | middle 108, good round 0% | presses 5.2, loads 30.5, given 123.6, spilled 16.5, squeezes 15.9, mean x 1034
+Odd: presses always, nearest aunt | won 0% lost 100% against Act | middle 108, good round 0% | presses 145.0, loads 53.0, given 108.0, spilled 0.0, squeezes 0.0, mean x 1064
+Odd: one trip only | won 14% lost 79.5% against Act | middle 116, good round 20% | presses 44.4, loads 9.3, given 129.3, spilled 24.4, squeezes 1.1, mean x 828
+Odd: load 0.2 of Act | won 11% lost 82.5% against Act | middle 125, good round 13% | presses 41.2, loads 46.3, given 125.8, spilled 0.8, squeezes 1.1, mean x 1033
+Odd: load 0.4 of Act | won 12% lost 85% against Act | middle 125, good round 10% | presses 42.9, loads 46.0, given 125.1, spilled 0.8, squeezes 1.2, mean x 1031
+Odd: load 0.6 of Act | won 5.5% lost 87% against Act | middle 124, good round 3% | presses 44.4, loads 42.3, given 124.7, spilled 1.2, squeezes 1.2, mean x 1013
+Odd: load 0.8 of Act | won 11.5% lost 72% against Act | middle 125, good round 13% | presses 39.4, loads 39.5, given 125.8, spilled 1.0, squeezes 1.0, mean x 1021
+Act without error of the hand | won 16.5% lost 51.5% against Act | middle 129, good round 44% | presses 24.7, loads 34.5, given 128.0, spilled 0.0, squeezes 0.0, mean x 1057
+Newcomer stands and presses | won 0% lost 100% against Act | middle 0, good round 0% | presses 146.0, loads 0.0, given 96.0, spilled 0.0, squeezes 0.0, mean x 330
+newcomer: calls 74.0 (0.0 reach nobody), slips 72.0, slips after a box 72.0, pile at the end 96.0
+Stands and presses nothing | won 0% lost 100% against Act | middle 0, good round 0% | presses 0.0, loads 0.0, given 122.3, spilled 111.6, squeezes 15.5, mean x 330
+idle: first loss at 5.5 s in the middle round, earliest 4.4
+E1: longest round 75.000 s, every plan 200 rounds, result a finite number in all: true

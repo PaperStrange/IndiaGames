@@ -1,0 +1,6 @@
+rule {"round":60,"fill":0.7,"keep":1.5,"breath":0.35,"dashSmall":0.14,"dashFull":0.38,"stand":0.35,"standSmall":0.35,"hitStand":0.15,"walk":230,"holdWalk":130,"dashSpeed":640,"pushSpeed":450,"push":0.2,"throwSpeed":900,"throwTime":0.5,"snow":1.2,"dig":0.12,"shield":0.6,"double":2,"octant":1,"eye":25,"clash":1,"only":1}
+designer v designer: 47.0 to 53.0, draw 0.0 | hole by 15 s 100.0, throws 18.3, warm 31.6 / 31.2
+designer v ahead: 0.5 to 99.5, draw 0.0 | hole by 15 s 99.5, throws 17.8, warm 3.6 / 63.5
+designer v aheadEvade: 1.5 to 98.5, draw 0.0 | hole by 15 s 100.0, throws 17.8, warm 4.6 / 62.1
+designer v aheadEarly: 1.5 to 98.5, draw 0.0 | hole by 15 s 100.0, throws 20.6, warm 6.4 / 56.2
+designer v aheadEarlyEvade: 3.0 to 97.0, draw 0.0 | hole by 15 s 100.0, throws 20.5, warm 9.7 / 51.2

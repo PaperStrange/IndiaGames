@@ -1,0 +1,9 @@
+patient v patient: 46.0 to 43.0, draw 11.0; throws 22.3, warm 30.5 / 27.4, lead changed late 54 of 200
+patient v patient10: 90.5 to 8.5, draw 1.0; throws 20.6, warm 44.6 / 18.0, lead changed late 10 of 200
+patient v patient15: 47.0 to 48.5, draw 4.5; throws 19.4, warm 31.1 / 31.1, lead changed late 47 of 200
+patient v patientMixed: 57.5 to 36.0, draw 6.5; throws 20.3, warm 34.8 / 28.0, lead changed late 34 of 200
+patient10 v aheadEarly: 78.5 to 19.0, draw 2.5; throws 21.5, warm 38.9 / 23.5, lead changed late 15 of 200
+patientMixed v aheadEarly: 53.0 to 43.0, draw 4.0; throws 21.0, warm 33.6 / 27.9, lead changed late 46 of 200
+patientMixed v patient15: 30.0 to 66.0, draw 4.0; throws 19.4, warm 26.0 / 35.8, lead changed late 46 of 200
+patientMixed v patient10: 59.0 to 33.5, draw 7.5; throws 20.8, warm 32.8 / 29.8, lead changed late 40 of 200
+patientMixed v patientMixed: 44.0 to 51.5, draw 4.5; throws 20.2, warm 31.9 / 30.7, lead changed late 49 of 200

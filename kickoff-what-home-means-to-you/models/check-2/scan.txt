@@ -1,0 +1,41 @@
+{"emptyDrops":true}
+  act 52:48:0 cats 2.8:2.6 moments 98 guards 0.0 useful 25.6
+  stand 0:100:0 cats 0.0:9.0 moments 3 guards 0.0 useful 1.0
+  spot100 0:100:0 cats 0.0:9.0 moments 3 guards 0.0 useful 1.1
+  camp60 0:100:0 cats 0.0:5.7 moments 16 guards 0.0 useful 6.3
+  clock a 22:77:1 cats 0.7:2.4 moments 74 guards 0.0 useful 33.4
+  clock b 44:55:1 cats 2.7:2.8 moments 97 guards 0.0 useful 25.8
+{"emptyDrops":true,"guardCats":3}
+  act 50:50:0 cats 2.7:2.5 moments 98 guards 1.2 useful 25.7
+  stand 0:100:0 cats 0.0:9.0 moments 3 guards 1.8 useful 1.2
+  spot100 0:100:0 cats 0.0:9.0 moments 3 guards 1.8 useful 1.5
+  camp60 0:100:0 cats 0.0:5.7 moments 16 guards 1.8 useful 6.7
+  clock a 21:76:3 cats 1.1:2.6 moments 75 guards 2.4 useful 32.8
+  clock b 64:35:1 cats 2.6:2.4 moments 98 guards 9.2 useful 25.5
+  act guard 1 67:32:1 cats 3.1:2.3 moments 91 guards 14.6 useful 24.6
+  act guard 2 70:30:0 cats 3.2:2.1 moments 91 guards 14.1 useful 24.8
+{"emptyDrops":true,"callPauseSeconds":0.3,"emptyPauseSeconds":0.3}
+  act 46:54:0 cats 1.3:1.7 moments 95 guards 0.0 useful 33.4
+  stand 0:100:0 cats 0.0:9.0 moments 3 guards 0.0 useful 1.0
+  spot100 0:100:0 cats 0.0:9.0 moments 3 guards 0.0 useful 1.2
+  camp60 0:99:1 cats 0.0:4.0 moments 14 guards 0.0 useful 14.0
+  clock a 16:81:3 cats 0.4:2.3 moments 40 guards 0.0 useful 83.1
+  clock b 46:54:0 cats 1.4:1.8 moments 94 guards 0.0 useful 33.3
+{"emptyDrops":true,"guardCats":3,"callPauseSeconds":0.3,"emptyPauseSeconds":0.3}
+  act 48:52:0 cats 1.7:1.8 moments 95 guards 1.3 useful 33.0
+  stand 40:60:0 cats 3.7:5.0 moments 1 guards 39.3 useful 1.8
+  spot100 50:50:0 cats 4.1:4.5 moments 0 guards 43.8 useful 5.9
+  camp60 0:100:0 cats 0.0:6.1 moments 9 guards 34.6 useful 15.2
+  clock a 23:72:5 cats 1.0:2.4 moments 39 guards 4.0 useful 80.5
+  clock b 64:35:1 cats 2.5:1.8 moments 92 guards 6.9 useful 33.2
+  act guard 1 93:6:1 cats 5.6:0.3 moments 59 guards 34.7 useful 19.9
+  act guard 2 93:7:0 cats 5.4:0.4 moments 61 guards 31.6 useful 20.8
+{"emptyDrops":true,"guardCats":2,"callPauseSeconds":0.3,"emptyPauseSeconds":0.3}
+  act 48:52:0 cats 1.6:2.0 moments 95 guards 1.3 useful 33.3
+  stand 37:63:0 cats 3.8:4.9 moments 0 guards 63.7 useful 1.8
+  spot100 51:49:0 cats 4.1:4.5 moments 0 guards 66.8 useful 7.0
+  camp60 0:100:0 cats 0.0:6.0 moments 9 guards 53.5 useful 16.4
+  clock a 26:70:4 cats 1.0:2.2 moments 39 guards 4.3 useful 80.2
+  clock b 60:39:1 cats 2.1:1.7 moments 91 guards 8.9 useful 33.8
+  act guard 1 85:14:1 cats 3.3:0.9 moments 81 guards 26.5 useful 28.5
+  act guard 2 79:21:0 cats 3.0:0.9 moments 87 guards 19.4 useful 30.3

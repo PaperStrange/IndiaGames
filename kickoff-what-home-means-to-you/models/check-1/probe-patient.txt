@@ -1,0 +1,4 @@
+[clash=0 against=patient] aheadEarly v patient: 98.5 to 1.5, draw 0.0; throws 24.9, warm 39.6 / 7.5, lead changed late 4 of 200
+[clash=0 against=morePatient] aheadEarly v morePatient: 98.0 to 2.0, draw 0.0; throws 20.8, warm 46.7 / 7.8, lead changed late 8 of 200
+[clash=2 against=patient] aheadEarly v patient: 29.5 to 70.5, draw 0.0; throws 21.1, warm 22.8 / 38.8, lead changed late 45 of 200
+[clash=2 against=morePatient] aheadEarly v morePatient: 97.0 to 3.0, draw 0.0; throws 19.5, warm 44.5 / 14.5, lead changed late 13 of 200
