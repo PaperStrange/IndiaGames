@@ -189,6 +189,12 @@ export class PlayScene extends Phaser.Scene {
     this.tapDirections = this.state.players.map(() => null);
 
     DUO_KEYS.forEach((keys, index) => keys.acts.forEach((code) => onCodePress(this, code, () => this.pressAct(index, code))));
+    // 从标题或结算画面一直按到这一局的动作键，在这里的第一个 keydown 就是重复事件，它也开始蓄力。
+    // unseenActCodes 是这一局还没有收到过 keydown 的动作键；暂停与失去焦点清空它，继续之后只有重新按下才起作用
+    const unseenActCodes = new Set(DUO_KEYS.flatMap((keys) => keys.acts));
+    this.input.keyboard.on('keydown', ({ code, repeat }) => {
+      if (unseenActCodes.delete(code) && repeat) this.pressAct(DUO_KEYS.findIndex((keys) => keys.acts.includes(code)), code);
+    });
     this.input.keyboard.on('keyup', ({ code }) => {
       for (const index of this.heldActs.keys()) this.releaseAct(index, code);
     });
@@ -203,6 +209,7 @@ export class PlayScene extends Phaser.Scene {
     // 暂停期间与窗口失去焦点之后，这个 scene 收不到松开的事件，所以两个玩家的手指与动作键在那一刻全部松开，
     // 蓄力也放下，没有冲撞。继续之后，重新按下的手指与键才起作用
     const releaseAll = () => {
+      unseenActCodes.clear();
       this.steerPointers.fill(null);
       for (const sources of this.heldActs) sources.clear();
       this.hasPressed.fill(false);

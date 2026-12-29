@@ -4,6 +4,8 @@ A game for two people at one laptop, made from the theme "What home means to you
 
 It is built on the game starter (`templates/game-starter/`), whose `README.md` explains each command, each browser suite and the owner of each file.
 
+The files named above lie in the repository, https://github.com/PaperStrange/IndiaGames. The source zip of the package holds this folder with the program, its tests and its licence.
+
 ## Commands
 
 ```sh

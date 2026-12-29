@@ -932,6 +932,39 @@ const recordInkPlaces = (page, inks) =>
   }, inks);
 
 // 朝着没有开口的墙走：说明走开口的那段文字在走着撞墙的整段时间里停在图形上面，松开键或者转身走开就消失
+// 玩家 2 在标题画面按下 Enter 并一直按住：一局开始之后，这个键的重复事件开始他的蓄力，松开就是一次冲撞。
+// 暂停时按着的键在继续之后只送来重复事件，它不开始蓄力
+async function assertHeldStart(baseUrl) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  await watch(page, 'a key held from the title screen');
+  await page.goto(`${baseUrl}?seed=7&lang=en`);
+  await waitForScene(page, 'title');
+  await page.keyboard.press(ACT_KEYS[0]);
+  await page.keyboard.down(ACT_KEYS[1]);
+  await waitForScene(page, 'play');
+  assert.deepEqual((await readRound(page)).players.map(({ runUpSeconds }) => runUpSeconds), [0, 0], 'the round opens without a run-up');
+  // Playwright 对已经按住的键再调用一次 down，就发送一个 repeat 为 true 的 keydown
+  await page.keyboard.down(ACT_KEYS[1]);
+  await waitForGame(page, 'the key held from the title loads player 2', () => window.describeRound().players[1].runUpSeconds > 0);
+  assert.equal((await readRound(page)).players[0].runUpSeconds, 0, 'the held key loads player 2 only');
+  await page.keyboard.up(ACT_KEYS[1]);
+  await waitForActCount(page, 1, 1);
+  await waitForActReady(page, 1);
+
+  await page.keyboard.down(ACT_KEYS[1]);
+  await waitForGame(page, 'a new press loads player 2', () => window.describeRound().players[1].runUpSeconds > 0);
+  await page.keyboard.press('KeyP');
+  await waitForScene(page, 'pause');
+  await page.keyboard.press('KeyP');
+  await waitForScene(page, 'play');
+  await page.keyboard.down(ACT_KEYS[1]);
+  await page.waitForTimeout(200);
+  assert.equal((await readRound(page)).players[1].runUpSeconds, 0, 'a key held through a pause starts no run-up');
+  await page.keyboard.up(ACT_KEYS[1]);
+  await page.close();
+  passed('a key held from the title screen into the round starts the run-up of its player, and a key held through a pause starts none');
+}
+
 async function assertGapSign(baseUrl, texts) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await watch(page, 'the sign of a walk against a wall');
@@ -1502,6 +1535,7 @@ try {
 
   await assertLostReasons(baseUrl, english);
   await assertGapSign(baseUrl, english);
+  await assertHeldStart(baseUrl);
 
   // ---------- 桌面：游戏嵌入别的页面的 frame，键盘与鼠标 ----------
   for (const [variant, frameAttributes] of Object.entries(FRAME_VARIANTS)) {
