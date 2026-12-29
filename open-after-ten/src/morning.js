@@ -18,6 +18,7 @@ const SIGN_LABEL_Y = 342;
 const SIGN_Y = 418;
 const TOOL_Y = 520;
 const TOOL_SPACING = 150;
+const PRICE_OFFSET_X = 74;
 const TOOL_TEXT_Y = 600;
 const OPEN_Y = 662;
 const WIDEST_LINE = 1000;
@@ -60,7 +61,11 @@ export function openMorning(scene, week, labels, onOpen) {
       return [toolId, makeTouchTarget(icon)];
     }),
   );
-  objects.push(toolFrame, ...icons.values());
+  // 价格写在每个图标的右边，买不起的也写，所以看得见还差多少钱
+  const prices = forSale.map((toolId) =>
+    addText(scene, icons.get(toolId).x + PRICE_OFFSET_X, TOOL_Y, String(TUNING.tools[toolId].price), SIZES.smallestText).setOrigin(0.5),
+  );
+  objects.push(toolFrame, ...icons.values(), ...prices);
   const toolText = addLine(TOOL_TEXT_Y, '', SIZES.smallestText);
   const openText = addText(scene, centre, OPEN_Y, '', 34, 'gain').setOrigin(0.5);
   objects.push(openText);
