@@ -91,7 +91,8 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 | 02:00, gate 4 | 2:00 | 53% | 38% | 27% | 364,313, the last value before the first summary | none |
 | 02:16, the answer at gate 4 | 2:16 | 56% | 39% | 28% | 163,468 | `7c9484e4-83cb-43aa-a908-731974a2bb10` |
 | 02:24, the look | 2:24 | 59% | 39% | 29% | | |
-| 05:03, the takeover | 5:03 | 3%, resets at 09:40 | 47% | 37% | read in the second turn | |
+| 05:03, the takeover | 5:03 | 3%, resets at 09:40 | 47% | 37% | 0 in the first turn | |
+| 05:31, before rows 3 to 5 | 5:31 | 9% | 49% | 38% | 246,746 at 05:35, of a window of 400,000; no threshold in the answer | no such field |
 
 ## Night lists
 
