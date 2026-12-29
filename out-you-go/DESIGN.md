@@ -1,25 +1,109 @@
-# Game title
+# Out You Go!
 
-The design record of this game. The fuller prompts live in `templates/game-demo/` (01 concept, 02 player journey, 03 systems, 04 art and UX); move into them when the game continues past its first playable. An unknown field stays visibly unknown.
+The design record of this game, id `out-you-go`. The rule in numbers stands in pitch 1 of `docs/ggj-2027/practice-6-2026-12-29/kickoff/pitches.md`, with one value from this file in its place: a press in the snow takes 0.08 seconds off. Every number comes from agent models. Sentences on fun and understanding are hypotheses.
 
-The starter's sample, Spark, is played by one person or by two at one device: each player gathers motes for their own score and loses their own lives, a player without lives leaves the field while the other plays on, and the result names the leader or a tie. State who plays this game under Brief, and fix the mode in `src/modes.js` when the game is for one or for two players only.
+**The pick**, in the words of the session in the owner's place, at hour 0:47 (00:47 UTC on 29 December 2026): "Pick 1, next 2". No person answered.
 
 ## Brief
 
-- Theme or brief:
-- Who it is for and why they would play:
-- Who plays (one person, or two at one device):
-- How it differs from what they could play today:
-- The distinctive experience (one sentence a stranger understands):
-- The verb (what the player's hands do every second):
-- The one strength visitors should remember (look, sound, design or use of the theme), named by the owner:
+- **Theme:** "What home means to you", in the meaning of a place that you may be inside while it is cold outside. Each fight over the place takes the place apart.
+- **The one sentence for the booth:** "One warm cabin, two people in their underpants: throw the other one through the wall, and they come back in through the hole they made."
+- **Who plays:** two people at one device. `OFFERED_MODES` holds the mode for two alone.
+- **The verb:** hold for a run-up, let go, and throw. The hands steer in eight directions and hold one key.
+- **The act, and the thing that stands against it:** the act is the throw through the wall, and against it stands the hole that it leaves, because the thrown one comes back in through it.
+- **The goal line:** "Get warm alone inside! Most warm seconds win. Less than 1 second apart: a draw." It stands on the screen during the whole round and on the result.
+- **The one strength visitors should remember, named by the owner:** open, asked at hour 8:00.
 
-## Scope
+**The three product questions, as hypotheses**
 
-- Must (a complete loop: start, play, end, restart):
-- Should:
-- Could:
-- Cut first:
+| Question | Answer |
+|---|---|
+| Why would someone play it? | To throw a friend through a wall in the first five seconds, and to be thrown and come back three seconds later |
+| Why this one over the alternatives? | The losses build the level: each new hole is a way back in, so no two rounds have the same walls |
+| What is distinctive? | Two people in underpants fight over a warm room and take it apart while they do |
+
+**Accepted words for gate 2, which no screen, sound or text of the game shows:** home, house, shelter, "a roof over your head", "my place", "being let in", "locked out". The word "cabin" stays off the screen as well, because it is close to them. The same holds for their translations; `writer-localizer` names those in Japanese and Simplified Chinese.
+
+## The rule in short
+
+1. A round has 60 seconds. A player's clock runs while this player alone is inside. In the last ten seconds each warm second counts double.
+2. A run-up is full after 0.7 seconds, stays full for 1.0 second, and then the breath is gone. A full dash throws the rival 450 pixels through every wall, and a small one pushes 90 pixels.
+3. When two full dashes meet, the longer run-up wins. With equal run-ups both fly.
+4. The thrown one is in the snow for 1.2 seconds, and each press takes 0.08 seconds off. After standing up nothing hits this player for 0.6 seconds.
+5. A lead of at least 1.0 warm second wins. A smaller lead is a draw.
+
+**Lessons, in this order:** "Hold!" with a red face; "Let go!" towards the rival; "Press, press!" in the snow; "Alone inside: your clock runs". The third and the fourth come up the first time that the case occurs.
+
+**The loser's part (G-35).** The thrown one leaves a hole in the shape of the body, kicks two legs in the air, and digs with the key. Both can act again after at most 1.7 seconds.
+
+**Before the second person comes,** the first one walks about and throws a snowman through the wall, without points. The first press of the second person starts the round.
+
+## The result screen
+
+The order on the screen is the order of the table (G-41). Shares come from 944 decided rounds of 1000, "Act" against "Act".
+
+| Number | What it counts | Every act that adds to it | Loser has the higher one |
+|---|---|---|---|
+| "Warm seconds", first and largest, one decimal | Seconds in which this player alone was inside; those of the last ten seconds count twice | Being alone inside. A throw adds nothing by itself | Never: it decides |
+| "Threw the other one out" | Full throws by this player. When both fly, each counts one | A full dash that hits | 6.3% |
+| "New holes", one number for both players | Holes that thrown bodies made in this round, without the two doorways | A thrown body that crosses a wall away from every opening | Does not apply: it belongs to both |
+
+The holes stand as one number for both, because counted for each player the loser has the higher one in 54.9% of rounds. The result also shows the walls as the round left them, with every hole. A draw reads "A draw: less than 1 second apart".
+
+A number that appears during the round, such as "+1" on a running clock, has the colour of the player who gains.
+
+## Scope for the 48 hours
+
+An addition to the rules works on the throw or on the hole. Its entry says on which one, and what would be funny to watch.
+
+**Must**
+- The complete loop: start with two people, a round of 60 seconds, the result, a restart by either player.
+- The room with two doorways and the fire; run-up with the red face; full throw and small dash; holes in the shape of a body; the snow with digging; the double seconds at the end.
+- A warm clock on each figure and in the strip above; the goal line; the four lessons with "Hold!" at the start.
+- The signs of rows 1, 5, 6, 8 and 11 of "When a press gives nothing", then the other rows.
+- Two bots, "Act" and "Aside", for the checks and for a watching booth.
+- English, Japanese and Simplified Chinese; keys for two and touch areas for two.
+- One look and a sound for the throw, the wall, the kicking legs and the running clock.
+
+**Should**
+- The sound goes quiet while somebody is in the snow, so that a call is heard.
+- The fire flares up with a sound of its own at second 50.
+- The result picture with all holes, and a short pause on the last throw.
+- The ways to carry the theme without a word, below: one of the three.
+- The snowman for the person who waits.
+- The first throw of a round in slow motion for 0.3 seconds, so that the room sees the case.
+
+**Could**
+- *Works on the hole:* each hole keeps the pose of its throw, with the colour of its maker. Funny to watch: people point at their own hole.
+- *Works on the throw:* after five throws a plank of the wall hangs loose and drops on the next one who passes, as a picture without effect on the rule. Funny to watch: a hat of wood.
+- Footprints in the snow; a coat of snow that melts at the fire; a second place with other doorways.
+
+**Cut first, from the top:** the second place, the loose plank, the footprints, the slow motion, the snowman, the picture of its own for the small dash.
+
+## Three ways to carry the theme without saying it
+
+None of three agent readers named the theme from the rule alone; they said warmth, king of the hill and survival. All three proposals are Should, one is built, and three new readers get the text of the game with it.
+
+| | Proposal | Why it could help (hypothesis) |
+|---|---|---|
+| Picture | Inside hang two coats, two mugs and two pairs of slippers in green and yellow, with pencil marks of two growing children on the door post. A throw makes the mugs jump, and nothing is ever replaced | The room belongs to both of them, so the fight is about a place where people live |
+| Sound | Inside alone: a kettle, a clock and a low hum of a person. Outside: wind, with the same kettle dull behind the wall. A hole lets the kettle through | Outside, a player hears what is missing |
+| Word | The result reads "Green lives here now!" in place of "Green wins" | It names what the seconds were about, and it uses none of the accepted words |
+
+## Open points
+
+| Point | State |
+|---|---|
+| A call and a step within 1.5 seconds (Q7) | Needs people. On the film: from the legs in the snow to the first call, and from the call to the step |
+| Being alone inside as the way to score | The riskiest assumption. After 30 seconds two people are asked how one wins |
+| Digging at 10 presses a second | Leads by 14.2 points against five a second (53.5 / 39.3), and 7.5 a second by 4.7. Whether hands reach 10 on this keyboard is open |
+| Digging speed when both play "Aside" | Not measured |
+| A press at every chance | Without effect for 92% of the round in the check of the pitch, in stretches of 1.0 second at most. The lesson "Hold!" comes first for this reason |
+| "Hardly any of it is left" | By hand at most about 40% of the wall is open at the end, so no text promises more |
+| A throw that carries the rival inside | The rule allows it. The model shows none in 1000 rounds of "Act". The clock on the figure explains it |
+| Four fingers on one touch screen, two of them holding | Needs a test on a device |
+| The theme in the rule | 0 of 3 readers. The three proposals above |
+| For the owner's hands | When both hold, do you wait one moment longer because it is a dare, or do you step aside? |
 
 ## When a press gives nothing
 
@@ -49,7 +133,7 @@ Row 1 is the reason that a good player meets most often, so its sign comes befor
 
 ## The three longer checks
 
-Agent model, 28,000 rounds and more, 60 steps a second, the seats exchanged on every second round. Nobody has played. Folder: `docs/ggj-2027/practice-6-2026-12-29/kickoff/models/longer-checks/`, with `dig=0.08`.
+Agent model, 60 steps a second, the seats exchanged on every second round. Nobody has played. Folder: `docs/ggj-2027/practice-6-2026-12-29/kickoff/models/longer-checks/`, with `dig=0.08`.
 
 ### Digging speed, and the number taken
 
@@ -60,7 +144,7 @@ Agent model, 28,000 rounds and more, 60 steps a second, the seats exchanged on e
 | 0.12 s | 53.4 / 39.4, lead 14.0 | 36.6 / 57.7 | 228 | 100% |
 | **0.08 s** | **49.0 / 44.3, lead 4.7** | **39.3 / 54.4** | **189** | **100%** |
 
-The gate with 0.08 seconds, 1000 rounds for each cell and 200 for each row by the clock:
+The gate with 0.08 seconds, 1000 rounds for each cell, and 200 for the preparation and for each row by the clock except the highest:
 
 | | Measured | Limit |
 |---|---|---|
@@ -83,7 +167,7 @@ A player who steps sideways 0.3 seconds after the rival's face turns red, lets t
 | "Stay behind" against it | 2.5 / 95.5 | Kept |
 | Six rows by the clock against it, plan (b) | Highest 11.0 (2.2 s) | Kept |
 | N2 / E2 | 99.9% / 188 of 1000 | Kept |
-| Longer dares, small dashes and four other plans against it | Highest 20.0 / 80.0 | |
+| Six other plans against it, small dashes and longer run-ups among them | Highest 20.0 / 80.0 | |
 
 So a red face asks a real question: step aside, or hold longer. The second bot of the build plays this plan.
 
@@ -93,10 +177,10 @@ The called player answers after a delay, the uncalled one watches the fire until
 
 | Danger, and the call | Seen from | Last press by the rule | Window in the model | Window |
 |---|---|---|---|---|
-| A. The thrown one digs behind the watcher: "Red, behind you!" | The two legs in the snow | 0.85 s of digging and 0.7 s of run-up: 1.5 s | Step aside: 2.0 s. Own run-up: 0.5 s | **1.5 s to step aside, 0.5 s for an own run-up** |
+| A. The thrown one digs behind the watcher: "Green, behind you!" | The two legs in the snow | 0.85 s of digging and 0.7 s of run-up: 1.5 s | Step aside: 2.0 s. Own run-up: 0.5 s | **1.5 s to step aside, 0.5 s for an own run-up** |
 | B. The thrown one stands up | The snow flies off | 0.7 s | Step aside: 1.0 s. Own run-up: none | 0.7 s |
-| C. The rival's face turns red while the player only walks: "Red, step aside!" | The first red | 0.7 s; 1.2 s against "Act" | Step aside: 1.5 s | 0.7 s |
-| D. Both hold and the rival is redder: "Red, let go!" | The second face turns red | 0.7 s | Let go at once: 0.5 s | 0.5 s |
+| C. The rival's face turns red while the player only walks: "Green, step aside!" | The first red | 0.7 s; 1.2 s against "Act" | Step aside: 1.5 s | 0.7 s |
+| D. Both hold and the rival is redder: "Green, let go!" | The second face turns red | 0.7 s | Let go at once: 0.5 s | 0.5 s |
 
 An own run-up that starts after the rival stands up is shorter than the rival's and loses. Q7 therefore reads: the call belongs to danger A, and its answer is a step to the side. The legs have to kick so visibly, and with a sound of their own, that the room calls at the landing in the snow. Whether 1.5 seconds are enough for a call and a step is open until people play.
 
@@ -106,14 +190,14 @@ Middle round of 1000, "Act" against "Act".
 
 | Second | What the room sees | What it can call |
 |---|---|---|
-| 0 to 2.4 | Both run in with red faces, one flies through the wall | The first throw: it costs about one second of warmth, and it shows the case |
+| 0 to 2.4 | Both run in with red faces, one flies through the wall | Nothing yet: the first throw shows the room the case, at a small price, because the clocks have hardly run |
 | 2.4 to 3.9 | Two legs kick, the other one is at the fire | A for the first time |
 | 5.3, 8.6, 11.3, 14.4, 17.1, 20.2, 23.0 | The next landings in the snow, about every 2.9 seconds | A, B and D for either player; the danger is turned round when the other one flies |
 | Between the end of a dash and the next landing | The one inside warms up, the clock on the figure runs | Nothing: about 1.4 of every 2.9 seconds |
 | 50 to 60 | The fire flares up, warm seconds count double | "Get in!" to the one outside; 99.6% of rounds have a throw here |
 
 - Each player comes back from the snow 10 times a round (10.0 and 9.9), and in 97.6% of rounds each has been thrown at least twice by second 50. One player makes the first four throws in 14.7% of rounds.
-- **An answered danger looks different from one that passed.** Answered: the red one shoots past, "Missed!", and stumbles, and the called one turns round. Passed by itself: the red one goes blue, "Out of breath!".
+- **An answered danger looks different from one that passed.** Answered: the rival shoots past, "Missed!", and stumbles, and the called one turns round. Passed by itself: the rival's face goes blue, "Out of breath!".
 - The game's own sound goes quiet from the landing in the snow until the figure stands up, so that the room can be heard.
 
 ### What a call gives and what it tells (G-24)
@@ -126,14 +210,18 @@ Middle round of 1000, "Act" against "Act".
 | D | About 22 more rounds of 100, by letting go first | Loses the lead of the longer run-up | Lets go as soon as the call is heard; the quicker press decides |
 | The fire flares up | Both hear the same call | Both hear it | Both |
 
-A to D each help one player and cost the other one, both players meet them equally often, and the maker of the plan always has an act left. Every call begins with the name of the figure: Red or Blue.
+A to D each help one player and cost the other one, and the maker of the plan always has an act left. Both players meet A and B equally often (10.0 and 9.9 a round); C and D were not counted for each player.
+
+Every call begins with the name of the figure, which is the colour of the underpants: **Green** for player 1 and **Yellow** for player 2. Red and blue stay free for the faces, where they mean "run-up" and "out of breath".
 
 ## Evidence
 
-- Agent checks (what was run, on which commit):
+- Agent checks: the models of the pitch, of its check and of the three longer checks. Checks of the build stand under "Numbers of the build".
 - Human sessions (on which build, each person as a label such as "visitor 1"): none yet
 
 ## Gates
+
+**Answers of a session in the owner's place. No person answered.**
 
 The six gates of `docs/ggj-2027/PLAYBOOK.md`, for a jam or rehearsal game. The owner writes each row: "not tested", "passed" or "open" (tested and unmet), with the date, the build and what happened. Gate 4 rests on the owner's own play. The other gates rest on people from outside the team, each written as a label such as "visitor 1". For a one-player pitch the row of gate 3 reads "does not apply". The hours count from the theme.
 
@@ -150,18 +238,22 @@ The six gates of `docs/ggj-2027/PLAYBOOK.md`, for a jam or rehearsal game. The o
 
 Filled in after each working session. The owner uses these numbers, together with market feedback, to judge whether Godot or Unity would serve better than the browser.
 
-- Brief or theme received → first playable:
-- Typical time from "change requested" to "change checked in a browser":
-- Hours spent on tooling, and on what:
-- What a player or visitor asked for that a browser canvas does poorly:
+- Theme received → first playable: open
+- Typical time from "change requested" to "change checked in a browser": open
+- Hours spent on tooling, and on what: open
+- What a player or visitor asked for that a browser canvas does poorly: open
 
 ## Lessons
 
-Five lines after each rehearsal.
+Five lines after the run: open.
 
 ## Credits and tools
 
-- People:
-- AI tools used and for what:
+- People: PaperStrange, owner of the project. No person took part in this practice run.
+- AI tools used: AI agents wrote the idea, the rule and its models, this record, the code, the pictures and sounds as code, and the texts in three languages. The Japanese and Chinese texts are drafts until a fluent person has read them.
 - Third-party assets (name, author, licence, link): none
 - Libraries: Phaser, Tone.js, i18next, Vite (see `package.json` for versions and each package for its licence)
+
+## Numbers of the build
+
+open
