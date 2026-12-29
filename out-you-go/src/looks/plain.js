@@ -1,5 +1,5 @@
 // 朴素的 look：夜里的雪地与一块暖色的地板。写法的说明在 src/look.js。
-// 两个玩家的轮廓不同（高而瘦、矮而宽），识别角色不依赖颜色。
+// 两个玩家的轮廓不同（高而瘦、矮而宽），识别角色不依赖颜色。颜色是他们的名字：玩家 1 绿色，玩家 2 黄色。
 import { createPeople, PERSON_FIGURE } from './people.js';
 
 const nothing = () => {};
@@ -52,8 +52,8 @@ export const plain = {
   figure: PERSON_FIGURE,
 
   players: createPeople([
-    { skin: 'yellow', pants: 'blue', snow: 'snow', outline: 'black' },
     { skin: 'green', pants: 'cream', snow: 'snow', outline: 'black' },
+    { skin: 'yellow', pants: 'cream', snow: 'snow', outline: 'black' },
   ]),
 
   // 背景只有 ground 的颜色；暂停画面盖住正在进行的一局

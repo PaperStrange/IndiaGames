@@ -13,6 +13,9 @@ export const MODE_LABEL_KEYS = { duo: 'modeDuo' };
 // 每个 mode 里每个玩家的操作说明，按玩家编号排列，值是 locales.js 里的 key
 export const MODE_CONTROLS_KEYS = { duo: ['controlsPlayerOne', 'controlsPlayerTwo'] };
 
+// 两个玩家的名字，按玩家编号排列，值是 locales.js 里的 key。名字是图形的颜色，旁边的人这样喊他
+export const PLAYER_NAME_KEYS = ['nameOne', 'nameTwo'];
+
 // 每个 mode 里怎样才算赢，值是 locales.js 里的 key。这一句在一局进行的时候写在时钟下面，在结算画面上写在成绩下面，每一个 build 都有它。
 // session build 的标题画面不解释游戏，所以玩家在这里读到目标
 export const MODE_GOAL_KEYS = { duo: 'goalDuo' };

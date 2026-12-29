@@ -15,7 +15,7 @@ import {
 import { addChips, happen } from '../feel.js';
 import { t } from '../i18n.js';
 import { addLessons } from '../lessons.js';
-import { MODE_GOAL_KEYS } from '../modes.js';
+import { MODE_GOAL_KEYS, PLAYER_NAME_KEYS } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import { addPerson } from '../person.js';
 import { aloneInside, createRoundState, dropRunUps, isFinale, isTap, leaderOf, roundEndReason, roundResult, stepRound, tenthsOf } from '../rules.js';
@@ -225,7 +225,7 @@ export class PlayScene extends Phaser.Scene {
       this.clocks[index].setPosition(x, y + CLOCK_OFFSET_Y).setText(warmSeconds).setVisible(alone === index);
       this.pausedClocks[index].setPosition(x + this.pausedClockShift(index), y + CLOCK_OFFSET_Y).setText(t('clockPaused', { seconds: warmSeconds })).setVisible(alone === -1);
       const { warmText, leadsText } = this.playerHuds[index];
-      warmText.setText(t('playerWarm', { number: index + 1, seconds: warmSeconds }));
+      warmText.setText(t('playerWarm', { name: t(PLAYER_NAME_KEYS[index]), seconds: warmSeconds }));
       leadsText.setVisible(leader === index);
       this.lessons.follow(index, player);
     });

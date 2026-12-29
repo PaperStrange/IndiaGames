@@ -68,6 +68,8 @@ const POINTER_EDGE_MARGIN = 20;
 const KEYS = PLAYER_KEYS[CHECKED_MODE];
 const ACT_KEYS = KEYS.map((keys) => keys.act);
 const [PLAYER_ONE_KEYS] = KEYS;
+// 英语里两个玩家的名字，按玩家编号排列
+const PLAYER_NAMES = ['Green', 'Yellow'];
 // 用点按或点击开始一局的位置，world 坐标：每个玩家在自己那一侧各一个，这个高度上没有别的控件
 const START_POINTS = KEYS.map((keys, index) => ({ x: WORLD.width * (0.25 + index * 0.5), y: WORLD.height * 0.7 }));
 
@@ -710,7 +712,7 @@ function assertClocks({ seconds }, label) {
     const running = now.warm.map((warm, index) => warm > before.warm[index]);
     assert.deepEqual(now.clocks.map((clock) => clock !== null), running, `${label}, step ${step}: the clock shows on the figure of the player whose time runs`);
     assert.deepEqual(now.pausedClocks, running.map(() => !running.includes(true)), `${label}, step ${step}: both clocks are paused while no time runs`);
-    const warmTexts = now.warm.map((warm, index) => fillText(resources.en.translation.playerWarm, { number: index + 1, seconds: tenthsOf(warm) }));
+    const warmTexts = now.warm.map((warm, index) => fillText(resources.en.translation.playerWarm, { name: PLAYER_NAMES[index], seconds: tenthsOf(warm) }));
     assert.deepEqual(now.warmTexts, warmTexts, `${label}, step ${step}: the top line shows the warm seconds of both players`);
     const leader = leaderOf(now.warm.map((warmSeconds) => ({ warmSeconds })), TUNING);
     assert.deepEqual(now.isLeading, now.warm.map((warm, index) => index === leader), `${label}, step ${step}: the top line names the leader`);
@@ -1137,10 +1139,10 @@ try {
   assert.equal(duoResult.leader, expectedLeader, 'the winner is the player with more warm seconds');
   const overTexts = await readOverTexts(duoPage);
   for (const [index, { warmSeconds, throws }] of duoResult.players.entries()) {
-    const line = fillText(english.resultPlayer, { number: index + 1, seconds: tenthsOf(warmSeconds), throws });
+    const line = fillText(english.resultPlayer, { name: PLAYER_NAMES[index], seconds: tenthsOf(warmSeconds), throws });
     assert.ok(overTexts.includes(line), `the result screen shows "${line}"`);
   }
-  const verdict = expectedLeader === null ? english.resultTie : fillText(english.resultLeader, { number: expectedLeader + 1 });
+  const verdict = expectedLeader === null ? english.resultTie : fillText(english.resultLeader, { name: PLAYER_NAMES[expectedLeader] });
   assert.ok(overTexts.includes(verdict) && overTexts.includes(english.goalDuo), `the result screen says "${verdict}" and how a round is won`);
   passed(`the result screen gives ${duoResult.players.map(describeTally).join(' / ')}, "${verdict}" and the goal of the round`);
 

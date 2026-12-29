@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { addGameName, addGround, addPlayerMark, addText, SIZES } from '../art.js';
-import { MODE_GOAL_KEYS, MODE_LABEL_KEYS } from '../modes.js';
+import { MODE_GOAL_KEYS, MODE_LABEL_KEYS, PLAYER_NAME_KEYS } from '../modes.js';
 import { addMuteControl, addVolumeKeys, onKeyPress, onTap } from '../controls.js';
 import { happen } from '../feel.js';
 import { t } from '../i18n.js';
@@ -30,11 +30,11 @@ export class OverScene extends Phaser.Scene {
     addLine(0.3, t(MODE_LABEL_KEYS[result.mode]), SIZES.smallestText, 'quiet');
     // 每个玩家一行成绩，玩家的标记在这一行的左边
     result.players.forEach(({ warmSeconds, throws }, index) => {
-      const lineText = addLine(0.385 + index * 0.09, t('resultPlayer', { number: index + 1, seconds: tenthsOf(warmSeconds), throws }), 34);
+      const lineText = addLine(0.385 + index * 0.09, t('resultPlayer', { name: t(PLAYER_NAME_KEYS[index]), seconds: tenthsOf(warmSeconds), throws }), 34);
       lineText.setX(width / 2 + 24);
       addPlayerMark(this, lineText.getLeftCenter().x - 28, lineText.y, index);
     });
-    const verdict = result.leader === null ? t('resultTie') : t('resultLeader', { number: result.leader + 1 });
+    const verdict = result.leader === null ? t('resultTie') : t('resultLeader', { name: t(PLAYER_NAME_KEYS[result.leader]) });
     addLine(0.59, verdict, 44, 'gain');
     // 成绩的下面写着怎样才算赢，平局的时候也是这样
     addLine(0.735, t(MODE_GOAL_KEYS[result.mode]), SIZES.smallestText);
