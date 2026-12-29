@@ -1,12 +1,13 @@
 import * as Phaser from 'phaser';
+import { createComputer, PLANS } from '../bots.js';
 import { addGround, addPlayerMark, addText, PAD_TEXTURES, PLAYER_FIGURE, PLAYER_LOOKS, setTextRole, SIZES } from '../art.js';
 import {
   addMuteControl,
   addVolumeKeys,
   CONTROL_POSITIONS,
-  DUO_KEYS,
   KEY_LABEL_KEYS,
   makeTouchTarget,
+  MODE_KEYS,
   onCodePress,
   onKeyPress,
   trackHeldCodes,
@@ -14,20 +15,24 @@ import {
 import { addSparks, happen } from '../feel.js';
 import { t } from '../i18n.js';
 import { addLessons } from '../lessons.js';
-import { MODE_GOAL_KEYS } from '../modes.js';
+import { isComputer, MODE_GOAL_KEYS, shortNameOf } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import { canPounce, createRoundState, hunterIndex, roundResult, step, turningAnimal } from '../rules.js';
+import { STEPS_PER_SECOND } from '../steps.js';
 import { roundNameOf, ROUNDS, tuneRound, TUNING } from '../tuning.js';
+
+// 一个人玩的时候电脑的计划：它自己去踩图案，也自己去追，所以两种情况玩家都会遇到
+const COMPUTER_PLAN = 'turnAndHunt';
 
 const HUD_DEPTH = 10;
 // 动物上面的字画在动物与 pad 的上面，得分的下面
 const SIGN_DEPTH = 8;
 // 每个玩家那一组 HUD 的左边缘（world 像素）。玩家 2 的一组结束在静音控件的左边
-const HUD_LEFT_X = [24, 858];
+const HUD_LEFT_X = [24, 830];
 const GOAL_Y = 102;
 // 名字与说明在场地的中央，pad 之间
-const ROUND_NAME_Y = 398;
-const ROUND_LINE_Y = 466;
+const ROUND_NAME_Y = 390;
+const ROUND_LINE_Y = 474;
 // 动物的中心与它上面的字的中心之间的距离。动物的位置高于 SIGN_BELOW_Y 时，字换到它的下面，HUD 因此始终看得见
 const SIGN_DISTANCE = 84;
 const SIGN_BELOW_Y = 280;
@@ -74,7 +79,7 @@ export class PlayScene extends Phaser.Scene {
     this.sparks = addSparks(this);
     this.createPlayers();
     this.createHud();
-    this.lessons = addLessons(this, KEY_LABEL_KEYS);
+    this.lessons = addLessons(this, KEY_LABEL_KEYS[data.mode]);
     this.createInput();
     this.drawRound();
   }
@@ -123,10 +128,15 @@ export class PlayScene extends Phaser.Scene {
     this.muteControl = addMuteControl(this).setDepth(HUD_DEPTH);
   }
 
-  // 每个玩家用 DUO_KEYS 里自己的一组键
+  // 每个玩家用 MODE_KEYS 里自己的键，computers[index] 操作没有人的 seat
   createInput() {
     this.heldCodes = trackHeldCodes(this);
-    DUO_KEYS.forEach((keys, index) => onCodePress(this, keys.dash, () => this.pounce(index)));
+    MODE_KEYS[this.round.mode].forEach((sets, index) => {
+      for (const { dash } of sets) onCodePress(this, dash, () => this.pounce(index));
+    });
+    this.computers = this.state.players.map((player, index) =>
+      isComputer(this.round.mode, index) ? createComputer(PLANS[COMPUTER_PLAN], index, STEPS_PER_SECOND) : null,
+    );
     onKeyPress(this, 'P', () => this.pauseRound());
   }
 
@@ -136,9 +146,10 @@ export class PlayScene extends Phaser.Scene {
   }
 
   readInput(index) {
-    const keys = DUO_KEYS[index];
-    const held = (code) => (this.heldCodes.has(code) ? 1 : 0);
-    return { x: held(keys.right) - held(keys.left), y: held(keys.down) - held(keys.up), act: this.pressed[index] };
+    if (this.computers[index] !== null) return this.computers[index].decide(this.state);
+    const sets = MODE_KEYS[this.round.mode][index];
+    const held = (direction) => (sets.some((keys) => this.heldCodes.has(keys[direction])) ? 1 : 0);
+    return { x: held('right') - held('left'), y: held('down') - held('up'), act: this.pressed[index] };
   }
 
   update(time, delta) {
@@ -169,7 +180,7 @@ export class PlayScene extends Phaser.Scene {
       sprite.setScale(isPouncing && !this.reducedMotion ? 1.25 : 1);
       this.refusalMarks[index].setPosition(player.x, player.y);
       this.drawSign(index, signOf(hunter, index));
-      this.scoreTexts[index].setText(t('playerScore', { number: index + 1, score: player.score }));
+      this.scoreTexts[index].setText(t('playerScore', { name: shortNameOf(t, this.round.mode, index), score: player.score }));
     });
 
     const turning = turningAnimal(this.state);
@@ -214,18 +225,23 @@ export class PlayScene extends Phaser.Scene {
     if (id === 'go') happen(this, 'go', nowYouRun);
     if (id === 'pounce') {
       happen(this, 'pounce', { x, y, player, animal });
-      this.lessons.learn(player, 'pounce');
+      this.learn(player, 'pounce');
     }
     if (id === 'refused') happen(this, 'refused', { x, y, player, mark: this.refusalMarks[player] });
     if (id === 'turn') {
       if (hunter === null) happen(this, 'calm', { x, y, player });
       else happen(this, 'turn', { x, y, player, ...nowYouRun });
-      if (hunter === player) this.lessons.learn(player, 'turn');
+      if (hunter === player) this.learn(player, 'turn');
     }
     if (id === 'eat') happen(this, 'eat', { x, y, player, ...gained });
     if (id === 'catch') happen(this, 'catch', { x, y, player, ...gained });
     if (id === 'home') happen(this, 'home', { player, ...nowYouRun });
     if (id === 'over') this.finish();
+  }
+
+  // 电脑没有教学
+  learn(player, id) {
+    if (this.computers[player] === null) this.lessons.learn(player, id);
   }
 
   pauseRound() {

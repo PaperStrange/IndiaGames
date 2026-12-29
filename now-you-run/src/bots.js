@@ -123,6 +123,26 @@ export const PLANS = {
   stand: () => REST,
 };
 
+// bot 每过这么多步重新决定一次方向，人的手也不会每 1/60 秒换一次方向
+const STEPS_PER_DECISION = 5;
+
+// 按照 plan 操作玩家 index 的电脑。每一步调用一次 decide(round)，返回这一步的 { x, y, act }。
+// 标题画面上的单人游戏与 tests/duel.mjs 使用它
+export function createComputer(plan, index, stepsPerSecond) {
+  const viewer = createViewer(stepsPerSecond);
+  let input = REST;
+  let stepNumber = 0;
+  return {
+    decide(round) {
+      viewer.remember(round);
+      // 按下是一瞬间的事，方向一直按住到下一次决定
+      input = stepNumber % STEPS_PER_DECISION === 0 ? plan(viewer.see(round, index), index) : { ...input, act: false };
+      stepNumber += 1;
+      return input;
+    },
+  };
+}
+
 // 记住过去的一局。remember 每一步调用一次；see(round, index) 返回玩家 index 看到的样子，对手的位置与动物是 REACTION_SECONDS 之前的
 export function createViewer(stepsPerSecond) {
   const delaySteps = Math.round(REACTION_SECONDS * stepsPerSecond);

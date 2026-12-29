@@ -41,9 +41,9 @@ export function builtFileUrl(folder, parameters) {
 export const fillText = (text, values) => text.replace(/\{\{(\w+)\}\}/g, (match, name) => String(values[name]));
 
 // 玩家 index 读到的一项教学（LESSONS 的一项）的文字，写着这个玩家自己的按键
-export function lessonWords({ textKey, control }, lang, index) {
+export function lessonWords({ textKey, control }, lang, mode, index) {
   const texts = resources[lang].translation;
-  return fillText(texts[textKey], { control: texts[LESSON_CONTROLS[index][control]] });
+  return fillText(texts[textKey], { control: texts[LESSON_CONTROLS[mode][index][control]] });
 }
 
 // 返回的函数让按住的键正好等于 wanted
@@ -94,9 +94,12 @@ export async function visitTitles(page, visit) {
   }
 }
 
+// 结算画面出现之后，前进到开始下一局的提示出现
+const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60);
+export const stepUntilPrompt = ({ step }) => step(RESULT_HOLD_STEPS);
+
 // 从标题画面开始：mode 的一局的开始、暂停画面、结算画面，以及出现了提示的结算画面。
 // playRound() 在暂停之后执行，它结束的时候结算画面已经出现
-const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60);
 export async function visitRound(page, stepper, mode, visit, playRound) {
   const { step, waitForScene } = stepper;
   await startRound(page, stepper, mode);
@@ -109,7 +112,7 @@ export async function visitRound(page, stepper, mode, visit, playRound) {
   await waitForScene('play');
   await playRound();
   await visit('over', `result screen, ${mode}`);
-  await step(RESULT_HOLD_STEPS);
+  await stepUntilPrompt(stepper);
   await visit('over', `result screen with the prompt, ${mode}`);
 }
 
@@ -120,7 +123,7 @@ export async function visitEndings(page, stepper, mode, visit) {
     await page.evaluate((endReason) => window.endRound(endReason), reason);
     await stepToResult(stepper, `a round with the end "${reason}"`);
     await visit('over', `result screen after the end "${reason}", ${mode}`);
-    await stepper.step(RESULT_HOLD_STEPS);
+    await stepUntilPrompt(stepper);
   }
 }
 
@@ -130,12 +133,12 @@ export async function startNextRound(page, { waitForScene }, mode) {
   await waitForScene('play');
 }
 
-// 一步一步前进，直到每个玩家的动作键都有作用：一局刚刚开始的那段时间与每个玩家的冷却时间都已经过去。每个玩家都还在场上
+// 一步一步前进，直到每个玩家的动作键都有作用：一局刚刚开始的那段时间与每个玩家的冷却时间都已经过去
 const LONGEST_ACT_WAIT_SECONDS = Math.ceil(Math.max(OPENING_SECONDS, ACT_COOLDOWN_SECONDS) + 0.1);
 export const stepUntilAllCanAct = ({ stepUntil }) =>
   stepUntil('every player can act', LONGEST_ACT_WAIT_SECONDS, () => window.describeRound().players.every(({ canAct }) => canAct));
 
-// 一步一步前进，直到玩家 playerIndex 的动作键有作用。他还在场上，另一个玩家可以已经出局
+// 一步一步前进，直到玩家 playerIndex 的动作键有作用
 export const stepUntilCanAct = ({ stepUntil }, playerIndex) =>
   stepUntil(`player ${playerIndex + 1} can act`, LONGEST_ACT_WAIT_SECONDS, (index) => window.describeRound().players[index].canAct, playerIndex);
 

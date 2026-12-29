@@ -17,15 +17,11 @@
 
 const seconds = (milliseconds) => milliseconds / 1000;
 
-const describeInput = (entry) => {
-  if (entry.type === 'keydown') return entry.code;
-  if (entry.type === 'padbutton') return `button ${entry.button} of gamepad ${entry.pad + 1}`;
-  return entry.kind;
-};
+const describeInput = ({ type, code, kind }) => (type === 'keydown' ? code : kind);
 
-// 一局里每个玩家的操作。heldCodes 是这一局开始时已经按住的键。follow(entry) 处理每一项记录，finish(at) 返回每个玩家的数值。
-// 点按画面上的暂停控件与静音控件也算作那一侧玩家的一次动作，记录里没有控件的位置
-function followPlayers(startedAt, owners, tapMilliseconds, heldCodes) {
+// 一局里每个玩家的操作。heldCodes 是这一局开始时已经按住的键。follow(entry) 处理每一项记录，players 是每个玩家的数值。
+// 玩家只用按键操作动物。点按只用来开始、暂停、继续、静音与重新开始，所以它不属于一局里的操作
+function followPlayers(startedAt, owners, heldCodes) {
   const players = owners.map(() => ({ firstSteerSeconds: null, firstActSeconds: null, acts: 0 }));
   const steer = (index, at) => {
     players[index].firstSteerSeconds ??= seconds(at - startedAt);
@@ -37,44 +33,18 @@ function followPlayers(startedAt, owners, tapMilliseconds, heldCodes) {
   owners.forEach((keys, index) => {
     if (keys.steer.some((code) => heldCodes.has(code))) steer(index, startedAt);
   });
-  const playerOfPad = (pad) => (owners.length === 1 ? 0 : pad);
-  // 每个玩家按住的手指或鼠标按钮：held[index] 是 { pointer, at }。它按住期间，同一侧的下一次按下是动作；
-  // 它自己很快地抬起也是动作，按住更久就是转向
-  const held = owners.map(() => null);
 
-  const follow = (entry) => {
-    const { type, at } = entry;
-    if (type === 'keydown') {
-      owners.forEach((keys, index) => {
-        if (keys.steer.includes(entry.code)) steer(index, at);
-        if (keys.act.includes(entry.code)) act(index, at);
-      });
-    } else if (type === 'pointerdown') {
-      const index = owners.length === 1 || entry.x < 0.5 ? 0 : 1;
-      if (held[index] === null) held[index] = { pointer: entry.pointer, at };
-      else act(index, at);
-    } else if (type === 'pointerup') {
-      const index = held.findIndex((press) => press?.pointer === entry.pointer);
-      if (index === -1) return;
-      if (at - held[index].at <= tapMilliseconds) act(index, at);
-      else steer(index, held[index].at);
-      held[index] = null;
-    } else if (type === 'padstick' && entry.moved && playerOfPad(entry.pad) < players.length) steer(playerOfPad(entry.pad), at);
-    else if (type === 'padbutton' && entry.pressed && entry.button === 0 && playerOfPad(entry.pad) < players.length) act(playerOfPad(entry.pad), at);
-  };
-
-  // 这一局结束时仍然按住的手指也是转向
-  const finish = (at) => {
-    held.forEach((press, index) => {
-      if (press !== null && at - press.at > tapMilliseconds) steer(index, press.at);
+  const follow = ({ type, at, code }) => {
+    if (type !== 'keydown') return;
+    owners.forEach((keys, index) => {
+      if (keys.steer.includes(code)) steer(index, at);
+      if (keys.act.includes(code)) act(index, at);
     });
-    return players;
   };
-  return { follow, finish };
+  return { follow, players };
 }
 
-
-export function readMeasures({ entries, keyOwners, tapMilliseconds, savedAtMilliseconds }) {
+export function readMeasures({ entries, keyOwners, savedAtMilliseconds }) {
   const rounds = [];
   const results = [];
   const restarts = [];
@@ -84,14 +54,14 @@ export function readMeasures({ entries, keyOwners, tapMilliseconds, savedAtMilli
   let titleAt = null;
   let secondsToStart = null;
   let playSeconds = 0;
-  // 正在进行的一局：{ startedAt, players }；暂停时它仍然在，paused 为 true
+  // 正在进行的一局：{ startedAt, follow, players }；暂停时它仍然在，paused 为 true
   let current = null;
   let paused = false;
   // 正在显示的结算画面：{ shownAt, lastInput }
   let result = null;
 
   const closeRound = (at) => {
-    rounds.at(-1).players = current.players.finish(at);
+    rounds.at(-1).players = current.players;
     playSeconds += seconds(at - current.startedAt);
     current = null;
     paused = false;
@@ -122,7 +92,7 @@ export function readMeasures({ entries, keyOwners, tapMilliseconds, savedAtMilli
         closeResult(at);
       }
       rounds.push({ mode, inputs, startedAtSeconds: seconds(at), seconds: null, reason: null, players: null });
-      current = { startedAt: at, players: followPlayers(at, keyOwners[inputs.length], tapMilliseconds, heldCodes) };
+      current = { startedAt: at, ...followPlayers(at, keyOwners[inputs.length], heldCodes) };
     },
     over(at, { reason }) {
       Object.assign(rounds.at(-1), { seconds: seconds(at - current.startedAt), reason });
@@ -140,10 +110,10 @@ export function readMeasures({ entries, keyOwners, tapMilliseconds, savedAtMilli
 
     if (type === 'scene') enterScene[entry.scene]?.(at, entry.data);
     if (current !== null && !paused) {
-      current.players.follow(entry);
+      current.follow(entry);
       if (type === 'gap') gaps.push(entry.milliseconds);
     }
-    if (result !== null && (type === 'keydown' || type === 'pointerup' || (type === 'padbutton' && entry.pressed))) result.lastInput = describeInput(entry);
+    if (result !== null && (type === 'keydown' || type === 'pointerup')) result.lastInput = describeInput(entry);
   }
   const isRunning = current !== null;
   if (isRunning) closeRound(savedAtMilliseconds);

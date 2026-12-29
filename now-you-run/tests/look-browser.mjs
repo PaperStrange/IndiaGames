@@ -9,7 +9,8 @@ import assert from 'node:assert/strict';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { LOCALES } from '../src/locales.js';
-import { GAME_LOOK_ID } from '../src/looks/index.js';
+import { GAME_LOOK_ID, LOOKS } from '../src/looks/index.js';
+import { ANIMALS } from '../src/rules.js';
 import { ACT_COOLDOWN_SECONDS, MARK_TEXTURES, PLAYER_TEXTURES, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
 import { FLOORS, LARGEST_REACH, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
@@ -38,7 +39,10 @@ const { values: options, positionals } = parseArgs({ options: { short: { type: '
 const lookIds = positionals.length > 0 ? positionals : [GAME_LOOK_ID];
 const checkedLocales = options.short ? LOCALES.slice(0, 1) : LOCALES;
 // 画面上全部图标的 texture，两个玩家时玩家的标记也在里面
-const signTextures = [...SIGN_TEXTURES, ...(CHECKED_KEYS.length > 1 ? PLAYER_TEXTURES.map(({ usual }) => usual) : [])];
+// 玩家的标记使用 art.js 的 MARK_ANIMAL，也就是第一种动物
+const signTextures = [...SIGN_TEXTURES, ...(CHECKED_KEYS.length > 1 ? PLAYER_TEXTURES.map((animals) => animals[ANIMALS[0]].usual) : [])];
+// 一名玩家的全部 texture
+const texturesOfPlayer = (index) => Object.values(PLAYER_TEXTURES[index]).flatMap(Object.values);
 
 // 页面里读取像素的函数，canvas 的一个像素是一个 world 像素：
 //   hide(objects), show(objects)   camera 不画这些对象，再画出它们。游戏在每一步里自己改变 visible，它不改变 camera 的这个设置
@@ -49,7 +53,8 @@ const signTextures = [...SIGN_TEXTURES, ...(CHECKED_KEYS.length > 1 ? PLAYER_TEX
 //   readEach(entries, others)      读 entries 里的每一个图形，每一项是 { object, under }。读一个图形的那一刻，它的四周没有 entries 与 others 里
 //                        其余的对象，under 里的除外：它们在这个图形的下面，两个画面里都有。
 //                        返回的每一项是 { texture, box, shown, ground }：shown 是有这个图形的画面，ground 是没有它的画面
-//   listPassingTexts()   一局进行的时候从图形上面经过的文字，例如得分，每一项是 { text, under }：under 是此刻在它下面的图形，
+//   listMovingTexts()    场地上跟着图形走的文字：得分这样浮起的文字，与动物上面的字
+//   listPassingTexts()   一局进行的时候从图形上面经过的文字，即 listMovingTexts()，每一项是 { text, under }：under 是此刻在它下面的图形，
 //                        每一项是 { texture, isUnderLetters }，isUnderLetters 表示图形的中心在笔画的下面。正在从 HUD 下面经过的文字不在里面
 const installPixelReader = (page) =>
   page.addInitScript(([reach, smallestAlpha]) => {
@@ -126,11 +131,15 @@ const installPixelReader = (page) =>
         ground: grounds.get(index),
       }));
     };
+    window.listMovingTexts = () => [
+      ...window.describeEffects().effects.map(({ object }) => object),
+      ...window.game.scene.getScene('play').signTexts.filter(({ visible }) => visible),
+    ];
     window.listPassingTexts = () => {
       const objects = window.game.scene.getScene('play').children.list.filter(({ visible }) => visible);
       const { players, marks, others } = window.listFigures();
       const figures = [...players, ...marks.map(({ object }) => object), ...others].filter((object) => object !== null);
-      const passing = window.describeEffects().effects.map(({ object }) => object);
+      const passing = window.listMovingTexts();
       const touch = (first, second) => meet(first.getBounds(), second.getBounds());
       const isUnderLetters = (figure, text) => {
         const { left, top, right, bottom } = text.getBounds();
@@ -155,7 +164,7 @@ const readTexts = (page, sceneKey, onlyPassing) =>
     ([key, smallestAlpha, leavesOutStill]) => {
       const scene = window.game.scene.getScene(key);
       const { players, marks, others } = key === 'play' ? window.listFigures() : { players: [], marks: [], others: [] };
-      const passing = key === 'play' ? window.describeEffects().effects.map(({ object }) => object) : [];
+      const passing = key === 'play' ? window.listMovingTexts() : [];
       const isStill = (object) =>
         object.type === 'Text' && object.visible && object.alpha >= smallestAlpha && object.text.trim() !== '' && !passing.includes(object);
       const stillTexts = leavesOutStill ? [] : scene.children.list.filter(isStill);
@@ -285,14 +294,45 @@ const readFigure = (page, textureKey) =>
     return { width, height, mask: new Uint8Array(width * height).map((value, index) => (data[index * 4 + 3] > 127 ? 1 : 0)) };
   }, textureKey);
 
-// 两个玩家在每一种状态里的外形有多像，每一项是 { state, overlap }
+// 玩家 1 的每种动物与玩家 2 的每种动物的外形有多像，共九对，每一项是 { pair, overlap }。同一个玩家的各个状态外形相同
 async function measureOverlaps(page) {
   const [first, second] = PLAYER_TEXTURES;
   const overlaps = [];
-  for (const state of Object.keys(first)) {
-    overlaps.push({ state, overlap: outlineOverlap(await readFigure(page, first[state]), await readFigure(page, second[state])) });
+  for (const one of ANIMALS) {
+    for (const other of ANIMALS) {
+      const overlap = outlineOverlap(await readFigure(page, first[one].usual), await readFigure(page, second[other].usual));
+      overlaps.push({ pair: `${one}/${other}`, overlap });
+    }
   }
   return overlaps;
+}
+
+// 每一个场地上的 texture 画在 look 的每一种颜色上，量出它对这块颜色的对比度。
+// 有人被抓到时地面变白，长板是黑色的，所以一局里碰到的画面之外也要看得出。返回 { texture, ink, contrast }
+async function measureOnInks(page, textures) {
+  const look = LOOKS.find(({ id }) => id === GAME_LOOK_ID);
+  const measured = [];
+  for (const texture of textures) {
+    for (const [ink, color] of Object.entries(look.inks)) {
+      const { width, height, shown, ground } = await page.evaluate(
+        ([key, fill, margin]) => {
+          const image = window.game.textures.get(key).getSourceImage();
+          const canvas = new OffscreenCanvas(image.width + 2 * margin, image.height + 2 * margin);
+          const context = canvas.getContext('2d');
+          const read = () => Array.from(context.getImageData(0, 0, canvas.width, canvas.height).data);
+          context.fillStyle = fill;
+          context.fillRect(0, 0, canvas.width, canvas.height);
+          const ground = read();
+          context.drawImage(image, margin, margin);
+          return { width: canvas.width, height: canvas.height, shown: read(), ground };
+        },
+        [texture, color, LARGEST_REACH],
+      );
+      const box = { x: 0, y: 0, width, height };
+      measured.push({ texture, ink, contrast: measureFigure({ width, height, data: shown }, { width, height, data: ground }, box) });
+    }
+  }
+  return measured;
 }
 
 // 一个 look 量到的全部数值：
@@ -329,6 +369,7 @@ async function measureLook(browser, look) {
   };
 
   const overlaps = [];
+  const onInks = [];
   for (const lang of checkedLocales) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
     const page = await context.newPage();
@@ -351,7 +392,8 @@ async function measureLook(browser, look) {
 
     // bot 玩完这一局，途中量出图形与文字
     const measureRound = async () => {
-      if (CHECKED_KEYS.length > 1) overlaps.push(...(await measureOverlaps(page)));
+      overlaps.push(...(await measureOverlaps(page)));
+      onInks.push(...(await measureOnInks(page, [...texturesOfPlayer(0), ...texturesOfPlayer(1), ...THING_TEXTURES, ...MARK_TEXTURES])));
       // 每个玩家都按两次。第二次按下时动作还在冷却，被拒绝的标记显示出来
       await stepUntilAllCanAct(stepper);
       for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
@@ -387,11 +429,11 @@ async function measureLook(browser, look) {
     await visitEndings(page, stepper, CHECKED_MODE, measureScreen);
     await context.close();
   }
-  return { texts, players, marks, things, signs, overlaps };
+  return { texts, players, marks, things, signs, overlaps, onInks };
 }
 
 // 打印一个 look 量到的数值，返回它的全部问题
-function report(look, { texts, players, marks, things, signs, overlaps }) {
+function report(look, { texts, players, marks, things, signs, overlaps, onInks }) {
   const problems = [];
   const print = (isWithin, line) => {
     if (!isWithin) problems.push(line);
@@ -420,7 +462,8 @@ function report(look, { texts, players, marks, things, signs, overlaps }) {
     print(lowest >= FLOORS.figureContrast, `look ${look}: ${name}, lowest contrast to 1 ${place}: ${values} (floor ${FLOORS.figureContrast})`);
   };
   for (const [index, contrasts] of players.entries()) {
-    assert.deepEqual([...contrasts.keys()].sort(), Object.values(PLAYER_TEXTURES[index]).sort(), `look ${look}: every figure of player ${index + 1} is measured`);
+    // 一局里遇到哪些动物与状态由随机决定，每个 texture 在每种颜色上的对比度另外在 onInks 里量
+    assert.ok(contrasts.size > 0 && [...contrasts.keys()].every((texture) => texturesOfPlayer(index).includes(texture)), `look ${look}: figures of player ${index + 1} are measured`);
     printFigures(`player ${index + 1} against the ground`, contrasts, 'during a round');
   }
   for (const [index, contrasts] of marks.entries()) {
@@ -431,11 +474,14 @@ function report(look, { texts, players, marks, things, signs, overlaps }) {
   printFigures('the other figures against the ground', things, 'during a round');
   assert.deepEqual([...signs.keys()].sort(), signTextures.toSorted(), `look ${look}: every sign is measured`);
   printFigures('the signs against the ground', signs, 'on the four screens');
-  if (overlaps.length > 0) {
-    const values = overlaps.map(({ state, overlap }) => `${state} ${overlap.toFixed(2)}`).join(', ');
-    const largest = Math.max(...overlaps.map(({ overlap }) => overlap));
-    print(largest <= FLOORS.outlineOverlap, `look ${look}: overlap of the outlines of the two players: ${values} (limit ${FLOORS.outlineOverlap})`);
-  }
+  const values = overlaps.map(({ pair, overlap }) => `${pair} ${overlap.toFixed(2)}`).join(', ');
+  const largest = Math.max(...overlaps.map(({ overlap }) => overlap));
+  print(largest <= FLOORS.outlineOverlap, `look ${look}: overlap of the outlines, player 1 / player 2: ${values} (limit ${FLOORS.outlineOverlap})`);
+  const [lowest] = onInks.toSorted((first, second) => first.contrast - second.contrast);
+  print(
+    lowest.contrast >= FLOORS.figureContrast,
+    `look ${look}: ${onInks.length} pairs of a texture and an ink, the lowest contrast is ${lowest.contrast.toFixed(2)} to 1 (${lowest.texture} on ${lowest.ink}, floor ${FLOORS.figureContrast})`,
+  );
   return problems;
 }
 
