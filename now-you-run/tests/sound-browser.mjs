@@ -1,22 +1,29 @@
-// 量出每个声音的大小与高低，并用真实的按键改变音量。声音由 sound-render.js 在页面里计算，Vite 的开发服务器提供它与 src/。
-// 通过说明：撞碎、受伤、一局结束比音乐大，两个玩家的声音一个低、一个高而且一样大，全部声音同时响也不超过上限，
-// 音量的按键在每个画面上起作用。它证明不了声音好听，也证明不了在吵闹的房间里听得见，这两件事需要人来听。
+// 量出每个声音的大小、高低与长短，用真实的按键改变音量与 pounce。声音由 sound-render.js 在页面里计算，Vite 的开发服务器提供它与 src/。
+// 通过说明：音乐比每个声音小，pounce 比音乐大一些，抓到与一局结束明显更大，两个玩家的声音一个低、一个高而且一样大，
+// 全部声音同时响也不超过上限，同一个玩家相邻两次 pounce 的声音不同，音量的按键在每个画面上起作用。
+// 它证明不了声音好听，也证明不了在吵闹的房间里听得见，这两件事需要人来听。
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
 import { resources } from '../src/locales.js';
+import { ANIMALS } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
-import { FIELD_TEXTURES, LOUD_SOUNDS, PLAYER_SOUNDS } from './game.mjs';
+import { CHECKED_KEYS, startRound, stepToResult } from './play.mjs';
+import { FIELD_TEXTURES, LOUD_SOUNDS, MAIN_ACTION_SOUND, PLAYER_SOUNDS, readRound } from './game.mjs';
 import { openStepped, readTextPlace, watch } from './page.mjs';
-import { startRound, stepToResult } from './play.mjs';
 
 const LOUD_ABOVE_MUSIC_DECIBELS = 6;
+const MAIN_ACTION_ABOVE_MUSIC_DECIBELS = { lowest: 4, highest: 9 };
+const RARE_ABOVE_MAIN_ACTION_DECIBELS = 4;
 const LARGEST_PLAYER_DIFFERENCE_DECIBELS = 3;
 // 1.5 是一个纯五度
 const SMALLEST_PITCH_RATIO = 1.5;
+const LONGEST_MAIN_ACTION_SECONDS = 0.3;
 const HIGHEST_PEAK_DECIBELS = -1;
 const VOLUME_STEP_DECIBELS = 3;
 const NOTICE_SECONDS = 1.5;
+const REAL_PRESSES = 8;
+const NOISY_SOUNDS = [MAIN_ACTION_SOUND];
 // ITU-R BS.1770：一个声道里 0 dBFS、997 Hz 的正弦波是 −3.01 LKFS
 const REFERENCE_LOUDNESS = -3.01;
 
@@ -27,36 +34,80 @@ const measureSounds = (page, sounds, options) =>
   page.evaluate(async ([list, settings]) => (await import('/tests/sound-render.js')).measureSounds(list, settings), [sounds, options]);
 const measureTypical = (page, sounds) => page.evaluate(async (list) => (await import('/tests/sound-render.js')).measureTypical(list), sounds);
 
+// pounce 的声音随动物改变，其余的声音只有一种
+const animalsOf = (name) => (name === MAIN_ACTION_SOUND ? ANIMALS : [ANIMALS[0]]);
+const labelOf = (name, animal) => (name === MAIN_ACTION_SOUND ? `${name} ${animal}` : name);
+
 async function checkLevels(page) {
   const reference = await measureReference(page);
   assert.ok(Math.abs(reference.loudness - REFERENCE_LOUDNESS) < 0.05, `the reference tone reads ${reference.loudness} LKFS`);
 
   const names = await page.evaluate(async () => (await import('/tests/sound-render.js')).soundNames);
   const music = await measureSounds(page, [], { withMusic: true, renderedSeconds: 5 });
+  console.log(`ok   the music reads ${music.loudness.toFixed(1)} LKFS`);
+  // measured 的 key 是 labelOf，值按玩家编号排列
   const measured = new Map();
   for (const name of names) {
-    const players = [];
-    for (const player of [0, 1]) players.push(await measureTypical(page, [{ name, details: { player, combo: 1 } }]));
-    measured.set(name, players);
+    for (const animal of animalsOf(name)) {
+      const players = [];
+      for (const player of [0, 1]) {
+        const sounds = [{ name, details: { player, animal } }];
+        // 带噪声或变化的声音取九次计算中间的那一次，其余的声音每次都相同
+        players.push(await (NOISY_SOUNDS.includes(name) ? measureTypical(page, sounds) : measureSounds(page, sounds)));
+      }
+      measured.set(labelOf(name, animal), players);
+      console.log(`     ${labelOf(name, animal)}: player 1 ${show(players[0])}, ${(players[0].lengthSeconds * 1000).toFixed(0)} ms; player 2 ${show(players[1])}, ${(players[1].lengthSeconds * 1000).toFixed(0)} ms`);
+    }
   }
+  const loudnessesOf = (label) => measured.get(label).map(({ loudness }) => loudness);
 
-  for (const [name, players] of measured) {
-    const difference = Math.min(...players.map(({ loudness }) => loudness)) - music.loudness;
-    const smallest = LOUD_SOUNDS.includes(name) ? LOUD_ABOVE_MUSIC_DECIBELS : 0;
-    assert.ok(difference >= smallest, `"${name}" is ${difference.toFixed(1)} dB above the music, at least ${smallest} is wanted`);
+  for (const name of names) {
+    for (const animal of animalsOf(name)) {
+      const label = labelOf(name, animal);
+      const difference = Math.min(...loudnessesOf(label)) - music.loudness;
+      const smallest = LOUD_SOUNDS.includes(name) ? LOUD_ABOVE_MUSIC_DECIBELS : 0;
+      assert.ok(difference >= smallest, `"${label}" is ${difference.toFixed(1)} dB above the music, at least ${smallest} is wanted`);
+    }
   }
-  const loudList = LOUD_SOUNDS.map((name) => `${name} ${show(measured.get(name)[0])}`).join('; ');
-  console.log(`ok   ${names.length} sounds are at least as loud as the music (${show(music)}), and ${LOUD_SOUNDS.length} by ${LOUD_ABOVE_MUSIC_DECIBELS} dB or more: ${loudList}`);
+  console.log(`ok   every sound is at least as loud as the music, and ${LOUD_SOUNDS.join(' and ')} by ${LOUD_ABOVE_MUSIC_DECIBELS} dB or more`);
+
+  const mainLabels = ANIMALS.map((animal) => labelOf(MAIN_ACTION_SOUND, animal));
+  const { lowest, highest } = MAIN_ACTION_ABOVE_MUSIC_DECIBELS;
+  for (const label of mainLabels) {
+    for (const [player, sound] of measured.get(label).entries()) {
+      const above = sound.loudness - music.loudness;
+      assert.ok(above >= lowest && above <= highest, `"${label}" of player ${player + 1} is ${above.toFixed(1)} dB above the music, ${lowest} to ${highest} is wanted`);
+      assert.ok(sound.lengthSeconds <= LONGEST_MAIN_ACTION_SECONDS, `"${label}" of player ${player + 1} lasts ${sound.lengthSeconds} s`);
+    }
+  }
+  const loudestMainAction = Math.max(...mainLabels.flatMap(loudnessesOf));
+  for (const name of LOUD_SOUNDS) {
+    const above = Math.min(...loudnessesOf(name)) - loudestMainAction;
+    assert.ok(above >= RARE_ABOVE_MAIN_ACTION_DECIBELS, `"${name}" is ${above.toFixed(1)} dB above the ${MAIN_ACTION_SOUND}`);
+  }
+  assert.ok(Math.min(...loudnessesOf('turn')) >= loudestMainAction, `"turn" is at least as loud as the ${MAIN_ACTION_SOUND}`);
+  console.log(`ok   ${MAIN_ACTION_SOUND} is ${lowest} to ${highest} dB above the music and lasts ${LONGEST_MAIN_ACTION_SECONDS} s or less, turn is as loud, and ${LOUD_SOUNDS.join(' and ')} are ${RARE_ABOVE_MAIN_ACTION_DECIBELS} dB or more above it`);
 
   for (const name of PLAYER_SOUNDS) {
-    const [first, second] = measured.get(name);
-    const difference = Math.abs(first.loudness - second.loudness);
-    assert.ok(difference <= LARGEST_PLAYER_DIFFERENCE_DECIBELS, `"${name}" of the two players differs by ${difference.toFixed(1)} dB`);
-    assert.ok(second.hertz >= first.hertz * SMALLEST_PITCH_RATIO, `"${name}" of player 2 (${show(second)}) lies above that of player 1 (${show(first)})`);
-    console.log(`ok   "${name}": player 1 ${show(first)}; player 2 ${show(second)}`);
+    for (const animal of animalsOf(name)) {
+      const label = labelOf(name, animal);
+      const [first, second] = measured.get(label);
+      const difference = Math.abs(first.loudness - second.loudness);
+      assert.ok(difference <= LARGEST_PLAYER_DIFFERENCE_DECIBELS, `"${label}" of the two players differs by ${difference.toFixed(1)} dB`);
+      assert.ok(second.hertz >= first.hertz * SMALLEST_PITCH_RATIO, `"${label}" of player 2 (${show(second)}) lies above that of player 1 (${show(first)})`);
+    }
+  }
+  console.log(`ok   player 2 sounds ${SMALLEST_PITCH_RATIO} times as high as player 1 or higher, at most ${LARGEST_PLAYER_DIFFERENCE_DECIBELS} dB apart`);
+
+  // 两个玩家在 3 秒里每 0.12 秒各按一次
+  for (const animal of ANIMALS) {
+    const presses = Array.from({ length: 25 }, (value, index) => [0, 1].map((player) => ({ name: MAIN_ACTION_SOUND, details: { player, animal }, seconds: index * 0.12 }))).flat();
+    const { peakDecibels } = await measureSounds(page, presses, { withMusic: true, renderedSeconds: 3.5 });
+    assert.ok(peakDecibels <= HIGHEST_PEAK_DECIBELS, `${animal}, both players every 0.12 s: the peak is ${peakDecibels} dBFS`);
+    console.log(`ok   ${animal}, both players every 0.12 s for 3 s, with the music: peak ${peakDecibels.toFixed(1)} dBFS`);
   }
 
-  const everything = names.flatMap((name) => [0, 1].map((player) => ({ name, details: { player, combo: 8 } })));
+  const everything = names.flatMap((name) => animalsOf(name).flatMap((animal) => [0, 1].map((player) => ({ name, details: { player, animal } }))));
   const threeTimes = [0, 0.1, 0.2].flatMap((seconds) => everything.map((sound) => ({ ...sound, seconds })));
   for (const [label, sounds] of [
     ['every sound of both players at once', everything],
@@ -66,6 +117,42 @@ async function checkLevels(page) {
     assert.ok(peakDecibels <= HIGHEST_PEAK_DECIBELS, `${label}: the peak is ${peakDecibels} dBFS`);
     console.log(`ok   ${label}, with the music, at the highest volume: peak ${peakDecibels.toFixed(1)} dBFS`);
   }
+}
+
+// 两个玩家用真实的按键各 pounce REAL_PRESSES 次；游戏里的声音在真实的 AudioContext 里播放
+async function checkRealPresses(page, stepper) {
+  const { step, stepUntil } = stepper;
+  await startRound(page, stepper);
+  const readPlans = () => page.evaluate(async () => {
+    const { lastPouncePlan } = await import('/src/sounds.js');
+    return [0, 1].map((player) => lastPouncePlan(player));
+  });
+  const plans = [[], []];
+  for (let press = 0; press < REAL_PRESSES; press += 1) {
+    // 有人被抓到时冷却的时间静止，所以这里多等几秒
+    await stepUntil('every player can act', 6, () => window.describeRound().players.every(({ canAct }) => canAct));
+    for (const keys of CHECKED_KEYS) await page.keyboard.press(keys.act);
+    await step(2);
+    for (const [player, plan] of (await readPlans()).entries()) plans[player].push(plan);
+  }
+  assert.deepEqual((await readRound(page)).players.map(({ actCount }) => actCount), [REAL_PRESSES, REAL_PRESSES]);
+  for (const [player, list] of plans.entries()) {
+    list.slice(1).forEach((plan, index) => {
+      assert.notEqual(plan.variation, list[index].variation, `player ${player + 1}, presses ${index + 1} and ${index + 2}: the same variation`);
+      assert.notDeepEqual(plan, list[index]);
+    });
+    console.log(`ok   player ${player + 1}, ${REAL_PRESSES} real presses: ${list.map(({ variation }) => variation).join(' ')}`);
+  }
+
+  // 每个声音在同一时刻对两个玩家播放两次，Tone.immediate() 作为开始时间。任何错误由 watch 报告
+  const names = await page.evaluate(async () => Object.keys((await import('/src/sounds.js')).SOUNDS));
+  const calls = names.flatMap((name) => animalsOf(name).flatMap((animal) => [0, 1].map((player) => ({ name, details: { player, animal } }))));
+  await page.evaluate(async (list) => {
+    const { playSound } = await import('/src/sounds.js');
+    for (const { name, details } of [...list, ...list]) playSound(name, details);
+  }, calls);
+  await page.waitForTimeout(1500);
+  console.log('ok   every sound plays twice at the same moment in the running AudioContext without an error');
 }
 
 const volumeWords = (level) => resources.en.translation.volume.replace('{{level}}', level).replace('{{highest}}', 10);
@@ -79,7 +166,7 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
     const notice = await readTextPlace(page, sceneKey, volumeWords(level));
     assert.deepEqual(notice, { isInside: true, covers: [], hides: [] }, `${sceneKey} screen: ${code} shows "${volumeWords(level)}" beside every other text and under every figure`);
   };
-  const loudnessNow = async () => (await measureSounds(page, [{ name: 'choose', details: {} }])).loudness;
+  const loudnessNow = async () => (await measureSounds(page, [{ name: 'volume', details: {} }])).loudness;
 
   await page.keyboard.press('Control+Minus');
   await step(2);
@@ -141,10 +228,20 @@ const server = await createServer({ server: { host: '127.0.0.1', port: 8210 }, l
 await server.listen();
 const browser = await chromium.launch();
 try {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-  await watch(page, 'sound');
-  const stepper = await openStepped(page, `${server.resolvedUrls.local[0]}?lang=en&seed=1`);
-  await checkVolumeKeys(page, stepper, () => checkLevels(page));
+  const open = async (name) => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await watch(page, name);
+    // PolySynth 放弃一个音的时候只发出 warning
+    page.on('console', (message) => {
+      if (message.text().includes('polyphony')) throw new Error(`${name}: ${message.text()}`);
+    });
+    return { page, stepper: await openStepped(page, `${server.resolvedUrls.local[0]}?lang=en&seed=1`) };
+  };
+  const real = await open('real presses');
+  await checkRealPresses(real.page, real.stepper);
+  await real.page.close();
+  const levels = await open('sound');
+  await checkVolumeKeys(levels.page, levels.stepper, () => checkLevels(levels.page));
   console.log('\nsound checks passed: no page errors, console errors or failed requests along the way');
 } finally {
   await browser.close();
