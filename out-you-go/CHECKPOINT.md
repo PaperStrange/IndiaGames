@@ -19,8 +19,8 @@ Practice 6, written by an agent, the lead, at 00:54 UTC on 29 December, hour 0:5
    - A message to the lead at 01:40 UTC, `trig_012vxUQq2WY5zDz9mBYsNPAf`.
    - `gameplay-engineer` `a928a9de30cb39df6`: checkout `.scratch/engineer`, the first playable with plain shapes, clock limit until 02:10 UTC, hour 2:10. It also pushes unfinished steps to `checkpoint/out-you-go-greybox-2026-12-29`.
    - `game-designer`, new, `a1238faa97b4914ee`: checkout `.scratch/designer`, `DESIGN.md` with the three longer checks first, clock limit until 01:35 UTC, hour 1:35.
-   - `art-director` `a7ab108ecb3cec539`: checkout `.scratch/looks`, three look stances in `docs/ggj-2027/practice-6-2026-12-29/looks/`, clock limit until 01:40 UTC, hour 1:40.
-   - `producer` `a5f711e9ffa1e0aa8`: checkout `.scratch/producer`, the head of `WAVES.md`, clock limit until 01:10 UTC, hour 1:10.
+   - `art-director` `a7ab108ecb3cec539` has reported at hour 0:59 and may be resumed. The three looks stand in `docs/ggj-2027/practice-6-2026-12-29/looks/`, commit `3c52b9e`: 1 Torn Sampler, 2 Light Gets Out, 3 Redrawn Plan, in the art director's order. They go to the owner's side after a yes at gate 4.
+   - `producer` `a5f711e9ffa1e0aa8` has reported at hour 0:54 and may be resumed. `WAVES.md` holds the head, the clock and the plan up to the freeze; its forecast is 93 briefs under 70% of `seven_day`, and the plan counts 73 up to the demos.
    - May be resumed: the designer of the pitches `abb7ae3fa36a39e6b`, the game masters of the checks `a5950a75b05c35ccd` (1), `a0abb1306043df776` (2), `a03d115f1f4b563fe` (3).
    - Usage at 00:47 UTC: `five_hour` 28%, reset at 04:40 UTC, hour 4:40; `seven_day` 31%; `usageScopes` 23%. Context 282,325 of a threshold of 367,000. `after_boundary` has no value: no summary so far.
 7. No answer is awaited. The owner's side names no weekly stop. The project lead's value for this run is 70% on a weekly figure.
