@@ -17,6 +17,8 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 | Branch and scaffold, with the names and the full check | 1:00 to 2:00 | 00:47 UTC, 0:47 | 00:52 UTC, 0:52 | 5 |
 | First playable, with the design record and three looks | 1:00 to 6:00 | 00:53 UTC, 0:53 | 01:58 UTC, 1:58 | 65 |
 | Gate 4: "Played. Worth it: yes", from an agent's round | 6:00 at the latest | 01:58 UTC, 1:58 | 02:16 UTC, 2:16 | 18 |
+| The look (Torn Sampler), the strength (look), the theme (picture), with the look direction | 8:00 at the latest | 02:18 UTC, 2:18 | 02:29 UTC, 2:29 | 11 |
+| First cold play and first review | 8:00 at the latest | 02:18 UTC, 2:18 | 02:32 UTC, 2:32 | 14 |
 
 ## Summaries
 

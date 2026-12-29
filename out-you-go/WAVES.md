@@ -35,6 +35,10 @@ Written at hour 0:52 (00:52 UTC on 29 December) from the readings of this run.
 | 00:32 UTC, 29 December | 0:32 | 0 to 1, pitch step: checks ended, the repair starts | no: no pick | 1 to 6 not tested | 22% | 29% | 22% |
 | 00:47 UTC, 29 December | 0:47 | 0 to 1: the pick, "Pick 1, next 2" | yes: three checked pitches and the pick | 1 to 6 not tested | 28% | 31% | 23% |
 | 00:52 UTC, 29 December | 0:52 | 1 to 2: the scaffold ended at hour 0:52; `gameplay-engineer` builds the grey-box, `game-designer` runs the three longer checks and writes `DESIGN.md`, `art-director` prepares three look stances | no: the owner's side has not performed the verb | 1 to 6 not tested | not read | not read | not read |
+| 01:54 UTC, 29 December | 1:54 | 2 to 6: first playable, `20e8cdc8`; the full check passed at hour 1:58 in 3 minutes 14 seconds | yes at hour 1:58, without the round of the owner's side | 1 to 6 not tested | 52% | 38% | 27% |
+| 02:16 UTC, 29 December | 2:16 | gate 4: "Played. Worth it: yes", from the report of an agent that played | yes | 1, 2, 3, 5, 6 not tested; 4 not tested by a person | 56% | 39% | 28% |
+| 02:24 UTC, 29 December | 2:24 | 6 to 8: look 1, Torn Sampler, and the one strength, look; at hour 2:28 the theme is carried by the picture | yes: the look direction and the strength stand in `DESIGN.md` | the same | not read | not read | not read |
+| 02:29 UTC, 29 December | 2:29 | 6 to 8 ended; first cold play and first review reported; card of wave 1 and the rule for two red faces in work | yes | the same | 60% | 40% | 29% |
 
 Resets (the time of each, from the reading or from the owner):
 
@@ -75,7 +79,32 @@ After the freeze:
 
 ## Wave 1
 
-No card yet: wave 1 is written after gate 4.
+Goal (what the player can do after this wave): a stranger understands why a throw won or lost, and the game wears the look Torn Sampler.
+
+No person answered in this run; the answers behind the card come from a session in the owner's place. A row starts when the row under "Waits for" is committed and `five_hour` reads below 75%; otherwise it waits for the reset at hour 4:40. Each agent takes its own checkout and pushes each commit to `checkpoint/practice-run-out-you-go-2026-12-29`. Every row ends with `npm run check:quick` inside `out-you-go/`. Row 2 runs beside row 1 on files of its own, with texture names that the look direction already fixes.
+
+| Row | Agent | Writes | Step | Waits for | Exit test | Tier | Clock limit, minutes | Hours, planned |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `gameplay-engineer` | `src/rules.js`, `src/tuning.js`, `src/events.js`, `src/feel.js`, `src/lessons.js`, `src/bots.js`, `src/controls.js`, `src/person.js`, `src/scenes/`, `src/art.js`, `src/sounds.js`, `src/locales.js` (new keys), `src/looks/plain.js`, `slant.js`, `house-lights.js`, `tests/` | The repairs of `review-1.md` 1, 2, 5, 6 (`isDone`), 7 to 11, 15 (only the "New holes" number), 16; D-3 and D-5 of `cold-play-1.md`; the list "For the engineer, wave 1" in `DESIGN.md`; a place for the goal on the title (D-6). Every new event, sound, texture and text key of the look direction at once, each with a plain stand-in that shows rows 1, 2, 4, 6 and 9 of "When a press gives nothing". A part that every look needs goes into `torn-sampler.js` as well, after row 2 is committed | the commit of `game-designer` (due at hour 2:55) | `npm run check:quick`, `node tests/browser.mjs`, `node tests/sound-browser.mjs`, `npm run check:layout`, after each change of `src/art.js` or `src/looks/` `npm run check:look -- --short plain`, at the end `npm run check:look -- plain` pass, and in a round the loser of a clash reads why he lost: "longer" comes before "warm", and each of the five rows shows its own sign | judge | 45 | 2:57 to 3:42 |
+| 2 | `game-artist` A | `src/looks/torn-sampler.js`, `src/looks/index.js`, `tests/torn-sampler.test.mjs` | The look file with the six inks, roles, text roles and `fontFamily`, and the letter tables of every figure, face, rug, fire and hole of steps 1 to 4, not yet in use | the same commit | `npm run check:quick`, `npm run check:layout`, after each change `npm run check:look -- --short torn-sampler`, at the end `npm run check:look -- torn-sampler` pass; the unit test finds an ink for every letter, no table over 16 stitches and every palette pair at its limit | build | 30 | 2:57 to 3:27 |
+| 3 | `writer-localizer` | `src/locales.js`, `PLAYER_NAMES` in `tests/browser.mjs` | en, ja and zh-Hans in one step: `review-1.md` 3, 4, 6 (text), 13, 14, 17; D-2, D-6, D-7; the designer's words for two red faces and for the loser, the labels of the result, the names Green and Blue. ja and zh-Hans stay drafts | 1 | After each change `npm run check:quick` and `npm run check:layout`, and `node tests/browser.mjs` pass, and a player reads on the title what wins and on the loser's side why the throw was lost | build | 25 | 3:43 to 4:08; from 4:42 when `five_hour` reads 75% or above |
+| 4 | `game-artist` B (resumes A) | `src/looks/`, `src/look.js`, `src/art.js`, `src/scenes/play-scene.js`, `tests/game.mjs`, `tests/look-browser.mjs`, `tests/look-frame-time.mjs`, `tests/torn-sampler.test.mjs` | Look steps 1 (the rest, with `GAME_LOOK_ID`) and 2: cloth, walls, rug, fire, snow with its blue edge | 1, 2, the reset | `npm run check:quick`, `npm run check:layout`, after each change `npm run check:look -- --short torn-sampler`, at the end the whole look check and `node tests/look-frame-time.mjs` pass, and the player sees the rug of the one who is alone inside and a bare floor otherwise | build | 35 | 4:42 to 5:17 |
+| 5 | `audio-designer` | `src/sounds.js` | The sounds of every new name, the kicking legs, the running clock, the quiet while somebody is in the snow | 1, the reset | `npm run check:quick` and `node tests/sound-browser.mjs` pass, and each event of row 1 has its own sound; a person has to listen for clash against throw and for the legs under the music (stays open) | build | 30 | 4:42 to 5:12, beside row 4 |
+| 6 | `game-artist` C | `src/looks/torn-sampler.js`, `src/art.js`, `src/person.js`, `src/scenes/play-scene.js`, `tests/` without `browser.mjs` | Look steps 3 and 4: faces and poses, torn wall and long thread | 4 | The commands of row 4 without the frame time, and a test reads five face textures for heat 0, 0.5, 1, 1.6 and a lost breath; after a throw one hole and one thread exist and the thread goes when the player is inside | build | 45 | 5:20 to 6:05 |
+| 7 | `game-artist` D | `src/art.js`, `src/looks/torn-sampler.js`, `src/scenes/`, `tests/` without `browser.mjs` | Look step 5: labels, title, pause, result; the half-size room goes first when the time ends | 6 | `npm run check:quick`, `npm run check:layout` and the look checks of row 4 pass, and no text overlaps or is under 28 px in three languages | build | 30 | 6:08 to 6:38 |
+| 8 | `game-artist` E | `src/events.js`, `src/feel.js`, `src/art.js`, `src/looks/torn-sampler.js`, `src/scenes/play-scene.js`, `tests/events.test.mjs` | Look step 6: `ring`, `star`, `puff`, closing ring and flat figure in stitches, in place of the stand-ins | 7, 5 | The commands of row 7 and `node tests/sound-browser.mjs` pass, and each of rows 1, 2, 4, 6 and 9 shows its stitched sign | build | 25 | 6:40 to 7:05 |
+
+The full check, the copy without a network and the message to the owner's side follow from hour 7:05 to 8:00. A row that is not committed by hour 7:15 goes to wave 2; the signs of rows 1, 2, 4, 6 and 9 already play from row 1 on.
+
+Reading at each launch, as a forecast from 60% at hour 2:29 and 7 points for one brief: hour 2:57, rows 1 and 2, 63%; hour 3:43, row 3, 74 to 77%; hour 4:42, rows 4 and 5, about 5%; hour 5:20, row 6, about 25%; hour 6:08, row 7, about 35%; hour 6:40, row 8, about 42%; end of the wave about 50%. `seven_day` at hour 7:15: 46 to 58%, from 40% at hour 2:29, under 70%.
+
+Wave 2 (from the owner's return at hour 16:00 to hour 19:00):
+
+- Hours 16:00 to 17:00: rows of wave 1 that stayed open, then look step 8, the theme in the room (`game-artist`), and step 7 without the footprints.
+- Hours 17:00 to 18:00: `/playtest` with a cold play and three readers of the theme.
+- Hours 18:00 to 19:00: repairs of what the cold play found, by the owner of each file.
+
+Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner):
 
 ## Night list
 
@@ -91,4 +120,5 @@ Morning record:
 
 | Hour | Item | List in `DESIGN.md` (Should or Could) | Reason | The owner's decision |
 |---|---|---|---|---|
-| | | | | |
+| 2:50 (02:50 UTC, 29 December) | All Could items: the hole that keeps its pose, the loose plank, footprints (also in look step 7), the coat of snow, the second place | Could | `seven_day` reads 40% and the run stops at 70%; wave 1 is expected to take it to 46 to 58% | |
+| 2:50 (02:50 UTC, 29 December) | The night lists of the first rest: one list of at most five items, repairs before all other kinds | plan of the rows | 12 briefs planned there would use a large part of the room up to 70% that the freeze and the two packages need | |
