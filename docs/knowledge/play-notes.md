@@ -47,10 +47,10 @@ T1, T4 and T5 are scored on the set of look options of 22 December 2026, in the 
 
 ### The three inputs
 
-| Input | State on 22 December 2026 |
+| Input | State on 29 December 2026 |
 |---|---|
 | Point | Open: five works whose look the owner loves and three whose look the owner dislikes, each named by the owner. The owner's answers to options that the game-jam chat wrote are on record in "Looks the owner named". |
-| Play | Open: no play note is on record. |
+| Play | Begun: one play log is on record since 29 December 2026 ("Play logs" below). The three sentences per game of the play list are open. |
 | Tricks | Given: one trick each for sandbox, RTS and JRPG, on record in "Rule tricks by genre". |
 
 ## Tests of the role
@@ -112,6 +112,14 @@ The column "Week's outside choice" holds "Yes" for the one thing of the week tha
 
 | Date | Game and build | Week's outside choice | Hands in the opening ten seconds | Told to a friend | Another round? | What it did that the favourites do not do |
 |---|---|---|---|---|---|---|
+
+### Play logs
+
+A play log is the owner's account of a session with other people, in the owner's words. Evidence class of every row: Human session, told by the owner. The column "What the log leaves open" names what the words do not say, and nobody of the team fills it in.
+
+| Date | Game | Where and with whom | The owner's words | What the log leaves open | Cards |
+|---|---|---|---|---|---|
+| Evening of 28 December 2026, told on 29 December 2026 | A game for two from the play shelf, not yet named | A trial play with friends at the owner's table. One session, not recorded, and not watched by the team | "the game playing for last night came out with good news and several concerns: my friend told me it was so attractive in multiplayer's mod due to the competition and easy recognition on game ruler and it was prefectlyserved as mini casual game for killing time with friends. However, due to the lack of content and simple winning strategies, people may get bored after playing maybe 6 or 7 (It was also strange there was not a count board, which was common on party game)" | The name of the game, the number of players and of rounds. "6 or 7" reads as rounds (the lead's reading). "may get bored" is an expectation: the log does not say that somebody was bored, and it does not say whether the concerns are the friend's words or the owner's own | |
 
 ## Rule tricks by genre
 
