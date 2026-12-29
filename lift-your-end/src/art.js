@@ -1,5 +1,6 @@
 import { t } from './i18n.js';
 import { chooseLook, FIGURE_POSES } from './look.js';
+import { graphicsPainter, layOutCarrying, paintParts } from './sign-figures.js';
 import { TUNING } from './tuning.js';
 
 // 画面的全部颜色、文字与图形。颜色、文字的样子、人的图形与背景来自一个 look（见 src/look.js），其余图形在这里绘制。
@@ -20,7 +21,9 @@ export const PAGE_COLORS = { ground: look.inks[look.roles.ground], words: look.i
 export const PLAYER_FIGURE = look.figure;
 
 const PLAYER_TEXTURE_NAMES = ['player-one', 'player-two'];
-// 玩家 index 的一个姿势的 texture，pose 是 look.js 的 FIGURE_POSES 里的一项
+// 除了 FIGURE_POSES，每个玩家还有这些图形：pull 是被同伴拖着的人，tow 是往前拖的人，mark 是文字前面的小人
+const ART_POSES = ['pull', 'tow', 'mark'];
+// 玩家 index 的一个姿势的 texture，pose 是 look.js 的 FIGURE_POSES 或者 ART_POSES 里的一项
 export const poseTexture = (index, pose) => `${PLAYER_TEXTURE_NAMES[index]}-${pose}`;
 
 export const vehicleTexture = (kind) => `vehicle-${kind}`;
@@ -30,8 +33,8 @@ export const signalTexture = (kind) => `signal-${kind}`;
 // 在 844×390 的横屏手机上 canvas 缩放到 0.54 倍：smallestText 显示为 15 CSS 像素，touchTarget 显示为 47 CSS 像素。
 export const SIZES = { smallestText: 28, eventText: 40, touchTarget: 88, playerMark: 56 };
 
-// 玻璃：两端离脚底的高度（放低与举到最高），以及玻璃自己的宽度。举到最高时玻璃在头顶的上面
-export const PANE_LOOK = { lowHeight: 62, highHeight: 186, width: 40 };
+// 玻璃从上到下的宽度。它的两端在两个人的手里，见 paneEnd
+const PANE_LOOK = { width: 52 };
 
 const FONT_FAMILY = "system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif";
 const BUTTON_PADDING = { x: 28, y: 18 };
@@ -77,59 +80,115 @@ export function showChoice(button, chosen) {
 
 // 玩家的标记：说明一行文字属于哪个玩家，高度是 SIZES.playerMark
 export function addPlayerMark(scene, x, y, index) {
-  const mark = scene.add.image(x, y, poseTexture(index, 'stand'));
+  const mark = scene.add.image(x, y, poseTexture(index, 'mark'));
   return mark.setScale(SIZES.playerMark / mark.height);
 }
 
 // 画出一个画面的背景，sceneKey 是 'title'、'play'、'pause' 或 'over'。在这个 scene 的其他对象之前调用。
 // play 的返回值是每一步调用的函数，说明见 src/look.js 的 grounds
-export function addGround(scene, sceneKey) {
-  return look.grounds[sceneKey](scene, INK_NUMBERS);
+// over 的 situation 是结算画面收到的 result
+export function addGround(scene, sceneKey, situation) {
+  return look.grounds[sceneKey](scene, INK_NUMBERS, situation);
 }
 
-// 一端的玻璃中线所在的位置。height 是 rules.js 里 worker.height，从 0 到 1
-export function paneEnd({ x, y, height }) {
-  return { x, y: y - PANE_LOOK.lowHeight - (PANE_LOOK.highHeight - PANE_LOOK.lowHeight) * height };
+// 同伴在哪个方向，说明见 src/sign-figures.js 的 turn
+function turnOf(workers, player) {
+  const [worker, partner] = [workers[player], workers[1 - player]];
+  return (partner.x - worker.x) / Math.hypot(partner.x - worker.x, partner.y - worker.y);
 }
 
-// 画出玻璃。ends 是两端中线的位置，feet 是两端脚下的位置，stripeCount 是从下面开过的车留下的亮条的数量，最多两条
-const STRIPE_PLACES = [0.36, 0.64];
-export function drawPane(graphics, ends, feet, stripeCount) {
-  const [first, second] = ends;
+// 玩家 player 的手所在的位置，玻璃这一端的中线从那里开始。
+// 参数的顺序与 Array.map 相同：workers.map(paneEnd) 给出两端。worker.height 从 0 到 1
+export function paneEnd({ x, y, height }, player, workers) {
+  const { hands } = layOutCarrying(player, height, turnOf(workers, player));
+  return { x: x + hands.x, y: y + hands.y };
+}
+
+// 沿着玻璃与离开玻璃中线的坐标：share 从 0 到 1，side 的单位是 world 像素
+function paneCoordinates([first, second]) {
   const length = Math.hypot(second.x - first.x, second.y - first.y);
   const along = { x: (second.x - first.x) / length, y: (second.y - first.y) / length };
-  // share 是沿着玻璃的位置，从 0 到 1；side 是离开中线的距离
-  const at = (share, side) => ({ x: first.x + along.x * length * share - along.y * side, y: first.y + along.y * length * share + along.x * side });
+  return (share, side) => ({ x: first.x + along.x * length * share - along.y * side, y: first.y + along.y * length * share + along.x * side });
+}
+
+// 画出玻璃：透明的面、细的白色边框、斜着的浅色反光。ends 是两端中线的位置，feet 是两端脚下的位置，
+// stripeCount 是从下面开过的车留下的亮条的数量，最多两条。
+// 反光随着两端高度的差向低的一端移动，玻璃一歪就看得出来。glares 的 share 是反光在玻璃的下边缘的位置，width 是它的宽度，单位相同
+const GLARES = [{ share: 0.2, width: 0.12 }, { share: 0.36, width: 0.035 }];
+const GLARE_SLANT = 0.09;
+const GLARE_TRAVEL = 0.16;
+const STRIPE_PLACES = [0.66, 0.78];
+export function drawPane(graphics, ends, feet, stripeCount) {
+  const at = paneCoordinates(ends);
   const half = PANE_LOOK.width / 2;
   const corners = [at(0, -half), at(1, -half), at(1, half), at(0, half)];
+  const [firstHeight, secondHeight] = ends.map((end, player) => feet[player].y - end.y);
+  const shift = (GLARE_TRAVEL * (firstHeight - secondHeight)) / PANE_LOOK.width / 2;
   graphics.clear();
   // 地上的影子：车碰到的是这条线
-  graphics.lineStyle(6, PALETTE.glass, 0.35).lineBetween(feet[0].x, feet[0].y, feet[1].x, feet[1].y);
-  graphics.fillStyle(PALETTE.glass, 0.4).fillPoints(corners, true);
-  graphics.lineStyle(10, PALETTE.edge).strokePoints(corners, true, true);
-  graphics.lineStyle(5, PALETTE.glass).strokePoints(corners, true, true);
-  // 两道斜着的反光
-  for (const share of [0.12, 0.17]) {
-    const [low, high] = [at(share, half * 0.6), at(share + 0.06, -half * 0.6)];
-    graphics.lineStyle(4, PALETTE.glass).lineBetween(low.x, low.y, high.x, high.y);
+  graphics.lineStyle(5, PALETTE.glass, 0.4).lineBetween(feet[0].x, feet[0].y, feet[1].x, feet[1].y);
+  graphics.fillStyle(PALETTE.glass, 0.2).fillPoints(corners, true);
+  for (const { share, width } of GLARES) {
+    const from = share + shift;
+    const glare = [at(from, half), at(from + width, half), at(from + width + GLARE_SLANT, -half), at(from + GLARE_SLANT, -half)];
+    graphics.fillStyle(PALETTE.glass, 0.6).fillPoints(glare, true);
   }
   for (const share of STRIPE_PLACES.slice(0, stripeCount)) {
-    graphics.fillStyle(PALETTE.glass).fillPoints([at(share - 0.04, -half), at(share + 0.04, -half), at(share + 0.04, half), at(share - 0.04, half)], true);
+    graphics.fillStyle(PALETTE.glass).fillPoints([at(share - 0.025, -half), at(share + 0.025, -half), at(share + 0.025, half), at(share - 0.025, half)], true);
+  }
+  graphics.lineStyle(9, PALETTE.edge).strokePoints(corners, true, true);
+  graphics.lineStyle(4, PALETTE.glass).strokePoints(corners, true, true);
+}
+
+// 碎了的玻璃躺在地上：三角形的碎片沿着两端 ends 之间的线排列，离 place（打碎它的地方）越近，散得越开。
+// 碎片的大小与角度由编号算出，每一次都相同
+const SHARD_COUNT = 11;
+export function drawShards(graphics, ends, place) {
+  const at = paneCoordinates(ends);
+  graphics.clear();
+  for (let index = 0; index < SHARD_COUNT; index += 1) {
+    const share = (index + 0.5) / SHARD_COUNT;
+    const { x, y } = at(share, 0);
+    const nearness = Math.max(0, 1 - Math.hypot(x - place.x, y - place.y) / 180);
+    const centre = at(share, (index % 2 === 0 ? 1 : -1) * (8 + nearness * 34));
+    const turn = index * 2.4;
+    const radius = 13 + ((index * 7) % 5) * 3;
+    const corners = [0, 1.9, 3.7].map((angle) => ({ x: centre.x + Math.cos(turn + angle) * radius, y: centre.y + Math.sin(turn + angle) * radius * 0.7 }));
+    graphics.lineStyle(8, PALETTE.edge).strokePoints(corners, true, true);
+    graphics.fillStyle(PALETTE.glass, 0.35).fillPoints(corners, true);
+    graphics.lineStyle(3, PALETTE.glass).strokePoints(corners, true, true);
   }
 }
 
-// 每个人脚下的手臂力气：一条横杠，力气越少越短；用完之后是红色。力气满着的时候不画
-const ARMS_BAR = { width: 60, height: 10, belowFeet: 8 };
-export function drawArms(graphics, workers, armSeconds) {
+// 两个人的手臂，从肩膀到玻璃，以及每个人脚下的手臂力气：一条横杠，力气越少越短；用完之后整条是红色。力气满着的时候不画。
+// 力气快要用完与用完之后，头的两边有汗水。workers 是空的数组时，什么也不画。
+// bodyPoses[player] 是这个人的身体的姿势，POSES 里的一项
+const ARMS_BAR = { width: 60, height: 8, belowFeet: 6, frame: 3 };
+const SWEAT_SECONDS = 1.4;
+const SWEAT_PLACES = [{ x: -30, y: -146 }, { x: -38, y: -124 }, { x: 32, y: -134 }];
+export function drawArms(graphics, workers, armSeconds, bodyPoses = ['stand', 'stand']) {
   graphics.clear();
-  for (const { x, y, armSecondsLeft, tiredSecondsLeft } of workers) {
-    if (armSecondsLeft === armSeconds) continue;
-    const left = x - ARMS_BAR.width / 2;
-    const top = y + ARMS_BAR.belowFeet;
-    graphics.fillStyle(PALETTE.edge).fillRect(left - 3, top - 3, ARMS_BAR.width + 6, ARMS_BAR.height + 6);
-    if (tiredSecondsLeft > 0) graphics.fillStyle(PALETTE.danger).fillRect(left, top, ARMS_BAR.width, ARMS_BAR.height);
-    else graphics.fillStyle(PALETTE.control).fillRect(left, top, (ARMS_BAR.width * armSecondsLeft) / armSeconds, ARMS_BAR.height);
-  }
+  const painter = graphicsPainter(graphics, INK_NUMBERS);
+  workers.forEach(({ x, y, height, armSecondsLeft, tiredSecondsLeft }, player) => {
+    const turn = turnOf(workers, player);
+    paintParts(painter, player, layOutCarrying(player, height, turn, bodyPoses[player]).arms, x, y);
+    if (armSecondsLeft === armSeconds) return;
+    const { width, height: barHeight, belowFeet, frame } = ARMS_BAR;
+    const [left, top] = [x - width / 2, y + belowFeet];
+    graphics.fillStyle(PALETTE.control).fillRect(left - frame, top - frame, width + frame * 2, barHeight + frame * 2);
+    graphics.fillStyle(PALETTE.edge).fillRect(left, top, width, barHeight);
+    if (tiredSecondsLeft > 0) graphics.fillStyle(PALETTE.danger).fillRect(left, top, width, barHeight);
+    else graphics.fillStyle(PALETTE.control).fillRect(left, top, (width * armSecondsLeft) / armSeconds, barHeight);
+    if (tiredSecondsLeft === 0 && armSecondsLeft > SWEAT_SECONDS) return;
+    const side = turn < 0 ? -1 : 1;
+    for (const place of SWEAT_PLACES) {
+      const [dropX, dropY] = [x + place.x * side, y + place.y];
+      for (const [color, growth] of [[PALETTE.edge, 3], [PALETTE.control, 0]]) {
+        graphics.fillStyle(color).fillCircle(dropX, dropY, 6 + growth);
+        graphics.fillTriangle(dropX - 5 - growth, dropY - 3, dropX + 5 + growth, dropY - 3, dropX, dropY - 15 - growth);
+      }
+    }
+  });
 }
 
 // 时钟：一条横杠，分成 partCount 段。用过的时间从左边开始变成边框里的底色
@@ -147,7 +206,7 @@ export function drawClock(graphics, { x, y, width, height }, usedShare, partCoun
 function createPlayerTextures(scene) {
   const { width, height } = PLAYER_FIGURE;
   look.players.forEach((drawPose, index) => {
-    for (const pose of FIGURE_POSES) {
+    for (const pose of [...FIGURE_POSES, ...ART_POSES]) {
       const texture = scene.textures.createCanvas(poseTexture(index, pose), width, height);
       drawPose(texture.getContext(), look.inks, pose);
       texture.refresh();
@@ -162,28 +221,40 @@ function createVehicleTextures(graphics) {
     graphics.fillStyle(edgeColor).fillRoundedRect(0, 0, width, length, 14);
     graphics.fillStyle(PALETTE.vehicle).fillRoundedRect(edgeWidth, edgeWidth, width - edgeWidth * 2, length - edgeWidth * 2, 10);
   };
-  drawBody(car, PALETTE.edge, 3);
-  graphics.fillStyle(PALETTE.vehicleMark);
-  graphics.fillRoundedRect(14, 18, 60, 40, 8).fillCircle(20, 88, 9).fillCircle(68, 88, 9).fillRect(14, 112, 60, 12);
-  graphics.generateTexture(vehicleTexture('car'), car.width, car.length);
+  // 小汽车：窄的车顶与车窗，宽的车身，两只圆灯，两个轮子
+  const { width: carWidth, length: carLength } = car;
+  const cabin = [{ x: 20, y: 4 }, { x: carWidth - 20, y: 4 }, { x: carWidth - 6, y: 62 }, { x: 6, y: 62 }];
+  graphics.fillStyle(PALETTE.edge).fillPoints(cabin, true).fillRoundedRect(0, 52, carWidth, 72, 14);
+  graphics.lineStyle(8, PALETTE.edge).strokePoints(cabin, true, true);
+  graphics.fillStyle(PALETTE.edge).fillRoundedRect(4, 108, 26, 32, 6).fillRoundedRect(carWidth - 30, 108, 26, 32, 6);
+  graphics.fillStyle(PALETTE.vehicle).fillPoints(cabin, true).fillRoundedRect(4, 56, carWidth - 8, 64, 11);
+  graphics.fillRoundedRect(8, 118, 18, 18, 4).fillRoundedRect(carWidth - 26, 118, 18, 18, 4);
+  graphics.fillStyle(PALETTE.vehicleMark).fillPoints([{ x: 26, y: 14 }, { x: carWidth - 26, y: 14 }, { x: carWidth - 17, y: 50 }, { x: 17, y: 50 }], true);
+  graphics.fillCircle(21, 80, 9).fillCircle(carWidth - 21, 80, 9).fillRect(14, 102, carWidth - 28, 8);
+  graphics.generateTexture(vehicleTexture('car'), carWidth, carLength);
   graphics.clear();
 
-  drawBody(truck, PALETTE.danger, 8);
+  // 卡车：红边的高箱子，下面是车头。箱子上的向上箭头与横线表示它太高
+  drawBody(truck, PALETTE.danger, 9);
+  const middleX = truck.width / 2;
   graphics.fillStyle(PALETTE.vehicleMark);
-  graphics.fillRect(18, 22, 64, 96).fillRoundedRect(18, 134, 64, 38, 6).fillCircle(26, 194, 9).fillCircle(74, 194, 9).fillRect(18, 212, 64, 10);
+  graphics.fillRect(20, 20, 60, 9).fillTriangle(middleX, 34, middleX + 25, 66, middleX - 25, 66).fillRect(middleX - 8, 64, 16, 56);
+  graphics.fillRect(9, 134, truck.width - 18, 6).fillRoundedRect(20, 150, 60, 34, 5);
+  graphics.fillCircle(27, 204, 8).fillCircle(truck.width - 27, 204, 8).fillRect(42, 200, 16, 8).fillRect(20, 220, 60, 6);
   graphics.generateTexture(vehicleTexture('truck'), truck.width, truck.length);
   graphics.clear();
 }
 
 // 街上的标记：箭头（没有车与有车要来）、裂纹、警告、车道口的卡车牌、商店与货车、电脑搭档的牌子、两种信号
 function createStreetTextures(graphics) {
-  const drawArrow = () => graphics.fillPoints([{ x: 14, y: 2 }, { x: 34, y: 2 }, { x: 34, y: 26 }, { x: 46, y: 26 }, { x: 24, y: 50 }, { x: 2, y: 26 }, { x: 14, y: 26 }], true);
-  graphics.fillStyle(PALETTE.control, 0.25);
-  drawArrow();
+  // 没有车时箭头只有轮廓；有车要来时，它是白边红牌上填满的箭头
+  const arrow = [{ x: 14, y: 4 }, { x: 34, y: 4 }, { x: 34, y: 26 }, { x: 44, y: 26 }, { x: 24, y: 48 }, { x: 4, y: 26 }, { x: 14, y: 26 }];
+  graphics.lineStyle(4, PALETTE.control).strokePoints(arrow, true, true);
   graphics.generateTexture('arrow', 48, 52);
   graphics.clear();
-  graphics.fillStyle(PALETTE.danger).fillRoundedRect(0, 0, 72, 60, 8);
-  graphics.fillStyle(PALETTE.control).fillPoints([{ x: 26, y: 6 }, { x: 46, y: 6 }, { x: 46, y: 28 }, { x: 60, y: 28 }, { x: 36, y: 54 }, { x: 12, y: 28 }, { x: 26, y: 28 }], true);
+  graphics.fillStyle(PALETTE.control).fillRoundedRect(0, 0, 72, 60, 10);
+  graphics.fillStyle(PALETTE.danger).fillRoundedRect(5, 5, 62, 50, 6);
+  graphics.fillStyle(PALETTE.control).fillPoints(arrow.map(({ x, y }) => ({ x: x + 12, y: y + 4 })), true);
   graphics.generateTexture('arrow-lit', 72, 60);
   graphics.clear();
 
@@ -200,16 +271,21 @@ function createStreetTextures(graphics) {
   graphics.generateTexture('crack', crackCentre * 2, crackCentre * 2);
   graphics.clear();
 
-  graphics.fillStyle(PALETTE.edge).fillTriangle(28, 0, 56, 52, 0, 52);
-  graphics.fillStyle(PALETTE.danger).fillTriangle(28, 9, 49, 48, 7, 48);
-  graphics.fillStyle(PALETTE.control).fillRect(25, 20, 6, 15).fillRect(25, 39, 6, 6);
-  graphics.generateTexture('warning', 56, 52);
+  // 三角形的路牌，从外到内是黑边、红边与白底
+  const drawTriangleSign = (size) => {
+    const height = size * 0.92;
+    for (const [color, inset] of [[PALETTE.edge, 0], [PALETTE.danger, 3], [PALETTE.control, 11]]) {
+      graphics.fillStyle(color).fillTriangle(size / 2, inset * 2, size - inset * 1.75, height - inset, inset * 1.75, height - inset);
+    }
+  };
+  drawTriangleSign(64);
+  graphics.fillStyle(PALETTE.edge).fillRect(29, 24, 6, 13).fillRect(29, 40, 6, 6);
+  graphics.generateTexture('warning', 64, 59);
   graphics.clear();
 
-  graphics.fillStyle(PALETTE.danger).fillRoundedRect(0, 0, 76, 76, 10);
-  graphics.fillStyle(PALETTE.vehicle).fillRect(8, 8, 60, 60);
-  graphics.fillStyle(PALETTE.vehicleMark).fillRect(24, 14, 28, 34).fillRect(20, 50, 36, 8).fillCircle(28, 61, 5).fillCircle(48, 61, 5);
-  graphics.generateTexture('truck-sign', 76, 76);
+  drawTriangleSign(88);
+  graphics.fillStyle(PALETTE.vehicleMark).fillRect(33, 32, 22, 26).fillRect(29, 60, 30, 6).fillCircle(34, 67, 3).fillCircle(54, 67, 3);
+  graphics.generateTexture('truck-sign', 88, 81);
   graphics.clear();
 
   graphics.fillStyle(PALETTE.control).fillRect(0, 26, 180, 84);
@@ -231,17 +307,15 @@ function createStreetTextures(graphics) {
   graphics.generateTexture('partner-sign', 76, 60);
   graphics.clear();
 
-  const drawPlate = (color) => {
-    graphics.fillStyle(PALETTE.control).fillCircle(60, 60, 60);
-    graphics.fillStyle(color).fillCircle(60, 60, 52);
-    graphics.lineStyle(14, PALETTE.control);
-  };
-  drawPlate(PALETTE.danger);
-  graphics.lineBetween(36, 36, 84, 84).lineBetween(84, 36, 36, 84);
+  // 打碎是圆形的路牌与叉号，送到是方形的路牌与对号
+  graphics.fillStyle(PALETTE.control).fillCircle(60, 60, 60);
+  graphics.fillStyle(PALETTE.danger).fillCircle(60, 60, 52);
+  graphics.lineStyle(14, PALETTE.control).lineBetween(36, 36, 84, 84).lineBetween(84, 36, 36, 84);
   graphics.generateTexture(signalTexture('smash'), 120, 120);
   graphics.clear();
-  drawPlate(PALETTE.safe);
-  graphics.strokePoints([{ x: 30, y: 62 }, { x: 52, y: 84 }, { x: 90, y: 38 }]);
+  graphics.fillStyle(PALETTE.control).fillRoundedRect(4, 4, 112, 112, 14);
+  graphics.fillStyle(PALETTE.safe).fillRoundedRect(12, 12, 96, 96, 8);
+  graphics.lineStyle(14, PALETTE.control).strokePoints([{ x: 30, y: 62 }, { x: 52, y: 84 }, { x: 90, y: 38 }]);
   graphics.generateTexture(signalTexture('delivered'), 120, 120);
   graphics.clear();
 }

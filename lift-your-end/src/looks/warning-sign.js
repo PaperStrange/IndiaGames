@@ -1,100 +1,90 @@
-// 警告路牌：蓝色地面，黑色车道，路牌上的人。写法的说明在 src/look.js。
-// 玩家 1 是白色的人，戴头盔；玩家 2 是黑色的人，白色描边，背着手提箱。两个人的轮廓不同，识别角色不依赖颜色。
+// 警告路牌：蓝色地面，黑色车道，路牌上的人。写法的说明在 src/look.js，人的姿势在 src/sign-figures.js。
+// 玩家 1 是白色的人，戴安全帽；玩家 2 是黑色的人，白色描边，背着箱子。两个人的轮廓不同，识别角色不依赖颜色。
+// 街上的状态也不依赖颜色：打碎时地面是红色，两边的岸上是一个带斜杠的圆；送到时是绿色与一个带对号的方形。
+// 文字写在黑色或白色的底板上，像路牌下面的说明牌：地面换成红色与绿色的时候，它们的对比度不变。
 import { laneBounds } from '../rules.js';
+import { canvasPainter, graphicsPainter, layOutFigure, paintParts, POSES } from '../sign-figures.js';
 import { TUNING } from '../tuning.js';
 
-// 图形比人宽，倒下的人也放得下。人从头顶到脚底高 160
-const FIGURE = { width: 200, height: 200, centre: { x: 100, y: 194 } };
-const CENTRE_X = FIGURE.centre.x;
-const EDGE_WIDTH = 5;
+// 图形比人宽，倒下的人也放得下
+const FIGURE = { width: 220, height: 194, centre: { x: 110, y: 186 } };
 
-// 肢体是 [x1, y1, x2, y2, 宽度]，x 从人的中线算起，y 是画布上的位置
-const TORSO = [0, 88, 0, 128, 32];
-const LEGS = {
-  stand: [[-8, 130, -11, 187, 14], [8, 130, 11, 187, 14]],
-  walkOne: [[-6, 130, -26, 184, 14], [6, 130, 24, 187, 14]],
-  walkTwo: [[-4, 130, -8, 187, 14], [4, 130, 12, 178, 14]],
-  bent: [[-8, 130, -30, 156, 14], [-30, 156, -18, 187, 14], [8, 130, 30, 156, 14], [30, 156, 18, 187, 14]],
-};
-const ARMS = {
-  carry: [[-17, 84, -26, 128, 11], [17, 84, 26, 128, 11]],
-  up: [[-17, 86, -26, 12, 11], [17, 86, 26, 12, 11]],
-  head: [[-17, 84, -36, 60, 11], [-36, 60, -16, 44, 11], [17, 84, 36, 60, 11], [36, 60, 16, 44, 11]],
-  wide: [[-17, 84, -62, 70, 11], [17, 84, 62, 70, 11]],
-  reach: [[-17, 84, -48, 120, 11], [17, 84, 58, 132, 11]],
+// 抬着玻璃的姿势只画身体：手臂从肩膀一直伸到玻璃，由 art.js 的 drawArms 每一步画出
+const CARRYING_BODIES = {
+  stand: 'stand',
+  walkOne: 'walkOne',
+  walkTwo: 'walkTwo',
+  liftStand: 'lifted',
+  liftWalkOne: 'walkOne',
+  liftWalkTwo: 'walkTwo',
+  pull: 'pull',
+  tow: 'tow',
 };
 
-// turn 是整个人绕脚底转过的角度，lift 是转过之后向上移动的距离
-const POSES = {
-  stand: { legs: 'stand', arms: 'carry' },
-  walkOne: { legs: 'walkOne', arms: 'carry' },
-  walkTwo: { legs: 'walkTwo', arms: 'carry' },
-  liftStand: { legs: 'stand', arms: 'up' },
-  liftWalkOne: { legs: 'walkOne', arms: 'up' },
-  liftWalkTwo: { legs: 'walkTwo', arms: 'up' },
-  // 被车碰到：躺在地上
-  smashWorker: { legs: 'walkOne', arms: 'wide', turn: -Math.PI / 2, shiftX: 84, lift: 34 },
-  // 玻璃太低：双手抱头
-  smashLow: { legs: 'bent', arms: 'head' },
-  // 车太高：向后仰，双手张开
-  smashTall: { legs: 'walkOne', arms: 'wide', turn: -0.35 },
-  // 一端滑落：向前扑，伸手去接
-  smashSlide: { legs: 'bent', arms: 'reach', turn: 0.35 },
-};
-
-function drawPerson(context, poseName, { fill, edge, drawExtra }) {
-  const { legs, arms, turn = 0, shiftX = 0, lift = 0 } = POSES[poseName];
-  context.save();
-  context.translate(CENTRE_X + shiftX, FIGURE.centre.y - lift);
-  context.rotate(turn);
-  context.translate(0, -FIGURE.centre.y);
-  context.lineCap = 'round';
-  // 先画大一圈的描边，再画人，所以肢体连接的地方没有线
-  for (const [ink, growth] of [[edge, EDGE_WIDTH], [fill, 0]]) {
-    context.strokeStyle = ink;
-    context.fillStyle = ink;
-    drawExtra(context, growth);
-    for (const [x1, y1, x2, y2, width] of [...LEGS[legs], TORSO, ...ARMS[arms]]) {
-      context.lineWidth = width + growth * 2;
-      context.beginPath();
-      context.moveTo(x1, y1);
-      context.lineTo(x2, y2);
-      context.stroke();
-    }
-    context.beginPath();
-    context.arc(0, 53, 15 + growth, 0, Math.PI * 2);
-    context.fill();
-  }
-  context.restore();
+// mark 是一行文字前面的小人，它与打碎的姿势一样有自己的手臂
+function drawPlayer(player) {
+  return (context, inks, name) => {
+    const isCarrying = Object.hasOwn(CARRYING_BODIES, name);
+    const pose = isCarrying ? POSES[CARRYING_BODIES[name]] : POSES[name === 'mark' ? 'stand' : name];
+    const parts = layOutFigure(player, pose, 1).parts.filter(({ layer }) => !isCarrying || layer !== 'arm');
+    paintParts(canvasPainter(context, inks), player, parts, FIGURE.centre.x, FIGURE.centre.y);
+  };
 }
-
-// 头盔：头上的半圆与帽檐
-function addHelmet(context, growth) {
-  context.beginPath();
-  context.arc(0, 52, 17 + growth, Math.PI, 0);
-  context.fill();
-  context.fillRect(-24 - growth, 48 - growth, 48 + growth * 2, 7 + growth * 2);
-}
-
-function addSuitcase(context, growth) {
-  context.fillRect(-46 - growth, 86 - growth, 30 + growth * 2, 40 + growth * 2);
-  context.fillRect(-37 - growth, 79 - growth, 12 + growth * 2, 8 + growth * 2);
-}
-
-const nothing = () => {};
 
 // 街道：岸与安全岛是地面的蓝色，车道是黑色，两边各有一条白线
+const SIGNAL_RADIUS = 104;
+const SIGNAL_LINE_WIDTH = 24;
+const SIGNAL_Y = 440;
+
 function drawStreet(scene, inks) {
   const { width, height } = TUNING.view;
+  const { bankWidth } = TUNING.street;
   const ground = scene.add.rectangle(width / 2, height / 2, width, height, inks.blue);
+  const bankCentres = [bankWidth / 2, width - bankWidth / 2];
+  const barredCircles = scene.add.graphics().setVisible(false).lineStyle(SIGNAL_LINE_WIDTH, inks.black);
+  const checkedSquares = scene.add.graphics().setVisible(false).lineStyle(SIGNAL_LINE_WIDTH, inks.black);
+  const reach = SIGNAL_RADIUS * Math.SQRT1_2;
+  for (const x of bankCentres) {
+    barredCircles.strokeCircle(x, SIGNAL_Y, SIGNAL_RADIUS).lineBetween(x - reach, SIGNAL_Y - reach, x + reach, SIGNAL_Y + reach);
+    checkedSquares.strokeRect(x - SIGNAL_RADIUS, SIGNAL_Y - SIGNAL_RADIUS, SIGNAL_RADIUS * 2, SIGNAL_RADIUS * 2);
+    checkedSquares.strokePoints([{ x: x - 54, y: SIGNAL_Y + 4 }, { x: x - 14, y: SIGNAL_Y + 46 }, { x: x + 58, y: SIGNAL_Y - 44 }]);
+  }
   TUNING.street.laneHeadings.forEach((heading, index) => {
     const { left, right, center } = laneBounds(index, TUNING);
     scene.add.rectangle(center, height / 2, right - left, height, inks.black);
     for (const x of [left, right]) scene.add.rectangle(x, height / 2, 4, height, inks.white);
   });
   const signalInks = { smash: inks.red, delivered: inks.green };
-  return ({ signal }) => ground.setFillStyle(signal === null ? inks.blue : signalInks[signal]);
+  return ({ signal }) => {
+    ground.setFillStyle(signal === null ? inks.blue : signalInks[signal]);
+    barredCircles.setVisible(signal === 'smash');
+    checkedSquares.setVisible(signal === 'delivered');
+  };
 }
+
+// 结算画面两边各有一块路牌，上面的人比路牌高：赢的时候是绿色的方形与欢呼的人，输的时候是带斜杠的红圈与坐在地上的人
+const RESULT_SIGNS = { y: 400, radius: 118, x: [165, 1115] };
+
+function drawResultSigns(scene, inks, { won }) {
+  const graphics = scene.add.graphics();
+  const { y, radius } = RESULT_SIGNS;
+  RESULT_SIGNS.x.forEach((x, player) => {
+    if (won) {
+      graphics.fillStyle(inks.white).fillRoundedRect(x - radius, y - radius, radius * 2, radius * 2, 22);
+      graphics.fillStyle(inks.green).fillRoundedRect(x - radius + 8, y - radius + 8, radius * 2 - 16, radius * 2 - 16, 16);
+    } else {
+      const reach = (radius - 16) * Math.SQRT1_2;
+      graphics.fillStyle(inks.white).fillCircle(x, y, radius);
+      graphics.fillStyle(inks.black).fillCircle(x, y, radius - 6);
+      graphics.lineStyle(20, inks.red).strokeCircle(x, y, radius - 16).lineBetween(x - reach, y - reach, x + reach, y + reach);
+    }
+    const { parts } = layOutFigure(player, POSES[won ? 'cheer' : 'smashLow'], player === 0 ? 1 : -1);
+    paintParts(graphicsPainter(graphics, inks), player, parts, x, y + (won ? 86 : 70));
+  });
+}
+
+// 标题画面上试搬的场地：一块黑色的路牌，人与玻璃伸到它的边框外面
+const PRACTICE_SIGN = { x: 318, y: 292, width: 644, height: 340, corner: 30 };
 
 export const warningSign = {
   id: 'warning-sign',
@@ -122,28 +112,36 @@ export const warningSign = {
 
   texts: {
     title: { ink: 'white', fontStyle: 'bold' },
-    main: { ink: 'white' },
-    quiet: { ink: 'white' },
-    gain: { ink: 'white', plate: 'green', fontStyle: 'bold' },
-    loss: { ink: 'white', plate: 'red', fontStyle: 'bold' },
+    main: { ink: 'white', plate: 'black', fontStyle: 'bold' },
+    quiet: { ink: 'white', plate: 'black' },
+    gain: { ink: 'white', plate: 'black', fontStyle: 'bold' },
+    loss: { ink: 'black', plate: 'white', fontStyle: 'bold' },
     chosen: { ink: 'black', plate: 'white', fontStyle: 'bold' },
-    other: { ink: 'white', plate: 'black' },
+    other: { ink: 'white', plate: 'black', fontStyle: 'bold' },
   },
 
   figure: FIGURE,
 
-  players: [
-    (context, inks, pose) => drawPerson(context, pose, { fill: inks.white, edge: inks.black, drawExtra: addHelmet }),
-    (context, inks, pose) => drawPerson(context, pose, { fill: inks.black, edge: inks.white, drawExtra: addSuitcase }),
-  ],
+  players: [drawPlayer(0), drawPlayer(1)],
 
   grounds: {
-    title: nothing,
+    title(scene, inks) {
+      const { x, y, width, height, corner } = PRACTICE_SIGN;
+      const graphics = scene.add.graphics();
+      graphics.fillStyle(inks.white).fillRoundedRect(x, y, width, height, corner);
+      graphics.fillStyle(inks.black).fillRoundedRect(x + 8, y + 8, width - 16, height - 16, corner - 8);
+    },
+
     play: drawStreet,
+
     pause(scene, inks) {
       const { width, height } = scene.scale;
-      scene.add.rectangle(width / 2, height / 2, width, height, inks.black, 0.8);
+      scene.add.rectangle(width / 2, height / 2, width, height, inks.black, 0.86);
     },
-    over: nothing,
+
+    // situation 是结算画面收到的 result
+    over(scene, inks, situation) {
+      if (situation !== undefined) drawResultSigns(scene, inks, situation);
+    },
   },
 };
