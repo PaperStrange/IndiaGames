@@ -68,6 +68,9 @@ function createPlayerState({ x, y, facing }) {
     throws: 0,
     // 自己上一次扔出对手之后，输掉的两张红脸的相撞的次数
     clashesLostInARow: 0,
+    // 两张脸都红而自己蓄力较短时的那项教学：还要显示多少秒，以及这一局里是否已经显示过
+    redFacesLessonSecondsLeft: 0,
+    hasReadRedFacesLesson: false,
     digs: 0,
   };
 }
@@ -338,6 +341,19 @@ function resolveHits(players, openings, tuning, addEvent) {
   });
 }
 
+const areBothRed = (players, tuning) => players.every((player) => isFullRunUp(holdOf(player), tuning));
+
+// 两张脸在这一步里变成都红时，蓄力较短的玩家（一样长时是两个人）开始读那项教学，每个玩家一局一次
+function startRedFacesLesson(before, players, tuning) {
+  if (areBothRed(before, tuning) || !areBothRed(players, tuning)) return players;
+  const holds = players.map(holdOf);
+  return players.map((player, index) => {
+    const isShorterOrSame = holds[index] <= holds[1 - index] + SAME_SECONDS;
+    if (!isShorterOrSame || player.hasReadRedFacesLesson) return player;
+    return { ...player, redFacesLessonSecondsLeft: tuning.lessons.redFacesSeconds, hasReadRedFacesLesson: true };
+  });
+}
+
 // 现在独自在里面的玩家的编号，没有时返回 -1。正在飞的玩家算作在外面
 export function aloneInside(players, tuning) {
   const inside = players.map((player) => player.state !== 'flying' && isWithinWalls(player, tuning));
@@ -362,6 +378,7 @@ export function stepRound(round, inputs, seconds, tuning) {
       ...player,
       safeSecondsLeft: Math.max(0, player.safeSecondsLeft - seconds),
       wallHintSecondsLeft: Math.max(0, player.wallHintSecondsLeft - seconds),
+      redFacesLessonSecondsLeft: Math.max(0, player.redFacesLessonSecondsLeft - seconds),
     };
     if (current.state === 'foot') return stepOnFoot(current, inputs[index], seconds, round.openings, tuning, add);
     const { player: next, hole } = stepTimedState(current, inputs[index], seconds, round.openings, tuning, add);
@@ -373,7 +390,8 @@ export function stepRound(round, inputs, seconds, tuning) {
   });
 
   // 一次冲撞没有结果的时候说明原因：蓄满的冲撞被墙挡住的那一刻就说，其余的在冲撞结束的时候说
-  const players = resolveHits(moved, round.openings, tuning, addEvent).map((player, index) => {
+  const taught = startRedFacesLesson(round.players, moved, tuning);
+  const players = resolveHits(taught, round.openings, tuning, addEvent).map((player, index) => {
     if (round.players[index].state !== 'dashing' || player.dash.hasHit || player.dash.hasMissed) return player;
     const reason = missReason(player.dash);
     const isOver = player.state === 'standing' || (player.state === 'dashing' && reason === 'wall');

@@ -314,7 +314,9 @@ const startLessonRecording = (target) =>
     let last = '';
     const record = () => {
       if (!window.game.scene.isActive('play')) return;
-      const players = window.describeRound().players.map(({ state, clashesLostInARow, learned, lesson }) => ({ state, clashesLostInARow, learned, ...lesson }));
+      const players = window
+        .describeRound()
+        .players.map(({ state, clashesLostInARow, redFacesLessonSecondsLeft, learned, lesson }) => ({ state, clashesLostInARow, redFacesLessonSecondsLeft, learned, ...lesson }));
       const now = JSON.stringify(players);
       if (now !== last) recording.push(players);
       last = now;
@@ -326,7 +328,7 @@ const startLessonRecording = (target) =>
 
 const readLessonRecording = (target) => target.evaluate(() => window.lessonRecording);
 
-// 每一刻，每个玩家的教学只跟随这个玩家自己做到的事与自己的状态，并且完整地位于这个玩家那一侧
+// 每一刻，每个玩家的教学只跟随这个玩家自己做到的事与规则记在他身上的状态，并且完整地位于这个玩家那一侧
 function assertLessons(recording, label, locale, input) {
   assert.ok(recording.length > 0, `${label}: the lessons were observed`);
   const sideWidth = WORLD.width / KEYS.length;

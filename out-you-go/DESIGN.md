@@ -43,7 +43,7 @@ A lesson is a line at the player's own side. The first lesson in this table whos
 |---|---|---|---|
 | 1 | `dig`: "Space fast: dig yourself out!" | In the snow | Three digs |
 | 2 | `aside`: "Thrown again? Step ASIDE of the dash, then hit back!" | Two full clashes lost since the own last throw. It already shows in the snow once `dig` is done, so that it is read before the player gets up | The own next throw. It comes back with the next two losses |
-| 3 | `longer`: "Both red? The longer hold throws!" | One full clash lost since the own last throw; in the snow as `aside` | The own next throw. It comes back with the next loss |
+| 3 | `longer`: "Both red? The longer hold throws!" | One full clash lost since the own last throw; in the snow as `aside`. Also the first time in a round that both faces are red, for the one whose hold is shorter, and for both when the holds are equal: once per player and round, for 3 seconds, also after a key is let go | After a lost clash: the own next throw, and it comes back with the next loss. For the red faces: after 3 seconds |
 | 4 | `hold`: "Hold Space until your face is RED. Let go TOWARDS the other!" | From the first second | The first own throw |
 | 5 | `warm`: "Arrows: go inside. Your warmth grows while you are ALONE!" | After `hold` | 3.0 of warmth |
 
