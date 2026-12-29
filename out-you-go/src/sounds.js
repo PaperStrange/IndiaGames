@@ -4,6 +4,7 @@ import * as Tone from 'tone';
 // 哪一件事播放哪个声音写在 src/events.js 里。音量单位是 dB。
 //
 // 每个声音经过同一条路径：乐器 → limiter → ceiling → master（玩家的音量）→ Tone 的 destination（静音）→ 扬声器。
+// 音乐的两个乐器在进入 limiter 之前多经过一个 music gain：有玩家插在雪里的时候它关上，房间里的喊声因此听得见。
 // tests/sound-browser.mjs 计算每个声音并量出大小：扔人、撞出洞、一局结束比音乐大，全部声音同时响也不超过 CEILING_DECIBELS。
 // 同一帧里可能触发多次的声音使用 PolySynth；噪声没有 PolySynth，它们通过 triggerNoise 触发。
 const MUSIC = {
@@ -22,6 +23,16 @@ export const PLAYER_VOICES = [
   { oscillator: 'square', volume: -7, semitones: -24, thump: 'C2', noise: { type: 'pink', filter: 'lowpass', hertz: 700, volume: 9 } },
   { oscillator: 'triangle', volume: -4, semitones: 0, thump: 'C3', noise: { type: 'white', filter: 'highpass', hertz: 3000, volume: -8 } },
 ];
+
+// 有玩家插在雪里时音乐的 gain（0 是没有声音），以及关上与恢复音乐用的秒数
+const SNOW_MUSIC_GAIN = 0;
+const SNOW_QUIET_SECONDS = 0.08;
+const SNOW_RETURN_SECONDS = 0.3;
+
+// 两条腿轮流踢出的两个音，还没有移到玩家的音区
+const LEG_NOTES = ['G5', 'C6'];
+// 秒针一声之后隔这么久是较轻的第二声；最后十秒里每 0.5 秒走一次，两声因此正好均匀
+const CLOCK_TOCK_SECONDS = 0.25;
 
 // 玩家的音量：最高一级是声音原来的大小，每低一级小 VOLUME_STEP_DECIBELS。没有声音的状态属于静音
 export const HIGHEST_VOLUME_LEVEL = 10;
@@ -87,21 +98,63 @@ export function createInstruments() {
   }).connect(limiter);
   horn.volume.value = -8;
 
+  // 雪外面的腿：短而亮的敲击，是叫房间里的人开口的信号
+  const legs = new Tone.PolySynth(Tone.MembraneSynth, {
+    pitchDecay: 0.012,
+    octaves: 1.5,
+    envelope: { attack: 0.001, decay: 0.11, sustain: 0, release: 0.05 },
+  }).connect(limiter);
+  legs.volume.value = -3;
+
+  // 两张红脸相撞的金属声
+  const bell = new Tone.PolySynth(Tone.FMSynth, {
+    harmonicity: 1.41,
+    modulationIndex: 9,
+    envelope: { attack: 0.002, decay: 0.3, sustain: 0, release: 0.2 },
+    modulationEnvelope: { attack: 0.002, decay: 0.2, sustain: 0.1, release: 0.2 },
+  }).connect(limiter);
+  bell.volume.value = -8;
+
+  // 火窜高：低的噪声慢慢涨起，filter 同时打开
+  const flareFilter = new Tone.Filter(300, 'lowpass').connect(limiter);
+  const flare = new Tone.NoiseSynth({
+    noise: { type: 'brown' },
+    envelope: { attack: 0.35, decay: 0.8, sustain: 0, release: 0.1 },
+  }).connect(flareFilter);
+  flare.volume.value = -6;
+
+  const music = new Tone.Gain(1).connect(limiter);
+
   const bass = new Tone.MonoSynth({
     oscillator: { type: 'square' },
     filter: { Q: 1, type: 'lowpass', rolloff: -24 },
     envelope: { attack: 0.01, decay: 0.15, sustain: 0.2, release: 0.1 },
     filterEnvelope: { attack: 0.01, decay: 0.1, sustain: 0.2, release: 0.1, baseFrequency: 120, octaves: 2.5 },
-  }).connect(limiter);
+  }).connect(music);
   bass.volume.value = -17;
 
   const hat = new Tone.NoiseSynth({
     noise: { type: 'white' },
     envelope: { attack: 0.001, decay: 0.03, sustain: 0, release: 0.01 },
-  }).connect(limiter);
+  }).connect(music);
   hat.volume.value = -27;
 
-  return { voices, whooshes, thump, buzz, horn, bass, hat, master };
+  // inSnow 是现在插在雪里的玩家，legKicks 是每个玩家踢过的次数
+  const inSnow = new Set();
+  const legKicks = PLAYER_VOICES.map(() => 0);
+
+  return { voices, whooshes, thump, buzz, horn, legs, bell, flare, flareFilter, bass, hat, music, master, inSnow, legKicks };
+}
+
+// 有玩家插在雪里时关上音乐，没有时恢复
+function followSnow({ music, inSnow }, now) {
+  if (inSnow.size > 0) music.gain.linearRampTo(SNOW_MUSIC_GAIN, SNOW_QUIET_SECONDS, now);
+  else music.gain.linearRampTo(1, SNOW_RETURN_SECONDS, now);
+}
+
+function clearSnow(instruments, now) {
+  instruments.inSnow.clear();
+  followSnow(instruments, now);
 }
 
 // NoiseSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
@@ -126,7 +179,9 @@ function playVoice({ voices }, player, notes, duration, now, velocity = 1) {
 
 // 每个声音是 (instruments, now, details) => void，details 说明见 src/feel.js 的 happen
 export const SOUNDS = {
-  start: ({ horn }, now) => {
+  start: (instruments, now) => {
+    clearSnow(instruments, now);
+    const { horn } = instruments;
     horn.triggerAttackRelease('C4', '16n', now);
     horn.triggerAttackRelease('G4', '8n', now + 0.12);
   },
@@ -153,34 +208,49 @@ export const SOUNDS = {
   },
   miss: (instruments, now, { player }) => playVoice(instruments, player, ['F5', 'E5'], '32n', now, 0.6),
   // 一次冲撞没有结果的每一种原因有自己的声音
-  missWall: (instruments, now, { player }) => {
-    instruments.thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '32n', now, 0.5);
-    playVoice(instruments, player, ['E5'], '32n', now, 0.6);
+  // 撞在墙上：鼓声加上锯齿波的一声闷响，墙板再弹一下
+  missWall: ({ thump, buzz }, now, { player }) => {
+    thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '16n', now, 0.7);
+    buzz.triggerAttackRelease(inRegister(player, 'F4'), '16n', now, 0.8);
+    thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '32n', now + 0.09, 0.35);
   },
+  // 穿过刚刚站起来的对手：一团雪的噪声，之后是向下跳的两个音
   missSafe: (instruments, now, { player }) => {
-    playVoice(instruments, player, ['B5'], '32n', now, 0.6);
-    playVoice(instruments, player, ['F5'], '32n', now + 0.06, 0.6);
+    triggerNoise(instruments.whooshes[player], '8n', now);
+    playVoice(instruments, player, ['B5'], '32n', now + 0.1, 0.6);
+    playVoice(instruments, player, ['F5'], '32n', now + 0.18, 0.6);
   },
+  // 扑空：一级一级往下的四个音，比其余的失败声音长
   missNobody: (instruments, now, { player }) => {
-    playVoice(instruments, player, ['F5'], '32n', now, 0.6);
-    playVoice(instruments, player, ['D5'], '32n', now + 0.08, 0.6);
+    for (const [index, note] of ['A5', 'F5', 'D5', 'A4'].entries()) {
+      playVoice(instruments, player, [note], '32n', now + index * 0.11, 0.7 - index * 0.08);
+    }
   },
-  // 走着的时候墙挡住了路
+  // 走着的时候墙挡住了路：同一个低音轻轻敲两下
   blocked: (instruments, now, { player }) => {
-    playVoice(instruments, player, ['E5'], '32n', now, 0.6);
-    playVoice(instruments, player, ['E5'], '32n', now + 0.1, 0.6);
+    playVoice(instruments, player, ['C5'], '64n', now, 0.6);
+    playVoice(instruments, player, ['C5'], '64n', now + 0.13, 0.6);
   },
-  // 喘不过气之前的提醒
+  // 喘不过气之前的提醒：两个相邻的高音快速交替
   lastBreath: (instruments, now, { player }) => {
-    playVoice(instruments, player, ['G5'], '32n', now, 0.7);
-    playVoice(instruments, player, ['C6'], '32n', now + 0.06, 0.7);
+    for (const [index, note] of ['B5', 'C6', 'B5', 'C6'].entries()) {
+      playVoice(instruments, player, [note], 0.03, now + index * 0.06, 0.7);
+    }
   },
   // 相差半音的两个音同时响 0.05 秒
   refuse: (instruments, now, { player }) => playVoice(instruments, player, ['C#5', 'D5'], 0.05, now, 0.6),
-  clash: ({ thump }, now) => thump.triggerAttackRelease('G2', '16n', now),
-  clashSame: ({ thump, horn }, now) => {
+  // 一方赢的相撞：一声金属撞击，随后是更高的一声，赢家占了上风
+  clash: ({ thump, bell }, now) => {
     thump.triggerAttackRelease('G2', '16n', now);
-    horn.triggerAttackRelease(['C4', 'C5'], '16n', now);
+    bell.triggerAttackRelease('G4', '16n', now);
+    bell.triggerAttackRelease('D6', '8n', now + 0.18);
+  },
+  // 一样长的相撞：完全相同的金属和音响两次
+  clashSame: ({ thump, bell }, now) => {
+    for (const delaySeconds of [0, 0.24]) {
+      thump.triggerAttackRelease('G2', '16n', now + delaySeconds);
+      bell.triggerAttackRelease(['E5', 'F5'], '16n', now + delaySeconds);
+    }
   },
   push: (instruments, now, { player }) => {
     instruments.thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '16n', now, 0.6);
@@ -195,22 +265,41 @@ export const SOUNDS = {
     buzz.triggerAttackRelease(inRegister(player, 'A4'), '8n', now);
     buzz.triggerAttackRelease(inRegister(player, 'E4'), '8n', now + 0.12);
   },
-  land: ({ whooshes, thump }, now, { player }) => {
-    triggerNoise(whooshes[player], '16n', now);
-    thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '32n', now, 0.3);
+  // 落进雪里，音乐从这一刻起安静下来
+  land: (instruments, now, { player }) => {
+    triggerNoise(instruments.whooshes[player], '16n', now);
+    instruments.thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '32n', now, 0.3);
+    instruments.inSnow.add(player);
+    followSnow(instruments, now);
   },
-  // 露在雪外面的腿踢一次
-  kick: (instruments, now, { player }) => playVoice(instruments, player, ['A4', 'E4'], 0.04, now, 0.5),
+  // 露在雪外面的腿踢一次，两条腿轮流，一高一低
+  kick: (instruments, now, { player }) => {
+    const note = LEG_NOTES[instruments.legKicks[player] % LEG_NOTES.length];
+    instruments.legKicks[player] += 1;
+    instruments.legs.triggerAttackRelease(inRegister(player, note), '32n', now);
+  },
   dig: ({ whooshes }, now, { player }) => triggerNoise(whooshes[player], '32n', now),
   standUp: (instruments, now, { player }) => {
+    instruments.inSnow.delete(player);
+    followSnow(instruments, now);
     playVoice(instruments, player, ['E5'], '32n', now);
     playVoice(instruments, player, ['A5'], '32n', now + 0.07);
   },
-  warm: (instruments, now, { player }) => playVoice(instruments, player, ['G5'], '32n', now, 0.5),
-  finale: ({ horn }, now) => {
+  // 独自在里面的人的秒针：一声高，一声低而轻
+  warm: (instruments, now, { player }) => {
+    playVoice(instruments, player, ['G5'], '64n', now, 0.5);
+    playVoice(instruments, player, ['D5'], '64n', now + CLOCK_TOCK_SECONDS, 0.3);
+  },
+  // 最后十秒：火窜高，号声响起
+  finale: ({ horn, flare, flareFilter }, now) => {
+    flareFilter.frequency.setValueAtTime(300, now);
+    flareFilter.frequency.exponentialRampToValueAtTime(2500, now + 0.6);
+    triggerNoise(flare, 0.7, now);
     for (const [index, note] of ['G4', 'G4', 'C5'].entries()) horn.triggerAttackRelease(note, '16n', now + index * 0.14);
   },
-  over: ({ thump, horn }, now) => {
+  over: (instruments, now) => {
+    clearSnow(instruments, now);
+    const { thump, horn } = instruments;
     thump.triggerAttackRelease('C2', '8n', now);
     horn.triggerAttackRelease('G4', '8n', now);
     horn.triggerAttackRelease('E4', '8n', now + 0.16);
