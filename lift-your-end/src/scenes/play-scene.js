@@ -11,15 +11,18 @@ import { afterRound, roundNameAt } from '../sitting.js';
 import { STEPS_PER_SECOND } from '../steps.js';
 import { countStep, createTally, togetherShare } from '../tally.js';
 import { TUNING } from '../tuning.js';
+import { createTurnWatch, watchTurn } from '../turn-watch.js';
 import { smashPlace, STREET_DEPTHS, StreetView } from './street-view.js';
 
 const STEP_SECONDS = 1 / STEPS_PER_SECOND;
 const HUD_DEPTH = 90;
 const HUD_HEIGHT = 64;
-const GOAL_PLACE = { x: 8, y: 32, widest: 446 };
-const OUTLINES = { x: 480, y: 32, spacing: 54 };
+const GOAL_PLACE = { x: 8, y: 32, widest: 472 };
+const OUTLINES = { x: 506, y: 32, spacing: 54 };
 const CLOCK_BAR = { x: 706, y: 19, width: 280, height: 26 };
 const BANNER = { nameY: 250, lineY: 340 };
+// 打碎的文字向上移动之后，仍然在街上方的信号牌的下面
+const SMASH_WORDS_TOP = 290;
 const SMASH_TEXT_KEYS = { worker: 'smashWorker', low: 'smashLow', tall: 'smashTall', slide: 'smashSlide' };
 
 // 一局：每一步把两个玩家的操作交给 rules.js 的 step，画出它返回的 round，把每个 event 交给 happen。
@@ -45,7 +48,8 @@ export class PlayScene extends Phaser.Scene {
     this.introSecondsLeft = TUNING.intro.seconds;
 
     this.street = new StreetView(this, this.state, { hasStreet: true, hudHeight: HUD_HEIGHT });
-    this.lessons = addLessons(this, CONTROL_LABEL_KEYS, data.sitting.learned, STREET_DEPTHS.lesson);
+    this.lessons = addLessons(this, CONTROL_LABEL_KEYS, data.sitting.learned, this.state.tuning.laneKinds, STREET_DEPTHS.lesson);
+    this.turnWatch = createTurnWatch();
     this.sparks = addSparks(this);
     this.createHud(width);
     this.banner = [
@@ -88,6 +92,7 @@ export class PlayScene extends Phaser.Scene {
     this.state = round;
     this.tally = countStep(this.tally, before, round, inputs, events, STEP_SECONDS);
     if (before.phase === 'carry') this.noteWalking(inputs);
+    this.noteTurning(round);
     this.street.update(round, STEP_SECONDS, inputs);
     this.refreshHud();
     for (const event of events) this.showEvent(event);
@@ -99,6 +104,11 @@ export class PlayScene extends Phaser.Scene {
       this.walkedSeconds[player] += STEP_SECONDS;
       if (this.walkedSeconds[player] >= WALK_LESSON_SECONDS) this.lessons.learn(player, 'walk');
     });
+  }
+
+  noteTurning(round) {
+    this.turnWatch = watchTurn(this.turnWatch, round);
+    if (this.turnWatch.turned) for (const player of round.workers.keys()) this.lessons.learn(player, 'turn');
   }
 
   // event 是 rules.js 的 step 返回的一项
@@ -122,7 +132,7 @@ export class PlayScene extends Phaser.Scene {
         break;
       case 'smash': {
         const place = smashPlace(lastSmash);
-        happen(this, 'smash', { ...event, places: [place], words: t(SMASH_TEXT_KEYS[event.cause]), wordsPlace: { x: place.x, y: place.y - 200 } });
+        happen(this, 'smash', { ...event, places: [place], words: t(SMASH_TEXT_KEYS[event.cause]), wordsPlace: { x: place.x, y: Math.max(place.y - 200, SMASH_WORDS_TOP) } });
         break;
       }
       case 'delivered':

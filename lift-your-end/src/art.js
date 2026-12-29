@@ -48,7 +48,7 @@ export function addText(scene, x, y, content, size, role = 'main') {
     fontStyle,
     color: look.inks[ink],
     backgroundColor: plate === undefined ? null : look.inks[plate],
-    padding: plate === undefined ? { top: 8, bottom: 8 } : { x: 14, y: 8 },
+    padding: plate === undefined ? { top: 8, bottom: 8 } : { x: 10, y: 8 },
   };
   return scene.add.text(x, y, content, style).setAngle(angle);
 }
@@ -271,10 +271,10 @@ function createStreetTextures(graphics) {
   graphics.generateTexture('crack', crackCentre * 2, crackCentre * 2);
   graphics.clear();
 
-  // 三角形的路牌，从外到内是黑边、红边与白底
+  // 三角形的路牌，从外到内是白边、红边与白底
   const drawTriangleSign = (size) => {
     const height = size * 0.92;
-    for (const [color, inset] of [[PALETTE.edge, 0], [PALETTE.danger, 3], [PALETTE.control, 11]]) {
+    for (const [color, inset] of [[PALETTE.control, 0], [PALETTE.danger, 4], [PALETTE.control, 11]]) {
       graphics.fillStyle(color).fillTriangle(size / 2, inset * 2, size - inset * 1.75, height - inset, inset * 1.75, height - inset);
     }
   };
@@ -286,6 +286,15 @@ function createStreetTextures(graphics) {
   drawTriangleSign(88);
   graphics.fillStyle(PALETTE.vehicleMark).fillRect(33, 32, 22, 26).fillRect(29, 60, 30, 6).fillCircle(34, 67, 3).fillCircle(54, 67, 3);
   graphics.generateTexture('truck-sign', 88, 81);
+  graphics.clear();
+
+  // 转玻璃的教学：黑色的车道，玻璃顺着车道，两个人在它的两端
+  graphics.fillStyle(PALETTE.control).fillRoundedRect(0, 0, 76, 88, 8);
+  graphics.fillStyle(PALETTE.edge).fillRect(12, 6, 52, 76);
+  graphics.lineStyle(8, PALETTE.glass).lineBetween(38, 24, 38, 64);
+  graphics.fillStyle(PALETTE.control).fillCircle(38, 18, 9).fillCircle(38, 70, 9);
+  graphics.fillStyle(PALETTE.danger).fillTriangle(46, 36, 60, 44, 46, 52);
+  graphics.generateTexture('turn-sign', 76, 88);
   graphics.clear();
 
   graphics.fillStyle(PALETTE.control).fillRect(0, 26, 180, 84);
