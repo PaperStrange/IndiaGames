@@ -1,32 +1,23 @@
-// 读出每个画面的布局（先运行 npm run build）：在每个 look、每种语言与每个提供的 mode 里打开每一个画面，bot 玩完一局，
-// 途中每 0.2 秒读一次，所以只显示片刻的通知也在里面。然后读出一局的每一种结束的结算画面，以及用键盘、手指与 gamepad 开始的一局的全部教学。
+// 读出每个画面的布局（先运行 npm run build）：在每个 look 与每种语言里打开每一个画面，一局由真实的按键玩完，
+// 途中每 0.2 秒读一次，每件事发生的那一步也读一次，所以只显示片刻的文字也在里面。
 // 最后在一个名称很长的 build 里读出标题画面与结算画面，这样改写名称的人知道画面容得下多长的名称。
-// 通过说明：停着的文字与图标都在画面里，互相不重叠，倾斜的文字按它自己的四个角计算；每一段文字在横屏手机上都不小于 FLOORS.textCssPixels。
+// 通过说明：停着的文字与图标都在画面里，互相不重叠，倾斜的文字按它自己的四个角计算；每一段文字在横屏手机上都不小于 FLOORS.textCssPixels；
+// 街上发生的事的文字完整地在画面里，离开 HUD 与教学；一局里应该出现的每一段文字都出现过。
 // 用法：node tests/layout-browser.mjs [look 的 id ...]，没有写 id 时检查 src/looks/index.js 里的每一个 look。
 // 全部 look 的全部问题一起打印出来，有问题的时候以错误结束。
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { build } from 'vite';
+import { CONTROL_LABEL_KEYS } from '../src/keys.js';
 import { LESSONS } from '../src/lessons.js';
-import { LOCALES } from '../src/locales.js';
+import { LOCALES, resources } from '../src/locales.js';
 import { LOOKS } from '../src/looks/index.js';
-import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
-import { END_REASONS, PLAYER_TEXTURES, SIGN_TEXTURES } from './game.mjs';
+import { SITTING_ROUNDS } from '../src/sitting.js';
+import { SIGN_TEXTURES } from './game.mjs';
 import { FLOORS, overlapDepth, PHONE_VIEWPORT } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
-import {
-  assertBuildIsCurrent,
-  builtFileUrl,
-  chooseMode,
-  playToEnd,
-  startNextRound,
-  startRound,
-  stepToResult,
-  visitEndings,
-  visitRound,
-  visitTitles,
-} from './play.mjs';
+import { assertBuildIsCurrent, builtFileUrl, createTours, fillText, startRound, stepToResult } from './play.mjs';
 
 assertBuildIsCurrent('dist');
 const startedAt = performance.now();
@@ -35,47 +26,44 @@ const PHONE_NAME = `${PHONE_VIEWPORT.width}x${PHONE_VIEWPORT.height}`;
 // 每种语言里一个很长的游戏名称，以及写着这些名称的 build 所在的文件夹
 const LONG_NAMES = { en: 'THE LANTERN KEEPERS OF HOLLOW BAY', ja: '月あかりの入り江と小さな灯台守たち', 'zh-Hans': '月光海湾与小小灯塔守护人的漫长一夜' };
 const LONG_NAMES_FOLDER = '.scratch/long-names';
-// 比这个更透明的文字是游戏有意变暗的内容，例如出局的玩家那一侧，不要求看得清
+// 比这个更透明的文字是游戏有意变暗的内容，不要求看得清
 const SMALLEST_ALPHA = 0.5;
 // 不到一个像素的重叠是取整的误差
 const SMALLEST_OVERLAP_PIXELS = 1;
-// 一局进行的时候，bot 每隔这么多步决定一次操作，每次决定之后读一次布局：显示 0.2 秒以上的文字都会读到
+// 显示 0.2 秒以上的文字都会读到
 const STEPS_PER_READING = 12;
 
 const lookIds = process.argv.length > 2 ? process.argv.slice(2) : LOOKS.map(({ id }) => id);
-const signTextures = [...SIGN_TEXTURES, ...PLAYER_TEXTURES.map(({ usual }) => usual)];
 
 // 让游戏前进 steps 步，然后读出一个 scene，返回 { width, height, items, texts }：width 与 height 是 world 的尺寸。
 // 前进之后这个 scene 已经结束时返回 null。
-//   items  停着的全部文字与图标，每一项是 { name, corners }，corners 是按顺序排列的四个角，倾斜的文字的角也倾斜。
-//          场地上的图形与得分这样的文字从别的文字下面经过，所以不在里面
-//   texts  全部文字，得分这样的文字也在里面，每一项是 { name, fontSize }，fontSize 是字号（world 像素）
+//   items  全部文字与图标，每一项是 { name, corners }，corners 是按顺序排列的四个角，倾斜的文字的角也倾斜。
+//          人、车与玻璃从文字旁边与下面经过，所以不在里面
+//   texts  全部文字，每一项是 { name, fontSize }，fontSize 是字号（world 像素）
 const stepAndReadLayout = (page, sceneKey, steps) =>
   page.evaluate(
     ([key, stepCount, textures, smallestAlpha]) => {
       for (let index = 0; index < stepCount; index += 1) window.stepGame();
       const { canvas, scene: scenes } = window.game;
       if (!scenes.isActive(key)) return null;
-      const { players, marks, others } = key === 'play' ? window.listFigures() : { players: [], marks: [], others: [] };
-      const passing = key === 'play' ? window.describeEffects().effects.map(({ object }) => object) : [];
-      const moving = new Set([...players, ...marks.map(({ object }) => object), ...others, ...passing]);
+      // 标题画面与一局里都有走动的两个人
+      const moving = new Set(scenes.getScene(key).street?.figures ?? []);
       const isText = ({ type }) => type === 'Text';
       const isShown = (object) =>
         object.visible &&
         object.alpha >= smallestAlpha &&
+        !moving.has(object) &&
         (isText(object) ? object.text.trim() !== '' : object.type === 'Image' && textures.includes(object.texture.key));
       const nameOf = (object) => (isText(object) ? object.text.replaceAll('\n', ' / ') : object.texture.key);
       const shown = scenes.getScene(key).children.list.filter(isShown);
-      const items = shown
-        .filter((object) => !moving.has(object))
-        .map((object) => ({
-          name: nameOf(object),
-          corners: [object.getTopLeft(), object.getTopRight(), object.getBottomRight(), object.getBottomLeft()].map(({ x, y }) => ({ x, y })),
-        }));
+      const items = shown.map((object) => ({
+        name: nameOf(object),
+        corners: [object.getTopLeft(), object.getTopRight(), object.getBottomRight(), object.getBottomLeft()].map(({ x, y }) => ({ x, y })),
+      }));
       const texts = shown.filter(isText).map((object) => ({ name: nameOf(object), fontSize: parseFloat(object.style.fontSize) * object.scaleY }));
       return { width: canvas.width, height: canvas.height, items, texts };
     },
-    [sceneKey, steps, signTextures, SMALLEST_ALPHA],
+    [sceneKey, steps, SIGN_TEXTURES, SMALLEST_ALPHA],
   );
 
 // 一个画面的全部问题，每一项是 { pair, depth, words }：pair 相同的问题是同样两段内容的同一个问题，数字的变化不算作不同，
@@ -110,27 +98,31 @@ function buildLongNames() {
   return build({ root: fileURLToPath(new URL('..', import.meta.url)), logLevel: 'warn', plugins: [longNames], build: { outDir: LONG_NAMES_FOLDER } });
 }
 
-// 玩家 index 用手指或者 gamepad 开始一局。Playwright 没有 gamepad，按下它的按钮时游戏执行的是标题画面的 pressStart
-const WAYS_TO_START = {
-  finger: (page, index, playerCount) => page.touchscreen.tap((VIEWPORT.width * (index + 0.5)) / playerCount, VIEWPORT.height * 0.7),
-  gamepad: (page, index) => page.evaluate((seat) => window.game.scene.getScene('title').pressStart(seat, 'pad'), index),
-};
+// 一局进行的时候必须出现过的文字
+function listExpectedWords(lang) {
+  const { translation } = resources[lang];
+  const lessons = CONTROL_LABEL_KEYS.flatMap((labels) => LESSONS.map(({ control, textKey }) => fillText(translation[textKey], { control: translation[labels[control]] })));
+  const smashKeys = ['smashWorker', 'smashLow', 'smashSlide', ...(SITTING_ROUNDS.includes('truckStreet') ? ['smashTall'] : [])];
+  return [...lessons, ...smashKeys.map((key) => translation[key]), fillText(translation.deliveredCount, { delivered: 1, needed: 4 })].map((words) => words.replaceAll('\n', ' / '));
+}
 
 // 一个 look 与一种语言的全部布局，返回 { problems, layoutCount }。
-// problems 是一个 Map，从画面的名称与 pair 到这个画面上重叠最多的那一刻的问题
+// problems 从画面的名称与 pair 到这个画面上重叠最多的那一刻的问题
 async function checkLayouts(browser, look, lang) {
   const problems = new Map();
+  const seenWords = new Set();
   let layoutCount = 0;
 
-  const open = async (folder = 'dist') => {
-    const context = await browser.newContext({ viewport: VIEWPORT, reducedMotion: 'reduce', hasTouch: true });
+  const open = async (seed, folder = 'dist') => {
+    const context = await browser.newContext({ viewport: VIEWPORT, reducedMotion: 'reduce' });
     const page = await context.newPage();
     await watch(page, `${look} ${lang}`);
     // 布局来自对象的位置，不来自像素，所以画面只画第一步
-    const stepper = await openStepped(page, builtFileUrl(folder, { look, lang, seed: 1 }), Infinity);
+    const stepper = await openStepped(page, builtFileUrl(folder, { look, lang, seed }), Infinity);
     const keepProblems = (layout, screen) => {
       assert.ok(layout.items.length > 0, `${look} ${lang}, ${screen}: the screen has texts`);
       layoutCount += 1;
+      for (const { name } of layout.texts) seenWords.add(name);
       for (const problem of findProblems(layout)) {
         const key = `${screen}: ${problem.pair}`;
         if (problem.depth > (problems.get(key)?.depth ?? 0)) problems.set(key, { ...problem, screen });
@@ -139,50 +131,32 @@ async function checkLayouts(browser, look, lang) {
     return { context, page, stepper, keepProblems };
   };
 
-  // 一局刚刚开始，一项接一项地读出全部教学：每个玩家做到了一项，他的那一行就换成下一项。way 是开始这一局的方式
-  const readLessons = async (page, keepProblems, mode, way) => {
-    for (const { id } of LESSONS) {
-      keepProblems(await stepAndReadLayout(page, 'play', 0), `the lesson "${id}", started by ${way}, ${mode}`);
-      await page.evaluate(([playerCount, lessonId]) => {
-        for (let index = 0; index < playerCount; index += 1) window.learnLesson(index, lessonId);
-      }, [MODE_PLAYER_COUNTS[mode], id]);
-    }
-  };
-
-  // 打开 mode 的每一个画面，由键盘操作。标题画面在第一个 mode 里全部读出
-  const readScreens = async (mode) => {
-    const { context, page, stepper, keepProblems } = await open();
+  for (const { name, seed, run } of createTours()) {
+    const { context, page, stepper, keepProblems } = await open(seed);
     // 音量的那一行也在里面：按下音量键之后它显示片刻
     const visit = async (sceneKey, screen) => {
       await page.keyboard.press('Equal');
       keepProblems(await stepAndReadLayout(page, sceneKey, 1), screen);
     };
-    const stepAndKeep = async (count) => {
+    // 音量的那一行消失之后，一局才开始读
+    const readDuringRound = async (count) => {
       const layout = await stepAndReadLayout(page, 'play', count);
-      if (layout !== null) keepProblems(layout, `during a round, ${mode}`);
+      keepProblems(layout, `during a round of the ${name} tour`);
     };
-    if (mode === OFFERED_MODES[0]) await visitTitles(page, visit);
-    await visitRound(page, stepper, mode, visit, () => playToEnd(page, stepAndKeep, { mode, stepsPerDecision: STEPS_PER_READING }));
-    await visitEndings(page, stepper, mode, visit);
-    await startNextRound(page, stepper, mode);
-    await readLessons(page, keepProblems, mode, 'keys');
+    await run(page, stepper, visit, ({ events }) => ({
+      visit: async (fromStep, stepCount) => {
+        for (let passed = STEPS_PER_READING; passed < stepCount; passed += STEPS_PER_READING) await readDuringRound(STEPS_PER_READING);
+        await readDuringRound(0);
+      },
+      stops: events.map(({ step }) => step),
+      atStop: () => readDuringRound(0),
+    }));
     await context.close();
-  };
-
-  // 用 way 开始 mode 的一局，读出写着这种控件的名称的教学
-  const readLessonsStartedBy = async (way, mode) => {
-    const { context, page, stepper, keepProblems } = await open();
-    await chooseMode(page, mode);
-    const playerCount = MODE_PLAYER_COUNTS[mode];
-    for (let index = 0; index < playerCount; index += 1) await WAYS_TO_START[way](page, index, playerCount);
-    await stepper.waitForScene('play');
-    await readLessons(page, keepProblems, mode, way);
-    await context.close();
-  };
+  }
 
   // 名称很长的标题画面与结算画面，音量在最高的一级，那一行在这时最宽
   const readLongName = async () => {
-    const { context, page, stepper, keepProblems } = await open(LONG_NAMES_FOLDER);
+    const { context, page, stepper, keepProblems } = await open(1, LONG_NAMES_FOLDER);
     const visit = async (sceneKey, screen) => {
       for (const code of ['Equal', 'Equal']) await page.keyboard.press(code);
       const layout = await stepAndReadLayout(page, sceneKey, 1);
@@ -191,17 +165,13 @@ async function checkLayouts(browser, look, lang) {
     };
     await visit('title', 'title screen');
     await startRound(page, stepper);
-    await page.evaluate((reason) => window.endRound(reason), END_REASONS[0]);
     await stepToResult(stepper);
     await visit('over', 'result screen');
     await context.close();
   };
-
-  for (const mode of OFFERED_MODES) {
-    await readScreens(mode);
-    for (const way of Object.keys(WAYS_TO_START)) await readLessonsStartedBy(way, mode);
-  }
   await readLongName();
+
+  for (const words of listExpectedWords(lang)) assert.ok(seenWords.has(words), `${look} ${lang}: "${words}" showed during the rounds`);
   return { problems: [...problems.values()], layoutCount };
 }
 
