@@ -2,9 +2,10 @@
 import assert from 'node:assert/strict';
 import { readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { seedAfter, SITTING_ROUNDS } from '../src/sitting.js';
 import { STEPS_PER_SECOND } from '../src/steps.js';
-import { TUNING } from '../src/tuning.js';
-import { LONGEST_ROUND_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
+import { SECOND_VERSION, TUNING } from '../src/tuning.js';
+import { findScript, LONGEST_ROUND_SECONDS, PLAYER_KEYS, readRound, scriptHappenings, scriptRound, STREET_PLANS } from './game.mjs';
 
 export const CHECKED_MODE = 'duo';
 export const CHECKED_KEYS = PLAYER_KEYS[CHECKED_MODE];
@@ -82,17 +83,106 @@ export const stepToResult = ({ stepUntil }, label = 'a round without input') =>
 
 // 时钟还没有走的一局：按照 script（game.mjs 的 scriptRound 的返回值）用真实的按键玩到最后一步。
 // 返回浏览器里这一局最后的状态，它与 script.round 相同。visit(fromStep, stepCount) 在每一次按键改变之后执行，
-// stepCount 是这一组按键按住的步数；它可以让一局前进少于这么多步，返回之后一局接着进行
-export async function playScript(page, { step }, script, visit = async () => {}) {
+// stepCount 是这一组按键按住的步数；它可以让一局前进少于这么多步，返回之后一局接着进行。
+// stops 是按次序排列的步数，一局前进到其中一个的时候执行 atStop(步数)，它不让一局前进
+export async function playScript(page, { step }, script, visit = async () => {}, { stops = [], atStop } = {}) {
   const hold = createKeyHolder(page);
+  const stepTo = async (goal) => {
+    const { round } = await readRound(page);
+    await step(goal - Math.round(round.elapsedSeconds * STEPS_PER_SECOND));
+  };
   for (const [index, { fromStep, codes }] of script.changes.entries()) {
     const untilStep = script.changes[index + 1]?.fromStep ?? script.stepCount;
     await hold(codes);
     await visit(fromStep, untilStep - fromStep);
-    const { round } = await readRound(page);
-    await step(untilStep - Math.round(round.elapsedSeconds * STEPS_PER_SECOND));
+    for (const stop of stops.filter((stopStep) => stopStep > fromStep && stopStep <= untilStep)) {
+      await stepTo(stop);
+      await atStop(stop);
+    }
+    await stepTo(untilStep);
   }
   const { round } = await readRound(page);
   await hold(new Set());
   return round;
 }
+
+const SECOND_VERSION_NAMES = SECOND_VERSION.map(({ name }) => name);
+const SECOND_VERSION_CODES = ['Digit7', 'Digit8', 'Digit9'];
+
+// 走过全部画面需要的两次打开。每个 tour 有它的 seed，以及 run(page, stepper, visit, visitRound)：页面已经停在标题画面。
+// visit(sceneKey, screen) 在每一个画面上执行；visitRound(script) 在每一局的时钟开始之前执行，script 是这一局的按键，
+// 它返回 playScript 的 { visit, stops, atStop }。
+//   won    三项改动的数值都打开，bot 依次玩完每一条提供的街，第一局赢
+//   lost   没有改动，每一种打碎与力气用完依次发生，这一局输。第三条街提供的时候，它的打碎也发生
+export function createTours() {
+  const first = findScript({ seed: 1, won: true, secondVersion: SECOND_VERSION_NAMES });
+  return [
+    { name: 'won', seed: first.seed, run: runWonTour },
+    { name: 'lost', seed: LOST_TOUR_SEED, run: runLostTour },
+  ];
+}
+
+const LOST_TOUR_SEED = 1;
+
+async function readyThenStart(page, stepper, visit, firstPlayer) {
+  await page.keyboard.press(CHECKED_KEYS[firstPlayer].act);
+  await visit('title', `title screen with player ${firstPlayer + 1} ready`);
+  await page.keyboard.press(CHECKED_KEYS[1 - firstPlayer].act);
+  await stepper.waitForScene('play');
+}
+
+async function visitResult(stepper, visit, outcome) {
+  await visit('over', `result screen of a ${outcome} round, before a press counts`);
+  await stepper.step(RESULT_HOLD_STEPS);
+  await visit('over', `result screen of a ${outcome} round`);
+}
+
+async function runWonTour(page, stepper, visit, visitRound) {
+  await visit('title', 'title screen');
+  for (const code of SECOND_VERSION_CODES) await page.keyboard.press(code);
+  await visit('title', 'title screen with every changed number');
+  await readyThenStart(page, stepper, visit, 0);
+  let seed = (await readRoundData(page)).seed;
+  for (const [index, roundName] of SITTING_ROUNDS.entries()) {
+    if (index > 0) await startNextRound(page, stepper);
+    await visit('play', `the name of ${roundName}`);
+    await page.keyboard.press('KeyP');
+    await stepper.waitForScene('pause');
+    await visit('pause', 'pause screen');
+    await page.keyboard.press('KeyP');
+    await stepper.waitForScene('play');
+    await waitForClock(stepper);
+    const script = scriptRound({ roundName, seed, secondVersion: SECOND_VERSION_NAMES, plan: STREET_PLANS[roundName] });
+    const options = visitRound(script);
+    assert.deepEqual(await playScript(page, stepper, script, options.visit, options), asJson(script.round), `${roundName}: the same round in Node and in the browser`);
+    await stepToResult(stepper, roundName);
+    await visitResult(stepper, visit, script.round.won ? 'won' : 'lost');
+    seed = seedAfter(seed);
+  }
+}
+
+async function runLostTour(page, stepper, visit, visitRound) {
+  await readyThenStart(page, stepper, visit, 1);
+  const playHappenings = async (roundName, seed, names) => {
+    await waitForClock(stepper);
+    const script = scriptHappenings({ roundName, seed, names });
+    const options = visitRound(script);
+    assert.deepEqual(await playScript(page, stepper, script, options.visit, options), asJson(script.round), `${roundName}: the same round in Node and in the browser`);
+    await stepToResult(stepper, roundName);
+    await visitResult(stepper, visit, 'lost');
+  };
+  await playHappenings(SITTING_ROUNDS[0], LOST_TOUR_SEED, ['low', 'tired', 'slideFirst', 'slideSecond', 'worker']);
+  let seed = LOST_TOUR_SEED;
+  for (const roundName of SITTING_ROUNDS.slice(1)) {
+    seed = seedAfter(seed);
+    await startNextRound(page, stepper);
+    if (roundName === 'truckStreet') await playHappenings(roundName, seed, ['tall']);
+    else await stepToResult(stepper, roundName);
+    await stepper.step(RESULT_HOLD_STEPS);
+  }
+}
+
+const readRoundData = (page) => page.evaluate(() => window.game.scene.getScene('play').roundData);
+
+// 一个对象经过 JSON 之后的样子，页面里读出的状态就是这样
+export const asJson = (value) => JSON.parse(JSON.stringify(value));
