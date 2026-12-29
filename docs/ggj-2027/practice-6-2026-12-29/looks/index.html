@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Out You Go! Three looks</title>
+    <style>
+      body { margin: 0; background: #16181d; color: #f4f1ea; font: 18px/1.5 system-ui, sans-serif; }
+      header, section { max-width: 1280px; margin: 0 auto; padding: 16px 0; }
+      header, h2, p { padding-inline: 12px; }
+      h1, h2 { margin: 0 0 8px; line-height: 1.2; }
+      /* 横放的手机上，一个画面正好占满屏幕的高度 */
+      canvas { display: block; width: min(100vw, 1280px, 177.7778vh); margin: 0 auto; }
+      button { min-height: 48px; padding: 0 20px; border: 2px solid #f4f1ea; background: #f4f1ea; color: #16181d; font: bold 18px system-ui, sans-serif; cursor: pointer; }
+      button:focus-visible { outline: 3px solid #ffb52e; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Out You Go! Three looks</h1>
+      <p>The same throw in three looks. Turn a telephone on its side. Held still, the picture shows two moments of one throw together: the flight, and the legs in the snow after it.</p>
+      <p><button id="toggle" type="button">Hold the moment</button></p>
+    </header>
+    <main id="looks"></main>
+    <script src="stage.js"></script>
+    <script src="look-1.js"></script>
+    <script src="look-2.js"></script>
+    <script src="look-3.js"></script>
+    <script src="page.js"></script>
+  </body>
+</html>
