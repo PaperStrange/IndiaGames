@@ -12,6 +12,8 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //   texts    { role: { ink, plate, fontStyle, angle } }，TEXT_ROLES 里的每一项。
 //            plate 是文字底板的 ink，PLATED_TEXT_ROLES 以外的 role 可以省略它；
 //            fontStyle 是 'bold'、'italic' 等，angle 是倾斜的角度，这两项都可以省略
+//   fontFamily  CSS 的 font-family，全部文字使用它
+//   hasBurstEdge  可以省略。false 时静止的 burst 图形没有 edge 颜色的描边
 //   figure   { width, height, centre: { x, y } }，玩家图形的尺寸，单位是 world 像素。
 //            centre 是规则里玩家的位置在图形里的坐标。src/looks/people.js 给出两个人的 figure 与图形
 //   players  两个玩家，每个是 { normal, tired, dash, fly, snow }，姿势的说明在 src/looks/people.js。
@@ -24,13 +26,14 @@ export const ROLES = ['ground', 'edge', 'floor', 'wall', 'light', 'fire', 'fireH
 
 // title 大标题；main 正文；quiet 次要的说明；gain 玩家身上的时钟、扔出对手、领先的玩家与可以点按的文字；loss 没有结果的冲撞的原因；
 // chosen 与 other 是可以选择的按钮：选中的一个与其余的。音量的那一行也使用 other。
-// 后四项都要有 plate：时钟与原因从玩家与场地的图形上面经过，按钮与音量的那一行也不属于背景
-export const TEXT_ROLES = ['title', 'main', 'quiet', 'gain', 'loss', 'chosen', 'other'];
+// gainOne 与 gainTwo 是玩家 1 与玩家 2 正在走动的时钟与 "+1"。
+// gain 之后的各项都要有 plate：时钟与原因从玩家与场地的图形上面经过，按钮与音量的那一行也不属于背景
+export const TEXT_ROLES = ['title', 'main', 'quiet', 'gain', 'loss', 'chosen', 'other', 'gainOne', 'gainTwo'];
 
 export const PLAYER_STATES = ['normal', 'tired', 'dash', 'fly', 'snow'];
 const GROUND_SCENES = ['title', 'play', 'pause', 'over'];
-const PLATED_TEXT_ROLES = ['gain', 'loss', 'chosen', 'other'];
-const PARTS = ['inks', 'roles', 'texts', 'figure', 'players', 'grounds'];
+const PLATED_TEXT_ROLES = ['gain', 'loss', 'chosen', 'other', 'gainOne', 'gainTwo'];
+const PARTS = ['inks', 'roles', 'texts', 'fontFamily', 'figure', 'players', 'grounds'];
 
 // look 缺少任何一项，或者用到 inks 里没有的颜色时，在启动的那一刻抛出错误
 export function checkLook(look) {

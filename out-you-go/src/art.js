@@ -371,7 +371,8 @@ export function createTextures(scene) {
       graphics.lineBetween(inner.x, inner.y, outer.x, outer.y);
     }
   };
-  drawRays(PALETTE.edge, EDGE_WIDTH);
+  // burst 会盖住更早出现的文字；look 可以去掉它的描边
+  if (look.hasBurstEdge !== false) drawRays(PALETTE.edge, EDGE_WIDTH);
   drawRays(PALETTE.chip, 0);
   graphics.generateTexture('burst', burstCentre * 2, burstCentre * 2);
 
