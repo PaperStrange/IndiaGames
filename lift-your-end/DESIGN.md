@@ -89,6 +89,7 @@ On Truck Street the next best plan is a pair that stays one behind the other and
 | 3 | 45% | 87% | 30% | 74% |
 
 **What the street says while the pair plays** (`HINTS` in `src/tuning.js`). The building that the pane goes to has a frame as long as the pane is carried. An arrow on the next island or bank in front of the pair shows the way from each new pane on until both are behind the first lane, and again when the pane has made no way for 4 seconds. The first delivery of a sitting says "Next pane: back the other way!" for 2.6 seconds in the place of the goal at the top. When 1.4 seconds of the arms are left (`tiringSeconds`), "Arms tired!" stands at that player, sweat flies and the head tips, back with the arms high and forward with the arms low; when the glass comes down, "Arms gave out!" stands there. A person who is hit by a car reads "Stay out of the lane!". The second smash of one kind in a round brings back the lesson that prevents it. A pair that has stood for 5 seconds sees a frame blink around its lesson; with reduced motion the frame stands still.
+
 ### The sound of the lift
 
 The main action is the lift, with the texture "A bell in the wind" from the sound study: the glass sings.
