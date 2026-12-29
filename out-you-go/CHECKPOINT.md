@@ -3,7 +3,7 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 
 # Now
 
-Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ442hx5hJr3h91f`), at 13:41 UTC on 29 December, hour 13:41.
+Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ442hx5hJr3h91f`), at 14:32 UTC on 29 December, hour 14:32.
 
 1. The commit that the pair would play now: `5f5a698a`, the whole wave 1 and night items 1 and 2, in the look Torn Sampler. Version 0.1.0 on the title.
 2. The last commit that passed the full check: `5f5a698a`, whose game files passed on `d7089f44` at 08:22 UTC, hour 8:22, in 4 minutes.
@@ -22,8 +22,8 @@ Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ44
    - Hour 8:00: "Good night. I am back at hour 16:00, 16:00 UTC on 29 December."
    - Hour 4:05 "Are you there?" and hour 4:30 "How is it going?": neither reached a lead. The second one was answered at hour 5:04 with the first message of the new lead, which asks for no answer and names hour 7:30 as the next moment.
 5. The game: id `out-you-go`, folder `out-you-go/`, local branch `out-you-go`, remote branch `checkpoint/practice-run-out-you-go-2026-12-29`. Every push names it: `git push origin HEAD:checkpoint/practice-run-out-you-go-2026-12-29`. The pitch ranked next: 2, That's My Cat!, id `thats-my-cat`, its branch would be `checkpoint/practice-run-thats-my-cat-2026-12-29`; no branch exists. Its text stands in `docs/ggj-2027/practice-6-2026-12-29/kickoff/pitches.md`. The pitch step also stands on `checkpoint/kickoff-what-home-means-to-you-2026-12-29`.
-6. Next sign by 14:36 UTC on 29 December, hour 14:36. No agent runs: the lead waits for the return of the owner's side at hour 16:00.
-   - A message to myself at 14:31 UTC on 29 December, hour 14:31, renews this line; the next ones follow every 50 minutes.
+6. Next sign by 15:27 UTC on 29 December, hour 15:27. No agent runs: the lead waits for the return of the owner's side at hour 16:00.
+   - A message to myself at 15:22 UTC on 29 December, hour 15:22, renews this line; the next ones follow every 50 minutes.
    - Reported, and may be resumed: `gameplay-engineer` `acfd7a2c8b15f89cb` (night item 9), `playtester` `a79e3ff75b71be7eb` (night item 7), `playtester` `a22d95f05a19f52d4` (night item 4), `release-integrator` `a9c0124831a1a329c` (night item 3), `gameplay-engineer` `acc7ac81747bc3290` (night item 2), `gameplay-engineer` `a4d6c23ee94762700` (night item 1), `gameplay-engineer` `a07856a6823b9ee15` (row 1 and the bots), `playtester` `a78c2a1919fa81185` (`reports/wave-1-round-1.md`), `producer` `a8f655b5621c55844` (`WAVES.md`), `game-designer` `adbccf14ef7a979b7` (`DESIGN.md`), `writer-localizer` `a7686a88c87042fff` (row 3), `audio-designer` `aa5e8ea7d306a6f19` (row 5), `game-artist` `a5c64489203dc5e54` (row 8), `a48e453094b7a0bf6` (row 7), `a4fe03d6c272393b1` (row 6), `a8ade5f33a3a00515` (row 4).
    - Wave 1 is closed at `769bc36e`. `fire-left`, `fire-right`, `fire-high`, `breath`, `key-up` and `key-down` are stand-ins until look step 7, and the theme in the room is look step 8. Both belong to wave 2 at hour 16:00.
    - Usage at 09:17 UTC, hour 9:17: `five_hour` 34%, reset at 09:40 UTC, hour 9:40; `seven_day` 56%; `usageScopes` 40%. Context at 08:47 UTC: 214,407 of a window of 400,000, no threshold in the answer, `after_boundary` `cf94608d-41be-4d9c-be73-c6990978b60c`.
