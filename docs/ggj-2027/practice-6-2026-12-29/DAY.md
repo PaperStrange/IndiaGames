@@ -74,6 +74,7 @@ The lead read the three word lists. No agent looked at a picture.
 | Gate or wave | Commit | Name | Bytes | SHA-256 | Output of the command | Network off | The owner's side was told |
 |---|---|---|---|---|---|---|---|
 | 1, first playable, gate 4 | `20e8cdc8` | `out-you-go-20e8cdc.html` | 1,735,220 | `30e27f5ce71c316377f57565a5970c2fa3938f6b096abbced68651f66a611b51` | "Out You Go!", title after 0.5 s, no error, no request to a server | yes | 02:07 UTC, 2:07 |
+| 2, rows 1 to 6 of wave 1 | `65d4d2db` | `out-you-go-65d4d2d.html` | 1,762,970 | `c04d2b85b6671512fc1d5ca76dad056bef5b40794f681804703fc198e0c46e7a` | "Out You Go!", title after 0.5 s, no error, no request to a server | yes | 06:54 UTC, 6:54 |
 
 ## Usage readings
 
