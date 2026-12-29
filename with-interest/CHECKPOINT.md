@@ -1,4 +1,4 @@
-# Checkpoint — 29 December 2026, 18:15 UTC
+# Checkpoint — 29 December 2026, 18:30 UTC
 
 Written by the routine-queue session, a standing sub-session of the project's lead session. The session in charge was opened on 28 December 2026 from `main` and from this file; it follows the session of 20 December, which is archived. The owner speaks through the lead (`send_message` to `@parent`), and the 5-hour window is shared by all sessions of the owner.
 
@@ -14,9 +14,10 @@ Set 1 is finished: pull request #119 is on `main` as `0d98781` and was read back
 
 **The work in hand: the findings of Practice 6**, the lead's order of 29 December, 17:51 UTC, due before the freeze. Branch `plan/practice-6-findings-2026-12-29`, checkout `.scratch/practice-6-findings`, cut from `44e25e6` of #129.
 - Done and pushed as `0e1e184`, with the repairs of a first review as `19cb3e7`: the row "Practice 6" and the section "What Practice 6 measured" in the plan, the 22 findings with their owners, and the changes in five routines, three roles, `SWARM.md` and `CLAUDE.md`, with the three open remarks of #129.
-- Running: a second `independent-reviewer` on `19cb3e7`, for the repairs. When it is gone with its machine, a new review starts on the head of the branch with the classifier (`--since 0e1e184`).
-- Then: repairs, the draft pull request with the text of `.scratch/practice-6/description.md` (written again from the commits when the machine is lost), its subscription, and one message to the lead with the number of the pull request, the ten findings that would cost the owner or the guests the most, the three small changes in `/jam-kickoff`, the proposals for the lead's findings, and F-20: whether the change of `scripts/capture-play.mjs` goes to `main` before the freeze.
-- F-20 was measured on 29 December: on the title screen of Out You Go! the sound recorder gave no start within 15 seconds in 16 of 20 trials with the script of `main`, and it started in 20 of 20 with `reports/capture-play-silent-title.diff` of the run's branch. On the starter's sample it started in all 40.
+- Pull request #130, a draft since 29 December, with the verdict "ready" on `19cb3e7` and `release-gate` at success. This session is subscribed to it, and the report with the ten costliest findings is with the lead.
+- Next: the lead merges it before the freeze; then its 15 files are read back (`main` before it: `3e72fd5`, unless another merge comes first).
+- Asked of the lead: whether the change of `scripts/capture-play.mjs` (F-20) goes to `main` before the freeze, its word on the proposals for F-3, F-7, F-9, F-10, F-12, F-13 and F-18, and the game and the freeze of `main` for the second run.
+- F-20 was measured on 29 December: on the title screen of Out You Go! the sound recorder gave no start within 15 seconds in 16 of 20 trials in a probe with the sound part of the script, and it started in 20 of 20 with `reports/capture-play-silent-title.diff` of the run's branch. On the starter's sample it started in all 40. The probe stands in `routine-queue-tools/trials/recorder-start/` at `fd5c7b0` on `checkpoint/routine-queue-tools-2026-12-26`.
 
 1. **Pull request "sessions and plan"**, branch `plan/session-system-2026-12-28`, checkout `.scratch/session-system`.
    - Finished: pull request #128 is on `main` as `9473968` and was read back on 28 December at 20:58 UTC, 15 of 15 files. The scope files and the verdicts of its reviews lie in `.scratch/pr-session-system/`.
@@ -60,14 +61,14 @@ Rules of the lead for this session, in force since 28 December, 18:58 UTC: no ag
 | `main` | `3e72fd5` | Holds every pull request up to #129 except the open ones: #95, #97 and #105. #117 merged as `79aa0ff`, #118 as `9544599` on 27 December, both read back by the lead. |
 | `with-interest` | the commit that holds this file | The borrow rule, the tuning in force, the feel pass, and records that agree with `src/tuning.js`. |
 | `research/first-play-with-friends-2026-12-29` | `44e25e6` | The play log of 28 December, the owner's own round of 29 December, their cards and the plan's lines. Pull request #129, merged on 29 December as `3e72fd5`. |
-| `plan/practice-6-findings-2026-12-29` | `19cb3e7` | The findings of Practice 6 in the plan and the routines, in review. No pull request yet. |
+| `plan/practice-6-findings-2026-12-29` | `19cb3e7` | The findings of Practice 6 in the plan and the routines. Pull request #130, a draft with the verdict "ready". |
 | `checkpoint/practice-run-out-you-go-2026-12-29` | `09379cd` | Practice 6, first run: the game Out You Go! and the records of the lead. It stays out of `main`, as the two branches of the watcher (`0376a7b`) and the stand-in (`5d8adaa`) do. |
 | `plan/hours-of-the-run-2026-12-28` | `2e8a966` | Pull request #125, merged on 28 December as `3d6b060`. |
 | `plan/session-system-2026-12-28` | `b9e027d` | Set 2, sessions and plan. Pull request #128, merged on 28 December as `9473968`. |
 | `research/play-lessons-2026-12-28` | `420e50a` | Set 2, lessons from play. Pull request #124, merged on 28 December as `f67e5df`. |
 | `plan/note-in-utc-2026-12-28` | `244e9cd` | Pull request #119, merged on 28 December as `0d98781`. |
 | `plan/credits-rule-2026-12-26` | `ce0ea6e` | Pull request #97, a draft with the verdict "ready"; merged on 3 January. |
-| `checkpoint/routine-queue-tools-2026-12-26` | `a3d320a` | The helper scripts, the trials and the models of the routine queue. `routine-queue-tools/README.md` gives each command. It stays out of `main`. |
+| `checkpoint/routine-queue-tools-2026-12-26` | `fd5c7b0` | The helper scripts, the trials and the models of the routine queue. `routine-queue-tools/README.md` gives each command. It stays out of `main`. |
 | `design/depth-measurements-2026-12-23` | `abd5ea8` | The scripts and results behind the art cards A-32 and A-33. It stays out of `main`. |
 | `ccr-b5f9f96b-8jmijd` | moves with every record | The lead's records, folder `jam-readiness-2026-12-22/`. |
 | `memorable-moments-game` | `a41c0b1` | Small Hours 0.4.0. |
