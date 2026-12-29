@@ -47,6 +47,11 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 | Time in UTC | Hour | `five_hour` | `seven_day` | `usageScopes` | Context | `after_boundary` |
 |---|---|---|---|---|---|---|
 | 23:45 on 28 December | before 0:00 | 2%, resets at 04:40 on 29 December | 24% | 19% | 109,362 | no such field |
+| 00:00 on 29 December | 0:00 | 8% | 26% | 19% | 170,423 | none |
+| 00:13 | 0:13 | 13% | 27% | 20% | | |
+| 00:32 | 0:32 | 22% | 29% | 22% | | |
+| 00:47, the pick | 0:47 | 28% | 31% | 23% | 282,325 | none |
+| 01:40 | 1:40 | 48% | 37% | 26% | 339,287 | none |
 
 ## Night lists
 
