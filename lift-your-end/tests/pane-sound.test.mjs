@@ -1,9 +1,9 @@
 // SOUND.md 的规则 R1 到 R9，以及其他声音的计划。声音好不好听需要人来听。
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { nextRandom } from '../model/carry.js';
-import { TUNING } from '../model/tuning.js';
 import { GUSTS, MAIN_ACTION, planCreak, planDelivery, planLift, planPass, planSmash, RISE_SECONDS, SMASH_FIRST_NOISES } from '../src/pane-sound.js';
+import { nextRandom } from '../src/rules.js';
+import { TUNING } from '../src/tuning.js';
 
 const PRESSES = 1000;
 const STRENGTHS = [1, 2, 3];
@@ -74,8 +74,11 @@ test('R9: more strength adds a strike or loudness, and only visible details are 
 });
 
 test('together is a clean octave, a late second note is bent by one semitone', () => {
-  const first = (details) => planLift({ strength: 2, together: false, late: false, ...details }, undefined, seededRandom(5)).grains[1].pitch;
-  assert.equal(first({ player: 1, together: true }), 2 * first({ player: 0, together: true }));
+  const lift = (details) => planLift({ strength: 2, together: false, late: false, ...details }, undefined, seededRandom(5)).grains;
+  const first = (details) => lift(details)[1].pitch;
+  assert.equal(first({ player: 1 }), 2 * first({ player: 0 }));
+  const pair = lift({ player: 1, together: true }).filter(({ layer, start }) => layer === 'ring1' && start === 0);
+  assert.deepEqual(pair.map(({ pitch }) => pitch), [first({ player: 1 }), first({ player: 0 })]);
   const bend = 12 * Math.log2(first({ player: 1, late: true }) / first({ player: 1 }));
   assert.ok(Math.abs(bend + 1) < 1e-9);
 });

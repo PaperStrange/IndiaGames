@@ -49,9 +49,9 @@ export function planLift({ player, strength, together, late }, previousVariation
     Object.keys(GUSTS).filter((name) => name !== previousVariation),
   );
   const loudness = STRENGTH_LOUDNESS[strength - 1];
-  // 成对的音保持准确，单独的音每次偏一点
-  const detune = together ? 0 : between(random, -DETUNE_SEMITONES, DETUNE_SEMITONES);
-  const hertz = shifted(BASE_HERTZ[strength - 1] * PLAYER_RATIOS[player], detune + (late ? LATE_SEMITONES : 0));
+  // 第一下保持准确，两端的音才能成为干净的一对；后面几下每次偏一点
+  const base = BASE_HERTZ[strength - 1];
+  const hertz = shifted(base * PLAYER_RATIOS[player], late ? LATE_SEMITONES : 0);
 
   const grains = [
     grain('tick', 0, TICK_HERTZ[player] * between(random, 0.9, 1.1), loudness * between(random, 0.8, 1), 0.004),
@@ -60,8 +60,11 @@ export function planLift({ player, strength, together, late }, previousVariation
   let start = 0;
   for (const semitones of GUSTS[variation].slice(0, STRIKE_COUNTS[strength - 1] - 1)) {
     start += between(random, 0.07, 0.095);
-    grains.push(...strike(start, shifted(hertz, semitones), loudness * between(random, 0.34, 0.5)));
+    const detune = between(random, -DETUNE_SEMITONES, DETUNE_SEMITONES);
+    grains.push(...strike(start, shifted(hertz, semitones + detune), loudness * between(random, 0.34, 0.5)));
   }
+  // 及时的第二端让伙伴的音同时再响一次
+  if (together) grains.push(...strike(0, base * PLAYER_RATIOS[1 - player], loudness * 0.7));
   return { variation, grains };
 }
 
