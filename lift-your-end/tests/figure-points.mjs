@@ -1,5 +1,5 @@
 // 从姿势的数据算出人的几个位置应该是什么颜色：头顶、脸与两只手。look-browser.mjs 把它们与画出来的像素比较
-import { CARRYING_BODIES, FIGURES, layOutCarrying, layOutFigure, POSES } from '../src/sign-figures.js';
+import { CARRYING_POSES,FIGURES, layOutCarrying, layOutFigure, POSES } from '../src/sign-figures.js';
 
 export function distanceToSegment(x, y, from, to) {
   const [deltaX, deltaY] = [to.x - from.x, to.y - from.y];
@@ -24,11 +24,11 @@ function covers({ points, width, isClosed }, growth, x, y) {
 
 // 一个姿势画在街上的全部部分，人面向右：抬着玻璃的姿势是 texture 里的身体加上另外画的手臂，其余的姿势有自己的手臂
 function layOutDrawn(player, name) {
-  if (!Object.hasOwn(CARRYING_BODIES, name)) {
+  if (!Object.hasOwn(CARRYING_POSES, name)) {
     const { parts, head } = layOutFigure(player, POSES[name === 'mark' ? 'stand' : name], 1);
     return { parts, head, arms: parts.filter(({ layer }) => layer === 'arm') };
   }
-  const { parts, head } = layOutFigure(player, POSES[CARRYING_BODIES[name]], 1);
+  const { parts, head } = layOutFigure(player, CARRYING_POSES[name], 1);
   const strain = name === 'pull' || name === 'tow' ? name : 'stand';
   const { arms } = layOutCarrying(player, name.startsWith('lift') ? 1 : 0, 1, strain);
   return { parts: [...parts.filter(({ layer }) => layer !== 'arm'), ...arms], head, arms };
