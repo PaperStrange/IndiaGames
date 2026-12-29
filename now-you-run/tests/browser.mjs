@@ -78,8 +78,19 @@ const readCentre = (page, sceneKey, ...path) =>
 
 const readMuteTexture = (page, sceneKey) => page.evaluate((key) => window.game.scene.getScene(key).muteControl.texture.key, sceneKey);
 
-// 场地上此刻的得分与 "Now YOU run!"
-const readWords = (page) => page.evaluate(() => window.describeEffects().effects.filter(({ object }) => object.type === 'Text').map(({ object }) => object.text));
+// 场地上的得分，例如 "+3"。
+// 得分的字按照真实的时钟淡出，机器很忙的时候，它在检查读到画面之前就消失了。所以页面在每一步之后记下看得见的字。
+// recordWords(page) 重新开始记录，readWords(page) 返回从那时起出现过的字
+const recordWords = (page) =>
+  page.evaluate(() => {
+    if (window.seenWords === undefined) {
+      window.game.events.on('poststep', () => {
+        for (const { object } of window.describeEffects().effects) if (object.type === 'Text') window.seenWords.add(object.text);
+      });
+    }
+    window.seenWords = new Set();
+  });
+const readWords = (page) => page.evaluate(() => [...window.seenWords]);
 
 // world 坐标换算成页面坐标。target 是 page，或者 page 里包含游戏的 frame
 async function toPagePoint(target, { x, y }) {
@@ -416,6 +427,7 @@ async function checkCatchAndCheese(browser) {
   const { step } = stepper;
   for (const hunter of PLAYER_INDEXES) {
     const caught = 1 - hunter;
+    await recordWords(page);
     const { before, after } = await catchRival(hunter);
     assert.equal(after.players[hunter].score, before.players[hunter].score + tuning.catch.score, `a catch gives player ${hunter + 1} ${tuning.catch.score} points`);
     assert.equal(after.players[caught].score, before.players[caught].score, `player ${caught + 1} keeps the score`);
@@ -455,6 +467,7 @@ async function checkCatchAndCheese(browser) {
   assert.ok(cheesesOn(onCheese).some(({ x, y }) => x === forHunter.cheese.x && y === forHunter.cheese.y), 'the cheese stays under the hunter');
 
   const forRunner = await chooseCheese(runner, (ids) => isClear(ids) && ids.filter((id) => id === 'eat').length === 1);
+  await recordWords(page);
   const fed = await walkTo(runner, forRunner.cheese);
   assert.equal(fed.players[runner].score, forRunner.round.players[runner].score + tuning.cheese.score, 'cheese gives the runner a point');
   assert.equal(fed.players[runner].cheeses, forRunner.round.players[runner].cheeses + 1);
