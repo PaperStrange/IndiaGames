@@ -42,7 +42,7 @@ function playRandomRound(roundName, seed) {
 // 两人沿着玻璃对拉，以及往相反的方向横着走：站在没有车的路边，逐步量移动
 function measureTug(inputs, seconds) {
   let round = createRoundState('plainStreet', SEED);
-  const pose = { ...round.pose, x: 157, y: 470, angle: Math.PI / 2 };
+  const pose = { ...round.pose, x: 157, y: 470, along: { x: 0, y: 1 } };
   round = { ...round, pose };
   let largest = 0;
   let turns = 0;

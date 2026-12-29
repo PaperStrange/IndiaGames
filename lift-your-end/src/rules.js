@@ -1,6 +1,8 @@
 // 纯规则函数：只做计算，不依赖 Phaser。step 返回新的 round，传入的 round 保持不变。
-// 两个工人握着一块刚性的玻璃。玻璃的 pose（中心、角度、速度、转速）是唯一的来源，
+// 两个工人握着一块刚性的玻璃。玻璃的 pose（中心、方向、速度、转速）是唯一的来源，
 // 工人的位置由 pose 算出，所以两人之间的距离始终等于玻璃的长度，两人对拉时也没有来回修正。
+// 方向 along 是从玩家 1 指向玩家 2 的单位向量。它只用加减乘除来转动：Math.sin 与 Math.cos 的最后一位小数
+// 在不同的 JavaScript 引擎里可以不同，加减乘除在每个引擎里相同，所以同样的 seed 与按键在每个浏览器里得到同样的一局。
 import { tuningForRound } from './tuning.js';
 
 const NO_MOVE = { x: 0, y: 0 };
@@ -21,8 +23,8 @@ export function laneBounds(laneIndex, tuning) {
 }
 
 export function workerPositions(pose, tuning) {
-  const halfX = (Math.cos(pose.angle) * tuning.pane.length) / 2;
-  const halfY = (Math.sin(pose.angle) * tuning.pane.length) / 2;
+  const halfX = (pose.along.x * tuning.pane.length) / 2;
+  const halfY = (pose.along.y * tuning.pane.length) / 2;
   return [
     { x: pose.x - halfX, y: pose.y - halfY },
     { x: pose.x + halfX, y: pose.y + halfY },
@@ -37,7 +39,7 @@ function clamp(value, low, high) {
 function depotPose(direction, tuning) {
   const { left, right } = tuning.field;
   const reach = tuning.worker.radius + tuning.pane.length / 2 + 1;
-  return { x: direction > 0 ? left + reach : right - reach, y: tuning.pane.startY, angle: 0, velocityX: 0, velocityY: 0, spin: 0 };
+  return { x: direction > 0 ? left + reach : right - reach, y: tuning.pane.startY, along: { x: 1, y: 0 }, velocityX: 0, velocityY: 0, spin: 0 };
 }
 
 function createWorkers(pose, tuning) {
@@ -212,6 +214,15 @@ function advanceWorker(worker, input, seconds, tuning) {
   };
 }
 
+// 把单位向量转过 angle（弧度），长度保持 1。angle 在一步里不超过 0.04，转过的角度与它相差不到百万分之六
+function turned({ x, y }, angle) {
+  const half = angle / 2;
+  const scale = 1 + half * half;
+  const cosine = (1 - half * half) / scale;
+  const sine = (2 * half) / scale;
+  return { x: x * cosine - y * sine, y: x * sine + y * cosine };
+}
+
 // 每个工人想要自己这一端以某个速度移动。两端速度的平均值推动中心，垂直于玻璃的速度差转动玻璃，
 // 沿着玻璃的速度差互相抵消。一个人横着走只移动自己这一端，一个人往前拖则两端都以一半的速度前进。
 function advancePose(pose, workers, inputs, seconds, tuning) {
@@ -221,7 +232,7 @@ function advancePose(pose, workers, inputs, seconds, tuning) {
     const speed = walkSpeed * (workers[player].lifting ? liftedWalkFactor : 1);
     return { x: move.x * speed, y: move.y * speed };
   });
-  const across = { x: -Math.sin(pose.angle), y: Math.cos(pose.angle) };
+  const across = { x: -pose.along.y, y: pose.along.x };
   const wantedX = (wishes[0].x + wishes[1].x) / 2;
   const wantedY = (wishes[0].y + wishes[1].y) / 2;
   const wantedSpin = ((wishes[1].x - wishes[0].x) * across.x + (wishes[1].y - wishes[0].y) * across.y) / tuning.pane.length;
@@ -231,12 +242,12 @@ function advancePose(pose, workers, inputs, seconds, tuning) {
     velocityY: pose.velocityY + (wantedY - pose.velocityY) * share,
     spin: pose.spin + (wantedSpin - pose.spin) * share,
   };
-  next.angle = pose.angle + next.spin * seconds;
+  next.along = turned(pose.along, next.spin * seconds);
   next.x = pose.x + next.velocityX * seconds;
   next.y = pose.y + next.velocityY * seconds;
   // 场地的边界只平移中心，长度不变；朝边界的速度归零
-  const halfX = Math.abs((Math.cos(next.angle) * tuning.pane.length) / 2) + radius;
-  const halfY = Math.abs((Math.sin(next.angle) * tuning.pane.length) / 2) + radius;
+  const halfX = Math.abs((next.along.x * tuning.pane.length) / 2) + radius;
+  const halfY = Math.abs((next.along.y * tuning.pane.length) / 2) + radius;
   const { field } = tuning;
   const x = clamp(next.x, field.left + halfX, field.right - halfX);
   const y = clamp(next.y, field.top + halfY, field.bottom - halfY);
