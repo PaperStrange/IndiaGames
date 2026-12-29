@@ -6,11 +6,11 @@ The sheet of the last package of Practice 6, a run of a 48-hour jam without peop
 
 | Item | Value |
 |---|---|
-| Game id and version | `out-you-go` LAST_VERSION |
-| Source commit | `LAST_COMMIT` |
-| Build zip, size and SHA-256 | LAST_BUILD |
-| Source zip, size and SHA-256 | LAST_SOURCE |
-| Build manifest, SHA-256 | LAST_MANIFEST, also in git as `docs/games/out-you-go/builds/LAST_VERSION.json` |
+| Game id and version | `out-you-go` 0.3.0 |
+| Source commit | `1390f0006887f0d3b2961a62f45152de01a58366` |
+| Build zip, size and SHA-256 | `out-you-go-0.3.0-build.zip`, 473,060 bytes, `a22f71d2fabef4e5fb13df624042c76f2e26ccb9f3971bfd4ba2f8af87f0cad5` |
+| Source zip, size and SHA-256 | `out-you-go-0.3.0-source.zip`, 610,866 bytes, `ab78b5081d72d6b559cd2ca347c52077edcce1f70a6b0fd22dcc4629fef7b81d` |
+| Build manifest, SHA-256 | `60697fc6cad39ea297a14849d845a73618877276311c897c032b21dac8643eae`, also in git as `docs/games/out-you-go/builds/0.3.0.json` |
 | Versions that made the zips | Node v22.24.0; git 2.43.0; Zip 3.0 (July 5th 2008) |
 | The unzipped build was played by | a script with the keys of both players, one whole round and its result (automated demo QA). By a person: open |
 | Languages | English; Japanese and Simplified Chinese are drafts that no fluent person has read |
@@ -20,10 +20,10 @@ The sheet of the last package of Practice 6, a run of a 48-hour jam without peop
 
 | Item | Value |
 |---|---|
-| Version and source commit | FIRST_VERSION, `FIRST_COMMIT` |
-| Build zip, size and SHA-256 | FIRST_BUILD |
-| Source zip, size and SHA-256 | FIRST_SOURCE |
-| Build manifest, SHA-256 | FIRST_MANIFEST, also in git as `docs/games/out-you-go/builds/FIRST_VERSION.json` |
+| Version and source commit | 0.2.0, `947c29aebf66a3d02b8730275eef019f931567d9` |
+| Build zip, size and SHA-256 | `out-you-go-0.2.0-build.zip`, 473,010 bytes, `12e9f95db5d071c07ec8e084bc2aebd4ca01d1db34df6beeae8f7ea20bc57750` |
+| Source zip, size and SHA-256 | `out-you-go-0.2.0-source.zip`, 610,219 bytes, `01d6399c4d1f08383c14be904fdc3203346e755dc7f07e1dda6fada7610e2b5a` |
+| Build manifest, SHA-256 | `0e7454b2b8f1ad3bc9509c9aa32dcf21683336cfadd1595741a63cb4512338c3`, also in git as `docs/games/out-you-go/builds/0.2.0.json` |
 
 It is the entry when the last package fails a check.
 
@@ -34,10 +34,10 @@ From the repository root. The packing runs the full check of the game.
 ```sh
 export TMPDIR="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")/.scratch/browser-files" && mkdir -p "$TMPDIR"
 git fetch origin checkpoint/practice-run-out-you-go-2026-12-29
-git worktree add --detach .scratch/again-LAST_COMMIT LAST_COMMIT &&
-  cd .scratch/again-LAST_COMMIT &&
+git worktree add --detach .scratch/again-1390f000 1390f0006887f0d3b2961a62f45152de01a58366 &&
+  cd .scratch/again-1390f000 &&
   scripts/package-submission.sh ./out-you-go out-you-go .scratch/submission-kit &&
-  cut -c1-64 .scratch/submission-kit/submission/out-you-go-LAST_VERSION/SHA256SUMS |
+  cut -c1-64 .scratch/submission-kit/submission/out-you-go-0.3.0/SHA256SUMS |
   xargs -I{} git grep -c {} origin/checkpoint/practice-run-out-you-go-2026-12-29 -- out-you-go/SUBMISSION.md
 ```
 
@@ -121,13 +121,13 @@ Three lines that end in `:1` mean that the new zips and the manifest equal the o
 
 | Step after the last change | State |
 |---|---|
-| The full check on the frozen commit | STEP_CHECK |
+| The full check on the frozen commit | done: it runs inside the packing and passed for both versions |
 | Both zips, the manifest and three SHA-256 values | done, in the tables above |
 | The unzipped build played one whole round | done by a script; by a person: open |
-| `index.html` of the build zip opened with the network off | STEP_OFFLINE |
+| `index.html` of the build zip opened with the network off | done for both versions: the title after 0.6 and 0.7 s, no error, no request to a server |
 | Pictures of play, cover and `round.mp4` | done; the choice among them needs the owner |
-| The same package made again by another agent in a fresh checkout | STEP_AGAIN |
-| Play link read back | needs a publication, which this run excludes. In its place the built folder was served from the same sub-path on this machine: STEP_PATH |
+| The same package made again by another agent in a fresh checkout | done for 0.2.0: all three hashes are equal |
+| Play link read back | needs a publication, which this run excludes. In its place the built folder was served from the same sub-path on this machine: the same bytes, a whole round and a restart, no error (`docs/ggj-2027/practice-6-2026-12-29/reports/served-folder.mjs`) |
 | Texts of the form | done, above; the owner reads them aloud |
 | Choice of the licence | needs the owner |
 | Upload, and the uploaded build played in a clean browser | needs the owner and the jam's page |
@@ -141,4 +141,11 @@ Tried on the served folder, with one pair of hands. Automated demo QA; the owner
 
 | Line | Result |
 |---|---|
-ALONE_ROWS
+| The title shows the name, how to start, and the language of the browser; L changes the language | yes, with a browser in English, Japanese and Chinese |
+| One person starts a round within ten seconds | yes, 0.4 s after the first key, with the keys of both players |
+| One person sees the rule work | yes: a script with the keys of both players reached 17 throws in the round. With two hands of one person: open |
+| The round ends by itself on the result with the name of the game, and one key starts the next | yes |
+| The sound starts with the first key or tap | the sound suite measures it in the full check; an ear has to judge it |
+| A phone held upright asks to be turned; held sideways the round starts by touch | sideways: yes, by one tap on each half. Upright: PORTRAIT |
+| The description says in its first lines that two people are needed, and the first picture of play shows both | yes, "two people" stands in the first line; the picture is the owner's choice |
+| The first picture and the video show the decisive act | the video does; the 22 pictures come from random keys, so the owner checks the picture |

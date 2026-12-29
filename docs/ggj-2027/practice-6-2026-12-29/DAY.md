@@ -120,6 +120,7 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 | 14:32, the lead waits | 14:32 | 16%, reset at 15:20 | 60% | 40% | | |
 | 15:58, the morning | 15:58 | 2%, resets at 20:20 | 61% | 40% | 318,804, with a threshold of 367,000 | `cf94608d-41be-4d9c-be73-c6990978b60c` |
 | 16:41, package 1 | 16:41 | 6%, resets at 20:20 | 62% | 41% | 238,155, with a threshold of 367,000; `usage.cost_usd` 47.63 | `6ad3cb3d-ba35-4eee-a739-9aec3aed63e8` |
+| 17:00, package 2 | 17:00 | 8%, resets at 20:20 | 63% | 41% | 322,434, with a threshold of 367,000; `usage.cost_usd` 50.84 | `6ad3cb3d-ba35-4eee-a739-9aec3aed63e8` |
 
 ## Night lists
 
@@ -134,7 +135,8 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 
 | Package | Commit | Version | Three SHA-256 values |
 |---|---|---|---|
-| 1, "the version of the evening" | `947c29ae` | 0.2.0 | build zip, 473,010 bytes: `12e9f95db5d071c07ec8e084bc2aebd4ca01d1db34df6beeae8f7ea20bc57750`; source zip, 610,219 bytes: `01d6399c4d1f08383c14be904fdc3203346e755dc7f07e1dda6fada7610e2b5a`; manifest, 770 bytes: `0e7454b2b8f1ad3bc9509c9aa32dcf21683336cfadd1595741a63cb4512338c3`. Packing with the full check 4.8 minutes (16:13:58 to 16:18:43 UTC), pictures 1.1, recording 1.8. The first try, from `f55d651f`, stopped after 3.4 minutes (F-19); the recording stood still for 27 minutes (F-20) |
+| 1, "the version of the evening" | `947c29ae` | 0.2.0 | build zip, 473,010 bytes: `12e9f95db5d071c07ec8e084bc2aebd4ca01d1db34df6beeae8f7ea20bc57750`; source zip, 610,219 bytes: `01d6399c4d1f08383c14be904fdc3203346e755dc7f07e1dda6fada7610e2b5a`; manifest, 770 bytes: `0e7454b2b8f1ad3bc9509c9aa32dcf21683336cfadd1595741a63cb4512338c3`. Packing with the full check 4.8 minutes (16:13:58 to 16:18:43 UTC), pictures 1.1, recording 1.8. The first try, from `f55d651f`, stopped after 3.4 minutes (F-19); the recording stood still for 27 minutes (F-20). Made again by another agent in a fresh checkout, 16:48:45 to 16:53:40 UTC: the same three values |
+| 2, the last package | `1390f000` | 0.3.0 | build zip, 473,060 bytes: `a22f71d2fabef4e5fb13df624042c76f2e26ccb9f3971bfd4ba2f8af87f0cad5`; source zip, 610,866 bytes: `ab78b5081d72d6b559cd2ca347c52077edcce1f70a6b0fd22dcc4629fef7b81d`; manifest, 770 bytes: `60697fc6cad39ea297a14849d845a73618877276311c897c032b21dac8643eae`. Packing with the full check 5.2 minutes (16:53:41 to 16:58:50 UTC), install 0.1, pictures 1.2, recording 1.8 |
 
 ## The ten findings that would cost the most
 

@@ -3,7 +3,7 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 
 # Now
 
-Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ442hx5hJr3h91f`), at 16:51 UTC on 29 December, hour 16:51.
+Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ442hx5hJr3h91f`), at 17:03 UTC on 29 December, hour 17:03.
 
 1. The commit that the pair would play now: `5f5a698a`, the whole wave 1 and night items 1 and 2, in the look Torn Sampler. Version 0.1.0 on the title.
 2. The last commit that passed the full check: `5f5a698a`, whose game files passed on `d7089f44` at 08:22 UTC, hour 8:22, in 4 minutes.
@@ -32,7 +32,7 @@ Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ44
    - Usage at 16:41 UTC, hour 16:41: `five_hour` 6%, reset at 20:20 UTC; `seven_day` 62%; `usageScopes` 41%; `usage.cost_usd` 47.63. Context: 238,155 of 400,000, threshold 367,000, `after_boundary` `6ad3cb3d-ba35-4eee-a739-9aec3aed63e8`.
 7. No answer is awaited. The three decisions stand as 1a, 2a, 3a (field 4) and are built after both packages, while `seven_day` reads below 90%, the value of the project lead since hour 16:42. The owner's side hears from the lead at about hour 17:30.
 8. When the machine is lost, the packing starts again from the frozen commit `947c29ae`.
-9. The order of the project lead, hour 16:42, in force from now: the packages and the steps below, then the playbook to hour 48:00: wave 2 in full, look steps 7 and 8, the second full playtest and cuts, freeze at 28:00, the evening package by 32:00, `/jam-night` from 32:00 to 40:00, U at 46:00, the last package by 47:00. Findings go into `docs/ggj-2027/practice-6-2026-12-29/FINDINGS.md`, next number F-21; the clock into `DAY.md` beside it; `write-note.sh`, then `save-records.sh "<message>"` in the same folder. At the end of each row and at each wake of a rest `usage.cost_usd` of `get_session` stands beside the meter figures.
+9. The order of the project lead, hour 16:42, in force from now: the packages and the steps below, then the playbook to hour 48:00: wave 2 in full, look steps 7 and 8, the second full playtest and cuts, freeze at 28:00, the evening package by 32:00, `/jam-night` from 32:00 to 40:00, U at 46:00, the last package by 47:00. Findings go into `docs/ggj-2027/practice-6-2026-12-29/FINDINGS.md`, next number F-22; the clock into `DAY.md` beside it; `write-note.sh`, then `save-records.sh "<message>"` in the same folder. At the end of each row and at each wake of a rest `usage.cost_usd` of `get_session` stands beside the meter figures.
    - 1. Both packages of the exit test by `/jam-ship`, each from a frozen commit, with its minutes and hashes, and one of them made a second time by a fresh agent in a fresh checkout with equal hashes.
    - 2. The steps of the last day after hour 46 that a run without people can do: the play link read back, the form texts, the copy without a network. Beside each: done, or why it needs a person. Nothing is published.
    - 3. One cold play on the package. 4. Wave 2 by `/jam-wave` with the three decisions and look steps 7 and 8.
