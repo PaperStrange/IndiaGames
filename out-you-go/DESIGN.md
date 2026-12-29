@@ -258,7 +258,7 @@ An addition to the rules works on the throw or on the hole. Its entry says on wh
 
 ## Three ways to carry the theme without saying it
 
-None of three agent readers named the theme from the rule alone; they said warmth, king of the hill and survival. All three proposals are Should, one is built, and three new readers get the text of the game with it.
+None of three agent readers named the theme from the rule alone; they said warmth, king of the hill and survival. All three proposals are Should. The picture is built, step 8 of the look direction: the owner's side gave no answer at hour 2:28, and the lead's advice counts. Three new readers get the text of the game with it.
 
 | | Proposal | Why it could help (hypothesis) |
 |---|---|---|
