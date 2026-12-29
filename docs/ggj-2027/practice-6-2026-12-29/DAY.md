@@ -109,11 +109,14 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 | 07:58, before night item 2 | 7:58 | 24% | 53% | 40% | | |
 | 08:18, before night item 3 | 8:18 | 26% | 53% | 40% | | |
 | 08:28, before night item 4 | 8:28 | 28% | 54% | 40% | | |
+| 08:40, after night item 4 | 8:40 | 30% | 55% | 40% | 214,407 at 08:47 | `cf94608d-41be-4d9c-be73-c6990978b60c` |
 
 ## Night lists
 
 | List | Start | End | Items committed | Must rows that waited for the return |
 |---|---|---|---|---|
+| 1, first rest | 07:44 UTC, 7:44 | 08:45 UTC, 8:45 | 4 of 4: `9fa79a21`, `5f5a698a`, the reports `night-1-3.md` and `night-1-4.md` | None |
+| 2, first rest | 08:45 UTC, 8:45 | 08:47 UTC, 8:47 | No item: no defect that a test reproduces | None |
 
 ## Packages
 
