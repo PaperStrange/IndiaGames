@@ -10,10 +10,9 @@ const PIXEL = 8;
 const WINDOWS = { rowCount: 2, columnCount: 12, width: 48, height: 32, spacingX: 72, spacingY: 48, top: 124 };
 const WINDOW_COUNT = WINDOWS.rowCount * WINDOWS.columnCount;
 
-// 柜台：上边缘是一条亮线，下面是一块深色的木头，一直到画面的下边缘。木头的上面有一排接缝，seamBelowTop 是它离上边缘的距离。
-// 柜台是街上唯一的暖色的面。COUNTER_TOPS 是每个画面里柜台的上边缘
-const COUNTER = { seamBelowTop: 152 };
-const COUNTER_TOPS = { title: 536, play: 476, over: 644 };
+// 柜台：上边缘是一条亮线，下面是一块深色的木头，一直到画面的下边缘。柜台是街上唯一的暖色的面。
+// 每个画面一项：top 是柜台的上边缘，seamY 是木头上面一排接缝的位置，null 是没有接缝
+const COUNTERS = { title: { top: 536, seamY: 624 }, play: { top: 476, seamY: 628 }, over: { top: 644, seamY: null } };
 
 const FOOTLIGHT_COUNT = 40;
 const FOOTLIGHT_GROUP = 4;
@@ -79,12 +78,11 @@ function addFootlights(scene, inks) {
   return show;
 }
 
-function addCounter(scene, inks, top) {
+function addCounter(scene, inks, { top, seamY }) {
   const { width, height } = scene.scale;
   scene.add.rectangle(width / 2, (top + height) / 2, width, height - top, inks.wood);
   scene.add.rectangle(width / 2, top + PIXEL / 2, width, PIXEL, inks.cream);
-  const seamY = top + COUNTER.seamBelowTop;
-  if (seamY + PIXEL * 2 > height) return;
+  if (seamY === null) return;
   for (const column of range(20)) {
     scene.add.rectangle((column + 0.5) * PIXEL * 8, seamY, PIXEL * 7, PIXEL, inks.navy);
   }
@@ -141,7 +139,7 @@ export const houseLights = {
   grounds: {
     title(scene, inks) {
       const show = addWindows(scene, inks, 24);
-      addCounter(scene, inks, COUNTER_TOPS.title);
+      addCounter(scene, inks, COUNTERS.title);
       const showFootlights = addFootlights(scene, inks);
       show(titleWindows(TITLE_LIT_AT_REST));
       if (prefersReducedMotion()) return;
@@ -159,7 +157,7 @@ export const houseLights = {
 
     play(scene, inks) {
       const showWindows = addWindows(scene, inks, WINDOWS.top);
-      addCounter(scene, inks, COUNTER_TOPS.play);
+      addCounter(scene, inks, COUNTERS.play);
       const showFootlights = addFootlights(scene, inks);
       const windowInks = { wild: 'coral', sealed: 'mint' };
       return ({ servedWays, lostCount, secondsLeft, ending, reducedMotion }) => {
@@ -177,7 +175,7 @@ export const houseLights = {
     },
 
     over(scene, inks) {
-      addCounter(scene, inks, COUNTER_TOPS.over);
+      addCounter(scene, inks, COUNTERS.over);
       addFootlights(scene, inks);
     },
   },

@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { addGameName, addGround, addText, SIZES } from '../art.js';
+import { addGameName, addGround, addNeighbourFigure, addText, SIZES } from '../art.js';
 import { addMuteControl, addVolumeKeys, makeTouchTarget, onKeyPress } from '../controls.js';
 import { happen } from '../feel.js';
 import { currentLocale, switchToNextLocale, t } from '../i18n.js';
@@ -9,6 +9,14 @@ import { prefersReducedMotion } from '../motion.js';
 import { startAudio } from '../sounds.js';
 import { TUNING } from '../tuning.js';
 import { createLedger } from '../week.js';
+
+// 标题画面上站在柜台后面的两个人，在开始提示的左右两边：一个人的光是满的，另一个人的光快要熄灭
+const NEIGHBOURS = {
+  y: 456,
+  calm: { x: 190, person: 'baker', part: 'hand', way: 'sealed' },
+  worried: { x: 1080, person: 'lamplighter', part: 'chest', way: 'wild', litCount: 2 },
+};
+const BLINK_MILLISECONDS = 250;
 
 // 标题画面。一次按下就开始
 export class TitleScene extends Phaser.Scene {
@@ -21,6 +29,7 @@ export class TitleScene extends Phaser.Scene {
     this.starting = false;
 
     addGround(this, 'title');
+    this.addNeighbours();
     addGameName(this, width / 2, height * 0.3, 104, 'title');
     // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么。
     // tagline 说出的每一条规则在一局里再说一次，tests/game.mjs 的 TAGLINE_RULES 写出在哪里
@@ -29,7 +38,7 @@ export class TitleScene extends Phaser.Scene {
     addSmallText(width - 24, height - 24, `v${__GAME_VERSION__}`).setOrigin(1, 1);
 
     const startText = addText(this, width / 2, height * 0.63, t('start'), 36).setOrigin(0.5);
-    addSmallText(width / 2, height * 0.79, t('controls'));
+    addSmallText(width / 2, height * 0.81, t('controls'));
     // 这行文字用闪烁来提示玩家可以开始；玩家要求减少动态效果时，它保持静止
     if (!prefersReducedMotion()) this.tweens.add({ targets: startText, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
 
@@ -50,6 +59,25 @@ export class TitleScene extends Phaser.Scene {
     this.input.gamepad.on('down', () => {
       startAudio();
       this.startRound('pad');
+    });
+  }
+
+  // 快要熄灭的光与一夜里的一样闪烁；玩家要求减少动态效果时，亮边一直显示
+  addNeighbours() {
+    const { y, calm, worried } = NEIGHBOURS;
+    addNeighbourFigure(this, calm.x, y, calm);
+    const figure = addNeighbourFigure(this, worried.x, y, worried);
+    let isBlinking = false;
+    const show = () => figure.setLight(worried.way, worried.litCount, true, isBlinking);
+    show();
+    if (prefersReducedMotion()) return;
+    this.time.addEvent({
+      delay: BLINK_MILLISECONDS,
+      loop: true,
+      callback: () => {
+        isBlinking = !isBlinking;
+        show();
+      },
     });
   }
 
