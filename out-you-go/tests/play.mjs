@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { resources } from '../src/locales.js';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
-import { ACT_COOLDOWN_SECONDS, BOTS, END_REASONS, LESSON_CONTROLS, LONGEST_ROUND_SECONDS, OPENING_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
+import { ACT_COOLDOWN_SECONDS, createBots, END_REASONS, LESSON_CONTROLS, LONGEST_ROUND_SECONDS, OPENING_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
 
 // 只检查一个 mode 的检查使用它：提供两个玩家的 mode 时是这个 mode，否则是提供的那一个
 export const CHECKED_MODE = OFFERED_MODES.toSorted((first, second) => MODE_PLAYER_COUNTS[second] - MODE_PLAYER_COUNTS[first])[0];
@@ -131,12 +131,12 @@ export async function startNextRound(page, { waitForScene }, mode) {
   await waitForScene('play');
 }
 
-// 一步一步前进，直到每个玩家的动作键都有作用：一局刚刚开始的那段时间与每个玩家的冷却时间都已经过去。每个玩家都还在场上
+// 一步一步前进，直到每个玩家的动作键都有作用：一局刚刚开始的那段时间与每个玩家的冷却时间都已经过去
 const LONGEST_ACT_WAIT_SECONDS = Math.ceil(Math.max(OPENING_SECONDS, ACT_COOLDOWN_SECONDS) + 0.1);
 export const stepUntilAllCanAct = ({ stepUntil }) =>
   stepUntil('every player can act', LONGEST_ACT_WAIT_SECONDS, () => window.describeRound().players.every(({ canAct }) => canAct));
 
-// 一步一步前进，直到玩家 playerIndex 的动作键有作用。他还在场上，另一个玩家可以已经出局
+// 一步一步前进，直到玩家 playerIndex 的动作键有作用
 export const stepUntilCanAct = ({ stepUntil }, playerIndex) =>
   stepUntil(`player ${playerIndex + 1} can act`, LONGEST_ACT_WAIT_SECONDS, (index) => window.describeRound().players[index].canAct, playerIndex);
 
@@ -152,10 +152,12 @@ export function directionKeys(keys, { x, y }) {
   return codes;
 }
 
-// mode 的一局正在进行：每个玩家由自己的 bot 操作，直到这一局结束。返回每个玩家按动作键的次数
-export async function playToEnd(page, step, { mode = CHECKED_MODE, stepsPerDecision = STEPS_PER_DECISION } = {}) {
+// mode 的一局正在进行：每个玩家由自己的 bot 操作，直到这一局结束。返回每个玩家按下动作键的次数
+export async function playToEnd(page, step, { mode = CHECKED_MODE, stepsPerDecision = STEPS_PER_DECISION, seed } = {}) {
   const hold = createKeyHolder(page);
   const playerKeys = PLAYER_KEYS[mode];
+  const bots = createBots(seed);
+  const wereActing = playerKeys.map(() => false);
   const acts = playerKeys.map(() => 0);
   let roundSteps = 0;
   while (!(await isSceneActive(page, 'over'))) {
@@ -163,12 +165,11 @@ export async function playToEnd(page, step, { mode = CHECKED_MODE, stepsPerDecis
     const round = await readRound(page);
     const wanted = new Set();
     for (const [index, keys] of playerKeys.entries()) {
-      const decision = BOTS[index](round, index);
+      const decision = bots[index](round, index);
       for (const code of directionKeys(keys, decision)) wanted.add(code);
-      if (decision.act) {
-        await page.keyboard.press(keys.act);
-        acts[index] += 1;
-      }
+      if (decision.act) wanted.add(keys.act);
+      if (decision.act && !wereActing[index]) acts[index] += 1;
+      wereActing[index] = decision.act;
     }
     await hold(wanted);
     await step(stepsPerDecision);

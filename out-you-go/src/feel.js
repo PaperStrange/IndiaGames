@@ -1,26 +1,29 @@
-import { addText, PALETTE, showChoice, SIZES } from './art.js';
+import { addText, showChoice, SIZES } from './art.js';
 import { EVENTS } from './events.js';
 import { prefersReducedMotion } from './motion.js';
 import { playSound } from './sounds.js';
 
 // 事件的画面。每种 effect 都有两个样子：平时的样子，以及玩家要求减少动态效果时静止的样子
-// 经过 HUD 的文字从 HUD 的下面经过，时间与分数始终看得见
+// 经过 HUD 的文字从 HUD 的下面经过，时间与每个玩家的温暖的时间始终看得见
 const EFFECT_DEPTH = 9;
 const STILL_BURST_MILLISECONDS = 350;
 // 粒子是这么多个的时候，代替它们的静止图形是原来的大小；粒子越多，图形越大
 const STILL_BURST_COUNT = 8;
-const WORDS_MILLISECONDS = 600;
+const WORDS_MILLISECONDS = 800;
 const WORDS_TRAVEL = 48;
+// 文字向上移动时停在这条线的下面，线的上面是 HUD
+const WORDS_TOP = 130;
+const TICK_SCALE = 1.25;
 
 // 一件事发生了：播放它的声音，显示它的全部画面。id 是 src/events.js 里 EVENTS 的一项。
 // details 是这一次的情况，每种声音与 effect 从里面读取自己需要的部分：
 //   x, y      发生的位置，world 像素
-//   words     显示片刻的文字，例如 "+10"
-//   figure    得到 words 的那个图形，一个 sprite 或 image，words 出现在它的上方或者下方
+//   words     显示片刻的文字，例如 "OUT!"
+//   figure    words 属于的那个图形，一个 sprite 或 image，words 出现在它的上方或者下方
 //   notice    显示 words 的一个 text，它有自己的位置
 //   player    这件事属于哪个玩家，编号从 0 开始
-//   combo     玩家现在的 combo
 //   mark      玩家身上的标记，一个 image
+//   clock     玩家身上的时钟，一个 text
 //   buttons   { 选项: 按钮 }，chosen 是选中的选项
 //   data      交给下一个 scene 的数据
 export function happen(scene, id, details = {}) {
@@ -29,28 +32,30 @@ export function happen(scene, id, details = {}) {
   for (const [name, settings] of Object.entries(effects)) EFFECTS[name](scene, settings, details);
 }
 
-// burst 使用的粒子。显示 burst 的 scene 在 create 里执行 this.sparks = addSparks(this)
-export function addSparks(scene) {
-  return scene.add.particles(0, 0, 'spark', {
-    speed: { min: 80, max: 360 },
-    lifespan: 350,
-    scale: { start: 1, end: 0 },
-    emitting: false,
-  });
+// burst 使用的粒子。显示 burst 的 scene 在 create 里执行 this.chips = addChips(this)
+export function addChips(scene) {
+  return scene.add
+    .particles(0, 0, 'chip', {
+      speed: { min: 80, max: 360 },
+      lifespan: 350,
+      scale: { start: 1, end: 0 },
+      emitting: false,
+    })
+    .setDepth(EFFECT_DEPTH);
 }
 
-// 减少动态效果时这两种 effect 没有画面，所以使用它们的事件同时有别的 effect。单元测试检查这一点
-export const MOTION_ONLY_EFFECTS = ['shake', 'flash'];
+// 减少动态效果时这种 effect 没有画面，所以使用它的事件同时有别的 effect。单元测试检查这一点
+export const MOTION_ONLY_EFFECTS = ['shake'];
 
 export const EFFECTS = {
   // 粒子从事件的位置散开；减少动态效果时，是一个在原地停留片刻的静止图形
   burst(scene, { count }, { x, y }) {
     if (prefersReducedMotion()) {
-      const stillBurst = scene.add.image(x, y, 'burst').setScale(count / STILL_BURST_COUNT);
+      const stillBurst = scene.add.image(x, y, 'burst').setScale(count / STILL_BURST_COUNT).setDepth(EFFECT_DEPTH);
       scene.time.delayedCall(STILL_BURST_MILLISECONDS, () => stillBurst.destroy());
       return;
     }
-    scene.sparks.explode(count, x, y);
+    scene.chips.explode(count, x, y);
   },
 
   // 文字的底板从 figure 的上边缘开始，向上移动并逐渐淡出；上方的空间不够它移动时，它从 figure 的下边缘开始，向下移动。
@@ -61,24 +66,20 @@ export const EFFECTS = {
     const { centerX, top, bottom } = figure.getBounds();
     const rightmostX = scene.cameras.main.width - width / 2;
     const x = Math.min(Math.max(centerX, width / 2), rightmostX);
-    const isAbove = top >= height + WORDS_TRAVEL;
+    const isAbove = top - height - WORDS_TRAVEL >= WORDS_TOP;
     text.setPosition(x, isAbove ? top - height / 2 : bottom + height / 2);
     if (prefersReducedMotion()) {
       scene.time.delayedCall(WORDS_MILLISECONDS, () => text.destroy());
       return;
     }
     const endY = text.y + (isAbove ? -WORDS_TRAVEL : WORDS_TRAVEL);
-    scene.tweens.add({ targets: text, y: endY, alpha: 0, duration: WORDS_MILLISECONDS, onComplete: () => text.destroy() });
+    // 前半段时间里文字保持清楚
+    scene.tweens.add({ targets: text, y: endY, duration: WORDS_MILLISECONDS });
+    scene.tweens.add({ targets: text, alpha: 0, delay: WORDS_MILLISECONDS / 2, duration: WORDS_MILLISECONDS / 2, onComplete: () => text.destroy() });
   },
 
   shake(scene, { milliseconds, strength }) {
     if (!prefersReducedMotion()) scene.cameras.main.shake(milliseconds, strength);
-  },
-
-  flash(scene, { milliseconds }) {
-    if (prefersReducedMotion()) return;
-    const color = PALETTE.flash;
-    scene.cameras.main.flash(milliseconds, (color >> 16) & 0xff, (color >> 8) & 0xff, color & 0xff);
   },
 
   // 玩家身上的标记显示片刻，出现时从大变小；减少动态效果时，它保持原来的大小
@@ -96,6 +97,13 @@ export const EFFECTS = {
     notice.setText(words).setVisible(true);
     notice.getData('hideTimer')?.remove();
     notice.setData('hideTimer', scene.time.delayedCall(milliseconds, () => notice.setVisible(false)));
+  },
+
+  // 玩家身上的时钟走过一整秒时变大片刻，它没有移动，所以减少动态效果时也是这样
+  tick(scene, { milliseconds }, { clock }) {
+    clock.setScale(TICK_SCALE);
+    clock.getData('tickTimer')?.remove();
+    clock.setData('tickTimer', scene.time.delayedCall(milliseconds, () => clock.setScale(1)));
   },
 
   // 选中的按钮换成选中的样子，其余的换成平时的样子

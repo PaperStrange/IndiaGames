@@ -1,5 +1,6 @@
 import { t } from './i18n.js';
-import { chooseLook } from './look.js';
+import { chooseLook, PLAYER_STATES } from './look.js';
+import { drawBodyShape, FACE_RADII, PERSON_FIGURE } from './looks/people.js';
 import { TUNING } from './tuning.js';
 
 // 画面的全部颜色、文字与图形。颜色、文字的样子、玩家的图形与背景来自一个 look（见 src/look.js），其余图形在这里绘制。
@@ -16,20 +17,22 @@ export const PALETTE = Object.fromEntries(Object.entries(look.roles).map(([role,
 // 游戏以外的页面使用的颜色：canvas 四周的底色，与竖着拿设备时的提示文字
 export const PAGE_COLORS = { ground: look.inks[look.roles.ground], words: look.inks[look.texts.gain.ink] };
 
-// 每个玩家的 texture，按玩家编号排列：可以 dash 时的样子、dash 还不能用时的样子，以及减少动态效果时 dash 的样子
-export const PLAYER_LOOKS = [
-  { normal: 'player', cooling: 'player-cooling', dash: 'player-dash' },
-  { normal: 'player-two', cooling: 'player-two-cooling', dash: 'player-two-dash' },
-];
-
-// 玩家图形的尺寸，以及碰撞用的圆的圆心在图形里的位置
-export const PLAYER_FIGURE = look.figure;
+// 每个玩家的 texture，按玩家编号排列，每一项是一种姿势，说明在 src/looks/people.js。face 是他的脸，hole 是他的身体在墙上留下的洞
+export const PLAYER_LOOKS = ['player', 'player-two'].map((key) => ({
+  normal: key,
+  tired: `${key}-tired`,
+  dash: `${key}-dash`,
+  fly: `${key}-fly`,
+  snow: `${key}-snow`,
+}));
+export const FACE_TEXTURES = ['face', 'face-two'];
+export const HOLE_TEXTURES = ['hole', 'hole-two'];
 
 // 文字、触摸目标的尺寸下限，以及玩家标记的高度，单位是 world 像素。
 // 在 844×390 的横屏手机上 canvas 缩放到 0.54 倍：smallestText 显示为 15 CSS 像素，touchTarget 显示为 47 CSS 像素。
 export const SIZES = { smallestText: 28, touchTarget: 88, playerMark: 36 };
 
-// mote、shade、refused 与 burst 四周描边的宽度，单位是 world 像素，颜色是 role edge
+// 火、标记与 burst 四周描边的宽度，单位是 world 像素，颜色是 role edge
 const EDGE_WIDTH = 4;
 
 const FONT_FAMILY = "system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif";
@@ -80,20 +83,85 @@ export function addPlayerMark(scene, x, y, index) {
   return mark.setScale(SIZES.playerMark / mark.height);
 }
 
+// ---- 场地：地板、四面墙、墙上的开口与火 ----
+
+const WALL_THICKNESS = 16;
+// 开口的中心到两边的墙的距离，比规则里能走过去的一半宽度再多出身体的一半
+const OPENING_HALF_WIDTH = TUNING.opening.halfWidth + TUNING.player.radius / 2;
+const FIELD_DEPTH = 1;
+
+// 画出地板与四面墙，墙在 TUNING.doorways 的位置留出空隙
+export function addRoom(scene) {
+  const { walls, doorways } = TUNING;
+  const graphics = scene.add.graphics().setDepth(FIELD_DEPTH);
+  graphics.fillStyle(PALETTE.floor).fillRect(walls.left, walls.top, walls.right - walls.left, walls.bottom - walls.top);
+  graphics.fillStyle(PALETTE.wall);
+  const half = WALL_THICKNESS / 2;
+  for (const y of [walls.top, walls.bottom]) graphics.fillRect(walls.left - half, y - half, walls.right - walls.left + WALL_THICKNESS, WALL_THICKNESS);
+  for (const side of ['left', 'right']) {
+    // 每一段墙从上一个空隙的下边缘画到下一个空隙的上边缘
+    let from = walls.top;
+    for (const { y } of doorways.filter((doorway) => doorway.side === side).toSorted((first, second) => first.y - second.y)) {
+      graphics.fillRect(walls[side] - half, from, WALL_THICKNESS, Math.max(0, y - OPENING_HALF_WIDTH - from));
+      from = y + OPENING_HALF_WIDTH;
+    }
+    graphics.fillRect(walls[side] - half, from, WALL_THICKNESS, walls.bottom - from);
+  }
+}
+
+export const addFire = (scene) => scene.add.image(TUNING.fire.x, TUNING.fire.y, 'fire').setDepth(FIELD_DEPTH);
+
+// 玩家 index 的身体在墙上留下的洞，中心在 x 与 y
+export const addHole = (scene, x, y, index) => scene.add.image(x, y, HOLE_TEXTURES[index]).setDepth(FIELD_DEPTH);
+
 // 画出一个画面的背景，sceneKey 是 'title'、'play'、'pause' 或 'over'。在这个 scene 的其他对象之前调用。
 // play 的返回值是每一帧调用的函数，说明见 src/look.js 的 grounds
 export function addGround(scene, sceneKey) {
   return look.grounds[sceneKey](scene, INK_NUMBERS);
 }
 
+// 用 2D canvas 画出一个 texture，draw 收到它的 context
+function createCanvasTexture(scene, key, width, height, draw) {
+  const texture = scene.textures.createCanvas(key, width, height);
+  draw(texture.getContext());
+  texture.refresh();
+}
+
+const colorOf = (role) => look.inks[look.roles[role]];
+const FACE_OUTLINE_WIDTH = 3;
+const PLANK_MARGIN = 4;
+
+// 一个圆的脸：白色的部分由 setTint 上色，眼睛、眉毛与轮廓留着 faceInk 的颜色
+function drawFace(context, radius) {
+  const middle = radius + FACE_OUTLINE_WIDTH;
+  const fillDisc = (color, x, y, discRadius) => {
+    context.fillStyle = color;
+    context.beginPath();
+    context.arc(x, y, discRadius, 0, Math.PI * 2);
+    context.fill();
+  };
+  fillDisc(colorOf('faceInk'), middle, middle, middle);
+  fillDisc('#ffffff', middle, middle, radius);
+  for (const side of [-1, 1]) fillDisc(colorOf('faceInk'), middle + side * radius * 0.4, middle - radius * 0.1, radius * 0.14);
+  context.fillRect(middle - radius * 0.3, middle + radius * 0.42, radius * 0.6, 2.5);
+}
+
 function createPlayerTextures(scene) {
-  const { width, height } = PLAYER_FIGURE;
+  const { width, height } = PERSON_FIGURE;
   PLAYER_LOOKS.forEach((textureKeys, index) => {
-    for (const [state, key] of Object.entries(textureKeys)) {
-      const texture = scene.textures.createCanvas(key, width, height);
-      look.players[index][state](texture.getContext(), look.inks);
-      texture.refresh();
+    for (const state of PLAYER_STATES) {
+      createCanvasTexture(scene, textureKeys[state], width, height, (context) => look.players[index][state](context, look.inks));
     }
+    const faceSize = 2 * (FACE_RADII[index] + FACE_OUTLINE_WIDTH);
+    createCanvasTexture(scene, FACE_TEXTURES[index], faceSize, faceSize, (context) => drawFace(context, FACE_RADII[index]));
+    // 墙上的洞：一块木板，光从身体的形状里透出来
+    createCanvasTexture(scene, HOLE_TEXTURES[index], width, height, (context) => {
+      context.fillStyle = colorOf('edge');
+      context.fillRect(0, 0, width, height);
+      context.fillStyle = colorOf('wall');
+      context.fillRect(PLANK_MARGIN, PLANK_MARGIN, width - 2 * PLANK_MARGIN, height - 2 * PLANK_MARGIN);
+      drawBodyShape(context, index, colorOf('light'));
+    });
   });
 }
 
@@ -101,38 +169,28 @@ export function createTextures(scene) {
   createPlayerTextures(scene);
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
 
-  // 菱形的边是斜的：边向外移动 EDGE_WIDTH 时，顶点向外移动它的 √2 倍
-  const moteRadius = TUNING.mote.radius;
-  const moteEdgeRadius = moteRadius + EDGE_WIDTH * Math.SQRT2;
-  const moteCentre = Math.ceil(moteEdgeRadius);
-  const fillDiamond = (color, radius) => {
-    graphics.fillStyle(color);
-    for (const tip of [-radius, radius]) {
-      graphics.fillTriangle(moteCentre, moteCentre + tip, moteCentre + radius, moteCentre, moteCentre - radius, moteCentre);
-    }
+  // 火：两根木头，上面是外面与里面两层火焰。每层火焰是一个圆与它上面的一个尖端
+  const drawFlame = (color, x, y, radius, tipHeight) => {
+    graphics.fillStyle(color).fillCircle(x, y, radius);
+    graphics.fillTriangle(x - radius * 0.94, y - radius * 0.34, x + radius * 0.94, y - radius * 0.34, x, y - tipHeight);
   };
-  fillDiamond(PALETTE.edge, moteEdgeRadius);
-  fillDiamond(PALETTE.mote, moteRadius);
-  graphics.generateTexture('mote', moteCentre * 2, moteCentre * 2);
+  const drawLogs = (color, width) => graphics.lineStyle(width, color).lineBetween(10, 58, 58, 72).lineBetween(58, 58, 10, 72);
+  drawLogs(PALETTE.faceInk, 12 + EDGE_WIDTH);
+  drawFlame(PALETTE.fire, 34, 44, 22, 42);
+  drawFlame(PALETTE.fireHeart, 34, 50, 11, 24);
+  drawLogs(PALETTE.wall, 7);
+  graphics.generateTexture('fire', 68, 80);
   graphics.clear();
 
-  const shadeRadius = TUNING.shade.radius;
-  const shadeCornerRadius = 6;
-  const shadeSize = (shadeRadius + EDGE_WIDTH) * 2;
-  graphics.fillStyle(PALETTE.edge).fillRoundedRect(0, 0, shadeSize, shadeSize, shadeCornerRadius + EDGE_WIDTH);
-  graphics.fillStyle(PALETTE.shade).fillRoundedRect(EDGE_WIDTH, EDGE_WIDTH, shadeRadius * 2, shadeRadius * 2, shadeCornerRadius);
-  graphics.fillStyle(PALETTE.shadeEye);
-  for (const eyeX of [shadeRadius * 0.6, shadeRadius * 1.4]) graphics.fillCircle(EDGE_WIDTH + eyeX, EDGE_WIDTH + shadeRadius * 0.8, 3.5);
-  graphics.generateTexture('shade', shadeSize, shadeSize);
+  graphics.fillStyle(PALETTE.chip).fillCircle(4, 4, 4);
+  graphics.generateTexture('chip', 8, 8);
   graphics.clear();
 
-  graphics.fillStyle(PALETTE.spark).fillCircle(4, 4, 4);
-  graphics.generateTexture('spark', 8, 8);
-  graphics.clear();
-
-  graphics.fillStyle(PALETTE.heart);
-  graphics.fillCircle(8, 9, 8).fillCircle(22, 9, 8).fillTriangle(0, 12, 30, 12, 15, 30);
-  graphics.generateTexture('heart', 30, 30);
+  // 'shield' 显示在刚刚站起来的玩家四周，这段时间里他不会被撞到
+  const shieldCentre = 58;
+  graphics.lineStyle(5 + EDGE_WIDTH * 2, PALETTE.edge).strokeCircle(shieldCentre, shieldCentre, 50);
+  graphics.lineStyle(5, PALETTE.control).strokeCircle(shieldCentre, shieldCentre, 50);
+  graphics.generateTexture('shield', shieldCentre * 2, shieldCentre * 2);
   graphics.clear();
 
   // 结算画面停留时间里的圆点：还没有亮的是一个圆环，亮起的是一个填满的圆
@@ -161,7 +219,7 @@ export function createTextures(scene) {
   graphics.generateTexture('sound-off', 48, 48);
   graphics.clear();
 
-  // 'refused' 显示在玩家身上，表示这次 dash 被拒绝：一个圆环，里面一条横线
+  // 'refused' 显示在玩家身上，表示这次按下没有作用：一个圆环，里面一条横线
   // growth 是这一层向外扩大的宽度：描边一层是 EDGE_WIDTH，图形自己是 0
   const refusedCentre = 30 + EDGE_WIDTH;
   const drawRefused = (color, growth) => {
@@ -187,7 +245,7 @@ export function createTextures(scene) {
     }
   };
   drawRays(PALETTE.edge, EDGE_WIDTH);
-  drawRays(PALETTE.spark, 0);
+  drawRays(PALETTE.chip, 0);
   graphics.generateTexture('burst', burstCentre * 2, burstCentre * 2);
 
   graphics.destroy();

@@ -1,4 +1,4 @@
-// 游戏的时间一步一步前进，每一步都是 1/60 秒，规则、physics 与 this.time 都按步计算。
+// 游戏的时间一步一步前进，每一步都是 1/60 秒，规则与 this.time 都按步计算。
 // 屏幕每秒画多少帧只决定一帧里走几步，所以同样的 seed 与同样的操作在每一块屏幕上得到同样的一局，检查推进的一局也是它。
 export const STEPS_PER_SECOND = 60;
 export const STEP_MILLISECONDS = 1000 / STEPS_PER_SECOND;
