@@ -1,0 +1,16 @@
+// 快速试数：node lift-your-end/model/try.mjs <局数> <secondVersion 的 JSON> [局名,局名]
+import { ROUND_ORDER } from './tuning.js';
+import { PLANS, playMany } from './play.js';
+
+const rounds = Number(process.argv[2]);
+const secondVersion = JSON.parse(process.argv[3]);
+const roundNames = process.argv[4] === undefined ? ROUND_ORDER : process.argv[4].split(',');
+for (const roundName of roundNames) {
+  for (const people of ['practised', 'strangers']) {
+    for (const plan of Object.keys(PLANS)) {
+      const total = playMany({ roundName, plan, people, rounds, seed: 20261229, secondVersion });
+      const causes = Object.entries(total.causes).map(([cause, count]) => `${cause} ${(count / rounds).toFixed(1)}`).join(', ');
+      console.log(`${roundName} ${people} ${plan}: win ${((100 * total.wins) / rounds).toFixed(0)}% panes ${(total.delivered / rounds).toFixed(1)} smashed ${(total.smashed / rounds).toFixed(1)} (${causes}) by10 ${((100 * total.resultBySecondTen) / rounds).toFixed(0)}%`);
+    }
+  }
+}

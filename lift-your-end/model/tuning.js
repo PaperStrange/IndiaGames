@@ -1,0 +1,71 @@
+// 全部可调数值。规则、机器人与表格只读取这里的值。
+// 长度单位是 world 像素（world 为 1280×720），时间单位是秒，角度单位是弧度。
+export const TUNING = {
+  view: { width: 1280, height: 720 },
+  roundSeconds: 60,
+  targetPanes: 3,
+  // 脚底可以站的范围。人物高 160，头顶上方留给招牌与时钟
+  field: { left: 0, right: 1280, top: 240, bottom: 700 },
+  // 三条车道从左到右，车道之间是安全岛。一条车道加一个安全岛正好等于玻璃的长度
+  street: { bankWidth: 315, laneWidth: 130, islandWidth: 130, laneHeadings: [1, -1, 1] },
+  worker: {
+    radius: 22,
+    walkSpeed: 270,
+    liftedWalkFactor: 0.8,
+    // 速度每秒向目标靠近的比率，数值越大，手感越轻
+    response: 9,
+    slideOutSpeed: 480,
+  },
+  pane: {
+    length: 260,
+    startY: 470,
+    handoverSeconds: 0.5,
+    smashSeconds: 2,
+  },
+  lift: {
+    raiseSeconds: 0.2,
+    clearHeight: 0.7,
+    armSeconds: 4,
+    armRecovery: 1.5,
+    tiredSeconds: 1,
+    slideSeconds: 0.6,
+    togetherSeconds: 0.25,
+    maxStrength: 3,
+  },
+  vehicles: {
+    car: { width: 88, length: 140, speed: 300, fitsUnder: true },
+    truck: { width: 100, length: 240, speed: 260, fitsUnder: false },
+  },
+  // gapSeconds 是前车车尾与后车车头之间的时间；longGapShare 是换用 longGapSeconds 的比例
+  traffic: {
+    car: { gapSeconds: [1.5, 2], longGapSeconds: [2.1, 2.5], longGapShare: 0.15 },
+    truck: { gapSeconds: [2.2, 3], longGapSeconds: [3, 3.4], longGapShare: 0.2 },
+    entryDistance: 250,
+    queueDistance: 24,
+  },
+};
+
+// 有名字的局。laneKinds 从左到右；其他键覆盖 TUNING 里同名的组
+export const ROUNDS = {
+  plainStreet: { laneKinds: ['car', 'car', 'car'] },
+  rushHour: { laneKinds: ['car', 'car', 'car'], traffic: { car: { gapSeconds: [1.4, 1.8], longGapSeconds: [2, 2.6], longGapShare: 0.15 } } },
+  truckStreet: { laneKinds: ['truck', 'car', 'truck'] },
+};
+
+export const ROUND_ORDER = ['plainStreet', 'rushHour', 'truckStreet'];
+
+function mergeValues(base, changes) {
+  const merged = { ...base };
+  for (const [key, value] of Object.entries(changes)) {
+    const isGroup = value !== null && typeof value === 'object' && !Array.isArray(value);
+    merged[key] = isGroup ? mergeValues(base[key], value) : value;
+  }
+  return merged;
+}
+
+// 一局实际使用的数值。secondVersion 传入客人在场时改动的数值，没有改动时传入 {}
+export function tuningForRound(roundName, secondVersion) {
+  const changes = ROUNDS[roundName];
+  if (changes === undefined) throw new Error(`Unknown round "${roundName}"`);
+  return mergeValues(mergeValues(TUNING, changes), secondVersion);
+}
