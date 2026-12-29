@@ -16,7 +16,8 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //   grounds  { title, play, pause, over }，每一项是 (scene, inks) => void，在画面的其他对象之前画出背景；
 //            这里的 inks 是 { 名称: 0xrrggbb }，Phaser 的对象使用这种写法。
 //            play 返回一个函数，一局进行的时候每一帧用这一刻的情况调用它：{ servedWays, lostCount, secondsLeft, ending, reducedMotion }，
-//            ending 是 null，一夜结束的时候是 'rentPaid' 或 'shopClosed'
+//            ending 是 null，一夜结束的时候是 'rentPaid' 或 'shopClosed'。
+//            over 可以读取 scene.result，那是账本刚写下的一行
 export const ROLES = ['ground', 'edge', 'wild', 'sealed', 'body', 'spark', 'control'];
 
 // title 大标题；main 正文；quiet 次要的说明；gain 得到的钱与可以点按的文字；loss 失去的钱与失败；
