@@ -358,7 +358,7 @@ async function measureLook(browser, look) {
   };
 
   // 一部分画面的全部文字与图标。音量的那一行也在里面：按下音量键之后它显示片刻。静音控件的两个状态都量。
-  // 图形与语言无关，只在第一种语言里量
+  // 图形与图标跟语言无关，只在第一种语言里量
   const measureScreens = (lang, screens) =>
     usePage(lang, async (page, stepper) => {
       for (const screen of screens) {
@@ -368,8 +368,8 @@ async function measureLook(browser, look) {
           await page.keyboard.press('Equal');
           await stepper.step();
           await measureTexts(page, screen.sceneKey, `${screen.name}, ${moment.name}, ${lang}`);
-          if (index > 0) continue;
-          if (screen.sceneKey === 'play' && lang === checkedLocales[0]) await measureFigures(page);
+          if (index > 0 || lang !== checkedLocales[0]) continue;
+          if (screen.sceneKey === 'play') await measureFigures(page);
           for (let press = 0; press < 2; press += 1) {
             await page.keyboard.press('KeyM');
             await stepper.step();
