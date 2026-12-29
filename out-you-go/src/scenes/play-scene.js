@@ -12,10 +12,12 @@ import {
   addSeams,
   addText,
   holeRimOf,
+  INSIDE_SIGN_TEXTURES,
   LONG_THREAD,
   PALETTE,
   RING_CLOSE_TEXTURES,
   SIZES,
+  STITCH_SIZE,
 } from '../art.js';
 import {
   addMuteControl,
@@ -35,7 +37,7 @@ import { addLessons } from '../lessons.js';
 import { MODE_GOAL_KEYS, PLAYER_NAME_KEYS } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import { addPerson } from '../person.js';
-import { aloneInside, createRoundState, dropRunUps, isFinale, isHeldByWall, isTap, isWithinWalls, leaderOf, roundEndReason, roundResult, stepRound, tenthsOf } from '../rules.js';
+import { aloneInside, createRoundState, dropRunUps, isFinale, isHeldByWall, isTap, isWithinWalls, leaderOf, moveOnFoot, roundEndReason, roundResult, stepRound, tenthsOf } from '../rules.js';
 import { TUNING } from '../tuning.js';
 
 // 蓄力更久的一方赢下相撞时，两个人的图形停在原地这么久。只停画面，规则与它的时钟照常前进
@@ -47,6 +49,11 @@ const PERSON_DEPTH = 3;
 const MARK_DEPTH = 6;
 // src/feel.js 的文字与图形使用的 depth
 const EFFECT_DEPTH = 9;
+// 一个人在里面、一个人在外面，两个中心隔着墙且近于 INSIDE_COVER_DISTANCE 时，两张图几乎重合。
+// 这时屋里人的身体、脸和自己的标记提到对手的全部图形上面，头旁背着对手的一侧挂一座小房子，不盖住任何一张脸
+const INSIDE_COVER_DISTANCE = 44;
+const INSIDE_DEPTH = MARK_DEPTH + 0.5;
+const INSIDE_SIGN_OFFSET = { x: 84, y: -24 };
 // 每个玩家那一组 HUD 的左边缘（world 像素）：标记、温暖的时间与 "leads"。玩家 2 的一组结束在静音控件的左边
 const HUD_LEFT_X = [22, 742];
 const LEADS_OFFSET_X = 250;
@@ -144,6 +151,7 @@ export class PlayScene extends Phaser.Scene {
     this.clocks = this.state.players.map((player, index) => addText(this, 0, 0, '', 32, CLOCK_ROLES[index]).setOrigin(0.5).setDepth(CLOCK_DEPTH).setVisible(false));
     // pausedClocks[index] 在两个人都在里面或者都在外面的时候代替它：灰色，前面是暂停的符号，没有人的时间在走
     this.pausedClocks = this.state.players.map(() => addText(this, 0, 0, '', SIZES.smallestText, 'other').setOrigin(0.5).setDepth(CLOCK_DEPTH).setVisible(false));
+    this.insideSign = addMark(INSIDE_SIGN_TEXTURES[0]).setDepth(INSIDE_DEPTH);
     this.chips = addChips(this);
     // gapSigns[index] 是玩家 index 走着撞墙时停在他上面的文字，没有时是 null
     this.gapSigns = this.state.players.map(() => null);
@@ -328,12 +336,37 @@ export class PlayScene extends Phaser.Scene {
       this.lessons.follow(index, player);
       this.followGapSign(index, player);
     });
+    this.showInsideOnTop(alone);
     this.showRug(alone);
     this.showThreads();
     // 火焰每隔 FIRE_FLICKER_SECONDS 左右翻转一次；减少动态效果时不动
     const isMirrored = !this.reducedMotion && Math.floor(this.state.elapsedSeconds / FIRE_FLICKER_SECONDS) % 2 === 1;
     this.fire.setFlipX(isMirrored).setScale(isFinale(this.state, TUNING) ? FINALE_FIRE_SCALE : 1);
     this.updateGround({ players: players.map(({ x, y }) => ({ x, y })), secondsLeft, reducedMotion: this.reducedMotion });
+  }
+
+  // alone 是 aloneInside 的结果。是否隔着墙由 moveOnFoot 回答：从屋里人走直线到对手会不会被墙挡住
+  showInsideOnTop(alone) {
+    const { players, openings } = this.state;
+    const isCovered = (index) => {
+      if (index !== alone) return false;
+      const { [index]: player, [1 - index]: rival } = players;
+      const [dx, dy] = [rival.x - player.x, rival.y - player.y];
+      return Math.hypot(dx, dy) < INSIDE_COVER_DISTANCE && moveOnFoot(player, dx, dy, openings, TUNING).isStopped;
+    };
+    this.insideSign.setVisible(false);
+    players.forEach((player, index) => {
+      const covered = isCovered(index);
+      const { body, face } = this.people[index];
+      const marks = [this.shields[index], this.refusalMarks[index]];
+      for (const part of [body, face]) part.setDepth(covered ? INSIDE_DEPTH : PERSON_DEPTH);
+      for (const mark of marks) mark.setDepth(covered ? INSIDE_DEPTH : MARK_DEPTH);
+      if (!covered) return;
+      const side = player.x >= players[1 - index].x ? 1 : -1;
+      const [x, y] = [body.x + side * INSIDE_SIGN_OFFSET.x, body.y + INSIDE_SIGN_OFFSET.y];
+      const snap = (value) => (STITCH_SIZE === undefined ? value : Math.round(value / STITCH_SIZE) * STITCH_SIZE);
+      this.insideSign.setTexture(INSIDE_SIGN_TEXTURES[index]).setPosition(snap(x), snap(y)).setVisible(true);
+    });
   }
 
   // 走着撞墙的整段时间里文字停在玩家上面。同一个玩家有片刻显示的文字时让给它，两段文字不重叠

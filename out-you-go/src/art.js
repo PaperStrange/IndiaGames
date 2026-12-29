@@ -55,6 +55,9 @@ export const RING_CLOSE_TEXTURES = [1, 2, 3, 4].map((quarters) => `ring-close-${
 // 在 844×390 的横屏手机上 canvas 缩放到 0.54 倍：smallestText 显示为 15 CSS 像素，touchTarget 显示为 47 CSS 像素。
 export const SIZES = { smallestText: 28, touchTarget: 88, playerMark: 36 };
 
+// 两个人隔着墙叠在一起时，屋里人头旁的小房子，按玩家编号排列
+export const INSIDE_SIGN_TEXTURES = ['inside-one', 'inside-two'];
+
 // 火、标记与 burst 四周描边的宽度，单位是 world 像素，颜色是 role edge
 const EDGE_WIDTH = 4;
 
@@ -456,6 +459,18 @@ function createSignTextures(scene, graphics) {
         for (const [x, y, scale] of [[0.3, 0.6, 0.85], [0.7, 0.6, 0.85], [0.5, 0.42, 1]]) graphics.fillCircle(width * x, height * y, radius * scale + growth);
       }),
     );
+  // 带烟囱的小房子
+  INSIDE_SIGN_TEXTURES.forEach((key) =>
+    generate(key, 54, 54, () =>
+      drawOutlined(PALETTE.control, (color, growth) => {
+        graphics
+          .fillStyle(color)
+          .fillTriangle(27, 6 - growth, 4 - growth, 28 + growth, 50 + growth, 28 + growth)
+          .fillRect(11 - growth, 26, 32 + 2 * growth, 22 + growth)
+          .fillRect(35 - growth, 8 - growth, 8 + 2 * growth, 16);
+      }),
+    ),
+  );
   generateCloud('puff', 72, 54, 17);
   generateCloud('breath', 48, 36, 11);
   generate('print', 18, 12, () => graphics.fillStyle(PALETTE.chip).fillEllipse(5, 6, 8, 10).fillEllipse(14, 6, 8, 10));

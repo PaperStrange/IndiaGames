@@ -932,6 +932,75 @@ const recordInkPlaces = (page, inks) =>
   }, inks);
 
 // 朝着没有开口的墙走：说明走开口的那段文字在走着撞墙的整段时间里停在图形上面，松开键或者转身走开就消失
+// 隔着墙叠在一起的两个人。inside 是屋里人的位置，outside 是对手的位置
+const COVERED_PLACES = [
+  { wall: 'the top wall', inside: { x: 640, y: 270 }, outside: { x: 640, y: 267.5 } },
+  { wall: 'the left wall', inside: { x: 461, y: 400 }, outside: { x: 458.5, y: 400 } },
+];
+
+// 屋里的那个人整个画在对手上面，头旁挂着标记；两个人分开后标记收起，depth 复原
+async function assertInsideOnTop(baseUrl) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  await watch(page, 'inside on top');
+  const stepper = await openStepped(page, `${baseUrl}?seed=7&lang=en`);
+  await startRound(page, stepper);
+  const place = async (places) => {
+    await page.evaluate((changes) => {
+      const scene = window.game.scene.getScene('play');
+      // 对手带着保护圈：屋里人也要画在它上面
+      scene.state = { ...scene.state, players: scene.state.players.map((player, index) => ({ ...player, ...changes[index] })) };
+    }, places);
+    await stepper.step();
+    return page.evaluate(() => {
+      const scene = window.game.scene.getScene('play');
+      const boxOf = (object) => {
+        const { x, y, width, height } = object.getBounds();
+        return { x, y, width, height };
+      };
+      return {
+        people: scene.people.map(({ body, face }, index) => ({
+          depths: [body.depth, face.depth],
+          markDepths: [scene.shields[index].depth, scene.refusalMarks[index].depth],
+          body: boxOf(body),
+          face: boxOf(face),
+        })),
+        sign: { shows: scene.insideSign.visible, texture: scene.insideSign.texture.key, depth: scene.insideSign.depth, box: boxOf(scene.insideSign) },
+        clocks: scene.clocks.filter((clock) => clock.visible).map(boxOf),
+      };
+    });
+  };
+  const overlaps = (one, other) =>
+    one.x < other.x + other.width && other.x < one.x + one.width && one.y < other.y + other.height && other.y < one.y + one.height;
+  const measured = [];
+  for (const { wall, inside, outside } of COVERED_PLACES) {
+    for (const seat of [0, 1]) {
+      const label = `player ${seat + 1} inside at ${wall}`;
+      const covered = [inside, { ...outside, safeSecondsLeft: 0.5 }];
+      const { people, sign, clocks } = await place(seat === 0 ? covered : covered.toReversed());
+      const [own, rival] = [people[seat], people[1 - seat]];
+      const rivalTop = Math.max(...rival.depths, ...rival.markDepths);
+      assert.ok([...own.depths, ...own.markDepths].every((depth) => depth > rivalTop), `${label}: every part is above the rival`);
+      assert.ok(sign.shows, `${label}: the sign shows`);
+      assert.equal(sign.texture, `inside-${seat === 0 ? 'one' : 'two'}`, `${label}: the sign is this player's`);
+      assert.ok(sign.depth > rivalTop, `${label}: the sign is above the rival`);
+      const { x, y, width, height } = sign.box;
+      assert.ok(x >= 0 && y >= 0 && x + width <= WORLD.width && y + height <= WORLD.height, `${label}: the sign is inside the screen`);
+      const covering = [own.face, rival.face, own.body, rival.body, ...clocks].filter((box) => overlaps(sign.box, box));
+      assert.deepEqual(covering, [], `${label}: the sign covers no face, figure or clock`);
+      measured.push(`${label}: depths ${own.depths[0]} over ${rivalTop}, sign ${x},${y} ${width}x${height}`);
+
+      const apart = [inside, { x: outside.x - 200, y: outside.y - 80, safeSecondsLeft: 0 }];
+      const after = await place(seat === 0 ? apart : apart.toReversed());
+      assert.equal(after.sign.shows, false, `${label}: apart, the sign is hidden`);
+      assert.deepEqual(after.people[0].depths, after.people[1].depths, `${label}: apart, both figures share one depth`);
+      assert.deepEqual(after.people[seat].markDepths, after.people[1 - seat].markDepths, `${label}: apart, both marks share one depth`);
+      assert.ok(after.people[seat].depths[0] < rivalTop, `${label}: apart, the depth is back to normal`);
+    }
+  }
+  passed(`a player inside and covered by the rival across a wall is drawn on top with a house beside the head (${measured.join('; ')})`);
+  await page.close();
+}
+
 // 玩家 2 在标题画面按下 Enter 并一直按住：一局开始之后，这个键的重复事件开始他的蓄力，松开就是一次冲撞。
 // 暂停时按着的键在继续之后只送来重复事件，它不开始蓄力
 async function assertHeldStart(baseUrl) {
@@ -1536,6 +1605,7 @@ try {
   await assertLostReasons(baseUrl, english);
   await assertGapSign(baseUrl, english);
   await assertHeldStart(baseUrl);
+  await assertInsideOnTop(baseUrl);
 
   // ---------- 桌面：游戏嵌入别的页面的 frame，键盘与鼠标 ----------
   for (const [variant, frameAttributes] of Object.entries(FRAME_VARIANTS)) {

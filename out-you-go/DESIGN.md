@@ -181,6 +181,9 @@ Each picture is a table of letters, one letter for one stitch, as `LONG`, `ROUND
 | Ring that closes | `ring-close-1` to `ring-close-4` (new) | 96 × 96 | A quarter, half, three quarters, full ring in `dark` | One step every 0.0875 s |
 | Star | `star` (new) | 90 × 90 | Eight points in `red`, white heart | Shown for 0.5 s |
 | Puff, breath | `puff`, `breath` (new) | 72 × 54, 48 × 36 | White cloud with the blue edge | Shown for 0.4 s, moves up by two stitches |
+| This one is inside | `inside-one`, `inside-two` | 54 × 54 | The house with a chimney from the border, in the ink of the one inside, on a margin of cloth | Shown while one player is inside, one outside, their centres are closer than 44 px and a wall stands between them. It hangs beside the head, 84 px to the side away from the rival, and moves with the figure; it is still, also with reduced motion |
+
+**Who is on top.** While the sign shows, the body, face, ring of protection and refusal mark of the one inside are drawn above everything of the rival (depth 6.5 over 6).
 
 **The room.** The walls are three stitches (18 px) of `dark`; the two doorways are gaps with a cut end. The floor is bare cloth inside the walls.
 

@@ -524,6 +524,9 @@ export const tornSampler = {
     'shield-turned': tableTexture(SHIELD_TABLES[1]),
     star: tableTexture(STAR_TABLE),
     puff: tableTexture(PUFF_TABLE),
+    // 屋里人头旁的小房子：边框里带烟囱的尖顶，用他自己的线色，四周有一格布
+    'inside-one': faceTexture(MOTIFS[0].map((row) => row.replaceAll('R', 'G')), true),
+    'inside-two': faceTexture(MOTIFS[0].map((row) => row.replaceAll('R', 'B')), true),
     ...Object.fromEntries(MOTIFS.map((table, index) => [`motif-${index + 1}`, tableTexture(table)])),
   },
 
