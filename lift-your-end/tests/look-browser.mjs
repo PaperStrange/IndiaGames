@@ -32,7 +32,7 @@ const MEASURED_SIGNS = SIGN_TEXTURES.filter((texture) => texture !== 'wait-dot-l
 const STREET_POSES = [...FIGURE_POSES.filter((pose) => pose !== 'mark'), 'pull', 'tow', 'standTired', 'liftStandTired', 'liftWalkOneTired', 'liftWalkTwoTired'];
 const OFFERED_VEHICLES = [...new Set(SITTING_ROUNDS.flatMap((roundName) => ROUNDS[roundName].laneKinds))];
 // 一局里至少要量到的图形。没有车要来的箭头（'arrow'）有意变暗，不在里面
-const EXPECTED_THINGS = [...OFFERED_VEHICLES.map((kind) => `vehicle-${kind}`), 'vehicle-car-back','arrow-lit', 'crack', 'shop', 'van', 'warning', 'signal-shape'];
+const EXPECTED_THINGS = [...OFFERED_VEHICLES.map((kind) => `vehicle-${kind}`), 'vehicle-car-back','arrow-lit', 'crack', 'shop', 'van', 'way-arrow', 'lane-sign-truck', 'lane-sign-car', 'warning', 'signal-shape'];
 const SIGNAL_KINDS = ['smash', 'delivered'];
 
 const startedAt = performance.now();
