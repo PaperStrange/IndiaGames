@@ -2,77 +2,63 @@ import { addPlayerMark, addText, fitWidth, SIZES } from './art.js';
 import { t } from './i18n.js';
 import { TUNING } from './tuning.js';
 
-// 每个玩家自己的教学：一行文字，显示在这个玩家那一侧的下边缘，写着这个玩家自己的控件。
-// 玩家自己做到了这一项，这一行就换成他还没有做到的下一项；全部做到之后，这一行消失。
-// 一个玩家的动作只改变他自己的那一行。
-// 换成新游戏时改写 LESSONS 与 locales.js 里的文字；scene 在玩家做到一项的时候调用 learn(index, id)。
-// 一局分成几个阶段的游戏里，一项教学只在它的动作起作用的那个阶段显示。
+// 每个玩家自己的教学：一段文字，在他开局时那一侧路边的下部，写着他自己的控件。
+// 他做到了这一项，文字就换成他还没有做到的下一项；全部做到之后消失。做到了的项目在这次坐下来的以后各局里不再显示。
 //
 //   id       这一项的名称
-//   control  做到它要用的动作，src/controls.js 的 controlLabelKeys 给出这个动作的控件名称
+//   control  做到它要用的动作，CONTROL_LABEL_KEYS 给出这个动作的控件名称
 //   textKey  locales.js 里的文字，{{control}} 是控件的名称
+//
+//   walk     玩家带着自己这一端走了 WALK_LESSON_SECONDS
+//   lift     两个人一起举着，一辆车从下面开过
 export const LESSONS = [
-  { id: 'gather', control: 'steer', textKey: 'lessonGather' },
-  { id: 'smash', control: 'dash', textKey: 'lessonSmash' },
+  { id: 'walk', control: 'steer', textKey: 'lessonWalk' },
+  { id: 'lift', control: 'lift', textKey: 'lessonLift' },
 ];
 
-const TEXT_SIZE = 32;
-const BOTTOM_MARGIN = 20;
-// 标记的中心与文字左边缘之间的距离。文字向右移动 MARK_SHIFT，标记与文字一起处在这一侧的中央
-const MARK_GAP = 28;
-const MARK_SHIFT = (MARK_GAP + SIZES.playerMark / 2) / 2;
-const SIDE_MARGIN = 12;
-const LESSON_DEPTH = 10;
+export const WALK_LESSON_SECONDS = 0.6;
+
+const TEXT_SIZE = 28;
+const BOTTOM_MARGIN = 12;
+const SIDE_MARGIN = 10;
+const MARK_GAP = 8;
 
 // learned 是已经做到的 id 的 Set。返回还没有做到的第一项，全部做到时返回 undefined
 export function nextLesson(learned) {
   return LESSONS.find(({ id }) => !learned.has(id));
 }
 
-// labelKeys[index] 是玩家 index 的控件名称：{ steer, dash }，值是 locales.js 里的 key。
-// 返回 { texts, learn, end }：texts[index] 是玩家 index 的那一行；learn(index, id) 表示玩家 index 做到了 id；
-// end(index) 收起玩家 index 的那一行，用在他离开场地的时候
-export function addLessons(scene, labelKeys) {
+// labelKeys[index] 是玩家 index 的控件名称：{ steer, lift }，值是 locales.js 里的 key。learned[index] 是他已经做到的 id 的数组。
+// 返回 { texts, learn, readLearned }：texts[index] 是玩家 index 的那一段；learn(index, id) 表示玩家 index 做到了 id；
+// readLearned() 返回每个玩家做到的 id 的数组
+export function addLessons(scene, labelKeys, learned, depth) {
   const { width, height } = TUNING.view;
-  const playerCount = labelKeys.length;
-  // 只有一个玩家时不需要标记说明这一行属于谁
-  const hasMark = playerCount > 1;
-  // 标记与文字一起留在这个玩家那一侧，字体比较宽的机器上也是这样
-  const widestText = width / playerCount - 2 * SIDE_MARGIN - (hasMark ? 2 * MARK_SHIFT : 0);
+  const { bankWidth } = TUNING.street;
+  const widestText = bankWidth - 2 * SIDE_MARGIN - SIZES.playerMark - MARK_GAP;
   const lessons = labelKeys.map((labels, index) => {
-    const x = (width * (index + 0.5)) / playerCount + (hasMark ? MARK_SHIFT : 0);
-    const text = addText(scene, x, height - BOTTOM_MARGIN, '', TEXT_SIZE).setOrigin(0.5, 1).setDepth(LESSON_DEPTH);
-    const mark = hasMark ? addPlayerMark(scene, x, text.y, index).setDepth(LESSON_DEPTH) : null;
-    return { labels, text, mark, learned: new Set() };
+    const left = index === 0 ? SIDE_MARGIN : width - bankWidth + SIDE_MARGIN;
+    const text = addText(scene, left + SIZES.playerMark + MARK_GAP, height - BOTTOM_MARGIN, '', TEXT_SIZE).setOrigin(0, 1).setDepth(depth);
+    const mark = addPlayerMark(scene, left + SIZES.playerMark / 2, 0, index).setDepth(depth);
+    return { labels, text, mark, learned: new Set(learned[index]) };
   });
 
-  const end = (index) => {
-    const { text, mark } = lessons[index];
-    text.setVisible(false);
-    mark?.setVisible(false);
-  };
-
-  const show = (index) => {
-    const { labels, text, mark, learned } = lessons[index];
-    const lesson = nextLesson(learned);
-    if (lesson === undefined) {
-      end(index);
-      return;
-    }
+  const show = ({ labels, text, mark, learned: done }) => {
+    const lesson = nextLesson(done);
+    text.setVisible(lesson !== undefined);
+    mark.setVisible(lesson !== undefined);
+    if (lesson === undefined) return;
     text.setText(t(lesson.textKey, { control: t(labels[lesson.control]) }));
     fitWidth(text, TEXT_SIZE, widestText);
-    const { x, y } = text.getLeftCenter();
-    mark?.setPosition(x - MARK_GAP, y);
+    mark.setY(text.getLeftCenter().y);
   };
 
   const learn = (index, id) => {
-    const { text, learned } = lessons[index];
     if (!LESSONS.some((lesson) => lesson.id === id)) throw new Error(`Unknown lesson "${id}"`);
-    if (learned.has(id)) return;
-    learned.add(id);
-    if (text.visible) show(index);
+    if (lessons[index].learned.has(id)) return;
+    lessons[index].learned.add(id);
+    show(lessons[index]);
   };
 
-  lessons.forEach((lesson, index) => show(index));
-  return { texts: lessons.map(({ text }) => text), learn, end };
+  lessons.forEach(show);
+  return { texts: lessons.map(({ text }) => text), learn, readLearned: () => lessons.map((lesson) => [...lesson.learned]) };
 }

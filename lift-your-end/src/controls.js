@@ -2,8 +2,10 @@ import * as Phaser from 'phaser';
 import { addText, SIZES } from './art.js';
 import { happen } from './feel.js';
 import { t } from './i18n.js';
+import { DUO_KEYS } from './keys.js';
+import { SECOND_VERSION_KEYS } from './round-words.js';
 import { changeVolume, HIGHEST_VOLUME_LEVEL, isMuted, toggleMuted } from './sounds.js';
-import { TUNING } from './tuning.js';
+import { SECOND_VERSION, TUNING } from './tuning.js';
 
 // 全部 scene 共用的控件：一次性的按键动作，以及屏幕上可以点按的控件。
 // 右上角从右到左依次是暂停、静音，数值是控件中心的 world 坐标。
@@ -32,51 +34,29 @@ export function onKeyPress(scene, keyName, action) {
   });
 }
 
-// 两个玩家时每个玩家的按键，按玩家编号排列，用物理位置 code 给出。
-// 玩家 1 的左手放在 W A S D 上，拇指按空格键；玩家 2 的右手放在方向键上，按 Enter 键。
-// 两组按键没有共用的键，也不用修饰键（Shift、Ctrl、Alt、Meta）与浏览器自己使用的键
-export const DUO_KEYS = [
-  { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', dash: 'Space' },
-  { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight', dash: 'Enter' },
-];
+// 此刻按住的键，按键盘上的物理位置（KeyboardEvent.code，例如 'KeyW'、'ArrowLeft'）记录，AZERTY 与 JIS 键盘上按键的位置保持不变。
+// 全部 scene 共用它，所以换画面与暂停之后，仍然按住的键继续有效
+const heldCodes = new Set();
 
-// 每个键属于哪个玩家，session log 用它读懂一次游玩：KEY_OWNERS[一局的玩家人数][玩家编号] 是 { steer: [code], act: [code] }
-const ownKeys = ({ up, left, down, right, dash }) => ({ steer: [up, left, down, right], act: [dash] });
-export const KEY_OWNERS = {
-  1: [{ steer: DUO_KEYS.flatMap((keys) => ownKeys(keys).steer), act: ['Space'] }],
-  2: DUO_KEYS.map(ownKeys),
-};
-
-// 每个动作的控件显示给玩家的名称，值是 locales.js 里的 key。KEY_LABELS 的第一层是一局的玩家人数，第二层是玩家编号
-const KEY_LABELS = {
-  1: [{ steer: 'keysSteerSolo', dash: 'keySpace' }],
-  2: [
-    { steer: 'keysSteerPlayerOne', dash: 'keySpace' },
-    { steer: 'keysSteerPlayerTwo', dash: 'keyEnter' },
-  ],
-};
-const TOUCH_LABELS = { steer: 'fingerSteer', dash: 'fingerDash' };
-const PAD_LABELS = { steer: 'padSteer', dash: 'padDash' };
-
-// inputs[index] 是玩家 index 按下开始时使用的输入方式：'keys'（键盘或鼠标）、'touch' 或 'pad'。
-// 返回每个玩家的 { steer, dash }
-export function controlLabelKeys(inputs) {
-  return inputs.map((input, index) => ({ keys: KEY_LABELS[inputs.length][index], touch: TOUCH_LABELS, pad: PAD_LABELS })[input]);
+// 在启动时调用一次。页面失去焦点之后收不到 keyup，所以那一刻全部松开
+export function trackHeldCodes() {
+  window.addEventListener('keydown', ({ code }) => heldCodes.add(code), { capture: true });
+  window.addEventListener('keyup', ({ code }) => heldCodes.delete(code), { capture: true });
+  window.addEventListener('blur', () => heldCodes.clear());
 }
 
-// 按键盘上的物理位置（KeyboardEvent.code，例如 'KeyW'、'ArrowLeft'）读取按键，AZERTY 与 JIS 键盘上按键的位置保持不变。
-// 返回一个 Set，里面是当前按住的 code。Phaser 停用这个 scene 的 Key（失去焦点、暂停、休眠）时，Set 同时清空
-export function trackHeldCodes(scene) {
-  const held = new Set();
-  const keyboard = scene.input.keyboard;
-  keyboard.on('keydown', (event) => held.add(event.code));
-  keyboard.on('keyup', (event) => held.delete(event.code));
-  const release = () => held.clear();
-  scene.game.events.on(Phaser.Core.Events.BLUR, release);
-  scene.events.on(Phaser.Scenes.Events.PAUSE, release);
-  scene.events.on(Phaser.Scenes.Events.SLEEP, release);
-  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.game.events.off(Phaser.Core.Events.BLUR, release));
-  return held;
+// 此刻两个玩家的操作，形状与 rules.js 的 step 的 inputs 相同
+export function readInputs() {
+  return DUO_KEYS.map(({ up, left, down, right, lift }) => ({
+    x: Number(heldCodes.has(right)) - Number(heldCodes.has(left)),
+    y: Number(heldCodes.has(down)) - Number(heldCodes.has(up)),
+    lift: heldCodes.has(lift),
+  }));
+}
+
+// 游戏嵌入别的页面时，方向键与空格键不滚动那个页面
+export function keepPageStill(scene) {
+  scene.input.keyboard.addCapture('SPACE,UP,DOWN,LEFT,RIGHT');
 }
 
 // 两个玩家时，画面的左半边属于玩家 1，右半边属于玩家 2。返回这个 pointer 所在一侧的玩家编号
@@ -133,13 +113,31 @@ export function addMuteControl(scene) {
   return control;
 }
 
+// 7、8、9 键打开或关闭 SECOND_VERSION 的一项，从下一局开始有效。打开的各项写在 x 与 y 的位置，全部关闭时什么也不显示。
+// 返回的函数给出现在打开的名称的数组
+const SECOND_VERSION_CODES = ['Digit7', 'Digit8', 'Digit9'];
+export function addSecondVersionKeys(scene, x, y, turnedOn) {
+  let names = turnedOn;
+  const text = addText(scene, x, y, '', SIZES.smallestText, 'other').setOrigin(0.5);
+  const show = () => text.setText(names.map((name) => t(SECOND_VERSION_KEYS[name])).join('   ')).setVisible(names.length > 0);
+  show();
+  SECOND_VERSION.forEach(({ name }, position) => {
+    onCodePress(scene, SECOND_VERSION_CODES[position], () => {
+      names = SECOND_VERSION.map((entry) => entry.name).filter((other) => names.includes(other) !== (other === name));
+      show();
+      happen(scene, 'choose', { buttons: {}, chosen: name });
+    });
+  });
+  return () => names;
+}
+
 // 音量的按键：主键盘上数字键 0 右边的两个键，左边的降低一级，右边的升高一级，每个 scene 都有。
 // 新的一级写在静音控件的下面，底板靠着画面的右边，片刻之后消失。这个位置的背景每个画面都不同，所以它使用一定有底板的 other
 const VOLUME_KEYS = { Minus: -1, Equal: 1 };
 const VOLUME_TEXT_POSITION = { x: TUNING.view.width, y: cornerY + SIZES.touchTarget / 2 + 4 };
 
 // 这一行画在调用之前创建的对象上面，之后创建的对象下面：play scene 在背景之后、场地上的图形之前调用它，
-// 所以它从不遮住玩家、mote 与 shade；其他 scene 最后调用它
+// 所以它从不遮住街上的人；其他 scene 最后调用它
 export function addVolumeKeys(scene) {
   const { x, y } = VOLUME_TEXT_POSITION;
   const text = addText(scene, x, y, '', SIZES.smallestText, 'other').setOrigin(1, 0).setVisible(false);

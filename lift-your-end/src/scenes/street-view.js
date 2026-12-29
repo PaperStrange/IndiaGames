@@ -1,0 +1,137 @@
+import { addGround, drawArms, drawPane, paneEnd, PLAYER_FIGURE, poseTexture, signalTexture, vehicleTexture } from '../art.js';
+import { prefersReducedMotion } from '../motion.js';
+
+// 把 rules.js 的一个 round 画出来：车、玻璃、两个人、手臂的力气、车道的箭头。play scene 与标题画面的试搬都使用它。
+// 车身的图形与规则里的车身一样大，人不会与车身重叠，所以人画在全部车的上面；玻璃在车与人之间，从不遮住头。
+export const STREET_DEPTHS = { building: 1, lesson: 2, arrow: 3, vehicle: 4, pane: 10, figure: 20, arms: 30, mark: 40, signal: 45 };
+
+const WALK_FRAME_DISTANCE = 26;
+const STILL_DISTANCE = 0.2;
+const ARROW_DISTANCE = 32;
+const SMASH_POSES = { worker: 'smashWorker', low: 'smashLow', tall: 'smashTall', slide: 'smashSlide' };
+const SIGNAL_PLACE = { x: 640, y: 140 };
+
+const middle = ([first, second]) => ({ x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 });
+
+// 打碎发生在哪里：某一端，或者玻璃的中间
+export const smashPlace = ({ player, ends }) => (player === null ? middle(ends) : ends[player]);
+
+export class StreetView {
+  // hudHeight 是画面上边缘 HUD 的高度，向下开的车道的箭头在它的下面。hasStreet 为 false 时只有两个人与玻璃
+  constructor(scene, round, { hasStreet, hudHeight }) {
+    this.scene = scene;
+    this.reducedMotion = prefersReducedMotion();
+    this.signal = null;
+    this.signalSecondsLeft = 0;
+    this.vehicleImages = new Map();
+    this.walkedDistances = [0, 0];
+    this.places = round.workers.map(({ x, y }) => ({ x, y }));
+
+    if (hasStreet) {
+      this.updateGround = addGround(scene, 'play');
+      scene.add.image(150, hudHeight + 76, 'shop').setDepth(STREET_DEPTHS.building);
+      scene.add.image(round.tuning.view.width - 110, hudHeight + 96, 'van').setDepth(STREET_DEPTHS.building);
+      this.signalImage = scene.add.image(SIGNAL_PLACE.x, SIGNAL_PLACE.y, signalTexture('smash')).setDepth(STREET_DEPTHS.signal).setVisible(false);
+    }
+    this.arrows = hasStreet
+      ? round.lanes.map(({ center, heading }) =>
+          scene.add
+            .image(center, heading > 0 ? hudHeight + ARROW_DISTANCE : round.tuning.view.height - ARROW_DISTANCE, 'arrow')
+            .setFlipY(heading < 0)
+            .setDepth(STREET_DEPTHS.arrow),
+        )
+      : [];
+    this.paneGraphics = scene.add.graphics().setDepth(STREET_DEPTHS.pane);
+    this.crack = scene.add.image(0, 0, 'crack').setDepth(STREET_DEPTHS.pane).setVisible(false);
+    const { width, height, centre } = PLAYER_FIGURE;
+    this.figures = round.workers.map((worker, player) =>
+      scene.add.image(worker.x, worker.y, poseTexture(player, 'stand')).setOrigin(centre.x / width, centre.y / height).setFlipX(player === 1),
+    );
+    this.armsGraphics = scene.add.graphics().setDepth(STREET_DEPTHS.arms);
+    // marks[player] 是头顶的警告标记，由 happen 的 mark 显示片刻
+    this.marks = round.workers.map(() => scene.add.image(0, 0, 'warning').setDepth(STREET_DEPTHS.mark).setVisible(false));
+    this.update(round, 0);
+  }
+
+  showSignal(kind, seconds) {
+    this.signal = kind;
+    this.signalSecondsLeft = seconds;
+    this.signalImage.setTexture(signalTexture(kind)).setVisible(true);
+  }
+
+  update(round, seconds) {
+    if (this.updateGround !== undefined) this.updateStreet(round, seconds);
+    this.updatePane(round);
+    round.workers.forEach((worker, player) => this.updateFigure(round, worker, player));
+    drawArms(this.armsGraphics, round.workers, round.tuning.lift.armSeconds);
+  }
+
+  updateStreet({ vehicles, lanes, tuning }, seconds) {
+    this.signalSecondsLeft -= seconds;
+    if (this.signal !== null && this.signalSecondsLeft <= 0) {
+      this.signal = null;
+      this.signalImage.setVisible(false);
+    }
+    this.updateGround({ signal: this.signal });
+
+    const seen = new Set();
+    for (const { id, kind, lane, y } of vehicles) {
+      seen.add(id);
+      if (!this.vehicleImages.has(id)) {
+        this.vehicleImages.set(id, this.scene.add.image(lanes[lane].center, y, vehicleTexture(kind)).setDepth(STREET_DEPTHS.vehicle));
+      }
+      this.vehicleImages.get(id).setY(y);
+    }
+    for (const [id, image] of this.vehicleImages) {
+      if (seen.has(id)) continue;
+      image.destroy();
+      this.vehicleImages.delete(id);
+    }
+    // 箭头亮着：这条车道有一辆车已经出发，车头还没有开进画面
+    this.arrows.forEach((arrow, lane) => {
+      const isComing = vehicles.some((vehicle) => {
+        if (vehicle.lane !== lane) return false;
+        const front = vehicle.y + (vehicle.heading * tuning.vehicles[vehicle.kind].length) / 2;
+        return vehicle.heading > 0 ? front < 0 : front > tuning.view.height;
+      });
+      arrow.setTexture(isComing ? 'arrow-lit' : 'arrow');
+    });
+  }
+
+  updatePane(round) {
+    const isBroken = round.phase === 'smashed';
+    this.crack.setVisible(isBroken);
+    this.paneGraphics.setAlpha(isBroken ? 0.5 : 1);
+    if (isBroken) {
+      // 碎了的玻璃留在地上，裂纹在打碎它的那一端
+      const { ends } = round.lastSmash;
+      drawPane(this.paneGraphics, ends, ends, 0);
+      const { x, y } = smashPlace(round.lastSmash);
+      this.crack.setPosition(x, y);
+      return;
+    }
+    drawPane(this.paneGraphics, round.workers.map(paneEnd), round.workers, Math.min(2, round.pane.vehiclesUnder));
+  }
+
+  updateFigure(round, worker, player) {
+    const figure = this.figures[player];
+    const before = this.places[player];
+    const moved = Math.hypot(worker.x - before.x, worker.y - before.y);
+    this.places[player] = { x: worker.x, y: worker.y };
+    figure.setPosition(worker.x, worker.y).setDepth(STREET_DEPTHS.figure + worker.y / 1000);
+    this.marks[player].setPosition(worker.x, worker.y - 190);
+    if (round.phase === 'smashed') {
+      figure.setTexture(poseTexture(player, SMASH_POSES[round.lastSmash.cause]));
+      return;
+    }
+    const isUp = worker.height >= 0.5;
+    if (moved < STILL_DISTANCE || this.reducedMotion) {
+      figure.setTexture(poseTexture(player, isUp ? 'liftStand' : 'stand'));
+      return;
+    }
+    if (Math.abs(worker.x - before.x) > STILL_DISTANCE) figure.setFlipX(worker.x < before.x);
+    this.walkedDistances[player] += moved;
+    const frame = Math.floor(this.walkedDistances[player] / WALK_FRAME_DISTANCE) % 2 === 0 ? 'One' : 'Two';
+    figure.setTexture(poseTexture(player, `${isUp ? 'liftWalk' : 'walk'}${frame}`));
+  }
+}
