@@ -1,0 +1,5 @@
+any | Aside v Act: 47.3 / 51.0; throws 9.6 / 8.6; the rival's dashes: nobody 1.6, throw 8.9, wall 1.4
+any | Act 0.15 late v Act: 34.7 / 63.7; throws 8.4 / 9.6; the rival's dashes: throw 9.8, nobody 1.6, wall 2.2
+any | Aside 0.15 late v Act: 43.7 / 54.3; throws 9.7 / 9.2; the rival's dashes: nobody 2.2, throw 9.3, wall 1.5
+any | Act 0.3 late v Act: 5.0 / 94.0; throws 5.2 / 13.3; the rival's dashes: throw 13.9, wall 2.5, nobody 1.7
+any | Aside 0.3 late v Act: 26.7 / 70.3; throws 6.7 / 12.1; the rival's dashes: nobody 2.8, throw 12.3, wall 1.7

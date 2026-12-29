@@ -93,6 +93,7 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 | 02:24, the look | 2:24 | 59% | 39% | 29% | | |
 | 05:03, the takeover | 5:03 | 3%, resets at 09:40 | 47% | 37% | 0 in the first turn | |
 | 05:31, before rows 3 to 5 | 5:31 | 9% | 49% | 38% | 246,746 at 05:35, of a window of 400,000; no threshold in the answer | no such field |
+| 06:02, before row 6 | 6:02 | 13% | 50% | 39% | 283,742 | no such field |
 
 ## Night lists
 
