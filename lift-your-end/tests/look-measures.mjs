@@ -147,6 +147,13 @@ export function measureFigure(shown, hidden, box) {
   return quantile(ascending(figureLevels.map((level) => contrast(level, groundLevel))), 1 - CLEAREST_SHARE);
 }
 
+// 画在画面上的图形的外形，形状与 outlineOverlap 的参数相同。shown 与 hidden 的说明见 measureFigure
+export function maskOf(shown, hidden) {
+  const { width, height } = shown;
+  const mask = changesIn(shown, hidden, { left: 0, top: 0, width, height }).map((change) => (change >= SMALLEST_CHANGE ? 1 : 0));
+  return { width, height, mask };
+}
+
 // 画在另一个图形上面的标记：shown 是带着标记的画面，hidden 是同一刻没有标记的画面。
 // 返回标记里最清楚的 CLEAREST_SHARE 与它们盖住的颜色之间的对比度；画面上看不到这个标记时返回 1
 export function measureMark(shown, hidden, box) {
