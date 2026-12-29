@@ -186,6 +186,42 @@ List 4 ends at about hour 9:50 (09:50 UTC). No further list before hour 16:00 is
 
 Morning record:
 
+Written at 09:26 UTC on 29 December, hour 9:26. Everything of the night is automated demo QA by agents. No person played. The version of the night is `5f5a698a`; later commits change records alone.
+
+| Item | What a player notices | Commit or report | State |
+|---|---|---|---|
+| 1 | The "longer hold throws" hint now also shows at the first two red faces; "Use a gap!" stays while you walk into a wall | `9fa79a21` | done |
+| 2 | Nothing: two checks are stricter | `5f5a698a` | done |
+| 3 | Nothing: the packed game starts from a web folder | `night-1-3.md` | done |
+| 4 | Nothing: first play, no throw hit | `night-1-4.md` | done |
+| 5 | Nothing to repair | none | no item |
+| 6 | Nothing: the bot numbers are unchanged | `night-3-6.md` | done |
+| 7 | Second play, 24 throws hit, no error; three confusing places (below) | `night-3-7.md` | done |
+| 8 | Nothing to repair | none | no item |
+| 9 | Nothing: numbers for the three decisions | `f9195368`, `night-4-9.md` | done |
+
+**Usage.** From hour 7:44 to 9:17: the 5-hour figure 23% to 34%, the week 53% to 56% (second weekly figure 40% to 40%). Over 8 briefs with the lead's calls that is about 1.4 points of the 5-hour figure and 0.4 of the week for each.
+
+**For your hands, eyes and ears**
+
+1. When both faces are red and you lose, does "the longer hold throws" come early enough, and are 3 seconds long enough to read it?
+2. Does a small clash sound different from a big one?
+3. How do the title, the pause and the result look to you?
+
+**Decisions for wave 2** (numbers from bots playing 1000 rounds in each of two styles, "usual" and "careful")
+
+1. The result counts your throws even when the other one already stood outside the house: with the usual style that is 32 of 100 counted throws, with the careful one 18.
+   - Recommended: count only throws that hit someone inside.
+   - Or: keep counting every throw.
+2. Two figures on opposite sides of a wall can cover each other, so you cannot see who is inside: this happens in 29 of 100 rounds with the usual style and in 69 of 100 with the careful one, for 1 second at the longest and in under 1% of the time.
+   - Recommended: draw the one inside on top, with a clear sign.
+   - Or: keep the two bodies apart at the wall, which changes the rules.
+3. If you keep pressing fast after digging out of the snow, you make short hops: about 2 presses come too late each time, and 24 of 100 of them hop.
+   - Recommended: for a short moment after you get up, the button makes no hop, also when you still hold it.
+   - Or: keep the hops.
+
+**What starts wave 2 at hour 16:00** (16:00 UTC): the wave card, with your three decisions. No row of wave 1 is left open. Until hour 17:00 come the theme in the room (coats, slippers, mugs) and the second set of on-screen hints without footprints; then, until hour 18:00, a first-time play and three readers of the theme; then repairs until hour 19:00.
+
 ## Cut proposals
 
 | Hour | Item | List in `DESIGN.md` (Should or Could) | Reason | The owner's decision |

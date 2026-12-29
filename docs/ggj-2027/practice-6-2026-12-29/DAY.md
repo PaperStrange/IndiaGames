@@ -83,6 +83,7 @@ The lead read the three word lists. No agent looked at a picture.
 | 1, first playable, gate 4 | `20e8cdc8` | `out-you-go-20e8cdc.html` | 1,735,220 | `30e27f5ce71c316377f57565a5970c2fa3938f6b096abbced68651f66a611b51` | "Out You Go!", title after 0.5 s, no error, no request to a server | yes | 02:07 UTC, 2:07 |
 | 2, rows 1 to 6 of wave 1 | `65d4d2db` | `out-you-go-65d4d2d.html` | 1,762,970 | `c04d2b85b6671512fc1d5ca76dad056bef5b40794f681804703fc198e0c46e7a` | "Out You Go!", title after 0.5 s, no error, no request to a server | yes | 06:54 UTC, 6:54 |
 | 3, the whole wave 1 | `769bc36e` | `out-you-go-769bc36.html` | 1,769,166 | `4b1d25bdccff244d0d85f562035344a7fbfd7069329d396875773c079de8fe5b` | "Out You Go!", title after 0.6 s, no error, no request to a server | yes | 07:45 UTC, 7:45 |
+| 4, the first night | `5f5a698a` | `out-you-go-5f5a698.html` | 1,770,045 | `2a30549472c32a05db8813ce1d92a36897585b446c577aceda302fe6a8d4e579` | "Out You Go!", title after 0.6 s, no error, no request to a server | yes | with the morning record at hour 16:00 |
 
 ## Usage readings
 
