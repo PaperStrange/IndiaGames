@@ -10,8 +10,10 @@ const PIXEL = 8;
 const WINDOWS = { rowCount: 2, columnCount: 12, width: 48, height: 32, spacingX: 72, spacingY: 48, top: 124 };
 const WINDOW_COUNT = WINDOWS.rowCount * WINDOWS.columnCount;
 
-// 柜台：上边缘是一条亮线，前面是一排方块
-const COUNTER = { top: 476, bottom: 620 };
+// 柜台：上边缘是一条亮线，下面是一块深色的木头，一直到画面的下边缘。木头的上面有一排接缝，seamBelowTop 是它离上边缘的距离。
+// 柜台是街上唯一的暖色的面。COUNTER_TOPS 是每个画面里柜台的上边缘
+const COUNTER = { seamBelowTop: 152 };
+const COUNTER_TOPS = { title: 536, play: 476, over: 644 };
 
 const FOOTLIGHT_COUNT = 40;
 const FOOTLIGHT_GROUP = 4;
@@ -77,13 +79,14 @@ function addFootlights(scene, inks) {
   return show;
 }
 
-function addCounter(scene, inks) {
-  const { width } = scene.scale;
-  const { top, bottom } = COUNTER;
-  scene.add.rectangle(width / 2, (top + bottom) / 2, width, bottom - top, inks.navy);
+function addCounter(scene, inks, top) {
+  const { width, height } = scene.scale;
+  scene.add.rectangle(width / 2, (top + height) / 2, width, height - top, inks.wood);
   scene.add.rectangle(width / 2, top + PIXEL / 2, width, PIXEL, inks.cream);
+  const seamY = top + COUNTER.seamBelowTop;
+  if (seamY + PIXEL * 2 > height) return;
   for (const column of range(20)) {
-    scene.add.rectangle((column + 0.5) * PIXEL * 8, bottom + PIXEL, PIXEL * 7, PIXEL, inks.grey);
+    scene.add.rectangle((column + 0.5) * PIXEL * 8, seamY, PIXEL * 7, PIXEL, inks.navy);
   }
 }
 
@@ -101,9 +104,10 @@ export const houseLights = {
     cream: '#fff0c2',
     grey: '#424b72',
     slate: '#6673a6',
+    wood: '#45201f',
   },
 
-  // grey 属于背景与文字的底板；玩家要看清的暗色图形使用更亮的 slate，它对 navy 的对比度在 3 以上
+  // grey 属于背景与文字的底板；玩家要看清的暗色图形使用更亮的 slate，它对 navy 与 wood 的对比度都在 3 以上
   roles: {
     ground: 'navy',
     edge: 'navy',
@@ -137,6 +141,7 @@ export const houseLights = {
   grounds: {
     title(scene, inks) {
       const show = addWindows(scene, inks, 24);
+      addCounter(scene, inks, COUNTER_TOPS.title);
       const showFootlights = addFootlights(scene, inks);
       show(titleWindows(TITLE_LIT_AT_REST));
       if (prefersReducedMotion()) return;
@@ -154,7 +159,7 @@ export const houseLights = {
 
     play(scene, inks) {
       const showWindows = addWindows(scene, inks, WINDOWS.top);
-      addCounter(scene, inks);
+      addCounter(scene, inks, COUNTER_TOPS.play);
       const showFootlights = addFootlights(scene, inks);
       const windowInks = { wild: 'coral', sealed: 'mint' };
       return ({ servedWays, lostCount, secondsLeft, ending, reducedMotion }) => {
@@ -172,6 +177,7 @@ export const houseLights = {
     },
 
     over(scene, inks) {
+      addCounter(scene, inks, COUNTER_TOPS.over);
       addFootlights(scene, inks);
     },
   },
