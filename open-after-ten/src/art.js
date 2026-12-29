@@ -91,7 +91,7 @@ export function addGround(scene, sceneKey) {
 const BODY_PIXEL = 8;
 const BODY_HALVES = [
   // 头巾
-  ['......####', '....######', '...#######', '...#######', '...###....', '...##.....', '...##..*..', '...##.....', '....#.....', '....##....', '.....#####', '....######', '..########', '.#########', '##########', '##########', '##########', '##########', '##########', '##########', '##########'],
+  ['......####', '....######', '...#######', '...#######', '...###....', '...##.####', '...##.#*##', '...##.####', '....#.####', '....##.###', '.....#....', '....######', '..########', '.#########', '##########', '##########', '##########', '##########', '##########', '##########', '##########'],
   // 高帽子
   ['.....#####', '.....#####', '.....#####', '.....#####', '...#######', '..........', '....######', '....###*##', '....######', '....######', '.....#####', '......####', '...#######', '..########', '..########', '.#########', '.#########', '.#########', '.#########', '.#########', '.#########'],
   // 短发，肩膀窄
@@ -101,24 +101,36 @@ const BODY_HALVES = [
 ];
 const BODY_OF_PERSON = { baker: 0, lamplighter: 1, reseller: 2, poster: 3, 'stranger-0': 0, 'stranger-1': 1, 'stranger-2': 2, 'stranger-3': 3 };
 
-export const bodyTexture = (person) => `body-${BODY_OF_PERSON[person]}`;
+// isWorried 是光快要熄灭时的脸
+export const bodyTexture = (person, isWorried = false) => `body-${BODY_OF_PERSON[person]}${isWorried ? '-worried' : ''}`;
 export const partTexture = (part, way, litCount) => `part-${part}-${way}-${litCount}`;
+const alarmTexture = (part) => `alarm-${part}`;
 export const wantTexture = (way) => `want-${way}`;
 export const fruitTexture = (way) => `fruit-${way}`;
+
+// 嘴在眼睛下面第二行的中间，宽两个方块。平常是一条短线；担心的时候嘴张开，眼睛也高一倍
+const MOUTH = { width: 2 * BODY_PIXEL, calmHeight: 4, worriedHeight: 10 };
 
 function createBodyTextures(graphics) {
   BODY_HALVES.forEach((rows, body) => {
     const columnCount = rows[0].length * 2;
-    rows.forEach((half, row) => {
-      const line = half + [...half].reverse().join('');
-      [...line].forEach((square, column) => {
-        if (square === '.') return;
-        graphics.fillStyle(square === '*' ? PALETTE.spark : PALETTE.body);
-        graphics.fillRect(column * BODY_PIXEL, row * BODY_PIXEL, BODY_PIXEL, BODY_PIXEL);
+    const mouthY = (rows.findIndex((half) => half.includes('*')) + 2) * BODY_PIXEL;
+    for (const isWorried of [false, true]) {
+      const eyeHeight = BODY_PIXEL * (isWorried ? 2 : 1);
+      rows.forEach((half, row) => {
+        const line = half + [...half].reverse().join('');
+        [...line].forEach((square, column) => {
+          if (square === '.') return;
+          graphics.fillStyle(PALETTE.body).fillRect(column * BODY_PIXEL, row * BODY_PIXEL, BODY_PIXEL, BODY_PIXEL);
+          // 眼睛从上一行开始，下一行的方块不会盖住它
+          if (square === '*') graphics.fillStyle(PALETTE.spark).fillRect(column * BODY_PIXEL, (row + 1) * BODY_PIXEL - eyeHeight, BODY_PIXEL, eyeHeight);
+        });
       });
-    });
-    graphics.generateTexture(`body-${body}`, columnCount * BODY_PIXEL, rows.length * BODY_PIXEL);
-    graphics.clear();
+      const mouthHeight = isWorried ? MOUTH.worriedHeight : MOUTH.calmHeight;
+      graphics.fillStyle(PALETTE.edge).fillRect((columnCount * BODY_PIXEL - MOUTH.width) / 2, mouthY, MOUTH.width, mouthHeight);
+      graphics.generateTexture(`body-${body}${isWorried ? '-worried' : ''}`, columnCount * BODY_PIXEL, rows.length * BODY_PIXEL);
+      graphics.clear();
+    }
   });
 }
 
@@ -180,18 +192,35 @@ function drawPartBlock(graphics, part, block, isLit, litColor) {
   else graphics.lineStyle(3, PALETTE.body).strokeRoundedRect(x + 1.5, y + 1.5, width - 3, height - 3, Math.max(1, radius - 2));
 }
 
+// 光快要熄灭时，机器部分四周的一圈亮边的宽度。它的 texture 在左、右与上面比机器部分大 ALARM_MARGIN，
+// 在下面大 ALARM_BELOW：那里是柜台的亮线，亮边停在亮线里
+const ALARM_WIDTH = 9;
+const ALARM_MARGIN = EDGE_WIDTH + ALARM_WIDTH;
+const ALARM_BELOW = 8;
+
+// 整个机器部分的外形，向外扩大 growth 像素
+function drawPartOutline(graphics, part, growth) {
+  if (part === 'eye') {
+    graphics.fillCircle(EYE.x, EYE.y, EYE.outer + growth);
+    return;
+  }
+  for (const { x, y, width, height, radius } of PART_BLOCKS[part]) {
+    graphics.fillRoundedRect(x - growth, y - growth, width + 2 * growth, height + 2 * growth, radius + growth);
+  }
+}
+
 function createPartTextures(graphics) {
   for (const part of PARTS) {
+    graphics.translateCanvas(ALARM_MARGIN, ALARM_MARGIN).fillStyle(PALETTE.spark);
+    drawPartOutline(graphics, part, ALARM_MARGIN);
+    graphics.generateTexture(alarmTexture(part), PART_SIZE.width + 2 * ALARM_MARGIN, PART_SIZE.height + ALARM_MARGIN + ALARM_BELOW);
+    graphics.clear();
+
     for (const way of WAYS) {
       for (let litCount = 0; litCount <= TUNING.light.blocks; litCount += 1) {
         // 一层背景的颜色让方块与后面的身体分开
         graphics.fillStyle(PALETTE.edge);
-        if (part === 'eye') graphics.fillCircle(EYE.x, EYE.y, EYE.outer + EDGE_WIDTH);
-        else {
-          for (const { x, y, width, height, radius } of PART_BLOCKS[part]) {
-            graphics.fillRoundedRect(x - EDGE_WIDTH, y - EDGE_WIDTH, width + 2 * EDGE_WIDTH, height + 2 * EDGE_WIDTH, radius + EDGE_WIDTH);
-          }
-        }
+        drawPartOutline(graphics, part, EDGE_WIDTH);
         for (let block = 0; block < TUNING.light.blocks; block += 1) drawPartBlock(graphics, part, block, block < litCount, PALETTE[way]);
         if (part === 'eye') graphics.fillStyle(litCount > 0 ? PALETTE.spark : PALETTE.body).fillCircle(EYE.x, EYE.y, EYE.pupil);
         graphics.generateTexture(partTexture(part, way, litCount), PART_SIZE.width, PART_SIZE.height);
@@ -199,6 +228,30 @@ function createPartTextures(graphics) {
       }
     }
   }
+}
+
+// 一个站在柜台后面的邻居，脚的中心在 x 左边、y 下面 80 像素的地方：身体在左边，他的机器部分放在柜台上，一只手臂连着两者。
+// way 是 null 时光是 sealed 的颜色。返回的 container 的 data 里有 part；
+// setLight(way, litCount, isAlarmed, isBlinking) 换成此刻的光：isAlarmed 时脸是担心的样子，机器部分的四周有一圈亮边；
+// isBlinking 是闪烁里变暗的半拍，那时亮边不显示
+const BODY_X = -72;
+const PART_X = 92;
+const PART_Y = 10;
+const FEET_Y = 80;
+const ARM = { x: 10, y: 68, width: 150, height: 24 };
+export function addNeighbourFigure(scene, x, y, { person, part, way }) {
+  const arm = scene.add.image(ARM.x, ARM.y, 'arm');
+  const alarm = scene.add.image(PART_X, PART_Y - PART_SIZE.height / 2 - ALARM_MARGIN, alarmTexture(part)).setOrigin(0.5, 0).setVisible(false);
+  const body = scene.add.image(BODY_X, FEET_Y, bodyTexture(person)).setOrigin(0.5, 1);
+  const image = scene.add.image(PART_X, PART_Y, partTexture(part, way ?? 'sealed', TUNING.light.blocks));
+  const figure = scene.add.container(x, y, [arm, alarm, body, image]).setData({ part: image });
+  figure.setLight = (litWay, litCount, isAlarmed, isBlinking = false) => {
+    image.setTexture(partTexture(part, litWay ?? 'sealed', litCount)).setAlpha(isBlinking ? 0.45 : 1);
+    alarm.setVisible(isAlarmed && !isBlinking);
+    body.setTexture(bodyTexture(person, isAlarmed));
+    return figure;
+  };
+  return figure;
 }
 
 // 一片叶子的外形，从 (x, y) 向右上方伸出，length 是它的长度
@@ -383,6 +436,7 @@ export function createTextures(scene) {
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
   createBodyTextures(graphics);
   createPartTextures(graphics);
+  graphics.fillStyle(PALETTE.body).fillRect(0, 0, ARM.width, ARM.height).generateTexture('arm', ARM.width, ARM.height).clear();
   createWantTextures(graphics);
   createFruitTextures(graphics);
   createShopTextures(graphics);

@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
 import {
   addGround,
+  addNeighbourFigure,
   addPlate,
   addText,
   bodyTexture,
@@ -11,7 +12,6 @@ import {
   GLOW_EDGES,
   KNIFE_LOOKS,
   PALETTE,
-  partTexture,
   SIZES,
   toolTexture,
   wantTexture,
@@ -67,9 +67,7 @@ const SPEECH_DEPTH = 8;
 const NEIGHBOUR_Y = 396;
 const BOARD_Y = 556;
 const KNIFE_Y = 436;
-// 邻居的身体在位置中心的左边，机器部分与要买的果子在右边，刀不遮住它们
-const BODY_X = -72;
-const PART_X = 92;
+// 要买的果子在机器部分的上面，刀不遮住它们
 const WANT = { x: 132, y: -92 };
 // 柜台的上边缘。手指点在它上面时转到那个人面前，点在它下面时切
 const COUNTER_TOP = 476;
@@ -79,7 +77,7 @@ const GLOW_SPEED = 190;
 const GLOW_HEIGHT_OUTSIDE = 24;
 const SLICE_GAP = 18;
 
-// 光快要熄灭的时候闪烁：还亮着这么多块，每秒两次
+// 光快要熄灭的时候，邻居的脸变成担心的样子，机器部分的亮边与光轮流闪烁：还亮着这么多块，每秒两次
 const BLINK_BLOCKS = 2;
 const BLINK_SECONDS = 0.5;
 
@@ -339,12 +337,12 @@ export class PlayScene extends Phaser.Scene {
       sale: () => {
         this.lessons.learn('cut');
         const figure = this.takeFigure(seat);
-        this.showPart(figure, neighbour, TUNING.light.blocks);
+        figure.setLight(neighbour.way, TUNING.light.blocks, false);
         happen(this, 'sale', { words: `+${happening.coins}`, figure, neighbour: figure });
       },
       lightOut: () => {
         const figure = this.takeFigure(seat);
-        this.showPart(figure, neighbour, 0);
+        figure.setLight(neighbour.way, 0, true);
         if (isAsking(neighbour)) this.speech.setVisible(false);
         happen(this, 'lightOut', { words: happening.coins === 0 ? '…' : String(happening.coins), figure, neighbour: figure });
       },
@@ -395,14 +393,8 @@ export class PlayScene extends Phaser.Scene {
 
   // 有故事的客人在回答之前没有要买的果子，身上的光是 sealed 的颜色
   addNeighbour(x, neighbour) {
-    const body = this.add.image(BODY_X, 80, bodyTexture(neighbour.person)).setOrigin(0.5, 1);
-    const part = this.add.image(PART_X, 10, partTexture(neighbour.part, neighbour.way ?? 'sealed', TUNING.light.blocks));
     const want = this.add.image(WANT.x, WANT.y, wantTexture(neighbour.way ?? 'sealed')).setVisible(neighbour.way !== null);
-    return this.add.container(x, NEIGHBOUR_Y, [body, part, want]).setData({ part, want });
-  }
-
-  showPart(figure, { part, way }, litCount) {
-    figure.getData('part').setTexture(partTexture(part, way ?? 'sealed', litCount)).setAlpha(1);
+    return addNeighbourFigure(this, x, NEIGHBOUR_Y, neighbour).add(want).setData({ want });
   }
 
   // ---- 画面 ----
@@ -418,9 +410,9 @@ export class PlayScene extends Phaser.Scene {
       if (isBegun) this.waitingPieces[seat].setTexture(fruitTexture(neighbour.way));
       const figure = this.neighbourFigures[seat];
       const litCount = litBlocks(neighbour, this.rules);
-      this.showPart(figure, neighbour, litCount);
-      const isDim = litCount <= BLINK_BLOCKS && !this.reducedMotion && state.elapsedSeconds % BLINK_SECONDS > BLINK_SECONDS / 2;
-      figure.getData('part').setAlpha(isDim ? 0.45 : 1);
+      const isAlarmed = litCount <= BLINK_BLOCKS;
+      const isBlinking = isAlarmed && !this.reducedMotion && state.elapsedSeconds % BLINK_SECONDS > BLINK_SECONDS / 2;
+      figure.setLight(neighbour.way, litCount, isAlarmed, isBlinking);
     });
     this.refreshShelf();
     this.refreshAnswers();
