@@ -28,3 +28,4 @@
 | S8 | "I tell three sounds from my kitchen, and you all point at the wrong person." | Each person picks the sounds of the place they come from, and the group guesses whose they are. | M9 | From outside the owner's requests: a round of answers to the question of the theme itself |
 
 S1 is pitch 1, S2 is pitch 2 and S3 is pitch 3 in `pitches.md`.
+The other seeds carry these numbers: S4 is 5, S5 is 6, S6 is 7, S7 is 8 and S8 is 9.
