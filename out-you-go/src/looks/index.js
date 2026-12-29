@@ -7,4 +7,4 @@ import { tornSampler } from './torn-sampler.js';
 export const LOOKS = [plain, slant, houseLights, tornSampler];
 
 // 游戏使用的 look
-export const GAME_LOOK_ID = 'plain';
+export const GAME_LOOK_ID = 'torn-sampler';
