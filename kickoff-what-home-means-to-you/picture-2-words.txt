@@ -1,0 +1,31 @@
+<title>The pale background</title>
+<title>The playing field, a paved lane between two doormats</title>
+<title>The red front door</title>
+<title>The blue front door</title>
+<title>The ring round the red doormat</title>
+<title>The red doormat</title>
+<title>The ring round the blue doormat</title>
+<title>The blue doormat</title>
+<title>A ginger cat asleep by the red doormat</title>
+<title>A grey cat in a red scarf, asleep by the red doormat</title>
+<title>A cream cat in a red scarf, asleep on the red doormat</title>
+<title>A ginger cat in a red scarf, asleep on the red doormat</title>
+<title>A grey cat asleep by the red doormat</title>
+<title>A brown cat in a red scarf, asleep by the red doormat</title>
+<title>A cream cat in a red scarf, asleep near the red doormat</title>
+<title>A brown cat with no scarf, strolling in the lane</title>
+<title>A grey cat with no scarf, strolling in the lane</title>
+<title>The red player, standing by a crowd of cats and holding up a hand to stop the blue player</title>
+<title>The red tin of cat treats, held low by the red player</title>
+<title>The blue player, running towards the red doormat with a tin held out to lure the cats</title>
+<title>The blue tin of cat treats in the outstretched hand of the blue player</title>
+<title>Speed lines behind the blue player</title>
+<title>Footprints leading away from the bare blue doormat</title>
+<title>The counter of the red player</title>
+<text x="175" y="102" font-family="Arial, sans-serif" font-weight="bold" font-size="56" text-anchor="middle" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#ffffff">Cats 7</text>
+<title>The clock with the time left</title>
+<text x="640" y="105" font-family="Arial, sans-serif" font-weight="bold" font-size="62" text-anchor="middle" textLength="140" lengthAdjust="spacingAndGlyphs" fill="#1b1b1f">1:05</text>
+<title>The counter of the blue player</title>
+<text x="1105" y="102" font-family="Arial, sans-serif" font-weight="bold" font-size="56" text-anchor="middle" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#ffffff">Cats 0</text>
+<title>The goal line</title>
+<text x="640" y="668" font-family="Arial, sans-serif" font-weight="bold" font-size="40" text-anchor="middle" textLength="1120" lengthAdjust="spacingAndGlyphs" fill="#1b1b1f">Most cats on your mat wins. Rattle your tin to call them!</text>
