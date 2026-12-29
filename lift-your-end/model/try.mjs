@@ -1,9 +1,9 @@
-// 快速试数：node lift-your-end/model/try.mjs <局数> <secondVersion 的 JSON> [局名,局名]
+// 快速试数：node lift-your-end/model/try.mjs <局数> <none 或 SECOND_VERSION 的名字,名字> [局名,局名]
 import { ROUND_ORDER } from './tuning.js';
 import { PLANS, playMany } from './play.js';
 
 const rounds = Number(process.argv[2]);
-const secondVersion = JSON.parse(process.argv[3]);
+const secondVersion = process.argv[3] === 'none' ? [] : process.argv[3].split(',');
 const roundNames = process.argv[4] === undefined ? ROUND_ORDER : process.argv[4].split(',');
 for (const roundName of roundNames) {
   for (const people of ['practised', 'strangers']) {

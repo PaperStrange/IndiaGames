@@ -1,7 +1,7 @@
-// 看一局的经过：node lift-your-end/model/trace.mjs <局名> <plan> <people> <seed> <到第几秒> [secondVersion]
+// 看一局的经过：node lift-your-end/model/trace.mjs <局名> <plan> <people> <seed> <到第几秒> [SECOND_VERSION 的名字,名字]
 import { playRound } from './play.js';
 
-const [roundName, plan, people, seed, untilSeconds, secondVersion = '{}'] = process.argv.slice(2);
+const [roundName, plan, people, seed, untilSeconds, secondVersion] = process.argv.slice(2);
 let nextPrintSeconds = 0;
 playRound({
   roundName,
@@ -9,7 +9,7 @@ playRound({
   people,
   seed: Number(seed),
   roundNumber: 0,
-  secondVersion: JSON.parse(secondVersion),
+  secondVersion: secondVersion === undefined ? [] : secondVersion.split(','),
   watch(before, after, events, inputs) {
     if (after.elapsedSeconds > Number(untilSeconds)) return;
     const important = events.filter((event) => event.type !== 'lift');

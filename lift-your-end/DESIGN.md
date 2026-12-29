@@ -1,18 +1,18 @@
 # Lift Your End!
 
-1. **The feeling:** "Together!" (hypothesis). It comes at about second 4, when the first car drives through under the glass (middle of 600 rounds of strangers: second 3.6), and the sign for a watcher is that both lift keys go down within a quarter of a second and one of the two calls "Now!" or "Up!".
-2. **The best plan and its answer:** The plan in which one player carries the round alone wins 0%, the pair that works together 92% (strangers 64%). The pair's best plan of round one is to walk one behind the other and lift for each car, it wins 92% there and loses in the changed round, 5%, where walking side by side with the glass along the street wins 93%.
-3. **The numbers of the second version:** `targetPanes` 3 → 4 (best plan of round one, practised pair 92% → 68%, strangers 64% → 28%); `traffic.car.longGapShare` 0.15 → 0.5 (side by side, practised 57% → 99%, strangers 22% → 70%, so on Plain Street both ways are then worth the same); `worker.walkSpeed` 270 → 310 (help for a pair that keeps losing: strangers 64% → 74%).
+1. **The feeling:** "Together!" (hypothesis). It comes at about second 5, when the first car drives through under the glass (middle of 600 rounds: second 4.8 for strangers, 3.9 for a practised pair), and the sign for a watcher is that both lift keys go down within a quarter of a second and one of the two calls "Now!" or "Up!".
+2. **The best plan and its answer:** One player who carries the round alone wins 0% in every plan that reads only the screen, the pair that works together 96% (strangers 72%). The pair's best plan of round one is to walk one behind the other and lift for each car, it wins 96% there and loses in the changed round, 7%, where turning the glass for the trucks and lifting for the cars wins 95% (strangers 72%, 5% and 45%).
+3. **The numbers of the second version:** one pane more than the round has, `extraPanes` 0 → 1 (best plan of round one, practised 96% → 82%, strangers 72% → 38%); the heavier glass, `worker.response` 14 → 9 (96% → 94%, strangers 72% → 67%); quick shoes, `worker.walkSpeed` 270 → 310 on Plain Street and in Rush Hour only (96% → 97%, strangers 72% → 80%).
 
-Every sentence here on fun, laughter, understanding or how something feels is a hypothesis. Numbers marked [M] come from an agent model: two programs that exchange nothing play the real rule of the game, 600 rounds for each value. `model/TABLES.md` holds every table with its command and seed. "Strangers" and "practised" are pairs with assumed mistakes, listed there.
+Every sentence here on fun, laughter, understanding or how something feels is a hypothesis. Numbers marked [M] come from an agent model: two programs that exchange nothing play the real rule of the game, 600 rounds for each value. `model/TABLES.md` holds every table with its command and seed. "Strangers" and "practised" are pairs with assumed mistakes, listed there. Numbers marked [C] come from the check by the game master, `CHECK-BRIEF.md`.
 
 ## Brief
 
 **Genre.** Two people on one side against the clock.
 
-**The rule in one sentence.** You two carry one pane of glass across a busy street, both lift at the same moment to let a car drive through underneath, and three whole panes on the other side beat the street.
+**The rule in one sentence.** You two carry one pane of glass across a busy street, both lift at the same moment to let a car drive through underneath, and enough whole panes on the other side beat the street.
 
-**Goal line.** "Three whole panes in 60 seconds!"
+**Goal line.** "Three whole panes in 60 seconds!" On Truck Street it reads "Two whole panes in 60 seconds!". The number is `round.panesNeeded`, and as many outlines of panes stand at the top.
 
 **Who plays.** Two people at one keyboard, on the same side. Both win the round or both lose it.
 
@@ -22,7 +22,7 @@ Every sentence here on fun, laughter, understanding or how something feels is a 
 
 **The view.** The street is seen from above, and the people and vehicles on it stand upright like figures of road signs. A figure is 160 high and is drawn upwards from its feet. The rule knows only the feet: a circle with a radius of 22. What stands lower on the screen is drawn in front. The feet stay between y = 240 and y = 700, so a head never goes above y = 62 and the goal line, the clock and the panes have the strip above it.
 
-**The picture of the tenth second.** A blue ground with three vertical lanes. A sign man with a helmet and a sign man with a suitcase stand on the two sides of a lane, with one long pane between them. A car is coming down that lane. One end of the glass is already up and the other is still low, so the pane hangs crooked. Three outlines of panes stand at the top, one of them filled or all still open, with the clock beside them. *What wins:* full outlines. *Who is ahead:* the pair when more outlines are full than the clock has thirds used up; the clock is a bar cut into three parts for that reason. By second 10 a car has passed under the glass, or a pane has been delivered or smashed, in 100% of the rounds with the best plan [M]. A pane has been delivered or smashed by then in 50% (practised) and 55% (strangers) [M].
+**The picture of the tenth second.** A blue ground with three vertical lanes. A sign man with a helmet and a sign man with a suitcase stand on the two sides of a lane, with one long pane between them. A car is coming down that lane. One end of the glass is already up and the other is still low, so the pane hangs crooked. Three outlines of panes stand at the top, often with the first one just filled, and the clock beside them. *What wins:* full outlines. *Who is ahead:* the clock is a bar cut into as many parts as the round has panes, and the pair is ahead when more outlines are full than parts are used up. With the best plan a pane has been delivered or smashed by second 10 in 82% of the rounds (practised) and 70% (strangers), and in 100% a car has passed under by then or one of the two has happened [M].
 
 **Keys.** Player 1 walks with W, A, S, D and holds Space to lift the own end. Player 2 walks with the arrow keys and holds Enter. Keys alone; no other key has a use in the round.
 
@@ -33,23 +33,26 @@ All values stand in `model/tuning.js`. Lengths are pixels of a world of 1280 × 
 - **Street.** From left to right: a bank of 315, then three lanes of 130 with two islands of 130 between them, and a bank of 315. The first and third lane run down the screen, the middle one runs up.
 - **Pane.** 260 long, which is one lane and one island. So when both walk one behind the other from kerb to kerb, both arrive at the same time.
 - **Walking.** Full speed 270 a second, 80% of it with the own end lifted.
-- **Steering.** Each worker asks for a speed of the own end. The mean of the two speeds moves the pane, and their difference across the pane turns it. The difference along the pane cancels out. The pane approaches the asked speed with a rate of 9 a second, which gives it weight. Four things follow:
+- **Steering.** Each worker asks for a speed of the own end. The mean of the two speeds moves the pane, and their difference across the pane turns it. The difference along the pane cancels out. The pane approaches the asked speed with a rate of 14 a second, which gives it weight. Four things follow:
   - both the same way: full speed;
   - one alone along the pane: the partner is dragged, at half speed;
   - one alone across the pane: only the own end swings, at full speed;
   - both apart along the pane: nothing moves and nothing shakes.
 - **Lift.** An end is up 0.2 seconds after the press; it counts as high from 70% of the height. Cars pass under when both ends are high. Arms last 4 seconds, come back at 1.5 seconds for each second of rest, and rest for 1 second after they have given out.
 - **Slide.** When one end is high and the other is low for more than 0.6 seconds, the pane slides off the low end.
-- **Vehicles.** A car is 88 wide and 140 long, drives 300 a second and fits under. The time between two cars is 1.5 to 2.0 seconds, and 2.1 to 2.5 in 15% of the cases. A truck is 100 wide and 240 long, drives 260 a second and is too tall. The time between two trucks is 2.2 to 3.0 seconds, and 3.0 to 3.4 in 20%. A vehicle enters 250 before the edge of the picture; an arrow at the end of its lane lights up from that moment.
+- **Vehicles.** A car is 88 wide and 140 long, drives 300 a second and fits under. On Plain Street the time between two cars is 1.5 to 2.0 seconds, and 2.1 to 2.5 in 15% of the cases. A truck is 100 wide and 240 long, drives 260 a second and is too tall. A vehicle enters 250 before the edge of the picture; an arrow at the end of its lane lights up from that moment.
+- **Opening.** The first lane is empty when a round begins, and its first vehicle reaches the glass at second 4.0 (`traffic.firstAtGlassSeconds`), in every round. Its arrow lights at second 1.6 for a car and 1.2 for a truck. The other two lanes are busy from the start.
 - **Smash.** Four causes, each with its own sign: a worker is touched by a vehicle; a vehicle meets a low pane; a truck meets the pane; the pane slides off. The vehicle stops at a worker and never drives over one. The knocked figure slides to the kerb. 2 seconds later both stand with a new pane at the shop from which this one had come.
 - **Delivery.** A pane counts when both workers have left the last lane. After 0.5 seconds the next pane is in the same hands and goes back the other way, so who walks in front changes with every pane.
-- **Round.** 60 seconds, three panes. The third pane ends the round at once, after 38 seconds (practised) or 44 (strangers) on average [M].
+- **Round.** 60 seconds; three panes on Plain Street and in Rush Hour, two on Truck Street. The last pane ends the round at once, on Plain Street after 35 seconds (practised) or 42 (strangers) on average [M].
+
+**The numbers of the second version** are the list `SECOND_VERSION` in `model/tuning.js`. `createRoundState(roundName, seed, secondVersion)` takes an array of their names: `onePaneMore`, `heavierGlass`, `quickShoes`. A change counts from the next round on, never inside a running one. `quickShoes` has no effect on Truck Street: there it brings a pair that waits for a gap close to the pair that turns the glass [C].
 
 **The shared thing that both can lose.** The pane in their hands, and with it the time of the way it has come. The line "Street: 2, you two: 3" counts rounds won in this sitting. The game shows which end broke the pane, by a crack at that end; it keeps no count of guilt.
 
 **What comes toward them without a press.** The next car in every lane.
 
-**Two ways to cross, and why this is a decision.** One behind the other needs a gap of about 1.1 seconds in each person's own lane and an agreement for each car. Side by side needs a gap of about 2.0 seconds in one lane, and there the lift only saves a pane that comes too late (57% with it, 15% without it on Plain Street [M]). Both values are arithmetic with a quarter of a second to spare. On Plain Street the first way wins 92% and the second 57% (strangers 64% and 22%) [M]: the second is a way that can win and that a careful pair may prefer. On Truck Street the order is turned.
+**Two ways to cross, and why this is a decision.** One behind the other needs a gap of 1.0 to 1.2 seconds in each person's own lane and an agreement for each car. Side by side, with the glass along the street, needs a gap of 1.9 to 2.1 seconds in one lane, and there the lift only saves a pane that comes too late. Both values are arithmetic with a quarter of a second to spare. On Plain Street the first way wins 96% and the second 84% (strangers 72% and 35%) [M]: the second is a way that can win and that a careful pair may prefer. On Truck Street each lane asks for its own way: the gaps between trucks are long enough for side by side, and the gaps between the cars in the middle are too short for it.
 
 ### The conditions
 
@@ -57,30 +60,33 @@ All values stand in `model/tuning.js`. Lengths are pixels of a world of 1280 × 
 |---|---|---|
 | A rule seen in ten seconds | Glass and traffic explain each other. | Second 10: see the picture above. A person who only watches says what wins. |
 | How the two stand to each other | On one side, on one stiff pane. Each step of one moves the other or loads the other's hands. | The longest time in which neither can change anything for the other is 2.0 seconds, after a smash [M]. |
-| The danger's answer to the best plan | Trucks are too tall to lift for. | 92% on Plain Street, 5% on Truck Street [M]. |
-| One player cannot do it alone | Without the partner's lift the pane slides off or is hit; with the partner dragged the pair is half as fast. | 0% in each of nine solo plans on Plain Street, at most 0.5% in three of them on Truck Street [M]. |
-| No key held down wins | Arms last 4 seconds. | Both lift keys held all the time: 0.5% [M]. |
-| Something that differs | Round 3. | Same table. |
+| The danger's answer to the best plan | Trucks are too tall to lift for. | 96% on Plain Street, 7% on Truck Street [M]. |
+| One player cannot do it alone | Without the partner's lift the pane slides off or is hit; with the partner dragged the pair is half as fast. | 0% in every plan that reads only the screen: nine plans on each of Plain Street and Truck Street [M]. |
+| No key held down wins | Arms last 4 seconds. | Both lift keys held all the time: 1% on Plain Street, 0% on Truck Street (strangers 1% and 2%) [M]. |
+| Something that differs | Round 3. | The table of the named rounds. |
+| The lift counts in every round | Nobody lifts for a truck, and the middle lane of Truck Street still needs it. | Truck Street with the turn and without a lift: 6%, with it 95% (strangers 1% and 45%) [M]. |
 | One textured sound | The lift. | Rules R1 to R14 of the sound study. |
 | Length | At most 60 seconds. | The clock ends every round. |
 
 ### The named rounds
 
-| Round | Name and line | What changes | One behind the other (practised, strangers) | Side by side (practised, strangers) |
-|---|---|---|---|---|
-| 1 | "Plain Street" | The plain rule | 92%, 64% | 57%, 22% |
-| 2 | "Rush Hour: the gaps are shorter" | 1.4 to 1.8 seconds between cars, 2.0 to 2.6 in 15% | 83%, 50% | 4%, 1% |
-| 3 | "Truck Street: too tall to lift for!" | Lanes one and three carry trucks | 5%, 1% | 93%, 45% |
+Each cell gives practised and strangers [M].
 
-[M] Two mixed plans were measured on Truck Street. A pair that goes side by side over truck lanes and one behind the other over the car lane wins 80% (strangers 30%). A pair that stays one behind the other and waits for a gap for the whole pane wins 32% (strangers 7%). Clumsier strangers win 34% of round 1, 25% of round 2 and 34% of round 3 with the best plan. The strangers' 64% and the clumsier ones' 34% stand on the two sides of one half; which of them a real pair is, only people show. After round 3 the list starts again with round 2. The sign with the shape of the truck stands at both ends of its lane from the first moment of the round, and the line under the name says the rule in words.
+| Round | Name and line | What changes | One behind the other | Side by side | Turn for trucks, lift for cars |
+|---|---|---|---|---|---|
+| 1 | "Plain Street" | The plain rule, three panes | 96%, 72% | 84%, 35% | the same as one behind the other |
+| 2 | "Rush Hour: the gaps are shorter" | 1.4 to 1.8 seconds between cars, 2.0 to 2.6 in 15%, three panes | 94%, 62% | 7%, 4% | the same as one behind the other |
+| 3 | "Trucks: too tall! Turn the glass." | Lanes one and three carry trucks with 2.4 to 2.8 seconds between them; 1.4 to 1.6 seconds between the cars of the middle lane; two panes | 7%, 5% | 0%, 2% | 95%, 45% |
+
+On Truck Street the next best plan is a pair that stays one behind the other and waits for a gap for the whole pane: 70% (strangers 21%), 24 points behind the turn for both kinds of pair [M]. Clumsier strangers win 46% of round 1, 38% of round 2 and 30% of round 3 with the best plan of each. Round 1 is therefore won by the two kinds of strangers in 72% and 46% of the rounds; which of them a real pair is, only people show. After round 3 the list starts again with round 2. The sign with the shape of the truck stands at both ends of its lane from the first moment of the round, and the line under the name says the rule in words.
 
 ### The sound of the lift
 
 The main action is the lift, with the texture "A bell in the wind" from the sound study: the glass sings.
 
 - **Strength 1 to 3** is 1 plus the number of vehicles that have passed under this pane, at most 3. Both see it: each passed car leaves one bright stripe on the glass, up to two stripes. The event `lift` carries `strength`.
-- Player 1 sounds an octave below player 2. When the second end goes up within 0.25 seconds of the first, the event carries `together: true` and both notes ring as one clean pair. Later than that, the second note is bent by one semitone [H]. On Plain Street, one behind the other, 83% of the lifts of the practised pair and 63% of those of the strangers are together [M].
-- The first strike comes on the press, as rule R7 asks. The texture's 0.9 seconds of ring are cut to 0.35, because two people lift about once in two seconds each.
+- Player 1 sounds an octave below player 2. When the second end goes up within 0.25 seconds of the first, the event carries `together: true` and both notes ring as one clean pair. Later than that, the second note is bent by one semitone [H]. On Plain Street, one behind the other, 82% of the lifts of the practised pair and 61% of those of the strangers are together [M].
+- The first strike comes on the press, as rule R7 asks. The texture's 0.9 seconds of ring are cut to 0.35, so that strikes that follow each other quickly stay apart.
 - Rare events, at least 4 dB above the lift: the smash (glass, with a different first noise for each cause) and the delivery. A pane that hangs crooked creaks from 0.3 seconds on, as the warning before it slides.
 
 ### The look: Warning sign
@@ -91,9 +97,9 @@ Blue ground `#0b4fb3`, white `#ffffff`, black `#0b0f14`, red `#c4122f`, green `#
 
 ### Build order
 
-1. *First playable.* `model/carry.js` moves to `src/rules.js`, and `model/tuning.js` to `src/tuning.js`. `step(state, inputs, seconds)` returns `{ round, events }` and uses no Phaser. The scene draws `round.workers`, `round.vehicles` and `round.pane`. The keys, one round, the result "You two beat the street" or "The street wins", restart. Replaced from the starter: motes, shades, dash, combo, lives, the score of each player and the winner of two. Kept: the fixed step, input, languages, title, pause, sound layer, the look file.
+1. *First playable.* `model/carry.js` moves to `src/rules.js`, and `model/tuning.js` to `src/tuning.js`. `step(state, inputs, seconds)` returns `{ round, events }` and uses no Phaser. The scene draws `round.workers`, `round.vehicles` and `round.pane`, and as many outlines as `round.panesNeeded`. The keys, one round, the result "You two beat the street" or "The street wins", restart. Replaced from the starter: motes, shades, dash, combo, lives, the score of each player and the winner of two. Kept: the fixed step, input, languages, title, pause, sound layer, the look file.
 2. *The lift's sound, the tilt of the glass, the four signs of the smash.* A person tries the keys here.
-3. *Round 3*, then the name of the round and its line before the clock starts.
+3. *Round 3 with the turn*, its goal of two panes, and the name of the round and its line before the clock starts.
 4. *Look and sound to the end.* Round 2, the line of rounds won.
 5. *A partner played by the computer.* `createWorkerBot` in `model/bots.js` plays either end from the state alone and is the start for it.
 
@@ -101,26 +107,33 @@ Blue ground `#0b4fb3`, white `#ffffff`, black `#0b0f14`, red `#c4122f`, green `#
 
 ### The largest risk and its way out
 
-Two hands pull on one pane, and no program can say whether that feels like weight or like mud. In 1,000 rounds with random keys no worker overlapped a vehicle, the distance between the workers never differed from the length of the pane by more than 0.000000001, and the largest move of a worker in one step was 8.4 pixels [M]. A walk is 4.5; the larger value comes from an end that swings while the other is pressed against the edge of the field, which pushes it along. When both pull straight apart, nothing moves.
+Two hands pull on one pane, and no program can say whether that feels like weight or like a fault. In 1,000 rounds with random keys no worker overlapped a vehicle, the distance between the workers never differed from the length of the pane by more than 0.000000001, and the largest move of a worker in one step was 8.6 pixels [M]. A walk is 4.5; the larger value comes from an end that swings while the other is pressed against the edge of the field, which pushes it along. When both pull straight apart, nothing moves.
 
-*The one question for a person's hands:* "When your partner pulls, do you feel pulled, or does the game feel broken?" When the answer is "broken", `worker.response` goes from 9 to 14, which makes the pane lighter, and the tables run again. A model has not measured that value.
+*The one question for a person's hands:* "When your partner pulls, do you feel pulled, or does the game feel broken?" The most likely cause of "broken" is that one key does two things: across the glass it swings the own end at full speed, and along the glass it drags the partner at half speed [C]. Two ways out:
 
-Three further points are open:
+- *The glass twitches or weighs nothing:* `heavierGlass`, the rate 14 → 9. It is measured on all three streets, and the order of the plans stays on each.
+- *The dragging feels like a fault:* the picture shows who pulls. The dragged figure leans back with its heels in the ground, and the pulling one leans forward. The half speed stays, because it stops one player from carrying the round.
 
-- The programs know both ways from the first second. How long two strangers need to find them is unknown, and so is whether they find side by side on Truck Street within one round. That is why the line of round 3 stands on the screen.
-- On Truck Street a pair that goes side by side and never lifts still wins 89% (strangers 35%) [M]. Round 3 is therefore a round of steering together, and the key of the title has little to do there. The pair still needs two people who steer: with a partner who only repeats the leader's keys it is 0%. Whether a pair misses the lift in that round is a question for people. A street with one truck lane in the middle was tried with 150 rounds: side by side 71%, choosing by the lane 67%, one behind the other 29%. No street has been measured in which choosing by the lane leads.
-- Some keyboards lose a key when five are held. Both walk at a slant and lift: W, D, Space, Up, Right and Enter at once. The table laptop decides.
+Points that are open:
+
+- The programs know both ways from the first second. How long two strangers need to find them is unknown, and so is whether they find the turn on Truck Street within one round. That is why the line of round 3 names it.
+- A pair that walks on over the first island without looking is hit in lane two in 75% to 79% of the rounds [C]. Whether that first smash teaches the rule or annoys, people show.
+- A practised pair wins 56% on Plain Street side by side without a single lift (strangers 6%) [M]. The lift is worth 40 points there to a practised pair, and a pair that never lifts can still win.
+- With `quickShoes` both ways are worth the same to a practised pair on Plain Street, 97% and 95% [M]. For strangers the first way stays ahead, 80% and 52%. It is a help for a pair that keeps losing.
+- A leader who knows cars that are not yet on the screen can win with a partner who only copies the walking keys [C]. No person has that knowledge.
+- Some keyboards lose a key when several are held. Both walk at a slant and lift: W, D, Space, Up, Right and Enter at once. The table laptop decides.
 
 ## Scope
 
-- **Must:** the rule of round 1, the steering of the model, title, one round, result for both, restart, the lift's sound with its three strengths, the four signs of a smash, round 3 with its line, three languages, keys for two.
+- **Must:** the rule of round 1, the steering of the model, title, one round, result for both, restart, the lift's sound with its three strengths, the four signs of a smash, round 3 with the turn, its line and its goal of two panes, three languages, keys for two.
 - **Should:** round 2, the count of rounds that the pair brought through against the street, the arrow for the next vehicle, the red and the green ground, the creak before the slide.
-- **Could:** a partner played by the computer, a fourth pane as the goal after two rounds won, more named streets once each has its table.
+- **Could:** a partner played by the computer, one pane more as the goal after two rounds won, more named streets once each has its table.
 - **Cut first:** round 2, then the count of rounds, then the stripes on the glass (the strength then follows the panes delivered in the round).
 
 ## Evidence
 
-- Agent checks: the model in `model/`, run on 29 December 2026 before any game code existed. Tables in `model/TABLES.md`. Commands, from the root of the repository: `node lift-your-end/model/physics.mjs 1000`, `node lift-your-end/model/tables.mjs plans 600`, `node lift-your-end/model/tables.mjs solo 600`, `node lift-your-end/model/tables.mjs second 600`, `node lift-your-end/model/first-act.mjs 600`. One round step by step: `node lift-your-end/model/trace.mjs plainStreet under practised 7 20`. A quick look at changed values: `node lift-your-end/model/try.mjs 100 '{"targetPanes":4}' plainStreet`.
+- Agent checks: the model in `model/`, run on 29 December 2026 before any game code existed. Tables in `model/TABLES.md`. Commands, from the root of the repository: `node lift-your-end/model/physics.mjs 1000`, `node lift-your-end/model/tables.mjs plans 600`, `node lift-your-end/model/tables.mjs solo 600`, `node lift-your-end/model/tables.mjs second 600`, `node lift-your-end/model/first-act.mjs 600`. One round step by step: `node lift-your-end/model/trace.mjs plainStreet under practised 7 20`. A quick look at one number of the second version: `node lift-your-end/model/try.mjs 100 onePaneMore plainStreet`; `none` in its place plays the plain values.
+- Check of the brief by the game master: `CHECK-BRIEF.md`.
 - Human sessions (on which build, each person as a label such as "visitor 1"): none yet
 
 ## Gates

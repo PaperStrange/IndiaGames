@@ -3,7 +3,9 @@
 export const TUNING = {
   view: { width: 1280, height: 720 },
   roundSeconds: 60,
+  // 一局需要的玻璃数是 targetPanes + extraPanes，有名字的局只改 targetPanes
   targetPanes: 3,
+  extraPanes: 0,
   // 脚底可以站的范围。人物高 160，头顶上方留给招牌与时钟
   field: { left: 0, right: 1280, top: 240, bottom: 700 },
   // 三条车道从左到右，车道之间是安全岛。一条车道加一个安全岛正好等于玻璃的长度
@@ -13,7 +15,7 @@ export const TUNING = {
     walkSpeed: 270,
     liftedWalkFactor: 0.8,
     // 速度每秒向目标靠近的比率，数值越大，手感越轻
-    response: 9,
+    response: 14,
     slideOutSpeed: 480,
   },
   pane: {
@@ -42,6 +44,8 @@ export const TUNING = {
     truck: { gapSeconds: [2.2, 3], longGapSeconds: [3, 3.4], longGapShare: 0.2 },
     entryDistance: 250,
     queueDistance: 24,
+    // 开局时第一条车道是空的，它的第一辆车在这个时刻开到玻璃所在的 pane.startY
+    firstAtGlassSeconds: 4,
   },
 };
 
@@ -49,10 +53,21 @@ export const TUNING = {
 export const ROUNDS = {
   plainStreet: { laneKinds: ['car', 'car', 'car'] },
   rushHour: { laneKinds: ['car', 'car', 'car'], traffic: { car: { gapSeconds: [1.4, 1.8], longGapSeconds: [2, 2.6], longGapShare: 0.15 } } },
-  truckStreet: { laneKinds: ['truck', 'car', 'truck'] },
+  truckStreet: {
+    laneKinds: ['truck', 'car', 'truck'],
+    targetPanes: 2,
+    traffic: { car: { gapSeconds: [1.4, 1.6], longGapShare: 0 }, truck: { gapSeconds: [2.4, 2.8], longGapShare: 0 } },
+  },
 };
 
 export const ROUND_ORDER = ['plainStreet', 'rushHour', 'truckStreet'];
+
+// 客人在场时可以在两局之间改动的数值。roundNames 是改动生效的局，在其他局里保持原来的数值
+export const SECOND_VERSION = [
+  { name: 'onePaneMore', roundNames: ['plainStreet', 'rushHour', 'truckStreet'], changes: { extraPanes: 1 } },
+  { name: 'heavierGlass', roundNames: ['plainStreet', 'rushHour', 'truckStreet'], changes: { worker: { response: 9 } } },
+  { name: 'quickShoes', roundNames: ['plainStreet', 'rushHour'], changes: { worker: { walkSpeed: 310 } } },
+];
 
 function mergeValues(base, changes) {
   const merged = { ...base };
@@ -63,9 +78,15 @@ function mergeValues(base, changes) {
   return merged;
 }
 
-// 一局实际使用的数值。secondVersion 传入客人在场时改动的数值，没有改动时传入 {}
+// 一局实际使用的数值。secondVersion 是 SECOND_VERSION 里的名字的数组，没有改动时传入 []
 export function tuningForRound(roundName, secondVersion) {
-  const changes = ROUNDS[roundName];
-  if (changes === undefined) throw new Error(`Unknown round "${roundName}"`);
-  return mergeValues(mergeValues(TUNING, changes), secondVersion);
+  const roundChanges = ROUNDS[roundName];
+  if (roundChanges === undefined) throw new Error(`Unknown round "${roundName}"`);
+  let tuning = mergeValues(TUNING, roundChanges);
+  for (const name of secondVersion) {
+    const entry = SECOND_VERSION.find((candidate) => candidate.name === name);
+    if (entry === undefined) throw new Error(`Unknown second version "${name}"`);
+    if (entry.roundNames.includes(roundName)) tuning = mergeValues(tuning, entry.changes);
+  }
+  return tuning;
 }

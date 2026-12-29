@@ -63,7 +63,21 @@ function drawGap(kind, seed, tuning) {
   return { seconds: low + (high - low) * amount.value, seed: amount.seed };
 }
 
-export function createRoundState(roundName, seed, secondVersion = {}) {
+// 清空第一条车道，让它的第一辆车在 firstAtGlassSeconds 时开到新玻璃所在的高度
+function openFirstLane(round) {
+  const { tuning } = round;
+  const { entryDistance, firstAtGlassSeconds } = tuning.traffic;
+  const lanes = round.lanes.map((lane, index) => {
+    if (index !== 0) return lane;
+    const distanceInView = lane.heading > 0 ? tuning.pane.startY : tuning.view.height - tuning.pane.startY;
+    const driveSeconds = (entryDistance + distanceInView) / tuning.vehicles[lane.kind].speed;
+    return { ...lane, nextVehicleSeconds: firstAtGlassSeconds - driveSeconds };
+  });
+  return { ...round, lanes, vehicles: round.vehicles.filter((vehicle) => vehicle.lane !== 0) };
+}
+
+// secondVersion：tuning.js 里 SECOND_VERSION 的名字的数组
+export function createRoundState(roundName, seed, secondVersion = []) {
   const tuning = tuningForRound(roundName, secondVersion);
   const pose = depotPose(1, tuning);
   let round = {
@@ -72,6 +86,7 @@ export function createRoundState(roundName, seed, secondVersion = {}) {
     randomSeed: seed >>> 0,
     elapsedSeconds: 0,
     secondsLeft: tuning.roundSeconds,
+    panesNeeded: tuning.targetPanes + tuning.extraPanes,
     direction: 1,
     delivered: 0,
     smashed: 0,
@@ -100,7 +115,7 @@ export function createRoundState(roundName, seed, secondVersion = {}) {
   });
   round = { ...round, lanes };
   for (let count = 0; count < 8 * 60; count += 1) round = advanceTraffic(round, 1 / 60, []).round;
-  return round;
+  return openFirstLane(round);
 }
 
 // 车头所在的 y。heading 为 1 时向下开，y 是车身中心
@@ -383,7 +398,7 @@ export function step(state, inputs, seconds) {
   else round = advanceCarry(state, inputs, seconds, events);
 
   const secondsLeft = Math.max(0, state.secondsLeft - seconds);
-  const won = round.delivered >= round.tuning.targetPanes;
+  const won = round.delivered >= round.panesNeeded;
   const finished = won || secondsLeft < 1e-9;
   if (finished) events.push({ type: 'roundOver', won });
   return { round: { ...round, elapsedSeconds: state.elapsedSeconds + seconds, secondsLeft, finished, won }, events };

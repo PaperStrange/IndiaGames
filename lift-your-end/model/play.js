@@ -25,6 +25,7 @@ export const PLANS = {
   dash: pairOf('dash'),
   underHoldAlways: pairOf('under', 'always'),
   sidewaysNoLift: pairOf('sideways', 'never'),
+  chooseNoLift: pairOf('choose', 'never'),
   dragHolderFile: soloWith('under', createHoldingBot, 0.4, 'always'),
   standStill: () => [createIdleBot(), createIdleBot()],
   dragIdleDash: soloWith('dash', createIdleBot, 0.5),
@@ -37,7 +38,7 @@ export const PLANS = {
   leadRandomSide: soloWith('sideways', (seed) => createRandomBot(seed * 13 + 5), 1),
 };
 
-export function playRound({ roundName, plan, people, seed, roundNumber, secondVersion = {}, watch }) {
+export function playRound({ roundName, plan, people, seed, roundNumber, secondVersion = [], watch }) {
   const person = PEOPLE[people];
   const bots = PLANS[plan]({ seed, person, roundNumber });
   const delaySteps = Math.round(person.reactionSeconds / STEP_SECONDS);
@@ -68,7 +69,7 @@ export function playRound({ roundName, plan, people, seed, roundNumber, secondVe
   return { round, report };
 }
 
-export function playMany({ roundName, plan, people, rounds, seed, secondVersion = {} }) {
+export function playMany({ roundName, plan, people, rounds, seed, secondVersion = [] }) {
   const total = { rounds, wins: 0, delivered: 0, smashed: 0, resultBySecondTen: 0, actBySecondTen: 0, longestIdleSeconds: 0, causes: {}, winSeconds: 0, lifts: 0, together: 0 };
   for (let roundNumber = 0; roundNumber < rounds; roundNumber += 1) {
     const { round, report } = playRound({ roundName, plan, people, seed: seed + roundNumber * 7919, roundNumber, secondVersion });
