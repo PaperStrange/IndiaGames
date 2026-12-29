@@ -146,6 +146,6 @@ Tried on the served folder, with one pair of hands. Automated demo QA; the owner
 | One person sees the rule work | yes: a script with the keys of both players reached 17 throws in the round. With two hands of one person: open |
 | The round ends by itself on the result with the name of the game, and one key starts the next | yes |
 | The sound starts with the first key or tap | the sound suite measures it in the full check; an ear has to judge it |
-| A phone held upright asks to be turned; held sideways the round starts by touch | sideways: yes, by one tap on each half. Upright: PORTRAIT |
+| A phone held upright asks to be turned; held sideways the round starts by touch | sideways: yes, by one tap on each half. upright the page shows "Turn your device sideways to play" (read by the browser suite of the full check) |
 | The description says in its first lines that two people are needed, and the first picture of play shows both | yes, "two people" stands in the first line; the picture is the owner's choice |
 | The first picture and the video show the decisive act | the video does; the 22 pictures come from random keys, so the owner checks the picture |

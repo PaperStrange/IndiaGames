@@ -30,7 +30,8 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 | Cold play on package 2 | 17:00 to 18:00 | 17:04 UTC, 17:04 | 17:10 UTC, 17:10 | 6 |
 | Wave 2, row 1 | after the packages | 17:04 UTC, 17:04 | 17:16 UTC, 17:16 | 12 |
 | Wave 2, row 2 | after row 1 | 17:16 UTC, 17:16 | 17:28 UTC, 17:28 | 12 |
-| Wave 2, row 3 | after row 2 | 17:28 UTC, 17:28 | ROW_3_END |
+| Wave 2, row 3 | after row 2 | 17:28 UTC, 17:28 | 17:38 UTC, 17:38 | 10 |
+| Full check on the final state `ea811f36`, passed | end of the run | 17:38 UTC, 17:38 | 17:43 UTC, 17:43 | 5 |
 
 ## The exit test at the end of the run
 
@@ -46,7 +47,7 @@ The project lead ended the run at hour 17:33, 17:33 UTC on 29 December 2026: "Pr
 | 4. The minutes of the three pictures | Measured | 1.1, 1.0 and 1.0 minutes |
 | 4. Each copy opened with the network off | Measured | 5 of 5 |
 | 5. The findings with their owner | Written | 22 findings |
-| 6. Every commit pushed, the note names what is left | Checked at the final report | |
+| 6. Every commit pushed, the note names what is left | Done | The note `out-you-go/CHECKPOINT.md`, field 9 |
 
 ## The takeover
 

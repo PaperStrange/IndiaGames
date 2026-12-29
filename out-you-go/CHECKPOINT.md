@@ -3,7 +3,7 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 
 # Now
 
-Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ442hx5hJr3h91f`), at 17:34 UTC on 29 December, hour 17:34.
+Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ442hx5hJr3h91f`), at 17:43 UTC on 29 December, hour 17:43.
 
 1. The commit that the pair would play now: `5f5a698a`, the whole wave 1 and night items 1 and 2, in the look Torn Sampler. Version 0.1.0 on the title.
 2. The last commit that passed the full check: `5f5a698a`, whose game files passed on `d7089f44` at 08:22 UTC, hour 8:22, in 4 minutes.
@@ -25,19 +25,19 @@ Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ44
    - Hour 17:08, on the two packages and the first picture of the page: "Not judged: no person played. Go on by your own rule."
    - Hour 4:05 "Are you there?" and hour 4:30 "How is it going?": neither reached a lead. The second one was answered at hour 5:04 with the first message of the new lead, which asks for no answer and names hour 7:30 as the next moment.
 5. The game: id `out-you-go`, folder `out-you-go/`, local branch `out-you-go`, remote branch `checkpoint/practice-run-out-you-go-2026-12-29`. Every push names it: `git push origin HEAD:checkpoint/practice-run-out-you-go-2026-12-29`. The pitch ranked next: 2, That's My Cat!, id `thats-my-cat`, its branch would be `checkpoint/practice-run-thats-my-cat-2026-12-29`; no branch exists. Its text stands in `docs/ggj-2027/practice-6-2026-12-29/kickoff/pitches.md`. The pitch step also stands on `checkpoint/kickoff-what-home-means-to-you-2026-12-29`.
-6. Next sign by 18:18 UTC on 29 December, hour 18:18.
+6. No further sign comes: the run ended at hour 17:43, 17:43 UTC on 29 December 2026.
    - Both packages exist: 0.2.0 at `947c29ae` in `.scratch/pack-947c29ae`, 0.3.0 at `1390f000` in `.scratch/pack-1390f000`; hashes in `SUBMISSION.md`.
    - `playtester` `ae70447a33d6fc5fc` reported at 17:10 UTC: three rounds, 36 hits, no defect; `reports/cold-play-3.md`. Three hypotheses for the repairs after row 4: no line says why nobody gets warm while both are inside; the pause sign on the clocks; "go inside" comes when the player is already inside.
    - Row 1 of wave 2 is done at hour 17:16: `25e53e24`, on the branch as `4d6250e6` (`gameplay-engineer` `a9914afe214e5ff85`).
    - Row 2 of wave 2 is done: `b15d6281`, the one inside on top with a small house as its sign.
-   - `game-artist` `a6e07333bcb6f3bea`: row 3 of wave 2, look step 8, since 17:28 UTC, limit 17:53 UTC, hour 17:53, in `.scratch/wave-2-look`; pushes to the branch of the game. After it row 4 by its card.
-   - No message to myself is set. The report of the agent of row 3 wakes the lead.
+   - Row 3 of wave 2 is done: `ea811f36`. The full check passed on it at 17:43 UTC. No agent runs.
+   - No message to myself is set.
    - Reported, and may be resumed: `gameplay-engineer` `acfd7a2c8b15f89cb` (night item 9), `playtester` `a79e3ff75b71be7eb` (night item 7), `playtester` `a22d95f05a19f52d4` (night item 4), `release-integrator` `a9c0124831a1a329c` (night item 3), `gameplay-engineer` `acc7ac81747bc3290` (night item 2), `gameplay-engineer` `a4d6c23ee94762700` (night item 1), `gameplay-engineer` `a07856a6823b9ee15` (row 1 and the bots), `playtester` `a78c2a1919fa81185` (`reports/wave-1-round-1.md`), `producer` `a8f655b5621c55844` (`WAVES.md`), `game-designer` `adbccf14ef7a979b7` (`DESIGN.md`), `writer-localizer` `a7686a88c87042fff` (row 3), `audio-designer` `aa5e8ea7d306a6f19` (row 5), `game-artist` `a5c64489203dc5e54` (row 8), `a48e453094b7a0bf6` (row 7), `a4fe03d6c272393b1` (row 6), `a8ade5f33a3a00515` (row 4).
    - Wave 1 is closed at `769bc36e`. `fire-left`, `fire-right`, `fire-high`, `breath`, `key-up` and `key-down` are stand-ins until look step 7, and the theme in the room is look step 8. Both belong to wave 2 at hour 16:00.
    - Usage at 17:11 UTC, hour 17:11: `five_hour` 10%, reset at 20:20 UTC; `seven_day` 63%; `usageScopes` 42%; `usage.cost_usd` 54.88. Context: 352,958 of 400,000, threshold 367,000, `after_boundary` `6ad3cb3d-ba35-4eee-a739-9aec3aed63e8`. A summary comes within the next turns.
-7. No answer is awaited. The three decisions stand as 1a, 2a, 3a (field 4). The side of the owner was told of both packages at hour 17:05 and hears of the next version at about hour 20:00. The project lead has the report on the packages of hour 17:05.
-8. When an agent is gone, a new one takes the same row of the card "Wave 2" from the head of the branch.
-9. (The closing records are written: exit test, ten findings, summaries and usage in `DAY.md`. Left: the result of row 3 in place of `ROW_3_END` in `DAY.md` "The clock", the last usage row, the final report.) Order of the project lead, read at hour 17:33, in force: "Practice 6 ends now, at a safe point. This replaces the stop value of hour 16:42." Finish what runs (row 3 of wave 2), start nothing new. Then: push, note, records; final report to `session_01AqxdFhAkSAYYgUK22aG5dg` in the form of `BRIEF.md`, with the parts of the exit test that have a figure and those that have none, `usage.cost_usd`, every finding with its owner, the three pitches with the paths of their pictures; one line to the side of the owner that the run has ended on the word of the project lead; remove every message set for the lead; no further wake-up. Reason given: the owner set a new priority, demos in several genres for friends before 2 January. The lines below are the state before this order.
+7. No answer is awaited. The side of the owner and the project lead have the end of the run.
+8. Nothing starts again in this run.
+9. The run has ended on the word of the project lead of hour 17:33. What is left of the game, for a later session: row 4 (look step 7: the bending fire and the breath) and row 5 of the card "Wave 2" in `WAVES.md`; the three hypotheses of `reports/cold-play-3.md`; the comment above `refused` in `src/events.js`, which does not name the short press after the snow; a new version number, because the branch is ahead of the package 0.3.0 at `1390f000` and `package.json` still reads 0.3.0; the Japanese word 放り出し for a fluent reader. The lines below are the state before the end.
    - 1. Done at hour 17:04: both packages, one made again with equal hashes.
    - 2. Done at hour 17:04: the steps of the last day, each with its state in `SUBMISSION.md`.
    - 3. Done at hour 17:10: the cold play on 0.3.0. 4. Wave 2 by its card in `WAVES.md`: rows 1 and 2 are done, row 3 runs, then row 4 one after another, the full check by the lead, a copy without a network, row 5, repairs; `/jam-wave` steps 5 and 6. Every change of code by the lead takes place in the main checkout (F-21).
