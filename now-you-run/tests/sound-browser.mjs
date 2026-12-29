@@ -157,8 +157,9 @@ async function checkRealPresses(page, stepper) {
 
 // 声音设备的时钟不等 JavaScript，所以一次触发的途中时间会继续走。这里在一帧里触发很多次 pounce，每一次之间停顿一点，
 // 每几次之后让页面停顿更久，音乐因此要补上停顿里的音。任何错误由 watch 报告
-const STRESS_FRAMES = 40;
-const STRESS_POUNCES = 5;
+// 规则让每个玩家每 1.6 秒 pounce 一次。这里每一帧两次，机器很忙、声音结束得晚的时候，64 个声部也够用
+const STRESS_FRAMES = 80;
+const STRESS_POUNCES = 2;
 const STRESS_REST_MILLISECONDS = 160;
 const STRESS_STALL_MILLISECONDS = 1200;
 async function checkCrowdedFrames(page) {
@@ -172,7 +173,7 @@ async function checkCrowdedFrames(page) {
       for (let frame = 0; frame < frameCount; frame += 1) {
         for (let press = 0; press < pounceCount; press += 1) {
           for (const player of [0, 1]) playSound('pounce', { player, animal: kinds[(frame + press) % kinds.length] });
-          stall(press % 3);
+          stall((frame + press) % 3);
         }
         if (frame % 8 === 7) stall(stallMilliseconds);
         await new Promise((resolve) => setTimeout(resolve, restMilliseconds));
