@@ -87,6 +87,9 @@ export function createInstruments() {
   }).connect(limiter);
   horn.volume.value = -3;
 
+  // 飞蛾的翅膀
+  const { synth: wings } = createNoise(limiter, { type: 'pink', filter: { type: 'bandpass', frequency: 900, Q: 0.9 }, volume: 6, release: 0.03 });
+
   const bass = new Tone.MonoSynth({
     oscillator: { type: 'triangle' },
     filter: { Q: 1, type: 'lowpass', rolloff: -24 },
@@ -101,7 +104,7 @@ export function createInstruments() {
   }).connect(limiter);
   hat.volume.value = -30;
 
-  return { blade, chime, sinking, horn, bass, hat, master };
+  return { blade, chime, sinking, horn, wings, bass, hat, master };
 }
 
 // NoiseSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
@@ -138,6 +141,39 @@ export const SOUNDS = {
   volume: ({ chime }, now) => chime.triggerAttackRelease(['A5', 'E6'], '16n', now, 0.6),
   // 门上的铃
   arrive: ({ chime }, now) => chime.triggerAttackRelease('E6', '32n', now, 0.35),
+  // 有故事的客人：两个音的铃
+  visit: ({ chime }, now) => {
+    chime.triggerAttackRelease('A5', '8n', now, 0.7);
+    chime.triggerAttackRelease('F5', '8n', now + 0.18, 0.7);
+  },
+  // 选择与说话的短音
+  choose: ({ chime }, now) => chime.triggerAttackRelease('A4', '32n', now, 0.5),
+  // 刀离开案板，转到下一个人面前，停住的时候轻轻碰一下
+  turn: ({ blade }, now) => {
+    swingBlade(blade, 4200, now);
+    blade.board.triggerAttackRelease(420, 0.04, now + 0.07);
+  },
+  // 现成的果子碰到架子的木板
+  shelve: ({ blade }, now) => {
+    blade.board.triggerAttackRelease(240, 0.05, now);
+    blade.board.triggerAttackRelease(300, 0.05, now + 0.06);
+  },
+  // 机器做好一件
+  made: ({ chime, blade }, now) => {
+    blade.board.triggerAttackRelease(190, 0.05, now);
+    chime.triggerAttackRelease('D6', '32n', now + 0.06, 0.4);
+  },
+  // 翅膀：噪声一阵一阵地变响，越来越密
+  swarm: ({ wings }, now) => {
+    for (let flap = 0; flap < 14; flap += 1) triggerNoise(wings, 0.025, now + 0.9 * Math.sqrt(flap / 14));
+  },
+  swarmDrinks: ({ wings, sinking }, now) => {
+    for (let flap = 0; flap < 8; flap += 1) triggerNoise(wings, 0.03, now + flap * 0.045);
+    ['A4', 'G#4', 'D4', 'C#4'].forEach((note, index) => sinking.triggerAttackRelease(note, 0.14, now + index * 0.09));
+  },
+  swarmPasses: ({ wings }, now) => {
+    for (let flap = 0; flap < 7; flap += 1) triggerNoise(wings, 0.025, now + flap * flap * 0.014);
+  },
   cut: ({ blade }, now, { way, cutNumber }) => {
     const plan = blade.plan({ way, cutNumber });
     swingBlade(blade, plan.airTopHertz, now);

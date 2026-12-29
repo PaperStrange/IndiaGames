@@ -29,7 +29,7 @@ test('every sound and every effect belongs to an event', () => {
 
 test('the scenes and the controls name every event, and leave its sound and its effects to feel.js', () => {
   const folder = new URL('../src/', import.meta.url);
-  const files = ['controls.js', ...readdirSync(new URL('scenes/', folder)).map((file) => `scenes/${file}`)];
+  const files = ['controls.js', 'morning.js',...readdirSync(new URL('scenes/', folder)).map((file) => `scenes/${file}`)];
   const source = files.map((file) => readFileSync(new URL(file, folder), 'utf8')).join('\n');
   for (const [id] of events) assert.ok(source.includes(`'${id}'`), `no scene and no control names the event "${id}"`);
   for (const call of ['playSound(', '.explode(', '.shake(', '.flash(']) {

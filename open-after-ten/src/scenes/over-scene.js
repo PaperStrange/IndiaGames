@@ -1,16 +1,24 @@
 import * as Phaser from 'phaser';
-import { addGameName, addGround, addText, SIZES } from '../art.js';
+import { addGameName, addGround, addText, fitWidth, SIZES, toolTexture, wantTexture } from '../art.js';
 import { addMuteControl, addVolumeKeys, onKeyPress, onTap } from '../controls.js';
 import { happen } from '../feel.js';
 import { t } from '../i18n.js';
-import { MODE_GOAL_KEYS } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
+import { ENDING_COUNT, storyById } from '../stories.js';
 import { TUNING } from '../tuning.js';
+import { isWeekOver, nextNight } from '../week.js';
 
 const WAIT_DOT_COUNT = 3;
 const WAIT_DOT_SPACING = 44;
 
-// 结算画面，最上面是游戏的名称。result 由 play scene 传入，形状见 rules.js 的 roundResult，再加上 mode 与 inputs
+// 账本的一页：每一夜一行。COLUMNS 是每一列的 x
+const COLUMNS = { night: 330, sign: 440, income: 600, rent: 770, coins: 940 };
+const HEADER_Y = 176;
+const LINE_HEIGHT = 40;
+const WIDEST_LINE = 1200;
+
+// 结算画面是账本的一页，最上面是游戏的名称。result 由 play scene 传入：账本最后一行的内容，再加上 mode 与 inputs。
+// 整本账在 registry 里，形状见 week.js
 export class OverScene extends Phaser.Scene {
   constructor() {
     super('over');
@@ -19,16 +27,20 @@ export class OverScene extends Phaser.Scene {
   create(result) {
     const { width, height } = TUNING.view;
     this.result = result;
+    const ledger = this.registry.get('ledger');
+    const isLastPage = isWeekOver(ledger);
 
     addGround(this, 'over');
-    const addLine = (heightFraction, content, size, role) =>
-      addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5);
-    addGameName(this, width / 2, height * 0.06, 40);
-    addLine(0.3, t(result.reason), 76, 'title');
-    addLine(0.47, t('result', { coins: result.coins, served: result.served, lost: result.lost }), 34);
-    addLine(0.59, t(MODE_GOAL_KEYS[result.mode]), SIZES.smallestText);
-    // 停留时间里，开始下一局的提示还没有出现，它的位置上是一排圆点
-    this.againText = addLine(0.7, t('again'), 32).setVisible(false);
+    const addLine = (y, content, size, role) => fitWidth(addText(this, width / 2, y, content, size, role).setOrigin(0.5), size, WIDEST_LINE);
+    addGameName(this, width / 2, 34, 34);
+    const titleKey = result.reason === 'rentPaid' && isLastPage ? 'weekDone' : result.reason;
+    addLine(102, t(titleKey, { number: result.nightNumber }), 56, 'title');
+    this.addPage(ledger.lines);
+    this.addStoryLine(ledger);
+    this.addFooter(ledger, isLastPage, addLine);
+
+    // 停留时间里，继续的提示还没有出现，它的位置上是一排圆点
+    this.againText = addText(this, width / 2, height - 48, t('again'), 32).setOrigin(0.5).setVisible(false);
     this.waitDots = Array.from({ length: WAIT_DOT_COUNT }, (unused, index) =>
       this.add.image(width / 2 + (index - (WAIT_DOT_COUNT - 1) / 2) * WAIT_DOT_SPACING, this.againText.y, 'wait-dot'),
     );
@@ -36,8 +48,53 @@ export class OverScene extends Phaser.Scene {
 
     this.muteControl = addMuteControl(this);
     addVolumeKeys(this);
-    // 结算画面停留 resultHoldSeconds 之后，新的一次按下才开始下一局
+    // 账本停留 resultHoldSeconds 之后，新的一次按下才继续
     this.holdTimer = this.time.delayedCall(TUNING.input.resultHoldSeconds * 1000, () => this.acceptRestart());
+  }
+
+  addPage(lines) {
+    const addCell = (x, y, content, role) => addText(this, x, y, content, SIZES.smallestText, role).setOrigin(0.5);
+    addCell(COLUMNS.night, HEADER_Y, t('ledgerNight'), 'quiet');
+    addCell(COLUMNS.income, HEADER_Y, t('ledgerIncome'), 'quiet');
+    addCell(COLUMNS.rent, HEADER_Y, t('ledgerRent'), 'quiet');
+    addCell(COLUMNS.coins, HEADER_Y, t('ledgerCoins'), 'quiet');
+    lines.forEach(({ nightNumber, sign, income, rent, coins, reason }, index) => {
+      const y = HEADER_Y + (index + 1) * LINE_HEIGHT;
+      addCell(COLUMNS.night, y, String(nightNumber));
+      this.add.image(COLUMNS.sign, y, wantTexture(sign)).setScale(0.5);
+      addCell(COLUMNS.income, y, `${income < 0 ? '−' : '+'}${Math.abs(income)}`);
+      addCell(COLUMNS.rent, y, reason === 'rentPaid' ? `−${rent}` : String(rent));
+      addCell(COLUMNS.coins, y, String(coins));
+    });
+  }
+
+  // 一行故事：今晚的结局；没有结局的时候，写出明天还会回来的人
+  addStoryLine({ week, lines }) {
+    const { told } = lines.at(-1);
+    const words = [
+      ...told.filter(({ beat }) => beat === 'end').map(({ story }) => {
+        const { ledger, nameKey } = storyById(story);
+        return t(ledger[week.stories[story].turn], { name: t(nameKey) });
+      }),
+      ...told.filter(({ beat }) => beat !== 'end').map(({ story }) => t('storyReturn', { name: t(storyById(story).nameKey) })),
+    ];
+    if (words.length === 0) return;
+    fitWidth(addText(this, TUNING.view.width / 2, 526, words[0], 30).setOrigin(0.5), 30, WIDEST_LINE);
+  }
+
+  // 店里的工具；星期结束的时候是这场游玩里最好的一个星期与看见过的结局
+  addFooter({ week, bestCoins, endings }, isLastPage, addLine) {
+    if (!isLastPage) {
+      week.tools.forEach((toolId, index) => this.add.image(1130 + index * 84, 240, toolTexture(toolId)));
+      return;
+    }
+    const words = [
+      ...(bestCoins === null ? [] : [t('bestWeek', { coins: bestCoins })]),
+      t('endingsFound', { done: endings.length, all: ENDING_COUNT }),
+    ];
+    addLine(574, words.join('   '), 32);
+    const isRentRising = this.result.reason === 'rentPaid' && week.coins >= TUNING.higherRent.fromCoins;
+    if (isRentRising) addLine(620, t('rentHigher'), SIZES.smallestText, 'quiet');
   }
 
   // 圆点在停留时间里一个接一个亮起；玩家要求减少动态效果时，它们保持静止
@@ -47,8 +104,8 @@ export class OverScene extends Phaser.Scene {
     this.waitDots.forEach((dot, index) => dot.setTexture(index < litCount ? 'wait-dot-lit' : 'wait-dot'));
   }
 
-  // 从这一刻起，新的一次按下开始下一局，提示同时出现。停留时间里已经按住的键与手指不起作用。
-  // 下一局沿用这一局的 mode 与玩家的输入方式
+  // 从这一刻起，新的一次按下打开下一夜，提示同时出现。停留时间里已经按住的键与手指不起作用。
+  // 下一夜沿用这一夜的 mode 与玩家的输入方式
   acceptRestart() {
     for (const dot of this.waitDots) dot.setVisible(false);
     this.againText.setVisible(true);
@@ -62,6 +119,7 @@ export class OverScene extends Phaser.Scene {
       if (starting) return;
       starting = true;
       const { mode, inputs } = this.result;
+      this.registry.set('ledger', nextNight(TUNING, this.registry.get('ledger'), () => Phaser.Math.RND.frac()));
       happen(this, 'start', { data: { mode, inputs } });
     };
     onKeyPress(this, 'SPACE', nextRound);

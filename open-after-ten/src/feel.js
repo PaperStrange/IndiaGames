@@ -21,7 +21,8 @@ const LEAVE_TRAVEL = 60;
 //   figure     得到 words 的那个图形，words 出现在它的上方或者下方
 //   notice     显示 words 的一个 text，它有自己的位置
 //   way        果子的种类，cutNumber 是这一件果子的第几刀
-//   knife      刀的图形，它自己的 homeY 是平时的高度
+//   knife      刀的图形，它自己的 homeX 与 homeY 是平时的位置
+//   target     放大片刻的图形或者文字
 //   neighbour  一个邻居的图形，一个 container
 //   mark       刀上面的标记，一个 image
 //   data       交给下一个 scene 的数据
@@ -92,8 +93,33 @@ export const EFFECTS = {
     if (prefersReducedMotion()) return;
     const homeY = knife.getData('homeY');
     scene.tweens.killTweensOf(knife);
-    knife.setY(homeY + CHOP_TRAVEL);
+    knife.setPosition(knife.getData('homeX'), homeY + CHOP_TRAVEL);
     scene.tweens.add({ targets: knife, y: homeY, delay: milliseconds, duration: 160, ease: 'Quad.easeOut' });
+  },
+
+  // 一个图形或者一段文字放大，再回到原来的大小；减少动态效果时，是它中间的一个静止图形
+  pop(scene, { milliseconds }, { target }) {
+    if (prefersReducedMotion()) {
+      const { centerX, centerY } = target.getBounds();
+      const stillBurst = scene.add.image(centerX, centerY, 'burst').setDepth(EFFECT_DEPTH);
+      scene.time.delayedCall(STILL_BURST_MILLISECONDS, () => stillBurst.destroy());
+      return;
+    }
+    const scale = target.getData('homeScale') ?? target.scale;
+    target.setData('homeScale', scale);
+    scene.tweens.killTweensOf(target);
+    scene.tweens.add({ targets: target, scale: { from: scale * 1.25, to: scale }, duration: milliseconds, ease: 'Quad.easeOut' });
+  },
+
+  // 刀走到新的位置；减少动态效果时直接出现在那里
+  swing(scene, { milliseconds }, { knife, x }) {
+    scene.tweens.killTweensOf(knife);
+    knife.setY(knife.getData('homeY'));
+    if (prefersReducedMotion()) {
+      knife.setX(x);
+      return;
+    }
+    scene.tweens.add({ targets: knife, x, duration: milliseconds, ease: 'Quad.easeOut' });
   },
 
   // 邻居从柜台后面升起；减少动态效果时直接站在那里

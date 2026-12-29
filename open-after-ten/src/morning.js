@@ -1,0 +1,110 @@
+import { addPlate, addText, fitWidth, PALETTE, SIZES, toolTexture, wantTexture } from './art.js';
+import { makeTouchTarget } from './controls.js';
+import { happen } from './feel.js';
+import { t } from './i18n.js';
+import { WAYS } from './neighbours.js';
+import { nightById } from './nights.js';
+import { TUNING } from './tuning.js';
+import { canBuy, toolsForSale } from './week.js';
+
+const SIGN_KEYS = { wild: 'signWild', sealed: 'signSealed' };
+const TOOL_KEYS = { maker: 'toolMaker', 'second-blade': 'toolBlade', basket: 'toolBasket' };
+
+const SIGN_X = { wild: 460, sealed: 820 };
+const SIGN_Y = 428;
+const TOOL_Y = 536;
+const TOOL_SPACING = 150;
+const WIDEST_LINE = 1000;
+
+// 早上：两行消息，选门上的招牌，选一件工具，然后开门。时间走完的时候门自己打开，那时什么也不买。
+// onOpen(sign, toolId) 在开门的时候执行一次，toolId 是 null 时什么也不买。
+// 返回的对象里 state 是 { sign, toolIndex, secondsLeft }，toolChoices 是能选的工具，第 0 个是 null
+export function openMorning(scene, week, labels, onOpen) {
+  const { width } = TUNING.view;
+  const centre = width / 2;
+  const night = nightById(week.order[week.nightNumber - 1]);
+  const objects = [];
+  const addLine = (y, words, size, role) => {
+    const text = addText(scene, centre, y, words, size, role).setOrigin(0.5);
+    objects.push(fitWidth(text, size, WIDEST_LINE));
+    return text;
+  };
+
+  addLine(240, t('morning', { number: week.nightNumber }), 40, 'title');
+  night.news.forEach((key, index) => addLine(292 + index * 40, t(key), 32));
+  addLine(372, t('signOnDoor'), SIZES.smallestText, 'quiet');
+
+  const state = { sign: week.sign, toolIndex: 0, secondsLeft: TUNING.morningSeconds };
+  let isOpen = false;
+
+  const signs = Object.fromEntries(
+    WAYS.map((way) => [way, makeTouchTarget(addPlate(scene, SIGN_X[way], SIGN_Y, { width: 320, height: 88, words: t(SIGN_KEYS[way]), size: 40, icon: wantTexture(way) }))]),
+  );
+  objects.push(...Object.values(signs));
+
+  // 买不起的工具也看得见，颜色变暗，不能选
+  const forSale = toolsForSale(TUNING, week);
+  const toolChoices = [null, ...forSale.filter((toolId) => canBuy(TUNING, week, toolId))];
+  const shown = [null, ...forSale];
+  const toolFrame = scene.add.rectangle(0, TOOL_Y, 92, 92).setStrokeStyle(6, PALETTE.spark);
+  const icons = new Map(
+    shown.map((toolId, index) => {
+      const x = centre + (index - (shown.length - 1) / 2) * TOOL_SPACING;
+      const icon = scene.add.image(x, TOOL_Y, toolTexture(toolId ?? 'none')).setAlpha(toolChoices.includes(toolId) ? 1 : 0.35);
+      return [toolId, makeTouchTarget(icon)];
+    }),
+  );
+  objects.push(toolFrame, ...icons.values());
+  const toolText = addLine(612, '', SIZES.smallestText);
+  const openText = addText(scene, centre, 676, '', 34, 'gain').setOrigin(0.5);
+  objects.push(openText);
+
+  const refresh = () => {
+    for (const way of WAYS) signs[way].setChosen(way === state.sign);
+    const toolId = toolChoices[state.toolIndex];
+    toolFrame.setX(icons.get(toolId).x);
+    toolText.setText(toolId === null ? t('toolNone') : t(TOOL_KEYS[toolId], { coins: TUNING.tools[toolId].price }));
+    fitWidth(toolText, SIZES.smallestText, WIDEST_LINE);
+    openText.setText(t('openShop', { control: t(labels.open), seconds: Math.ceil(state.secondsLeft) }));
+  };
+
+  const open = (toolId) => {
+    if (isOpen) return;
+    isOpen = true;
+    if (toolId === null) happen(scene, 'open', { target: scene.doorSign });
+    else happen(scene, 'buy', { target: scene.coinsText });
+    for (const object of objects) object.destroy();
+    onOpen(state.sign, toolId);
+  };
+
+  const chooseSign = (way) => {
+    state.sign = way;
+    refresh();
+    happen(scene, 'choose', { target: signs[way] });
+  };
+  const chooseTool = (index) => {
+    state.toolIndex = Math.min(toolChoices.length - 1, Math.max(0, index));
+    refresh();
+    happen(scene, 'choose', { target: icons.get(toolChoices[state.toolIndex]) });
+  };
+  for (const way of WAYS) signs[way].on('pointerdown', () => chooseSign(way));
+  toolChoices.forEach((toolId, index) => icons.get(toolId).on('pointerdown', () => chooseTool(index)));
+
+  refresh();
+  // hit area 按文字写好之后的宽度计算
+  makeTouchTarget(openText).on('pointerup', () => open(toolChoices[state.toolIndex]));
+  return {
+    state,
+    toolChoices,
+    choose({ x, y }) {
+      if (x !== 0) chooseSign(x < 0 ? 'wild' : 'sealed');
+      else chooseTool(state.toolIndex + y);
+    },
+    open: () => open(toolChoices[state.toolIndex]),
+    advance(seconds) {
+      state.secondsLeft = Math.max(0, state.secondsLeft - seconds);
+      if (state.secondsLeft === 0) open(null);
+      else refresh();
+    },
+  };
+}

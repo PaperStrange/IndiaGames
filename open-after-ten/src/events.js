@@ -7,20 +7,41 @@
 export const EVENTS = {
   // 任何画面上改变音量
   volume: { sound: 'volume', effects: { notice: { milliseconds: 1500 } } },
-  // 一局开始，从标题画面或者从结算画面
+  // 一夜开始，从标题画面或者从账本
   start: { sound: 'start', effects: { openScene: { key: 'play', delayMilliseconds: 0 } } },
+  // 早上：换招牌或者选工具，然后开门，买下选中的工具
+  choose: { sound: 'choose', effects: { pop: { milliseconds: 120 } } },
+  open: { sound: 'start', effects: { pop: { milliseconds: 200 } } },
+  buy: { sound: 'sale', effects: { pop: { milliseconds: 260 } } },
+  // 刀转到另一个人或者架子前面
+  turn: { sound: 'turn', effects: { swing: { milliseconds: 90 } } },
   // 一个邻居走到柜台前面
   arrive: { sound: 'arrive', effects: { comeIn: { milliseconds: 180 } } },
-  // clean cut：刀在光经过的时候落下
+  // 有故事的客人走到柜台前面，说一句话，等玩家回答
+  visit: { sound: 'visit', effects: { comeIn: { milliseconds: 260 }, notice: { milliseconds: 20000 } } },
+  answer: { sound: 'choose', effects: { notice: { milliseconds: 2500 } } },
+  // 每天来的人的一句话，与故事结束时留下东西的那句话
+  greeting: { sound: 'choose', effects: { notice: { milliseconds: 2500 } } },
+  farewell: { sound: 'visit', effects: { notice: { milliseconds: 4000 } } },
+  // clean cut：刀在光经过的时候落下。Wenna 的手一起切的时候使用 handCut
   cut: { sound: 'cut', effects: { chop: { milliseconds: 60 }, burst: { count: 14 } } },
+  handCut: { sound: 'cut', effects: { chop: { milliseconds: 60 }, burst: { count: 28 } } },
   // dull cut：刀在别的时候落下，然后卡住
   dull: { sound: 'dull', effects: { chop: { milliseconds: 60 } } },
   // 现在按刀没有作用
   refused: { sound: 'refuse', effects: { mark: { milliseconds: 300 } } },
+  // 现成的果子放上架子：玩家切好的，或者机器做好的；从架子与藤上递出去
+  shelved: { sound: 'shelve', effects: { pop: { milliseconds: 160 } } },
+  made: { sound: 'made', effects: { pop: { milliseconds: 260 } } },
+  handed: { sound: 'shelve', effects: { chop: { milliseconds: 60 } } },
   // 邻居得到果子，付钱离开，身上的光重新亮满
   sale: { sound: 'sale', effects: { leaveLit: { milliseconds: 420 }, words: { role: 'gain' } } },
   // 一个邻居身上的光熄灭，这个人离开
   lightOut: { sound: 'lightOut', effects: { leaveDark: { milliseconds: 900 }, words: { role: 'loss' }, shake: { milliseconds: 160, strength: 0.005 } } },
-  // 一局结束。停顿一下，让玩家看到最后一刻，然后显示结算画面
+  // 灯旁边坐满了飞蛾，蛾群出发；它们喝了邻居的光，或者飞过去
+  swarm: { sound: 'swarm', effects: { notice: { milliseconds: 4000 } } },
+  swarmDrinks: { sound: 'swarmDrinks', effects: { notice: { milliseconds: 2500 }, shake: { milliseconds: 260, strength: 0.008 } } },
+  swarmPasses: { sound: 'swarmPasses', effects: { notice: { milliseconds: 900 } } },
+  // 一夜结束。停顿一下，让玩家看到最后一刻，然后显示账本
   over: { sound: 'over', effects: { openScene: { key: 'over', delayMilliseconds: 700 } } },
 };

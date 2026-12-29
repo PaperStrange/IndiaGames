@@ -82,12 +82,13 @@ export const measureSounds = async (sounds, { withMusic = false, renderedSeconds
     }),
   );
 
-// 噪声每一次都不同。把同样的声音计算 RENDERING_COUNT 次，返回响度在中间的那一次
-const RENDERING_COUNT = 9;
+// 噪声每一次都不同。把同样的声音计算 RENDERING_COUNT 次，每一个数值各自取中间的那一次
+const RENDERING_COUNT = 15;
 export async function measureTypical(sounds) {
   const measured = [];
   for (let count = 0; count < RENDERING_COUNT; count += 1) measured.push(await measureSounds(sounds));
-  return measured.toSorted((first, second) => first.loudness - second.loudness)[Math.floor(RENDERING_COUNT / 2)];
+  const middleOf = (field) => measured.map((sound) => sound[field]).toSorted((first, second) => first - second)[Math.floor(RENDERING_COUNT / 2)];
+  return Object.fromEntries(Object.keys(measured[0]).map((field) => [field, middleOf(field)]));
 }
 
 // 标准给出的参考：一个声道里 0 dBFS、997 Hz 的正弦波是 −3.01 LKFS

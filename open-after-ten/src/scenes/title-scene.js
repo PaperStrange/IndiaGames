@@ -8,6 +8,7 @@ import { OFFERED_MODES } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import { startAudio } from '../sounds.js';
 import { TUNING } from '../tuning.js';
+import { createLedger } from '../week.js';
 
 // 标题画面。一次按下就开始
 export class TitleScene extends Phaser.Scene {
@@ -61,6 +62,9 @@ export class TitleScene extends Phaser.Scene {
   startRound(input) {
     if (this.starting) return;
     this.starting = true;
+    // 一场游玩从这里开始：账本与已经学会的教学在页面关闭之前一直保留
+    this.registry.set('ledger', createLedger(TUNING, () => Phaser.Math.RND.frac()));
+    this.registry.set('learned', new Set());
     happen(this, 'start', { data: { mode: OFFERED_MODES[0], inputs: [input] } });
   }
 }

@@ -7,13 +7,17 @@ import { TUNING } from './tuning.js';
 // scene 在玩家做到一项的时候调用 learn(id)。
 //
 //   id       这一项的名称
-//   control  做到它要用的动作，src/controls.js 的 controlLabelKeys 给出这个动作的控件名称
+//   control  做到它要用的动作，src/controls.js 的 CONTROL_LABELS 给出这个动作的控件名称
 //   textKey  locales.js 里的文字，{{control}} 是控件的名称
-export const LESSONS = [{ id: 'cut', control: 'cut', textKey: 'lessonCut' }];
+export const LESSONS = [
+  { id: 'cut', control: 'cut', textKey: 'lessonCut' },
+  { id: 'turn', control: 'turn', textKey: 'lessonTurn' },
+];
 
 const TEXT_SIZE = 32;
 const BOTTOM_MARGIN = 20;
-const SIDE_MARGIN = 12;
+// 两边留给柜台上的工具
+const SIDE_MARGIN = 200;
 const LESSON_DEPTH = 10;
 
 // learned 是已经做到的 id 的 Set。返回还没有做到的第一项，全部做到时返回 undefined
@@ -21,11 +25,10 @@ export function nextLesson(learned) {
   return LESSONS.find(({ id }) => !learned.has(id));
 }
 
-// labels 是玩家的控件名称，值是 locales.js 里的 key
-export function addLessons(scene, labels) {
+// labels 是玩家的控件名称，值是 locales.js 里的 key。learned 由调用的一方保存，所以做到的一项在下一夜不再出现
+export function addLessons(scene, labels, learned) {
   const { width, height } = TUNING.view;
   const text = addText(scene, width / 2, height - BOTTOM_MARGIN, '', TEXT_SIZE).setOrigin(0.5, 1).setDepth(LESSON_DEPTH);
-  const learned = new Set();
 
   const show = () => {
     const lesson = nextLesson(learned);
@@ -42,6 +45,14 @@ export function addLessons(scene, labels) {
     show();
   };
 
+  // 有客人在等回答的时候，这一行说明怎样选牌子；回答之后回到还没有做到的那一项
+  const showAnswering = (isAnswering) => {
+    show();
+    if (!isAnswering) return;
+    text.setVisible(true).setText(t('lessonAnswer', { control: t(labels.answer) }));
+    fitWidth(text, TEXT_SIZE, width - 2 * SIDE_MARGIN);
+  };
+
   show();
-  return { text, learn };
+  return { text, learn, show, showAnswering };
 }

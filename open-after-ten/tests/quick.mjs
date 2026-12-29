@@ -1,5 +1,5 @@
 // 快速检查（先运行 npm run build）：从 file:// 地址打开 dist/index.html，bot 用真实的按键玩完一局，时间由检查一步一步推进。
-// 通过说明：一局能够开始、暂停、继续、结束并重新开始，三种按下各有自己的结果，途中没有任何错误。
+// 通过说明：一夜能够开始、暂停、继续、结束，三种按下各有自己的结果，下一夜从早上开始，招牌与工具能够选择，途中没有任何错误。
 // 用法：node tests/quick.mjs [seed ...]，没有写 seed 时用 1。同一个 seed 每次都得到同样的结果。
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
@@ -11,7 +11,7 @@ import { assertBuildIsCurrent, builtFileUrl, CHECKED_KEYS, CHECKED_MODE, isScene
 assertBuildIsCurrent('dist');
 const startedAt = performance.now();
 const seeds = process.argv.length > 2 ? process.argv.slice(2) : ['1'];
-const [{ act: CUT_KEY }] = CHECKED_KEYS;
+const [{ act: CUT_KEY, right: SEALED_KEY, down: NEXT_TOOL_KEY }] = CHECKED_KEYS;
 
 const press = async (page, step, key) => {
   await page.keyboard.press(key);
@@ -53,18 +53,28 @@ async function checkRound(browser, seed) {
   assert.ok((await readRound(page)).secondsLeft < paused.secondsLeft, 'the round clock goes on after the pause');
 
   await playToEnd(page, step);
-  const { coins, served, lost } = await readResult(page);
-  assert.ok(served > 0 && coins > 0, `the bot serves neighbours and earns coins (${served} served, ${coins} coins)`);
+  const { coins, income, reason, servedWays, lostCount } = await readResult(page);
+  assert.equal(reason, 'rentPaid', `the bot pays the rent of the first night (it earned ${income})`);
 
-  // 结算画面停留之后，一次新的按下开始下一局
+  // 账本停留之后，一次新的按下开始下一夜的早上
   await step(Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60));
-  assert.ok(await isSceneActive(page, 'over'), 'the result screen stays until a new press');
+  assert.ok(await isSceneActive(page, 'over'), 'the ledger stays until a new press');
   await startNextRound(page, stepper, CHECKED_MODE);
   await step(6);
-  const next = await readRound(page);
-  assert.deepEqual([next.state.coins, next.state.servedWays.length], [TUNING.startCoins, 0], 'the next round starts new');
+  const { morning } = await readRound(page);
+  assert.equal(morning.sign, 'wild', 'the sign hangs as it hung the night before');
+  const turned = await press(page, step, SEALED_KEY);
+  assert.equal(turned.morning.sign, 'sealed', 'Right turns the sign to SEALED');
+  assert.ok(morning.toolChoices.includes('basket'), 'the till of the first night buys a basket');
+  let toolIndex = 0;
+  while (morning.toolChoices[toolIndex] !== 'basket') toolIndex = (await press(page, step, NEXT_TOOL_KEY)).morning.toolIndex;
+  const opened = await press(page, step, CUT_KEY);
+  assert.equal(opened.isMorning, false, 'Space opens the shop');
+  assert.deepEqual([opened.state.coins, opened.rules.sign, opened.rules.tools], [coins - TUNING.tools.basket.price, 'sealed', ['basket']]);
+  await playToEnd(page, step);
+  assert.equal((await readResult(page)).nightNumber, 2);
   await page.close();
-  return `${coins} coins, ${served} served, ${lost} left in the dark`;
+  return `${income} coins earned, ${servedWays.length} served, ${lostCount} left in the dark, and a second night with a basket under SEALED`;
 }
 
 const browser = await chromium.launch();

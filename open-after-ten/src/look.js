@@ -15,7 +15,8 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //            每一项是 (context, inks) => void，在 figure 大小的 canvas 2D context 里画出图形；inks 是上面的 inks
 //   grounds  { title, play, pause, over }，每一项是 (scene, inks) => void，在画面的其他对象之前画出背景；
 //            这里的 inks 是 { 名称: 0xrrggbb }，Phaser 的对象使用这种写法。
-//            play 返回一个函数，一局进行的时候每一帧用这一刻的情况调用它：{ servedWays, lostCount, secondsLeft, reducedMotion }
+//            play 返回一个函数，一局进行的时候每一帧用这一刻的情况调用它：{ servedWays, lostCount, secondsLeft, ending, reducedMotion }，
+//            ending 是 null，一夜结束的时候是 'rentPaid' 或 'shopClosed'
 export const ROLES = ['ground', 'edge', 'wild', 'sealed', 'body', 'spark', 'control'];
 
 // title 大标题；main 正文；quiet 次要的说明；gain 得到的钱与可以点按的文字；loss 失去的钱与失败；

@@ -1,60 +1,163 @@
-# Game title
+# Open After Ten
 
-The design record of this game. The fuller prompts live in `templates/game-demo/` (01 concept, 02 player journey, 03 systems, 04 art and UX); move into them when the game continues past its first playable. An unknown field stays visibly unknown.
+**The feeling: worry.** It comes at about second 6 of the first night, when a waiting neighbour is down to two blocks of light and the machine part begins to blink. The sign that a watcher sees: the player leaves the person in front of them half served, turns to the one who blinks, or says "wait, wait". (A hypothesis until people play.)
 
-The starter's sample, Spark, is played by one person or by two at one device: each player gathers motes for their own score and loses their own lives, a player without lives leaves the field while the other plays on, and the result names the leader or a tie. State who plays this game under Brief, and fix the mode in `src/modes.js` when the game is for one or for two players only.
+**The best plan is** to read both lines of the morning news, hang the sign that they favour, and on night 7 the sign that the neighbours' gifts favour: 473 coins at the end of the week with a practised hand and 147 with a newcomer's. **It is beaten by** nothing in the model that keeps one sign: always WILD ends with 420 and 109, always SEALED with 262 and 4. Inside a night the best plan under WILD is to serve one wild cut after another, and it is beaten by the moths, which come after a counted number of wild cuts: on night 7 a player who turns away earns 142, and one who cuts on earns 132. (Agent model, 200 nights and 100 weeks a cell, `node tests/measure-week.mjs 200 100`.)
+
+**Three numbers of a second version**, to change while guests are there. They stand in `SECOND_VERSION` at the end of `src/tuning.js`, and `node tests/measure-second.mjs` measured each one alone (100 nights, 60 weeks a cell).
+
+| Number | From → to | Change it when | The best plan and the best other plan, practised | The same, newcomer | Newcomer's weeks that stay open |
+|---|---|---|---|---|---|
+| none | | | 473 / 417 | 143 / 110 | 100% |
+| `knife.cleanSeconds` | 0.15 → 0.2 | three presses in a row miss the glow | 492 / 434 | 152 / 109 | 100% |
+| `moths.arriveSeconds` | 2 to 4 → 3 to 5 | nobody turns away from the moths | 464 / 412 | 141 / 101 | 100% |
+| `rents` | 35 … 140 → 40, 65, 80, 100, 120, 135, 150 | the rent is paid every night without a worry | 418 / 362 | 88 / 57 | 98% |
+
+The question for people: **"Was there anything you did not want to lose?"**
 
 ## Brief
 
-- Theme or brief:
-- Who it is for and why they would play:
-- Who plays (one person, or two at one device):
-- How it differs from what they could play today:
-- The distinctive experience (one sentence a stranger understands):
-- The verb (what the player's hands do every second):
-- The one strength visitors should remember (look, sound, design or use of the theme), named by the owner:
+- Theme or brief: a shop in which the player looks after something and can lose it. The first of three genre demos for friends of the owner.
+- Who plays: one person, with a keyboard, a mouse, a finger or a gamepad. A week takes about nine minutes.
+- What the player does: cut glowing fruit for neighbours whose machine hands, eyes and legs run out of light, before the light goes out and before the rent is due.
+- The verb: cut in the moment in which the glow passes under the knife.
+- Why they would play it: each waiting person is a small clock, and one look decides who comes next. (Hypothesis.)
+- Why this over the alternatives: one key cuts, the shop gives a reason to change the plan every morning, and a week ends within one sitting. (Hypothesis.)
+- The distinctive experience: the neighbours' light is the score, the clock and the lamp of the street at once. (Hypothesis.)
+- The one strength visitors should remember: open, the owner names it.
+
+## The world
+
+In the city of Pellmoor the power company Tollbright switches the lower streets off at ten. Many people there have a machine part, and it stops when its light is gone. One kind of fruit holds light. **Sealed** fruit comes from the company and takes work. **Wild** fruit grows on the roofs, is quick to cut and is forbidden. Light leaks out of a cut wild fruit, and the moths of the dark streets come to it. The counter stands on Sconce Street and opens after ten.
+
+Every person, line, drawing, sound and rule text is the team's own.
+
+- **Wenna**, a baker with one machine hand. It was her mother's hand. Sealed light keeps it steady and lets it forget; wild light wakes what it remembers. She comes on the nights 1, 2 and 3.
+- **Osric**, the lamplighter, who lights his street from the lamp in his own chest and cannot pay. He comes on the nights 2, 4 and 5.
+- **Mirrin**, who sells old parts, and **Lorcan**, a performer who has retired, are regulars with one line each.
+
+## The night, 60 seconds
+
+| Value | Wild | Sealed |
+|---|---|---|
+| Clean cuts for one piece | 1 | 3 |
+| The raw piece costs, at the first clean cut | 0 | 3 |
+| The customer pays | 3 | 10 |
+| The customer's light lasts | 8 s | 14 s |
+| One comes about every | 2.4 s under WILD | 3.6 s under SEALED |
+
+1. The glow passes under the knife once a second. A press within 0.15 seconds of that moment is a clean cut. Another press is dull, and the knife sticks for 0.6 seconds. After a clean cut the knife rests for 0.5 seconds, and a press is refused without a cost.
+2. The light of every waiting person goes down, the one in front of the knife included. It is drawn as eight blocks on the machine part, which blinks at the last two.
+3. A person who is served with more than half of the light left pays 2 more. A person whose light goes out leaves, and the shop loses 2.
+4. The player turns with Left and Right or by a tap. A begun piece waits in front of its owner. At the left end is the shelf, where two pieces can be cut ahead; any press hands a ready piece over.
+5. **The moths.** Each finished wild cut brings one moth to the lamp, and each finished sealed piece sends one away. The places at the lamp can be counted: six on a usual night. When they are full, the swarm arrives within 2 to 4 seconds. With a wild piece under the knife the moths drink 5 blocks of light from every waiting person and cover the board for 6 seconds. In front of a sealed customer or at the shelf the player is safe, and the swarm passes.
+6. From second 36 people come faster.
+7. At the end the rent is due: 35, 60, 75, 90, 110, 125, 140. When the till cannot pay, the shop closes and the week is over.
+
+## The morning, up to 15 seconds
+
+From night 2 on: two lines of news, the sign on the door, and at most one tool. When the time is up the shop opens by itself and buys nothing. The first night starts at once.
+
+| Night | Money line | Other line | What changes |
+|---|---|---|---|
+| 1 `opening` | | | |
+| 2 `moth-week` | Sealed fruit costs 2 less. | Moth week: they swarm after 3 wild cuts. | sealed cost 1, 3 places at the lamp |
+| 3 `weak-power` | Wild pays 3 more. | Weak power: the glow is slow, and moths drink nothing. | a pass every 2 seconds, the maker takes twice as long |
+| 4 `swarm-night` | Wild pays 1 more. | Swarm night: they come after every wild cut. | 1 place |
+| 5 `pay-day` | Sealed pays 6 more. | Cold wind: they swarm only after 8 wild cuts. | 8 places |
+| 6 `rain` | Sealed pays 1 more. | Rain: few people want sealed fruit. | under SEALED people come 4 times as slowly, 4 places |
+| 7 `lights-out` | Wild pays 1 more. | All lamps are off. After 2 wild cuts the moths drink everything. | 2 places, 8 blocks, the board is covered for 8 seconds |
+
+| Tool | What it does | Price |
+|---|---|---|
+| `maker` | puts a piece of the sign's fruit on the shelf, wild every 6 seconds, sealed every 10 seconds for its cost | 30 |
+| `second-blade` | a sealed piece needs two cuts | 80 |
+| `basket` | one wild cut gives a second wild piece for the shelf, when it has room | 20 |
+
+| Story | The second answer | What stays in the shop |
+|---|---|---|
+| `hand`, Wenna | SEALED | `vine`: nine ready wild pieces a night |
+| | WILD | `cutting-hand`: twelve times a night a hand joins the first cut of a sealed piece |
+| `lamp`, Osric | GIVE IT | `street-lamp`: two more places at the lamp |
+| | SAY NO | `dark-street`: sealed pays 2 more, wild 1 less |
+
+A missed visit comes back on the next night. Four endings can be found over several weeks. After a week the best week and the endings stay, and the nights 3 to 6 change their order. A week that ends with 250 coins or more raises the next rents by half.
+
+## The model
+
+Bots play the build's own rules. "Practised": looks 0.5 seconds at a person and misses 3% of the glows. "Newcomer": 2 seconds and 20%. Both hands are guesses. No figure here says anything about fun.
+
+| Night, no tools | Practised, wild / sealed | Lead | Newcomer, wild / sealed | Lead |
+|---|---|---|---|---|
+| opening | 144 / 134 | wild 7% | 94 / 97 | sealed 3% |
+| moth-week | 145 / 161 | sealed 12% | 93 / 118 | sealed 28% |
+| weak-power | 134 / 73 | wild 84% | 115 / 53 | wild 118% |
+| swarm-night | 106 / 135 | sealed 27% | 66 / 97 | sealed 47% |
+| pay-day | 173 / 213 | sealed 23% | 120 / 158 | sealed 32% |
+| rain | 145 / 29 | wild 393% | 93 / 28 | wild 233% |
+| lights-out | 142 / 137 | wild 4% | 89 / 99 | sealed 12% |
+
+| The week, no tools | Practised, coins (weeks that stay open) | Newcomer |
+|---|---|---|
+| reads both lines and the own shop | 473 (100%) | 147 (100%) |
+| follows the money line | 348 (100%) | 72 (96%) |
+| follows the other line | 421 (100%) | 101 (100%) |
+| always wild | 420 (100%) | 109 (100%) |
+| always sealed | 262 (100%) | 4 (23%) |
+| turns every night, sealed first | 359 (100%) | 50 (96%) |
+| turns every night, wild first | 323 (100%) | 44 (90%) |
+| the wrong sign every night | 206 (100%) | 0 (4%) |
+
+| Night 7 with two gifts | Practised, wild / sealed | Newcomer, wild / sealed |
+|---|---|---|
+| vine and street-lamp | 161 / 137 | 114 / 100 |
+| cutting-hand and dark-street | 133 / 167 | 83 / 141 |
+| cutting-hand and street-lamp | 160 / 143 | 104 / 121 |
+| vine and dark-street | 139 / 160 | 101 / 117 |
+
+| One tool in the week, coins | none | maker | second-blade | basket |
+|---|---|---|---|---|
+| practised, always wild | 420 | 443 | 416 | 473 |
+| practised, reads both lines and the own shop | 473 | 478 | 497 | 487 |
+| newcomer, reads both lines and the own shop | 147 | 180 | 197 | 136 |
+
+Two places where the model shows a weak rule: on `swarm-night` a practised hand that cuts on under WILD earns 127, and one that turns away 106, so there the moths are a bet that pays; and a basket costs a newcomer more than it brings within one week.
+
+`npm test` stops when one of these no longer holds: each sign leads by 15% on two or more of the nights 2 to 6; the best plan ends the week 10% above every other plan; the gifts decide the sign of night 7; turning away from the swarm pays on night 7; a newcomer has the first coin by second 7.5 on nine nights of ten; a player who does nothing closes on night 1.
 
 ## Scope
 
-- Must (a complete loop: start, play, end, restart):
-- Should:
-- Could:
-- Cut first:
+- Must: the bench, the counter with three people, the rent, end and next night. Built.
+- Should: the sign, the news, the moths, the tools, two stories, the ledger of the best week. Built.
+- Left out: the brief's third story (`parcel`).
+- Cut first: the lamplighter's story, then the basket, then the work at the shelf.
+
+## Look
+
+House lights: a dark street, a warm counter, coral for wild and mint for sealed. Each served person lights a window behind the counter in the colour of the fruit, and a person who leaves in the dark turns one off. When the rent is paid, every window is lit; when the shop closes, all are dark. Shape carries what colour carries: a wild piece is round with a leaf, a sealed one is a square with a label.
 
 ## Evidence
 
-- Agent checks (what was run, on which commit):
-- Human sessions (on which build, each person as a label such as "visitor 1"): none yet
+- Agent checks: see `CHECKPOINT.md` for the commit of the last full check. All of it is automated demo QA.
+- Human sessions: none yet.
+- Open for people: whether the worry comes, the sound, the look, the Japanese and Chinese texts (agent drafts), a phone or tablet in a hand, a gamepad.
 
 ## Gates
 
-The six gates of `docs/ggj-2027/PLAYBOOK.md`, for a jam or rehearsal game. The owner writes each row: "not tested", "passed" or "open" (tested and unmet), with the date, the build and what happened. Gate 4 rests on the owner's own play. The other gates rest on people from outside the team, each written as a label such as "visitor 1". For a one-player pitch the row of gate 3 reads "does not apply". The hours count from the theme.
+The owner writes each row, with the date, the build and what happened.
 
 | Gate | Passed when | Result, written by the owner |
 |---|---|---|
 | 1. A premise that fits one sentence | A stranger hears the sentence once and says it back. | not tested |
 | 2. The theme is the rule | A player names the theme after playing, with no hint. | not tested |
-| 3. Two players at one screen (a pitch for two players) | Two people finish a round on one laptop with no help. | not tested |
-| 4. Small, and finished | A full round, from start to restart, plays by hour 6 of a 48-hour jam, and by hour 3 of a rehearsal of one day. | not tested |
+| 3. Two players at one screen (a pitch for two players) | Two people finish a round on one laptop with no help. | does not apply |
+| 4. Small, and finished | A full round, from start to restart, plays by hour 3. | not tested |
 | 5. One strength people remember | Visitors name what stood out, and it is the one strength the owner named in the brief. | not tested |
 | 6. Ready for the booth | A visitor starts, learns and restarts with no help, on a build that is full screen, has its sound on and reads from two metres. | not tested |
 
-## Iteration speed
-
-Filled in after each working session. The owner uses these numbers, together with market feedback, to judge whether Godot or Unity would serve better than the browser.
-
-- Brief or theme received → first playable:
-- Typical time from "change requested" to "change checked in a browser":
-- Hours spent on tooling, and on what:
-- What a player or visitor asked for that a browser canvas does poorly:
-
-## Lessons
-
-Five lines after each rehearsal.
-
 ## Credits and tools
 
-- People:
-- AI tools used and for what:
-- Third-party assets (name, author, licence, link): none
-- Libraries: Phaser, Tone.js, i18next, Vite (see `package.json` for versions and each package for its licence)
+- People: PaperStrange (owner), who asked for the demos and picked the look.
+- AI tools: the design, the texts, the code, the drawings in code and the sounds in code were made by the agent team with Claude.
+- Third-party assets: none.
+- Libraries: Phaser, Tone.js, i18next, Vite (see `package.json` for the versions and each package for its licence).

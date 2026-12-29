@@ -51,6 +51,24 @@ export function fitWidth(text, size, widestWidth) {
   return widthRatio < 1 ? text.setFontSize(Math.floor(size * widthRatio)) : text;
 }
 
+// 一块可以选择的牌子，width × height，中心在 x 与 y：上面是文字，左边可以有一个图标。
+// 返回的 container 用 setChosen(true) 给选中的牌子一圈明亮的边
+export function addPlate(scene, x, y, { width, height, words, size, icon = null }) {
+  const frame = scene.add.rectangle(0, 0, width, height, PALETTE.spark);
+  const plate = scene.add.rectangle(0, 0, width - 12, height - 12, PALETTE.body);
+  const iconSize = icon === null ? 0 : Math.min(64, height - 20);
+  const text = addText(scene, iconSize / 2, 0, words, size).setOrigin(0.5);
+  fitWidth(text, size, width - iconSize - 48);
+  const picture = icon === null ? [] : [scene.add.image(-width / 2 + 16 + iconSize / 2, 0, icon).setDisplaySize(iconSize, iconSize)];
+  const container = scene.add.container(x, y, [frame, plate, ...picture, text]).setSize(width, height);
+  container.setChosen = (isChosen) => {
+    frame.setFillStyle(isChosen ? PALETTE.spark : PALETTE.edge);
+    container.setAlpha(isChosen ? 1 : 0.75);
+    return container;
+  };
+  return container;
+}
+
 // 游戏的名称，中心在 x 与 y，size 是最大的字号。
 // NAME_WIDTH 让居中的名称停在右上角的静音控件与它下面那一行音量的左边
 const NAME_WIDTH = 780;
@@ -78,7 +96,7 @@ const BODY_HALVES = [
   // 圆发髻，宽肩膀
   ['.......###', '......####', '.......###', '.....#####', '....######', '....######', '....###*##', '....######', '....######', '.....#####', '......####', '.#########', '##########', '##########', '##########', '###.######', '###.######', '###.######', '###.######', '###.######', '###.######'],
 ];
-const BODY_OF_PERSON = { baker: 0, 'stranger-0': 0, 'stranger-1': 1, 'stranger-2': 2, 'stranger-3': 3 };
+const BODY_OF_PERSON = { baker: 0, lamplighter: 1, reseller: 2, poster: 3, 'stranger-0': 0, 'stranger-1': 1, 'stranger-2': 2, 'stranger-3': 3 };
 
 export const bodyTexture = (person) => `body-${BODY_OF_PERSON[person]}`;
 export const partTexture = (part, way, litCount) => `part-${part}-${way}-${litCount}`;
@@ -125,6 +143,19 @@ const PART_BLOCKS = {
     { x: 28, y: 21, width: 46, height: 13, radius: 4 },
     { x: 26, y: 4, width: 50, height: 13, radius: 4 },
   ],
+  // 提灯：越往上越窄
+  lamp: [
+    { x: 22, y: 118, width: 68, height: 13, radius: 5 },
+    { x: 30, y: 102, width: 52, height: 12, radius: 4 },
+    { x: 30, y: 86, width: 52, height: 12, radius: 4 },
+    { x: 30, y: 70, width: 52, height: 12, radius: 4 },
+    { x: 30, y: 54, width: 52, height: 12, radius: 4 },
+    { x: 34, y: 38, width: 44, height: 12, radius: 5 },
+    { x: 40, y: 22, width: 32, height: 12, radius: 5 },
+    { x: 48, y: 6, width: 16, height: 12, radius: 6 },
+  ],
+  // 胸口的灯：四排，每排左右各一块
+  chest: [0, 1, 2, 3].flatMap((row) => [12, 58].map((x) => ({ x, y: 104 - row * 32, width: 42, height: 26, radius: 7 }))),
 };
 const EYE = { x: 56, y: 66, outer: 50, inner: 27, pupil: 15 };
 const EYE_BLOCK_COUNT = 8;
@@ -235,6 +266,70 @@ function createFruitTextures(graphics) {
   graphics.clear();
 }
 
+// ---- 店里的东西 ----
+
+export const toolTexture = (toolId) => `tool-${toolId}`;
+const TOOL_SIZE = 72;
+
+// 每件工具画在 TOOL_SIZE 见方的 texture 里；none 是一个空的方框
+const TOOL_DRAWINGS = {
+  none(graphics) {
+    graphics.lineStyle(4, PALETTE.body).strokeRect(12, 12, 48, 48);
+  },
+  // 机器：一个箱子，前面一个出口，上面一盏灯
+  maker(graphics) {
+    graphics.fillStyle(PALETTE.body).fillRect(8, 20, 56, 44);
+    graphics.fillStyle(PALETTE.spark).fillRect(30, 6, 12, 14).fillRect(18, 42, 36, 14);
+    graphics.fillStyle(PALETTE.edge).fillCircle(36, 31, 7);
+    graphics.fillStyle(PALETTE.spark).fillCircle(36, 31, 4);
+  },
+  // 两片并排的刃
+  'second-blade'(graphics) {
+    graphics.fillStyle(PALETTE.spark);
+    for (const x of [10, 40]) graphics.fillRect(x + 6, 4, 10, 18).fillRoundedRect(x, 24, 22, 42, 4);
+    graphics.fillStyle(PALETTE.sealed).fillRect(16, 34, 10, 24).fillRect(46, 34, 10, 24);
+  },
+  // 篮子里两件 wild
+  basket(graphics) {
+    graphics.fillStyle(PALETTE.wild).fillCircle(25, 28, 13).fillCircle(47, 28, 13);
+    graphics.fillStyle(PALETTE.spark).fillPoints([{ x: 6, y: 34 }, { x: 66, y: 34 }, { x: 56, y: 66 }, { x: 16, y: 66 }], true);
+    graphics.lineStyle(3, PALETTE.edge);
+    for (const y of [44, 54]) graphics.lineBetween(10, y, 62, y);
+    for (const x of [24, 36, 48]) graphics.lineBetween(x, 36, x, 64);
+  },
+};
+
+function createShopTextures(graphics) {
+  for (const [toolId, draw] of Object.entries(TOOL_DRAWINGS)) {
+    draw(graphics);
+    graphics.generateTexture(toolTexture(toolId), TOOL_SIZE, TOOL_SIZE);
+    graphics.clear();
+  }
+
+  // 飞蛾：两对翅膀与一个身体；'perch' 是灯旁边空着的一个位置
+  const drawMoth = (color, growth) => {
+    graphics.fillStyle(color);
+    graphics.fillPoints([{ x: 18 - growth, y: 15 }, { x: 3 - growth, y: 3 - growth }, { x: 5 - growth, y: 18 + growth }], true);
+    graphics.fillPoints([{ x: 18 + growth, y: 15 }, { x: 33 + growth, y: 3 - growth }, { x: 31 + growth, y: 18 + growth }], true);
+    graphics.fillEllipse(12, 22, 12 + 2 * growth, 10 + 2 * growth).fillEllipse(24, 22, 12 + 2 * growth, 10 + 2 * growth);
+  };
+  drawMoth(PALETTE.edge, 3);
+  drawMoth(PALETTE.spark, 0);
+  graphics.fillStyle(PALETTE.edge).fillRect(16.5, 8, 3, 18);
+  graphics.generateTexture('moth', 36, 32);
+  graphics.clear();
+
+  graphics.lineStyle(3, PALETTE.body).strokeCircle(12, 12, 9);
+  graphics.generateTexture('perch', 24, 24);
+  graphics.clear();
+
+  // 灯：一个灯泡，下面是灯座
+  graphics.fillStyle(PALETTE.spark).fillCircle(24, 22, 18);
+  graphics.fillStyle(PALETTE.body).fillRect(16, 38, 16, 12);
+  graphics.generateTexture('lamp', 48, 52);
+  graphics.clear();
+}
+
 function createKnifeTextures(scene) {
   const { width, height } = look.figure;
   for (const [state, key] of Object.entries(KNIFE_LOOKS)) {
@@ -251,6 +346,7 @@ export function createTextures(scene) {
   createPartTextures(graphics);
   createWantTextures(graphics);
   createFruitTextures(graphics);
+  createShopTextures(graphics);
 
   graphics.fillStyle(PALETTE.spark).fillCircle(4, 4, 4);
   graphics.generateTexture('spark', 8, 8);

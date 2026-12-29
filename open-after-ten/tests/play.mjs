@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { resources } from '../src/locales.js';
 import { OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
-import { BOTS, END_REASONS, LESSON_CONTROLS, LONGEST_ROUND_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
+import { createBot, END_REASONS, LESSON_CONTROLS, LONGEST_ROUND_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
 
 export const CHECKED_MODE = OFFERED_MODES[0];
 export const CHECKED_KEYS = PLAYER_KEYS[CHECKED_MODE];
@@ -112,11 +112,12 @@ export function directionKeys(keys, { x, y }) {
 // mode 的一局正在进行：玩家由 bot 操作，直到这一局结束。每个决定里的每个键按一次。返回按动作键的次数
 export async function playToEnd(page, step, { mode = CHECKED_MODE, stepsPerDecision = STEPS_PER_DECISION } = {}) {
   const [keys] = PLAYER_KEYS[mode];
+  const bot = createBot();
   let actCount = 0;
   let roundSteps = 0;
   while (!(await isSceneActive(page, 'over'))) {
     assert.ok(roundSteps <= LONGEST_ROUND_SECONDS * 60, `the result screen shows within ${LONGEST_ROUND_SECONDS} seconds of the game`);
-    const decision = BOTS[0]((await readRound(page)).state);
+    const decision = bot(await readRound(page));
     for (const code of directionKeys(keys, decision)) await page.keyboard.press(code);
     if (decision.act) {
       await page.keyboard.press(keys.act);

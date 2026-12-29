@@ -39,10 +39,44 @@ export const KEY_OWNERS = {
 
 // 每个动作的控件显示给玩家的名称，值是 locales.js 里的 key。input 是玩家按下开始时使用的输入方式：'keys'（键盘或鼠标）、'touch' 或 'pad'
 export const CONTROL_LABELS = {
-  keys: { cut: 'keySpace' },
-  touch: { cut: 'fingerCut' },
-  pad: { cut: 'padCut' },
+  keys: { cut: 'keySpace', turn: 'keyTurn', answer: 'keyAnswer' },
+  touch: { cut: 'fingerCut', turn: 'fingerTurn', answer: 'fingerAnswer' },
+  pad: { cut: 'padCut', turn: 'padTurn', answer: 'padAnswer' },
 };
+
+// 四个方向的按键：箭头键与 WASD。action 收到 { x, y }，其中一个是 -1 或 1，另一个是 0
+const DIRECTION_KEYS = {
+  LEFT: { x: -1, y: 0 },
+  A: { x: -1, y: 0 },
+  RIGHT: { x: 1, y: 0 },
+  D: { x: 1, y: 0 },
+  UP: { x: 0, y: -1 },
+  W: { x: 0, y: -1 },
+  DOWN: { x: 0, y: 1 },
+  S: { x: 0, y: 1 },
+};
+export function onDirectionPress(scene, action) {
+  for (const [keyName, direction] of Object.entries(DIRECTION_KEYS)) onKeyPress(scene, keyName, () => action(direction));
+}
+
+// gamepad 的 stick 与十字键：每一次离开中间，action 执行一次。返回的函数在每一帧调用。
+// 十字键是标准布局的按钮 12 到 15，依次是上、下、左、右
+const PAD_DIRECTIONS = [{ x: 0, y: -1 }, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 1, y: 0 }];
+const FIRST_DIRECTION_BUTTON = 12;
+export function followPadDirections(scene, action) {
+  let wasPushed = false;
+  return () => {
+    const pads = scene.input.gamepad.getAll();
+    const pushes = pads.flatMap(({ axes, buttons }) => {
+      const pressed = PAD_DIRECTIONS.filter((direction, index) => buttons[FIRST_DIRECTION_BUTTON + index]?.pressed);
+      const [x, y] = axes.map((axis) => axis.getValue());
+      if (Math.hypot(x, y) <= 2 * TUNING.input.stickDeadZone) return pressed;
+      return [...pressed, Math.abs(x) > Math.abs(y) ? { x: Math.sign(x), y: 0 } : { x: 0, y: Math.sign(y) }];
+    });
+    if (pushes.length > 0 && !wasPushed) action(pushes[0]);
+    wasPushed = pushes.length > 0;
+  };
+}
 
 // 与 onKeyPress 相同，按键由物理位置 code 指定，action 收到这个键盘事件
 export function onCodePress(scene, code, action) {

@@ -155,9 +155,12 @@ export const houseLights = {
       addCounter(scene, inks);
       const showFootlights = addFootlights(scene, inks);
       const windowInks = { wild: 'coral', sealed: 'mint' };
-      return ({ servedWays, lostCount, secondsLeft, reducedMotion }) => {
+      return ({ servedWays, lostCount, secondsLeft, ending, reducedMotion }) => {
         // 熄灭的人关掉一扇窗，从最后点亮的一扇开始
-        showWindows(servedWays.slice(0, Math.max(0, servedWays.length - lostCount)).map((way) => windowInks[way]));
+        const lit = servedWays.slice(0, Math.max(0, servedWays.length - lostCount)).map((way) => windowInks[way]);
+        // 付清房租，整条街亮起来；店关门，整条街熄灭
+        if (ending === 'rentPaid') showWindows(range(WINDOW_COUNT).map((index) => lit[index] ?? 'cream'));
+        else showWindows(ending === 'shopClosed' ? [] : lit);
         if (!reducedMotion) showFootlights(Math.floor((secondsLeft * 1000) / WALK_STEP_MILLISECONDS));
       };
     },
