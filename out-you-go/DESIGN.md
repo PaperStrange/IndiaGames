@@ -12,7 +12,7 @@ The design record of this game, id `out-you-go`. The rule in numbers stands in p
 - **The verb:** hold for a run-up, let go, and throw. The hands steer in eight directions and hold one key.
 - **The act, and the thing that stands against it:** the act is the throw through the wall, and against it stands the hole that it leaves, because the thrown one comes back in through it.
 - **The goal line:** "Get warm alone inside! Most warm seconds win. Less than 1 second apart: a draw." It stands on the screen during the whole round and on the result.
-- **The one strength visitors should remember, named by the owner:** open, asked with the three looks at hour 2:20.
+- **The one strength visitors should remember, named by the owner:** the look. A session in the owner's place named it at hour 2:24; no person answered. The look is Torn Sampler, taken because the art director put it first and the owner's side left the choice to that order.
 
 **The three product questions, as hypotheses**
 
