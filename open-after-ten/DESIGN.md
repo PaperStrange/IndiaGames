@@ -61,12 +61,12 @@ From night 2 on: two lines of news, the sign on the door, and at most one tool. 
 | Night | Money line | Other line | What changes |
 |---|---|---|---|
 | 1 `opening` | | | |
-| 2 `moth-week` | Sealed fruit costs 2 less. | Moth week: they swarm after 3 wild cuts. | sealed cost 1, 3 places at the lamp |
-| 3 `weak-power` | Wild pays 3 more. | Weak power: the glow is slow, and moths drink nothing. | a pass every 2 seconds, the maker takes twice as long |
-| 4 `swarm-night` | Wild pays 1 more. | Swarm night: they come after every wild cut. | 1 place |
-| 5 `pay-day` | Sealed pays 6 more. | Cold wind: they swarm only after 8 wild cuts. | 8 places |
-| 6 `rain` | Sealed pays 1 more. | Rain: few people want sealed fruit. | under SEALED people come 4 times as slowly, 4 places |
-| 7 `lights-out` | Wild pays 1 more. | All lamps are off. After 2 wild cuts the moths drink everything. | 2 places, 8 blocks, the board is covered for 8 seconds |
+| 2 `moth-week` | Sealed fruit costs you 2 less. | Moth week: they swarm after 3 wild cuts. | sealed cost 1, 3 places at the lamp |
+| 3 `weak-power` | Wild pays 3 more. | Weak power: slow glow, slow maker. Moths drink nothing. | a pass every 2 seconds, the maker takes twice as long |
+| 4 `swarm-night` | Wild pays 1 more. | Swarm night: moths swarm after very few wild cuts. | 1 place |
+| 5 `pay-day` | Sealed pays 6 more. | Cold wind: they swarm only after many wild cuts. | 8 places |
+| 6 `rain` | Sealed pays 1 more. | Rain: under a SEALED sign, few people come. | under SEALED people come 4 times as slowly, 4 places |
+| 7 `lights-out` | Wild pays 1 more. | All lamps are off. Moths swarm soon and drink all the light. | 2 places, 8 blocks, the board is covered for 8 seconds |
 
 | Tool | What it does | Price |
 |---|---|---|
