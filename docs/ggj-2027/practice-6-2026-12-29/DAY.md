@@ -20,6 +20,33 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 | The look (Torn Sampler), the strength (look), the theme (picture), with the look direction | 8:00 at the latest | 02:18 UTC, 2:18 | 02:29 UTC, 2:29 | 11 |
 | First cold play and first review | 8:00 at the latest | 02:18 UTC, 2:18 | 02:32 UTC, 2:32 | 14 |
 
+## The takeover
+
+The former lead, `session_01AqxdFgeAR9UyB3YqKaZ6x8`, pushed for the last time at 02:51 UTC, hour 2:51. The new lead, `session_01AqxdFgcJ442hx5hJr3h91f`, was opened at 05:02:58 UTC. The part "asked or guessed" is completed at the end of wave 1.
+
+| Moment | Time in UTC | Hour |
+|---|---|---|
+| First command of the new lead | 05:03:07 | 5:03 |
+| Word to the night watcher that the note is read | 05:03 | 5:03 |
+| First true message to the owner's side, delivered. Its heading in the chat reads 05:06, two minutes late, and "2 hours and 24 minutes" therefore meant 2 hours and 26 | 05:04 | 5:04 |
+| Row 1 of wave 1 started again | 05:05 | 5:05 |
+
+| Lost with the former lead | What the new lead did about it |
+|---|---|
+| Row 1 of wave 1, in work since 02:46 UTC, without a pushed commit | A new `gameplay-engineer` starts it again from the head of the branch, in four parts with a push after each |
+| 132 minutes of the clock, from hour 2:51 to 5:03 | The hours of wave 1 move by two hours and ten minutes; rows 7 and 8 may wait for the return at hour 16:00. The rests, the freeze, U and D stay |
+| The measuring script and the trial patch for rules 3 and 4 in `.scratch/clash-out/`, which `DESIGN.md` names, and the scripts of the first review and the first cold play | The engineer builds from the text of the rules and their exit tests |
+| The script `.scratch/practice-6/save-records.sh` | Written again as `save-records.sh` in this folder, in a commit |
+| The first copy without a network on the machine | Made again from `20e8cdc8` at 05:05 UTC with the command of field 10: the same 1,735,220 bytes, the same SHA-256, the title after 0.6 s with the network off |
+| The conversations of nine agents that could be resumed | New agents of the same roles read the reports |
+
+Asked or guessed, with the place that should have answered:
+
+- T-1: whether row 1 starts again, and until when a new start makes sense: guessed yes, at once. `out-you-go/CHECKPOINT.md`, field 8, line 27 at `6b60c54`.
+- T-2: what `save-records.sh` did: guessed from its one sentence. The same file, fields 9 and 10, lines 28 and 32.
+- T-3: which hours the rows of the wave take after a stop of two hours, and which rows reach the owner's side before its rest: guessed. `out-you-go/WAVES.md`, "Wave 1", the paragraph after the table, which names hour 7:15 as the end for every row.
+- T-4: the next number of the findings: read from the table, because the note named a number that was taken. `out-you-go/CHECKPOINT.md`, field 9, line 28.
+
 ## Summaries
 
 The session at 23:45 UTC on 28 December: 109,362 tokens used, a window of 400,000 and a threshold of 367,000, which leaves 257,638 tokens.
@@ -64,6 +91,7 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 | 02:00, gate 4 | 2:00 | 53% | 38% | 27% | 364,313, the last value before the first summary | none |
 | 02:16, the answer at gate 4 | 2:16 | 56% | 39% | 28% | 163,468 | `7c9484e4-83cb-43aa-a908-731974a2bb10` |
 | 02:24, the look | 2:24 | 59% | 39% | 29% | | |
+| 05:03, the takeover | 5:03 | 3%, resets at 09:40 | 47% | 37% | read in the second turn | |
 
 ## Night lists
 
