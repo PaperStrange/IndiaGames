@@ -1,4 +1,4 @@
-# Checkpoint — 29 December 2026, 17:00 UTC
+# Checkpoint — 29 December 2026, 17:08 UTC
 
 Written by the routine-queue session, a standing sub-session of the project's lead session. The session in charge was opened on 28 December 2026 from `main` and from this file; it follows the session of 20 December, which is archived. The owner speaks through the lead (`send_message` to `@parent`), and the 5-hour window is shared by all sessions of the owner.
 
@@ -23,7 +23,8 @@ Set 1 is finished: pull request #119 is on `main` as `0d98781` and was read back
    - Its three lines for `docs/ggj-2027/sheets/pitch-table-questions.md` are on `main` since pull request #126 of the rehearsal desk: "The press of a newcomer", row E1 and "A rule with more than one price".
 3. **The play log of 28 December**, the lead's order of 29 December, 16:52 UTC, branch `research/first-play-with-friends-2026-12-29`, checkout `.scratch/play-log`, scope files, description and verdicts in `.scratch/pr-play-log/`.
    - It holds the owner's words on a play with friends ("Play logs" in `play-notes.md`), the cards G-46 to G-48 and M-9, and in the plan and `CLAUDE.md`: the count board in Q15 (4 to 8 January), the video call for one friend from afar in Q16, and the condition for new feature packages as met.
-   - It becomes a draft pull request once its review reads "ready". The lead merges it on 31 December from 00:00 UTC on; then the changed files are read back.
+   - Pull request #129, a draft since 29 December, 17:06 UTC, with the verdict "ready" on `7b5a733` and `release-gate` at success. The lead merges it on 31 December from 00:00 UTC on; then its nine files are read back (`main` before it: `9473968`, unless another merge comes first).
+   - For the rehearsal desk, sent to the lead: "until a person other than the owner has played the game" in `REHEARSAL-2.md` line 189 and `sheets/people-readings.md` line 48 means the game of 2 January, while rule 5 of the plan reads the condition as met; the change belongs to 3 January. `sheets/pitch-table-questions.md` line 3 says that people have played no build of this project yet.
    - The name of the game is open: the lead has asked the owner and passes it on. It then takes the place of "A game for two from the play shelf, not yet named" in the table "Play logs", and the words on an unnamed game in the cards and in `CLAUDE.md` follow.
    - The files of 2 January stay as they are. After that day, for package Q19: the changes that G-46, G-47 and M-9 name for `/jam-kickoff` and `sheets/submission.md`.
    - 4 to 8 January: the starter workshop builds the count board. 5 January: the rehearsal desk writes the video call into its sheets.
@@ -51,7 +52,7 @@ Rules of the lead for this session, in force since 28 December, 18:58 UTC: no ag
 |---|---|---|
 | `main` | `9473968` | Holds every pull request up to #128 except the open ones: #95, #97 and #105. #117 merged as `79aa0ff`, #118 as `9544599` on 27 December, both read back by the lead. |
 | `with-interest` | the commit that holds this file | The borrow rule, the tuning in force, the feel pass, and records that agree with `src/tuning.js`. |
-| `research/first-play-with-friends-2026-12-29` | moves with the review | The play log of 28 December, its cards and the plan's lines. A draft pull request follows the review. |
+| `research/first-play-with-friends-2026-12-29` | `7b5a733` | The play log of 28 December, its cards and the plan's lines. Pull request #129, a draft with the verdict "ready". |
 | `plan/hours-of-the-run-2026-12-28` | `2e8a966` | Pull request #125, merged on 28 December as `3d6b060`. |
 | `plan/session-system-2026-12-28` | `b9e027d` | Set 2, sessions and plan. Pull request #128, merged on 28 December as `9473968`. |
 | `research/play-lessons-2026-12-28` | `420e50a` | Set 2, lessons from play. Pull request #124, merged on 28 December as `f67e5df`. |
@@ -135,4 +136,5 @@ Every commit of this session is pushed. The checkouts, briefs, classifier output
 
 - The reading: `list_events` on the own session, kind `rate_limit_event`, limit 100 ("The reading" in `docs/ggj-2027/SWARM.md`). The week ends on 2 January at 09:00 UTC.
 - 28 December, after the change of the owner's plan: 18:58 UTC 7% of the 5-hour window and 2% of the week; 19:07 UTC 15% and 4%, with several sessions of the owner at work. In between this session ran one keeper (265,000 tokens in five minutes).
+- 29 December: 16:52 UTC 7% of the 5-hour window and 62% of the week; 17:05 UTC 9% and 63%, with Practice 6 at work. In between this session ran two keepers at the middle level and two reviewers, one after the other (593,000 tokens).
 - For a jam: narrow briefs that name files and commands, clock limits in the briefs, one checkout for each agent, and a lead that launches and integrates.
