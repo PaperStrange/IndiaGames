@@ -16,6 +16,7 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 | The pick: "Pick 1, next 2" | 0:45 to 0:55 | 00:38 UTC, 0:38 | 00:47 UTC, 0:47 | 9 |
 | Branch and scaffold, with the names and the full check | 1:00 to 2:00 | 00:47 UTC, 0:47 | 00:52 UTC, 0:52 | 5 |
 | First playable, with the design record and three looks | 1:00 to 6:00 | 00:53 UTC, 0:53 | 01:58 UTC, 1:58 | 65 |
+| Gate 4: "Played. Worth it: yes", from an agent's round | 6:00 at the latest | 01:58 UTC, 1:58 | 02:16 UTC, 2:16 | 18 |
 
 ## Summaries
 
@@ -23,6 +24,9 @@ The session at 23:45 UTC on 28 December: 109,362 tokens used, a window of 400,00
 
 | Time | Last reading before it | Pause | First five things done after it | Where the lead had to ask or to guess | What it lost |
 |---|---|---|---|---|---|
+| 02:05 UTC, hour 2:05, in the row of gate 4 | 364,313 | Under 1 minute: the last command before it ended at 02:05:03, the first one after it ran at 02:05:58 | 1. One line on the pause in the chat, with the tree and the note read. 2. The brief read. 3. The kickoff routine read. 4. This file read, with the session record and the usage. 5. The note renewed and pushed at 02:06:24 | Nothing was asked. One place needed a look: whether the checkouts of the engineer and the art director were removed | The wording of the message rules and of the later steps of the routine, read again. The note still named an agent and a message that were gone, and the summary said so |
+
+The field `after_boundary` was absent at 02:06 UTC, in the first turn after the summary, and held `7c9484e4-83cb-43aa-a908-731974a2bb10` at 02:16 UTC, with 163,468 tokens used.
 
 First rest of the owner's side: open. Second rest of the owner's side: open.
 
@@ -55,7 +59,8 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 | 00:47, the pick | 0:47 | 28% | 31% | 23% | 282,325 | none |
 | 01:40 | 1:40 | 48% | 37% | 26% | 339,287 | none |
 | 01:54 | 1:54 | 52% | 38% | 27% | | |
-| 02:00, gate 4 | 2:00 | 53% | 38% | 27% | 364,313, the last value before the first summary | none, also after the summary |
+| 02:00, gate 4 | 2:00 | 53% | 38% | 27% | 364,313, the last value before the first summary | none |
+| 02:16, the answer at gate 4 | 2:16 | 56% | 39% | 28% | 163,468 | `7c9484e4-83cb-43aa-a908-731974a2bb10` |
 
 ## Night lists
 

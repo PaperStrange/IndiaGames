@@ -12,7 +12,7 @@ The design record of this game, id `out-you-go`. The rule in numbers stands in p
 - **The verb:** hold for a run-up, let go, and throw. The hands steer in eight directions and hold one key.
 - **The act, and the thing that stands against it:** the act is the throw through the wall, and against it stands the hole that it leaves, because the thrown one comes back in through it.
 - **The goal line:** "Get warm alone inside! Most warm seconds win. Less than 1 second apart: a draw." It stands on the screen during the whole round and on the result.
-- **The one strength visitors should remember, named by the owner:** open, asked at hour 8:00.
+- **The one strength visitors should remember, named by the owner:** open, asked with the three looks at hour 2:20.
 
 **The three product questions, as hypotheses**
 
@@ -230,7 +230,7 @@ The six gates of `docs/ggj-2027/PLAYBOOK.md`, for a jam or rehearsal game. The o
 | 1. A premise that fits one sentence | A stranger hears the sentence once and says it back. | not tested |
 | 2. The theme is the rule | A player names the theme after playing, with no hint. | not tested |
 | 3. Two players at one screen (a pitch for two players) | Two people finish a round on one laptop with no help. | not tested |
-| 4. Small, and finished | A full round, from start to restart, plays by hour 6 of a 48-hour jam, and by hour 3 of a rehearsal of one day. | not tested |
+| 4. Small, and finished | A full round, from start to restart, plays by hour 6 of a 48-hour jam, and by hour 3 of a rehearsal of one day. | not tested by a person. A session in the owner's place answered "Played. Worth it: yes" at hour 2:16, from the report of an agent that played (automated demo QA). |
 | 5. One strength people remember | Visitors name what stood out, and it is the one strength the owner named in the brief. | not tested |
 | 6. Ready for the booth | A visitor starts, learns and restarts with no help, on a build that is full screen, has its sound on and reads from two metres. | not tested |
 
@@ -238,7 +238,7 @@ The six gates of `docs/ggj-2027/PLAYBOOK.md`, for a jam or rehearsal game. The o
 
 Filled in after each working session. The owner uses these numbers, together with market feedback, to judge whether Godot or Unity would serve better than the browser.
 
-- Theme received → first playable: open
+- Theme received → first playable: 1 hour and 58 minutes, with the full check passed
 - Typical time from "change requested" to "change checked in a browser": open
 - Hours spent on tooling, and on what: open
 - What a player or visitor asked for that a browser canvas does poorly: open
