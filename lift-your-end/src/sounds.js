@@ -194,7 +194,7 @@ export function startMusic({ bass, motif, tap }) {
   transport.bpm.value = MUSIC.bpm;
   // 页面停顿之后，Sequence 一次补上停顿里的全部音。时间已经过去的音跳过
   const playInTime = (synth, play) => (time, note) => {
-    if (time >= synth.context.currentTime) startInOrder(synth, time, (seconds) => play(note, seconds));
+    if (time >= synth.context.immediate()) startInOrder(synth, time, (seconds) => play(note, seconds));
   };
   const playNote = (synth) => playInTime(synth, (note, seconds) => synth.triggerAttackRelease(note, '8n', seconds));
   new Tone.Sequence(playNote(bass), MUSIC.bass, '8n').start(0);
