@@ -31,8 +31,8 @@ const SIGN_DEPTH = 8;
 const HUD_LEFT_X = [24, 830];
 const GOAL_Y = 102;
 // 名字与说明在场地的中央，pad 之间
-const ROUND_NAME_Y = 390;
-const ROUND_LINE_Y = 474;
+const ROUND_NAME_Y = 405;
+const ROUND_LINE_Y = 475;
 // 动物的中心与它上面的字的中心之间的距离。动物的位置高于 SIGN_BELOW_Y 时，字换到它的下面，HUD 因此始终看得见
 const SIGN_DISTANCE = 84;
 const SIGN_BELOW_Y = 280;
@@ -44,6 +44,9 @@ const SIGNS = {
   runs: { role: 'loss', textKey: 'signRuns' },
   calm: { role: 'other', textKey: 'signCalm' },
 };
+const SIGN_GAP = 8;
+// 中心在 x 的字完整地留在画面里时的位置
+const clampSignX = (text, x) => Math.min(TUNING.view.width - text.width / 2, Math.max(text.width / 2, x));
 const signOf = (hunter, index) => (hunter === null ? 'calm' : hunter === index ? 'hunts' : 'runs');
 
 // 一局。规则在 rules.js 里计算，这里读取按键、画出 this.state，并且用 happen 说明发生了什么。
@@ -100,7 +103,7 @@ export class PlayScene extends Phaser.Scene {
     const { nameKey, lineKey } = ROUNDS[this.roundName];
     const { width } = TUNING.view;
     this.introTexts = [
-      addText(this, width / 2, ROUND_NAME_Y, t(nameKey), 56, 'title').setOrigin(0.5).setDepth(HUD_DEPTH),
+      addText(this, width / 2, ROUND_NAME_Y, t(nameKey), 44, 'title').setOrigin(0.5).setDepth(HUD_DEPTH),
       addText(this, width / 2, ROUND_LINE_Y, t(lineKey), 30).setOrigin(0.5).setDepth(HUD_DEPTH),
     ];
   }
@@ -117,10 +120,8 @@ export class PlayScene extends Phaser.Scene {
 
   createHud() {
     this.timeText = addText(this, TUNING.view.width / 2, 12, '', 40).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
-    this.scoreTexts = HUD_LEFT_X.map((left, index) => {
-      addPlayerMark(this, left + 20, 44, index).setDepth(HUD_DEPTH);
-      return addText(this, left + 52, 14, '', 40).setDepth(HUD_DEPTH);
-    });
+    this.scoreMarks = HUD_LEFT_X.map((left, index) => addPlayerMark(this, left + 20, 44, index).setDepth(HUD_DEPTH));
+    this.scoreTexts = HUD_LEFT_X.map((left) => addText(this, left + 52, 14, '', 40).setDepth(HUD_DEPTH));
     // 点按这个控件也能暂停
     const { x, y } = CONTROL_POSITIONS.pause;
     this.pauseControl = makeTouchTarget(addText(this, x, y, 'II', 36).setOrigin(0.5).setDepth(HUD_DEPTH));
@@ -181,7 +182,10 @@ export class PlayScene extends Phaser.Scene {
       this.refusalMarks[index].setPosition(player.x, player.y);
       this.drawSign(index, signOf(hunter, index));
       this.scoreTexts[index].setText(t('playerScore', { name: shortNameOf(t, this.round.mode, index), score: player.score }));
+      // 分数旁边的标记与场地上的动物相同
+      if (this.scoreMarks[index].texture.key !== looks.normal) this.scoreMarks[index].setTexture(looks.normal);
     });
+    this.separateSigns();
 
     const turning = turningAnimal(this.state);
     for (const { animal, ring } of this.pads) ring.setVisible(animal === turning);
@@ -204,14 +208,27 @@ export class PlayScene extends Phaser.Scene {
   drawSign(index, sign) {
     const text = this.signTexts[index];
     const { x, y } = this.state.players[index];
-    if (text.getData('sign') !== sign) {
-      const { role, textKey } = SIGNS[sign];
-      text.setData('sign', sign).setText(t(textKey));
-      setTextRole(text, role);
-    }
-    const halfWidth = text.width / 2;
-    const signX = Math.min(TUNING.view.width - halfWidth, Math.max(halfWidth, x));
-    text.setPosition(signX, y < SIGN_BELOW_Y ? y + SIGN_DISTANCE : y - SIGN_DISTANCE);
+    if (text.getData('sign') !== sign) this.writeSign(text, sign);
+    text.setPosition(clampSignX(text, x), y < SIGN_BELOW_Y ? y + SIGN_DISTANCE : y - SIGN_DISTANCE);
+  }
+
+  // 平时的字与大小。正在显示的 "Now YOU run!" 到此为止
+  writeSign(text, sign) {
+    const { role, textKey } = SIGNS[sign];
+    text.getData('announcement')?.remove();
+    text.setData('sign', sign).setText(t(textKey)).setFontSize(SIZES.smallestText);
+    setTextRole(text, role);
+  }
+
+  // 两个动物靠近的时候，两边的字向左右让开，直到它们不再重叠
+  separateSigns() {
+    const [left, right] = this.signTexts.toSorted((one, two) => one.x - two.x);
+    const spareY = Math.abs(left.y - right.y) - (left.height + right.height) / 2;
+    const overlapX = left.x + left.width / 2 + SIGN_GAP - (right.x - right.width / 2);
+    if (spareY >= 0 || overlapX <= 0) return;
+    left.setX(clampSignX(left, left.x - overlapX / 2));
+    right.setX(clampSignX(right, left.x + (left.width + right.width) / 2 + SIGN_GAP));
+    left.setX(right.x - (left.width + right.width) / 2 - SIGN_GAP);
   }
 
   // 把规则报告的一件事交给 happen，details 是这件事的声音与画面需要的内容。事件的说明见 rules.js 的 step
@@ -220,7 +237,8 @@ export class PlayScene extends Phaser.Scene {
     const figure = this.playerSprites[player];
     const { animal } = this.state.players[player];
     const hunter = hunterIndex(this.state);
-    const nowYouRun = { words: t('nowYouRun'), figure: this.playerSprites[1 - (hunter ?? 0)] };
+    const runnerSign = this.signTexts[1 - (hunter ?? 0)];
+    const nowYouRun = { words: t('nowYouRun'), sign: runnerSign, onEnd: () => this.writeSign(runnerSign, 'runs') };
     const gained = { words: `+${event.gained}`, figure };
     if (id === 'go') happen(this, 'go', nowYouRun);
     if (id === 'pounce') {

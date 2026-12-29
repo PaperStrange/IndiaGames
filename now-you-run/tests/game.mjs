@@ -112,13 +112,13 @@ function describeRound() {
 }
 
 // describeEffects() 返回此刻的效果：particleCount 存活的粒子数；effects 每一项是 { object, kind }，object 是 Phaser 的对象，
-// kind 是 'gain text'（得分的数字）、'turn text'（"Now YOU run!"）或 'still burst'（静止的爆发图形）
+// kind 是 'gain text'（得分的数字）或 'still burst'（静止的爆发图形）
 function describeEffects() {
   const play = window.game.scene.getScene('play');
-  // 得分与 "Now YOU run!" 画在这一层，见 feel.js 的 EFFECT_DEPTH
+  // 得分画在这一层，见 feel.js 的 EFFECT_DEPTH
   const effectDepth = 9;
   const kindOf = (object) => {
-    if (object.type === 'Text' && object.depth === effectDepth) return object.text.startsWith('+') ? 'gain text' : 'turn text';
+    if (object.type === 'Text' && object.depth === effectDepth) return 'gain text';
     if (object.type === 'Image' && object.texture.key === 'burst') return 'still burst';
     return null;
   };

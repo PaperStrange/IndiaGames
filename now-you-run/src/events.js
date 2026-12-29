@@ -5,8 +5,8 @@
 //   effects  { 名称: 数值 }，名称是 src/feel.js 里 EFFECTS 的一项，数值决定它的强弱与长短。
 //            减少动态效果时每种 effect 的样子也写在 feel.js 里
 
-// 「现在轮到你跑！」出现在刚刚开始被追的那个动物上面
-const NOW_YOU_RUN = { role: 'loss', size: 40, milliseconds: 900 };
+// 刚刚开始被追的那个动物上面的字变大片刻，写着「现在轮到你跑！」
+const NOW_YOU_RUN = { size: 38, milliseconds: 900 };
 
 export const EVENTS = {
   // 任何画面上改变音量
@@ -22,13 +22,13 @@ export const EVENTS = {
   // 标题画面上，两个玩家中的一个按下了开始，另一个还没有按
   ready: { sound: 'ready', effects: { fillChoice: {} } },
   // 名字的时间过去，时钟开始走
-  go: { sound: 'go', effects: { words: NOW_YOU_RUN } },
+  go: { sound: 'go', effects: { announce: NOW_YOU_RUN } },
   // 玩家扑出去
   pounce: { sound: 'pounce', effects: { burst: { count: 10 } } },
   // 名字的时间里、有人刚刚被抓到时或冷却中按下 pounce，这次按下没有作用
   refused: { sound: 'refuse', effects: { mark: { milliseconds: 300 } } },
   // 有人踩到 pad 之后，追与跑反过来了
-  turn: { sound: 'turn', effects: { burst: { count: 12 }, words: NOW_YOU_RUN } },
+  turn: { sound: 'turn', effects: { burst: { count: 12 }, announce: NOW_YOU_RUN } },
   // 有人踩到 pad 之后，两个玩家是同样的动物，谁也不追谁
   calm: { sound: 'calm', effects: { burst: { count: 6 } } },
   // 玩家吃到一块 cheese
@@ -39,7 +39,7 @@ export const EVENTS = {
     effects: { burst: { count: 24 }, words: { role: 'gain', size: 56, milliseconds: 500 }, shake: { milliseconds: 160, strength: 0.01 } },
   },
   // 两个玩家回到自己的一侧，被抓的玩家现在是追的一方
-  home: { sound: 'home', effects: { words: NOW_YOU_RUN } },
+  home: { sound: 'home', effects: { announce: NOW_YOU_RUN } },
   // 一局结束。停顿一下，让玩家看到最后一刻，然后显示结算画面
   over: { sound: 'over', effects: { openScene: { key: 'over', delayMilliseconds: 700 } } },
 };

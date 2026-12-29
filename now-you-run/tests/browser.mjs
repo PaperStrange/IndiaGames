@@ -102,16 +102,18 @@ const seatPoint = (index) => ({ x: WORLD.width * (0.25 + index * 0.5), y: WORLD.
 
 // ---------- 规则与画面一致 ----------
 
+// 刚刚开始被追的动物上面先写 "Now YOU run!"，然后写 "RUN!"
 const signWords = (round, index, lang = 'en') => {
   const hunter = hunterIndex(round);
-  const key = hunter === null ? 'signCalm' : hunter === index ? 'signHunts' : 'signRuns';
-  return resources[lang].translation[key];
+  const keys = hunter === null ? ['signCalm'] : hunter === index ? ['signHunts'] : ['signRuns', 'nowYouRun'];
+  return keys.map((key) => resources[lang].translation[key]);
 };
 
 // 动物上面的字、圆环与动物的 texture 都符合规则。round 的形状见 describeRound
 function assertShownByRules(round, label) {
   round.players.forEach((player, index) => {
-    assert.equal(player.sign, signWords(round, index), `${label}: the word over player ${index + 1}, a ${player.animal}`);
+    const expectedWords = signWords(round, index);
+    assert.ok(expectedWords.includes(player.sign), `${label}: over player ${index + 1}, a ${player.animal}, stands "${player.sign}", expected ${expectedWords.join(' or ')}`);
     const looks = Object.values(PLAYER_TEXTURES[index][player.animal]);
     assert.ok(looks.includes(player.texture), `${label}: player ${index + 1} is a ${player.animal} and looks like ${player.texture}`);
   });
@@ -177,7 +179,8 @@ function assertRecordedRound(frames, mode, label) {
     for (const animal of frame.ringed) seenRings.add(animal);
     for (const { words, isInside } of frame.effects) assert.ok(words === null || isInside, `${at}: "${words}" stays inside the screen`);
   });
-  assert.equal(seenSigns.size, 3, `${label}: the round shows ${[...seenSigns].join(', ')}`);
+  const everySign = ['nowYouRun', 'signCalm', 'signHunts', 'signRuns'].map((key) => english[key]);
+  assert.deepEqual([...seenSigns].sort(), everySign.sort(), `${label}: the round shows ${[...seenSigns].join(', ')}`);
   assert.equal(seenRings.size, Object.keys(PREY).length, `${label}: the ring stands on each kind of picture (${[...seenRings].join(', ')})`);
 }
 
@@ -317,7 +320,8 @@ async function checkTitle(browser) {
   });
   await page.keyboard.up(DUO_KEYS[0].right);
   await stepUntil('the clock starts', Math.ceil(OPENING_SECONDS) + 1, () => window.describeRound().introSecondsLeft === 0);
-  assert.ok((await readWords(page)).includes(english.nowYouRun), 'the start of the clock says who runs');
+  const opened = await readRound(page);
+  assert.equal(opened.players[1 - hunterIndex(opened)].sign, english.nowYouRun, 'the start of the clock says who runs');
   await step();
   assert.ok(!(await readTexts(page, 'play')).includes(english.roundPlainLine), 'the name is gone once the clock runs');
   passed(`a round opens with ${OPENING_SECONDS} seconds of its name, in which a press shows the mark of a refusal and nobody moves`);
@@ -716,7 +720,7 @@ async function checkReducedMotion(browser, mode) {
     }
   }
   const kinds = new Set([...firstSeen.values()].map(({ kind }) => kind));
-  assert.deepEqual([...kinds].sort(), ['gain text', 'still burst', 'turn text'], 'every event still shows what happened');
+  assert.deepEqual([...kinds].sort(), ['gain text', 'still burst'], 'every event still shows what happened');
   assert.ok(frames.some(({ players }) => players[0].refusal.shows), 'a refused press shows its mark');
   const actingTextures = PLAYER_TEXTURES.flatMap((looks) => Object.values(looks).map(({ acting }) => acting));
   assert.ok(frames.some(({ players }) => players.some(({ texture }) => actingTextures.includes(texture))), 'a pounce has its own still figure');

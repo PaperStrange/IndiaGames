@@ -90,7 +90,7 @@ export function setTextRole(text, role) {
 }
 
 // 玩家的标记：HUD、教学与结算画面上说明这一行属于哪个玩家，高度是 SIZES.playerMark。
-// 玩家在一局里会换动物，所以标记使用 MARK_ANIMAL，玩家靠颜色认出自己
+// 玩家在一局里会换动物，所以标记使用 MARK_ANIMAL，玩家靠颜色认出自己；分数旁边的标记由 play scene 换成现在的动物
 const MARK_ANIMAL = 'mouse';
 export function addPlayerMark(scene, x, y, index) {
   const mark = scene.add.image(x, y, PLAYER_LOOKS[index][MARK_ANIMAL].normal);

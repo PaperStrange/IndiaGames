@@ -16,6 +16,7 @@ const WORDS_TRAVEL = 48;
 //   x, y      发生的位置，world 像素
 //   words     显示片刻的文字，例如 "+3"
 //   figure    words 说的那个图形，一个 sprite 或 image，words 出现在它的上方或者下方
+//   sign      动物上面的字，一个 text；onEnd() 让它回到平时的字
 //   notice    显示 words 的一个 text，它有自己的位置
 //   player    这件事属于哪个玩家，编号从 0 开始
 //   animal    玩家现在的动物
@@ -69,6 +70,13 @@ export const EFFECTS = {
     const endY = text.y + (isAbove ? -WORDS_TRAVEL : WORDS_TRAVEL);
     scene.tweens.add({ targets: text, y: endY, duration: milliseconds });
     scene.tweens.add({ targets: text, alpha: 0, duration: milliseconds, ease: 'Cubic.easeIn', onComplete: () => text.destroy() });
+  },
+
+  // 动物上面的字 sign 换成 words 并且变大片刻，之后由 onEnd 换回平时的字。这种画面本来就是静止的
+  announce(scene, { size, milliseconds }, { words, sign, onEnd }) {
+    sign.setText(words).setFontSize(size);
+    sign.getData('announcement')?.remove();
+    sign.setData('announcement', scene.time.delayedCall(milliseconds, onEnd));
   },
 
   shake(scene, { milliseconds, strength }) {
