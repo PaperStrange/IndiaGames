@@ -1,6 +1,7 @@
-// 量出每个 look 能不能看清（先运行 npm run build）：在每个画面与每种语言里读出文字与图标的对比度，
-// 用第一种语言在一局进行的时候再读许多次，读出每个玩家与场地上其余图形对底色的对比度，再比较两个玩家的外形。
-// 通过说明：读到的每一项都在 look-measures.mjs 的 FLOORS 以内。得分的文字从图形上面经过的时候也量；从 HUD 下面经过的图形不计在内。
+// 量出每个 look 能不能看清（先运行 npm run build）：在每个画面与每种语言里读出文字与图标的对比度；
+// 用第一种语言读出两个人的每一种姿势在车道上、安全岛上、两种信号的地面上与每一种车前面的对比度，
+// 玻璃的每一种状态、场地上其余的图形与标记的对比度，再比较两个人在每一种姿势里的外形。
+// 通过说明：读到的每一项都在 look-measures.mjs 的 FLOORS 以内。
 // 它证明不了一个 look 好看，也代替不了人在投影前面看。
 // 用法：node tests/look-browser.mjs [--short] [look 的 id ...]，没有写 id 时检查游戏使用的 look。
 // --short 只检查第一种语言，用在修改一个 look 的途中；修改完成之后运行一次完整的检查。
@@ -9,244 +10,234 @@ import assert from 'node:assert/strict';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { LOCALES } from '../src/locales.js';
+import { FIGURE_POSES } from '../src/look.js';
 import { GAME_LOOK_ID } from '../src/looks/index.js';
-import { ACT_COOLDOWN_SECONDS, MARK_TEXTURES, PLAYER_TEXTURES, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
-import { FLOORS, LARGEST_REACH, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
+import { SITTING_ROUNDS } from '../src/sitting.js';
+import { ROUNDS } from '../src/tuning.js';
+import { PLAYER_TEXTURE_NAMES, SIGN_TEXTURES } from './game.mjs';
+import { FLOORS, LARGEST_REACH, maskOf, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
-import {
-  assertBuildIsCurrent,
-  builtFileUrl,
-  CHECKED_KEYS,
-  CHECKED_MODE,
-  playToEnd,
-  stepToResult,
-  stepUntilAllCanAct,
-  visitEndings,
-  visitRound,
-  visitTitles,
-} from './play.mjs';
+import { assertBuildIsCurrent, builtFileUrl, createTours, startRound, waitForClock } from './play.mjs';
 
 assertBuildIsCurrent('dist');
 
-// 一局进行的时候，每隔这么多步量一次
-const STEPS_BETWEEN_MOMENTS = 90;
-// 比这个更透明的文字是游戏有意变暗的内容，例如出局的玩家那一侧，不要求看得清
+// 比这个更透明的文字是游戏有意变暗的内容，不要求看得清
 const SMALLEST_ALPHA = 0.5;
+// 停在画面上的图标。wait-dot-lit 只在有动态效果的时候出现，这里的页面要求减少动态效果；两块信号牌与场地上的图形一起量
+const MEASURED_SIGNS = SIGN_TEXTURES.filter((texture) => texture !== 'wait-dot-lit' && !texture.startsWith('signal-'));
+// 'mark' 是文字旁边的小人，它与图标一起量
+const STREET_POSES = FIGURE_POSES.filter((pose) => pose !== 'mark');
+const OFFERED_VEHICLES = [...new Set(SITTING_ROUNDS.flatMap((roundName) => ROUNDS[roundName].laneKinds))];
+// 一局里至少要量到的图形。没有车要来的箭头（'arrow'）有意变暗，不在里面
+const EXPECTED_THINGS = [...OFFERED_VEHICLES.map((kind) => `vehicle-${kind}`), 'arrow-lit', 'crack', 'signal-smash', 'signal-delivered', 'shop', 'van', 'warning'];
 
 const startedAt = performance.now();
 const { values: options, positionals } = parseArgs({ options: { short: { type: 'boolean', default: false } }, allowPositionals: true });
 const lookIds = positionals.length > 0 ? positionals : [GAME_LOOK_ID];
 const checkedLocales = options.short ? LOCALES.slice(0, 1) : LOCALES;
-// 画面上全部图标的 texture，两个玩家时玩家的标记也在里面
-const signTextures = [...SIGN_TEXTURES, ...(CHECKED_KEYS.length > 1 ? PLAYER_TEXTURES.map(({ usual }) => usual) : [])];
 
-// 页面里读取像素的函数，canvas 的一个像素是一个 world 像素：
-//   hide(objects), show(objects)   camera 不画这些对象，再画出它们。游戏在每一步里自己改变 visible，它不改变 camera 的这个设置
-//   areaAround(object)   object 的外框向四周扩大 LARGEST_REACH，取在画面里的部分；box 是外框在这一部分里的位置
-//   readAreas(areas)     画出此刻的画面，不让游戏的时间前进，返回每个 area 的像素
-//   readApart(footprints, change, restore)      footprints[index] 是一个对象占用的全部 area，返回一个 Map，从 index 到第一个 area 的像素。
-//                        读一个对象之前执行 change(index)，之后执行 restore(index)。area 互相分开的对象在同一次画出的画面里读
-//   readEach(entries, others)      读 entries 里的每一个图形，每一项是 { object, under }。读一个图形的那一刻，它的四周没有 entries 与 others 里
-//                        其余的对象，under 里的除外：它们在这个图形的下面，两个画面里都有。
-//                        返回的每一项是 { texture, box, shown, ground }：shown 是有这个图形的画面，ground 是没有它的画面
-//   listPassingTexts()   一局进行的时候从图形上面经过的文字，例如得分，每一项是 { text, under }：under 是此刻在它下面的图形，
-//                        每一项是 { texture, isUnderLetters }，isUnderLetters 表示图形的中心在笔画的下面。正在从 HUD 下面经过的文字不在里面
+// 页面里读取像素的函数，canvas 的一个像素是一个 world 像素。一个 box 是 { x, y, width, height }：
+//   hide(objects), show(objects)   camera 不画这些对象，再画出它们。游戏自己改变 visible，它不改变 camera 的这个设置
+//   readBoxes(boxes)               画出此刻的画面，不让游戏的时间前进，返回每个 box 向四周扩大 LARGEST_REACH 之后在画面里的部分：
+//                                  { width, height, data, box }，box 是原来的 box 在这一部分里的位置
+//   readWith(hidden, shown, under, boxes)  藏起 hidden，然后画两次：下面只有 under 的画面，与再加上 shown 的画面。
+//                                  返回每个 box 的 { shown, ground }，之后恢复原样
+//   listField()                    场地上的全部对象，背景（车道、岸与它们的颜色）除外
 const installPixelReader = (page) =>
-  page.addInitScript(([reach, smallestAlpha]) => {
+  page.addInitScript((reach) => {
     window.hide = (objects) => {
       for (const object of objects) object.scene.cameras.main.ignore(object);
     };
     window.show = (objects) => {
       for (const object of objects) object.cameraFilter &= ~object.scene.cameras.main.id;
     };
-    window.areaAround = (object) => {
-      const { canvas } = window.game;
-      const { left, top, right, bottom, width, height } = object.getBounds();
-      const areaLeft = Math.max(0, Math.floor(left - reach));
-      const areaTop = Math.max(0, Math.floor(top - reach));
-      return {
-        left: areaLeft,
-        top: areaTop,
-        width: Math.min(canvas.width, Math.ceil(right + reach)) - areaLeft,
-        height: Math.min(canvas.height, Math.ceil(bottom + reach)) - areaTop,
-        box: { x: left - areaLeft, y: top - areaTop, width, height },
-      };
-    };
-    window.readAreas = (areas) => {
+    const draw = () => {
       const { game } = window;
-      const { gl } = game.renderer;
-      const readClock = () => (game.scene.isActive('play') ? window.describeRound().elapsedSeconds : null);
-      const drawnAt = readClock();
-      game.step(game.loop.time, 0);
-      // 一局按 update 的次数计时的时候，比较的两个画面来自不同的时刻，量出的对比度没有意义
-      if (readClock() !== drawnAt) throw new Error('the round moves on in a step with a delta of 0: count its time with the delta of update');
-      return areas.map(({ left, top, width, height }) => {
+      game.renderer.preRender();
+      game.scene.render(game.renderer);
+      game.renderer.postRender();
+    };
+    window.readBoxes = (boxes) => {
+      const { canvas, renderer } = window.game;
+      draw();
+      return boxes.map((box) => {
+        const left = Math.max(0, Math.floor(box.x - reach));
+        const top = Math.max(0, Math.floor(box.y - reach));
+        const width = Math.min(canvas.width, Math.ceil(box.x + box.width + reach)) - left;
+        const height = Math.min(canvas.height, Math.ceil(box.y + box.height + reach)) - top;
         const rowLength = width * 4;
         // WebGL 从最下面的一行开始数
         const upward = new Uint8Array(rowLength * height);
-        gl.readPixels(left, game.canvas.height - top - height, width, height, gl.RGBA, gl.UNSIGNED_BYTE, upward);
+        renderer.gl.readPixels(left, canvas.height - top - height, width, height, renderer.gl.RGBA, renderer.gl.UNSIGNED_BYTE, upward);
         const data = new Uint8Array(rowLength * height);
         for (let row = 0; row < height; row += 1) data.set(upward.subarray(row * rowLength, (row + 1) * rowLength), (height - 1 - row) * rowLength);
-        return { width, height, data };
+        return { width, height, data, box: { ...box, x: box.x - left, y: box.y - top } };
       });
     };
-    const meet = (one, other) =>
-      one.left < other.left + other.width && other.left < one.left + one.width && one.top < other.top + other.height && other.top < one.top + one.height;
-    window.readApart = (footprints, change, restore) => {
-      const isApart = (first, second) => !footprints[first].some((area) => footprints[second].some((other) => meet(area, other)));
-      const groups = [];
-      for (const index of footprints.keys()) {
-        const group = groups.find((members) => members.every((member) => isApart(member, index)));
-        if (group === undefined) groups.push([index]);
-        else group.push(index);
-      }
-      const pictures = new Map();
-      for (const group of groups) {
-        for (const index of group) change(index);
-        const read = window.readAreas(group.map((index) => footprints[index][0]));
-        for (const [position, index] of group.entries()) {
-          restore(index);
-          pictures.set(index, read[position]);
-        }
-      }
-      return pictures;
-    };
-    window.readEach = (entries, others) => {
-      const hidden = [...entries.map(({ object }) => object), ...others];
+    window.readWith = (hidden, shown, under, boxes) => {
+      const wasHidden = hidden.filter((object) => (object.cameraFilter & object.scene.cameras.main.id) !== 0);
       window.hide(hidden);
-      const footprints = entries.map(({ object, under }) => [object, ...under].map(window.areaAround));
-      const grounds = window.readApart(footprints, (index) => window.show(entries[index].under), (index) => window.hide(entries[index].under));
-      const drawn = entries.map(({ object, under }) => [object, ...under]);
-      const shown = window.readApart(footprints, (index) => window.show(drawn[index]), (index) => window.hide(drawn[index]));
+      window.show(under);
+      const grounds = window.readBoxes(boxes);
+      window.show(shown);
+      const pictures = window.readBoxes(boxes);
       window.show(hidden);
-      return entries.map(({ object }, index) => ({
-        texture: object.texture.key,
-        box: footprints[index][0].box,
-        shown: shown.get(index),
-        ground: grounds.get(index),
-      }));
+      window.hide(wasHidden);
+      return boxes.map((box, index) => ({ shown: pictures[index], ground: grounds[index] }));
     };
-    window.listPassingTexts = () => {
-      const objects = window.game.scene.getScene('play').children.list.filter(({ visible }) => visible);
-      const { players, marks, others } = window.listFigures();
-      const figures = [...players, ...marks.map(({ object }) => object), ...others].filter((object) => object !== null);
-      const passing = window.describeEffects().effects.map(({ object }) => object);
-      const touch = (first, second) => meet(first.getBounds(), second.getBounds());
-      const isUnderLetters = (figure, text) => {
-        const { left, top, right, bottom } = text.getBounds();
-        const { padding } = text;
-        const { centerX, centerY } = figure.getBounds();
-        return centerX > left + padding.left && centerX < right - padding.right && centerY > top + padding.top && centerY < bottom - padding.bottom;
-      };
-      const listUnder = (text) =>
-        figures.filter((figure) => touch(figure, text)).map((figure) => ({ texture: figure.texture.key, isUnderLetters: isUnderLetters(figure, text) }));
-      return passing
-        .filter((object) => object.type === 'Text' && object.alpha >= smallestAlpha)
-        .filter((text) => !objects.some((object) => object.depth > text.depth && touch(object, text)))
-        .map((text) => ({ text, under: listUnder(text) }));
+    window.boxOf = (object) => {
+      const { left, top, width, height } = object.getBounds();
+      return { x: left, y: top, width, height };
     };
-  }, [LARGEST_REACH, SMALLEST_ALPHA]);
+    window.listField = () => window.game.scene.getScene('play').children.list.filter(({ depth, type }) => depth !== 0 || type === 'Text');
+  }, LARGEST_REACH);
 
-// 一个 scene 的文字。每一项是 { words, box, shown, recoloured }：文字四周的两个画面，平常的，与只有这段文字换成另一种颜色的。
-// 一局进行的时候，场地上的图形与得分这样的文字会从别的文字下面经过，所以量一段文字的那一刻把它们藏起来，
-// 底色是 look 画出的背景。得分这样的文字从图形的上面经过，量它的那一刻图形留在它的下面。onlyPassing 为 true 时只读得分这样的文字
-const readTexts = (page, sceneKey, onlyPassing) =>
+// 一个 scene 的文字，known 里已经有的除外。每一项是 { words, shown, recoloured }：文字四周的两个画面，平常的，与只有这段文字换成另一种颜色的。
+// 人、车与玻璃从停着的文字下面经过，所以量停着的文字的那一刻把它们藏起来；街上发生的事的文字在它们的上面，量它的那一刻它们留在下面
+const readTexts = (page, sceneKey, known) =>
   page.evaluate(
-    ([key, smallestAlpha, leavesOutStill]) => {
+    ([key, smallestAlpha, knownWords]) => {
       const scene = window.game.scene.getScene(key);
-      const { players, marks, others } = key === 'play' ? window.listFigures() : { players: [], marks: [], others: [] };
-      const passing = key === 'play' ? window.describeEffects().effects.map(({ object }) => object) : [];
-      const isStill = (object) =>
-        object.type === 'Text' && object.visible && object.alpha >= smallestAlpha && object.text.trim() !== '' && !passing.includes(object);
-      const stillTexts = leavesOutStill ? [] : scene.children.list.filter(isStill);
-      const passingTexts = key === 'play' ? window.listPassingTexts().map(({ text }) => text) : [];
-      const figures = [...players, ...marks.map(({ object }) => object), ...others].filter((object) => object !== null);
-      const hidden = new Set([...figures, ...passing, ...stillTexts]);
-      window.hide(hidden);
+      const street = key === 'play' ? window.listStreet() : null;
+      const passing = street === null ? [] : street.passing;
+      const moving = street === null ? [] : [...street.players, ...street.marks.map(({ object }) => object), street.pane, street.arms, ...street.things];
+      const texts = scene.children.list.filter(
+        (object) => object.type === 'Text' && object.visible && object.alpha >= smallestAlpha && object.text.trim() !== '' && !knownWords.includes(object.text),
+      );
       // 与 ink 相差最多的颜色：每个通道取离它最远的一端
-      const farthest = (ink) =>
-        `#${[1, 3, 5].map((at) => (Number.parseInt(ink.slice(at, at + 2), 16) < 128 ? 'ff' : '00')).join('')}`;
-      const readAll = (texts) => {
-        const footprints = texts.map((text) => [window.areaAround(text)]);
-        const inks = texts.map(({ style }) => style.color);
-        const hideAgain = (index) => window.hide([texts[index].setColor(inks[index])]);
-        const shown = window.readApart(footprints, (index) => window.show([texts[index]]), hideAgain);
-        const recoloured = window.readApart(footprints, (index) => window.show([texts[index].setColor(farthest(inks[index]))]), hideAgain);
-        return texts.map((text, index) => ({
-          words: text.text,
-          box: footprints[index][0].box,
-          shown: shown.get(index),
-          recoloured: recoloured.get(index),
-        }));
+      const farthest = (ink) => `#${[1, 3, 5].map((at) => (Number.parseInt(ink.slice(at, at + 2), 16) < 128 ? 'ff' : '00')).join('')}`;
+      const read = (text) => {
+        const hidden = passing.includes(text) ? [] : [...moving, ...passing];
+        window.hide(hidden);
+        const ink = text.style.color;
+        const [shown] = window.readBoxes([window.boxOf(text)]);
+        text.setColor(farthest(ink));
+        const [recoloured] = window.readBoxes([window.boxOf(text)]);
+        text.setColor(ink);
+        window.show(hidden);
+        return { words: text.text, shown, recoloured };
       };
-      const readStill = readAll(stillTexts);
-      window.show(figures);
-      const readPassing = readAll(passingTexts);
-      window.show(hidden);
-      return [...readStill, ...readPassing];
+      return texts.map(read);
     },
-    [sceneKey, SMALLEST_ALPHA, onlyPassing],
+    [sceneKey, SMALLEST_ALPHA, known],
   );
 
-// 场地上的每一个图形，返回 { players, marks, others }，每一项的形状见 readEach，players 与 marks 的每一项还有玩家的编号 player。
-// 量图形的那一刻，文字、图标与其余的图形都藏起来，底色是 look 画出的背景；标记的下面是 listFigures 给出的 under 与它四周的背景
-const readFigures = (page) =>
-  page.evaluate((signs) => {
-    const { players, marks, others } = window.listFigures();
-    const isOverField = (object) => object.type === 'Text' || (object.type === 'Image' && signs.includes(object.texture.key));
-    const overField = window.game.scene.getScene('play').children.list.filter((object) => isOverField(object) && !players.includes(object));
-    const present = players.flatMap((object, player) => (object === null ? [] : [{ object, player, under: [] }]));
-    const read = window.readEach(
-      [
-        ...present,
-        ...marks.map(({ object, under }) => ({ object, under: [under] })),
-        ...others.map((object) => ({ object, under: [] })),
-      ],
-      overField,
-    );
-    return {
-      players: present.map(({ player }, index) => ({ player, ...read[index] })),
-      marks: marks.map(({ player }, index) => ({ player, ...read[present.length + index] })),
-      others: read.slice(present.length + marks.length),
-    };
-  }, signTextures);
+// 一个 scene 里停着的图标，known 里已经量过的 texture 除外，每一项是 { texture, shown, ground }。
+// 暂停画面的图标正好在 play scene 的图标上面，所以量的时候把全部 scene 的图标都藏起来，场地上的对象也藏起来
+const readSigns = (page, sceneKey, textures) =>
+  page.evaluate(
+    ([key, signTextures]) => {
+      const { scene: scenes } = window.game;
+      const isRoundPresent = scenes.isActive('play') || scenes.isPaused('play');
+      const street = isRoundPresent ? window.listStreet() : null;
+      const moving = street === null ? [] : [...street.players, ...street.marks.map(({ object }) => object), street.pane, street.arms, ...street.things, ...street.passing];
+      const signs = scenes.scenes.flatMap((scene) => scene.children.list).filter(({ type, texture, visible }) => type === 'Image' && visible && signTextures.includes(texture.key));
+      return signs
+        .filter((object) => object.scene.scene.key === key)
+        .map((object) => ({ texture: object.texture.key, ...window.readWith([...signs, ...moving], [object], [], [window.boxOf(object)])[0] }));
+    },
+    [sceneKey, textures],
+  );
 
-// 正在进行的一局里画着的内容：players[index] 是玩家 index 的 texture，看不见的玩家是 null；others 是场地上其余图形的 texture；
-// passings 是每一段经过图形的文字与它下面的每一个图形，每一项写成 "+10 over mote"，图形的中心在笔画的下面时写成
-// "+10 over the middle of mote"，下面没有图形时写成 "+10"。没有正在进行的一局时返回 null
-const readShown = (page) =>
-  page.evaluate(() => {
-    if (!window.game.scene.isActive('play')) return null;
-    const { players, others } = window.listFigures();
-    const describePassing = ({ text }, { texture, isUnderLetters }) => `${text.text} over ${isUnderLetters ? 'the middle of ' : ''}${texture}`;
-    return {
-      players: players.map((figure) => (figure === null ? null : figure.texture.key)),
-      others: others.map((figure) => figure.texture.key),
-      passings: window.listPassingTexts().flatMap((passing) =>
-        passing.under.length === 0 ? [passing.text.text] : passing.under.map((figure) => describePassing(passing, figure)),
-      ),
+// 场地上此刻的图形，known 里已经量过的除外，每一项是 { name, texture, shown, ground, isMark }。name 是 texture 加上此刻的信号。
+// 头顶的警告在玻璃与人的上面，量它的那一刻它们留在它的下面。只有一部分在画面里的车不量
+const readThings = (page, known) =>
+  page.evaluate((knownNames) => {
+    const { canvas } = window.game;
+    const { things, marks, passing, players, pane } = window.listStreet();
+    const { signal } = window.game.scene.getScene('play').street;
+    const isInside = ({ x, y, width, height }) => x >= 0 && y >= 0 && x + width <= canvas.width && y + height <= canvas.height;
+    const entries = [
+      ...things.map((object) => ({ object, under: [], isMark: false })),
+      ...marks.map(({ object, player }) => ({ object, under: [players[player], pane], isMark: true })),
+      ...passing.filter(({ type }) => type === 'Image').map((object) => ({ object, under: [pane], isMark: true })),
+    ];
+    const seen = new Set(knownNames);
+    return entries.flatMap(({ object, under, isMark }) => {
+      const name = `${object.texture.key}${signal === null ? '' : ` at the signal ${signal}`}`;
+      if (seen.has(name) || !isInside(window.boxOf(object))) return [];
+      seen.add(name);
+      return [{ name, texture: object.texture.key, isMark, ...window.readWith(window.listField(), [object], under, [window.boxOf(object)])[0] }];
+    });
+  }, known);
+
+// 让 street 画出一局的一个状态，它与正在进行的一局只有这里写出的不同。heights 是两端的高度，places 是两个人脚下的位置。
+// poseNames[player] 是人的姿势，手臂与玻璃由 street 按这个状态画出
+const installStates = (page) =>
+  page.addInitScript(() => {
+    window.drawState = ({ places, heights, poseNames, cause = null, signal = null }) => {
+      const play = window.game.scene.getScene('play');
+      const { tuning } = play.state;
+      const isStraining = poseNames.some((name) => name === 'pull' || name === 'tow');
+      const inputs = poseNames.map((name, player) => ({ x: isStraining ? (player === 0 ? -1 : 1) * (name === 'tow' || poseNames.every((other) => other === 'pull') ? 1 : 0) : 0, y: 0, lift: false }));
+      const workers = play.state.workers.map((worker, player) => ({ ...worker, ...places[player], height: heights[player], armSecondsLeft: tuning.lift.armSeconds, tiredSecondsLeft: 0 }));
+      const round = {
+        ...play.state,
+        workers,
+        phase: cause === null ? 'carry' : 'smashed',
+        lastSmash: cause === null ? null : { cause, player: cause === 'tall' ? null : 0, ends: places },
+      };
+      play.street.update(round, 0, inputs);
+      play.street.updateGround({ signal });
+      poseNames.forEach((name, player) => play.street.figures[player].setTexture(`${window.PLAYER_TEXTURE_NAMES[player]}-${name}`));
     };
   });
 
-// 一个 scene 里停着的图标，textures 是它们的 texture，每一项的形状见 readEach。
-// 暂停画面的图标正好在 play scene 的图标上面，所以量的时候把全部 scene 的图标都藏起来，场地上的图形也藏起来
-const readSigns = (page, sceneKey, textures) =>
+const SMASH_CAUSES = { smashWorker: 'worker', smashLow: 'low', smashTall: 'tall', smashSlide: 'slide' };
+const LANE_CENTER = 380;
+const ISLAND_CENTER = 510;
+const FEET_Y = 470;
+const GROUNDS = [
+  { ground: 'lane', x: LANE_CENTER, signal: null },
+  { ground: 'island', x: ISLAND_CENTER, signal: null },
+  { ground: 'island at a smash', x: ISLAND_CENTER, signal: 'smash' },
+  { ground: 'island at a delivery', x: ISLAND_CENTER, signal: 'delivered' },
+  ...OFFERED_VEHICLES.map((vehicle) => ({ ground: `a ${vehicle}`, x: LANE_CENTER, signal: null, vehicle })),
+];
+
+// 玩家 player 的一个姿势在一种底色上，图形与手臂合在一起。返回 { shown, ground }
+const readPose = (page, player, pose, { x, signal, vehicle }) =>
   page.evaluate(
-    ([key, signTextures, smallestAlpha]) => {
-      const { scene: scenes } = window.game;
-      const isRoundPresent = scenes.isActive('play') || scenes.isPaused('play');
-      const { players, marks, others } = isRoundPresent ? window.listFigures() : { players: [], marks: [], others: [] };
-      const moving = [...players, ...marks.map(({ object }) => object), ...others].filter((object) => object !== null);
-      const signs = scenes.scenes
-        .flatMap((scene) => scene.children.list)
-        .filter((object) => object.type === 'Image' && signTextures.includes(object.texture.key) && !moving.includes(object));
-      const isMeasured = (object) => object.scene.scene.key === key && object.visible && object.alpha >= smallestAlpha;
-      return window.readEach(
-        signs.filter(isMeasured).map((object) => ({ object, under: [] })),
-        [...signs.filter((object) => !isMeasured(object)), ...moving],
-      );
+    ([index, name, centre, feetY, signalKind, vehicleKind, cause]) => {
+      const play = window.game.scene.getScene('play');
+      const paneLength = play.state.tuning.pane.length;
+      const height = name.startsWith('lift') ? 1 : 0;
+      const places = index === 0 ? [{ x: centre, y: feetY }, { x: centre + paneLength, y: feetY }] : [{ x: centre - paneLength, y: feetY }, { x: centre, y: feetY }];
+      const poseNames = [0, 1].map((other) => (other === index ? name : name === 'tow' ? 'pull' : name === 'pull' ? 'tow' : name));
+      window.drawState({ places, heights: [height, height], poseNames, cause, signal: signalKind });
+      const { figures, armsGraphics } = play.street;
+      const car = vehicleKind === null ? [] : [play.add.image(centre, feetY - 90, `vehicle-${vehicleKind}`).setDepth(4)];
+      // 手举到最高的时候在图形的外框上面；两个人相距一块玻璃，另一个人的手臂不在这个 box 里
+      const [read] = window.readWith(window.listField(), [figures[index], armsGraphics], car, [{ x: centre - 110, y: feetY - 235, width: 220, height: 243 }]);
+      for (const image of car) image.destroy();
+      return read;
     },
-    [sceneKey, textures, SMALLEST_ALPHA],
+    [player, pose, x, FEET_Y, signal, vehicle ?? null, SMASH_CAUSES[pose] ?? null],
+  );
+
+// 玻璃的一种状态：两个人站在相邻两条车道的中间，玻璃横过整个安全岛。返回 { 底色: { shown, ground } }
+const PANE_STATES = { low: { heights: [0, 0] }, crooked: { heights: [1, 0] }, high: { heights: [1, 1] }, broken: { heights: [0, 0], cause: 'low' } };
+const readPane = (page, { heights, cause = null }, signal, vehicles) =>
+  page.evaluate(
+    ([paneHeights, smashCause, signalKind, vehicleKinds, laneX, feetY]) => {
+      const play = window.game.scene.getScene('play');
+      const { length } = play.state.tuning.pane;
+      window.drawState({ places: [{ x: laneX, y: feetY }, { x: laneX + length, y: feetY }], heights: paneHeights, poseNames: ['stand', 'stand'], cause: smashCause, signal: signalKind });
+      const { paneGraphics } = play.street;
+      const tall = { y: feetY - 235, height: 260 };
+      const laneBox = { x: laneX + 6, width: 52, ...tall };
+      const [lane, island] = window.readWith(window.listField(), [paneGraphics], [], [laneBox, { x: laneX + 72, width: 116, ...tall }]);
+      const read = { lane, island };
+      for (const kind of vehicleKinds) {
+        // 几辆车首尾相接，所以玻璃的每一个高度下面都有车
+        const { length: carLength } = play.state.tuning.vehicles[kind];
+        const cars = [0, 1, 2].map((order) => play.add.image(laneX, feetY + 60 - order * carLength, `vehicle-${kind}`).setDepth(4));
+        [read[`a ${kind}`]] = window.readWith(window.listField(), [paneGraphics], cars, [{ x: laneX + 6, width: 32, ...tall }]);
+        for (const car of cars) car.destroy();
+      }
+      return read;
+    },
+    [heights, cause, signal, vehicles, LANE_CENTER, FEET_Y],
   );
 
 // 倾斜的图形要完整地画出来，look 的文字可以倾斜。在标题画面上放许多倾斜的白色方块，每个方块有自己的 texture，
@@ -264,134 +255,123 @@ const readTiltedSquares = (page) =>
     });
     // 只看方块里面的圆，方块的边缘有过渡色
     const radius = size / 2 - 4;
-    const areas = squares.map(({ x, y }) => ({ left: x - radius, top: y - radius, width: radius * 2, height: radius * 2 }));
-    const missing = window.readAreas(areas).map(({ width, data }) => {
-      let count = 0;
+    const missing = window.readBoxes(squares.map(({ x, y }) => ({ x, y, width: 0, height: 0 }))).map(() => 0);
+    const pictures = window.readBoxes(squares.map(({ x, y }) => ({ x: x - radius, y: y - radius, width: radius * 2, height: radius * 2 })));
+    pictures.forEach(({ width, data, box }, index) => {
       for (let pixel = 0; pixel < data.length / 4; pixel += 1) {
-        const isInside = Math.hypot((pixel % width) - radius, Math.floor(pixel / width) - radius) < radius;
-        if (isInside && data[pixel * 4] < 255) count += 1;
+        const isInside = Math.hypot((pixel % width) - box.x - radius, Math.floor(pixel / width) - box.y - radius) < radius;
+        if (isInside && data[pixel * 4] < 255) missing[index] += 1;
       }
-      return count;
     });
     return { squareCount: squares.length, missingPixelCount: missing.reduce((sum, count) => sum + count, 0) };
   });
 
-// 玩家图形的外形，来自 look 画出的 texture：不透明的像素属于图形
-const readFigure = (page, textureKey) =>
-  page.evaluate((key) => {
-    const canvas = window.game.textures.get(key).getSourceImage();
-    const { width, height } = canvas;
-    const { data } = canvas.getContext('2d').getImageData(0, 0, width, height);
-    return { width, height, mask: new Uint8Array(width * height).map((value, index) => (data[index * 4 + 3] > 127 ? 1 : 0)) };
-  }, textureKey);
-
-// 两个玩家在每一种状态里的外形有多像，每一项是 { state, overlap }
-async function measureOverlaps(page) {
-  const [first, second] = PLAYER_TEXTURES;
-  const overlaps = [];
-  for (const state of Object.keys(first)) {
-    overlaps.push({ state, overlap: outlineOverlap(await readFigure(page, first[state]), await readFigure(page, second[state])) });
-  }
-  return overlaps;
-}
-
 // 一个 look 量到的全部数值：
 //   texts     每一项是 { place, words, contrast }
-//   players   players[index] 是一个 Map，从 texture 的 key 到量到的最低对比度
-//   marks     marks[index] 是画在这个玩家上面的标记，与 players 的每一项形状相同
-//   things    场地上其余的图形，signs 停在画面上的图标，都与 players 的每一项形状相同
-//   overlaps  说明见 measureOverlaps，只有一个玩家时没有内容
+//   players   players[index] 是一个 Map，从 '姿势 on 底色' 到对比度
+//   panes     从 '状态 on 底色' 到对比度
+//   things    场地上其余的图形，signs 停在画面上的图标，都从名称到量到的最低对比度
+//   overlaps  两个人在每一种姿势里的外形有多像，每一项是 { pose, overlap }
 async function measureLook(browser, look) {
   const texts = [];
-  const players = CHECKED_KEYS.map(() => new Map());
-  const marks = CHECKED_KEYS.map(() => new Map());
   const things = new Map();
   const signs = new Map();
-  const keepLowest = (contrasts, texture, contrast) => contrasts.set(texture, Math.min(contrasts.get(texture) ?? Infinity, contrast));
+  const keepLowest = (contrasts, name, contrast) => contrasts.set(name, Math.min(contrasts.get(name) ?? Infinity, contrast));
 
-  const measureTexts = async (page, sceneKey, place, { onlyPassing = false } = {}) => {
-    const found = await readTexts(page, sceneKey, onlyPassing);
-    assert.ok(found.length > 0, `${place}: the screen has texts`);
-    for (const { words, box, shown, recoloured } of found) {
-      texts.push({ place, words: words.replaceAll('\n', ' / '), contrast: measureText(shown, recoloured, box) });
-    }
-  };
-
-  const measureFigures = async (page) => {
-    const figures = await readFigures(page);
-    for (const { player, texture, box, shown, ground } of figures.players) keepLowest(players[player], texture, measureFigure(shown, ground, box));
-    for (const { player, texture, box, shown, ground } of figures.marks) keepLowest(marks[player], texture, measureMark(shown, ground, box));
-    for (const { texture, box, shown, ground } of figures.others) keepLowest(things, texture, measureFigure(shown, ground, box));
-  };
-
-  const measureSigns = async (page, sceneKey) => {
-    for (const { texture, box, shown, ground } of await readSigns(page, sceneKey, signTextures)) keepLowest(signs, texture, measureFigure(shown, ground, box));
-  };
-
-  const overlaps = [];
-  for (const lang of checkedLocales) {
+  const open = async (lang, seed) => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
     const page = await context.newPage();
     await watch(page, `${look} ${lang}`);
     await installPixelReader(page);
+    await installStates(page);
+    await page.addInitScript((names) => (window.PLAYER_TEXTURE_NAMES = names), PLAYER_TEXTURE_NAMES);
     // 读取像素的函数自己画出画面，所以前进的时候画面只画第一步
-    const stepper = await openStepped(page, builtFileUrl('dist', { look, lang, seed: 1 }), Infinity);
-    const { step } = stepper;
+    const stepper = await openStepped(page, builtFileUrl('dist', { look, lang, seed }), Infinity);
+    return { context, page, stepper };
+  };
+
+  const measureTour = async (lang, { seed, run }) => {
+    const { context, page, stepper } = await open(lang, seed);
+    const knownDuringRound = new Set();
+    const measureTexts = async (sceneKey, place, known) => {
+      const found = await readTexts(page, sceneKey, known);
+      for (const { words, shown, recoloured } of found) {
+        texts.push({ place, words: words.replaceAll('\n', ' / '), contrast: measureText(shown, recoloured, shown.box) });
+      }
+      return found;
+    };
     // 一个画面的全部文字与图标。音量的那一行也在里面：按下音量键之后它显示片刻。静音控件的两个状态都量
-    const measureScreen = async (sceneKey, place) => {
+    const visit = async (sceneKey, screen) => {
       await page.keyboard.press('Equal');
-      await step();
-      await measureTexts(page, sceneKey, `${place}, ${lang}`);
+      await stepper.step();
+      const found = await measureTexts(sceneKey, `${screen}, ${lang}`, []);
+      assert.ok(found.length > 0, `${screen}: the screen has texts`);
       for (let press = 0; press < 2; press += 1) {
         await page.keyboard.press('KeyM');
-        await step();
-        await measureSigns(page, sceneKey);
+        await stepper.step();
+        const wanted = MEASURED_SIGNS.filter((texture) => sceneKey !== 'play' || press === 0 || texture.startsWith('sound-'));
+        for (const { texture, shown, ground } of await readSigns(page, sceneKey, wanted)) keepLowest(signs, texture, measureFigure(shown, ground, shown.box));
       }
     };
-
-    // bot 玩完这一局，途中量出图形与文字
-    const measureRound = async () => {
-      if (CHECKED_KEYS.length > 1) overlaps.push(...(await measureOverlaps(page)));
-      // 每个玩家都按两次。第二次按下时动作还在冷却，被拒绝的标记显示出来
-      await stepUntilAllCanAct(stepper);
-      for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
-      await step(Math.round((ACT_COOLDOWN_SECONDS / 2) * 60));
-      for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
-      await step();
-      await measureFigures(page);
-      // 每隔一段时间量一次图形与文字，场地上出现还没有量过的图形时也量一次。
-      // 得分这样的文字第一次出现、第一次碰到一种图形、这种图形的中心第一次到了笔画下面的时候，单独量这样的文字
-      const measuredPassings = new Set();
-      let stepsLeft = 0;
-      await playToEnd(page, async (count) => {
-        await step(count);
-        stepsLeft -= count;
-        const shown = await readShown(page);
-        if (shown === null) return;
-        const showsNewFigure =
-          shown.players.some((texture, index) => texture !== null && !players[index].has(texture)) || shown.others.some((texture) => !things.has(texture));
-        const isMoment = stepsLeft <= 0 || showsNewFigure;
-        const showsNewPassing = shown.passings.some((passing) => !measuredPassings.has(passing));
-        if (!isMoment && !showsNewPassing) return;
-        for (const passing of shown.passings) measuredPassings.add(passing);
-        await measureTexts(page, 'play', `during a round, ${lang}`, { onlyPassing: !isMoment });
-        if (!isMoment) return;
-        stepsLeft = STEPS_BETWEEN_MOMENTS;
-        await measureFigures(page);
-      });
-    };
-
-    await visitTitles(page, measureScreen);
-    // 玩家的图形与语言无关，只在第一种语言里量
-    await visitRound(page, stepper, CHECKED_MODE, measureScreen, () => (lang === checkedLocales[0] ? measureRound() : stepToResult(stepper)));
-    await visitEndings(page, stepper, CHECKED_MODE, measureScreen);
+    // 每件事发生的那一步量一次；打碎与送到的时候地面换了颜色，全部文字都重新量
+    const visitRound = ({ events }) => ({
+      visit: async () => {},
+      stops: [...new Set(events.map(({ step }) => step))],
+      atStop: async (stop) => {
+        const isSignal = events.some(({ step, type }) => step === stop && (type === 'smash' || type === 'delivered'));
+        if (isSignal) knownDuringRound.clear();
+        for (const { words } of await measureTexts('play', `during a round, ${lang}`, [...knownDuringRound])) knownDuringRound.add(words);
+        if (lang !== checkedLocales[0]) return;
+        for (const { name, shown, ground, isMark } of await readThings(page, [...things.keys()].filter((name) => !name.startsWith('warning')))) {
+          keepLowest(things, name, (isMark ? measureMark : measureFigure)(shown, ground, shown.box));
+        }
+      },
+    });
+    await run(page, stepper, visit, visitRound);
     await context.close();
-  }
-  return { texts, players, marks, things, signs, overlaps };
+  };
+
+  // 两个人与玻璃的每一种状态
+  const measureStates = async () => {
+    const players = PLAYER_TEXTURE_NAMES.map(() => new Map());
+    const panes = new Map();
+    const overlaps = [];
+    const { context, page, stepper } = await open(checkedLocales[0], 1);
+    await startRound(page, stepper);
+    await waitForClock(stepper);
+    for (const pose of STREET_POSES) {
+      const outlines = [];
+      for (const player of players.keys()) {
+        for (const place of GROUNDS) {
+          const { shown, ground } = await readPose(page, player, pose, place);
+          const measure = place.vehicle === undefined ? measureFigure : measureMark;
+          players[player].set(`${pose} on ${place.ground}`, measure(shown, ground, shown.box));
+          if (place.ground === 'island') outlines.push(maskOf(shown, ground));
+        }
+      }
+      // 玩家 2 面向左边，翻转之后两个人面向同一边
+      overlaps.push({ pose, overlap: outlineOverlap(outlines[0], mirror(outlines[1])) });
+    }
+    for (const [state, settings] of Object.entries(PANE_STATES)) {
+      for (const signal of [null, ...(state === 'broken' ? ['smash'] : ['delivered'])]) {
+        const read = await readPane(page, settings, signal, signal === null ? OFFERED_VEHICLES : []);
+        for (const [ground, { shown, ground: hidden }] of Object.entries(read)) {
+          panes.set(`${state} on ${ground}${signal === null ? '' : ` at the signal ${signal}`}`, measureMark(shown, hidden, shown.box));
+        }
+      }
+    }
+    await context.close();
+    return { players, panes, overlaps };
+  };
+
+  const [states] = await Promise.all([measureStates(), ...checkedLocales.flatMap((lang) => createTours().map((tour) => measureTour(lang, tour)))]);
+  return { texts, things, signs, ...states };
 }
 
+const mirror = ({ width, height, mask }) => ({ width, height, mask: mask.map((value, index) => mask[index - 2 * (index % width) + width - 1]) });
+
 // 打印一个 look 量到的数值，返回它的全部问题
-function report(look, { texts, players, marks, things, signs, overlaps }) {
+function report(look, { texts, players, panes, things, signs, overlaps }) {
   const problems = [];
   const print = (isWithin, line) => {
     if (!isWithin) problems.push(line);
@@ -414,28 +394,22 @@ function report(look, { texts, players, marks, things, signs, overlaps }) {
     print(true, `look ${look}: ${read.length} texts read, the lowest contrast is ${contrast.toFixed(2)} to 1 ("${words}", ${place})`);
   }
 
-  const printFigures = (name, contrasts, place) => {
-    const values = [...contrasts].map(([texture, contrast]) => `${texture} ${contrast.toFixed(2)}`).join(', ');
-    const lowest = Math.min(...contrasts.values());
-    print(lowest >= FLOORS.figureContrast, `look ${look}: ${name}, lowest contrast to 1 ${place}: ${values} (floor ${FLOORS.figureContrast})`);
+  const printContrasts = (name, contrasts) => {
+    const sorted = [...contrasts].toSorted((first, second) => first[1] - second[1]);
+    const lowOnes = sorted.filter(([, contrast]) => contrast < FLOORS.figureContrast);
+    const values = (lowOnes.length > 0 ? lowOnes : sorted.slice(0, 1)).map(([key, contrast]) => `${key} ${contrast.toFixed(2)}`).join(', ');
+    print(lowOnes.length === 0, `look ${look}: ${name}, ${contrasts.size} measured, ${lowOnes.length === 0 ? 'the lowest' : 'too low'}: ${values} (floor ${FLOORS.figureContrast} to 1)`);
   };
-  for (const [index, contrasts] of players.entries()) {
-    assert.deepEqual([...contrasts.keys()].sort(), Object.values(PLAYER_TEXTURES[index]).sort(), `look ${look}: every figure of player ${index + 1} is measured`);
-    printFigures(`player ${index + 1} against the ground`, contrasts, 'during a round');
-  }
-  for (const [index, contrasts] of marks.entries()) {
-    assert.deepEqual([...contrasts.keys()].sort(), MARK_TEXTURES.toSorted(), `look ${look}: every mark on player ${index + 1} is measured`);
-    if (contrasts.size > 0) printFigures(`the marks on player ${index + 1} against what lies under them`, contrasts, 'during a round');
-  }
-  assert.deepEqual([...things.keys()].sort(), THING_TEXTURES.toSorted(), `look ${look}: every other figure of the field is measured`);
-  printFigures('the other figures against the ground', things, 'during a round');
-  assert.deepEqual([...signs.keys()].sort(), signTextures.toSorted(), `look ${look}: every sign is measured`);
-  printFigures('the signs against the ground', signs, 'on the four screens');
-  if (overlaps.length > 0) {
-    const values = overlaps.map(({ state, overlap }) => `${state} ${overlap.toFixed(2)}`).join(', ');
-    const largest = Math.max(...overlaps.map(({ overlap }) => overlap));
-    print(largest <= FLOORS.outlineOverlap, `look ${look}: overlap of the outlines of the two players: ${values} (limit ${FLOORS.outlineOverlap})`);
-  }
+  for (const [index, contrasts] of players.entries()) printContrasts(`player ${index + 1} in every pose`, contrasts);
+  printContrasts('the pane in every state', panes);
+  const measuredThings = new Set([...things.keys()].map((name) => name.split(' at the signal ')[0]));
+  assert.deepEqual(EXPECTED_THINGS.filter((texture) => !measuredThings.has(texture)), [], `look ${look}: every figure of the street is measured`);
+  printContrasts('the other figures of the street', new Map([...things].filter(([name]) => name.split(' ')[0] !== 'arrow')));
+  assert.deepEqual([...signs.keys()].sort(), MEASURED_SIGNS.toSorted(), `look ${look}: every sign is measured`);
+  printContrasts('the signs', signs);
+  const similar = overlaps.filter(({ overlap }) => overlap > FLOORS.outlineOverlap);
+  const values = (similar.length > 0 ? similar : overlaps).map(({ pose, overlap }) => `${pose} ${overlap.toFixed(2)}`).join(', ');
+  print(similar.length === 0, `look ${look}: overlap of the outlines of the two players${similar.length > 0 ? ', too similar' : ''}: ${values} (limit ${FLOORS.outlineOverlap})`);
   return problems;
 }
 
