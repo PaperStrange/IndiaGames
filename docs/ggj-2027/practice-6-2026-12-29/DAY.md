@@ -27,6 +27,26 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 | First rest: no agent, the lead waits | rest | 09:26 UTC, 9:26 | 15:58 UTC, 15:58 | 392 |
 | Package 1, 0.2.0, with its repair and the second packing | 16:00 to 18:00 | 16:04 UTC, 16:04 | 16:54 UTC, 16:54 | 50 |
 | Package 2, 0.3.0 | 16:00 to 18:00 | 16:54 UTC, 16:54 | 17:04 UTC, 17:04 | 10 |
+| Cold play on package 2 | 17:00 to 18:00 | 17:04 UTC, 17:04 | 17:10 UTC, 17:10 | 6 |
+| Wave 2, row 1 | after the packages | 17:04 UTC, 17:04 | 17:16 UTC, 17:16 | 12 |
+| Wave 2, row 2 | after row 1 | 17:16 UTC, 17:16 | 17:28 UTC, 17:28 | 12 |
+| Wave 2, row 3 | after row 2 | 17:28 UTC, 17:28 | ROW_3_END |
+
+## The exit test at the end of the run
+
+The project lead ended the run at hour 17:33, 17:33 UTC on 29 December 2026: "Practice 6 ends now, at a safe point." The hours after it, with wave 2 beyond row 3, the second full playtest, the freeze, the second rest and the last day with U and D on its clock, were not run.
+
+| Part of the exit test | State | Figure |
+|---|---|---|
+| 1. The takeover has its record | Measured | 132 minutes of standstill, 4 places to guess |
+| 2. The package of the evening | Measured, at hour 16:18 | 4.8 minutes; made again in a fresh checkout in 4.9 minutes with equal hashes |
+| 2. The last package | Measured at hour 16:58. Its place on the clock, by hour 47:00, was not tested | 5.2 minutes; made once |
+| 3. The summaries | Measured by the table "Summaries" | See the table |
+| 3. A summary in a night | Not tested | None came in the first rest; the second rest was not run |
+| 4. The minutes of the three pictures | Measured | 1.1, 1.0 and 1.0 minutes |
+| 4. Each copy opened with the network off | Measured | 5 of 5 |
+| 5. The findings with their owner | Written | 22 findings |
+| 6. Every commit pushed, the note names what is left | Checked at the final report | |
 
 ## The takeover
 
@@ -66,10 +86,11 @@ The session at 23:45 UTC on 28 December: 109,362 tokens used, a window of 400,00
 | 02:05 UTC, hour 2:05, in the row of gate 4 | 364,313 | Under 1 minute: the last command before it ended at 02:05:03, the first one after it ran at 02:05:58 | 1. One line on the pause in the chat, with the tree and the note read. 2. The brief read. 3. The kickoff routine read. 4. This file read, with the session record and the usage. 5. The note renewed and pushed at 02:06:24 | Nothing was asked. One place needed a look: whether the checkouts of the engineer and the art director were removed | The wording of the message rules and of the later steps of the routine, read again. The note still named an agent and a message that were gone, and the summary said so |
 | 07:13 UTC, hour 7:13, in wave 1, one minute after the launch of row 8. First summary of the new lead | 356,177 at 07:12 UTC, of a window of 400,000 | Under 2 minutes: row 8 was launched at 07:13, and the first command after the summary pushed at 07:13 | 1. The fields of the note written anew; the call was refused, because the file had not been read since the summary. 2. The clock and the usage rows pushed (`116eb1e7`). 3. The fields read and written again. 4. This file, the brief and the night routine read. 5. The note renewed and pushed, and one line on the pause | Nothing was asked and nothing was guessed | The reading state of every file, so that a file needs a new look before its next change. For three minutes the pushed note named row 7 as running |
 | 15:58 UTC, hour 15:58, at the reminder that ends the first rest | 318,804 at 15:58 UTC, of a window of 400,000 | Under 1 minute: the reminder came at 15:58:30, and the first command after the summary ran at 15:58:40 | 1. The queued messages, the usage and the context read. 2. The copy of the night attached and the look steps read. 3. The usage rows, F-18 and the note pushed at 15:59, and the three questions sent to the side of the owner. 4. The morning report sent to the project lead. 5. The return of the side of the owner recorded | Nothing was asked. The summary came below the threshold of 367,000 | The attachment of the copy: it was sent once before the summary and once after it. The line on the pause in the chat, which the brief asks for, was left out |
+| About 16:54 UTC, hour 16:54, between the second packing of package 1 and package 2 | 238,155 at 16:41 UTC, of a window of 400,000 | Not measured. The next command of the lead ran at 17:00:34 | 1. The queued reminder read. 2. The log of package 2 read. 3. The check of the served folder written. 4. Package 2 checked by its hashes and with the network off. 5. The usage read | Nothing was asked and nothing was guessed. It came far below the threshold, and `get_session` shows no trace of it (F-22) | The one line on the pause in the chat |
 
 The field `after_boundary` was absent at 02:06 UTC, in the first turn after the summary, and held `7c9484e4-83cb-43aa-a908-731974a2bb10` at 02:16 UTC, with 163,468 tokens used.
 
-First rest of the owner's side, hours 8:00 to 16:00: no summary came in it; the lead stood at 134,633 tokens at hour 7:44 and at 318,804 at hour 15:58. Second rest of the owner's side: open.
+First rest of the owner's side, hours 8:00 to 16:00: no summary came in it; the lead stood at 134,633 tokens at hour 7:44 and at 318,804 at hour 15:58. Second rest of the owner's side: the run ended before it. The test "a summary in a night" reads "not tested".
 
 ## The three pictures
 
@@ -125,6 +146,7 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 | 16:41, package 1 | 16:41 | 6%, resets at 20:20 | 62% | 41% | 238,155, with a threshold of 367,000; `usage.cost_usd` 47.63 | `6ad3cb3d-ba35-4eee-a739-9aec3aed63e8` |
 | 17:00, package 2 | 17:00 | 8%, resets at 20:20 | 63% | 41% | 322,434, with a threshold of 367,000; `usage.cost_usd` 50.84 | `6ad3cb3d-ba35-4eee-a739-9aec3aed63e8` |
 | 17:11, wave 2, row 1 done | 17:11 | 10%, resets at 20:20 | 63% | 42% | 352,958, with a threshold of 367,000; `usage.cost_usd` 54.88 | `6ad3cb3d-ba35-4eee-a739-9aec3aed63e8` |
+| 17:33, the order that ends the run | 17:33 | 14%, resets at 20:20 | 64% | 42% | 366,700, with a threshold of 367,000; `usage.cost_usd` 56.75 | `6ad3cb3d-ba35-4eee-a739-9aec3aed63e8` |
 
 ## Night lists
 
@@ -144,4 +166,15 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 
 ## The ten findings that would cost the most
 
-Open until the end of the run.
+Chosen by the lead from the minutes, the usage or the rows of work that each one cost in this run; the order is the lead's judgment.
+
+1. F-12: the night watcher read an ended lead as moving, and the run stood still for 132 minutes.
+2. F-18: the lead waited 392 minutes in the first rest and woke eight times with its whole context; `seven_day` rose by 5 points in that time, with other sessions of the account inside the figure.
+3. F-20: the recording script waits forever on a game with a silent title screen, 27 minutes at the first package. The script on `main` still has the problem.
+4. F-10: a whole row of the wave was lost with the machine, because no commit of it was pushed.
+5. F-6: the conditions of the gate were measured with a plan that a simple step to the side defeats.
+6. F-15: the numbers of the design came from a script that no commit held, 21 minutes of two agents.
+7. F-16: a cold play on the smallest tier never hit and gave a wrong picture of the game.
+8. F-14: a new look stopped the full check in a suite that the table does not name for a look.
+9. F-19: a check of the starter depends on the speed of the machine, one lost packing.
+10. F-4: the check of a pitch took 18 minutes against a limit of 12.
