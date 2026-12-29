@@ -818,6 +818,98 @@ async function assertOneLessonEnds(page, locale) {
   passed(`with real keys, ${label} ends that player's lesson, and player 2 still reads "${after[1].text.replaceAll('\n', ' ')}"`);
 }
 
+// 两个玩家在火的下面面对面站好
+const FACE_TO_FACE = [
+  { x: TUNING.fire.x - 130, y: TUNING.fire.y + 70, facing: { x: 1, y: 0 } },
+  { x: TUNING.fire.x + 130, y: TUNING.fire.y + 70, facing: { x: -1, y: 0 } },
+];
+
+// 没有把对手扔出去的一次冲撞在画面上写出自己的原因。places 按玩家编号写出冲撞之前的位置与状态；
+// holdSteps[index] 是玩家 index 用真实的按键蓄力多少步，两个玩家在同一步里松开，0 表示不按
+async function dashFrom(page, stepper, places, holdSteps) {
+  await page.evaluate((changes) => {
+    const scene = window.game.scene.getScene('play');
+    const rested = { state: 'foot', stateSecondsLeft: 0, safeSecondsLeft: 0, runUpSeconds: 0 };
+    scene.state = { ...scene.state, players: scene.state.players.map((player, index) => ({ ...player, ...rested, ...changes[index] })) };
+  }, places);
+  const longest = Math.max(...holdSteps);
+  const starts = holdSteps.map((count, index) => ({ key: ACT_KEYS[index], at: longest - count })).filter(({ at }) => at < longest);
+  starts.sort((one, other) => one.at - other.at);
+  for (const [order, { key, at }] of starts.entries()) {
+    await page.keyboard.down(key);
+    await stepper.step((starts[order + 1]?.at ?? longest) - at);
+  }
+  for (const { key } of starts) await page.keyboard.up(key);
+  const frames = await recordEffects(page, stepper, 40, 0);
+  return { frames, words: wordsIn(frames) };
+}
+
+async function assertLostReasons(baseUrl, texts) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  await watch(page, 'the reason of a lost throw');
+  await page.goto(`${baseUrl}?seed=7&lang=en`);
+  await waitForScene(page, 'title');
+  await pressStartKeys(page);
+  await waitForScene(page, 'play');
+  const stepper = await takeOverTime(page, 1);
+  const holdsPattern = new RegExp(`^${fillText(texts.signHolds, { longer: '(\\d\\.\\d\\d)', shorter: '(\\d\\.\\d\\d)' })}$`);
+  const readLoserLesson = async () => (await readRound(page)).players[1].lesson.text;
+
+  const lessonsOfLoser = [await readLoserLesson()];
+  for (let clash = 1; clash <= 2; clash += 1) {
+    const { words } = await dashFrom(page, stepper, FACE_TO_FACE, [FULL_RUN_UP_STEPS + 20, FULL_RUN_UP_STEPS + 4]);
+    const [, longer, shorter] = [...words].map((word) => holdsPattern.exec(word)).find((match) => match !== null) ?? assert.fail(`clash ${clash} writes both holds: ${[...words].join(', ')}`);
+    assert.ok(Number(longer) > Number(shorter), `clash ${clash}: ${longer} is longer than ${shorter}`);
+    assert.ok(words.has(texts.signLonger), `clash ${clash} says "${texts.signLonger}" at the winner`);
+    await stepper.stepUntil('player 2 gets up from the snow', 4, () => window.describeRound().players[1].state === 'foot');
+    lessonsOfLoser.push(await readLoserLesson());
+  }
+  assert.deepEqual(lessonsOfLoser.slice(1), [texts.lessonLonger, texts.lessonAside], 'the loser reads about the longer hold, then about the step aside');
+
+  const full = FULL_RUN_UP_STEPS + 4;
+  const { words: sameWords } = await dashFrom(page, stepper, FACE_TO_FACE, [full, full]);
+  assert.ok(sameWords.has(texts.signSame), `two equal holds say "${texts.signSame}"`);
+
+  const [left, right] = FACE_TO_FACE;
+  const snow = { ...right, state: 'snow', stateSecondsLeft: 5 };
+  const field = { x: 200, y: 540, facing: { x: 1, y: 0 } };
+  const reasons = [
+    { row: 4, sign: texts.missDown, places: [field, { ...snow, x: 380, y: 540 }] },
+    { row: 4, sign: texts.missSafe, places: [left, { ...right, safeSecondsLeft: 5 }] },
+    { row: 6, sign: texts.missWall, places: [{ x: TUNING.walls.left - 60, y: TUNING.fire.y, facing: { x: 1, y: 0 } }, right] },
+    { row: 7, sign: texts.missNobody, places: [field, { ...right, x: 1100, y: 540 }] },
+  ];
+  for (const { row, sign, places } of reasons) {
+    const { words } = await dashFrom(page, stepper, places, [full, 0]);
+    assert.ok(words.has(sign), `row ${row} says "${sign}": ${[...words].join(', ')}`);
+  }
+
+  // 第 9 行：站住的时候圆环逐步合上；这时按下并一直按住的键，在圆环合上之后开始蓄力
+  await dashFrom(page, stepper, [field, { ...right, x: 1100, y: 540 }], [2, 0]);
+  await stepUntilCanAct(stepper, 0);
+  await pressToAct(page, stepper, ACT_KEYS[0], 0);
+  await stepper.stepUntil('player 1 stands', 1, () => window.describeRound().players[0].state === 'standing');
+  await page.keyboard.down(ACT_KEYS[0]);
+  const ringTextures = new Set();
+  const readRing = () =>
+    page.evaluate(() => {
+      const [ring] = window.game.scene.getScene('play').standRings;
+      return { shows: ring.visible, texture: ring.texture.key };
+    });
+  for (let ring = await readRing(); ring.shows; ring = await readRing()) {
+    ringTextures.add(ring.texture);
+    await stepper.step();
+  }
+  assert.equal(ringTextures.size, 4, `the ring closes in four steps: ${[...ringTextures].join(', ')}`);
+  await stepper.step(3);
+  assert.ok((await readRound(page)).players[0].runUpSeconds > 0, 'a held key starts the run-up when the ring is closed');
+  await page.keyboard.up(ACT_KEYS[0]);
+  await page.close();
+  passed(
+    `with real keys a lost throw names its reason: "${texts.signLonger}" with both holds, "${texts.signSame}", ${reasons.map(({ sign }) => `"${sign}"`).join(', ')} and a ring that closes in ${ringTextures.size} steps; the loser of two clashes reads "${lessonsOfLoser[1].replaceAll('\n', ' ')}" and then "${lessonsOfLoser[2].replaceAll('\n', ' ')}"`,
+  );
+}
+
 // 两个玩家在同一步里动作。actTogether 让两个玩家同时动作一次；游戏前进一步之后两个玩家的动作次数都加一。
 // 每一次之后这一局的时钟继续走，最后游戏自己的循环继续产生新的帧。page error 由 watch 接住
 async function assertActsTogether(target, times, label, actTogether) {
@@ -1227,6 +1319,8 @@ try {
     `both players ${ACT} at the same moment ${keyTimes} times by ${ACT_KEYS.join(' and ')} and ${stepTimes} times inside one game step, and the round goes on each time`,
   );
   await togetherPage.close();
+
+  await assertLostReasons(baseUrl, english);
 
   // ---------- 桌面：游戏嵌入别的页面的 frame，键盘与鼠标 ----------
   for (const [variant, frameAttributes] of Object.entries(FRAME_VARIANTS)) {
