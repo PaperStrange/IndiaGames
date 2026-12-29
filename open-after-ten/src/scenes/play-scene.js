@@ -93,8 +93,8 @@ const SPEECH_Y = 245;
 const VINE = { fromX: 70, spacing: 40, rowY: [324, 358], rowLength: 5 };
 // 告别的人站在柜台的最右边
 const FAREWELL_FIGURE = { x: 1238, y: 474, scale: 0.5 };
-// 有故事的客人的两块牌子，在客人的下面、教学那一行的上面
-const ANSWER_PLATE = { width: 330, height: 82, y: [517, 602] };
+// 有故事的客人的两块牌子，在柜台的亮线下面、教学那一行的上面
+const ANSWER_PLATE = { width: 330, height: 78, y: [523, 605] };
 const SIGN_KEYS = { wild: 'signWild', sealed: 'signSealed' };
 
 const random = () => Phaser.Math.RND.frac();
