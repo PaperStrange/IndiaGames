@@ -26,6 +26,8 @@ const HUD_DEPTH = 10;
 const CLOCK_DEPTH = 2;
 const PERSON_DEPTH = 3;
 const MARK_DEPTH = 6;
+// src/feel.js 的文字与图形使用的 depth
+const EFFECT_DEPTH = 9;
 // 每个玩家那一组 HUD 的左边缘（world 像素）：标记、温暖的时间与 "leads"。玩家 2 的一组结束在静音控件的左边
 const HUD_LEFT_X = [22, 742];
 const LEADS_OFFSET_X = 250;
@@ -223,8 +225,15 @@ export class PlayScene extends Phaser.Scene {
     this.state = round;
     this.showRound();
     for (const event of events) this.report(event);
+    this.raiseWords();
     const reason = roundEndReason(this.state);
     if (reason !== null) this.finish(reason);
+  }
+
+  // 片刻显示的文字与 burst、图章的 depth 相同，后出现的图形会盖住文字，所以每一步把文字移到它们上面
+  raiseWords() {
+    const words = this.children.list.filter((object) => object.type === 'Text' && object.depth === EFFECT_DEPTH);
+    for (const text of words) this.children.bringToTop(text);
   }
 
   // 把 this.state 画出来

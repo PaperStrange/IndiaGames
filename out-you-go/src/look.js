@@ -13,7 +13,6 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //            plate 是文字底板的 ink，PLATED_TEXT_ROLES 以外的 role 可以省略它；
 //            fontStyle 是 'bold'、'italic' 等，angle 是倾斜的角度，这两项都可以省略
 //   fontFamily  CSS 的 font-family，全部文字使用它
-//   hasBurstEdge  可以省略。false 时静止的 burst 图形没有 edge 颜色的描边
 //   figure   { width, height, centre: { x, y } }，玩家图形的尺寸，单位是 world 像素。
 //            centre 是规则里玩家的位置在图形里的坐标。src/looks/people.js 给出两个人的 figure 与图形
 //   players  两个玩家，每个是 { normal, tired, dash, fly, snow }，姿势的说明在 src/looks/people.js。

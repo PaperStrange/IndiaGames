@@ -359,9 +359,6 @@ export const tornSampler = {
 
   fontFamily: "Georgia, 'Noto Serif', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'Songti SC', serif",
 
-  // 白色的描边盖到白字上面时，白字就看不清了
-  hasBurstEdge: false,
-
   figure: PERSON_FIGURE,
 
   players: FIGURES.map((figure) =>
