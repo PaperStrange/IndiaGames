@@ -88,7 +88,7 @@ export class PlayScene extends Phaser.Scene {
     this.state = round;
     this.tally = countStep(this.tally, before, round, inputs, events, STEP_SECONDS);
     if (before.phase === 'carry') this.noteWalking(inputs);
-    this.street.update(round, STEP_SECONDS);
+    this.street.update(round, STEP_SECONDS, inputs);
     this.refreshHud();
     for (const event of events) this.showEvent(event);
   }

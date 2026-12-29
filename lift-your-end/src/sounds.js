@@ -1,27 +1,44 @@
 import * as Tone from 'tone';
+import { planCreak, planDelivery, planLift, planPass, planSmash, RISE_SECONDS } from './pane-sound.js';
 
 // 全部声音与音乐，用 Tone.js 合成，项目里没有音频文件。
-// 哪一件事播放哪个声音写在 src/events.js 里。音量单位是 dB。
+// 哪一件事播放哪个声音写在 src/events.js 里。玻璃的声音先由 src/pane-sound.js 排成 grain 列表。音量单位是 dB。
 //
 // 每个声音经过同一条路径：乐器 → limiter → ceiling → master（玩家的音量）→ Tone 的 destination（静音）→ 扬声器。
 // tests/sound-browser.mjs 计算每个声音并量出大小，全部声音同时响也不超过 CEILING_DECIBELS。
-// 同一帧里可能触发多次的声音使用 PolySynth；噪声没有 PolySynth，它们通过 triggerNoise 触发。
+// 有音高的 layer 使用 PolySynth；噪声没有 PolySynth，它们通过 triggerNoise 触发。
+
+// 两小节的街边音乐：稀疏的低音、几个高处的玻璃音与很轻的拍子
 const MUSIC = {
-  bpm: 112,
-  bass: ['C2', null, null, 'C2', null, null, 'G1', null, 'A#1', null, null, 'A#1', null, 'G1', null, null],
-  hat: [null, null, 'x', null, null, null, 'x', null, null, null, 'x', null, null, 'x', 'x', null],
+  bpm: 100,
+  bass: ['F2', null, null, null, null, null, 'C3', null, 'A#1', null, null, null, 'C2', null, null, null],
+  motif: [null, null, null, null, 'A4', null, null, null, null, null, 'G4', null, null, null, 'C5', null],
+  tap: [null, null, 'x', null, null, null, 'x', null, null, null, 'x', null, null, null, 'x', 'x'],
+};
+const MUSIC_VOLUMES = { bass: -17.2, motif: -22.2, tap: -32.2 };
+
+// 有音高的 layer。attack 与 decay 是秒，decay 与 grain 的 length 相配
+const TONE_LAYERS = {
+  ring1: { type: 'sine', attack: RISE_SECONDS, decay: 0.35, volume: -12 },
+  ring2: { type: 'sine', attack: RISE_SECONDS, decay: 0.18, volume: -12 },
+  ring3: { type: 'sine', attack: RISE_SECONDS, decay: 0.08, volume: -12 },
+  shard: { type: 'sine', attack: 0.001, decay: 0.12, volume: -10, voices: 128 },
+  clang: { type: 'square', attack: 0.001, decay: 0.25, volume: -12 },
+  chime: { type: 'triangle', attack: 0.003, decay: 0.45, volume: -6 },
+  shiver: { type: 'sine', attack: 0.004, decay: 0.06, volume: -14 },
+  creak: { type: 'sawtooth', attack: 0.002, decay: 0.035, volume: -7 },
 };
 
-// 每个玩家自己的声音，按玩家编号排列。同一件事在两个玩家身上用同样的音名，玩家 1 低一个八度。
-//   semitones  音高移动的半音数
-//   noise      第一种是车从下面开过的低沉的风，第二种是碎玻璃：type 是噪声的种类，filter 与 hertz 决定留下哪一部分
-export const PLAYER_VOICES = [
-  { oscillator: 'triangle', volume: -4, semitones: -12, noise: { type: 'pink', filter: 'lowpass', hertz: 700, volume: 9 } },
-  { oscillator: 'triangle', volume: -4, semitones: 0, noise: { type: 'white', filter: 'highpass', hertz: 3000, volume: -2 } },
-];
-
-const LIFT_NOTES = ['E5', 'B5', 'E6'];
-const SMASH_THUMPS = { worker: 'C2', low: 'G2', tall: 'F1', slide: 'C3' };
+// 噪声的 layer。grain 的 pitch 是 filter 的频率
+const NOISE_LAYERS = {
+  smack: { type: 'brown', filter: 'lowpass', Q: 1, attack: 0.001, decay: 0.07, volume: 0 },
+  crunch: { type: 'white', filter: 'bandpass', Q: 1.5, attack: 0.001, decay: 0.03, volume: 4 },
+  scrape: { type: 'pink', filter: 'bandpass', Q: 3, attack: 0.06, decay: 0.2, volume: 6 },
+  shatter: { type: 'white', filter: 'highpass', Q: 0.7, attack: 0.001, decay: 0.35, volume: -2 },
+  whoosh: { type: 'pink', filter: 'bandpass', Q: 0.8, attack: 0.12, decay: 0.18, volume: 3 },
+};
+// 每个玩家有自己的 tick
+const TICK_LAYER = { type: 'white', filter: 'highpass', Q: 0.7, attack: 0.001, decay: 0.004, volume: -11 };
 
 // 玩家的音量：最高一级是声音原来的大小，每低一级小 VOLUME_STEP_DECIBELS。没有声音的状态属于静音
 export const HIGHEST_VOLUME_LEVEL = 10;
@@ -43,6 +60,28 @@ function belowCeiling(value) {
   return Math.sign(value) * (CEILING_BEND + room * Math.tanh((size - CEILING_BEND) / room));
 }
 
+function createTone({ type, attack, decay, volume, voices = 64 }, output) {
+  const synth = new Tone.PolySynth(Tone.Synth, {
+    oscillator: { type },
+    envelope: { attack, decay, sustain: 0, release: 0.03 },
+  }).connect(output);
+  synth.maxPolyphony = voices;
+  synth.volume.value = volume;
+  return synth;
+}
+
+function createNoise({ type, filter: filterType, Q, attack, decay, volume }, output) {
+  const filter = new Tone.Filter({ type: filterType, Q }).connect(output);
+  const synth = new Tone.NoiseSynth({
+    noise: { type },
+    envelope: { attack, decay, sustain: 0, release: 0.03 },
+  }).connect(filter);
+  synth.volume.value = volume;
+  return { synth, filter };
+}
+
+const createEach = (layers, create) => Object.fromEntries(Object.entries(layers).map(([name, layer]) => [name, create(layer)]));
+
 // 在 Tone 当前的 context 里创建全部乐器，返回 SOUNDS 与 startMusic 使用的 instruments
 export function createInstruments() {
   const master = new Tone.Volume(volumeDecibels()).toDestination();
@@ -50,58 +89,34 @@ export function createInstruments() {
   const ceiling = new Tone.WaveShaper(belowCeiling, 8192).connect(master);
   const limiter = new Tone.Limiter(LIMITER_THRESHOLD_DECIBELS).connect(ceiling);
 
-  const voices = PLAYER_VOICES.map(({ oscillator, volume }) => {
-    const voice = new Tone.PolySynth(Tone.Synth, {
-      oscillator: { type: oscillator },
-      envelope: { attack: 0.005, decay: 0.09, sustain: 0, release: 0.06 },
-    }).connect(limiter);
-    voice.volume.value = volume;
-    return voice;
-  });
+  const tones = createEach(TONE_LAYERS, (layer) => createTone(layer, limiter));
+  const noises = createEach(NOISE_LAYERS, (layer) => createNoise(layer, limiter));
+  const ticks = [0, 1].map(() => createNoise(TICK_LAYER, limiter));
 
-  const whooshes = PLAYER_VOICES.map(({ noise: { type, filter, hertz, volume } }) => {
-    const whoosh = new Tone.NoiseSynth({
-      noise: { type },
-      envelope: { attack: 0.002, decay: 0.12, sustain: 0, release: 0.03 },
-    }).chain(new Tone.Filter(hertz, filter), limiter);
-    whoosh.volume.value = volume;
-    return whoosh;
-  });
-
-  const thump = new Tone.PolySynth(Tone.MembraneSynth, {
+  const thud = new Tone.PolySynth(Tone.MembraneSynth, {
     pitchDecay: 0.04,
-    octaves: 5,
+    octaves: 4,
     envelope: { attack: 0.001, decay: 0.22, sustain: 0, release: 0.1 },
   }).connect(limiter);
-  thump.volume.value = 0;
+  thud.maxPolyphony = 64;
+  thud.volume.value = 0;
 
-  const buzz = new Tone.PolySynth(Tone.Synth, {
-    oscillator: { type: 'sawtooth' },
-    envelope: { attack: 0.005, decay: 0.18, sustain: 0, release: 0.08 },
-  }).connect(limiter);
-  buzz.volume.value = -4;
-
-  const horn = new Tone.PolySynth(Tone.Synth, {
-    oscillator: { type: 'fatsquare', count: 3, spread: 18 },
-    envelope: { attack: 0.01, decay: 0.3, sustain: 0.2, release: 0.2 },
-  }).connect(limiter);
-  horn.volume.value = -8;
+  // 界面的短音与手臂的叹气、输掉时的低音
+  const dry = createTone({ type: 'triangle', attack: 0.002, decay: 0.07, volume: -8 }, limiter);
+  const buzz = createTone({ type: 'sawtooth', attack: 0.01, decay: 0.22, volume: -10 }, limiter);
 
   const bass = new Tone.MonoSynth({
-    oscillator: { type: 'square' },
-    filter: { Q: 1, type: 'lowpass', rolloff: -24 },
-    envelope: { attack: 0.01, decay: 0.15, sustain: 0.2, release: 0.1 },
-    filterEnvelope: { attack: 0.01, decay: 0.1, sustain: 0.2, release: 0.1, baseFrequency: 120, octaves: 2.5 },
+    oscillator: { type: 'triangle' },
+    envelope: { attack: 0.02, decay: 0.4, sustain: 0.1, release: 0.2 },
+    filterEnvelope: { attack: 0.01, decay: 0.2, sustain: 0.3, release: 0.2, baseFrequency: 200, octaves: 2 },
   }).connect(limiter);
-  bass.volume.value = -17;
+  const motif = new Tone.Synth({ oscillator: { type: 'sine' }, envelope: { attack: 0.01, decay: 0.3, sustain: 0, release: 0.1 } }).connect(limiter);
+  const tap = new Tone.NoiseSynth({ noise: { type: 'pink' }, envelope: { attack: 0.001, decay: 0.03, sustain: 0, release: 0.01 } }).connect(limiter);
+  bass.volume.value = MUSIC_VOLUMES.bass;
+  motif.volume.value = MUSIC_VOLUMES.motif;
+  tap.volume.value = MUSIC_VOLUMES.tap;
 
-  const hat = new Tone.NoiseSynth({
-    noise: { type: 'white' },
-    envelope: { attack: 0.001, decay: 0.03, sustain: 0, release: 0.01 },
-  }).connect(limiter);
-  hat.volume.value = -27;
-
-  return { voices, whooshes, thump, buzz, horn, bass, hat, master };
+  return { tones, noises, ticks, thud, dry, buzz, bass, motif, tap, master, previousLift: [undefined, undefined] };
 }
 
 // NoiseSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
@@ -109,76 +124,69 @@ export function createInstruments() {
 const NOISE_START_GAP_SECONDS = 0.002;
 const lastNoiseStartSeconds = new WeakMap();
 
-function triggerNoise(noiseSynth, duration, now) {
-  const earliestSeconds = (lastNoiseStartSeconds.get(noiseSynth) ?? -Infinity) + NOISE_START_GAP_SECONDS;
-  const startSeconds = Math.max(now, earliestSeconds);
-  noiseSynth.triggerAttackRelease(duration, startSeconds);
-  lastNoiseStartSeconds.set(noiseSynth, startSeconds);
+function triggerNoise({ synth, filter }, { pitch, length, loudness }, seconds) {
+  const earliestSeconds = (lastNoiseStartSeconds.get(synth) ?? -Infinity) + NOISE_START_GAP_SECONDS;
+  const startSeconds = Math.max(seconds, earliestSeconds);
+  filter.frequency.setValueAtTime(pitch, startSeconds);
+  synth.triggerAttackRelease(length, startSeconds, loudness);
+  lastNoiseStartSeconds.set(synth, startSeconds);
 }
 
-// 把音名移到这个玩家的音区
-const inRegister = (player, note) => Tone.Frequency(note).transpose(PLAYER_VOICES[player].semitones).toNote();
-
-// 用这个玩家自己的声音播放 notes，它们同时响起。velocity 从 0 到 1，越小声音越小
-function playVoice({ voices }, player, notes, duration, now, velocity = 1) {
-  voices[player].triggerAttackRelease(notes.map((note) => inRegister(player, note)), duration, now, velocity);
+// 按 pane-sound.js 的列表演奏。player 决定 tick 用哪一个 NoiseSynth
+function playGrains(instruments, grains, now, player) {
+  for (const grain of grains) {
+    const seconds = now + grain.start;
+    if (grain.layer === 'tick') triggerNoise(instruments.ticks[player], grain, seconds);
+    else if (grain.layer in instruments.noises) triggerNoise(instruments.noises[grain.layer], grain, seconds);
+    else {
+      const synth = grain.layer === 'thud' ? instruments.thud : instruments.tones[grain.layer];
+      synth.triggerAttackRelease(grain.pitch, grain.length, seconds, grain.loudness);
+    }
+  }
 }
 
-// 每个声音是 (instruments, now, details) => void，details 说明见 src/feel.js 的 happen
+// notes 是 [音名, 开始的秒数]
+const playNotes = (synth, notes, duration, now, velocity = 1) => {
+  for (const [note, seconds] of notes) synth.triggerAttackRelease(note, duration, now + seconds, velocity);
+};
+
+// 每个声音是 (instruments, now, details) => void，details 说明见 tests/README-NAMES.md
 export const SOUNDS = {
-  start: ({ horn }, now) => {
-    horn.triggerAttackRelease('C4', '16n', now);
-    horn.triggerAttackRelease('G4', '8n', now + 0.12);
-  },
-  choose: ({ voices }, now) => voices[1].triggerAttackRelease('E5', '32n', now),
+  start: ({ dry }, now) => playNotes(dry, [['C5', 0], ['G5', 0.11]], 0.07, now),
+  choose: ({ dry }, now) => playNotes(dry, [['E5', 0]], 0.07, now),
   // 音量改变之后播放，让人听到新的大小
-  volume: ({ voices }, now) => voices[1].triggerAttackRelease(['C5', 'G5'], '16n', now, 0.6),
-  ready: (instruments, now, { player }) => {
-    playVoice(instruments, player, ['C5'], '16n', now);
-    playVoice(instruments, player, ['G5'], '16n', now + 0.09);
+  volume: ({ dry }, now) => playNotes(dry, [['C5', 0], ['G5', 0]], 0.07, now, 0.8),
+  ready: ({ dry }, now, { player }) =>
+    playNotes(dry, player === 0 ? [['C4', 0], ['G4', 0.09]] : [['C5', 0], ['G5', 0.09]], 0.07, now),
+  lift: (instruments, now, details) => {
+    const { player } = details;
+    const { variation, grains } = planLift(details, instruments.previousLift[player], Math.random);
+    instruments.previousLift[player] = variation;
+    playGrains(instruments, grains, now, player);
   },
-  // strength 从 1 到 3，每一级多一个泛音。同时举起时两端的音成为一对；晚了的那一端低一个半音
-  lift: (instruments, now, { player, strength, together, late }) => {
-    const notes = LIFT_NOTES.slice(0, strength).map((note) => Tone.Frequency(note).transpose(late ? -1 : 0).toNote());
-    playVoice(instruments, player, notes, '16n', now);
-    if (together) playVoice(instruments, 1 - player, notes, '16n', now);
-  },
-  passedUnder: ({ whooshes, voices }, now) => {
-    triggerNoise(whooshes[0], '16n', now);
-    voices[1].triggerAttackRelease('B5', '16n', now, 0.7);
-  },
-  // 相差半音的两个音
-  creak: (instruments, now, { player }) => playVoice(instruments, player, ['C#5', 'D5'], '8n', now, 0.8),
-  tired: ({ buzz }, now, { player }) => {
-    buzz.triggerAttackRelease(inRegister(player, 'A4'), '8n', now);
-    buzz.triggerAttackRelease(inRegister(player, 'E4'), '8n', now + 0.12);
-  },
-  // 每种原因有自己的第一下，后面是同样的碎玻璃
-  smash: ({ thump, whooshes, voices }, now, { cause }) => {
-    thump.triggerAttackRelease(SMASH_THUMPS[cause], '8n', now);
-    triggerNoise(whooshes[1], '8n', now);
-    ['E6', 'C6', 'G5'].forEach((note, index) => voices[1].triggerAttackRelease(note, '32n', now + 0.05 * (index + 1)));
-  },
-  delivered: ({ horn }, now) => {
-    ['C5', 'E5', 'G5'].forEach((note, index) => horn.triggerAttackRelease(note, '16n', now + index * 0.08));
-  },
-  newPane: ({ voices }, now) => voices[1].triggerAttackRelease(['E5', 'B5'], '32n', now, 0.7),
-  roundWon: ({ horn }, now) => {
-    ['C4', 'G4', 'C5'].forEach((note, index) => horn.triggerAttackRelease(note, '8n', now + 0.3 + index * 0.14));
-  },
-  roundLost: ({ thump, horn }, now) => {
-    thump.triggerAttackRelease('C2', '8n', now);
-    horn.triggerAttackRelease('G4', '8n', now);
-    horn.triggerAttackRelease('E4', '8n', now + 0.16);
-    horn.triggerAttackRelease(['C4', 'C3'], '4n', now + 0.32);
+  passedUnder: (instruments, now) => playGrains(instruments, planPass(Math.random), now),
+  creak: (instruments, now, { player }) => playGrains(instruments, planCreak(player, Math.random), now),
+  // 两个下行的音，像一声叹气
+  tired: ({ buzz }, now, { player }) =>
+    playNotes(buzz, player === 0 ? [['A3', 0], ['E3', 0.14]] : [['A4', 0], ['E4', 0.14]], 0.16, now),
+  smash: (instruments, now, { cause }) => playGrains(instruments, planSmash(cause, Math.random), now),
+  delivered: (instruments, now, { count }) => playGrains(instruments, planDelivery(count, Math.random), now),
+  newPane: ({ dry }, now) => playNotes(dry, [['E6', 0], ['B6', 0.05]], 0.05, now, 0.7),
+  roundWon: ({ tones }, now) =>
+    playNotes(tones.chime, [['C5', 0.3], ['E5', 0.42], ['G5', 0.54], ['C6', 0.66], ['G5', 0.66], ['E5', 0.66]], 0.45, now),
+  roundLost: ({ thud, buzz }, now) => {
+    thud.triggerAttackRelease('C2', 0.25, now);
+    playNotes(buzz, [['G3', 0], ['D#3', 0.18], ['C3', 0.36], ['C2', 0.36]], 0.22, now);
+    playNotes(buzz, [['G4', 0], ['D#4', 0.18], ['C4', 0.36]], 0.22, now);
   },
 };
 
-export function startMusic({ bass, hat }) {
+export function startMusic({ bass, motif, tap }) {
   const transport = Tone.getTransport();
   transport.bpm.value = MUSIC.bpm;
-  new Tone.Sequence((time, note) => bass.triggerAttackRelease(note, '16n', time), MUSIC.bass, '16n').start(0);
-  new Tone.Sequence((time) => hat.triggerAttackRelease('32n', time), MUSIC.hat, '16n').start(0);
+  new Tone.Sequence((time, note) => bass.triggerAttackRelease(note, '8n', time), MUSIC.bass, '8n').start(0);
+  new Tone.Sequence((time, note) => motif.triggerAttackRelease(note, '8n', time), MUSIC.motif, '8n').start(0);
+  new Tone.Sequence((time) => tap.triggerAttackRelease('32n', time), MUSIC.tap, '8n').start(0);
   transport.start();
 }
 
@@ -214,9 +222,10 @@ function playWaitingSounds() {
   for (const { name, details } of sounds) playSound(name, details);
 }
 
+// Tone.immediate() 是此刻，声音在按键的同时开始；Tone.now() 会晚 0.1 秒
 export function playSound(name, details) {
   if (isAudioRunning()) {
-    SOUNDS[name](instruments, Tone.now(), details);
+    SOUNDS[name](instruments, Tone.immediate(), details);
     return;
   }
   waitingSounds = [...recentSounds(), { name, details, requestedAtMilliseconds: performance.now() }];
