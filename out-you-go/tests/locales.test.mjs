@@ -10,6 +10,19 @@ test('the three required locales are present', () => {
   assert.deepEqual(Object.keys(LOCALE_NAMES).sort(), [...LOCALES].sort());
 });
 
+// 画面从不说出主题，玩家自己说出它。英文按整个单词比较
+const THEME_WORDS = {
+  en: /\b(homes?|houses?|shelters?|cabins?|roofs?|huts?|my place|let in|locked out|indoors)\b/i,
+  ja: /家|房|屋|宿|住|避難|締め出/,
+  'zh-Hans': /家|房|屋|宿|居|住所|庇护|锁在/,
+};
+
+test('no text names the theme, in any language', () => {
+  for (const locale of LOCALES) {
+    for (const [key, text] of Object.entries(resources[locale].translation)) assert.doesNotMatch(text, THEME_WORDS[locale], `${locale}.${key}`);
+  }
+});
+
 test('every locale has the same keys, text for every key and the same placeholders', () => {
   const english = resources.en.translation;
   for (const locale of LOCALES) {

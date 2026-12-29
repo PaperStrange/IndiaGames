@@ -2,231 +2,257 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import {
-  advanceRound,
-  canDash,
-  chasedPlayerIndex,
-  comboMultiplier,
+  aloneInside,
   createRoundState,
-  isDashRefused,
-  isIn,
+  dropRunUps,
   isTap,
-  pickupMote,
-  pickupScore,
+  isWithinWalls,
+  leaderOf,
   roundEndReason,
   roundResult,
-  shadeSpawnDelay,
-  shadeSpeed,
-  smashScore,
-  startDash,
-  touchShade,
+  stepRound,
+  tenthsOf,
+  toEightDirections,
 } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
+import { STEP_SECONDS } from './simulate.mjs';
 
-// 刚刚开始的一局，dash 还不能用的那段时间已经过去
-const createOpenRound = (mode) => advanceRound(createRoundState(mode, TUNING), TUNING.opening.safeSeconds, TUNING).round;
+const REST = { x: 0, y: 0, isHeld: false, isPressed: false };
+const HOLD = { ...REST, isHeld: true };
+const PRESS = { ...REST, isPressed: true };
+const { fire, walls } = TUNING;
+const stepsIn = (seconds) => Math.round(seconds / STEP_SECONDS);
 
-// 让玩家 index 连续被 shade 碰到，直到出局；每两次之间等过无敌时间
-function loseEveryLife(round, index) {
-  let current = round;
-  const outcomes = [];
-  while (isIn(current.players[index])) {
-    const touched = touchShade(current, index, TUNING);
-    outcomes.push(touched.outcome);
-    current = advanceRound(touched.round, TUNING.player.safeSeconds, TUNING).round;
-  }
-  return { round: current, outcomes };
+// 一局开始的状态，changes[index] 改变玩家 index
+function createRound(...changes) {
+  const round = createRoundState('duo', TUNING);
+  return { ...round, players: round.players.map((player, index) => ({ ...player, ...changes[index] })) };
 }
 
-test('every offered mode has a player count, and the first one is the default', () => {
-  assert.ok(OFFERED_MODES.length > 0);
-  for (const mode of OFFERED_MODES) assert.ok(MODE_PLAYER_COUNTS[mode] > 0, `${mode} has a player count`);
-  assert.equal(MODE_PLAYER_COUNTS.solo, 1);
-  assert.equal(MODE_PLAYER_COUNTS.duo, 2);
-});
-
-test('a round holds one entry per player with full lives, and an unknown mode stops at once', () => {
-  const solo = createRoundState('solo', TUNING);
-  const duo = createRoundState('duo', TUNING);
-  assert.equal(solo.mode, 'solo');
-  assert.equal(solo.players.length, 1);
-  assert.equal(duo.players.length, 2);
-  for (const player of duo.players) {
-    assert.equal(player.score, 0);
-    assert.equal(player.lives, TUNING.player.lives);
-    assert.equal(player.dashSecondsLeft, 0);
+// 走 count 步，每一步使用同样的 inputs。返回 { round, events }，events 是全部步里发生的事
+function run(round, inputs, count) {
+  let current = round;
+  const events = [];
+  for (let step = 0; step < count; step += 1) {
+    const next = stepRound(current, inputs, STEP_SECONDS, TUNING);
+    current = next.round;
+    events.push(...next.events);
   }
-  assert.equal(duo.secondsLeft, TUNING.roundSeconds);
+  return { round: current, events };
+}
+
+const idsOf = (events, player) => events.filter((event) => event.player === player).map(({ id }) => id);
+const mirrorX = (x) => fire.x * 2 - x;
+
+// 两个玩家面对面，相距 gap，都在墙里面。蓄力的时间由 runUps 给出，下一步都松开
+function faceToFace(gap, runUps) {
+  return createRound(
+    { x: fire.x - gap / 2, y: fire.y, facing: { x: 1, y: 0 }, runUpSeconds: runUps[0] },
+    { x: fire.x + gap / 2, y: fire.y, facing: { x: -1, y: 0 }, runUpSeconds: runUps[1] },
+  );
+}
+
+test('the game offers rounds for two', () => {
+  assert.deepEqual(OFFERED_MODES, ['duo']);
+  assert.equal(MODE_PLAYER_COUNTS.duo, 2);
   assert.throws(() => createRoundState('trio', TUNING), /Unknown mode "trio"/);
 });
 
-test('a mote counts for the player who touches it', () => {
+test('a round starts with both players outside, no warm seconds and the two doorways', () => {
   const round = createRoundState('duo', TUNING);
-  const { round: after, gained } = pickupMote(round, 1, TUNING);
-  assert.equal(gained, pickupScore(1, TUNING));
-  assert.equal(after.players[1].score, gained);
-  assert.equal(after.players[1].collected, 1);
-  assert.equal(after.players[1].combo, 1);
-  assert.deepEqual(after.players[0], round.players[0]);
-  assert.equal(round.players[1].score, 0, 'the round passed in stays as it was');
-});
-
-test("a shade's touch costs that player a life, and a dash breaks the shade instead", () => {
-  const round = createOpenRound('duo');
-  const hit = touchShade(round, 0, TUNING);
-  assert.equal(hit.outcome, 'hit');
-  assert.equal(hit.round.players[0].lives, TUNING.player.lives - 1);
-  assert.equal(hit.round.players[1].lives, TUNING.player.lives);
-  assert.equal(touchShade(hit.round, 0, TUNING).outcome, 'none', 'no second loss while the player is safe');
-
-  const dashing = startDash(round, 1, TUNING);
-  assert.equal(dashing.players[1].dashes, 1);
-  assert.equal(startDash(dashing, 1, TUNING), null, 'no second dash during the cooldown');
-  const smash = touchShade(dashing, 1, TUNING);
-  assert.equal(smash.outcome, 'smash');
-  assert.equal(smash.gained, smashScore(0, TUNING));
-  assert.equal(smash.round.players[1].lives, TUNING.player.lives);
-  assert.equal(smash.round.players[1].score, smash.gained);
-});
-
-test('at the start of a round every dash is refused while the clock runs, and the first press after that time dashes', () => {
-  const { safeSeconds } = TUNING.opening;
-  assert.ok(safeSeconds > 0 && safeSeconds < TUNING.shade.firstSpawnSeconds, 'every player can dash before the first shade shows');
-  const fresh = createRoundState('duo', TUNING);
-  for (const seconds of [0, safeSeconds / 2, safeSeconds - 0.05]) {
-    const { round } = advanceRound(fresh, seconds, TUNING);
-    assert.equal(round.secondsLeft, TUNING.roundSeconds - seconds, 'the clock runs on');
-    for (const index of [0, 1]) {
-      assert.equal(canDash(round, index), false);
-      assert.equal(startDash(round, index, TUNING), null, `player ${index + 1} does not dash after ${seconds} seconds`);
-      assert.equal(isDashRefused(round, index), true, `the press of player ${index + 1} after ${seconds} seconds gets its answer`);
-    }
-  }
-  const open = createOpenRound('duo');
-  for (const index of [0, 1]) {
-    assert.equal(canDash(open, index), true);
-    assert.equal(startDash(open, index, TUNING).players[index].dashes, 1);
+  assert.equal(round.secondsLeft, TUNING.roundSeconds);
+  assert.deepEqual(round.openings, TUNING.doorways);
+  for (const player of round.players) {
+    assert.equal(isWithinWalls(player, TUNING), false);
+    assert.equal(player.warmSeconds, 0);
   }
 });
 
-test('a dash is refused during the cooldown of a player who is in, and at no other time after the start', () => {
-  const round = createOpenRound('duo');
-  assert.equal(isDashRefused(round, 0), false, 'a player who can dash is not refused');
-  const dashing = startDash(round, 0, TUNING);
-  assert.equal(isDashRefused(dashing, 0), true);
-  assert.equal(isDashRefused(dashing, 1), false, 'the other player has a cooldown of their own');
-  assert.equal(isDashRefused({ ...dashing, finished: true }, 0), false, 'a finished round refuses nothing');
-  const cooled = advanceRound(dashing, TUNING.dash.cooldownSeconds, TUNING).round;
-  assert.equal(isDashRefused(cooled, 0), false, 'the cooldown is over');
-  const out = loseEveryLife(round, 0).round;
-  const outDuringCooldown = { ...out, players: [{ ...out.players[0], dashCooldownSecondsLeft: 0.1 }, out.players[1]] };
-  assert.equal(isDashRefused(outDuringCooldown, 0), false, 'a player who is out gets no answer');
+test('a step leaves the round it was given unchanged', () => {
+  const round = createRound();
+  const before = structuredClone(round);
+  stepRound(round, [{ ...HOLD, x: 1, y: 1 }, PRESS], STEP_SECONDS, TUNING);
+  assert.deepEqual(round, before);
 });
 
-test('a player without lives is out while the other plays on, and the round ends when every player is out', () => {
-  const round = createRoundState('duo', TUNING);
-  const first = loseEveryLife(round, 0);
-  assert.deepEqual(first.outcomes, [...Array(TUNING.player.lives - 1).fill('hit'), 'out']);
-  assert.equal(isIn(first.round.players[0]), false);
-  assert.equal(isIn(first.round.players[1]), true);
-  assert.equal(roundEndReason(first.round), null, 'the round goes on with one player in');
-  assert.equal(touchShade(first.round, 0, TUNING).outcome, 'none', 'a player who is out is no longer touched');
-  assert.equal(startDash(first.round, 0, TUNING), null, 'a player who is out does not dash');
-  assert.equal(pickupMote(first.round, 1, TUNING).round.players[1].collected, 1, 'the other player still gathers');
-
-  const second = loseEveryLife(first.round, 1);
-  assert.equal(roundEndReason(second.round), 'caught');
+test('steering has eight directions of the same speed', () => {
+  assert.equal(toEightDirections({ x: 0, y: 0 }), null);
+  assert.deepEqual(toEightDirections({ x: 0.9, y: 0.1 }), { x: 1, y: 0 });
+  const slanted = toEightDirections({ x: 1, y: 1 });
+  assert.ok(Math.abs(Math.hypot(slanted.x, slanted.y) - 1) < 1e-9);
+  const { round } = run(createRound(), [{ ...REST, x: 0, y: 1 }, REST], 60);
+  assert.ok(Math.abs(round.players[0].y - TUNING.starts[0].y - TUNING.player.walkSpeed) < 1e-6);
 });
 
-test('the round ends when the time is up', () => {
-  const round = createRoundState('duo', TUNING);
+test('a player walks through a doorway and stops at a wall', () => {
+  const right = { ...REST, x: 1 };
+  const inside = run(createRound(), [right, REST], 60).round.players[0];
+  assert.ok(isWithinWalls(inside, TUNING), 'the doorway of player 1 lies straight ahead of the start');
+  const blocked = run(createRound({ y: walls.bottom - 30 }), [right, REST], 60).round.players[0];
+  assert.ok(blocked.x <= walls.left, `the wall stops the player at ${blocked.x}`);
+});
+
+test('the warm seconds of a player run while this player alone is within the walls', () => {
+  const inside = { x: fire.x, y: fire.y };
+  const alone = run(createRound({ ...inside }), [REST, REST], 60);
+  assert.ok(Math.abs(alone.round.players[0].warmSeconds - 1) < 1e-6);
+  assert.equal(alone.round.players[1].warmSeconds, 0);
+  assert.deepEqual(idsOf(alone.events, 0), ['warm'], 'each whole second is an event');
+  const together = run(createRound({ ...inside }, { x: fire.x + 100, y: fire.y }), [REST, REST], 60);
+  assert.deepEqual(together.round.players.map(({ warmSeconds }) => warmSeconds), [0, 0]);
+  assert.equal(aloneInside(together.round.players, TUNING), -1);
+});
+
+test('the last ten seconds count double', () => {
+  const round = { ...createRound({ x: fire.x, y: fire.y }), secondsLeft: TUNING.finale.seconds + STEP_SECONDS };
+  const { round: last, events } = run(round, [REST, REST], 61);
+  assert.equal(events.filter(({ id }) => id === 'finale').length, 1);
+  assert.ok(Math.abs(last.players[0].warmSeconds - (TUNING.finale.factor + STEP_SECONDS)) < 1e-6);
+});
+
+test('a key let go early gives a small dash, and a full run-up gives a big one', () => {
+  const place = { x: 200, y: 540, facing: { x: 1, y: 0 } };
+  const small = run(run(createRound(place), [HOLD, REST], 10).round, [REST, REST], 60);
+  assert.deepEqual(idsOf(small.events, 0), ['dash', 'miss']);
+  const smallTravel = small.round.players[0].x - place.x;
+  const filled = run(createRound(place), [HOLD, REST], stepsIn(TUNING.runUp.fullSeconds));
+  assert.deepEqual(idsOf(filled.events, 0), ['runUp', 'full']);
+  const big = run(filled.round, [REST, REST], 60);
+  assert.deepEqual(idsOf(big.events, 0), ['bigDash', 'miss']);
+  const bigTravel = big.round.players[0].x - place.x;
+  assert.ok(Math.abs(smallTravel - TUNING.dash.speed * TUNING.dash.smallSeconds) < TUNING.dash.speed * STEP_SECONDS * 1.01, `${smallTravel}`);
+  assert.ok(Math.abs(bigTravel - TUNING.dash.speed * TUNING.dash.fullSeconds) < TUNING.dash.speed * STEP_SECONDS * 1.01, `${bigTravel}`);
+});
+
+test('a press and a release within one step give a small dash at once', () => {
+  const { round, events } = run(createRound(), [PRESS, REST], 1);
+  assert.equal(round.players[0].state, 'dashing');
+  assert.deepEqual(idsOf(events, 0), ['runUp', 'dash']);
+});
+
+test('a full run-up that is held too long ends without a dash', () => {
+  const { round, events } = run(createRound(), [HOLD, REST], stepsIn(TUNING.runUp.fullSeconds + TUNING.runUp.staysFullSeconds) + 2);
+  assert.deepEqual(idsOf(events, 0), ['runUp', 'full', 'breathless']);
+  assert.equal(round.players[0].state, 'standing');
+  assert.equal(round.players[0].dashes, 0);
+});
+
+test('a big dash throws the rival through the wall, and the body leaves a hole that everyone can walk through', () => {
+  const round = createRound({ x: fire.x + 40, y: fire.y, facing: { x: 1, y: 0 }, runUpSeconds: TUNING.runUp.fullSeconds }, { x: fire.x + 120, y: fire.y });
+  const { round: last, events } = run(round, [REST, REST], 60);
+  assert.ok(idsOf(events, 0).includes('throw'));
+  const hole = events.find(({ id }) => id === 'hole');
+  assert.equal(hole.player, 1);
+  assert.equal(hole.x, walls.right);
+  assert.equal(last.openings.length, TUNING.doorways.length + 1);
+  assert.equal(last.players[1].state, 'snow');
+  assert.equal(isWithinWalls(last.players[1], TUNING), false);
+  assert.equal(last.players[0].throws, 1);
+  const leaving = run({ ...last, players: [{ ...last.players[0], x: walls.right - 30, y: hole.y, state: 'foot' }, last.players[1]] }, [{ ...REST, x: 1 }, REST], 30);
+  assert.ok(leaving.round.players[0].x > walls.right, 'the hole lets a player through');
+});
+
+test('a small dash pushes the rival, who keeps the run-up while the key stays down', () => {
+  const round = createRound({ x: fire.x - 80, y: fire.y, facing: { x: 1, y: 0 }, runUpSeconds: 0.2 }, { x: fire.x, y: fire.y, runUpSeconds: 0.3 });
+  const { round: last, events } = run(round, [REST, HOLD], 12);
+  assert.ok(idsOf(events, 0).includes('push'));
+  assert.equal(last.players[1].state, 'pushed');
+  assert.ok(last.players[1].runUpSeconds > 0.3);
+});
+
+test('when two big dashes meet, the longer run-up throws the other', () => {
+  const longer = TUNING.runUp.fullSeconds + 0.3;
+  for (const winner of [0, 1]) {
+    const runUps = winner === 0 ? [longer, TUNING.runUp.fullSeconds] : [TUNING.runUp.fullSeconds, longer];
+    const { round, events } = run(faceToFace(200, runUps), [REST, REST], 20);
+    assert.equal(events.find(({ id }) => id === 'clash').winner, winner);
+    assert.deepEqual(round.players.map(({ throws }) => throws), winner === 0 ? [1, 0] : [0, 1]);
+  }
+});
+
+test('when two run-ups of the same length meet, both players fly', () => {
+  const { round, events } = run(faceToFace(200, [TUNING.runUp.fullSeconds, TUNING.runUp.fullSeconds]), [REST, REST], 20);
+  assert.equal(events.find(({ id }) => id === 'clash').winner, null);
+  assert.deepEqual(round.players.map(({ state }) => state), ['flying', 'flying']);
+});
+
+test('the rules treat both players the same: a mirrored round gives the mirrored result', () => {
+  const near = { x: fire.x - 90, y: fire.y, facing: { x: 1, y: 0 }, runUpSeconds: 0.9 };
+  const far = { x: fire.x + 110, y: fire.y, facing: { x: -1, y: 0 }, runUpSeconds: 0.8 };
+  const mirrored = (player) => ({ ...player, x: mirrorX(player.x), facing: { x: -player.facing.x, y: 0 } });
+  const inputs = [REST, { ...HOLD, y: 1 }];
+  const one = run(createRound(near, far), inputs, 90).round.players;
+  const other = run(createRound(mirrored(far), mirrored(near)), inputs.toReversed(), 90).round.players;
+  for (const [player, twin] of [[one[0], other[1]], [one[1], other[0]]]) {
+    assert.equal(player.state, twin.state);
+    assert.ok(Math.abs(player.x - mirrorX(twin.x)) < 1e-6 && Math.abs(player.y - twin.y) < 1e-6);
+  }
+});
+
+test('each press in the snow shortens it, and a player who got up cannot be hit for a moment', () => {
+  const inSnow = { x: 200, y: 540, state: 'snow', stateSecondsLeft: TUNING.snow.seconds };
+  const waiting = run(createRound(inSnow), [REST, REST], stepsIn(TUNING.snow.seconds) - 1).round.players[0];
+  assert.equal(waiting.state, 'snow');
+  const presses = 5;
+  let round = createRound(inSnow);
+  for (let press = 0; press < presses; press += 1) round = run(round, [PRESS, REST], 1).round;
+  const saved = TUNING.snow.seconds - round.players[0].stateSecondsLeft - presses * STEP_SECONDS;
+  assert.ok(Math.abs(saved - presses * TUNING.snow.digSeconds) < 1e-6);
+  const up = run(round, [REST, REST], stepsIn(TUNING.snow.seconds)).round.players[0];
+  assert.equal(up.state, 'foot');
+
+  const attack = createRound({ x: fire.x - 80, y: fire.y, facing: { x: 1, y: 0 }, runUpSeconds: 0.8 }, { x: fire.x, y: fire.y, safeSecondsLeft: TUNING.snow.safeSeconds });
+  const { round: last, events } = run(attack, [REST, REST], 30);
+  assert.equal(events.find(({ id }) => id === 'miss').reason, 'safe');
+  assert.equal(last.players[1].state, 'foot');
+});
+
+test('a dash that hits nobody tells its reason', () => {
+  const dash = (player, rival) => run(createRound({ facing: { x: 1, y: 0 }, ...player }, rival), [REST, REST], 40).events.find(({ id }) => id === 'miss').reason;
+  const full = TUNING.runUp.fullSeconds;
+  assert.equal(dash({ x: 200, y: 540, runUpSeconds: full }, { x: 1100, y: 540 }), 'far');
+  assert.equal(dash({ x: 200, y: 540, runUpSeconds: 0.1 }, { x: 400, y: 540 }), 'small');
+  assert.equal(dash({ x: 200, y: 540, runUpSeconds: full }, { x: 200, y: 200 }), 'aside');
+  assert.equal(dash({ x: walls.left - 40, y: walls.bottom - 30, runUpSeconds: full }, { x: fire.x, y: walls.bottom - 30 }), 'wall');
+  assert.equal(dash({ x: 200, y: 540, runUpSeconds: full }, { x: 300, y: 540, state: 'snow', stateSecondsLeft: 5 }), 'down');
+});
+
+test('a press that cannot work is refused', () => {
+  const { events } = run(createRound({ state: 'standing', stateSecondsLeft: 1 }), [PRESS, REST], 1);
+  assert.deepEqual(idsOf(events, 0), ['refused']);
+});
+
+test('a pause drops the run-ups', () => {
+  assert.equal(dropRunUps(createRound({ runUpSeconds: 0.5 })).players[0].runUpSeconds, 0);
+});
+
+test('the round ends when the time is up, and a lead under one second is a draw', () => {
+  const { round } = run({ ...createRound(), secondsLeft: 1 }, [REST, REST], 59);
   assert.equal(roundEndReason(round), null);
-  const { round: late } = advanceRound(round, TUNING.roundSeconds + 1, TUNING);
-  assert.equal(late.secondsLeft, 0);
-  assert.equal(roundEndReason(late), 'timeUp');
+  const last = run(round, [REST, REST], 1).round;
+  assert.equal(last.secondsLeft, 0);
+  assert.equal(roundEndReason(last), 'timeUp');
+  const leaderAt = (...warm) => leaderOf(warm.map((warmSeconds) => ({ warmSeconds })), TUNING);
+  assert.equal(leaderAt(10, 10.9), null);
+  assert.equal(leaderAt(10, 11), 1);
+  assert.equal(leaderAt(11, 10), 0);
+  assert.deepEqual(roundResult(createRound({ warmSeconds: 12.34, throws: 3 }), 'timeUp', TUNING), {
+    reason: 'timeUp',
+    mode: 'duo',
+    players: [{ warmSeconds: 12.34, throws: 3 }, { warmSeconds: 0, throws: 0 }],
+    leader: 0,
+  });
 });
 
-test('time runs down each timer, ends a combo after its window and asks for shades on schedule', () => {
-  const round = pickupMote(startDash(createOpenRound('solo'), 0, TUNING), 0, TUNING).round;
-  const step = advanceRound(round, TUNING.dash.seconds, TUNING);
-  assert.equal(step.round.players[0].dashSecondsLeft, 0);
-  assert.equal(step.round.players[0].combo, 1);
-  const later = advanceRound(step.round, TUNING.combo.windowSeconds, TUNING);
-  assert.equal(later.round.players[0].combo, 0);
-  assert.equal(later.round.players[0].dashCooldownSecondsLeft, 0);
-
-  const fresh = createRoundState('solo', TUNING);
-  assert.equal(advanceRound(fresh, TUNING.shade.firstSpawnSeconds / 2, TUNING).spawnShade, false);
-  const spawned = advanceRound(fresh, TUNING.shade.firstSpawnSeconds, TUNING);
-  assert.equal(spawned.spawnShade, true);
-  assert.equal(spawned.round.spawnSecondsLeft, shadeSpawnDelay(TUNING.shade.firstSpawnSeconds, TUNING));
+test('warm seconds show tenths and are never rounded up', () => {
+  assert.equal(tenthsOf(0), '0.0');
+  assert.equal(tenthsOf(12.39), '12.3');
+  assert.equal(tenthsOf(0.1 + 0.2), '0.3');
 });
 
-test('each shade chases the nearest player who is still in', () => {
-  const round = createRoundState('duo', TUNING);
-  const points = [{ x: 100, y: 100 }, { x: 900, y: 100 }];
-  assert.equal(chasedPlayerIndex({ x: 150, y: 120 }, points, round.players), 0);
-  assert.equal(chasedPlayerIndex({ x: 800, y: 120 }, points, round.players), 1);
-  const firstOut = loseEveryLife(round, 0).round;
-  assert.equal(chasedPlayerIndex({ x: 150, y: 120 }, points, firstOut.players), 1);
-  const bothOut = loseEveryLife(firstOut, 1).round;
-  assert.equal(chasedPlayerIndex({ x: 150, y: 120 }, points, bothOut.players), -1);
-});
-
-test('the result gives each score, the total and the leader, or no leader for a tie', () => {
-  const round = createRoundState('duo', TUNING);
-  const ahead = pickupMote(pickupMote(round, 1, TUNING).round, 1, TUNING).round;
-  const led = roundResult(pickupMote(ahead, 0, TUNING).round, 'timeUp');
-  assert.equal(led.reason, 'timeUp');
-  assert.equal(led.mode, 'duo');
-  assert.deepEqual(
-    led.players.map((player) => player.score),
-    [pickupScore(1, TUNING), pickupScore(1, TUNING) + pickupScore(2, TUNING)],
-  );
-  assert.equal(led.total, led.players[0].score + led.players[1].score);
-  assert.equal(led.leader, 1);
-
-  const tied = roundResult(pickupMote(pickupMote(round, 0, TUNING).round, 1, TUNING).round, 'caught');
-  assert.equal(tied.players[0].score, tied.players[1].score);
-  assert.equal(tied.leader, null);
-
-  const solo = roundResult(pickupMote(createRoundState('solo', TUNING), 0, TUNING).round, 'timeUp');
-  assert.equal(solo.total, solo.players[0].score);
-  assert.equal(solo.leader, 0);
-});
-
-test('combo multiplier rises every step and stops at the maximum', () => {
-  assert.equal(comboMultiplier(0, TUNING), 1);
-  assert.equal(comboMultiplier(TUNING.combo.step, TUNING), 2);
-  assert.equal(comboMultiplier(TUNING.combo.step * 100, TUNING), TUNING.combo.maxMultiplier);
-});
-
-test('scores scale with the combo multiplier', () => {
-  assert.equal(pickupScore(0, TUNING), TUNING.mote.score);
-  assert.equal(pickupScore(TUNING.combo.step, TUNING), TUNING.mote.score * 2);
-  assert.equal(smashScore(TUNING.combo.step, TUNING), TUNING.shade.smashScore * 2);
-});
-
-test('shades speed up over the round and stop at the maximum speed', () => {
-  assert.equal(shadeSpeed(0, TUNING), TUNING.shade.speed);
-  assert.ok(shadeSpeed(10, TUNING) > shadeSpeed(0, TUNING));
-  assert.equal(shadeSpeed(100000, TUNING), TUNING.shade.maxSpeed);
-});
-
-test('shades spawn faster over the round and stop at the minimum delay', () => {
-  assert.equal(shadeSpawnDelay(0, TUNING), TUNING.shade.spawnSeconds);
-  assert.ok(shadeSpawnDelay(10, TUNING) < shadeSpawnDelay(0, TUNING));
-  assert.equal(shadeSpawnDelay(100000, TUNING), TUNING.shade.minSpawnSeconds);
-});
-
-test('a tap is short and nearly still', () => {
-  assert.equal(isTap(TUNING.input.tapMilliseconds, TUNING.input.tapTravel, TUNING), true);
-  assert.equal(isTap(TUNING.input.tapMilliseconds + 1, 0, TUNING), false);
-  assert.equal(isTap(0, TUNING.input.tapTravel + 1, TUNING), false);
-});
-
-test('the tuning gives a round time, lives and motes, and a dash faster than the fastest shade', () => {
-  assert.ok(TUNING.roundSeconds > 0);
-  assert.ok(TUNING.player.lives > 0);
-  assert.ok(TUNING.mote.count > 0);
-  assert.ok(TUNING.dash.speed > TUNING.shade.maxSpeed);
+test('a short touch that stays in place is a tap', () => {
+  const { tapMilliseconds, tapTravel } = TUNING.input;
+  assert.ok(isTap(tapMilliseconds, tapTravel, TUNING));
+  assert.ok(!isTap(tapMilliseconds + 1, 0, TUNING));
+  assert.ok(!isTap(10, tapTravel + 1, TUNING));
 });
