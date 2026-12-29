@@ -23,6 +23,8 @@ import {
   makeTouchTarget,
   onDirectionPress,
   onKeyPress,
+  onPadPress,
+  PAD_BUTTONS,
 } from '../controls.js';
 import { addSparks, happen } from '../feel.js';
 import { t } from '../i18n.js';
@@ -226,9 +228,9 @@ export class PlayScene extends Phaser.Scene {
     this.input.on('pointerdown', (pointer, currentlyOver) => {
       if (currentlyOver.length === 0) this.tap(pointer);
     });
-    // gamepad 的 0 号按钮是 A（Xbox）或 ×（PlayStation）
-    this.input.gamepad.on('down', (pad, button) => {
-      if (button.index === 0) this.act();
+    onPadPress(this, (button) => {
+      if (button === PAD_BUTTONS.cut) this.act();
+      if (button === PAD_BUTTONS.pause) this.pauseRound();
     });
     this.readPads = followPadDirections(this, (direction) => this.steer(direction));
   }
@@ -491,7 +493,8 @@ export class PlayScene extends Phaser.Scene {
       .setAlpha(canCut(state) || isUnderKnife ? 1 : 0.6);
   }
 
-  // 灯旁边的飞蛾是一把能数的尺：坐满的时候蛾群出发，先绕着柜台飞，喝过光之后盖住案板
+  // 灯旁边的飞蛾是一把能数的尺：坐满的时候蛾群出发，先绕着柜台飞，喝过光之后盖住案板。
+  // 减少动态效果时，蛾群停在柜台四周的位置上
   refreshMoths() {
     const { moths, elapsedSeconds, place } = this.state;
     const { perches, arriveSeconds } = this.rules.moths;
@@ -501,7 +504,7 @@ export class PlayScene extends Phaser.Scene {
     });
     const isCovering = moths.coverSecondsLeft > 0;
     const phase = this.reducedMotion ? 0 : elapsedSeconds;
-    const nearness = isFlying ? 1 - moths.swarmSecondsLeft / arriveSeconds[1] : 1;
+    const nearness = isFlying && !this.reducedMotion ? 1 -moths.swarmSecondsLeft / arriveSeconds[1] : 1;
     this.swarm.forEach((image, index) => {
       image.setVisible(isFlying || isCovering);
       if (!isFlying && !isCovering) return;

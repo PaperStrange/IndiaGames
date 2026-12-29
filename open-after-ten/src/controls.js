@@ -59,12 +59,39 @@ export function onDirectionPress(scene, action) {
   for (const [keyName, direction] of Object.entries(DIRECTION_KEYS)) onKeyPress(scene, keyName, () => action(direction));
 }
 
+// scene 每一次从暂停里继续，action 执行一次。scene.events 在 scene 重新开始之后仍然存在，所以结束的时候移走
+function onResume(scene, action) {
+  scene.events.on(Phaser.Scenes.Events.RESUME, action);
+  scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.RESUME, action));
+}
+
+// gamepad 标准布局的按钮编号：cut 是 A（Xbox）或 ×（PlayStation），pause 是 Menu 或 Options
+export const PAD_BUTTONS = { cut: 0, pause: 9 };
+
+// gamepad 的按钮按下一次，action(button 的编号) 执行一次。
+// 暂停着的 scene 不读取按钮，让它继续的那一次按下在继续的时候还没有抬起；它只属于暂停画面，所以在这里读过并且略过
+export function onPadPress(scene, action) {
+  let isCatchingUp = false;
+  scene.input.gamepad.on('down', (pad, button) => {
+    if (!isCatchingUp) action(button.index);
+  });
+  onResume(scene, () => {
+    // 浏览器没有提供 gamepad 的接口时，enabled 是 false
+    if (!scene.input.gamepad.enabled) return;
+    isCatchingUp = true;
+    scene.input.gamepad.refreshPads();
+    isCatchingUp = false;
+  });
+}
+
 // gamepad 的 stick 与十字键：每一次离开中间，action 执行一次。返回的函数在每一帧调用。
 // 十字键是标准布局的按钮 12 到 15，依次是上、下、左、右
 const PAD_DIRECTIONS = [{ x: 0, y: -1 }, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 1, y: 0 }];
 const FIRST_DIRECTION_BUTTON = 12;
 export function followPadDirections(scene, action) {
-  let wasPushed = false;
+  // 从前一个画面，或者从暂停画面一直推到现在的 stick 不算，它回到中间之后才算下一次
+  let wasPushed = true;
+  onResume(scene, () => (wasPushed = true));
   return () => {
     const pads = scene.input.gamepad.getAll();
     const pushes = pads.flatMap(({ axes, buttons }) => {
