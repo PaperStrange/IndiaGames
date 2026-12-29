@@ -270,14 +270,21 @@ export const MOTIFS = [
   ['...B...', '..BBB..', '..BBB..', '.BBBBB.', '.BBBBB.', 'BBBBBBB', '...B...'],
 ];
 
-// 场地的雪堆分在 8 × 5 个位置上，屋子里面的位置空着
-const DRIFT_PLACES = Array.from({ length: 48 }, (unused, index) => ({
-  x: 48 + (index % 8) * 156 + ((index * 5) % 9) * STITCH,
-  y: 180 + Math.floor(index / 8) * 72 + ((index * 7) % 6) * STITCH,
-})).filter(({ x, y }) => x < 414 || x > 840 || y < 234 || y > 504);
-const TREE_PLACES = [[96, 240], [222, 456], [354, 516], [1164, 222], [984, 504]];
-
 const snap = (value) => Math.round(value / STITCH) * STITCH;
+
+const TREE_PLACES = [[96, 240], [222, 456], [354, 516], [1164, 222], [984, 504]];
+// 树连同四周的一格布盖住的范围里不放雪堆
+const isUnderTree = ({ x, y }) =>
+  TREE_PLACES.some(
+    ([left, top]) => x < left + (TREE[0].length + 1) * STITCH && x + 7 * STITCH > left - STITCH && y < top + (TREE.length + 1) * STITCH && y + 3 * STITCH > top - STITCH,
+  );
+
+// 场地的雪堆分在 8 × 7 个位置上，屋子里面的位置空着。每一项是雪堆左上角的位置
+export const DRIFT_PLACES = Array.from({ length: 56 }, (unused, index) => ({
+  x: snap(48 + (index % 8) * 156 + ((index * 5) % 9) * STITCH),
+  y: snap(180 + Math.floor(index / 8) * 60 + ((index * 7) % 6) * STITCH),
+})).filter(({ x, y }) => (x < 414 || x > 840 || y < 234 || y > 504) && !isUnderTree({ x, y }));
+const WALL_STITCHES = 3;
 
 function drawCloth(context, inks, width, height) {
   context.fillStyle = inks.cloth;
@@ -292,8 +299,17 @@ function drawCloth(context, inks, width, height) {
   }
 }
 
+// pieces 是墙的每一段 { x, y, width, height }，绣成深色的针
+function drawWalls(context, inks, pieces) {
+  for (const { x, y, width, height } of pieces) {
+    const row = 'K'.repeat(Math.floor(width / STITCH));
+    const table = Array.from({ length: Math.floor(height / STITCH) }, () => row);
+    if (table.length > 0) bakeTable(context, table, inks, { x, y, hasMargin: false });
+  }
+}
+
 function drawField(context, inks) {
-  DRIFT_PLACES.forEach(({ x, y }, index) => bakeTable(context, DRIFTS[index % DRIFTS.length], inks, { x: snap(x), y: snap(y), hasMargin: false }));
+  DRIFT_PLACES.forEach(({ x, y }, index) => bakeTable(context, DRIFTS[index % DRIFTS.length], inks, { x, y, hasMargin: false }));
   for (const [x, y] of TREE_PLACES) bakeTable(context, TREE, inks, { x, y });
   // 顶上两侧各三个图案，底边一整排
   [300, 360, 420, 816, 876, 936].forEach((x, index) => bakeTable(context, MOTIFS[index % MOTIFS.length], inks, { x, y: 114, hasMargin: false }));
@@ -303,18 +319,25 @@ function drawField(context, inks) {
 }
 
 // 背景的内容不会改变，只在第一次用到时画成一个 texture
-function addSampler(scene, key, hasField) {
+// wallPieces 只在场地上给出
+function addSampler(scene, key, wallPieces) {
   if (!scene.textures.exists(key)) {
     const { width, height } = scene.scale;
     const texture = scene.textures.createCanvas(key, width, height);
     drawCloth(texture.getContext(), INKS, width, height);
-    if (hasField) drawField(texture.getContext(), INKS);
+    if (wallPieces !== undefined) {
+      drawField(texture.getContext(), INKS);
+      drawWalls(texture.getContext(), INKS, wallPieces);
+    }
     texture.refresh();
   }
   scene.add.image(0, 0, key).setOrigin(0);
 }
 
 const PAUSE_LABEL = { width: 900, height: 420 };
+
+// 一张表格单独画成的 texture，大小与表格相同，四周不加布
+const tableTexture = (table) => ({ ...tableSize(table), draw: (context, inks) => bakeTable(context, table, inks, { hasMargin: false }) });
 
 // ---- look ----
 
@@ -367,12 +390,21 @@ export const tornSampler = {
     ),
   ),
 
+  // 墙绣在背景里，art.js 的 addRoom 不再画地板与墙
+  wallThickness: WALL_STITCHES * STITCH,
+
+  textures: {
+    'rug-one': tableTexture(RUGS[0]),
+    'rug-two': tableTexture(RUGS[1]),
+    fire: tableTexture(FIRE_TABLE),
+  },
+
   grounds: {
     title(scene) {
-      addSampler(scene, 'sampler-plain', false);
+      addSampler(scene, 'sampler-plain');
     },
-    play(scene) {
-      addSampler(scene, 'sampler-cloth', true);
+    play(scene, inks, wallPieces) {
+      addSampler(scene, 'sampler-cloth', wallPieces);
       return () => {};
     },
     // 一块带深色针脚的布盖在正在进行的一局上
@@ -391,7 +423,7 @@ export const tornSampler = {
       }
     },
     over(scene) {
-      addSampler(scene, 'sampler-plain', false);
+      addSampler(scene, 'sampler-plain');
     },
   },
 };

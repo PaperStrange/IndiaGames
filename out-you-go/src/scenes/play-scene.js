@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { addFire, addGround, addHole, addOpeningFrame, addPlayerMark, addRoom, addText, RING_CLOSE_TEXTURES, SIZES } from '../art.js';
+import { addFire, addGround, addHole, addOpeningFrame, addPlayerMark, addRoom, addRug, addText, RING_CLOSE_TEXTURES, SIZES } from '../art.js';
 import {
   addMuteControl,
   addVolumeKeys,
@@ -41,6 +41,7 @@ const CLOCK_ROLES = ['gainOne', 'gainTwo'];
 // 最后十秒的 "×2" 在一局的时钟的左边
 const FINALE_SIGN_PLACE = { x: 500, y: 32 };
 const FINALE_FIRE_SCALE = 1.35;
+const FIRE_FLICKER_SECONDS = 0.2;
 
 // 没有结果的冲撞的原因（rules.js 的 missReason）、画面上说明它的文字，以及它在 src/events.js 里的名称
 const MISS_TEXT_KEYS = { down: 'missDown', safe: 'missSafe', small: 'missSmall', wall: 'missWall', nobody: 'missNobody' };
@@ -80,6 +81,7 @@ export class PlayScene extends Phaser.Scene {
     addText(this, width / 2, 70, t(MODE_GOAL_KEYS[data.mode]), SIZES.smallestText).setOrigin(0.5, 0).setAlign('center');
 
     addRoom(this);
+    this.showRug = addRug(this);
     this.fire = addFire(this);
     this.holes = [];
     this.openingFrames = this.state.openings.map((opening) => addOpeningFrame(this, opening));
@@ -257,7 +259,10 @@ export class PlayScene extends Phaser.Scene {
       leadsText.setVisible(leader === index);
       this.lessons.follow(index, player);
     });
-    this.fire.setScale(isFinale(this.state, TUNING) ? FINALE_FIRE_SCALE : 1);
+    this.showRug(alone);
+    // 火焰每隔 FIRE_FLICKER_SECONDS 左右翻转一次；减少动态效果时不动
+    const isMirrored = !this.reducedMotion && Math.floor(this.state.elapsedSeconds / FIRE_FLICKER_SECONDS) % 2 === 1;
+    this.fire.setFlipX(isMirrored).setScale(isFinale(this.state, TUNING) ? FINALE_FIRE_SCALE : 1);
     this.updateGround({ players: players.map(({ x, y }) => ({ x, y })), secondsLeft, reducedMotion: this.reducedMotion });
   }
 

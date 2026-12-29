@@ -106,23 +106,44 @@ const WALL_THICKNESS = 16;
 const OPENING_HALF_WIDTH = TUNING.opening.halfWidth + TUNING.player.radius / 2;
 const FIELD_DEPTH = 1;
 
-// 画出地板与四面墙，墙在 TUNING.doorways 的位置留出空隙
-export function addRoom(scene) {
+// 四面墙的每一段 { x, y, width, height }，墙在 TUNING.doorways 的位置留出空隙
+function listWallPieces(thickness) {
   const { walls, doorways } = TUNING;
+  const half = thickness / 2;
+  const pieces = [walls.top, walls.bottom].map((y) => ({ x: walls.left - half, y: y - half, width: walls.right - walls.left + thickness, height: thickness }));
+  for (const side of ['left', 'right']) {
+    // 每一段墙从上一个空隙的下边缘到下一个空隙的上边缘
+    let from = walls.top;
+    const addPiece = (to) => pieces.push({ x: walls[side] - half, y: from, width: thickness, height: Math.max(0, to - from) });
+    for (const { y } of doorways.filter((doorway) => doorway.side === side).toSorted((first, second) => first.y - second.y)) {
+      addPiece(y - OPENING_HALF_WIDTH);
+      from = y + OPENING_HALF_WIDTH;
+    }
+    addPiece(walls.bottom);
+  }
+  return pieces;
+}
+
+// 画出地板与四面墙。自己画墙的 look 在背景里已经画好了它们
+export function addRoom(scene) {
+  if (look.wallThickness !== undefined) return;
+  const { walls } = TUNING;
   const graphics = scene.add.graphics().setDepth(FIELD_DEPTH);
   graphics.fillStyle(PALETTE.floor).fillRect(walls.left, walls.top, walls.right - walls.left, walls.bottom - walls.top);
   graphics.fillStyle(PALETTE.wall);
-  const half = WALL_THICKNESS / 2;
-  for (const y of [walls.top, walls.bottom]) graphics.fillRect(walls.left - half, y - half, walls.right - walls.left + WALL_THICKNESS, WALL_THICKNESS);
-  for (const side of ['left', 'right']) {
-    // 每一段墙从上一个空隙的下边缘画到下一个空隙的上边缘
-    let from = walls.top;
-    for (const { y } of doorways.filter((doorway) => doorway.side === side).toSorted((first, second) => first.y - second.y)) {
-      graphics.fillRect(walls[side] - half, from, WALL_THICKNESS, Math.max(0, y - OPENING_HALF_WIDTH - from));
-      from = y + OPENING_HALF_WIDTH;
-    }
-    graphics.fillRect(walls[side] - half, from, WALL_THICKNESS, walls.bottom - from);
-  }
+  for (const { x, y, width, height } of listWallPieces(WALL_THICKNESS)) graphics.fillRect(x, y, width, height);
+}
+
+// 火旁边的地毯，花纹属于独自在屋里的玩家。返回的函数收到这个玩家的编号，屋里不是正好一个人时收到 -1
+const RUG_TEXTURES = ['rug-one', 'rug-two'];
+const RUG_CENTRE = { x: 640, y: 394 };
+export function addRug(scene) {
+  if (look.textures?.[RUG_TEXTURES[0]] === undefined) return () => {};
+  const rug = scene.add.image(RUG_CENTRE.x, RUG_CENTRE.y, RUG_TEXTURES[0]).setDepth(FIELD_DEPTH).setVisible(false);
+  return (alone) => {
+    rug.setVisible(alone !== -1);
+    if (alone !== -1) rug.setTexture(RUG_TEXTURES[alone]);
+  };
 }
 
 export const addFire = (scene) => scene.add.image(TUNING.fire.x, TUNING.fire.y, 'fire').setDepth(FIELD_DEPTH);
@@ -142,7 +163,8 @@ export function addOpeningFrame(scene, { x, y, side }) {
 // 画出一个画面的背景，sceneKey 是 'title'、'play'、'pause' 或 'over'。在这个 scene 的其他对象之前调用。
 // play 的返回值是每一帧调用的函数，说明见 src/look.js 的 grounds
 export function addGround(scene, sceneKey) {
-  return look.grounds[sceneKey](scene, INK_NUMBERS);
+  const wallPieces = look.wallThickness === undefined ? undefined : listWallPieces(look.wallThickness);
+  return look.grounds[sceneKey](scene, INK_NUMBERS, wallPieces);
 }
 
 // 用 2D canvas 画出一个 texture，draw 收到它的 context
@@ -217,6 +239,8 @@ function createPlayerTextures(scene) {
 // 说明一次按下为什么没有结果的标记，以及场地上的小图形。每一项的形状都很简单，尺寸就是它在画面上占据的大小
 function createSignTextures(scene, graphics) {
   const generate = (key, width, height, draw) => {
+    // look 的 textures 里已经画好的图形保留
+    if (scene.textures.exists(key)) return;
     draw();
     graphics.generateTexture(key, width, height);
     graphics.clear();
@@ -292,6 +316,9 @@ function createSignTextures(scene, graphics) {
 
 export function createTextures(scene) {
   createPlayerTextures(scene);
+  for (const [key, { width, height, draw }] of Object.entries(look.textures ?? {})) {
+    createCanvasTexture(scene, key, width, height, (context) => draw(context, look.inks));
+  }
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
   createSignTextures(scene, graphics);
 
@@ -306,7 +333,7 @@ export function createTextures(scene) {
   drawFlame(PALETTE.fireHeart, 34, 50, 11, 24);
   drawLogs(PALETTE.wall, 7);
   // 向左与向右弯的火、最后十秒里高的火，与 fire 是同样的图形
-  for (const key of ['fire', 'fire-left', 'fire-right', 'fire-high']) graphics.generateTexture(key, 68, 80);
+  for (const key of ['fire', 'fire-left', 'fire-right', 'fire-high'].filter((name) => !scene.textures.exists(name))) graphics.generateTexture(key, 68, 80);
   graphics.clear();
 
   graphics.fillStyle(PALETTE.chip).fillCircle(4, 4, 4);

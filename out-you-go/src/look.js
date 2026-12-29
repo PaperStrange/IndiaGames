@@ -21,6 +21,10 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //            这里的 inks 是 { 名称: 0xrrggbb }，Phaser 的对象使用这种写法。
 //            play 返回一个函数，一局进行的时候每一帧用这一刻的情况调用它：
 //            { players: [{ x, y }], secondsLeft, reducedMotion }。墙与地板画在它的上面
+//   wallThickness  可以省略。写了它的 look 在 play 里自己画墙：grounds.play 的第三个参数是这个厚度的每一段墙
+//            { x, y, width, height }，地板与墙不再由 art.js 画
+//   textures 可以省略。{ texture 的 key: { width, height, draw(context, inks) } }，代替 art.js 里同名的图形。
+//            有 'rug-one' 与 'rug-two' 的 look，独自在屋里的玩家有地毯
 export const ROLES = ['ground', 'edge', 'floor', 'wall', 'light', 'fire', 'fireHeart', 'face', 'faceHot', 'faceInk', 'chip', 'control'];
 
 // title 大标题；main 正文；quiet 次要的说明；gain 玩家身上的时钟、扔出对手、领先的玩家与可以点按的文字；loss 没有结果的冲撞的原因；

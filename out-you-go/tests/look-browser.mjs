@@ -10,6 +10,7 @@ import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { LOCALES } from '../src/locales.js';
 import { GAME_LOOK_ID } from '../src/looks/index.js';
+import { DRIFT_PLACES, DRIFTS, RUGS, STITCH, tornSampler } from '../src/looks/torn-sampler.js';
 import { ACT_COOLDOWN_SECONDS, MARK_TEXTURES, PLAYER_TEXTURES, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
 import { FLOORS, LARGEST_REACH, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
@@ -19,6 +20,7 @@ import {
   CHECKED_KEYS,
   CHECKED_MODE,
   playToEnd,
+  startRound,
   stepToResult,
   stepUntilAllCanAct,
   visitEndings,
@@ -439,6 +441,97 @@ function report(look, { texts, players, marks, things, signs, overlaps }) {
   return problems;
 }
 
+// Torn Sampler 的场地，从像素里读出：
+// 每个雪堆最左边与最下面的针旁边是蓝色的回针；独自在屋里的玩家有自己的地毯，两个人都在屋里或者都在屋外时是光地板。
+// 火焰每 0.2 秒翻转一次，减少动态效果时不动
+async function checkSamplerField(browser) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  await watch(page, 'torn-sampler field');
+  await installPixelReader(page);
+  const stepper = await openStepped(page, builtFileUrl('dist', { look: 'torn-sampler', lang: 'en', seed: 1 }), Infinity);
+  await startRound(page, stepper, CHECKED_MODE);
+  await stepper.step();
+  const blue = tornSampler.inks.blue;
+
+  const drifts = DRIFT_PLACES.map(({ x, y }, index) => {
+    const table = DRIFTS[index % DRIFTS.length];
+    const bottom = table.length - 1;
+    const left = table[bottom].indexOf('W');
+    // 回针在这一针左边的 1 个像素与它下边缘的 1 个像素
+    return { atLeft: { x: x + left * STITCH, y: y + bottom * STITCH + 3 }, below: { x: x + left * STITCH + 3, y: y + table.length * STITCH - 1 } };
+  });
+  assert.ok(drifts.length >= 35, `about 40 drifts lie on the field, found ${drifts.length}`);
+  const readColors = (points) =>
+    page.evaluate((places) => {
+      const areas = places.map(({ x, y }) => ({ left: x, top: y, width: 1, height: 1 }));
+      return window.readAreas(areas).map(({ data }) => `#${[...data.slice(0, 3)].map((value) => value.toString(16).padStart(2, '0')).join('')}`);
+    }, points);
+  const edges = drifts.flatMap(({ atLeft, below }) => [atLeft, below]);
+  // 玩家与文字藏起来，只读背景
+  await page.evaluate(() => {
+    const { list } = window.game.scene.getScene('play').children;
+    window.hide(list.filter((object) => object.texture?.key !== 'sampler-cloth'));
+  });
+  const edgeColors = await readColors(edges);
+  const bare = edges.filter((place, index) => edgeColors[index] !== blue);
+  assert.deepEqual(bare, [], 'blue lies on the left and below each drift');
+  console.log(`ok   torn-sampler: ${drifts.length} drifts have blue on the left and below`);
+  await page.evaluate(() => {
+    const play = window.game.scene.getScene('play');
+    window.show(play.children.list);
+  });
+
+  // 把两个玩家放到指定的位置，再画出这一刻；量地毯的时候，屋里的其他图形都藏起来
+  const place = (positions) =>
+    page.evaluate((places) => {
+      const play = window.game.scene.getScene('play');
+      play.state = { ...play.state, players: play.state.players.map((player, index) => ({ ...player, state: 'foot', ...places[index] })) };
+      play.showRound();
+      window.hide([...play.people.flatMap(({ body, face }) => [body, face]), ...play.clocks, ...play.pausedClocks, ...play.shields, play.fire]);
+    }, positions);
+  const stitches = RUGS.map((table) =>
+    table.flatMap((line, row) =>
+      // 地毯的中心在 (640, 394)，每一针的中心是那一格的中心
+      [...line].flatMap((letter, column) => (letter === '.' ? [] : [{ x: 640 - (line.length * STITCH) / 2 + column * STITCH + 3, y: 394 - (table.length * STITCH) / 2 + row * STITCH + 3 }])),
+    ),
+  );
+  const shareOfInk = async (player, ink) => {
+    const colors = await readColors(stitches[player]);
+    return colors.filter((color) => color === ink).length / colors.length;
+  };
+  const rugInks = [tornSampler.inks.green, blue];
+  const inside = [{ x: 500, y: 300 }, { x: 780, y: 460 }];
+  const outside = [{ x: 200, y: 300 }, { x: 1080, y: 460 }];
+  for (const alone of [0, 1]) {
+    await place(alone === 0 ? [inside[0], outside[1]] : [outside[0], inside[1]]);
+    const share = await shareOfInk(alone, rugInks[alone]);
+    assert.ok(share > 0.95, `the rug of player ${alone + 1} alone inside shows: ${share.toFixed(2)} of its stitches`);
+  }
+  for (const [name, positions] of [['both inside', inside], ['nobody inside', outside]]) {
+    await place(positions);
+    for (const player of [0, 1]) {
+      const share = await shareOfInk(player, rugInks[player]);
+      assert.equal(share, 0, `${name}: no rug of player ${player + 1} shows`);
+    }
+  }
+  console.log('ok   torn-sampler: the rug shows for the player who is alone inside, and a bare floor otherwise');
+
+  const flips = await page.evaluate(() => {
+    const play = window.game.scene.getScene('play');
+    return [false, true].map((reducedMotion) => {
+      play.reducedMotion = reducedMotion;
+      return [0.1, 0.3, 0.5].map((elapsedSeconds) => {
+        play.state = { ...play.state, elapsedSeconds };
+        play.showRound();
+        return play.fire.flipX;
+      });
+    });
+  });
+  assert.deepEqual(flips, [[false, true, false], [false, false, false]], 'the fire is mirrored every 0.2 seconds, and is still with reduced motion');
+  console.log('ok   torn-sampler: the fire is mirrored every 0.2 seconds, and is still with reduced motion');
+  await page.close();
+}
+
 async function checkTiltedImages(browser) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await watch(page, 'tilted images');
@@ -453,6 +546,7 @@ async function checkTiltedImages(browser) {
 const browser = await chromium.launch();
 try {
   await checkTiltedImages(browser);
+  if (lookIds.includes('torn-sampler')) await checkSamplerField(browser);
   const problems = [];
   for (const look of lookIds) problems.push(...report(look, await measureLook(browser, look)));
   assert.equal(problems.length, 0, `${problems.length} measures of the looks lie outside their limits:\n${problems.join('\n')}`);
