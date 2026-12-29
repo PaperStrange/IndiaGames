@@ -129,9 +129,9 @@ function drainLight(next, secondsOf, rules, happenings) {
     const lightSecondsLeft = Math.max(0, neighbour.lightSecondsLeft - secondsOf(neighbour));
     if (lightSecondsLeft > 0) return { ...neighbour, lightSecondsLeft };
     // 有故事的客人离开的时候不带走钱，明天晚上再来
-    const coins = neighbour.visit === null ? rules.light.lostCoins : 0;
+    const coins = neighbour.visit === null ? Math.min(next.coins, rules.light.lostCoins) : 0;
     next.lostCount += 1;
-    next.coins = Math.max(0, next.coins - coins);
+    next.coins -= coins;
     happenings.push({ id: 'lightOut', seat, neighbour, coins: -coins });
     return null;
   });
@@ -324,10 +324,13 @@ export function pressKnife(round, rules, random) {
     coins: isFirstCut && !isGift ? Math.max(0, round.coins - rules.ways[way].cost) : round.coins,
     moths: cutsLeft > 0 || isGift ? round.moths : countMoths(round.moths, way, rules, random),
   };
-  const cut = { id: 'cut', place, way, cutNumber: cuts - cutsLeft, isHelped };
+  // paid 是这一刀付出的进货的钱，只有第一刀付
+  const cut = { id: 'cut', place, way, cutNumber: cuts - cutsLeft, isHelped, paid: round.coins - after.coins };
   // 灯旁边的位置坐满，蛾群出发。喝不到光的一夜它们只是飞过去
   const hasSwarmLeft = round.moths.swarmSecondsLeft === null && after.moths.swarmSecondsLeft !== null && rules.moths.drinkBlocks > 0;
-  const swarm = hasSwarmLeft ? [{ id: 'swarm' }] : [];
+  // 再来一只就坐满：在那一刀之前提醒一次
+  const isSwarmNear = after.moths.perched > round.moths.perched && after.moths.perched === rules.moths.perches - 1 && rules.moths.drinkBlocks > 0;
+  const swarm = [...(isSwarmNear ? [{ id: 'swarmNear' }] : []), ...(hasSwarmLeft ? [{ id: 'swarm' }] : [])];
   if (place === SHELF) {
     if (cutsLeft > 0) return { round: { ...after, shelfPiece: { ...piece, cutsLeft } }, happenings: [cut] };
     const shelved = { ...after, shelfPiece: null, glowSeconds: 0, shelf: [...after.shelf, way] };

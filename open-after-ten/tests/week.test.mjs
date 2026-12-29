@@ -73,13 +73,16 @@ test('the first week has its fixed order; later weeks shuffle the nights 3 to 6 
 });
 
 test('one tool a morning from night 2 on, paid at the opening, and two on the counter at most', () => {
-  const { week } = createLedger(TUNING, createRandom(1));
+  const ledger = createLedger(TUNING, createRandom(1));
+  const { week } = ledger;
   assert.deepEqual(toolsForSale(TUNING, week), []);
   const second = { ...week, nightNumber: 2, coins: TUNING.tools.maker.price };
   assert.ok(canBuy(TUNING, second, 'maker'));
   assert.ok(!canBuy(TUNING, second, 'second-blade'));
   const opened = openShop(TUNING, second, 'sealed', 'maker');
   assert.deepEqual([opened.coins, opened.sign, opened.tools], [0, 'sealed', ['maker']]);
+  const closed = closeNight(TUNING, { ...ledger, week: opened }, night(20)).lines.at(-1);
+  assert.deepEqual([closed.spent, closed.income, closed.coins], [TUNING.tools.maker.price, 20, 20], 'the price of a tool has its own number in the ledger');
   assert.throws(() => openShop(TUNING, opened, 'wild', 'basket'), /cannot be bought/);
   assert.deepEqual(toolsForSale(TUNING, { ...opened, coins: 500, tools: ['maker', 'basket'] }), []);
 });

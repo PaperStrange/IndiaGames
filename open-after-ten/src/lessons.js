@@ -30,11 +30,14 @@ export function addLessons(scene, labels, learned) {
   const { width, height } = TUNING.view;
   const text = addText(scene, width / 2, height - BOTTOM_MARGIN, '', TEXT_SIZE).setOrigin(0.5, 1).setDepth(LESSON_DEPTH);
 
+  // 有客人在等回答的时候是 { textKey, control, name }，其他时候是 null
+  let question = null;
+
   const show = () => {
-    const lesson = nextLesson(learned);
-    text.setVisible(lesson !== undefined);
-    if (lesson === undefined) return;
-    text.setText(t(lesson.textKey, { control: t(labels[lesson.control]) }));
+    const line = question ?? nextLesson(learned);
+    text.setVisible(line !== undefined);
+    if (line === undefined) return;
+    text.setText(t(line.textKey, { control: t(labels[line.control]), name: line.name }));
     fitWidth(text, TEXT_SIZE, width - 2 * SIDE_MARGIN);
   };
 
@@ -45,14 +48,15 @@ export function addLessons(scene, labels, learned) {
     show();
   };
 
-  // 有客人在等回答的时候，这一行说明怎样选牌子；回答之后回到还没有做到的那一项
-  const showAnswering = (isAnswering) => {
+  // asker 是正在问的人：{ name, isFaced }，没有的时候是 null。
+  // 这一行先说明转向这个人，转过去之后说明怎样选牌子；回答之后回到还没有做到的那一项
+  const showQuestion = (asker) => {
+    if (asker === null) question = null;
+    else if (asker.isFaced) question = { textKey: 'lessonAnswer', control: 'answer', name: asker.name };
+    else question = { textKey: 'lessonTurnToAnswer', control: 'turn', name: asker.name };
     show();
-    if (!isAnswering) return;
-    text.setVisible(true).setText(t('lessonAnswer', { control: t(labels.answer) }));
-    fitWidth(text, TEXT_SIZE, width - 2 * SIDE_MARGIN);
   };
 
   show();
-  return { text, learn, show, showAnswering };
+  return { text, learn, show, showQuestion };
 }

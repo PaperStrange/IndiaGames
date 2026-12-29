@@ -8,6 +8,7 @@ import { advanceStories, createProgress, endingsOf, giftsOf, visitsOfNight } fro
 //   rents                 七夜的房租
 //   coins, sign           店里的钱，门上的招牌
 //   tools, stories        买了的工具的 id，故事的进度
+//   spent                 今天早上买工具用掉的钱
 function createWeek(tuning, number, rents, random) {
   return {
     number,
@@ -17,13 +18,15 @@ function createWeek(tuning, number, rents, random) {
     coins: tuning.startCoins,
     sign: 'wild',
     tools: [],
+    spent: 0,
     stories: createProgress(),
   };
 }
 
 // ledger 的形状：
 //   week       正在进行的星期
-//   lines      这个星期每一夜一行：{ nightNumber, sign, income, rent, coins, servedWays, lostCount, told }
+//   lines      这个星期每一夜一行：{ nightNumber, sign, spent, income, rent, coins, servedWays, lostCount, told, reason }。
+//              前一行的 coins 减去 spent，加上 income，付得起的时候再减去 rent，就是这一行的 coins
 //   bestCoins  这场游玩里最好的一个星期付完最后一次房租之后的钱，没有的时候是 null
 //   endings    这场游玩里看见过的结局
 //   isRentHigher  这个星期的房租比平时高
@@ -59,7 +62,8 @@ export const canBuy = (tuning, week, toolId) => toolsForSale(tuning, week).inclu
 export function openShop(tuning, week, sign, toolId) {
   if (toolId === null) return { ...week, sign };
   if (!canBuy(tuning, week, toolId)) throw new Error(`The tool "${toolId}" cannot be bought on night ${week.nightNumber} with ${week.coins} coins`);
-  return { ...week, sign, coins: week.coins - tuning.tools[toolId].price, tools: [...week.tools, toolId] };
+  const { price } = tuning.tools[toolId];
+  return { ...week, sign, coins: week.coins - price, spent: price, tools: [...week.tools, toolId] };
 }
 
 // 一夜结束：付房租，账本多一行。round 是 rules.js 的 round，它的 coins 是付房租之前的钱
@@ -72,6 +76,7 @@ export function closeNight(tuning, ledger, round) {
   const line = {
     nightNumber: week.nightNumber,
     sign: week.sign,
+    spent: week.spent,
     income: round.coins - week.coins,
     rent,
     coins,
@@ -93,7 +98,7 @@ export function closeNight(tuning, ledger, round) {
 // 下一夜，或者在星期结束之后开始新的星期。最好的星期与看见过的结局留下来
 export function nextNight(tuning, ledger, random) {
   const { week } = ledger;
-  if (!isWeekOver(ledger)) return { ...ledger, week: { ...week, nightNumber: week.nightNumber + 1 } };
+  if (!isWeekOver(ledger)) return { ...ledger, week: { ...week, nightNumber: week.nightNumber + 1, spent: 0 } };
   const { fromCoins, factor } = tuning.higherRent;
   const isRentHigher = ledger.lines.at(-1).reason === 'rentPaid' && week.coins >= fromCoins;
   const rents = isRentHigher ? tuning.rents.map((rent) => Math.ceil(rent * factor)) : tuning.rents;

@@ -50,11 +50,12 @@ Every person, line, drawing, sound and rule text is the team's own.
 2. The light of every waiting person goes down, the one in front of the knife included. It is drawn as eight blocks on the machine part, which blinks at the last two.
 3. A person who is served with more than half of the light left pays 2 more. A person whose light goes out leaves, and the shop loses 2.
 4. The player turns with Left and Right or by a tap. A begun piece waits in front of its owner. At the left end is the shelf, where two pieces can be cut ahead; any press hands a ready piece over.
-5. **The moths.** Each finished wild cut brings one moth to the lamp, and each finished sealed piece sends one away. The places at the lamp can be counted: six on a usual night. When they are full, the swarm arrives within 2 to 4 seconds. With a wild piece under the knife the moths drink 5 blocks of light from every waiting person and cover the board for 6 seconds. In front of a sealed customer or at the shelf the player is safe, and the swarm passes.
+5. **The moths.** Each finished wild cut brings one moth to the lamp, and each finished sealed piece sends one away. The places at the lamp can be counted: six on a usual night. When they are full, the swarm arrives within 2 to 4 seconds. One moth before that, a line warns: "One more wild cut calls the moths". With a wild piece under the knife the moths drink 5 blocks of light from every waiting person and cover the board for 6 seconds. In front of a sealed customer or at the shelf the player is safe, and the swarm passes.
 6. From second 36 people come faster.
 7. At the end the rent is due: 40, 65, 80, 100, 120, 135, 150. When the till cannot pay, the shop closes and the week is over.
+8. Every change of the till has its words: "Stock −3" at the first cut of a sealed piece, "Gone −2" at a person who leaves, "+5" at a sale. The ledger gives each night four sums: tools, profit, rent and what is left.
 
-## The morning, up to 15 seconds
+## The morning, up to 25 seconds
 
 From night 2 on: two lines of news, the sign on the door, and at most one tool. When the time is up the shop opens by itself and buys nothing. The first night starts at once.
 

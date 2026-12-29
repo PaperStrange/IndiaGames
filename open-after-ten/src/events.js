@@ -27,7 +27,9 @@ export const EVENTS = {
   cut: { sound: 'cut', effects: { chop: { milliseconds: 60 }, burst: { count: 14 } } },
   handCut: { sound: 'cut', effects: { chop: { milliseconds: 60 }, burst: { count: 28 } } },
   // dull cut：刀在别的时候落下，然后卡住
-  dull: { sound: 'dull', effects: { chop: { milliseconds: 60 } } },
+  dull: { sound: 'dull', effects: { chop: { milliseconds: 60 }, notice: { milliseconds: 600 } } },
+  // 切 sealed 的第一刀付出进货的钱
+  stockPaid: { sound: 'choose', effects: { notice: { milliseconds: 1000 } } },
   // 现在按刀没有作用
   refused: { sound: 'refuse', effects: { mark: { milliseconds: 300 } } },
   // 现成的果子放上架子：玩家切好的，或者机器做好的；从架子与藤上递出去
@@ -35,10 +37,11 @@ export const EVENTS = {
   made: { sound: 'made', effects: { pop: { milliseconds: 260 } } },
   handed: { sound: 'shelve', effects: { chop: { milliseconds: 60 } } },
   // 邻居得到果子，付钱离开，身上的光重新亮满
-  sale: { sound: 'sale', effects: { leaveLit: { milliseconds: 420 }, words: { role: 'gain' } } },
+  sale: { sound: 'sale', effects: { leaveLit: { milliseconds: 420 }, words: { role: 'gain', size: 40 } } },
   // 一个邻居身上的光熄灭，这个人离开
-  lightOut: { sound: 'lightOut', effects: { leaveDark: { milliseconds: 900 }, words: { role: 'loss' }, shake: { milliseconds: 160, strength: 0.005 } } },
-  // 灯旁边坐满了飞蛾，蛾群出发；它们喝了邻居的光，或者飞过去
+  lightOut: { sound: 'lightOut', effects: { leaveDark: { milliseconds: 900 }, words: { role: 'loss', size: 30 }, shake: { milliseconds: 160, strength: 0.005 } } },
+  // 灯旁边只差一只飞蛾；坐满了，蛾群出发；它们喝了邻居的光，或者飞过去
+  swarmNear: { sound: 'choose', effects: { notice: { milliseconds: 2500 } } },
   swarm: { sound: 'swarm', effects: { notice: { milliseconds: 4000 } } },
   swarmDrinks: { sound: 'swarmDrinks', effects: { notice: { milliseconds: 2500 }, shake: { milliseconds: 260, strength: 0.008 } } },
   swarmPasses: { sound: 'swarmPasses', effects: { notice: { milliseconds: 900 } } },

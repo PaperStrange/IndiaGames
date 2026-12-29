@@ -89,8 +89,8 @@ function describeRound() {
 function describeEffects() {
   const play = window.game.scene.getScene('play');
   const kindOf = (object) => {
-    if (object.type === 'Text' && object.text.startsWith('+')) return 'gain text';
-    if (object.type === 'Text' && /^-\d+$/.test(object.text)) return 'loss text';
+    if (object.name === 'gain words') return 'gain text';
+    if (object.name === 'loss words') return 'loss text';
     if (object.type === 'Image' && object.texture.key === 'burst') return 'still burst';
     return null;
   };

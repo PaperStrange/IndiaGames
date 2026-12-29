@@ -4,7 +4,7 @@ export const TUNING = {
   view: { width: 1280, height: 720 },
   // 一夜的长短。roundSeconds 是开着门的时间
   roundSeconds: 60,
-  morningSeconds: 15,
+  morningSeconds: 25,
 
   // 架子与三个位置的中心 x，从左到右
   layout: { shelfX: 150, seatX: [400, 720, 1040] },

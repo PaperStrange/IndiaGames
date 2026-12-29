@@ -305,6 +305,7 @@ function nightScreens() {
   const lessons = ['keys', 'touch', 'pad'].flatMap((input) => [
     play(`night 1, its lessons by ${input}`, firstNight, { learned: [], data: inputData(input), opensShop: false, moments: LESSON_MOMENTS }),
     play(`night 1, a question by ${input}`, firstNight, { learned: [], data: inputData(input), opensShop: false, stage: stageRound(firstNight, [wenna, null, null]) }),
+    play(`night 1, a question at another place by ${input}`, firstNight, { learned: [], data: inputData(input), opensShop: false, stage: stageRound(firstNight, [wenna, null, null], { place: 1 }) }),
   ]);
 
   const askingNight = nextMorning(11, { told: OSRIC_ASKED, tools: TWO_TOOLS }, { sign: 'wild', tools: TWO_TOOLS });
@@ -326,6 +327,8 @@ function nightScreens() {
       stage: stageRound(lateNight, customers, { ...FULL_SHOP, place, moths: { perched: 9, swarmSecondsLeft: null, coverSecondsLeft: 0 } }),
       moments: [
         { name: 'the knife refuses', happenings: [{ id: 'refused', place }] },
+        { name: 'a cut misses', happenings: [{ id: 'dull', place }] },
+        { name: 'the lamp is nearly full', happenings: [{ id: 'swarmNear' }] },
         { name: 'the moths drink', happenings: [{ id: 'swarmDrinks' }] },
         { name: 'the moths pass', happenings: [{ id: 'swarmPasses' }] },
         ...[0, 1, 2].flatMap((seat) => REGULAR_LINES.map((line) => ({ name: `${line.lineKey} at place ${seat + 1}`, speech: { seat, ...line } }))),

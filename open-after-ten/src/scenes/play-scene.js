@@ -67,6 +67,7 @@ const SPEECH_DEPTH = 8;
 const NEIGHBOUR_Y = 396;
 const BOARD_Y = 556;
 const KNIFE_Y = 436;
+const BOARD_TEXT = { y: 636, shelfX: 280 };
 // 要买的果子在机器部分的上面，刀不遮住它们
 const WANT = { x: 132, y: -92 };
 // 柜台的上边缘。手指点在它上面时转到那个人面前，点在它下面时切
@@ -122,6 +123,7 @@ export class PlayScene extends Phaser.Scene {
     // neighbourFigures[seat] 是坐在这个位置的邻居的图形，没有人的时候是 null
     this.neighbourFigures = this.state.seats.map(() => null);
     this.answerPlates = [];
+    this.questionStatus = 'none';
     this.createShop();
     this.createBoard();
     this.sparks = addSparks(this).setDepth(MARK_DEPTH);
@@ -212,7 +214,8 @@ export class PlayScene extends Phaser.Scene {
     addText(this, 24, 64,t('rentDue', { coins: rentOf(this.week) }), SIZES.smallestText).setDepth(HUD_DEPTH);
     const { bestCoins } = this.ledger;
     if (bestCoins !== null) addText(this, 24, 114, t('bestWeek', { coins: bestCoins }), SIZES.smallestText, 'quiet').setDepth(HUD_DEPTH);
-    this.doorSign = addText(this, 1168, 188,'', 34, 'other').setOrigin(0.5).setDepth(HUD_DEPTH);
+    this.boardText = addText(this, 0, BOARD_TEXT.y, '', SIZES.smallestText, 'loss').setOrigin(0.5).setDepth(MARK_DEPTH).setVisible(false);
+    this.doorSign = addText(this, 1190, 188, '', 34, 'other').setOrigin(0.5).setDepth(HUD_DEPTH);
     this.showShop();
 
     // 有名字的人说的话，与飞蛾的消息，每一种只有一行
@@ -326,10 +329,11 @@ export class PlayScene extends Phaser.Scene {
         this.speak('farewell', FAREWELL_FIGURE.x, storyById(story).nameKey, lineKey);
       },
       cut: () => {
-        const { way, cutNumber, isHelped } = happening;
+        const { way, cutNumber, isHelped, paid } = happening;
         happen(this, isHelped ? 'handCut' : 'cut', { x: this.placeX(place), y: BOARD_Y, way, cutNumber, knife: this.knife });
+        if (paid > 0) happen(this, 'stockPaid', { notice: this.boardTextAt(place), words: t('stockPaid', { coins: paid }) });
       },
-      dull: () => happen(this, 'dull', { knife: this.knife }),
+      dull: () => happen(this, 'dull', { knife: this.knife, notice: this.boardTextAt(place), words: t('cutMissed') }),
       refused: () => happen(this, 'refused', { x: this.placeX(place), y: KNIFE_Y, mark: this.refusalMark }),
       shelved: () => happen(this, 'shelved', { target: this.shelfPieces[Math.max(0, this.state.shelf.length - 1)] }),
       made: () => happen(this, 'made', { target: this.shelfPieces[Math.max(0, this.state.shelf.length - 1)] }),
@@ -344,8 +348,10 @@ export class PlayScene extends Phaser.Scene {
         const figure = this.takeFigure(seat);
         figure.setLight(neighbour.way, 0, true);
         if (isAsking(neighbour)) this.speech.setVisible(false);
-        happen(this, 'lightOut', { words: happening.coins === 0 ? '…' : String(happening.coins), figure, neighbour: figure });
+        const words = happening.coins === 0 ? t('guestLeft') : t('guestLost', { coins: -happening.coins });
+        happen(this, 'lightOut', { words, figure, neighbour: figure });
       },
+      swarmNear: () => this.warn('swarmNear', 'swarmNear'),
       swarm: () => this.warn('swarm', 'swarmComes'),
       swarmDrinks: () => this.warn('swarmDrinks', 'swarmDrinks'),
       swarmPasses: () => {
@@ -384,6 +390,11 @@ export class PlayScene extends Phaser.Scene {
     fitWidth(this.alarm, 40, TUNING.view.width - 2 * NOTICE_LEFT);
   }
 
+  // 一刀的结果写在案板的下面；架子前面的写在工具的右边
+  boardTextAt(place) {
+    return this.boardText.setX(place === SHELF ? BOARD_TEXT.shelfX : this.placeX(place));
+  }
+
   // 离开的邻居的图形由 effect 移走，这个位置空出来
   takeFigure(seat) {
     const figure = this.neighbourFigures[seat];
@@ -416,6 +427,7 @@ export class PlayScene extends Phaser.Scene {
     });
     this.refreshShelf();
     this.refreshAnswers();
+    this.refreshQuestion();
     if (this.morning === null) this.refreshBoard();
     this.refreshMoths();
     const { servedWays, lostCount, secondsLeft } = state;
@@ -431,6 +443,16 @@ export class PlayScene extends Phaser.Scene {
     this.vinePieces.forEach((image, index) => image.setVisible(index < vineLeft && this.morning === null));
   }
 
+  // 教学的那一行说明怎样回答正在问的人。问的人或者刀的位置改变的时候，这一行才重新写
+  refreshQuestion() {
+    const { seats, place } = this.state;
+    const seat = seats.findIndex(isAsking);
+    const status = seat === -1 ? 'none' : `${seat} ${seat === place}`;
+    if (status === this.questionStatus) return;
+    this.questionStatus = status;
+    this.lessons.showQuestion(seat === -1 ? null : { name: t(storyById(seats[seat].visit.story).nameKey), isFaced: seat === place });
+  }
+
   // 有故事的客人在刀前面等着：柜台上面是两块牌子，一块在另一块上面
   refreshAnswers() {
     const neighbour = facedNeighbour(this.state);
@@ -438,7 +460,6 @@ export class PlayScene extends Phaser.Scene {
     if (isShown === this.answerPlates.length > 0) return;
     for (const plate of this.answerPlates) plate.destroy();
     this.answerPlates = [];
-    this.lessons.showAnswering(isShown);
     if (!isShown) return;
     const { answers, signKeys } = storyById(neighbour.visit.story);
     this.answerPlates = answers.map((answer, choice) => {

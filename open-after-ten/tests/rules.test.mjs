@@ -171,6 +171,19 @@ test('a wild cut brings a moth, a sealed piece sends one away, and a ready piece
 
 const beforeSwarm = (seated, rules = WILD_RULES) => withSeats(seated, rules, { moths: { perched: rules.moths.perches - 1, swarmSecondsLeft: null, coverSecondsLeft: 0 } });
 
+test('the wild cut that leaves one place at the lamp gives a warning, once', () => {
+  const twoLeft = { moths: { perched: WILD_RULES.moths.perches - 2, swarmSecondsLeft: null, coverSecondsLeft: 0 } };
+  assert.deepEqual(ids(cut(withSeats(['wild', null, null], WILD_RULES, twoLeft), 1).happenings).slice(-3), ['cut', 'sale', 'swarmNear']);
+  assert.ok(!ids(cut(beforeSwarm(['sealed', null, null]), ways.sealed.cuts).happenings).includes('swarmNear'));
+});
+
+test('an empty till loses nothing when a neighbour leaves, and the happening says so', () => {
+  const waiting = { ...withSeats(['wild', null, null]), coins: 0 };
+  const { round, happenings } = advance(waiting, ways.wild.lightSeconds + STEP);
+  assert.equal(round.coins, 0);
+  assert.equal(Math.abs(happenings[0].coins), 0);
+});
+
 test('a full lamp sends the swarm; over an open wild piece it drinks light and covers the board', () => {
   const { round, happenings } = cut(beforeSwarm(['wild', 'wild', 'wild']), 1);
   assert.deepEqual(ids(happenings).slice(-3), ['cut', 'sale', 'swarm']);

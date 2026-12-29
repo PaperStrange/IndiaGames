@@ -527,7 +527,7 @@ async function checkStartWithoutGesture() {
 // ---- 效果与减少动态效果 ----
 
 // 从现在起记录 play scene 的每一步，结果在 window.motion。数字是出现过的次数，words 是每一段得到与失去的文字刚刚出现的样子：
-// offset 是它与离开的邻居在水平方向的距离，covered 是它盖住这个邻居的高度，都是 world 像素
+// offset 是它与最近的邻居（坐着的或者正在离开的）在水平方向的距离，covered 是它盖住这个邻居的高度，都是 world 像素
 const startMotionRecording = (page) =>
   page.evaluate(() => {
     const motion = { particles: 0, tweens: 0, shakes: 0, dims: 0, movedEffects: 0, movedMoths: 0, swarmSteps: 0, kinds: [], knives: [], words: [] };
@@ -535,9 +535,8 @@ const startMotionRecording = (page) =>
     const addNew = (list, value) => list.includes(value) || list.push(value);
     const describeWords = (play, text) => {
       const bounds = text.getBounds();
-      const isLeaving = (object) => object.getData('part') !== undefined && !play.neighbourFigures.includes(object);
       const offsetOf = (figure) => Math.abs(figure.centerX - bounds.centerX);
-      const [figure] = play.children.list.filter((object) => object.data !== null && isLeaving(object)).map((object) => object.getBounds()).sort((one, other) => offsetOf(one) - offsetOf(other));
+      const [figure] = play.children.list.filter((object) => object.data !== null && object.getData('part') !== undefined).map((object) => object.getBounds()).sort((one, other) => offsetOf(one) - offsetOf(other));
       const { width, height } = window.game.scale;
       return {
         words: text.text,
@@ -634,7 +633,7 @@ async function checkMotion() {
   }
   // tween 跟随实际时间，所以高度只在一切静止的一夜里比较
   for (const { words: text, covered } of calm.motion.words) assert.ok(covered <= 1, `"${text}" leaves its person in view (${covered.toFixed(1)} world px covered)`);
-  const lossCount = words.filter(({ words: text }) => text.startsWith('-')).length;
+  const lossCount = words.filter(({ words: text }) => !text.startsWith('+')).length;
   assert.ok(lossCount > 0 && lossCount < words.length, 'the two nights show gains and losses');
   passed(`${words.length} texts of gains and losses (${lossCount} losses) appear beside their person, at most ${Math.max(...words.map(({ offset }) => offset)).toFixed(1)} world px from the middle`);
 }

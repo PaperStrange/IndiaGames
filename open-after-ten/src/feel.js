@@ -59,8 +59,8 @@ export const EFFECTS = {
 
   // 文字从 figure 的上边缘开始，向上移动并逐渐淡出；上方的空间不够它移动时，它从 figure 的下边缘开始，向下移动。
   // 减少动态效果时它保持静止，到时间后消失
-  words(scene, { role }, { words, figure }) {
-    const text = addText(scene, 0, 0, words, 40, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
+  words(scene, { role, size }, { words, figure }) {
+    const text = addText(scene, 0, 0, words, size, role).setOrigin(0.5).setDepth(EFFECT_DEPTH).setName(`${role} words`);
     const { width, height } = text.getBounds();
     const { centerX, top, bottom } = figure.getBounds();
     const x = Math.min(Math.max(centerX, width / 2), scene.cameras.main.width - width / 2);

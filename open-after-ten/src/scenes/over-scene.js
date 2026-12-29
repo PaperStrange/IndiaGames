@@ -12,7 +12,7 @@ const WAIT_DOT_COUNT = 3;
 const WAIT_DOT_SPACING = 44;
 
 // 账本的一页：每一夜一行。COLUMNS 是每一列的 x
-const COLUMNS = { night: 330, sign: 440, income: 600, rent: 770, coins: 940 };
+const COLUMNS = { night: 270, sign: 370, spent: 500, income: 670, rent: 830, coins: 980 };
 const HEADER_Y = 172;
 const FIRST_LINE_Y = 217;
 const LINE_HEIGHT = 40;
@@ -60,15 +60,17 @@ export class OverScene extends Phaser.Scene {
   addPage(lines) {
     const addCell = (x, y, content, role) => addText(this, x, y, content, SIZES.smallestText, role).setOrigin(0.5);
     addCell(COLUMNS.night, HEADER_Y, t('ledgerNight'), 'quiet');
+    addCell(COLUMNS.spent, HEADER_Y, t('ledgerSpent'), 'quiet');
     addCell(COLUMNS.income, HEADER_Y, t('ledgerIncome'), 'quiet');
     addCell(COLUMNS.rent, HEADER_Y, t('ledgerRent'), 'quiet');
     addCell(COLUMNS.coins, HEADER_Y, t('ledgerCoins'), 'quiet');
     // 每一行只有数字，字形不需要上下的余量
     const addNumber = (x, y, content) => addCell(x, y, content).setPadding(0, 1);
-    lines.forEach(({ nightNumber, sign, income, rent, coins, reason }, index) => {
+    lines.forEach(({ nightNumber, sign, spent, income, rent, coins, reason }, index) => {
       const y = FIRST_LINE_Y + index * LINE_HEIGHT;
       addNumber(COLUMNS.night, y, String(nightNumber));
       this.add.image(COLUMNS.sign, y, wantTexture(sign)).setScale(0.5);
+      addNumber(COLUMNS.spent, y, spent === 0 ? '0' : `−${spent}`);
       addNumber(COLUMNS.income, y, `${income < 0 ? '−' : '+'}${Math.abs(income)}`);
       addNumber(COLUMNS.rent, y, reason === 'rentPaid' ? `−${rent}` : String(rent));
       addNumber(COLUMNS.coins, y, String(coins));
