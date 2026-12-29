@@ -20,6 +20,7 @@ import {
   CHECKED_KEYS,
   CHECKED_MODE,
   playToEnd,
+  startRound,
   stepToResult,
   stepUntilAllCanAct,
   visitEndings,
@@ -53,8 +54,8 @@ const texturesOfPlayer = (index) => Object.values(PLAYER_TEXTURES[index]).flatMa
 //   readEach(entries, others)      读 entries 里的每一个图形，每一项是 { object, under }。读一个图形的那一刻，它的四周没有 entries 与 others 里
 //                        其余的对象，under 里的除外：它们在这个图形的下面，两个画面里都有。
 //                        返回的每一项是 { texture, box, shown, ground }：shown 是有这个图形的画面，ground 是没有它的画面
-//   listMovingTexts()    场地上跟着图形走的文字：得分这样浮起的文字，与动物上面的字
-//   listPassingTexts()   一局进行的时候从图形上面经过的文字，即 listMovingTexts()，每一项是 { text, under }：under 是此刻在它下面的图形，
+//   listFieldTexts()     场地上跟着图形走的文字：得分这样浮起的文字，与动物上面的字
+//   listPassingTexts()   一局进行的时候从图形上面经过的文字，即 listFieldTexts()，每一项是 { text, under }：under 是此刻在它下面的图形，
 //                        每一项是 { texture, isUnderLetters }，isUnderLetters 表示图形的中心在笔画的下面。正在从 HUD 下面经过的文字不在里面
 const installPixelReader = (page) =>
   page.addInitScript(([reach, smallestAlpha]) => {
@@ -131,15 +132,15 @@ const installPixelReader = (page) =>
         ground: grounds.get(index),
       }));
     };
-    window.listMovingTexts = () => [
+    window.listFieldTexts = () => [
       ...window.describeEffects().effects.map(({ object }) => object),
-      ...window.game.scene.getScene('play').signTexts.filter(({ visible }) => visible),
+      ...window.listMovingTexts().filter(({ visible }) => visible),
     ];
     window.listPassingTexts = () => {
       const objects = window.game.scene.getScene('play').children.list.filter(({ visible }) => visible);
       const { players, marks, others } = window.listFigures();
       const figures = [...players, ...marks.map(({ object }) => object), ...others].filter((object) => object !== null);
-      const passing = window.listMovingTexts();
+      const passing = window.listFieldTexts();
       const touch = (first, second) => meet(first.getBounds(), second.getBounds());
       const isUnderLetters = (figure, text) => {
         const { left, top, right, bottom } = text.getBounds();
@@ -164,7 +165,7 @@ const readTexts = (page, sceneKey, onlyPassing) =>
     ([key, smallestAlpha, leavesOutStill]) => {
       const scene = window.game.scene.getScene(key);
       const { players, marks, others } = key === 'play' ? window.listFigures() : { players: [], marks: [], others: [] };
-      const passing = key === 'play' ? window.listMovingTexts() : [];
+      const passing = key === 'play' ? window.listFieldTexts() : [];
       const isStill = (object) =>
         object.type === 'Text' && object.visible && object.alpha >= smallestAlpha && object.text.trim() !== '' && !passing.includes(object);
       const stillTexts = leavesOutStill ? [] : scene.children.list.filter(isStill);
@@ -432,6 +433,115 @@ async function measureLook(browser, look) {
   return { texts, players, marks, things, signs, overlaps, onInks };
 }
 
+// 追与跑反过来的那一下看得见多少（docs/knowledge 的 L9）。两个 bot 玩几局，画面每 SAMPLE_STEPS 步读一次，
+// 每 SAMPLE_PIXELS 个像素取一个，比较相隔 0.2 秒的两个画面里改变了的像素所占的比例
+const TURN_SEEDS = [1, 2, 3];
+const SAMPLE_STEPS = 4;
+const SAMPLES_APART = 3;
+const SAMPLE_PIXELS = 4;
+// 两个画面在一个像素上的差距超过这么多才算改变
+const CHANGED_LEVEL = 8;
+const SAMPLES_PER_SECOND = 60 / SAMPLE_STEPS;
+
+// 返回 { turns, usual }：turns 是每一次追的玩家换人时改变的比例，usual 是每一个什么也没有发生的整秒里最大的改变比例
+async function measureTurns(browser, look) {
+  const turns = [];
+  const usual = [];
+  for (const seed of TURN_SEEDS) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await watch(page, `${look} turns ${seed}`);
+    const stepper = await openStepped(page, builtFileUrl('dist', { look, lang: 'en', seed }), Infinity);
+    await startRound(page, stepper);
+    await page.evaluate(
+      ([stride, apart, level]) => {
+        const frames = [];
+        window.turnSamples = [];
+        window.takeSample = () => {
+          const { game } = window;
+          const { gl } = game.renderer;
+          const { width, height } = game.canvas;
+          game.step(game.loop.time, 0);
+          const pixels = new Uint8Array(width * height * 4);
+          gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+          const frame = [];
+          for (let y = 0; y < height; y += stride) {
+            for (let x = 0; x < width; x += stride) {
+              const at = (y * width + x) * 4;
+              frame.push(pixels[at], pixels[at + 1], pixels[at + 2]);
+            }
+          }
+          frames.push(frame);
+          let share = null;
+          if (frames.length > apart) {
+            const before = frames.shift();
+            let changed = 0;
+            for (let at = 0; at < frame.length; at += 3) {
+              if (Math.max(...[0, 1, 2].map((channel) => Math.abs(frame[at + channel] - before[at + channel]))) > level) changed += 1;
+            }
+            share = changed / (frame.length / 3);
+          }
+          if (!window.game.scene.isActive('play')) return;
+          const play = window.game.scene.getScene('play');
+          const { introSecondsLeft, pauseSecondsLeft, endReason } = play.state;
+          // 追的玩家头上的字说明他在追
+          const hunter = play.signTexts.findIndex((text) => text.getData('sign') === 'hunts');
+          window.turnSamples.push({
+            share,
+            hunter: hunter === -1 ? null : hunter,
+            isStill: introSecondsLeft > 0 || pauseSecondsLeft > 0 || endReason !== null,
+          });
+        };
+      },
+      [SAMPLE_PIXELS, SAMPLES_APART, CHANGED_LEVEL],
+    );
+    await playToEnd(
+      page,
+      async (count) => {
+        await stepper.step(count);
+        await page.evaluate(() => window.takeSample());
+      },
+      { stepsPerDecision: SAMPLE_STEPS },
+    );
+    const samples = await page.evaluate(() => window.turnSamples);
+    await page.close();
+
+    // 被抓到之后回到自己一侧时追的玩家也换人，那不是踩 pad 反过来的，所以静止的时间之后重新开始
+    let lastHunter = null;
+    const isEvent = samples.map(({ hunter, isStill }, index) => {
+      if (isStill) {
+        lastHunter = null;
+        return true;
+      }
+      const isTurn = hunter !== null && lastHunter !== null && hunter !== lastHunter;
+      if (hunter !== null) lastHunter = hunter;
+      const following = samples.slice(index, index + SAMPLES_APART);
+      if (isTurn && following.length === SAMPLES_APART) turns.push(Math.max(...following.map(({ share }) => share)));
+      return index > 0 && hunter !== samples[index - 1].hunter;
+    });
+    for (let from = SAMPLES_APART; from + SAMPLES_PER_SECOND <= samples.length; from += SAMPLES_PER_SECOND) {
+      // 比较的两个画面之间也没有事件，这一秒才算数
+      if (isEvent.slice(from - SAMPLES_APART, from + SAMPLES_PER_SECOND).includes(true)) continue;
+      usual.push(Math.max(...samples.slice(from, from + SAMPLES_PER_SECOND).map(({ share }) => share)));
+    }
+  }
+  return { turns, usual };
+}
+
+const median = (values) => values.toSorted((first, second) => first - second)[Math.floor(values.length / 2)];
+
+function reportTurns(look, { turns, usual }) {
+  assert.ok(turns.length > 0 && usual.length > 0, `look ${look}: rounds of bots have turns (${turns.length}) and usual seconds (${usual.length})`);
+  const [turn, usualSecond] = [median(turns), median(usual)];
+  const ratio = turn / usualSecond;
+  const line =
+    `look ${look}: a turned chase changes ${(turn * 100).toFixed(1)}% of the picture within 0.2 s (median of ${turns.length} turns, ` +
+    `smallest ${(Math.min(...turns) * 100).toFixed(1)}%), ${ratio.toFixed(2)} times a usual second (${(usualSecond * 100).toFixed(1)}%, ` +
+    `median of ${usual.length}); floors ${FLOORS.turnShare * 100}% and ${FLOORS.turnRatio} times`;
+  const isWithin = turn >= FLOORS.turnShare && ratio >= FLOORS.turnRatio;
+  console.log(`${isWithin ? 'ok  ' : 'FAIL'} ${line}`);
+  return isWithin ? [] : [line];
+}
+
 // 打印一个 look 量到的数值，返回它的全部问题
 function report(look, { texts, players, marks, things, signs, overlaps, onInks }) {
   const problems = [];
@@ -500,7 +610,10 @@ const browser = await chromium.launch();
 try {
   await checkTiltedImages(browser);
   const problems = [];
-  for (const look of lookIds) problems.push(...report(look, await measureLook(browser, look)));
+  for (const look of lookIds) {
+    problems.push(...report(look, await measureLook(browser, look)));
+    problems.push(...reportTurns(look, await measureTurns(browser, look)));
+  }
   assert.equal(problems.length, 0, `${problems.length} measures of the looks lie outside their limits:\n${problems.join('\n')}`);
   const seconds = ((performance.now() - startedAt) / 1000).toFixed(1);
   console.log(`\nlook checks passed for ${lookIds.join(', ')} (${checkedLocales.join(', ')}) in ${seconds} seconds`);
