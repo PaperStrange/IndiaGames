@@ -58,8 +58,8 @@ function showLightTitle() {
 }
 
 // 在 build 的页面里运行。script 每创建一个 MediaStreamAudioSourceNode，这里同时创建一个没有变量引用的 twin。
-// 标题画面出现之后创建许多马上不再使用的 element，直到浏览器的 garbage collection 清除了所有的 twin，FinalizationRegistry 报告每一次清除。
-// 这要发生在录音的 AudioContext 开始运行之前，否则这个 build 没有检查到任何事，页面因此报告错误，script 停止
+// 从标题画面出现到录音的 AudioContext 开始运行，不断创建马上不再使用的 element，浏览器因此多次执行 garbage collection。
+// FinalizationRegistry 报告每一个 twin 的清除。录音开始时还有 twin 存在，这个 build 就没有检查到任何事，页面因此报告错误，script 停止
 function collectGarbageOnTitle() {
   const ELEMENTS_PER_STEP = 20_000;
   const STEP_MILLISECONDS = 5;
@@ -73,13 +73,10 @@ function collectGarbageOnTitle() {
     return createSource.call(this, stream);
   };
   const timer = setInterval(() => {
-    if (twinCount > 0 && collectedCount === twinCount) {
-      clearInterval(timer);
-      return;
-    }
     if (window.roundSound.context.state === 'running') {
       clearInterval(timer);
-      throw new Error('no garbage collection ran before the sound recording');
+      if (twinCount === 0 || collectedCount < twinCount) throw new Error('no garbage collection ran before the sound recording');
+      return;
     }
     if (!window.game?.scene.isActive('title')) return;
     for (let count = 0; count < ELEMENTS_PER_STEP; count += 1) document.createElement('div').append('text');
