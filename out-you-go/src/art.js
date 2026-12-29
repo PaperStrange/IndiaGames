@@ -105,6 +105,76 @@ export function addPlayerMark(scene, x, y, index) {
   return mark.setScale(SIZES.playerMark / mark.height);
 }
 
+// ---- 名牌的针脚与边框 ----
+
+const SEAM = { width: 3, inset: 5, dash: 10, gap: 8 };
+// 针脚的颜色只用在浅色的底板上，深色底板上的针脚用文字自己的颜色
+const LIGHT_PLATE = 'snow';
+
+// 一圈针脚是一张与底板同样大小的图，同样大小与颜色的图只画一次
+function seamTexture(scene, width, height, color) {
+  const key = `seam-${width}x${height}-${color}`;
+  createCanvasTexture(scene, key, width, height, (context) => {
+    context.strokeStyle = color;
+    context.lineWidth = SEAM.width;
+    context.setLineDash([SEAM.dash, SEAM.gap]);
+    context.strokeRect(SEAM.inset, SEAM.inset, width - 2 * SEAM.inset, height - 2 * SEAM.inset);
+  });
+  return key;
+}
+
+// 给这个 scene 里停着的文字缝上针脚，在文字全部创建之后调用。players 的每一项是 [文字, 玩家编号]，name 是游戏名称，
+// skip 里的文字会移动，只有底板。针脚跟随文字的内容、位置、透明度与是否显示
+export function addSeams(scene, { players = [], name, skip = [] } = {}) {
+  if (look.labels === undefined) return;
+  const playerOf = new Map(players);
+  const seams = scene.children.list
+    .filter((object) => object.type === 'Text' && !skip.includes(object))
+    .map((text) => ({ text, image: scene.add.image(0, 0, '__DEFAULT').setOrigin(0).setDepth(text.depth), drawn: '' }));
+  for (const { text, image } of seams) scene.children.moveAbove(image, text);
+  const follow = () => {
+    for (const seam of seams) {
+      const { text, image } = seam;
+      image.setVisible(text.visible && text.text !== '').setAlpha(text.alpha);
+      if (!image.visible) continue;
+      const bounds = text.getBounds();
+      const [width, height] = [Math.floor(bounds.width), Math.floor(bounds.height)];
+      const plate = text.style.backgroundColor;
+      image.setPosition(bounds.x, bounds.y);
+      const state = [width, height, plate].join();
+      if (state === seam.drawn) continue;
+      seam.drawn = state;
+      const ownInk = text === name ? look.labels.name : (look.labels.players[playerOf.get(text)] ?? look.labels.other);
+      image.setTexture(seamTexture(scene, width, height, plate === look.inks[LIGHT_PLATE] ? look.inks[ownInk] : text.style.color));
+    }
+  };
+  follow();
+  scene.events.on('postupdate', follow);
+  scene.events.once('shutdown', () => scene.events.off('postupdate', follow));
+}
+
+const BORDER_CLEARANCE = 6;
+const touches = (first, second) =>
+  first.x < second.x + second.width + BORDER_CLEARANCE &&
+  second.x < first.x + first.width + BORDER_CLEARANCE &&
+  first.y < second.y + second.height + BORDER_CLEARANCE &&
+  second.y < first.y + first.height + BORDER_CLEARANCE;
+
+// 画出四边的图案，在这个 scene 的文字与图标全部创建之后调用。reserved 是之后才会出现文字的长方形
+export function addBorder(scene, reserved) {
+  if (look.border === undefined) return;
+  const taken = [...reserved, ...scene.children.list.filter(({ type }) => type === 'Text' || type === 'Image').map((object) => object.getBounds())]
+    // 背景是一张铺满画面的图
+    .filter(({ width }) => width < scene.scale.width);
+  for (const { x, y, key } of look.border.places) {
+    const { width, height } = scene.textures.getFrame(key);
+    if (!taken.some((box) => touches({ x, y, width, height }, box))) scene.add.image(x, y, key).setOrigin(0);
+  }
+}
+
+export const HAS_BORDER = look.border !== undefined;
+export const HAS_ROOM_PICTURE = look.roomPicture !== undefined;
+
 // ---- 场地：地板、四面墙、墙上的开口与火 ----
 
 const WALL_THICKNESS = 16;

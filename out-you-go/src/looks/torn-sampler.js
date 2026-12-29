@@ -354,7 +354,15 @@ function addSampler(scene, key, wallPieces) {
   scene.add.image(0, 0, key).setOrigin(0);
 }
 
-const PAUSE_LABEL = { width: 900, height: 420 };
+// 标题与结算画面四边的图案，每 10 针一个。左右两列停在锯齿的里面
+const MOTIF_STEP = 10 * STITCH;
+const BORDER_PLACES = [
+  ...Array.from({ length: 20 }, (unused, index) => [6, 672].map((y) => ({ x: 42 + index * MOTIF_STEP, y }))).flat(),
+  ...Array.from({ length: 10 }, (unused, index) => [42, 42 + 19 * MOTIF_STEP].map((x) => ({ x, y: 66 + index * MOTIF_STEP }))).flat(),
+].map((place, index) => ({ ...place, key: `motif-${(index % MOTIFS.length) + 1}` }));
+
+// 暂停时的布，中心比画面的中心低 centreShift，四行文字都在它上面
+const PAUSE_LABEL = { width: 900, height: 420, centreShift: 64 };
 
 // 一张表格单独画成的 texture，大小与表格相同，四周不加布
 const tableTexture = (table) => ({ ...tableSize(table), draw: (context, inks) => bakeTable(context, table, inks, { hasMargin: false }) });
@@ -449,6 +457,12 @@ export const tornSampler = {
   // 墙绣在背景里，art.js 的 addRoom 不再画地板与墙
   wallThickness: WALL_STITCHES * STITCH,
 
+  // 停着的文字是缝上去的名牌：虚线针脚的颜色
+  labels: { name: 'red', players: ['green', 'blue'], other: 'dark' },
+  border: { places: BORDER_PLACES },
+  // 结算画面里缩小一半的屋子从这张背景上剪下
+  roomPicture: 'sampler-cloth',
+
   stitchSize: STITCH,
   facePlaces,
   holeRims,
@@ -461,6 +475,7 @@ export const tornSampler = {
     'rug-one': tableTexture(RUGS[0]),
     'rug-two': tableTexture(RUGS[1]),
     fire: tableTexture(FIRE_TABLE),
+    ...Object.fromEntries(MOTIFS.map((table, index) => [`motif-${index + 1}`, tableTexture(table)])),
   },
 
   grounds: {
@@ -475,7 +490,7 @@ export const tornSampler = {
     pause(scene, inks) {
       const { width, height } = scene.scale;
       const left = (width - PAUSE_LABEL.width) / 2;
-      const top = (height - PAUSE_LABEL.height) / 2;
+      const top = (height - PAUSE_LABEL.height) / 2 + PAUSE_LABEL.centreShift;
       const graphics = scene.add.graphics();
       graphics.fillStyle(inks.cloth).fillRect(left, top, PAUSE_LABEL.width, PAUSE_LABEL.height);
       graphics.lineStyle(EDGE_WIDTH, inks.dark);

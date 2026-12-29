@@ -9,6 +9,7 @@ import {
   addPlayerMark,
   addRoom,
   addRug,
+  addSeams,
   addText,
   holeRimOf,
   LONG_THREAD,
@@ -112,7 +113,7 @@ export class PlayScene extends Phaser.Scene {
     this.updateGround = addGround(this, 'play');
     // 音量的那一行与目标在场地上的图形之前创建，图形从它们的上面经过。目标在整局里都写在时钟的下面
     addVolumeKeys(this);
-    addText(this, width / 2, 70, t(MODE_GOAL_KEYS[data.mode]), SIZES.smallestText).setOrigin(0.5, 0).setAlign('center');
+    this.goalText = addText(this, width / 2, 70, t(MODE_GOAL_KEYS[data.mode]), SIZES.smallestText).setOrigin(0.5, 0).setAlign('center');
 
     addRoom(this);
     this.showRug = addRug(this);
@@ -143,6 +144,12 @@ export class PlayScene extends Phaser.Scene {
     this.lessons = addLessons(this, controlLabelKeys(this.inputs));
     this.createInput();
     this.showRound();
+    const playerTexts = this.playerHuds.flatMap(({ warmText, leadsText }, index) => [
+      [warmText, index],
+      [leadsText, index],
+      [this.lessons.texts[index], index],
+    ]);
+    addSeams(this, { players: playerTexts, skip: [...this.clocks, ...this.pausedClocks, this.finaleText] });
   }
 
   createHud(width) {
@@ -423,6 +430,8 @@ export class PlayScene extends Phaser.Scene {
   finish(reason) {
     this.state = { ...this.state, finished: true };
     this.showThreads();
-    happen(this, 'over', { data: { ...roundResult(this.state, reason, TUNING), inputs: this.inputs } });
+    // holes 是墙上留下的洞，结算画面用它画出缩小一半的屋子
+    const holes = this.holes.map(({ x, y, texture }) => ({ x, y, texture: texture.key }));
+    happen(this, 'over', { data: { ...roundResult(this.state, reason, TUNING), inputs: this.inputs, holes } });
   }
 }
