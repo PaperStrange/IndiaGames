@@ -13,8 +13,8 @@ Set 1 is finished: pull request #119 is on `main` as `0d98781` and was read back
 **Set 2 is finished: #124 and #128 are on `main` and read back.** Practice 6 ended on 29 December at hour 17:44, so `main` takes merges until the freeze for rehearsal 2, which begins on 31 December at 20:00 UTC. Each pull request has its own `/pr-review` and one message to the lead that asks for the merge. The lead merges. This session launches one agent at a time (the lead's word of 29 December, 17:51 UTC).
 
 **The work in hand: the findings of Practice 6**, the lead's order of 29 December, 17:51 UTC, due before the freeze. Branch `plan/practice-6-findings-2026-12-29`, checkout `.scratch/practice-6-findings`, cut from `44e25e6` of #129.
-- Done and pushed as `0e1e184`: the row "Practice 6" and the section "What Practice 6 measured" in the plan, the 22 findings with their owners, and the changes in five routines, three roles, `SWARM.md` and `CLAUDE.md`, with the three open remarks of #129.
-- Running since 18:10 UTC: one `independent-reviewer` on `0e1e184`. When it is gone with its machine, a new review starts on the head of the branch with the classifier (`--since 44e25e6`).
+- Done and pushed as `0e1e184`, with the repairs of a first review as `19cb3e7`: the row "Practice 6" and the section "What Practice 6 measured" in the plan, the 22 findings with their owners, and the changes in five routines, three roles, `SWARM.md` and `CLAUDE.md`, with the three open remarks of #129.
+- Running: a second `independent-reviewer` on `19cb3e7`, for the repairs. When it is gone with its machine, a new review starts on the head of the branch with the classifier (`--since 0e1e184`).
 - Then: repairs, the draft pull request with the text of `.scratch/practice-6/description.md` (written again from the commits when the machine is lost), its subscription, and one message to the lead with the number of the pull request, the ten findings that would cost the owner or the guests the most, the three small changes in `/jam-kickoff`, the proposals for the lead's findings, and F-20: whether the change of `scripts/capture-play.mjs` goes to `main` before the freeze.
 - F-20 was measured on 29 December: on the title screen of Out You Go! the sound recorder gave no start within 15 seconds in 16 of 20 trials with the script of `main`, and it started in 20 of 20 with `reports/capture-play-silent-title.diff` of the run's branch. On the starter's sample it started in all 40.
 
@@ -60,7 +60,7 @@ Rules of the lead for this session, in force since 28 December, 18:58 UTC: no ag
 | `main` | `3e72fd5` | Holds every pull request up to #129 except the open ones: #95, #97 and #105. #117 merged as `79aa0ff`, #118 as `9544599` on 27 December, both read back by the lead. |
 | `with-interest` | the commit that holds this file | The borrow rule, the tuning in force, the feel pass, and records that agree with `src/tuning.js`. |
 | `research/first-play-with-friends-2026-12-29` | `44e25e6` | The play log of 28 December, the owner's own round of 29 December, their cards and the plan's lines. Pull request #129, merged on 29 December as `3e72fd5`. |
-| `plan/practice-6-findings-2026-12-29` | `0e1e184` | The findings of Practice 6 in the plan and the routines, in review. No pull request yet. |
+| `plan/practice-6-findings-2026-12-29` | `19cb3e7` | The findings of Practice 6 in the plan and the routines, in review. No pull request yet. |
 | `checkpoint/practice-run-out-you-go-2026-12-29` | `09379cd` | Practice 6, first run: the game Out You Go! and the records of the lead. It stays out of `main`, as the two branches of the watcher (`0376a7b`) and the stand-in (`5d8adaa`) do. |
 | `plan/hours-of-the-run-2026-12-28` | `2e8a966` | Pull request #125, merged on 28 December as `3d6b060`. |
 | `plan/session-system-2026-12-28` | `b9e027d` | Set 2, sessions and plan. Pull request #128, merged on 28 December as `9473968`. |
