@@ -1,0 +1,14 @@
+rule {"round":60,"fill":0.7,"keep":1,"breath":0.35,"dashSmall":0.14,"dashFull":0.38,"stand":0.35,"standSmall":0.35,"hitStand":0.15,"walk":230,"holdWalk":130,"dashSpeed":640,"pushSpeed":450,"push":0.2,"throwSpeed":900,"throwTime":0.5,"snow":1.2,"dig":0.08,"shield":0.6,"double":2,"octant":1,"eye":25,"clash":2,"margin":1}
+aside from the red face, 0.3 s: v Act 89.9 to 8.4, draw 1.7; v never 100.0 to 0.0, draw 0.0; behind v this 2.5 to 95.5, draw 2.0
+  v itself 50.2 to 47.3, draw 2.5; N2 99.9; throws 15.3; warm for each 29.2; E2 188
+  others v this: quick 0.0 to 99.5, draw 0.5 | charge40 0.0 to 100.0, draw 0.0 | aheadEarly 20.0 to 80.0, draw 0.0 | patient 6.0 to 93.5, draw 0.5 | morePatient 0.0 to 100.0, draw 0.0 | designer 0.5 to 99.5, draw 0.0
+  by the clock, plan b, v this: 0.14 s 0.5; 0.35 s 1.0; 0.7 s 1.0; 1.2 s 1.0; 1.7 s 0.0; 2.2 s 11.0
+aside from the return, 0.3 s: v Act 28.7 to 70.1, draw 1.2; v never 100.0 to 0.0, draw 0.0; behind v this 49.0 to 47.0, draw 4.0
+  v itself 46.7 to 49.5, draw 3.8; N2 100.0; throws 15.2; warm for each 27.5; E2 173
+  others v this: quick 1.0 to 98.5, draw 0.5 | charge40 0.0 to 100.0, draw 0.0 | aheadEarly 94.0 to 5.0, draw 1.0 | patient 44.5 to 54.5, draw 1.0 | morePatient 0.0 to 100.0, draw 0.0 | designer 15.0 to 62.0, draw 23.0
+  by the clock, plan b, v this: 0.14 s 3.0; 0.35 s 5.0; 0.7 s 7.5; 1.2 s 6.0; 1.7 s 24.0; 2.2 s 41.5
+aside from the landing, 0.3 s: v Act 92.2 to 7.6, draw 0.2; v never 100.0 to 0.0, draw 0.0; behind v this 2.5 to 97.5, draw 0.0
+  v itself 49.2 to 49.0, draw 1.8; N2 100.0; throws 15.8; warm for each 28.8; E2 161
+  others v this: quick 0.0 to 99.5, draw 0.5 | charge40 0.0 to 100.0, draw 0.0 | aheadEarly 67.5 to 27.5, draw 5.0 | patient 7.0 to 93.0, draw 0.0 | morePatient 0.0 to 100.0, draw 0.0 | designer 1.0 to 98.0, draw 1.0
+  by the clock, plan b, v this: 0.14 s 0.5; 0.35 s 1.0; 0.7 s 1.0; 1.2 s 0.5; 1.7 s 3.0; 2.2 s 8.5
+red face v landing 34.2 to 64.5, draw 1.3

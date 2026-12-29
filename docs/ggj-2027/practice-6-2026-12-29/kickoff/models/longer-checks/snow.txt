@@ -1,0 +1,9 @@
+rule {"round":60,"fill":0.7,"keep":1,"breath":0.35,"dashSmall":0.14,"dashFull":0.38,"stand":0.35,"standSmall":0.35,"hitStand":0.15,"walk":230,"holdWalk":130,"dashSpeed":640,"pushSpeed":450,"push":0.2,"throwSpeed":900,"throwTime":0.5,"snow":1.2,"dig":0.12,"shield":0.6,"double":2,"octant":1,"eye":25,"clash":2,"margin":1}
+dig 0.1, snow 1.2: 7.5 a second v five 48.9 to 42.8, draw 8.3, lead 6.1; no digging v five 37.7 to 57.5, draw 4.8; E2 213
+dig 0.08, snow 1.2: 7.5 a second v five 49.0 to 44.3, draw 6.7, lead 4.7; no digging v five 39.3 to 54.4, draw 6.3; E2 189
+dig 0.06, snow 1.2: 7.5 a second v five 48.4 to 45.4, draw 6.2, lead 3.0; no digging v five 38.3 to 54.4, draw 7.3; E2 200
+dig 0.04, snow 1.2: 7.5 a second v five 49.0 to 45.9, draw 5.1, lead 3.1; no digging v five 42.1 to 51.3, draw 6.6; E2 252
+dig 0.1, snow 1.12: 7.5 a second v five 54.9 to 37.8, draw 7.3, lead 17.1; no digging v five 36.2 to 57.1, draw 6.7; E2 218
+dig 0.08, snow 1.05: 7.5 a second v five 53.8 to 38.7, draw 7.5, lead 15.1; no digging v five 37.7 to 56.0, draw 6.3; E2 211
+dig 0.06, snow 0.98: 7.5 a second v five 49.4 to 42.5, draw 8.1, lead 6.9; no digging v five 39.9 to 54.3, draw 5.8; E2 207
+dig 0.04, snow 0.9: 7.5 a second v five 48.0 to 44.9, draw 7.1, lead 3.1; no digging v five 44.5 to 47.9, draw 7.6; E2 200
