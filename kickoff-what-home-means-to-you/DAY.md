@@ -8,6 +8,12 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 
 | Row of the playbook | Planned hours | Start | End | Minutes |
 |---|---|---|---|---|
+| Opening: records, first push, launch | 0:00 | 00:00 UTC, 0:00 | 00:01 UTC, 0:01 | 1 |
+| Pitch step, row a: seeds and pitches | 0:00 to 0:16 | 00:01 UTC, 0:01 | 00:13 UTC, 0:13 | 12 |
+| Pitch step, row b: three checks | 0:16 to 0:28 | 00:13 UTC, 0:13 | 00:32 UTC, 0:32 | 19 |
+| Pitch step, row c: the repair, with the open cells | 0:28 to 0:34 | 00:32 UTC, 0:32 | 00:37 UTC, 0:37 | 5 |
+| Pitch step, row d: verdict, readers, pictures | 0:34 to 0:39 | 00:37 UTC, 0:37 | 00:38 UTC, 0:38 | 2 |
+| Message of the pick | by 0:45 | 00:38 UTC, 0:38 | open | |
 
 ## Summaries
 
@@ -22,6 +28,11 @@ First rest of the owner's side: open. Second rest of the owner's side: open.
 
 | Picture | Minutes from its launch to its file | `xmllint --noout` | The words list | In the message of the pick |
 |---|---|---|---|---|
+| `picture-1.svg`, Out You Go! | 1.1 (launch 00:37:24, file 00:38:31 UTC) | passed | holds none of the words | yes |
+| `picture-2.svg`, That's My Cat! | 1.0 (launch 00:37:23, file 00:38:20 UTC) | passed | holds none of the words | yes |
+| `picture-3.svg`, One More Box | 1.0 (launch 00:37:23, file 00:38:23 UTC) | passed | holds none of the words | yes |
+
+The lead read the three word lists. No agent looked at a picture.
 
 ## Copies
 
