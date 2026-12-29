@@ -1,4 +1,4 @@
-# Checkpoint — 29 December 2026, 18:30 UTC
+# Checkpoint — 29 December 2026, 22:15 UTC
 
 Written by the routine-queue session, a standing sub-session of the project's lead session. The session in charge was opened on 28 December 2026 from `main` and from this file; it follows the session of 20 December, which is archived. The owner speaks through the lead (`send_message` to `@parent`), and the 5-hour window is shared by all sessions of the owner.
 
@@ -12,12 +12,13 @@ Set 1 is finished: pull request #119 is on `main` as `0d98781` and was read back
 
 **Set 2 is finished: #124 and #128 are on `main` and read back.** Practice 6 ended on 29 December at hour 17:44, so `main` takes merges until the freeze for rehearsal 2, which begins on 31 December at 20:00 UTC. Each pull request has its own `/pr-review` and one message to the lead that asks for the merge. The lead merges. This session launches one agent at a time (the lead's word of 29 December, 17:51 UTC).
 
-**The findings of Practice 6 are finished**, the lead's order of 29 December, 17:51 UTC: pull request #130 is on `main` as `692c394` and was read back on 29 December at 18:26 UTC, 15 of 15 files. Branch `plan/practice-6-findings-2026-12-29`, checkout `.scratch/practice-6-findings`. No work is in hand until 31 December.
-- Done and pushed as `0e1e184`, with the repairs of a first review as `19cb3e7`: the row "Practice 6" and the section "What Practice 6 measured" in the plan, the 22 findings with their owners, and the changes in five routines, three roles, `SWARM.md` and `CLAUDE.md`, with the three open remarks of #129.
-- The lead's word of 29 December, 18:25 UTC: the repair of `scripts/capture-play.mjs` (F-20) goes to `main` before the freeze. The rehearsal desk brings it as one pull request by 30 December, 20:00 UTC, with 20 trials on each of the two games and the reason why they differ, or the word "open".
-- On 31 December the lead decides two things: the proposals for F-3, F-7, F-9, F-10, F-12, F-13 and F-18, and the second run of 5 to 7 January (the game, and whether `main` is frozen). Until then this session plans nothing for the second run and writes no brief.
-- For the next change of the plan: the row F-20 and the chart still say 12 January, and the two decisions of 31 December go into the table and the section "What Practice 6 measured".
-- F-20 was measured on 29 December: on the title screen of Out You Go! the sound recorder gave no start within 15 seconds in 16 of 20 trials in a probe with the sound part of the script, and it started in 20 of 20 with `reports/capture-play-silent-title.diff` of the run's branch. On the starter's sample it started in all 40. The probe stands in `routine-queue-tools/trials/recorder-start/` at `fd5c7b0` on `checkpoint/routine-queue-tools-2026-12-26`.
+**The findings of Practice 6 are finished**, the lead's order of 29 December, 17:51 UTC: pull request #130 is on `main` as `692c394` and was read back on 29 December at 18:26 UTC, 15 of 15 files. Branch `plan/practice-6-findings-2026-12-29`, checkout `.scratch/practice-6-findings`.
+
+**The work in hand: one pull request before the freeze of 31 December, 20:00 UTC**, the lead's orders of 29 December, 22:07 and 22:10 UTC. Branch `plan/people-in-place-of-second-run-2026-12-30`, checkout `.scratch/before-freeze`, cut from `df0b1a0` (merge of #131).
+- Done and pushed as `d1d90c6`, without a review so far: 5 to 7 January go to turns with people, which the owner arranges; a summary in a night and a second rest get their figures at rehearsal 3; the seven proposals as the lead accepted them; row F-20 with the repair of #131; the sound of `round.mp4` of package 0.2.0 as not checked; the rule "A watching session watches the lead at night" in `SWARM.md`; the sentence on the values directly after a summary (F-7); the bullet "Jam, the plan" in `CLAUDE.md`.
+- Open: the starter commit for rehearsal 2. The starter workshop repairs `triggerNoise` in `templates/game-starter/src/sounds.js` ("Start time must be strictly greater than previous start time") by 30 December, 20:00 UTC, and the lead sends the merge commit. It then takes the place of `79aa0ff` in `docs/ggj-2027/REHEARSAL-2.md` (lines 9, 113, 116 and 130), in row Q2 of the plan and in the bullet of `CLAUDE.md`. Standby file 3 is made from it and opened once with the commands of `REHEARSAL-2.md`, "The standby rule", ahead of the change. "The pair of 2 January" in the plan and the play notes keep `79aa0ff`, the build that the friends played.
+- Open: the number of the pull request with which the rehearsal desk (`session_01AqxdFi5jb3pwuqHxDQ4wiN`) adds two lines to the table "Measured" in `REHEARSAL-3.md`. The description of this pull request names it.
+- Then: all checks, one `/pr-review`, the draft pull request, one message to the lead. The message asks one thing: a takeover opened by the watching session gets a figure only when the lead of rehearsal 3 is ended on purpose in that night; does the lead want that?
 
 1. **Pull request "sessions and plan"**, branch `plan/session-system-2026-12-28`, checkout `.scratch/session-system`.
    - Finished: pull request #128 is on `main` as `9473968` and was read back on 28 December at 20:58 UTC, 15 of 15 files. The scope files and the verdicts of its reviews lie in `.scratch/pr-session-system/`.
@@ -58,9 +59,10 @@ Rules of the lead for this session, in force since 28 December, 18:58 UTC: no ag
 
 | Branch | Remote commit | State |
 |---|---|---|
-| `main` | `692c394` | Holds every pull request up to #130 except the open ones: #95, #97 and #105. #117 merged as `79aa0ff`, #118 as `9544599` on 27 December, both read back by the lead. |
+| `main` | `df0b1a0` | Holds every pull request up to #131 except the open ones: #95, #97 and #105. #117 merged as `79aa0ff`, #118 as `9544599` on 27 December, both read back by the lead. |
 | `with-interest` | the commit that holds this file | The borrow rule, the tuning in force, the feel pass, and records that agree with `src/tuning.js`. |
 | `research/first-play-with-friends-2026-12-29` | `44e25e6` | The play log of 28 December, the owner's own round of 29 December, their cards and the plan's lines. Pull request #129, merged on 29 December as `3e72fd5`. |
+| `plan/people-in-place-of-second-run-2026-12-30` | `d1d90c6` | The work in hand. No pull request yet. |
 | `plan/practice-6-findings-2026-12-29` | `19cb3e7` | The findings of Practice 6 in the plan and the routines. Pull request #130, merged on 29 December as `692c394`. |
 | `checkpoint/practice-run-out-you-go-2026-12-29` | `09379cd` | Practice 6, first run: the game Out You Go! and the records of the lead. It stays out of `main`, as the two branches of the watcher (`0376a7b`) and the stand-in (`5d8adaa`) do. |
 | `plan/hours-of-the-run-2026-12-28` | `2e8a966` | Pull request #125, merged on 28 December as `3d6b060`. |
