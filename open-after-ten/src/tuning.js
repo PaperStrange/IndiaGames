@@ -44,7 +44,7 @@ export const TUNING = {
   // 两个故事留下的东西
   gifts: {
     vine: { pieces: 9 },
-    'cutting-hand': { pieces: 12 },
+    'cutting-hand': { pieces: 15 },
     'street-lamp': { morePerches: 2 },
     'dark-street': { wildPay: -1, sealedPay: 2 },
   },
@@ -53,7 +53,7 @@ export const TUNING = {
   visits: { seconds: [15, 35], latestSecond: 42, lightSeconds: 20, replySeconds: 2.5, endSeconds: 4, regularSecond: 20 },
 
   startCoins: 10,
-  rents: [35, 60, 75, 90, 110, 125, 140],
+  rents: [40, 65, 80, 100, 120, 135, 150],
   // 上一个星期结束的时候有这么多钱，下一个星期的房租乘以 factor
   higherRent: { fromCoins: 250, factor: 1.5 },
 
@@ -65,5 +65,5 @@ export const TUNING = {
 export const SECOND_VERSION = [
   { id: 'cleanSeconds', when: 'three presses in a row miss the glow', change: (tuning) => (tuning.knife.cleanSeconds = 0.2) },
   { id: 'arriveSeconds', when: 'nobody turns away from the moths', change: (tuning) => (tuning.moths.arriveSeconds = [3, 5]) },
-  { id: 'rents', when: 'the rent is paid every night without a worry', change: (tuning) => (tuning.rents = [40, 65, 80, 100, 120, 135, 150]) },
+  { id: 'rents', when: 'the rent is paid every night without a worry', change: (tuning) => (tuning.rents = [45, 70, 90, 110, 130, 150, 165]) },
 ];
