@@ -33,7 +33,7 @@ The design record of this game, id `out-you-go`. The rule in numbers stands in p
 5. The thrown one is in the snow for 1.2 seconds, and each press takes 0.08 seconds off. After standing up nothing hits this player for 0.6 seconds.
 6. A lead of at least 1.0 wins. A smaller lead is a draw. The comparison uses the tenths that the screen shows, so 28.8 against 27.8 is a win.
 
-**Three answers to a red face**, which every round asks for: hold longer, wait until the rival's breath is gone (a stand of 0.35 seconds), or step aside and hit back.
+**Three answers to a red face**: hold longer, wait until the rival's breath is gone (a stand of 0.35 seconds), or step aside and hit back. The step aside gains most at the moment of getting up from the snow in front of a rival who already holds, and against a rival who lets go early ("Stepping aside, in the build").
 
 ### What a player is told, and when
 
@@ -42,8 +42,8 @@ A lesson is a line at the player's own side. The first lesson in this table whos
 | Order | Lesson | Moment | Done when |
 |---|---|---|---|
 | 1 | `dig`: "Space fast: dig yourself out!" | In the snow | Three digs |
-| 2 | `aside`: "Thrown again? Step ASIDE of the dash, then hit back!" | Two full clashes lost since the own last throw, and on foot | The own next throw. It comes back with the next two losses |
-| 3 | `longer`: "Both red? The longer hold throws!" | One full clash lost since the own last throw, and on foot | The own next throw. It comes back with the next loss |
+| 2 | `aside`: "Thrown again? Step ASIDE of the dash, then hit back!" | Two full clashes lost since the own last throw. It already shows in the snow once `dig` is done, so that it is read before the player gets up | The own next throw. It comes back with the next two losses |
+| 3 | `longer`: "Both red? The longer hold throws!" | One full clash lost since the own last throw; in the snow as `aside` | The own next throw. It comes back with the next loss |
 | 4 | `hold`: "Hold Space until your face is RED. Let go TOWARDS the other!" | From the first second | The first own throw |
 | 5 | `warm`: "Arrows: go inside. Your warmth grows while you are ALONE!" | After `hold` | 3.0 of warmth |
 
@@ -256,7 +256,7 @@ Whether white with a blue edge reads as snow and cold, whether Blue and the dark
 
 ## For the engineer, wave 1
 
-"M" is Must for wave 1. The owner of a text file changes its words; the engineer changes the rest. Every row ends with `npm run check:quick`. The measuring script and the trial of rules 3 and 4 as a patch lie in `.scratch/clash-out/` of the main checkout; the patch holds a switch between rules, and the build gets rule 3 alone.
+"M" is Must for wave 1. The owner of a text file changes its words; the engineer changes the rest. Every row ends with `npm run check:quick`. The build holds rule 3 alone, and `tests/measure-rounds.mjs` measures it.
 
 | | Change | File and place | Exit test |
 |---|---|---|---|
@@ -269,7 +269,7 @@ Whether white with a blue edge reads as snow and cold, whether Blue and the dark
 | 7 M | Steam by length of the hold | `heatOf` in `src/person.js`; steps of 0.25 s from 0.7 s on. In step 3 of the look build `face-redder` gets one, two and three puffs | Holds of 0.8, 1.0, 1.25 and 1.5 s read four different pictures |
 | 8 M | A walk against a wall | A new event `blocked` after 0.5 s of steering in which the figure moved less than 2 px at a wall away from every opening, again after 3 s; `player.blockedSeconds: 0.5` in `src/tuning.js`; openings blink twice, or stand out for 1 s with reduced motion | From the start, down to y 378 and then straight on: "Use a gap!" within 0.6 s of the stop |
 | 9 M | Texts of the table below | `src/locales.js`, `src/scenes/title-scene.js` (`goalShort` outside the `__SESSION_BUILD__` condition), `src/scenes/over-scene.js` | `npm run check:layout`; the session build shows `goalShort` on the opening screen; no listed theme word anywhere |
-| 10 M | "Act" holds 1.4 s and lets go earlier only when it seems to hold longer than the rival; "Aside" builds on it | `src/bots.js` | `node tests/measure-rounds.mjs`: N2 at 92% or more and E2 at 120 or more for both bots. "Numbers of the build" is filled again |
+| 10 M | "Act" lets go as soon as its dash would hit, in two cases. From 0.7 s of hold on: when the rival holds nothing, or seems to hold shorter than "Act". From 1.4 s on: in every case. A rival without a run-up counts as the shorter hold, because a player who sees an unprepared rival has no reason to wait. "Aside" builds on it, and also steps aside when it gets up from the snow in front of a rival who already holds | `src/bots.js` | `node tests/measure-rounds.mjs`: N2 at 92% or more and E2 at 120 or more for both bots. "Numbers of the build" is filled again |
 
 | Key | English | Japanese, draft | Simplified Chinese, draft |
 |---|---|---|---|
@@ -343,7 +343,8 @@ None of three agent readers named the theme from the rule alone; they said warmt
 | Four fingers on one touch screen, two of them holding | Needs a test on a device |
 | The theme in the rule | 0 of 3 readers. The three proposals above |
 | The loser of a clash names the reason | Needs people: after the first lost clash, what does the player say? The right answer is "held shorter" |
-| A player who is late with every hold and never steps aside | Wins 3.8% of rounds in the model. Whether the lesson `aside` changes what people do is open |
+| A player who is late with every hold and never steps aside | Wins 32.7% of rounds against "Act" when 0.15 s late and 2.9% when 0.3 s late, by the bots of the build. Whether the lesson `aside` changes what people do is open |
+| When people let go of a full run-up | Decides how much the step aside is worth. On the film: does a player with a red face let go at once at a rival who holds nothing, or wait? |
 | A throw without letting go, when a dash runs into the longer hold | Whether people take it as fair and funny is open |
 | Call D under rule 3 | Its window and gain are not measured |
 | For the owner's hands | When both hold, do you wait one moment longer because it is a dare, or do you step aside? |
@@ -378,6 +379,8 @@ Row 1 is the reason that a good player meets most often, so its sign comes befor
 
 Agent model, 60 steps a second, the seats exchanged on every second round. Nobody has played. Folder: `docs/ggj-2027/practice-6-2026-12-29/kickoff/models/longer-checks/`, with `dig=0.08`.
 
+"Digging speed, and the number taken" and "Stepping aside, a plan stronger than "Act"" come from the model of the kickoff with its own players. In it "Act" holds for at least 1.2 seconds, and a player who still holds can be thrown by a shorter hold. The values of the game as built stand under "Numbers of the build".
+
 ### Digging speed, and the number taken
 
 **Each press in the snow takes 0.08 seconds off; the snow without a press stays at 1.2 seconds.**
@@ -401,7 +404,7 @@ The gate with 0.08 seconds, 1000 rounds for each cell, and 200 for the preparati
 
 ### Stepping aside, a plan stronger than "Act"
 
-A player who steps sideways 0.3 seconds after the rival's face turns red, lets the dash go past and then takes the own run-up wins 89.9 to 8.4 against "Act". The gate holds with this plan in the place of "Act":
+A player who steps sideways 0.3 seconds after the rival's face turns red, lets the dash go past and then takes the own run-up wins more rounds than "Act", in the model of the kickoff and in the build (69.9 to 27.9). The gate of the kickoff holds with this plan in the place of "Act", measured with the model of the kickoff:
 
 | | Aside from the red face, both players | Limit |
 |---|---|---|
@@ -416,17 +419,12 @@ So a red face asks a real question: step aside, or hold longer. The second bot o
 
 ### Who wins when both are red
 
-Measured on 29 December 2026 with `src/rules.js` and the bots of the build, 1000 rounds for each pair, 200 for the conditions. Automated engineering evidence; nobody has played. The first column plays with the bots of the build at hour 2:29; the other two with the hold that won most rounds among four to five holds, 40 rounds a pair. **Longest hold at the touch** is the rule of the game (rule 3), measured together with the walls of rule 4 and the tenths of rule 6. With the bots of the build this rule also keeps every limit for "Act": N2 100%, E2 211, conditions 100 / 0, 27.0 / 93.8%, 17.5 / 46.9 and at most 33.5.
+**Longest hold at the touch** is the rule of the game (rule 3). The table compares it with two other rules, in a trial of 29 December 2026 at hour 2:44. **It was measured with the bots of that trial**: each rule has an "Act" of its own, whose hold stands in the first row, and an "Aside" that builds on it. The table shows what separates the rules. N2, E2, throws, warmth and "Aside" against "Act" of the present game stand under "Numbers of the build", measured with the bots of the build; the conditions have not been measured with those. 200 rounds for the conditions, 1000 for each pair. Automated engineering evidence; nobody has played.
 
-| | Longer hold, only when both dash | **Longest hold at the touch** | First to let go |
+| Bots of the trial | Longer hold, only when both dash | **Longest hold at the touch** | First to let go |
 |---|---|---|---|
-| Hold of "Act" | 1.2 s | 1.4 s, and lets go earlier only when it seems to hold longer | 0.71 s |
-| "Act" against itself: N2 / E2 | 100% / 192 | **100% / 230** | 100% / 67, limit 100 missed |
-| Throws a round / warmth for each | 19.1 / 29.7 | **18.7 / 25.8** | 18.8 / 32.8 |
-| "Aside" against itself: N2 / E2 | 100% / 210 | **99.8% / 200** | 99.8% / 177 |
-| Throws a round / warmth for each | 15.1 / 28.7 | **14.3 / 27.7** | 17.2 / 30.8 |
+| Hold of the trial's "Act" | 1.2 s | 1.4 s, and lets go earlier only when it seems to hold longer | 0.71 s |
 | "Aside" against itself: condition 2 / 3 / 4 | 96.6% / 8.0 of 48.3 / 24.5 | **98.0% / 9.0 of 49.0 / 9.5** | 98.3% / 11.5 of 49.1 / 7.0 |
-| "Aside" against "Act" | 81.7 / 15.9 | **81.2 / 17.0** | 62.6 / 35.8 |
 | Condition 1, "Act" against "Wait" | 100 / 0 | **100 / 0** | 99.5 / 0.5 |
 | Condition 2, winners of waiting / acting | 27.0 / 94.1% | **27.0 / 96.1%** | 27.0 / 99.5% |
 | Condition 3, "Stay behind" against the limit | 17.0 / 47.0 | **22.5 / 48.0** | 15.5 / 49.8 |
@@ -435,7 +433,9 @@ Measured on 29 December 2026 with `src/rules.js` and the bots of the build, 1000
 | Rounds in which one player makes every throw | 0.2% | **0.3%** | 33.7% |
 | Two red faces wait for each other: mean / longest | 0.28 / 1.02 s | **0.51 / 1.02 s** | 0.29 / 1.02 s |
 
-The share of clashes that the longer hold wins, for two people who face each other 60 to 230 pixels apart with holds that differ by 0.05 to 0.4 s, 4000 clashes. The hold is taken at the release:
+"First to let go" also misses the limit of E2: 67 of 1000 rounds of the trial's "Act" against itself, where 120 are asked.
+
+The share of clashes that the longer hold wins, for two figures that face each other 60 to 230 pixels apart with holds that differ by 0.05 to 0.4 s, 4000 clashes of the same trial. The hold is taken at the release:
 
 | Time between the two releases | 0 | 50 | 100 | 150 | 200 | 250 ms |
 |---|---|---|---|---|---|---|
@@ -447,17 +447,15 @@ In the clashes that remain, the other player went on holding after the first rel
 
 ### The player who finds no answer
 
-One player starts every hold later, against an "Act" in time, 1000 rounds, with rule 3:
+This player starts every hold later than the rival, an "Act" in time. The values are those of the two tables under "Stepping aside, in the build", with the bots of the build.
 
-| | "Act" 0.15 s late | "Aside" 0.15 s late | "Act" 0.3 s late | "Aside" 0.3 s late |
-|---|---|---|---|---|
-| Rounds won / lost | 3.8 / 95.1 | **77.5 / 19.3** | 1.2 / 98.6 | **66.0 / 31.6** |
-| Throws, own / against | 5.0 / 13.1 | 9.7 / 4.6 | 2.8 / 14.2 | 8.4 / 6.5 |
-| Rounds in which the weaker side makes at most a fifth of the throws | 28.5% | 29.8% | 67.2% | 12.1% |
+- **0.15 s late:** wins 32.7% of rounds with the plan of the rival, and 67.6% with the step aside.
+- **0.3 s late:** wins 2.9% with the plan of the rival, and 50.4% with the step aside.
+- **Where the help ends:** it depends on when the rival lets go. The player who is 0.3 s late gains by the step aside against all four kinds of "Act" in the second table. The one who is 0.15 s late gains against the "Act" of the build and against one who never lets go early. Against an "Act" who lets go early only at a rival who holds, both plans of this player win about equally often (60.0 and 56.3%, inside the margin), and against one who does so only when both are red, the longer hold wins more (59.3 and 46.0%).
 
-With "longer hold, only when both dash" the first cell reads 10.4 / 87.5, so rule 3 is a little stricter with a player who is always late. The step aside turns the round for the same late hand, which is why the lesson `aside` comes after two lost clashes.
+**The lesson `aside` comes after two lost clashes.** The first loss brings `longer`, so a player tries the longer hold before the step aside. Every own throw sets the counter back to zero, so the lesson reaches only a player whose holds have lost twice without a throw in between. I expect the late player among them; whether people who read it are helped is open. The lesson stands on the screen when this player gets up, which is the moment where the step gains most: without the step at getting up "Aside" against "Act" is even (49.0 to 47.7%).
 
-The rule gives the thrown player no head start. A run-up that began 0.1 to 0.3 s ahead after the snow left the late player at 1.0 to 4.0% of rounds won, against 2.0% without it, and took the lead from the step aside (from 80.0 / 18.5 to 46.0 / 50.0 at 0.2 s; 200 rounds each). A protection of 0.9 or 1.2 s in place of 0.6 changed nothing (2.0 and 2.5%).
+The rule gives the thrown player no head start and keeps the protection at 0.6 s. This rests on the trial of hour 2:44 with the bots of that trial, 200 rounds each, and has not been measured with the bots of the build. A run-up that began 0.1 to 0.3 s ahead after the snow did not help the late "Act" of the trial beyond 2 points of rounds won, and at 0.2 s the step aside lost its lead. A protection of 0.9 or 1.2 s changed the result of the late player by at most half a point.
 
 ### The window of a call (G-21)
 
@@ -574,14 +572,14 @@ One player against an "Act" in time, 1000 rounds each, the seats exchanged on ev
 
 "Aside" also steps to the side when it gets up from the snow in front of a rival who already holds. Without this step it reads 49.0 to 47.7% against "Act".
 
-The lead depends on how "Act" uses "lets go earlier only when it seems to hold longer". The bot of the build counts a rival without a run-up as the shorter hold. 400 rounds each, margin about 5 points for each share:
+The lead depends on how "Act" uses "lets go earlier only when it seems to hold longer". The bot of the build counts a rival without a run-up as the shorter hold. Its row repeats the 1000 rounds of the table above; the other rows have 400 rounds each, with a margin of about 5 points for each share. All cells read won / lost against the "Act" of the row:
 
-| "Act" lets go before 1.4 s | "Aside" against "Act" | "Act" 0.3 s late | "Aside" 0.3 s late |
-|---|---|---|---|
-| Against any rival who seems to hold shorter or holds nothing, the build | 70.5 / 27.0% | 3.8 / 95.3% | 51.3 / 46.5% |
-| Only against a rival who holds | 46.0 / 50.5% | 17.8 / 79.5% | 50.8 / 47.8% |
-| Only when the rival's face is red too | 49.5 / 47.8% | 14.3 / 83.5% | 42.0 / 56.3% |
-| Never | 87.8 / 10.5% | 3.5 / 96.0% | 79.5 / 17.0% |
+| "Act" lets go before 1.4 s | "Aside" | "Act" 0.15 s late | "Aside" 0.15 s late | "Act" 0.3 s late | "Aside" 0.3 s late |
+|---|---|---|---|---|---|
+| Against any rival who seems to hold shorter or holds nothing, the build | 69.9 / 27.9% | 32.7 / 64.7% | 67.6 / 29.1% | 2.9 / 96.5% | 50.4 / 46.7% |
+| Only against a rival who holds | 46.0 / 50.5% | 60.0 / 38.3% | 56.3 / 41.3% | 17.8 / 79.5% | 50.8 / 47.8% |
+| Only when the rival's face is red too | 49.5 / 47.8% | 59.3 / 37.3% | 46.0 / 51.5% | 14.3 / 83.5% | 42.0 / 56.3% |
+| Never | 87.8 / 10.5% | 14.3 / 83.3% | 87.8 / 11.0% | 3.5 / 96.0% | 79.5 / 17.0% |
 
 ### What a dash gave, in the build
 
