@@ -2,6 +2,8 @@
 // 名称的含义写在 tests/README-NAMES.md。
 import { playRound } from '../model/play.js';
 import { DUO_KEYS } from '../src/keys.js';
+import { createRoundState, NO_INPUT, step } from '../src/rules.js';
+import { STEPS_PER_SECOND } from '../src/steps.js';
 import { TUNING } from '../src/tuning.js';
 
 // 每个 mode 里每个玩家的按键（KeyboardEvent.code），按玩家编号排列。act 是举起键
@@ -14,9 +16,11 @@ export const LONGEST_ROUND_SECONDS = TUNING.intro.seconds + TUNING.roundSeconds 
 export const END_REASONS = ['beatStreet', 'streetWins'];
 
 // 两个 bot 在 Node 里用 src/rules.js 玩完一局，返回这一局的按键与最后的状态。
-// changes 的每一项是 { fromStep, codes }：从第 fromStep 步起按住的键正好是 codes（Set）
+// changes 的每一项是 { fromStep, codes }：从第 fromStep 步起按住的键正好是 codes（Set）。
+// events 是全部的 event，每一项还有 step：它在前进这么多步之后出现在画面上
 export function scriptRound({ roundName = 'plainStreet', seed, secondVersion = [], plan = 'under', people = 'practised' }) {
   const changes = [];
+  const allEvents = [];
   let stepCount = 0;
   let heldCodes = new Set();
   const { round, report } = playRound({
@@ -31,9 +35,10 @@ export function scriptRound({ roundName = 'plainStreet', seed, secondVersion = [
       if (stepCount === 0 || codes.symmetricDifference(heldCodes).size > 0) changes.push({ fromStep: stepCount, codes });
       heldCodes = codes;
       stepCount += 1;
+      allEvents.push(...events.map((event) => ({ ...event, step: stepCount })));
     },
   });
-  return { changes, stepCount, round, report };
+  return { changes, stepCount, round, report, events: allEvents };
 }
 
 function codesFor(keys, x, y, lift) {
@@ -42,6 +47,70 @@ function codesFor(keys, x, y, lift) {
   if (y !== 0) codes.push(y > 0 ? keys.down : keys.up);
   if (lift) codes.push(keys.act);
   return codes;
+}
+
+// 停在画面上的图标的 texture。前两个是教学旁边的玩家标记
+export const SIGN_TEXTURES = ['player-one-stand', 'player-two-stand', 'sound-on', 'sound-off', 'outline', 'outline-full', 'wait-dot', 'wait-dot-lit', 'signal-smash', 'signal-delivered'];
+
+// 每条街最好的走法，bot 用它玩这条街
+export const STREET_PLANS = { plainStreet: 'under', rushHour: 'under', truckStreet: 'choose' };
+
+// 从 seed 起第一个让 bot 得到 won 这个结果的 seed，以及它的 script
+export function findScript({ seed, won, roundName = 'plainStreet', secondVersion = [] }) {
+  const plan = won ? STREET_PLANS[roundName] : 'standStill';
+  for (let candidate = seed; candidate < seed + 200; candidate += 1) {
+    const script = scriptRound({ roundName, seed: candidate, secondVersion, plan });
+    if (script.round.won === won) return { seed: candidate, script };
+  }
+  throw new Error(`no seed from ${seed} on gives a ${roundName} with won ${won}`);
+}
+
+// 一局依次发生的事，每一项用两个人的按键引出它：decide(round) 返回两个人的操作，玻璃完整的时候才使用；
+// 出现 type 与 details 相同的 event 时完成。front 是走在前面的人
+const NO_HANDS = [NO_INPUT, NO_INPUT];
+const bothMove = (x) => [{ ...NO_INPUT, x }, { ...NO_INPUT, x }];
+const frontOf = ({ workers, direction }) => (direction > 0 ? workers[1] : workers[0]);
+// 两个人一起向前走，直到走在前面的人到 readGoal(round) 这个 x，然后站住
+const walkTo = (readGoal) => (round) => ((readGoal(round) - frontOf(round).x) * round.direction > 20 ? bothMove(round.direction) : NO_HANDS);
+const firstIsland = ({ lanes }) => (lanes[0].right + lanes[1].left) / 2;
+const oneLifts = (player) => () => NO_HANDS.map((input, index) => ({ ...input, lift: index === player }));
+
+export const HAPPENINGS = {
+  // 两个人都站在车道外面，玻璃低低地横在第一条车道上
+  low: { type: 'smash', details: { cause: 'low' }, decide: walkTo(firstIsland) },
+  tall: { type: 'smash', details: { cause: 'tall' }, decide: walkTo(firstIsland) },
+  // 走在前面的人站在车道中间
+  worker: { type: 'smash', details: { cause: 'worker' }, decide: walkTo(({ lanes }) => lanes[0].center) },
+  slideFirst: { type: 'smash', details: { cause: 'slide', player: 0 }, decide: oneLifts(1) },
+  slideSecond: { type: 'smash', details: { cause: 'slide', player: 1 }, decide: oneLifts(0) },
+  tired: { type: 'tired', details: { player: 1 }, decide: () => NO_HANDS.map((input) => ({ ...input, lift: true })) },
+};
+
+// 在 Node 里让 names 里的事（HAPPENINGS 的 key）依次发生，返回值与 scriptRound 相同，这一局在最后一件事之后还没有结束
+export function scriptHappenings({ roundName = 'plainStreet', seed, names }) {
+  const changes = [];
+  const events = [];
+  let round = createRoundState(roundName, seed);
+  let stepCount = 0;
+  let heldCodes = null;
+  for (const name of names) {
+    const { type, details, decide } = HAPPENINGS[name];
+    const isWanted = (event) => event.type === type && Object.entries(details).every(([key, value]) => event[key] === value);
+    let hasHappened = false;
+    while (!hasHappened) {
+      if (round.finished) throw new Error(`"${name}" did not happen in a ${roundName} with seed ${seed}`);
+      const inputs = round.phase === 'carry' ? decide(round) : NO_HANDS;
+      const codes = new Set(inputs.flatMap(({ x, y, lift }, index) => codesFor(PLAYER_KEYS.duo[index], x, y, lift)));
+      if (heldCodes === null || codes.symmetricDifference(heldCodes).size > 0) changes.push({ fromStep: stepCount, codes });
+      heldCodes = codes;
+      const result = step(round, inputs, 1 / STEPS_PER_SECOND);
+      round = result.round;
+      stepCount += 1;
+      events.push(...result.events.map((event) => ({ ...event, step: stepCount })));
+      hasHappened = result.events.some(isWanted);
+    }
+  }
+  return { changes, stepCount, round, events };
 }
 
 // describeRound() 在页面里执行，返回正在进行的一局：
@@ -64,7 +133,29 @@ function describePractice() {
   return window.game.scene.getScene('title').practice;
 }
 
-const PAGE_FUNCTIONS = [describeRound, describePractice];
+// 正在进行的一局画着的对象，全部是 Phaser 的对象，只在页面里使用：
+//   players   两个人的图形，按玩家编号排列
+//   marks     此刻显示在人头顶的警告标记，每一项是 { object, player }
+//   pane, arms  画着玻璃与两个人的力气的 Graphics
+//   things    场地上其余的图形：车、箭头、裂纹、信号牌、商店与货车
+//   passing   显示片刻的文字与爆发图形，它们在街的上面、HUD 的下面
+function listStreet() {
+  const play = window.game.scene.getScene('play');
+  const { figures, marks, paneGraphics, armsGraphics, signalImage } = play.street;
+  const shown = play.children.list.filter(({ visible }) => visible);
+  const passing = shown.filter(({ type, depth }) => (type === 'Text' || type === 'Image') && depth > signalImage.depth && depth < play.timeText.depth);
+  const thingTextures = ['vehicle-', 'arrow', 'crack', 'signal-', 'shop', 'van', 'truck-sign'];
+  return {
+    players: figures,
+    marks: marks.map((object, player) => ({ object, player })).filter(({ object }) => object.visible),
+    pane: paneGraphics,
+    arms: armsGraphics,
+    things: shown.filter(({ type, texture }) => type === 'Image' && thingTextures.some((name) => texture.key.startsWith(name))),
+    passing,
+  };
+}
+
+const PAGE_FUNCTIONS = [describeRound, describePractice, listStreet];
 
 // 在 page.goto 之前调用
 export const installGameReader = (page) => page.addInitScript(PAGE_FUNCTIONS.map((pageFunction) => `window.${pageFunction.name} = ${pageFunction};`).join('\n'));
