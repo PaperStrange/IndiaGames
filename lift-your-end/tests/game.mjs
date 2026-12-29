@@ -31,7 +31,7 @@ export function scriptRound({ roundName = 'plainStreet', seed, secondVersion = [
     roundNumber: 0,
     secondVersion,
     watch(before, after, events, inputs) {
-      const codes = new Set(inputs.flatMap(({ x, y, lift }, index) => codesFor(PLAYER_KEYS.duo[index], x, y, lift)));
+      const codes = codesForInputs(inputs);
       if (stepCount === 0 || codes.symmetricDifference(heldCodes).size > 0) changes.push({ fromStep: stepCount, codes });
       heldCodes = codes;
       stepCount += 1;
@@ -40,6 +40,9 @@ export function scriptRound({ roundName = 'plainStreet', seed, secondVersion = [
   });
   return { changes, stepCount, round, report, events: allEvents };
 }
+
+// 两个人的操作（rules.js 的 step 的 inputs）需要按住的键
+export const codesForInputs = (inputs) => new Set(inputs.flatMap(({ x, y, lift }, index) => codesFor(PLAYER_KEYS.duo[index], x, y, lift)));
 
 function codesFor(keys, x, y, lift) {
   const codes = [];
@@ -103,7 +106,7 @@ export function scriptHappenings({ roundName = 'plainStreet', seed, names }) {
     while (!hasHappened) {
       if (round.finished) throw new Error(`"${name}" did not happen in a ${roundName} with seed ${seed}`);
       const inputs = round.phase === 'carry' ? decide(round) : NO_HANDS;
-      const codes = new Set(inputs.flatMap(({ x, y, lift }, index) => codesFor(PLAYER_KEYS.duo[index], x, y, lift)));
+      const codes = codesForInputs(inputs);
       if (heldCodes === null || codes.symmetricDifference(heldCodes).size > 0) changes.push({ fromStep: stepCount, codes });
       heldCodes = codes;
       const result = step(round, inputs, 1 / STEPS_PER_SECOND);
