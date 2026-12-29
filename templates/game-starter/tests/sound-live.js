@@ -1,0 +1,60 @@
+// 在运行着的 AudioContext 里触发游戏的声音，由 sound-browser.mjs 通过 Vite 的开发服务器加载。
+// 声音设备的时钟在 JavaScript 运行的时候也往前走：游戏读出时间之后，时钟可能在声音开始之前走过它。
+// 这里真的等到时钟走过，再触发声音；Tone.js 不接受的开始时间会成为页面的错误。
+import * as Tone from 'tone';
+import { createInstruments, SOUNDS, startMusic } from '../src/sounds.js';
+
+// 时钟每一次走过声音设备的一段，然后停下几毫秒。停下 REST_MILLISECONDS 之后触发的声音在同一时刻开始
+const REST_MILLISECONDS = 1;
+const LONGEST_WAIT_MILLISECONDS = 10000;
+const LONGEST_SOUND_MILLISECONDS = 1200;
+
+export const soundNames = Object.keys(SOUNDS);
+
+// 浏览器把 Playwright 的 evaluate 算作手势，所以 AudioContext 在这里开始运行。游戏等待真实的输入，它自己的音乐不会响起
+export const startClock = () => Tone.start();
+
+// 等到时钟走过一段并且停下，返回它走之前的时间
+function waitForClockStep() {
+  const waitsFrom = performance.now();
+  const before = Tone.immediate();
+  let seconds = before;
+  let changedAt = waitsFrom;
+  while (seconds === before || performance.now() - changedAt < REST_MILLISECONDS) {
+    if (performance.now() - waitsFrom > LONGEST_WAIT_MILLISECONDS) throw new Error(`the audio clock stands at ${seconds} seconds`);
+    if (Tone.immediate() === seconds) continue;
+    seconds = Tone.immediate();
+    changedAt = performance.now();
+  }
+  return before;
+}
+
+// 每一轮把 sounds 的每个声音在同一时刻触发两次：第一次用时钟走过之前读出的时间，第二次用此刻的时间。
+// 每一轮之后等全部声音结束，所以 PolySynth 有足够的声部，每一次触发都真的响起。sounds 的每一项是 { name, details }
+export async function triggerAcrossClock(sounds, roundCount) {
+  const instruments = createInstruments();
+  for (let round = 0; round < roundCount; round += 1) {
+    for (const { name, details } of sounds) {
+      SOUNDS[name](instruments, waitForClockStep(), details);
+      SOUNDS[name](instruments, Tone.immediate(), details);
+    }
+    await new Promise((resolve) => setTimeout(resolve, LONGEST_SOUND_MILLISECONDS));
+  }
+}
+
+// 播放音乐，让页面停顿 stallCount 次，每次停顿之前与之后音乐都前进一拍。
+// 停顿之后，Tone.js 一次补上停顿里的全部音，它们在同一时刻开始。停顿比一个音长，所以停顿之前的音已经结束；
+// 音比两个音之间的间隔长，所以补上的最后几个音都没有结束。这时 Tone.js 只接受其中的第一个
+export async function stallMusic({ ringSeconds, stallMilliseconds, stallCount }) {
+  const instruments = createInstruments();
+  instruments.bass.envelope.release = ringSeconds;
+  instruments.hat.envelope.decay = ringSeconds;
+  startMusic(instruments);
+  const playBeat = () => new Promise((resolve) => Tone.getTransport().scheduleOnce(resolve, '+4n'));
+  await playBeat();
+  for (let stall = 0; stall < stallCount; stall += 1) {
+    const stallsUntil = performance.now() + stallMilliseconds;
+    while (performance.now() < stallsUntil);
+    await playBeat();
+  }
+}

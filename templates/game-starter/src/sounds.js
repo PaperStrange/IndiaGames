@@ -5,7 +5,7 @@ import * as Tone from 'tone';
 //
 // 每个声音经过同一条路径：乐器 → limiter → ceiling → master（玩家的音量）→ Tone 的 destination（静音）→ 扬声器。
 // tests/sound-browser.mjs 计算每个声音并量出大小：撞碎、受伤、一局结束比音乐大，全部声音同时响也不超过 CEILING_DECIBELS。
-// 同一帧里可能触发多次的声音使用 PolySynth；噪声没有 PolySynth，它们通过 triggerNoise 触发。
+// 同一帧里可能触发多次的声音使用 PolySynth；噪声没有 PolySynth，它们通过 triggerNoise 触发，音乐的乐器通过 triggerInTime 触发。
 const MUSIC = {
   bpm: 112,
   bass: ['C2', null, null, 'C2', null, null, 'G1', null, 'A#1', null, null, 'A#1', null, 'G1', null, null],
@@ -106,16 +106,27 @@ export function createInstruments() {
   return { voices, whooshes, thump, buzz, horn, bass, hat, master };
 }
 
-// NoiseSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
-// 同一时刻的第二次触发顺延 NOISE_START_GAP_SECONDS
-const NOISE_START_GAP_SECONDS = 0.002;
-const lastNoiseStartSeconds = new WeakMap();
+// NoiseSynth 与 MonoSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次，并且把已经过去的时间改成此刻。
+// 声音设备的时钟在 JavaScript 运行的时候也往前走，所以 rememberStart 在触发之后再读一次时钟：
+// 记下的时间总不早于真正的开始
+const START_GAP_SECONDS = 0.002;
+const lastStartSeconds = new WeakMap();
+const earliestStartSeconds = (synth) => (lastStartSeconds.get(synth) ?? -Infinity) + START_GAP_SECONDS;
+const rememberStart = (synth, startSeconds) => lastStartSeconds.set(synth, Math.max(startSeconds, synth.immediate()));
 
+// 同一时刻的第二次触发顺延 START_GAP_SECONDS
 function triggerNoise(noiseSynth, duration, now) {
-  const earliestSeconds = (lastNoiseStartSeconds.get(noiseSynth) ?? -Infinity) + NOISE_START_GAP_SECONDS;
-  const startSeconds = Math.max(now, earliestSeconds);
+  const startSeconds = Math.max(now, earliestStartSeconds(noiseSynth), noiseSynth.immediate());
   noiseSynth.triggerAttackRelease(duration, startSeconds);
-  lastNoiseStartSeconds.set(noiseSynth, startSeconds);
+  rememberStart(noiseSynth, startSeconds);
+}
+
+// 音乐的音属于自己的那一拍，所以不顺延。页面停顿之后，Tone.js 一次补上停顿里的全部音：
+// 第一个在此刻开始，其余的已经过了自己的时间，不再播放。note 是 triggerAttackRelease 在 time 之前的参数
+function triggerInTime(synth, note, time) {
+  if (time < earliestStartSeconds(synth)) return;
+  synth.triggerAttackRelease(...note, time);
+  rememberStart(synth, time);
 }
 
 // 把音名移到这个玩家的音区
@@ -166,8 +177,8 @@ export const SOUNDS = {
 export function startMusic({ bass, hat }) {
   const transport = Tone.getTransport();
   transport.bpm.value = MUSIC.bpm;
-  new Tone.Sequence((time, note) => bass.triggerAttackRelease(note, '16n', time), MUSIC.bass, '16n').start(0);
-  new Tone.Sequence((time) => hat.triggerAttackRelease('32n', time), MUSIC.hat, '16n').start(0);
+  new Tone.Sequence((time, pitch) => triggerInTime(bass, [pitch, '16n'], time), MUSIC.bass, '16n').start(0);
+  new Tone.Sequence((time) => triggerInTime(hat, ['32n'], time), MUSIC.hat, '16n').start(0);
   transport.start();
 }
 

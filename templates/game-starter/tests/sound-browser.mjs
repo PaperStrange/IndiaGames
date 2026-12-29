@@ -1,6 +1,6 @@
 // 量出每个声音的大小与高低，并用真实的按键改变音量。声音由 sound-render.js 在页面里计算，Vite 的开发服务器提供它与 src/。
 // 通过说明：撞碎、受伤、一局结束比音乐大，两个玩家的声音一个低、一个高而且一样大，全部声音同时响也不超过上限，
-// 音量的按键在每个画面上起作用。它证明不了声音好听，也证明不了在吵闹的房间里听得见，这两件事需要人来听。
+// 音量的按键在每个画面上起作用，声音设备的时钟走在游戏前面的时候每个声音照样开始。它证明不了声音好听，也证明不了在吵闹的房间里听得见，这两件事需要人来听。
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -17,6 +17,8 @@ const SMALLEST_PITCH_RATIO = 1.5;
 const HIGHEST_PEAK_DECIBELS = -1;
 const VOLUME_STEP_DECIBELS = 3;
 const NOTICE_SECONDS = 1.5;
+const START_ROUNDS = 4;
+const STALLED_MUSIC = { ringSeconds: 0.5, stallMilliseconds: 800, stallCount: 8 };
 // ITU-R BS.1770：一个声道里 0 dBFS、997 Hz 的正弦波是 −3.01 LKFS
 const REFERENCE_LOUDNESS = -3.01;
 
@@ -137,13 +139,38 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
   console.log(`ok   the volume text leaves after ${NOTICE_SECONDS} seconds, the lowest level still sounds, and a volume key ends the mute`);
 }
 
+// 在真实的 AudioContext 里连续触发每个声音，并让页面在音乐里停顿。Tone.js 不接受的开始时间是页面的错误，watch 因此终止检查
+async function checkStarts(page) {
+  await page.evaluate(async () => (await import('/tests/sound-live.js')).startClock());
+  const names = await page.evaluate(async () => (await import('/tests/sound-live.js')).soundNames);
+  const sounds = names.flatMap((name) => [0, 1].map((player) => ({ name, details: { player, combo: 1 } })));
+  await page.evaluate(
+    async ([list, rounds]) => (await import('/tests/sound-live.js')).triggerAcrossClock(list, rounds),
+    [sounds, START_ROUNDS],
+  );
+  console.log(`ok   every sound of both players starts twice at one moment after the audio clock has passed the time that the game read, ${START_ROUNDS} times`);
+
+  await page.evaluate(async (settings) => (await import('/tests/sound-live.js')).stallMusic(settings), STALLED_MUSIC);
+  const { ringSeconds, stallMilliseconds, stallCount } = STALLED_MUSIC;
+  console.log(`ok   the music, with notes of ${ringSeconds} seconds, goes on after the page has stood still for ${stallMilliseconds} ms, ${stallCount} times`);
+}
+
 const server = await createServer({ server: { host: '127.0.0.1', port: 8210 }, logLevel: 'warn' });
 await server.listen();
 const browser = await chromium.launch();
 try {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-  await watch(page, 'sound');
-  const stepper = await openStepped(page, `${server.resolvedUrls.local[0]}?lang=en&seed=1`);
+  const url = `${server.resolvedUrls.local[0]}?lang=en&seed=1`;
+  const openWatched = async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await watch(page, 'sound');
+    return { page, stepper: await openStepped(page, url) };
+  };
+
+  const live = await openWatched();
+  await checkStarts(live.page);
+  await live.page.close();
+
+  const { page, stepper } = await openWatched();
   await checkVolumeKeys(page, stepper, () => checkLevels(page));
   console.log('\nsound checks passed: no page errors, console errors or failed requests along the way');
 } finally {
