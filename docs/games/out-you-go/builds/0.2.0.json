@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "kind": "development-preview",
+  "official_release": false,
+  "game": "out-you-go",
+  "version": "0.2.0",
+  "source_commit": "947c29aebf66a3d02b8730275eef019f931567d9",
+  "build_inventory_sha256": "891d9f57c57d88485b914adfa8d7f98fe167393fb60906cbb9d68a448cb1e9ed",
+  "build_files": {
+    "index.html": "d7868291c9a9588759899a2649b1eccd9f48a04c2c83c5360f87ffc2fba6f469",
+    "phaser-parts-licenses.txt": "dc1f2ea129e1d3f8b391775fac3aa3d70dafaef39b7cffdf6da53cc9c0852c7c",
+    "third-party-notices.txt": "4c94ed381a09f963f708b06f64d49587b484c77dddad00d8b3ea162163c5c071",
+    "vite-LICENSE.txt": "667e5b2e4df46cf3e8720232143469e2823c353f6efdfa7d1d2aea7ea327c277"
+  },
+  "build_bytes": 1789473,
+  "public_path": "development/out-you-go/0.2.0/"
+}

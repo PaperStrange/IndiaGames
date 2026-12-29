@@ -1,0 +1,15 @@
+diff --git a/scripts/capture-play.mjs b/scripts/capture-play.mjs
+index 0724a35b..4a2999b7 100644
+--- a/scripts/capture-play.mjs
++++ b/scripts/capture-play.mjs
+@@ -226,6 +226,10 @@ const collectSound = (page) =>
+     const output = context.createMediaStreamDestination();
+     const gameSound = new GainNode(context, { gain: 0 });
+     connect.call(gameSound, output);
++    // MediaRecorder 收到第一段声音时才发送 start 事件。标题画面没有声音的游戏在那之前什么也不送来，所以这里一直送入数值为 0 的声音
++    const silence = new ConstantSourceNode(context, { offset: 0 });
++    connect.call(silence, output);
++    silence.start();
+     window.roundSound = { context, output, gameSound, stream: output.stream };
+     AudioNode.prototype.connect = function connectAndCollect(target, ...channels) {
+       const connected = connect.call(this, target, ...channels);
