@@ -28,6 +28,11 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //   facePlaces  可以省略。按玩家编号排列，每一项是 { 姿势: { x, y } }，脸的中心在玩家图形里的坐标
 //   holeRims  可以省略。按玩家编号排列的 { x, y }：洞边线头的位置，从洞的中心算起。写了它的 look 在洞上挂松开的线，
 //            屋外的玩家身上有一条连到他最新的洞的长线
+//   labels   可以省略。{ name, players: [ink, ink], other }：停着的文字底板里缝一圈虚线针脚，分别是游戏名称、
+//            两个玩家的文字与其余文字的针脚颜色
+//   border   可以省略。{ places: [{ x, y, key }] }：标题与结算画面四边的图案，x 与 y 是左上角，key 是 textures 里的一项。
+//            碰到文字或图标的图案不画。写了它的 look 在标题画面上让两个人站在按钮两边
+//   roomPicture 可以省略。play 背景的 texture key：结算画面从它上面剪下屋子，缩小一半画出这一局留下的样子
 //   textures 可以省略。{ texture 的 key: { width, height, draw(context, inks) } }，代替 art.js 里同名的图形。
 //            有 'rug-one' 与 'rug-two' 的 look，独自在屋里的玩家有地毯
 export const ROLES = ['ground', 'edge', 'floor', 'wall', 'light', 'fire', 'fireHeart', 'face', 'faceHot', 'faceInk', 'chip', 'control'];
@@ -73,6 +78,10 @@ export function checkLook(look) {
     if (text === undefined) stop(`texts.${role} is missing`);
     checkInk(text.ink, `texts.${role}.ink`);
     if (text.plate !== undefined || PLATED_TEXT_ROLES.includes(role)) checkInk(text.plate, `texts.${role}.plate`);
+  }
+  if (look.labels !== undefined) {
+    const { name, players, other } = look.labels;
+    for (const ink of [name, ...players, other]) checkInk(ink, 'labels');
   }
   for (const index of [0, 1]) {
     for (const state of PLAYER_STATES) checkFunction(look.players[index]?.[state], `players[${index}].${state}`);

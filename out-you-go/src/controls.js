@@ -132,6 +132,9 @@ export function addMuteControl(scene) {
 const VOLUME_KEYS = { Minus: -1, Equal: 1 };
 const VOLUME_TEXT_POSITION = { x: TUNING.view.width, y: cornerY + SIZES.touchTarget / 2 + 4 };
 
+// 这一行显示的时候占据的地方，边框的图案让开它
+export const VOLUME_AREA = { x: TUNING.view.width - 320, y: VOLUME_TEXT_POSITION.y, width: 320, height: 48 };
+
 // 这一行画在调用之前创建的对象上面，之后创建的对象下面：play scene 在背景之后、场地上的图形之前调用它，
 // 所以它从不遮住玩家；其他 scene 最后调用它
 export function addVolumeKeys(scene) {

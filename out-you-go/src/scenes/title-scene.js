@@ -1,6 +1,20 @@
 import * as Phaser from 'phaser';
-import { addButton, addGameName, addGround, addPlayerMark, addText, showChoice, SIZES } from '../art.js';
-import { addMuteControl, addVolumeKeys, controlLabelKeys, makeTouchTarget, onKeyPress, sideOfPointer } from '../controls.js';
+import {
+  addBorder,
+  addButton,
+  addGameName,
+  addGround,
+  addPlayerMark,
+  addSeams,
+  addText,
+  HAS_BORDER,
+  LONG_THREAD,
+  PALETTE,
+  PLAYER_LOOKS,
+  showChoice,
+  SIZES,
+} from '../art.js';
+import { addMuteControl, addVolumeKeys, controlLabelKeys, makeTouchTarget, onKeyPress, sideOfPointer, VOLUME_AREA } from '../controls.js';
 import { happen } from '../feel.js';
 import { currentLocale, switchToNextLocale, t } from '../i18n.js';
 import { LOCALE_NAMES } from '../locales.js';
@@ -10,6 +24,10 @@ import { startAudio } from '../sounds.js';
 import { TUNING } from '../tuning.js';
 
 const SEAT_MARK_GAP = 36;
+// 有边框的 look 让两个人站在按钮两边，玩家 2 身上的线连到游戏名称的最后一个字
+const FIGURE_X = [105, 1175];
+const BUTTON_INSET = 70;
+const THREAD_HEAD_OFFSET_Y = 40;
 
 // 标题画面。两个人都按下自己的动作键（或者点按自己那一侧）才开始
 export class TitleScene extends Phaser.Scene {
@@ -25,7 +43,7 @@ export class TitleScene extends Phaser.Scene {
     this.seats = data.seats ?? this.createSeats();
 
     addGround(this, 'title');
-    addGameName(this, width / 2, height * 0.2, 120, 'title');
+    const name = addGameName(this, width / 2, height * 0.2, 120, 'title');
     // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么。
     // tagline 说出的每一条规则由目标或一项教学再说一次，tests/game.mjs 的 TAGLINE_RULES 写出是哪一项
     if (!__SESSION_BUILD__) addText(this, width / 2, height * 0.358, t('tagline'), 32).setOrigin(0.5);
@@ -40,10 +58,11 @@ export class TitleScene extends Phaser.Scene {
     const labelKeys = controlLabelKeys(this.seats.map(() => 'keys'));
     // seatButtons[index] 显示玩家 index 要按的键，按下之后显示他已经准备好
     this.seatButtons = MODE_CONTROLS_KEYS[this.mode].map((controlsKey, index) => {
-      const x = width * (0.25 + index * 0.5);
+      // 有边框的 look 里两个人的图形就是标记，按钮向中间让开
+      const x = width * (0.25 + index * 0.5) + (HAS_BORDER ? BUTTON_INSET * (1 - 2 * index) : 0);
       const button = addButton(this, x, height * 0.695, t('seatPress', { key: t(labelKeys[index].hold) }), 34).setOrigin(0.5);
-      addPlayerMark(this, button.getLeftCenter().x - SEAT_MARK_GAP, button.y, index);
-      addSmallText(x, height * 0.82, t(controlsKey));
+      if (!HAS_BORDER) addPlayerMark(this, button.getLeftCenter().x - SEAT_MARK_GAP, button.y, index);
+      addSmallText(width * (0.25 + index * 0.5), height * 0.82, t(controlsKey));
       if (this.seats[index].ready) button.setText(t('seatReady'));
       showChoice(button, this.seats[index].ready);
       return button;
@@ -56,7 +75,15 @@ export class TitleScene extends Phaser.Scene {
     this.languageText = makeTouchTarget(addText(this, 24, height - 24, languageLabel, SIZES.smallestText, 'gain').setOrigin(0, 1));
     this.languageText.on('pointerup', () => this.changeLanguage());
     this.muteControl = addMuteControl(this);
+    if (HAS_BORDER) {
+      const [, blue] = FIGURE_X.map((x, index) => this.add.image(x, this.seatButtons[index].y, PLAYER_LOOKS[index].normal));
+      const end = { x: name.getRightCenter().x - name.padding.right, y: name.y + name.height / 4 };
+      const points = [new Phaser.Math.Vector2(blue.x, blue.y - THREAD_HEAD_OFFSET_Y), new Phaser.Math.Vector2(blue.x, name.y), new Phaser.Math.Vector2(end.x, end.y)];
+      new Phaser.Curves.QuadraticBezier(...points).draw(this.add.graphics().lineStyle(LONG_THREAD.width, PALETTE.wall), 48);
+    }
+    addBorder(this, [VOLUME_AREA]);
     addVolumeKeys(this);
+    addSeams(this, { name });
 
     onKeyPress(this, 'L', () => this.changeLanguage());
     onKeyPress(this, 'SPACE', () => this.pressStart(0, 'keys'));

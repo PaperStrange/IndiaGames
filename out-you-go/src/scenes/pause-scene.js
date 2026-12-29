@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { addGround, addText, SIZES } from '../art.js';
+import { addGround, addSeams, addText, SIZES } from '../art.js';
 import { MODE_LABEL_KEYS } from '../modes.js';
 import { addMuteControl, addVolumeKeys, onKeyPress, onTap } from '../controls.js';
 import { t } from '../i18n.js';
@@ -23,6 +23,7 @@ export class PauseScene extends Phaser.Scene {
     // play scene 在 paused 状态下接收不到输入，暂停画面自己提供静音控件、M 键与音量的按键
     this.muteControl = addMuteControl(this);
     addVolumeKeys(this);
+    addSeams(this);
 
     onKeyPress(this, 'P', () => this.resumeRound());
     onTap(this, () => this.resumeRound());
