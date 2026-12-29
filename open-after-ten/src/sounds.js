@@ -117,7 +117,8 @@ function triggerNoise(noiseSynth, duration, now) {
   // 页面停顿的时候 now 可能已经过去，Tone.js 会把过去的时间改成此刻，所以这里也用此刻计算
   const startSeconds = Math.max(now, earliestSeconds, Tone.immediate());
   noiseSynth.triggerAttackRelease(duration, startSeconds);
-  lastNoiseStartSeconds.set(noiseSynth, startSeconds);
+  // 声音设备的时钟不等 JavaScript：触发的途中它可能走过 startSeconds，真正的开始就更晚。触发之后再读一次，记下的时间总不早于真正的开始
+  lastNoiseStartSeconds.set(noiseSynth, Math.max(startSeconds, Tone.immediate()));
 }
 
 // filter 的频率在 seconds 秒里从 fromHertz 滑到 toHertz
