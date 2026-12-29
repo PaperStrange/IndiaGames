@@ -52,6 +52,182 @@ The holes stand as one number for both, because counted for each player the lose
 
 A number that appears during the round, such as "+1" on a running clock, has the colour of the player who gains.
 
+## Look direction: Torn Sampler
+
+**The pick**, in the words of the session in the owner's place, at hour 2:24: "No pick from me: take the look that your art director puts first. Strength: look". No person answered. The live sample is look 1 in `docs/ggj-2027/practice-6-2026-12-29/looks/`. Sentences about how the picture feels are expectations until people see it. Contrast values are worked out from the colour values; the second value of a pair holds 10% of stray light, the team's assumption for a projector.
+
+**The stance.** The game is a cross-stitch picture, the kind that hangs framed on a living-room wall, and every throw rips it.
+
+- **Grid:** one stitch is a cross in a cell of 6 × 6 world pixels, two strokes 3 px wide. Everything that lives on the field consists of stitches.
+- **The rule that breaks harmony:** torn threads are the only smooth curves in the picture, 4 px wide.
+- **Drawn with care, two things:** the torn wall with its threads, and the border. Everything else is a plain table of stitches.
+- **What the picture shows of the rule:** the rug has the pattern of the one who is alone inside. A bare floor means that no clock runs.
+
+### Palette by role
+
+Six inks, one more than the five that the team sets for a look file. The sixth is the green of player 1. It frees red for a single meaning, "ready to throw".
+
+| Ink | Value | Roles of `src/look.js` | Has to keep |
+|---|---|---|---|
+| `cloth` | `#e6d5ae` | `ground`, `floor`, `light` | The ground of every figure |
+| `snow` | `#ffffff` | `edge`, `fireHeart`, `face`; plates of words, eyes, shorts | 1.45 on cloth, therefore always with the blue edge below |
+| `dark` | `#24140f` | `wall`, `faceInk`, `control`; words | On snow 17.77 / 7.23, on cloth 12.26 / 5.18 |
+| `red` | `#a8142a` | `fire`, `faceHot` | On cloth 5.18 / 3.44, on snow 7.50 / 4.79 |
+| `blue` | `#1c3f86` | `chip`; player 2, edge of the snow | On cloth 6.89 / 4.02, on snow 9.98 / 5.60 |
+| `green` | `#17603a` | Player 1 | On cloth 5.23 / 3.46, on snow 7.58 / 4.82 |
+
+Limits: words 4.5, figures and signs 3, and words for the room 7 in a dark room and 4.5 with stray light.
+
+| Text role | Ink on plate | Contrast |
+|---|---|---|
+| `title`, `main`, `quiet`, `gain`, `other` | `dark` on `snow` | 17.77 |
+| `loss` | `snow` on `dark` | 17.77 |
+| `chosen`, the button "Ready" | `snow` on `red` | 7.50 |
+| `gainOne`, new: the running clock and "+1" of player 1 | `snow` on `green` | 7.58 |
+| `gainTwo`, new: the same of player 2 | `snow` on `blue` | 9.98 |
+
+**Snow against cloth, the repair.** Every white shape that lies on cloth carries a back-stitched line of `blue`, 3 px wide, along its left and lower side: drifts, the mound over the legs, the flakes, the protection ring, the breath. The edge then reads 6.89 / 4.02 against the cloth and 9.98 / 5.60 against the snow, where white on cloth alone gives 1.45. The snow lies in about 40 drifts of 5 to 9 stitches in place of single white stitches, so that each one has a side to carry the line.
+
+### The two players: Green and Blue
+
+| | Player 1 | Player 2 |
+|---|---|---|
+| Name | Green, みどり, 小绿 | Blue, あお, 小蓝 |
+| Thread | `green` for skin, `dark` for hair | `blue` for skin, `dark` for hair |
+| Outline | Tall and thin, spiky hair, shorts with stripes | Short and round, two hair buns, shorts with dots |
+| Rug | Lattice of diamonds | Rows of small crosses |
+
+- **Why:** Yellow gives 1.09 on this cloth, and Blue gives 6.89. Red stays with the face and the fire, so nobody is called by the colour that means "ready to throw". Green keeps its name in every text and call.
+- **The face that lost its breath is white** with a blue edge, blue lips and a cloud, 9.98 on Blue and 7.58 on Green. Row 8 of "When a press gives nothing" is drawn this way.
+- The two threads have nearly the same lightness (1.32 to 1). Outline, shorts and rug pattern keep the players apart for an eye that does not separate the hues; the shared outline stays at 0.6 or less (0.42 in the sample).
+- Red on Green gives 1.01. The red face therefore keeps a full row of `cloth` between itself and the body, and shows its state by eyes, teeth and size as well.
+- **One stitch of bare cloth** surrounds every figure. It parts Blue from the dark wall and one player from the other.
+
+Places that carry the names or the colours:
+
+| Place | What changes |
+|---|---|
+| `src/locales.js`, `nameTwo` and `controlsPlayerTwo` | Six strings: "Yellow", "きいろ" and "小黄" become "Blue", "あお" and "小蓝" |
+| `tests/browser.mjs`, `PLAYER_NAMES` (line 72) | `['Green', 'Blue']` |
+| `src/looks/plain.js`, comment in line 2 and `createPeople` | Player 2 takes the ink `blue` |
+| `src/modes.js`, `PLAYER_NAME_KEYS` | Stays: the keys name no colour |
+| `src/looks/slant.js`, `house-lights.js` | Keep their own colours as comparison looks. They take the new text roles `gainOne` and `gainTwo` with the values of their `gain`, and `fontFamily` |
+| This file | "Red and blue stay free for the faces" and "Yellow" under "What a call gives", "green and yellow" in the proposal "Picture", "from red to blue" in row 8 |
+| `docs/ggj-2027/practice-6-2026-12-29/reports/gate-4-round-1.md` | Stays: it reports the build of its hour |
+
+### Figures
+
+Each picture is a table of letters, one letter for one stitch, as `LONG`, `ROUND` and `LEGS` in `looks/look-1.js` of the sample. The canvas stays 100 × 100 px (`PERSON_FIGURE`), the table has at most 16 × 16 stitches, and the margin of cloth lies inside it. A texture key of player 2 begins with `player-two`. "New" marks a key that the build lacks.
+
+| State | Texture | Stitches, green / blue | What is drawn | How it moves |
+|---|---|---|---|---|
+| Stand | `player` | 11 × 16 / 13 × 13 | Arms out, shorts on show | Still |
+| Walk | `player`, `player-walk` (new) | The same | One leg forward | The two pictures change every 0.15 s; the position moves on whole stitches |
+| Run-up | `player-run-up` (new) | 12 × 15 / 13 × 13 | Knees bent, arms back | Legs change every 0.1 s |
+| Small and full dash | `player-dash`, `player-dash-diagonal` (new) | 16 × 11 / 16 × 13 | Flat out, arms ahead | Mirrored, or turned by 90 degrees at a time, so the stitches stay on the grid |
+| Flight | `player-fly` | 15 × 16 / 15 × 13 | Four limbs spread, mouth open | Turned by 90 degrees every 0.125 s, which makes one full turn in the 0.5 s of a throw; still with reduced motion |
+| Legs in the snow | `player-snow`, `player-snow-kick` (new) | 11 × 13 / 13 × 12 | Shorts, two legs, a mound of 15 stitches with the blue edge | The two pictures change with `kickCount` |
+| Tired | `player-tired` | 12 × 14 / 14 × 12 | Bent over, hands on the knees | `ring-close` (new) over it, below |
+| Flat against a wall | `player-flat` (new) | 9 × 16 / 11 × 13 | Arms and legs spread, seen from the back | Still for the rest of the dash |
+| Protected | `shield`, `shield-turned` (new), 114 × 114 px | Ring of 19 stitches | White flakes with a blue edge, eight gaps; the second one has its gaps between those of the first | The two change every 0.15 s; still with reduced motion |
+
+**Faces.** The object `face` keeps its place on the body and changes its texture. The tint and the smooth growth of `src/person.js` go, because both leave the grid.
+
+| Heat | Texture (second player: `face-two…`) | Stitches | Drawing |
+|---|---|---|---|
+| 0 | `face` | 5 × 5 / 7 × 5 | Own thread, white eyes |
+| 0.1 to 0.9 | `face-warm` (new) | The same | Red from the chin up to the eyes |
+| 1, ready to throw | `face-red` (new) | 7 × 7 / 9 × 7 | Red, white teeth |
+| 1.5 to 2, redder | `face-redder` (new) | 9 × 9 / 11 × 9 | Red, teeth, four red stitches of steam on each side |
+| Out of breath, `stand` after 1.7 s | `face-cold` (new) | 7 × 7 / 9 × 7 | White with the blue edge, blue lips |
+
+### Things on the field
+
+| Thing | Texture | Size in px | Drawing | Movement |
+|---|---|---|---|---|
+| Cloth with the room, trees, drifts, border | `sampler-cloth` (new) | 1280 × 720 | Everything that never changes | None, baked once |
+| Rug, centred at (640, 394) | `rug-one`, `rug-two` (new) | 276 × 126 | 1 stitch in 8 filled, in the ink of its player | Shown while its player is alone inside; none otherwise |
+| Fire | `fire`, `fire-left`, `fire-right`, `fire-high` (last three new) | 66 × 78, high 90 × 108 | Red flame, white heart, dark logs | `fire` and its mirror change every 0.2 s |
+| Hole | `hole`, `hole-two` | 100 × 100 | The body in bare cloth, a frayed edge of dark stitches with gaps | None |
+| Loose ends | `threads-1` to `threads-3` (new) | 72 × 96 | Three or four short curves in `dark` | Baked, one of the three at each hole; swings 4 degrees |
+| The long thread | A `Graphics` object | 4 px wide | One curve from the newest hole to the body that made it | Drawn again in each frame while its player is outside |
+| Drawn key | `key-up`, `key-down` (new) | 60 × 48 | A key with a red seam | The two change every 0.15 s |
+| Ring that closes | `ring-close-1` to `ring-close-4` (new) | 96 × 96 | A quarter, half, three quarters, full ring in `dark` | One step every 0.0875 s |
+| Star | `star` (new) | 90 × 90 | Eight points in `red`, white heart | Shown for 0.5 s |
+| Puff, breath | `puff`, `breath` (new) | 72 × 54, 48 × 36 | White cloud with the blue edge | Shown for 0.4 s, moves up by two stitches |
+| Footprints | `print` (new) | 18 × 12 | Two blue stitches | One every 0.1 s of a missed full dash, at most 24 on the field, the oldest goes |
+
+**The room.** The walls are three stitches (18 px) of `dark`; the two doorways are gaps with a cut end. The floor is bare cloth inside the walls.
+
+**The torn wall.** A hole removes the dark stitches in the shape of the flying body. Two or three stitches at its rim are half crosses, and one of `threads-1` to `threads-3` hangs there until the round ends. The long thread runs from the rim to the foot of the thrown player, lies on the snow while the legs kick, and is drawn in when the player comes back inside. It shows where this player will come from.
+
+**A place for the theme.** The owner's side is being asked whether a picture carries it. The place is kept free of the rug and of every sign, and the cloth stays bare there when the answer is no.
+
+| Part | Where | How it is stitched |
+|---|---|---|
+| Two coats on pegs | Under the upper wall, x 502 to 574, y 283 to 325 | 5 × 7 stitches each, one long and green, one wide and blue |
+| Two mugs on a shelf | Under the upper wall, x 700 to 760, y 289 to 313 | `mug` and `mug-two` (new), 4 × 4 stitches; each throw lifts them by one stitch for 0.15 s |
+| Two pairs of slippers | Inside the lower wall, x 502 to 574, y 461 to 473 | 4 × 2 stitches a pair |
+| Pencil marks of two growing children | Left wall below the doorway, x 472 to 484, y 346 to 442 | Nine short lines, green on the left and blue on the right, the higher ones closer together |
+
+All four are half crosses, a single diagonal for each stitch. They read lighter than the figures and look flat, because players walk across them. Coats, slippers and marks are part of `sampler-cloth`; the mugs alone are objects. Nothing is ever replaced during a round.
+
+### Border, labels, title and result
+
+- **Border.** Motifs of 7 × 7 stitches, one every 10 stitches, in the order gabled front, heart, key, pine tree, in turn red and blue. In the round it runs along the bottom between y 594 and 630 with motifs of 6 stitches, and at the top it stands left and right of the goal line with three motifs on each side, y 114 to 156. A zigzag of red stitches fills x 6 to 24 and x 1256 to 1274. A motif that a text would touch is left out.
+- **Labels.** Every text lies on a plate, as a name tag sewn into a shirt. The labels that stay in place carry a dashed seam of 3 px, 5 px inside the edge, drawn from the texture `label` (new) as a nine-slice: seam `green` or `blue` for a player's label, `dark` for the clock and the goal line. Texts that move have the plate alone.
+- **Type.** Bold, `Georgia, 'Noto Serif', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'Songti SC', serif`, a new part `fontFamily` of every look. `src/art.js` reads it there, and the other looks hold the value of today's `FONT_FAMILY`. No text is smaller than 28 px, which is 15.2 CSS px on a telephone of 844 × 390. No text is made of stitches.
+- **Title.** The border stands on all four sides. The name lies on one label with a red seam, centred at y 144, at most 780 px wide. `addGameName` keeps it in one line and makes the letters smaller, from 120 px down to 28 px at the least. For the long names of `tests/layout-browser.mjs` I expect about 32 px for the English one with 32 characters, 44 px for the Japanese one with 17 and 41 px for the Chinese one with 18. The label takes the width of the name, so a short name has a short label. Green stands left and Blue right of the button row, and one long thread leads from Blue to the last letter of the name.
+- **Pause.** A label of cloth, 900 × 420 px, with a dark seam lies over the round, which keeps its full colours.
+- **Result.** The room stands in the middle as the round left it, with every hole and thread, in half size (180 × 110 px) between the two players' lines. The winner stands inside on the own rug; the other one is two legs in the snow outside. A draw shows both legs outside and a bare floor. The verdict takes `gainOne` or `gainTwo`, a draw takes `main`. The border is the one of the title.
+
+### Events in stitches
+
+"Effect" names an entry of `EFFECTS` in `src/feel.js`. New is `stamp`: it shows one or two textures at a place for a set time, stands still with reduced motion, and takes `{ textures, milliseconds }`.
+
+| What happens | Event | What the picture does |
+|---|---|---|
+| Face full | `full` | `face-red`, "LET GO!" |
+| Throw | `throw` | The body turns in quarter turns, the long thread runs out behind it, the camera shakes for 160 ms, the mugs jump |
+| The body meets the wall | `hole` | The dark stitches there go within one frame, 20 blue and white chips fly, the loose ends appear and swing. For 0.1 s the first picture of the hole is `burst` |
+| Landing | `land` | Mound and legs, twelve chips, the thread lies on the snow |
+| Both red, one redder | `clash` | Both figures stop for 0.15 s side by side, `ring` (new, 108 × 108 px, red with a white edge) round the redder face, "Redder wins!" over the other one |
+| Both red, equal | `clashSame` (new) | `star` between them, "Same!", then both fly |
+| Small dash | `push`, `miss` with `small` | `puff` at the feet, "Hold longer!" |
+| Dash into a wall | `missWall` (new) | `player-flat`, the wall piece next to it shows six white stitches for 0.2 s, "Use a hole!" |
+| Dash at a protected rival | `missSafe` (new) | `puff` on the rival's ring, "Snowed in!" |
+| Missed | `missNobody` (new) | Footprints along the dash, `player-tired`, "Missed!" |
+| Out of breath | `breathless` | `face-cold` and `breath` |
+| Stand after a dash | State `standing` | `ring-close-1` to `-4` in 0.35 s; it is complete when the key works again |
+| Holding the key in the snow | `holdInSnow` | The legs stop, `key-up` and `key-down` change beside them |
+| Both inside | State, no event | No rug, and the flame bends to one player and to the other, every 0.5 s; upright with reduced motion |
+| A warm second | `warm` | The clock grows for 150 ms, and one more stitch of the own ink joins a row under the own label above, up to 60 |
+| Last ten seconds | `finale` | `fire-high`, "×2" on a red label, and the zigzag at both sides loses its stitches from top to bottom, one tenth each second |
+| End of the round | `over` | 0.7 s of rest on the last picture; the winner's rug stays, and the long thread is pulled tight |
+
+### Order of the build
+
+Every step is for one agent, in at most 30 minutes. The minutes are estimates. Every step ends with `npm run check:quick` and with the test named here, inside `out-you-go/`. A new key enters the lists in `tests/game.mjs` in the same step.
+
+| Step | Minutes | Files | Adds | Exit test | Freeze |
+|---|---|---|---|---|---|
+| 1. Names and look file | 25 | `src/looks/torn-sampler.js`, `src/looks/index.js`, `src/looks/plain.js`, `slant.js`, `house-lights.js`, `src/look.js`, `src/art.js`, `src/locales.js`, `tests/browser.mjs`, `tests/torn-sampler.test.mjs` | The six inks, roles, text roles, `fontFamily`, tables for the five poses of both; `GAME_LOOK_ID` | `npm test`: every letter has an ink, no table is wider or higher than 16, every pair of the palette tables reaches its limit. `npm run check:look -- --short torn-sampler` | Must |
+| 2. Cloth, walls, rug, fire | 25 | `src/looks/torn-sampler.js`, `src/art.js`, `src/scenes/play-scene.js` | `sampler-cloth`, `rug-one`, `rug-two`, `fire`, the snow with its edge | A browser test reads the pixels: beside each drift there is `blue` on the left and below; the rug of the one alone inside is visible and no rug otherwise | Must |
+| 3. Faces and poses | 30 | `src/looks/torn-sampler.js`, `src/art.js`, `src/person.js` | `face-warm`, `face-red`, `face-redder`, `face-cold`, `player-walk`, `player-run-up`, `player-dash-diagonal`, `player-snow-kick` | A test sets heat 0, 0.5, 1, 1.6 and a lost breath and reads five different texture keys; the angle of a body is always a multiple of 90 degrees | Must |
+| 4. Torn wall and thread | 25 | `src/art.js`, `src/looks/torn-sampler.js`, `src/scenes/play-scene.js` | `hole`, `hole-two`, `threads-1` to `-3`, the long thread | After a throw one hole and one thread object exist, the end of the long thread lies within 30 px of the thrown body, and the thread is gone when the player is inside | Must |
+| 5. Labels, title, result | 30 | `src/art.js`, `src/scenes/title-scene.js`, `over-scene.js`, `pause-scene.js`, `play-scene.js` | `label`, the border, the room in half size | `npm run check:layout` , which also draws the long names in three languages: nothing overlaps, no text is below 28 px; `npm run check:look` | Must; the half-size room can go |
+| 6. Reasons, first part | 25 | `src/events.js`, `src/feel.js`, `src/scenes/play-scene.js`, `src/art.js`, `tests/events.test.mjs` | `stamp`, `clashSame`, `missSafe`, `missWall`; `ring`, `star`, `puff`, `ring-close-1` to `-4`, `player-flat` | `tests/events.test.mjs`: every event has a sound and a picture. A round with fixed states reads the right key for rows 1, 2, 4, 6 and 9 | Must for `ring`, `star` and `puff` |
+| 7. Reasons, second part | 25 | The same as step 6, and `src/person.js` | `missNobody`; `print`, `breath`, `key-up`, `key-down`, `fire-left`, `fire-right`, `fire-high` | The same for rows 7, 8, 10 and 11; never more than 24 prints | Can go, from the end: prints, bending fire, breath |
+| 8. The theme in the room | 15 | `src/looks/torn-sampler.js`, `src/art.js`, `src/scenes/play-scene.js`, `src/feel.js` | Coats, slippers, marks, `mug`, `mug-two` | The box of no part meets a doorway or the fire; each mug is back in its place 0.2 s after a throw | Only with a yes of the owner's side |
+
+Steps 1 to 6 come to 160 minutes, and all eight to 200. All of them change `src/art.js`, so they run one after the other.
+
+**Frame time.** All textures are drawn once, in `createTextures` during the boot scene. `sampler-cloth` holds the cloth, the walls, the snow, the trees and the border, so a frame draws it as one image. No frame draws a stitch. A frame draws at most: the cloth, one rug, the fire, two images for each hole, both bodies and faces, the signs, and one curve for each player who is outside. Step 2 adds `tests/look-frame-time.mjs`: one round of the bots with the seed 1, once with `?look=plain` and once with `torn-sampler`, and the mean time of a step with drawing. The limit is 2 ms more than `plain` on the same machine. Boot stays below 1 second more than `plain`.
+
+### What only people can settle
+
+Whether white with a blue edge reads as snow and cold, whether Blue and the dark wall stay apart in a quick fight, whether whole-stitch movement feels good at 230 px a second, whether the stitches read from the back of a room, and whether the form alone makes somebody name the theme.
+
 ## Scope for the 48 hours
 
 An addition to the rules works on the throw or on the hole. Its entry says on which one, and what would be funny to watch.
