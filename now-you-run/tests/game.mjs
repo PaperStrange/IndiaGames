@@ -9,6 +9,7 @@ const ARROW_KEYS = { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right:
 
 // 每个 mode 里每个玩家的按键（KeyboardEvent.code），按玩家编号排列。act 是动作键，在这个游戏里是 pounce
 export const PLAYER_KEYS = {
+  solo: [{ ...WASD_KEYS, act: 'Space' }],
   duo: [
     { ...WASD_KEYS, act: 'Space' },
     { ...ARROW_KEYS, act: 'Enter' },
@@ -47,12 +48,15 @@ export const THING_TEXTURES = [...FIELD_TEXTURES, 'burst'];
 // 停在画面上的图标的 texture：静音控件的两个状态、结算画面停留时间里的圆点。每个玩家的标记也是图标，见 MARK_FIGURES
 export const SIGN_TEXTURES = ['sound-on', 'sound-off', 'wait-dot'];
 
-// 画面上写的按键名称，值是 locales.js 里的 key。LESSON_CONTROLS[玩家编号] 的 key 是 LESSONS 里的 control
+// 画面上写的按键名称，值是 locales.js 里的 key。LESSON_CONTROLS[mode][玩家编号] 的 key 是 LESSONS 里的 control
 export const ACT_KEY_NAMES = ['keySpace', 'keyEnter'];
-export const LESSON_CONTROLS = [
-  { steer: 'keysSteerPlayerOne', dash: ACT_KEY_NAMES[0] },
-  { steer: 'keysSteerPlayerTwo', dash: ACT_KEY_NAMES[1] },
-];
+export const LESSON_CONTROLS = {
+  solo: [{ steer: 'keysSteerSolo', dash: 'keysPounceSolo' }],
+  duo: [
+    { steer: 'keysSteerPlayerOne', dash: ACT_KEY_NAMES[0] },
+    { steer: 'keysSteerPlayerTwo', dash: ACT_KEY_NAMES[1] },
+  ],
+};
 
 // session build 的标题画面不显示 tagline，所以 tagline 说出的每一条规则都要在一局进行的时候再说一次。
 // 每一项的 key 是英文 tagline 的一部分，全部 key 用空格连起来就是整个 tagline。
@@ -97,20 +101,21 @@ function describeRound() {
     players: round.players.map((player, index) => {
       const sprite = play.playerSprites[index];
       const mark = play.refusalMarks[index];
+      // 电脑没有教学，它的 lesson 是 null
       const lessonText = play.lessons.texts[index];
-      const { left, right } = lessonText.getBounds();
+      const isPerson = lessonText !== undefined;
       return {
         ...player,
         canAct: isMoving && player.restSecondsLeft === 0,
         isActing: player.pounceSecondsLeft > 0,
         actCount: player.pounces,
         gainCount: player.catches + player.cheeses,
-        learned: play.lessons.learned(index),
+        learned: isPerson ? play.lessons.learned(index) : [],
         texture: sprite.texture.key,
         scale: sprite.scaleX,
         sign: play.signTexts[index].text,
         refusal: { shows: mark.visible, x: mark.x, y: mark.y, scale: mark.scaleX },
-        lesson: { text: lessonText.visible ? lessonText.text : null, left, right },
+        lesson: isPerson ? { text: lessonText.visible ? lessonText.text : null, left: lessonText.getBounds().left, right: lessonText.getBounds().right } : null,
       };
     }),
   };

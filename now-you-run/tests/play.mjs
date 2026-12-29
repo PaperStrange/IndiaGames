@@ -41,9 +41,9 @@ export function builtFileUrl(folder, parameters) {
 export const fillText = (text, values) => text.replace(/\{\{(\w+)\}\}/g, (match, name) => String(values[name]));
 
 // 玩家 index 读到的一项教学（LESSONS 的一项）的文字，写着这个玩家自己的按键
-export function lessonWords({ textKey, control }, lang, index) {
+export function lessonWords({ textKey, control }, lang, mode, index) {
   const texts = resources[lang].translation;
-  return fillText(texts[textKey], { control: texts[LESSON_CONTROLS[index][control]] });
+  return fillText(texts[textKey], { control: texts[LESSON_CONTROLS[mode][index][control]] });
 }
 
 // 返回的函数让按住的键正好等于 wanted

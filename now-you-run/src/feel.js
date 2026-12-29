@@ -85,6 +85,18 @@ export const EFFECTS = {
     scene.tweens.add({ targets: mark, scale: { from: 1.4, to: 1 }, duration: 120 });
   },
 
+  // figure 从 y 跳起再回来；减少动态效果时，它直接换到高处，片刻之后回来
+  hop(scene, { height, milliseconds }, { y, figure }) {
+    if (prefersReducedMotion()) {
+      figure.setY(y - height);
+      scene.time.delayedCall(2 * milliseconds, () => figure.setY(y));
+      return;
+    }
+    scene.tweens.killTweensOf(figure);
+    figure.setY(y);
+    scene.tweens.add({ targets: figure, y: y - height, duration: milliseconds, yoyo: true });
+  },
+
   // 一段文字在它自己的位置显示片刻，然后隐藏
   notice(scene, { milliseconds }, { notice, words }) {
     notice.setText(words).setVisible(true);

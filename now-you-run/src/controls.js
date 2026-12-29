@@ -42,13 +42,22 @@ export const DUO_KEYS = [
 
 // 每个键属于哪个玩家，session log 用它读懂一次游玩：KEY_OWNERS[一局的玩家人数][玩家编号] 是 { steer: [code], act: [code] }
 const ownKeys = ({ up, left, down, right, dash }) => ({ steer: [up, left, down, right], act: [dash] });
-export const KEY_OWNERS = { 2: DUO_KEYS.map(ownKeys) };
+export const KEY_OWNERS = {
+  1: [{ steer: DUO_KEYS.flatMap((keys) => ownKeys(keys).steer), act: DUO_KEYS.map(({ dash }) => dash) }],
+  2: DUO_KEYS.map(ownKeys),
+};
 
-// 每个动作的按键显示给玩家的名称，值是 locales.js 里的 key，按玩家编号排列
-export const KEY_LABEL_KEYS = [
-  { steer: 'keysSteerPlayerOne', dash: 'keySpace' },
-  { steer: 'keysSteerPlayerTwo', dash: 'keyEnter' },
-];
+// 每个 mode 里每个人的按键，按玩家编号排列：一个人玩的时候，两组键都操作他
+export const MODE_KEYS = { solo: [DUO_KEYS], duo: DUO_KEYS.map((keys) => [keys]) };
+
+// 每个动作的按键显示给玩家的名称，值是 locales.js 里的 key。第一层是 mode，第二层按玩家编号排列
+export const KEY_LABEL_KEYS = {
+  solo: [{ steer: 'keysSteerSolo', dash: 'keysPounceSolo' }],
+  duo: [
+    { steer: 'keysSteerPlayerOne', dash: 'keySpace' },
+    { steer: 'keysSteerPlayerTwo', dash: 'keyEnter' },
+  ],
+};
 
 // 按键盘上的物理位置（KeyboardEvent.code，例如 'KeyW'、'ArrowLeft'）读取按键，AZERTY 与 JIS 键盘上按键的位置保持不变。
 // 返回一个 Set，里面是当前按住的 code。Phaser 停用这个 scene 的 Key（失去焦点、暂停、休眠）时，Set 同时清空
