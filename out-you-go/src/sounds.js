@@ -245,6 +245,11 @@ export const SOUNDS = {
     bell.triggerAttackRelease('G4', '16n', now);
     bell.triggerAttackRelease('D6', '8n', now + 0.18);
   },
+  // 没有蓄满的相撞：两下闷的轻敲，没有金属声
+  clashSmall: ({ thump }, now) => {
+    thump.triggerAttackRelease('E3', '32n', now, 0.45);
+    thump.triggerAttackRelease('B2', '32n', now + 0.1, 0.3);
+  },
   // 一样长的相撞：完全相同的金属和音响两次
   clashSame: ({ thump, bell }, now) => {
     for (const delaySeconds of [0, 0.24]) {

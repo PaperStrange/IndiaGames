@@ -37,7 +37,7 @@ export const EVENTS = {
   // 两份蓄力一样长，两个人都飞出去
   clashSame: { sound: 'clashSame', effects: { stamp: { textures: ['star'], milliseconds: 500 }, words: { role: 'gain' } } },
   // 相撞的两个人里至少有一个没有蓄满，文字说明要按得更久
-  clashSmall: { sound: 'clash', effects: { burst: { count: 14 }, words: { role: 'loss' } } },
+  clashSmall: { sound: 'clashSmall', effects: { burst: { count: 14 }, words: { role: 'loss' } } },
   // 短的冲撞推开对手，文字说明要按得更久；长的冲撞把对手扔出去。
   // 相撞的时候，文字已经由 clash 写出，所以接着发生的是 clashPush 与 clashThrow
   push: { sound: 'push', effects: { burst: { count: 8 }, words: { role: 'loss' } } },
