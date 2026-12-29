@@ -6,8 +6,8 @@ Kept by `producer`. The lead writes the "Result" line when a wave ends, the time
 - Time budget in hours (48 for a jam): 48. The owner's side rests from hour 8:00 to 16:00 (08:00 to 16:00 UTC on 29 December) and from hour 32:00 to 40:00 (08:00 to 16:00 UTC on 30 December)
 - Weekly stop value, from the owner, for the weekly figure of the lead's model: none. The owner's side answered at hour 0:05 (00:05 UTC on 29 December): "No weekly stop from me."
 - Weekly stop value, from the owner, for the weekly figure of all models: none, by the same answer
-- Value of the project lead for this run: when a weekly figure reads 70%, the run stops at the next safe boundary
-- Fields of the usage event that hold the weekly figure of the lead's model and the weekly figure of all models, from the owner: not named by the owner. The fields read are `five_hour`, `seven_day` and the `utilization` under `usageScopes`, and the higher weekly figure is held against 70%
+- Value of the project lead for this run, since hour 16:42 (16:42 UTC on 29 December): when a weekly figure reads 90%, the run stops at the next safe boundary. The rule of the 5-hour window stays: no launch at 75% or above
+- Fields of the usage event that hold the weekly figure of the lead's model and the weekly figure of all models, from the owner: not named by the owner. The fields read are `five_hour`, `seven_day` and the `utilization` under `usageScopes`, and the higher weekly figure is held against 90%
 - Briefs the week holds at the start: 93 under 70% of `seven_day`, the higher weekly figure ("Forecast")
 
 ## Forecast
@@ -55,6 +55,10 @@ Sharing of the 25 briefs from the reading of hour 6:35. The packages and their r
 
 At 21 briefs the second rest, the repair row of the freeze with its card, and the readers in wave 2 go, in this order. The two packages keep their 9 briefs.
 
+### Forecast for the week at hour 16:41
+
+`seven_day` reads 62% at 16:41 UTC on 29 December, hour 16:41, and the stop value is 90%, so 28 points are left. At 0.71 points for one brief, the highest rate measured since the takeover, the week holds 39 briefs; at 0.6, the rate of wave 1, 46. Wave 2 takes up to 9 (this card, four rows, one cold play, three readers), the second full playtest 3, and the packages keep theirs: 1 for version 0.3.0 and 6 for the last package and the last day. `usageScopes` reads 41%.
+
 ## Clock and usage
 
 | Time | Hour on the clock | Row of the schedule | Exit test of the row met | Gates "not tested" or "open" | `five_hour` | `seven_day` | `usageScopes` |
@@ -74,12 +78,14 @@ At 21 briefs the second rest, the repair row of the freeze with its card, and th
 | 06:02 UTC, 29 December | 6:02 | 8 to 20: rows 3, 4 and 5, the measurement of the bots and the design record ended; the full check of `e6a645f0` failed in one place at hour 6:05 | no: no commit with all of Must has passed the full check | the same | 13% | 50% | 39% |
 | 06:35 UTC, 29 December | 6:35 | 8 to 20: row 6, from hour 6:06 to 6:42; the full check of `65d4d2db` passed at hour 6:45 in 3 minutes 55 seconds | no: rows 7 and 8 are open | the same | 19% | 52% | 40% |
 | 06:47 UTC, 29 December | 6:47 | 8 to 20: row 7 starts | no | the same | not read | not read | not read |
+| 16:41 UTC, 29 December | 16:41 | 8 to 20: since hour 16:03 the packages come first; package 1 (0.2.0 at `947c29ae`) exists and 0.3.0 is packed next; wave 2 begins at about hour 17:20. The lead's `usage.cost_usd` reads 47.63 | yes for wave 1: Must is on a commit that passed the full check | 1, 2, 3, 5, 6 not tested; 4 not tested by a person | 6% | 62% | 41% |
 
 Resets (the time of each, from the reading or from the owner):
 
 - 5-hour window: 04:40 UTC on 29 December, hour 4:40
 - 5-hour window: 09:40 UTC on 29 December, hour 9:40, and again every five hours: 14:40 UTC, hour 14:40, and 19:40 UTC, hour 19:40
 - Weekly figures: 09:00 UTC on 2 January 2027
+- 5-hour window, as read at hour 16:41: 20:20 UTC on 29 December, hour 20:20
 
 Changes the owner asked for (the time of the request, the time the change was checked in a browser):
 
@@ -135,13 +141,34 @@ The full check after row 8 follows at about hour 7:45, then the copy without a n
 
 Usage through the wave: `five_hour` read 19% at hour 6:35 and `seven_day` 52%. The closing readings stand in the "Result" line.
 
-Wave 2 (from the owner's return at hour 16:00 to hour 19:00):
-
-- Hours 16:00 to 17:00: rows of wave 1 that stayed open, then look step 8, the theme in the room (`game-artist`), and step 7 without the footprints.
-- Hours 17:00 to 18:00: `/playtest` with a cold play and three readers of the theme.
-- Hours 18:00 to 19:00: repairs of what the cold play found, by the owner of each file.
-
 Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): `npm run check` passed on `769bc36e` at 07:44 UTC, hour 7:44, in 4 minutes. `five_hour` from 3% to 23%, `seven_day` from 47% to 53%, `usageScopes` from 37% to 40%, from the takeover to the closing check, with every other session of the account inside the weekly figures. Ten briefs ran in that time (rows 1, 3 to 8, the round, `producer`, `game-designer`) beside the lead itself: 2.0 points of `five_hour` and 0.6 of `seven_day` for one brief with its share of the lead. Minutes lost: 132 by the stop of the former lead, the full check that failed at hour 6:05 was repaired inside row 6 and its minutes were not measured apart; none by usage, push or the owner. Rows 1 to 8 are committed, and no row waits.
+
+## Wave 2
+
+Goal (what the player can do after this wave): the screen says what happens, and the room is a home.
+
+Written at 16:51 UTC, hour 16:51. The owner's side was asked three questions at hour 15:59 and answered "No answer from me: go on by your own rule.", so the recommended choices of the morning record count. Rows run one after another from about hour 17:20, because they touch the same files. Each agent takes its own checkout, pushes each commit to `checkpoint/practice-run-out-you-go-2026-12-29` and names files relative to `out-you-go/`. A row starts when the row above is committed and `five_hour` reads below 75%.
+
+| Row | Agent | Writes | Step | Waits for | Exit test | Commands | Tier | Clock limit, minutes | Hours, planned |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | `gameplay-engineer` | `src/rules.js`, `src/tuning.js`, `src/locales.js` (texts of the result), `tests/rules.test.mjs`, `tests/measure-rounds.mjs`, `DESIGN.md` (line 74, the noHop value, "Numbers of the build") | "Threw out" counts only throws that hit a rival inside the walls. A press that begins in the snow or within `snow.noHopSeconds` after getting up, and is let go before the run-up is full, gives no short dash. `noHopSeconds` is 0.3, with the range 0.15 to 0.5 in a comment of `src/tuning.js`: night item 9 read 2.13 late presses a stay with a stop 0.3 s after getting up and 1.00 with 0.15 s | the pack of 0.3.0 | Unit tests: a throw on a rival outside leaves `throws` at 0 and one on a rival inside makes it 1; a press within 0.3 s, also one held since the snow, gives no dash, and a press at 0.35 s gives a short dash. `node tests/measure-rounds.mjs` before and after, both tables in the report, with N2 at 92% or more and E2 at 120 or more for both bots | `npm run check:quick`; `npm run check:layout` after a change of a text; `node tests/measure-rounds.mjs` | judge | 30 | 17:20 to 17:50 |
+| 2 | `game-artist` A | `src/scenes/play-scene.js`, `src/art.js`, `src/looks/`, `tests/browser.mjs` | One inside and one outside, closer than 44 px with a wall between them: the figure inside is drawn on top and carries a clear sign | 1 | A browser check places the two at y 267.5 and y 270 on the top wall, in both seats: the one inside has the higher depth and the sign shows; apart, the sign is hidden | `npm run check:quick`, `npm run check:layout`, `npm run check:look -- --short torn-sampler`, at the end `npm run check:look -- torn-sampler`, `node tests/browser.mjs` | build | 25 | 17:50 to 18:15 |
+| 3 | `game-artist` B | `src/looks/torn-sampler.js`, `src/art.js`, `src/scenes/play-scene.js`, `src/feel.js`, `tests/torn-sampler.test.mjs` | Look step 8: coats, slippers, pencil marks, `mug`, `mug-two`, by the picture that the run chose at hour 2:28 | 2 | No box of a part meets a doorway or the fire, and each mug is back in its place 0.2 s after a throw | `npm run check:quick`, `npm run check:layout`, `npm run check:look -- --short torn-sampler`, at the end `npm run check:look -- torn-sampler` | build | 25 | 18:15 to 18:40 |
+| 4 | `game-artist` C | `src/events.js`, `src/feel.js`, `src/art.js`, `src/looks/torn-sampler.js`, `src/person.js`, `src/scenes/play-scene.js`, `tests/events.test.mjs` | Look step 7 without the footprints: rows 7, 8, 10 and 11 of "When a press gives nothing", with the cloud of breath, the drawn key and the bending fire where they are still missing | 3 | A test with fixed states reads the sign of each of the four rows, with `breath`, `key-up` and `key-down`, and one of `fire-left` and `fire-right`, on the screen | the commands of row 3 | build | 30 | 18:40 to 19:10 |
+| 5 | `playtester`, then three readers | the reports under `docs/ggj-2027/practice-6-2026-12-29/reports/` | After the lead's full check: `/playtest` with one cold play (tier `build`, F-16; figures, walls and openings may be read from the running game, no design is read) and three readers of the theme | 4, the full check | The report holds three full rounds with at least one hit and a restart by key; each of the three readers states what the game is about, and the report counts how many name home | the steps of `/playtest` | build | 30 | 19:20 to 19:50 |
+
+The full check runs from about hour 19:10 to 19:20.
+
+**When the wave runs late.** If the last commit of the rows cannot come by hour 19:10, or the cold play cannot end by hour 20:00, this is cut, from the top:
+
+1. Row 4: the bending fire, then the cloud of breath, then the whole row.
+2. Row 3: the pencil marks and the slippers; coats and mugs stay.
+3. Row 2: the sign; the inside figure on top stays.
+4. Two of the three readers.
+
+Row 1, the full check and the cold play stay.
+
+**The second full playtest, hours 20:00 to 24:00, then has to answer:** does the result count and the end of the digging behave as the tests of row 1 say in real play on the session build; can the one inside be told at a wall; does a player say after a lost clash that the other one held longer; do readers name home from the room; do rows 8, 10 and 11 read without what row 4 left out; which row of Must or Should is still missing; which cut proposal is open at the freeze. Gates 1, 2, 3, 5 and 6 stay "not tested" without a person.
 
 ## Night list
 
