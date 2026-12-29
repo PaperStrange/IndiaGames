@@ -1,0 +1,8 @@
+holding | Aside v Act: 38.3 / 58.3; throws 7.9 / 9.2; the rival's dashes: wall 1.6, throw 9.3, nobody 1.1
+holding | Aside from the rise v Act: 46.0 / 50.5; throws 8.6 / 6.4; the rival's dashes: wall 2.0, throw 6.5, nobody 1.2
+holding | Aside from the rise 0.15 late v Act: 56.3 / 41.3; throws 8.8 / 6.2; the rival's dashes: wall 2.1, throw 6.2, nobody 1.1
+holding | Act 0.15 late v Act: 60.0 / 38.3; throws 10.3 / 8.5; the rival's dashes: throw 8.6, nobody 1.6, wall 1.6
+holding | Aside 0.15 late v Act: 40.8 / 56.0; throws 7.8 / 8.8; the rival's dashes: wall 1.7, throw 8.9, nobody 1.1
+holding | Aside from the rise 0.3 late v Act: 50.8 / 47.8; throws 7.6 / 6.4; the rival's dashes: wall 2.1, throw 6.5, nobody 1.3
+holding | Act 0.3 late v Act: 17.8 / 79.5; throws 7.0 / 11.8; the rival's dashes: throw 12.0, wall 1.6, nobody 1.5
+holding | Aside 0.3 late v Act: 36.8 / 62.3; throws 6.6 / 9.6; the rival's dashes: wall 1.7, throw 9.7, nobody 1.4

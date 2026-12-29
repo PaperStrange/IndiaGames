@@ -1,0 +1,1 @@
+salts 01, 12000 rounds from 200000: player 1 47.9, player 2 48.4; difference 0.5 +- 1.8; warmth 29.45 / 30.02, difference 0.57 +- 0.44
