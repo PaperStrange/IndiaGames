@@ -1,5 +1,67 @@
 # Restart record, 23 December 2026
 
+## Checkpoint of 29 December 2026, 17:50 UTC
+
+Written by an agent, the project lead, at the owner's word of that hour: "The safe checkpoint is needed". The work goes on after it. A session that continues without this conversation reads this section first, and then the entries of 28 and 29 December in the record below.
+
+**Where the next session opens.** On `main`, because the roles and the routines stand there. This record is `jam-readiness-2026-12-22/RESTART.md` on the branch `ccr-b5f9f96b-8jmijd`, and the lead's helper scripts stand in `lead-tools-2026-12-26/` on the same branch. The lead's findings go into this file.
+
+**Branches and commits, read back from the remote at 17:47 UTC.** Everything is pushed except what "Outside git" lists.
+
+| Branch | Commit | What it holds |
+|---|---|---|
+| `main` | `9473968` | The public site. Nothing is merged since 28 December, 20:57 UTC; it stays unchanged until the final report of Practice 6 has come. |
+| `ccr-b5f9f96b-8jmijd` | `5d19369`, then the commit of this section | This record and the lead's tools. |
+| `research/first-play-with-friends-2026-12-29` | `44e25e6` | Pull request 129, a draft with the verdict "ready": the cards G-46 to G-50 and M-9, the play notes, the lines of the plan. It merges when `main` opens. |
+| `checkpoint/practice-run-out-you-go-2026-12-29` | `09379cd` | Practice 6: the game, the note, the records and the sheets of both packages. |
+| `checkpoint/practice-6-watch-2026-12-29` | `3ddbd46` | The watcher's rows. |
+| `checkpoint/practice-6-stand-in-2026-12-29` | `49b5fa2` | The record of the answers in the owner's place. |
+| `plan/starter-demo-build-2026-12-23` | `cb0dad0` | Pull request 105, the stage build, a draft with the verdict "ready"; with it the pull requests 95 (`86090c0`, branch `plan/credits-in-readme-2026-12-26`) and 97 (`ce0ea6e`, branch `plan/credits-rule-2026-12-26`). They merge on 3 January. |
+| `checkpoint/starter-workshop-state-2026-12-27` | `1d4119f` | The starter workshop's own state. |
+| `checkpoint/genre-demos-direction-2026-12-29`, `checkpoint/genre-demos-solo-2026-12-29`, `checkpoint/step-back-2026-12-29` | not on the remote at 17:47 UTC | Each is written by one of the three workflows below at its end. |
+
+**Source commits of the builds named here.** The owner's files 3 and 4: the starter's sample at `79aa0ff` and Same Potato at `6742fce` (SHA-256 `9c8755d2…d2340f` and `2af0b5cb…c6dfa6`). The packages of Practice 6: version 0.2.0 at `947c29ae` and 0.3.0 at `1390f000`, with their hashes in `out-you-go/SUBMISSION.md` on the run's branch.
+
+**Outside git, on this machine.**
+- `.scratch/board-3/index.html`, the source of the jam plan board. Its second copy is the page itself (slug `eaff0c18-1035-4125-a6d1-d4d66e9bd628`, live version `1798563309-63dc`), read back with `read_artifact`; its checks stand in the lead's tools.
+- `.scratch/table/files/3-sample-79aa0ff.html` and `4-same-potato-6742fce.html`: made again by the `make_file` commands of `docs/ggj-2027/REHEARSAL-2.md`, "The standby rule". The owner holds both.
+- `.scratch/genre-demos/` and `.scratch/step-back/`: the working files of the three workflows. Their results reach the three checkpoint branches at the end. Before that they are lost with the machine, and the work starts again from the briefs in the entry "The owner's new priority" below.
+- `.scratch/site-words.txt` and `.scratch/model-words.txt`, the two word lists of the checks: never pushed, lost with the machine. The owner gives the words of the site again.
+- `.scratch/site-hours.md`: hour 0:00 of Practice 6; lost with the machine. The run's note on its branch holds the same hour.
+- `.scratch/commit-trailers.txt`: the two trailer lines of a commit of this session, written again from the session's own rule.
+
+**Done on 29 December, each with its check.**
+- The board has three views and shows the day's state: both of its checks end with 0 problems in four runs each (the entry "The board has three views").
+- The usage is measured by the sessions' cost counters (the entry "Usage, measured on 29 December").
+- Practice 6 gave a first night with nothing left open, the takeover after the planned stop of its lead, and both packages, one made again with equal hashes (the entries on Practice 6).
+- The first play by people is recorded in the owner's words, and its cards read "ready" in pull request 129.
+- The follow-up to the owner's site went out, by another chat of the owner.
+
+**Changed and unchecked.**
+- Both merge scripts send the header `Time-Zone: Etc/UTC`; the first merge shows whether GitHub honours it.
+- The comment button of the board has never been pressed on the platform.
+- In the workflows `genre-demos-direction` and `genre-demos-for-one-player` the design challenge is written by a reviewer agent that has no tool for writing files. Before the final briefs are trusted, check that `.scratch/genre-demos/CHALLENGE-DESIGN.md` and `.scratch/genre-demos/solo/CHALLENGE-SOLO-DESIGN.md` exist; where one is missing, one agent writes that challenge and one repairs the briefs.
+
+**In progress, with the next steps in their order.**
+1. Three workflows run in the lead's session: `genre-demos-direction` (run `wf_b76eaca7-fa4`, since 17:35 UTC), `genre-demos-for-one-player` (run `wf_12fb6996-ef5`, since 17:44 UTC) and `step-back-with-structured-sources` (run `wf_b871405a-a50`, since 17:47 UTC). Each ends with a notification and with a pushed branch. The lead reads a result with `python3 .scratch/workflow-read/print-results.py <journal>`; the journal of a run lies in the session's own folder, under `subagents/workflows/<run id>/journal.jsonl`. A session on another machine reads the three branches; a branch that is missing means that its workflow did not end.
+2. Set the report of the step back beside the briefs and change a brief where a finding asks for it. Show the owner the slate, four demos for two players and two for one, a shopkeeper sim among them, together with the findings. Then create run sessions on the middle model, two demos each, each with a brief of its own. A demo is done when its full check passes, an agent has played it cold once, and a single file opens without a network, with its SHA-256 recorded. Then the files go on the play shelf, and the owner gets the half page for the evening with friends.
+3. Practice 6 ends at a safe point; its lead was told so at 17:33 UTC. When its final report has come: the routine queue reads the four records and routes the findings, the lead archives the three chats and turns off `trig_01FhTibzdQhW9ZbjvHGfw8ch`, and `main` is free again.
+4. The second usage reading at 18:10 UTC (`trig_013ujJuEXZ31tSZoerhu3u3R`), against snapshot A.
+5. The next update of the board, by the list in the entry on the play log.
+6. The work of 31 December (`trig_012n2aF9UohyL7jWVTnXTFZm`) and of 2 January (`trig_01RW7VJiUr89eQsZTVJoZVcN`).
+
+**Usage.** The week read 63% at 17:00 UTC, and the meter of the lead's own model 41%. One point of the week is about $29 of estimated cost, and a long turn of the lead costs $15 to $20. No agent starts from 75% of the 5-hour window ("The reading" in `docs/ggj-2027/SWARM.md`).
+
+**Open pull requests, sessions and the deployment.** The pull requests 129, 105, 95 and 97 are drafts, as the table says. Three sessions stand (routine queue, starter workshop, rehearsal desk); the three chats of Practice 6 close after its final report. The public address serves `main` at `9473968`, read back on 28 December.
+
+**Waiting for the owner.** Whether the art director may look at screenshots of the team's own demos (asked on 29 December as A or B); the small steps that the board lists under "Yours".
+
+**Reserved for people.** Play, listening, the fluent review of Japanese and Simplified Chinese, devices in a hand, approvals.
+
+**Paused by the owner, and it stays paused.** The repair of the legacy candidate address, the preview server of Briar & Barter, an additional code owner, 3D in Tom's Notebook until after the jam, and since 29 December every other running task of the owner's account except the session of one other project.
+
+## The record since 23 December 2026
+
 State at 20:30 UTC, for the session that continues the lead's work. The other files of this folder are working records: the maps and plans of 22 December, the pitch drill, the owner's answers, and the working copies of the plan of 23 December and of the study of showings. Both of these stand on `main` in `docs/jam-readiness-2026-12-23/`, and `main` is the version that counts. The timetable of the owner's site stays out of this repository, like its name: files give hours of the last day counted from the hour of the demos.
 
 ## From the owner
@@ -148,6 +210,8 @@ State at 20:30 UTC, for the session that continues the lead's work. The other fi
   - Step A, the design step, runs since 17:35 UTC as the workflow `genre-demos-direction` (run `wf_b76eaca7-fa4`) in the lead's session (twelve agents on the middle model): an inventory of the games that exist; studies of game direction, look, sound and value; three slates of six genres (the owner's rule tricks first, the friends' words first, the outside first); one judge; two challenges (the design, and whether it can be built on the starter); final briefs. Working files in `.scratch/genre-demos/`; result on the branch `checkpoint/genre-demos-direction-2026-12-29`, folder `docs/genre-demos-2026-12-29/` (`README.md`, `BRIEFS.md`, `LOOKS.md`, `SOUND.md`, `VALUE.md`, `DIRECTION.md`, `INVENTORY.md`, `EVENING.md`).
   - The seven conditions of every demo, from the friends' and the owner's words: C1 the rule is recognised within ten seconds, and a picture of the tenth second shows what can be won or lost; C2 two players at one keyboard feel each other at every moment; C3 a count board across the sitting; C4 two ways to win, each with a counter; C5 something named differs between the first and the seventh round; C6 the main action has one textured sound that pleases by itself and differs a little each time; C7 a round lasts 45 to 90 seconds.
   - Step B, after the briefs: run sessions on the middle model, two demos each, each with a brief of its own (why, files, exit test, report, level, end); exit test of a demo: the full check passes, one cold play by an agent, a single file that opens without a network, its SHA-256 recorded. Step C: the lead puts the files on the play shelf and gives the owner the half page for the evening (rounds played, first laugh or shout, each friend's top three). Step D: the owner narrows to three after people have played; every remark becomes a card the same day.
+  - The owner, about 17:42 UTC: "The safe checkpoint is needed, and the multiplayer mod is not always right for different game (for example, probably stolen: cyberpunk shopkeeper sim, it has a great game built production and shop operation system with different side stories)". The lead's reading: some kinds of game are better for one player, and a shopkeeper sim with a production system, a system for running the shop and side stories is the owner's example; "probably stolen" is read as an idea taken from an existing game, which the team answers with a design of its own in that genre. The checkpoint is the section at the top of this file. The workflow `genre-demos-for-one-player` (run `wf_12fb6996-ef5`, eight agents) writes two briefs for one player, the shop sim first, with the conditions S1 to S7 (the seven conditions for one player: a ledger across the sitting in the place of the count board, days of 45 to 90 seconds); result on the branch `checkpoint/genre-demos-solo-2026-12-29`.
+  - The owner, about 17:45 UTC: "Get help from structured game design ebook or courses and then step back on all of decisions, feedback and game demos we have built so far, I believe you could find something unique in your view, not all in mine". The workflow `step-back-with-structured-sources` (run `wf_b871405a-a50`, twelve agents) reads two free structured courses and four classic texts in full, writes the record of the project's decisions, feedback and demos, takes four independent views (the player, the systems, the process, the outsider who argues the opposite of the owner's and the lead's beliefs), checks every finding against the records, and writes a report with five to seven findings and their chains of reasoning; result on the branch `checkpoint/step-back-2026-12-29`. The findings are set beside the briefs before a demo is built.
   - Vision: by the owner's words of 20 and 22 December, agents may open screenshots of trending indie games for a look study. Pictures of the team's own demos need the owner's own word, asked on 29 December.
 - The owner's play log of 29 December, about 16:50 UTC, with the yes to one more reading at rehearsal 3 ("Approve the adding of one reading to rehearsal 3"): "the game playing for last night came out with good news and several concerns: my friend told me it was so attractive in multiplayer's mod due to the competition and easy recognition on game ruler and it was prefectlyserved as mini casual game for killing time with friends. However, due to the lack of content and simple winning strategies, people may get bored after playing maybe 6 or 7 (It was also strange there was not a count board, which was common on party game)". It is the first word of players on a game of the team: one session with friends at the owner's table on the evening of 28 December, the owner's time, told by the owner. The log names no game; the lead asked once, together with the four other readings of the sitting (keyboard and sound, Tom's Notebook, "Would you leave the sound on?", the first words on how the games were made).
   - Sent on at 16:52 UTC: the routine queue writes the entry in the play notes, at most five cards, and the lines of the plan and of `CLAUDE.md` in a draft pull request that merges on 31 December. The rehearsal desk added the reading through a video call as part 5, and the room for "who was ahead in rounds" as part 6, to its own reminder of 5 January (`trig_01At7yZ9RDruENVMYsLU4yE6`, whose text only the desk can change) and confirmed it at 16:53 UTC; the text for that friend is due to the lead by the evening of 5 January.
