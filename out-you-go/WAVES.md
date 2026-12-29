@@ -98,7 +98,7 @@ The full check, the copy without a network and the message to the owner's side f
 
 Reading at each launch, as a forecast from 60% at hour 2:29 and 7 points for one brief: hour 2:57, rows 1 and 2, 63%; hour 3:43, row 3, 74 to 77%; hour 4:42, rows 4 and 5, about 5%; hour 5:20, row 6, about 25%; hour 6:08, row 7, about 35%; hour 6:40, row 8, about 42%; end of the wave about 50%. `seven_day` at hour 7:15: 46 to 58%, from 40% at hour 2:29, under 70%.
 
-Wave 2 (from the owner's return at hour 8:00 plus rest, 16:00 to 19:00):
+Wave 2 (from the owner's return at hour 16:00 to hour 19:00):
 
 - Hours 16:00 to 17:00: rows of wave 1 that stayed open, then look step 8, the theme in the room (`game-artist`), and step 7 without the footprints.
 - Hours 17:00 to 18:00: `/playtest` with a cold play and three readers of the theme.
