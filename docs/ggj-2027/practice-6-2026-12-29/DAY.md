@@ -23,6 +23,8 @@ Hour 0:00 is 00:00 UTC on 29 December 2026. U is hour 46:00, 22:00 UTC on 30 Dec
 | Wave 1, rows 1 to 6, with the full check | 8:00 to 20:00 | 05:05 UTC, 5:05 | 06:45 UTC, 6:45 | 100 |
 | Round of wave 1, the question on the rule, the two cuts | after each wave | 06:46 UTC, 6:46 | 07:05 UTC, 7:05 | 19 |
 | Wave 1, rows 7 and 8, with the full check and the third copy | 8:00 to 20:00 | 06:46 UTC, 6:46 | 07:44 UTC, 7:44 | 58 |
+| First rest: four night lists | rest | 07:44 UTC, 7:44 | 09:26 UTC, 9:26 | 102 |
+| First rest: no agent, the lead waits | rest | 09:26 UTC, 9:26 | 15:58 UTC, 15:58 | 392 |
 
 ## The takeover
 
