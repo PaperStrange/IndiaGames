@@ -124,6 +124,7 @@ The fields are named as in the usage event: `five_hour`, `seven_day`, and the `u
 | 15:58, the morning | 15:58 | 2%, resets at 20:20 | 61% | 40% | 318,804, with a threshold of 367,000 | `cf94608d-41be-4d9c-be73-c6990978b60c` |
 | 16:41, package 1 | 16:41 | 6%, resets at 20:20 | 62% | 41% | 238,155, with a threshold of 367,000; `usage.cost_usd` 47.63 | `6ad3cb3d-ba35-4eee-a739-9aec3aed63e8` |
 | 17:00, package 2 | 17:00 | 8%, resets at 20:20 | 63% | 41% | 322,434, with a threshold of 367,000; `usage.cost_usd` 50.84 | `6ad3cb3d-ba35-4eee-a739-9aec3aed63e8` |
+| 17:11, wave 2, row 1 done | 17:11 | 10%, resets at 20:20 | 63% | 42% | 352,958, with a threshold of 367,000; `usage.cost_usd` 54.88 | `6ad3cb3d-ba35-4eee-a739-9aec3aed63e8` |
 
 ## Night lists
 
