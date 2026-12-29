@@ -53,7 +53,7 @@ test('two rounds by keys: start, first steering, first action, result, restart a
     [36000, 'gap', { milliseconds: 900 }],
     down(39000, 'Enter'),
     enter(39100, 'play', { mode: 'duo', inputs: ['keys', 'keys'] }),
-    enter(50000, 'over', { reason: 'noLives' }),
+    enter(50000, 'over', { reason: 'timeUp' }),
   ]);
   const measures = readMeasures(session);
   assert.equal(measures.secondsToStart, 4);
@@ -61,7 +61,7 @@ test('two rounds by keys: start, first steering, first action, result, restart a
     measures.rounds.map(({ seconds, reason }) => ({ seconds, reason })),
     [
       { seconds: 30, reason: 'timeUp' },
-      { seconds: 10.9, reason: 'noLives' },
+      { seconds: 10.9, reason: 'timeUp' },
     ],
   );
   assert.deepEqual(measures.rounds[0].players, [
