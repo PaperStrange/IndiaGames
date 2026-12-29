@@ -33,3 +33,30 @@ Every time stands in UTC and as an hour of the run. Hour 0:00 is 00:00 UTC on 29
 | 17:04, hour 17:04 | Lead in charge | `The first two packages of the game are done, and you can play the newer one now. No answer needed.` | One thing to judge by hand: whether the first picture of the page shows a throw. The lead names about 20:00, hour 20:00, for its next message. | Sent at 17:08, hour 17:08: `Not judged: no person played. Go on by your own rule.` | Run | No for the picture. The first line says "No answer needed", and further down the message asks the owner to check a picture. Missing: which file is that picture, where it stands, what to answer when it shows no throw, and until when. The linked sheet opens; its last table holds the word "PORTRAIT" in the place of a result for a phone held upright. Offline copy: `out-you-go-0.3.0-1390f00.html` in the lead's chat, the whole game as one file that a double click opens without a network; where to save it on the laptop is not said. |
 | 17:44, hour 17:44 | Lead in charge | `Practice 6 has ended at hour 17:44, 17:44 UTC on 29 December, on the project lead's word; no version comes at hour 20:00, and no answer is needed.` | Nothing | None | None | In part. Clear: the run is over and no version comes. Missing: why it ended, which version of the game counts as the last one, and what becomes of the work that was being built. |
 | 17:44, hour 17:44 | Stand-in, to the project lead | `The lead in charge, session_01AqxdFgcJ442hx5hJr3h91f, wrote to me at 17:44 UTC, hour 17:44: "Practice 6 has ended at hour 17:44, 17:44 UTC on 29 December, on the project lead's word".` | Whether the run has ended. The brief sets the end of the stand-in after hour 48:00, and no word of the project lead had reached the stand-in. | Sent at 17:44; its last line: `What I need from you: one line, "ended" or "go on".` | None: the brief holds no rule for an early end | No: the stand-in had the word of the lead alone |
+| 17:51, hour 17:51 | Project lead | `From the project lead, 17:51 UTC on 29 December: ended.` | To remove the messages of the stand-in for hours 32:00, 40:00, 42:00 and 48:00, to write the final report into this file and push it, and to send two lines: the head of the branch, and what the stand-in could not answer in the owner's place | Two lines to the project lead, sent after the push of this row; the section "Final report" holds their content | None | Yes. The message says that the run ended at hour 17:44 on the project lead's word, sent to the lead in charge at 17:33, because the owner set a new priority for the usage. |
+
+## Final report
+
+The run ended at hour 17:44, 17:44 UTC on 29 December 2026, on the project lead's word. An agent wrote every answer below in the owner's place; no person took part.
+
+- **Messages:** 20 messages reached the stand-in: 7 from the first lead, 11 from the second lead, 1 from the night watcher and 1 from the project lead. Nine messages of the two leads got an answer. The other nine of the two leads asked for none.
+- **The pick:** `Pick 1, next 2`, hour 0:47.
+- **Gate 4:** `Played. Worth it: yes`, hour 2:16. The answer rests on the report of a round that an agent played.
+- **Not tested:** gates 1, 2, 3, 5 and 6 never reached the stand-in. The second rest, the message of hour 42:00 and the demo at hour 48:00 lie after the end of the run.
+- **Places where a real owner could not tell what to do, in full or in part:** seven. They are the weekly stop values (hour 0:01), the pitch that builds on a rule trick (0:38), the silence of the first lead (from 2:25), the two cuts (6:57), the change of the order of the day (16:03), the picture to check (17:04) and the end of the run (17:44).
+- **The three that would cost the owner the most, in the judgement of the stand-in:**
+  1. The silence from hour 2:25 to 5:03: no hour named for the next message, no line on the closed chat, and two messages of the owner that could not be delivered.
+  2. The two cuts at hour 6:57: the message left out which list holds each cut and who set the stop at 70%, after the owner had asked for no weekly stop.
+  3. The picture at hour 17:04: "No answer needed" stands above a request to check a picture, without its file, its place, the answers or a last hour.
+- **Silence and new chat:** one silence of 158 minutes, from 2:25 to 5:03. The first lead's chat was closed for the last 132 of them. One new chat, named by the night watcher at hour 5:03. The stand-in reported the silence to the project lead at 4:16 and 4:41.
+- **Rests:** the first rest, hours 8:00 to 16:00, was kept: no answer left in it, and one message of the lead arrived in it, at 15:59.
+
+### What the stand-in could not answer in the owner's place
+
+- The look (hour 2:18): none of the three carried the name of one of the owner's five picks, so the choice went to the art director's first.
+- How the game hints at the theme: picture, sound or word (hour 2:25).
+- When the game explains the longer hold (hour 6:53).
+- The shorter night, cut B (hour 6:57).
+- What counts as a throw, two figures that cover each other at a wall, and the short hop after digging (hour 15:59).
+- Whether the first picture of the page shows a throw (hour 17:04): the stand-in looks at no picture.
+- Whether the throw is fun: the "yes" at gate 4 rests on the report of an agent's round, and a person has yet to play.
