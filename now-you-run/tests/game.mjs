@@ -16,11 +16,6 @@ export const PLAYER_KEYS = {
   ],
 };
 
-// 检查的输出里使用的名称：动作（玩家 to pounce，一个玩家 pounces），以及跑的玩家走到上面就得分的对象
-export const ACT = 'pounce';
-export const ACTS = 'pounces';
-export const GOAL = 'cheese';
-
 // 一次动作开始之后，这么多秒的游戏时间里不能再动作
 export const ACT_COOLDOWN_SECONDS = TUNING.pounce.cooldownSeconds;
 
@@ -72,12 +67,8 @@ export const MAIN_ACTION_SOUND = 'pounce';
 export const LOUD_SOUNDS = ['catch', 'over'];
 export const PLAYER_SOUNDS = ['ready', 'eat', 'pounce', 'refuse', 'turn', 'calm', 'catch', 'home'];
 
-// 场地上全部的 GOAL
-export const goalsOf = (round) => round.cheeses.filter(({ restSecondsLeft }) => restSecondsLeft === 0);
-
-// 结算画面的 result 里一个玩家的成绩：走到 GOAL 上面的次数，以及写成输出里的文字
-export const goalCount = ({ cheeses }) => cheeses;
-export const describeTally = ({ catches, cheeses }) => `catches ${catches}, cheese ${cheeses}`;
+// 场地上能吃的全部 cheese
+export const cheesesOn = (round) => round.cheeses.filter(({ restSecondsLeft }) => restSecondsLeft === 0);
 
 // 以下的函数在页面里执行，由 installGameReader 放进每一个页面。检查与页面里的记录器都通过它们认识游戏。
 //
@@ -137,11 +128,6 @@ function describeEffects() {
   };
 }
 
-// performAct(index) 让玩家 index 动作一次，与动作键调用 play scene 的同一个函数
-function performAct(index) {
-  window.game.scene.getScene('play').pounce(index);
-}
-
 // learnLesson(index, id) 让玩家 index 的教学换成下一项，与他做到教学 id 时 play scene 调用的是同一个函数
 function learnLesson(index, id) {
   window.game.scene.getScene('play').lessons.learn(index, id);
@@ -179,7 +165,7 @@ function setTally(mode, wins, draws) {
   window.game.registry.set(`tally-${mode}`, { wins, draws, lastLeader: 0 });
 }
 
-const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, learnLesson, endRound, listFigures, listMovingTexts, setTally];
+const PAGE_FUNCTIONS = [describeRound, describeEffects, learnLesson, endRound, listFigures, listMovingTexts, setTally];
 
 // 在 page.goto 之前调用
 export const installGameReader = (page) => page.addInitScript(PAGE_FUNCTIONS.map((pageFunction) => `window.${pageFunction.name} = ${pageFunction};`).join('\n'));

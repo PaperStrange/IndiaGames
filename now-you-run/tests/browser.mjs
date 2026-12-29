@@ -13,7 +13,7 @@ import { MODE_GOAL_KEYS, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.
 import { hunterIndex, PREY, roundResult, step as stepRules, turningAnimal } from '../src/rules.js';
 import { STEP_MILLISECONDS, STEPS_PER_SECOND } from '../src/steps.js';
 import { SECOND_VERSIONS, tuneRound, TUNING } from '../src/tuning.js';
-import { ACT_KEY_NAMES, BOTS, goalsOf, OPENING_SECONDS, PLAYER_KEYS, PLAYER_TEXTURES, readResult, readRound } from './game.mjs';
+import { ACT_KEY_NAMES, BOTS, cheesesOn, OPENING_SECONDS, PLAYER_KEYS, PLAYER_TEXTURES, readResult, readRound } from './game.mjs';
 import { FLOORS, PHONE_VIEWPORT } from './look-measures.mjs';
 import { openStepped, openTitle, watch, watchAudio } from './page.mjs';
 import {
@@ -433,7 +433,7 @@ async function checkCatchAndCheese(browser) {
   // 现在追的是玩家 1。规则在 Node 里走同样的路，选出途中不经过 pad 的一块 cheese
   const chooseCheese = async (index, isWanted) => {
     const round = await read();
-    for (const cheese of goalsOf(round)) {
+    for (const cheese of cheesesOn(round)) {
       const events = await planWalk(round, index, cheese, tuning);
       if (isWanted(events.map(({ id }) => id))) return { round, cheese };
     }
@@ -446,13 +446,13 @@ async function checkCatchAndCheese(browser) {
   const forHunter = await chooseCheese(hunter, isClear);
   const onCheese = await walkTo(hunter, forHunter.cheese);
   assert.equal(onCheese.players[hunter].score, forHunter.round.players[hunter].score, 'the hunter walks over cheese and gets no point');
-  assert.ok(goalsOf(onCheese).some(({ x, y }) => x === forHunter.cheese.x && y === forHunter.cheese.y), 'the cheese stays under the hunter');
+  assert.ok(cheesesOn(onCheese).some(({ x, y }) => x === forHunter.cheese.x && y === forHunter.cheese.y), 'the cheese stays under the hunter');
 
   const forRunner = await chooseCheese(runner, (ids) => isClear(ids) && ids.filter((id) => id === 'eat').length === 1);
   const fed = await walkTo(runner, forRunner.cheese);
   assert.equal(fed.players[runner].score, forRunner.round.players[runner].score + tuning.cheese.score, 'cheese gives the runner a point');
   assert.equal(fed.players[runner].cheeses, forRunner.round.players[runner].cheeses + 1);
-  assert.equal(goalsOf(fed).length, goalsOf(forRunner.round).length - 1, 'the cheese is gone');
+  assert.equal(cheesesOn(fed).length, cheesesOn(forRunner.round).length - 1, 'the cheese is gone');
   assert.ok((await readWords(page)).includes(`+${tuning.cheese.score}`), 'the point of a cheese shows on the field');
   passed(`the runner eats and gets ${tuning.cheese.score}, the hunter walks over cheese and leaves it`);
   await page.close();
@@ -646,7 +646,7 @@ async function checkRestart(browser) {
 async function checkChanges(browser) {
   const checks = {
     'hungry-times': async ({ tuning, read }) => {
-      assert.equal(goalsOf(await read()).length, tuning.cheese.count);
+      assert.equal(cheesesOn(await read()).length, tuning.cheese.count);
       return `${tuning.cheese.count} pieces of cheese`;
     },
     'fat-catch': async ({ tuning, catchRival }) => {
