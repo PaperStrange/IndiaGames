@@ -58,24 +58,31 @@ function showLightTitle() {
 }
 
 // 在 build 的页面里运行：标题画面出现之后创建许多马上不再使用的 element，直到浏览器的 garbage collection 清除了一个没有变量引用的
-// MediaStreamAudioSourceNode。script 在开始录音之前等待标题画面 1 秒，清除在这段时间里发生。
-// 一局开始时它仍然存在，这个 build 就没有检查到任何事，页面因此报告错误，script 停止
+// MediaStreamAudioSourceNode，FinalizationRegistry 报告这次清除。它要发生在录音的 AudioContext 开始运行之前，
+// 否则这个 build 没有检查到任何事，页面因此报告错误，script 停止
 function collectGarbageOnTitle() {
   const ELEMENTS_PER_STEP = 20_000;
   const STEP_MILLISECONDS = 5;
   const context = new AudioContext();
-  const makeUnheldSource = () => new WeakRef(context.createMediaStreamSource(context.createMediaStreamDestination().stream));
-  let unheldSource;
+  let isWatching = false;
+  let isCollected = false;
+  const registry = new FinalizationRegistry(() => { isCollected = true; });
+  const watchUnheldSource = () => {
+    registry.register(context.createMediaStreamSource(context.createMediaStreamDestination().stream), 'source');
+    isWatching = true;
+  };
   const timer = setInterval(() => {
-    const scenes = window.game?.scene;
-    if (scenes?.isActive('play')) {
+    if (isCollected) {
       clearInterval(timer);
-      throw new Error('no garbage collection ran on the title screen');
+      return;
     }
-    if (!scenes?.isActive('title')) return;
-    unheldSource ??= makeUnheldSource();
+    if (window.roundSound.context.state === 'running') {
+      clearInterval(timer);
+      throw new Error('no garbage collection ran before the sound recording');
+    }
+    if (!window.game?.scene.isActive('title')) return;
+    if (!isWatching) watchUnheldSource();
     for (let count = 0; count < ELEMENTS_PER_STEP; count += 1) document.createElement('div').append('text');
-    if (unheldSource.deref() === undefined) clearInterval(timer);
   }, STEP_MILLISECONDS);
 }
 
