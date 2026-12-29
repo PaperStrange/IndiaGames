@@ -26,14 +26,14 @@ export const POSES = {
   walkOne: pose({ arms: ARMS_LOW, legs: [[-20, -28], [26, 8]] }),
   walkTwo: pose({ arms: ARMS_LOW, legs: [[14, -52], [2, 0]] }),
   // pull 是被同伴拖着的人：身体向后靠，脚跟顶住地面。tow 是往前拖的人，他背向同伴的方向迈步
-  pull: pose({ lean: -26, head: -10, arms: [[58, 66], [62, 70]], legs: [[26, 40], [40, 46]] }),
+  pull: pose({ lean: -16, head: -10, arms: [[58, 66], [62, 70]], legs: [[26, 40], [40, 46]] }),
   tow: pose({ lean: -12, head: -20, arms: [[36, 60], [40, 64]], legs: [[-44, -30], [20, 4]] }),
   lifted: pose({ arms: ARMS_HIGH, legs: [[-10, -10], [10, 10]] }),
   tired: pose({ lean: 14, head: 34, arms: [[2, 14], [8, 20]], legs: [[-14, -4], [16, -8]] }),
   // 四种玻璃破碎的原因，每一种有自己的样子
-  smashWorker: pose({ spin: -96, flat: 0.62, pack: 88, arms: [[-128, -128], [128, 128]], legs: [[-34, -34], [34, 34]] }),
+  smashWorker: pose({ spin: -96, flat: 0.62, pack: 88, arms: [[-104, -112], [104, 112]], legs: [[-34, -34], [34, 34]] }),
   smashLow: pose({ lean: -10, head: 12, arms: [[-24, -10], [20, 40]], legs: [[84, 88], [98, 86]] }),
-  smashTall: pose({ head: -22, arms: [[-172, -176], [172, 176]], legs: [[-12, -12], [12, 12]] }),
+  smashTall: pose({ head: -22, pack: 54, arms: [[-122, -166], [122, 166]], legs: [[-12, -12], [12, 12]] }),
   smashSlide: pose({ lean: 8, head: 44, arms: [[22, 116], [36, 126]], legs: LEGS_TOGETHER }),
   cheer: pose({ lean: -4, head: -10, pack: 50, arms: [[-140, -152], [140, 152]], legs: [[-12, -12], [52, -10]] }),
 };
