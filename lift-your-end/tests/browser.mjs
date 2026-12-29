@@ -1,8 +1,8 @@
 // 用真实的键盘、鼠标与触摸事件驱动 build 出来的游戏（先运行 npm run build）。
 // 通过说明：build 能运行，一局能从标题画面开始，由两个人的按键玩到赢与输，再重新开始；每一种打碎都能发生，
 // 暂停、静音、语言、改动的数值、减少动态效果、点按与横屏手机都符合要求。它证明不了游戏好玩。
-// 'the clock of the machine' 用实际时间玩完一局。其他检查由检查自己一步一步推进（page.mjs 的 takeOverTime），
-// 所以它们在慢的机器上得到同样的结果。每一项检查有自己的页面，全部同时进行。
+// realtime 用实际时间玩完一局，在最后进行。其他检查由检查自己一步一步推进（page.mjs 的 takeOverTime），
+// 所以它们在慢的机器上得到同样的结果。每一项检查有自己的页面，它们同时进行。
 // 用法：node tests/browser.mjs [检查的名称 ...]，名称是 CHECKS 的 key，没有写的时候进行全部检查。
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
@@ -687,7 +687,9 @@ const CHECKS = {
 const chosen = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(CHECKS);
 
 try {
-  await Promise.all(chosen.map((name) => CHECKS[name]()));
+  // 用实际时间的一局在别的检查之后进行，别的页面不占用它的时间
+  await Promise.all(chosen.filter((name) => name !== 'realtime').map((name) => CHECKS[name]()));
+  if (chosen.includes('realtime')) await CHECKS.realtime();
   console.log(`\nbrowser checks passed in ${((performance.now() - startedAt) / 1000).toFixed(1)} seconds: no page errors, console errors or failed requests along the way`);
 } finally {
   await browser.close();
