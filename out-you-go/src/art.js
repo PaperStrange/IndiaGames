@@ -1,6 +1,6 @@
 import { t } from './i18n.js';
 import { chooseLook, PLAYER_STATES } from './look.js';
-import { drawBodyShape, FACE_RADII, PERSON_FIGURE } from './looks/people.js';
+import { drawBodyShape, FACE_PLACES, FACE_RADII, PERSON_FIGURE } from './looks/people.js';
 import { TUNING } from './tuning.js';
 
 // 画面的全部颜色、文字与图形。颜色、文字的样子、玩家的图形与背景来自一个 look（见 src/look.js），其余图形在这里绘制。
@@ -29,9 +29,15 @@ export const PLAYER_LOOKS = ['player', 'player-two'].map((key) => ({
   dashDiagonal: `${key}-dash-diagonal`,
   snowKick: `${key}-snow-kick`,
   flat: `${key}-flat`,
+  runUpStep: `${key}-run-up-step`,
 }));
-// look 画出 PLAYER_STATES 的五种姿势，这里的姿势各使用其中的一种
-const POSE_SOURCES = { walk: 'normal', runUp: 'normal', dashDiagonal: 'dash', snowKick: 'snow', flat: 'fly' };
+// look 画出 PLAYER_STATES 的五种姿势，这里的姿势在 look 的 textures 没有画出时使用其中的一种
+const POSE_SOURCES = { walk: 'normal', runUp: 'normal', runUpStep: 'normal', dashDiagonal: 'dash', snowKick: 'snow', flat: 'fly' };
+
+// 身体与脸一格一格画成的 look 给出格子的边长，见 src/look.js
+export const STITCH_SIZE = look.stitchSize;
+// 每个玩家每种姿势里脸的中心，没有写出的姿势看不到脸
+export const FACE_CENTRES = look.facePlaces ?? FACE_PLACES.map((places) => ({ ...places, walk: places.normal, runUp: places.normal, runUpStep: places.normal, dashDiagonal: places.dash }));
 
 // 每个玩家的脸：calm 由 setTint 上色；red 是蓄满的脸，redder[n] 的两边各有 n + 1 团蒸汽；warm 变红了一半，cold 喘不过气
 export const FACE_TEXTURES = ['face', 'face-two'].map((key) => ({
@@ -169,6 +175,8 @@ export function addGround(scene, sceneKey) {
 
 // 用 2D canvas 画出一个 texture，draw 收到它的 context
 function createCanvasTexture(scene, key, width, height, draw) {
+  // look 的 textures 里已经画好的图形保留
+  if (scene.textures.exists(key)) return;
   const texture = scene.textures.createCanvas(key, width, height);
   draw(texture.getContext());
   texture.refresh();
@@ -315,10 +323,10 @@ function createSignTextures(scene, graphics) {
 }
 
 export function createTextures(scene) {
-  createPlayerTextures(scene);
   for (const [key, { width, height, draw }] of Object.entries(look.textures ?? {})) {
     createCanvasTexture(scene, key, width, height, (context) => draw(context, look.inks));
   }
+  createPlayerTextures(scene);
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
   createSignTextures(scene, graphics);
 

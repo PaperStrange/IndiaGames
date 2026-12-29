@@ -246,7 +246,7 @@ export class PlayScene extends Phaser.Scene {
     this.timeText.setText(t('time', { seconds: Math.ceil(secondsLeft) }));
     players.forEach((player, index) => {
       const { x, y } = player;
-      this.people[index].show(player);
+      this.people[index].show(player, { elapsedSeconds: this.state.elapsedSeconds, reducedMotion: this.reducedMotion });
       this.shields[index].setPosition(x, y).setVisible(player.safeSecondsLeft > 0);
       this.refusalMarks[index].setPosition(x, y);
       this.standRings[index].setPosition(x, y).setTexture(ringOf(player)).setVisible(player.state === 'standing');

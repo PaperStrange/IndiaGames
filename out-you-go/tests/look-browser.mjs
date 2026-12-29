@@ -11,6 +11,7 @@ import { chromium } from 'playwright';
 import { LOCALES } from '../src/locales.js';
 import { GAME_LOOK_ID } from '../src/looks/index.js';
 import { DRIFT_PLACES, DRIFTS, RUGS, STITCH, tornSampler } from '../src/looks/torn-sampler.js';
+import { TUNING } from '../src/tuning.js';
 import { ACT_COOLDOWN_SECONDS, MARK_TEXTURES, PLAYER_TEXTURES, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
 import { FLOORS, LARGEST_REACH, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
@@ -356,6 +357,35 @@ async function measureLook(browser, look) {
       if (CHECKED_KEYS.length > 1) overlaps.push(...(await measureOverlaps(page)));
       // 每个玩家都按两次。第二次按下时动作还在冷却，被拒绝的标记显示出来
       await stepUntilAllCanAct(stepper);
+      // 两个人都斜着冲撞一次，bot 不一定做出斜的冲撞
+      for (const { up, right, act } of CHECKED_KEYS) {
+        for (const code of [up, right]) await page.keyboard.down(code);
+        await page.keyboard.press(act);
+      }
+      await step(3);
+      await measureFigures(page);
+      for (const { up, right } of CHECKED_KEYS) for (const code of [up, right]) await page.keyboard.up(code);
+      await stepUntilAllCanAct(stepper);
+      // 贴在墙上的图形只在冲撞被墙挡住时出现，这里直接摆出来，量完之后放回原来的一局
+      await page.evaluate(() => {
+        const play = window.game.scene.getScene('play');
+        window.savedRound = play.state;
+        const flat = { state: 'dashing', direction: { x: 1, y: 0 }, dash: { isStoppedByWall: true, runUpSeconds: 0 } };
+        play.state = { ...play.state, players: play.state.players.map((player) => ({ ...player, ...flat })) };
+        play.showRound();
+      });
+      await measureFigures(page);
+      await page.evaluate(() => {
+        const play = window.game.scene.getScene('play');
+        play.state = window.savedRound;
+        play.showRound();
+      });
+      // 两个人都一直按到喘不过气，白色的脸出现在场地上
+      for (const { act } of CHECKED_KEYS) await page.keyboard.down(act);
+      await step(Math.ceil((TUNING.runUp.fullSeconds + TUNING.runUp.staysFullSeconds) * 60) + 3);
+      await measureFigures(page);
+      for (const { act } of CHECKED_KEYS) await page.keyboard.up(act);
+      await stepUntilAllCanAct(stepper);
       for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
       await step(Math.round((ACT_COOLDOWN_SECONDS / 2) * 60));
       for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
@@ -422,7 +452,7 @@ function report(look, { texts, players, marks, things, signs, overlaps }) {
     print(lowest >= FLOORS.figureContrast, `look ${look}: ${name}, lowest contrast to 1 ${place}: ${values} (floor ${FLOORS.figureContrast})`);
   };
   for (const [index, contrasts] of players.entries()) {
-    assert.deepEqual([...contrasts.keys()].sort(), Object.values(PLAYER_TEXTURES[index]).sort(), `look ${look}: every figure of player ${index + 1} is measured`);
+    assert.deepEqual([...contrasts.keys()].sort(), Object.values(PLAYER_TEXTURES[index]).sort(), `look ${look}: every figure of player ${index + 1} is measured, measured ${[...contrasts.keys()].join(', ')}`);
     printFigures(`player ${index + 1} against the ground`, contrasts, 'during a round');
   }
   for (const [index, contrasts] of marks.entries()) {
@@ -515,6 +545,43 @@ async function checkSamplerField(browser) {
     }
   }
   console.log('ok   torn-sampler: the rug shows for the player who is alone inside, and a bare floor otherwise');
+
+  // 蓄力 heat 0、0.5、1、1.6 与喘不过气读出五张不同的脸
+  const { fullSeconds, staysFullSeconds } = TUNING.runUp;
+  const holds = [0, fullSeconds / 2, fullSeconds, fullSeconds + staysFullSeconds * 0.6];
+  const faces = await page.evaluate((runUps) => {
+    const play = window.game.scene.getScene('play');
+    const showPlayer = (changes) => {
+      play.state = { ...play.state, players: play.state.players.map((player) => ({ ...player, state: 'foot', x: 200, y: 300, ...changes })) };
+      play.showRound();
+      return play.people[0].face.texture.key;
+    };
+    const keys = runUps.map((runUpSeconds) => showPlayer({ runUpSeconds }));
+    // 蓄力超过时间之后，规则让玩家站住，蓄力归零
+    return [...keys, showPlayer({ state: 'standing', runUpSeconds: 0 })];
+  }, holds);
+  assert.deepEqual(faces, ['face', 'face-warm', 'face-red', 'face-redder-2', 'face-cold'], 'the face follows the heat');
+  console.log(`ok   torn-sampler: heat 0, 0.5, 1, 1.6 and a lost breath show ${faces.join(', ')}`);
+
+  // 八个方向的冲撞与飞行的每一刻，身体的角度都是 90 度的整数倍
+  const angles = await page.evaluate((throwSeconds) => {
+    const play = window.game.scene.getScene('play');
+    const read = [];
+    const showPlayer = (changes) => {
+      play.state = { ...play.state, players: play.state.players.map((player) => ({ ...player, x: 200, y: 300, runUpSeconds: 0, ...changes })) };
+      play.showRound();
+      read.push(play.people[0].body.angle);
+    };
+    for (let eighth = 0; eighth < 8; eighth += 1) {
+      const direction = { x: Math.cos((eighth * Math.PI) / 4), y: Math.sin((eighth * Math.PI) / 4) };
+      showPlayer({ state: 'dashing', direction, dash: { isStoppedByWall: false, runUpSeconds: 0 } });
+    }
+    for (let left = throwSeconds; left > 0; left -= 1 / 60) showPlayer({ state: 'flying', stateSecondsLeft: left, direction: { x: 1, y: 0 } });
+    return read;
+  }, TUNING.throw.seconds);
+  assert.deepEqual(angles.filter((angle) => angle % 90 !== 0), [], 'bodies turn by 90 degrees at a time');
+  assert.ok(new Set(angles).size > 1, 'some pictures are turned');
+  console.log(`ok   torn-sampler: ${angles.length} pictures of dashes and a flight, angles ${[...new Set(angles)].join(', ')}`);
 
   const flips = await page.evaluate(() => {
     const play = window.game.scene.getScene('play');

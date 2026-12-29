@@ -66,14 +66,14 @@ const GREEN = {
   walk: [...GREEN_STAND.slice(0, 12), '...GG.GG...', '..GG...G...', '.GG....G...', 'GG.....GG..'],
   runUp: [
     '..K.K.K.K...', '..KKKKKKK...', '...GGGGG....', '...GWGWG....', '...GGGGG....', '...GWWWG....', '....GGG.....', 'GGGGGGG.....',
-    'GG..GGG.....', '....GGGGG...', '...WKWKW....', '..WKWKWW....', '..GG...GGG..', '.GG......GG.', '.GGG.....GGG',
+    'GG..GGG.....', '....GGGG....', '...WKWKW....', '..WKWKWW....', '..GG...GGG..', '.GG......GG.', '.GGG.....GGG',
   ],
   dash: [
     '..........K.K.K.', '.........KKKKKK.', '..........GGGGG.', '..........GWGWG.', '..........GGGGGG', 'G.........GWWWGG', 'GG.GWKWGGGGGGGG.', '.GGGWKW.........',
   ],
   dashDiagonal: [
-    '..........K.K.', '.........KKKKK', '.........GGGGG', '.........GWGWG', '.........GGGGG', '.......GGGWWWG', '......GGGGGG..',
-    '.....GGGG...GG', '....WKGG......', 'GGGWKWK.......', '.GGKWK........', '....GG........', '....GG........', '...GGG........',
+    '...........K.K..', '..........KKKKK.', '..........GGGGG.', '..........GWGWG.', '..........GGGGG.', '.........GGWWWGG', '........GG.....G', '.......GG.......',
+    '......GG........', '.....WK.........', '....WKW.........', '...G..G.........', '..G...G.........', '.G....G.........', 'GG....GG........',
   ],
   fly: [
     '....K.K.K.K....', 'G...KKKKKKK...G', 'GG...GGGGG...GG', '.GG..GWGWG..GG.', '..GG.GGGGG.GG..', '...GGGKKKGGG...', '....GGKKKGG....', '.....GGGGG.....',
@@ -149,7 +149,7 @@ export function figureOrigin(table) {
 
 // 每个姿势里脸的中心所在的针 [column, row]；snow 与 flat 看不到脸
 const FACE_STITCHES = [
-  { stand: [5, 4], walk: [5, 4], runUp: [5, 4], dash: [12, 4], dashDiagonal: [11, 4], fly: [7, 4], tired: [6, 4] },
+  { stand: [5, 4], walk: [5, 4], runUp: [5, 4], dash: [12, 4], dashDiagonal: [12, 4], fly: [7, 4], tired: [6, 4] },
   { stand: [6, 4], walk: [6, 4], runUp: [6, 4], dash: [6, 4], dashDiagonal: [9, 4], fly: [7, 4], tired: [10, 4] },
 ];
 
@@ -202,6 +202,15 @@ export const FACES = [
     cold: ['.WWWWWWW.', 'WWWWWWWWW', 'WKKWWWKKW', 'WWWWWWWWW', 'WWWBBBWWW', 'WWWBWBWWW', '.WWWWWWW.'],
   }),
 ];
+
+// 蓄力时换着显示的另一张：身体不动，两条腿收到身体下面
+export const RUN_UP_STEPS = [
+  [...GREEN.runUp.slice(0, 11), '..WKWKWW....', '...GG.GG....', '...G..G.....', '..GG..GG....'],
+  [...BLUE.runUp.slice(0, 11), '...BB...BB...', '..BBB...BBB..'],
+];
+
+// 游戏里的姿势名称与 FACE_CENTRES 的姿势名称不同的只有 normal 与 runUpStep
+const facePlaces = FACE_CENTRES.map((centres) => ({ ...centres, normal: centres.stand, runUpStep: centres.runUp }));
 
 // ---- 场地上的东西 ----
 
@@ -339,6 +348,42 @@ const PAUSE_LABEL = { width: 900, height: 420 };
 // 一张表格单独画成的 texture，大小与表格相同，四周不加布
 const tableTexture = (table) => ({ ...tableSize(table), draw: (context, inks) => bakeTable(context, table, inks, { hasMargin: false }) });
 
+// 玩家图形大小的 texture，表格在中间
+const figureTexture = (table) => ({
+  width: PERSON_FIGURE.width,
+  height: PERSON_FIGURE.height,
+  draw: (context, inks) => bakeTable(context, table, inks, figureOrigin(table)),
+});
+
+// 脸的 texture 以表格的中心为中心。hasMargin 时四周有一格布，红色与白色的脸因此和身体分开
+function faceTexture(table, hasMargin) {
+  const { width, height } = tableSize(table);
+  const margin = hasMargin ? STITCH : 0;
+  return {
+    width: width + margin * 2,
+    height: height + margin * 2,
+    draw: (context, inks) => bakeTable(context, table, inks, { x: margin, y: margin, hasMargin }),
+  };
+}
+
+// 两个玩家的走动、蓄力、斜着冲撞、踢腿与脸，key 与 src/art.js 的 PLAYER_LOOKS 和 FACE_TEXTURES 相同
+const peopleTextures = Object.fromEntries(
+  ['', '-two'].flatMap((suffix, index) => {
+    const { walk, runUp, dashDiagonal, snowKick } = FIGURES[index];
+    const { calm, warm, red, redder1, redder2, redder3, cold } = FACES[index];
+    const face = `face${suffix}`;
+    return [
+      ...Object.entries({ walk, 'run-up': runUp, 'run-up-step': RUN_UP_STEPS[index], 'dash-diagonal': dashDiagonal, 'snow-kick': snowKick }).map(([pose, table]) => [
+        `player${suffix}-${pose}`,
+        figureTexture(table),
+      ]),
+      [face, faceTexture(calm, false)],
+      [`${face}-warm`, faceTexture(warm, false)],
+      ...Object.entries({ red, 'redder-1': redder1, 'redder-2': redder2, 'redder-3': redder3, cold }).map(([heat, table]) => [`${face}-${heat}`, faceTexture(table, true)]),
+    ];
+  }),
+);
+
 // ---- look ----
 
 const onSnow = { ink: 'dark', plate: 'snow', fontStyle: 'bold' };
@@ -393,7 +438,11 @@ export const tornSampler = {
   // 墙绣在背景里，art.js 的 addRoom 不再画地板与墙
   wallThickness: WALL_STITCHES * STITCH,
 
+  stitchSize: STITCH,
+  facePlaces,
+
   textures: {
+    ...peopleTextures,
     'rug-one': tableTexture(RUGS[0]),
     'rug-two': tableTexture(RUGS[1]),
     fire: tableTexture(FIRE_TABLE),

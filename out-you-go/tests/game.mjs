@@ -38,6 +38,11 @@ export const PLAYER_TEXTURES = ['player', 'player-two'].map((usual) => ({
   flat: `${usual}-flat`,
   flying: `${usual}-fly`,
   snow: `${usual}-snow`,
+  walking: `${usual}-walk`,
+  runUp: `${usual}-run-up`,
+  runUpStep: `${usual}-run-up-step`,
+  diagonal: `${usual}-dash-diagonal`,
+  kicking: `${usual}-snow-kick`,
 }));
 
 // 画在玩家上面的标记的 texture。动作还不能用的时候按下动作键，被拒绝的标记显示出来
@@ -47,7 +52,8 @@ export const MARK_TEXTURES = ['refused'];
 export const FIELD_TEXTURES = ['fire', 'face', 'face-two'];
 const RED_FACE_TEXTURES = ['face', 'face-two'].flatMap((face) => ['red', 'redder-1', 'redder-2', 'redder-3'].map((heat) => `${face}-${heat}`));
 const RING_TEXTURES = [1, 2, 3, 4].map((step) => `ring-close-${step}`);
-export const THING_TEXTURES = [...FIELD_TEXTURES, ...RED_FACE_TEXTURES, ...RING_TEXTURES, 'hole', 'hole-two', 'shield', 'burst'];
+const OTHER_FACE_TEXTURES = ['face', 'face-two'].flatMap((face) => [`${face}-warm`, `${face}-cold`]);
+export const THING_TEXTURES = [...FIELD_TEXTURES, ...RED_FACE_TEXTURES, ...OTHER_FACE_TEXTURES, ...RING_TEXTURES, 'hole', 'hole-two', 'shield', 'burst'];
 
 // 停在画面上的图标的 texture：静音控件的两个状态、结算画面停留时间里的圆点。每个玩家平时的 texture 也是图标
 export const SIGN_TEXTURES = ['sound-on', 'sound-off', 'wait-dot'];
