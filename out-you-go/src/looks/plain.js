@@ -47,7 +47,11 @@ export const plain = {
     loss: { ink: 'paleRed', plate: 'night' },
     chosen: { ink: 'night', plate: 'yellow' },
     other: { ink: 'cream', plate: 'slate' },
+    gainOne: { ink: 'green', plate: 'night' },
+    gainTwo: { ink: 'yellow', plate: 'night' },
   },
+
+  fontFamily: "system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif",
 
   figure: PERSON_FIGURE,
 

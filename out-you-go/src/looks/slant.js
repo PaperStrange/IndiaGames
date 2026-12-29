@@ -128,7 +128,11 @@ export const slant = {
     // 选中的按钮与其余的按钮向相反的方向倾斜，与两条长板一样
     chosen: { ink: 'white', plate: 'black', fontStyle: 'italic bold', angle: -1.5 },
     other: { ink: 'black', plate: 'white', fontStyle: 'italic bold', angle: 1.5 },
+    gainOne: { ink: 'black', plate: 'white', fontStyle: 'italic 900', angle: -1.5 },
+    gainTwo: { ink: 'black', plate: 'white', fontStyle: 'italic 900', angle: -1.5 },
   },
+
+  fontFamily: "system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif",
 
   figure: PERSON_FIGURE,
 

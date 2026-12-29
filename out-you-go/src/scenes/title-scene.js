@@ -27,12 +27,13 @@ export class TitleScene extends Phaser.Scene {
     addGround(this, 'title');
     addGameName(this, width / 2, height * 0.2, 120, 'title');
     // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么。
-    // 怎样才算赢写在一局进行的时候与结算画面上（modes.js 的 MODE_GOAL_KEYS）。
     // tagline 说出的每一条规则由目标或一项教学再说一次，tests/game.mjs 的 TAGLINE_RULES 写出是哪一项
-    if (!__SESSION_BUILD__) addText(this, width / 2, height * 0.38, t('tagline'), 32).setOrigin(0.5);
+    if (!__SESSION_BUILD__) addText(this, width / 2, height * 0.358, t('tagline'), 32).setOrigin(0.5);
+    // 怎样才算赢，每一个 build 的标题画面都有它；完整的一句是 modes.js 的 MODE_GOAL_KEYS
+    addText(this, width / 2, height * 0.435, t('goalShort'), 32).setOrigin(0.5);
     const addSmallText = (x, y, content) => addText(this, x, y, content, SIZES.smallestText, 'quiet').setOrigin(0.5).setAlign('center');
     addSmallText(width - 24, height - 24, `v${__GAME_VERSION__}`).setOrigin(1, 1);
-    addSmallText(width / 2, height * 0.475, t(MODE_LABEL_KEYS[this.mode]));
+    addSmallText(width / 2, height * 0.511, t(MODE_LABEL_KEYS[this.mode]));
 
     // 每个玩家的标记、动作键与操作说明在自己那一侧，共用的按键在下面一行
     const startText = addText(this, width / 2, height * 0.58, t('startDuo'), 32).setOrigin(0.5);

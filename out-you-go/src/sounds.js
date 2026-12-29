@@ -152,9 +152,36 @@ export const SOUNDS = {
     playVoice(instruments, player, ['G5'], '16n', now);
   },
   miss: (instruments, now, { player }) => playVoice(instruments, player, ['F5', 'E5'], '32n', now, 0.6),
+  // 一次冲撞没有结果的每一种原因有自己的声音
+  missWall: (instruments, now, { player }) => {
+    instruments.thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '32n', now, 0.5);
+    playVoice(instruments, player, ['E5'], '32n', now, 0.6);
+  },
+  missSafe: (instruments, now, { player }) => {
+    playVoice(instruments, player, ['B5'], '32n', now, 0.6);
+    playVoice(instruments, player, ['F5'], '32n', now + 0.06, 0.6);
+  },
+  missNobody: (instruments, now, { player }) => {
+    playVoice(instruments, player, ['F5'], '32n', now, 0.6);
+    playVoice(instruments, player, ['D5'], '32n', now + 0.08, 0.6);
+  },
+  // 走着的时候墙挡住了路
+  blocked: (instruments, now, { player }) => {
+    playVoice(instruments, player, ['E5'], '32n', now, 0.6);
+    playVoice(instruments, player, ['E5'], '32n', now + 0.1, 0.6);
+  },
+  // 喘不过气之前的提醒
+  lastBreath: (instruments, now, { player }) => {
+    playVoice(instruments, player, ['G5'], '32n', now, 0.7);
+    playVoice(instruments, player, ['C6'], '32n', now + 0.06, 0.7);
+  },
   // 相差半音的两个音同时响 0.05 秒
   refuse: (instruments, now, { player }) => playVoice(instruments, player, ['C#5', 'D5'], 0.05, now, 0.6),
   clash: ({ thump }, now) => thump.triggerAttackRelease('G2', '16n', now),
+  clashSame: ({ thump, horn }, now) => {
+    thump.triggerAttackRelease('G2', '16n', now);
+    horn.triggerAttackRelease(['C4', 'C5'], '16n', now);
+  },
   push: (instruments, now, { player }) => {
     instruments.thump.triggerAttackRelease(PLAYER_VOICES[player].thump, '16n', now, 0.6);
     playVoice(instruments, player, ['C5'], '32n', now);

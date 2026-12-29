@@ -139,13 +139,13 @@ async function checkLayouts(browser, look, lang) {
     return { context, page, stepper, keepProblems };
   };
 
-  // 一局刚刚开始，一项接一项地读出全部教学：每个玩家做到了一项，他的那一行就换成下一项。way 是开始这一局的方式
+  // 一局刚刚开始，一项接一项地显示并读出全部教学，两个玩家显示同一项。way 是开始这一局的方式
   const readLessons = async (page, keepProblems, mode, way) => {
     for (const { id } of LESSONS) {
-      keepProblems(await stepAndReadLayout(page, 'play', 0), `the lesson "${id}", started by ${way}, ${mode}`);
       await page.evaluate(([playerCount, lessonId]) => {
-        for (let index = 0; index < playerCount; index += 1) window.learnLesson(index, lessonId);
+        for (let index = 0; index < playerCount; index += 1) window.showLesson(index, lessonId);
       }, [MODE_PLAYER_COUNTS[mode], id]);
+      keepProblems(await stepAndReadLayout(page, 'play', 0), `the lesson "${id}", started by ${way}, ${mode}`);
     }
   };
 

@@ -17,15 +17,27 @@ export const EVENTS = {
   runUp: { sound: 'runUp', effects: { burst: { count: 4 } } },
   // 蓄力满了，脸是红色的
   full: { sound: 'full', effects: { words: { role: 'gain' } } },
+  // 再按下去就喘不过气，文字说明要松开
+  lastBreath: { sound: 'lastBreath', effects: { words: { role: 'loss' } } },
   // 红着脸按得太久，喘不过气
   breathless: { sound: 'breathless', effects: { words: { role: 'loss' } } },
   // 松开得早，冲撞很短；松开的时候脸是红色的，冲撞很长
   dash: { sound: 'dash', effects: { burst: { count: 6 } } },
   bigDash: { sound: 'bigDash', effects: { burst: { count: 12 } } },
-  // 冲撞结束，没有撞到对手，文字写出原因
+  // 冲撞结束，没有撞到对手，文字写出原因。miss 是蓄力没有满，或者对手还在雪里
   miss: { sound: 'miss', effects: { words: { role: 'loss' } } },
-  // 两个冲撞的玩家相撞，文字写出谁赢了，为什么
-  clash: { sound: 'clash', effects: { burst: { count: 14 }, words: { role: 'gain' } } },
+  // 墙挡住了蓄满的冲撞：全部开口闪烁两次。blocked 是走着的时候墙挡住了路
+  missWall: { sound: 'missWall', effects: { words: { role: 'loss' }, blink: { milliseconds: 1000 }, shake: { milliseconds: 100, strength: 0.004 } } },
+  blocked: { sound: 'blocked', effects: { words: { role: 'loss' }, blink: { milliseconds: 1000 } } },
+  // 对手刚刚站起来，冲撞穿过了他：他身上有一团雪
+  missSafe: { sound: 'missSafe', effects: { words: { role: 'loss' }, stamp: { textures: ['puff'], milliseconds: 400 } } },
+  missNobody: { sound: 'missNobody', effects: { words: { role: 'loss' } } },
+  // 两张红脸相撞，蓄力更久的一方赢：圆环围住他的脸，输的玩家上面写着两份蓄力的时间
+  clash: { sound: 'clash', effects: { burst: { count: 14 }, stamp: { textures: ['ring'], milliseconds: 500 }, words: { role: 'gain', milliseconds: 1200 } } },
+  // 两份蓄力一样长，两个人都飞出去
+  clashSame: { sound: 'clashSame', effects: { stamp: { textures: ['star'], milliseconds: 500 }, words: { role: 'gain' } } },
+  // 相撞的两个人里至少有一个没有蓄满，文字说明要按得更久
+  clashSmall: { sound: 'clash', effects: { burst: { count: 14 }, words: { role: 'loss' } } },
   // 短的冲撞推开对手，文字说明要按得更久；长的冲撞把对手扔出去。
   // 相撞的时候，文字已经由 clash 写出，所以接着发生的是 clashPush 与 clashThrow
   push: { sound: 'push', effects: { burst: { count: 8 }, words: { role: 'loss' } } },

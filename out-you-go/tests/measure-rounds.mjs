@@ -21,7 +21,9 @@ function outcomesOf(events) {
   const outcomes = events.filter(({ id }) => id === 'miss').map(({ reason }) => reason);
   if (clash === undefined) return [...outcomes, ...events.filter(({ id }) => id === 'throw' || id === 'push').map(({ id }) => id)];
   if (clash.winner === null) return clash.isFullClash ? ['same', 'same'] : ['push', 'push'];
-  return ['throw', clash.isFullClash ? 'shorter run-up' : 'small against full'];
+  // 赢的玩家可以还按着动作键，那时只有输的玩家的冲撞结束
+  const loss = clash.isFullClash ? 'shorter run-up' : 'small against full';
+  return clash.dashers.flatMap((isDashing, index) => (isDashing ? [index === clash.winner ? 'throw' : loss] : []));
 }
 
 // 一局的测量。createBot 创建两个玩家的 bot，silent 是最后十秒里不再按键的玩家

@@ -33,15 +33,15 @@ export function onKeyPress(scene, keyName, action) {
 }
 
 // 两个玩家时每个玩家的按键，按玩家编号排列，用物理位置 code 给出。
-// 玩家 1 的左手放在 W A S D 上，拇指按空格键；玩家 2 的右手放在方向键上，按 Enter 键。
+// 玩家 1 的左手放在 W A S D 上，拇指按空格键；玩家 2 的右手放在方向键上，按 Enter 键，数字键盘上的也可以。
 // 两组按键没有共用的键，也不用修饰键（Shift、Ctrl、Alt、Meta）与浏览器自己使用的键
 export const DUO_KEYS = [
-  { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', act: 'Space' },
-  { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight', act: 'Enter' },
+  { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', acts: ['Space'] },
+  { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight', acts: ['Enter', 'NumpadEnter'] },
 ];
 
 // 每个键属于哪个玩家，session log 用它读懂一次游玩：KEY_OWNERS[一局的玩家人数][玩家编号] 是 { steer: [code], act: [code] }
-export const KEY_OWNERS = { 2: DUO_KEYS.map(({ up, left, down, right, act }) => ({ steer: [up, left, down, right], act: [act] })) };
+export const KEY_OWNERS = { 2: DUO_KEYS.map(({ up, left, down, right, acts }) => ({ steer: [up, left, down, right], act: acts })) };
 
 // 每个动作的控件显示给玩家的名称，值是 locales.js 里的 key，KEY_LABELS 按玩家编号排列。
 // steer 是转向，hold 是按住动作键再松开，tap 是快速地按动作键

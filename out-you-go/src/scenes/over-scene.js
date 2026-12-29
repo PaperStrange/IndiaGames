@@ -12,7 +12,7 @@ const WAIT_DOT_COUNT = 3;
 const WAIT_DOT_SPACING = 44;
 
 // 结算画面，最上面是游戏的名称。result 由 play scene 传入，形状见 rules.js 的 roundResult，再加上每个玩家的输入方式 inputs：
-// { reason, mode, players: [{ warmSeconds, throws }], leader, inputs }
+// { reason, mode, players: [{ warmSeconds, throws }], newHoles, leader, inputs }
 export class OverScene extends Phaser.Scene {
   constructor() {
     super('over');
@@ -34,10 +34,12 @@ export class OverScene extends Phaser.Scene {
       lineText.setX(width / 2 + 24);
       addPlayerMark(this, lineText.getLeftCenter().x - 28, lineText.y, index);
     });
+    // 洞属于两个人，所以是一个数字
+    addLine(0.555, t('resultHoles', { count: result.newHoles }), SIZES.smallestText, 'quiet');
     const verdict = result.leader === null ? t('resultTie') : t('resultLeader', { name: t(PLAYER_NAME_KEYS[result.leader]) });
-    addLine(0.59, verdict, 44, 'gain');
+    addLine(0.64, verdict, 44, 'gain');
     // 成绩的下面写着怎样才算赢，平局的时候也是这样
-    addLine(0.735, t(MODE_GOAL_KEYS[result.mode]), SIZES.smallestText);
+    addLine(0.76, t(MODE_GOAL_KEYS[result.mode]), SIZES.smallestText);
     // 停留时间里，开始下一局的提示还没有出现，它的位置上是一排圆点
     this.againText = addLine(0.88, t('again'), 32).setVisible(false);
     this.waitDots = Array.from({ length: WAIT_DOT_COUNT }, (unused, index) =>

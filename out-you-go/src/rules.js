@@ -5,13 +5,13 @@ import { MODE_PLAYER_COUNTS } from './modes.js';
 
 // 玩家的状态 state：
 //   foot       站着或走着，按住动作键蓄力，松开就冲撞
-//   pushed     被推开，按住的蓄力继续增加
+//   pushed     被推开，已经开始的蓄力在按住的时候继续增加，没有蓄力的时候动作键没有作用
 //   dashing    冲撞中
 //   standing   冲撞之后或者喘不过气的时候站住
 //   flying     被扔出去，正在飞
 //   snow       头朝下插在雪里，每按一次动作键就挖一下
-// 动作键在 WORKING_STATES 里有作用，在其余的状态里没有作用
-export const WORKING_STATES = ['foot', 'pushed', 'snow'];
+// 动作键在这一刻有没有作用
+const canUseAct = ({ state, runUpSeconds }) => state === 'foot' || state === 'snow' || (state === 'pushed' && runUpSeconds > 0);
 // 不会被撞到的状态
 const UNTOUCHABLE_STATES = ['flying', 'snow'];
 
@@ -31,9 +31,12 @@ export function toEightDirections({ x, y }) {
 
 const distanceBetween = (first, second) => Math.hypot(first.x - second.x, first.y - second.y);
 
-// 站在墙的线上算作外面
+// 站在墙的线上算作外面。加减留下的误差小于 WALL_LINE_PIXELS，所以左右两边的线上得到同样的回答
+const WALL_LINE_PIXELS = 1e-6;
 export function isWithinWalls({ x, y }, { walls }) {
-  return x > walls.left && x < walls.right && y > walls.top && y < walls.bottom;
+  return (
+    x > walls.left + WALL_LINE_PIXELS && x < walls.right - WALL_LINE_PIXELS && y > walls.top + WALL_LINE_PIXELS && y < walls.bottom - WALL_LINE_PIXELS
+  );
 }
 
 function createPlayerState({ x, y, facing }) {
@@ -52,13 +55,19 @@ function createPlayerState({ x, y, facing }) {
     heldInSnowSeconds: 0,
     // dashing、pushed 与 flying 时移动的方向
     direction: null,
-    // 最近一次冲撞：{ isFull, runUpSeconds, from, hasHit, isStoppedByWall, passed }，
-    // passed 是它穿过的、不会被撞到的对手的情况：'safe'、'down' 或 null
+    // 最近一次冲撞：{ isFull, runUpSeconds, from, hasHit, isStoppedByWall, passed, hasMissed }，
+    // passed 是它穿过的、不会被撞到的对手的情况：'safe'、'down' 或 null；hasMissed 表示事件 miss 已经发出
     dash: null,
+    // 朝着一面没有开口的墙走、停在原处的时间，以及再过多少秒才能再次说明
+    blockedSeconds: 0,
+    wallHintSecondsLeft: 0,
     warmSeconds: 0,
     dashes: 0,
     fullDashes: 0,
+    // 只有对手一个人飞出去才算一次
     throws: 0,
+    // 自己上一次扔出对手之后，输掉的两张红脸的相撞的次数
+    clashesLostInARow: 0,
     digs: 0,
   };
 }
@@ -77,25 +86,31 @@ export function createRoundState(mode, tuning) {
   };
 }
 
-// 从 from 直线移动到 to 时先穿过的那面墙，返回 { x, y, side }；没有穿过墙时返回 null
-function crossedWall(from, to, { walls }) {
+// 从 from 到 to 的直线穿过的全部的墙，每一项是 { x, y, side }，side 是墙的名称
+function crossedWalls(from, to, { walls }) {
+  const crossings = [];
   for (const side of ['left', 'right']) {
     const x = walls[side];
     if (from.x > x === to.x > x) continue;
     const y = from.y + ((to.y - from.y) * (x - from.x)) / (to.x - from.x);
-    if (y >= walls.top && y <= walls.bottom) return { x, y, side };
+    if (y >= walls.top && y <= walls.bottom) crossings.push({ x, y, side });
   }
   for (const side of ['top', 'bottom']) {
     const y = walls[side];
     if (from.y > y === to.y > y) continue;
     const x = from.x + ((to.x - from.x) * (y - from.y)) / (to.y - from.y);
-    if (x >= walls.left && x <= walls.right) return { x, y, side };
+    if (x >= walls.left && x <= walls.right) crossings.push({ x, y, side });
   }
-  return null;
+  return crossings;
 }
 
 const isNearOpening = (openings, place, distance) =>
   openings.some((opening) => opening.side === place.side && distanceBetween(opening, place) <= distance);
+
+// 两个位置之间的直线有没有经过一面墙上没有开口的地方
+function isWallBetween(first, second, openings, tuning) {
+  return crossedWalls(first, second, tuning).some((crossing) => !isNearOpening(openings, crossing, tuning.opening.halfWidth));
+}
 
 function keepInField({ x, y }, { field, player: { radius } }) {
   return {
@@ -107,16 +122,15 @@ function keepInField({ x, y }, { field, player: { radius } }) {
 // 从 from 移动 (dx, dy)，返回 { x, y, isStopped }。墙在开口以外的地方挡住移动
 export function moveOnFoot(from, dx, dy, openings, tuning) {
   const to = keepInField({ x: from.x + dx, y: from.y + dy }, tuning);
-  const crossing = crossedWall(from, to, tuning);
-  if (crossing !== null && !isNearOpening(openings, crossing, tuning.opening.halfWidth)) return { x: from.x, y: from.y, isStopped: true };
+  if (isWallBetween(from, to, openings, tuning)) return { x: from.x, y: from.y, isStopped: true };
   return { ...to, isStopped: false };
 }
 
 // 飞行穿过每一面墙，返回 { x, y, hole }：hole 是身体在墙上留下的新的洞，没有新的洞时是 null
 function flyThroughWalls(from, dx, dy, openings, tuning) {
   const to = keepInField({ x: from.x + dx, y: from.y + dy }, tuning);
-  const crossing = crossedWall(from, to, tuning);
-  const makesHole = crossing !== null && !isNearOpening(openings, crossing, tuning.opening.newHoleDistance);
+  const [crossing] = crossedWalls(from, to, tuning);
+  const makesHole = crossing !== undefined && !isNearOpening(openings, crossing, tuning.opening.newHoleDistance);
   return { ...to, hole: makesHole ? crossing : null };
 }
 
@@ -135,8 +149,20 @@ export function missReason({ passed, isFull, isStoppedByWall }) {
 
 const stand = (player, seconds) => ({ ...player, state: 'standing', stateSecondsLeft: seconds, direction: null });
 
+const isFullRunUp = (runUpSeconds, { runUp }) => runUpSeconds >= runUp.fullSeconds - SAME_SECONDS;
+
+// 蓄力再增加 seconds，返回新的蓄力时间。蓄满与喘不过气之前的最后一段时间各发出一次事件
+function growRunUp(runUpSeconds, seconds, tuning, addEvent) {
+  const { fullSeconds, staysFullSeconds, lastBreathSeconds } = tuning.runUp;
+  const grown = runUpSeconds + seconds;
+  const passes = (moment) => grown >= moment - SAME_SECONDS && runUpSeconds < moment - SAME_SECONDS;
+  if (passes(fullSeconds)) addEvent('full');
+  if (passes(fullSeconds + staysFullSeconds - lastBreathSeconds)) addEvent('lastBreath');
+  return grown;
+}
+
 function startDash(player, tuning) {
-  const isFull = player.runUpSeconds >= tuning.runUp.fullSeconds - SAME_SECONDS;
+  const isFull = isFullRunUp(player.runUpSeconds, tuning);
   return {
     ...player,
     state: 'dashing',
@@ -149,6 +175,7 @@ function startDash(player, tuning) {
       hasHit: false,
       isStoppedByWall: false,
       passed: null,
+      hasMissed: false,
     },
     runUpSeconds: 0,
     dashes: player.dashes + 1,
@@ -160,20 +187,22 @@ function startDash(player, tuning) {
 function stepOnFoot(player, { x, y, isHeld, isPressed }, seconds, openings, tuning, addEvent) {
   const steering = toEightDirections({ x, y });
   const wantsRunUp = isHeld || isPressed;
-  let next = { ...player, facing: steering ?? player.facing };
+  let next = { ...player, facing: steering ?? player.facing, blockedSeconds: 0 };
   if (steering !== null) {
     const travel = (wantsRunUp ? tuning.player.runUpWalkSpeed : tuning.player.walkSpeed) * seconds;
     // 两个轴分开移动，所以图形沿着墙滑动
     const beside = moveOnFoot(next, steering.x * travel, 0, openings, tuning);
-    const { x: walkedX, y: walkedY } = moveOnFoot(beside, 0, steering.y * travel, openings, tuning);
-    next = { ...next, x: walkedX, y: walkedY };
+    const walked = moveOnFoot(beside, 0, steering.y * travel, openings, tuning);
+    const isBlocked = (beside.isStopped || walked.isStopped) && distanceBetween(player, walked) < WALL_LINE_PIXELS;
+    next = { ...next, x: walked.x, y: walked.y, blockedSeconds: isBlocked ? player.blockedSeconds + seconds : 0 };
+    if (next.blockedSeconds >= tuning.player.blockedSeconds - SAME_SECONDS && next.wallHintSecondsLeft === 0) {
+      addEvent('blocked');
+      next = { ...next, wallHintSecondsLeft: tuning.player.wallHintPauseSeconds };
+    }
   }
   if (wantsRunUp) {
-    const runUpSeconds = player.runUpSeconds + seconds;
-    const isFull = (value) => value >= tuning.runUp.fullSeconds - SAME_SECONDS;
     if (player.runUpSeconds === 0) addEvent('runUp');
-    if (isFull(runUpSeconds) && !isFull(player.runUpSeconds)) addEvent('full');
-    next = { ...next, runUpSeconds };
+    next = { ...next, runUpSeconds: growRunUp(player.runUpSeconds, seconds, tuning, addEvent) };
   }
   if (next.runUpSeconds > tuning.runUp.fullSeconds + tuning.runUp.staysFullSeconds + SAME_SECONDS) {
     addEvent('breathless');
@@ -195,7 +224,7 @@ function stepTimedState(player, input, seconds, openings, tuning, addEvent) {
   let hole = null;
   const { direction } = player;
   if (player.state === 'pushed') {
-    if (input.isHeld && player.runUpSeconds > 0) next.runUpSeconds += seconds;
+    if (input.isHeld && player.runUpSeconds > 0) next.runUpSeconds = growRunUp(player.runUpSeconds, seconds, tuning, addEvent);
     const { x, y } = moveOnFoot(player, direction.x * tuning.push.speed * seconds, direction.y * tuning.push.speed * seconds, openings, tuning);
     next = { ...next, x, y };
   } else if (player.state === 'dashing') {
@@ -218,7 +247,7 @@ function stepTimedState(player, input, seconds, openings, tuning, addEvent) {
       next = { ...next, stateSecondsLeft: next.stateSecondsLeft - tuning.snow.digSeconds, digs: player.digs + 1 };
     }
   }
-  if (input.isPressed && !WORKING_STATES.includes(player.state)) addEvent('refused');
+  if (input.isPressed && !canUseAct(player)) addEvent('refused');
   if (next.stateSecondsLeft <= SAME_SECONDS) next = leaveState(next, tuning, addEvent);
   return { player: next, hole };
 }
@@ -237,40 +266,74 @@ function leaveState(player, tuning, addEvent) {
   return { ...onFoot, facing: toFire ?? player.facing, safeSecondsLeft: tuning.snow.safeSeconds };
 }
 
-// 两个玩家移动之后，判断冲撞有没有撞到。返回新的两个玩家
-function resolveHits(players, tuning, addEvent) {
-  if (distanceBetween(...players) >= tuning.dash.hitDistance) return players;
-  const rivalOf = (index) => players[1 - index];
-  const isDashing = ({ state }) => state === 'dashing';
-  const isTouchable = ({ state, safeSecondsLeft }) => !UNTOUCHABLE_STATES.includes(state) && safeSecondsLeft <= 0;
-  let strikes = players.map((player, index) => isDashing(player) && isTouchable(rivalOf(index)));
+const isDashing = ({ state }) => state === 'dashing';
+const isTouchable = ({ state, safeSecondsLeft }) => !UNTOUCHABLE_STATES.includes(state) && safeSecondsLeft <= 0;
+
+// 这一刻的蓄力时间：冲撞的玩家是松开时的时间，还按着动作键的玩家是到现在为止的时间
+export const holdOf = (player) => (isDashing(player) ? player.dash.runUpSeconds : player.runUpSeconds);
+
+// 蓄满之后脸的每一边有几团蒸汽，没有蓄满时返回 -1，所以每一个数字是一张不同的脸
+const MOST_STEAM = 3;
+export function steamOf(player, tuning) {
+  const { fullSeconds, steamSeconds } = tuning.runUp;
+  const hold = holdOf(player);
+  return isFullRunUp(hold, tuning) ? Math.min(MOST_STEAM, Math.floor((hold - fullSeconds + SAME_SECONDS) / steamSeconds)) : -1;
+}
+
+// 两个玩家碰到了彼此，谁撞到对手。返回 { strikes, clash }：strikes[index] 表示玩家 index 撞到对手，
+// clash 是两份蓄力互相比较的结果，没有比较时是 null：
+//   winner       赢的玩家的编号，一样长时是 null
+//   isFullClash  两张脸都是红的
+//   holds        两个玩家的蓄力时间
+//   dashers      两个玩家有没有在冲撞
+function decideHits(players, tuning) {
+  const strikes = players.map((player, index) => isDashing(player) && isTouchable(players[1 - index]));
+  if (!strikes.includes(true)) return { strikes, clash: null };
+  const holds = players.map(holdOf);
+  const areFull = holds.map((hold) => isFullRunUp(hold, tuning));
+  const dashers = players.map(isDashing);
+  const isSame = Math.abs(holds[0] - holds[1]) <= SAME_SECONDS;
+  const longer = holds[0] > holds[1] ? 0 : 1;
+  const wonBy = (winner, isFullClash) => ({ strikes: [winner === 0, winner === 1], clash: { winner, isFullClash, holds, dashers } });
+
   if (strikes[0] && strikes[1]) {
-    // 蓄满的胜过没有蓄满的；都蓄满时，蓄力更久的玩家留下；其余的情况两个人都被撞到
-    const [first, second] = players.map(({ dash }) => dash);
-    if (first.isFull !== second.isFull) strikes = [first.isFull, second.isFull];
-    else if (first.isFull && Math.abs(first.runUpSeconds - second.runUpSeconds) > SAME_SECONDS) {
-      strikes = [first.runUpSeconds > second.runUpSeconds, second.runUpSeconds > first.runUpSeconds];
-    }
-    addEvent('clash', null, { winner: strikes[0] === strikes[1] ? null : strikes.indexOf(true), isFullClash: first.isFull && second.isFull });
+    if (areFull[0] !== areFull[1]) return wonBy(areFull.indexOf(true), false);
+    if (areFull[0] && !isSame) return wonBy(longer, true);
+    return { strikes, clash: { winner: null, isFullClash: areFull[0], holds, dashers } };
   }
-  const inClash = players.every(isDashing) && strikes.includes(true);
+  // 蓄满的冲撞碰到一张还按着动作键的红脸：蓄力更久的玩家把对方扔出去
+  const isBothRed = areFull[0] && areFull[1] && players.every(isTouchable);
+  return isBothRed && !isSame ? wonBy(longer, true) : { strikes, clash: null };
+}
+
+// 两个玩家移动之后，判断冲撞有没有撞到。没有开口的墙保护它后面的玩家。返回新的两个玩家
+function resolveHits(players, openings, tuning, addEvent) {
+  if (distanceBetween(...players) >= tuning.dash.hitDistance || isWallBetween(...players, openings, tuning)) return players;
+  const { strikes, clash } = decideHits(players, tuning);
+  if (clash !== null) addEvent('clash', null, clash);
+  const throwsRival = players.map((player, index) => strikes[index] && isFullRunUp(holdOf(player), tuning));
+
   return players.map((player, index) => {
-    const rival = rivalOf(index);
+    const rival = players[1 - index];
     const passes = isDashing(player) && !isTouchable(rival);
     let next = passes ? { ...player, dash: { ...player.dash, passed: rival.safeSecondsLeft > 0 ? 'safe' : 'down' } } : player;
     if (strikes[index]) {
-      addEvent(player.dash.isFull ? 'throw' : 'push', index, { inClash });
-      next = { ...next, throws: next.throws + (player.dash.isFull ? 1 : 0), dash: { ...next.dash, hasHit: true } };
-      if (!strikes[1 - index]) next = stand(next, tuning.dash.standAfterHitSeconds);
+      addEvent(throwsRival[index] ? 'throw' : 'push', index, { inClash: clash !== null });
+      if (isDashing(player)) next = { ...next, dash: { ...next.dash, hasHit: true } };
+      if (!strikes[1 - index]) next = stand({ ...next, runUpSeconds: 0 }, tuning.dash.standAfterHitSeconds);
+      if (throwsRival[index] && !strikes[1 - index]) next = { ...next, throws: next.throws + 1, clashesLostInARow: 0 };
     }
     if (!strikes[1 - index]) return next;
-    const { isFull } = rival.dash;
+    if (!throwsRival[1 - index]) return { ...next, state: 'pushed', stateSecondsLeft: tuning.push.seconds, direction: rival.direction };
+    const hasLostClash = clash !== null && clash.isFullClash && clash.winner !== null;
     return {
       ...next,
-      state: isFull ? 'flying' : 'pushed',
-      stateSecondsLeft: isFull ? tuning.throw.seconds : tuning.push.seconds,
-      direction: rival.direction,
-      runUpSeconds: isFull ? 0 : next.runUpSeconds,
+      state: 'flying',
+      stateSecondsLeft: tuning.throw.seconds,
+      // 撞上还按着动作键的红脸的玩家，沿着自己来的方向飞回去
+      direction: isDashing(rival) ? rival.direction : { x: -player.direction.x, y: -player.direction.y },
+      runUpSeconds: 0,
+      clashesLostInARow: next.clashesLostInARow + (hasLostClash ? 1 : 0),
     };
   });
 }
@@ -295,20 +358,28 @@ export function stepRound(round, inputs, seconds, tuning) {
 
   const moved = round.players.map((player, index) => {
     const add = (id) => addEvent(id, index);
-    const current = { ...player, safeSecondsLeft: Math.max(0, player.safeSecondsLeft - seconds) };
+    const current = {
+      ...player,
+      safeSecondsLeft: Math.max(0, player.safeSecondsLeft - seconds),
+      wallHintSecondsLeft: Math.max(0, player.wallHintSecondsLeft - seconds),
+    };
     if (current.state === 'foot') return stepOnFoot(current, inputs[index], seconds, round.openings, tuning, add);
     const { player: next, hole } = stepTimedState(current, inputs[index], seconds, round.openings, tuning, add);
     if (hole !== null) {
       holes.push(hole);
-      addEvent('hole', index, { x: hole.x, y: hole.y });
+      addEvent('hole', index, hole);
     }
     return next;
   });
 
-  const players = resolveHits(moved, tuning, addEvent);
-  players.forEach((player, index) => {
-    const hasEnded = round.players[index].state === 'dashing' && player.state === 'standing';
-    if (hasEnded && !player.dash.hasHit) addEvent('miss', index, { reason: missReason(player.dash) });
+  // 一次冲撞没有结果的时候说明原因：蓄满的冲撞被墙挡住的那一刻就说，其余的在冲撞结束的时候说
+  const players = resolveHits(moved, round.openings, tuning, addEvent).map((player, index) => {
+    if (round.players[index].state !== 'dashing' || player.dash.hasHit || player.dash.hasMissed) return player;
+    const reason = missReason(player.dash);
+    const isOver = player.state === 'standing' || (player.state === 'dashing' && reason === 'wall');
+    if (!isOver) return player;
+    addEvent('miss', index, { reason });
+    return { ...player, dash: { ...player.dash, hasMissed: true } };
   });
 
   const warm = aloneInside(players, tuning);
@@ -332,11 +403,15 @@ export function dropRunUps(round) {
   return { ...round, players: round.players.map((player) => ({ ...player, runUpSeconds: 0 })) };
 }
 
-// 领先的玩家的编号；领先不到 winningLeadSeconds 时返回 null，一局在这时结束就是平局
+// 画面上写出的十分之一秒的数量，只舍不入
+const countTenths = (seconds) => Math.floor(seconds * 10 + SAME_SECONDS);
+
+// 领先的玩家的编号；领先不到 winningLeadSeconds 时返回 null，一局在这时结束就是平局。
+// 比较的是画面上写出的十分之一秒，所以玩家读到的两个数字与结果一致
 export function leaderOf(players, tuning) {
-  const lead = players[0].warmSeconds - players[1].warmSeconds;
-  if (Math.abs(lead) < tuning.winningLeadSeconds - SAME_SECONDS) return null;
-  return lead > 0 ? 0 : 1;
+  const [first, second] = players.map(({ warmSeconds }) => countTenths(warmSeconds));
+  if (Math.abs(first - second) < countTenths(tuning.winningLeadSeconds)) return null;
+  return first > second ? 0 : 1;
 }
 
 // 一局还在进行时返回 null，时间用完是 'timeUp'
@@ -344,15 +419,16 @@ export function roundEndReason(round) {
   return round.secondsLeft === 0 ? 'timeUp' : null;
 }
 
-// 画面上的温暖的时间，精确到十分之一秒，只舍不入
-export const tenthsOf = (seconds) => (Math.floor(seconds * 10 + SAME_SECONDS) / 10).toFixed(1);
+// 画面上的温暖的时间，精确到十分之一秒
+export const tenthsOf = (seconds) => (countTenths(seconds) / 10).toFixed(1);
 
-// 结算：每个玩家的成绩，以及赢的玩家的编号（从 0 开始），平局时 leader 为 null
+// 结算：每个玩家的成绩，这一局里撞出来的洞的数量，以及赢的玩家的编号（从 0 开始），平局时 leader 为 null
 export function roundResult(round, reason, tuning) {
   return {
     reason,
     mode: round.mode,
     players: round.players.map(({ warmSeconds, throws }) => ({ warmSeconds, throws })),
+    newHoles: round.openings.length - tuning.doorways.length,
     leader: leaderOf(round.players, tuning),
   };
 }

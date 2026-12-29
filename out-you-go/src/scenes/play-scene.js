@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { addFire, addGround, addHole, addPlayerMark, addRoom, addText, SIZES } from '../art.js';
+import { addFire, addGround, addHole, addOpeningFrame, addPlayerMark, addRoom, addText, RING_CLOSE_TEXTURES, SIZES } from '../art.js';
 import {
   addMuteControl,
   addVolumeKeys,
@@ -22,24 +22,38 @@ import { aloneInside, createRoundState, dropRunUps, isFinale, isTap, leaderOf, r
 import { TUNING } from '../tuning.js';
 
 const HUD_DEPTH = 10;
+// 时钟与合上的圆环在两个人的图形下面
+const CLOCK_DEPTH = 2;
 const PERSON_DEPTH = 3;
-const CLOCK_DEPTH = 5;
 const MARK_DEPTH = 6;
 // 每个玩家那一组 HUD 的左边缘（world 像素）：标记、温暖的时间与 "leads"。玩家 2 的一组结束在静音控件的左边
 const HUD_LEFT_X = [22, 742];
 const LEADS_OFFSET_X = 250;
-// 身上的时钟在脚的下面，头的上面留给片刻显示的文字
+// 身上的时钟在脚的下面，头的上面留给片刻显示的文字。
+// 玩家走到 LOWEST_CLOCK_PLAYER_Y 以下，或者对手紧挨着站在他的下面的时候，时钟移到头的上面：教学与对手的图形都露在外面
 const CLOCK_OFFSET_Y = 74;
+const LOWEST_CLOCK_PLAYER_Y = 500;
+const HIGHEST_CLOCK_ABOVE_PLAYER_Y = 230;
+const CLOCK_COVER = { x: 80, top: 20, bottom: 130 };
+const CLOCK_ROLES = ['gainOne', 'gainTwo'];
 // 最后十秒的 "×2" 在一局的时钟的左边
 const FINALE_SIGN_PLACE = { x: 500, y: 32 };
 const FINALE_FIRE_SCALE = 1.35;
 
-// 没有结果的冲撞的原因（rules.js 的 missReason）与画面上说明它的文字
+// 没有结果的冲撞的原因（rules.js 的 missReason）、画面上说明它的文字，以及它在 src/events.js 里的名称
 const MISS_TEXT_KEYS = { down: 'missDown', safe: 'missSafe', small: 'missSmall', wall: 'missWall', nobody: 'missNobody' };
+const MISS_EVENTS = { down: 'miss', safe: 'missSafe', small: 'miss', wall: 'missWall', nobody: 'missNobody' };
 // 两个冲撞的玩家相撞之后，推开与扔出去是 src/events.js 里的这两件事
 const CLASH_EVENTS = { push: 'clashPush', throw: 'clashThrow' };
 // 两个人都在火旁边的时候，两个停住的时钟之间至少留出这么多 world 像素
 const PAUSED_CLOCKS_GAP = { x: 124, y: 46 };
+
+// 站住的玩家四周的圆环，每过四分之一的站住的时间多合上四分之一。剩下的时间比较短的时候，它从中间的一步开始
+function ringOf({ stateSecondsLeft }) {
+  const stepSeconds = TUNING.dash.standSeconds / RING_CLOSE_TEXTURES.length;
+  const stepsLeft = Math.min(RING_CLOSE_TEXTURES.length, Math.max(1, Math.ceil(stateSecondsLeft / stepSeconds)));
+  return RING_CLOSE_TEXTURES[RING_CLOSE_TEXTURES.length - stepsLeft];
+}
 
 // 两个人都想独自待在火旁边：按住动作键蓄力，松开就冲撞，把对方扔出墙外。规则都在 src/rules.js 里，
 // 这个 scene 读取输入，每一步执行一次规则，把新的状态画出来，并且用 happen 说明发生了什么（声音与画面写在 src/events.js 里）
@@ -66,14 +80,17 @@ export class PlayScene extends Phaser.Scene {
     addRoom(this);
     this.fire = addFire(this);
     this.holes = [];
+    this.openingFrames = this.state.openings.map((opening) => addOpeningFrame(this, opening));
 
     this.people = this.state.players.map((player, index) => addPerson(this, index, PERSON_DEPTH));
     const addMark = (texture) => this.add.image(0, 0, texture).setDepth(MARK_DEPTH).setVisible(false);
     this.shields = this.state.players.map(() => addMark('shield'));
     // refusalMarks[index] 在玩家 index 的一次按下没有作用时显示片刻
     this.refusalMarks = this.state.players.map(() => addMark('refused'));
-    // clocks[index] 在玩家 index 独自在火旁边的时候显示他的温暖的时间
-    this.clocks = this.state.players.map(() => addText(this, 0, 0, '', 32, 'gain').setOrigin(0.5).setDepth(CLOCK_DEPTH).setVisible(false));
+    // standRings[index] 在玩家 index 站住的时间里逐步合上，合上的那一刻动作键重新有作用
+    this.standRings = this.state.players.map(() => addMark(RING_CLOSE_TEXTURES[0]).setDepth(CLOCK_DEPTH));
+    // clocks[index] 在玩家 index 独自在里面的时候显示他的温暖的时间，颜色属于这个玩家
+    this.clocks = this.state.players.map((player, index) => addText(this, 0, 0, '', 32, CLOCK_ROLES[index]).setOrigin(0.5).setDepth(CLOCK_DEPTH).setVisible(false));
     // pausedClocks[index] 在两个人都在里面或者都在外面的时候代替它：灰色，前面是暂停的符号，没有人的时间在走
     this.pausedClocks = this.state.players.map(() => addText(this, 0, 0, '', SIZES.smallestText, 'other').setOrigin(0.5).setDepth(CLOCK_DEPTH).setVisible(false));
     this.chips = addChips(this);
@@ -112,7 +129,7 @@ export class PlayScene extends Phaser.Scene {
     this.hasPressed = this.state.players.map(() => false);
     this.tapDirections = this.state.players.map(() => null);
 
-    DUO_KEYS.forEach((keys, index) => onCodePress(this, keys.act, () => this.pressAct(index, keys.act)));
+    DUO_KEYS.forEach((keys, index) => keys.acts.forEach((code) => onCodePress(this, code, () => this.pressAct(index, code))));
     this.input.keyboard.on('keyup', ({ code }) => {
       for (const index of this.heldActs.keys()) this.releaseAct(index, code);
     });
@@ -221,9 +238,11 @@ export class PlayScene extends Phaser.Scene {
       this.people[index].show(player);
       this.shields[index].setPosition(x, y).setVisible(player.safeSecondsLeft > 0);
       this.refusalMarks[index].setPosition(x, y);
+      this.standRings[index].setPosition(x, y).setTexture(ringOf(player)).setVisible(player.state === 'standing');
       const warmSeconds = tenthsOf(player.warmSeconds);
-      this.clocks[index].setPosition(x, y + CLOCK_OFFSET_Y).setText(warmSeconds).setVisible(alone === index);
-      this.pausedClocks[index].setPosition(x + this.pausedClockShift(index), y + CLOCK_OFFSET_Y).setText(t('clockPaused', { seconds: warmSeconds })).setVisible(alone === -1);
+      const clockY = this.clockY(index);
+      this.clocks[index].setPosition(x, clockY).setText(warmSeconds).setVisible(alone === index);
+      this.pausedClocks[index].setPosition(x + this.pausedClockShift(index), clockY).setText(t('clockPaused', { seconds: warmSeconds })).setVisible(alone === -1);
       const { warmText, leadsText } = this.playerHuds[index];
       warmText.setText(t('playerWarm', { name: t(PLAYER_NAME_KEYS[index]), seconds: warmSeconds }));
       leadsText.setVisible(leader === index);
@@ -233,39 +252,45 @@ export class PlayScene extends Phaser.Scene {
     this.updateGround({ players: players.map(({ x, y }) => ({ x, y })), secondsLeft, reducedMotion: this.reducedMotion });
   }
 
-  // 两个玩家靠得很近时，两个停住的时钟向两边让开。返回玩家 index 的时钟水平移动的距离
+  // 玩家 index 的时钟的纵坐标
+  clockY(index) {
+    const { [index]: player, [1 - index]: rival } = this.state.players;
+    const depth = rival.y - player.y;
+    const isRivalBelow = Math.abs(rival.x - player.x) < CLOCK_COVER.x && depth > CLOCK_COVER.top && depth < CLOCK_COVER.bottom;
+    const isAbove = player.y > LOWEST_CLOCK_PLAYER_Y || (isRivalBelow && player.y > HIGHEST_CLOCK_ABOVE_PLAYER_Y);
+    return player.y + (isAbove ? -CLOCK_OFFSET_Y : CLOCK_OFFSET_Y);
+  }
+
+  // 两个停住的时钟靠得很近时向两边让开。返回玩家 index 的时钟水平移动的距离
   pausedClockShift(index) {
     const { [index]: player, [1 - index]: rival } = this.state.players;
-    if (Math.abs(player.y - rival.y) >= PAUSED_CLOCKS_GAP.y) return 0;
+    if (Math.abs(this.clockY(index) - this.clockY(1 - index)) >= PAUSED_CLOCKS_GAP.y) return 0;
     const isLeft = player.x === rival.x ? index === 0 : player.x < rival.x;
     const missing = Math.max(0, PAUSED_CLOCKS_GAP.x - Math.abs(player.x - rival.x));
     return isLeft ? -missing / 2 : missing / 2;
   }
 
   // 规则在这一步里返回的一件事：它的声音与画面。洞留在墙上，直到一局结束
-  report({ id, player, x, y, reason, inClash, winner, isFullClash }) {
+  report(event) {
+    const { id, player, x, y, reason, inClash } = event;
     if (id === 'finale') {
       happen(this, 'finale', { notice: this.finaleText, words: t('signFinale', { factor: TUNING.finale.factor }) });
       return;
     }
     if (id === 'clash') {
-      const [one, two] = this.state.players;
-      // 文字写在输的玩家上面；没有人赢的时候写在两个人的上面
-      const bounds =
-        winner === null
-          ? Phaser.Geom.Rectangle.Union(this.people[0].body.getBounds(), this.people[1].body.getBounds())
-          : this.people[1 - winner].body.getBounds();
-      const equalWords = winner === null ? t('signSame') : t('signRedder');
-      happen(this, 'clash', { x: (one.x + two.x) / 2, y: (one.y + two.y) / 2, bounds, words: isFullClash ? equalWords : t('missSmall') });
+      this.reportClash(event);
       return;
     }
     if (id === 'hole') {
       this.holes.push(addHole(this, x, y, player));
+      this.openingFrames.push(addOpeningFrame(this, event));
       happen(this, 'hole', { x, y, player });
       return;
     }
     const words = {
       full: () => t('signFull'),
+      lastBreath: () => t('signLastBreath'),
+      blocked: () => t('missWall'),
       breathless: () => t('signBreathless'),
       throw: () => t('signThrow'),
       push: () => t('missSmall'),
@@ -273,14 +298,49 @@ export class PlayScene extends Phaser.Scene {
       holdInSnow: () => t('signPress'),
     };
     const place = this.state.players[player];
-    happen(this, inClash ? CLASH_EVENTS[id] : id, {
+    const clashId = inClash ? CLASH_EVENTS[id] : id;
+    const eventId = id === 'miss' ? MISS_EVENTS[reason] : clashId;
+    happen(this, eventId, {
       x: place.x,
       y: place.y,
       player,
+      // 冲撞穿过了刚刚站起来的对手，雪出现在对手身上
+      stampPlace: this.state.players[1 - player],
+      openings: this.openingFrames,
       bounds: this.people[player].body.getBounds(),
       mark: this.refusalMarks[player],
       clock: this.clocks[player],
       words: words[id]?.(),
+    });
+  }
+
+  // 两份蓄力互相比较的结果，winner、isFullClash 与 holds 见 rules.js 的 decideHits
+  reportClash({ winner, isFullClash, holds }) {
+    const [one, two] = this.state.players;
+    const middle = { x: (one.x + two.x) / 2, y: (one.y + two.y) / 2 };
+    const boundsOf = (index) => this.people[index].body.getBounds();
+    // 没有人赢的时候文字写在两个人的上面，有人赢的时候写在输的玩家上面
+    const bounds = winner === null ? Phaser.Geom.Rectangle.Union(boundsOf(0), boundsOf(1)) : boundsOf(1 - winner);
+    if (!isFullClash) {
+      happen(this, 'clashSmall', { ...middle, bounds, words: t('missSmall') });
+      return;
+    }
+    if (winner === null) {
+      happen(this, 'clashSame', { ...middle, bounds, words: t('signSame') });
+      return;
+    }
+    const loser = 1 - winner;
+    const isLoserBelow = this.state.players[loser].y > this.state.players[winner].y;
+    const secondsOf = (index) => holds[index].toFixed(2);
+    happen(this, 'clash', {
+      ...middle,
+      stampPlace: this.people[winner].face,
+      role: CLOCK_ROLES[winner],
+      // 两段文字在两个人的两边，互不遮挡
+      signs: [
+        { words: t('signHolds', { longer: secondsOf(winner), shorter: secondsOf(loser) }), bounds, player: loser, isBelow: isLoserBelow },
+        { words: t('signLonger'), bounds: boundsOf(winner), player: winner, isBelow: !isLoserBelow },
+      ],
     });
   }
 

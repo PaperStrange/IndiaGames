@@ -304,7 +304,7 @@ async function checkLiftKeepsPause(page, { fingers }, heldFinger) {
 }
 
 // 从现在起逐帧观察教学，直到这一局结束。window.lessonRecording 里每一项是一次变化之后的样子：
-// 每个玩家的 { state, learned, text, left, right }，text 为 null 表示没有显示
+// 每个玩家的 { state, clashesLostInARow, learned, text, left, right }，text 为 null 表示没有显示
 const startLessonRecording = (target) =>
   target.evaluate(() => {
     const scene = window.game.scene.getScene('play');
@@ -313,7 +313,7 @@ const startLessonRecording = (target) =>
     let last = '';
     const record = () => {
       if (!window.game.scene.isActive('play')) return;
-      const players = window.describeRound().players.map(({ state, learned, lesson }) => ({ state, learned, ...lesson }));
+      const players = window.describeRound().players.map(({ state, clashesLostInARow, learned, lesson }) => ({ state, clashesLostInARow, learned, ...lesson }));
       const now = JSON.stringify(players);
       if (now !== last) recording.push(players);
       last = now;
@@ -330,10 +330,12 @@ function assertLessons(recording, label, locale, input) {
   assert.ok(recording.length > 0, `${label}: the lessons were observed`);
   const sideWidth = WORLD.width / KEYS.length;
   for (const players of recording) {
-    players.forEach(({ state, learned, text, left, right }, index) => {
-      const lesson = nextLesson(new Set(learned), state);
+    players.forEach((player, index) => {
+      const { state, clashesLostInARow, learned, text, left, right } = player;
+      const lesson = nextLesson(new Set(learned), player);
       const expected = lesson === undefined ? null : lessonWords(lesson, locale, input, players.length, index);
-      assert.equal(text, expected, `${label}: the lesson of player ${index + 1}, who has learned "${learned.join(', ')}" and is in the state "${state}"`);
+      const situation = `who has learned "${learned.join(', ')}", has lost ${clashesLostInARow} clashes in a row and is in the state "${state}"`;
+      assert.equal(text, expected, `${label}: the lesson of player ${index + 1}, ${situation}`);
       if (expected === null) return;
       assert.ok(
         left >= index * sideWidth && right <= (index + 1) * sideWidth,
@@ -491,7 +493,7 @@ async function checkLayout(context, sizeLabel, locale) {
   await startLessonRecording(sizePage);
   await measure('play', 'play', 2);
 
-  // 玩家 1 冲撞一次之后，他的教学换成下一项，再测量一次
+  // 玩家 1 冲撞一次，没有撞到对手，他的教学留在第一项，再测量一次
   await bigDashByFingers(sizePage, stepper, touch);
   await measure('play', `play after the first long ${ACT}`, 2);
 
@@ -506,7 +508,7 @@ async function checkLayout(context, sizeLabel, locale) {
   await stepToResult(stepper, name);
   const lessonRecording = await readLessonRecording(sizePage);
   assertLessons(lessonRecording, name, locale, 'touch');
-  assert.ok(lessonRecording.some(([first]) => first.learned.includes('hold') && first.text !== null), `${name}: player 1 sees the second lesson`);
+  assert.ok(lessonRecording.every(([first]) => !first.learned.includes('hold') && first.text !== null), `${name}: a long ${ACT} that hits nobody leaves the first lesson of player 1 in place`);
   await measure('over', 'result', 1);
   await stepUntilAgainPrompt(stepper);
   const promptLayout = await measure('over', 'result with the prompt', 1);
@@ -785,20 +787,34 @@ async function assertOwnActKeys(page, target, label) {
   }
 }
 
-// 玩家 1 用自己的键做一次长的冲撞，玩家 2 不动：玩家 1 的教学换成下一项，玩家 2 的教学留在原处
+// 玩家 1 用自己的键穿过两个门洞之间的地板，走到玩家 2 的面前，每一项是一个键与按住它的步数
+const WALK_TO_PLAYER_TWO = [
+  [PLAYER_ONE_KEYS.right, 88],
+  [PLAYER_ONE_KEYS.down, 40],
+  [PLAYER_ONE_KEYS.right, 40],
+];
+
+// 玩家 1 用自己的键第一次把对手扔出去，玩家 2 不动：玩家 1 的教学换成下一项，玩家 2 的教学留在原处
 async function assertOneLessonEnds(page, locale) {
-  const label = `the first long ${ACT} of player 1`;
-  const { step, resume } = await takeOverTime(page);
+  const label = 'the first throw of player 1';
+  const { step, stepUntil, resume } = await takeOverTime(page);
+  for (const [key, stepCount] of WALK_TO_PLAYER_TWO) {
+    await page.keyboard.down(key);
+    await step(stepCount);
+    await page.keyboard.up(key);
+  }
   await page.keyboard.down(ACT_KEYS[0]);
   await step(FULL_RUN_UP_STEPS);
   await page.keyboard.up(ACT_KEYS[0]);
-  await step(3);
+  await step(20);
+  assert.equal((await readRound(page)).players[0].throws, 1, `${label} hits player 2`);
+  await stepUntil('player 2 gets up from the snow', 4, () => window.describeRound().players[1].state === 'foot');
   const recording = await readLessonRecording(page);
   await resume();
   assertLessons(recording, label, locale, 'keys');
   const [before, after] = [recording[0], recording.at(-1)];
   assert.notEqual(after[0].text, before[0].text, `${label} ends the first lesson of player 1`);
-  assert.deepEqual(after[1], before[1], `${label} leaves the lesson of player 2 in place`);
+  assert.equal(after[1].text, before[1].text, `${label} leaves the lesson of player 2 in place`);
   passed(`with real keys, ${label} ends that player's lesson, and player 2 still reads "${after[1].text.replaceAll('\n', ' ')}"`);
 }
 

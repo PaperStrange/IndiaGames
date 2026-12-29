@@ -27,9 +27,11 @@ export const TUNING = {
     { x: 300, y: 302, facing: { x: 1, y: 0 } },
     { x: 980, y: 454, facing: { x: -1, y: 0 } },
   ],
-  player: { radius: 22, walkSpeed: 230, runUpWalkSpeed: 130 },
-  // 按住动作键蓄力：fullSeconds 之后蓄满，再过 staysFullSeconds 喘不过气，蓄力消失，站住 breathlessSeconds
-  runUp: { fullSeconds: 0.7, staysFullSeconds: 1, breathlessSeconds: 0.35 },
+  // 朝着没有开口的墙走、停在原处 blockedSeconds 之后，画面说明要走开口；最早 wallHintPauseSeconds 之后再说一次
+  player: { radius: 22, walkSpeed: 230, runUpWalkSpeed: 130, blockedSeconds: 0.5, wallHintPauseSeconds: 3 },
+  // 按住动作键蓄力：fullSeconds 之后蓄满，再过 staysFullSeconds 喘不过气，蓄力消失，站住 breathlessSeconds。
+  // 喘不过气之前的 lastBreathSeconds，画面说明要松开。蓄满之后每过 steamSeconds，脸的两边各多一团蒸汽
+  runUp: { fullSeconds: 0.7, staysFullSeconds: 1, breathlessSeconds: 0.35, lastBreathSeconds: 0.3, steamSeconds: 0.25 },
   dash: { speed: 640, smallSeconds: 0.14, fullSeconds: 0.38, standSeconds: 0.35, standAfterHitSeconds: 0.15, hitDistance: 50 },
   // 没有蓄满的冲撞把对手推开，蓄满的冲撞把对手扔出去
   push: { speed: 450, seconds: 0.2 },

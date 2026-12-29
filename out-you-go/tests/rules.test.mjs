@@ -10,6 +10,7 @@ import {
   leaderOf,
   roundEndReason,
   roundResult,
+  steamOf,
   stepRound,
   tenthsOf,
   toEightDirections,
@@ -132,7 +133,7 @@ test('a press and a release within one step give a small dash at once', () => {
 
 test('a full run-up that is held too long ends without a dash', () => {
   const { round, events } = run(createRound(), [HOLD, REST], stepsIn(TUNING.runUp.fullSeconds + TUNING.runUp.staysFullSeconds) + 2);
-  assert.deepEqual(idsOf(events, 0), ['runUp', 'full', 'breathless']);
+  assert.deepEqual(idsOf(events, 0), ['runUp', 'full', 'lastBreath', 'breathless']);
   assert.equal(round.players[0].state, 'standing');
   assert.equal(round.players[0].dashes, 0);
 });
@@ -255,8 +256,99 @@ test('the round ends when the time is up, and a lead under one second is a draw'
     reason: 'timeUp',
     mode: 'duo',
     players: [{ warmSeconds: 12.34, throws: 3 }, { warmSeconds: 0, throws: 0 }],
+    newHoles: 0,
     leader: 0,
   });
+});
+
+test('the tenths on the screen decide the round', () => {
+  const leaderAt = (...warm) => leaderOf(warm.map((warmSeconds) => ({ warmSeconds })), TUNING);
+  assert.equal(leaderAt(28.8, 27.85), 0, 'the screen reads 28.8 and 27.8');
+  assert.equal(leaderAt(28.7, 27.8), null, 'the screen reads 28.7 and 27.8');
+});
+
+test('at the touch the longer hold throws, whether its key is down or has just come up', () => {
+  const [longer, shorter] = [1.2, 0.9];
+  // 蓄力较短的玩家先松开，较长的玩家晚 lateSteps 步松开；最后一项是一直按着
+  for (const lateSteps of [0, 2, 4, 6, 40]) {
+    for (const winner of [0, 1]) {
+      let round = faceToFace(70, winner === 0 ? [longer, shorter] : [shorter, longer]);
+      const events = [];
+      for (let step = 0; step < 20; step += 1) {
+        const input = step < lateSteps ? HOLD : REST;
+        const next = run(round, winner === 0 ? [input, REST] : [REST, input], 1);
+        round = next.round;
+        events.push(...next.events);
+      }
+      const label = `player ${winner + 1} lets go ${lateSteps} steps later`;
+      const clash = events.find(({ id }) => id === 'clash');
+      assert.equal(clash.winner, winner, label);
+      assert.ok(clash.holds[winner] > clash.holds[1 - winner], label);
+      assert.deepEqual(round.players.map(({ throws }) => throws), winner === 0 ? [1, 0] : [0, 1], label);
+      assert.equal(events.some(({ id }) => id === 'miss'), false, `${label}: the lost dash is told by the clash alone`);
+      assert.ok(isWithinWalls(round.players[winner], TUNING), `${label}: the winner stays`);
+    }
+  }
+});
+
+test('a wall protects the player behind it, and a doorway does not', () => {
+  const full = TUNING.runUp.fullSeconds;
+  const facing = { x: 0, y: 1 };
+  const behindWall = createRound({ x: fire.x, y: 240, facing, runUpSeconds: full }, { x: fire.x, y: 288 });
+  assert.equal(run(behindWall, [REST, REST], 30).round.players[1].state, 'foot');
+  const [doorway] = TUNING.doorways;
+  const inDoorway = createRound({ x: doorway.x - 60, y: doorway.y, facing: { x: 1, y: 0 }, runUpSeconds: full }, { x: doorway.x + 20, y: doorway.y });
+  assert.ok(idsOf(run(inDoorway, [REST, REST], 30).events, 0).includes('throw'));
+});
+
+test('two equal holds count as a throw for nobody', () => {
+  const { round } = run(faceToFace(200, [1, 1]), [REST, REST], 20);
+  assert.deepEqual(round.players.map(({ throws, clashesLostInARow }) => [throws, clashesLostInARow]), [[0, 0], [0, 0]]);
+});
+
+test('the clashes lost in a row count up, and an own throw sets them back', () => {
+  const lost = run(faceToFace(120, [0.8, 1.2]), [REST, REST], 10).round;
+  assert.deepEqual(lost.players.map(({ clashesLostInARow }) => clashesLostInARow), [1, 0]);
+  const again = faceToFace(120, [0.8, 1.2]);
+  again.players[0].clashesLostInARow = 1;
+  assert.equal(run(again, [REST, REST], 10).round.players[0].clashesLostInARow, 2);
+  const won = faceToFace(120, [1.2, 0.8]);
+  won.players[0].clashesLostInARow = 2;
+  assert.equal(run(won, [REST, REST], 10).round.players[0].clashesLostInARow, 0);
+});
+
+test('a player who is pushed still hears that the face is red, and a press without a run-up is refused there', () => {
+  const pushed = { state: 'pushed', stateSecondsLeft: TUNING.push.seconds, direction: { x: 1, y: 0 } };
+  const filling = run(createRound({ ...pushed, runUpSeconds: TUNING.runUp.fullSeconds - 0.05 }), [HOLD, REST], 6);
+  assert.deepEqual(idsOf(filling.events, 0), ['full']);
+  assert.deepEqual(idsOf(run(createRound(pushed), [PRESS, REST], 1).events, 0), ['refused']);
+});
+
+test('a small dash at a player who cannot be hit belongs to no clash', () => {
+  const round = faceToFace(100, [0.2, 0.2]);
+  round.players[1].safeSecondsLeft = 0.5;
+  const { events } = run(round, [REST, REST], 10);
+  assert.equal(events.find(({ id }) => id === 'clash'), undefined);
+  assert.equal(events.find(({ id }) => id === 'push').inClash, false);
+});
+
+test('walking against a closed wall is told after half a second, and again after three seconds', () => {
+  const blocked = createRound({ x: walls.left - 1, y: walls.bottom - 30 });
+  const right = { ...REST, x: 1 };
+  const countIn = (seconds) => run(blocked, [right, REST], stepsIn(seconds)).events.filter(({ id }) => id === 'blocked').length;
+  assert.deepEqual([countIn(0.4), countIn(0.7), countIn(3.3), countIn(3.7)], [0, 1, 1, 2]);
+  assert.deepEqual(idsOf(run(createRound(), [right, REST], 60).events, 0), [], 'a doorway lets the player through');
+});
+
+test('the line of each wall lies outside, on all four sides', () => {
+  const middle = { x: fire.x, y: fire.y };
+  for (const place of [{ x: walls.left }, { x: walls.right }, { y: walls.top }, { y: walls.bottom }]) assert.equal(isWithinWalls({ ...middle, ...place }, TUNING), false);
+  assert.equal(isWithinWalls({ ...middle, x: walls.right - 1e-9 }, TUNING), false);
+});
+
+test('holds of 0.8, 1.0, 1.25 and 1.5 seconds have four different faces', () => {
+  const steamAt = (runUpSeconds) => steamOf({ state: 'foot', runUpSeconds }, TUNING);
+  assert.deepEqual([0.5, 0.8, 1, 1.25, 1.5].map(steamAt), [-1, 0, 1, 2, 3]);
 });
 
 test('warm seconds show tenths and are never rounded up', () => {

@@ -20,8 +20,12 @@ const TICK_SCALE = 1.25;
 //   x, y      发生的位置，world 像素
 //   words     显示片刻的文字，例如 "OUT!"
 //   bounds    words 属于的那个图形或者那两个图形占据的 Phaser.Geom.Rectangle，words 出现在它的上方或者下方
+//   signs     一件事有几段文字的时候代替 words 与 bounds：每一项是 { words, bounds, player, isBelow }，isBelow 为 true 时文字在图形的下面
+//   role      src/look.js 的 TEXT_ROLES 的一项，代替 EVENTS 里 words 的 role
 //   notice    显示 words 的一个 text，它有自己的位置
 //   player    这件事属于哪个玩家，编号从 0 开始
+//   stampPlace  { x, y }，标记显示的位置；省略时是 x 与 y
+//   openings  每个开口上平时看不见的一圈边框
 //   mark      玩家身上的标记，一个 image
 //   clock     玩家身上的时钟，一个 text
 //   buttons   { 选项: 按钮 }，chosen 是选中的选项
@@ -44,6 +48,32 @@ export function addChips(scene) {
     .setDepth(EFFECT_DEPTH);
 }
 
+// 每个 scene 里每个玩家正在显示的那段文字。新的文字出现时，同一个玩家的上一段文字消失，所以两段文字从不重叠
+const signsByScene = new WeakMap();
+
+function showSign(scene, { words, bounds, player, isBelow = false }, role, milliseconds) {
+  const signs = signsByScene.get(scene) ?? new Map();
+  signsByScene.set(scene, signs);
+  signs.get(player)?.destroy();
+  const text = addText(scene, 0, 0, words, SIZES.smallestText, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
+  text.once('destroy', () => scene.tweens.killTweensOf(text));
+  signs.set(player, text);
+  const { width, height } = text.getBounds();
+  const { centerX, top, bottom } = bounds;
+  const rightmostX = scene.cameras.main.width - width / 2;
+  const x = Math.min(Math.max(centerX, width / 2), rightmostX);
+  const isAbove = !isBelow && top - height - WORDS_TRAVEL >= WORDS_TOP;
+  text.setPosition(x, isAbove ? top - height / 2 : bottom + height / 2);
+  if (prefersReducedMotion()) {
+    scene.time.delayedCall(milliseconds, () => text.destroy());
+    return;
+  }
+  const endY = text.y + (isAbove ? -WORDS_TRAVEL : WORDS_TRAVEL);
+  // 前半段时间里文字保持清楚
+  scene.tweens.add({ targets: text, y: endY, duration: milliseconds });
+  scene.tweens.add({ targets: text, alpha: 0, delay: milliseconds / 2, duration: milliseconds / 2, onComplete: () => text.destroy() });
+}
+
 // 减少动态效果时这种 effect 没有画面，所以使用它的事件同时有别的 effect。单元测试检查这一点
 export const MOTION_ONLY_EFFECTS = ['shake'];
 
@@ -60,22 +90,27 @@ export const EFFECTS = {
 
   // 文字的底板从 bounds 的上边缘开始，向上移动并逐渐淡出；上方的空间不够它移动时，它从 bounds 的下边缘开始，向下移动。
   // 所以图形露在外面，文字也一直在画面里。减少动态效果时它保持静止，到时间后消失
-  words(scene, { role }, { words, bounds }) {
-    const text = addText(scene, 0, 0, words, SIZES.smallestText, role).setOrigin(0.5).setDepth(EFFECT_DEPTH);
-    const { width, height } = text.getBounds();
-    const { centerX, top, bottom } = bounds;
-    const rightmostX = scene.cameras.main.width - width / 2;
-    const x = Math.min(Math.max(centerX, width / 2), rightmostX);
-    const isAbove = top - height - WORDS_TRAVEL >= WORDS_TOP;
-    text.setPosition(x, isAbove ? top - height / 2 : bottom + height / 2);
+  words(scene, { role, milliseconds = WORDS_MILLISECONDS }, details) {
+    for (const sign of details.signs ?? [details]) showSign(scene, sign, details.role ?? role, milliseconds);
+  },
+
+  // 一个或几个标记叠在一起，在一个位置停留片刻。它没有移动，所以减少动态效果时也是这样
+  stamp(scene, { textures, milliseconds }, { x, y, stampPlace = { x, y } }) {
+    const stamps = textures.map((texture) => scene.add.image(stampPlace.x, stampPlace.y, texture).setDepth(EFFECT_DEPTH));
+    scene.time.delayedCall(milliseconds, () => stamps.forEach((stamp) => stamp.destroy()));
+  },
+
+  // 墙上的全部开口闪烁两次；减少动态效果时，它们在这段时间里一直保持显眼的样子
+  blink(scene, { milliseconds }, { openings }) {
     if (prefersReducedMotion()) {
-      scene.time.delayedCall(WORDS_MILLISECONDS, () => text.destroy());
+      openings.forEach((opening) => opening.setVisible(true));
+      scene.time.delayedCall(milliseconds, () => openings.forEach((opening) => opening.setVisible(false)));
       return;
     }
-    const endY = text.y + (isAbove ? -WORDS_TRAVEL : WORDS_TRAVEL);
-    // 前半段时间里文字保持清楚
-    scene.tweens.add({ targets: text, y: endY, duration: WORDS_MILLISECONDS });
-    scene.tweens.add({ targets: text, alpha: 0, delay: WORDS_MILLISECONDS / 2, duration: WORDS_MILLISECONDS / 2, onComplete: () => text.destroy() });
+    const quarter = milliseconds / 4;
+    for (const step of [0, 1, 2, 3]) {
+      scene.time.delayedCall(step * quarter, () => openings.forEach((opening) => opening.setVisible(step % 2 === 0)));
+    }
   },
 
   shake(scene, { milliseconds, strength }) {

@@ -35,6 +35,7 @@ export const PLAYER_TEXTURES = ['player', 'player-two'].map((usual) => ({
   usual,
   tired: `${usual}-tired`,
   acting: `${usual}-dash`,
+  flat: `${usual}-flat`,
   flying: `${usual}-fly`,
   snow: `${usual}-snow`,
 }));
@@ -44,7 +45,9 @@ export const MARK_TEXTURES = ['refused'];
 
 // 场地上其余图形的 texture。FIELD_TEXTURES 是玩家什么也不做时也会出现的图形，其余的只在一个事件之后出现，burst 只出现片刻
 export const FIELD_TEXTURES = ['fire', 'face', 'face-two'];
-export const THING_TEXTURES = [...FIELD_TEXTURES, 'hole', 'hole-two', 'shield', 'burst'];
+const RED_FACE_TEXTURES = ['face', 'face-two'].flatMap((face) => ['red', 'redder-1', 'redder-2', 'redder-3'].map((heat) => `${face}-${heat}`));
+const RING_TEXTURES = [1, 2, 3, 4].map((step) => `ring-close-${step}`);
+export const THING_TEXTURES = [...FIELD_TEXTURES, ...RED_FACE_TEXTURES, ...RING_TEXTURES, 'hole', 'hole-two', 'shield', 'burst'];
 
 // 停在画面上的图标的 texture：静音控件的两个状态、结算画面停留时间里的圆点。每个玩家平时的 texture 也是图标
 export const SIGN_TEXTURES = ['sound-on', 'sound-off', 'wait-dot'];
@@ -65,7 +68,7 @@ export const LESSON_CONTROLS = {
 // session build 的标题画面不显示 tagline，所以 tagline 说出的每一条规则都要在一局进行的时候再说一次。
 // 每一项的 key 是英文 tagline 的一部分，全部 key 用空格连起来就是整个 tagline。
 // 值是说出同一条规则的那一项教学（LESSONS 里的 id）；由目标的那一行说出时写 'goal'，这一部分没有说出规则时写 null
-export const TAGLINE_RULES = { 'Be alone by the fire.': 'goal', 'Throw the other out!': 'hold' };
+export const TAGLINE_RULES = { 'Throw the other one out!': 'hold' };
 
 // 代替两个玩家操作的 bot，按玩家编号排列，每一局创建新的一组。每个 bot 是 (round, index) => { x, y, act }，
 // act 为 true 时动作键按着，说明见 src/bots.js
@@ -77,10 +80,15 @@ export const PLAYER_SOUNDS = [
   'ready',
   'runUp',
   'full',
+  'lastBreath',
   'breathless',
   'dash',
   'bigDash',
   'miss',
+  'missWall',
+  'missSafe',
+  'missNobody',
+  'blocked',
   'push',
   'throw',
   'hole',
@@ -163,9 +171,9 @@ function performAct(index) {
   play.releaseAct(index, 'check');
 }
 
-// learnLesson(index, id) 让玩家 index 的教学换成下一项，与他做到教学 id 时的结果相同
-function learnLesson(index, id) {
-  window.game.scene.getScene('play').lessons.learn(index, id);
+// showLesson(index, id) 显示玩家 index 的教学 id，直到游戏前进一步
+function showLesson(index, id) {
+  window.game.scene.getScene('play').lessons.show(index, id);
 }
 
 // endRound(reason) 让正在进行的一局结束，与时钟走完时 play scene 调用的是同一个函数。reason 是 END_REASONS 的一项
@@ -176,11 +184,11 @@ function endRound(reason) {
 // listFigures() 返回此刻画在场地上的 Phaser 对象，文字不在里面：
 //   players  按玩家编号排列的玩家图形
 //   marks    画在一个玩家上面的标记，每一项是 { object, player, under }，player 是玩家的编号，under 是标记下面的图形
-//   others   其余的图形：火、洞、两张脸、站起来之后的保护圈，以及静止的爆发图形
+//   others   其余的图形：火、洞、两张脸、站起来之后的保护圈、站住时合上的圆环，以及静止的爆发图形
 function listFigures() {
   const play = window.game.scene.getScene('play');
   const stillBursts = window.describeEffects().effects.filter(({ kind }) => kind === 'still burst');
-  const others = [play.fire, ...play.holes, ...play.people.map(({ face }) => face), ...play.shields, ...stillBursts.map(({ object }) => object)];
+  const others = [play.fire, ...play.holes, ...play.people.map(({ face }) => face), ...play.shields, ...play.standRings, ...stillBursts.map(({ object }) => object)];
   return {
     players: play.people.map(({ body }) => body),
     marks: play.refusalMarks.map((object, player) => ({ object, player, under: play.people[player].body })).filter(({ object }) => object.visible),
@@ -188,7 +196,7 @@ function listFigures() {
   };
 }
 
-const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, learnLesson, endRound, listFigures];
+const PAGE_FUNCTIONS = [describeRound, describeEffects, performAct, showLesson, endRound, listFigures];
 
 // 在 page.goto 之前调用
 export const installGameReader = (page) => page.addInitScript(PAGE_FUNCTIONS.map((pageFunction) => `window.${pageFunction.name} = ${pageFunction};`).join('\n'));

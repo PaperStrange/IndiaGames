@@ -184,7 +184,11 @@ export const houseLights = {
     loss: { ink: 'navy', plate: 'cream', fontStyle: 'bold' },
     chosen: { ink: 'navy', plate: 'cream', fontStyle: 'bold' },
     other: { ink: 'cream', plate: 'grey', fontStyle: 'bold' },
+    gainOne: { ink: 'cream', plate: 'navy', fontStyle: 'bold' },
+    gainTwo: { ink: 'cream', plate: 'navy', fontStyle: 'bold' },
   },
+
+  fontFamily: "system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif",
 
   figure: PERSON_FIGURE,
 
