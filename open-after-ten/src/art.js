@@ -52,18 +52,21 @@ export function fitWidth(text, size, widestWidth) {
 }
 
 // 一块可以选择的牌子，width × height，中心在 x 与 y：上面是文字，左边可以有一个图标。
-// 返回的 container 用 setChosen(true) 给选中的牌子一圈明亮的边
-export function addPlate(scene, x, y, { width, height, words, size, icon = null }) {
+// 返回的 container 用 setChosen(true) 给选中的牌子一圈明亮的边；hasPointer 为 true 时，选中的牌子右边还有一个箭头指着文字
+const POINTER_WIDTH = 20;
+export function addPlate(scene, x, y, { width, height, words, size, icon = null, hasPointer = false }) {
   const frame = scene.add.rectangle(0, 0, width, height, PALETTE.spark);
-  const plate = scene.add.rectangle(0, 0, width - 12, height - 12, PALETTE.body);
+  const plate = scene.add.rectangle(0, 0, width - 12, height - 12, INK_NUMBERS[look.texts.other.plate]);
   const iconSize = icon === null ? 0 : Math.min(64, height - 20);
-  const text = addText(scene, iconSize / 2, 0, words, size).setOrigin(0.5);
-  fitWidth(text, size, width - iconSize - 48);
+  const pointerSpace = hasPointer ? POINTER_WIDTH : 0;
+  const text = addText(scene, (iconSize - pointerSpace) / 2, 0, words, size).setOrigin(0.5);
+  fitWidth(text, size, width - iconSize - pointerSpace - 48);
   const picture = icon === null ? [] : [scene.add.image(-width / 2 + 16 + iconSize / 2, 0, icon).setDisplaySize(iconSize, iconSize)];
-  const container = scene.add.container(x, y, [frame, plate, ...picture, text]).setSize(width, height);
+  const pointer = scene.add.triangle(width / 2 - 26, 0, POINTER_WIDTH, 0, POINTER_WIDTH, 28, 0, 14, PALETTE.spark).setVisible(false);
+  const container = scene.add.container(x, y, [frame, plate, ...picture, text, pointer]).setSize(width, height);
   container.setChosen = (isChosen) => {
-    frame.setFillStyle(isChosen ? PALETTE.spark : PALETTE.edge);
-    container.setAlpha(isChosen ? 1 : 0.75);
+    frame.setFillStyle(isChosen ? PALETTE.spark : PALETTE.body);
+    pointer.setVisible(isChosen && hasPointer);
     return container;
   };
   return container;
@@ -198,71 +201,107 @@ function createPartTextures(graphics) {
   }
 }
 
-// 邻居要买的果子：wild 是一片叶子，sealed 是一张方形的标签。形状不同，所以不靠颜色也能分清
+// 一片叶子的外形，从 (x, y) 向右上方伸出，length 是它的长度
+function leafPoints(x, y, length) {
+  const tip = { x: x + length * 0.85, y: y - length * 0.5 };
+  const side = (bend) => ({ x: (x + tip.x) / 2 - bend * 0.5, y: (y + tip.y) / 2 - bend * 0.86 });
+  const curve = (bend) =>
+    Array.from({ length: 9 }, (unused, step) => {
+      const share = step / 8;
+      const middle = side(bend);
+      const mix = (from, over, to) => (1 - share) ** 2 * from + 2 * share * (1 - share) * over + share ** 2 * to;
+      return { x: mix(x, middle.x, tip.x), y: mix(y, middle.y, tip.y) };
+    });
+  return [...curve(length * 0.6), ...curve(-length * 0.6).reverse()];
+}
+
+// 邻居要买的果子：wild 是带着一片叶子的圆形，sealed 是贴着标签的方形。形状不同，所以不靠颜色也能分清
 function createWantTextures(graphics) {
   const size = 64;
-  const centre = size / 2;
-  const leaf = (radius) => {
-    const points = [];
-    for (let step = 0; step <= 24; step += 1) {
-      const angle = (step / 24) * Math.PI * 2;
-      const width = radius * 0.62 * Math.sin(angle) * (1 - 0.25 * Math.cos(angle));
-      points.push({ x: centre + width, y: centre - radius * Math.cos(angle) });
-    }
-    return points;
-  };
-  graphics.fillStyle(PALETTE.edge).fillPoints(leaf(31), true);
-  graphics.fillStyle(PALETTE.wild).fillPoints(leaf(26), true);
-  graphics.lineStyle(4, PALETTE.edge).lineBetween(centre, centre - 14, centre, size - 6);
-  graphics.lineBetween(centre, centre + 4, centre + 9, centre - 5).lineBetween(centre, centre + 12, centre - 9, centre + 3);
+  const [x, y] = [30, 40];
+  graphics.fillStyle(PALETTE.edge).fillCircle(x, y, 22).fillPoints(leafPoints(x - 5, y - 15, 32), true);
+  graphics.fillStyle(PALETTE.wild).fillCircle(x, y, 18).fillPoints(leafPoints(x + 1, y - 20, 22), true);
+  graphics.fillStyle(PALETTE.edge);
+  for (const angle of [0.5, 2.6, 4.7]) graphics.fillEllipse(x + Math.cos(angle) * 8, y + Math.sin(angle) * 8, 5, 5);
   graphics.generateTexture(wantTexture('wild'), size, size);
   graphics.clear();
 
   graphics.fillStyle(PALETTE.edge).fillRect(4, 4, size - 8, size - 8);
   graphics.fillStyle(PALETTE.sealed).fillRect(8, 8, size - 16, size - 16);
-  graphics.fillStyle(PALETTE.edge).fillCircle(centre, centre, 14);
-  graphics.fillStyle(PALETTE.sealed).fillCircle(centre, centre, 7);
+  graphics.fillStyle(PALETTE.edge).fillRect(16, 20, 32, 24);
+  graphics.fillStyle(PALETTE.sealed).fillRect(21, 26, 22, 4).fillRect(21, 34, 14, 4);
   graphics.generateTexture(wantTexture('sealed'), size, size);
   graphics.clear();
 }
 
 // ---- 果子 ----
 
-// 果子的切面。scene 把它分成几条，每切一刀，切下的一条离开
+// 果子的切面，两种果子的 texture 一样大。scene 把它分成几条，每切一刀，切下的一条离开
 export const FRUIT_SIZE = { width: 224, height: 112 };
+// 画在 texture 中间的果子自己的尺寸：wild 是一个椭圆，sealed 是一个长方形
+const FRUIT_BODIES = { wild: { width: 136, height: 88 }, sealed: { width: 224, height: 104 } };
+
+// 果子在离中心 offset 像素的位置上的高度，果子的外面是 0
+export function fruitHeightAt(way, offset) {
+  const { width, height } = FRUIT_BODIES[way];
+  const share = Math.abs(offset) / (width / 2);
+  if (share >= 1) return 0;
+  return way === 'wild' ? height * Math.sqrt(1 - share * share) : height;
+}
+
+// 圆形的果子，上面有一片叶子，切面是十瓣，每一瓣有一颗籽
+function drawWildFruit(graphics) {
+  const [centreX, centreY] = [FRUIT_SIZE.width / 2, FRUIT_SIZE.height / 2];
+  const { width, height } = FRUIT_BODIES.wild;
+  const segmentCount = 10;
+  graphics.fillStyle(PALETTE.edge).fillPoints(leafPoints(centreX + 14, centreY - height / 2 + 10, 40), true);
+  graphics.fillStyle(PALETTE.wild).fillPoints(leafPoints(centreX + 20, centreY - height / 2 + 6, 28), true);
+  graphics.fillStyle(PALETTE.edge).fillEllipse(centreX, centreY, width, height);
+  graphics.fillStyle(PALETTE.wild).fillEllipse(centreX, centreY, width - 8, height - 8);
+  graphics.fillStyle(PALETTE.edge).fillEllipse(centreX, centreY, width - 24, height - 22);
+  const rim = (angle, share) => ({ x: centreX + Math.cos(angle) * ((width - 32) / 2) * share, y: centreY + Math.sin(angle) * ((height - 28) / 2) * share });
+  for (let segment = 0; segment < segmentCount; segment += 1) {
+    const [from, middle, to] = [0.1, 0.5, 0.9].map((share) => ((segment + share) / segmentCount) * Math.PI * 2);
+    graphics.fillStyle(PALETTE.wild).fillPoints([rim(middle, 0.18), rim(from, 0.94), rim(middle, 1), rim(to, 0.94)], true);
+    const seed = rim(middle, 0.7);
+    graphics.fillStyle(PALETTE.edge).fillEllipse(seed.x, seed.y, 7, 6);
+  }
+}
+
+// 长方形的果子，切成三刀时每一条里有一格，中间贴着一张写着两行字的标签
+function drawSealedFruit(graphics) {
+  const { width, height } = FRUIT_BODIES.sealed;
+  const top = (FRUIT_SIZE.height - height) / 2;
+  graphics.fillStyle(PALETTE.edge).fillRoundedRect(0, top, width, height, 14);
+  graphics.fillStyle(PALETTE.sealed).fillRoundedRect(4, top + 4, width - 8, height - 8, 11);
+  graphics.fillStyle(PALETTE.edge).fillRoundedRect(12, top + 12, width - 24, height - 24, 6);
+  const cellCount = 4;
+  const cellWidth = (width - 24) / cellCount;
+  graphics.fillStyle(PALETTE.sealed);
+  for (let cell = 0; cell < cellCount; cell += 1) graphics.fillRoundedRect(12 + cell * cellWidth + 4, top + 16, cellWidth - 8, height - 32, 4);
+  graphics.fillStyle(PALETTE.edge).fillRect(66, 34, 92, 44);
+  graphics.fillStyle(PALETTE.sealed).fillRect(70, 38, 84, 36);
+  graphics.fillStyle(PALETTE.edge).fillRect(78, 45, 68, 7).fillRect(78, 60, 44, 7);
+}
+
+const FRUIT_DRAWINGS = { wild: drawWildFruit, sealed: drawSealedFruit };
+
+// 光的一圈描边让它在两种果子的上面都看得清
+const GLOW = { width: 10, height: 100, edge: 4 };
+export const GLOW_EDGES = 2 * GLOW.edge;
 
 function createFruitTextures(graphics) {
-  const { width, height } = FRUIT_SIZE;
-  const centreX = width / 2;
-  const centreY = height / 2;
-  const segmentCount = 10;
   for (const way of WAYS) {
-    graphics.fillStyle(PALETTE.edge).fillEllipse(centreX, centreY, width, height);
-    graphics.fillStyle(PALETTE[way]).fillEllipse(centreX, centreY, width - 8, height - 8);
-    graphics.fillStyle(PALETTE.edge).fillEllipse(centreX, centreY, width - 28, height - 26);
-    for (let segment = 0; segment < segmentCount; segment += 1) {
-      const from = ((segment + 0.1) / segmentCount) * Math.PI * 2;
-      const to = ((segment + 0.9) / segmentCount) * Math.PI * 2;
-      const rim = (angle, share) => ({ x: centreX + Math.cos(angle) * ((width - 38) / 2) * share, y: centreY + Math.sin(angle) * ((height - 34) / 2) * share });
-      const middle = (from + to) / 2;
-      graphics.fillStyle(PALETTE[way]).fillPoints([rim(middle, 0.18), rim(from, 0.94), rim(middle, 1), rim(to, 0.94)], true);
-      const seed = rim(middle, 0.66);
-      graphics.fillStyle(PALETTE.edge).fillEllipse(seed.x, seed.y, 9, 7);
-    }
-    // sealed 的果皮上有一圈缺口，像封条的边
-    if (way === 'sealed') {
-      for (let notch = 0; notch < 28; notch += 1) {
-        const angle = (notch / 28) * Math.PI * 2;
-        graphics.fillStyle(PALETTE.edge).fillCircle(centreX + Math.cos(angle) * (width / 2 - 5), centreY + Math.sin(angle) * (height / 2 - 5), 3.5);
-      }
-    }
-    graphics.generateTexture(fruitTexture(way), width, height);
+    FRUIT_DRAWINGS[way](graphics);
+    graphics.generateTexture(fruitTexture(way), FRUIT_SIZE.width, FRUIT_SIZE.height);
     graphics.clear();
   }
 
   // 果子里的光，scene 按果子在这个位置的高度把它拉长
-  graphics.fillStyle(PALETTE.spark).fillRoundedRect(0, 0, 10, 100, 5);
-  graphics.generateTexture('glow', 10, 100);
+  const { width, height, edge } = GLOW;
+  graphics.fillStyle(PALETTE.edge).fillRoundedRect(0, 0, width + GLOW_EDGES, height + GLOW_EDGES, 9);
+  graphics.fillStyle(PALETTE.spark).fillRoundedRect(edge, edge, width, height, 5);
+  graphics.generateTexture('glow', width + GLOW_EDGES, height + GLOW_EDGES);
   graphics.clear();
 }
 

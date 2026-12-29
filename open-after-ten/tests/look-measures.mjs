@@ -325,6 +325,7 @@ function nightScreens() {
     play(place === SHELF ? 'a full night, the knife at the shelf' : `a full night, the knife at place ${place + 1}`, lateNight, {
       stage: stageRound(lateNight, customers, { ...FULL_SHOP, place, moths: { perched: 9, swarmSecondsLeft: null, coverSecondsLeft: 0 } }),
       moments: [
+        { name: 'the knife refuses', happenings: [{ id: 'refused', place }] },
         { name: 'the moths drink', happenings: [{ id: 'swarmDrinks' }] },
         { name: 'the moths pass', happenings: [{ id: 'swarmPasses' }] },
         ...[0, 1, 2].flatMap((seat) => REGULAR_LINES.map((line) => ({ name: `${line.lineKey} at place ${seat + 1}`, speech: { seat, ...line } }))),

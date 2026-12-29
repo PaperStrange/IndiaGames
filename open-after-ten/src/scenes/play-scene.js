@@ -6,7 +6,9 @@ import {
   bodyTexture,
   fitWidth,
   FRUIT_SIZE,
+  fruitHeightAt,
   fruitTexture,
+  GLOW_EDGES,
   KNIFE_LOOKS,
   PALETTE,
   partTexture,
@@ -493,12 +495,11 @@ export class PlayScene extends Phaser.Scene {
     const toPass = secondsToPass(state, rules);
     const speed = GLOW_SPEED / passSeconds;
     const distance = (toPass >= -cleanSeconds ? toPass : toPass + passSeconds) * speed;
-    const fromCentre = (nextCutOffset + distance) / (width / 2);
-    const heightInside = Math.abs(fromCentre) < 1 ? height * Math.sqrt(1 - fromCentre * fromCentre) : 0;
+    const heightInside = fruitHeightAt(way, nextCutOffset + distance);
     const isUnderKnife = isGlowUnderKnife(state, rules);
     this.glow
       .setPosition(x + distance, BOARD_Y)
-      .setDisplaySize(isUnderKnife ? 22 : 10, Math.max(GLOW_HEIGHT_OUTSIDE, heightInside) + (isUnderKnife ? 20 : 0))
+      .setDisplaySize((isUnderKnife ? 22 : 10) + GLOW_EDGES, Math.max(GLOW_HEIGHT_OUTSIDE, heightInside) + (isUnderKnife ? 20 : 0))
       .setAlpha(canCut(state) || isUnderKnife ? 1 : 0.6);
   }
 
