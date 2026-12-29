@@ -1,0 +1,8 @@
+[act=timed5 clash=2 margin=1 clock=2.2 rounds=1000]
+timed5 v timed5: 35.5 to 58.5, draw 6.0; throws 19.8, warm 27.1 / 32.6, lead changed late 203 of 1000
+[act=timed5 clash=2 margin=1 rounds=1000]
+timed5 v timed5: 47.3 to 46.4, draw 6.3; throws 21.2, warm 30.3 / 30.2, lead changed late 220 of 1000
+[act=timed5 against=aheadEarly]
+timed5 v aheadEarly: 1.0 to 99.0, draw 0.0; throws 27.3, warm 3.1 / 41.0, lead changed late 1 of 200
+[act=timed5]
+timed5 v timed5: 54.0 to 46.0, draw 0.0; throws 32.0, warm 8.2 / 7.7, lead changed late 22 of 200
