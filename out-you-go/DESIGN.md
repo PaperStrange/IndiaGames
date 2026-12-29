@@ -551,29 +551,49 @@ Measured on 29 December 2026 with `node tests/measure-rounds.mjs`: `src/rules.js
 | | "Act" against "Act" | "Aside" against "Aside" | Limit |
 |---|---|---|---|
 | N2, rounds with a new hole by second 15 | 100.0% | 100.0% | 92%: kept |
-| New holes in a round | 8.6 | 6.8 | |
-| Throws in a round | 18.7 | 18.8 | |
-| Warm seconds, player 1 / player 2 | 28.8 / 30.7 | 30.3 / 30.0 | |
-| Rounds won, player 1 / player 2 / draw | 44.6 / 51.4 / 4.0% | 48.3 / 49.1 / 2.6% | |
-| E2, rounds turned by a press in the last ten seconds | 175 of 1000 | 167 of 1000 | 120: kept |
+| New holes in a round | 8.6 | 8.7 | |
+| Throws in a round | 18.7 | 13.8 | |
+| Warm seconds, player 1 / player 2 | 28.8 / 30.7 | 30.8 / 29.9 | |
+| Rounds won, player 1 / player 2 / draw | 44.6 / 51.4 / 4.0% | 48.8 / 45.7 / 5.5% | |
+| E2, rounds turned by a press in the last ten seconds | 175 of 1000 | 204 of 1000 | 120: kept |
 | First throw, player 1 / player 2 / both at once | 51.7 / 47.5 / 0.8% | 50.6 / 48.6 / 0.8% | |
-| The first four throws by one player | 35.9% of rounds | 55.5% of rounds | |
+| The first four throws by one player | 35.9% of rounds | 15.5% of rounds | |
 
 E2 counts a round in which the leader at the start of the last ten seconds does not win, and in which that leader wins when the other player presses nothing in these ten seconds.
 
-"Aside" against "Act", the seats exchanged on every second round: 49.0 to 47.7%, draws 3.3%.
+The two seats are equal within the margin: in 16000 further rounds of "Act" against "Act" with other seeds player 2 won 0.8 points more, with a margin of 1.5 points. Player 2 had 0.5 warm seconds more, margin 0.4, for a cause that nobody has examined. The seeds of every measurement come in whole groups of four, in which each pair of hands plays from both seats.
+
+### Stepping aside, in the build
+
+One player against an "Act" in time, 1000 rounds each, the seats exchanged on every second round. A late player starts every hold later by the time given.
+
+| | "Aside" | "Act" 0.15 s late | "Aside" 0.15 s late | "Act" 0.3 s late | "Aside" 0.3 s late |
+|---|---|---|---|---|---|
+| Rounds won / lost | 69.9 / 27.9% | 32.7 / 64.7% | 67.6 / 29.1% | 2.9 / 96.5% | 50.4 / 46.7% |
+| Throws, own / against | 10.9 / 5.6 | 8.3 / 9.8 | 11.5 / 5.3 | 5.1 / 13.7 | 8.9 / 6.8 |
+
+"Aside" also steps to the side when it gets up from the snow in front of a rival who already holds. Without this step it reads 49.0 to 47.7% against "Act".
+
+The lead depends on how "Act" uses "lets go earlier only when it seems to hold longer". The bot of the build counts a rival without a run-up as the shorter hold. 400 rounds each, margin about 5 points for each share:
+
+| "Act" lets go before 1.4 s | "Aside" against "Act" | "Act" 0.3 s late | "Aside" 0.3 s late |
+|---|---|---|---|
+| Against any rival who seems to hold shorter or holds nothing, the build | 70.5 / 27.0% | 3.8 / 95.3% | 51.3 / 46.5% |
+| Only against a rival who holds | 46.0 / 50.5% | 17.8 / 79.5% | 50.8 / 47.8% |
+| Only when the rival's face is red too | 49.5 / 47.8% | 14.3 / 83.5% | 42.0 / 56.3% |
+| Never | 87.8 / 10.5% | 3.5 / 96.0% | 79.5 / 17.0% |
 
 ### What a dash gave, in the build
 
-| Result of a dash | "Act", 15.1 dashes a round | "Aside", 13.9 dashes a round |
+| Result of a dash | "Act", 15.1 dashes a round | "Aside", 12.8 dashes a round |
 |---|---|---|
-| Throws the rival | 55.0% | 65.7% |
-| The rival's run-up was longer | 23.3% | 10.0% |
-| Two run-ups of equal length | 2.8% | 1.9% |
-| Missed | 8.2% | 12.4% |
-| A wall was in the way | 10.6% | 10.1% |
-| Out of breath, for each player and round | 4.9 times | 4.1 times |
-| No clock runs: both inside / nobody inside | 5.3 s / 3.9 s | 5.5 s / 3.1 s |
+| Throws the rival | 55.0% | 53.5% |
+| The rival's run-up was longer | 23.3% | 7.1% |
+| Two run-ups of equal length | 2.8% | 0.3% |
+| Missed | 8.2% | 23.0% |
+| A wall was in the way | 10.6% | 16.1% |
+| Out of breath, for each player and round | 4.9 times | 5.7 times |
+| No clock runs: both inside / nobody inside | 5.3 s / 3.9 s | 6.3 s / 2.0 s |
 
 ### A player who stands where the round begins and presses
 

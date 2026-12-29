@@ -1,5 +1,5 @@
 // 量出规则与 bot 的数值，写进 DESIGN.md 的 "Numbers of the build"。用法：node tests/measure-rounds.mjs [一局的数量，没有写时是 1000]
-// 两个相同的 bot 玩许多局，"Act" 与 "Aside" 各一组；"Aside" 对 "Act" 再玩一组；
+// 两个相同的 bot 玩许多局，"Act" 与 "Aside" 各一组；"Aside" 与每次蓄力都晚一点的玩家各自对 "Act" 再玩一组；
 // 然后一个站着不动、不停按键的玩家对 "Act" 玩 200 局。两种 bot 对抗时，座位每一局交换。
 // 证据的种类：agent 的模型。它证明不了游戏好玩，也证明不了人看得懂。
 import { createActBot, createAsideBot, createStandAndPressBot } from '../src/bots.js';
@@ -85,17 +85,27 @@ function reportPlan(name, createBot) {
 reportPlan('Act', createActBot);
 reportPlan('Aside', createAsideBot);
 
-const leaders = Array.from({ length: roundCount }, (unused, index) => {
-  const seat = index % 2;
-  const seed = FIRST_SEED + index;
-  const bots = [createActBot(seed), createActBot(seed)];
-  bots[seat] = createAsideBot(seed);
-  const leader = leaderOf(playRound(bots).players, TUNING);
-  if (leader === null) return 'draw';
-  return leader === seat ? 'Aside' : 'Act';
-});
-const leads = (name) => share(leaders.filter((leader) => leader === name).length, roundCount);
-console.log(`\n${roundCount} rounds, "Aside" against "Act": ${leads('Aside')} to ${leads('Act')}, draws ${leads('draw')}`);
+// createBot 创建的玩家对抗一个准时的 "Act"
+function reportAgainstAct(name, createBot) {
+  const rounds = Array.from({ length: roundCount }, (unused, index) => {
+    const seat = index % 2;
+    const seed = FIRST_SEED + index;
+    const bots = [createActBot(seed), createActBot(seed)];
+    bots[seat] = createBot(seed);
+    const { players } = playRound(bots);
+    const leader = leaderOf(players, TUNING);
+    return { hasWon: leader === seat, hasLost: leader === 1 - seat, own: players[seat].throws, against: players[1 - seat].throws };
+  });
+  const shareOf = (key) => share(rounds.filter((round) => round[key]).length, roundCount);
+  const throwsOf = (key) => mean(rounds.map((round) => round[key]));
+  console.log(`${name} against "Act": ${shareOf('hasWon')} to ${shareOf('hasLost')}; throws ${throwsOf('own')} to ${throwsOf('against')}`);
+}
+console.log(`\n${roundCount} rounds each`);
+reportAgainstAct('"Aside"', createAsideBot);
+for (const lateSeconds of [0.15, 0.3]) {
+  reportAgainstAct(`"Act" ${lateSeconds} s late`, (seed) => createActBot(seed, { lateSeconds }));
+  reportAgainstAct(`"Aside" ${lateSeconds} s late`, (seed) => createAsideBot(seed, { lateSeconds }));
+}
 
 // 新来的人：每一次按下得到了什么。一次按下得到东西，是它挖了雪、它的冲撞撞到了对手，或者把自己带进了墙里
 const newcomer = Array.from({ length: NEWCOMER_ROUNDS }, (unused, index) => {

@@ -129,8 +129,8 @@ function findAim(player, seenRival, velocity, openings) {
 }
 
 // "Act"：对手快要站起来的时候开始蓄力，蓄力看起来比对手更久，或者达到 PATIENT_RUN_UP_SECONDS 之后，等到八条线中的一条能撞到移动中的对手时松开。
-// 对手不在的时候走到火旁边，自己在雪里的时候快速按键
-export function createActBot(seed) {
+// 对手不在的时候走到火旁边，自己在雪里的时候快速按键。lateSeconds 是手慢的玩家每一次开始蓄力晚多少秒
+export function createActBot(seed, { lateSeconds = 0 } = {}) {
   // 看到过的对手，按时间排列，只留下最近 REACTION_SECONDS 的内容
   const sightings = [];
   let nextLookSeconds = 0;
@@ -186,20 +186,21 @@ export function createActBot(seed) {
     }
     if (pressAtSeconds === null) {
       pressCount += 1;
-      pressAtSeconds = elapsedSeconds + LATEST_PRESS_SECONDS * noise(seed, index, 5, pressCount);
+      pressAtSeconds = elapsedSeconds + lateSeconds + LATEST_PRESS_SECONDS * noise(seed, index, 5, pressCount);
     }
     return { ...steering, act: elapsedSeconds >= pressAtSeconds - 1e-6 };
   };
 }
 
 // "Aside"：对手的脸开始变红的时候，自己走着、没有蓄力，就在 STEP_ASIDE_AFTER_SECONDS 之后向旁边让开，
-// 等对手冲空之后再蓄力；其余的时间与 "Act" 相同
+// 等对手冲空之后再蓄力。从雪里站起来、看到对手已经在蓄力的时候也这样做。其余的时间与 "Act" 相同，options 见 createActBot
 const STEP_ASIDE_AFTER_SECONDS = 0.3;
 const JUST_STARTED_SECONDS = 0.05;
-export function createAsideBot(seed) {
-  const act = createActBot(seed);
+export function createAsideBot(seed, options) {
+  const act = createActBot(seed, options);
   // 这一次危险开始的时间，没有危险时是 null
   let dangerSince = null;
+  let wasInSnow = false;
 
   return (round, index) => {
     const player = round.players[index];
@@ -207,8 +208,10 @@ export function createAsideBot(seed) {
     const decision = act(round, index);
     const isOver = rival.state === 'standing' || isUntouchable(rival.state) || player.state === 'pushed' || isUntouchable(player.state);
     const isWalking = player.state === 'foot' && player.runUpSeconds === 0;
+    const isNewlySeen = rival.runUpSeconds > 0 && (rival.runUpSeconds < JUST_STARTED_SECONDS || wasInSnow);
+    wasInSnow = player.state === 'snow';
     if (dangerSince !== null && isOver) dangerSince = null;
-    else if (dangerSince === null && isWalking && rival.runUpSeconds > 0 && rival.runUpSeconds < JUST_STARTED_SECONDS) dangerSince = round.elapsedSeconds;
+    else if (dangerSince === null && isWalking && isNewlySeen) dangerSince = round.elapsedSeconds;
     if (dangerSince === null) return decision;
 
     if (round.elapsedSeconds - dangerSince < STEP_ASIDE_AFTER_SECONDS - 1e-6) {
