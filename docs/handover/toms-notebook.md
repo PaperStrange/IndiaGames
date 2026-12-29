@@ -1,5 +1,11 @@
 # Continue Tom’s Notebook: The Margin Garden
 
+## The owner's own round of version 0.3.1 · December 29, 2026
+
+The game is unchanged: development 0.3.1 is current. The owner played the public version alone and wrote on December 29, 2026: "The demo of toms notebook seem more like a scientific experiment rather than a game demo for me, not understand what's the funny part sadly". Evidence class: owner's direction, the owner's own round. How far the owner played, for how long and on which device is open. The message stands in [`play-notes.md`](../knowledge/play-notes.md#play-logs), "Play logs", and the lesson in card G-50 of [`game-design.md`](../knowledge/game-design.md).
+
+**Next:** no package of this game runs before the jam. After it the owner decides what follows, and each option comes with one sentence on what the player enjoys on a page and what the player can lose there or be surprised by. One other person who plays 0.3.1 cold at the owner's table is still awaited.
+
 ## The owner parks 3D until after the jam · December 28, 2026
 
 The game is unchanged: development 0.3.1 is current. The owner decided on December 28, 2026: "Park 3D until after the jam". No 3D work on this game takes place before the jam (January 25 to 31, 2027), and the packages T4 to T8 for version 0.4.0 do not start ([plan](../jam-readiness-2026-12-23/PLAN.md), "Packages of the notebook studio").

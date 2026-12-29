@@ -1,6 +1,6 @@
 # Play notes
 
-Kept by `game-master`. The card format and the evidence classes are in [`README.md`](README.md). This file holds what the owner gives the team as source and player: the looks the owner names, the owner's weekly play notes, and the rule tricks from the genres the owner knows well. The team turns each entry into cards in `art-direction.md` or `game-design.md` the same day.
+Kept by `game-master`. The card format and the evidence classes are in [`README.md`](README.md). This file holds what the owner gives the team as source and player: the looks the owner names, the owner's weekly play notes, the owner's logs of a play with the team's own games, and the rule tricks from the genres the owner knows well. The team turns each entry into cards in `art-direction.md`, `game-design.md` or `market.md` the same day.
 
 ## The owner's role
 
@@ -47,10 +47,10 @@ T1, T4 and T5 are scored on the set of look options of 22 December 2026, in the 
 
 ### The three inputs
 
-| Input | State on 22 December 2026 |
+| Input | State on 29 December 2026 |
 |---|---|
 | Point | Open: five works whose look the owner loves and three whose look the owner dislikes, each named by the owner. The owner's answers to options that the game-jam chat wrote are on record in "Looks the owner named". |
-| Play | Open: no play note is on record. |
+| Play | Begun: play logs are on record since 29 December 2026 ("Play logs" below). The three sentences per game of the play list are open. |
 | Tricks | Given: one trick each for sandbox, RTS and JRPG, on record in "Rule tricks by genre". |
 
 ## Tests of the role
@@ -112,6 +112,20 @@ The column "Week's outside choice" holds "Yes" for the one thing of the week tha
 
 | Date | Game and build | Week's outside choice | Hands in the opening ten seconds | Told to a friend | Another round? | What it did that the favourites do not do |
 |---|---|---|---|---|---|---|
+
+### Play logs
+
+A play log is the owner's account of a play with a game of this team, alone or with other people, in the owner's words. Evidence class of a play with other people: Human session, told by the owner. Evidence class of a play of the owner alone: Owner's direction, under the label "the owner's own round". The team writes the column "What the log leaves open": it names the facts that the words do not give, and only the owner or a player can supply them.
+
+| Date | Game | Where and with whom | The owner's words | What the log leaves open | Cards |
+|---|---|---|---|---|---|
+| Evening of 28 December 2026, told on 29 December 2026 | Two games: the starter's sample at commit `79aa0ff` (its title reads "SPARK"), 8 rounds, and Same Potato at commit `6742fce`, 5 rounds | A trial play with two friends at the owner's table, on the owner's laptop (the lead's reading). One session, not recorded, and not watched by the team | "the game playing for last night came out with good news and several concerns: my friend told me it was so attractive in multiplayer's mod due to the competition and easy recognition on game ruler and it was prefectlyserved as mini casual game for killing time with friends. However, due to the lack of content and simple winning strategies, people may get bored after playing maybe 6 or 7 (It was also strange there was not a count board, which was common on party game)" | Which of the two games each remark is about. "6 or 7" reads as rounds (the lead's reading). "may get bored" is an expectation: the log does not say that somebody was bored | G-46, G-47 and G-48 in [`game-design.md`](game-design.md), M-9 in [`market.md`](market.md) |
+| The same evening, told later on 29 December 2026 | The same two. Game 3 is the sample, and game 4 is Same Potato | The same | "The game played here is the file provided by you named as 3-sample-79aa0ff.html, 4-same-potato-6742fce.html. one more point, one of them think it is satisfying to listen the sound on game 4, saying near the experience of AMSR, which is famous used in fruit ninja. For the game 3, 8 rounds. For the game 4, 5 rounds. The keyboard and sound worked normally for those two games" | Which sound the friend meant. "AMSR" reads as ASMR (the lead's reading) | G-49 in [`game-design.md`](game-design.md) |
+| The same evening, told directly afterwards | The same two | The same | "The concern is exactly from my friends not me" | Whether both friends share the concerns | G-47 and G-48 in [`game-design.md`](game-design.md) |
+| The same evening, and the day of 2 January 2027; told on 29 December 2026 | The same two | The two friends of the evening are the pair of rehearsal 2 | "Yes, the same two friends come on 2 January." | Nothing | None. The labels for that day stand in the [plan in force](../jam-readiness-2026-12-23/PLAN.md#a-persons-reading-for-each-open-package), "The pair of 2 January" |
+| 29 December 2026, told the same day | Tom's Notebook, the public version 0.3.1; and the owner's answer on the sound of Same Potato | The owner alone, at the game's public address | "The demo of toms notebook seem more like a scientific experiment rather than a game demo for me, not understand what's the funny part sadly, As for your question, the ASMR sound is likely referring to white noise such as knife cutting on the fruit, raining, bell singing while the wind blowing and so on" | How far the owner played, for how long and on which device. "funny part" reads as the part that is fun (the team's reading). "likely" marks the owner's own reading of the friend's word, and no single sound of the game is named | G-50 and G-49 in [`game-design.md`](game-design.md) |
+
+The builds of 28 December are known byte for byte. The owner sent the two files back, and by the lead's comparison of 29 December they equal the files that went out (SHA-256 `9c8755d2…d2340f` for the sample, `2af0b5cb…c6dfa6` for Same Potato). The sample has a mode for one player and a mode for two, and Same Potato is for two players only (`src/modes.js` at each commit). No text of Same Potato's title offers a choice of mode, so "multiplayer's mod" names a choice that a player can see in the sample alone (the team's reading).
 
 ## Rule tricks by genre
 

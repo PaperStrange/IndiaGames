@@ -55,7 +55,7 @@ The owner's feedback on the existing games: it is unclear how to play, loops rep
 | `.claude/agents/`, `.claude/skills/` | The team, mapped onto `docs/TEAM.md`, and its routines: `/jam-kickoff`, `/jam-wave`, `/jam-night`, `/playtest`, `/jam-ship`, `/jam-keep`, `/learn`, `/pr-review`, `/checkpoint`. |
 | `AGENTS.md` | The owner's mandatory rules for every agent. |
 
-The starter has been run by its own tests and browser suite. No person has played a game made from it, and nobody has listened to its audio.
+The starter has been run by its own tests and browser suite. On 28 December 2026 friends of the owner played its sample game and Same Potato, a game made from it; the owner's words on both stand in [`play-notes.md`](../knowledge/play-notes.md#play-logs), "Play logs". One friend found the sound of Same Potato satisfying to listen to. What a person thinks of the sample's sound is not on record.
 
 ## Game technology
 
