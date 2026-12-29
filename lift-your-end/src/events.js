@@ -12,6 +12,8 @@ export const EVENTS = {
   start: { sound: 'start', effects: { openScene: { key: 'play', delayMilliseconds: 0 } } },
   // 从结算画面回到标题画面
   backToTitle: { sound: 'choose', effects: { openScene: { key: 'title', delayMilliseconds: 0 } } },
+  // 标题画面上，玩家 2 换成电脑或者换回第二个人
+  changePartner: { sound: 'choose', effects: { openScene: { key: 'title', delayMilliseconds: 0 } } },
   // 打开或关闭 SECOND_VERSION 的一项，或者在标题画面上重新开始计数
   choose: { sound: 'choose', effects: { fillChoice: {} } },
   // 标题画面上，两个玩家中的一个按下了开始，另一个还没有按

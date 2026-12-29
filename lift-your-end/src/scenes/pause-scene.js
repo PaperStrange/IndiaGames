@@ -11,13 +11,14 @@ export class PauseScene extends Phaser.Scene {
     super('pause');
   }
 
-  create() {
+  create({ partner }) {
     const { width, height } = TUNING.view;
     addGround(this, 'pause');
     addText(this, width / 2, height * 0.3, t('paused'), 72, 'title').setOrigin(0.5);
     addText(this, width / 2, height * 0.44, t('resume'), 32).setOrigin(0.5);
     MODE_CONTROLS_KEYS[DEFAULT_MODE].forEach((key, index) => {
-      addText(this, width * (0.3 + index * 0.4), height * 0.63, t(key), SIZES.smallestText).setOrigin(0.5).setAlign('center');
+      const isComputer = index === 1 && partner === 'computer';
+      addText(this, width * (0.3 + index * 0.4), height * 0.63, t(isComputer ? 'partnerComputer' : key), SIZES.smallestText).setOrigin(0.5).setAlign('center');
     });
     addText(this, width / 2, height * 0.82, t('soundKeys'), SIZES.smallestText, 'quiet').setOrigin(0.5);
 

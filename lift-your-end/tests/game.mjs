@@ -31,7 +31,8 @@ export function scriptRound({ roundName = 'plainStreet', seed, secondVersion = [
     roundNumber: 0,
     secondVersion,
     watch(before, after, events, inputs) {
-      const codes = codesForInputs(inputs);
+      // withPartner：玩家 2 是游戏自己的搭档，按键只有玩家 1 的
+      const codes = codesForInputs(plan === 'withPartner' ? inputs.slice(0, 1) : inputs);
       if (stepCount === 0 || codes.symmetricDifference(heldCodes).size > 0) changes.push({ fromStep: stepCount, codes });
       heldCodes = codes;
       stepCount += 1;
@@ -61,7 +62,7 @@ export const PLAYER_SOUNDS = ['lift', 'ready', 'tired', 'creak'];
 export const PLAYER_TEXTURE_NAMES = ['player-one', 'player-two'];
 
 // 停在画面上的图标的 texture。前两个是教学旁边的玩家标记
-export const SIGN_TEXTURES = ['player-one-mark', 'player-two-mark','sound-on', 'sound-off', 'outline', 'outline-full', 'wait-dot', 'wait-dot-lit', 'signal-smash', 'signal-delivered'];
+export const SIGN_TEXTURES = ['player-one-mark', 'player-two-mark','sound-on', 'sound-off', 'outline', 'outline-full', 'wait-dot', 'wait-dot-lit', 'signal-smash', 'signal-delivered', 'partner-sign'];
 
 // 每条街最好的走法，bot 用它玩这条街
 export const STREET_PLANS = { plainStreet: 'under', rushHour: 'under', truckStreet: 'choose' };

@@ -1,6 +1,7 @@
 // 让两个机器人打完一局，并记下表格需要的数。
 import { createRoundState, overlapsVehicle, step } from '../src/rules.js';
 import { createEchoBot, createHoldingBot, createIdleBot, createRandomBot, createWorkerBot, PEOPLE, STEP_SECONDS } from '../src/bots.js';
+import { bestPlanFor, createPartner } from '../src/partner.js';
 
 function pairOf(plan, lifts = 'timed') {
   return ({ seed, person }) => [0, 1].map((player) => createWorkerBot({ plan, player, seed: seed * 7 + player * 104729, person, lifts }));
@@ -17,7 +18,14 @@ function soloWith(leaderPlan, createPartner, speedShare, lifts = 'never') {
   };
 }
 
+// 玩家 1 是人，玩家 2 是电脑担任的搭档。这个人自己带头：站在后面的时候也先迈步
+function withPartner({ seed, person, roundName }) {
+  const partner = createPartner({ roundName, seed });
+  return [createWorkerBot({ plan: bestPlanFor(roundName), player: 0, seed: seed * 7, person, leadsAlone: true }), (seen, now) => partner(now)];
+}
+
 export const PLANS = {
+  withPartner,
   under: pairOf('under'),
   sideways: pairOf('sideways'),
   choose: pairOf('choose'),
@@ -40,7 +48,7 @@ export const PLANS = {
 
 export function playRound({ roundName, plan, people, seed, roundNumber, secondVersion = [], watch }) {
   const person = PEOPLE[people];
-  const bots = PLANS[plan]({ seed, person, roundNumber });
+  const bots = PLANS[plan]({ seed, person, roundNumber, roundName });
   const delaySteps = Math.round(person.reactionSeconds / STEP_SECONDS);
   let round = createRoundState(roundName, seed, secondVersion);
   const past = [round];

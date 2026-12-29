@@ -13,6 +13,8 @@ const FACING_DISTANCE = 24;
 const ARROW_DISTANCE = 32;
 const TRUCK_SIGN_DISTANCE = { lane: 50, edge: 48 };
 const SMASH_POSES = { worker: 'smashWorker', low: 'smashLow', tall: 'smashTall', slide: 'smashSlide' };
+// head 是图标的中心到脚的距离，edge 是它到 HUD 的距离
+const PARTNER_SIGN_DISTANCE = { head: 195, edge: 34 };
 const SIGNAL_PLACE = { x: 640, y: 140 };
 
 const middle = ([first, second]) => ({ x: (first.x + second.x) / 2, y: (first.y + second.y) / 2 });
@@ -22,13 +24,16 @@ export const smashPlace = ({ player, ends }) => (player === null ? middle(ends) 
 
 export class StreetView {
   // hudHeight 是画面上边缘 HUD 的高度，向下开的车道的箭头在它的下面。hasStreet 为 false 时只有两个人与玻璃
-  constructor(scene, round, { hasStreet, hudHeight }) {
+  // hasPartnerSign 为 true 时玩家 2 由电脑担任，他的头顶一直有 partner-sign
+  constructor(scene, round, { hasStreet, hudHeight, hasPartnerSign = false }) {
     this.scene = scene;
     this.reducedMotion = prefersReducedMotion();
     this.signal = null;
     this.signalSecondsLeft = 0;
     this.vehicleImages = new Map();
     this.walkedDistances = [0, 0];
+    this.partnerSign = hasPartnerSign ? scene.add.image(0, 0, 'partner-sign').setDepth(STREET_DEPTHS.mark) : null;
+    this.highestSignY = hudHeight + PARTNER_SIGN_DISTANCE.edge;
     this.places = round.workers.map(({ x, y }) => ({ x, y }));
 
     if (hasStreet) {
@@ -139,6 +144,10 @@ export class StreetView {
     this.places[player] = { x: worker.x, y: worker.y };
     figure.setPosition(worker.x, worker.y).setDepth(STREET_DEPTHS.figure + worker.y / 1000);
     this.marks[player].setPosition(worker.x, worker.y - 190);
+    // 警告标记与 partner-sign 在同一个位置，警告显示的片刻里只有警告
+    if (player === 1 && this.partnerSign !== null) {
+      this.partnerSign.setPosition(worker.x, Math.max(worker.y - PARTNER_SIGN_DISTANCE.head, this.highestSignY)).setVisible(!this.marks[player].visible);
+    }
     // 两个人面向对方；玻璃接近竖直时保持原来的方向
     const side = round.workers[1 - player].x - worker.x;
     if (Math.abs(side) > FACING_DISTANCE) figure.setFlipX(side < 0);

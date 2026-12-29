@@ -1,6 +1,6 @@
 # Tables of the model of "Lift Your End!"
 
-Evidence class: agent model (programs play, no person has played). Written by the scripts in this folder, run from the root of the repository. The values of the rule stand in `tuning.js`, the rule in `carry.js`, the programs that play in `bots.js`.
+Evidence class: agent model (programs play, no person has played). Written by the scripts in this folder, run from the root of the repository. The values of the rule stand in `src/tuning.js`, the rule in `src/rules.js`, the programs that play in `src/bots.js` and `src/partner.js`. Tables 2 to 4 were measured while the turn of the pane was calculated with sine and cosine. A run of the same commands on 29 December 2026 with the unit vector `pose.along` of `src/rules.js` gave each share of won rounds again to within 2.1 points.
 
 **The pairs.** All values are assumed. The two programs exchange nothing: each decides alone from the picture as it was one reaction time ago.
 
@@ -14,7 +14,7 @@ Evidence class: agent model (programs play, no person has played). Written by th
 
 **The plans in which one person carries the round.** `dragIdle…`: one plays, the other presses nothing. `dragHolder…`: one plays, the other only holds the lift key. `leadFollower…`: one plays, the other repeats the walking keys 0.3 s later and never lifts. `leadRandom…`: one plays, the other presses at random. `File`, `Side` and `Dash` name the way of the one who plays. The one who plays is player 1 in one round and player 2 in the next. The leader has the values of the practised pair. A share of 50% or less in the column for second 10 can mean that the leader waits, or acts only from one of the two sides.
 
-**The goal.** Three panes on Plain Street and in Rush Hour, two on Truck Street. A name after the round in table 4 is an entry of `SECOND_VERSION` in `tuning.js`: `onePaneMore` (one pane more than the round has), `heavierGlass` (`worker.response` 14 → 9), `quickShoes` (`worker.walkSpeed` 270 → 310, on Plain Street and in Rush Hour).
+**The goal.** Three panes on Plain Street and in Rush Hour, two on Truck Street. A name after the round in table 4 is an entry of `SECOND_VERSION` in `src/tuning.js`: `onePaneMore` (one pane more than the round has), `heavierGlass` (`worker.response` 14 → 9), `quickShoes` (`worker.walkSpeed` 270 → 310, on Plain Street and in Rush Hour).
 
 With 600 rounds a row, chance moves the difference between two rows by up to about 6 points in 19 of 20 cases.
 
@@ -160,3 +160,21 @@ Command: `node lift-your-end/model/first-act.mjs 600`, seed 20261229, 600 rounds
 | practised | 2.9 | 3.9 | 5.2 |
 | strangers | 3.0 | 4.8 | 8.9 |
 | clumsyStrangers | 3.1 | 4.8 | 11.3 |
+
+## 6. One person with the partner played by the computer
+
+Command: `node lift-your-end/model/tables.mjs partner 200`, seed 20261229, 200 rounds a row.
+
+Player 2 is the partner of the game (`src/partner.js`): the values of the practised pair, `under` on Plain Street and in Rush Hour, `choose` on Truck Street. It walks over a lane when player 1 walks forward, and lifts with player 1 or when a car comes. Player 1 has the values of the pair named in the row, uses the same plan and takes the first step. With 200 rounds a row, chance moves the difference between two rows by up to about 10 points in 19 of 20 cases.
+
+| Round | Player 1 | Won | Panes delivered | Panes smashed | of it: worker hit | of it: pane low | of it: truck too tall | of it: slid off | Second of the win | Lifts within 0.25 s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| plainStreet | practised | 92.0% | 2.90 | 1.05 | 1.00 | 0.04 | 0.00 | 0.01 | 36.7 | 80% |
+| plainStreet | strangers | 80.0% | 2.75 | 1.73 | 1.57 | 0.14 | 0.00 | 0.02 | 39.8 | 70% |
+| plainStreet | clumsyStrangers | 74.5% | 2.67 | 2.10 | 1.80 | 0.28 | 0.00 | 0.01 | 40.2 | 64% |
+| rushHour | practised | 92.5% | 2.92 | 0.81 | 0.78 | 0.03 | 0.00 | 0.01 | 38.1 | 83% |
+| rushHour | strangers | 73.0% | 2.65 | 1.63 | 1.50 | 0.11 | 0.00 | 0.01 | 40.3 | 73% |
+| rushHour | clumsyStrangers | 68.5% | 2.60 | 1.89 | 1.60 | 0.26 | 0.00 | 0.03 | 41.2 | 66% |
+| truckStreet | practised | 84.0% | 1.78 | 2.25 | 1.23 | 0.38 | 0.61 | 0.03 | 31.5 | 58% |
+| truckStreet | strangers | 69.0% | 1.57 | 3.44 | 1.60 | 0.44 | 1.29 | 0.10 | 35.8 | 57% |
+| truckStreet | clumsyStrangers | 59.0% | 1.43 | 3.79 | 1.46 | 0.70 | 1.48 | 0.15 | 34.8 | 57% |

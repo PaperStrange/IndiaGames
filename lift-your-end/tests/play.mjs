@@ -182,6 +182,14 @@ async function runLostTour(page, stepper, visit, visitRound) {
   }
   await backToTitle(page, stepper);
   await visit('title', 'title screen with the count of rounds');
+  await choosePartner(page, stepper);
+  await visit('title', 'title screen with the computer as the partner');
+}
+
+// 标题画面上按 C 键，让电脑担任玩家 2，或者换回第二个人
+export async function choosePartner(page, { step }) {
+  await page.keyboard.press('KeyC');
+  await step(2);
 }
 
 // 结算画面停留之后，按 T 键回到标题画面

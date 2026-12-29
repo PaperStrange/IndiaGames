@@ -25,7 +25,7 @@ export class OverScene extends Phaser.Scene {
     const { width, height } = TUNING.view;
     this.result = result;
     const { delivered, panesNeeded, sitting } = result;
-    this.registry.set('sittings', { ...this.registry.get('sittings'), person: sitting });
+    this.registry.set('sittings', { ...this.registry.get('sittings'), [result.partner]: sitting });
     this.registry.set('nextSeed', seedAfter(result.seed));
 
     addGround(this, 'over', result);
@@ -81,10 +81,10 @@ export class OverScene extends Phaser.Scene {
     };
     const nextRound = () =>
       leave('start', () => {
-        const { mode, inputs, sitting, seed } = this.result;
-        return { mode, inputs, sitting, seed: seedAfter(seed), secondVersion: this.readSecondVersion() };
+        const { mode, partner, inputs, sitting, seed } = this.result;
+        return { mode, partner, inputs, sitting, seed: seedAfter(seed), secondVersion: this.readSecondVersion() };
       });
-    const backToTitle = () => leave('backToTitle', () => ({ secondVersion: this.readSecondVersion() }));
+    const backToTitle = () => leave('backToTitle', () => ({ partner: this.result.partner, secondVersion: this.readSecondVersion() }));
     onKeyPress(this, 'SPACE', nextRound);
     onKeyPress(this, 'ENTER', nextRound);
     onTap(this, nextRound);

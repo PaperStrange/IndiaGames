@@ -1,7 +1,7 @@
-// 打印机器人的表格：node lift-your-end/model/tables.mjs <plans|solo|second> [每格局数]
+// 打印机器人的表格：node lift-your-end/model/tables.mjs <plans|solo|second|partner> [每格局数]
 import { availableParallelism } from 'node:os';
 import { isMainThread, parentPort, Worker } from 'node:worker_threads';
-import { SECOND_VERSION } from '../src/tuning.js';
+import { ROUND_ORDER, SECOND_VERSION } from '../src/tuning.js';
 import { playMany } from './play.js';
 
 const SEED = 20261229;
@@ -25,6 +25,7 @@ function cellsFor(section, rounds) {
       ...across('truckStreet', ['chooseNoLift', 'sidewaysNoLift', 'underHoldAlways'], ['practised', 'strangers']),
     ];
   }
+  if (section === 'partner') return ROUND_ORDER.flatMap((roundName) => across(roundName, ['withPartner'], PAIRS));
   if (section === 'solo') return [...across('plainStreet', SOLO_PLANS, ['practised']), ...across('truckStreet', SOLO_PLANS, ['practised'])];
   if (section === 'second') {
     return SECOND_VERSION.flatMap(({ name, roundNames }) => roundNames.flatMap((roundName) => across(roundName, roundName === 'truckStreet' ? TRUCK_PLANS : TWO_PLANS, ['practised', 'strangers'], [name])));

@@ -47,7 +47,9 @@ const stepAndReadLayout = (page, sceneKey, steps) =>
       const { canvas, scene: scenes } = window.game;
       if (!scenes.isActive(key)) return null;
       // 标题画面与一局里都有走动的两个人
-      const moving = new Set(scenes.getScene(key).street?.figures ?? []);
+      // 电脑担任的玩家 2 头顶的图标跟着他走动
+      const { street } = scenes.getScene(key);
+      const moving = new Set(street === undefined ? [] : [...street.figures, street.partnerSign]);
       const isText = ({ type }) => type === 'Text';
       const isShown = (object) =>
         object.visible &&
