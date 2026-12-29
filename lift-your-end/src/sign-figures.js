@@ -1,5 +1,5 @@
 // 两个告示牌上的小人。一个人是一个圆头、一条粗的身体、两条手臂与两条腿，姿势是一组关节角度。
-// 这个文件只计算，draw 开头的函数才使用 Phaser Graphics。
+// layOut 开头的函数只计算，paintParts 用 painter 画出它们的结果。
 //
 // 角度的单位是度，从肩膀或者胯部量起：0 向下，90 朝向同伴，180 向上，负数背向同伴。lean 与 head 从竖直向上量起，正数朝向同伴。
 // turn 在 -1 与 1 之间：1 表示同伴在画面的右边，-1 在左边，0 表示同伴在上方或者下方。小人像一张纸牌绕着竖直的轴转动，
@@ -22,9 +22,10 @@ const ARMS_HIGH = [[136, 166], [142, 172]];
 
 export const POSES = {
   stand: pose({ arms: ARMS_LOW, legs: LEGS_TOGETHER }),
-  walkOne: pose({ lean: 4, arms: ARMS_LOW, legs: [[-30, -38], [34, 14]] }),
-  walkTwo: pose({ lean: 2, arms: ARMS_LOW, legs: [[-4, -46], [8, 0]] }),
-  // pull 是被同伴拖着的人：身体向后靠，脚跟顶住地面。push 是往前拖的人，身体朝着他自己走的方向，背向同伴
+  // 走路时身体的高度与站立时几乎相同，手臂因此一直接在肩膀上
+  walkOne: pose({ arms: ARMS_LOW, legs: [[-20, -28], [26, 8]] }),
+  walkTwo: pose({ arms: ARMS_LOW, legs: [[14, -52], [2, 0]] }),
+  // pull 是被同伴拖着的人：身体向后靠，脚跟顶住地面。tow 是往前拖的人，他背向同伴的方向迈步
   pull: pose({ lean: -26, head: -10, arms: [[58, 66], [62, 70]], legs: [[26, 40], [40, 46]] }),
   tow: pose({ lean: -12, head: -20, arms: [[36, 60], [40, 64]], legs: [[-44, -30], [20, 4]] }),
   lifted: pose({ arms: ARMS_HIGH, legs: [[-10, -10], [10, 10]] }),
@@ -123,7 +124,7 @@ export function layOutFigure(player, { lean, head, spin, flat, pack, arms, legs 
   const spinAngle = toRadians(spin) * Math.sign(turn || 1);
   const roll = ({ x, y }) => ({ x: x * Math.cos(spinAngle) - y * Math.sin(spinAngle), y: (x * Math.sin(spinAngle) + y * Math.cos(spinAngle)) * flat });
   const rolled = parts.map((part) => ({ ...part, points: part.points.map(roll) }));
-  const lowest = Math.max(...rolled.filter(({ layer }) => layer === 'body').flatMap(({ points, width }) => points.map(({ y }) => y + width / 2)));
+  const lowest = Math.max(...rolled.filter(({ layer }) => layer !== 'detail').flatMap(({ points, width }) => points.map(({ y }) => y + width / 2)));
   // 躺着的小人以身体的中间为中心，站着的以胯部为中心
   const middleX = spin === 0 ? 0 : roll(shoulder).x;
   const settle = ({ x, y }) => ({ x: x - middleX, y: y - lowest });
@@ -135,32 +136,94 @@ export function layOutFigure(player, { lean, head, spin, flat, pack, arms, legs 
   };
 }
 
-// 粗线的两端与关节是圆的
-export function drawThickLine(graphics, color, points, width) {
-  graphics.lineStyle(width, color);
-  points.slice(1).forEach((point, index) => graphics.lineBetween(points[index].x, points[index].y, point.x, point.y));
-  graphics.fillStyle(color);
-  for (const { x, y } of points) graphics.fillCircle(x, y, width / 2);
+// 从肩膀伸到 hand 的两段手臂，手肘在下方。hand 比手臂更远的时候，两段一起变长
+function reachFor(shoulder, hand) {
+  const [upper, fore] = LIMBS.arm;
+  const distance = Math.hypot(hand.x - shoulder.x, hand.y - shoulder.y);
+  const stretch = Math.max(1, distance / (upper + fore));
+  const [first, second] = [upper * stretch, fore * stretch];
+  const along = (first * first - second * second + distance * distance) / (2 * distance);
+  const aside = Math.sqrt(Math.max(0, first * first - along * along));
+  const direction = { x: (hand.x - shoulder.x) / distance, y: (hand.y - shoulder.y) / distance };
+  const down = direction.x >= 0 ? 1 : -1;
+  const elbow = {
+    x: shoulder.x + direction.x * along - direction.y * aside * down,
+    y: shoulder.y + direction.y * along + direction.x * aside * down,
+  };
+  return [shoulder, elbow, hand];
 }
 
-function drawPart(graphics, color, { points, width, isClosed }, growth) {
-  if (isClosed) graphics.fillStyle(color).fillPoints(points, true);
-  const line = isClosed ? [...points, points[0]] : points;
+// 抬着玻璃的两条手臂与它们的手。height 从 0 到 1，决定手的位置；身体是 POSES 里的 bodyPose，肩膀来自它，
+// 所以身体向后靠的时候，手仍然在玻璃上
+export function layOutCarrying(player, height, turn, bodyPose = 'stand') {
+  const { parts, hands } = layOutFigure(player, carryPose('stand', height), turn);
+  const arms = parts.filter(({ layer }) => layer === 'arm');
+  if (bodyPose === 'stand') return { arms, hands };
+  const bodyArms = layOutFigure(player, POSES[bodyPose], turn).parts.filter(({ layer }) => layer === 'arm');
+  return { arms: arms.map((arm, side) => ({ ...arm, points: reachFor(bodyArms[side].points[0], arm.points[2]) })), hands };
+}
+
+// 沿着玻璃用力的两个人：一个人往前走、同伴站着或者朝相反的方向走。返回每个玩家的姿势名称，没有人拖动的时候是 null。
+// inputs 的形状与 rules.js 的 step 相同
+const SMALLEST_PULL = 0.3;
+export function strainPoses(workers, inputs) {
+  const deltaX = workers[1].x - workers[0].x;
+  const deltaY = workers[1].y - workers[0].y;
+  const length = Math.hypot(deltaX, deltaY);
+  // away 是每个人离开同伴的速度
+  const [away, awayTwo] = inputs.map(({ x, y }, player) => ((x * deltaX + y * deltaY) / length) * (player === 0 ? -1 : 1));
+  if (away > SMALLEST_PULL && awayTwo > SMALLEST_PULL) return ['pull', 'pull'];
+  if (away > SMALLEST_PULL && awayTwo > -SMALLEST_PULL) return ['tow', 'pull'];
+  if (awayTwo > SMALLEST_PULL && away > -SMALLEST_PULL) return ['pull', 'tow'];
+  return [null, null];
+}
+
+// 两种 painter 用同样的方法画线与多边形，线的两端与关节是圆的。inks 是 { 名称: 颜色 }，颜色使用各自的写法
+export const graphicsPainter = (graphics, inks) => ({
+  line(ink, points, width) {
+    graphics.lineStyle(width, inks[ink]).fillStyle(inks[ink]);
+    points.slice(1).forEach((point, index) => graphics.lineBetween(points[index].x, points[index].y, point.x, point.y));
+    for (const { x, y } of points) graphics.fillCircle(x, y, width / 2);
+  },
+  shape(ink, points) {
+    graphics.fillStyle(inks[ink]).fillPoints(points, true);
+  },
+});
+
+export const canvasPainter = (context, inks) => {
+  const trace = (points) => {
+    context.beginPath();
+    context.moveTo(points[0].x, points[0].y);
+    for (const { x, y } of points) context.lineTo(x, y);
+  };
+  return {
+    line(ink, points, width) {
+      Object.assign(context, { strokeStyle: inks[ink], lineWidth: width, lineCap: 'round', lineJoin: 'round' });
+      trace(points);
+      context.stroke();
+    },
+    shape(ink, points) {
+      context.fillStyle = inks[ink];
+      trace(points);
+      context.fill();
+    },
+  };
+};
+
+function paintPart(painter, ink, { points, width, isClosed }, growth) {
+  if (isClosed) painter.shape(ink, points);
   const lineWidth = width + growth * 2;
-  if (lineWidth > 0) drawThickLine(graphics, color, line, lineWidth);
+  if (lineWidth > 0) painter.line(ink, isClosed ? [...points, points[0]] : points, lineWidth);
 }
 
-// 把一个小人画进 graphics，脚底的中心在 x 与 y。inks 是 { 名称: 0xrrggbb }。返回 hands，玻璃的这一端就放在那里
-export function drawFigure(graphics, inks, player, figurePose, turn, x, y) {
+// 画出 parts，脚底的中心在 x 与 y。每一层先画描边再画里面，所以肢体连接的地方没有线
+export function paintParts(painter, player, parts, x, y) {
   const { edge, edgeInk } = FIGURES[player];
-  const { parts, hands, head } = layOutFigure(player, figurePose, turn);
-  const move = (point) => ({ x: point.x + x, y: point.y + y });
-  const placed = parts.map((part) => ({ ...part, points: part.points.map(move) }));
+  const placed = parts.map((part) => ({ ...part, points: part.points.map((point) => ({ x: point.x + x, y: point.y + y })) }));
+  const membersOf = (layer) => placed.filter((part) => part.layer === layer);
   for (const layer of ['body', 'arm']) {
-    const members = placed.filter((part) => part.layer === layer);
-    for (const part of members) drawPart(graphics, inks[edgeInk], part, edge);
-    for (const part of members) drawPart(graphics, inks[part.ink], part, 0);
-    if (layer === 'body') for (const part of placed.filter((other) => other.layer === 'detail')) drawPart(graphics, inks[part.ink], part, 0);
+    for (const part of membersOf(layer)) paintPart(painter, edgeInk, part, edge);
+    for (const part of membersOf(layer)) paintPart(painter, part.ink, part, 0);
+    if (layer === 'body') for (const part of membersOf('detail')) paintPart(painter, part.ink, part, 0);
   }
-  return { hands: move(hands), head: move(head) };
 }

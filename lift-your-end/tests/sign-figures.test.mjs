@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { carryPose, FIGURES, layOutFigure, POSES } from '../src/sign-figures.js';
+import { carryPose, FIGURES, layOutCarrying, layOutFigure, POSES, strainPoses } from '../src/sign-figures.js';
 import { FLOORS, outlineOverlap } from './look-measures.mjs';
 
 const SIZE = 320;
@@ -58,14 +58,42 @@ test('a standing figure is 160 high and its feet are at its place', () => {
 });
 
 test('both players hold the pane at the same height, higher with each part of the lift', () => {
-  for (const legs of ['stand', 'walkOne', 'walkTwo', 'pull', 'tow']) {
-    const heights = [0, 0.25, 0.5, 0.75, 1].map((height) => {
-      const [one, two] = [0, 1].map((player) => layOutFigure(player, carryPose(legs, height), 1).hands);
-      assert.ok(Math.abs(one.y - two.y) < 3, `${legs} at ${height}: ${one.y} and ${two.y}`);
-      assert.equal(layOutFigure(0, carryPose(legs, height), 0).hands.y, one.y, 'the direction leaves the height alone');
-      return -one.y;
-    });
-    heights.slice(1).forEach((height, index) => assert.ok(height > heights[index], `${legs}: ${heights}`));
-    assert.ok(heights[4] - heights[0] >= 60, `${legs}: ${heights}`);
+  const heights = [0, 0.25, 0.5, 0.75, 1].map((height) => {
+    const [one, two] = [0, 1].map((player) => layOutCarrying(player, height, 1).hands);
+    assert.ok(Math.abs(one.y - two.y) < 3, `at ${height}: ${one.y} and ${two.y}`);
+    assert.equal(layOutCarrying(0, height, 0).hands.y, one.y, 'the direction leaves the height alone');
+    return -one.y;
+  });
+  heights.slice(1).forEach((height, index) => assert.ok(height > heights[index], `${heights}`));
+  assert.ok(heights[4] - heights[0] >= 80, `${heights}`);
+});
+
+test('the arms go from the shoulders of each body to the place of the hands', () => {
+  for (const bodyPose of ['stand', 'walkOne', 'walkTwo', 'pull', 'tow']) {
+    for (const player of [0, 1]) {
+      const body = layOutFigure(player, POSES[bodyPose], 1).parts.filter(({ layer }) => layer === 'arm');
+      for (const height of [0, 0.5, 1]) {
+        const { arms, hands } = layOutCarrying(player, height, 1, bodyPose);
+        assert.deepEqual(hands, layOutCarrying(player, height, 1).hands);
+        const palm = { x: (arms[0].points[2].x + arms[1].points[2].x) / 2, y: (arms[0].points[2].y + arms[1].points[2].y) / 2 };
+        assert.ok(Math.hypot(palm.x - hands.x, palm.y - hands.y) < 1e-9);
+        // 走路的身体画着站立的手臂，肩膀最多相差 5
+        const drawn = ['pull', 'tow'].includes(bodyPose) ? arms : layOutCarrying(player, height, 1).arms;
+        drawn.forEach(({ points: [shoulder] }, side) => {
+          const [expected] = body[side].points;
+          assert.ok(Math.hypot(shoulder.x - expected.x, shoulder.y - expected.y) <= 5, `${bodyPose} ${shoulder.y} ${expected.y}`);
+        });
+      }
+    }
   }
+});
+
+test('the one who walks away tows, the partner is pulled', () => {
+  const workers = [{ x: 0, y: 0 }, { x: 260, y: 0 }];
+  const [left, right, still] = [{ x: -1, y: 0 }, { x: 1, y: 0 }, { x: 0, y: 0 }];
+  assert.deepEqual(strainPoses(workers, [left, still]), ['tow', 'pull']);
+  assert.deepEqual(strainPoses(workers, [still, right]), ['pull', 'tow']);
+  assert.deepEqual(strainPoses(workers, [left, right]), ['pull', 'pull']);
+  assert.deepEqual(strainPoses(workers, [right, right]), [null, null]);
+  assert.deepEqual(strainPoses(workers, [{ x: 0, y: 1 }, still]), [null, null]);
 });
