@@ -26,6 +26,13 @@ All values stand in `src/tuning.js`.
 - A catch gives 3. The animals stand still for 0.5 seconds, both go home, and the one who was caught hunts next with a new pair of animals chosen by chance.
 - A pounce is a leap of 145 world pixels in 0.16 seconds, and the key rests for 1.6 seconds.
 
+## A sitting of many rounds
+
+- Every third round is "Cheese Party": more cheese that comes back sooner. "Just run and eat" leads every listed plan in it, so the best plan of the rounds before it leads no longer.
+- The result screen and the title count the rounds that each side has won, and the ties. The count lives until the page closes, N starts it from 0, and T goes to the title.
+- The one who lost hunts first in the next round, and the result screen says so. In the 2 seconds before the next round can start, the pounce key of the loser makes the loser's animal hop.
+- One person can play against the computer, which follows the plan "step on every picture and hunt" and sees the other animal 0.3 seconds late. This seat passes no gate of an entry.
+
 ## Who hunts, seen at every moment
 
 1. A word over each animal: "CATCH!" over the hunter, "RUN!" over the one who runs, "EAT!" over both when nobody hunts.

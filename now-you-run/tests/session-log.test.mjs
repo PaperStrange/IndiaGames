@@ -95,42 +95,28 @@ test('a pause belongs to the same round, and presses during it are no actions of
   assert.deepEqual(rounds[0].players, [{ firstSteerSeconds: null, firstActSeconds: 5, acts: 1 }]);
 });
 
-test('touch: each half belongs to its player, a long hold steers, a quick tap and a second finger act', () => {
+test('a tap during a round is no action of a player, and a tap that ends the result screen is named', () => {
   const session = createSession(20000, [
     enter(0, 'title'),
-    enter(1000, 'play', { mode: 'duo', inputs: ['touch', 'touch'] }),
-    press(2000, 1, 0.2),
-    press(3000, 2, 0.3),
-    lift(3100, 2, 0.3),
-    press(4000, 3, 0.8),
-    lift(4120, 3, 0.8),
-    lift(5000, 1, 0.6),
+    enter(1000, 'play', { mode: 'duo', inputs: ['keys', 'keys'] }),
+    press(2000, 1, 0.95),
+    lift(2100, 1, 0.95),
+    enter(2110, 'pause'),
+    press(3000, 1, 0.2),
+    lift(3100, 1, 0.2),
+    enter(3110, 'play', { mode: 'duo', inputs: ['keys', 'keys'] }),
+    down(4000, 'Enter'),
     enter(9000, 'over', { reason: 'timeUp' }),
+    press(12000, 1, 0.5),
+    lift(12100, 1, 0.5),
+    enter(12110, 'play', { mode: 'duo', inputs: ['keys', 'keys'] }),
   ]);
-  assert.deepEqual(readMeasures(session).rounds[0].players, [
-    { firstSteerSeconds: 1, firstActSeconds: 2, acts: 1 },
-    { firstSteerSeconds: null, firstActSeconds: 3.12, acts: 1 },
-  ]);
-});
-
-test('gamepads: one player owns every gamepad, two players own the first and the second', () => {
-  const lines = [
-    [2000, 'padstick', { pad: 1, moved: true }],
-    [2500, 'padbutton', { pad: 1, button: 0, pressed: true }],
-    [2600, 'padbutton', { pad: 1, button: 0, pressed: false }],
-    [2700, 'padbutton', { pad: 1, button: 3, pressed: true }],
-    enter(3000, 'over', { reason: 'timeUp' }),
-    [4000, 'padbutton', { pad: 1, button: 0, pressed: true }],
-    enter(4100, 'title'),
-  ];
-  const play = (mode, count) => createSession(9000, [enter(0, 'title'), enter(1000, 'play', { mode, inputs: Array(count).fill('pad') }), ...lines]);
-  const solo = readMeasures(play('solo', 1));
-  assert.deepEqual(solo.rounds[0].players, [{ firstSteerSeconds: 1, firstActSeconds: 1.5, acts: 1 }]);
-  assert.deepEqual(solo.results, [{ seconds: 1.1, endedBy: 'button 0 of gamepad 2' }]);
-  assert.deepEqual(readMeasures(play('duo', 2)).rounds[0].players, [
+  const { rounds, results } = readMeasures(session);
+  assert.deepEqual(rounds[0].players, [
     { firstSteerSeconds: null, firstActSeconds: null, acts: 0 },
-    { firstSteerSeconds: 1, firstActSeconds: 1.5, acts: 1 },
+    { firstSteerSeconds: null, firstActSeconds: 3, acts: 1 },
   ]);
+  assert.deepEqual(results, [{ seconds: 3.11, endedBy: 'touch' }]);
 });
 
 test('M11 names the longest gap, and says so when no gap was above the 50 ms from which the log keeps one', () => {

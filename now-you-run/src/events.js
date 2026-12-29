@@ -11,6 +11,12 @@ const NOW_YOU_RUN = { role: 'loss', size: 40, milliseconds: 900 };
 export const EVENTS = {
   // 任何画面上改变音量
   volume: { sound: 'volume', effects: { notice: { milliseconds: 1500 } } },
+  // 标题画面上选择一个人玩还是两个人玩
+  choose: { sound: 'volume', effects: { fillChoice: {} } },
+  // 回到标题画面
+  leave: { sound: 'volume', effects: { openScene: { key: 'title', delayMilliseconds: 0 } } },
+  // 结算画面的停留时间里，输的玩家按下自己的 pounce 键，他的动物跳一下
+  hop: { sound: 'eat', effects: { hop: { height: 16, milliseconds: 90 } } },
   // 一局开始，从标题画面或者从结算画面
   start: { sound: 'start', effects: { openScene: { key: 'play', delayMilliseconds: 0 } } },
   // 标题画面上，两个玩家中的一个按下了开始，另一个还没有按
