@@ -29,6 +29,10 @@ Every finished piece of work is on the remote. The container of the workshop hol
    - A gamepad could not pause the game; in that game button 9 pauses now.
    - The browser suites assume two players and a score. A game for one player with a ledger had to rewrite most of `browser.mjs`.
    - One passed full check did not prove a commit: `36c0a7d` passed and failed five minutes later. Two runs before a file goes to a table took under eight minutes.
+
+   And two findings of Practice 6 (`docs/jam-readiness-2026-12-23/PLAN.md` on `main`, "What Practice 6 measured"):
+   - F-14: the sample card in `templates/game-starter/WAVES.md` names `tests/browser.mjs` for the row of a new look.
+   - F-19: the comment of `takeOverTime` in `tests/page.mjs` names Phaser's tweens, which follow the clock of the machine, and a check reads a fading text in the step in which it appears.
 8. No new feature package starts before a person has played on 2 January, and none from 9 January on. The looks are read once more on 10 January. Repairs named by a person's reading until 20 January, the named commit of the jam on 21 January, no change after 22 January. No work on 1 January.
 
 ## Files in this folder
