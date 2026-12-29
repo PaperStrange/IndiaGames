@@ -22,6 +22,7 @@ Practice 6, written by an agent, the lead since hour 5:03 (`session_01AqxdFgcJ44
    - Hour 8:00: "Good night. I am back at hour 16:00, 16:00 UTC on 29 December."
    - Hour 16:00: "Good morning. I am back." It crossed with the three questions sent at hour 15:59.
    - Hour 16:04, the three decisions of the morning record: "No answer from me: go on by your own rule." By the rule in the question the choices 1a, 2a and 3a count: only throws that hit someone inside are counted, the one inside is drawn on top with a clear sign, and the button makes no hop for a short moment after the snow.
+   - Hour 17:08, on the two packages and the first picture of the page: "Not judged: no person played. Go on by your own rule."
    - Hour 4:05 "Are you there?" and hour 4:30 "How is it going?": neither reached a lead. The second one was answered at hour 5:04 with the first message of the new lead, which asks for no answer and names hour 7:30 as the next moment.
 5. The game: id `out-you-go`, folder `out-you-go/`, local branch `out-you-go`, remote branch `checkpoint/practice-run-out-you-go-2026-12-29`. Every push names it: `git push origin HEAD:checkpoint/practice-run-out-you-go-2026-12-29`. The pitch ranked next: 2, That's My Cat!, id `thats-my-cat`, its branch would be `checkpoint/practice-run-thats-my-cat-2026-12-29`; no branch exists. Its text stands in `docs/ggj-2027/practice-6-2026-12-29/kickoff/pitches.md`. The pitch step also stands on `checkpoint/kickoff-what-home-means-to-you-2026-12-29`.
 6. Next sign by 17:42 UTC on 29 December, hour 17:42.
