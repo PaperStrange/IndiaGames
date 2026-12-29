@@ -33,7 +33,8 @@ URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable week.
 | Turn to a person or the shelf | Left, Right | Tap the person | Stick or D-pad |
 | Answer a neighbour | Up, Down | Tap a sign | Stick or D-pad |
 | Morning: the sign, the tool | Left and Right, Up and Down | Tap it | Stick or D-pad |
-| Pause, mute, volume | P, M, the two keys right of 0 | The two controls at the top | |
+| Pause | P | The control at the top | Menu or Options; A goes on |
+| Mute, volume | M, the two keys right of 0 | The control at the top mutes | |
 | Language, on the title screen | L | The language control | |
 
 ## Files
