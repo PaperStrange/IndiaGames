@@ -35,5 +35,9 @@ The project lead ordered it at 04:58 UTC on 29 December, hour 4:58, ahead of a s
 | 05:01, hour 5:01 | `list_triggers` with `enabled` true: no scheduled task carries the id of the former lead. None was turned off. |
 | 05:01, hour 5:01 | First line to the project lead: delivered. |
 | 05:02, hour 5:02 | `create_session`: `session_01AqxdFgcJ442hx5hJr3h91f`, https://claude.ai/code/session_01AqxdFgcJ442hx5hJr3h91f, created at 05:02:58 UTC from the run's branch, on the model of this session and with the default effort of the tool. |
+| 05:03, hour 5:03 | Closing message to the former lead: refused, "Cannot send events to inactive session". |
+| 05:03, hour 5:03 | The word of the new lead: "Note read up to row 2 of wave 1." |
+| 05:03, hour 5:03 | The line to the owner's side, with "and it has your last message": delivered. |
+| 05:04, hour 5:04 | The report to the project lead. |
 
 The last message of the owner's side, from its `RECORD.md`: "How is it going?", tried at 04:30 UTC, hour 4:30; the sending failed, because the chat of the former lead was archived. "Are you there?", tried at 04:05 UTC, hour 4:05, failed in the same way. The last message that reached the former lead: "No answer from me: go on by your own rule.", 02:28 UTC, hour 2:28.
