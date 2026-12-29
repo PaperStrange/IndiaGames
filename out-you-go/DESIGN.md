@@ -56,7 +56,7 @@ The signs over the figures:
 | A clash is lost | Over the thrown one for 1.2 s: "1.42 beats 1.18", the two holds in seconds, the winner's number in the winner's colour. Over the winner: "Longer hold!" |
 | Equal holds | "Same!" between the two |
 | Out of breath | "Out of breath!" |
-| 0.5 s of steering against a closed wall without moving | "Use a gap!" over the figure, and every doorway and hole blinks twice. Again after 3 s at the earliest. A dash into a wall shows the same words at once |
+| 0.5 s of steering against a closed wall without moving | "Use a gap!" stays over the figure until it moves again, turns away or stops steering; another sign of the same player takes its place while it shows. Every doorway and hole blinks twice with a sound, again after 3 s at the earliest. A dash into a wall shows the same words at once, as a sign that leaves by itself |
 
 **The face shows the length of the hold.** From 0.7 s on one more puff of steam joins on each side every 0.25 s: none at 0.7, one at 0.95, two at 1.2, three at 1.45. The textures are `face-red` without steam and `face-redder` with one, two or three puffs. Two holds that lie closer than 0.25 s look alike, and the two numbers of the clash name the difference.
 

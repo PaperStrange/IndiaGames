@@ -186,6 +186,9 @@ function startDash(player, tuning) {
   };
 }
 
+// 玩家是否正朝着墙走、停在原处，并且时间已经够长，画面要说明走开口
+export const isHeldByWall = ({ state, blockedSeconds }, { player }) => state === 'foot' && blockedSeconds >= player.blockedSeconds - SAME_SECONDS;
+
 // 在地上走一步，然后蓄力、喘不过气或者松开动作键
 function stepOnFoot(player, { x, y, isHeld, isPressed }, seconds, openings, tuning, addEvent) {
   const steering = toEightDirections({ x, y });
@@ -198,7 +201,7 @@ function stepOnFoot(player, { x, y, isHeld, isPressed }, seconds, openings, tuni
     const walked = moveOnFoot(beside, 0, steering.y * travel, openings, tuning);
     const isBlocked = (beside.isStopped || walked.isStopped) && distanceBetween(player, walked) < WALL_LINE_PIXELS;
     next = { ...next, x: walked.x, y: walked.y, blockedSeconds: isBlocked ? player.blockedSeconds + seconds : 0 };
-    if (next.blockedSeconds >= tuning.player.blockedSeconds - SAME_SECONDS && next.wallHintSecondsLeft === 0) {
+    if (isHeldByWall(next, tuning) && next.wallHintSecondsLeft === 0) {
       addEvent('blocked');
       next = { ...next, wallHintSecondsLeft: tuning.player.wallHintPauseSeconds };
     }

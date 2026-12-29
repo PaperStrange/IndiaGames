@@ -29,13 +29,13 @@ import {
   sideOfPointer,
   trackHeldCodes,
 } from '../controls.js';
-import { addChips, happen } from '../feel.js';
+import { addChips, addSign, happen, hasSign } from '../feel.js';
 import { t } from '../i18n.js';
 import { addLessons } from '../lessons.js';
 import { MODE_GOAL_KEYS, PLAYER_NAME_KEYS } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import { addPerson } from '../person.js';
-import { aloneInside, createRoundState, dropRunUps, isFinale, isTap, isWithinWalls, leaderOf, roundEndReason, roundResult, stepRound, tenthsOf } from '../rules.js';
+import { aloneInside, createRoundState, dropRunUps, isFinale, isHeldByWall, isTap, isWithinWalls, leaderOf, roundEndReason, roundResult, stepRound, tenthsOf } from '../rules.js';
 import { TUNING } from '../tuning.js';
 
 // 蓄力更久的一方赢下相撞时，两个人的图形停在原地这么久。只停画面，规则与它的时钟照常前进
@@ -145,6 +145,8 @@ export class PlayScene extends Phaser.Scene {
     // pausedClocks[index] 在两个人都在里面或者都在外面的时候代替它：灰色，前面是暂停的符号，没有人的时间在走
     this.pausedClocks = this.state.players.map(() => addText(this, 0, 0, '', SIZES.smallestText, 'other').setOrigin(0.5).setDepth(CLOCK_DEPTH).setVisible(false));
     this.chips = addChips(this);
+    // gapSigns[index] 是玩家 index 走着撞墙时停在他上面的文字，没有时是 null
+    this.gapSigns = this.state.players.map(() => null);
 
     this.createHud(width);
     this.lessons = addLessons(this, controlLabelKeys(this.inputs));
@@ -317,6 +319,7 @@ export class PlayScene extends Phaser.Scene {
       warmText.setText(t('playerWarm', { name: t(PLAYER_NAME_KEYS[index]), seconds: warmSeconds }));
       leadsText.setVisible(leader === index);
       this.lessons.follow(index, player);
+      this.followGapSign(index, player);
     });
     this.showRug(alone);
     this.showThreads();
@@ -324,6 +327,18 @@ export class PlayScene extends Phaser.Scene {
     const isMirrored = !this.reducedMotion && Math.floor(this.state.elapsedSeconds / FIRE_FLICKER_SECONDS) % 2 === 1;
     this.fire.setFlipX(isMirrored).setScale(isFinale(this.state, TUNING) ? FINALE_FIRE_SCALE : 1);
     this.updateGround({ players: players.map(({ x, y }) => ({ x, y })), secondsLeft, reducedMotion: this.reducedMotion });
+  }
+
+  // 走着撞墙的整段时间里文字停在玩家上面。同一个玩家有片刻显示的文字时让给它，两段文字不重叠
+  followGapSign(index, player) {
+    const isShown = isHeldByWall(player, TUNING) && !hasSign(this, index);
+    if (isShown === (this.gapSigns[index] !== null)) return;
+    if (!isShown) {
+      this.gapSigns[index].destroy();
+      this.gapSigns[index] = null;
+      return;
+    }
+    this.gapSigns[index] = addSign(this, { words: t('missWall'), bounds: this.people[index].body.getBounds() }, 'loss').text;
   }
 
   // 长线从玩家最新的洞连到他身上，他回到屋里时收起。一局结束时线拉直
@@ -379,7 +394,6 @@ export class PlayScene extends Phaser.Scene {
     const words = {
       full: () => t('signFull'),
       lastBreath: () => t('signLastBreath'),
-      blocked: () => t('missWall'),
       breathless: () => t('signBreathless'),
       throw: () => t('signThrow'),
       push: () => t('missSmall'),

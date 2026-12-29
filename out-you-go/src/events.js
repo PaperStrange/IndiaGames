@@ -26,9 +26,10 @@ export const EVENTS = {
   bigDash: { sound: 'bigDash', effects: { burst: { count: 12 } } },
   // 冲撞结束，没有撞到对手，文字写出原因。miss 是蓄力没有满，或者对手还在雪里
   miss: { sound: 'miss', effects: { words: { role: 'loss' } } },
-  // 墙挡住了蓄满的冲撞：全部开口闪烁两次。blocked 是走着的时候墙挡住了路
+  // 墙挡住了蓄满的冲撞：全部开口闪烁两次。blocked 是走着的时候墙挡住了路，它的文字在走着撞墙的整段时间里停在图形上面，
+  // 由 play scene 按照玩家的状态显示
   missWall: { sound: 'missWall', effects: { words: { role: 'loss' }, blink: { milliseconds: 1000 }, shake: { milliseconds: 100, strength: 0.004 } } },
-  blocked: { sound: 'blocked', effects: { words: { role: 'loss' }, blink: { milliseconds: 1000 } } },
+  blocked: { sound: 'blocked', effects: { blink: { milliseconds: 1000 } } },
   // 对手刚刚站起来，冲撞穿过了他：他身上有一团雪
   missSafe: { sound: 'missSafe', effects: { words: { role: 'loss' }, stamp: { textures: ['puff'], milliseconds: 400, rise: 12 } } },
   missNobody: { sound: 'missNobody', effects: { words: { role: 'loss' } } },

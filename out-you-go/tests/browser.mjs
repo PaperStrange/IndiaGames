@@ -886,6 +886,56 @@ const readInkPlaces = (page, inks) =>
     });
   }, inks);
 
+// 朝着没有开口的墙走：说明走开口的那段文字在走着撞墙的整段时间里停在图形上面，松开键或者转身走开就消失
+async function assertGapSign(baseUrl, texts) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  await watch(page, 'the sign of a walk against a wall');
+  await page.goto(`${baseUrl}?seed=7&lang=en`);
+  await waitForScene(page, 'title');
+  await pressStartKeys(page);
+  await waitForScene(page, 'play');
+  // 这里用游戏自己的循环：片刻显示的文字按实际时间淡出
+  // 场上内容是 missWall 并且清楚可见的文字，每一段是它与玩家 1 的图形的相对位置
+  const readSigns = () =>
+    page.evaluate((words) => {
+      const scene = window.game.scene.getScene('play');
+      const body = scene.people[0].body.getBounds();
+      return scene.children.list
+        .filter((object) => object.type === 'Text' && object.visible && object.alpha === 1 && object.text === words)
+        .map((sign) => ({ offsetX: Math.round(sign.getBounds().centerX - body.centerX), isAbove: sign.getBounds().bottom <= body.top + 1 }));
+    }, texts.missWall);
+  const overFigure = [{ offsetX: 0, isAbove: true }];
+  const walkIntoWall = async () => {
+    await page.keyboard.down(PLAYER_ONE_KEYS.right);
+    await waitForGame(page, 'player 1 stops at the wall', () => window.describeRound().players[0].blockedSeconds > 0);
+    await page.waitForTimeout(600);
+    await waitForGame(page, 'player 1 has stood at the wall for 0.6 s', () => window.describeRound().players[0].blockedSeconds >= 0.6);
+    assert.deepEqual(await readSigns(), overFigure, `0.6 s after the stop "${texts.missWall}" stands over the figure`);
+  };
+
+  // 从开始的位置向下走到开口以下，再一直向右走到墙边
+  await page.keyboard.down(PLAYER_ONE_KEYS.down);
+  await waitForGame(page, 'player 1 is below the doorway', (y) => window.describeRound().players[0].y >= y, TUNING.doorways[0].y + 70);
+  await page.keyboard.up(PLAYER_ONE_KEYS.down);
+  await walkIntoWall();
+  await page.waitForTimeout(2000);
+  assert.deepEqual(await readSigns(), overFigure, `2 s later, with the key down, "${texts.missWall}" still stands over the figure`);
+  await page.keyboard.up(PLAYER_ONE_KEYS.right);
+  await waitForGame(page, 'player 1 stops steering', () => window.describeRound().players[0].blockedSeconds === 0);
+  await page.waitForTimeout(100);
+  assert.deepEqual(await readSigns(), [], `soon after the key is up "${texts.missWall}" is gone`);
+
+  await walkIntoWall();
+  await page.keyboard.up(PLAYER_ONE_KEYS.right);
+  await page.keyboard.down(PLAYER_ONE_KEYS.left);
+  await waitForGame(page, 'player 1 walks away', () => window.describeRound().players[0].blockedSeconds === 0);
+  await page.waitForTimeout(100);
+  assert.deepEqual(await readSigns(), [], `a walk away from the wall ends "${texts.missWall}"`);
+  await page.keyboard.up(PLAYER_ONE_KEYS.left);
+  await page.close();
+  passed(`with real keys, "${texts.missWall}" stands over the figure for as long as it walks against the closed wall, and goes when the key is up or the figure walks away`);
+}
+
 async function assertLostReasons(baseUrl, texts) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await watch(page, 'the reason of a lost throw');
@@ -1384,6 +1434,7 @@ try {
   await togetherPage.close();
 
   await assertLostReasons(baseUrl, english);
+  await assertGapSign(baseUrl, english);
 
   // ---------- 桌面：游戏嵌入别的页面的 frame，键盘与鼠标 ----------
   for (const [variant, frameAttributes] of Object.entries(FRAME_VARIANTS)) {
