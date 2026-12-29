@@ -26,7 +26,7 @@ By the art director, on commit `40165ef1`, version 0.1.0, English. An agent look
 - **The smash:** red ground, one shape on the far bank, one reason in words. The car and the glass can be seen.
 - **The delivery:** green ground, one shape, the count.
 - **The result screen:** arms and legs over the frames, and the plates "car against two men" as a count.
-- **Shop and parked van** in black with a white edge: no longer mistaken for traffic.
+- **Shop and parked van** in black with a white edge, apart from the white cars.
 
 ## Findings that are left
 
