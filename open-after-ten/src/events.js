@@ -26,10 +26,10 @@ export const EVENTS = {
   greeting: { sound: 'choose', effects: { notice: { milliseconds: 2500 } } },
   farewell: { sound: 'visit', effects: { notice: { milliseconds: 4000 } } },
   // clean cut：刀在光经过的时候落下。Wenna 的手一起切的时候使用 handCut
-  cut: { sound: 'cut', effects: { chop: { milliseconds: 60 }, rays: { milliseconds: 420 }, shards: { count: 16 } } },
-  handCut: { sound: 'cut', effects: { chop: { milliseconds: 60 }, rays: { milliseconds: 420 }, shards: { count: 28 } } },
+  cut: { sound: 'cut', effects: { chop: { milliseconds: 60 }, rays: { milliseconds: 420 }, shards: { count: 16 }, partHalves: { milliseconds: 160 }, hop: {} } },
+  handCut: { sound: 'cut', effects: { chop: { milliseconds: 60 }, rays: { milliseconds: 420 }, shards: { count: 28 }, partHalves: { milliseconds: 160 }, hop: {} } },
   // dull cut：刀在别的时候落下，然后卡住，与 tuning.js 的 stuckSeconds 一样久
-  dull: { sound: 'dull', effects: { stick: { milliseconds: 600 }, cracks: { milliseconds: 600 }, notice: { milliseconds: 600 } } },
+  dull: { sound: 'dull', effects: { stick: { milliseconds: 600 }, cracks: { milliseconds: 600 }, flinch: {}, notice: { milliseconds: 600 } } },
   // 切 sealed 的第一刀付出进货的钱
   stockPaid: { sound: 'choose', effects: { notice: { milliseconds: 1000 } } },
   // 现在按刀没有作用
@@ -42,7 +42,7 @@ export const EVENTS = {
   sale: {
     sound: 'sale',
     effects: {
-      leaveLit: { milliseconds: 620, lightMilliseconds: 700, inkMilliseconds: 160 },
+      leaveLit: { lightMilliseconds: 700, inkMilliseconds: 160 },
       coins: { milliseconds: 700, count: 8 },
       openWindow: { delayMilliseconds: 480, milliseconds: 700 },
       words: { role: 'gain', size: 40 },
@@ -54,7 +54,7 @@ export const EVENTS = {
   latePay: { sound: 'choose', effects: { notice: { milliseconds: 1400 } } },
   // 电表只差一个点；点全亮了，探照灯被叫来，这一行一直显示到它扫过柜台；Osric 的铃先响；它看见 wild，或者什么也没有看见
   checkNear: { sound: 'choose', effects: { notice: { milliseconds: 2500 } } },
-  check: { sound: 'check', effects: { jumpDots: { milliseconds: 160, spacingMilliseconds: 60, height: 8 }, notice: { milliseconds: 7000 } } },
+  check: { sound: 'check', effects: { jumpDots: { milliseconds: 160, spacingMilliseconds: 60, height: 8 }, closeWindows: { milliseconds: 400 }, notice: { milliseconds: 7000 } } },
   bell: { sound: 'bell', effects: { notice: { milliseconds: 3500 } } },
   caught: {
     sound: 'caught',
@@ -68,5 +68,5 @@ export const EVENTS = {
   },
   checkPasses: { sound: 'checkPasses', effects: { sweep: { milliseconds: 1000 }, notice: { milliseconds: 1500 } } },
   // 一夜结束。停顿一下，让玩家看到最后一刻，然后显示账本
-  over: { sound: 'over', effects: { openScene: { key: 'over', delayMilliseconds: 700 } } },
+  over: { sound: 'over', effects: { changeStreet: { milliseconds: 700 }, openScene: { key: 'over', delayMilliseconds: 700 } } },
 };

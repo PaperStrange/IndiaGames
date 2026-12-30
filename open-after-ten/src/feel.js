@@ -2,6 +2,7 @@ import { addText, fruitTexture, SIZES } from './art.js';
 import { COIN_SIZE, raysTexture, shardTexture } from './effects-art.js';
 import { EVENTS } from './events.js';
 import { clampShare, easeIn, easeOut, prefersReducedMotion, shakeOffset } from './motion.js';
+import { ACTS, sunkIn } from './people.js';
 import { playSound } from './sounds.js';
 
 // 事件的画面。每种 effect 都有两个样子：平时的样子，以及玩家要求减少动态效果时静止的样子
@@ -18,6 +19,8 @@ const WORDS_TRAVEL = 48;
 const CHOP_TRAVEL = 74;
 const RISE_MILLISECONDS = 160;
 const LEAN_DEGREES = 10;
+// 光熄灭的人的机器部分倒向一边，它的中心最后在 y
+const PART_TURN = { fromMilliseconds: 250, milliseconds: 300, degrees: 80, y: 409 };
 
 // 一次闪光之后这么久之内的光芒与完整的 ink 省略；光柱在街上的时候与它离开之后的 AFTER_SWEEP_MILLISECONDS 里也省略
 const FLASH_REST_MILLISECONDS = 334;
@@ -58,17 +61,21 @@ export function addSparks(scene) {
 }
 
 // 减少动态效果时这种 effect 没有画面，所以使用它的事件同时有别的 effect。单元测试检查这一点
-export const MOTION_ONLY_EFFECTS = ['shake', 'shards', 'coins', 'takeFruit', 'shakeCoins', 'jumpDots'];
+export const MOTION_ONLY_EFFECTS = ['shake', 'shards', 'coins', 'takeFruit', 'shakeCoins', 'jumpDots', 'partHalves', 'hop', 'flinch', 'closeWindows', 'changeStreet'];
 
 // 墙上的光与街道读取的几个动作，scene 用 clock.elapsed(key) 知道它们经过了多久
 export const servedKey = (seat) => `served ${seat}`;
 export const fullInkKey = (seat) => `full ink ${seat}`;
 export const lostKey = (seat) => `lost ${seat}`;
 export const arrivalKey = (seat) => `arrival ${seat}`;
+export const HALVES_KEY = 'halves';
+export const CLOSING_KEY = 'closing windows';
+export const ENDING_KEY = 'ending';
+const leavingKey = (seat) => `leaving ${seat}`;
 const SWEEP_KEY = 'sweep';
 const FLASH_KEY = 'flash';
 const KNIFE_KEY = 'knife';
-const CRACKS_KEY = 'cracks';
+export const CRACKS_KEY = 'cracks';
 
 // 此刻能不能闪光。同一次按下的几个 effect 在同一刻发生，它们算作一次
 function mayFlash({ clock }) {
@@ -210,28 +217,64 @@ export const EFFECTS = {
     });
   },
 
-  // 邻居从柜台后面升起，墙上的光从中间打开；减少动态效果时直接站在那里。上一个人留下的光与柱子在这一刻消失
+  // 切开的两半向两边跳开，再靠拢，scene 用 clock.elapsed(HALVES_KEY) 知道走到哪里
+  partHalves(scene, { milliseconds }) {
+    if (!prefersReducedMotion()) scene.clock.run(HALVES_KEY, milliseconds);
+  },
+
+  // 刀前面的人跳一下，或者躲一下。架子的前面没有人，那时 neighbour 是 null
+  hop(scene, settings, { neighbour }) {
+    if (neighbour !== null) playShortAct(scene, neighbour, 'hop');
+  },
+  flinch(scene, settings, { neighbour }) {
+    if (neighbour !== null) playShortAct(scene, neighbour, 'flinch');
+  },
+
+  // 邻居从柜台后面升起，墙上的光从中间打开；减少动态效果时直接站在那里。
+  // 上一个人留下的光、柱子、身体与机器部分在这一刻消失，他的钱继续飞
   comeIn(scene, { milliseconds }, { neighbour, seat }) {
     const { clock } = scene;
-    for (const key of [servedKey(seat), lostKey(seat)]) clock.stop(key);
+    for (const key of [servedKey(seat), lostKey(seat), leavingKey(seat)]) clock.stop(key);
     if (prefersReducedMotion()) return;
     clock.run(arrivalKey(seat), milliseconds);
-    const y = neighbour.y;
-    neighbour.setY(y + 60).setAlpha(0);
-    scene.tweens.add({ targets: neighbour, y, alpha: 1, duration: milliseconds, ease: 'Quad.easeOut' });
+    // 还在升起的人是一个 tween 的 target，见 playShortAct 与 leave
+    neighbour.arrivalShare = 0;
+    showAct(neighbour, 'arrive', 0);
+    scene.tweens.add({
+      targets: neighbour,
+      arrivalShare: 1,
+      duration: milliseconds,
+      onUpdate: () => showAct(neighbour, 'arrive', neighbour.arrivalShare),
+      onComplete: () => showAct(neighbour, 'none', 0),
+    });
   },
 
-  // 得到光的邻居举起亮着的部分，然后离开。墙上的光在 lightMilliseconds 里是满的，开始的 inkMilliseconds 是完整的 ink
-  leaveLit(scene, { milliseconds, lightMilliseconds, inkMilliseconds }, { neighbour, seat }) {
+  // 得到光的邻居举起手跳两下，然后沉到柜台后面。墙上的光在 lightMilliseconds 里是满的，开始的 inkMilliseconds 是完整的 ink
+  leaveLit(scene, { lightMilliseconds, inkMilliseconds }, { neighbour, seat }) {
     scene.clock.run(servedKey(seat), lightMilliseconds);
     if (mayFlash(scene)) scene.clock.run(fullInkKey(seat), prefersReducedMotion() ? lightMilliseconds : inkMilliseconds);
-    leave(scene, neighbour, milliseconds, -30);
+    leave(scene, neighbour, seat, 'served');
   },
 
-  // 没有等到光的邻居慢慢沉下去，他的后面有一根柱子
+  // 没有等到光的邻居沉下去，他的后面有一根柱子。他的机器部分独自留在柜台上，倒向一边，最后也不见了
   leaveDark(scene, { milliseconds }, { neighbour, seat }) {
     scene.clock.run(lostKey(seat), milliseconds);
-    leave(scene, neighbour, milliseconds, 60);
+    const part = neighbour.getData('part');
+    const homeY = part.y;
+    leave(scene, neighbour, seat, 'lost', (elapsed) => {
+      const share = easeOut(clampShare((elapsed - PART_TURN.fromMilliseconds) / PART_TURN.milliseconds));
+      part.setAngle(PART_TURN.degrees * share).setY(homeY + (PART_TURN.y - neighbour.y - homeY) * share);
+    });
+  },
+
+  // 街道的窗户从右向左拉下一半，scene 用 clock.elapsed(CLOSING_KEY) 知道走到哪里
+  closeWindows(scene, { milliseconds }) {
+    if (!prefersReducedMotion()) scene.clock.run(CLOSING_KEY, milliseconds);
+  },
+
+  // 一夜结束，街道一扇窗接一扇窗地亮起或者熄灭；减少动态效果时直接是最后的样子
+  changeStreet(scene, { milliseconds }) {
+    if (!prefersReducedMotion()) scene.clock.run(ENDING_KEY, milliseconds);
   },
 
   // 钱从得到果子的人飞到钱箱，一个接一个，钱箱的数字在它们到达的时候变大
@@ -327,13 +370,27 @@ export const EFFECTS = {
   },
 };
 
-// 减少动态效果时，离开的邻居在原地停留同样的时间，然后消失
-function leave(scene, neighbour, milliseconds, travel) {
-  scene.tweens.killTweensOf(neighbour);
-  if (prefersReducedMotion()) {
-    scene.time.delayedCall(milliseconds, () => neighbour.destroy());
-    return;
-  }
-  neighbour.setAlpha(1);
-  scene.tweens.add({ targets: neighbour, y: neighbour.y + travel, alpha: 0, duration: milliseconds, ease: 'Quad.easeIn', onComplete: () => neighbour.destroy() });
+// 一个人的动作 name 进行到 share，动作的说明在 people.js 的 ACTS
+const showAct = (figure, name, share) => figure.setAct(name, share).setSunk(name === 'none' ? 0 : sunkIn(name, share));
+
+// 坐着的人做一个短的动作，然后继续等；他还在升起的时候继续升起。clock 上的 key 是这个人的图形
+export function playShortAct(scene, figure, name) {
+  if (prefersReducedMotion() || scene.tweens.isTweening(figure)) return;
+  const { milliseconds } = ACTS[name];
+  scene.clock.run(figure, milliseconds, (elapsed) => showAct(figure, name, elapsed / milliseconds), () => showAct(figure, 'none', 0));
+}
+
+// 离开的人做完动作 name，然后消失，follow(经过的毫秒数) 每一步执行一次。减少动态效果时，他在原地停留同样的时间
+function leave(scene, figure, seat, name, follow = () => {}) {
+  const { clock } = scene;
+  scene.tweens.killTweensOf(figure);
+  clock.stop(figure);
+  const isStill = prefersReducedMotion();
+  const { milliseconds } = ACTS[name];
+  const show = (elapsed) => {
+    if (isStill) return;
+    showAct(figure, name, elapsed / milliseconds);
+    follow(elapsed);
+  };
+  clock.run(leavingKey(seat), milliseconds, show, () => figure.destroy());
 }
