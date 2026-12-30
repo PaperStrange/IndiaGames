@@ -48,6 +48,14 @@ const readTexts = (page, sceneKey) =>
   );
 const readTitleTexts = (page) => readTexts(page, 'title');
 
+// 两个 build 的标题画面都写着怎样算赢与这一版的新内容
+async function assertTitleWords(page, lang, label) {
+  const { tagline, newInVersion } = resources[lang].translation;
+  const { targetPanes, roundSeconds } = tuningForRound(SITTING_ROUNDS[0], []);
+  const texts = await readTitleTexts(page);
+  for (const words of [fillText(tagline, { panes: targetPanes, seconds: roundSeconds }), newInVersion]) assert.ok(texts.includes(words), `${label}: the title shows "${words}"`);
+}
+
 // 一条街的目标
 function goalOf(lang, roundName) {
   const { translation } = resources[lang];
@@ -149,7 +157,8 @@ try {
     publicDownloads += 1;
   });
   const publicStepper = await openStepped(publicPage, builtFileUrl('dist', { lang: 'en', seed: 1 }));
-  assert.ok((await readTitleTexts(publicPage)).includes(resources.en.translation.tagline), 'the public build shows the tagline');
+  await assertTitleWords(publicPage, 'en', 'dist');
+  assert.ok(!(await readTitleTexts(publicPage)).some((text) => text.includes(resources.en.translation.saveLog)), 'the public build names no key 0');
   await assertAccessibleWords(publicPage, 'en', 'dist, title screen');
   await startRound(publicPage, publicStepper);
   await publicPage.waitForTimeout(300);
@@ -166,14 +175,15 @@ try {
   await publicPage.close();
   passed(`dist/index.html opened from its file:// address plays a round with ${CHECKED_MODE} from start to restart with sound, and the key 0 does nothing`);
 
-  // ---------- session build：标题画面不解释游戏 ----------
+  // ---------- session build：标题画面说出怎样算赢、这一版的新内容与保存记录的键 ----------
   for (const lang of LOCALES) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     await watch(page, `dist-session ${lang}`);
     const { stepUntil } = await openStepped(page, builtFileUrl('dist-session', { lang }));
     const texts = await readTitleTexts(page);
     assert.ok(texts.includes(resources[lang].translation.title), `${lang}: the title shows`);
-    assert.ok(!texts.includes(resources[lang].translation.tagline), `${lang}: the session build shows no tagline`);
+    await assertTitleWords(page, lang, `dist-session ${lang}`);
+    assert.ok(texts.includes(resources[lang].translation.controlsSession), `${lang}: the title of the session build names the key 0`);
     await assertAccessibleWords(page, lang, `dist-session ${lang}, title screen`);
 
     // 按 L 换成下一种语言，两种语言都在记录里
@@ -185,7 +195,7 @@ try {
     assert.deepEqual(languages.map(({ locale }) => locale), [lang, nextLang], `${lang}: the log holds the language at the start and the one chosen by L`);
     await page.close();
   }
-  passed(`the title screen of the session build shows the title and no tagline in ${LOCALES.join(', ')}, and the log holds the language at the start and after a press of L`);
+  passed(`the title screen of the session build shows the title, the tagline, what is new and the key 0 in ${LOCALES.join(', ')}, and the log holds the language at the start and after a press of L`);
 
   // ---------- session build：目标写在一局里，做到了多少由结算画面的轮廓与屏幕阅读器的文字说出 ----------
   for (const lang of LOCALES) {
@@ -205,6 +215,7 @@ try {
     const outlines = await page.evaluate(() => window.game.scene.getScene('over').children.list.filter(({ type }) => type === 'Image').map(({ texture }) => texture.key));
     assert.equal(outlines.filter((key) => key === 'outline-full').length, delivered, `${label}: one full outline for each whole pane`);
     assert.equal(outlines.filter((key) => key === 'outline').length, panesNeeded - delivered);
+    assert.ok((await readTexts(page, 'over')).includes(resources[lang].translation.saveLog), `${label}: the result screen names the key 0`);
     await assertAccessibleWords(page, lang, `${label}, result screen`);
     await page.close();
   }
@@ -252,7 +263,7 @@ try {
   assert.ok(nextPaneReadings > 0 && nextPaneReadings < readingCount / 4, `the line about the next pane shows for a moment: ${nextPaneReadings} of ${readingCount} readings`);
   passed(`the goal, or for a moment the way of the next pane, shows beside every text and above every figure at each of ${readingCount} readings during two rounds of the session build`);
 
-  // 标题画面不显示 tagline，两个玩家从一局里的教学知道自己的键与要做的事
+  // 标题画面的 tagline 不写按键，两个玩家从一局里的教学知道自己的键与要做的事
   const { translation } = resources.en;
   for (const [index, { steer, lift }] of CONTROL_LABEL_KEYS.entries()) {
     for (const words of [fillText(translation.lessonWalk, { control: translation[steer] }), fillText(translation.lessonLift, { control: translation[lift] })]) {

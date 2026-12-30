@@ -792,6 +792,124 @@ async function checkLateDelivery(goalLine) {
   await context.close();
 }
 
+// ---------- 第一局关着的车道、谁拉谁的箭头、卡车街地上的画 ----------
+const PULL_ARROWS = ['pull-arrow-one', 'pull-arrow-two'];
+// 一局里此刻看得见的、名称以 prefixes 里的一项开头的图形
+const readImages = (page, prefixes) =>
+  page.evaluate((names) => {
+    const isListed = ({ type, texture, visible }) => type === 'Image' && visible && names.some((name) => texture.key.startsWith(name));
+    return window.game.scene.getScene('play').children.list.filter(isListed).map(({ texture }) => texture.key).toSorted();
+  }, prefixes);
+
+// 用真实的按键让两个人轮流拉动搭档，第一条车道打开。atPull(player) 在玩家 player 拉着的时候执行
+async function pullOpen(page, stepper, atPull = async () => {}) {
+  for (const [player, code] of [[1, KEYS_TWO.right], [0, KEYS_ONE.left]]) {
+    await page.keyboard.down(code);
+    await stepper.step(6);
+    await atPull(player);
+    await stepper.stepUntil(`player ${player + 1} has pulled`, 3, (puller) => window.describeRound().round.closedLane?.puller !== puller, player);
+    await page.keyboard.up(code);
+  }
+  assert.equal((await readRound(page)).round.closedLane, null, 'two pulls open the lane');
+}
+
+async function checkClosedLane() {
+  const { context, page, stepper } = await openGame('the closed lane');
+  const { pullTaskOne, pullTaskTwo, newPulls, pulledWords, carsComing, lessonWalk, keysSteerPlayerOne, keysSteerPlayerTwo } = ENGLISH;
+  const walkLesson = (control) => fillText(lessonWalk, { control });
+  const SIGNS = ['lane-barrier', 'lane-fence'];
+  await startRound(page, stepper);
+  assert.deepEqual(await readImages(page, SIGNS), ['lane-barrier', 'lane-barrier', 'lane-fence'], 'the barriers and the fence stand while the name shows');
+  assert.ok(!(await readTexts(page, 'play')).includes(pullTaskTwo), 'the task waits for the name of the street to leave');
+  await waitForClock(stepper);
+  await stepper.step(2);
+  await assertShows(page, 'play', newPulls);
+
+  const tasks = [
+    { task: pullTaskOne, other: pullTaskTwo, lessons: [walkLesson(keysSteerPlayerOne), null], poses: ['tow', 'pull'] },
+    { task: pullTaskTwo, other: pullTaskOne, lessons: [null, walkLesson(keysSteerPlayerTwo)], poses: ['pull', 'tow'] },
+  ];
+  await pullOpen(page, stepper, async (player) => {
+    const { task, other, lessons, poses } = tasks[player];
+    await assertShows(page, 'play', task);
+    assert.ok(!(await readTexts(page, 'play')).includes(other), 'one task shows at a time');
+    const { round, lessons: shownLessons, poses: shownPoses, words, way } = await readRound(page);
+    assert.deepEqual(shownLessons, lessons, 'only the player whose turn it is sees the walking lesson');
+    assert.deepEqual(shownPoses, poses);
+    assert.deepEqual(await readImages(page, PULL_ARROWS), [PULL_ARROWS[player]], 'the arrow on the ground names the player who pulls');
+    assert.equal(way.arrow, null, 'no arrow leads into the closed lane');
+    assert.equal(round.secondsLeft, TUNING.roundSeconds, 'the clock waits');
+    if (player === 0) assert.deepEqual(words, [pulledWords], 'the pulled partner reads what happened');
+  });
+  const { words } = await readRound(page);
+  assert.ok(words.includes(pulledWords) && words.includes(carsComing), `the second pull shows its words and the opening: ${words}`);
+  const texts = await readTexts(page, 'play');
+  for (const gone of [pullTaskOne, pullTaskTwo, newPulls]) assert.ok(!texts.includes(gone), `"${gone}" leaves with the opening`);
+  await stepper.step(0.4 * STEPS_PER_SECOND);
+  assert.deepEqual(await readImages(page, ['lane-fence']), ['lane-fence'], 'the fence stays for a moment');
+  await stepper.step(TUNING.closedLane.openingSeconds * STEPS_PER_SECOND);
+  assert.deepEqual(await readImages(page, ['lane-fence']), []);
+  // Phaser 的 tween 跟着实际的时间前进，所以路障在实际的 0.3 秒之后离开
+  await waitFor(page, () => {
+    window.stepGame();
+    return window.game.scene.getScene('play').closedLane.barriers.every(({ visible }) => !visible);
+  });
+  assert.ok((await readRound(page)).round.secondsLeft < TUNING.roundSeconds, 'the clock runs');
+
+  // 两个人对拉的时候有两个箭头；走向同一边的时候没有
+  await page.keyboard.down(KEYS_ONE.left);
+  await page.keyboard.down(KEYS_TWO.right);
+  await stepper.step(6);
+  assert.deepEqual(await readImages(page, PULL_ARROWS), PULL_ARROWS, 'two who pull against each other see both arrows');
+  await page.keyboard.up(KEYS_ONE.left);
+  await page.keyboard.up(KEYS_TWO.right);
+  await page.keyboard.down(KEYS_ONE.up);
+  await page.keyboard.down(KEYS_TWO.up);
+  await stepper.step(6);
+  assert.deepEqual(await readImages(page, PULL_ARROWS), [], 'two who walk the same way see none');
+  await page.keyboard.up(KEYS_ONE.up);
+  await page.keyboard.up(KEYS_TWO.up);
+  await stepToResult(stepper);
+  await stepper.step(RESULT_HOLD_STEPS);
+
+  await startNextRound(page, stepper);
+  assert.equal((await readRound(page)).round.closedLane, null, 'the second round starts open');
+  assert.deepEqual(await readImages(page, SIGNS), []);
+  await stepToResult(stepper);
+  await stepper.step(RESULT_HOLD_STEPS);
+  await startNextRound(page, stepper);
+  await checkTruckPaint(page);
+  await context.close();
+
+  // 没有人按键：时间到了，车道自己打开
+  const silent = await openGame('a silent pair at the closed lane');
+  await startRound(silent.page, silent.stepper);
+  await waitForClock(silent.stepper);
+  await silent.stepper.step((TUNING.closedLane.longestSeconds - 0.5) * STEPS_PER_SECOND);
+  await assertShows(silent.page, 'play', pullTaskTwo);
+  await silent.stepper.step(STEPS_PER_SECOND);
+  const { round: opened, words: openingWords } = await readRound(silent.page);
+  assert.equal(opened.closedLane, null);
+  assert.deepEqual(openingWords, [carsComing]);
+  await silent.context.close();
+  passed('the first round starts behind a closed lane: the task, the lesson and the arrow name the player whose turn it is, two pulls open it, a silent pair is let through after 20 seconds, and the next round starts open');
+}
+
+// 第一次到卡车街，街名显示着：两条卡车道的地上画着过不去与过得去的玻璃，只有新内容的那一句可以碰到它
+async function checkTruckPaint(page) {
+  const paint = ['glass-too-wide', 'glass-fits', 'lane-edge-tight'];
+  assert.deepEqual(await readImages(page, paint), ['glass-fits', 'glass-fits', 'glass-too-wide', 'glass-too-wide', ...Array(4).fill('lane-edge-tight')]);
+  await assertShows(page, 'play', ENGLISH.newTrucks);
+  const covering = await page.evaluate(() => {
+    const play = window.game.scene.getScene('play');
+    const glasses = play.children.list.filter(({ type, texture }) => type === 'Image' && texture.key.startsWith('glass-')).map((glass) => glass.getBounds());
+    const covers = (box) => glasses.some((glass) => box.left < glass.right && box.right > glass.left && box.top < glass.bottom && box.bottom > glass.top);
+    return play.banner.filter((text) => covers(text.getBounds())).map(({ text }) => text);
+  });
+  assert.deepEqual(covering.filter((words) => words !== ENGLISH.newTrucks), [], 'the banner leaves the paint free');
+  passed('on Truck Street the lanes show the pane that is too wide and the pane that fits while the name of the street shows');
+}
+
 // ---------- 站着不动、手臂用完力气、教学再次出现、街让出一块、转玻璃的后一半 ----------
 async function checkHelp() {
   const scriptSecond = (seed) => scriptHappenings({ roundName: SITTING_ROUNDS[1], seed: seedAfter(seed), names: ['passedUnder', 'armsGaveOut', 'low'] });
@@ -826,11 +944,16 @@ async function checkHelp() {
   const { context, page, stepper } = await openGame('help', { parameters: { seed } });
   await startRound(page, stepper);
   await waitForClock(stepper);
+  // 车道关着的时候只有轮到的人的教学有边框，指路的箭头在车道打开之后才出现
+  await stepper.step((HINTS.standSeconds + 0.2) * STEPS_PER_SECOND);
+  const waiting = await readRound(page);
+  assert.deepEqual({ arrow: waiting.way.arrow, frame: waiting.lessonFrameShows }, { arrow: null, frame: true }, 'a pair that waits at the closed lane sees the frame and no arrow');
+  await pullOpen(page, stepper);
   await stepper.step((HINTS.noWaySeconds - 0.2) * STEPS_PER_SECOND);
   assert.equal((await readRound(page)).way.arrow, null);
   await stepper.step(0.4 * STEPS_PER_SECOND);
   const standing = await readRound(page);
-  assert.equal(standing.way.arrow, 1, 'a pair that stands at the start sees the arrow after 4 seconds');
+  assert.equal(standing.way.arrow, 1, 'a pair that stands at the open lane sees the arrow after 4 seconds');
   assert.equal(standing.lessonFrameShows, false);
   await stepper.step((HINTS.standSeconds - HINTS.noWaySeconds) * STEPS_PER_SECOND);
   assert.equal((await readRound(page)).lessonFrameShows, true, 'after 5 seconds the lesson is framed');
@@ -908,6 +1031,7 @@ const CHECKS = {
   outcomes: checkOutcomes,
   smashes: checkHappenings,
   way: checkWay,
+  closed: checkClosedLane,
   help: checkHelp,
   pause: checkPause,
   calm: () => checkMotion('reduce'),

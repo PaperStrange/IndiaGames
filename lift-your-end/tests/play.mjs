@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { seedAfter, SITTING_ROUNDS } from '../src/sitting.js';
 import { STEPS_PER_SECOND } from '../src/steps.js';
 import { SECOND_VERSION, TUNING } from '../src/tuning.js';
-import { findScript, LONGEST_ROUND_SECONDS, PLAYER_KEYS, readRound, scriptHappenings, scriptRound, STREET_PLANS } from './game.mjs';
+import { findScript, LONGEST_INTRO_SECONDS, LONGEST_ROUND_SECONDS, PLAYER_KEYS, readRound, scriptHappenings, scriptRound, STREET_PLANS } from './game.mjs';
 
 export const CHECKED_MODE = 'duo';
 export const CHECKED_KEYS = PLAYER_KEYS[CHECKED_MODE];
@@ -67,7 +67,7 @@ export async function startRound(page, { step, waitForScene }) {
 
 // 一步一步前进，直到街名消失，时钟从下一步开始
 export const waitForClock = ({ stepUntil }) =>
-  stepUntil('the clock starts', TUNING.intro.seconds + 1, () => window.describeRound().introSecondsLeft <= 0);
+  stepUntil('the clock starts', LONGEST_INTRO_SECONDS + 1, () => window.describeRound().introSecondsLeft <= 0);
 
 export const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * STEPS_PER_SECOND);
 

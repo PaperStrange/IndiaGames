@@ -8,7 +8,7 @@ import { ROUND_ORDER, TUNING, tuningForRound } from '../src/tuning.js';
 import { scriptRound } from './game.mjs';
 
 const STEP_SECONDS = 1 / 60;
-const { fieldRight, longestSeconds, tugRate, openingSeconds } = TUNING.closedLane;
+const { fieldRight, pullDistances, longestSeconds, tugRate, openingSeconds } = TUNING.closedLane;
 const walk = (x, y = 0, lift = false) => ({ x, y, lift });
 const closedRound = (seed = 1) => createRoundState('plainStreet', seed, [], 0, true);
 const LANE_EVENTS = ['pulled', 'laneOpens'];
@@ -17,12 +17,15 @@ const LANE_EVENTS = ['pulled', 'laneOpens'];
 function run(start, seconds, readInputs, isDone = () => false) {
   let round = start;
   const events = [];
+  // 每一步之后玻璃中心的 x
+  const places = [];
   for (let count = 0; count < Math.round(seconds / STEP_SECONDS) && !isDone(round, events); count += 1) {
     const result = step(round, readInputs(round), STEP_SECONDS);
     round = result.round;
+    places.push(round.pose.x);
     events.push(...result.events.map((event) => ({ ...event, atSeconds: round.elapsedSeconds })));
   }
-  return { round, events: events.filter(({ type }) => LANE_EVENTS.includes(type)), allEvents: events };
+  return { round, events: events.filter(({ type }) => LANE_EVENTS.includes(type)), allEvents: events, places };
 }
 
 const isOpen = (round) => round.closedLane === null;
@@ -46,6 +49,15 @@ test('player 2 pulls, then player 1 pulls back, and the lane opens in the step o
   const second = run(first.round, 5, () => [walk(-1), NO_INPUT], isOpen);
   assert.deepEqual(second.events.map(({ type, player }) => [type, player]), [['pulled', 1], ['laneOpens', undefined]]);
   assert.equal(second.events[0].atSeconds, second.events[1].atSeconds);
+});
+
+test('player 2 pulls the partner 60 pixels, player 1 pulls 40', () => {
+  const start = closedRound();
+  const first = run(start, 5, () => [NO_INPUT, walk(1)], (round) => round.closedLane.puller === 0).round;
+  near(first.pose.x - start.pose.x, pullDistances[1], 5, 'the first pull');
+  const second = run(first, 5, () => [walk(-1), NO_INPUT], isOpen);
+  const turned = Math.max(first.pose.x, ...second.places);
+  near(turned - second.round.pose.x, pullDistances[0], 5, 'the second pull');
 });
 
 test('the other order opens the lane as well, and the task stays with player 2 until that pull is done', () => {
@@ -122,6 +134,10 @@ test('only the first round of two people starts closed', () => {
   assert.equal(startsClosedIn(sitting, 'computer'), false);
   assert.equal(startsClosedIn(later, 'person'), false);
   for (const roundName of ROUND_ORDER) assert.equal(createRoundState(roundName, 1).closedLane, null);
+});
+
+test('the three lines before Truck Street stay for 3 seconds, the lines of the other streets for 2', () => {
+  assert.deepEqual(ROUND_ORDER.map((roundName) => tuningForRound(roundName, []).intro.seconds), [2, 2, 3]);
 });
 
 test('the trucks of Truck Street drive 450, those of the other streets 260', () => {

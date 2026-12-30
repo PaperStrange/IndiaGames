@@ -45,7 +45,8 @@ export class TitleScene extends Phaser.Scene {
       Array.from({ length: MODE_PLAYER_COUNTS[DEFAULT_MODE] }, (unused, index) => (index === 1 && isComputer ? { ready: true, input: 'computer' } : { ready: false, input: 'keys' }));
 
     addGround(this, 'title');
-    addGameName(this, width / 2, 40, 64, 'title');
+    // 名称没有底板，它的 padding 会伸到画面的上边缘外面
+    addGameName(this, width / 2, 40, 64, 'title').setPadding(0);
     // 新来的人读到的第一句：两个人是一队，送到几块玻璃就赢
     const { targetPanes, roundSeconds } = tuningForRound(ROUND_ORDER[0], []);
     const taglineWords = t('tagline', { panes: targetPanes, seconds: roundSeconds });

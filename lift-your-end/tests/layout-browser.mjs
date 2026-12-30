@@ -109,7 +109,8 @@ function listExpectedWords(lang) {
   const smashKeys = ['smashWorker', 'smashLow', 'smashSlide', ...(SITTING_ROUNDS.includes('truckStreet') ? ['smashTall'] : [])];
   const firstDelivered = [fillText(translation.deliveredCount, { delivered: 1, needed: 4 }), translation.nextPaneBack];
   const secondHalves = LESSONS.filter(({ second }) => second !== undefined).map(({ control, second }) => fillText(translation[second.textKey], { control: translation[CONTROL_LABEL_KEYS[0][control]] }));
-  return [...lessons, ...secondHalves, ...smashKeys.map((key) => translation[key]), translation.armsTired, translation.smashArms, ...firstDelivered].map((words) => words.replaceAll('\n', ' / '));
+  const closedLane = ['pullTaskTwo', 'pullTaskOne', 'newPulls', 'pulledWords', 'carsComing'].map((key) => translation[key]);
+  return [...closedLane, ...lessons, ...secondHalves, ...smashKeys.map((key) => translation[key]), translation.armsTired, translation.smashArms, ...firstDelivered].map((words) => words.replaceAll('\n', ' / '));
 }
 
 // 一个 look 与一种语言的全部布局，返回 { problems, layoutCount }。

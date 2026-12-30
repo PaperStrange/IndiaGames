@@ -6,13 +6,14 @@ import { DUO_KEYS } from '../src/keys.js';
 import { createRoundState, NO_INPUT, step } from '../src/rules.js';
 import { createSitting, SITTING_ROUNDS, startsClosedIn } from '../src/sitting.js';
 import { STEPS_PER_SECOND } from '../src/steps.js';
-import { TUNING } from '../src/tuning.js';
+import { TUNING, tuningForRound } from '../src/tuning.js';
 
 // 每个 mode 里每个玩家的按键（KeyboardEvent.code），按玩家编号排列。act 是举起键
 export const PLAYER_KEYS = { duo: DUO_KEYS.map(({ lift, ...steering }) => ({ ...steering, act: lift })) };
 
 // 街名显示的时间、车道关着的时间、一局的时钟，再加上结束时的停顿：这么多秒的游戏时间里一定出现结算画面
-export const LONGEST_ROUND_SECONDS = TUNING.intro.seconds + TUNING.closedLane.longestSeconds + TUNING.roundSeconds + 2;
+export const LONGEST_INTRO_SECONDS = Math.max(...SITTING_ROUNDS.map((roundName) => tuningForRound(roundName, []).intro.seconds));
+export const LONGEST_ROUND_SECONDS = LONGEST_INTRO_SECONDS + TUNING.closedLane.longestSeconds + TUNING.roundSeconds + 2;
 
 // 一局能够结束的全部原因，也是结算画面的标题在 locales.js 里的 key
 export const END_REASONS = ['beatStreet', 'streetWins'];
@@ -206,7 +207,7 @@ function describePractice() {
 //   players   两个人的图形，按玩家编号排列
 //   marks     此刻显示在人头顶的警告标记，每一项是 { object, player }
 //   pane, arms  画着玻璃与两个人的力气的 Graphics
-//   things    场地上其余的图形：车、箭头、裂纹、车道的牌子、指路的箭头、商店与货车
+//   things    场地上其余的图形：车、箭头、裂纹、车道的牌子、指路的箭头、商店与货车、关着的车道的路障与围栏、卡车道地上的画、谁拉谁的箭头
 //   ground    地面的矩形，打碎与送到的时候它换颜色
 //   signalShapes  地面上此刻显示的信号图形，每一项是一个 Graphics
 //   passing   显示片刻的文字与爆发图形，它们在街的上面、HUD 的下面
@@ -215,7 +216,7 @@ function listStreet() {
   const { figures, marks, paneGraphics, armsGraphics } = play.street;
   const shown = play.children.list.filter(({ visible }) => visible);
   const passing = shown.filter(({ type, depth }) => (type === 'Text' || type === 'Image') && depth > marks[0].depth && depth < play.timeText.depth);
-  const thingTextures = ['vehicle-', 'arrow', 'crack', 'shop', 'van', 'lane-sign', 'way-arrow'];
+  const thingTextures = ['vehicle-', 'arrow', 'crack', 'shop', 'van', 'lane-sign', 'way-arrow', 'lane-barrier', 'lane-fence', 'lane-edge-tight', 'glass-', 'pull-arrow'];
   const onGround = shown.filter(({ depth }) => depth === 0);
   return {
     ground: onGround.find(({ type }) => type === 'Rectangle'),

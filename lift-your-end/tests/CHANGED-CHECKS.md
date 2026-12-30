@@ -10,6 +10,7 @@ Each line: what the starter checked → what this game checks.
 - Every offered mode → every offered street (`SITTING_ROUNDS`) in the one mode, and the title with one player ready and with the keys 7, 8 and 9 on.
 - Words of a gain or a loss were left out → words of an event have to show, and stay apart from the HUD and the lessons.
 - Added: the way arrow stays apart from every text.
+- Added: the texts of the closed lane (both tasks, the line below them, the words of a pull and of the opening) have to show during the first round.
 
 ## tests/look-browser.mjs
 
@@ -20,6 +21,7 @@ Each line: what the starter checked → what this game checks.
 - Motes and shades → vehicles from the front and from behind, the lit arrow, crack, shop, van, the shape on the far bank at a smash and at a delivery, and the pane low, crooked, high and broken on the lane, the island and a vehicle. The unlit arrow is dim on purpose and is left out.
 - Outlines of the two players compared by texture → compared as drawn on the street, both turned to the same side.
 - Score words over figures → words of an event over the street at the step where they appear, in three languages.
+- Added: the barriers and the fence of the closed lane, the paint of the truck lanes and the two pull arrows are measured with the other figures of the street.
 - `wait-dot-lit` shows only with motion, and these pages ask for reduced motion, so it is left out.
 
 ## tests/browser.mjs
@@ -36,6 +38,10 @@ Each line: what the starter checked → what this game checks.
 - The numbers in the tuning → the keys 7, 8 and 9 on the title and on the result screen, with their round compared in Node.
 - Held keys on lost focus → also a key released during a pause.
 - The first delivery: its count on the street, "Next pane: back the other way!" for 2.6 seconds in the place of the goal, and the goal again afterwards or when the round ends within that time. The way arrow is read every 10 steps and touches no lane, word, sign or building.
+- Every script of the first round of two people begins with the two pulls that open the closed lane. The time allowed for a round holds the longest banner and the 20 seconds of the closed lane.
+- Added, section `closed`: with real keys the task, the walking lesson and the pull arrow name the player whose turn it is, two pulls open the lane, the fence and the barriers leave, two arrows show when both pull apart, a pair without keys is let through after 20 seconds, and the next round starts open.
+- Added in the same section: while the name of Truck Street shows, both truck lanes carry their paint, and only the line `newTrucks` may cover it.
+- The standing pair of the section `help` → it waits at the closed lane with the framed lesson and without the way arrow, then opens the lane, and the 4 and 5 seconds count from the opening.
 - `node tests/browser.mjs <name>` runs one section.
 
 ## tests/sitting-browser.mjs
@@ -56,7 +62,8 @@ Each line: what the starter checked → what this game checks.
 - `npm run read:session` prints one more line for each finished round.
 - The goal at every reading of a round → the goal, and `nextPaneBack` in its place for a moment after the first delivery of the sitting, both apart from every text and above every figure.
 - The goal on the result screen → the panes delivered and needed: in outlines on this screen, and as a sentence in the accessibility tree.
-- Each part of the tagline taught by a lesson or the goal → the walking and the lifting lesson of each player, with the names of the own keys. The tagline states no rule.
+- Each part of the tagline taught by a lesson or the goal → the walking and the lifting lesson of each player, with the names of the own keys. The tagline states how a round is won and names no key.
+- The tagline in the public build alone → the tagline and `newInVersion` on the title of both builds; the key 0 is named on the title and on the result screen of the session build alone.
 - Ends of a round forced with `endRound` → ends reached by playing.
 
 ## tests/frames-browser.mjs

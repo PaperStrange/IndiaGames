@@ -379,7 +379,7 @@ export const isFenced = ({ closedLane, openingSecondsLeft }) => closedLane !== n
 // 两个人都拉动过搭档之后，或者时间过了，车道打开，时钟从下一步开始走
 function advanceClosedLane(round, before, inputs, seconds, events) {
   const { closedLane, pose, tuning } = round;
-  const { pullDistance, tugRate, openingSeconds } = tuning.closedLane;
+  const { pullDistances, tugRate, openingSeconds } = tuning.closedLane;
   const { along } = before;
   const moved = (pose.x - before.x) * along.x + (pose.y - before.y) * along.y;
   const pulls = inputs.map((input) => {
@@ -389,13 +389,14 @@ function advanceClosedLane(round, before, inputs, seconds, events) {
   });
   const pulledDistances = closedLane.pulledDistances.map((distance, player) => {
     const isPulling = pulls[player] * moved > 0 && pulls[1 - player] !== pulls[player];
-    const pulled = isPulling ? Math.min(pullDistance, distance + Math.abs(moved)) : distance;
-    if (distance < pullDistance && pulled >= pullDistance) events.push({ type: 'pulled', player: 1 - player });
+    const wanted = pullDistances[player];
+    const pulled = isPulling ? Math.min(wanted, distance + Math.abs(moved)) : distance;
+    if (distance < wanted && pulled >= wanted) events.push({ type: 'pulled', player: 1 - player });
     return pulled;
   });
   const isTug = pulls[0] * pulls[1] < 0;
   const secondsLeft = closedLane.secondsLeft - seconds * (isTug ? tugRate : 1);
-  const puller = [FIRST_PULLER, 1 - FIRST_PULLER].find((player) => pulledDistances[player] < pullDistance);
+  const puller = [FIRST_PULLER, 1 - FIRST_PULLER].find((player) => pulledDistances[player] < pullDistances[player]);
   if (puller === undefined || secondsLeft < 1e-9) {
     events.push({ type: 'laneOpens' });
     return { ...round, closedLane: null, openingSecondsLeft: openingSeconds };

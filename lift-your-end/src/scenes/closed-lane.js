@@ -9,7 +9,8 @@ const DEPTHS = { fence: 1.5, barrier: 3 };
 const BARRIER_YS = [120, 676];
 const BARRIER_SLIDE = { distance: 180, milliseconds: 300 };
 const FENCE_Y = 392;
-const TASK = { x: 810, markY: 192, y: 250, newY: 308, size: 40, widest: 480 };
+// 任务有两行：轮到的人走，搭档松开按键
+const TASK = { x: 810, markY: 112, y: 202, newY: 292, size: 40, widest: 480 };
 const TASK_KEYS = ['pullTaskOne', 'pullTaskTwo'];
 
 export class ClosedLaneSigns {
@@ -19,7 +20,7 @@ export class ClosedLaneSigns {
     this.barriers = BARRIER_YS.map((y) => scene.add.image(round.lanes[0].center, y, 'lane-barrier').setDepth(DEPTHS.barrier));
     this.fence = scene.add.image(round.tuning.closedLane.fieldRight, FENCE_Y, 'lane-fence').setDepth(DEPTHS.fence);
     const addLine = (y, key, size, role) =>
-      fitWidth(addText(scene, TASK.x, y, t(key), size, role).setOrigin(0.5).setDepth(depth), size, TASK.widest).setVisible(false);
+      fitWidth(addText(scene, TASK.x, y, t(key), size, role).setOrigin(0.5).setAlign('center').setDepth(depth), size, TASK.widest).setVisible(false);
     // tasks[player] 在轮到这个玩家的时候显示
     this.tasks = TASK_KEYS.map((key, player) => [addLine(TASK.y, key, TASK.size, 'chosen'), addPlayerMark(scene, TASK.x, TASK.markY, player).setDepth(depth).setVisible(false)]);
     this.newLine = addLine(TASK.newY, 'newPulls', SIZES.smallestText, 'other');
