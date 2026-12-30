@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { LOCALES } from '../src/locales.js';
 import { LOOKS } from '../src/looks/index.js';
-import { FLOORS, listScreens, openScreen, overlapDepth, PHONE_VIEWPORT, reachMoment } from './look-measures.mjs';
+import { assertQuestion, FLOORS, listScreens, openScreen, overlapDepth, PHONE_VIEWPORT, reachMoment } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
 import { assertBuildIsCurrent, builtFileUrl, playToEnd, startRound } from './play.mjs';
 
@@ -111,11 +111,13 @@ function findProblems({ width, height, items, touchAreas }) {
   return problems;
 }
 
-// 一个 look 与一种语言的一部分画面，返回 { problems, layoutCount, smallestText }。plays 为 true 时 bot 还玩完第一夜。
+// 一个 look 与一种语言的一部分画面，返回 { problems, layoutCount, questionCount, smallestText }。plays 为 true 时 bot 还玩完第一夜。
+// questionCount 是其中 assertQuestion 读过的布局，
 // problems 从 pair 到这个问题最严重的那一刻，screens 是出现它的画面的数量
 async function checkLayouts(browser, { look, lang, screens, plays }) {
   const problems = new Map();
   let layoutCount = 0;
+  let questionCount = 0;
   let smallestText = Infinity;
   const context = await browser.newContext({ viewport: VIEWPORT, reducedMotion: 'reduce', hasTouch: true });
   const page = await context.newPage();
@@ -152,11 +154,16 @@ async function checkLayouts(browser, { look, lang, screens, plays }) {
     for (const moment of screen.moments) {
       await reachMoment(page, moment);
       await page.keyboard.press('Equal');
-      keepProblems(await stepAndReadLayout(page, screen.sceneKey, 1), `${screen.name}, ${moment.name}`);
+      const layout = await stepAndReadLayout(page, screen.sceneKey, 1);
+      if (moment.question !== undefined) {
+        await assertQuestion(page, moment.question, lang, `${screen.name}, ${moment.name}, ${lang}`);
+        questionCount += 1;
+      }
+      keepProblems(layout, `${screen.name}, ${moment.name}`);
     }
   }
   await context.close();
-  return { problems: [...problems.values()], layoutCount, smallestText };
+  return { problems: [...problems.values()], layoutCount, questionCount, smallestText };
 }
 
 const browser = await chromium.launch();
@@ -178,6 +185,9 @@ try {
         `every touch area has ${FLOORS.touchCssPixels} CSS px or more on a phone of ${PHONE_NAME}, and the smallest text is ${smallestText} world px`,
     );
   }
+  const questionCount = checked.reduce((sum, entry) => sum + entry.questionCount, 0);
+  assert.ok(questionCount > 0, 'some layouts show a question');
+  console.log(`ok   in ${questionCount} layouts of a question or its answer the game showed the person, the words, the plates and the line of the speech that belong to it`);
   const problemCount = checked.reduce((sum, { problems }) => sum + problems.length, 0);
   assert.equal(problemCount, 0, `${problemCount} problems in the layouts`);
   console.log(`\nlayout checks passed for ${lookIds.join(', ')} in ${((performance.now() - startedAt) / 1000).toFixed(1)} seconds`);

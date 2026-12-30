@@ -2,12 +2,14 @@
 // 前一部分从像素里量出一个 look 能不能看清，它的函数不认识游戏，也不需要浏览器；后一部分是两个检查都要打开的画面。
 // 一个画面的像素是 { width, height, data }，data 按行排列，每个像素是 RGBA 四个数。
 // box 是画面里的一个矩形 { x, y, width, height }，单位是像素，可以带小数，超出画面的部分不计。
+import assert from 'node:assert/strict';
+import { resources } from '../src/locales.js';
 import { nightById } from '../src/nights.js';
 import { createNeighbour, createRoundState, SHELF } from '../src/rules.js';
-import { STORIES, visitsOfNight } from '../src/stories.js';
+import { STORIES, storyById, visitsOfNight } from '../src/stories.js';
 import { TUNING } from '../src/tuning.js';
 import { closeNight, createLedger, nextNight, rentOf, rulesOfNight, toolsForSale } from '../src/week.js';
-import { CHECKED_KEYS, CHECKED_MODE } from './play.mjs';
+import { CHECKED_KEYS, CHECKED_MODE, fillText } from './play.mjs';
 
 // 每一项的界限。两个对比度来自 WCAG 2.2 的 1.4.3 与 1.4.11，figureContrast 用于玩家、场地上其余的图形与画面上的图标；
 // textCssPixels 是一段文字在 PHONE_VIEWPORT 这样的横屏手机上最小的字号，touchCssPixels 是可以点按的区域在那里最小的宽与高，单位是 CSS 像素。
@@ -288,10 +290,15 @@ const SEALED_CUSTOMER = { person: 'stranger-1', part: 'leg', way: 'sealed', cuts
 const WILD_CUSTOMER = { person: 'stranger-3', part: 'eye', way: 'wild', lightShare: 0.2 };
 const FULL_SHOP = { shelf: ['wild', 'sealed'] };
 
-// 有故事的客人能说的每一句话
-const spokenLines = (story) => [...Object.values(story.lines.ask), ...Object.values(story.lines.turn), ...Object.values(story.replies)];
-const allSpeeches = (seat) =>
-  STORIES.flatMap((story) => spokenLines(story).map((lineKey) => ({ name: lineKey, speech: { seat, nameKey: story.nameKey, lineKey } })));
+// moment 的 question 写出这一刻正在问或者已经回答的人，assertQuestion 按它读一次游戏：{ person, nameKey, lineKey, isAnswered }
+const questionOf = ({ person, nameKey }, lineKey, isAnswered) => ({ person, nameKey, lineKey, isAnswered });
+// 故事里的人在 seat 上能问的每一句话
+const questionMoments = (story, seat) =>
+  [...Object.values(story.lines.ask), ...Object.values(story.lines.turn)].map((lineKey) => ({
+    name: lineKey,
+    speech: { seat, nameKey: story.nameKey, lineKey },
+    question: questionOf(story, lineKey, false),
+  }));
 const REGULAR_LINES = [
   { nameKey: 'nameReseller', lineKey: 'regularReseller' },
   { nameKey: 'namePoster', lineKey: 'regularPoster' },
@@ -330,14 +337,22 @@ function nightScreens() {
   );
 
   const askingNight = nextMorning(11, { told: OSRIC_ASKED, tools: TWO_TOOLS }, { sign: 'wild', tools: TWO_TOOLS });
-  const visit = visitsOfNight(askingNight.week.stories, 5, TUNING).find(({ story }) => story === 'meter');
-  const osric = { person: visit.person, part: 'ear', way: null, visit };
-  const asking = [0, 1, 2].map((place) => {
-    const people = [SEALED_CUSTOMER, WILD_CUSTOMER, SEALED_CUSTOMER].map((customer, seat) => (seat === place ? osric : customer));
-    const { round, happenings } = stageRound(askingNight, people, { ...FULL_SHOP, place, meter: { lit: 8, lightSecondsLeft: 4, hasRung: false } });
-    return play(`a full night, a question at place ${place + 1}`, askingNight, {
-      stage: { round, happenings: [...happenings, { id: 'check' }] },
-      moments: [{ name: 'the question' }, ...allSpeeches(place)],
+  const osricVisit = visitsOfNight(askingNight.week.stories, 5, TUNING).find(({ story }) => story === 'meter');
+  const askers = [wenna, { person: osricVisit.person, part: 'ear', way: null, visit: osricVisit }];
+  // 每个回答用玩家的键做出，所以说回答的那句话的时候，这个人已经不再靠近。一次回答之后不能再问，所以每个回答有自己的画面
+  const asking = askers.flatMap((asker) => {
+    const story = storyById(asker.visit.story);
+    return [0, 1, 2].flatMap((place) => {
+      const people = [SEALED_CUSTOMER, WILD_CUSTOMER, SEALED_CUSTOMER].map((customer, seat) => (seat === place ? asker : customer));
+      const { round, happenings } = stageRound(askingNight, people, { ...FULL_SHOP, place, meter: { lit: 8, lightSecondsLeft: 4, hasRung: false } });
+      const screen = { stage: { round, happenings: [...happenings, { id: 'check' }] } };
+      const answers = story.answers.map((answer, choice) => {
+        const lineKey = story.replies[answer];
+        const moments = [{ name: lineKey, key: [keys.up, keys.down][choice], question: questionOf(story, lineKey, true) }];
+        return play(`a full night, ${asker.person} is answered ${answer} at place ${place + 1}`, askingNight, { ...screen, moments });
+      });
+      const first = { name: 'the question', question: questionOf(story, asker.visit.lineKey, false) };
+      return [play(`a full night, ${asker.person} asks at place ${place + 1}`, askingNight, { ...screen, moments: [first, ...questionMoments(story, place)] }), ...answers];
     });
   });
 
@@ -454,6 +469,40 @@ export async function openScreen(page, { step, waitForScene }, { sceneKey, ledge
       play.refresh();
     }, stage);
   }
+}
+
+// 说的话的那一行在哪里：平时，与有人靠近的时候
+const SPEECH_LINE_Y = { usual: 248, near: 168 };
+
+// 量一个 moment 的时候读一次游戏，确认画面上正是它的 question：play scene 正在进行，早上已经结束，正在问的人靠近，
+// 他的那句话与两块牌子都看得见；已经回答的时候没有人靠近，也没有牌子，回答在平时的那一行。返回读到的内容
+export async function assertQuestion(page, { person, nameKey, lineKey, isAnswered }, lang, place) {
+  const reading = await page.evaluate(() => {
+    const { scene } = window.game;
+    const { morning, nearView, speech, answerPlates } = scene.getScene('play');
+    return {
+      activeScenes: scene.getScenes(true).map((active) => active.sys.settings.key),
+      isMorning: morning !== null,
+      near: nearView?.visible ? nearView.texture.key.split('-').slice(0, 2).join('-') : null,
+      words: speech.visible ? speech.text : null,
+      y: speech.y,
+      plates: answerPlates.filter(({ visible }) => visible).length,
+    };
+  });
+  const words = resources[lang].translation;
+  assert.deepEqual(
+    reading,
+    {
+      activeScenes: ['play'],
+      isMorning: false,
+      near: isAnswered ? null : `near-${person}`,
+      words: fillText(words.speech, { name: words[nameKey], words: words[lineKey] }),
+      y: isAnswered ? SPEECH_LINE_Y.usual : SPEECH_LINE_Y.near,
+      plates: isAnswered ? 0 : 2,
+    },
+    `${place}: the game shows the question that the check measures`,
+  );
+  return reading;
 }
 
 // 让一个 moment 发生

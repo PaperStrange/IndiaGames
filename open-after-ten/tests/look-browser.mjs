@@ -23,6 +23,7 @@ import {
   openScreen,
   outlineOverlap,
   reachMoment,
+  assertQuestion,
 } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
 import { assertBuildIsCurrent, builtFileUrl, playToEnd, startRound } from './play.mjs';
@@ -325,6 +326,7 @@ async function measureOverlaps(page) {
 //   overlaps  说明见 measureOverlaps
 async function measureLook(browser, look) {
   const texts = [];
+  const questions = [];
   const [sheet, figures, marks, signs] = [new Map(), new Map(), new Map(), new Map()];
   const overlaps = [];
   const keepLowest = (contrasts, texture, contrast) => contrasts.set(texture, Math.min(contrasts.get(texture) ?? Infinity, contrast));
@@ -369,6 +371,7 @@ async function measureLook(browser, look) {
           await reachMoment(page, moment);
           await page.keyboard.press('Equal');
           await stepper.step();
+          if (moment.question !== undefined) questions.push(await assertQuestion(page, moment.question, lang, `${screen.name}, ${moment.name}, ${lang}`));
           await measureTexts(page, screen.sceneKey, `${screen.name}, ${moment.name}, ${lang}`);
           if (index > 0 || lang !== checkedLocales[0]) continue;
           if (screen.sceneKey === 'play') await measureFigures(page);
@@ -412,6 +415,8 @@ async function measureLook(browser, look) {
   const allScreens = listScreens();
   const parts = Array.from({ length: PAGES_PER_LOCALE }, (unused, part) => allScreens.filter((screen, index) => index % PAGES_PER_LOCALE === part));
   await Promise.all([measureRound(checkedLocales[0]), ...checkedLocales.flatMap((lang) => parts.map((screens) => measureScreens(lang, screens)))]);
+  assert.ok(questions.length > 0, 'some screens show a question');
+  console.log(`ok   on ${questions.length} screens of a question or its answer the game showed the person, the words, the plates and the line of the speech that belong to it`);
   return { texts, sheet, figures, marks, signs, overlaps };
 }
 

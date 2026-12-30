@@ -42,7 +42,7 @@ import {
   widestDarkColumn,
   without,
 } from './light-measures.mjs';
-import { listScreens, openScreen } from './look-measures.mjs';
+import { assertQuestion, listScreens, openScreen } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
 import { assertBuildIsCurrent, builtFileUrl, CHECKED_KEYS, CHECKED_MODE, fillText, playToEnd, startRound } from './play.mjs';
 
@@ -126,6 +126,8 @@ const [wennaVisit] = visitsOfNight(firstLedger.week.stories, 1, TUNING);
 const WENNA = { person: wennaVisit.person, part: 'hand', way: null, visit: wennaVisit };
 const osricVisit = visitsOfNight(firstLedger.week.stories, 2, TUNING).find(({ story }) => story === 'meter');
 const OSRIC = { person: osricVisit.person, part: 'ear', way: null, visit: osricVisit };
+// assertQuestion 的第二个参数：这个人正在问 lineKey
+const questionOf = ({ person, visit }, lineKey) => ({ person, nameKey: storyById(visit.story).nameKey, lineKey, isAnswered: false });
 // 一个故事里要玩家回答的每一句话
 const questionLines = (storyId) => (({ ask, turn }) => [...Object.values(ask), ...Object.values(turn)])(storyById(storyId).lines);
 
@@ -954,6 +956,7 @@ const CHANGES = {
               missing.push(name);
               continue;
             }
+            await assertQuestion(page, questionOf(asker, asker.visit.lineKey), 'en', name);
             const near = await page.evaluate(() => window.readAlone([window.thingsOf().play.nearView]));
             const shape = maskOfColors(near, [BACKDROP]).map((value) => 1 - value);
             if (place === 1) pictures.push(near);
@@ -1003,6 +1006,7 @@ const CHANGES = {
           for (const place of [0, 1, 2]) {
             for (const lineKey of questionLines(asker.visit.story)) {
               await open(askingAt({ ...asker, visit: { ...asker.visit, lineKey } }, place, 8));
+              await assertQuestion(page, questionOf(asker, lineKey), lang, `${lineKey} at place ${place + 1}, ${lang}`);
               const { box, y, isNear } = await page.evaluate(() => {
                 const { speech, nearView } = window.game.scene.getScene('play');
                 return { box: window.boxOf(speech), y: speech.y, isNear: Boolean(nearView?.visible) };

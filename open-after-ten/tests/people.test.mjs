@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { GAME_LOOK_ID, LOOKS } from '../src/looks/index.js';
-import { FACE_BLOCK, LIGHTS, PEOPLE,PERSON_INKS, peopleIn, personColors, personRects, VIEWS } from '../src/people.js';
+import { EDGE_WIDTH, FACE_BLOCK, LIGHTS, PEOPLE, PERSON_INKS, peopleIn, personColors, personRects, VIEWS } from '../src/people.js';
 import { contrast, outlineOverlap } from './look-measures.mjs';
 
 // LOOK.md 的 C4 与 C7 里不需要浏览器的检查。坐标的原点是座位的 x 与柜台的上边缘，柜台在 y 476
@@ -230,7 +230,10 @@ test('a near view is 144 × 264 with a head of 184 to 200 and shoulders of 64 or
     assert.deepEqual({ x, y: y + COUNTER_Y, width, height }, { x: -136, y: 212, width: 144, height: 264 }, drawing.name);
     const head = boxOf(cells.filter((cell) => isInFace(cell) || cell.piece === 'head'));
     const shoulders = boxOf(cells.filter((cell) => cell.y >= head.y + head.height));
-    if (drawing.mood === 'waiting' && drawing.light === 'none') context.diagnostic(`${drawing.name}: head ${head.height}, shoulders ${shoulders.height} high and ${shoulders.width} wide`);
+    // 头的外形连同四周的描边，高是宽的多少倍
+    const shape = (head.height + 2 * EDGE_WIDTH) / (head.width + 2 * EDGE_WIDTH);
+    assert.ok(shape <= 1.55, `${drawing.name}: the head is ${shape.toFixed(2)} times as high as wide`);
+    if (drawing.mood === 'waiting' && drawing.light === 'none') context.diagnostic(`${drawing.name}: head ${head.height} high and ${head.width} wide, its outline ${shape.toFixed(2)} times as high as wide, shoulders ${shoulders.height} high and ${shoulders.width} wide`);
     assert.ok(head.y === y && head.height >= 184 && head.height <= 200, `${drawing.name}: head ${head.height}`);
     assert.ok(shoulders.height >= 64, `${drawing.name}: shoulders ${shoulders.height}`);
     // 礼物、门上的招牌、搜查的光停下的位置、说的话与别的座位的邻居，每个范围是 [左, 右, 上, 下]
