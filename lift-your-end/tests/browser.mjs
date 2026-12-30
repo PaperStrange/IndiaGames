@@ -826,6 +826,7 @@ async function checkClosedLane() {
   await waitForClock(stepper);
   await stepper.step(2);
   await assertShows(page, 'play', newPulls);
+  assert.deepEqual(await readImages(page, PULL_ARROWS), ['pull-arrow-two'], 'before anyone moves, the arrow already shows player two the way');
 
   const tasks = [
     { task: pullTaskOne, other: pullTaskTwo, lessons: [walkLesson(keysSteerPlayerOne), null], poses: ['tow', 'pull'] },
@@ -897,7 +898,7 @@ async function checkClosedLane() {
   passed('the first round starts behind a closed lane: the task, the lesson and the arrow name the player whose turn it is, two pulls open it, a silent pair is let through after 20 seconds, and the next round starts open');
 }
 
-// 第一次到卡车街，街名显示着：两条卡车道的地上画着过不去与过得去的玻璃，只有新内容的那一句可以碰到它
+// 第一次到卡车街，街名显示着：两条卡车道的地上画着过不去与过得去的玻璃，没有文字碰到它
 async function checkTruckPaint(page) {
   const paint = ['glass-too-wide', 'glass-fits', 'lane-edge-tight'];
   assert.deepEqual(await readImages(page, paint), ['glass-fits', 'glass-fits', 'glass-too-wide', 'glass-too-wide', ...Array(4).fill('lane-edge-tight')]);
@@ -908,7 +909,7 @@ async function checkTruckPaint(page) {
     const covers = (box) => glasses.some((glass) => box.left < glass.right && box.right > glass.left && box.top < glass.bottom && box.bottom > glass.top);
     return play.banner.filter((text) => covers(text.getBounds())).map(({ text }) => text);
   });
-  assert.deepEqual(covering.filter((words) => words !== ENGLISH.newTrucks), [], 'the banner leaves the paint free');
+  assert.deepEqual(covering, [], 'the banner leaves the paint free');
   passed('on Truck Street the lanes show the pane that is too wide and the pane that fits while the name of the street shows');
 }
 
@@ -1004,7 +1005,7 @@ async function checkHelp() {
 
   await startNextRound(page, stepper);
   await assertShows(page, 'play', ENGLISH.givenOne);
-  await assertShows(page, 'play', ENGLISH.lineTruckStreet);
+  await assertShows(page, 'play', ENGLISH.newTrucks);
   const third = await readRound(page);
   assert.deepEqual([third.panesGiven, third.round.panesNeeded], [1, 1], 'after two lost rounds the street asks for one pane fewer');
   await waitForClock(stepper);

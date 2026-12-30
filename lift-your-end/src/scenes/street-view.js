@@ -7,7 +7,7 @@ import { WaySigns } from './way-signs.js';
 // 把 rules.js 的一个 round 画出来：车、玻璃、两个人、手臂的力气、车道的箭头。play scene 与标题画面的试搬都使用它。
 // 车身的图形与规则里的车身一样大，人不会与车身重叠，所以人画在全部车的上面；玻璃在车与人之间，从不遮住头。
 // 裂纹在地上，车从它的上面开过
-export const STREET_DEPTHS = { building: 1, lesson: 2, arrow: 3, crack: 3.5, vehicle: 4, pullArrow: 9, pane: 10, figure: 20, arms: 30, mark: 40, notice: 45 };
+export const STREET_DEPTHS = { building: 1, lesson: 2, arrow: 3, crack: 3.5, vehicle: 4, pane: 10, figure: 20, pullArrow: 25, arms: 30, mark: 40, notice: 45 };
 
 const WALK_FRAME_DISTANCE = 26;
 const STILL_DISTANCE = 0.2;
@@ -20,8 +20,8 @@ const SMASH_POSES = { worker: 'smashWorker', low: 'smashLow', tall: 'smashTall',
 const PARTNER_SIGN_DISTANCE = { head: 185, edge: 22 };
 const PARTNER_SIGN_SCALE = 0.6;
 // edgeX 是车道边缘的条纹到车道中线的距离
-const TRUCK_PAINT = { edgeX: 58, edgeY: 392, wideY: 320, fitsY: 480 };
-const PULL_ARROW = { textures: ['pull-arrow-one', 'pull-arrow-two'], apart: 62, swing: 5, periodSeconds: 0.6 };
+const TRUCK_PAINT = { edgeX: 58, edgeY: 392, wideY: 302, fitsY: 480 };
+const PULL_ARROW = { textures: ['pull-arrow-one', 'pull-arrow-two'], apart: 48, swing: 5, periodSeconds: 0.6 };
 // 警告的中心到脚的距离，它放大的一刻的一半大小，以及它在头的旁边时离人的中线的距离
 const MARK_PLACE = { aboveFeet: 208, halfSize: 40, aside: 68 };
 
@@ -112,10 +112,12 @@ export class StreetView {
     }
   }
 
-  // 地上的箭头从被拉的人指向拉的人。两个人对拉的时候有两个箭头，各指向自己的一边
-  updatePullArrows({ workers }, seconds) {
+  // 地上的箭头从被拉的人指向拉的人。两个人对拉的时候有两个箭头，各指向自己的一边。
+  // 第一条车道关着、没有人拉的时候，轮到的人的箭头已经在那里，告诉他往哪边走
+  updatePullArrows({ workers, closedLane }, seconds) {
     const isTug = this.strains.every((strain) => strain === 'pull');
-    const isPulling = this.strains.map((strain) => isTug || strain === 'tow');
+    const isCalled = closedLane !== null && this.strains.every((strain) => strain === null);
+    const isPulling = this.strains.map((strain, player) => isTug || strain === 'tow' || (isCalled && closedLane.puller === player));
     this.pullSeconds = isPulling.includes(true) ? this.pullSeconds + seconds : 0;
     const swing = this.reducedMotion ? 0 : Math.sin((this.pullSeconds / PULL_ARROW.periodSeconds) * 2 * Math.PI) * PULL_ARROW.swing;
     const distance = swing + (isTug ? PULL_ARROW.apart : 0);

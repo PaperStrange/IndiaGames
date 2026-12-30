@@ -24,7 +24,7 @@ const NEW_LINE = { y: 266, widest: 780 };
 // 一列文字的下面、画面最下面一行的上面
 const BELOW_COLUMN_Y = 602;
 const SEAT_SIZE = 30;
-const PARTNER_CHOICE = { signOffset: -118, textOffset: 42, textWidth: 230 };
+const PARTNER_CHOICE = { signOffset: -106, textOffset: 42, textWidth: 230 };
 
 // 标题画面。中间的两个人立刻跟着各自的键走动、举起；两个人都按下自己的举起键（或者点按自己那一侧）之后一局开始。
 export class TitleScene extends Phaser.Scene {
@@ -51,7 +51,7 @@ export class TitleScene extends Phaser.Scene {
     const { targetPanes, roundSeconds } = tuningForRound(ROUND_ORDER[0], []);
     const taglineWords = t('tagline', { panes: targetPanes, seconds: roundSeconds });
     fitWidth(addText(this, width / 2, 128, taglineWords, 32, 'chosen').setOrigin(0.5).setAlign('center'), 32, TAGLINE_WIDTH);
-    this.newText = fitWidth(addText(this, width / 2, NEW_LINE.y, t('newInVersion'), SIZES.smallestText, 'quiet').setOrigin(0.5), SIZES.smallestText, NEW_LINE.widest);
+    this.newText = fitWidth(addText(this, width / 2, NEW_LINE.y, t(isComputer ? 'newWithComputer' : 'newInVersion'), SIZES.smallestText, 'quiet').setOrigin(0.5), SIZES.smallestText, NEW_LINE.widest);
     const startText = addText(this, width / 2, 211, t(isComputer ? 'startWithComputer' : 'startDuo'), SIZES.smallestText).setOrigin(0.5);
     // 这行文字用闪烁来提示玩家可以开始；玩家要求减少动态效果时，它保持静止
     if (!prefersReducedMotion()) this.tweens.add({ targets: startText, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });

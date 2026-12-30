@@ -16,7 +16,7 @@
 
 **Text keys.** `namePlainStreet`, `linePlainStreet` and so on for the three rounds, `goal` with `panesTwo..panesFour`, `versionOnePaneMore`, `versionHeavierGlass`, `versionQuickShoes` (keys 7, 8, 9 on the title and the result screen), `smashWorker..smashSlide`, `armsTired` (at the event `tiring`), `smashArms` (at the event `tired`, and for a low or sliding pane because the arms gave out, see `src/smash-words.js`), `deliveredCount`, `nextPaneBack`, `givenOne..givenThree` (the panes left after the street gives one), `goalOne`, `seatTake`, `lessonTurnBack`, `lessonGap`, `sittingCount`; `toTitle` (T on the result screen), `newSitting` (N on the title), `partnerKey` and `partnerPerson` (C on the title), `partnerComputer`, `startWithComputer`.
 
-`tagline`, `newInVersion`, `controlsSession` and `saveLog` (session build), `newTrucks`, `newPulls`, `pullTaskOne`, `pullTaskTwo`, `pulledWords`, `carsComing`.
+`tagline`, `newInVersion` (two people), `newWithComputer` (beside the computer partner), `controlsSession` and `saveLog` (session build), `newTrucks`, `newPulls`, `pullTaskOne`, `pullTaskTwo`, `pulledWords`, `carsComing`.
 
 **The first round of two people.** It starts with `closedLane` set; `scriptRound` and `scriptHappenings` begin with the two pulls. `startsClosedIn(sitting, partner)` in `src/sitting.js` decides it, and every other round starts open.
 

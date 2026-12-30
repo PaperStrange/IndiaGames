@@ -1,23 +1,21 @@
 // 第一次被搭档拖动：两种做法的表格。node lift-your-end/model/first-pulls.mjs [坐下来的次数]
 // before 是 0.1.0，closedLane 是第一局开头关着的车道，pullArrow 是玻璃上的箭头，both 是两种一起。
 // 每一次坐下来是连续的五局，次序与让出的玻璃来自 src/sitting.js，已经被拖动过的次数带到下一局。
-// src/rules.js 有了 closedLane 之后，这里直接使用它；在那之前由 stepClosed 做同样的事。
+// 关着的车道是 src/rules.js 的 closedLane。
 import { availableParallelism } from 'node:os';
 import { isMainThread, parentPort, Worker } from 'node:worker_threads';
 import { createWorkerBot, PEOPLE, STEP_SECONDS } from '../src/bots.js';
 import { bestPlanFor } from '../src/partner.js';
 import { createRoundState, nextRandom, NO_INPUT, paneCrossesVehicle, step } from '../src/rules.js';
 import { afterRound, createSitting, panesGivenIn, roundNameAt } from '../src/sitting.js';
-import { mergeValues, ROUNDS, TUNING } from '../src/tuning.js';
+import { ROUNDS, TUNING } from '../src/tuning.js';
 import { AFTER } from './truck-values.mjs';
 
 const SEED = 20261230;
 const ROUNDS_A_SITTING = 5;
 const PAIRS = ['strangers', 'clumsyStrangers'];
 
-// 与 src/tuning.js 的 TUNING.closedLane 相同
-const CLOSED_LANE = TUNING.closedLane ?? { fieldRight: 575, pullDistance: 60, longestSeconds: 20 };
-const isBuilt = TUNING.closedLane !== undefined;
+const CLOSED_LANE = TUNING.closedLane;
 
 // 被拖动而吃惊的人，全部是假设的数值。
 //   surpriseSeconds   第一次被拖动之后，这么久不按自己的打算走
@@ -115,7 +113,7 @@ function createSurprisedPerson({ player, memory, seed, scale, kept, hasArrow }) 
 }
 
 // 玩家 2 先拖，然后是玩家 1。两个人都拖过之后返回 -1
-const pullerOf = (pulledDistances) => [1, 0].find((player) => pulledDistances[player] < CLOSED_LANE.pullDistance) ?? -1;
+const pullerOf = (pulledDistances) => [1, 0].find((player) => pulledDistances[player] < CLOSED_LANE.pullDistances[player]) ?? -1;
 
 // 关着车道的时候每个人的打算：轮到自己之后读完那一句话，朝离开搭档的方向走，那一边没有地方的时候换一边
 function createPuller(player, draw) {
@@ -132,33 +130,8 @@ function createPuller(player, draw) {
   };
 }
 
-// 车道关着的一步：第一条车道没有车，时钟停着，场地到第一座岛为止，玻璃不会滑落。
-// 轮到的人沿着玻璃走、搭档没有朝同一个方向走的时候，玻璃移动的距离记在他的名下
+// 车道关着的一步，规则是 src/rules.js 的 closedLane
 function stepClosed(state, inputs) {
-  const { round, closedSeconds, pulledDistances } = state;
-  const closedTuning = mergeValues(round.tuning, { field: { right: CLOSED_LANE.fieldRight }, lift: { slideSeconds: Infinity, creakSeconds: Infinity } });
-  const lanes = round.lanes.map((lane, index) => (index === 0 ? { ...lane, nextVehicleSeconds: Infinity } : lane));
-  const result = step({ ...round, tuning: closedTuning, lanes }, inputs, STEP_SECONDS).round;
-  const pulled = pulledDistances.map((distance, player) => {
-    if (pullerOf(pulledDistances) !== player) return distance;
-    const { pane, own } = speedsAlong(result, inputs, player);
-    const partner = speedsAlong(result, inputs, 1 - player).own;
-    const pulls = own * pane > 0 && partner * pane <= 0;
-    return distance + (pulls ? Math.abs(pane) * round.tuning.worker.walkSpeed * STEP_SECONDS : 0);
-  });
-  const seconds = closedSeconds + STEP_SECONDS;
-  const isOpen = pullerOf(pulled) === -1 || seconds >= CLOSED_LANE.longestSeconds;
-  const lanesAfter = result.lanes.map((lane, index) => (index === 0 ? { ...lane, nextVehicleSeconds: round.lanes[0].nextVehicleSeconds } : lane));
-  return {
-    round: { ...result, tuning: round.tuning, lanes: lanesAfter, secondsLeft: round.secondsLeft, elapsedSeconds: round.elapsedSeconds },
-    closedSeconds: seconds,
-    pulledDistances: pulled,
-    isOpen,
-  };
-}
-
-// src/rules.js 自己带有 closedLane 时使用它，数值从 round.closedLane 读出
-function stepBuilt(state, inputs) {
   const { round } = step(state.round, inputs, STEP_SECONDS);
   const { pulledDistances } = round.closedLane ?? { pulledDistances: state.pulledDistances };
   return { round, closedSeconds: state.closedSeconds + STEP_SECONDS, pulledDistances, isOpen: round.closedLane === null };
@@ -173,7 +146,7 @@ function playRound({ roundName, people, seed, panesGiven, way, scale, kept, memo
   const draw = createDice(seed * 17 + 3);
   const pullers = [0, 1].map((player) => createPuller(player, draw));
   let closed = closes
-    ? { round: isBuilt ? createRoundState(roundName, seed, [], panesGiven, true) : createRoundState(roundName, seed, [], panesGiven), closedSeconds: 0, pulledDistances: [0, 0], isOpen: false }
+    ? { round: createRoundState(roundName, seed, [], panesGiven, true), closedSeconds: 0, pulledDistances: [0, 0], isOpen: false }
     : null;
   let round = closed?.round ?? createRoundState(roundName, seed, [], panesGiven);
   let past = [round];
@@ -186,7 +159,7 @@ function playRound({ roundName, people, seed, panesGiven, way, scale, kept, memo
     const wanted = isClosed ? pullers.map((decide) => decide(closed)) : bots.map((decide) => decide(seen, round));
     inputs = reactions.map((react, player) => react(round, wanted[player], inputs, person, notePull));
     if (isClosed) {
-      closed = isBuilt ? stepBuilt(closed, inputs) : stepClosed(closed, inputs);
+      closed = stepClosed(closed, inputs);
       round = closed.round;
       if (closed.isOpen) {
         report.closedSeconds = closed.closedSeconds;

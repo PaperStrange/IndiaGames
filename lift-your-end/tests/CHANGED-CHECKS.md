@@ -40,7 +40,9 @@ Each line: what the starter checked → what this game checks.
 - The first delivery: its count on the street, "Next pane: back the other way!" for 2.6 seconds in the place of the goal, and the goal again afterwards or when the round ends within that time. The way arrow is read every 10 steps and touches no lane, word, sign or building.
 - Every script of the first round of two people begins with the two pulls that open the closed lane. The time allowed for a round holds the longest banner and the 20 seconds of the closed lane.
 - Added, section `closed`: with real keys the task, the walking lesson and the pull arrow name the player whose turn it is, two pulls open the lane, the fence and the barriers leave, two arrows show when both pull apart, a pair without keys is let through after 20 seconds, and the next round starts open.
-- Added in the same section: while the name of Truck Street shows, both truck lanes carry their paint, and only the line `newTrucks` may cover it.
+- Added in the same section: while the name of Truck Street shows, both truck lanes carry their paint, and no line of text covers it.
+- The line of the third round of a sitting, `lineTruckStreet` → `newTrucks`, which stands in its place in that round.
+- Added in the same section: before anyone moves at the closed lane, `pull-arrow-two` already shows.
 - The standing pair of the section `help` → it waits at the closed lane with the framed lesson and without the way arrow, then opens the lane, and the 4 and 5 seconds count from the opening.
 - `node tests/browser.mjs <name>` runs one section.
 

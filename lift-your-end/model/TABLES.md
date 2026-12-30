@@ -222,7 +222,7 @@ The first block uses these values, the next two half and double the 0.8 s, the f
 
 **What the columns count.** An opening pull is the first pull that each person feels. A vehicle can break the glass when it is over or under the glass, or reaches the pair within 2 s in a lane that the pair touches. With a closed lane this share is 0% by the design of the rule. The 15 seconds are those of the clock.
 
-Command: `node lift-your-end/model/first-pulls.mjs 600`, seed 20261230, 600 sittings of 5 rounds a row. The script holds the closed lane itself until `src/tuning.js` has `closedLane`; from then on it plays the rule of `src/rules.js`, and the figures have to come out alike within 6 points.
+Command: `node lift-your-end/model/first-pulls.mjs 600`, seed 20261230, 600 sittings of 5 rounds a row. The script plays the closed lane of `src/rules.js` with `TUNING.closedLane`.
 
 | Surprise | Pair | Way | First round won | Opening pulls while a vehicle could break the glass | Smashes in the first 15 s | Won of the opening five | Round 1 to round 5 | Closed lane: half open by, nine tenths by (s) |
 |---|---|---|---|---|---|---|---|---|

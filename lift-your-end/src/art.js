@@ -414,10 +414,14 @@ function createRoadTextures(graphics) {
 
   const paneLength = TUNING.pane.length;
   const { laneWidth } = TUNING.street;
-  const wide = { height: 44, bar: 18, edge: 4 };
+  // 两块玻璃画得一样，只有方向与记号不同
+  const paintedPane = { bar: 26, line: 4, fillAlpha: 0.35 };
+  const wide = { height: 44 };
   const middleY = wide.height / 2;
-  graphics.fillStyle(PALETTE.edge).fillRect(0, middleY - wide.bar / 2 - wide.edge, paneLength, wide.bar + wide.edge * 2);
-  graphics.fillStyle(PALETTE.control).fillRect(wide.edge, middleY - wide.bar / 2, paneLength - wide.edge * 2, wide.bar);
+  graphics.fillStyle(PALETTE.control, paintedPane.fillAlpha).fillRect(0, middleY - paintedPane.bar / 2, paneLength, paintedPane.bar);
+  graphics
+    .lineStyle(paintedPane.line, PALETTE.control)
+    .strokeRect(paintedPane.line / 2, middleY - paintedPane.bar / 2 + paintedPane.line / 2, paneLength - paintedPane.line, paintedPane.bar - paintedPane.line);
   // 叉在玻璃伸到车道外面的那一段的中间
   const sidePart = (paneLength - laneWidth) / 2;
   for (const x of [sidePart / 2, paneLength - sidePart / 2]) {
@@ -428,10 +432,12 @@ function createRoadTextures(graphics) {
   graphics.generateTexture('glass-too-wide', paneLength, wide.height);
   graphics.clear();
 
-  const fits = { width: 86, bar: 26, line: 4, tickX: 60 };
-  const barLeft = (fits.width - fits.bar) / 2;
-  graphics.fillStyle(PALETTE.control, 0.35).fillRect(barLeft, 0, fits.bar, paneLength);
-  graphics.lineStyle(fits.line, PALETTE.control).strokeRect(barLeft + fits.line / 2, fits.line / 2, fits.bar - fits.line, paneLength - fits.line);
+  const fits = { width: 86, tickX: 60 };
+  const barLeft = (fits.width - paintedPane.bar) / 2;
+  graphics.fillStyle(PALETTE.control, paintedPane.fillAlpha).fillRect(barLeft, 0, paintedPane.bar, paneLength);
+  graphics
+    .lineStyle(paintedPane.line, PALETTE.control)
+    .strokeRect(barLeft + paintedPane.line / 2, paintedPane.line / 2, paintedPane.bar - paintedPane.line, paneLength - paintedPane.line);
   const tickTop = paneLength / 2 - 12;
   graphics.lineStyle(7, PALETTE.control).lineBetween(fits.tickX + 2, tickTop + 12, fits.tickX + 11, tickTop + 22).lineBetween(fits.tickX + 8, tickTop + 22, fits.tickX + 22, tickTop + 2);
   graphics.generateTexture('glass-fits', fits.width, paneLength);
