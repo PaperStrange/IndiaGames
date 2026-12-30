@@ -133,6 +133,117 @@ Points that are open:
 - A leader who knows cars that are not yet on the screen can win with a partner who only copies the walking keys [C]. No person has that knowledge.
 - Some keyboards lose a key when several are held. Both walk at a slant and lift: W, D, Space, Up, Right and Enter at once. The table laptop decides.
 
+## Build list for 0.2.0
+
+The version number in `package.json` becomes `0.2.0`. Places are the centre of an object in pixels of the world of 1280 × 720 unless a line says otherwise. Colours are roles of `PALETTE` in `src/art.js`; no new colour enters the look. Everything that this list leaves out stays as it is in 0.1.0: the keys, the three streets and their order, `HELP`, `HINTS` and `SECOND_VERSION`.
+
+### 1. Tuning values (`src/tuning.js`)
+
+| Value | 0.1.0 | 0.2.0 |
+|---|---|---|
+| `TUNING.closedLane` | does not exist | `{ fieldRight: 575, pullDistance: 60, longestSeconds: 20 }` |
+| `ROUNDS.truckStreet.vehicles` | does not exist (trucks drive 260) | `{ truck: { speed: 450 } }` |
+| `ROUNDS.truckStreet.traffic.truck.gapSeconds` | `[2.4, 2.8]` | `[1.9, 2.1]`, `longGapShare` stays 0 |
+
+`TUNING.vehicles.truck.speed` stays 260. The whole entry of Truck Street stands as `AFTER` in `model/truck-values.mjs`.
+
+### 2. The closed lane: the first pulls (`src/rules.js`)
+
+**When.** The first round of a sitting (`sitting.roundNumber === 0`) with a person as player 2. A round with the computer partner starts as in 0.1.0, because that partner never pulls first. `createRoundState(roundName, seed, secondVersion, panesGiven, startsClosed = false)` takes the new fifth parameter.
+
+**New state field.** `round.closedLane` is `null`, or `{ puller, pulledDistances: [0, 0], secondsLeft }`. It begins with `puller: 1` (player 2, who stands at the front and has room to walk) and `secondsLeft: longestSeconds`. `phase` stays `'carry'`.
+
+**While it is there, each step:**
+
+- `round.secondsLeft` stands still. `round.elapsedSeconds` goes on, so replays and logs keep one count of steps.
+- The first lane has no vehicle, and its `nextVehicleSeconds` stands still. The other two lanes drive as always.
+- The right edge of the field is `fieldRight`. The front worker reaches x = 553, on the first island, and no vehicle of the second lane can touch anybody there (its nearest edge is x = 596).
+- The glass cannot slide off (as in `PRACTICE_CHANGES`) and gives no `creak`. Lifting works, and arms tire.
+- The distance that the glass moves along itself counts for `puller` when the puller walks that way along the glass and the partner asks for no movement that way. Each direction counts.
+- At `pullDistance` the event `{ type: 'pulled', player: <the one who was pulled> }` comes, and `puller` becomes 0. After the pull of player 1 the lane opens.
+- It also opens when `closedLane.secondsLeft` reaches 0.
+
+**Opening.** Event `{ type: 'laneOpens' }`, `closedLane` becomes `null`, everything stays where it is, and from this step the clock runs. The first car of the first lane reaches y = 470 exactly 4.0 seconds later, the same as at the start of every other round.
+
+**Events (`src/events.js`).** `pulled`: sound `ready`, effect `words` (role `gain`, 900 ms), text key `pulledWords`, 208 above the feet of the pulled worker. `laneOpens`: sound `start`, effect `words` (role `chosen`, 1500 ms), text key `carsComing`, at x = 640, y = 250.
+
+**On the screen while the lane is closed:**
+
+| What | Texture or text | Size | Place | Depth |
+|---|---|---|---|---|
+| Two barriers across the first lane: a board with slanting stripes, `danger` and `control` in turn, edge `edge` 4, on two feet | `lane-barrier` | 146 × 46 | (380, 120) and (380, 676) | 3 |
+| A fence along the right kerb of the first island: 14 wide blocks of 28 high, `danger` and `control` in turn, edge `edge` 3 | `lane-fence` | 14 × 656 | (575, 392) | 1.5 |
+| The task, on its plate, role `chosen` | keys `pullTaskTwo`, then `pullTaskOne` | 40, widest 480 | (810, 250) | 90 |
+| The mark of the player whose turn it is (`addPlayerMark`) | existing | 56 high | (810, 192) | 90 |
+| What is new, role `other` | key `newPulls` | 28, widest 480 | (810, 308) | 90 |
+
+The arrow of the first lane and the way arrow are hidden while the lane is closed. When it opens, task, mark, line and fence vanish at once, and the two barriers slide 180 pixels out of the picture, up and down, in 300 ms. With reduced motion the barriers vanish at once as well. The slanting stripes and the board across the road say "closed" without colour.
+
+### 3. Who pulls whom (`src/scenes/street-view.js`)
+
+An arrow on the ground under the glass points from the pulled worker to the pulling one, in every round, as long as `strainPoses` gives a `tow` or two times `pull`.
+
+| Texture | Size | Drawing |
+|---|---|---|
+| `pull-arrow-one` | 96 × 44, points right | Player 1 pulls: filled `control`, edge `edge` 6 |
+| `pull-arrow-two` | 96 × 44, points right | Player 2 pulls: filled `edge`, edge `control` 6 |
+
+- *One pulls:* one arrow in the middle of the line between the two pairs of feet, turned by the angle of that line towards the puller.
+- *Both pull apart:* both arrows, each 62 from the middle on its own side, pointing outwards.
+- Depth 9: above the vehicles, under the glass (10) and the figures (20).
+- It swings 5 along its own direction with a period of 0.6 seconds. With reduced motion it stands still.
+- White with a black edge is the figure of player 1, black with a white edge is the figure of player 2. The direction of the arrow alone already names the puller, so no colour is needed.
+
+### 4. Truck Street looks too tight for a level pane
+
+Painted on both truck lanes (x = 380 and x = 900), there from the first picture of the round to the last, the same with reduced motion, at depth 1 under all vehicles:
+
+| Texture | Size | Place | Drawing |
+|---|---|---|---|
+| `lane-edge-tight` | 14 × 656 | (322, 392) and (438, 392); (842, 392) and (958, 392) | Slanting stripes of 20, `danger` and `control` in turn. They leave 102 between them, and a truck is 100 wide: the lane is as wide as its truck. The right one is flipped. |
+| `glass-too-wide` | 260 × 44 | (380, 320) and (900, 320) | A level pane in its actual length: a bar 260 × 18 in the middle of the height, filled `control`, edge `edge` 4. The lane is 130 wide, so 65 stick out on each side. On each of these two parts lies a cross of 40 × 40, two lines 10 wide in `danger` on an edge of `control` 16 wide. |
+| `glass-fits` | 60 × 260 | (380, 480) and (900, 480) | A pane along the lane in its actual length: a frame 26 × 260 in the middle, line `control` 4, filled `control` at 0.35. To its right a tick, two lines 7 wide in `control`, 24 × 24, at half height. |
+
+- `glass-fits` stands at the height at which a pane starts (y = 470), so a turned pane covers it.
+- *Free of the other things:* lane signs of the trucks at (495, 124), (495, 660), (785, 124), (785, 660); lane signs of the cars at (640, 180) and (640, 604); arrows at y = 96. The bars reach from x = 250 to 510 and from 770 to 1030 at y = 298 to 342; the shop with its frame ends at y = 212, the van at y = 232, the lessons start below y = 480 and end at x = 305 and 975. The way arrow (depth 2) can pass over the end of a bar and stays readable, because it lies above the paint.
+- *Without colour:* a bar that is wider than the road with a cross at each end, and a bar inside the road with a tick.
+
+**The name of the round.** On Truck Street alone the banner stands above the paint: name at y = 130, line at y = 212, the line of a given pane at y = 272. The other two streets keep 250, 340 and 410.
+
+### 5. What the screen says
+
+| Key | English | Where and when |
+|---|---|---|
+| `tagline` | One team: 3 whole panes across in 60 s wins | Title, every build, (640, 112), size 32, widest 780 |
+| `newInVersion` | New: pull first. Trucks: turn the glass! | Title, every build, (640, 164), size 28, role `chosen`, widest 780 |
+| `newPulls` | New: first pulls, no car can hit you | Closed lane, see 2 |
+| `pullTaskTwo` | Player 2: walk, pull your partner! | Closed lane, turn of player 2 |
+| `pullTaskOne` | Now player 1: pull back! | Closed lane, turn of player 1 |
+| `pulledWords` | Pulled! | Event `pulled` |
+| `carsComing` | Here come the cars! | Event `laneOpens` |
+| `newTrucks` | New: fast trucks, too tight to wait | First Truck Street of a sitting (`roundNumber === 2`), with the banner, role `chosen`, size 28, at (640, 272); when a pane is given, at (640, 324) |
+| `lineTruckStreet` | Trucks: turn the glass. Cars: lift it. | unchanged |
+| `controlsSession` | Pause: P   Mute: M   0: save the log | Title of the session build in the place of `controlsShared`, (640, 696), origin (0.5, 1), size 28 |
+| `saveLog` | 0: save the log | Result screen of the session build, (1256, 696), origin (1, 1), size 28, role `other`, from the first moment of the screen |
+
+**The title.** To make room, the name of the game stands at (640, 44) with size 64. The start line stays at y = 216 and the line of the second version at y = 270. The condition `!__SESSION_BUILD__` around the tagline goes away.
+
+`{{…}}` holds no value in the new keys. The numbers 3 and 60 of `tagline` come from round 1; the writer may use the placeholders `panes` and `seconds`, filled from `tuningForRound('plainStreet', [])`.
+
+### 6. What the tests assert
+
+1. *Closed lane, rule:* a round with `startsClosed` keeps `secondsLeft` at 60 and has no vehicle in lane 1 for as long as nobody presses; at 20.0 seconds it opens by itself.
+2. Player 2 walks right alone: after 60 pixels one event `pulled` with `player: 0`, `puller` is 0. Player 1 then walks left alone: `pulled` with `player: 1` and `laneOpens` in the same step, `closedLane` is `null`.
+3. Both walk the same way: `pulledDistances` stays `[0, 0]`. Both walk apart: the same.
+4. Nobody passes x = 553 while the lane is closed; 1,000 rounds with random keys give no `smash` before `laneOpens`.
+5. The first car of lane 1 reaches y = 470 at 4.0 seconds after `laneOpens`, within one step.
+6. `createRoundState` without the fifth value gives `closedLane: null` and, with the same seed and keys, the same round as 0.1.0 on Plain Street and in Rush Hour.
+7. Only round 0 with a second person starts closed; round 1, a round after `N` was not pressed, and the seat against the computer do not. After `N` the next round is closed again.
+8. *Truck Street:* `choose` wins at least 0.35 more than `underWatch` for strangers in the sample of `bots.test.mjs`; `tuningForRound('truckStreet', []).vehicles.truck.speed` is 450 and that of the other two streets 260.
+9. *Pull arrow:* visible in the pose `tow` with the texture of the puller, two arrows when both have `pull`, hidden when both walk the same way.
+10. *Screens:* the paint of Truck Street is there while the banner shows, and no text of the banner covers it, except where `newTrucks` stands beside a given pane; every new text fits in three languages; tagline and `newInVersion` show in the session build and in the plain build; the names of the key 0 show in the session build alone.
+11. The checks that play the first round by keys build their script with `startsClosed` as well, or begin at `roundNumber` 1.
+
 ## Scope
 
 - **Must:** the rule of round 1, the steering of the model, title, one round, result for both, restart, the lift's sound with its three strengths, the four signs of a smash, round 3 with the turn, its line and its goal of two panes, three languages, keys for two.
