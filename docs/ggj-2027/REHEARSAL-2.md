@@ -138,7 +138,7 @@ The SHA-256 of file 5 is `8014b4aa80c93f52d67122badd8ec8cba8925aa4ffec6b1fa43b46
 
 **The six keys of file 5.** Both players walk at a slant and lift, so W, D, Space, Up, Right and Enter are held together, and some keyboards lose a key then. The owner tries it at hour 7 on the laptop of the evening, as the first message of that hour describes it. When a key is lost, a USB keyboard stands on the table for player 2, and the check is repeated in a freshly opened file 5. When a key is still lost, or no USB keyboard is there, file 4 is the second game.
 
-**Truck Street, the third round of file 5.** Lost rounds are possible there with people. In an agent model a pair that turns the glass once and crosses behind each vehicle wins every round with a reaction of 0.3 seconds, 93% with 0.4 seconds and 33% with 0.5 seconds. A lost round is written down as it was played and is no failure of the file.
+**Truck Street, the third round of file 5.** Lost rounds are possible there with people. In an agent model of 150 rounds a pair that turns the glass once and crosses behind each vehicle wins every round with a reaction of 0.3 seconds. With starts up to 0.2 seconds apart it wins 93% with a reaction of 0.4 seconds and 33% with 0.5 seconds. A lost round is written down as it was played and is no failure of the file.
 
 The last command opens every file in the folder from its file address. It stops at a file that shows no title within ten seconds, reports an error or asks a server for anything. Only the five files of the day lie in that folder.
 
