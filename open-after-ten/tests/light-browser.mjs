@@ -10,7 +10,7 @@ import { chromium } from 'playwright';
 import { LOCALES, resources } from '../src/locales.js';
 import { houseLights, mixInks } from '../src/looks/house-lights.js';
 import { PARTS, WAYS } from '../src/neighbours.js';
-import { PEOPLE, personRects } from '../src/people.js';
+import { FACE_BLOCK, PEOPLE, personRects } from '../src/people.js';
 import { createNeighbour, createRoundState, SHELF } from '../src/rules.js';
 import { storyById, visitsOfNight } from '../src/stories.js';
 import { TUNING } from '../src/tuning.js';
@@ -55,6 +55,7 @@ const { inks, steps } = houseLights;
 const LIT_WALL = [steps.coralWall1, steps.coralWall2, steps.mintWall1, steps.mintWall2, steps.creamWall];
 const LIT_WOOD = [steps.wood1, steps.wood2];
 const LIT_BODY = [steps.personCoral1, steps.personCoral2, steps.personCoral3, steps.personMint1, steps.personMint2, steps.personMint3];
+for (const colors of [LIT_WALL, LIT_WOOD, LIT_BODY]) assert.ok(!colors.includes(undefined), 'every lit step has a color in house-lights.js');
 const STRONG = [inks.coral, inks.mint];
 
 // ---- LOOK.md 里的位置，单位是 world 像素 ----
@@ -276,10 +277,18 @@ const percent = (share) => `${(share * 100).toFixed(1)}%`;
 const maskOfBox = (picture, box) => maskOfBoxes(picture, [box]);
 const within = (picture, colors, box) => both(maskOfColors(picture, colors), maskOfBox(picture, box));
 
-// 一个人照在墙上的光，place 是刀的位置。两个人的光之间总有一列是暗的，那一列离刀前面的人更远
-function patchOf(ground, seat, place) {
-  const reach = seat === place ? PATCH.reachX + BLOCK / 2 : seatX[1] - seatX[0] - PATCH.reachX - BLOCK / 2;
-  return within(ground, LIT_WALL, { ...WALL, x: seatX[seat] + PATCH.centreX - reach, width: 2 * reach });
+// 一个人照在墙上的光：从他的光的中心向左右两边，一直到最近的一列暗的墙。两个人的光之间总有这样的一列
+function patchOf(ground, seat) {
+  const lit = within(ground, LIT_WALL, WALL);
+  const isLitColumn = (x) => {
+    for (let y = WALL.y; y < WALL.y + WALL.height; y += 1) if (lit[y * width + x]) return true;
+    return false;
+  };
+  const centre = seatX[seat] + PATCH.centreX;
+  let [left, right] = [centre, centre];
+  while (left > 0 && isLitColumn(left - 1)) left -= 1;
+  while (right < width && isLitColumn(right)) right += 1;
+  return both(lit, maskOfBox(ground, { ...WALL, x: left, width: right - left }));
 }
 
 // 墙有多少照着光。behind 把人后面的墙也算在内，LOOK.md 的界限与它比较；
@@ -371,7 +380,9 @@ function measureNearView(shape, picture) {
     const area = areaOf(shape.subarray(y * picture.width, (y + 1) * picture.width));
     if (area <= neck.area) neck = { bottom: y + 1, area };
   }
-  return { head: neck.bottom - bounds.y, shoulders: bounds.y + bounds.height - neck.bottom };
+  // 头与肩膀的上面各有一圈描边，它不算在高度里
+  const shoulderTop = neck.bottom + EDGE;
+  return { head: shoulderTop - (bounds.y + EDGE), shoulders: bounds.y + bounds.height - shoulderTop };
 }
 
 // 街道上的窗户：墙的上面，大小像一扇窗的一块 grey、coral 或 mint
@@ -405,7 +416,7 @@ const CHANGES = {
         const areas = {};
         for (const blocks of [4, 8]) {
           await open(nightScreen([null, { ...ONE_WILD, way, blocks }, null], { place: 1 }));
-          areas[blocks] = patchOf(await readGround(page), 1, 1);
+          areas[blocks] = patchOf(await readGround(page), 1);
         }
         const share = areaOf(areas[4]) / areaOf(areas[8]);
         check(`the patch of one ${way} person at 4 blocks, as a share of its area at 8`, share >= 0.5 && share <= 0.75, percent(share), '50% to 75%');
@@ -484,7 +495,7 @@ const CHANGES = {
         for (const place of [0, 1, 2]) {
           await open(nightScreen(threePeople(blocks, ['sealed', 'sealed', 'sealed']), { place }));
           const ground = await readGround(page);
-          const areas = [0, 1, 2].map((seat) => areaOf(patchOf(ground, seat, place)));
+          const areas = [0, 1, 2].map((seat) => areaOf(patchOf(ground, seat)));
           for (const seat of [0, 1, 2]) if (seat !== place) ratios.push(areas[place] / areas[seat]);
         }
       }
@@ -533,8 +544,8 @@ const CHANGES = {
     await usePage({ reducedMotion: 'no-preference' }, async ({ page, open, stepper }) => {
       await open(nightScreen(threePeople(8, ['sealed', 'sealed', 'sealed']), { place: 1 }));
       await stepper.step(30);
-      const lightsOf = (ground) => [0, 1, 2].map((seat) => patchOf(ground, seat, 1));
-      const lightsBefore = lightsOf(await readGround(page));
+      const groundBefore = await readGround(page);
+      const lightsBefore = [0, 1, 2].map((seat) => patchOf(groundBefore, seat));
       const isSweeping = await page.evaluate(() => {
         const play = window.game.scene.getScene('play');
         play.show({ id: 'checkPasses', place: 1, taken: 0 });
@@ -555,8 +566,10 @@ const CHANGES = {
         // 光柱自己盖住墙的一部分，那里与它的斜边上的过渡色不比较
         const beam = maskOfColors(ground, [inks.cream]);
         const free = without(without(maskOfBox(ground, WALL), beam), ringAround(beam, ground));
-        lightsOf(ground).forEach((light, seat) => {
-          const [area, areaBefore] = [light, lightsBefore[seat]].map((mask) => areaOf(both(mask, free)));
+        const lit = maskOfColors(ground, LIT_WALL);
+        lightsBefore.forEach((lightBefore, seat) => {
+          const place = both(lightBefore, free);
+          const [area, areaBefore] = [areaOf(both(lit, place)), areaOf(place)];
           if (area !== (x <= returnX[seat] ? areaBefore : 0)) problems.push(`place ${seat + 1} has ${area} of ${areaBefore} px with the beam at x ${x}`);
         });
       }
@@ -635,6 +648,7 @@ const CHANGES = {
       const alone = (person, details = {}) => nightScreen([null, { person, part: 'hand', way: 'wild', ...details }, null], { place: 1 });
 
       const bodies = {};
+      const outlines = {};
       const measures = [];
       for (const person of PEOPLE) {
         const states = {};
@@ -649,6 +663,8 @@ const CHANGES = {
         await open({ ...screen, stage: { round: { ...stage.round, seats: [null, null, null] }, happenings: [...stage.happenings, sale] } });
         states.served = await readPart('body');
         bodies[person] = shapeOf(states.waiting);
+        // 描边不算在外形里，listOverlaps 把外形里面的 navy 填满
+        outlines[person] = without(bodies[person], maskOfColors(states.waiting, [inks.navy]));
         measures.push({ person, ...measureFace(person, states), ...measureBody(states) });
       }
       const every = (rule, isWithin, describe, limit) =>
@@ -675,8 +691,7 @@ const CHANGES = {
       const farewellLight = areaOf(maskOfColors(farewell, LIT_BODY));
       check('the farewell figure takes the light', farewellLight > 0, `${farewellLight} px`, 'above 0 px');
 
-      // 外形是方块组成的头与牌子，四周的 navy 描边不属于它
-      const [overlap] = listOverlaps(Object.fromEntries(Object.entries(bodies).map(([person, shape]) => [person, blocksOf(insetOf(shape, knife, EDGE), knife, SIGN_ROWS, BLOCK)])));
+      const [overlap] = listOverlaps(Object.fromEntries(Object.entries(outlines).map(([person, shape]) => [person, blocksOf(shape, knife, SIGN_ROWS, FACE_BLOCK)])));
       check('head and sign of the most alike of 28 pairs', overlap.overlap <= 0.65, `${overlap.names.join(' and ')} ${overlap.overlap.toFixed(2)}`, 'an overlap of 0.65 or less');
 
       // 每个人的图形在每个位置都相同，所以别的位置上的东西是中间的那一个左右移动一个位置
@@ -702,15 +717,15 @@ const CHANGES = {
       );
       check('a body or sign on a part, a wanted fruit, another body or the roof box', touches.length === 0, touches.length === 0 ? '0 px' : touches.slice(0, 3).map(({ words, area }) => `${words} ${area} px`).join(', '), '0 px');
 
+      // wild 与 sealed 的光亮度不同，所以三个人想要的果子有四种组合
       const shares = [];
-      for (const place of [0, 1, 2]) {
-        await open(nightScreen(threePeople(8), { place }));
+      for (const ways of [['wild', 'wild', 'wild'], ['wild', 'sealed', 'wild'], ['sealed', 'wild', 'sealed'], ['sealed', 'sealed', 'sealed']]) {
+        await open(nightScreen(threePeople(8, ways), { place: 1 }));
         const picture = await readWhole(page);
-        shares.push({ from33: shareOfLightness(picture, 33, 72), from35: shareOfLightness(picture, 35, 72) });
+        shares.push({ sealedCount: ways.filter((way) => way === 'sealed').length, share: shareOfLightness(picture, 33, 72), from35: shareOfLightness(picture, 35, 72) });
       }
-      // 墙上与木头上里面的一级光的亮度是 33.2 与 34.7
-      const describeShares = (key) => shares.map((share) => percent(share[key])).join(', ');
-      check('three people with 8 blocks: the picture between lightness 33 and 72', shares.every(({ from33 }) => from33 >= 0.16), `${describeShares('from33')} (from 35: ${describeShares('from35')})`, '16% or more');
+      // 墙上与木头上里面的一级光的亮度是 33.2 与 34.7，所以从 33 开始
+      check('three people with 8 blocks: the picture between lightness 33 and 72', shares.every(({ share }) => share >= 0.16), shares.map(({ sealedCount, share, from35 }) => `${percent(share)} with ${sealedCount} of 3 sealed (from 35: ${percent(from35)})`).join(', '), '16% or more');
     });
 
     const { twins, readCount } = await playFirstNight();
