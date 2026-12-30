@@ -54,6 +54,8 @@ const game = new SteppedGame({
   width: TUNING.view.width,
   height: TUNING.view.height,
   backgroundColor: PALETTE.ground,
+  // 图形的边缘由它们的 texture 画出，所以 WebGL 自己的 multisampling 关闭：没有显卡的时候，它让每个像素计算四次
+  antialiasGL: false,
   // autoFocus 为 false：游戏在加载时没有 window.focus() 调用。
   // 宿主页面用 permissions policy 限制 focus-without-user-activation 时，那样的调用会成为 console error
   autoFocus: false,

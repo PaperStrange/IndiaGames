@@ -78,9 +78,9 @@ export function addGameName(scene, x, y, size, role) {
 }
 
 // 画出一个画面的背景，sceneKey 是 'title'、'play'、'pause' 或 'over'。在这个 scene 的其他对象之前调用。
-// title 与 play 的返回值是一个函数，说明见 src/look.js 的 grounds
+// 返回一个函数，用这一刻的情况调用它，情况的形状见 src/look.js 的 grounds
 export function addGround(scene, sceneKey) {
-  return look.grounds[sceneKey](scene, INK_NUMBERS);
+  return look.grounds[sceneKey](scene, { ...look.inks, ...look.steps }).show;
 }
 
 // ---- 邻居 ----

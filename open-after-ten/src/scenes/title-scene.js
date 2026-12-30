@@ -4,6 +4,7 @@ import { addMuteControl, addVolumeKeys, makeTouchTarget, onKeyPress } from '../c
 import { happen } from '../feel.js';
 import { currentLocale, switchToNextLocale, t } from '../i18n.js';
 import { LOCALE_NAMES } from '../locales.js';
+import { WALK_STEP_MILLISECONDS } from '../looks/street.js';
 import { OFFERED_MODES } from '../modes.js';
 import { prefersReducedMotion, PULSE } from '../motion.js';
 import { startAudio } from '../sounds.js';
@@ -31,9 +32,19 @@ export class TitleScene extends Phaser.Scene {
     const { width, height } = TUNING.view;
     this.starting = false;
 
-    const showLights = addGround(this, 'title');
+    const showGround = addGround(this, 'title');
     const { calm, worried } = NEIGHBOURS;
-    showLights([calm, worried].map(({ x, way, litCount }) => ({ x, way, litShare: litCount / TUNING.light.blocks, isFaced: true })));
+    const lights = [calm, worried].map(({ x, way, litCount }) => ({ x, way, litShare: litCount / TUNING.light.blocks, isFaced: true }));
+    showGround({ lights, step: null });
+    // 街道的窗户与前沿的灯一格一格地走；玩家要求减少动态效果时，它们停着
+    if (!prefersReducedMotion()) {
+      let step = 0;
+      const walk = () => {
+        step += 1;
+        showGround({ lights, step });
+      };
+      this.time.addEvent({ delay: WALK_STEP_MILLISECONDS, loop: true, callback: walk });
+    }
     this.addNeighbours();
     addGameName(this, width / 2, NAME_Y, 104, 'title');
     // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么。

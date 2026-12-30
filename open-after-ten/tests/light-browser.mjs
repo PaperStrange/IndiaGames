@@ -3,12 +3,13 @@
 // 用法：node tests/light-browser.mjs [C1 C2 ...]，没有写名称时检查 light-checked.mjs 里列出的改变。
 // 全部问题一起打印出来，有问题的时候以错误结束。
 //
-// 背景（街道、墙、柜台与照在上面的光）由 Rectangle 与 Graphics 组成；人、物件与文字是 Image、Container 与 Text，见 readGround。
+// 背景（街道、墙、柜台与照在上面的光）全部在一个 Layer 里；人、物件与文字在它的外面，见 readGround。
 // C7 的近处的人是 play scene 的 nearView：正在问的人在刀前面的时候是一个对象，其余的时候是 null。
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { LOCALES, resources } from '../src/locales.js';
-import { houseLights, mixInks } from '../src/looks/house-lights.js';
+import { houseLights } from '../src/looks/house-lights.js';
+import { mixInks } from '../src/looks/street.js';
 import { PARTS, WAYS } from '../src/neighbours.js';
 import { FACE_BLOCK, PEOPLE, personRects } from '../src/people.js';
 import { createNeighbour, createRoundState, SHELF } from '../src/rules.js';
@@ -87,7 +88,7 @@ const DOOR = { x: 1208, y: 236, width: 64, height: 240 };
 const DOOR_WINDOW = { x: 1224, y: 284, width: 32, height: 48 };
 const MORNING_LIGHT = { x: 1144, y: 232, width: 136, height: 244 };
 const GIFT = { x: 1026, y: 106 };
-// 每个画面里柜台的上边缘，与 house-lights.js 的 COUNTERS 相同
+// 每个画面里柜台的上边缘，与 street.js 的 COUNTERS 相同
 const COUNTER_TOPS = { title: 536, play: 476, over: 644 };
 // 果子的边占的宽度，它里面是果肉
 const RIM_DEPTH = 12;
@@ -212,8 +213,7 @@ const installLightReader = (page) =>
     };
     window.readGround = (key) => {
       const scene = window.game.scene.getScene(key);
-      const shelfBoard = scene.shelfObjects?.slice(0, 1) ?? [];
-      const figures = [...scene.children.list.filter(({ type }) => !['Rectangle', 'Graphics'].includes(type)), ...shelfBoard];
+      const figures = scene.children.list.filter(({ type }) => type !== 'Layer');
       setDrawn(figures, false);
       const picture = window.readWhole();
       setDrawn(figures, true);
@@ -543,7 +543,7 @@ const CHANGES = {
       const [bodyPicture, frontPicture] = await page.evaluate(() => {
         const { play, figures, partsOf } = window.thingsOf();
         const { body, part } = partsOf(figures.find(({ x }) => x === play.placeX(1)));
-        const front = play.children.list.filter((object) => object.visible && object !== play.beam && object.getData?.('part') === undefined && !['Rectangle', 'Graphics'].includes(object.type));
+        const front = play.children.list.filter((object) => object.visible && object !== play.beam && object.getData?.('part') === undefined && !['Rectangle', 'Layer'].includes(object.type));
         return [window.readAlone(body), window.readAlone([...figures, ...front, part])];
       });
       // 每个表面单独读：墙与木头从背景里读，身体在 BACKDROP 上读。整个画面里，文字与圆弧的边缘在木头上的过渡色与 wood1 相同

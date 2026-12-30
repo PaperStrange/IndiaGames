@@ -2,9 +2,10 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 import { PERSON_INKS } from './people.js';
 
 // 一个 look 决定游戏的全部颜色、文字的样子、刀的图形与每个画面的背景。src/art.js 从这里读取它，scene 通过 art.js 使用它。
-// 一个 look 是 src/looks/ 里的一个文件，它 export 一个对象：
+// 一个 look 是 src/looks/ 里的一个文件，由 src/looks/street.js 的 createStreetLook 建立，它 export 一个对象：
 //
 //   id       URL 开关 ?look=<id> 使用的名称，kebab-case
+//   nameKey  玩家读到的名称在 locales.js 里的 key
 //   inks     { 名称: '#rrggbb' }，这个 look 的全部颜色。其他部分只写颜色的名称
 //   steps    { 名称: '#rrggbb' }，光照在一个表面上的每一级颜色，由 inks 混合得到。名称与 inks 的不同，REQUIRED_STEPS 里的每一项都要有
 //   roles    { role: ink 的名称 }，ROLES 里的每一项。邻居、果子、控件等图形由 art.js 按 role 上色。
@@ -17,17 +18,17 @@ import { PERSON_INKS } from './people.js';
 //   figure   { width, height }，刀的图形的尺寸，单位是 world 像素
 //   players  一个玩家的刀：{ normal, cooling, dash }：能够落下时、卡住与休息时、减少动态效果时落下的样子。
 //            每一项是 (context, inks) => void，在 figure 大小的 canvas 2D context 里画出图形；inks 是上面的 inks
-//   grounds  { title, play, pause, over }，每一项是 (scene, inks) => void，在画面的其他对象之前画出背景；
-//            这里的 inks 是 inks 与 steps 合起来的 { 名称: 0xrrggbb }，Phaser 的对象使用这种写法。
-//            lights 是每个亮着的人照在墙上的光，每一项是 { x, way, litShare, isFaced }：x 是他的位置，litShare 是亮着的方块的比例，
-//            isFaced 表示光有完整的大小。
-//            title 返回一个函数，用 lights 调用它。
-//            play 返回一个函数，一局进行的时候每一帧用这一刻的情况调用它：
+//   grounds  { title, play, pause, over }，每一项是 (scene, colors) => { layer, show }，在画面的其他对象之前画出背景。
+//            colors 是 inks 与 steps 合起来的 { 名称: '#rrggbb' }。背景的全部对象都在 layer 里，这是 Phaser 的一个 Layer。
+//            show(state) 画出这一刻的情况。pause 与 over 没有会改变的部分；over 读取 scene.result，那是账本刚写下的一行。
+//            title 的 state 是 { lights, step }，step 是窗户与前沿的灯走过的格数，停着的时候是 null。
+//            play 的 state 在每一帧给出一次：
 //            { servedWays, lostCount, lights, poolX, beamX, isDoorLit, isMorning, secondsLeft, ending, reducedMotion }，
 //            poolX 是刀照亮的木头的位置，beamX 是探照灯的光柱的位置，没有的时候是 null，isDoorLit 表示店门的窗户亮着，
 //            isMorning 表示店还没有开门，
 //            ending 是 null，一夜结束的时候是 'rentPaid' 或 'shopClosed'。
-//            over 可以读取 scene.result，那是账本刚写下的一行
+//            lights 是每个亮着的人照在墙上的光，每一项是 { x, way, litShare, isFaced }：x 是他的位置，litShare 是亮着的方块的比例，
+//            isFaced 表示光有完整的大小
 export const ROLES = ['ground', 'edge', 'wild', 'sealed', 'body', 'spark', 'control', 'meter'];
 
 // title 大标题；main 正文；quiet 次要的说明；gain 得到的钱与可以点按的文字；loss 失去的钱与失败；
