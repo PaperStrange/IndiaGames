@@ -59,12 +59,18 @@ const TITLE_BURST_SCALE = 0.72;
 const SLIDE_MILLISECONDS = 280;
 const TITLE_SLAB_START = 760;
 const TITLE_SLAB_END = 120;
-// 标题与结算画面的两侧各站着一只动物，按玩家编号排列：玩家 1 的老鼠面对着玩家 2 的大象，大象怕它
-const STANDING_ANIMALS = [{ animal: 'mouse', angle: -8 }, { animal: 'elephant', angle: 6 }];
-const STANDING_ANIMAL_SCALE = 1.5;
-// 它们的位置，按玩家编号排列：标题画面上在选择按钮的两侧，结算画面上在两条长板的尖端
+// 标题与结算画面的两侧各站着一只动物，angle 按玩家编号排列。位置也按玩家编号排列：
+// 标题画面上在选择按钮的两侧，结算画面上在两条长板的尖端
+const STANDING_ANGLES = [-8, 6];
 const TITLE_ANIMAL_PLACES = [{ x: 190, y: 322 }, { x: 1100, y: 330 }];
 const OVER_ANIMAL_PLACES = [{ x: 150, y: 540 }, { x: 1132, y: 540 }];
+// 标题画面上玩家 1 的老鼠面对着玩家 2 的大象，大象怕它
+const TITLE_STANDING = [{ animal: 'mouse', scale: 1.5 }, { animal: 'elephant', scale: 1.5 }];
+// 结算画面上赢的玩家是大的老鼠，戴着王冠，输的玩家是小的大象；平局时是两只一样大的老鼠
+const WINNER = { animal: 'mouse', scale: 1.7 };
+const LOSER = { animal: 'elephant', scale: 1 };
+const TIED = { animal: 'mouse', scale: 1.4 };
+const CROWN_Y = 408;
 
 // ---- 玩家的图形，画在 2D canvas 上 ----
 
@@ -130,10 +136,11 @@ function drawSlab(graphics, inks, { side, layers }, width, far) {
 const addSlab = (scene, inks, slab) =>
   drawSlab(scene.add.graphics().setRotation(slab.angle), inks, slab, 1, { x: slab.side * SLAB_LENGTH, y: 0 });
 
-function addStandingAnimals(scene, playerLooks, places) {
-  STANDING_ANIMALS.forEach(({ animal, angle }, index) => {
+// standing[index] 是玩家 index 的动物与它的大小
+function addStandingAnimals(scene, playerLooks, places, standing) {
+  standing.forEach(({ animal, scale }, index) => {
     const { x, y } = places[index];
-    scene.add.image(x, y, playerLooks[index][animal].normal).setScale(STANDING_ANIMAL_SCALE).setAngle(angle);
+    scene.add.image(x, y, playerLooks[index][animal].normal).setScale(scale).setAngle(STANDING_ANGLES[index]);
   });
 }
 
@@ -215,7 +222,7 @@ export const slant = {
       const isStill = prefersReducedMotion();
       const burst = addBurst(scene, inks).setPosition(640, 150).setScale(isStill ? TITLE_BURST_SCALE : 0);
       const slabs = SLABS.map((slab) => addSlab(scene, inks, slab).setPosition(640 + slab.side * (isStill ? TITLE_SLAB_END : TITLE_SLAB_START), 150));
-      addStandingAnimals(scene, playerLooks, TITLE_ANIMAL_PLACES);
+      addStandingAnimals(scene, playerLooks, TITLE_ANIMAL_PLACES, TITLE_STANDING);
       if (isStill) return;
       slabs.forEach((slab, index) => {
         scene.tweens.add({ targets: slab, x: 640 + SLABS[index].side * TITLE_SLAB_END, duration: SLIDE_MILLISECONDS, ease: 'Cubic.easeIn' });
@@ -275,11 +282,16 @@ export const slant = {
     },
 
     // 爆发图形宽而扁，它结束在两行成绩的上方；每条长板的尖端站着这个玩家的动物
-    over(scene, inks, playerLooks) {
+    over(scene, inks, playerLooks, leader) {
       drawStripes(scene.add.graphics(), inks);
       SLABS.forEach((slab) => addSlab(scene, inks, slab).setPosition(640 + slab.side * 480, 560));
       addBurst(scene, inks).setPosition(640, 150).setScale(1.4, 0.62);
-      addStandingAnimals(scene, playerLooks, OVER_ANIMAL_PLACES);
+      const standing = [0, 1].map((index) => {
+        if (leader === null) return TIED;
+        return index === leader ? WINNER : LOSER;
+      });
+      addStandingAnimals(scene, playerLooks, OVER_ANIMAL_PLACES, standing);
+      if (leader !== null) scene.add.image(OVER_ANIMAL_PLACES[leader].x, CROWN_Y, 'crown');
     },
   },
 };
