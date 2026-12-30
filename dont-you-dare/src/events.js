@@ -20,6 +20,8 @@ export const EVENTS = {
   ready: { sound: 'ready', effects: { fillChoice: {} } },
   // 名字的时间过去，时钟开始走
   go: { sound: 'go', effects: { words: { role: 'gain', size: 72, milliseconds: 600 } } },
+  // 最后几秒开始，从现在起碎一件算几件
+  rush: { sound: 'go', effects: { notice: { milliseconds: 1800 } } },
   // 猫的爪子开始推一件瓷器
   push: { sound: 'push', effects: { nudge: { pixels: 5, milliseconds: 60 } } },
   // 手边没有可以推或者可以扶的瓷器，这次按下没有作用

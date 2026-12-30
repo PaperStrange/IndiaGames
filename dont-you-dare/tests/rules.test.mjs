@@ -115,12 +115,23 @@ test('the tray catches what lands above it, without a key', () => {
 });
 
 test('in the changed round nothing breaks above a cushion', () => {
+  const [slot] = CUSHIONS.cushionSlots;
   const start = openRound({ tuning: CUSHIONS });
-  start.cat.x = slotX(FAR_SLOT, CUSHIONS);
+  start.cat.x = slotX(slot, CUSHIONS);
   const { round, events } = run(start, { cat: HOLD }, push.fallSeconds + fallingSeconds + MOMENT, CUSHIONS);
   assert.equal(events.at(-1).id, 'cushion');
-  assert.equal(round.china[FAR_SLOT].holder, 'cushion');
+  assert.equal(round.china[slot].holder, 'cushion');
   assert.deepEqual([round.broken, round.saved], [0, 0]);
+});
+
+test('in the last seconds every break counts double, and the start of them is reported once', () => {
+  const { seconds, breakValue } = TUNING.rush;
+  const before = { ...openRound(), secondsLeft: seconds + MOMENT };
+  const { round, events } = run(before, { cat: HOLD }, push.fallSeconds + fallingSeconds + MOMENT);
+  assert.deepEqual(idsOf(events), ['push', 'rush', 'rock', 'fall', 'break']);
+  assert.equal(round.broken, breakValue);
+  const last = { ...before, broken: TUNING.goalBroken - 1 };
+  assert.equal(run(last, { cat: HOLD }, push.fallSeconds + fallingSeconds + MOMENT).round.broken, TUNING.goalBroken, 'the count ends at the goal');
 });
 
 test('the last break ends the round for the cat, the end of the clock ends it for the butler', () => {
@@ -145,8 +156,7 @@ test('every round ends within 60 seconds, and every place has its own china', ()
 test('the third round is the changed one, and every change for the evening reaches its number', () => {
   assert.deepEqual([1, 2, 3, 4].map(roundNameOf), ['plain', 'plain', 'cushions', 'plain']);
   assert.deepEqual(tuneRound('plain'), TUNING);
-  const { cushionSlots, goalBroken, cat } = ROUNDS.cushions.changes;
-  assert.deepEqual(CUSHIONS, { ...TUNING, cushionSlots, goalBroken, cat: { ...TUNING.cat, ...cat } });
+  assert.deepEqual(CUSHIONS, { ...TUNING, ...ROUNDS.cushions.changes });
   assert.equal(Object.keys(SECOND_VERSIONS).length, 3);
   for (const [id, changes] of Object.entries(SECOND_VERSIONS)) {
     const tuned = tuneRound('plain', id);

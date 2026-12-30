@@ -4,9 +4,9 @@ export const TUNING = {
   view: { width: 1280, height: 720 },
   // 名字与两个玩家的目标显示的时间：时钟与两个玩家都静止。它与时钟一起不超过 60 秒
   introSeconds: 3,
-  roundSeconds: 57,
+  roundSeconds: 56,
   // 碎了这么多件，猫赢；时钟先走完，管家赢
-  goalBroken: 10,
+  goalBroken: 12,
   // 架子上的 count 个位置，第一个在 left
   shelf: { left: 160, gap: 192, count: 6 },
   // reach 与 trayReach 是手边的范围：瓷器离猫或者管家不超过这么远
@@ -23,6 +23,8 @@ export const TUNING = {
   // 接住的瓷器在托盘上停留的时间，之后回到架子上
   caughtSeconds: 1,
   restockSeconds: 4,
+  // 最后 seconds 秒里碎掉的每一件算 breakValue 件
+  rush: { seconds: 10, breakValue: 2 },
   // 下面有垫子的位置，从 0 开始数：掉在那里的瓷器不会碎
   cushionSlots: [],
   // tapMilliseconds 与 stickDeadZone 由 session log 使用
@@ -33,7 +35,7 @@ export const TUNING = {
 // 有名字的局。nameKey 与 lineKey 是 locales.js 里的 key，lineKey 说明这一局有什么不同；changes 是它改变的数值，形状与 TUNING 的一部分相同
 export const ROUNDS = {
   plain: { nameKey: 'roundPlain', lineKey: null, changes: {} },
-  cushions: { nameKey: 'roundCushions', lineKey: 'roundCushionsLine', changes: { cushionSlots: [0, 5], goalBroken: 7, cat: { startX: 352 } } },
+  cushions: { nameKey: 'roundCushions', lineKey: 'roundCushionsLine', changes: { cushionSlots: [5], goalBroken: 10 } },
 };
 // 第一局、第二局、第三局……用哪一个，走完之后从头开始
 export const ROUND_ORDER = ['plain', 'plain', 'cushions'];
@@ -41,9 +43,9 @@ export const ROUND_ORDER = ['plain', 'plain', 'cushions'];
 // 客人在场的时候可以换上的三个数值，每一个都用 model/tables.mjs 检查过。URL 开关 ?change=<名称> 换上其中一个
 export const SECOND_VERSIONS = {
   // 猫更容易赢
-  goal9: { goalBroken: 9 },
-  // 管家更容易赢
   goal11: { goalBroken: 11 },
+  // 管家更容易赢
+  goal13: { goalBroken: 13 },
   // 管家更常接住掉落的瓷器
   falling1: { fallingSeconds: 1 },
 };

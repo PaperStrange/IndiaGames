@@ -70,9 +70,12 @@ function walk(person, direction, speed, seconds, { shelf }) {
 
 const setState = (piece, state, secondsLeft = 0) => Object.assign(piece, { state, secondsLeft, putBackSeconds: 0, holder: null });
 
+// 现在碎一件算几件：一局的最后 rush.seconds 秒里是 rush.breakValue，其余时间是 1
+export const breakValue = ({ secondsLeft }, { rush }) => (secondsLeft <= rush.seconds ? rush.breakValue : 1);
+
 // inputs 是 { cat, butler }，每一项是 { x, act }：x 是 -1、0 或 1，act 表示动作键正按住。按住并且手边有瓷器的人站着不走。
 // 返回 { round, events }，events 的每一项是 { id, slot }：
-//   go       时钟开始走，没有 slot
+//   go       时钟开始走，没有 slot；rush 从现在起碎一件算几件，也没有 slot
 //   push     猫的爪子放到一件瓷器上；rock 它开始摇晃；fall 它离开架子
 //   break    它碎了；catch 管家接住它；cushion 它掉在垫子上；putBack 管家把摇晃的瓷器扶稳
 export function step(previous, inputs, seconds, tuning) {
@@ -87,6 +90,7 @@ export function step(previous, inputs, seconds, tuning) {
     return { round, events };
   }
   round.secondsLeft = Math.max(0, round.secondsLeft - seconds);
+  if (breakValue(round, tuning) > breakValue(previous, tuning)) report('rush', null);
 
   const startRocking = (piece, slot) => {
     setState(piece, 'rocking', tuning.rockingSeconds);
@@ -146,7 +150,7 @@ export function step(previous, inputs, seconds, tuning) {
       piece.holder = 'cushion';
       report('cushion', slot);
     } else {
-      round.broken += 1;
+      round.broken = Math.min(tuning.goalBroken, round.broken + breakValue(round, tuning));
       setState(piece, 'empty', tuning.restockSeconds);
       report('break', slot);
     }

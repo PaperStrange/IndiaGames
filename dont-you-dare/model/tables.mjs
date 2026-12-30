@@ -50,7 +50,7 @@ function playRound(tuning, cat, butler, seed) {
 // 一格的数值，全部是每一局的平均，won、early、full 与 open 是百分比
 function measure({ setting, cat, butler, rounds }) {
   const tuning = tuningOf(setting);
-  const sums = { won: 0, broken: 0, saved: 0, early: 0, full: 0, open: 0 };
+  const sums = { won: 0, broken: 0, saved: 0, early: 0, full: 0, open: 0, openWon: 0 };
   for (let index = 0; index < rounds; index += 1) {
     const { round, firstSeconds, lateBroken, fullShare } = playRound(tuning, cat, butler, index * 7919 + 1);
     sums.won += round.winner === 'cat' ? 100 : 0;
@@ -58,7 +58,9 @@ function measure({ setting, cat, butler, rounds }) {
     sums.saved += round.saved;
     sums.early += firstSeconds <= EARLY_SECONDS ? 100 : 0;
     sums.full += 100 * fullShare;
-    sums.open += lateBroken !== null && tuning.goalBroken - lateBroken <= OPEN_BREAKS ? 100 : 0;
+    const isOpen = lateBroken !== null && tuning.goalBroken - lateBroken <= OPEN_BREAKS * tuning.rush.breakValue;
+    sums.open += isOpen ? 100 : 0;
+    sums.openWon += isOpen && round.winner === 'cat' ? 100 : 0;
   }
   return Object.fromEntries(Object.entries(sums).map(([key, sum]) => [key, sum / rounds]));
 }
@@ -101,7 +103,13 @@ function printSetting(setting, cells) {
   const beginners = find('beginner', 'beginner');
   print(`- All ${main.length} pairs of serious plans: the cat wins ${mean(main.map((cell) => cell.won)).toFixed(1)}%. Two beginners: ${beginners.won.toFixed(1)}%.`);
   print(`- A break or a save by second ${EARLY_SECONDS}: ${mean(main.map((cell) => cell.early)).toFixed(1)}%, beginners ${beginners.early.toFixed(1)}%.`);
-  print(`- ${LATE_SECONDS} seconds before the end the cat still needs one to ${OPEN_BREAKS} breaks: ${mean(main.map((cell) => cell.open)).toFixed(1)}%, beginners ${beginners.open.toFixed(1)}%.`);
+  // 从还没有定的一局里，猫赢了百分之几
+  const wonFromOpen = (list) => ((100 * mean(list.map((cell) => cell.openWon))) / mean(list.map((cell) => cell.open))).toFixed(0);
+  const best = MAIN_CATS.flatMap((cat) => MAIN_BUTLERS.map((butler) => find(cat, butler))).filter(({ cat, butler }) => cat === 'rockAll' && butler === 'shadowAndTidy');
+  print(
+    `- ${LATE_SECONDS} seconds before the end the cat still needs one to ${OPEN_BREAKS} breaks: ${mean(main.map((cell) => cell.open)).toFixed(1)}% (from there she wins ${wonFromOpen(main)}%), ` +
+      `the two best plans ${best[0].open.toFixed(1)}% (${wonFromOpen(best)}%), beginners ${beginners.open.toFixed(1)}% (${wonFromOpen([beginners])}%).`,
+  );
   print(`- Three things or more stand or rock during ${mean(main.map((cell) => cell.full)).toFixed(1)}% of the time.`);
   print(`- Broken ${mean(main.map((cell) => cell.broken)).toFixed(1)}, saved ${mean(main.map((cell) => cell.saved)).toFixed(1)}; beginners ${beginners.broken.toFixed(1)} and ${beginners.saved.toFixed(1)}.`);
 }

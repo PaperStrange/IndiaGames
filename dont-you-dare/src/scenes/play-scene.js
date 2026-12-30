@@ -33,7 +33,7 @@ import { t } from '../i18n.js';
 import { addLessons } from '../lessons.js';
 import { isComputer, PLAYER_ROLES, ROLE_GOAL_KEYS, ROLE_NAME_KEYS, roleOf, shortNameOf } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
-import { createRoundState, kindOf, roundResult, slotX, step } from '../rules.js';
+import { breakValue, createRoundState, kindOf, roundResult, slotX, step } from '../rules.js';
 import { roundNameOf, ROUNDS, tuneRound, TUNING } from '../tuning.js';
 
 // 画面里的高度（world 像素）。猫站在瓷器的后面，管家站在架子前面的地上。
@@ -70,7 +70,9 @@ const MARKS_PORTRAIT = { offsetX: 54, y: 82, height: 52 };
 const DEPTHS = { cushion: 0.5, cat: 1, shelf: 2, china: 3, paw: 4, arm: 4.5, butler: 5, tray: 6, falling: 7, hud: 10 };
 // 每个玩家的角色牌的左边缘。玩家 2 的一组结束在静音控件的左边
 const HUD_X = [24, 866];
-const LAST_SECONDS = 10;
+// 一排杯子的右边，碎一件算几件
+const RUSH_SIGN_OFFSET_X = 60;
+const RUSH_NOTICE_WIDTH = 1000;
 const ROCKING_DEGREES = 15;
 const ROCKING_SWINGS_PER_SECOND = 2.6;
 const FALLING_DEGREES = 62;
@@ -175,6 +177,11 @@ export class PlayScene extends Phaser.Scene {
     );
     addPortrait(this, width / 2 - CLOCK_PORTRAIT.offsetX, CLOCK_PORTRAIT.y, 'butler', CLOCK_PORTRAIT.height).setDepth(DEPTHS.hud);
     addPortrait(this, this.marks[0].x - MARKS_PORTRAIT.offsetX, MARKS_PORTRAIT.y, 'cat', MARKS_PORTRAIT.height).setDepth(DEPTHS.hud);
+    // 最后几秒里碎一件算几件。开始的时候说一遍，标记留到一局结束
+    const { seconds, breakValue: value } = this.tuning.rush;
+    this.rushSign = addText(this, this.marks.at(-1).x + RUSH_SIGN_OFFSET_X, MARKS_Y, `×${value}`, 40, 'gain').setOrigin(0.5).setDepth(DEPTHS.hud).setVisible(false);
+    this.rushNotice = addText(this, width / 2, ROUND_NAME_Y, t('rush', { seconds, value }), 38, 'gain').setOrigin(0.5).setDepth(DEPTHS.hud).setVisible(false);
+    fitWidth(this.rushNotice, 38, RUSH_NOTICE_WIDTH);
     // 点按这个控件也能暂停
     const { x, y } = CONTROL_POSITIONS.pause;
     this.pauseControl = makeTouchTarget(addText(this, x, y, 'II', 36).setOrigin(0.5).setDepth(DEPTHS.hud));
@@ -280,10 +287,6 @@ export class PlayScene extends Phaser.Scene {
     });
     for (const text of this.introTexts) text.setVisible(introSecondsLeft > 0);
     this.timeText.setText(t('time', { seconds: Math.ceil(secondsLeft) }));
-    if (secondsLeft <= LAST_SECONDS && this.timeText.getData('isLast') === undefined) {
-      this.timeText.setData('isLast', true);
-      setTextRole(this.timeText, 'gain');
-    }
     this.updateGround({ brokenShare: broken / this.tuning.goalBroken, isDecided: winner !== null });
   }
 
@@ -328,6 +331,12 @@ export class PlayScene extends Phaser.Scene {
       happen(this, 'go', { words: t('go'), figure: butler.figure });
       return;
     }
+    if (id === 'rush') {
+      setTextRole(this.timeText, 'gain');
+      this.rushSign.setVisible(true);
+      happen(this, 'rush', { notice: this.rushNotice, words: this.rushNotice.text });
+      return;
+    }
     const x = slotX(slot, this.tuning);
     const kind = kindOf(slot);
     const strength = Math.min(3, 1 + Math.floor((3 * this.state.broken) / this.tuning.goalBroken));
@@ -345,7 +354,8 @@ export class PlayScene extends Phaser.Scene {
     if (id === 'break') {
       const shards = addFigure(this, 'shards', CHINA_TEXTURES[kind].shards, x + this.shardShift(), FLOOR_Y + 6);
       this.shards.push(shards);
-      happen(this, 'smash', { ...ofCat, y: FLOOR_Y, words: t('smash'), figure: shards });
+      const value = breakValue(this.state, this.tuning);
+      happen(this, 'smash', { ...ofCat, y: FLOOR_Y, words: value === 1 ? t('smash') : `${t('smash')} ×${value}`, figure: shards });
     }
     if (id === 'catch') {
       happen(this, 'catch', { ...ofButler, words: t('caught') });
