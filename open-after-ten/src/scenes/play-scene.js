@@ -146,6 +146,8 @@ export class PlayScene extends Phaser.Scene {
     this.ending = null;
     this.updateGround = addGround(this, 'play');
     addVolumeKeys(this);
+    // 目标紧接着背景画出，所以每个人与物件都在它的上面
+    this.addCount(COUNTS.goalX, 0.5, t(MODE_GOAL_KEYS[this.mode]), SIZES.smallestText);
 
     // 一夜的规则与全部可变状态，形状见 nights.js 与 rules.js。scene 每次 start 都会重新执行 create，状态随之重建
     this.prepareNight(this.ledger.week);
@@ -252,14 +254,16 @@ export class PlayScene extends Phaser.Scene {
     this.knife = this.add.image(x, KNIFE_Y, KNIFE_LOOKS.normal).setDepth(KNIFE_DEPTH).setData({ homeX: x, homeY: KNIFE_Y });
   }
 
+  // 钱、房租、目标与时间在同一行，右边是两个控件
+  addCount(x, originX, content, size) {
+    return addText(this, x, COUNTS.y, content, size).setPadding(0, COUNTS.paddingY).setOrigin(originX, 0.5);
+  }
+
   createHud() {
     const { width } = TUNING.view;
-    // 钱、房租、目标与时间在同一行，右边是两个控件
-    const addCount = (x, originX, content, size) => addText(this, x, COUNTS.y, content, size).setPadding(0, COUNTS.paddingY).setOrigin(originX, 0.5).setDepth(HUD_DEPTH);
-    this.coinsText = addCount(COUNTS.coinsX, 0, '', 36);
-    addCount(COUNTS.rentX, 0, t('rentDue', { coins: rentOf(this.week) }), SIZES.smallestText);
-    addCount(COUNTS.goalX, 0.5, t(MODE_GOAL_KEYS[this.mode]), SIZES.smallestText);
-    this.timeText = addCount(COUNTS.timeRight, 1, '', SIZES.smallestText);
+    this.coinsText = this.addCount(COUNTS.coinsX, 0, '', 36).setDepth(HUD_DEPTH);
+    this.addCount(COUNTS.rentX, 0, t('rentDue', { coins: rentOf(this.week) }), SIZES.smallestText).setDepth(HUD_DEPTH);
+    this.timeText = this.addCount(COUNTS.timeRight, 1, '', SIZES.smallestText).setDepth(HUD_DEPTH);
     this.fineText = addText(this, METER.fineX, METER.fineY, '', SIZES.smallestText).setPadding(0).setOrigin(0, 0.5).setDepth(HUD_DEPTH);
     this.boardText = addText(this, 0, BOARD_TEXT.y, '', SIZES.smallestText, 'loss').setOrigin(0.5).setDepth(MARK_DEPTH).setVisible(false);
     this.doorSign = addText(this, DOOR_SIGN.right, DOOR_SIGN.y, '', 34, 'other').setOrigin(1, 0.5).setDepth(HUD_DEPTH);
