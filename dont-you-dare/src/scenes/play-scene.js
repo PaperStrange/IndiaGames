@@ -2,9 +2,9 @@ import * as Phaser from 'phaser';
 import {
   addFigure,
   addGround,
+  addShadow,
   addShelf,
   addText,
-  addThreads,
   CAT_TEXTURES,
   CHINA_TEXTURES,
   fitWidth,
@@ -104,7 +104,6 @@ export class PlayScene extends Phaser.Scene {
   createRoom() {
     this.shelf = addShelf(this, SHELF).setDepth(DEPTHS.shelf);
     this.cushions = this.tuning.cushionSlots.map((slot) => addFigure(this, 'cushion', 'cushion', slotX(slot, this.tuning), FLOOR_Y));
-    this.drawThreads = addThreads(this);
   }
 
   createChina() {
@@ -113,6 +112,8 @@ export class PlayScene extends Phaser.Scene {
     this.warnings = this.state.china.map((piece, slot) =>
       addText(this, slotX(slot, this.tuning), WARNING_Y, '!', 40, 'gain').setOrigin(0.5).setDepth(DEPTHS.china).setVisible(false),
     );
+    // 掉落的瓷器落到地上的位置
+    this.shadows = this.state.china.map((piece, slot) => addShadow(this, slotX(slot, this.tuning), FLOOR_Y + 8).setVisible(false));
     // 每碎一件，地上多一堆碎片
     this.shards = [];
   }
@@ -244,7 +245,6 @@ export class PlayScene extends Phaser.Scene {
     this.arm.setVisible(isPuttingBack);
     if (isPuttingBack) this.arm.setX(slotX(butler.slot, this.tuning));
 
-    this.drawThreads(this.listThreads());
     this.marks.forEach((mark, index) => {
       const texture = index < broken ? MARK_TEXTURES.broken : MARK_TEXTURES.whole;
       if (mark.texture.key !== texture) mark.setTexture(texture);
@@ -261,7 +261,7 @@ export class PlayScene extends Phaser.Scene {
   // 站着的在架子的后半边；被推的滑向边缘；摇晃的在边缘左右倾斜；掉落的越来越快；接住的在托盘或者垫子上
   drawChina(piece, slot) {
     const image = this.chinaImages[slot];
-    const { state, pushSeconds, putBackSeconds, secondsLeft } = piece;
+    const { state, pushSeconds, slideSeconds, putBackSeconds, secondsLeft } = piece;
     const { push, fallingSeconds, rockingSeconds } = this.tuning;
     const x = slotX(slot, this.tuning);
     const isArriving = state === 'empty' && secondsLeft < ARRIVING_SECONDS;
@@ -270,9 +270,10 @@ export class PlayScene extends Phaser.Scene {
     if (image.texture.key !== texture) image.setTexture(texture);
     image.setVisible(state !== 'empty' || isArriving).setScale(isArriving ? 1 - secondsLeft / ARRIVING_SECONDS : 1);
     this.warnings[slot].setVisible(state === 'rocking');
+    this.shadows[slot].setVisible(state === 'falling').setScale(1.4 - secondsLeft / fallingSeconds);
 
     let place = { x, y: BACK_Y, angle: 0, depth: DEPTHS.china };
-    if (state === 'pushed') place.y = mix(BACK_Y, EDGE_Y, pushSeconds / push.rockSeconds);
+    if (state === 'pushed' || slideSeconds > 0) place.y = mix(BACK_Y, EDGE_Y, Math.max(pushSeconds, slideSeconds) / push.rockSeconds);
     if (state === 'rocking') {
       const swing = this.reducedMotion ? 1 : Math.sin((rockingSeconds - secondsLeft) * ROCKING_SWINGS_PER_SECOND * Math.PI * 2);
       const lift = putBackSeconds / this.tuning.putBackSeconds;
@@ -287,23 +288,6 @@ export class PlayScene extends Phaser.Scene {
       place = { x: isOnCushion ? x : this.state.butler.x, y: isOnCushion ? FLOOR_Y - 10 : TRAY_Y, angle: 0, depth: DEPTHS.falling };
     }
     image.setPosition(place.x, place.y).setAngle(place.angle).setDepth(place.depth);
-  }
-
-  // 线连着两件都还在架子上的瓷器
-  listThreads() {
-    const { threadOffset } = this.tuning;
-    if (threadOffset === 0) return [];
-    const isOnShelf = ({ state }) => state !== 'empty' && state !== 'caught' && state !== 'falling';
-    const { china } = this.state;
-    const pairs = [];
-    china.forEach((piece, slot) => {
-      const tied = (slot + threadOffset) % china.length;
-      const isSamePair = pairs.some(({ slots }) => slots.includes(slot) && slots.includes(tied));
-      if (isSamePair || !isOnShelf(piece) || !isOnShelf(china[tied])) return;
-      const [from, to] = [slot, tied].map((end) => ({ x: slotX(end, this.tuning), y: this.chinaImages[end].y - 10 }));
-      pairs.push({ slots: [slot, tied], from, to });
-    });
-    return pairs;
   }
 
   // 把规则报告的一件事交给 happen，details 是这件事的声音与画面需要的内容。事件的说明见 rules.js 的 step

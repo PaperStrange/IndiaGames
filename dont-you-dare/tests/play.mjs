@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { resources } from '../src/locales.js';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { TUNING } from '../src/tuning.js';
-import { ACT_COOLDOWN_SECONDS, BOTS, END_REASONS, LESSON_CONTROLS, LONGEST_ROUND_SECONDS, OPENING_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
+import { createBots, END_REASONS, LESSON_CONTROLS, LONGEST_ROUND_SECONDS, OPENING_SECONDS, PLAYER_KEYS, readRound } from './game.mjs';
 
 // 只检查一个 mode 的检查使用它：提供两个玩家的 mode 时是这个 mode，否则是提供的那一个
 export const CHECKED_MODE = OFFERED_MODES.toSorted((first, second) => MODE_PLAYER_COUNTS[second] - MODE_PLAYER_COUNTS[first])[0];
@@ -133,8 +133,8 @@ export async function startNextRound(page, { waitForScene }, mode) {
   await waitForScene('play');
 }
 
-// 一步一步前进，直到每个玩家的动作键都有作用：一局刚刚开始的那段时间与每个玩家的冷却时间都已经过去
-const LONGEST_ACT_WAIT_SECONDS = Math.ceil(Math.max(OPENING_SECONDS, ACT_COOLDOWN_SECONDS) + 0.1);
+// 一步一步前进，直到每个玩家的动作键都有作用：一局刚刚开始的那段时间已经过去
+const LONGEST_ACT_WAIT_SECONDS = Math.ceil(OPENING_SECONDS + 0.1);
 export const stepUntilAllCanAct = ({ stepUntil }) =>
   stepUntil('every player can act', LONGEST_ACT_WAIT_SECONDS, () => window.describeRound().players.every(({ canAct }) => canAct));
 
@@ -142,36 +142,30 @@ export const stepUntilAllCanAct = ({ stepUntil }) =>
 export const stepToResult = ({ stepUntil }, label = 'a round without input') =>
   stepUntil(`${label}: the result screen shows`, LONGEST_ROUND_SECONDS, () => window.game.scene.isActive('over'));
 
-// bot 的决定要按住的方向键
-export function directionKeys(keys, { x, y }) {
-  const codes = [];
+// bot 的决定要按住的键
+export function keysOf(keys, { x, act }) {
+  const codes = act ? [keys.act] : [];
   if (x !== 0) codes.push(x > 0 ? keys.right : keys.left);
-  if (y !== 0) codes.push(y > 0 ? keys.down : keys.up);
   return codes;
 }
 
-// mode 的一局正在进行：每个玩家由自己的 bot 操作，直到这一局结束，或者经过 seconds 秒的游戏时间。返回每个玩家按动作键的次数
-export async function playToEnd(page, step, { mode = CHECKED_MODE, stepsPerDecision = STEPS_PER_DECISION, seconds = Infinity } = {}) {
+// mode 的一局正在进行：每个玩家由自己的 bot 操作，直到这一局结束，或者经过 seconds 秒的游戏时间。bots 见 game.mjs 的 createBots
+export async function playToEnd(page, step, { mode = CHECKED_MODE, stepsPerDecision = STEPS_PER_DECISION, seconds = Infinity, bots = null } = {}) {
   const hold = createKeyHolder(page);
-  const playerKeys = PLAYER_KEYS[mode];
-  const acts = playerKeys.map(() => 0);
+  const players = bots ?? createBots(await readRound(page));
   let roundSteps = 0;
   while (roundSteps < seconds * 60 && !(await isSceneActive(page, 'over'))) {
     assert.ok(roundSteps <= LONGEST_ROUND_SECONDS * 60, `the result screen shows within ${LONGEST_ROUND_SECONDS} seconds of the game`);
     const round = await readRound(page);
     const wanted = new Set();
-    for (const [index, keys] of playerKeys.entries()) {
-      const decision = BOTS[index](round, index);
-      for (const code of directionKeys(keys, decision)) wanted.add(code);
-      if (decision.act) {
-        await page.keyboard.press(keys.act);
-        acts[index] += 1;
-      }
+    for (const [index, keys] of PLAYER_KEYS[mode].entries()) {
+      // bot 按步计算时间，所以它也看到这一次之后的每一步
+      const decisions = Array.from({ length: stepsPerDecision }, () => players[index](round));
+      for (const code of keysOf(keys, decisions.at(-1))) wanted.add(code);
     }
     await hold(wanted);
     await step(stepsPerDecision);
     roundSteps += stepsPerDecision;
   }
   await hold(new Set());
-  return acts;
 }

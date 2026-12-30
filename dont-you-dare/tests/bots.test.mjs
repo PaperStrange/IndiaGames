@@ -1,47 +1,45 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createViewer, PLANS, REACTION_SECONDS } from '../src/bots.js';
-import { createRoundState } from '../src/rules.js';
+import { BUTLER_PLANS, CAT_PLANS, COMPETENT, createComputer, createSeatComputer } from '../src/bots.js';
+import { createRoundState, step } from '../src/rules.js';
 import { STEPS_PER_SECOND } from '../src/steps.js';
 import { TUNING } from '../src/tuning.js';
-import { playDuel } from './duel.mjs';
 
 const ROUNDS_A_CELL = 40;
 
-// first 对 second 玩 ROUNDS_A_CELL 局，每隔一局交换座位，返回 first 赢的局数减去 second 赢的局数，单位是百分点
-function leadOf(first, second) {
-  let lead = 0;
-  for (let round = 0; round < ROUNDS_A_CELL; round += 1) {
-    const isSwapped = round % 2 === 1;
-    const { leader } = playDuel(isSwapped ? [second, first] : [first, second], TUNING, round * 7919 + 1).result;
-    if (leader !== null) lead += (leader === 0) === isSwapped ? -1 : 1;
-  }
-  return (100 * lead) / ROUNDS_A_CELL;
+// 两个 computer 玩一局，返回最后的 round。create(role, seed) 返回这个角色的 computer
+function playRound(create, seed) {
+  const cat = create('cat', seed * 31 + 7);
+  const butler = create('butler', seed * 57 + 11);
+  let round = createRoundState(TUNING, seed);
+  while (round.winner === null) round = step(round, { cat: cat(round), butler: butler(round) }, 1 / STEPS_PER_SECOND, TUNING).round;
+  return round;
 }
 
-test('every plan answers with directions and a press that a keyboard can give', () => {
-  const round = { ...createRoundState('duo', TUNING, 1), introSecondsLeft: 0 };
-  for (const [name, plan] of Object.entries(PLANS)) {
-    for (const index of [0, 1]) {
-      const { x, y, act } = plan(round, index);
-      assert.ok([-1, 0, 1].includes(x) && [-1, 0, 1].includes(y) && typeof act === 'boolean', name);
-    }
-  }
+// 猫用 catPlan、管家用 butlerPlan 的时候，猫赢了百分之几
+function catShare(catPlan, butlerPlan) {
+  const plans = { cat: CAT_PLANS[catPlan], butler: BUTLER_PLANS[butlerPlan] };
+  const seeds = Array.from({ length: ROUNDS_A_CELL }, (unused, index) => index * 7919 + 1);
+  const isCat = (seed) => playRound((role, own) => createComputer(role, plans[role], COMPETENT, TUNING, own), seed).winner === 'cat';
+  return (100 * seeds.filter(isCat).length) / ROUNDS_A_CELL;
+}
+
+test('a computer waits while the name of the round shows', () => {
+  for (const role of ['cat', 'butler']) assert.deepEqual(createSeatComputer(role, TUNING, 1)(createRoundState(TUNING, 1)), { x: 0, y: 0, act: false });
 });
 
-test('a bot sees the other player as they were REACTION_SECONDS ago, and itself as it is now', () => {
-  const viewer = createViewer(STEPS_PER_SECOND);
-  const base = createRoundState('duo', TUNING, 1);
-  const at = (x) => ({ ...base, players: base.players.map((player) => ({ ...player, x })) });
-  const delaySteps = Math.round(REACTION_SECONDS * STEPS_PER_SECOND);
-  for (let count = 0; count <= delaySteps + 5; count += 1) viewer.remember(at(count));
-  const seen = viewer.see(at(delaySteps + 5), 0);
-  assert.equal(seen.players[0].x, delaySteps + 5);
-  assert.equal(seen.players[1].x, 5);
+test('each seat of the computer plays: the cat breaks china and the butler saves some', () => {
+  const round = playRound((role, seed) => createSeatComputer(role, TUNING, seed), 5);
+  assert.ok(round.broken > 0 && round.saved > 0, `${round.broken} broken, ${round.saved} saved`);
 });
 
-test('the three plans of round 1 make a circle, and one key alone loses to each of them', () => {
-  const { turnAndHunt, runAndEat, guardThePad, oneKey } = PLANS;
-  for (const [winner, loser] of [[guardThePad, turnAndHunt], [turnAndHunt, runAndEat]]) assert.ok(leadOf(winner, loser) > 0);
-  for (const plan of [turnAndHunt, runAndEat, guardThePad]) assert.ok(leadOf(plan, oneKey) >= 90);
+test('the same seed gives the same round', () => {
+  const play = () => playRound((role, seed) => createSeatComputer(role, TUNING, seed), 9);
+  assert.deepEqual(play(), play());
+});
+
+test('the best plan of each role has an answer, and one key alone wins nothing for the cat', () => {
+  assert.ok(catShare('strikeFar', 'followCat') <= 40);
+  assert.ok(catShare('strikeFar', 'tidyUp') >= 60);
+  assert.equal(catShare('oneKey', 'tidyUp'), 0);
 });

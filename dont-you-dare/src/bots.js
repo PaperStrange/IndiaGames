@@ -1,165 +1,185 @@
-// 自动操作的玩家，纯函数，不依赖 Phaser：看到一局，返回这一刻的操作。浏览器检查用它们代替两个人，tests/balance.mjs 用它们比较计划。
-//
-// view 是 bot 看到的一局，形状与 rules.js 的 round 相同，只有对手的部分是 REACTION_SECONDS 之前的样子（见 createViewer）。
-// 返回的操作是 { x, y, act }：x 与 y 是 -1、0 或 1，表示按住的方向；act 为 true 时按一次动作键。
-import { canPounce, HUNTER_OF, hunterIndex } from './rules.js';
-import { TUNING } from './tuning.js';
+// 自动操作的玩家，纯函数，不依赖 Phaser。没有人的 seat 由它们操作，model/tables.mjs 用它们比较计划，浏览器检查用它们代替两个人。
+// 每个计划是 (self, tuning) => (view) => { x, y, act }，每一步（见 steps.js）调用一次。view 是看到的一局，对手与远处的瓷器是 reactionSeconds 之前的样子。
+import { isTouchable, slotX, takeRandom } from './rules.js';
+import { STEPS_PER_SECOND } from './steps.js';
 
-export const REACTION_SECONDS = 0.3;
+const STEP_SECONDS = 1 / STEPS_PER_SECOND;
+
+// misreadPixels：看对手位置的最大误差；latestPressSeconds：按下与放开最多晚多久；slipShare：选错目标的份额；earlyReleaseShare：cat 放开得太早、china 又站回去的份额
+export const COMPETENT = { reactionSeconds: 0.3, misreadPixels: 60, latestPressSeconds: 0.25, slipShare: 0.25, earlyReleaseShare: 0 };
+export const BEGINNER = { reactionSeconds: 0.55, misreadPixels: 140, latestPressSeconds: 0.6, slipShare: 0.4, earlyReleaseShare: 0.3 };
+const FORM_SPREAD = 0.8;
+
+const NEAR_PIXELS = 100;
+const ARRIVED_PIXELS = 14;
 const REST = { x: 0, y: 0, act: false };
-const DIRECTIONS = [-1, 0, 1].flatMap((x) => [-1, 0, 1].map((y) => ({ x, y }))).filter(({ x, y }) => x !== 0 || y !== 0);
-// 与目标的距离在一个轴上小于这个值时，不再按这个轴的方向键
-const ARRIVED_WORLD_PIXELS = 10;
-const POUNCE_WORLD_PIXELS = TUNING.pounce.speed * TUNING.pounce.seconds;
-// 逃跑的时候往前看这么远，选出离追的玩家最远的方向
-const LOOK_AHEAD_WORLD_PIXELS = 130;
+const HOLD = { x: 0, y: 0, act: true };
+const toward = (from, to) => ({ x: Math.abs(to - from) <= ARRIVED_PIXELS ? 0 : Math.sign(to - from), y: 0, act: false });
 
-const distanceBetween = (from, to) => Math.hypot(to.x - from.x, to.y - from.y);
-const axisToward = (from, to) => (Math.abs(to - from) <= ARRIVED_WORLD_PIXELS ? 0 : Math.sign(to - from));
-const walkTo = (player, goal) => ({ x: axisToward(player.x, goal.x), y: axisToward(player.y, goal.y), act: false });
+const slotsWhere = ({ china }, isWanted) => china.flatMap((piece, slot) => (isWanted(piece) ? [slot] : []));
+const best = (slots, value) => slots.reduce((chosen, slot) => (chosen === null || value(slot) > value(chosen) ? slot : chosen), null);
+const isUpright = ({ state }) => state === 'standing' || state === 'pushed';
+const isRocking = ({ state }) => state === 'rocking';
 
-// 按住的方向与到目标的方向之间的 cos 值，1 表示正对着目标
-function aim({ x, y }, from, to) {
-  const length = Math.hypot(x, y) * distanceBetween(from, to);
-  return length === 0 ? 0 : (x * (to.x - from.x) + y * (to.y - from.y)) / length;
-}
-
-// 离开 rival，同时尽量靠近 goal。goalShare 是靠近 goal 的比重，从 0 到 1
-function walkAway(player, rival, goal, goalShare) {
-  const { left, right, top, bottom } = TUNING.field;
-  let chosen = REST;
-  let chosenValue = -Infinity;
-  for (const { x, y } of DIRECTIONS) {
-    const share = LOOK_AHEAD_WORLD_PIXELS / Math.hypot(x, y);
-    const next = { x: Math.min(right, Math.max(left, player.x + x * share)), y: Math.min(bottom, Math.max(top, player.y + y * share)) };
-    const value = distanceBetween(next, rival) - (goal === null ? 0 : goalShare * distanceBetween(next, goal));
-    if (value > chosenValue) {
-      chosen = { x, y, act: false };
-      chosenValue = value;
+// ---- cat ----
+// choose(view, x) 返回 { slot, isFull }：推哪一件，以及推到掉下去还是只推到摇晃
+const catPlan = (choose) => (self, tuning) => {
+  let job = null;
+  return (view) => {
+    const { cat, china } = view;
+    const isDone = job !== null && !job.isFull && job.heldSeconds >= job.holdSeconds;
+    if (isDone || (job !== null && !isTouchable(china[job.slot]))) {
+      job = null;
+      // 放开按键的这一刻
+      if (isDone) return REST;
     }
-  }
-  return chosen;
-}
-
-// 离 player 最近的、踩上去就会成为 animal 的 pad
-const findPad = (animal, player) =>
-  TUNING.pads
-    .filter((pad) => pad.animal === animal)
-    .reduce((nearest, pad) => (distanceBetween(player, pad) < distanceBetween(player, nearest) ? pad : nearest));
-
-// 最近的 cheese，离对手更近的那些算作更远。一块也没有的时候返回 null
-function chooseCheese(view, player, rival) {
-  let chosen = null;
-  let chosenCost = Infinity;
-  for (const cheese of view.cheeses) {
-    if (cheese.restSecondsLeft > 0) continue;
-    const own = distanceBetween(player, cheese);
-    const cost = own + (distanceBetween(rival, cheese) < own ? 300 : 0);
-    if (cost < chosenCost) {
-      chosen = cheese;
-      chosenCost = cost;
+    if (job === null) {
+      const choice = choose(view, tuning);
+      if (choice === null) return REST;
+      const slips = takeRandom(self) < self.skill.slipShare;
+      const slots = slotsWhere(view, isTouchable);
+      const slot = slips ? slots[Math.floor(takeRandom(self) * slots.length)] : choice.slot;
+      const late = takeRandom(self) * self.skill.latestPressSeconds;
+      job = { ...choice, slot, waitSeconds: late, heldSeconds: 0, holdSeconds: tuning.push.rockSeconds + 0.02 + takeRandom(self) * self.skill.latestPressSeconds };
+      if (takeRandom(self) < self.skill.earlyReleaseShare) Object.assign(job, { isFull: false, holdSeconds: tuning.push.rockSeconds * 0.6 });
     }
-  }
-  return chosen;
-}
-
-// 一个计划由几个距离（world 像素）与一个选择组成：
-//   chases  对手在这个距离以内时追他，更远的时候让两个人变成同样的动物，然后去吃 cheese
-//   guards  追的时候站在对手与他需要的 pad 之间
-//   flees   追的玩家在这个距离以内时离开他
-//   turns   没有在追的时候，能让自己成为追的一方的 pad 在这个距离以内就走过去
-//   leaps   对手在这个距离以内时扑过去或者扑开，0 表示从不 pounce
-export const createPlan = ({ chases, guards, flees, turns, leaps }) => (view, index) => {
-  const player = view.players[index];
-  const rival = view.players[1 - index];
-  const hunter = hunterIndex(view);
-  const distance = distanceBetween(player, rival);
-  const mayLeap = canPounce(view, index) && distance <= leaps;
-  const cheese = chooseCheese(view, player, rival);
-
-  if (hunter === index) {
-    // 正在追的玩家不能吃 cheese，所以他踩上对手那种动物的 pad，两个人就谁也不追谁
-    if (distance > chases) return walkTo(player, findPad(rival.animal, player));
-    const escape = guards ? findPad(HUNTER_OF[player.animal], rival) : null;
-    // 对手离他需要的 pad 比自己离对手更近时，站到两者之间
-    const goal =
-      escape !== null && distance > 200
-        ? { x: rival.x + (escape.x - rival.x) * 0.45, y: rival.y + (escape.y - rival.y) * 0.45 }
-        : { x: rival.x + rival.velocityX * REACTION_SECONDS, y: rival.y + rival.velocityY * REACTION_SECONDS };
-    const move = walkTo(player, goal);
-    return { ...move, act: mayLeap && aim(move, player, rival) > 0.8 };
-  }
-
-  const pad = findPad(HUNTER_OF[rival.animal], player);
-  const padDistance = distanceBetween(player, pad);
-  if (hunter !== null && distance <= flees) {
-    // 离开的方向仍然偏向能让自己追他的 pad；对手挡在前面时先绕开他
-    const move = walkAway(player, rival, padDistance <= turns ? pad : cheese, 0.7);
-    return { ...move, act: mayLeap && aim(move, player, rival) < 0.2 };
-  }
-  if (padDistance <= turns) return walkTo(player, pad);
-  return cheese === null ? REST : walkTo(player, cheese);
-};
-
-const FAR = 2000;
-const LEAP_NEAR = POUNCE_WORLD_PIXELS + TUNING.catch.distance - 20;
-
-const NEAR_PAD = 350;
-
-// 每一项前面的一句是玩家会怎样描述这个计划
-export const PLANS = {
-  // 附近有 pad 就换成追的一方，然后一直追
-  turnAndHunt: createPlan({ chases: FAR, guards: false, flees: 220, turns: NEAR_PAD, leaps: LEAP_NEAR }),
-  // 一直逃，一直吃；轮到自己追的时候才追
-  runAndEat: createPlan({ chases: FAR, guards: false, flees: 220, turns: 0, leaps: LEAP_NEAR }),
-  // 变成与对手同样的动物，安安静静地吃
-  makePeace: createPlan({ chases: 0, guards: false, flees: 220, turns: NEAR_PAD, leaps: LEAP_NEAR }),
-  // 追的时候挡住对手需要的 pad
-  guardThePad: createPlan({ chases: FAR, guards: true, flees: 220, turns: NEAR_PAD, leaps: LEAP_NEAR }),
-  // 不管多远，先去 pad
-  padFirst: createPlan({ chases: FAR, guards: false, flees: 220, turns: FAR, leaps: LEAP_NEAR }),
-  // 从来不追：总是走向 cheese，被追的时候去踩有圆环的 pad
-  neverHunt: (view, index) => {
-    const player = view.players[index];
-    const rival = view.players[1 - index];
-    if (hunterIndex(view) === 1 - index) return walkTo(player, findPad(HUNTER_OF[rival.animal], player));
-    const cheese = chooseCheese(view, player, rival);
-    return cheese === null ? REST : walkTo(player, cheese);
-  },
-  // 只用动作键：站着不动，能扑就扑
-  oneKey: (view, index) => ({ x: 0, y: 0, act: canPounce(view, index) }),
-  stand: () => REST,
-};
-
-// bot 每过这么多步重新决定一次方向，人的手也不会每 1/60 秒换一次方向
-const STEPS_PER_DECISION = 5;
-
-// 按照 plan 操作玩家 index 的电脑。每一步调用一次 decide(round)，返回这一步的 { x, y, act }。
-// 标题画面上的单人游戏与 tests/duel.mjs 使用它
-export function createComputer(plan, index, stepsPerSecond) {
-  const viewer = createViewer(stepsPerSecond);
-  let input = REST;
-  let stepNumber = 0;
-  return {
-    decide(round) {
-      viewer.remember(round);
-      // 按下是一瞬间的事，方向一直按住到下一次决定
-      input = stepNumber % STEPS_PER_DECISION === 0 ? plan(viewer.see(round, index), index) : { ...input, act: false };
-      stepNumber += 1;
-      return input;
-    },
+    const move = toward(cat.x, slotX(job.slot, tuning));
+    if (move.x !== 0) return move;
+    if (job.waitSeconds > 0) {
+      job.waitSeconds -= STEP_SECONDS;
+      return REST;
+    }
+    job.heldSeconds += STEP_SECONDS;
+    return HOLD;
   };
+};
+
+const farFrom = (x, tuning) => (slot) => Math.abs(slotX(slot, tuning) - x);
+const mattering = (view, tuning) => slotsWhere(view, isTouchable).filter((slot) => !tuning.cushionSlots.includes(slot));
+
+const strikeFar = (view, tuning) => {
+  const slot = best(mattering(view, tuning), farFrom(view.butler.x, tuning));
+  return slot === null ? null : { slot, isFull: true };
+};
+
+const rockAll = (view, tuning) => {
+  const slots = slotsWhere(view, isUpright).filter((slot) => !tuning.cushionSlots.includes(slot));
+  const slot = best(slots, (candidate) => -farFrom(view.cat.x, tuning)(candidate) + 0.5 * Math.min(300, farFrom(view.butler.x, tuning)(candidate)));
+  return slot === null ? null : { slot, isFull: false };
+};
+
+// 先让一件摇晃，把 butler 引过去，再推离它最远的那一件
+const baitThenStrike = (view, tuning) => {
+  const rocking = slotsWhere(view, isRocking);
+  const upright = slotsWhere(view, isUpright).filter((slot) => !tuning.cushionSlots.includes(slot));
+  if (upright.length === 0) return strikeFar(view, tuning);
+  if (rocking.length === 0) return { slot: best(upright, (slot) => -Math.abs(farFrom(view.butler.x, tuning)(slot) - 200)), isFull: false };
+  const baitX = slotX(rocking[0], tuning);
+  return { slot: best(upright, (slot) => farFrom(baitX, tuning)(slot) + 0.5 * farFrom(view.butler.x, tuning)(slot)), isFull: true };
+};
+
+const pushNearest = (view, tuning) => {
+  const slot = best(slotsWhere(view, isTouchable), (candidate) => -farFrom(view.cat.x, tuning)(candidate));
+  return slot === null ? null : { slot, isFull: true };
+};
+
+// ---- butler ----
+const arrivalSeconds = (view, slot, tuning) => Math.max(0, farFrom(view.butler.x, tuning)(slot) - tuning.butler.trayReach + ARRIVED_PIXELS) / tuning.butler.speed;
+
+// 每个计划都会去接还来得及的 china；wander(view) 决定其余时间站在哪里、扶不扶
+const butlerPlan = (wander) => (self, tuning) => {
+  let waitSeconds = 0;
+  let decision = REST;
+  let decideInSeconds = 0;
+  return (view) => {
+    decideInSeconds -= STEP_SECONDS;
+    if (decideInSeconds > 0 && !decision.act) return decision;
+    decideInSeconds = 0.08;
+    const falling = slotsWhere(view, ({ state }) => state === 'falling').filter(
+      (slot) => !tuning.cushionSlots.includes(slot) && arrivalSeconds(view, slot, tuning) <= view.china[slot].secondsLeft,
+    );
+    const urgent = best(falling, (slot) => -view.china[slot].secondsLeft);
+    const next = urgent === null ? wander(view, tuning) : toward(view.butler.x, slotX(urgent, tuning));
+    if (next.act && !decision.act) {
+      // 按下之前晚一点；这段时间里站着
+      if (waitSeconds <= 0) waitSeconds = 0.01 + takeRandom(self) * self.skill.latestPressSeconds;
+      waitSeconds -= STEP_SECONDS;
+      decideInSeconds = 0;
+      if (waitSeconds > 0) return REST;
+    }
+    if (!next.act && !decision.act && next.x !== 0 && takeRandom(self) < self.skill.slipShare * 0.5) {
+      // 走错一小段
+      decideInSeconds = 0.2;
+      decision = { ...next, x: -next.x };
+      return decision;
+    }
+    decision = next;
+    return next;
+  };
+};
+
+const middleX = ({ shelf }) => shelf.left + ((shelf.count - 1) * shelf.gap) / 2;
+
+function putBackNearest(view, tuning, isWanted = () => true) {
+  const slots = slotsWhere(view, isRocking).filter((slot) => !tuning.cushionSlots.includes(slot) && isWanted(slot) && arrivalSeconds(view, slot, tuning) < view.china[slot].secondsLeft + tuning.fallingSeconds);
+  const slot = best(slots, (candidate) => -farFrom(view.butler.x, tuning)(candidate));
+  if (slot === null) return null;
+  const move = toward(view.butler.x, slotX(slot, tuning));
+  return Math.abs(slotX(slot, tuning) - view.butler.x) <= tuning.butler.trayReach - 10 ? HOLD : move;
 }
 
-// 记住过去的一局。remember 每一步调用一次；see(round, index) 返回玩家 index 看到的样子，对手的位置与动物是 REACTION_SECONDS 之前的
-export function createViewer(stepsPerSecond) {
-  const delaySteps = Math.round(REACTION_SECONDS * stepsPerSecond);
+const atHand = (view, tuning) => (slot) => farFrom(view.butler.x, tuning)(slot) <= tuning.butler.trayReach;
+const nearMiddle = (tuning) => (slot) => farFrom(middleX(tuning), tuning)(slot) <= 1.6 * tuning.shelf.gap;
+
+// 跟着 cat 走，站到它下面之后才扶手边摇晃的那一件
+const followCat = (view, tuning) =>
+  (Math.abs(view.cat.x - view.butler.x) < 80 ? putBackNearest(view, tuning, atHand(view, tuning)) : null) ?? toward(view.butler.x, view.cat.x);
+const tidyUp = (view, tuning) => putBackNearest(view, tuning) ?? REST;
+// 站在中间，只扶中间四件
+const holdMiddle = (view, tuning) => putBackNearest(view, tuning, nearMiddle(tuning)) ?? toward(view.butler.x, middleX(tuning));
+
+export const CAT_PLANS = {
+  strikeFar: catPlan(strikeFar),
+  rockAll: catPlan(rockAll),
+  baitThenStrike: catPlan(baitThenStrike),
+  // 只按动作键
+  oneKey: () => () => HOLD,
+};
+export const BUTLER_PLANS = {
+  followCat: butlerPlan(followCat),
+  tidyUp: butlerPlan(tidyUp),
+  holdMiddle: butlerPlan(holdMiddle),
+  oneKey: () => () => HOLD,
+};
+// 新手：去推最近的一件；去最近的一件摇晃的 china 那里
+export const BEGINNER_CAT = catPlan(pushNearest);
+export const BEGINNER_BUTLER = butlerPlan(tidyUp);
+
+// role 是 'cat' 或 'butler'。每一步调用一次 decide(round)
+export function createComputer(role, plan, skill, tuning, randomSeed) {
+  const self = { randomSeed: randomSeed >>> 0, skill };
+  // 同一个人每一局的手感不同：失误的大小在平均值的 1 - FORM_SPREAD 到 1 + FORM_SPREAD 倍之间
+  const form = 1 + (takeRandom(self) * 2 - 1) * FORM_SPREAD;
+  self.skill = { ...skill, latestPressSeconds: skill.latestPressSeconds * form, slipShare: skill.slipShare * form };
+  const act = plan(self, tuning);
   const history = [];
-  return {
-    remember({ players }) {
-      history.push(players);
-      if (history.length > delaySteps + 1) history.shift();
-    },
-    see: (round, index) => ({ ...round, players: round.players.map((player, position) => (position === index ? player : history[0][position])) }),
+  const delaySteps = Math.round(skill.reactionSeconds / STEP_SECONDS);
+  const rival = role === 'cat' ? 'butler' : 'cat';
+  let misread = 0;
+  let stepNumber = 0;
+  return (round) => {
+    if (round.introSecondsLeft > 0) return REST;
+    history.push(round);
+    if (history.length > delaySteps + 1) history.shift();
+    if (stepNumber % 30 === 0) misread = (takeRandom(self) * 2 - 1) * skill.misreadPixels;
+    stepNumber += 1;
+    const old = history[0];
+    const isNear = (slot) => role === 'cat' || Math.abs(slotX(slot, tuning) - round.butler.x) <= NEAR_PIXELS;
+    const seenChina = round.china.map((piece, slot) => (isNear(slot) ? piece : old.china[slot]));
+    return act({ ...round, china: seenChina, [rival]: { ...old[rival], x: old[rival].x + misread } });
   };
 }
+
+// 没有人的 seat：两个角色都是新手
+export const createSeatComputer = (role, tuning, randomSeed) =>
+  createComputer(role, role === 'cat' ? BEGINNER_CAT : BEGINNER_BUTLER, BEGINNER, tuning, randomSeed);

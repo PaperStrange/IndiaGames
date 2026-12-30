@@ -90,7 +90,6 @@ export const bite = {
     },
     shelf: { board: 'black', edge: 'white' },
     cushion: { fill: 'violet', outline: 'black', decor: 'white' },
-    thread: { line: 'white', knot: 'lime' },
   },
 
   grounds: {

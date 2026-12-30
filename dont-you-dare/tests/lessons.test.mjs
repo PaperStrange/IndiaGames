@@ -2,21 +2,17 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LESSONS, nextLesson } from '../src/lessons.js';
 import { LOCALES, resources } from '../src/locales.js';
+import { PLAYER_ROLES } from '../src/modes.js';
 
-const ids = LESSONS.map(({ id }) => id);
+const nextId = (learned, role) => nextLesson(new Set(learned), role)?.id;
 
-const nextId = (learned, isHunter) => nextLesson(new Set(learned), isHunter)?.id;
-
-test('each role has its own lesson first, and the pounce after it', () => {
-  assert.equal(nextId([], true), 'catch');
-  assert.equal(nextId([], false), 'turn');
-  assert.equal(nextId(['catch'], true), 'pounce');
-  assert.equal(nextId(['turn'], false), 'pounce');
-  for (const isHunter of [true, false]) assert.equal(nextId(ids, isHunter), undefined);
-});
-
-test('the hunter never reads the lesson about the picture with the ring', () => {
-  for (const learned of [[], ['catch'], ['pounce'], ['catch', 'pounce']]) assert.notEqual(nextId(learned, true), 'turn');
+test('each role has its own lessons, one after the other, until all of them are learned', () => {
+  assert.equal(nextId([], 'cat'), 'push');
+  assert.equal(nextId(['push'], 'cat'), 'rock');
+  assert.equal(nextId([], 'butler'), 'catch');
+  assert.equal(nextId(['catch'], 'butler'), 'putBack');
+  const ids = LESSONS.map(({ id }) => id);
+  for (const role of PLAYER_ROLES) assert.equal(nextId(ids, role), undefined);
   assert.equal(new Set(ids).size, ids.length, 'every lesson has its own id');
 });
 

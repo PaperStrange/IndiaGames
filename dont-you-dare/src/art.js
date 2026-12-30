@@ -150,27 +150,8 @@ export function addShelf(scene, { left, right, top, bottom }) {
   return graphics;
 }
 
-// 把两件瓷器连在一起的线，每一件有一个结。draw([{ from, to }]) 重新画出全部的线
-export function addThreads(scene) {
-  const { line, knot } = look.figures.thread;
-  const graphics = scene.add.graphics();
-  return (pairs) => {
-    graphics.clear();
-    for (const { from, to } of pairs) {
-      const middle = { x: (from.x + to.x) / 2, y: Math.max(from.y, to.y) + 70 };
-      const curve = Array.from({ length: 17 }, (unused, index) => {
-        const share = index / 16;
-        const rest = 1 - share;
-        return {
-          x: rest * rest * from.x + 2 * rest * share * middle.x + share * share * to.x,
-          y: rest * rest * from.y + 2 * rest * share * middle.y + share * share * to.y,
-        };
-      });
-      graphics.lineStyle(4, INK_NUMBERS[line]).strokePoints(curve);
-      graphics.fillStyle(INK_NUMBERS[knot]).fillCircle(from.x, from.y, 8).fillCircle(to.x, to.y, 8);
-    }
-  };
-}
+// 地上的影子，中心在 (x, y)
+export const addShadow = (scene, x, y) => scene.add.ellipse(x, y, 110, 20, INK_NUMBERS[look.figures.shelf.board]);
 
 // 新建一个 canvas texture，(0, 0) 移到 foot 之后由 draw(context) 画出图形
 function createCanvasTexture(scene, key, { width, height, foot }, draw) {

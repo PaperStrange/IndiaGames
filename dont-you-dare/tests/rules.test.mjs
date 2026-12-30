@@ -1,198 +1,149 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DEFAULT_MODE, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
-import { ANIMALS, canPounce, createRoundState, HUNTER_OF, hunterIndex, PREY, roundResult, step, turningAnimal } from '../src/rules.js';
+import { CHINA_STATES, createRoundState, kindOf, roundResult, slotX, step } from '../src/rules.js';
 import { STEPS_PER_SECOND } from '../src/steps.js';
 import { roundNameOf, ROUNDS, SECOND_VERSIONS, tuneRound, TUNING } from '../src/tuning.js';
 
 const SECONDS = 1 / STEPS_PER_SECOND;
-const REST = { x: 0, y: 0, act: false };
-const FAR_AWAY = { x: 1200, y: 600 };
+const REST = { x: 0, act: false };
+const HOLD = { x: 0, act: true };
+const LEFT = { x: -1, act: false };
+const RIGHT = { x: 1, act: false };
+const FAR_SLOT = 0;
+const CUSHIONS = tuneRound('cushions');
 
-// 走 seconds 秒，每一步使用同样的 inputs。返回最后的 round 与途中的全部 events
-function run(round, inputs, seconds, tuning = TUNING) {
+// 走 seconds 秒，每一步使用同样的操作。返回最后的 round 与途中的全部 events
+function run(round, { cat = REST, butler = REST }, seconds, tuning = TUNING) {
   const events = [];
   let current = round;
   for (let count = Math.round(seconds * STEPS_PER_SECOND); count > 0; count -= 1) {
-    const next = step(current, inputs, SECONDS, tuning);
+    const next = step(current, { cat, butler }, SECONDS, tuning);
     current = next.round;
     events.push(...next.events);
   }
   return { round: current, events };
 }
 
-// 名字的时间已经过去、场地上没有 cheese 的一局。players[index] 是玩家 index 要改变的部分
-function openRound(players, { seed = 1, tuning = TUNING } = {}) {
-  const { round } = run(createRoundState('duo', tuning, seed, 0), [REST, REST], tuning.introSeconds, tuning);
-  return {
-    ...round,
-    players: round.players.map((player, index) => ({ ...player, ...players[index] })),
-    cheeses: round.cheeses.map((cheese) => ({ ...cheese, restSecondsLeft: 100 })),
-  };
+// 名字的时间已经过去的一局。butlerSlot 是管家站在下面的位置
+function openRound({ tuning = TUNING, butlerSlot = 3 } = {}) {
+  const round = createRoundState(tuning, 1);
+  return { ...round, introSecondsLeft: 0, butler: { ...round.butler, x: slotX(butlerSlot, tuning) } };
 }
 const idsOf = (events) => events.map(({ id }) => id);
+const MOMENT = 0.05;
+const { push, rockingSeconds, fallingSeconds, putBackSeconds, caughtSeconds, restockSeconds } = TUNING;
 
 test('every offered mode has a number of people, and the title opens with one of them', () => {
   for (const mode of OFFERED_MODES) assert.ok(MODE_PLAYER_COUNTS[mode] > 0);
   assert.ok(OFFERED_MODES.includes(DEFAULT_MODE));
-  assert.throws(() => createRoundState('trio', TUNING, 1), /Unknown mode "trio"/);
 });
 
-test('the three animals make a circle: each one hunts one and fears the other', () => {
-  for (const animal of ANIMALS) {
-    assert.equal(PREY[PREY[PREY[animal]]], animal);
-    assert.equal(HUNTER_OF[PREY[animal]], animal);
-  }
+test('nobody moves and the clock stands still while the name of the round shows', () => {
+  const start = createRoundState(TUNING, 1);
+  const { round, events } = run(start, { cat: { x: 1, act: true }, butler: LEFT }, TUNING.introSeconds - MOMENT);
+  assert.deepEqual({ ...round, introSecondsLeft: 0 }, { ...start, introSecondsLeft: 0 });
+  assert.deepEqual(events, []);
+  assert.deepEqual(idsOf(run(round, {}, 2 * MOMENT).events), ['go']);
 });
 
-test('hunterIndex names the hunter for all nine pairs', () => {
-  for (const one of ANIMALS) {
-    for (const two of ANIMALS) {
-      const expected = one === two ? null : PREY[one] === two ? 0 : 1;
-      assert.equal(hunterIndex({ players: [{ animal: one }, { animal: two }] }), expected, `${one} and ${two}`);
-    }
-  }
+test('a step leaves the round before it as it was', () => {
+  const before = openRound();
+  const copy = structuredClone(before);
+  step(before, { cat: HOLD, butler: RIGHT }, SECONDS, TUNING);
+  assert.deepEqual(before, copy);
 });
 
-test('the ringed picture turns the chase round for the one who steps on it', () => {
-  for (const one of ANIMALS) {
-    for (const two of ANIMALS) {
-      const round = { players: [{ animal: one }, { animal: two }] };
-      const runner = 1 - (hunterIndex(round) ?? 1);
-      const players = round.players.map((player, index) => (index === runner ? { animal: turningAnimal(round) } : player));
-      assert.equal(hunterIndex({ players }), runner, `${one} and ${two}`);
-    }
-  }
+test('both walk at their own speed and stop at the ends of the shelf', () => {
+  const { round } = run(openRound(), { cat: RIGHT, butler: LEFT }, 1);
+  assert.ok(Math.abs(round.cat.x - (TUNING.cat.startX + TUNING.cat.speed)) < 0.001);
+  assert.ok(Math.abs(round.butler.x - (slotX(3, TUNING) - TUNING.butler.speed)) < 0.001);
+  const ends = run(openRound(), { cat: RIGHT, butler: LEFT }, 5).round;
+  assert.equal(ends.cat.x, slotX(TUNING.shelf.count - 1, TUNING));
+  assert.equal(ends.butler.x, slotX(0, TUNING));
 });
 
-test('a round begins with a hunt: the named player hunts, and without a name both come up', () => {
-  const hunters = new Set();
-  const animals = new Set();
-  for (let seed = 1; seed <= 60; seed += 1) {
-    assert.equal(hunterIndex(createRoundState('duo', TUNING, seed, 1)), 1);
-    const round = createRoundState('duo', TUNING, seed);
-    hunters.add(hunterIndex(round));
-    animals.add(round.players[0].animal);
-  }
-  assert.deepEqual(hunters, new Set([0, 1]));
-  assert.deepEqual(animals, new Set(ANIMALS));
+test('a held push moves the china, rocks it, and sends it down', () => {
+  const pushed = run(openRound(), { cat: HOLD }, push.rockSeconds - MOMENT);
+  assert.equal(pushed.round.china[FAR_SLOT].state, 'pushed');
+  const rocking = run(pushed.round, { cat: HOLD }, 2 * MOMENT);
+  assert.equal(rocking.round.china[FAR_SLOT].state, 'rocking');
+  const broken = run(rocking.round, { cat: HOLD }, push.fallSeconds - push.rockSeconds + fallingSeconds);
+  assert.deepEqual(idsOf([...pushed.events, ...rocking.events, ...broken.events]), ['push', 'rock', 'fall', 'break']);
+  assert.equal(broken.round.broken, 1);
 });
 
-test('the same seed and the same keys give the same round', () => {
-  const play = (seed) => run(createRoundState('duo', TUNING, seed), [{ x: 1, y: 0, act: true }, { x: 0, y: -1, act: true }], 12).round;
-  assert.deepEqual(play(5), play(5));
-  assert.notDeepEqual(play(5).cheeses, play(6).cheeses);
+test('china that is let go too early slides back, and the slide can be seen', () => {
+  const pushed = run(openRound(), { cat: HOLD }, push.rockSeconds / 2).round;
+  const sliding = run(pushed, {}, MOMENT).round.china[FAR_SLOT];
+  assert.equal(sliding.state, 'standing');
+  assert.ok(sliding.slideSeconds > 0 && sliding.slideSeconds < push.rockSeconds / 2);
+  assert.equal(run(pushed, {}, 1).round.china[FAR_SLOT].slideSeconds, 0);
 });
 
-test('while the name shows, the clock and the players stand still and a pounce is refused', () => {
-  const start = createRoundState('duo', TUNING, 1);
-  const { round, events } = run(start, [{ x: 1, y: 0, act: true }, REST], TUNING.introSeconds - SECONDS);
-  assert.equal(round.secondsLeft, TUNING.roundSeconds);
-  assert.equal(round.players[0].x, start.players[0].x);
-  assert.deepEqual(new Set(idsOf(events)), new Set(['refused']));
-  assert.deepEqual(idsOf(run(round, [REST, REST], SECONDS).events), ['go']);
+test('rocking china falls by itself, breaks, and a new piece stands there after the wait', () => {
+  const rocking = run(openRound(), { cat: HOLD }, push.rockSeconds + MOMENT).round;
+  const broken = run(rocking, {}, rockingSeconds + fallingSeconds + MOMENT);
+  assert.deepEqual(idsOf(broken.events), ['fall', 'break']);
+  assert.equal(broken.round.china[FAR_SLOT].state, 'empty');
+  assert.equal(run(broken.round, {}, restockSeconds + MOMENT).round.china[FAR_SLOT].state, 'standing');
 });
 
-test('the hunter walks a little faster than the one who runs', () => {
-  const round = openRound([{ animal: 'mouse', x: 100, y: 200 }, { animal: 'elephant', x: 100, y: 600 }]);
-  const { round: after } = run(round, [{ x: 1, y: 0, act: false }, { x: 1, y: 0, act: false }], 1);
-  const [hunted, ran] = after.players.map(({ x }) => x - 100);
-  assert.ok(hunted > ran, `${hunted} and ${ran}`);
-  assert.ok(Math.abs(hunted - TUNING.player.huntSpeed) < 25);
+test('the butler steadies rocking china that he holds long enough', () => {
+  const rocking = run(openRound({ butlerSlot: FAR_SLOT }), { cat: HOLD }, push.rockSeconds + MOMENT).round;
+  const letGo = run(rocking, { butler: HOLD }, putBackSeconds - MOMENT).round;
+  assert.equal(run(letGo, {}, MOMENT).round.china[FAR_SLOT].putBackSeconds, 0, 'to let go starts the work again');
+  const { round, events } = run(rocking, { butler: HOLD }, putBackSeconds + MOMENT);
+  assert.deepEqual(idsOf(events), ['putBack']);
+  assert.equal(round.china[FAR_SLOT].state, 'standing');
+  assert.equal(round.saved, 1);
 });
 
-test('a player stays inside the field', () => {
-  const { left, top } = TUNING.field;
-  const { round } = run(openRound([{ x: 100, y: 220 }, FAR_AWAY]), [{ x: -1, y: -1, act: false }, REST], 1);
-  assert.deepEqual([round.players[0].x, round.players[0].y], [left, top]);
+test('the tray catches what lands above it, without a key', () => {
+  const { round, events } = run(openRound({ butlerSlot: FAR_SLOT }), { cat: HOLD }, push.fallSeconds + fallingSeconds + MOMENT);
+  assert.deepEqual(idsOf(events), ['push', 'rock', 'fall', 'catch']);
+  assert.equal(round.china[FAR_SLOT].holder, 'tray');
+  assert.deepEqual([round.broken, round.saved], [0, 1]);
+  const back = run(round, {}, caughtSeconds + MOMENT).round.china[FAR_SLOT];
+  assert.deepEqual([back.state, back.holder], ['standing', null]);
 });
 
-test('a pounce leaps in the held direction, and the key rests after it', () => {
-  const round = openRound([{ x: 300, y: 400 }, FAR_AWAY]);
-  const { round: leaping, events } = run(round, [{ x: 1, y: 0, act: true }, REST], SECONDS);
-  assert.deepEqual(idsOf(events), ['pounce']);
-  assert.equal(canPounce(leaping, 0), false);
-  const { round: landed } = run(leaping, [REST, REST], TUNING.pounce.seconds - SECONDS);
-  assert.ok(Math.abs(landed.players[0].x - 300 - TUNING.pounce.speed * TUNING.pounce.seconds) < 20, `${landed.players[0].x}`);
-  assert.deepEqual(idsOf(run(landed, [{ ...REST, act: true }, REST], SECONDS).events), ['refused']);
-  assert.equal(canPounce(run(landed, [REST, REST], TUNING.pounce.cooldownSeconds).round, 0), true);
+test('in the changed round nothing breaks above a cushion', () => {
+  const { round, events } = run(openRound({ tuning: CUSHIONS }), { cat: HOLD }, push.fallSeconds + fallingSeconds + MOMENT, CUSHIONS);
+  assert.equal(events.at(-1).id, 'cushion');
+  assert.equal(round.china[FAR_SLOT].holder, 'cushion');
+  assert.deepEqual([round.broken, round.saved], [0, 0]);
 });
 
-test('stepping on a picture changes the animal, and the event names who hunts now', () => {
-  for (const { animal, x, y } of TUNING.pads) {
-    const round = openRound([{ animal: PREY[animal], x, y }, { animal, ...FAR_AWAY }]);
-    const { round: after, events } = run(round, [REST, REST], SECONDS);
-    assert.equal(after.players[0].animal, animal);
-    assert.equal(after.players[0].turns, 1);
-    assert.deepEqual(events.map(({ id, player, hunter }) => ({ id, player, hunter })), [{ id: 'turn', player: 0, hunter: null }]);
-  }
+test('the last break ends the round for the cat, the end of the clock ends it for the butler', () => {
+  const nearly = { ...openRound(), broken: TUNING.goalBroken - 1 };
+  const byCat = run(nearly, { cat: HOLD }, push.fallSeconds + fallingSeconds + MOMENT).round;
+  assert.deepEqual(roundResult(byCat, 1), { reason: 'allBroken', leader: 1, winnerRole: 'cat', broken: TUNING.goalBroken, saved: 0 });
+  assert.deepEqual(step(byCat, { cat: HOLD, butler: HOLD }, SECONDS, TUNING), { round: byCat, events: [] });
+  const byClock = run(openRound(), {}, TUNING.roundSeconds + MOMENT).round;
+  assert.deepEqual(roundResult(byClock, 1), { reason: 'timeUp', leader: 0, winnerRole: 'butler', broken: 0, saved: 0 });
 });
 
-test('the hunter catches: three points, a pause, both at home, and the caught player hunts', () => {
-  const round = openRound([{ animal: 'mouse', x: 600, y: 420 }, { animal: 'elephant', x: 640, y: 420 }]);
-  const { round: caught, events } = run(round, [REST, REST], SECONDS);
-  assert.deepEqual(events.map(({ id, player, victim, gained }) => ({ id, player, victim, gained })), [{ id: 'catch', player: 0, victim: 1, gained: 3 }]);
-  assert.equal(caught.players[0].score, TUNING.catch.score);
-  const { round: home, events: homeEvents } = run(caught, [REST, REST], TUNING.catch.stillSeconds);
-  assert.deepEqual(idsOf(homeEvents), ['home']);
-  assert.equal(hunterIndex(home), 1);
-  assert.deepEqual(home.players.map(({ x, y }) => ({ x, y })), TUNING.player.starts);
-});
-
-test('two equal animals pass each other', () => {
-  const round = openRound([{ animal: 'cat', x: 600, y: 420 }, { animal: 'cat', x: 610, y: 420 }]);
-  assert.deepEqual(run(round, [REST, REST], 1).events, []);
-});
-
-test('the one who runs eats, the hunter does not, and with equal animals the nearer one eats', () => {
-  const withCheese = (players) => ({ ...openRound(players), cheeses: [{ x: 500, y: 420, restSecondsLeft: 0 }] });
-  const eaten = (players) => run(withCheese(players), [REST, REST], SECONDS).events.map(({ id, player }) => ({ id, player }));
-  assert.deepEqual(eaten([{ animal: 'mouse', x: 500, y: 420 }, { animal: 'elephant', ...FAR_AWAY }]), []);
-  assert.deepEqual(eaten([{ animal: 'elephant', x: 500, y: 420 }, { animal: 'mouse', ...FAR_AWAY }]), [{ id: 'eat', player: 0 }]);
-  assert.deepEqual(eaten([{ animal: 'cat', x: 530, y: 420 }, { animal: 'cat', x: 505, y: 420 }]), [{ id: 'eat', player: 1 }]);
-});
-
-test('an eaten piece of cheese comes back elsewhere, away from the pictures and the players', () => {
-  const round = { ...openRound([{ animal: 'elephant', x: 500, y: 420 }, { animal: 'mouse', ...FAR_AWAY }]), cheeses: [{ x: 500, y: 420, restSecondsLeft: 0 }] };
-  const { round: eaten } = run(round, [REST, REST], SECONDS);
-  assert.ok(eaten.cheeses[0].restSecondsLeft > 0);
-  const [cheese] = run(eaten, [REST, REST], TUNING.cheese.returnSeconds).round.cheeses;
-  assert.equal(cheese.restSecondsLeft, 0);
-  for (const pad of TUNING.pads) assert.ok(Math.hypot(cheese.x - pad.x, cheese.y - pad.y) >= TUNING.cheese.padDistance);
-});
-
-test('no catch happens within the first second after both came home, in either direction', () => {
-  const { starts, speed, huntSpeed } = TUNING.player;
-  const distance = Math.hypot(starts[0].x - starts[1].x, starts[0].y - starts[1].y) - TUNING.catch.distance;
-  assert.ok(distance / (speed + huntSpeed + 2 * TUNING.pounce.speed * TUNING.pounce.seconds) > 0.8);
-});
-
-test('the clock ends every round within 60 seconds, and the result names the leader or a tie', () => {
+test('every round ends within 60 seconds, and every place has its own china', () => {
   for (const name of Object.keys(ROUNDS)) {
     const tuning = tuneRound(name);
     assert.ok(tuning.introSeconds + tuning.roundSeconds <= 60);
   }
-  const { round, events } = run(createRoundState('duo', TUNING, 3), [REST, REST], 60);
-  assert.equal(round.endReason, 'timeUp');
-  assert.equal(events.at(-1).id, 'over');
-  assert.deepEqual(step(round, [REST, REST], SECONDS, TUNING), { round, events: [] });
-  const withScores = (one, two) => ({ ...round, players: [{ ...round.players[0], score: one }, { ...round.players[1], score: two }] });
-  assert.equal(roundResult(withScores(4, 7)).leader, 1);
-  assert.equal(roundResult(withScores(8, 7)).leader, 0);
-  assert.equal(roundResult(withScores(7, 7)).leader, null);
+  const slots = Array.from({ length: TUNING.shelf.count }, (unused, slot) => slot);
+  assert.equal(new Set(slots.map(kindOf)).size, slots.length);
+  for (const { state } of openRound().china) assert.ok(CHINA_STATES.includes(state));
 });
 
 test('the third round is the changed one, and every change for the evening reaches its number', () => {
-  assert.deepEqual([1, 2, 3, 4].map(roundNameOf), ['plain', 'plain', 'cheeseParty', 'plain']);
+  assert.deepEqual([1, 2, 3, 4].map(roundNameOf), ['plain', 'plain', 'cushions', 'plain']);
   assert.deepEqual(tuneRound('plain'), TUNING);
-  assert.equal(tuneRound('cheeseParty').cheese.count, ROUNDS.cheeseParty.changes.cheese.count);
+  assert.deepEqual(CUSHIONS, { ...TUNING, ...ROUNDS.cushions.changes });
+  assert.equal(Object.keys(SECOND_VERSIONS).length, 3);
   for (const [id, changes] of Object.entries(SECOND_VERSIONS)) {
     const tuned = tuneRound('plain', id);
-    for (const [part, values] of Object.entries(changes)) {
-      for (const [key, value] of Object.entries(values)) {
-        assert.equal(tuned[part][key], value);
-        assert.notEqual(value, TUNING[part][key], `${id} changes ${part}.${key}`);
-      }
+    for (const [name, value] of Object.entries(changes)) {
+      assert.equal(tuned[name], value);
+      assert.notEqual(value, TUNING[name], `${id} changes ${name}`);
     }
   }
   assert.throws(() => tuneRound('plain', 'no-such-change'), /Unknown change/);

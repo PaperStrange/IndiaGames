@@ -26,7 +26,6 @@ const FIGURE_PARTS = {
   butler: ['coat', 'outline', 'skin', 'accent', 'tray'],
   shelf: ['board', 'edge'],
   cushion: ['fill', 'outline', 'decor'],
-  thread: ['line', 'knot'],
 };
 const FIGURE_STATES = {
   china: { states: ['steady', 'loose', 'shards'], parts: ['fill', 'outline', 'decor'] },
