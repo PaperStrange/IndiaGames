@@ -10,13 +10,14 @@
 
 export const LIGHTS = ['none', 'coral', 'mint'];
 export const MOODS = ['waiting', 'worried', 'served'];
-// 每个 view 的第 0 列与第 0 行的位置，身体的列数与行数。far 的标志在行 0 到 4 可以伸到更右边。near 没有 served
+// 每个 view 的第 0 列与第 0 行的位置，身体的列数。far 的标志在行 0 到 4 可以伸到更右边。near 没有 served
 export const VIEWS = {
-  far: { left: -136, top: -200, columnCount: 18, rowCount: 25, moods: MOODS },
-  near: { left: -136, top: -264, columnCount: 18, rowCount: 33, headRowCount: 23, moods: ['waiting', 'worried'] },
+  far: { left: -136, top: -200, columnCount: 18, moods: MOODS },
+  near: { left: -136, top: -264, columnCount: 18, moods: ['waiting', 'worried'] },
 };
 export const BODY_BLOCK = 8;
 export const FACE_BLOCK = 4;
+// 每个图形四周描边的宽度，单位是 world 像素。art.js 的其余图形也使用它，颜色是 role edge
 export const EDGE_WIDTH = 4;
 
 // 这里使用的全部 ink。null 是 look 自己的 ink，其余的是两种 ink 的混合：base 里加入 share 的 added
@@ -127,7 +128,7 @@ const FAR_PEOPLE = {
         'pppdbbbbbmmmmlllhdrr',
         'opppdbbbbmmmmllldrro',
         'oopppddbbmmmmlddrroo',
-        'ooooppppddddrrrroooo',
+        'ooooppppqqqqrrrroooo',
       ],
       eyes: { columns: [4, 12], row: 2, shapes: WIDE_EYES, pupils: { waiting: { column: 2, row: 0 }, worried: { column: 2, row: 1 } } },
       // 面粉在右边的脸颊上，边缘不齐
@@ -165,10 +166,10 @@ const FAR_PEOPLE = {
           '.bbbdpppdmqqqrdll.',
         ],
       },
-      { column: 13, row: 5, rows: ['....h', '..mlh', 'mmllh', 'gmffh', '..mlh', '....h'] },
+      { column: 13, row: 5, rows: ['....h', '..mlh', 'mmllh', 'pmffh', '..mlh', '....h'] },
     ],
     front: [
-      { column: 2, row: 7, rows: ['b', 'g'] },
+      { column: 2, row: 7, rows: ['b', 'p'] },
       { column: 3, row: 0, rows: ['bbbmmmmllh', '.bgmmmmfl.', '.bgmmmmfl.'] },
       { column: 1, row: 3, rows: ['bbbbbmmmmmlllh'] },
       // 帽子上的表盘与它的一根针
@@ -240,8 +241,8 @@ const FAR_PEOPLE = {
     face: {
       column: 3,
       rows: [
-        'dddddddddddddddddddd',
-        'dddbbbbbbmmmmmlllddd',
+        'dddddddddddddddddddf',
+        'dddbbbbbbmmmmmlllddf',
         'bbbbbbbbbmmmmmlllhhh',
         'bbbbbbbbgmmmmmlllhhh',
         'bbbbbbbbgmmmmmlllhhh',
@@ -256,7 +257,7 @@ const FAR_PEOPLE = {
         'bbbbbbbbbmmmmmlllhhh',
         'bggbbbbbbmmmmmlllffh',
         'opgggggbbmmmmmlllffo',
-        'oopgggbbddddddlfffoo',
+        'ooppggbbddddddlfffoo',
         'oooobbbbbmmmmllloooo',
       ],
       eyes: {
@@ -298,18 +299,18 @@ const FAR_PEOPLE = {
           '..bbbbpddqqqqllll.',
         ],
       },
-      { column: 13, row: 0, rows: ['....h', '...lh', '..llh', '..dlh', '.mdlh', '.mdlh', 'mmdlh', 'mmdlh', 'mfdlh', 'mfdl.', 'mfdl.', 'mfl..'] },
+      { column: 13, row: 0, rows: ['....h', '...lh', '..llh', '..flh', '.mdlh', '.mdlh', 'mmdlh', 'mmdlh', 'mfdlh', 'mfdl.', 'mfdl.', 'mfl..'] },
       { column: 0, row: 8, rows: ['b..', 'bb.', 'bdb', '.bd'] },
       { column: 2, row: 12, rows: ['bbbgbbmmmmflll'] },
     ],
     front: [
-      { column: 3, row: 2, rows: ['.ppqdqrrr.', 'pppqdqqrrr'] },
+      { column: 3, row: 2, rows: ['.ppqqqrrr.', 'pppqdqqrrr'] },
       { column: 6, row: 14, rows: ['b..l', 'bnnl', 'b..l'] },
     ],
     face: {
       column: 3,
       rows: [
-        'dddddddddddddddddddd',
+        'pddddddddddddddddddd',
         'pbbbbbbbddddmlllllhf',
         'pbbbbbbbbddmmllllhhf',
         'bbbbbbbbgmmmmllllhhh',
@@ -358,7 +359,7 @@ const FAR_PEOPLE = {
           'bbbgbbbbgmmmflllfh',
           'bbgbbbbbgmmmfllllf',
           'bbgbbbbbbgmmmfllll',
-          'gbgggbggggfmfffflf',
+          'pbgggbggggfmfffflf',
           '..ppppppdqqqqrrr..',
           '..bbppppdqqqqrll..',
           '..bbppppdqqqqrll..',
@@ -368,7 +369,7 @@ const FAR_PEOPLE = {
     front: [
       { column: 1, row: 4, rows: ['bb', 'bb', 'bg', 'bg', 'bg', 'bb', '.b', '.b'] },
       { column: 13, row: 4, rows: ['flllfllllhhh', 'fl..', 'fl..', 'fl..', 'fl..', 'l...', 'l...', 'l...'] },
-      { column: 3, row: 1, rows: ['..bbgmmmfll.........', '.bbbgmmmmfllllhh....', 'bbbbgmmmmmfllllllhhh'] },
+      { column: 3, row: 1, rows: ['..bbpmmmfll.........', '.bbbgmmmmfllllhh....', 'bbbbgmmmmmfllllllhhh'] },
     ],
     face: {
       column: 3,
@@ -387,9 +388,9 @@ const FAR_PEOPLE = {
         'gggbbbbbbbmmllhhhhhh',
         'ggbbbbbbbbmmllhhhhhf',
         'ggbbbbbbbbmmmllhhhhf',
-        'gggbbbbbbbmmmlllhhff',
-        'oggbbbbbbbmmmllllhfo',
-        'ooopggbbgfffllfffooo',
+        'pggbbbbbbbmmmlllhhff',
+        'oppbbbbbbbmmmllllhfo',
+        'ooopppbbgfffllfffooo',
         'oooooobbbmmmlloooooo',
       ],
       eyes: {
@@ -445,7 +446,7 @@ const FAR_PEOPLE = {
     face: {
       column: 8,
       rows: [
-        'dddddddddddddddddddd',
+        'pddddddddddddddddddf',
         'bdbbbbbbddddmmlllhdh',
         'pbbbbbbbbmmmmmlllhhf',
         'bbbbbbbbgmmmmmlllhhh',
@@ -461,8 +462,8 @@ const FAR_PEOPLE = {
         'pbbbbbbbbmmmmmlllhhf',
         'opggbbbbbmmmmmllhffo',
         'oopggbbbbmmmmmllffoo',
-        'ooopggbbbmmmmmlffooo',
-        'ooooopgbbmmmmffooooo',
+        'oooppgbbbmmmmmlffooo',
+        'oooooppbbmmmmffooooo',
       ],
       eyes: { columns: [3, 13], row: 1, shapes: SMALL_EYES, pupils: { waiting: { column: 1, row: 0 }, worried: { column: 1, row: 1 } } },
       // 奶油沾在鼻尖
@@ -502,14 +503,14 @@ const FAR_PEOPLE = {
       },
     ],
     front: [
-      { column: 2, row: 6, rows: ['b', 'g'] },
+      { column: 2, row: 6, rows: ['b', 'p'] },
       { column: 13, row: 6, rows: ['h', 'f'] },
       { column: 3, row: 0, rows: ['......mmflllfllhhh', '....bmmfllllfllh..', '..bbgmmmfllll.....', 'bbbgmmmflll.......'] },
     ],
     face: {
       column: 3,
       rows: [
-        'dddddddddddddddddddd',
+        'pddddddddddddddddddd',
         'pbbbbbbddddddmlllhhf',
         'pbbbbbbbddddmmlllhhf',
         'bbbbbbbbgmmmmmlllhhh',
@@ -523,8 +524,8 @@ const FAR_PEOPLE = {
         'pgddbbbbbmmmmmlllhff',
         'pggddbbbbmmmmmllhfff',
         'opggddbbbmmmmmllfffo',
-        'oopgbbbbbmmmmmlfffoo',
-        'oooopgbbbmmmmlffoooo',
+        'ooppbbbbbmmmmmlfffoo',
+        'ooooppbbbmmmmlffoooo',
         'oooooopbbffmlfoooooo',
         'ooooooobbbmmlooooooo',
       ],
@@ -580,7 +581,7 @@ const FAR_PEOPLE = {
     face: {
       column: 4,
       rows: [
-        'dddddddddddddddddddd',
+        'pddddddddddddddddddd',
         'bdbbbbbddddddmlllhdh',
         'bbbbbbbbgmmmmmlllhhh',
         'bbbbbbbbgmmmmmlllhhh',
@@ -596,7 +597,7 @@ const FAR_PEOPLE = {
         'pbbbbbbbbmmmmmlllhhf',
         'pgbbbbbbbmmmmmlllhff',
         'opggbbbbbmmmmmllfffo',
-        'oopggbgggfffffffffoo',
+        'ooppgbgggfffffffffoo',
         'oooopbbbbmmmmllfoooo',
       ],
       eyes: { columns: [2, 14], row: 2, shapes: SMALL_EYES, pupils: { waiting: { column: 1, row: 0 }, worried: { column: 1, row: 1 } } },
@@ -615,7 +616,7 @@ const FAR_PEOPLE = {
   },
 };
 
-// 提出问题的人靠近时的样子：头占上面的 headRowCount 行，下面是肩膀。sign 与 mark 和远处的相同
+// 提出问题的人靠近时的样子：头占上面的 23 行，下面是肩膀。sign 与 mark 和远处的相同
 const NEAR_PEOPLE = {
   // 头巾包到下巴的下面，圆脸颊，睫毛，左边落下一缕头发
   baker: {
@@ -652,12 +653,12 @@ const NEAR_PEOPLE = {
           'pppqqqqqqqqqqrr',
           'ppqqqqqqqqqqqrr',
           'ppqqqqqqqqqqqrr',
-          'dpqqqqqqqqqqqrd',
+          'ppqqqqqqqqqqdrr',
           'ppqqqqqqqqqqqrr',
           'ppqqqqqqqqqqqrr',
           'ppqqqqqqqqqqqrr',
           'ppqqqqqqqqqqqrr',
-          'dpqqqqqqqqqqqrd',
+          'ppqqqqqqqqqqdrr',
           'ppqqqqqqqqqqqrr',
           'ppqqqqqqqqqqqrr',
           '.pqqqqqqqqqqqr.',
@@ -697,7 +698,7 @@ const NEAR_PEOPLE = {
         'pppdgbbbbbbbmmmmmlllhfdrrr',
         'ppppddgbbbbbmmmmmllffddrrr',
         'oppppppdddbbmmmdddrrrrrrro',
-        'ooppppppppddddddrrrrrrrroo',
+        'ooppppppppqqqqqqrrrrrrrroo',
       ],
       eyes: {
         columns: [5, 15],
@@ -741,8 +742,8 @@ const NEAR_PEOPLE = {
       { column: 14, row: 9, rows: ['...h', '..lh', '.mlh', 'mmlh', 'mflh', 'gmfh', '.mlh', '..lh', '...h'] },
     ],
     front: [
-      { column: 1, row: 12, rows: ['b', 'g', 'g', 'b'] },
-      { column: 5, row: 21, rows: ['bbmmll', 'gggfff'] },
+      { column: 1, row: 12, rows: ['b', 'p', 'p', 'b'] },
+      { column: 5, row: 21, rows: ['bbmmll', 'pggfff'] },
       { column: 2, row: 0, rows: ['bbbbmmmmmllh', '.bbgmmmmmfl.', '.bbgmmmmmfl.', '.bbgmmmmmfl.', '.bbgmmmmmfl.', '.bggmmmmffl.'] },
       { column: 0, row: 6, rows: ['bbbbbbmmmmmllllh'] },
       { column: 5, row: 0, rows: ['.ccc.', 'cccnc', 'ccncc', 'ccccc', '.ccc.'] },
@@ -752,7 +753,7 @@ const NEAR_PEOPLE = {
       row: 7,
       rows: [
         'dddddddddddddddddddddddd',
-        'dddddddddddddddddddddddd',
+        'pddddddddddddddddddddddd',
         'bddddddbbbbmmmmmlllllhdf',
         'bdddbbbbbbbmmmmmlllllhhf',
         'bdbbbbbbbbbmmmmmlllllhhh',
@@ -912,16 +913,4 @@ export function drawPerson(graphics, colors, { person, mood, light, view, x, y }
     graphics.fillStyle(colors[rect.ink]).fillRect(x + rect.x, y + rect.y, rect.width, rect.height);
   }
   return graphics;
-}
-
-const channelsOf = (color) => [1, 3, 5].map((at) => Number.parseInt(color.slice(at, at + 2), 16));
-
-// 由 look 的 inks（'#rrggbb'）算出 PERSON_INKS 里每个 ink 的 0xrrggbb
-export function personColors(inks) {
-  const mix = ({ base, added, share }) => {
-    const [from, to] = [channelsOf(inks[base]), channelsOf(inks[added])];
-    return from.reduce((number, value, at) => number * 256 + Math.round(value + (to[at] - value) * share), 0);
-  };
-  const plain = (name) => channelsOf(inks[name]).reduce((number, value) => number * 256 + value, 0);
-  return Object.fromEntries(Object.entries(PERSON_INKS).map(([name, mixture]) => [name, mixture === null ? plain(name) : mix(mixture)]));
 }

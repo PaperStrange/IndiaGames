@@ -24,7 +24,7 @@ export const PLAYER_TEXTURES = [{ usual: 'knife', cooling: 'knife-cooling', acti
 export const MARK_TEXTURES = ['refused'];
 
 // 场地上其余图形的 texture。FIELD_TEXTURES 是玩家什么也不做时也会出现的图形，arm-coral 是一个要 wild 的邻居的手臂；burst 只在一个事件之后短暂出现
-export const FIELD_TEXTURES = ['arm-coral','fruit-wild', 'glow', 'meter', 'dot'];
+export const FIELD_TEXTURES = ['arm-coral', 'fruit-wild', 'glow', 'meter', 'dot'];
 export const THING_TEXTURES = [
   ...['none', ...Object.keys(TUNING.tools)].map((toolId) => `tool-${toolId}`),
   'meter',

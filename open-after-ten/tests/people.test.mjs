@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { GAME_LOOK_ID, LOOKS } from '../src/looks/index.js';
-import { EDGE_WIDTH, FACE_BLOCK, LIGHTS, PEOPLE, PERSON_INKS, peopleIn, personColors, personRects, VIEWS } from '../src/people.js';
+import { houseLights } from '../src/looks/house-lights.js';
+import { EDGE_WIDTH, FACE_BLOCK, LIGHTS, PEOPLE, PERSON_INKS, peopleIn, personRects, VIEWS } from '../src/people.js';
 import { contrast, outlineOverlap } from './look-measures.mjs';
 
 // LOOK.md 的 C4 与 C7 里不需要浏览器的检查。坐标的原点是座位的 x 与柜台的上边缘，柜台在 y 476
@@ -12,7 +12,9 @@ const SIGN_ROWS = 13;
 const BODY_ROW_HEIGHT = 8;
 const LIMITS = { overlap: 0.65, litDifference: 10, darkDifference: 3, markContrast: 7, figureContrast: 3, faceShare: 0.0055 };
 
-const colors = personColors(LOOKS.find(({ id }) => id === GAME_LOOK_ID).inks);
+// 每个 ink 的 0xrrggbb，来自游戏使用的颜色
+const lookColors = { ...houseLights.inks, ...houseLights.steps };
+const colors = Object.fromEntries(Object.keys(PERSON_INKS).map((ink) => [ink, Number.parseInt(lookColors[ink].slice(1), 16)]));
 
 const toLinear = (value) => (value <= 0.04045 * 255 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4);
 const luminanceOf = (ink) => 0.2126 * toLinear(colors[ink] >> 16) + 0.7152 * toLinear((colors[ink] >> 8) & 255) + 0.0722 * toLinear(colors[ink] & 255);
@@ -113,7 +115,8 @@ test('the side of a face that looks at the light is lighter, and in the dark bot
   assert.ok(dark.value <= LIMITS.darkDifference, `${dark.name}: ${dark.value}`);
 });
 
-const neighboursOf = (cells, { x, y }) => [[-FACE_BLOCK, 0], [FACE_BLOCK, 0], [0, -FACE_BLOCK], [0, FACE_BLOCK]].map(([stepX, stepY]) => cells.get(`${x + stepX},${y + stepY}`));
+const placesAround = ({ x, y }) => [[-FACE_BLOCK, 0], [FACE_BLOCK, 0], [0, -FACE_BLOCK], [0, FACE_BLOCK]].map(([stepX, stepY]) => ({ x: x + stepX, y: y + stepY }));
+const neighboursOf = (cells, cell) => placesAround(cell).map(({ x, y }) => cells.get(`${x},${y}`));
 
 // 眼白与 mark 是 cream，它们的底色是 navy。闭着的眼睛是皮肤上的 navy 线条，与嘴一样使用图形的界限
 test('eyes and mark stand on navy with 7 to 1, and the lines of closed eyes have 3 to 1 on the skin', (context) => {
@@ -160,6 +163,21 @@ test('skin lies between the navy rings of both eyes, between eyes and mark, and 
 test('the light side, the middle and the shade of a person have 3 to 1 on the navy edge', () => {
   const inks = Object.keys(PERSON_INKS).filter((ink) => !['navy', 'personDeep'].includes(ink));
   for (const ink of inks) assert.ok(inkContrast(ink, 'navy') >= LIMITS.figureContrast, `${ink}: ${inkContrast(ink, 'navy')}`);
+});
+
+// personDeep 与 navy 的描边只差一点，所以它留在图形的里面：不挨着整个人的描边最外面的一圈，也不在下巴的最后一行方块上
+test('the darkest ink stays inside a person, away from the outline and the jaw', () => {
+  const places = everyDrawing.flatMap((drawing) => {
+    const cells = cellsFor(drawing);
+    const isBare = ({ x, y }) => y < 0 && !cells.has(`${x},${y}`);
+    const isOutline = (cell) => cell?.piece === 'edge' && neighboursOf(cells, cell).some((neighbour, at) => neighbour === undefined && isBare(placesAround(cell)[at]));
+    const isJaw = (cell) => isInFace(cell) && cells.get(`${cell.x},${cell.y + FACE_BLOCK}`)?.piece === 'edge';
+    return [...cells.values()]
+      .filter(({ ink }) => ink === 'personDeep')
+      .filter((cell) => isJaw(cell) || neighboursOf(cells, cell).some(isOutline))
+      .map(({ x, y, piece }) => `${drawing.name}: ${piece} at ${x}, ${y + COUNTER_Y}`);
+  });
+  assert.deepEqual(places, []);
 });
 
 test('a face fills 0.55% of the picture and shares no pixel with the knife', () => {

@@ -1,7 +1,7 @@
 import { t } from './i18n.js';
 import { chooseLook } from './look.js';
 import { PARTS, WAYS } from './neighbours.js';
-import { BODY_BLOCK, drawPerson, LIGHTS, MOODS, PEOPLE, peopleIn, personRects, VIEWS } from './people.js';
+import { BODY_BLOCK, drawPerson, EDGE_WIDTH, LIGHTS, MOODS, PEOPLE, peopleIn, personRects, VIEWS } from './people.js';
 import { TUNING } from './tuning.js';
 
 // 画面的全部颜色、文字与图形。颜色、文字的样子、刀的图形与背景来自一个 look（见 src/look.js），其余图形在这里绘制。
@@ -24,9 +24,6 @@ export const KNIFE_LOOKS = { normal: 'knife', cooling: 'knife-cooling', dash: 'k
 // 文字与触摸目标的尺寸下限，单位是 world 像素。
 // 在 844×390 的横屏手机上 canvas 缩放到 0.54 倍：smallestText 显示为 15 CSS 像素，touchTarget 显示为 47 CSS 像素。
 export const SIZES = { smallestText: 28, touchTarget: 88 };
-
-// 图形四周描边的宽度，单位是 world 像素，颜色是 role edge
-const EDGE_WIDTH = 4;
 
 const FONT_FAMILY = "system-ui, 'Hiragino Sans', 'Noto Sans JP', 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif";
 
@@ -274,11 +271,7 @@ export function addNeighbourFigure(scene, x, y, { person, part }) {
   const body = scene.add.image(-PERSON_BOXES[person].left, COUNTER_BELOW, personTexture(person)).setOrigin(0, 1);
   const image = scene.add.image(PART_X, PART_Y, partTexture(part, 'sealed', TUNING.light.blocks));
   const figure = scene.add.container(x, y, [arm, alarm, body, image]).setData({ person, part: image });
-  let near = null;
-  if (NEAR_PEOPLE.includes(person)) {
-    near = scene.add.image(-NEAR_BOX.left, COUNTER_BELOW, nearTexture(person, 'waiting', 'none')).setOrigin(0, 1).setVisible(false);
-    figure.addAt(near, figure.getIndex(body));
-  }
+  let isNearby = false;
   let current = { way: null, litCount: TUNING.light.blocks, mood: 'waiting', isBlinking: false };
   let isInDark = false;
   const show = () => {
@@ -287,9 +280,8 @@ export function addNeighbourFigure(scene, x, y, { person, part }) {
     const light = personLight(way, litCount, isInDark);
     image.setTexture(partTexture(part, way, litCount)).setAlpha(isBlinking ? 0.45 : 1);
     alarm.setVisible(mood === 'worried' && !isBlinking);
-    body.setTexture(personTexture(person, mood, light));
+    body.setTexture((isNearby ? nearTexture : personTexture)(person, mood, light));
     arm.setTexture(armTexture(light));
-    if (near?.visible) near.setTexture(nearTexture(person, mood, light));
     return figure;
   };
   figure.setLight = (light) => {
@@ -301,11 +293,14 @@ export function addNeighbourFigure(scene, x, y, { person, part }) {
     return show();
   };
   figure.setNear = (isNear) => {
-    if (near === null || near.visible === isNear) return isNear ? near : null;
-    near.setVisible(isNear);
-    body.setVisible(!isNear);
-    show();
-    return isNear ? near : null;
+    if (isNear !== isNearby && NEAR_PEOPLE.includes(person)) {
+      isNearby = isNear;
+      body.setX(isNear ? -NEAR_BOX.left : -PERSON_BOXES[person].left);
+      show();
+      // texture 的大小改变之后，origin 要再写一次，下边缘才留在柜台上
+      body.setOrigin(0, 1);
+    }
+    return isNearby ? body : null;
   };
   return figure;
 }
