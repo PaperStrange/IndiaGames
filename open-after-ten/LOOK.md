@@ -59,7 +59,7 @@ Checks: while a night runs, no pixel of pure coral or pure mint lies outside the
 
 ### C4. Eight people
 
-Each body with its sign is 144 wide (seat − 136 to seat + 8), y 276 to 476, in blocks of 8. In rows 0 to 4 (y 276 to 316) a sign may reach to seat + 72. The face is 80 × 64 in blocks of 4, y 308 to 372. The mouth is visible in its three states: waiting, worried, served. Two cream eyes stand in a navy band. A mark has strokes and gaps of 8 or more (4 is allowed for one bar of 16 or longer) and at most two pieces.
+Each body with its sign is 144 wide (seat − 136 to seat + 8), y 276 to 476, in blocks of 8. In rows 0 to 4 (y 276 to 316) a sign may reach to seat + 72. The face stands in a box of 80 × 72 in blocks of 4, y 308 to 380, with open corners at the jaw, so that the chin ends above the knife. The mouth is visible in its three states: waiting, worried, served. Each cream eye has a navy ring of its own, with skin between the two rings, between eyes and mark, and between mark and mouth. A served person closes both eyes. A mark has strokes and gaps of 8 or more (4 is allowed for one bar of 16 or longer) and at most two pieces.
 
 | Person | Sign in the outline | Mark on the face |
 |---|---|---|
@@ -74,7 +74,7 @@ Each body with its sign is 144 wide (seat − 136 to seat + 8), y 276 to 476, in
 
 A stranger who arrives while the same stranger waits or leaves takes a free body of the four. The choice belongs to the picture.
 
-Checks: five or six colours cover 90% of a face. With light the lit half of the skin, read without navy and cream, is 10 or more steps of lightness above the other; without light the halves are at most 3 apart. One further ink, slate with 40% navy (`#444f7b`), may stand inside a figure, away from its outline and its jaw. Eyes and mark have 7 to 1 or more on their ground. The face fills 0.55% of the picture or more and shares no pixel with the knife. All 28 pairs overlap by 0.65 or less in the outline of rows 0 to 12, head and sign. No body or sign touches a part, a wanted fruit, a body of another seat, the roof box or its lid. In a played night no two seats show the same body. Three people at 8 blocks: 16% or more of the picture between lightness 35 and 72.
+Checks: five or six colours cover 90% of a face. With light the lit half of the skin, read without navy and cream, is 10 or more steps of lightness above the other; without light the halves are at most 3 apart. One further ink, slate with 40% navy (`#444f7b`), may stand inside a figure, away from its outline and its jaw. The white of an eye and the mark have 7 to 1 or more on their ground; the line of a closed eye has 3 to 1 on the skin. The face fills 0.55% of the picture or more and shares no pixel with the knife. All 28 pairs overlap by 0.65 or less in the outline of rows 0 to 12, head and sign. No body or sign touches a part, a wanted fruit, a body of another seat, the roof box or its lid. In a played night no two seats show the same body. Three people at 8 blocks: 16% or more of the picture between lightness 35 and 72.
 
 ### C5. A street that the light finds
 
