@@ -1,4 +1,4 @@
-# Checkpoint — 30 December 2026, 17:46 UTC
+# Checkpoint — 30 December 2026, 18:42 UTC
 
 Written by the routine-queue session, a standing sub-session of the project's lead session. The session in charge was opened on 28 December 2026 from `main` and from this file; it follows the session of 20 December, which is archived. The owner speaks through the lead (`send_message` to `@parent`), and the 5-hour window is shared by all sessions of the owner.
 
@@ -30,9 +30,10 @@ Set 1 is finished: pull request #119 is on `main` as `0d98781` and was read back
   - the owner's decision on merges as a line in step 8 of the checklist in `CLAUDE.md`;
   - card A-44 with the owner's word on version 0.3.0 of Open After Ten, "Better, not enough", and that word in A-39, A-41 and A-43. The second look pass on that demo runs in its own session. Its rules go to the starter's looks after the owner's yes.
   - the play with two friends of 29 December: five rows in "Play logs" of `play-notes.md`, the cards G-56 to G-59 and A-45, and lines in G-46, G-49, G-51, G-52, G-54, G-55 and T-28, with the two places of the plan that speak of the second Same Potato and of 5 to 7 January. The owner's words come from both parts of "The owner's play notes" in the lead's `RESTART.md` at `47439dcc` on `ccr-b5f9f96b-8jmijd`.
-- **The next pull request, for 31 December before the freeze at 20:00 UTC**: branch `plan/second-game-of-2-january-2026-12-30`, checkout `.scratch/second-game`, pushed at `dd1ba32`, without a review and without a pull request so far. The lead's message of 30 December, 17:42 UTC, with two answers of the owner:
+- **The next pull request, for 31 December before the freeze at 20:00 UTC**: branch `plan/second-game-of-2-january-2026-12-30`, checkout `.scratch/second-game`, pushed, without a review and without a pull request so far. It holds the lead's messages of 30 December, 17:42 UTC (two answers of the owner) and 18:38 UTC (one finding on the team's craft):
   - "No, other people": the two friends of 29 December are two other people than the pair of 2 January, which has played on 28 December alone. The play log, G-46, G-49, G-51, G-52, G-54, T-28, row D of the plan and `CLAUDE.md` say so on the branch.
   - The five minutes for a second game on 2 January go to Lift Your End! in version 0.2.0. Row Q14 and "The pair of 2 January" of the plan say so on the branch. The build runs in its own session; the lead sends its file name and commit to the rehearsal desk, which changes the sheets and `REHEARSAL-2.md`.
+  - The rule of `AGENTS.md` that a file is changed with the editing tools alone stands where the lead of a build reads it before the first edit: step 1 of "How work flows" in `CLAUDE.md`, the head of `/jam-wave`, step 2 of `/jam-kickoff` and rule 3 of "Sessions, pages and levels" in `SWARM.md`. Card T-35 holds the case of `mind-the-neighbours`. The next card on craft is T-36. The lead asks for the pull request number alone as an answer.
   - To be added on 31 December: the owner's notes on the play of 30 December in the evening (people who had played none of the team's games, eleven games), and the card from the nine sentences (point 4 below), each once the lead has sent the owner's words. One review covers all of it.
 - For later work: the next design study of the indie watch takes a recent game of building or tending that players praise for what they keep, and `RV There Yet?` comes after it (item 17 of the study list in `game-design.md`).
 - Usage on 30 December, 17:38 UTC: 10% of the 5-hour window, 80% of the week.
