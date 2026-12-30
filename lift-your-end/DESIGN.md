@@ -1,7 +1,7 @@
 # Lift Your End!
 
 1. **The feeling:** "Together!" (hypothesis). It comes at about second 5, when the first car drives through under the glass (middle of 600 rounds: second 4.8 for strangers, 3.9 for a practised pair), and the sign for a watcher is that both lift keys go down within a quarter of a second and one of the two calls "Now!" or "Up!".
-2. **The best plan and its answer:** One player who carries the round alone wins 0% in every plan that reads only the screen, the pair that works together 96% (strangers 72%). The pair's best plan of round one is to walk one behind the other and lift for each car, it wins 96% there and loses on Truck Street, 0%, also when the pair waits for a gap for the level glass, 0%. Turning the glass for the trucks and lifting for the cars wins 96% there (strangers 72%, 0%, 0% and 48%).
+2. **The best plan and its answer:** One player who carries the round alone wins 0% in every plan that reads only the screen, the pair that works together 96% (strangers 72%). The pair's best plan of round one is to walk one behind the other and lift for each car, it wins 96% there and loses on Truck Street, 0%, also when the pair waits for a gap for the level glass, 0%. Turning the glass wins 100% there, with a turn back and a lift for the cars or without (strangers 72%, 2%, 2%, and 89% to 92%).
 3. **The numbers of the second version:** one pane more than the round has, `extraPanes` 0 → 1 (best plan of round one, practised 96% → 82%, strangers 72% → 38%); the heavier glass, `worker.response` 14 → 9 (96% → 94%, strangers 72% → 67%); quick shoes, `worker.walkSpeed` 270 → 310 on Plain Street and in Rush Hour only (96% → 97%, strangers 72% → 80%).
 
 Every sentence here on fun, laughter, understanding or how something feels is a hypothesis. Numbers marked [M] come from an agent model: two programs that exchange nothing play the real rule of the game, 600 rounds for each value. `model/TABLES.md` holds every table with its command and seed. "Strangers" and "practised" are pairs with assumed mistakes, listed there. Numbers marked [C] come from the check by the game master, `CHECK-BRIEF.md`.
@@ -53,11 +53,11 @@ All values stand in `src/tuning.js`. Lengths are pixels of a world of 1280 × 72
 
 **What comes toward them without a press.** The next car in every lane.
 
-**Two ways to cross, and why this is a decision.** One behind the other needs a gap of 1.0 to 1.2 seconds in each person's own lane and an agreement for each car. Side by side, with the glass along the street, needs a gap of 1.9 to 2.1 seconds in one lane, and there the lift only saves a pane that comes too late. Both values are arithmetic with a quarter of a second to spare. On Plain Street the first way wins 96% and the second 84% (strangers 72% and 35%) [M]: the second is a way that can win and that a careful pair may prefer. On Truck Street each lane asks for its own way: the gaps between trucks are long enough for side by side and too short for a level pane, and the gaps between the cars in the middle are too short for side by side.
+**Two ways to cross, and why this is a decision.** One behind the other needs a gap of 1.0 to 1.2 seconds in each person's own lane and an agreement for each car. Side by side, with the glass along the street, needs a gap of 1.9 to 2.1 seconds in one lane, and there the lift only saves a pane that comes too late. Both values are arithmetic with a quarter of a second to spare. On Plain Street the first way wins 96% and the second 84% (strangers 72% and 35%) [M]: the second is a way that can win and that a careful pair may prefer. On Truck Street every gap is long enough for side by side, and the gaps between trucks are too short for a level pane. A pair that turns the pane once can walk across all three lanes; a pair that turns it back for the cars has to lift.
 
 **Why the trucks drive faster than a person walks.** A truck is 100 wide and a worker reaches 22 to each side, so a crossing takes 144 pixels at 270 a second, 0.53 s, plus 0.07 s until the glass moves at full speed. At the speed `v` of the trucks:
 
-| Seconds that a gap has to last | Sum | `v` = 260, gap 2.4 to 2.8 (0.1.0) | `v` = 450, gap 1.9 to 2.1 (0.2.0) |
+| Seconds that a gap has to last | Sum | `v` = 260, gap 2.4 to 2.8 (0.1.0) | `v` = 450, gap 1.9 to 2.1 (from 0.2.0 on) |
 |---|---|---|---|
 | Level pane | 0.53 + 0.07, + 260 / 270 for the length of the glass, + 0.15 because the front worker drags the partner for one reaction time of 0.3 s, + 44 / `v` | 1.88 | 1.81 |
 | Turned pane | 0.53 + 0.07, + (260 + 44) / `v`, because the truck drives along the whole glass | 1.77 | 1.28 |
@@ -65,6 +65,8 @@ All values stand in `src/tuning.js`. Lengths are pixels of a world of 1280 × 72
 | Room to spare, turned | gap less the sum | 0.63 to 1.03 | 0.62 to 0.82 |
 
 The turn saves 0.96 s of walking and costs 260 / `v` seconds of truck. It pays when the trucks are faster than the 270 of a walk, and the more so the faster they are. A shorter gap alone takes the same from both ways.
+
+**The gap between the cars of Truck Street.** A car drives 300 a second, so it needs 1.01 s along the whole turned glass. With 0.60 s for the way across, a turned pane asks for 1.61 s, and a pair that starts 0.3 s after it sees the car leave asks for 1.9 s. The gap is 2.4 to 2.7 s, which leaves 0.5 to 0.8 s for a start that is late or apart. A pair that turns once, walks up to each kerb and crosses behind each vehicle wins 100% of 150 rounds with a reaction of 0.3 s, 93% with 0.4 s and 33% with 0.5 s, the last two with starts up to 0.2 s apart [M, `tests/taught-pair.mjs`].
 
 ### The conditions
 
@@ -76,7 +78,7 @@ The turn saves 0.96 s of walking and costs 260 / `v` seconds of truck. It pays w
 | One player cannot do it alone | Without the partner's lift the pane slides off or is hit; with the partner dragged the pair is half as fast. | 0% in every plan that reads only the screen: nine plans on each of Plain Street and Truck Street [M]. |
 | No key held down wins | Arms last 4 seconds. | Both lift keys held all the time: 1% on Plain Street, 0% on Truck Street (strangers 1% and 0%) [M]. |
 | Something that differs | Round 3. | The table of the named rounds. |
-| The lift counts in every round | Nobody lifts for a truck, and the middle lane of Truck Street still needs it. | Truck Street with the turn and without a lift: 16%, with it 96% (strangers 1% and 48%) [M]. |
+| The lift counts in every round | Nobody lifts for a truck. In the middle lane of Truck Street the lift is one of two ways, for a pair that turned the pane back. | Truck Street with the pane turned back and without a lift: 77%, with it 100% (strangers 40% and 89%) [M]. |
 | One textured sound | The lift. | Rules R1 to R14 of the sound study. |
 | Length | At most 60 seconds. | The clock ends every round. |
 
@@ -88,9 +90,9 @@ Each cell gives practised and strangers [M].
 |---|---|---|---|---|---|
 | 1 | "Plain Street" | The plain rule, three panes | 96%, 72% | 84%, 35% | the same as one behind the other |
 | 2 | "Rush Hour: lift again and again" | 1.4 to 1.8 seconds between cars, 2.0 to 2.6 in 15%, three panes | 94%, 62% | 7%, 4% | the same as one behind the other |
-| 3 | "Trucks: too tall!", "Trucks: turn the glass. Cars: lift it." | Lanes one and three carry trucks at 450 a second with 1.9 to 2.1 seconds between them; 1.4 to 1.6 seconds between the cars of the middle lane; two panes | 0%, 0% | 0%, 1% | 96%, 48% |
+| 3 | "Trucks: too tall!", "Trucks: turn the glass. Cars: lift it." | Lanes one and three carry trucks at 450 a second with 1.9 to 2.1 seconds between them; 2.4 to 2.7 seconds between the cars of the middle lane; two panes | 0%, 2% | 100%, 92% | 100%, 89% |
 
-On Truck Street a pair that stays one behind the other and waits for a gap for the whole pane wins 0% of the rounds, practised, strangers and clumsy strangers alike [M]. In 0.1.0 it won 70%, 21% and 7%. A bolder pair that runs level right behind a truck wins 39%, 12% and 9% (200 rounds) [C, `CHECK-0.2.0.md`], against 96%, 48% and 28% with the turn. The street asks for speed as well: with a reaction of 0.45 seconds in place of 0.35, strangers win 31% [C]. One person beside the computer partner wins 98%, 85% and 74% there with the turn [M, table 9]. Clumsier strangers win 46% of round 1, 38% of round 2 and 28% of round 3 with the best plan of each. Round 1 is therefore won by the two kinds of strangers in 72% and 46% of the rounds; which of them a real pair is, only people show. After round 3 the list starts again with round 2. On Truck Street each lane has a sign at both ends for the whole round: the truck lanes a pane along the lane beside a truck, the car lane a pane across it with a car under it. The line under the name says both rules in words. The lesson of the turn has two halves: behind the first truck lane, passed side by side, it says "turn it back, then lift for the cars", until a car has passed under the glass or the car lane lies behind both.
+On Truck Street a pair that stays one behind the other and waits for a gap for the whole pane wins 0% of the rounds when practised, 2% as strangers and 1% as clumsy strangers [M, `model/TRUCK-STREET.md`]. In 0.1.0 it won 70%, 21% and 7%. With the turn the three pairs win 100%, 89% and 75%. A bolder pair that runs level right behind a truck won 39%, 12% and 9% on the street of 0.2.0 (200 rounds) [C, `CHECK-0.2.0.md`]; on the street of 0.2.1 it is unmeasured. One person beside the computer partner wins 100%, 99% and 98% there with the turn. Clumsier strangers win 46% of round 1, 38% of round 2 and 75% of round 3 with the best plan of each, so for a pair that has understood the turn round 3 is the easiest of the three. Round 1 is therefore won by the two kinds of strangers in 72% and 46% of the rounds; which of them a real pair is, only people show. After round 3 the list starts again with round 2. On Truck Street each lane has a sign at both ends for the whole round: the truck lanes a pane along the lane beside a truck, the car lane a pane across it with a car under it. The line under the name says both rules in words. The lesson of the turn has two halves: behind the first truck lane, passed side by side, it says "turn it back, then lift for the cars", until a car has passed under the glass or the car lane lies behind both.
 
 **Help after lost rounds.** After two rounds lost in a row the street asks for one pane fewer, never for less than one, until the pair wins (`HELP` in `src/tuning.js`). The line before the round says so: "Street goes easy: only two panes". With one pane fewer, strangers and clumsy strangers win [M, tables 7 and 9 of `model/TABLES.md`]:
 
@@ -98,9 +100,9 @@ On Truck Street a pair that stays one behind the other and waits for a gap for t
 |---|---|---|---|---|
 | 1 | 72% | 93% | 47% | 76% |
 | 2 | 62% | 90% | 37% | 71% |
-| 3 | 48% | 87% | 28% | 74% |
+| 3 | 89% | 98% | 75% | 92% |
 
-**What the street says while the pair plays** (`HINTS` in `src/tuning.js`). The building that the pane goes to has a frame as long as the pane is carried. An arrow on the next island or bank in front of the pair shows the way from each new pane on until both are behind the first lane, and again when the pane has made no way for 4 seconds. The first delivery of a sitting says "Next pane: back the other way!" for 2.6 seconds in the place of the goal at the top. When 1.4 seconds of the arms are left (`tiringSeconds`), "Arms tired!" stands at that player, sweat flies and the head tips, back with the arms high and forward with the arms low; when the glass comes down, "Arms gave out!" stands there. A person who is hit by a car reads "Stay out of the lane!". The second smash of one kind in a round brings back the lesson that prevents it. A pair that has stood for 5 seconds sees a frame blink around its lesson; with reduced motion the frame stands still.
+**What the street says while the pair plays** (`HINTS` in `src/tuning.js`). The building that the pane goes to has a frame as long as the pane is carried. An arrow on the next island or bank in front of the pair shows the way from each new pane on until both are behind the first lane, and again when the pane has made no way for 4 seconds. The first delivery of a sitting says "Next pane: back the other way!" for 2.6 seconds in the place of the goal at the top. When 1.4 seconds of the arms are left (`tiringSeconds`), "Arms tired!" stands at that player, sweat flies and the head tips, back with the arms high and forward with the arms low; when the glass comes down, "Arms gave out!" stands there. A person who is hit by a car reads "Stay out of the lane!". The second smash of one kind in a round brings back the lesson that prevents it; on a street with trucks the lesson of the turn keeps its place until the pair has turned. A pair that has stood for 5 seconds sees a frame blink around its lesson; with reduced motion the frame stands still.
 
 ### The sound of the lift
 
@@ -125,6 +127,7 @@ Blue ground `#0b4fb3`, white `#ffffff`, black `#0b0f14`, red `#c4122f`, green `#
 4. *Look and sound to the end.* Round 2, the line of rounds won.
 5. *A partner played by the computer.* `createWorkerBot` in `src/bots.js` plays either end from the state alone, and `src/partner.js` makes the partner from it.
 6. *Version 0.2.0.* The parts 1 to 6 of the build list: the rule and the values, then the screens, then the drawings and the words.
+7. *Version 0.2.1.* The gap between the cars of Truck Street, 1.4 to 1.6 → 2.4 to 2.7 seconds, and the lesson of the turn that stays.
 
 **The first check of the engineer:** the same seed and the same keys give the same last state in Node and in the browser. `model/physics.mjs` is the test for shaking and overlaps.
 
@@ -161,7 +164,7 @@ The version number in `package.json` becomes `0.2.0`. Places are the centre of a
 | `ROUNDS.truckStreet.vehicles` | does not exist (trucks drive 260) | `{ truck: { speed: 450 } }` |
 | `ROUNDS.truckStreet.traffic.truck.gapSeconds` | `[2.4, 2.8]` | `[1.9, 2.1]`, `longGapShare` stays 0 |
 
-`TUNING.vehicles.truck.speed` stays 260. The whole entry of Truck Street stands as `AFTER` in `model/truck-values.mjs`.
+`TUNING.vehicles.truck.speed` stays 260. The whole entry of Truck Street of 0.2.1, with the cars at `[2.4, 2.7]`, stands as `AFTER` in `model/truck-values.mjs`.
 
 ### 2. The closed lane: the first pulls (`src/rules.js`)
 
@@ -288,7 +291,8 @@ The numbers in `tagline` are the placeholders `{{panes}}` and `{{seconds}}`, fil
 - Agent checks: the model in `model/`, run on 29 December 2026 before any game code existed. Tables in `model/TABLES.md`. Commands, from the root of the repository: `node lift-your-end/model/physics.mjs 1000`, `node lift-your-end/model/tables.mjs plans 600`, `node lift-your-end/model/tables.mjs solo 600`, `node lift-your-end/model/tables.mjs second 600`, `node lift-your-end/model/first-act.mjs 600`. One round step by step: `node lift-your-end/model/trace.mjs plainStreet under practised 7 20`. A quick look at one number of the second version: `node lift-your-end/model/try.mjs 100 onePaneMore plainStreet`; `none` in its place plays the plain values.
 - Check of the brief by the game master: `CHECK-BRIEF.md`.
 - Automated demo QA: two plays without knowledge of the rules, `COLD-PLAY.md` on `e2b37c4e` and `COLD-PLAY-2.md` on `f8d7432d`. An agent's look at pictures: `LOOK-PASS.md`. The full check passed twice in a row on `d16b58ea` (89 unit tests, 151 browser results in each run).
-- Agent checks for version 0.2.0: `node lift-your-end/model/first-pulls.mjs 600` (table 8) and `node lift-your-end/model/truck-street.mjs 600` (table 9), run on 30 December 2026. Table 8 plays the closed lane of `src/rules.js`; both scripts hold the values of Truck Street of 0.1.0 and 0.2.0 side by side.
+- Agent checks for version 0.2.0: `node lift-your-end/model/first-pulls.mjs 600` (table 8) and `node lift-your-end/model/truck-street.mjs 600` (table 9), run on 30 December 2026. Table 8 plays the closed lane of `src/rules.js`; the second holds the values of Truck Street of 0.1.0 and 0.2.1 side by side.
+- Automated demo QA of 0.2.1 on `220b2e02`: in the real file, with real key events and both ends driven by one script, a pair that turns the pane once and crosses behind each vehicle brought both panes over Truck Street in three tries out of three, without a smash. The computer partner took no part. `TRIES-TRUCK-STREET.md` holds every try on both versions.
 - Automated demo QA of 0.2.0: one play without knowledge of the rules, `COLD-PLAY-3.md`, on `3fa5ad48`.
 - Human sessions (on which build, each person as a label such as "visitor 1"): one session of two friends of the owner on 0.1.0 (`d16b58ea`), 29 December 2026, told by the owner and not recorded. "they both felt distracted when partners pull, however interesting after several failures, though only succeeding 2 in 5. On truck street, they would like to wait for chance more than flip the glass, however on obviously tight panel, turn the glass beat the wait."
 

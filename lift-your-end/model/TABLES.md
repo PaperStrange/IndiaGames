@@ -265,11 +265,13 @@ Command: `node lift-your-end/model/first-pulls.mjs 600`, seed 20261230, 600 sitt
 
 The last block shows that the closed lane alone is no gift: strangers who are never surprised win as often with it as without it, and the 4 points of the clumsy strangers lie within the chance of 600 rounds.
 
-## 9. Truck Street, 0.1.0 beside 0.2.0
+## 9. Truck Street, 0.1.0 beside 0.2.1
 
-0.1.0: trucks drive 260 a second with 2.4 to 2.8 s between them. 0.2.0: 450 a second with 1.9 to 2.1 s. Both sets stand in `model/truck-values.mjs`, so the command prints the same table before and after `src/tuning.js` changes. The people here are never surprised by a pull. `withPartner` plays with the partner of `src/partner.js` at commit `a1cb462`.
+`model/TRUCK-STREET.md` holds the table of 0.1.0 beside 0.2.1. 0.1.0: trucks drive 260 a second with 2.4 to 2.8 s between them, cars with 1.4 to 1.6 s. 0.2.1: trucks 450 a second with 1.9 to 2.1 s, cars with 2.4 to 2.7 s. Both sets stand in `model/truck-values.mjs`, so the command prints the same table before and after `src/tuning.js` changes. The people here are never surprised by a pull.
 
 Command: `node lift-your-end/model/truck-street.mjs 600`, seed 20261229, 600 rounds a row.
+
+The table below is the one of commit `89b02aac`, version 0.2.0: the trucks of 0.2.1 and the cars of 0.1.0. A pair that stays turned (`sideways`) wins 0% to 1.3% there and 86% to 100% in 0.2.1.
 
 | Plan | Pair | Won, 0.1.0 | Won, 0.2.0 | Panes delivered, 0.1.0 | Panes delivered, 0.2.0 | Panes smashed, 0.1.0 | Panes smashed, 0.2.0 | Truck met the glass, 0.1.0 | Truck met the glass, 0.2.0 |
 |---|---|---|---|---|---|---|---|---|---|

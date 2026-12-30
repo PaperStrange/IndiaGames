@@ -41,6 +41,7 @@ Each line: what the starter checked → what this game checks.
 - Every script of the first round of two people begins with the two pulls that open the closed lane. The time allowed for a round holds the longest banner and the 20 seconds of the closed lane.
 - Added, section `closed`: with real keys the task, the walking lesson and the pull arrow name the player whose turn it is, two pulls open the lane, the fence and the barriers leave, two arrows show when both pull apart, a pair without keys is let through after 20 seconds, and the next round starts open.
 - Added in the same section: while the name of Truck Street shows, both truck lanes carry their paint, and no line of text covers it.
+- Added in the same section: on Truck Street the lesson of the turn stays at both players after two people were hit.
 - The line of the third round of a sitting, `lineTruckStreet` → `newTrucks`, which stands in its place in that round.
 - Added in the same section: before anyone moves at the closed lane, `pull-arrow-two` already shows.
 - The standing pair of the section `help` → it waits at the closed lane with the framed lesson and without the way arrow, then opens the lane, and the 4 and 5 seconds count from the opening.
