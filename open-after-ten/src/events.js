@@ -68,5 +68,5 @@ export const EVENTS = {
   },
   checkPasses: { sound: 'checkPasses', effects: { sweep: { milliseconds: 1000 }, notice: { milliseconds: 1500 } } },
   // 一夜结束。停顿一下，让玩家看到最后一刻，然后显示账本
-  over: { sound: 'over', effects: { changeStreet: { milliseconds: 500 }, openScene: { key: 'over', delayMilliseconds: 700 } } },
+  over: { sound: 'over', effects: { changeStreet: { milliseconds: 700 }, openScene: { key: 'over', delayMilliseconds: 700 } } },
 };

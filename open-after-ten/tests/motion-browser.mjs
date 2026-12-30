@@ -26,6 +26,7 @@ const stepAt = (milliseconds) => Math.round(milliseconds / STEP_MILLISECONDS);
 const percent = (share) => `${(share * 100).toFixed(2)}%`;
 const { shelfX, seatX } = TUNING.layout;
 const LATEST_ANSWER_MILLISECONDS = 100;
+const FLASH_LIMIT = { count: 2, area: 21824 };
 const STILL_ANSWER = { share: 0.03, contrast: 8 };
 
 // ---- 画面 ----
@@ -80,17 +81,24 @@ const ledgerScreen = (nightNumber) => {
 // change 改变 round，例如让光正好走到刀下面；press 是这时按下的键。返回：
 //   first   第一个改变的画面在多少毫秒之后，刀与光不算
 //   at      { 毫秒数: { share, contrast, box } }
-async function act({ page, stepper }, screen, { change, press = null, readAt }) {
+// happening 是交给 play scene 的一件事，round 是它发生之后的样子，它们在第一个画面读取之后交出
+async function act({ page, stepper }, screen, { change, press = null, happening = null, round = {}, readAt }) {
   await openScreen(page, stepper, screen);
   await stepper.step(STEPS_PER_SECOND);
-  await page.evaluate((changes) => {
-    const play = window.game.scene.getScene('play');
-    play.state = { ...play.state, ...changes };
-    play.refresh();
-    window.game.step(window.game.loop.time, 0);
-    window.before = window.motionReader.read();
-    window.boxesBefore = [play.knife, play.glow].map((object) => object.getBounds());
-  }, change);
+  await page.evaluate(
+    ([changes, event, roundAfter]) => {
+      const play = window.game.scene.getScene('play');
+      play.state = { ...play.state, ...changes };
+      play.refresh();
+      window.game.step(window.game.loop.time, 0);
+      window.before = window.motionReader.read();
+      window.boxesBefore = [play.knife, play.glow].map((object) => object.getBounds());
+      if (event === null) return;
+      play.state = { ...play.state, ...roundAfter };
+      play.show(event);
+    },
+    [change, happening, round],
+  );
   if (press !== null) await page.keyboard.press(press);
   return page.evaluate(
     ([readSteps, latestSteps]) => {
@@ -121,7 +129,7 @@ function checkAnswer(check, { first, at }, { milliseconds, share, isStill }) {
   check(`the changed share of the picture at ${milliseconds} ms`, reading.share >= share, percent(reading.share), `${percent(share)} or more`);
   if (!isStill) return;
   const isCaught = reading.share >= STILL_ANSWER.share && reading.contrast >= STILL_ANSWER.contrast;
-  check(`the largest piece at ${milliseconds} ms catches the eye in one frame`, isCaught, `${reading.contrast.toFixed(1)} to 1, ${percent(reading.share)}`, `${STILL_ANSWER.contrast} to 1 and ${percent(STILL_ANSWER.share)} or more`);
+  check(`the largest piece at ${milliseconds} ms catches the eye in one frame`, isCaught, `${reading.contrast.toFixed(1)} to 1, ${percent(reading.share)}, ${JSON.stringify(reading.box)}`, `${STILL_ANSWER.contrast} to 1 and ${percent(STILL_ANSWER.share)} or more`);
 }
 
 // 此刻的对象：texture 的名称是 key 的那些，每一个是 { x, y, scale, visible, alpha, angle }
@@ -234,6 +242,160 @@ const RULES = {
     const calm = await act(still, screen, { change: GLOW_AT_KNIFE, press: KEYS.act, readAt: [67, 100] });
     const frames = (await readObjects(still.page, 'window-frame')).length;
     check('reduced motion: a picture from the first frame, with the frame around the window', calm.first <= 17 && frames === 1, `${percent(calm.at[100].share)}, ${frames} frame`, 'one frame');
+  },
+
+  async F2({ check, usual, still }) {
+    const screen = nightScreen(customers('wild', 'sealed', 'wild'), { place: 1 });
+    // 光离刀还有半圈
+    const farGlow = { glowSeconds: TUNING.knife.passSeconds / 2 };
+    const answer = await act(usual, screen, { change: farGlow, press: KEYS.act, readAt: [100] });
+    checkAnswer(check, answer, { milliseconds: 100, share: 0.015, isStill: false });
+    const { angle, offsets } = await usual.page.evaluate(() => {
+      const { knife } = window.game.scene.getScene('play');
+      const places = new Set();
+      for (let step = 0; step < 15; step += 1) {
+        window.stepGame();
+        places.add(knife.x - knife.getData('homeX'));
+      }
+      return { angle: knife.angle, offsets: [...places].sort((first, second) => first - second) };
+    });
+    check('the knife stands turned and shakes', Math.round(angle) === 10 && offsets.join() === '-4,4', `${angle.toFixed(0)} degrees, ${offsets.join(' and ')} px`, '10 degrees, -4 and 4 px');
+    const calm = await act(still, screen, { change: farGlow, press: KEYS.act, readAt: [100] });
+    const cracks = (await readObjects(still.page, 'cracks')).length;
+    check('reduced motion: the cracks', cracks === 1, `${cracks}, ${percent(calm.at[100].share)}`, '1');
+  },
+
+  async F4({ check, usual, still }) {
+    // 中间的人的光还剩不到一步
+    const screen = nightScreen([{ way: 'wild' }, { way: 'sealed', blocks: 1 }, { way: 'wild' }], { place: 1 });
+    const seats = screen.stage.round.seats.map((neighbour, seat) => (seat === 1 ? { ...neighbour, lightSecondsLeft: 0.001 } : neighbour));
+    const answer = await act(usual, screen, { change: { seats }, readAt: [250] });
+    checkAnswer(check, answer, { milliseconds: 250, share: 0.04, isStill: true });
+    const readPart = () =>
+      usual.page.evaluate(() => {
+        const figure = window.game.scene.getScene('play').leavingFigures.find(({ active }) => active);
+        if (figure === undefined) return null;
+        const part = figure.getData('part');
+        return { angle: part.angle, y: figure.y + part.y, isBodyShown: figure.list.some((object) => object !== part && object.visible && object.y < 80 && object.texture.key.startsWith('person-')) };
+      });
+    await usual.stepper.step(stepAt(880) - stepAt(250));
+    const part = await readPart();
+    check('the part lies alone on the counter at 880 ms', part !== null && Math.round(part.angle) === 80 && Math.round(part.y) === 409, part === null ? 'gone' : `${part.angle.toFixed(0)} degrees at y ${part.y.toFixed(0)}`, '80 degrees at y 409');
+    await usual.stepper.step(stepAt(60));
+    check('the part goes at 900 ms', (await readPart()) === null, (await readPart()) === null ? 'gone at 940 ms' : 'still there at 940 ms', 'gone');
+    const calm = await act(still, screen, { change: { seats }, readAt: [250] });
+    check('reduced motion: the column stands from the first frame', calm.first <= 17 && calm.at[250].share >= 0.02, percent(calm.at[250].share), '2% or more');
+  },
+
+  async F5({ check, usual, still }) {
+    const screen = nightScreen(customers('wild', 'sealed', 'wild'), { place: 1 });
+    const called = { change: {}, happening: { id: 'check' }, round: { meter: { lit: 6, lightSecondsLeft: 5, hasRung: false } } };
+    const answer = await act(usual, screen, { ...called, readAt: [100, 400] });
+    checkAnswer(check, answer, { milliseconds: 400, share: 0.015, isStill: false });
+    const rises = await act(usual, screen, { ...called, readAt: [83] }).then(() =>
+      usual.page.evaluate(() => {
+        const { meterDots } = window.game.scene.getScene('play');
+        const highest = meterDots.map(() => 0);
+        for (let step = 0; step < 60; step += 1) {
+          meterDots.forEach((dot, index) => (highest[index] = Math.max(highest[index], dot.getData('homeY') - dot.y)));
+          window.stepGame();
+        }
+        return highest.slice(2);
+      }),
+    );
+    check('the dots of the meter jump', Math.min(...rises) >= 7, `${Math.min(...rises).toFixed(1)} px`, '7 px or more, from the third dot on');
+    const calm = await act(still, screen, { ...called, readAt: [100] });
+    check('reduced motion: the windows are half closed from the first frame', calm.first <= 17, `${calm.first.toFixed(0)} ms`, '17 ms');
+  },
+
+  async F7({ check, usual, still }) {
+    const screen = nightScreen(customers('sealed', 'wild', 'sealed'), { place: 1 });
+    const soon = { meter: { lit: 6, lightSecondsLeft: 0.01, hasRung: false } };
+    const answer = await act(usual, screen, { change: soon, readAt: [100, 500] });
+    checkAnswer(check, answer, { milliseconds: 500, share: 0.05, isStill: true });
+    const [fruit] = (await readObjects(usual.page, 'fruit-wild')).filter(({ angle, visible }) => visible && angle > 0);
+    check('the fruit on its way at 500 ms', fruit !== undefined && fruit.y > 380 && fruit.y < 450, fruit === undefined ? 'none' : `y ${fruit.y.toFixed(0)}, turned by ${fruit.angle.toFixed(0)}`, 'half way from y 556 to 280, turned by about 90');
+    await usual.stepper.step(stepAt(200));
+    const left = (await readObjects(usual.page, 'fruit-wild')).filter(({ angle }) => angle !== 0).length;
+    check('the fruit is gone', left === 0, `${left} at 700 ms`, 'none after 650 ms');
+    await act(still, screen, { change: soon, readAt: [100] });
+    const lifted = (await readObjects(still.page, 'fruit-wild')).filter(({ visible }) => visible).length;
+    check('reduced motion: the fruit is gone', lifted === 0, `${lifted}`, 'none');
+  },
+
+  // 光回来的人跳一下。它的 2% 是光回来的那一刻与前一步的差
+  async F8({ check, usual: { page, stepper } }) {
+    await openScreen(page, stepper, nightScreen(customers('sealed', 'sealed', 'sealed'), { place: 1 }));
+    await stepper.step(STEPS_PER_SECOND);
+    const returns = await page.evaluate(() => {
+      const { read, compare } = window.motionReader;
+      const play = window.game.scene.getScene('play');
+      play.show({ id: 'checkPasses', place: 1, taken: 0 });
+      const heads = play.neighbourFigures.map((figure) => figure.list.find(({ frame }) => frame?.name.startsWith('head-')));
+      const found = [];
+      let [wasDark, before] = [play.wasDark, null];
+      for (let step = 0; step < 90; step += 1) {
+        const homes = heads.map(({ y }) => y);
+        window.stepGame();
+        const now = read();
+        play.wasDark.forEach((isDark, seat) => {
+          if (wasDark[seat] && !isDark) found.push({ seat, share: compare(before, now).share, hop: homes[seat] - heads[seat].y });
+        });
+        [wasDark, before] = [[...play.wasDark], now];
+      }
+      return found;
+    });
+    const shares = returns.map(({ share }) => share);
+    check('the share that changes when a light returns', returns.length === 3 && Math.min(...shares) >= 0.02, shares.map(percent).join(', '), '2% or more, three times');
+    check('the person hops at the return', returns.length === 3 && returns.every(({ hop }) => hop >= 4), returns.map(({ hop }) => `${hop.toFixed(0)} px`).join(', '), '4 px or more above the breath');
+  },
+
+  async F9({ check, usual, still }) {
+    for (const [name, coins, share, milliseconds, isStill] of [['rent paid', 400, 0.03, 500, true], ['shop closed', 0, 0.04, 680, false]]) {
+      const screen = nightScreen(customers('wild', 'sealed', 'wild'), { place: 1 });
+      const soon = { change: { secondsLeft: 0.01, coins }, readAt: [100, milliseconds] };
+      const answer = await act(usual, screen, soon);
+      checkAnswer(
+        (rule, ...rest) => check(`${name}: ${rule}`, ...rest),
+        answer,
+        { milliseconds, share, isStill },
+      );
+      const calm = await act(still, screen, { ...soon, readAt: [100] });
+      check(`${name}: reduced motion: the last picture from the first frame`, calm.first <= 17 && calm.at[100].share >= share / 2, percent(calm.at[100].share), `${percent(share / 2)} or more`);
+    }
+  },
+
+  async F10({ check, usual, still }) {
+    const screen = nightScreen(customers('wild', 'sealed', 'wild'), { place: 1 });
+    const answer = await act(usual, screen, { change: {}, press: KEYS.right, readAt: [33] });
+    checkAnswer(check, answer, { milliseconds: 33, share: 0.03, isStill: true });
+    const calm = await act(still, screen, { change: {}, press: KEYS.right, readAt: [33] });
+    check('reduced motion: knife, pool and eyes are in the new place at once', calm.first <= 17, `${calm.first.toFixed(0)} ms, ${percent(calm.at[33].share)}`, '17 ms');
+  },
+
+  async F11({ check, usual, still }) {
+    const { seats } = nightScreen(customers('wild', 'sealed', 'wild')).stage.round;
+    const screen = nightScreen(customers('wild', null, 'wild'), { place: 1 });
+    const arrives = { change: {}, happening: { id: 'arrive', seat: 1, neighbour: seats[1] }, round: { seats } };
+    const answer = await act(usual, screen, { ...arrives, readAt: [100, 150] });
+    checkAnswer(check, answer, { milliseconds: 150, share: 0.04, isStill: false });
+    await usual.stepper.step(stepAt(150));
+    const isUp = await usual.page.evaluate(() => !window.game.scene.getScene('play').tweens.isTweening(window.game.scene.getScene('play').neighbourFigures[1]));
+    check('the person stands', isUp, isUp ? 'at 300 ms' : 'still rising at 300 ms', '220 ms');
+    const calm = await act(still, screen, { ...arrives, readAt: [100] });
+    check('reduced motion: the person stands there at once', calm.first <= 17, `${calm.first.toFixed(0)} ms, ${percent(calm.at[100].share)}`, '17 ms');
+  },
+
+  // seed 1 的一夜，由 bot 操作
+  async flash({ check, openPage }) {
+    const { page, stepper } = await openPage('no-preference');
+    await startRound(page, stepper);
+    await playToEnd(page, (count) => page.evaluate((steps) => window.motionReader.stepAndWatch(steps), count), { stepsPerDecision: STEPS_PER_READING });
+    const { most, area, at, seconds } = await page.evaluate((smallest) => window.motionReader.countFlashes(smallest), FLASH_LIMIT.area);
+    const { income, servedWays, lostCount } = await readResult(page);
+    await page.context().close();
+    const measured = most === 0 ? 'none' : `${most} at ${at.toFixed(1)} s over ${area} px`;
+    check(`flashes in any second of a night of ${seconds.toFixed(0)} s (${income} coins, ${servedWays.length} served, ${lostCount} lost)`, most <= FLASH_LIMIT.count, measured, `${FLASH_LIMIT.count} at most over more than ${FLASH_LIMIT.area} px`);
   },
 
   async F6({ check, usual, still }) {

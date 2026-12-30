@@ -117,16 +117,73 @@
     return windows;
   };
 
-  // 每一格的平均相对亮度
-  const luminanceOfTiles = () => {
+  // ---- 闪光（WCAG 2.2 的 2.3.1） ----
+  //
+  // 每一格的平均相对亮度与饱和的红色，readings 的一项是 { luminance, red }，每 STEPS_PER_READING 步一项。
+  // 一次改变是从上一个最高或最低的值起相差 0.1 或更多，暗的一边低于 0.8；红色相差 20 或更多，一边的红色占 0.8 或更多。
+  // 方向相反的两次改变是一次闪光
+  const STEPS_PER_READING = 4;
+  const READINGS_PER_SECOND = 60 / STEPS_PER_READING;
+  const readings = [];
+  const readTiles = () => {
     const picture = read();
-    const sums = new Float64Array(COLUMNS * ROWS);
+    const sums = [0, 1, 2].map(() => new Float64Array(COLUMNS * ROWS));
     for (let y = 0; y < HEIGHT; y += 1) {
       const row = Math.floor(y / TILE) * COLUMNS;
-      for (let x = 0; x < WIDTH; x += 1) sums[row + (x >> 4)] += luminanceOf(picture[y * WIDTH + x]);
+      for (let x = 0; x < WIDTH; x += 1) {
+        const pixel = picture[y * WIDTH + x];
+        const tile = row + Math.floor(x / TILE);
+        for (let channel = 0; channel < 3; channel += 1) sums[channel][tile] += CHANNEL_LIGHT[(pixel >> (8 * channel)) & 255];
+      }
     }
-    return sums.map((sum) => sum / (TILE * TILE));
+    const [red, green, blue] = sums.map((sum) => sum.map((value) => value / (TILE * TILE)));
+    return {
+      luminance: red.map((value, tile) => 0.2126 * value + 0.7152 * green[tile] + 0.0722 * blue[tile]),
+      red: red.map((value, tile) => (value / (value + green[tile] + blue[tile] + 1e-9) >= 0.8 ? 1000 : 0) + Math.max(0, value - green[tile] - blue[tile]) * 320),
+    };
+  };
+  const stepAndWatch = (stepCount) => {
+    for (let step = 1; step <= stepCount; step += 1) {
+      window.stepGame();
+      if (step % STEPS_PER_READING === 0) readings.push(readTiles());
+    }
   };
 
-  window.motionReader = { read, compare, measureRest, luminanceOfTiles, groupsOf };
+  // values 是一格的数，返回每一次改变的读数编号
+  const changesOf = (values, isChange) => {
+    const found = [];
+    let [low, high, direction] = [values[0], values[0], 0];
+    values.forEach((value, index) => {
+      low = Math.min(low, value);
+      high = Math.max(high, value);
+      const way = direction !== 1 && isChange(low, value) ? 1 : direction !== -1 && isChange(value, high) ? -1 : 0;
+      if (way === 0) return;
+      found.push(index);
+      [low, high, direction] = [value, value, way];
+    });
+    return found;
+  };
+  const isLuminanceChange = (dark, light) => light - dark >= 0.1 && dark < 0.8;
+  const isRedChange = (less, more) => more >= 1000 && (more % 1000) - (less % 1000) >= 20;
+
+  // 每一秒里闪光的次数：most 是最大的次数，area 是在那一秒里都闪了这么多次的、相连的最大的一块有多少像素，at 是第几秒。
+  // 只有比 smallestArea 更大的一块才算
+  const countFlashes = (smallestArea) => {
+    const changes = Array.from({ length: COLUMNS * ROWS }, (unused, tile) => [
+      changesOf(readings.map(({ luminance }) => luminance[tile]), isLuminanceChange),
+      changesOf(readings.map(({ red }) => red[tile]), isRedChange),
+    ]);
+    let worst = { most: 0, area: 0, at: 0 };
+    for (let from = 0; from + READINGS_PER_SECOND <= readings.length; from += 1) {
+      const isInside = (index) => index >= from && index < from + READINGS_PER_SECOND;
+      const pairs = changes.map((kinds) => Math.max(...kinds.map((kind) => Math.floor(kind.filter(isInside).length / 2))));
+      for (let count = worst.most + 1; count <= Math.max(...pairs); count += 1) {
+        const largest = Math.max(0, ...groupsOf(pairs.map((value) => value >= count)).map((group) => group.length)) * TILE * TILE;
+        if (largest > smallestArea) worst = { most: count, area: largest, at: from / READINGS_PER_SECOND };
+      }
+    }
+    return { ...worst, seconds: readings.length / READINGS_PER_SECOND };
+  };
+
+  window.motionReader = { read, compare, measureRest, stepAndWatch, countFlashes };
 })();

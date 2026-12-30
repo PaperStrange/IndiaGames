@@ -39,7 +39,7 @@ import { t } from '../i18n.js';
 import { addLessons } from '../lessons.js';
 import { MODE_GOAL_KEYS } from '../modes.js';
 import { openMorning } from '../morning.js';
-import { footlightPhaseAt, HOUSE_WINDOWS, nightWindows, WINDOW } from '../looks/street.js';
+import { footlightPhaseAt, HOUSE_WINDOWS, MORNING_LIGHT, nightWindows, WINDOW } from '../looks/street.js';
 import { breathGrowth, breathSeconds, closeShare, createClock, openShare, POOL_BREATH_SECONDS, prefersReducedMotion, winkWindows } from '../motion.js';
 import { NAMED_NEIGHBOURS, STRANGERS } from '../neighbours.js';
 import { createNightRules, NIGHTS } from '../nights.js';
@@ -61,6 +61,7 @@ import {
   turnBy,
   turnTo,
 } from '../rules.js';
+import { addMoths, addWalkerAtHome, partCentre } from '../street-life.js';
 import { storyById } from '../stories.js';
 import { TUNING } from '../tuning.js';
 import { closeNight, openShop, rentOf, rulesOfNight } from '../week.js';
@@ -105,12 +106,17 @@ const SWEPT_DISTANCE = 60;
 const OPENING_MILLISECONDS = 220;
 const CLOSING_MILLISECONDS = 200;
 const HALVES_JUMP = { distance: 18, milliseconds: EVENTS.cut.effects.partHalves.milliseconds };
+// 飞蛾绕着至少亮着 MOTH_BLOCKS 块的机器部分飞；早上绕着店门的光
+const MOTHS_PER_PART = 2;
+const MOTH_BLOCKS = 3;
+const MOTHS_AT_DOOR = 3;
 // 光柱的中心离一个人这么近的时候，他用手挡住眼睛
 const SQUINT_DISTANCE = 120;
 // 街道的窗户一扇接一扇改变的时候，走过的部分从 0 到 1
 const { width: STREET_WIDTH } = TUNING.view;
 const CLOSING_WINDOWS_MILLISECONDS = EVENTS.check.effects.closeWindows.milliseconds;
-const ENDING_MILLISECONDS = EVENTS.over.effects.changeStreet.milliseconds;
+// 一夜结束：windows 是窗户全部改变用的毫秒数；关门的时候，前沿的灯与刀下面的光在它们之后熄灭
+const ENDING_MILLISECONDS = { windows: 500, footlights: 500, pool: 600 };
 // 一夜结束的时候前沿的灯：付得起房租时全部亮着，关门时全部熄灭
 const ENDING_FOOTLIGHTS = { rentPaid: 'all', shopClosed: 'none' };
 const SHELF_Y = 268;
@@ -166,6 +172,8 @@ export class PlayScene extends Phaser.Scene {
     this.wasDark = TUNING.layout.seatX.map(() => false);
     this.ending = null;
     this.updateGround = addGround(this, 'play');
+    this.showWalker = addWalkerAtHome(this);
+    this.showMoths = addMoths(this, MOTHS_PER_PART * TUNING.layout.seatX.length);
     addVolumeKeys(this);
     // 目标紧接着背景画出，所以每个人与物件都在它的上面
     this.addCount(COUNTS.goalX, 0.5, t(MODE_GOAL_KEYS[this.mode]), SIZES.smallestText);
@@ -372,6 +380,7 @@ export class PlayScene extends Phaser.Scene {
       // 门上的招牌在选的时候就跟着改变
       this.doorSign.setText(t(SIGN_KEYS[this.morning.state.sign]));
       this.morning.advance(delta / 1000);
+      this.refreshGround();
       return;
     }
     if (this.state.finished) {
@@ -624,23 +633,46 @@ export class PlayScene extends Phaser.Scene {
     const knifeX = this.placeX(place);
     const isMorning = this.morning !== null;
     const closingFor = clock.elapsed(CLOSING_KEY);
+    // 关门的时候 name 的光是不是已经熄灭
+    const isOut = (name) => ending === 'shopClosed' && (clock.elapsed(ENDING_KEY) ?? Infinity) >= ENDING_MILLISECONDS[name];
     this.refreshPeople();
     for (const edge of this.beamEdges) edge.setVisible(this.beam.visible).setX(this.beam.x);
+    const windowInks = this.windowInks({ servedWays, lostCount, ending }, seconds);
+    const isSearched = this.state.meter.lightSecondsLeft !== null || this.beam.visible;
+    this.showMoths(seconds, this.mothCentres());
+    // 减少动态效果、探照灯被叫来与一夜结束的时候，没有人在家里走过
+    const hasWalker = !reducedMotion && !isSearched && ending === null;
+    this.showWalker(seconds, hasWalker ? HOUSE_WINDOWS.filter((place, index) => (windowInks[index] ?? null) !== null) : []);
     this.updateGround({
       seconds,
-      windowInks: this.windowInks({ servedWays, lostCount, ending }, seconds),
+      windowInks,
       lights,
       lossColumns: seats.flatMap((neighbour, seat) => (clock.elapsed(lostKey(seat)) === null ? [] : [this.placeX(seat)])),
       poolGrowth: breathGrowth(seconds, POOL_BREATH_SECONDS),
       isPoolWeak: clock.elapsed(CRACKS_KEY) !== null,
       doorGrowth: breathGrowth(seconds, POOL_BREATH_SECONDS),
-      footlightPhase: ENDING_FOOTLIGHTS[ending] ?? footlightPhaseAt(seconds),
+      footlightPhase: isOut('footlights') || ending === 'rentPaid' ? ENDING_FOOTLIGHTS[ending] : footlightPhaseAt(seconds),
       searchedFromX: closingFor === null ? 0 : STREET_WIDTH * (1 - closingFor / CLOSING_WINDOWS_MILLISECONDS),
-      poolX: isMorning || ending === 'shopClosed' || this.isDarkAt(knifeX) ? null : knifeX,
+      poolX: isMorning || isOut('pool') || this.isDarkAt(knifeX) ? null : knifeX,
       beamX: this.beam.visible ? this.beam.x : null,
       isDoorLit: isMorning || this.farewellFigure.visible,
       isMorning,
-      isSearched: this.state.meter.lightSecondsLeft !== null || this.beam.visible,
+      isSearched,
+    });
+  }
+
+  // 每只飞蛾的中心，见 street-life.js。一个人的光只剩两块的时候，他的飞蛾去最亮的人那里；街道变暗的时候它们不见了
+  mothCentres() {
+    if (this.morning !== null) return Array.from({ length: MOTHS_AT_DOOR }, () => MORNING_LIGHT);
+    if (this.beam.visible) return [];
+    const { seats } = this.state;
+    const litCounts = seats.map((neighbour) => (neighbour === null ? 0 : litBlocks(neighbour, this.rules)));
+    const brightest = litCounts.indexOf(Math.max(...litCounts));
+    if (litCounts[brightest] < MOTH_BLOCKS) return [];
+    return seats.flatMap((neighbour, seat) => {
+      if (neighbour === null) return [];
+      const centre = partCentre(this.neighbourFigures[litCounts[seat] < MOTH_BLOCKS ? brightest : seat]);
+      return Array.from({ length: MOTHS_PER_PART }, () => centre);
     });
   }
 
@@ -651,7 +683,7 @@ export class PlayScene extends Phaser.Scene {
     if (night.ending === null) return this.reducedMotion ? inks : winkWindows(inks, seconds);
     const endingFor = this.clock.elapsed(ENDING_KEY);
     if (endingFor === null) return inks;
-    const share = endingFor / ENDING_MILLISECONDS;
+    const share = endingFor / ENDING_MILLISECONDS.windows;
     const isChanged = ({ left }) => (night.ending === 'rentPaid' ? left < STREET_WIDTH * share : left >= STREET_WIDTH * (1 - share));
     const before = nightWindows({ ...night, ending: null });
     return HOUSE_WINDOWS.map((place, index) => (isChanged(place) ? inks : before)[index] ?? null);
