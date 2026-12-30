@@ -466,19 +466,26 @@ const CHANGES = {
       const [lowestShare, highestShare] = [Math.min(...shares[8].map(({ behind }) => behind)), Math.max(...shares[2].map(({ behind }) => behind))];
       check('three people with 8 blocks: the lit share of the wall at each faced place', lowestShare >= 0.45, describe(shares[8]), '45% or more');
       check('three people with 2 blocks: the lit share of the wall at each faced place', highestShare <= 0.25, describe(shares[2]), '25% or less');
+      await open(nightScreen(threePeople(8), { place: 1 }));
+      const litGround = await readGround(page);
       await open(nightScreen(threePeople(0), { place: 1 }));
-      const { behind } = litSharesOfWall(await readWhole(page), await readGround(page));
+      const darkGround = await readGround(page);
+      const { behind } = litSharesOfWall(await readWhole(page), darkGround);
       check('three people with no block: the lit share of the wall', behind === 0, percent(behind), '0%');
+      // 暗的墙是没有光时最多的颜色；光照在它上面的地方，同一个像素有光时是另一种颜色
+      const [darkWall] = listColors(darkGround, maskOfBox(darkGround, WALL));
+      const changedWall = without(within(darkGround, [darkWall.color], WALL), maskOfSame(litGround, darkGround));
+      const litColors = listColors(litGround, changedWall).map(({ color }) => ({ color, lightness: lightnessOf(color) }));
+      const [darkestLit] = litColors.toSorted((first, second) => first.lightness - second.lightness);
+      const darkLightness = lightnessOf(darkWall.color);
+      check('the darkest colour of the light on the wall is lighter than the dark wall under it', litColors.length > 0 && darkestLit.lightness > darkLightness, litColors.length > 0 ? `${darkestLit.lightness.toFixed(1)}, the darkest of ${litColors.length}` : 'no light', `above ${darkLightness.toFixed(1)}`);
       const isAnyLit = lowestShare > 0;
       check('the dark column between two patches, the narrowest of six', isAnyLit && Math.min(...gaps) >= BLOCK, isAnyLit ? `${Math.min(...gaps)} px` : 'no light', '8 px or more');
       check('the right end of the light on the wall', isAnyLit && right <= PATCH.right, isAnyLit ? `x ${right}` : 'no light', 'x 1200 or less');
 
       const named = [...Object.values(inks), ...Object.values(steps)];
       const unnamed = [...colors.keys()].filter((color) => !named.includes(color));
-      check('colours on the wall that are neither an ink nor a named step', unnamed.length === 0, unnamed.slice(0, 5).join(', ') || 'none', 'none');
-      const lit = [...colors.keys()].filter((color) => LIT_WALL.includes(color));
-      const lowest = Math.min(...lit.map(lightnessOf));
-      check('the darkest lit step on the wall is lighter than the dark wall', lit.length > 0 && lowest > lightnessOf(steps.wall), lit.length > 0 ? lowest.toFixed(1) : 'no light', `above ${lightnessOf(steps.wall).toFixed(1)}`);
+      check('colours on the wall that are neither an ink nor a named step', colors.size > 0 && unnamed.length === 0, unnamed.slice(0, 5).join(', ') || `none of ${colors.size}`, 'none');
     });
   },
 
@@ -570,6 +577,13 @@ const CHANGES = {
       await stepper.step(30);
       const groundBefore = await readGround(page);
       const lightsBefore = [0, 1, 2].map((seat) => patchOf(groundBefore, seat));
+      const poolOf = (ground) => areaOf(within(ground, LIT_WOOD, WOOD));
+      // 每个位置上的人的身体与手臂上照着光的面积
+      const readBodies = async () => {
+        const bodies = await page.evaluate(() => (({ figures, partsOf }) => window.readAlone(figures.flatMap((figure) => [...partsOf(figure).body, ...figure.list.filter(({ texture }) => texture.key.startsWith('arm'))])))(window.thingsOf()));
+        return seatX.map((x) => areaOf(within(bodies, LIT_BODY, { x: x - 144, y: 0, width: 320, height })));
+      };
+      const [poolBefore, bodiesBefore] = [poolOf(groundBefore), await readBodies()];
       const isSweeping = await page.evaluate(() => {
         const play = window.game.scene.getScene('play');
         play.show({ id: 'checkPasses', place: 1, taken: 0 });
@@ -580,7 +594,7 @@ const CHANGES = {
       // 每个人的光回来的位置，它右边一个像素的位置，与它们之间的位置，从右到左
       const returnX = seatX.map((x) => x - SWEPT_DISTANCE);
       const beamPlaces = [...returnX.flatMap((x) => [x, x + 1, x + 160]), width, 0].toSorted((first, second) => second - first);
-      const problems = [];
+      const [problems, bodyProblems, poolProblems] = [[], [], []];
       for (const x of beamPlaces) {
         await page.evaluate((beamX) => {
           window.game.scene.getScene('play').beam.x = beamX;
@@ -596,10 +610,19 @@ const CHANGES = {
           const [area, areaBefore] = [areaOf(both(lit, place)), areaOf(place)];
           if (area !== (x <= returnX[seat] ? areaBefore : 0)) problems.push(`place ${seat + 1} has ${area} of ${areaBefore} px with the beam at x ${x}`);
         });
+        (await readBodies()).forEach((area, seat) => {
+          if (area !== (x <= returnX[seat] ? bodiesBefore[seat] : 0)) bodyProblems.push(`the person at place ${seat + 1} has ${area} of ${bodiesBefore[seat]} px with the beam at x ${x}`);
+        });
+        // 刀在中间的位置上
+        const pool = poolOf(ground);
+        if (pool !== (x <= returnX[1] ? poolBefore : 0)) poolProblems.push(`${pool} of ${poolBefore} px with the beam at x ${x}`);
       }
       const isLit = Math.min(...lightsBefore.map(areaOf)) > 0;
       const measured = problems[0] ?? `${beamPlaces.length} places of the beam, back at x ${returnX.join(', ')}`;
       check('each light is dark ahead of the beam and back in full behind it', isLit && isSweeping && problems.length === 0, isLit ? measured : 'no light before the sweep', 'back once the beam is at seat − 60');
+      const isEachLit = Math.min(...bodiesBefore) > 0;
+      check('the light on each person is gone ahead of the beam and back in full behind it', isEachLit && isSweeping && bodyProblems.length === 0, isEachLit ? (bodyProblems[0] ?? `${bodiesBefore.join(', ')} px at ${beamPlaces.length} places of the beam`) : 'no light before the sweep', 'back once the beam is at seat − 60');
+      check('the pool is gone ahead of the beam and back in full behind it', poolBefore > 0 && isSweeping && poolProblems.length === 0, poolBefore > 0 ? (poolProblems[0] ?? `${poolBefore} px at ${beamPlaces.length} places of the beam`) : 'no pool before the sweep', 'back once the beam is at the faced seat − 60');
     });
   },
 
@@ -676,6 +699,7 @@ const CHANGES = {
       const bodies = {};
       const outlines = {};
       const measures = [];
+      const paidWords = [];
       for (const person of PEOPLE) {
         const states = {};
         for (const [state, details] of Object.entries({ waiting: {}, mint: { way: 'sealed' }, worried: { blocks: 2 }, dark: { blocks: 0 } })) {
@@ -688,6 +712,8 @@ const CHANGES = {
         const sale = { id: 'sale', seat: 1, neighbour, coins: TUNING.ways.wild.pay, thanks: TUNING.light.thanksCoins, isGift: false };
         await open({ ...screen, stage: { round: { ...stage.round, seats: [null, null, null] }, happenings: [...stage.happenings, sale] } });
         states.served = await readPart('body');
+        const paidY = await page.evaluate(() => window.game.scene.getScene('play').children.list.filter(({ name }) => name === 'gain words').map(({ y }) => y));
+        paidWords.push({ person, y: paidY.length === 1 ? paidY[0] : null });
         bodies[person] = shapeOf(states.waiting);
         // 描边不算在外形里，listOverlaps 把外形里面的 navy 填满
         outlines[person] = without(bodies[person], maskOfColors(states.waiting, [inks.navy]));
@@ -705,6 +731,7 @@ const CHANGES = {
       every('a navy edge of 4 around every person', ({ edgeShare }) => edgeShare >= 0.99, ({ edgeShare }) => percent(edgeShare), '99% of the outline or more');
       every('a person on its navy edge, the lit and the shade side', ({ edgeContrast }) => edgeContrast >= 3, ({ edgeContrast }) => edgeContrast.toFixed(2), '3 to 1 or more');
       every('a body with its sign stays in its place', ({ strayArea }) => strayArea === 0, ({ strayArea }) => `${strayArea} px`, '0 px outside seat − 136 to seat + 8, in rows 0 to 4 to seat + 72');
+      check('the coins of a sale start at the same height above each of the eight', new Set(paidWords.map(({ y }) => y)).size === 1 && paidWords[0].y !== null, paidWords.map(({ person, y }) => `${person} ${y === null ? 'no coins' : `y ${y}`}`).join(', '), 'one height');
       every('the body takes the light of the part and is dark without it', ({ litAreas, darkArea }) => Math.min(...litAreas) > 0 && darkArea === 0, ({ litAreas, darkArea }) => `${litAreas.join('/')} px, ${darkArea} px dark`, 'above 0 px in coral and mint, 0 px with no block');
 
       await open(alone('baker'));
@@ -1032,13 +1059,15 @@ const CHANGES = {
       { ...morningScreen(morningOf(2)), name: 'a morning' },
       ...pagesOf('over'),
     ];
-    await usePage({}, async ({ page, open }) => {
+    await usePage({}, async ({ page, open, stepper }) => {
       const dark = [];
       const contrasts = [];
       let lowestArea = Infinity;
       for (const { name, ...screen } of screens) {
         await open(screen);
         const { sceneKey } = screen;
+        // 账本的最后一行在停留时间之后才出现，它在刀的光上面
+        if (sceneKey === 'over') await stepper.step(Math.ceil(TUNING.input.resultHoldSeconds * 60) + 2);
         const ground = await readGround(page, sceneKey);
         // 柜台的亮边在每一页都有，它不算照着光的表面
         const edge = maskOfBox(ground, { ...COUNTER_EDGE, y: COUNTER_TOPS[sceneKey] });
@@ -1060,7 +1089,7 @@ const CHANGES = {
       }
       check('pixels in lit steps on the title, a night, a morning and every page of the ledger', dark.length === 0, dark.length === 0 ? `${lowestArea} px or more on ${screens.length} pages` : `none on ${dark.length} of ${screens.length} pages, first ${dark[0]}`, 'above 0 px on each');
       const lowest = contrasts.toSorted((first, second) => first.contrast - second.contrast)[0];
-      check('texts on a lit step', lowest === undefined || lowest.contrast >= 4.5, lowest === undefined ? 'no text stands on one' : `${lowest.contrast.toFixed(2)} to 1, "${lowest.words}"`, '4.5 to 1 or more');
+      check('texts on a lit step', lowest !== undefined && lowest.contrast >= 4.5, lowest === undefined ? 'no text stands on one' : `${lowest.contrast.toFixed(2)} to 1, "${lowest.words}"`, 'one text or more, 4.5 to 1 or more');
 
       await open(morningScreen(morningOf(2)));
       const morning = await readGround(page);
@@ -1122,7 +1151,7 @@ const CHANGES = {
   },
 
   async C9({ check, usePage, playFirstNight }) {
-    await usePage({}, async ({ page }) => {
+    await usePage({}, async ({ page, open }) => {
       const fruit = await page.evaluate(
         (ways) =>
           Object.fromEntries(
@@ -1154,8 +1183,21 @@ const CHANGES = {
       }
       const mintShare = areaOf(both(shapes.sealed, maskOfColors(fruit.sealed, [inks.mint]))) / areaOf(shapes.sealed);
       check('pure mint in the sealed fruit', mintShare >= 0.2, percent(mintShare), '20% or more');
-      const rims = [inks.coral, inks.mint].map((color) => contrastOf(color, steps.wood2));
-      check('the rims of coral and mint on wood step 2', Math.min(...rims) >= 3, rims.map((rim) => rim.toFixed(2)).join(', '), '3 to 1 or more');
+      // 案板上完整的果子：rim 是紧靠着描边的一圈里最多的颜色，wood 是果子外面一圈的木头的颜色
+      const rims = [];
+      for (const way of WAYS) {
+        await open(nightScreen([null, { person: 'stranger-0', part: 'hand', way }, null], { place: 1 }));
+        const alone = await page.evaluate(() => window.readAlone(window.thingsOf().play.slices.filter(({ visible }) => visible)));
+        const shape = shapeOf(alone);
+        const edge = without(shape, insetOf(shape, alone, EDGE));
+        const bright = without(both(shape, ringAround(edge, alone)), maskOfColors(alone, [inks.navy]));
+        const ground = await readGround(page);
+        const woods = listColors(ground, both(ringAround(shape, alone), maskOfColors(ground, [inks.wood, ...LIT_WOOD])));
+        const [rim] = listColors(alone, bright);
+        for (const { color } of woods) if (rim !== undefined) rims.push({ words: `${way} ${rim.color} on ${color}`, contrast: contrastOf(rim.color, color) });
+      }
+      const isRead = WAYS.every((way) => rims.some(({ words }) => words.startsWith(way)));
+      check('the rim of each fruit on the wood around it', isRead && rims.every(({ contrast }) => contrast >= 3), isRead ? rims.map(({ words, contrast }) => `${words} ${contrast.toFixed(2)}`).join(', ') : 'no rim or no wood', '3 to 1 or more');
       const [{ overlap }] = listOverlaps(Object.fromEntries(WAYS.map((way) => [way, { ...fruit[way], mask: shapes[way] }])));
       check('wild and sealed in outline', overlap <= 0.6, overlap.toFixed(2), 'an overlap of 0.60 or less');
     });
