@@ -427,12 +427,14 @@ export function nightWindows({ servedWays, lostCount, ending }) {
   return ending === 'rentPaid' ? range(HOUSE_WINDOWS.length).map((index) => lit[index] ?? 'cream') : lit;
 }
 
-// 标题画面的窗户一扇一扇亮起，全部亮起之后重新开始。step 是 null 时停在 TITLE_LIT_AT_REST 扇
+// 标题画面上总有 TITLE_WALKING_COUNT 扇窗亮着，每一步有 TITLE_WINDOWS_PER_STEP 扇亮起，同样多的几扇熄灭。step 是 null 时停在 TITLE_LIT_AT_REST 扇
 const TITLE_LIT_AT_REST = 7;
+const TITLE_WALKING_COUNT = 12;
+const TITLE_WINDOWS_PER_STEP = 3;
 const GRID_COUNT = WINDOW_GRID.rowCount * WINDOW_GRID.columnCount;
 export function titleWindows(step) {
-  const litCount = step === null ? TITLE_LIT_AT_REST : step % (GRID_COUNT + 6);
-  return range(GRID_COUNT).map((index) => ((index * 7) % GRID_COUNT < litCount ? QUIET_WINDOWS[index % 3 === 0 ? 'wild' : 'sealed'] : null));
+  const [firstLit, litCount] = step === null ? [0, TITLE_LIT_AT_REST] : [(step * TITLE_WINDOWS_PER_STEP) % GRID_COUNT, TITLE_WALKING_COUNT];
+  return range(GRID_COUNT).map((index) => ((index * 7 + GRID_COUNT - firstLit) % GRID_COUNT < litCount ? QUIET_WINDOWS[index % 3 === 0 ? 'wild' : 'sealed'] : null));
 }
 
 // ---- 背景，由 Phaser 的 Image 组成 ----

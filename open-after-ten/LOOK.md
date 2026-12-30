@@ -320,7 +320,7 @@ Upper limit for all: 25% of the pixels, and no text that stands still in 0.3.0 m
 
 **M3. Footlights run** on every page, one lamp every 400 ms, as on the title today. On the ledger and in the morning they run too.
 
-**M4. The page's own mover.** Title: the windows as today. Night: every 800 ms up to three lit windows, at most half of them, go dark together for 200 ms, and the next ones follow. The window of a sale stays dark until its frame shows at 480 ms and is left out until 700 ms. Morning: the plate of the chosen sign rises by 4 and sinks, period 1.0 second, with its text; the light at the door grows and shrinks by 8, period 2.0 seconds. Ledger: the pool under the last line grows and shrinks by 8, period 2.0 seconds, and on the pages with a street the windows do as in a night.
+**M4. The page's own mover.** Title: 12 of 24 windows are lit, and every 400 ms three open and three others close. Night: every 800 ms up to three lit windows, at most half of them, go dark together for 200 ms, and the next ones follow. The window of a sale stays dark until its frame shows at 480 ms and is left out until 700 ms. Morning: the plate of the chosen sign rises by 4 and sinks, period 1.0 second, with its text; the light at the door grows and shrinks by 8, period 2.0 seconds. Ledger: the pool under the last line grows and shrinks by 8, period 2.0 seconds, and on the pages with a street the windows do as in a night.
 
 **M5. People at home [may leave].** In a lit window a head of 12 × 16 in `navy` passes from one side to the other in 1.2 seconds, one window at a time, one every 1.6 seconds.
 
