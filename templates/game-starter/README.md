@@ -124,7 +124,7 @@ In two-player mode the keys are read by their physical position (`KeyboardEvent.
 
 ## The checks in a game with other rules
 
-Four files of `tests/` ask for rules of the sample. A new game rewrites these places for its own rules, or deletes them where it has no such rule, in the step in which it replaces `src/rules.js`. A search for the names finds each of them.
+Five files of `tests/` ask for rules of the sample. A new game rewrites these places for its own rules, or deletes them where it has no such rule, in the step in which it replaces `src/rules.js`. A search for the names finds each of them.
 
 | Rule of the sample | Where the checks ask for it |
 |---|---|
@@ -136,7 +136,7 @@ Four files of `tests/` ask for rules of the sample. A new game rewrites these pl
 | Every gain and every loss writes a number beside its player | `tests/browser.mjs`: `startWordsRecording`, which finds the owner of a number by `score` and `lives` |
 | The number of a gain or a loss covers at most 4 world px of its player when it appears | `tests/browser.mjs`: `FIGURE_CHANGE_WORLD_PIXELS`. A game whose action changes the size of a figure by more can need a higher limit |
 | A pickup has a `combo`, and choosing a mode has the sound `choose` | `tests/sound-browser.mjs`: the `details` with `combo`, and `choose` in `checkVolumeKeys`. Write the details of your events and any sound of your game |
-| The game has music, and it plays on the instruments `bass` and `hat` | `tests/sound-live.js`: `stallMusic`, which gives both longer notes. Write the instruments of your music. `tests/sound-browser.mjs`: `music` in `checkLevels`, which has to make a sound and is compared with every other sound. A game without music deletes both places |
+| The game has music, and it plays on the instruments `bass` and `hat` | `tests/sound-live.js`: `stallMusic`, which gives both longer notes. Write the instruments of your music. `tests/sound-browser.mjs`: `music` in `checkLevels`, which has to make a sound and is compared with every other sound. `tests/sound-render.js`: `startMusic` and `withMusic`, which play the music while it is measured. A game without music deletes all of these |
 
 ## The sample game
 

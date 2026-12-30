@@ -34,6 +34,17 @@ function waitForClockStep() {
   return { before, now: seconds };
 }
 
+// schedule 把 resume 交给 Tone.js，声音设备的时钟走到它的时间就调用它。
+// 时钟停住的时候没有人调用 resume，所以真实的时间过了 LONGEST_WAIT_MILLISECONDS 就抛出错误
+const waitForAudioTime = (schedule) =>
+  new Promise((resolve, reject) => {
+    const limit = setTimeout(() => reject(new Error(`the audio clock stands at ${Tone.immediate()} seconds`)), LONGEST_WAIT_MILLISECONDS);
+    schedule(() => {
+      clearTimeout(limit);
+      resolve();
+    });
+  });
+
 // 把 sounds 的每个声音连续触发两次：第一次用时钟走过之前读出的时间，第二次用此刻的时间。
 // 时钟在两次触发的过程中停在 now，两次触发才在同一时刻相遇；每个声音重复到相遇 meetingCount 次为止。
 // sounds 的每一项是 { name, details }
@@ -48,7 +59,7 @@ export async function triggerAcrossClock(sounds, meetingCount) {
       SOUNDS[name](instruments, before, details);
       SOUNDS[name](instruments, now, details);
       if (Tone.immediate() === now) meetings += 1;
-      await new Promise((resolve) => Tone.getContext().setTimeout(resolve, PAIR_GAP_SECONDS));
+      await waitForAudioTime((resume) => Tone.getContext().setTimeout(resume, PAIR_GAP_SECONDS));
     }
   }
 }
@@ -61,7 +72,7 @@ export async function stallMusic({ ringSeconds, stallMilliseconds, stallCount })
   instruments.bass.envelope.release = ringSeconds;
   instruments.hat.envelope.decay = ringSeconds;
   startMusic(instruments);
-  const playBeat = () => new Promise((resolve) => Tone.getTransport().scheduleOnce(resolve, '+4n'));
+  const playBeat = () => waitForAudioTime((resume) => Tone.getTransport().scheduleOnce(resume, '+4n'));
   await playBeat();
   for (let stall = 0; stall < stallCount; stall += 1) {
     const stallsUntil = performance.now() + stallMilliseconds;
