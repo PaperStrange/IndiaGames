@@ -1,6 +1,6 @@
 {
   "name": "open-after-ten",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -16,6 +16,7 @@
     "browser:frames": "node tests/frames-browser.mjs",
     "browser:session": "node tests/session-browser.mjs",
     "browser:look": "node tests/look-browser.mjs",
+    "browser:light": "node tests/light-browser.mjs",
     "browser:sound": "node tests/sound-browser.mjs",
     "check": "npm test && npm run build && npm run build:session && npm run test:browser",
     "check:quick": "npm test && npm run build && node tests/quick.mjs",
