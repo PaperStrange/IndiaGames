@@ -9,7 +9,7 @@ import { TUNING } from './tuning.js';
 const look = chooseLook(globalThis.location?.search);
 
 const toNumber = (color) => Number.parseInt(color.slice(1), 16);
-const INK_NUMBERS = Object.fromEntries(Object.entries(look.inks).map(([name, color]) => [name, toNumber(color)]));
+const INK_NUMBERS = Object.fromEntries(Object.entries({ ...look.inks, ...look.steps }).map(([name, color]) => [name, toNumber(color)]));
 
 // 每个 role 的颜色，写成 Phaser 使用的数值 0xrrggbb
 export const PALETTE = Object.fromEntries(Object.entries(look.roles).map(([role, ink]) => [role, INK_NUMBERS[ink]]));
@@ -80,7 +80,7 @@ export function addGameName(scene, x, y, size, role) {
 }
 
 // 画出一个画面的背景，sceneKey 是 'title'、'play'、'pause' 或 'over'。在这个 scene 的其他对象之前调用。
-// play 的返回值是每一帧调用的函数，说明见 src/look.js 的 grounds
+// title 与 play 的返回值是一个函数，说明见 src/look.js 的 grounds
 export function addGround(scene, sceneKey) {
   return look.grounds[sceneKey](scene, INK_NUMBERS);
 }
@@ -120,6 +120,13 @@ function createBodyTextures(graphics) {
     const mouthY = (rows.findIndex((half) => half.includes('*')) + 2) * BODY_PIXEL;
     for (const isWorried of [false, true]) {
       const eyeHeight = BODY_PIXEL * (isWorried ? 2 : 1);
+      // 左、右与上面的一圈描边让身体与墙上的光分开，下面是柜台
+      graphics.translateCanvas(EDGE_WIDTH, EDGE_WIDTH).fillStyle(PALETTE.edge);
+      rows.forEach((half, row) => {
+        [...half + [...half].reverse().join('')].forEach((square, column) => {
+          if (square !== '.') graphics.fillRect(column * BODY_PIXEL - EDGE_WIDTH, row * BODY_PIXEL - EDGE_WIDTH, BODY_PIXEL + 2 * EDGE_WIDTH, BODY_PIXEL + 2 * EDGE_WIDTH);
+        });
+      });
       rows.forEach((half, row) => {
         const line = half + [...half].reverse().join('');
         [...line].forEach((square, column) => {
@@ -137,7 +144,7 @@ function createBodyTextures(graphics) {
       }
       const mouthHeight = isWorried ? MOUTH.worriedHeight : MOUTH.calmHeight;
       graphics.fillStyle(PALETTE.edge).fillRect((columnCount * BODY_PIXEL - MOUTH.width) / 2, mouthY, MOUTH.width, mouthHeight);
-      graphics.generateTexture(`body-${body}${isWorried ? '-worried' : ''}`, columnCount * BODY_PIXEL, rows.length * BODY_PIXEL);
+      graphics.generateTexture(`body-${body}${isWorried ? '-worried' : ''}`, columnCount * BODY_PIXEL + 2 * EDGE_WIDTH, rows.length * BODY_PIXEL + EDGE_WIDTH);
       graphics.clear();
     }
   });
@@ -201,7 +208,7 @@ function drawPartBlock(graphics, part, block, isLit, litColor) {
     const thickness = EYE.outer - EYE.inner;
     const from = -Math.PI / 2 + (block * Math.PI * 2) / EYE_BLOCK_COUNT + EYE_GAP_RADIANS;
     const to = from + (Math.PI * 2) / EYE_BLOCK_COUNT - 2 * EYE_GAP_RADIANS;
-    graphics.lineStyle(isLit ? thickness : 4, isLit ? litColor : PALETTE.body);
+    graphics.lineStyle(isLit ? thickness : 6, isLit ? litColor : PALETTE.body);
     graphics.beginPath().arc(EYE.x, EYE.y, isLit ? middle : EYE.outer - 4, from, to).strokePath();
     return;
   }
@@ -256,9 +263,10 @@ const BODY_X = -72;
 const PART_X = 92;
 const PART_Y = 10;
 const FEET_Y = 80;
-const ARM = { x: 10, y: 68, width: 150, height: 24 };
+// 手臂的 texture 在左、右与上面多一圈描边，bottom 是它与柜台相接的下边缘
+const ARM = { x: 10, bottom: 80, width: 150, height: 24 };
 export function addNeighbourFigure(scene, x, y, { person, part, way }) {
-  const arm = scene.add.image(ARM.x, ARM.y, 'arm');
+  const arm = scene.add.image(ARM.x, ARM.bottom, 'arm').setOrigin(0.5, 1);
   const alarm = scene.add.image(PART_X, PART_Y - PART_SIZE.height / 2 - ALARM_MARGIN, alarmTexture(part)).setOrigin(0.5, 0).setVisible(false);
   const body = scene.add.image(BODY_X, FEET_Y, bodyTexture(person)).setOrigin(0.5, 1);
   const image = scene.add.image(PART_X, PART_Y, partTexture(part, way ?? 'sealed', TUNING.light.blocks));
@@ -488,7 +496,10 @@ export function createTextures(scene) {
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
   createBodyTextures(graphics);
   createPartTextures(graphics);
-  graphics.fillStyle(PALETTE.body).fillRect(0, 0, ARM.width, ARM.height).generateTexture('arm', ARM.width, ARM.height).clear();
+  const armSize = { width: ARM.width + 2 * EDGE_WIDTH, height: ARM.height + EDGE_WIDTH };
+  graphics.fillStyle(PALETTE.edge).fillRect(0, 0, armSize.width, armSize.height);
+  graphics.fillStyle(PALETTE.body).fillRect(EDGE_WIDTH, EDGE_WIDTH, ARM.width, ARM.height);
+  graphics.generateTexture('arm', armSize.width, armSize.height).clear();
   createWantTextures(graphics);
   createFruitTextures(graphics);
   createShopTextures(graphics);

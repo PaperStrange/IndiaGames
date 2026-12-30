@@ -13,7 +13,7 @@ import { createLedger } from '../week.js';
 // 标题画面上站在柜台后面的两个人，在开始提示的左右两边：一个人的光是满的，另一个人的光快要熄灭
 const NEIGHBOURS = {
   y: 456,
-  calm: { x: 190, person: 'baker', part: 'hand', way: 'sealed' },
+  calm: { x: 190, person: 'baker', part: 'hand', way: 'sealed', litCount: TUNING.light.blocks },
   worried: { x: 1080, person: 'reader', part: 'ear', way: 'wild', litCount: 2 },
 };
 const BLINK_MILLISECONDS = 250;
@@ -28,7 +28,9 @@ export class TitleScene extends Phaser.Scene {
     const { width, height } = TUNING.view;
     this.starting = false;
 
-    addGround(this, 'title');
+    const showLights = addGround(this, 'title');
+    const { calm, worried } = NEIGHBOURS;
+    showLights([calm, worried].map(({ x, way, litCount }) => ({ x, way, litShare: litCount / TUNING.light.blocks, isFaced: true })));
     this.addNeighbours();
     addGameName(this, width / 2, height * 0.3, 104, 'title');
     // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么。

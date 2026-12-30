@@ -60,6 +60,20 @@ test('a figure is measured by its clearest part against the ring around it', () 
   assert.equal(measureFigure(ground, ground, box), 1);
 });
 
+test('a figure whose ground lies between its colour and its edge is measured against its edge', () => {
+  const [light, dark] = [[200, 200, 200], [60, 60, 60]];
+  const ground = paint(60, 40, () => GREY);
+  const figure = (edge) =>
+    paint(60, 40, (x, y) => {
+      const distance = Math.hypot(x - 30, y - 20);
+      if (distance > 14) return GREY;
+      return distance > 10 ? edge : light;
+    });
+  const box = { x: 16, y: 6, width: 28, height: 28 };
+  near(measureFigure(figure(dark), ground, box), 6.6);
+  near(measureFigure(figure(light), ground, box), 2.68);
+});
+
 test('a mark on a figure is measured against what it covers', () => {
   const isInFigure = (x, y) => Math.hypot(x - 30, y - 20) <= 15;
   const isInMark = (x, y) => Math.abs(y - 20) <= 2 && Math.abs(x - 30) <= 8;

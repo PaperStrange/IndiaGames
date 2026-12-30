@@ -479,8 +479,17 @@ export class PlayScene extends Phaser.Scene {
     this.refreshQuestion();
     if (this.morning === null) this.refreshBoard();
     this.refreshMeter();
-    const { servedWays, lostCount, secondsLeft } = state;
-    this.updateGround({ servedWays, lostCount, secondsLeft, ending: this.ending, reducedMotion: this.reducedMotion });
+    this.refreshGround();
+  }
+
+  // 墙上的光属于坐着的人：离开的人的位置已经空出来，那里是暗的
+  refreshGround() {
+    const { seats, place, servedWays, lostCount, secondsLeft } = this.state;
+    const lights = seats.flatMap((neighbour, seat) => {
+      if (neighbour === null) return [];
+      return [{ x: this.placeX(seat), way: neighbour.way ?? 'sealed', litShare: litBlocks(neighbour, this.rules) / this.rules.light.blocks, isFaced: seat === place }];
+    });
+    this.updateGround({ servedWays, lostCount, lights, secondsLeft, ending: this.ending, reducedMotion: this.reducedMotion });
   }
 
   refreshShelf() {

@@ -5,6 +5,7 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //
 //   id       URL 开关 ?look=<id> 使用的名称，kebab-case
 //   inks     { 名称: '#rrggbb' }，这个 look 的全部颜色。其他部分只写颜色的名称
+//   steps    { 名称: '#rrggbb' }，光照在一个表面上的每一级颜色，由 inks 混合得到。名称与 inks 的不同，需要 ink 的名称的地方也能写它
 //   roles    { role: ink 的名称 }，ROLES 里的每一项。邻居、果子、控件等图形由 art.js 按 role 上色。
 //            wild 与 sealed 是两种果子的颜色，body 是邻居的身体与熄灭的方块，edge 是图形四周一圈描边的颜色
 //   texts    { role: { ink, plate, fontStyle, angle } }，TEXT_ROLES 里的每一项。
@@ -14,8 +15,11 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //   players  一个玩家的刀：{ normal, cooling, dash }：能够落下时、卡住与休息时、减少动态效果时落下的样子。
 //            每一项是 (context, inks) => void，在 figure 大小的 canvas 2D context 里画出图形；inks 是上面的 inks
 //   grounds  { title, play, pause, over }，每一项是 (scene, inks) => void，在画面的其他对象之前画出背景；
-//            这里的 inks 是 { 名称: 0xrrggbb }，Phaser 的对象使用这种写法。
-//            play 返回一个函数，一局进行的时候每一帧用这一刻的情况调用它：{ servedWays, lostCount, secondsLeft, ending, reducedMotion }，
+//            这里的 inks 是 inks 与 steps 合起来的 { 名称: 0xrrggbb }，Phaser 的对象使用这种写法。
+//            lights 是每个亮着的人照在墙上的光，每一项是 { x, way, litShare, isFaced }：x 是他的位置，litShare 是亮着的方块的比例，
+//            isFaced 表示光有完整的大小。
+//            title 返回一个函数，用 lights 调用它。
+//            play 返回一个函数，一局进行的时候每一帧用这一刻的情况调用它：{ servedWays, lostCount, lights, secondsLeft, ending, reducedMotion }，
 //            ending 是 null，一夜结束的时候是 'rentPaid' 或 'shopClosed'。
 //            over 可以读取 scene.result，那是账本刚写下的一行
 export const ROLES = ['ground', 'edge', 'wild', 'sealed', 'body', 'spark', 'control'];
@@ -28,7 +32,7 @@ export const TEXT_ROLES = ['title', 'main', 'quiet', 'gain', 'loss', 'other'];
 const KNIFE_STATES = ['normal', 'cooling', 'dash'];
 const GROUND_SCENES = ['title', 'play', 'pause', 'over'];
 const PLATED_TEXT_ROLES = ['gain', 'loss', 'other'];
-const PARTS = ['inks', 'roles', 'texts', 'figure', 'players', 'grounds'];
+const PARTS = ['inks', 'steps', 'roles', 'texts', 'figure', 'players', 'grounds'];
 
 // look 缺少任何一项，或者用到 inks 里没有的颜色时，在启动的那一刻抛出错误
 export function checkLook(look) {
@@ -36,7 +40,12 @@ export function checkLook(look) {
     throw new Error(`look "${look.id}": ${problem}`);
   };
   const checkInk = (name, place) => {
-    if (!Object.hasOwn(look.inks, name)) stop(`${place} names the ink "${name}", which is missing in inks`);
+    if (!Object.hasOwn(look.inks, name) && !Object.hasOwn(look.steps, name)) stop(`${place} names the ink "${name}", which is missing in inks and steps`);
+  };
+  const checkColors = (part) => {
+    for (const [name, color] of Object.entries(look[part])) {
+      if (!/^#[0-9a-f]{6}$/.test(color)) stop(`${part}.${name} is "${color}", expected #rrggbb in lower case`);
+    }
   };
   const checkFunction = (value, place) => {
     if (typeof value !== 'function') stop(`${place} is missing`);
@@ -49,9 +58,9 @@ export function checkLook(look) {
   for (const part of PARTS) if (look[part] === undefined) stop(`${part} is missing`);
   checkSize(look.figure.width, 'figure.width');
   checkSize(look.figure.height, 'figure.height');
-  for (const [name, color] of Object.entries(look.inks)) {
-    if (!/^#[0-9a-f]{6}$/.test(color)) stop(`inks.${name} is "${color}", expected #rrggbb in lower case`);
-  }
+  checkColors('inks');
+  checkColors('steps');
+  for (const name of Object.keys(look.steps)) if (Object.hasOwn(look.inks, name)) stop(`steps.${name} has the name of an ink`);
   for (const role of ROLES) checkInk(look.roles[role], `roles.${role}`);
   for (const role of TEXT_ROLES) {
     const text = look.texts[role];

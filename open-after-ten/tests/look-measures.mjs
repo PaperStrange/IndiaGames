@@ -25,6 +25,8 @@ const STROKE_COVERAGE = 0.9;
 const IGNORED_GROUND_SHARE = 0.05;
 // 图形四周的底色取轮廓外面的一圈，从 near 到 far 个像素
 const FIGURE_GROUND_RING = { near: 3, far: 10 };
+// 图形自己的描边取轮廓里面这么多像素
+const FIGURE_EDGE_WIDTH = 2;
 // 图形最清楚的这一部分决定它能不能从底色里分出来
 const CLEAREST_SHARE = 0.15;
 // 一次测量最多用到对象的外框四周这么多像素
@@ -134,7 +136,8 @@ export function outlineOf(mask, { width, height }) {
 }
 
 // shown 是只有一个图形的画面，hidden 是同一刻没有这个图形的画面，改变了的像素就是这个图形。
-// 返回图形里最清楚的 CLEAREST_SHARE 达到的对比度，底色是图形外面一圈的中位数；画面上看不到这个图形时返回 1
+// 返回图形里最清楚的 CLEAREST_SHARE 达到的对比度；画面上看不到这个图形时返回 1。
+// 图形靠它与底色的差距，或者靠它自己的描边分出来，所以取两者里较高的一个：底色是图形外面一圈的中位数，描边是轮廓里面一圈的中位数
 export function measureFigure(shown, hidden, box) {
   const area = clip(shown, box, FIGURE_GROUND_RING.far + 2);
   const mask = changesIn(shown, hidden, area).map((change) => (change >= SMALLEST_CHANGE ? 1 : 0));
@@ -142,16 +145,23 @@ export function measureFigure(shown, hidden, box) {
   const outline = outlineOf(mask, area);
   const nearby = grow(outline, area, FIGURE_GROUND_RING.near);
   const around = grow(outline, area, FIGURE_GROUND_RING.far);
+  const nearOutside = grow(outline.map((isInside) => 1 - isInside), area, FIGURE_EDGE_WIDTH);
   const figureLevels = [];
   const groundLevels = [];
+  const edgeLevels = [];
   outline.forEach((isInside, index) => {
     const x = index % area.width;
     const pixel = (area.top + (index - x) / area.width) * shown.width + area.left + x;
-    if (isInside) figureLevels.push(luminanceAt(shown, pixel));
-    else if (around[index] && !nearby[index]) groundLevels.push(luminanceAt(hidden, pixel));
+    if (isInside) {
+      figureLevels.push(luminanceAt(shown, pixel));
+      if (nearOutside[index]) edgeLevels.push(luminanceAt(shown, pixel));
+    } else if (around[index] && !nearby[index]) groundLevels.push(luminanceAt(hidden, pixel));
   });
-  const groundLevel = quantile(ascending(groundLevels), 0.5);
-  return quantile(ascending(figureLevels.map((level) => contrast(level, groundLevel))), 1 - CLEAREST_SHARE);
+  const contrastWith = (levels) => {
+    const level = quantile(ascending(levels), 0.5);
+    return quantile(ascending(figureLevels.map((figureLevel) => contrast(figureLevel, level))), 1 - CLEAREST_SHARE);
+  };
+  return Math.max(contrastWith(groundLevels), contrastWith(edgeLevels));
 }
 
 // 画在另一个图形上面的标记：shown 是带着标记的画面，hidden 是同一刻没有标记的画面。
