@@ -131,8 +131,11 @@ function fillCircle(context, ink, x, y, radius) {
   context.fill();
 }
 
-const PAD_EDGE_WIDTH = 5;
+// PAD_MARGIN 是 pad 的 texture 在圆的半径以外留出的宽度
+const PAD_MARGIN = 5;
+const PAD_EDGE_WIDTH = 3;
 const PAD_ANIMAL_SCALE = 0.66;
+const PAD_ANIMAL_OUTLINE = 4;
 
 // 追的星形有十二个齿，边缘从外到内是 5 的黑边、4 的白边、ink hunt，两圈边都在齿的半径以内。
 // depth 是这一圈从轮廓向里到达的深度
@@ -203,19 +206,22 @@ function createHuntTextures(scene) {
   createCanvasTexture(scene, 'crown', 72, 56, (context) => fillCircle(context, inkOf('playerTwo'), 36, 28, 26));
 }
 
-// pad 是一个圆，里面是踩上去就会成为的动物
+// pad 是一个圆，里面是踩上去就会成为的动物：与底色相同的动物，带黑色的轮廓与黑色的眼睛
 function createPadTextures(scene) {
-  const radius = TUNING.pad.radius + PAD_EDGE_WIDTH;
+  const centre = TUNING.pad.radius + PAD_MARGIN;
   for (const [animal, key] of Object.entries(PAD_TEXTURES)) {
-    createCanvasTexture(scene, key, radius * 2, radius * 2, (context) => {
-      fillCircle(context, inkOf('padSign'), radius, radius, radius);
-      fillCircle(context, inkOf('pad'), radius, radius, TUNING.pad.radius);
+    createCanvasTexture(scene, key, centre * 2, centre * 2, (context) => {
+      fillCircle(context, inkOf('padSign'), centre, centre, TUNING.pad.radius + PAD_EDGE_WIDTH);
+      fillCircle(context, inkOf('pad'), centre, centre, TUNING.pad.radius);
       drawAnimal(context, animal, {
-        x: radius,
-        y: radius,
+        x: centre,
+        y: centre,
         scale: PAD_ANIMAL_SCALE,
-        layers: [{ ink: inkOf('padSign'), growth: 0 }],
-        eyeInk: inkOf('pad'),
+        layers: [
+          { ink: inkOf('padSign'), growth: PAD_ANIMAL_OUTLINE / PAD_ANIMAL_SCALE },
+          { ink: inkOf('pad'), growth: 0 },
+        ],
+        eyeInk: inkOf('padSign'),
       });
     });
   }
