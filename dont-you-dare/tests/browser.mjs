@@ -1,5 +1,5 @@
 // 用真实的键盘、鼠标与触摸事件玩 build 出来的游戏（先运行 npm run build）。
-// 通过说明：两个玩家各用自己的键同时操作，动物上面的字与圆环始终符合规则，开始、暂停、继续、重新开始可以用键盘也可以用手指，
+// 通过说明：两个玩家各用自己的键同时操作，瓷器、标记与教学的画面始终符合规则，开始、暂停、继续、重新开始可以用键盘也可以用手指，
 // 减少动态效果时画面静止，同样的操作在浏览器里与在 Node 里得到同样的一局。它证明不了游戏好玩。
 // 时间几乎都由检查一步一步推进（page.mjs 的 takeOverTime），所以慢的机器得到同样的结果。最后两部分使用实际时间。
 // 计数、第三局、T 键与 N 键、单人的一局由 sitting-browser.mjs 检查，文字之间的距离由 layout-browser.mjs 检查。
@@ -8,13 +8,14 @@ import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
-import { LESSONS } from '../src/lessons.js';
+import { CHINA_TEXTURES, MARK_TEXTURES } from '../src/art.js';
+import { nextLesson } from '../src/lessons.js';
 import { LOCALES, resources } from '../src/locales.js';
-import { MODE_GOAL_KEYS, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
-import { hunterIndex, PREY, roundResult, step as stepRules, turningAnimal } from '../src/rules.js';
-import { STEP_MILLISECONDS } from '../src/steps.js';
+import { MODE_PLAYER_COUNTS, OFFERED_MODES, ROLE_GOAL_KEYS } from '../src/modes.js';
+import { breakValue, CHINA_STATES, kindOf, roundResult, slotX, step as stepRules } from '../src/rules.js';
+import { STEP_MILLISECONDS, STEPS_PER_SECOND } from '../src/steps.js';
 import { SECOND_VERSIONS, tuneRound, TUNING } from '../src/tuning.js';
-import { ACT_KEY_NAMES, BOTS, cheesesOn, OPENING_SECONDS, PLAYER_KEYS, PLAYER_TEXTURES, readResult, readRound } from './game.mjs';
+import { ACT_KEY_NAMES, createBots, OPENING_SECONDS, PLAYER_KEYS, readResult, readRound } from './game.mjs';
 import { FLOORS, PHONE_VIEWPORT } from './look-measures.mjs';
 import { openStepped, openTitle, watch, watchAudio } from './page.mjs';
 import {
@@ -22,7 +23,6 @@ import {
   builtFileUrl,
   chooseMode,
   createKeyHolder,
-  directionKeys,
   fillText,
   isSceneActive,
   lessonWords,
@@ -39,16 +39,28 @@ const WORLD = TUNING.view;
 const DESKTOP = { width: 1280, height: 720 };
 const MIDDLE = { x: WORLD.width / 2, y: WORLD.height / 2 };
 const DUO_KEYS = PLAYER_KEYS.duo;
+// 第一局里玩家 1 是猫，玩家 2 是管家
+const [CAT_KEYS, BUTLER_KEYS] = DUO_KEYS;
 const PLAYER_INDEXES = [0, 1];
 const SECONDS_PER_STEP = STEP_MILLISECONDS / 1000;
-// 整整一局里 bot 每 5 步决定一次操作，与单人游戏里的电脑相同
-const STEPS_PER_DECISION = 5;
+// 整整一局里 bot 每 8 步决定一次操作
+const STEPS_PER_DECISION = 8;
 // 触摸目标在横屏手机上的尺寸下限；文字的下限是 FLOORS.textCssPixels
 const SMALLEST_TARGET_CSS_PIXELS = 44;
 // 等待实际时间里的一件事，最多这么多毫秒
 const STALL_MILLISECONDS = 60000;
 const english = resources.en.translation;
 const passed = (label) => console.log(`ok   ${label}`);
+
+// 一件没有人碰的瓷器从摇晃到新的一件站好，最多经过这么多秒的游戏时间
+const LONGEST_CHINA_SECONDS = Math.ceil(TUNING.rockingSeconds + TUNING.fallingSeconds + TUNING.restockSeconds) + 1;
+
+const secondsToSteps = (seconds) => Math.ceil(seconds * STEPS_PER_SECOND);
+// 推这么多步的瓷器还没有开始摇晃
+const EARLY_PUSH_STEPS = Math.floor(TUNING.push.rockSeconds * 0.6 * STEPS_PER_SECOND);
+const goalWords = (role, count, lang = 'en') => fillText(resources[lang].translation[ROLE_GOAL_KEYS[role]], { count });
+const shortName = (mode, index) => (index < MODE_PLAYER_COUNTS[mode] ? fillText(english.playerShort, { number: index + 1 }) : english.computerShort);
+const fullName = (index) => fillText(english.playerName, { number: index + 1 });
 
 // ---------- 读取画面 ----------
 
@@ -78,19 +90,36 @@ const readCentre = (page, sceneKey, ...path) =>
 
 const readMuteTexture = (page, sceneKey) => page.evaluate((key) => window.game.scene.getScene(key).muteControl.texture.key, sceneKey);
 
-// 场地上的得分，例如 "+3"。
-// 得分的字按照真实的时钟淡出，机器很忙的时候，它在检查读到画面之前就消失了。所以页面在每一步之后记下看得见的字。
-// recordWords(page) 重新开始记录，readWords(page) 返回从那时起出现过的字
-const recordWords = (page) =>
-  page.evaluate(() => {
-    if (window.seenWords === undefined) {
-      window.game.events.on('poststep', () => {
-        for (const { object } of window.describeEffects().effects) if (object.type === 'Text') window.seenWords.add(object.text);
-      });
-    }
-    window.seenWords = new Set();
-  });
-const readWords = (page) => page.evaluate(() => [...window.seenWords]);
+// 这一刻场地上说明事件的文字，例如 "SMASH!"
+const readEventWords = (page) => page.evaluate(() => window.describeEffects().effects.map(({ object }) => object.text ?? null).filter((words) => words !== null));
+
+// 在页面里执行：正在进行的一局画在屏幕上的样子。china、warnings 与 shadows 按位置排列
+function describePicture() {
+  const play = window.game.scene.getScene('play');
+  const placeOf = ({ x, y, visible }) => ({ x, y, visible });
+  return {
+    china: play.chinaImages.map(({ x, y, angle, scaleX, visible, texture }) => ({ x, y, angle, scale: scaleX, visible, texture: texture.key })),
+    warnings: play.warnings.map(({ visible, scaleX }) => ({ visible, scale: scaleX })),
+    shadows: play.shadows.map(({ visible }) => visible),
+    marks: play.marks.map(({ texture }) => texture.key),
+    shardCount: play.shards.length,
+    figureX: { cat: play.people.cat.figure.x, butler: play.people.butler.figure.x },
+    paw: placeOf(play.paw),
+    tray: placeOf(play.tray),
+    arm: placeOf(play.arm),
+    shelfY: play.shelf.y,
+    time: play.timeText.text,
+    rushSign: play.rushSign.visible ? play.rushSign.text : null,
+    rushNotice: play.rushNotice.visible ? play.rushNotice.text : null,
+  };
+}
+const readPicture = (page) => page.evaluate(() => window.describePicture());
+
+// 打开 build，检查能够用 readPicture 读取场地
+async function openGame(page, parameters, stepsPerDrawing) {
+  await page.addInitScript(`window.describePicture = ${describePicture};`);
+  return openStepped(page, builtFileUrl('dist', { lang: 'en', ...parameters }), stepsPerDrawing);
+}
 
 // world 坐标换算成页面坐标。target 是 page，或者 page 里包含游戏的 frame
 async function toPagePoint(target, { x, y }) {
@@ -113,27 +142,44 @@ const seatPoint = (index) => ({ x: WORLD.width * (0.25 + index * 0.5), y: WORLD.
 
 // ---------- 规则与画面一致 ----------
 
-// 刚刚开始被追的动物上面先写 "Now YOU run!"，然后写 "RUN!"
-const signWords = (round, index, lang = 'en') => {
-  const hunter = hunterIndex(round);
-  const keys = hunter === null ? ['signCalm'] : hunter === index ? ['signHunts'] : ['signRuns', 'nowYouRun'];
-  return keys.map((key) => resources[lang].translation[key]);
-};
+const marksOf = (broken, goalBroken) => Array.from({ length: goalBroken }, (unused, index) => (index < broken ? MARK_TEXTURES.broken : MARK_TEXTURES.whole));
 
-// 动物上面的字、圆环与动物的 texture 都符合规则。round 的形状见 describeRound
-function assertShownByRules(round, label) {
-  round.players.forEach((player, index) => {
-    const expectedWords = signWords(round, index);
-    assert.ok(expectedWords.includes(player.sign), `${label}: over player ${index + 1}, a ${player.animal}, stands "${player.sign}", expected ${expectedWords.join(' or ')}`);
-    const looks = Object.values(PLAYER_TEXTURES[index][player.animal]);
-    assert.ok(looks.includes(player.texture), `${label}: player ${index + 1} is a ${player.animal} and looks like ${player.texture}`);
+// 场地上的每个图形都符合规则。round 见 describeRound，picture 见 describePicture，restY 是瓷器站着时的高度
+function assertShownByRules(round, picture, tuning, restY, label) {
+  assert.deepEqual(picture.marks, marksOf(round.broken, tuning.goalBroken), `${label}: ${round.broken} of the marks at the top are broken, from the left`);
+  const value = breakValue(round, tuning);
+  assert.equal(picture.rushSign, value === 1 ? null : `×${value}`, `${label}: beside the marks stands what a break counts`);
+  assert.equal(picture.time, fillText(english.time, { seconds: Math.ceil(round.secondsLeft) }), `${label}: the clock`);
+  assert.deepEqual(picture.figureX, { cat: round.cat.x, butler: round.butler.x }, `${label}: the cat and the butler stand where the rules say`);
+  assert.equal(picture.paw.visible, round.cat.slot !== null, `${label}: the paw shows while the cat pushes`);
+  assert.deepEqual([picture.arm.visible, picture.tray.visible], [round.butler.slot !== null, round.butler.slot === null], `${label}: the butler shows the arm while holding and the tray otherwise`);
+  if (round.cat.slot !== null) assert.equal(picture.paw.x, slotX(round.cat.slot, tuning), `${label}: the paw is on the pushed china`);
+  if (round.butler.slot !== null) assert.equal(picture.arm.x, slotX(round.butler.slot, tuning), `${label}: the arm is under the held china`);
+
+  round.china.forEach(({ state, pushSeconds, secondsLeft, holder }, slot) => {
+    const at = `${label}: the china at place ${slot + 1} is ${state}`;
+    const { x, y, angle, visible, texture } = picture.china[slot];
+    const isLoose = state === 'rocking' || state === 'falling';
+    const isAlarming = state === 'rocking' && round.butler.slot !== slot;
+    assert.equal(picture.warnings[slot].visible, isAlarming, `${at}${round.butler.slot === slot ? ' and held' : ''}, so its warning ${isAlarming ? 'shows' : 'is hidden'}`);
+    assert.equal(picture.shadows[slot], state === 'falling', `${at}, so its shadow ${state === 'falling' ? 'shows' : 'is hidden'}`);
+    // 新的瓷器在这段时间的末尾出现，所以只检查更早的时刻
+    if (state === 'empty') {
+      if (secondsLeft > tuning.restockSeconds / 2) assert.equal(visible, false, `${at} and hidden`);
+      return;
+    }
+    assert.equal(visible, true, `${at} and visible`);
+    assert.equal(texture, CHINA_TEXTURES[kindOf(slot)][isLoose ? 'loose' : 'steady'], at);
+    if (holder === 'tray') assert.ok(Math.abs(x - round.butler.x) < tuning.butler.trayReach, `${at}, and it stands on the tray`);
+    else assert.equal(x, slotX(slot, tuning), `${at}, and its place`);
+    // 滑回去的最后一刻，pushSeconds 只剩下取整的误差，瓷器已经在原来的位置
+    const isAtRest = state === 'standing' || (state === 'pushed' && pushSeconds < SECONDS_PER_STEP / 1000);
+    if (isAtRest) assert.deepEqual([Math.round(y * 1000) / 1000, angle], [restY, 0], `${at} at rest`);
+    else assert.ok(y > restY, `${at}, nearer to the edge or lower than at rest`);
   });
-  const turning = turningAnimal(round);
-  const expected = TUNING.pads.filter(({ animal }) => animal === turning).map(({ animal }) => animal);
-  assert.deepEqual(round.ringed, expected, `${label}: the ring stands on every picture that turns the chase round and on no other`);
 }
 
-// 从现在起在每一步之后记录正在进行的一局：describeRound 的内容，再加上这一步的效果
+// 从现在起在每一步之后记录正在进行的一局：describeRound 与 describePicture 的内容，再加上这一步的效果
 const startRecording = (page) =>
   page.evaluate(() => {
     const frames = [];
@@ -144,12 +190,13 @@ const startRecording = (page) =>
       const play = window.game.scene.getScene('play');
       const { particleCount, effects } = window.describeEffects();
       const { width, height } = window.game.config;
+      const { tuning, ...round } = window.describeRound();
       frames.push({
-        ...window.describeRound(),
+        round,
+        picture: window.describePicture(),
         particleCount,
         tweenCount: play.tweens.getTweens().length,
         isShaking: play.cameras.main.shakeEffect.isRunning,
-        ringScales: play.pads.map(({ ring }) => ring.scaleX),
         effects: effects.map(({ object, kind }) => {
           if (!effectIds.has(object)) effectIds.set(object, effectIds.size);
           const { left, right, top, bottom } = object.getBounds();
@@ -160,118 +207,102 @@ const startRecording = (page) =>
     });
   });
 
-const readFrames = (page) => page.evaluate(() => window.roundFrames);
+// 几千步的记录作为一个字符串传过来，Playwright 因此不逐一检查里面的每个值
+const readFrames = async (page) => JSON.parse(await page.evaluate(() => JSON.stringify(window.roundFrames)));
 
-// 一局的每一步：字、圆环与 texture 符合规则，教学只跟随这个玩家自己做到的事，并且留在他那一侧
+// 一件瓷器碎掉时的文字，value 是它算几件
+const smashWords = (value) => (value === 1 ? english.smash : `${english.smash} ×${value}`);
+const rushWords = fillText(english.rush, { seconds: TUNING.rush.seconds, value: TUNING.rush.breakValue });
+const countBreaks = (before, now) => now.china.filter(({ state }, slot) => state === 'empty' && before.china[slot].state === 'falling').length;
+
+// 两步之间发生的事，与这件事显示片刻的文字
+function wordsOfChange(before, now, tuning) {
+  const words = [];
+  if (before.introSecondsLeft > 0 && now.introSecondsLeft === 0) words.push(english.go);
+  if (countBreaks(before, now) > 0) words.push(smashWords(breakValue(now, tuning)));
+  const isCatch = now.china.some(({ holder }, slot) => holder === 'tray' && before.china[slot].holder === null);
+  if (isCatch) words.push(english.caught);
+  if (now.saved - before.saved > (isCatch ? 1 : 0)) words.push(english.putBack);
+  return words;
+}
+
+// 一局的每一步：图形符合规则，每件事显示自己的文字，每个人的教学只跟随他的角色做到的事，并且留在他那一侧
 function assertRecordedRound(frames, mode, label) {
   const personCount = MODE_PLAYER_COUNTS[mode];
-  const didTurn = frames[0].players.map(() => false);
-  const seenSigns = new Set();
-  const seenRings = new Set();
-  frames.forEach((frame, position) => {
-    const at = `${label}, ${frame.elapsedSeconds.toFixed(2)} s`;
-    assertShownByRules(frame, at);
-    frame.players.forEach((player, index) => {
-      seenSigns.add(player.sign);
-      const turnsBefore = position === 0 ? 0 : frames[position - 1].players[index].turns;
-      if (player.turns > turnsBefore && hunterIndex(frame) === index) didTurn[index] = true;
+  const tuning = tuneRound('plain');
+  const restY = frames[0].picture.china[0].y;
+  const done = new Set();
+  const seenStates = new Set();
+  const seenWords = new Set();
+  const sideWidth = WORLD.width / 2;
+  let breakCount = 0;
+  frames.forEach(({ round, picture, effects }, position) => {
+    const at = `${label}, ${round.secondsLeft.toFixed(2)} s left`;
+    assertShownByRules(round, picture, tuning, restY, at);
+    for (const { state } of round.china) seenStates.add(state);
+    const before = position === 0 ? round : frames[position - 1].round;
+    breakCount += countBreaks(before, round);
+    assert.equal(picture.shardCount, breakCount, `${at}: one heap of shards lies on the floor for each break`);
+    if (breakValue(round, tuning) > breakValue(before, tuning)) assert.equal(picture.rushNotice, rushWords, `${at}: the start of the last seconds is told`);
+    const changes = wordsOfChange(before, round, tuning);
+    for (const words of changes) {
+      seenWords.add(words);
+      assert.ok(effects.some((effect) => effect.words === words), `${at}: "${words}" shows in the step in which it happens`);
+    }
+    for (const { words, isInside } of effects) assert.ok(words === null || isInside, `${at}: "${words}" stays inside the screen`);
+
+    if (round.china.some(({ state }) => state === 'pushed')) done.add('push');
+    if (round.china.some(({ state }) => state === 'rocking')) done.add('rock');
+    if (changes.includes(english.caught)) done.add('catch');
+    if (changes.includes(english.putBack)) done.add('putBack');
+    round.players.forEach(({ role, tag, lesson }, index) => {
+      assert.equal(tag, shortName(mode, index), `${at}: the word beside the ${role}`);
       if (index >= personCount) {
-        assert.equal(player.lesson, null, `${at}: the computer has no lesson`);
+        assert.equal(lesson, null, `${at}: the computer has no lesson`);
         return;
       }
-      const done = { turn: didTurn[index], catch: player.catches > 0, pounce: player.pounces > 0 };
-      const isHunter = hunterIndex(frame) === index;
-      const next = LESSONS.find(({ id, role }) => !done[id] && (role === 'any' || (role === 'hunter') === isHunter));
-      const expected = next === undefined ? null : lessonWords(next, 'en', mode, index);
-      assert.equal(player.lesson.text, expected, `${at}: the lesson of player ${index + 1} follows what this player did`);
-      if (expected === null) return;
-      const sideWidth = WORLD.width / personCount;
-      assert.ok(player.lesson.left >= index * sideWidth && player.lesson.right <= (index + 1) * sideWidth, `${at}: the lesson stays on the side of player ${index + 1}`);
+      const next = nextLesson(done, role);
+      assert.equal(lesson.text, next === undefined ? null : lessonWords(next, 'en', mode, index), `${at}: the lesson of player ${index + 1} follows what the ${role} did`);
+      if (next === undefined) return;
+      assert.ok(lesson.left >= index * sideWidth && lesson.right <= (index + 1) * sideWidth, `${at}: the lesson stays on the side of player ${index + 1}`);
     });
-    for (const animal of frame.ringed) seenRings.add(animal);
-    for (const { words, isInside } of frame.effects) assert.ok(words === null || isInside, `${at}: "${words}" stays inside the screen`);
   });
-  const everySign = ['nowYouRun', 'signCalm', 'signHunts', 'signRuns'].map((key) => english[key]);
-  assert.deepEqual([...seenSigns].sort(), everySign.sort(), `${label}: the round shows ${[...seenSigns].join(', ')}`);
-  assert.equal(seenRings.size, Object.keys(PREY).length, `${label}: the ring stands on each kind of picture (${[...seenRings].join(', ')})`);
+  return { seenStates, seenWords };
 }
 
 // ---------- 用真实的按键走到一个位置 ----------
 
-const ARRIVED_WORLD_PIXELS = 9;
-const ARRIVED_AXIS_WORLD_PIXELS = 6;
-const MOST_DECISIONS = 600;
-
-// 玩家 index 从 round 走向 target，到达或者有人被抓到时结束，返回那一刻的 round。
-// advance(input, steps) 按住方向走 steps 步，返回新的 round
-async function walk(round, index, target, advance) {
-  let current = round;
-  const axisOf = (distance) => (Math.abs(distance) <= ARRIVED_AXIS_WORLD_PIXELS ? 0 : Math.sign(distance));
-  for (let decision = 0; decision < MOST_DECISIONS; decision += 1) {
-    const { x, y } = current.players[index];
-    const distance = Math.hypot(target.x - x, target.y - y);
-    if (distance <= ARRIVED_WORLD_PIXELS || current.pauseSecondsLeft > 0) return current;
-    current = await advance({ x: axisOf(target.x - x), y: axisOf(target.y - y) }, distance > 40 ? 3 : 1);
-  }
-  throw new Error(`player ${index + 1} reaches ${JSON.stringify(target)} within ${MOST_DECISIONS} decisions`);
-}
-
-// 在 Node 里用规则走同样的路，返回途中发生的事
-async function planWalk(round, index, target, tuning) {
-  const seen = [];
-  let current = round;
-  await walk(round, index, target, async (input, steps) => {
-    for (let count = 0; count < steps; count += 1) {
-      const inputs = PLAYER_INDEXES.map((player) => ({ ...(player === index ? input : { x: 0, y: 0 }), act: false }));
-      const { round: next, events } = stepRules(current, inputs, SECONDS_PER_STEP, tuning);
-      current = next;
-      seen.push(...events);
-    }
-    return current;
-  });
-  return seen;
-}
-
-// 打开一局双人游戏，名字的时间已经过去，两个玩家都站在自己的一侧
+// 打开一局双人游戏，名字的时间已经过去。view() 返回此刻的 { round, picture }
 async function openDuel(browser, label, { seed = 3, change = null } = {}) {
   const page = await browser.newPage({ viewport: DESKTOP });
   await watch(page, label);
-  const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed, ...(change === null ? {} : { change }) }), Infinity);
+  const stepper = await openGame(page, { seed, ...(change === null ? {} : { change }) }, Infinity);
   await startRound(page, stepper, 'duo');
   await stepUntilAllCanAct(stepper);
-  const tuning = tuneRound('plain', change);
   const hold = createKeyHolder(page);
   const read = () => readRound(page);
+  const view = async () => ({ round: await read(), picture: await readPicture(page) });
 
-  const walkTo = async (index, target) => {
-    const round = await walk(await read(), index, target, async (input, steps) => {
-      await hold(new Set(directionKeys(DUO_KEYS[index], input)));
-      await stepper.step(steps);
-      return read();
-    });
+  // 玩家 index 用自己的方向键走到 x，误差不到一步
+  const walkTo = async (index, x) => {
+    const { players, tuning } = await read();
+    const { role, x: from } = players[index];
+    await hold(new Set([x > from ? DUO_KEYS[index].right : DUO_KEYS[index].left]));
+    await stepper.step(Math.round(Math.abs(x - from) / (tuning[role].speed * SECONDS_PER_STEP)));
     await hold(new Set());
-    return round;
   };
-
-  // 玩家 index 踩上有圆环的 pad，成为追的一方
-  const becomeHunter = async (index) => {
-    const before = await read();
-    if (hunterIndex(before) === index) return;
-    const animal = turningAnimal(before);
-    const { x } = before.players[index];
-    const [pad] = tuning.pads.filter((candidate) => candidate.animal === animal).sort((one, two) => Math.abs(one.x - x) - Math.abs(two.x - x));
-    const after = await walkTo(index, pad);
-    assert.equal(hunterIndex(after), index, `${label}: player ${index + 1} steps on the ${animal} with the ring and hunts`);
-  };
-
-  // 玩家 index 追到站着不动的对手，返回抓到之前与抓到那一步的 round
-  const catchRival = async (index) => {
-    await becomeHunter(index);
-    const before = await read();
-    const after = await walkTo(index, before.players[1 - index]);
-    return { before, after };
-  };
-  return { page, stepper, tuning, hold, read, walkTo, becomeHunter, catchRival };
+  // 一步一步前进，直到一个位置的瓷器到达 state
+  const untilChina = (slot, state) =>
+    stepper.stepUntil(`the china at place ${slot + 1} is ${state}`, LONGEST_CHINA_SECONDS, ([place, wanted]) => window.describeRound().china[place].state === wanted, [slot, state]);
+  // 一步一步前进，直到每一件瓷器都站在自己的位置上
+  const untilAllRest = (restY) =>
+    stepper.stepUntil(
+      'every piece stands at its place',
+      LONGEST_CHINA_SECONDS,
+      (y) => window.describeRound().china.every(({ state }) => state === 'standing') && window.describePicture().china.every((image) => image.y === y),
+      restY,
+    );
+  return { page, stepper, hold, read, view, walkTo, untilChina, untilAllRest };
 }
 
 // ---------- 各部分的检查 ----------
@@ -279,7 +310,7 @@ async function openDuel(browser, label, { seed = 3, change = null } = {}) {
 async function checkTitle(browser) {
   const page = await browser.newPage({ viewport: DESKTOP });
   await watch(page, 'title');
-  const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed: 1 }));
+  const stepper = await openGame(page, { seed: 1 });
   const { step, stepUntil, waitForScene } = stepper;
   const waitForLanguage = async (lang) => {
     await stepUntil(`the page switches to ${lang}`, 1, (locale) => document.documentElement.lang === locale, lang);
@@ -299,7 +330,7 @@ async function checkTitle(browser) {
 
   await chooseMode(page, 'duo');
   for (let press = 0; press < 2; press += 1) {
-    await page.keyboard.press(DUO_KEYS[0].act);
+    await page.keyboard.press(CAT_KEYS.act);
     await step(2);
     assert.deepEqual(await readTitle(page), { mode: 'duo', ready: [true, false] }, 'player 1 alone starts no round for two');
   }
@@ -312,230 +343,318 @@ async function checkTitle(browser) {
     assert.deepEqual((await readTitle(page)).ready, [true, false], `${lang}: player 1 stays ready when the language changes`);
     assert.ok((await readTexts(page, 'title')).includes(resources[lang].translation.seatReady), `${lang}: the title screen is in this language`);
   }
-  await page.keyboard.press(DUO_KEYS[1].act);
+  await page.keyboard.press(BUTLER_KEYS.act);
   await waitForScene('play');
-  assert.equal((await readRound(page)).mode, 'duo');
+  assert.deepEqual((await readRound(page)).players.map(({ role, tag }) => [role, tag]), [['cat', shortName('duo', 0)], ['butler', shortName('duo', 1)]], 'player 1 is the cat and player 2 the butler');
   passed('each player takes a seat by the own key, a seat outlives a change of the language by L, and the second seat starts the round');
 
-  // 名字的时间：时钟静止，按键没有作用，拒绝的标记显示出来
+  // 名字的时间：时钟静止，按键没有作用
   await step();
+  const introWords = [
+    english.roundPlain,
+    `${shortName('duo', 0)}  ${goalWords('cat', TUNING.goalBroken)}`,
+    `${shortName('duo', 1)}  ${goalWords('butler', TUNING.goalBroken)}`,
+  ];
   const opening = await readTexts(page, 'play');
-  assert.ok([english.roundPlain, english.whoRuns].every((words) => opening.includes(words)), 'the round opens with its name and its line');
-  await page.keyboard.down(DUO_KEYS[0].right);
-  for (const { act } of DUO_KEYS) await page.keyboard.press(act);
-  await step(2);
+  for (const words of introWords) assert.ok(opening.includes(words), `the round opens with "${words}" (${opening.join(' | ')})`);
+  const hold = createKeyHolder(page);
+  await hold(new Set([CAT_KEYS.act, BUTLER_KEYS.left, BUTLER_KEYS.act]));
+  await step(30);
+  await hold(new Set([CAT_KEYS.right]));
+  await step(30);
+  await hold(new Set());
   const named = await readRound(page);
   assert.equal(named.secondsLeft, TUNING.roundSeconds, 'the clock stands still while the name shows');
-  named.players.forEach(({ x, y, pounces, refusal }, index) => {
-    assert.deepEqual({ x, y, pounces }, { ...TUNING.player.starts[index], pounces: 0 }, `player ${index + 1} stands still while the name shows`);
-    assert.ok(refusal.shows, `the refused press of player ${index + 1} shows its mark`);
-  });
-  await page.keyboard.up(DUO_KEYS[0].right);
+  assert.deepEqual([named.cat.x, named.butler.x], [TUNING.cat.startX, TUNING.butler.startX], 'nobody walks while the name shows');
+  assert.ok(named.china.every(({ state }) => state === 'standing'), 'nothing is pushed while the name shows');
   await stepUntil('the clock starts', Math.ceil(OPENING_SECONDS) + 1, () => window.describeRound().introSecondsLeft === 0);
-  const opened = await readRound(page);
-  assert.equal(opened.players[1 - hunterIndex(opened)].sign, english.nowYouRun, 'the start of the clock says who runs');
+  assert.ok((await readEventWords(page)).includes(english.go), 'the start of the clock says GO!');
   await step();
-  assert.ok(!(await readTexts(page, 'play')).includes(english.whoRuns), 'the name is gone once the clock runs');
-  passed(`a round opens with ${OPENING_SECONDS} seconds of its name, in which a press shows the mark of a refusal and nobody moves`);
+  const running = await readTexts(page, 'play');
+  assert.ok(introWords.every((words) => !running.includes(words)), 'the name and the goals are gone once the clock runs');
+  passed(`a round opens with ${OPENING_SECONDS} seconds of its name and the goal of each player, in which no key does anything`);
   await page.close();
 }
 
 async function checkKeys(browser) {
-  const { page, stepper, read } = await openDuel(browser, 'keys');
+  const { page, stepper, hold, read, view, walkTo, untilChina, untilAllRest } = await openDuel(browser, 'keys');
   const { step } = stepper;
-  const directions = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
+  const restY = (await readPicture(page)).china[0].y;
+  // 猫离开架子的左端，所以两个方向都有空间
+  await walkTo(0, slotX(2, TUNING));
   for (const [index, keys] of DUO_KEYS.entries()) {
-    for (const [name, direction] of Object.entries(directions)) {
+    for (const [name, direction] of [['left', -1], ['right', 1]]) {
       const before = await read();
-      await page.keyboard.down(keys[name]);
+      await hold(new Set([keys[name]]));
       await step(12);
+      await hold(new Set());
       const after = await read();
-      await page.keyboard.up(keys[name]);
       await step(12);
-      const travel = { x: after.players[index].x - before.players[index].x, y: after.players[index].y - before.players[index].y };
-      assert.ok(travel.x * direction.x + travel.y * direction.y > 20, `${keys[name]} moves player ${index + 1} ${name} (${JSON.stringify(travel)})`);
-      assert.ok(direction.x === 0 ? travel.x === 0 : travel.y === 0, `${keys[name]} moves player ${index + 1} only ${name}`);
-      const [rivalBefore, rivalAfter] = [before, after].map(({ players }) => players[1 - index]);
-      assert.deepEqual([rivalAfter.x, rivalAfter.y], [rivalBefore.x, rivalBefore.y], `${keys[name]} leaves player ${2 - index} alone`);
+      const stopped = await read();
+      assert.ok((after.players[index].x - before.players[index].x) * direction > 20, `${keys[name]} moves player ${index + 1} to the ${name}`);
+      assert.equal(stopped.players[index].x, after.players[index].x, `player ${index + 1} stops when ${keys[name]} is let go`);
+      assert.equal(after.players[1 - index].x, before.players[1 - index].x, `${keys[name]} leaves player ${2 - index} alone`);
     }
-    await page.keyboard.press(keys.act);
-    await step();
-    const pounces = (await read()).players.map((player) => player.pounces);
-    assert.deepEqual(pounces, index === 0 ? [1, 0] : [1, 1], `${keys.act} makes only player ${index + 1} pounce`);
-    // 扑出去的玩家停下来之后，下一个玩家才开始
-    await step(30);
   }
-  passed('each of the ten keys moves or pounces its own player and leaves the other alone');
+  passed('A, D and the two arrows each move their own player and leave the other alone');
 
-  await stepUntilAllCanAct(stepper);
   const before = await read();
-  for (const { up } of DUO_KEYS) await page.keyboard.down(up);
-  await step(6);
-  for (const { act } of DUO_KEYS) await page.keyboard.press(act);
-  await step();
-  const leaping = await read();
-  leaping.players.forEach((player, index) => {
-    assert.ok(player.y < before.players[index].y, `player ${index + 1} moves while the other moves`);
-    assert.ok(player.isActing && player.pounces === before.players[index].pounces + 1, `player ${index + 1} pounces in the same step as the other`);
-    assert.ok(player.scale > 1, `player ${index + 1} grows during a pounce`);
-  });
-  for (const { up } of DUO_KEYS) await page.keyboard.up(up);
-  passed('both players move and pounce at the same moment');
+  await hold(new Set([CAT_KEYS.right, BUTLER_KEYS.left]));
+  await step(12);
+  const both = await read();
+  assert.ok(both.cat.x > before.cat.x + 20 && both.butler.x < before.butler.x - 20, 'both players walk at the same moment, each to the own side');
+  await hold(new Set([CAT_KEYS.left, BUTLER_KEYS.left]));
+  await step(120);
+  assert.deepEqual([(await read()).cat.x, (await read()).butler.x], [TUNING.shelf.left, TUNING.shelf.left], 'both players stop at the end of the shelf');
+  await hold(new Set());
 
-  // 两个玩家停下来，冷却还没有结束
-  await step(24);
+  // 猫让第一件摇晃，再走到第二件；两个玩家同时按住动作键
+  await hold(new Set([CAT_KEYS.act]));
+  await untilChina(0, 'rocking');
+  await hold(new Set());
+  await walkTo(0, slotX(1, TUNING));
+  await hold(new Set([CAT_KEYS.act, BUTLER_KEYS.act]));
+  await step(12);
+  const acting = await view();
+  assert.deepEqual([acting.round.cat.slot, acting.round.butler.slot], [1, 0], 'the cat pushes the second piece while the butler holds the first');
+  assert.ok(acting.picture.paw.visible && acting.picture.arm.visible, 'the paw and the arm show at the same moment');
+  // 按住动作键的人站着，方向键没有作用
+  await hold(new Set([CAT_KEYS.act, CAT_KEYS.right, BUTLER_KEYS.act, BUTLER_KEYS.right]));
+  await step(10);
+  const standing = await read();
+  assert.deepEqual([standing.cat.x, standing.butler.x], [acting.round.cat.x, acting.round.butler.x], 'whoever pushes or holds stands still, with six keys in use');
+  await untilChina(0, 'standing');
+  assert.equal((await read()).saved, 1, 'the butler saves the first piece while the cat pushes the second');
+  await hold(new Set());
+  passed('both players walk at the same moment, and both act at the same moment: the cat pushes while the butler puts back');
+
+  // 手边没有瓷器的按下：猫站在两件之间，管家的手边没有摇晃的瓷器
+  await untilAllRest(restY);
+  await walkTo(0, slotX(0, TUNING) + TUNING.shelf.gap / 2);
   for (const [index, { act }] of DUO_KEYS.entries()) {
+    const quiet = await read();
     await page.keyboard.press(act);
     await step();
-    const { players } = await read();
-    const { pounces, refusal, texture, animal, x, y } = players[index];
-    assert.equal(pounces, leaping.players[index].pounces, `player ${index + 1} cannot pounce again so soon`);
-    assert.ok(refusal.shows && refusal.x === x && refusal.y === y, `the mark of a refused pounce shows on player ${index + 1}`);
-    assert.equal(texture, PLAYER_TEXTURES[index][animal].cooling, `player ${index + 1} shows that the pounce rests`);
+    const { players, china } = await read();
+    const { refusal, x, slot } = players[index];
+    assert.ok(refusal.shows && refusal.x === x && slot === null, `${act} with nothing in reach shows the refusal mark on player ${index + 1}`);
     assert.equal(players[1 - index].refusal.shows, false, `player ${2 - index} shows no mark`);
+    assert.deepEqual(china, quiet.china, 'a refused press changes no china');
     await step(30);
     assert.equal((await read()).players[index].refusal.shows, false, 'the mark goes away');
   }
-  await stepUntilAllCanAct(stepper);
-  (await read()).players.forEach(({ texture, animal }, index) => assert.equal(texture, PLAYER_TEXTURES[index][animal].usual, `player ${index + 1} looks as usual after the rest`));
-  passed('a press during the rest shows a mark on the player who pressed, and changes nothing else');
+  passed('a press with nothing in reach shows a mark on the player who pressed, and changes nothing else');
   await page.close();
 }
 
-async function checkPictures(browser) {
-  const { page, stepper, read, walkTo } = await openDuel(browser, 'pictures');
-  const padOf = (animal) => TUNING.pads.find((pad) => pad.animal === animal);
-  const changes = [];
-  for (const animal of ['cat', 'elephant', 'mouse', 'cat']) {
-    const before = await read();
-    const [player, rival] = before.players;
-    const after = await walkTo(0, padOf(animal));
-    await stepper.step(12);
-    assert.equal(after.players[0].animal, animal, `player 1 stands on the ${animal} and is a ${animal}`);
-    assert.equal(after.players[0].turns, player.turns + (player.animal === animal ? 0 : 1), 'one step on a picture is one change');
-    assert.equal(after.players[1].animal, rival.animal, 'the other player keeps the animal');
-    assertShownByRules(after, `player 1 on the ${animal}`);
-    if (player.animal !== animal) changes.push(`${animal} against ${rival.animal}: ${after.players.map(({ sign }) => sign).join(' and ')}`);
-  }
-  assert.ok(changes.length >= 3, `three kinds of picture change the animal (${changes.join('; ')})`);
-  passed(`a step on each kind of picture changes the animal, the two words and the ring (${changes.join('; ')})`);
-  await page.close();
-}
-
-async function checkCatchAndCheese(browser) {
-  const { page, stepper, tuning, hold, read, walkTo, catchRival } = await openDuel(browser, 'catch and cheese');
+async function checkCat(browser) {
+  const { page, stepper, hold, view, untilChina, untilAllRest } = await openDuel(browser, 'the cat');
   const { step } = stepper;
-  for (const hunter of PLAYER_INDEXES) {
-    const caught = 1 - hunter;
-    await recordWords(page);
-    const { before, after } = await catchRival(hunter);
-    assert.equal(after.players[hunter].score, before.players[hunter].score + tuning.catch.score, `a catch gives player ${hunter + 1} ${tuning.catch.score} points`);
-    assert.equal(after.players[caught].score, before.players[caught].score, `player ${caught + 1} keeps the score`);
-    assert.ok((await readWords(page)).includes(`+${tuning.catch.score}`), 'the points of a catch show on the field');
-
-    // 两个玩家先静止，再回到自己的一侧，被抓的玩家现在追
-    await hold(new Set(DUO_KEYS.map(({ up }) => up)));
-    await step(5);
-    const still = await read();
-    for (const index of PLAYER_INDEXES) assert.deepEqual([still.players[index].x, still.players[index].y], [after.players[index].x, after.players[index].y], 'nobody moves right after a catch');
-    await stepper.stepUntil('the chase goes on', 2, () => window.describeRound().pauseSecondsLeft === 0);
-    const home = await read();
-    home.players.forEach(({ x, y }, index) => assert.deepEqual({ x, y }, tuning.player.starts[index], `player ${index + 1} stands at home again`));
-    assert.equal(hunterIndex(home), caught, `player ${caught + 1}, who was caught, hunts next`);
-    assertShownByRules(home, 'after a catch');
-    await hold(new Set());
-    await step(6);
-  }
-  passed(`a catch gives ${tuning.catch.score} points, both players go home, and the caught player hunts next, for each of the two players`);
-
-  // 现在追的是玩家 1。规则在 Node 里走同样的路，选出途中不经过 pad 的一块 cheese
-  const chooseCheese = async (index, isWanted) => {
-    const round = await read();
-    for (const cheese of cheesesOn(round)) {
-      const events = await planWalk(round, index, cheese, tuning);
-      if (isWanted(events.map(({ id }) => id))) return { round, cheese };
-    }
-    throw new Error(`no cheese that player ${index + 1} can walk to on a clear way`);
+  const { restockSeconds } = TUNING;
+  const readFirst = async () => {
+    const { round, picture } = await view();
+    return { round, picture, piece: round.china[0], image: picture.china[0] };
   };
-  const isClear = (ids) => !ids.includes('turn') && !ids.includes('catch');
-  const hunter = hunterIndex(await read());
-  const runner = 1 - hunter;
+  const { image: atRest } = await readFirst();
 
-  const forHunter = await chooseCheese(hunter, isClear);
-  const onCheese = await walkTo(hunter, forHunter.cheese);
-  assert.equal(onCheese.players[hunter].score, forHunter.round.players[hunter].score, 'the hunter walks over cheese and gets no point');
-  assert.ok(cheesesOn(onCheese).some(({ x, y }) => x === forHunter.cheese.x && y === forHunter.cheese.y), 'the cheese stays under the hunter');
+  // 放开得太早：它滑回原来的位置
+  await hold(new Set([CAT_KEYS.act]));
+  await step(EARLY_PUSH_STEPS);
+  const pushed = await readFirst();
+  assert.equal(pushed.piece.state, 'pushed');
+  assert.ok(pushed.image.y > atRest.y && pushed.picture.paw.visible, 'the pushed china moves to the edge under the paw');
+  await hold(new Set());
+  await step(4);
+  const sliding = await readFirst();
+  assert.ok(sliding.image.y > atRest.y && sliding.image.y < pushed.image.y, 'let go early, it slides back');
+  assert.equal(sliding.picture.paw.visible, false, 'the paw is gone while it slides back');
+  await untilAllRest(atRest.y);
+  assert.equal((await readFirst()).round.broken, 0, 'it stands at its place again and nothing is broken');
+  passed('the cat pushes china to the edge, and let go early it slides back');
 
-  const forRunner = await chooseCheese(runner, (ids) => isClear(ids) && ids.filter((id) => id === 'eat').length === 1);
-  await recordWords(page);
-  const fed = await walkTo(runner, forRunner.cheese);
-  assert.equal(fed.players[runner].score, forRunner.round.players[runner].score + tuning.cheese.score, 'cheese gives the runner a point');
-  assert.equal(fed.players[runner].cheeses, forRunner.round.players[runner].cheeses + 1);
-  assert.equal(cheesesOn(fed).length, cheesesOn(forRunner.round).length - 1, 'the cheese is gone');
-  assert.ok((await readWords(page)).includes(`+${tuning.cheese.score}`), 'the point of a cheese shows on the field');
-  passed(`the runner eats and gets ${tuning.cheese.score}, the hunter walks over cheese and leaves it`);
+  // 推到摇晃就放开：没有人扶，它自己掉下去，然后碎掉
+  await hold(new Set([CAT_KEYS.act]));
+  await untilChina(0, 'rocking');
+  await hold(new Set());
+  const angles = new Set();
+  for (let count = 0; count < 12; count += 1) {
+    await step(2);
+    angles.add((await readFirst()).image.angle);
+  }
+  const rocking = await readFirst();
+  assertShownByRules(rocking.round, rocking.picture, TUNING, atRest.y, 'a rocking piece');
+  assert.ok(Math.min(...angles) < 0 && Math.max(...angles) > 0, 'it rocks to both sides');
+  await untilChina(0, 'falling');
+  const quarterSteps = Math.floor((TUNING.fallingSeconds * STEPS_PER_SECOND) / 4);
+  await step(quarterSteps);
+  const falling = await readFirst();
+  await step(quarterSteps);
+  assert.ok((await readFirst()).image.y > falling.image.y && falling.image.y > rocking.image.y, 'it comes down');
+  assertShownByRules(falling.round, falling.picture, TUNING, atRest.y, 'a piece on its way down');
+  await untilChina(0, 'empty');
+  const broken = await readFirst();
+  assert.deepEqual([broken.round.broken, broken.picture.shardCount], [1, 1], 'one break, one heap of shards');
+  assertShownByRules(broken.round, broken.picture, TUNING, atRest.y, 'after the first break');
+  assert.ok((await readEventWords(page)).includes(english.smash), 'the break says SMASH!');
+  await step(secondsToSteps(restockSeconds) + 1);
+  const restocked = await readFirst();
+  assert.equal(restocked.piece.state, 'standing', `a new piece stands there after ${restockSeconds} seconds`);
+  assertShownByRules(restocked.round, restocked.picture, TUNING, atRest.y, 'after the first restock');
+  passed('pushed long enough it rocks, left alone it comes down and breaks, one mark at the top breaks with it, and a new piece takes its place');
   await page.close();
 }
 
-async function checkLessons(browser) {
-  const { page, stepper, read, becomeHunter, catchRival } = await openDuel(browser, 'lessons');
-  const [turn, catchOther, pounce] = LESSONS;
-  const readLessons = async () => (await read()).players.map(({ lesson }) => lesson.text);
-  const words = (lesson, index) => lessonWords(lesson, 'en', 'duo', index);
-  // 现在没有在追的玩家踩上有圆环的 pad
-  const learner = 1 - hunterIndex(await read());
-  const other = 1 - learner;
-  const expect = (ofLearner, ofOther) => PLAYER_INDEXES.map((index) => (index === learner ? ofLearner : ofOther));
-  assert.deepEqual(await readLessons(), expect(words(turn, learner), words(catchOther, other)), 'the runner reads how to turn the chase, the hunter how to catch, each with the own keys');
-  await becomeHunter(learner);
-  assert.deepEqual(await readLessons(), expect(words(catchOther, learner), words(turn, other)), 'the lines change places with the roles');
-  await catchRival(learner);
-  assert.equal((await readLessons())[learner], words(pounce, learner), 'after a turn and a catch the pounce is left');
-  await stepUntilAllCanAct(stepper);
-  await page.keyboard.press(DUO_KEYS[learner].act);
-  await stepper.step();
-  assert.equal((await readLessons())[learner], null, 'a pounce ends the lessons of that player');
-  assert.notEqual((await readLessons())[other], null, 'the other player still has a lesson');
-  passed('each lesson fits the role of its player and follows what this player did');
+// 猫只用真实的按键打碎 goalBroken 件，管家站在中间的两件之间，托盘一件也够不到。猫回到一个位置的时候，那里已经有新的瓷器
+async function checkCatWins(browser) {
+  const { page, stepper, hold, view, walkTo, untilChina } = await openDuel(browser, 'the cat wins');
+  const restY = (await readPicture(page)).china[0].y;
+  await walkTo(1, slotX(2, TUNING) + TUNING.shelf.gap / 2);
+  for (let position = 0; position < TUNING.goalBroken; position += 1) {
+    const slot = position % TUNING.shelf.count;
+    const x = slotX(slot, TUNING);
+    if ((await readRound(page)).cat.x !== x) await walkTo(0, x);
+    await hold(new Set([CAT_KEYS.act]));
+    await untilChina(slot, 'falling');
+    await hold(new Set());
+    await untilChina(slot, 'empty');
+    const { round, picture } = await view();
+    assert.equal(round.broken, position + 1);
+    assertShownByRules(round, picture, TUNING, restY, `after break ${position + 1}`);
+  }
+  assert.equal((await readRound(page)).winner, 'cat', 'the last mark ends the round for the cat');
+  await stepToResult(stepper);
+  const { reason, leader, winnerRole, broken, saved } = await readResult(page);
+  assert.deepEqual({ reason, leader, winnerRole, broken, saved }, { reason: 'allBroken', leader: 0, winnerRole: 'cat', broken: TUNING.goalBroken, saved: 0 });
+  const shown = await readTexts(page, 'over');
+  assert.ok(shown.includes(english.catWins), `the result says who wins (${shown.join(' | ')})`);
+  passed(`a held push takes a piece from the shelf to the floor, the ${TUNING.goalBroken} marks at the top break one by one, and the last one ends the round for the cat`);
+  await page.close();
+}
+
+// 一局的最后几秒：开始的时候说一遍，从那时起碎一件算 breakValue 件
+async function checkRush(browser) {
+  const { page, stepper, hold, view, untilChina } = await openDuel(browser, 'the last seconds');
+  const { seconds, breakValue: value } = TUNING.rush;
+  const restY = (await readPicture(page)).china[0].y;
+  await stepper.step(secondsToSteps(TUNING.roundSeconds - seconds) - 2 * STEPS_PER_SECOND);
+  const before = await view();
+  assert.deepEqual([before.picture.rushSign, before.picture.rushNotice], [null, null], 'nothing is told before the last seconds');
+  await stepper.stepUntil('the last seconds start', 3, (secondsLeft) => window.describeRound().secondsLeft <= secondsLeft, seconds);
+  const start = await view();
+  assert.equal(start.picture.rushNotice, rushWords, 'the start of the last seconds is told');
+  assertShownByRules(start.round, start.picture, TUNING, restY, 'the start of the last seconds');
+  await hold(new Set([CAT_KEYS.act]));
+  await untilChina(0, 'falling');
+  await hold(new Set());
+  await untilChina(0, 'empty');
+  const broken = await view();
+  assert.deepEqual([broken.round.broken, broken.picture.shardCount], [value, 1], `one piece broken in the last seconds counts ${value}`);
+  assert.ok((await readEventWords(page)).includes(smashWords(value)), `the break says "${smashWords(value)}"`);
+  assert.equal(broken.picture.rushNotice, null, 'the notice is gone, the sign beside the marks stays');
+  assertShownByRules(broken.round, broken.picture, TUNING, restY, 'after a break in the last seconds');
+  passed(`the last ${seconds} seconds open with "${rushWords}", and one break in them takes ${value} marks`);
+  await page.close();
+}
+
+async function checkButler(browser) {
+  const { page, stepper, hold, view, walkTo, untilChina } = await openDuel(browser, 'the butler');
+  const { step } = stepper;
+  const place = 2;
+  const placeX = slotX(place, TUNING);
+  const restY = (await readPicture(page)).china[place].y;
+  await walkTo(0, placeX);
+  await walkTo(1, placeX);
+
+  await hold(new Set([CAT_KEYS.act]));
+  await untilChina(place, 'rocking');
+  await hold(new Set([BUTLER_KEYS.act]));
+  await step(Math.floor((TUNING.putBackSeconds * STEPS_PER_SECOND) / 3));
+  const held = await view();
+  assert.equal(held.round.butler.slot, place);
+  assert.ok(held.round.china[place].putBackSeconds > 0, 'the butler holds the rocking piece');
+  assertShownByRules(held.round, held.picture, TUNING, restY, 'the butler holds');
+  await hold(new Set());
+  await step(4);
+  const letGo = await view();
+  assert.deepEqual([letGo.round.china[place].state, letGo.round.saved], ['rocking', 0], 'let go early, it rocks on and nothing is saved');
+  assert.ok(letGo.round.china[place].putBackSeconds < held.round.china[place].putBackSeconds, 'let go early, the hold runs back');
+  await hold(new Set([BUTLER_KEYS.act]));
+  await untilChina(place, 'standing');
+  assert.ok((await readEventWords(page)).includes(english.putBack), 'a piece put back says SAVED!');
+  await hold(new Set());
+  await step();
+  const steady = await view();
+  assert.deepEqual([steady.round.saved, steady.round.broken], [1, 0]);
+  assertShownByRules(steady.round, steady.picture, TUNING, restY, 'after it is put back');
+  passed('the butler holds a rocking piece and puts it back, and a hold that ends early saves nothing');
+
+  // 管家站在一段路之外，在瓷器掉落的时候跑到它下面
+  await walkTo(1, placeX + 2 * TUNING.butler.trayReach);
+  await hold(new Set([CAT_KEYS.act]));
+  await untilChina(place, 'falling');
+  const start = await view();
+  assert.ok(start.round.butler.x - placeX > TUNING.butler.trayReach, 'the tray is out of reach when the piece leaves the shelf');
+  await walkTo(1, placeX);
+  await untilChina(place, 'caught');
+  const caught = await view();
+  assert.deepEqual([caught.round.china[place].holder, caught.round.saved, caught.round.broken], ['tray', 2, 0]);
+  assert.ok((await readEventWords(page)).includes(english.caught), 'a catch says CAUGHT!');
+  await hold(new Set([BUTLER_KEYS.right]));
+  await step(12);
+  await hold(new Set());
+  const carried = await view();
+  assert.ok(carried.round.butler.x > caught.round.butler.x + 20, 'the butler walks on with the caught piece');
+  assertShownByRules(carried.round, carried.picture, TUNING, restY, 'the tray carries the caught piece');
+  await step(secondsToSteps(TUNING.caughtSeconds));
+  const returned = await view();
+  assert.equal(returned.round.china[place].state, 'standing');
+  assertShownByRules(returned.round, returned.picture, TUNING, restY, 'after the catch');
+  passed('the butler runs under a piece on its way down, the tray catches and carries it, and it returns to the shelf');
   await page.close();
 }
 
 async function checkPause(browser) {
-  const { page, stepper, read } = await openDuel(browser, 'pause');
+  const { page, stepper, hold, read, untilAllRest } = await openDuel(browser, 'pause');
   const { step, waitForScene } = stepper;
+  const restY = (await readPicture(page)).china[0].y;
+  const readState = () => page.evaluate(() => window.game.scene.getScene('play').state);
   const pausers = [
     { by: 'P', pause: () => page.keyboard.press('KeyP'), resume: () => page.keyboard.press('KeyP') },
     { by: 'a click', pause: async () => click(page, await readCentre(page, 'play', 'pauseControl')), resume: () => click(page, MIDDLE) },
   ];
   for (const { by, pause, resume } of pausers) {
-    await page.keyboard.down(DUO_KEYS[0].right);
-    await step(10);
+    await hold(new Set([CAT_KEYS.act, BUTLER_KEYS.left]));
+    await step(20);
+    assert.equal((await readState()).china[0].state, 'pushed', `${by}: the cat pushes before the pause`);
     await pause();
     await waitForScene('pause');
-    const paused = await read();
-    assert.ok(paused.players[0].velocityX > 0, 'player 1 was running');
-    assert.ok((await readTexts(page, 'pause')).includes(english.paused));
+    const paused = await readState();
+    const shown = await readTexts(page, 'pause');
+    for (const words of [english.paused, ...['cat', 'butler'].map((role, index) => `${shortName('duo', index)}  ${goalWords(role, TUNING.goalBroken)}`)]) {
+      assert.ok(shown.includes(words), `${by}: the pause screen shows "${words}" (${shown.join(' | ')})`);
+    }
 
-    // 静音控件与别的玩家的键都不会继续这一局
+    // 静音控件与动作键都不会继续这一局
     const muteTexture = await readMuteTexture(page, 'pause');
     await click(page, await readCentre(page, 'pause', 'muteControl'));
     await step(2);
     assert.notEqual(await readMuteTexture(page, 'pause'), muteTexture, 'a click on the sound sign mutes or unmutes');
-    await page.keyboard.press(DUO_KEYS[1].act);
+    await page.keyboard.press(BUTLER_KEYS.act);
     await step(60);
-    assert.equal(await isSceneActive(page, 'pause'), true, 'the sound sign and the pounce keys keep the round paused');
-    const later = await read();
-    assert.equal(later.secondsLeft, paused.secondsLeft, 'the clock stands still while paused');
+    assert.equal(await isSceneActive(page, 'pause'), true, 'the sound sign and the act keys keep the round paused');
+    assert.deepEqual(await readState(), paused, `${by}: the whole round stands still while paused`);
 
-    // 键一直按着，暂停把它放开了：继续之后玩家停下来
+    // 键一直按着，暂停把它放开了：继续之后瓷器滑回去，管家停下来
     await resume();
     await waitForScene('play');
-    await step(20);
+    await step(30);
     const resumed = await read();
     assert.ok(resumed.secondsLeft < paused.secondsLeft, 'the clock goes on');
-    assert.equal(resumed.players[0].velocityX, 0, 'a key held into the pause no longer moves player 1');
-    assert.equal(resumed.players[1].pounces, 0, 'a press during the pause is no pounce of the round');
-    await page.keyboard.up(DUO_KEYS[0].right);
+    assert.equal(resumed.cat.slot, null, 'a push held into the pause is let go');
+    assert.equal(resumed.butler.x, paused.butler.x, 'a key held into the pause no longer moves the butler');
+    await hold(new Set());
+    await step();
+    await untilAllRest(restY);
   }
   passed('P and a click on the pause sign pause, P and a click anywhere resume, and the pause releases every held key');
   await page.close();
@@ -544,7 +663,7 @@ async function checkPause(browser) {
 async function checkSound(browser) {
   const page = await browser.newPage({ viewport: DESKTOP });
   await watch(page, 'sound');
-  const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed: 1 }), Infinity);
+  const stepper = await openGame(page, { seed: 1 }, Infinity);
   const { step, waitForScene } = stepper;
   const volumeWords = (level) => fillText(english.volume, { level, highest: 10 });
   const readVolume = async (sceneKey) => (await readTexts(page, sceneKey)).find((words) => words.startsWith('Volume ') && words.includes('/')) ?? null;
@@ -583,26 +702,30 @@ async function checkSound(browser) {
 async function playWithTwin(page, stepper, tuning, label, seconds = Infinity) {
   const readState = () => page.evaluate(() => window.game.scene.getScene('play').state);
   const usual = tuneRound('plain');
+  const seen = await readRound(page);
   let twin = await readState();
   let usualTwin = twin;
   let differsFromUsual = false;
   let momentCount = 0;
+  // 每个 bot 最近的一次决定，playToEnd 按下的键正是它
+  const inputs = {};
+  const bots = createBots(seen).map((decide, index) => (round) => {
+    const { x, act } = decide(round);
+    inputs[seen.players[index].role] = { x, act };
+    return inputs[seen.players[index].role];
+  });
   const stepBoth = async (count) => {
-    // playToEnd 从同样的 round 得到同样的决定，并且已经按下了相应的键
-    const seen = await readRound(page);
-    const inputs = PLAYER_INDEXES.map((index) => BOTS[index](seen, index));
     await stepper.step(count);
     for (let position = 0; position < count; position += 1) {
-      const stepInputs = inputs.map((input) => ({ ...input, act: input.act && position === 0 }));
-      twin = stepRules(twin, stepInputs, SECONDS_PER_STEP, tuning).round;
-      usualTwin = stepRules(usualTwin, stepInputs, SECONDS_PER_STEP, usual).round;
+      twin = stepRules(twin, inputs, SECONDS_PER_STEP, tuning).round;
+      usualTwin = stepRules(usualTwin, inputs, SECONDS_PER_STEP, usual).round;
     }
     differsFromUsual ||= !isDeepStrictEqual(usualTwin, twin);
     if (!(await isSceneActive(page, 'play'))) return;
     momentCount += 1;
-    assert.deepEqual(await readState(), twin, `${label}, ${twin.elapsedSeconds.toFixed(2)} s: the browser and Node have the same round`);
+    assert.deepEqual(await readState(), twin, `${label}, ${twin.secondsLeft.toFixed(2)} s left: the browser and Node have the same round`);
   };
-  await playToEnd(page, stepBoth, { mode: 'duo', stepsPerDecision: STEPS_PER_DECISION, seconds });
+  await playToEnd(page, stepBoth, { mode: 'duo', stepsPerDecision: STEPS_PER_DECISION, seconds, bots });
   return { twin, differsFromUsual, momentCount };
 }
 
@@ -610,37 +733,44 @@ async function checkSameRoundInNode(browser) {
   const page = await browser.newPage({ viewport: DESKTOP });
   await watch(page, 'the same round in Node');
   // 每 31 步画出一步，其余的步只计算，画与不画得到同样的一局。31 与 STEPS_PER_DECISION 没有公因数，所以画出来的步轮流经过决定之间的每一个位置
-  const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed: 1 }), 31);
+  const stepper = await openGame(page, { seed: 1 }, 31);
   await startRound(page, stepper, 'duo');
   await startRecording(page);
   const { twin, momentCount } = await playWithTwin(page, stepper, tuneRound('plain'), 'duo, seed 1');
-  const result = await readResult(page);
-  const { reason, mode, players, leader } = result;
-  assert.deepEqual({ reason, mode, players, leader }, roundResult(twin), 'the result is the one of the rules in Node');
+  const { reason, leader, winnerRole, broken, saved } = await readResult(page);
+  assert.deepEqual({ reason, leader, winnerRole, broken, saved }, roundResult(twin, 0), 'the result is the one of the rules in Node');
   const frames = await readFrames(page);
-  assertRecordedRound(frames, 'duo', 'duo, seed 1');
-  passed(`seed 1 with two bots on real keys is the same round in Node at ${momentCount} moments, scores ${players.map(({ score }) => score).join(' and ')}`);
-  passed(`duo: at each of ${frames.length} steps the words, the ring and the lessons agree with the rules`);
+  const { seenStates, seenWords } = assertRecordedRound(frames, 'duo', 'duo, seed 1');
+  assert.deepEqual([...seenStates].sort(), CHINA_STATES.toSorted(), 'the round shows china in each of its states');
+  for (const words of [english.go, english.smash, english.caught, english.putBack]) assert.ok(seenWords.has(words), `the round shows "${words}" (${[...seenWords].join(', ')})`);
+  passed(`seed 1 with two bots on real keys is the same round in Node at ${momentCount} moments, ${broken} broken and ${saved} saved`);
+  passed(`duo: at each of ${frames.length} steps the china, the marks, the clock, the words and the lessons agree with the rules`);
 
   // 平时的画面有动态效果，checkReducedMotion 检查没有它们的画面
   assert.ok(frames.some(({ particleCount }) => particleCount > 0), 'by default the events send out particles');
-  assert.ok(frames.some(({ isShaking }) => isShaking), 'by default a catch shakes the screen');
-  assert.ok(frames.every(({ tweenCount }) => tweenCount > 0), 'by default the ring pulses');
+  assert.ok(frames.some(({ isShaking }) => isShaking), 'by default a break shakes the screen');
+  assert.ok(frames.some(({ tweenCount }) => tweenCount > 0), 'by default the words move');
 
-  // 结算画面：每个玩家的成绩、赢的玩家、怎样才算赢
+  // 结算画面：赢的角色与玩家、打碎与救下的数量，以及下一局每个玩家的角色与目标
   const shown = await readTexts(page, 'over');
-  const nameOf = (index) => fillText(english.playerName, { number: index + 1 });
-  for (const [index, player] of players.entries()) assert.ok(shown.includes(fillText(english.resultPlayer, { name: nameOf(index), ...player })), `the result shows player ${index + 1} (${shown.join(' | ')})`);
-  assert.ok(shown.includes(leader === null ? english.resultTie : fillText(english.resultLeader, { name: nameOf(leader) })), 'the result says who wins');
-  for (const key of ['title', 'timeUp', MODE_GOAL_KEYS.duo]) assert.ok(shown.includes(english[key]), `the result shows "${english[key]}"`);
-  passed('the result names the game, both scores, the winner and the goal');
+  const expected = [
+    english.title,
+    winnerRole === 'cat' ? english.catWins : english.butlerWins,
+    fillText(english.resultLeader, { name: fullName(leader) }),
+    fillText(english.resultChina, { broken, goal: TUNING.goalBroken, saved }),
+    english.swap,
+    `${fullName(0)}  ${goalWords('butler', TUNING.goalBroken)}`,
+    `${fullName(1)}  ${goalWords('cat', TUNING.goalBroken)}`,
+  ];
+  for (const words of expected) assert.ok(shown.includes(words), `the result shows "${words}" (${shown.join(' | ')})`);
+  passed('the result names the game, the winner, the broken and saved china, and the next role and goal of each player');
   await page.close();
 }
 
 async function checkRestart(browser) {
   const page = await browser.newPage({ viewport: DESKTOP });
   await watch(page, 'restart');
-  const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed: 1 }), Infinity);
+  const stepper = await openGame(page, { seed: 1 }, Infinity);
   const { step, waitForScene } = stepper;
   const readDots = () =>
     page.evaluate(() => window.game.scene.getScene('over').children.list.filter(({ visible, texture }) => visible && texture?.key.startsWith('wait-dot')).map(({ texture }) => texture.key));
@@ -652,7 +782,7 @@ async function checkRestart(browser) {
   };
   for (const [name, restart] of Object.entries(restarts)) {
     await stepToResult(stepper);
-    assert.ok((await readTexts(page, 'over')).includes(english.resultTie), 'a round in which nobody moves ends in a tie');
+    assert.ok((await readTexts(page, 'over')).includes(english.butlerWins), 'a round in which nobody acts goes to the butler');
     // 停留时间里的按下，以及一直按到停留时间之后的键，都不开始下一局
     await restart();
     await page.keyboard.down('Space');
@@ -669,24 +799,31 @@ async function checkRestart(browser) {
     await waitForScene('play');
     await step();
     const round = await readRound(page);
-    assert.deepEqual(round.players.map(({ score }) => score), [0, 0], 'the next round starts with no score');
-    assert.equal(round.secondsLeft, TUNING.roundSeconds, 'the next round has the whole clock');
+    assert.deepEqual([round.broken, round.saved, round.secondsLeft], [0, 0, round.tuning.roundSeconds], 'the next round starts with nothing broken or saved and the whole clock');
   }
   passed(`the result holds for ${TUNING.input.resultHoldSeconds} seconds, then ${Object.keys(restarts).join(', ')} each start the next round`);
   await page.close();
 }
 
-// ?change= 的每一项：一局的前面几秒符合改变之后的数值，用平时的数值得到的是另一局
-const CHANGE_SECONDS = 12;
+// ?change= 的每一项：一局的前面几秒符合改变之后的数值，用平时的数值得到的是另一局。改变 goalBroken 的一项改变标记的数量与一局的结束
+const CHANGE_SECONDS = 20;
 async function checkChanges(browser) {
   const changes = Object.keys(SECOND_VERSIONS);
   await Promise.all(
     changes.map(async (change) => {
       const label = `?change=${change}`;
-      const { page, stepper, tuning, read } = await openDuel(browser, label, { change });
-      assert.equal(cheesesOn(await read()).length, tuning.cheese.count, `${label}: the cheese on the field`);
+      const { page, stepper } = await openDuel(browser, label, { change });
+      const tuning = tuneRound('plain', change);
+      assert.equal((await readPicture(page)).marks.length, tuning.goalBroken, `${label}: the marks at the top`);
       const { differsFromUsual } = await playWithTwin(page, stepper, tuning, label, CHANGE_SECONDS);
-      assert.ok(differsFromUsual,`${label}: the same keys give another round than in the usual game`);
+      if (tuning.goalBroken === TUNING.goalBroken) {
+        assert.ok(differsFromUsual, `${label}: the same keys give another round than in the usual game`);
+      } else {
+        await page.evaluate(() => window.endRound('allBroken'));
+        await stepToResult(stepper, label);
+        const { winnerRole, broken } = await readResult(page);
+        assert.deepEqual({ winnerRole, broken }, { winnerRole: 'cat', broken: tuning.goalBroken }, `${label}: the cat wins with ${tuning.goalBroken}`);
+      }
       await page.close();
     }),
   );
@@ -697,7 +834,7 @@ async function checkChanges(browser) {
 async function checkReducedMotion(browser, mode) {
   const page = await browser.newPage({ viewport: DESKTOP, reducedMotion: 'reduce' });
   await watch(page, `reduced motion, ${mode}`);
-  const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed: 2 }), Infinity);
+  const stepper = await openGame(page, { seed: 2 }, Infinity);
   const readMotion = (sceneKey) =>
     page.evaluate((key) => {
       const scene = window.game.scene.getScene(key);
@@ -717,32 +854,42 @@ async function checkReducedMotion(browser, mode) {
   await assertStill('title', 'title screen');
   await startRound(page, stepper, mode);
   await startRecording(page);
-  // 名字的时间里按下动作键，拒绝的标记也在记录里
-  await page.keyboard.press(PLAYER_KEYS[mode][0].act);
-  await stepper.step(20);
+  await assertStill('play', 'the name of the round');
+  // 猫走到两件瓷器之间按下动作键，被拒绝的标记也在记录里
+  await stepUntilAllCanAct(stepper);
+  await page.keyboard.down(CAT_KEYS.right);
+  await stepper.step(Math.round(TUNING.shelf.gap / 2 / (TUNING.cat.speed * SECONDS_PER_STEP)));
+  await page.keyboard.up(CAT_KEYS.right);
+  await page.keyboard.press(CAT_KEYS.act);
+  await stepper.step(4);
   await playToEnd(page, stepper.step, { mode, stepsPerDecision: STEPS_PER_DECISION });
   await assertStill('over', 'result screen');
   await stepUntilPrompt(stepper);
   await assertStill('over', 'result screen with the prompt');
 
   const frames = await readFrames(page);
-  assertRecordedRound(frames, mode, `${mode}, reduced motion`);
+  const { seenWords } = assertRecordedRound(frames, mode, `${mode}, reduced motion`);
+  assert.ok(seenWords.has(english.smash), `${mode}: china breaks during the round`);
   const firstSeen = new Map();
-  for (const frame of frames) {
-    const at = `reduced motion, ${mode}, ${frame.elapsedSeconds.toFixed(2)} s`;
-    assert.deepEqual({ particles: frame.particleCount, tweens: frame.tweenCount, isShaking: frame.isShaking }, { particles: 0, tweens: 0, isShaking: false }, at);
-    assert.ok([...frame.ringScales, ...frame.players.flatMap(({ scale, refusal }) => [scale, refusal.scale])].every((scale) => scale === 1), `${at}: every figure keeps its size`);
-    for (const effect of frame.effects) {
+  const rockingAngles = new Set();
+  for (const { round, picture, particleCount, tweenCount, isShaking, effects } of frames) {
+    const at = `reduced motion, ${mode}, ${round.secondsLeft.toFixed(2)} s left`;
+    assert.deepEqual({ particleCount, tweenCount, isShaking, shelfY: picture.shelfY }, { particleCount: 0, tweenCount: 0, isShaking: false, shelfY: 0 }, at);
+    assert.ok([...picture.warnings, ...round.players.map(({ refusal }) => refusal)].every(({ scale }) => scale === 1), `${at}: every sign keeps its size`);
+    round.china.forEach(({ state, putBackSeconds }, slot) => {
+      if (state === 'rocking' && putBackSeconds === 0) rockingAngles.add(picture.china[slot].angle);
+    });
+    for (const effect of effects) {
       if (!firstSeen.has(effect.id)) firstSeen.set(effect.id, effect);
       assert.deepEqual(effect, firstSeen.get(effect.id), `${at}: a ${effect.kind} stays as it appeared`);
     }
   }
+  const [rockingAngle, ...otherAngles] = rockingAngles;
+  assert.ok(rockingAngle !== 0 && otherAngles.length === 0, `${mode}: rocking china leans to one side and stands still (${[...rockingAngles].join(', ')})`);
   const kinds = new Set([...firstSeen.values()].map(({ kind }) => kind));
   assert.deepEqual([...kinds].sort(), ['gain text', 'still burst'], 'every event still shows what happened');
-  assert.ok(frames.some(({ players }) => players[0].refusal.shows), 'a refused press shows its mark');
-  const actingTextures = PLAYER_TEXTURES.flatMap((looks) => Object.values(looks).map(({ acting }) => acting));
-  assert.ok(frames.some(({ players }) => players.some(({ texture }) => actingTextures.includes(texture))), 'a pounce has its own still figure');
-  passed(`reduced motion, ${mode}: ${firstSeen.size} effects over ${frames.length} steps stand still, and the words, the ring and the lessons agree with the rules`);
+  assert.ok(frames.some(({ round }) => round.players[0].refusal.shows), 'a refused press shows its mark');
+  passed(`reduced motion, ${mode}: ${firstSeen.size} effects over ${frames.length} steps stand still, rocking china leans without swinging, and the picture agrees with the rules`);
   await page.close();
 }
 
@@ -780,7 +927,7 @@ async function checkPhone(browser, lang, mode) {
   const context = await browser.newContext({ viewport: PHONE_VIEWPORT, hasTouch: true, isMobile: true });
   const page = await context.newPage();
   await watch(page, label);
-  const stepper = await openStepped(page, builtFileUrl('dist', { lang, seed: 1 }), Infinity);
+  const stepper = await openGame(page, { lang, seed: 1 }, Infinity);
   const { step, waitForScene } = stepper;
   const smallest = { text: Infinity, target: Infinity };
   // targetCount 是这个画面上能够点按的控件的数量
@@ -823,14 +970,14 @@ async function checkPhone(browser, lang, mode) {
   await step(6);
   await measure('play', 2);
 
-  // 场地上的手指什么也不操作
+  // 场地上的手指什么也不操作，游戏只用按键操作
   await stepUntilAllCanAct(stepper);
   const before = await readRound(page);
   for (const index of PLAYER_INDEXES) await tap(page, seatPoint(index));
   await step(6);
   const after = await readRound(page);
   for (let index = 0; index < personCount; index += 1) {
-    const [placeBefore, placeAfter] = [before, after].map(({ players }) => ({ x: players[index].x, y: players[index].y, pounces: players[index].pounces }));
+    const [placeBefore, placeAfter] = [before, after].map(({ players }) => ({ x: players[index].x, slot: players[index].slot, refusal: players[index].refusal.shows }));
     assert.deepEqual(placeAfter, placeBefore, `${label}: a finger on the field moves nobody`);
   }
 
@@ -894,7 +1041,6 @@ async function checkPhones(browser) {
 const waitUntil = (target, condition, argument) => target.waitForFunction(condition, argument, { timeout: STALL_MILLISECONDS });
 const waitForPlayers = (target) => waitUntil(target, () => window.game.scene.isActive('play') && window.describeRound().players.every(({ canAct }) => canAct));
 const waitForTravel = (target, index, from) => waitUntil(target, ([player, x]) => Math.abs(window.describeRound().players[player].x - x) > 40, [index, from.x]);
-const waitForStop = (target, index) => waitUntil(target, (player) => window.describeRound().players[player].velocityX === 0, index);
 
 async function checkRealTime(browser) {
   const page = await browser.newPage({ viewport: DESKTOP });
@@ -912,24 +1058,39 @@ async function checkRealTime(browser) {
   for (const { act } of DUO_KEYS) await page.keyboard.press(act);
   await waitForPlayers(page);
   assert.equal(audio.state, 'running', 'the sound runs after the first key');
+
+  // 猫推下第一件，管家向另一侧走，瓷器在实际时间里碎掉
   const before = await readRound(page);
-  for (const { up, act } of DUO_KEYS) {
-    await page.keyboard.down(up);
-    await page.keyboard.press(act);
-  }
-  await waitUntil(page, () => window.describeRound().players.every(({ pounces }) => pounces === 1));
-  await page.waitForTimeout(500);
+  await page.keyboard.down(CAT_KEYS.act);
+  await page.keyboard.down(BUTLER_KEYS.right);
+  await waitForTravel(page, 1, before.butler);
+  await waitUntil(page, () => window.describeRound().broken === 1);
   const after = await readRound(page);
-  for (const index of PLAYER_INDEXES) assert.ok(after.players[index].y < before.players[index].y - 40, `player ${index + 1} runs in real time`);
-  assert.ok(after.secondsLeft < before.secondsLeft, 'the clock runs in real time');
-  for (const { up } of DUO_KEYS) await page.keyboard.up(up);
-  passed('in real time a round starts with sound, both players run and pounce, and one press of M counts once');
+  await page.keyboard.up(CAT_KEYS.act);
+  await page.keyboard.up(BUTLER_KEYS.right);
+  const { push, fallingSeconds } = TUNING;
+  assert.ok(before.secondsLeft - after.secondsLeft >= push.fallSeconds + fallingSeconds - 0.1, 'the clock runs while the piece is pushed and comes down');
+
+  // 管家回到中间扶起一件摇晃的瓷器
+  await page.keyboard.down(CAT_KEYS.right);
+  await waitUntil(page, (x) => window.describeRound().cat.x >= x, slotX(4, TUNING) - 30);
+  await page.keyboard.up(CAT_KEYS.right);
+  await page.keyboard.down(BUTLER_KEYS.left);
+  await waitUntil(page, (x) => window.describeRound().butler.x <= x, slotX(4, TUNING) + 60);
+  await page.keyboard.up(BUTLER_KEYS.left);
+  await page.keyboard.down(CAT_KEYS.act);
+  await waitUntil(page, () => window.describeRound().china.some(({ state }) => state === 'rocking'));
+  await page.keyboard.up(CAT_KEYS.act);
+  await page.keyboard.down(BUTLER_KEYS.act);
+  await waitUntil(page, () => window.describeRound().saved === 1);
+  await page.keyboard.up(BUTLER_KEYS.act);
+  passed('in real time a round starts with sound, the cat breaks a piece, the butler puts one back, and one press of M counts once');
   await page.close();
 }
 
 const FRAME_VARIANTS = { plain: '', sandboxed: 'sandbox="allow-scripts allow-same-origin"' };
 
-// 游戏在别的网页的 frame 里：第一次点击带来键盘焦点，点击 frame 外面的文字之后按住的键被放开
+// 游戏在别的网页的 frame 里：第一次点击带来键盘焦点，点击 frame 外面的文字之后一局暂停，按住的键被放开
 async function checkFrame(browser, baseUrl, variant) {
   const label = `${variant} frame`;
   const host = await browser.newPage({ viewport: DESKTOP });
@@ -949,16 +1110,17 @@ async function checkFrame(browser, baseUrl, variant) {
   assert.equal(await hasFocus(), true, `${label}: the first click brings the keyboard to the game`);
 
   const [start] = (await readRound(frame)).players;
-  await host.keyboard.down(DUO_KEYS[0].right);
+  await host.keyboard.down(CAT_KEYS.right);
   await waitForTravel(frame, 0, start);
   await host.getByText('Text of the host page').click();
   await waitUntil(frame, () => window.game.scene.isActive('pause'));
   assert.equal(await hasFocus(), false, `${label}: a click outside takes the keyboard away`);
-  await host.keyboard.up(DUO_KEYS[0].right);
+  const paused = await readRound(frame);
+  await host.keyboard.up(CAT_KEYS.right);
   const { x, y } = await toPagePoint(frame, MIDDLE);
   await host.mouse.click(x, y);
-  await waitForStop(frame, 0);
-  assert.equal(await isSceneActive(frame, 'play'), true, `${label}: a click on the game goes on with the round`);
+  await waitUntil(frame, (secondsLeft) => window.game.scene.isActive('play') && window.describeRound().secondsLeft < secondsLeft - 0.3, paused.secondsLeft);
+  assert.equal((await readRound(frame)).cat.x, paused.cat.x, `${label}: the key held into the pause no longer moves the cat`);
   passed(`${label}: a click starts and brings the keyboard, a click outside the game pauses the round, and a click on the game goes on with the held key released`);
   await host.close();
 }
@@ -967,9 +1129,10 @@ async function checkFrame(browser, baseUrl, variant) {
 const STEPPED_PARTS = {
   title: checkTitle,
   keys: checkKeys,
-  pictures: checkPictures,
-  catch: checkCatchAndCheese,
-  lessons: checkLessons,
+  cat: checkCat,
+  win: checkCatWins,
+  rush: checkRush,
+  butler: checkButler,
   pause: checkPause,
   sound: checkSound,
   node: checkSameRoundInNode,
@@ -978,12 +1141,10 @@ const STEPPED_PARTS = {
   still: (browser) => Promise.all(OFFERED_MODES.map((mode) => checkReducedMotion(browser, mode))),
   phone: checkPhones,
 };
-// 使用实际时间的部分一个接一个地进行
+// 使用实际时间的部分在其他部分之后同时进行。它们等待一件事发生，所以慢的机器只让它们等得更久
 const REAL_TIME_PARTS = {
   real: checkRealTime,
-  frame: async (browser, baseUrl) => {
-    for (const variant of Object.keys(FRAME_VARIANTS)) await checkFrame(browser, baseUrl, variant);
-  },
+  frame: (browser, baseUrl) => Promise.all(Object.keys(FRAME_VARIANTS).map((variant) => checkFrame(browser, baseUrl, variant))),
 };
 
 // 用法：node tests/browser.mjs [部分的名称 ...]，没有写名称时检查全部
@@ -994,7 +1155,7 @@ const browser = await chromium.launch();
 const server = await preview({ root: fileURLToPath(new URL('..', import.meta.url)), preview: { host: '127.0.0.1', port: 8201 } });
 try {
   await Promise.all(partNames.filter((name) => name in STEPPED_PARTS).map((name) => STEPPED_PARTS[name](browser)));
-  for (const name of partNames.filter((part) => part in REAL_TIME_PARTS)) await REAL_TIME_PARTS[name](browser, server.resolvedUrls.local[0]);
+  await Promise.all(partNames.filter((name) => name in REAL_TIME_PARTS).map((name) => REAL_TIME_PARTS[name](browser, server.resolvedUrls.local[0])));
   console.log(`\nbrowser checks of ${partNames.join(', ')} passed in ${((performance.now() - startedAt) / 1000).toFixed(1)} seconds: no page errors, console errors or failed requests along the way`);
 } finally {
   await browser.close();
