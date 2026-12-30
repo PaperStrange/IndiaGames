@@ -15,12 +15,12 @@ export class PauseScene extends Phaser.Scene {
   create(data) {
     const { width, height } = TUNING.view;
     addGround(this, 'pause');
-    this.add.image(width / 2, 92, 'circle-row').setScale(0.8);
-    addText(this, width / 2, 206, t('whoRuns'), 30).setOrigin(0.5);
-    addText(this, width / 2, height * 0.42, t('paused'), 72, 'title').setOrigin(0.5);
-    addText(this, width / 2, height * 0.58, t('resume'), 30).setOrigin(0.5);
-    addText(this, width / 2, height * 0.69, t(MODE_LABEL_KEYS[data.mode]), SIZES.smallestText, 'quiet').setOrigin(0.5);
-    addText(this, width / 2, height * 0.77, t('soundKeys'), SIZES.smallestText, 'quiet').setOrigin(0.5);
+    this.add.image(width / 2, 250, 'circle-row').setScale(0.8);
+    addText(this, width / 2, 333, t('whoRuns'), 30).setOrigin(0.5);
+    addText(this, width / 2, 405, t('paused'), 50, 'title').setOrigin(0.5);
+    addText(this, width / 2, 478, t('resume'), 30).setOrigin(0.5);
+    addText(this, width / 2, 534, t(MODE_LABEL_KEYS[data.mode]), SIZES.smallestText, 'quiet').setOrigin(0.5);
+    addText(this, width / 2, 587, t('soundKeys'), SIZES.smallestText, 'quiet').setOrigin(0.5);
     // 只有 session build 保存记录，见 src/session-log.js
     if (__SESSION_BUILD__) addText(this, width / 2, height * 0.9, t('saveLog'), SIZES.smallestText).setOrigin(0.5);
 

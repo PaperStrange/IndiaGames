@@ -12,6 +12,7 @@ import { LESSONS } from '../src/lessons.js';
 import { LOCALES, resources } from '../src/locales.js';
 import { MODE_GOAL_KEYS, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
 import { hunterIndex, PREY, roundResult, step as stepRules, turningAnimal } from '../src/rules.js';
+import { placeDrops } from '../src/runner-drops.js';
 import { STEP_MILLISECONDS } from '../src/steps.js';
 import { SECOND_VERSIONS, tuneRound, TUNING } from '../src/tuning.js';
 import { ACT_KEY_NAMES, BOTS, cheesesOn, OPENING_SECONDS, PLAYER_KEYS, PLAYER_TEXTURES, readResult, readRound } from './game.mjs';
@@ -138,8 +139,12 @@ function assertHuntShown({ hunt, players, ...round }, label) {
   const turning = turningAnimal({ ...round, players });
   const animals = TUNING.pads.map(({ animal }) => animal);
   assert.deepEqual(hunt.plain, animals.filter((animal) => animal !== turning), `${label}: every other picture is plain`);
-  const litTexture = hunter === null ? `pad-${turning}` : PLAYER_TEXTURES[1 - hunter][turning].usual;
-  const lit = animals.filter((animal) => animal === turning).map((animal) => ({ animal, texture: litTexture }));
+  const litTextures = hunter === null ? [`pad-${turning}`] : ['pad-empty', PLAYER_TEXTURES[1 - hunter][turning].usual];
+  const lit = animals.filter((animal) => animal === turning).map((animal) => ({ animal, texture: litTextures }));
+  assert.equal(hunt.isStarHidden, false, `${label}: no plain picture lies over the star of the hunter`);
+  const lead = players[0].score - players[1].score;
+  const crownSide = hunt.crownX === null ? 0 : Math.sign(TUNING.view.width / 2 - hunt.crownX);
+  assert.equal(crownSide, Math.sign(lead), `${label}: the crown stands at the score of the player who is ahead`);
   assert.deepEqual(hunt.lit, lit, `${label}: the star lies under every picture that turns the chase round, with the runner as that animal on it`);
   for (const texture of hunt.cheese) assert.equal(texture, hunter === null ? 'cheese-both' : ['cheese-two', 'cheese-one'][hunter], `${label}: the cheese has the colour of who may eat it`);
   if (hunter === null) {
@@ -147,9 +152,10 @@ function assertHuntShown({ hunt, players, ...round }, label) {
     return;
   }
   const [from, to] = [players[hunter], players[1 - hunter]];
-  for (const [name, place, owner] of [['star', hunt.star, from], ['drops', hunt.drops, to]]) {
-    assert.deepEqual([place.x, place.y], [owner.x, owner.y], `${label}: the ${name} stand on the right animal`);
-    const turnedBy = Math.abs(place.rotation - Math.atan2(to.y - from.y, to.x - from.x)) % (2 * Math.PI);
+  const direction = Math.atan2(to.y - from.y, to.x - from.x);
+  for (const [name, place, wanted] of [['star', hunt.star, from], ['drops', hunt.drops, placeDrops(to, direction)]]) {
+    assert.ok(Math.hypot(place.x - wanted.x, place.y - wanted.y) < 1e-6, `${label}: the ${name} stand on the right animal`);
+    const turnedBy = Math.abs(place.rotation - direction) % (2 * Math.PI);
     assert.ok(Math.min(turnedBy, 2 * Math.PI - turnedBy) < 1e-6, `${label}: the ${name} point from the hunter to the runner`);
   }
 }

@@ -1,4 +1,4 @@
-import { addPlayerMark, addText, fitWidth, SIZES } from './art.js';
+import { addPlayerMark, addText, fitWidth, PLAYER_LOOKS, SIZES } from './art.js';
 import { t } from './i18n.js';
 import { TUNING } from './tuning.js';
 
@@ -32,8 +32,8 @@ export function nextLesson(learned, isHunter) {
 }
 
 // labelKeys[index] 是玩家 index 的按键名称：{ steer, dash }，值是 locales.js 里的 key。
-// 返回 { texts, follow, learn, learned }：texts[index] 是玩家 index 的那一行；follow(hunter) 让每一行符合此刻的角色，
-// hunter 是正在追的玩家编号，没有人追时是 null；learn(index, id) 表示玩家 index 做到了 id；
+// 返回 { texts, follow, learn, learned }：texts[index] 是玩家 index 的那一行；follow(hunter, animals) 让每一行符合此刻的角色，
+// 标记换成玩家此刻的动物。hunter 是正在追的玩家编号，没有人追时是 null；animals[index] 是玩家 index 的动物；learn(index, id) 表示玩家 index 做到了 id；
 // learned(index) 是玩家 index 已经做到的全部 id
 export function addLessons(scene, labelKeys) {
   const { width, height } = TUNING.view;
@@ -64,10 +64,12 @@ export function addLessons(scene, labelKeys) {
     mark?.setPosition(x - MARK_GAP, y);
   };
 
-  const follow = (hunter) => {
+  const follow = (hunter, animals) => {
     lessons.forEach((lesson, index) => {
       lesson.isHunter = hunter === index;
       show(index);
+      const look = PLAYER_LOOKS[index][animals[index]].normal;
+      if (lesson.mark !== null && lesson.mark.texture.key !== look) lesson.mark.setTexture(look);
     });
   };
 

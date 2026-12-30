@@ -41,6 +41,7 @@ export const MARK_TEXTURES = ['refused'];
 export const FIELD_LAYERS = [
   ['cheese-one', 'cheese-two', 'cheese-both'],
   ANIMALS.map((animal) => `pad-${animal}`),
+  ['pad-empty'],
   ['star-pad'],
   ['star-hunter'],
   ['runner-drops'],
@@ -50,7 +51,7 @@ export const THING_TEXTURES = [...FIELD_TEXTURES, 'burst'];
 
 // 停在画面上的图标的 texture：静音控件的两个状态、结算画面停留时间里的圆点、三种动物的一行图。
 // 每个玩家的标记也是图标，它使用这个玩家平时的 texture
-export const SIGN_TEXTURES = ['sound-on', 'sound-off', 'wait-dot', 'circle-row'];
+export const SIGN_TEXTURES = ['sound-on', 'sound-off', 'wait-dot', 'circle-row', 'crown'];
 
 // 画面上写的按键名称，值是 locales.js 里的 key。LESSON_CONTROLS[mode][玩家编号] 的 key 是 LESSONS 里的 control
 export const ACT_KEY_NAMES = ['keySpace', 'keyEnter'];
@@ -108,9 +109,11 @@ function describeRound() {
       drops: describePlace(play.runnerDrops),
       lit: play.pads
         .filter(({ star }) => star.visible)
-        .map(({ animal, image, figure }) => ({ animal, texture: [image, figure].filter(({ visible }) => visible).map(({ texture }) => texture.key).join() })),
+        .map(({ animal, image, figure }) => ({ animal, texture: [image, figure].filter(({ visible }) => visible).map(({ texture }) => texture.key) })),
       plain: play.pads.filter(({ star, image, figure }) => !star.visible && image.visible && !figure.visible).map(({ animal }) => animal),
       cheese: [...new Set(play.cheeseImages.filter(({ visible }) => visible).map(({ texture }) => texture.key))],
+      crownX: play.leadCrown.visible ? play.leadCrown.x : null,
+      isStarHidden: play.pads.some(({ star, image }) => !star.visible && image.depth >= play.hunterStar.depth),
     },
     players: round.players.map((player, index) => {
       const sprite = play.playerSprites[index];

@@ -70,7 +70,7 @@ const TITLE_STANDING = [{ animal: 'mouse', scale: 1.5 }, { animal: 'elephant', s
 const WINNER = { animal: 'mouse', scale: 1.7 };
 const LOSER = { animal: 'elephant', scale: 1 };
 const TIED = { animal: 'mouse', scale: 1.4 };
-const CROWN_Y = 408;
+const CROWN_Y = 398;
 
 // ---- 玩家的图形，画在 2D canvas 上 ----
 

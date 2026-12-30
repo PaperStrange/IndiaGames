@@ -47,7 +47,7 @@ So in a hunt everything lit on the floor has the colour of the one who runs, and
 
 ### The ink
 
-One ink joins the four of Slant: `hunt`, `#0b62d6`. By the WCAG formula its contrast is 3.88 against yellow, 3.50 against amber, 3.48 against black and 5.63 against white. It serves the star, on the animal and on the floor, and the arrows of `circle-row`, which mean "hunts". The star has a rim that lies inside the given radius: 5 black, then 4 white, then the ink.
+One ink joins the four of Slant: `hunt`, `#0b62d6`. By the WCAG formula its contrast is 3.88 against yellow, 3.50 against amber, 3.48 against black and 5.63 against white. It serves the star, on the animal, on the floor and in `circle-row`. The star has a rim that lies inside the given radius: 5 black, then 4 white, then the ink.
 
 ### The star around the hunter
 
@@ -68,6 +68,7 @@ One ink joins the four of Slant: `hunt`, `#0b62d6`. By the WCAG formula its cont
 | `runner-drops` | 220 by 220. Three drops, white with a black edge of 4, each about 20 wide and 32 long, on the side +x at the angles -32, 0 and 32 degrees. Each drop lies between 66 and 100 from the centre, its round end outwards and its tip towards the animal |
 
 - There is one image. `drawHunt` places it on the animal that is hunted and turns it so that the drops fly away from the hunter. It hides when nobody hunts.
+- At the edge of the field `placeDrops` in `src/runner-drops.js` moves them inwards until the middle drop is on the screen, and they lie on the animal there.
 - White with a black edge is seen on yellow, on amber, on the black slab and beside both players. The drops carry no colour of the hunt.
 
 ### The picture that turns the chase
@@ -76,8 +77,8 @@ One ink joins the four of Slant: `hunt`, `#0b62d6`. By the WCAG formula its cont
 
 | State | Lit picture | What stands on it | What a step does |
 |---|---|---|---|
-| Player 1 hunts | `turningAnimal` | star, and that animal as **player 2** looks, white | player 2 hunts, whoever steps on it |
-| Player 2 hunts | `turningAnimal` | star, and that animal as **player 1** looks, black | player 1 hunts, whoever steps on it |
+| Player 1 hunts | `turningAnimal` | star, an empty disc, and that animal as **player 2** looks, white | player 2 hunts, whoever steps on it |
+| Player 2 hunts | `turningAnimal` | star, an empty disc, and that animal as **player 1** looks, black | player 1 hunts, whoever steps on it |
 | Equal animals | `turningAnimal` | star, and the plain animal | the first one there hunts |
 
 | Now | Lit picture |
@@ -89,9 +90,10 @@ One ink joins the four of Slant: `hunt`, `#0b62d6`. By the WCAG formula its cont
 | Texture | Drawing, in world pixels from the centre |
 |---|---|
 | `pad-mouse`, `pad-cat`, `pad-elephant` | disc of radius 46 in `amber` with a black edge of 3; the animal at scale 0.66 in `amber` with a black outline of 4 and black eyes |
+| `pad-empty` | a disc of the same size without an animal, with a black edge of 6 |
 | `star-pad` | 12 equal teeth, inner radius 58, outer radius 80, ink `hunt`, the same rim, no long tooth |
 
-- In a hunt the lit picture is `star-pad` with `PLAYER_LOOKS[runner][animal].normal` at scale 0.66 on it, and the plain disc is hidden. With equal animals it is `star-pad` with the plain disc on it.
+- In a hunt the lit picture is `star-pad`, then `pad-empty`, then `PLAYER_LOOKS[runner][animal].normal` at scale 0.66. The disc makes it a button on the floor: only a hunter stands on full blue. With equal animals it is `star-pad` with the plain disc on it.
 - `star-pad` breathes between scale 1 and 1.12 in 0.42 seconds each way, and the animal on it stands still. With reduced motion both stand still.
 - The lit picture changes on the same frame as the star around the hunter.
 
@@ -107,18 +109,18 @@ The shape is the wedge of 52 by 52 with three holes. All pieces change on the fr
 
 ### Who is ahead, and who wins
 
-- **In the round a bar below the clock shows who is ahead.** It is 300 wide and 24 high: black from the left for player 1, white from the right for player 2. The border stands in the middle at a tie and moves 10 pixels for each point of the lead, 130 at most, so the animal that is ahead owns the longer part. A mark shows the middle. The two scores and the clock stand above it and the goal line below it.
-- **The result screen** shows the winner as a mouse at scale 1.7 under the crown, and the loser as an elephant at scale 1, each on the side of the player at the places of `OVER_ANIMAL_PLACES`. `crown` is 72 by 56, white with a black edge of 5, centred over the winner at y 408. A tie shows two mice at scale 1.4 and no crown.
+- **In the round a bar below the clock shows who is ahead.** It is 300 wide and 24 high: black from the left for player 1, white from the right for player 2. The border stands in the middle at a tie and moves 10 pixels for each point of the lead, 130 at most, so the animal that is ahead owns the longer part. A mark shows the middle. `crown` at scale 0.5 stands beside the score of the player who is ahead, on the side of the clock, from the first point of the lead on, and it hides at a tie. The two scores and the clock stand above it and the goal line below it.
+- **The result screen** shows the winner as a mouse at scale 1.7 under the crown, and the loser as an elephant at scale 1, each on the side of the player at the places of `OVER_ANIMAL_PLACES`. `crown` is 72 by 56, white with a black edge of 5, centred over the winner at y 398. A tie shows two mice at scale 1.4 and no crown.
 
 ### The circle of the three animals
 
-`circle-row` is one picture of 600 by 116 on a black plate with a white edge: mouse, elephant, cat and the mouse again, each a black head of 72 pixels on a white disc of 96. Three arrows of 52 by 36 in the ink `hunt` with a white edge of 4 point from the one who hunts to the one who is hunted.
+`circle-row` is one picture of 640 by 116: three black plates with a white edge, one for each hunt. Each plate repeats the signs of the round at 0.46: on the left the hunter in `star-hunter`, whose tooth points at the prey, on the right the prey on a white disc of radius 30 with `runner-drops` behind it. The pairs are mouse and elephant, cat and mouse, elephant and cat. The animals have the amber fill and the black outline of the plain pictures, because they belong to neither player.
 
 | Screen | Place of `circle-row` | Words |
 |---|---|---|
-| The 2 seconds of a usual round's name | (640, 412), scale 0.8, in front of the pictures on the floor | the name at y 316; the row takes the place of the line of text |
-| The 2 seconds of Cheese Party | none | the name at y 316 and its line at y 412 |
-| Pause | (640, 92), scale 0.8 | the line of the three animals at y 206 |
+| The 2 seconds of a usual round's name | (640, 412), scale 0.9, in front of the pictures on the floor | the name at y 308; the row takes the place of the line of text |
+| The 2 seconds of Cheese Party | none | the name at y 308 and its line at y 412 |
+| Pause | (640, 250), scale 0.8 | the line of the three animals at y 333, then the word "Paused" |
 | Title | (640, 160), scale 0.6 | the name of the game at y 65; the two lines of `tagline` at y 246 |
 
 The two lines on the title name what is new: **"New: the one in the blue star hunts." and "The mouse runs slower."** / 「NEW: 青い星の中にいるほうが追いかける。」「ネズミは前より遅い。」 / “新：在蓝星里的一方追。”“老鼠跑得比以前慢。” Both builds show the row and the lines, because newcomers open the file and nobody explains. The Japanese and the Chinese text are agent drafts.
@@ -129,12 +131,13 @@ In the build that keeps a log, the pause screen and the result screen name the k
 
 1. Ground, stripes, slabs, white burst.
 2. The goal line.
-3. `star-hunter` and `runner-drops`.
-4. `star-pad`, then the pictures.
-5. Cheese.
-6. The animals and the mark `refused`.
-7. The words over the animals.
-8. Clock, scores, the lines at the bottom; in the first 2 seconds the row of animals and the name.
+3. The plain pictures.
+4. `star-hunter`.
+5. `star-pad`, then the lit picture.
+6. Cheese.
+7. The animals, then `runner-drops`, then the mark `refused`.
+8. The words over the animals.
+9. Clock, scores, the crown of the lead, the lines at the bottom, each with its player's present animal; in the first 2 seconds the row of animals and the name.
 
 ### Three checks
 

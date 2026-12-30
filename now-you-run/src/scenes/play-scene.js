@@ -13,6 +13,7 @@ import {
   trackHeldCodes,
 } from '../controls.js';
 import { addSparks, happen } from '../feel.js';
+import { placeDrops } from '../runner-drops.js';
 import { t } from '../i18n.js';
 import { addLessons } from '../lessons.js';
 import { isComputer, MODE_GOAL_KEYS, shortNameOf } from '../modes.js';
@@ -25,15 +26,17 @@ import { roundNameOf, ROUNDS, tuneRound, TUNING } from '../tuning.js';
 const COMPUTER_PLAN = 'turnAndHunt';
 
 const HUD_DEPTH = 10;
+// 场地上的图形从后到前的次序。没有星形的 pad 的深度是 plainPad，所以它们不遮住追的玩家的星形
+const FIELD_DEPTHS = { plainPad: 0, hunterStar: 1, litPad: 2, cheese: 3, players: 4, runnerDrops: 5, refusals: 6 };
 // 动物上面的字画在动物与 pad 的上面，得分的下面
 const SIGN_DEPTH = 8;
 // 每个玩家那一组 HUD 的左边缘（world 像素）。玩家 2 的一组结束在静音控件的左边
 const HUD_LEFT_X = [24, 830];
 const GOAL_Y = 108;
 // 名字在场地的中央，它的下面是三种动物的一行图，或者这一局的说明
-const ROUND_NAME_Y = 316;
+const ROUND_NAME_Y = 308;
 const ROUND_LINE_Y = 412;
-const CIRCLE_ROW_SCALE = 0.8;
+const CIRCLE_ROW_SCALE = 0.9;
 // 动物的中心与它上面的字的中心之间的距离，字在星形的外面。动物的位置高于 SIGN_BELOW_Y 时，字换到它的下面，HUD 因此始终看得见
 const SIGN_DISTANCE = 124;
 const SIGN_BELOW_Y = 300;
@@ -48,6 +51,10 @@ const CHEESE_TEXTURES = ['cheese-one', 'cheese-two'];
 // 时钟下面的比分条：左边是玩家 1 的黑色，右边是玩家 2 的白色，分界线向落后的一侧移动，每领先一分移动 stepX
 const SCORE_BAR = { left: 490, right: 790, top: 80, bottom: 104, stepX: 10, farthestX: 130 };
 const SCORE_BAR_EDGE = 6;
+const LEAD_CROWN_SCALE = 0.5;
+// 王冠在分数靠近时钟的一侧。它的中心与玩家 1 的分数的右边缘之间的距离，以及领先的是玩家 2 时它的横坐标
+const LEAD_CROWN_GAP = 24;
+const LEAD_CROWN_TWO_X = 812;
 
 // 追的、跑的、谁也不追谁的动物上面写的字：文字的 role 与 locales.js 里的 key
 const SIGNS = {
@@ -100,24 +107,24 @@ export class PlayScene extends Phaser.Scene {
 
   createField() {
     // 追的玩家身后的星形，它的长齿指着被追的玩家；被追的玩家头上飞出的汗珠，在离开追的玩家的一侧
-    this.hunterStar = this.add.image(0, 0, 'star-hunter');
-    this.runnerDrops = this.add.image(0, 0, 'runner-drops');
+    this.hunterStar = this.add.image(0, 0, 'star-hunter').setDepth(FIELD_DEPTHS.hunterStar);
+    this.runnerDrops = this.add.image(0, 0, 'runner-drops').setDepth(FIELD_DEPTHS.runnerDrops);
     this.drawnHunter = null;
 
     const { x, y } = this.tuning.pads[0];
-    // star 在能让追赶反过来的 pad 的后面。figure 是被追的玩家踩上去之后的样子，有人在追的时候它代替 image
+    // star 在能让追赶反过来的 pad 的后面。有人在追的时候 image 是没有动物的圆，它上面的 figure 是被追的玩家踩上去之后的样子
     this.pads = this.tuning.pads.map((pad) => ({
       animal: pad.animal,
-      star: this.add.image(pad.x, pad.y, 'star-pad'),
+      star: this.add.image(pad.x, pad.y, 'star-pad').setDepth(FIELD_DEPTHS.litPad),
       image: this.add.image(pad.x, pad.y, PAD_TEXTURES[pad.animal]),
-      figure: this.add.image(pad.x, pad.y, PLAYER_LOOKS[0][pad.animal].normal).setScale(PAD_FIGURE_SCALE),
+      figure: this.add.image(pad.x, pad.y, PLAYER_LOOKS[0][pad.animal].normal).setScale(PAD_FIGURE_SCALE).setDepth(FIELD_DEPTHS.litPad),
     }));
     // 星形慢慢地变大再变小；玩家要求减少动态效果时，它保持静止
     if (!this.reducedMotion) {
       const stars = this.pads.map(({ star }) => star);
       this.tweens.add({ targets: stars, scale: { from: 1, to: 1.12 }, duration: STAR_PULSE_MILLISECONDS, yoyo: true, repeat: -1 });
     }
-    this.cheeseImages = this.state.cheeses.map(() => this.add.image(x, y, 'cheese-both'));
+    this.cheeseImages = this.state.cheeses.map(() => this.add.image(x, y, 'cheese-both').setDepth(FIELD_DEPTHS.cheese));
     const { nameKey, lineKey } = ROUNDS[this.roundName];
     const { width } = TUNING.view;
     // 没有自己的说明的一局用一行图说明谁抓谁
@@ -132,11 +139,11 @@ export class PlayScene extends Phaser.Scene {
   createPlayers() {
     const { width, height, centre } = PLAYER_FIGURE;
     this.playerSprites = this.state.players.map(({ x, y, animal }, index) =>
-      this.add.image(x, y, PLAYER_LOOKS[index][animal].normal).setOrigin(centre.x / width, centre.y / height),
+      this.add.image(x, y, PLAYER_LOOKS[index][animal].normal).setOrigin(centre.x / width, centre.y / height).setDepth(FIELD_DEPTHS.players),
     );
     this.signTexts = this.state.players.map(({ x, y }) => addText(this, x, y, '', SIZES.smallestText, 'other').setOrigin(0.5).setDepth(SIGN_DEPTH));
     // refusalMarks[index] 在玩家 index 的 pounce 被拒绝时显示片刻
-    this.refusalMarks = this.playerSprites.map((sprite) => this.add.image(sprite.x, sprite.y, 'refused').setVisible(false));
+    this.refusalMarks = this.playerSprites.map((sprite) => this.add.image(sprite.x, sprite.y, 'refused').setDepth(FIELD_DEPTHS.refusals).setVisible(false));
   }
 
   createHud() {
@@ -148,6 +155,8 @@ export class PlayScene extends Phaser.Scene {
     this.drawnLead = null;
     this.scoreMarks = HUD_LEFT_X.map((left, index) => addPlayerMark(this, left + 20, 44, index).setDepth(HUD_DEPTH));
     this.scoreTexts = HUD_LEFT_X.map((left) => addText(this, left + 52, 14, '', 40).setDepth(HUD_DEPTH));
+    // 领先的玩家的分数旁边有结算画面上的王冠，平局时没有
+    this.leadCrown = this.add.image(0, 44, 'crown').setScale(LEAD_CROWN_SCALE).setDepth(HUD_DEPTH);
     // 点按这个控件也能暂停
     const { x, y } = CONTROL_POSITIONS.pause;
     this.pauseControl = makeTouchTarget(addText(this, x, y, 'II', 36).setOrigin(0.5).setDepth(HUD_DEPTH));
@@ -218,10 +227,10 @@ export class PlayScene extends Phaser.Scene {
       if (this.scoreMarks[index].texture.key !== looks.normal) this.scoreMarks[index].setTexture(looks.normal);
     });
     this.separateSigns();
-    this.lessons.follow(hunter);
+    this.lessons.follow(hunter, players.map(({ animal }) => animal));
 
     this.drawHunt(hunter);
-    this.drawScoreBar(players[0].score - players[1].score);
+    this.drawLead(players[0].score - players[1].score);
     const cheeseTexture = hunter === null ? 'cheese-both' : CHEESE_TEXTURES[1 - hunter];
     this.cheeseImages.forEach((image, index) => {
       const { x, y, restSecondsLeft } = cheeses[index];
@@ -249,7 +258,8 @@ export class PlayScene extends Phaser.Scene {
       const [from, to] = [players[hunter], players[1 - hunter]];
       const direction = Math.atan2(to.y - from.y, to.x - from.x);
       this.hunterStar.setPosition(from.x, from.y).setRotation(direction);
-      this.runnerDrops.setPosition(to.x, to.y).setRotation(direction);
+      const drops = placeDrops(to, direction);
+      this.runnerDrops.setPosition(drops.x, drops.y).setRotation(direction);
       if (hunter !== this.drawnHunter && !this.reducedMotion) {
         this.tweens.killTweensOf(this.hunterStar);
         this.tweens.add({ targets: this.hunterStar, scale: { from: STAR_POP_SCALE, to: 1 }, duration: STAR_POP_MILLISECONDS });
@@ -261,14 +271,16 @@ export class PlayScene extends Phaser.Scene {
     for (const { animal, star, image, figure } of this.pads) {
       const isLit = animal === turning;
       star.setVisible(isLit);
-      image.setVisible(!isLit || !isHunt);
-      figure.setVisible(isLit && isHunt);
-      if (isLit && isHunt) figure.setTexture(PLAYER_LOOKS[1 - hunter][animal].normal);
+      const isForRunner = isLit && isHunt;
+      image.setTexture(isForRunner ? 'pad-empty' : PAD_TEXTURES[animal]).setDepth(isLit ? FIELD_DEPTHS.litPad : FIELD_DEPTHS.plainPad);
+      figure.setVisible(isForRunner);
+      if (isForRunner) figure.setTexture(PLAYER_LOOKS[1 - hunter][animal].normal);
     }
   }
 
-  // lead 是玩家 1 比玩家 2 多的分数
-  drawScoreBar(lead) {
+  // lead 是玩家 1 比玩家 2 多的分数。领先的人不变的时候玩家 1 的分数的宽度也会变，所以王冠每一步都跟着它
+  drawLead(lead) {
+    this.leadCrown.setVisible(lead !== 0).setX(lead > 0 ? this.scoreTexts[0].getBounds().right + LEAD_CROWN_GAP : LEAD_CROWN_TWO_X);
     if (lead === this.drawnLead) return;
     this.drawnLead = lead;
     const { left, right, top, bottom, stepX, farthestX } = SCORE_BAR;

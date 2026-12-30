@@ -1,7 +1,8 @@
 import { drawAnimal } from './animals.js';
 import { t } from './i18n.js';
 import { chooseLook } from './look.js';
-import { ANIMALS } from './rules.js';
+import { ANIMALS, PREY } from './rules.js';
+import { DROP_DISTANCE } from './runner-drops.js';
 import { TUNING } from './tuning.js';
 
 // 画面的全部颜色、文字与图形。颜色、文字的样子、玩家的图形与背景来自一个 look（见 src/look.js），其余图形在这里绘制。
@@ -134,6 +135,7 @@ function fillCircle(context, ink, x, y, radius) {
 // PAD_MARGIN 是 pad 的 texture 在圆的半径以外留出的宽度
 const PAD_MARGIN = 5;
 const PAD_EDGE_WIDTH = 3;
+const EMPTY_PAD_EDGE_WIDTH = 6;
 const PAD_ANIMAL_SCALE = 0.66;
 const PAD_ANIMAL_OUTLINE = 4;
 
@@ -169,7 +171,7 @@ function drawStar(context, centre, { inner, outer, longTooth }) {
 }
 
 // 一滴汗珠：尖端朝着中心，圆的一端朝外。尺寸是到中心的距离，连黑边在内在 66 与 100 之间
-const DROP = { tip: 70, centre: 86, radius: 10, edge: 4, angles: [-32, 0, 32] };
+const DROP = { tip: 70, centre: DROP_DISTANCE, radius: 10, edge: 4, angles: [-32, 0, 32] };
 
 function drawDrops(context, centre) {
   // 从圆心看，尖端到圆的两条切线的切点与尖端方向的夹角
@@ -193,13 +195,13 @@ function drawDrops(context, centre) {
 }
 
 // 追与跑的标记，都以动物或者 pad 的中心为中心。'star-hunter' 的长齿与 'runner-drops' 都指向 +x
+const HUNTER_STAR = { inner: 72, outer: 100, longTooth: { reach: 148, footWidth: 52 } };
 function createHuntTextures(scene) {
-  createCanvasTexture(scene, 'star-hunter', 300, 300, (context) =>
-    drawStar(context, 150, { inner: 72, outer: 100, longTooth: { reach: 148, footWidth: 52 } }),
-  );
+  createCanvasTexture(scene, 'star-hunter', 300, 300, (context) => drawStar(context, 150, HUNTER_STAR));
   createCanvasTexture(scene, 'star-pad', 164, 164, (context) => drawStar(context, 82, { inner: 58, outer: 80 }));
   createCanvasTexture(scene, 'runner-drops', 220, 220, (context) => drawDrops(context, 110));
-  createCanvasTexture(scene, 'circle-row', 600, 116, drawCircleRow);
+  const { plateWidth, plateGap, height } = CIRCLE_ROW;
+  createCanvasTexture(scene, 'circle-row', ANIMALS.length * (plateWidth + plateGap) - plateGap, height, drawCircleRow);
   createCanvasTexture(scene, 'crown', 72, 56, drawCrown);
 }
 
@@ -216,32 +218,44 @@ function fillOutlined(context, corners, fill, outline, width) {
   context.fill();
 }
 
-// 三种动物的一行图：带白边的黑板上，老鼠、大象、猫、老鼠各站在一个白色的圆里，箭头从追的一方指向被追的一方。
-// 第一个圆的中心在 first，相邻两个圆的中心相距 step，箭头在两个圆的正中间。headScale 让头的宽度是 72
-const CIRCLE_ROW = { animals: ['mouse', 'elephant', 'cat', 'mouse'], first: 54, step: 164, middle: 58, disc: 48, headScale: 0.73 };
-const ARROW = [[-22, -7], [2, -7], [2, -14], [22, 0], [2, 14], [2, 7], [-22, 7]];
+// 谁追谁的一行图：每种动物一块带白边的黑板，左边是星形里追的动物，它的长齿指着右边白色的圆里被追的动物，汗珠从那里飞开。
+// 星形与汗珠是场地上的图形缩小到 signScale。这里的动物不属于任何玩家，所以它们是 pad 上的颜色。
+// hunterX 与 preyX 是两个动物的中心到黑板左边缘的距离
+const CIRCLE_ROW = { plateWidth: 208, plateGap: 8, height: 116, edge: 4, hunterX: 56, preyX: 152, disc: 30, signScale: 0.46, animalScale: 0.5 };
 
 function drawCircleRow(context) {
-  const { animals, first, step, middle, disc, headScale } = CIRCLE_ROW;
-  context.fillStyle = inkOf('playerTwo');
-  context.fillRect(0, 0, 600, 116);
-  context.fillStyle = inkOf('playerOne');
-  context.fillRect(4, 4, 592, 108);
-  animals.forEach((animal, index) => {
-    const x = first + index * step;
-    fillCircle(context, inkOf('playerTwo'), x, middle, disc);
+  const { plateWidth, plateGap, height, edge, hunterX, preyX, disc, signScale, animalScale } = CIRCLE_ROW;
+  const middle = height / 2;
+  const drawSign = (x, draw) => {
+    context.save();
+    context.translate(x, middle);
+    context.scale(signScale, signScale);
+    draw();
+    context.restore();
+  };
+  const drawKind = (animal, x) =>
     drawAnimal(context, animal, {
       x,
       y: middle,
-      scale: headScale,
-      layers: [{ ink: inkOf('playerOne'), growth: 0 }],
-      eyeInk: inkOf('playerTwo'),
+      scale: animalScale,
+      layers: [
+        { ink: inkOf('padSign'), growth: PAD_ANIMAL_OUTLINE / animalScale },
+        { ink: inkOf('pad'), growth: 0 },
+      ],
+      eyeInk: inkOf('padSign'),
     });
+  Object.entries(PREY).forEach(([hunter, prey], index) => {
+    const left = index * (plateWidth + plateGap);
+    context.fillStyle = inkOf('playerTwo');
+    context.fillRect(left, 0, plateWidth, height);
+    context.fillStyle = inkOf('playerOne');
+    context.fillRect(left + edge, edge, plateWidth - edge * 2, height - edge * 2);
+    drawSign(left + preyX, () => drawDrops(context, 0));
+    fillCircle(context, inkOf('playerTwo'), left + preyX, middle, disc);
+    drawSign(left + hunterX, () => drawStar(context, 0, HUNTER_STAR));
+    drawKind(prey, left + preyX);
+    drawKind(hunter, left + hunterX);
   });
-  for (let index = 0; index < animals.length - 1; index += 1) {
-    const x = first + (index + 0.5) * step;
-    fillOutlined(context, ARROW.map(([dx, dy]) => [x + dx, middle + dy]), inkOf('hunt'), inkOf('playerTwo'), 4);
-  }
 }
 
 // 结算画面上赢的动物头上的王冠
@@ -250,13 +264,19 @@ function drawCrown(context) {
   fillOutlined(context, corners, inkOf('playerTwo'), inkOf('playerOne'), 5);
 }
 
-// pad 是一个圆，里面是踩上去就会成为的动物：与底色相同的动物，带黑色的轮廓与黑色的眼睛
+// pad 是一个圆，里面是踩上去就会成为的动物：与底色相同的动物，带黑色的轮廓与黑色的眼睛。
+// 'pad-empty' 是没有动物的圆，有人在追的时候被追的玩家的动物画在它的上面
 function createPadTextures(scene) {
   const centre = TUNING.pad.radius + PAD_MARGIN;
+  const outer = TUNING.pad.radius + PAD_EDGE_WIDTH;
+  const drawDisc = (context, edge) => {
+    fillCircle(context, inkOf('padSign'), centre, centre, outer);
+    fillCircle(context, inkOf('pad'), centre, centre, outer - edge);
+  };
+  createCanvasTexture(scene, 'pad-empty', centre * 2, centre * 2, (context) => drawDisc(context, EMPTY_PAD_EDGE_WIDTH));
   for (const [animal, key] of Object.entries(PAD_TEXTURES)) {
     createCanvasTexture(scene, key, centre * 2, centre * 2, (context) => {
-      fillCircle(context, inkOf('padSign'), centre, centre, TUNING.pad.radius + PAD_EDGE_WIDTH);
-      fillCircle(context, inkOf('pad'), centre, centre, TUNING.pad.radius);
+      drawDisc(context, PAD_EDGE_WIDTH);
       drawAnimal(context, animal, {
         x: centre,
         y: centre,
