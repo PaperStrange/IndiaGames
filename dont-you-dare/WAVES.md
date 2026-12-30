@@ -16,6 +16,8 @@ Kept by `producer`. The lead writes the "Result" line when a wave ends, the time
 | 17:33 | 0:18 | First playable | open | 1 to 6 | 7% | 80% |
 | 17:52 | 0:37 | First playable | open | 1 to 6 | 14% | 81% |
 | 18:00 | 0:45 | First playable: from the title to the change of roles | yes, commit `ec655072`: unit tests and `tests/quick.mjs` pass (automated demo QA) | 1 to 6 | 16% | 82% |
+| 18:34 | 1:19 | The rule for the open end, the cold play | yes in round 1, by the figures in `DESIGN.md` | 1 to 6 | 21% | 83% |
+| 18:45 | 1:30 | Full check and file | yes, commit `a8c746c1` | 1 to 6 | 22% | 84% |
 
 At the pace from 17:33 to 18:00 (9 points of the 5-hour window and 2 points of the week in 27 minutes) the week reaches 88% at about 19:20 and the 5-hour window reaches 75% at about 21:00. The weekly figures are rounded to whole points, so its hour lies between about 18:55 and 20:40. The order of the steps below therefore gives a packed file early.
 
@@ -57,7 +59,7 @@ After the wave, in this order. The times are the latest ones that keep 22:15. Ea
 
 When the week reads 88% before step D, the lead packs the last commit that passed `npm run check`. When none has passed it yet, the lead packs the last commit that passed `npm run check:quick` and writes this into `CHECKPOINT.md`.
 
-Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): open
+Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): `npm run check` passed twice in a row on `a8c746c1`, 4 minutes 52 seconds each, with no agent running. From 18:00 to 18:45 the 5-hour figure went from 16% to 22% and the week from 82% to 84%, for the two briefs of the wave, the cold play, the second check of the `game-master` and the work of the lead. Minutes lost to usage, push and owner: none. Steps A to E are done: the file was pushed at 18:56.
 
 ## Night list
 
