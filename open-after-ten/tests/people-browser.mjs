@@ -5,7 +5,8 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { houseLights } from '../src/looks/house-lights.js';
-import { ACTS, bodyRects, BREATHS, headRects, PEOPLE, sunkIn } from '../src/people.js';
+import { LOOKS } from '../src/looks/index.js';
+import { ACTS, bodyRects, BREATHS, headRects, LIGHTS, PEOPLE, sunkIn } from '../src/people.js';
 import { createNeighbour, createRoundState } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
 import { createLedger, rulesOfNight } from '../src/week.js';
@@ -105,7 +106,37 @@ const readPerson = (page, seat, kinds, { rest = REST, act = ['none', 0], moves =
     [seat, kinds, rest, act, moves],
   );
 
+// 一张 texture 里的每一种不透明的颜色与它的像素数，以及全部像素连成的一段文字
+const readTexture = (page, key) =>
+  page.evaluate((textureKey) => {
+    const texture = window.game.textures.get(textureKey);
+    const { data } = texture.getContext().getImageData(0, 0, texture.width, texture.height);
+    const counts = {};
+    for (let at = 0; at < data.length; at += 4) {
+      if (data[at + 3] !== 255) continue;
+      const color = `#${[0, 1, 2].map((channel) => data[at + channel].toString(16).padStart(2, '0')).join('')}`;
+      counts[color] = (counts[color] ?? 0) + 1;
+    }
+    return { counts, pixels: `${texture.width} ${data.join(' ')}` };
+  }, key);
+
 const CHECKS = {
+  // 启动时绘制的 texture，在每个 look 里
+  async looks({ check, page }) {
+    for (const look of LOOKS) {
+      await openStepped(page, builtFileUrl('dist', { look: look.id, lang: 'en', seed: 1 }), Infinity);
+      const colors = Object.values({ ...look.inks, ...look.steps });
+      const readings = [];
+      for (const light of LIGHTS) for (const person of PEOPLE) readings.push(await readTexture(page, `person-${person}-waiting-${light}`));
+      const strange = new Set(readings.flatMap(({ counts }) => Object.keys(counts)).filter((color) => !colors.includes(color)));
+      const pictureCount = new Set(readings.map(({ pixels }) => pixels)).size;
+      check(`${look.id}: every picture has colors of the look and an edge`, strange.size === 0 && readings.every(({ counts }) => counts[look.inks.navy] > 0), [['other colors', strange.size]], String, '0');
+      check(`${look.id}: pictures of ${PEOPLE.length} people in ${LIGHTS.length} lights that differ`, pictureCount === readings.length, [['pictures', pictureCount]], String, String(readings.length));
+      const textureCount = await page.evaluate(() => window.game.textures.getTextureKeys().filter((key) => /^(person|near)-/.test(key)).length);
+      check(`${look.id}: textures of people`, textureCount <= 320, [['textures', textureCount]], String, '320 or less');
+    }
+  },
+
   async P1({ check, visitGroups }) {
     const gaps = {};
     await visitGroups('coral', async (page, people) => {
@@ -366,7 +397,7 @@ const CHECKS = {
     check('a person at the end of served and lost', gone.every(([, isGone]) => isGone), gone, (isGone) => (isGone ? 'behind the counter' : 'in view'), 'behind the counter');
   },
 };
-const PARTS_CHECKED = ['P1', 'P2', 'P3', 'P5', 'P7'];
+const PARTS_CHECKED = ['looks', 'P1', 'P2', 'P3', 'P5', 'P7'];
 
 const names = process.argv.length > 2 ? process.argv.slice(2) : PARTS_CHECKED;
 for (const name of names) assert.ok(name in CHECKS, `no check named ${name}`);
@@ -393,7 +424,7 @@ try {
     };
     // values 是 [名称, 量到的值] 的列表，show 把一个值写成文字
     const check = (rule, isWithin, values, show, limit) => lines.push({ isWithin, line: `${name} ${rule}: ${values.map(([label, value]) => `${label} ${show(value)}`).join(', ')} (${limit})` });
-    await CHECKS[name]({ check, visitGroups });
+    await CHECKS[name]({ check, page, visitGroups });
     await context.close();
     return lines;
   };

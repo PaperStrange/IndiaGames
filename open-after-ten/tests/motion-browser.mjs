@@ -1,0 +1,237 @@
+// 检查 LOOK.md 第 3 部分的动作（M1 到 M7，F1 到 F12，先运行 npm run build）：摆出一个个画面，由检查推进时间，从像素里量出什么在动。
+// 每一条规则打印一行，写着量到的数与它的界限。通过说明：这些规则成立。它证明不了动作吸引人，那由人的眼睛决定。
+// 用法：node tests/motion-browser.mjs [--look <id>] [M1 F1 ...]，没有写 look 时检查每一个 look，没有写名称时检查全部规则。
+// 全部问题一起打印出来，有问题的时候以错误结束。
+import assert from 'node:assert/strict';
+import { parseArgs } from 'node:util';
+import { chromium } from 'playwright';
+import { LOOKS } from '../src/looks/index.js';
+import { STEPS_PER_SECOND } from '../src/steps.js';
+import { TUNING } from '../src/tuning.js';
+import { createNeighbour, createRoundState } from '../src/rules.js';
+import { closeNight, createLedger, nextNight, rentOf, rulesOfNight } from '../src/week.js';
+import { readResult } from './game.mjs';
+import { openScreen } from './look-measures.mjs';
+import { openStepped, watch } from './page.mjs';
+import { assertBuildIsCurrent, builtFileUrl, CHECKED_KEYS, CHECKED_MODE, playToEnd, startRound } from './play.mjs';
+
+assertBuildIsCurrent('dist');
+const startedAt = performance.now();
+const { values: options, positionals } = parseArgs({ options: { look: { type: 'string' } }, allowPositionals: true });
+const lookIds = options.look === undefined ? LOOKS.map(({ id }) => id) : [options.look];
+const [KEYS] = CHECKED_KEYS;
+
+const STEP_MILLISECONDS = 1000 / STEPS_PER_SECOND;
+const stepAt = (milliseconds) => Math.round(milliseconds / STEP_MILLISECONDS);
+const percent = (share) => `${(share * 100).toFixed(2)}%`;
+const { shelfX, seatX } = TUNING.layout;
+const LATEST_ANSWER_MILLISECONDS = 100;
+const STILL_ANSWER = { share: 0.03, contrast: 8 };
+
+// ---- 画面 ----
+
+const steadyRandom = () => 0.999;
+const firstLedger = createLedger(TUNING, steadyRandom);
+const SERVED = Array.from({ length: 7 }, (unused, index) => (index % 3 === 1 ? 'sealed' : 'wild'));
+
+// 连续经营 nightNumber 夜之后的账本
+function ledgerOf(nightNumber) {
+  let ledger = firstLedger;
+  for (let night = 1; night <= nightNumber; night += 1) {
+    if (night > 1) ledger = nextNight(TUNING, ledger, steadyRandom);
+    const round = { ...createRoundState(rulesOfNight(TUNING, ledger.week), ledger.week.coins + rentOf(ledger.week) + 60), servedWays: SERVED };
+    ledger = closeNight(TUNING, ledger, round);
+  }
+  return ledger;
+}
+
+const inputs = { mode: CHECKED_MODE, inputs: ['keys'] };
+const LEARNED = ['cut', 'turn', 'sealed', 'ready'];
+
+// 一夜里的一刻。people[seat] 是 { way, blocks, cutsDone }，lasts 为 true 时光几乎不变少，所以亮着的方块数在几秒里相同
+const FIGURES = [
+  { person: 'stranger-0', part: 'hand' },
+  { person: 'stranger-1', part: 'leg' },
+  { person: 'stranger-3', part: 'eye' },
+];
+function nightScreen(people, changes = {}, lasts = true) {
+  const rules = rulesOfNight(TUNING, firstLedger.week);
+  const seats = people.map((person, seat) => {
+    if (person === null) return null;
+    const { way, blocks = TUNING.light.blocks, cutsDone = 0 } = person;
+    const neighbour = createNeighbour({ ...FIGURES[seat], way }, rules);
+    const lightSeconds = neighbour.lightSeconds * (lasts ? 1000 : 1);
+    return { ...neighbour, lightSeconds, lightSecondsLeft: (lightSeconds * (blocks - 0.1)) / TUNING.light.blocks, cutsLeft: neighbour.cuts - cutsDone };
+  });
+  const round = { ...createRoundState(rules, 48), elapsedSeconds: 20, secondsLeft: 40, nextArrivalSeconds: TUNING.roundSeconds, visitsLeft: [], servedWays: SERVED, seats, ...changes };
+  const happenings = seats.flatMap((neighbour, seat) => (neighbour === null ? [] : [{ id: 'arrive', seat, neighbour }]));
+  return { sceneKey: 'play', ledger: firstLedger, learned: LEARNED, data: inputs, stage: { round, happenings: [...happenings, { id: 'turn', place: round.place }] } };
+}
+const customers = (...ways) => ways.map((way) => (way === null ? null : { way }));
+const morningScreen = { sceneKey: 'play', ledger: nextNight(TUNING, ledgerOf(1), steadyRandom), learned: LEARNED, data: inputs };
+const titleScreen = { sceneKey: 'title', ledger: firstLedger, learned: [], data: {} };
+const ledgerScreen = (nightNumber) => {
+  const ledger = ledgerOf(nightNumber);
+  return { sceneKey: 'over', ledger, learned: LEARNED, data: { ...ledger.lines.at(-1), ...inputs } };
+};
+
+// ---- 做出一个动作，读取它之后的画面 ----
+
+// change 改变 round，例如让光正好走到刀下面；press 是这时按下的键。返回：
+//   first   第一个改变的画面在多少毫秒之后，刀与光不算
+//   at      { 毫秒数: { share, contrast, box } }
+async function act({ page, stepper }, screen, { change, press = null, readAt }) {
+  await openScreen(page, stepper, screen);
+  await stepper.step(STEPS_PER_SECOND);
+  await page.evaluate((changes) => {
+    const play = window.game.scene.getScene('play');
+    play.state = { ...play.state, ...changes };
+    play.refresh();
+    window.game.step(window.game.loop.time, 0);
+    window.before = window.motionReader.read();
+    window.boxesBefore = [play.knife, play.glow].map((object) => object.getBounds());
+  }, change);
+  if (press !== null) await page.keyboard.press(press);
+  return page.evaluate(
+    ([readSteps, latestSteps]) => {
+      const { read, compare } = window.motionReader;
+      const play = window.game.scene.getScene('play');
+      const at = {};
+      let first = null;
+      for (let step = 1; step <= Math.max(latestSteps, ...readSteps); step += 1) {
+        window.stepGame();
+        const isRead = readSteps.includes(step);
+        if (!isRead && first !== null) continue;
+        const now = read();
+        if (first === null && compare(window.before, now, [...window.boxesBefore, play.knife.getBounds(), play.glow.getBounds()]).share > 0.0005) first = step;
+        if (isRead) at[step] = compare(window.before, now);
+      }
+      return { first, at };
+    },
+    [readAt.map(stepAt), stepAt(LATEST_ANSWER_MILLISECONDS) * 2],
+  ).then(({ first, at }) => ({ first: first === null ? Infinity : first * STEP_MILLISECONDS, at: Object.fromEntries(readAt.map((milliseconds) => [milliseconds, at[stepAt(milliseconds)]])) }));
+}
+
+// 光正好走到刀下面的一刻
+const GLOW_AT_KNIFE = { glowSeconds: TUNING.knife.passSeconds - STEP_MILLISECONDS / 1000 };
+
+function checkAnswer(check, { first, at }, { milliseconds, share, isStill }) {
+  check('the first changed frame outside the knife and the glow', first <= LATEST_ANSWER_MILLISECONDS, `${first.toFixed(0)} ms`, `${LATEST_ANSWER_MILLISECONDS} ms or sooner`);
+  const reading = at[milliseconds];
+  check(`the changed share of the picture at ${milliseconds} ms`, reading.share >= share, percent(reading.share), `${percent(share)} or more`);
+  if (!isStill) return;
+  const isCaught = reading.share >= STILL_ANSWER.share && reading.contrast >= STILL_ANSWER.contrast;
+  check(`the largest piece at ${milliseconds} ms catches the eye in one frame`, isCaught, `${reading.contrast.toFixed(1)} to 1, ${percent(reading.share)}`, `${STILL_ANSWER.contrast} to 1 and ${percent(STILL_ANSWER.share)} or more`);
+}
+
+// 此刻的对象：texture 的名称是 key 的那些，每一个是 { x, y, scale, visible, alpha, angle }
+const readObjects = (page, key) =>
+  page.evaluate((name) => window.game.scene.getScene('play').children.list.filter((object) => object.texture?.key === name).map(({ x, y, scale, visible, alpha, angle }) => ({ x, y, scale, visible, alpha, angle })), key);
+
+// ---- 规则 ----
+
+const RULES = {
+  // clean cut：sealed 的第一刀，所以这个人留下来
+  async F1({ check, usual, still }) {
+    const screen = nightScreen(customers('wild', 'sealed', 'wild'), { place: 1 });
+    const answer = await act(usual, screen, { change: GLOW_AT_KNIFE, press: KEYS.act, readAt: [17, 67] });
+    checkAnswer(check, answer, { milliseconds: 67, share: 0.03, isStill: true });
+    const readKnife = () => usual.page.evaluate(() => (({ knife }) => knife.y - knife.getData('homeY'))(window.game.scene.getScene('play')));
+    await act(usual, screen, { change: GLOW_AT_KNIFE, press: KEYS.act, readAt: [17] });
+    // act 至少走完 LATEST_ANSWER_MILLISECONDS 的两倍，所以刀的高度在另一次里只走一步
+    await openScreen(usual.page, usual.stepper, screen);
+    await usual.stepper.step(STEPS_PER_SECOND);
+    await usual.page.evaluate((change) => Object.assign(window.game.scene.getScene('play').state, change), GLOW_AT_KNIFE);
+    await usual.page.keyboard.press(KEYS.act);
+    await usual.stepper.step();
+    const drop = await readKnife();
+    check('the knife is down in the first frame', drop >= 60, `${drop.toFixed(0)} px`, '60 px or more');
+    const starts = await usual.page.evaluate(() => {
+      const { sparks } = window.game.scene.getScene('play');
+      const travels = sparks.alive.map(({ velocityX, velocityY, life }) => (Math.hypot(velocityX, velocityY) * life) / 1000);
+      const sizes = sparks.alive.map(({ frame, scaleX }) => frame.width * scaleX);
+      return { count: sparks.alive.length, travels: [Math.min(...travels), Math.max(...travels)], sizes: [Math.min(...sizes), Math.max(...sizes)] };
+    });
+    const isInside = ([lowest, highest], from, to) => lowest >= from && highest <= to;
+    check('the shards', starts.count === 16 && isInside(starts.travels, 79, 201) && isInside(starts.sizes, 8, 16), `${starts.count} of ${starts.sizes.map((size) => size.toFixed(0)).join(' to ')} px that travel ${starts.travels.map((travel) => travel.toFixed(0)).join(' to ')} px`, '16 of 8 to 16 px that travel 80 to 200 px');
+    await usual.stepper.step(stepAt(420));
+    const left = await usual.page.evaluate(() => window.game.scene.getScene('play').children.list.filter(({ texture }) => texture?.key.startsWith('rays-')).length);
+    check('the rays are gone', left === 0, `${left} after 437 ms`, 'none after 420 ms');
+    const calm = await act(still, screen, { change: GLOW_AT_KNIFE, press: KEYS.act, readAt: [67, 400] });
+    check('reduced motion: the rays stand from the first frame to 400 ms', calm.first <= 17 && Math.min(calm.at[67].share, calm.at[400].share) >= 0.02, `${percent(calm.at[67].share)} and ${percent(calm.at[400].share)}`, '2% or more');
+  },
+
+  async F3({ check, usual, still }) {
+    const screen = nightScreen(customers('wild', 'wild', 'sealed'), { place: 1 });
+    const answer = await act(usual, screen, { change: GLOW_AT_KNIFE, press: KEYS.act, readAt: [100, 350] });
+    checkAnswer(check, answer, { milliseconds: 100, share: 0.06, isStill: true });
+    const coins = (await readObjects(usual.page, 'coin')).filter(({ visible }) => visible);
+    check('the coins on their way at 350 ms', coins.length === 8 && coins.every(({ x, y }) => x < seatX[1] + 92 && y < 407), `${coins.length}, the first at ${coins[0]?.x.toFixed(0)}, ${coins[0]?.y.toFixed(0)}`, '8 between the part and (100, 52)');
+    const readMoment = () =>
+      usual.page.evaluate(() => {
+        const { children, coinsText } = window.game.scene.getScene('play');
+        return { scale: coinsText.scale, frames: children.list.filter((object) => object.texture?.key === 'window-frame' && object.visible).map(({ width, height }) => `${width} x ${height}`) };
+      });
+    const early = await readMoment();
+    await usual.stepper.step(stepAt(500 - 350));
+    const late = await readMoment();
+    check('the frame around the new window', early.frames.length === 0 && late.frames.join() === '80 x 64', `${early.frames.length} at 350 ms, ${late.frames.join()} at 500 ms`, 'one of 80 x 64 from 480 ms');
+    check('the count of the coins grows while they arrive', late.scale === 1.25, `${late.scale} at 500 ms`, '1.25');
+    const calm = await act(still, screen, { change: GLOW_AT_KNIFE, press: KEYS.act, readAt: [67, 100] });
+    const frames = (await readObjects(still.page, 'window-frame')).length;
+    check('reduced motion: a picture from the first frame, with the frame around the window', calm.first <= 17 && frames === 1, `${percent(calm.at[100].share)}, ${frames} frame`, 'one frame');
+  },
+
+  async F6({ check, usual, still }) {
+    const screen = nightScreen(customers('sealed', 'sealed', 'sealed'), { place: 1 });
+    const soon = { meter: { lit: 6, lightSecondsLeft: 0.01, hasRung: false } };
+    const answer = await act(usual, screen, { change: soon, readAt: [100, 500] });
+    checkAnswer(check, answer, { milliseconds: 500, share: 0.05, isStill: true });
+    for (const [name, { page }] of Object.entries({ usual, still })) {
+      if (name === 'still') await act(still, screen, { change: soon, readAt: [500] });
+      const edges = await page.evaluate(() => {
+        const play = window.game.scene.getScene('play');
+        const { list } = play.children;
+        const isInFront = play.beamEdges.every((edge) => edge.depth > 0 && play.neighbourFigures.every((figure) => figure.depth < edge.depth || list.indexOf(figure) < list.indexOf(edge)));
+        return { isInFront, shown: play.beamEdges.filter(({ visible }) => visible).length, tops: play.beamEdges.map((edge) => edge.getBounds().top), bottoms: play.beamEdges.map((edge) => edge.getBounds().bottom), x: play.beam.x };
+      });
+      const isRight = edges.isInFront && edges.shown === 2 && edges.tops.every((top) => top === 232) && edges.bottoms.every((bottom) => bottom === 624) && Math.abs(edges.x - seatX[1]) < 1;
+      check(`${name === 'still' ? 'reduced motion: ' : ''}two edge lines in front of the people at the knife`, isRight, `${edges.shown} from y ${edges.tops[0]} to ${edges.bottoms[0]}, the beam at x ${edges.x.toFixed(0)}`, `2 from y 232 to 624 at x ${seatX[1]}`);
+    }
+  },
+};
+
+// ---- 运行 ----
+
+const browser = await chromium.launch();
+const failures = [];
+try {
+  const names = positionals.length > 0 ? positionals : Object.keys(RULES);
+  for (const name of names) assert.ok(Object.hasOwn(RULES, name), `unknown rule "${name}", expected one of ${Object.keys(RULES).join(', ')}`);
+  const checkLook = async (look) => {
+    const lines = [];
+    const openPage = async (reducedMotion) => {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion });
+      const page = await context.newPage();
+      await watch(page, `${look}, ${reducedMotion}`);
+      await page.addInitScript({ path: new URL('motion-reader.js', import.meta.url).pathname });
+      return { page, stepper: await openStepped(page, builtFileUrl('dist', { look, lang: 'en', seed: 1 }), 1) };
+    };
+    const [usual, still] = [await openPage('no-preference'), await openPage('reduce')];
+    for (const name of names) {
+      const check = (rule, isMet, measured, limit) => {
+        const line = `${isMet ? 'ok  ' : 'FAIL'} ${look} ${name}: ${rule}: ${measured} (${limit})`;
+        console.log(line);
+        lines.push({ isMet, line });
+      };
+      await RULES[name]({ check, usual, still, look, openPage });
+    }
+    await Promise.all([usual, still].map(({ page }) => page.context().close()));
+    return lines.filter(({ isMet }) => !isMet).map(({ line }) => line);
+  };
+  for (const look of lookIds) failures.push(...(await checkLook(look)));
+} finally {
+  await browser.close();
+}
+assert.deepEqual(failures, [], `${failures.length} rules are not met`);
+console.log(`\nmotion checks passed in ${((performance.now() - startedAt) / 1000).toFixed(1)} seconds`);
