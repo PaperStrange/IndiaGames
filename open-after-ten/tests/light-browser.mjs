@@ -54,7 +54,7 @@ const startedAt = performance.now();
 const { inks, steps } = houseLights;
 const LIT_WALL = [steps.coralWall1, steps.coralWall2, steps.mintWall1, steps.mintWall2, steps.creamWall];
 const LIT_WOOD = [steps.wood1, steps.wood2];
-const LIT_BODY = [steps.coralBody1, steps.coralBody2, steps.coralBody3, steps.mintBody1, steps.mintBody2, steps.mintBody3];
+const LIT_BODY = [steps.personCoral1, steps.personCoral2, steps.personCoral3, steps.personMint1, steps.personMint2, steps.personMint3];
 const STRONG = [inks.coral, inks.mint];
 
 // ---- LOOK.md 里的位置，单位是 world 像素 ----
@@ -67,11 +67,11 @@ const WOOD = { x: 0, y: 484, width, height: height - 484 };
 // 方块的边长，一块光的边缘可以离计算出的位置这么远
 const BLOCK = 8;
 // 一个人的光：中心在 seat + centreX，刀前面的人向左右各到 reachX，不越过 right
-const PATCH = { centreX: 10, reachX: 186, right: 1200 };
+const PATCH = { centreX: 18, reachX: 186, right: 1200 };
 // 刀下面的光：两级各自向左右与向下到哪里
 const POOL = { y: 548, outer: { x: 256, y: 128 }, inner: { x: 176, y: 88 } };
-// 光柱从 y 270 开始，上边缘向左右各 30，每向下 354 像素宽出 90
-const BEAM = { top: 270, halfTop: 30, widening: 90 / 354 };
+// 光柱从墙的上边缘开始，那里向左右各 20，到柜台时向左右各 82。它的边缘在方块上，所以比这里的位置多或者少半个方块
+const BEAM = { top: 232, halfTop: 20, widening: 62 / 244 };
 // 光柱的中心离开一个人的位置向左这么远之后，这个人的光回来
 const SWEPT_DISTANCE = 60;
 // 图形四周 navy 描边的宽度
