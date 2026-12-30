@@ -72,6 +72,7 @@ const DEPTHS = { cushion: 0.5, cat: 1, shelf: 2, china: 3, paw: 4, arm: 4.5, but
 const HUD_X = [24, 866];
 // 一排杯子的右边，碎一件算几件
 const RUSH_SIGN_OFFSET_X = 60;
+const RUSH_NOTICE_Y = 172;
 const RUSH_NOTICE_WIDTH = 1000;
 const ROCKING_DEGREES = 15;
 const ROCKING_SWINGS_PER_SECOND = 2.6;
@@ -179,9 +180,9 @@ export class PlayScene extends Phaser.Scene {
     addPortrait(this, this.marks[0].x - MARKS_PORTRAIT.offsetX, MARKS_PORTRAIT.y, 'cat', MARKS_PORTRAIT.height).setDepth(DEPTHS.hud);
     // 最后几秒里碎一件算几件。开始的时候说一遍，标记留到一局结束
     const { seconds, breakValue: value } = this.tuning.rush;
-    this.rushSign = addText(this, this.marks.at(-1).x + RUSH_SIGN_OFFSET_X, MARKS_Y, `×${value}`, 40, 'gain').setOrigin(0.5).setDepth(DEPTHS.hud).setVisible(false);
-    this.rushNotice = addText(this, width / 2, ROUND_NAME_Y, t('rush', { seconds, value }), 38, 'gain').setOrigin(0.5).setDepth(DEPTHS.hud).setVisible(false);
-    fitWidth(this.rushNotice, 38, RUSH_NOTICE_WIDTH);
+    this.rushSign = addText(this, this.marks.at(-1).x + RUSH_SIGN_OFFSET_X, MARKS_Y, `×${value}`, 32, 'gain').setOrigin(0.5).setDepth(DEPTHS.hud).setVisible(false);
+    this.rushNotice = addText(this, width / 2, RUSH_NOTICE_Y, t('rush', { seconds, value }), 34, 'gain').setOrigin(0.5).setDepth(DEPTHS.hud).setVisible(false);
+    fitWidth(this.rushNotice, 34, RUSH_NOTICE_WIDTH);
     // 点按这个控件也能暂停
     const { x, y } = CONTROL_POSITIONS.pause;
     this.pauseControl = makeTouchTarget(addText(this, x, y, 'II', 36).setOrigin(0.5).setDepth(DEPTHS.hud));
