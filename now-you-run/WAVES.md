@@ -102,6 +102,8 @@ Goal (what the player can do after this turn): two people who read no word see a
 | Hour of the run | Row of the schedule | Exit test of the row met | Gates "not tested" or "open" | 5-hour figure | Week, `seven_day` | Second scope, `usageScopes` |
 |---|---|---|---|---|---|---|
 | 0:00 | R1 and L1 start | no, both are open | `DESIGN.md` holds no "Gates" table | 7% | 80% | 49% |
+| 0:32 | R4 and R5 start | yes for R1, R2, R3, L1 and L2 | as above | 17% | 82% | 51% |
+| 1:01 | R4 and R5 have reported, L3 goes on | yes for R4 and R5 | as above | 21% | 83% | 51% |
 
 ### Card
 
@@ -128,5 +130,5 @@ Nothing of the brief's four points is cut.
 
 | Order | Hour | Item | List in `DESIGN.md` (Should or Could) | Reason | The owner's decision |
 |---|---|---|---|---|---|
-| 1 | 2:00 | A second look by the art director | in neither list | L3 has until hour 2:35 for the repairs and two full checks | open |
-| 2 | 1:35 | The drawn mark on the score, when R3 has not drawn it by this hour | in neither list | R4 and R5 need the drawn build by this hour | open |
+| 1 | 2:00 | A second look by the art director | in neither list | L3 has until hour 2:35 for the repairs and two full checks | not needed: the second look ran at hour 0:59 |
+| 2 | 1:35 | The drawn mark on the score, when R3 has not drawn it by this hour | in neither list | R4 and R5 need the drawn build by this hour | not needed: R3 drew it in time |

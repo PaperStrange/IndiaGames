@@ -1,3 +1,43 @@
+# Cold play of "Now YOU Run!" 0.2.0
+
+Evidence class: **automated demo QA** by an agent, 30 December 2026. No person played, and the agent opened no picture. This section makes no claim about fun, comprehension or retention.
+
+The agent played the session build of commit `939467a4`, SHA-256 `415c0446a4bbe636b1ddfd0cc34aa26c419c9d0907621d8d9e0beab64f903a58`, with real key events in headless Chromium at 1280 by 720. The repairs named below came after it and were not played cold.
+
+**What wins, before the first round:** unknown from the title. **After the first round:** most points, 3 for a catch and 1 for a cheese; the screen states this from the first second of the round.
+
+| Round | Mode and language | Plan of player 1 | Plan of player 2 | Points of player 1 (catches, cheese) | Points of player 2 (catches, cheese) |
+|---|---|---|---|---|---|
+| 1 | two, en | follows the line at the bottom | follows the line at the bottom | 1 (0, 1) | 5 (1, 2) |
+| 2 | two, en | follows the line at the bottom | follows the line at the bottom | 4 (1, 1) | 9 (2, 3) |
+| 3 | two, en | informed | informed | 16 (5, 1) | 15 (3, 6) |
+| 4 | alone, en | follows the line at the bottom | the computer | 9 (2, 3) | 45 (13, 6) |
+| 5 | two, ja | only chases | informed | 28 (9, 1) | 37 (11, 4) |
+| 6 | two, zh-Hans | only walks to pictures | informed | 0 (0, 0) | 30 (9, 3) |
+| 7 | two, en | informed | only runs away | 26 (7, 5) | 0 (0, 0) |
+
+All seven rounds ran in one page without a reload, an error in the console or an error of the page. Nothing stopped a script from starting or finishing a round.
+
+## What the lead decided on each finding of 0.2.0
+
+| Finding | Decision |
+|---|---|
+| F-1 "Blue star" names the star around the hunter and the star on the floor | Repaired: the line at the bottom names the floor star, in three languages |
+| F-2 The English line does not say what a step on the star does | Repaired: "step on the floor star to hunt" |
+| F-3 No screen says what a pounce does, and the line also stands there for the one who runs | Repaired in the words: "pounce, a long leap". It stays for both roles, because the leap serves both |
+| F-4 The order of the three animals stands on the screen for 2 seconds and is absent in the changed round | Kept: in the round the star and the drops say who hunts, and the order also stands on the title and on the pause screen |
+| F-5 The pause screen offers no way back to the title, and "1: Alone" reads like a choice | Kept: the keys stay as they are in this version. T on the result screen leads to the title |
+| F-6 "Keyboard only" stands beside "tap" | Kept: a tap starts, pauses and continues, and the animals move by keys |
+| F-7 "New" and "slower" mean nothing to a stranger | Kept: the line is for the people who played the version before |
+| F-8 The language changes on the title alone | Kept |
+| F-9 One press starts the next round | Kept |
+| F-10 A reload sets the sound and the rounds won back | Kept |
+| F-11 The numbers that rise at a point cross other text for moments | Open for the owner's eye |
+
+Two counts of the seven rounds, both too few for a judgment: catches by the animal of the hunter in the rounds 1, 2, 3 and 7 were 12 for the mouse, 3 for the cat and 4 for the elephant; the computer beat a script that follows the line at the bottom 45 to 9. The figures of the three animals over 600 rounds stand in `BALANCE.md`.
+
+What only people can say: whether the star, the drops and the floor pictures are read in time, whether the mouse now feels fair, and whether anyone wants another round. Not covered: touch, a portrait window, text at 200 percent, reduced motion, blocked storage.
+
 # Cold play of "Now YOU Run!" 0.1.0
 
 Evidence class: **automated demo QA** by an agent, 29 December 2026, 22:00 to 22:16 UTC. No person played. This report makes no claim about fun, comprehension or retention.

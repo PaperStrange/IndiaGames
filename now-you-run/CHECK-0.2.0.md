@@ -29,9 +29,17 @@ By the game master, 30 December 2026: a reading of `DESIGN.md`, `src/rules.js`, 
 | 5. Circle row | Title, pause, and the 2 seconds of a usual round, where it takes the place of the text line. | The title has time for it. In the chase the star answers, so nobody needs the circle by heart. |
 | 5. Line "New" | "New: the one in the blue star hunts." | One sentence, one sign. |
 
+Decided by the lead after the art director had looked at the running game:
+
+| Question | Decision | Reason |
+|---|---|---|
+| 1. Colours on the floor | An amber disc with a black edge lies between the star and the animal in it. | Only a hunter stands on full blue, so the picture reads as a button on the floor. |
+| 4. Round | A small crown stands beside the score of the player who is ahead. | A lead of one point is seen at once. |
+| 5. Circle row | Three plates, each with a hunter in the star and its prey with the drops, in amber. | Each plate shows one hunt with the signs of the round. |
+
 ## Left out
 
-The ink for "runs" and its disc; the white aura; every half ring and the halves of the discs; the recoloured slab cores; the small cheese beside the animals, its jump, and the mark `refused` on cheese; the crown beside the score; the frame `circle-now`; the function `padAnswers`, because `turningAnimal` gives the answer.
+The ink for "runs" and its disc; the white aura; every half ring and the halves of the discs; the recoloured slab cores; the small cheese beside the animals, its jump, and the mark `refused` on cheese; the frame `circle-now`; the function `padAnswers`, because `turningAnimal` gives the answer.
 
 ## The order for the 60 minutes
 
@@ -46,5 +54,5 @@ The ink for "runs" and its disc; the white aura; every half ring and the halves 
 - **After round one, without help: "Who was hunting at the end, and how did you see it?"** An answer that names the star supports the design.
 - Does the hunter step on the star with the other's animal? Count it in round one and in round three. When it stays as frequent, "the other colour is bad for me" is not read.
 - Doubt: some arcade games paint the weak one blue. The teeth and the pointing tooth stand against this habit, and the first round shows whether they suffice.
-- Doubt: the animal in the star on the floor may be taken for a player. It is drawn at 0.66 of a player's size, stands still and has no long tooth.
+- Doubt: the animal in the star on the floor may be taken for a player. It is drawn at 0.66 of a player's size on a disc, stands still and has no long tooth. Ask a newcomer: "How many are playing?"
 - The speed of the mouse is a matter of `BALANCE.md`; no sign here repairs it.
