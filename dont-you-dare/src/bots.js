@@ -78,6 +78,9 @@ const baitThenStrike = (view, tuning) => {
   return { slot: best(upright, (slot) => farFrom(baitX, tuning)(slot) + 0.5 * farFrom(view.butler.x, tuning)(slot)), isFull: true };
 };
 
+// butler 在身边时只推到摇晃再走开，不在身边时把离它最远的一件推下去
+const readHim = (view, tuning) => (Math.abs(view.cat.x - view.butler.x) < 150 ? rockAll(view, tuning) : null) ?? strikeFar(view, tuning);
+
 const pushNearest = (view, tuning) => {
   const slot = best(slotsWhere(view, isTouchable), (candidate) => -farFrom(view.cat.x, tuning)(candidate));
   return slot === null ? null : { slot, isFull: true };
@@ -138,10 +141,14 @@ const tidyUp = (view, tuning) => putBackNearest(view, tuning) ?? REST;
 // 站在中间，只扶中间四件
 const holdMiddle = (view, tuning) => putBackNearest(view, tuning, nearMiddle(tuning)) ?? toward(view.butler.x, middleX(tuning));
 
+// 有东西摇晃就去扶，否则跟着 cat 走
+const shadowAndTidy = (view, tuning) => putBackNearest(view, tuning) ?? toward(view.butler.x, view.cat.x);
+
 export const CAT_PLANS = {
   strikeFar: catPlan(strikeFar),
   rockAll: catPlan(rockAll),
   baitThenStrike: catPlan(baitThenStrike),
+  readHim: catPlan(readHim),
   // 只按动作键
   oneKey: () => () => HOLD,
 };
@@ -149,6 +156,7 @@ export const BUTLER_PLANS = {
   followCat: butlerPlan(followCat),
   tidyUp: butlerPlan(tidyUp),
   holdMiddle: butlerPlan(holdMiddle),
+  shadowAndTidy: butlerPlan(shadowAndTidy),
   oneKey: () => () => HOLD,
 };
 // 新手：去推最近的一件；去最近的一件摇晃的 china 那里

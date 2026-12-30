@@ -32,7 +32,7 @@ function openRound({ tuning = TUNING, butlerSlot = 3 } = {}) {
 }
 const idsOf = (events) => events.map(({ id }) => id);
 const MOMENT = 0.05;
-const { push, rockingSeconds, fallingSeconds, putBackSeconds, caughtSeconds, restockSeconds } = TUNING;
+const { push, rockingSeconds, fallingSeconds, putBackSeconds, slideBackRate, caughtSeconds, restockSeconds } = TUNING;
 
 test('every offered mode has a number of people, and the title opens with one of them', () => {
   for (const mode of OFFERED_MODES) assert.ok(MODE_PLAYER_COUNTS[mode] > 0);
@@ -73,12 +73,16 @@ test('a held push moves the china, rocks it, and sends it down', () => {
   assert.equal(broken.round.broken, 1);
 });
 
-test('china that is let go too early slides back, and the slide can be seen', () => {
+test('china that is let go too early slides back slowly, so short presses add up', () => {
   const pushed = run(openRound(), { cat: HOLD }, push.rockSeconds / 2).round;
   const sliding = run(pushed, {}, MOMENT).round.china[FAR_SLOT];
-  assert.equal(sliding.state, 'standing');
-  assert.ok(sliding.slideSeconds > 0 && sliding.slideSeconds < push.rockSeconds / 2);
-  assert.equal(run(pushed, {}, 1).round.china[FAR_SLOT].slideSeconds, 0);
+  assert.equal(sliding.state, 'pushed');
+  assert.ok(sliding.pushSeconds > 0 && sliding.pushSeconds < push.rockSeconds / 2);
+  const back = run(pushed, {}, push.rockSeconds / 2 / slideBackRate + MOMENT).round.china[FAR_SLOT];
+  assert.deepEqual([back.state, back.pushSeconds], ['standing', 0]);
+  let round = openRound();
+  for (let presses = 0; presses < 8; presses += 1) round = run(run(round, { cat: HOLD }, 0.15).round, {}, 0.15).round;
+  assert.equal(round.china[FAR_SLOT].state, 'rocking');
 });
 
 test('rocking china falls by itself, breaks, and a new piece stands there after the wait', () => {
@@ -92,7 +96,9 @@ test('rocking china falls by itself, breaks, and a new piece stands there after 
 test('the butler steadies rocking china that he holds long enough', () => {
   const rocking = run(openRound({ butlerSlot: FAR_SLOT }), { cat: HOLD }, push.rockSeconds + MOMENT).round;
   const letGo = run(rocking, { butler: HOLD }, putBackSeconds - MOMENT).round;
-  assert.equal(run(letGo, {}, MOMENT).round.china[FAR_SLOT].putBackSeconds, 0, 'to let go starts the work again');
+  const waited = run(letGo, {}, MOMENT).round.china[FAR_SLOT];
+  assert.equal(waited.state, 'rocking');
+  assert.ok(waited.putBackSeconds > 0 && waited.putBackSeconds < letGo.china[FAR_SLOT].putBackSeconds, 'to let go takes the work back slowly');
   const { round, events } = run(rocking, { butler: HOLD }, putBackSeconds + MOMENT);
   assert.deepEqual(idsOf(events), ['putBack']);
   assert.equal(round.china[FAR_SLOT].state, 'standing');
@@ -109,7 +115,9 @@ test('the tray catches what lands above it, without a key', () => {
 });
 
 test('in the changed round nothing breaks above a cushion', () => {
-  const { round, events } = run(openRound({ tuning: CUSHIONS }), { cat: HOLD }, push.fallSeconds + fallingSeconds + MOMENT, CUSHIONS);
+  const start = openRound({ tuning: CUSHIONS });
+  start.cat.x = slotX(FAR_SLOT, CUSHIONS);
+  const { round, events } = run(start, { cat: HOLD }, push.fallSeconds + fallingSeconds + MOMENT, CUSHIONS);
   assert.equal(events.at(-1).id, 'cushion');
   assert.equal(round.china[FAR_SLOT].holder, 'cushion');
   assert.deepEqual([round.broken, round.saved], [0, 0]);
@@ -137,7 +145,8 @@ test('every round ends within 60 seconds, and every place has its own china', ()
 test('the third round is the changed one, and every change for the evening reaches its number', () => {
   assert.deepEqual([1, 2, 3, 4].map(roundNameOf), ['plain', 'plain', 'cushions', 'plain']);
   assert.deepEqual(tuneRound('plain'), TUNING);
-  assert.deepEqual(CUSHIONS, { ...TUNING, ...ROUNDS.cushions.changes });
+  const { cushionSlots, goalBroken, cat } = ROUNDS.cushions.changes;
+  assert.deepEqual(CUSHIONS, { ...TUNING, cushionSlots, goalBroken, cat: { ...TUNING.cat, ...cat } });
   assert.equal(Object.keys(SECOND_VERSIONS).length, 3);
   for (const [id, changes] of Object.entries(SECOND_VERSIONS)) {
     const tuned = tuneRound('plain', id);

@@ -23,10 +23,9 @@ export function takeRandom(holder) {
 
 // cat.slot 是猫正在推的位置，butler.slot 是管家正在扶的位置，没有时是 null。china 按位置排列，每一项是
 //   state           CHINA_STATES 之一
-//   pushSeconds     已经推了多久
-//   putBackSeconds  已经扶了多久
+//   pushSeconds     已经推了多久。猫放开之后它慢慢减少，瓷器滑回去，减到 0 时又站着
+//   putBackSeconds  已经扶了多久。管家放开之后它也慢慢减少
 //   secondsLeft     这个状态还剩多久，没有期限的状态是 0
-//   slideSeconds    放开得太早的瓷器正在滑回去，这是它离原来的位置还有多远，用推的时间表示。它只用来画图
 //   holder          接住它的是 'tray' 还是 'cushion'，其余时间是 null
 export function createRoundState(tuning, randomSeed) {
   if (!Number.isInteger(randomSeed)) throw new Error(`randomSeed is ${randomSeed}, expected an integer`);
@@ -41,7 +40,6 @@ export function createRoundState(tuning, randomSeed) {
       pushSeconds: 0,
       putBackSeconds: 0,
       secondsLeft: 0,
-      slideSeconds: 0,
       holder: null,
     })),
     broken: 0,
@@ -75,7 +73,7 @@ const setState = (piece, state, secondsLeft = 0) => Object.assign(piece, { state
 // inputs 是 { cat, butler }，每一项是 { x, act }：x 是 -1、0 或 1，act 表示动作键正按住。按住并且手边有瓷器的人站着不走。
 // 返回 { round, events }，events 的每一项是 { id, slot }：
 //   go       时钟开始走，没有 slot
-//   push     猫开始推一件站着的瓷器；rock 它开始摇晃；fall 它离开架子
+//   push     猫的爪子放到一件瓷器上；rock 它开始摇晃；fall 它离开架子
 //   break    它碎了；catch 管家接住它；cushion 它掉在垫子上；putBack 管家把摇晃的瓷器扶稳
 export function step(previous, inputs, seconds, tuning) {
   if (previous.winner !== null) return { round: previous, events: [] };
@@ -99,34 +97,21 @@ export function step(previous, inputs, seconds, tuning) {
     setState(piece, 'falling', tuning.fallingSeconds);
     piece.pushSeconds = 0;
     report('fall', slot);
-    if (tuning.threadOffset === 0) return;
-    const tied = (slot + tuning.threadOffset) % china.length;
-    if (china[tied].state === 'standing' || china[tied].state === 'pushed') startRocking(china[tied], tied);
   };
 
   const pushedSlot = inputs.cat.act ? findSlot(china, cat.x, tuning.cat.reach, isTouchable, tuning) : null;
-  if (cat.slot !== null && cat.slot !== pushedSlot && china[cat.slot].state === 'pushed') {
-    const left = china[cat.slot];
-    setState(left, 'standing');
-    left.slideSeconds = left.pushSeconds;
-    left.pushSeconds = 0;
-  }
+  if (pushedSlot !== null && pushedSlot !== cat.slot) report('push', pushedSlot);
   cat.slot = pushedSlot;
   if (pushedSlot === null) walk(cat, inputs.cat.x, tuning.cat.speed, seconds, tuning);
   else {
     const piece = china[pushedSlot];
-    if (piece.state === 'standing') {
-      setState(piece, 'pushed');
-      piece.slideSeconds = 0;
-      report('push', pushedSlot);
-    }
+    if (piece.state === 'standing') setState(piece, 'pushed');
     piece.pushSeconds += seconds;
     if (piece.pushSeconds >= tuning.push.fallSeconds) startFalling(piece, pushedSlot);
     else if (piece.state === 'pushed' && piece.pushSeconds >= tuning.push.rockSeconds) startRocking(piece, pushedSlot);
   }
 
   const heldSlot = inputs.butler.act ? findSlot(china, butler.x, tuning.butler.trayReach, ({ state }) => state === 'rocking', tuning) : null;
-  if (butler.slot !== null && butler.slot !== heldSlot) china[butler.slot].putBackSeconds = 0;
   butler.slot = heldSlot;
   if (heldSlot === null) walk(butler, inputs.butler.x, tuning.butler.speed, seconds, tuning);
   else {
@@ -141,7 +126,11 @@ export function step(previous, inputs, seconds, tuning) {
   }
 
   china.forEach((piece, slot) => {
-    piece.slideSeconds = Math.max(0, piece.slideSeconds - seconds * tuning.push.slideBackSpeed);
+    if (slot !== heldSlot) piece.putBackSeconds = Math.max(0, piece.putBackSeconds - seconds * tuning.slideBackRate);
+    if (piece.state === 'pushed' && slot !== pushedSlot) {
+      piece.pushSeconds = Math.max(0, piece.pushSeconds - seconds * tuning.slideBackRate);
+      if (piece.pushSeconds === 0) setState(piece, 'standing');
+    }
     if (piece.secondsLeft === 0) return;
     piece.secondsLeft = Math.max(0, piece.secondsLeft - seconds);
     if (piece.secondsLeft > 0) return;

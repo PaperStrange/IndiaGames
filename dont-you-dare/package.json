@@ -21,7 +21,7 @@
     "check:quick": "npm test && npm run build && node tests/quick.mjs",
     "check:layout": "npm run build && node tests/layout-browser.mjs",
     "check:look": "npm run build && node tests/look-browser.mjs",
-    "balance": "node tests/balance.mjs",
+    "balance": "node model/tables.mjs",
     "read:session": "node tests/read-session-log.mjs",
     "build:engine": "npm ci --prefix engine && npm run build --prefix engine"
   },

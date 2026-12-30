@@ -11,20 +11,20 @@ export const TUNING = {
   shelf: { left: 160, gap: 192, count: 6 },
   // reach 与 trayReach 是手边的范围：瓷器离猫或者管家不超过这么远
   cat: { startX: 160, speed: 360, reach: 60 },
-  butler: { startX: 640, speed: 440, trayReach: 88 },
-  // 推到 rockSeconds 时瓷器开始摇晃，推到 fallSeconds 时它掉下去。放开得太早时，它用推的 slideBackSpeed 倍的速度滑回去
-  push: { rockSeconds: 0.9, fallSeconds: 1.75, slideBackSpeed: 1.5 },
+  butler: { startX: 544, speed: 340, trayReach: 88 },
+  // 推到 rockSeconds 时瓷器开始摇晃，推到 fallSeconds 时它掉下去
+  push: { rockSeconds: 0.7, fallSeconds: 1.75 },
   // 没有人扶的时候，摇晃这么久之后自己掉下去
   rockingSeconds: 2.6,
   fallingSeconds: 0.8,
-  putBackSeconds: 0.8,
+  putBackSeconds: 1.2,
+  // 放开之后，已经推的与已经扶的时间每一秒减少这么多秒，所以短短地按几次也有作用
+  slideBackRate: 0.25,
   // 接住的瓷器在托盘上停留的时间，之后回到架子上
   caughtSeconds: 1,
   restockSeconds: 4,
   // 下面有垫子的位置，从 0 开始数：掉在那里的瓷器不会碎
   cushionSlots: [],
-  // 大于 0 时，一件瓷器开始掉落，相隔这么多位置的那一件就摇晃
-  threadOffset: 0,
   // tapMilliseconds 与 stickDeadZone 由 session log 使用
   // pressRestSeconds：结算画面上，与前一次按下至少相隔这么久的一次按下才开始下一局
   input: { tapMilliseconds: 250, stickDeadZone: 0.25, resultHoldSeconds: 2, pressRestSeconds: 0.5 },
@@ -33,7 +33,7 @@ export const TUNING = {
 // 有名字的局。nameKey 与 lineKey 是 locales.js 里的 key，lineKey 说明这一局有什么不同；changes 是它改变的数值，形状与 TUNING 的一部分相同
 export const ROUNDS = {
   plain: { nameKey: 'roundPlain', lineKey: null, changes: {} },
-  cushions: { nameKey: 'roundCushions', lineKey: 'roundCushionsLine', changes: { cushionSlots: [0, 5], goalBroken: 7 } },
+  cushions: { nameKey: 'roundCushions', lineKey: 'roundCushionsLine', changes: { cushionSlots: [0, 5], goalBroken: 7, cat: { startX: 352 } } },
 };
 // 第一局、第二局、第三局……用哪一个，走完之后从头开始
 export const ROUND_ORDER = ['plain', 'plain', 'cushions'];
@@ -43,12 +43,13 @@ export const SECOND_VERSIONS = {
   // 猫更容易赢
   goal9: { goalBroken: 9 },
   // 管家更容易赢
-  putBack06: { putBackSeconds: 0.6 },
+  goal11: { goalBroken: 11 },
+  // 管家更常接住掉落的瓷器
   falling1: { fallingSeconds: 1 },
 };
 
 const isGroup = (value) => typeof value === 'object' && !Array.isArray(value);
-const applyChanges = (tuning, changes) => ({
+export const applyChanges = (tuning, changes) => ({
   ...tuning,
   ...Object.fromEntries(Object.entries(changes).map(([part, value]) => [part, isGroup(value) ? { ...tuning[part], ...value } : value])),
 });

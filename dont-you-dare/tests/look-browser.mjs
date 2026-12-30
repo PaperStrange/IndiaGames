@@ -10,8 +10,8 @@ import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { LOCALES } from '../src/locales.js';
 import { GAME_LOOK_ID, LOOKS } from '../src/looks/index.js';
-import { ANIMALS } from '../src/rules.js';
-import { ACT_COOLDOWN_SECONDS, MARK_TEXTURES, PLAYER_TEXTURES, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
+import { PLAYER_ROLES } from '../src/modes.js';
+import { FIELD_TEXTURES, MARK_TEXTURES, ROLE_TEXTURES, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
 import { FLOORS, LARGEST_REACH, measureFigure, measureMark, measureText, outlineOverlap } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
 import {
@@ -39,11 +39,10 @@ const startedAt = performance.now();
 const { values: options, positionals } = parseArgs({ options: { short: { type: 'boolean', default: false } }, allowPositionals: true });
 const lookIds = positionals.length > 0 ? positionals : [GAME_LOOK_ID];
 const checkedLocales = options.short ? LOCALES.slice(0, 1) : LOCALES;
-// 画面上全部图标的 texture，两个玩家时玩家的标记也在里面
-// 玩家的标记使用 art.js 的 MARK_ANIMAL，也就是第一种动物
-const signTextures = [...SIGN_TEXTURES, ...(CHECKED_KEYS.length > 1 ? PLAYER_TEXTURES.map((animals) => animals[ANIMALS[0]].usual) : [])];
-// 一名玩家的全部 texture
-const texturesOfPlayer = (index) => Object.values(PLAYER_TEXTURES[index]).flatMap(Object.values);
+// 画面上全部图标的 texture，标题画面与结算画面上每个角色的图形也在里面
+const signTextures = [...SIGN_TEXTURES, 'cat-ahead', 'butler'];
+// 第一局里一名玩家的全部 texture：玩家 1 是猫，玩家 2 是管家
+const texturesOfPlayer = (index) => ROLE_TEXTURES[PLAYER_ROLES[index]];
 
 // 页面里读取像素的函数，canvas 的一个像素是一个 world 像素：
 //   hide(objects), show(objects)   camera 不画这些对象，再画出它们。游戏在每一步里自己改变 visible，它不改变 camera 的这个设置
@@ -81,7 +80,7 @@ const installPixelReader = (page) =>
     window.readAreas = (areas) => {
       const { game } = window;
       const { gl } = game.renderer;
-      const readClock = () => (game.scene.isActive('play') ? window.describeRound().elapsedSeconds : null);
+      const readClock = () => (game.scene.isActive('play') ? window.describeRound().secondsLeft : null);
       const drawnAt = readClock();
       game.step(game.loop.time, 0);
       // 一局按 update 的次数计时的时候，比较的两个画面来自不同的时刻，量出的对比度没有意义
@@ -295,21 +294,18 @@ const readFigure = (page, textureKey) =>
     return { width, height, mask: new Uint8Array(width * height).map((value, index) => (data[index * 4 + 3] > 127 ? 1 : 0)) };
   }, textureKey);
 
-// 玩家 1 的每种动物与玩家 2 的每种动物的外形有多像，共九对，每一项是 { pair, overlap }。同一个玩家的各个状态外形相同
+// 猫的每个 texture 与管家的外形有多像，每一项是 { pair, overlap }
 async function measureOverlaps(page) {
-  const [first, second] = PLAYER_TEXTURES;
+  const { cat, butler } = ROLE_TEXTURES;
   const overlaps = [];
-  for (const one of ANIMALS) {
-    for (const other of ANIMALS) {
-      const overlap = outlineOverlap(await readFigure(page, first[one].usual), await readFigure(page, second[other].usual));
-      overlaps.push({ pair: `${one}/${other}`, overlap });
-    }
+  for (const one of cat) {
+    for (const other of butler) overlaps.push({ pair: `${one}/${other}`, overlap: outlineOverlap(await readFigure(page, one), await readFigure(page, other)) });
   }
   return overlaps;
 }
 
 // 每一个场地上的 texture 画在 look 的每一种颜色上，量出它对这块颜色的对比度。
-// 有人被抓到时地面变白，长板是黑色的，所以一局里碰到的画面之外也要看得出。返回 { texture, ink, contrast }
+// 牙越来越长，底色随着一局改变，所以一局里碰到的画面之外也要看得出。返回 { texture, ink, contrast }
 async function measureOnInks(page, textures) {
   const look = LOOKS.find(({ id }) => id === GAME_LOOK_ID);
   const measured = [];
@@ -395,10 +391,11 @@ async function measureLook(browser, look) {
     const measureRound = async () => {
       overlaps.push(...(await measureOverlaps(page)));
       onInks.push(...(await measureOnInks(page, [...texturesOfPlayer(0), ...texturesOfPlayer(1), ...THING_TEXTURES, ...MARK_TEXTURES])));
-      // 每个玩家都按两次。第二次按下时动作还在冷却，被拒绝的标记显示出来
+      // 猫走到两件瓷器的中间，手边没有瓷器；还没有瓷器摇晃，管家的手边也没有。两个人按下动作键，被拒绝的标记显示出来
       await stepUntilAllCanAct(stepper);
-      for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
-      await step(Math.round((ACT_COOLDOWN_SECONDS / 2) * 60));
+      await page.keyboard.down(CHECKED_KEYS[0].right);
+      await step(16);
+      await page.keyboard.up(CHECKED_KEYS[0].right);
       for (const { act } of CHECKED_KEYS) await page.keyboard.press(act);
       await step();
       await measureFigures(page);
@@ -433,9 +430,9 @@ async function measureLook(browser, look) {
   return { texts, players, marks, things, signs, overlaps, onInks };
 }
 
-// 追与跑反过来的那一下看得见多少（docs/knowledge 的 L9）。两个 bot 玩几局，画面每 SAMPLE_STEPS 步读一次，
+// 一件瓷器碎掉的那一下看得见多少（docs/knowledge 的 L9）。两个 bot 玩几局，画面每 SAMPLE_STEPS 步读一次，
 // 每 SAMPLE_PIXELS 个像素取一个，比较相隔 0.2 秒的两个画面里改变了的像素所占的比例
-const TURN_SEEDS = [1, 2, 3];
+const BREAK_SEEDS = [1, 2, 3];
 const SAMPLE_STEPS = 4;
 const SAMPLES_APART = 3;
 const SAMPLE_PIXELS = 4;
@@ -443,19 +440,19 @@ const SAMPLE_PIXELS = 4;
 const CHANGED_LEVEL = 8;
 const SAMPLES_PER_SECOND = 60 / SAMPLE_STEPS;
 
-// 返回 { turns, usual }：turns 是每一次追的玩家换人时改变的比例，usual 是每一个什么也没有发生的整秒里最大的改变比例
-async function measureTurns(browser, look) {
-  const turns = [];
+// 返回 { breaks, usual }：breaks 是每一次碎掉时改变的比例，usual 是每一个没有瓷器碎掉的整秒里最大的改变比例
+async function measureBreaks(browser, look) {
+  const breaks = [];
   const usual = [];
-  for (const seed of TURN_SEEDS) {
+  const measureRound = async (seed) => {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-    await watch(page, `${look} turns ${seed}`);
+    await watch(page, `${look} breaks ${seed}`);
     const stepper = await openStepped(page, builtFileUrl('dist', { look, lang: 'en', seed }), Infinity);
     await startRound(page, stepper);
     await page.evaluate(
       ([stride, apart, level]) => {
         const frames = [];
-        window.turnSamples = [];
+        window.breakSamples = [];
         window.takeSample = () => {
           const { game } = window;
           const { gl } = game.renderer;
@@ -481,15 +478,8 @@ async function measureTurns(browser, look) {
             share = changed / (frame.length / 3);
           }
           if (!window.game.scene.isActive('play')) return;
-          const play = window.game.scene.getScene('play');
-          const { introSecondsLeft, pauseSecondsLeft, endReason } = play.state;
-          // 追的玩家头上的字说明他在追
-          const hunter = play.signTexts.findIndex((text) => text.getData('sign') === 'hunts');
-          window.turnSamples.push({
-            share,
-            hunter: hunter === -1 ? null : hunter,
-            isStill: introSecondsLeft > 0 || pauseSecondsLeft > 0 || endReason !== null,
-          });
+          const { introSecondsLeft, winner, broken } = window.game.scene.getScene('play').state;
+          window.breakSamples.push({ share, broken, isStill: introSecondsLeft > 0 || winner !== null });
         };
       },
       [SAMPLE_PIXELS, SAMPLES_APART, CHANGED_LEVEL],
@@ -502,42 +492,37 @@ async function measureTurns(browser, look) {
       },
       { stepsPerDecision: SAMPLE_STEPS },
     );
-    const samples = await page.evaluate(() => window.turnSamples);
+    const samples = await page.evaluate(() => window.breakSamples);
     await page.close();
 
-    // 被抓到之后回到自己一侧时追的玩家也换人，那不是踩 pad 反过来的，所以静止的时间之后重新开始
-    let lastHunter = null;
-    const isEvent = samples.map(({ hunter, isStill }, index) => {
-      if (isStill) {
-        lastHunter = null;
-        return true;
-      }
-      const isTurn = hunter !== null && lastHunter !== null && hunter !== lastHunter;
-      if (hunter !== null) lastHunter = hunter;
+    const isEvent = samples.map(({ broken, isStill }, index) => {
+      if (isStill) return true;
+      const isBreak = index > 0 && broken > samples[index - 1].broken;
       const following = samples.slice(index, index + SAMPLES_APART);
-      if (isTurn && following.length === SAMPLES_APART) turns.push(Math.max(...following.map(({ share }) => share)));
-      return index > 0 && hunter !== samples[index - 1].hunter;
+      if (isBreak && following.length === SAMPLES_APART) breaks.push(Math.max(...following.map(({ share }) => share)));
+      return isBreak;
     });
     for (let from = SAMPLES_APART; from + SAMPLES_PER_SECOND <= samples.length; from += SAMPLES_PER_SECOND) {
       // 比较的两个画面之间也没有事件，这一秒才算数
       if (isEvent.slice(from - SAMPLES_APART, from + SAMPLES_PER_SECOND).includes(true)) continue;
       usual.push(Math.max(...samples.slice(from, from + SAMPLES_PER_SECOND).map(({ share }) => share)));
     }
-  }
-  return { turns, usual };
+  };
+  await Promise.all(BREAK_SEEDS.map(measureRound));
+  return { breaks, usual };
 }
 
 const median = (values) => values.toSorted((first, second) => first - second)[Math.floor(values.length / 2)];
 
-function reportTurns(look, { turns, usual }) {
-  assert.ok(turns.length > 0 && usual.length > 0, `look ${look}: rounds of bots have turns (${turns.length}) and usual seconds (${usual.length})`);
-  const [turn, usualSecond] = [median(turns), median(usual)];
-  const ratio = turn / usualSecond;
+function reportBreaks(look, { breaks, usual }) {
+  assert.ok(breaks.length > 0 && usual.length > 0, `look ${look}: rounds of bots have breaks (${breaks.length}) and usual seconds (${usual.length})`);
+  const [broken, usualSecond] = [median(breaks), median(usual)];
+  const ratio = broken / usualSecond;
   const line =
-    `look ${look}: a turned chase changes ${(turn * 100).toFixed(1)}% of the picture within 0.2 s (median of ${turns.length} turns, ` +
-    `smallest ${(Math.min(...turns) * 100).toFixed(1)}%), ${ratio.toFixed(2)} times a usual second (${(usualSecond * 100).toFixed(1)}%, ` +
-    `median of ${usual.length}); floors ${FLOORS.turnShare * 100}% and ${FLOORS.turnRatio} times`;
-  const isWithin = turn >= FLOORS.turnShare && ratio >= FLOORS.turnRatio;
+    `look ${look}: a break changes ${(broken * 100).toFixed(1)}% of the picture within 0.2 s (median of ${breaks.length} breaks, ` +
+    `smallest ${(Math.min(...breaks) * 100).toFixed(1)}%), ${ratio.toFixed(2)} times a usual second (${(usualSecond * 100).toFixed(1)}%, ` +
+    `median of ${usual.length}); floors ${FLOORS.eventShare * 100}% and ${FLOORS.eventRatio} times`;
+  const isWithin = broken >= FLOORS.eventShare && ratio >= FLOORS.eventRatio;
   console.log(`${isWithin ? 'ok  ' : 'FAIL'} ${line}`);
   return isWithin ? [] : [line];
 }
@@ -572,7 +557,6 @@ function report(look, { texts, players, marks, things, signs, overlaps, onInks }
     print(lowest >= FLOORS.figureContrast, `look ${look}: ${name}, lowest contrast to 1 ${place}: ${values} (floor ${FLOORS.figureContrast})`);
   };
   for (const [index, contrasts] of players.entries()) {
-    // 一局里遇到哪些动物与状态由随机决定，每个 texture 在每种颜色上的对比度另外在 onInks 里量
     assert.ok(contrasts.size > 0 && [...contrasts.keys()].every((texture) => texturesOfPlayer(index).includes(texture)), `look ${look}: figures of player ${index + 1} are measured`);
     printFigures(`player ${index + 1} against the ground`, contrasts, 'during a round');
   }
@@ -580,7 +564,10 @@ function report(look, { texts, players, marks, things, signs, overlaps, onInks }
     assert.deepEqual([...contrasts.keys()].sort(), MARK_TEXTURES.toSorted(), `look ${look}: every mark on player ${index + 1} is measured`);
     if (contrasts.size > 0) printFigures(`the marks on player ${index + 1} against what lies under them`, contrasts, 'during a round');
   }
-  assert.deepEqual([...things.keys()].sort(), THING_TEXTURES.toSorted(), `look ${look}: every other figure of the field is measured`);
+  // 一局里摇晃与碎掉的是哪几种瓷器由随机决定，每个 texture 在每种颜色上的对比度另外在 onInks 里量
+  const unmeasured = [...FIELD_TEXTURES, 'mark-broken', 'paw'].filter((texture) => !things.has(texture));
+  assert.deepEqual(unmeasured, [], `look ${look}: every other figure of the field is measured`);
+  assert.ok([...things.keys()].every((texture) => THING_TEXTURES.includes(texture)), `look ${look}: game.mjs names every other figure of the field`);
   printFigures('the other figures against the ground', things, 'during a round');
   assert.deepEqual([...signs.keys()].sort(), signTextures.toSorted(), `look ${look}: every sign is measured`);
   printFigures('the signs against the ground', signs, 'on the four screens');
@@ -612,7 +599,7 @@ try {
   const problems = [];
   for (const look of lookIds) {
     problems.push(...report(look, await measureLook(browser, look)));
-    problems.push(...reportTurns(look, await measureTurns(browser, look)));
+    problems.push(...reportBreaks(look, await measureBreaks(browser, look)));
   }
   assert.equal(problems.length, 0, `${problems.length} measures of the looks lie outside their limits:\n${problems.join('\n')}`);
   const seconds = ((performance.now() - startedAt) / 1000).toFixed(1);

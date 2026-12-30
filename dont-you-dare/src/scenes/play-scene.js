@@ -261,7 +261,7 @@ export class PlayScene extends Phaser.Scene {
   // 站着的在架子的后半边；被推的滑向边缘；摇晃的在边缘左右倾斜；掉落的越来越快；接住的在托盘或者垫子上
   drawChina(piece, slot) {
     const image = this.chinaImages[slot];
-    const { state, pushSeconds, slideSeconds, putBackSeconds, secondsLeft } = piece;
+    const { state, pushSeconds, putBackSeconds, secondsLeft } = piece;
     const { push, fallingSeconds, rockingSeconds } = this.tuning;
     const x = slotX(slot, this.tuning);
     const isArriving = state === 'empty' && secondsLeft < ARRIVING_SECONDS;
@@ -273,7 +273,7 @@ export class PlayScene extends Phaser.Scene {
     this.shadows[slot].setVisible(state === 'falling').setScale(1.4 - secondsLeft / fallingSeconds);
 
     let place = { x, y: BACK_Y, angle: 0, depth: DEPTHS.china };
-    if (state === 'pushed' || slideSeconds > 0) place.y = mix(BACK_Y, EDGE_Y, Math.max(pushSeconds, slideSeconds) / push.rockSeconds);
+    if (state === 'pushed') place.y = mix(BACK_Y, EDGE_Y, pushSeconds / push.rockSeconds);
     if (state === 'rocking') {
       const swing = this.reducedMotion ? 1 : Math.sin((rockingSeconds - secondsLeft) * ROCKING_SWINGS_PER_SECOND * Math.PI * 2);
       const lift = putBackSeconds / this.tuning.putBackSeconds;

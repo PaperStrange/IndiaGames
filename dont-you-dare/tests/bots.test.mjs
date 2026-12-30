@@ -5,6 +5,7 @@ import { createRoundState, step } from '../src/rules.js';
 import { STEPS_PER_SECOND } from '../src/steps.js';
 import { TUNING } from '../src/tuning.js';
 
+// 40 局的误差约是 ±15%，所以界限很宽。准确的数值在 model/TABLES.md
 const ROUNDS_A_CELL = 40;
 
 // 两个 computer 玩一局，返回最后的 round。create(role, seed) 返回这个角色的 computer
@@ -38,8 +39,10 @@ test('the same seed gives the same round', () => {
   assert.deepEqual(play(), play());
 });
 
-test('the best plan of each role has an answer, and one key alone wins nothing for the cat', () => {
-  assert.ok(catShare('strikeFar', 'followCat') <= 40);
-  assert.ok(catShare('strikeFar', 'tidyUp') >= 60);
+test('the best plans of both roles meet near even, and one key alone wins nothing for the cat', () => {
+  const share = catShare('rockAll', 'shadowAndTidy');
+  assert.ok(share >= 30 && share <= 70, `the cat wins ${share}%`);
+  assert.ok(catShare('strikeFar', 'shadowAndTidy') <= 50);
+  assert.ok(catShare('strikeFar', 'tidyUp') >= 50);
   assert.equal(catShare('oneKey', 'tidyUp'), 0);
 });
