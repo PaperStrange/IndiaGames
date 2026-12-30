@@ -170,10 +170,12 @@ const browser = await chromium.launch();
 try {
   const allScreens = listScreens();
   const parts = Array.from({ length: PAGES_PER_LOCALE }, (unused, part) => allScreens.filter((screen, index) => index % PAGES_PER_LOCALE === part));
-  const pages = lookIds.flatMap((look) => LOCALES.flatMap((lang) => parts.map((screens, part) => ({ look, lang, screens, plays: part === 0 }))));
-  const checked = await Promise.all(pages.map(async (entry) => ({ ...entry, ...(await checkLayouts(browser, entry)) })));
+  const checked = [];
+  // 一个 look 的页面同时打开，几个 look 一个接一个，因为每个页面都保存着全部 look 的 texture
   for (const look of lookIds) {
-    const ofLook = checked.filter((entry) => entry.look === look);
+    const pages = LOCALES.flatMap((lang) => parts.map((screens, part) => ({ look, lang, screens, plays: part === 0 })));
+    const ofLook = await Promise.all(pages.map(async (entry) => ({ ...entry, ...(await checkLayouts(browser, entry)) })));
+    checked.push(...ofLook);
     for (const { lang, problems } of ofLook) {
       for (const { words, screen, screenNames } of problems) console.log(`FAIL look ${look}: ${words} (${screen}, ${lang}; ${screenNames.size} screens)`);
     }

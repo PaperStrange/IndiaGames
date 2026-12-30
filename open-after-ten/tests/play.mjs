@@ -48,6 +48,17 @@ export function lessonWords({ textKey, control }, lang, input, playerCount, inde
 
 export const isSceneActive = (page, key) => page.evaluate((sceneKey) => window.game.scene.isActive(sceneKey), key);
 
+// 按下 C，换成下一个 look。Phaser 在 keydown 事件里执行按键的动作，返回这个事件从第一个 listener 到最后一个 listener 的毫秒数
+export async function pressLookKey(page) {
+  await page.evaluate(() => {
+    let startedAt;
+    window.addEventListener('keydown', () => (startedAt = performance.now()), { capture: true, once: true });
+    window.addEventListener('keydown', () => (window.keyMilliseconds = performance.now() - startedAt), { once: true });
+  });
+  await page.keyboard.press('KeyC');
+  return page.evaluate(() => window.keyMilliseconds);
+}
+
 // 标题画面：玩家按下动作键，一局开始
 export async function startRound(page, { waitForScene }, mode = CHECKED_MODE) {
   await page.keyboard.press(PLAYER_KEYS[mode][0].act);

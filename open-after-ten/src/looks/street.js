@@ -102,7 +102,7 @@ export const PATCH = { x: 24, y: -70, reach: 205, othersShare: 0.9, widthShare: 
 const TITLE_REACH = 122;
 const PATCH_STEPS = { wild: ['coralWall1', 'coralWall2'], sealed: ['mintWall1', 'mintWall2'] };
 const PATCH_PHASE_SECONDS = 0.125;
-const FULL_INKS ={ wild: 'coral', sealed: 'mint' };
+const FULL_INKS = { wild: 'coral', sealed: 'mint' };
 // 光熄灭的人后面的柱子的宽度，它的中心在座位的左边，那里是他的身体
 const LOSS_COLUMN = { width: 200, left: 64 };
 
@@ -581,7 +581,7 @@ function createGround(scene, { lookId, parts, patchPhases }, colors) {
     return (phase) => image.setTexture(bake(`footlights-${phase}`, box, (context) => parts.footlights(context, colors, { ...FOOTLIGHT_PLACE, phase })));
   };
 
-  return { layer, addStill, addWindows, addLights, addLossColumns, addDoor,addBeam, addPool, addFootlights };
+  return { layer, addStill, addWindows, addLights, addLossColumns, addDoor, addBeam, addPool, addFootlights };
 }
 
 // 每个画面的背景，说明见 src/look.js 的 grounds。street 是 { lookId, parts, patchPhases }

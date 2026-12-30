@@ -22,17 +22,21 @@ import { PERSON_INKS } from './people.js';
 //            单位是 world 像素，0 是没有影子；rows 为 true 时，衣服背光的一面每隔一行方块使用 personDeep
 //   grounds  { title, play, pause, over }，每一项是 (scene, colors) => { layer, show }，在画面的其他对象之前画出背景。
 //            colors 是 inks 与 steps 合起来的 { 名称: '#rrggbb' }。背景的全部对象都在 layer 里，这是 Phaser 的一个 Layer。
-//            show(state) 画出这一刻的情况。pause 与 over 没有会改变的部分；over 读取 scene.result，那是账本刚写下的一行。
-//            title 的 state 是 { lights, step }，step 是窗户与前沿的灯走过的格数，停着的时候是 null。
-//            play 的 state 在每一帧给出一次：
-//            { servedWays, lostCount, lights, poolX, poolGrowth, beamX, isDoorLit, isMorning, isSearched, secondsLeft, ending, reducedMotion }，
-//            isSearched 从探照灯被叫来的时候开始，到光柱离开为止。
-//            poolGrowth 与每个光的 growth 是光向每一边变大的像素数，光一大一小地呼吸，可以省略，那时是 0。
-//            poolX 是刀照亮的木头的位置，beamX 是探照灯的光柱的位置，没有的时候是 null，isDoorLit 表示店门的窗户亮着，
-//            isMorning 表示店还没有开门，
-//            ending 是 null，一夜结束的时候是 'rentPaid' 或 'shopClosed'。
-//            lights 是每个亮着的人照在墙上的光，每一项是 { x, way, litShare, isFaced, growth }：x 是他的位置，litShare 是亮着的方块的比例，
-//            isFaced 表示光有完整的大小
+//            show(state) 画出这一刻的情况。pause 没有会改变的部分；over 读取 scene.result，那是账本刚写下的一行。
+//            title、play 与 over 的 state 在每一帧给出一次，scene 从自己的时间算出里面会动的数，减少动态效果时它们停着：
+//              title  { seconds, windowInks, lights, footlightPhase }
+//              play   { seconds, windowInks, lights, lossColumns, poolX, poolGrowth, isPoolWeak, beamX, isDoorLit, isMorning,
+//                       doorGrowth, isSearched, searchedFromX, footlightPhase }
+//              over   { windowInks, poolGrowth, footlightPhase }
+//            seconds 是 scene 自己的时间。windowInks 是每扇窗的 ink 的名称，null 与没有写的是熄灭的窗。
+//            footlightPhase 是前沿的灯走过的格数，'all' 是全部亮着，'none' 是全部熄灭。
+//            lights 是照在墙上的光，每一项是 { x, way, litShare, isFaced, outerShare, innerGrowth, isFullInk }：x 是座位的位置，
+//            litShare 是亮着的方块的比例，isFaced 表示光有完整的大小，outerShare 是光从中间打开了多少（1 是全部打开），
+//            innerGrowth 是里面的一级向每一边变大的像素数，isFullInk 表示外面的一级使用完整的 coral 或 mint；后三项可以省略。
+//            lossColumns 是光刚刚熄灭的人的座位的位置。poolX 是刀照亮的木头的位置，没有的时候是 null，poolGrowth 是它里面的
+//            一级变大的像素数，isPoolWeak 表示里面的一级不见了。beamX 是探照灯的光柱的位置，没有的时候是 null。
+//            isDoorLit 表示店门的窗户亮着，isMorning 表示店还没有开门，doorGrowth 是那时门四周的光变大的像素数。
+//            isSearched 从探照灯被叫来的时候开始，到光柱离开为止；那时左边缘在 searchedFromX 或更右边的窗户拉下一半
 export const ROLES = ['ground', 'edge', 'wild', 'sealed', 'body', 'spark', 'control', 'meter'];
 
 // title 大标题；main 正文；quiet 次要的说明；gain 得到的钱与可以点按的文字；loss 失去的钱与失败；
