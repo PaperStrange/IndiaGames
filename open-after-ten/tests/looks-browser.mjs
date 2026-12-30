@@ -506,7 +506,7 @@ try {
   await checkInputs(usePage, loudSlant, { lossInk: 'navy', isRing: false });
   await checkInputs(usePage, negative, { lossInk: 'slate', isRing: true });
   checkFloors();
-  for (const look of LOOKS) for (const lang of look === LOOKS[0] ? LOCALES.slice(0, 1) : LOCALES) await checkTitle(usePage, look, lang);
+  for (const look of LOOKS) for (const lang of LOCALES) await checkTitle(usePage, look, lang);
   assert.deepEqual(problems, [], `${problems.length} rules of the looks do not hold`);
   console.log('\nthe rules of the three looks hold');
 } finally {

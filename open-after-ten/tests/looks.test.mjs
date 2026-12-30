@@ -82,7 +82,7 @@ test('?look= chooses a look, and without it the game uses its own', () => {
 
 test('the key C visits every look once and comes back to the first, and each look has a name in every language', () => {
   const visited = LOOKS.map((unused, count) => Array.from({ length: count }).reduce(nextLook, LOOKS[0]));
-  assert.deepEqual(visited.map(({ id }) => id), ['house-lights', 'loud-slant', 'negative']);
+  assert.deepEqual(visited.map(({ id }) => id), ['loud-slant', 'negative', 'house-lights']);
   assert.equal(nextLook(LOOKS.at(-1)), LOOKS[0]);
   for (const { nameKey } of LOOKS) for (const [locale, { translation }] of Object.entries(resources)) assert.ok(translation[nameKey], `${locale}.${nameKey}`);
 });
