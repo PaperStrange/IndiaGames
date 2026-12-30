@@ -873,7 +873,7 @@ const HAND_SHAPES = {
   // 上面的六行很窄，所以手举在脸的旁边的时候手指大部分看得见
   raised: {
     place: { left: -128, top: -116 },
-    rows: ['..m.m.....', '..m.m.l...', 'b.m.m.l...', 'b.m.m.l...', 'b.m.m.l...', 'bnmnmnl...', 'bbmmmmlnhh', 'bbbmmmllhh', '.bgmmmfll.', '..bmmmll..', '.%%%%%%%..', '.#######..'],
+    rows: ['..m.m.....', '..m.m.l...', 'b.m.m.l...', 'b.m.m.l...', 'b.m.m.l...', 'bnmnmnl...', 'bbmmmmlnhh', 'bbbmmmllhh', '.bbmmmlll.', '..bmmlll..', '.%%%%%%%..', '.#######..'],
   },
 };
 // '#' 是袖口没有花纹的一行，'%' 是有花纹的一行
