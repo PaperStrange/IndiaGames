@@ -35,7 +35,7 @@ export const TUNING = {
 // 有名字的局。nameKey 与 lineKey 是 locales.js 里的 key，lineKey 说明这一局有什么不同；changes 是它改变的数值，形状与 TUNING 的一部分相同
 export const ROUNDS = {
   plain: { nameKey: 'roundPlain', lineKey: null, changes: {} },
-  cushions: { nameKey: 'roundCushions', lineKey: 'roundCushionsLine', changes: { cushionSlots: [5], goalBroken: 10 } },
+  cushions: { nameKey: 'roundCushions', lineKey: 'roundCushionsLine', changes: { cushionSlots: [5], goalBroken: 10, cat: { startX: 352 } } },
 };
 // 第一局、第二局、第三局……用哪一个，走完之后从头开始
 export const ROUND_ORDER = ['plain', 'plain', 'cushions'];

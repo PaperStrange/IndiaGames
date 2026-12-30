@@ -156,7 +156,8 @@ test('every round ends within 60 seconds, and every place has its own china', ()
 test('the third round is the changed one, and every change for the evening reaches its number', () => {
   assert.deepEqual([1, 2, 3, 4].map(roundNameOf), ['plain', 'plain', 'cushions', 'plain']);
   assert.deepEqual(tuneRound('plain'), TUNING);
-  assert.deepEqual(CUSHIONS, { ...TUNING, ...ROUNDS.cushions.changes });
+  const { changes } = ROUNDS.cushions;
+  assert.deepEqual(CUSHIONS, { ...TUNING, ...changes, cat: { ...TUNING.cat, ...changes.cat } });
   assert.equal(Object.keys(SECOND_VERSIONS).length, 3);
   for (const [id, changes] of Object.entries(SECOND_VERSIONS)) {
     const tuned = tuneRound('plain', id);
