@@ -92,7 +92,7 @@ Checks: while a night runs, no text that stands still between y 76 and 224, apar
 
 As in the table of the second look. Face in blocks of 4, the rest in blocks of 8, with the same sign, mark and light, waiting and worried. The person's part stays beside it. The reply after the answer stands at y 248.
 
-Checks: head 184 to 200 high (26% to 28% of the picture), shoulders 64 or more. No shared pixel with the roof box, its lid, the own part, the gift, the door sign, the ring at rest or a neighbour, at each of the three places. Gone in the step after the answer. The layout suite passes with the search line, the speech and both plates together.
+Checks: head 184 to 200 high (26% to 28% of the picture) and at most 1.55 times as high as wide, shoulders 64 or more. No shared pixel with the roof box, its lid, the own part, the gift, the door sign, the ring at rest or a neighbour, at each of the three places. Gone in the step after the answer. The layout suite passes with the search line, the speech and both plates together.
 
 ### C8. The light stands on every page
 
