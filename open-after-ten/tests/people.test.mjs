@@ -39,7 +39,7 @@ const boxOf = (cells) => {
   return { x, y, width: Math.max(...xs) + FACE_BLOCK - x, height: Math.max(...ys) + FACE_BLOCK - y };
 };
 const isOverlapping = (one, other) => one.x < other.x + other.width && other.x < one.x + one.width && one.y < other.y + other.height && other.y < one.y + one.height;
-const isInFace = ({ piece }) => piece !== 'edge' && piece !== 'body';
+const isInFace = ({ piece }) => !['edge', 'body', 'head'].includes(piece);
 
 const everyDrawing = Object.entries(VIEWS).flatMap(([view, { moods }]) =>
   peopleIn(view).flatMap((person) => moods.flatMap((mood) => LIGHTS.map((light) => ({ view, person, mood, light, name: `${view} ${person} ${mood} ${light}` })))),
@@ -192,7 +192,28 @@ test('nobody reaches the part, the wanted fruit, the roof box, its lid or the ne
   }
 });
 
-test('every table of blocks has rows of one length', () => {
+test('a near view is 144 × 264 with a head of 184 to 200 and shoulders of 64 or more', (context) => {
+  assert.deepEqual(peopleIn('near'), ['baker', 'reader']);
+  for (const drawing of everyDrawing.filter(({ view }) => view === 'near')) {
+    const cells = [...cellsFor(drawing).values()].filter(({ piece }) => piece !== 'edge');
+    const { x, y, width, height } = boxOf(cells);
+    assert.deepEqual({ x, y: y + COUNTER_Y, width, height }, { x: -136, y: 212, width: 144, height: 264 }, drawing.name);
+    const head = boxOf(cells.filter((cell) => isInFace(cell) || cell.piece === 'head'));
+    const shoulders = boxOf(cells.filter((cell) => cell.y >= head.y + head.height));
+    if (drawing.mood === 'waiting' && drawing.light === 'none') context.diagnostic(`${drawing.name}: head ${head.height}, shoulders ${shoulders.height} high and ${shoulders.width} wide`);
+    assert.ok(head.y === y && head.height >= 184 && head.height <= 200, `${drawing.name}: head ${head.height}`);
+    assert.ok(shoulders.height >= 64, `${drawing.name}: shoulders ${shoulders.height}`);
+    // 礼物、门上的招牌、搜查的光停下的位置、说的话与别的座位的邻居，每个范围是 [左, 右, 上, 下]
+    const isFree = (seat, [left, right, top, bottom]) => !personRects(drawing.person, drawing.mood, drawing.light, 'near').some((rect) => isOverlapping({ ...rect, x: rect.x + seat, y: rect.y + COUNTER_Y }, { x: left, y: top, width: right - left, height: bottom - top }));
+    for (const seat of SEATS) {
+      const others = { gift: [1048, 1112, 69, 139], doorSign: [1100, 1280, 160, 217], ring: [436, 540, 172, 240], speech: [252, 1098, 143, 193] };
+      for (const [name, box] of Object.entries(others)) assert.ok(isFree(seat, box), `${drawing.name} at ${seat} reaches ${name}`);
+      for (const other of SEATS.filter((place) => place !== seat)) assert.ok(isFree(seat, [other - 140, other + 164, 268, 476]), `${drawing.name} at ${seat} reaches ${other}`);
+    }
+  }
+});
+
+test('a face is a full box, apart from its two rounded corners', () => {
   for (const drawing of everyDrawing) {
     const cells = [...cellsFor(drawing).values()].filter((cell) => isInFace(cell));
     const { width, height } = boxOf(cells);
