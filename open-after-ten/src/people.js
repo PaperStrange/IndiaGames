@@ -130,15 +130,15 @@ const FAR_PEOPLE = {
         'ooooppppddddrrrroooo',
       ],
       eyes: { columns: [4, 12], row: 2, shapes: WIDE_EYES, pupils: { waiting: { column: 2, row: 0 }, worried: { column: 2, row: 1 } } },
-      // 面粉：右边的脸颊上一片，左边落下一点
-      mark: { column: 4, row: 9, rows: ['ccc......cccc.', 'ccc....ccccccc', '.........ccccc', '..........cc..'] },
+      // 面粉在右边的脸颊上，边缘不齐
+      mark: { column: 13, row: 9, rows: ['..ccc', '.cccc', 'ccccc', '..cc.'] },
       mouth: {
         column: 4,
         row: 13,
         shapes: {
           waiting: ['n......n', '.nnnnnn.', '..dddd..'],
           worried: ['...nnnn.', '..nnnnnn', '..nn..nn'],
-          served: ['nn....nn', 'nccccccn', 'nccccccn', '.nnnnnn.'],
+          served: ['n......n', 'nn....nn', '.nnnnnn.', '..dddd..'],
         },
       },
     },
@@ -204,7 +204,7 @@ const FAR_PEOPLE = {
         shapes: {
           waiting: ['........', 'nnnnnnnn', '..dddd..'],
           worried: ['..nnnn..', '.nnnnnn.', '.nn..nn.'],
-          served: ['nn....nn', 'nccccccn', 'nccccccn', '.nnnnnn.'],
+          served: ['.......n', 'nn....nn', '.nnnnnn.', '..dddd..'],
         },
       },
     },
@@ -329,7 +329,8 @@ const FAR_PEOPLE = {
         'oooooobbbmmmlloooooo',
       ],
       eyes: { columns: [3, 12], row: 2, shapes: WIDE_EYES, pupils: { waiting: { column: 3, row: 0 }, worried: { column: 2, row: 1 } } },
-      mark: { column: 3, row: 9, rows: ['..cc..', '.cccc.', 'cccccc', 'cccccc', '.cccc.', '..cc..'] },
+      // 亮片：四个尖角各是一个方块
+      mark: { column: 3, row: 9, rows: ['..c..', '.ccc.', 'ccccc', '.ccc.', '..c..'] },
       mouth: {
         column: 11,
         row: 12,
@@ -463,16 +464,16 @@ const FAR_PEOPLE = {
         'ooopggbbbmmmmmlffooo',
         'ooooopgbbmmmmffooooo',
       ],
-      eyes: { columns: [3, 13], row: 2, shapes: SMALL_EYES, pupils: { waiting: { column: 1, row: 0 }, worried: { column: 1, row: 1 } } },
-      // 奶油沾在上唇
-      mark: { column: 4, row: 9, rows: ['.cccccccccc.', 'cccccccccccc'] },
+      eyes: { columns: [3, 13], row: 1, shapes: SMALL_EYES, pupils: { waiting: { column: 1, row: 0 }, worried: { column: 1, row: 1 } } },
+      // 奶油沾在鼻尖
+      mark: { column: 7, row: 7, rows: ['..cc..', '.cccc.', 'cccccc', 'cccccc'] },
       mouth: {
         column: 6,
         row: 13,
         shapes: {
           waiting: ['........', 'nnnnnnnn', '..dddd..'],
           worried: ['..nnnn..', '.nnnnnn.', '.nn..nn.'],
-          served: ['nn....nn', 'nccccccn', 'nccccccn', '.nnnnnn.'],
+          served: ['n......n', 'nn....nn', '.nnnnnn.', '..dddd..'],
         },
       },
     },
@@ -541,7 +542,7 @@ const FAR_PEOPLE = {
         shapes: {
           waiting: ['......', 'nnnnnn', '.dddd.'],
           worried: ['.nnnn.', 'nnnnnn', 'nn..nn'],
-          served: ['n....n', 'nccccn', '.nnnn.'],
+          served: ['n....n', 'nn..nn', '.nnnn.'],
         },
       },
     },
@@ -684,7 +685,7 @@ const NEAR_PEOPLE = {
         pupil: ['nnn', 'nnn', 'nnn'],
         pupils: { waiting: { column: 2, row: 0 }, worried: { column: 2, row: 2 } },
       },
-      mark: { column: 4, row: 14, rows: ['.............ccccc.', 'cccc........ccccccc', '.ccc.......cccccccc', '............cccccc.', '.............ccc...'] },
+      mark: { column: 15, row: 14, rows: ['....ccc', '..ccccc', 'ccccccc', 'cccccc.', '.ccc...'] },
       mouth: {
         column: 7,
         row: 21,

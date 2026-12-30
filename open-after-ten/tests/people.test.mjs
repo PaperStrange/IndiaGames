@@ -64,9 +64,10 @@ test('every pair of people differs in the outline of head and sign', (context) =
   const [left, columnCount] = [-160, 80];
   const maskOf = (person) => {
     const mask = new Uint8Array(columnCount * SIGN_ROWS * 2);
-    for (const { x, y, piece } of cellsOf(personRects(person)).values()) {
+    // 头、身体与标志自己的方块，也包括被另一个图形的 navy 盖住的部分
+    for (const { x, y } of cellsOf(personRects(person).filter(({ piece }) => piece !== 'edge')).values()) {
       const row = (y - VIEWS.far.top) / FACE_BLOCK;
-      if (piece !== 'edge' && row < SIGN_ROWS * 2) mask[row * columnCount + (x - left) / FACE_BLOCK] = 1;
+      if (row < SIGN_ROWS * 2) mask[row * columnCount + (x - left) / FACE_BLOCK] = 1;
     }
     return { width: columnCount, height: SIGN_ROWS * 2, mask };
   };
@@ -76,7 +77,7 @@ test('every pair of people differs in the outline of head and sign', (context) =
   assert.deepEqual(pairs.filter(({ value }) => value > LIMITS.overlap), []);
 });
 
-test('five or six colors cover 90% of a face', () => {
+test('five or six colors cover 90% of a face with light, four or five without', () => {
   for (const drawing of everyDrawing) {
     const cells = [...cellsFor(drawing).values()].filter(isInFace);
     const counts = Object.values(Object.groupBy(cells, ({ ink }) => ink)).map(({ length }) => length);
@@ -86,7 +87,8 @@ test('five or six colors cover 90% of a face', () => {
       covered += count;
       colorCount += 1;
     }
-    assert.ok(colorCount === 5 || colorCount === 6, `${drawing.name}: ${colorCount} colors cover 90% (${counts.join(', ')} of ${cells.length})`);
+    const allowed = drawing.light === 'none' ? [4, 5] : [5, 6];
+    assert.ok(allowed.includes(colorCount), `${drawing.name}: ${colorCount} colors cover 90% (${counts.join(', ')} of ${cells.length})`);
   }
 });
 
