@@ -2,41 +2,34 @@
 
 hour 0:00 stands in `.scratch/site-hours.md`. An agent, the lead of this build, writes this note. Every hour is an hour of the run.
 
-## Now (hour 2:58)
+## Now (hour 3:35, the build is finished)
 
-1. **Commit to play now:** `f8d7432d` for a trial by the team: three streets, the count, the computer partner, all seven repairs from the cold play. No commit is named for people yet; the project lead waits for that name before anybody plays.
-2. **Last commit that passed the full check:** none. `npm run test:browser` passed once on `3ec3a4ee`.
-3. **Files with the project lead:** none.
-4. **Answers of the day:** the opening task of the project lead with its six decisions; what governs the build stands in "The task" below. At hour 1:23 the project lead wrote: run `npm run check` twice in a row on the commit of the file, because one passed full check did not prove a commit in another build; name this and the sound fault of the starter in the final report.
+1. **Commit to play now, for people:** `d16b58ea`, as the file `files/lift-your-end-1-d16b58ea.html` on branch `checkpoint/genre-demo-file-lift-your-end-2026-12-29`, SHA-256 `aa4c2329bc3257927464330b1784e5df0be41a53a992aaff1a217a61983bb2a2`. It holds three streets, the count of rounds, the computer partner, and every repair from two plays without knowledge and from the look passes.
+2. **Last commit that passed the full check:** `d16b58ea`, twice in a row from hour 3:17 to 3:27, with no agent running. The commits after it change documents alone.
+3. **Files with the project lead:** the one above. It was opened from `file://` with the network off, a round was played with real keys to its end, and key 0 saved the record.
+4. **Answers of the day:** the opening task of the project lead with its six decisions; what governs the build stands in "The task" below. At hour 1:23 the project lead asked for `npm run check` twice in a row on the commit of the file.
 5. **Game:** id `lift-your-end`, folder `lift-your-end/`, local and remote branch `lift-your-end`. No second game.
-6. **What runs** (every row pushes to `lift-your-end`):
-   - a third short look (way arrow, lane signs, tired men, result plates), `art-director`, id `a234ec537e249e9ce`, limit hour 3:10, checkout `.scratch/director`, writes `LOOK-PASS.md`;
-   - the second play without knowledge, a new `playtester`, id `ae7a77c0fb4f97c56`, limit hour 3:20, on `.scratch/cold-play-2/game.html` (session build of `f8d7432d`), writes `.scratch/cold-play-2/COLD-PLAY-2.md`;
-   - the check of the newest texts, `writer-localizer`, id `a958dc957b0e26ccb`, limit hour 3:10, checkout `.scratch/writer`, writes `src/locales.js`;
-   - the removal of two unused textures, `game-artist`, id `a3dbdcb70b1ce92d7`, limit hour 3:10, checkout `.scratch/artist`, writes `src/art.js`;
-   - reported, may be resumed: the engineer of the repairs from the cold play `a59d3d852c45e76d2` (checkout `.scratch/repairs`), the engineer of the browser suites `ad8f48e3154fd0028` (checkout `.scratch/suites`), `audio-designer` `a0780aba972c09537`, `game-designer` `a8ccc88796d12e46e`, `game-master` `a80960d91c1fd8a37`, `producer` `a475d47ea464d07b7`;
-   - a message to the lead at hour 3:24, `trig_014SgyXPHot8gaDvDozND1cu`.
-   - Usage at hour 2:50: 5-hour window 16% (it starts again at hour 4:09), week 73%. One automatic summary came at hour 2:54, at 364,000 tokens.
-7. **What may start meanwhile:** nothing; four agents run.
-8. **When something fails:** when an agent is gone with its machine, a new agent of the same role starts from the head of `lift-your-end` with its row above; a new start makes sense until hour 4:00.
-9. **Next steps:** (a) read the four reports, copy `COLD-PLAY-2.md` into this folder, repair what weighs most; (b) when no agent runs, `npm run check` in `lift-your-end/` twice in a row on one commit; (c) name that commit to the project lead with the question for people; (d) make the one file by "The standby rule" in `docs/ggj-2027/REHEARSAL-2.md` with `npm run build:session`, open it with the network off, push it to `checkpoint/genre-demo-file-lift-your-end-2026-12-29` under `files/` with its SHA-256; (e) close `WAVES.md`, the final report. Findings of the day stand in `FINDINGS.md`, next number F-8.
-10. **Outside git:** `.scratch/site-hours.md` (hour 0:00, written by the lead; a new lead gets it from the project lead); `.scratch/sources/`, made again with `git show` from `origin/ccr-b5f9f96b-8jmijd`, `origin/checkpoint/genre-demos-direction-2026-12-29` and `origin/checkpoint/step-back-2026-12-29`; the checkouts `.scratch/engineer`, `.scratch/audio`, `.scratch/artist`, `.scratch/suites`, `.scratch/director`, `.scratch/repairs`, made again with `git worktree add --detach`; `.scratch/browser-files`, the folder of `TMPDIR`; `.scratch/gm-check/`, the scripts of the check, whose results stand in `CHECK-BRIEF.md`.
+6. **What runs:** nothing. No agent, no message to the lead, no program. Usage at hour 3:10: 5-hour window 17%, week 73%.
+7. **What may start meanwhile:** nothing before people have played.
+8. **When something fails:** a repair starts from the head of `lift-your-end`, the full check runs twice in a row on its commit, and the new file takes the number 2 on the same checkpoint branch.
+9. **Next steps:** two people play the file, with the question below; their words decide what is repaired first. `FINDINGS.md` holds the findings for the starter, next number F-10.
+10. **Outside git:** `.scratch/site-hours.md`; `.scratch/lead/`, the outputs of the two full checks and the script that opened the file; `.scratch/cold-play-2/`, the logs of the second play; `.scratch/browser-files`, the folder of `TMPDIR`; `.scratch/gm-check/`, the scripts of the check of the brief, whose results stand in `CHECK-BRIEF.md`. None of them is needed to go on.
 
 ## The task
 
-- Two players on the same side at one keyboard. Keys alone, with a tap to start, pause and restart. A check of the starter that asks for play by touch is changed to what the demo offers, and this note names the change.
+- Two players on the same side at one keyboard. Keys alone, with a tap to start, pause and restart. A check of the starter that asks for play by touch is changed to what the demo offers.
 - English, Japanese and Simplified Chinese; the ja and zh-Hans texts are agent drafts.
 - Order: row 0 the brief with its model; row 1 the carrying with its worked-out sound (a pane of glass that sings, a little different each time); then the changed round, which comes in round three; then a count of rounds that the pair brought through against the danger; then a partner played by the computer on the title, which passes no gate. A round lasts at most 60 seconds.
 - Look: "Warning sign". The `art-director` may open screenshots of this demo; no other agent opens a picture.
 - Original design.
 - Exit test: `npm run check` passes on the last commit; the model's tables in this folder; one cold play by `playtester` without the design; one HTML file that opens without a network, on branch `checkpoint/genre-demo-file-lift-your-end-2026-12-29` under `files/`, with its SHA-256; the key 0 writes the session log; everything pushed.
 - Usage: at most four agents together; no agent starts from 75% of the 5-hour window; at 85% of the week new work stops.
-- Reports go to the project lead with `send_message` to `@parent`: the three lines of row 0 (sent at hour 0:49), the commit of row 1, decisions, the final report. Hour 6:00 is the end at the latest, and from hour 5:30 what plays is packed.
+- Reports go to the project lead with `send_message` to `@parent`. Hour 6:00 is the end at the latest.
 
 ## Changed checks of the starter
 
-Each one stands in `tests/CHANGED-CHECKS.md`, which the second engineer writes.
+Each one stands in `tests/CHANGED-CHECKS.md`. Play by touch and by gamepad became taps that start, pause and restart.
 
 ## For a person's hands
 
-From the hour at which the commit for people is named (field 1): two people at one keyboard, two rounds, and one question: "When your partner pulls, do you feel pulled, or does the game feel broken?" On "too light", key 8 on the title gives the heavier glass for the next round. For the ear: "Would you leave the sound on?"
+From hour 3:30, on the file in field 1: two people at one keyboard, two rounds, and one question: "When your partner pulls, do you feel pulled, or does the game feel broken?" On "too light", key 8 on the title gives the heavier glass for the next round. For the ear: "Would you leave the sound on?", and whether two lifts together ring as one clean pair and a late one sounds bent. To watch: do they find the turn on the street with trucks, or do they wait for gaps?

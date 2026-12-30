@@ -71,7 +71,7 @@ From hour 5:30 what plays is packed: final report, records, pushes.
 
 Must (round 1, round 3 with its line, the lift's sound, the four smash signs, three languages, keys for two) stays whole. When row 1 is not playable at hour 1:55, or row 5 not at hour 3:05, the lead reports to the project lead at once.
 
-Result (same fields as wave 1):
+Result: `npm run check` passed twice in a row on `d16b58ea`, from hour 3:17 to 3:27, 4 minutes 43 seconds and 4 minutes 23 seconds, with no agent running. After the rows of the table came a look pass by the `art-director` with its repairs, seven repairs from the first cold play, a second cold play and two repairs from it. The file stands at hour 3:30 on `checkpoint/genre-demo-file-lift-your-end-2026-12-29`. Readings: 5-hour window 17% and week 73% at hour 3:10; the whole build moved the week from 69% to 73%. Minutes lost: none to usage or push; one automatic summary of the lead at hour 2:54. No cut was made.
 
 ## Night list
 

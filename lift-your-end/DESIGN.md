@@ -144,6 +144,7 @@ Points that are open:
 
 - Agent checks: the model in `model/`, run on 29 December 2026 before any game code existed. Tables in `model/TABLES.md`. Commands, from the root of the repository: `node lift-your-end/model/physics.mjs 1000`, `node lift-your-end/model/tables.mjs plans 600`, `node lift-your-end/model/tables.mjs solo 600`, `node lift-your-end/model/tables.mjs second 600`, `node lift-your-end/model/first-act.mjs 600`. One round step by step: `node lift-your-end/model/trace.mjs plainStreet under practised 7 20`. A quick look at one number of the second version: `node lift-your-end/model/try.mjs 100 onePaneMore plainStreet`; `none` in its place plays the plain values.
 - Check of the brief by the game master: `CHECK-BRIEF.md`.
+- Automated demo QA: two plays without knowledge of the rules, `COLD-PLAY.md` on `e2b37c4e` and `COLD-PLAY-2.md` on `f8d7432d`. An agent's look at pictures: `LOOK-PASS.md`. The full check passed twice in a row on `d16b58ea` (89 unit tests, 151 browser results in each run).
 - Human sessions (on which build, each person as a label such as "visitor 1"): none yet
 
 ## Gates
