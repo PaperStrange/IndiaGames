@@ -210,7 +210,8 @@ const COUNTER_TOP = 476;
 
 // play scene 上停着的与飞着的每一个图形，返回 { figures, marks }，每一项的形状见 readEach。
 // figures 对着 look 画出的背景量；牌子与上面的图标分开量，牌子对着背景，图标对着牌子。
-// marks 对着它们盖住的图形量：光在果子的上面，被拒绝的标记在刀的上面
+// marks 对着它们盖住的图形量：光在果子的上面，被拒绝的标记在刀的上面。
+// 飞蛾只是装饰，规则里没有它，它也会飞到同样颜色的光上，所以这里不量它
 const readFigures = (page) =>
   page.evaluate((smallestAlpha) => {
     const play = window.game.scene.getScene('play');
@@ -222,12 +223,13 @@ const readFigures = (page) =>
     const isPlate = ({ type, input }) => type === 'Container' && input !== null;
     const plates = top.filter(isPlate);
     const people = top.filter((object) => object.type === 'Container' && !isPlate(object)).flatMap(({ list }) => shownOf(list));
-    const images = [...top, ...people].filter((object) => object.type === 'Image' && !object.texture.key.startsWith('sound-'));
+    const isFigure = ({ type, texture }) => type === 'Image' && !/^(sound|moth)-/.test(texture.key);
+    const images = [...top, ...people].filter(isFigure);
     const isMark = (object) => markEntries.some((entry) => entry.object === object);
     const imageEntries = images.filter((object) => !isMark(object)).map((object) => ({ object, under: [] }));
     const onPlates = plates.flatMap(({ list }) => list);
     const icons = onPlates.filter(({ type }) => type === 'Image');
-    const others = [...play.children.list, ...onPlates].filter(({ type }) => type === 'Text');
+    const others = [...play.children.list, ...onPlates].filter(({ type, texture }) => type === 'Text' || (type === 'Image' && /^moth-/.test(texture.key)));
     const plateEntries = plates.map((object) => ({ object, under: [] }));
     const figures = window.readEach([...imageEntries, ...plateEntries], [...others, ...icons, ...markEntries.map(({ object }) => object)]);
     const readIcons = window.readEach(icons.map((object) => ({ object, under: [] })), [...others, ...images]);
