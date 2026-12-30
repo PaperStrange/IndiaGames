@@ -26,6 +26,13 @@ The designer writes these three beside each pitch before the game master sees it
 
 The 90% and the 15 seconds are the team's hypotheses. With 200 rounds, chance moves a share of 90% by about 4 points; N2 counts as measured. The game master repeats N1 in the table for Q5 with a model of their own.
 
+## Two lines in plain words
+
+The designer writes both beside each pitch. The owner reads them before the pick, and neither decides the gate.
+
+- **The feeling.** "The feeling is ..., it comes at about second ..., and a watcher sees it when ...": one word, the second of the first round, and a sign that a person can see without asking, such as a shout, or two heads close to the screen (card G-53).
+- **The best plan and its answer.** "The best plan is ..., and it is beaten by ...". The best plan is "Act" of the table for Q5. The answer wins at least 10 points more rounds against it than it loses, in 600 rounds, and a player would describe it in other words. When the check finds none, the line ends "and the check found no plan that beats it" (card G-51).
+
 ## Eight questions
 
 One line each, written beside the pitch. Q5 also takes the small table below. Q7 comes from finding 3 of the team's desk study of showings before an audience ([`SHOWING.md`](../../jam-readiness-2026-12-23/SHOWING.md), 23 December 2026) and from cards G-20 to G-24. Q8 is the team's hypothesis: a vote may come hours after the demo. Cards G-16, G-18 and G-20 to G-24 of `docs/knowledge/game-design.md`, all hypotheses, hold the reasons and the sources. For Q5 the rule under the table below decides: it counts rounds won.
