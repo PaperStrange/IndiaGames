@@ -69,6 +69,7 @@ Every person, line, drawing, sound and rule text is the team's own.
 
 - Agent model: `MODEL.md`.
 - Automated demo QA: the suites of `tests/`, and the cold play in `REPORT-COLD-PLAY.md`.
+- An agent's look at frames: `LOOK-PASS.md`.
 - Human evidence: none so far.
 
 ## Credits and tools

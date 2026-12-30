@@ -17,7 +17,9 @@ Kept by `producer`. The lead writes the "Result" line when a wave ends, the time
 |---|---|---|---|---|---|---|
 | 0:15 | Row 1, the wall alone (commit `1f22a0d`) | yes | `DESIGN.md` has no "Gates" table | 13% | 81% | 50% |
 | 0:19 | Row 2, the week model and the unit tests (commit `17d4d32`) | yes | as above | no reading | no reading | no reading |
-| 0:32 | Row 3, the browser suites (commit `924f058`) | in part: every suite passes alone, and the first whole `npm run check` is running | as above; the question to people, "Is it a pleasure to hold the wall up while you chip?", is open | 17% | 82% | 51% |
+| 0:32 | Row 3, the browser suites (commit `924f058`) | yes: the first whole `npm run check` passed | as above; the question to people, "Is it a pleasure to hold the wall up while you chip?", is open | 17% | 82% | 51% |
+| 0:52 | The look pass drawn (commit `106ba4b`) | yes | as above | 20% | 83% | 51% |
+| 1:03 | The repairs of the cold play and of the closing look, two whole checks, the session file (commit `7aec4f6`) | yes | as above | 21% | 83% | 51% |
 
 The lead did rows 1 to 3 without a wave.
 
@@ -58,7 +60,7 @@ Together the two rows are planned at 14 percentage points of the 5-hour window a
 
 Items that wait for the lead after the wave: the repairs, the two whole checks and the session file. No second wave is planned.
 
-Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner):
+Result: `npm run check` passed twice in a row on commit `7aec4f6` with no agent running, in 166 and 169 seconds. The readings were 17% / 82% at hour 0:32 and 20% / 83% at hour 0:52, with the other weekly figure at 51% both times. Row A took 7 minutes and row B 17. After the wave the project's lead allowed one closing look of the same art director at seven frames, which took 75 seconds. Minutes lost to usage, push or the owner: none.
 
 ## Night list
 
