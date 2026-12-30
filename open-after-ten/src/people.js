@@ -1,15 +1,24 @@
-// 街上的八个人，与 Wenna、Osric 靠近时的样子。规则的说明在 LOOK.md 的 C4 与 C7。
-// 这个文件不使用 Phaser 与浏览器：personRects 返回矩形的列表，drawPerson 把它们画在一个 Phaser Graphics 上。
+// 街上的八个人，与 Wenna、Osric 靠近时的样子，以及他们怎样动。规则的说明在 LOOK.md 的 P1 到 P8、C4 与 C7。
+// 这个文件不使用 Phaser 与浏览器：每个 xxxRects 返回矩形的列表，art.js 把它们画成 texture；restPose 与 actPose 返回一个时刻的姿势。
 //
-// 坐标的原点是座位的 x 与柜台的上边缘，y 向上是负数。每个人是一组图形，由后向前画，每个图形的四周有一圈 navy：
-//   behind    在脸的后面：身体、领子、猫、伞
+// 坐标的原点是座位的 x 与柜台的上边缘，y 向上是负数。一个人分成能够各自移动的三块，由后向前是身体、头与一只手：
+//   body      身体、脖子、领子、猫、伞。最下面多出 BODY_SPARE 像素，身体升高的时候它露出来
+//   behind    头在脸后面的部分：头巾的结、听筒
 //   front     头的其余部分：帽子、头发、耳朵
 //   face      脸与下巴，边长 FACE_BLOCK 的方块。睁开的眼睛与 mark 的四周是 navy，两者之间留着皮肤
+//   cuff      手的袖口的两行，边长 FACE_BLOCK 的方块：没有花纹的一行，与有衣服的花纹的一行
+// 前四项由图形组成，每个图形的四周有一圈 navy。
 // 一个图形是 { column, row, rows, block }：rows 的一个字母是一个边长 block 的方块，block 可以省略，那时是 BODY_BLOCK；
 // column 与 row 总是以 BODY_BLOCK 计算。'.' 是空的，字母的 ink 在 LETTERS 里。
 
 export const LIGHTS = ['none', 'coral', 'mint'];
 export const MOODS = ['waiting', 'worried', 'served'];
+// 头的样子：前三个的眼睛看着左边、右边与下面，blink 与 worriedBlink 闭着眼睛
+export const FACES = ['left', 'right', 'down', 'blink', 'worried', 'worriedBlink', 'served'];
+// 静止的人在每种 mood 里的头
+export const FACE_OF_MOOD = { waiting: 'down', worried: 'worried', served: 'served' };
+// rest 放在柜台上，tap 是手指抬起的一刻，raised 举在肩膀旁边
+export const HANDS = ['rest', 'tap', 'raised'];
 // 每个 view 的第 0 列与第 0 行的位置，身体的列数。far 的标志在行 0 到 4 可以伸到更右边。near 没有 served
 export const VIEWS = {
   far: { left: -136, top: -200, columnCount: 18, moods: MOODS },
@@ -17,6 +26,7 @@ export const VIEWS = {
 };
 export const BODY_BLOCK = 8;
 export const FACE_BLOCK = 4;
+export const BODY_SPARE = BODY_BLOCK;
 // 每个图形四周描边的宽度，单位是 world 像素。art.js 的其余图形也使用它，颜色是 role edge
 export const EDGE_WIDTH = 4;
 
@@ -56,9 +66,13 @@ const LETTERS = {
   r: { dark: 'personShade', lit: 1 },
   // 帽檐下的影子、头发与鼻子的影子，只在图形的里面使用
   d: { dark: 'personDeep', lit: 'personDeep' },
+  // 衣服的花纹：x 在背光的 p 与 b 上，v 在受光的 q 与 m 上。它离图形的边缘至少一个方块
+  x: { dark: 'personDeep', lit: 'personDeep' },
+  v: { dark: 'personDeep', lit: 2 },
   n: { dark: 'navy', lit: 'navy' },
   c: { dark: 'cream', lit: 'cream' },
 };
+const PATTERN_LETTERS = 'xv';
 // 脸的外面，那里什么也不画，所以下巴有自己的轮廓
 const OUTSIDE = 'o';
 
@@ -71,40 +85,54 @@ function inkOf(letter, light) {
 // 右边的眼睛是左边的镜像，pupil 在两只眼睛里的位置相同，所以两只眼睛看着同一个方向
 const mirrored = (rows) => rows.map((line) => [...line].reverse().join(''));
 
-// 三种眼睛。waiting：眼皮压着 pupil，下面是眼白；worried：高四格，pupil 的四周都是眼白；served：闭着，两条 navy 的弧线
+// 眼睛的样子。waiting：下面的眼角是圆的；worried：高四格，pupil 的四周都是眼白；其余三种闭着，是皮肤上的 navy 线条：
+// served 是两条弧线，blink 是平的，worriedBlink 靠近鼻子的一端更高
 const WIDE_EYES = {
   waiting: ['ccccc', 'ccccc', '.ccc.'],
   worried: ['.cccc', 'ccccc', 'ccccc', 'ccccc'],
   served: ['.....', '.nnn.', 'nn.nn'],
+  blink: ['.....', '.....', 'nnnnn'],
+  worriedBlink: ['.....', '...nn', 'nnnn.'],
 };
+const WIDE_PUPILS = { left: { column: 0, row: 0 }, right: { column: 3, row: 0 }, down: { column: 2, row: 1 }, worried: { column: 2, row: 1 } };
 const SMALL_EYES = {
   waiting: ['cccc', 'cccc', 'cccc'],
   worried: ['.ccc', 'cccc', 'cccc', 'cccc'],
   served: ['....', '.nn.', 'n..n'],
+  blink: ['....', '....', 'nnnn'],
+  worriedBlink: ['....', '..nn', 'nnn.'],
 };
+const SMALL_PUPILS = { left: { column: 0, row: 0 }, right: { column: 2, row: 0 }, down: { column: 1, row: 1 }, worried: { column: 1, row: 1 } };
+
+// 脖子一直伸到脸的后面，所以头升高 12 的时候，头与身体之间仍然是皮肤。下巴的影子在最下面两行
+const NECK = ['bbmmll', 'bbmmll', 'bgmmfl', 'ggmfff'];
 
 const FAR_PEOPLE = {
-  // Wenna：包住头发的头巾，左边打结，一条宽的尾巴垂下来；圆脸，一缕头发，围裙
+  // Wenna：包住头发的头巾，左边打结，一条宽的尾巴垂下来；圆脸，一缕头发，格子围裙与两条带子
   baker: {
-    behind: [
+    cuff: ['bbbmmmm', 'bxbvmvm'],
+    body: [
       {
         column: 0,
         row: 13,
         rows: [
-          '....pppqqqqrrr....',
-          '..pppbbqqqqmmrrr..',
-          '.ppppbbqqqqmmqrrr.',
-          '.pppdbbqqqqmmqrrrr',
-          'ppppdbbmmmmmlfqrrr',
-          'ppppdbbmmmmmllfqrr',
-          'pppdbbbgmmmfllfqrr',
-          'pppdbbbgmmmfllfqrr',
-          'ppdbbbbggggflllfrr',
-          'ppdbbbbgmmmfllllqr',
-          'bbdbbbbgmmmfllllfl',
-          'bbbdbbbbmmmmllllll',
+          '....ppxqqqqvqr....',
+          '..pppxxqqqqvvqrr..',
+          '.ppppxxqqqqvvqrrr.',
+          '.ppdbxbvmvmvmdqrrr',
+          'pppdxbxmvmvmvdqrrr',
+          'pppdbxbvmvmvmdqrrr',
+          'pppdxbxmvmvmvdqrrr',
+          'pppdbbbmmmmmmdqrrr',
+          'ppdxbxbvmvmvmvdqrr',
+          'ppdbxbxmvmvmvmdqrr',
+          'ppdxbxbvmvmvmvdqrr',
+          'ppdbxbxmvmvmvmdqrr',
         ],
       },
+      { column: 5, row: 10, rows: NECK },
+    ],
+    behind: [
       { column: 0, row: 4, rows: ['.bb', 'bbb', 'bdb', '.bb', 'bbb', 'bgb', 'bgb', 'bbb', 'bb.', 'b..'] },
     ],
     front: [{ column: 3, row: 1, rows: ['..pppqqr..', '.pppqdqqr.', 'pppdqqqdrr'] }],
@@ -130,7 +158,7 @@ const FAR_PEOPLE = {
         'oopppddbbmmmmlddrroo',
         'ooooppppqqqqrrrroooo',
       ],
-      eyes: { columns: [4, 12], row: 2, shapes: WIDE_EYES, pupils: { waiting: { column: 2, row: 0 }, worried: { column: 2, row: 1 } } },
+      eyes: { columns: [4, 12], row: 2, shapes: WIDE_EYES, pupils: WIDE_PUPILS },
       // 面粉在右边的脸颊上，边缘不齐
       mark: { column: 13, row: 9, rows: ['..ccc', '.cccc', 'ccccc', '..cc.'] },
       mouth: {
@@ -144,28 +172,32 @@ const FAR_PEOPLE = {
       },
     },
   },
-  // Osric：高帽子与听筒，窄而长的脸，扣紧的制服
+  // Osric：高帽子与听筒，窄而长的脸，竖条的制服与一排五个扣子
   reader: {
-    behind: [
+    cuff: ['pppqqqq', 'pxpqvvq'],
+    body: [
       {
         column: 0,
         row: 12,
         rows: [
           '.....pppqqrr......',
-          '....pppbmmqrrr....',
-          '...pppppdmqqrrr...',
-          '..ppppppdqqqqrrr..',
-          '.pppdpppdmqqqrdrr.',
-          '.pppdpppdqqqqrdrr.',
-          '.pppdbbbdmqqqrdrr.',
-          '.pppdbgbdqqqqrdrr.',
-          '.pppdbbbdmqqqrdrr.',
-          '.pppdpppdqqqqrdrr.',
-          '.pppdpppdmqqqrdrr.',
-          '.bbbdpppdqqqqrdll.',
-          '.bbbdpppdmqqqrdll.',
+          '....pppddqqrrr....',
+          '..ppxpxphqvqqqrr..',
+          '.pppxpxpdqvqvqrrr.',
+          'ppdpxpxphqvqvqdrrr',
+          'ppdpxpxpdqvqvqdrrr',
+          'ppdpxpxphqvqvqdrrr',
+          'ppdpxpxpdqvqvqdrrr',
+          'ppdpxpxphqvqvqdrrr',
+          'ppdpxpxpdqvqvqdrrr',
+          'ppdpxpxphqvqvqdrrr',
+          'ppdpxpxpdqvqvqdrrr',
+          'ppdpxpxpdqvqvqdrrr',
         ],
       },
+      { column: 5, row: 10, rows: NECK },
+    ],
+    behind: [
       { column: 13, row: 5, rows: ['....h', '..mlh', 'mmllh', 'pmffh', '..mlh', '....h'] },
     ],
     front: [
@@ -197,7 +229,7 @@ const FAR_PEOPLE = {
         'ooooobbbgffflllooooo',
         'oooooobbbmmmlloooooo',
       ],
-      eyes: { columns: [2, 13], row: 6, shapes: SMALL_EYES, pupil: ['n', 'n'], pupils: { waiting: { column: 1, row: 0 }, worried: { column: 1, row: 1 } } },
+      eyes: { columns: [2, 13], row: 6, shapes: SMALL_EYES, pupil: ['n', 'n'], pupils: { ...SMALL_PUPILS, right: { column: 3, row: 0 } } },
       mark: { column: 8, row: 1, rows: ['...cccccccc', 'ccccccccccc', 'ccc........'] },
       mouth: {
         column: 6,
@@ -210,9 +242,10 @@ const FAR_PEOPLE = {
       },
     },
   },
-  // Mirrin：右肩上竖着一只齿轮与一根弹簧，宽下巴，短发，工作服
+  // Mirrin：右肩上竖着一只齿轮与一根弹簧，宽下巴，短发，工作服上两个带盖的口袋，左边的一个里插着锤子
   reseller: {
-    behind: [
+    cuff: ['ppppqqq', 'pxxxvvq'],
+    body: [
       {
         column: 14,
         row: 0,
@@ -222,21 +255,23 @@ const FAR_PEOPLE = {
         column: 0,
         row: 13,
         rows: [
-          '...pppbbmmmqqrbl..',
-          '.ppppppbmmqqqrblr.',
-          'pppppppdmqqqqrblrr',
-          'ppppdppdqqqqqrblrr',
-          'ppppdppdqqqqqrblrr',
-          'ppppdbbdqqmllrblrr',
-          'ppppdbgdqqmflrblrr',
-          'ppppdbbdqqmllrblrr',
-          'pppddppdqqqqqrblrr',
-          'bbbbdppdqqqqqrfrrr',
-          'bbbbbpdqqqqqqlllll',
-          'bbbbdpdqqqqqrlllll',
+          '...ppbpqqqqmrrrr..',
+          '.pppdbpqqqqmdqrrr.',
+          'pppdhhhpqqqqqqdrrr',
+          'pppdphppqqqqqqdrrr',
+          'pppdbhbbqqbbbbdrrr',
+          'pppdxxxxpqvvvvdrrr',
+          'pppdxxxxpqvvvvdrrr',
+          'pppdxxxxpqvvvvdrrr',
+          'pppdxxxxpqvvvvdrrr',
+          'pppdxxxxpqvvvvdrrr',
+          'pppdxxxxpqvvvvdrrr',
+          'pppdpxxppqqvvqdrrr',
         ],
       },
+      { column: 5, row: 10, rows: NECK },
     ],
+    behind: [],
     front: [{ column: 2, row: 3, rows: ['.pppqqqrrr.', 'p.........r', 'p.........r', 'p.........r', 'p.........r', 'p..........'] }],
     face: {
       column: 3,
@@ -263,8 +298,8 @@ const FAR_PEOPLE = {
       eyes: {
         columns: [2, 13],
         row: 2,
-        shapes: { waiting: ['ccccc', 'ccccc'], worried: WIDE_EYES.worried, served: ['.....', 'nnnnn', 'n...n'] },
-        pupils: { waiting: { column: 2, row: 0 }, worried: { column: 2, row: 1 } },
+        shapes: { ...WIDE_EYES, served: ['.....', 'nnnnn', 'n...n'] },
+        pupils: WIDE_PUPILS,
       },
       mark: { column: 1, row: 9, rows: ['cccccc', 'cnnnnc', 'cccccc', 'cnnccc', 'cccccc'] },
       mouth: {
@@ -278,35 +313,36 @@ const FAR_PEOPLE = {
       },
     },
   },
-  // Lorcan：舞台的领子一边高一边低，领结，尖下巴，梳平的头发，长礼服
+  // Lorcan：舞台的领子一边高一边低，领结，尖下巴，梳平的头发，礼服的宽翻领在胸前合成一个尖角，下面是菱形
   poster: {
-    behind: [
+    cuff: ['pppqqqq', 'ppxvqvq'],
+    body: [
       {
         column: 0,
         row: 13,
         rows: [
-          '...ppbbbmmmllrr...',
-          '..pppbbgmmfllrrr..',
-          '.ppppdbbmmllfrrrr.',
-          '.ppppdbbgfllfrrrr.',
-          'pppdppdbmmlfqrrdrr',
-          'pppdppdbgflfqrrdrr',
-          'pppdpppdmlfqqrrdrr',
-          'pppdpppdmlfqqrrdrr',
-          '.ppdpppdmlfqqrrdr.',
-          '.bbdppppdfqqqrrdl.',
-          '.bbbdpppdqqqqrrlll',
-          '..bbbbpddqqqqllll.',
+          '...pxxxqqqqvvvq...',
+          '..ppxxxqqqqvvvqr..',
+          '.ppppxxxqqvvvqrrr.',
+          '.pppdpxxxvvvqdrrr.',
+          'pppdpppxxvvqqqdrrr',
+          'pppdppppxvqqqqdrrr',
+          'pppdpxxpdqvvqqdrrr',
+          'pppdxxxxdvvvvqdrrr',
+          'pppdpxxpdqvvqqdrrr',
+          'pppdppppdqqqqqdrrr',
+          'pppdpxxpdqvvqqdrrr',
+          'pppdxxxxdvvvvqdrrr',
         ],
       },
+      { column: 5, row: 10, rows: NECK },
       { column: 13, row: 0, rows: ['....h', '...lh', '..llh', '..flh', '.mdlh', '.mdlh', 'mmdlh', 'mmdlh', 'mfdlh', 'mfdl.', 'mfdl.', 'mfl..'] },
       { column: 0, row: 8, rows: ['b..', 'bb.', 'bdb', '.bd'] },
       { column: 2, row: 12, rows: ['bbbgbbmmmmflll'] },
-    ],
-    front: [
-      { column: 3, row: 2, rows: ['.ppqqqrrr.', 'pppqdqqrrr'] },
       { column: 6, row: 14, rows: ['b..l', 'bnnl', 'b..l'] },
     ],
+    behind: [],
+    front: [{ column: 3, row: 2, rows: ['.ppqqqrrr.', 'pppqdqqrrr'] }],
     face: {
       column: 3,
       rows: [
@@ -329,7 +365,7 @@ const FAR_PEOPLE = {
         'ooooopbbbffflffooooo',
         'oooooobbbmmmlloooooo',
       ],
-      eyes: { columns: [3, 12], row: 2, shapes: WIDE_EYES, pupils: { waiting: { column: 3, row: 0 }, worried: { column: 2, row: 1 } } },
+      eyes: { columns: [3, 12], row: 2, shapes: WIDE_EYES, pupils: WIDE_PUPILS },
       // 亮片：四个尖角各是一个方块
       mark: { column: 3, row: 9, rows: ['..c..', '.ccc.', 'ccccc', '.ccc.', '..c..'] },
       mouth: {
@@ -343,29 +379,32 @@ const FAR_PEOPLE = {
       },
     },
   },
-  // 雨帽的长帽檐伸向右边，圆眼睛，肩膀缩在雨披里
+  // 雨帽的长帽檐伸向右边，圆眼睛，肩膀缩在雨披里，雨披上是斜着的雨
   'stranger-0': {
-    behind: [
+    cuff: ['bbbbmmm', 'bxbbvmm'],
+    body: [
       {
         column: 0,
         row: 12,
         rows: [
-          '..bbbbgmmmmfll....',
-          '.bbbgbbgmmmflll...',
-          '.bbbgbbgmmmflllf..',
-          'bbbbgbbbgmmfllllf.',
-          'bbbgbbbbgmmfllllfh',
-          'bbbgbbbbgmmmfllllh',
-          'bbbgbbbbgmmmflllfh',
-          'bbgbbbbbgmmmfllllf',
-          'bbgbbbbbbgmmmfllll',
-          'pbgggbggggfmfffflf',
-          '..ppppppdqqqqrrr..',
-          '..bbppppdqqqqrll..',
-          '..bbppppdqqqqrll..',
+          '..bbbbbbmmmmll....',
+          '.bxbbxbbvmmvmmm...',
+          '.bbbxbbxmmvmmvdl..',
+          'bbbxbbxbmvmmvmdll.',
+          'bbxbbxbbvmmvmmdllh',
+          'bxbbxbbxmmvmmvdllh',
+          'bbbxbbxbmvmmvmdllh',
+          'bbxbbxbbvmmvmmdllh',
+          'bxbbxbbxmmvmmvdllh',
+          'bbbxbbxbmvmmvmdllh',
+          'bbxbbxbbvmmvmmdllh',
+          'bxbbxbbxmmvmmvdllh',
+          'bbbxbbxbmvmmvmdllh',
         ],
       },
+      { column: 5, row: 10, rows: NECK },
     ],
+    behind: [],
     front: [
       { column: 1, row: 4, rows: ['bb', 'bb', 'bg', 'bg', 'bg', 'bb', '.b', '.b'] },
       { column: 13, row: 4, rows: ['flllfllllhhh', 'fl..', 'fl..', 'fl..', 'fl..', 'l...', 'l...', 'l...'] },
@@ -397,7 +436,7 @@ const FAR_PEOPLE = {
         columns: [4, 12],
         row: 3,
         shapes: { ...SMALL_EYES, waiting: ['.cc.', 'cccc', 'cccc', '.cc.'] },
-        pupils: { waiting: { column: 2, row: 1 }, worried: { column: 1, row: 1 } },
+        pupils: { ...SMALL_PUPILS, left: { column: 0, row: 1 }, right: { column: 2, row: 1 }, down: { column: 1, row: 2 } },
       },
       // 湿的叶子，中间一条叶脉，下面是叶柄
       mark: { column: 13, row: 10, rows: ['...ccc', '.cccnc', 'cccncc', 'ccnccc', 'cnccc.', 'n.....'] },
@@ -412,37 +451,37 @@ const FAR_PEOPLE = {
       },
     },
   },
-  // 左肩上坐着一只猫，头让到右边，宽松的毛衣
+  // 左肩上坐着一只猫，头让到右边，宽松的毛衣织成一道道折线
   'stranger-1': {
-    behind: [
+    cuff: ['pppqqqq', 'pxxqvqq'],
+    body: [
       {
         column: 0,
         row: 13,
         rows: [
-          '....pppppppqqrrr..',
-          '..ppppppppbbmlqrr.',
-          '.pppppppppbbmlqrrr',
-          'pppppppppppdqqqrrr',
-          'pppppppppppdqqqrrr',
-          'pppppdpppppdqqqrdr',
-          'pppppdpppppmqqqrdr',
-          'pppppdpppppdqqqrdr',
-          'pppppdpppppdqqqrdr',
-          'pppppdpppppmqqqrdr',
-          'bbbbbdpppppdqqqldl',
-          'bbbbbbppppddqqqlll',
+          '....ppppppppqqqr..',
+          '..pxpxpxpxpvvqvdr.',
+          '.pxpppxpppxqqvvdrr',
+          'ppppxpppxppqvvqdrr',
+          'pxpxpxpxpxpvvqvdrr',
+          'ppxpppxpppxqqvvdrr',
+          'ppppxpppxppqvvqdrr',
+          'pxpxpxpxpxpvvqvdrr',
+          'ppxpppxpppxqqvvdrr',
+          'ppppxpppxppqvvqdrr',
+          'pxpxpxpxpxpvvqvdrr',
+          'ppxpppxpppxqqvvdrr',
         ],
       },
-      { column: 10, row: 12, rows: ['bbmmll'] },
-    ],
-    front: [
+      { column: 10, row: 10, rows: NECK },
       {
         column: 0,
         row: 4,
         rows: ['b...m..', 'bb.bm..', 'bbbbm..', 'bnbnm..', 'bbcbm..', '.bbbm..', '.bgbmm.', '.bgbbm.', '.bgbbmm', 'bbbgbbm', '.b.....', '.b.....', '.b.....', '.bb....', '..b....', '.bb....'],
       },
-      { column: 9, row: 3, rows: ['ppqqqrrr'] },
     ],
+    behind: [],
+    front: [{ column: 9, row: 3, rows: ['ppqqqrrr'] }],
     face: {
       column: 8,
       rows: [
@@ -465,7 +504,7 @@ const FAR_PEOPLE = {
         'oooppgbbbmmmmmlffooo',
         'oooooppbbmmmmffooooo',
       ],
-      eyes: { columns: [3, 13], row: 1, shapes: SMALL_EYES, pupils: { waiting: { column: 1, row: 0 }, worried: { column: 1, row: 1 } } },
+      eyes: { columns: [3, 13], row: 1, shapes: SMALL_EYES, pupils: SMALL_PUPILS },
       // 奶油沾在鼻尖
       mark: { column: 7, row: 7, rows: ['..cc..', '.cccc.', 'cccccc', 'cccccc'] },
       mouth: {
@@ -479,29 +518,33 @@ const FAR_PEOPLE = {
       },
     },
   },
-  // 风把一缕长发吹向右边，细脖子，窄肩膀，大外套
+  // 风把一缕长发吹向右边，细脖子，窄肩膀，大外套上三个大扣子，中间系着腰带
   'stranger-2': {
-    behind: [
+    cuff: ['pppqqqq', 'pxxvvvq'],
+    body: [
       {
         column: 0,
-        row: 12,
+        row: 10,
         rows: [
+          '......bbml........',
+          '......bbml........',
           '......gbmf........',
-          '......gbmf........',
+          '......ggmf........',
           '....pppgmfqrr.....',
-          '...ppppbdmqqrrr...',
-          '..pppppbdmqqqrrr..',
-          '..ppdpppdqqqqrdrr.',
-          '..ppdpppdmqqqrdrr.',
-          '..ppdpppdqqqqrdrr.',
-          '..ppdpppdmqqqrdrr.',
-          '..ppdbbpdqqqqrdrr.',
-          '..ppdgbpdmqqqrdrr.',
-          '..bbdpppdqqqqrdll.',
-          '..bbdpppdqqqqrdll.',
+          '...ppppxvqqqrr....',
+          '..pppppxvqqqqrrr..',
+          '..ppdpppdqqqqqdrr.',
+          '..ppdppxvqqqqqdrr.',
+          '..ppdppxvqqqqqdrr.',
+          '..ppxxxxvvvvvvdrr.',
+          '..ppxxxddvvvvvdrr.',
+          '..ppxxxxvvvvvvdrr.',
+          '..ppdppxvqqqqqdrr.',
+          '..ppdppxvqqqqqdrr.',
         ],
       },
     ],
+    behind: [],
     front: [
       { column: 2, row: 6, rows: ['b', 'p'] },
       { column: 13, row: 6, rows: ['h', 'f'] },
@@ -533,7 +576,7 @@ const FAR_PEOPLE = {
         columns: [2, 14],
         row: 1,
         shapes: { ...SMALL_EYES, waiting: ['cccc', 'cccc', '.cc.'] },
-        pupils: { waiting: { column: 1, row: 0 }, worried: { column: 1, row: 1 } },
+        pupils: SMALL_PUPILS,
       },
       // 衣夹从右边夹住鼻子：中间是弹簧，两条腿张开，下面的一条更长
       mark: { column: 8, row: 8, rows: ['.....cccc', 'cccccccc.', 'ccnncc...', 'cccccccc.', '.....cccc', '.......cc'] },
@@ -548,31 +591,36 @@ const FAR_PEOPLE = {
       },
     },
   },
-  // 收起的伞斜背在后面，卷起的布在左肩，弯的柄在右上；短鼻子，很大的下巴，宽肩膀
+  // 收起的伞斜背在后面，卷起的布在左肩，弯的柄在右上；短鼻子，很大的下巴，宽肩膀，横条的衣服，围巾的一头垂在胸前
   'stranger-3': {
-    behind: [
+    cuff: ['pppqqqq', 'pxxvvvq'],
+    body: [
       { column: 14, row: 0, rows: ['....hhh', '....h.h', '..llh..', 'mlll...', 'ml..'] },
       { column: 0, row: 7, rows: ['...b', '..bb', '.bdb', 'bbdb', 'bdbb', 'bdbb', 'bbb.'] },
       {
         column: 0,
         row: 12,
         rows: [
-          '.....bbbmmlll.....',
-          '...pppbbmmllrrr...',
-          '.pppppppdqqqrrrrr.',
-          'ppppppppdqqqqrrrrr',
-          'ppppppppdqqqqrrrrr',
-          'pppdppppdqqqqrrdrr',
-          'pppdbbppdqqmlrrdrr',
-          'pppdgbppdqqflrrdrr',
-          'pppdppppdqqqqrrdrr',
-          'pppdppppdqqqqrrdrr',
-          'pppdppppdqqqqrrdrr',
-          'bbbdppppdqqqqrrlll',
-          'bbbbdpppdqqqqrllll',
+          '.....pppqqqrr.....',
+          '...pppppqqqqqrr...',
+          '.ppppppppqqqqqqqr.',
+          'pxxxxxxxxvvvvvvvqr',
+          'pppppppppqqqqqqdrr',
+          'pppdpppppqqqqqqdrr',
+          'pxxdxxxxxvvvvvvvqr',
+          'pppdpppppqqqqqqdrr',
+          'pppdpppppqqqqqqdrr',
+          'pxxdxxxxxvvvvvvvqr',
+          'pppdpppppqqqqqqdrr',
+          'pppdpppppqqqqqqdrr',
+          'pxxdxxxxxvvvvvvvqr',
         ],
       },
+      { column: 6, row: 10, rows: NECK.slice(0, 3) },
+      { column: 9, row: 14, rows: ['ml', 'mf', 'ml', 'mf', 'ml', 'mf', 'm.'] },
+      { column: 5, row: 13, rows: ['bbgbmmfmll'] },
     ],
+    behind: [],
     front: [
       { column: 4, row: 3, rows: ['ppqqqqrrrr'] },
       { column: 3, row: 7, rows: ['b', 'g'] },
@@ -600,7 +648,7 @@ const FAR_PEOPLE = {
         'ooppgbgggfffffffffoo',
         'oooopbbbbmmmmllfoooo',
       ],
-      eyes: { columns: [2, 14], row: 2, shapes: SMALL_EYES, pupils: { waiting: { column: 1, row: 0 }, worried: { column: 1, row: 1 } } },
+      eyes: { columns: [2, 14], row: 2, shapes: SMALL_EYES, pupils: SMALL_PUPILS },
       // 两条交叉的胶布
       mark: { column: 14, row: 9, rows: ['cc.cc', 'ccccc', '.ccc.', 'ccccc', 'cc.cc'] },
       mouth: {
@@ -620,23 +668,26 @@ const FAR_PEOPLE = {
 const NEAR_PEOPLE = {
   // 头巾包到下巴的下面，圆脸颊，睫毛，左边落下一缕头发
   baker: {
-    behind: [
+    body: [
       {
         column: 0,
         row: 23,
         rows: [
-          '....pppppqqqrrr...',
-          '..ppppbbqqqmmrrrr.',
-          '.pppppbbqqqmmqrrrr',
-          'ppppddbbqqqmmqqrrr',
-          'ppppdbbbbmmmmlfqrr',
-          'pppddbbbbmmmmllfrr',
-          'pppdbbbbgmmmfllfrr',
-          'ppddbbbbgmmmfllfqr',
-          'ppdbbbbbgmmmmflllr',
-          'ppdbbbbgggggfffllr',
+          '....ppxppqqqvqr...',
+          '..pppxxppqqqvvqrr.',
+          '.pppdbxbxmvmvmdqrr',
+          'ppppdxbxbvmvmvdqrr',
+          'ppppdbxbxmvmvmdqrr',
+          'ppppdxbxbvmvmvdqrr',
+          'ppppdbbbbmmmmmdqrr',
+          'pppdxbxbxmvmvmvdqr',
+          'pppdbxbxbvmvmvmdqr',
+          'pppdxbxbxmvmvmvdqr',
         ],
       },
+      { column: 6, row: 20, rows: ['bbmmll', 'bbmmll', 'bbmmll'] },
+    ],
+    behind: [
       { column: 0, row: 7, rows: ['..b', '.bb', 'bbb', 'bdb', '.bb', 'bbb', 'bgb', 'bgb', 'bbb', 'bgb', 'bgb', 'bbb', 'bbb', 'bb.', 'b..'] },
     ],
     front: [
@@ -706,9 +757,11 @@ const NEAR_PEOPLE = {
         shapes: {
           waiting: ['cccccc', 'cccccc', 'cccccc', 'cccccc', '.cccc.'],
           worried: ['...ccc', '.ccccc', 'cccccc', 'cccccc', 'cccccc', '.cccc.'],
+          blink: ['......', '......', '......', 'nnnnnn', '.nnnn.'],
+          worriedBlink: ['......', '....nn', '..nnnn', 'nnnn..', 'nn....'],
         },
         pupil: ['nnn', 'nnn', 'nnn'],
-        pupils: { waiting: { column: 2, row: 0 }, worried: { column: 2, row: 2 } },
+        pupils: { left: { column: 0, row: 0 }, right: { column: 3, row: 0 }, down: { column: 2, row: 1 }, worried: { column: 2, row: 2 } },
       },
       mark: { column: 15, row: 14, rows: ['....ccc', '..ccccc', 'ccccccc', 'cccccc.', '.ccc...'] },
       mouth: {
@@ -722,25 +775,26 @@ const NEAR_PEOPLE = {
     },
   },
   reader: {
-    behind: [
+    body: [
       {
         column: 0,
         row: 23,
         rows: [
-          '...pppbbmmlrrr....',
-          '..ppppbbmmlqrrr...',
-          '.ppppppddqqqrrrr..',
-          'ppppppppdmqqqrrrr.',
-          'pppdppppdqqqqrrdrr',
-          'pppdppppdmqqqrrdrr',
-          'pppdbbbbdqqqqrrdrr',
-          'pppdbgggdmqqqrrdrr',
-          'pppdbbbbdqqqqrrdrr',
-          'pppdppppdmqqqrrdrr',
+          '...ppppddqqqqqr...',
+          '..pxppxphqvqqvqr..',
+          '.ppxppxpdqvqqvqrr.',
+          'pppxppxphqvqqvqrrr',
+          'pppxdpxpdqvqvdvqrr',
+          'pppxdpxphqvqvdvqrr',
+          'pppxdpxpdqvqvdvqrr',
+          'pppxdpxphqvqvdvqrr',
+          'pppxdpxpdqvqvdvqrr',
+          'pppxdpxphqvqvdvqrr',
         ],
       },
-      { column: 14, row: 9, rows: ['...h', '..lh', '.mlh', 'mmlh', 'mflh', 'gmfh', '.mlh', '..lh', '...h'] },
+      { column: 5, row: 19, rows: ['bbmmll', 'bbmmll', 'bbmmll', 'pggfff'] },
     ],
+    behind: [{ column: 14, row: 9, rows: ['...h', '..lh', '.mlh', 'mmlh', 'mflh', 'gmfh', '.mlh', '..lh', '...h'] }],
     front: [
       { column: 1, row: 12, rows: ['b', 'p', 'p', 'b'] },
       { column: 5, row: 21, rows: ['bbmmll', 'pggfff'] },
@@ -787,9 +841,11 @@ const NEAR_PEOPLE = {
         shapes: {
           waiting: ['ccccccc', 'ccccccc', 'ccccccc', '.ccccc.'],
           worried: ['....ccc', '..ccccc', 'ccccccc', 'ccccccc', 'ccccccc', '.ccccc.'],
+          blink: ['.......', '.......', 'nnnnnnn', '.nnnnn.'],
+          worriedBlink: ['.....nn', '...nnnn', 'nnnnn..', 'nnn....'],
         },
         pupil: ['nn', 'nn', 'nn'],
-        pupils: { waiting: { column: 3, row: 0 }, worried: { column: 3, row: 2 } },
+        pupils: { left: { column: 0, row: 0 }, right: { column: 5, row: 0 }, down: { column: 3, row: 1 }, worried: { column: 3, row: 2 } },
       },
       mark: { column: 10, row: 2, rows: ['.....cccccccc', '.cccccccccccc', 'cccccccc.....'] },
       mouth: {
@@ -809,41 +865,63 @@ const PEOPLE_IN = { far: FAR_PEOPLE, near: NEAR_PEOPLE };
 export const PEOPLE = Object.keys(FAR_PEOPLE);
 export const peopleIn = (view) => Object.keys(PEOPLE_IN[view]);
 
-// 一个图形里同一行、同一种 ink 的方块合成一个矩形。inkAt(letter) 返回 null 时那里是空的
+// 手的皮肤，袖口的两行由 withCuff 放进 '#' 的位置。四根手指之间是描边的 navy，拇指在靠近身体的一边。
+// place 是第一个方块的位置；rest 的手指搭在柜台的上边缘
+const HAND_SHAPES = {
+  rest: { place: { left: -128, top: -24 }, rows: ['..#######...', '..%%%%%%%...', '.bbbmmmllhh.', 'bbbbmmmlllhh', 'bnbbnmmnllnh', '..bb.mm.ll..'] },
+  tap: { place: { left: -128, top: -24 }, rows: ['..#######...', '..%%%%%%%...', '.bbbmmmllhh.', 'bbbbmmmlllhh', '..bb.mm.ll..'] },
+  // 上面的六行很窄，所以手举在脸的旁边的时候手指大部分看得见
+  raised: {
+    place: { left: -128, top: -116 },
+    rows: ['..m.m.....', '..m.m.l...', 'b.m.m.l...', 'b.m.m.l...', 'b.m.m.l...', 'bnmnmnl...', 'bbmmmmlnhh', 'bbbmmmllhh', '.bgmmmfll.', '..bmmmll..', '.%%%%%%%..', '.#######..'],
+  },
+};
+// '#' 是袖口没有花纹的一行，'%' 是有花纹的一行
+const withCuff = (rows, [plain, patterned]) => rows.map((line) => line.replace('#######', plain).replace('%%%%%%%', patterned));
+
+// 一个图形里同一行、同一种 ink 与 piece 的方块合成一个矩形。inkAt(letter) 返回 null 时那里是空的
 function rowRects({ left, top, block, rows, piece, inkAt }) {
   return rows.flatMap((line, row) => {
     const rects = [];
     [...line].forEach((letter, column) => {
       const ink = letter === '.' ? null : inkAt(letter);
-      const last = rects.at(-1);
+      if (ink === null) return;
       const x = left + column * block;
-      if (ink !== null && last !== undefined && last.ink === ink && last.x + last.width === x) last.width += block;
-      else if (ink !== null) rects.push({ x, y: top + row * block, width: block, height: block, ink, piece });
+      const pieceHere = PATTERN_LETTERS.includes(letter) ? 'pattern' : piece;
+      const last = rects.at(-1);
+      if (last !== undefined && last.ink === ink && last.piece === pieceHere && last.x + last.width === x) last.width += block;
+      else rects.push({ x, y: top + row * block, width: block, height: block, ink, piece: pieceHere });
     });
     return rects;
   });
 }
 
-// 每个矩形向外扩大 EDGE_WIDTH，在柜台的上边缘停下
-function edgeRects(rects) {
+// 每个矩形向外扩大 EDGE_WIDTH，在 bottom 停下
+function edgeRects(rects, bottom = 0) {
   return rects.map(({ x, y, width, height }) => ({
     x: x - EDGE_WIDTH,
     y: y - EDGE_WIDTH,
     width: width + 2 * EDGE_WIDTH,
-    height: Math.min(height + 2 * EDGE_WIDTH, EDGE_WIDTH - y),
+    height: Math.min(height + 2 * EDGE_WIDTH, bottom + EDGE_WIDTH - y),
     ink: 'navy',
     piece: 'edge',
   }));
 }
 
-function layerRects({ left, top }, light, piece, { column, row, rows, block = BODY_BLOCK }) {
-  const place = { left: left + column * BODY_BLOCK, top: top + row * BODY_BLOCK, block, rows, piece };
-  const outline = rowRects({ ...place, inkAt: () => 'navy' });
-  return [...edgeRects(outline), ...rowRects({ ...place, inkAt: (letter) => inkOf(letter, light) })];
+const navyEverywhere = (letter) => (letter === OUTSIDE ? null : 'navy');
+function shapeRects(place, light, bottom) {
+  return [...edgeRects(rowRects({ ...place, inkAt: navyEverywhere }), bottom), ...rowRects({ ...place, inkAt: (letter) => inkOf(letter, light) })];
+}
+function layerRects({ left, top }, light, piece, { column, row, rows, block = BODY_BLOCK }, bottom = 0) {
+  return shapeRects({ left: left + column * BODY_BLOCK, top: top + row * BODY_BLOCK, block, rows, piece }, light, bottom);
 }
 
 // 脸的方块 [行][列]，每一项是 { letter, piece }
-function composeFace({ rows, eyes, mark, mouth }, mood) {
+function composeFace({ rows, eyes, mark, mouth }, look) {
+  const isClosed = ['blink', 'worriedBlink', 'served'].includes(look);
+  // 看着三个方向的眼睛有同样的外形；闭上眼睛的时候嘴不变
+  const eyeShape = ['left', 'right', 'down'].includes(look) ? 'waiting' : look;
+  const mouthShape = { worried: 'worried', worriedBlink: 'worried', served: 'served' }[look] ?? 'waiting';
   const cells = rows.map((line) => [...line].map((letter) => ({ letter, piece: 'face' })));
   const stamp = (column, row, shape, piece) =>
     shape.forEach((line, y) =>
@@ -860,19 +938,21 @@ function composeFace({ rows, eyes, mark, mouth }, mood) {
     );
     stamp(column, row, shape, piece);
   };
-  const shape = eyes.shapes[mood];
-  const stampEye = mood === 'served' ? stamp : stampOnNavy;
+  const shape = eyes.shapes[eyeShape];
+  const stampEye = isClosed ? stamp : stampOnNavy;
   stampEye(eyes.columns[0], eyes.row, shape, 'eyes');
   stampEye(eyes.columns[1], eyes.row, mirrored(shape), 'eyes');
-  const pupil = eyes.pupils[mood];
-  if (pupil !== undefined) for (const column of eyes.columns) stamp(column + pupil.column, eyes.row + pupil.row, eyes.pupil ?? ['nn', 'nn'], 'band');
+  if (!isClosed) {
+    const pupil = eyes.pupils[look];
+    for (const column of eyes.columns) stamp(column + pupil.column, eyes.row + pupil.row, eyes.pupil ?? ['nn', 'nn'], 'band');
+  }
   stampOnNavy(mark.column, mark.row, mark.rows, 'mark');
-  stamp(mouth.column, mouth.row, mouth.shapes[mood], 'mouth');
+  stamp(mouth.column, mouth.row, mouth.shapes[mouthShape], 'mouth');
   return cells;
 }
 
-function faceRects({ left, top }, light, face, mood) {
-  const cells = composeFace(face, mood);
+function faceRects({ left, top }, light, face, look) {
+  const cells = composeFace(face, look);
   return cells.flatMap((line, row) => {
     const rects = [];
     line.forEach(({ letter, piece }, column) => {
@@ -887,30 +967,137 @@ function faceRects({ left, top }, light, face, mood) {
   });
 }
 
-// 一个人的矩形 { x, y, width, height, ink, piece }，按绘制的次序排列，后面的盖住前面的。
-// piece 是 'edge'、'body'、'head'、'face'、'band'、'eyes'、'mark' 或 'mouth'
-export function personRects(person, mood = 'waiting', light = 'none', view = 'far') {
+function drawingOf(person, view, light) {
   const drawing = PEOPLE_IN[view][person];
-  const frame = VIEWS[view];
   if (drawing === undefined) throw new Error(`no ${view} view of "${person}"`);
-  if (!frame.moods.includes(mood)) throw new Error(`the ${view} view has no mood "${mood}"`);
   if (!LIGHTS.includes(light)) throw new Error(`unknown light "${light}"`);
-  const { behind, front, face } = drawing;
+  return drawing;
+}
+
+// 以下的矩形都是 { x, y, width, height, ink, piece }，按绘制的次序排列，后面的盖住前面的。
+// piece 是 'edge'、'body'、'pattern'、'head'、'face'、'band'、'eyes'、'mark'、'mouth' 或 'hand'
+
+// 背光的布，每隔一行换成更深的一级，图形边缘的方块不变
+const withShadeRows = (rows) => rows.map((line, row) => (row % 2 === 0 ? line : line.replaceAll(/(?<=[^.])p(?=[^.])/g, 'd')));
+
+// 身体一直画到柜台的上边缘下面 BODY_SPARE 像素，那里重复它的最后一行。hasShadeRows 是 look 的 personStyle.rows
+export function bodyRects(person, light = 'none', view = 'far', hasShadeRows = false) {
+  const frame = VIEWS[view];
+  const rowCount = -frame.top / BODY_BLOCK;
+  return drawingOf(person, view, light).body.flatMap((layer) => {
+    // 站在柜台上的图形是衣服
+    if (layer.row + layer.rows.length < rowCount) return layerRects(frame, light, 'body', layer, BODY_SPARE);
+    const rows = [...layer.rows, layer.rows.at(-1)];
+    return layerRects(frame, light, 'body', { ...layer, rows: hasShadeRows ? withShadeRows(rows) : rows }, BODY_SPARE);
+  });
+}
+
+// look 是 FACES 的一项，near 没有 served
+export function headRects(person, look, light = 'none', view = 'far') {
+  const { behind, front, face } = drawingOf(person, view, light);
+  if (!FACES.includes(look) || (look === 'served' && view === 'near')) throw new Error(`the ${view} view has no face "${look}"`);
+  const frame = VIEWS[view];
   const place = { left: frame.left + face.column * BODY_BLOCK, top: frame.top + (face.row ?? 4) * BODY_BLOCK };
-  const faceShape = rowRects({ ...place, block: FACE_BLOCK, rows: face.rows, piece: 'face', inkAt: (letter) => (letter === OUTSIDE ? null : 'navy') });
   return [
-    ...behind.flatMap((layer) => layerRects(frame, light, 'body', layer)),
-    ...edgeRects(faceShape),
+    ...behind.flatMap((layer) => layerRects(frame, light, 'head', layer)),
+    ...edgeRects(rowRects({ ...place, block: FACE_BLOCK, rows: face.rows, piece: 'face', inkAt: navyEverywhere })),
     ...front.flatMap((layer) => layerRects(frame, light, 'head', layer)),
-    ...faceRects(place, light, face, mood),
+    ...faceRects(place, light, face, look),
   ];
 }
 
-// colors 是 ink 的名称到 0xrrggbb 的对照；(x, y) 是座位的 x 与柜台的上边缘在 graphics 里的位置
-export function drawPerson(graphics, colors, { person, mood, light, view, x, y }) {
-  for (const rect of personRects(person, mood, light, view)) {
-    if (colors[rect.ink] === undefined) throw new Error(`no color for the ink "${rect.ink}"`);
-    graphics.fillStyle(colors[rect.ink]).fillRect(x + rect.x, y + rect.y, rect.width, rect.height);
+// pose 是 HANDS 的一项
+export function handRects(person, pose, light = 'none') {
+  const { cuff } = drawingOf(person, 'far', light);
+  const { place, rows } = HAND_SHAPES[pose];
+  return shapeRects({ ...place, block: FACE_BLOCK, rows: withCuff(rows, cuff), piece: 'hand' }, light);
+}
+
+// 一个静止的人的全部矩形，身体在柜台的上边缘停下
+export function personRects(person, mood = 'waiting', light = 'none', view = 'far') {
+  if (!VIEWS[view].moods.includes(mood)) throw new Error(`the ${view} view has no mood "${mood}"`);
+  const body = bodyRects(person, light, view)
+    .filter(({ y }) => y < 0)
+    .map((rect) => ({ ...rect, height: Math.min(rect.height, -rect.y) }));
+  return [...body, ...handRects(person, mood === 'served' ? 'raised' : 'rest', light), ...headRects(person, FACE_OF_MOOD[mood], light, view)];
+}
+
+// ---- 怎样动 ----
+//
+// 一个姿势是 { face, headX, headY, bodyY, hand, handX, handY }：face 是 FACES 的一项，hand 是 HANDS 的一项，其余是离静止的位置多少像素。
+
+// 每个人呼吸的周期与开始的时刻，单位是秒。周期互相不同，所以三个人从不一起动
+export const BREATHS = {
+  baker: { period: 2.6, start: 0 },
+  reader: { period: 3.4, start: 0.37 },
+  reseller: { period: 2.2, start: 0.74 },
+  poster: { period: 3.0, start: 1.11 },
+  'stranger-0': { period: 2.8, start: 1.48 },
+  'stranger-1': { period: 3.8, start: 1.85 },
+  'stranger-2': { period: 2.0, start: 2.22 },
+  'stranger-3': { period: 3.2, start: 2.59 },
+};
+const BREATH_HEIGHT = 4;
+// 两次眨眼相隔呼吸周期的这么多倍，第一次在呼吸开始之后 firstShare 个周期
+const BLINK = { periodShare: 1.7, firstShare: 0.7, seconds: 0.12 };
+
+// 从 start 开始、每 period 秒重复一次的动作，已经进行了多少秒
+const secondsInto = (seconds, start, period) => (((seconds - start) % period) + period) % period;
+
+// 等着的人的姿势。seconds 是 scene 的时间，gaze 是 'left'、'right' 或 'down'，isStill 表示减少动态效果；mood 是 MOODS 的一项
+export function restPose(person, { seconds, gaze, isStill }, mood) {
+  const pose = { face: mood === 'waiting' ? gaze : FACE_OF_MOOD[mood], headX: 0, headY: 0, bodyY: 0, hand: mood === 'served' ? 'raised' : 'rest', handX: 0, handY: 0 };
+  if (isStill || mood === 'served') return pose;
+  const { period, start } = BREATHS[person];
+  const isUp = secondsInto(seconds, start, period) < period / 2;
+  const isBlinking = secondsInto(seconds, start + BLINK.firstShare * period, BLINK.periodShare * period) < BLINK.seconds;
+  const y = isUp ? -BREATH_HEIGHT : 0;
+  const blinkFace = mood === 'worried' ? 'worriedBlink' : 'blink';
+  return { ...pose, face: isBlinking ? blinkFace : pose.face, headY: y, bodyY: y };
+}
+
+// 每个动作从开始到结束的毫秒，与身体沉到柜台后面的一段：[从第几毫秒, 到第几毫秒, 从多少像素, 到多少像素]。
+// squint 与 raise 是一直保持的姿势
+export const SUNK_BELOW_COUNTER = 208;
+export const ACTS = {
+  hop: { milliseconds: 160 },
+  flinch: { milliseconds: 200 },
+  squint: { milliseconds: 0 },
+  raise: { milliseconds: 0 },
+  served: { milliseconds: 620, sink: [300, 620, 0, SUNK_BELOW_COUNTER] },
+  lost: { milliseconds: 900, sink: [250, 900, 0, SUNK_BELOW_COUNTER] },
+  arrive: { milliseconds: 220, sink: [0, 220, 160, 0] },
+};
+const JUMP = { height: 12, milliseconds: 140, count: 2 };
+const LOST_WIDE_MILLISECONDS = 200;
+// 光柱靠近的时候，举起的手移到眼睛前面
+const SHIELD = { x: 20, y: -48 };
+
+// 动作进行到 share 的时候，setSunk 使用的像素
+export function sunkIn(act, share) {
+  const { milliseconds, sink } = ACTS[act];
+  if (sink === undefined) return 0;
+  const [from, to, first, last] = sink;
+  const progress = Math.min(1, Math.max(0, (share * milliseconds - from) / (to - from)));
+  return Math.round(first + (last - first) * progress);
+}
+
+// 动作进行到 share 的时候的姿势，share 从 0 到 1。still 是这个人静止的时候的姿势，动作从呼吸的最低点开始
+export function actPose(act, share, still) {
+  if (act === 'hop') return { ...still, headY: share < 1 ? -8 : 0 };
+  if (act === 'flinch') return { ...still, face: still.face === 'worried' ? 'worriedBlink' : 'blink', headX: -8 };
+  if (act === 'squint') return { ...still, face: still.face === 'worried' ? 'worriedBlink' : 'blink', hand: 'raised', handX: SHIELD.x, handY: SHIELD.y };
+  if (act === 'raise') return { ...still, hand: 'raised' };
+  if (act === 'arrive') return still;
+  if (act === 'served') {
+    const jump = (share * ACTS.served.milliseconds) / JUMP.milliseconds;
+    // 跳起的高度是方块的整数倍
+    const height = jump < JUMP.count ? Math.round((JUMP.height * Math.sin(Math.PI * (jump % 1))) / FACE_BLOCK) * FACE_BLOCK : 0;
+    return { ...still, face: 'served', hand: 'raised', headY: -height, bodyY: -Math.min(height, BODY_SPARE), handY: -height };
   }
-  return graphics;
+  if (act === 'lost') {
+    const isWide = share * ACTS.lost.milliseconds < LOST_WIDE_MILLISECONDS;
+    return { ...still, face: isWide ? 'worried' : 'worriedBlink', headY: isWide ? 0 : 8 };
+  }
+  throw new Error(`unknown act "${act}"`);
 }

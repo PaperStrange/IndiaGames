@@ -1,7 +1,7 @@
 import { t } from './i18n.js';
 import { chooseLook } from './look.js';
 import { PARTS, WAYS } from './neighbours.js';
-import { BODY_BLOCK, drawPerson, EDGE_WIDTH, LIGHTS, MOODS, PEOPLE, peopleIn, personRects, VIEWS } from './people.js';
+import { actPose, ACTS, BODY_BLOCK, bodyRects, EDGE_WIDTH, FACES, handRects, HANDS, headRects, LIGHTS, MOODS, PEOPLE, peopleIn, personRects, restPose, VIEWS } from './people.js';
 import { TUNING } from './tuning.js';
 
 // 画面的全部颜色、文字与图形。颜色、文字的样子、刀的图形与背景来自一个 look（见 src/look.js），其余图形在这里绘制。
@@ -10,7 +10,10 @@ import { TUNING } from './tuning.js';
 const look = chooseLook(globalThis.location?.search);
 
 const toNumber = (color) => Number.parseInt(color.slice(1), 16);
-const INK_NUMBERS = Object.fromEntries(Object.entries({ ...look.inks, ...look.steps }).map(([name, color]) => [name, toNumber(color)]));
+const INK_COLORS = { ...look.inks, ...look.steps };
+const INK_NUMBERS = Object.fromEntries(Object.entries(INK_COLORS).map(([name, color]) => [name, toNumber(color)]));
+// 人的画法：shadow 表示图形的右边有一道影子，rows 表示衣服背光的一面每隔一行更深。没有写的 look 两样都没有
+const personStyle = look.personStyle ?? { shadow: false, rows: false };
 
 // 每个 role 的颜色，写成 Phaser 使用的数值 0xrrggbb
 export const PALETTE = Object.fromEntries(Object.entries(look.roles).map(([role, ink]) => [role, INK_NUMBERS[ink]]));
@@ -92,23 +95,53 @@ const LIGHT_OF_WAY = { wild: 'coral', sealed: 'mint' };
 // 照在身上的光。isDark 时街上没有光
 export const personLight = (way, litCount, isDark) => (litCount === 0 || isDark ? 'none' : LIGHT_OF_WAY[way]);
 
-// 每个人的 texture 的大小：从座位的左边 left 到右边 right，下边缘是柜台的上边缘。它只包围这个人自己的图形，全部 mood 相同
-const PERSON_BOXES = Object.fromEntries(
-  PEOPLE.map((person) => {
-    const rects = MOODS.flatMap((mood) => personRects(person, mood));
-    const left = -Math.min(...rects.map(({ x }) => x));
-    const right = Math.max(...rects.map(({ x, width }) => x + width));
-    return [person, { left, right, width: left + right, height: -Math.min(...rects.map(({ y }) => y)) }];
-  }),
-);
-// 靠近的样子的 texture：四周多出描边的宽度，下边缘是柜台的上边缘
-const NEAR_BOX = { left: EDGE_WIDTH - VIEWS.near.left, width: VIEWS.near.columnCount * BODY_BLOCK + 2 * EDGE_WIDTH, height: EDGE_WIDTH - VIEWS.near.top };
+// 影子在图形右边这么远，图形的 texture 总给它留出位置，所以每个 look 的 texture 一样大
+const SHADOW_X = 8;
+// 包围全部 rects 与影子的矩形。原点与 rects 的相同：座位的 x 与柜台的上边缘
+function boxOfRects(rects) {
+  const [left, top] = [Math.min(...rects.map(({ x }) => x)), Math.min(...rects.map(({ y }) => y))];
+  const right = Math.max(...rects.map(({ x, width }) => x + width)) + SHADOW_X;
+  return { left, top, width: right - left, height: Math.max(...rects.map(({ y, height }) => y + height)) - top };
+}
+// 每个人站着不动的整个样子的 texture，全部 mood 一样大
+const PERSON_BOXES = Object.fromEntries(PEOPLE.map((person) => [person, boxOfRects(MOODS.flatMap((mood) => personRects(person, mood)))]));
 const NEAR_PEOPLE = peopleIn('near');
-export const nearTexture = (person, mood, light) => `near-${person}-${mood}-${light}`;
 // 身体的中间在座位左边这么远的地方
 const BODY_LEFT_OF_SEAT = 64;
 // 让一个图形的 x 是身体的中间、y 是柜台的上边缘的 origin
-export const personOrigin = (person) => ({ x: (PERSON_BOXES[person].left - BODY_LEFT_OF_SEAT) / PERSON_BOXES[person].width, y: 1 });
+export const personOrigin = (person) => ({ x: (-PERSON_BOXES[person].left - BODY_LEFT_OF_SEAT) / PERSON_BOXES[person].width, y: 1 });
+
+// 一个人能够各自移动的几块放在同一张 texture 里：far 是 'person-<id>'，near 是 'near-<id>'。每一块的每一种样子是一个 frame，
+// 名称是 'body-<light>'、'head-<face>-<light>' 与 'hand-<pose>-<light>'。
+// 一张 sheet 是 { key, width, height, boxes: { body, head, hand }, frames }，frames 的一项是 { name, box, x, y, listRects }：
+// box 是这一块相对座位与柜台的位置，(x, y) 是它在 texture 里的位置。frame 之间有空隙，所以缩小的画面里它们互不影响
+const SHEET_KEYS = { far: (person) => `person-${person}`, near: (person) => `near-${person}` };
+const SHEET_WIDTH = 1600;
+const SHEET_GAP = 2;
+function layOutSheet(person, view) {
+  const faces = view === 'near' ? FACES.filter((face) => face !== 'served') : FACES;
+  const kinds = {
+    body: [{ name: 'body', listRects: (light) => bodyRects(person, light, view, personStyle.rows) }],
+    head: faces.map((face) => ({ name: `head-${face}`, listRects: (light) => headRects(person, face, light, view) })),
+    hand: HANDS.map((pose) => ({ name: `hand-${pose}`, listRects: (light) => handRects(person, pose, light) })),
+  };
+  const boxes = {};
+  const frames = [];
+  let [x, y, rowHeight] = [0, 0, 0];
+  for (const [kind, pieces] of Object.entries(kinds)) {
+    const box = boxOfRects(pieces.flatMap(({ listRects }) => listRects('none')));
+    boxes[kind] = box;
+    for (const { name, listRects } of pieces) {
+      for (const light of LIGHTS) {
+        if (x + box.width > SHEET_WIDTH) [x, y, rowHeight] = [0, y + rowHeight + SHEET_GAP, 0];
+        frames.push({ name: `${name}-${light}`, box, x, y, listRects: () => listRects(light) });
+        x += box.width + SHEET_GAP;
+        rowHeight = Math.max(rowHeight, box.height);
+      }
+    }
+  }
+  return { key: SHEET_KEYS[view](person), width: SHEET_WIDTH, height: y + rowHeight, boxes, frames };
+}
 
 export const partTexture = (part, way, litCount) => `part-${part}-${way}-${litCount}`;
 const alarmTexture = (part) => `alarm-${part}`;
@@ -120,23 +153,36 @@ const ARM = { x: 10, width: 150, height: 24, segments: [[0, 1], [72, 2], [96, 3]
 const ARM_SIZE = { width: ARM.width + 2 * EDGE_WIDTH, height: ARM.height + EDGE_WIDTH };
 const LIGHT_NAMES = { coral: 'personCoral', mint: 'personMint' };
 
-function createPersonTextures(graphics) {
-  for (const person of PEOPLE) {
-    const { left, width, height } = PERSON_BOXES[person];
-    for (const mood of MOODS) {
-      for (const light of LIGHTS) {
-        drawPerson(graphics, INK_NUMBERS, { person, mood, light, view: 'far', x: left, y: height });
-        graphics.generateTexture(personTexture(person, mood, light), width, height);
-        graphics.clear();
-      }
-    }
-  }
-  for (const person of NEAR_PEOPLE) {
-    for (const mood of VIEWS.near.moods) {
-      for (const light of LIGHTS) {
-        drawPerson(graphics, INK_NUMBERS, { person, mood, light, view: 'near', x: NEAR_BOX.left, y: NEAR_BOX.height });
-        graphics.generateTexture(nearTexture(person, mood, light), NEAR_BOX.width, NEAR_BOX.height);
-        graphics.clear();
+// 在 context 里画出 rects，(x, y) 是座位的 x 与柜台的上边缘的位置。有影子的 look 里，影子在整个图形的后面
+function paintRects(context, rects, x, y) {
+  const paint = (rect, ink, shift) => {
+    context.fillStyle = INK_COLORS[ink];
+    context.fillRect(x + rect.x + shift, y + rect.y, rect.width, rect.height);
+  };
+  if (personStyle.shadow) for (const rect of rects) if (rect.piece === 'edge') paint(rect, 'navy', SHADOW_X);
+  for (const rect of rects) paint(rect, rect.ink, 0);
+}
+
+function paintTexture(scene, key, { width, height }, paint) {
+  const texture = scene.textures.createCanvas(key, width, height);
+  paint(texture.getContext());
+  texture.refresh();
+  return texture;
+}
+
+// 每个人的几块，与静止的整个样子。整个样子属于告别的人，与 look 的检查
+const SHEETS = { far: {}, near: {} };
+function createPersonTextures(scene, graphics) {
+  for (const [view, people] of Object.entries({ far: PEOPLE, near: NEAR_PEOPLE })) {
+    for (const person of people) {
+      const sheet = (SHEETS[view][person] ??= layOutSheet(person, view));
+      const texture = paintTexture(scene, sheet.key, sheet, (context) => {
+        for (const { box, x, y, listRects } of sheet.frames) paintRects(context, listRects(), x - box.left, y - box.top);
+      });
+      for (const { name, box, x, y } of sheet.frames) texture.add(name, 0, x, y, box.width, box.height);
+      const box = view === 'far' ? PERSON_BOXES[person] : boxOfRects(personRects(person, 'waiting', 'none', view));
+      for (const mood of VIEWS[view].moods) {
+        for (const light of LIGHTS) paintTexture(scene, `${sheet.key}-${mood}-${light}`, box, (context) => paintRects(context, personRects(person, mood, light, view), -box.left, -box.top));
       }
     }
   }
@@ -257,32 +303,90 @@ function createPartTextures(graphics) {
 }
 
 // 一个站在柜台后面的邻居，座位在 x，柜台的上边缘在 y 下面 COUNTER_BELOW 像素：身体在左边，他的机器部分放在柜台上，一只手臂连着两者。
-// 机器部分的光照在身体与手臂上。返回的 container 的 data 里有 person 与 part。
+// 身体、头与放在柜台上的手各是一个 image。机器部分的光照在他们与手臂上。返回的 container 的 data 里有 person 与 part。
 // setLight(light) 换成此刻的光，light 是 { way, litCount, mood, isBlinking }：way 是 null 时光是 sealed 的颜色；
 // mood 是 'worried' 时机器部分的四周有一圈亮边；isBlinking 是闪烁里变暗的半拍，那时亮边不显示。
 // setDark(isDark) 让身体与手臂上的光熄灭，再回来，机器部分的方块不变。
-// setNear(isNear) 让身体换成靠近的样子，再换回来，返回此刻看得见的靠近的样子，没有时是 null。只有故事里的人能靠近
+// setNear(isNear) 让身体换成靠近的样子，再换回来，返回此刻看得见的靠近的头，没有时是 null。只有故事里的人能靠近。
+// setRest({ seconds, gaze, isStill }) 是等着的人这一刻的样子，每一帧调用一次，参数的说明在 people.js 的 restPose；没有调用过的时候他静止。
+// setAct(name, share) 让他做一个动作，name 是 people.js 的 ACTS 的一项或者 'none'，share 是已经过去的部分，从 0 到 1；动作进行的时候呼吸停下。
+// setSunk(pixels) 让他沉到柜台后面，柜台的上边缘下面什么也不画。动作是 'lost' 的时候机器部分留在柜台上，scene 自己移动它
 const PART_X = 92;
 const PART_Y = 10;
 const COUNTER_BELOW = 80;
 export function addNeighbourFigure(scene, x, y, { person, part }) {
   const arm = scene.add.image(ARM.x, COUNTER_BELOW, armTexture('none')).setOrigin(0.5, 1);
   const alarm = scene.add.image(PART_X, PART_Y - PART_SIZE.height / 2 - ALARM_MARGIN, alarmTexture(part)).setOrigin(0.5, 0).setVisible(false);
-  const body = scene.add.image(-PERSON_BOXES[person].left, COUNTER_BELOW, personTexture(person)).setOrigin(0, 1);
   const image = scene.add.image(PART_X, PART_Y, partTexture(part, 'sealed', TUNING.light.blocks));
-  const figure = scene.add.container(x, y, [arm, alarm, body, image]).setData({ person, part: image });
+  const [body, head, hand] = ['body-none', 'head-down-none', 'hand-rest-none'].map((frame) => scene.add.image(0, 0, SHEET_KEYS.far(person), frame).setOrigin(0));
+  // 手在头的后面，只有挡光的时候移到前面
+  const figure = scene.add.container(x, y, [arm, alarm, body, hand, head, image]).setData({ person, part: image });
+  let isHandInFront = false;
   let isNearby = false;
   let current = { way: null, litCount: TUNING.light.blocks, mood: 'waiting', isBlinking: false };
   let isInDark = false;
+  let rest = { seconds: 0, gaze: 'down', isStill: true };
+  let act = { name: 'none', share: 0 };
+  let sunk = 0;
+
+  // 一块 piece 的一种样子，离静止的位置 (shiftX, shiftY)。柜台的上边缘下面的部分不画
+  const place = (piece, { key, boxes }, kind, frame, shiftX, shiftY) => {
+    const { left, top, width, height } = boxes[kind];
+    if (piece.texture.key !== key || piece.frame.name !== frame) piece.setTexture(key, frame);
+    const topNow = top + shiftY + sunk;
+    piece.setPosition(left + shiftX, COUNTER_BELOW + topNow).setVisible(topNow < 0).setCrop(0, 0, width, Math.min(height, -topNow));
+  };
+  const showPerson = (light) => {
+    const still = restPose(person, { ...rest, isStill: rest.isStill || act.name !== 'none' }, current.mood);
+    const pose = act.name === 'none' ? still : actPose(act.name, act.share, still);
+    const sheet = SHEETS[isNearby ? 'near' : 'far'][person];
+    place(body, sheet, 'body', `body-${light}`, 0, pose.bodyY);
+    place(head, sheet, 'head', `head-${pose.face}-${light}`, pose.headX, pose.headY);
+    place(hand, sheet, 'hand', `hand-${pose.hand}-${light}`, pose.handX, pose.handY);
+    if ((act.name === 'squint') !== isHandInFront) {
+      isHandInFront = !isHandInFront;
+      figure[isHandInFront ? 'moveAbove' : 'moveBelow'](hand, head);
+    }
+  };
   const show = () => {
     const { litCount, mood, isBlinking } = current;
     const way = current.way ?? 'sealed';
     const light = personLight(way, litCount, isInDark);
     image.setTexture(partTexture(part, way, litCount)).setAlpha(isBlinking ? 0.45 : 1);
     alarm.setVisible(mood === 'worried' && !isBlinking);
-    body.setTexture((isNearby ? nearTexture : personTexture)(person, mood, light));
     arm.setTexture(armTexture(light));
+    showPerson(light);
     return figure;
+  };
+  figure.setRest = (now) => {
+    rest = now;
+    return show();
+  };
+  figure.setAct = (name, share = 0) => {
+    if (name !== 'none' && !(name in ACTS)) throw new Error(`unknown act "${name}"`);
+    act = { name, share };
+    return show();
+  };
+  // object 降低 sunk 像素，top 是它静止的时候的上边缘，离柜台的上边缘多少像素
+  const sink = (object, homeY, top) => {
+    object.setY(homeY + sunk);
+    if (sunk === 0) object.setCrop();
+    else object.setCrop(0, 0, object.width, Math.min(object.height, Math.max(0, -top - sunk)));
+  };
+  figure.setSunk = (pixels) => {
+    sunk = pixels;
+    sink(arm, COUNTER_BELOW, -ARM_SIZE.height);
+    const want = figure.getData('want');
+    if (want !== undefined) {
+      if (want.getData('homeY') === undefined) want.setData('homeY', want.y);
+      sink(want, want.getData('homeY'), want.getData('homeY') - want.height / 2 - COUNTER_BELOW);
+    }
+    if (act.name !== 'lost') {
+      sink(image, PART_Y, PART_Y - PART_SIZE.height / 2 - COUNTER_BELOW);
+      const alarmTop = PART_Y - PART_SIZE.height / 2 - ALARM_MARGIN;
+      sink(alarm, alarmTop, alarmTop - COUNTER_BELOW);
+    }
+    return show();
   };
   figure.setLight = (light) => {
     current = { isBlinking: false, ...light };
@@ -295,14 +399,11 @@ export function addNeighbourFigure(scene, x, y, { person, part }) {
   figure.setNear = (isNear) => {
     if (isNear !== isNearby && NEAR_PEOPLE.includes(person)) {
       isNearby = isNear;
-      body.setX(isNear ? -NEAR_BOX.left : -PERSON_BOXES[person].left);
       show();
-      // texture 的大小改变之后，origin 要再写一次，下边缘才留在柜台上
-      body.setOrigin(0, 1);
     }
-    return isNearby ? body : null;
+    return isNearby ? head : null;
   };
-  return figure;
+  return show();
 }
 
 // 一片叶子的外形，从 (x, y) 向右上方伸出，length 是它的长度
@@ -524,7 +625,7 @@ function createKnifeTextures(scene) {
 export function createTextures(scene) {
   createKnifeTextures(scene);
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
-  createPersonTextures(graphics);
+  createPersonTextures(scene, graphics);
   createPartTextures(graphics);
   createWantTextures(graphics);
   createFruitTextures(graphics);
