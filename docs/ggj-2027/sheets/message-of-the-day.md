@@ -11,7 +11,7 @@ These rules hold for every message of a rehearsal day and of the jam.
 - **A file is attached, or it is a link that opens on a telephone and on a laptop.** The message says on which of the two it is needed, and what to do when the owner has only the other one.
 - **A look is described in two sentences** and comes with a picture.
 - **One clock:** the owner's own. Every message of the day gives its hours in it.
-- **Plain words.** A gate is named by its question, a sheet by its title, a file by its number and its name. A code such as V12 stands beside its meaning.
+- **Plain words.** A gate is named by its question, a sheet by its title, a file by its number and its name. A code such as V123 stands beside its meaning.
 - **A choice has both sides in the same message:** what each option has, what it lacks, the lead's advice with its reason, and what happens without an answer.
 - **A changed result goes out at once.** A quiet time is announced with its end.
 - **An answer in other words counts.** The lead takes `Gate 4: no` as "Worth it: no" with the next pitch, says in one line how it was understood, asks in the same answer whether a round was played, and names the words that change it; with `Not played` the first game goes on. Look and words may come in two answers.
@@ -28,13 +28,13 @@ These rules hold for every message of a rehearsal day and of the jam.
 >
 > **1. 09:00, 5 minutes: the draw.** Nobody has worked on any of the seven themes, so the day starts as cold as the jam will. You draw one slip, and the draw is final. You type the theme in the chat "Rehearsal 2", which is open and waits for you: [link]. The clock starts when you send that message; when it comes later than 09:00, every hour before 16:00 moves by the same minutes; 16:00 and 17:00 stay. The whole day, the results of the evening included, is written in this one chat. Once or twice it pauses for about a minute to put its notes in order, and it tells you so.
 >
-> The same line says four things about the day. V12: your two friends play at 17:00; write V123 when a third person takes the telephone call of moment 4. G2: nobody else plays before them; write G1 when a fourth person plays one round with you at 16:00. B1: the laptop stands alone on the table; write B2 with a USB keyboard, or B3 with a USB keyboard and two gamepads. R2: no extra round is filmed; write R1 for one more round filmed with the voices of the room, when the players agree. When somebody cancels later in the day, you send `One comes` or `Nobody comes`, and the chat answers with what changes.
+> The same line says four things about the day. V123: your two friends play at 17:00, and a third person takes the telephone call of moment 4; write V12 when that person cancels. G2: nobody else plays before them; write G1 when a fourth person plays one round with you at 16:00. B1: the laptop stands alone on the table; write B2 with a USB keyboard, or B3 with a USB keyboard and two gamepads. R2: no extra round is filmed; write R1 for one more round filmed with the voices of the room, when the players agree. When somebody cancels later in the day, you send `One comes` or `Nobody comes`, and the chat answers with what changes.
 >
 > **When this chat is silent.** You have written, and ten minutes later no answer has come, or the link does not open: write the same message in the second chat, "the project lead": [link]. It tells you where the day goes on, and from then on you leave the first chat without an answer. When that one is silent for ten minutes too, open a new chat on the repository IndiaGames, branch `main`, and send: `Lead rehearsal 2. Find the newest CHECKPOINT.md of today and go on from it.` CHECKPOINT.md is the team's note of the day. Then send your last message there once more. The clock keeps the hour of your very first message.
 >
 > The second line is optional, and our advice is to leave it out. It names a weekly reading at which the team starts no new work; what is built by then stays playable, and your friends play it. The two weekly figures of your account stand at [__] % and [__] % on 31 December, and both start again from zero on 2 January at 09:00 UTC. Without the line no weekly stop is in force.
 >
-> Copy and change: `/jam-kickoff Theme: ________, for rehearsal 2. V12 G2 B1 R2`
+> Copy and change: `/jam-kickoff Theme: ________, for rehearsal 2. V123 G2 B1 R2`
 >
 > Optional: `Weekly stop: first figure ____ %, second figure ____ %. The figure of the lead's model: first / second`
 >
