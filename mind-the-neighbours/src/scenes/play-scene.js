@@ -382,11 +382,11 @@ export class PlayScene extends Phaser.Scene {
     });
   }
 
-  refreshHud({ secondsLeft, bricks, wall, isStarted }) {
+  refreshHud({ phase, secondsLeft, bricks, wall, isStarted }) {
     this.timeText.setText(t('time', { seconds: Math.ceil(secondsLeft) }));
     this.bricksText.setText(t('bricks', { bricks }));
-    // 新闻留到第一面墙倒下
-    this.newsText.setVisible(!isStarted || wall.number === 1);
+    // 新闻留到第一面墙倒下，它的位置让给说明倒下的文字
+    this.newsText.setVisible(phase !== 'dust' && (!isStarted || wall.number === 1));
   }
 
   pauseRound() {

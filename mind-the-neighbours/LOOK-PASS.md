@@ -1,12 +1,14 @@
 # Look pass of 30 December 2026
 
-One look at the build `dist/index.html` of commit `cb7e350` (version 0.1.0, English, seed 1), by the art director: 14 frames at 1280x720 in `.scratch/look-pass/`, beside numbers read from the pixels, from the text boxes in the page and from the code. The owner allowed this look on 29 December 2026 ("Approve the art director look at screenshots of our demos"). "I see" is an agent's look, "I expect" is a guess about a player. No person has played this build for this file.
+The eight findings describe commit `cb7e350`. Commits `106ba4b` and `1958bc1` draw them. "The closing look" at the end of this file describes `1958bc1`.
 
-All drawings below use the four inks. Coordinates are in the figure's own space of `src/figures.js`: the origin is its foot or centre, y goes up as it falls below 0. The proposals are computed from the code and have not been drawn yet, so each one needs `npm run check:quick` and one look at a frame.
+The first look, at the build `dist/index.html` of commit `cb7e350` (version 0.1.0, English, seed 1), by the art director: 14 frames at 1280x720 in `.scratch/look-pass/`, beside numbers read from the pixels, from the text boxes in the page and from the code. The owner allowed this look on 29 December 2026 ("Approve the art director look at screenshots of our demos"). "I see" is an agent's look, "I expect" is a guess about a player. No person has played this build for this file.
+
+All drawings below use the four inks. Coordinates are in the figure's own space of `src/figures.js`: the origin is its foot or centre, y goes up as it falls below 0. Each "Change" is the proposal as it was computed from the code. `src/` holds the numbers in force, and it differs in three places: the lesson plate keeps its margin of 14 and the arrows stand at `ARROW.y` 33; the key plate grows to at most 262 wide; the hammer counts "0/3", "1/3", "2/3" until it can swing and then shows what the wall pays, as "+4".
 
 **The three that matter most: 1, 2 and 3.**
 
-| | Question | Read from the picture today? |
+| | Question | Read from the picture of `cb7e350`? |
 |---|---|---|
 | | Which house is in danger | Yes: the wall leans over it and its roof carries −8. How close the fall is reads weakly (finding 4). |
 | | Which side to chip | Weakly: two arrows of the same ink, 75 and 60 wide (finding 2). |
@@ -145,3 +147,23 @@ The four inks, the slanted plates and the black street hold on every frame. The 
 ## What only people can settle
 
 Whether somebody who has read nothing chips on the right side with the first key, and whether they swing at the third brick without the sentence below.
+
+## The closing look
+
+Seven frames of commit `1958bc1` (English, seed 1, 1280x720) in `.scratch/look-pass/after/`, opened once by the art director. Every figure is whole, and the parts lie in the right order of depth. An agent's look; no person has played this build for this file.
+
+**I expect that a person who reads no word can tell both: the side to chip from the lit brick, the worker and the one large white arrow, and the roof in danger from the lean, the thicker limit and its arrowheads.** The arrowheads appear from a lean of 4.2 degrees on, so a wall that starts between 3.5 and 4.2 shows the first two signs only.
+
+### Repair now
+
+1. **The news covers the first words about a broken roof.** When the first wall of a day falls on a house, the news plate lies above "Sorry about the roof!" and cuts the upper half of its "S". Measured on day 5: the news ends at x 376, y 324, and the words begin at x 307, y 279, so up to 69 x 45 pixels are shared. On day 1 the shared strip is 6 wide.
+   `src/scenes/play-scene.js`, `refreshHud`: take `phase` from the round too, and hide the news as soon as the first wall is down: `this.newsText.setVisible(phase !== 'dust' && (!isStarted || wall.number === 1))`. The words keep their place at x 640, y 330.
+
+### For the owner's eye
+
+- The raised hammer touches Tobit's house: the end of its handle lies at x 1026, y 467, the corner of the roof at x 1023, y 466. With the two lower corners of the handle in `drawHammer` at `[-46, 145]` and `[-78, 140]` the gap is about 12 between the white edges.
+- While the sky flashes white, a yellow wedge up to 10 high stays between the sky and the street at the left, for 0.32 seconds. The sky rectangle ends at y 580 and the street begins there at y 590.
+- The white top of the wall reaches about 15 past the front on the right side and stays inside it on the left.
+- Tobit's hat runs 4 into the black frame of his window, so its brim looks hung up there.
+- The find on the rubble is larger than the worker: is that a joke or a mistake of scale?
+- The new house with its bent storeys resembles a pagoda more than the crooked houses of the street.
