@@ -112,7 +112,7 @@ The pair plays the newest commit that passes the full check and on which the own
 | `2-standby-<commit>.html` | The last earlier commit of the same game that passed. When no other exists, this is the build of its gate 4. After a no at gate 4 no build of the verb that was turned down is file 2; after a second no file 2 is an earlier build of the same verb as file 1. When the only commit that passed is file 1 itself, no file 2 is sent, the message says so, and file 3 comes next. | When file 1 stops for the second time, or shows no title |
 | `3-sample-31681b2.html` | The starter's sample for two players. The pair of this day played it on 28 December 2026 from commit `79aa0ff`, and the rules, the keys and the pictures are the same in both. Its title opens with "2 players" chosen, and the round starts when both players have pressed their keys. | When file 2 stops for the second time, or shows no title |
 | `4-same-potato-6742fce.html` | Same Potato 0.1.0, without the log | When file 3 fails too; as the second game, when file 5 shows no title or the laptop loses one of its six keys |
-| `5-lift-your-end-2-<commit>.html` | Lift Your End! 0.2.0, the owner's choice of 30 December 2026: two people on the same side carry one pane of glass over a busy street, with keys alone. Its title leaves out the line that explains the game. It can save a log with the key 0, and nobody presses that key: line A3 asks about the first game, and the record goes when the page is closed. A file that a slip on the key 0 has saved is deleted. | After the cards, for the five minutes of the second game |
+| `5-lift-your-end-2-89b02aa.html` | Lift Your End! 0.2.0, the owner's choice of 30 December 2026: two people on the same side carry one pane of glass over a busy street, with keys alone. Its title says so: "You two are one team. Carry 3 whole panes of glass across in 60 seconds to win." The title and the result screen also offer "0: save the log". The owner leaves that key alone, because line A3 asks about the first game, and the record goes when the page is closed. When a player presses 0, the owner deletes the saved file. | After the cards, for the five minutes of the second game |
 
 The lead makes them from the repository root, opens each one once with the script below, and attaches all five to one message in the chat; the owner saves them on the laptop. File 1 also comes as the link of a private page, for a look on the telephone. Files 1, 2, 3 and 5 can save a log, and all five open by a double click with no network. On 26 December 2026 the same commands, with the starter commit of that day, made files 1 to 4 in 18 seconds, and each opened from its file address without a request to a server; on 30 December files 3, 4 and 5 were made with the commands below and did so too (automated demo QA).
 
@@ -130,11 +130,11 @@ make_file 1-game <commit for the pair> <game-id> build:session dist-session/inde
 make_file 2-standby <last earlier commit that passed> <game-id> build:session dist-session/index.html
 make_file 3-sample 31681b2 templates/game-starter build:session dist-session/index.html
 make_file 4-same-potato 6742fce same-potato build dist/index.html
-make_file 5-lift-your-end-2 <commit> lift-your-end build:session dist-session/index.html
+make_file 5-lift-your-end-2 89b02aa lift-your-end build:session dist-session/index.html
 node scripts/open-table-files.mjs .scratch/table/4-same-potato-6742fce/same-potato .scratch/table/files
 ```
 
-The SHA-256 of file 5 is `<SHA-256>`, as on the branch `checkpoint/genre-demo-file-lift-your-end-2026-12-29`.
+The SHA-256 of file 5 is `b4ceddbeda92116e674eef759641b42547a04a13c0f012cb945fa45b810055d2`. The branch `checkpoint/genre-demo-file-lift-your-end-2026-12-29` holds the same bytes as `files/lift-your-end-2-89b02aac.html`.
 
 **The six keys of file 5.** Both players walk at a slant and lift, so W, D, Space, Up, Right and Enter are held together, and some keyboards lose a key then. The owner tries it at hour 7 on the laptop of the evening, as the first message of that hour describes it. When a key is lost, a USB keyboard stands on the table for player 2; when it is still lost, file 4 is the second game.
 
@@ -313,7 +313,7 @@ When a measured row is longer than its plan, hour 0 moves earlier by the differe
 | M18 | A finger held into a pause on a telephone: the three readings of `after-the-pair.md` | The owner and one more person | One "no": a defect for the starter workshop, with the telephone and the browser. |
 | M19 | "Would you leave the sound on?" | Line W of `after-the-pair.md`, each player's words | One "no": its reason, in the player's words, goes to `audio-designer` ahead of the next build. |
 | M20 | The first words of each player after the owner has said how the game was made | The owner, after line W | The words go unchanged beside the statement of AI use, and the owner decides whether the spoken sentence of the demo changes. |
-| M21 | "When your partner pulls, do you feel pulled, or does the game feel broken?", about Lift Your End! | Line Q of the session sheet, each player's words, after both cards of line L are written | One "broken": the lead of Lift Your End! chooses between the two ways out in its `DESIGN.md`, a heavier glass or a clearer picture of who pulls. |
+| M21 | "When your partner pulls, do you feel pulled, or does the game feel broken?", about Lift Your End! | Line Q of the session sheet, each player's words, after both cards of line L are written | One "broken": the player's words name the next repair of Lift Your End!. Its `DESIGN.md` holds a way out for a glass that weighs nothing and one for a pull that feels like a fault. |
 
 **The entry's own test of success** takes three of these readings together, from a person who does not know the game: a laugh or a shout within 30 seconds of the first key (M7), another round started unasked (M6), and the name of the game said a day later (M16). The record gives each of the three as met, unmet or unknown for each player. The marks are the team's hypotheses, and one pair gives a first reading.
 
