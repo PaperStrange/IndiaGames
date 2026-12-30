@@ -5,6 +5,7 @@ import {
   addPlate,
   addText,
   fitWidth,
+  followLook,
   FRUIT_SIZE,
   fruitHeightAt,
   fruitTexture,
@@ -19,6 +20,7 @@ import {
   wantTexture,
 } from '../art.js';
 import {
+  addLookControl,
   addMuteControl,
   addVolumeKeys,
   CONTROL_LABELS,
@@ -212,6 +214,7 @@ export class PlayScene extends Phaser.Scene {
   createShop() {
     const { shelfX } = TUNING.layout;
     const board = this.add.rectangle(shelfX, SHELF_Y + 30, 200, 8, PALETTE.body);
+    followLook(board, () => board.setFillStyle(PALETTE.body));
     this.shelfPieces = range(TUNING.shelf.places).map((index) =>
       this.add.image(shelfX - 48 + index * 96, SHELF_Y, fruitTexture('wild')).setScale(0.38),
     );
@@ -294,6 +297,8 @@ export class PlayScene extends Phaser.Scene {
     this.pauseControl = makeTouchTarget(addText(this, x, y, 'II', 36).setOrigin(0.5).setDepth(HUD_DEPTH));
     this.pauseControl.on('pointerup', () => this.pauseRound());
     this.muteControl = addMuteControl(this).setDepth(HUD_DEPTH);
+    this.lookControl = addLookControl(this, 'corner');
+    this.lookControl.text.setDepth(HUD_DEPTH);
   }
 
   // 刀在按下的那一刻落下，所以手指与鼠标使用 pointerdown
@@ -614,6 +619,7 @@ export class PlayScene extends Phaser.Scene {
       beamX: this.beam.visible ? this.beam.x : null,
       isDoorLit: isMorning || this.farewellFigure.visible,
       isMorning,
+      isSearched: this.state.meter.lightSecondsLeft !== null || this.beam.visible,
       secondsLeft,
       ending: this.ending,
       reducedMotion: this.reducedMotion,
@@ -650,6 +656,8 @@ export class PlayScene extends Phaser.Scene {
     if (isShown === this.answerPlates.length > 0) return;
     for (const plate of this.answerPlates) plate.destroy();
     this.answerPlates = [];
+    // 牌子打开的时候，点按只回答问题
+    this.lookControl.takeTaps(!isShown);
     if (!isShown) return;
     const { answers, signKeys } = storyById(neighbour.visit.story);
     this.answerPlates = answers.map((answer, choice) => {

@@ -1,4 +1,4 @@
-import { addPlate, addText, fitWidth, PALETTE, SIZES, toolTexture, wantTexture } from './art.js';
+import { addPlate, addText, fitWidth, followLook, PALETTE, SIZES, toolTexture, wantTexture } from './art.js';
 import { makeTouchTarget } from './controls.js';
 import { happen } from './feel.js';
 import { t } from './i18n.js';
@@ -65,6 +65,7 @@ export function openMorning(scene, week, labels, onOpen) {
   const shown = [null, ...forSale];
   const noToolWords = t(noToolKey(forSale, affordable), { control: t(labels.tool), number: TUNING.toolPlaces });
   const toolFrame = scene.add.rectangle(0, TOOL_Y, 92, 92).setStrokeStyle(6, PALETTE.spark);
+  followLook(toolFrame, () => toolFrame.setStrokeStyle(6, PALETTE.spark));
   const icons = new Map(
     shown.map((toolId, index) => {
       const x = centre + (index - (shown.length - 1) / 2) * TOOL_SPACING;

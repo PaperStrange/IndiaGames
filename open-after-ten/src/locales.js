@@ -14,6 +14,11 @@ export const resources = {
       goalSolo: 'Pay the rent 7 nights in a row',
       turnHint: 'Turn your device sideways to play',
       language: 'Language (L): {{name}}',
+      look: 'Look (C): {{name}}',
+      lookShort: 'C: {{name}}',
+      lookHouseLights: 'House lights',
+      lookLoudSlant: 'Loud Slant',
+      lookNegative: 'Negative',
 
       // 教学与控件
       lessonCut: '{{control}}: cut when the glow is under the knife',
@@ -140,6 +145,11 @@ export const resources = {
       goalSolo: '7晩続けて家賃を払おう',
       turnHint: '端末を横向きにして遊んでください',
       language: '言語 (L): {{name}}',
+      look: '見た目 (C): {{name}}',
+      lookShort: 'C: {{name}}',
+      lookHouseLights: '客席の明かり',
+      lookLoudSlant: '傾く光',
+      lookNegative: 'ネガ',
 
       lessonCut: '{{control}}: 光が包丁の下に来たら切る',
       lessonTurn: '{{control}}: 明かりが消える前に向きを変える',
@@ -261,6 +271,11 @@ export const resources = {
       goalSolo: '连续 7 晚付清房租',
       turnHint: '请把设备横过来再玩',
       language: '语言 (L)：{{name}}',
+      look: '画面 (C)：{{name}}',
+      lookShort: 'C：{{name}}',
+      lookHouseLights: '剧场灯光',
+      lookLoudSlant: '斜光',
+      lookNegative: '底片',
 
       lessonCut: '{{control}}：光到刀下面的时候切',
       lessonTurn: '{{control}}：趁他们的光没灭，转过去',

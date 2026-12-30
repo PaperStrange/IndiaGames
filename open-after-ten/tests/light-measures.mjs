@@ -18,7 +18,7 @@ const toLinear = (value) => (value / 255 <= 0.04045 ? value / 255 / 12.92 : ((va
 const linearOf = Float64Array.from({ length: 256 }, (unused, value) => toLinear(value));
 
 // CIE Lab，lightness 从 0（黑）到 100（白）
-function labOf(red, green, blue) {
+export function labOf(red, green, blue) {
   const [r, g, b] = [linearOf[red], linearOf[green], linearOf[blue]];
   const root = (value) => (value > 0.008856 ? Math.cbrt(value) : 7.787 * value + 16 / 116);
   const x = root((0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047);

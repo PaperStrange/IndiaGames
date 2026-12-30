@@ -5,7 +5,7 @@ import { PERSON_INKS } from './people.js';
 // 一个 look 是 src/looks/ 里的一个文件，由 src/looks/street.js 的 createStreetLook 建立，它 export 一个对象：
 //
 //   id       URL 开关 ?look=<id> 使用的名称，kebab-case
-//   nameKey  玩家读到的名称在 locales.js 里的 key
+//   nameKey  玩家在标题画面与一夜里读到的名称在 locales.js 里的 key
 //   inks     { 名称: '#rrggbb' }，这个 look 的全部颜色。其他部分只写颜色的名称
 //   steps    { 名称: '#rrggbb' }，光照在一个表面上的每一级颜色，由 inks 混合得到。名称与 inks 的不同，REQUIRED_STEPS 里的每一项都要有
 //   roles    { role: ink 的名称 }，ROLES 里的每一项。邻居、果子、控件等图形由 art.js 按 role 上色。
@@ -18,16 +18,20 @@ import { PERSON_INKS } from './people.js';
 //   figure   { width, height }，刀的图形的尺寸，单位是 world 像素
 //   players  一个玩家的刀：{ normal, cooling, dash }：能够落下时、卡住与休息时、减少动态效果时落下的样子。
 //            每一项是 (context, inks) => void，在 figure 大小的 canvas 2D context 里画出图形；inks 是上面的 inks
+//   personStyle  { shadow, rows }，人的画法，art.js 在绘制 texture 的时候读取。shadow 是人、机器部分与果子向右的影子的宽度，
+//            单位是 world 像素，0 是没有影子；rows 为 true 时，衣服背光的一面每隔一行方块使用 personDeep
 //   grounds  { title, play, pause, over }，每一项是 (scene, colors) => { layer, show }，在画面的其他对象之前画出背景。
 //            colors 是 inks 与 steps 合起来的 { 名称: '#rrggbb' }。背景的全部对象都在 layer 里，这是 Phaser 的一个 Layer。
 //            show(state) 画出这一刻的情况。pause 与 over 没有会改变的部分；over 读取 scene.result，那是账本刚写下的一行。
 //            title 的 state 是 { lights, step }，step 是窗户与前沿的灯走过的格数，停着的时候是 null。
 //            play 的 state 在每一帧给出一次：
-//            { servedWays, lostCount, lights, poolX, beamX, isDoorLit, isMorning, secondsLeft, ending, reducedMotion }，
+//            { servedWays, lostCount, lights, poolX, poolGrowth, beamX, isDoorLit, isMorning, isSearched, secondsLeft, ending, reducedMotion }，
+//            isSearched 从探照灯被叫来的时候开始，到光柱离开为止。
+//            poolGrowth 与每个光的 growth 是光向每一边变大的像素数，光一大一小地呼吸，可以省略，那时是 0。
 //            poolX 是刀照亮的木头的位置，beamX 是探照灯的光柱的位置，没有的时候是 null，isDoorLit 表示店门的窗户亮着，
 //            isMorning 表示店还没有开门，
 //            ending 是 null，一夜结束的时候是 'rentPaid' 或 'shopClosed'。
-//            lights 是每个亮着的人照在墙上的光，每一项是 { x, way, litShare, isFaced }：x 是他的位置，litShare 是亮着的方块的比例，
+//            lights 是每个亮着的人照在墙上的光，每一项是 { x, way, litShare, isFaced, growth }：x 是他的位置，litShare 是亮着的方块的比例，
 //            isFaced 表示光有完整的大小
 export const ROLES = ['ground', 'edge', 'wild', 'sealed', 'body', 'spark', 'control', 'meter'];
 
@@ -39,7 +43,7 @@ export const TEXT_ROLES = ['title', 'main', 'quiet', 'gain', 'loss', 'other'];
 const KNIFE_STATES = ['normal', 'cooling', 'dash'];
 const GROUND_SCENES = ['title', 'play', 'pause', 'over'];
 const PLATED_TEXT_ROLES = ['gain', 'loss', 'other'];
-const PARTS = ['inks', 'steps', 'roles', 'texts', 'figure', 'players', 'grounds'];
+const PARTS = ['nameKey', 'inks', 'steps', 'roles', 'texts', 'figure', 'players', 'personStyle', 'grounds'];
 // art.js 画人与果子时使用的 step
 const PERSON_STEPS = Object.keys(PERSON_INKS).filter((ink) => PERSON_INKS[ink] !== null);
 export const REQUIRED_STEPS = [...PERSON_STEPS, 'wildFlesh1', 'wildFlesh2', 'quietMint'];
@@ -83,6 +87,8 @@ export function checkLook(look) {
     if (text.plate !== undefined || PLATED_TEXT_ROLES.includes(role)) checkInk(text.plate, `texts.${role}.plate`);
   }
   for (const state of KNIFE_STATES) checkFunction(look.players[0]?.[state], `players[0].${state}`);
+  if (!(look.personStyle.shadow >= 0)) stop(`personStyle.shadow is ${look.personStyle.shadow}, expected a number of world px from 0`);
+  if (typeof look.personStyle.rows !== 'boolean') stop(`personStyle.rows is ${look.personStyle.rows}, expected true or false`);
   for (const key of GROUND_SCENES) checkFunction(look.grounds[key], `grounds.${key}`);
   return look;
 }
@@ -94,3 +100,6 @@ export function chooseLook(search) {
   if (look === undefined) throw new Error(`Unknown look "${id}", expected one of ${LOOKS.map((candidate) => candidate.id).join(', ')}`);
   return checkLook(look);
 }
+
+// LOOKS 里 look 后面的一个，最后一个的后面是第一个
+export const nextLook = (look) => checkLook(LOOKS[(LOOKS.indexOf(look) + 1) % LOOKS.length]);

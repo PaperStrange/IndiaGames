@@ -1,11 +1,12 @@
 // 全部 look 共用的街道：房子、墙、光、门、窗户、柜台、前沿的小灯与刀。一个 look 只写自己的颜色，与它要换掉的画法：
 //
-//   export const myLook = createStreetLook({ id, nameKey, inks, steps, roles, texts, figure, players, parts });
+//   export const myLook = createStreetLook({ id, nameKey, inks, steps, roles, texts, figure, players, personStyle, parts });
 //
 //   id, nameKey, inks          必须写。inks 的名称与 STREET_INKS 相同，另外的 ink 可以自己加
 //   steps                      可以省略。{ 名称: '#rrggbb' }，换掉或者加入光的几级，没有写的由 mixSteps 混合
 //   roles, texts               可以省略。写出的 role 换掉 STREET_ROLES 与 STREET_TEXTS 里同名的一项
 //   figure, players            可以省略。刀的图形与它的尺寸，没有写的时候是 KNIFE 与 KNIFE_DRAWINGS
+//   personStyle                可以省略。{ shadow, rows }，人的影子与衣服上的条纹，见 src/look.js，没有写的时候两样都没有
 //   parts                      可以省略。{ 名称: (context, colors, place) => void }，换掉 STREET_PARTS 里同名的一项
 //
 // part 画在 2D canvas 上，坐标是 world 像素，colors 是 inks 与 steps 合起来的 { 名称: '#rrggbb' }，place 是要画的位置，见 STREET_PARTS。
@@ -39,6 +40,8 @@ export function mixSteps(inks, own = {}) {
   return {
     // 没有光的墙，与墙上面的房子
     wall,
+    // 墙上的条纹，没有条纹的 look 里它与墙相同
+    wallStripe: wall,
     house: mixInks(inks.navy, inks.slate, 0.3),
     houseFar: mixInks(inks.navy, inks.slate, 0.2),
     // 墙上的光
@@ -184,8 +187,14 @@ export function fillBricks(context, color, light, area) {
 }
 
 // 一个人的光的两级椭圆，外面的一级在前。place 与 STREET_PARTS.light 的相同
-export const lightLevels = ({ x, y, reach }) =>
-  [1, PATCH.innerShare].map((share, level) => ({ x: x + level * PATCH.innerShift * reach, y, halfWidth: reach * PATCH.widthShare * share, halfHeight: reach * share }));
+// growth 是里面的一级向每一边变大的像素数
+export const lightLevels = ({ x, y, reach, growth = 0 }) =>
+  [1, PATCH.innerShare].map((share, level) => ({
+    x: x + level * PATCH.innerShift * reach,
+    y,
+    halfWidth: reach * PATCH.widthShare * share + level * growth,
+    halfHeight: reach * share + level * growth,
+  }));
 
 export function fillSeams(context, colors, { seamY }) {
   if (seamY === null) return;
@@ -215,12 +224,15 @@ export const STREET_PARTS = {
     context.fillRect(0, LEDGE.top, width, LEDGE.height);
   },
 
-  // 一扇窗。ink 是里面的光的名称，熄灭的窗是 null。place 是 { left, top, width, height, ink }，亮着的窗画在 (0, 0)，然后放到每一个位置
-  window(context, colors, { left, top, width, height, ink }) {
+  // 一扇窗。ink 是里面的光的名称，熄灭的窗是 null。isHalfClosed 为 true 时上面的一半拉下来，躲开探照灯。
+  // place 是 { left, top, width, height, ink, isHalfClosed }，亮着的窗画在 (0, 0)，然后放到每一个位置
+  window(context, colors, { left, top, width, height, ink, isHalfClosed }) {
     context.fillStyle = colors.grey;
     context.fillRect(left, top, width, height);
     context.fillStyle = colors[ink ?? 'navy'];
     context.fillRect(left + PIXEL / 2, top + PIXEL / 2, width - PIXEL, height - PIXEL);
+    context.fillStyle = colors.navy;
+    if (isHalfClosed) context.fillRect(left + PIXEL / 2, top + PIXEL / 2, width - PIXEL, height / 2 - PIXEL / 2);
     // 窗户中间的窗框
     context.fillStyle = colors.grey;
     context.fillRect(left + width / 2 - PIXEL / 4, top + PIXEL / 2, PIXEL / 2, height - PIXEL);
@@ -235,7 +247,8 @@ export const STREET_PARTS = {
   },
 
   // 一个人照在墙上的光，中心在 x 与 y，reach 是向上的距离，way 是 'wild' 或 'sealed'。它画在墙角的上面、门的左边。
-  // 中心左右 0.8 倍 reach 再加 LIGHT_MARGIN 以外的图形会被切掉。place 是 { way, x, y, reach, top, bottom, right }
+  // 中心左右 0.8 倍 reach 再加 LIGHT_MARGIN 以外的图形会被切掉。
+  // place 是 { way, x, y, reach, growth, litShare, isFaced, top, bottom, right }，litShare 与 isFaced 见 src/look.js
   light(context, colors, { way, top, bottom, right, ...place }) {
     const area = { top, bottom, right };
     lightLevels(place).forEach((light, level) => {
@@ -280,10 +293,13 @@ export const STREET_PARTS = {
   },
 
   // 刀照亮的木头，中心在 x。上边缘的一段最强，接缝留在光的上面。
-  // 中心左右 POOL.levels[0].halfWidth 再加 PIXEL 以外的图形会被切掉。place 与 wood 的相同，再加上 x
-  pool(context, colors, { x, top, bottom, width, seamY }) {
+  // 中心左右 POOL.levels[0].halfWidth 再加 PIXEL 以外的图形会被切掉。place 与 wood 的相同，再加上 x，
+  // 与里面的一级向每一边变大的像素数 growth
+  pool(context, colors, { x, growth, top, bottom, width, seamY }) {
     const area = { top: top + PIXEL, bottom, right: width };
-    for (const { step, ...size } of POOL.levels) fillLight(context, colors[step], { x, y: top + POOL.y, ...size }, area);
+    POOL.levels.forEach(({ step, halfWidth, halfHeight }, level) => {
+      fillLight(context, colors[step], { x, y: top + POOL.y, halfWidth: halfWidth + level * growth, halfHeight: halfHeight + level * growth }, area);
+    });
     fillLight(context, colors.cream, { x, y: top + POOL.y, ...POOL.levels[0] }, { top, bottom: top + PIXEL, right: width });
     fillSeams(context, colors, { seamY });
   },
@@ -441,7 +457,7 @@ function createGround(scene, lookId, parts, colors) {
     const key = bake(`still-${name}`, { left: 0, top: 0, width, height }, (context) => {
       parts.sky(context, colors, { sceneKey, width, height });
       if (hasHouses) parts.houses(context, colors, { width });
-      for (const place of windows) parts.window(context, colors, { ...place, ...WINDOW, ink: null });
+      for (const place of windows) parts.window(context, colors, { ...place, ...WINDOW, ink: null, isHalfClosed: false });
       if (hasWall) parts.wall(context, colors, { ...wall, corners });
       if (hasHouses) parts.door(context, colors, { ...wall, isLit: false, isMorning: false });
       parts.wood(context, colors, { ...counter, bottom: height, width });
@@ -456,15 +472,17 @@ function createGround(scene, lookId, parts, colors) {
     }
   };
 
-  // places 是窗户的左上角。返回的函数按 inkNames 点亮窗户，null 与没有写的是熄灭的窗
+  // places 是窗户的左上角。返回的函数按 inkNames 点亮窗户，null 与没有写的是熄灭的窗。isHalfClosed(index) 是亮着的窗有没有拉下一半
   const addWindows = (places) => {
     const box = { left: 0, top: 0, ...WINDOW };
     const images = places.map(({ left, top }) => addHidden(left, top));
-    return (inkNames) =>
+    return (inkNames, isHalfClosed = () => false) =>
       images.forEach((image, index) => {
         const ink = inkNames[index] ?? null;
         image.setVisible(ink !== null);
-        if (ink !== null) image.setTexture(bake(`window-${ink}`, box, (context) => parts.window(context, colors, { ...box, ink })));
+        if (ink === null) return;
+        const place = { ...box, ink, isHalfClosed: isHalfClosed(index) };
+        image.setTexture(bake(`window-${ink}-${place.isHalfClosed}`, box, (context) => parts.window(context, colors, place)));
       });
   };
 
@@ -477,14 +495,14 @@ function createGround(scene, lookId, parts, colors) {
       images.forEach((image, index) => {
         image.setVisible(index < shown.length);
         if (index >= shown.length) return;
-        const { x: seatX, way, litShare, isFaced } = shown[index];
+        const { x: seatX, way, litShare, isFaced, growth = 0 } = shown[index];
         const reach = Math.min(largestReach, PATCH.reach * Math.sqrt(litShare) * (isFaced ? 1 : PATCH.othersShare));
-        const place = { way, x: seatX + PATCH.x, y: counterTop + PATCH.y, reach, ...wall };
+        const place = { way, x: seatX + PATCH.x, y: counterTop + PATCH.y, reach, growth, litShare, isFaced, ...wall };
         const half = Math.ceil(reach * PATCH.widthShare) + LIGHT_MARGIN;
         const left = Math.max(0, place.x - half);
         const top = Math.max(place.top, Math.floor(place.y - reach) - LIGHT_MARGIN);
         const box = { left, top, width: Math.min(place.right, place.x + half) - left, height: counterTop - top };
-        image.setTexture(bake(`light-${way}-${seatX}-${counterTop}-${reach.toFixed(2)}`, box, (context) => parts.light(context, colors, place))).setPosition(left, top);
+        image.setTexture(bake(`light-${way}-${seatX}-${counterTop}-${reach.toFixed(2)}-${growth}`, box, (context) => parts.light(context, colors, place))).setPosition(left, top);
       });
     };
   };
@@ -514,14 +532,14 @@ function createGround(scene, lookId, parts, colors) {
     const counter = COUNTERS[sceneKey];
     const [{ halfWidth, halfHeight }] = POOL.levels;
     const image = addHidden(0, counter.top);
-    return (poolX) => {
+    return (poolX, growth = 0) => {
       image.setVisible(poolX !== null);
       if (poolX === null) return;
       const left = Math.max(0, poolX - halfWidth - PIXEL);
       const width = Math.min(SCREEN_WIDTH, poolX + halfWidth + PIXEL) - left;
       const height = Math.min(SCREEN_HEIGHT - counter.top, POOL.y + halfHeight + PIXEL);
-      const place = { ...counter, x: poolX, bottom: SCREEN_HEIGHT, width: SCREEN_WIDTH };
-      image.setTexture(bake(`pool-${sceneKey}-${poolX}`, { left, top: counter.top, width, height }, (context) => parts.pool(context, colors, place))).setX(left);
+      const place = { ...counter, x: poolX, growth, bottom: SCREEN_HEIGHT, width: SCREEN_WIDTH };
+      image.setTexture(bake(`pool-${sceneKey}-${poolX}-${growth}`, { left, top: counter.top, width, height }, (context) => parts.pool(context, colors, place))).setX(left);
     };
   };
 
@@ -568,12 +586,12 @@ function createGrounds(lookId, parts) {
       const showBeam = ground.addBeam(top);
       const showPool = ground.addPool('play');
       const showFootlights = ground.addFootlights();
-      const show = ({ servedWays, lostCount, lights, poolX, beamX, isDoorLit, isMorning, secondsLeft, ending, reducedMotion }) => {
-        showWindows(nightWindows({ servedWays, lostCount, ending }));
+      const show = ({ servedWays, lostCount, lights, poolX, poolGrowth = 0, beamX, isDoorLit, isMorning, isSearched, secondsLeft, ending, reducedMotion }) => {
+        showWindows(nightWindows({ servedWays, lostCount, ending }), () => isSearched);
         showLights(lights);
         showDoor(isDoorLit, isMorning);
         showBeam(beamX);
-        showPool(poolX);
+        showPool(poolX, poolGrowth);
         if (!reducedMotion) showFootlights(Math.floor((secondsLeft * 1000) / WALK_STEP_MILLISECONDS));
       };
       return { layer: ground.layer, show };
@@ -602,7 +620,7 @@ function createGrounds(lookId, parts) {
   };
 }
 
-export function createStreetLook({ id, nameKey, inks, steps, roles, texts, figure = { ...KNIFE }, players = [KNIFE_DRAWINGS], parts = {} }) {
+export function createStreetLook({ id, nameKey, inks, steps, roles, texts, figure = { ...KNIFE }, players = [KNIFE_DRAWINGS], personStyle = { shadow: 0, rows: false }, parts = {} }) {
   for (const name of STREET_INKS) if (!Object.hasOwn(inks, name)) throw new Error(`look "${id}": inks.${name} is missing`);
   for (const name of Object.keys(parts)) if (!Object.hasOwn(STREET_PARTS, name)) throw new Error(`look "${id}": parts.${name} is not a part of the street`);
   return {
@@ -614,6 +632,7 @@ export function createStreetLook({ id, nameKey, inks, steps, roles, texts, figur
     texts: { ...STREET_TEXTS, ...texts },
     figure,
     players,
+    personStyle,
     grounds: createGrounds(id, { ...STREET_PARTS, ...parts }),
   };
 }

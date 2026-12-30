@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { checkLook, chooseLook, REQUIRED_STEPS, ROLES, TEXT_ROLES } from '../src/look.js';
+import { resources } from '../src/locales.js';
+import { checkLook, chooseLook, nextLook, REQUIRED_STEPS, ROLES, TEXT_ROLES } from '../src/look.js';
 import { houseLights } from '../src/looks/house-lights.js';
 import { GAME_LOOK_ID, LOOKS } from '../src/looks/index.js';
 
@@ -15,6 +16,7 @@ test('every look in src/looks/ is complete and has its own id', () => {
 test('the steps of light of House lights are the mixtures of its look record', () => {
   assert.deepEqual(houseLights.steps, {
     wall: '#1d274a',
+    wallStripe: '#1d274a',
     house: '#2a355a',
     houseFar: '#212c50',
     coralWall1: '#5c3e4e',
@@ -47,6 +49,13 @@ test('?look= chooses a look, and without it the game uses its own', () => {
   assert.throws(() => chooseLook('?look=no-such-look'), /Unknown look "no-such-look"/);
 });
 
+test('the key C visits every look once and comes back to the first, and each look has a name in every language', () => {
+  const visited = LOOKS.map((unused, count) => Array.from({ length: count }).reduce(nextLook, LOOKS[0]));
+  assert.deepEqual(visited.map(({ id }) => id), ['house-lights', 'loud-slant', 'negative']);
+  assert.equal(nextLook(LOOKS.at(-1)), LOOKS[0]);
+  for (const { nameKey } of LOOKS) for (const [locale, { translation }] of Object.entries(resources)) assert.ok(translation[nameKey], `${locale}.${nameKey}`);
+});
+
 test('a look with a missing part or an unknown ink stops at the start and names the part', () => {
   const [look] = LOOKS;
   for (const role of ROLES) {
@@ -75,9 +84,11 @@ test('a look with a missing part or an unknown ink stops at the start and names 
   assert.throws(() => checkLook({ ...look, grounds: without(look.grounds, 'over') }), /grounds\.over is missing/);
   assert.throws(() => checkLook(without(look, 'id')), /id is missing/);
   assert.throws(() => checkLook({ ...look, id: 'Two Words' }), /id is missing or not in kebab-case/);
-  for (const part of ['inks', 'steps', 'roles', 'texts', 'figure', 'players', 'grounds']) {
+  for (const part of ['nameKey', 'inks', 'steps', 'roles', 'texts', 'figure', 'players', 'personStyle', 'grounds']) {
     assert.throws(() => checkLook(without(look, part)), new RegExp(`look "${look.id}": ${part} is missing`));
   }
+  assert.throws(() => checkLook({ ...look, personStyle: { shadow: -8, rows: false } }), /personStyle\.shadow is -8/);
+  assert.throws(() => checkLook({ ...look, personStyle: { shadow: 0 } }), /personStyle\.rows is undefined/);
   for (const size of ['width', 'height']) {
     assert.throws(() => checkLook({ ...look, figure: without(look.figure, size) }), new RegExp(`figure\\.${size} is undefined`));
   }
