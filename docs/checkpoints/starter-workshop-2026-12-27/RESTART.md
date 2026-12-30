@@ -42,6 +42,10 @@ Every finished piece of work is on the remote. The container of the workshop hol
    - F-3: the model of a rule is written as the real `step(state, inputs, seconds)` with its tuning in one object; the first playable round then stood 13 minutes after its row began.
    - F-8: a second cold play of 11 minutes belongs after the repairs of the first.
 
+   Findings from the routine queue, handed over on 30 December:
+   - No screen names the key 0, which saves the session log. In the starter it stands in `SAVE_CODES` of `src/session-log.js` and in `README.md`. The second cold plays of all three demos met this.
+   - The head of `tests/sound-render.js` gets a sentence on the two clocks: `Tone.Offline` puts the live context back before it renders, so `Tone.immediate()` in a callback reads the clock of the page, and music that compares its notes with it measures as silent. `src/sounds.js` reads the clock of the instrument (`synth.immediate()`), and `tests/sound-browser.mjs` stops when the measured music makes no sound. The lesson is card T-34 in `docs/knowledge/team-craft.md`, which reaches `main` with the routine queue's pull request before the freeze.
+
    For the pair of 2 January to name or leave: a key held through a pause does nothing afterwards. The starter does this on purpose and a check asks for it; a cold play by an agent called it a defect. It stays until a person's hands say otherwise.
 
    And two findings of Practice 6 (`docs/jam-readiness-2026-12-23/PLAN.md` on `main`, "What Practice 6 measured"):
