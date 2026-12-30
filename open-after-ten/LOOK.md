@@ -74,19 +74,19 @@ Each body with its sign is 144 wide (seat − 136 to seat + 8), y 276 to 476, in
 
 A stranger who arrives while the same stranger waits or leaves takes a free body of the four. The choice belongs to the picture.
 
-Checks: five or six colours cover 90% of a face with light on it, four or five of a face without light, where five inks are all there is. With light the lit half of the skin, read without navy and cream, is 10 or more steps of lightness above the other; without light the halves are at most 3 apart. One further ink, slate with 40% navy (`#444f7b`), may stand inside a figure, away from its outline and its jaw. The white of an eye and the mark have 7 to 1 or more on their ground; the line of a closed eye has 3 to 1 on the skin. The face fills 0.55% of the picture or more and shares no pixel with the knife. All 28 pairs overlap by 0.65 or less in the outline of rows 0 to 12, head and sign. No body or sign touches a part, a wanted fruit, a body of another seat, the roof box or its lid. In a played night no two seats show the same body. Three people at 8 blocks: 16% or more of the picture between lightness 33 and 72. The band begins at 33 because the inner step of coral light on the wall has a lightness of 33.2 and that of the wood 34.7. Read from 35, the band of the study, the same picture has 10.5%, against 9.3% at `02fb8ff`.
+Checks: five or six colours cover 90% of a face with light on it, four or five of a face without light, where five inks are all there is. With light the lit half of the skin, read without navy and cream, is 10 or more steps of lightness above the other; without light the halves are at most 3 apart. One further ink, slate with 40% navy (`#444f7b`), may stand inside a figure, away from its outline and its jaw. The white of an eye and the mark have 7 to 1 or more on their ground; the line of a closed eye has 3 to 1 on the skin. The face fills 0.55% of the picture or more and shares no pixel with the knife. All 28 pairs overlap by 0.65 or less in the outline of rows 0 to 12, head and sign. No body or sign touches a part, a wanted fruit, a body of another seat, the roof box or its lid. In a played night no two seats show the same body. Three people at 8 blocks: 16% or more of the picture between lightness 33 and 72. The band begins at 33 because the lit step of the wood has a lightness of 34.7. With each faced place in turn the picture has 19.7% to 21.4% from 33. Read from 35, the band of the study, it has 12.3% to 15.3%, against 9.3% at `02fb8ff`.
 
 ### C5. A street that the light finds
 
-As the direction describes it: six houses, the ledge at y 224 to 232, corners and one door frame in grey, brick courses inside a patch. The door stands at x 1208 to 1272, y 236 to 476, in the last house. Its window is x 1224 to 1256, y 284 to 332, dark while a night runs and lit in cream during a farewell. The sign hangs above it with its right end at x 1272. Osric's gift stands on a roof, centre (1080, 104), clear of every window.
+As the direction describes it: six houses, the ledge at y 224 to 232, corners and one door frame in grey, brick courses inside a patch. The door stands at x 1208 to 1272, y 236 to 476, in the last house. Its window is x 1224 to 1256, y 284 to 332, dark while a night runs and lit in cream during a farewell. The sign hangs above it with its right end at x 1272. Osric's gift stands on a roof, centre (1026, 106), clear of every window and of the volume line.
 
 Checks: every window inside a house. Three roof heights or more. Largest rectangle without an edge between y 64 and 476: 10% of the picture or less with nobody, one person and three. 30% or more of the cells without edges. Slate 3 to 1 on the wall. The window of the door is visible in full on a full night with a farewell.
 
 ### C6. The counts take one row
 
-Coins, rent, goal and time in one row beside the two controls. The best week moves to the pause screen. The search line stands at y 100. With reduced motion the search ring rests at x 488.
+Coins, rent, goal and time in one row at y 52, level with the two controls; it reaches down to y 72. The bar of the shelf is slate. The best week moves to the pause screen. The search line stands at y 100 and is at most 712 wide. With reduced motion the search ring rests at x 488.
 
-Checks: while a night runs, no text that stands still between y 64 and 224, apart from the door sign, the meter's penalty and the speech of a near view. The row and the two controls hold 12% or less of the tiles with detail with one person. The layout suite passes in three languages.
+Checks: while a night runs, no text that stands still between y 76 and 224, apart from the door sign, the meter's penalty and the speech of a near view. The row and the two controls hold 12% or less of the tiles with detail with one person. The layout suite passes in three languages.
 
 ### C7. The person who asks comes near
 
@@ -96,7 +96,7 @@ Checks: head 184 to 200 high (26% to 28% of the picture), shoulders 64 or more. 
 
 ### C8. The light stands on every page
 
-As the direction describes it. The morning light at the door lies in x 1144 to 1280, y 232 to 476, in the one cream step, and goes when the shop opens.
+As the direction describes it. On the title the name stands at y 168 and its line at y 268. The morning light at the door lies in x 1144 to 1280, y 232 to 476, in the one cream step, and goes when the shop opens.
 
 Checks: pixels in named light steps above zero on the title, in play, on the morning page and on every page of the ledger. Every text on a lit step keeps 4.5 to 1.
 
