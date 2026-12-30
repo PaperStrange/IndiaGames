@@ -10,7 +10,7 @@ import { chromium } from 'playwright';
 import { LOCALES, resources } from '../src/locales.js';
 import { houseLights, mixInks } from '../src/looks/house-lights.js';
 import { PARTS, WAYS } from '../src/neighbours.js';
-import { PEOPLE, personRects } from '../src/people.js';
+import { FACE_BLOCK, PEOPLE, personRects } from '../src/people.js';
 import { createNeighbour, createRoundState, SHELF } from '../src/rules.js';
 import { storyById, visitsOfNight } from '../src/stories.js';
 import { TUNING } from '../src/tuning.js';
@@ -371,7 +371,9 @@ function measureNearView(shape, picture) {
     const area = areaOf(shape.subarray(y * picture.width, (y + 1) * picture.width));
     if (area <= neck.area) neck = { bottom: y + 1, area };
   }
-  return { head: neck.bottom - bounds.y, shoulders: bounds.y + bounds.height - neck.bottom };
+  // 头与肩膀的上面各有一圈描边，它不算在高度里
+  const shoulderTop = neck.bottom + EDGE;
+  return { head: shoulderTop - (bounds.y + EDGE), shoulders: bounds.y + bounds.height - shoulderTop };
 }
 
 // 街道上的窗户：墙的上面，大小像一扇窗的一块 grey、coral 或 mint
@@ -635,6 +637,7 @@ const CHANGES = {
       const alone = (person, details = {}) => nightScreen([null, { person, part: 'hand', way: 'wild', ...details }, null], { place: 1 });
 
       const bodies = {};
+      const outlines = {};
       const measures = [];
       for (const person of PEOPLE) {
         const states = {};
@@ -649,6 +652,8 @@ const CHANGES = {
         await open({ ...screen, stage: { round: { ...stage.round, seats: [null, null, null] }, happenings: [...stage.happenings, sale] } });
         states.served = await readPart('body');
         bodies[person] = shapeOf(states.waiting);
+        // 描边不算在外形里，listOverlaps 把外形里面的 navy 填满
+        outlines[person] = without(bodies[person], maskOfColors(states.waiting, [inks.navy]));
         measures.push({ person, ...measureFace(person, states), ...measureBody(states) });
       }
       const every = (rule, isWithin, describe, limit) =>
@@ -675,7 +680,7 @@ const CHANGES = {
       const farewellLight = areaOf(maskOfColors(farewell, LIT_BODY));
       check('the farewell figure takes the light', farewellLight > 0, `${farewellLight} px`, 'above 0 px');
 
-      const [overlap] = listOverlaps(Object.fromEntries(Object.entries(bodies).map(([person, shape]) => [person, blocksOf(shape, knife, SIGN_ROWS, BLOCK)])));
+      const [overlap] = listOverlaps(Object.fromEntries(Object.entries(outlines).map(([person, shape]) => [person, blocksOf(shape, knife, SIGN_ROWS, FACE_BLOCK)])));
       check('head and sign of the most alike of 28 pairs', overlap.overlap <= 0.65, `${overlap.names.join(' and ')} ${overlap.overlap.toFixed(2)}`, 'an overlap of 0.65 or less');
 
       // 每个人的图形在每个位置都相同，所以别的位置上的东西是中间的那一个左右移动一个位置
@@ -701,12 +706,13 @@ const CHANGES = {
       );
       check('a body or sign on a part, a wanted fruit, another body or the roof box', touches.length === 0, touches.length === 0 ? '0 px' : touches.slice(0, 3).map(({ words, area }) => `${words} ${area} px`).join(', '), '0 px');
 
+      // wild 与 sealed 的光亮度不同，所以三个人想要的果子有四种组合
       const shares = [];
-      for (const place of [0, 1, 2]) {
-        await open(nightScreen(threePeople(8), { place }));
-        shares.push(shareOfLightness(await readWhole(page), 35, 72));
+      for (const ways of [['wild', 'wild', 'wild'], ['wild', 'sealed', 'wild'], ['sealed', 'wild', 'sealed'], ['sealed', 'sealed', 'sealed']]) {
+        await open(nightScreen(threePeople(8, ways), { place: 1 }));
+        shares.push({ sealedCount: ways.filter((way) => way === 'sealed').length, share: shareOfLightness(await readWhole(page), 35, 72) });
       }
-      check('three people with 8 blocks: the picture between lightness 35 and 72', Math.min(...shares) >= 0.16, shares.map(percent).join(', '), '16% or more');
+      check('three people with 8 blocks: the picture between lightness 35 and 72', shares.every(({ share }) => share >= 0.16), shares.map(({ sealedCount, share }) => `${percent(share)} with ${sealedCount} of 3 sealed`).join(', '), '16% or more');
     });
 
     const { twins, readCount } = await playFirstNight();
