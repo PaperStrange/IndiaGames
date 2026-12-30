@@ -74,6 +74,7 @@ export const lostKey = (seat) => `lost ${seat}`;
 export const arrivalKey = (seat) => `arrival ${seat}`;
 export const HALVES_KEY = 'halves';
 export const CLOSING_KEY = 'closing windows';
+export const NEW_WINDOW_KEY = 'new window';
 export const ENDING_KEY = 'ending';
 const leavingKey = (seat) => `leaving ${seat}`;
 const SWEEP_KEY = 'sweep';
@@ -319,12 +320,13 @@ export const EFFECTS = {
     scene.clock.run(coinsText, milliseconds, grow, () => coinsText.setScale(1));
   },
 
-  // 得到果子的人点亮自己家的窗户，窗户的四周有一个框；减少动态效果时框从开始就在
+  // 得到果子的人点亮自己家的窗户，窗户的四周有一个框；减少动态效果时框从开始就在。
+  // scene 用 clock.elapsed(NEW_WINDOW_KEY) 知道这扇窗什么时候亮起
   openWindow(scene, { delayMilliseconds, milliseconds }, { homeWindow }) {
     if (homeWindow === null) return;
     const isStill = prefersReducedMotion();
     const frame = scene.add.image(homeWindow.x, homeWindow.y, 'window-frame');
-    runImage(scene, frame, milliseconds, (image, elapsed) => image.setVisible(isStill || elapsed >= delayMilliseconds));
+    runImage(scene, frame, milliseconds, (image, elapsed) => image.setVisible(isStill || elapsed >= delayMilliseconds), NEW_WINDOW_KEY);
   },
 
   // 探照灯的光柱从右向左扫过柜台；减少动态效果时，光柱在刀的位置上停留同样的时间

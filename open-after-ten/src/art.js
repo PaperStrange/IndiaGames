@@ -368,7 +368,7 @@ function createPartTextures(graphics) {
 // 一个站在柜台后面的邻居，座位在 x，柜台的上边缘在 y 下面 COUNTER_BELOW 像素：身体在左边，他的机器部分放在柜台上，一只手臂连着两者。
 // 身体、头与放在柜台上的手各是一个 image。机器部分的光照在他们与手臂上。返回的 container 的 data 里有 person 与 part。
 // setLight(light) 换成此刻的光，light 是 { way, litCount, mood, isBlinking }：way 是 null 时光是 sealed 的颜色；
-// mood 是 'worried' 时机器部分的四周有一圈亮边；isBlinking 是闪烁里变暗的半拍，那时亮边不显示。
+// mood 是 'worried' 时机器部分的四周有一圈亮边；isBlinking 是亮边闪烁时不显示的半拍，机器部分自己一直完整地显示。
 // setDark(isDark) 让身体与手臂上的光熄灭，再回来，机器部分的方块不变。
 // setNear(isNear) 让身体换成靠近的样子，再换回来，返回此刻看得见的靠近的头，没有时是 null。只有故事里的人能靠近。
 // setRest({ seconds, gaze, isStill }) 是等着的人这一刻的样子，每一帧调用一次，参数的说明在 people.js 的 restPose；没有调用过的时候他静止。
@@ -423,7 +423,7 @@ export function addNeighbourFigure(scene, x, y, { person, part }) {
     const { litCount, mood, isBlinking } = current;
     const way = current.way ?? 'sealed';
     const light = personLight(way, litCount, isInDark);
-    image.setTexture(partTexture(part, way, litCount)).setAlpha(isBlinking ? 0.45 : 1);
+    image.setTexture(partTexture(part, way, litCount));
     // 光熄灭的人的机器部分倒向一边，亮边不跟着它，所以那时没有亮边
     alarm.setVisible(mood === 'worried' && !isBlinking && act.name !== 'lost');
     arm.setTexture(armTexture(light));

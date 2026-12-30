@@ -18,6 +18,8 @@ const NEWS_Y = [252, 298];
 const SIGN_LABEL_Y = 342;
 // 消息与招牌的说明靠得近，每一行上下只留这么多空处
 const LINE_PADDING_Y = 2;
+// 墙角的竖线从这几行的后面经过，所以它们使用 gain 的底板，文字的左右各留 LINE_PADDING_X
+const LINE_PADDING_X = 14;
 const SIGN_Y = 418;
 const SIGN_RISE = { height: 4, seconds: 1 };
 const TOOL_Y = 520;
@@ -49,8 +51,8 @@ export function openMorning(scene, week, labels, onOpen) {
   };
 
   addLine(TITLE_Y, t('morning', { number: week.nightNumber }), 36, 'gain');
-  night.news.forEach((key, index) => addLine(NEWS_Y[index], t(key), 30).setPadding(0, LINE_PADDING_Y));
-  addLine(SIGN_LABEL_Y, t('signOnDoor', { control: t(labels.sign) }), SIZES.smallestText, 'quiet').setPadding(0, LINE_PADDING_Y);
+  night.news.forEach((key, index) => addLine(NEWS_Y[index], t(key), 30, 'gain').setPadding(LINE_PADDING_X, LINE_PADDING_Y));
+  addLine(SIGN_LABEL_Y, t('signOnDoor', { control: t(labels.sign) }), SIZES.smallestText, 'gain').setPadding(LINE_PADDING_X, LINE_PADDING_Y);
 
   const state = { sign: week.sign, toolIndex: 0, secondsLeft: TUNING.morningSeconds };
   let isOpen = false;

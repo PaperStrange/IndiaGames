@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { houseLights } from '../src/looks/house-lights.js';
-import { bodyRects, EDGE_WIDTH, FACE_BLOCK, FACE_OF_MOOD, handRects, headRects, LIGHTS, PEOPLE, PERSON_INKS, peopleIn, personRects, VIEWS } from '../src/people.js';
+import { actPose, bodyRects, EDGE_WIDTH, FACE_BLOCK, FACE_OF_MOOD, handRects, headRects, LIGHTS, PEOPLE, PERSON_INKS, peopleIn, personRects, restPose, VIEWS } from '../src/people.js';
 import { contrast, outlineOverlap } from './look-measures.mjs';
 
 // LOOK.md 的 C4 与 C7 里不需要浏览器的检查。坐标的原点是座位的 x 与柜台的上边缘，柜台在 y 476
@@ -254,6 +254,21 @@ test('the mouth has another shape in every mood, and nothing covers it or the ma
           assert.ok(difference >= 96, `${view} ${person}: two mouths differ by ${difference} pixels`);
         }
       });
+    }
+  }
+});
+
+test('the raised hand of a served person stays away from the mouth, in the jump and while standing', () => {
+  const still = { seconds: 0, gaze: 'down', isStill: true };
+  // Wenna 与 stranger-0 的手停在肩膀旁边（LOOK.md 的 P7）
+  const lifted = PEOPLE.filter((person) => !['baker', 'stranger-0'].includes(person));
+  for (const person of lifted) {
+    const standing = restPose(person, still, 'served', 8);
+    for (const pose of [standing, actPose(person, 'served', 0, standing, 'far')]) {
+      const placed = (rects, x, y) => boxOf([...cellsOf(rects).values()].map((cell) => ({ x: cell.x + x, y: cell.y + y })));
+      const mouth = placed(headRects(person, pose.face).filter(({ piece }) => piece === 'mouth'), pose.headX, pose.headY);
+      const hand = placed(handRects(person, pose.hand), pose.handX, pose.handY);
+      assert.ok(!isOverlapping(mouth, hand), `${person}: the hand reaches the mouth`);
     }
   }
 });

@@ -148,7 +148,7 @@ const MEASURED_SECONDS = 6;
 const LARGEST_MOVING_SHARE = 0.25;
 const RESTS = {
   title: { screen: titleScreen, areas: 4, share: 0.04 },
-  'three people': { screen: nightScreen(customers('wild', 'sealed', 'wild')), areas: 4, share: 0.035 },
+  'three people': { screen: nightScreen(customers('wild', 'sealed', 'wild')), areas: 4, share: 0.025 },
   nobody: { screen: nightScreen([null, null, null]), areas: 2, share: 0.01 },
   morning: { screen: morningScreen, areas: 2, share: 0.01 },
   'ledger of night 1': { screen: ledgerScreen(1), areas: 2, share: 0.01 },
@@ -241,7 +241,9 @@ const RULES = {
     const readMoment = () =>
       usual.page.evaluate(() => {
         const { children, coinsText } = window.game.scene.getScene('play');
-        return { scale: coinsText.scale, frames: children.list.filter((object) => object.texture?.key === 'window-frame' && object.visible).map(({ width, height }) => `${width} x ${height}`) };
+        const { windowInks, state, newWindowIndex, clock } = window.game.scene.getScene('play');
+        const inks = windowInks.call(window.game.scene.getScene('play'), { servedWays: state.servedWays, lostCount: state.lostCount, ending: null }, clock.seconds);
+        return { isWindowLit: inks[newWindowIndex] !== null, scale: coinsText.scale, frames: children.list.filter((object) => object.texture?.key === 'window-frame' && object.visible).map(({ width, height }) => `${width} x ${height}`) };
       });
     const early = await readMoment();
     await usual.stepper.step(stepAt(500 - 350));
@@ -249,6 +251,7 @@ const RULES = {
     const halvesLeft = (await readHalves()).length;
     check('the halves are gone', halvesLeft === 0, `${halvesLeft} at 500 ms`, 'none after 420 ms');
     check('the frame around the new window', early.frames.length === 0 && late.frames.join() === '80 x 64', `${early.frames.length} at 350 ms, ${late.frames.join()} at 500 ms`, 'one of 80 x 64 from 480 ms');
+    check('the new window is dark until its frame shows', !early.isWindowLit && late.isWindowLit, `lit: ${early.isWindowLit} at 350 ms, ${late.isWindowLit} at 500 ms`, 'dark before 480 ms, then lit');
     check('the count of the coins grows while they arrive', late.scale === 1.25, `${late.scale} at 500 ms`, '1.25');
     const calm = await act(still, screen, { change: GLOW_AT_KNIFE, press: KEYS.act, readAt: [67, 100] });
     const frames = (await readObjects(still.page, 'window-frame')).length;

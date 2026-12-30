@@ -1134,7 +1134,8 @@ const CHANGES = {
               .map((text) => {
                 const { width: across, height: down } = text.canvas;
                 const { data } = text.context.getImageData(0, 0, across, down);
-                const rows = Array.from({ length: down }, (unused, y) => y).filter((y) => data.subarray(y * across * 4, (y + 1) * across * 4).some((value, at) => at % 4 === 3 && value > 40));
+                // 文字是 cream，底板是 navy，所以红色的一项大于 128 的像素属于笔画
+                const rows = Array.from({ length: down }, (unused, y) => y).filter((y) => data.subarray(y * across * 4, (y + 1) * across * 4).some((value, at) => at % 4 === 0 && value > 128));
                 const { y: top } = text.getBounds();
                 return { first: top + rows[0], last: top + rows.at(-1) };
               })
