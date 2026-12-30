@@ -1,12 +1,13 @@
 // 全部 look 共用的街道：房子、墙、光、门、窗户、柜台、前沿的小灯与刀。一个 look 只写自己的颜色，与它要换掉的画法：
 //
-//   export const myLook = createStreetLook({ id, nameKey, inks, steps, roles, texts, figure, players, personStyle, parts });
+//   export const myLook = createStreetLook({ id, nameKey, inks, steps, roles, texts, figure, players, personStyle, lightShape, parts });
 //
 //   id, nameKey, inks          必须写。inks 的名称与 STREET_INKS 相同，另外的 ink 可以自己加
 //   steps                      可以省略。{ 名称: '#rrggbb' }，换掉或者加入光的几级，没有写的由 mixSteps 混合
 //   roles, texts               可以省略。写出的 role 换掉 STREET_ROLES 与 STREET_TEXTS 里同名的一项
 //   figure, players            可以省略。刀的图形与它的尺寸，没有写的时候是 KNIFE 与 KNIFE_DRAWINGS
 //   personStyle                可以省略。{ shadow, rows }，人的影子与衣服上的条纹，见 src/look.js，没有写的时候两样都没有
+//   lightShape                 可以省略。一个人的光占的范围与它的时刻，与 parts.light 一起换掉，见 OVAL_LIGHT
 //   parts                      可以省略。{ 名称: (context, colors, place) => void }，换掉 STREET_PARTS 里同名的一项
 //
 // part 画在 2D canvas 上，坐标是 world 像素，colors 是 inks 与 steps 合起来的 { 名称: '#rrggbb' }，place 是要画的位置，见 STREET_PARTS。
@@ -100,9 +101,8 @@ export const STREET_TEXTS = {
 export const PATCH = { x: 24, y: -70, reach: 205, othersShare: 0.9, widthShare: 0.8, innerShare: 0.62, innerShift: 0.24, top: -244, right: 1200 };
 // 标题画面上光的 reach 最多这么大，它停在文字的下面
 const TITLE_REACH = 122;
-const PATCH_STEPS = { wild: ['coralWall1', 'coralWall2'], sealed: ['mintWall1', 'mintWall2'] };
-const PATCH_PHASE_SECONDS = 0.125;
-const FULL_INKS = { wild: 'coral', sealed: 'mint' };
+export const PATCH_STEPS = { wild: ['coralWall1', 'coralWall2'], sealed: ['mintWall1', 'mintWall2'] };
+export const FULL_INKS = { wild: 'coral', sealed: 'mint' };
 // 光熄灭的人后面的柱子的宽度，它的中心在座位的左边，那里是他的身体
 const LOSS_COLUMN = { width: 200, left: 64 };
 
@@ -151,7 +151,7 @@ export const MORNING_LIGHT = { x: 1240, y: 340, halfWidth: 96, halfHeight: 152 }
 // 每个画面一项：top 是柜台的上边缘，seamY 是木头上面一排接缝的位置，null 是没有接缝
 export const COUNTERS = { title: { top: 536, seamY: 624 }, play: { top: 476, seamY: 628 }, over: { top: 644, seamY: null } };
 
-const FOOTLIGHT_COUNT = 40;
+export const FOOTLIGHT_COUNT = 40;
 const FOOTLIGHT_GROUP = 4;
 // 前沿的灯与标题画面的窗户每隔这么久走一格
 export const WALK_STEP_MILLISECONDS = 400;
@@ -200,10 +200,51 @@ export const lightLevels = ({ x, y, reach, innerGrowth = 0 }) =>
     halfHeight: reach * share + level * innerGrowth,
   }));
 
+// 斜着的一块，左右两边平行，边缘有过渡色。它在高度 y 上的中心是 x，左右各 halfWidth；
+// 每往上一个像素，中心向右移动 lean 个像素，lean 是负数时向左
+export function fillSlanted(context, color, { x, y, halfWidth, lean }, { top, bottom }) {
+  const middleAt = (height) => x + (y - height) * lean;
+  context.fillStyle = color;
+  context.beginPath();
+  context.moveTo(middleAt(top) - halfWidth, top);
+  context.lineTo(middleAt(top) + halfWidth, top);
+  context.lineTo(middleAt(bottom) + halfWidth, bottom);
+  context.lineTo(middleAt(bottom) - halfWidth, bottom);
+  context.fill();
+}
+
+// 椭圆的一块 { x, y, halfWidth, halfHeight }，边缘有过渡色，只画在 area 里
+export function fillOval(context, color, { x, y, halfWidth, halfHeight }, { top, bottom, right }) {
+  context.save();
+  context.beginPath();
+  context.rect(0, top, right, bottom - top);
+  context.clip();
+  context.fillStyle = color;
+  context.beginPath();
+  context.ellipse(x, y, halfWidth, halfHeight, 0, 0, 2 * Math.PI);
+  context.fill();
+  context.restore();
+}
+
 export function fillSeams(context, colors, { seamY }) {
   if (seamY === null) return;
   context.fillStyle = colors.navy;
   for (const column of range(SCREEN_WIDTH / (PIXEL * 8))) context.fillRect(column * PIXEL * 8 + PIXEL / 2, seamY - PIXEL / 2, PIXEL * 7, PIXEL);
+}
+
+// 店门与它的窗户，四周没有光。place 与 STREET_PARTS.door 的相同
+export function drawDoor(context, colors, { isLit }) {
+  const { left, top, width, height, frame, window: pane } = DOOR;
+  context.fillStyle = colors.grey;
+  context.fillRect(left, top, width, height);
+  context.fillStyle = colors.wall;
+  context.fillRect(left + frame, top + frame, width - 2 * frame, height - frame);
+  context.fillStyle = isLit ? colors.cream : colors.navy;
+  context.fillRect(pane.left, pane.top, pane.width, pane.height);
+  // 窗户的十字窗框
+  context.fillStyle = colors.grey;
+  context.fillRect(pane.left + 14, pane.top, 4, pane.height);
+  context.fillRect(pane.left, pane.top + 20, pane.width, 4);
 }
 
 // 前沿的灯在 seconds 的 phase，每 WALK_STEP_MILLISECONDS 走一格
@@ -255,10 +296,10 @@ export const STREET_PARTS = {
     for (const x of corners) context.fillRect(x - PIXEL / 2, top, PIXEL, bottom - top);
   },
 
-  // 一个人照在墙上的光，中心在 x 与 y，reach 是向上的距离，way 是 'wild' 或 'sealed'。它画在墙角的上面、门的左边。
-  // 中心左右 0.8 倍 reach 再加 LIGHT_MARGIN 以外的图形会被切掉。
-  // place 是 { way, x, y, reach, innerGrowth, isFullInk, phase, litShare, isFaced, top, bottom, right }：
-  // litShare、isFaced 与 isFullInk 见 src/look.js；phase 从 0 数到 createStreetLook 的 patchPhases 减 1，每 PATCH_PHASE_SECONDS 前进一格
+  // 一个人照在墙上的光，中心在 x 与 y，way 是 'wild' 或 'sealed'。它画在墙角的上面、门的左边。lightShape.boundsOf 以外的图形会被切掉。
+  // place 是 { way, x, y, reach, fullReach, innerGrowth, isFullInk, phase, litShare, isFaced, outerShare, top, bottom, right }：
+  // reach 是这一刻向上的距离，fullReach 是方块全部亮着、光全部打开时的距离；innerGrowth 与 phase 来自 lightShape.momentOf；
+  // litShare、isFaced、outerShare 与 isFullInk 见 src/look.js
   light(context, colors, { way, top, bottom, right, ...place }) {
     const area = { top, bottom, right };
     const [outer, inner] = PATCH_STEPS[way];
@@ -280,17 +321,7 @@ export const STREET_PARTS = {
   door(context, colors, { isLit, isMorning, growth, top: wallTop, bottom, width: right }) {
     const { halfWidth, halfHeight, ...middle } = MORNING_LIGHT;
     if (isMorning) fillLight(context, colors.creamWall, { ...middle, halfWidth: halfWidth + growth, halfHeight: halfHeight + growth }, { top: wallTop, bottom, right });
-    const { left, top, width, height, frame, window: pane } = DOOR;
-    context.fillStyle = colors.grey;
-    context.fillRect(left, top, width, height);
-    context.fillStyle = colors.wall;
-    context.fillRect(left + frame, top + frame, width - 2 * frame, height - frame);
-    context.fillStyle = isLit ? colors.cream : colors.navy;
-    context.fillRect(pane.left, pane.top, pane.width, pane.height);
-    // 窗户的十字窗框
-    context.fillStyle = colors.grey;
-    context.fillRect(pane.left + 14, pane.top, 4, pane.height);
-    context.fillRect(pane.left, pane.top + 20, pane.width, 4);
+    drawDoor(context, colors, { isLit });
   },
 
   // 光柱照在墙上的一段，中心在 x，在每个人的后面。place 是 { x, top, bottom }
@@ -408,8 +439,16 @@ export function titleWindows(step) {
 
 // Phaser 的 FilterMode.NEAREST：背景的方块在小数的位置上仍然没有过渡色
 const NEAREST_FILTER = 1;
-// 光的 texture 比默认的椭圆多出这么多，给一个 look 自己的边缘
-const LIGHT_MARGIN = 24;
+
+// 一个人的光怎样变成 texture。同样的 place 使用同一张 texture，所以两个函数都只留下会改变图形的部分。
+//   hasWallGrid              true 表示图形里有按墙的位置排列的东西，例如砖，这时每个座位有自己的 texture
+//   momentOf(light, seconds) 返回这一刻的 { innerGrowth, phase }，light 的形状见 src/look.js；seconds 一直是 0 表示画面站着不动
+//   boundsOf(place)          返回图形的范围 { left, right, top }，place 见 STREET_PARTS.light；下面到柜台为止，超出墙的部分自动切掉
+const OVAL_LIGHT = {
+  hasWallGrid: true,
+  momentOf: ({ innerGrowth }) => ({ innerGrowth, phase: 0 }),
+  boundsOf: ({ x, y, reach }) => ({ left: x - reach * PATCH.widthShare - 2 * PIXEL, right: x + reach * PATCH.widthShare + 2 * PIXEL, top: y - reach - 2 * PIXEL }),
+};
 const FOOTLIGHT_PLACE = { top: SCREEN_HEIGHT - PIXEL, bottom: SCREEN_HEIGHT };
 
 const toNumber = (color) => Number.parseInt(color.slice(1), 16);
@@ -446,7 +485,7 @@ function runsOf(texture) {
 
 // 一个 scene 的背景：一个 layer，里面从后到前是一张张 Image，每个 add 函数加上一层。
 // look 的 id 在每个 texture 的名称里，所以几个 look 的 texture 同时存在
-function createGround(scene, { lookId, parts, patchPhases }, colors) {
+function createGround(scene, { lookId, parts, lightShape }, colors) {
   const layer = scene.add.layer();
 
   // 画在 box（world 坐标的矩形）里的 texture 的名称，第一次用到的时候画出
@@ -512,19 +551,26 @@ function createGround(scene, { lookId, parts, patchPhases }, colors) {
     const images = range(count).map(() => addHidden(0, 0));
     const wall = { top: counterTop + PATCH.top, bottom: counterTop, right: PATCH.right };
     return (lights, seconds) => {
-      const phase = Math.floor(seconds / PATCH_PHASE_SECONDS) % patchPhases;
-      const shown = lights.filter(({ litShare }) => litShare > 0);
+      const shown = lights.filter(({ litShare, outerShare }) => litShare > 0 && outerShare !== 0);
       images.forEach((image, index) => {
         image.setVisible(index < shown.length);
         if (index >= shown.length) return;
-        const { x: seatX, way, litShare, isFaced, outerShare = 1, innerGrowth = 0, isFullInk = false } = shown[index];
-        const reach = Math.min(largestReach, PATCH.reach * Math.sqrt(litShare) * (isFaced ? 1 : PATCH.othersShare)) * outerShare;
-        const place = { way, x: seatX + PATCH.x, y: counterTop + PATCH.y, reach, innerGrowth, isFullInk, phase, litShare, isFaced, ...wall };
-        const half = Math.ceil(reach * PATCH.widthShare) + LIGHT_MARGIN;
-        const left = Math.max(0, place.x - half);
-        const top = Math.max(place.top, Math.floor(place.y - reach) - LIGHT_MARGIN);
-        const box = { left, top, width: Math.min(place.right, place.x + half) - left, height: counterTop - top };
-        image.setTexture(bake(`light-${way}-${seatX}-${counterTop}-${reach.toFixed(2)}-${innerGrowth}-${isFullInk}-${phase}`, box, (context) => parts.light(context, colors, place))).setPosition(left, top);
+        const light = { outerShare: 1, innerGrowth: 0, isFullInk: false, ...shown[index] };
+        const { x: seatX, way, litShare, isFaced, outerShare, isFullInk } = light;
+        const facedShare = isFaced ? 1 : PATCH.othersShare;
+        const reach = Math.min(largestReach, PATCH.reach * Math.sqrt(litShare) * facedShare) * outerShare;
+        const fullReach = Math.min(largestReach, PATCH.reach) * facedShare;
+        const { innerGrowth, phase } = lightShape.momentOf(light, seconds);
+        const x = seatX + PATCH.x;
+        const place = { way, x, y: counterTop + PATCH.y, reach, fullReach, innerGrowth, isFullInk, phase, litShare, isFaced, outerShare, ...wall };
+        const bounds = lightShape.boundsOf(place);
+        const left = Math.max(0, Math.floor(bounds.left));
+        const right = Math.min(place.right, Math.ceil(bounds.right));
+        const top = Math.max(place.top, Math.floor(bounds.top));
+        // 不按墙的位置排列的光在每个座位上相同，只有碰到墙的尽头的一块不同，左右两边到中心的距离说明这一点
+        const placeName = lightShape.hasWallGrid ? seatX : `${left - x},${right - x}`;
+        const name = `light-${way}-${placeName}-${counterTop}-${isFaced}-${litShare}-${outerShare}-${innerGrowth}-${isFullInk}-${phase}`;
+        image.setTexture(bake(name, { left, top, width: right - left, height: counterTop - top }, (context) => parts.light(context, colors, place))).setPosition(left, top);
       });
     };
   };
@@ -584,7 +630,7 @@ function createGround(scene, { lookId, parts, patchPhases }, colors) {
   return { layer, addStill, addWindows, addLights, addLossColumns, addDoor, addBeam, addPool, addFootlights };
 }
 
-// 每个画面的背景，说明见 src/look.js 的 grounds。street 是 { lookId, parts, patchPhases }
+// 每个画面的背景，说明见 src/look.js 的 grounds。street 是 { lookId, parts, lightShape }
 function createGrounds(street) {
   return {
     title(scene, colors) {
@@ -653,7 +699,7 @@ function createGrounds(street) {
   };
 }
 
-export function createStreetLook({ id, nameKey, inks, steps, roles, texts, figure = { ...KNIFE }, players = [KNIFE_DRAWINGS], personStyle = { shadow: 0, rows: false }, patchPhases = 1, parts = {} }) {
+export function createStreetLook({ id, nameKey, inks, steps, roles, texts, figure = { ...KNIFE }, players = [KNIFE_DRAWINGS], personStyle = { shadow: 0, rows: false }, lightShape = OVAL_LIGHT, parts = {} }) {
   for (const name of STREET_INKS) if (!Object.hasOwn(inks, name)) throw new Error(`look "${id}": inks.${name} is missing`);
   for (const name of Object.keys(parts)) if (!Object.hasOwn(STREET_PARTS, name)) throw new Error(`look "${id}": parts.${name} is not a part of the street`);
   return {
@@ -666,6 +712,6 @@ export function createStreetLook({ id, nameKey, inks, steps, roles, texts, figur
     figure,
     players,
     personStyle,
-    grounds: createGrounds({ lookId: id, parts: { ...STREET_PARTS, ...parts }, patchPhases }),
+    grounds: createGrounds({ lookId: id, parts: { ...STREET_PARTS, ...parts }, lightShape }),
   };
 }

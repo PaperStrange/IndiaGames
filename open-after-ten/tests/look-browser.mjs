@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { LOCALES } from '../src/locales.js';
-import { GAME_LOOK_ID } from '../src/looks/index.js';
+import { GAME_LOOK_ID, LOOKS } from '../src/looks/index.js';
 import { PARTS, WAYS } from '../src/neighbours.js';
 import { LIGHTS, MOODS, PEOPLE, peopleIn, VIEWS } from '../src/people.js';
 import { MARK_TEXTURES, PLAYER_TEXTURES, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
@@ -235,16 +235,24 @@ const readFigures = (page) =>
     return { figures: [...figures, ...readIcons], marks: readMarks };
   }, SMALLEST_ALPHA);
 
-// 把 textures 并排放在柜台前面的背景上，每一项的形状见 readEach。一排放得下 SHEET_COLUMNS 个，它们在同一次画出的画面里读
+// 把 textures 并排放在柜台前面的背景上，每一项的形状见 readEach。人像一夜里那样站在柜台上：图形的最后一行正好在柜台的上边缘的上面。
+// 一排放得下 SHEET_COLUMNS 个，它们在同一次画出的画面里读
 const SHEET_COLUMNS = 5;
 const readSheet = (page, textures) =>
-  page.evaluate((keys) => {
+  page.evaluate(([keys, counterTop]) => {
     const play = window.game.scene.getScene('play');
-    const images = keys.map((key, column) => play.add.image(140 + column * 250, 380, key).setDepth(100));
+    const heightAboveFoot = (key) => {
+      const canvas = play.textures.get(key).getSourceImage();
+      const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+      const lastPixel = data.findLastIndex((value, index) => index % 4 === 3 && value > 0);
+      return Math.floor(lastPixel / 4 / canvas.width) + 1 - canvas.height / 2;
+    };
+    const middleOf = (key) => (/^(person|near)-/.test(key) ? counterTop - heightAboveFoot(key) : 380);
+    const images = keys.map((key, column) => play.add.image(140 + column * 250, middleOf(key), key).setDepth(100));
     const read = window.readEach(images.map((object) => ({ object, under: [] })), play.children.list.filter((object) => !images.includes(object) && ['Image', 'Text', 'Container'].includes(object.type)));
     for (const image of images) image.destroy();
     return read;
-  }, textures);
+  }, [textures, COUNTER_TOP]);
 
 // 正在进行的一夜里从图形上面经过的文字与它们下面的图形，每一项写成 "+10 over fruit-wild"，图形的中心在笔画的下面时写成
 // "+10 over the middle of fruit-wild"，下面没有图形时写成 "+10"。没有正在进行的一夜时返回 null
@@ -305,14 +313,18 @@ const readTiltedSquares = (page) =>
     return { squareCount: squares.length, missingPixelCount: missing.reduce((sum, count) => sum + count, 0) };
   });
 
-// 一个图形的外形，来自它的 texture：不透明的像素属于图形
+// 一个图形的外形，来自它的 texture：不透明的像素属于图形。影子与描边是同一种颜色，它不算外形（LOOK.md 的 C4），
+// 所以有影子的 look 读另一个没有影子的 look 的同一个图形，每个 look 的图形有同样的外形
+const SHADOWLESS_LOOK_ID = LOOKS.find(({ personStyle }) => personStyle.shadow === 0).id;
 const readFigure = (page, textureKey) =>
-  page.evaluate((key) => {
-    const canvas = window.game.textures.get(key).getSourceImage();
+  page.evaluate(([key, shadowlessLookId]) => {
+    const { textures } = window.game;
+    const shadowlessKey = `${shadowlessLookId}/${key}`;
+    const canvas = textures.get(textures.exists(shadowlessKey) ? shadowlessKey : key).getSourceImage();
     const { width, height } = canvas;
     const { data } = canvas.getContext('2d').getImageData(0, 0, width, height);
     return { width, height, mask: new Uint8Array(width * height).map((value, index) => (data[index * 4 + 3] > 127 ? 1 : 0)) };
-  }, textureKey);
+  }, [textureKey, SHADOWLESS_LOOK_ID]);
 
 // wild 与 sealed 的外形有多像，每一项是 { figure, overlap }
 async function measureOverlaps(page) {
@@ -400,7 +412,7 @@ async function measureLook(browser, look) {
       overlaps.push(...(await measureOverlaps(page)));
       for (let first = 0; first < sheetTextures.length; first += SHEET_COLUMNS) {
         const row = await readSheet(page, sheetTextures.slice(first, first + SHEET_COLUMNS));
-        for (const { texture, box, shown, ground } of row) keepLowest(sheet, texture, measureFigure(shown, ground, box));
+        for (const { texture, box, top, shown, ground } of row) keepLowest(sheet, texture, measureFigure(shown, ground, box, COUNTER_TOP - top));
       }
       const measuredPassings = new Set();
       let stepsLeft = 0;
