@@ -120,6 +120,23 @@ The seconds count from the page load. The start key was pressed at about second 
 - **Steps:** press L during play or on the pause screen.
 - **Actual:** nothing happens. The title names the key; the other screens do not mention it.
 
+## What happened to each finding
+
+Written by the lead after the play. The builds from commit `1958bc1` on carry the repairs, and no second cold play has seen them.
+
+| Finding | State |
+|---|---|
+| F-1, F-2, F-3 | Repaired. The hammer counts "0/3", "1/3", "2/3" on low and on high walls. From the third loose brick on it is cocked and black and shows what the wall pays, such as "+4". A swing that comes too early lets the missing bricks blink and shows the mark "not now". |
+| F-4 | Repaired in part. The news of day 1 says "Every evening the crew takes 7 bricks." The end of the week without bricks is first told when it happens. |
+| F-5 | Open, for people. |
+| F-6 | Stays. The two arrows are yellow while a chip does nothing. |
+| F-7 | Repaired. The text about the hammer comes after the second loose brick at the earliest, once a chip has turned the wall back. |
+| F-8 | The control at the top right draws the state of the sound. The play could not read pictures. |
+| F-9 | In part. A tap on the control at the top right mutes the game. The title and the pause screen name keys. |
+| F-10, F-11, F-12 | Open. |
+
+The column "Found" holds pictures: an outline for a thing that is still hidden, and the thing itself once it is found.
+
 ## Rounds
 
 "Bricks" is the final number of the house. All rounds used seed 3 in English at 1280 × 720.
