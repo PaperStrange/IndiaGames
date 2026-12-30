@@ -309,6 +309,10 @@ async function playTwoDays(inputName, lang, stepsPerDrawing) {
   await playToEnd(page, step, {
     stepsPerDecision: STEPS_PER_DECISION,
     perform: async (decision, round) => {
+      // 锤头先数松动的砖，能打之后才写着得到的砖
+      const loose = round.state.wall.chips.left + round.state.wall.chips.right;
+      const { leastLoose } = TUNING.hammer;
+      assert.ok(loose < leastLoose ? round.hammer === `${loose}/${leastLoose}` : /^\+\d+$/.test(round.hammer), `${label}: the hammer says "${round.hammer}" at ${loose} loose bricks`);
       if (!hasPaused && round.elapsedSeconds > 10) {
         hasPaused = true;
         await pauseAndResume();

@@ -36,7 +36,7 @@ async function checkRound(browser, seed) {
   // 凿在倾斜的反面，墙在画面上向那一侧回去
   const against = before.state.wall.lean > 0 ? left : right;
   const chipped = await press(page, step, against);
-  assert.deepEqual([chipped.state.wall.chips.left + chipped.state.wall.chips.right, chipped.hammer], [1, '2'], 'a chip loosens one brick, and the hammer shows its worth');
+  assert.deepEqual([chipped.state.wall.chips.left + chipped.state.wall.chips.right, chipped.hammer], [1, '1/3'], 'a chip loosens one brick, and the hammer shows how many it needs');
   await step(20);
   const swayed = await readRound(page);
   assert.ok(Math.abs(swayed.wallAngle) < Math.abs(before.wallAngle), `the drawn wall comes back from ${before.wallAngle} to ${swayed.wallAngle} degrees`);

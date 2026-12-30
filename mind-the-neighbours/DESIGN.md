@@ -44,7 +44,7 @@ Every person, line, drawing, sound and rule text is the team's own.
 
 | Day | Wall | What it pays | What else changes | Seen on the screen as | Better for both hands |
 |---|---|---|---|---|---|
-| 1 `plain` | low | | | | |
+| 1 `plain` | low | | | the news names the wage of every evening | |
 | 2 `long` | low | all eight: +8 | 4 seconds of walking | lamps that pass by, +8 beside the eighth slot | all eight |
 | 3 `town` | high | every wall: +3 | | +3 on the wall | three |
 | 4 `builder` | low | all eight: +12 | | +12 beside the eighth slot | all eight |
@@ -56,7 +56,7 @@ Every person, line, drawing, sound and rule text is the team's own.
 
 | Lesson | In the game |
 |---|---|
-| A rule is read from the picture | The side to chip has the larger arrow on the first wall. The wall, the two limits and the cup show the danger. Eight slots fill, the hammer turns black when it can swing, and its number is what the wall pays now. |
+| A rule is read from the picture | The side to chip has the larger arrow on the first wall. The wall, the two limits and the cup show the danger. Eight bricks turn white one after the other. The hammer counts "1/3" and "2/3", then it is cocked, turns black and shows what the wall pays now. |
 | A change has to be seen | Every morning names the day and its change, and the change stands on the wall, on the eighth slot or on the roof all day. |
 | Friends looked for a collection | The ledger of the evening shows seven days with walls, roofs, bricks and the find of each day, outlines for what is still hidden, and the new house one layer higher. |
 

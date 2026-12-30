@@ -48,6 +48,8 @@ const HAMMER = { x: 1142, y: 325, slotsY: 502, signY: 470, keyY: 612 };
 // 能够打的时候锤子斜着举起来，它的控件名称也变大
 const COCKED = { hammerDegrees: 10, numberDegrees: 6, keyScale: 1.25 };
 const RESTING = { hammerDegrees: 0, numberDegrees: -4, keyScale: 1 };
+// 锤子的控件名称变大之后最多这么宽，它留在画面里
+const WIDEST_KEY = 262;
 // 第一下应该凿的那块砖每隔这么久亮起或者变暗
 const LIT_SECONDS = 0.35;
 // 一秒钟走过的 world 像素
@@ -127,7 +129,7 @@ export class PlayScene extends Phaser.Scene {
     return { container, limits, houses, prices, wall, figure, rubble };
   }
 
-  // 锤子的牌子，它的数字是现在打倒这面墙得到的砖；下面是八个缺口
+  // 大锤子与它的数字，下面是墙的八块砖
   createHammer() {
     const { day } = this.state;
     this.hammer = this.add.graphics({ x: HAMMER.x, y: HAMMER.y }).setDepth(FIGURE_DEPTH);
@@ -196,7 +198,8 @@ export class PlayScene extends Phaser.Scene {
     const above = { x: FOOT.x, y: FOOT.y - 40, wordsX: FOOT.x, wordsY: 280 };
     if (id === 'chip') {
       happen(this, 'chip', { x: FOOT.x + side * WALL.halfWidth, y: FOOT.y - 30, target: this.hammerText, loose: happening.loose });
-      if (happening.isAgainstLean) this.lessons.learn('chip');
+      // 第二次以后把墙凿回来的一下，说明玩家看懂了墙往哪里去；锤子的教学在第三块砖之前出现
+      if (happening.isAgainstLean && happening.loose >= 2) this.lessons.learn('chip');
     } else if (id === 'refused') {
       if (happening.reason === 'few') this.blinkSecondsLeft = 0.7;
       const place = happening.act === 'chip' && happening.reason === 'early' ? { x: FOOT.x + side * ARROW.x, y: FOOT.y + ARROW.y } : HAMMER;
@@ -359,18 +362,21 @@ export class PlayScene extends Phaser.Scene {
     const { hasKeepsake, foundKeepsake, day, wall } = round;
     const isReady = canSwing(round, TUNING);
     drawHammer(this.hammer, { isReady });
-    const gained = String(bricksOfWall(round, TUNING));
-    if (this.hammerText.text !== gained) this.hammerText.setText(gained);
+    // 还不能打的时候，锤头写着松了几块、需要几块；能打之后，写着这面墙得到的砖
+    const loose = looseCount(wall);
+    const { leastLoose } = TUNING.hammer;
+    const number = loose < leastLoose ? `${loose}/${leastLoose}` : `+${bricksOfWall(round, TUNING)}`;
+    if (this.hammerText.text !== number) this.hammerText.setText(number);
     if (this.hammerText.getData('isReady') !== isReady) {
       const pose = isReady ? COCKED : RESTING;
       this.hammer.setAngle(pose.hammerDegrees);
       setTextRole(this.hammerText, isReady ? 'main' : 'gain').setAngle(pose.numberDegrees).setData('isReady', isReady);
-      setTextRole(this.keyText, isReady ? 'gain' : 'quiet').setScale(pose.keyScale);
+      setTextRole(this.keyText, isReady ? 'gain' : 'quiet').setScale(Math.min(pose.keyScale, WIDEST_KEY / this.keyText.width));
     }
     const isHidden = hasKeepsake || foundKeepsake;
     drawSlots(this.slots, {
-      loose: round.phase === 'walk' ? 0 : looseCount(wall),
-      least: TUNING.hammer.leastLoose,
+      loose: round.phase === 'walk' ? 0 : loose,
+      least: leastLoose,
       blinks: Math.floor(this.blinkSecondsLeft / 0.12) % 2 === 1,
       keepsake: isHidden ? null : day.keepsake,
     });
