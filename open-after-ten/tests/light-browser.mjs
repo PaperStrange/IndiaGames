@@ -821,7 +821,8 @@ const CHANGES = {
           await open(screen);
           const texts = await page.evaluate(() => {
             const { play } = window.thingsOf();
-            const passing = [play.doorSign, play.fineText, play.alarm, play.nearView ? play.speech : null];
+            // 暂停的控件是一个用文字画出的图标，它属于右上角的两个控件
+            const passing = [play.pauseControl, play.doorSign, play.fineText, play.alarm, play.nearView ? play.speech : null];
             return play.children.list
               .filter((object) => object.type === 'Text' && object.visible && object.text !== '' && !passing.includes(object))
               .map((object) => {

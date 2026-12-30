@@ -85,20 +85,23 @@ const SLICE_GAP = 18;
 const BLINK_BLOCKS = 2;
 const BLINK_SECONDS = 0.5;
 
+// 画面最上面的一行：钱与房租从左边开始，目标以 goalX 为中心，时间在 timeRight 结束
+const COUNTS = { y: 36, coinsX: 24, rentX: 272, goalX: 672, timeRight: 1072 };
+
 // 公司的电表：左边是箱子，右边上面是一排点，下面写着被抓住要付的钱
 const METER = { x: 44, y: 194, dotX: 86, dotSpacing: 18, dotY: 176, fineX: 76, fineY: 214 };
 // 探照灯在街道的窗户上来回找，扫过柜台的时候是一条光柱，从墙的上边缘到柜台木头的接缝
-const SPOT = { x: 640, y: 206, travelX: 300, travelY: 3, scale: 0.7 };
+const SPOT = { x: 640, restX: 488, y: 206, travelX: 300, travelY: 3, scale: 0.7 };
 const BEAM_ALPHA = 0.35;
 // 光柱的中心离开一个位置这么远之后，那里的光回来，新的一件果子放上案板
 const SWEPT_DISTANCE = 60;
 const SHELF_Y = 268;
-// 电表的消息在目标的下面，光圈在消息的下面找，所以两者同时看得见；说的话在窗户的下面、邻居的上面。
+// 电表的消息在最上面一行的下面，光圈在消息的下面找，所以两者同时看得见；说的话在窗户的下面、邻居的上面。
 // 两者都从 NOTICE_LEFT 开始，电表与架子在它的左边
 const NOTICE_LEFT = 252;
-const ALARM_Y = 146;
+const ALARM_Y = 100;
 const ALARM_SIZE = 34;
-const SPEECH_Y = 245;
+const SPEECH_Y = 249;
 // Wenna 的箱子在架子的下面，果子分成两行，箱子的正面盖住下面一行的一部分
 const ROOF_BOX = { x: 150, y: 392, scale: 0.86, fromX: 70, spacing: 40, rowY: [326, 358], rowLength: 5 };
 // 案板上的箱子正面，盖住果子的下半部分
@@ -137,7 +140,6 @@ export class PlayScene extends Phaser.Scene {
     this.ending = null;
     this.updateGround = addGround(this, 'play');
     addVolumeKeys(this);
-    addText(this, width / 2, 66, t(MODE_GOAL_KEYS[this.mode]), SIZES.smallestText).setOrigin(0.5, 0);
 
     // 一夜的规则与全部可变状态，形状见 nights.js 与 rules.js。scene 每次 start 都会重新执行 create，状态随之重建
     this.prepareNight(this.ledger.week);
@@ -151,7 +153,7 @@ export class PlayScene extends Phaser.Scene {
     this.createBoard();
     this.sparks = addSparks(this).setDepth(MARK_DEPTH);
     this.refusalMark = this.add.image(0, 0, 'refused').setDepth(MARK_DEPTH).setVisible(false);
-    this.createHud(width);
+    this.createHud();
     this.createInput();
 
     this.lessons = addLessons(this, CONTROL_LABELS[this.inputs[0]], this.registry.get('learned'));
@@ -243,13 +245,15 @@ export class PlayScene extends Phaser.Scene {
     this.knife = this.add.image(x, KNIFE_Y, KNIFE_LOOKS.normal).setDepth(KNIFE_DEPTH).setData({ homeX: x, homeY: KNIFE_Y });
   }
 
-  createHud(width) {
-    this.timeText = addText(this, width / 2, 12, '', 30).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
-    this.coinsText = addText(this, 24, 4, '', 36).setDepth(HUD_DEPTH);
+  createHud() {
+    const { width } = TUNING.view;
+    // 钱、房租、目标与时间在同一行，右边是两个控件
+    const addCount = (x, originX, content, size) => addText(this, x, COUNTS.y, content, size).setOrigin(originX, 0.5).setDepth(HUD_DEPTH);
+    this.coinsText = addCount(COUNTS.coinsX, 0, '', 36);
+    addCount(COUNTS.rentX, 0, t('rentDue', { coins: rentOf(this.week) }), SIZES.smallestText);
+    addCount(COUNTS.goalX, 0.5, t(MODE_GOAL_KEYS[this.mode]), SIZES.smallestText);
+    this.timeText = addCount(COUNTS.timeRight, 1, '', 30);
     this.fineText = addText(this, METER.fineX, METER.fineY, '', SIZES.smallestText).setOrigin(0, 0.5).setDepth(HUD_DEPTH);
-    addText(this, 24, 64, t('rentDue', { coins: rentOf(this.week) }), SIZES.smallestText).setDepth(HUD_DEPTH);
-    const { bestCoins } = this.ledger;
-    if (bestCoins !== null) addText(this, 24, 114, t('bestWeek', { coins: bestCoins }), SIZES.smallestText, 'quiet').setDepth(HUD_DEPTH);
     this.boardText = addText(this, 0, BOARD_TEXT.y, '', SIZES.smallestText, 'loss').setOrigin(0.5).setDepth(MARK_DEPTH).setVisible(false);
     this.doorSign = addText(this, 1190, 188, '', 34, 'other').setOrigin(0.5).setDepth(HUD_DEPTH);
     this.showShop();
@@ -636,16 +640,15 @@ export class PlayScene extends Phaser.Scene {
   }
 
   // 电表的点是一把能数的尺：全亮的时候探照灯被叫来，一个光圈在街上来回找。光圈的位置不说出它什么时候扫过柜台。
-  // 减少动态效果时，光圈停在街道的中间
+  // 减少动态效果时，光圈停在 restX
   refreshMeter() {
     const { meter, elapsedSeconds } = this.state;
     this.meterDots.forEach((image, index) => {
       image.setVisible(index < this.rules.meter.dots).setTexture(index < meter.lit ? 'dot-lit' : 'dot');
     });
-    const phase = this.reducedMotion ? 0 : elapsedSeconds;
-    this.spot
-      .setVisible(meter.lightSecondsLeft !== null)
-      .setPosition(SPOT.x + Math.sin(phase * 2.6) * SPOT.travelX, SPOT.y + Math.sin(phase * 4.1) * SPOT.travelY);
+    this.spot.setVisible(meter.lightSecondsLeft !== null);
+    if (this.reducedMotion) this.spot.setPosition(SPOT.restX, SPOT.y);
+    else this.spot.setPosition(SPOT.x + Math.sin(elapsedSeconds * 2.6) * SPOT.travelX, SPOT.y + Math.sin(elapsedSeconds * 4.1) * SPOT.travelY);
   }
 
   pauseRound() {
