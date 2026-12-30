@@ -7,7 +7,8 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //   inks     { 名称: '#rrggbb' }，这个 look 的全部颜色。其他部分只写颜色的名称
 //   steps    { 名称: '#rrggbb' }，光照在一个表面上的每一级颜色，由 inks 混合得到。名称与 inks 的不同，需要 ink 的名称的地方也能写它
 //   roles    { role: ink 的名称 }，ROLES 里的每一项。邻居、果子、控件等图形由 art.js 按 role 上色。
-//            wild 与 sealed 是两种果子的颜色，body 是邻居的身体与熄灭的方块，edge 是图形四周一圈描边的颜色
+//            wild 与 sealed 是两种果子的颜色，body 是邻居的身体与熄灭的方块，edge 是图形四周一圈描边的颜色，
+//            meter 是电表的表盘与没有亮的点
 //   texts    { role: { ink, plate, fontStyle, angle } }，TEXT_ROLES 里的每一项。
 //            plate 是文字底板的 ink，PLATED_TEXT_ROLES 以外的 role 可以省略它；
 //            fontStyle 是 'bold'、'italic' 等，angle 是倾斜的角度，这两项都可以省略
@@ -24,7 +25,7 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //            poolX 是刀照亮的木头的位置，beamX 是探照灯的光柱的位置，没有的时候是 null，
 //            ending 是 null，一夜结束的时候是 'rentPaid' 或 'shopClosed'。
 //            over 可以读取 scene.result，那是账本刚写下的一行
-export const ROLES = ['ground', 'edge', 'wild', 'sealed', 'body', 'spark', 'control'];
+export const ROLES = ['ground', 'edge', 'wild', 'sealed', 'body', 'spark', 'control', 'meter'];
 
 // title 大标题；main 正文；quiet 次要的说明；gain 得到的钱与可以点按的文字；loss 失去的钱与失败；
 // other 是音量的那一行使用的样子。

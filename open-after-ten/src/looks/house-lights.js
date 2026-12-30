@@ -16,12 +16,11 @@ const INKS = {
   wood: '#45201f',
 };
 
-// 两种颜色混在一起，share 是 over 占的比例，颜色都写成 '#rrggbb'。正好在两个整数中间的值取偶数，与 look 记录里的颜色表相同
+// 两种颜色混在一起，share 是 over 占的比例，颜色都写成 '#rrggbb'
 export function mixInks(under, over, share) {
-  const roundHalfToEven = (value) => (value % 1 === 0.5 ? 2 * Math.round(value / 2) : Math.round(value));
   const channels = [1, 3, 5].map((at) => {
     const [from, to] = [under, over].map((color) => Number.parseInt(color.slice(at, at + 2), 16));
-    return roundHalfToEven(from + (to - from) * share).toString(16).padStart(2, '0');
+    return Math.round(from + (to - from) * share).toString(16).padStart(2, '0');
   });
   return `#${channels.join('')}`;
 }
@@ -75,7 +74,7 @@ const WINDOWS_WIDTH = (WINDOWS.columnCount - 1) * WINDOWS.spacingX + WINDOWS.wid
 const STREETS = { title: { top: 24, left: null }, play: { top: 124, left: 264 }, over: { top: 372, left: null } };
 const LONGEST_PAGE_WITH_STREET = 4;
 
-// 柜台：上边缘是一条亮线，下面是一块深色的木头，一直到画面的下边缘。柜台是街上唯一的暖色的面。
+// 柜台：上边缘是一条亮线，刀照亮的一段最亮，下面是一块深色的木头，一直到画面的下边缘。柜台是街上唯一的暖色的面。
 // 每个画面一项：top 是柜台的上边缘，seamY 是木头上面一排接缝的位置，null 是没有接缝
 const COUNTERS = { title: { top: 536, seamY: 624 }, play: { top: 476, seamY: 628 }, over: { top: 644, seamY: null } };
 
@@ -182,11 +181,14 @@ function addWindows(scene, inks, { top, left }) {
 }
 
 // 一夜里每扇窗的颜色，形状与 addWindows 返回的函数的参数相同。熄灭的人关掉一扇窗，从最后点亮的一扇开始。
-// ending 是 'rentPaid' 时整条街亮起来，是 'shopClosed' 时整条街熄灭，一夜还没有结束时是 null
-const WAY_INKS = { wild: 'coral', sealed: 'mint' };
+// ending 是 'rentPaid' 时整条街亮起来，是 'shopClosed' 时整条街熄灭，一夜还没有结束时是 null。
+// 完整的珊瑚色与薄荷色属于人与果子，窗户只在付得起房租的那一刻使用它们
+const QUIET_WINDOWS = { wild: 'quietCoral', sealed: 'quietMint' };
+const PAID_WINDOWS = { wild: 'coral', sealed: 'mint' };
 function nightWindows({ servedWays, lostCount, ending }) {
   if (ending === 'shopClosed') return [];
-  const lit = servedWays.slice(0, Math.max(0, servedWays.length - lostCount)).map((way) => WAY_INKS[way]);
+  const wayInks = ending === 'rentPaid' ? PAID_WINDOWS : QUIET_WINDOWS;
+  const lit = servedWays.slice(0, Math.max(0, servedWays.length - lostCount)).map((way) => wayInks[way]);
   return ending === 'rentPaid' ? range(WINDOW_COUNT).map((index) => lit[index] ?? 'cream') : lit;
 }
 
@@ -206,7 +208,8 @@ function addCounter(scene, inks, { top, seamY }) {
   const { width, height } = scene.scale;
   scene.add.rectangle(width / 2, (top + height) / 2, width, height - top, inks.wood);
   const pool = scene.add.graphics();
-  scene.add.rectangle(width / 2, top + PIXEL / 2, width, PIXEL, inks.cream);
+  scene.add.rectangle(width / 2, top + PIXEL / 2, width, PIXEL, inks.wood2);
+  const brightEdge = scene.add.graphics();
   if (seamY !== null) {
     for (const column of range(20)) {
       scene.add.rectangle((column + 0.5) * PIXEL * 8, seamY, PIXEL * 7, PIXEL, inks.navy);
@@ -217,15 +220,17 @@ function addCounter(scene, inks, { top, seamY }) {
     if (poolX === drawnX) return;
     drawnX = poolX;
     pool.clear();
+    brightEdge.clear();
     if (poolX === null) return;
     const area = { top: top + PIXEL, bottom: height, right: width };
     for (const { step, ...size } of POOL.levels) drawLight(pool, inks[step], { x: poolX, y: top + POOL.y, ...size }, area);
+    drawLight(brightEdge, inks.cream, { x: poolX, y: top + POOL.y, ...POOL.levels[0] }, { top, bottom: top + PIXEL, right: width });
   };
 }
 
 // 标题画面的窗户一扇一扇亮起，全部亮起之后重新开始
 const TITLE_LIT_AT_REST = 7;
-const titleWindows = (step) => range(WINDOW_COUNT).map((index) => ((index * 7) % WINDOW_COUNT < step ? (index % 3 === 0 ? 'coral' : 'mint') : null));
+const titleWindows = (step) => range(WINDOW_COUNT).map((index) => ((index * 7) % WINDOW_COUNT < step ? (index % 3 === 0 ? QUIET_WINDOWS.wild : QUIET_WINDOWS.sealed) : null));
 
 export const houseLights = {
   id: 'house-lights',
@@ -242,6 +247,7 @@ export const houseLights = {
     body: 'slate',
     spark: 'cream',
     control: 'cream',
+    meter: 'meterRest',
   },
 
   // 珊瑚色与薄荷色属于两种果子，所以每个数字都是奶油色；失去的部分用反过来的颜色
