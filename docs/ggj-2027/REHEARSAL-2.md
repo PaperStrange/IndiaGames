@@ -13,12 +13,12 @@ This file is a plan, and its thresholds are hypotheses until people play. The st
 
 ## Questions for the owner
 
-One line answers all of them, for example `T17 V12 G2 B1 R2`.
+One line answers all of them, for example `T17 V123 G2 B1 R2`.
 
 | Code | Question | Answers | In force without an answer |
 |---|---|---|---|
 | T | At what hour does the pair sit down? They play in English (the owner, 23 December 2026: "Use English for the pair on Jan 2"). | **T** and the hour | 17:00 |
-| V | Who has said yes? Both players have. The owner on 26 December 2026, asked about two friends for 2 January: "Yes, both are coming". Visitor 3, the call, is open. | **V** and the numbers of the visitors, `V123` once visitor 3 has said yes | V12 |
+| V | Who has said yes? All three have. The owner on 26 December 2026, asked about two friends for 2 January: "Yes, both are coming". The owner on 30 December 2026, asked about a third person for the call at about 12:15: "Yes". | **V** and the numbers of the visitors: `V123`, or `V12` when visitor 3 cancels | V123 |
 | G | Do you play a round with a fourth person at hour 7, before the pair comes, as card G-12 of `docs/knowledge/game-design.md` asks? Visitor 4 of `people.md` can be that person and leaves before the pair arrives. | **G1** yes, **G2** no | G2 |
 | B | What stands on the table? | **B1** laptop, **B2** laptop and a USB keyboard, **B3** both and two gamepads | B1 |
 | R | Is one more round filmed with the voices of the room, for the two times of card G-21? The owner answers on the morning of the day. One guest plays against the owner, and the other stands behind and calls. Each guest is asked at the table and can say no ([`after-the-pair.md`](sheets/after-the-pair.md)). | **R1** yes, **R2** no | R2 |
@@ -205,7 +205,7 @@ Seven practice themes remain: *Echo · Thaw · Threshold · Too Many · Unfold �
 
 **The owner**
 
-- [ ] The invitation is sent (`people.md`), and three people have said yes.
+- [x] The invitation is sent (`people.md`), and three people have said yes.
 - [ ] The sitting at the laptop with a second person is done by 31 December. It takes 35 minutes: that person first plays Tom's Notebook 0.3.1 cold for five minutes, by the half page `docs/notebook-furrow-sample-2026-12-23/COLD-PLAY.md` on the branch `design/notebook-furrow-sample-2026-12-23`, and the laptop check, two rounds of Same Potato and the two looks follow (`laptop-check.md`). The readings and the log are with the lead. When no second person is free by 31 December, the owner does the keyboard and the sound alone, five minutes with file 1 at hour 7 before the pair comes (`laptop-check.md`, "Alone, in five minutes"), and the play parts of the sitting move to the evening of 2 January, for a person at the table who wants them after line I.
 - [ ] A quiet room with one table and two chairs side by side, and a place for the owner behind the players, out of their sight.
 - [ ] A phone or camera with free storage on a stand, tried for ten seconds (`filming.md`).
