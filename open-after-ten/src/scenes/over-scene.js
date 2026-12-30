@@ -3,7 +3,8 @@ import { addGameName, addGround, addText, fitWidth, SIZES, toolTexture, wantText
 import { addMuteControl, addVolumeKeys, onKeyPress, onTap } from '../controls.js';
 import { happen } from '../feel.js';
 import { t } from '../i18n.js';
-import { prefersReducedMotion, PULSE } from '../motion.js';
+import { footlightPhaseAt, nightWindows } from '../looks/street.js';
+import { breathGrowth, createClock, POOL_BREATH_SECONDS, prefersReducedMotion, PULSE, winkWindows } from '../motion.js';
 import { ENDING_COUNT, storyById } from '../stories.js';
 import { TUNING } from '../tuning.js';
 import { isWeekOver, nextNight } from '../week.js';
@@ -32,10 +33,13 @@ export class OverScene extends Phaser.Scene {
   create(result) {
     const { width, height } = TUNING.view;
     this.result = result;
+    this.reducedMotion = prefersReducedMotion();
+    this.clock = createClock(this);
     const ledger = this.registry.get('ledger');
     const isLastPage = isWeekOver(ledger);
 
-    addGround(this, 'over');
+    this.showGround = addGround(this, 'over');
+    this.refreshGround();
     const addLine = (y, content, size, role) => fitWidth(addText(this, width / 2, y, content, size, role).setOrigin(0.5), size, WIDEST_LINE);
     addGameName(this, width / 2, 34, 34);
     const titleKey = result.reason === 'rentPaid' && isLastPage ? 'weekDone' : result.reason;
@@ -49,7 +53,6 @@ export class OverScene extends Phaser.Scene {
     this.waitDots = Array.from({ length: WAIT_DOT_COUNT }, (unused, index) =>
       this.add.image(width / 2 + (index - (WAIT_DOT_COUNT - 1) / 2) * WAIT_DOT_SPACING, this.againText.y, 'wait-dot'),
     );
-    this.reducedMotion = prefersReducedMotion();
 
     this.muteControl = addMuteControl(this);
     addVolumeKeys(this);
@@ -106,8 +109,22 @@ export class OverScene extends Phaser.Scene {
     if (isRentRising) addLine(HIGHER_RENT_Y, t('rentHigher'), SIZES.smallestText, 'quiet');
   }
 
+  // 街道的窗户与一夜结束时相同，它们、木头上的光与前沿的灯在动；玩家要求减少动态效果时，它们停着
+  refreshGround() {
+    const { servedWays, lostCount, reason } = this.result;
+    const seconds = this.reducedMotion ? 0 : this.clock.seconds;
+    const inks = nightWindows({ servedWays, lostCount, ending: reason });
+    this.showGround({
+      windowInks: this.reducedMotion ? inks : winkWindows(inks, seconds),
+      poolGrowth: breathGrowth(seconds, POOL_BREATH_SECONDS),
+      footlightPhase: footlightPhaseAt(seconds),
+    });
+  }
+
   // 圆点在停留时间里一个接一个亮起；玩家要求减少动态效果时，它们保持静止
-  update() {
+  update(time, delta) {
+    this.clock.advance(delta);
+    this.refreshGround();
     if (this.reducedMotion) return;
     const litCount = 1 + Math.floor(this.holdTimer.getProgress() * WAIT_DOT_COUNT);
     this.waitDots.forEach((dot, index) => dot.setTexture(index < litCount ? 'wait-dot-lit' : 'wait-dot'));

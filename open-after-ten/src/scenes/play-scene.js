@@ -38,8 +38,8 @@ import { t } from '../i18n.js';
 import { addLessons } from '../lessons.js';
 import { MODE_GOAL_KEYS } from '../modes.js';
 import { openMorning } from '../morning.js';
-import { HOUSE_WINDOWS, WINDOW } from '../looks/street.js';
-import { breathGrowth, breathSeconds, closeShare, createClock, openShare, prefersReducedMotion } from '../motion.js';
+import { footlightPhaseAt, HOUSE_WINDOWS, nightWindows, WINDOW } from '../looks/street.js';
+import { breathGrowth, breathSeconds, closeShare, createClock, openShare, POOL_BREATH_SECONDS, prefersReducedMotion, winkWindows } from '../motion.js';
 import { NAMED_NEIGHBOURS, STRANGERS } from '../neighbours.js';
 import { createNightRules, NIGHTS } from '../nights.js';
 import {
@@ -103,6 +103,8 @@ const SWEPT_DISTANCE = 60;
 // 墙上的光在有人到来的时候打开、在光熄灭的时候收起来需要多久
 const OPENING_MILLISECONDS = 220;
 const CLOSING_MILLISECONDS = 200;
+// 一夜结束的时候前沿的灯：付得起房租时全部亮着，关门时全部熄灭
+const ENDING_FOOTLIGHTS = { rentPaid: 'all', shopClosed: 'none' };
 const SHELF_Y = 268;
 // 电表的消息在最上面一行的下面，光圈在消息的下面找，所以两者同时看得见；说的话在窗户的下面、邻居的上面。
 // 说的话从 NOTICE_LEFT 开始，架子在它的左边；消息在画面的中间，两边是电表与 Osric 留下的东西
@@ -605,25 +607,35 @@ export class PlayScene extends Phaser.Scene {
 
   refreshGround() {
     this.refreshDark();
-    const { seats, place, servedWays, lostCount, secondsLeft } = this.state;
+    const { seats, place, servedWays, lostCount } = this.state;
+    const { clock, ending, reducedMotion } = this;
+    const seconds = reducedMotion ? 0 : clock.seconds;
     const lights = seats.flatMap((neighbour, seat) => (this.isDarkAt(this.placeX(seat)) ? [] : this.lightsAt(seat, neighbour, seat === place)));
     const knifeX = this.placeX(place);
     const isMorning = this.morning !== null;
     for (const edge of this.beamEdges) edge.setVisible(this.beam.visible).setX(this.beam.x);
     this.updateGround({
-      seconds: this.reducedMotion ? 0 : this.clock.seconds,
-      servedWays,
-      lostCount,
+      seconds,
+      windowInks: this.windowInks({ servedWays, lostCount, ending }, seconds),
       lights,
+      lossColumns: seats.flatMap((neighbour, seat) => (clock.elapsed(lostKey(seat)) === null ? [] : [this.placeX(seat)])),
+      poolGrowth: breathGrowth(seconds, POOL_BREATH_SECONDS),
+      isPoolWeak: clock.elapsed('cracks') !== null,
+      doorGrowth: breathGrowth(seconds, POOL_BREATH_SECONDS),
+      footlightPhase: ENDING_FOOTLIGHTS[ending] ?? footlightPhaseAt(seconds),
+      searchedFromX: 0,
       poolX: isMorning || this.isDarkAt(knifeX) ? null : knifeX,
       beamX: this.beam.visible ? this.beam.x : null,
       isDoorLit: isMorning || this.farewellFigure.visible,
       isMorning,
       isSearched: this.state.meter.lightSecondsLeft !== null || this.beam.visible,
-      secondsLeft,
-      ending: this.ending,
-      reducedMotion: this.reducedMotion,
     });
+  }
+
+  // 每扇窗的 ink。一夜里亮着的窗一扇接一扇熄灭片刻，一夜结束之后它们停着
+  windowInks(night, seconds) {
+    const inks = nightWindows(night);
+    return this.reducedMotion || night.ending !== null ? inks : winkWindows(inks, seconds);
   }
 
   refreshShelf() {

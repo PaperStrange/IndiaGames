@@ -84,6 +84,16 @@ const SHARE_STEPS = 4;
 export const openShare = (elapsed, duration) => (elapsed === null ? 1 : Math.ceil(clampShare(Math.max(elapsed, 1) / duration) * SHARE_STEPS) / SHARE_STEPS);
 export const closeShare = (elapsed, duration) => Math.ceil((1 - clampShare(elapsed / duration)) * SHARE_STEPS) / SHARE_STEPS;
 
+// 亮着的窗户一扇接一扇熄灭片刻：每 WINK_SECONDS 有一扇，熄灭 WINK_DARK_SECONDS。inks 里 null 与没有写的是熄灭的窗
+const WINK_SECONDS = 0.8;
+const WINK_DARK_SECONDS = 0.2;
+export function winkWindows(inks, seconds) {
+  if (seconds % WINK_SECONDS >= WINK_DARK_SECONDS) return inks;
+  const lit = [...inks.keys()].filter((index) => (inks[index] ?? null) !== null);
+  const dark = lit[Math.floor(seconds / WINK_SECONDS) % lit.length];
+  return inks.map((ink, index) => (index === dark ? null : ink));
+}
+
 // 从 0 开始，count 次向右再向左，每边 distance，在 duration 里走完
 export function shakeOffset(elapsed, duration, count, distance) {
   if (elapsed >= duration) return 0;

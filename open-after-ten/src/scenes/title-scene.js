@@ -4,9 +4,9 @@ import { addLookControl, addMuteControl, addVolumeKeys, makeTouchTarget, onKeyPr
 import { happen } from '../feel.js';
 import { currentLocale, switchToNextLocale, t } from '../i18n.js';
 import { LOCALE_NAMES } from '../locales.js';
-import { WALK_STEP_MILLISECONDS } from '../looks/street.js';
+import { footlightPhaseAt, titleWindows, WALK_STEP_MILLISECONDS } from '../looks/street.js';
 import { OFFERED_MODES } from '../modes.js';
-import { prefersReducedMotion, PULSE } from '../motion.js';
+import { breathGrowth, breathSeconds, createClock, prefersReducedMotion, PULSE } from '../motion.js';
 import { startAudio } from '../sounds.js';
 import { TUNING } from '../tuning.js';
 import { createLedger } from '../week.js';
@@ -31,20 +31,11 @@ export class TitleScene extends Phaser.Scene {
   create() {
     const { width, height } = TUNING.view;
     this.starting = false;
+    this.clock = createClock(this);
 
-    const showGround = addGround(this, 'title');
-    const { calm, worried } = NEIGHBOURS;
-    const lights = [calm, worried].map(({ x, way, litCount }) => ({ x, way, litShare: litCount / TUNING.light.blocks, isFaced: true }));
-    showGround({ lights, step: null });
-    // 街道的窗户与前沿的灯一格一格地走；玩家要求减少动态效果时，它们停着
-    if (!prefersReducedMotion()) {
-      let step = 0;
-      const walk = () => {
-        step += 1;
-        showGround({ lights, step });
-      };
-      this.time.addEvent({ delay: WALK_STEP_MILLISECONDS, loop: true, callback: walk });
-    }
+    this.reducedMotion = prefersReducedMotion();
+    this.showGround = addGround(this, 'title');
+    this.refreshGround();
     this.addNeighbours();
     addGameName(this, width / 2, NAME_Y, 104, 'title');
     // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么。
@@ -77,6 +68,25 @@ export class TitleScene extends Phaser.Scene {
       startAudio();
       this.startRound('pad');
     });
+  }
+
+  update(time, delta) {
+    this.clock.advance(delta);
+    this.refreshGround();
+  }
+
+  // 街道的窗户与前沿的灯一格一格地走，两个人的光在呼吸；玩家要求减少动态效果时，它们停着
+  refreshGround() {
+    const seconds = this.reducedMotion ? 0 : this.clock.seconds;
+    const lights = [NEIGHBOURS.calm, NEIGHBOURS.worried].map(({ x, way, litCount }) => ({
+      x,
+      way,
+      litShare: litCount / TUNING.light.blocks,
+      isFaced: true,
+      innerGrowth: breathGrowth(seconds, breathSeconds(litCount)),
+    }));
+    const walkedSteps = this.reducedMotion ? null : Math.floor((seconds * 1000) / WALK_STEP_MILLISECONDS);
+    this.showGround({ seconds, windowInks: titleWindows(walkedSteps), lights, footlightPhase: footlightPhaseAt(seconds) });
   }
 
   // 快要熄灭的光与一夜里的一样闪烁；玩家要求减少动态效果时，亮边一直显示
