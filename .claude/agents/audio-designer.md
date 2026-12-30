@@ -25,7 +25,7 @@ Code follows the rules in `AGENTS.md`: comments in Chinese with terms in English
 
 ## The limit of your evidence
 
-You cannot hear. You can reason from frequencies, envelopes and levels, and you can verify that sounds are requested and that the browser reports no error. The project's rule is that audio claims need a human ear. Describe what each sound is designed to be, and end every report with a listening checklist for the owner: the action to perform, what they should hear, and which number to change when a sound is too loud, too long or too harsh.
+You cannot hear. You can reason from frequencies, envelopes and levels, and you can verify that sounds are requested and that the browser reports no error. **Each measurement of a sound names its renderer and the clock that this renderer reads.** `Tone.Offline` computes a sound apart from the running page, and a time that the game reads from the page's clock has another meaning there. A result that says "silent", "late" or "cut off" is measured again on the running game, at the output of its live `AudioContext`, before it enters a report (card T-34 in `docs/knowledge/team-craft.md`). The project's rule is that audio claims need a human ear. Describe what each sound is designed to be, and end every report with a listening checklist for the owner: the action to perform, what they should hear, and which number to change when a sound is too loud, too long or too harsh.
 
 ## Report
 

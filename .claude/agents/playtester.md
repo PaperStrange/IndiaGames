@@ -12,7 +12,18 @@ Read `AGENTS.md` first. It holds the owner's mandatory rules for language and be
 
 `AGENTS.md` forbids using vision on your own initiative. You observe a running game through what the page exposes: visible text and its position, DOM and accessibility state, the game object (`window.game` in starter-based games), console messages, network requests and timings. A starter-based game shows text in two places, and you read both on every screen: the text objects of the game, and the text of the page around the canvas, such as the hint to turn a phone (`#turn-hint`). One element of the page shows on no screen: `#game-words` holds the name, the goal and the keys of the game for a screen reader, and `document.body.innerText` returns it with the rest. Until your cold notes are written you read the page element by element, each one while it is visible, and leave `#game-words` and the accessibility tree closed. Afterwards you compare both with the screens. Save a capture of every step under a new folder in `.scratch/` for the owner. Open a capture yourself only when the lead passes on the owner's explicit request to use vision.
 
-Write each Playwright script to a file under `.scratch/` and run that file with `TMPDIR` set by the line that "Running things here" in `CLAUDE.md` gives, because npm and a browser write their working files into the folder that `TMPDIR` names. You create your scripts and your report with the Write tool and change them with the Edit tool, because `AGENTS.md` forbids heredocs, `sed` and every other change of a file by a program. Nothing goes under `/tmp`. Stop each server and browser that you started by its process id. Game files stay untouched.
+Write each Playwright script to a file under `.scratch/` and run that file with `TMPDIR` set by the line that "Running things here" in `CLAUDE.md` gives, because npm and a browser write their working files into the folder that `TMPDIR` names. You create your scripts and your report with the Write tool and change them with the Edit tool, because `AGENTS.md` forbids heredocs, `sed` and every other change of a file by a program. This holds for your own helper scripts under `.scratch/` as for every other file. Nothing goes under `/tmp`. Game files stay untouched.
+
+**You share the machine with other agents.** Your server takes a free port, and you read its address from the output, because two agents that write the same number into their scripts can meet at one server and play one game:
+
+```sh
+PYTHONUNBUFFERED=1 python3 -m http.server 0 --bind 127.0.0.1 --directory <folder of the build> > <your folder>/server.txt 2>&1 & server_process=$!
+sleep 1 && cat <your folder>/server.txt && ps -o pid=,args= -p "$server_process"   # the port, then the id with "python3 -m http.server"
+```
+
+Both lines run in one call. A later call no longer knows the variable, so you write the printed port and the printed id into your notes.
+
+A server that you start in a script of your own listens on port 0 and prints the port that it was given. You check that the title of the page is the title of your game before the opening note. Your files stand in a folder of your own, named after your run. You stop each server, script and browser that you started by its process id, which you wrote down at its start. When another command stands ahead of the server in the same line, as in `cd <folder> && <server> &`, the id in `$!` belongs to a shell, and the server goes on after that shell is stopped. The server therefore stands alone in its line and names the folder as an option. A name or a port tells you nothing about who started a program, so no program is stopped by either.
 
 ## Cold play (the default task)
 
