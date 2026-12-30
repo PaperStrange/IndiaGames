@@ -453,6 +453,8 @@ export class PlayScene extends Phaser.Scene {
         }
         const figure = this.takeFigure(seat);
         figure.setLight({ way: neighbour.way, litCount: TUNING.light.blocks, mood: 'served' });
+        // 果子已经给了这个人，所以他不再举着想要的果子
+        figure.getData('want').setVisible(false);
         this.leavingWays[seat] = neighbour.way;
         this.newWindowIndex = this.newestWindowIndex();
         happen(this, 'sale', { words: `+${happening.coins}`, figure, neighbour: figure, seat, coinsText: this.coinsText, homeWindow: this.windowCentre(this.newWindowIndex) });
@@ -695,7 +697,7 @@ export class PlayScene extends Phaser.Scene {
     if (night.ending === null) {
       if (this.reducedMotion) return inks;
       const newWindowFor = this.clock.elapsed(NEW_WINDOW_KEY);
-      if (newWindowFor === null) return winkWindows(inks, seconds);
+      if (newWindowFor === null) return winkWindows(inks, seconds, this.newWindowIndex);
       const isOpen = newWindowFor >= EVENTS.sale.effects.openWindow.delayMilliseconds;
       const shown = isOpen ? inks : inks.map((ink, index) => (index === this.newWindowIndex ? null : ink));
       return winkWindows(shown, seconds, this.newWindowIndex);

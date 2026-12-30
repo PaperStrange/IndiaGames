@@ -320,7 +320,7 @@ Upper limit for all: 25% of the pixels, and no text that stands still in 0.3.0 m
 
 **M3. Footlights run** on every page, one lamp every 400 ms, as on the title today. On the ledger and in the morning they run too.
 
-**M4. The page's own mover.** Title: 12 of 24 windows are lit, and every 400 ms three open and three others close. Night: every 800 ms up to three lit windows, at most half of them, go dark together for 200 ms, and the next ones follow. The window of a sale stays dark until its frame shows at 480 ms and is left out until 700 ms. Morning: the plate of the chosen sign rises by 4 and sinks, period 1.0 second, with its text; the light at the door grows and shrinks by 8, period 2.0 seconds. Ledger: the pool under the last line grows and shrinks by 8, period 2.0 seconds, and on the pages with a street the windows do as in a night.
+**M4. The page's own mover.** Title: 12 of 24 windows are lit, and every 400 ms three open and three others close. Night: every 800 ms up to three lit windows, at most half of them, go dark together for 200 ms, and the next ones follow. The window of a sale stays dark until its frame shows at 480 ms, and from then on it stays lit until the next sale. Morning: the plate of the chosen sign rises by 4 and sinks, period 1.0 second, with its text; the light at the door grows and shrinks by 8, period 2.0 seconds. Ledger: the pool under the last line grows and shrinks by 8, period 2.0 seconds, and on the pages with a street the windows do as in a night.
 
 **M5. People at home [may leave].** In a lit window a head of 12 × 16 in `navy` passes from one side to the other in 1.2 seconds, one window at a time, one every 1.6 seconds.
 
@@ -464,7 +464,23 @@ Checks: the wild fruit covers 1.4% of the picture or more. Four tones each cover
 | L3 | done | in the order of the table of L3: darker than 20: 62.5%, 19.5%, 2.6%; lighter than 72: 4.1%, 5.8%, 82.6%; chroma of 40 or more: 1.6%, 86.4%, 40.1%; mean lightness 25.4, 33.6, 79.4. Between two looks 46, 76 and 91 with three people, 50, 90 and 103 on the title |
 | L4 | done | the beam moves 57 in 230 rows; 55% of its area at 4 blocks; three beams light 38% of the wall at 8 blocks and 12% at 2; the narrowest dark column is 33 |
 | L5 | done | 8, 5, 2 and 1 rings; the lit half of three faces is 10 to 14 steps darker; the sweep holds 128 pixels of the dark ink at y 400 |
-| P1 to P9, M1 to M7, F1 to F12 | open | the contrasts and shares marked as calculated |
+| P1 to P8 | done | 52 rules of `node tests/people-browser.mjs` pass. Four images for each person, the hand 1,376 pixels, a pattern on 21% to 29% of the coat, five colours, a breath of 2.0 to 3.8 seconds, a blink of 117 to 133 ms, eight habits, three stages of worry, 94 textures in each look |
+| P9 | left out | the second light on the outline |
+| M1 to M7 | done | `node tests/motion-browser.mjs --look <id>` passes in each look. The limit with three people is 2.5% of the picture in the calmest second, with 2.82% to 4.22% measured; the limit of the title is 4%, with 4.36% or more measured. At most 2 flashes in one second, and no movement with reduced motion |
+| F1 to F11 | done, F8 without its wider step | in the order House lights, Loud Slant, Negative, share of the picture that changes: F1 5.66%, 5.65%, 5.65%; F2 5.27%, 5.38%, 5.31%; F3 8.60%, 7.75%, 9.60%; F4 8.56%, 8.27%, 8.94%; F5 5.15%, 5.07%, 5.51%; F6 22.56%, 18.84%, 22.86%; F7 24.92%, 21.43%, 25.23%; F8 at least 6.05%, 4.83%, 6.11%; F9 rent paid 4.15%, 4.11%, 4.63%, shop closed 9.68%, 8.70%, 9.11%; F10 17.78%, 15.81%, 20.20%; F11 7.53%, 7.16%, 7.85% |
+| F12 | left out | |
+| The time of a frame in 0.4.0 | done | with three people, the slowest of three medians: 11.6 ms in Loud Slant, 11.5 ms in Negative, 10.7 ms in House lights |
+
+## What the art director still finds weak
+
+- The knife stands in front of the guest in the middle and covers a part of the body and the arm.
+- "Gone −2" is pale after 300 ms and gone after 900 ms, so a first player may miss the loss.
+- On the screen of a question the plate with the words cuts the white ring of the search.
+- In the ledger the head of the guest touches the last window of the lower row.
+- The morning has four plates of four widths above the signs, and it shows no person.
+- The small habits (the needle of the dial, the gear, the drop) hardly show at the size of the game.
+- House lights keeps the colours that the owner called too dark.
+- Negative is expected to divide opinion most.
 
 ## Rules that a program may read wrongly
 
