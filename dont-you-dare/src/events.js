@@ -31,7 +31,7 @@ export const EVENTS = {
   // 瓷器在地上碎掉
   smash: {
     sound: 'smash',
-    effects: { burst: { count: 20 }, words: { role: 'gain', size: 44, milliseconds: 650 }, shake: { milliseconds: 170, strength: 0.012 } },
+    effects: { burst: { count: 20 }, words: { role: 'gain', size: 34, milliseconds: 650 }, shake: { milliseconds: 170, strength: 0.012 } },
   },
   // 托盘接住了掉落的瓷器
   catch: { sound: 'catch', effects: { burst: { count: 8 }, words: { role: 'loss', size: 44, milliseconds: 650 } } },

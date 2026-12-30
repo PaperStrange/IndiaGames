@@ -39,7 +39,7 @@ export class OverScene extends Phaser.Scene {
     const addLine = (heightFraction, content, size, role) =>
       fitWidth(addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5), size, width - 2 * 260);
     addGameName(this, width / 2, height * 0.06, 40);
-    addLine(0.185, t(winnerRole === 'cat' ? 'catWins' : 'butlerWins'), 66, 'title');
+    addLine(0.185, t(winnerRole === 'cat' ? 'catWins' : 'butlerWins'), 66, ROLE_TEXTS[winnerRole]);
     addLine(0.34, t('resultLeader', { name: fullNameOf(t, mode, leader) }), 40, ROLE_TEXTS[winnerRole]);
     addLine(0.435, t('resultChina', { broken, goal: goalBroken, saved }), 32);
     this.tallyText = addTally(this, width / 2, height * 0.545, mode, this.tally, 46);
