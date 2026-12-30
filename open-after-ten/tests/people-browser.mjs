@@ -250,7 +250,11 @@ const CHECKS = {
               const { head, hand } = window.piecesOf(figure);
               // 习惯的样子：手、习惯的一块与短暂的一块
               const shown = figure.list.filter((object) => /^(habit|bit)-/.test(object.frame.name) && object.visible);
-              return { headY: head.y, habit: [hand, ...shown].map((object) => `${object.frame.name} ${object.x} ${object.y}`).join() };
+              return {
+                headY: head.y,
+                shapes: [hand, ...shown].map((object) => object.frame.name).join(),
+                habit: [hand, ...shown].map((object) => `${object.frame.name} ${object.x} ${object.y}`).join(),
+              };
             }),
           ),
         [SECONDS * STEPS_PER_SECOND, STEPS_PER_SECOND],
@@ -260,14 +264,12 @@ const CHECKS = {
         // 从一步到下一步，头停着而习惯改变
         const isChange = (step) => path[step - 1].headY === path[step].headY && path[step - 1].habit !== path[step].habit;
         const changes = path.flatMap((unused, step) => (step > 0 && isChange(step) ? [step] : []));
-        // 每一个改变在一个周期之后重复。呼吸碰巧在同一步移动头的时候，或者 12 秒已经结束的时候，它没有可以比较的下一次
+        // 每一次习惯里第一次换成别的样子的时刻，两个相邻的时刻之间是一个周期，从第二次习惯开始算。呼吸只移动位置，所以不算在里面
         const periodSteps = HABIT_PERIODS[person] * STEPS_PER_SECOND;
-        const errors = changes.flatMap((step) => {
-          const [nearest] = changes.map((later) => Math.abs(later - step - periodSteps)).toSorted((one, other) => one - other);
-          const next = Math.round(step + periodSteps);
-          const isHidden = next + 1 >= path.length || [next - 1, next, next + 1].some((at) => path[at].headY !== path[at - 1].headY);
-          return isHidden ? [] : [(1000 * nearest) / STEPS_PER_SECOND];
-        });
+        const startStep = BREATHS[person].start * STEPS_PER_SECOND;
+        const newShapes = path.flatMap(({ shapes }, step) => (step >= startStep + periodSteps - 1 && shapes !== path[step - 1].shapes ? [step] : []));
+        const firsts = [...Map.groupBy(newShapes, (step) => Math.floor((step + 1 - startStep) / periodSteps)).values()].map(([first]) => first);
+        const errors = firsts.slice(1).map((step, index) => (1000 * Math.abs(step - firsts[index] - periodSteps)) / STEPS_PER_SECOND);
         readings.push({ person, count: changes.length, compared: errors.length, error: Math.max(...errors) });
       }
     });
@@ -282,7 +284,7 @@ const CHECKS = {
   },
 
   async P6({ check, visitGroups }) {
-    const SECONDS = 3;
+    const SECONDS = 6;
     const readings = [];
     await visitGroups('coral', async (page, people) => {
       const paths = await page.evaluate(
@@ -532,7 +534,67 @@ const CHECKS = {
     check('a person at the end of served and lost', gone.every(([, isGone]) => isGone), gone, (isGone) => (isGone ? 'behind the counter' : 'in view'), 'behind the counter');
   },
 };
-const PARTS_CHECKED = ['looks', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8'];
+// 一夜自己进行，检查只读，不调用 setRest 与 setAct：八个人等到光熄灭，光柱从右到左经过他们一次。P4 到 P7 都出现在每个人身上
+CHECKS.night = async ({ check, page, stepper }) => {
+  const readings = [];
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const people of GROUPS) {
+    await openScreen(page, stepper, screenOf(people, 'wild'));
+    // 人到来的 tween 跟随实际时间
+    await page.waitForFunction((count) => {
+      window.stepGame();
+      const { tweens } = window.game.scene.getScene('play');
+      const figures = window.figuresOf();
+      return figures.length === count && figures.every((figure) => figure.alpha === 1 && !tweens.isTweening(figure));
+    }, people.length);
+    const paths = await page.evaluate(
+      ([longestSteps, screenWidth]) => {
+        const play = window.game.scene.getScene('play');
+        const figures = window.figuresOf();
+        const read = (figure) => {
+          const { body, head, hand } = window.piecesOf(figure);
+          const extras = figure.list.filter((object) => /^(habit|bit)-/.test(object.frame.name) && object.visible).map((object) => `${object.frame.name.replace(/-[a-z]+$/, '')} ${object.y - body.y}`);
+          return { x: head.x, gap: body.y - head.y, bodyY: body.y, face: head.frame.name, hand: hand.frame.name, habit: extras.join(), isBodyShown: body.visible };
+        };
+        const advance = (paths) => {
+          window.stepGame();
+          figures.forEach((figure, index) => figure.active && paths[index].push(read(figure)));
+        };
+        const paths = { waiting: figures.map(() => []), sweep: figures.map(() => []) };
+        for (let step = 0; step < 240; step += 1) advance(paths.waiting);
+        // 光柱自己的 tween 跟随实际时间，所以这里它停下，一步移动 20 像素
+        play.show({ id: 'checkPasses', place: 1, taken: 0 });
+        play.tweens.killTweensOf(play.beam);
+        for (let x = screenWidth; x >= -200; x -= 20) {
+          play.beam.x = x;
+          advance(paths.sweep);
+        }
+        play.beam.setVisible(false);
+        for (let step = 0; step < longestSteps && figures.some(({ active }) => active); step += 1) advance(paths.waiting);
+        return { ...paths, isEmpty: figures.every(({ active }) => !active) };
+      },
+      [60 * STEPS_PER_SECOND, width],
+    );
+    for (const [seat, person] of people.entries()) {
+      const [waiting, sweep] = [paths.waiting[seat], paths.sweep[seat]];
+      const usual = waiting[0];
+      const isHop = ({ gap }, index, path) => index > 0 && gap === path[index - 1].gap + 8;
+      readings.push({
+        person,
+        P4: new Set(waiting.filter(({ face }) => !face.includes('worried')).map(({ habit }) => habit)).size > 1,
+        P5: new Set(waiting.filter(({ face }) => !face.includes('worried')).map(({ bodyY }) => bodyY)).size === 2,
+        P6: new Set(waiting.filter(({ face }) => face.includes('worried')).map(({ x }) => x)).size >= 2,
+        squint: sweep.some(({ hand, face }) => hand.startsWith('hand-raised') && face.startsWith('head-blink')),
+        hop: sweep.some(isHop),
+        lost: paths.isEmpty && !waiting.at(-1).isBodyShown && usual.isBodyShown,
+      });
+    }
+  }
+  for (const [key, rule] of Object.entries({ P4: 'the habit (P4)', P5: 'the breath (P5)', P6: 'the shaking head at the last blocks (P6)', squint: 'the hand before the eyes under the beam (P7)', hop: 'the hop when the light returns (P7)', lost: 'the way behind the counter (P7)' })) {
+    check(`a running night shows ${rule}`, readings.every((reading) => reading[key]), readings.map((reading) => [reading.person, reading[key]]), (isSeen) => (isSeen ? 'seen' : 'missing'), 'seen on all eight');
+  }
+};
+const PARTS_CHECKED = ['looks', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'night'];
 
 const names = process.argv.length > 2 ? process.argv.slice(2) : PARTS_CHECKED;
 for (const name of names) assert.ok(name in CHECKS, `no check named ${name}`);
