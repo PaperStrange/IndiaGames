@@ -97,6 +97,8 @@ Stops from the project lead for this turn: at most three agents together; no lau
 
 Wave size: three, the stop of the project lead. The room to 86% is 7 points. The card holds 7 briefs (rows 1, 2, 3, 5, 6, 7 and the first brief of row 4, which the agent of row 2 takes on) and the repair briefs of row 8. It fits at 0.7 points a brief with two repair briefs; the whole first build moved the week from 69% to 73%.
 
+Effort: rows 1 and 2 started without a named level. From hour 0:15 on every launch that designs, builds, draws or reviews has the effort level high (the owner's word of 30 December, passed on by the project lead). The file is also played on 2 January by two people who have never seen this game, so the first sentence of the screen weighs most.
+
 Clock line at hour 0:00: the repair turn starts with rows 1 and 2 at 0:12; exit test met: no; gates 1 to 6 as the "Gates" table of `DESIGN.md` shows them.
 
 | Row | Agent | Writes | Step | Exit test | Tier | Waits for | Clock limit |

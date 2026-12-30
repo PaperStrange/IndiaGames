@@ -11,12 +11,14 @@ import { createPracticePartner } from '../partner.js';
 import { createPractice, stepPractice } from '../practice.js';
 import { createSittings } from '../sitting.js';
 import { STEPS_PER_SECOND } from '../steps.js';
-import { TUNING } from '../tuning.js';
+import { ROUND_ORDER, TUNING, tuningForRound } from '../tuning.js';
 import { STREET_DEPTHS, StreetView } from './street-view.js';
 
 // 每个玩家的一列文字的中心，在试搬的场地（PRACTICE_CHANGES）的两侧
 const COLUMN_X = [165, 1115];
 const COLUMN_WIDTH = 316;
+// 说明与新内容的两行，停在右上角控件的左边
+const HEADLINE_WIDTH = 780;
 // 一列文字的下面、画面最下面一行的上面
 const BELOW_COLUMN_Y = 602;
 const SEAT_SIZE = 30;
@@ -41,9 +43,11 @@ export class TitleScene extends Phaser.Scene {
       Array.from({ length: MODE_PLAYER_COUNTS[DEFAULT_MODE] }, (unused, index) => (index === 1 && isComputer ? { ready: true, input: 'computer' } : { ready: false, input: 'keys' }));
 
     addGround(this, 'title');
-    addGameName(this, width / 2, 66, 92, 'title');
-    // 解释游戏的文字写在这个条件里：session build 的玩家自己说出他们看到了什么
-    if (!__SESSION_BUILD__) addText(this, width / 2, 160, t('tagline'), 32).setOrigin(0.5);
+    addGameName(this, width / 2, 44, 64, 'title');
+    const { targetPanes, roundSeconds } = tuningForRound(ROUND_ORDER[0], []);
+    const taglineWords = t('tagline', { panes: targetPanes, seconds: roundSeconds });
+    fitWidth(addText(this, width / 2, 112, taglineWords, 32).setOrigin(0.5), 32, HEADLINE_WIDTH);
+    fitWidth(addText(this, width / 2, 164, t('newInVersion'), SIZES.smallestText, 'chosen').setOrigin(0.5), SIZES.smallestText, HEADLINE_WIDTH);
     const startText = addText(this, width / 2, 216, t(isComputer ? 'startWithComputer' : 'startDuo'), 32).setOrigin(0.5);
     // 这行文字用闪烁来提示玩家可以开始；玩家要求减少动态效果时，它保持静止
     if (!prefersReducedMotion()) this.tweens.add({ targets: startText, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
@@ -56,7 +60,7 @@ export class TitleScene extends Phaser.Scene {
       const words = index === 1 && isComputer ? t('seatTake', { key: t(CONTROL_LABEL_KEYS[1].lift) }) : t(key);
       addText(this, COLUMN_X[index], 480, words, SIZES.smallestText).setOrigin(0.5).setAlign('center');
     });
-    addText(this, width / 2, height - 24, t('controlsShared'), SIZES.smallestText, 'quiet').setOrigin(0.5, 1);
+    addText(this, width / 2, height - 24, t(__SESSION_BUILD__ ? 'controlsSession' : 'controlsShared'), SIZES.smallestText, 'quiet').setOrigin(0.5, 1);
     addText(this, width - 24, height - 24, `v${__GAME_VERSION__}`, SIZES.smallestText, 'quiet').setOrigin(1, 1);
 
     const languageLabel = t('language', { name: LOCALE_NAMES[currentLocale()] });

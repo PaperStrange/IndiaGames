@@ -20,6 +20,24 @@ const FOLLOW_LEAD_SECONDS = 0.9;
 const LEAD_SHARE = { alone: 0.25, together: 0.62 };
 const LEAD_MEMORY_SECONDS = 0.2;
 const FOLLOWER_MARGIN_SECONDS = -0.05;
+// 搭档竖直方向的速度至少是全速的这么多，才算他在转玻璃；高度差小于 TURN_DISTANCE 的玻璃算平的
+const TURN_SHARE = 0.3;
+const TURN_DISTANCE = 45;
+const TURN_MEMORY_SECONDS = 0.5;
+// 高度差与左右距离的比：超过 start 算竖起来，低于 stay 才算放平
+const UPRIGHT_SHARE = { start: 1, stay: 0.7 };
+// 看见的搭档晚了一个反应时间，所以并排走的时候两人的距离可以有这么大
+const SIDE_DISTANCE = 130;
+const STAND_SECONDS = 1.5;
+// 我走进小车道之后，搭档要有这么久来举起
+const ANSWER_SECONDS = 0.45;
+// 搭档越过站的地方这么远，就算他走进了车道
+const LEAVE_DISTANCE = 10;
+// 一边过车道一边绕到搭档身边时，横向与纵向的速度各是全速的这么多；前后各留 SWING_MARGIN 的距离，
+// 场地里的高度比玻璃的长度少 SWING_SHORTAGE 以内也算放得下
+const SWING_SHARE = 0.65;
+const SWING_MARGIN = 25;
+const SWING_SHORTAGE = 40;
 const KEY_DEAD_ZONE = 8;
 const ALIGNED_DISTANCE = 45;
 
@@ -81,9 +99,10 @@ const STYLE_PLANS = {
 // followsPartner：由搭档带头，见 keysFor
 export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', speedShare = 1, leadsAlone = false, followsPartner = false }) {
   const dice = createDice(seed);
-  const memory = { seenPartnerX: undefined, leadSeconds: 0, restSeconds: 0, goal: null, restX: 0, partnerRestX: 0, paneCount: -1, otherSeconds: 0, vehicleLead: new Map(), gapError: 0, gapErrorSeconds: 0, together: false };
+  const memory = { seenPartnerX: undefined, seenPartnerY: undefined, leadSeconds: 0, turnSeconds: 0, standSeconds: 0, isTurned: false, hasTurned: false, sideSign: player === 0 ? -1 : 1, pairFits: false, restSeconds: 0, goal: null, restX: 0, partnerRestX: 0, paneCount: -1, otherSeconds: 0, vehicleLead: new Map(), gapError: 0, gapErrorSeconds: 0, together: false };
 
   function styleFor(kind) {
+    if (followsPartner) return memory.isTurned && (kind === 'truck' || memory.pairFits) ? 'side' : 'file';
     const style = STYLE_PLANS[plan](kind);
     if (memory.otherSeconds <= 0) return style;
     return style === 'file' ? 'side' : 'file';
@@ -156,6 +175,77 @@ export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', s
     return (lanes[zone - 1].leaveX + lanes[zone].enterX) / 2;
   }
 
+  // 搭档怎么拿玻璃，我就怎么拿：玻璃已经竖起来，或者搭档在卡车道前面开始转它，都算转过来。
+  // sideSign 是我在搭档的下方（1）还是上方（-1），由搭档转的方向决定
+  function watchTurn(view, seen, partner) {
+    const seenMe = view.position(player);
+    const offsetX = seenMe.x - partner.x;
+    const offsetY = seenMe.y - partner.y;
+    const speedY = (partner.y - memory.seenPartnerY) / STEP_SECONDS;
+    const isLevel = Math.abs(offsetY) < TURN_DISTANCE;
+    const movesAway = Math.abs(speedY) > TURN_SHARE * seen.tuning.worker.walkSpeed && (isLevel || speedY * offsetY < 0);
+    const { zone, inLane } = zoneOf(partner.x, view.lanes);
+    const facesTruck = !inLane && zone < view.lanes.length && view.lanes[zone].kind === 'truck';
+    memory.turnSeconds = movesAway && facesTruck ? TURN_MEMORY_SECONDS : memory.turnSeconds - STEP_SECONDS;
+    if (!isLevel) memory.sideSign = Math.sign(offsetY);
+    else if (movesAway) memory.sideSign = -Math.sign(speedY);
+    const isUpright = Math.abs(offsetY) > Math.abs(offsetX) * (memory.isTurned ? UPRIGHT_SHARE.stay : UPRIGHT_SHARE.start);
+    const wasTurned = memory.isTurned;
+    memory.isTurned = isUpright || memory.turnSeconds > 0;
+    memory.hasTurned = memory.hasTurned || memory.isTurned;
+    if (memory.isTurned !== wasTurned && !zoneOf(seenMe.x, view.lanes).inLane) memory.goal = null;
+    memory.seenPartnerY = partner.y;
+  }
+
+  // 与搭档并排时我的高度，整块玻璃都留在场地里
+  function besideY(seen, partner) {
+    const { field, pane, worker } = seen.tuning;
+    const y = partner.y + memory.sideSign * pane.length;
+    return Math.min(field.bottom - worker.radius, Math.max(field.top + worker.radius, y));
+  }
+
+  // 搭档在小车道的前面等我：我绕着他过去，停在他的上方或下方。顺着车流绕，车追上我的时间更长；
+  // 那一边放不下玻璃时走另一边
+  function goalSwing(view, seen, me, partner, zone) {
+    const lane = view.lanes[zone];
+    const { field, pane, worker } = seen.tuning;
+    const withTraffic = partner.y + lane.heading * pane.length;
+    const fits = withTraffic > field.top + worker.radius - SWING_SHORTAGE && withTraffic < field.bottom - worker.radius + SWING_SHORTAGE;
+    memory.sideSign = fits ? lane.heading : -lane.heading;
+    const goalY = besideY(seen, partner);
+    const speed = worker.walkSpeed * SWING_SHARE;
+    const enterSeconds = Math.max(0, lane.enterX - me.x) / speed;
+    const leaveSeconds = Math.max(0, lane.leaveX - me.x) / speed;
+    const reach = lane.shape.length / 2 + worker.radius + SWING_MARGIN;
+    const distanceY = Math.abs(goalY - me.y);
+    const isOpen = seen.vehicles.filter((vehicle) => vehicle.lane === lane.index).every((vehicle) => {
+      const gapAt = (seconds) => {
+        const myY = me.y + Math.sign(goalY - me.y) * Math.min(distanceY, speed * seconds);
+        return vehicle.y + vehicle.heading * lane.shape.speed * (seconds + person.reactionSeconds) - myY;
+      };
+      const before = gapAt(enterSeconds);
+      const after = gapAt(leaveSeconds);
+      return Math.sign(before) === Math.sign(after) && Math.min(Math.abs(before), Math.abs(after)) > reach;
+    });
+    return isOpen ? { x: stationX(view, zone + 1), y: goalY, zone: zone + 1 } : { x: stationX(view, zone), y: me.y };
+  }
+
+  // 玻璃竖着、两个人在同一个路边或安全岛上：搭档走我就走，搭档站住我就站到他旁边
+  function goalBeside(view, seen, me, partner, zone) {
+    const lane = view.lanes[zone];
+    const standX = stationX(view, zone);
+    const isLed = memory.leadSeconds > 0;
+    const nearX = zone === 0 ? 0 : standX - 25;
+    const partnerX = partner.x + (isLed ? seen.tuning.worker.walkSpeed * person.reactionSeconds : 0);
+    const beside = { x: Math.min(standX, Math.max(nearX, partnerX)), y: besideY(seen, partner) };
+    const isAligned = Math.abs(me.x - partner.x) < SIDE_DISTANCE;
+    const hasLeftKerb = partner.x > standX + LEAVE_DISTANCE;
+    const low = Math.min(me.y, partner.y);
+    const high = Math.max(me.y, partner.y);
+    const canCross = isLed && isAligned && hasLeftKerb && isClear(view, seen, lane, me.x, low, high, FOLLOWER_MARGIN_SECONDS);
+    return canCross ? { x: stationX(view, zone + 1), y: me.y, zone: zone + 1 } : beside;
+  }
+
   function chooseGoal(view, seen, me, partner) {
     const { lanes } = view;
     const mine = zoneOf(me.x, lanes);
@@ -191,22 +281,40 @@ export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', s
       return isOpen || partnerMoves ? { x: me.x + 2000, y: me.y, zone: lastZone } : hold;
     }
     const canEnter = (lane) => {
-      const waitsForPane = plan === 'underWatch' && !lane.shape.fitsUnder;
+      const waitsForPane = (plan === 'underWatch' || followsPartner) && !lane.shape.fitsUnder;
       return isClear(view, seen, lane, me.x, me.y, me.y, margin, waitsForPane ? me.x - seen.tuning.pane.length : me.x);
     };
     const leader = seen.direction > 0 ? 1 : 0;
-    const isAhead = Math.abs(me.x - partner.x) > 40 ? me.x > partner.x : player === leader;
+    const goesFirst = player === leader || memory.standSeconds > STAND_SECONDS;
+    const isAhead = Math.abs(me.x - partner.x) > 40 ? me.x > partner.x : goesFirst;
     const partnerZone = other.inLane ? (other.zone < mine.zone ? other.zone : other.zone + 1) : other.zone;
 
     if (partnerZone === mine.zone) {
       if (mine.zone === lastZone) return { x: me.x + 60, y: me.y };
       const lane = lanes[mine.zone];
+      if (followsPartner) {
+        // 小车道很少有容得下竖着的玻璃的空当：容不下的时候一前一后走
+        memory.pairFits = isClear(view, seen, lane, me.x, Math.min(me.y, partner.y), Math.max(me.y, partner.y), margin);
+        if (styleFor(lane.kind) === 'side') return goalBeside(view, seen, me, partner, mine.zone);
+      }
       if (styleFor(lane.kind) === 'side') {
         const standX = stationX(view, mine.zone);
         if (Math.abs(me.x - partner.x) > ALIGNED_DISTANCE && !partnerMoves) return { x: standX, y: sideY };
         const low = Math.min(me.y, partner.y);
         const high = Math.max(me.y, partner.y);
         return isClear(view, seen, lane, me.x, low, high, margin) ? cross(mine.zone + 1, me.y) : { x: standX, y: sideY };
+      }
+      if (followsPartner && memory.isTurned && isAhead) {
+        // 我先走进小车道，玻璃的另一端还竖着：下一辆车要晚到得让他来得及看见我、举起他那一端
+        const low = Math.min(me.y, partner.y);
+        const high = Math.max(me.y, partner.y);
+        const enterSeconds = Math.max(0, lane.enterX - me.x) / seen.tuning.worker.walkSpeed;
+        const hasTime = seen.vehicles.filter((vehicle) => vehicle.lane === lane.index).every((vehicle) => {
+          // 已经开过我身边、正往他那边去的车，他看得见
+          const hasPassedMe = vehicleTimes(vehicle, lane.shape, me.y, me.y, person.reactionSeconds).departure < enterSeconds;
+          return hasPassedMe || vehicleTimes(vehicle, lane.shape, low, high, person.reactionSeconds).arrival > enterSeconds + ANSWER_SECONDS;
+        });
+        return hasTime && canEnter(lane) ? cross(mine.zone + 1, me.y) : { x: stationX(view, mine.zone), y: me.y };
       }
       if (isAhead) return canEnter(lane) ? cross(mine.zone + 1, me.y) : { x: stationX(view, mine.zone), y: me.y };
       // 独自带头的人站在后面时，由他把搭档推过车道
@@ -218,6 +326,11 @@ export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', s
       // 我在前面，搭档还在后一条车道的那一边
       if (mine.zone === lastZone) return other.inLane ? { x: me.x + 60, y: me.y } : hold;
       const lane = lanes[mine.zone];
+      if (followsPartner && memory.hasTurned && lane.kind === 'truck') {
+        // 他为卡车转过玻璃：我站着等他过来，他走在车道里的时候我帮他把玻璃转起来
+        const helpsTurn = other.inLane && Math.abs(me.y - partner.y) > TURN_DISTANCE;
+        return { x: hold.x, y: helpsTurn ? besideY(seen, partner) : me.y };
+      }
       if (styleFor(lane.kind) === 'side') return hold;
       const partnerClear = followsPartner || other.inLane || isClear(view, seen, lanes[partnerZone], partner.x, partner.y, partner.y, margin);
       return partnerClear && canEnter(lane) ? cross(mine.zone + 1, partner.y) : hold;
@@ -225,8 +338,11 @@ export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', s
     // 我在后面。搭档正走在我面前的车道里：跟到路边，不让他独自拖着玻璃
     const lane = lanes[mine.zone];
     if (other.inLane && other.zone === mine.zone && styleFor(lane.kind) === 'file') {
-      return { x: Math.min(me.x + 60, stationX(view, mine.zone)), y: partner.y };
+      const staysPut = followsPartner && memory.hasTurned;
+      return { x: Math.min(me.x + 60, stationX(view, mine.zone)), y: staysPut ? me.y : partner.y };
     }
+    const swings = followsPartner && memory.hasTurned && !other.inLane && partnerZone === mine.zone + 1 && partnerZone < lastZone && lanes[partnerZone].kind === 'truck';
+    if (swings) return goalSwing(view, seen, me, partner, mine.zone);
     if (!isClear(view, seen, lane, me.x, me.y, me.y, margin)) return hold;
     if (mine.zone + 1 === lastZone) return cross(lastZone, me.y);
     if (partnerZone > mine.zone + 1 || other.inLane) return cross(mine.zone + 1, me.y);
@@ -246,6 +362,15 @@ export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', s
     memory.leadSeconds = isLeading ? LEAD_MEMORY_SECONDS : memory.leadSeconds - STEP_SECONDS;
   }
 
+  // 两个人竖着玻璃在同一个安全岛上，面前是小车道：已经这样多久。他一直不走进车道，就由我先过
+  function watchStand(view, me, partner) {
+    const mine = zoneOf(me.x, view.lanes);
+    const other = zoneOf(partner.x, view.lanes);
+    const isTogether = !mine.inLane && !other.inLane && mine.zone === other.zone;
+    const facesCars = mine.zone > 0 && mine.zone < view.lanes.length && view.lanes[mine.zone].kind === 'car';
+    memory.standSeconds = isTogether && facesCars && memory.isTurned ? memory.standSeconds + STEP_SECONDS : 0;
+  }
+
   function noteOwnMove(forward) {
     ownMoves.push(forward);
     if (ownMoves.length > Math.round(person.reactionSeconds / STEP_SECONDS)) ownMoves.shift();
@@ -263,12 +388,17 @@ export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', s
     const lift = wantsLift(view, seen, me, partner);
     if (!followsPartner) return { x: move.x * now.direction, y: move.y, lift };
     const { zone, inLane } = zoneOf(me.x, view.lanes);
-    // 搭档已经走完全部车道，或者站在前面等着并排走下一条车道：这时由我走到他旁边去
+    // 搭档已经走完全部车道，或者站在前面等着并排走下一条卡车道，或者玻璃还横在卡车道上：这时由我走到他旁边去。
+    // 两个人竖着玻璃站在小车道前面，搭档一直不动：我先走过去
     const other = zoneOf(partner.x, view.lanes);
-    const isExpected = other.zone === view.lanes.length || (!other.inLane && other.zone > zone && styleFor(view.lanes[other.zone].kind) === 'side');
+    const isAhead = !other.inLane && other.zone > zone;
+    const touchesTruckLane = isAhead && other.zone < view.lanes.length && [view.lanes[zone], view.lanes[other.zone]].some(({ kind }) => kind === 'truck');
+    const isExpected = other.zone === view.lanes.length || touchesTruckLane || memory.standSeconds > STAND_SECONDS;
     // 出发的路边上，连走近第一条车道也等他带头；第一条车道要并排走的时候，自己先走到他旁边
     const leavesPlace = goal.zone > zone || (zone === 0 && styleFor(view.lanes[0].kind) === 'file');
     const isWaiting = !inLane && !isExpected && leavesPlace && memory.leadSeconds <= 0;
+    // 还在等他带头，就每一步都重新看他怎么拿玻璃
+    if (isWaiting) memory.goal = null;
     const forward = isWaiting ? Math.min(0, move.x) : move.x;
     noteOwnMove(forward);
     return { x: forward * now.direction, y: move.y, lift: followsLift(seen, lift) };
@@ -279,6 +409,11 @@ export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', s
     if (now.phase !== 'carry' || seen.phase !== 'carry' || seen.direction !== now.direction) {
       memory.seenPartnerX = undefined;
       memory.leadSeconds = 0;
+      memory.seenPartnerY = undefined;
+      memory.turnSeconds = 0;
+      memory.standSeconds = 0;
+      memory.isTurned = false;
+      memory.hasTurned = false;
       ownMoves.length = 0;
       return NO_INPUT;
     }
@@ -291,7 +426,11 @@ export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', s
     const view = lookAhead(seen, person);
     const me = lookAhead(now, person).position(player);
     const partner = view.position(1 - player);
-    if (followsPartner) watchLead(seen, partner);
+    if (followsPartner) {
+      watchLead(seen, partner);
+      watchTurn(view, seen, partner);
+      watchStand(view, me, partner);
+    }
 
     if (memory.goal !== null && me.x >= memory.goal.x - KEY_DEAD_ZONE) memory.goal = null;
     if (memory.goal !== null && memory.goal.zone > 0) {
