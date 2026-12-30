@@ -2,60 +2,50 @@
 // 长度单位是 world 像素（world 为 1280×720），时间单位是秒，速度是每秒的 world 像素。
 export const TUNING = {
   view: { width: 1280, height: 720 },
-  // 时钟的长度。一局开始的时候名字先显示 introSeconds，所以一局从头到尾不超过 60 秒
+  // 名字与两个玩家的目标显示的时间：时钟与两个玩家都静止。它与时钟一起不超过 60 秒
+  introSeconds: 3,
   roundSeconds: 57,
-  // 名字显示的时间：时钟与两个玩家都静止
-  introSeconds: 2,
-  field: { left: 60, right: 1220, top: 190, bottom: 610 },
-  player: {
-    starts: [{ x: 200, y: 460 }, { x: 1080, y: 460 }],
-    speed: 330,
-    // 正在追的玩家稍微快一点
-    huntSpeed: 350,
-    // 从静止到全速大约 0.1 秒
-    acceleration: 3300,
-  },
-  pounce: { speed: 906, seconds: 0.16, cooldownSeconds: 1.6 },
-  catch: {
-    distance: 60,
-    score: 3,
-    // 抓到之后两个玩家先在原地静止，再回到自己的一侧静止
-    stillSeconds: 0.5,
-    homeSeconds: 0.7,
-  },
-  // 左右两边完全对称，所以坐在哪一侧都公平
-  pads: [
-    { animal: 'cat', x: 260, y: 250 },
-    { animal: 'cat', x: 1020, y: 250 },
-    { animal: 'elephant', x: 640, y: 300 },
-    { animal: 'mouse', x: 640, y: 560 },
-  ],
-  pad: { radius: 46 },
-  cheese: { count: 4, eatDistance: 44, score: 1, returnSeconds: 4, padDistance: 110, playerDistance: 150 },
+  // 碎了这么多件，猫赢；时钟先走完，管家赢
+  goalBroken: 10,
+  // 架子上的 count 个位置，第一个在 left
+  shelf: { left: 160, gap: 192, count: 6 },
+  // reach 与 trayReach 是手边的范围：瓷器离猫或者管家不超过这么远
+  cat: { startX: 160, speed: 620, reach: 60 },
+  butler: { startX: 640, speed: 330, trayReach: 62 },
+  // 推到 rockSeconds 时瓷器开始摇晃，推到 fallSeconds 时它掉下去
+  push: { rockSeconds: 0.25, fallSeconds: 0.55 },
+  // 没有人扶的时候，摇晃这么久之后自己掉下去
+  rockingSeconds: 2.4,
+  fallingSeconds: 0.7,
+  putBackSeconds: 0.5,
+  // 接住的瓷器在托盘上停留的时间，之后回到架子上
+  caughtSeconds: 1,
+  restockSeconds: 2,
+  // 下面有垫子的位置，从 0 开始数：掉在那里的瓷器不会碎
+  cushionSlots: [],
+  // 大于 0 时，一件瓷器开始掉落，相隔这么多位置的那一件就摇晃
+  threadOffset: 0,
   // tapMilliseconds 与 stickDeadZone 由 session log 使用
   // pressRestSeconds：结算画面上，与前一次按下至少相隔这么久的一次按下才开始下一局
   input: { tapMilliseconds: 250, stickDeadZone: 0.25, resultHoldSeconds: 2, pressRestSeconds: 0.5 },
 };
 
-// 有名字的局。nameKey 与 lineKey 是 locales.js 里的 key，changes 是它改变的数值，形状与 TUNING 的一部分相同
+// 有名字的局。nameKey 与 lineKey 是 locales.js 里的 key，lineKey 说明这一局有什么不同；changes 是它改变的数值，形状与 TUNING 的一部分相同
 export const ROUNDS = {
-  plain: { nameKey: 'roundPlain', lineKey: 'whoRuns', changes: {} },
-  cheeseParty: { nameKey: 'roundCheeseParty', lineKey: 'roundCheesePartyLine', changes: { cheese: { count: 5, returnSeconds: 3 } } },
+  plain: { nameKey: 'roundPlain', lineKey: null, changes: {} },
+  thread: { nameKey: 'roundThread', lineKey: 'roundThreadLine', changes: { threadOffset: 3 } },
 };
 // 第一局、第二局、第三局……用哪一个，走完之后从头开始
-export const ROUND_ORDER = ['plain', 'plain', 'cheeseParty'];
+export const ROUND_ORDER = ['plain', 'plain', 'thread'];
 
 // 客人在场的时候可以换上的三个数值，每一个都用 tests/balance.mjs 检查过。URL 开关 ?change=<名称> 换上其中一个
-export const SECOND_VERSIONS = {
-  'tired-paws': { pounce: { cooldownSeconds: 2.2 } },
-  'slow-hunter': { player: { huntSpeed: 340 } },
-  'cheese-heap': { cheese: { count: 6, returnSeconds: 6 } },
-};
+export const SECOND_VERSIONS = {};
 
-function applyChanges(tuning, changes) {
-  const parts = Object.entries(changes).map(([part, values]) => [part, { ...tuning[part], ...values }]);
-  return { ...tuning, ...Object.fromEntries(parts) };
-}
+const isGroup = (value) => typeof value === 'object' && !Array.isArray(value);
+const applyChanges = (tuning, changes) => ({
+  ...tuning,
+  ...Object.fromEntries(Object.entries(changes).map(([part, value]) => [part, isGroup(value) ? { ...tuning[part], ...value } : value])),
+});
 
 // 第 roundNumber 局的名称，从 1 开始数
 export const roundNameOf = (roundNumber) => ROUND_ORDER[(roundNumber - 1) % ROUND_ORDER.length];
