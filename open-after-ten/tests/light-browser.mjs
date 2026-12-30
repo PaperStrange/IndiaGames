@@ -277,10 +277,18 @@ const percent = (share) => `${(share * 100).toFixed(1)}%`;
 const maskOfBox = (picture, box) => maskOfBoxes(picture, [box]);
 const within = (picture, colors, box) => both(maskOfColors(picture, colors), maskOfBox(picture, box));
 
-// 一个人照在墙上的光，place 是刀的位置。两个人的光之间总有一列是暗的，那一列离刀前面的人更远
-function patchOf(ground, seat, place) {
-  const reach = seat === place ? PATCH.reachX + BLOCK / 2 : seatX[1] - seatX[0] - PATCH.reachX - BLOCK / 2;
-  return within(ground, LIT_WALL, { ...WALL, x: seatX[seat] + PATCH.centreX - reach, width: 2 * reach });
+// 一个人照在墙上的光：从他的光的中心向左右两边，一直到最近的一列暗的墙。两个人的光之间总有这样的一列
+function patchOf(ground, seat) {
+  const lit = within(ground, LIT_WALL, WALL);
+  const isLitColumn = (x) => {
+    for (let y = WALL.y; y < WALL.y + WALL.height; y += 1) if (lit[y * width + x]) return true;
+    return false;
+  };
+  const centre = seatX[seat] + PATCH.centreX;
+  let [left, right] = [centre, centre];
+  while (left > 0 && isLitColumn(left - 1)) left -= 1;
+  while (right < width && isLitColumn(right)) right += 1;
+  return both(lit, maskOfBox(ground, { ...WALL, x: left, width: right - left }));
 }
 
 // 墙有多少照着光。behind 把人后面的墙也算在内，LOOK.md 的界限与它比较；
@@ -408,7 +416,7 @@ const CHANGES = {
         const areas = {};
         for (const blocks of [4, 8]) {
           await open(nightScreen([null, { ...ONE_WILD, way, blocks }, null], { place: 1 }));
-          areas[blocks] = patchOf(await readGround(page), 1, 1);
+          areas[blocks] = patchOf(await readGround(page), 1);
         }
         const share = areaOf(areas[4]) / areaOf(areas[8]);
         check(`the patch of one ${way} person at 4 blocks, as a share of its area at 8`, share >= 0.5 && share <= 0.75, percent(share), '50% to 75%');
@@ -487,7 +495,7 @@ const CHANGES = {
         for (const place of [0, 1, 2]) {
           await open(nightScreen(threePeople(blocks, ['sealed', 'sealed', 'sealed']), { place }));
           const ground = await readGround(page);
-          const areas = [0, 1, 2].map((seat) => areaOf(patchOf(ground, seat, place)));
+          const areas = [0, 1, 2].map((seat) => areaOf(patchOf(ground, seat)));
           for (const seat of [0, 1, 2]) if (seat !== place) ratios.push(areas[place] / areas[seat]);
         }
       }
@@ -536,8 +544,8 @@ const CHANGES = {
     await usePage({ reducedMotion: 'no-preference' }, async ({ page, open, stepper }) => {
       await open(nightScreen(threePeople(8, ['sealed', 'sealed', 'sealed']), { place: 1 }));
       await stepper.step(30);
-      const lightsOf = (ground) => [0, 1, 2].map((seat) => patchOf(ground, seat, 1));
-      const lightsBefore = lightsOf(await readGround(page));
+      const groundBefore = await readGround(page);
+      const lightsBefore = [0, 1, 2].map((seat) => patchOf(groundBefore, seat));
       const isSweeping = await page.evaluate(() => {
         const play = window.game.scene.getScene('play');
         play.show({ id: 'checkPasses', place: 1, taken: 0 });
@@ -558,8 +566,10 @@ const CHANGES = {
         // 光柱自己盖住墙的一部分，那里与它的斜边上的过渡色不比较
         const beam = maskOfColors(ground, [inks.cream]);
         const free = without(without(maskOfBox(ground, WALL), beam), ringAround(beam, ground));
-        lightsOf(ground).forEach((light, seat) => {
-          const [area, areaBefore] = [light, lightsBefore[seat]].map((mask) => areaOf(both(mask, free)));
+        const lit = maskOfColors(ground, LIT_WALL);
+        lightsBefore.forEach((lightBefore, seat) => {
+          const place = both(lightBefore, free);
+          const [area, areaBefore] = [areaOf(both(lit, place)), areaOf(place)];
           if (area !== (x <= returnX[seat] ? areaBefore : 0)) problems.push(`place ${seat + 1} has ${area} of ${areaBefore} px with the beam at x ${x}`);
         });
       }
