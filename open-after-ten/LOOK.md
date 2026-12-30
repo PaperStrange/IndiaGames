@@ -104,7 +104,7 @@ Checks: pixels in named light steps above zero on the title, in play, on the mor
 
 The wild fruit is 176 × 96 with a coral rim and flesh that gets deeper in two steps towards the core. The sealed fruit keeps 224 × 104. Both textures are 224 × 128, so that the leaf fits.
 
-Checks: the wild fruit covers 1.4% of the picture or more. Four tones each cover 3% or more of a fruit. The cream bar of the glow has 3.0 to 1 or more on every tone of the flesh; the rim is left out, and the bar is read at full strength. Pure mint covers 20% or more of the sealed fruit. The rim has 3 to 1 on wood step 2. Wild and sealed overlap by 0.60 or less. The night of seed 1 ends as at `02fb8ff`.
+Checks: the wild fruit covers 1.4% of the picture or more. Four tones each cover 3% or more of the wild fruit, and three of the sealed one: full mint, quiet mint and the navy of its label. A fourth between the two mints would take the glow below 3 to 1. The cream bar of the glow has 3.0 to 1 or more on every tone of the flesh; the rim is left out, and the bar is read at full strength. Pure mint covers 20% or more of the sealed fruit. The rim has 3 to 1 on wood step 2. Wild and sealed overlap by 0.60 or less. The night of seed 1 ends as at `02fb8ff`.
 
 ## State of the changes
 
