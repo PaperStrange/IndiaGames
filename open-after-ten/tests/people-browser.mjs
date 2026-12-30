@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { houseLights } from '../src/looks/house-lights.js';
 import { LOOKS } from '../src/looks/index.js';
-import { ACTS, bodyRects, BREATHS, headRects, LIGHTS, PEOPLE, sunkIn } from '../src/people.js';
+import { ACTS, bodyRects, BREATHS, HABIT_PERIODS, headRects, LIGHTS, PEOPLE, peopleIn, sunkIn } from '../src/people.js';
 import { createNeighbour, createRoundState } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
 import { createLedger, rulesOfNight } from '../src/week.js';
@@ -139,8 +139,19 @@ const CHECKS = {
 
   async P1({ check, visitGroups }) {
     const gaps = {};
+    const imageCounts = [];
     await visitGroups('coral', async (page, people) => {
+      const counts = await page.evaluate(
+        (rest) =>
+          window.figuresOf().map((figure) => {
+            figure.setRest(rest);
+            const others = [figure.getData('part'), figure.getData('want')];
+            return figure.list.filter((object) => object.visible && !others.includes(object) && !/^(arm|alarm)/.test(object.texture.key)).length;
+          }),
+        REST,
+      );
       for (const [seat, person] of people.entries()) {
+        imageCounts.push([person, counts[seat]]);
         const picture = await readPerson(page, seat, ['body', 'head'], { moves: { head: -12 } });
         const face = boxesOf(headRects(person, 'down'), seat, ['face']);
         const [left, right] = [Math.min(...face.map(({ x }) => x)), Math.max(...face.map((box) => box.x + box.width))];
@@ -149,6 +160,7 @@ const CHECKS = {
         gaps[person] = areaOf(both(maskOfBox(picture, neck), maskOfColors(picture, [BACKDROP])));
       }
     });
+    check('the images of a person beside arm, part, ring and wanted fruit', imageCounts.every(([, count]) => count >= 4), imageCounts, String, '4 or more');
     check('the wall that shows between body and a head raised by 12', Object.values(gaps).every((area) => area === 0), Object.entries(gaps), (area) => `${area} px`, '0 px');
   },
 
@@ -226,6 +238,126 @@ const CHECKS = {
     check('the patterns of the most alike of 28 pairs', pairs.length === 28 && pairs[0][1] <= 0.5, pairs.slice(0, 1), (value) => value.toFixed(2), 'an overlap of 0.5 or less');
   },
 
+  async P4({ check, visitGroups }) {
+    const SECONDS = 12;
+    const readings = [];
+    await visitGroups('coral', async (page, people) => {
+      const paths = await page.evaluate(
+        ([stepCount, stepsPerSecond]) =>
+          window.figuresOf().map((figure) =>
+            Array.from({ length: stepCount }, (unused, step) => {
+              figure.setRest({ seconds: step / stepsPerSecond, gaze: 'left', isStill: false });
+              const { head, hand } = window.piecesOf(figure);
+              // 习惯的样子：手、习惯的一块与短暂的一块
+              const shown = figure.list.filter((object) => /^(habit|bit)-/.test(object.frame.name) && object.visible);
+              return { headY: head.y, habit: [hand, ...shown].map((object) => `${object.frame.name} ${object.x} ${object.y}`).join() };
+            }),
+          ),
+        [SECONDS * STEPS_PER_SECOND, STEPS_PER_SECOND],
+      );
+      for (const [seat, person] of people.entries()) {
+        const path = paths[seat];
+        // 从一步到下一步，头停着而习惯改变
+        const isChange = (step) => path[step - 1].headY === path[step].headY && path[step - 1].habit !== path[step].habit;
+        const changes = path.flatMap((unused, step) => (step > 0 && isChange(step) ? [step] : []));
+        // 每一个改变在一个周期之后重复。呼吸碰巧在同一步移动头的时候，或者 12 秒已经结束的时候，它没有可以比较的下一次
+        const periodSteps = HABIT_PERIODS[person] * STEPS_PER_SECOND;
+        const errors = changes.flatMap((step) => {
+          const [nearest] = changes.map((later) => Math.abs(later - step - periodSteps)).toSorted((one, other) => one - other);
+          const next = Math.round(step + periodSteps);
+          const isHidden = next + 1 >= path.length || [next - 1, next, next + 1].some((at) => path[at].headY !== path[at - 1].headY);
+          return isHidden ? [] : [(1000 * nearest) / STEPS_PER_SECOND];
+        });
+        readings.push({ person, count: changes.length, compared: errors.length, error: Math.max(...errors) });
+      }
+    });
+    check('changes of the habit in 12 s while the head stands still', readings.every(({ count }) => count > 0), readings.map(({ person, count }) => [person, count]), String, '1 or more');
+    check(
+      'the time between two repeats of the habit',
+      readings.every(({ compared, error }) => compared > 0 && error <= 50),
+      readings.map(({ person, error }) => [person, `${HABIT_PERIODS[person]} s, ${error.toFixed(0)} ms off`]),
+      String,
+      'the period, 50 ms off or less',
+    );
+  },
+
+  async P6({ check, visitGroups }) {
+    const SECONDS = 3;
+    const readings = [];
+    await visitGroups('coral', async (page, people) => {
+      const paths = await page.evaluate(
+        ([stepCount, stepsPerSecond]) =>
+          window.figuresOf().map((figure) =>
+            [6, 4, 2].map((litCount) => {
+              figure.setLight({ way: 'wild', litCount, mood: litCount <= 2 ? 'worried' : 'waiting' });
+              return Array.from({ length: stepCount }, (unused, step) => {
+                figure.setRest({ seconds: step / stepsPerSecond, gaze: 'left', isStill: false });
+                const { body, head, hand } = window.piecesOf(figure);
+                return { x: head.x, y: body.y, face: head.frame.name, handX: hand.x };
+              });
+            }),
+          ),
+        [SECONDS * STEPS_PER_SECOND, STEPS_PER_SECOND],
+      );
+      for (const [seat, person] of people.entries()) {
+        // 头第一次改变的时刻，与两次改变之间的时间
+        const descriptions = paths[seat].map((path) => {
+          const momentsOf = (key) => path.flatMap((place, step) => (step > 0 && place[key] !== path[step - 1][key] ? [step / STEPS_PER_SECOND] : []));
+          const [sideways, upright] = [momentsOf('x'), momentsOf('y')];
+          const spacing = (list) => ((list.at(-1) - list[0]) / (list.length - 1)).toFixed(2);
+          return sideways.length > 0 ? `sideways every ${spacing(sideways)} s` : `up or down every ${spacing(upright)} s`;
+        });
+        const glanceSteps = paths[seat][1].filter(({ face }) => face.startsWith('head-right')).length;
+        readings.push({
+          person,
+          descriptions,
+          glanceSeconds: glanceSteps / STEPS_PER_SECOND / (SECONDS / 1.5),
+          shift: paths[seat][2][0].handX - paths[seat][0].at(-1).handX,
+          isWorried: paths[seat][2].every(({ face }) => face.startsWith('head-worried')),
+        });
+      }
+    });
+    const values = (key) => readings.map((reading) => [reading.person, reading[key]]);
+    check('the path of the head at 6, 4 and 2 blocks', readings.every(({ descriptions }) => new Set(descriptions).size === 3), values('descriptions'), (list) => list.join(' / '), 'three different descriptions');
+    check('a look at the own part at 4 blocks', readings.every(({ glanceSeconds }) => glanceSeconds >= 0.27 && glanceSeconds <= 0.42), values('glanceSeconds'), (seconds) => `${seconds.toFixed(2)} s in 1.5 s`, '0.4 s, and a blink of 0.12 s may cover a part of it');
+    check('the worried face, and the hand nearer to the body, at 2 blocks', readings.every(({ shift, isWorried }) => shift === 8 && isWorried), values('shift'), (shift) => `${shift} px`, '8 px');
+  },
+
+  async P8({ check, page, stepper }) {
+    const readings = [];
+    for (const person of peopleIn('near')) {
+      await openScreen(page, stepper, screenOf([person], 'wild'));
+      await stepper.step();
+      readings.push(
+        await page.evaluate(
+          ([name, stepsPerSecond]) => {
+            window.game.scene.getScene('play').scene.pause();
+            const [figure] = window.figuresOf();
+            figure.setNear(true);
+            const { head, hand } = window.piecesOf(figure);
+            const places = new Set();
+            const faces = new Set();
+            for (let step = 0; step < 12 * stepsPerSecond; step += 1) {
+              figure.setRest({ seconds: step / stepsPerSecond, gaze: 'left', isStill: false });
+              places.add(head.y);
+              faces.add(head.frame.name);
+            }
+            const mouths = Array.from({ length: 60 }, (unused, index) => {
+              figure.setAct('speak', index / 60);
+              return head.frame.name.startsWith('head-talk');
+            });
+            figure.setAct('none', 0);
+            const changes = mouths.filter((isOpen, index) => index > 0 && isOpen !== mouths[index - 1]).length;
+            return { person: name, rise: Math.max(...places) - Math.min(...places), isAlive: faces.has('head-blink-coral') && hand.visible, changes };
+          },
+          [person, STEPS_PER_SECOND],
+        ),
+      );
+    }
+    check('a near view breathes, blinks and carries its hand', readings.every(({ rise, isAlive }) => rise === 4 && isAlive), readings.map(({ person, rise }) => [person, rise]), (rise) => `rises ${rise} px`, '4 px, with a blink and a hand');
+    check('the mouth changes in the first 1.2 s of a question', readings.every(({ changes }) => changes === 7), readings.map(({ person, changes }) => [person, changes]), (changes) => `${changes} times`, '7 times, once every 160 ms');
+  },
+
   async P5({ check, visitGroups }) {
     const SECONDS = 20;
     const paths = new Map();
@@ -286,7 +418,10 @@ const CHECKS = {
     });
     // 头一步里从最低的位置升到最高的位置的时刻，与全部改变的时刻
     const describe = (person) => {
-      const path = paths.get(person);
+      // Lorcan 的习惯抬起他的下巴，那时的头不属于呼吸：头与身体的距离不是平时的距离
+      const rawPath = paths.get(person);
+      const usualGap = Math.min(...rawPath.map(({ headY, bodyY }) => bodyY - headY));
+      const path = rawPath.map((place) => ({ ...place, headY: place.bodyY - usualGap }));
       const lowest = Math.max(...path.map(({ headY }) => headY));
       const changes = path.flatMap(({ headY }, step) => (step > 0 && headY !== path[step - 1].headY ? [{ seconds: step / STEPS_PER_SECOND, isRise: headY < lowest }] : []));
       const rises = changes.filter(({ isRise }) => isRise).map(({ seconds }) => seconds);
@@ -301,7 +436,7 @@ const CHECKS = {
         period,
         periodError: Math.abs(period - expected),
         startError,
-        rise: lowest - Math.min(...path.map(({ headY }) => headY)),
+        rise: lowest - Math.min(...rawPath.filter(({ headY, bodyY }) => bodyY - headY === usualGap).map(({ headY }) => headY)),
         footMove: new Set(path.map(({ foot }) => foot)).size,
         bodyMove: Math.max(...path.map(({ bodyY }) => bodyY)) - Math.min(...path.map(({ bodyY }) => bodyY)),
         blinkMilliseconds: lengths.map((length) => (1000 * length) / STEPS_PER_SECOND),
@@ -397,7 +532,7 @@ const CHECKS = {
     check('a person at the end of served and lost', gone.every(([, isGone]) => isGone), gone, (isGone) => (isGone ? 'behind the counter' : 'in view'), 'behind the counter');
   },
 };
-const PARTS_CHECKED = ['looks', 'P1', 'P2', 'P3', 'P5', 'P7'];
+const PARTS_CHECKED = ['looks', 'P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8'];
 
 const names = process.argv.length > 2 ? process.argv.slice(2) : PARTS_CHECKED;
 for (const name of names) assert.ok(name in CHECKS, `no check named ${name}`);
@@ -426,7 +561,7 @@ try {
     };
     // values 是 [名称, 量到的值] 的列表，show 把一个值写成文字
     const check = (rule, isWithin, values, show, limit) => lines.push({ isWithin, line: `${name} ${rule}: ${values.map(([label, value]) => `${label} ${show(value)}`).join(', ')} (${limit})` });
-    await CHECKS[name]({ check, page, visitGroups });
+    await CHECKS[name]({ check, page, stepper, visitGroups });
     await context.close();
     return lines;
   };
