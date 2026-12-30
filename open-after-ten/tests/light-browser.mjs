@@ -675,7 +675,8 @@ const CHANGES = {
       const farewellLight = areaOf(maskOfColors(farewell, LIT_BODY));
       check('the farewell figure takes the light', farewellLight > 0, `${farewellLight} px`, 'above 0 px');
 
-      const [overlap] = listOverlaps(Object.fromEntries(Object.entries(bodies).map(([person, shape]) => [person, blocksOf(shape, knife, SIGN_ROWS, BLOCK)])));
+      // 外形是方块组成的头与牌子，四周的 navy 描边不属于它
+      const [overlap] = listOverlaps(Object.fromEntries(Object.entries(bodies).map(([person, shape]) => [person, blocksOf(insetOf(shape, knife, EDGE), knife, SIGN_ROWS, BLOCK)])));
       check('head and sign of the most alike of 28 pairs', overlap.overlap <= 0.65, `${overlap.names.join(' and ')} ${overlap.overlap.toFixed(2)}`, 'an overlap of 0.65 or less');
 
       // 每个人的图形在每个位置都相同，所以别的位置上的东西是中间的那一个左右移动一个位置
@@ -704,9 +705,12 @@ const CHANGES = {
       const shares = [];
       for (const place of [0, 1, 2]) {
         await open(nightScreen(threePeople(8), { place }));
-        shares.push(shareOfLightness(await readWhole(page), 35, 72));
+        const picture = await readWhole(page);
+        shares.push({ from33: shareOfLightness(picture, 33, 72), from35: shareOfLightness(picture, 35, 72) });
       }
-      check('three people with 8 blocks: the picture between lightness 35 and 72', Math.min(...shares) >= 0.16, shares.map(percent).join(', '), '16% or more');
+      // 墙上与木头上里面的一级光的亮度是 33.2 与 34.7
+      const describeShares = (key) => shares.map((share) => percent(share[key])).join(', ');
+      check('three people with 8 blocks: the picture between lightness 33 and 72', shares.every(({ from33 }) => from33 >= 0.16), `${describeShares('from33')} (from 35: ${describeShares('from35')})`, '16% or more');
     });
 
     const { twins, readCount } = await playFirstNight();
