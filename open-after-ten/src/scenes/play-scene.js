@@ -33,7 +33,8 @@ import {
   PAD_BUTTONS,
 } from '../controls.js';
 import { BEAM_EDGE } from '../effects-art.js';
-import { addSparks, arrivalKey, fullInkKey, happen, lostKey, servedKey } from '../feel.js';
+import { EVENTS } from '../events.js';
+import { addSparks, arrivalKey, CLOSING_KEY, CRACKS_KEY, ENDING_KEY, fullInkKey, HALVES_KEY, happen, lostKey, playShortAct, servedKey } from '../feel.js';
 import { t } from '../i18n.js';
 import { addLessons } from '../lessons.js';
 import { MODE_GOAL_KEYS } from '../modes.js';
@@ -103,6 +104,13 @@ const SWEPT_DISTANCE = 60;
 // 墙上的光在有人到来的时候打开、在光熄灭的时候收起来需要多久
 const OPENING_MILLISECONDS = 220;
 const CLOSING_MILLISECONDS = 200;
+const HALVES_JUMP = { distance: 18, milliseconds: EVENTS.cut.effects.partHalves.milliseconds };
+// 光柱的中心离一个人这么近的时候，他用手挡住眼睛
+const SQUINT_DISTANCE = 120;
+// 街道的窗户一扇接一扇改变的时候，走过的部分从 0 到 1
+const { width: STREET_WIDTH } = TUNING.view;
+const CLOSING_WINDOWS_MILLISECONDS = EVENTS.check.effects.closeWindows.milliseconds;
+const ENDING_MILLISECONDS = EVENTS.over.effects.changeStreet.milliseconds;
 // 一夜结束的时候前沿的灯：付得起房租时全部亮着，关门时全部熄灭
 const ENDING_FOOTLIGHTS = { rentPaid: 'all', shopClosed: 'none' };
 const SHELF_Y = 268;
@@ -154,6 +162,8 @@ export class PlayScene extends Phaser.Scene {
     this.reducedMotion = prefersReducedMotion();
     // 画面上的动作的时间，规则不读取它
     this.clock = createClock(this);
+    // 每个位置在上一步是不是在探照灯的黑暗里
+    this.wasDark = TUNING.layout.seatX.map(() => false);
     this.ending = null;
     this.updateGround = addGround(this, 'play');
     addVolumeKeys(this);
@@ -411,10 +421,10 @@ export class PlayScene extends Phaser.Scene {
       },
       cut: () => {
         const { way, cutNumber, isHelped, paid } = happening;
-        happen(this, isHelped ? 'handCut' : 'cut', { x: this.placeX(place), y: BOARD_Y, way, cutNumber, knife: this.knife });
+        happen(this, isHelped ? 'handCut' : 'cut', { x: this.placeX(place), y: BOARD_Y, way, cutNumber, knife: this.knife, neighbour: this.neighbourFigures[place] ?? null });
         if (paid > 0) happen(this, 'stockPaid', { notice: this.boardTextAt(place), words: t('stockPaid', { coins: paid }) });
       },
-      dull: () => happen(this, 'dull', { x: this.placeX(place), y: BOARD_Y, knife: this.knife, notice: this.boardTextAt(place), words: t('cutMissed') }),
+      dull: () => happen(this, 'dull', { x: this.placeX(place), y: BOARD_Y, knife: this.knife, neighbour: this.neighbourFigures[place] ?? null, notice: this.boardTextAt(place), words: t('cutMissed') }),
       refused: () => happen(this, 'refused', { x: this.placeX(place), y: KNIFE_Y, mark: this.refusalMark }),
       shelved: () => happen(this, 'shelved', { target: this.shelfPieces[Math.max(0, this.state.shelf.length - 1)] }),
       made: () => happen(this, 'made', { target: this.shelfPieces[Math.max(0, this.state.shelf.length - 1)] }),
@@ -613,6 +623,8 @@ export class PlayScene extends Phaser.Scene {
     const lights = seats.flatMap((neighbour, seat) => (this.isDarkAt(this.placeX(seat)) ? [] : this.lightsAt(seat, neighbour, seat === place)));
     const knifeX = this.placeX(place);
     const isMorning = this.morning !== null;
+    const closingFor = clock.elapsed(CLOSING_KEY);
+    this.refreshPeople();
     for (const edge of this.beamEdges) edge.setVisible(this.beam.visible).setX(this.beam.x);
     this.updateGround({
       seconds,
@@ -620,11 +632,11 @@ export class PlayScene extends Phaser.Scene {
       lights,
       lossColumns: seats.flatMap((neighbour, seat) => (clock.elapsed(lostKey(seat)) === null ? [] : [this.placeX(seat)])),
       poolGrowth: breathGrowth(seconds, POOL_BREATH_SECONDS),
-      isPoolWeak: clock.elapsed('cracks') !== null,
+      isPoolWeak: clock.elapsed(CRACKS_KEY) !== null,
       doorGrowth: breathGrowth(seconds, POOL_BREATH_SECONDS),
       footlightPhase: ENDING_FOOTLIGHTS[ending] ?? footlightPhaseAt(seconds),
-      searchedFromX: 0,
-      poolX: isMorning || this.isDarkAt(knifeX) ? null : knifeX,
+      searchedFromX: closingFor === null ? 0 : STREET_WIDTH * (1 - closingFor / CLOSING_WINDOWS_MILLISECONDS),
+      poolX: isMorning || ending === 'shopClosed' || this.isDarkAt(knifeX) ? null : knifeX,
       beamX: this.beam.visible ? this.beam.x : null,
       isDoorLit: isMorning || this.farewellFigure.visible,
       isMorning,
@@ -632,10 +644,36 @@ export class PlayScene extends Phaser.Scene {
     });
   }
 
-  // 每扇窗的 ink。一夜里亮着的窗一扇接一扇熄灭片刻，一夜结束之后它们停着
+  // 每扇窗的 ink。一夜里亮着的窗一扇接一扇熄灭片刻。
+  // 一夜结束的时候，付得起房租的街道从左到右亮起来，关门的街道从右到左熄灭
   windowInks(night, seconds) {
     const inks = nightWindows(night);
-    return this.reducedMotion || night.ending !== null ? inks : winkWindows(inks, seconds);
+    if (night.ending === null) return this.reducedMotion ? inks : winkWindows(inks, seconds);
+    const endingFor = this.clock.elapsed(ENDING_KEY);
+    if (endingFor === null) return inks;
+    const share = endingFor / ENDING_MILLISECONDS;
+    const isChanged = ({ left }) => (night.ending === 'rentPaid' ? left < STREET_WIDTH * share : left >= STREET_WIDTH * (1 - share));
+    const before = nightWindows({ ...night, ending: null });
+    return HOUSE_WINDOWS.map((place, index) => (isChanged(place) ? inks : before)[index] ?? null);
+  }
+
+  // 等着的人看着刀，光柱靠近的时候挡住眼睛，光回来的时候跳一下；付得起房租的时候举起手
+  refreshPeople() {
+    const { clock, beam, reducedMotion } = this;
+    const knifeX = this.placeX(this.state.place);
+    this.neighbourFigures.forEach((figure, seat) => {
+      if (figure === null) return;
+      const towardsKnife = figure.x < knifeX ? 'right' : 'left';
+      figure.setRest({ seconds: clock.seconds, gaze: figure.x === knifeX ? 'down' : towardsKnife, isStill: reducedMotion });
+      const isDark = this.isDarkAt(figure.x);
+      const isBack = this.wasDark[seat] && !isDark;
+      this.wasDark[seat] = isDark;
+      if (isBack) playShortAct(this, figure, 'hop');
+      if (clock.elapsed(figure) !== null || this.tweens.isTweening(figure)) return;
+      const isSquinting = beam.visible && Math.abs(beam.x - figure.x) < SQUINT_DISTANCE;
+      const restingAct = this.ending === 'rentPaid' ? 'raise' : 'none';
+      figure.setAct(isSquinting ? 'squint' : restingAct);
+    });
   }
 
   refreshShelf() {
@@ -712,10 +750,13 @@ export class PlayScene extends Phaser.Scene {
     const sliceWidth = width / (cuts + 1);
     // 下一刀离果子中心的距离，左边是负数
     const nextCutOffset = isReady ? 0 : (cutsDone + 1) * sliceWidth - width / 2;
+    // 刚切开的一刀，左边的部分跳开 HALVES_JUMP.distance，再靠拢
+    const halvesFor = this.clock.elapsed(HALVES_KEY);
+    const jumpGap = halvesFor === null ? 0 : HALVES_JUMP.distance * (1 - halvesFor / HALVES_JUMP.milliseconds);
     this.slices.forEach((slice, index) => {
       slice.setVisible(index <= cuts);
       if (index > cuts) return;
-      const gap = isReady ? 0 : SLICE_GAP * Math.max(0, cutsDone - index);
+      const gap = isReady || index >= cutsDone ? 0 : SLICE_GAP * (cutsDone - index) + jumpGap;
       slice.setTexture(fruitTexture(way)).setCrop(index * sliceWidth, 0, sliceWidth, height).setX(x - nextCutOffset - gap);
     });
     if (isReady) return;

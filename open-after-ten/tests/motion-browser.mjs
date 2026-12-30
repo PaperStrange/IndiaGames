@@ -130,7 +130,61 @@ const readObjects = (page, key) =>
 
 // ---- 规则 ----
 
+// 没有人按键的六种画面，与每一秒里至少有多少在动。areas 是会动的区域，share 是改变过的像素的比例
+const STEPS_PER_READING = 4;
+const MEASURED_SECONDS = 6;
+const LARGEST_MOVING_SHARE = 0.25;
+const RESTS = {
+  title: { screen: titleScreen, areas: 4, share: 0.04 },
+  'three people': { screen: nightScreen(customers('wild', 'sealed', 'wild')), areas: 4, share: 0.035 },
+  nobody: { screen: nightScreen([null, null, null]), areas: 2, share: 0.01 },
+  morning: { screen: morningScreen, areas: 2, share: 0.01 },
+  'ledger of night 1': { screen: ledgerScreen(1), areas: 2, share: 0.01 },
+  'ledger of night 6': { screen: ledgerScreen(6), areas: 1, share: 0.008 },
+};
+// 刀下面的光与案板上的果子一直在动，它们不算
+const hideGlow = (page) =>
+  page.evaluate(() => {
+    const play = window.game.scene.getScene('play');
+    for (const object of [play.glow, ...play.slices]) object.cameraFilter |= play.cameras.main.id;
+  });
+
 const RULES = {
+  async M1({ check, usual: { page, stepper } }) {
+    for (const [name, { screen, areas, share }] of Object.entries(RESTS)) {
+      await openScreen(page, stepper, screen);
+      await stepper.step(STEPS_PER_SECOND);
+      if (screen.stage !== undefined) await hideGlow(page);
+      const windows = await page.evaluate(([steps, interval]) => window.motionReader.measureRest(steps, interval), [MEASURED_SECONDS * STEPS_PER_SECOND, STEPS_PER_READING]);
+      const fewest = windows.reduce((least, window) => (window.areas.length < least.areas.length ? window : least));
+      const shares = windows.map((window) => window.share);
+      const places = fewest.areas.map(({ x, y, width, height }) => `${width} x ${height} at ${x}, ${y}`).join('; ');
+      check(`${name}: areas that move in any second`, fewest.areas.length >= areas, `${fewest.areas.length} [${places}]`, `${areas} or more`);
+      const [lowest, highest] = [Math.min(...shares), Math.max(...shares)];
+      check(`${name}: the share that moves in any second`, lowest >= share && highest <= LARGEST_MOVING_SHARE, `${percent(lowest)} to ${percent(highest)}`, `${percent(share)} to ${percent(LARGEST_MOVING_SHARE)}`);
+    }
+  },
+
+  // 时间、人的光与刀下面的光属于规则，它们改变的部分不算
+  async M7({ check, still: { page, stepper } }) {
+    for (const [name, { screen }] of Object.entries(RESTS)) {
+      await openScreen(page, stepper, screen);
+      await stepper.step(4 * STEPS_PER_SECOND);
+      if (screen.stage !== undefined) await hideGlow(page);
+      const { share, box } = await page.evaluate((steps) => {
+        const { read, compare } = window.motionReader;
+        window.stepGame();
+        const before = read();
+        for (let step = 0; step < steps; step += 1) window.stepGame();
+        const play = window.game.scene.getScene('play');
+        const clocks = play.scene.isActive() ? play.children.list.filter((object) => object.type === 'Text' && object.visible && /\d/.test(object.text)) : [];
+        const boxes = clocks.map((object) => object.getBounds()).map(({ x, y, width, height }) => ({ x: x - 16, y, width: width + 32, height }));
+        return compare(before, read(), boxes);
+      }, 2 * STEPS_PER_SECOND);
+      check(`${name}: reduced motion: what changes in two seconds`, share === 0, `${percent(share)} ${box === null ? '' : JSON.stringify(box)}`, 'nothing');
+    }
+  },
+
   // clean cut：sealed 的第一刀，所以这个人留下来
   async F1({ check, usual, still }) {
     const screen = nightScreen(customers('wild', 'sealed', 'wild'), { place: 1 });

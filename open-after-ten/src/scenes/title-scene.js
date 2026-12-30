@@ -73,6 +73,11 @@ export class TitleScene extends Phaser.Scene {
   update(time, delta) {
     this.clock.advance(delta);
     this.refreshGround();
+    this.refreshPeople();
+  }
+
+  refreshPeople() {
+    for (const { figure, gaze } of this.people) figure.setRest({ seconds: this.clock.seconds, gaze, isStill: this.reducedMotion });
   }
 
   // 街道的窗户与前沿的灯一格一格地走，两个人的光在呼吸；玩家要求减少动态效果时，它们停着
@@ -92,8 +97,14 @@ export class TitleScene extends Phaser.Scene {
   // 快要熄灭的光与一夜里的一样闪烁；玩家要求减少动态效果时，亮边一直显示
   addNeighbours() {
     const { y, calm, worried } = NEIGHBOURS;
-    addNeighbourFigure(this, calm.x, y, calm).setLight({ ...calm, mood: 'waiting' });
+    const calmFigure = addNeighbourFigure(this, calm.x, y, calm).setLight({ ...calm, mood: 'waiting' });
     const figure = addNeighbourFigure(this, worried.x, y, worried);
+    // 两个人都看着中间的开始提示
+    this.people = [
+      { figure: calmFigure, gaze: 'right' },
+      { figure, gaze: 'left' },
+    ];
+    this.refreshPeople();
     let isBlinking = false;
     const show = () => figure.setLight({ ...worried, mood: 'worried', isBlinking });
     show();

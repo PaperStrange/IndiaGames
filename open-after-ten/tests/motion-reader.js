@@ -103,7 +103,7 @@
   const measureRest = (stepCount, stepsPerReading) => {
     const pictures = [];
     for (let step = 0; step <= stepCount; step += 1) {
-      if (step > 0) window.stepGame();
+      window.stepGame();
       if (step % stepsPerReading === 0) pictures.push(read());
     }
     const perSecond = 60 / stepsPerReading;
