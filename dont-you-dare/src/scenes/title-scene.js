@@ -1,23 +1,27 @@
 import * as Phaser from 'phaser';
-import { addButton, addGameName, addGround, addPlayerMark, addText, showChoice, SIZES } from '../art.js';
+import { addButton, addGameName, addGround, addPortrait, addText, fitWidth, ROLE_TEXTS, showChoice, SIZES } from '../art.js';
 import { addMuteControl, addVolumeKeys, KEY_LABEL_KEYS, makeTouchTarget, onKeyPress, sideOfPointer } from '../controls.js';
 import { happen } from '../feel.js';
 import { currentLocale, switchToNextLocale, t } from '../i18n.js';
 import { LOCALE_NAMES } from '../locales.js';
-import { DEFAULT_MODE, MODE_CONTROLS_KEYS, MODE_LABEL_KEYS, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../modes.js';
+import { DEFAULT_MODE, MODE_CONTROLS_KEYS, MODE_LABEL_KEYS, MODE_PLAYER_COUNTS, OFFERED_MODES, PLAYER_ROLES, ROLE_GOAL_KEYS } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import { nextRoundOf, readTally, roundsOf } from '../tally.js';
 import { TUNING } from '../tuning.js';
 import { addTally, listenForLeave } from './tally-line.js';
 
-const SEAT_MARK_GAP = 36;
+// 按 PLAYER_ROLES 的顺序排列：猫在左边，管家在右边
+const PORTRAIT_X = [110, 1170];
+const PORTRAIT_HEIGHT = 200;
+const GOAL_X = [410, 870];
+const GOAL_WIDTH = 440;
 // 按钮按 OFFERED_MODES 的顺序排列，第 n 个按钮也可以用数字键 n 选择
 const CHOICE_KEYS = ['ONE', 'TWO'];
 const MODE_BUTTON_SPACING = 340;
 
 const emptySeats = (mode) => Array.from({ length: MODE_PLAYER_COUNTS[mode] }, () => ({ ready: false }));
 
-// 标题画面。两个人都按下自己的 pounce 键（或者点按自己那一侧）之后，一局开始；一个人玩的时候，一次按下就开始
+// 标题画面。两个人都按下自己的动作键（或者点按自己那一侧）之后，一局开始；一个人玩的时候，一次按下就开始
 export class TitleScene extends Phaser.Scene {
   constructor() {
     super('title');
@@ -32,11 +36,15 @@ export class TitleScene extends Phaser.Scene {
 
     addGround(this, 'title');
     addGameName(this, width / 2, height * 0.17, 116, 'title');
-    // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么。
-    // 怎样才算赢写在一局进行的时候与结算画面上（modes.js 的 MODE_GOAL_KEYS）。
-    // tagline 说出的每一条规则由一项教学再说一次，tests/game.mjs 的 TAGLINE_RULES 写出是哪一项
-    if (!__SESSION_BUILD__) addText(this, width / 2, height * 0.33, t('tagline'), 30).setOrigin(0.5);
-    this.addSmallText(width - 24, height - 24, `v${__GAME_VERSION__}`).setOrigin(1, 1);
+    // 每个角色与他怎样才算赢，图形站在这一句的外侧。这一句在每一个 build 里都有
+    PLAYER_ROLES.forEach((role, position) => {
+      addPortrait(this, PORTRAIT_X[position], height * 0.44, role, PORTRAIT_HEIGHT);
+      const goal = addText(this, GOAL_X[position], height * 0.325, t(ROLE_GOAL_KEYS[role], { count: TUNING.goalBroken }), 34, ROLE_TEXTS[role]);
+      fitWidth(goal.setOrigin(0.5), 34, GOAL_WIDTH);
+    });
+    // session build 能够保存记录，所以版本的左边写着保存用的键
+    const versionWords = __SESSION_BUILD__ ? `${t('saveLog')}   v${__GAME_VERSION__}` : `v${__GAME_VERSION__}`;
+    this.addSmallText(width - 24, height - 24, versionWords).setOrigin(1, 1);
 
     this.modeButtons = {};
     OFFERED_MODES.forEach((mode, position) => {
@@ -80,15 +88,14 @@ export class TitleScene extends Phaser.Scene {
     return addText(this, x, y, content, SIZES.smallestText, 'quiet').setOrigin(0.5).setAlign('center');
   }
 
-  // 每个玩家的标记、pounce 键与操作说明在自己那一侧
+  // 每个玩家的动作键与操作说明在自己那一侧
   createDuoSeats() {
     const { width, height } = TUNING.view;
     const parts = [addText(this, width / 2, height * 0.56, t('startDuo'), 30).setOrigin(0.5)];
     const buttons = MODE_CONTROLS_KEYS.duo.map((controlsKey, index) => {
       const x = width * (0.25 + index * 0.5);
       const button = addButton(this, x, height * 0.67, t('seatPress', { key: t(KEY_LABEL_KEYS.duo[index].dash) }), 34).setOrigin(0.5);
-      const mark = addPlayerMark(this, button.getLeftCenter().x - SEAT_MARK_GAP, button.y, index);
-      parts.push(button, mark, this.addSmallText(x, height * 0.78, t(controlsKey)));
+      parts.push(button, this.addSmallText(x, height * 0.78, t(controlsKey)));
       return button;
     });
     return { parts, buttons };

@@ -1,6 +1,19 @@
 import * as Phaser from 'phaser';
-import { createComputer, PLANS } from '../bots.js';
-import { addGround, addPlayerMark, addText, PAD_TEXTURES, PLAYER_FIGURE, PLAYER_LOOKS, setTextRole, SIZES } from '../art.js';
+import {
+  addFigure,
+  addGround,
+  addShelf,
+  addText,
+  addThreads,
+  CAT_TEXTURES,
+  CHINA_TEXTURES,
+  fitWidth,
+  MARK_TEXTURES,
+  ROLE_TEXTS,
+  setTextRole,
+  SIZES,
+} from '../art.js';
+import { createSeatComputer } from '../bots.js';
 import {
   addMuteControl,
   addVolumeKeys,
@@ -15,39 +28,41 @@ import {
 import { addSparks, happen } from '../feel.js';
 import { t } from '../i18n.js';
 import { addLessons } from '../lessons.js';
-import { isComputer, MODE_GOAL_KEYS, shortNameOf } from '../modes.js';
+import { isComputer, PLAYER_ROLES, ROLE_GOAL_KEYS, ROLE_NAME_KEYS, roleOf, shortNameOf } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
-import { canPounce, createRoundState, hunterIndex, roundResult, step, turningAnimal } from '../rules.js';
-import { STEPS_PER_SECOND } from '../steps.js';
+import { createRoundState, kindOf, roundResult, slotX, step } from '../rules.js';
 import { roundNameOf, ROUNDS, tuneRound, TUNING } from '../tuning.js';
 
-// 一个人玩的时候电脑的计划：它自己去踩图案，也自己去追，所以两种情况玩家都会遇到
-const COMPUTER_PLAN = 'turnAndHunt';
+// 画面里的高度（world 像素）。猫站在瓷器的后面，管家站在架子前面的地上
+const BACK_Y = 314;
+const EDGE_Y = 340;
+const SHELF = { left: 60, right: 1220, top: 298, bottom: 354 };
+const TRAY_Y = 580;
+const FLOOR_Y = 604;
+const FEET_Y = 640;
+const GLOVE_Y = 372;
+const CAT_TAG_Y = 128;
+const BUTLER_TAG_Y = 412;
+const WARNING_Y = 392;
+const MARKS_Y = 104;
+const MARK_SPACING = 46;
+const ROUND_NAME_Y = 236;
+const GOALS_Y = 480;
 
-const HUD_DEPTH = 10;
-// 动物上面的字画在动物与 pad 的上面，得分的下面
-const SIGN_DEPTH = 8;
-// 每个玩家那一组 HUD 的左边缘（world 像素）。玩家 2 的一组结束在静音控件的左边
-const HUD_LEFT_X = [24, 830];
-const GOAL_Y = 102;
-// 名字与说明在场地的中央，pad 之间
-const ROUND_NAME_Y = 405;
-const ROUND_LINE_Y = 475;
-// 动物的中心与它上面的字的中心之间的距离。动物的位置高于 SIGN_BELOW_Y 时，字换到它的下面，HUD 因此始终看得见
-const SIGN_DISTANCE = 84;
-const SIGN_BELOW_Y = 280;
-const RING_PULSE_MILLISECONDS = 420;
+const DEPTHS = { cat: 1, shelf: 2, china: 3, paw: 4, butler: 5, tray: 6, falling: 7, hud: 10 };
+// 每个玩家的角色牌的左边缘。玩家 2 的一组结束在静音控件的左边
+const HUD_X = [24, 880];
+const LAST_SECONDS = 10;
+const ROCKING_DEGREES = 15;
+const ROCKING_SWINGS_PER_SECOND = 2.6;
+const FALLING_DEGREES = 62;
+// 新的瓷器出现之前的这么多秒里，它从小变大
+const ARRIVING_SECONDS = 0.3;
+// 猫与管家的距离超过它的时候，猫的眼睛转向管家那一侧
+const GAZE_DISTANCE = 70;
 
-// 追的、跑的、谁也不追谁的动物上面写的字：文字的 role 与 locales.js 里的 key
-const SIGNS = {
-  hunts: { role: 'gain', textKey: 'signHunts' },
-  runs: { role: 'loss', textKey: 'signRuns' },
-  calm: { role: 'other', textKey: 'signCalm' },
-};
-const SIGN_GAP = 8;
-// 中心在 x 的字完整地留在画面里时的位置
-const clampSignX = (text, x) => Math.min(TUNING.view.width - text.width / 2, Math.max(text.width / 2, x));
-const signOf = (hunter, index) => (hunter === null ? 'calm' : hunter === index ? 'hunts' : 'runs');
+const isLoose = ({ state }) => state === 'rocking' || state === 'falling';
+const mix = (from, to, share) => from + (to - from) * share;
 
 // 一局。规则在 rules.js 里计算，这里读取按键、画出 this.state，并且用 happen 说明发生了什么。
 // 每一件事的声音与画面写在 src/events.js 里。
@@ -60,83 +75,116 @@ export class PlayScene extends Phaser.Scene {
   //   mode         MODE_PLAYER_COUNTS 里的 id
   //   inputs       每个人使用的输入方式，session log 读取它
   //   roundNumber  这是第几局，从 1 开始
-  //   firstHunter  先追的玩家编号，null 表示由随机决定
+  //   catIndex     这一局做猫的玩家编号，另一个玩家是管家
   create(data) {
-    const { width } = TUNING.view;
     this.round = data;
     this.roundName = roundNameOf(data.roundNumber);
     // ?change=<名称> 换上 tuning.js 的 SECOND_VERSIONS 里的一项
     this.tuning = tuneRound(this.roundName, new URLSearchParams(window.location.search).get('change'));
     // 一局的全部可变状态，形状见 rules.js 的 createRoundState。每一步都换成 step 返回的新的 round
-    this.state = createRoundState(data.mode, this.tuning, Phaser.Math.RND.integer(), data.firstHunter);
-    // pressed[index] 表示玩家 index 在上一步之后按下了 pounce
-    this.pressed = this.state.players.map(() => false);
+    this.state = createRoundState(this.tuning, Phaser.Math.RND.integer());
+    this.roles = [0, 1].map((index) => roleOf(data.catIndex, index));
+    // pressed[index] 表示玩家 index 在上一步之后按下了动作键
+    this.pressed = [false, false];
     this.reducedMotion = prefersReducedMotion();
 
     this.updateGround = addGround(this, 'play');
-    // 音量的那一行与目标在场地上的图形之前创建，图形从它们的上面经过。目标在整局里都写在时钟的下面
     addVolumeKeys(this);
-    addText(this, width / 2, GOAL_Y, t(MODE_GOAL_KEYS[data.mode]), SIZES.smallestText).setOrigin(0.5, 0);
-
-    this.createField();
-    this.sparks = addSparks(this);
-    this.createPlayers();
+    this.createRoom();
+    this.createChina();
+    this.createPeople();
+    this.sparks = addSparks(this).setDepth(DEPTHS.falling);
     this.createHud();
-    this.lessons = addLessons(this, KEY_LABEL_KEYS[data.mode]);
+    this.createIntro();
+    this.lessons = addLessons(this, KEY_LABEL_KEYS[data.mode], this.roles);
     this.createInput();
     this.drawRound();
   }
 
-  createField() {
-    const { x, y } = this.tuning.pads[0];
-    this.pads = this.tuning.pads.map((pad) => ({
-      animal: pad.animal,
-      image: this.add.image(pad.x, pad.y, PAD_TEXTURES[pad.animal]),
-      ring: this.add.image(pad.x, pad.y, 'pad-ring'),
-    }));
-    // 圆环慢慢地变大再变小；玩家要求减少动态效果时，它保持静止
-    if (!this.reducedMotion) {
-      const rings = this.pads.map(({ ring }) => ring);
-      this.tweens.add({ targets: rings, scale: { from: 1, to: 1.12 }, duration: RING_PULSE_MILLISECONDS, yoyo: true, repeat: -1 });
-    }
-    this.cheeseImages = this.state.cheeses.map(() => this.add.image(x, y, 'cheese'));
-    const { nameKey, lineKey } = ROUNDS[this.roundName];
-    const { width } = TUNING.view;
-    this.introTexts = [
-      addText(this, width / 2, ROUND_NAME_Y, t(nameKey), 44, 'title').setOrigin(0.5).setDepth(HUD_DEPTH),
-      addText(this, width / 2, ROUND_LINE_Y, t(lineKey), 30).setOrigin(0.5).setDepth(HUD_DEPTH),
-    ];
+  createRoom() {
+    this.shelf = addShelf(this, SHELF).setDepth(DEPTHS.shelf);
+    this.cushions = this.tuning.cushionSlots.map((slot) => addFigure(this, 'cushion', 'cushion', slotX(slot, this.tuning), FLOOR_Y));
+    this.drawThreads = addThreads(this);
   }
 
-  createPlayers() {
-    const { width, height, centre } = PLAYER_FIGURE;
-    this.playerSprites = this.state.players.map(({ x, y, animal }, index) =>
-      this.add.image(x, y, PLAYER_LOOKS[index][animal].normal).setOrigin(centre.x / width, centre.y / height),
+  createChina() {
+    this.chinaImages = this.state.china.map((piece, slot) => addFigure(this, 'china', CHINA_TEXTURES[kindOf(slot)].steady, slotX(slot, this.tuning), BACK_Y));
+    // 摇晃的瓷器下面的惊叹号，两个玩家都要看到它
+    this.warnings = this.state.china.map((piece, slot) =>
+      addText(this, slotX(slot, this.tuning), WARNING_Y, '!', 40, 'gain').setOrigin(0.5).setDepth(DEPTHS.china).setVisible(false),
     );
-    this.signTexts = this.state.players.map(({ x, y }) => addText(this, x, y, '', SIZES.smallestText, 'other').setOrigin(0.5).setDepth(SIGN_DEPTH));
-    // refusalMarks[index] 在玩家 index 的 pounce 被拒绝时显示片刻
-    this.refusalMarks = this.playerSprites.map((sprite) => this.add.image(sprite.x, sprite.y, 'refused').setVisible(false));
+    // 每碎一件，地上多一堆碎片
+    this.shards = [];
+  }
+
+  // people[role] 是 { figure, tag }，tag 写着这个角色现在由谁操作
+  createPeople() {
+    const { cat, butler } = this.state;
+    const figures = {
+      cat: addFigure(this, 'cat', CAT_TEXTURES.right, cat.x, BACK_Y).setDepth(DEPTHS.cat),
+      butler: addFigure(this, 'butler', 'butler', butler.x, FEET_Y).setDepth(DEPTHS.butler),
+    };
+    this.paw = addFigure(this, 'paw', 'paw', cat.x, BACK_Y).setDepth(DEPTHS.paw).setVisible(false);
+    this.tray = addFigure(this, 'tray', 'tray', butler.x, TRAY_Y).setDepth(DEPTHS.tray);
+    this.arm = addFigure(this, 'arm', 'arm', butler.x, GLOVE_Y).setDepth(DEPTHS.butler).setVisible(false);
+    this.people = Object.fromEntries(
+      PLAYER_ROLES.map((role) => {
+        const index = this.roles.indexOf(role);
+        const tagY = role === 'cat' ? CAT_TAG_Y : BUTLER_TAG_Y;
+        const tag = addText(this, figures[role].x, tagY, shortNameOf(t, this.round.mode, index), SIZES.smallestText, ROLE_TEXTS[role])
+          .setOrigin(0.5)
+          .setDepth(DEPTHS.hud);
+        // refusal 在这个角色的按下没有作用时显示片刻
+        const refusal = this.add.image(0, 0, 'refused').setDepth(DEPTHS.hud).setVisible(false);
+        return [role, { index, figure: figures[role], tag, refusal }];
+      }),
+    );
   }
 
   createHud() {
-    this.timeText = addText(this, TUNING.view.width / 2, 12, '', 40).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
-    this.scoreMarks = HUD_LEFT_X.map((left, index) => addPlayerMark(this, left + 20, 44, index).setDepth(HUD_DEPTH));
-    this.scoreTexts = HUD_LEFT_X.map((left) => addText(this, left + 52, 14, '', 40).setDepth(HUD_DEPTH));
+    const { width } = TUNING.view;
+    this.timeText = addText(this, width / 2, 8, '', 40).setOrigin(0.5, 0).setDepth(DEPTHS.hud);
+    this.nameTexts = this.roles.map((role, index) =>
+      addText(this, HUD_X[index], 14, `${shortNameOf(t, this.round.mode, index)}  ${t(ROLE_NAME_KEYS[role])}`, 34, ROLE_TEXTS[role]).setDepth(DEPTHS.hud),
+    );
+    // 上方的一排小杯子：猫每打碎一件，最左边的一只完整的杯子碎掉。全部碎掉的时候猫赢
+    const { goalBroken } = this.tuning;
+    this.marks = Array.from({ length: goalBroken }, (unused, index) =>
+      addFigure(this, 'mark', MARK_TEXTURES.whole, width / 2 + (index - (goalBroken - 1) / 2) * MARK_SPACING, MARKS_Y).setDepth(DEPTHS.hud),
+    );
     // 点按这个控件也能暂停
     const { x, y } = CONTROL_POSITIONS.pause;
-    this.pauseControl = makeTouchTarget(addText(this, x, y, 'II', 36).setOrigin(0.5).setDepth(HUD_DEPTH));
+    this.pauseControl = makeTouchTarget(addText(this, x, y, 'II', 36).setOrigin(0.5).setDepth(DEPTHS.hud));
     this.pauseControl.on('pointerup', () => this.pauseRound());
-    this.muteControl = addMuteControl(this).setDepth(HUD_DEPTH);
+    this.muteControl = addMuteControl(this).setDepth(DEPTHS.hud);
+  }
+
+  // 时钟开始之前：这一局的名称，这一局有什么不同，以及每个玩家怎样才算赢
+  createIntro() {
+    const { width } = TUNING.view;
+    const { nameKey, lineKey } = ROUNDS[this.roundName];
+    const goals = this.roles.map((role, index) => {
+      const words = `${shortNameOf(t, this.round.mode, index)}  ${t(ROLE_GOAL_KEYS[role], { count: this.tuning.goalBroken })}`;
+      const text = addText(this, width * (0.25 + index * 0.5), GOALS_Y, words, 38, ROLE_TEXTS[role]).setOrigin(0.5);
+      return fitWidth(text, 38, width / 2 - 40);
+    });
+    const name = addText(this, width / 2, ROUND_NAME_Y, t(nameKey), 60, 'title').setOrigin(0.5);
+    const line = lineKey === null ? [] : [addText(this, width / 2, ROUND_NAME_Y + 74, t(lineKey), 34).setOrigin(0.5)];
+    this.introTexts = [name, ...line, ...goals].map((text) => text.setDepth(DEPTHS.hud));
   }
 
   // 每个玩家用 MODE_KEYS 里自己的键，computers[index] 操作没有人的 seat
   createInput() {
     this.heldCodes = trackHeldCodes(this);
     MODE_KEYS[this.round.mode].forEach((sets, index) => {
-      for (const { dash } of sets) onCodePress(this, dash, () => this.pounce(index));
+      for (const { dash } of sets) {
+        onCodePress(this, dash, () => {
+          this.pressed[index] = true;
+        });
+      }
     });
-    this.computers = this.state.players.map((player, index) =>
-      isComputer(this.round.mode, index) ? createComputer(PLANS[COMPUTER_PLAN], index, STEPS_PER_SECOND) : null,
+    this.computers = this.roles.map((role, index) =>
+      isComputer(this.round.mode, index) ? createSeatComputer(role, this.tuning, Phaser.Math.RND.integer()) : null,
     );
     onKeyPress(this, 'P', () => this.pauseRound());
     // 键盘离开游戏的时候一局暂停，时钟因此等玩家回来
@@ -147,138 +195,172 @@ export class PlayScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.game.events.off(Phaser.Core.Events.BLUR, pauseOnBlur));
   }
 
-  // 玩家 index 按下 pounce，它在下一步里发生
-  pounce(index) {
-    this.pressed[index] = true;
-  }
-
   readInput(index) {
-    if (this.computers[index] !== null) return this.computers[index].decide(this.state);
+    if (this.computers[index] !== null) return this.computers[index](this.state);
     const sets = MODE_KEYS[this.round.mode][index];
-    const held = (direction) => (sets.some((keys) => this.heldCodes.has(keys[direction])) ? 1 : 0);
-    return { x: held('right') - held('left'), y: held('down') - held('up'), act: this.pressed[index] };
+    const held = (key) => sets.some((keys) => this.heldCodes.has(keys[key]));
+    // 按下之后在同一步里就放开的键也算按住了一步
+    return { x: Number(held('right')) - Number(held('left')), y: 0, act: held('dash') || this.pressed[index] };
   }
 
   update(time, delta) {
     // delta 是 0 的一步只重新画出同样的画面，按下的键留给下一步
-    if (this.state.endReason !== null || delta === 0) return;
-    const inputs = this.state.players.map((player, index) => this.readInput(index));
-    this.pressed.fill(false);
+    if (this.state.winner !== null || delta === 0) return;
+    const inputs = Object.fromEntries(PLAYER_ROLES.map((role) => [role, this.readInput(this.people[role].index)]));
     const { round, events } = step(this.state, inputs, delta / 1000, this.tuning);
     this.state = round;
     this.drawRound();
     for (const event of events) this.show(event);
+    if (round.introSecondsLeft === 0) this.showRefusals();
+    this.pressed.fill(false);
+    if (round.winner !== null) this.finish();
+  }
+
+  // 按下动作键的那一步里，手边没有可以推或者可以扶的瓷器
+  showRefusals() {
+    for (const role of PLAYER_ROLES) {
+      const { index, figure, refusal } = this.people[role];
+      if (!this.pressed[index] || this.state[role].slot !== null) continue;
+      happen(this, 'refused', { player: index, x: figure.x, y: figure.getBounds().centerY, mark: refusal });
+    }
   }
 
   drawRound() {
-    const { players, cheeses, introSecondsLeft, pauseSecondsLeft, secondsLeft } = this.state;
-    const hunter = hunterIndex(this.state);
-    const { homeSeconds } = this.tuning.catch;
+    const { cat, butler, china, broken, introSecondsLeft, secondsLeft, winner } = this.state;
+    const gaze = Math.abs(butler.x - cat.x) < GAZE_DISTANCE ? 'ahead' : butler.x < cat.x ? 'left' : 'right';
+    const { cat: catPerson, butler: butlerPerson } = this.people;
+    if (catPerson.figure.texture.key !== CAT_TEXTURES[gaze]) catPerson.figure.setTexture(CAT_TEXTURES[gaze]);
+    catPerson.figure.setX(cat.x);
+    butlerPerson.figure.setX(butler.x);
+    catPerson.tag.setX(cat.x);
+    butlerPerson.tag.setX(butler.x);
 
-    players.forEach((player, index) => {
-      const sprite = this.playerSprites[index].setPosition(player.x, player.y);
-      const looks = PLAYER_LOOKS[index][player.animal];
-      const isPouncing = player.pounceSecondsLeft > 0;
-      // pounce 要看得出来：动物放大；玩家要求减少动态效果时，换成同样尺寸的 dash texture。
-      // 只有冷却中的动物留下描边：名字的时间里与有人被抓到时，两个动物是平时的样子
-      const isCooling = !canPounce(this.state, index) && player.restSecondsLeft > 0;
-      const look = isPouncing ? (this.reducedMotion ? looks.dash : looks.normal) : isCooling ? looks.cooling : looks.normal;
-      if (sprite.texture.key !== look) sprite.setTexture(look);
-      sprite.setScale(isPouncing && !this.reducedMotion ? 1.25 : 1);
-      this.refusalMarks[index].setPosition(player.x, player.y);
-      this.drawSign(index, signOf(hunter, index));
-      this.scoreTexts[index].setText(t('playerScore', { name: shortNameOf(t, this.round.mode, index), score: player.score }));
-      // 分数旁边的标记与场地上的动物相同
-      if (this.scoreMarks[index].texture.key !== looks.normal) this.scoreMarks[index].setTexture(looks.normal);
-    });
-    this.separateSigns();
-    this.lessons.follow(hunter);
+    china.forEach((piece, slot) => this.drawChina(piece, slot));
+    this.paw.setVisible(cat.slot !== null);
+    if (cat.slot !== null) this.paw.setPosition(slotX(cat.slot, this.tuning), this.chinaImages[cat.slot].y - 34);
 
-    const turning = turningAnimal(this.state);
-    for (const { animal, ring } of this.pads) ring.setVisible(animal === turning);
-    this.cheeseImages.forEach((image, index) => {
-      const { x, y, restSecondsLeft } = cheeses[index];
-      image.setPosition(x, y).setVisible(restSecondsLeft === 0);
+    const isPuttingBack = butler.slot !== null;
+    this.tray.setX(butler.x).setVisible(!isPuttingBack);
+    this.arm.setVisible(isPuttingBack);
+    if (isPuttingBack) this.arm.setX(slotX(butler.slot, this.tuning));
+
+    this.drawThreads(this.listThreads());
+    this.marks.forEach((mark, index) => {
+      const texture = index < broken ? MARK_TEXTURES.broken : MARK_TEXTURES.whole;
+      if (mark.texture.key !== texture) mark.setTexture(texture);
     });
     for (const text of this.introTexts) text.setVisible(introSecondsLeft > 0);
     this.timeText.setText(t('time', { seconds: Math.ceil(secondsLeft) }));
+    if (secondsLeft <= LAST_SECONDS && this.timeText.getData('isLast') === undefined) {
+      this.timeText.setData('isLast', true);
+      setTextRole(this.timeText, 'gain');
+    }
+    this.updateGround({ brokenShare: broken / this.tuning.goalBroken, isDecided: winner !== null });
+  }
 
-    this.updateGround({
-      players: players.map(({ x, y }) => ({ x, y })),
-      hunter,
-      isDecided: pauseSecondsLeft > homeSeconds,
-      secondsLeft,
-      reducedMotion: this.reducedMotion,
+  // 站着的在架子的后半边；被推的滑向边缘；摇晃的在边缘左右倾斜；掉落的越来越快；接住的在托盘或者垫子上
+  drawChina(piece, slot) {
+    const image = this.chinaImages[slot];
+    const { state, pushSeconds, putBackSeconds, secondsLeft } = piece;
+    const { push, fallingSeconds, rockingSeconds } = this.tuning;
+    const x = slotX(slot, this.tuning);
+    const isArriving = state === 'empty' && secondsLeft < ARRIVING_SECONDS;
+    const textures = CHINA_TEXTURES[kindOf(slot)];
+    const texture = isLoose(piece) ? textures.loose : textures.steady;
+    if (image.texture.key !== texture) image.setTexture(texture);
+    image.setVisible(state !== 'empty' || isArriving).setScale(isArriving ? 1 - secondsLeft / ARRIVING_SECONDS : 1);
+    this.warnings[slot].setVisible(state === 'rocking');
+
+    let place = { x, y: BACK_Y, angle: 0, depth: DEPTHS.china };
+    if (state === 'pushed') place.y = mix(BACK_Y, EDGE_Y, pushSeconds / push.rockSeconds);
+    if (state === 'rocking') {
+      const swing = this.reducedMotion ? 1 : Math.sin((rockingSeconds - secondsLeft) * ROCKING_SWINGS_PER_SECOND * Math.PI * 2);
+      const lift = putBackSeconds / this.tuning.putBackSeconds;
+      place = { ...place, y: mix(EDGE_Y, BACK_Y, lift), angle: swing * ROCKING_DEGREES * (1 - lift) };
+    }
+    if (state === 'falling') {
+      const share = 1 - secondsLeft / fallingSeconds;
+      place = { x, y: mix(EDGE_Y, FLOOR_Y, share * share), angle: (slot % 2 === 0 ? 1 : -1) * FALLING_DEGREES * share, depth: DEPTHS.falling };
+    }
+    if (state === 'caught') {
+      const isOnCushion = piece.holder === 'cushion';
+      place = { x: isOnCushion ? x : this.state.butler.x, y: isOnCushion ? FLOOR_Y - 10 : TRAY_Y, angle: 0, depth: DEPTHS.falling };
+    }
+    image.setPosition(place.x, place.y).setAngle(place.angle).setDepth(place.depth);
+  }
+
+  // 线连着两件都还在架子上的瓷器
+  listThreads() {
+    const { threadOffset } = this.tuning;
+    if (threadOffset === 0) return [];
+    const isOnShelf = ({ state }) => state !== 'empty' && state !== 'caught' && state !== 'falling';
+    const { china } = this.state;
+    const pairs = [];
+    china.forEach((piece, slot) => {
+      const tied = (slot + threadOffset) % china.length;
+      const isSamePair = pairs.some(({ slots }) => slots.includes(slot) && slots.includes(tied));
+      if (isSamePair || !isOnShelf(piece) || !isOnShelf(china[tied])) return;
+      const [from, to] = [slot, tied].map((end) => ({ x: slotX(end, this.tuning), y: this.chinaImages[end].y - 10 }));
+      pairs.push({ slots: [slot, tied], from, to });
     });
-  }
-
-  drawSign(index, sign) {
-    const text = this.signTexts[index];
-    const { x, y } = this.state.players[index];
-    if (text.getData('sign') !== sign) this.writeSign(text, sign);
-    text.setPosition(clampSignX(text, x), y < SIGN_BELOW_Y ? y + SIGN_DISTANCE : y - SIGN_DISTANCE);
-  }
-
-  // 平时的字与大小。正在显示的 "Now YOU run!" 到此为止
-  writeSign(text, sign) {
-    const { role, textKey } = SIGNS[sign];
-    text.getData('announcement')?.remove();
-    text.setData('sign', sign).setText(t(textKey)).setFontSize(SIZES.smallestText);
-    setTextRole(text, role);
-  }
-
-  // 两个动物靠近的时候，两边的字向左右让开，直到它们不再重叠
-  separateSigns() {
-    const [left, right] = this.signTexts.toSorted((one, two) => one.x - two.x);
-    const spareY = Math.abs(left.y - right.y) - (left.height + right.height) / 2;
-    const overlapX = left.x + left.width / 2 + SIGN_GAP - (right.x - right.width / 2);
-    if (spareY >= 0 || overlapX <= 0) return;
-    left.setX(clampSignX(left, left.x - overlapX / 2));
-    right.setX(clampSignX(right, left.x + (left.width + right.width) / 2 + SIGN_GAP));
-    left.setX(right.x - (left.width + right.width) / 2 - SIGN_GAP);
+    return pairs;
   }
 
   // 把规则报告的一件事交给 happen，details 是这件事的声音与画面需要的内容。事件的说明见 rules.js 的 step
-  show(event) {
-    const { id, player, x, y } = event;
-    const figure = this.playerSprites[player];
-    const { animal } = this.state.players[player];
-    const hunter = hunterIndex(this.state);
-    const runnerSign = this.signTexts[1 - (hunter ?? 0)];
-    const nowYouRun = { words: t('nowYouRun'), sign: runnerSign, onEnd: () => this.writeSign(runnerSign, 'runs') };
-    const gained = { words: `+${event.gained}`, figure };
-    if (id === 'go') happen(this, 'go', nowYouRun);
-    if (id === 'pounce') {
-      happen(this, 'pounce', { x, y, player, animal });
-      this.learn(player, 'pounce');
+  show({ id, slot }) {
+    const { cat, butler } = this.people;
+    if (id === 'go') {
+      happen(this, 'go', { words: t('go'), figure: butler.figure });
+      return;
     }
-    if (id === 'refused') happen(this, 'refused', { x, y, player, mark: this.refusalMarks[player] });
-    if (id === 'turn') {
-      if (hunter === null) happen(this, 'calm', { x, y, player });
-      else happen(this, 'turn', { x, y, player, ...nowYouRun });
-      if (hunter === player) this.learn(player, 'turn');
+    const x = slotX(slot, this.tuning);
+    const kind = kindOf(slot);
+    const strength = Math.min(3, 1 + Math.floor((3 * this.state.broken) / this.tuning.goalBroken));
+    const ofCat = { role: 'cat', player: cat.index, kind, strength, x, y: EDGE_Y, shelf: this.shelf, sign: this.warnings[slot] };
+    const ofButler = { ...ofCat, role: 'butler', player: butler.index, y: TRAY_Y, figure: butler.figure };
+    if (id === 'push') {
+      happen(this, 'push', ofCat);
+      this.learn('cat', 'push');
     }
-    if (id === 'eat') happen(this, 'eat', { x, y, player, ...gained });
+    if (id === 'rock') {
+      happen(this, 'rock', ofCat);
+      this.learn('cat', 'rock');
+    }
+    if (id === 'fall') happen(this, 'fall', ofCat);
+    if (id === 'break') {
+      const shards = addFigure(this, 'shards', CHINA_TEXTURES[kind].shards, x + this.shardShift(), FLOOR_Y + 6);
+      this.shards.push(shards);
+      happen(this, 'smash', { ...ofCat, y: FLOOR_Y, words: t('smash'), figure: shards });
+    }
     if (id === 'catch') {
-      happen(this, 'catch', { x, y, player, ...gained });
-      this.learn(player, 'catch');
+      happen(this, 'catch', { ...ofButler, words: t('caught') });
+      this.learn('butler', 'catch');
     }
-    if (id === 'home') happen(this, 'home', { player, ...nowYouRun });
-    if (id === 'over') this.finish();
+    if (id === 'putBack') {
+      happen(this, 'putBack', { ...ofButler, words: t('putBack') });
+      this.learn('butler', 'putBack');
+    }
+    if (id === 'cushion') happen(this, 'cushion', { ...ofCat, words: t('softLanding'), figure: this.chinaImages[slot] });
+  }
+
+  // 同一个位置下面的几堆碎片左右错开
+  shardShift() {
+    return ((this.shards.length * 37) % 50) - 25;
   }
 
   // 电脑没有教学
-  learn(player, id) {
-    if (this.computers[player] === null) this.lessons.learn(player, id);
+  learn(role, id) {
+    const { index } = this.people[role];
+    if (this.computers[index] === null) this.lessons.learn(index, id);
   }
 
   pauseRound() {
     this.scene.pause();
-    this.scene.launch('pause', { mode: this.state.mode });
+    this.scene.launch('pause', { mode: this.round.mode, catIndex: this.round.catIndex, goalBroken: this.tuning.goalBroken });
   }
 
-  // 时钟走完，结算画面随后出现。round 是标题画面或结算画面交给这一局的数据，结算画面用它开始下一局
+  // 胜负已定，结算画面随后出现。round 是标题画面或结算画面交给这一局的数据，结算画面用它开始下一局
   finish() {
-    happen(this, 'over', { data: { ...roundResult(this.state), ...this.round } });
+    happen(this, 'over', { data: { ...roundResult(this.state, this.round.catIndex), goalBroken: this.tuning.goalBroken, ...this.round } });
   }
 }

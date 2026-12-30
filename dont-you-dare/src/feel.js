@@ -16,10 +16,13 @@ const WORDS_TRAVEL = 48;
 //   x, y      发生的位置，world 像素
 //   words     显示片刻的文字，例如 "+3"
 //   figure    words 说的那个图形，一个 sprite 或 image，words 出现在它的上方或者下方
-//   sign      动物上面的字，一个 text；onEnd() 让它回到平时的字
+//   sign      摇晃的瓷器下面的惊叹号，一个 text
+//   shelf     架子的板，一个 graphics
 //   notice    显示 words 的一个 text，它有自己的位置
 //   player    这件事属于哪个玩家，编号从 0 开始
-//   animal    玩家现在的动物
+//   role      这件事属于 'cat' 还是 'butler'
+//   kind      瓷器的种类，见 src/figures.js 的 CHINA_KINDS
+//   strength  1、2 或 3，猫离胜利越近越大
 //   mark      玩家身上的标记，一个 image
 //   buttons   { 选项: 按钮 }，chosen 是选中的选项
 //   data      交给下一个 scene 的数据
@@ -40,6 +43,7 @@ export function addSparks(scene) {
 }
 
 // 减少动态效果时这种 effect 没有画面，所以使用它的事件同时有别的 effect。单元测试检查这一点
+// nudge 与 pop 也只有移动。使用它们的 'push'、'fall' 与 'rock' 由瓷器自己的位置、颜色与惊叹号显示，减少动态效果时也看得到
 export const MOTION_ONLY_EFFECTS = ['shake'];
 
 export const EFFECTS = {
@@ -72,11 +76,19 @@ export const EFFECTS = {
     scene.tweens.add({ targets: text, alpha: 0, duration: milliseconds, ease: 'Cubic.easeIn', onComplete: () => text.destroy() });
   },
 
-  // 动物上面的字 sign 换成 words 并且变大片刻，之后由 onEnd 换回平时的字。这种画面本来就是静止的
-  announce(scene, { size, milliseconds }, { words, sign, onEnd }) {
-    sign.setText(words).setFontSize(size);
-    sign.getData('announcement')?.remove();
-    sign.setData('announcement', scene.time.delayedCall(milliseconds, onEnd));
+  // 架子上的图形 shelf 向下移动再回来。减少动态效果时它不动，瓷器自己换了位置与颜色
+  nudge(scene, { pixels, milliseconds }, { shelf }) {
+    if (prefersReducedMotion()) return;
+    scene.tweens.killTweensOf(shelf);
+    shelf.setY(0);
+    scene.tweens.add({ targets: shelf, y: pixels, duration: milliseconds, yoyo: true });
+  },
+
+  // 惊叹号 sign 出现时从大变小；减少动态效果时，它保持原来的大小
+  pop(scene, { milliseconds }, { sign }) {
+    if (prefersReducedMotion()) return;
+    scene.tweens.killTweensOf(sign);
+    scene.tweens.add({ targets: sign, scale: { from: 1.7, to: 1 }, duration: milliseconds });
   },
 
   shake(scene, { milliseconds, strength }) {

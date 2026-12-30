@@ -1,8 +1,7 @@
-// 一局里有几个人。在场地上跑的总是两个动物，人不够的时候 seat 2 由电脑操作。mode id 是稳定的标识，与翻译后的文字无关
+// 一局里有几个人。一局总是有一只猫与一个管家，人不够的时候 seat 2 由电脑操作。mode id 是稳定的标识，与翻译后的文字无关
 export const MODE_PLAYER_COUNTS = { solo: 1, duo: 2 };
 
-// 标题画面让玩家选择的 mode，按显示顺序排列。
-// 只写一个 mode 时，标题画面不显示选择，每一局都用这个 mode
+// 标题画面让玩家选择的 mode，按显示顺序排列
 export const OFFERED_MODES = ['solo', 'duo'];
 
 // 标题画面打开的时候已经选中的 mode：提供的 mode 里人最多的一个
@@ -14,9 +13,14 @@ export const MODE_LABEL_KEYS = { solo: 'modeSolo', duo: 'modeDuo' };
 // 每个 mode 里每个人的操作说明，按玩家编号排列，值是 locales.js 里的 key
 export const MODE_CONTROLS_KEYS = { solo: ['controlsSolo'], duo: ['controlsPlayerOne', 'controlsPlayerTwo'] };
 
-// 每个 mode 里怎样才算赢，值是 locales.js 里的 key。这一句在一局进行的时候写在时钟下面，在结算画面上写在成绩下面，每一个 build 都有它。
-// session build 的标题画面不解释游戏，所以玩家在这里读到目标
-export const MODE_GOAL_KEYS = { solo: 'goal', duo: 'goal' };
+// 两个角色，以及每个角色的名称与怎样才算赢，值是 locales.js 里的 key。
+// 赢的方法写在标题画面、一局开始的时候、暂停画面与结算画面上
+export const PLAYER_ROLES = ['cat', 'butler'];
+export const ROLE_NAME_KEYS = { cat: 'roleCat', butler: 'roleButler' };
+export const ROLE_GOAL_KEYS = { cat: 'goalCat', butler: 'goalButler' };
+
+// 玩家 index 在这一局里的角色，catIndex 是做猫的玩家编号
+export const roleOf = (catIndex, index) => (index === catIndex ? 'cat' : 'butler');
 
 // 这个 seat 由电脑操作
 export const isComputer = (mode, index) => index >= MODE_PLAYER_COUNTS[mode];

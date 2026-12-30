@@ -33,15 +33,15 @@ export function onKeyPress(scene, keyName, action) {
 }
 
 // 两个玩家时每个玩家的按键，按玩家编号排列，用物理位置 code 给出。
-// 玩家 1 的左手放在 W A S D 上，拇指按空格键；玩家 2 的右手放在方向键上，按 Enter 键。
+// 玩家 1 用 A 与 D 走路，拇指按空格键；玩家 2 用左右方向键走路，按 Enter 键。dash 是动作键：猫用它推，管家用它扶。
 // 两组按键没有共用的键，也不用修饰键（Shift、Ctrl、Alt、Meta）与浏览器自己使用的键
 export const DUO_KEYS = [
-  { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD', dash: 'Space' },
-  { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight', dash: 'Enter' },
+  { left: 'KeyA', right: 'KeyD', dash: 'Space' },
+  { left: 'ArrowLeft', right: 'ArrowRight', dash: 'Enter' },
 ];
 
 // 每个键属于哪个玩家，session log 用它读懂一次游玩：KEY_OWNERS[一局的玩家人数][玩家编号] 是 { steer: [code], act: [code] }
-const ownKeys = ({ up, left, down, right, dash }) => ({ steer: [up, left, down, right], act: [dash] });
+const ownKeys = ({ left, right, dash }) => ({ steer: [left, right], act: [dash] });
 export const KEY_OWNERS = {
   1: [{ steer: DUO_KEYS.flatMap((keys) => ownKeys(keys).steer), act: DUO_KEYS.map(({ dash }) => dash) }],
   2: DUO_KEYS.map(ownKeys),
@@ -52,7 +52,7 @@ export const MODE_KEYS = { solo: [DUO_KEYS], duo: DUO_KEYS.map((keys) => [keys])
 
 // 每个动作的按键显示给玩家的名称，值是 locales.js 里的 key。第一层是 mode，第二层按玩家编号排列
 export const KEY_LABEL_KEYS = {
-  solo: [{ steer: 'keysSteerSolo', dash: 'keysPounceSolo' }],
+  solo: [{ steer: 'keysSteerSolo', dash: 'keysActSolo' }],
   duo: [
     { steer: 'keysSteerPlayerOne', dash: 'keySpace' },
     { steer: 'keysSteerPlayerTwo', dash: 'keyEnter' },
