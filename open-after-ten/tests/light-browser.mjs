@@ -317,11 +317,12 @@ const FACE_PIECES = ['face', 'band', 'eyes', 'mark', 'mouth'];
 
 // 坐在中间的 person 的脸。states 是他的身体单独画出来的画面：waiting（coral 的光）、mint、worried、dark（没有光）与 served
 function measureFace(person, { waiting, mint, worried, dark, served }) {
-  const face = boundsOf(maskOfBoxes(waiting, faceBoxes(person, 'waiting', FACE_PIECES)), waiting);
-  const faceMask = both(shapeOf(waiting), maskOfBox(waiting, face));
+  const cells = maskOfBoxes(waiting, faceBoxes(person, 'waiting', FACE_PIECES));
+  const face = boundsOf(cells, waiting);
+  const faceMask = both(shapeOf(waiting), cells);
   // 右半边的皮肤比左半边亮多少。navy 与 cream 在每一种光里都相同，它们不算皮肤
   const differenceIn = (picture) => {
-    const skin = without(both(shapeOf(picture), maskOfBox(picture, face)), maskOfColors(picture, [inks.navy, inks.cream]));
+    const skin = without(both(shapeOf(picture), cells), maskOfColors(picture, [inks.navy, inks.cream]));
     const [left, right] = [0, 1].map((half) => meanLightness(picture, both(skin, maskOfBox(picture, { ...face, x: face.x + (half * face.width) / 2, width: face.width / 2 }))));
     return right - left;
   };
@@ -333,7 +334,8 @@ function measureFace(person, { waiting, mint, worried, dark, served }) {
   return {
     faceBox: face,
     faceShare: areaOf(faceMask) / (width * height),
-    colorCount: countColorsOfShare(listColors(waiting, faceMask), 0.9),
+    litColorCounts: [waiting, mint].map((picture) => countColorsOfShare(listColors(picture, faceMask), 0.9)),
+    darkColorCount: countColorsOfShare(listColors(dark, faceMask), 0.9),
     litDifferences: [waiting, mint].map(differenceIn),
     darkDifference: Math.abs(differenceIn(dark)),
     markContrast: markContrasts.length === 0 ? 1 : Math.min(...markContrasts),
@@ -635,6 +637,8 @@ const CHANGES = {
   },
 
   async C4({ check, usePage, playFirstNight }) {
+    // 这一夜在别的页面里玩，与下面的画面同时进行
+    const firstNight = playFirstNight();
     await usePage({}, async ({ page, open }) => {
       // 坐在中间的一个人单独画出来：kind 是 'body'、'arm'、'part' 或 'want'
       const readPart = (kind) =>
@@ -669,7 +673,8 @@ const CHANGES = {
       }
       const every = (rule, isWithin, describe, limit) =>
         check(rule, measures.every(isWithin), measures.map((measure) => `${measure.person} ${describe(measure)}`).join(', '), limit);
-      every('the colours that cover 90% of a face', ({ colorCount }) => colorCount === 5 || colorCount === 6, ({ colorCount }) => colorCount, '5 or 6');
+      every('the colours that cover 90% of a face with light, in coral and in mint', ({ litColorCounts }) => litColorCounts.every((count) => count === 5 || count === 6), ({ litColorCounts }) => litColorCounts.join('/'), '5 or 6');
+      every('the colours that cover 90% of a face without light', ({ darkColorCount }) => darkColorCount === 4 || darkColorCount === 5, ({ darkColorCount }) => darkColorCount, '4 or 5');
       every('the lit half of the skin above the other, in coral and in mint', ({ litDifferences }) => Math.min(...litDifferences) >= 10, ({ litDifferences }) => litDifferences.map((value) => value.toFixed(1)).join('/'), '10 steps of lightness or more');
       every('the two halves of the skin without light', ({ darkDifference }) => darkDifference <= 3, ({ darkDifference }) => darkDifference.toFixed(1), '3 steps apart or less');
       every('eyes and mark on their ground', ({ markContrast }) => markContrast >= 7, ({ markContrast }) => markContrast.toFixed(1), '7 to 1 or more');
@@ -728,7 +733,7 @@ const CHANGES = {
       check('three people with 8 blocks: the picture between lightness 33 and 72', shares.every(({ share }) => share >= 0.16), shares.map(({ sealedCount, share, from35 }) => `${percent(share)} with ${sealedCount} of 3 sealed (from 35: ${percent(from35)})`).join(', '), '16% or more');
     });
 
-    const { twins, readCount } = await playFirstNight();
+    const { twins, readCount } = await firstNight;
     check('two people with the same body in a played night', twins.length === 0, twins.length === 0 ? `none in ${readCount} readings` : `${twins.length} of ${readCount} readings, first ${twins[0]}`, 'none');
   },
 

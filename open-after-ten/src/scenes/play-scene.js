@@ -101,7 +101,7 @@ const SHELF_Y = 268;
 const NOTICE_LEFT = 252;
 const ALARM_Y = 100;
 const ALARM_SIZE = 34;
-const SPEECH_Y = 249;
+const SPEECH_Y = 248;
 // Wenna 的箱子在架子的下面，果子分成两行，箱子的正面盖住下面一行的一部分
 const ROOF_BOX = { x: 150, y: 392, scale: 0.86, fromX: 70, spacing: 40, rowY: [326, 358], rowLength: 5 };
 // 案板上的箱子正面，盖住果子的下半部分
@@ -259,7 +259,8 @@ export class PlayScene extends Phaser.Scene {
     this.showShop();
 
     // 有名字的人说的话，与电表的消息，每一种只有一行
-    this.speech = addText(this, 0, SPEECH_Y, '', SIZES.smallestText, 'gain').setOrigin(0.5).setDepth(SPEECH_DEPTH).setVisible(false);
+    // 说的话的底板高 48，正好在窗台与人之间
+    this.speech = addText(this, 0, SPEECH_Y, '', SIZES.smallestText, 'gain').setPadding(14, 7).setOrigin(0.5).setDepth(SPEECH_DEPTH).setVisible(false);
     this.alarm = addText(this, width / 2, ALARM_Y, '', ALARM_SIZE, 'loss').setOrigin(0.5).setDepth(HUD_DEPTH).setVisible(false);
     this.farewellFigure = this.add.image(FAREWELL_FIGURE.x, FAREWELL_FIGURE.y, personTexture('baker'));
     this.farewellFigure.setScale(FAREWELL_FIGURE.scale).setData('person', 'baker').setVisible(false);
