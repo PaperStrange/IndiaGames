@@ -14,7 +14,9 @@
 export const LIGHTS = ['none', 'coral', 'mint'];
 export const MOODS = ['waiting', 'worried', 'served'];
 // 头的样子：前三个的眼睛看着左边、右边与下面，blink 与 worriedBlink 闭着眼睛
-export const FACES = ['left', 'right', 'down', 'blink', 'worried', 'worriedBlink', 'served'];
+// talk 是说话的时候张开的嘴，只有靠近的人有它；served 只有街上的人有
+export const FACES = ['left', 'right', 'down', 'blink', 'worried', 'worriedBlink', 'talk', 'served'];
+export const facesIn = (view) => FACES.filter((face) => face !== (view === 'near' ? 'served' : 'talk'));
 // 静止的人在每种 mood 里的头
 export const FACE_OF_MOOD = { waiting: 'down', worried: 'worried', served: 'served' };
 // rest 放在柜台上，tap 是手指抬起的一刻，raised 举在肩膀旁边
@@ -204,8 +206,6 @@ const FAR_PEOPLE = {
       { column: 2, row: 7, rows: ['b', 'p'] },
       { column: 3, row: 0, rows: ['bbbmmmmllh', '.bgmmmmfl.', '.bgmmmmfl.'] },
       { column: 1, row: 3, rows: ['bbbbbmmmmmlllh'] },
-      // 帽子上的表盘与它的一根针
-      { column: 6, row: 0, block: FACE_BLOCK, rows: ['.cccc.', 'cccncc', 'cccncc', 'ccnccc', 'cccccc', '.cccc.'] },
     ],
     face: {
       column: 3,
@@ -249,7 +249,8 @@ const FAR_PEOPLE = {
       {
         column: 14,
         row: 0,
-        rows: ['.m.l.h.', '.mllhh.', 'mll.lhh', '.ml.lh.', 'mlllhhh', '.m.h', '.mm.', '..h.', '.mm.', '..h.', '.mm.', '..h.', '.mm.', '..h.'],
+        // 弹簧，齿轮在它的上面，见 HABITS
+        rows: ['', '', '', '', '', '.m.h', '.mm.', '..h.', '.mm.', '..h.', '.mm.', '..h.', '.mm.', '..h.'],
       },
       {
         column: 0,
@@ -339,7 +340,6 @@ const FAR_PEOPLE = {
       { column: 13, row: 0, rows: ['....h', '...lh', '..llh', '..flh', '.mdlh', '.mdlh', 'mmdlh', 'mmdlh', 'mfdlh', 'mfdl.', 'mfdl.', 'mfl..'] },
       { column: 0, row: 8, rows: ['b..', 'bb.', 'bdb', '.bd'] },
       { column: 2, row: 12, rows: ['bbbgbbmmmmflll'] },
-      { column: 6, row: 14, rows: ['b..l', 'bnnl', 'b..l'] },
     ],
     behind: [],
     front: [{ column: 3, row: 2, rows: ['.ppqqqrrr.', 'pppqdqqrrr'] }],
@@ -477,7 +477,7 @@ const FAR_PEOPLE = {
       {
         column: 0,
         row: 4,
-        rows: ['b...m..', 'bb.bm..', 'bbbbm..', 'bnbnm..', 'bbcbm..', '.bbbm..', '.bgbmm.', '.bgbbm.', '.bgbbmm', 'bbbgbbm', '.b.....', '.b.....', '.b.....', '.bb....', '..b....', '.bb....'],
+        rows: ['b...m..', 'bb.bm..', 'bbbbm..', 'bnbnm..', 'bbcbm..', '.bbbm..', '.bgbmm.', '.bgbbm.', '.bgbbmm', 'bbbgbbm'],
       },
     ],
     behind: [],
@@ -548,7 +548,7 @@ const FAR_PEOPLE = {
     front: [
       { column: 2, row: 6, rows: ['b', 'p'] },
       { column: 13, row: 6, rows: ['h', 'f'] },
-      { column: 3, row: 0, rows: ['......mmflllfllhhh', '....bmmfllllfllh..', '..bbgmmmfllll.....', 'bbbgmmmflll.......'] },
+      { column: 3, row: 0, rows: ['......mmfll', '....bmmflll', '..bbgmmmfllll', 'bbbgmmmflll'] },
     ],
     face: {
       column: 3,
@@ -606,18 +606,17 @@ const FAR_PEOPLE = {
           '.ppppppppqqqqqqqr.',
           'pxxxxxxxxvvvvvvvqr',
           'pppppppppqqqqqqdrr',
-          'pppdpppppqqqqqqdrr',
-          'pxxdxxxxxvvvvvvvqr',
-          'pppdpppppqqqqqqdrr',
-          'pppdpppppqqqqqqdrr',
-          'pxxdxxxxxvvvvvvvqr',
-          'pppdpppppqqqqqqdrr',
-          'pppdpppppqqqqqqdrr',
-          'pxxdxxxxxvvvvvvvqr',
+          'pppdpppppqqqqqdrrr',
+          'pxxdxxxxxvvvvvdqrr',
+          'pppdpppppqqqqqdrrr',
+          'pppdpppppqqqqqdrrr',
+          'pxxdxxxxxvvvvvdqrr',
+          'pppdpppppqqqqqdrrr',
+          'pppdpppppqqqqqdrrr',
+          'pxxdxxxxxvvvvvdqrr',
         ],
       },
       { column: 6, row: 10, rows: NECK.slice(0, 3) },
-      { column: 9, row: 14, rows: ['ml', 'mf', 'ml', 'mf', 'ml', 'mf', 'm.'] },
       { column: 5, row: 13, rows: ['bbgbmmfmll'] },
     ],
     behind: [],
@@ -919,9 +918,9 @@ function layerRects({ left, top }, light, piece, { column, row, rows, block = BO
 // 脸的方块 [行][列]，每一项是 { letter, piece }
 function composeFace({ rows, eyes, mark, mouth }, look) {
   const isClosed = ['blink', 'worriedBlink', 'served'].includes(look);
-  // 看着三个方向的眼睛有同样的外形；闭上眼睛的时候嘴不变
-  const eyeShape = ['left', 'right', 'down'].includes(look) ? 'waiting' : look;
-  const mouthShape = { worried: 'worried', worriedBlink: 'worried', served: 'served' }[look] ?? 'waiting';
+  // 看着三个方向的眼睛有同样的外形；闭上眼睛的时候嘴不变；说话的时候眼睛看着下面的刀
+  const eyeShape = ['left', 'right', 'down', 'talk'].includes(look) ? 'waiting' : look;
+  const mouthShape = { worried: 'worried', worriedBlink: 'worried', talk: 'worried', served: 'served' }[look] ?? 'waiting';
   const cells = rows.map((line) => [...line].map((letter) => ({ letter, piece: 'face' })));
   const stamp = (column, row, shape, piece) =>
     shape.forEach((line, y) =>
@@ -943,7 +942,7 @@ function composeFace({ rows, eyes, mark, mouth }, look) {
   stampEye(eyes.columns[0], eyes.row, shape, 'eyes');
   stampEye(eyes.columns[1], eyes.row, mirrored(shape), 'eyes');
   if (!isClosed) {
-    const pupil = eyes.pupils[look];
+    const pupil = eyes.pupils[look === 'talk' ? 'down' : look];
     for (const column of eyes.columns) stamp(column + pupil.column, eyes.row + pupil.row, eyes.pupil ?? ['nn', 'nn'], 'band');
   }
   stampOnNavy(mark.column, mark.row, mark.rows, 'mark');
@@ -995,7 +994,7 @@ export function bodyRects(person, light = 'none', view = 'far', hasShadeRows = f
 // look 是 FACES 的一项，near 没有 served
 export function headRects(person, look, light = 'none', view = 'far') {
   const { behind, front, face } = drawingOf(person, view, light);
-  if (!FACES.includes(look) || (look === 'served' && view === 'near')) throw new Error(`the ${view} view has no face "${look}"`);
+  if (!facesIn(view).includes(look)) throw new Error(`the ${view} view has no face "${look}"`);
   const frame = VIEWS[view];
   const place = { left: frame.left + face.column * BODY_BLOCK, top: frame.top + (face.row ?? 4) * BODY_BLOCK };
   return [
@@ -1013,18 +1012,129 @@ export function handRects(person, pose, light = 'none') {
   return shapeRects({ ...place, block: FACE_BLOCK, rows: withCuff(rows, cuff), piece: 'hand' }, light);
 }
 
+// 每个人的习惯（LOOK.md 的 P4），街上的八个人有它：
+//   period   两次之间的秒数，第一次在 BREATHS 的 start
+//   anchor   这一块跟着 'head'、'body' 或 'counter' 移动
+//   shapes   一直看得见的一块的几种样子，第一种是静止的样子，每一种是一个图形，写法与身体的相同
+//   bits     短暂出现的一块的几种样子，它没有描边，跟着头或者身体；没有写的人没有它
+//   at(s, count)  一次习惯开始之后 s 秒的样子，count 是第几次：{ shape, y, bit: { shape, y }, headY, handX, hand }，
+//                 没有写的与静止的时候相同，数值是另外移动的像素；shape 或 bit 是 null 时它看不见
+const HABITS = {
+  // 把面团向前推两次，面粉从脸颊掉下来
+  baker: {
+    period: 4.1,
+    anchor: 'counter',
+    shapes: {
+      round: { column: 8, row: 23, block: FACE_BLOCK, rows: ['.cccc.', 'cccccc', 'ccccll', 'clllll'] },
+      pressed: { column: 8, row: 23.5, block: FACE_BLOCK, rows: ['.ccccc', 'cccccl', 'clllll'] },
+    },
+    bits: { flour: { column: 9.5, row: 11, block: FACE_BLOCK, rows: ['c...c', '..c..'] } },
+    bitAnchor: 'head',
+    at: (s) => {
+      const isPushing = s < 0.25 || (s >= 0.5 && s < 0.75);
+      return { shape: isPushing ? 'pressed' : 'round', handX: isPushing ? 8 : 0, bit: s < 0.6 ? { shape: 'flour', y: Math.floor(s / 0.1 + 1e-6) * 4 } : null };
+    },
+  },
+  // 帽子上的表盘，一根针在两个位置之间跳
+  reader: {
+    period: 1.0,
+    anchor: 'head',
+    shapes: {
+      up: { column: 6, row: 0, block: FACE_BLOCK, rows: ['.cccc.', 'cccncc', 'cccncc', 'ccnccc', 'cccccc', '.cccc.'] },
+      right: { column: 6, row: 0, block: FACE_BLOCK, rows: ['.cccc.', 'cccccc', 'cccnnc', 'ccnccc', 'cccccc', '.cccc.'] },
+    },
+    at: (s) => ({ shape: s < 0.5 ? 'right' : 'up' }),
+  },
+  // 肩上的齿轮转半个齿
+  reseller: {
+    period: 1.4,
+    anchor: 'body',
+    shapes: {
+      still: { column: 14, row: 0, rows: ['.m.l.h.', '.mllhh.', 'mll.lhh', '.ml.lh.', 'mlllhhh'] },
+      turned: { column: 14, row: 0, rows: ['m..l..h', '.mllhh.', '.ml.lh.', 'mll.lhh', '.mllhh.'] },
+    },
+    at: (s) => ({ shape: s < 0.7 ? 'turned' : 'still' }),
+  },
+  // 抬起下巴，领结跟着升高，脸上的星星闪一下
+  poster: {
+    period: 5.3,
+    anchor: 'body',
+    shapes: { bow: { column: 6, row: 14, rows: ['b..l', 'bnnl', 'b..l'] } },
+    bits: { spark: { column: 4, row: 8, block: FACE_BLOCK, rows: ['..cc..', '..cc..', 'cccccc', 'cccccc', '..cc..', '..cc..'] } },
+    bitAnchor: 'head',
+    at: (s) => ({ headY: s < 0.6 ? -8 : 0, y: s < 0.6 ? -4 : 0, bit: s >= 0.2 && s < 0.4 ? { shape: 'spark', y: 0 } : null }),
+  },
+  // 雨帽的帽檐下挂着一滴水，它落下 56 像素，下一滴再长出来
+  'stranger-0': {
+    period: 1.7,
+    anchor: 'head',
+    shapes: { drop: { column: 18.5, row: 4, block: FACE_BLOCK, rows: ['c', 'c'] } },
+    at: (s) => {
+      if (s >= 0.7) return {};
+      return s < 0.4 ? { y: Math.min(56, Math.floor(s / 0.4 * 14 + 1) * 4) } : { shape: null };
+    },
+  },
+  // 猫的尾巴摆到另一边，每第三次猫闭上眼睛
+  'stranger-1': {
+    period: 1.8,
+    anchor: 'body',
+    shapes: {
+      right: { column: 0, row: 14, rows: ['.b.', '.b.', '.b.', '.bb', '..b', '.bb'] },
+      left: { column: 0, row: 14, rows: ['.b.', '.b.', '.b.', 'bb.', 'b..', 'bb.'] },
+    },
+    bits: { catBlink: { column: 0, row: 7, block: FACE_BLOCK, rows: ['bbbbbbbb', 'bbnnbbnn'] } },
+    bitAnchor: 'body',
+    at: (s, count) => ({ shape: s < 0.9 ? 'left' : 'right', bit: count % 3 === 2 && s < 0.4 ? { shape: 'catBlink', y: 0 } : null }),
+  },
+  // 风里的一缕头发
+  'stranger-2': {
+    period: 0.8,
+    anchor: 'head',
+    shapes: {
+      high: { column: 14, row: 0, rows: ['lfllhhh', 'lfllh..'] },
+      low: { column: 14, row: 0, rows: ['lfllh..', 'lfllhhh'] },
+    },
+    at: (s) => ({ shape: s < 0.4 ? 'low' : 'high' }),
+  },
+  // 手指敲四下，围巾的一头跟着动
+  'stranger-3': {
+    period: 3.7,
+    anchor: 'body',
+    shapes: {
+      down: { column: 9, row: 14, rows: ['ml', 'mf', 'ml', 'mf', 'ml', 'mf', 'm.'] },
+      aside: { column: 9, row: 14, rows: ['ml', 'mf', 'ml', 'mf', 'ml', 'mf', '.l'] },
+    },
+    at: (s) => {
+      const isUp = s < 4 * 0.12 && s % 0.12 < 0.06;
+      return { hand: isUp ? 'tap' : 'rest', shape: isUp ? 'aside' : 'down' };
+    },
+  },
+};
+export const HABIT_PERIODS = Object.fromEntries(Object.entries(HABITS).map(([person, { period }]) => [person, period]));
+export const habitShapesOf = (person) => Object.keys(HABITS[person].shapes);
+export const bitShapesOf = (person) => Object.keys(HABITS[person].bits ?? {});
+const stillHabitOf = (person) => habitShapesOf(person)[0];
+
+export const habitRects = (person, shape, light = 'none') => layerRects(VIEWS.far, light, 'habit', HABITS[person].shapes[shape]);
+export function bitRects(person, shape, light = 'none') {
+  const { column, row, rows, block } = HABITS[person].bits[shape];
+  return rowRects({ left: VIEWS.far.left + column * BODY_BLOCK, top: VIEWS.far.top + row * BODY_BLOCK, block, rows, piece: 'habit', inkAt: (letter) => inkOf(letter, light) });
+}
+
 // 一个静止的人的全部矩形，身体在柜台的上边缘停下
 export function personRects(person, mood = 'waiting', light = 'none', view = 'far') {
   if (!VIEWS[view].moods.includes(mood)) throw new Error(`the ${view} view has no mood "${mood}"`);
   const body = bodyRects(person, light, view)
     .filter(({ y }) => y < 0)
     .map((rect) => ({ ...rect, height: Math.min(rect.height, -rect.y) }));
-  return [...body, ...handRects(person, mood === 'served' ? 'raised' : 'rest', light), ...headRects(person, FACE_OF_MOOD[mood], light, view)];
+  const habit = view === 'far' ? habitRects(person, stillHabitOf(person), light) : [];
+  return [...body, ...handRects(person, mood === 'served' ? 'raised' : 'rest', light), ...headRects(person, FACE_OF_MOOD[mood], light, view), ...habit];
 }
 
 // ---- 怎样动 ----
 //
-// 一个姿势是 { face, headX, headY, bodyY, hand, handX, handY }：face 是 FACES 的一项，hand 是 HANDS 的一项，其余是离静止的位置多少像素。
+// 一个姿势是 { face, headX, headY, bodyY, hand, handX, handY, habit, bit }：face 是 FACES 的一项，hand 是 HANDS 的一项，
+// habit 与 bit 是 { shape, x, y } 或者 null，其余是离静止的位置多少像素。靠近的人没有 habit 与 bit
 
 // 每个人呼吸的周期与开始的时刻，单位是秒。周期互相不同，所以三个人从不一起动
 export const BREATHS = {
@@ -1044,16 +1154,53 @@ const BLINK = { periodShare: 1.7, firstShare: 0.7, seconds: 0.12 };
 // 从 start 开始、每 period 秒重复一次的动作，已经进行了多少秒
 const secondsInto = (seconds, start, period) => (((seconds - start) % period) + period) % period;
 
-// 等着的人的姿势。seconds 是 scene 的时间，gaze 是 'left'、'right' 或 'down'，isStill 表示减少动态效果；mood 是 MOODS 的一项
-export function restPose(person, { seconds, gaze, isStill }, mood) {
-  const pose = { face: mood === 'waiting' ? gaze : FACE_OF_MOOD[mood], headX: 0, headY: 0, bodyY: 0, hand: mood === 'served' ? 'raised' : 'rest', handX: 0, handY: 0 };
-  if (isStill || mood === 'served') return pose;
-  const { period, start } = BREATHS[person];
-  const isUp = secondsInto(seconds, start, period) < period / 2;
+// 亮着的方块变少的时候（LOOK.md 的 P6）：从 LOW_BLOCKS 起呼吸更快，并且每 GLANCE.period 秒看一眼自己的机器部分；
+// 从 WORRIED_BLOCKS 起头向两边摇，手沿着柜台移近身体
+const LOW_BLOCKS = 4;
+const WORRIED_BLOCKS = 2;
+const LOW_BREATH_SHARE = 0.7;
+const GLANCE = { period: 1.5, seconds: 0.4 };
+const SHAKE = { distance: 4, stepSeconds: 0.125 };
+const CLUTCH_X = 8;
+
+// 习惯的一块与短暂出现的一块在哪里，跟着头或者身体
+function followingPieces(person, { headX, headY, bodyY }, { shape = stillHabitOf(person), y = 0, bit = null } = {}) {
+  const { anchor, bitAnchor } = HABITS[person];
+  const places = { head: { x: headX, y: headY }, body: { x: 0, y: bodyY }, counter: { x: 0, y: 0 } };
+  const follow = (piece, place) => ({ shape: piece.shape, x: place.x, y: place.y + piece.y });
+  return { habit: shape === null ? null : follow({ shape, y }, places[anchor]), bit: bit === null ? null : follow(bit, places[bitAnchor]) };
+}
+
+// 等着的人的姿势。seconds 是 scene 的时间，gaze 是 'left'、'right' 或 'down'，isStill 表示减少动态效果；
+// mood 是 MOODS 的一项，litCount 是他亮着的方块
+export function restPose(person, { seconds, gaze, isStill }, mood, litCount) {
+  const isWorried = mood === 'worried' || (mood === 'waiting' && litCount > 0 && litCount <= WORRIED_BLOCKS);
+  const pose = {
+    face: mood === 'served' ? 'served' : isWorried ? 'worried' : gaze,
+    headX: 0,
+    headY: 0,
+    bodyY: 0,
+    hand: mood === 'served' ? 'raised' : 'rest',
+    handX: isWorried ? CLUTCH_X : 0,
+    handY: 0,
+  };
+  if (isStill || mood === 'served') return { ...pose, ...followingPieces(person, pose) };
+  const { start, period: calmPeriod } = BREATHS[person];
+  const isLow = litCount <= LOW_BLOCKS;
+  const period = calmPeriod * (isLow ? LOW_BREATH_SHARE : 1);
   const isBlinking = secondsInto(seconds, start + BLINK.firstShare * period, BLINK.periodShare * period) < BLINK.seconds;
-  const y = isUp ? -BREATH_HEIGHT : 0;
-  const blinkFace = mood === 'worried' ? 'worriedBlink' : 'blink';
-  return { ...pose, face: isBlinking ? blinkFace : pose.face, headY: y, bodyY: y };
+  if (isWorried) {
+    const headX = secondsInto(seconds, start, 2 * SHAKE.stepSeconds) < SHAKE.stepSeconds ? -SHAKE.distance : SHAKE.distance;
+    const shaking = { ...pose, headX, face: isBlinking ? 'worriedBlink' : 'worried' };
+    return { ...shaking, ...followingPieces(person, shaking) };
+  }
+  const y = secondsInto(seconds, start, period) < period / 2 ? -BREATH_HEIGHT : 0;
+  const face = isLow && secondsInto(seconds, start, GLANCE.period) < GLANCE.seconds ? 'right' : gaze;
+  const { period: habitPeriod, at } = HABITS[person];
+  const sinceHabit = secondsInto(seconds, start, habitPeriod);
+  const habit = at(sinceHabit, Math.round((seconds - start - sinceHabit) / habitPeriod));
+  const resting = { ...pose, face: isBlinking ? 'blink' : face, headY: y + (habit.headY ?? 0), bodyY: y, hand: habit.hand ?? 'rest', handX: habit.handX ?? 0 };
+  return { ...resting, ...followingPieces(person, resting, habit) };
 }
 
 // 每个动作从开始到结束的毫秒，与身体沉到柜台后面的一段：[从第几毫秒, 到第几毫秒, 从多少像素, 到多少像素]。
@@ -1067,7 +1214,10 @@ export const ACTS = {
   served: { milliseconds: 620, sink: [300, 620, 0, SUNK_BELOW_COUNTER] },
   lost: { milliseconds: 900, sink: [250, 900, 0, SUNK_BELOW_COUNTER] },
   arrive: { milliseconds: 220, sink: [0, 220, 160, 0] },
+  // 靠近的人开始问一个问题，嘴每 MOUTH_MILLISECONDS 张开或合上
+  speak: { milliseconds: 1200 },
 };
+const MOUTH_MILLISECONDS = 160;
 const JUMP = { height: 12, milliseconds: 140, count: 2 };
 const LOST_WIDE_MILLISECONDS = 200;
 // 光柱靠近的时候，举起的手移到眼睛前面
@@ -1083,17 +1233,26 @@ export function sunkIn(act, share) {
 }
 
 // 动作进行到 share 的时候的姿势，share 从 0 到 1。still 是这个人静止的时候的姿势，动作从呼吸的最低点开始
-export function actPose(act, share, still) {
+export function actPose(person, act, share, still, view) {
+  const pose = poseInAct(act, share, still, view);
+  return { ...pose, ...followingPieces(person, pose) };
+}
+function poseInAct(act, share, still, view) {
+  const closedFace = still.face === 'worried' ? 'worriedBlink' : 'blink';
   if (act === 'hop') return { ...still, headY: share < 1 ? -8 : 0 };
-  if (act === 'flinch') return { ...still, face: still.face === 'worried' ? 'worriedBlink' : 'blink', headX: -8 };
-  if (act === 'squint') return { ...still, face: still.face === 'worried' ? 'worriedBlink' : 'blink', hand: 'raised', handX: SHIELD.x, handY: SHIELD.y };
-  if (act === 'raise') return { ...still, hand: 'raised' };
+  if (act === 'flinch') return { ...still, face: closedFace, headX: -8 };
+  if (act === 'squint') return { ...still, face: closedFace, hand: 'raised', handX: SHIELD.x, handY: SHIELD.y };
+  if (act === 'raise') return { ...still, hand: 'raised', handX: 0 };
   if (act === 'arrive') return still;
+  if (act === 'speak') {
+    const isOpen = share < 1 && Math.floor((share * ACTS.speak.milliseconds) / MOUTH_MILLISECONDS) % 2 === 1;
+    return isOpen ? { ...still, face: view === 'near' ? 'talk' : 'worried' } : still;
+  }
   if (act === 'served') {
     const jump = (share * ACTS.served.milliseconds) / JUMP.milliseconds;
     // 跳起的高度是方块的整数倍
     const height = jump < JUMP.count ? Math.round((JUMP.height * Math.sin(Math.PI * (jump % 1))) / FACE_BLOCK) * FACE_BLOCK : 0;
-    return { ...still, face: 'served', hand: 'raised', headY: -height, bodyY: -Math.min(height, BODY_SPARE), handY: -height };
+    return { ...still, face: 'served', hand: 'raised', headY: -height, bodyY: -Math.min(height, BODY_SPARE), handX: 0, handY: -height };
   }
   if (act === 'lost') {
     const isWide = share * ACTS.lost.milliseconds < LOST_WIDE_MILLISECONDS;

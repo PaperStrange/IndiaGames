@@ -3,7 +3,7 @@ import { t } from './i18n.js';
 import { chooseLook, nextLook } from './look.js';
 import { LOOKS } from './looks/index.js';
 import { PARTS, WAYS } from './neighbours.js';
-import { actPose, ACTS, BODY_BLOCK, bodyRects, EDGE_WIDTH, FACES, handRects, HANDS, headRects, LIGHTS, MOODS, PEOPLE, peopleIn, personRects, restPose, VIEWS } from './people.js';
+import { actPose, ACTS, bitRects, bitShapesOf, BODY_BLOCK, bodyRects, EDGE_WIDTH, facesIn, habitRects, habitShapesOf, handRects, HANDS, headRects, LIGHTS, MOODS, PEOPLE, peopleIn, personRects, restPose, VIEWS } from './people.js';
 import { TUNING } from './tuning.js';
 
 // 画面的全部颜色、文字与图形。颜色、文字的样子、刀的图形与背景来自一个 look（见 src/look.js），其余图形在这里绘制。
@@ -174,23 +174,25 @@ const BODY_LEFT_OF_SEAT = 64;
 export const personOrigin = (person) => ({ x: (-PERSON_BOXES[person].left - BODY_LEFT_OF_SEAT) / PERSON_BOXES[person].width, y: 1 });
 
 // 一个人能够各自移动的几块放在同一张 texture 里：far 是 'person-<id>'，near 是 'near-<id>'。每一块的每一种样子是一个 frame，
-// 名称是 'body-<light>'、'head-<face>-<light>' 与 'hand-<pose>-<light>'。
-// 一张 sheet 是 { key, width, height, boxes: { body, head, hand }, frames }，frames 的一项是 { name, box, x, y, listRects }：
+// 名称是 'body-<light>'、'head-<face>-<light>'、'hand-<pose>-<light>'、'habit-<shape>-<light>' 与 'bit-<shape>-<light>'。
+// 一张 sheet 是 { key, width, height, boxes: { body, head, hand, habit, bit }, frames }，frames 的一项是 { name, box, x, y, listRects }：
 // box 是这一块相对座位与柜台的位置，(x, y) 是它在 texture 里的位置。frame 之间有空隙，所以缩小的画面里它们互不影响
 const SHEET_KEYS = { far: (person) => `person-${person}`, near: (person) => `near-${person}` };
 const SHEET_WIDTH = 1600;
 const SHEET_GAP = 2;
 function layOutSheet(person, view) {
-  const faces = view === 'near' ? FACES.filter((face) => face !== 'served') : FACES;
+  const hasHabit = view === 'far';
   const kinds = {
     body: [{ name: 'body', listRects: (light) => bodyRects(person, light, view, look.personStyle.rows) }],
-    head: faces.map((face) => ({ name: `head-${face}`, listRects: (light) => headRects(person, face, light, view) })),
+    head: facesIn(view).map((face) => ({ name: `head-${face}`, listRects: (light) => headRects(person, face, light, view) })),
     hand: HANDS.map((pose) => ({ name: `hand-${pose}`, listRects: (light) => handRects(person, pose, light) })),
+    habit: hasHabit ? habitShapesOf(person).map((shape) => ({ name: `habit-${shape}`, listRects: (light) => habitRects(person, shape, light) })) : [],
+    bit: hasHabit ? bitShapesOf(person).map((shape) => ({ name: `bit-${shape}`, listRects: (light) => bitRects(person, shape, light) })) : [],
   };
   const boxes = {};
   const frames = [];
   let [x, y, rowHeight] = [0, 0, 0];
-  for (const [kind, pieces] of Object.entries(kinds)) {
+  for (const [kind, pieces] of Object.entries(kinds).filter(([, { length }]) => length > 0)) {
     const box = boxOfRects(pieces.flatMap(({ listRects }) => listRects('none')));
     boxes[kind] = box;
     for (const { name, listRects } of pieces) {
@@ -380,8 +382,10 @@ export function addNeighbourFigure(scene, x, y, { person, part }) {
   const alarm = scene.add.image(PART_X, PART_Y - PART_SIZE.height / 2 - ALARM_MARGIN, alarmTexture(part)).setOrigin(0.5, 0).setVisible(false);
   const image = scene.add.image(PART_X, PART_Y, partTexture(part, 'sealed', TUNING.light.blocks));
   const [body, head, hand] = ['body-none', 'head-down-none', 'hand-rest-none'].map((frame) => scene.add.image(0, 0, SHEET_KEYS.far(person), frame).setOrigin(0));
+  // 习惯的一块总看得见，bit 只短暂出现，见 people.js 的 HABITS
+  const [habit, bit] = [0, 1].map(() => scene.add.image(0, 0, SHEET_KEYS.far(person), `habit-${habitShapesOf(person)[0]}-none`).setOrigin(0).setVisible(false));
   // 手在头的后面，只有挡光的时候移到前面
-  const figure = scene.add.container(x, y, [arm, alarm, body, hand, head, image]).setData({ person, part: image });
+  const figure = scene.add.container(x, y, [arm, alarm, body, hand, head, habit, bit, image]).setData({ person, part: image });
   let isHandInFront = false;
   let isNearby = false;
   let current = { way: null, litCount: TUNING.light.blocks, mood: 'waiting', isBlinking: false };
@@ -398,12 +402,18 @@ export function addNeighbourFigure(scene, x, y, { person, part }) {
     piece.setPosition(left + shiftX, COUNTER_BELOW + topNow).setVisible(topNow < 0).setCrop(0, 0, width, Math.min(height, -topNow));
   };
   const showPerson = (light) => {
-    const still = restPose(person, { ...rest, isStill: rest.isStill || act.name !== 'none' }, current.mood);
-    const pose = act.name === 'none' ? still : actPose(act.name, act.share, still);
-    const sheet = SHEETS[isNearby ? 'near' : 'far'][person];
+    const view = isNearby ? 'near' : 'far';
+    const still = restPose(person, { ...rest, isStill: rest.isStill || act.name !== 'none' }, current.mood, current.litCount);
+    const pose = act.name === 'none' ? still : actPose(person, act.name, act.share, still, view);
+    const sheet = SHEETS[view][person];
     place(body, sheet, 'body', `body-${light}`, 0, pose.bodyY);
     place(head, sheet, 'head', `head-${pose.face}-${light}`, pose.headX, pose.headY);
     place(hand, sheet, 'hand', `hand-${pose.hand}-${light}`, pose.handX, pose.handY);
+    for (const [kind, piece] of [['habit', habit], ['bit', bit]]) {
+      const now = isNearby ? null : pose[kind];
+      if (now === null) piece.setVisible(false);
+      else place(piece, sheet, kind, `${kind}-${now.shape}-${light}`, now.x, now.y);
+    }
     if ((act.name === 'squint') !== isHandInFront) {
       isHandInFront = !isHandInFront;
       figure[isHandInFront ? 'moveAbove' : 'moveBelow'](hand, head);
