@@ -2,6 +2,7 @@ import * as Phaser from 'phaser';
 import {
   addFigure,
   addGround,
+  addPortrait,
   addShadow,
   addShelf,
   addText,
@@ -9,6 +10,8 @@ import {
   CHINA_TEXTURES,
   fitWidth,
   MARK_TEXTURES,
+  poseArm,
+  posePaw,
   ROLE_TEXTS,
   setTextRole,
   SIZES,
@@ -33,23 +36,38 @@ import { prefersReducedMotion } from '../motion.js';
 import { createRoundState, kindOf, roundResult, slotX, step } from '../rules.js';
 import { roundNameOf, ROUNDS, tuneRound, TUNING } from '../tuning.js';
 
-// 画面里的高度（world 像素）。猫站在瓷器的后面，管家站在架子前面的地上
+// 画面里的高度（world 像素）。猫站在瓷器的后面，管家站在架子前面的地上。
+// EDGE_Y 在架子的白边之外，所以摇晃的瓷器伸出边缘
 const BACK_Y = 314;
-const EDGE_Y = 340;
+const EDGE_Y = 356;
 const SHELF = { left: 60, right: 1220, top: 298, bottom: 354 };
-const TRAY_Y = 580;
+const TRAY_Y = 582;
 const FLOOR_Y = 604;
-const FEET_Y = 640;
-const GLOVE_Y = 372;
+const FEET_Y = 624;
 const CAT_TAG_Y = 128;
-const BUTLER_TAG_Y = 412;
-const WARNING_Y = 392;
+// 管家的字在托盘的下面：头的上方留给惊叹号、手套与接住时的文字
+const BUTLER_TAG_Y = 622;
+const WARNING_Y = 400;
 const MARKS_Y = 104;
 const MARK_SPACING = 46;
-const ROUND_NAME_Y = 236;
+// 名称在瓷器的上方，说明在架子的下面，两个目标在管家的两侧
+const ROUND_NAME_Y = 164;
+const ROUND_LINE_Y = 384;
 const GOALS_Y = 480;
+const GOAL_OFFSET_X = 352;
+const GOAL_WIDTH = 520;
+// 爪子与手套在瓷器底部的上方这么远；肩膀的高度从猫与管家的脚算起
+const PAW_LIFT = 34;
+const GLOVE_LIFT = 10;
+const CAT_SHOULDER_HEIGHT = 62;
+const BUTLER_SHOULDER = { x: 28, height: 124 };
+// 接住的瓷器站在托盘的一侧，管家的脸露在外面
+const CAUGHT_OFFSET_X = 46;
+// 时钟的左边是管家，一排杯子的左边是猫：每一个目标的旁边是它属于的角色
+const CLOCK_PORTRAIT = { offsetX: 124, y: 41, height: 62 };
+const MARKS_PORTRAIT = { offsetX: 54, y: 82, height: 52 };
 
-const DEPTHS = { cat: 1, shelf: 2, china: 3, paw: 4, butler: 5, tray: 6, falling: 7, hud: 10 };
+const DEPTHS = { cushion: 0.5, cat: 1, shelf: 2, china: 3, paw: 4, arm: 4.5, butler: 5, tray: 6, falling: 7, hud: 10 };
 // 每个玩家的角色牌的左边缘。玩家 2 的一组结束在静音控件的左边
 const HUD_X = [24, 866];
 const LAST_SECONDS = 10;
@@ -103,7 +121,7 @@ export class PlayScene extends Phaser.Scene {
 
   createRoom() {
     this.shelf = addShelf(this, SHELF).setDepth(DEPTHS.shelf);
-    this.cushions = this.tuning.cushionSlots.map((slot) => addFigure(this, 'cushion', 'cushion', slotX(slot, this.tuning), FLOOR_Y));
+    this.cushions = this.tuning.cushionSlots.map((slot) => addFigure(this, 'cushion', 'cushion', slotX(slot, this.tuning), FLOOR_Y).setDepth(DEPTHS.cushion));
   }
 
   createChina() {
@@ -114,6 +132,8 @@ export class PlayScene extends Phaser.Scene {
     );
     // 掉落的瓷器落到地上的位置
     this.shadows = this.state.china.map((piece, slot) => addShadow(this, slotX(slot, this.tuning), FLOOR_Y + 8).setVisible(false));
+    // 接住以后站在托盘的哪一侧：1 是右边，-1 是左边，掉落的时候决定
+    this.traySides = this.state.china.map(() => 1);
     // 每碎一件，地上多一堆碎片
     this.shards = [];
   }
@@ -127,7 +147,7 @@ export class PlayScene extends Phaser.Scene {
     };
     this.paw = addFigure(this, 'paw', 'paw', cat.x, BACK_Y).setDepth(DEPTHS.paw).setVisible(false);
     this.tray = addFigure(this, 'tray', 'tray', butler.x, TRAY_Y).setDepth(DEPTHS.tray);
-    this.arm = addFigure(this, 'arm', 'arm', butler.x, GLOVE_Y).setDepth(DEPTHS.butler).setVisible(false);
+    this.arm = addFigure(this, 'arm', 'arm', butler.x, EDGE_Y).setDepth(DEPTHS.arm).setVisible(false);
     this.people = Object.fromEntries(
       PLAYER_ROLES.map((role) => {
         const index = this.roles.indexOf(role);
@@ -153,6 +173,8 @@ export class PlayScene extends Phaser.Scene {
     this.marks = Array.from({ length: goalBroken }, (unused, index) =>
       addFigure(this, 'mark', MARK_TEXTURES.whole, width / 2 + (index - (goalBroken - 1) / 2) * MARK_SPACING, MARKS_Y).setDepth(DEPTHS.hud),
     );
+    addPortrait(this, width / 2 - CLOCK_PORTRAIT.offsetX, CLOCK_PORTRAIT.y, 'butler', CLOCK_PORTRAIT.height).setDepth(DEPTHS.hud);
+    addPortrait(this, this.marks[0].x - MARKS_PORTRAIT.offsetX, MARKS_PORTRAIT.y, 'cat', MARKS_PORTRAIT.height).setDepth(DEPTHS.hud);
     // 点按这个控件也能暂停
     const { x, y } = CONTROL_POSITIONS.pause;
     this.pauseControl = makeTouchTarget(addText(this, x, y, 'II', 36).setOrigin(0.5).setDepth(DEPTHS.hud));
@@ -166,11 +188,11 @@ export class PlayScene extends Phaser.Scene {
     const { nameKey, lineKey } = ROUNDS[this.roundName];
     const goals = this.roles.map((role, index) => {
       const words = `${shortNameOf(t, this.round.mode, index)}  ${t(ROLE_GOAL_KEYS[role], { count: this.tuning.goalBroken })}`;
-      const text = addText(this, width * (0.25 + index * 0.5), GOALS_Y, words, 38, ROLE_TEXTS[role]).setOrigin(0.5);
-      return fitWidth(text, 38, width / 2 - 40);
+      const text = addText(this, width / 2 + (index === 0 ? -1 : 1) * GOAL_OFFSET_X, GOALS_Y, words, 38, ROLE_TEXTS[role]).setOrigin(0.5);
+      return fitWidth(text, 38, GOAL_WIDTH);
     });
     const name = addText(this, width / 2, ROUND_NAME_Y, t(nameKey), 60, 'title').setOrigin(0.5);
-    const line = lineKey === null ? [] : [addText(this, width / 2, ROUND_NAME_Y + 74, t(lineKey), 34).setOrigin(0.5)];
+    const line = lineKey === null ? [] : [addText(this, width / 2, ROUND_LINE_Y, t(lineKey), 34).setOrigin(0.5)];
     this.introTexts = [name, ...line, ...goals].map((text) => text.setDepth(DEPTHS.hud));
   }
 
@@ -238,12 +260,19 @@ export class PlayScene extends Phaser.Scene {
 
     china.forEach((piece, slot) => this.drawChina(piece, slot));
     this.paw.setVisible(cat.slot !== null);
-    if (cat.slot !== null) this.paw.setPosition(slotX(cat.slot, this.tuning), this.chinaImages[cat.slot].y - 34);
+    if (cat.slot !== null) {
+      const tip = { x: slotX(cat.slot, this.tuning), y: this.chinaImages[cat.slot].y - PAW_LIFT };
+      posePaw(this.paw, tip, { x: cat.x, y: BACK_Y - CAT_SHOULDER_HEIGHT });
+    }
 
     const isPuttingBack = butler.slot !== null;
     this.tray.setX(butler.x).setVisible(!isPuttingBack);
     this.arm.setVisible(isPuttingBack);
-    if (isPuttingBack) this.arm.setX(slotX(butler.slot, this.tuning));
+    if (isPuttingBack) {
+      const glove = { x: slotX(butler.slot, this.tuning), y: this.chinaImages[butler.slot].y - GLOVE_LIFT };
+      const side = glove.x < butler.x ? -1 : 1;
+      poseArm(this.arm, glove, { x: butler.x + side * BUTLER_SHOULDER.x, y: FEET_Y - BUTLER_SHOULDER.height }, side);
+    }
 
     this.marks.forEach((mark, index) => {
       const texture = index < broken ? MARK_TEXTURES.broken : MARK_TEXTURES.whole;
@@ -269,7 +298,8 @@ export class PlayScene extends Phaser.Scene {
     const texture = isLoose(piece) ? textures.loose : textures.steady;
     if (image.texture.key !== texture) image.setTexture(texture);
     image.setVisible(state !== 'empty' || isArriving).setScale(isArriving ? 1 - secondsLeft / ARRIVING_SECONDS : 1);
-    this.warnings[slot].setVisible(state === 'rocking');
+    // 管家的手套扶住它的时候，惊叹号消失
+    this.warnings[slot].setVisible(state === 'rocking' && this.state.butler.slot !== slot);
     this.shadows[slot].setVisible(state === 'falling').setScale(1.4 - secondsLeft / fallingSeconds);
 
     let place = { x, y: BACK_Y, angle: 0, depth: DEPTHS.china };
@@ -282,10 +312,11 @@ export class PlayScene extends Phaser.Scene {
     if (state === 'falling') {
       const share = 1 - secondsLeft / fallingSeconds;
       place = { x, y: mix(EDGE_Y, FLOOR_Y, share * share), angle: (slot % 2 === 0 ? 1 : -1) * FALLING_DEGREES * share, depth: DEPTHS.falling };
+      this.traySides[slot] = x < this.state.butler.x ? -1 : 1;
     }
     if (state === 'caught') {
       const isOnCushion = piece.holder === 'cushion';
-      place = { x: isOnCushion ? x : this.state.butler.x, y: isOnCushion ? FLOOR_Y - 10 : TRAY_Y, angle: 0, depth: DEPTHS.falling };
+      place = { x: isOnCushion ? x : this.state.butler.x + this.traySides[slot] * CAUGHT_OFFSET_X, y: isOnCushion ? FLOOR_Y - 10 : TRAY_Y, angle: 0, depth: DEPTHS.falling };
     }
     image.setPosition(place.x, place.y).setAngle(place.angle).setDepth(place.depth);
   }

@@ -1,4 +1,5 @@
 import {
+  ARM_SHOULDER_X,
   ARM_SIZE,
   BUTLER_SIZE,
   CAT_SIZE,
@@ -108,10 +109,22 @@ export const CHINA_TEXTURES = Object.fromEntries(
 );
 export const CAT_TEXTURES = Object.fromEntries(Object.keys(GAZES).map((gaze) => [gaze, `cat-${gaze}`]));
 export const MARK_TEXTURES = { whole: 'mark-whole', broken: 'mark-broken' };
-export const CUSHION_SIZE = { width: 128, height: 40 };
+export const CUSHION_SIZE = { width: 156, height: 64 };
 
-// 管家的手套在架子的边缘，手臂向下到他的肩膀
-const ARM_LENGTH = 168;
+// 从手套到肩膀的长度，瓷器被扶到最高的位置时手臂也够得着外衣
+const ARM_LENGTH = 200;
+
+// 让手臂从 glove 指向 shoulder，两项都是 { x, y }。side 是手臂绕过头的那一侧：1 是右边，-1 是左边
+export function poseArm(arm, glove, shoulder, side) {
+  const ownAngle = Math.atan2(side * ARM_SHOULDER_X, ARM_LENGTH);
+  const wantedAngle = Math.atan2(shoulder.x - glove.x, shoulder.y - glove.y);
+  arm.setPosition(glove.x, glove.y).setFlipX(side < 0).setRotation(ownAngle - wantedAngle);
+}
+
+// 让前爪的末端在 tip，前腿指向猫的 shoulder，两项都是 { x, y }
+export function posePaw(paw, tip, shoulder) {
+  paw.setPosition(tip.x, tip.y).setRotation(Math.atan2(shoulder.x - tip.x, tip.y - shoulder.y));
+}
 
 // 每个图形的 texture 与它的原点（占宽度与高度的份额），原点说明见 src/figures.js
 const originOf = ({ width, height, foot }) => [foot.x / width, foot.y / height];
@@ -193,20 +206,32 @@ function createFigureTextures(scene) {
   const cushion = colorsOf(look.figures.cushion);
   createCanvasTexture(scene, 'cushion', { width, height, foot: { x: width / 2, y: height / 2 } }, (context) => {
     context.lineJoin = 'round';
+    context.lineCap = 'round';
     context.lineWidth = 6;
     context.strokeStyle = cushion.outline;
     context.beginPath();
-    context.moveTo(-58, -14);
-    context.quadraticCurveTo(0, -4, 58, -14);
-    context.quadraticCurveTo(50, 2, 58, 16);
-    context.quadraticCurveTo(0, 10, -58, 16);
-    context.quadraticCurveTo(-50, 2, -58, -14);
+    context.moveTo(-74, -16);
+    context.quadraticCurveTo(0, -34, 74, -16);
+    context.quadraticCurveTo(64, 2, 74, 18);
+    context.quadraticCurveTo(0, 34, -74, 18);
+    context.quadraticCurveTo(-64, 2, -74, -16);
     context.closePath();
     context.fillStyle = cushion.fill;
     context.fill();
     context.stroke();
+    // 中间的一颗扣子，与从四个角向它收拢的褶皱
+    context.lineWidth = 5;
+    context.strokeStyle = cushion.decor;
+    context.beginPath();
+    for (const [side, edge] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+      context.moveTo(side * 54, 1 + edge * 12);
+      context.lineTo(side * 24, 1 + edge * 5);
+    }
+    context.stroke();
     context.fillStyle = cushion.decor;
-    for (const x of [-26, 0, 26]) context.fillRect(x - 4, 0, 8, 6);
+    context.beginPath();
+    context.ellipse(0, 1, 11, 7, 0, 0, Math.PI * 2);
+    context.fill();
   });
 }
 
@@ -227,9 +252,11 @@ export function createTextures(scene) {
   graphics.generateTexture('wait-dot-lit', waitDotRadius * 2, waitDotRadius * 2);
   graphics.clear();
 
-  // 静音控件的两个状态，画在一块黑色的底板上：喇叭加上两道声波表示有声音，喇叭加上叉号表示静音
+  // 静音控件的两个状态，画在一块有白边的黑色底板上：喇叭加上两道声波表示有声音，喇叭加上叉号表示静音
+  const plateFrameWidth = 3;
   const drawSpeaker = () => {
-    graphics.fillStyle(PALETTE.edge).fillRect(0, 0, 64, 64);
+    graphics.fillStyle(PALETTE.spark).fillRect(0, 0, 64, 64);
+    graphics.fillStyle(PALETTE.edge).fillRect(plateFrameWidth, plateFrameWidth, 64 - 2 * plateFrameWidth, 64 - 2 * plateFrameWidth);
     graphics.fillStyle(PALETTE.control).fillRect(12, 25, 10, 14);
     graphics.fillPoints([{ x: 22, y: 25 }, { x: 34, y: 14 }, { x: 34, y: 50 }, { x: 22, y: 39 }], true);
     graphics.lineStyle(4, PALETTE.control);

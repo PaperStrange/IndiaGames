@@ -84,18 +84,20 @@ export function drawCat(context, inks, gaze) {
 }
 
 // 推瓷器的那只前爪，画在瓷器的前面。原点是爪子的末端
-export const PAW_SIZE = { width: 56, height: 104, foot: { x: 28, y: 96 } };
+export const PAW_SIZE = { width: 56, height: 72, foot: { x: 28, y: 64 } };
 export function drawPaw(context, inks) {
   paint(
     context,
     (path) => {
-      addPolygon(path, [[-13, -92], [13, -92], [16, -14], [-16, -14]]);
+      addPolygon(path, [[-13, -52], [13, -52], [16, -14], [-16, -14]]);
       addEllipse(path, 0, -14, 21, 14);
     },
     inks.body,
     inks.outline,
     5,
   );
+  // 前腿的上端盖住自己的描边，所以它与黑色的身体连在一起
+  paint(context, (path) => addPolygon(path, [[-13, -58], [13, -58], [13.5, -46], [-13.5, -46]]), inks.body, inks.body, 0);
   strokeLine(context, inks.eye, 3, (path) => {
     for (const x of [-7, 7]) {
       path.moveTo(x, -10);
@@ -112,12 +114,13 @@ const BUTLER_OUTLINE = 6;
 // inks 是 { coat, outline, skin, accent }
 export function drawButler(context, inks) {
   const traceCoat = (path) => {
-    addPolygon(path, [[-26, -70], [26, -70], [24, -4], [4, -4], [2, -50], [-2, -50], [-4, -4], [-24, -4]]);
+    // 两脚分开站，鞋因此露在两腿之间的玩家的字的外面
+    addPolygon(path, [[-26, -70], [26, -70], [48, -4], [28, -4], [2, -50], [-2, -50], [-28, -4], [-48, -4]]);
     addPolygon(path, [[-34, -132], [34, -132], [46, -50], [14, -58], [-14, -58], [-46, -50]]);
     addPolygon(path, [[-34, -130], [-22, -122], [-40, -74], [-58, -84]]);
     addPolygon(path, [[22, -122], [34, -130], [58, -84], [40, -74]]);
-    addEllipse(path, -17, -5, 17, 7);
-    addEllipse(path, 17, -5, 17, 7);
+    addEllipse(path, -44, -5, 17, 7);
+    addEllipse(path, 44, -5, 17, 7);
   };
   paint(context, traceCoat, inks.coat, inks.outline, BUTLER_OUTLINE);
   // 白色的衬衫与领结
@@ -149,8 +152,15 @@ export function drawButler(context, inks) {
 
 // 托盘的宽度等于规则里接得住的范围，原点是托盘上面的中央
 export const trayWidth = (reach) => reach * 2;
-export const TRAY_SIZE = { height: 40, top: 12 };
+// 两条前臂从袖口向下到托盘，手在托盘的下面，两只手之间留出写着玩家的字的位置
+const HAND_X = 50;
+export const TRAY_SIZE = { height: 74, top: 46 };
 export function drawTray(context, inks, reach) {
+  for (const side of [-1, 1]) {
+    const x = side * HAND_X;
+    paint(context, (path) => addPolygon(path, [[x - 8, -40], [x + 8, -40], [x + 7, 10], [x - 7, 10]]), inks.coat, inks.outline, 4);
+    paint(context, (path) => addPolygon(path, [[x - 8, -45], [x + 8, -45], [x + 8, -34], [x - 8, -34]]), inks.coat, inks.coat, 0);
+  }
   paint(
     context,
     (path) => addPolygon(path, [[-reach + 3, 0], [reach - 3, 0], [reach - 16, 13], [-reach + 16, 13]]),
@@ -158,13 +168,22 @@ export function drawTray(context, inks, reach) {
     inks.coat,
     3,
   );
-  for (const x of [-28, 28]) paint(context, (path) => addCircle(path, x, 14, 9), inks.skin, inks.coat, 3);
+  for (const x of [-HAND_X, HAND_X]) paint(context, (path) => addCircle(path, x, 14, 9), inks.skin, inks.coat, 3);
 }
 
-// 把瓷器放回去时向上伸的手臂，原点是手套，手臂向下垂直延伸 length
-export const ARM_SIZE = { width: 60, top: 34 };
+// 把瓷器放回去时向上伸的手臂，原点是手套。手臂从头的右边绕过去，脸因此露在外面。
+// 肩膀在手套下面，向右 ARM_SHOULDER_X。手臂画在管家的后面，下端由外衣遮住
+export const ARM_SIZE = { width: 132, top: 34 };
+export const ARM_SHOULDER_X = 28;
 export function drawArm(context, inks, length) {
-  paint(context, (path) => addPolygon(path, [[-9, 10], [9, 10], [15, length], [-15, length]]), inks.coat, inks.outline, 4);
+  const traceSleeve = (path) => {
+    path.moveTo(9, 8);
+    path.quadraticCurveTo(62, length / 2, ARM_SHOULDER_X + 14, length - 6);
+    path.lineTo(ARM_SHOULDER_X - 14, length - 6);
+    path.quadraticCurveTo(34, length / 2, -9, 8);
+    path.closePath();
+  };
+  paint(context, traceSleeve, inks.coat, inks.outline, 4);
   paint(
     context,
     (path) => {

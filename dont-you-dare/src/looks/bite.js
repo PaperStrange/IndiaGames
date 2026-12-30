@@ -1,6 +1,6 @@
-// Bite：整个画面是一张嘴。黑色的牙从上面与下面伸进来，每碎一件瓷器，它们就更长；最后一件碎掉的时候，画面变成青柠色。
+// Bite：整个画面是一张嘴。黑色的牙从上面与下面伸进来，每碎一件瓷器，它们就更长。胜负已定的时候，画面变成赢的一方的颜色：猫是青柠色，管家是白色。
 // 架子、牙与文字的底板都是倾斜的尖角形状。
-// 青柠色只用来说明此刻要紧的东西：摇晃与掉落的瓷器、猫的眼睛、猫已经打碎的那一排。白色属于管家与完好的瓷器。
+// 青柠色只用来说明此刻要紧的东西：摇晃与掉落的瓷器、猫的眼睛、猫已经打碎的那一排。白色属于管家、完好的瓷器与垫子。
 // 写法的说明在 src/look.js，这个 look 的来历在 docs/genre-demos-2026-12-29/LOOKS.md（branch checkpoint/genre-demos-direction-2026-12-29）。
 
 const VIEW = { width: 1280, height: 720 };
@@ -89,7 +89,7 @@ export const bite = {
       broken: { fill: 'lime', outline: 'black' },
     },
     shelf: { board: 'black', edge: 'white' },
-    cushion: { fill: 'violet', outline: 'black', decor: 'white' },
+    cushion: { fill: 'white', outline: 'black', decor: 'violet' },
   },
 
   grounds: {
@@ -108,9 +108,10 @@ export const bite = {
         if (brokenShare === drawnClosed && isDecided === drawnDecided) return;
         drawnClosed = brokenShare;
         drawnDecided = isDecided;
-        decidedGround.setVisible(isDecided);
+        const hasCatWon = isDecided && brokenShare === 1;
+        decidedGround.setFillStyle(hasCatWon ? inks.lime : inks.white).setVisible(isDecided);
         teeth.clear();
-        drawTeeth(teeth, inks.black, brokenShare, isDecided && brokenShare === 1 ? DECIDED_TEETH_GROWTH : 0);
+        drawTeeth(teeth, inks.black, brokenShare, hasCatWon ? DECIDED_TEETH_GROWTH : 0);
       };
     },
 
