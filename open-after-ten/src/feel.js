@@ -11,6 +11,8 @@ const EFFECT_DEPTH = 9;
 // 光芒在案板的后面，裂纹在果子的上面、刀的后面，被拿走的果子在刀的前面
 const RAYS_DEPTH = 2;
 const CRACKS_DEPTH = 4;
+// 钱在刀的前面、案板上的文字与说话的文字的后面
+const COIN_DEPTH = 5;
 const TAKEN_FRUIT_DEPTH = 7;
 const TRAIL_DEPTH = 4;
 const STILL_BURST_MILLISECONDS = 350;
@@ -284,7 +286,7 @@ export const EFFECTS = {
     const [toX, toY] = [100, 52];
     const flight = milliseconds * 0.8;
     const spacing = (milliseconds - flight) / count;
-    const coins = Array.from({ length: count }, () => scene.add.image(fromX, fromY, 'coin').setDepth(EFFECT_DEPTH));
+    const coins = Array.from({ length: count }, () => scene.add.image(fromX, fromY, 'coin').setDepth(COIN_DEPTH));
     const show = (elapsed) =>
       coins.forEach((coin, index) => {
         const share = clampShare((elapsed - index * spacing) / flight);

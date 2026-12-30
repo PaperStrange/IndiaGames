@@ -123,13 +123,17 @@ async function act({ page, stepper }, screen, { change, press = null, happening 
 // 光正好走到刀下面的一刻
 const GLOW_AT_KNIFE = { glowSeconds: TUNING.knife.passSeconds - STEP_MILLISECONDS / 1000 };
 
-function checkAnswer(check, { first, at }, { milliseconds, share, isStill }) {
+// isReadAround：最大的一块与它旁边没有改变的像素一起读，例如亮起的窗户与它深色的框
+function checkAnswer(check, { first, at }, { milliseconds, share, isStill, isReadAround = false }) {
   check('the first changed frame outside the knife and the glow', first <= LATEST_ANSWER_MILLISECONDS, `${first.toFixed(0)} ms`, `${LATEST_ANSWER_MILLISECONDS} ms or sooner`);
   const reading = at[milliseconds];
   check(`the changed share of the picture at ${milliseconds} ms`, reading.share >= share, percent(reading.share), `${percent(share)} or more`);
   if (!isStill) return;
-  const isCaught = reading.share >= STILL_ANSWER.share && reading.contrast >= STILL_ANSWER.contrast;
-  check(`the largest piece at ${milliseconds} ms catches the eye in one frame`, isCaught, `${reading.contrast.toFixed(1)} to 1, ${percent(reading.share)}, ${JSON.stringify(reading.box)}`, `${STILL_ANSWER.contrast} to 1 and ${percent(STILL_ANSWER.share)} or more`);
+  const contrast = isReadAround ? reading.contrastAround : reading.contrast;
+  const isCaught = reading.share >= STILL_ANSWER.share && contrast >= STILL_ANSWER.contrast;
+  const place = isReadAround ? 'the largest piece with what stands around it' : 'the largest piece';
+  const measured = `${contrast.toFixed(1)} to 1${isReadAround ? `, its changed pixels alone ${reading.contrast.toFixed(1)} to 1` : ''}, ${percent(reading.share)}`;
+  check(`${place} at ${milliseconds} ms catches the eye in one frame`, isCaught, measured, `${STILL_ANSWER.contrast} to 1 and ${percent(STILL_ANSWER.share)} or more`);
 }
 
 // 此刻的对象：texture 的名称是 key 的那些，每一个是 { x, y, scale, visible, alpha, angle }
@@ -169,7 +173,8 @@ const RULES = {
       const places = fewest.areas.map(({ x, y, width, height }) => `${width} x ${height} at ${x}, ${y}`).join('; ');
       check(`${name}: areas that move in any second`, fewest.areas.length >= areas, `${fewest.areas.length} [${places}]`, `${areas} or more`);
       const [lowest, highest] = [Math.min(...shares), Math.max(...shares)];
-      check(`${name}: the share that moves in any second`, lowest >= share && highest <= LARGEST_MOVING_SHARE, `${percent(lowest)} to ${percent(highest)}`, `${percent(share)} to ${percent(LARGEST_MOVING_SHARE)}`);
+      const calmest = windows[shares.indexOf(lowest)].areas.map(({ x, y, width, height, pixels }) => `${pixels} px in ${width} x ${height} at ${x}, ${y}`).join('; ');
+      check(`${name}: the share that moves in any second`, lowest >= share && highest <= LARGEST_MOVING_SHARE, `${percent(lowest)} to ${percent(highest)} [the calmest second: ${calmest}]`, `${percent(share)} to ${percent(LARGEST_MOVING_SHARE)}`);
     }
   },
 
@@ -358,7 +363,7 @@ const RULES = {
       checkAnswer(
         (rule, ...rest) => check(`${name}: ${rule}`, ...rest),
         answer,
-        { milliseconds, share, isStill },
+        { milliseconds, share, isStill, isReadAround: true },
       );
       const calm = await act(still, screen, { ...soon, readAt: [100] });
       check(`${name}: reduced motion: the last picture from the first frame`, calm.first <= 17 && calm.at[100].share >= share / 2, percent(calm.at[100].share), `${percent(share / 2)} or more`);

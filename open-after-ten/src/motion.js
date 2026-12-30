@@ -72,26 +72,32 @@ export const easeIn = (share) => share ** 2;
 // 一个 period 的后半段是 true。大小两张 texture 按它轮流显示
 export const isSecondHalf = (seconds, period) => seconds % period >= period / 2;
 
-// 光每次变大 BREATH_GROWTH 像素，再回来。亮着的方块越少，人的光呼吸得越快：8 块 1.6 秒，4 块 1.0 秒，2 块 0.5 秒
-export const BREATH_GROWTH = 8;
+// 刀下面的光与店门的光每次变大 BREATH_GROWTH 像素，再回来；人的光变大 LIGHT_BREATH_GROWTH，
+// 它小于 src/looks/negative.js 的 ALL_RINGS_GROWTH。亮着的方块越少，人的光呼吸得越快：8 块 1.6 秒，4 块 1.0 秒，2 块 0.5 秒
+const BREATH_GROWTH = 8;
+const LIGHT_BREATH_GROWTH = 14;
 export const POOL_BREATH_SECONDS = 2;
 const BREATH_SECONDS = [0.5, 0.5, 0.5, 0.75, 1, 1.15, 1.3, 1.45, 1.6];
-export const breathSeconds = (litCount) => BREATH_SECONDS[litCount];
 export const breathGrowth = (seconds, period) => (isSecondHalf(seconds, period) ? BREATH_GROWTH : 0);
+export const lightGrowth = (seconds, litCount) => (isSecondHalf(seconds, BREATH_SECONDS[litCount]) ? LIGHT_BREATH_GROWTH : 0);
 
 // 光从中间打开与收起来的大小，分成 SHARE_STEPS 级，因为每一级是一张 texture。elapsed 是 null 时光已经全部打开
 const SHARE_STEPS = 4;
 export const openShare = (elapsed, duration) => (elapsed === null ? 1 : Math.ceil(clampShare(Math.max(elapsed, 1) / duration) * SHARE_STEPS) / SHARE_STEPS);
 export const closeShare = (elapsed, duration) => Math.ceil((1 - clampShare(elapsed / duration)) * SHARE_STEPS) / SHARE_STEPS;
 
-// 亮着的窗户一扇接一扇熄灭片刻：每 WINK_SECONDS 有一扇，熄灭 WINK_DARK_SECONDS。inks 里 null 与没有写的是熄灭的窗
+// 亮着的窗户轮流熄灭片刻：每 WINK_SECONDS 有 WINK_COUNT 扇，熄灭 WINK_DARK_SECONDS。inks 里 null 与没有写的是熄灭的窗
 const WINK_SECONDS = 0.8;
 const WINK_DARK_SECONDS = 0.2;
+const WINK_COUNT = 3;
 export function winkWindows(inks, seconds) {
   if (seconds % WINK_SECONDS >= WINK_DARK_SECONDS) return inks;
   const lit = [...inks.keys()].filter((index) => (inks[index] ?? null) !== null);
-  const dark = lit[Math.floor(seconds / WINK_SECONDS) % lit.length];
-  return inks.map((ink, index) => (index === dark ? null : ink));
+  const first = Math.floor(seconds / WINK_SECONDS);
+  // 至少一半亮着的窗一直亮着；只有一扇的时候，它自己熄灭片刻
+  const count = Math.max(1, Math.min(WINK_COUNT, Math.floor(lit.length / 2)));
+  const dark = Array.from({ length: count }, (unused, index) => lit[(first + Math.floor((index * lit.length) / count)) % lit.length]);
+  return inks.map((ink, index) => (dark.includes(index) ? null : ink));
 }
 
 // 从 0 开始，count 次向右再向左，每边 distance，在 duration 里走完
