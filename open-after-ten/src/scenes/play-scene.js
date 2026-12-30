@@ -40,7 +40,7 @@ import { addLessons } from '../lessons.js';
 import { MODE_GOAL_KEYS } from '../modes.js';
 import { openMorning } from '../morning.js';
 import { footlightPhaseAt, HOUSE_WINDOWS, MORNING_LIGHT, nightWindows, WINDOW } from '../looks/street.js';
-import { breathGrowth, breathSeconds, closeShare, createClock, openShare, POOL_BREATH_SECONDS, prefersReducedMotion, winkWindows } from '../motion.js';
+import { breathGrowth, closeShare, createClock, lightGrowth, openShare, POOL_BREATH_SECONDS, prefersReducedMotion, winkWindows } from '../motion.js';
 import { NAMED_NEIGHBOURS, STRANGERS } from '../neighbours.js';
 import { createNightRules, NIGHTS } from '../nights.js';
 import {
@@ -141,7 +141,7 @@ const DOOR_SIGN = { right: 1272, y: 188 };
 const OSRIC_GIFT = { x: 1026, y: 106 };
 const OSRIC_GIFT_IDS = ['warning-bell', 'rival-stall'];
 // 告别的人站在柜台的最右边，第三个位置的机器部分与画面的右边缘之间
-const FAREWELL_FIGURE = { x: 1240, y: 476, scale: 0.5 };
+const FAREWELL_FIGURE = { x: 1236, y: 476, scale: 0.5 };
 // 有故事的客人的两块牌子，在柜台的亮线下面、教学那一行的上面
 const ANSWER_PLATE = { width: 330, height: 78, y: [523, 605] };
 const SIGN_KEYS = { wild: 'signWild', sealed: 'signSealed' };
@@ -185,6 +185,7 @@ export class PlayScene extends Phaser.Scene {
     // leavingWays[seat] 是最后一个离开这个位置的人的果子的种类，他的光还在墙上的时候使用它
     this.leavingWays = this.state.seats.map(() => null);
     this.nearView = null;
+    this.speakingFigure = null;
     // 已经离开座位、还在画面上的图形
     this.leavingFigures = [];
     this.answerPlates = [];
@@ -516,6 +517,8 @@ export class PlayScene extends Phaser.Scene {
     const nearView = figure === null ? null : figure.setNear(true);
     if (nearView === this.nearView) return;
     this.nearView = nearView;
+    // 走近看的人开口说话；还在升起的人站好之后再说，见 refreshPeople
+    this.speakingFigure = figure;
     if (this.speech.visible) this.placeSpeech();
   }
 
@@ -607,7 +610,7 @@ export class PlayScene extends Phaser.Scene {
     if (neighbour !== null) {
       const litCount = litBlocks(neighbour, this.rules);
       const outerShare = openShare(clock.elapsed(arrivalKey(seat)), OPENING_MILLISECONDS);
-      const innerGrowth = this.reducedMotion ? 0 : breathGrowth(clock.seconds, breathSeconds(litCount));
+      const innerGrowth = this.reducedMotion ? 0 : lightGrowth(clock.seconds, litCount);
       return [{ ...steady, x, way: neighbour.way ?? 'sealed', litShare: litCount / blocks, isFaced, outerShare, innerGrowth }];
     }
     const way = this.leavingWays[seat];
@@ -701,6 +704,10 @@ export class PlayScene extends Phaser.Scene {
       const isBack = this.wasDark[seat] && !isDark;
       this.wasDark[seat] = isDark;
       if (isBack) playShortAct(this, figure, 'hop');
+      if (figure === this.speakingFigure && !this.tweens.isTweening(figure)) {
+        playShortAct(this, figure, 'speak');
+        this.speakingFigure = null;
+      }
       if (clock.elapsed(figure) !== null || this.tweens.isTweening(figure)) return;
       const isSquinting = beam.visible && Math.abs(beam.x - figure.x) < SQUINT_DISTANCE;
       const restingAct = this.ending === 'rentPaid' ? 'raise' : 'none';
