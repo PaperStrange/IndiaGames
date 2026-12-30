@@ -1,0 +1,202 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { GAME_LOOK_ID, LOOKS } from '../src/looks/index.js';
+import { FACE_BLOCK, LIGHTS, PEOPLE,PERSON_INKS, peopleIn, personColors, personRects, VIEWS } from '../src/people.js';
+import { contrast, outlineOverlap } from './look-measures.mjs';
+
+// LOOK.md 的 C4 与 C7 里不需要浏览器的检查。坐标的原点是座位的 x 与柜台的上边缘，柜台在 y 476
+const COUNTER_Y = 476;
+const SEATS = [400, 720, 1040];
+const PICTURE = { width: 1280, height: 720 };
+const SIGN_ROWS = 13;
+const BODY_ROW_HEIGHT = 8;
+const LIMITS = { overlap: 0.65, litDifference: 10, darkDifference: 3, markContrast: 7, figureContrast: 3, faceShare: 0.0055 };
+
+const colors = personColors(LOOKS.find(({ id }) => id === GAME_LOOK_ID).inks);
+
+const toLinear = (value) => (value <= 0.04045 * 255 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4);
+const luminanceOf = (ink) => 0.2126 * toLinear(colors[ink] >> 16) + 0.7152 * toLinear((colors[ink] >> 8) & 255) + 0.0722 * toLinear(colors[ink] & 255);
+const lightnessOf = (ink) => {
+  const luminance = luminanceOf(ink);
+  return luminance > 216 / 24389 ? 116 * Math.cbrt(luminance) - 16 : (luminance * 24389) / 27;
+};
+const inkContrast = (first, second) => contrast(luminanceOf(first), luminanceOf(second));
+
+// 画面上最后留下的样子：边长 FACE_BLOCK 的格子，键是 "x,y"，值是 { x, y, ink, piece }
+function cellsOf(rects) {
+  const cells = new Map();
+  for (const { x, y, width, height, ink, piece } of rects) {
+    for (let top = y; top < y + height; top += FACE_BLOCK) {
+      for (let left = x; left < x + width; left += FACE_BLOCK) cells.set(`${left},${top}`, { x: left, y: top, ink, piece });
+    }
+  }
+  return cells;
+}
+
+const boxOf = (cells) => {
+  const [xs, ys] = [cells.map(({ x }) => x), cells.map(({ y }) => y)];
+  const [x, y] = [Math.min(...xs), Math.min(...ys)];
+  return { x, y, width: Math.max(...xs) + FACE_BLOCK - x, height: Math.max(...ys) + FACE_BLOCK - y };
+};
+const isOverlapping = (one, other) => one.x < other.x + other.width && other.x < one.x + one.width && one.y < other.y + other.height && other.y < one.y + one.height;
+const isInFace = ({ piece }) => piece !== 'edge' && piece !== 'body';
+
+const everyDrawing = Object.entries(VIEWS).flatMap(([view, { moods }]) =>
+  peopleIn(view).flatMap((person) => moods.flatMap((mood) => LIGHTS.map((light) => ({ view, person, mood, light, name: `${view} ${person} ${mood} ${light}` })))),
+);
+const cellsFor = ({ person, mood, light, view }) => cellsOf(personRects(person, mood, light, view));
+const worst = (values, compare) => values.toSorted((first, second) => compare * (first.value - second.value))[0];
+
+test('eight people are drawn, and every ink has a color', () => {
+  assert.deepEqual(PEOPLE, ['baker', 'reader', 'reseller', 'poster', 'stranger-0', 'stranger-1', 'stranger-2', 'stranger-3']);
+  assert.deepEqual(Object.keys(colors), Object.keys(PERSON_INKS));
+  const used = new Set(everyDrawing.flatMap(({ person, mood, light, view }) => personRects(person, mood, light, view).map(({ ink }) => ink)));
+  assert.deepEqual([...used].toSorted(), Object.keys(PERSON_INKS).toSorted());
+});
+
+test('a missing person, mood or light stops at once', () => {
+  assert.throws(() => personRects('nobody'), /no far view of "nobody"/);
+  assert.throws(() => personRects('baker', 'angry'), /no mood "angry"/);
+  assert.throws(() => personRects('baker', 'waiting', 'cream'), /unknown light "cream"/);
+});
+
+test('every pair of people differs in the outline of head and sign', (context) => {
+  const [left, columnCount] = [-160, 80];
+  const maskOf = (person) => {
+    const mask = new Uint8Array(columnCount * SIGN_ROWS * 2);
+    for (const { x, y, piece } of cellsOf(personRects(person)).values()) {
+      const row = (y - VIEWS.far.top) / FACE_BLOCK;
+      if (piece !== 'edge' && row < SIGN_ROWS * 2) mask[row * columnCount + (x - left) / FACE_BLOCK] = 1;
+    }
+    return { width: columnCount, height: SIGN_ROWS * 2, mask };
+  };
+  const pairs = PEOPLE.flatMap((one, at) => PEOPLE.slice(at + 1).map((other) => ({ name: `${one} / ${other}`, value: outlineOverlap(maskOf(one), maskOf(other)) })));
+  assert.equal(pairs.length, 28);
+  for (const { name, value } of pairs.toSorted((one, other) => other.value - one.value).slice(0, 6)) context.diagnostic(`${name}: ${value.toFixed(3)}`);
+  assert.deepEqual(pairs.filter(({ value }) => value > LIMITS.overlap), []);
+});
+
+test('five or six colors cover 90% of a face', () => {
+  for (const drawing of everyDrawing) {
+    const cells = [...cellsFor(drawing).values()].filter(isInFace);
+    const counts = Object.values(Object.groupBy(cells, ({ ink }) => ink)).map(({ length }) => length);
+    let [covered, colorCount] = [0, 0];
+    for (const count of counts.toSorted((one, other) => other - one)) {
+      if (covered >= 0.9 * cells.length) break;
+      covered += count;
+      colorCount += 1;
+    }
+    assert.ok(colorCount === 5 || colorCount === 6, `${drawing.name}: ${colorCount} colors cover 90% (${counts.join(', ')} of ${cells.length})`);
+  }
+});
+
+// 光落在皮肤上。navy 与 cream 在每一种光里都相同，所以有光时比较左右两半的皮肤；没有光时，皮肤与整张脸都要相近
+test('the side of a face that looks at the light is lighter, and in the dark both sides are alike', (context) => {
+  const differences = everyDrawing.flatMap((drawing) => {
+    const cells = [...cellsFor(drawing).values()].filter(isInFace);
+    const { x, width } = boxOf(cells);
+    const differenceIn = (area) => {
+      const { true: right, false: left } = Object.groupBy(area, (cell) => cell.x >= x + width / 2);
+      const mean = (half) => half.reduce((sum, { ink }) => sum + lightnessOf(ink), 0) / half.length;
+      return mean(right) - mean(left);
+    };
+    const isLit = drawing.light !== 'none';
+    const skin = { name: `${drawing.name} skin`, isLit, value: differenceIn(cells.filter(({ ink }) => ink !== 'navy' && ink !== 'cream')) };
+    return isLit ? [skin] : [skin, { name: `${drawing.name} whole face`, isLit, value: differenceIn(cells) }];
+  });
+  const lit = worst(differences.filter(({ isLit }) => isLit), 1);
+  const dark = worst(differences.filter(({ isLit }) => !isLit).map((entry) => ({ ...entry, value: Math.abs(entry.value) })), -1);
+  context.diagnostic(`lit ${lit.name}: ${lit.value.toFixed(1)}; dark ${dark.name}: ${dark.value.toFixed(1)}`);
+  assert.ok(lit.value >= LIMITS.litDifference, `${lit.name}: ${lit.value}`);
+  assert.ok(dark.value <= LIMITS.darkDifference, `${dark.name}: ${dark.value}`);
+});
+
+test('eyes and mark stand on navy with 7 to 1', (context) => {
+  const contrasts = everyDrawing.flatMap((drawing) => {
+    const cells = cellsFor(drawing);
+    return [...cells.values()]
+      .filter(({ piece }) => piece === 'eyes' || piece === 'mark')
+      .flatMap(({ x, y, ink, piece }) =>
+        [[-FACE_BLOCK, 0], [FACE_BLOCK, 0], [0, -FACE_BLOCK], [0, FACE_BLOCK]]
+          .map(([stepX, stepY]) => cells.get(`${x + stepX},${y + stepY}`))
+          .filter((neighbour) => neighbour.piece !== piece)
+          .map((neighbour) => ({ name: `${drawing.name} ${piece}`, value: inkContrast(ink, neighbour.ink) })),
+      );
+  });
+  const lowest = worst(contrasts, 1);
+  context.diagnostic(`${lowest.name}: ${lowest.value.toFixed(2)}`);
+  assert.ok(lowest.value >= LIMITS.markContrast, `${lowest.name}: ${lowest.value}`);
+});
+
+test('the light side, the middle and the shade of a person have 3 to 1 on the navy edge', () => {
+  const inks = Object.keys(PERSON_INKS).filter((ink) => !['navy', 'personDeep'].includes(ink));
+  for (const ink of inks) assert.ok(inkContrast(ink, 'navy') >= LIMITS.figureContrast, `${ink}: ${inkContrast(ink, 'navy')}`);
+});
+
+test('a face fills 0.55% of the picture and shares no pixel with the knife', () => {
+  const knife = { x: -44, y: 380 - COUNTER_Y, width: 88, height: 112 };
+  for (const drawing of everyDrawing.filter(({ view }) => view === 'far')) {
+    const cells = [...cellsFor(drawing).values()].filter(isInFace);
+    const share = (cells.length * FACE_BLOCK ** 2) / (PICTURE.width * PICTURE.height);
+    assert.ok(share >= LIMITS.faceShare, `${drawing.name}: ${share}`);
+    const box = boxOf(cells);
+    assert.deepEqual([box.width, box.height, box.y + COUNTER_Y], [80, 64, 308], drawing.name);
+    assert.ok(!isOverlapping(box, knife), drawing.name);
+  }
+});
+
+test('the mouth has another shape in every mood, and nothing covers it or the mark', () => {
+  for (const [view, { moods }] of Object.entries(VIEWS)) {
+    for (const person of peopleIn(view)) {
+      const shapes = moods.map((mood) => {
+        const rects = personRects(person, mood, 'none', view);
+        const sizeOf = (piece) => rects.filter((rect) => rect.piece === piece).reduce((sum, { width, height }) => sum + (width * height) / FACE_BLOCK ** 2, 0);
+        const cells = [...cellsOf(rects).values()];
+        const seen = (piece) => cells.filter((cell) => cell.piece === piece);
+        for (const piece of ['mouth', 'mark', 'eyes']) assert.equal(seen(piece).length, sizeOf(piece), `${view} ${person} ${mood}: ${piece}`);
+        const place = (piece) => seen(piece).map(({ x, y, ink }) => `${x},${y},${ink}`).toSorted().join(' ');
+        return { mouth: place('mouth'), eyes: place('eyes'), mark: place('mark'), darkMouth: seen('mouth').filter(({ ink }) => ink !== 'personDeep').map(({ x, y }) => `${x},${y}`) };
+      });
+      assert.equal(new Set(shapes.map(({ mouth }) => mouth)).size, moods.length, `${view} ${person}: mouth`);
+      assert.equal(new Set(shapes.map(({ eyes }) => eyes)).size, moods.length, `${view} ${person}: eyes`);
+      assert.equal(new Set(shapes.map(({ mark }) => mark)).size, 1, `${view} ${person}: mark`);
+      // 每两种嘴的外形至少相差 96 像素的面积
+      shapes.forEach(({ darkMouth }, at) => {
+        for (const other of shapes.slice(at + 1)) {
+          const difference = new Set(darkMouth).symmetricDifference(new Set(other.darkMouth)).size * FACE_BLOCK ** 2;
+          assert.ok(difference >= 96, `${view} ${person}: two mouths differ by ${difference} pixels`);
+        }
+      });
+    }
+  }
+});
+
+test('nobody reaches the part, the wanted fruit, the roof box, its lid or the next seat', () => {
+  // 机器部分包括它四周的一圈亮边；roof box 与盖子的右边缘是第一个座位左边的 252 与 257
+  const obstacles = {
+    part: { x: 23, y: 325 - COUNTER_Y, width: 138, height: 157 },
+    want: { x: 100, y: 272 - COUNTER_Y, width: 64, height: 64 },
+    roofBox: { x: -SEATS[0], y: 342 - COUNTER_Y, width: 257, height: COUNTER_Y - 342 },
+    ownLeft: { x: -1000, y: -1000, width: 1000 - 140, height: 2000 },
+    nextSeat: { x: SEATS[1] - SEATS[0] - 140, y: -1000, width: 1000, height: 2000 },
+  };
+  for (const drawing of everyDrawing) {
+    const rects = personRects(drawing.person, drawing.mood, drawing.light, drawing.view);
+    for (const [name, obstacle] of Object.entries(obstacles)) assert.ok(!rects.some((rect) => isOverlapping(rect, obstacle)), `${drawing.name} reaches ${name}`);
+    const shape = boxOf([...cellsOf(rects).values()].filter(({ piece }) => piece !== 'edge'));
+    const { left, top, columnCount } = VIEWS[drawing.view];
+    assert.ok(shape.x >= left && shape.y >= top && shape.y + shape.height === 0, `${drawing.name} stands in its box`);
+    const low = [...cellsOf(rects).values()].filter(({ y, piece }) => piece !== 'edge' && (drawing.view === 'near' || y >= top + 5 * BODY_ROW_HEIGHT));
+    const { x, width } = boxOf(low);
+    assert.ok(x + width <= left + columnCount * BODY_ROW_HEIGHT, `${drawing.name}: width of the body`);
+  }
+});
+
+test('every table of blocks has rows of one length', () => {
+  for (const drawing of everyDrawing) {
+    const cells = [...cellsFor(drawing).values()].filter((cell) => isInFace(cell));
+    const { width, height } = boxOf(cells);
+    const corners = (width * height) / FACE_BLOCK ** 2 - cells.length;
+    assert.ok(corners <= 3, `${drawing.name}: ${corners} blocks of the face are missing`);
+  }
+});
