@@ -113,7 +113,7 @@ export const resources = {
       // 账本
       rentPaid: 'Rent paid. Open tomorrow.',
       weekDone: 'The whole week is paid!',
-      shopClosed: 'Closed on night {{number}}',
+      shopClosed: 'Night {{number}}: rent not paid. Closed.',
       ledgerNight: 'Night',
       ledgerSpent: 'Tools',
       ledgerIncome: 'Profit',
@@ -123,6 +123,7 @@ export const resources = {
       bestWeek: 'Best week: {{coins}}',
       endingsFound: 'Endings found: {{done}} / {{all}}',
       again: 'Press Space or tap to go on',
+      againWeek: 'Press Space or tap for a new week, from night 1',
 
       paused: 'Paused',
       resume: 'Press P or tap to continue',
@@ -233,7 +234,7 @@ export const resources = {
 
       rentPaid: '家賃を払った。明日も開店。',
       weekDone: '一週間の家賃を払いきった！',
-      shopClosed: '{{number}} 日目の夜に閉店',
+      shopClosed: '{{number}} 日目の夜：家賃が足りず閉店',
       ledgerNight: '夜',
       ledgerSpent: '道具',
       ledgerIncome: '利益',
@@ -243,6 +244,7 @@ export const resources = {
       bestWeek: '最高の一週間: {{coins}}',
       endingsFound: '見つけた結末: {{done}} / {{all}}',
       again: 'スペースキーかタップで次へ',
+      againWeek: 'スペースキーかタップで新しい週へ（1日目の夜から）',
 
       paused: 'ポーズ中',
       resume: 'P キーかタップで再開',
@@ -353,7 +355,7 @@ export const resources = {
 
       rentPaid: '房租付清，明天继续开店。',
       weekDone: '整个星期的房租都付清了！',
-      shopClosed: '第 {{number}} 夜关门了',
+      shopClosed: '第 {{number}} 夜：付不起房租，关门了',
       ledgerNight: '夜',
       ledgerSpent: '工具',
       ledgerIncome: '净收入',
@@ -363,6 +365,7 @@ export const resources = {
       bestWeek: '最好的一个星期：{{coins}}',
       endingsFound: '找到的结局：{{done}} / {{all}}',
       again: '按空格键或点击屏幕继续',
+      againWeek: '按空格键或点击屏幕，从第 1 夜开始新的一周',
 
       paused: '已暂停',
       resume: '按 P 键或点击屏幕继续',

@@ -1,4 +1,32 @@
-# Cold play of "Open After Ten": automated demo QA by an agent
+# Cold plays of "Open After Ten": automated demo QA by agents
+
+## Version 0.2.0, 30 December 2026
+
+- Build: the session build of `e7b9960`, opened by `file://`, played from 03:35 to 03:57 UTC. The repairs below came after it, and no agent has played them cold.
+- Locale, viewport: English at 1280x720 with key events; Japanese and Simplified Chinese at 844x390 with emulated touch, title and first night.
+- Knowledge before the play: the name of the game. No source and no record was read, and no picture was opened.
+- How it was played: single key presses in the first night, later a script that reads only what is drawn. Its hand is not a person's hand.
+- Stopping point: closed on night 6 of 7. The last night was not reached. Endings found: 2 of 4.
+- What wins, before the first round: unknown on the title. The first night showed "Pay the rent 7 nights in a row".
+- Nothing stopped the start, the action, the end of a night or the restart.
+- The search: the warning one dot before the last came at least 1.5 seconds before "CHECK!", and the script turned away in time. It was never caught, so it did not see a catch.
+- One round of the action key alone, 106 presses: 5 sales, no profit, the shop closed on night 1.
+- The numbers of the ledger agreed with the coins on every row that was read. No text left the screen on the pages that were read in the other two languages.
+
+| Id | What happened | Group | State (written by the lead) |
+|---|---|---|---|
+| F-13 | The page of a closed shop does not say that the rent was unpaid, or that the next press starts at night 1. | lost the thread | Repaired: "Night 1: rent not paid. Closed." and "Press Space or tap for a new week, from night 1". |
+| F-14 | "Caught: 15" at the meter reads as a count. | lost the thread | Repaired: "Fine 15". |
+| F-15 | "Gone −2" and "Stock −3" name a cost when it is paid, and no line names it earlier. | lost the thread | Open. |
+| F-16 | The morning opens the shop by itself after 25 seconds. | only a human can judge | Open: can a first reader finish in that time? |
+| F-17 | In the morning the word at the top right keeps the former sign. | defect | Repaired: it follows the choice. |
+| F-18 | A reload turns the sound on again and returns to the title. | defect | Open: the game keeps nothing after a reload. |
+| F-19 | On the night with weak power the script sold nothing in 20 presses at the edge of the glow. | only a human can judge | Open. The model's newcomer earns 114 there under WILD. |
+| F-20 | Is the time from "CHECK!" to the light, 1 to 6 seconds, enough to read and to press? | only a human can judge | Open. |
+
+An `art-director` agent looked at screenshots of the same build, allowed by the owner on 29 December 2026. Its eight findings and their state: the board stays empty until the light has passed the knife, and a line names the fruit taken from the shelf; the ring searches under the warning; the reader wears a dial on his hat; the box has a lid that closes during a search; the dots have the colour of wild fruit; the bell and the stall stand in the street; the light rests at the knife and ends at the counter; the second blade is two knives. Open: the price of a tool that costs too much is as bright as the others.
+
+## Version 0.1.0, 29 December 2026 (dated history)
 
 - What wins, before the first round: unknown. After the first round: end each night with at least the rent in coins (40 on night 1). That the goal is seven nights became known only on the second night ("Night 2 of 7").
 - Build: session build of commit e9b454a, `/home/user/IndiaGames/.scratch/cold-play/game.html`, opened by `file://`. The title screen shows v0.1.0.

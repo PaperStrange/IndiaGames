@@ -317,6 +317,8 @@ export class PlayScene extends Phaser.Scene {
   update(time, delta) {
     this.readPads();
     if (this.morning !== null) {
+      // 门上的招牌在选的时候就跟着改变
+      this.doorSign.setText(t(SIGN_KEYS[this.morning.state.sign]));
       this.morning.advance(delta / 1000);
       return;
     }

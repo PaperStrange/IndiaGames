@@ -383,6 +383,9 @@ async function playTwoNights(inputName, lang, stepsPerDrawing) {
   for (const way of ['sealed', 'wild', 'sealed']) {
     await hand.chooseSign(way, lang);
     assert.equal((await readRound(page)).morning.sign, way, `${label}: the sign turns to ${way}`);
+    await step();
+    const doorWords = await page.evaluate(() => window.game.scene.getScene('play').doorSign.text);
+    assert.equal(doorWords, texts[way === 'wild' ? 'signWild' : 'signSealed'], `${label}: the word at the top right follows the chosen sign`);
   }
   await hand.chooseTool('basket');
   await step(2);
@@ -499,6 +502,9 @@ async function checkKeys() {
   assert.equal(reason, 'shopClosed', 'a night without input closes the shop');
   await checkVolume('over');
   await step(RESULT_HOLD_STEPS);
+  const closedWords = (await readScreen(page, 'over')).texts.map(({ name }) => name);
+  const { shopClosed, againWeek } = wordsOf('en');
+  for (const words of [fillText(shopClosed, { number: 1 }), againWeek]) assert.ok(closedWords.includes(words), `the page of a closed shop says "${words}", among ${closedWords.join(' | ')}`);
   await page.keyboard.press('Enter');
   await waitForScene('play');
   const { week, lines } = await page.evaluate(() => window.game.registry.get('ledger'));

@@ -18,6 +18,7 @@ Kept by `producer`. The lead writes the "Result" line when a wave ends, the time
 | 0:00 | Start; the lead builds by hand | no | 1, 2, 4, 5, 6 not tested (3 does not apply) | 2% | 74% | 45% |
 | 0:19 | The lead builds by hand | no | as at 0:00 | 4% | 74% | 46% |
 | 0:25 | The search, the roof box, the meter reader Osric, Wenna's story and four teaching lines are in commit `e7b9960` | in part: the unit, layout, look, browser, week, frames, session and sound suites pass; the full `npm run check` is open | as at 0:00 | reading of 0:19 | reading of 0:19 | reading of 0:19 |
+| 0:52 | Wave 2 has reported, and the lead repairs by hand | in part: the suites pass one by one, the full `npm run check` is open | as at 0:00 | no new event | no new event | no new event |
 
 Resets (the hour of each, from the reading or from the owner):
 
@@ -47,7 +48,7 @@ Exit test of the wave: both reports are in, each finding that would stop a newco
 
 Items that wait: findings that would not stop a newcomer, the owner's eye on the look and ear on the sounds, a fluent reader for ja and zh-Hans, and a play by people.
 
-Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner):
+Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): both reports are in, eight findings of the view and eight of the cold play. The findings that a newcomer would trip over are repaired in `5782c84` and in the commit of this line; the states stand in `REPORT-COLD-PLAY.md`. The full check runs twice on the commit of this line, and the branch with the file names it. The usage events gave no figure after hour 0:19, and no agent was launched after this wave. No minute was lost to usage, a push or the owner.
 
 ### Cut proposals
 

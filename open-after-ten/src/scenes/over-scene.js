@@ -45,7 +45,7 @@ export class OverScene extends Phaser.Scene {
     this.addFooter(ledger, isLastPage, addLine);
 
     // 停留时间里，继续的提示还没有出现，它的位置上是一排圆点
-    this.againText = addText(this, width / 2, height - 48, t('again'), 32).setOrigin(0.5).setVisible(false);
+    this.againText = addText(this, width / 2, height - 48, t(isLastPage ? 'againWeek' : 'again'), 32).setOrigin(0.5).setVisible(false);
     this.waitDots = Array.from({ length: WAIT_DOT_COUNT }, (unused, index) =>
       this.add.image(width / 2 + (index - (WAIT_DOT_COUNT - 1) / 2) * WAIT_DOT_SPACING, this.againText.y, 'wait-dot'),
     );
