@@ -4,7 +4,7 @@
 // 全部问题一起打印出来，有问题的时候以错误结束。
 //
 // 背景（街道、墙、柜台与照在上面的光）全部在一个 Layer 里；人、物件与文字在它的外面，见 readGround。
-// C7 的近处的人是 play scene 的 nearView：正在问的人在刀前面的时候是一个对象，其余的时候是 null。
+// C7 的近处的人的头是 play scene 的 nearView：正在问的人在刀前面的时候是一个对象，其余的时候是 null。
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { LOCALES, resources } from '../src/locales.js';
@@ -989,7 +989,10 @@ const CHANGES = {
               continue;
             }
             await assertQuestion(page, questionOf(asker, asker.visit.lineKey), 'en', name);
-            const near = await page.evaluate(() => window.readAlone([window.thingsOf().play.nearView]));
+            const near = await page.evaluate(() => {
+              const { play, partsOf } = window.thingsOf();
+              return window.readAlone(partsOf(play.nearView.parentContainer).body);
+            });
             const shape = maskOfColors(near, [BACKDROP]).map((value) => 1 - value);
             if (place === 1) pictures.push(near);
             sizes.push({ name, ...measureNearView(shape, near) });

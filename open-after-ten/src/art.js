@@ -157,7 +157,7 @@ const LIGHT_OF_WAY = { wild: 'coral', sealed: 'mint' };
 // 照在身上的光。isDark 时街上没有光
 export const personLight = (way, litCount, isDark) => (litCount === 0 || isDark ? 'none' : LIGHT_OF_WAY[way]);
 
-// 影子在图形右边这么远，图形的 texture 总给它留出位置，所以每个 look 的 texture 一样大
+// castShadow 的影子在图形右边最多这么远，人的 texture 总给它留出位置，所以每个 look 的 texture 一样大
 const SHADOW_X = 8;
 // 包围全部 rects 与影子的矩形。原点与 rects 的相同：座位的 x 与柜台的上边缘
 function boxOfRects(rects) {
@@ -215,14 +215,13 @@ const ARM = { x: 10, width: 150, height: 24, segments: [[0, 1], [72, 2], [96, 3]
 const ARM_SIZE = { width: ARM.width + 2 * EDGE_WIDTH, height: ARM.height + EDGE_WIDTH };
 const LIGHT_NAMES = { coral: 'personCoral', mint: 'personMint' };
 
-// 在 context 里画出 rects，(x, y) 是座位的 x 与柜台的上边缘的位置。有影子的 look 里，影子在整个图形的后面
+// 在 context 里画出 rects，(x, y) 是座位的 x 与柜台的上边缘的位置
 function paintRects(context, rects, x, y) {
-  const paint = (rect, ink, shift) => {
-    context.fillStyle = look.inks[ink] ?? look.steps[ink];
-    context.fillRect(x + rect.x + shift, y + rect.y, rect.width, rect.height);
-  };
-  if (look.personStyle.shadow > 0) for (const rect of rects) if (rect.piece === 'edge') paint(rect, 'navy', SHADOW_X);
-  for (const rect of rects) paint(rect, rect.ink, 0);
+  const colors = { ...look.inks, ...look.steps };
+  for (const rect of rects) {
+    context.fillStyle = colors[rect.ink];
+    context.fillRect(x + rect.x, y + rect.y, rect.width, rect.height);
+  }
 }
 
 function paintTexture(scene, key, { width, height }, paint) {
@@ -684,8 +683,8 @@ function createKnifeTextures(scene) {
   }
 }
 
-// 手臂、机器部分与果子的影子（人的影子由 paintRects 画出）：图形的后面是它自己的外形，向右移动 distance 像素，颜色是 role edge。texture 的边缘以外的影子会被切掉
-const SHADOWED_TEXTURES = /^(arm|part|fruit)-/;
+// 人、机器部分与果子的影子：图形的后面是它自己的外形，向右移动 distance 像素，颜色是 role edge。texture 的边缘以外的影子会被切掉
+const SHADOWED_TEXTURES = /^(person|near|arm|part|fruit)-/;
 function castShadow(texture, distance) {
   const { canvas, width, height } = texture;
   const outline = document.createElement('canvas');
