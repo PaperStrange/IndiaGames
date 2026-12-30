@@ -227,43 +227,43 @@ Command: `node lift-your-end/model/first-pulls.mjs 600`, seed 20261230, 600 sitt
 | Surprise | Pair | Way | First round won | Opening pulls while a vehicle could break the glass | Smashes in the first 15 s | Won of the opening five | Round 1 to round 5 | Closed lane: half open by, nine tenths by (s) |
 |---|---|---|---|---|---|---|---|---|
 | 0.8 s, times 0.7 a pull | strangers | before | 18% | 23% | 2.41 | 2.58 | 18%, 62%, 64%, 62%, 53% | none |
-| 0.8 s, times 0.7 a pull | strangers | closedLane | 22% | 0% | 2.39 | 2.61 | 22%, 62%, 61%, 63%, 54% | 6.5, 10.6 |
+| 0.8 s, times 0.7 a pull | strangers | closedLane | 25% | 0% | 2.27 | 2.63 | 25%, 62%, 61%, 63%, 53% | 6.3, 10.4 |
 | 0.8 s, times 0.7 a pull | strangers | pullArrow | 25% | 23% | 2.28 | 2.64 | 25%, 62%, 61%, 63%, 54% | none |
-| 0.8 s, times 0.7 a pull | strangers | both | 38% | 0% | 1.95 | 2.75 | 38%, 62%, 58%, 64%, 54% | 9.0, 11.2 |
+| 0.8 s, times 0.7 a pull | strangers | both | 35% | 0% | 1.96 | 2.71 | 35%, 62%, 58%, 63%, 54% | 6.3, 10.4 |
 | 0.8 s, times 0.7 a pull | clumsyStrangers | before | 8% | 29% | 2.50 | 1.87 | 8%, 35%, 58%, 41%, 44% | none |
-| 0.8 s, times 0.7 a pull | clumsyStrangers | closedLane | 12% | 0% | 2.46 | 1.90 | 12%, 36%, 56%, 42%, 45% | 6.5, 10.6 |
+| 0.8 s, times 0.7 a pull | clumsyStrangers | closedLane | 10% | 0% | 2.42 | 1.89 | 10%, 36%, 56%, 42%, 44% | 6.3, 10.4 |
 | 0.8 s, times 0.7 a pull | clumsyStrangers | pullArrow | 14% | 22% | 2.36 | 1.92 | 14%, 36%, 55%, 43%, 45% | none |
-| 0.8 s, times 0.7 a pull | clumsyStrangers | both | 16% | 0% | 2.19 | 1.93 | 16%, 36%, 55%, 42%, 45% | 8.9, 11.2 |
+| 0.8 s, times 0.7 a pull | clumsyStrangers | both | 18% | 0% | 2.12 | 1.96 | 18%, 36%, 54%, 43%, 46% | 6.3, 10.4 |
 | 0.4 s, times 0.7 a pull | strangers | before | 33% | 20% | 2.17 | 2.73 | 33%, 62%, 62%, 63%, 54% | none |
-| 0.4 s, times 0.7 a pull | strangers | closedLane | 44% | 0% | 1.65 | 2.82 | 44%, 62%, 60%, 63%, 54% | 9.0, 11.2 |
+| 0.4 s, times 0.7 a pull | strangers | closedLane | 47% | 0% | 1.59 | 2.84 | 47%, 62%, 58%, 64%, 54% | 8.8, 11.0 |
 | 0.4 s, times 0.7 a pull | strangers | pullArrow | 44% | 20% | 1.83 | 2.81 | 44%, 62%, 57%, 64%, 54% | none |
-| 0.4 s, times 0.7 a pull | strangers | both | 56% | 0% | 1.28 | 2.92 | 56%, 62%, 57%, 64%, 54% | 9.0, 11.3 |
+| 0.4 s, times 0.7 a pull | strangers | both | 57% | 0% | 1.13 | 2.94 | 57%, 62%, 57%, 64%, 54% | 8.8, 11.0 |
 | 0.4 s, times 0.7 a pull | clumsyStrangers | before | 15% | 22% | 2.30 | 1.92 | 15%, 36%, 56%, 42%, 44% | none |
-| 0.4 s, times 0.7 a pull | clumsyStrangers | closedLane | 22% | 0% | 1.87 | 1.99 | 22%, 36%, 55%, 42%, 45% | 9.0, 11.2 |
+| 0.4 s, times 0.7 a pull | clumsyStrangers | closedLane | 24% | 0% | 1.97 | 2.01 | 24%, 36%, 54%, 43%, 45% | 6.3, 10.4 |
 | 0.4 s, times 0.7 a pull | clumsyStrangers | pullArrow | 20% | 19% | 2.09 | 1.98 | 20%, 36%, 54%, 43%, 45% | none |
-| 0.4 s, times 0.7 a pull | clumsyStrangers | both | 33% | 0% | 1.47 | 2.08 | 33%, 36%, 50%, 44%, 46% | 9.0, 11.2 |
+| 0.4 s, times 0.7 a pull | clumsyStrangers | both | 29% | 0% | 1.45 | 2.05 | 29%, 36%, 52%, 43%, 46% | 8.8, 11.0 |
 | 1.6 s, times 0.7 a pull | strangers | before | 4% | 29% | 2.46 | 2.45 | 4%, 62%, 64%, 62%, 54% | none |
-| 1.6 s, times 0.7 a pull | strangers | closedLane | 11% | 0% | 2.46 | 2.51 | 11%, 61%, 63%, 62%, 54% | 6.5, 10.6 |
+| 1.6 s, times 0.7 a pull | strangers | closedLane | 11% | 0% | 2.50 | 2.50 | 11%, 61%, 63%, 62%, 53% | 6.3, 10.4 |
 | 1.6 s, times 0.7 a pull | strangers | pullArrow | 12% | 29% | 2.45 | 2.53 | 12%, 62%, 64%, 62%, 54% | none |
-| 1.6 s, times 0.7 a pull | strangers | both | 17% | 0% | 2.43 | 2.58 | 17%, 62%, 63%, 63%, 53% | 6.5, 10.6 |
+| 1.6 s, times 0.7 a pull | strangers | both | 16% | 0% | 2.40 | 2.56 | 16%, 62%, 63%, 62%, 54% | 6.3, 10.4 |
 | 1.6 s, times 0.7 a pull | clumsyStrangers | before | 2% | 28% | 2.44 | 1.82 | 2%, 35%, 59%, 42%, 44% | none |
-| 1.6 s, times 0.7 a pull | clumsyStrangers | closedLane | 4% | 0% | 2.58 | 1.84 | 4%, 36%, 58%, 41%, 44% | 6.5, 10.6 |
+| 1.6 s, times 0.7 a pull | clumsyStrangers | closedLane | 4% | 0% | 2.51 | 1.84 | 4%, 36%, 59%, 42%, 44% | 6.3, 10.4 |
 | 1.6 s, times 0.7 a pull | clumsyStrangers | pullArrow | 4% | 28% | 2.48 | 1.84 | 4%, 35%, 59%, 41%, 44% | none |
-| 1.6 s, times 0.7 a pull | clumsyStrangers | both | 7% | 0% | 2.46 | 1.86 | 7%, 35%, 58%, 42%, 44% | 6.5, 10.6 |
+| 1.6 s, times 0.7 a pull | clumsyStrangers | both | 8% | 0% | 2.48 | 1.87 | 8%, 36%, 58%, 42%, 44% | 6.3, 10.4 |
 | 0.8 s, times 0.85 a pull | strangers | before | 0% | 23% | 2.48 | 2.33 | 0%, 50%, 70%, 62%, 52% | none |
-| 0.8 s, times 0.85 a pull | strangers | closedLane | 0% | 0% | 2.58 | 2.36 | 0%, 55%, 67%, 62%, 53% | 6.5, 10.6 |
+| 0.8 s, times 0.85 a pull | strangers | closedLane | 0% | 0% | 2.52 | 2.38 | 0%, 56%, 68%, 61%, 53% | 6.3, 10.4 |
 | 0.8 s, times 0.85 a pull | strangers | pullArrow | 1% | 23% | 2.44 | 2.41 | 1%, 59%, 66%, 62%, 53% | none |
-| 0.8 s, times 0.85 a pull | strangers | both | 4% | 0% | 2.44 | 2.44 | 4%, 61%, 64%, 62%, 53% | 9.0, 11.2 |
+| 0.8 s, times 0.85 a pull | strangers | both | 4% | 0% | 2.43 | 2.45 | 4%, 63%, 64%, 62%, 53% | 6.3, 10.4 |
 | 0.8 s, times 0.85 a pull | clumsyStrangers | before | 0% | 29% | 2.56 | 1.74 | 0%, 30%, 61%, 42%, 42% | none |
-| 0.8 s, times 0.85 a pull | clumsyStrangers | closedLane | 0% | 0% | 2.54 | 1.77 | 0%, 33%, 60%, 41%, 43% | 6.5, 10.6 |
+| 0.8 s, times 0.85 a pull | clumsyStrangers | closedLane | 0% | 0% | 2.56 | 1.76 | 0%, 31%, 61%, 42%, 43% | 6.3, 10.4 |
 | 0.8 s, times 0.85 a pull | clumsyStrangers | pullArrow | 0% | 22% | 2.52 | 1.81 | 0%, 36%, 60%, 42%, 43% | none |
-| 0.8 s, times 0.85 a pull | clumsyStrangers | both | 1% | 0% | 2.54 | 1.81 | 1%, 35%, 60%, 41%, 44% | 8.9, 11.2 |
+| 0.8 s, times 0.85 a pull | clumsyStrangers | both | 2% | 0% | 2.48 | 1.81 | 2%, 37%, 58%, 41%, 44% | 6.3, 10.4 |
 | none | strangers | before | 71% | 21% | 0.57 | 3.09 | 71%, 64%, 57%, 66%, 50% | none |
-| none | strangers | closedLane | 72% | 0% | 0.56 | 3.10 | 72%, 64%, 58%, 66%, 50% | 9.0, 11.2 |
+| none | strangers | closedLane | 72% | 0% | 0.56 | 3.10 | 72%, 64%, 57%, 67%, 50% | 8.9, 11.1 |
 | none | clumsyStrangers | before | 46% | 19% | 0.87 | 2.17 | 46%, 33%, 50%, 46%, 43% | none |
-| none | clumsyStrangers | closedLane | 46% | 0% | 0.81 | 2.17 | 46%, 33%, 51%, 44%, 43% | 9.0, 11.2 |
+| none | clumsyStrangers | closedLane | 50% | 0% | 0.83 | 2.21 | 50%, 33%, 49%, 44%, 44% | 8.9, 11.1 |
 
-The last block shows that the closed lane alone is no gift: a pair that is never surprised wins as often with it as without it.
+The last block shows that the closed lane alone is no gift: strangers who are never surprised win as often with it as without it, and the 4 points of the clumsy strangers lie within the chance of 600 rounds.
 
 ## 9. Truck Street, 0.1.0 beside 0.2.0
 

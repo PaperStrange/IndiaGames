@@ -169,14 +169,14 @@ The version number in `package.json` becomes `0.2.0`. Places are the centre of a
 
 | Measure, strangers / clumsy strangers | 0.1.0 | Closed lane | Arrow | Both |
 |---|---|---|---|---|
-| First round won | 18% / 8% | 22% / 12% | 25% / 14% | 38% / 16% |
-| First round won, half the assumed time | 33% / 15% | 44% / 22% | 44% / 20% | 56% / 33% |
-| First round won, double the assumed time | 4% / 2% | 11% / 4% | 12% / 4% | 17% / 7% |
+| First round won | 18% / 8% | 25% / 10% | 25% / 14% | 35% / 18% |
+| First round won, half the assumed time | 33% / 15% | 47% / 24% | 44% / 20% | 57% / 29% |
+| First round won, double the assumed time | 4% / 2% | 11% / 4% | 12% / 4% | 16% / 8% |
 | Opening pulls while a vehicle could break the glass | 23% / 29% | 0% / 0% | 23% / 22% | 0% / 0% |
-| Smashes in the first 15 seconds | 2.41 / 2.50 | 2.39 / 2.46 | 2.28 / 2.36 | 1.95 / 2.19 |
-| Won of the opening five rounds | 2.58 / 1.87 | 2.61 / 1.90 | 2.64 / 1.92 | 2.75 / 1.93 |
+| Smashes in the first 15 seconds | 2.41 / 2.50 | 2.27 / 2.42 | 2.28 / 2.36 | 1.96 / 2.12 |
+| Won of the opening five rounds | 2.58 / 1.87 | 2.63 / 1.89 | 2.64 / 1.92 | 2.71 / 1.96 |
 
-With both, strangers still lose the first round more often than they win it, except with half the assumed time, so the failures at the start stay. A pair that is never surprised wins as often with the closed lane as without it (72% and 71%). The gain of the arrow repeats an assumption, a surprise that is 0.6 as long, and people have to show whether the picture does that. The closed lane alone moves the first round by 4 points, which lies within the chance of 600 rounds; its certain effect is that the first pull costs nothing.
+With both, strangers still lose the first round more often than they win it, except with half the assumed time, so the failures at the start stay. A pair that is never surprised wins as often with the closed lane as without it (72% and 71%). The gain of the arrow repeats an assumption, a surprise that is 0.6 as long, and people have to show whether the picture does that. The closed lane alone moves the first round by 7 points for strangers and 2 for clumsy strangers; its certain effect is that the first pull costs nothing.
 
 **When.** The first round of a sitting (`sitting.roundNumber === 0`) with a person as player 2. A round with the computer partner starts as in 0.1.0, because that partner never pulls first. `createRoundState(roundName, seed, secondVersion, panesGiven, startsClosed = false)` takes the new fifth parameter.
 

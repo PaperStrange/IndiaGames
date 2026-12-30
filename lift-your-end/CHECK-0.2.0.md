@@ -1,6 +1,6 @@
 # Check of the design of "Lift Your End!" 0.2.0
 
-By the game master, 30 December 2026, on `2cc68425`. Figures marked [T] come from tables 8 and 9 of `model/TABLES.md` (600 rounds a value). Figures marked [G] come from a program of the check (200 rounds a value, seed 20261229, a difference of 10 points lies within chance). Both are agent models. [A] is arithmetic on `src/tuning.js`. Every statement on what people feel or understand is a hypothesis.
+By the game master, 30 December 2026, on `2cc68425`. Figures marked [T] come from tables 8 and 9 of `model/TABLES.md` as they stand in that commit (600 rounds a value). Figures marked [G] come from a program of the check (200 rounds a value, seed 20261229, a difference of 10 points lies within chance). Both are agent models. [A] is arithmetic on `src/tuning.js`. Every statement on what people feel or understand is a hypothesis.
 
 ## Verdict: passes after named repairs
 
