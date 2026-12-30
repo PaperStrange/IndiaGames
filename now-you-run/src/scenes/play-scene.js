@@ -47,6 +47,7 @@ const PAD_FIGURE_SCALE = 0.66;
 const CHEESE_TEXTURES = ['cheese-one', 'cheese-two'];
 // 时钟下面的比分条：左边是玩家 1 的黑色，右边是玩家 2 的白色，分界线向落后的一侧移动，每领先一分移动 stepX
 const SCORE_BAR = { left: 490, right: 790, top: 80, bottom: 104, stepX: 10, farthestX: 130 };
+const SCORE_BAR_EDGE = 6;
 
 // 追的、跑的、谁也不追谁的动物上面写的字：文字的 role 与 locales.js 里的 key
 const SIGNS = {
@@ -140,7 +141,10 @@ export class PlayScene extends Phaser.Scene {
 
   createHud() {
     this.timeText = addText(this, TUNING.view.width / 2, 12, '', 40).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
-    this.scoreBar = this.add.graphics().setDepth(HUD_DEPTH);
+    // Graphics 没有 getBounds，所以比分条带着自己的范围：黑边在四周，刻度在下面
+    const { left, right, top, bottom } = SCORE_BAR;
+    const bounds = { left: left - SCORE_BAR_EDGE, top: top - SCORE_BAR_EDGE, width: right - left + SCORE_BAR_EDGE * 2, height: bottom - top + SCORE_BAR_EDGE * 2 };
+    this.scoreBar = this.add.graphics().setDepth(HUD_DEPTH).setData('bounds', bounds);
     this.drawnLead = null;
     this.scoreMarks = HUD_LEFT_X.map((left, index) => addPlayerMark(this, left + 20, 44, index).setDepth(HUD_DEPTH));
     this.scoreTexts = HUD_LEFT_X.map((left) => addText(this, left + 52, 14, '', 40).setDepth(HUD_DEPTH));
@@ -274,7 +278,7 @@ export class PlayScene extends Phaser.Scene {
     this.scoreBar.clear();
     const fill = (color, fromX, toX, growth) =>
       this.scoreBar.fillStyle(color).fillRect(fromX - growth, top - growth, toX - fromX + growth * 2, bottom - top + growth * 2);
-    fill(playerOne, left, right, 6);
+    fill(playerOne, left, right, SCORE_BAR_EDGE);
     fill(playerTwo, left, right, 2);
     fill(playerOne, left, borderX, 0);
     fill(playerTwo, borderX, right, 0);

@@ -141,9 +141,9 @@ const installPixelReader = (page) =>
       const { players, marks, others } = window.listFigures();
       const figures = [...players, ...marks.map(({ object }) => object), ...others].filter((object) => object !== null);
       const passing = window.listFieldTexts();
-      // 比分条是 Graphics，没有 getBounds。这个长方形是 play-scene.js 的 SCORE_BAR 连同黑边与中间刻度占的范围
+      // 比分条是 Graphics，没有 getBounds，play scene 把它的范围写在 data 里
       const { scoreBar } = window.game.scene.getScene('play');
-      const boundsOf = (object) => (object === scoreBar ? { left: 484, top: 74, width: 312, height: 36 } : object.getBounds());
+      const boundsOf = (object) => (object === scoreBar ? object.getData('bounds') : object.getBounds());
       const touch = (first, second) => meet(boundsOf(first), boundsOf(second));
       const isUnderLetters = (figure, text) => {
         const { left, top, right, bottom } = text.getBounds();
