@@ -956,7 +956,8 @@ async function checkHelp() {
   };
   // 两个人并排走过卡车道之后还要过小汽车道；最多打碎一次，所以没有教学再次出现
   const hasBothHalves = ({ script, turnSteps }) => turnSteps.done > turnSteps.turned && script.events.filter(({ type }) => type === 'smash').length <= 1;
-  const seed = Array.from({ length: 200 }, (unused, index) => index + 1).find((candidate) => isWanted(scriptSecond(candidate)) && hasBothHalves(scriptThird(candidate)));
+  const seed = Array.from({ length: 2000 }, (unused, index) => index + 1).find((candidate) => isWanted(scriptSecond(candidate)) && hasBothHalves(scriptThird(candidate)));
+  assert.notEqual(seed, undefined, 'one of the seeds plays both wanted rounds');
   const { context, page, stepper } = await openGame('help', { parameters: { seed } });
   await startRound(page, stepper);
   await waitForClock(stepper);
