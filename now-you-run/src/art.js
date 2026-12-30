@@ -199,11 +199,55 @@ function createHuntTextures(scene) {
   );
   createCanvasTexture(scene, 'star-pad', 164, 164, (context) => drawStar(context, 82, { inner: 58, outer: 80 }));
   createCanvasTexture(scene, 'runner-drops', 220, 220, (context) => drawDrops(context, 110));
-  createCanvasTexture(scene, 'circle-row', 600, 116, (context) => {
-    context.fillStyle = inkOf('playerOne');
-    context.fillRect(0, 0, 600, 116);
+  createCanvasTexture(scene, 'circle-row', 600, 116, drawCircleRow);
+  createCanvasTexture(scene, 'crown', 72, 56, drawCrown);
+}
+
+// 先描边再填色，outline 因此在图形的外面，宽度是 width
+function fillOutlined(context, corners, fill, outline, width) {
+  context.beginPath();
+  for (const [x, y] of corners) context.lineTo(x, y);
+  context.closePath();
+  context.lineJoin = 'round';
+  context.lineWidth = width * 2;
+  context.strokeStyle = outline;
+  context.stroke();
+  context.fillStyle = fill;
+  context.fill();
+}
+
+// 三种动物的一行图：带白边的黑板上，老鼠、大象、猫、老鼠各站在一个白色的圆里，箭头从追的一方指向被追的一方。
+// 第一个圆的中心在 first，相邻两个圆的中心相距 step，箭头在两个圆的正中间。headScale 让头的宽度是 72
+const CIRCLE_ROW = { animals: ['mouse', 'elephant', 'cat', 'mouse'], first: 54, step: 164, middle: 58, disc: 48, headScale: 0.73 };
+const ARROW = [[-22, -7], [2, -7], [2, -14], [22, 0], [2, 14], [2, 7], [-22, 7]];
+
+function drawCircleRow(context) {
+  const { animals, first, step, middle, disc, headScale } = CIRCLE_ROW;
+  context.fillStyle = inkOf('playerTwo');
+  context.fillRect(0, 0, 600, 116);
+  context.fillStyle = inkOf('playerOne');
+  context.fillRect(4, 4, 592, 108);
+  animals.forEach((animal, index) => {
+    const x = first + index * step;
+    fillCircle(context, inkOf('playerTwo'), x, middle, disc);
+    drawAnimal(context, animal, {
+      x,
+      y: middle,
+      scale: headScale,
+      layers: [{ ink: inkOf('playerOne'), growth: 0 }],
+      eyeInk: inkOf('playerTwo'),
+    });
   });
-  createCanvasTexture(scene, 'crown', 72, 56, (context) => fillCircle(context, inkOf('playerTwo'), 36, 28, 26));
+  for (let index = 0; index < animals.length - 1; index += 1) {
+    const x = first + (index + 0.5) * step;
+    fillOutlined(context, ARROW.map(([dx, dy]) => [x + dx, middle + dy]), inkOf('hunt'), inkOf('playerTwo'), 4);
+  }
+}
+
+// 结算画面上赢的动物头上的王冠
+function drawCrown(context) {
+  const corners = [[5, 51], [5, 12], [21, 28], [36, 5], [51, 28], [67, 12], [67, 51]];
+  fillOutlined(context, corners, inkOf('playerTwo'), inkOf('playerOne'), 5);
 }
 
 // pad 是一个圆，里面是踩上去就会成为的动物：与底色相同的动物，带黑色的轮廓与黑色的眼睛
