@@ -93,6 +93,8 @@ const installPixelReader = (page) =>
       const readClock = () => (game.scene.isActive('play') ? window.describeRound().elapsedSeconds : null);
       const drawnAt = readClock();
       game.step(game.loop.time, 0);
+      // 内存不够的时候，系统终止浏览器的 GPU process，这之后读到的像素没有意义
+      if (gl.isContextLost()) throw new Error('the WebGL context is lost: run fewer browser suites at the same time');
       // 一局按 update 的次数计时的时候，比较的两个画面来自不同的时刻，量出的对比度没有意义
       if (readClock() !== drawnAt) throw new Error('the round moves on in a step with a delta of 0: count its time with the delta of update');
       return areas.map(({ left, top, width, height }) => {
