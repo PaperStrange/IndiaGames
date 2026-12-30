@@ -18,10 +18,12 @@ Write each Playwright script to a file under `.scratch/` and run that file with 
 
 ```sh
 PYTHONUNBUFFERED=1 python3 -m http.server 0 --bind 127.0.0.1 --directory <folder of the build> > <your folder>/server.txt 2>&1 & server_process=$!
-sleep 1 && cat <your folder>/server.txt   # "Serving HTTP on 127.0.0.1 port …"
+sleep 1 && cat <your folder>/server.txt && ps -o pid=,args= -p "$server_process"   # the port, then the id with "python3 -m http.server"
 ```
 
-A server that you start in a script of your own listens on port 0 and prints the port that it was given. You check that the title of the page is the title of your game before the opening note. Your files stand in a folder of your own, named after your run. You stop each server, script and browser that you started by its process id, which you wrote down at its start. After `cd <folder> && <server> &` the id in `$!` belongs to a shell and the server goes on, so the command names the folder as an option. A name or a port tells you nothing about who started a program, so no program is stopped by either.
+Both lines run in one call. A later call no longer knows the variable, so you write the printed port and the printed id into your notes.
+
+A server that you start in a script of your own listens on port 0 and prints the port that it was given. You check that the title of the page is the title of your game before the opening note. Your files stand in a folder of your own, named after your run. You stop each server, script and browser that you started by its process id, which you wrote down at its start. When another command stands ahead of the server in the same line, as in `cd <folder> && <server> &`, the id in `$!` belongs to a shell, and the server goes on after that shell is stopped. The server therefore stands alone in its line and names the folder as an option. A name or a port tells you nothing about who started a program, so no program is stopped by either.
 
 ## Cold play (the default task)
 
