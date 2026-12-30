@@ -574,7 +574,12 @@ const CHANGES = {
     // 平常的样子：每个人的光在光柱离开他之后回来。光柱的 tween 跟随实际时间，所以这里让它停下，把光柱依次放在固定的位置
     await usePage({ reducedMotion: 'no-preference' }, async ({ page, open, stepper }) => {
       await open(nightScreen(threePeople(8, ['sealed', 'sealed', 'sealed']), { place: 1 }));
-      await stepper.step(30);
+      // 人到来的 tween 也跟随实际时间，所以这里每一帧走一步，直到三个人都站好、完全看得见，然后才读
+      await page.waitForFunction(() => {
+        window.stepGame();
+        const { play, figures } = window.thingsOf();
+        return figures.length === 3 && figures.every((figure) => figure.alpha === 1 && !play.tweens.isTweening(figure));
+      });
       const groundBefore = await readGround(page);
       const lightsBefore = [0, 1, 2].map((seat) => patchOf(groundBefore, seat));
       const poolOf = (ground) => areaOf(within(ground, LIT_WOOD, WOOD));

@@ -110,15 +110,29 @@ Checks: the wild fruit covers 1.4% of the picture or more. Four tones each cover
 
 | Change | State | Measured |
 |---|---|---|
-| C1 | open | |
-| C2 | open | |
-| C3 | open | |
-| C4 | open | |
-| C5 | open | |
-| C6 | open | |
-| C7 | open | |
-| C8 | open | |
-| C9 | open | |
+| C1 | done | One person: 57.9% of the light at 4 blocks against 8. Three people: 60.8% to 61.5% of the whole wall at 8 blocks (43.6% to 44.7% beside the people), 20.2% at 2, 0% at none. The dark column between two lights is 16 wide or more. |
+| C2 | done | Lit wood only around the knife at four places. Faced light against another with the same blocks 1.09 or more; with 6 blocks 0.96 and with 4 blocks 0.68 of another's with 8. No lit step in the middle of a sweep. |
+| C3 | done | 0 pixels of pure coral or mint outside people and goods, and 93.6% on them with one person. The first mark of the attention model lies at (712, 456), in the middle of the counter. |
+| C4 | done | Outlines overlap by 0.57 at most. Lit skin 11.1 steps or more above the other half. Eyes and marks 15.0 to 1. Face 0.55% or more. 20.9% to 21.8% of the picture between lightness 33 and 72. |
+| C5 | done | Largest rectangle without an edge 7.0% with nobody, 7.0% with one person, 4.2% with three. Cells without edges 62.3%, 54.8%, 45.2%. |
+| C6 | done | The row and the two controls hold 7.7% of the tiles with detail. No still text between y 76 and 224. |
+| C7 | done | Near heads 192 and 184 high, shoulders 72 and 80, outline 1.50 and 1.41 times as high as wide. No shared pixel with anything around it. |
+| C8 | done | Light on all 11 pages that were measured. Lowest text on a lit step 6.94 to 1, a pulsing line at its weakest 4.75 to 1. |
+| C9 | done | Wild fruit 1.44% of the picture, four tones; sealed three. Glow 3.11 to 1 or more on wild flesh, 3.39 on sealed. Outlines overlap by 0.57. The night of seed 1 ends with 163 coins earned, 29 served and 0 lost. |
+
+The figures come from `node tests/light-browser.mjs`: 114 rules, each printed with its limit.
+
+A frame with three people takes 15.6 to 16.5 ms in a browser without a graphics card, against 9.6 to 9.8 ms at `02fb8ff`. The ground takes the most of it, 10.8 ms. No physical graphics card has been measured.
+
+## What the art director still finds weak
+
+1. The sweep: person, part and speech cover most of the beam, so it can read as a pale patch behind a person.
+2. The morning page: text and plates with nobody on it, and one small light at the right edge.
+3. The ledger after the first night: a dark middle without a figure, and a line about Wenna without her picture.
+4. The counter: the wood at the left of the pool is one large dark area, about a fifth of the picture.
+5. The head of near Wenna is still longer than her head at the seat.
+6. The search ring: a line of speech covers its upper or lower edge in the near view.
+7. The clothes peg of `stranger-2` can be taken for teeth or a fish bone.
 
 ## Open for the owner's eye
 

@@ -16,6 +16,8 @@ Kept by `producer`. The lead writes the "Result" line when a wave ends, the time
 | Hour | Row of the schedule | Exit test of the row met | Gates "not tested" or "open" | 5-hour figure | Weekly figure, lead's model | Other weekly figure |
 |---|---|---|---|---|---|---|
 | 0:00 | Start; row 0, the second look at the direction, runs to about hour 0:30 | no | 1, 2, 4, 5, 6 not tested (3 does not apply) | 7% | 75% | 46% |
+| 0:42 | Rows A, B and C have reported; row D draws, row E looks | in part: quick, layout, look, browser and the light rules of C1 to C4 pass | as at 0:00 | 12% | 77% | 46% |
+| 2:17 | Row D has reported with C1 to C9; the lead repairs one unstable check | in part: every suite passes by itself, the full `npm run check` is open | as at 0:00 | no new event | no new event | no new event |
 
 Resets (the hour of each, from the reading or from the owner):
 
@@ -63,11 +65,11 @@ After the waves (the lead, no agent running): `npm run check` twice on the final
 
 Items that wait: findings of the looks that are unrepaired at hour 3:55, the owner's eye on the look, a phone in a person's hands, and a play by people.
 
-Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner):
+Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): all nine changes are drawn, C7 at hour 1:40 against a latest hour of 3:55. Seven looks of the art director and one independent review brought repairs to eight of the nine changes. The full check runs twice on the commit of this line, and the branch with the file names it. The week stood at 75% at hour 0:00 and at 77% at hour 0:42; the usage events gave no figure after that, so the art director's looks 4 to 7 and the review started without a new reading, and the points for each brief are unknown. No minute was lost to usage, a push or the owner; about 10 minutes went to one check that read people while they were still coming in.
 
 ### Cut proposals
 
-None at hour 0:00. The order of cuts stands under wave 4; the owner decides each cut.
+None. No change was cut.
 
 ## Second run, 30 December 2026 (version 0.2.0)
 
