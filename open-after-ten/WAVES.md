@@ -2,6 +2,77 @@
 
 Kept by `producer`. The lead writes the "Result" line when a wave ends, the time of the reset and the next item when a night pauses, and the morning record when the usage reading allows no launch. The wave rules, the tiers and the usage budget are in `docs/ggj-2027/SWARM.md`. An unknown field stays visibly unknown. Each run counts its hours from its own start.
 
+## Fourth run: version 0.4.0 (30 December 2026)
+
+- Start of the clock: 2026-12-30 17:14 UTC, branch `open-after-ten`. Every time in this part is an hour of this run.
+- Time budget: end at the latest at hour 4:00, only packing from hour 3:30.
+- Weekly stop value: at 86% no new work, pack and report.
+- Agents together: at most 3. No launch from 75% of the 5-hour figure.
+- Goal of the run, the owner's three points of 30 December 2026: "People look flat", "Colours and light", "No motion or life". The direction is `LOOK.md`, which `art-director` writes by about hour 0:40; `independent-reviewer` challenges it once.
+- Briefs the week holds: 4 at hour 0:00 (8 points under 86% on the weekly figure of 78%, at the budget figure of 1.7 points for each brief), 12 up to 100%. The other weekly figure is 48%. The cards hold 4 row briefs beside the direction, its challenge, the producer, the art director's view and one repair round. The budget figure is high against the runs above (2 points from hour 0:00 to 0:42 of the third run), so the lead takes the reading before each launch and follows the cut list.
+
+### Clock and usage
+
+| Hour | Row of the schedule | Exit test of the row met | Gates "not tested" or "open" | 5-hour figure | Weekly figure, lead's model | Other weekly figure |
+|---|---|---|---|---|---|---|
+| 0:00 | Start; direction and wave 1 | no | 1, 2, 4, 5, 6 not tested (3 does not apply) | 2% | 78% | 48% |
+
+Resets (the hour of each, from the reading or from the owner):
+
+Changes the owner asked for (the hour of the request, the hour the change was checked in a browser):
+
+Work on tools (what, from when to when):
+
+### Wave 1, names ahead
+
+Goal (what the player can do after this wave): the player can change the look with one key on the title and in play while the night goes on.
+
+Wave size: 1 row, beside the direction (the reading of 2% allows 5, the cap of this run is 3), from hour 0:05. Clock limit 45 minutes (hour 0:50).
+
+| Row | Agent | Writes | Step | Exit test | Tier | Waits for |
+|---|---|---|---|---|---|---|
+| 1 | `gameplay-engineer` | `src/look.js`, `src/looks/`, `src/art.js` (switching only), `src/main.js`, `src/controls.js`, `src/scenes/`, `src/locales.js`, `package.json`, `tests/frame-time-browser.mjs`, the suites that its change touches | The look key on title and play, a shared drawing module for the grounds with the still parts baked into one texture, a check of the frame time (script `browser:frame-time`), version 0.4.0. | `npm run check:quick`, `npm run check:layout`, `npm run check:look -- house-lights`, `node tests/frame-time-browser.mjs`, `node tests/light-browser.mjs` and `node tests/browser.mjs` pass, the night of seed 1 ends as at `20fac37`, and the player can switch the look in a running night. | judge | none |
+
+Exit test of the wave: the row's commit is on the remote and its exit test passes.
+
+Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner):
+
+### Wave 2
+
+Goal (what the player can do after this wave and its repair): the player sees people with volume, can choose between two looks of colour and light, and sees the street move and answer each act.
+
+Wave size: 3 rows, side by side, from hour 0:55. Clock limit of each row 75 minutes (hour 2:10). Every row waits for row 1 and the commit of `LOOK.md`, and obeys `LOOK.md`.
+
+Shared rules:
+- Each row works in its own checkout of `origin/open-after-ten` and commits and pushes after each part.
+- No row changes the rules of the night, and none adds a text key, sound or texture name that another row has to fill. Such a need, and a need for a file outside the row, goes to the lead.
+- Every row runs `npm run check:quick` after every change.
+- Rows A and B run `npm run check:layout` and `npm run check:look -- --short <look id>` after every change to a look or texture, and at their end `npm run check:look -- <look id>` for each look of `LOOK.md`, then `node tests/browser.mjs`. Row C runs `npm run check:layout` after every move or size change of a text.
+
+| Row | Agent | Writes | Step | Exit test | Tier | Waits for |
+|---|---|---|---|---|---|---|
+| A | `game-artist` | `src/people.js`, `src/art.js`, `tests/people-browser.mjs` (new), `tests/people.test.mjs`, `tests/light-browser.mjs`, `tests/light-measures.mjs`, `tests/light-measures.test.mjs`, `tests/light-checked.mjs` | The people as `LOOK.md` draws them, with volume. | The shared rules, `node tests/people-browser.mjs` and `node tests/light-browser.mjs` pass, and the player sees each person as a rounded figure in the street light. | judge | row 1 |
+| B | `game-artist` | `src/looks/`, `src/look.js`, `tests/looks-browser.mjs` (new), `tests/looks.test.mjs`, `tests/look-browser.mjs`, `tests/look-measures.mjs`, `tests/look-measures.test.mjs` | The two looks of `LOOK.md`, colours and light. | The shared rules and `node tests/looks-browser.mjs` pass, and the player sees two clearly different streets with the look key. | judge | row 1 |
+| C | `game-artist` | `src/feel.js`, `src/motion.js`, `src/events.js`, `src/scenes/`, `src/morning.js`, `tests/motion-browser.mjs` (new), `tests/events.test.mjs` | Motion of people and street, and feedback for each act. | The shared rules, `node tests/motion-browser.mjs`, `node tests/frame-time-browser.mjs` and `node tests/browser.mjs` pass, and the player sees movement while idle and an answer to each act. | judge | row 1 |
+
+After the rows: the lead adds a `browser:*` script in `package.json` for each new suite that exists. `art-director` then opens screenshots and runs of frames taken 100 ms apart (hour 2:10 to 2:30), one repair round follows (to hour 2:55), then the lead runs `npm run check` twice with no agent running and makes the file, the picture and the clip. Only packing from hour 3:30, end by hour 4:00.
+
+Exit test of the wave: the three reports are in, the repair round is pushed and `npm run check` passes twice on the final commit.
+
+Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner):
+
+### Cut list
+
+Work leaves in this order when a row passes its clock limit, when the 5-hour figure reaches 75%, or when the weekly figure nears 86%. At 86% no new work starts, and what passes its checks is packed.
+
+1. The effects, in the order that `LOOK.md` names.
+2. The repair round, except findings that stop a player or hide a person or a text.
+3. The clip, then the picture.
+4. The art director's runs of frames; one set of screenshots stays.
+5. The unfinished parts of row C, then of row B (one look stays beside House lights), then of row A.
+
+The second `npm run check` and the file stay.
+
 ## Third run, 30 December 2026 (version 0.3.0)
 
 - Start of the clock: 2026-12-30 04:14 UTC, branch `open-after-ten`. Every time in this part is an hour of this run.
