@@ -151,7 +151,15 @@ export const EFFECTS = {
       return;
     }
     beam.setX(scene.cameras.main.width);
-    scene.tweens.add({ targets: beam, x: 0, duration: milliseconds, onComplete: () => beam.setVisible(false) });
+    // 从右边走到刀的位置，停留片刻，再走到左边
+    scene.tweens.chain({
+      targets: beam,
+      tweens: [
+        { x, duration: milliseconds * 0.35, hold: milliseconds * 0.3 },
+        { x: 0, duration: milliseconds * 0.35 },
+      ],
+      onComplete: () => beam.setVisible(false),
+    });
   },
 
   // 一段文字在它自己的位置显示片刻，然后隐藏

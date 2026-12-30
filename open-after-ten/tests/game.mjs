@@ -31,6 +31,7 @@ export const THING_TEXTURES = [
   'dot-lit',
   'spot',
   'roof-box',
+  'box-lid',
   'warning-bell',
   'rival-stall',
   ...WAYS.flatMap((way) => [`want-${way}`, `fruit-${way}`, ...PARTS.map((part) => `part-${part}-${way}-${TUNING.light.blocks}`)]),
@@ -126,7 +127,7 @@ function listFigures() {
   const play = window.game.scene.getScene('play');
   const stillBursts = window.describeEffects().effects.filter(({ kind }) => kind === 'still burst');
   const parts = play.neighbourFigures.flatMap((figure) => (figure === null ? [] : figure.list));
-  const box = [...play.boxPieces, play.roofBox, play.boxFront];
+  const box = [...play.boxPieces, play.roofBox, play.roofBoxLid, play.boxFront, play.boxFrontLid];
   const shop = [...play.shelfPieces, ...box, ...play.toolImages, play.meterBox, ...play.meterDots, play.spot, play.osricGift];
   const others = [...parts, ...play.slices, play.glow, ...shop, ...stillBursts.map(({ object }) => object)];
   return {

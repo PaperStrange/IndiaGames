@@ -46,8 +46,8 @@ export const EVENTS = {
   checkNear: { sound: 'choose', effects: { notice: { milliseconds: 2500 } } },
   check: { sound: 'check', effects: { notice: { milliseconds: 7000 } } },
   bell: { sound: 'bell', effects: { notice: { milliseconds: 3500 } } },
-  caught: { sound: 'caught', effects: { sweep: { milliseconds: 700 }, notice: { milliseconds: 2500 }, shake: { milliseconds: 260, strength: 0.008 } } },
-  checkPasses: { sound: 'checkPasses', effects: { sweep: { milliseconds: 700 }, notice: { milliseconds: 1200 } } },
+  caught: { sound: 'caught', effects: { sweep: { milliseconds: 1000 }, notice: { milliseconds: 2500 }, shake: { milliseconds: 260, strength: 0.008 } } },
+  checkPasses: { sound: 'checkPasses', effects: { sweep: { milliseconds: 1000 }, notice: { milliseconds: 1500 } } },
   // 一夜结束。停顿一下，让玩家看到最后一刻，然后显示账本
   over: { sound: 'over', effects: { openScene: { key: 'over', delayMilliseconds: 700 } } },
 };

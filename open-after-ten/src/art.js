@@ -99,7 +99,10 @@ const BODY_HALVES = [
   // 圆发髻，宽肩膀
   ['.......###', '......####', '.......###', '.....#####', '....######', '....######', '....###*##', '....######', '....######', '.....#####', '......####', '.#########', '##########', '##########', '##########', '###.######', '###.######', '###.######', '###.######', '###.######', '###.######'],
 ];
-const BODY_OF_PERSON = { baker: 0, reader: 1, reseller: 2, poster: 3, 'stranger-0': 0, 'stranger-1': 1, 'stranger-2': 2, 'stranger-3': 3 };
+// Osric 的身体是高帽子的一种，帽子上有公司的表盘
+const READER_BODY = BODY_HALVES.push(BODY_HALVES[1]) - 1;
+const HAT_DIAL = { x: 80, y: 19, radius: 13 };
+const BODY_OF_PERSON = { baker: 0, reader: READER_BODY, reseller: 2, poster: 3, 'stranger-0': 0, 'stranger-1': 1, 'stranger-2': 2, 'stranger-3': 3 };
 
 // isWorried 是光快要熄灭时的脸
 export const bodyTexture = (person, isWorried = false) => `body-${BODY_OF_PERSON[person]}${isWorried ? '-worried' : ''}`;
@@ -126,6 +129,12 @@ function createBodyTextures(graphics) {
           if (square === '*') graphics.fillStyle(PALETTE.spark).fillRect(column * BODY_PIXEL, (row + 1) * BODY_PIXEL - eyeHeight, BODY_PIXEL, eyeHeight);
         });
       });
+      if (body === READER_BODY) {
+        const { x, y, radius } = HAT_DIAL;
+        graphics.fillStyle(PALETTE.edge).fillCircle(x, y, radius + 3);
+        graphics.fillStyle(PALETTE.spark).fillCircle(x, y, radius);
+        graphics.lineStyle(3, PALETTE.edge).lineBetween(x, y, x + 7, y - 8);
+      }
       const mouthHeight = isWorried ? MOUTH.worriedHeight : MOUTH.calmHeight;
       graphics.fillStyle(PALETTE.edge).fillRect((columnCount * BODY_PIXEL - MOUTH.width) / 2, mouthY, MOUTH.width, mouthHeight);
       graphics.generateTexture(`body-${body}${isWorried ? '-worried' : ''}`, columnCount * BODY_PIXEL, rows.length * BODY_PIXEL);
@@ -372,9 +381,10 @@ function createFruitTextures(graphics) {
 export const toolTexture = (toolId) => `tool-${toolId}`;
 const TOOL_SIZE = 72;
 const SPOT = { width: 150, height: 96 };
-const BEAM = { width: 240, height: 600 };
-// 箱子的正面，盖住案板上果子的下半部分
+const BEAM = { width: 240, height: 354 };
+// 箱子的正面，盖住案板上果子的下半部分，与它的盖子
 export const ROOF_BOX = { width: 236, height: 62 };
+export const BOX_LID = { width: 248, height: 36 };
 
 // 每件工具画在 TOOL_SIZE 见方的 texture 里；none 是一个空的方框
 const TOOL_DRAWINGS = {
@@ -388,11 +398,12 @@ const TOOL_DRAWINGS = {
     graphics.fillStyle(PALETTE.edge).fillCircle(36, 31, 7);
     graphics.fillStyle(PALETTE.spark).fillCircle(36, 31, 4);
   },
-  // 两片并排的刃
+  // 两把并排的刀，外形与玩家的刀相同：窄的柄，宽的刃，刀尖一条中线
   'second-blade'(graphics) {
-    graphics.fillStyle(PALETTE.spark);
-    for (const x of [10, 40]) graphics.fillRect(x + 6, 4, 10, 18).fillRoundedRect(x, 24, 22, 42, 4);
-    graphics.fillStyle(PALETTE.sealed).fillRect(16, 34, 10, 24).fillRect(46, 34, 10, 24);
+    for (const x of [4, 38]) {
+      graphics.fillStyle(PALETTE.spark).fillRect(x + 11, 6, 8, 20).fillRoundedRect(x, 26, 30, 36, 4);
+      graphics.fillStyle(PALETTE.edge).fillRect(x + 14, 48, 2, 14);
+    }
   },
   // 篮子里两件 wild
   basket(graphics) {
@@ -419,11 +430,11 @@ function createShopTextures(graphics) {
   graphics.generateTexture('meter', 48, 58);
   graphics.clear();
 
-  // 电表旁边的点：没有亮的是一个小圆环，亮了的是更大的、填满的圆。探照灯的光柱盖住它们的时候也看得清
-  graphics.lineStyle(3, PALETTE.spark).strokeCircle(12, 12, 6);
+  // 电表旁边的点数的是卖出的 wild，所以用 wild 的颜色：没有亮的是一个小圆环，亮了的是更大的、填满的圆
+  graphics.lineStyle(3, PALETTE.wild).strokeCircle(12, 12, 6);
   graphics.generateTexture('dot', 24, 24);
   graphics.clear();
-  graphics.fillStyle(PALETTE.spark).fillCircle(12, 12, 11);
+  graphics.fillStyle(PALETTE.wild).fillCircle(12, 12, 11);
   graphics.generateTexture('dot-lit', 24, 24);
   graphics.clear();
 
@@ -442,6 +453,11 @@ function createShopTextures(graphics) {
   graphics.fillStyle(PALETTE.edge).fillRect(4, ROOF_BOX.height / 2 - 2, ROOF_BOX.width - 8, 4);
   for (const x of [16, ROOF_BOX.width - 22]) graphics.fillCircle(x + 3, 13, 3).fillCircle(x + 3, ROOF_BOX.height - 13, 3);
   graphics.generateTexture('roof-box', ROOF_BOX.width, ROOF_BOX.height);
+  graphics.clear();
+  // 探照灯被叫来的时候盖上的盖子，中间一个把手
+  graphics.fillStyle(PALETTE.edge).fillRect(0, 10, BOX_LID.width, BOX_LID.height - 10).fillRect(BOX_LID.width / 2 - 26, 0, 52, 14);
+  graphics.fillStyle(PALETTE.spark).fillRect(4, 14, BOX_LID.width - 8, BOX_LID.height - 18).fillRect(BOX_LID.width / 2 - 22, 4, 44, 6);
+  graphics.generateTexture('box-lid', BOX_LID.width, BOX_LID.height);
   graphics.clear();
 
   // Osric 的铃

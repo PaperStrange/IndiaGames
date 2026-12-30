@@ -40,7 +40,7 @@ const stepAndReadLayout = (page, sceneKey, steps) =>
       if (!scenes.isActive(key)) return null;
       const scene = scenes.getScene(key);
       const passing = key === 'play' ? window.describeEffects().effects.map(({ object }) => object) : [];
-      const moving = new Set(key === 'play' ? [scene.knife, scene.glow, scene.refusalMark, ...scene.slices, scene.boxFront, scene.spot, scene.beam, ...passing] : []);
+      const moving = new Set(key === 'play' ? [scene.knife, scene.glow, scene.refusalMark, ...scene.slices, scene.boxFront, scene.boxFrontLid, scene.spot, scene.beam, ...passing] : []);
       const kindOf = ({ type, texture, parentContainer }) => {
         if (type === 'Text') return 'text';
         if (type === 'Rectangle' && parentContainer !== null) return 'plate';

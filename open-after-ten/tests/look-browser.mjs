@@ -43,7 +43,7 @@ const checkedLocales = options.short ? LOCALES.slice(0, 1) : LOCALES;
 const sheetTextures = [
   ...new Set([
     ...Object.values(PLAYER_TEXTURES[0]),
-    ...[0, 1, 2, 3].map((body) => `body-${body}`),
+    ...[0, 1, 2, 3, 4].map((body) => `body-${body}`),
     ...THING_TEXTURES,
     ...PARTS.flatMap((part) => WAYS.map((way) => `part-${part}-${way}-0`)),
   ]),

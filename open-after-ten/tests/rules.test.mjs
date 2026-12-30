@@ -218,6 +218,13 @@ test('the search finds nothing when the knife faces a sealed customer or the she
   }
 });
 
+test('a search that finds nothing under the knife still takes the wild fruit of the shelf, and says how much', () => {
+  const called = withSeats(['sealed', null, null], WILD_RULES, { shelf: ['wild', 'sealed'], meter: { lit: meter.dots, lightSecondsLeft: STEP / 2, hasRung: false } });
+  const { round, happenings } = advance(called, STEP);
+  assert.deepEqual(happenings, [{ id: 'checkPasses', place: 0, taken: 1 }]);
+  assert.deepEqual([round.shelf, round.coins], [['sealed'], called.coins]);
+});
+
 test('the tools: the maker fills the shelf, the second blade saves a cut, the basket gives a second piece', () => {
   const maker = nightRules({ tools: ['maker'] });
   assert.deepEqual(advance(withSeats([null, null, null], maker), TUNING.tools.maker.wildSeconds + STEP, maker).round.shelf, ['wild']);

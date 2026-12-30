@@ -197,11 +197,14 @@ function moveSearchLight(next, seconds, rules, happenings) {
   const isCaught = isWildInSight(next);
   const fine = isCaught ? Math.min(next.coins, rules.meter.fineCoins) : 0;
   next.meter = QUIET_METER;
-  next.shelf = next.shelf.filter((way) => way !== 'wild');
+  const kept = next.shelf.filter((way) => way !== 'wild');
+  // 从架子上拿走了几件
+  const taken = next.shelf.length - kept.length;
+  next.shelf = kept;
   next.coins -= fine;
   // 新的一件果子放上案板，光从头开始走
   if (isCaught) next.glowSeconds = 0;
-  happenings.push(isCaught ? { id: 'caught', place, coins: -fine } : { id: 'checkPasses', place });
+  happenings.push(isCaught ? { id: 'caught', place, coins: -fine } : { id: 'checkPasses', place, taken });
 }
 
 // 架子前面正在切的那一件已经占着一个位置

@@ -85,20 +85,27 @@ const BLINK_SECONDS = 0.5;
 
 // 公司的电表：左边是箱子，右边上面是一排点，下面写着被抓住要付的钱
 const METER = { x: 44, y: 194, dotX: 86, dotSpacing: 18, dotY: 176, fineX: 76, fineY: 214 };
-// 探照灯在街道的窗户上来回找，扫过柜台的时候是一条光柱
-const SPOT = { x: 660, y: 170, travelX: 330, travelY: 26 };
+// 探照灯在街道的窗户上来回找，扫过柜台的时候是一条光柱，从 BEAM_TOP 到柜台木头的接缝
+const SPOT = { x: 640, y: 206, travelX: 300, travelY: 3, scale: 0.7 };
+const BEAM_TOP = 270;
 const BEAM_ALPHA = 0.35;
+// 光柱的中心离开刀这么远之后，新的一件果子才放上案板
+const SWEPT_DISTANCE = 60;
 const SHELF_Y = 268;
-// 消息在街道的窗户上面，说的话在它的下面、邻居的上面。两者都从 NOTICE_LEFT 开始，电表与架子在它的左边
+// 电表的消息在目标的下面，光圈在消息的下面找，所以两者同时看得见；说的话在窗户的下面、邻居的上面。
+// 两者都从 NOTICE_LEFT 开始，电表与架子在它的左边
 const NOTICE_LEFT = 252;
-const ALARM_Y = 152;
+const ALARM_Y = 146;
+const ALARM_SIZE = 34;
 const SPEECH_Y = 245;
 // Wenna 的箱子在架子的下面，果子分成两行，箱子的正面盖住下面一行的一部分
 const ROOF_BOX = { x: 150, y: 392, scale: 0.86, fromX: 70, spacing: 40, rowY: [326, 358], rowLength: 5 };
 // 案板上的箱子正面，盖住果子的下半部分
 const BOX_FRONT_Y = 586;
+// 盖子的中心在箱子正面的上边缘
+const LID_OFFSET_Y = -40;
 // Osric 留下的东西：他的铃，或者他对面的摊子
-const OSRIC_GIFT = { x: 221, y: 89, scale: 0.8 };
+const OSRIC_GIFT = { x: 1036, y: 186, scale: 1.15 };
 const OSRIC_GIFT_IDS = ['warning-bell', 'rival-stall'];
 // 告别的人站在柜台的最右边
 const FAREWELL_FIGURE = { x: 1238, y: 474, scale: 0.5 };
@@ -192,6 +199,7 @@ export class PlayScene extends Phaser.Scene {
       this.add.image(fromX + (index % rowLength) * spacing, rowY[Math.floor(index / rowLength)], wantTexture('wild')).setScale(0.5),
     );
     this.roofBox = this.add.image(ROOF_BOX.x, ROOF_BOX.y, 'roof-box').setScale(ROOF_BOX.scale);
+    this.roofBoxLid = this.add.image(ROOF_BOX.x, ROOF_BOX.y + LID_OFFSET_Y * ROOF_BOX.scale, 'box-lid').setScale(ROOF_BOX.scale);
     // 切了一半、放在主人前面等着的果子
     this.waitingPieces = this.state.seats.map((neighbour, seat) =>
       this.add.image(this.placeX(seat), 512, fruitTexture('sealed')).setScale(0.4).setDepth(BOARD_DEPTH).setVisible(false),
@@ -201,8 +209,10 @@ export class PlayScene extends Phaser.Scene {
     this.meterBox = this.add.image(METER.x, METER.y, 'meter');
     this.meterDots = range(HIGHEST_DOT_COUNT).map((index) => this.add.image(METER.dotX + index * METER.dotSpacing, METER.dotY, 'dot').setScale(0.8));
     // 在街上找的光圈，位置由 refreshMeter 计算；扫过柜台的光柱，位置由 sweep 这个 effect 改变
-    this.spot = this.add.image(SPOT.x, SPOT.y, 'spot').setVisible(false);
-    this.beam = this.add.image(0, 0, 'beam').setOrigin(0.5, 0).setAlpha(BEAM_ALPHA).setDepth(MARK_DEPTH).setVisible(false);
+    this.spot = this.add.image(SPOT.x, SPOT.y, 'spot').setScale(SPOT.scale).setVisible(false);
+    // 光柱找到了刀下面的 wild，它离开那里之前案板是空的
+    this.isPieceTaken = false;
+    this.beam = this.add.image(0, BEAM_TOP, 'beam').setOrigin(0.5, 0).setAlpha(BEAM_ALPHA).setDepth(MARK_DEPTH).setVisible(false);
     this.osricGift = this.add.image(OSRIC_GIFT.x, OSRIC_GIFT.y, OSRIC_GIFT_IDS[0]).setScale(OSRIC_GIFT.scale);
   }
 
@@ -225,6 +235,7 @@ export class PlayScene extends Phaser.Scene {
     this.slices = range(sliceCount).map(() => this.add.image(x, BOARD_Y, fruitTexture('wild')).setDepth(BOARD_DEPTH).setVisible(false));
     this.glow = this.add.image(x, BOARD_Y, 'glow').setDepth(BOARD_DEPTH + 1).setVisible(false);
     this.boxFront = this.add.image(x, BOX_FRONT_Y, 'roof-box').setDepth(BOARD_DEPTH + 1).setVisible(false);
+    this.boxFrontLid = this.add.image(x, BOX_FRONT_Y + LID_OFFSET_Y, 'box-lid').setDepth(BOARD_DEPTH + 1).setVisible(false);
     this.knife = this.add.image(x, KNIFE_Y, KNIFE_LOOKS.normal).setDepth(KNIFE_DEPTH).setData({ homeX: x, homeY: KNIFE_Y });
   }
 
@@ -241,7 +252,7 @@ export class PlayScene extends Phaser.Scene {
 
     // 有名字的人说的话，与电表的消息，每一种只有一行
     this.speech = addText(this, 0, SPEECH_Y, '', SIZES.smallestText, 'gain').setOrigin(0.5).setDepth(SPEECH_DEPTH).setVisible(false);
-    this.alarm = addText(this, width / 2, ALARM_Y, '', 40, 'loss').setOrigin(0.5).setDepth(HUD_DEPTH).setVisible(false);
+    this.alarm = addText(this, width / 2, ALARM_Y, '', ALARM_SIZE, 'loss').setOrigin(0.5).setDepth(HUD_DEPTH).setVisible(false);
     this.farewellFigure = this.add.image(FAREWELL_FIGURE.x, FAREWELL_FIGURE.y, bodyTexture('baker')).setOrigin(0.5, 1).setScale(FAREWELL_FIGURE.scale).setVisible(false);
 
     // 触屏设备没有 P 键与 M 键，用这两个控件暂停与静音
@@ -380,13 +391,17 @@ export class PlayScene extends Phaser.Scene {
         happen(this, 'lightOut', { words, figure, neighbour: figure });
       },
       checkNear: () => this.warn('checkNear', t('checkNear')),
-      check: () => this.warn('check', t('checkComes')),
-      bell: () => this.warn('bell', t('bellRings')),
+      check: () => this.warn('check', t(this.state.boxLeft > 0 ? 'checkComesBox' : 'checkComes')),
+      bell: () => this.warn('bell', t(this.state.boxLeft > 0 ? 'bellRingsBox' : 'bellRings')),
       caught: () => {
+        this.isPieceTaken = true;
         const words = happening.coins === 0 ? t('caughtFree') : t('caught', { coins: -happening.coins });
         this.warn('caught', words, { beam: this.beam, x: this.placeX(place) });
       },
-      checkPasses: () => this.warn('checkPasses', t('checkPasses'), { beam: this.beam, x: this.placeX(place) }),
+      checkPasses: () => {
+        this.isPieceTaken = false;
+        this.warn('checkPasses', t(happening.taken > 0 ? 'shelfTaken' : 'checkPasses'), { beam: this.beam, x: this.placeX(place) });
+      },
     };
     HANDLERS[id]();
   }
@@ -419,7 +434,7 @@ export class PlayScene extends Phaser.Scene {
 
   warn(eventId, words, details = {}) {
     happen(this, eventId, { ...details, notice: this.alarm, words });
-    fitWidth(this.alarm, 40, TUNING.view.width - 2 * NOTICE_LEFT);
+    fitWidth(this.alarm, ALARM_SIZE, TUNING.view.width - 2 * NOTICE_LEFT);
   }
 
   // 一刀的结果写在案板的下面；架子前面的写在工具的右边
@@ -472,8 +487,11 @@ export class PlayScene extends Phaser.Scene {
       image.setVisible(index < shelf.length && this.morning === null);
       if (index < shelf.length) image.setTexture(fruitTexture(shelf[index]));
     });
-    this.boxPieces.forEach((image, index) => image.setVisible(index < boxLeft && this.morning === null));
+    // 探照灯被叫来的时候箱子盖上，里面的果子看不见
+    const isClosed = this.state.meter.lightSecondsLeft !== null;
+    this.boxPieces.forEach((image, index) => image.setVisible(index < boxLeft && !isClosed && this.morning === null));
     this.roofBox.setVisible(this.rules.boxPieces > 0 && this.morning === null);
+    this.roofBoxLid.setVisible(this.roofBox.visible && isClosed);
   }
 
   // 教学的那一行说明怎样回答正在问的人。问的人或者刀的位置改变的时候，这一行才重新写
@@ -517,11 +535,14 @@ export class PlayScene extends Phaser.Scene {
     // 现成的果子不用等光：它整个躺在案板上，任何一次按下都把它递出去
     const source = readySource(state);
     const isReady = source !== null;
-    this.glow.setVisible(piece !== null && !isReady);
+    const isBoardSwept = this.isPieceTaken && this.beam.visible && this.beam.x > x - SWEPT_DISTANCE;
+    const isBoxClosed = source === 'box' && state.meter.lightSecondsLeft !== null;
+    this.glow.setVisible(piece !== null && !isReady && !isBoardSwept);
     this.boxFront.setX(x).setVisible(source === 'box');
+    this.boxFrontLid.setX(x).setVisible(isBoxClosed);
     const boardLesson = piece?.way === 'sealed' ? 'sealed' : null;
     this.lessons.showBoard(isReady ? 'ready' : boardLesson, piece?.cuts);
-    if (piece === null) {
+    if (piece === null || isBoardSwept || isBoxClosed) {
       for (const slice of this.slices) slice.setVisible(false);
       return;
     }
