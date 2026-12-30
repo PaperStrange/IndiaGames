@@ -7,8 +7,12 @@ import { createInstruments, SOUNDS, startMusic } from '../src/sounds.js';
 // 时钟每一次走过声音设备的一段，然后停下将近 10 毫秒。停下 REST_MILLISECONDS 之后触发的两个声音通常在同一时刻开始
 const REST_MILLISECONDS = 1;
 const LONGEST_WAIT_MILLISECONDS = 30000;
-// 两对声音之间的间隔。许多声音同时响的时候，声音设备来不及计算，时钟就不再停下，PolySynth 也没有空闲的声部
-const PAIR_GAP_MILLISECONDS = 300;
+// 一个声音重复到相遇的最长时间。一个处理器同时运行另外五个检查的时候，测到的最长时间是 26 秒
+const LONGEST_REPEAT_MILLISECONDS = 120000;
+// 两对声音之间的间隔，按声音设备的时钟计算：处理器忙碌的时候，这个时钟比真实的时间慢。dash 的噪声在间隔里结束。
+// 噪声还在响的时候，Tone.js 接受同一时刻的第二次开始，这样的一对声音什么也证明不了。
+// 许多声音同时响的时候，声音设备来不及计算，时钟就不再停下，PolySynth 也没有空闲的声部
+const PAIR_GAP_SECONDS = 0.3;
 
 export const soundNames = Object.keys(SOUNDS);
 
@@ -39,12 +43,12 @@ export async function triggerAcrossClock(sounds, meetingCount) {
     const startsFrom = performance.now();
     let meetings = 0;
     while (meetings < meetingCount) {
-      if (performance.now() - startsFrom > LONGEST_WAIT_MILLISECONDS) throw new Error(`two starts of "${name}" met ${meetings} times at one moment`);
+      if (performance.now() - startsFrom > LONGEST_REPEAT_MILLISECONDS) throw new Error(`two starts of "${name}" met ${meetings} times at one moment`);
       const { before, now } = waitForClockStep();
       SOUNDS[name](instruments, before, details);
       SOUNDS[name](instruments, now, details);
       if (Tone.immediate() === now) meetings += 1;
-      await new Promise((resolve) => setTimeout(resolve, PAIR_GAP_MILLISECONDS));
+      await new Promise((resolve) => Tone.getContext().setTimeout(resolve, PAIR_GAP_SECONDS));
     }
   }
 }
