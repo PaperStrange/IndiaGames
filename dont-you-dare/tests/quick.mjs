@@ -3,6 +3,8 @@
 // 用法：node tests/quick.mjs [seed ...]，没有写 seed 时用 1。同一个 seed 每次都得到同样的一局。
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { STEPS_PER_SECOND } from '../src/steps.js';
+import { TUNING } from '../src/tuning.js';
 import { readResult, readRound } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
 import {
@@ -18,6 +20,9 @@ import {
   stepUntilAllCanAct,
   stepUntilPrompt,
 } from './play.mjs';
+
+// 一件事需要这么多秒的时候，等待的步数，另外多等几步
+const stepsOf = (seconds) => Math.round(seconds * STEPS_PER_SECOND) + 6;
 
 assertBuildIsCurrent('dist');
 const startedAt = performance.now();
@@ -45,10 +50,10 @@ async function checkRound(browser, seed) {
   await hold(new Set([CHECKED_KEYS[0].left, CHECKED_KEYS[1].left]));
   await step(90);
   await hold(new Set([CHECKED_KEYS[0].act]));
-  await step(60);
+  await step(stepsOf(TUNING.push.rockSeconds));
   assert.equal((await readRound(page)).china[0].state, 'rocking', 'a held push makes the china rock');
   await hold(new Set([CHECKED_KEYS[1].act]));
-  await step(55);
+  await step(stepsOf(TUNING.putBackSeconds));
   const steadied = await readRound(page);
   assert.equal(steadied.china[0].state, 'standing', 'the butler puts it back');
   assert.equal(steadied.saved, 1);
