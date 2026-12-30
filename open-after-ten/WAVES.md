@@ -35,7 +35,7 @@ Wave size: 1 row, beside the direction (the reading of 2% allows 5, the cap of t
 
 Exit test of the wave: the row's commit is on the remote and its exit test passes.
 
-Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner):
+Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): the look key and the baked grounds are on the remote at `0afdb74f`, and the exit test of the row passed. A frame with three people went from 14.5 to 15.1 ms down to 9.0 to 9.6 ms. Weekly figure 79% at 17:25 UTC, 82% at 18:04 UTC, with the direction and its challenge in the same time. No `npm run check` of the lead between the two waves.
 
 ### Wave 2
 
@@ -59,7 +59,7 @@ After the rows: the lead adds a `browser:*` script in `package.json` for each ne
 
 Exit test of the wave: the three reports are in, the repair round is pushed and `npm run check` passes twice on the final commit.
 
-Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner):
+Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): `npm run check` passed twice in a row on `359eb9a3`, 13 minutes each, from 19:45 to 20:11 UTC, and the file is built from it. The three rows, two looks of the art director and one repair round are done; P9, F12 and the wider step of F8 are left out. Weekly figure 82% at 18:04 UTC, 84% at 18:45 and at 19:23 UTC, and no reading after that. Lost: 9 minutes to a full check that ran out of memory, none to usage, a push or the owner.
 
 ### Cut list
 
