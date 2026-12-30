@@ -98,7 +98,7 @@ Checks: head 184 to 200 high (26% to 28% of the picture), shoulders 64 or more. 
 
 As the direction describes it. On the title the name stands at y 168 and its line at y 268. The morning light at the door lies in x 1144 to 1280, y 232 to 476, in the one cream step, and goes when the shop opens.
 
-Checks: pixels in named light steps above zero on the title, in play, on the morning page and on every page of the ledger. Every text on a lit step keeps 4.5 to 1.
+Checks: pixels in named light steps above zero on the title, in play, on the morning page and on every page of the ledger. Every text on a lit step keeps 4.5 to 1, a pulsing line also at its weakest moment (`alpha` 0.75). The first news line of the morning begins at y 236 or below, clear of the ledge, with 12 pixels or more between the lines in three languages.
 
 ### C9. The fruit holds the light
 
