@@ -1,4 +1,4 @@
-# Checkpoint — 30 December 2026, 04:56 UTC
+# Checkpoint — 30 December 2026, 17:02 UTC
 
 Written by the routine-queue session, a standing sub-session of the project's lead session. The session in charge was opened on 28 December 2026 from `main` and from this file; it follows the session of 20 December, which is archived. The owner speaks through the lead (`send_message` to `@parent`), and the 5-hour window is shared by all sessions of the owner.
 
@@ -25,7 +25,8 @@ Set 1 is finished: pull request #119 is on `main` as `0d98781` and was read back
 - The lead's answers of 30 December, 04:52 UTC:
   - The two questions after the second Same Potato ("What was different? Which one do you want to play now?"): no sheet changes. The owner asks both at a play with friends and brings the answers back, and the lead's message of 2 January asks for a note of what the pair says unasked. The answers become cards once the lead has sent them.
   - Rehearsal 3: the lead is ended on purpose once, in the first hour after the owner's "good night", and the watching session opens the takeover. When no new lead stands 45 minutes after the end, the project lead opens one. This goes into the row of rehearsal 3 together with the rehearsal desk, in a pull request after 3 January.
-  - The dates of the merge commits: a test on scratch branches, done on 30 December at 04:55 UTC. The merge commit `ce7d1c0` on `checkpoint/utc-merge-test-2026-12-30`, made with `git merge --no-ff` under `TZ=UTC` and pushed, keeps `+00:00` in both dates. Whether `main` is ever written this way is the owner's decision, which the lead asks for. The checkout is `.scratch/utc-merge-test`.
+  - The dates of the merge commits: a test on scratch branches, done on 30 December at 04:55 UTC. The merge commit `ce7d1c0` on `checkpoint/utc-merge-test-2026-12-30`, made with `git merge --no-ff` under `TZ=UTC` and pushed, keeps `+00:00` in both dates. **The owner's decision of 30 December: "Keep merging with GitHub".** The three scratch branches stay as they are.
+  - **For the next pull request of this session**, by the lead's order of 30 December, 17:02 UTC, one line in `CLAUDE.md`, step 8 of "Pull requests to `main`", after the sentence on the human gate: "Every merge is GitHub's own merge of a reviewed pull request, and nobody pushes to `main` (the owner, 30 December 2026: "Keep merging with GitHub"). The dates of a merge commit stay as GitHub writes them."
 - For the rehearsal desk after 2 January: `REHEARSAL-3.md`, line 210, says "The first run of Practice 6"; the plan knows one run.
 
 1. **Pull request "sessions and plan"**, branch `plan/session-system-2026-12-28`, checkout `.scratch/session-system`.
