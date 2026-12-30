@@ -240,20 +240,21 @@ function nextMorning(count, history, change = {}) {
 }
 
 const inputData = (input) => ({ mode: CHECKED_MODE, inputs: [input] });
-const LEARNED = ['cut', 'turn'];
+const LEARNED = ['cut', 'turn', 'sealed', 'ready'];
 
-// 第二个星期的第五夜：灯旁边的位置最多的一夜。藤已经在店里，Osric 正要问第二次
+// 第二个星期的第五夜：电表的点最多的一夜。箱子已经在店里，Osric 正要问第二次
 const WENNA_IS_DONE = {
   8: [{ story: 'hand', beat: 'ask', answer: 'sealed' }],
   9: [{ story: 'hand', beat: 'turn', answer: 'sealed' }],
   10: [{ story: 'hand', beat: 'end', answer: null }],
 };
-const OSRIC_ASKED = { ...WENNA_IS_DONE, 9: [...WENNA_IS_DONE[9], { story: 'lamp', beat: 'ask', answer: 'serve' }] };
+const OSRIC_ASKED = { ...WENNA_IS_DONE, 9: [...WENNA_IS_DONE[9], { story: 'meter', beat: 'ask', answer: 'serve' }] };
 const OSRIC_IS_DONE = {
   ...OSRIC_ASKED,
-  10: [...WENNA_IS_DONE[10], { story: 'lamp', beat: 'turn', answer: 'serve' }],
-  11: [{ story: 'lamp', beat: 'end', answer: null }],
+  10: [...WENNA_IS_DONE[10], { story: 'meter', beat: 'turn', answer: 'serve' }],
+  11: [{ story: 'meter', beat: 'end', answer: null }],
 };
+const OSRIC_WAS_REFUSED = { ...OSRIC_IS_DONE, 10: [...WENNA_IS_DONE[10], { story: 'meter', beat: 'turn', answer: 'refuse' }] };
 const TWO_TOOLS = ['maker', 'basket'];
 
 // 一个 round，people[seat] 是 createNeighbour 的第一个参数，再加上 lightShare 与 cutsDone；changes 改变 round 的其他内容
@@ -308,35 +309,56 @@ function nightScreens() {
     play(`night 1, a question at another place by ${input}`, firstNight, { learned: [], data: inputData(input), opensShop: false, stage: stageRound(firstNight, [wenna, null, null], { place: 1 }) }),
   ]);
 
+  // 案板上的两项教学：第一件 sealed，第一件现成的果子
+  const boardLessons = [
+    { name: 'the first sealed fruit', people: [{ person: 'stranger-1', part: 'leg', way: 'sealed' }, null, null], shelf: [] },
+    { name: 'the first ready fruit', people: [{ person: 'stranger-3', part: 'eye', way: 'wild' }, null, null], shelf: ['wild'] },
+  ].flatMap(({ name, people, shelf }) =>
+    ['keys', 'touch', 'pad'].map((input) =>
+      play(`night 1, ${name} by ${input}`, firstNight, { learned: ['cut', 'turn'], data: inputData(input), opensShop: false, stage: stageRound(firstNight, people, { shelf }) }),
+    ),
+  );
+
   const askingNight = nextMorning(11, { told: OSRIC_ASKED, tools: TWO_TOOLS }, { sign: 'wild', tools: TWO_TOOLS });
-  const visit = visitsOfNight(askingNight.week.stories, 5, TUNING).find(({ story }) => story === 'lamp');
-  const osric = { person: visit.person, part: 'chest', way: null, visit };
+  const visit = visitsOfNight(askingNight.week.stories, 5, TUNING).find(({ story }) => story === 'meter');
+  const osric = { person: visit.person, part: 'ear', way: null, visit };
   const asking = [0, 1, 2].map((place) => {
     const people = [SEALED_CUSTOMER, WILD_CUSTOMER, SEALED_CUSTOMER].map((customer, seat) => (seat === place ? osric : customer));
-    const { round, happenings } = stageRound(askingNight, people, { ...FULL_SHOP, place, moths: { perched: 8, swarmSecondsLeft: 4, coverSecondsLeft: 0 } });
+    const { round, happenings } = stageRound(askingNight, people, { ...FULL_SHOP, place, meter: { lit: 8, lightSecondsLeft: 4, hasRung: false } });
     return play(`a full night, a question at place ${place + 1}`, askingNight, {
-      stage: { round, happenings: [...happenings, { id: 'swarm' }] },
+      stage: { round, happenings: [...happenings, { id: 'check' }] },
       moments: [{ name: 'the question' }, ...allSpeeches(place)],
     });
   });
 
-  const lateNight = nextMorning(11, { told: OSRIC_IS_DONE, tools: ['second-blade', 'maker'] }, { sign: 'wild', tools: ['second-blade', 'maker'] });
+  const lateTools = ['second-blade', 'maker'];
+  const [bellNight, stallNight] = [OSRIC_IS_DONE, OSRIC_WAS_REFUSED].map((told) => nextMorning(11, { told, tools: lateTools }, { sign: 'wild', tools: lateTools }));
   const customers = [WILD_CUSTOMER, { person: 'reseller', part: 'lamp', way: 'wild' }, { person: 'poster', part: 'eye', way: 'sealed', cutsDone: 1 }];
   const serving = [SHELF, 0, 1, 2].map((place) =>
-    play(place === SHELF ? 'a full night, the knife at the shelf' : `a full night, the knife at place ${place + 1}`, lateNight, {
-      stage: stageRound(lateNight, customers, { ...FULL_SHOP, place, moths: { perched: 9, swarmSecondsLeft: null, coverSecondsLeft: 0 } }),
+    play(place === SHELF ? 'a full night, the knife at the shelf' : `a full night, the knife at place ${place + 1}`, place === SHELF ? stallNight : bellNight, {
+      stage: stageRound(place === SHELF ? stallNight : bellNight, customers, { ...FULL_SHOP, place, meter: { lit: 7, lightSecondsLeft: null, hasRung: false } }),
       moments: [
         { name: 'the knife refuses', happenings: [{ id: 'refused', place }] },
         { name: 'a cut misses', happenings: [{ id: 'dull', place }] },
-        { name: 'the lamp is nearly full', happenings: [{ id: 'swarmNear' }] },
-        { name: 'the moths drink', happenings: [{ id: 'swarmDrinks' }] },
-        { name: 'the moths pass', happenings: [{ id: 'swarmPasses' }] },
+        { name: 'the meter is nearly full', happenings: [{ id: 'checkNear' }] },
+        { name: 'the bell rings', happenings: [{ id: 'bell' }] },
+        { name: 'the search light finds wild fruit', happenings: [{ id: 'caught', place, coins: -TUNING.meter.fineCoins }] },
+        { name: 'an empty till is caught', happenings: [{ id: 'caught', place, coins: 0 }] },
+        { name: 'the search light finds nothing', happenings: [{ id: 'checkPasses', place }] },
         ...[0, 1, 2].flatMap((seat) => REGULAR_LINES.map((line) => ({ name: `${line.lineKey} at place ${seat + 1}`, speech: { seat, ...line } }))),
         ...farewells,
       ],
     }),
   );
-  return [...lessons, ...asking, ...serving];
+  // 一个人在光不到一半的时候买到果子，他的位置已经空出来
+  const lateSales = [0, 1, 2].map((place) => {
+    const { round, happenings } = stageRound(bellNight, [WILD_CUSTOMER, WILD_CUSTOMER, WILD_CUSTOMER], { ...FULL_SHOP, place });
+    const [neighbour] = round.seats;
+    const sale = { id: 'sale', seat: place, neighbour, coins: TUNING.ways.wild.pay, thanks: 0, isGift: false };
+    const seats = round.seats.map((seated, seat) => (seat === place ? null : seated));
+    return play(`a late sale at place ${place + 1}`, bellNight, { stage: { round: { ...round, seats }, happenings: [...happenings, sale] } });
+  });
+  return [...lessons, ...boardLessons, ...asking, ...serving, ...lateSales];
 }
 
 // 每个早上依次读出每一件买得起的工具的那一行
@@ -357,7 +379,8 @@ function morningScreens() {
     return morning(`the morning of night ${nightNumber}, ${nightById(ledger.week.order[nightNumber - 1]).id}`, ledger);
   });
   const secondWeek = nextMorning(11, { told: OSRIC_IS_DONE, tools: TWO_TOOLS }, { tools: TWO_TOOLS });
-  return [...nights, morning('a morning of the second week with two tools', secondWeek), { ...morning('a morning by touch', nextMorning(1)), data: inputData('touch') }];
+  const richMorning = morning('a morning with coins for every tool', nextMorning(1, {}, { coins: 500 }));
+  return [...nights, richMorning, morning('a morning of the second week with two tools', secondWeek), { ...morning('a morning by touch', nextMorning(1)), data: inputData('touch') }];
 }
 
 function ledgerScreens() {
@@ -374,8 +397,8 @@ function ledgerScreens() {
     ...endings.map(({ story, answer }) =>
       over(`the ledger of a paid week, ${story.id} ends with ${answer}`, writeLedger(7, { told: endOn(7, story.id, answer), tools: TWO_TOOLS })),
     ),
-    over('the ledger of night 6 with two tools', writeLedger(6, { told: askOn(6, 'lamp', 'serve'), tools: TWO_TOOLS })),
-    over('the ledger of a shop that closed on night 7', writeLedger(7, { told: endOn(7, 'lamp', 'refuse'), isClosed: true })),
+    over('the ledger of night 6 with two tools', writeLedger(6, { told: askOn(6, 'meter', 'serve'), tools: TWO_TOOLS })),
+    over('the ledger of a shop that closed on night 7', writeLedger(7, { told: endOn(7, 'meter', 'refuse'), isClosed: true })),
     over('the ledger of a shop that closed on night 1', writeLedger(1, { isClosed: true })),
   ];
 }

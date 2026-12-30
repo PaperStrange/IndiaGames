@@ -23,6 +23,13 @@ const TOOL_TEXT_Y = 600;
 const OPEN_Y = 662;
 const WIDEST_LINE = 1000;
 
+// 什么也没有选的时候工具下面的一行：怎样选工具，以及为什么有的工具买不了
+function noToolKey(forSale, affordable) {
+  if (forSale.length === 0) return 'toolsFull';
+  if (affordable.length === 0) return 'toolsAllTooDear';
+  return affordable.length === forSale.length ? 'toolsLabel' : 'toolsTooDear';
+}
+
 // 早上：两行消息，选门上的招牌，选一件工具，然后开门。时间走完的时候门自己打开，那时什么也不买。
 // onOpen(sign, toolId) 在开门的时候执行一次，toolId 是 null 时什么也不买。
 // 返回的对象里 state 是 { sign, toolIndex, secondsLeft }，toolChoices 是能选的工具，第 0 个是 null
@@ -39,7 +46,7 @@ export function openMorning(scene, week, labels, onOpen) {
 
   addLine(TITLE_Y, t('morning', { number: week.nightNumber }), 36, 'gain');
   night.news.forEach((key, index) => addLine(NEWS_Y[index], t(key), 30));
-  addLine(SIGN_LABEL_Y, t('signOnDoor'), SIZES.smallestText, 'quiet');
+  addLine(SIGN_LABEL_Y, t('signOnDoor', { control: t(labels.sign) }), SIZES.smallestText, 'quiet');
 
   const state = { sign: week.sign, toolIndex: 0, secondsLeft: TUNING.morningSeconds };
   let isOpen = false;
@@ -51,8 +58,10 @@ export function openMorning(scene, week, labels, onOpen) {
 
   // 买不起的工具也看得见，颜色变暗，不能选
   const forSale = toolsForSale(TUNING, week);
-  const toolChoices = [null, ...forSale.filter((toolId) => canBuy(TUNING, week, toolId))];
+  const affordable = forSale.filter((toolId) => canBuy(TUNING, week, toolId));
+  const toolChoices = [null, ...affordable];
   const shown = [null, ...forSale];
+  const noToolWords = t(noToolKey(forSale, affordable), { control: t(labels.tool), number: TUNING.toolPlaces });
   const toolFrame = scene.add.rectangle(0, TOOL_Y, 92, 92).setStrokeStyle(6, PALETTE.spark);
   const icons = new Map(
     shown.map((toolId, index) => {
@@ -74,7 +83,7 @@ export function openMorning(scene, week, labels, onOpen) {
     for (const way of WAYS) signs[way].setChosen(way === state.sign);
     const toolId = toolChoices[state.toolIndex];
     toolFrame.setX(icons.get(toolId).x);
-    toolText.setText(toolId === null ? t('toolNone') : t(TOOL_KEYS[toolId], { coins: TUNING.tools[toolId].price }));
+    toolText.setText(toolId === null ? noToolWords : t(TOOL_KEYS[toolId], { coins: TUNING.tools[toolId].price }));
     fitWidth(toolText, SIZES.smallestText, WIDEST_LINE);
     openText.setText(t('openShop', { control: t(labels.open), seconds: Math.ceil(state.secondsLeft) }));
   };

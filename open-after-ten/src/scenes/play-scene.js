@@ -35,6 +35,7 @@ import { MODE_GOAL_KEYS } from '../modes.js';
 import { openMorning } from '../morning.js';
 import { prefersReducedMotion } from '../motion.js';
 import { NAMED_NEIGHBOURS } from '../neighbours.js';
+import { createNightRules, NIGHTS } from '../nights.js';
 import {
   advanceRound,
   answerVisit,
@@ -58,7 +59,7 @@ import { TUNING } from '../tuning.js';
 import { closeNight, openShop, rentOf, rulesOfNight } from '../week.js';
 
 const HUD_DEPTH = 10;
-// 画在邻居前面的东西：案板与果子，然后是刀，最后是刀上面的标记与飞蛾
+// 画在邻居前面的东西：案板与果子，然后是刀，最后是刀上面的标记与探照灯的光柱
 const BOARD_DEPTH = 3;
 const KNIFE_DEPTH = 5;
 const MARK_DEPTH = 6;
@@ -82,14 +83,23 @@ const SLICE_GAP = 18;
 const BLINK_BLOCKS = 2;
 const BLINK_SECONDS = 0.5;
 
-const LAMP = { x: 44, y: 192, perchX: 92, perchSpacing: 30, rowY: [178, 210], rowLength: 5 };
+// 公司的电表：左边是箱子，右边上面是一排点，下面写着被抓住要付的钱
+const METER = { x: 44, y: 194, dotX: 86, dotSpacing: 18, dotY: 176, fineX: 76, fineY: 214 };
+// 探照灯在街道的窗户上来回找，扫过柜台的时候是一条光柱
+const SPOT = { x: 660, y: 170, travelX: 330, travelY: 26 };
+const BEAM_ALPHA = 0.35;
 const SHELF_Y = 268;
-// 消息在街道的窗户上面，说的话在它的下面、邻居的上面。两者都从 NOTICE_LEFT 开始，灯与架子在它的左边
+// 消息在街道的窗户上面，说的话在它的下面、邻居的上面。两者都从 NOTICE_LEFT 开始，电表与架子在它的左边
 const NOTICE_LEFT = 252;
 const ALARM_Y = 152;
 const SPEECH_Y = 245;
-// 藤挂在架子的下面，两行
-const VINE = { fromX: 70, spacing: 40, rowY: [324, 358], rowLength: 5 };
+// Wenna 的箱子在架子的下面，果子分成两行，箱子的正面盖住下面一行的一部分
+const ROOF_BOX = { x: 150, y: 392, scale: 0.86, fromX: 70, spacing: 40, rowY: [326, 358], rowLength: 5 };
+// 案板上的箱子正面，盖住果子的下半部分
+const BOX_FRONT_Y = 586;
+// Osric 留下的东西：他的铃，或者他对面的摊子
+const OSRIC_GIFT = { x: 221, y: 89, scale: 0.8 };
+const OSRIC_GIFT_IDS = ['warning-bell', 'rival-stall'];
 // 告别的人站在柜台的最右边
 const FAREWELL_FIGURE = { x: 1238, y: 474, scale: 0.5 };
 // 有故事的客人的两块牌子，在柜台的亮线下面、教学那一行的上面
@@ -98,6 +108,9 @@ const SIGN_KEYS = { wild: 'signWild', sealed: 'signSealed' };
 
 const random = () => Phaser.Math.RND.frac();
 const range = (count) => Array.from({ length: count }, (unused, index) => index);
+
+// 一个星期里电表上最多有几个点
+const HIGHEST_DOT_COUNT = Math.max(...NIGHTS.map(({ id }) => createNightRules(TUNING, { nightId: id, sign: 'wild' }).meter.dots));
 
 // 柜台的一夜，第二夜起在早上之后开始。规则在 rules.js 里，这里读取输入，画出 this.state，并用 happen 说明发生了什么。
 // 账本（形状见 week.js）在 game 的 registry 里，由标题画面放进去
@@ -147,7 +160,8 @@ export class PlayScene extends Phaser.Scene {
   openMorning() {
     this.lessons.text.setVisible(false);
     this.setShopVisible(false);
-    const labels = { open: CONTROL_LABELS[this.inputs[0]].cut };
+    const { cut, sign: signLabel, tool } = CONTROL_LABELS[this.inputs[0]];
+    const labels = { open: cut, sign: signLabel, tool };
     this.morning = openMorning(this, this.week, labels, (sign, toolId) => {
       this.morning = null;
       this.prepareNight(openShop(TUNING, this.week, sign, toolId));
@@ -158,7 +172,7 @@ export class PlayScene extends Phaser.Scene {
     });
   }
 
-  // 早上的时候刀、架子与藤收起来
+  // 早上的时候刀与架子收起来，箱子由 refreshShelf 收起来
   setShopVisible(isVisible) {
     for (const object of [this.knife, ...this.shelfObjects]) object.setVisible(isVisible);
   }
@@ -173,28 +187,33 @@ export class PlayScene extends Phaser.Scene {
     );
     this.shelfObjects = [board, ...this.shelfPieces];
 
-    this.vinePieces = range(TUNING.gifts.vine.pieces).map((index) =>
-      this.add.image(VINE.fromX + (index % VINE.rowLength) * VINE.spacing, VINE.rowY[Math.floor(index / VINE.rowLength)], wantTexture('wild')).setScale(0.5),
+    const { fromX, spacing, rowY, rowLength } = ROOF_BOX;
+    this.boxPieces = range(TUNING.gifts['roof-box'].pieces).map((index) =>
+      this.add.image(fromX + (index % rowLength) * spacing, rowY[Math.floor(index / rowLength)], wantTexture('wild')).setScale(0.5),
     );
+    this.roofBox = this.add.image(ROOF_BOX.x, ROOF_BOX.y, 'roof-box').setScale(ROOF_BOX.scale);
     // 切了一半、放在主人前面等着的果子
     this.waitingPieces = this.state.seats.map((neighbour, seat) =>
       this.add.image(this.placeX(seat), 512, fruitTexture('sealed')).setScale(0.4).setDepth(BOARD_DEPTH).setVisible(false),
     );
     this.toolImages = [];
 
-    this.lamp = this.add.image(LAMP.x, LAMP.y, 'lamp');
-    const highestPerchCount = LAMP.rowY.length * LAMP.rowLength;
-    this.perches = range(highestPerchCount).map((index) =>
-      this.add.image(LAMP.perchX + (index % LAMP.rowLength) * LAMP.perchSpacing, LAMP.rowY[Math.floor(index / LAMP.rowLength)], 'perch').setScale(0.8),
-    );
-    // 出发了的蛾群，位置由 refreshMoths 计算
-    this.swarm = range(highestPerchCount).map(() => this.add.image(0, 0, 'moth').setDepth(MARK_DEPTH).setVisible(false));
+    this.meterBox = this.add.image(METER.x, METER.y, 'meter');
+    this.meterDots = range(HIGHEST_DOT_COUNT).map((index) => this.add.image(METER.dotX + index * METER.dotSpacing, METER.dotY, 'dot').setScale(0.8));
+    // 在街上找的光圈，位置由 refreshMeter 计算；扫过柜台的光柱，位置由 sweep 这个 effect 改变
+    this.spot = this.add.image(SPOT.x, SPOT.y, 'spot').setVisible(false);
+    this.beam = this.add.image(0, 0, 'beam').setOrigin(0.5, 0).setAlpha(BEAM_ALPHA).setDepth(MARK_DEPTH).setVisible(false);
+    this.osricGift = this.add.image(OSRIC_GIFT.x, OSRIC_GIFT.y, OSRIC_GIFT_IDS[0]).setScale(OSRIC_GIFT.scale);
   }
 
-  // 招牌、工具与藤，在开门的时候按这一夜的规则换成新的样子
+  // 招牌、工具、电表的罚金与 Osric 留下的东西，在开门的时候按这一夜的规则换成新的样子
   showShop() {
-    const { sign, tools } = this.rules;
+    const { sign, tools, gifts, meter } = this.rules;
     this.doorSign.setText(t(SIGN_KEYS[sign]));
+    this.fineText.setText(t('caughtTag', { coins: meter.fineCoins }));
+    const osricGift = OSRIC_GIFT_IDS.find((id) => gifts.includes(id));
+    this.osricGift.setVisible(osricGift !== undefined);
+    if (osricGift !== undefined) this.osricGift.setTexture(osricGift);
     for (const image of this.toolImages) image.destroy();
     this.toolImages = tools.map((toolId, index) => this.add.image(52 + index * 84, 664, toolTexture(toolId)));
   }
@@ -205,20 +224,22 @@ export class PlayScene extends Phaser.Scene {
     const sliceCount = Math.max(...Object.values(TUNING.ways).map(({ cuts }) => cuts)) + 1;
     this.slices = range(sliceCount).map(() => this.add.image(x, BOARD_Y, fruitTexture('wild')).setDepth(BOARD_DEPTH).setVisible(false));
     this.glow = this.add.image(x, BOARD_Y, 'glow').setDepth(BOARD_DEPTH + 1).setVisible(false);
+    this.boxFront = this.add.image(x, BOX_FRONT_Y, 'roof-box').setDepth(BOARD_DEPTH + 1).setVisible(false);
     this.knife = this.add.image(x, KNIFE_Y, KNIFE_LOOKS.normal).setDepth(KNIFE_DEPTH).setData({ homeX: x, homeY: KNIFE_Y });
   }
 
   createHud(width) {
     this.timeText = addText(this, width / 2, 12, '', 30).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
     this.coinsText = addText(this, 24, 4, '', 36).setDepth(HUD_DEPTH);
-    addText(this, 24, 64,t('rentDue', { coins: rentOf(this.week) }), SIZES.smallestText).setDepth(HUD_DEPTH);
+    this.fineText = addText(this, METER.fineX, METER.fineY, '', SIZES.smallestText).setOrigin(0, 0.5).setDepth(HUD_DEPTH);
+    addText(this, 24, 64, t('rentDue', { coins: rentOf(this.week) }), SIZES.smallestText).setDepth(HUD_DEPTH);
     const { bestCoins } = this.ledger;
     if (bestCoins !== null) addText(this, 24, 114, t('bestWeek', { coins: bestCoins }), SIZES.smallestText, 'quiet').setDepth(HUD_DEPTH);
     this.boardText = addText(this, 0, BOARD_TEXT.y, '', SIZES.smallestText, 'loss').setOrigin(0.5).setDepth(MARK_DEPTH).setVisible(false);
     this.doorSign = addText(this, 1190, 188, '', 34, 'other').setOrigin(0.5).setDepth(HUD_DEPTH);
     this.showShop();
 
-    // 有名字的人说的话，与飞蛾的消息，每一种只有一行
+    // 有名字的人说的话，与电表的消息，每一种只有一行
     this.speech = addText(this, 0, SPEECH_Y, '', SIZES.smallestText, 'gain').setOrigin(0.5).setDepth(SPEECH_DEPTH).setVisible(false);
     this.alarm = addText(this, width / 2, ALARM_Y, '', 40, 'loss').setOrigin(0.5).setDepth(HUD_DEPTH).setVisible(false);
     this.farewellFigure = this.add.image(FAREWELL_FIGURE.x, FAREWELL_FIGURE.y, bodyTexture('baker')).setOrigin(0.5, 1).setScale(FAREWELL_FIGURE.scale).setVisible(false);
@@ -337,9 +358,16 @@ export class PlayScene extends Phaser.Scene {
       refused: () => happen(this, 'refused', { x: this.placeX(place), y: KNIFE_Y, mark: this.refusalMark }),
       shelved: () => happen(this, 'shelved', { target: this.shelfPieces[Math.max(0, this.state.shelf.length - 1)] }),
       made: () => happen(this, 'made', { target: this.shelfPieces[Math.max(0, this.state.shelf.length - 1)] }),
-      handed: () => happen(this, 'handed', { knife: this.knife }),
+      handed: () => {
+        this.lessons.learn('ready');
+        happen(this, 'handed', { knife: this.knife });
+      },
       sale: () => {
         this.lessons.learn('cut');
+        if (neighbour.way === 'sealed') this.lessons.learn('sealed');
+        if (happening.thanks === 0 && !happening.isGift) {
+          happen(this, 'latePay', { notice: this.boardTextAt(seat), words: t('latePay', { coins: this.rules.light.thanksCoins }) });
+        }
         const figure = this.takeFigure(seat);
         figure.setLight(neighbour.way, TUNING.light.blocks, false);
         happen(this, 'sale', { words: `+${happening.coins}`, figure, neighbour: figure });
@@ -351,12 +379,14 @@ export class PlayScene extends Phaser.Scene {
         const words = happening.coins === 0 ? t('guestLeft') : t('guestLost', { coins: -happening.coins });
         happen(this, 'lightOut', { words, figure, neighbour: figure });
       },
-      swarmNear: () => this.warn('swarmNear', 'swarmNear'),
-      swarm: () => this.warn('swarm', 'swarmComes'),
-      swarmDrinks: () => this.warn('swarmDrinks', 'swarmDrinks'),
-      swarmPasses: () => {
-        if (this.rules.moths.drinkBlocks > 0) this.warn('swarmPasses', 'swarmPasses');
+      checkNear: () => this.warn('checkNear', t('checkNear')),
+      check: () => this.warn('check', t('checkComes')),
+      bell: () => this.warn('bell', t('bellRings')),
+      caught: () => {
+        const words = happening.coins === 0 ? t('caughtFree') : t('caught', { coins: -happening.coins });
+        this.warn('caught', words, { beam: this.beam, x: this.placeX(place) });
       },
+      checkPasses: () => this.warn('checkPasses', t('checkPasses'), { beam: this.beam, x: this.placeX(place) }),
     };
     HANDLERS[id]();
   }
@@ -366,6 +396,8 @@ export class PlayScene extends Phaser.Scene {
     const { nameKey, replies } = storyById(story);
     this.speak('answer', this.placeX(seat), nameKey, replies[answer]);
     const figure = this.neighbourFigures[seat];
+    // Osric 收下果子之后，被叫来的探照灯不来了
+    if (answer === 'serve') this.alarm.setVisible(false);
     if (answer !== 'refuse') {
       const { way } = this.state.seats[seat];
       figure.getData('want').setTexture(wantTexture(way)).setVisible(true);
@@ -385,8 +417,8 @@ export class PlayScene extends Phaser.Scene {
     this.speech.setX(Math.min(Math.max(x, NOTICE_LEFT + half), right - half));
   }
 
-  warn(eventId, textKey) {
-    happen(this, eventId, { notice: this.alarm, words: t(textKey) });
+  warn(eventId, words, details = {}) {
+    happen(this, eventId, { ...details, notice: this.alarm, words });
     fitWidth(this.alarm, 40, TUNING.view.width - 2 * NOTICE_LEFT);
   }
 
@@ -429,18 +461,19 @@ export class PlayScene extends Phaser.Scene {
     this.refreshAnswers();
     this.refreshQuestion();
     if (this.morning === null) this.refreshBoard();
-    this.refreshMoths();
+    this.refreshMeter();
     const { servedWays, lostCount, secondsLeft } = state;
     this.updateGround({ servedWays, lostCount, secondsLeft, ending: this.ending, reducedMotion: this.reducedMotion });
   }
 
   refreshShelf() {
-    const { shelf, vineLeft } = this.state;
+    const { shelf, boxLeft } = this.state;
     this.shelfPieces.forEach((image, index) => {
       image.setVisible(index < shelf.length && this.morning === null);
       if (index < shelf.length) image.setTexture(fruitTexture(shelf[index]));
     });
-    this.vinePieces.forEach((image, index) => image.setVisible(index < vineLeft && this.morning === null));
+    this.boxPieces.forEach((image, index) => image.setVisible(index < boxLeft && this.morning === null));
+    this.roofBox.setVisible(this.rules.boxPieces > 0 && this.morning === null);
   }
 
   // 教学的那一行说明怎样回答正在问的人。问的人或者刀的位置改变的时候，这一行才重新写
@@ -478,12 +511,16 @@ export class PlayScene extends Phaser.Scene {
     const { state, rules } = this;
     const x = this.placeX(state.place);
     const piece = pieceUnderKnife(state);
-    const isResting = state.stuckSecondsLeft > 0 || state.restSecondsLeft > 0 || state.moths.coverSecondsLeft > 0;
+    const isResting = state.stuckSecondsLeft > 0 || state.restSecondsLeft > 0;
     const usualLook = isResting ? KNIFE_LOOKS.cooling : KNIFE_LOOKS.normal;
     this.knife.setTexture(this.reducedMotion && isResting ? KNIFE_LOOKS.dash : usualLook).setVisible(!isAsking(facedNeighbour(state)));
     // 现成的果子不用等光：它整个躺在案板上，任何一次按下都把它递出去
-    const isReady = readySource(state) !== null;
+    const source = readySource(state);
+    const isReady = source !== null;
     this.glow.setVisible(piece !== null && !isReady);
+    this.boxFront.setX(x).setVisible(source === 'box');
+    const boardLesson = piece?.way === 'sealed' ? 'sealed' : null;
+    this.lessons.showBoard(isReady ? 'ready' : boardLesson, piece?.cuts);
     if (piece === null) {
       for (const slice of this.slices) slice.setVisible(false);
       return;
@@ -516,30 +553,17 @@ export class PlayScene extends Phaser.Scene {
       .setAlpha(canCut(state) || isUnderKnife ? 1 : 0.6);
   }
 
-  // 灯旁边的飞蛾是一把能数的尺：坐满的时候蛾群出发，先绕着柜台飞，喝过光之后盖住案板。
-  // 减少动态效果时，蛾群停在柜台四周的位置上
-  refreshMoths() {
-    const { moths, elapsedSeconds, place } = this.state;
-    const { perches, arriveSeconds } = this.rules.moths;
-    const isFlying = moths.swarmSecondsLeft !== null;
-    this.perches.forEach((image, index) => {
-      image.setVisible(index < perches).setTexture(index < moths.perched && !isFlying ? 'moth' : 'perch');
+  // 电表的点是一把能数的尺：全亮的时候探照灯被叫来，一个光圈在街上来回找。光圈的位置不说出它什么时候扫过柜台。
+  // 减少动态效果时，光圈停在街道的中间
+  refreshMeter() {
+    const { meter, elapsedSeconds } = this.state;
+    this.meterDots.forEach((image, index) => {
+      image.setVisible(index < this.rules.meter.dots).setTexture(index < meter.lit ? 'dot-lit' : 'dot');
     });
-    const isCovering = moths.coverSecondsLeft > 0;
     const phase = this.reducedMotion ? 0 : elapsedSeconds;
-    const nearness = isFlying && !this.reducedMotion ? 1 - moths.swarmSecondsLeft / arriveSeconds[1] : 1;
-    this.swarm.forEach((image, index) => {
-      image.setVisible(isFlying || isCovering);
-      if (!isFlying && !isCovering) return;
-      const angle = (index / this.swarm.length) * Math.PI * 2;
-      if (isCovering) {
-        image.setPosition(this.placeX(place) + Math.cos(angle) * 88 + Math.sin(phase * 9 + index) * 3, BOARD_Y + Math.sin(angle * 2) * 34).setScale(1.5);
-        return;
-      }
-      const targetX = 640 + Math.cos(angle + phase * 2.4) * 420;
-      const targetY = 330 + Math.sin(angle * 3 + phase * 3) * 90;
-      image.setPosition(LAMP.x + (targetX - LAMP.x) * nearness, LAMP.y + (targetY - LAMP.y) * nearness).setScale(1 + 0.4 * nearness);
-    });
+    this.spot
+      .setVisible(meter.lightSecondsLeft !== null)
+      .setPosition(SPOT.x + Math.sin(phase * 2.6) * SPOT.travelX, SPOT.y + Math.sin(phase * 4.1) * SPOT.travelY);
   }
 
   pauseRound() {

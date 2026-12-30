@@ -39,9 +39,9 @@ export const KEY_OWNERS = {
 
 // 每个动作的控件显示给玩家的名称，值是 locales.js 里的 key。input 是玩家按下开始时使用的输入方式：'keys'（键盘或鼠标）、'touch' 或 'pad'
 export const CONTROL_LABELS = {
-  keys: { cut: 'keySpace', turn: 'keyTurn', answer: 'keyAnswer' },
-  touch: { cut: 'fingerCut', turn: 'fingerTurn', answer: 'fingerAnswer' },
-  pad: { cut: 'padCut', turn: 'padTurn', answer: 'padAnswer' },
+  keys: { cut: 'keySpace', turn: 'keyTurn', answer: 'keyAnswer', sign: 'keyTurn', tool: 'keyAnswer' },
+  touch: { cut: 'fingerCut', turn: 'fingerTurn', answer: 'fingerAnswer', sign: 'fingerAnswer', tool: 'fingerAnswer' },
+  pad: { cut: 'padCut', turn: 'padTurn', answer: 'padAnswer', sign: 'padSign', tool: 'padTool' },
 };
 
 // 四个方向的按键：箭头键与 WASD。action 收到 { x, y }，其中一个是 -1 或 1，另一个是 0

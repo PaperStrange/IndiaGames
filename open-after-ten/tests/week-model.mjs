@@ -52,8 +52,8 @@ export function averageIncome({ hand = 'practised', options = {}, tuning = TUNIN
 
 // 选招牌的打算。每一项是 (week) => 'wild' 或 'sealed'
 const nightOf = (week) => nightById(week.order[week.nightNumber - 1]);
-const MONEY_LINE = { opening: 'wild', 'moth-week': 'sealed', 'weak-power': 'wild', 'swarm-night': 'wild', 'pay-day': 'sealed', rain: 'sealed', 'lights-out': 'wild' };
-const OTHER_LINE = { opening: 'wild', 'moth-week': 'sealed', 'weak-power': 'wild', 'swarm-night': 'sealed', 'pay-day': 'wild', rain: 'wild', 'lights-out': 'sealed' };
+const MONEY_LINE = { opening: 'wild', 'meter-week': 'sealed', 'weak-power': 'wild', inspection: 'wild', 'pay-day': 'sealed', rain: 'sealed', 'lights-out': 'wild' };
+const OTHER_LINE = { opening: 'wild', 'meter-week': 'sealed', 'weak-power': 'wild', inspection: 'sealed', 'pay-day': 'wild', rain: 'wild', 'lights-out': 'sealed' };
 const opposite = { wild: 'sealed', sealed: 'wild' };
 // 最后一夜两块招牌差不多，故事留下的东西决定哪一块更好
 const lastNightSign = (week) => (week.stories.hand.turn === 'wild' ? 'sealed' : 'wild');

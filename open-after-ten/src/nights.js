@@ -8,12 +8,12 @@
 export const NIGHTS = [
   { id: 'opening', news: [], better: null, change() {} },
   {
-    id: 'moth-week',
-    news: ['newsMothsMoney', 'newsMothsOther'],
+    id: 'meter-week',
+    news: ['newsMeterMoney', 'newsMeterOther'],
     better: 'sealed',
     change(rules) {
       rules.ways.sealed.cost -= 2;
-      rules.moths.perches = 3;
+      rules.meter.dots = 3;
     },
   },
   {
@@ -23,19 +23,19 @@ export const NIGHTS = [
     change(rules) {
       rules.ways.wild.pay += 3;
       rules.knife.passSeconds = 2;
-      rules.moths.perches = 2;
-      rules.moths.drinkBlocks = 0;
+      rules.meter.dots = 2;
+      rules.meter.fineCoins = 0;
       rules.maker.wildSeconds *= 2;
       rules.maker.sealedSeconds *= 2;
     },
   },
   {
-    id: 'swarm-night',
-    news: ['newsSwarmMoney', 'newsSwarmOther'],
+    id: 'inspection',
+    news: ['newsInspectionMoney', 'newsInspectionOther'],
     better: 'sealed',
     change(rules) {
       rules.ways.wild.pay += 1;
-      rules.moths.perches = 1;
+      rules.meter.dots = 1;
     },
   },
   {
@@ -44,7 +44,7 @@ export const NIGHTS = [
     better: 'sealed',
     change(rules) {
       rules.ways.sealed.pay += 6;
-      rules.moths.perches = 8;
+      rules.meter.dots = 8;
     },
   },
   {
@@ -54,7 +54,7 @@ export const NIGHTS = [
     change(rules) {
       rules.ways.sealed.pay += 1;
       rules.ways.sealed.arrivalSeconds *= 4;
-      rules.moths.perches = 4;
+      rules.meter.dots = 4;
     },
   },
   {
@@ -62,10 +62,9 @@ export const NIGHTS = [
     news: ['newsLightsMoney', 'newsLightsOther'],
     better: null,
     change(rules) {
-      rules.ways.wild.pay += 1;
-      rules.moths.perches = 2;
-      rules.moths.drinkBlocks = 8;
-      rules.moths.coverSeconds += 2;
+      rules.ways.wild.pay += 2;
+      rules.meter.dots = 2;
+      rules.meter.fineCoins = 25;
     },
   },
 ];
@@ -116,21 +115,22 @@ export function createNightRules(tuning, { nightId, sign, tools = [], gifts = []
     ways: { wild: { ...tuning.ways.wild }, sealed: { ...tuning.ways.sealed } },
     light: tuning.light,
     arrival: tuning.arrival,
-    moths: { ...tuning.moths },
+    meter: { ...tuning.meter },
     maker: { ...tuning.tools.maker },
     shelfPlaces: tuning.shelf.places,
     visitTimes: tuning.visits,
-    vinePieces: 0,
+    boxPieces: 0,
     handPieces: 0,
+    bellSeconds: 0,
   };
   nightById(nightId).change(rules);
   if (tools.includes('second-blade')) rules.ways.sealed.cuts = tuning.tools['second-blade'].sealedCuts;
-  if (gifts.includes('vine') && sign === 'wild') rules.vinePieces = tuning.gifts.vine.pieces;
+  if (gifts.includes('roof-box') && sign === 'wild') rules.boxPieces = tuning.gifts['roof-box'].pieces;
   if (gifts.includes('cutting-hand') && sign === 'sealed') rules.handPieces = tuning.gifts['cutting-hand'].pieces;
-  if (gifts.includes('street-lamp')) rules.moths.perches += tuning.gifts['street-lamp'].morePerches;
-  if (gifts.includes('dark-street')) {
-    rules.ways.wild.pay += tuning.gifts['dark-street'].wildPay;
-    rules.ways.sealed.pay += tuning.gifts['dark-street'].sealedPay;
+  if (gifts.includes('warning-bell')) rules.bellSeconds = tuning.gifts['warning-bell'].secondsBefore;
+  if (gifts.includes('rival-stall')) {
+    rules.ways.wild.pay += tuning.gifts['rival-stall'].wildPay;
+    rules.ways.sealed.pay += tuning.gifts['rival-stall'].sealedPay;
   }
   return rules;
 }

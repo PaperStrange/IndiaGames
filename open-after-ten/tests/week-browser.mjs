@@ -52,7 +52,7 @@ async function checkWeek(browser, seed) {
     await step(RESULT_HOLD_STEPS);
     if (night < SIGNS.length - 1) await startNextRound(page, stepper, CHECKED_MODE);
   }
-  assert.deepEqual(rules.gifts, ['vine', 'street-lamp'], 'both neighbours left their gifts before the last night');
+  assert.deepEqual(rules.gifts, ['roof-box', 'warning-bell'], 'both neighbours left their gifts before the last night');
   assert.deepEqual(rules.tools, ['basket', 'maker']);
 
   const { week, bestCoins, endings } = await readLedger(page);

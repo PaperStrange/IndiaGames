@@ -25,6 +25,7 @@ const LEAVE_TRAVEL = 60;
 //   target     放大片刻的图形或者文字
 //   neighbour  一个邻居的图形，一个 container
 //   mark       刀上面的标记，一个 image
+//   beam       探照灯的光柱，一个 image，x 是刀的位置
 //   data       交给下一个 scene 的数据
 export function happen(scene, id, details = {}) {
   const { sound, effects } = EVENTS[id];
@@ -138,6 +139,19 @@ export const EFFECTS = {
   // 没有等到光的邻居慢慢沉下去
   leaveDark(scene, { milliseconds }, { neighbour }) {
     leave(scene, neighbour, milliseconds, LEAVE_TRAVEL);
+  },
+
+  // 探照灯的光柱从右向左扫过柜台；减少动态效果时，光柱在刀的位置上停留同样的时间
+  sweep(scene, { milliseconds }, { beam, x }) {
+    scene.tweens.killTweensOf(beam);
+    beam.setVisible(true);
+    if (prefersReducedMotion()) {
+      beam.setX(x);
+      scene.time.delayedCall(milliseconds, () => beam.setVisible(false));
+      return;
+    }
+    beam.setX(scene.cameras.main.width);
+    scene.tweens.add({ targets: beam, x: 0, duration: milliseconds, onComplete: () => beam.setVisible(false) });
   },
 
   // 一段文字在它自己的位置显示片刻，然后隐藏

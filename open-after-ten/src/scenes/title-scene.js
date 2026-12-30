@@ -14,7 +14,7 @@ import { createLedger } from '../week.js';
 const NEIGHBOURS = {
   y: 456,
   calm: { x: 190, person: 'baker', part: 'hand', way: 'sealed' },
-  worried: { x: 1080, person: 'lamplighter', part: 'chest', way: 'wild', litCount: 2 },
+  worried: { x: 1080, person: 'reader', part: 'ear', way: 'wild', litCount: 2 },
 };
 const BLINK_MILLISECONDS = 250;
 

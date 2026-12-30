@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { LESSONS, nextLesson } from '../src/lessons.js';
+import { BOARD_LESSONS, LESSONS, nextLesson } from '../src/lessons.js';
 import { LOCALES, resources } from '../src/locales.js';
 
 const ids = LESSONS.map(({ id }) => id);
@@ -17,7 +17,7 @@ test('a lesson a player already did on the way is left out', () => {
 
 test('every lesson names the control of the player in every language', () => {
   for (const locale of LOCALES) {
-    for (const { id, textKey } of LESSONS) {
+    for (const { id, textKey } of [...LESSONS, ...BOARD_LESSONS]) {
       assert.ok(resources[locale].translation[textKey]?.includes('{{control}}'), `${locale}: the text of "${id}" holds {{control}}`);
     }
   }

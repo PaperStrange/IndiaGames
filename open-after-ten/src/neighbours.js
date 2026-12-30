@@ -3,8 +3,8 @@
 // 两种果子：屋顶上长的 wild，与 Tollbright 卖的 sealed
 export const WAYS = ['wild', 'sealed'];
 
-// 邻居身上的机器部分，它们的光会用完。lamp 是 Mirrin 手里提着的灯，chest 是 Osric 胸口的灯
-export const PARTS = ['hand', 'leg', 'eye', 'lamp', 'chest'];
+// 邻居身上的机器部分，它们的光会用完。lamp 是 Mirrin 手里提着的灯，ear 是 Osric 听电表用的耳朵
+export const PARTS = ['hand', 'leg', 'eye', 'lamp', 'ear'];
 const STRANGER_PARTS = ['hand', 'leg', 'eye'];
 
 // 没有名字的邻居
@@ -13,7 +13,7 @@ export const STRANGERS = ['stranger-0', 'stranger-1', 'stranger-2', 'stranger-3'
 // 有名字的邻居：机器部分，与名字在 locales.js 里的 key
 export const NAMED_NEIGHBOURS = {
   baker: { part: 'hand', nameKey: 'nameBaker' },
-  lamplighter: { part: 'chest', nameKey: 'nameLamplighter' },
+  reader: { part: 'ear', nameKey: 'nameReader' },
   reseller: { part: 'lamp', nameKey: 'nameReseller', way: 'wild', lineKey: 'regularReseller' },
   poster: { part: 'eye', nameKey: 'namePoster', way: 'sealed', lineKey: 'regularPoster' },
 };

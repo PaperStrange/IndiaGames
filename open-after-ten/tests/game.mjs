@@ -24,11 +24,15 @@ export const PLAYER_TEXTURES = [{ usual: 'knife', cooling: 'knife-cooling', acti
 export const MARK_TEXTURES = ['refused'];
 
 // 场地上其余图形的 texture。FIELD_TEXTURES 是玩家什么也不做时也会出现的图形，burst 只在一个事件之后短暂出现
-export const FIELD_TEXTURES = ['body-0', 'fruit-wild', 'glow', 'perch'];
+export const FIELD_TEXTURES = ['body-0', 'fruit-wild', 'glow', 'meter', 'dot'];
 export const THING_TEXTURES = [
   ...['none', ...Object.keys(TUNING.tools)].map((toolId) => `tool-${toolId}`),
-  'moth',
-  'lamp',
+  'meter',
+  'dot-lit',
+  'spot',
+  'roof-box',
+  'warning-bell',
+  'rival-stall',
   ...WAYS.flatMap((way) => [`want-${way}`, `fruit-${way}`, ...PARTS.map((part) => `part-${part}-${way}-${TUNING.light.blocks}`)]),
   'glow',
   'burst',
@@ -57,7 +61,7 @@ export function createBot() {
 }
 
 // src/sounds.js 里 SOUNDS 的名称。LOUD_SOUNDS 必须明显比音乐大，也比一刀大
-export const LOUD_SOUNDS = ['sale', 'lightOut', 'over'];
+export const LOUD_SOUNDS = ['sale', 'lightOut', 'check', 'over'];
 
 // 以下的函数在页面里执行，由 installGameReader 放进每一个页面。检查与页面里的记录器都通过它们认识游戏。
 //
@@ -117,12 +121,13 @@ function endRound(reason) {
 // listFigures() 返回此刻画在场地上的 Phaser 对象，文字不在里面：
 //   players  按玩家编号排列的刀
 //   marks    画在刀上面的标记，每一项是 { object, player, under }，under 是标记下面的图形
-//   others   其余的图形：邻居的三个部分、果子的每一条、光、店里的东西、飞蛾与静止的爆发图形
+//   others   其余的图形：邻居的三个部分、果子的每一条、光、店里的东西、电表、探照灯的光圈与静止的爆发图形
 function listFigures() {
   const play = window.game.scene.getScene('play');
   const stillBursts = window.describeEffects().effects.filter(({ kind }) => kind === 'still burst');
   const parts = play.neighbourFigures.flatMap((figure) => (figure === null ? [] : figure.list));
-  const shop = [...play.shelfPieces, ...play.vinePieces, ...play.toolImages, ...play.perches, ...play.swarm];
+  const box = [...play.boxPieces, play.roofBox, play.boxFront];
+  const shop = [...play.shelfPieces, ...box, ...play.toolImages, play.meterBox, ...play.meterDots, play.spot, play.osricGift];
   const others = [...parts, ...play.slices, play.glow, ...shop, ...stillBursts.map(({ object }) => object)];
   return {
     players: [play.knife],

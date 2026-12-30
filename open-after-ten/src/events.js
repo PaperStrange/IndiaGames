@@ -32,7 +32,7 @@ export const EVENTS = {
   stockPaid: { sound: 'choose', effects: { notice: { milliseconds: 1000 } } },
   // 现在按刀没有作用
   refused: { sound: 'refuse', effects: { mark: { milliseconds: 300 } } },
-  // 现成的果子放上架子：玩家切好的，或者机器做好的；从架子与藤上递出去
+  // 现成的果子放上架子：玩家切好的，或者机器做好的；从架子与箱子里递出去
   shelved: { sound: 'shelve', effects: { pop: { milliseconds: 160 } } },
   made: { sound: 'made', effects: { pop: { milliseconds: 260 } } },
   handed: { sound: 'shelve', effects: { chop: { milliseconds: 60 } } },
@@ -40,11 +40,14 @@ export const EVENTS = {
   sale: { sound: 'sale', effects: { leaveLit: { milliseconds: 420 }, words: { role: 'gain', size: 40 } } },
   // 一个邻居身上的光熄灭，这个人离开
   lightOut: { sound: 'lightOut', effects: { leaveDark: { milliseconds: 900 }, words: { role: 'loss', size: 30 }, shake: { milliseconds: 160, strength: 0.005 } } },
-  // 灯旁边只差一只飞蛾；坐满了，蛾群出发；它们喝了邻居的光，或者飞过去
-  swarmNear: { sound: 'choose', effects: { notice: { milliseconds: 2500 } } },
-  swarm: { sound: 'swarm', effects: { notice: { milliseconds: 4000 } } },
-  swarmDrinks: { sound: 'swarmDrinks', effects: { notice: { milliseconds: 2500 }, shake: { milliseconds: 260, strength: 0.008 } } },
-  swarmPasses: { sound: 'swarmPasses', effects: { notice: { milliseconds: 900 } } },
+  // 这个人的光已经不到一半，所以少付钱
+  latePay: { sound: 'choose', effects: { notice: { milliseconds: 1400 } } },
+  // 电表只差一个点；点全亮了，探照灯被叫来，这一行一直显示到它扫过柜台；Osric 的铃先响；它看见 wild，或者什么也没有看见
+  checkNear: { sound: 'choose', effects: { notice: { milliseconds: 2500 } } },
+  check: { sound: 'check', effects: { notice: { milliseconds: 7000 } } },
+  bell: { sound: 'bell', effects: { notice: { milliseconds: 3500 } } },
+  caught: { sound: 'caught', effects: { sweep: { milliseconds: 700 }, notice: { milliseconds: 2500 }, shake: { milliseconds: 260, strength: 0.008 } } },
+  checkPasses: { sound: 'checkPasses', effects: { sweep: { milliseconds: 700 }, notice: { milliseconds: 1200 } } },
   // 一夜结束。停顿一下，让玩家看到最后一刻，然后显示账本
   over: { sound: 'over', effects: { openScene: { key: 'over', delayMilliseconds: 700 } } },
 };

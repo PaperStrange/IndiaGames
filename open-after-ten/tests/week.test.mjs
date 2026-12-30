@@ -41,19 +41,19 @@ for (const hand of HAND_IDS) {
       assert.ok(first >= second, `${gifts.join(' and ')}: ${sign} ${first.toFixed(0)}, ${other} ${second.toFixed(0)}`);
       return first / second;
     };
-    assert.ok(lead(['vine', 'street-lamp'], 'wild', 'sealed') >= PLAN_LEAD);
-    assert.ok(lead(['cutting-hand', 'dark-street'], 'sealed', 'wild') >= LEAD);
+    assert.ok(lead(['roof-box', 'warning-bell'], 'wild', 'sealed') >= PLAN_LEAD);
+    assert.ok(lead(['cutting-hand', 'rival-stall'], 'sealed', 'wild') >= LEAD);
   });
 }
 
-test('turning away from the swarm earns more on the last night', () => {
-  const [away, on] = [true, false].map((dodgesMoths) => averageIncome({ nightId: 'lights-out', sign: 'wild', options: { dodgesMoths } }, NIGHTS_PER_CELL));
+test('turning away from the search light earns more on the last night', () => {
+  const [away, on] = [true, false].map((dodgesCheck) => averageIncome({ nightId: 'lights-out', sign: 'wild', options: { dodgesCheck } }, NIGHTS_PER_CELL));
   assert.ok(away > on, `turning away ${away.toFixed(0)}, cutting on ${on.toFixed(0)}`);
 });
 
 test('a night changes only its own copy of the rules', () => {
   const before = structuredClone(TUNING);
-  for (const { id } of NIGHTS) createNightRules(TUNING, { nightId: id, sign: 'wild', tools: ['second-blade'], gifts: ['dark-street', 'street-lamp'] });
+  for (const { id } of NIGHTS) createNightRules(TUNING, { nightId: id, sign: 'wild', tools: ['second-blade'], gifts: ['rival-stall', 'warning-bell'] });
   assert.deepEqual(TUNING, before);
 });
 

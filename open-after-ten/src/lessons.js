@@ -14,8 +14,14 @@ export const LESSONS = [
   { id: 'turn', control: 'turn', textKey: 'lessonTurn' },
 ];
 
+// 只在案板上出现某一种果子的时候才有用的教学：第一件 sealed，第一件现成的果子。玩家做到一次之后不再出现
+export const BOARD_LESSONS = [
+  { id: 'sealed', control: 'cut', textKey: 'lessonSealed' },
+  { id: 'ready', control: 'cut', textKey: 'lessonReady' },
+];
+
 const TEXT_SIZE = 32;
-const BOTTOM_MARGIN = 20;
+const BOTTOM_MARGIN = 3;
 // 两边留给柜台上的工具
 const SIDE_MARGIN = 200;
 const LESSON_DEPTH = 10;
@@ -32,17 +38,28 @@ export function addLessons(scene, labels, learned) {
 
   // 有客人在等回答的时候是 { textKey, control, name }，其他时候是 null
   let question = null;
+  // 案板上的果子：{ id, cuts }，id 是 BOARD_LESSONS 的一项，没有的时候是 null
+  let board = null;
+
+  const boardLesson = () => (board === null || learned.has(board.id) ? null : BOARD_LESSONS.find(({ id }) => id === board.id));
 
   const show = () => {
-    const line = question ?? nextLesson(learned);
+    const line = question ?? boardLesson() ?? nextLesson(learned);
     text.setVisible(line !== undefined);
     if (line === undefined) return;
-    text.setText(t(line.textKey, { control: t(labels[line.control]), name: line.name }));
+    text.setText(t(line.textKey, { control: t(labels[line.control]), name: line.name, cuts: board?.cuts }));
     fitWidth(text, TEXT_SIZE, width - 2 * SIDE_MARGIN);
   };
 
+  // 案板上的果子改变的时候调用
+  const showBoard = (id, cuts) => {
+    if (id === (board?.id ?? null)) return;
+    board = id === null ? null : { id, cuts };
+    show();
+  };
+
   const learn = (id) => {
-    if (!LESSONS.some((lesson) => lesson.id === id)) throw new Error(`Unknown lesson "${id}"`);
+    if (![...LESSONS, ...BOARD_LESSONS].some((lesson) => lesson.id === id)) throw new Error(`Unknown lesson "${id}"`);
     if (learned.has(id)) return;
     learned.add(id);
     show();
@@ -58,5 +75,5 @@ export function addLessons(scene, labels, learned) {
   };
 
   show();
-  return { text, learn, show, showQuestion };
+  return { text, learn, show, showQuestion, showBoard };
 }

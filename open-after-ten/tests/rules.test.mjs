@@ -20,7 +20,7 @@ import {
 import { TUNING } from '../src/tuning.js';
 
 const STEP = 1 / 60;
-const { knife, ways, light, arrival, moths } = TUNING;
+const { knife, ways, light, arrival, meter } = TUNING;
 // 每一个随机的数都在中间
 const half = () => 0.5;
 const nightRules = (settings = {}) => createNightRules(TUNING, { nightId: 'opening', sign: 'wild', ...settings });
@@ -161,20 +161,24 @@ test('the shelf takes pieces of the sign ahead, up to its places, and any press 
   assert.deepEqual(served.round.shelf, ['wild']);
 });
 
-test('a wild cut brings a moth, a sealed piece sends one away, and a ready piece changes nothing', () => {
-  const start = withSeats(['wild', 'sealed', 'wild'], WILD_RULES, { shelf: ['wild'] });
+const litMeter = (lit) => ({ meter: { lit, lightSecondsLeft: null, hasRung: false } });
+
+test('a wild sale lights a dot of the meter, a sealed sale puts one out, and a ready piece counts like a fresh one', () => {
   const wild = cut(withSeats(['wild', 'sealed', null]), 1).round;
-  assert.equal(wild.moths.perched, 1);
-  assert.equal(cut(turnTo(wild, 1).round, ways.sealed.cuts).round.moths.perched, 0);
-  assert.equal(pressKnife(start, WILD_RULES, half).round.moths.perched, 0);
+  assert.equal(wild.meter.lit, 1);
+  assert.equal(cut(turnTo(wild, 1).round, ways.sealed.cuts).round.meter.lit, 0);
+  assert.equal(cut(withSeats(['sealed', null, null]), ways.sealed.cuts).round.meter.lit, 0, 'the meter never shows less than no dot');
+  const ready = withSeats(['wild', null, null], WILD_RULES, { shelf: ['wild'] });
+  assert.equal(pressKnife(ready, WILD_RULES, half).round.meter.lit, 1);
 });
 
-const beforeSwarm = (seated, rules = WILD_RULES) => withSeats(seated, rules, { moths: { perched: rules.moths.perches - 1, swarmSecondsLeft: null, coverSecondsLeft: 0 } });
+const beforeCheck = (seated, rules = WILD_RULES, changes = {}) => withSeats(seated, rules, { ...litMeter(rules.meter.dots - 1), ...changes });
 
-test('the wild cut that leaves one place at the lamp gives a warning, once', () => {
-  const twoLeft = { moths: { perched: WILD_RULES.moths.perches - 2, swarmSecondsLeft: null, coverSecondsLeft: 0 } };
-  assert.deepEqual(ids(cut(withSeats(['wild', null, null], WILD_RULES, twoLeft), 1).happenings).slice(-3), ['cut', 'sale', 'swarmNear']);
-  assert.ok(!ids(cut(beforeSwarm(['sealed', null, null]), ways.sealed.cuts).happenings).includes('swarmNear'));
+test('the wild sale that leaves one dot dark gives a warning, and a sealed sale at the same dot gives none', () => {
+  const twoDark = litMeter(WILD_RULES.meter.dots - 2);
+  assert.deepEqual(ids(cut(withSeats(['wild', null, null], WILD_RULES, twoDark), 1).happenings).slice(-3), ['cut', 'sale', 'checkNear']);
+  const full = litMeter(WILD_RULES.meter.dots);
+  assert.ok(!ids(cut(withSeats(['sealed', null, null], WILD_RULES, full), ways.sealed.cuts).happenings).includes('checkNear'));
 });
 
 test('an empty till loses nothing when a neighbour leaves, and the happening says so', () => {
@@ -184,27 +188,33 @@ test('an empty till loses nothing when a neighbour leaves, and the happening say
   assert.equal(Math.abs(happenings[0].coins), 0);
 });
 
-test('a full lamp sends the swarm; over an open wild piece it drinks light and covers the board', () => {
-  const { round, happenings } = cut(beforeSwarm(['wild', 'wild', 'wild']), 1);
-  assert.deepEqual(ids(happenings).slice(-3), ['cut', 'sale', 'swarm']);
-  assert.ok(round.moths.swarmSecondsLeft >= moths.arriveSeconds[0] && round.moths.swarmSecondsLeft <= moths.arriveSeconds[1]);
-  const facing = turnTo(round, 1).round;
-  const before = advance(facing, round.moths.swarmSecondsLeft - 2 * STEP).round;
-  const after = advance(before, 4 * STEP);
-  assert.ok(ids(after.happenings).includes('swarmDrinks'));
-  const left = after.round.seats[2] === null ? 0 : litBlocks(after.round.seats[2], WILD_RULES);
-  assert.ok(litBlocks(before.seats[2], WILD_RULES) - left >= Math.min(litBlocks(before.seats[2], WILD_RULES), moths.drinkBlocks));
-  assert.equal(canCut(after.round), false, 'the moths cover the board');
-  assert.equal(after.round.moths.coverSecondsLeft > moths.coverSeconds - 1, true);
+test('a full meter calls the search light; a wild piece in its sight costs the fine, and the customer stays', () => {
+  const { round, happenings } = cut(beforeCheck(['wild', 'wild', null], WILD_RULES, { coins: 100 }), 1);
+  assert.deepEqual(ids(happenings).slice(-3), ['cut', 'sale', 'check']);
+  const { lightSecondsLeft } = round.meter;
+  assert.ok(lightSecondsLeft >= meter.lightSeconds[0] && lightSecondsLeft <= meter.lightSeconds[1]);
+  const facing = { ...turnTo(round, 1).round, shelf: ['wild', 'sealed'] };
+  const after = advance(facing, lightSecondsLeft + STEP);
+  assert.deepEqual(after.happenings, [{ id: 'caught', place: 1, coins: -meter.fineCoins }]);
+  assert.equal(after.round.coins, facing.coins - meter.fineCoins);
+  assert.equal(facedNeighbour(after.round).way, 'wild');
+  assert.deepEqual(after.round.shelf, ['sealed'], 'the search takes the wild fruit of the shelf');
+  assert.deepEqual([after.round.meter.lit, after.round.meter.lightSecondsLeft], [0, null]);
 });
 
-test('the swarm passes a player who turned to a sealed customer or to the shelf', () => {
+test('a till with less than the fine loses what it holds', () => {
+  const called = withSeats(['wild', null, null], WILD_RULES, { coins: 4, meter: { lit: meter.dots, lightSecondsLeft: STEP / 2, hasRung: false } });
+  const { round, happenings } = advance(called, STEP);
+  assert.deepEqual([round.coins, happenings[0].coins], [0, -4]);
+});
+
+test('the search finds nothing when the knife faces a sealed customer or the shelf', () => {
   for (const place of [1, SHELF]) {
-    const away = turnTo(cut(beforeSwarm(['wild', 'sealed', null]), 1).round, place).round;
-    const { happenings, round } = advance(away, moths.arriveSeconds[1]);
-    assert.ok(ids(happenings).includes('swarmPasses'), `place ${place}`);
-    assert.equal(round.moths.coverSecondsLeft, 0);
-    assert.equal(round.moths.perched, 0);
+    const away = turnTo(cut(beforeCheck(['wild', 'sealed', null]), 1).round, place).round;
+    const { happenings, round } = advance(away, meter.lightSeconds[1] + STEP);
+    assert.ok(ids(happenings).includes('checkPasses'), `place ${place}`);
+    assert.equal(round.coins, away.coins);
+    assert.equal(round.meter.lit, 0);
   }
 });
 
@@ -228,11 +238,27 @@ test('hand, maker and basket together never put more on the shelf than its place
   }
 });
 
-test('the gifts: the vine hands over wild pieces without a cut, the hand joins the first cut of a sealed piece', () => {
-  const vine = nightRules({ gifts: ['vine'] });
-  const served = pressKnife(withSeats(['wild', null, null], vine), vine, half);
+test('the roof box hands over wild pieces without a cut, and the search does not see them', () => {
+  const box = nightRules({ gifts: ['roof-box'] });
+  const start = withSeats(['wild', 'wild', null], box);
+  const served = pressKnife(start, box, half);
   assert.deepEqual(ids(served.happenings), ['handed', 'sale']);
-  assert.equal(served.round.vineLeft, TUNING.gifts.vine.pieces - 1);
+  assert.equal(served.round.boxLeft, TUNING.gifts['roof-box'].pieces - 1);
+  const called = { ...start, meter: { lit: meter.dots, lightSecondsLeft: STEP / 2, hasRung: false } };
+  assert.deepEqual(ids(advance(called, STEP, box).happenings), ['checkPasses']);
+  assert.deepEqual(ids(advance({ ...called, boxLeft: 0 }, STEP, box).happenings), ['caught']);
+});
+
+test('the warning bell rings once, a fixed time before the light', () => {
+  const rules = nightRules({ gifts: ['warning-bell'] });
+  const { secondsBefore } = TUNING.gifts['warning-bell'];
+  const called = withSeats([null, null, null], rules, { meter: { lit: meter.dots, lightSecondsLeft: 5, hasRung: false } });
+  const early = advance(called, 5 - secondsBefore - 2 * STEP, rules);
+  assert.deepEqual(ids(early.happenings), []);
+  assert.deepEqual(ids(advance(early.round, secondsBefore + 4 * STEP, rules).happenings), ['bell', 'checkPasses']);
+});
+
+test('the hand joins the first cut of a sealed piece', () => {
   const hand = nightRules({ sign: 'sealed', gifts: ['cutting-hand'] });
   const { round, happenings } = cut(withSeats(['sealed', null, null], hand), ways.sealed.cuts - 1, hand);
   assert.equal(happenings[0].isHelped, true);
@@ -240,22 +266,22 @@ test('the gifts: the vine hands over wild pieces without a cut, the hand joins t
   assert.equal(round.handLeft, TUNING.gifts['cutting-hand'].pieces - 1);
 });
 
-const VISIT = { second: 0, story: 'lamp', beat: 'ask', person: 'lamplighter', lineKey: 'lampAsk', answers: ['serve', 'refuse'] };
+const VISIT = { second: 0, story: 'meter', beat: 'ask', person: 'reader', lineKey: 'meterAsk', answers: ['serve', 'refuse'] };
 
-test('a story customer waits for an answer: serving is a gift that sends the moths away, refusing frees the place', () => {
+test('the meter reader waits for an answer: his fruit is free and clears the meter, refusing frees the place', () => {
   const rules = nightRules({ visits: [VISIT] });
-  const start = { ...withSeats([null, null, null], rules), moths: { perched: 4, swarmSecondsLeft: null, coverSecondsLeft: 0 }, visitsLeft: [VISIT] };
+  const start = { ...withSeats([null, null, null], rules), meter: { lit: 6, lightSecondsLeft: 4, hasRung: false }, visitsLeft: [VISIT] };
   const asked = advance(start, STEP, rules);
   assert.deepEqual(ids(asked.happenings), ['visit']);
   assert.equal(pressKnife(asked.round, rules, half).happenings[0].id, 'refused', 'the knife waits for the answer');
   const served = answerVisit(asked.round, 0, rules).round;
-  assert.deepEqual(served.told, [{ story: 'lamp', beat: 'ask', answer: 'serve' }]);
-  assert.equal(served.moths.perched, 0);
+  assert.deepEqual(served.told, [{ story: 'meter', beat: 'ask', answer: 'serve' }]);
+  assert.deepEqual([served.meter.lit, served.meter.lightSecondsLeft], [0, null], 'the called search stays away');
   const after = cut(served, 1, rules).round;
-  assert.deepEqual([after.coins, after.moths.perched, after.servedWays.length], [10, 0, 1]);
+  assert.deepEqual([after.coins, after.meter.lit, after.servedWays.length], [10, 0, 1]);
   const refused = answerVisit(asked.round, 1, rules).round;
   assert.equal(facedNeighbour(refused), null);
-  assert.deepEqual(refused.told, [{ story: 'lamp', beat: 'ask', answer: 'refuse' }]);
+  assert.deepEqual(refused.told, [{ story: 'meter', beat: 'ask', answer: 'refuse' }]);
 });
 
 test('a story customer who gets no answer leaves without a cost and has told nothing', () => {

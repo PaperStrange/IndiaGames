@@ -26,10 +26,10 @@ for (const plan of Object.keys(PLANS)) {
   console.log(`| ${plan} | ${cells.join(' | ')} |`);
 }
 const GIFT_PAIRS = [
-  ['vine', 'street-lamp'],
-  ['cutting-hand', 'dark-street'],
-  ['cutting-hand', 'street-lamp'],
-  ['vine', 'dark-street'],
+  ['roof-box', 'warning-bell'],
+  ['cutting-hand', 'rival-stall'],
+  ['cutting-hand', 'warning-bell'],
+  ['roof-box', 'rival-stall'],
 ];
 console.log('\n| Night 7 with two gifts, no tools | Practised, wild / sealed | Newcomer, wild / sealed |\n|---|---|---|');
 for (const gifts of GIFT_PAIRS) {
@@ -39,9 +39,9 @@ for (const gifts of GIFT_PAIRS) {
   console.log(`| ${gifts.join(' and ')} | ${cells.join(' | ')} |`);
 }
 
-console.log('\n| Wild sign while the swarm flies | Turns away | Cuts on |\n|---|---|---|');
-for (const nightId of ['opening', 'moth-week', 'weak-power', 'swarm-night', 'lights-out']) {
-  const cells = [true, false].map((dodgesMoths) => averageIncome({ nightId, sign: 'wild', options: { dodgesMoths } }, nightCount).toFixed(0));
+console.log('\n| Wild sign after CHECK! | Turns away | Cuts on |\n|---|---|---|');
+for (const nightId of ['opening', 'meter-week', 'inspection', 'lights-out']) {
+  const cells = [true, false].map((dodgesCheck) => averageIncome({ nightId, sign: 'wild', options: { dodgesCheck } }, nightCount).toFixed(0));
   console.log(`| ${nightId} | ${cells.join(' | ')} |`);
 }
 

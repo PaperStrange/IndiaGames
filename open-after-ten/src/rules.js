@@ -16,12 +16,14 @@ export const SEAT_COUNT = 3;
 //   glowSeconds  果子放到刀下面之后经过的时间
 //   stuckSecondsLeft, restSecondsLeft  刀还要卡住、还要休息多久
 //   nextArrivalSeconds, makerSeconds   下一个人还有多久到，机器做好下一件还要多久
-//   moths        { perched, swarmSecondsLeft, coverSecondsLeft }：灯旁边坐着几只飞蛾；蛾群多久之后落下，没有出发的时候是 null；
-//                喝过光的蛾群还要盖住案板多久
-//   vineLeft, handLeft                 藤上还剩几件，Wenna 的手今晚还能帮几次
+//   meter        { lit, lightSecondsLeft, hasRung }：电表上亮着几个点；探照灯多久之后扫过柜台，没有被叫来的时候是 null；
+//                Osric 的铃有没有为这一次响过
+//   boxLeft, handLeft                  柜台下面的箱子里还剩几件，Wenna 的手今晚还能帮几次
 //   visitsLeft   还没有来的有故事的客人；told 是今晚说出了的 beat：[{ story, beat, answer }]
 //   regularsSeen 今晚来过的 REGULARS
 //   coins, servedWays, lostCount, cleanCuts, dullCuts
+const QUIET_METER = { lit: 0, lightSecondsLeft: null, hasRung: false };
+
 export function createRoundState(rules, coins) {
   return {
     secondsLeft: rules.seconds,
@@ -36,8 +38,8 @@ export function createRoundState(rules, coins) {
     restSecondsLeft: 0,
     nextArrivalSeconds: rules.arrival.firstSeconds,
     makerSeconds: rules.maker[`${rules.sign}Seconds`],
-    moths: { perched: 0, swarmSecondsLeft: null, coverSecondsLeft: 0 },
-    vineLeft: rules.vinePieces,
+    meter: QUIET_METER,
+    boxLeft: rules.boxPieces,
     handLeft: rules.handPieces,
     visitsLeft: rules.visits,
     told: [],
@@ -75,19 +77,21 @@ export function secondsToPass({ glowSeconds }, { knife: { passSeconds } }) {
 
 export const isGlowUnderKnife = (round, rules) => Math.abs(secondsToPass(round, rules)) <= rules.knife.cleanSeconds;
 
-export const isKnifeFree = (round) =>
-  !round.finished && round.stuckSecondsLeft === 0 && round.restSecondsLeft === 0 && round.moths.coverSecondsLeft === 0;
+export const isKnifeFree = (round) => !round.finished && round.stuckSecondsLeft === 0 && round.restSecondsLeft === 0;
 
-// 刀能够落下：案板上有果子，刀没有卡住，也不在休息，飞蛾没有盖住案板
+// 刀能够落下：案板上有果子，刀没有卡住，也不在休息
 export const canCut = (round) => isKnifeFree(round) && pieceUnderKnife(round) !== null;
 
-// 刀前面的邻居想要的果子有一件现成的：藤上的先用，然后是架子上的。这时任何一次按下都把它递过去
+// 刀前面的邻居想要的果子有一件现成的：箱子里的先用，然后是架子上的。这时任何一次按下都把它递过去
 export function readySource(round) {
   const neighbour = facedNeighbour(round);
   if (neighbour === null || isAsking(neighbour)) return null;
-  if (neighbour.way === 'wild' && round.vineLeft > 0) return 'vine';
+  if (neighbour.way === 'wild' && round.boxLeft > 0) return 'box';
   return round.shelf.includes(neighbour.way) ? 'shelf' : null;
 }
+
+// 探照灯此刻看得见刀下面的 wild。箱子里的果子在柜台下面，灯看不见它
+export const isWildInSight = (round) => pieceUnderKnife(round)?.way === 'wild' && readySource(round) !== 'box';
 
 export const lightShare = ({ lightSecondsLeft, lightSeconds }) => lightSecondsLeft / lightSeconds;
 
@@ -122,11 +126,11 @@ function nextArrivalDelay(elapsedSeconds, { ways, sign, arrival }, random) {
 
 // 以下的函数改变 next，它是这一步里新建的 round
 
-// 每个坐着的邻居失去 secondsOf(neighbour) 秒的光，光熄灭的人离开
-function drainLight(next, secondsOf, rules, happenings) {
+// 每个坐着的邻居失去 seconds 秒的光，光熄灭的人离开
+function drainLight(next, seconds, rules, happenings) {
   next.seats = next.seats.map((neighbour, seat) => {
     if (neighbour === null) return null;
-    const lightSecondsLeft = Math.max(0, neighbour.lightSecondsLeft - secondsOf(neighbour));
+    const lightSecondsLeft = Math.max(0, neighbour.lightSecondsLeft - seconds);
     if (lightSecondsLeft > 0) return { ...neighbour, lightSecondsLeft };
     // 有故事的客人离开的时候不带走钱，明天晚上再来
     const coins = neighbour.visit === null ? Math.min(next.coins, rules.light.lostCoins) : 0;
@@ -177,28 +181,27 @@ function receiveCustomer(next, seconds, rules, random, happenings) {
   happenings.push({ id: 'arrive', seat, neighbour });
 }
 
-// 蛾群落下。刀下面摆着 wild 的时候它们喝每个人的光，也喝掉架子上的 wild；没有 wild 摆着的时候飞过去
-function moveMoths(next, seconds, rules, happenings) {
-  const { swarmSecondsLeft } = next.moths;
-  next.moths = { ...next.moths, coverSecondsLeft: Math.max(0, next.moths.coverSecondsLeft - seconds) };
-  if (swarmSecondsLeft === null) return;
-  const left = swarmSecondsLeft - seconds;
-  const { drinkBlocks } = rules.moths;
+// 被叫来的探照灯走近，然后扫过柜台。它拿走架子上的 wild；看见刀下面的 wild 时也拿走那一件，店铺付罚金，邻居留下来继续等。
+// 之后电表从 0 开始
+function moveSearchLight(next, seconds, rules, happenings) {
+  const { lightSecondsLeft } = next.meter;
+  if (lightSecondsLeft === null) return;
+  const left = lightSecondsLeft - seconds;
   if (left > 0) {
-    next.moths = { ...next.moths, swarmSecondsLeft: left };
+    const isRinging = rules.bellSeconds > 0 && !next.meter.hasRung && left <= rules.bellSeconds;
+    next.meter = { ...next.meter, lightSecondsLeft: left, hasRung: next.meter.hasRung || isRinging };
+    if (isRinging) happenings.push({ id: 'bell' });
     return;
   }
-  const isDrinking = drinkBlocks > 0 && pieceUnderKnife(next)?.way === 'wild';
-  // 喝过光的蛾群盖住案板，这段时间里刀不能落下
-  next.moths = { perched: 0, swarmSecondsLeft: null, coverSecondsLeft: isDrinking ? rules.moths.coverSeconds : 0 };
-  happenings.push({ id: isDrinking ? 'swarmDrinks' : 'swarmPasses' });
-  if (!isDrinking) return;
+  const { place } = next;
+  const isCaught = isWildInSight(next);
+  const fine = isCaught ? Math.min(next.coins, rules.meter.fineCoins) : 0;
+  next.meter = QUIET_METER;
   next.shelf = next.shelf.filter((way) => way !== 'wild');
-  // 光被喝完的人离开；有故事的客人总是留下最后的一点光
-  drainLight(next, ({ visit, lightSeconds, lightSecondsLeft }) => {
-    const drunkSeconds = (drinkBlocks / rules.light.blocks) * lightSeconds;
-    return visit === null ? drunkSeconds : Math.min(drunkSeconds, lightSecondsLeft / 2);
-  }, rules, happenings);
+  next.coins -= fine;
+  // 新的一件果子放上案板，光从头开始走
+  if (isCaught) next.glowSeconds = 0;
+  happenings.push(isCaught ? { id: 'caught', place, coins: -fine } : { id: 'checkPasses', place });
 }
 
 // 架子前面正在切的那一件已经占着一个位置
@@ -214,9 +217,9 @@ function runMaker(next, seconds, rules, happenings) {
   happenings.push({ id: 'made', way: rules.sign });
 }
 
-// 刀停在架子前面的时候，案板上放好招牌上的那一种果子。蛾群飞着的时候 wild 收在架子下面，所以转到架子前面总是安全的
+// 刀停在架子前面的时候，案板上放好招牌上的那一种果子。探照灯要来的时候 wild 收在架子下面，所以转到架子前面总是安全的
 function prepareShelfPiece(next, rules) {
-  if (rules.sign === 'wild' && next.moths.swarmSecondsLeft !== null) {
+  if (rules.sign === 'wild' && next.meter.lightSecondsLeft !== null) {
     next.shelfPiece = null;
     return;
   }
@@ -236,13 +239,13 @@ export function advanceRound(round, seconds, rules, random) {
     stuckSecondsLeft: Math.max(0, round.stuckSecondsLeft - seconds),
     restSecondsLeft: Math.max(0, round.restSecondsLeft - seconds),
   };
-  drainLight(next, () => seconds, rules, happenings);
+  drainLight(next, seconds, rules, happenings);
   receiveVisit(next, rules, random, happenings);
   receiveCustomer(next, seconds, rules, random, happenings);
   prepareShelfPiece(next, rules);
-  moveMoths(next, seconds, rules, happenings);
-  runMaker(next, seconds, rules, happenings);
   next.glowSeconds = hadPiece && pieceUnderKnife(next) !== null ? round.glowSeconds + seconds : 0;
+  moveSearchLight(next, seconds, rules, happenings);
+  runMaker(next, seconds, rules, happenings);
   return { round: next, happenings };
 }
 
@@ -262,20 +265,27 @@ export function turnBy(round, direction) {
   return turnTo(round, direction < 0 ? SHELF : round.place);
 }
 
-// 光只从切开的 wild 里漏出来：刀切完一件 wild 来一只飞蛾，切完一件 sealed 走一只。现成的果子不改变飞蛾
-function countMoths(moths, way, rules, random) {
-  if (moths.swarmSecondsLeft !== null) return moths;
-  const perched = Math.max(0, moths.perched + (way === 'wild' ? 1 : -1));
-  return { ...moths, perched, swarmSecondsLeft: perched >= rules.moths.perches ? between(rules.moths.arriveSeconds, random) : null };
+// 电表数卖出的果子，现切的与现成的一样：wild 亮一个点，sealed 灭一个点。点全亮的时候探照灯被叫来，它来之前电表不再数
+function countSale(meter, way, rules, random) {
+  if (meter.lightSecondsLeft !== null) return meter;
+  const lit = Math.max(0, meter.lit + (way === 'wild' ? 1 : -1));
+  return { ...meter, lit, lightSecondsLeft: lit >= rules.meter.dots ? between(rules.meter.lightSeconds, random) : null };
 }
 
-// 刀前面的邻居得到果子，付钱离开
-function handOver(round, rules) {
+// 一次卖出之后电表说的话：还差一个点，或者点已经全亮
+function meterNews(before, after, { meter: { dots } }) {
+  if (before.lightSecondsLeft === null && after.lightSecondsLeft !== null) return [{ id: 'check' }];
+  return after.lit > before.lit && after.lit === dots - 1 ? [{ id: 'checkNear' }] : [];
+}
+
+// 刀前面的邻居得到果子，付钱离开。送给 Osric 的果子不经过电表
+function handOver(round, rules, random) {
   const seat = round.place;
   const neighbour = facedNeighbour(round);
   const isGift = neighbour.answer === 'serve';
   const thanks = !isGift && lightShare(neighbour) > rules.light.thanksLightShare ? rules.light.thanksCoins : 0;
   const coins = isGift ? 0 : rules.ways[neighbour.way].pay + thanks;
+  const meter = isGift ? round.meter : countSale(round.meter, neighbour.way, rules, random);
   return {
     round: {
       ...round,
@@ -283,9 +293,10 @@ function handOver(round, rules) {
       glowSeconds: 0,
       restSecondsLeft: rules.knife.restSeconds,
       coins: round.coins + coins,
+      meter,
       servedWays: [...round.servedWays, neighbour.way],
     },
-    happening: { id: 'sale', seat, neighbour, coins, thanks },
+    happenings: [{ id: 'sale', seat, neighbour, coins, thanks, isGift }, ...meterNews(round.meter, meter, rules)],
   };
 }
 
@@ -299,9 +310,9 @@ export function pressKnife(round, rules, random) {
   const ready = isKnifeFree(round) ? readySource(round) : null;
   if (ready !== null) {
     const { way } = facedNeighbour(round);
-    const taken = ready === 'vine' ? { ...round, vineLeft: round.vineLeft - 1 } : { ...round, shelf: removeAt(round.shelf, round.shelf.indexOf(way)) };
-    const { round: served, happening } = handOver(taken, rules);
-    return { round: served, happenings: [{ id: 'handed', seat: place, way }, happening] };
+    const taken = ready === 'box' ? { ...round, boxLeft: round.boxLeft - 1 } : { ...round, shelf: removeAt(round.shelf, round.shelf.indexOf(way)) };
+    const served = handOver(taken, rules, random);
+    return { round: served.round, happenings: [{ id: 'handed', seat: place, way }, ...served.happenings] };
   }
   if (!canCut(round)) return { round, happenings: [{ id: 'refused', place }] };
 
@@ -322,23 +333,17 @@ export function pressKnife(round, rules, random) {
     handLeft: round.handLeft - (isHelped ? 1 : 0),
     restSecondsLeft: rules.knife.restSeconds,
     coins: isFirstCut && !isGift ? Math.max(0, round.coins - rules.ways[way].cost) : round.coins,
-    moths: cutsLeft > 0 || isGift ? round.moths : countMoths(round.moths, way, rules, random),
   };
   // paid 是这一刀付出的进货的钱，只有第一刀付
   const cut = { id: 'cut', place, way, cutNumber: cuts - cutsLeft, isHelped, paid: round.coins - after.coins };
-  // 灯旁边的位置坐满，蛾群出发。喝不到光的一夜它们只是飞过去
-  const hasSwarmLeft = round.moths.swarmSecondsLeft === null && after.moths.swarmSecondsLeft !== null && rules.moths.drinkBlocks > 0;
-  // 再来一只就坐满：在那一刀之前提醒一次
-  const isSwarmNear = after.moths.perched > round.moths.perched && after.moths.perched === rules.moths.perches - 1 && rules.moths.drinkBlocks > 0;
-  const swarm = [...(isSwarmNear ? [{ id: 'swarmNear' }] : []), ...(hasSwarmLeft ? [{ id: 'swarm' }] : [])];
   if (place === SHELF) {
     if (cutsLeft > 0) return { round: { ...after, shelfPiece: { ...piece, cutsLeft } }, happenings: [cut] };
     const shelved = { ...after, shelfPiece: null, glowSeconds: 0, shelf: [...after.shelf, way] };
-    return { round: withBasket(shelved, way, rules), happenings: [cut, { id: 'shelved', way }, ...swarm] };
+    return { round: withBasket(shelved, way, rules), happenings: [cut, { id: 'shelved', way }] };
   }
   if (cutsLeft > 0) return { round: { ...after, seats: replaceAt(round.seats, place, { ...piece, cutsLeft }) }, happenings: [cut] };
-  const { round: served, happening } = handOver(after, rules);
-  return { round: withBasket(served, way, rules), happenings: [cut, happening, ...swarm] };
+  const served = handOver(after, rules, random);
+  return { round: withBasket(served.round, way, rules), happenings: [cut, ...served.happenings] };
 }
 
 // 回答刀前面那个有故事的客人，choice 是 0（上面的牌子）或 1（下面的牌子）。没有人在问的时候返回 refused
@@ -360,8 +365,8 @@ export function answerVisit(round, choice, rules) {
       told,
       glowSeconds: 0,
       seats: replaceAt(round.seats, round.place, { ...neighbour, answer, way, cuts, cutsLeft: cuts }),
-      // Osric 把坐在灯旁边的飞蛾带走
-      moths: answer === 'serve' ? { ...round.moths, perched: 0, swarmSecondsLeft: null } : round.moths,
+      // Osric 把电表拨回 0，已经被叫来的探照灯也不来了
+      meter: answer === 'serve' ? QUIET_METER : round.meter,
     },
     happenings: [happening],
   };

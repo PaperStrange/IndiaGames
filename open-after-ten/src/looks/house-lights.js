@@ -11,7 +11,7 @@ const WINDOWS = { rowCount: 2, columnCount: 12, width: 48, height: 32, spacingX:
 const WINDOW_COUNT = WINDOWS.rowCount * WINDOWS.columnCount;
 const WINDOWS_WIDTH = (WINDOWS.columnCount - 1) * WINDOWS.spacingX + WINDOWS.width;
 // 每个画面里窗户的上边缘与左边缘，left 是 null 时窗户在画面的中间。
-// 一夜里它们在最好的星期与飞蛾的位置的右边、招牌的左边；账本上它们在前四行与故事之间
+// 一夜里它们在最好的星期与电表的右边、招牌的左边；账本上它们在前四行与故事之间
 const STREETS = { title: { top: 24, left: null }, play: { top: 124, left: 264 }, over: { top: 372, left: null } };
 const LONGEST_PAGE_WITH_STREET = 4;
 

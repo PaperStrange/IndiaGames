@@ -99,7 +99,7 @@ const BODY_HALVES = [
   // 圆发髻，宽肩膀
   ['.......###', '......####', '.......###', '.....#####', '....######', '....######', '....###*##', '....######', '....######', '.....#####', '......####', '.#########', '##########', '##########', '##########', '###.######', '###.######', '###.######', '###.######', '###.######', '###.######'],
 ];
-const BODY_OF_PERSON = { baker: 0, lamplighter: 1, reseller: 2, poster: 3, 'stranger-0': 0, 'stranger-1': 1, 'stranger-2': 2, 'stranger-3': 3 };
+const BODY_OF_PERSON = { baker: 0, reader: 1, reseller: 2, poster: 3, 'stranger-0': 0, 'stranger-1': 1, 'stranger-2': 2, 'stranger-3': 3 };
 
 // isWorried 是光快要熄灭时的脸
 export const bodyTexture = (person, isWorried = false) => `body-${BODY_OF_PERSON[person]}${isWorried ? '-worried' : ''}`;
@@ -169,8 +169,17 @@ const PART_BLOCKS = {
     { x: 40, y: 22, width: 32, height: 12, radius: 5 },
     { x: 48, y: 6, width: 16, height: 12, radius: 6 },
   ],
-  // 胸口的灯：四排，每排左右各一块
-  chest: [0, 1, 2, 3].flatMap((row) => [12, 58].map((x) => ({ x, y: 104 - row * 32, width: 42, height: 26, radius: 7 }))),
+  // 耳朵：外面一圈从耳垂向上绕到前面，里面一块是听筒
+  ear: [
+    { x: 34, y: 112, width: 34, height: 20, radius: 9 },
+    { x: 56, y: 88, width: 32, height: 21, radius: 9 },
+    { x: 80, y: 58, width: 22, height: 28, radius: 8 },
+    { x: 80, y: 27, width: 22, height: 28, radius: 8 },
+    { x: 48, y: 5, width: 42, height: 19, radius: 9 },
+    { x: 18, y: 12, width: 27, height: 20, radius: 9 },
+    { x: 10, y: 36, width: 20, height: 34, radius: 8 },
+    { x: 42, y: 42, width: 26, height: 34, radius: 9 },
+  ],
 };
 const EYE = { x: 56, y: 66, outer: 50, inner: 27, pupil: 15 };
 const EYE_BLOCK_COUNT = 8;
@@ -362,6 +371,10 @@ function createFruitTextures(graphics) {
 
 export const toolTexture = (toolId) => `tool-${toolId}`;
 const TOOL_SIZE = 72;
+const SPOT = { width: 150, height: 96 };
+const BEAM = { width: 240, height: 600 };
+// 箱子的正面，盖住案板上果子的下半部分
+export const ROOF_BOX = { width: 236, height: 62 };
 
 // 每件工具画在 TOOL_SIZE 见方的 texture 里；none 是一个空的方框
 const TOOL_DRAWINGS = {
@@ -398,34 +411,50 @@ function createShopTextures(graphics) {
     graphics.clear();
   }
 
-  // 飞蛾停着的样子：两片向下张开的翅膀，每一片上有一个圆斑，中间是身体，头上有两根触角；'perch' 是灯旁边空着的一个位置。
-  // 只写左边，右边是它的镜像
-  const mothMiddle = 18;
-  const drawMoth = (color, lineWidth) => {
-    graphics.fillStyle(color).lineStyle(lineWidth, color);
-    for (const side of [-1, 1]) {
-      const at = (distance, y) => ({ x: mothMiddle + side * distance, y });
-      const wing = [at(2, 10), at(9, 9), at(15, 21), at(12, 26), at(7, 25), at(2, 21)];
-      graphics.fillPoints(wing, true).strokePoints(wing, true, true);
-      graphics.lineBetween(mothMiddle + side, 8, mothMiddle + side * 7, 3);
-    }
-    graphics.fillEllipse(mothMiddle, 17, 5 + lineWidth, 19 + lineWidth);
-  };
-  drawMoth(PALETTE.edge, 6);
-  drawMoth(PALETTE.spark, 2);
-  graphics.fillStyle(PALETTE.edge).fillCircle(mothMiddle - 8, 19, 2.5).fillCircle(mothMiddle + 8, 19, 2.5);
-  graphics.lineStyle(1.5, PALETTE.edge).lineBetween(mothMiddle - 4, 11, mothMiddle - 4, 24).lineBetween(mothMiddle + 4, 11, mothMiddle + 4, 24);
-  graphics.generateTexture('moth', 36, 32);
+  // 公司的电表：一个箱子，上面一个圆表盘，指针指向右上方，下面是一条铭牌
+  graphics.fillStyle(PALETTE.body).fillRoundedRect(2, 2, 44, 54, 6);
+  graphics.fillStyle(PALETTE.edge).fillCircle(24, 23, 17);
+  graphics.lineStyle(3, PALETTE.spark).strokeCircle(24, 23, 14).lineBetween(24, 23, 31, 14);
+  graphics.fillStyle(PALETTE.spark).fillCircle(24, 23, 3).fillRect(12, 45, 24, 5);
+  graphics.generateTexture('meter', 48, 58);
   graphics.clear();
 
-  graphics.lineStyle(3, PALETTE.body).strokeCircle(12, 12, 9);
-  graphics.generateTexture('perch', 24, 24);
+  // 电表旁边的点：没有亮的是一个小圆环，亮了的是更大的、填满的圆。探照灯的光柱盖住它们的时候也看得清
+  graphics.lineStyle(3, PALETTE.spark).strokeCircle(12, 12, 6);
+  graphics.generateTexture('dot', 24, 24);
+  graphics.clear();
+  graphics.fillStyle(PALETTE.spark).fillCircle(12, 12, 11);
+  graphics.generateTexture('dot-lit', 24, 24);
   graphics.clear();
 
-  // 灯：一个灯泡，下面是灯座
-  graphics.fillStyle(PALETTE.spark).fillCircle(24, 22, 18);
-  graphics.fillStyle(PALETTE.body).fillRect(16, 38, 16, 12);
-  graphics.generateTexture('lamp', 48, 52);
+  // 探照灯在街上找的时候是一个光圈，扫过柜台的时候是一条从上面照下来的光柱
+  graphics.lineStyle(12, PALETTE.edge).strokeEllipse(SPOT.width / 2, SPOT.height / 2, SPOT.width - 14, SPOT.height - 14);
+  graphics.lineStyle(6, PALETTE.spark).strokeEllipse(SPOT.width / 2, SPOT.height / 2, SPOT.width - 14, SPOT.height - 14);
+  graphics.generateTexture('spot', SPOT.width, SPOT.height);
+  graphics.clear();
+  graphics.fillStyle(PALETTE.spark).fillPoints([{ x: 90, y: 0 }, { x: 150, y: 0 }, { x: BEAM.width, y: BEAM.height }, { x: 0, y: BEAM.height }], true);
+  graphics.generateTexture('beam', BEAM.width, BEAM.height);
+  graphics.clear();
+
+  // Wenna 的箱子：两块木板，前面开着一个口，所以看得见里面的果子
+  graphics.fillStyle(PALETTE.edge).fillRect(0, 0, ROOF_BOX.width, ROOF_BOX.height);
+  graphics.fillStyle(PALETTE.body).fillRect(4, 4, ROOF_BOX.width - 8, ROOF_BOX.height - 8);
+  graphics.fillStyle(PALETTE.edge).fillRect(4, ROOF_BOX.height / 2 - 2, ROOF_BOX.width - 8, 4);
+  for (const x of [16, ROOF_BOX.width - 22]) graphics.fillCircle(x + 3, 13, 3).fillCircle(x + 3, ROOF_BOX.height - 13, 3);
+  graphics.generateTexture('roof-box', ROOF_BOX.width, ROOF_BOX.height);
+  graphics.clear();
+
+  // Osric 的铃
+  graphics.fillStyle(PALETTE.edge).fillCircle(28, 22, 21).fillRect(3, 34, 50, 16).fillCircle(28, 50, 9);
+  graphics.fillStyle(PALETTE.spark).fillCircle(28, 22, 17).fillRect(11, 22, 34, 16).fillRect(7, 38, 42, 7).fillCircle(28, 50, 5);
+  graphics.generateTexture('warning-bell', 56, 60);
+  graphics.clear();
+
+  // Osric 的摊子：一块有条纹的顶棚，两根柱子，台面上两件 wild
+  graphics.fillStyle(PALETTE.spark).fillRect(2, 4, 52, 16).fillRect(5, 20, 5, 36).fillRect(46, 20, 5, 36).fillRect(2, 44, 52, 7);
+  graphics.fillStyle(PALETTE.edge).fillRect(12, 4, 8, 16).fillRect(28, 4, 8, 16).fillRect(44, 4, 6, 16);
+  graphics.fillStyle(PALETTE.wild).fillCircle(20, 35, 8).fillCircle(37, 35, 8);
+  graphics.generateTexture('rival-stall', 56, 60);
   graphics.clear();
 }
 

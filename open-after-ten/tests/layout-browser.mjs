@@ -31,7 +31,7 @@ const lookIds = process.argv.length > 2 ? process.argv.slice(2) : LOOKS.map(({ i
 //               group 是它所在的 container 的编号，同一块牌子的文字与图标有相同的 group，不在 container 里的是 null；
 //               corners 是按顺序排列的四个角；只有文字有 fontSize（world 像素）
 //   touchAreas  可以点按的区域，每一项是 { name, width, height }
-// 刀、案板上的果子、光、飞着的蛾群与得分这样的文字从别的内容旁边经过，所以不在里面
+// 刀、案板上的果子与箱子、光、探照灯与得分这样的文字从别的内容旁边经过，所以不在里面
 const stepAndReadLayout = (page, sceneKey, steps) =>
   page.evaluate(
     ([key, stepCount]) => {
@@ -40,7 +40,7 @@ const stepAndReadLayout = (page, sceneKey, steps) =>
       if (!scenes.isActive(key)) return null;
       const scene = scenes.getScene(key);
       const passing = key === 'play' ? window.describeEffects().effects.map(({ object }) => object) : [];
-      const moving = new Set(key === 'play' ? [scene.knife, scene.glow, scene.refusalMark, ...scene.slices, ...scene.swarm, ...passing] : []);
+      const moving = new Set(key === 'play' ? [scene.knife, scene.glow, scene.refusalMark, ...scene.slices, scene.boxFront, scene.spot, scene.beam, ...passing] : []);
       const kindOf = ({ type, texture, parentContainer }) => {
         if (type === 'Text') return 'text';
         if (type === 'Rectangle' && parentContainer !== null) return 'plate';

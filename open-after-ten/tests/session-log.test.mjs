@@ -61,7 +61,7 @@ test('two nights by keys: first press, start, first turn and cut, result, restar
 test('the nights, the weeks and the answers to the neighbours', () => {
   const told = [
     { story: 'hand', beat: 'ask', answer: 'sealed' },
-    { story: 'lamp', beat: 'end', answer: null },
+    { story: 'meter', beat: 'end', answer: null },
   ];
   const session = createSession(90000, [
     enter(0, 'title'),

@@ -530,7 +530,7 @@ async function checkStartWithoutGesture() {
 // offset 是它与最近的邻居（坐着的或者正在离开的）在水平方向的距离，covered 是它盖住这个邻居的高度，都是 world 像素
 const startMotionRecording = (page) =>
   page.evaluate(() => {
-    const motion = { particles: 0, tweens: 0, shakes: 0, dims: 0, movedEffects: 0, movedMoths: 0, swarmSteps: 0, kinds: [], knives: [], words: [] };
+    const motion = { particles: 0, tweens: 0, shakes: 0, dims: 0, movedEffects: 0, movedLights: 0, lightSteps: 0, kinds: [], knives: [], words: [] };
     window.motion = motion;
     const addNew = (list, value) => list.includes(value) || list.push(value);
     const describeWords = (play, text) => {
@@ -546,7 +546,7 @@ const startMotionRecording = (page) =>
       };
     };
     let effectPlaces = new Map();
-    let swarmBefore = { isFlying: false, places: null };
+    let lightsBefore = new Map();
     window.game.events.on('poststep', () => {
       if (!window.game.scene.isActive('play')) return;
       const play = window.game.scene.getScene('play');
@@ -563,17 +563,17 @@ const startMotionRecording = (page) =>
         else if (kind !== 'still burst') motion.words.push(describeWords(play, object));
       }
       effectPlaces = places;
-      // 蛾群在路上与盖住案板时各有自己的位置，两者之间的那一步不算移动
-      const moths = play.swarm.filter(({ visible }) => visible);
-      const swarm = { isFlying: play.state.moths.swarmSecondsLeft !== null, places: moths.length === 0 ? null : moths.map(({ x, y }) => [x, y]).join() };
-      if (swarm.places !== null) motion.swarmSteps += 1;
-      const isSamePhase = swarm.isFlying === swarmBefore.isFlying && swarm.places !== null && swarmBefore.places !== null;
-      if (isSamePhase && swarm.places !== swarmBefore.places) motion.movedMoths += 1;
-      swarmBefore = swarm;
+      // 探照灯的两个样子：在街上找的光圈，与扫过柜台的光柱
+      const lights = new Map([play.spot, play.beam].filter(({ visible }) => visible).map((object) => [object, [object.x, object.y].join()]));
+      motion.lightSteps += lights.size > 0 ? 1 : 0;
+      for (const [object, lightPlace] of lights) {
+        if (lightsBefore.has(object) && lightsBefore.get(object) !== lightPlace) motion.movedLights += 1;
+      }
+      lightsBefore = lights;
     });
   });
 
-// 开始的十秒没有人操作，然后 bot 玩到结束，从不躲开飞蛾
+// 开始的十秒没有人操作，然后 bot 玩到结束，从不躲开探照灯
 async function recordMotion(reducedMotion) {
   const page = await newPage({ ...DESKTOP, reducedMotion }, `motion, ${reducedMotion}`);
   const stepper = await openStepped(page, gameUrl('en'), 60);
@@ -592,7 +592,7 @@ async function recordMotion(reducedMotion) {
   await step();
   const refusalScale = await page.evaluate(() => window.game.scene.getScene('play').refusalMark.scale);
   await step(600);
-  const player = createPlayer(HANDS.practised, () => 0.5, { dodgesMoths: false });
+  const player = createPlayer(HANDS.practised, () => 0.5, { dodgesCheck: false });
   await playToEnd(page, step, { stepsPerDecision: STEPS_PER_DECISION, bot: ({ state, rules }) => player(state, rules) });
   const motion = await page.evaluate(() => window.motion);
   const hold = [];
@@ -609,7 +609,7 @@ async function checkMotion() {
   const [lively, calm] = await Promise.all([recordMotion('no-preference'), recordMotion('reduce')]);
   const litCounts = ({ hold }) => [...new Set(hold.filter(({ dots }) => dots > 0).map(({ litDots }) => litDots))];
 
-  for (const name of ['particles', 'tweens', 'shakes', 'dims', 'movedEffects', 'movedMoths']) {
+  for (const name of ['particles', 'tweens', 'shakes', 'dims', 'movedEffects', 'movedLights']) {
     assert.ok(lively.motion[name] > 0, `by default the night has ${name}`);
     assert.equal(calm.motion[name], 0, `with reduced motion the night has no ${name}`);
   }
@@ -621,9 +621,9 @@ async function checkMotion() {
   assert.equal(calm.refusalScale, 1, 'with reduced motion the mark of a refused press keeps its size');
   assert.deepEqual(calm.motion.kinds.toSorted(), ['gain text', 'loss text', 'still burst'], 'with reduced motion gains, losses and still bursts show');
   assert.ok(calm.motion.knives.includes(PLAYER_TEXTURES[0].acting), 'with reduced motion the texture of the knife shows its cut');
-  assert.ok(calm.motion.swarmSteps > 0, 'with reduced motion the swarm shows');
+  assert.ok(calm.motion.lightSteps > 0, 'with reduced motion the search light shows');
   passed(
-    `by default particles, shakes, blinking light and flying moths; with reduced motion a night of still bursts, still texts and the texture of the cut, and a swarm that stands still for ${calm.motion.swarmSteps} steps`,
+    `by default particles, shakes, blinking light and a moving search light; with reduced motion a night of still bursts, still texts and the texture of the cut, and a search light that stands still for ${calm.motion.lightSteps} steps`,
   );
 
   const words = [...lively.motion.words, ...calm.motion.words];

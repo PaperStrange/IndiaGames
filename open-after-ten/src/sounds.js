@@ -87,8 +87,8 @@ export function createInstruments() {
   }).connect(limiter);
   horn.volume.value = -3;
 
-  // 飞蛾的翅膀
-  const { synth: wings } = createNoise(limiter, { type: 'pink', filter: { type: 'bandpass', frequency: 900, Q: 0.9 }, volume: 6, release: 0.03 });
+  // 探照灯转动时的风
+  const wind = createNoise(limiter, { type: 'pink', filter: { type: 'bandpass', frequency: 900, Q: 0.9 }, volume: 6, release: 0.12 });
 
   const bass = new Tone.MonoSynth({
     oscillator: { type: 'triangle' },
@@ -104,7 +104,7 @@ export function createInstruments() {
   }).connect(limiter);
   hat.volume.value = -30;
 
-  return { blade, chime, sinking, horn, wings, bass, hat, master };
+  return { blade, chime, sinking, horn, wind, bass, hat, master };
 }
 
 // NoiseSynth 只有一个声部，Tone.js 要求它每一次开始的时间都严格晚于上一次。
@@ -131,6 +131,13 @@ function slide({ frequency }, fromHertz, toHertz, seconds, now) {
 function swingBlade({ air }, topHertz, now) {
   slide(air.filter, AIR.bottomHertz, topHertz, AIR.seconds, now);
   triggerNoise(air.synth, AIR.seconds, now);
+}
+
+// 光柱从远处转过来
+const SWEEP_SECONDS = 0.45;
+function sweepWind({ synth, filter }, now) {
+  slide(filter, 320, 1500, SWEEP_SECONDS, now);
+  triggerNoise(synth, SWEEP_SECONDS, now);
 }
 
 // 每个声音是 (instruments, now, details) => void，details 说明见 src/feel.js 的 happen
@@ -165,17 +172,22 @@ export const SOUNDS = {
     blade.board.triggerAttackRelease(190, 0.05, now);
     chime.triggerAttackRelease('D6', '32n', now + 0.06, 0.4);
   },
-  // 翅膀：噪声一阵一阵地变响，越来越密
-  swarm: ({ wings }, now) => {
-    for (let flap = 0; flap < 14; flap += 1) triggerNoise(wings, 0.025, now + 0.9 * Math.sqrt(flap / 14));
+  // 公司的号角，同一个低音响两次
+  check: ({ horn }, now) => {
+    horn.triggerAttackRelease(['D3', 'A3'], '8n', now);
+    horn.triggerAttackRelease(['D3', 'A3'], '4n', now + 0.28);
   },
-  swarmDrinks: ({ wings, sinking }, now) => {
-    for (let flap = 0; flap < 8; flap += 1) triggerNoise(wings, 0.03, now + flap * 0.045);
-    ['A4', 'G#4', 'D4', 'C#4'].forEach((note, index) => sinking.triggerAttackRelease(note, 0.14, now + index * 0.09));
+  // Osric 的铃：很快的三下
+  bell: ({ chime }, now) => {
+    for (let ring = 0; ring < 3; ring += 1) chime.triggerAttackRelease(['E6', 'B6'], '16n', now + ring * 0.13, 0.9);
   },
-  swarmPasses: ({ wings }, now) => {
-    for (let flap = 0; flap < 7; flap += 1) triggerNoise(wings, 0.025, now + flap * flap * 0.014);
+  // 光柱扫过：风越来越高，看见 wild 的时候后面还有两个往下的音
+  caught: ({ wind, horn, sinking }, now) => {
+    sweepWind(wind, now);
+    horn.triggerAttackRelease('D3', '8n', now + 0.1);
+    ['A4', 'D4'].forEach((note, index) => sinking.triggerAttackRelease(note, 0.16, now + 0.2 + index * 0.14));
   },
+  checkPasses: ({ wind }, now) => sweepWind(wind, now),
   cut: ({ blade }, now, { way, cutNumber }) => {
     const plan = blade.plan({ way, cutNumber });
     swingBlade(blade, plan.airTopHertz, now);

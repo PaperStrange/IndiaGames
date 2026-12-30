@@ -17,20 +17,23 @@ function urgency(neighbour, { light }) {
 }
 
 // 接下来要服务的 place。第一个人来之前留在原来的地方；之后没有人等着的时候去架子前面切招牌上的果子，架子满了就留在原来的地方
-function chooseTarget(round, rules, isAvoidingMoths) {
+function chooseTarget(round, rules, isHidingWild) {
   if (round.arrivedCount === 0) return round.place;
   const waiting = round.seats.flatMap((neighbour, seat) => {
-    if (neighbour === null || (isAvoidingMoths && neighbour.way === 'wild')) return [];
+    if (neighbour === null || (isHidingWild && neighbour.way === 'wild')) return [];
     return [{ seat, urgency: urgency(neighbour, rules) }];
   });
   if (waiting.length > 0) return waiting.reduce((best, next) => (next.urgency < best.urgency ? next : best)).seat;
-  return isAvoidingMoths || round.shelf.length < rules.shelfPlaces ? SHELF : round.place;
+  return isHidingWild || round.shelf.length < rules.shelfPlaces ? SHELF : round.place;
 }
+
+// 玩家此刻知道探照灯就要来了：听得见 Osric 的铃的时候等铃响，没有铃的时候从 CHECK! 开始就要小心
+const isLightNear = ({ meter }, { bellSeconds }) => meter.lightSecondsLeft !== null && (bellSeconds === 0 || meter.hasRung);
 
 // 创建一个玩家。random 只属于这个玩家。
 //   answers        { 故事: 回答 }，两次都这样回答
-//   dodgesMoths    蛾群出发之后，是否离开 wild
-export function createPlayer(hand, random, { answers = { hand: 'sealed', lamp: 'serve' }, dodgesMoths = true } = {}) {
+//   dodgesCheck    探照灯要来的时候，是否离开 wild。被抓住不用付钱的一夜，以及箱子里还有果子的时候，不用离开
+export function createPlayer(hand, random, { answers = { hand: 'sealed', meter: 'serve' }, dodgesCheck = true } = {}) {
   let lastPlace = null;
   let lastPerson = null;
   let readyAt = 0;
@@ -44,12 +47,12 @@ export function createPlayer(hand, random, { answers = { hand: 'sealed', lamp: '
       lastPlace = round.place;
       lastPerson = neighbour?.person ?? null;
     }
-    const isAvoidingMoths = dodgesMoths && round.moths.swarmSecondsLeft !== null && rules.moths.drinkBlocks > 0;
+    const isHidingWild = dodgesCheck && isLightNear(round, rules) && rules.meter.fineCoins > 0 && round.boxLeft === 0;
     const piece = pieceUnderKnife(round);
     const isBusy =
-      (neighbour !== null && !(isAvoidingMoths && neighbour.way === 'wild')) || (round.place === SHELF && piece !== null && piece.cutsLeft < piece.cuts && !isAvoidingMoths);
+      (neighbour !== null && !(isHidingWild && neighbour.way === 'wild')) || (round.place === SHELF && piece !== null && piece.cutsLeft < piece.cuts && !isHidingWild);
     if (!isBusy) {
-      const target = chooseTarget(round, rules, isAvoidingMoths);
+      const target = chooseTarget(round, rules, isHidingWild);
       if (target !== round.place) return { ...REST, x: Math.sign(target - round.place) };
     }
     if (round.elapsedSeconds < readyAt) return REST;
@@ -57,7 +60,7 @@ export function createPlayer(hand, random, { answers = { hand: 'sealed', lamp: '
       const choice = neighbour.visit.answers.indexOf(answers[neighbour.visit.story]);
       return { ...REST, y: choice === 0 ? -1 : 1 };
     }
-    if (isAvoidingMoths && piece?.way === 'wild') return REST;
+    if (isHidingWild && piece?.way === 'wild') return REST;
     if (readySource(round) !== null) return { ...REST, act: isKnifeFree(round) };
 
     const isUnderKnife = isGlowUnderKnife(round, rules);

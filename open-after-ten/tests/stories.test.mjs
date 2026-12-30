@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { LOCALES, resources } from '../src/locales.js';
 import { NAMED_NEIGHBOURS } from '../src/neighbours.js';
+import { NIGHTS as NIGHT_KINDS } from '../src/nights.js';
 import { advanceStories, createProgress, endingsOf, giftsOf, STORIES, visitsOfNight } from '../src/stories.js';
 import { TUNING } from '../src/tuning.js';
 import { averageIncome } from './week-model.mjs';
@@ -28,10 +29,10 @@ test('the calendar: Wenna on the nights 1 to 3, Osric on the nights 2, 4 and 5, 
   const { visitsByNight } = playStories(({ answers }) => answers[0]);
   assert.deepEqual(visitsByNight.map((visits) => visits.map(({ story, beat }) => `${story} ${beat}`)), [
     ['hand ask'],
-    ['hand turn', 'lamp ask'],
+    ['hand turn', 'meter ask'],
     ['hand end'],
-    ['lamp turn'],
-    ['lamp end'],
+    ['meter turn'],
+    ['meter end'],
     [],
     [],
   ]);
@@ -40,7 +41,7 @@ test('the calendar: Wenna on the nights 1 to 3, Osric on the nights 2, 4 and 5, 
 test('a missed visit comes back on the next night with the same beat, and both stories still end', () => {
   const { progress, visitsByNight } = playStories(({ answers }, nightNumber) => (nightNumber === 1 ? null : answers[1]));
   assert.deepEqual(visitsByNight[1].map(({ beat }) => beat), ['ask', 'ask']);
-  assert.deepEqual(giftsOf(progress), ['cutting-hand', 'dark-street']);
+  assert.deepEqual(giftsOf(progress), ['cutting-hand', 'rival-stall']);
 });
 
 test('every path of two answers reaches its ending, and the second answer decides it', () => {
@@ -63,13 +64,17 @@ test('every line, reply and ledger entry of a story exists in every language, an
   }
 });
 
-test('each gift helps one of the two signs', () => {
+test('each gift helps one of the two signs, as an average of the nights 4 to 7', () => {
+  const laterNights = NIGHT_KINDS.slice(3);
   const gain = (gift, sign) => {
-    const [without, withGift] = [[], [gift]].map((gifts) => averageIncome({ nightId: 'lights-out', sign, gifts }, 200));
-    return withGift - without;
+    const gains = laterNights.map(({ id }) => {
+      const [without, withGift] = [[], [gift]].map((gifts) => averageIncome({ nightId: id, sign, gifts }, 200));
+      return withGift - without;
+    });
+    return gains.reduce((sum, coins) => sum + coins, 0) / gains.length;
   };
-  assert.ok(gain('vine', 'wild') >= 5 && gain('vine', 'sealed') === 0);
+  assert.ok(gain('roof-box', 'wild') >= 5 && gain('roof-box', 'sealed') === 0);
   assert.ok(gain('cutting-hand', 'sealed') >= 5 && gain('cutting-hand', 'wild') === 0);
-  assert.ok(gain('street-lamp', 'wild') >= 3);
-  assert.ok(gain('dark-street', 'sealed') >= 5 && gain('dark-street', 'wild') < 0);
+  assert.ok(gain('warning-bell', 'wild') >= 3);
+  assert.ok(gain('rival-stall', 'sealed') >= 5 && gain('rival-stall', 'wild') < 0);
 });

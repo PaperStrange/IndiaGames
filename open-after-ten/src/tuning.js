@@ -27,9 +27,9 @@ export const TUNING = {
   // 从 rushSecond 开始人来得更快。signShare 是想要招牌上那种果子的人的比例，间隔在 spread 的两个倍数之间
   arrival: { firstSeconds: 0.4, spread: [0.6, 1.4], calmFactor: 1.15, rushFactor: 0.6, rushSecond: 36, signShare: 0.8 },
 
-  // 每切完一件 wild 来一只飞蛾，每切完一件 sealed 走一只。perches 个位置坐满之后，蛾群在 arriveSeconds 之内落下，
-  // 刀前面摆着 wild 的时候，每个等着的邻居身上被喝掉 drinkBlocks 块光，蛾群盖住案板 coverSeconds 秒
-  moths: { perches: 6, drinkBlocks: 5, coverSeconds: 6, arriveSeconds: [2, 4] },
+  // Tollbright 的电表：每卖出一件 wild 亮一个点，每卖出一件 sealed 灭一个点。dots 个点全亮之后，公司的探照灯在 lightSeconds 之内扫过柜台。
+  // 那一刻刀下面摆着 wild 的时候，果子被拿走，店铺付 fineCoins
+  meter: { dots: 6, fineCoins: 15, lightSeconds: [1, 6] },
 
   shelf: { places: 2 },
 
@@ -43,10 +43,10 @@ export const TUNING = {
 
   // 两个故事留下的东西
   gifts: {
-    vine: { pieces: 9 },
+    'roof-box': { pieces: 9 },
     'cutting-hand': { pieces: 15 },
-    'street-lamp': { morePerches: 2 },
-    'dark-street': { wildPay: -1, sealedPay: 2 },
+    'warning-bell': { secondsBefore: 3 },
+    'rival-stall': { wildPay: -1, sealedPay: 1 },
   },
 
   // 有故事的客人：等 lightSeconds 秒，latestSecond 之后不再来，说完的话停留 replySeconds 秒
@@ -64,6 +64,6 @@ export const TUNING = {
 // tests/measure-second.mjs 用 agent model 量出每一项换过之后的一个星期，结果写在 DESIGN.md 里
 export const SECOND_VERSION = [
   { id: 'cleanSeconds', when: 'three presses in a row miss the glow', change: (tuning) => (tuning.knife.cleanSeconds = 0.2) },
-  { id: 'arriveSeconds', when: 'nobody turns away from the moths', change: (tuning) => (tuning.moths.arriveSeconds = [3, 5]) },
+  { id: 'fineCoins', when: 'nobody turns away from the search light', change: (tuning) => (tuning.meter.fineCoins = 20) },
   { id: 'rents', when: 'the rent is paid every night without a worry', change: (tuning) => (tuning.rents = [45, 70, 90, 110, 130, 150, 165]) },
 ];
