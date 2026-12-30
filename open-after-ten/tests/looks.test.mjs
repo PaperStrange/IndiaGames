@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { checkLook, chooseLook, ROLES, TEXT_ROLES } from '../src/look.js';
+import { checkLook, chooseLook, REQUIRED_STEPS, ROLES, TEXT_ROLES } from '../src/look.js';
 import { houseLights } from '../src/looks/house-lights.js';
 import { GAME_LOOK_ID, LOOKS } from '../src/looks/index.js';
 
@@ -59,6 +59,14 @@ test('a look with a missing part or an unknown ink stops at the start and names 
     const texts = { ...look.texts, [role]: without(look.texts[role], 'plate') };
     assert.throws(() => checkLook({ ...look, texts }), new RegExp(`texts\\.${role}\\.plate names`));
   }
+  // 文字与 ground 只能写 ink，其余的 role 也能写 step
+  assert.throws(() => checkLook({ ...look, texts: { ...look.texts, main: { ...look.texts.main, ink: 'creamWall' } } }), /texts\.main\.ink names the ink "creamWall", which is missing in inks/);
+  assert.throws(() => checkLook({ ...look, texts: { ...look.texts, gain: { ...look.texts.gain, plate: 'wood1' } } }), /texts\.gain\.plate names the ink "wood1", which is missing in inks/);
+  assert.throws(() => checkLook({ ...look, roles: { ...look.roles, ground: 'wall' } }), /roles\.ground names the ink "wall", which is missing in inks/);
+  const withStepRole = { ...look, roles: { ...look.roles, meter: 'wood2' } };
+  assert.equal(checkLook(withStepRole), withStepRole);
+  assert.ok(REQUIRED_STEPS.includes('personCoral1') && REQUIRED_STEPS.includes('wildFlesh1'));
+  for (const step of REQUIRED_STEPS) assert.throws(() => checkLook({ ...look, steps: without(look.steps, step) }), new RegExp(`steps\\.${step} is missing`));
   assert.throws(() => checkLook({ ...look, inks: { ...look.inks, extra: '#FFF' } }), /inks\.extra is "#FFF"/);
   assert.throws(() => checkLook({ ...look, steps: { ...look.steps, extra: 'red' } }), /steps\.extra is "red"/);
   const [inkName] = Object.keys(look.inks);

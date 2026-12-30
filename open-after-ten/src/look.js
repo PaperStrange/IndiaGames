@@ -1,15 +1,17 @@
 import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
+import { PERSON_INKS } from './people.js';
 
 // 一个 look 决定游戏的全部颜色、文字的样子、刀的图形与每个画面的背景。src/art.js 从这里读取它，scene 通过 art.js 使用它。
 // 一个 look 是 src/looks/ 里的一个文件，它 export 一个对象：
 //
 //   id       URL 开关 ?look=<id> 使用的名称，kebab-case
 //   inks     { 名称: '#rrggbb' }，这个 look 的全部颜色。其他部分只写颜色的名称
-//   steps    { 名称: '#rrggbb' }，光照在一个表面上的每一级颜色，由 inks 混合得到。名称与 inks 的不同，需要 ink 的名称的地方也能写它
+//   steps    { 名称: '#rrggbb' }，光照在一个表面上的每一级颜色，由 inks 混合得到。名称与 inks 的不同，REQUIRED_STEPS 里的每一项都要有
 //   roles    { role: ink 的名称 }，ROLES 里的每一项。邻居、果子、控件等图形由 art.js 按 role 上色。
+//            ground 以外的 role 也能写 steps 里的名称；ground 还是游戏以外的页面的颜色，只能写 ink。
 //            wild 与 sealed 是两种果子的颜色，body 是邻居的身体与熄灭的方块，edge 是图形四周一圈描边的颜色，
 //            meter 是电表的表盘与没有亮的点
-//   texts    { role: { ink, plate, fontStyle, angle } }，TEXT_ROLES 里的每一项。
+//   texts    { role: { ink, plate, fontStyle, angle } }，TEXT_ROLES 里的每一项，ink 与 plate 都是 inks 里的名称。
 //            plate 是文字底板的 ink，PLATED_TEXT_ROLES 以外的 role 可以省略它；
 //            fontStyle 是 'bold'、'italic' 等，angle 是倾斜的角度，这两项都可以省略
 //   figure   { width, height }，刀的图形的尺寸，单位是 world 像素
@@ -37,13 +39,19 @@ const KNIFE_STATES = ['normal', 'cooling', 'dash'];
 const GROUND_SCENES = ['title', 'play', 'pause', 'over'];
 const PLATED_TEXT_ROLES = ['gain', 'loss', 'other'];
 const PARTS = ['inks', 'steps', 'roles', 'texts', 'figure', 'players', 'grounds'];
+// art.js 画人与果子时使用的 step
+const PERSON_STEPS = Object.keys(PERSON_INKS).filter((ink) => PERSON_INKS[ink] !== null);
+export const REQUIRED_STEPS = [...PERSON_STEPS, 'wildFlesh1', 'wildFlesh2', 'quietMint'];
 
-// look 缺少任何一项，或者用到 inks 里没有的颜色时，在启动的那一刻抛出错误
+// look 缺少任何一项，或者用到它没有的颜色时，在启动的那一刻抛出错误
 export function checkLook(look) {
   const stop = (problem) => {
     throw new Error(`look "${look.id}": ${problem}`);
   };
   const checkInk = (name, place) => {
+    if (!Object.hasOwn(look.inks, name)) stop(`${place} names the ink "${name}", which is missing in inks`);
+  };
+  const checkInkOrStep = (name, place) => {
     if (!Object.hasOwn(look.inks, name) && !Object.hasOwn(look.steps, name)) stop(`${place} names the ink "${name}", which is missing in inks and steps`);
   };
   const checkColors = (part) => {
@@ -65,7 +73,8 @@ export function checkLook(look) {
   checkColors('inks');
   checkColors('steps');
   for (const name of Object.keys(look.steps)) if (Object.hasOwn(look.inks, name)) stop(`steps.${name} has the name of an ink`);
-  for (const role of ROLES) checkInk(look.roles[role], `roles.${role}`);
+  for (const name of REQUIRED_STEPS) if (!Object.hasOwn(look.steps, name)) stop(`steps.${name} is missing`);
+  for (const role of ROLES) (role === 'ground' ? checkInk : checkInkOrStep)(look.roles[role], `roles.${role}`);
   for (const role of TEXT_ROLES) {
     const text = look.texts[role];
     if (text === undefined) stop(`texts.${role} is missing`);
