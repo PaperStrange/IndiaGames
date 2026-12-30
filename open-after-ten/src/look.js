@@ -27,7 +27,7 @@ import { PERSON_INKS } from './people.js';
 //            play 的 state 在每一帧给出一次：
 //            { servedWays, lostCount, lights, poolX, poolGrowth, beamX, isDoorLit, isMorning, isSearched, secondsLeft, ending, reducedMotion }，
 //            isSearched 从探照灯被叫来的时候开始，到光柱离开为止。
-//            poolGrowth 与每个光的 growth 是光向每一边变大的像素数，光一大一小地呼吸，可以省略，那时是 0。
+//            poolGrowth 与每个光的 growth 是里面一级的光向每一边变大的像素数，光一大一小地呼吸，可以省略，那时是 0。
 //            poolX 是刀照亮的木头的位置，beamX 是探照灯的光柱的位置，没有的时候是 null，isDoorLit 表示店门的窗户亮着，
 //            isMorning 表示店还没有开门，
 //            ending 是 null，一夜结束的时候是 'rentPaid' 或 'shopClosed'。

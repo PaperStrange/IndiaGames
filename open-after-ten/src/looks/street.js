@@ -248,7 +248,7 @@ export const STREET_PARTS = {
 
   // 一个人照在墙上的光，中心在 x 与 y，reach 是向上的距离，way 是 'wild' 或 'sealed'。它画在墙角的上面、门的左边。
   // 中心左右 0.8 倍 reach 再加 LIGHT_MARGIN 以外的图形会被切掉。
-  // place 是 { way, x, y, reach, growth, litShare, isFaced, top, bottom, right }，litShare 与 isFaced 见 src/look.js
+  // place 是 { way, x, y, reach, growth,litShare, isFaced, top, bottom, right }，litShare 与 isFaced 见 src/look.js
   light(context, colors, { way, top, bottom, right, ...place }) {
     const area = { top, bottom, right };
     lightLevels(place).forEach((light, level) => {
