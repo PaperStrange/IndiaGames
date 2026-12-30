@@ -3,6 +3,7 @@
 //
 // 背景由边长 PIXEL 的方块组成。文字留在它自己的分辨率上，因为日文与中文的字形需要更多的像素。
 import { prefersReducedMotion } from '../motion.js';
+import { PERSON_INKS } from '../people.js';
 
 const PIXEL = 8;
 
@@ -40,14 +41,12 @@ const STEPS = {
   // 柜台木头上的光
   wood1: mixInks(INKS.wood, INKS.cream, 0.1),
   wood2: mixInks(INKS.wood, INKS.cream, 0.2),
-  // 人的身体：没有光的一面，与照着光的三级
-  shade: mixInks(INKS.slate, INKS.navy, 0.15),
-  coralBody1: mixInks(INKS.slate, INKS.coral, 0.45),
-  coralBody2: mixInks(INKS.slate, INKS.coral, 0.65),
-  coralBody3: mixInks(INKS.slate, INKS.coral, 0.9),
-  mintBody1: mixInks(INKS.slate, INKS.mint, 0.35),
-  mintBody2: mixInks(INKS.slate, INKS.mint, 0.5),
-  mintBody3: mixInks(INKS.slate, INKS.mint, 0.7),
+  // 人的身体上的光与背光的一面，混合的比例在 people.js 里
+  ...Object.fromEntries(
+    Object.entries(PERSON_INKS)
+      .filter(([, mixture]) => mixture !== null)
+      .map(([name, { base, added, share }]) => [name, mixInks(INKS[base], INKS[added], share)]),
+  ),
   // 窗户里安静的光，与电表上没有亮的部分
   quietCoral: mixInks(INKS.navy, INKS.coral, 0.6),
   quietMint: mixInks(INKS.navy, INKS.mint, 0.5),
@@ -56,14 +55,17 @@ const STEPS = {
 
 // 一个人的机器部分照在墙上的光：一个椭圆，里面一级更亮。x 与 y 从这个人的位置与柜台的上边缘算起，reach 是亮满时向上的距离，
 // 没有面对刀的人只有 othersShare 倍。光的面积与亮着的方块数成正比，光只落在 top 与柜台之间
-const PATCH = { x: 10, y: -70, reach: 232, othersShare: 0.7, widthShare: 0.8, innerShare: 0.62, top: -244, right: 1200 };
+const PATCH = { x: 18, y: -70, reach: 232, othersShare: 0.7, widthShare: 0.8, innerShare: 0.62, top: -244, right: 1200 };
+// 标题画面上光的 reach 最多这么大，它停在文字的下面
+const TITLE_REACH = 122;
 const PATCH_STEPS = { wild: ['coralWall1', 'coralWall2'], sealed: ['mintWall1', 'mintWall2'] };
 
 // 刀下面的木头上的光，两级，大小是向左右与向上下的距离，y 从柜台的上边缘算起
 const POOL = { y: 72, levels: [{ halfWidth: 256, halfHeight: 128, step: 'wood1' }, { halfWidth: 176, halfHeight: 88, step: 'wood2' }] };
 
-// 探照灯的光柱照在墙上的一段，从 top 到柜台的上边缘，越往下越宽。它与 art.js 的 texture 'beam' 是同一条光柱，那里画出柜台上的一段
-const BEAM = { top: -206, halfTopWidth: 30, halfBottomWidth: 82 };
+// 探照灯的光柱照在墙上的一段，从墙的上边缘到柜台，越往下越宽，每一行的宽度是方块的整数倍。
+// 它与 art.js 的 texture 'beam' 是同一条光柱，那里画出柜台上的一段
+const BEAM = { halfTopWidth: 20, halfBottomWidth: 82 };
 
 // 街道上的窗户，两排。每扇窗是一个邻居的家：得到光的人回家点亮一扇，光熄灭的人家里留下一扇黑的
 const WINDOWS = { rowCount: 2, columnCount: 12, width: 48, height: 32, spacingX: 68, spacingY: 48 };
@@ -130,7 +132,7 @@ function drawLight(graphics, color, { x, y, halfWidth, halfHeight }, area) {
 }
 
 // 人后面的墙，与每个人照在墙上的光。返回的函数的参数 lights 的形状见 src/look.js 的 grounds，值改变的时候才重新画
-function addWall(scene, inks, counterTop) {
+function addWall(scene, inks, counterTop, largestReach = PATCH.reach) {
   const { width } = scene.scale;
   const top = counterTop + PATCH.top;
   scene.add.rectangle(width / 2, (top + counterTop) / 2, width, counterTop - top, inks.wall);
@@ -143,7 +145,7 @@ function addWall(scene, inks, counterTop) {
     graphics.clear();
     for (const { x, way, litShare, isFaced } of lights) {
       if (litShare === 0) continue;
-      const reach = PATCH.reach * Math.sqrt(litShare) * (isFaced ? 1 : PATCH.othersShare);
+      const reach = Math.min(largestReach, PATCH.reach * Math.sqrt(litShare) * (isFaced ? 1 : PATCH.othersShare));
       [1, PATCH.innerShare].forEach((share, step) => {
         const light = { x: x + PATCH.x, y: counterTop + PATCH.y, halfWidth: reach * PATCH.widthShare * share, halfHeight: reach * share };
         drawLight(graphics, inks[PATCH_STEPS[way][step]], light, { top, bottom: counterTop, right: PATCH.right });
@@ -154,14 +156,13 @@ function addWall(scene, inks, counterTop) {
 
 // 光柱照在墙上的一段，在每个人的后面。返回的函数的参数是光柱的中心，null 是没有光柱
 function addWallBeam(scene, inks, counterTop) {
-  const { top, halfTopWidth, halfBottomWidth } = BEAM;
-  const corners = [
-    { x: -halfTopWidth, y: counterTop + top },
-    { x: halfTopWidth, y: counterTop + top },
-    { x: halfBottomWidth, y: counterTop },
-    { x: -halfBottomWidth, y: counterTop },
-  ];
-  const beam = scene.add.graphics().fillStyle(inks.cream).fillPoints(corners, true).setVisible(false);
+  const { halfTopWidth, halfBottomWidth } = BEAM;
+  const beam = scene.add.graphics().fillStyle(inks.cream).setVisible(false);
+  for (let y = PATCH.top; y < 0; y += PIXEL) {
+    const share = 1 - (y + PIXEL / 2) / PATCH.top;
+    const half = Math.round((halfTopWidth + (halfBottomWidth - halfTopWidth) * share) / PIXEL) * PIXEL;
+    beam.fillRect(-half, counterTop + y, 2 * half, Math.min(PIXEL, -y));
+  }
   return (beamX) => beam.setVisible(beamX !== null).setX(beamX ?? 0);
 }
 
@@ -273,7 +274,7 @@ export const houseLights = {
   grounds: {
     title(scene, inks) {
       const show = addWindows(scene, inks, STREETS.title);
-      const showLights = addWall(scene, inks, COUNTERS.title.top);
+      const showLights = addWall(scene, inks, COUNTERS.title.top, TITLE_REACH);
       addCounter(scene, inks, COUNTERS.title);
       const showFootlights = addFootlights(scene, inks);
       show(titleWindows(TITLE_LIT_AT_REST));

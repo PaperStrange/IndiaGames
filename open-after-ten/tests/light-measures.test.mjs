@@ -18,6 +18,7 @@ import {
   maskOfColors,
   maskOfSame,
   meanLightness,
+  ringAround,
   shareOfCalmCells,
   shareOfDetailIn,
   shareOfLightness,
@@ -116,8 +117,15 @@ test('the first mark lies on the place that differs most from its surroundings',
   near(y, 184, 8);
 });
 
+test('the ring around a figure is one pixel wide', () => {
+  const picture = paint(8, 8, NAVY, [{ x: 0, y: 2, width: 3, height: 2, color: CREAM }]);
+  const figure = maskOfColors(picture, [CREAM]);
+  assert.equal(areaOf(ringAround(figure, picture)), 3 + 3 + 2);
+});
+
 test('outlines are compared in blocks, the most alike pair first', () => {
-  const picture = paint(64, 32, NAVY, [{ x: 8, y: 8, width: 16, height: 16, color: CREAM }]);
+  // 方块的左边有一圈宽 4 的描边，它不算在外形里
+  const picture = paint(64, 32, NAVY, [{ x: 4, y: 8, width: 20, height: 16, color: CREAM }]);
   const square = blocksOf(maskOfColors(picture, [CREAM]), picture, { x: 0, y: 0, width: 32, height: 32 }, 8);
   assert.deepEqual([...square.mask], [0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0]);
   const whole = { width: 4, height: 4, mask: new Uint8Array(16).fill(1) };

@@ -337,7 +337,21 @@ export function firstMark({ width, height, data }) {
 
 // ---- 外形 ----
 
-// mask 在 box 里的部分，换成边长 block 的方块：方块里一半以上的像素属于 mask，这个方块就属于外形
+// mask 里的像素向上下左右各扩大一个像素之后多出来的一圈
+export function ringAround(mask, { width }) {
+  const ring = new Uint8Array(mask.length);
+  mask.forEach((value, index) => {
+    if (!value) return;
+    const x = index % width;
+    for (const [next, isInRow] of [[index - 1, x > 0], [index + 1, x < width - 1], [index - width, true], [index + width, true]]) {
+      if (isInRow && mask[next] === 0) ring[next] = 1;
+    }
+  });
+  return ring;
+}
+
+// mask 在 box 里的部分，换成边长 block 的方块：方块里多于一半的像素属于 mask，这个方块就属于外形，
+// 所以宽度是半个方块的描边不算在外形里
 export function blocksOf(mask, picture, box, block) {
   const [width, height] = [box.width / block, box.height / block];
   const blocks = { width, height, mask: new Uint8Array(width * height) };
@@ -347,7 +361,7 @@ export function blocksOf(mask, picture, box, block) {
       for (let y = 0; y < block; y += 1) {
         for (let x = 0; x < block; x += 1) count += mask[(box.y + row * block + y) * picture.width + box.x + column * block + x] ?? 0;
       }
-      blocks.mask[row * width + column] = count * 2 >= block * block ? 1 : 0;
+      blocks.mask[row * width + column] = count * 2 > block * block ? 1 : 0;
     }
   }
   return blocks;

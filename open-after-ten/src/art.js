@@ -1,6 +1,7 @@
 import { t } from './i18n.js';
 import { chooseLook } from './look.js';
 import { PARTS, WAYS } from './neighbours.js';
+import { BODY_BLOCK, drawPerson, LIGHTS, MOODS, PEOPLE, personRects } from './people.js';
 import { TUNING } from './tuning.js';
 
 // 画面的全部颜色、文字与图形。颜色、文字的样子、刀的图形与背景来自一个 look（见 src/look.js），其余图形在这里绘制。
@@ -87,67 +88,57 @@ export function addGround(scene, sceneKey) {
 
 // ---- 邻居 ----
 
-// 四种身体，由边长 BODY_PIXEL 的方块组成。只写左半边，右半边是它的镜像；'*' 是眼睛
-const BODY_PIXEL = 8;
-const BODY_HALVES = [
-  // 头巾
-  ['......####', '....######', '...#######', '...#######', '...###....', '...##.####', '...##.#*##', '...##.####', '....#.####', '....##.###', '.....#....', '....######', '..########', '.#########', '##########', '##########', '##########', '##########', '##########', '##########', '##########'],
-  // 高帽子
-  ['.....#####', '.....#####', '.....#####', '.....#####', '...#######', '..........', '....######', '....###*##', '....######', '....######', '.....#####', '......####', '...#######', '..########', '..########', '.#########', '.#########', '.#########', '.#########', '.#########', '.#########'],
-  // 短发，肩膀窄
-  ['..........', '..........', '......##..', '....######', '...#######', '...#######', '...###*###', '...#######', '....######', '.....#####', '.......###', '.....#####', '....######', '...#######', '...#######', '...#######', '...#######', '...#######', '...#######', '...#######', '...#######'],
-  // 圆发髻，宽肩膀
-  ['.......###', '......####', '.......###', '.....#####', '....######', '....######', '....###*##', '....######', '....######', '.....#####', '......####', '.#########', '##########', '##########', '##########', '###.######', '###.######', '###.######', '###.######', '###.######', '###.######'],
-];
-// Osric 的身体是高帽子的一种，帽子上有公司的表盘
-const READER_BODY = BODY_HALVES.push(BODY_HALVES[1]) - 1;
-const HAT_DIAL = { x: 80, y: 19, radius: 13 };
-const BODY_OF_PERSON = { baker: 0, reader: READER_BODY, reseller: 2, poster: 3, 'stranger-0': 0, 'stranger-1': 1, 'stranger-2': 2, 'stranger-3': 3 };
+// 八个人的图形来自 people.js。mood 是 MOODS 的一项，light 是 LIGHTS 的一项：照在身上的光的颜色
+export const personTexture = (person, mood = 'waiting', light = 'none') => `person-${person}-${mood}-${light}`;
+const armTexture = (light) => `arm-${light}`;
+const LIGHT_OF_WAY = { wild: 'coral', sealed: 'mint' };
+// 照在身上的光。isDark 时街上没有光
+export const personLight = (way, litCount, isDark) => (litCount === 0 || isDark ? 'none' : LIGHT_OF_WAY[way]);
 
-// isWorried 是光快要熄灭时的脸
-export const bodyTexture = (person, isWorried = false) => `body-${BODY_OF_PERSON[person]}${isWorried ? '-worried' : ''}`;
+// 每个人的 texture 的大小：从座位的左边 left 到右边 right，下边缘是柜台的上边缘。它只包围这个人自己的图形，全部 mood 相同
+const PERSON_BOXES = Object.fromEntries(
+  PEOPLE.map((person) => {
+    const rects = MOODS.flatMap((mood) => personRects(person, mood));
+    const left = -Math.min(...rects.map(({ x }) => x));
+    const right = Math.max(...rects.map(({ x, width }) => x + width));
+    return [person, { left, right, width: left + right, height: -Math.min(...rects.map(({ y }) => y)) }];
+  }),
+);
+// 身体的中间在座位左边这么远的地方
+const BODY_LEFT_OF_SEAT = 64;
+// 让一个图形的 x 是身体的中间、y 是柜台的上边缘的 origin
+export const personOrigin = (person) => ({ x: (PERSON_BOXES[person].left - BODY_LEFT_OF_SEAT) / PERSON_BOXES[person].width, y: 1 });
+
 export const partTexture = (part, way, litCount) => `part-${part}-${way}-${litCount}`;
 const alarmTexture = (part) => `alarm-${part}`;
 export const wantTexture = (way) => `want-${way}`;
 export const fruitTexture = (way) => `fruit-${way}`;
 
-// 嘴在眼睛下面第二行的中间，宽两个方块。平常是一条短线；担心的时候嘴张开，眼睛也高一倍
-const MOUTH = { width: 2 * BODY_PIXEL, calmHeight: 4, worriedHeight: 10 };
+// 手臂连着身体与机器部分，离机器部分越近的一段越亮。每一段是 [左边缘, step]，step 是第几级光
+const ARM = { x: 10, width: 150, height: 24, segments: [[0, 1], [72, 2], [96, 3]] };
+const ARM_SIZE = { width: ARM.width + 2 * EDGE_WIDTH, height: ARM.height + EDGE_WIDTH };
+const LIGHT_NAMES = { coral: 'personCoral', mint: 'personMint' };
 
-function createBodyTextures(graphics) {
-  BODY_HALVES.forEach((rows, body) => {
-    const columnCount = rows[0].length * 2;
-    const mouthY = (rows.findIndex((half) => half.includes('*')) + 2) * BODY_PIXEL;
-    for (const isWorried of [false, true]) {
-      const eyeHeight = BODY_PIXEL * (isWorried ? 2 : 1);
-      // 左、右与上面的一圈描边让身体与墙上的光分开，下面是柜台
-      graphics.translateCanvas(EDGE_WIDTH, EDGE_WIDTH).fillStyle(PALETTE.edge);
-      rows.forEach((half, row) => {
-        [...half + [...half].reverse().join('')].forEach((square, column) => {
-          if (square !== '.') graphics.fillRect(column * BODY_PIXEL - EDGE_WIDTH, row * BODY_PIXEL - EDGE_WIDTH, BODY_PIXEL + 2 * EDGE_WIDTH, BODY_PIXEL + 2 * EDGE_WIDTH);
-        });
-      });
-      rows.forEach((half, row) => {
-        const line = half + [...half].reverse().join('');
-        [...line].forEach((square, column) => {
-          if (square === '.') return;
-          graphics.fillStyle(PALETTE.body).fillRect(column * BODY_PIXEL, row * BODY_PIXEL, BODY_PIXEL, BODY_PIXEL);
-          // 眼睛从上一行开始，下一行的方块不会盖住它
-          if (square === '*') graphics.fillStyle(PALETTE.spark).fillRect(column * BODY_PIXEL, (row + 1) * BODY_PIXEL - eyeHeight, BODY_PIXEL, eyeHeight);
-        });
-      });
-      if (body === READER_BODY) {
-        const { x, y, radius } = HAT_DIAL;
-        graphics.fillStyle(PALETTE.edge).fillCircle(x, y, radius + 3);
-        graphics.fillStyle(PALETTE.spark).fillCircle(x, y, radius);
-        graphics.lineStyle(3, PALETTE.edge).lineBetween(x, y, x + 7, y - 8);
+function createPersonTextures(graphics) {
+  for (const person of PEOPLE) {
+    const { left, width, height } = PERSON_BOXES[person];
+    for (const mood of MOODS) {
+      for (const light of LIGHTS) {
+        drawPerson(graphics, INK_NUMBERS, { person, mood, light, view: 'far', x: left, y: height });
+        graphics.generateTexture(personTexture(person, mood, light), width, height);
+        graphics.clear();
       }
-      const mouthHeight = isWorried ? MOUTH.worriedHeight : MOUTH.calmHeight;
-      graphics.fillStyle(PALETTE.edge).fillRect((columnCount * BODY_PIXEL - MOUTH.width) / 2, mouthY, MOUTH.width, mouthHeight);
-      graphics.generateTexture(`body-${body}${isWorried ? '-worried' : ''}`, columnCount * BODY_PIXEL + 2 * EDGE_WIDTH, rows.length * BODY_PIXEL + EDGE_WIDTH);
-      graphics.clear();
     }
-  });
+  }
+  for (const light of LIGHTS) {
+    graphics.fillStyle(PALETTE.edge).fillRect(0, 0, ARM_SIZE.width, ARM_SIZE.height);
+    for (const [left, step] of ARM.segments) {
+      const color = light === 'none' ? PALETTE.body : INK_NUMBERS[`${LIGHT_NAMES[light]}${step}`];
+      graphics.fillStyle(color).fillRect(EDGE_WIDTH + left, EDGE_WIDTH, ARM.width - left, ARM.height);
+    }
+    graphics.generateTexture(armTexture(light), ARM_SIZE.width, ARM_SIZE.height);
+    graphics.clear();
+  }
 }
 
 // 机器部分由八个方块组成，画在 PART_SIZE 大小的 texture 里。第 0 个最后熄灭。
@@ -255,27 +246,39 @@ function createPartTextures(graphics) {
   }
 }
 
-// 一个站在柜台后面的邻居，脚的中心在 x 左边、y 下面 80 像素的地方：身体在左边，他的机器部分放在柜台上，一只手臂连着两者。
-// way 是 null 时光是 sealed 的颜色。返回的 container 的 data 里有 part；
-// setLight(way, litCount, isAlarmed, isBlinking) 换成此刻的光：isAlarmed 时脸是担心的样子，机器部分的四周有一圈亮边；
-// isBlinking 是闪烁里变暗的半拍，那时亮边不显示
-const BODY_X = -72;
+// 一个站在柜台后面的邻居，座位在 x，柜台的上边缘在 y 下面 COUNTER_BELOW 像素：身体在左边，他的机器部分放在柜台上，一只手臂连着两者。
+// 机器部分的光照在身体与手臂上。返回的 container 的 data 里有 person 与 part。
+// setLight(light) 换成此刻的光，light 是 { way, litCount, mood, isBlinking }：way 是 null 时光是 sealed 的颜色；
+// mood 是 'worried' 时机器部分的四周有一圈亮边；isBlinking 是闪烁里变暗的半拍，那时亮边不显示。
+// setDark(isDark) 让身体与手臂上的光熄灭，再回来，机器部分的方块不变
 const PART_X = 92;
 const PART_Y = 10;
-const FEET_Y = 80;
-// 手臂的 texture 在左、右与上面多一圈描边，bottom 是它与柜台相接的下边缘
-const ARM = { x: 10, bottom: 80, width: 150, height: 24 };
-export function addNeighbourFigure(scene, x, y, { person, part, way }) {
-  const arm = scene.add.image(ARM.x, ARM.bottom, 'arm').setOrigin(0.5, 1);
+const COUNTER_BELOW = 80;
+export function addNeighbourFigure(scene, x, y, { person, part }) {
+  const arm = scene.add.image(ARM.x, COUNTER_BELOW, armTexture('none')).setOrigin(0.5, 1);
   const alarm = scene.add.image(PART_X, PART_Y - PART_SIZE.height / 2 - ALARM_MARGIN, alarmTexture(part)).setOrigin(0.5, 0).setVisible(false);
-  const body = scene.add.image(BODY_X, FEET_Y, bodyTexture(person)).setOrigin(0.5, 1);
-  const image = scene.add.image(PART_X, PART_Y, partTexture(part, way ?? 'sealed', TUNING.light.blocks));
-  const figure = scene.add.container(x, y, [arm, alarm, body, image]).setData({ part: image });
-  figure.setLight = (litWay, litCount, isAlarmed, isBlinking = false) => {
-    image.setTexture(partTexture(part, litWay ?? 'sealed', litCount)).setAlpha(isBlinking ? 0.45 : 1);
-    alarm.setVisible(isAlarmed && !isBlinking);
-    body.setTexture(bodyTexture(person, isAlarmed));
+  const body = scene.add.image(-PERSON_BOXES[person].left, COUNTER_BELOW, personTexture(person)).setOrigin(0, 1);
+  const image = scene.add.image(PART_X, PART_Y, partTexture(part, 'sealed', TUNING.light.blocks));
+  const figure = scene.add.container(x, y, [arm, alarm, body, image]).setData({ person, part: image });
+  let current = { way: null, litCount: TUNING.light.blocks, mood: 'waiting', isBlinking: false };
+  let isInDark = false;
+  const show = () => {
+    const { litCount, mood, isBlinking } = current;
+    const way = current.way ?? 'sealed';
+    const light = personLight(way, litCount, isInDark);
+    image.setTexture(partTexture(part, way, litCount)).setAlpha(isBlinking ? 0.45 : 1);
+    alarm.setVisible(mood === 'worried' && !isBlinking);
+    body.setTexture(personTexture(person, mood, light));
+    arm.setTexture(armTexture(light));
     return figure;
+  };
+  figure.setLight = (light) => {
+    current = { isBlinking: false, ...light };
+    return show();
+  };
+  figure.setDark = (isDark) => {
+    isInDark = isDark;
+    return show();
   };
   return figure;
 }
@@ -389,7 +392,8 @@ function createFruitTextures(graphics) {
 export const toolTexture = (toolId) => `tool-${toolId}`;
 const TOOL_SIZE = 72;
 const SPOT = { width: 150, height: 96 };
-const BEAM = { width: 240, height: 354 };
+// 光柱照在柜台上的一段，上边缘是柜台的上边缘。墙上的一段由 look 画在人的后面
+const BEAM = { width: 240, height: 148, halfTopWidth: 82 };
 // 箱子的正面，盖住案板上果子的下半部分，与它的盖子
 export const ROOF_BOX = { width: 236, height: 62 };
 export const BOX_LID = { width: 248, height: 36 };
@@ -446,12 +450,17 @@ function createShopTextures(graphics) {
   graphics.generateTexture('dot-lit', 24, 24);
   graphics.clear();
 
-  // 探照灯在街上找的时候是一个光圈，扫过柜台的时候是一条从上面照下来的光柱
+  // 探照灯在街上找的时候是一个光圈，扫过柜台的时候是一条从上面照下来的光柱，越往下越宽
   graphics.lineStyle(12, PALETTE.edge).strokeEllipse(SPOT.width / 2, SPOT.height / 2, SPOT.width - 14, SPOT.height - 14);
   graphics.lineStyle(6, PALETTE.spark).strokeEllipse(SPOT.width / 2, SPOT.height / 2, SPOT.width - 14, SPOT.height - 14);
   graphics.generateTexture('spot', SPOT.width, SPOT.height);
   graphics.clear();
-  graphics.fillStyle(PALETTE.spark).fillPoints([{ x: 90, y: 0 }, { x: 150, y: 0 }, { x: BEAM.width, y: BEAM.height }, { x: 0, y: BEAM.height }], true);
+  graphics.fillStyle(PALETTE.spark);
+  for (let y = 0; y < BEAM.height; y += BODY_BLOCK) {
+    const share = (y + BODY_BLOCK / 2) / BEAM.height;
+    const half = Math.round((BEAM.halfTopWidth + (BEAM.width / 2 - BEAM.halfTopWidth) * share) / BODY_BLOCK) * BODY_BLOCK;
+    graphics.fillRect(BEAM.width / 2 - half, y, 2 * half, Math.min(BODY_BLOCK, BEAM.height - y));
+  }
   graphics.generateTexture('beam', BEAM.width, BEAM.height);
   graphics.clear();
 
@@ -494,12 +503,8 @@ function createKnifeTextures(scene) {
 export function createTextures(scene) {
   createKnifeTextures(scene);
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
-  createBodyTextures(graphics);
+  createPersonTextures(graphics);
   createPartTextures(graphics);
-  const armSize = { width: ARM.width + 2 * EDGE_WIDTH, height: ARM.height + EDGE_WIDTH };
-  graphics.fillStyle(PALETTE.edge).fillRect(0, 0, armSize.width, armSize.height);
-  graphics.fillStyle(PALETTE.body).fillRect(EDGE_WIDTH, EDGE_WIDTH, ARM.width, ARM.height);
-  graphics.generateTexture('arm', armSize.width, armSize.height).clear();
   createWantTextures(graphics);
   createFruitTextures(graphics);
   createShopTextures(graphics);
