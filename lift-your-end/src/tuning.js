@@ -88,7 +88,7 @@ export const ROUNDS = {
     intro: { seconds: 3 },
     vehicles: { truck: { speed: 450 } },
     // 小汽车之间放得下一块竖着的玻璃，所以转一次就可以走过三条车道；卡车之间放不下平着的玻璃
-    traffic: { car: { gapSeconds: [2.1, 2.4], longGapShare: 0 }, truck: { gapSeconds: [1.9, 2.1], longGapShare: 0 } },
+    traffic: { car: { gapSeconds: [2.4, 2.7], longGapShare: 0 }, truck: { gapSeconds: [1.9, 2.1], longGapShare: 0 } },
   },
 };
 

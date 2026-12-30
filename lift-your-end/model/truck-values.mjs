@@ -9,5 +9,5 @@ export const AFTER = {
   laneKinds: ['truck', 'car', 'truck'],
   targetPanes: 2,
   vehicles: { truck: { speed: 450 } },
-  traffic: { car: { gapSeconds: [2.1, 2.4], longGapShare: 0 }, truck: { gapSeconds: [1.9, 2.1], longGapShare: 0 } },
+  traffic: { car: { gapSeconds: [2.4, 2.7], longGapShare: 0 }, truck: { gapSeconds: [1.9, 2.1], longGapShare: 0 } },
 };
