@@ -59,7 +59,7 @@ Wave size: three rows, from the reading at hour 0:15 (5-hour 4%, week 70%). Orde
 
 Items that wait for wave 2: the count board, the changed round in round three with its name on the screen, the seat for the computer, the cold play.
 
-Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): open
+Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): closed on 29 December, version 0.1.0, commit `88f4173c`, the full check passed three times on `88829302`; the readings of that day, the points per brief and the minutes lost are unknown to this session
 
 ## Wave 2
 
@@ -72,7 +72,7 @@ Goal (what the player can do after this wave): two people play round after round
 
 Row 2 starts by hour 4:15 with what is committed then.
 
-Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): open
+Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): closed on 29 December, version 0.1.0, commit `88f4173c`, the full check passed three times on `88829302`; the readings of that day, the points per brief and the minutes lost are unknown to this session
 
 ## Night list
 
@@ -85,3 +85,46 @@ Order of the cuts: the seat for the computer, then the changed round in round th
 | Hour | Item | List in `DESIGN.md` (Should or Could) | Reason | The owner's decision |
 |---|---|---|---|---|
 | 3:30 | The seat for the computer, when its work has not begun by this hour | Could | The cold play starts by hour 4:15 and packing starts at hour 5:30. `DESIGN.md` names this item as "Cut first". | open |
+
+## Repair turn of 30 December 2026, version 0.2.0
+
+Goal (what the player can do after this turn): two people who read no word see at every moment who hunts whom, what a floor picture would make of them, and who is ahead.
+
+- Start of the clock: hour 0:00 of this turn stands in `.scratch/site-hours.md`. Every hour in this section is an hour of this turn.
+- End: the file is pushed by hour 2:42.
+- Weekly stop value: new work stops at 88% of the week (the project lead's value)
+- 5-hour stop value: no agent starts from 75% (the project lead's value)
+- Agents at the same time: three at most. Four other sessions use the same week.
+- Forecast: 8 percentage points lie between the reading of 80% and the stop value of 88%, and the four other sessions draw on them too. This card asks for 5 briefs after the producer's own. The points per brief are unknown, so the number of briefs that the week still holds is unknown.
+
+### Clock and usage
+
+| Hour of the run | Row of the schedule | Exit test of the row met | Gates "not tested" or "open" | 5-hour figure | Week, `seven_day` | Second scope, `usageScopes` |
+|---|---|---|---|---|---|---|
+| 0:00 | R1 and L1 start | no, both are open | `DESIGN.md` holds no "Gates" table | 7% | 80% | 49% |
+
+### Card
+
+Each agent works in its own checkout under `.scratch/`, made from the commit that its row waits for. Every row that commits runs `npm run check:quick` after every change. L rows are the lead's own work. Order of launch: R1 (beside L1), R2, R3, then R4 and R5 together. Before each launch the lead reads the usage and compares it with both stop values.
+
+| Row | Who | Writes | Step | Exit test | Tier | Waits for | Until hour |
+|---|---|---|---|---|---|---|---|
+| R1 | `game-designer` | `DESIGN.md`, section "Who hunts, seen at every moment" | Write the form of the picture language for the three points of the goal | `npm run check:quick` passes, and the section says for each of the three points what is drawn, where and when, so that it needs no word to be read | judge | none | 0:30 |
+| L1 | the lead, beside R1 | `tests/balance.mjs`, `src/tuning.js`, `src/rules.js`, `src/bots.js`, `tests/*.test.mjs` except `tests/look*`, `BALANCE.md`, `BALANCE-TABLES.md` | Measure per animal how often it is caught and how often it catches, then bring the three into one band | `npm run check:quick` passes, `node tests/balance.mjs` prints both figures for each animal, and `BALANCE.md` names the band and shows all three inside it | build (the lead) | none | 1:00 |
+| R2 | `game-master` | `CHECK-0.2.0.md` | Check the form of R1 against the goal | `npm run check:quick` passes, and the file gives a verdict for each of the three points, with the change asked for where it is not met | judge | R1 | 0:45 |
+| L2 | the lead, names ahead | `src/art.js`, `src/looks/slant.js`, `src/locales.js`, `src/scenes/`, `package.json`, `package-lock.json` | Add the texture names, the state passed to the look, the text keys in three languages, the title's "what is new", the key 0 on a screen and version 0.2.0 | `npm run check:quick` and `npm run check:layout` pass, and the player can now read on the title what is new and use the key 0 as the screen shows it | build (the lead) | R2, L1 | 1:05 |
+| R3 | `game-artist` | `src/looks/slant.js`, `src/animals.js`, `src/art.js`, `src/scenes/play-scene.js`, `tests/look*` | Draw the form in the look Slant | After every change to a look or a texture `npm run check:layout` and `npm run check:look -- --short slant` pass, and after every moved or resized text `npm run check:layout`. At the end `npm run check:look -- slant` and then `node tests/browser.mjs` pass, and the player can now see who hunts whom, what each floor picture would make of them and who is ahead | build | L2 | 1:35 |
+| R4 | `art-director` | its own evidence folder under `.scratch/` | Look at pictures of the build and check them against the form in `DESIGN.md` | The report says for each of the three points of the goal whether the pictures show it without a word, with the picture that shows it | judge | R3 and the lead's `npm run check:quick` | 2:00 |
+| R5 | `playtester` | its own evidence folder under `.scratch/` | Cold play of the build with keys alone. It gets the build and no design, and opens no picture (the rule of 29 December in `CHECKPOINT.md`). Its label is "automated demo QA". | Three rounds in a row are finished in a real browser with no error in the console, and the report says what stops or misleads a first-time player, with the steps | build | R3 and the lead's `npm run check:quick` | 2:00 |
+| L3 | the lead | repairs, the one HTML file, the note, the report | Repair the findings, run the full check, pack | `npm run check` passes twice in a row on the commit of the file with no agent running, and the one HTML file, the note and the report are pushed. Whether two people read the pictures stays open until people have played. | build (the lead) | R4, R5 | 2:35 |
+
+Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): open
+
+### Cut proposals of this turn
+
+Nothing of the brief's four points is cut.
+
+| Order | Hour | Item | List in `DESIGN.md` (Should or Could) | Reason | The owner's decision |
+|---|---|---|---|---|---|
+| 1 | 2:00 | A second look by the art director | in neither list | L3 has until hour 2:35 for the repairs and two full checks | open |
+| 2 | 1:35 | The drawn mark on the score, when R3 has not drawn it by this hour | in neither list | R4 and R5 need the drawn build by this hour | open |
