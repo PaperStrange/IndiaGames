@@ -16,7 +16,7 @@ export class PauseScene extends Phaser.Scene {
     const { width, height } = TUNING.view;
     addGround(this, 'pause');
     this.add.image(width / 2, 92, 'circle-row').setScale(0.8);
-    addText(this, width / 2, 188, t('whoRuns'), 30).setOrigin(0.5);
+    addText(this, width / 2, 206, t('whoRuns'), 30).setOrigin(0.5);
     addText(this, width / 2, height * 0.42, t('paused'), 72, 'title').setOrigin(0.5);
     addText(this, width / 2, height * 0.58, t('resume'), 30).setOrigin(0.5);
     addText(this, width / 2, height * 0.69, t(MODE_LABEL_KEYS[data.mode]), SIZES.smallestText, 'quiet').setOrigin(0.5);

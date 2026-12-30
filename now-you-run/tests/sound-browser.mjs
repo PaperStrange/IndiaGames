@@ -9,7 +9,7 @@ import { resources } from '../src/locales.js';
 import { ANIMALS } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
 import { CHECKED_KEYS, startRound, stepToResult } from './play.mjs';
-import { FIELD_TEXTURES, LOUD_SOUNDS, MAIN_ACTION_SOUND, PLAYER_SOUNDS, readRound } from './game.mjs';
+import { FIELD_LAYERS, LOUD_SOUNDS, MAIN_ACTION_SOUND, PLAYER_SOUNDS, readRound } from './game.mjs';
 import { openStepped, readTextPlace, watch } from './page.mjs';
 
 const LOUD_ABOVE_MUSIC_DECIBELS = 6;
@@ -207,14 +207,15 @@ async function checkVolumeKeys(page, stepper, checkAtHighest) {
 
   const screens = {
     title: async () => {},
-    // FIELD_TEXTURES 的每一种图形都在场地上的时候才按音量键，这样它们的次序都与音量的那一行比较过
+    // FIELD_LAYERS 的每一种对象都在场地上的时候才按音量键，这样它们的次序都与音量的那一行比较过
     play: async () => {
       await startRound(page, stepper);
-      const showsEach = (textures) => {
+      const showsEach = (layers) => {
         const shown = window.listFigures().others.map((object) => object.texture.key);
-        return textures.every((texture) => shown.includes(texture));
+        return layers.every((textures) => textures.some((texture) => shown.includes(texture)));
       };
-      await stepUntil(`${FIELD_TEXTURES.join(' and ')} are on the field`, TUNING.roundSeconds, showsEach, FIELD_TEXTURES);
+      const layerNames = FIELD_LAYERS.map((textures) => textures.join(' or ')).join(', ');
+      await stepUntil(`one of each kind (${layerNames}) is on the field`, TUNING.roundSeconds, showsEach, FIELD_LAYERS);
     },
     pause: async () => {
       await page.keyboard.press('KeyP');
