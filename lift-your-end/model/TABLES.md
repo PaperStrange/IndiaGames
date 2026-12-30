@@ -2,6 +2,8 @@
 
 Evidence class: agent model (programs play, no person has played). Written by the scripts in this folder, run from the root of the repository. The values of the rule stand in `src/tuning.js`, the rule in `src/rules.js`, the programs that play in `src/bots.js` and `src/partner.js`. Tables 2 to 4 were measured while the turn of the pane was calculated with sine and cosine. A run of the same commands on 29 December 2026 with the unit vector `pose.along` of `src/rules.js` gave each share of won rounds again to within 2.1 points.
 
+Tables 1 to 7 hold the values of version 0.1.0. For Plain Street and Rush Hour they hold for 0.2.0 as well. Truck Street has other values in 0.2.0; table 9 shows both side by side, and once `src/tuning.js` holds them, the commands of tables 2 to 7 print the figures of 0.2.0 for that street. Table 8 holds the first pulls of 0.2.0.
+
 **The pairs.** All values are assumed. The two programs exchange nothing: each decides alone from the picture as it was one reaction time ago.
 
 | Pair | Reaction | Misreads a gap by (standard deviation) | Lifts early or late by (standard deviation) | Forgets to lift in time | Begins a pane with the other way than the partner |
