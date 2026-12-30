@@ -60,7 +60,6 @@ if [ "$review_comments" != "0" ]; then
   exit 1
 fi
 
-# GitHub 给 merge commit 写上账号最后已知的时区；Time-Zone 这个 header 让它写 UTC
-merge_commit=$(gh api -X PUT "$repository/pulls/$number/merge" -H "Time-Zone: Etc/UTC" -f merge_method=merge -f sha="$head_commit" --jq '.sha')
+merge_commit=$(gh api -X PUT "$repository/pulls/$number/merge" -f merge_method=merge -f sha="$head_commit" --jq '.sha')
 echo "merged as $merge_commit"
 echo "toms_notebook is at $(gh api "$repository/branches/toms_notebook" --jq '.commit.sha')"
