@@ -11,7 +11,7 @@ test('every look in src/looks/ is complete and has its own id', () => {
   assert.equal(new Set(LOOKS.map((look) => look.id)).size, LOOKS.length);
 });
 
-// LOOK.md 写着的颜色
+// LOOK.md 写出每一级由哪两种 ink 混合，下面是混合的结果
 test('the steps of light of House lights are the mixtures of its look record', () => {
   assert.deepEqual(houseLights.steps, {
     wall: '#1d274a',
@@ -27,11 +27,11 @@ test('the steps of light of House lights are the mixtures of its look record', (
     coralBody1: '#ab7683',
     coralBody2: '#c97874',
     coralBody3: '#f07961',
-    mintBody1: '#83a0b9',
+    mintBody1: '#83a1b9',
     mintBody2: '#90b4c1',
     mintBody3: '#a0cecc',
     quietCoral: '#9f544d',
-    quietMint: '#64888b',
+    quietMint: '#65888b',
     meterRest: '#88857e',
   });
 });

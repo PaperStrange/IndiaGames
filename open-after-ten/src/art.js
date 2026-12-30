@@ -433,13 +433,13 @@ function createShopTextures(graphics) {
   // 公司的电表：一个箱子，上面一个圆表盘，指针指向右上方，下面是一条铭牌
   graphics.fillStyle(PALETTE.body).fillRoundedRect(2, 2, 44, 54, 6);
   graphics.fillStyle(PALETTE.edge).fillCircle(24, 23, 17);
-  graphics.lineStyle(3, PALETTE.spark).strokeCircle(24, 23, 14).lineBetween(24, 23, 31, 14);
-  graphics.fillStyle(PALETTE.spark).fillCircle(24, 23, 3).fillRect(12, 45, 24, 5);
+  graphics.lineStyle(3, PALETTE.meter).strokeCircle(24, 23, 14).lineBetween(24, 23, 31, 14);
+  graphics.fillStyle(PALETTE.meter).fillCircle(24, 23, 3).fillRect(12, 45, 24, 5);
   graphics.generateTexture('meter', 48, 58);
   graphics.clear();
 
-  // 电表旁边的点数的是卖出的 wild，所以用 wild 的颜色：没有亮的是一个小圆环，亮了的是更大的、填满的圆
-  graphics.lineStyle(3, PALETTE.wild).strokeCircle(12, 12, 6);
+  // 电表旁边的点数的是卖出的 wild，所以亮了的点用 wild 的颜色，是一个填满的圆；没有亮的是一个小圆环
+  graphics.lineStyle(3, PALETTE.meter).strokeCircle(12, 12, 6);
   graphics.generateTexture('dot', 24, 24);
   graphics.clear();
   graphics.fillStyle(PALETTE.wild).fillCircle(12, 12, 11);
