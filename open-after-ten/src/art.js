@@ -168,8 +168,8 @@ function boxOfRects(rects) {
 // 每个人站着不动的整个样子的 texture，全部 mood 一样大
 const PERSON_BOXES = Object.fromEntries(PEOPLE.map((person) => [person, boxOfRects(MOODS.flatMap((mood) => personRects(person, mood)))]));
 const NEAR_PEOPLE = peopleIn('near');
-// 身体的中间在座位左边这么远的地方
-const BODY_LEFT_OF_SEAT = 64;
+// 身体与它右边的影子合在一起，中间在座位左边这么远的地方
+const BODY_LEFT_OF_SEAT = 60;
 // 让一个图形的 x 是身体的中间、y 是柜台的上边缘的 origin
 export const personOrigin = (person) => ({ x: (-PERSON_BOXES[person].left - BODY_LEFT_OF_SEAT) / PERSON_BOXES[person].width, y: 1 });
 
