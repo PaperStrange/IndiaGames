@@ -90,7 +90,7 @@ Checks: while a night runs, no text that stands still between y 76 and 224, apar
 
 ### C7. The person who asks comes near
 
-As in the table of the second look. Face in blocks of 4, the rest in blocks of 8, with the same sign, mark and light, waiting and worried. The person's part stays beside it. The reply after the answer returns to the usual line.
+As in the table of the second look. Face in blocks of 4, the rest in blocks of 8, with the same sign, mark and light, waiting and worried. The person's part stays beside it. The reply after the answer stands at y 248.
 
 Checks: head 184 to 200 high (26% to 28% of the picture), shoulders 64 or more. No shared pixel with the roof box, its lid, the own part, the gift, the door sign, the ring at rest or a neighbour, at each of the three places. Gone in the step after the answer. The layout suite passes with the search line, the speech and both plates together.
 
@@ -104,7 +104,7 @@ Checks: pixels in named light steps above zero on the title, in play, on the mor
 
 The wild fruit is 176 × 96 with a coral rim and flesh that gets deeper in two steps towards the core. The sealed fruit keeps 224 × 104. Both textures are 224 × 128, so that the leaf fits.
 
-Checks: the wild fruit covers 1.4% of the picture or more. Four tones each cover 3% or more of the wild fruit, and three of the sealed one: full mint, quiet mint and the navy of its label. A fourth between the two mints would take the glow below 3 to 1. The cream bar of the glow has 3.0 to 1 or more on every tone of the flesh; the rim is left out, and the bar is read at full strength. Pure mint covers 20% or more of the sealed fruit. The rim has 3 to 1 on wood step 2. Wild and sealed overlap by 0.60 or less. The night of seed 1 ends as at `02fb8ff`.
+Checks: the wild fruit covers 1.4% of the picture or more. Four tones each cover 3% or more of the wild fruit, and three of the sealed one: full mint, quiet mint and the navy of its label. A fourth between the two mints would take the glow below 3 to 1. The cream bar of the glow has 3.0 to 1 or more on every tone of the flesh; the rim is left out on all four sides, and the bar is read at full strength. Pure mint covers 20% or more of the sealed fruit. The rim has 3 to 1 on wood step 2. Wild and sealed overlap by 0.60 or less. The night of seed 1 ends as at `02fb8ff`.
 
 ## State of the changes
 
