@@ -490,13 +490,15 @@ async function checkRealTime() {
   const bots = [0, 1].map((player) => createWorkerBot({ plan: 'under', player, seed: 7 + player, person: PEOPLE.practised }));
   const hold = createKeyHolder(page);
   let inputs = [NO_INPUT, NO_INPUT];
+  // 第一局的 elapsedSeconds 也算进车道关着的时间，那时时钟静止
+  const longestSeconds = TUNING.closedLane.longestSeconds + TUNING.roundSeconds;
   let lastElapsed = -1;
   let lastMovedAt = performance.now();
   while (!(await isSceneActive(page, 'over'))) {
     const { round } = await readRound(page);
     if (round.elapsedSeconds !== lastElapsed) lastMovedAt = performance.now();
     assert.ok(round.finished || performance.now() - lastMovedAt < ANSWER_MILLISECONDS, 'the clock of the round keeps going');
-    assert.ok(round.elapsedSeconds >= lastElapsed && round.elapsedSeconds <= TUNING.roundSeconds + 0.02, 'the clock of the round goes forward and ends in time');
+    assert.ok(round.elapsedSeconds >= lastElapsed && round.elapsedSeconds <= longestSeconds + 0.02 && round.secondsLeft <= TUNING.roundSeconds, 'the clock of the round goes forward and ends in time');
     lastElapsed = round.elapsedSeconds;
     inputs = bots.map((decide, player) => decide(round, round, inputs[1 - player]));
     await hold(codesForInputs(inputs));

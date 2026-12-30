@@ -17,8 +17,8 @@ import { STREET_DEPTHS, StreetView } from './street-view.js';
 // 每个玩家的一列文字的中心，在试搬的场地（PRACTICE_CHANGES）的两侧
 const COLUMN_X = [165, 1115];
 const COLUMN_WIDTH = 316;
-// 说明停在右上角控件的左边
-const TAGLINE_WIDTH = 800;
+// 说明停在右上角控件的左边，每种语言的字号都不小于 28
+const TAGLINE_WIDTH = 840;
 // 这一版的新内容。SECOND_VERSION 有一项打开的时候，它的位置写着打开的各项
 const NEW_LINE = { y: 266, widest: 780 };
 // 一列文字的下面、画面最下面一行的上面
