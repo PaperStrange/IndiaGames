@@ -418,7 +418,9 @@ try {
         await openScreen(page, stepper, screenOf(people, WAY_OF_LIGHT[light]));
         // 一步之后每个人有自己的光
         await stepper.step();
-        await page.evaluate(() => window.game.scene.getScene('play').scene.pause());
+        await page.evaluate(() => {
+          window.game.scene.getScene('play').scene.pause();
+        });
         await visit(page, people);
       }
     };
