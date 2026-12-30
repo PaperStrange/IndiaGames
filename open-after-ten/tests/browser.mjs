@@ -538,7 +538,7 @@ async function checkStartWithoutGesture() {
 // offset 是它与最近的邻居（坐着的或者正在离开的）在水平方向的距离，covered 是它盖住这个邻居的高度，都是 world 像素
 const startMotionRecording = (page) =>
   page.evaluate(() => {
-    const motion = { particles: 0, tweens: 0, shakes: 0, dims: 0, movedEffects: 0, movedLights: 0, lightSteps: 0, kinds: [], knives: [], words: [] };
+    const motion = { particles: 0, tweens: 0, shakes: 0, fadedParts: 0, ringBlinks: 0, movedEffects: 0, movedLights: 0, lightSteps: 0, kinds: [], knives: [], words: [] };
     window.motion = motion;
     const addNew = (list, value) => list.includes(value) || list.push(value);
     const describeWords = (play, text) => {
@@ -555,6 +555,7 @@ const startMotionRecording = (page) =>
     };
     let effectPlaces = new Map();
     let lightsBefore = new Map();
+    let ringedBefore = new Set();
     window.game.events.on('poststep', () => {
       if (!window.game.scene.isActive('play')) return;
       const play = window.game.scene.getScene('play');
@@ -562,7 +563,12 @@ const startMotionRecording = (page) =>
       motion.particles += particleCount;
       motion.tweens += play.tweens.getTweens().length;
       motion.shakes += play.cameras.main.shakeEffect.isRunning ? 1 : 0;
-      motion.dims += play.neighbourFigures.filter((figure) => figure !== null && figure.getData('part').alpha < 1).length;
+      const figures = play.neighbourFigures.filter((figure) => figure !== null);
+      motion.fadedParts += figures.filter((figure) => figure.getData('part').alpha < 1).length;
+      // 同一个等着的人的亮边刚才看得见，现在看不见，算作闪烁一次
+      const ringed = new Set(figures.filter((figure) => figure.list.some(({ texture, visible }) => visible && texture.key.startsWith('alarm-'))));
+      motion.ringBlinks += figures.filter((figure) => ringedBefore.has(figure) && !ringed.has(figure)).length;
+      ringedBefore = ringed;
       addNew(motion.knives, play.knife.texture.key);
       const places = new Map(effects.map(({ object }) => [object, [object.x, object.y, object.alpha, object.scale].join()]));
       for (const { object, kind } of effects) {
@@ -617,10 +623,11 @@ async function checkMotion() {
   const [lively, calm] = await Promise.all([recordMotion('no-preference'), recordMotion('reduce')]);
   const litCounts = ({ hold }) => [...new Set(hold.filter(({ dots }) => dots > 0).map(({ litDots }) => litDots))];
 
-  for (const name of ['particles', 'tweens', 'shakes', 'dims', 'movedEffects', 'movedLights']) {
+  for (const name of ['particles', 'tweens', 'shakes', 'ringBlinks', 'movedEffects', 'movedLights']) {
     assert.ok(lively.motion[name] > 0, `by default the night has ${name}`);
     assert.equal(calm.motion[name], 0, `with reduced motion the night has no ${name}`);
   }
+  for (const { motion } of [lively, calm]) assert.equal(motion.fadedParts, 0, 'the part of a person keeps its full light while the ring around it blinks');
   assert.deepEqual(litCounts(lively), [1, 2, 3], 'the three dots light up one after the other');
   assert.deepEqual(litCounts(calm), [0], 'with reduced motion the dots stand still');
   assert.ok(lively.title.tweens > 0 && lively.over.tweens > 0, 'by default both prompts blink');
