@@ -39,7 +39,7 @@ The inks and the steps of light are those of the direction's table, with one cha
 
 ### C1. The machine part is the lamp
 
-The patch as the direction describes it: centre seat + 18, y 406 (the largest offset at which all rules of C1 and C2 hold, so that as much of the light as possible stands beside the person); reach 232 × √(blocks ÷ 8), 70% of it for a person who is not faced; width 0.8 of the reach to each side; inner step 62%; between y 232 and the counter. It ends at x 1200. The side of the body that faces the part, the arm and the farewell figure take the light, and every person gets a navy edge of 4.
+The patch as the direction describes it: centre seat + 24, y 406; reach 205 × √(blocks ÷ 8), 90% of it for a person who is not faced; width 0.8 of the reach to each side; inner step 62%, moved right by 0.24 of the reach onto the part; between y 232 and the counter. Coral light on the wall is mixed with 28% and 48% coral. It ends at x 1200. The side of the body that faces the part, the arm and the farewell figure take the light, and every person gets a navy edge of 4.
 
 Checks: one person, patch at 4 blocks 50% to 75% of the area at 8. Three people, lit share of the visible wall 45% or more at 8 blocks each, 25% or less at 2, 0% at none. A dark column of 8 or more between two patches at each faced place. Every lit step lighter than the dark wall. A person keeps 3 to 1 on the navy edge.
 
@@ -49,7 +49,7 @@ The pool as the direction describes it: 256 and 176 to each side, 128 and 88 abo
 
 The sweep as in the table above. In the middle of it the beam on the wall lies behind the people in full cream; over the wood it keeps its present form.
 
-Checks: lit wood lies only around the knife at each of the four places. The faced patch has 1.5 times the area of another with the same blocks, or more. In the middle of a sweep no lit step of a person ahead of the beam and no pool is on the screen; after the beam has passed seat − 60 that person's patch has the area of before.
+Checks: lit wood lies only around the knife at each of the four places. With the same blocks the faced patch is larger than another; with 6 blocks or fewer it is smaller than another's with 8, because the size of a light shows first whose is short. The pool says who is served. In the middle of a sweep no lit step of a person ahead of the beam and no pool is on the screen; after the beam has passed seat − 60 that person's patch has the area of before.
 
 ### C3. Full colour belongs to people and goods
 
