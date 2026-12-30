@@ -73,18 +73,15 @@ Two metres, smallest line read with ease: ____________ Five lessons, for the cha
 
 ## A file that fails, the second game and the spoken lines (back of the page)
 
-**A file that fails.** Say X. The next file is 2, then 3; set English (key L) and the volume of your own round. None of this is help.
+**A file that fails.** Say X. The next file is 2, then 3; set English (key L) and the volume of your own round. None of this is help. The stopwatch goes on: add the lost minutes to 5, 22, 24 and 32. The limits 33, 38 and 42 stay.
 
 - **No title ten seconds after the double click:** close the page, no 0, open the next file. With the guests at the table, A1 to A3, the camera and B come once a title shows.
 - **A stop: the picture stands still, or no key does anything for ten seconds.** 1. With every yes to A3, press 0, which saves the log; a frozen page saves none, so go on after five seconds. 2. Load the page again, once for each file. 3. At its second stop press 0 once more and open the next file. B is not said again.
-- **File 3 fails too.** When they have played on any file, do part 5 now, then the second game and the end. When they have played on none, leave out F, G, H, L and W: say K, open file 4 once, let them play it, then say M and I. When file 4 fails as well, say M and I.
-- **The stopwatch goes on.** Add the lost minutes to 5, 22, 24 and 32. The limits 33, 38 and 42 stay.
+- **File 3 fails too.** When they have played on any file, do part 5 now, then the second game and the end. When they have played on none, leave out F, G, H, L and W: say K, let them play file 4, opened once, then say M and I, also when it fails.
 
-**The second game: "Small Potatoes" of Same Potato, five minutes, after part 5.** Past minute 33 go to the end. Say K; after one "no", go to the end. With a yes from both, open file 5, or file 4 when 5 shows no title. Press L until it shows the pair's language, and stay silent; C and D stay allowed. The camera stays off; no log is kept. When it stops, load it again, once. After five minutes, at a second stop or when they want to end, say S, then L, and wait until both have written on the back of their cards. "Neither" is an answer. File played: 4 / 5. Round 1, first key: ______ First laugh or shout, or "silent": ______ Next round asked for by: ______ What the two did, one sentence: ________________________________________
+**The second game: Lift Your End!, five minutes, after part 5.** Past minute 33 go to the end. Say K; after one "no", go to the end. Open file 5, or file 4 when 5 shows no title or lost a key at 16:00. Set the pair's language (key L) and stay silent; C and D stay allowed. No camera, and nobody presses 0. When it stops, load it again, once. After five minutes, at a second stop or when they want to end, say S, then L; both write on the back of their cards, and "neither" is an answer. After file 5 say Q to each. File played: 4 / 5. Round 1, first key: ____ First laugh or shout, or "silent": ____ Next round asked for by: ____ What the two did: ____________________ Q, exact words: visitor 1 ____________________ visitor 2 ____________________
 
-**The end, with or without the second game.** The page ["After the pair"](after-the-pair.md) holds W, the question on the sound, and the sentence on how the game was made. Then say M to each, and I. The same page holds two extras: a round with a caller before I, and a minute at a telephone after it.
-
-**The spoken lines.** A line for two people is said to both. A draft stays one until a fluent person has read it.
+**The end, with or without the second game.** Say W and how the game was made, from the page ["After the pair"](after-the-pair.md), then M to each, and I. That page also holds the two extras.
 
 | | English | 简体中文（草稿） | 日本語（下書き） |
 |---|---|---|---|
@@ -102,8 +99,9 @@ Two metres, smallest line read with ease: ____________ Five lessons, for the cha
 | S | Let us stop here, thank you. | 我们先玩到这里，谢谢。 | ここまでにしましょう。ありがとうございます。 |
 | K | I have a second small game. Would you like to play it together for five minutes? You can say no. | 我还有一个小游戏。你们想一起再玩五分钟吗？不想玩也没关系。 | もう一つ、小さなゲームがあります。お二人で五分だけ遊んでみませんか。断っても大丈夫です。 |
 | L | Which of the two games would you show a friend, and why? Please each write it down before you talk about it. | 这两个游戏，你会把哪一个拿给朋友看？为什么？请先各自写下来，再一起聊。 | 二つのゲームのうち、友だちに見せるならどちらですか。それはなぜですか。話し合う前に、それぞれ書いてください。 |
+| Q | When your partner pulls, do you feel pulled, or does the game feel broken? | 搭档拉动的时候，你觉得是自己被拉着走，还是游戏出了毛病？ | 相手が引っ張ったとき、引っ張られた感じがしますか。それとも、ゲームがおかしい感じですか。 |
 | M | May I send you one message tomorrow, with one short question? | 明天我可以给你发一条消息，问一个小问题吗？ | 明日、短い質問を一つ、メッセージで送ってもいいですか。 |
 | I | Thank you. That is all I need. | 谢谢你们，我想问的都问完了。 | ありがとうございました。これで全部です。 |
 | N1 | Would you like to hear one sentence about a game and tell it back to me? You can say no. | 您想不想听一句介绍游戏的话，再讲给我听？不想的话，直接说就好。 | ゲームについての文を一つ聞いて、その内容を私に話してみませんか。断っても大丈夫です。 |
 | N2 | I read it once. Then please tell me in your own words what the game is. | 我念一遍。然后请您用自己的话告诉我，这是个什么游戏。 | 一度だけ読みます。そのあと、どんなゲームか、ご自分の言葉で教えてください。 |
-| N3 | I am sending you ten seconds of video without sound. What do the two players do to each other? | 我给您发一段十秒钟的视频，没有声音。视频里的两个玩家，互相在做什么？ | 音のない十秒の動画を送ります。二人のプレイヤーは、お互いに何をしていますか。 |
+| N3 | I am sending you ten seconds of video without sound. What do the two players do to each other? | 我给您发一段十秒钟的无声视频。两个玩家互相在做什么？ | 音のない十秒の動画を送ります。二人のプレイヤーは、お互いに何をしていますか。 |
