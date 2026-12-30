@@ -6,6 +6,60 @@ import { prefersReducedMotion } from '../motion.js';
 
 const PIXEL = 8;
 
+const INKS = {
+  navy: '#101a3a',
+  coral: '#ff7a59',
+  mint: '#b9f5dc',
+  cream: '#fff0c2',
+  grey: '#424b72',
+  slate: '#6673a6',
+  wood: '#45201f',
+};
+
+// 两种颜色混在一起，share 是 over 占的比例，颜色都写成 '#rrggbb'。正好在两个整数中间的值取偶数，与 look 记录里的颜色表相同
+export function mixInks(under, over, share) {
+  const roundHalfToEven = (value) => (value % 1 === 0.5 ? 2 * Math.round(value / 2) : Math.round(value));
+  const channels = [1, 3, 5].map((at) => {
+    const [from, to] = [under, over].map((color) => Number.parseInt(color.slice(at, at + 2), 16));
+    return roundHalfToEven(from + (to - from) * share).toString(16).padStart(2, '0');
+  });
+  return `#${channels.join('')}`;
+}
+
+// 光的每一级都是一种平的颜色，由被照的表面与光的 ink 混合。名称后面的数字越大越亮
+const WALL = mixInks(INKS.navy, INKS.slate, 0.15);
+const STEPS = {
+  // 没有光的墙，与墙上面的房子
+  wall: WALL,
+  house: mixInks(INKS.navy, INKS.slate, 0.3),
+  // 墙上的光
+  coralWall1: mixInks(WALL, INKS.coral, 0.2),
+  coralWall2: mixInks(WALL, INKS.coral, 0.34),
+  mintWall1: mixInks(WALL, INKS.mint, 0.2),
+  mintWall2: mixInks(WALL, INKS.mint, 0.36),
+  creamWall: mixInks(WALL, INKS.cream, 0.15),
+  // 柜台木头上的光
+  wood1: mixInks(INKS.wood, INKS.cream, 0.1),
+  wood2: mixInks(INKS.wood, INKS.cream, 0.2),
+  // 人的身体：没有光的一面，与照着光的三级
+  shade: mixInks(INKS.slate, INKS.navy, 0.15),
+  coralBody1: mixInks(INKS.slate, INKS.coral, 0.45),
+  coralBody2: mixInks(INKS.slate, INKS.coral, 0.65),
+  coralBody3: mixInks(INKS.slate, INKS.coral, 0.9),
+  mintBody1: mixInks(INKS.slate, INKS.mint, 0.35),
+  mintBody2: mixInks(INKS.slate, INKS.mint, 0.5),
+  mintBody3: mixInks(INKS.slate, INKS.mint, 0.7),
+  // 窗户里安静的光，与电表上没有亮的部分
+  quietCoral: mixInks(INKS.navy, INKS.coral, 0.6),
+  quietMint: mixInks(INKS.navy, INKS.mint, 0.5),
+  meterRest: mixInks(INKS.navy, INKS.cream, 0.5),
+};
+
+// 一个人的机器部分照在墙上的光：一个椭圆，里面一级更亮。x 与 y 从这个人的位置与柜台的上边缘算起，reach 是亮满时向上的距离，
+// 没有面对刀的人只有 othersShare 倍。光的面积与亮着的方块数成正比，光只落在 top 与柜台之间
+const PATCH = { x: 10, y: -70, reach: 232, othersShare: 0.7, widthShare: 0.8, innerShare: 0.62, top: -244, right: 1200 };
+const PATCH_STEPS = { wild: ['coralWall1', 'coralWall2'], sealed: ['mintWall1', 'mintWall2'] };
+
 // 街道上的窗户，两排。每扇窗是一个邻居的家：得到光的人回家点亮一扇，光熄灭的人家里留下一扇黑的
 const WINDOWS = { rowCount: 2, columnCount: 12, width: 48, height: 32, spacingX: 68, spacingY: 48 };
 const WINDOW_COUNT = WINDOWS.rowCount * WINDOWS.columnCount;
@@ -56,6 +110,42 @@ function drawKnife(context, inks, { fill, bladeBottom }) {
 // ---- 背景，由 Phaser 的对象组成 ----
 
 const range = (count) => Array.from({ length: count }, (unused, index) => index);
+
+// 一个椭圆的光，由边长 PIXEL 的方块组成，边缘没有过渡色。中心在里面的方块属于它，area 是光能到的矩形，方块从 area.top 开始排
+function drawLight(graphics, color, { x, y, halfWidth, halfHeight }, area) {
+  graphics.fillStyle(color);
+  for (let top = area.top; top < area.bottom; top += PIXEL) {
+    const share = Math.abs(top + PIXEL / 2 - y) / halfHeight;
+    if (share >= 1) continue;
+    const half = halfWidth * Math.sqrt(1 - share * share);
+    const left = Math.max(0, Math.ceil((x - half) / PIXEL - 0.5) * PIXEL);
+    const right = Math.min(area.right, Math.floor((x + half) / PIXEL + 0.5) * PIXEL);
+    if (right > left) graphics.fillRect(left, top, right - left, Math.min(PIXEL, area.bottom - top));
+  }
+}
+
+// 人后面的墙，与每个人照在墙上的光。返回的函数的参数 lights 的形状见 src/look.js 的 grounds，值改变的时候才重新画
+function addWall(scene, inks, counterTop) {
+  const { width } = scene.scale;
+  const top = counterTop + PATCH.top;
+  scene.add.rectangle(width / 2, (top + counterTop) / 2, width, counterTop - top, inks.wall);
+  const graphics = scene.add.graphics();
+  let drawn = '';
+  return (lights) => {
+    const wanted = JSON.stringify(lights);
+    if (wanted === drawn) return;
+    drawn = wanted;
+    graphics.clear();
+    for (const { x, way, litShare, isFaced } of lights) {
+      if (litShare === 0) continue;
+      const reach = PATCH.reach * Math.sqrt(litShare) * (isFaced ? 1 : PATCH.othersShare);
+      [1, PATCH.innerShare].forEach((share, step) => {
+        const light = { x: x + PATCH.x, y: counterTop + PATCH.y, halfWidth: reach * PATCH.widthShare * share, halfHeight: reach * share };
+        drawLight(graphics, inks[PATCH_STEPS[way][step]], light, { top, bottom: counterTop, right: PATCH.right });
+      });
+    }
+  };
+}
 
 // 返回的函数按 inkNames 给每扇窗上色，null 是熄灭的窗
 function addWindows(scene, inks, { top, left }) {
@@ -109,15 +199,8 @@ const titleWindows = (step) => range(WINDOW_COUNT).map((index) => ((index * 7) %
 export const houseLights = {
   id: 'house-lights',
 
-  inks: {
-    navy: '#101a3a',
-    coral: '#ff7a59',
-    mint: '#b9f5dc',
-    cream: '#fff0c2',
-    grey: '#424b72',
-    slate: '#6673a6',
-    wood: '#45201f',
-  },
+  inks: INKS,
+  steps: STEPS,
 
   // grey 属于背景与文字的底板；玩家要看清的暗色图形使用更亮的 slate，它对 navy 与 wood 的对比度都在 3 以上
   roles: {
@@ -153,10 +236,11 @@ export const houseLights = {
   grounds: {
     title(scene, inks) {
       const show = addWindows(scene, inks, STREETS.title);
+      const showLights = addWall(scene, inks, COUNTERS.title.top);
       addCounter(scene, inks, COUNTERS.title);
       const showFootlights = addFootlights(scene, inks);
       show(titleWindows(TITLE_LIT_AT_REST));
-      if (prefersReducedMotion()) return;
+      if (prefersReducedMotion()) return showLights;
       let step = 0;
       scene.time.addEvent({
         delay: WALK_STEP_MILLISECONDS,
@@ -167,13 +251,16 @@ export const houseLights = {
           showFootlights(step);
         },
       });
+      return showLights;
     },
 
     play(scene, inks) {
       const showWindows = addWindows(scene, inks, STREETS.play);
+      const showLights = addWall(scene, inks, COUNTERS.play.top);
       addCounter(scene, inks, COUNTERS.play);
       const showFootlights = addFootlights(scene, inks);
-      return ({ servedWays, lostCount, secondsLeft, ending, reducedMotion }) => {
+      return ({ servedWays, lostCount, lights, secondsLeft, ending, reducedMotion }) => {
+        showLights(lights);
         showWindows(nightWindows({ servedWays, lostCount, ending }));
         if (!reducedMotion) showFootlights(Math.floor((secondsLeft * 1000) / WALK_STEP_MILLISECONDS));
       };

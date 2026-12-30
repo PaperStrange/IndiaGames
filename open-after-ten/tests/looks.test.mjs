@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { checkLook, chooseLook, ROLES, TEXT_ROLES } from '../src/look.js';
+import { houseLights } from '../src/looks/house-lights.js';
 import { GAME_LOOK_ID, LOOKS } from '../src/looks/index.js';
 
 const without = (object, key) => Object.fromEntries(Object.entries(object).filter(([name]) => name !== key));
@@ -8,6 +9,31 @@ const without = (object, key) => Object.fromEntries(Object.entries(object).filte
 test('every look in src/looks/ is complete and has its own id', () => {
   for (const look of LOOKS) assert.equal(checkLook(look), look);
   assert.equal(new Set(LOOKS.map((look) => look.id)).size, LOOKS.length);
+});
+
+// LOOK.md 写着的颜色
+test('the steps of light of House lights are the mixtures of its look record', () => {
+  assert.deepEqual(houseLights.steps, {
+    wall: '#1d274a',
+    house: '#2a355a',
+    coralWall1: '#4a384d',
+    coralWall2: '#6a434f',
+    mintWall1: '#3c5067',
+    mintWall2: '#55717f',
+    creamWall: '#3f455c',
+    wood1: '#58352f',
+    wood2: '#6a4a40',
+    shade: '#596696',
+    coralBody1: '#ab7683',
+    coralBody2: '#c97874',
+    coralBody3: '#f07961',
+    mintBody1: '#83a0b9',
+    mintBody2: '#90b4c1',
+    mintBody3: '#a0cecc',
+    quietCoral: '#9f544d',
+    quietMint: '#64888b',
+    meterRest: '#88857e',
+  });
 });
 
 test('?look= chooses a look, and without it the game uses its own', () => {
@@ -30,11 +56,14 @@ test('a look with a missing part or an unknown ink stops at the start and names 
     assert.throws(() => checkLook({ ...look, texts }), new RegExp(`texts\\.${role}\\.plate names`));
   }
   assert.throws(() => checkLook({ ...look, inks: { ...look.inks, extra: '#FFF' } }), /inks\.extra is "#FFF"/);
+  assert.throws(() => checkLook({ ...look, steps: { ...look.steps, extra: 'red' } }), /steps\.extra is "red"/);
+  const [inkName] = Object.keys(look.inks);
+  assert.throws(() => checkLook({ ...look, steps: { ...look.steps, [inkName]: '#000000' } }), new RegExp(`steps\\.${inkName} has the name of an ink`));
   assert.throws(() => checkLook({ ...look, players: [] }), /players\[0\]\.normal is missing/);
   assert.throws(() => checkLook({ ...look, grounds: without(look.grounds, 'over') }), /grounds\.over is missing/);
   assert.throws(() => checkLook(without(look, 'id')), /id is missing/);
   assert.throws(() => checkLook({ ...look, id: 'Two Words' }), /id is missing or not in kebab-case/);
-  for (const part of ['inks', 'roles', 'texts', 'figure', 'players', 'grounds']) {
+  for (const part of ['inks', 'steps', 'roles', 'texts', 'figure', 'players', 'grounds']) {
     assert.throws(() => checkLook(without(look, part)), new RegExp(`look "${look.id}": ${part} is missing`));
   }
   for (const size of ['width', 'height']) {
