@@ -237,6 +237,9 @@ async function walk(round, index, target, advance) {
   throw new Error(`player ${index + 1} reaches ${JSON.stringify(target)} within ${MOST_DECISIONS} decisions`);
 }
 
+// 大象的 pad 与老鼠的 pad 之间的高度（world 像素），在这个高度横着走不会踩到 pad
+const AISLE_Y = 375;
+
 // 在 Node 里用规则走同样的路，返回途中发生的事
 async function planWalk(round, index, target, tuning) {
   const seen = [];
@@ -285,11 +288,14 @@ async function openDuel(browser, label, { seed = 3, change = null } = {}) {
     assert.equal(hunterIndex(after), index, `${label}: player ${index + 1} steps on the ${animal} with the star and hunts`);
   };
 
-  // 玩家 index 追到站着不动的对手，返回抓到之前与抓到那一步的 round
+  // 玩家 index 沿着没有 pad 的 AISLE_Y 追到站着不动的对手，返回抓到之前与抓到那一步的 round
   const catchRival = async (index) => {
     await becomeHunter(index);
     const before = await read();
-    const after = await walkTo(index, before.players[1 - index]);
+    const rival = before.players[1 - index];
+    await walkTo(index, { x: before.players[index].x, y: AISLE_Y });
+    await walkTo(index, { x: rival.x, y: AISLE_Y });
+    const after = await walkTo(index, rival);
     return { before, after };
   };
   return { page, stepper, tuning, hold, read, walkTo, becomeHunter, catchRival };

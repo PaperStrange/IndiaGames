@@ -20,6 +20,7 @@ npm run build:session  # dist-session/index.html, the file for a session with pe
 npm run check:quick    # unit tests, build and one round by two bots
 npm run check          # unit tests, both builds and the browser suites
 npm run balance        # the table of plans for every round and every change, 600 rounds a cell
+npm run balance:animals   # how often each animal is caught and catches, and how long a chase after it lasts
 npm run read:session -- <session-*.json>   # the measures of a saved session
 ```
 
@@ -36,6 +37,6 @@ The browser suites, the engine file and the session log come from the game start
 | `src/events.js`, `src/feel.js`, `src/sounds.js` | What every event looks and sounds like |
 | `src/animals.js`, `src/art.js`, `src/looks/slant.js` | The animals, the other figures, and the look |
 | `src/locales.js` | Every text in English, Japanese and Simplified Chinese; the last two are drafts by agents |
-| `tests/duel.mjs`, `tests/balance.mjs` | A round between two plans in Node, and the table of plans |
+| `tests/duel.mjs`, `tests/balance.mjs`, `tests/animals.mjs` | A round between two plans in Node, the table of plans, and the table of the three animals |
 
 All pictures and sounds are drawn and computed by the code of this folder. The project holds no image and no audio file.

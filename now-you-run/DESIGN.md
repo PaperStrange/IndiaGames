@@ -1,4 +1,4 @@
-1. **The feeling is payback.** It comes within the first 3 seconds of the clock in 9 of 10 rounds of the model, at the moment when the one who runs steps on a picture and turns round. A watcher sees it by one sign: the blue star leaves one animal and stands around the other.
+1. **The feeling is payback.** It comes within the first 3.1 seconds of the clock in 9 of 10 rounds of the model, at the moment when the one who runs steps on a picture and turns round. A watcher sees it by one sign: the blue star leaves one animal and stands around the other.
 2. **The best plan is "just run and eat cheese", and it is beaten by "step on every picture and hunt"**, 55 : 42 in 600 rounds of the model, a lead of 13 points. "Step on every picture and hunt" is beaten by the guard of the picture that the other one needs, 56 : 41, and the guard by "just run and eat", 53 : 43. The three animals are equally hard to catch: 3.2 to 4.0 seconds of chase for one catch. The tables stand in [`BALANCE.md`](BALANCE.md).
 3. **Three numbers may be changed while guests are there.** Each is one line of `SECOND_VERSIONS` in `src/tuning.js`, the address switch `?change=<name>` turns it on, and `BALANCE.md` holds its table: `tired-paws` (the pounce rests for 2.2 seconds), `slow-hunter` (the hunter runs at 340), `cheese-heap` (six pieces of cheese, each back after 6 seconds).
 
@@ -118,7 +118,7 @@ The shape is the wedge of 52 by 52 with three holes. All pieces change on the fr
 |---|---|---|
 | The 2 seconds of a usual round's name | (640, 412), scale 0.8, in front of the pictures on the floor | the name at y 316; the row takes the place of the line of text |
 | The 2 seconds of Cheese Party | none | the name at y 316 and its line at y 412 |
-| Pause | (640, 92), scale 0.8 | the line of the three animals at y 188 |
+| Pause | (640, 92), scale 0.8 | the line of the three animals at y 206 |
 | Title | (640, 160), scale 0.6 | the name of the game at y 65; the two lines of `tagline` at y 246 |
 
 The two lines on the title name what is new: **"New: the one in the blue star hunts." and "The mouse runs slower."** / 「NEW: 青い星の中にいるほうが追いかける。」「ネズミは前より遅い。」 / “新：在蓝星里的一方追。”“老鼠跑得比以前慢。” Both builds show the row and the lines, because newcomers open the file and nobody explains. The Japanese and the Chinese text are agent drafts.

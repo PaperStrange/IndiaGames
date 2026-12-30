@@ -107,6 +107,8 @@ Goal (what the player can do after this turn): two people who read no word see a
 
 Each agent works in its own checkout under `.scratch/`, made from the commit that its row waits for. Every row that commits runs `npm run check:quick` after every change. L rows are the lead's own work. Order of launch: R1 (beside L1), R2, R3, then R4 and R5 together. Before each launch the lead reads the usage and compares it with both stop values.
 
+Effort level, by the project lead's message of this turn: R4, R5 and every later agent run at the level high. R1, R2 and R3 had started at the usual level when the message was read.
+
 | Row | Who | Writes | Step | Exit test | Tier | Waits for | Until hour |
 |---|---|---|---|---|---|---|---|
 | R1 | `game-designer` | `DESIGN.md`, section "Who hunts, seen at every moment" | Write the form of the picture language for the three points of the goal | `npm run check:quick` passes, and the section says for each of the three points what is drawn, where and when, so that it needs no word to be read | judge | none | 0:30 |

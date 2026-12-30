@@ -36,16 +36,16 @@ export const PLAYER_TEXTURES = ['player', 'player-two'].map((name) =>
 // 画在玩家上面的标记的 texture。动作还不能用的时候按下动作键，被拒绝的标记显示出来
 export const MARK_TEXTURES = ['refused'];
 
-// 场地上其余图形的 texture。FIELD_TEXTURES 是玩家什么也不做时也会出现的图形，burst 只在一个事件之后短暂出现
-export const FIELD_TEXTURES = [
-  'cheese-one',
-  'cheese-two',
-  'cheese-both',
-  ...ANIMALS.map((animal) => `pad-${animal}`),
-  'star-pad',
-  'star-hunter',
-  'runner-drops',
+// 场地上其余图形的 texture。FIELD_TEXTURES 是玩家什么也不做时也会出现的图形，burst 只在一个事件之后短暂出现。
+// FIELD_LAYERS 的每一项是同一种对象会换上的 texture：有人在追的时候，每一项里都有一个在场地上
+export const FIELD_LAYERS = [
+  ['cheese-one', 'cheese-two', 'cheese-both'],
+  ANIMALS.map((animal) => `pad-${animal}`),
+  ['star-pad'],
+  ['star-hunter'],
+  ['runner-drops'],
 ];
+export const FIELD_TEXTURES = FIELD_LAYERS.flat();
 export const THING_TEXTURES = [...FIELD_TEXTURES, 'burst'];
 
 // 停在画面上的图标的 texture：静音控件的两个状态、结算画面停留时间里的圆点、三种动物的一行图。
