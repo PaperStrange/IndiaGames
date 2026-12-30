@@ -539,13 +539,15 @@ export class PlayScene extends Phaser.Scene {
       return [{ x, way: neighbour.way ?? 'sealed', litShare: litBlocks(neighbour, this.rules) / this.rules.light.blocks, isFaced: seat === place }];
     });
     const knifeX = this.placeX(place);
+    const isMorning = this.morning !== null;
     this.updateGround({
       servedWays,
       lostCount,
       lights,
-      poolX: this.morning !== null || this.isDarkAt(knifeX) ? null : knifeX,
+      poolX: isMorning || this.isDarkAt(knifeX) ? null : knifeX,
       beamX: this.beam.visible ? this.beam.x : null,
-      isDoorLit: this.farewellFigure.visible,
+      isDoorLit: isMorning || this.farewellFigure.visible,
+      isMorning,
       secondsLeft,
       ending: this.ending,
       reducedMotion: this.reducedMotion,

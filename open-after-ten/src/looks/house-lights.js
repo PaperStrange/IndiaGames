@@ -91,6 +91,7 @@ const HOUSES = [
   { left: 1144, right: 1280, roof: 88, ink: 'house', columns: [], rows: [] },
 ];
 const DOOR = { left: 1208, top: 236, width: 64, height: 240, frame: 8, window: { left: 1224, top: 284, width: 32, height: 48 } };
+const MORNING_LIGHT = { x: 1240, y: 340, halfWidth: 96, halfHeight: 152 };
 
 // 柜台：上边缘是一条亮线，刀照亮的一段最亮，下面是一块深色的木头，一直到画面的下边缘。柜台是街上唯一的暖色的面。
 // 每个画面一项：top 是柜台的上边缘，seamY 是木头上面一排接缝的位置，null 是没有接缝
@@ -212,13 +213,19 @@ function addHouses(scene, inks) {
   graphics.fillStyle(inks.grey).fillRect(0, LEDGE.top, width, LEDGE.height);
 }
 
-// 店门：灰色的门框，中间一扇窗。返回的函数的参数是门里有没有灯
-function addDoor(scene, inks) {
+// 店门：灰色的门框，中间一扇窗，早上门里的灯照亮四周的墙。
+// 返回的函数的参数 isLit 是门里有没有灯，isMorning 是灯光有没有照到墙上
+function addDoor(scene, inks, counterTop) {
   const { left, top, width, height, frame } = DOOR;
+  const morningLight = scene.add.graphics();
+  drawLight(morningLight, inks.creamWall, MORNING_LIGHT, { top: counterTop + PATCH.top, bottom: counterTop, right: scene.scale.width });
   const graphics = scene.add.graphics().fillStyle(inks.grey).fillRect(left, top, width, height);
   graphics.fillStyle(inks.wall).fillRect(left + frame, top + frame, width - 2 * frame, height - frame);
   const pane = scene.add.rectangle(DOOR.window.left, DOOR.window.top, DOOR.window.width, DOOR.window.height, inks.navy).setOrigin(0);
-  return (isLit) => pane.setFillStyle(isLit ? inks.cream : inks.navy);
+  return (isLit, isMorning) => {
+    pane.setFillStyle(isLit ? inks.cream : inks.navy);
+    morningLight.setVisible(isMorning);
+  };
 }
 
 // 窗户的左上角：一夜里每座房子有自己的几扇，标题画面与账本上它们排成两排
@@ -358,13 +365,13 @@ export const houseLights = {
       addHouses(scene, inks);
       const showWindows = addWindows(scene, inks, HOUSE_WINDOWS);
       const showLights = addWall(scene, inks, COUNTERS.play.top, { corners: HOUSE_CORNERS });
-      const showDoor = addDoor(scene, inks);
+      const showDoor = addDoor(scene, inks, COUNTERS.play.top);
       const showBeam = addWallBeam(scene, inks, COUNTERS.play.top);
       const showPool = addCounter(scene, inks, COUNTERS.play);
       const showFootlights = addFootlights(scene, inks);
-      return ({ servedWays, lostCount, lights, poolX, beamX, isDoorLit, secondsLeft, ending, reducedMotion }) => {
+      return ({ servedWays, lostCount, lights, poolX, beamX, isDoorLit, isMorning, secondsLeft, ending, reducedMotion }) => {
         showLights(lights);
-        showDoor(isDoorLit);
+        showDoor(isDoorLit, isMorning);
         showPool(poolX);
         showBeam(beamX);
         showWindows(nightWindows({ servedWays, lostCount, ending }));
@@ -380,7 +387,8 @@ export const houseLights = {
     over(scene, inks) {
       const { nightNumber, servedWays, lostCount, reason } = scene.result;
       if (nightNumber <= LONGEST_PAGE_WITH_STREET) addWindows(scene, inks, gridWindows(STREETS.over))(nightWindows({ servedWays, lostCount, ending: reason }));
-      addCounter(scene, inks, COUNTERS.over);
+      // 继续的提示下面的木头亮着
+      addCounter(scene, inks, COUNTERS.over)(scene.scale.width / 2);
       addFootlights(scene, inks);
     },
   },
