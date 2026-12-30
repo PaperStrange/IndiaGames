@@ -11,7 +11,8 @@ npm install
 npm run dev            # http://127.0.0.1:8200/ with live reload
 npm test               # rules, week, stories, model conditions, bots, events, looks, texts
 npm run check:quick    # npm test, the build, and a night with a morning after it by real keys
-npm run check          # npm test, both builds, and every browser suite side by side
+npm run check          # npm test, both builds, every browser suite side by side, and then the time of a frame
+npm run frame-time     # the time of a frame with three people for each look, after npm run build; run it alone
 npm run check:layout   # the place and the size of every text on every screen
 npm run check:look -- house-lights    # the contrast of every text, sign and figure; with --short in English alone
 npm run build          # dist/index.html, the whole game in one file
@@ -52,7 +53,8 @@ URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable week.
 | `src/morning.js` | The news, the sign on the door and the tools |
 | `src/scenes/` | Title, play, pause, and `over-scene.js`, the page of the ledger |
 | `src/events.js`, `src/feel.js` | What the player hears and sees for each event |
-| `src/art.js`, `src/looks/house-lights.js` | Every texture, plate, colour and ground |
+| `src/art.js` | Every texture and plate, and the look that they follow |
+| `src/looks/street.js`, one file for each look beside it | The street with its light, and the colours and shapes of each look |
 | `src/people.js` | The eight people of the street, and Wenna and Osric when they come near |
 | `src/sounds.js`, `src/sound-plans.js` | Every sound as code, and the parts of a cut |
 | `src/locales.js` | All text in English, Japanese and Simplified Chinese |
