@@ -68,13 +68,13 @@ Each body with its sign is 144 wide (seat − 136 to seat + 8), y 276 to 476, in
 | Mirrin (`reseller`) | a rack of old parts rising beside the head at the right | a price label stuck on one cheek |
 | Lorcan (`poster`) | a stage collar with one high wing at the right and a low one at the left | a painted diamond below one eye |
 | `stranger-0` | a rain hood with a long peak to the right | a wet leaf stuck on one cheek |
-| `stranger-1` | a cat on the left shoulder, touching the head | a smear of cream on the chin |
+| `stranger-1` | a cat on the left shoulder, touching the head | a smear of cream from the chin to the upper lip |
 | `stranger-2` | a long tuft of hair blown to the right | a clothes peg on the nose |
-| `stranger-3` | a folded umbrella across the back, its grip at the right | a square plaster on the chin |
+| `stranger-3` | a folded umbrella across the back, its grip at the right | a square plaster on the right cheek |
 
 A stranger who arrives while the same stranger waits or leaves takes a free body of the four. The choice belongs to the picture.
 
-Checks: five or six colours cover 90% of a face. With light the lit half is 10 or more steps of lightness above the other, without light the halves are at most 3 apart. Eyes and mark have 7 to 1 or more on their ground. The face fills 0.55% of the picture or more and shares no pixel with the knife. All 28 pairs overlap by 0.65 or less in the outline of rows 0 to 12, head and sign. No body or sign touches a part, a wanted fruit, a body of another seat, the roof box or its lid. In a played night no two seats show the same body. Three people at 8 blocks: 16% or more of the picture between lightness 35 and 72.
+Checks: five or six colours cover 90% of a face. With light the lit half of the skin, read without navy and cream, is 10 or more steps of lightness above the other; without light the halves are at most 3 apart. One further ink, slate with 40% navy (`#444f7b`), may stand inside a figure, away from its outline and its jaw. Eyes and mark have 7 to 1 or more on their ground. The face fills 0.55% of the picture or more and shares no pixel with the knife. All 28 pairs overlap by 0.65 or less in the outline of rows 0 to 12, head and sign. No body or sign touches a part, a wanted fruit, a body of another seat, the roof box or its lid. In a played night no two seats show the same body. Three people at 8 blocks: 16% or more of the picture between lightness 35 and 72.
 
 ### C5. A street that the light finds
 
