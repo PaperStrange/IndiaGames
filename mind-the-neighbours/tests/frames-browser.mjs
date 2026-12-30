@@ -30,9 +30,9 @@ async function playOnScreen(browser, framesPerSecond) {
     await step(count);
     const round = await readRound(page);
     if (round === null) return;
-    // 刀的位置由 tween 移动，tween 跟随实际时间，规则从不读取它
-    const { x, y, ...knife } = round.knife;
-    moments.push({ ...round, knife });
+    // 没有作用的标记由 timer 隐藏，timer 跟随一帧里的步，规则从不读取它
+    const { refusal, ...moment } = round;
+    moments.push(moment);
   };
   await playToEnd(page, stepAndKeep, { stepsPerDecision: STEPS_PER_DECISION });
   const result = await readResult(page);
@@ -58,10 +58,10 @@ try {
     assert.equal(differsAt, -1, `at ${framesPerSecond} frames a second the round is another one than at ${SCREENS[0]}, ${secondsAt.toFixed(2)} seconds after its start`);
     assert.deepEqual(result, standard.result, `at ${framesPerSecond} frames a second the round ends as at ${SCREENS[0]}`);
   }
-  const { income, servedWays, lostCount, reason } = standard.result;
-  assert.ok(servedWays.length > 0, 'the compared round serves neighbours');
+  const { bricks, wallCount, roofCount, reason } = standard.result;
+  assert.ok(wallCount > 0, 'the compared round brings walls down');
   console.log(
-    `ok   seed 1 with ${CHECKED_MODE} is the same round at ${SCREENS.toSorted((first, second) => first - second).join(', ')} frames a second: ${standard.moments.length} moments compared, ${income} coins earned, ${servedWays.length} served, ${lostCount} left in the dark (${reason})`,
+    `ok   seed 1 with ${CHECKED_MODE} is the same round at ${SCREENS.toSorted((first, second) => first - second).join(', ')} frames a second: ${standard.moments.length} moments compared, ${wallCount} walls down, ${roofCount} roofs, ${bricks} bricks (${reason})`,
   );
   console.log(`\nframe checks passed in ${((performance.now() - startedAt) / 1000).toFixed(1)} seconds`);
 } finally {

@@ -147,12 +147,12 @@ export function addMuteControl(scene) {
 // 新的一级写在静音控件的下面，底板靠着画面的右边，片刻之后消失。这个位置的背景每个画面都不同，所以它使用一定有底板的 other
 const VOLUME_KEYS = { Minus: -1, Equal: 1 };
 const VOLUME_TEXT_POSITION = { x: TUNING.view.width, y: cornerY + SIZES.touchTarget / 2 + 4 };
+// 在每个画面的其他对象的上面，也在 look 画在控件身后的白板上面。墙与房子从不到达这个位置
+const VOLUME_DEPTH = 20;
 
-// 这一行画在调用之前创建的对象上面，之后创建的对象下面：play scene 在背景之后、场地上的图形之前调用它，
-// 所以它从不遮住墙与房子；其他 scene 最后调用它
 export function addVolumeKeys(scene) {
   const { x, y } = VOLUME_TEXT_POSITION;
-  const text = addText(scene, x, y, '', SIZES.smallestText, 'other').setOrigin(1, 0).setVisible(false);
+  const text = addText(scene, x, y, '', SIZES.smallestText, 'other').setOrigin(1, 0).setDepth(VOLUME_DEPTH).setVisible(false);
   for (const [code, steps] of Object.entries(VOLUME_KEYS)) {
     onCodePress(scene, code, ({ ctrlKey, metaKey }) => {
       // 与 Ctrl 或 Command 一起按下的时候，这两个键是浏览器自己的缩放

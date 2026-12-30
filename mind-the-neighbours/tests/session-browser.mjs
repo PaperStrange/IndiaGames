@@ -7,25 +7,12 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import packageInfo from '../package.json' with { type: 'json' };
-import { LESSONS } from '../src/lessons.js';
 import { LOCALES, resources } from '../src/locales.js';
 import { MODE_GOAL_KEYS } from '../src/modes.js';
-import { canCut, isGlowUnderKnife } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
-import { END_REASONS, readResult, readRound, TAGLINE_RULES } from './game.mjs';
-import { openStepped, readAccessibilityTree, readTextPlace, watch, watchAudio } from './page.mjs';
-import {
-  assertBuildIsCurrent,
-  builtFileUrl,
-  CHECKED_KEYS,
-  CHECKED_MODE,
-  isSceneActive,
-  lessonWords,
-  playToEnd,
-  startNextRound,
-  startRound,
-  stepToResult,
-} from './play.mjs';
+import { END_REASONS, readResult } from './game.mjs';
+import { openStepped, readAccessibilityTree, watch, watchAudio } from './page.mjs';
+import { assertBuildIsCurrent, builtFileUrl, CHECKED_KEYS, CHECKED_MODE, isSceneActive, playToEnd, startNextRound, startRound, stepToResult } from './play.mjs';
 import { describeMeasures, readMeasures } from './session-measures.mjs';
 
 for (const folder of ['dist', 'dist-session']) assertBuildIsCurrent(folder);
@@ -41,10 +28,7 @@ const passed = (label) => console.log(`ok   ${label}`);
 
 // 一个 scene 上看得见的全部文字
 const readTexts = (page, sceneKey) =>
-  page.evaluate(
-    (key) => window.game.scene.getScene(key).children.list.filter((object) => object.type === 'Text' && object.visible && object.alpha === 1).map((object) => object.text),
-    sceneKey,
-  );
+  page.evaluate((key) => window.game.scene.getScene(key).children.list.filter((object) => object.type === 'Text' && object.visible && object.alpha === 1).map((object) => object.text), sceneKey);
 
 const goalOf = (lang) => resources[lang].translation[MODE_GOAL_KEYS[CHECKED_MODE]];
 
@@ -59,8 +43,7 @@ async function assertAccessibleWords(page, lang, label) {
   }
 }
 
-// 记录在浏览器的每一帧看一次正在运行的 scene，而检查自己推进游戏的时间，所以 scene 换过之后等到下一帧过去再按键。
-// 记录先请求了这一帧，它的 callback 在这里的 callback 之前运行
+// 记录在浏览器的每一帧看一次正在运行的 scene，而检查自己推进游戏的时间，所以 scene 换过之后等到下一帧过去再按键
 const waitForLogFrame = (page) =>
   page.evaluate(async () => {
     await new Promise((resolve) => requestAnimationFrame(resolve));
@@ -72,21 +55,6 @@ async function saveSession(page) {
   assert.match(download.suggestedFilename(), /^session-[\dTZ-]+\.json$/);
   const file = await download.path();
   return { file, session: JSON.parse(readFileSync(file, 'utf8')) };
-}
-
-// session build 的标题画面不显示 tagline，所以 tagline 的每一条规则由一局里的文字说出。
-// shownLessons 是一夜里显示过的全部教学的文字
-function readTaughtRules(shownLessons) {
-  const { tagline } = resources.en.translation;
-  assert.equal(Object.keys(TAGLINE_RULES).join(' '), tagline, 'the parts in TAGLINE_RULES of tests/game.mjs, one after the other, are the English tagline');
-  return Object.entries(TAGLINE_RULES).map(([part, source]) => {
-    if (source === 'goal') return `"${part}" by the goal "${goalOf('en')}"`;
-    const lesson = LESSONS.find(({ id }) => id === source);
-    assert.ok(lesson !== undefined, `TAGLINE_RULES: "${source}" is a lesson in LESSONS`);
-    const words = lessonWords(lesson, 'en', 'keys', 1, 0);
-    assert.ok(shownLessons.has(words), `the title of the session build leaves out "${part}", and its lesson "${words}" never shows during a night`);
-    return `"${part}" by the lesson "${words}"`;
-  });
 }
 
 // 记录里的 commit 是这个 checkout 的历史里的一个 commit。检查进行的时候可以有新的 commit，所以它不一定是最新的一个
@@ -136,7 +104,7 @@ async function checkPublicBuild(browser) {
     downloads += 1;
   });
   const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed: 1 }), Infinity);
-  assert.ok((await readTexts(page, 'title')).includes(resources.en.translation.tagline), 'the public build shows the tagline');
+  assert.ok(!(await readTexts(page, 'title')).includes(resources.en.translation.saveLog), 'the public build names no key for a log');
   await assertAccessibleWords(page, 'en', 'dist, title screen');
   await startRound(page, stepper);
   // 浏览器报告声音开始的时刻随机器的忙碌程度变化
@@ -150,15 +118,17 @@ async function checkPublicBuild(browser) {
   await page.waitForTimeout(NO_DOWNLOAD_MILLISECONDS);
   assert.equal(downloads, 0, 'the public build saves no log');
   await context.close();
-  passed('dist/index.html opened from its file:// address plays a night from start to restart with sound, and the key 0 does nothing');
+  passed('dist/index.html opened from its file:// address plays a day from start to restart with sound, and the key 0 does nothing');
 }
 
-// ---------- session build：标题画面不解释游戏 ----------
+// ---------- session build：标题画面 ----------
 async function checkTitle(browser, lang) {
   const { context, page, stepper } = await openPage(browser, `dist-session ${lang}`, 'dist-session', { lang });
   const texts = await readTexts(page, 'title');
-  assert.ok(texts.includes(resources[lang].translation.title), `${lang}: the title shows`);
-  assert.ok(!texts.includes(resources[lang].translation.tagline), `${lang}: the session build shows no tagline`);
+  for (const key of ['title', 'goalWeek', 'start', 'controls', 'saveLog']) {
+    // 开始的那一行在闪烁，所以它的 alpha 不一定是 1
+    if (key !== 'start') assert.ok(texts.includes(resources[lang].translation[key]), `${lang}: the title screen shows "${resources[lang].translation[key]}"`);
+  }
   await assertAccessibleWords(page, lang, `dist-session ${lang}, title screen`);
 
   // 按 L 换成下一种语言，两种语言都在记录里
@@ -171,80 +141,39 @@ async function checkTitle(browser, lang) {
   await context.close();
 }
 
-// ---------- session build：目标写在每一夜里 ----------
+// ---------- session build：目标写在每一天里，账本写着 0 键 ----------
 async function checkGoal(browser, lang, endReason) {
-  const label = `dist-session ${lang}, a night with the end "${endReason}"`;
+  const label = `dist-session ${lang}, a day with the end "${endReason}"`;
   const { context, page, stepper } = await openPage(browser, label, 'dist-session', { lang, seed: 1 });
   await startRound(page, stepper);
-  assert.ok((await readTexts(page, 'play')).includes(goalOf(lang)), `${label}: "${goalOf(lang)}" shows when the night starts`);
-  await assertAccessibleWords(page, lang, `${label}, during the night`);
+  assert.ok((await readTexts(page, 'play')).includes(goalOf(lang)), `${label}: "${goalOf(lang)}" shows when the day starts`);
+  await assertAccessibleWords(page, lang, `${label}, during the day`);
   await page.evaluate((reason) => window.endRound(reason), endReason);
   await stepToResult(stepper, label);
   assert.equal((await readResult(page)).reason, endReason);
+  assert.ok((await readTexts(page, 'over')).includes(resources[lang].translation.saveLog), `${label}: the ledger names the key 0`);
   await assertAccessibleWords(page, lang, `${label}, result screen`);
   await context.close();
 }
 
-// ---------- session build：两夜，账本，第三夜里保存 ----------
+// ---------- session build：两天，账本，第三天里保存 ----------
 async function checkSession(browser) {
   const { context, page, stepper } = await openPage(browser, 'dist-session', 'dist-session', { lang: 'en', seed: 1 });
   await startRound(page, stepper);
-  const shownLessons = new Set();
-  let decisionCount = 0;
-  let goalReadings = 0;
-  const stepAndRead = async (count) => {
-    await stepper.step(count);
-    if (!(await isSceneActive(page, 'play'))) return;
-    const { lesson } = await readRound(page);
-    if (lesson !== null) shownLessons.add(lesson);
-    decisionCount += 1;
-    if (decisionCount % 10 !== 0) return;
-    goalReadings += 1;
-    const place = await readTextPlace(page, 'play', goalOf('en'));
-    assert.ok(place !== null && place.isInside, `the goal shows inside the screen (reading ${goalReadings})`);
-    assert.deepEqual(place.hides, [], `no figure passes under the goal (reading ${goalReadings})`);
+  await waitForLogFrame(page);
+  const playDay = async () => {
+    const swings = await playToEnd(page, stepper.step, { stepsPerDecision: STEPS_PER_DECISION });
+    const line = await readResult(page);
+    await waitForLogFrame(page);
+    await stepper.step(RESULT_HOLD_STEPS);
+    await startNextRound(page, stepper, CHECKED_MODE);
+    await waitForLogFrame(page);
+    return { swings, line };
   };
+  const days = [await playDay(), await playDay()];
 
-  const playNight = () => playToEnd(page, stepAndRead, { stepsPerDecision: STEPS_PER_DECISION });
-  // 玩家做过的一项教学不再显示。第一夜开头只切不转，切给第一个邻居之后，转向的那一项教学显示出来
-  let openingActs = 0;
-  let opening = await readRound(page);
-  while (opening.state.servedWays.length === 0) {
-    assert.ok(opening.elapsedSeconds < TUNING.roundSeconds / 2, 'the first neighbour is served in the first half of the night');
-    shownLessons.add(opening.lesson);
-    if (canCut(opening.state) && isGlowUnderKnife(opening.state, opening.rules)) {
-      await page.keyboard.press(keys.act);
-      openingActs += 1;
-    }
-    await stepper.step(2);
-    opening = await readRound(page);
-  }
-  shownLessons.add(opening.lesson);
-  const firstActs = openingActs + (await playNight());
-  const lines = [await readResult(page)];
-  await waitForLogFrame(page);
-  await stepper.step(RESULT_HOLD_STEPS);
-  await startNextRound(page, stepper, CHECKED_MODE);
-  await waitForLogFrame(page);
-
-  // 第二夜的早上：招牌换成 SEALED，然后开门
-  await stepper.step(6);
-  await page.keyboard.press(keys.right);
-  await stepper.step(2);
-  await page.keyboard.press(keys.act);
-  await stepper.step(2);
-  assert.ok((await readTexts(page, 'play')).includes(goalOf('en')), 'the goal shows during the second night');
-  await playNight();
-  lines.push(await readResult(page));
-  await waitForLogFrame(page);
-  await stepper.step(RESULT_HOLD_STEPS);
-  await startNextRound(page, stepper, CHECKED_MODE);
-  await waitForLogFrame(page);
-  passed(`the session build shows the goal under every figure at each of ${goalReadings} readings during two nights`);
-  passed(`a night of the session build teaches what its title leaves out: ${readTaughtRules(shownLessons).join('; ')}`);
-
-  // 同时按住两个方向键、切的键与一个游戏不使用的键，页面同时忙 BUSY_MILLISECONDS
-  const heldTogether = [keys.up, keys.right, keys.act, 'KeyH'];
+  // 同时按住两个方向键、锤子的键与一个游戏不使用的键，页面同时忙 BUSY_MILLISECONDS
+  const heldTogether = [keys.left, keys.right, keys.act, 'KeyH'];
   for (const code of heldTogether) await page.keyboard.down(code);
   await page.evaluate((busyMilliseconds) => {
     const busyUntil = performance.now() + busyMilliseconds;
@@ -270,46 +199,39 @@ async function checkSession(browser) {
   assert.equal(session.version, packageInfo.version);
   assertCommit(session.commit);
   assert.ok(measures.secondsToFirstPress > 0, 'the seconds from the title to the first press');
-  assert.ok(measures.secondsToStart >= measures.secondsToFirstPress, 'M1: the seconds from the title to the first night');
-  assert.equal(measures.rounds.length, 3, 'the log holds three nights');
+  assert.ok(measures.secondsToStart >= measures.secondsToFirstPress, 'M1: the seconds from the title to the first day');
+  assert.equal(measures.rounds.length, 3, 'the log holds three days');
   assert.equal(measures.weeksStarted, 1);
-  assert.ok(firstRound.firstSteerSeconds !== null && firstRound.firstActSeconds !== null, 'M2: the player turns and cuts in the first night');
-  assert.equal(firstRound.acts, firstActs, 'M3: the log counts every press of the cut in the first night');
-  for (const [index, { nightNumber, sign, income, rent, coins, reason, tools }] of lines.entries()) {
-    const { night } = measures.rounds[index];
-    assert.deepEqual(
-      [night.nightNumber, night.sign, night.income, night.rent, night.coins, night.reason, night.tools],
-      [nightNumber, sign, income, rent, coins, reason, tools],
-      `the log holds night ${index + 1} as the ledger has it`,
-    );
+  assert.ok(firstRound.firstChipSeconds !== null && firstRound.firstHammerSeconds !== null, 'M2: the player chips and swings on the first day');
+  for (const [index, { swings, line }] of days.entries()) {
+    const { mode, inputs, ...day } = line;
+    assert.deepEqual(measures.rounds[index].day, day, `the log holds day ${index + 1} as the ledger has it`);
+    assert.equal(measures.rounds[index].hammers, swings, `M3: the log counts every press of the hammer on day ${index + 1}`);
   }
-  const given = lines.flatMap(({ nightNumber, told }) => told.filter(({ answer }) => answer !== null).map((answer) => ({ nightNumber, ...answer })));
-  assert.deepEqual(measures.answers, given, 'the log holds the answers to the neighbours as the ledger has them');
-  assert.ok(given.length > 0, 'at least one neighbour was answered in two nights');
   assert.deepEqual(measures.results.map(({ endedBy }) => endedBy), [keys.act, keys.act], 'M5: the log holds the key that ended each result screen');
-  assert.equal(measures.restarts.length, 2, 'M6: two nights started after a result');
-  assert.equal(measures.isRunning, true, 'the third night was still running');
-  assert.equal(lastRound.acts, 1, 'M3: the presses of the cut in the last night');
+  assert.equal(measures.restarts.length, 2, 'M6: two days started after a result');
+  assert.equal(measures.isRunning, true, 'the third day was still running');
+  assert.deepEqual([lastRound.chips, lastRound.hammers], [2, 1], 'M3: the presses of the last day');
   assert.ok(measures.longestGapMilliseconds >= BUSY_MILLISECONDS, `M11: the longest gap is at least the ${BUSY_MILLISECONDS} ms in which the page was busy (${measures.longestGapMilliseconds} ms)`);
   assert.deepEqual(new Set(measures.mostKeys.codes), new Set(heldTogether), 'M12: the most keys held at once');
   assert.deepEqual(measures.errors, [], 'the session had no page error');
-  passed(`the key 0 saves a log that agrees with the ${firstActs} cuts of the first night, the two lines of the ledger, ${given.length} answers and the ${heldTogether.length} keys held at once`);
+  passed(`the key 0 saves a log that agrees with the ${days.map(({ swings }) => swings).join(' and ')} swings of two days, the two lines of the ledger and the ${heldTogether.length} keys held at once`);
 
   const printed = execFileSync(process.execPath, [fileURLToPath(new URL('read-session-log.mjs', import.meta.url)), file], { encoding: 'utf8' });
   assert.equal(printed.trimEnd(), describeMeasures(session).join('\n'));
   passed('npm run read:session prints:');
-  for (const line of printed.split('\n').filter((text) => /^(session|language|first press|M\d|nights|answers|page| {4}round)/.test(text))) console.log(`       ${line}`);
+  for (const line of printed.split('\n').filter((text) => /^(session|language|first press|M\d|days|page| {4}round)/.test(text))) console.log(`       ${line}`);
   await context.close();
 }
 
-// ---------- session build：用手指开始一夜，转向，再切 ----------
+// ---------- session build：用手指开始一天，凿，再打 ----------
 async function checkTouch(browser) {
   const { context, page, stepper } = await openPage(browser, 'dist-session touch', 'dist-session', { lang: 'en', seed: 1 }, { hasTouch: true, isMobile: true });
-  // viewport 与 world 的大小相同。三次点按：开始，柜台上面转向，柜台下面切
+  // viewport 与 world 的大小相同。三次点按：开始，画面的左边，锤子的牌子
   const taps = [
     { x: 0.5, y: 0.7 },
-    { x: 0.25, y: 0.4 },
-    { x: 0.5, y: 0.8 },
+    { x: 0.25, y: 0.75 },
+    { x: 0.9, y: 0.6 },
   ];
   const tap = async ({ x, y }) => {
     await page.touchscreen.tap(1280 * x, 720 * y);
@@ -322,15 +244,14 @@ async function checkTouch(browser) {
   await tap(taps[2]);
   const { session } = await saveSession(page);
   const [round] = readMeasures(session).rounds;
-  assert.deepEqual(round.inputs, ['touch']);
-  assert.ok(round.firstSteerSeconds !== null && round.acts === 1, 'the finger above the counter turns, the one below it cuts');
+  assert.deepEqual([round.inputs, round.chips, round.hammers], [['touch'], 1, 1], 'the finger beside the wall chips, the one on the plate swings');
   assert.deepEqual(
     session.entries.filter(({ type }) => type === 'pointerdown').map(({ kind, x, y }) => ({ kind, x, y })),
     taps.map(({ x, y }) => ({ kind: 'touch', x, y })),
     'the log holds each finger with its place',
   );
   await context.close();
-  passed(`a night played by fingers is in the log with the place of each of its ${taps.length} taps`);
+  passed(`a day played by fingers is in the log with the place of each of its ${taps.length} taps`);
 }
 
 // ---------- session build：游戏因为一个错误停下之后，0 键仍然保存记录 ----------
@@ -370,8 +291,8 @@ try {
     checkTouch(browser),
     checkStoppedGame(browser),
   ]);
-  passed(`the title screen of the session build shows the title and no tagline in ${LOCALES.join(', ')}, and the log holds the language at the start and after a press of L`);
-  passed(`the session build states the goal "${goalOf('en')}" at the start of a night in ${LOCALES.join(', ')}, and the accessibility tree holds the name, the goal and the keys on the title screen, during a night and on the result screen`);
+  passed(`the title screen and the ledger of the session build name the key 0 in ${LOCALES.join(', ')}, and the log holds the language at the start and after a press of L`);
+  passed(`the session build states the goal "${goalOf('en')}" at the start of a day in ${LOCALES.join(', ')}, and the accessibility tree holds the name, the goal and the keys on the title screen, during a day and on the result screen`);
 } finally {
   await browser.close();
 }

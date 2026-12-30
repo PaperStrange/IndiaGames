@@ -23,10 +23,10 @@ const enter = (at, scene, data = {}) => [at, 'scene', { scene, data }];
 const play = (at, input = 'keys') => enter(at, 'play', { mode: 'solo', inputs: [input] });
 const down = (at, code) => [at, 'keydown', { code }];
 const up = (at, code) => [at, 'keyup', { code }];
-const over = (at, night) =>
-  enter(at, 'over', { nightNumber: 1, sign: 'wild', income: 9, rent: 8, coins: 1, reason: 'rentPaid', tools: [], lostCount: 0, servedWays: ['wild'], told: [], ...night });
+const over = (at, day) =>
+  enter(at, 'over', { mode: 'solo', inputs: ['keys'], dayNumber: 1, dayId: 'plain', wallCount: 6, fullCount: 2, roofCount: 0, keepsake: null, added: 40, bricks: 60, reason: 'crewPaid', ...day });
 
-test('two nights by keys: first press, start, first turn and cut, result, restart and keys held at once', () => {
+test('two days by keys: first press, start, first chip and swing, result, restart and keys held at once', () => {
   const session = createSession(60000, [
     enter(1000, 'title'),
     down(4000, 'Space'),
@@ -48,45 +48,41 @@ test('two nights by keys: first press, start, first turn and cut, result, restar
   assert.equal(measures.secondsToFirstPress, 3);
   assert.equal(measures.secondsToStart, 4);
   const [first, second] = measures.rounds;
-  assert.deepEqual([first.seconds, first.reason, first.firstSteerSeconds, first.firstActSeconds, first.acts], [30, 'rentPaid', 1.5, 2.2, 1]);
-  assert.deepEqual([second.seconds, second.night], [null, null]);
+  assert.deepEqual([first.seconds, first.reason, first.firstChipSeconds, first.firstHammerSeconds, first.chips, first.hammers], [30, 'crewPaid', 1.5, 2.2, 1, 1]);
+  assert.deepEqual([second.seconds, second.day], [null, null]);
   assert.deepEqual(measures.results, [{ seconds: 4.1, endedBy: 'Space' }]);
   assert.deepEqual(measures.restarts, [4.1]);
   assert.deepEqual(measures.mostKeys, { codes: ['ArrowRight', 'Space', 'KeyH'], atSeconds: 7.3 });
-  // 结算画面上的停顿不属于一夜
+  // 账本画面上的停顿不属于一天
   assert.deepEqual([measures.longestGapMilliseconds, measures.gapCount], [80, 1]);
   assert.equal(measures.isRunning, true);
 });
 
-test('the nights, the weeks and the answers to the neighbours', () => {
-  const told = [
-    { story: 'hand', beat: 'ask', answer: 'sealed' },
-    { story: 'lamp', beat: 'end', answer: null },
-  ];
+test('the days and the weeks: a crew that goes home ends its week', () => {
   const session = createSession(90000, [
     enter(0, 'title'),
     play(1000),
     over(2000),
     play(3000),
-    over(4000, { nightNumber: 2, sign: 'sealed', income: 3, rent: 12, coins: 4, reason: 'shopClosed', tools: ['basket'], lostCount: 2, told }),
+    down(3200, 'ArrowLeft'),
+    over(4000, { dayNumber: 2, wallCount: 1, fullCount: 0, roofCount: 3, keepsake: 'key', added: -60, bricks: 0, reason: 'crewLeft' }),
     play(5000),
     over(6000),
   ]);
-  const measures = readMeasures(session);
-  assert.equal(measures.weeksStarted, 2);
-  assert.deepEqual(measures.answers, [{ nightNumber: 2, story: 'hand', beat: 'ask', answer: 'sealed' }]);
+  assert.equal(readMeasures(session).weeksStarted, 2);
   const lines = describeMeasures(session);
-  assert.ok(lines.includes('nights played to the end: 3; weeks started: 2'));
-  assert.ok(lines.includes('    round 2: night 2, sign sealed, 1 served, 2 left in the dark, income 3, rent 12, 4 coins, tools basket, ended by "shopClosed" after 1.0 s'));
-  assert.ok(lines.includes('answers to the neighbours: night 2 hand ask: sealed'));
+  assert.ok(lines.includes('days played to the end: 3; weeks started: 2'));
+  assert.ok(
+    lines.includes('    round 2: day 2, 1 walls down (0 with all eight), 3 roofs broken, -60 bricks added, 0 bricks, found key, 1 chips and 0 hammer presses, ended by "crewLeft" after 1.0 s'),
+  );
 });
 
-test('a week of seven nights is followed by a new week', () => {
-  const nights = [1, 2, 3, 4, 5, 6, 7].flatMap((nightNumber) => [play(nightNumber * 1000), over(nightNumber * 1000 + 500, { nightNumber })]);
-  assert.equal(readMeasures(createSession(20000, [enter(0, 'title'), ...nights, play(9000)])).weeksStarted, 2);
+test('a week of seven days is followed by a new week', () => {
+  const days = [1, 2, 3, 4, 5, 6, 7].flatMap((dayNumber) => [play(dayNumber * 1000), over(dayNumber * 1000 + 500, { dayNumber })]);
+  assert.equal(readMeasures(createSession(20000, [enter(0, 'title'), ...days, play(9000)])).weeksStarted, 2);
 });
 
-test('a pause belongs to the same night, and presses during it are no presses of the night', () => {
+test('a pause belongs to the same day, and presses during it are no presses of the day', () => {
   const session = createSession(20000, [
     enter(0, 'title'),
     play(1000),
@@ -100,23 +96,22 @@ test('a pause belongs to the same night, and presses during it are no presses of
   ]);
   const { rounds } = readMeasures(session);
   assert.equal(rounds.length, 1);
-  assert.deepEqual([rounds[0].seconds, rounds[0].firstActSeconds, rounds[0].acts], [10, 5, 1]);
+  assert.deepEqual([rounds[0].seconds, rounds[0].firstHammerSeconds, rounds[0].hammers], [10, 5, 1]);
 });
 
-test('touch: a finger above the counter turns, a finger below it cuts', () => {
-  const press = (at, y) => [at, 'pointerdown', { pointer: 1, kind: 'touch', x: 0.5, y }];
-  const session = createSession(9000, [enter(0, 'title'), press(900, 0.7), play(1000, 'touch'), press(2000, 0.4), press(3000, 0.8), press(4000, 0.9)]);
+test('touch: a finger on the plate of the hammer swings, a finger elsewhere chips', () => {
+  const press = (at, x, y) => [at, 'pointerdown', { pointer: 1, kind: 'touch', x, y }];
+  const session = createSession(9000, [enter(0, 'title'), press(900, 0.5, 0.7), play(1000, 'touch'), press(2000, 0.2, 0.6), press(3000, 0.6, 0.6), press(4000, 0.9, 0.6), press(4500, 0.9, 0.95)]);
   const [round] = readMeasures(session).rounds;
-  assert.deepEqual([round.firstSteerSeconds, round.firstActSeconds, round.acts], [1, 2, 2]);
+  assert.deepEqual([round.firstChipSeconds, round.firstHammerSeconds, round.chips, round.hammers], [1, 3, 3, 1]);
   assert.equal(readMeasures(session).secondsToFirstPress, 0.9);
 });
 
-test('gamepad: the stick and the direction pad turn, button 0 cuts', () => {
+test('gamepad: the stick and the direction pad chip, button 0 swings', () => {
   const button = (at, number) => [at, 'padbutton', { pad: 0, button: number, pressed: true }];
-  const rounds = (lines) => readMeasures(createSession(9000, [enter(0, 'title'), play(1000, 'pad'), ...lines])).rounds;
-  assert.equal(rounds([[2000, 'padstick', { pad: 0, moved: true }]])[0].firstSteerSeconds, 1);
-  const [round] = rounds([button(2000, 14), button(2500, 0), button(2700, 3)]);
-  assert.deepEqual([round.firstSteerSeconds, round.firstActSeconds, round.acts], [1, 1.5, 1]);
+  const session = createSession(9000, [enter(0, 'title'), play(1000, 'pad'), [2000, 'padstick', { pad: 0, moved: true }], button(2200, 14), button(2500, 0), button(2700, 3)]);
+  const [round] = readMeasures(session).rounds;
+  assert.deepEqual([round.firstChipSeconds, round.firstHammerSeconds, round.chips, round.hammers], [1, 1.5, 2, 1]);
 });
 
 test('M11 names the longest gap, and says so when no gap was above the 50 ms from which the log keeps one', () => {
@@ -128,7 +123,7 @@ test('M11 names the longest gap, and says so when no gap was above the 50 ms fro
   assert.deepEqual(describeGaps(session([60, 90])), ['M11 longest gap between two frames during a round: 90 ms; 2 above 50 ms in 10.0 s (0.20 each second)']);
 });
 
-test('an unfinished night and a page error are named, with the last ten seconds of the log', () => {
+test('an unfinished day and a page error are named, with the last ten seconds of the log', () => {
   const session = createSession(30000, [enter(0, 'title'), play(1000), down(5000, 'ArrowLeft'), [21000, 'error', { message: 'Uncaught Error: broken' }]]);
   const lines = describeMeasures(session);
   assert.ok(lines.includes('M4  no round was finished'));
@@ -145,7 +140,7 @@ test('the build with its commit and each language are named first', () => {
   assert.equal(describeMeasures(switched)[2], 'language: en, ja from 2.0 s, zh-Hans from 3.5 s');
 });
 
-test('a session without a night is read as well', () => {
+test('a session without a day is read as well', () => {
   const lines = describeMeasures(createSession(5000, [enter(0, 'title')]));
   assert.ok(lines.includes('first press: none'));
   assert.ok(lines.includes('M1  no round started'));

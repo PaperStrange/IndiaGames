@@ -62,6 +62,7 @@ export class OverScene extends Phaser.Scene {
   // 每一天的纪念物在最后一列：找到的是黑色的图形，没有找到的只有轮廓
   addPage({ lines, keepsakes }, isLastPage) {
     const addCell = (x, y, content, role = 'quiet') => addText(this, x, y, content, SIZES.smallestText, role).setOrigin(0.5).setPadding(8, 2);
+    addCell(COLUMNS.day + 50, HEADER_Y, t('ledgerDay'));
     addCell(COLUMNS.walls, HEADER_Y, t('ledgerWalls'));
     addCell(COLUMNS.roofs, HEADER_Y, t('ledgerRoofs'));
     addCell(COLUMNS.bricks, HEADER_Y, t('ledgerBricks'));
@@ -89,7 +90,7 @@ export class OverScene extends Phaser.Scene {
     const layers = [TUNING.startBricks, ...lines.map((line) => line.bricks)];
     drawNewHouse(this.newHouse, { layers, full: Math.max(LEAST_FULL_HOUSE, bestHouse ?? 0, ...layers), width: HOUSE.width, height: HOUSE.height, hasRoof: isWholeWeek });
     fitWidth(addText(this, HOUSE.x, HOUSE.y + 34, t('newHouse', { bricks }), 32).setOrigin(0.5), 32, 420);
-    if (bestHouse !== null) addText(this, HOUSE.x, 160, t('bestHouse', { bricks: bestHouse }), SIZES.smallestText, 'gain').setOrigin(0.5);
+    if (bestHouse !== null) addText(this, HOUSE.x, 184, t('bestHouse', { bricks: bestHouse }), SIZES.smallestText, 'gain').setOrigin(0.5);
   }
 
   // 圆点在停留时间里一个接一个亮起；玩家要求减少动态效果时，它们保持静止

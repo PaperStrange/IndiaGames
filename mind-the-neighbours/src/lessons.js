@@ -15,7 +15,7 @@ export const LESSONS = [
 ];
 
 const TEXT_SIZE = 30;
-const BOTTOM_MARGIN = 6;
+const BOTTOM_MARGIN = 14;
 const SIDE_MARGIN = 40;
 const LESSON_DEPTH = 10;
 

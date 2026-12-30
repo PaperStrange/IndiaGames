@@ -1,21 +1,20 @@
 // 用真实的键盘、鼠标与触摸事件驱动 build 出来的游戏（先运行 npm run build）。
-// 通过说明：四种输入方式都能从标题画面走过一夜、账本、早上与第二夜，得到相同的结果；声音、减少动态效果、
+// 通过说明：四种输入方式都能从标题画面走过两天与两次账本，得到相同的结果；声音、减少动态效果、
 // 页面里的 frame、手机上的尺寸与横过来的提示都符合要求。它证明不了游戏好玩。
-// 这台机器没有 gamepad，所以 gamepad 的检查从 Phaser 的 'down' 事件与 play scene 的 steer 开始，设备自己的部分没有检查。
+// 这台机器没有 gamepad，所以 gamepad 的检查从 Phaser 的 'down' 事件与 play scene 的 chipSide 开始，设备自己的部分没有检查。
 // 时间由检查一步一步推进（page.mjs 的 takeOverTime）；frame 与手机方向的检查使用游戏自己的循环。
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
-import { createPlayer, HANDS } from '../src/bots.js';
+import { DAYS } from '../src/days.js';
 import { LESSONS } from '../src/lessons.js';
 import { LOCALE_NAMES, LOCALES, resources } from '../src/locales.js';
-import { SHELF, turnBy } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
-import { createBot, PAD_BUTTONS, PLAYER_TEXTURES, readResult, readRound } from './game.mjs';
+import { PAD_BUTTONS, readResult, readRound } from './game.mjs';
 import { FLOORS, PHONE_VIEWPORT } from './look-measures.mjs';
 import { openStepped, openTitle, watch, watchAudio } from './page.mjs';
-import { assertBuildIsCurrent, CHECKED_KEYS, directionKeys, fillText, isSceneActive, lessonWords, playToEnd, startRound, stepToResult } from './play.mjs';
+import { assertBuildIsCurrent, CHECKED_KEYS, fillText, isSceneActive, lessonWords, playToEnd, startRound, stepToResult } from './play.mjs';
 
 assertBuildIsCurrent('dist');
 const startedAt = performance.now();
@@ -29,18 +28,14 @@ const DESKTOP = { viewport: { width: 1280, height: 720 } };
 const PHONE = { viewport: PHONE_VIEWPORT, hasTouch: true, isMobile: true };
 const TABLET = { viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true };
 const UPRIGHT_VIEWPORT = { width: PHONE_VIEWPORT.height, height: PHONE_VIEWPORT.width };
-const SMALLEST_TARGET_CSS_PIXELS = 44;
 const STEPS_PER_DECISION = 5;
 const RESULT_HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60);
 // 机器很忙的时候，页面的一次等待最多这么久
 const WAIT_MILLISECONDS = 120000;
 const wordsOf = (lang) => resources[lang].translation;
-const placeX = (place) => (place === SHELF ? TUNING.layout.shelfX : TUNING.layout.seatX[place]);
-// 一个人身上、柜台上边缘以上的位置，与柜台下边的位置，world 坐标的 y
-const PERSON_Y = 396;
-const COUNTER_Y = 620;
-// 标题、暂停与账本画面上没有控件的位置
-const OPEN_POINT = { x: 640, y: 500 };
+// 标题、暂停与账本画面上没有控件的位置，在一天里它是墙右边的一半
+const OPEN_POINT = { x: 700, y: 500 };
+const SIDE_POINTS = { [-1]: { x: 400, y: 560 }, 1: { x: 880, y: 560 } };
 
 const passed = (label) => console.log(`ok   ${label}`);
 
@@ -71,26 +66,21 @@ const readScreen = (target, sceneKey) =>
     const canvasScale = canvas.width / window.game.config.width;
     const texts = [];
     const targets = [];
-    // 一块牌子的名称是它上面的文字
-    const nameOf = (object) => object.text ?? object.list?.find(({ type }) => type === 'Text').text ?? object.texture.key;
-    const visit = (object) => {
-      if (!object.visible) return;
-      const { scaleX, scaleY, tx, ty } = object.getWorldTransformMatrix();
+    for (const object of window.game.scene.getScene(key).children.list) {
+      if (!object.visible) continue;
       if (object.type === 'Text' && object.text !== '') {
         const { left, right, top, bottom } = object.getBounds();
-        texts.push({ name: object.text, left, right, top, bottom, fontCssPixels: parseFloat(object.style.fontSize) * scaleY * canvasScale });
+        texts.push({ name: object.text, left, right, top, bottom, fontCssPixels: parseFloat(object.style.fontSize) * object.scaleY * canvasScale });
       }
       if (object.input?.enabled) {
         const area = object.input.hitArea;
-        const left = tx + (area.x - object.displayOriginX) * scaleX;
-        const top = ty + (area.y - object.displayOriginY) * scaleY;
-        const [width, height] = [area.width * scaleX, area.height * scaleY];
-        const centre = { x: left + width / 2, y: top + height / 2 };
-        targets.push({ name: nameOf(object), ...centre, left, right: left + width, top, bottom: top + height, sideCssPixels: Math.min(width, height) * canvasScale });
+        const left = object.x + (area.x - object.displayOriginX) * object.scaleX;
+        const top = object.y + (area.y - object.displayOriginY) * object.scaleY;
+        const [width, height] = [area.width * object.scaleX, area.height * object.scaleY];
+        const name = object.name || object.text || object.texture.key;
+        targets.push({ name, x: left + width / 2, y: top + height / 2, left, right: left + width, top, bottom: top + height, sideCssPixels: Math.min(width, height) * canvasScale });
       }
-      object.list?.forEach(visit);
-    };
-    window.game.scene.getScene(key).children.list.forEach(visit);
+    }
     const isWhole = canvas.left >= 0 && canvas.top >= 0 && canvas.right <= window.innerWidth && canvas.bottom <= window.innerHeight;
     return { texts, targets, isWhole };
   }, sceneKey);
@@ -106,16 +96,16 @@ function assertSizes({ texts, targets, isWhole }, label) {
     assert.ok(isInside, `${label}: "${name}" lies inside the screen (${[left, right, top, bottom].map(Math.round)})`);
   }
   for (const { name, fontCssPixels } of texts) assert.ok(fontCssPixels >= FLOORS.textCssPixels, `${label}: "${name}" is ${fontCssPixels.toFixed(1)} CSS px`);
-  for (const { name, sideCssPixels } of targets) assert.ok(sideCssPixels >= SMALLEST_TARGET_CSS_PIXELS, `${label}: the target "${name}" is ${sideCssPixels.toFixed(1)} CSS px`);
+  for (const { name, sideCssPixels } of targets) assert.ok(sideCssPixels >= FLOORS.touchCssPixels, `${label}: the target "${name}" is ${sideCssPixels.toFixed(1)} CSS px`);
   return { text: Math.min(...texts.map(({ fontCssPixels }) => fontCssPixels)), target: Math.min(...targets.map(({ sideCssPixels }) => sideCssPixels)) };
 }
 
 // ---- 四种输入方式 ----
 // 每一种都有同样的函数：
-//   act(round)                       开始、切、继续；不在一夜里的时候 round 是 null
-//   perform(decision, round)         做出 bot 的一个决定 { x, y, act }
-//   hold, lift                       按住，然后抬起
-//   pause, resume, openShop, chooseSign(way, lang), chooseTool(id)
+//   act                    开始、继续
+//   perform({ side, act }) 做出 bot 的一个决定：凿一侧，或者挥锤子
+//   hold, lift             按住，然后抬起
+//   pause, resume
 //   mute(sceneKey), changeLanguage   gamepad 没有这两项
 
 // canvas 上 world 坐标的一点在页面里的位置。canvasOwner 是 page，或者 page 里包含游戏的 frame
@@ -160,49 +150,30 @@ function pointerInput(page, pointer, input) {
     assert.ok(found !== undefined, `the ${sceneKey} screen has the target to tap, it has ${targets.map(({ name }) => name).join(', ')}`);
     await tap(found);
   };
-  const act = (round) => tap(round === null ? OPEN_POINT : { x: placeX(round.state.place), y: COUNTER_Y });
-  const readAnswerPoint = (choice) =>
-    page.evaluate((index) => {
-      const { x, y } = window.game.scene.getScene('play').answerPlates[index];
-      return { x, y };
-    }, choice);
   return {
     input,
-    act,
-    async perform({ x, y, act: isActing }, round) {
-      if (x !== 0) {
-        const { place } = turnBy(round.state, x).round;
-        if (place !== round.state.place) await tap({ x: placeX(place), y: PERSON_Y });
-      }
-      if (y !== 0) await tap(await readAnswerPoint(y < 0 ? 0 : 1));
-      if (isActing) await act(round);
+    act: () => tap(OPEN_POINT),
+    async perform({ side, act }) {
+      if (side !== 0) await tap(SIDE_POINTS[side]);
+      if (act) await tapTarget('play', (name) => name === 'hammer');
     },
     hold: () => pointer.press(OPEN_POINT),
     lift: () => pointer.release(),
     pause: () => tapTarget('play', (name) => name === 'II'),
     resume: () => tap(OPEN_POINT),
-    openShop: () => tapTarget('play', (name) => /\(\d+\)$/.test(name)),
-    chooseSign: (way, lang) => tapTarget('play', (name) => name === wordsOf(lang)[way === 'wild' ? 'signWild' : 'signSealed']),
-    chooseTool: (toolId) => tapTarget('play', (name) => name === `tool-${toolId}`),
     mute: (sceneKey) => tapTarget(sceneKey, (name) => name.startsWith('sound-')),
     changeLanguage: () => tapTarget('title', (name) => name.includes('(L)')),
   };
 }
-
-// 键盘与 gamepad 用向下的方向一件一件地选择早上的工具
-const createToolChooser = (page, goDown) => async (toolId) => {
-  const { toolIndex, toolChoices } = (await readRound(page)).morning;
-  for (let index = toolIndex; index < toolChoices.indexOf(toolId); index += 1) await goDown();
-};
 
 function keyInput(page) {
   const press = (code) => page.keyboard.press(code);
   return {
     input: 'keys',
     act: () => press(KEYS.act),
-    async perform(decision) {
-      for (const code of directionKeys(KEYS, decision)) await press(code);
-      if (decision.act) await press(KEYS.act);
+    async perform({ side, act }) {
+      if (side !== 0) await press(side < 0 ? KEYS.left : KEYS.right);
+      if (act) await press(KEYS.act);
     },
     hold: () => page.keyboard.down(KEYS.act),
     // 按住的键产生重复的 keydown，然后抬起
@@ -212,9 +183,6 @@ function keyInput(page) {
     },
     pause: () => press('KeyP'),
     resume: () => press('KeyP'),
-    openShop: () => press(KEYS.act),
-    chooseSign: (way) => press(way === 'wild' ? KEYS.left : KEYS.right),
-    chooseTool: createToolChooser(page, () => press(KEYS.down)),
     mute: () => press('KeyM'),
     changeLanguage: () => press('KeyL'),
   };
@@ -226,22 +194,18 @@ function padInput(page) {
       const [scene] = window.game.scene.getScenes(true);
       scene.input.gamepad.emit('down', null, { index });
     }, button);
-  const push = (direction) => page.evaluate((pushed) => window.game.scene.getScene('play').steer(pushed), direction);
-  const act = () => pressButton(PAD_BUTTONS.cut);
+  const act = () => pressButton(PAD_BUTTONS.hammer);
   return {
     input: 'pad',
     act,
-    async perform({ x, y, act: isActing }) {
-      if (x !== 0 || y !== 0) await push({ x, y });
-      if (isActing) await act();
+    async perform({ side, act: isSwinging }) {
+      if (side !== 0) await page.evaluate((pushed) => window.game.scene.getScene('play').chipSide(pushed), side);
+      if (isSwinging) await act();
     },
     hold: act,
     lift: async () => {},
     pause: () => pressButton(PAD_BUTTONS.pause),
     resume: act,
-    openShop: act,
-    chooseSign: (way) => push({ x: way === 'wild' ? -1 : 1, y: 0 }),
-    chooseTool: createToolChooser(page, () => push({ x: 0, y: 1 })),
   };
 }
 
@@ -252,15 +216,14 @@ const INPUTS = {
   pad: { options: DESKTOP, create: padInput },
 };
 
-// ---- 从标题画面到第二夜的账本 ----
+// ---- 从标题画面到第二天的账本 ----
 
-// 每一次操作都用 inputName 的输入方式。stepsPerDrawing 见 takeOverTime。返回两夜的结果，与手机上每个画面最小的尺寸
-async function playTwoNights(inputName, lang, stepsPerDrawing) {
+// 每一次操作都用 inputName 的输入方式。stepsPerDrawing 见 takeOverTime。返回两天的结果，与手机上每个画面最小的尺寸
+async function playTwoDays(inputName, lang, stepsPerDrawing) {
   const label = `${inputName}, ${lang}`;
   const { options, create } = INPUTS[inputName];
   const page = await newPage(options, label);
-  const stepper = await openStepped(page, gameUrl(lang), stepsPerDrawing);
-  const { step, stepUntil, waitForScene } = stepper;
+  const { step, stepUntil, waitForScene } = await openStepped(page, gameUrl(lang), stepsPerDrawing);
   const hand = await create(page);
   const texts = wordsOf(lang);
   const sizes = [];
@@ -283,30 +246,32 @@ async function playTwoNights(inputName, lang, stepsPerDrawing) {
   };
 
   // 暂停：一切静止，静音留在暂停画面，让它继续的那一次按下没有别的作用
-  const pauseAndResume = async (name) => {
-    const readMoment = async () => {
-      const { state, morning } = await readRound(page);
-      return { state, morning };
-    };
-    const before = await readMoment();
+  const pauseAndResume = async () => {
+    const before = (await readRound(page)).state;
     await hand.pause();
     await waitForScene('pause');
-    await visit('pause', `${name}, paused`, [texts.paused]);
+    await visit('pause', 'paused', [texts.paused]);
     await toggleMute('pause');
     assert.equal(await readMute(page, 'play'), await readMute(page, 'pause'), `${label}: both mute controls show the same state`);
     await toggleMute('pause');
     await step(60);
-    assert.deepEqual(await readMoment(), before, `${label}: everything stands still while ${name} is paused`);
+    assert.deepEqual((await readRound(page)).state, before, `${label}: everything stands still while the day is paused`);
     await hand.resume();
     await waitForScene('play');
-    const { knife, state, morning } = await readRound(page);
-    const readActions = (moment) => [moment.state.cleanCuts, moment.state.dullCuts, moment.state.place, moment.morning?.sign];
-    assert.deepEqual(readActions({ state, morning }), readActions(before), `${label}: the press that ends the pause of ${name} does nothing else`);
-    assert.equal(knife.refusal.shows, false, `${label}: the press that ends the pause of ${name} is no refused press`);
+    const { state, refusal } = await readRound(page);
+    assert.deepEqual(state.wall.chips, before.wall.chips, `${label}: the press that ends the pause chips nothing`);
+    assert.equal(refusal.shows, false, `${label}: the press that ends the pause is no refused press`);
+  };
+
+  const visitMorning = async (dayNumber) => {
+    const { id } = DAYS[dayNumber - 1];
+    await visit('play', `the morning of day ${dayNumber}`, [fillText(texts.dayTitle, { number: dayNumber, name: texts[`day-${id}`] }), texts.goalSolo]);
+    const news = await page.evaluate(() => window.game.scene.getScene('play').newsText.text);
+    assert.equal(news, texts[`news-${id}`], `${label}: the news of day ${dayNumber} is on screen`);
   };
 
   // 标题画面
-  await visit('title', 'title', [texts.start]);
+  await visit('title', 'title', [texts.start, texts.goalWeek]);
   if (hand.changeLanguage !== undefined) {
     const next = LOCALES.indexOf(lang) + 1;
     for (const locale of [...LOCALES.slice(next), ...LOCALES.slice(0, next)]) {
@@ -321,86 +286,66 @@ async function playTwoNights(inputName, lang, stepsPerDrawing) {
   }
   await toggleMute('title');
   const muteAtTitle = await readMute(page, 'title');
-  await hand.act(null);
+  await hand.act();
   await waitForScene('play');
   await step(2);
 
-  // 第一夜：案板上什么也没有，按下被拒绝，刀的位置上有标记
+  // 第一天：墙上还没有松动的砖，挥锤子被拒绝，锤子的牌子上有标记
   const opening = await readRound(page);
-  assert.equal(await readMute(page, 'play'), muteAtTitle, `${label}: the night keeps the mute state of the title screen`);
-  assert.deepEqual([opening.isMorning, opening.knife.refusal.shows], [false, false], `${label}: the first press starts the first night and nothing else`);
-  await hand.act(opening);
+  assert.equal(await readMute(page, 'play'), muteAtTitle, `${label}: the day keeps the mute state of the title screen`);
+  assert.deepEqual([opening.state.wall.chips, opening.refusal.shows], [{ left: 0, right: 0 }, false], `${label}: the first press starts the day and nothing else`);
+  await visitMorning(1);
+  await visit('play', 'the first lesson', [lessonWords(LESSONS[0], lang, hand.input, 1, 0)]);
+  await hand.perform({ side: 0, act: true });
   await step();
   const refused = await readRound(page);
-  assert.deepEqual([refused.state.dullCuts, refused.state.cleanCuts], [0, 0], `${label}: a refused press is no cut`);
-  assert.deepEqual([refused.knife.refusal.shows, refused.knife.refusal.x], [true, placeX(0)], `${label}: a press with a bare board shows its mark at the knife`);
-  await step(30);
-  assert.equal((await readRound(page)).knife.refusal.shows, false, `${label}: the mark goes away`);
-  await visit('play', 'first neighbour', [lessonWords(LESSONS[0], lang, hand.input, 1, 0)]);
+  assert.equal(refused.state.phase, 'stand', `${label}: a refused press swings no hammer`);
+  assert.equal(refused.refusal.shows, true, `${label}: the hammer with no loose brick shows its mark`);
+  await step(60);
+  assert.equal((await readRound(page)).refusal.shows, false, `${label}: the mark goes away`);
 
   let hasPaused = false;
-  let hasAnswered = false;
+  let hasSeenHammerLesson = false;
   await playToEnd(page, step, {
     stepsPerDecision: STEPS_PER_DECISION,
     perform: async (decision, round) => {
       if (!hasPaused && round.elapsedSeconds > 10) {
         hasPaused = true;
-        await pauseAndResume('the night');
+        await pauseAndResume();
         return;
       }
-      if (!hasAnswered && decision.y !== 0) {
-        hasAnswered = true;
-        const control = texts[{ keys: 'keyAnswer', touch: 'fingerAnswer', pad: 'padAnswer' }[hand.input]];
-        await visit('play', 'a neighbour asks', [`↑ ${texts.signSealed}`, `↓ ${texts.signWild}`, fillText(texts.lessonAnswer, { control })]);
+      if (!hasSeenHammerLesson && round.lesson === lessonWords(LESSONS[1], lang, hand.input, 1, 0)) {
+        hasSeenHammerLesson = true;
+        await visit('play', 'the lesson of the hammer');
       }
-      await hand.perform(decision, round);
+      await hand.perform(decision);
     },
   });
+  assert.ok(hasSeenHammerLesson, `${label}: the lesson of the hammer shows after the first right chip`);
   const first = await readResult(page);
-  assert.equal(first.reason, 'rentPaid', `${label}: the bot pays the first rent`);
-  assert.deepEqual(first.told, [{ story: 'hand', beat: 'ask', answer: 'sealed' }], `${label}: the upper sign gives its answer`);
+  assert.equal(first.reason, 'crewPaid', `${label}: the bot pays the crew`);
   assert.deepEqual(first.inputs, [hand.input]);
 
   // 账本：停留时间里按住的键或手指不起作用，新的一次按下才继续
-  await visit('over', 'ledger', [texts.rentPaid]);
+  await visit('over', 'ledger', [texts.ledgerFound, fillText(texts.newHouse, { bricks: first.bricks })]);
   await toggleMute('over');
   await toggleMute('over');
   await hand.hold();
   await step(RESULT_HOLD_STEPS);
   await hand.lift();
   await step(18);
-  await visit('over', 'ledger with the prompt', [texts.again]);
-  await hand.act(null);
+  await visit('over', 'ledger with the prompt', [texts.nextDay]);
+  await hand.act();
   await waitForScene('play');
   await step(6);
 
-  // 早上
-  const { isMorning, morning } = await readRound(page);
-  assert.ok(isMorning, `${label}: the press that leaves the ledger does not open the shop`);
-  assert.equal(morning.sign, 'wild');
-  await visit('play', 'morning');
-  await pauseAndResume('the morning');
-  for (const way of ['sealed', 'wild', 'sealed']) {
-    await hand.chooseSign(way, lang);
-    assert.equal((await readRound(page)).morning.sign, way, `${label}: the sign turns to ${way}`);
-  }
-  await hand.chooseTool('basket');
-  await step(2);
-  await visit('play', 'morning with a tool chosen');
-  await hand.openShop();
-  await step(2);
-  const opened = await readRound(page);
-  assert.deepEqual(
-    [opened.isMorning, opened.rules.sign, opened.rules.tools, opened.state.coins, opened.knife.refusal.shows],
-    [false, 'sealed', ['basket'], first.coins - TUNING.tools.basket.price, false],
-    `${label}: one press opens the shop with the sign and the tool, and does nothing else`,
-  );
-
+  await visitMorning(2);
+  assert.deepEqual((await readRound(page)).state.wall.chips, { left: 0, right: 0 }, `${label}: the press that leaves the ledger chips nothing`);
   await playToEnd(page, step, { stepsPerDecision: STEPS_PER_DECISION, perform: hand.perform });
   const second = await readResult(page);
   const { lines } = await page.evaluate(() => window.game.registry.get('ledger'));
-  assert.deepEqual([second.nightNumber, lines.length], [2, 2], `${label}: the ledger holds two nights`);
-  await visit('over', 'ledger of night 2');
+  assert.deepEqual([second.dayNumber, lines.length], [2, 2], `${label}: the ledger holds two days`);
+  await visit('over', 'ledger of day 2');
   await page.context().close();
   return { label, sizes, results: [first, second].map(({ inputs, ...result }) => result) };
 }
@@ -408,17 +353,17 @@ async function playTwoNights(inputName, lang, stepsPerDrawing) {
 async function checkInputs() {
   // 画出的步数不同，结果也相同
   const runs = await Promise.all([
-    playTwoNights('keys', 'en', Infinity),
-    playTwoNights('mouse', 'zh-Hans', 7),
-    playTwoNights('pad', 'ja', Infinity),
-    ...LOCALES.map((lang) => playTwoNights('touch', lang, 60)),
+    playTwoDays('keys', 'en', Infinity),
+    playTwoDays('mouse', 'zh-Hans', 7),
+    playTwoDays('pad', 'ja', Infinity),
+    ...LOCALES.map((lang) => playTwoDays('touch', lang, 60)),
   ]);
-  for (const { label, results } of runs) assert.deepEqual(results, runs[0].results, `${label}: the same two nights as with ${runs[0].label}`);
+  for (const { label, results } of runs) assert.deepEqual(results, runs[0].results, `${label}: the same two days as with ${runs[0].label}`);
   const [first, second] = runs[0].results;
   passed(
-    `keys, mouse, touch and gamepad events each play from the title through a night, the ledger, a morning and a second night, with the same ${first.income} and ${second.income} coins, whether one step in 7, one in 60 or none is drawn`,
+    `keys, mouse, touch and gamepad events each play from the title through two days and two ledgers, with the same ${first.bricks} and ${second.bricks} bricks, whether one step in 7, one in 60 or none is drawn`,
   );
-  passed('along the way: language, mute, pause and resume, a refused press with its mark, a held press that starts nothing, the two signs of a neighbour, the sign on the door and a tool');
+  passed('along the way: language, mute, pause and resume, a refused swing with its mark, a held press that starts nothing, both lessons and the news of each morning');
   const sizes = runs.flatMap((run) => run.sizes);
   const smallest = (name) => Math.min(...sizes.map((size) => size[name])).toFixed(1);
   passed(`at 844x390 in ${LOCALES.join(', ')} (${sizes.length} screens) the smallest text is ${smallest('text')} CSS px and the smallest touch target ${smallest('target')} CSS px, all inside the screen`);
@@ -431,11 +376,7 @@ async function checkKeys() {
   const { audio, pressAndCountOscillators } = await watchAudio(page.context(), page);
   const stepper = await openStepped(page, gameUrl('en'), Infinity);
   const { step, stepUntil, waitForScene } = stepper;
-  const readState = async () => (await readRound(page)).state;
-  const readCuts = async () => {
-    const { cleanCuts, dullCuts } = await readState();
-    return { cleanCuts, dullCuts };
-  };
+  const readChips = async () => (await readRound(page)).state.wall.chips;
 
   // 三个键盘事件在同一步里到达。K 在游戏里没有动作
   for (let trial = 0; trial < 6; trial += 1) {
@@ -462,91 +403,77 @@ async function checkKeys() {
   await checkVolume('title');
   await waitUntil(() => audio.state === 'running', 'the first key press starts the sound');
 
-  // Enter 也开始一夜。案板上还没有果子，连续的十次按下都被拒绝，每一次都有自己的两个音
+  // Enter 也开始一天。还没有松动的砖，连续的十次挥锤都被拒绝，每一次都有声音
   await page.keyboard.press('Enter');
   await waitForScene('play');
   const notes = [];
   for (let press = 0; press < 10; press += 1) notes.push(await pressAndCountOscillators(KEYS.act));
-  assert.ok(notes.every((count) => count >= 2), `each refused press plays its two notes (oscillators: ${notes.join(', ')})`);
-  assert.deepEqual(await readCuts(), { cleanCuts: 0, dullCuts: 0 });
+  assert.ok(notes.every((count) => count >= 1), `each refused press sounds (oscillators: ${notes.join(', ')})`);
 
-  // 按住的键只算一次
-  await stepUntil('the first neighbour arrives', 2, () => window.describeRound().state.seats[0] !== null);
-  await step();
-  await page.keyboard.down(KEYS.act);
+  // 按住的键只算一次，A 与 D 和箭头键相同
+  await page.keyboard.down(KEYS.left);
   await step(45);
-  await page.keyboard.down(KEYS.act);
-  await step();
-  await page.keyboard.up(KEYS.act);
-  assert.deepEqual(await readCuts(), { cleanCuts: 0, dullCuts: 1 }, 'a held key cuts once');
-
-  // WASD 与箭头键相同
-  await page.keyboard.press('KeyA');
-  assert.equal((await readState()).place, SHELF, 'A turns to the shelf');
+  await page.keyboard.down(KEYS.left);
+  await step(2);
+  await page.keyboard.up(KEYS.left);
+  assert.deepEqual(await readChips(), { left: 1, right: 0 }, 'a held key chips once');
   await page.keyboard.press('KeyD');
-  const { place } = await readState();
-  assert.notEqual(place, SHELF, 'D turns back to a neighbour');
+  assert.deepEqual(await readChips(), { left: 1, right: 1 }, 'D chips the right side');
+  await stepUntil('the chisel is free again', 1, () => window.describeRound().state.chipSecondsLeft === 0);
+  await page.keyboard.press('KeyA');
+  assert.deepEqual(await readChips(), { left: 2, right: 1 }, 'A chips the left side');
   await checkVolume('play');
   await page.keyboard.press('KeyP');
   await waitForScene('pause');
   await checkVolume('pause');
   await page.keyboard.press('KeyP');
   await waitForScene('play');
-
-  // 没有人操作：店关门，下一次按下开始新的星期
   await stepToResult(stepper);
-  const { reason, lostCount } = await readResult(page);
-  assert.equal(reason, 'shopClosed', 'a night without input closes the shop');
   await checkVolume('over');
+
+  // 付不起工钱：大家回家，下一次按下开始新的星期
   await step(RESULT_HOLD_STEPS);
   await page.keyboard.press('Enter');
   await waitForScene('play');
-  const { week, lines } = await page.evaluate(() => window.game.registry.get('ledger'));
-  assert.deepEqual([week.number, week.nightNumber, week.coins, lines.length], [2, 1, TUNING.startCoins, 0], 'after the shop closed a new week starts');
+  await page.evaluate(() => window.endRound('crewLeft'));
+  await stepToResult(stepper);
+  assert.equal((await readResult(page)).reason, 'crewLeft');
+  await step(RESULT_HOLD_STEPS);
+  await page.keyboard.press('Enter');
+  await waitForScene('play');
+  const { weekNumber, dayNumber, bricks, lines } = await page.evaluate(() => window.game.registry.get('ledger'));
+  assert.deepEqual([weekNumber, dayNumber, bricks, lines.length], [2, 1, TUNING.startBricks, 0], 'after the crew went home a new week starts');
   await page.context().close();
   passed(`a held key counts once, ten refused presses in a row each sound (oscillators: ${notes.join(', ')}), and the volume keys work on all four screens`);
-  passed(`a night without input loses ${lostCount} neighbours and closes the shop, and a new press starts a new week`);
+  passed('a day that leaves no bricks for the crew ends the week, and a new press starts a new week');
 }
 
-// gamepad 的按钮不算用户手势，所以一夜能够在声音之前开始
+// gamepad 的按钮不算用户手势，所以一天能够在声音之前开始
 async function checkStartWithoutGesture() {
   const page = await newPage(DESKTOP, 'start without a gesture');
   const { audio, evaluate } = await watchAudio(page.context(), page);
   await page.goto(gameUrl('en'));
   await waitUntil(() => evaluate("Boolean(window.game?.scene.isActive('title'))"), 'the title screen shows');
   await evaluate("void window.game.scene.getScene('title').input.gamepad.emit('down', null, { index: 0 })");
-  await waitUntil(() => evaluate("window.game.scene.isActive('play')"), 'the night starts without a gesture');
+  await waitUntil(() => evaluate("window.game.scene.isActive('play')"), 'the day starts without a gesture');
   assert.equal(await evaluate('navigator.userActivation.hasBeenActive'), false);
   assert.equal(audio.state, 'suspended', 'the browser keeps the sound suspended');
   await page.keyboard.press('KeyK');
   await waitUntil(() => audio.state === 'running', 'the first key press starts the sound');
   await page.context().close();
-  passed('a night starts without a gesture of the browser, and the first key press after it starts the sound');
+  passed('a day starts without a gesture of the browser, and the first key press after it starts the sound');
 }
 
 // ---- 效果与减少动态效果 ----
 
-// 从现在起记录 play scene 的每一步，结果在 window.motion。数字是出现过的次数，words 是每一段得到与失去的文字刚刚出现的样子：
-// offset 是它与最近的邻居（坐着的或者正在离开的）在水平方向的距离，covered 是它盖住这个邻居的高度，都是 world 像素
+// 从现在起记录 play scene 的每一步，结果在 window.motion。数字是出现过的次数，streets 是一面墙走进画面时它停过的位置，
+// words 是得到与失去的每一段文字刚刚出现的样子
 const startMotionRecording = (page) =>
   page.evaluate(() => {
-    const motion = { particles: 0, tweens: 0, shakes: 0, dims: 0, movedEffects: 0, movedMoths: 0, swarmSteps: 0, kinds: [], knives: [], words: [] };
+    const motion = { particles: 0, tweens: 0, shakes: 0, movedEffects: 0, kinds: [], words: [], streets: [], angles: [] };
     window.motion = motion;
     const addNew = (list, value) => list.includes(value) || list.push(value);
-    const describeWords = (play, text) => {
-      const bounds = text.getBounds();
-      const offsetOf = (figure) => Math.abs(figure.centerX - bounds.centerX);
-      const [figure] = play.children.list.filter((object) => object.data !== null && object.getData('part') !== undefined).map((object) => object.getBounds()).sort((one, other) => offsetOf(one) - offsetOf(other));
-      const { width, height } = window.game.scale;
-      return {
-        words: text.text,
-        offset: offsetOf(figure),
-        covered: Math.min(bounds.bottom, figure.bottom) - Math.max(bounds.top, figure.top),
-        isInside: bounds.left >= 0 && bounds.right <= width && bounds.top >= 0 && bounds.bottom <= height,
-      };
-    };
     let effectPlaces = new Map();
-    let swarmBefore = { isFlying: false, places: null };
     window.game.events.on('poststep', () => {
       if (!window.game.scene.isActive('play')) return;
       const play = window.game.scene.getScene('play');
@@ -554,26 +481,23 @@ const startMotionRecording = (page) =>
       motion.particles += particleCount;
       motion.tweens += play.tweens.getTweens().length;
       motion.shakes += play.cameras.main.shakeEffect.isRunning ? 1 : 0;
-      motion.dims += play.neighbourFigures.filter((figure) => figure !== null && figure.getData('part').alpha < 1).length;
-      addNew(motion.knives, play.knife.texture.key);
+      if (play.state.phase === 'walk') for (const { container } of play.plots) if (container.visible) addNew(motion.streets, Math.round(container.x));
+      if (play.state.phase === 'stand') addNew(motion.angles, Math.round(window.describeRound().wallAngle));
       const places = new Map(effects.map(({ object }) => [object, [object.x, object.y, object.alpha, object.scale].join()]));
       for (const { object, kind } of effects) {
         addNew(motion.kinds, kind);
         if (effectPlaces.has(object)) motion.movedEffects += effectPlaces.get(object) === places.get(object) ? 0 : 1;
-        else if (kind !== 'still burst') motion.words.push(describeWords(play, object));
+        else if (kind !== 'still burst') {
+          const { left, right, top, bottom } = object.getBounds();
+          const { width, height } = window.game.scale;
+          motion.words.push({ words: object.text, isInside: left >= 0 && right <= width && top >= 0 && bottom <= height });
+        }
       }
       effectPlaces = places;
-      // 蛾群在路上与盖住案板时各有自己的位置，两者之间的那一步不算移动
-      const moths = play.swarm.filter(({ visible }) => visible);
-      const swarm = { isFlying: play.state.moths.swarmSecondsLeft !== null, places: moths.length === 0 ? null : moths.map(({ x, y }) => [x, y]).join() };
-      if (swarm.places !== null) motion.swarmSteps += 1;
-      const isSamePhase = swarm.isFlying === swarmBefore.isFlying && swarm.places !== null && swarmBefore.places !== null;
-      if (isSamePhase && swarm.places !== swarmBefore.places) motion.movedMoths += 1;
-      swarmBefore = swarm;
     });
   });
 
-// 开始的十秒没有人操作，然后 bot 玩到结束，从不躲开飞蛾
+// 开始的十二秒没有人操作，所以一面墙倒在屋顶上；然后 bot 玩到结束
 async function recordMotion(reducedMotion) {
   const page = await newPage({ ...DESKTOP, reducedMotion }, `motion, ${reducedMotion}`);
   const stepper = await openStepped(page, gameUrl('en'), 60);
@@ -591,9 +515,9 @@ async function recordMotion(reducedMotion) {
   await page.keyboard.press(KEYS.act);
   await step();
   const refusalScale = await page.evaluate(() => window.game.scene.getScene('play').refusalMark.scale);
-  await step(600);
-  const player = createPlayer(HANDS.practised, () => 0.5, { dodgesMoths: false });
-  await playToEnd(page, step, { stepsPerDecision: STEPS_PER_DECISION, bot: ({ state, rules }) => player(state, rules) });
+  await page.keyboard.press(KEYS.right);
+  await step(720);
+  await playToEnd(page, step, { stepsPerDecision: STEPS_PER_DECISION });
   const motion = await page.evaluate(() => window.motion);
   const hold = [];
   for (let position = 0; position < RESULT_HOLD_STEPS; position += 6) {
@@ -609,10 +533,13 @@ async function checkMotion() {
   const [lively, calm] = await Promise.all([recordMotion('no-preference'), recordMotion('reduce')]);
   const litCounts = ({ hold }) => [...new Set(hold.filter(({ dots }) => dots > 0).map(({ litDots }) => litDots))];
 
-  for (const name of ['particles', 'tweens', 'shakes', 'dims', 'movedEffects', 'movedMoths']) {
-    assert.ok(lively.motion[name] > 0, `by default the night has ${name}`);
-    assert.equal(calm.motion[name], 0, `with reduced motion the night has no ${name}`);
+  for (const name of ['particles', 'tweens', 'shakes', 'movedEffects']) {
+    assert.ok(lively.motion[name] > 0, `by default the day has ${name}`);
+    assert.equal(calm.motion[name], 0, `with reduced motion the day has no ${name}`);
   }
+  assert.ok(lively.motion.streets.length > 20, 'by default the street rolls to the next wall');
+  assert.ok(calm.motion.streets.length <= 4, `with reduced motion the next wall stands in its place at once (places: ${calm.motion.streets.join(', ')})`);
+  assert.ok(calm.motion.angles.length > 5, 'with reduced motion the wall still leans: it is the game');
   assert.deepEqual(litCounts(lively), [1, 2, 3], 'the three dots light up one after the other');
   assert.deepEqual(litCounts(calm), [0], 'with reduced motion the dots stand still');
   assert.ok(lively.title.tweens > 0 && lively.over.tweens > 0, 'by default both prompts blink');
@@ -620,22 +547,10 @@ async function checkMotion() {
   assert.ok(lively.refusalScale > 1, 'by default the mark of a refused press moves');
   assert.equal(calm.refusalScale, 1, 'with reduced motion the mark of a refused press keeps its size');
   assert.deepEqual(calm.motion.kinds.toSorted(), ['gain text', 'loss text', 'still burst'], 'with reduced motion gains, losses and still bursts show');
-  assert.ok(calm.motion.knives.includes(PLAYER_TEXTURES[0].acting), 'with reduced motion the texture of the knife shows its cut');
-  assert.ok(calm.motion.swarmSteps > 0, 'with reduced motion the swarm shows');
-  passed(
-    `by default particles, shakes, blinking light and flying moths; with reduced motion a night of still bursts, still texts and the texture of the cut, and a swarm that stands still for ${calm.motion.swarmSteps} steps`,
-  );
-
   const words = [...lively.motion.words, ...calm.motion.words];
-  for (const { words: text, offset, isInside } of words) {
-    assert.ok(offset <= 1, `"${text}" appears at its person (${offset.toFixed(1)} world px beside)`);
-    assert.ok(isInside, `"${text}" appears inside the screen`);
-  }
-  // tween 跟随实际时间，所以高度只在一切静止的一夜里比较
-  for (const { words: text, covered } of calm.motion.words) assert.ok(covered <= 1, `"${text}" leaves its person in view (${covered.toFixed(1)} world px covered)`);
-  const lossCount = words.filter(({ words: text }) => !text.startsWith('+')).length;
-  assert.ok(lossCount > 0 && lossCount < words.length, 'the two nights show gains and losses');
-  passed(`${words.length} texts of gains and losses (${lossCount} losses) appear beside their person, at most ${Math.max(...words.map(({ offset }) => offset)).toFixed(1)} world px from the middle`);
+  for (const { words: text, isInside } of words) assert.ok(isInside, `"${text}" appears inside the screen`);
+  passed('by default particles, shakes, a rolling street and moving texts; with reduced motion still bursts and still texts, the next wall in its place at once, and a wall that leans');
+  passed(`${words.length} texts of gains and losses appear inside the screen: ${[...new Set(words.map(({ words: text }) => text))].join(', ')}`);
 }
 
 // ---- 游戏在别的页面的 frame 里 ----
@@ -661,36 +576,30 @@ async function checkFrame(variant, inputName) {
   assert.equal(await hasFocus(), false, `${label}: the game takes no focus before the player acts`);
   const pointer = inputName === 'touch' ? await createFinger(page, frame) : await createMouse(page, frame);
   const tap = tapWith(pointer);
-  const waitForPlace = (place) => frame.waitForFunction((expected) => window.game.scene.isActive('play') && window.describeRound().state.place === expected, place);
-  const waitForCuts = (count) =>
-    frame.waitForFunction((expected) => {
-      const { cleanCuts, dullCuts } = window.describeRound().state;
-      return cleanCuts + dullCuts === expected;
-    }, count);
-  // 架子前面总有一件可以切的果子
-  const waitForPiece = () =>
-    frame.waitForFunction(() => {
-      const { shelfPiece, stuckSecondsLeft, restSecondsLeft } = window.describeRound().state;
-      return shelfPiece !== null && stuckSecondsLeft === 0 && restSecondsLeft === 0;
-    });
+  const waitForChips = (left, right) =>
+    frame.waitForFunction(
+      ([onLeft, onRight]) => {
+        if (!window.game.scene.isActive('play')) return false;
+        const { chips } = window.describeRound().state.wall;
+        return chips.left === onLeft && chips.right === onRight;
+      },
+      [left, right],
+    );
+  const waitForChisel = () => frame.waitForFunction(() => window.describeRound().state.chipSecondsLeft === 0);
 
   await tap(OPEN_POINT);
-  await waitForPlace(0);
-  await tap({ x: placeX(2), y: PERSON_Y });
-  await waitForPlace(2);
-  await tap({ x: placeX(SHELF), y: PERSON_Y });
-  await waitForPlace(SHELF);
-  await waitForPiece();
-  await waitForCuts(0);
-  await tap({ x: placeX(1), y: COUNTER_Y });
-  await waitForCuts(1);
-  await waitForPlace(SHELF);
+  await waitForChips(0, 0);
+  await tap(SIDE_POINTS[-1]);
+  await waitForChips(1, 0);
+  await waitForChisel();
+  await tap(SIDE_POINTS[1]);
+  await waitForChips(1, 1);
 
   if (inputName === 'mouse') {
     assert.equal(await hasFocus(), true, `${label}: the first click gives the frame keyboard focus`);
-    await waitForPiece();
-    await page.keyboard.press(KEYS.act);
-    await waitForCuts(2);
+    await waitForChisel();
+    await page.keyboard.press(KEYS.left);
+    await waitForChips(2, 1);
     await pointer.press(OPEN_POINT);
     for (const x of [500, 400, 300, 200]) await pointer.move({ x, y: 560 });
     const readSelection = (target) => target.evaluate(() => window.getSelection().toString());
@@ -703,9 +612,7 @@ async function checkFrame(variant, inputName) {
 async function checkFrames() {
   const variants = Object.keys(FRAME_ATTRIBUTES);
   await Promise.all(variants.flatMap((variant) => ['mouse', 'touch'].map((inputName) => checkFrame(variant, inputName))));
-  passed(
-    `in a ${variants.join(' and in a ')} frame a click and a finger start the night, turn the knife by a tap on a person and cut by a tap below the counter; the first click brings keyboard focus, and a drag selects no text`,
-  );
+  passed(`in a ${variants.join(' and in a ')} frame a click and a finger start the day and chip either side; the first click brings keyboard focus, and a drag selects no text`);
 }
 
 // ---- 手机竖着拿 ----
@@ -730,16 +637,16 @@ async function checkUpright(lang) {
   const { isShown, words, fontCssPixels } = await readHint();
   assert.deepEqual([isShown, words], [true, wordsOf(lang).turnHint], `${lang}: an upright phone shows the turn hint`);
   assert.ok(fontCssPixels >= FLOORS.textCssPixels, `${lang}: the turn hint is ${fontCssPixels} CSS px`);
-  const { secondsLeft } = await readRound(page);
+  const { elapsedSeconds } = await readRound(page);
   await page.waitForTimeout(400);
-  assert.equal((await readRound(page)).secondsLeft, secondsLeft, `${lang}: the night stands still while the phone is upright`);
+  assert.equal((await readRound(page)).elapsedSeconds, elapsedSeconds, `${lang}: the day stands still while the phone is upright`);
   await page.setViewportSize(PHONE_VIEWPORT);
   await waitForScene('play');
-  await page.waitForFunction((seconds) => window.describeRound().secondsLeft < seconds, secondsLeft);
+  await page.waitForFunction((seconds) => window.describeRound().elapsedSeconds > seconds, elapsedSeconds);
   assert.equal((await readHint()).isShown, false, `${lang}: the hint goes away`);
 
-  // 一根手指按着柜台，另一根点按暂停。按着的手指抬起之后仍然暂停，新的一次点按才继续
-  const heldFinger = { x: 640, y: COUNTER_Y, id: 0 };
+  // 一根手指按着墙的旁边，另一根点按暂停。按着的手指抬起之后仍然暂停，新的一次点按才继续
+  const heldFinger = { ...OPEN_POINT, id: 0 };
   const pauseControl = (await readScreen(page, 'play')).targets.find(({ name }) => name === 'II');
   const pauseFinger = { x: pauseControl.x, y: pauseControl.y, id: 1 };
   await finger.press(heldFinger);
@@ -748,7 +655,7 @@ async function checkUpright(lang) {
   await waitForScene('pause');
   await finger.release();
   await page.waitForTimeout(300);
-  assert.ok(await isSceneActive(page, 'pause'), `${lang}: a finger held into the pause leaves the night paused when it lifts`);
+  assert.ok(await isSceneActive(page, 'pause'), `${lang}: a finger held into the pause leaves the day paused when it lifts`);
   await tap(OPEN_POINT);
   await waitForScene('play');
   await page.context().close();
@@ -757,7 +664,7 @@ async function checkUpright(lang) {
 
 async function checkUprightPhones() {
   const sizes = await Promise.all(LOCALES.map(checkUpright));
-  passed(`an upright phone shows the turn hint (${sizes.join(', ')}) and pauses the night, which goes on once the phone is turned; a finger held into the pause resumes nothing`);
+  passed(`an upright phone shows the turn hint (${sizes.join(', ')}) and pauses the day, which goes on once the phone is turned; a finger held into the pause resumes nothing`);
 }
 
 try {

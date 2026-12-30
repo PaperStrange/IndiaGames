@@ -49,6 +49,8 @@ const LAMP_DISTANCE = 620;
 const LAMP_COUNT = 3;
 const NEWS_WIDTH = 360;
 const NEWS_X = 24;
+const WORDS_Y = 400;
+const TOBIT_WORDS_Y = 676;
 // 凿子伸出去之后这么久收回来
 const LUNGE_SECONDS = 0.16;
 // 墙倒在屋顶上的时候转到这个角度（度）
@@ -79,7 +81,7 @@ export class PlayScene extends Phaser.Scene {
     // 屋顶被砸坏的那一刻，天空变成 flash 的颜色
     this.sky = this.add.rectangle(width / 2, 290, width, 580, PALETTE.flash).setAlpha(0);
     addVolumeKeys(this);
-    this.goalText = addText(this, width / 2, 62, t(MODE_GOAL_KEYS[data.mode]), SIZES.smallestText).setOrigin(0.5, 0);
+    this.goalText = addText(this, width / 2, 69, t(MODE_GOAL_KEYS[data.mode]), SIZES.smallestText).setOrigin(0.5, 0);
 
     this.wind = this.add.graphics();
     this.lamps = Array.from({ length: LAMP_COUNT }, () => this.add.graphics({ y: FOOT.y }));
@@ -133,12 +135,12 @@ export class PlayScene extends Phaser.Scene {
     const { day, dayNumber } = this.state;
     this.timeText = addText(this, width / 2, 8, '', 34).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
     this.bricksText = addText(this, NEWS_X, 14, '', 40, 'gain').setDepth(HUD_DEPTH);
-    const title = addText(this, NEWS_X, 88, t('dayTitle', { number: dayNumber, name: t(`day-${day.id}`) }), 32).setDepth(HUD_DEPTH);
+    const title = addText(this, NEWS_X, 140, t('dayTitle', { number: dayNumber, name: t(`day-${day.id}`) }), 32).setDepth(HUD_DEPTH);
     fitWidth(title, 32, NEWS_WIDTH);
-    this.newsText = addText(this, NEWS_X, 146, t(`news-${day.id}`), 30, 'gain').setDepth(HUD_DEPTH);
+    this.newsText = addText(this, NEWS_X, 197, t(`news-${day.id}`), 30, 'gain').setDepth(HUD_DEPTH);
     this.newsText.setWordWrapWidth(NEWS_WIDTH - 28, true);
     // 发生一件事的时候说的一句话
-    this.sayText = addText(this, width / 2, 400, '', 36, 'gain').setOrigin(0.5).setDepth(HUD_DEPTH).setVisible(false);
+    this.sayText = addText(this, width / 2, WORDS_Y, '', 36, 'gain').setOrigin(0.5).setDepth(HUD_DEPTH).setVisible(false);
 
     // 触屏设备没有 P 键与 M 键，用这两个控件暂停与静音
     const { x, y } = CONTROL_POSITIONS.pause;
@@ -204,15 +206,17 @@ export class PlayScene extends Phaser.Scene {
     } else if (id === 'roof') {
       const x = FOOT.x + side * (HOUSE.nearX + HOUSE.width / 2);
       this.sayText.setVisible(false);
-      happen(this, 'roof', { x, y: FOOT.y - 120, wordsX: x, wordsY: 330, words: t('roofBroken', { bricks: happening.cost }) });
+      happen(this, 'roof', { x, y: FOOT.y - 120, wordsX: x, wordsY: 370, words: t('roofBroken', { bricks: happening.cost }) });
     } else if (id === 'arrive') {
       happen(this, 'arrive', { target: this.hammerText });
     } else if (id === 'tobitWall') {
-      this.say('tobitWall', t('tobitMove'));
+      // 这时玩家已经开始凿墙，所以这句话在画面的最下面
+      this.say('tobitWall', t('tobitMove'), TOBIT_WORDS_Y);
     }
   }
 
-  say(id, words) {
+  say(id, words, y = WORDS_Y) {
+    this.sayText.setY(y);
     happen(this, id, { notice: this.sayText, words });
   }
 
