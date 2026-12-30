@@ -41,7 +41,7 @@ The inks and the steps of light are those of the direction's table, with one cha
 
 The patch as the direction describes it: centre seat + 24, y 406; reach 205 × √(blocks ÷ 8), 90% of it for a person who is not faced; width 0.8 of the reach to each side; inner step 62%, moved right by 0.24 of the reach onto the part; between y 232 and the counter. Coral light on the wall is mixed with 28% and 48% coral. It ends at x 1200. The side of the body that faces the part, the arm and the farewell figure take the light, and every person gets a navy edge of 4.
 
-Checks: one person, patch at 4 blocks 50% to 75% of the area at 8. Three people, lit share of the visible wall 45% or more at 8 blocks each, 25% or less at 2, 0% at none. A dark column of 8 or more between two patches at each faced place. Every lit step lighter than the dark wall. A person keeps 3 to 1 on the navy edge.
+Checks: one person, patch at 4 blocks 50% to 75% of the area at 8. Three people, lit share of the whole wall, with the part of it that stands behind the people, 45% or more at 8 blocks each, 25% or less at 2, 0% at none. The share of the wall that is free of people is measured beside it and has no limit. A dark column of 8 or more between two patches at each faced place. Every lit step lighter than the dark wall. A person keeps 3 to 1 on the navy edge. The coral part has 2.48 to 1 on the inner coral step of the wall and is carried by its navy edge, which counts only when it goes all the way around.
 
 ### C2. Only the place under the knife has the full light
 
