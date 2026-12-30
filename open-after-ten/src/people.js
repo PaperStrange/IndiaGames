@@ -9,10 +9,10 @@
 
 export const LIGHTS = ['none', 'coral', 'mint'];
 export const MOODS = ['waiting', 'worried', 'served'];
-// 每个 view 的第 0 列与第 0 行的位置，与身体在行 0 到 4 以外的列数。near 没有 served
+// 每个 view 的第 0 列与第 0 行的位置，身体的列数与行数。far 的标志在行 0 到 4 可以伸到更右边。near 没有 served
 export const VIEWS = {
   far: { left: -136, top: -200, columnCount: 18, rowCount: 25, moods: MOODS },
-  near: { left: -136, top: -264, columnCount: 18, rowCount: 33, moods: ['waiting', 'worried'] },
+  near: { left: -136, top: -264, columnCount: 18, rowCount: 33, headRowCount: 23, moods: ['waiting', 'worried'] },
 };
 export const BODY_BLOCK = 8;
 export const FACE_BLOCK = 4;
@@ -640,7 +640,169 @@ const FAR_PEOPLE = {
   },
 };
 
-const NEAR_PEOPLE = {};
+// 提出问题的人靠近时的样子：头占上面的 headRowCount 行，下面是肩膀。sign 与 mark 和远处的相同
+const NEAR_PEOPLE = {
+  baker: {
+    behind: [
+      {
+        column: 0,
+        row: 23,
+        rows: [
+          '....pppppqqqrrr...',
+          '..ppppbbqqqmmrrrr.',
+          '.pppppbbqqqmmqrrrr',
+          'ppppddbbqqqmmqqrrr',
+          'ppppdbbbbmmmmlfqrr',
+          'pppddbbbbmmmmllfrr',
+          'pppdbbbbgmmmfllfrr',
+          'ppddbbbbgmmmfllfqr',
+          'ppdbbbbbgmmmmflllr',
+          'ppdbbbbgggggfffllr',
+        ],
+      },
+      { column: 0, row: 9, rows: ['.bm', 'bbm', 'bgb', 'gbb', 'bbm', 'b.m', 'b.m', 'b.m', 'g.m', 'b.m', 'b.f', 'b.m', 'b.m', 'g.m', 'b.b', '..m', '..m'] },
+    ],
+    front: [
+      { column: 3, row: 0, rows: ['...bbmmmll...', '.bbgmmmmflll.', 'bbgmmmmmfllll', 'bgbbmmmmflllh', 'gbbbmmmmmfllh', 'bbbggmmmffllh'] },
+      { column: 16, row: 12, rows: ['h', 'h', 'h', 'h', 'h', 'h', 'h'] },
+      { column: 4, row: 20, rows: ['bbbbmmmlllh', '.bbbmmmlll.', '..gggffff..'] },
+    ],
+    face: {
+      column: 3,
+      row: 6,
+      rows: [
+        'dddddddddddddddddddddddddd',
+        'dddddddddddddddddddddddddd',
+        'dddbbbbbbbbbmmmmmlllllhddd',
+        'gbbgggggbbbbmmmmmfffffhhhf',
+        'bbggbbbbgbbbmmmmfllllffhhh',
+        'bbbbbbbbbbbbmmmmmlllllhhhh',
+        'bbbbbbbbbbbbmmmmmlllllhhhh',
+        'bbbbbbbbbbnnnnnnlllllhhhhh',
+        'bbbbbbbbbbnnnnnnlllllhhhhh',
+        'bbbbbbbbbbbbmmmmmlllllhhhh',
+        'bbbbbbbbbbbbmmmmmlllllhhhh',
+        'bbbbbbbbbbbgmmmmmllllfhhhh',
+        'bbbbbbbbbbggmmmmmlllllhhhh',
+        'bgggbbbbbbbbmmmmmlllffffhh',
+        'ggggbbbbbbbbmmmmmlllffffhh',
+        'bgggbbbbbbbbmmmmmlllffffhh',
+        'bbggbbbbbbbbmmmmmllllffhhh',
+        'bbbbbbbbggggmmmmmllllhhhhh',
+        'bbbbbbbbdddggmmdddlllhhhhh',
+        'bbbbbbbbbddddddddllllhhhhh',
+        'bbbbbgbbbbbbmmmmmlllflhhhh',
+        'bbbbggbbbbbbmmmmmllllffhhh',
+        'bbbbgggbbbbbmmmmmlllfffhhh',
+        'bbbggbbbbbbbmmmmmlllllffhh',
+        'gbbbbbbbbbbbmmmmmlllllhhhf',
+        'ggbbbbbbbbbbmmmmmlllllhhff',
+        'ggbbbbbbbdddddddmllllhhhff',
+        'dddgbbbbbbbbmmmmmlllllfddd',
+      ],
+      eyes: {
+        columns: [3, 16],
+        row: 5,
+        shapes: {
+          waiting: ['..ccc..', '.ccccc.', 'ccccccc', 'ccccccc', '.ccccc.'],
+          worried: ['....ccc', '..ccccc', 'ccccccc', 'ccccccc', 'ccccccc', '.ccccc.'],
+        },
+        pupil: ['nnn', 'nnn', 'nnn'],
+        pupils: { waiting: { column: 3, row: 1 }, worried: { column: 2, row: 2 } },
+      },
+      mark: { column: 6, row: 13, rows: ['cccccccccccccc', 'cccccccccccccc', 'cccccccccccccc'] },
+      mouth: {
+        column: 7,
+        row: 20,
+        shapes: {
+          waiting: ['............', 'nn........nn', '.nnnnnnnnnn.', '...dddddd...'],
+          worried: ['...nnnnnn...', '..nnnnnnnn..', '.nnnddddnnn.', '.nn......nn.', 'nn........nn'],
+        },
+      },
+    },
+  },
+  reader: {
+    behind: [
+      {
+        column: 0,
+        row: 23,
+        rows: [
+          '...pppbbmmlrrr....',
+          '..ppppbbmmlqrrr...',
+          '.ppppppddqqqrrrr..',
+          'ppppppppdmqqqrrrr.',
+          'pppdppppdqqqqrrdrr',
+          'pppdppppdmqqqrrdrr',
+          'pppdbbbbdqqqqrrdrr',
+          'pppdbgggdmqqqrrdrr',
+          'pppdbbbbdqqqqrrdrr',
+          'pppdppppdmqqqrrdrr',
+        ],
+      },
+      { column: 14, row: 9, rows: ['...h', '..lh', '.mlh', 'mmlh', 'mflh', 'gmfh', '.mlh', '..lh', '...h'] },
+    ],
+    front: [
+      { column: 1, row: 12, rows: ['b', 'g', 'g', 'b'] },
+      { column: 4, row: 21, rows: ['bbbmmlll', '.gggfff.'] },
+      { column: 2, row: 0, rows: ['bbbbmmmmmllh', '.bbgmmmmmfl.', '.bbgmmmmmfl.', '.bbgmmmmmfl.', '.bbgmmmmmfl.', '.bggmmmmffl.'] },
+      { column: 0, row: 6, rows: ['bbbbbbmmmmmllllh'] },
+      { column: 5, row: 0, rows: ['.ccc.', 'cccnc', 'ccncc', 'ccccc', '.ccc.'] },
+    ],
+    face: {
+      column: 2,
+      row: 7,
+      rows: [
+        'dddddddddddddddddddddddd',
+        'dddddddddddddddddddddddd',
+        'dgbbbbbbbbbmmmmmlllllhfd',
+        'gbbggggbbbbmmmmmlllllhhf',
+        'bbggbbbbbbbmmmmmlllllhhh',
+        'bbbbbbbbbbbmmmmmlllllhhh',
+        'bbbbbbbbbbbmmmmmlllllhhh',
+        'bbbbbbbbbbbmmmmmlllllhhh',
+        'bbbbbbbbbbbmmmmmlllllhhh',
+        'bbbbbbbbbnnnnnmmllllhhhh',
+        'bbbbbbbbbnnnnnmmllllhhhh',
+        'bbbbbbbbbbgmmmmmllllfhhh',
+        'bbbbbbbbbbgmmmmmllllfhhh',
+        'bbggbbbbbbgmmmmllllffhhh',
+        'bbbggbbbbbgmmmmlllffhhhh',
+        'gbbbbbbbbggmmmmmlllllhhf',
+        'gggbbbbbbggmmmmmllllfffh',
+        'dggggbbbbggmmmmmllffffhd',
+        'dgggggbbdddgmmmdddffffhd',
+        'ddgggbbbbddddddfllfffhdd',
+        'ddbggbbbbbbmmmmmllffhhdd',
+        'ddbbggbbbbbmmmmmlfflhhdd',
+        'dddbbgbbbbbmmmmmlflhhddd',
+        'dddbbbbbbbbmmmmmlllhhddd',
+        'ddddbbbbbbbmmmmmlllhdddd',
+        'ddddgbbbbbbmmmmmllfhdddd',
+        'dddddgbbbggfffmmlfhddddd',
+        'ddddddgbbbbmmmmlffdddddd',
+      ],
+      eyes: {
+        columns: [2, 14],
+        row: 7,
+        shapes: {
+          waiting: ['ccccccc', 'ccccccc', 'ccccccc', '.ccccc.'],
+          worried: ['....ccc', '..ccccc', 'ccccccc', 'ccccccc', 'ccccccc', '.ccccc.'],
+        },
+        pupil: ['nn', 'nn', 'nn'],
+        pupils: { waiting: { column: 3, row: 0 }, worried: { column: 3, row: 2 } },
+      },
+      mark: { column: 10, row: 2, rows: ['.ccccccccccc.', 'ccccccccccccc', 'cc.........cc'] },
+      mouth: {
+        column: 7,
+        row: 21,
+        shapes: {
+          waiting: ['..........', 'nnnnnnnnnn', 'n........n', '...dddd...'],
+          worried: ['...nnnn...', '..nnnnnn..', '..nnddnn..', '..nn..nn..'],
+        },
+      },
+    },
+  },
+};
 
 const PEOPLE_IN = { far: FAR_PEOPLE, near: NEAR_PEOPLE };
 
@@ -674,10 +836,10 @@ function edgeRects(rects) {
   }));
 }
 
-function layerRects({ left, top }, light, { column, row, rows }) {
-  const inks = rowRects({ left: left + column * BODY_BLOCK, top: top + row * BODY_BLOCK, block: BODY_BLOCK, rows, piece: 'body', inkAt: (letter) => inkOf(letter, light) });
-  const outline = rowRects({ left: left + column * BODY_BLOCK, top: top + row * BODY_BLOCK, block: BODY_BLOCK, rows, piece: 'body', inkAt: () => 'navy' });
-  return [...edgeRects(outline), ...inks];
+function layerRects({ left, top }, light, piece, { column, row, rows }) {
+  const place = { left: left + column * BODY_BLOCK, top: top + row * BODY_BLOCK, block: BODY_BLOCK, rows, piece };
+  const outline = rowRects({ ...place, inkAt: () => 'navy' });
+  return [...edgeRects(outline), ...rowRects({ ...place, inkAt: (letter) => inkOf(letter, light) })];
 }
 
 // 脸的方块 [行][列]，每一项是 { letter, piece }，'o' 是脸的外面
@@ -723,7 +885,7 @@ function faceRects({ left, top }, light, face, mood) {
 }
 
 // 一个人的矩形 { x, y, width, height, ink, piece }，按绘制的次序排列，后面的盖住前面的。
-// piece 是 'edge'、'body'、'face'、'band'、'eyes'、'mark' 或 'mouth'
+// piece 是 'edge'、'body'、'head'、'face'、'band'、'eyes'、'mark' 或 'mouth'
 export function personRects(person, mood = 'waiting', light = 'none', view = 'far') {
   const drawing = PEOPLE_IN[view][person];
   const frame = VIEWS[view];
@@ -734,9 +896,9 @@ export function personRects(person, mood = 'waiting', light = 'none', view = 'fa
   const place = { left: frame.left + face.column * BODY_BLOCK, top: frame.top + (face.row ?? 4) * BODY_BLOCK };
   const faceBox = { x: place.left, y: place.top, width: face.rows[0].length * FACE_BLOCK, height: face.rows.length * FACE_BLOCK };
   return [
-    ...behind.flatMap((layer) => layerRects(frame, light, layer)),
+    ...behind.flatMap((layer) => layerRects(frame, light, 'body', layer)),
     ...edgeRects([faceBox]),
-    ...front.flatMap((layer) => layerRects(frame, light, layer)),
+    ...front.flatMap((layer) => layerRects(frame, light, 'head', layer)),
     ...faceRects(place, light, face, mood),
   ];
 }
