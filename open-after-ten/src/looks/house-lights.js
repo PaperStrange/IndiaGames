@@ -34,8 +34,8 @@ const STEPS = {
   wall: WALL,
   house: mixInks(INKS.navy, INKS.slate, 0.3),
   // 墙上的光
-  coralWall1: mixInks(WALL, INKS.coral, 0.2),
-  coralWall2: mixInks(WALL, INKS.coral, 0.34),
+  coralWall1: mixInks(WALL, INKS.coral, 0.28),
+  coralWall2: mixInks(WALL, INKS.coral, 0.48),
   mintWall1: mixInks(WALL, INKS.mint, 0.2),
   mintWall2: mixInks(WALL, INKS.mint, 0.36),
   creamWall: mixInks(WALL, INKS.cream, 0.15),
@@ -55,8 +55,9 @@ const STEPS = {
 };
 
 // 一个人的机器部分照在墙上的光：一个椭圆，里面一级更亮。x 与 y 从这个人的位置与柜台的上边缘算起，reach 是亮满时向上的距离，
-// 没有面对刀的人只有 othersShare 倍。光的面积与亮着的方块数成正比，光只落在 top 与柜台之间
-const PATCH = { x: 18, y: -70, reach: 232, othersShare: 0.7, widthShare: 0.8, innerShare: 0.62, top: -244, right: 1200 };
+// 没有面对刀的人只有 othersShare 倍，所以光的大小主要说明还剩几块。更亮的一级向右移动 innerShift 倍的 reach，照在机器部分的四周。
+// 光的面积与亮着的方块数成正比，光只落在 top 与柜台之间
+const PATCH = { x: 24, y: -70, reach: 205, othersShare: 0.9, widthShare: 0.8, innerShare: 0.62, innerShift: 0.24, top: -244, right: 1200 };
 // 标题画面上光的 reach 最多这么大，它停在文字的下面
 const TITLE_REACH = 122;
 const PATCH_STEPS = { wild: ['coralWall1', 'coralWall2'], sealed: ['mintWall1', 'mintWall2'] };
@@ -181,7 +182,7 @@ function addWall(scene, inks, counterTop, { corners = [], largestReach = PATCH.r
       if (litShare === 0) continue;
       const reach = Math.min(largestReach, PATCH.reach * Math.sqrt(litShare) * (isFaced ? 1 : PATCH.othersShare));
       [1, PATCH.innerShare].forEach((share, step) => {
-        const light = { x: x + PATCH.x, y: counterTop + PATCH.y, halfWidth: reach * PATCH.widthShare * share, halfHeight: reach * share };
+        const light = { x: x + PATCH.x + step * PATCH.innerShift * reach, y: counterTop + PATCH.y, halfWidth: reach * PATCH.widthShare * share, halfHeight: reach * share };
         const area = { top, bottom: counterTop, right: PATCH.right };
         drawLight(graphics, inks[PATCH_STEPS[way][step]], light, area);
         drawBricks(graphics, inks[step === 0 ? 'wall' : PATCH_STEPS[way][step - 1]], light, area);

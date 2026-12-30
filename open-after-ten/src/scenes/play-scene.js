@@ -85,8 +85,9 @@ const SLICE_GAP = 18;
 const BLINK_BLOCKS = 2;
 const BLINK_SECONDS = 0.5;
 
-// 画面最上面的一行：钱与房租从左边开始，目标以 goalX 为中心，时间在 timeRight 结束
-const COUNTS = { y: 36, coinsX: 24, rentX: 272, goalX: 672, timeRight: 1072 };
+// 画面最上面的一行，与右边的两个控件一样高：钱与房租从左边开始，目标以 goalX 为中心，时间在 timeRight 结束。
+// paddingY 让这一行停在电表的消息上面
+const COUNTS = { y: CONTROL_POSITIONS.pause.y, paddingY: 2, coinsX: 24, rentX: 272, goalX: 672, timeRight: 1072 };
 
 // 公司的电表：左边是箱子，右边上面是一排点，下面写着被抓住要付的钱
 const METER = { x: 44, y: 194, dotX: 86, dotSpacing: 18, dotY: 176, fineX: 76, fineY: 214 };
@@ -196,7 +197,7 @@ export class PlayScene extends Phaser.Scene {
 
   createShop() {
     const { shelfX } = TUNING.layout;
-    const board = this.add.rectangle(shelfX, SHELF_Y + 30, 200, 8, PALETTE.spark);
+    const board = this.add.rectangle(shelfX, SHELF_Y + 30, 200, 8, PALETTE.body);
     this.shelfPieces = range(TUNING.shelf.places).map((index) =>
       this.add.image(shelfX - 48 + index * 96, SHELF_Y, fruitTexture('wild')).setScale(0.38),
     );
@@ -251,11 +252,11 @@ export class PlayScene extends Phaser.Scene {
   createHud() {
     const { width } = TUNING.view;
     // 钱、房租、目标与时间在同一行，右边是两个控件
-    const addCount = (x, originX, content, size) => addText(this, x, COUNTS.y, content, size).setOrigin(originX, 0.5).setDepth(HUD_DEPTH);
+    const addCount = (x, originX, content, size) => addText(this, x, COUNTS.y, content, size).setPadding(0, COUNTS.paddingY).setOrigin(originX, 0.5).setDepth(HUD_DEPTH);
     this.coinsText = addCount(COUNTS.coinsX, 0, '', 36);
     addCount(COUNTS.rentX, 0, t('rentDue', { coins: rentOf(this.week) }), SIZES.smallestText);
     addCount(COUNTS.goalX, 0.5, t(MODE_GOAL_KEYS[this.mode]), SIZES.smallestText);
-    this.timeText = addCount(COUNTS.timeRight, 1, '', 30);
+    this.timeText = addCount(COUNTS.timeRight, 1, '', SIZES.smallestText);
     this.fineText = addText(this, METER.fineX, METER.fineY, '', SIZES.smallestText).setOrigin(0, 0.5).setDepth(HUD_DEPTH);
     this.boardText = addText(this, 0, BOARD_TEXT.y, '', SIZES.smallestText, 'loss').setOrigin(0.5).setDepth(MARK_DEPTH).setVisible(false);
     this.doorSign = addText(this, DOOR_SIGN.right, DOOR_SIGN.y, '', 34, 'other').setOrigin(1, 0.5).setDepth(HUD_DEPTH);

@@ -68,7 +68,7 @@ const WOOD = { x: 0, y: 484, width, height: height - 484 };
 // 方块的边长，一块光的边缘可以离计算出的位置这么远
 const BLOCK = 8;
 // 一个人的光：中心在 seat + centreX，刀前面的人向左右各到 reachX，不越过 right
-const PATCH = { centreX: 18, reachX: 186, right: 1200 };
+const PATCH = { centreX: 24, reachX: 164, right: 1200 };
 // 刀下面的光：两级各自向左右与向下到哪里
 const POOL = { y: 548, outer: { x: 256, y: 128 }, inner: { x: 176, y: 88 } };
 // 光柱从墙的上边缘开始，那里向左右各 20，到柜台时向左右各 82。它的边缘在方块上，所以比这里的位置多或者少半个方块
@@ -81,6 +81,8 @@ const EDGE = 4;
 const SIGN_ROWS = { x: seatX[1] - 160, y: 276, width: 320, height: 13 * BLOCK };
 // 状态的一行与柜台之间的街道，上下边缘是 16 的倍数
 const STREET = { y: 64, height: 416 };
+// 最上面一行与窗台之间的房子
+const ROOFS = { x: 0, y: 76, width, height: 148 };
 const DOOR = { x: 1208, y: 236, width: 64, height: 240 };
 const DOOR_WINDOW = { x: 1224, y: 284, width: 32, height: 48 };
 const MORNING_LIGHT = { x: 1144, y: 232, width: 136, height: 244 };
@@ -492,17 +494,22 @@ const CHANGES = {
       const morningArea = areaOf(within(await readGround(page), LIT_WOOD, WOOD));
       check('lit wood in the morning', morningArea === 0, `${morningArea} px`, '0 px');
 
-      const ratios = [];
-      for (const blocks of [8, 4]) {
+      // 刀前面的人的光与另外两个人的光的面积之比，三个位置一共六个。刀前面的人亮 faced 块，另外两个人亮 others 块
+      const ratiosOf = async (faced, others) => {
+        const ratios = [];
         for (const place of [0, 1, 2]) {
-          await open(nightScreen(threePeople(blocks, ['sealed', 'sealed', 'sealed']), { place }));
+          const people = threePeople(others, ['sealed', 'sealed', 'sealed']).map((person, seat) => (seat === place ? { ...person, blocks: faced } : person));
+          await open(nightScreen(people, { place }));
           const ground = await readGround(page);
           const areas = [0, 1, 2].map((seat) => areaOf(patchOf(ground, seat)));
           for (const seat of [0, 1, 2]) if (seat !== place) ratios.push(areas[place] / areas[seat]);
         }
-      }
-      const lowest = Math.min(...ratios);
-      check('the area of the faced patch against another with the same blocks, the lowest of twelve', lowest >= 1.5, lowest.toFixed(2), '1.5 or more');
+        return ratios;
+      };
+      const same = [...(await ratiosOf(8, 8)), ...(await ratiosOf(4, 4))];
+      check('the area of the faced patch against another with the same blocks, the lowest of twelve', Math.min(...same) > 1, Math.min(...same).toFixed(2), 'above 1');
+      const shorter = { 6: Math.max(...(await ratiosOf(6, 8))), 4: Math.max(...(await ratiosOf(4, 8))) };
+      check('the area of a faced patch with 6 and with 4 blocks against another with 8, the highest of six', Math.max(...Object.values(shorter)) < 1, Object.entries(shorter).map(([blocks, ratio]) => `${ratio.toFixed(2)} with ${blocks}`).join(', '), 'below 1');
 
       // 减少动态效果时，光柱停在刀的位置上，全部的光一起熄灭，再一起回来。
       // sealed 的人的一块光亮 1.7 秒，所以扫过的一秒里亮着的块数不变
@@ -835,11 +842,11 @@ const CHANGES = {
                 return { words: object.text, top: y, bottom: y + height };
               });
           });
-          for (const { words, top, bottom } of texts.filter((text) => text.bottom > 64 && text.top < 224)) {
+          for (const { words, top, bottom } of texts.filter((text) => text.bottom > ROOFS.y && text.top < ROOFS.y + ROOFS.height)) {
             // 外框里有空的行，所以跨过边界的一段文字由它的笔画决定
-            const isAcross = top < 64 || bottom > 224;
+            const isAcross = top < ROOFS.y || bottom > ROOFS.y + ROOFS.height;
             const letters = isAcross ? await page.evaluate((content) => window.readAlone([window.thingsOf().play.children.list.find((object) => object.visible && object.text === content)]), words) : null;
-            if (!isAcross || areaOf(both(shapeOf(letters), maskOfBox(letters, { x: 0, y: 64, width, height: 160 }))) > 0) strays.push(`"${words}" ${lang}`);
+            if (!isAcross || areaOf(both(shapeOf(letters), maskOfBox(letters, ROOFS))) > 0) strays.push(`"${words}" ${lang}`);
           }
           if (texts.some(({ words }) => words === best)) missingBest.push(`the night shows it in ${lang}`);
         }
@@ -849,7 +856,7 @@ const CHANGES = {
       });
     }
     const uniqueStrays = [...new Set(strays)];
-    check('texts that stand still between y 64 and 224', strays.length === 0, uniqueStrays.length === 0 ? 'none' : uniqueStrays.slice(0, 4).join(', '), 'none');
+    check('texts that stand still between the row of counts and the ledge, y 76 to 224', strays.length === 0, uniqueStrays.length === 0 ? 'none' : uniqueStrays.slice(0, 4).join(', '), 'none');
     check('the best week stands on the pause screen alone', missingBest.length === 0, missingBest[0] ?? 'in three languages', 'in three languages');
 
     await usePage({}, async ({ page, open, stepper }) => {

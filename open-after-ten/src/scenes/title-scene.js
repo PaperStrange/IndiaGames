@@ -17,6 +17,9 @@ const NEIGHBOURS = {
   worried: { x: 1080, person: 'reader', part: 'ear', way: 'wild', litCount: 2 },
 };
 const BLINK_MILLISECONDS = 250;
+// 名称在窗户与说明之间，说明在墙的上边缘的上面
+const NAME_Y = 168;
+const TAGLINE_Y = 268;
 
 // 标题画面。一次按下就开始
 export class TitleScene extends Phaser.Scene {
@@ -32,10 +35,10 @@ export class TitleScene extends Phaser.Scene {
     const { calm, worried } = NEIGHBOURS;
     showLights([calm, worried].map(({ x, way, litCount }) => ({ x, way, litShare: litCount / TUNING.light.blocks, isFaced: true })));
     this.addNeighbours();
-    addGameName(this, width / 2, height * 0.26, 104, 'title');
+    addGameName(this, width / 2, NAME_Y, 104, 'title');
     // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么。
     // tagline 说出的每一条规则在一局里再说一次，tests/game.mjs 的 TAGLINE_RULES 写出在哪里
-    if (!__SESSION_BUILD__) addText(this, width / 2, height * 0.41, t('tagline'), 32).setOrigin(0.5);
+    if (!__SESSION_BUILD__) addText(this, width / 2, TAGLINE_Y, t('tagline'), 32).setOrigin(0.5);
     const addSmallText = (x, y, content) => addText(this, x, y, content, SIZES.smallestText, 'quiet').setOrigin(0.5).setAlign('center');
     addSmallText(width - 24, height - 24, `v${__GAME_VERSION__}`).setOrigin(1, 1);
 
