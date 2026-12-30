@@ -1,16 +1,69 @@
 # Waves
 
-Kept by `producer`. The lead writes the "Result" line when a wave ends, the time of the reset and the next item when a night pauses, and the morning record when the usage reading allows no launch. The wave rules, the tiers and the usage budget are in `docs/ggj-2027/SWARM.md`. An unknown field stays visibly unknown.
+Kept by `producer`. The lead writes the "Result" line when a wave ends, the time of the reset and the next item when a night pauses, and the morning record when the usage reading allows no launch. The wave rules, the tiers and the usage budget are in `docs/ggj-2027/SWARM.md`. An unknown field stays visibly unknown. Each run counts its hours from its own start.
 
-- Start of the clock (date and time, UTC; at the jam: the site's first hour, written as "jam"): 2026-12-29 19:34 UTC (a build of one demo, branch `open-after-ten`). Times below are hours of the run.
-- Time budget in hours (48 for a jam): 5, packing from hour 4:30.
+## Second run, 30 December 2026 (version 0.2.0)
+
+- Start of the clock: 2026-12-30 03:08 UTC, branch `open-after-ten`. Every time in this part is an hour of this run.
+- Time budget: end at the latest at hour 3:00, only packing from hour 2:30.
+- Weekly stop value: 85% for both weekly figures.
+- Fields of the usage event: `seven_day` for the lead's model, the other weekly figure under `usageScopes`.
+- Agents together: at most 4. No launch from 75% of the 5-hour figure.
+- Briefs the week holds: 6 from the reading at hour 0:19 (11 points under 85% on the lead's model, at 1.7 points for each brief). The launch of the producer takes 1 and wave 2 takes 2, so 3 stay for repairs. The other weekly figure stands 39 points under 85%.
+
+### Clock and usage
+
+| Hour | Row of the schedule | Exit test of the row met | Gates "not tested" or "open" | 5-hour figure | Weekly figure, lead's model | Other weekly figure |
+|---|---|---|---|---|---|---|
+| 0:00 | Start; the lead builds by hand | no | 1, 2, 4, 5, 6 not tested (3 does not apply) | 2% | 74% | 45% |
+| 0:19 | The lead builds by hand | no | as at 0:00 | 4% | 74% | 46% |
+| 0:25 | The search, the roof box, the meter reader Osric, Wenna's story and four teaching lines are in commit `e7b9960` | in part: the unit, layout, look, browser, week, frames, session and sound suites pass; the full `npm run check` is open | as at 0:00 | reading of 0:19 | reading of 0:19 | reading of 0:19 |
+
+Resets (the hour of each, from the reading or from the owner):
+
+Changes the owner asked for (the hour of the request, the hour the change was checked in a browser):
+
+Work on tools (what, from when to when):
+
+### Wave 2
+
+Goal (what the player can do after this wave and its repairs): a newcomer can find the search, the roof box, the meter and the two gifts of Osric, and play from the title to a restart with no help from outside the screen.
+
+Wave size: 2 rows, side by side (the reading of 4% allows 5, the cap of this run is 4). Clock limit of each row: 30 minutes. At the limit each row reports what it has.
+
+Shared files:
+- Game files stay untouched in both rows, and neither row makes a commit. Each row reports a needed change to the lead.
+- Both rows play the session build of `e7b9960`. Row 1 plays the copy `.scratch/cold-play-2/game.html`, row 2 opens `open-after-ten/dist-session/index.html`. The lead builds nothing in `open-after-ten/` while row 2 runs.
+- Paths under `.scratch/` start at the root of the repository. A row that starts a server gives it a port of its own and stops it by its process id.
+
+| Row | Agent | Writes | Step | Exit test | Tier | Waits for |
+|---|---|---|---|---|---|---|
+| 1 | `playtester` | `.scratch/cold-play-2/`, with the new cold notes in `.scratch/cold-play-2/REPORT.md` | Play the session build of `e7b9960` cold, from the title through the end of a round to a restart, with real key, mouse and touch events. The brief gives no design, and `DESIGN.md`, `WAVES.md`, `CHECKPOINT.md` and `REPORT-COLD-PLAY.md` stay closed until the cold notes are written. | `.scratch/cold-play-2/REPORT.md` holds findings numbered from F-13, each with the second, the screen and how to reproduce it. What kept the agent from the goal, the verb, the end of a round or the restart stands first. Evidence class: automated demo QA. | build | none |
+| 2 | `art-director` | `.scratch/art-view-0.2.0/` | Take and open screenshots of this demo (allowed by the owner's word of 29 December 2026, passed on by the lead) and name what a newcomer cannot tell apart or overlooks in the search, the box, the meter and the two gifts of Osric. | `.scratch/art-view-0.2.0/` holds the screenshots, and the report has at most eight findings, each with the screen, the place in pixels and one proposed change. | judge | none |
+
+After the wave: the lead repairs the findings that would stop a newcomer, by hour 2:15. The full `npm run check` then runs twice on the final commit with no agent running, and packing starts at hour 2:30.
+
+Exit test of the wave: both reports are in, each finding that would stop a newcomer is repaired, and `npm run check` passes twice on the final commit.
+
+Items that wait: findings that would not stop a newcomer, the owner's eye on the look and ear on the sounds, a fluent reader for ja and zh-Hans, and a play by people.
+
+Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner):
+
+### Cut proposals
+
+None at hour 0:25.
+
+## First run, 29 December 2026 (dated history)
+
+- Start of the clock: 2026-12-29 19:34 UTC (a build of one demo, branch `open-after-ten`). Every time in this part is an hour of the first run.
+- Time budget in hours: 5, packing from hour 4:30.
 - Weekly stop value, from the owner, for the weekly figure of the lead's model: 85%, named by the project's lead.
 - Weekly stop value, from the owner, for the weekly figure of all models: 85%, named by the project's lead.
 - Fields of the usage event that hold the weekly figure of the lead's model and the weekly figure of all models, from the owner: `seven_day` for the lead's model, the others under `usageScopes` for all models.
 - Briefs the week holds at the start: 9 from the reading at hour 0:17 (16 points under 85%, at 1.7 points for each brief). Wave 1 takes 4, the cold play 1, and 4 stay for repairs. All models: 41 points under 85%, and the first wave record gives their figure for each brief.
 - Agents together: at most 4. No launch from 75% of the 5-hour figure.
 
-## Clock and usage
+### Clock and usage of the first run
 
 | Time | Hour on the clock | Row of the schedule | Exit test of the row met | Gates "not tested" or "open" | 5-hour figure | Weekly figure, lead's model | Weekly figure, all models |
 |---|---|---|---|---|---|---|---|
@@ -23,7 +76,7 @@ Changes the owner asked for (the time of the request, the time the change was ch
 
 Work on tools (what, from when to when):
 
-## Wave 1
+### Wave 1
 
 Goal (what the player can do after this wave): the player can read every text and figure and play a week in a build on which `npm run check` can pass.
 
@@ -47,9 +100,9 @@ Exit test of the wave: the lead's `npm run check` passes with no agent running. 
 
 Items that wait: repairs from the full check and the cold play, the check of the build with the network off, the file and its SHA-256 on the branch for the table (from hour 4:30 only this).
 
-Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): `npm run check` passed on `e9b454a` at hour 1:11 in 3 minutes 45 seconds. Rows ended after 9 (session), 11 (texts), 26 (browser) and 31 minutes (layout and look). Readings: 5-hour 1% at hour 0:17 and 3% at hour 0:56, week 69% at both, other weekly figure 44% at both. Lost: none to usage, push or the owner; about 5 minutes of the lead to new model figures after the seat repair.
+Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): `npm run check` passed on `e9b454a` at hour 1:11 in 3 minutes 45 seconds. Rows ended after 9 (session), 11 (texts), 26 (browser) and 31 minutes (layout and look). Readings: 5-hour 1% at hour 0:17 and 3% at hour 0:56, week 69% at both, other weekly figure 44% at both. For each of the 4 briefs: 0.5 percentage points of the 5-hour figure, 0 of both weekly figures. Lost: none to usage, push or the owner; about 5 minutes of the lead to new model figures after the seat repair.
 
-## Night list
+### Night list of the first run
 
 Hour of the owner's return (UTC):
 
@@ -59,7 +112,7 @@ Hour of the owner's return (UTC):
 
 Morning record:
 
-## Cut proposals
+### Cut proposals of the first run
 
 The order of cuts from the project's lead, decided at hour 2:30 and only when the week does not run. The week runs since hour 0:33, so no cut is proposed now.
 

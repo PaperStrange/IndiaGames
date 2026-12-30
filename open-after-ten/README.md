@@ -42,7 +42,7 @@ URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable week.
 | File | Holds |
 |---|---|
 | `src/tuning.js` | Every number, and `SECOND_VERSION` |
-| `src/rules.js` | One night: people, light, cuts, shelf, moths. Pure functions that return `{ round, happenings }` |
+| `src/rules.js` | One night: people, light, cuts, shelf, box, meter and search. Pure functions that return `{ round, happenings }` |
 | `src/nights.js` | The seven nights, and the rules of one night from sign, tools and gifts |
 | `src/week.js` | The ledger: rent, tools, the next night, the best week |
 | `src/stories.js` | Two stories with three beats, their calendar and gifts |
@@ -56,6 +56,6 @@ URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable week.
 | `src/locales.js` | All text in English, Japanese and Simplified Chinese |
 | `tests/week-model.mjs` | Bots that play whole weeks for the tests and the tables |
 | `tests/game.mjs`, `tests/play.mjs`, `tests/page.mjs` | What the browser suites know about the game, how they play and how they read a page |
-| `REPORT-COLD-PLAY.md` | The first cold play of an agent |
+| `REPORT-COLD-PLAY.md` | The cold plays of agents, one for each version |
 
 The ledger, the lessons already learned and the best week live in Phaser's `game.registry`, for as long as the page is open.
