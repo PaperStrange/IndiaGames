@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { houseLights } from '../src/looks/house-lights.js';
-import { EDGE_WIDTH, FACE_BLOCK, LIGHTS, PEOPLE, PERSON_INKS, peopleIn, personRects, VIEWS } from '../src/people.js';
+import { bodyRects, EDGE_WIDTH, FACE_BLOCK, FACE_OF_MOOD, handRects, headRects, LIGHTS, PEOPLE, PERSON_INKS, peopleIn, personRects, VIEWS } from '../src/people.js';
 import { contrast, outlineOverlap } from './look-measures.mjs';
 
 // LOOK.md 的 C4 与 C7 里不需要浏览器的检查。坐标的原点是座位的 x 与柜台的上边缘，柜台在 y 476
@@ -41,7 +41,7 @@ const boxOf = (cells) => {
   return { x, y, width: Math.max(...xs) + FACE_BLOCK - x, height: Math.max(...ys) + FACE_BLOCK - y };
 };
 const isOverlapping = (one, other) => one.x < other.x + other.width && other.x < one.x + one.width && one.y < other.y + other.height && other.y < one.y + one.height;
-const isInFace = ({ piece }) => !['edge', 'body', 'head'].includes(piece);
+const isInFace = ({ piece }) => ['face', 'band', 'eyes', 'mark', 'mouth'].includes(piece);
 
 const everyDrawing = Object.entries(VIEWS).flatMap(([view, { moods }]) =>
   peopleIn(view).flatMap((person) => moods.flatMap((mood) => LIGHTS.map((light) => ({ view, person, mood, light, name: `${view} ${person} ${mood} ${light}` })))),
@@ -166,9 +166,13 @@ test('the light side, the middle and the shade of a person have 3 to 1 on the na
 });
 
 // personDeep 与 navy 的描边只差一点，所以它留在图形的里面：不挨着整个人的描边最外面的一圈，也不在下巴的最后一行方块上
-test('the darkest ink stays inside a person, away from the outline and the jaw', () => {
-  const places = everyDrawing.flatMap((drawing) => {
-    const cells = cellsFor(drawing);
+test('the darkest ink stays inside a person and inside a hand, away from the outline and the jaw', () => {
+  const pieces = everyDrawing.flatMap(({ person, mood, light, view, name }) => {
+    const bodyAndHead = [...bodyRects(person, light, view), ...headRects(person, FACE_OF_MOOD[mood], light, view)];
+    return [{ name, rects: bodyAndHead }, { name: `${name} hand`, rects: handRects(person, mood === 'served' ? 'raised' : 'rest', light) }];
+  });
+  const places = pieces.flatMap((drawing) => {
+    const cells = cellsOf(drawing.rects);
     const isBare = ({ x, y }) => y < 0 && !cells.has(`${x},${y}`);
     const isOutline = (cell) => cell?.piece === 'edge' && neighboursOf(cells, cell).some((neighbour, at) => neighbour === undefined && isBare(placesAround(cell)[at]));
     const isJaw = (cell) => isInFace(cell) && cells.get(`${cell.x},${cell.y + FACE_BLOCK}`)?.piece === 'edge';
@@ -178,6 +182,41 @@ test('the darkest ink stays inside a person, away from the outline and the jaw',
       .map(({ x, y, piece }) => `${drawing.name}: ${piece} at ${x}, ${y + COUNTER_Y}`);
   });
   assert.deepEqual(places, []);
+});
+
+// LOOK.md 的 P3：下巴以下的身体，没有头与手。近看的 Wenna 与 Osric 的下巴更低
+test('a garment has its own pattern of 20% to 40%, and 5 to 8 colors cover 90% of a body', (context) => {
+  const chinOf = { far: -96, near: -84 };
+  const patternPlaces = new Map();
+  for (const [view, person, light] of ['far', 'near'].flatMap((view) => peopleIn(view).flatMap((person) => LIGHTS.map((light) => [view, person, light])))) {
+    const cells = cellsOf(bodyRects(person, light, view));
+    const body = [...cells.values()].filter(({ y, piece }) => y >= chinOf[view] && y < 0 && piece !== 'edge');
+    const pattern = body.filter(({ piece }) => piece === 'pattern');
+    const share = pattern.length / body.length;
+    // 折痕与背光的花纹是同一种 ink，它们属于花纹
+    const steps = pattern.flatMap((cell) => neighboursOf(cells, cell).filter(({ piece, ink }) => piece === 'body' && ink !== 'personDeep').map((neighbour) => Math.abs(lightnessOf(cell.ink) - lightnessOf(neighbour.ink))));
+    const difference = Math.min(...steps);
+    const counts = Object.values(Object.groupBy(body, ({ ink }) => ink)).map(({ length }) => length).toSorted((one, other) => other - one);
+    let [covered, colorCount] = [0, 0];
+    while (covered < 0.9 * body.length) covered += counts[colorCount++];
+    if (light !== 'mint') context.diagnostic(`${view} ${person} ${light}: ${(100 * share).toFixed(0)}%, ${difference.toFixed(1)} steps, ${colorCount} colors`);
+    assert.ok(share >= 0.2 && share <= 0.4, `${view} ${person}: the pattern covers ${share}`);
+    if (light === 'none') {
+      if (view === 'far') patternPlaces.set(person, new Set(pattern.map(({ x, y }) => `${x},${y}`)));
+      continue;
+    }
+    assert.ok(difference >= 8, `${view} ${person} ${light}: the pattern differs by ${difference}`);
+    assert.ok(colorCount >= 5 && colorCount <= 8, `${view} ${person} ${light}: ${colorCount} colors`);
+  }
+  const pairs = PEOPLE.flatMap((one, at) =>
+    PEOPLE.slice(at + 1).map((other) => {
+      const [first, second] = [patternPlaces.get(one), patternPlaces.get(other)];
+      return { name: `${one} / ${other}`, value: first.intersection(second).size / first.union(second).size };
+    }),
+  );
+  const closest = worst(pairs, -1);
+  context.diagnostic(`${closest.name}: ${closest.value.toFixed(3)}`);
+  assert.ok(closest.value <= 0.5, `${closest.name}: ${closest.value}`);
 });
 
 test('a face fills 0.55% of the picture and shares no pixel with the knife', () => {
