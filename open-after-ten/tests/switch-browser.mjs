@@ -1,6 +1,6 @@
 // C 键在一夜的途中换 look（先运行 npm run build）。同一个 bot 用真实的按键把 seed 1 的几夜玩两遍：一遍不按 C，一遍在 MOMENTS 的每一刻按下 C。
-// 通过说明：两遍的每一步有相同的状态与相同的账本，所以换 look 不改变一夜与它的随机数；每一次按下之后画面与页面的底色都改变，
-// 画出新的 look 的第一帧不超过 LONGEST_SWITCH_MILLISECONDS；点按写着 look 的文字也换 look，刀留在原处，牌子打开的时候点按不换。
+// 通过说明：两遍的每一步有相同的状态与相同的账本，所以换 look 不改变一夜与它的随机数；每一次按下之后画面与页面的底色都改变；
+// 打印出来的时间在别的检查同时运行的时候变大，它的界限在 frame-time-browser.mjs 里。点按写着 look 的文字也换 look，刀留在原处，牌子打开的时候点按不换。
 // 用法：node tests/switch-browser.mjs
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
@@ -8,9 +8,8 @@ import { LOOKS } from '../src/looks/index.js';
 import { TUNING } from '../src/tuning.js';
 import { createBot, LONGEST_ROUND_SECONDS, readRound } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
-import { assertBuildIsCurrent, builtFileUrl, CHECKED_KEYS, CHECKED_MODE, directionKeys, isSceneActive, startNextRound, startRound } from './play.mjs';
+import { assertBuildIsCurrent, builtFileUrl, CHECKED_KEYS, CHECKED_MODE, directionKeys, isSceneActive, pressLookKey, startNextRound, startRound } from './play.mjs';
 
-const LONGEST_SWITCH_MILLISECONDS = 100;
 const SMALLEST_CHANGED_SHARE = 0.5;
 const MOST_NIGHTS = 4;
 const STEPS_PER_DECISION = 3;
@@ -50,16 +49,6 @@ const drawFrame = (page) =>
     return { milliseconds, sampled, pageGround: getComputedStyle(document.documentElement).getPropertyValue('--ground') };
   });
 
-// 按下 C。Phaser 在 keydown 事件里执行按键的动作，window.keyMilliseconds 是这个事件从第一个 listener 到最后一个 listener 的时间
-async function pressLookKey(page) {
-  await page.evaluate(() => {
-    let startedAt;
-    window.addEventListener('keydown', () => (startedAt = performance.now()), { capture: true, once: true });
-    window.addEventListener('keydown', () => (window.keyMilliseconds = performance.now() - startedAt), { once: true });
-  });
-  await page.keyboard.press('KeyC');
-}
-
 const readTaps = (page) => page.evaluate(() => window.game.scene.getScene('play').lookControl.text.input.enabled);
 
 const changedShare =(before, after) => before.sampled.filter((color, index) => color !== after.sampled[index]).length / before.sampled.length;
@@ -84,9 +73,8 @@ async function playNights(browser, pressesKey) {
       for (const moment of moments.filter((name) => !seen.has(name))) {
         seen.add(moment);
         const before = await drawFrame(page);
-        if (pressesKey) await pressLookKey(page);
+        const keyMilliseconds = pressesKey ? await pressLookKey(page) : 0;
         const after = await drawFrame(page);
-        const keyMilliseconds = pressesKey ? await page.evaluate(() => window.keyMilliseconds) : 0;
         switches.push({ moment, night, takesTaps: await readTaps(page), milliseconds: keyMilliseconds + after.milliseconds, share: changedShare(before, after), grounds: [before.pageGround, after.pageGround] });
       }
       const decision = bot(await readRound(page));
@@ -146,7 +134,6 @@ try {
     assert.equal(takesTaps, moment !== 'question', `${moment}: the words take taps while no answer plate is open`);
     assert.ok(share >= SMALLEST_CHANGED_SHARE, `${moment}: the picture changes, ${(share * 100).toFixed(0)}% of the pixels differ`);
     assert.deepEqual(grounds, [lookGround(index), lookGround(index + 1)], `${moment}: the page around the picture follows the look`);
-    assert.ok(milliseconds <= LONGEST_SWITCH_MILLISECONDS, `${moment}: the first frame of the new look takes ${milliseconds.toFixed(1)} ms, limit ${LONGEST_SWITCH_MILLISECONDS} ms`);
     console.log(`ok   ${moment} of night ${night}: ${(share * 100).toFixed(0)}% of the pixels change, the first frame of ${LOOKS[(index + 1) % LOOKS.length].id} takes ${milliseconds.toFixed(1)} ms`);
   }
   console.log(`ok   ${plain.states.length} states and ${plain.ledgers.length} ledgers of seed 1 are the same with and without the key C`);

@@ -20,7 +20,8 @@ import { assertBuildIsCurrent, CHECKED_KEYS, directionKeys, fillText, isSceneAct
 assertBuildIsCurrent('dist');
 const startedAt = performance.now();
 const root = fileURLToPath(new URL('..', import.meta.url));
-const server = await preview({ root, preview: { host: '127.0.0.1', port: 8201, strictPort: true } });
+// port 为 0：系统给出一个没有人使用的端口，所以几个 checkout 能够同时运行这个检查
+const server = await preview({ root, preview: { host: '127.0.0.1', port: 0 } });
 const gameUrl = (lang) => `${server.resolvedUrls.local[0]}?seed=1&lang=${lang}`;
 const browser = await chromium.launch();
 
@@ -74,7 +75,8 @@ const readScreen = (target, sceneKey) =>
     // 一块牌子的名称是它上面的文字
     const nameOf = (object) => object.text ?? object.list?.find(({ type }) => type === 'Text').text ?? object.texture.key;
     const visit = (object) => {
-      if (!object.visible) return;
+      // Layer 是背景，里面没有文字与控件
+      if (!object.visible || object.type === 'Layer') return;
       const { scaleX, scaleY, tx, ty } = object.getWorldTransformMatrix();
       if (object.type === 'Text' && object.text !== '') {
         const { left, right, top, bottom } = object.getBounds();
