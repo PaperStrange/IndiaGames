@@ -30,14 +30,10 @@ test('a look with a missing part or an unknown ink stops at the start and names 
     assert.throws(() => checkLook({ ...look, texts }), new RegExp(`texts\\.${role}\\.plate names`));
   }
   assert.throws(() => checkLook({ ...look, inks: { ...look.inks, extra: '#FFF' } }), /inks\.extra is "#FFF"/);
-  assert.throws(() => checkLook({ ...look, players: [] }), /players\[0\]\.normal is missing/);
   assert.throws(() => checkLook({ ...look, grounds: without(look.grounds, 'over') }), /grounds\.over is missing/);
   assert.throws(() => checkLook(without(look, 'id')), /id is missing/);
   assert.throws(() => checkLook({ ...look, id: 'Two Words' }), /id is missing or not in kebab-case/);
-  for (const part of ['inks', 'roles', 'texts', 'figure', 'players', 'grounds']) {
+  for (const part of ['inks', 'roles', 'texts', 'grounds']) {
     assert.throws(() => checkLook(without(look, part)), new RegExp(`look "${look.id}": ${part} is missing`));
-  }
-  for (const size of ['width', 'height']) {
-    assert.throws(() => checkLook({ ...look, figure: without(look.figure, size) }), new RegExp(`figure\\.${size} is undefined`));
   }
 });

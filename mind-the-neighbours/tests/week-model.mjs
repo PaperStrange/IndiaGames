@@ -70,12 +70,13 @@ export function bestBlind(dayNumber, count, tuning = TUNING) {
   return BLIND_PLANS.map((plan) => ({ plan, ...averageBlind(dayNumber, plan, count, tuning) })).reduce((best, next) => (next.earned > best.earned ? next : best));
 }
 
-// 一个星期的打算，每一项是 (day) => way
+// 一个星期的打算，每一项是 (day) => way。八块全松有报酬的一天，凿满八块的玩家不提前打
+const fullWayOf = ({ fullPay }) => (fullPay > 0 ? 'stubborn' : 'full');
 export const WEEK_PLANS = {
-  'picks the better way each day': ({ better }) => better ?? 'quick',
-  'always full': () => 'full',
+  'picks the better way each day': (day) => (day.better === 'full' ? fullWayOf(day) : 'quick'),
+  'always full': fullWayOf,
   'always quick': () => 'quick',
-  'the wrong way each day': ({ better }) => (better === 'full' ? 'quick' : 'full'),
+  'the wrong way each day': (day) => (day.better === 'full' ? 'quick' : fullWayOf(day)),
 };
 
 export function playWeek({ plan, hand }, seed, tuning = TUNING) {
