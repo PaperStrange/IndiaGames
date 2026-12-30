@@ -306,7 +306,7 @@ Measured on 0.3.0 in 1.0 second: the title changes 2.9% of its pixels, the count
 | Screen | Areas that move | Share of the pixels |
 |---|---|---|
 | Title | 4 or more | 4% or more |
-| Counter with three people, 7 served | 4 or more, one at each seat | 2.5% or more |
+| Counter with three people, 7 served | 4 or more, one at each seat | target 3.5% or more, floor of the check 2.5% |
 | Counter with nobody, 7 served | 2 or more | 1% or more |
 | Morning | 2 or more | 1% or more |
 | Ledger of the nights 1 to 4 | 2 or more | 1% or more |

@@ -148,6 +148,7 @@ const MEASURED_SECONDS = 6;
 const LARGEST_MOVING_SHARE = 0.25;
 const RESTS = {
   title: { screen: titleScreen, areas: 4, share: 0.04 },
+  // LOOK.md 的目标是 3.5%，量到 2.8% 到 4.2%；这里的 2.5% 只是防止倒退的下限，目标留给下一次修改画面的时候
   'three people': { screen: nightScreen(customers('wild', 'sealed', 'wild')), areas: 4, share: 0.025 },
   nobody: { screen: nightScreen([null, null, null]), areas: 2, share: 0.01 },
   morning: { screen: morningScreen, areas: 2, share: 0.01 },
