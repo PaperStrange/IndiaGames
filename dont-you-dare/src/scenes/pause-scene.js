@@ -4,6 +4,7 @@ import { MODE_LABEL_KEYS, ROLE_GOAL_KEYS, roleOf, shortNameOf } from '../modes.j
 import { addMuteControl, addVolumeKeys, onKeyPress, onTap } from '../controls.js';
 import { t } from '../i18n.js';
 import { TUNING } from '../tuning.js';
+import { listenForLeave } from './tally-line.js';
 
 // 覆盖在 play scene 上方的暂停画面；play scene 在此期间处于 paused 状态
 export class PauseScene extends Phaser.Scene {
@@ -26,6 +27,7 @@ export class PauseScene extends Phaser.Scene {
     addText(this, width / 2, height * 0.61, t('resume'), 30).setOrigin(0.5);
     addText(this, width / 2, height * 0.7, t(MODE_LABEL_KEYS[mode]), SIZES.smallestText, 'quiet').setOrigin(0.5);
     addText(this, width / 2, height * 0.79, t('soundKeys'), SIZES.smallestText, 'quiet').setOrigin(0.5);
+    addText(this, width / 2, height * 0.88, t('leave'), SIZES.smallestText, 'quiet').setOrigin(0.5);
 
     // play scene 在 paused 状态下接收不到输入，暂停画面自己提供静音控件、M 键与音量的按键
     this.muteControl = addMuteControl(this);
@@ -33,6 +35,7 @@ export class PauseScene extends Phaser.Scene {
 
     onKeyPress(this, 'P', () => this.resumeRound());
     onTap(this, () => this.resumeRound());
+    listenForLeave(this, () => mode, () => this.scene.stop('play'));
   }
 
   resumeRound() {

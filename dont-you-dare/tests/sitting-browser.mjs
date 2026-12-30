@@ -158,8 +158,27 @@ async function checkSitting(browser) {
   await page.evaluate(() => window.endRound('allBroken'));
   await stepToResult(stepper);
   assertShows(await shownTexts(page, 'over'), tallyWords('duo', [1, 0]), 'the first round after N');
+
+  // 暂停画面上的 T 离开这一局，这一局不计数。标题画面上写着接下来那一局的件数
+  await stepUntilPrompt(stepper);
+  await startNextRound(page, stepper, 'duo');
+  await page.keyboard.press('KeyP');
+  await waitForScene('pause');
+  await page.keyboard.press('KeyT');
+  await waitForScene('title');
+  assert.ok(!(await isSceneActive(page, 'play')), 'T on the pause screen ends the round');
+  const left = await shownTexts(page, 'title');
+  assertShows(left, tallyWords('duo', [1, 0]), 'the title after T on the pause screen');
+  assertShows(left, goalWords('cat', TUNING.goalBroken), 'the title before the second round');
+  await startRound(page, stepper, 'duo');
+  await page.evaluate(() => window.endRound('timeUp'));
+  await stepToResult(stepper);
+  await stepUntilPrompt(stepper);
+  await page.keyboard.press('KeyT');
+  await waitForScene('title');
+  assertShows(await shownTexts(page, 'title'), goalWords('cat', goalBroken), 'the title before Soft Landing');
   await page.close();
-  console.log('ok   T keeps the count and the order of the rounds, N starts both from the first round');
+  console.log('ok   T keeps the count and the order of the rounds, also from the pause screen, N starts both from the first round, and the title names the goal of the next round');
 }
 
 // 一个人对电脑玩两局：第一局他是猫，第二局他是管家。两组按键都操作他，电脑做自己的角色的事

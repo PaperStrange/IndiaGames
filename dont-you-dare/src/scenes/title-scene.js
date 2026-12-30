@@ -8,6 +8,7 @@ import { DEFAULT_MODE, MODE_CONTROLS_KEYS, MODE_LABEL_KEYS, MODE_PLAYER_COUNTS, 
 import { prefersReducedMotion } from '../motion.js';
 import { nextRoundOf, readTally, roundsOf } from '../tally.js';
 import { TUNING } from '../tuning.js';
+import { tuningOfRound } from './round-tuning.js';
 import { addTally, listenForLeave } from './tally-line.js';
 
 // 按 PLAYER_ROLES 的顺序排列：猫在左边，管家在右边
@@ -37,10 +38,9 @@ export class TitleScene extends Phaser.Scene {
     addGround(this, 'title');
     addGameName(this, width / 2, height * 0.17, 116, 'title');
     // 每个角色与他怎样才算赢，图形站在这一句的外侧。这一句在每一个 build 里都有
-    PLAYER_ROLES.forEach((role, position) => {
+    this.goalTexts = PLAYER_ROLES.map((role, position) => {
       addPortrait(this, PORTRAIT_X[position], height * 0.44, role, PORTRAIT_HEIGHT);
-      const goal = addText(this, GOAL_X[position], height * 0.325, t(ROLE_GOAL_KEYS[role], { count: TUNING.goalBroken }), 34, ROLE_TEXTS[role]);
-      fitWidth(goal.setOrigin(0.5), 34, GOAL_WIDTH);
+      return addText(this, GOAL_X[position], height * 0.325, '', 34, ROLE_TEXTS[role]).setOrigin(0.5);
     });
     // session build 能够保存记录，所以版本的左边写着保存用的键
     const versionWords = __SESSION_BUILD__ ? `${t('saveLog')}   v${__GAME_VERSION__}` : `v${__GAME_VERSION__}`;
@@ -123,6 +123,9 @@ export class TitleScene extends Phaser.Scene {
     }
     this.tallyText?.destroy();
     const tally = readTally(this.registry, this.mode);
+    // 猫要打碎的件数属于接下来的那一局
+    const { goalBroken } = tuningOfRound(nextRoundOf(tally).roundNumber);
+    PLAYER_ROLES.forEach((role, position) => fitWidth(this.goalTexts[position].setText(t(ROLE_GOAL_KEYS[role], { count: goalBroken })), 34, GOAL_WIDTH));
     this.tallyText = roundsOf(tally) > 0 ? addTally(this, width / 2, height * 0.935, this.mode, tally) : null;
   }
 

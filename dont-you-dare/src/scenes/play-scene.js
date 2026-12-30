@@ -34,7 +34,8 @@ import { addLessons } from '../lessons.js';
 import { isComputer, PLAYER_ROLES, ROLE_GOAL_KEYS, ROLE_NAME_KEYS, roleOf, shortNameOf } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import { breakValue, createRoundState, kindOf, roundResult, slotX, step } from '../rules.js';
-import { roundNameOf, ROUNDS, tuneRound, TUNING } from '../tuning.js';
+import { roundNameOf, ROUNDS, TUNING } from '../tuning.js';
+import { tuningOfRound } from './round-tuning.js';
 
 // 画面里的高度（world 像素）。猫站在瓷器的后面，管家站在架子前面的地上。
 // EDGE_Y 在架子的白边之外，所以摇晃的瓷器伸出边缘
@@ -100,13 +101,14 @@ export class PlayScene extends Phaser.Scene {
   create(data) {
     this.round = data;
     this.roundName = roundNameOf(data.roundNumber);
-    // ?change=<名称> 换上 tuning.js 的 SECOND_VERSIONS 里的一项
-    this.tuning = tuneRound(this.roundName, new URLSearchParams(window.location.search).get('change'));
+    this.tuning = tuningOfRound(data.roundNumber);
     // 一局的全部可变状态，形状见 rules.js 的 createRoundState。每一步都换成 step 返回的新的 round
     this.state = createRoundState(this.tuning, Phaser.Math.RND.integer());
     this.roles = [0, 1].map((index) => roleOf(data.catIndex, index));
     // pressed[index] 表示玩家 index 在上一步之后按下了动作键
     this.pressed = [false, false];
+    // 这一局里开始摇晃过几次
+    this.rockCount = 0;
     this.reducedMotion = prefersReducedMotion();
 
     this.updateGround = addGround(this, 'play');
@@ -343,13 +345,12 @@ export class PlayScene extends Phaser.Scene {
     const strength = Math.min(3, 1 + Math.floor((3 * this.state.broken) / this.tuning.goalBroken));
     const ofCat = { role: 'cat', player: cat.index, kind, strength, x, y: EDGE_Y, shelf: this.shelf, sign: this.warnings[slot] };
     const ofButler = { ...ofCat, role: 'butler', player: butler.index, y: TRAY_Y, figure: butler.figure };
-    if (id === 'push') {
-      happen(this, 'push', ofCat);
-      this.learn('cat', 'push');
-    }
+    if (id === 'push') happen(this, 'push', ofCat);
     if (id === 'rock') {
       happen(this, 'rock', ofCat);
-      this.learn('cat', 'rock');
+      // 第一次摇晃表示学会了按住，第二次摇晃之前说明放开之后会怎样
+      this.learn('cat', this.rockCount === 0 ? 'push' : 'rock');
+      this.rockCount += 1;
     }
     if (id === 'fall') happen(this, 'fall', ofCat);
     if (id === 'break') {

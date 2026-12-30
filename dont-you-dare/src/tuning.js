@@ -29,7 +29,8 @@ export const TUNING = {
   cushionSlots: [],
   // tapMilliseconds 与 stickDeadZone 由 session log 使用
   // pressRestSeconds：结算画面上，与前一次按下至少相隔这么久的一次按下才开始下一局
-  input: { tapMilliseconds: 250, stickDeadZone: 0.25, resultHoldSeconds: 2, pressRestSeconds: 0.5 },
+  // promptReadSeconds：提示显示这么久之后，每一次按下都开始下一局
+  input: { tapMilliseconds: 250, stickDeadZone: 0.25, resultHoldSeconds: 2, pressRestSeconds: 0.5, promptReadSeconds: 1.5 },
 };
 
 // 有名字的局。nameKey 与 lineKey 是 locales.js 里的 key，lineKey 说明这一局有什么不同；changes 是它改变的数值，形状与 TUNING 的一部分相同

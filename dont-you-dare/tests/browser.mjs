@@ -251,8 +251,10 @@ function assertRecordedRound(frames, mode, label) {
     }
     for (const { words, isInside } of effects) assert.ok(words === null || isInside, `${at}: "${words}" stays inside the screen`);
 
-    if (round.china.some(({ state }) => state === 'pushed')) done.add('push');
-    if (round.china.some(({ state }) => state === 'rocking')) done.add('rock');
+    // 第一次摇晃教会按住，第二次摇晃教会放开
+    round.china.forEach(({ state }, slot) => {
+      if (state === 'rocking' && before.china[slot].state !== 'rocking') done.add(done.has('push') ? 'rock' : 'push');
+    });
     if (changes.includes(english.caught)) done.add('catch');
     if (changes.includes(english.putBack)) done.add('putBack');
     round.players.forEach(({ role, tag, lesson }, index) => {
@@ -802,6 +804,20 @@ async function checkRestart(browser) {
     assert.deepEqual([round.broken, round.saved, round.secondsLeft], [0, 0, round.tuning.roundSeconds], 'the next round starts with nothing broken or saved and the whole clock');
   }
   passed(`the result holds for ${TUNING.input.resultHoldSeconds} seconds, then ${Object.keys(restarts).join(', ')} each start the next round`);
+
+  // 两只手从结算画面出现的时候开始一直很快地按：提示显示了 promptReadSeconds 之后，这些按下也开始下一局
+  await stepToResult(stepper);
+  const { resultHoldSeconds, promptReadSeconds } = TUNING.input;
+  const pressSteps = 6;
+  let pressedSteps = 0;
+  while (!(await isSceneActive(page, 'play'))) {
+    await page.keyboard.press((pressedSteps / pressSteps) % 2 === 0 ? 'Space' : 'Enter');
+    await step(pressSteps);
+    pressedSteps += pressSteps;
+    assert.ok(pressedSteps / 60 <= resultHoldSeconds + promptReadSeconds + 0.5, 'quick pressing starts the next round');
+  }
+  assert.ok(pressedSteps / 60 >= resultHoldSeconds + promptReadSeconds - 0.2, `quick pressing leaves the prompt time to be read (${pressedSteps} steps)`);
+  passed(`quick pressing starts the next round once the prompt has shown for ${promptReadSeconds} seconds`);
   await page.close();
 }
 

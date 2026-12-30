@@ -12,8 +12,8 @@ import { TUNING } from './tuning.js';
 export const LESSONS = [
   { id: 'push', role: 'cat', control: 'dash', textKey: 'lessonPush' },
   { id: 'rock', role: 'cat', control: 'dash', textKey: 'lessonRock' },
-  { id: 'catch', role: 'butler', control: 'steer', textKey: 'lessonCatch' },
   { id: 'putBack', role: 'butler', control: 'dash', textKey: 'lessonPutBack' },
+  { id: 'catch', role: 'butler', control: 'steer', textKey: 'lessonCatch' },
 ];
 
 const TEXT_SIZE = 32;

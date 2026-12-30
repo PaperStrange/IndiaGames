@@ -6,7 +6,8 @@ import { t } from '../i18n.js';
 import { fullNameOf, isComputer, ROLE_GOAL_KEYS, roleOf } from '../modes.js';
 import { prefersReducedMotion } from '../motion.js';
 import { nextRoundOf, readTally, recordRound, writeTally } from '../tally.js';
-import { roundNameOf, tuneRound, TUNING } from '../tuning.js';
+import { TUNING } from '../tuning.js';
+import { tuningOfRound } from './round-tuning.js';
 import { addTally, listenForLeave } from './tally-line.js';
 
 // 开始下一局的键：Phaser 的 key code 名称，与它在 MODE_KEYS 里的物理位置 code
@@ -33,7 +34,7 @@ export class OverScene extends Phaser.Scene {
     this.tally = recordRound(readTally(this.registry, mode), leader);
     writeTally(this.registry, mode, this.tally);
     const { catIndex: nextCatIndex, roundNumber: nextRoundNumber } = nextRoundOf(this.tally);
-    const { goalBroken: nextGoalBroken } = tuneRound(roundNameOf(nextRoundNumber));
+    const { goalBroken: nextGoalBroken } = tuningOfRound(nextRoundNumber);
 
     addGround(this, 'over');
     const addLine = (heightFraction, content, size, role) =>
@@ -72,18 +73,23 @@ export class OverScene extends Phaser.Scene {
     this.starting = false;
     // 前一次按下任何一个动作键的时刻（毫秒）
     this.lastPressAt = -Infinity;
+    // 提示出现的时刻（毫秒）
+    this.promptAt = Infinity;
     for (const [keyName, code] of Object.entries(ACT_KEYS)) onKeyPress(this, keyName, () => this.pressAct(code));
     // 结算画面停留 resultHoldSeconds 之后，新的一次按下才开始下一局
     this.holdTimer = this.time.delayedCall(TUNING.input.resultHoldSeconds * 1000, () => this.acceptRestart());
   }
 
   // 停留时间里，输的玩家每按一次自己的动作键，他的图形跳一下。提示出现之后，动作键开始下一局。
-  // 一直连续按键的手留在结算画面上：与前一次按下相隔 pressRestSeconds 之后的一次按下才算数
+  // 提示刚刚出现的时候，一直连续按键的手还没有看到它：与前一次按下相隔 pressRestSeconds 的一次按下，
+  // 或者提示显示了 promptReadSeconds 之后的任何一次按下才算数
   pressAct(code) {
-    const hasRested = this.time.now - this.lastPressAt >= TUNING.input.pressRestSeconds * 1000;
-    this.lastPressAt = this.time.now;
+    const { now } = this.time;
+    const { pressRestSeconds, promptReadSeconds } = TUNING.input;
+    const isMeant = now - this.lastPressAt >= pressRestSeconds * 1000 || now - this.promptAt >= promptReadSeconds * 1000;
+    this.lastPressAt = now;
     if (this.againText.visible) {
-      if (hasRested) this.startNextRound();
+      if (isMeant) this.startNextRound();
       return;
     }
     if (this.hopper === null || !MODE_KEYS[this.result.mode][this.hopper].some(({ dash }) => dash === code)) return;
@@ -109,6 +115,7 @@ export class OverScene extends Phaser.Scene {
   // 从这一刻起，新的一次按下开始下一局，提示同时出现。停留时间里已经按住的键与手指不起作用
   acceptRestart() {
     for (const dot of this.waitDots) dot.setVisible(false);
+    this.promptAt = this.time.now;
     this.againText.setVisible(true);
     this.leaveText.setVisible(true);
     // 与标题画面的开始提示相同：玩家要求减少动态效果时，这行文字保持静止

@@ -9,8 +9,8 @@ const nextId = (learned, role) => nextLesson(new Set(learned), role)?.id;
 test('each role has its own lessons, one after the other, until all of them are learned', () => {
   assert.equal(nextId([], 'cat'), 'push');
   assert.equal(nextId(['push'], 'cat'), 'rock');
-  assert.equal(nextId([], 'butler'), 'catch');
-  assert.equal(nextId(['catch'], 'butler'), 'putBack');
+  assert.equal(nextId([], 'butler'), 'putBack');
+  assert.equal(nextId(['putBack'], 'butler'), 'catch');
   const ids = LESSONS.map(({ id }) => id);
   for (const role of PLAYER_ROLES) assert.equal(nextId(ids, role), undefined);
   assert.equal(new Set(ids).size, ids.length, 'every lesson has its own id');
