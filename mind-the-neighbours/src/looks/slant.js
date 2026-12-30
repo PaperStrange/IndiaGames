@@ -8,19 +8,20 @@ function fillShape(graphics, ink, corners) {
   graphics.fillStyle(ink).fillPoints(corners.map(([x, y]) => ({ x, y })), true);
 }
 
+// 背景的每一块都比画面宽 40，所以画面晃动的时候边缘没有缝
 function drawStripes(graphics, inks) {
-  fillShape(graphics, inks.amber, [[0, 256], [1280, 148], [1280, 192], [0, 312]]);
-  fillShape(graphics, inks.amber, [[0, 500], [1280, 318], [1280, 394], [0, 572]]);
+  fillShape(graphics, inks.amber, [[-40, 259], [1320, 145], [1320, 188], [-40, 316]]);
+  fillShape(graphics, inks.amber, [[-40, 506], [1320, 312], [1320, 388], [-40, 578]]);
 }
 
 // 右上角的控件是黑色的，它们身后是一块带黑边的白板
 function drawControlCorner(graphics, inks) {
-  fillShape(graphics, inks.black, [[1076, 0], [1280, 0], [1280, 116], [1092, 104]]);
-  fillShape(graphics, inks.white, [[1084, 0], [1280, 0], [1280, 107], [1098, 96]]);
+  fillShape(graphics, inks.black, [[1070, -40], [1320, -40], [1320, 118], [1092, 104]]);
+  fillShape(graphics, inks.white, [[1078, -40], [1320, -40], [1320, 109], [1098, 96]]);
 }
 
 function drawStreet(graphics, inks) {
-  fillShape(graphics, inks.black, [[0, 590], [1280, 572], [1280, 720], [0, 720]]);
+  fillShape(graphics, inks.black, [[-40, 591], [1320, 571], [1320, 760], [-40, 760]]);
 }
 
 export const slant = {

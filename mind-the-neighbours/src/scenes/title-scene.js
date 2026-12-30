@@ -2,7 +2,7 @@ import * as Phaser from 'phaser';
 import { addGameName, addGround, addText, fitWidth, SIZES } from '../art.js';
 import { addMuteControl, addVolumeKeys, makeTouchTarget, onKeyPress } from '../controls.js';
 import { happen } from '../feel.js';
-import { DRAWN_TILT, drawHouse, drawWall, drawWorker } from '../figures.js';
+import { DRAWN_TILT, drawHouse, drawWall, drawWorker, STILL_SECONDS } from '../figures.js';
 import { currentLocale, switchToNextLocale, t } from '../i18n.js';
 import { createLedger } from '../ledger.js';
 import { LOCALE_NAMES } from '../locales.js';
@@ -33,7 +33,7 @@ export class TitleScene extends Phaser.Scene {
     this.houses = [-1, 1].map(() => this.add.graphics(FOOT));
     this.wall = this.add.graphics(FOOT);
     drawWall(this.wall, { height: 'low', chips: { left: 3, right: 1 }, number: 2, isTobit: false });
-    drawWorker(this.add.graphics({ x: FOOT.x - 126, y: FOOT.y }), { side: -1, lunge: 0.4, swing: null, stride: 0 });
+    this.worker = this.add.graphics({ x: FOOT.x - 126, y: FOOT.y });
     this.drawSway();
 
     addGameName(this, width / 2 - 60, 84, 84, 'title');
@@ -75,7 +75,9 @@ export class TitleScene extends Phaser.Scene {
   drawSway() {
     const lean = this.reducedMotion ? STILL_LEAN : SWAY.degrees * Math.sin((this.elapsedSeconds / SWAY.seconds) * 2 * Math.PI + 0.6);
     this.wall.setAngle(lean * DRAWN_TILT);
-    [-1, 1].forEach((side, index) => drawHouse(this.houses[index], { side, lean, fallLean: TUNING.wall.fallLean, isBroken: false, isDear: false }));
+    const seconds = this.reducedMotion ? STILL_SECONDS : this.elapsedSeconds;
+    drawWorker(this.worker, { side: -1, lunge: 0.4, swing: null, stride: 0, seconds });
+    [-1, 1].forEach((side, index) => drawHouse(this.houses[index], { side, lean, fallLean: TUNING.wall.fallLean, isBroken: false, isDear: false, seconds }));
   }
 
   async changeLanguage() {

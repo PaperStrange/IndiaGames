@@ -17,10 +17,10 @@ export const EVENTS = {
   swing: { sound: 'swing', effects: { pop: { milliseconds: 200 } } },
   // 墙落在自己的脚下；八块都凿松的时候是 fullEight
   down: { sound: 'collapse', effects: { burst: { count: 26 }, words: { role: 'gain', size: 64 }, shake: { milliseconds: 180, strength: 0.006 } } },
-  fullEight: { sound: 'fullEight', effects: { burst: { count: 60 }, words: { role: 'gain', size: 84 }, shake: { milliseconds: 260, strength: 0.01 } } },
+  fullEight: { sound: 'fullEight', effects: { burst: { count: 60 }, words: { role: 'gain', size: 64 }, shake: { milliseconds: 260, strength: 0.01 } } },
   // 墙倒向屋顶，然后砸坏它
   tip: { sound: 'tip', effects: { notice: { milliseconds: 1400 } } },
-  roof: { sound: 'roof', effects: { flash: { milliseconds: 320 }, burst: { count: 40 }, words: { role: 'loss', size: 72 }, shake: { milliseconds: 420, strength: 0.018 } } },
+  roof: { sound: 'roof', effects: { flash: { milliseconds: 320 }, burst: { count: 40 }, words: { role: 'loss', size: 52 }, shake: { milliseconds: 420, strength: 0.018 } } },
   // 第八块砖后面的纪念物
   keepsake: { sound: 'keepsake', effects: { notice: { milliseconds: 2600 } } },
   // 走到下一面墙；第七天的最后一面是 Tobit 自己的房子

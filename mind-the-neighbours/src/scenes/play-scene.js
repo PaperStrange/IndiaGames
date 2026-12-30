@@ -18,6 +18,7 @@ import {
   drawArrow,
   drawHammer,
   drawHouse,
+  drawKeepsake,
   drawLamp,
   drawLimits,
   drawRubble,
@@ -26,6 +27,7 @@ import {
   drawWind,
   drawWorker,
   HOUSE,
+  STILL_SECONDS,
   WALL,
 } from '../figures.js';
 import { t } from '../i18n.js';
@@ -41,15 +43,20 @@ const FIGURE_DEPTH = 4;
 // 墙的脚的中央
 const FOOT = { x: TUNING.view.width / 2, y: 580 };
 const WORKER_X = 122;
-const ARROW = { x: 170, y: 44 };
-const HAMMER = { x: 1142, y: 350, slotsY: 518, signY: 474, keyY: 612 };
+const ARROW = { x: 170, y: 33 };
+const HAMMER = { x: 1142, y: 325, slotsY: 502, signY: 470, keyY: 612 };
+// 能够打的时候锤子斜着举起来，它的控件名称也变大
+const COCKED = { hammerDegrees: 10, numberDegrees: 6, keyScale: 1.25 };
+const RESTING = { hammerDegrees: 0, numberDegrees: -4, keyScale: 1 };
+// 第一下应该凿的那块砖每隔这么久亮起或者变暗
+const LIT_SECONDS = 0.35;
 // 一秒钟走过的 world 像素
 const WALK_SPEED = 900;
-const LAMP_DISTANCE = 620;
-const LAMP_COUNT = 3;
+// 路灯离第一面墙的距离。第一盏从早晨就站在画面里，第一次走路的时候它离开
+const LAMP_PLACES = [-580, 780, 1400, 2020];
 const NEWS_WIDTH = 360;
 const NEWS_X = 24;
-const WORDS_Y = 400;
+const WORDS_Y = 372;
 const TOBIT_WORDS_Y = 676;
 // 凿子伸出去之后这么久收回来
 const LUNGE_SECONDS = 0.16;
@@ -76,19 +83,23 @@ export class PlayScene extends Phaser.Scene {
     // 工人站的一侧，-1 是左边。他先站在墙倾斜的反面，也就是第一下应该凿的那一侧
     this.workerSide = -Math.sign(this.state.wall.lean);
     this.blinkSecondsLeft = 0;
+    // 画面的时钟：呼吸、眨眼与飘带跟着它，规则不使用它
+    this.sceneSeconds = 0;
 
     addGround(this, 'play');
     // 屋顶被砸坏的那一刻，天空变成 flash 的颜色
-    this.sky = this.add.rectangle(width / 2, 290, width, 580, PALETTE.flash).setAlpha(0);
+    this.sky = this.add.rectangle(width / 2, 270, width + 80, 620, PALETTE.flash).setAlpha(0);
     addVolumeKeys(this);
     this.goalText = addText(this, width / 2, 69, t(MODE_GOAL_KEYS[data.mode]), SIZES.smallestText).setOrigin(0.5, 0);
 
     this.wind = this.add.graphics();
-    this.lamps = Array.from({ length: LAMP_COUNT }, () => this.add.graphics({ y: FOOT.y }));
+    this.lamps = LAMP_PLACES.map(() => this.add.graphics({ y: FOOT.y }));
     for (const lamp of this.lamps) drawLamp(lamp);
     // 两块地：一块是现在的墙，另一块是刚刚离开的墙。走路的时候两块都看得见
     this.plots = [this.createPlot(), this.createPlot()];
     this.worker = this.add.graphics({ y: FOOT.y }).setDepth(FIGURE_DEPTH);
+    // 刚刚找到的纪念物，站在倒下的墙上
+    this.find = this.add.graphics({ x: FOOT.x, y: 492 }).setDepth(FIGURE_DEPTH + 1);
     this.arrows = [-1, 1].map((side) => this.add.graphics({ x: FOOT.x + side * ARROW.x, y: FOOT.y + ARROW.y }).setDepth(FIGURE_DEPTH));
     this.sparks = addSparks(this).setDepth(FIGURE_DEPTH);
 
@@ -182,7 +193,7 @@ export class PlayScene extends Phaser.Scene {
 
   show(happening) {
     const { id, side, gained } = happening;
-    const above = { x: FOOT.x, y: FOOT.y - 40, wordsX: FOOT.x, wordsY: 300 };
+    const above = { x: FOOT.x, y: FOOT.y - 40, wordsX: FOOT.x, wordsY: 280 };
     if (id === 'chip') {
       happen(this, 'chip', { x: FOOT.x + side * WALL.halfWidth, y: FOOT.y - 30, target: this.hammerText, loose: happening.loose });
       if (happening.isAgainstLean) this.lessons.learn('chip');
@@ -206,7 +217,7 @@ export class PlayScene extends Phaser.Scene {
     } else if (id === 'roof') {
       const x = FOOT.x + side * (HOUSE.nearX + HOUSE.width / 2);
       this.sayText.setVisible(false);
-      happen(this, 'roof', { x, y: FOOT.y - 120, wordsX: x, wordsY: 370, words: t('roofBroken', { bricks: happening.cost }) });
+      happen(this, 'roof', { x, y: FOOT.y - 120, wordsX: FOOT.x, wordsY: 330, words: t('roofBroken', { bricks: happening.cost }) });
     } else if (id === 'arrive') {
       happen(this, 'arrive', { target: this.hammerText });
     } else if (id === 'tobitWall') {
@@ -223,6 +234,7 @@ export class PlayScene extends Phaser.Scene {
   update(time, delta) {
     if (this.state.finished) return;
     this.followPads();
+    this.sceneSeconds += delta / 1000;
     this.blinkSecondsLeft = Math.max(0, this.blinkSecondsLeft - delta / 1000);
     const wallNumber = this.state.wall.number;
     this.apply(advanceRound(this.state, delta / 1000, TUNING, nextRandom));
@@ -247,13 +259,37 @@ export class PlayScene extends Phaser.Scene {
     if (isWalking) this.drawFallen(other, round, 1);
 
     this.lamps.forEach((lamp, index) => {
-      const x = FOOT.x + (index + 1) * LAMP_DISTANCE + 160 - walked * distance;
-      lamp.setX(x).setVisible(isWalking && round.day.id === 'long' && x > -40 && x < TUNING.view.width + 40);
+      const x = FOOT.x + LAMP_PLACES[index] - (isWalking ? walked * distance : 0);
+      const isInStreet = index === 0 ? round.wall.number === 1 || (isWalking && round.wall.number === 2) : isWalking;
+      lamp.setX(x).setVisible(isInStreet && round.day.id === 'long' && x > -40 && x < TUNING.view.width + 40);
     });
+    this.drawFind(round);
     drawWind(this.wind, { push: round.day.gustPush === 0 ? 0 : round.gust / round.day.gustPush, seconds: round.elapsedSeconds, isStill: this.reducedMotion });
     this.drawPlayer(round, isWalking);
     this.drawPanel(round);
     this.refreshHud(round);
+  }
+
+  // 减少动态效果时，画面的时钟停在 STILL_SECONDS
+  get drawnSeconds() {
+    return this.reducedMotion ? STILL_SECONDS : this.sceneSeconds;
+  }
+
+  // 第一面墙第一下应该凿的一侧，玩家凿过之后是 0
+  askedSide({ wall }) {
+    return looseCount(wall) === 0 && wall.number === 1 ? -Math.sign(wall.lean) : 0;
+  }
+
+  drawFind({ phase, outcome, day }) {
+    this.find.clear();
+    if (phase === 'dust' && outcome.findsKeepsake) drawKeepsake(this.find, { id: day.keepsake, x: 0, y: 0, scale: 2.4, isFound: true });
+  }
+
+  // 飘带的风，从 -1 到 1；没有风的日子是 null。一天开始之前它左右摇摆，还不指出方向
+  streamerPush({ day, gust, isStarted }) {
+    if (day.gustPush === 0) return null;
+    if (isStarted) return gust / day.gustPush;
+    return this.reducedMotion ? 0 : 0.5 * Math.sin(this.sceneSeconds * 2);
   }
 
   // 减少动态效果时街道不滚动：走到一半，换成新的墙
@@ -272,7 +308,8 @@ export class PlayScene extends Phaser.Scene {
     plot.container.setVisible(true);
     plot.rubble.clear();
     plot.wall.setVisible(true);
-    drawWall(plot.figure, wall);
+    const isLit = Math.floor(this.drawnSeconds / LIT_SECONDS) % 2 === 0;
+    drawWall(plot.figure, wall, isLit ? this.askedSide(round) : 0);
     const fallProgress = phase === 'fall' ? (1 - phaseSecondsLeft / TUNING.fallSeconds) ** 2 : 0;
     const drawnLean = wall.lean * DRAWN_TILT;
     const degrees = phase === 'fall' ? drawnLean + (outcome.side * LYING_DEGREES - drawnLean) * fallProgress : drawnLean;
@@ -283,18 +320,20 @@ export class PlayScene extends Phaser.Scene {
   }
 
   // 墙已经倒下的一块地：六大块，以及砸坏的屋顶
-  drawFallen(plot, { outcome, day }, progress) {
+  drawFallen(plot, round, progress) {
+    const { outcome, day } = round;
     plot.container.setVisible(true);
     plot.wall.setVisible(false);
     plot.limits.clear();
     drawRubble(plot.rubble, { height: day.wallHeight, side: outcome.side, progress });
-    this.drawHouses(plot, { day }, 0, outcome.side);
+    this.drawHouses(plot, round, 0, outcome.side);
   }
 
-  drawHouses(plot, { day }, lean, brokenSide) {
+  drawHouses(plot, round, lean, brokenSide) {
+    const push = this.streamerPush(round);
     [-1, 1].forEach((side, index) => {
       const isBroken = brokenSide === side;
-      drawHouse(plot.houses[index], { side, lean, fallLean: TUNING.wall.fallLean, isBroken, isDear: day.id === 'roofs' });
+      drawHouse(plot.houses[index], { side, lean, fallLean: TUNING.wall.fallLean, isBroken, isDear: round.day.id === 'roofs', push, seconds: this.drawnSeconds });
       plot.prices[index].setVisible(!isBroken);
     });
   }
@@ -309,11 +348,11 @@ export class PlayScene extends Phaser.Scene {
       lunge: isLunging ? 1 - sinceChip / LUNGE_SECONDS : 0,
       swing: phase === 'swing' ? 1 - phaseSecondsLeft / TUNING.hammer.swingSeconds : null,
       stride: isWalking && !this.reducedMotion ? Math.sin(elapsedSeconds * 16) : 0,
+      seconds: this.drawnSeconds,
     });
     const isActive = chipAnswer(round, TUNING) === 'ok';
-    // 第一面墙：应该凿的那一侧的箭头更大，直到玩家凿过它
-    const askedSide = looseCount(round.wall) === 0 && round.wall.number === 1 ? -Math.sign(round.wall.lean) : 0;
-    [-1, 1].forEach((side, index) => drawArrow(this.arrows[index], { side, isAsked: side === askedSide, isActive }));
+    const askedSide = this.askedSide(round);
+    [-1, 1].forEach((side, index) => drawArrow(this.arrows[index], { side, askedSide, isActive }));
   }
 
   drawPanel(round) {
@@ -323,7 +362,10 @@ export class PlayScene extends Phaser.Scene {
     const gained = String(bricksOfWall(round, TUNING));
     if (this.hammerText.text !== gained) this.hammerText.setText(gained);
     if (this.hammerText.getData('isReady') !== isReady) {
-      setTextRole(this.hammerText, isReady ? 'main' : 'gain').setData('isReady', isReady);
+      const pose = isReady ? COCKED : RESTING;
+      this.hammer.setAngle(pose.hammerDegrees);
+      setTextRole(this.hammerText, isReady ? 'main' : 'gain').setAngle(pose.numberDegrees).setData('isReady', isReady);
+      setTextRole(this.keyText, isReady ? 'gain' : 'quiet').setScale(pose.keyScale);
     }
     const isHidden = hasKeepsake || foundKeepsake;
     drawSlots(this.slots, {

@@ -19,7 +19,7 @@ const FIRST_LINE_Y = 200;
 const LINE_HEIGHT = 60;
 const WIDEST_DAY = 350;
 const FUTURE_ALPHA = 0.5;
-const HOUSE = { x: 1040, y: 560, width: 230, height: 300 };
+const HOUSE = { x: 1040, y: 560, width: 230, height: 262 };
 // 房子画满的时候至少是这么多砖，所以一个星期里它一层一层长高
 const LEAST_FULL_HOUSE = 240;
 
