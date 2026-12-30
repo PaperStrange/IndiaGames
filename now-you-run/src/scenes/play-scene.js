@@ -26,8 +26,9 @@ import { roundNameOf, ROUNDS, tuneRound, TUNING } from '../tuning.js';
 const COMPUTER_PLAN = 'turnAndHunt';
 
 const HUD_DEPTH = 10;
-// 场地上的图形从后到前的次序。没有星形的 pad 的深度是 plainPad，所以它们不遮住追的玩家的星形
-const FIELD_DEPTHS = { plainPad: 0, hunterStar: 1, litPad: 2, cheese: 3, players: 4, runnerDrops: 5, refusals: 6 };
+// 场地上的图形从后到前的次序。没有星形的 pad 的深度是 plainPad，所以它们不遮住追的玩家的星形。
+// pad 的深度在一局里会改变，深度相同的对象的次序因此不可靠：亮着的 pad 的星形、圆与动物各有自己的深度
+const FIELD_DEPTHS = { plainPad: 0, hunterStar: 1, litStar: 2, litPad: 3, litFigure: 4, cheese: 5, players: 6, runnerDrops: 7, refusals: 7 };
 // 动物上面的字画在动物与 pad 的上面，得分的下面
 const SIGN_DEPTH = 8;
 // 每个玩家那一组 HUD 的左边缘（world 像素）。玩家 2 的一组结束在静音控件的左边
@@ -115,9 +116,9 @@ export class PlayScene extends Phaser.Scene {
     // star 在能让追赶反过来的 pad 的后面。有人在追的时候 image 是没有动物的圆，它上面的 figure 是被追的玩家踩上去之后的样子
     this.pads = this.tuning.pads.map((pad) => ({
       animal: pad.animal,
-      star: this.add.image(pad.x, pad.y, 'star-pad').setDepth(FIELD_DEPTHS.litPad),
+      star: this.add.image(pad.x, pad.y, 'star-pad').setDepth(FIELD_DEPTHS.litStar),
       image: this.add.image(pad.x, pad.y, PAD_TEXTURES[pad.animal]),
-      figure: this.add.image(pad.x, pad.y, PLAYER_LOOKS[0][pad.animal].normal).setScale(PAD_FIGURE_SCALE).setDepth(FIELD_DEPTHS.litPad),
+      figure: this.add.image(pad.x, pad.y, PLAYER_LOOKS[0][pad.animal].normal).setScale(PAD_FIGURE_SCALE).setDepth(FIELD_DEPTHS.litFigure),
     }));
     // 星形慢慢地变大再变小；玩家要求减少动态效果时，它保持静止
     if (!this.reducedMotion) {

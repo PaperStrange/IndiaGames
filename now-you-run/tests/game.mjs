@@ -113,7 +113,11 @@ function describeRound() {
       plain: play.pads.filter(({ star, image, figure }) => !star.visible && image.visible && !figure.visible).map(({ animal }) => animal),
       cheese: [...new Set(play.cheeseImages.filter(({ visible }) => visible).map(({ texture }) => texture.key))],
       crownX: play.leadCrown.visible ? play.leadCrown.x : null,
-      isStarHidden: play.pads.some(({ star, image }) => !star.visible && image.depth >= play.hunterStar.depth),
+      // 从后到前画出的次序：没有星形的 pad 在追的玩家的星形后面，亮着的 pad 是星形、圆、动物。
+      // 深度相同的对象的次序会在一局里改变，所以每两个的深度都要不同
+      isDrawnInOrder: play.pads.every(({ star, image, figure }) =>
+        star.visible ? play.hunterStar.depth < star.depth && star.depth < image.depth && image.depth < figure.depth : image.depth < play.hunterStar.depth,
+      ),
     },
     players: round.players.map((player, index) => {
       const sprite = play.playerSprites[index];

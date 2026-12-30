@@ -141,7 +141,7 @@ function assertHuntShown({ hunt, players, ...round }, label) {
   assert.deepEqual(hunt.plain, animals.filter((animal) => animal !== turning), `${label}: every other picture is plain`);
   const litTextures = hunter === null ? [`pad-${turning}`] : ['pad-empty', PLAYER_TEXTURES[1 - hunter][turning].usual];
   const lit = animals.filter((animal) => animal === turning).map((animal) => ({ animal, texture: litTextures }));
-  assert.equal(hunt.isStarHidden, false, `${label}: no plain picture lies over the star of the hunter`);
+  assert.equal(hunt.isDrawnInOrder, true, `${label}: the plain pictures, the star of the hunter, and on a lit picture the star, the disc and the animal are drawn in this order`);
   const lead = players[0].score - players[1].score;
   const crownSide = hunt.crownX === null ? 0 : Math.sign(TUNING.view.width / 2 - hunt.crownX);
   assert.equal(crownSide, Math.sign(lead), `${label}: the crown stands at the score of the player who is ahead`);
