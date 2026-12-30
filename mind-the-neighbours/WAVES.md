@@ -45,6 +45,8 @@ Start: about hour 0:40, once the first whole `npm run check` has ended, because 
 
 Size: 2 rows. The reading of hour 0:32 allows 3: the week has room for 3 briefs, and 3 is the limit for agents at the same time.
 
+Effort level: rows A and B run at the level that the session gives them, because they started at hour 0:35, before the lead read the message on effort. Every agent launched after hour 0:36 that designs, builds, draws or reviews runs at the level high.
+
 Both rows read the same build of commit `924f058`, or of the lead's later commit when that check asks for a repair. No row writes a source file, a test or the build folders, and no row runs `npm run build`, `npm run check` or `npm run check:quick`, because these write `dist/` while the other row reads it. The lead changes no source file and makes no build until both reports are there.
 
 | Row | Agent | Writes | Step | Exit test | Tier | Waits for |
