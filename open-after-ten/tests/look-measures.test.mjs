@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { contrast, measureFigure, measureMark, measureText, outlineOverlap, overlapDepth } from './look-measures.mjs';
+import { contrast, FLOORS, measureFigure, measureMark, measureText, outlineOverlap, overlapDepth } from './look-measures.mjs';
 
 const BLACK = [0, 0, 0];
 const WHITE = [255, 255, 255];
@@ -54,10 +54,10 @@ test('a figure is measured by its clearest part against the ring around it', () 
   };
   const figure = (ink, inner) => paint(60, 40, (x, y) => (isInRing(x, y, inner) ? ink : BLACK));
   const box = { x: 20, y: 10, width: 20, height: 20 };
-  near(measureFigure(figure(WHITE, 0), ground, box), 21);
-  near(measureFigure(figure(WHITE, 8), ground, box), 21);
-  near(measureFigure(figure(GREY, 0), ground, box), 4.69);
-  assert.equal(measureFigure(ground, ground, box), 1);
+  near(measureFigure(figure(WHITE, 0), ground, box).contrast, 21);
+  near(measureFigure(figure(WHITE, 8), ground, box).contrast, 21);
+  near(measureFigure(figure(GREY, 0), ground, box).contrast, 4.69);
+  assert.deepEqual(measureFigure(ground, ground, box), { contrast: 1, againstGround: 1, againstEdge: null });
 });
 
 test('a figure whose ground lies between its colour and its edge is measured against its edge', () => {
@@ -70,8 +70,54 @@ test('a figure whose ground lies between its colour and its edge is measured aga
       return distance > 10 ? edge : light;
     });
   const box = { x: 16, y: 6, width: 28, height: 28 };
-  near(measureFigure(figure(dark), ground, box), 6.6);
-  near(measureFigure(figure(light), ground, box), 2.68);
+  near(measureFigure(figure(dark), ground, box).contrast, 6.6);
+  near(measureFigure(figure(light), ground, box).contrast, 2.68);
+});
+
+test('an edge counts only when it goes all around the figure', () => {
+  const [coral, navy, coralWall, nearlyCoral] = [[255, 122, 89], [16, 26, 58], [137, 79, 81], [245, 118, 86]];
+  const measure = (groundColor, isEdgeAt) => {
+    const ground = paint(120, 80, () => groundColor);
+    const shown = paint(120, 80, (x, y) => {
+      if (x < 30 || x >= 90 || y < 20 || y >= 60) return groundColor;
+      const isInBand = x < 32 || x >= 88 || y < 22 || y >= 58;
+      return isInBand && isEdgeAt(x) ? navy : coral;
+    });
+    return measureFigure(shown, ground, { x: 30, y: 20, width: 60, height: 40 });
+  };
+  const whole = measure(coralWall, () => true);
+  near(whole.againstGround, 2.68);
+  near(whole.againstEdge, 6.65);
+  near(whole.contrast, 6.65);
+  // 描边只在左边的 60%
+  for (const ground of [coralWall, nearlyCoral]) {
+    const partial = measure(ground, (x) => x < 66);
+    assert.equal(partial.againstEdge, null);
+    assert.ok(partial.contrast < FLOORS.figureContrast, `${partial.contrast} is below the floor`);
+  }
+});
+
+test('an edge with rounded corners is whole, and a surface closes the foot of a figure that stands on it', () => {
+  const [coral, navy, coralWall] = [[255, 122, 89], [16, 26, 58], [137, 79, 81]];
+  const ground = paint(120, 80, () => coralWall);
+  // 半径 24 的圆，描边宽 4，最外面的一个像素按覆盖的比例混合
+  const round = paint(120, 80, (x, y) => {
+    const distance = Math.hypot(x - 60, y - 40);
+    if (distance < 20) return coral;
+    const share = Math.min(1, Math.max(0, 24.5 - distance));
+    return coralWall.map((value, channel) => Math.round(value + (navy[channel] - value) * share));
+  });
+  near(measureFigure(round, ground, { x: 35, y: 15, width: 50, height: 50 }).againstEdge, 6.65);
+
+  // 描边在左边、上边与右边，图形的最后一行是 59
+  const standing = paint(120, 80, (x, y) => {
+    if (x < 30 || x >= 90 || y < 20 || y >= 60) return coralWall;
+    return x < 34 || x >= 86 || y < 24 ? navy : coral;
+  });
+  const box = { x: 30, y: 20, width: 60, height: 40 };
+  near(measureFigure(standing, ground, box, 60).againstEdge, 6.65);
+  assert.equal(measureFigure(standing, ground, box).againstEdge, null);
+  assert.equal(measureFigure(standing, ground, box, 62).againstEdge, null);
 });
 
 test('a mark on a figure is measured against what it covers', () => {

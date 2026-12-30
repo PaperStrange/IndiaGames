@@ -62,7 +62,8 @@ const WAY_FIGURES = ['want', 'fruit'];
 //                        读一个对象之前执行 change(index)，之后执行 restore(index)。area 互相分开的对象在同一次画出的画面里读
 //   readEach(entries, others)      读 entries 里的每一个图形，每一项是 { object, under }。读一个图形的那一刻，它的四周没有 entries 与 others 里
 //                        其余的对象，under 里的除外：它们在这个图形的下面，两个画面里都有。
-//                        返回的每一项是 { texture, box, shown, ground }：shown 是有这个图形的画面，ground 是没有它的画面
+//                        返回的每一项是 { texture, box, top, shown, ground }：shown 是有这个图形的画面，ground 是没有它的画面，
+//                        top 是这两个画面的第一行在 canvas 里的 y
 //   listPassingTexts()   一局进行的时候从图形上面经过的文字，例如得分，每一项是 { text, under }：under 是此刻在它下面的图形，
 //                        每一项是 { texture, isUnderLetters }，isUnderLetters 表示图形的中心在笔画的下面。正在从 HUD 下面经过的文字不在里面
 const installPixelReader = (page) =>
@@ -136,6 +137,7 @@ const installPixelReader = (page) =>
       return entries.map(({ object }, index) => ({
         texture: object.texture?.key ?? 'a plate',
         box: footprints[index][0].box,
+        top: footprints[index][0].top,
         shown: shown.get(index),
         ground: grounds.get(index),
       }));
@@ -202,6 +204,9 @@ const readTexts = (page, sceneKey, onlyPassing) =>
     },
     [sceneKey, SMALLEST_ALPHA, onlyPassing],
   );
+
+// 邻居与他们的手臂站在柜台上，这是柜台的上边缘，与 play-scene.js 的 COUNTER_TOP 相同
+const COUNTER_TOP = 476;
 
 // play scene 上停着的与飞着的每一个图形，返回 { figures, marks }，每一项的形状见 readEach。
 // figures 对着 look 画出的背景量；牌子与上面的图标分开量，牌子对着背景，图标对着牌子。
@@ -329,7 +334,10 @@ async function measureLook(browser, look) {
   const questions = [];
   const [sheet, figures, marks, signs] = [new Map(), new Map(), new Map(), new Map()];
   const overlaps = [];
-  const keepLowest = (contrasts, texture, contrast) => contrasts.set(texture, Math.min(contrasts.get(texture) ?? Infinity, contrast));
+  // 每种 texture 对比度最低的一次读数，{ contrast, againstGround, againstEdge }；标记的读数只有 contrast
+  const keepLowest = (readings, texture, reading) => {
+    if (reading.contrast < (readings.get(texture)?.contrast ?? Infinity)) readings.set(texture, reading);
+  };
 
   const measureTexts = async (page, sceneKey, place, { onlyPassing = false } = {}) => {
     const found = await readTexts(page, sceneKey, onlyPassing);
@@ -341,8 +349,8 @@ async function measureLook(browser, look) {
 
   const measureFigures = async (page) => {
     const found = await readFigures(page);
-    for (const { texture, box, shown, ground } of found.figures) keepLowest(figures, texture, measureFigure(shown, ground, box));
-    for (const { texture, box, shown, ground } of found.marks) keepLowest(marks, texture, measureMark(shown, ground, box));
+    for (const { texture, box, top, shown, ground } of found.figures) keepLowest(figures, texture, measureFigure(shown, ground, box, COUNTER_TOP - top));
+    for (const { texture, box, shown, ground } of found.marks) keepLowest(marks, texture, { contrast: measureMark(shown, ground, box) });
   };
 
   const measureSigns = async (page, sceneKey) => {
@@ -444,9 +452,14 @@ function report(look, { texts, sheet, figures, marks, signs, overlaps }) {
     print(true, `look ${look}: ${read.length} texts read, the lowest contrast is ${contrast.toFixed(2)} to 1 ("${words}", ${place})`);
   }
 
-  const printFigures = (name, contrasts, place) => {
-    const values = [...contrasts].map(([texture, contrast]) => `${texture} ${contrast.toFixed(2)}`).join(', ');
-    const lowest = Math.min(...contrasts.values());
+  // 图形的两个读数都写出来：对底色的，与对它自己的描边的；描边不完整时写 "no whole edge"
+  const describe = ({ contrast, againstGround, againstEdge }) => {
+    if (againstGround === undefined) return contrast.toFixed(2);
+    return `${contrast.toFixed(2)} (ground ${againstGround.toFixed(2)}, ${againstEdge === null ? 'no whole edge' : `edge ${againstEdge.toFixed(2)}`})`;
+  };
+  const printFigures = (name, readings, place) => {
+    const values = [...readings].map(([texture, reading]) => `${texture} ${describe(reading)}`).join(', ');
+    const lowest = Math.min(...[...readings.values()].map(({ contrast }) => contrast));
     print(lowest >= FLOORS.figureContrast, `look ${look}: ${name}, lowest contrast to 1 ${place}: ${values} (floor ${FLOORS.figureContrast})`);
   };
   assert.deepEqual([...sheet.keys()].sort(), sheetTextures.toSorted(), `look ${look}: every texture is measured`);

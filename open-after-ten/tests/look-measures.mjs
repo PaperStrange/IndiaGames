@@ -27,8 +27,9 @@ const STROKE_COVERAGE = 0.9;
 const IGNORED_GROUND_SHARE = 0.05;
 // 图形四周的底色取轮廓外面的一圈，从 near 到 far 个像素
 const FIGURE_GROUND_RING = { near: 3, far: 10 };
-// 图形自己的描边取轮廓里面这么多像素
+// 图形自己的描边取轮廓里面这么多像素，其中至少这个比例是同一种颜色
 const FIGURE_EDGE_WIDTH = 2;
+const EDGE_COLOR_SHARE = 0.99;
 // 图形最清楚的这一部分决定它能不能从底色里分出来
 const CLEAREST_SHARE = 0.15;
 // 一次测量最多用到对象的外框四周这么多像素
@@ -137,33 +138,56 @@ export function outlineOf(mask, { width, height }) {
   return outside.map((isOutside) => 1 - isOutside);
 }
 
+const channelsAt = ({ data }, pixel) => [0, 1, 2].map((channel) => data[pixel * 4 + channel]);
+
+// pixels 里颜色出现得最多的一个像素
+function mostFrequent(picture, pixels) {
+  const groups = Object.values(Object.groupBy(pixels, (pixel) => channelsAt(picture, pixel).join(' ')));
+  return groups.reduce((largest, group) => (group.length > largest.length ? group : largest))[0];
+}
+
+// color 是不是 from 与 to 之间的一种混合，每个通道的误差小于 SMALLEST_CHANGE。三种颜色都是 [r, g, b]
+function isMixture(color, from, to) {
+  const step = to.map((value, channel) => value - from[channel]);
+  const length = step.reduce((sum, value) => sum + value ** 2, 0);
+  const along = step.reduce((sum, value, channel) => sum + value * (color[channel] - from[channel]), 0);
+  const share = length === 0 ? 0 : Math.min(1, Math.max(0, along / length));
+  return color.every((value, channel) => Math.abs(value - from[channel] - share * step[channel]) < SMALLEST_CHANGE);
+}
+
 // shown 是只有一个图形的画面，hidden 是同一刻没有这个图形的画面，改变了的像素就是这个图形。
-// 返回图形里最清楚的 CLEAREST_SHARE 达到的对比度；画面上看不到这个图形时返回 1。
-// 图形靠它与底色的差距，或者靠它自己的描边分出来，所以取两者里较高的一个：底色是图形外面一圈的中位数，描边是轮廓里面一圈的中位数
-export function measureFigure(shown, hidden, box) {
+// 返回 { contrast, againstGround, againstEdge }，每一项是图形里最清楚的 CLEAREST_SHARE 达到的对比度；画面上看不到这个图形时是 1。
+// 图形靠它与底色的差距，或者靠它自己的描边分出来，所以 contrast 是两者里较高的一个：底色是图形外面一圈的中位数，
+// 描边是轮廓里面的一圈。这一圈至少有 EDGE_COLOR_SHARE 是同一种颜色时，描边才完整；不完整时 againstEdge 是 null，contrast 只看底色。
+// 圆角上的过渡色由描边与它下面的底色混合而成，也算描边的颜色。
+// standsAtY 是图形可以站在上面的表面的上边缘：一个图形的最后一行正好在它上面的时候，表面封住轮廓的那一段，那里不需要描边
+export function measureFigure(shown, hidden, box, standsAtY = null) {
   const area = clip(shown, box, FIGURE_GROUND_RING.far + 2);
   const mask = changesIn(shown, hidden, area).map((change) => (change >= SMALLEST_CHANGE ? 1 : 0));
-  if (!mask.includes(1)) return 1;
+  if (!mask.includes(1)) return { contrast: 1, againstGround: 1, againstEdge: null };
   const outline = outlineOf(mask, area);
   const nearby = grow(outline, area, FIGURE_GROUND_RING.near);
   const around = grow(outline, area, FIGURE_GROUND_RING.far);
-  const nearOutside = grow(outline.map((isInside) => 1 - isInside), area, FIGURE_EDGE_WIDTH);
+  const lastRow = area.top + Math.floor(outline.lastIndexOf(1) / area.width);
+  const openEnd = lastRow + 1 === standsAtY ? (standsAtY - area.top) * area.width : outline.length;
+  const nearOutside = grow(outline.map((isInside, index) => (index < openEnd ? 1 - isInside : 0)), area, FIGURE_EDGE_WIDTH);
   const figureLevels = [];
   const groundLevels = [];
-  const edgeLevels = [];
+  const edgePixels = [];
   outline.forEach((isInside, index) => {
     const x = index % area.width;
     const pixel = (area.top + (index - x) / area.width) * shown.width + area.left + x;
     if (isInside) {
       figureLevels.push(luminanceAt(shown, pixel));
-      if (nearOutside[index]) edgeLevels.push(luminanceAt(shown, pixel));
+      if (nearOutside[index]) edgePixels.push(pixel);
     } else if (around[index] && !nearby[index]) groundLevels.push(luminanceAt(hidden, pixel));
   });
-  const contrastWith = (levels) => {
-    const level = quantile(ascending(levels), 0.5);
-    return quantile(ascending(figureLevels.map((figureLevel) => contrast(figureLevel, level))), 1 - CLEAREST_SHARE);
-  };
-  return Math.max(contrastWith(groundLevels), contrastWith(edgeLevels));
+  const contrastWith = (level) => quantile(ascending(figureLevels.map((figureLevel) => contrast(figureLevel, level))), 1 - CLEAREST_SHARE);
+  const againstGround = contrastWith(quantile(ascending(groundLevels), 0.5));
+  const edgePixel = mostFrequent(shown, edgePixels);
+  const edgeCount = edgePixels.filter((pixel) => isMixture(channelsAt(shown, pixel), channelsAt(hidden, pixel), channelsAt(shown, edgePixel))).length;
+  const againstEdge = edgeCount >= EDGE_COLOR_SHARE * edgePixels.length ? contrastWith(luminanceAt(shown, edgePixel)) : null;
+  return { contrast: Math.max(againstGround, againstEdge ?? 0), againstGround, againstEdge };
 }
 
 // 画在另一个图形上面的标记：shown 是带着标记的画面，hidden 是同一刻没有标记的画面。

@@ -295,8 +295,8 @@ function patchOf(ground, seat) {
   return both(lit, maskOfBox(ground, { ...WALL, x: left, width: right - left }));
 }
 
-// 墙有多少照着光。behind 把人后面的墙也算在内，LOOK.md 的界限与它比较；
-// visible 只算没有被盖住的墙，那里 whole 与 ground 相同，它随人的大小改变
+// 墙有多少照着光。behind 是整面墙的比例，人后面的一段也算在内，LOOK.md 给它界限；
+// visible 是没有被人盖住的墙的比例，那里 whole 与 ground 相同，它随人的大小改变，写在旁边，没有界限
 function litSharesOfWall(whole, ground) {
   const lit = within(ground, LIT_WALL, WALL);
   const dark = within(ground, [steps.wall, inks.navy], WALL);

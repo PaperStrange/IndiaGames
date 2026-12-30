@@ -16,6 +16,7 @@ npm run check:layout   # the place and the size of every text on every screen
 npm run check:look -- house-lights    # the contrast of every text, sign and figure; with --short in English alone
 npm run build          # dist/index.html, the whole game in one file
 npm run build:session  # dist-session/index.html, the file for a session with people: key 0 saves the log
+node tests/light-browser.mjs          # the rules of LOOK.md for C1 to C9, read from the built game; names such as C4 C7 choose some
 node tests/week-browser.mjs           # seven nights by real keys, with both stories and two tools
 node tests/measure-week.mjs 200 100   # the tables of DESIGN.md
 node tests/measure-second.mjs         # the three numbers of a second version
@@ -52,6 +53,7 @@ URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable week.
 | `src/scenes/` | Title, play, pause, and `over-scene.js`, the page of the ledger |
 | `src/events.js`, `src/feel.js` | What the player hears and sees for each event |
 | `src/art.js`, `src/looks/house-lights.js` | Every texture, plate, colour and ground |
+| `src/people.js` | The eight people of the street, and Wenna and Osric when they come near |
 | `src/sounds.js`, `src/sound-plans.js` | Every sound as code, and the parts of a cut |
 | `src/locales.js` | All text in English, Japanese and Simplified Chinese |
 | `tests/week-model.mjs` | Bots that play whole weeks for the tests and the tables |
