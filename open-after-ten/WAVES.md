@@ -2,6 +2,73 @@
 
 Kept by `producer`. The lead writes the "Result" line when a wave ends, the time of the reset and the next item when a night pauses, and the morning record when the usage reading allows no launch. The wave rules, the tiers and the usage budget are in `docs/ggj-2027/SWARM.md`. An unknown field stays visibly unknown. Each run counts its hours from its own start.
 
+## Third run, 30 December 2026 (version 0.3.0)
+
+- Start of the clock: 2026-12-30 04:14 UTC, branch `open-after-ten`. Every time in this part is an hour of this run.
+- Time budget: end at the latest at hour 5:00, only packing from hour 4:30.
+- Weekly stop value: 84%, named by the project's lead.
+- Fields of the usage event: `seven_day` for the lead's model, the other weekly figure under `usageScopes`.
+- Agents together: at most 3. No launch from 75% of the 5-hour figure.
+- Briefs the week holds: 5 at hour 0:00 (9 points under 84% on the lead's model, at the budget figure of 1.7 points for each brief). The card asks for 8 briefs: row 0 takes 2, the producer 1, rows A to E 5. The budget figure is the highest one measured (`docs/ggj-2027/SWARM.md` also records 0.24), so the lead takes the reading before each launch and each short look, and stops at 84%.
+
+### Clock and usage
+
+| Hour | Row of the schedule | Exit test of the row met | Gates "not tested" or "open" | 5-hour figure | Weekly figure, lead's model | Other weekly figure |
+|---|---|---|---|---|---|---|
+| 0:00 | Start; row 0, the second look at the direction, runs to about hour 0:30 | no | 1, 2, 4, 5, 6 not tested (3 does not apply) | 7% | 75% | 46% |
+
+Resets (the hour of each, from the reading or from the owner):
+
+Changes the owner asked for (the hour of the request, the hour the change was checked in a browser):
+
+Work on tools (what, from when to when):
+
+### Wave 3
+
+Goal (what the player can do after this wave and wave 4): the player can see from the light whose share is short, where the knife is serving and who is asking, on the street of Sconce Street.
+
+Direction: changes C1 to C9 of `.scratch/look-study/docs/look-study-2026-12-30/README.md` (path from the root of the repository). Where `open-after-ten/LOOK.md` differs from it, every row obeys `LOOK.md`. Every row waits for row 0 and the commit of `LOOK.md`.
+
+Wave size: 3 rows, side by side (the cap of this run; the reading is 7%), from hour 0:30.
+
+Shared rules:
+- No row changes `rules.js`, `nights.js`, `week.js`, `tuning.js`, `stories.js` or a text of the stories.
+- Each row works in its own checkout (`git worktree add --detach .scratch/<name> origin/open-after-ten`, then `npm install` in `open-after-ten/`), commits step by step and pushes with `git push origin HEAD:open-after-ten`; after a rejected push it merges `origin/open-after-ten`, runs `npm run check:quick` and pushes again.
+- Each row reads `docs/knowledge/art-direction.md` (rows A, B) or `docs/knowledge/team-craft.md` (row C). A needed change to a file of another row goes to the lead.
+- The light on the body, arm and farewell figure (part of C1) and the navy edge of 4 pixels are wired by row D.
+- Row B takes its inks as arguments of its exported functions and keeps its steps of light on a person in `src/people.js`.
+
+| Row | Agent | Writes | Step | Exit test | Tier | Waits for |
+|---|---|---|---|---|---|---|
+| A | `game-artist` | `src/look.js`, `src/looks/house-lights.js`, `src/scenes/play-scene.js`, `src/scenes/title-scene.js`, `src/art.js` (all but the bodies), `tests/look-measures.mjs`, `tests/look-measures.test.mjs`, `tests/look-browser.mjs`, `tests/looks.test.mjs`, `tests/layout-browser.mjs`, `tests/browser.mjs` | C1, C2, C3, one commit and push each. Clock limit 70 minutes (hour 1:40). | After every change `npm run check:quick`, `npm run check:layout`, `npm run check:look -- --short house-lights`; at the end `npm run check:look -- house-lights`, `node tests/browser.mjs` and, once row C has pushed, `node tests/light-browser.mjs C1 C2 C3` pass, and the player can tell the short light and the place under the knife without reading a number. | judge | row 0 |
+| B | `game-artist` | `src/people.js` (new), `tests/people.test.mjs` (new) | The eight people of C4 and the two near faces of C7 as drawings, with what `art.js` will call; nothing wired in. Clock limit 70 minutes (hour 1:40). | `npm run check:quick` passes; the test holds all 28 pairs of heads at an overlap of 0.65 or less, the colours of a face, the contrast and the sizes of C4 and C7, so that the player can tell the eight apart once wired. | judge | row 0 |
+| C | `gameplay-engineer` | `tests/light-browser.mjs`, `tests/light-measures.mjs`, `tests/light-measures.test.mjs`, `tests/light-checked.mjs` (all new), `tests/game.mjs`, `package.json`, `package-lock.json` | One named check for the rule of each change C1 to C9 with the figure of `LOOK.md`; `tests/light-checked.mjs` lists the changes checked by now (empty at first); names given as arguments run those checks; a check that the night of seed 1 ends as at `02fb8ff`; script `browser:light`, version 0.3.0. Clock limit 50 minutes (hour 1:20). | `npm run check:quick`, `node tests/light-browser.mjs` and `node tests/browser.mjs` pass, the check of seed 1 passes, and `node tests/light-browser.mjs C1` fails on the build of `02fb8ff`, so that the player keeps the same night and each change is judged when drawn. | judge | row 0 |
+
+Exit test of the wave: the three reports are in, and `npm run check:quick` and `node tests/light-browser.mjs C1 C2 C3` pass on the head commit.
+
+### Wave 4
+
+Goal: the player can tell eight people apart, read the mood of each face, and meets Wenna and Osric near when they ask.
+
+Wave size: 2 rows, side by side (row E beside row D), from hour 1:40.
+
+| Row | Agent | Writes | Step | Exit test | Tier | Waits for |
+|---|---|---|---|---|---|---|
+| D | `game-artist` | `src/art.js`, `src/people.js`, `src/look.js`, `src/looks/house-lights.js`, `src/scenes/play-scene.js`, `src/scenes/title-scene.js`, `src/scenes/pause-scene.js`, `src/morning.js`, `tests/people.test.mjs`, `tests/light-checked.mjs`, `tests/light-browser.mjs`, `tests/light-measures.mjs`, `tests/light-measures.test.mjs`, `tests/look-measures.mjs`, `tests/look-measures.test.mjs`, `tests/look-browser.mjs`, `tests/looks.test.mjs`, `tests/layout-browser.mjs`, `tests/browser.mjs` | Switch on C1 to C3; then C4 wired in (with the body light of C1), C5, C6, C8, C9, C7 in this order. Each change has its own commit and push with its check switched on. Work without a passing check after 15 minutes goes to `checkpoint/open-after-ten-look-2026-12-30`. Ends at hour 3:55. | At each push `npm run check:quick`, `npm run check:layout`, `npm run check:look -- --short house-lights` and `node tests/light-browser.mjs` pass; at the end `npm run check:look -- house-lights` and `node tests/browser.mjs` pass; the player sees each pushed change in a night from the title. | judge | rows A, B, C |
+| E | `art-director` | `.scratch/art-view-0.3.0/` | After each push of row D, screenshots and a short look; report to the lead, who passes to row D what it should repair. | Each look names at most three findings with the screen, the place in pixels and one change, on what the player cannot tell apart or overlooks. | judge | first push of row D |
+
+Latest hour of each push of row D: C4 2:30, C5 2:55, C6 3:15, C8 3:27, C9 3:40, C7 3:55. When an hour is missed, changes are cut in this order until the rest holds its hours: C7, C9, C8, C6, C5. C4 stays. A cut change stays unswitched in `tests/light-checked.mjs`.
+
+After the waves (the lead, no agent running): `npm run check` twice on the final commit and six screenshots for `art-director`, done by hour 4:30; from hour 4:30 only packing; end by hour 5:00.
+
+Items that wait: findings of the looks that are unrepaired at hour 3:55, the owner's eye on the look, a phone in a person's hands, and a play by people.
+
+Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner):
+
+### Cut proposals
+
+None at hour 0:00. The order of cuts stands under wave 4; the owner decides each cut.
+
 ## Second run, 30 December 2026 (version 0.2.0)
 
 - Start of the clock: 2026-12-30 03:08 UTC, branch `open-after-ten`. Every time in this part is an hour of this run.

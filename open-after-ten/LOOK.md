@@ -1,0 +1,125 @@
+# The look of Open After Ten, version 0.3.0
+
+The direction with its reasons is `docs/look-study-2026-12-30/README.md` on branch `checkpoint/look-study-shop-2026-12-30`. This file holds what is built: the rules as they stand after a second look on 30 December 2026, their figures, and the state of each change. **Where the two differ, this file counts.** Every figure is an agent measurement or a calculation. Whether the picture attracts is decided by the owner's eye.
+
+## The stance
+
+The street has been switched off, and every person in it is a lamp that is running out. People have no colour of their own: they are blue-grey in the dark and wear the colour of the fruit that they are fed.
+
+Pixels are pixels of the game, 1280 × 720. "Seat" is the x of a place: 400, 720, 1040; the shelf stands at 150.
+
+## The second look (row 0)
+
+The `art-director` measured `02fb8ff` and read five parts against it. The `independent-reviewer` challenged the same five parts from the text and the code. Verdict on all five: repair.
+
+| Part | Verdict | The rule now | Reason |
+|---|---|---|---|
+| The dark sweep | repair | The street goes dark when the beam appears, and each person's light returns once the beam's centre has passed seat − 60. The parts, the ring of alarm, the glow and the texts keep their light. With reduced motion everything returns together when the beam goes. The beam stands behind the people. | A sweep lasts 1.0 second and comes 11.8 times on the night `inspection` in the model, so a full second of dark each time would take 12 of 60 seconds and hide who is short of light. At most two flashes in one second, under the limit of three in WCAG 2.3.1. |
+| The quiet flesh of the sealed fruit | repair | Quiet mint flesh, a rim of full mint of 8 pixels on all four sides, a navy label. No second, lighter texture for either fruit. | The glow has 3.4 to 1 on the quiet mint and 1.08 on the mint of version 0.2.0. A lighter strip would lower it to 2.6, below the 3 to 1 that every figure keeps. The second of three cuts runs through the label. |
+| The near view | repair | 144 wide (seat − 136 to seat + 8), y 212 to 476. Head 184 to 200 high, shoulders 64 or more. Speech at y 168 between x 252 and 1098. | At 160 wide it covers the lid of the roof box. A head of 256 leaves 8 pixels for the shoulders. The speech ran into the door sign. |
+| The lit door | repair | Door x 1208 to 1272, y 236 to 476. The sign ends at x 1272. The window of the door is lit for a farewell and on the morning page. | The part, its ring and the wanted fruit of place 3 end at x 1204, and this is the one free column. |
+| The eight signs and marks | repair | The table under C4. A mark is worn, stuck on, spilled or painted, and is never a trait of a body. | Three dots between the eyes, a ladder of lines, stitches, uneven eyes and a missing tooth can be read as the sign of a group, as scars or as mockery. A scarf up to the nose hides the mouth. |
+
+### What was measured at `02fb8ff`
+
+| Measure | One person, wild fruit, place 1 / 2 | Three people with 8, 5 and 2 blocks |
+|---|---|---|
+| Darker than lightness 35 | 91.8 / 92.0% | 86.0% |
+| Lightness 35 to 72 | 4.3 / 4.5% | 9.6% |
+| Cells without edges | 63.3 / 63.7% | 56.7% |
+| Strong colour, and its share on people and goods | 2.1 / 2.5%, 36 / 46% | 2.9%, 53% |
+| Largest rectangle without an edge, y 64 to 480 | 19 / 10% | 7% |
+| Detail in the top 31% of the height | 46 / 47% | 39% |
+
+Version 0.2.0 moved none of the figures of one person by more than one point against the version that the owner saw.
+
+## The rules of the nine changes
+
+The inks and the steps of light are those of the direction's table, with one change: the shade side of a person is slate with 15% navy, `#596696`, which keeps 3.06 to 1 on the navy edge. The two rows for flesh in the glow fall away with the second texture.
+
+### C1. The machine part is the lamp
+
+The patch as the direction describes it: centre seat + 10, y 406; reach 232 × √(blocks ÷ 8), 70% of it for a person who is not faced; width 0.8 of the reach to each side; inner step 62%; between y 232 and the counter. It ends at x 1200. The side of the body that faces the part, the arm and the farewell figure take the light, and every person gets a navy edge of 4.
+
+Checks: one person, patch at 4 blocks 50% to 75% of the area at 8. Three people, lit share of the visible wall 45% or more at 8 blocks each, 25% or less at 2, 0% at none. A dark column of 8 or more between two patches at each faced place. Every lit step lighter than the dark wall. A person keeps 3 to 1 on the navy edge.
+
+### C2. Only the place under the knife has the full light
+
+The pool as the direction describes it: 256 and 176 to each side, 128 and 88 above and below y 548. While a question is open it stays at the faced place. None in the morning.
+
+The sweep as in the table above. In the middle of it the beam on the wall lies behind the people in full cream; over the wood it keeps its present form.
+
+Checks: lit wood lies only around the knife at each of the four places. The faced patch has 1.5 times the area of another with the same blocks, or more. In the middle of a sweep no lit step of a person ahead of the beam and no pool is on the screen; after the beam has passed seat − 60 that person's patch has the area of before.
+
+### C3. Full colour belongs to people and goods
+
+Windows of served people in quiet coral and quiet mint, in full ink when the rent is paid. The bright edge of the counter is wood step 2, and cream inside the pool. The dial of the meter and its unlit dots take the ink "the meter at rest". A lit dot stays coral, because it counts a wild sale.
+
+Checks: while a night runs, no pixel of pure coral or pure mint lies outside the boxes of the people, their parts, the fruit, the shelf, the roof box, Osric's gift, the tools, the answer plates, the knife and the meter's dots. With one person and a wild fruit, 80% or more of the pure coral and pure mint pixels, counted together, lie on people and goods. The first mark of the attention model lies on no part of the status display.
+
+### C4. Eight people
+
+Each body with its sign is 144 wide (seat − 136 to seat + 8), y 276 to 476, in blocks of 8. In rows 0 to 4 (y 276 to 316) a sign may reach to seat + 72. The face is 80 × 64 in blocks of 4, y 308 to 372. The mouth is visible in its three states: waiting, worried, served. Two cream eyes stand in a navy band. A mark has strokes and gaps of 8 or more (4 is allowed for one bar of 16 or longer) and at most two pieces.
+
+| Person | Sign in the outline | Mark on the face |
+|---|---|---|
+| Wenna (`baker`) | a scarf with a knot and two hanging ends at the left | a bar of flour across the nose |
+| Osric (`reader`) | a tall flat cap with the dial, a listening horn at the right | one long eyebrow drawn with a pencil |
+| Mirrin (`reseller`) | a rack of old parts rising beside the head at the right | a price label stuck on one cheek |
+| Lorcan (`poster`) | a stage collar with one high wing at the right and a low one at the left | a painted diamond below one eye |
+| `stranger-0` | a rain hood with a long peak to the right | a wet leaf stuck on one cheek |
+| `stranger-1` | a cat on the left shoulder, touching the head | a smear of cream on the chin |
+| `stranger-2` | a long tuft of hair blown to the right | a clothes peg on the nose |
+| `stranger-3` | a folded umbrella across the back, its grip at the right | a square plaster on the chin |
+
+A stranger who arrives while the same stranger waits or leaves takes a free body of the four. The choice belongs to the picture.
+
+Checks: five or six colours cover 90% of a face. With light the lit half is 10 or more steps of lightness above the other, without light the halves are at most 3 apart. Eyes and mark have 7 to 1 or more on their ground. The face fills 0.55% of the picture or more and shares no pixel with the knife. All 28 pairs overlap by 0.65 or less in the outline of rows 0 to 12, head and sign. No body or sign touches a part, a wanted fruit, a body of another seat, the roof box or its lid. In a played night no two seats show the same body. Three people at 8 blocks: 16% or more of the picture between lightness 35 and 72.
+
+### C5. A street that the light finds
+
+As the direction describes it: six houses, the ledge at y 224 to 232, corners and one door frame in grey, brick courses inside a patch. The door stands at x 1208 to 1272, y 236 to 476, in the last house. Its window is x 1224 to 1256, y 284 to 332, dark while a night runs and lit in cream during a farewell. The sign hangs above it with its right end at x 1272. Osric's gift stands on a roof, centre (1080, 104), clear of every window.
+
+Checks: every window inside a house. Three roof heights or more. Largest rectangle without an edge between y 64 and 476: 10% of the picture or less with nobody, one person and three. 30% or more of the cells without edges. Slate 3 to 1 on the wall. The window of the door is visible in full on a full night with a farewell.
+
+### C6. The counts take one row
+
+Coins, rent, goal and time in one row beside the two controls. The best week moves to the pause screen. The search line stands at y 100. With reduced motion the search ring rests at x 488.
+
+Checks: while a night runs, no text that stands still between y 64 and 224, apart from the door sign, the meter's penalty and the speech of a near view. The row and the two controls hold 12% or less of the tiles with detail with one person. The layout suite passes in three languages.
+
+### C7. The person who asks comes near
+
+As in the table of the second look. Face in blocks of 4, the rest in blocks of 8, with the same sign, mark and light, waiting and worried. The person's part stays beside it. The reply after the answer returns to the usual line.
+
+Checks: head 184 to 200 high (26% to 28% of the picture), shoulders 64 or more. No shared pixel with the roof box, its lid, the own part, the gift, the door sign, the ring at rest or a neighbour, at each of the three places. Gone in the step after the answer. The layout suite passes with the search line, the speech and both plates together.
+
+### C8. The light stands on every page
+
+As the direction describes it. The morning light at the door lies in x 1144 to 1280, y 232 to 476, in the one cream step, and goes when the shop opens.
+
+Checks: pixels in named light steps above zero on the title, in play, on the morning page and on every page of the ledger. Every text on a lit step keeps 4.5 to 1.
+
+### C9. The fruit holds the light
+
+The wild fruit is 176 × 96 with a coral rim and flesh that gets deeper in two steps towards the core. The sealed fruit keeps 224 × 104. Both textures are 224 × 128, so that the leaf fits.
+
+Checks: the wild fruit covers 1.4% of the picture or more. Four tones each cover 3% or more of a fruit. The cream bar of the glow has 3.0 to 1 or more on every tone of the flesh; the rim is left out, and the bar is read at full strength. Pure mint covers 20% or more of the sealed fruit. The rim has 3 to 1 on wood step 2. Wild and sealed overlap by 0.60 or less. The night of seed 1 ends as at `02fb8ff`.
+
+## State of the changes
+
+| Change | State | Measured |
+|---|---|---|
+| C1 | open | |
+| C2 | open | |
+| C3 | open | |
+| C4 | open | |
+| C5 | open | |
+| C6 | open | |
+| C7 | open | |
+| C8 | open | |
+| C9 | open | |
+
+## Open for the owner's eye
+
+Whether the dark sweep is felt as a threat or as a fault of the picture; whether the four strangers are remembered after one night; whether a near face is worth its place.
