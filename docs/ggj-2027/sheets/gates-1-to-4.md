@@ -81,7 +81,7 @@ Two metres, smallest line read with ease: ____________ Five lessons, for the cha
 
 **The second game: Lift Your End!, five minutes.** Past minute 33 go to the end. Say K; after one "no", go to the end. Open file 5, or file 4 when 5 shows no title or failed the key check of 16:00. Set the pair's language (key L) and stay silent; C and D stay allowed. No camera, no key 0; when a player presses it, delete the file. When it stops, load it again, once. After five minutes, at a second stop or when they want to end, say S, then L; both write on the back of their cards, and "neither" is an answer. After file 5 say Q to each. File played: 4 / 5. Round 1, first key: ____ First laugh or shout, or "silent": ____ Next round asked for by: ____ What the two did: __________________ Q, exact words: visitor 1 __________________ visitor 2 __________________
 
-**The end, with or without the second game.** Say W and how the game was made, from the page ["After the pair"](after-the-pair.md), then M to each, and I. That page also holds the two extras.
+**The end.** Say W and how the game was made, then M to each, and I. The page ["After the pair"](after-the-pair.md) holds the words and two extras.
 
 | | English | 简体中文（草稿） | 日本語（下書き） |
 |---|---|---|---|
