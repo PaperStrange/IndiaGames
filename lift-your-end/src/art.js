@@ -360,7 +360,82 @@ function createStreetTextures(graphics) {
   graphics.fillStyle(PALETTE.control).fillCircle(26, 24, 5).fillCircle(50, 24, 5);
   graphics.generateTexture('partner-sign', 76, 60);
   graphics.clear();
+}
 
+// 路面与路障上的图形，超出 texture 的部分不画：
+//   lane-barrier       关着的车道两端的路障，一块斜条纹的木板与两只脚
+//   lane-fence         第一座岛右边的围栏
+//   pull-arrow-one, pull-arrow-two   从被拉的人指向拉的人，颜色与拉的人的图形相同，指向右边
+//   lane-edge-tight    卡车道的左边缘：两条之间只比卡车宽 2
+//   glass-too-wide     平着的玻璃比卡车道宽，两端各有一个叉
+//   glass-fits         顺着卡车道的玻璃放得下，右边有一个对号
+const ROAD_LENGTH = 656;
+const STRIPE = { width: 20, slant: 14 };
+function createRoadTextures(graphics) {
+  const barrier = { width: 146, height: 46, boardHeight: 34, footWidth: 18, footInset: 18, edge: 4 };
+  for (const x of [barrier.footInset, barrier.width - barrier.footInset - barrier.footWidth]) {
+    graphics.fillStyle(PALETTE.edge).fillRect(x, 0, barrier.footWidth, barrier.height);
+    graphics.fillStyle(PALETTE.control).fillRect(x + barrier.edge, 0, barrier.footWidth - barrier.edge * 2, barrier.height - barrier.edge);
+  }
+  graphics.fillStyle(PALETTE.danger).fillRect(0, 0, barrier.width, barrier.boardHeight);
+  graphics.fillStyle(PALETTE.control);
+  for (let x = 0; x < barrier.width + barrier.boardHeight; x += STRIPE.width * 2) {
+    const foot = x - barrier.boardHeight;
+    graphics.fillPoints([{ x, y: 0 }, { x: x + STRIPE.width, y: 0 }, { x: foot + STRIPE.width, y: barrier.boardHeight }, { x: foot, y: barrier.boardHeight }], true);
+  }
+  graphics.lineStyle(barrier.edge, PALETTE.edge).strokeRect(barrier.edge / 2, barrier.edge / 2, barrier.width - barrier.edge, barrier.boardHeight - barrier.edge);
+  graphics.generateTexture('lane-barrier', barrier.width, barrier.height);
+  graphics.clear();
+
+  const [roadWidth, blockLength, fenceEdge] = [14, 28, 3];
+  for (let block = 0; block * blockLength < ROAD_LENGTH; block += 1) {
+    graphics.fillStyle(block % 2 === 0 ? PALETTE.danger : PALETTE.control).fillRect(0, block * blockLength, roadWidth, blockLength);
+  }
+  graphics.lineStyle(fenceEdge, PALETTE.edge).strokeRect(fenceEdge / 2, fenceEdge / 2, roadWidth - fenceEdge, ROAD_LENGTH - fenceEdge);
+  graphics.generateTexture('lane-fence', roadWidth, ROAD_LENGTH);
+  graphics.clear();
+
+  graphics.fillStyle(PALETTE.danger).fillRect(0, 0, roadWidth, ROAD_LENGTH).fillStyle(PALETTE.control);
+  for (let y = -STRIPE.slant; y < ROAD_LENGTH; y += STRIPE.width * 2) {
+    graphics.fillPoints([{ x: 0, y: y + STRIPE.slant }, { x: roadWidth, y }, { x: roadWidth, y: y + STRIPE.width }, { x: 0, y: y + STRIPE.slant + STRIPE.width }], true);
+  }
+  graphics.generateTexture('lane-edge-tight', roadWidth, ROAD_LENGTH);
+  graphics.clear();
+
+  const pullArrow = [{ x: 7, y: 15 }, { x: 52, y: 15 }, { x: 52, y: 7 }, { x: 88, y: 22 }, { x: 52, y: 37 }, { x: 52, y: 29 }, { x: 7, y: 29 }];
+  for (const [name, fill, edge] of [['pull-arrow-one', PALETTE.control, PALETTE.edge], ['pull-arrow-two', PALETTE.edge, PALETTE.control]]) {
+    const painter = graphicsPainter(graphics, { fill, edge });
+    // 线的里面一半由 fill 盖住，看得见的边是 6
+    painter.line('edge', [...pullArrow, pullArrow[0]], 12);
+    painter.shape('fill', pullArrow);
+    graphics.generateTexture(name, 96, 44);
+    graphics.clear();
+  }
+
+  const paneLength = TUNING.pane.length;
+  const { laneWidth } = TUNING.street;
+  const wide = { height: 44, bar: 18, edge: 4 };
+  const middleY = wide.height / 2;
+  graphics.fillStyle(PALETTE.edge).fillRect(0, middleY - wide.bar / 2 - wide.edge, paneLength, wide.bar + wide.edge * 2);
+  graphics.fillStyle(PALETTE.control).fillRect(wide.edge, middleY - wide.bar / 2, paneLength - wide.edge * 2, wide.bar);
+  // 叉在玻璃伸到车道外面的那一段的中间
+  const sidePart = (paneLength - laneWidth) / 2;
+  for (const x of [sidePart / 2, paneLength - sidePart / 2]) {
+    for (const [color, lineWidth, reach] of [[PALETTE.control, 16, 14], [PALETTE.danger, 10, 12]]) {
+      graphics.lineStyle(lineWidth, color).lineBetween(x - reach, middleY - reach, x + reach, middleY + reach).lineBetween(x + reach, middleY - reach, x - reach, middleY + reach);
+    }
+  }
+  graphics.generateTexture('glass-too-wide', paneLength, wide.height);
+  graphics.clear();
+
+  const fits = { width: 86, bar: 26, line: 4, tickX: 60 };
+  const barLeft = (fits.width - fits.bar) / 2;
+  graphics.fillStyle(PALETTE.control, 0.35).fillRect(barLeft, 0, fits.bar, paneLength);
+  graphics.lineStyle(fits.line, PALETTE.control).strokeRect(barLeft + fits.line / 2, fits.line / 2, fits.bar - fits.line, paneLength - fits.line);
+  const tickTop = paneLength / 2 - 12;
+  graphics.lineStyle(7, PALETTE.control).lineBetween(fits.tickX + 2, tickTop + 12, fits.tickX + 11, tickTop + 22).lineBetween(fits.tickX + 8, tickTop + 22, fits.tickX + 22, tickTop + 2);
+  graphics.generateTexture('glass-fits', fits.width, paneLength);
+  graphics.clear();
 }
 
 // HUD 与控件：玻璃的轮廓（还没有送到与送到了）、结算画面的圆点、静音控件
@@ -430,6 +505,7 @@ export function createTextures(scene) {
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
   createVehicleTextures(graphics);
   createStreetTextures(graphics);
+  createRoadTextures(graphics);
   createHudTextures(graphics);
   createSparkTextures(graphics);
   graphics.destroy();

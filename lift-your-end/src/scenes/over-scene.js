@@ -55,6 +55,8 @@ export class OverScene extends Phaser.Scene {
     );
     this.titleText = makeTouchTarget(addText(this, 24, height - 24, t('toTitle'), SIZES.smallestText, 'other').setOrigin(0, 1)).setVisible(false);
     this.reducedMotion = prefersReducedMotion();
+    // 记录由 session-log.js 保存，它只在 session build 里
+    if (__SESSION_BUILD__) addText(this, width - 24, height - 24, t('saveLog'), SIZES.smallestText, 'other').setOrigin(1, 1);
 
     this.muteControl = addMuteControl(this);
     addVolumeKeys(this);
