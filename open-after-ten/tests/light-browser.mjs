@@ -54,7 +54,8 @@ const startedAt = performance.now();
 const { inks, steps } = houseLights;
 const LIT_WALL = [steps.coralWall1, steps.coralWall2, steps.mintWall1, steps.mintWall2, steps.creamWall];
 const LIT_WOOD = [steps.wood1, steps.wood2];
-const LIT_BODY = [steps.coralBody1, steps.coralBody2, steps.coralBody3, steps.mintBody1, steps.mintBody2, steps.mintBody3];
+const LIT_BODY = [steps.personCoral1, steps.personCoral2, steps.personCoral3, steps.personMint1, steps.personMint2, steps.personMint3];
+for (const colors of [LIT_WALL, LIT_WOOD, LIT_BODY]) assert.ok(!colors.includes(undefined), 'every lit step has a color in house-lights.js');
 const STRONG = [inks.coral, inks.mint];
 
 // ---- LOOK.md 里的位置，单位是 world 像素 ----
