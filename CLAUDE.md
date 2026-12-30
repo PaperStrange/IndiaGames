@@ -99,7 +99,8 @@ Checks on `main`: `python3 -m unittest discover -s tests -p 'test_release_gate.p
 - **Paused by the owner, to be restarted only at the owner's request**: the legacy candidate URL repair, the Briar & Barter preview server, inviting an additional code owner.
 - **Low allowance**: when the owner says remaining usage is low, stop new work at a safe boundary and leave a restart checkpoint (what is done, what is unchecked, branch and commit state, exact next steps). `/checkpoint` does this.
 - **Audio claims need a human ear.** Third-party assets need a recorded source and licence before they enter the repository.
-- **Original designs only.** Recreating a specific existing game is forbidden.
+- **The art director looks at screenshots of the team's own demos** (the owner, 29 December 2026: "Approve the art director look at screenshots of our demos"). For another role or another picture the rule of `AGENTS.md` holds: vision needs the owner's own word. A place, a size or a colour named from a picture is measured before anybody changes it.
+- **Original designs only.** Recreating a specific existing game is forbidden. A game that the owner names is a pointer to kinds of game to explore (30 December 2026, card G-55 in `docs/knowledge/game-design.md`).
 
 ## What is open (as of 2026-12-29)
 
@@ -166,7 +167,7 @@ The main session is the **lead / coordinator**. It reads the handover, plans a b
 | `playtester` | QA / playtest lead | First-time play in a real browser; the packet for a human session |
 | `independent-reviewer` | Independent reviewer | Read-only review of the exact diff, export and claims before a merge |
 | `release-integrator` | Release and dashboard integrator | Versioned export, dashboard and handover updates, publication check, candidate staging |
-| `art-director` | (new role) | The knowledge of look and style, style options for the owner, each game's look direction, checks of art work against it |
+| `art-director` | (new role) | The knowledge of look and style, style options for the owner, each game's look direction, checks of art work against it by numbers and by a look at frames of the team's own demos |
 | `game-master` | (new role) | The knowledge of game design across genres, genre briefs, checks of pitches and cards, lessons from play |
 | `producer` | (new role) | The clock, the usage readings, the wave cards, the night list and the cut proposals of a jam, a rehearsal or a sprint |
 | `market-scout` | (new role) | The knowledge of players and of the places where a small game is shown and sold, the market view for a keep-or-drop sheet |
