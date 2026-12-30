@@ -1,5 +1,6 @@
 // 由电脑担任的搭档，永远是玩家 2。它只读取画面上看得到的状态，用熟练的人的反应时间与误差，
 // 等玩家 1 往前走才过马路，跟着玩家 1 一起举起；车来的时候它自己也会举起。
+// 玩家 1 往哪一边转玻璃，它就往那一边帮忙，然后并排走；两个人在安全岛上站久了，它先走过小车道。
 import { createWorkerBot, PEOPLE, STEP_SECONDS } from './bots.js';
 import { NO_INPUT } from './rules.js';
 import { ROUNDS } from './tuning.js';
