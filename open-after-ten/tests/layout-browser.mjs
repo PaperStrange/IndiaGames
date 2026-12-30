@@ -1,6 +1,6 @@
 // 读出每个画面的布局（先运行 npm run build）：在每个 look 与每种语言里打开 look-measures.mjs 的 listScreens 列出的每一个画面，
 // 再由 bot 用真实的按键玩完第一夜，途中每 0.2 秒读一次。
-// 通过说明：文字、牌子与图标都在画面里，互相不重叠，也不盖住停着的图形；每一段文字在横屏手机上都不小于 FLOORS.textCssPixels，
+// 通过说明：文字、牌子与图标都在画面里，互相不重叠，也不盖住停着的图形；它们都在 effect 的前面，没有底板的文字不碰到 effect；每一段文字在横屏手机上都不小于 FLOORS.textCssPixels，
 // 可以点按的每一个区域在那里的宽与高都不小于 FLOORS.touchCssPixels。
 // 用法：node tests/layout-browser.mjs [look 的 id ...]，没有写 id 时检查 src/looks/index.js 里的每一个 look。
 // 全部问题一起打印出来，有问题的时候以错误结束。
@@ -27,14 +27,17 @@ const lookIds = process.argv.length > 2 ? process.argv.slice(2) : LOOKS.map(({ i
 
 // 让游戏前进 steps 步，然后读出一个 scene，返回 { width, height, items, touchAreas }：width 与 height 是 world 的尺寸。
 // 前进之后这个 scene 已经结束时返回 null。
-//   items       停着的内容，每一项是 { name, kind, group, corners, fontSize }。kind 是 'text'、'plate'、'sign' 或 'figure'；
+//   items       停着的内容，每一项是 { name, kind, group, corners, fontSize }。kind 是 'text'、'plate'、'sign'、'figure' 或 'effect'；
 //               group 是它所在的 container 的编号，同一块牌子的文字与图标有相同的 group，不在 container 里的是 null；
 //               corners 是按顺序排列的四个角；只有文字有 fontSize（world 像素）
 //   touchAreas  可以点按的区域，每一项是 { name, width, height }
-// 刀、案板上的果子与箱子、光、探照灯与得分这样的文字从别的内容旁边经过，所以不在里面
+// 刀、案板上的果子与箱子、光、探照灯与得分这样的文字从别的内容旁边经过，所以不在里面。
+// src/effects-art.js 画出的图形的 kind 是 'effect'。layer 是一项在前后顺序里的位置 [depth, 加入 scene 的顺序]，
+// 后面加入的在前面；hasPlate 表示文字自己有底板
+const EFFECT_TEXTURES = ['rays-', 'shard-', 'coin', 'cracks', 'window-frame', 'beam-edge', 'moth-', 'head-at-home'];
 const stepAndReadLayout = (page, sceneKey, steps) =>
   page.evaluate(
-    ([key, stepCount]) => {
+    ([key, stepCount, effectTextures]) => {
       for (let index = 0; index < stepCount; index += 1) window.stepGame();
       const { canvas, scene: scenes } = window.game;
       if (!scenes.isActive(key)) return null;
@@ -45,6 +48,7 @@ const stepAndReadLayout = (page, sceneKey, steps) =>
         if (type === 'Text') return 'text';
         if (type === 'Rectangle' && parentContainer !== null) return 'plate';
         if (type !== 'Image') return null;
+        if (effectTextures.some((start) => texture.key.startsWith(start))) return 'effect';
         return texture.key.startsWith('sound-') ? 'sign' : 'figure';
       };
       const nameOf = (object, kind) => {
@@ -53,14 +57,14 @@ const stepAndReadLayout = (page, sceneKey, steps) =>
       };
       const items = [];
       const touchAreas = [];
-      const read = (object, group) => {
+      const read = (object, group, layer) => {
         if (!object.visible || moving.has(object)) return;
         if (object.input !== null) {
           const { width, height } = object.input.hitArea;
           touchAreas.push({ name: object.text ?? object.texture?.key ?? 'a plate', width: width * object.scaleX, height: height * object.scaleY });
         }
         if (object.type === 'Container') {
-          object.list.forEach((child) => read(child, scene.children.list.indexOf(object)));
+          object.list.forEach((child) => read(child, scene.children.list.indexOf(object), layer));
           return;
         }
         const kind = kindOf(object);
@@ -69,6 +73,8 @@ const stepAndReadLayout = (page, sceneKey, steps) =>
           name: nameOf(object, kind),
           kind,
           group,
+          layer,
+          hasPlate: kind === 'text' && Boolean(object.style.backgroundColor),
           corners: ['getTopLeft', 'getTopRight', 'getBottomRight', 'getBottomLeft'].map((corner) => {
             const { x, y } = object[corner](undefined, true);
             return { x, y };
@@ -76,11 +82,23 @@ const stepAndReadLayout = (page, sceneKey, steps) =>
           fontSize: kind === 'text' ? parseFloat(object.style.fontSize) * object.scaleY : null,
         });
       };
-      for (const object of scene.children.list) read(object, null);
+      scene.children.list.forEach((object, order) => read(object, null, [object.depth, order]));
       return { width: canvas.width, height: canvas.height, items, touchAreas };
     },
-    [sceneKey, steps],
+    [sceneKey, steps, EFFECT_TEXTURES],
   );
+
+// 一段文字、一块牌子或者一个图标与一个 effect 重叠的时候，哪里不对；没有问题的时候返回 null。
+// 有底板的文字、牌子与图标站在 effect 的前面；没有底板的文字不碰到 effect。同一块牌子上的文字也有底板
+function effectProblem(item, effect) {
+  const [[depth, order], [effectDepth, effectOrder]] = [item.layer, effect.layer];
+  const isInFront = depth > effectDepth || (depth === effectDepth && order > effectOrder);
+  if (!isInFront) return `"${effect.name}" lies in front of "${item.name}"`;
+  const isPlated = item.kind !== 'text' || item.hasPlate || item.group !== null;
+  return isPlated ? null : `"${effect.name}" touches "${item.name}", which has no plate`;
+}
+
+const isPicture = (kind) => kind === 'figure' || kind === 'effect';
 
 // 一个画面的全部问题，每一项是 { pair, depth, words }：pair 相同的问题是同样两段内容的同一个问题，数字的变化不算作不同，
 // depth 是重叠、越过边缘或者尺寸不足的像素，words 是写出来的那一句话
@@ -98,14 +116,20 @@ function findProblems({ width, height, items, touchAreas }) {
     const missing = FLOORS.touchCssPixels - cssPixels;
     if (missing > 0) add([name, 'its touch area'], missing, `the touch area of "${name}" is ${cssPixels.toFixed(1)} CSS px on a phone of ${PHONE_NAME}, below ${FLOORS.touchCssPixels}`);
   }
-  for (const [index, { name, kind, group, corners }] of items.entries()) {
-    const past = Math.max(...corners.flatMap(({ x, y }) => [-x, -y, x - width, y - height]));
+  for (const [index, item] of items.entries()) {
+    const { name, kind, group, corners } = item;
+    // 一个 effect 可以越过画面的边缘
+    const past = kind === 'effect' ? 0 : Math.max(...corners.flatMap(({ x, y }) => [-x, -y, x - width, y - height]));
     if (past >= SMALLEST_OVERLAP_PIXELS) add([name, 'the edge'], past, `"${name}" at ${Math.round(corners[0].x)}, ${Math.round(corners[0].y)} reaches ${Math.ceil(past)} px past the edge of the screen`);
     for (const other of items.slice(index + 1)) {
-      if (kind === 'figure' && other.kind === 'figure') continue;
+      if (isPicture(kind) && isPicture(other.kind)) continue;
       if (group !== null && group === other.group) continue;
       const depth = overlapDepth(corners, other.corners);
-      if (depth >= SMALLEST_OVERLAP_PIXELS) add([name, other.name], depth, `"${name}" and "${other.name}" overlap by ${Math.ceil(depth)} px`);
+      if (depth < SMALLEST_OVERLAP_PIXELS) continue;
+      if (kind === 'effect' || other.kind === 'effect') {
+        const words = kind === 'effect' ? effectProblem(other, item) : effectProblem(item, other);
+        if (words !== null) add([name, other.name], depth, `${words}, over ${Math.ceil(depth)} px`);
+      } else add([name, other.name], depth, `"${name}" and "${other.name}" overlap by ${Math.ceil(depth)} px`);
     }
   }
   return problems;

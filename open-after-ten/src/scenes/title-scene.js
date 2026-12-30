@@ -6,7 +6,7 @@ import { currentLocale, switchToNextLocale, t } from '../i18n.js';
 import { LOCALE_NAMES } from '../locales.js';
 import { footlightPhaseAt, titleWindows, WALK_STEP_MILLISECONDS } from '../looks/street.js';
 import { OFFERED_MODES } from '../modes.js';
-import { breathGrowth, breathSeconds, createClock, prefersReducedMotion, PULSE } from '../motion.js';
+import { createClock, lightGrowth, prefersReducedMotion, PULSE } from '../motion.js';
 import { startAudio } from '../sounds.js';
 import { addMoths, partCentre } from '../street-life.js';
 import { TUNING } from '../tuning.js';
@@ -94,7 +94,7 @@ export class TitleScene extends Phaser.Scene {
       way,
       litShare: litCount / TUNING.light.blocks,
       isFaced: true,
-      innerGrowth: breathGrowth(seconds, breathSeconds(litCount)),
+      innerGrowth: lightGrowth(seconds, litCount),
     }));
     const walkedSteps = this.reducedMotion ? null : Math.floor((seconds * 1000) / WALK_STEP_MILLISECONDS);
     this.showGround({ seconds, windowInks: titleWindows(walkedSteps), lights, footlightPhase: footlightPhaseAt(seconds) });

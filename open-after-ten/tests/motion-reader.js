@@ -66,6 +66,15 @@
     for (let at = 0; at < mask.length; at += 1) if (mask[at]) counts[Math.floor(Math.floor(at / WIDTH) / TILE) * COLUMNS + Math.floor((at % WIDTH) / TILE)] += 1;
     return counts.map((count) => (count >= TILE_PIXELS ? 1 : 0));
   };
+  // 一组格子里改变的像素的数量
+  const countIn = (mask, group) => {
+    let count = 0;
+    for (const tile of group) {
+      const [left, top] = [(tile % COLUMNS) * TILE, Math.floor(tile / COLUMNS) * TILE];
+      for (let y = top; y < top + TILE; y += 1) for (let x = left; x < left + TILE; x += 1) count += mask[y * WIDTH + x];
+    }
+    return count;
+  };
   const boxOf = (group) => {
     const columns = group.map((tile) => tile % COLUMNS);
     const rows = group.map((tile) => Math.floor(tile / COLUMNS));
@@ -76,27 +85,30 @@
   const CHANNEL_LIGHT = Array.from({ length: 256 }, (unused, value) => (value / 255 <= 0.04045 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4));
   const luminanceOf = (pixel) => 0.2126 * CHANNEL_LIGHT[pixel & 255] + 0.7152 * CHANNEL_LIGHT[(pixel >> 8) & 255] + 0.0722 * CHANNEL_LIGHT[(pixel >> 16) & 255];
 
-  // 两个画面之间的改变：share 是改变的像素的比例，contrast 是最大的一块里最亮与最暗的颜色的对比度，box 是它的外框
+  // 两个画面之间的改变：share 是改变的像素的比例，contrast 是最大的一块里改变的像素中最亮与最暗的颜色的对比度，
+  // contrastAround 把这一块的格子里没有改变的像素也算进去，box 是它的外框
   const compare = (before, now, without = []) => {
     const mask = new Uint8Array(WIDTH * HEIGHT);
     markChanges(mask, before, now);
     clearBoxes(mask, without);
     const count = mask.reduce((sum, value) => sum + value, 0);
     const [largest] = groupsOf(tilesOf(mask)).sort((first, second) => second.length - first.length);
-    if (largest === undefined) return { share: count / mask.length, contrast: 1, box: null };
-    let [lowest, highest] = [Infinity, 0];
+    if (largest === undefined) return { share: count / mask.length, contrast: 1, contrastAround: 1, box: null };
+    let [lowest, highest, lowestAround, highestAround] = [Infinity, 0, Infinity, 0];
     for (const tile of largest) {
       const [left, top] = [(tile % COLUMNS) * TILE, Math.floor(tile / COLUMNS) * TILE];
       for (let y = top; y < top + TILE; y += 1) {
         for (let x = left; x < left + TILE; x += 1) {
-          if (!mask[y * WIDTH + x]) continue;
           const luminance = luminanceOf(now[y * WIDTH + x]);
+          lowestAround = Math.min(lowestAround, luminance);
+          highestAround = Math.max(highestAround, luminance);
+          if (!mask[y * WIDTH + x]) continue;
           lowest = Math.min(lowest, luminance);
           highest = Math.max(highest, luminance);
         }
       }
     }
-    return { share: count / mask.length, contrast: (highest + 0.05) / (lowest + 0.05), box: boxOf(largest) };
+    return { share: count / mask.length, contrast: (highest + 0.05) / (lowest + 0.05), contrastAround: (highestAround + 0.05) / (lowestAround + 0.05), box: boxOf(largest) };
   };
 
   // 每 stepsPerReading 步读一次，一共 stepCount 步。每一秒的窗口里至少改变过一次的像素与会动的区域
@@ -111,7 +123,7 @@
     for (let from = 0; from + perSecond < pictures.length; from += Math.round(perSecond / 3)) {
       const mask = new Uint8Array(WIDTH * HEIGHT);
       for (let index = from + 1; index <= from + perSecond; index += 1) markChanges(mask, pictures[from], pictures[index]);
-      const areas = groupsOf(tilesOf(mask)).filter((group) => group.length >= AREA_TILES).map(boxOf);
+      const areas = groupsOf(tilesOf(mask)).filter((group) => group.length >= AREA_TILES).map((group) => ({ ...boxOf(group), pixels: countIn(mask, group) }));
       windows.push({ share: mask.reduce((sum, value) => sum + value, 0) / mask.length, areas });
     }
     return windows;
