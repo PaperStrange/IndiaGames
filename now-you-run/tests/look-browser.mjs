@@ -141,7 +141,10 @@ const installPixelReader = (page) =>
       const { players, marks, others } = window.listFigures();
       const figures = [...players, ...marks.map(({ object }) => object), ...others].filter((object) => object !== null);
       const passing = window.listFieldTexts();
-      const touch = (first, second) => meet(first.getBounds(), second.getBounds());
+      // 比分条是 Graphics，没有 getBounds。这个长方形是 play-scene.js 的 SCORE_BAR 连同黑边与中间刻度占的范围
+      const { scoreBar } = window.game.scene.getScene('play');
+      const boundsOf = (object) => (object === scoreBar ? { left: 484, top: 74, width: 312, height: 36 } : object.getBounds());
+      const touch = (first, second) => meet(boundsOf(first), boundsOf(second));
       const isUnderLetters = (figure, text) => {
         const { left, top, right, bottom } = text.getBounds();
         const { padding } = text;
@@ -580,7 +583,10 @@ function report(look, { texts, players, marks, things, signs, overlaps, onInks }
     assert.deepEqual([...contrasts.keys()].sort(), MARK_TEXTURES.toSorted(), `look ${look}: every mark on player ${index + 1} is measured`);
     if (contrasts.size > 0) printFigures(`the marks on player ${index + 1} against what lies under them`, contrasts, 'during a round');
   }
-  assert.deepEqual([...things.keys()].sort(), THING_TEXTURES.toSorted(), `look ${look}: every other figure of the field is measured`);
+  // 有人在追的时候，亮着的 pad 上画着被追的玩家平时的样子，它也在场地的图形里
+  const padFigures = PLAYER_TEXTURES.flatMap((animals) => Object.values(animals).map(({ usual }) => usual));
+  const ownThings = [...things.keys()].filter((texture) => !padFigures.includes(texture));
+  assert.deepEqual(ownThings.sort(), THING_TEXTURES.toSorted(), `look ${look}: every other figure of the field is measured`);
   printFigures('the other figures against the ground', things, 'during a round');
   assert.deepEqual([...signs.keys()].sort(), signTextures.toSorted(), `look ${look}: every sign is measured`);
   printFigures('the signs against the ground', signs, 'on the four screens');

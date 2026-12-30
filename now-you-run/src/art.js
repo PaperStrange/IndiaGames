@@ -134,14 +134,68 @@ function fillCircle(context, ink, x, y, radius) {
 const PAD_EDGE_WIDTH = 5;
 const PAD_ANIMAL_SCALE = 0.66;
 
+// 追的星形有十二个齿，边缘从外到内是 5 的黑边、4 的白边、ink hunt，两圈边都在齿的半径以内。
+// depth 是这一圈从轮廓向里到达的深度
+const STAR_TEETH = 12;
+const STAR_RIMS = [{ role: 'playerTwo', depth: 9 }, { role: 'playerOne', depth: 5 }];
+
+// longTooth 是朝 +x 的长齿：reach 是齿尖到中心的距离，footWidth 是齿根的宽度
+function drawStar(context, centre, { inner, outer, longTooth }) {
+  // corners 的每一项是 [到中心的距离, 角度]，齿尖与齿根交替
+  const corners = Array.from({ length: STAR_TEETH * 2 }, (unused, index) => [index % 2 === 0 ? outer : inner, (index * Math.PI) / STAR_TEETH]);
+  if (longTooth !== undefined) {
+    const footAngle = Math.asin(longTooth.footWidth / 2 / inner);
+    corners[0] = [longTooth.reach, 0];
+    corners[1] = [inner, footAngle];
+    corners[corners.length - 1] = [inner, -footAngle];
+  }
+  context.save();
+  context.beginPath();
+  for (const [radius, angle] of corners) context.lineTo(centre + radius * Math.cos(angle), centre + radius * Math.sin(angle));
+  context.closePath();
+  context.fillStyle = inkOf('hunt');
+  context.fill();
+  // clip 之后描边只有向里的一半画出来
+  context.clip();
+  for (const { role, depth } of STAR_RIMS) {
+    context.strokeStyle = inkOf(role);
+    context.lineWidth = depth * 2;
+    context.stroke();
+  }
+  context.restore();
+}
+
+// 一滴汗珠：尖端朝着中心，圆的一端朝外。尺寸是到中心的距离，连黑边在内在 66 与 100 之间
+const DROP = { tip: 70, centre: 86, radius: 10, edge: 4, angles: [-32, 0, 32] };
+
+function drawDrops(context, centre) {
+  // 从圆心看，尖端到圆的两条切线的切点与尖端方向的夹角
+  const tangent = Math.acos(DROP.radius / (DROP.centre - DROP.tip));
+  context.lineJoin = 'round';
+  context.lineWidth = DROP.edge * 2;
+  context.strokeStyle = inkOf('playerOne');
+  context.fillStyle = inkOf('playerTwo');
+  for (const angle of DROP.angles) {
+    context.save();
+    context.translate(centre, centre);
+    context.rotate((angle * Math.PI) / 180);
+    context.beginPath();
+    context.moveTo(DROP.tip, 0);
+    context.arc(DROP.centre, 0, DROP.radius, Math.PI + tangent, Math.PI - tangent);
+    context.closePath();
+    context.stroke();
+    context.fill();
+    context.restore();
+  }
+}
+
 // 追与跑的标记，都以动物或者 pad 的中心为中心。'star-hunter' 的长齿与 'runner-drops' 都指向 +x
 function createHuntTextures(scene) {
-  createCanvasTexture(scene, 'star-hunter', 300, 300, (context) => {
-    fillCircle(context, inkOf('hunt'), 150, 150, 90);
-    context.fillRect(150, 140, 140, 20);
-  });
-  createCanvasTexture(scene, 'star-pad', 164, 164, (context) => fillCircle(context, inkOf('hunt'), 82, 82, 78));
-  createCanvasTexture(scene, 'runner-drops', 220, 220, (context) => fillCircle(context, inkOf('playerTwo'), 190, 110, 14));
+  createCanvasTexture(scene, 'star-hunter', 300, 300, (context) =>
+    drawStar(context, 150, { inner: 72, outer: 100, longTooth: { reach: 148, footWidth: 52 } }),
+  );
+  createCanvasTexture(scene, 'star-pad', 164, 164, (context) => drawStar(context, 82, { inner: 58, outer: 80 }));
+  createCanvasTexture(scene, 'runner-drops', 220, 220, (context) => drawDrops(context, 110));
   createCanvasTexture(scene, 'circle-row', 600, 116, (context) => {
     context.fillStyle = inkOf('playerOne');
     context.fillRect(0, 0, 600, 116);
