@@ -23,6 +23,8 @@ const RISE_MILLISECONDS = 160;
 const LEAN_DEGREES = 10;
 // 光熄灭的人的机器部分倒向一边，它的中心最后在 y
 const PART_TURN = { fromMilliseconds: 250, milliseconds: 300, degrees: 80, y: 409 };
+// 切好的果子的两半：每一半先离开中间 gap 像素，转 degrees 度，再移动 travelX 与 travelY 到机器部分那里
+const HALF_FRUIT = { gap: 26, degrees: 12, travelX: 92, travelY: -150, endScale: 0.4 };
 
 // 一次闪光之后这么久之内的光芒与完整的 ink 省略；光柱在街上的时候与它离开之后的 AFTER_SWEEP_MILLISECONDS 里也省略
 const FLASH_REST_MILLISECONDS = 334;
@@ -35,7 +37,7 @@ const AFTER_SWEEP_MILLISECONDS = 300;
 //   words      显示片刻的文字，例如 "+10"
 //   figure     得到 words 的那个图形，words 出现在它的上方或者下方
 //   notice     显示 words 的一个 text，它有自己的位置
-//   way        果子的种类，cutNumber 是这一件果子的第几刀
+//   way        果子的种类，cutNumber 是这一件果子的第几刀，isLastCut 表示它是最后一刀
 //   knife      刀的图形，它自己的 homeX 与 homeY 是平时的位置
 //   target     放大片刻的图形或者文字
 //   neighbour  一个邻居的图形，一个 container
@@ -63,7 +65,7 @@ export function addSparks(scene) {
 }
 
 // 减少动态效果时这种 effect 没有画面，所以使用它的事件同时有别的 effect。单元测试检查这一点
-export const MOTION_ONLY_EFFECTS = ['shake', 'shards', 'coins', 'takeFruit', 'shakeCoins', 'jumpDots', 'partHalves', 'hop', 'flinch', 'closeWindows', 'changeStreet'];
+export const MOTION_ONLY_EFFECTS = ['shake', 'shards', 'coins', 'takeFruit', 'shakeCoins', 'jumpDots', 'fruitHalves', 'partHalves', 'hop', 'flinch', 'closeWindows', 'changeStreet'];
 
 // 墙上的光与街道读取的几个动作，scene 用 clock.elapsed(key) 知道它们经过了多久
 export const servedKey = (seat) => `served ${seat}`;
@@ -224,6 +226,23 @@ export const EFFECTS = {
     if (!prefersReducedMotion()) scene.clock.run(HALVES_KEY, milliseconds);
   },
 
+  // 最后一刀之后，果子的两半分开，然后飞向买它的人的机器部分，一边飞一边变小
+  fruitHalves(scene, { milliseconds, holdMilliseconds }, { x, y, way, isLastCut }) {
+    if (!isLastCut || prefersReducedMotion()) return;
+    const halves = [-1, 1].map((side) => ({ side, image: scene.add.image(x, y, fruitTexture(way)).setDepth(TAKEN_FRUIT_DEPTH) }));
+    for (const { side, image } of halves) image.setCrop(side < 0 ? 0 : image.width / 2, 0, image.width / 2, image.height);
+    const show = (elapsed) => {
+      const share = easeIn(clampShare((elapsed - holdMilliseconds) / (milliseconds - holdMilliseconds)));
+      for (const { side, image } of halves) {
+        image
+          .setPosition(x + side * HALF_FRUIT.gap * (1 - share) + HALF_FRUIT.travelX * share, y + HALF_FRUIT.travelY * share)
+          .setAngle(side * HALF_FRUIT.degrees)
+          .setScale(1 - (1 - HALF_FRUIT.endScale) * share);
+      }
+    };
+    scene.clock.run(halves, milliseconds, show, () => halves.forEach(({ image }) => image.destroy()));
+  },
+
   // 刀前面的人跳一下，或者躲一下。架子的前面没有人，那时 neighbour 是 null
   hop(scene, settings, { neighbour }) {
     if (neighbour !== null) playShortAct(scene, neighbour, 'hop');
@@ -258,9 +277,10 @@ export const EFFECTS = {
     leave(scene, neighbour, seat, 'served');
   },
 
-  // 没有等到光的邻居沉下去，他的后面有一根柱子。他的机器部分独自留在柜台上，倒向一边，最后也不见了
+  // 没有等到光的邻居沉下去，他的后面有一根柱子，他想要的果子不再显示。他的机器部分独自留在柜台上，倒向一边，最后也不见了
   leaveDark(scene, { milliseconds }, { neighbour, seat }) {
     scene.clock.run(lostKey(seat), milliseconds);
+    neighbour.getData('want').setVisible(false);
     const part = neighbour.getData('part');
     const homeY = part.y;
     leave(scene, neighbour, seat, 'lost', (elapsed) => {

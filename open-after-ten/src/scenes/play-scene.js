@@ -431,7 +431,8 @@ export class PlayScene extends Phaser.Scene {
       },
       cut: () => {
         const { way, cutNumber, isHelped, paid } = happening;
-        happen(this, isHelped ? 'handCut' : 'cut', { x: this.placeX(place), y: BOARD_Y, way, cutNumber, knife: this.knife, neighbour: this.neighbourFigures[place] ?? null });
+        const isLastCut = cutNumber === this.rules.ways[way].cuts;
+        happen(this, isHelped ? 'handCut' : 'cut', { x: this.placeX(place), y: BOARD_Y, way, cutNumber, isLastCut, knife: this.knife, neighbour: this.neighbourFigures[place] ?? null });
         if (paid > 0) happen(this, 'stockPaid', { notice: this.boardTextAt(place), words: t('stockPaid', { coins: paid }) });
       },
       dull: () => happen(this, 'dull', { x: this.placeX(place), y: BOARD_Y, knife: this.knife, neighbour: this.neighbourFigures[place] ?? null, notice: this.boardTextAt(place), words: t('cutMissed') }),

@@ -26,8 +26,8 @@ export const EVENTS = {
   greeting: { sound: 'choose', effects: { notice: { milliseconds: 2500 } } },
   farewell: { sound: 'visit', effects: { notice: { milliseconds: 4000 } } },
   // clean cut：刀在光经过的时候落下。Wenna 的手一起切的时候使用 handCut
-  cut: { sound: 'cut', effects: { chop: { milliseconds: 60 }, rays: { milliseconds: 420 }, shards: { count: 16 }, partHalves: { milliseconds: 160 }, hop: {} } },
-  handCut: { sound: 'cut', effects: { chop: { milliseconds: 60 }, rays: { milliseconds: 420 }, shards: { count: 28 }, partHalves: { milliseconds: 160 }, hop: {} } },
+  cut: { sound: 'cut', effects: { chop: { milliseconds: 60 }, rays: { milliseconds: 420 }, shards: { count: 16 }, fruitHalves: { milliseconds: 420, holdMilliseconds: 160 }, partHalves: { milliseconds: 160 }, hop: {} } },
+  handCut: { sound: 'cut', effects: { chop: { milliseconds: 60 }, rays: { milliseconds: 420 }, shards: { count: 28 }, fruitHalves: { milliseconds: 420, holdMilliseconds: 160 }, partHalves: { milliseconds: 160 }, hop: {} } },
   // dull cut：刀在别的时候落下，然后卡住，与 tuning.js 的 stuckSeconds 一样久
   dull: { sound: 'dull', effects: { stick: { milliseconds: 600 }, cracks: { milliseconds: 600 }, flinch: {}, notice: { milliseconds: 600 } } },
   // 切 sealed 的第一刀付出进货的钱

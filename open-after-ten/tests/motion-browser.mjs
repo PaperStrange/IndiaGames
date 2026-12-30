@@ -234,6 +234,10 @@ const RULES = {
     checkAnswer(check, answer, { milliseconds: 100, share: 0.06, isStill: true });
     const coins = (await readObjects(usual.page, 'coin')).filter(({ visible }) => visible);
     check('the coins on their way at 350 ms', coins.length === 8 && coins.every(({ x, y }) => x < seatX[1] + 92 && y < 407), `${coins.length}, the first at ${coins[0]?.x.toFixed(0)}, ${coins[0]?.y.toFixed(0)}`, '8 between the part and (100, 52)');
+    const readHalves = async () => (await readObjects(usual.page, 'fruit-wild')).filter(({ visible, angle }) => visible && Math.abs(Math.round(angle)) === 12);
+    const halves = await readHalves();
+    const areOnTheirWay = halves.length === 2 && halves.every(({ x, y, scale }) => x > seatX[1] && x < seatX[1] + 92 && y > 406 && y < 556 && scale < 1);
+    check('the two halves of the fruit on their way at 350 ms', areOnTheirWay, `${halves.length} at ${halves.map(({ x, y }) => `${x.toFixed(0)}, ${y.toFixed(0)}`).join(' and ')}`, '2 between the board and the part');
     const readMoment = () =>
       usual.page.evaluate(() => {
         const { children, coinsText } = window.game.scene.getScene('play');
@@ -242,6 +246,8 @@ const RULES = {
     const early = await readMoment();
     await usual.stepper.step(stepAt(500 - 350));
     const late = await readMoment();
+    const halvesLeft = (await readHalves()).length;
+    check('the halves are gone', halvesLeft === 0, `${halvesLeft} at 500 ms`, 'none after 420 ms');
     check('the frame around the new window', early.frames.length === 0 && late.frames.join() === '80 x 64', `${early.frames.length} at 350 ms, ${late.frames.join()} at 500 ms`, 'one of 80 x 64 from 480 ms');
     check('the count of the coins grows while they arrive', late.scale === 1.25, `${late.scale} at 500 ms`, '1.25');
     const calm = await act(still, screen, { change: GLOW_AT_KNIFE, press: KEYS.act, readAt: [67, 100] });
@@ -281,8 +287,12 @@ const RULES = {
         const figure = window.game.scene.getScene('play').leavingFigures.find(({ active }) => active);
         if (figure === undefined) return null;
         const part = figure.getData('part');
-        return { angle: part.angle, y: figure.y + part.y, isBodyShown: figure.list.some((object) => object !== part && object.visible && object.y < 80 && object.texture.key.startsWith('person-')) };
+        const isShown = (start) => figure.list.some((object) => object.visible && object.texture.key.startsWith(start));
+        return { angle: part.angle, y: figure.y + part.y, isRingShown: isShown('alarm'), isWantShown: isShown('want'), isBodyShown: figure.list.some((object) => object !== part && object.visible && object.y < 80 && object.texture.key.startsWith('person-')) };
       });
+    const early = await readPart();
+    const isPartAlone = early !== null && !early.isRingShown && !early.isWantShown;
+    check('no ring of alarm and no wanted fruit around the part at 250 ms', isPartAlone, `ring ${early?.isRingShown}, wanted fruit ${early?.isWantShown}`, 'both hidden');
     await usual.stepper.step(stepAt(880) - stepAt(250));
     const part = await readPart();
     check('the part lies alone on the counter at 880 ms', part !== null && Math.round(part.angle) === 80 && Math.round(part.y) === 409, part === null ? 'gone' : `${part.angle.toFixed(0)} degrees at y ${part.y.toFixed(0)}`, '80 degrees at y 409');

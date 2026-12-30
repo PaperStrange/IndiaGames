@@ -424,7 +424,8 @@ export function addNeighbourFigure(scene, x, y, { person, part }) {
     const way = current.way ?? 'sealed';
     const light = personLight(way, litCount, isInDark);
     image.setTexture(partTexture(part, way, litCount)).setAlpha(isBlinking ? 0.45 : 1);
-    alarm.setVisible(mood === 'worried' && !isBlinking);
+    // 光熄灭的人的机器部分倒向一边，亮边不跟着它，所以那时没有亮边
+    alarm.setVisible(mood === 'worried' && !isBlinking && act.name !== 'lost');
     arm.setTexture(armTexture(light));
     showPerson(light);
     return figure;
