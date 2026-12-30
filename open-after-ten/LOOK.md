@@ -461,7 +461,7 @@ Checks: the wild fruit covers 1.4% of the picture or more. Four tones each cover
 | C1 to C9 in House lights | done in 0.3.0 | 114 rules of `node tests/light-browser.mjs` pass at `20fac37` |
 | The time of a frame in 0.3.0 | the figure to beat | 15.6 to 16.5 ms with three people, of which the ground takes 10.8 |
 | L1 to L8 | done | every rule of `node tests/looks-browser.mjs` passes; L6 also in `node tests/look-browser.mjs <id>` |
-| L3 | done | darker than 20: 62%, 19%, 3%; lighter than 72: 4%, 5%, 84%; chroma of 40 or more: 1%, 87%, 40%; mean lightness 26, 34, 80. Between two looks 46, 76 and 91 with three people, 50, 90 and 103 on the title |
+| L3 | done | in the order of the table of L3: darker than 20: 62.5%, 19.5%, 2.6%; lighter than 72: 4.1%, 5.8%, 82.6%; chroma of 40 or more: 1.6%, 86.4%, 40.1%; mean lightness 25.4, 33.6, 79.4. Between two looks 46, 76 and 91 with three people, 50, 90 and 103 on the title |
 | L4 | done | the beam moves 57 in 230 rows; 55% of its area at 4 blocks; three beams light 38% of the wall at 8 blocks and 12% at 2; the narrowest dark column is 33 |
 | L5 | done | 8, 5, 2 and 1 rings; the lit half of three faces is 10 to 14 steps darker; the sweep holds 128 pixels of the dark ink at y 400 |
 | P1 to P9, M1 to M7, F1 to F12 | open | the contrasts and shares marked as calculated |
