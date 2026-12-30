@@ -218,7 +218,7 @@ It starts from the owner's own picks: slanted shapes and heavy black (cards A-10
 | Houses | black shapes in `houseFar` and `house`, the first one in `houseFar` |
 | Wall | `wall` with slanted stripes in one more step, `wallStripe` `#5a1fc0`, 32 wide, every 128 |
 | Patch of light | a beam from y 232 to the counter, with its centre at seat + 24 on the counter. It reaches 10 + 9.75 × blocks to each side, and 90% of that for a person who is not faced. The inner half has step 2. Smooth edges. It ends at x 1200. |
-| Pool | a slanted shape with the sizes of House lights' pool, in `wood1` and `wood2`, with a line of 4 in `coralWall1` around it |
+| Pool | a slanted shape with the sizes of House lights' pool, in `wood1` and `wood2`, with a line of 4 in `coralWall1` around it. Its outer step ends at y 656, above the lessons and the words of the look |
 | Counter | slats in `wood1`, 32 wide, every 128, with the lean of the wall |
 | Windows | `quietCoral` and `quietMint`; full ink when the rent is paid |
 | Footlights | triangles, 16 wide, one in four in cream |
@@ -272,7 +272,7 @@ Five colours carry it: sulphur green, pink, crimson, blue, and a violet that is 
 | Patch of light | the oval of House lights in `coralWall1` or `mintWall1`, and in it one ring of 5 in step 2 for each block that is left; ring k has the radius reach × √(k ÷ 8), where reach belongs to 8 blocks. Smooth edges. |
 | Pool | two smooth ovals with the sizes of House lights' pool, each with a line of 4 in `coralWall2` |
 | Counter | `wood`, flat, with its seam in `navy` |
-| Windows | `quietCoral`, `quietMint`; a dark pane is a pale one here |
+| Windows, door | `quietCoral`, `quietMint`; a dark pane is a pale one here. Each window and the door have a line of 4 in `slate` around them |
 | Footlights | as in House lights, one in four in the dark ink |
 | Edge of figures | the pale edge of 4; on the clothes, every second row of blocks on the shade side takes `personDeep` (`personStyle.rows`) |
 | Sweep | the beam on the wall in the dark ink at full strength |
@@ -458,7 +458,11 @@ Checks: the wild fruit covers 1.4% of the picture or more. Four tones each cover
 |---|---|---|
 | C1 to C9 in House lights | done in 0.3.0 | 114 rules of `node tests/light-browser.mjs` pass at `20fac37` |
 | The time of a frame in 0.3.0 | the figure to beat | 15.6 to 16.5 ms with three people, of which the ground takes 10.8 |
-| P1 to P9, L1 to L8, M1 to M7, F1 to F12 | open | the contrasts and shares marked as calculated; nothing is drawn yet |
+| L1 to L8 | done | every rule of `node tests/looks-browser.mjs` passes; L6 also in `node tests/look-browser.mjs <id>` |
+| L3 | done | darker than 20: 62%, 19%, 3%; lighter than 72: 4%, 5%, 84%; chroma of 40 or more: 1%, 87%, 40%; mean lightness 26, 34, 80. Between two looks 46, 76 and 91 with three people, 50, 90 and 103 on the title |
+| L4 | done | the beam moves 57 in 230 rows; 55% of its area at 4 blocks; three beams light 38% of the wall at 8 blocks and 12% at 2; the narrowest dark column is 33 |
+| L5 | done | 8, 5, 2 and 1 rings; the lit half of three faces is 10 to 14 steps darker; the sweep holds 128 pixels of the dark ink at y 400 |
+| P1 to P9, M1 to M7, F1 to F12 | open | the contrasts and shares marked as calculated |
 
 ## Rules that a program may read wrongly
 

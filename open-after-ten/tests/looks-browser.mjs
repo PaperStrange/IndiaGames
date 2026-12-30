@@ -13,7 +13,22 @@ import { personRects } from '../src/people.js';
 import { createNeighbour, createRoundState } from '../src/rules.js';
 import { TUNING } from '../src/tuning.js';
 import { createLedger, rulesOfNight } from '../src/week.js';
-import { areaOf, both, boundsOf, boundsOfPieces, contrastOf, labOf, lightnessOf, listColors, maskOfBoxes, maskOfColors, meanLightness, without } from './light-measures.mjs';
+import {
+  areaOf,
+  both,
+  boundsOf,
+  boundsOfPieces,
+  contrastOf,
+  labOf,
+  largestRectangleWithoutEdge,
+  lightnessOf,
+  listColors,
+  maskOfBoxes,
+  maskOfColors,
+  meanLightness,
+  shareOfCalmCells,
+  without,
+} from './light-measures.mjs';
 import { openScreen } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
 import { assertBuildIsCurrent, builtFileUrl, CHECKED_MODE, pressLookKey } from './play.mjs';
@@ -58,7 +73,7 @@ function check(rule, isWithin, measured, limit) {
 
 // ---- 画面 ----
 
-// 三个不同的人，blocks 是各自还亮着几块，刀在中间的人前面
+// 三个不同的人，blocks 是各自还亮着几块，null 是空着的位置，刀在中间的人前面
 function threePeople(blocks) {
   const ledger = createLedger(TUNING, () => 0.999);
   const rules = rulesOfNight(TUNING, ledger.week);
@@ -67,6 +82,7 @@ function threePeople(blocks) {
     { person: 'stranger-1', part: 'leg', way: 'sealed' },
     { person: 'stranger-3', part: 'eye', way: 'wild' },
   ].map((identity, seat) => {
+    if (blocks[seat] === null) return null;
     const neighbour = createNeighbour(identity, rules);
     return { ...neighbour, lightSecondsLeft: (neighbour.lightSeconds * blocks[seat]) / FULL_BLOCKS - 0.01 };
   });
@@ -77,7 +93,7 @@ function threePeople(blocks) {
     ledger,
     learned: ['cut', 'turn', 'sealed', 'ready'],
     data: { mode: CHECKED_MODE, inputs: ['keys'] },
-    stage: { round, happenings: seats.map((neighbour, seat) => ({ id: 'arrive', seat, neighbour })) },
+    stage: { round, happenings: seats.flatMap((neighbour, seat) => (neighbour === null ? [] : [{ id: 'arrive', seat, neighbour }])) },
   };
 }
 
@@ -233,6 +249,21 @@ async function readLook(usePage, look) {
     check(`L3 ${look.id}, the mean lightness`, isIn(measured.lightness, limits.lightness), measured.lightness.toFixed(1), describeLimit(limits.lightness, String));
   });
   return reading;
+}
+
+// 街道上没有大片空着的地方，也留下安静的地方（LOOK.md 的 C5）。House lights 的同一条规则在 light-browser.mjs 里
+async function checkCalm(usePage, look, smallestCalmShare) {
+  await usePage(look, async ({ page, open }) => {
+    const readings = [];
+    for (const [name, blocks] of [['nobody', [null, null, null]], ['one person', [null, 8, null]], ['three people', [8, 5, 2]]]) {
+      await open(threePeople(blocks));
+      const picture = await page.evaluate(() => window.readWhole());
+      readings.push({ name, flat: largestRectangleWithoutEdge(picture, 64, 480).share, calm: shareOfCalmCells(picture) });
+    }
+    const describe = (part) => readings.map((reading) => `${reading.name} ${percent(reading[part])}`).join(', ');
+    check(`C5 ${look.id}, the largest rectangle without an edge between y 64 and the counter`, readings.every(({ flat }) => flat <= 0.1), describe('flat'), '10% of the picture or less');
+    check(`C5 ${look.id}, the cells without edges`, readings.every(({ calm }) => calm >= smallestCalmShare), describe('calm'), `${percent(smallestCalmShare)} or more`);
+  });
 }
 
 function checkApart(readings) {
@@ -470,6 +501,8 @@ try {
   checkApart(readings);
   await checkLoudSlant(usePage);
   await checkNegative(usePage);
+  await checkCalm(usePage, loudSlant, 0.2);
+  await checkCalm(usePage, negative, 0.3);
   await checkInputs(usePage, loudSlant, { lossInk: 'navy', isRing: false });
   await checkInputs(usePage, negative, { lossInk: 'slate', isRing: true });
   checkFloors();

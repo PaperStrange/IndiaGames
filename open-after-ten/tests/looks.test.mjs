@@ -4,6 +4,8 @@ import { resources } from '../src/locales.js';
 import { checkLook, chooseLook, nextLook, REQUIRED_STEPS, ROLES, TEXT_ROLES } from '../src/look.js';
 import { houseLights } from '../src/looks/house-lights.js';
 import { GAME_LOOK_ID, LOOKS } from '../src/looks/index.js';
+import { createStreetLook } from '../src/looks/street.js';
+import { contrastOf, lightnessOf } from './light-measures.mjs';
 
 const without = (object, key) => Object.fromEntries(Object.entries(object).filter(([name]) => name !== key));
 
@@ -40,6 +42,35 @@ test('the steps of light of House lights are the mixtures of its look record', (
     wildFlesh2: '#a9574e',
     meterRest: '#88857e',
   });
+});
+
+test('a description of a street look stops at a missing ink and at a part that the street does not have', () => {
+  const { id, nameKey, inks } = houseLights;
+  assert.throws(() => createStreetLook({ id, nameKey, inks: without(inks, 'coral') }), /look "house-lights": inks\.coral is missing/);
+  assert.throws(() => createStreetLook({ id, nameKey, inks, parts: { moon() {} } }), /look "house-lights": parts\.moon is not a part of the street/);
+});
+
+// LOOK.md 的 L6，由颜色计算。画面上的对比度由 look-browser.mjs 量
+test('in every look text, figures, the glow and the lit steps keep their contrast', () => {
+  for (const { id, inks, steps } of LOOKS) {
+    const colors = { ...inks, ...steps };
+    const hold = (over, under, floor) => {
+      const measured = contrastOf(colors[over], colors[under]);
+      assert.ok(measured >= floor, `${id}: ${over} on ${under} has ${measured.toFixed(2)} to 1, the floor is ${floor}`);
+    };
+    for (const ground of ['navy', 'wood', 'wood1', 'wood2', 'wall', 'wallStripe', 'house', 'houseFar', 'grey']) hold('cream', ground, 4.5);
+    for (const person of ['slate', ...Object.keys(steps).filter((name) => /^person(Shade|Coral|Mint)/.test(name))]) hold(person, 'navy', 3);
+    for (const flesh of ['wildFlesh1', 'wildFlesh2', 'quietMint']) hold('cream', flesh, 3);
+    for (const fruit of ['coral', 'mint']) for (const ground of ['wood', 'wood1', 'wood2']) hold(fruit, ground, 3);
+    hold('slate', 'wall', 3);
+    // 光的每一级离墙更远，方向在一个 look 里只有一个：Negative 的光比墙深，另外两个的光比墙亮
+    const wall = lightnessOf(steps.wall);
+    const direction = id === 'negative' ? -1 : 1;
+    for (const way of ['coral', 'mint']) {
+      const [first, second] = [1, 2].map((level) => (lightnessOf(steps[`${way}Wall${level}`]) - wall) * direction);
+      assert.ok(first > 0 && second > first, `${id}: ${way}Wall1 and ${way}Wall2 lead away from the wall by ${first.toFixed(1)} and ${second.toFixed(1)}`);
+    }
+  }
 });
 
 test('?look= chooses a look, and without it the game uses its own', () => {

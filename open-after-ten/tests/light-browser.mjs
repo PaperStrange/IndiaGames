@@ -583,9 +583,18 @@ const CHANGES = {
       const groundBefore = await readGround(page);
       const lightsBefore = [0, 1, 2].map((seat) => patchOf(groundBefore, seat));
       const poolOf = (ground) => areaOf(within(ground, LIT_WOOD, WOOD));
-      // 每个位置上的人的身体与手臂上照着光的面积
+      // 每个位置上的人的身体与手臂上照着光的面积。C1 到 C9 读静止的人：读的时候 scene 停着，每个人回到静止的姿势，
+      // 他的光是 scene 在停下之前决定的
       const readBodies = async () => {
+        await page.evaluate(() => {
+          const { play, figures } = window.thingsOf();
+          play.scene.pause();
+          for (const figure of figures) figure.setAct('none', 0).setSunk(0).setRest({ seconds: 0, gaze: 'down', isStill: true });
+        });
         const bodies = await page.evaluate(() => (({ figures, partsOf }) => window.readAlone(figures.flatMap((figure) => [...partsOf(figure).body, ...figure.list.filter(({ texture }) => texture.key.startsWith('arm'))])))(window.thingsOf()));
+        await page.evaluate(() => {
+          window.thingsOf().play.scene.resume();
+        });
         return seatX.map((x) => areaOf(within(bodies, LIT_BODY, { x: x - 144, y: 0, width: 320, height })));
       };
       const [poolBefore, bodiesBefore] = [poolOf(groundBefore), await readBodies()];
