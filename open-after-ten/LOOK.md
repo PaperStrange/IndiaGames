@@ -78,7 +78,7 @@ Checks: five or six colours cover 90% of a face with light on it, four or five o
 
 ### C5. A street that the light finds
 
-Six houses with the ledge at y 224 to 232, one door frame in grey and brick courses inside a patch. Houses 3 and 5 take a second ink, slate at 20% in navy (`#212c50`); house 2 has a stepped gable, house 4 a chimney, and the tallest roof stands at y 80. The wall corners stand between the people, at x 252, 576 and 896. The door stands at x 1208 to 1272, y 236 to 476, in the last house. Its window is x 1224 to 1256, y 284 to 332, dark while a night runs and lit in cream during a farewell. The sign hangs above it with its right end at x 1272. Osric's gift stands on a roof, centre (1026, 106), clear of every window and of the volume line. The bell and its frame are slate with a cream clapper; the stall has a slate frame and canopy with coral fruit. The window of the door has a grey cross, 4 wide. The fine of the meter stands at y 204.
+Six houses with the ledge at y 224 to 232, one door frame in grey and brick courses inside a patch. Houses 3 and 5 take a second ink, slate at 20% in navy (`#212c50`); house 2 has a stepped gable, house 4 a chimney, and the tallest roof stands at y 80. The wall corners stand between the people, at x 252, 576 and 896. The door stands at x 1208 to 1272, y 236 to 476, in the last house. Its window is x 1224 to 1256, y 284 to 332, dark while a night runs and lit in cream during a farewell. The sign hangs above it with its right end at x 1272. Osric's gift stands on a roof, centre (1026, 106), clear of every window and of the volume line. The bell and its frame are slate with a cream clapper; the stall has a slate frame and canopy with coral fruit. The window of the door has a grey cross, 4 wide. The fine of the meter stands at y 201 and its dots at y 173.
 
 Checks: every window inside a house. Three roof heights or more, neighbouring houses in different inks, nothing of a house above y 76. No wall corner within seat − 136 to seat + 164. Cream on 5% or less of the bell. No cream piece in the door larger than 14 × 24. 8 pixels or more between the fine and the ledge in three languages. Largest rectangle without an edge between y 64 and 476: 10% of the picture or less with nobody, one person and three. 30% or more of the cells without edges. Slate 3 to 1 on the wall. The window of the door is visible in full on a full night with a farewell.
 
@@ -98,7 +98,7 @@ Checks: head 184 to 200 high (26% to 28% of the picture), shoulders 64 or more. 
 
 As the direction describes it. On the title the name stands at y 168 and its line at y 268. The morning light at the door lies in x 1144 to 1280, y 232 to 476, in the one cream step, and goes when the shop opens.
 
-Checks: pixels in named light steps above zero on the title, in play, on the morning page and on every page of the ledger. Every text on a lit step keeps 4.5 to 1.
+Checks: pixels in named light steps above zero on the title, in play, on the morning page and on every page of the ledger. Every text on a lit step keeps 4.5 to 1, a pulsing line also at its weakest moment (`alpha` 0.75). The first news line of the morning begins at y 236 or below, clear of the ledge, with 12 pixels or more between the lines in three languages.
 
 ### C9. The fruit holds the light
 
