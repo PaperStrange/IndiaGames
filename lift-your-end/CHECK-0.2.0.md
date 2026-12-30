@@ -6,9 +6,7 @@ By the game master, 30 December 2026, on `2cc68425`. Figures marked [T] come fro
 
 The way for the first pulls and the truck values (450, gaps 1.9 to 2.1) stay. By weight:
 
-1. **The closed lane tells the partner to stand still** (`src/locales.js`). When both hold their keys apart, nothing moves and nothing counts, and no text says so.
-   - `pullTaskTwo`: "Player 2: walk!⏎Player 1: hands off!"
-   - `pullTaskOne`: "Now player 1: walk!⏎Player 2: hands off!"
+1. **The closed lane tells the partner to stand still** (`src/locales.js`). When both hold their keys apart, nothing moves and nothing counts, and no text says so. `pullTaskTwo`: "Player 2: walk!⏎Player 1: hands off!"; `pullTaskOne`: "Now player 1: walk!⏎Player 2: hands off!"
 2. **Player 1 gets room for the pull** (`src/tuning.js`, `src/rules.js`). After a pull of exactly 60 player 1 has about 70 pixels to the left edge, and any push back takes from it. `closedLane.pullDistance: 60` becomes `closedLane.pullDistances: [40, 60]` (player 1, player 2). Test 2 of the build list then expects `laneOpens` after 40 pixels of player 1.
 3. **The words "too tight to wait" go** (`src/locales.js`), because a level pane can pass (answer 4). `newTrucks`: "New: fast trucks! Turn first, then cross". It also says where the turn belongs: on the kerb.
 4. **The lesson at the side names the order** (`src/locales.js`). `lessonTurn`: "{{control}}:⏎turn the glass first,⏎then cross together".
@@ -16,8 +14,7 @@ The way for the first pulls and the truck values (450, gaps 1.9 to 2.1) stay. By
 6. **A shorter line in the closed lane** (`src/locales.js`). `newPulls`: "No cars yet: nothing can break". A newcomer has nothing to compare "New" with, and the title already carries the news.
 7. **The record** (`DESIGN.md`, head line 2, "The named rounds"). "A level pane wins 0%" holds for the programs of table 9. Beside it belongs: "a pair that runs right behind the truck with a level pane wins 39% (practised), 12% (strangers), 9% (clumsy strangers) [G]".
 
-When time allows for one alone, repair 1 goes first. Repairs 1, 3, 4 and 6 are text alone.
-
+Repairs 1, 3, 4 and 6 are text alone.
 ## 1. The first pulls
 
 Sound. Player 2 first is right: player 2 stands at the front with 270 pixels to walk, player 1 has 1 pixel behind at the start [A]. The pull of player 1 then brings the pair back to the kerb before the cars come.
@@ -54,7 +51,7 @@ It is there from the first picture, and trucks are already on the road. It shows
 - *Level over all three lanes in one run:* 0% practised and strangers [G].
 - *Level, right behind the truck, with a stop on the islands:* 39%, 12% and 9%, against 95%, 48% and 28% to 31% with the turn [G, T]. It needs 1.6 s of a free 1.8 to 2.0 s, and no truck broke a pane of a practised pair. The losses come from the car lane. The program is simple, so a better one can win more.
 
-Turning stays the best plan found, by 56 points practised and 37 strangers. The friends who "would like to wait for chance" keep a way that sometimes works. Tighter gaps close it at the cost of the turn: at 1.7 to 1.8 s the level run falls to 13% and 4%, the turn to 83% and 30% [G]. So 1.9 to 2.1 stays.
+Turning stays the best plan found, by 56 points practised and 37 strangers. The friends who "would like to wait for chance" keep a way that sometimes works. Tighter gaps close it at the cost of the turn: at 1.7 to 1.8 s the level run drops to 13% and 4%, the turn to 83% and 30% [G]. So 1.9 to 2.1 stays.
 
 ## 5. Do people still fail at first?
 
