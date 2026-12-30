@@ -340,7 +340,7 @@ const KNIFE_DRAWINGS = {
 // ---- 窗户的颜色 ----
 
 // 窗户的左上角：一夜里每座房子有自己的几扇，标题画面与账本上它们排成两排
-const HOUSE_WINDOWS = HOUSES.flatMap(({ columns, rows }) => rows.flatMap((top) => columns.map((left) => ({ left, top }))));
+export const HOUSE_WINDOWS = HOUSES.flatMap(({ columns, rows }) => rows.flatMap((top) => columns.map((left) => ({ left, top }))));
 function gridWindows(top) {
   const { rowCount, columnCount, spacingX, spacingY } = WINDOW_GRID;
   const firstLeft = (SCREEN_WIDTH - (columnCount - 1) * spacingX - WINDOW.width) / 2;

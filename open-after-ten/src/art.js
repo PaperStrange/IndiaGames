@@ -1,3 +1,4 @@
+import { drawEffectTextures } from './effects-art.js';
 import { t } from './i18n.js';
 import { chooseLook } from './look.js';
 import { PARTS, WAYS } from './neighbours.js';
@@ -529,6 +530,7 @@ export function createTextures(scene) {
   createWantTextures(graphics);
   createFruitTextures(graphics);
   createShopTextures(graphics);
+  drawEffectTextures(graphics, PALETTE);
 
   graphics.fillStyle(PALETTE.spark).fillCircle(4, 4, 4);
   graphics.generateTexture('spark', 8, 8);

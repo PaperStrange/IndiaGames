@@ -30,12 +30,14 @@ import {
   onPadPress,
   PAD_BUTTONS,
 } from '../controls.js';
-import { addSparks, happen } from '../feel.js';
+import { BEAM_EDGE } from '../effects-art.js';
+import { addSparks, arrivalKey, fullInkKey, happen, lostKey, servedKey } from '../feel.js';
 import { t } from '../i18n.js';
 import { addLessons } from '../lessons.js';
 import { MODE_GOAL_KEYS } from '../modes.js';
 import { openMorning } from '../morning.js';
-import { prefersReducedMotion } from '../motion.js';
+import { HOUSE_WINDOWS, WINDOW } from '../looks/street.js';
+import { breathGrowth, breathSeconds, closeShare, createClock, openShare, prefersReducedMotion } from '../motion.js';
 import { NAMED_NEIGHBOURS, STRANGERS } from '../neighbours.js';
 import { createNightRules, NIGHTS } from '../nights.js';
 import {
@@ -96,6 +98,9 @@ const SPOT = { x: 640, restX: 488, y: 206, travelX: 300, travelY: 3, scale: 0.7 
 const BEAM_ALPHA = 0.35;
 // 光柱的中心离开一个位置这么远之后，那里的光回来，新的一件果子放上案板
 const SWEPT_DISTANCE = 60;
+// 墙上的光在有人到来的时候打开、在光熄灭的时候收起来需要多久
+const OPENING_MILLISECONDS = 220;
+const CLOSING_MILLISECONDS = 200;
 const SHELF_Y = 268;
 // 电表的消息在最上面一行的下面，光圈在消息的下面找，所以两者同时看得见；说的话在窗户的下面、邻居的上面。
 // 说的话从 NOTICE_LEFT 开始，架子在它的左边；消息在画面的中间，两边是电表与 Osric 留下的东西
@@ -143,6 +148,8 @@ export class PlayScene extends Phaser.Scene {
     this.inputs = data.inputs;
     this.ledger = this.registry.get('ledger');
     this.reducedMotion = prefersReducedMotion();
+    // 画面上的动作的时间，规则不读取它
+    this.clock = createClock(this);
     this.ending = null;
     this.updateGround = addGround(this, 'play');
     addVolumeKeys(this);
@@ -153,6 +160,8 @@ export class PlayScene extends Phaser.Scene {
     this.prepareNight(this.ledger.week);
     // neighbourFigures[seat] 是坐在这个位置的邻居的图形，没有人的时候是 null
     this.neighbourFigures = this.state.seats.map(() => null);
+    // leavingWays[seat] 是最后一个离开这个位置的人的果子的种类，他的光还在墙上的时候使用它
+    this.leavingWays = this.state.seats.map(() => null);
     this.nearView = null;
     // 已经离开座位、还在画面上的图形
     this.leavingFigures = [];
@@ -221,13 +230,17 @@ export class PlayScene extends Phaser.Scene {
     this.toolImages = [];
 
     this.meterBox = this.add.image(METER.x, METER.y, 'meter');
-    this.meterDots = range(HIGHEST_DOT_COUNT).map((index) => this.add.image(METER.dotX + index * METER.dotSpacing, METER.dotY, 'dot').setScale(0.8));
+    this.meterDots = range(HIGHEST_DOT_COUNT).map((index) => this.add.image(METER.dotX + index * METER.dotSpacing, METER.dotY, 'dot').setScale(0.8).setData({ homeY: METER.dotY }));
     // 在街上找的光圈，位置由 refreshMeter 计算；扫过柜台的光柱，位置由 sweep 这个 effect 改变
     this.spot = this.add.image(SPOT.x, SPOT.y, 'spot').setScale(SPOT.scale).setVisible(false);
     // 光柱找到了刀下面的 wild，它离开那里之前案板是空的
     this.isPieceTaken = false;
     // 墙上的一段由背景画在人的后面，这里只有柜台上的一段
     this.beam = this.add.image(0, COUNTER_TOP, 'beam').setOrigin(0.5, 0).setAlpha(BEAM_ALPHA).setDepth(MARK_DEPTH).setVisible(false);
+    // 光柱的左右两条边线在人的前面，从墙的上边缘一直到光柱的下边缘
+    this.beamEdges = [false, true].map((isRight) =>
+      this.add.image(0, BEAM_EDGE.top, 'beam-edge').setOrigin(isRight ? 0 : 1, 0).setFlipX(isRight).setDepth(MARK_DEPTH).setVisible(false),
+    );
     this.osricGift = this.add.image(OSRIC_GIFT.x, OSRIC_GIFT.y, OSRIC_GIFT_IDS[0]);
   }
 
@@ -261,7 +274,7 @@ export class PlayScene extends Phaser.Scene {
 
   createHud() {
     const { width } = TUNING.view;
-    this.coinsText = this.addCount(COUNTS.coinsX, 0, '', 36).setDepth(HUD_DEPTH);
+    this.coinsText = this.addCount(COUNTS.coinsX, 0, '', 36).setDepth(HUD_DEPTH).setData({ homeX: COUNTS.coinsX });
     this.addCount(COUNTS.rentX, 0, t('rentDue', { coins: rentOf(this.week) }), SIZES.smallestText).setDepth(HUD_DEPTH);
     this.timeText = this.addCount(COUNTS.timeRight, 1, '', SIZES.smallestText).setDepth(HUD_DEPTH);
     this.fineText = addText(this, METER.fineX, METER.fineY, '', SIZES.smallestText).setPadding(0).setOrigin(0, 0.5).setDepth(HUD_DEPTH);
@@ -336,6 +349,7 @@ export class PlayScene extends Phaser.Scene {
   }
 
   update(time, delta) {
+    this.clock.advance(delta);
     this.readPads();
     if (this.morning !== null) {
       // 门上的招牌在选的时候就跟着改变
@@ -372,13 +386,13 @@ export class PlayScene extends Phaser.Scene {
       },
       arrive: () => {
         this.neighbourFigures[seat] = this.addNeighbour(this.placeX(seat), neighbour);
-        happen(this, 'arrive', { neighbour: this.neighbourFigures[seat] });
+        happen(this, 'arrive', { neighbour: this.neighbourFigures[seat], seat });
         const { lineKey, nameKey } = NAMED_NEIGHBOURS[neighbour.person] ?? {};
         if (lineKey !== undefined && !this.speech.visible) this.speak('greeting', this.placeX(seat), nameKey, lineKey);
       },
       visit: () => {
         this.neighbourFigures[seat] = this.addNeighbour(this.placeX(seat), neighbour);
-        this.speak('visit', this.placeX(seat), storyById(neighbour.visit.story).nameKey, neighbour.visit.lineKey, { neighbour: this.neighbourFigures[seat] });
+        this.speak('visit', this.placeX(seat), storyById(neighbour.visit.story).nameKey, neighbour.visit.lineKey, { neighbour: this.neighbourFigures[seat], seat });
       },
       answer: () => this.showAnswer(happening),
       farewell: () => {
@@ -393,7 +407,7 @@ export class PlayScene extends Phaser.Scene {
         happen(this, isHelped ? 'handCut' : 'cut', { x: this.placeX(place), y: BOARD_Y, way, cutNumber, knife: this.knife });
         if (paid > 0) happen(this, 'stockPaid', { notice: this.boardTextAt(place), words: t('stockPaid', { coins: paid }) });
       },
-      dull: () => happen(this, 'dull', { knife: this.knife, notice: this.boardTextAt(place), words: t('cutMissed') }),
+      dull: () => happen(this, 'dull', { x: this.placeX(place), y: BOARD_Y, knife: this.knife, notice: this.boardTextAt(place), words: t('cutMissed') }),
       refused: () => happen(this, 'refused', { x: this.placeX(place), y: KNIFE_Y, mark: this.refusalMark }),
       shelved: () => happen(this, 'shelved', { target: this.shelfPieces[Math.max(0, this.state.shelf.length - 1)] }),
       made: () => happen(this, 'made', { target: this.shelfPieces[Math.max(0, this.state.shelf.length - 1)] }),
@@ -409,22 +423,24 @@ export class PlayScene extends Phaser.Scene {
         }
         const figure = this.takeFigure(seat);
         figure.setLight({ way: neighbour.way, litCount: TUNING.light.blocks, mood: 'served' });
-        happen(this, 'sale', { words: `+${happening.coins}`, figure, neighbour: figure });
+        this.leavingWays[seat] = neighbour.way;
+        happen(this, 'sale', { words: `+${happening.coins}`, figure, neighbour: figure, seat, coinsText: this.coinsText, homeWindow: this.newestWindow() });
       },
       lightOut: () => {
         const figure = this.takeFigure(seat);
         figure.setLight({ way: neighbour.way, litCount: 0, mood: 'worried' });
         if (isAsking(neighbour)) this.speech.setVisible(false);
         const words = happening.coins === 0 ? t('guestLeft') : t('guestLost', { coins: -happening.coins });
-        happen(this, 'lightOut', { words, figure, neighbour: figure });
+        this.leavingWays[seat] = neighbour.way ?? 'sealed';
+        happen(this, 'lightOut', { words, figure, neighbour: figure, seat });
       },
       checkNear: () => this.warn('checkNear', t('checkNear')),
-      check: () => this.warn('check', t(this.state.boxLeft > 0 ? 'checkComesBox' : 'checkComes')),
+      check: () => this.warn('check', t(this.state.boxLeft > 0 ? 'checkComesBox' : 'checkComes'), { dots: this.meterDots }),
       bell: () => this.warn('bell', t(this.state.boxLeft > 0 ? 'bellRingsBox' : 'bellRings')),
       caught: () => {
         this.isPieceTaken = true;
         const words = happening.coins === 0 ? t('caughtFree') : t('caught', { coins: -happening.coins });
-        this.warn('caught', words, { beam: this.beam, x: this.placeX(place) });
+        this.warn('caught', words, { beam: this.beam, x: this.placeX(place), y: BOARD_Y, coinsText: this.coinsText });
       },
       checkPasses: () => {
         this.isPieceTaken = false;
@@ -555,18 +571,42 @@ export class PlayScene extends Phaser.Scene {
     farewellFigure.setTexture(personTexture(person, 'served', light)).setOrigin(origin.x, origin.y);
   }
 
-  // 墙上的光属于坐着的人：离开的人的位置已经空出来，那里是暗的
+  // 一个位置上的光，形状见 src/look.js 的 grounds。坐着的人的光在他到来的时候从中间打开，然后呼吸；
+  // 空着的位置上，得到果子的人的光满着停留片刻，光熄灭的人的光收到中间
+  lightsAt(seat, neighbour, isFaced) {
+    const { clock } = this;
+    const { blocks } = this.rules.light;
+    const x = this.placeX(seat);
+    const steady = { outerShare: 1, innerGrowth: 0, isFullInk: false };
+    if (neighbour !== null) {
+      const litCount = litBlocks(neighbour, this.rules);
+      const outerShare = openShare(clock.elapsed(arrivalKey(seat)), OPENING_MILLISECONDS);
+      const innerGrowth = this.reducedMotion ? 0 : breathGrowth(clock.seconds, breathSeconds(litCount));
+      return [{ ...steady, x, way: neighbour.way ?? 'sealed', litShare: litCount / blocks, isFaced, outerShare, innerGrowth }];
+    }
+    const way = this.leavingWays[seat];
+    if (clock.elapsed(servedKey(seat)) !== null) return [{ ...steady, x, way, litShare: 1, isFaced: true, isFullInk: clock.elapsed(fullInkKey(seat)) !== null }];
+    const lostFor = clock.elapsed(lostKey(seat));
+    if (lostFor === null || lostFor >= CLOSING_MILLISECONDS || this.reducedMotion) return [];
+    return [{ ...steady, x, way, litShare: 1 / blocks, isFaced, outerShare: closeShare(lostFor, CLOSING_MILLISECONDS) }];
+  }
+
+  // 刚刚得到果子的人的家的窗户的中心，全部窗户都已经亮起的时候是 null
+  newestWindow() {
+    const { servedWays, lostCount } = this.state;
+    const place = HOUSE_WINDOWS[servedWays.length - lostCount - 1];
+    return place === undefined ? null : { x: place.left + WINDOW.width / 2, y: place.top + WINDOW.height / 2 };
+  }
+
   refreshGround() {
     this.refreshDark();
     const { seats, place, servedWays, lostCount, secondsLeft } = this.state;
-    const lights = seats.flatMap((neighbour, seat) => {
-      const x = this.placeX(seat);
-      if (neighbour === null || this.isDarkAt(x)) return [];
-      return [{ x, way: neighbour.way ?? 'sealed', litShare: litBlocks(neighbour, this.rules) / this.rules.light.blocks, isFaced: seat === place }];
-    });
+    const lights = seats.flatMap((neighbour, seat) => (this.isDarkAt(this.placeX(seat)) ? [] : this.lightsAt(seat, neighbour, seat === place)));
     const knifeX = this.placeX(place);
     const isMorning = this.morning !== null;
+    for (const edge of this.beamEdges) edge.setVisible(this.beam.visible).setX(this.beam.x);
     this.updateGround({
+      seconds: this.reducedMotion ? 0 : this.clock.seconds,
       servedWays,
       lostCount,
       lights,
