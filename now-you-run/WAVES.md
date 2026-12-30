@@ -122,7 +122,7 @@ Effort level, by the project lead's message of this turn: R4, R5 and every later
 | R5 | `playtester` | its own evidence folder under `.scratch/` | Cold play of the build with keys alone. It gets the build and no design, and opens no picture (the rule of 29 December in `CHECKPOINT.md`). Its label is "automated demo QA". | Three rounds in a row are finished in a real browser with no error in the console, and the report says what stops or misleads a first-time player, with the steps | build | R3 and the lead's `npm run check:quick` | 2:00 |
 | L3 | the lead | repairs, the one HTML file, the note, the report | Repair the findings, run the full check, pack | `npm run check` passes twice in a row on the commit of the file with no agent running, and the one HTML file, the note and the report are pushed. Whether two people read the pictures stays open until people have played. | build (the lead) | R4, R5 | 2:35 |
 
-Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): open
+Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): closed at hour 1:20. `npm run check` passed twice in a row on `c6e4a5e9`, in 5.4 and 5.1 minutes, with no agent running. The week went from 80% to 83% by hour 1:01 with other sessions on the same week, so the points per brief are unknown. No minutes were lost to usage, push or the owner; the minutes lost to checks were not measured. R4 ran three times: the full look and two short looks at the repairs.
 
 ### Cut proposals of this turn
 
