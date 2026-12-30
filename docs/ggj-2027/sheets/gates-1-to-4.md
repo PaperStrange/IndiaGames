@@ -4,7 +4,7 @@ Blank form, filled in by the owner by hand: the form on the front, the spoken li
 
 Date: __________ Game and commit, as the lead's message with the file names them: ______________________ Language: ________ Keys or gamepads: __________ Full check passed: ____ Film started at: ______
 
-**1. Gate 4, the owner's own round.** Theme drawn at ______ Full round, start to restart, played at ______ Worth building on? yes / no
+**1. Gate 4, the owner's own round.** Theme drawn at ______ Full round, start to restart, played at ______ Worth building on? yes / no. A yes with both players' keys reads "it runs, its worth is unknown": the pair answers the rest.
 
 **2. The call to visitor 3, directly after that yes, or after a "no" that changes nothing more.** Written before the call: the verb ______________ and the twist ______________. Say N1. With a yes, say N2, read the sentence once and write the answer word for word. Then send the clip of ten seconds and say N3.
 
@@ -44,7 +44,7 @@ Player 1: visitor ____ Player 2: visitor ____ / a stand-in / the owner, seated b
 | One says something to the other | | | |
 | A laugh or a shout | | | |
 
-Stopwatch at the first key of round 1: ______ At the first laugh or shout: ______ (the mark is 30 seconds between them)
+Round 1, stopwatch at the first key: ______ At the first laugh or shout, or "silent": ______ (mark: 30 seconds between them) What the two did, one sentence: ____________________________________________________________
 
 **When a file fails, say X and turn the page: the steps stand there.** First failure at ______ The screen showed: ______________ File played: 1 / 2 / 3 / 4
 
@@ -67,7 +67,7 @@ Second game (back of the page) played: yes / no / left out at minute ____ Thanks
 | 1 | The verb and the twist are both in what visitor 3 said back | | |
 | 2 | A player wrote an accepted word for the theme, with no hint | | |
 | 3 | The pair finished a full round, and the help table is blank up to its end | | |
-| 4 | The owner played start to restart on a build that passes the full check, at 12:00 or at a later hour of the day, which is written here | | |
+| 4 | The owner played start to restart on a build that passes the full check | | Hour: ______ After a yes: "it runs, its worth is unknown" |
 
 Two metres, smallest line read with ease: ____________ Five lessons, for the chat: ______________________________________
 
@@ -80,7 +80,7 @@ Two metres, smallest line read with ease: ____________ Five lessons, for the cha
 - **File 3 fails too.** When they have played on any file, do part 5 now, then the second game and the end. When they have played on none, leave out F, G, H, L and W: say K, open file 4 once, let them play it, then say M and I. When file 4 fails as well, say M and I.
 - **The stopwatch goes on.** Add the lost minutes to 5, 22, 24 and 32. The limits 33, 38 and 42 stay.
 
-**The second game: Same Potato, five minutes, after part 5.** Past minute 33 leave it out and go to the end. Say K; after one "no", go to the end. With a yes from both, open file 4, press L until it shows the pair's language, and stay silent; C and D stay allowed. The camera stays off, and this file keeps no log. When it stops, load the page again, once. After five minutes, at a second stop or when they want to end, say S, then L, and wait until both have written on the back of their cards. "Neither" is an answer.
+**The second game: "Small Potatoes" of Same Potato, five minutes, after part 5.** Past minute 33 go to the end. Say K; after one "no", go to the end. With a yes from both, open file 5, or file 4 when 5 shows no title. Press L until it shows the pair's language, and stay silent; C and D stay allowed. The camera stays off; no log is kept. When it stops, load it again, once. After five minutes, at a second stop or when they want to end, say S, then L, and wait until both have written on the back of their cards. "Neither" is an answer. File played: 4 / 5. Round 1, first key: ______ First laugh or shout, or "silent": ______ Next round asked for by: ______ What the two did, one sentence: ________________________________________
 
 **The end, with or without the second game.** The page ["After the pair"](after-the-pair.md) holds W, the question on the sound, and the sentence on how the game was made. Then say M to each, and I. The same page holds two extras: a round with a caller before I, and a minute at a telephone after it.
 
