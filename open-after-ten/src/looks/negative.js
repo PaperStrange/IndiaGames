@@ -2,7 +2,7 @@
 // 来历与每种颜色的对比度在 LOOK.md 的 L5。ink 与 step 的名称是 House lights 的，说明在 street.js；
 // 所以这里 navy 是最浅的底色，cream 是最深的文字与光。
 import { TUNING } from '../tuning.js';
-import { createStreetLook, drawDoor, fillOval, fillSeams, FULL_INKS, HOUSES, LEDGE, MORNING_LIGHT, PATCH, PATCH_STEPS, PIXEL, POOL, ROOF_SHAPES } from './street.js';
+import { createStreetLook, DOOR, drawDoor, fillOval, fillSeams, FULL_INKS, HOUSES, LEDGE, MORNING_LIGHT, PATCH, PATCH_STEPS, PIXEL, POOL, ROOF_SHAPES, STREET_PARTS } from './street.js';
 
 const LINE = 4;
 // 一块光里每一块亮着的方块是一个环。环的宽度在光缩小的时候按比例缩小；wideWidth 是走到外面去的那一个环的宽度，
@@ -28,7 +28,20 @@ const ringShape = {
   },
 };
 
+// 矩形里面紧靠边缘的一圈线
+function strokeInside(context, color, { left, top, width, height }) {
+  context.strokeStyle = color;
+  context.lineWidth = LINE;
+  context.strokeRect(left + LINE / 2, top + LINE / 2, width - LINE, height - LINE);
+}
+
 const parts = {
+  // 浅色的墙上，窗框与店门也是画出来的线
+  window(context, colors, place) {
+    STREET_PARTS.window(context, colors, place);
+    strokeInside(context, colors.slate, place);
+  },
+
   // 每座房子有一圈线。先画出向外扩大的外形，再画出房子，所以山墙与房子之间没有线
   houses(context, colors, { width }) {
     HOUSES.forEach(({ left, right, roof }, index) => {
@@ -73,6 +86,7 @@ const parts = {
     const { x, y, halfWidth, halfHeight } = MORNING_LIGHT;
     if (isMorning) fillOval(context, colors.creamWall, { x, y, halfWidth: halfWidth + growth, halfHeight: halfHeight + growth }, { top, bottom, right });
     drawDoor(context, colors, { isLit });
+    strokeInside(context, colors.slate, DOOR);
   },
 
   // 两个椭圆，每个外面有一条线
