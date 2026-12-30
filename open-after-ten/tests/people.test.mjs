@@ -236,7 +236,7 @@ test('a near view is 144 × 264 with a head of 184 to 200 and shoulders of 64 or
     // 礼物、门上的招牌、搜查的光停下的位置、说的话与别的座位的邻居，每个范围是 [左, 右, 上, 下]
     const isFree = (seat, [left, right, top, bottom]) => !personRects(drawing.person, drawing.mood, drawing.light, 'near').some((rect) => isOverlapping({ ...rect, x: rect.x + seat, y: rect.y + COUNTER_Y }, { x: left, y: top, width: right - left, height: bottom - top }));
     for (const seat of SEATS) {
-      const others = { gift: [1048, 1112, 69, 139], doorSign: [1100, 1280, 160, 217], ring: [436, 540, 172, 240], speech: [252, 1098, 143, 193] };
+      const others = { gift: [998, 1054, 76, 136], doorSign: [1100, 1280, 160, 217], ring: [436, 540, 172, 240], speech: [252, 1098, 143, 193] };
       for (const [name, box] of Object.entries(others)) assert.ok(isFree(seat, box), `${drawing.name} at ${seat} reaches ${name}`);
       for (const other of SEATS.filter((place) => place !== seat)) assert.ok(isFree(seat, [other - 140, other + 164, 268, 476]), `${drawing.name} at ${seat} reaches ${other}`);
     }

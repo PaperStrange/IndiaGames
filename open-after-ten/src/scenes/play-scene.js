@@ -97,8 +97,9 @@ const BEAM_ALPHA = 0.35;
 const SWEPT_DISTANCE = 60;
 const SHELF_Y = 268;
 // 电表的消息在最上面一行的下面，光圈在消息的下面找，所以两者同时看得见；说的话在窗户的下面、邻居的上面。
-// 两者都从 NOTICE_LEFT 开始，电表与架子在它的左边
+// 说的话从 NOTICE_LEFT 开始，架子在它的左边；消息在画面的中间，两边是电表与 Osric 留下的东西
 const NOTICE_LEFT = 252;
+const WIDEST_ALARM = 712;
 const ALARM_Y = 100;
 const ALARM_SIZE = 34;
 const SPEECH_Y = 248;
@@ -108,8 +109,10 @@ const ROOF_BOX = { x: 150, y: 392, scale: 0.86, fromX: 70, spacing: 40, rowY: [3
 const BOX_FRONT_Y = 586;
 // 盖子的中心在箱子正面的上边缘
 const LID_OFFSET_Y = -40;
-// Osric 留下的东西：他的铃，或者他对面的摊子
-const OSRIC_GIFT = { x: 1036, y: 186, scale: 1.15 };
+// 店门上面的招牌，right 是门的右边缘
+const DOOR_SIGN = { right: 1272, y: 188 };
+// Osric 留下的东西站在对面的屋顶上，在电表的消息与音量的那一行之间：他的铃，或者他的摊子
+const OSRIC_GIFT = { x: 1026, y: 106 };
 const OSRIC_GIFT_IDS = ['warning-bell', 'rival-stall'];
 // 告别的人站在柜台的最右边，第三个位置的机器部分与画面的右边缘之间
 const FAREWELL_FIGURE = { x: 1240, y: 476, scale: 0.5 };
@@ -219,7 +222,7 @@ export class PlayScene extends Phaser.Scene {
     this.isPieceTaken = false;
     // 墙上的一段由背景画在人的后面，这里只有柜台上的一段
     this.beam = this.add.image(0, COUNTER_TOP, 'beam').setOrigin(0.5, 0).setAlpha(BEAM_ALPHA).setDepth(MARK_DEPTH).setVisible(false);
-    this.osricGift = this.add.image(OSRIC_GIFT.x, OSRIC_GIFT.y, OSRIC_GIFT_IDS[0]).setScale(OSRIC_GIFT.scale);
+    this.osricGift = this.add.image(OSRIC_GIFT.x, OSRIC_GIFT.y, OSRIC_GIFT_IDS[0]);
   }
 
   // 招牌、工具、电表的罚金与 Osric 留下的东西，在开门的时候按这一夜的规则换成新的样子
@@ -255,7 +258,7 @@ export class PlayScene extends Phaser.Scene {
     this.timeText = addCount(COUNTS.timeRight, 1, '', 30);
     this.fineText = addText(this, METER.fineX, METER.fineY, '', SIZES.smallestText).setOrigin(0, 0.5).setDepth(HUD_DEPTH);
     this.boardText = addText(this, 0, BOARD_TEXT.y, '', SIZES.smallestText, 'loss').setOrigin(0.5).setDepth(MARK_DEPTH).setVisible(false);
-    this.doorSign = addText(this, 1190, 188, '', 34, 'other').setOrigin(0.5).setDepth(HUD_DEPTH);
+    this.doorSign = addText(this, DOOR_SIGN.right, DOOR_SIGN.y, '', 34, 'other').setOrigin(1, 0.5).setDepth(HUD_DEPTH);
     this.showShop();
 
     // 有名字的人说的话，与电表的消息，每一种只有一行
@@ -451,7 +454,7 @@ export class PlayScene extends Phaser.Scene {
 
   warn(eventId, words, details = {}) {
     happen(this, eventId, { ...details, notice: this.alarm, words });
-    fitWidth(this.alarm, ALARM_SIZE, TUNING.view.width - 2 * NOTICE_LEFT);
+    fitWidth(this.alarm, ALARM_SIZE, WIDEST_ALARM);
   }
 
   // 一刀的结果写在案板的下面；架子前面的写在工具的右边
@@ -541,6 +544,7 @@ export class PlayScene extends Phaser.Scene {
       lights,
       poolX: this.morning !== null || this.isDarkAt(knifeX) ? null : knifeX,
       beamX: this.beam.visible ? this.beam.x : null,
+      isDoorLit: this.farewellFigure.visible,
       secondsLeft,
       ending: this.ending,
       reducedMotion: this.reducedMotion,

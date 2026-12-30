@@ -21,8 +21,8 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //            isFaced 表示光有完整的大小。
 //            title 返回一个函数，用 lights 调用它。
 //            play 返回一个函数，一局进行的时候每一帧用这一刻的情况调用它：
-//            { servedWays, lostCount, lights, poolX, beamX, secondsLeft, ending, reducedMotion }，
-//            poolX 是刀照亮的木头的位置，beamX 是探照灯的光柱的位置，没有的时候是 null，
+//            { servedWays, lostCount, lights, poolX, beamX, isDoorLit, secondsLeft, ending, reducedMotion }，
+//            poolX 是刀照亮的木头的位置，beamX 是探照灯的光柱的位置，没有的时候是 null，isDoorLit 表示店门的窗户亮着，
 //            ending 是 null，一夜结束的时候是 'rentPaid' 或 'shopClosed'。
 //            over 可以读取 scene.result，那是账本刚写下的一行
 export const ROLES = ['ground', 'edge', 'wild', 'sealed', 'body', 'spark', 'control', 'meter'];

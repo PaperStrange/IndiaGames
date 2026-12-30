@@ -84,7 +84,7 @@ const STREET = { y: 64, height: 416 };
 const DOOR = { x: 1208, y: 236, width: 64, height: 240 };
 const DOOR_WINDOW = { x: 1224, y: 284, width: 32, height: 48 };
 const MORNING_LIGHT = { x: 1144, y: 232, width: 136, height: 244 };
-const GIFT = { x: 1080, y: 104 };
+const GIFT = { x: 1026, y: 106 };
 // 每个画面里柜台的上边缘，与 house-lights.js 的 COUNTERS 相同
 const COUNTER_TOPS = { title: 536, play: 476, over: 644 };
 // 果子的边占的宽度，它里面是果肉

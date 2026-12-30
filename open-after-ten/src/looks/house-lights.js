@@ -4,6 +4,7 @@
 // 背景由边长 PIXEL 的方块组成。文字留在它自己的分辨率上，因为日文与中文的字形需要更多的像素。
 import { prefersReducedMotion } from '../motion.js';
 import { PERSON_INKS } from '../people.js';
+import { TUNING } from '../tuning.js';
 
 const PIXEL = 8;
 
@@ -67,14 +68,28 @@ const POOL = { y: 72, levels: [{ halfWidth: 256, halfHeight: 128, step: 'wood1' 
 // 它与 art.js 的 texture 'beam' 是同一条光柱，那里画出柜台上的一段
 const BEAM = { halfTopWidth: 20, halfBottomWidth: 82 };
 
-// 街道上的窗户，两排。每扇窗是一个邻居的家：得到光的人回家点亮一扇，光熄灭的人家里留下一扇黑的
-const WINDOWS = { rowCount: 2, columnCount: 12, width: 48, height: 32, spacingX: 68, spacingY: 48 };
-const WINDOW_COUNT = WINDOWS.rowCount * WINDOWS.columnCount;
-const WINDOWS_WIDTH = (WINDOWS.columnCount - 1) * WINDOWS.spacingX + WINDOWS.width;
-// 每个画面里窗户的上边缘与左边缘，left 是 null 时窗户在画面的中间。
-// 一夜里它们在最好的星期与电表的右边、招牌的左边；账本上它们在前四行与故事之间
-const STREETS = { title: { top: 24, left: null }, play: { top: 124, left: 264 }, over: { top: 372, left: null } };
+// 光照亮的砖，一行一行错开。它是一块光里面更暗的一级，所以墙只在有光的地方显出砖
+const BRICK = { width: 24, spacingX: 64, spacingY: 32, firstY: 24 };
+
+// 街道上的窗户。每扇窗是一个邻居的家：得到光的人回家点亮一扇，光熄灭的人家里留下一扇黑的
+const WINDOW = { width: 48, height: 32 };
+// 标题画面与账本的窗户，两排，在画面的中间，top 是上边缘。账本上它们在前四行与故事之间
+const WINDOW_GRID = { rowCount: 2, columnCount: 12, spacingX: 68, spacingY: 48 };
+const STREETS = { title: { top: 24 }, over: { top: 372 } };
 const LONGEST_PAGE_WITH_STREET = 4;
+
+// 一夜的街道：六座房子从左到右，窗台在它们的脚下。roof 是屋顶的位置，columns 与 rows 是窗户的左边缘与上边缘。
+// 电表在第一座房子上，这座房子的颜色与下面的墙相同。Osric 的礼物站在第五座的屋顶上，店门在最后一座
+const LEDGE = { top: 224, height: 8 };
+const HOUSES = [
+  { left: 0, right: 248, roof: 136, ink: 'wall', columns: [], rows: [] },
+  { left: 248, right: 440, roof: 104, ink: 'house', columns: [260, 320, 380], rows: [120, 172] },
+  { left: 440, right: 696, roof: 72, ink: 'house', columns: [456, 516, 576, 636], rows: [84, 128, 172] },
+  { left: 696, right: 992, roof: 96, ink: 'house', columns: [708, 780, 852, 924], rows: [116, 172] },
+  { left: 992, right: 1144, roof: 136, ink: 'house', columns: [1016], rows: [172] },
+  { left: 1144, right: 1280, roof: 88, ink: 'house', columns: [], rows: [] },
+];
+const DOOR = { left: 1208, top: 236, width: 64, height: 240, frame: 8, window: { left: 1224, top: 284, width: 32, height: 48 } };
 
 // 柜台：上边缘是一条亮线，刀照亮的一段最亮，下面是一块深色的木头，一直到画面的下边缘。柜台是街上唯一的暖色的面。
 // 每个画面一项：top 是柜台的上边缘，seamY 是木头上面一排接缝的位置，null 是没有接缝
@@ -118,24 +133,43 @@ function drawKnife(context, inks, { fill, bladeBottom }) {
 
 const range = (count) => Array.from({ length: count }, (unused, index) => index);
 
-// 一个椭圆的光，由边长 PIXEL 的方块组成，边缘没有过渡色。中心在里面的方块属于它，area 是光能到的矩形，方块从 area.top 开始排
-function drawLight(graphics, color, { x, y, halfWidth, halfHeight }, area) {
+// 一块光是一个椭圆 { x, y, halfWidth, halfHeight }，由边长 PIXEL 的方块组成，边缘没有过渡色。中心在里面的方块属于它，
+// area 是光能到的矩形，方块从 area.top 开始排。
+// lightRow 返回从 top 开始的一行方块的左右边缘，这一行在椭圆的外面时 right 不大于 left
+function lightRow({ x, y, halfWidth, halfHeight }, area, top) {
+  const share = Math.min(1, Math.abs(top + PIXEL / 2 - y) / halfHeight);
+  const half = halfWidth * Math.sqrt(1 - share * share);
+  return {
+    left: Math.max(0, Math.ceil((x - half) / PIXEL - 0.5) * PIXEL),
+    right: Math.min(area.right, Math.floor((x + half) / PIXEL + 0.5) * PIXEL),
+  };
+}
+
+function drawLight(graphics, color, light, area) {
   graphics.fillStyle(color);
   for (let top = area.top; top < area.bottom; top += PIXEL) {
-    const share = Math.abs(top + PIXEL / 2 - y) / halfHeight;
-    if (share >= 1) continue;
-    const half = halfWidth * Math.sqrt(1 - share * share);
-    const left = Math.max(0, Math.ceil((x - half) / PIXEL - 0.5) * PIXEL);
-    const right = Math.min(area.right, Math.floor((x + half) / PIXEL + 0.5) * PIXEL);
+    const { left, right } = lightRow(light, area, top);
     if (right > left) graphics.fillRect(left, top, right - left, Math.min(PIXEL, area.bottom - top));
   }
 }
 
-// 人后面的墙，与每个人照在墙上的光。返回的函数的参数 lights 的形状见 src/look.js 的 grounds，值改变的时候才重新画
-function addWall(scene, inks, counterTop, largestReach = PATCH.reach) {
+// 完整地在光里面的砖
+function drawBricks(graphics, color, light, area) {
+  graphics.fillStyle(color);
+  for (let top = area.top + BRICK.firstY, row = 0; top < area.bottom; top += BRICK.spacingY, row += 1) {
+    const { left, right } = lightRow(light, area, top);
+    const firstX = (row % 2) * (BRICK.spacingX / 2);
+    for (let x = firstX; x + BRICK.width <= right; x += BRICK.spacingX) if (x >= left) graphics.fillRect(x, top, BRICK.width, PIXEL);
+  }
+}
+
+// 人后面的墙，与每个人照在墙上的光。corners 是房子的墙角的 x，光盖住它们。
+// 返回的函数的参数 lights 的形状见 src/look.js 的 grounds，值改变的时候才重新画
+function addWall(scene, inks, counterTop, { corners = [], largestReach = PATCH.reach } = {}) {
   const { width } = scene.scale;
   const top = counterTop + PATCH.top;
   scene.add.rectangle(width / 2, (top + counterTop) / 2, width, counterTop - top, inks.wall);
+  for (const x of corners) scene.add.rectangle(x, (top + counterTop) / 2, PIXEL, counterTop - top, inks.grey);
   const graphics = scene.add.graphics();
   let drawn = '';
   return (lights) => {
@@ -148,7 +182,9 @@ function addWall(scene, inks, counterTop, largestReach = PATCH.reach) {
       const reach = Math.min(largestReach, PATCH.reach * Math.sqrt(litShare) * (isFaced ? 1 : PATCH.othersShare));
       [1, PATCH.innerShare].forEach((share, step) => {
         const light = { x: x + PATCH.x, y: counterTop + PATCH.y, halfWidth: reach * PATCH.widthShare * share, halfHeight: reach * share };
-        drawLight(graphics, inks[PATCH_STEPS[way][step]], light, { top, bottom: counterTop, right: PATCH.right });
+        const area = { top, bottom: counterTop, right: PATCH.right };
+        drawLight(graphics, inks[PATCH_STEPS[way][step]], light, area);
+        drawBricks(graphics, inks[step === 0 ? 'wall' : PATCH_STEPS[way][step - 1]], light, area);
       });
     }
   };
@@ -166,16 +202,40 @@ function addWallBeam(scene, inks, counterTop) {
   return (beamX) => beam.setVisible(beamX !== null).setX(beamX ?? 0);
 }
 
-// 返回的函数按 inkNames 给每扇窗上色，null 是熄灭的窗
-function addWindows(scene, inks, { top, left }) {
-  const firstX = (left ?? (scene.scale.width - WINDOWS_WIDTH) / 2) + WINDOWS.width / 2;
-  const panes = range(WINDOW_COUNT).map((index) => {
-    const x = firstX + (index % WINDOWS.columnCount) * WINDOWS.spacingX;
-    const y = top + WINDOWS.height / 2 + Math.floor(index / WINDOWS.columnCount) * WINDOWS.spacingY;
-    scene.add.rectangle(x, y, WINDOWS.width, WINDOWS.height, inks.grey);
-    const pane = scene.add.rectangle(x, y, WINDOWS.width - PIXEL, WINDOWS.height - PIXEL, inks.navy);
+// 六座房子与窗台。墙角继续到柜台，由 addWall 画出
+const HOUSE_CORNERS = HOUSES.slice(1).map(({ left }) => left);
+function addHouses(scene, inks) {
+  const { width } = scene.scale;
+  const graphics = scene.add.graphics();
+  for (const { left, right, roof, ink } of HOUSES) graphics.fillStyle(inks[ink]).fillRect(left, roof, right - left, LEDGE.top - roof);
+  graphics.fillStyle(inks.grey).fillRect(0, LEDGE.top, width, LEDGE.height);
+}
+
+// 店门：灰色的门框，中间一扇窗。返回的函数的参数是门里有没有灯
+function addDoor(scene, inks) {
+  const { left, top, width, height, frame } = DOOR;
+  const graphics = scene.add.graphics().fillStyle(inks.grey).fillRect(left, top, width, height);
+  graphics.fillStyle(inks.wall).fillRect(left + frame, top + frame, width - 2 * frame, height - frame);
+  const pane = scene.add.rectangle(DOOR.window.left, DOOR.window.top, DOOR.window.width, DOOR.window.height, inks.navy).setOrigin(0);
+  return (isLit) => pane.setFillStyle(isLit ? inks.cream : inks.navy);
+}
+
+// 窗户的左上角：一夜里每座房子有自己的几扇，标题画面与账本上它们排成两排
+const HOUSE_WINDOWS = HOUSES.flatMap(({ columns, rows }) => rows.flatMap((top) => columns.map((left) => ({ left, top }))));
+function gridWindows({ top }) {
+  const { rowCount, columnCount, spacingX, spacingY } = WINDOW_GRID;
+  const firstLeft = (TUNING.view.width - (columnCount - 1) * spacingX - WINDOW.width) / 2;
+  return range(rowCount).flatMap((row) => range(columnCount).map((column) => ({ left: firstLeft + column * spacingX, top: top + row * spacingY })));
+}
+
+// places 是窗户的左上角。返回的函数按 inkNames 给每扇窗上色，null 是熄灭的窗
+function addWindows(scene, inks, places) {
+  const panes = places.map(({ left, top }) => {
+    const [x, y] = [left + WINDOW.width / 2, top + WINDOW.height / 2];
+    scene.add.rectangle(x, y, WINDOW.width, WINDOW.height, inks.grey);
+    const pane = scene.add.rectangle(x, y, WINDOW.width - PIXEL, WINDOW.height - PIXEL, inks.navy);
     // 窗户中间的窗框
-    scene.add.rectangle(x, y, PIXEL / 2, WINDOWS.height - PIXEL, inks.grey);
+    scene.add.rectangle(x, y, PIXEL / 2, WINDOW.height - PIXEL, inks.grey);
     return pane;
   });
   return (inkNames) => panes.forEach((pane, index) => pane.setFillStyle(inks[inkNames[index] ?? 'navy']));
@@ -190,7 +250,7 @@ function nightWindows({ servedWays, lostCount, ending }) {
   if (ending === 'shopClosed') return [];
   const wayInks = ending === 'rentPaid' ? PAID_WINDOWS : QUIET_WINDOWS;
   const lit = servedWays.slice(0, Math.max(0, servedWays.length - lostCount)).map((way) => wayInks[way]);
-  return ending === 'rentPaid' ? range(WINDOW_COUNT).map((index) => lit[index] ?? 'cream') : lit;
+  return ending === 'rentPaid' ? range(HOUSE_WINDOWS.length).map((index) => lit[index] ?? 'cream') : lit;
 }
 
 // 舞台前沿的一排小灯，每 FOOTLIGHT_GROUP 盏里有一盏亮着。phase 改变时，亮着的灯移动一格
@@ -231,7 +291,8 @@ function addCounter(scene, inks, { top, seamY }) {
 
 // 标题画面的窗户一扇一扇亮起，全部亮起之后重新开始
 const TITLE_LIT_AT_REST = 7;
-const titleWindows = (step) => range(WINDOW_COUNT).map((index) => ((index * 7) % WINDOW_COUNT < step ? (index % 3 === 0 ? QUIET_WINDOWS.wild : QUIET_WINDOWS.sealed) : null));
+const GRID_COUNT = WINDOW_GRID.rowCount * WINDOW_GRID.columnCount;
+const titleWindows = (step) => range(GRID_COUNT).map((index) => ((index * 7) % GRID_COUNT < step ? (index % 3 === 0 ? QUIET_WINDOWS.wild : QUIET_WINDOWS.sealed) : null));
 
 export const houseLights = {
   id: 'house-lights',
@@ -273,8 +334,8 @@ export const houseLights = {
 
   grounds: {
     title(scene, inks) {
-      const show = addWindows(scene, inks, STREETS.title);
-      const showLights = addWall(scene, inks, COUNTERS.title.top, TITLE_REACH);
+      const show = addWindows(scene, inks, gridWindows(STREETS.title));
+      const showLights = addWall(scene, inks, COUNTERS.title.top, { largestReach: TITLE_REACH });
       addCounter(scene, inks, COUNTERS.title);
       const showFootlights = addFootlights(scene, inks);
       show(titleWindows(TITLE_LIT_AT_REST));
@@ -285,7 +346,7 @@ export const houseLights = {
         loop: true,
         callback: () => {
           step += 1;
-          show(titleWindows(step % (WINDOW_COUNT + 6)));
+          show(titleWindows(step % (GRID_COUNT + 6)));
           showFootlights(step);
         },
       });
@@ -293,13 +354,16 @@ export const houseLights = {
     },
 
     play(scene, inks) {
-      const showWindows = addWindows(scene, inks, STREETS.play);
-      const showLights = addWall(scene, inks, COUNTERS.play.top);
+      addHouses(scene, inks);
+      const showWindows = addWindows(scene, inks, HOUSE_WINDOWS);
+      const showLights = addWall(scene, inks, COUNTERS.play.top, { corners: HOUSE_CORNERS });
+      const showDoor = addDoor(scene, inks);
       const showBeam = addWallBeam(scene, inks, COUNTERS.play.top);
       const showPool = addCounter(scene, inks, COUNTERS.play);
       const showFootlights = addFootlights(scene, inks);
-      return ({ servedWays, lostCount, lights, poolX, beamX, secondsLeft, ending, reducedMotion }) => {
+      return ({ servedWays, lostCount, lights, poolX, beamX, isDoorLit, secondsLeft, ending, reducedMotion }) => {
         showLights(lights);
+        showDoor(isDoorLit);
         showPool(poolX);
         showBeam(beamX);
         showWindows(nightWindows({ servedWays, lostCount, ending }));
@@ -314,7 +378,7 @@ export const houseLights = {
     // 账本还短的时候，下面是这一夜结束时的街道。scene.result 是账本的最后一行，见 over-scene.js
     over(scene, inks) {
       const { nightNumber, servedWays, lostCount, reason } = scene.result;
-      if (nightNumber <= LONGEST_PAGE_WITH_STREET) addWindows(scene, inks, STREETS.over)(nightWindows({ servedWays, lostCount, ending: reason }));
+      if (nightNumber <= LONGEST_PAGE_WITH_STREET) addWindows(scene, inks, gridWindows(STREETS.over))(nightWindows({ servedWays, lostCount, ending: reason }));
       addCounter(scene, inks, COUNTERS.over);
       addFootlights(scene, inks);
     },
