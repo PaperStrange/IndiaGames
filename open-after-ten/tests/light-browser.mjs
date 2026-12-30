@@ -1095,7 +1095,9 @@ const CHANGES = {
         const tones = listColors(fruit[way], shapes[way]).filter(({ count }) => count >= 0.03 * area);
         check(`the tones that each cover 3% of the ${way} fruit`, tones.length >= toneCount, tones.map(({ color, count }) => `${color} ${percent(count / area)}`).join(', '), `${toneCount} or more`);
         // 果肉：离果子的外面 RIM_DEPTH 像素以上的部分
-        const flesh = insetOf(shapes[way], fruit[way], RIM_DEPTH);
+        // sealed 一直画到 texture 的左右边缘，那里也是果子的外面
+        const inside = { x: RIM_DEPTH, y: RIM_DEPTH, width: fruit[way].width - 2 * RIM_DEPTH, height: fruit[way].height - 2 * RIM_DEPTH };
+        const flesh = both(insetOf(shapes[way], fruit[way], RIM_DEPTH), maskOfBox(fruit[way], inside));
         const fleshTones = listColors(fruit[way], flesh).filter(({ count }) => count >= 0.03 * areaOf(flesh));
         const contrasts = fleshTones.map(({ color }) => contrastOf(inks.cream, color));
         check(`the cream bar of the glow on every tone of the ${way} flesh`, Math.min(...contrasts) >= 3, fleshTones.map(({ color }, index) => `${color} ${contrasts[index].toFixed(2)}`).join(', '), '3.0 to 1 or more');

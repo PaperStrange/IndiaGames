@@ -52,6 +52,9 @@ const STEPS = {
   // 窗户里安静的光，与电表上没有亮的部分
   quietCoral: mixInks(INKS.navy, INKS.coral, 0.6),
   quietMint: mixInks(INKS.navy, INKS.mint, 0.5),
+  // wild 的果肉，越靠近果心越深。sealed 的果肉是 quietMint
+  wildFlesh1: mixInks(INKS.coral, INKS.navy, 0.18),
+  wildFlesh2: mixInks(INKS.coral, INKS.navy, 0.36),
   meterRest: mixInks(INKS.navy, INKS.cream, 0.5),
 };
 

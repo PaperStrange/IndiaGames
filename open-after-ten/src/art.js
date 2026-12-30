@@ -319,9 +319,11 @@ function createWantTextures(graphics) {
 // ---- 果子 ----
 
 // 果子的切面，两种果子的 texture 一样大。scene 把它分成几条，每切一刀，切下的一条离开
-export const FRUIT_SIZE = { width: 224, height: 112 };
+export const FRUIT_SIZE = { width: 224, height: 128 };
 // 画在 texture 中间的果子自己的尺寸：wild 是一个椭圆，sealed 是一个长方形
-const FRUIT_BODIES = { wild: { width: 136, height: 88 }, sealed: { width: 224, height: 104 } };
+const FRUIT_BODIES = { wild: { width: 176, height: 96 }, sealed: { width: 224, height: 104 } };
+// 果子的最外面是 navy 的描边，然后是一圈最亮的皮，从 flesh 开始是更深的果肉，cream 的光在果肉上看得清
+const FRUIT_INSETS = { rim: 3, flesh: 12 };
 
 // 果子在离中心 offset 像素的位置上的高度，果子的外面是 0
 export function fruitHeightAt(way, offset) {
@@ -331,39 +333,35 @@ export function fruitHeightAt(way, offset) {
   return way === 'wild' ? height * Math.sqrt(1 - share * share) : height;
 }
 
-// 圆形的果子，上面有一片叶子，切面是十瓣，每一瓣有一颗籽
+// 圆形的果子，上面有一片叶子，果肉分两级变深，中间是果心，四周有十颗籽
 function drawWildFruit(graphics) {
   const [centreX, centreY] = [FRUIT_SIZE.width / 2, FRUIT_SIZE.height / 2];
   const { width, height } = FRUIT_BODIES.wild;
-  const segmentCount = 10;
+  const seedCount = 10;
   graphics.fillStyle(PALETTE.edge).fillPoints(leafPoints(centreX + 14, centreY - height / 2 + 10, 40), true);
   graphics.fillStyle(PALETTE.wild).fillPoints(leafPoints(centreX + 20, centreY - height / 2 + 6, 28), true);
   graphics.fillStyle(PALETTE.edge).fillEllipse(centreX, centreY, width, height);
-  graphics.fillStyle(PALETTE.wild).fillEllipse(centreX, centreY, width - 8, height - 8);
-  graphics.fillStyle(PALETTE.edge).fillEllipse(centreX, centreY, width - 24, height - 22);
-  const rim = (angle, share) => ({ x: centreX + Math.cos(angle) * ((width - 32) / 2) * share, y: centreY + Math.sin(angle) * ((height - 28) / 2) * share });
-  for (let segment = 0; segment < segmentCount; segment += 1) {
-    const [from, middle, to] = [0.1, 0.5, 0.9].map((share) => ((segment + share) / segmentCount) * Math.PI * 2);
-    graphics.fillStyle(PALETTE.wild).fillPoints([rim(middle, 0.18), rim(from, 0.94), rim(middle, 1), rim(to, 0.94)], true);
-    const seed = rim(middle, 0.7);
-    graphics.fillStyle(PALETTE.edge).fillEllipse(seed.x, seed.y, 7, 6);
+  const { rim, flesh } = FRUIT_INSETS;
+  graphics.fillStyle(PALETTE.wild).fillEllipse(centreX, centreY, width - 2 * rim, height - 2 * rim);
+  graphics.fillStyle(INK_NUMBERS.wildFlesh1).fillEllipse(centreX, centreY, width - 2 * flesh, height - 2 * flesh);
+  graphics.fillStyle(INK_NUMBERS.wildFlesh2).fillEllipse(centreX, centreY, 92, 42);
+  graphics.fillStyle(PALETTE.edge).fillEllipse(centreX, centreY, 24, 12);
+  for (let seed = 0; seed < seedCount; seed += 1) {
+    const angle = ((seed + 0.5) / seedCount) * Math.PI * 2;
+    graphics.fillEllipse(centreX + Math.cos(angle) * 60, centreY + Math.sin(angle) * 28, 7, 6);
   }
 }
 
-// 长方形的果子，切成三刀时每一条里有一格，中间贴着一张写着两行字的标签
+// 长方形的果子，中间贴着一张写着两行字的标签
 function drawSealedFruit(graphics) {
   const { width, height } = FRUIT_BODIES.sealed;
   const top = (FRUIT_SIZE.height - height) / 2;
-  graphics.fillStyle(PALETTE.edge).fillRoundedRect(0, top, width, height, 14);
-  graphics.fillStyle(PALETTE.sealed).fillRoundedRect(4, top + 4, width - 8, height - 8, 11);
-  graphics.fillStyle(PALETTE.edge).fillRoundedRect(12, top + 12, width - 24, height - 24, 6);
-  const cellCount = 4;
-  const cellWidth = (width - 24) / cellCount;
-  graphics.fillStyle(PALETTE.sealed);
-  for (let cell = 0; cell < cellCount; cell += 1) graphics.fillRoundedRect(12 + cell * cellWidth + 4, top + 16, cellWidth - 8, height - 32, 4);
-  graphics.fillStyle(PALETTE.edge).fillRect(66, 34, 92, 44);
-  graphics.fillStyle(PALETTE.sealed).fillRect(70, 38, 84, 36);
-  graphics.fillStyle(PALETTE.edge).fillRect(78, 45, 68, 7).fillRect(78, 60, 44, 7);
+  const fillInset = (color, inset, radius) => graphics.fillStyle(color).fillRoundedRect(inset, top + inset, width - 2 * inset, height - 2 * inset, radius);
+  fillInset(PALETTE.edge, 0, 14);
+  fillInset(PALETTE.sealed, FRUIT_INSETS.rim, 11);
+  fillInset(INK_NUMBERS.quietMint, FRUIT_INSETS.flesh, 4);
+  graphics.fillStyle(PALETTE.edge).fillRect(66, top + 30, 92, 44);
+  graphics.fillStyle(INK_NUMBERS.quietMint).fillRect(78, top + 41, 68, 7).fillRect(78, top + 56, 44, 7);
 }
 
 const FRUIT_DRAWINGS = { wild: drawWildFruit, sealed: drawSealedFruit };

@@ -34,6 +34,8 @@ test('the steps of light of House lights are the mixtures of its look record', (
     personMint3: '#a0cecc',
     quietCoral: '#9f544d',
     quietMint: '#65888b',
+    wildFlesh1: '#d46953',
+    wildFlesh2: '#a9574e',
     meterRest: '#88857e',
   });
 });
