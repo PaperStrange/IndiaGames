@@ -61,7 +61,7 @@ export function nextLesson(learned, lessons = LESSONS) {
 // laneKinds 是这条街的车道的种类。返回：
 //   texts               texts[index] 是玩家 index 的那一段
 //   learn(index, id)    玩家 index 做到了 id
-//   recall(id)          做到过 id 的玩家再次看到它；gap 每个玩家都看到
+//   recall(id)          做到过 id 的玩家再次看到它；gap 每个玩家都看到，正在看转玻璃的教学的人除外
 //   showSecond(isSecond) turn 显示它的后一半，还是前一半
 //   showWaiting(isWaiting) 当前的教学开始或停止闪动；减少动态效果时，闪动换成静止的边框
 //   showOnlyWalk(player) 只有这个玩家看到教学，而且是走路的那一项；null 换回每个玩家自己的下一项
@@ -132,6 +132,8 @@ export function addLessons(scene, labelKeys, learned, laneKinds, depth) {
     const recalled = ALL_LESSONS.find((lesson) => lesson.id === id);
     for (const lesson of lessons) {
       if (id !== GAP_LESSON.id && !lesson.learned.has(id)) continue;
+      // 卡车之间没有放得下整块玻璃的空当，所以等空当的那一句不代替转玻璃的教学
+      if (id === GAP_LESSON.id && lessonFor(lesson)?.id === 'turn') continue;
       lesson.recalled = recalled;
       show(lesson);
     }

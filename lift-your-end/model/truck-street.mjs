@@ -1,5 +1,5 @@
 // 卡车街的两组数值并排：node lift-your-end/model/truck-street.mjs [每格局数] [JSON 数值]
-// before 是 0.1.0 的数值，after 是 0.2.0 的数值。两组都来自 truck-values.mjs，所以 src/tuning.js 改动前后，这条命令得到同样的表格。
+// before 是 0.1.0 的数值，after 是 0.2.1 的数值。两组都来自 truck-values.mjs，所以 src/tuning.js 改动前后，这条命令得到同样的表格。
 // 第二个参数是另一组数值，用 mergeValues 放进 after，例如 '{"vehicles":{"truck":{"speed":380}}}'
 import { availableParallelism } from 'node:os';
 import { isMainThread, parentPort, Worker } from 'node:worker_threads';
@@ -34,7 +34,7 @@ function printTable(cells, totals, rounds, changes) {
   const share = (total) => `${((100 * total.wins) / total.rounds).toFixed(1)}%`;
   const mean = (total, count) => ((count ?? 0) / total.rounds).toFixed(2);
   console.log(`Command: \`node lift-your-end/model/truck-street.mjs ${rounds}\`, seed ${SEED}, ${rounds} rounds a row. Trial values on top: ${JSON.stringify(changes)}.\n`);
-  console.log('| Plan | Pair | Won, 0.1.0 | Won, 0.2.0 | Panes delivered, 0.1.0 | Panes delivered, 0.2.0 | Panes smashed, 0.1.0 | Panes smashed, 0.2.0 | Truck met the glass, 0.1.0 | Truck met the glass, 0.2.0 |');
+  console.log('| Plan | Pair | Won, 0.1.0 | Won, 0.2.1 | Panes delivered, 0.1.0 | Panes delivered, 0.2.1 | Panes smashed, 0.1.0 | Panes smashed, 0.2.1 | Truck met the glass, 0.1.0 | Truck met the glass, 0.2.1 |');
   console.log('|---|---|---|---|---|---|---|---|---|---|');
   for (let index = 0; index < cells.length; index += 2) {
     const [before, after] = [totals[index], totals[index + 1]];

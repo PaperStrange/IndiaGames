@@ -882,6 +882,7 @@ async function checkClosedLane() {
   await stepper.step(RESULT_HOLD_STEPS);
   await startNextRound(page, stepper);
   await checkTruckPaint(page);
+  await checkTurnLessonStays(page, stepper);
   await context.close();
 
   // 没有人按键：时间到了，车道自己打开
@@ -911,6 +912,18 @@ async function checkTruckPaint(page) {
   });
   assert.deepEqual(covering, [], 'the banner leaves the paint free');
   passed('on Truck Street the lanes show the pane that is too wide and the pane that fits while the name of the street shows');
+}
+
+// 还没有转过玻璃的两个人在卡车道里被碰到两次：转玻璃的教学留着
+async function checkTurnLessonStays(page, stepper) {
+  await waitForClock(stepper);
+  const script = scriptHappenings({ roundName: 'truckStreet', seed: seedAfter(seedAfter(7)), names: ['worker', 'worker'], panesGiven: HELP.panesGiven });
+  assert.equal(script.events.filter(({ type, cause }) => type === 'smash' && cause === 'worker').length, HINTS.smashesToRecall);
+  const played = await playScript(page, stepper, script);
+  assert.deepEqual(played, asJson(script.round));
+  const { lessons } = await readRound(page);
+  assert.deepEqual(lessons, [ENGLISH.keysSteerPlayerOne, ENGLISH.keysSteerPlayerTwo].map((control) => fillText(ENGLISH.lessonTurn, { control })), 'the lesson of the turn stays after two people were hit');
+  passed('on Truck Street the lesson of the turn stays until the pair has turned, also after two people were hit');
 }
 
 // ---------- 站着不动、手臂用完力气、教学再次出现、街让出一块、转玻璃的后一半 ----------
