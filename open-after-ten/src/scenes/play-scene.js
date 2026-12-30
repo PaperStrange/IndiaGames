@@ -89,7 +89,7 @@ const METER = { x: 44, y: 194, dotX: 86, dotSpacing: 18, dotY: 176, fineX: 76, f
 const SPOT = { x: 640, y: 206, travelX: 300, travelY: 3, scale: 0.7 };
 const BEAM_TOP = 270;
 const BEAM_ALPHA = 0.35;
-// 光柱的中心离开刀这么远之后，新的一件果子才放上案板
+// 光柱的中心离开一个位置这么远之后，那里的光回来，新的一件果子放上案板
 const SWEPT_DISTANCE = 60;
 const SHELF_Y = 268;
 // 电表的消息在目标的下面，光圈在消息的下面找，所以两者同时看得见；说的话在窗户的下面、邻居的上面。
@@ -213,6 +213,9 @@ export class PlayScene extends Phaser.Scene {
     // 光柱找到了刀下面的 wild，它离开那里之前案板是空的
     this.isPieceTaken = false;
     this.beam = this.add.image(0, BEAM_TOP, 'beam').setOrigin(0.5, 0).setAlpha(BEAM_ALPHA).setDepth(MARK_DEPTH).setVisible(false);
+    // 墙上的一段由背景画在人的后面，这里只有柜台上的一段
+    const wallHeight = COUNTER_TOP - BEAM_TOP;
+    this.beam.setCrop(0, wallHeight, this.beam.width, this.beam.height - wallHeight);
     this.osricGift = this.add.image(OSRIC_GIFT.x, OSRIC_GIFT.y, OSRIC_GIFT_IDS[0]).setScale(OSRIC_GIFT.scale);
   }
 
@@ -322,7 +325,11 @@ export class PlayScene extends Phaser.Scene {
       this.morning.advance(delta / 1000);
       return;
     }
-    if (this.state.finished) return;
+    if (this.state.finished) {
+      // 一夜结束的那一刻，光柱可能还在街上
+      this.refreshGround();
+      return;
+    }
     this.apply(advanceRound(this.state, delta / 1000, this.rules, random));
     this.refresh();
     if (isNightOver(this.state)) this.finish();
@@ -482,14 +489,30 @@ export class PlayScene extends Phaser.Scene {
     this.refreshGround();
   }
 
+  // 光柱出现的时候整条街变暗，它的中心离开 x 之后那里的光才回来。减少动态效果时，全部的光在光柱消失的时候一起回来
+  isDarkAt(x) {
+    return this.beam.visible && (this.reducedMotion || this.beam.x > x - SWEPT_DISTANCE);
+  }
+
   // 墙上的光属于坐着的人：离开的人的位置已经空出来，那里是暗的
   refreshGround() {
     const { seats, place, servedWays, lostCount, secondsLeft } = this.state;
     const lights = seats.flatMap((neighbour, seat) => {
-      if (neighbour === null) return [];
-      return [{ x: this.placeX(seat), way: neighbour.way ?? 'sealed', litShare: litBlocks(neighbour, this.rules) / this.rules.light.blocks, isFaced: seat === place }];
+      const x = this.placeX(seat);
+      if (neighbour === null || this.isDarkAt(x)) return [];
+      return [{ x, way: neighbour.way ?? 'sealed', litShare: litBlocks(neighbour, this.rules) / this.rules.light.blocks, isFaced: seat === place }];
     });
-    this.updateGround({ servedWays, lostCount, lights, secondsLeft, ending: this.ending, reducedMotion: this.reducedMotion });
+    const knifeX = this.placeX(place);
+    this.updateGround({
+      servedWays,
+      lostCount,
+      lights,
+      poolX: this.morning !== null || this.isDarkAt(knifeX) ? null : knifeX,
+      beamX: this.beam.visible ? this.beam.x : null,
+      secondsLeft,
+      ending: this.ending,
+      reducedMotion: this.reducedMotion,
+    });
   }
 
   refreshShelf() {

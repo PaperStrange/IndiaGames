@@ -60,6 +60,12 @@ const STEPS = {
 const PATCH = { x: 10, y: -70, reach: 232, othersShare: 0.7, widthShare: 0.8, innerShare: 0.62, top: -244, right: 1200 };
 const PATCH_STEPS = { wild: ['coralWall1', 'coralWall2'], sealed: ['mintWall1', 'mintWall2'] };
 
+// 刀下面的木头上的光，两级，大小是向左右与向上下的距离，y 从柜台的上边缘算起
+const POOL = { y: 72, levels: [{ halfWidth: 256, halfHeight: 128, step: 'wood1' }, { halfWidth: 176, halfHeight: 88, step: 'wood2' }] };
+
+// 探照灯的光柱照在墙上的一段，从 top 到柜台的上边缘，越往下越宽。它与 art.js 的 texture 'beam' 是同一条光柱，那里画出柜台上的一段
+const BEAM = { top: -206, halfTopWidth: 30, halfBottomWidth: 82 };
+
 // 街道上的窗户，两排。每扇窗是一个邻居的家：得到光的人回家点亮一扇，光熄灭的人家里留下一扇黑的
 const WINDOWS = { rowCount: 2, columnCount: 12, width: 48, height: 32, spacingX: 68, spacingY: 48 };
 const WINDOW_COUNT = WINDOWS.rowCount * WINDOWS.columnCount;
@@ -147,6 +153,19 @@ function addWall(scene, inks, counterTop) {
   };
 }
 
+// 光柱照在墙上的一段，在每个人的后面。返回的函数的参数是光柱的中心，null 是没有光柱
+function addWallBeam(scene, inks, counterTop) {
+  const { top, halfTopWidth, halfBottomWidth } = BEAM;
+  const corners = [
+    { x: -halfTopWidth, y: counterTop + top },
+    { x: halfTopWidth, y: counterTop + top },
+    { x: halfBottomWidth, y: counterTop },
+    { x: -halfBottomWidth, y: counterTop },
+  ];
+  const beam = scene.add.graphics().fillStyle(inks.cream).fillPoints(corners, true).setVisible(false);
+  return (beamX) => beam.setVisible(beamX !== null).setX(beamX ?? 0);
+}
+
 // 返回的函数按 inkNames 给每扇窗上色，null 是熄灭的窗
 function addWindows(scene, inks, { top, left }) {
   const firstX = (left ?? (scene.scale.width - WINDOWS_WIDTH) / 2) + WINDOWS.width / 2;
@@ -182,14 +201,26 @@ function addFootlights(scene, inks) {
   return show;
 }
 
+// 返回的函数让木头上的光照在 poolX 的四周，null 是没有光。值改变的时候才重新画
 function addCounter(scene, inks, { top, seamY }) {
   const { width, height } = scene.scale;
   scene.add.rectangle(width / 2, (top + height) / 2, width, height - top, inks.wood);
+  const pool = scene.add.graphics();
   scene.add.rectangle(width / 2, top + PIXEL / 2, width, PIXEL, inks.cream);
-  if (seamY === null) return;
-  for (const column of range(20)) {
-    scene.add.rectangle((column + 0.5) * PIXEL * 8, seamY, PIXEL * 7, PIXEL, inks.navy);
+  if (seamY !== null) {
+    for (const column of range(20)) {
+      scene.add.rectangle((column + 0.5) * PIXEL * 8, seamY, PIXEL * 7, PIXEL, inks.navy);
+    }
   }
+  let drawnX = null;
+  return (poolX) => {
+    if (poolX === drawnX) return;
+    drawnX = poolX;
+    pool.clear();
+    if (poolX === null) return;
+    const area = { top: top + PIXEL, bottom: height, right: width };
+    for (const { step, ...size } of POOL.levels) drawLight(pool, inks[step], { x: poolX, y: top + POOL.y, ...size }, area);
+  };
 }
 
 // 标题画面的窗户一扇一扇亮起，全部亮起之后重新开始
@@ -257,10 +288,13 @@ export const houseLights = {
     play(scene, inks) {
       const showWindows = addWindows(scene, inks, STREETS.play);
       const showLights = addWall(scene, inks, COUNTERS.play.top);
-      addCounter(scene, inks, COUNTERS.play);
+      const showBeam = addWallBeam(scene, inks, COUNTERS.play.top);
+      const showPool = addCounter(scene, inks, COUNTERS.play);
       const showFootlights = addFootlights(scene, inks);
-      return ({ servedWays, lostCount, lights, secondsLeft, ending, reducedMotion }) => {
+      return ({ servedWays, lostCount, lights, poolX, beamX, secondsLeft, ending, reducedMotion }) => {
         showLights(lights);
+        showPool(poolX);
+        showBeam(beamX);
         showWindows(nightWindows({ servedWays, lostCount, ending }));
         if (!reducedMotion) showFootlights(Math.floor((secondsLeft * 1000) / WALK_STEP_MILLISECONDS));
       };
