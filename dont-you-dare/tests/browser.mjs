@@ -446,6 +446,21 @@ async function checkKeys(browser) {
     assert.equal((await read()).players[index].refusal.shows, false, 'the mark goes away');
   }
   passed('a press with nothing in reach shows a mark on the player who pressed, and changes nothing else');
+
+  // 很慢的一帧：猫的动作键放开又按下，另一个玩家的键在同一帧里到达
+  await walkTo(0, slotX(0, TUNING));
+  await page.keyboard.down(CAT_KEYS.act);
+  await step(10);
+  await page.keyboard.up(CAT_KEYS.act);
+  await page.keyboard.down(CAT_KEYS.act);
+  await page.keyboard.down(BUTLER_KEYS.left);
+  await step(10);
+  assert.equal((await read()).cat.slot, 0, 'a key let go and pressed again within one frame stays held');
+  await page.keyboard.up(CAT_KEYS.act);
+  await page.keyboard.up(BUTLER_KEYS.left);
+  await step();
+  assert.equal((await read()).cat.slot, null, 'and it is let go afterwards');
+  passed('several key events within one frame leave each key in its last state');
   await page.close();
 }
 

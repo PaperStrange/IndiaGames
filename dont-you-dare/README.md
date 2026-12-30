@@ -2,8 +2,8 @@
 
 A browser game for two people at one keyboard. The cat pushes china off a shelf, the butler saves it. The two change roles after every round. One person plays against the computer in either role.
 
-- The cat wins when she breaks 12 pieces. The butler wins when the clock runs out first.
-- In the last 10 seconds every break counts double.
+- Every break fills one of 12 marks. The cat wins when all are full. The butler wins when the clock runs out first.
+- In the last 10 seconds every break fills two marks.
 - Every third round is "Soft Landing": a cushion lies under the last place, nothing breaks there, and the cat needs 10.
 
 ## Keys
@@ -13,7 +13,7 @@ A browser game for two people at one keyboard. The cat pushes china off a shelf,
 | Player 1 | A, D | Space |
 | Player 2 | Left, Right | Enter |
 
-Hold the action: the cat pushes the china at her paw, the butler steadies the rocking china above him. The tray catches without a key. P pauses, M mutes, the two keys to the right of 0 change the volume, L changes the language, T goes back to the title, N starts the count again. A tap starts, pauses, goes on and restarts. In the session build the key 0 saves the log of the sitting as a file.
+Hold the action: the cat pushes the china at her paw, the butler steadies the rocking china above him. The tray catches without a key. P pauses, M mutes, the two keys to the right of 0 change the volume, L changes the language, T goes back to the title (from the result and from the pause), N starts the count again. A tap starts, pauses, goes on and restarts. In the session build the key 0 saves the log of the sitting as a file.
 
 `?change=goal11`, `?change=goal13` or `?change=falling1` after the address puts on one of three numbers for a second version (`src/tuning.js`).
 

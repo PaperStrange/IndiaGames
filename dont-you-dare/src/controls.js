@@ -64,8 +64,16 @@ export const KEY_LABEL_KEYS = {
 export function trackHeldCodes(scene) {
   const held = new Set();
   const keyboard = scene.input.keyboard;
-  keyboard.on('keydown', (event) => held.add(event.code));
-  keyboard.on('keyup', (event) => held.delete(event.code));
+  // 同一帧里有几个键盘事件时，Phaser 会把前面的事件再发送一次，每个事件只在第一次起作用
+  const seenEvents = new WeakSet();
+  const onFirst = (type, act) =>
+    keyboard.on(type, (event) => {
+      if (seenEvents.has(event)) return;
+      seenEvents.add(event);
+      act(event.code);
+    });
+  onFirst('keydown', (code) => held.add(code));
+  onFirst('keyup', (code) => held.delete(code));
   const release = () => held.clear();
   scene.game.events.on(Phaser.Core.Events.BLUR, release);
   scene.events.on(Phaser.Scenes.Events.PAUSE, release);

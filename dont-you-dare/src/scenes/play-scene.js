@@ -299,7 +299,8 @@ export class PlayScene extends Phaser.Scene {
     const { state, pushSeconds, putBackSeconds, secondsLeft } = piece;
     const { push, fallingSeconds, rockingSeconds } = this.tuning;
     const x = slotX(slot, this.tuning);
-    const isArriving = state === 'empty' && secondsLeft < ARRIVING_SECONDS;
+    // 新的瓷器在自己的位置上长大；玩家要求减少动态效果时，它直接出现
+    const isArriving = !this.reducedMotion && state === 'empty' && secondsLeft < ARRIVING_SECONDS;
     const textures = CHINA_TEXTURES[kindOf(slot)];
     const texture = isLoose(piece) ? textures.loose : textures.steady;
     if (image.texture.key !== texture) image.setTexture(texture);
