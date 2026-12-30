@@ -64,6 +64,7 @@ export function nextLesson(learned, lessons = LESSONS) {
 //   recall(id)          做到过 id 的玩家再次看到它；gap 每个玩家都看到
 //   showSecond(isSecond) turn 显示它的后一半，还是前一半
 //   showWaiting(isWaiting) 当前的教学开始或停止闪动；减少动态效果时，闪动换成静止的边框
+//   showOnlyWalk(player) 只有这个玩家看到教学，而且是走路的那一项；null 换回每个玩家自己的下一项
 //   readLearned()       每个玩家做到的 id 的数组
 export function addLessons(scene, labelKeys, learned, laneKinds, depth) {
   const offered = lessonsOn(laneKinds);
@@ -72,6 +73,7 @@ export function addLessons(scene, labelKeys, learned, laneKinds, depth) {
   const widestText = bankWidth - 2 * SIDE_MARGIN;
   let isSecondHalf = false;
   let waits = false;
+  let onlyWalker = null;
   const frame = scene.add.graphics().setDepth(depth).setVisible(false);
   let blinking = null;
 
@@ -80,7 +82,7 @@ export function addLessons(scene, labelKeys, learned, laneKinds, depth) {
     const text = addText(scene, x, height - BOTTOM_MARGIN, '', TEXT_SIZE).setOrigin(0.5, 1).setAlign('center').setDepth(depth);
     const mark = addPlayerMark(scene, x, 0, index).setDepth(depth);
     const sign = scene.add.image(x + SIGN_OFFSET, 0, mark.texture.key).setDepth(depth).setVisible(false);
-    return { x, labels, text, mark, sign, learned: new Set(learned[index]), recalled: null };
+    return { index, x, labels, text, mark, sign, learned: new Set(learned[index]), recalled: null };
   });
 
   const drawFrame = () => {
@@ -94,8 +96,14 @@ export function addLessons(scene, labelKeys, learned, laneKinds, depth) {
     }
   };
 
-  const show = ({ x, labels, text, mark, sign, learned: done, recalled }) => {
-    const lesson = recalled ?? nextLesson(done, offered);
+  const lessonFor = ({ index, learned: done, recalled }) => {
+    if (onlyWalker !== null) return index === onlyWalker ? LESSONS[0] : undefined;
+    return recalled ?? nextLesson(done, offered);
+  };
+
+  const show = (shown) => {
+    const { x, labels, text, mark, sign } = shown;
+    const lesson = lessonFor(shown);
     const half = isSecondHalf ? (lesson?.second ?? lesson) : lesson;
     text.setVisible(lesson !== undefined);
     mark.setVisible(lesson !== undefined);
@@ -135,6 +143,12 @@ export function addLessons(scene, labelKeys, learned, laneKinds, depth) {
     lessons.forEach(show);
   };
 
+  const showOnlyWalk = (player) => {
+    if (player === onlyWalker) return;
+    onlyWalker = player;
+    lessons.forEach(show);
+  };
+
   const showWaiting = (isWaiting) => {
     if (isWaiting === waits) return;
     waits = isWaiting;
@@ -147,5 +161,5 @@ export function addLessons(scene, labelKeys, learned, laneKinds, depth) {
   };
 
   lessons.forEach(show);
-  return { texts: lessons.map(({ text }) => text), frame, learn, recall, showSecond, showWaiting, readLearned: () => lessons.map((lesson) => [...lesson.learned]) };
+  return { texts: lessons.map(({ text }) => text), frame, learn, recall, showSecond, showOnlyWalk, showWaiting, readLearned: () => lessons.map((lesson) => [...lesson.learned]) };
 }

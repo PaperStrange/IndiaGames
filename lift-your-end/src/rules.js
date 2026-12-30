@@ -7,6 +7,11 @@ import { tuningForRound } from './tuning.js';
 
 const NO_MOVE = { x: 0, y: 0 };
 
+// 玩家 2 走在前面，前面有地方，所以他先拉
+const FIRST_PULLER = 1;
+// 沿着玻璃的用力至少是全部的这么多，才算朝这个方向走
+const LEAST_PULL = 0.3;
+
 // mulberry32：返回 [0, 1) 的数与下一个 seed
 export function nextRandom(seed) {
   const nextSeed = (seed + 0x6d2b79f5) >>> 0;
@@ -81,8 +86,8 @@ function openFirstLane(round) {
 // 这一局要送到的玻璃。panesGiven 是街让给两个人的块数（见 sitting.js 的 panesGivenIn），至少留下一块
 export const panesNeededFor = ({ targetPanes, extraPanes }, panesGiven) => Math.max(1, targetPanes + extraPanes - panesGiven);
 
-// secondVersion：tuning.js 里 SECOND_VERSION 的名字的数组
-export function createRoundState(roundName, seed, secondVersion = [], panesGiven = 0) {
+// secondVersion：tuning.js 里 SECOND_VERSION 的名字的数组。startsClosed：第一条车道关着，见 advanceClosedLane
+export function createRoundState(roundName, seed, secondVersion = [], panesGiven = 0, startsClosed = false) {
   const tuning = tuningForRound(roundName, secondVersion);
   const pose = depotPose(1, tuning);
   let round = {
@@ -111,6 +116,11 @@ export function createRoundState(roundName, seed, secondVersion = [], panesGiven
     })),
     vehicles: [],
     nextVehicleId: 1,
+    // 车道关着的时候是 { puller, pulledDistances, secondsLeft }：puller 是轮到拉的玩家，
+    // pulledDistances[player] 是他把搭档拉动的距离，secondsLeft 之后车道自己打开
+    closedLane: startsClosed ? { puller: FIRST_PULLER, pulledDistances: [0, 0], secondsLeft: tuning.closedLane.longestSeconds } : null,
+    // 车道打开之后围栏还留着的时间
+    openingSecondsLeft: 0,
     finished: false,
     won: false,
   };
@@ -159,6 +169,8 @@ function advanceTraffic(round, seconds, workers) {
   const hits = [];
   const vehicles = [];
   const lanes = round.lanes.map((lane, laneIndex) => {
+    // 关着的车道没有车，下一辆车的时间也停着
+    if (laneIndex === 0 && round.closedLane !== null) return lane;
     let frontRear = Infinity;
     for (const vehicle of round.vehicles) {
       if (vehicle.lane !== laneIndex) continue;
@@ -228,7 +240,7 @@ function turned({ x, y }, angle) {
 
 // 每个工人想要自己这一端以某个速度移动。两端速度的平均值推动中心，垂直于玻璃的速度差转动玻璃，
 // 沿着玻璃的速度差互相抵消。一个人横着走只移动自己这一端，一个人往前拖则两端都以一半的速度前进。
-function advancePose(pose, workers, inputs, seconds, tuning) {
+function advancePose(pose, workers, inputs, seconds, tuning, field) {
   const { walkSpeed, liftedWalkFactor, response, radius } = tuning.worker;
   const wishes = inputs.map((input, player) => {
     const move = readMove(input);
@@ -251,7 +263,6 @@ function advancePose(pose, workers, inputs, seconds, tuning) {
   // 场地的边界只平移中心，长度不变；朝边界的速度归零
   const halfX = Math.abs((next.along.x * tuning.pane.length) / 2) + radius;
   const halfY = Math.abs((next.along.y * tuning.pane.length) / 2) + radius;
-  const { field } = tuning;
   const x = clamp(next.x, field.left + halfX, field.right - halfX);
   const y = clamp(next.y, field.top + halfY, field.bottom - halfY);
   return {
@@ -360,12 +371,46 @@ function advanceTilt(pane, workers, seconds, tuning, events) {
   return { ...pane, tiltSeconds, tiltPlayer };
 }
 
+// 围栏立着：第一条车道关着，或者刚刚打开
+export const isFenced = ({ closedLane, openingSecondsLeft }) => closedLane !== null || openingSecondsLeft > 0;
+
+// 第一条车道关着的一步，round 是走完这一步之后的状态，before 是这一步之前的 pose。
+// 一个人沿着玻璃走、搭档没有朝同一个方向走的时候，玻璃移动的距离是他拉动搭档的距离，两个方向都算，谁先拉都算。
+// 两个人都拉动过搭档之后，或者时间过了，车道打开，时钟从下一步开始走
+function advanceClosedLane(round, before, inputs, seconds, events) {
+  const { closedLane, pose, tuning } = round;
+  const { pullDistance, tugRate, openingSeconds } = tuning.closedLane;
+  const { along } = before;
+  const moved = (pose.x - before.x) * along.x + (pose.y - before.y) * along.y;
+  const pulls = inputs.map((input) => {
+    const move = readMove(input);
+    const pull = move.x * along.x + move.y * along.y;
+    return Math.abs(pull) < LEAST_PULL ? 0 : Math.sign(pull);
+  });
+  const pulledDistances = closedLane.pulledDistances.map((distance, player) => {
+    const isPulling = pulls[player] * moved > 0 && pulls[1 - player] !== pulls[player];
+    const pulled = isPulling ? Math.min(pullDistance, distance + Math.abs(moved)) : distance;
+    if (distance < pullDistance && pulled >= pullDistance) events.push({ type: 'pulled', player: 1 - player });
+    return pulled;
+  });
+  const isTug = pulls[0] * pulls[1] < 0;
+  const secondsLeft = closedLane.secondsLeft - seconds * (isTug ? tugRate : 1);
+  const puller = [FIRST_PULLER, 1 - FIRST_PULLER].find((player) => pulledDistances[player] < pullDistance);
+  if (puller === undefined || secondsLeft < 1e-9) {
+    events.push({ type: 'laneOpens' });
+    return { ...round, closedLane: null, openingSecondsLeft: openingSeconds };
+  }
+  return { ...round, closedLane: { puller, pulledDistances, secondsLeft } };
+}
+
 function advanceCarry(round, inputs, seconds, events) {
   const { tuning } = round;
+  const hasFence = isFenced(round);
+  const field = hasFence ? { ...tuning.field, right: tuning.closedLane.fieldRight } : tuning.field;
   const lifted = round.workers.map((worker, player) => advanceWorker(worker, inputs[player], seconds, tuning));
   noteLifts(round.workers, lifted, round.pane, tuning, events);
   noteTired(round.workers, lifted, tuning.lift, events);
-  const pose = advancePose(round.pose, lifted, inputs, seconds, tuning);
+  const pose = advancePose(round.pose, lifted, inputs, seconds, tuning, field);
   const places = workerPositions(pose, tuning);
   const walkedInto = places.findIndex((place) => round.vehicles.some((vehicle) => overlapsVehicle(place, vehicle, round)));
   if (walkedInto >= 0) {
@@ -375,7 +420,9 @@ function advanceCarry(round, inputs, seconds, events) {
   }
   const workers = lifted.map((worker, player) => ({ ...worker, ...places[player] }));
   const traffic = advanceTraffic({ ...round, pose, workers }, seconds, workers);
-  let next = { ...traffic.round, pane: advanceTilt(round.pane, workers, seconds, tuning, events) };
+  // 围栏立着的时候玻璃不会滑落
+  let next = { ...traffic.round, pane: hasFence ? round.pane : advanceTilt(round.pane, workers, seconds, tuning, events) };
+  if (round.closedLane !== null) return advanceClosedLane(next, round.pose, inputs, seconds, events);
   if (traffic.hits.length > 0) return smash(next, 'worker', traffic.hits[0], events);
   if (next.pane.tiltSeconds > tuning.lift.slideSeconds) return smash(next, 'slide', next.pane.tiltPlayer, events);
 
@@ -428,8 +475,10 @@ export function step(state, inputs, seconds) {
   if (state.phase === 'smashed') round = advanceSmashed(state, seconds, events);
   else if (state.phase === 'handover') round = advanceHandover(state, seconds, events);
   else round = advanceCarry(state, inputs, seconds, events);
+  if (state.openingSecondsLeft > 0) round = { ...round, openingSecondsLeft: Math.max(0, state.openingSecondsLeft - seconds) };
 
-  const secondsLeft = Math.max(0, state.secondsLeft - seconds);
+  // 车道关着的时候时钟停着
+  const secondsLeft = state.closedLane === null ? Math.max(0, state.secondsLeft - seconds) : state.secondsLeft;
   const won = round.delivered >= round.panesNeeded;
   const finished = won || secondsLeft < 1e-9;
   if (finished) events.push({ type: 'roundOver', won });

@@ -8,13 +8,14 @@ import { addLessons, countSmash, WALK_LESSON_SECONDS } from '../lessons.js';
 import { createPartner } from '../partner.js';
 import { givenWords, goalWords, roundLineWords, roundNameWords } from '../round-words.js';
 import { createRoundState, step } from '../rules.js';
-import { afterRound, panesGivenIn, roundNameAt } from '../sitting.js';
+import { afterRound, panesGivenIn, roundNameAt, startsClosedIn } from '../sitting.js';
 import { smashTextKey } from '../smash-words.js';
 import { STEPS_PER_SECOND } from '../steps.js';
 import { countStep, createTally, togetherShare } from '../tally.js';
 import { TUNING } from '../tuning.js';
 import { createTurnWatch, watchTurn } from '../turn-watch.js';
 import { createWayWatch, isWaiting, showsWay, watchWay } from '../way-watch.js';
+import { ClosedLaneSigns } from './closed-lane.js';
 import { smashPlace, STREET_DEPTHS, StreetView } from './street-view.js';
 
 const STEP_SECONDS = 1 / STEPS_PER_SECOND;
@@ -30,9 +31,14 @@ const CLOCK_BAR = { x: 540, y: 44, width: 420, height: 13 };
 const OUTLINE_Y = 23;
 const OUTLINE_SCALE = 0.84;
 const TIME_PLACE = { x: 974, y: 32 };
-const BANNER = { nameY: 250, lineY: 340 };
-// 街让出一块玻璃的那一句，在街名与说明的下面
-const GIVEN_Y = 410;
+// 街名、说明、街让出一块玻璃的那一句。卡车道的地面上画着玻璃与路的宽度（见 street-view.js），那条街的文字在它们的上面
+const BANNER = { nameY: 250, lineY: 340, givenY: 410 };
+const TRUCK_BANNER = { nameY: 130, lineY: 212, givenY: 268 };
+// 一次坐下来第一次到卡车街的时候，新内容的那一句在说明的下面；街让出玻璃的时候，它再往下
+const NEW_TRUCKS_Y = { alone: 270, belowGiven: 324 };
+const FIRST_TRUCK_ROUND = 2;
+const PULLED_WORDS_ABOVE_FEET = 208;
+const CARS_COMING_PLACE = { x: 640, y: 250 };
 const TIRED_WORDS_ABOVE_FEET = 250;
 // 文字离开搭档这么远，两个人同时累了的时候，两段文字并排显示
 const TIRED_WORDS_ASIDE = 44;
@@ -60,7 +66,7 @@ export class PlayScene extends Phaser.Scene {
     this.roundName = roundNameAt(data.sitting.roundNumber);
     // 规则函数返回新的 round，scene 每一步都把 this.state 换成新的 round
     this.panesGiven = panesGivenIn(data.sitting);
-    this.state = createRoundState(this.roundName, data.seed, data.secondVersion, this.panesGiven);
+    this.state = createRoundState(this.roundName, data.seed, data.secondVersion, this.panesGiven, startsClosedIn(data.sitting, data.partner));
     this.tally = createTally();
     this.walkedSeconds = [0, 0];
     this.introSecondsLeft = TUNING.intro.seconds;
@@ -71,15 +77,23 @@ export class PlayScene extends Phaser.Scene {
     this.street = new StreetView(this, this.state, { hasStreet: true, hudHeight: HUD_HEIGHT, hasPartnerSign: isComputer });
     // 电脑担任的玩家 2 没有教学
     this.lessons = addLessons(this, isComputer ? CONTROL_LABEL_KEYS.slice(0, 1) : CONTROL_LABEL_KEYS, data.sitting.learned, this.state.tuning.laneKinds, STREET_DEPTHS.lesson);
+    // 车道关着的时候，只有轮到的人看到走路的教学
+    this.closedLane = this.state.closedLane === null ? null : new ClosedLaneSigns(this, this.state, HUD_DEPTH);
+    this.lessons.showOnlyWalk(this.state.closedLane?.puller ?? null);
     this.turnWatch = createTurnWatch();
     this.wayWatch = createWayWatch();
     this.smashCounts = {};
     this.sparks = addSparks(this);
     this.createHud(width);
+    const hasTrucks = this.roundName === 'truckStreet';
+    const { nameY, lineY, givenY } = hasTrucks ? TRUCK_BANNER : BANNER;
+    const isGiven = this.panesGiven > 0;
+    const isNew = hasTrucks && data.sitting.roundNumber === FIRST_TRUCK_ROUND;
     this.banner = [
-      addText(this, width / 2, BANNER.nameY, roundNameWords(this.roundName), 72, 'chosen'),
-      addText(this, width / 2, BANNER.lineY, roundLineWords(this.roundName), 36, 'other'),
-      ...(this.panesGiven > 0 ? [addText(this, width / 2, GIVEN_Y, givenWords(this.state.panesNeeded), 36, 'gain')] : []),
+      addText(this, width / 2, nameY, roundNameWords(this.roundName), 72, 'chosen'),
+      addText(this, width / 2, lineY, roundLineWords(this.roundName), 36, 'other'),
+      ...(isGiven ? [addText(this, width / 2, givenY, givenWords(this.state.panesNeeded), 36, 'gain')] : []),
+      ...(isNew ? [addText(this, width / 2, isGiven ? NEW_TRUCKS_Y.belowGiven : NEW_TRUCKS_Y.alone, t('newTrucks'), SIZES.smallestText, 'chosen')] : []),
     ].map((text) => text.setOrigin(0.5).setDepth(HUD_DEPTH));
     onKeyPress(this, 'P', () => this.pauseRound());
     if (isComputer) onKeyPress(this, 'ENTER', () => this.takeSeat());
@@ -126,7 +140,10 @@ export class PlayScene extends Phaser.Scene {
     if (this.state.finished) return;
     if (this.introSecondsLeft > 0) {
       this.introSecondsLeft -= STEP_SECONDS;
-      if (this.introSecondsLeft <= 0) for (const text of this.banner) text.setVisible(false);
+      if (this.introSecondsLeft <= 0) {
+        for (const text of this.banner) text.setVisible(false);
+        this.closedLane?.update(this.state);
+      }
       return;
     }
 
@@ -139,8 +156,12 @@ export class PlayScene extends Phaser.Scene {
     if (before.phase === 'carry') this.noteWalking(inputs);
     this.noteTurning(round);
     this.wayWatch = watchWay(this.wayWatch, round, events, STEP_SECONDS);
+    // 关着的车道前面没有路，所以没有前进的时间从打开的时候算起
+    if (events.some(({ type }) => type === 'laneOpens')) this.wayWatch = createWayWatch();
+    this.lessons.showOnlyWalk(round.closedLane?.puller ?? null);
     this.lessons.showWaiting(isWaiting(this.wayWatch));
-    this.street.update(round, STEP_SECONDS, inputs, showsWay(this.wayWatch));
+    this.closedLane?.update(round);
+    this.street.update(round, STEP_SECONDS, inputs, round.closedLane === null && showsWay(this.wayWatch));
     this.refreshHud();
     if (this.nextPaneSecondsLeft > 0) this.showNextPane(this.nextPaneSecondsLeft - STEP_SECONDS);
     for (const event of events) this.showEvent(event);
@@ -221,6 +242,14 @@ export class PlayScene extends Phaser.Scene {
       }
       case 'newPane':
         happen(this, 'newPane', { ...event, places: ends });
+        break;
+      case 'pulled': {
+        const { x, y } = workers[event.player];
+        happen(this, 'pulled', { ...event, words: t('pulledWords'), wordsPlace: { x, y: y - PULLED_WORDS_ABOVE_FEET } });
+        break;
+      }
+      case 'laneOpens':
+        happen(this, 'laneOpens', { ...event, words: t('carsComing'), wordsPlace: CARS_COMING_PLACE });
         break;
       case 'roundOver':
         this.showNextPane(0);

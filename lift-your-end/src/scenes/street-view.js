@@ -7,7 +7,7 @@ import { WaySigns } from './way-signs.js';
 // 把 rules.js 的一个 round 画出来：车、玻璃、两个人、手臂的力气、车道的箭头。play scene 与标题画面的试搬都使用它。
 // 车身的图形与规则里的车身一样大，人不会与车身重叠，所以人画在全部车的上面；玻璃在车与人之间，从不遮住头。
 // 裂纹在地上，车从它的上面开过
-export const STREET_DEPTHS = { building: 1, lesson: 2, arrow: 3, crack: 3.5, vehicle: 4, pane: 10, figure: 20, arms: 30, mark: 40, notice: 45 };
+export const STREET_DEPTHS = { building: 1, lesson: 2, arrow: 3, crack: 3.5, vehicle: 4, pullArrow: 9, pane: 10, figure: 20, arms: 30, mark: 40, notice: 45 };
 
 const WALK_FRAME_DISTANCE = 26;
 const STILL_DISTANCE = 0.2;
@@ -19,6 +19,9 @@ const SMASH_POSES = { worker: 'smashWorker', low: 'smashLow', tall: 'smashTall',
 // head 是图标的中心到脚的距离，edge 是它到 HUD 的距离
 const PARTNER_SIGN_DISTANCE = { head: 185, edge: 22 };
 const PARTNER_SIGN_SCALE = 0.6;
+// edgeX 是车道边缘的条纹到车道中线的距离
+const TRUCK_PAINT = { edgeX: 58, edgeY: 392, wideY: 320, fitsY: 480 };
+const PULL_ARROW = { textures: ['pull-arrow-one', 'pull-arrow-two'], apart: 62, swing: 5, periodSeconds: 0.6 };
 // 警告的中心到脚的距离，它放大的一刻的一半大小，以及它在头的旁边时离人的中线的距离
 const MARK_PLACE = { aboveFeet: 208, halfSize: 40, aside: 68 };
 
@@ -50,7 +53,10 @@ export class StreetView {
     }
     this.hudHeight = hudHeight;
     this.truckSigns = hasStreet ? this.addTruckSigns(round, hudHeight) : [];
-    if (this.truckSigns.length > 0) this.addCarSigns(round, hudHeight);
+    if (this.truckSigns.length > 0) {
+      this.addCarSigns(round, hudHeight);
+      this.addTruckPaint(round);
+    }
     this.arrows = hasStreet
       ? round.lanes.map(({ center, heading }) =>
           scene.add
@@ -59,6 +65,9 @@ export class StreetView {
             .setDepth(STREET_DEPTHS.arrow),
         )
       : [];
+    // pullArrows[player] 在玩家 player 沿着玻璃拉搭档的时候显示
+    this.pullArrows = PULL_ARROW.textures.map((texture) => scene.add.image(0, 0, texture).setDepth(STREET_DEPTHS.pullArrow).setVisible(false));
+    this.pullSeconds = 0;
     this.paneGraphics = scene.add.graphics().setDepth(STREET_DEPTHS.pane);
     this.crack = scene.add.image(0, 0, 'crack').setDepth(STREET_DEPTHS.crack).setVisible(false);
     const { width, height, centre } = PLAYER_FIGURE;
@@ -91,6 +100,33 @@ export class StreetView {
     }
   }
 
+  // 卡车道的地面上一直画着：两边的边缘，平着的玻璃放不下，顺着车道的玻璃放得下
+  addTruckPaint({ lanes, tuning }) {
+    const { edgeX, edgeY, wideY, fitsY } = TRUCK_PAINT;
+    const add = (x, y, texture) => this.scene.add.image(x, y, texture).setDepth(STREET_DEPTHS.building);
+    for (const { center } of lanes.filter(({ kind }) => !tuning.vehicles[kind].fitsUnder)) {
+      add(center - edgeX, edgeY, 'lane-edge-tight');
+      add(center + edgeX, edgeY, 'lane-edge-tight').setFlipX(true);
+      add(center, wideY, 'glass-too-wide');
+      add(center, fitsY, 'glass-fits');
+    }
+  }
+
+  // 地上的箭头从被拉的人指向拉的人。两个人对拉的时候有两个箭头，各指向自己的一边
+  updatePullArrows({ workers }, seconds) {
+    const isTug = this.strains.every((strain) => strain === 'pull');
+    const isPulling = this.strains.map((strain) => isTug || strain === 'tow');
+    this.pullSeconds = isPulling.includes(true) ? this.pullSeconds + seconds : 0;
+    const swing = this.reducedMotion ? 0 : Math.sin((this.pullSeconds / PULL_ARROW.periodSeconds) * 2 * Math.PI) * PULL_ARROW.swing;
+    const distance = swing + (isTug ? PULL_ARROW.apart : 0);
+    const { x, y } = middle(workers);
+    this.pullArrows.forEach((arrow, player) => {
+      arrow.setVisible(isPulling[player]);
+      const angle = Math.atan2(workers[player].y - y, workers[player].x - x);
+      arrow.setPosition(x + Math.cos(angle) * distance, y + Math.sin(angle) * distance).setRotation(angle);
+    });
+  }
+
   // signalX 是这件事发生的 x
   showSignal(kind, seconds, signalX) {
     this.signal = kind;
@@ -107,13 +143,14 @@ export class StreetView {
       this.updateStreet(round, seconds);
       this.waySigns.update(round, showsWay, seconds);
     }
+    this.updatePullArrows(round, seconds);
     this.updatePane(round);
     round.workers.forEach((worker, player) => this.updateFigure(round, worker, player));
     // 玻璃碎了的时候没有手臂
     drawArms(this.armsGraphics, round.phase === 'smashed' ? [] : round.workers, round.tuning.lift.armSeconds, this.poses);
   }
 
-  updateStreet({ vehicles, lanes, tuning }, seconds) {
+  updateStreet({ vehicles, lanes, tuning, closedLane }, seconds) {
     this.signalSecondsLeft -= seconds;
     if (this.signalSecondsLeft <= 0) this.signal = null;
     this.updateGround({ signal: this.signal, signalX: this.signalX });
@@ -138,7 +175,8 @@ export class StreetView {
         const front = vehicle.y + (vehicle.heading * tuning.vehicles[vehicle.kind].length) / 2;
         return vehicle.heading > 0 ? front < 0 : front > tuning.view.height;
       });
-      arrow.setTexture(isComing ? 'arrow-lit' : 'arrow');
+      // 关着的车道没有车来，它的箭头让出地方给路障
+      arrow.setTexture(isComing ? 'arrow-lit' : 'arrow').setVisible(lane !== 0 || closedLane === null);
     });
   }
 

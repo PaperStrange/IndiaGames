@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createPartner, createPracticePartner } from '../src/partner.js';
 import { createRoundState, NO_INPUT, step } from '../src/rules.js';
-import { mergeValues } from '../src/tuning.js';
 import { playMany } from '../model/play.js';
 
 const STEP_SECONDS = 1 / 60;
@@ -81,10 +80,9 @@ function createPlainPerson({ turnKey, goesFirst }) {
   };
 }
 
-// 打完一局卡车街，truckGap 是卡车之间的秒数
-function playTruckStreet({ seed, habits, truckGap }) {
-  const start = createRoundState('truckStreet', seed);
-  let round = { ...start, tuning: mergeValues(start.tuning, { traffic: { truck: { gapSeconds: truckGap } } }) };
+// 打完一局卡车街，车速与车距是游戏自己的数值
+function playTruckStreet({ seed, habits }) {
+  let round = createRoundState('truckStreet', seed);
   const person = createPlainPerson(habits);
   const partner = createPartner({ roundName: 'truckStreet', seed });
   while (!round.finished) round = step(round, [person(round), partner(round)], STEP_SECONDS).round;
@@ -93,12 +91,10 @@ function playTruckStreet({ seed, habits, truckGap }) {
 
 test('a person who plays plainly gets a pane across Truck Street beside the partner', () => {
   const seeds = Array.from({ length: 20 }, (unused, index) => index + 1);
-  for (const truckGap of [[2.2, 2.5], [2.4, 2.8]]) {
-    for (const turnKey of [-1, 1]) {
-      for (const goesFirst of [true, false]) {
-        const crossed = seeds.filter((seed) => playTruckStreet({ seed, habits: { turnKey, goesFirst }, truckGap }).delivered > 0).length;
-        assert.ok(crossed >= 14, `${turnKey < 0 ? 'W' : 'S'}, ${goesFirst ? 'goes first' : 'stays turned'}, trucks ${truckGap}: ${crossed} of 20`);
-      }
+  for (const turnKey of [-1, 1]) {
+    for (const goesFirst of [true, false]) {
+      const crossed = seeds.filter((seed) => playTruckStreet({ seed, habits: { turnKey, goesFirst } }).delivered > 0).length;
+      assert.ok(crossed >= 14, `${turnKey < 0 ? 'W' : 'S'}, ${goesFirst ? 'goes first' : 'stays turned'}: ${crossed} of 20`);
     }
   }
 });
