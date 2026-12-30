@@ -86,7 +86,7 @@ The habit is one image of 64 × 64 or less that is swapped or moved, or one more
 | `stranger-2` | the tuft of hair takes its second shape | 0.8 s |
 | `stranger-3` | four taps of the fingers, 4 high, 120 ms apart | 3.7 s |
 
-Order of drawing: Wenna, Osric, Mirrin, Lorcan, `stranger-1`, `stranger-2`, `stranger-0`, `stranger-3`. Program: over 6 seconds each person shows a change inside the box of the habit while the head stands still, and the time between two repeats is the period ± 50 ms.
+Order of drawing: Wenna, Osric, Mirrin, Lorcan, `stranger-1`, `stranger-2`, `stranger-0`, `stranger-3`. Program: over 12 seconds each person shows a change inside the box of the habit while the head stands still, and the time between two repeats is the period ± 50 ms.
 
 ### P5. Breath, blink and eyes [first]
 
@@ -123,6 +123,8 @@ Program: at 6, 4 and 2 blocks the head's path over 3 seconds has three different
 | `served` | the served face, the hand raised, two jumps | 12 up, 140 ms each, then `setSunk` from 0 to 208 between 300 and 620 ms |
 | `lost` | wide eyes for 200 ms, then closed, the head 8 lower | `setSunk` from 0 to 208 between 250 and 900 ms; the part follows in F4 |
 | arriving | the waiting face, eyes to the knife | `setSunk` from 160 to 0 in 220 ms |
+
+Each act starts from the lowest point of the breath, and breath and habit wait until it ends.
 
 Program: **no pixel of a person, arm or part lies below y 476 in any of these acts**, apart from the arm's and the part's present rows at the counter's edge. The seat is free for the next person at once, as today. A person who leaves stands behind one who arrives.
 
