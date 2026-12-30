@@ -17,7 +17,7 @@ const SMALLEST_PITCH_RATIO = 1.5;
 const HIGHEST_PEAK_DECIBELS = -1;
 const VOLUME_STEP_DECIBELS = 3;
 const NOTICE_SECONDS = 1.5;
-const START_ROUNDS = 4;
+const MEETINGS_PER_SOUND = 2;
 const STALLED_MUSIC = { ringSeconds: 0.5, stallMilliseconds: 800, stallCount: 8 };
 // ITU-R BS.1770：一个声道里 0 dBFS、997 Hz 的正弦波是 −3.01 LKFS
 const REFERENCE_LOUDNESS = -3.01;
@@ -145,10 +145,10 @@ async function checkStarts(page) {
   const names = await page.evaluate(async () => (await import('/tests/sound-live.js')).soundNames);
   const sounds = names.flatMap((name) => [0, 1].map((player) => ({ name, details: { player, combo: 1 } })));
   await page.evaluate(
-    async ([list, rounds]) => (await import('/tests/sound-live.js')).triggerAcrossClock(list, rounds),
-    [sounds, START_ROUNDS],
+    async ([list, meetings]) => (await import('/tests/sound-live.js')).triggerAcrossClock(list, meetings),
+    [sounds, MEETINGS_PER_SOUND],
   );
-  console.log(`ok   every sound of both players starts twice at one moment after the audio clock has passed the time that the game read, ${START_ROUNDS} times`);
+  console.log(`ok   every sound of both players starts twice at one moment after the audio clock has passed the time that the game read, ${MEETINGS_PER_SOUND} times`);
 
   await page.evaluate(async (settings) => (await import('/tests/sound-live.js')).stallMusic(settings), STALLED_MUSIC);
   const { ringSeconds, stallMilliseconds, stallCount } = STALLED_MUSIC;

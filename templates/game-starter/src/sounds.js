@@ -121,8 +121,9 @@ function triggerNoise(noiseSynth, duration, now) {
   rememberStart(noiseSynth, startSeconds);
 }
 
-// 音乐的音属于自己的那一拍，所以不顺延。页面停顿之后，Tone.js 一次补上停顿里的全部音：
-// 第一个在此刻开始，其余的已经过了自己的时间，不再播放。note 是 triggerAttackRelease 在 time 之前的参数
+// 音乐的音符属于自己的那一拍，所以不顺延。页面停顿之后，Tone.js 一次补上停顿里的全部音符：
+// 第一个在此刻开始，响到自己原来的结束时间为止；其余的已经过了自己的时间，不再播放。
+// note 是 triggerAttackRelease 在 time 之前的参数
 function triggerInTime(synth, note, time) {
   if (time < earliestStartSeconds(synth)) return;
   synth.triggerAttackRelease(...note, time);
