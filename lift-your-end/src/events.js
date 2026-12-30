@@ -42,6 +42,10 @@ export const EVENTS = {
     effects: { signal: { kind: 'delivered', milliseconds: 500 }, words: { role: 'gain', milliseconds: 1000 }, burst: { count: 16 } },
   },
   newPane: { sound: 'newPane', effects: { burst: { count: 6 } } },
+  // 第一局开头车道关着的时候，一个人拉动了搭档，文字在被拉的人的上面
+  pulled: { sound: 'ready', effects: { words: { role: 'gain', milliseconds: 900 } } },
+  // 关着的车道打开，车要来了
+  laneOpens: { sound: 'start', effects: { words: { role: 'chosen', milliseconds: 1500 } } },
   // 一局结束。停顿一下，让两个人看到最后一刻，然后显示结算画面
   roundWon: { sound: 'roundWon', effects: { openScene: { key: 'over', delayMilliseconds: 1000 } } },
   roundLost: { sound: 'roundLost', effects: { openScene: { key: 'over', delayMilliseconds: 1000 } } },

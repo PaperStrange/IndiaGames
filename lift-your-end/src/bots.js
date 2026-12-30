@@ -95,6 +95,16 @@ const STYLE_PLANS = {
   underWatch: () => 'file',
 };
 
+// 第一条车道关着的时候，轮到的人朝离开搭档的方向走，那一边没有地方的时候朝另一边走，见 rules.js 的 advanceClosedLane
+const PULL_ROOM = 2;
+export function pullInput({ closedLane, workers, tuning }, player) {
+  if (closedLane === null || closedLane.puller !== player) return NO_INPUT;
+  const { radius } = tuning.worker;
+  const away = Math.sign(workers[player].x - workers[1 - player].x);
+  const room = away < 0 ? workers[player].x - radius - tuning.field.left : tuning.closedLane.fieldRight - radius - workers[player].x;
+  return { x: room < PULL_ROOM ? -away : away, y: 0, lift: false };
+}
+
 // lifts：'timed' 看车举起，'always' 一直按住，'never' 从不举起
 // followsPartner：由搭档带头，见 keysFor
 export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', speedShare = 1, leadsAlone = false, followsPartner = false }) {
@@ -417,6 +427,7 @@ export function createWorkerBot({ plan, player, seed, person, lifts = 'timed', s
       ownMoves.length = 0;
       return NO_INPUT;
     }
+    if (now.closedLane !== null) return pullInput(seen, player);
     memory.otherSeconds -= STEP_SECONDS;
     memory.gapErrorSeconds -= STEP_SECONDS;
     if (memory.gapErrorSeconds <= 0) {

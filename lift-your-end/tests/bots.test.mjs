@@ -46,3 +46,8 @@ test('the practised pair wins most rounds, strangers fewer, and trucks ask for t
   assert.ok(shareWon({ people: 'strangers' }) < practised);
   assert.ok(shareWon({ roundName: 'truckStreet', plan: 'choose' }) >= shareWon({ roundName: 'truckStreet' }) + 0.5);
 });
+
+test('on Truck Street strangers who turn the glass win far more rounds than strangers who wait for a gap', () => {
+  const [turning, waiting] = ['choose', 'underWatch'].map((plan) => shareWon({ roundName: 'truckStreet', people: 'strangers', plan }));
+  assert.ok(turning >= waiting + 0.35, `turning ${turning}, waiting ${waiting}`);
+});

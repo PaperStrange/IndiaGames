@@ -65,7 +65,8 @@ async function checkRound(browser, seed) {
   await stepToResult(stepper, 'the played round');
   const result = await readResult(page);
   assert.equal(result.won, script.round.won);
-  assert.equal(result.tally.lifts, script.report.lifts);
+  assert.equal(result.tally.lifts, script.events.filter(({ type }) => type === 'lift').length);
+  assert.deepEqual(script.events.filter(({ type }) => type === 'pulled' || type === 'laneOpens').map(({ type, player }) => [type, player]), [['pulled', 0], ['pulled', 1], ['laneOpens', undefined]], 'each player is pulled once before the lane opens');
 
   // 结算画面停留之后，一次新的按下开始下一局，它在次序里的下一条街上
   let nextSeed = seed;

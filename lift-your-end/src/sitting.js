@@ -20,6 +20,9 @@ export function roundNameAt(roundNumber, roundNames = SITTING_ROUNDS) {
   return repeated[(roundNumber - roundNames.length) % repeated.length];
 }
 
+// 两个人一次坐下来的第一局，第一条车道先关着，见 rules.js 的 advanceClosedLane。电脑搭档从不先拉，与它一起玩时车道一直开着
+export const startsClosedIn = ({ roundNumber }, partner) => roundNumber === 0 && partner === 'person';
+
 // 连续输了几局的两个人，从下一局起少送几块，直到他们赢一局
 export const panesGivenIn = ({ lossesInRow }) => (lossesInRow >= HELP.lossesInRow ? HELP.panesGiven : 0);
 

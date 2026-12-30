@@ -51,6 +51,13 @@ export const TUNING = {
     // 开局时第一条车道是空的，它的第一辆车在这个时刻开到玻璃所在的 pane.startY
     firstAtGlassSeconds: 4,
   },
+  // 一次坐下来的第一局，第一条车道先关着，两个人试着互相拉动，见 rules.js 的 advanceClosedLane。
+  //   fieldRight      围栏所在的 x，场地到这里为止
+  //   pullDistance    一个人把搭档拉动这么远（world 像素），他的一次就完成
+  //   longestSeconds  过了这么久车道自己打开
+  //   tugRate         两个人对拉而谁也没有移动的时候，上面的时间快这么多倍
+  //   openingSeconds  车道打开之后围栏还留着这么久，玻璃也还不会滑落，按着键的人因此有时间停下
+  closedLane: { fieldRight: 575, pullDistance: 60, longestSeconds: 20, tugRate: 4, openingSeconds: 1.5 },
   // 时钟开始之前，街名与它的一句说明显示这么久
   intro: { seconds: 2 },
   input: { tapMilliseconds: 250, stickDeadZone: 0.25, resultHoldSeconds: 2 },

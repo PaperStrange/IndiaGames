@@ -17,8 +17,10 @@ import { STREET_DEPTHS, StreetView } from './street-view.js';
 // 每个玩家的一列文字的中心，在试搬的场地（PRACTICE_CHANGES）的两侧
 const COLUMN_X = [165, 1115];
 const COLUMN_WIDTH = 316;
-// 说明与新内容的两行，停在右上角控件的左边
-const HEADLINE_WIDTH = 780;
+// 说明停在右上角控件的左边
+const TAGLINE_WIDTH = 800;
+// 这一版的新内容。SECOND_VERSION 有一项打开的时候，它的位置写着打开的各项
+const NEW_LINE = { y: 266, widest: 780 };
 // 一列文字的下面、画面最下面一行的上面
 const BELOW_COLUMN_Y = 602;
 const SEAT_SIZE = 30;
@@ -43,12 +45,13 @@ export class TitleScene extends Phaser.Scene {
       Array.from({ length: MODE_PLAYER_COUNTS[DEFAULT_MODE] }, (unused, index) => (index === 1 && isComputer ? { ready: true, input: 'computer' } : { ready: false, input: 'keys' }));
 
     addGround(this, 'title');
-    addGameName(this, width / 2, 44, 64, 'title');
+    addGameName(this, width / 2, 40, 64, 'title');
+    // 新来的人读到的第一句：两个人是一队，送到几块玻璃就赢
     const { targetPanes, roundSeconds } = tuningForRound(ROUND_ORDER[0], []);
     const taglineWords = t('tagline', { panes: targetPanes, seconds: roundSeconds });
-    fitWidth(addText(this, width / 2, 112, taglineWords, 32).setOrigin(0.5), 32, HEADLINE_WIDTH);
-    fitWidth(addText(this, width / 2, 164, t('newInVersion'), SIZES.smallestText, 'chosen').setOrigin(0.5), SIZES.smallestText, HEADLINE_WIDTH);
-    const startText = addText(this, width / 2, 216, t(isComputer ? 'startWithComputer' : 'startDuo'), 32).setOrigin(0.5);
+    fitWidth(addText(this, width / 2, 128, taglineWords, 32, 'chosen').setOrigin(0.5).setAlign('center'), 32, TAGLINE_WIDTH);
+    this.newText = fitWidth(addText(this, width / 2, NEW_LINE.y, t('newInVersion'), SIZES.smallestText, 'quiet').setOrigin(0.5), SIZES.smallestText, NEW_LINE.widest);
+    const startText = addText(this, width / 2, 211, t(isComputer ? 'startWithComputer' : 'startDuo'), SIZES.smallestText).setOrigin(0.5);
     // 这行文字用闪烁来提示玩家可以开始；玩家要求减少动态效果时，它保持静止
     if (!prefersReducedMotion()) this.tweens.add({ targets: startText, alpha: 0.35, duration: 700, yoyo: true, repeat: -1 });
 
@@ -69,7 +72,7 @@ export class TitleScene extends Phaser.Scene {
     this.muteControl = addMuteControl(this);
     // 在街上的图形的上面，试搬的人在这个 scene 里也有 depth
     addVolumeKeys(this, STREET_DEPTHS.notice);
-    this.readSecondVersion = addSecondVersionKeys(this, width / 2, 270, data.secondVersion ?? []);
+    this.readSecondVersion = addSecondVersionKeys(this, width / 2, NEW_LINE.y, data.secondVersion ?? []);
 
     this.addCount();
     this.addPartnerChoice(isComputer);
@@ -91,6 +94,7 @@ export class TitleScene extends Phaser.Scene {
   }
 
   update() {
+    this.newText.setVisible(this.readSecondVersion().length === 0);
     const inputs = readInputs();
     if (this.decidePartner !== null) inputs[1] = this.decidePartner(inputs[0]);
     this.practice = stepPractice(this.practice, inputs, 1 / STEPS_PER_SECOND);

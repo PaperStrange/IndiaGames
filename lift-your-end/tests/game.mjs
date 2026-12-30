@@ -1,16 +1,18 @@
 // 全部浏览器检查通过这个文件认识游戏：每个玩家的按键、texture、一局的样子、代替玩家操作的 bot。
 // 名称的含义写在 tests/README-NAMES.md。
-import { playRound } from '../model/play.js';
+import { PLANS } from '../model/play.js';
+import { PEOPLE, pullInput } from '../src/bots.js';
 import { DUO_KEYS } from '../src/keys.js';
 import { createRoundState, NO_INPUT, step } from '../src/rules.js';
+import { createSitting, SITTING_ROUNDS, startsClosedIn } from '../src/sitting.js';
 import { STEPS_PER_SECOND } from '../src/steps.js';
 import { TUNING } from '../src/tuning.js';
 
 // 每个 mode 里每个玩家的按键（KeyboardEvent.code），按玩家编号排列。act 是举起键
 export const PLAYER_KEYS = { duo: DUO_KEYS.map(({ lift, ...steering }) => ({ ...steering, act: lift })) };
 
-// 街名显示的时间、一局的时钟，再加上结束时的停顿：这么多秒的游戏时间里一定出现结算画面
-export const LONGEST_ROUND_SECONDS = TUNING.intro.seconds + TUNING.roundSeconds + 2;
+// 街名显示的时间、车道关着的时间、一局的时钟，再加上结束时的停顿：这么多秒的游戏时间里一定出现结算画面
+export const LONGEST_ROUND_SECONDS = TUNING.intro.seconds + TUNING.closedLane.longestSeconds + TUNING.roundSeconds + 2;
 
 // 一局能够结束的全部原因，也是结算画面的标题在 locales.js 里的 key
 export const END_REASONS = ['beatStreet', 'streetWins'];
@@ -18,31 +20,38 @@ export const END_REASONS = ['beatStreet', 'streetWins'];
 // 两个 bot 在 Node 里用 src/rules.js 玩完一局，返回这一局的按键与最后的状态。
 // changes 的每一项是 { fromStep, codes }：从第 fromStep 步起按住的键正好是 codes（Set）。
 // events 是全部的 event，每一项还有 step：它在前进这么多步之后出现在画面上。onStep(round, stepCount) 在每一步之后执行
+// 两个人的第一条街开始的时候第一条车道关着，两个 bot 轮流拉动搭档之后它才打开
 export function scriptRound({ roundName = 'plainStreet', seed, secondVersion = [], panesGiven = 0, plan = 'under', people = 'practised', onStep = () => {} }) {
+  const person = PEOPLE[people];
+  const bots = PLANS[plan]({ seed, person, roundNumber: 0, roundName });
+  const delaySteps = Math.round(person.reactionSeconds * STEPS_PER_SECOND);
+  let round = createRoundState(roundName, seed, secondVersion, panesGiven, startsClosed(roundName, plan));
+  const past = [round];
   const changes = [];
   const allEvents = [];
   let stepCount = 0;
   let heldCodes = new Set();
-  const { round, report } = playRound({
-    roundName,
-    plan,
-    people,
-    seed,
-    roundNumber: 0,
-    secondVersion,
-    panesGiven,
-    watch(before, after, events, inputs) {
-      // withPartner：玩家 2 是游戏自己的搭档，按键只有玩家 1 的
-      const codes = codesForInputs(plan === 'withPartner' ? inputs.slice(0, 1) : inputs);
-      if (stepCount === 0 || codes.symmetricDifference(heldCodes).size > 0) changes.push({ fromStep: stepCount, codes });
-      heldCodes = codes;
-      stepCount += 1;
-      allEvents.push(...events.map((event) => ({ ...event, step: stepCount })));
-      onStep(after, stepCount);
-    },
-  });
-  return { changes, stepCount, round, report, events: allEvents };
+  let inputs = NO_HANDS;
+  while (!round.finished) {
+    const seen = past[Math.max(0, past.length - 1 - delaySteps)];
+    inputs = bots.map((decide, player) => decide(seen, round, inputs[1 - player]));
+    const { round: after, events } = step(round, inputs, 1 / STEPS_PER_SECOND);
+    // withPartner：玩家 2 是游戏自己的搭档，按键只有玩家 1 的
+    const codes = codesForInputs(plan === 'withPartner' ? inputs.slice(0, 1) : inputs);
+    if (stepCount === 0 || codes.symmetricDifference(heldCodes).size > 0) changes.push({ fromStep: stepCount, codes });
+    heldCodes = codes;
+    stepCount += 1;
+    allEvents.push(...events.map((event) => ({ ...event, step: stepCount })));
+    onStep(after, stepCount);
+    round = after;
+    past.push(round);
+    if (past.length > delaySteps + 1) past.shift();
+  }
+  return { changes, stepCount, round, events: allEvents };
 }
+
+// 两个人只在一次坐下来的第一局玩第一条街，所以那条街总是从关着的车道开始
+const startsClosed = (roundName, plan) => roundName === SITTING_ROUNDS[0] && startsClosedIn(createSitting(), plan === 'withPartner' ? 'computer' : 'person');
 
 // script 的前 stepCount 步
 export const cutScript = ({ changes }, stepCount) => ({ changes: changes.filter(({ fromStep }) => fromStep < stepCount), stepCount });
@@ -114,11 +123,17 @@ export const HAPPENINGS = {
   tired: { type: 'tired', details: { player: 1 }, decide: () => NO_HANDS.map((input) => ({ ...input, lift: true })) },
 };
 
+// 车道关着的时候两个人轮流拉动搭档，然后让 decide 引出它的那件事
+function readHappening(round, decide) {
+  if (round.phase !== 'carry') return NO_HANDS;
+  return round.closedLane === null ? decide(round) : [0, 1].map((player) => pullInput(round, player));
+}
+
 // 在 Node 里让 names 里的事（HAPPENINGS 的 key）依次发生，返回值与 scriptRound 相同，这一局在最后一件事之后还没有结束
 export function scriptHappenings({ roundName = 'plainStreet', seed, names, panesGiven = 0 }) {
   const changes = [];
   const events = [];
-  let round = createRoundState(roundName, seed, [], panesGiven);
+  let round = createRoundState(roundName, seed, [], panesGiven, startsClosed(roundName, 'under'));
   let stepCount = 0;
   let heldCodes = null;
   for (const name of names) {
@@ -127,7 +142,7 @@ export function scriptHappenings({ roundName = 'plainStreet', seed, names, panes
     let hasHappened = false;
     while (!hasHappened) {
       if (round.finished) throw new Error(`"${name}" did not happen in a ${roundName} with seed ${seed}`);
-      const inputs = round.phase === 'carry' ? decide(round) : NO_HANDS;
+      const inputs = readHappening(round, decide);
       const codes = codesForInputs(inputs);
       if (heldCodes === null || codes.symmetricDifference(heldCodes).size > 0) changes.push({ fromStep: stepCount, codes });
       heldCodes = codes;
