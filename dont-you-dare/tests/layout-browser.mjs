@@ -12,7 +12,7 @@ import { LESSONS } from '../src/lessons.js';
 import { LOCALES } from '../src/locales.js';
 import { LOOKS } from '../src/looks/index.js';
 import { MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
-import { END_REASONS, PLAYER_TEXTURES, SIGN_TEXTURES } from './game.mjs';
+import { END_REASONS, ROLE_TEXTURES, SIGN_TEXTURES } from './game.mjs';
 import { FLOORS, overlapDepth, PHONE_VIEWPORT } from './look-measures.mjs';
 import { openStepped, watch } from './page.mjs';
 import {
@@ -43,7 +43,8 @@ const SMALLEST_OVERLAP_PIXELS = 1;
 const STEPS_PER_READING = 12;
 
 const lookIds = process.argv.length > 2 ? process.argv.slice(2) : LOOKS.map(({ id }) => id);
-const signTextures = [...SIGN_TEXTURES, ...PLAYER_TEXTURES.flatMap((looks) => Object.values(looks).map(({ usual }) => usual))];
+// 标题画面与结算画面上每个玩家的图形也是图标
+const signTextures = [...SIGN_TEXTURES, ...Object.values(ROLE_TEXTURES).flat()];
 
 // 让游戏前进 steps 步，然后读出一个 scene，返回 { width, height, items, texts }：width 与 height 是 world 的尺寸。
 // 前进之后这个 scene 已经结束时返回 null。
@@ -167,7 +168,7 @@ async function checkLayouts(browser, look, lang) {
   const readLongTally = async () => {
     const { context, page, stepper, keepProblems } = await open();
     const visit = async (sceneKey, screen) => keepProblems(await stepAndReadLayout(page, sceneKey, 1), `${screen}, after many rounds`);
-    await page.evaluate(([modes, wins, draws]) => modes.forEach((mode) => window.setTally(mode, wins, draws)), [OFFERED_MODES, [18, 19], 10]);
+    await page.evaluate(([modes, wins]) => modes.forEach((mode) => window.setTally(mode, wins)), [OFFERED_MODES, [18, 19]]);
     for (const mode of OFFERED_MODES) {
       await startRound(page, stepper, mode);
       await page.evaluate((reason) => window.endRound(reason), END_REASONS[0]);

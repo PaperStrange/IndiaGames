@@ -15,7 +15,7 @@ const WAIT_DOT_COUNT = 3;
 const WAIT_DOT_SPACING = 44;
 
 // 每个玩家的图形站在自己那一侧，赢的更大
-const PORTRAIT_X = [150, 1130];
+const PORTRAIT_X = [158, 1122];
 const PORTRAIT_Y = 330;
 const PORTRAIT_HEIGHTS = { winner: 300, loser: 170 };
 
@@ -39,9 +39,9 @@ export class OverScene extends Phaser.Scene {
     const addLine = (heightFraction, content, size, role) =>
       fitWidth(addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5), size, width - 2 * 260);
     addGameName(this, width / 2, height * 0.06, 40);
-    addLine(0.2, t(winnerRole === 'cat' ? 'catWins' : 'butlerWins'), 72, 'title');
-    addLine(0.325, t('resultLeader', { name: fullNameOf(t, mode, leader) }), 44, ROLE_TEXTS[winnerRole]);
-    addLine(0.42, t('resultChina', { broken, goal: goalBroken, saved }), 32);
+    addLine(0.185, t(winnerRole === 'cat' ? 'catWins' : 'butlerWins'), 66, 'title');
+    addLine(0.34, t('resultLeader', { name: fullNameOf(t, mode, leader) }), 40, ROLE_TEXTS[winnerRole]);
+    addLine(0.435, t('resultChina', { broken, goal: goalBroken, saved }), 32);
     this.tallyText = addTally(this, width / 2, height * 0.545, mode, this.tally, 46);
     this.portraits = PORTRAIT_X.map((x, index) => {
       const size = index === leader ? PORTRAIT_HEIGHTS.winner : PORTRAIT_HEIGHTS.loser;

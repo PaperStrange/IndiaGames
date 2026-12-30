@@ -13,8 +13,8 @@ import { addTally, listenForLeave } from './tally-line.js';
 // 按 PLAYER_ROLES 的顺序排列：猫在左边，管家在右边
 const PORTRAIT_X = [110, 1170];
 const PORTRAIT_HEIGHT = 200;
-const GOAL_X = [410, 870];
-const GOAL_WIDTH = 440;
+const GOAL_X = [430, 850];
+const GOAL_WIDTH = 400;
 // 按钮按 OFFERED_MODES 的顺序排列，第 n 个按钮也可以用数字键 n 选择
 const CHOICE_KEYS = ['ONE', 'TWO'];
 const MODE_BUTTON_SPACING = 340;
@@ -60,7 +60,7 @@ export class TitleScene extends Phaser.Scene {
     const duo = this.createDuoSeats();
     this.seatButtons = duo.buttons;
     this.startParts = { solo: this.createSoloSeat(), duo: duo.parts };
-    this.addSmallText(width / 2, height * 0.86, t('controlsShared'));
+    this.addSmallText(width / 2, height * 0.852, t('controlsShared'));
     // 这行文字用闪烁来提示玩家可以开始；玩家要求减少动态效果时，它保持静止
     if (!prefersReducedMotion()) {
       const startTexts = Object.values(this.startParts).map(([startText]) => startText);

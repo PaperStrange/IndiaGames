@@ -51,7 +51,7 @@ const GOALS_Y = 480;
 
 const DEPTHS = { cat: 1, shelf: 2, china: 3, paw: 4, butler: 5, tray: 6, falling: 7, hud: 10 };
 // 每个玩家的角色牌的左边缘。玩家 2 的一组结束在静音控件的左边
-const HUD_X = [24, 880];
+const HUD_X = [24, 866];
 const LAST_SECONDS = 10;
 const ROCKING_DEGREES = 15;
 const ROCKING_SWINGS_PER_SECOND = 2.6;
