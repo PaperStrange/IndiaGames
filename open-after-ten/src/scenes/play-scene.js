@@ -34,7 +34,7 @@ import {
 } from '../controls.js';
 import { BEAM_EDGE } from '../effects-art.js';
 import { EVENTS } from '../events.js';
-import { addSparks, arrivalKey, CLOSING_KEY, CRACKS_KEY, ENDING_KEY, fullInkKey, HALVES_KEY, happen, lostKey, playShortAct, servedKey } from '../feel.js';
+import { addSparks, arrivalKey, CLOSING_KEY, CRACKS_KEY, ENDING_KEY, fullInkKey, HALVES_KEY, happen, lostKey, NEW_WINDOW_KEY, playShortAct, servedKey } from '../feel.js';
 import { t } from '../i18n.js';
 import { addLessons } from '../lessons.js';
 import { MODE_GOAL_KEYS } from '../modes.js';
@@ -184,6 +184,8 @@ export class PlayScene extends Phaser.Scene {
     this.neighbourFigures = this.state.seats.map(() => null);
     // leavingWays[seat] 是最后一个离开这个位置的人的果子的种类，他的光还在墙上的时候使用它
     this.leavingWays = this.state.seats.map(() => null);
+    // 最近一次得到果子的人的窗户是第几扇
+    this.newWindowIndex = null;
     this.nearView = null;
     this.speakingFigure = null;
     // 已经离开座位、还在画面上的图形
@@ -452,7 +454,8 @@ export class PlayScene extends Phaser.Scene {
         const figure = this.takeFigure(seat);
         figure.setLight({ way: neighbour.way, litCount: TUNING.light.blocks, mood: 'served' });
         this.leavingWays[seat] = neighbour.way;
-        happen(this, 'sale', { words: `+${happening.coins}`, figure, neighbour: figure, seat, coinsText: this.coinsText, homeWindow: this.newestWindow() });
+        this.newWindowIndex = this.newestWindowIndex();
+        happen(this, 'sale', { words: `+${happening.coins}`, figure, neighbour: figure, seat, coinsText: this.coinsText, homeWindow: this.windowCentre(this.newWindowIndex) });
       },
       lightOut: () => {
         const figure = this.takeFigure(seat);
@@ -621,10 +624,15 @@ export class PlayScene extends Phaser.Scene {
     return [{ ...steady, x, way, litShare: 1 / blocks, isFaced, outerShare: closeShare(lostFor, CLOSING_MILLISECONDS) }];
   }
 
-  // 刚刚得到果子的人的家的窗户的中心，全部窗户都已经亮起的时候是 null
-  newestWindow() {
+  // 刚刚得到果子的人的家的窗户是第几扇
+  newestWindowIndex() {
     const { servedWays, lostCount } = this.state;
-    const place = HOUSE_WINDOWS[servedWays.length - lostCount - 1];
+    return servedWays.length - lostCount - 1;
+  }
+
+  // 第 index 扇窗户的中心，没有这扇窗户的时候是 null，例如全部窗户都已经亮起
+  windowCentre(index) {
+    const place = HOUSE_WINDOWS[index];
     return place === undefined ? null : { x: place.left + WINDOW.width / 2, y: place.top + WINDOW.height / 2 };
   }
 
@@ -680,11 +688,18 @@ export class PlayScene extends Phaser.Scene {
     });
   }
 
-  // 每扇窗的 ink。一夜里亮着的窗一扇接一扇熄灭片刻。
+  // 每扇窗的 ink。一夜里亮着的窗轮流熄灭片刻。刚刚得到果子的人的窗在框出现之前是熄灭的，框还在的时候一直亮着。
   // 一夜结束的时候，付得起房租的街道从左到右亮起来，关门的街道从右到左熄灭
   windowInks(night, seconds) {
     const inks = nightWindows(night);
-    if (night.ending === null) return this.reducedMotion ? inks : winkWindows(inks, seconds);
+    if (night.ending === null) {
+      if (this.reducedMotion) return inks;
+      const newWindowFor = this.clock.elapsed(NEW_WINDOW_KEY);
+      if (newWindowFor === null) return winkWindows(inks, seconds);
+      const isOpen = newWindowFor >= EVENTS.sale.effects.openWindow.delayMilliseconds;
+      const shown = isOpen ? inks : inks.map((ink, index) => (index === this.newWindowIndex ? null : ink));
+      return winkWindows(shown, seconds, this.newWindowIndex);
+    }
     const endingFor = this.clock.elapsed(ENDING_KEY);
     if (endingFor === null) return inks;
     const share = endingFor / ENDING_MILLISECONDS.windows;

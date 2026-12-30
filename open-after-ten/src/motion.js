@@ -90,9 +90,11 @@ export const closeShare = (elapsed, duration) => Math.ceil((1 - clampShare(elaps
 const WINK_SECONDS = 0.8;
 const WINK_DARK_SECONDS = 0.2;
 const WINK_COUNT = 3;
-export function winkWindows(inks, seconds) {
+// steadyIndex 是这时一直亮着的一扇，null 是没有这样的窗
+export function winkWindows(inks, seconds, steadyIndex = null) {
   if (seconds % WINK_SECONDS >= WINK_DARK_SECONDS) return inks;
-  const lit = [...inks.keys()].filter((index) => (inks[index] ?? null) !== null);
+  const lit = [...inks.keys()].filter((index) => (inks[index] ?? null) !== null && index !== steadyIndex);
+  if (lit.length === 0) return inks;
   const first = Math.floor(seconds / WINK_SECONDS);
   // 至少一半亮着的窗一直亮着；只有一扇的时候，它自己熄灭片刻
   const count = Math.max(1, Math.min(WINK_COUNT, Math.floor(lit.length / 2)));

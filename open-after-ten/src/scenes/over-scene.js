@@ -1,10 +1,11 @@
 import * as Phaser from 'phaser';
-import { addGameName, addGround, addText, fitWidth, SIZES, toolTexture, wantTexture } from '../art.js';
+import { addGameName, addGround, addNeighbourFigure, addText, fitWidth, SIZES, toolTexture, wantTexture } from '../art.js';
 import { addMuteControl, addVolumeKeys, onKeyPress, onTap } from '../controls.js';
 import { happen } from '../feel.js';
 import { t } from '../i18n.js';
 import { footlightPhaseAt, nightWindows } from '../looks/street.js';
 import { breathGrowth, createClock, POOL_BREATH_SECONDS, prefersReducedMotion, PULSE, winkWindows } from '../motion.js';
+import { NAMED_NEIGHBOURS } from '../neighbours.js';
 import { ENDING_COUNT, storyById } from '../stories.js';
 import { TUNING } from '../tuning.js';
 import { isWeekOver, nextNight } from '../week.js';
@@ -22,6 +23,8 @@ const STORY_Y = 508;
 const BEST_Y = 563;
 const HIGHER_RENT_Y = 617;
 const WIDEST_LINE = 1200;
+// 明天还会回来的人的位置，柜台的上边缘是 y 644
+const GUEST = { x: 1130, y: 564 };
 
 // 结算画面是账本的一页，最上面是游戏的名称。result 由 play scene 传入：账本最后一行的内容，再加上 mode 与 inputs。
 // 整本账在 registry 里，形状见 week.js
@@ -38,6 +41,7 @@ export class OverScene extends Phaser.Scene {
     const ledger = this.registry.get('ledger');
     const isLastPage = isWeekOver(ledger);
 
+    this.guest = null;
     this.showGround = addGround(this, 'over');
     this.refreshGround();
     const addLine = (y, content, size, role) => fitWidth(addText(this, width / 2, y, content, size, role).setOrigin(0.5), size, WIDEST_LINE);
@@ -80,18 +84,17 @@ export class OverScene extends Phaser.Scene {
     });
   }
 
-  // 一行故事：今晚的结局；没有结局的时候，写出明天还会回来的人
+  // 一行故事：今晚的结局；没有结局的时候，写出明天还会回来的人，这个人站在柜台后面，看着账本
   addStoryLine({ week, lines }) {
     const { told } = lines.at(-1);
-    const words = [
-      ...told.filter(({ beat }) => beat === 'end').map(({ story }) => {
-        const { ledger, nameKey } = storyById(story);
-        return t(ledger[week.stories[story].turn], { name: t(nameKey) });
-      }),
-      ...told.filter(({ beat }) => beat !== 'end').map(({ story }) => t('storyReturn', { name: t(storyById(story).nameKey) })),
-    ];
-    if (words.length === 0) return;
-    fitWidth(addText(this, TUNING.view.width / 2, STORY_Y, words[0], 30).setOrigin(0.5), 30, WIDEST_LINE);
+    const shown = told.find(({ beat }) => beat === 'end') ?? told[0];
+    if (shown === undefined) return;
+    const { person, ledger, nameKey } = storyById(shown.story);
+    const key = shown.beat === 'end' ? ledger[week.stories[shown.story].turn] : 'storyReturn';
+    fitWidth(addText(this, TUNING.view.width / 2, STORY_Y, t(key, { name: t(nameKey) }), 30).setOrigin(0.5), 30, WIDEST_LINE);
+    if (key !== 'storyReturn') return;
+    const { part } = NAMED_NEIGHBOURS[person];
+    this.guest = addNeighbourFigure(this, GUEST.x, GUEST.y, { person, part }).setLight({ way: 'sealed', litCount: TUNING.light.blocks, mood: 'waiting' });
   }
 
   // 店里的工具；星期结束的时候是这场游玩里最好的一个星期与看见过的结局
@@ -125,6 +128,7 @@ export class OverScene extends Phaser.Scene {
   update(time, delta) {
     this.clock.advance(delta);
     this.refreshGround();
+    this.guest?.setRest({ seconds: this.clock.seconds, gaze: 'left', isStill: this.reducedMotion });
     if (this.reducedMotion) return;
     const litCount = 1 + Math.floor(this.holdTimer.getProgress() * WAIT_DOT_COUNT);
     this.waitDots.forEach((dot, index) => dot.setTexture(index < litCount ? 'wait-dot-lit' : 'wait-dot'));

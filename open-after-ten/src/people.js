@@ -87,24 +87,24 @@ function inkOf(letter, light) {
 // 右边的眼睛是左边的镜像，pupil 在两只眼睛里的位置相同，所以两只眼睛看着同一个方向
 const mirrored = (rows) => rows.map((line) => [...line].reverse().join(''));
 
-// 眼睛的样子。waiting：下面的眼角是圆的；worried：高四格，pupil 的四周都是眼白；其余三种闭着，是皮肤上的 navy 线条：
+// 眼睛的样子。waiting：高四格，下面的眼角是圆的；worried：高四格，pupil 的四周都是眼白；其余三种闭着，是皮肤上的 navy 线条：
 // served 是两条弧线，blink 是平的，worriedBlink 靠近鼻子的一端更高
 const WIDE_EYES = {
-  waiting: ['ccccc', 'ccccc', '.ccc.'],
+  waiting: ['ccccc', 'ccccc', 'ccccc', '.ccc.'],
   worried: ['.cccc', 'ccccc', 'ccccc', 'ccccc'],
   served: ['.....', '.nnn.', 'nn.nn'],
   blink: ['.....', '.....', 'nnnnn'],
   worriedBlink: ['.....', '...nn', 'nnnn.'],
 };
-const WIDE_PUPILS = { left: { column: 0, row: 0 }, right: { column: 3, row: 0 }, down: { column: 2, row: 1 }, worried: { column: 2, row: 1 } };
+const WIDE_PUPILS = { left: { column: 0, row: 1 }, right: { column: 3, row: 1 }, down: { column: 2, row: 2 }, worried: { column: 2, row: 1 } };
 const SMALL_EYES = {
-  waiting: ['cccc', 'cccc', 'cccc'],
+  waiting: ['cccc', 'cccc', 'cccc', '.cc.'],
   worried: ['.ccc', 'cccc', 'cccc', 'cccc'],
   served: ['....', '.nn.', 'n..n'],
   blink: ['....', '....', 'nnnn'],
   worriedBlink: ['....', '..nn', 'nnn.'],
 };
-const SMALL_PUPILS = { left: { column: 0, row: 0 }, right: { column: 2, row: 0 }, down: { column: 1, row: 1 }, worried: { column: 1, row: 1 } };
+const SMALL_PUPILS = { left: { column: 0, row: 1 }, right: { column: 2, row: 1 }, down: { column: 1, row: 2 }, worried: { column: 1, row: 1 } };
 
 // 脖子一直伸到脸的后面，所以头升高 12 的时候，头与身体之间仍然是皮肤。下巴的影子在最下面两行
 const NECK = ['bbmmll', 'bbmmll', 'bgmmfl', 'ggmfff'];
@@ -229,7 +229,7 @@ const FAR_PEOPLE = {
         'ooooobbbgffflllooooo',
         'oooooobbbmmmlloooooo',
       ],
-      eyes: { columns: [2, 13], row: 6, shapes: SMALL_EYES, pupil: ['n', 'n'], pupils: { ...SMALL_PUPILS, right: { column: 3, row: 0 } } },
+      eyes: { columns: [2, 13], row: 6, shapes: SMALL_EYES, pupil: ['n', 'n'], pupils: { ...SMALL_PUPILS, right: { column: 3, row: 1 } } },
       mark: { column: 8, row: 1, rows: ['...cccccccc', 'ccccccccccc', 'ccc........'] },
       mouth: {
         column: 6,
@@ -436,7 +436,7 @@ const FAR_PEOPLE = {
         columns: [4, 12],
         row: 3,
         shapes: { ...SMALL_EYES, waiting: ['.cc.', 'cccc', 'cccc', '.cc.'] },
-        pupils: { ...SMALL_PUPILS, left: { column: 0, row: 1 }, right: { column: 2, row: 1 }, down: { column: 1, row: 2 } },
+        pupils: SMALL_PUPILS,
       },
       // 湿的叶子，中间一条叶脉，下面是叶柄
       mark: { column: 13, row: 10, rows: ['...ccc', '.cccnc', 'cccncc', 'ccnccc', 'cnccc.', 'n.....'] },
@@ -575,7 +575,7 @@ const FAR_PEOPLE = {
       eyes: {
         columns: [2, 14],
         row: 1,
-        shapes: { ...SMALL_EYES, waiting: ['cccc', 'cccc', '.cc.'] },
+        shapes: SMALL_EYES,
         pupils: SMALL_PUPILS,
       },
       // 衣夹从右边夹住鼻子：中间是弹簧，两条腿张开，下面的一条更长
@@ -1162,6 +1162,10 @@ const LOW_BREATH_SHARE = 0.7;
 const GLANCE = { period: 1.5, seconds: 0.4 };
 const SHAKE = { distance: 4, stepSeconds: 0.125 };
 const CLUTCH_X = 8;
+// 得到果子的人把手举到这里，离举在肩膀旁边的位置多少像素，这样手离开他的嘴。SERVED_LIFTS 里的人的手停在肩膀旁边
+const SERVED_LIFT = { x: -12, y: -40 };
+const SERVED_LIFTS = { baker: { x: 0, y: 0 }, 'stranger-0': { x: 0, y: 0 } };
+const servedLiftOf = (person) => SERVED_LIFTS[person] ?? SERVED_LIFT;
 
 // 习惯的一块与短暂出现的一块在哪里，跟着头或者身体
 function followingPieces(person, { headX, headY, bodyY }, { shape = stillHabitOf(person), y = 0, bit = null } = {}) {
@@ -1175,16 +1179,13 @@ function followingPieces(person, { headX, headY, bodyY }, { shape = stillHabitOf
 // mood 是 MOODS 的一项，litCount 是他亮着的方块
 export function restPose(person, { seconds, gaze, isStill }, mood, litCount) {
   const isWorried = mood === 'worried' || (mood === 'waiting' && litCount > 0 && litCount <= WORRIED_BLOCKS);
-  const pose = {
-    face: mood === 'served' ? 'served' : isWorried ? 'worried' : gaze,
-    headX: 0,
-    headY: 0,
-    bodyY: 0,
-    hand: mood === 'served' ? 'raised' : 'rest',
-    handX: isWorried ? CLUTCH_X : 0,
-    handY: 0,
-  };
-  if (isStill || mood === 'served') return { ...pose, ...followingPieces(person, pose) };
+  const pose = { face: isWorried ? 'worried' : gaze, headX: 0, headY: 0, bodyY: 0, hand: 'rest', handX: isWorried ? CLUTCH_X : 0, handY: 0 };
+  if (mood === 'served') {
+    const { x, y } = servedLiftOf(person);
+    const happy = { ...pose, face: 'served', hand: 'raised', handX: x, handY: y };
+    return { ...happy, ...followingPieces(person, happy) };
+  }
+  if (isStill) return { ...pose, ...followingPieces(person, pose) };
   const { start, period: calmPeriod } = BREATHS[person];
   const isLow = litCount <= LOW_BLOCKS;
   const period = calmPeriod * (isLow ? LOW_BREATH_SHARE : 1);
@@ -1234,10 +1235,10 @@ export function sunkIn(act, share) {
 
 // 动作进行到 share 的时候的姿势，share 从 0 到 1。still 是这个人静止的时候的姿势，动作从呼吸的最低点开始
 export function actPose(person, act, share, still, view) {
-  const pose = poseInAct(act, share, still, view);
+  const pose = poseInAct(person, act, share, still, view);
   return { ...pose, ...followingPieces(person, pose) };
 }
-function poseInAct(act, share, still, view) {
+function poseInAct(person, act, share, still, view) {
   const closedFace = still.face === 'worried' ? 'worriedBlink' : 'blink';
   if (act === 'hop') return { ...still, headY: share < 1 ? -8 : 0 };
   if (act === 'flinch') return { ...still, face: closedFace, headX: -8 };
@@ -1249,10 +1250,11 @@ function poseInAct(act, share, still, view) {
     return isOpen ? { ...still, face: view === 'near' ? 'talk' : 'worried' } : still;
   }
   if (act === 'served') {
+    const lift = servedLiftOf(person);
     const jump = (share * ACTS.served.milliseconds) / JUMP.milliseconds;
     // 跳起的高度是方块的整数倍
     const height = jump < JUMP.count ? Math.round((JUMP.height * Math.sin(Math.PI * (jump % 1))) / FACE_BLOCK) * FACE_BLOCK : 0;
-    return { ...still, face: 'served', hand: 'raised', headY: -height, bodyY: -Math.min(height, BODY_SPARE), handX: 0, handY: -height };
+    return { ...still, face: 'served', hand: 'raised', headY: -height, bodyY: -Math.min(height, BODY_SPARE), handX: lift.x, handY: lift.y - height };
   }
   if (act === 'lost') {
     const isWide = share * ACTS.lost.milliseconds < LOST_WIDE_MILLISECONDS;

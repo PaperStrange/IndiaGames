@@ -47,6 +47,10 @@ async function checkWeek(browser, seed) {
     const result = await readResult(page);
     const { lines, week } = await readLedger(page);
     assert.equal(result.reason, 'rentPaid', `seed ${seed}: the rent of night ${night + 1} is paid`);
+    if (night === 0) {
+      const guest = await page.evaluate(() => window.game.scene.getScene('over').guest?.getData('person') ?? null);
+      assert.equal(guest, 'baker', `seed ${seed}: the person who will be back stands behind the counter`);
+    }
     assert.equal(lines.length, night + 1);
     assert.equal(lines.at(-1).coins, week.coins, 'the last sum of the ledger is the till');
     await step(RESULT_HOLD_STEPS);

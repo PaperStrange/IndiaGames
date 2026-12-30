@@ -122,7 +122,7 @@ Program: at 6, 4 and 2 blocks the head's path over 3 seconds has three different
 | `hop`, after a clean cut that leaves cuts to do | the head jumps | 8 up, back after 160 ms |
 | `flinch`, after a dull cut | eyes closed, the head goes back | 8 to the left for 200 ms |
 | `squint`, while the beam is within 120 of the seat | eyes closed, the hand raised in front of the face | as long as the beam is near |
-| `served` | the served face, the hand raised, two jumps | 12 up, 140 ms each, then `setSunk` from 0 to 208 between 300 and 620 ms |
+| `served` | the served face, the hand raised (12 to the left and 40 higher than in the second pose, so that the mouth is free; Wenna and `stranger-0` keep the second pose), two jumps | 12 up, 140 ms each, then `setSunk` from 0 to 208 between 300 and 620 ms |
 | `lost` | wide eyes for 200 ms, then closed, the head 8 lower | `setSunk` from 0 to 208 between 250 and 900 ms. `setSunk` leaves the part out: it turns about its own centre, which moves to y 409 (F4). |
 | arriving | the waiting face, eyes to the knife | `setSunk` from 160 to 0 in 220 ms |
 
@@ -304,21 +304,21 @@ Measured on 0.3.0 in 1.0 second: the title changes 2.9% of its pixels, the count
 | Screen | Areas that move | Share of the pixels |
 |---|---|---|
 | Title | 4 or more | 4% or more |
-| Counter with three people, 7 served | 4 or more, one at each seat | 3.5% or more |
+| Counter with three people, 7 served | 4 or more, one at each seat | 2.5% or more |
 | Counter with nobody, 7 served | 2 or more | 1% or more |
 | Morning | 2 or more | 1% or more |
 | Ledger of the nights 1 to 4 | 2 or more | 1% or more |
 | Ledger of later nights | 1 or more | 0.8% or more |
 
-The shares are estimates from the sizes of the moving parts. When a row finds that its finished rules give another number, it reports the number to the lead and leaves the limit as it is.
+The shares are estimates from the sizes of the moving parts. The counter with three people is measured: in its lowest second the finished picture changes 2.8% to 4.2% of its pixels, depending on the look, and the limit counts for that second. When a row finds that its finished rules give another number, it reports the number to the lead and leaves the limit as it is.
 
 Upper limit for all: 25% of the pixels, and no text that stands still in 0.3.0 moves or changes its size, apart from the plate of the chosen sign (M4).
 
-**M2. The light breathes [first].** The inner step of each patch grows by 8 to every side and shrinks again. Period 1.6 seconds at 8 blocks, 1.0 at 4, 0.5 at 2, so that a short light flutters. Loud Slant: the inner half of the beam gets 8 wider. Negative: one ring at a time is 8 wide, and this place travels outward by one ring every 125 ms, so the period is the number of blocks × 125 ms. The pool on the counter breathes with 8 and period 2.0 seconds. One patch changes about 5,200 pixels (calculated), so three patches stay under the area of a flash. The size of the outer step stays, because it shows the rule. Baked textures in two sizes are swapped, so nothing is drawn again.
+**M2. The light breathes [first].** The inner step of each patch grows by 14 to every side and shrinks again. Period 1.6 seconds at 8 blocks, 1.0 at 4, 0.5 at 2, so that a short light flutters. Loud Slant: the inner half of the beam gets 14 wider. Negative: one ring at a time is 8 wide, and this place travels outward by one ring every 125 ms, so the period is the number of blocks × 125 ms. The pool on the counter breathes with 8 and period 2.0 seconds. One patch changes about 9,100 pixels (calculated), which is under the area of a flash. The size of the outer step stays, because it shows the rule. Baked textures in two sizes are swapped, so nothing is drawn again.
 
 **M3. Footlights run** on every page, one lamp every 400 ms, as on the title today. On the ledger and in the morning they run too.
 
-**M4. The page's own mover.** Title: the windows as today. Night: one lit window after another goes dark for 200 ms, one every 800 ms. Morning: the plate of the chosen sign rises by 4 and sinks, period 1.0 second, with its text; the light at the door grows and shrinks by 8, period 2.0 seconds. Ledger: the pool under the last line grows and shrinks by 8, period 2.0 seconds, and on the pages with a street the windows do as in a night.
+**M4. The page's own mover.** Title: the windows as today. Night: every 800 ms up to three lit windows, at most half of them, go dark together for 200 ms, and the next ones follow. The window of a sale stays dark until its frame shows at 480 ms and is left out until 700 ms. Morning: the plate of the chosen sign rises by 4 and sinks, period 1.0 second, with its text; the light at the door grows and shrinks by 8, period 2.0 seconds. Ledger: the pool under the last line grows and shrinks by 8, period 2.0 seconds, and on the pages with a street the windows do as in a night.
 
 **M5. People at home [may leave].** In a lit window a head of 12 × 16 in `navy` passes from one side to the other in 1.2 seconds, one window at a time, one every 1.6 seconds.
 
