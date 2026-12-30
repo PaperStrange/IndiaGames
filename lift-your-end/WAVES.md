@@ -84,3 +84,46 @@ Morning record: none
 | Hour | Item | List in `DESIGN.md` (Should or Could) | Reason | The owner's decision |
 |---|---|---|---|---|
 | none yet | | | | |
+
+## Repair turn, version 0.2.0 (30 December 2026)
+
+Goal (what the player can do after this turn): two people who never saw the game learn that they are pulled before a car can break the glass, need to turn and need to look on Truck Street, read on the title which side each holds and what wins, find the key 0 on a screen, cross Truck Street beside the computer partner, and read what is new in three languages.
+
+Clock: hour 0:00 = 17:29 UTC, 30 December 2026. Packing from hour 2:00, end at hour 2:30 at the latest.
+
+Reading at hour 0:00: 5-hour window 6%, weekly figure of all models (`seven_day`) 79%, weekly figure of the lead's model unknown.
+
+Stops from the project lead for this turn: at most three agents together; no launch from 75% of the 5-hour window; at 86% of the week new work stops and what passes is packed.
+
+Wave size: three, the stop of the project lead. The room to 86% is 7 points. The card holds 7 briefs (rows 1, 2, 3, 5, 6, 7 and the first brief of row 4, which the agent of row 2 takes on) and the repair briefs of row 8. It fits at 0.7 points a brief with two repair briefs; the whole first build moved the week from 69% to 73%.
+
+Clock line at hour 0:00: the repair turn starts with rows 1 and 2 at 0:12; exit test met: no; gates 1 to 6 as the "Gates" table of `DESIGN.md` shows them.
+
+| Row | Agent | Writes | Step | Exit test | Tier | Waits for | Clock limit |
+|---|---|---|---|---|---|---|---|
+| 1 | `game-designer` | `DESIGN.md`, `model/` (new scripts and `TABLES.md`) | Two ways for the first pulls, both measured with the model for strangers; the numbers and the picture of Truck Street; figures before and after. `DESIGN.md` names every value, state field, texture and text the build needs | `npm test` passes, the tables hold their commands and seeds, and the builder can start every change from `DESIGN.md` alone | judge (session model) | none | 0:12 to 0:42 |
+| 2 | `gameplay-engineer` | `src/partner.js`, `src/bots.js` (the `followsPartner` parts), `tests/partner.test.mjs` | Find why a pane does not cross Truck Street beside the computer partner for a person who plays plainly, and repair it | `npm run check:quick` passes and one person who plays plainly can now bring a pane across Truck Street | build (session model) | none, runs beside row 1 | 0:12 to 0:35 |
+| 3 | `game-master` | `CHECK-0.2.0.md` | Check the choice between the two ways and the Truck Street figures | The file names the way to build and what has to change in it | judge | 1 | 0:42 to 0:52 |
+| 4 | `gameplay-engineer` (the agent of row 2 goes on) | `src/tuning.js`, `src/rules.js`, `src/scenes/`, `src/lessons.js`, `src/feel.js`, `src/events.js`, `src/sitting.js`, `src/round-words.js`, `src/session-log.js`, `tests/`, `package.json`; in the names commit also `src/art.js`, `src/looks/`, `src/locales.js` | Names commit first, by 0:54: texture names with plain drawings, text keys with provisional words in three languages. Then the rules and screens: first pulls, Truck Street, title, key 0, version 0.2.0. Begins with what row 3 cannot change | `npm run check:quick`, `npm run check:layout`, `node tests/browser.mjs` pass; the player can now do each thing in the goal above | judge | 1 and 2; takes the result of 3 at 0:52 | 0:44 to 1:20 |
+| 5 | `game-artist` | `src/art.js`, `src/looks/`, `src/sign-figures.js` | Draw what is new | `npm run check:quick` after each change; at the end `npm run check:look -- warning-sign`, `npm run check:layout`, `node tests/browser.mjs` pass; the player can now tell each new state at a glance | build (session model) | names commit of 4 | 0:54 to 1:20 |
+| 6 | `writer-localizer` | `src/locales.js` | Final words for the new keys in en, ja, zh-Hans | `npm run check:quick` and `npm run check:layout` pass; the player can now read what is new in three languages (ja and zh-Hans stay drafts) | build (`sonnet`) | names commit of 4 | 0:54 to 1:08 |
+| 7 | `playtester` | `COLD-PLAY-3.md` | Cold play of the build, with no design document; automated demo QA | The file says whether the first pulls, turning, looking, the title, key 0 and the partner were understood and worked | build (`sonnet`) | the lead's integration and `npm run check` at 1:20 | 1:25 to 1:40 |
+| 8 | the owner of each file | the files row 7 names | Repairs from the cold play | `npm run check:quick` and the command of each touched file pass; the reported step now works | build | 7 | 1:40 to 1:55 |
+
+Lead: `npm run check` once at 1:20 with no agent running, twice in a row from 1:55, then the one HTML file, pushed to `checkpoint/genre-demo-file-lift-your-end-2026-12-29`.
+
+### Cuts, at the hour each is made
+
+| Hour | What falls | When it is made |
+|---|---|---|
+| 0:35 | the partner repair; `src/partner.js` and `src/bots.js` stay as in the first version | row 2 has no passing repair |
+| 0:50 | every part of row 1 without a measured figure | row 1 is unfinished |
+| 1:10 | the new drawings; the plain drawings of the names commit stay | row 5 cannot end by 1:20 |
+| 1:10 | the final words; the provisional words of the names commit stay | row 6 cannot end by 1:20 |
+| 1:20 | the Truck Street change, then the new way for the first pulls; the part that fails is taken out by hand with Edit. Title, key 0 and three languages stay | row 4 does not pass its exit test |
+| 1:40 | every repair except one that stops a round or hides a text | row 7 reports more than fits by 1:55 |
+| 2:00 | all unfinished work; what passes `npm run check` is packed | always |
+
+At 86% of the week or 75% of the 5-hour window the rule of the stops comes before this table.
+
+Result:
