@@ -41,7 +41,7 @@ The inks and the steps of light are those of the direction's table, with one cha
 
 The patch as the direction describes it: centre seat + 24, y 406; reach 205 × √(blocks ÷ 8), 90% of it for a person who is not faced; width 0.8 of the reach to each side; inner step 62%, moved right by 0.24 of the reach onto the part; between y 232 and the counter. Coral light on the wall is mixed with 28% and 48% coral. It ends at x 1200. The side of the body that faces the part, the arm and the farewell figure take the light, and every person gets a navy edge of 4.
 
-Checks: one person, patch at 4 blocks 50% to 75% of the area at 8. Three people, lit share of the visible wall 45% or more at 8 blocks each, 25% or less at 2, 0% at none. A dark column of 8 or more between two patches at each faced place. Every lit step lighter than the dark wall. A person keeps 3 to 1 on the navy edge.
+Checks: one person, patch at 4 blocks 50% to 75% of the area at 8. Three people, lit share of the whole wall, with the part of it that stands behind the people, 45% or more at 8 blocks each, 25% or less at 2, 0% at none. The share of the wall that is free of people is measured beside it and has no limit. A dark column of 8 or more between two patches at each faced place. Every lit step lighter than the dark wall. A person keeps 3 to 1 on the navy edge. The coral part has 2.48 to 1 on the inner coral step of the wall and is carried by its navy edge, which counts only when it goes all the way around.
 
 ### C2. Only the place under the knife has the full light
 
@@ -90,9 +90,9 @@ Checks: while a night runs, no text that stands still between y 76 and 224, apar
 
 ### C7. The person who asks comes near
 
-As in the table of the second look. Face in blocks of 4, the rest in blocks of 8, with the same sign, mark and light, waiting and worried. The person's part stays beside it. The reply after the answer returns to the usual line.
+As in the table of the second look. Face in blocks of 4, the rest in blocks of 8, with the same sign, mark and light, waiting and worried. The person's part stays beside it. The reply after the answer stands at y 248.
 
-Checks: head 184 to 200 high (26% to 28% of the picture), shoulders 64 or more. No shared pixel with the roof box, its lid, the own part, the gift, the door sign, the ring at rest or a neighbour, at each of the three places. Gone in the step after the answer. The layout suite passes with the search line, the speech and both plates together.
+Checks: head 184 to 200 high (26% to 28% of the picture) and at most 1.55 times as high as wide, shoulders 64 or more. No shared pixel with the roof box, its lid, the own part, the gift, the door sign, the ring at rest or a neighbour, at each of the three places. Gone in the step after the answer. The layout suite passes with the search line, the speech and both plates together.
 
 ### C8. The light stands on every page
 
@@ -104,7 +104,7 @@ Checks: pixels in named light steps above zero on the title, in play, on the mor
 
 The wild fruit is 176 × 96 with a coral rim and flesh that gets deeper in two steps towards the core. The sealed fruit keeps 224 × 104. Both textures are 224 × 128, so that the leaf fits.
 
-Checks: the wild fruit covers 1.4% of the picture or more. Four tones each cover 3% or more of the wild fruit, and three of the sealed one: full mint, quiet mint and the navy of its label. A fourth between the two mints would take the glow below 3 to 1. The cream bar of the glow has 3.0 to 1 or more on every tone of the flesh; the rim is left out, and the bar is read at full strength. Pure mint covers 20% or more of the sealed fruit. The rim has 3 to 1 on wood step 2. Wild and sealed overlap by 0.60 or less. The night of seed 1 ends as at `02fb8ff`.
+Checks: the wild fruit covers 1.4% of the picture or more. Four tones each cover 3% or more of the wild fruit, and three of the sealed one: full mint, quiet mint and the navy of its label. A fourth between the two mints would take the glow below 3 to 1. The cream bar of the glow has 3.0 to 1 or more on every tone of the flesh; the rim is left out on all four sides, and the bar is read at full strength. Pure mint covers 20% or more of the sealed fruit. The rim has 3 to 1 on wood step 2. Wild and sealed overlap by 0.60 or less. The night of seed 1 ends as at `02fb8ff`.
 
 ## State of the changes
 
