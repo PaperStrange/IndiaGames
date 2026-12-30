@@ -163,7 +163,7 @@ const VOLUME_TEXT_POSITION = { x: TUNING.view.width, y: cornerY + SIZES.touchTar
 // 所以它从不遮住邻居与果子；其他 scene 最后调用它
 export function addVolumeKeys(scene) {
   const { x, y } = VOLUME_TEXT_POSITION;
-  const text = addText(scene, x, y, '', SIZES.smallestText, 'other').setOrigin(1, 0).setVisible(false);
+  const text = addText(scene, x, y, '', SIZES.smallestText, 'other').setPadding(14, 4).setOrigin(1, 0).setVisible(false);
   for (const [code, steps] of Object.entries(VOLUME_KEYS)) {
     onCodePress(scene, code, ({ ctrlKey, metaKey }) => {
       // 与 Ctrl 或 Command 一起按下的时候，这两个键是浏览器自己的缩放

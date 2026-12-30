@@ -1,7 +1,7 @@
 import { t } from './i18n.js';
 import { chooseLook } from './look.js';
 import { PARTS, WAYS } from './neighbours.js';
-import { BODY_BLOCK, drawPerson, LIGHTS, MOODS, PEOPLE, personRects } from './people.js';
+import { BODY_BLOCK, drawPerson, LIGHTS, MOODS, PEOPLE, peopleIn, personRects, VIEWS } from './people.js';
 import { TUNING } from './tuning.js';
 
 // 画面的全部颜色、文字与图形。颜色、文字的样子、刀的图形与背景来自一个 look（见 src/look.js），其余图形在这里绘制。
@@ -104,6 +104,10 @@ const PERSON_BOXES = Object.fromEntries(
     return [person, { left, right, width: left + right, height: -Math.min(...rects.map(({ y }) => y)) }];
   }),
 );
+// 靠近的样子的 texture：四周多出描边的宽度，下边缘是柜台的上边缘
+const NEAR_BOX = { left: EDGE_WIDTH - VIEWS.near.left, width: VIEWS.near.columnCount * BODY_BLOCK + 2 * EDGE_WIDTH, height: EDGE_WIDTH - VIEWS.near.top };
+const NEAR_PEOPLE = peopleIn('near');
+export const nearTexture = (person, mood, light) => `near-${person}-${mood}-${light}`;
 // 身体的中间在座位左边这么远的地方
 const BODY_LEFT_OF_SEAT = 64;
 // 让一个图形的 x 是身体的中间、y 是柜台的上边缘的 origin
@@ -126,6 +130,15 @@ function createPersonTextures(graphics) {
       for (const light of LIGHTS) {
         drawPerson(graphics, INK_NUMBERS, { person, mood, light, view: 'far', x: left, y: height });
         graphics.generateTexture(personTexture(person, mood, light), width, height);
+        graphics.clear();
+      }
+    }
+  }
+  for (const person of NEAR_PEOPLE) {
+    for (const mood of VIEWS.near.moods) {
+      for (const light of LIGHTS) {
+        drawPerson(graphics, INK_NUMBERS, { person, mood, light, view: 'near', x: NEAR_BOX.left, y: NEAR_BOX.height });
+        graphics.generateTexture(nearTexture(person, mood, light), NEAR_BOX.width, NEAR_BOX.height);
         graphics.clear();
       }
     }
@@ -250,7 +263,8 @@ function createPartTextures(graphics) {
 // 机器部分的光照在身体与手臂上。返回的 container 的 data 里有 person 与 part。
 // setLight(light) 换成此刻的光，light 是 { way, litCount, mood, isBlinking }：way 是 null 时光是 sealed 的颜色；
 // mood 是 'worried' 时机器部分的四周有一圈亮边；isBlinking 是闪烁里变暗的半拍，那时亮边不显示。
-// setDark(isDark) 让身体与手臂上的光熄灭，再回来，机器部分的方块不变
+// setDark(isDark) 让身体与手臂上的光熄灭，再回来，机器部分的方块不变。
+// setNear(isNear) 让身体换成靠近的样子，再换回来，返回此刻看得见的靠近的样子，没有时是 null。只有故事里的人能靠近
 const PART_X = 92;
 const PART_Y = 10;
 const COUNTER_BELOW = 80;
@@ -260,6 +274,11 @@ export function addNeighbourFigure(scene, x, y, { person, part }) {
   const body = scene.add.image(-PERSON_BOXES[person].left, COUNTER_BELOW, personTexture(person)).setOrigin(0, 1);
   const image = scene.add.image(PART_X, PART_Y, partTexture(part, 'sealed', TUNING.light.blocks));
   const figure = scene.add.container(x, y, [arm, alarm, body, image]).setData({ person, part: image });
+  let near = null;
+  if (NEAR_PEOPLE.includes(person)) {
+    near = scene.add.image(-NEAR_BOX.left, COUNTER_BELOW, nearTexture(person, 'waiting', 'none')).setOrigin(0, 1).setVisible(false);
+    figure.addAt(near, figure.getIndex(body));
+  }
   let current = { way: null, litCount: TUNING.light.blocks, mood: 'waiting', isBlinking: false };
   let isInDark = false;
   const show = () => {
@@ -270,6 +289,7 @@ export function addNeighbourFigure(scene, x, y, { person, part }) {
     alarm.setVisible(mood === 'worried' && !isBlinking);
     body.setTexture(personTexture(person, mood, light));
     arm.setTexture(armTexture(light));
+    if (near?.visible) near.setTexture(nearTexture(person, mood, light));
     return figure;
   };
   figure.setLight = (light) => {
@@ -279,6 +299,13 @@ export function addNeighbourFigure(scene, x, y, { person, part }) {
   figure.setDark = (isDark) => {
     isInDark = isDark;
     return show();
+  };
+  figure.setNear = (isNear) => {
+    if (near === null || near.visible === isNear) return isNear ? near : null;
+    near.setVisible(isNear);
+    body.setVisible(!isNear);
+    show();
+    return isNear ? near : null;
   };
   return figure;
 }

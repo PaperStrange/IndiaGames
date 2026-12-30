@@ -992,7 +992,7 @@ const CHANGES = {
           return { isLeft: Boolean(nearView?.visible), isSpoken: speech.visible, y: speech.y };
         });
         check(`the near view is gone in the step after ${name}`, wasShown && !isLeft, wasShown ? (isLeft ? 'still there' : 'gone') : 'no near view', 'gone');
-        if (key === 'ArrowUp') check('the reply returns to the usual line', wasShown && isSpoken && y === 245, wasShown ? `y ${y}` : 'no near view', 'y 245');
+        if (key === 'ArrowUp') check('the reply returns to the usual line', wasShown && isSpoken && y === 248, wasShown ? `y ${y}` : 'no near view', 'y 248');
       }
     });
 

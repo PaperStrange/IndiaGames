@@ -103,7 +103,9 @@ const NOTICE_LEFT = 252;
 const WIDEST_ALARM = 712;
 const ALARM_Y = 100;
 const ALARM_SIZE = 34;
-const SPEECH_Y = 248;
+const SPEECH = { y: 248, right: 1268 };
+// 有人靠近的时候，他的头占着平时的那一行，说的话写在他的上面，在门的招牌的左边结束
+const NEAR_SPEECH = { y: 168, right: 1098 };
 // Wenna 的箱子在架子的下面，果子分成两行，箱子的正面盖住下面一行的一部分
 const ROOF_BOX = { x: 150, y: 392, scale: 0.86, fromX: 70, spacing: 40, rowY: [326, 358], rowLength: 5 };
 // 案板上的箱子正面，盖住果子的下半部分
@@ -149,6 +151,7 @@ export class PlayScene extends Phaser.Scene {
     this.prepareNight(this.ledger.week);
     // neighbourFigures[seat] 是坐在这个位置的邻居的图形，没有人的时候是 null
     this.neighbourFigures = this.state.seats.map(() => null);
+    this.nearView = null;
     // 已经离开座位、还在画面上的图形
     this.leavingFigures = [];
     this.answerPlates = [];
@@ -264,7 +267,7 @@ export class PlayScene extends Phaser.Scene {
 
     // 有名字的人说的话，与电表的消息，每一种只有一行
     // 说的话的底板高 48，正好在窗台与人之间
-    this.speech = addText(this, 0, SPEECH_Y, '', SIZES.smallestText, 'gain').setPadding(14, 7).setOrigin(0.5).setDepth(SPEECH_DEPTH).setVisible(false);
+    this.speech = addText(this, 0, SPEECH.y, '', SIZES.smallestText, 'gain').setPadding(14, 7).setOrigin(0.5).setDepth(SPEECH_DEPTH).setVisible(false);
     this.alarm = addText(this, width / 2, ALARM_Y, '', ALARM_SIZE, 'loss').setOrigin(0.5).setDepth(HUD_DEPTH).setVisible(false);
     this.farewellFigure = this.add.image(FAREWELL_FIGURE.x, FAREWELL_FIGURE.y, personTexture('baker'));
     this.farewellFigure.setScale(FAREWELL_FIGURE.scale).setData('person', 'baker').setVisible(false);
@@ -443,14 +446,31 @@ export class PlayScene extends Phaser.Scene {
     figure.destroy();
   }
 
-  // 一句话写在说话的人上面，整行留在架子与画面的右边缘之间
+  // x 是说话的人的位置
   speak(eventId, x, nameKey, lineKey, details = {}) {
     const words = t('speech', { name: t(nameKey), words: t(lineKey) });
     happen(this, eventId, { ...details, notice: this.speech, words });
-    const right = TUNING.view.width - 12;
+    this.speakerX = x;
+    this.placeSpeech();
+  }
+
+  // 一句话写在说话的人上面，整行留在架子与 right 之间
+  placeSpeech() {
+    const { y, right } = this.nearView === null ? SPEECH : NEAR_SPEECH;
     fitWidth(this.speech, SIZES.smallestText, right - NOTICE_LEFT);
     const half = this.speech.width / 2;
-    this.speech.setX(Math.min(Math.max(x, NOTICE_LEFT + half), right - half));
+    this.speech.setPosition(Math.min(Math.max(this.speakerX, NOTICE_LEFT + half), right - half), y);
+  }
+
+  // 刀在一个正在问的人前面的时候，这个人靠近柜台，nearView 是他靠近的样子，其余的时候是 null
+  refreshNearView() {
+    const { place, finished } = this.state;
+    const figure = !finished && isAsking(facedNeighbour(this.state)) ? this.neighbourFigures[place] : null;
+    for (const other of this.neighbourFigures) if (other !== null && other !== figure) other.setNear(false);
+    const nearView = figure === null ? null : figure.setNear(true);
+    if (nearView === this.nearView) return;
+    this.nearView = nearView;
+    if (this.speech.visible) this.placeSpeech();
   }
 
   warn(eventId, words, details = {}) {
@@ -467,6 +487,7 @@ export class PlayScene extends Phaser.Scene {
   takeFigure(seat) {
     const figure = this.neighbourFigures[seat];
     this.neighbourFigures[seat] = null;
+    figure.setNear(false);
     this.leavingFigures = [...this.leavingFigures.filter(({ active }) => active), figure];
     return figure;
   }
@@ -506,6 +527,7 @@ export class PlayScene extends Phaser.Scene {
       const isBlinking = isAlarmed && !this.reducedMotion && state.elapsedSeconds % BLINK_SECONDS > BLINK_SECONDS / 2;
       figure.setLight({ way: neighbour.way, litCount, mood: isAlarmed ? 'worried' : 'waiting', isBlinking });
     });
+    this.refreshNearView();
     this.refreshShelf();
     this.refreshAnswers();
     this.refreshQuestion();

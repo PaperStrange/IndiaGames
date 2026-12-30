@@ -11,7 +11,7 @@ import { chromium } from 'playwright';
 import { LOCALES } from '../src/locales.js';
 import { GAME_LOOK_ID } from '../src/looks/index.js';
 import { PARTS, WAYS } from '../src/neighbours.js';
-import { LIGHTS, MOODS, PEOPLE } from '../src/people.js';
+import { LIGHTS, MOODS, PEOPLE, peopleIn, VIEWS } from '../src/people.js';
 import { MARK_TEXTURES, PLAYER_TEXTURES, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
 import {
   FLOORS,
@@ -45,6 +45,7 @@ const sheetTextures = [
   ...new Set([
     ...Object.values(PLAYER_TEXTURES[0]),
     ...PEOPLE.flatMap((person) => MOODS.flatMap((mood) => LIGHTS.map((light) => `person-${person}-${mood}-${light}`))),
+    ...peopleIn('near').flatMap((person) => VIEWS.near.moods.flatMap((mood) => LIGHTS.map((light) => `near-${person}-${mood}-${light}`))),
     ...THING_TEXTURES,
     ...PARTS.flatMap((part) => WAYS.map((way) => `part-${part}-${way}-0`)),
   ]),
