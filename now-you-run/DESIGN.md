@@ -148,7 +148,7 @@ In the build that keeps a log, the pause screen and the result screen name the k
 ## What the screen teaches
 
 - The opening of a usual round asks "Who runs from whom?" and answers it with the row of the three animals. The row also stands on the title and on the pause screen.
-- The line at the bottom fits the role of its player. The one who runs reads "step on the blue star and hunt" (「青い星の絵を踏んで追いかける」, “踩上蓝星，反过来追”), the hunter reads "run into the other one". Each line leaves once its player has done it, and the pounce comes last.
+- The line at the bottom fits the role of its player. The one who runs reads "step on the floor star to hunt" (「床の星を踏んで追いかける」, “踩地上的星，反过来追”), so the words name the star on the floor and the star around the hunter apart. The hunter reads "run into the other one". Each line leaves once its player has done it, and "pounce, a long leap" comes last, for both roles, because the leap catches and escapes.
 - A hunter who runs over the picture in the star gives the hunt away. This is a rule of the game, and the picture shows the other player's colour: the hunter has to go round it, and a plan that does so wins more rounds.
 - The round pauses when the window loses the keyboard. On the result screen a hand that presses all the time stays there, and the next round starts with a press after half a second of rest.
 
