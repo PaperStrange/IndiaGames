@@ -492,12 +492,13 @@ function createGround(scene, { lookId, parts, lightShape }, colors) {
   const bake = (name, box, draw) => {
     const key = `ground-${lookId}-${name}`;
     if (scene.textures.exists(key)) return key;
-    const texture = scene.textures.createCanvas(key, box.width, box.height);
-    const context = texture.getContext();
+    // 画完之后再交给 textures，所以图形只上传到显卡一次
+    const canvas = document.createElement('canvas');
+    Object.assign(canvas, { width: box.width, height: box.height });
+    const context = canvas.getContext('2d');
     context.translate(-box.left, -box.top);
     draw(context);
-    texture.refresh();
-    texture.setFilter(NEAREST_FILTER);
+    scene.textures.addCanvas(key, canvas).setFilter(NEAREST_FILTER);
     return key;
   };
 
