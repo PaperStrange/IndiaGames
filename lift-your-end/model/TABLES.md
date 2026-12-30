@@ -205,3 +205,105 @@ Command: `node lift-your-end/model/tables.mjs given 600`, seed 20261229, 600 rou
 | truckStreet, 1 pane given | choose | strangers | 87.2% | 0.87 | 2.83 | 0.88 | 0.35 | 1.43 | 0.18 | 21.9 | 85.8% | 100.0% | 41% | 2.02 |
 | truckStreet | choose | clumsyStrangers | 30.2% | 1.04 | 6.36 | 2.47 | 1.03 | 2.58 | 0.28 | 39.9 | 87.2% | 99.5% | 42% | 2.02 |
 | truckStreet, 1 pane given | choose | clumsyStrangers | 73.7% | 0.74 | 4.03 | 1.30 | 0.65 | 1.83 | 0.24 | 24.2 | 87.2% | 99.5% | 36% | 2.02 |
+
+## 8. The first pulls of a sitting
+
+**The assumed person.** Nobody has measured how a person answers an unexpected pull. All values here are assumed (`SURPRISE` and `READING_SECONDS` in `model/first-pulls.mjs`):
+
+- A pull is felt when the own end moves along the glass at more than 35% of a walk while the own keys ask for nothing, or ask for the opposite. A new pull counts when the last one ended at least 0.5 s ago.
+- One reaction time later the person drops the own plan and the lift key for 0.8 s. In half of the cases the person stands, in the other half the person pushes back.
+- Each pull already met in this sitting multiplies that time by 0.7. The count goes on from round to round.
+- `pullArrow`: a person who sees the arrow needs 0.6 of the time. This factor is the whole effect of the arrow in the model, so its figures repeat the assumption and measure nothing about the picture.
+- `closedLane`: each person reads for 2 to 6 s once it is the own turn.
+
+The first block uses these values, the next two half and double the 0.8 s, the fourth a person who gets used to it more slowly (times 0.85), the last a person who is never surprised.
+
+**The ways.** `before`: 0.1.0. `closedLane`: the first round begins with the first lane closed and the clock standing. `pullArrow`: an arrow under the glass shows who pulls whom. `both`: the two together. All four play Truck Street with the values of 0.2.0. A sitting is five rounds: Plain Street, Rush Hour, Truck Street, Rush Hour, Truck Street, with one pane given after two losses in a row.
+
+**What the columns count.** An opening pull is the first pull that each person feels. A vehicle can break the glass when it is over or under the glass, or reaches the pair within 2 s in a lane that the pair touches. With a closed lane this share is 0% by the design of the rule. The 15 seconds are those of the clock.
+
+Command: `node lift-your-end/model/first-pulls.mjs 600`, seed 20261230, 600 sittings of 5 rounds a row. The script holds the closed lane itself until `src/tuning.js` has `closedLane`; from then on it plays the rule of `src/rules.js`, and the figures have to come out alike within 6 points.
+
+| Surprise | Pair | Way | First round won | Opening pulls while a vehicle could break the glass | Smashes in the first 15 s | Won of the opening five | Round 1 to round 5 | Closed lane: half open by, nine tenths by (s) |
+|---|---|---|---|---|---|---|---|---|
+| 0.8 s, times 0.7 a pull | strangers | before | 18% | 23% | 2.41 | 2.58 | 18%, 62%, 64%, 62%, 53% | none |
+| 0.8 s, times 0.7 a pull | strangers | closedLane | 22% | 0% | 2.39 | 2.61 | 22%, 62%, 61%, 63%, 54% | 6.5, 10.6 |
+| 0.8 s, times 0.7 a pull | strangers | pullArrow | 25% | 23% | 2.28 | 2.64 | 25%, 62%, 61%, 63%, 54% | none |
+| 0.8 s, times 0.7 a pull | strangers | both | 38% | 0% | 1.95 | 2.75 | 38%, 62%, 58%, 64%, 54% | 9.0, 11.2 |
+| 0.8 s, times 0.7 a pull | clumsyStrangers | before | 8% | 29% | 2.50 | 1.87 | 8%, 35%, 58%, 41%, 44% | none |
+| 0.8 s, times 0.7 a pull | clumsyStrangers | closedLane | 12% | 0% | 2.46 | 1.90 | 12%, 36%, 56%, 42%, 45% | 6.5, 10.6 |
+| 0.8 s, times 0.7 a pull | clumsyStrangers | pullArrow | 14% | 22% | 2.36 | 1.92 | 14%, 36%, 55%, 43%, 45% | none |
+| 0.8 s, times 0.7 a pull | clumsyStrangers | both | 16% | 0% | 2.19 | 1.93 | 16%, 36%, 55%, 42%, 45% | 8.9, 11.2 |
+| 0.4 s, times 0.7 a pull | strangers | before | 33% | 20% | 2.17 | 2.73 | 33%, 62%, 62%, 63%, 54% | none |
+| 0.4 s, times 0.7 a pull | strangers | closedLane | 44% | 0% | 1.65 | 2.82 | 44%, 62%, 60%, 63%, 54% | 9.0, 11.2 |
+| 0.4 s, times 0.7 a pull | strangers | pullArrow | 44% | 20% | 1.83 | 2.81 | 44%, 62%, 57%, 64%, 54% | none |
+| 0.4 s, times 0.7 a pull | strangers | both | 56% | 0% | 1.28 | 2.92 | 56%, 62%, 57%, 64%, 54% | 9.0, 11.3 |
+| 0.4 s, times 0.7 a pull | clumsyStrangers | before | 15% | 22% | 2.30 | 1.92 | 15%, 36%, 56%, 42%, 44% | none |
+| 0.4 s, times 0.7 a pull | clumsyStrangers | closedLane | 22% | 0% | 1.87 | 1.99 | 22%, 36%, 55%, 42%, 45% | 9.0, 11.2 |
+| 0.4 s, times 0.7 a pull | clumsyStrangers | pullArrow | 20% | 19% | 2.09 | 1.98 | 20%, 36%, 54%, 43%, 45% | none |
+| 0.4 s, times 0.7 a pull | clumsyStrangers | both | 33% | 0% | 1.47 | 2.08 | 33%, 36%, 50%, 44%, 46% | 9.0, 11.2 |
+| 1.6 s, times 0.7 a pull | strangers | before | 4% | 29% | 2.46 | 2.45 | 4%, 62%, 64%, 62%, 54% | none |
+| 1.6 s, times 0.7 a pull | strangers | closedLane | 11% | 0% | 2.46 | 2.51 | 11%, 61%, 63%, 62%, 54% | 6.5, 10.6 |
+| 1.6 s, times 0.7 a pull | strangers | pullArrow | 12% | 29% | 2.45 | 2.53 | 12%, 62%, 64%, 62%, 54% | none |
+| 1.6 s, times 0.7 a pull | strangers | both | 17% | 0% | 2.43 | 2.58 | 17%, 62%, 63%, 63%, 53% | 6.5, 10.6 |
+| 1.6 s, times 0.7 a pull | clumsyStrangers | before | 2% | 28% | 2.44 | 1.82 | 2%, 35%, 59%, 42%, 44% | none |
+| 1.6 s, times 0.7 a pull | clumsyStrangers | closedLane | 4% | 0% | 2.58 | 1.84 | 4%, 36%, 58%, 41%, 44% | 6.5, 10.6 |
+| 1.6 s, times 0.7 a pull | clumsyStrangers | pullArrow | 4% | 28% | 2.48 | 1.84 | 4%, 35%, 59%, 41%, 44% | none |
+| 1.6 s, times 0.7 a pull | clumsyStrangers | both | 7% | 0% | 2.46 | 1.86 | 7%, 35%, 58%, 42%, 44% | 6.5, 10.6 |
+| 0.8 s, times 0.85 a pull | strangers | before | 0% | 23% | 2.48 | 2.33 | 0%, 50%, 70%, 62%, 52% | none |
+| 0.8 s, times 0.85 a pull | strangers | closedLane | 0% | 0% | 2.58 | 2.36 | 0%, 55%, 67%, 62%, 53% | 6.5, 10.6 |
+| 0.8 s, times 0.85 a pull | strangers | pullArrow | 1% | 23% | 2.44 | 2.41 | 1%, 59%, 66%, 62%, 53% | none |
+| 0.8 s, times 0.85 a pull | strangers | both | 4% | 0% | 2.44 | 2.44 | 4%, 61%, 64%, 62%, 53% | 9.0, 11.2 |
+| 0.8 s, times 0.85 a pull | clumsyStrangers | before | 0% | 29% | 2.56 | 1.74 | 0%, 30%, 61%, 42%, 42% | none |
+| 0.8 s, times 0.85 a pull | clumsyStrangers | closedLane | 0% | 0% | 2.54 | 1.77 | 0%, 33%, 60%, 41%, 43% | 6.5, 10.6 |
+| 0.8 s, times 0.85 a pull | clumsyStrangers | pullArrow | 0% | 22% | 2.52 | 1.81 | 0%, 36%, 60%, 42%, 43% | none |
+| 0.8 s, times 0.85 a pull | clumsyStrangers | both | 1% | 0% | 2.54 | 1.81 | 1%, 35%, 60%, 41%, 44% | 8.9, 11.2 |
+| none | strangers | before | 71% | 21% | 0.57 | 3.09 | 71%, 64%, 57%, 66%, 50% | none |
+| none | strangers | closedLane | 72% | 0% | 0.56 | 3.10 | 72%, 64%, 58%, 66%, 50% | 9.0, 11.2 |
+| none | clumsyStrangers | before | 46% | 19% | 0.87 | 2.17 | 46%, 33%, 50%, 46%, 43% | none |
+| none | clumsyStrangers | closedLane | 46% | 0% | 0.81 | 2.17 | 46%, 33%, 51%, 44%, 43% | 9.0, 11.2 |
+
+The last block shows that the closed lane alone is no gift: a pair that is never surprised wins as often with it as without it.
+
+## 9. Truck Street, 0.1.0 beside 0.2.0
+
+0.1.0: trucks drive 260 a second with 2.4 to 2.8 s between them. 0.2.0: 450 a second with 1.9 to 2.1 s. Both sets stand in `model/truck-values.mjs`, so the command prints the same table before and after `src/tuning.js` changes. The people here are never surprised by a pull. `withPartner` plays with the partner of `src/partner.js` at commit `a1cb462`.
+
+Command: `node lift-your-end/model/truck-street.mjs 600`, seed 20261229, 600 rounds a row.
+
+| Plan | Pair | Won, 0.1.0 | Won, 0.2.0 | Panes delivered, 0.1.0 | Panes delivered, 0.2.0 | Panes smashed, 0.1.0 | Panes smashed, 0.2.0 | Truck met the glass, 0.1.0 | Truck met the glass, 0.2.0 |
+|---|---|---|---|---|---|---|---|---|---|
+| choose | practised | 95.0% | 96.2% | 1.95 | 1.96 | 1.68 | 1.64 | 0.33 | 0.21 |
+| choose | strangers | 45.3% | 48.3% | 1.32 | 1.35 | 5.31 | 5.83 | 2.24 | 2.51 |
+| choose | clumsyStrangers | 30.2% | 28.0% | 1.04 | 1.02 | 6.36 | 7.10 | 2.58 | 2.95 |
+| underWatch | practised | 70.3% | 0.0% | 1.66 | 0.00 | 3.41 | 11.20 | 3.02 | 11.09 |
+| underWatch | strangers | 20.5% | 0.0% | 0.73 | 0.01 | 5.90 | 9.47 | 3.91 | 7.69 |
+| underWatch | clumsyStrangers | 6.5% | 0.0% | 0.41 | 0.01 | 6.84 | 9.90 | 4.26 | 7.51 |
+| under | practised | 7.2% | 0.0% | 0.59 | 0.00 | 12.31 | 11.34 | 11.63 | 11.21 |
+| under | strangers | 4.0% | 0.0% | 0.35 | 0.01 | 8.78 | 9.81 | 7.01 | 7.92 |
+| under | clumsyStrangers | 3.3% | 0.0% | 0.22 | 0.01 | 8.90 | 10.17 | 6.34 | 7.59 |
+| sideways | practised | 0.0% | 0.0% | 0.01 | 0.01 | 0.08 | 0.03 | 0.05 | 0.00 |
+| sideways | strangers | 2.0% | 1.3% | 0.23 | 0.14 | 2.13 | 2.52 | 0.92 | 1.24 |
+| sideways | clumsyStrangers | 2.0% | 1.3% | 0.24 | 0.18 | 4.57 | 5.05 | 1.84 | 2.15 |
+| withPartner | practised | 97.2% | 98.2% | 1.97 | 1.98 | 0.98 | 1.21 | 0.08 | 0.28 |
+| withPartner | strangers | 83.2% | 85.3% | 1.81 | 1.83 | 2.44 | 2.93 | 0.74 | 1.17 |
+| withPartner | clumsyStrangers | 75.0% | 74.2% | 1.70 | 1.64 | 3.13 | 3.99 | 0.91 | 1.60 |
+| chooseNoLift | practised | 5.5% | 15.8% | 0.34 | 0.56 | 9.51 | 9.57 | 3.08 | 2.76 |
+| chooseNoLift | strangers | 0.7% | 1.0% | 0.09 | 0.10 | 9.39 | 10.05 | 3.94 | 4.33 |
+| underHoldAlways | practised | 0.0% | 0.0% | 0.16 | 0.00 | 14.07 | 11.54 | 9.88 | 10.95 |
+| underHoldAlways | strangers | 1.5% | 0.0% | 0.09 | 0.00 | 9.31 | 10.39 | 5.93 | 8.44 |
+| dragIdleFile | practised | 0.0% | 0.0% | 0.00 | 0.00 | 8.42 | 11.86 | 7.89 | 10.79 |
+| dragIdleSide | practised | 0.0% | 0.0% | 0.00 | 0.00 | 0.08 | 0.21 | 0.07 | 0.04 |
+| dragIdleDash | practised | 0.0% | 0.0% | 0.00 | 0.00 | 8.28 | 12.11 | 0.01 | 8.87 |
+| dragHolderFile | practised | 0.0% | 0.0% | 0.00 | 0.00 | 8.20 | 11.78 | 8.13 | 11.34 |
+| leadFollowerFile | practised | 0.0% | 0.0% | 0.00 | 0.00 | 14.35 | 12.09 | 8.82 | 8.31 |
+| leadFollowerSide | practised | 0.0% | 0.0% | 0.00 | 0.00 | 8.64 | 10.04 | 0.02 | 0.85 |
+| leadFollowerDash | practised | 0.0% | 0.0% | 0.02 | 0.00 | 5.79 | 11.60 | 0.01 | 0.21 |
+| leadRandomFile | practised | 0.0% | 0.0% | 0.00 | 0.00 | 14.62 | 15.07 | 4.33 | 3.97 |
+| leadRandomSide | practised | 0.0% | 0.0% | 0.00 | 0.00 | 14.04 | 15.38 | 3.03 | 2.75 |
+| choose, 1 pane given | strangers | 87.2% | 86.5% | 0.87 | 0.86 | 2.83 | 2.90 | 1.43 | 1.37 |
+| choose, 1 pane given | clumsyStrangers | 73.7% | 73.8% | 0.74 | 0.74 | 4.03 | 4.25 | 1.83 | 1.93 |
+| choose, onePaneMore | practised | 80.7% | 88.5% | 2.75 | 2.85 | 2.54 | 2.33 | 0.76 | 0.42 |
+| choose, onePaneMore | strangers | 16.8% | 19.8% | 1.49 | 1.55 | 6.12 | 6.71 | 2.65 | 2.93 |
+| choose, heavierGlass | practised | 81.7% | 84.0% | 1.81 | 1.83 | 2.45 | 2.68 | 0.43 | 0.58 |
+| choose, heavierGlass | strangers | 40.2% | 39.8% | 1.26 | 1.20 | 5.21 | 6.20 | 2.31 | 3.09 |

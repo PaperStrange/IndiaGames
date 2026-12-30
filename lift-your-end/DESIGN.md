@@ -74,9 +74,9 @@ The turn saves 0.96 s of walking and costs 260 / `v` seconds of truck. It pays w
 | How the two stand to each other | On one side, on one stiff pane. Each step of one moves the other or loads the other's hands. | The longest time in which neither can change anything for the other is 2.0 seconds, after a smash [M]. |
 | The danger's answer to the best plan | Trucks are too tall to lift for. | 96% on Plain Street, 0% on Truck Street, with and without waiting for a gap [M]. |
 | One player cannot do it alone | Without the partner's lift the pane slides off or is hit; with the partner dragged the pair is half as fast. | 0% in every plan that reads only the screen: nine plans on each of Plain Street and Truck Street [M]. |
-| No key held down wins | Arms last 4 seconds. | Both lift keys held all the time: 1% on Plain Street, 0% on Truck Street (strangers 1% and 2%) [M]. |
+| No key held down wins | Arms last 4 seconds. | Both lift keys held all the time: 1% on Plain Street, 0% on Truck Street (strangers 1% and 0%) [M]. |
 | Something that differs | Round 3. | The table of the named rounds. |
-| The lift counts in every round | Nobody lifts for a truck, and the middle lane of Truck Street still needs it. | Truck Street with the turn and without a lift: 6%, with it 95% (strangers 1% and 45%) [M]. |
+| The lift counts in every round | Nobody lifts for a truck, and the middle lane of Truck Street still needs it. | Truck Street with the turn and without a lift: 16%, with it 96% (strangers 1% and 48%) [M]. |
 | One textured sound | The lift. | Rules R1 to R14 of the sound study. |
 | Length | At most 60 seconds. | The clock ends every round. |
 
@@ -90,7 +90,7 @@ Each cell gives practised and strangers [M].
 | 2 | "Rush Hour: lift again and again" | 1.4 to 1.8 seconds between cars, 2.0 to 2.6 in 15%, three panes | 94%, 62% | 7%, 4% | the same as one behind the other |
 | 3 | "Trucks: too tall!", "Trucks: turn the glass. Cars: lift it." | Lanes one and three carry trucks at 450 a second with 1.9 to 2.1 seconds between them; 1.4 to 1.6 seconds between the cars of the middle lane; two panes | 0%, 0% | 0%, 1% | 96%, 48% |
 
-On Truck Street a pair that stays one behind the other and waits for a gap for the whole pane wins 0% of the rounds, practised, strangers and clumsy strangers alike [M]. In 0.1.0 it won 70%, 21% and 7%. One person beside the computer partner wins 89%, 75% and 66% there with the turn (84%, 72% and 62% in 0.1.0) [M, table 9]. Clumsier strangers win 46% of round 1, 38% of round 2 and 28% of round 3 with the best plan of each. Round 1 is therefore won by the two kinds of strangers in 72% and 46% of the rounds; which of them a real pair is, only people show. After round 3 the list starts again with round 2. On Truck Street each lane has a sign at both ends for the whole round: the truck lanes a pane along the lane beside a truck, the car lane a pane across it with a car under it. The line under the name says both rules in words. The lesson of the turn has two halves: behind the first truck lane, passed side by side, it says "turn it back, then lift for the cars", until a car has passed under the glass or the car lane lies behind both.
+On Truck Street a pair that stays one behind the other and waits for a gap for the whole pane wins 0% of the rounds, practised, strangers and clumsy strangers alike [M]. In 0.1.0 it won 70%, 21% and 7%. One person beside the computer partner wins 98%, 85% and 74% there with the turn [M, table 9]. Clumsier strangers win 46% of round 1, 38% of round 2 and 28% of round 3 with the best plan of each. Round 1 is therefore won by the two kinds of strangers in 72% and 46% of the rounds; which of them a real pair is, only people show. After round 3 the list starts again with round 2. On Truck Street each lane has a sign at both ends for the whole round: the truck lanes a pane along the lane beside a truck, the car lane a pane across it with a car under it. The line under the name says both rules in words. The lesson of the turn has two halves: behind the first truck lane, passed side by side, it says "turn it back, then lift for the cars", until a car has passed under the glass or the car lane lies behind both.
 
 **Help after lost rounds.** After two rounds lost in a row the street asks for one pane fewer, never for less than one, until the pair wins (`HELP` in `src/tuning.js`). The line before the round says so: "Street goes easy: only two panes". With one pane fewer, strangers and clumsy strangers win [M, tables 7 and 9 of `model/TABLES.md`]:
 
@@ -163,6 +163,19 @@ The version number in `package.json` becomes `0.2.0`. Places are the centre of a
 `TUNING.vehicles.truck.speed` stays 260. The whole entry of Truck Street stands as `AFTER` in `model/truck-values.mjs`.
 
 ### 2. The closed lane: the first pulls (`src/rules.js`)
+
+**Why both ways are built.** The closed lane gives each player the first pull while no car can break the glass. The arrow of part 3 says who pulls whom, there and in every later moment. The figures rest on an assumed person who loses 0.8 seconds at the first unexpected pull and less at each later one [M, table 8, 600 sittings a value]:
+
+| Measure, strangers / clumsy strangers | 0.1.0 | Closed lane | Arrow | Both |
+|---|---|---|---|---|
+| First round won | 18% / 8% | 22% / 12% | 25% / 14% | 38% / 16% |
+| First round won, half the assumed time | 33% / 15% | 44% / 22% | 44% / 20% | 56% / 33% |
+| First round won, double the assumed time | 4% / 2% | 11% / 4% | 12% / 4% | 17% / 7% |
+| Opening pulls while a vehicle could break the glass | 23% / 29% | 0% / 0% | 23% / 22% | 0% / 0% |
+| Smashes in the first 15 seconds | 2.41 / 2.50 | 2.39 / 2.46 | 2.28 / 2.36 | 1.95 / 2.19 |
+| Won of the opening five rounds | 2.58 / 1.87 | 2.61 / 1.90 | 2.64 / 1.92 | 2.75 / 1.93 |
+
+With both, strangers still lose the first round more often than they win it, except with half the assumed time, so the failures at the start stay. A pair that is never surprised wins as often with the closed lane as without it (72% and 71%). The gain of the arrow repeats an assumption, a surprise that is 0.6 as long, and people have to show whether the picture does that. The closed lane alone moves the first round by 4 points, which lies within the chance of 600 rounds; its certain effect is that the first pull costs nothing.
 
 **When.** The first round of a sitting (`sitting.roundNumber === 0`) with a person as player 2. A round with the computer partner starts as in 0.1.0, because that partner never pulls first. `createRoundState(roundName, seed, secondVersion, panesGiven, startsClosed = false)` takes the new fifth parameter.
 
@@ -253,7 +266,7 @@ The numbers in `tagline` are the placeholders `{{panes}}` and `{{seconds}}`, fil
 4. Nobody passes x = 553 while the lane is closed; 1,000 rounds with random keys give no `smash` before `laneOpens`.
 5. The first car of lane 1 reaches y = 470 at 4.0 seconds after `laneOpens`, within one step.
 6. `createRoundState` without the fifth value gives `closedLane: null` and, with the same seed and keys, the same round as 0.1.0 on Plain Street and in Rush Hour.
-7. Only round 0 with a second person starts closed; round 1, a round after `N` was not pressed, and the seat against the computer do not. After `N` the next round is closed again.
+7. Round 0 with a second person starts closed, also after `N` has begun a new count. Every later round and every round beside the computer partner starts with `closedLane: null`.
 8. *Truck Street:* `choose` wins at least 0.35 more than `underWatch` for strangers in the sample of `bots.test.mjs`; `tuningForRound('truckStreet', []).vehicles.truck.speed` is 450 and that of the other two streets 260.
 9. *Pull arrow:* visible in the pose `tow` with the texture of the puller, two arrows when both have `pull`, hidden when both walk the same way.
 10. *Screens:* the paint of Truck Street is there while the banner shows, and no text of the banner covers it, except where `newTrucks` stands beside a given pane; every new text fits in three languages; tagline and `newInVersion` show in the session build and in the plain build; the names of the key 0 show in the session build alone.
