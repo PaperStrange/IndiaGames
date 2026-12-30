@@ -90,7 +90,7 @@ const BLINK_SECONDS = 0.5;
 const COUNTS = { y: CONTROL_POSITIONS.pause.y, paddingY: 2, coinsX: 24, rentX: 272, goalX: 672, timeRight: 1072 };
 
 // 公司的电表：左边是箱子，右边上面是一排点，下面写着被抓住要付的钱
-const METER = { x: 44, y: 194, dotX: 86, dotSpacing: 18, dotY: 176, fineX: 76, fineY: 214 };
+const METER = { x: 44, y: 194, dotX: 86, dotSpacing: 18, dotY: 173, fineX: 76, fineY: 201 };
 // 探照灯在街道的窗户上来回找，扫过柜台的时候是一条光柱，从墙的上边缘到柜台木头的接缝
 const SPOT = { x: 640, restX: 488, y: 206, travelX: 300, travelY: 3, scale: 0.7 };
 const BEAM_ALPHA = 0.35;
@@ -257,7 +257,7 @@ export class PlayScene extends Phaser.Scene {
     addCount(COUNTS.rentX, 0, t('rentDue', { coins: rentOf(this.week) }), SIZES.smallestText);
     addCount(COUNTS.goalX, 0.5, t(MODE_GOAL_KEYS[this.mode]), SIZES.smallestText);
     this.timeText = addCount(COUNTS.timeRight, 1, '', SIZES.smallestText);
-    this.fineText = addText(this, METER.fineX, METER.fineY, '', SIZES.smallestText).setOrigin(0, 0.5).setDepth(HUD_DEPTH);
+    this.fineText = addText(this, METER.fineX, METER.fineY, '', SIZES.smallestText).setPadding(0).setOrigin(0, 0.5).setDepth(HUD_DEPTH);
     this.boardText = addText(this, 0, BOARD_TEXT.y, '', SIZES.smallestText, 'loss').setOrigin(0.5).setDepth(MARK_DEPTH).setVisible(false);
     this.doorSign = addText(this, DOOR_SIGN.right, DOOR_SIGN.y, '', 34, 'other').setOrigin(1, 0.5).setDepth(HUD_DEPTH);
     this.showShop();
@@ -539,13 +539,15 @@ export class PlayScene extends Phaser.Scene {
       return [{ x, way: neighbour.way ?? 'sealed', litShare: litBlocks(neighbour, this.rules) / this.rules.light.blocks, isFaced: seat === place }];
     });
     const knifeX = this.placeX(place);
+    const isMorning = this.morning !== null;
     this.updateGround({
       servedWays,
       lostCount,
       lights,
-      poolX: this.morning !== null || this.isDarkAt(knifeX) ? null : knifeX,
+      poolX: isMorning || this.isDarkAt(knifeX) ? null : knifeX,
       beamX: this.beam.visible ? this.beam.x : null,
-      isDoorLit: this.farewellFigure.visible,
+      isDoorLit: isMorning || this.farewellFigure.visible,
+      isMorning,
       secondsLeft,
       ending: this.ending,
       reducedMotion: this.reducedMotion,

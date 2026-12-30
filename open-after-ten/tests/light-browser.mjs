@@ -395,10 +395,23 @@ const SKY = { x: 0, y: 0, width, height: 224 };
 const isWindowSized = (box) => box.width >= 24 && box.width <= 72 && box.height >= 24 && box.height <= 56;
 const windowsOf = (ground) => boundsOfPieces(within(ground, WINDOW_INKS, SKY), ground).filter(isWindowSized);
 
+// 第 y 行上从左到右的房子，一段颜色相同的像素是一座：{ ink, size }
+const LEDGE_Y = 224;
+function housesAlong(ground, y) {
+  const houses = [];
+  for (let x = 0; x < width; x += 1) {
+    const at = (y * width + x) * 4;
+    const ink = `#${[...ground.data.slice(at, at + 3)].map((channel) => channel.toString(16).padStart(2, '0')).join('')}`;
+    if (houses.at(-1)?.ink === ink) houses.at(-1).size += 1;
+    else houses.push({ ink, size: 1 });
+  }
+  return houses;
+}
+
 // 屋顶的高度，从高到低：一列里最上面的房子在哪一行，至少有 ROOF_WIDTH 列在同一行
 const ROOF_WIDTH = 64;
 function roofHeightsOf(ground) {
-  const houses = within(ground, [steps.house], SKY);
+  const houses = within(ground, [steps.house, steps.houseFar], SKY);
   const widths = new Map();
   for (let x = 0; x < width; x += 1) {
     let y = 0;
@@ -766,7 +779,7 @@ const CHANGES = {
       await open(SCREENS.nobody);
       const ground = await readGround(page);
       const windows = windowsOf(ground);
-      const walls = maskOfColors(ground, [steps.house, steps.wall, inks.grey]);
+      const walls = maskOfColors(ground, [steps.house, steps.houseFar, steps.wall, inks.grey]);
       const isInHouse = (box) => {
         const around = maskOfBox(ground, { x: box.x - 4, y: box.y - 4, width: box.width + 8, height: box.height + 8 });
         const ring = without(around, maskOfBox(ground, box));
@@ -776,6 +789,29 @@ const CHANGES = {
       check('every window inside a house', windows.length >= SERVED.length && outside.length === 0, `${windows.length - outside.length} of ${windows.length} windows`, `all, and ${SERVED.length} windows or more`);
       const roofs = roofHeightsOf(ground);
       check('the heights of the roofs', roofs.length >= 3, roofs.length === 0 ? 'no house' : `y ${roofs.join(', ')}`, '3 or more');
+      const housesAbove = housesAlong(ground, LEDGE_Y - 1);
+      check('the houses along the ledge, each in another ink than its neighbour', housesAbove.length === 6 && housesAbove.every(({ size }) => size >= ROOF_WIDTH), housesAbove.map(({ ink, size }) => `${ink} ${size}`).join(', '), `6 of ${ROOF_WIDTH} px or more`);
+      const above = areaOf(without(maskOfBox(ground, { x: 0, y: 0, width, height: ROOFS.y }), maskOfColors(ground, [inks.navy])));
+      check('what a house draws above y 76', above === 0, `${above} px`, '0 px');
+      // 墙角：窗台下面 grey 的一条，与墙一样高
+      const corners = boundsOfPieces(within(ground, [inks.grey], { ...WALL, width: DOOR.x }), ground).filter((box) => box.height >= WALL.height - BLOCK);
+      const besideSeats = corners.filter((box) => seatX.some((x) => box.x < x + 164 && box.x + box.width > x - 136));
+      check('the wall corners stand between the people', corners.length > 0 && besideSeats.length === 0, corners.map((box) => `x ${box.x} to ${box.x + box.width}`).join(', ') || 'no corner', 'none within seat - 136 to seat + 164');
+
+      const gifts = await page.evaluate(() =>
+        ['warning-bell', 'rival-stall'].map((id) => {
+          const canvas = window.game.textures.get(id).getSourceImage();
+          const { width: across, height: down } = canvas;
+          return { id, width: across, height: down, data: new Uint8Array(canvas.getContext('2d').getImageData(0, 0, across, down).data) };
+        }),
+      );
+      for (const gift of gifts) {
+        const shareOf = (color) => areaOf(maskOfColors(gift, [color])) / (gift.width * gift.height);
+        const foot = areaOf(within(gift, [inks.slate], { x: 0, y: gift.height - 1, width: gift.width, height: 1 }));
+        const slateContrast = contrastOf(inks.slate, inks.navy);
+        const isQuiet = shareOf(inks.slate) > shareOf(inks.coral) && shareOf(inks.cream) <= 0.05 && foot > 0 && slateContrast >= 3;
+        check(`the ${gift.id} in slate, standing on the roof`, isQuiet, `slate ${percent(shareOf(inks.slate))} at ${slateContrast.toFixed(2)} on navy, coral ${percent(shareOf(inks.coral))}, cream ${percent(shareOf(inks.cream))}, foot ${foot} px`, 'most of it slate, 3 to 1 or more, cream 5% or less, a foot on the last row');
+      }
       const ledge = { x: 0, y: 224, width, height: 8 };
       const ledgeShare = areaOf(within(ground, [inks.grey], ledge)) / (ledge.width * ledge.height);
       check('the ledge between y 224 and 232 in grey', ledgeShare >= 0.9, percent(ledgeShare), '90% or more');
@@ -797,6 +833,9 @@ const CHANGES = {
       const seen = areaOf(both(maskOfSame(whole, bare), maskOfBox(whole, DOOR_WINDOW)));
       check('the window of the door is dark while a night runs', darkCream === 0, `${darkCream} px of cream`, '0 px');
       check('the window of the door is lit and in full view during a farewell', creamIn(whole) >= windowPixels / 2 && seen === windowPixels, `${creamIn(whole)} px of cream, ${seen} px in view`, `half of ${windowPixels} px or more, all in view`);
+      const lightPieces = boundsOfPieces(within(whole, [inks.cream], DOOR), whole);
+      const largest = lightPieces.toSorted((first, second) => second.width * second.height - first.width * first.height)[0];
+      check('the largest piece of cream in the door during a farewell', lightPieces.every((piece) => piece.width <= 14 && piece.height <= 24), largest === undefined ? 'no cream' : `${largest.width} × ${largest.height}`, '14 × 24 or less');
 
       const readPlaces = () =>
         page.evaluate(() => {
@@ -815,6 +854,21 @@ const CHANGES = {
       const ends = [sign, otherSign].map((box) => box.x + box.width);
       check('the right end of the door sign, WILD and SEALED', ends.every((end) => Math.abs(end - DOOR.x - DOOR.width) <= 1), ends.map((end) => end.toFixed(0)).join(', '), `x ${DOOR.x + DOOR.width}`);
     });
+
+    // 电表的罚金在三种语言里都在窗台的上面，与它的点分开
+    const fines = [];
+    for (const lang of LOCALES) {
+      await usePage({ lang }, async ({ page, open }) => {
+        await open(fullScreen(2));
+        const [fine, dots] = await page.evaluate(() => {
+          const { fineText, meterDots } = window.game.scene.getScene('play');
+          return [[fineText], meterDots.filter(({ visible }) => visible)].map(window.readAlone);
+        });
+        const [words, row] = [fine, dots].map((picture) => boundsOf(shapeOf(picture), picture));
+        fines.push({ lang, toLedge: LEDGE_Y - words.y - words.height, toDots: words.y - row.y - row.height });
+      });
+    }
+    check('the fine of the meter between its dots and the ledge', fines.every(({ toLedge, toDots }) => toLedge >= 8 && toDots >= 0), fines.map(({ lang, toLedge, toDots }) => `${lang} ${toDots} px below the dots, ${toLedge} px above the ledge`).join(', '), '0 px or more and 8 px or more');
   },
 
   async C6({ check, usePage }) {

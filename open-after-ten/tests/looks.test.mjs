@@ -16,6 +16,7 @@ test('the steps of light of House lights are the mixtures of its look record', (
   assert.deepEqual(houseLights.steps, {
     wall: '#1d274a',
     house: '#2a355a',
+    houseFar: '#212c50',
     coralWall1: '#5c3e4e',
     coralWall2: '#894f51',
     mintWall1: '#3c5067',

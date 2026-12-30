@@ -477,15 +477,16 @@ function createShopTextures(graphics) {
   graphics.generateTexture('box-lid', BOX_LID.width, BOX_LID.height);
   graphics.clear();
 
-  // Osric 的铃
-  graphics.fillStyle(PALETTE.edge).fillCircle(28, 22, 21).fillRect(3, 34, 50, 16).fillCircle(28, 50, 9);
-  graphics.fillStyle(PALETTE.spark).fillCircle(28, 22, 17).fillRect(11, 22, 34, 16).fillRect(7, 38, 42, 7).fillCircle(28, 50, 5);
+  // Osric 的铃：横梁与两根柱子站在屋顶上，铃挂在中间，只有铃舌是亮的
+  graphics.fillStyle(PALETTE.body).fillRect(0, 0, 56, 6).fillRect(0, 6, 5, 54).fillRect(51, 6, 5, 54).fillRect(26, 6, 4, 6);
+  graphics.fillCircle(28, 24, 13).fillRect(15, 24, 26, 14).fillRect(11, 38, 34, 6);
+  graphics.fillStyle(PALETTE.spark).fillCircle(28, 48, 5);
   graphics.generateTexture('warning-bell', 56, 60);
   graphics.clear();
 
-  // Osric 的摊子：一块有条纹的顶棚，两根柱子，台面上两件 wild
-  graphics.fillStyle(PALETTE.spark).fillRect(2, 4, 52, 16).fillRect(5, 20, 5, 36).fillRect(46, 20, 5, 36).fillRect(2, 44, 52, 7);
-  graphics.fillStyle(PALETTE.edge).fillRect(12, 4, 8, 16).fillRect(28, 4, 8, 16).fillRect(44, 4, 6, 16);
+  // Osric 的摊子：一块下边缘有缺口的顶棚，两根柱子站在屋顶上，台面上两件 wild
+  graphics.fillStyle(PALETTE.body).fillRect(0, 2, 56, 12).fillRect(0, 14, 12, 6).fillRect(22, 14, 12, 6).fillRect(44, 14, 12, 6);
+  graphics.fillRect(4, 20, 5, 40).fillRect(47, 20, 5, 40).fillRect(0, 44, 56, 7);
   graphics.fillStyle(PALETTE.wild).fillCircle(20, 35, 8).fillCircle(37, 35, 8);
   graphics.generateTexture('rival-stall', 56, 60);
   graphics.clear();
