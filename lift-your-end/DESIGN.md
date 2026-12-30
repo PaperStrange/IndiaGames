@@ -90,7 +90,7 @@ Each cell gives practised and strangers [M].
 | 2 | "Rush Hour: lift again and again" | 1.4 to 1.8 seconds between cars, 2.0 to 2.6 in 15%, three panes | 94%, 62% | 7%, 4% | the same as one behind the other |
 | 3 | "Trucks: too tall!", "Trucks: turn the glass. Cars: lift it." | Lanes one and three carry trucks at 450 a second with 1.9 to 2.1 seconds between them; 1.4 to 1.6 seconds between the cars of the middle lane; two panes | 0%, 0% | 0%, 1% | 96%, 48% |
 
-On Truck Street a pair that stays one behind the other and waits for a gap for the whole pane wins 0% of the rounds, practised, strangers and clumsy strangers alike [M]. In 0.1.0 it won 70%, 21% and 7%. One person beside the computer partner wins 98%, 85% and 74% there with the turn [M, table 9]. Clumsier strangers win 46% of round 1, 38% of round 2 and 28% of round 3 with the best plan of each. Round 1 is therefore won by the two kinds of strangers in 72% and 46% of the rounds; which of them a real pair is, only people show. After round 3 the list starts again with round 2. On Truck Street each lane has a sign at both ends for the whole round: the truck lanes a pane along the lane beside a truck, the car lane a pane across it with a car under it. The line under the name says both rules in words. The lesson of the turn has two halves: behind the first truck lane, passed side by side, it says "turn it back, then lift for the cars", until a car has passed under the glass or the car lane lies behind both.
+On Truck Street a pair that stays one behind the other and waits for a gap for the whole pane wins 0% of the rounds, practised, strangers and clumsy strangers alike [M]. In 0.1.0 it won 70%, 21% and 7%. A bolder pair that runs level right behind a truck wins 39%, 12% and 9% (200 rounds) [C, `CHECK-0.2.0.md`], against 96%, 48% and 28% with the turn. The street asks for speed as well: with a reaction of 0.45 seconds in place of 0.35, strangers win 31% [C]. One person beside the computer partner wins 98%, 85% and 74% there with the turn [M, table 9]. Clumsier strangers win 46% of round 1, 38% of round 2 and 28% of round 3 with the best plan of each. Round 1 is therefore won by the two kinds of strangers in 72% and 46% of the rounds; which of them a real pair is, only people show. After round 3 the list starts again with round 2. On Truck Street each lane has a sign at both ends for the whole round: the truck lanes a pane along the lane beside a truck, the car lane a pane across it with a car under it. The line under the name says both rules in words. The lesson of the turn has two halves: behind the first truck lane, passed side by side, it says "turn it back, then lift for the cars", until a car has passed under the glass or the car lane lies behind both.
 
 **Help after lost rounds.** After two rounds lost in a row the street asks for one pane fewer, never for less than one, until the pair wins (`HELP` in `src/tuning.js`). The line before the round says so: "Street goes easy: only two panes". With one pane fewer, strangers and clumsy strangers win [M, tables 7 and 9 of `model/TABLES.md`]:
 
@@ -156,7 +156,8 @@ The version number in `package.json` becomes `0.2.0`. Places are the centre of a
 
 | Value | 0.1.0 | 0.2.0 |
 |---|---|---|
-| `TUNING.closedLane` | does not exist | `{ fieldRight: 575, pullDistance: 60, longestSeconds: 20 }` (`fieldRight` is the right kerb of the first island) |
+| `TUNING.closedLane` | does not exist | `{ fieldRight: 575, pullDistances: [40, 60], longestSeconds: 20 }` (`fieldRight` is the right kerb of the first island; player 1 has about 70 pixels of room, so 40 is enough there [C]) |
+| `ROUNDS.truckStreet.intro` | does not exist (2 seconds) | `{ seconds: 3 }`: the banner has one line more to read |
 | `ROUNDS.truckStreet.vehicles` | does not exist (trucks drive 260) | `{ truck: { speed: 450 } }` |
 | `ROUNDS.truckStreet.traffic.truck.gapSeconds` | `[2.4, 2.8]` | `[1.9, 2.1]`, `longGapShare` stays 0 |
 
@@ -188,7 +189,7 @@ With both, strangers still lose the first round more often than they win it, exc
 - The right edge of the field is `fieldRight`. The front worker reaches x = 553, on the first island, and no vehicle of the second lane can touch anybody there (its nearest edge is x = 596).
 - The glass cannot slide off (as in `PRACTICE_CHANGES`) and gives no `creak`. Lifting works, and arms tire.
 - The distance that the glass moves along itself counts for `puller` when the puller walks that way along the glass and the partner asks for no movement that way. Each direction counts.
-- At `pullDistance` the event `{ type: 'pulled', player: <the one who was pulled> }` comes, and `puller` becomes 0. After the pull of player 1 the lane opens.
+- At the value of the puller in `pullDistances` the event `{ type: 'pulled', player: <the one who was pulled> }` comes, and `puller` becomes 0. After the pull of player 1 the lane opens.
 - It also opens when `closedLane.secondsLeft` reaches 0.
 
 **Opening.** Event `{ type: 'laneOpens' }`, `closedLane` becomes `null`, everything stays where it is, and from this step the clock runs. The first car of the first lane reaches y = 470 exactly 4.0 seconds later, the same as at the start of every other round.
@@ -244,12 +245,13 @@ Painted on both truck lanes (x = 380 and x = 900), there from the first picture 
 |---|---|---|
 | `tagline` | You two are one team.⏎Carry 3 unbroken panes across in 60 seconds to win. | Title, every build: the first sentence that the screen gives a newcomer. One text of two lines (⏎ is the line break), centred at (640, 128), size 32, never under 28, widest 800, role `chosen` (black on a white plate, the strongest role) |
 | `newInVersion` | New: pull first. Trucks: turn the glass! | Title, every build, below the start line, (640, 266), size 28, role `quiet`, widest 780. A line of the second version takes its place while one of its entries is on |
-| `newPulls` | New: first pulls, no car can hit you | Closed lane, see 2 |
-| `pullTaskTwo` | Player 2: walk, pull your partner! | Closed lane, turn of player 2 |
-| `pullTaskOne` | Now player 1: pull back! | Closed lane, turn of player 1 |
+| `newPulls` | No cars yet: nothing can break | Closed lane, see 2 |
+| `pullTaskTwo` | Player 2: walk!⏎Player 1: hands off! | Closed lane, turn of player 2. Both lines are needed: when both pull apart, nothing moves and nothing counts |
+| `pullTaskOne` | Now player 1: walk!⏎Player 2: hands off! | Closed lane, turn of player 1 |
+| `lessonTurn` | {{control}}:⏎turn the glass first,⏎then cross together | The lesson of the turn, place unchanged |
 | `pulledWords` | Pulled! | Event `pulled` |
 | `carsComing` | Here come the cars! | Event `laneOpens` |
-| `newTrucks` | New: fast trucks, too tight to wait | First Truck Street of a sitting (`roundNumber === 2`), with the banner, role `chosen`, size 28, at (640, 272); when a pane is given, at (640, 324) |
+| `newTrucks` | New: fast trucks! Turn first, then cross | First Truck Street of a sitting (`roundNumber === 2`), with the banner, role `chosen`, size 28, at (640, 272); when a pane is given, at (640, 324) |
 | `lineTruckStreet` | Trucks: turn the glass. Cars: lift it. | unchanged |
 | `controlsSession` | Pause: P   Mute: M   0: save the log | Title of the session build in the place of `controlsShared`, (640, 696), origin (0.5, 1), size 28 |
 | `saveLog` | 0: save the log | Result screen of the session build, (1256, 696), origin (1, 1), size 28, role `other`, from the first moment of the screen |
@@ -261,7 +263,7 @@ The numbers in `tagline` are the placeholders `{{panes}}` and `{{seconds}}`, fil
 ### 6. What the tests assert
 
 1. *Closed lane, rule:* a round with `startsClosed` keeps `secondsLeft` at 60 and has no vehicle in lane 1 for as long as nobody presses; at 20.0 seconds it opens by itself.
-2. Player 2 walks right alone: after 60 pixels one event `pulled` with `player: 0`, `puller` is 0. Player 1 then walks left alone: `pulled` with `player: 1` and `laneOpens` in the same step, `closedLane` is `null`.
+2. Player 2 walks right alone: after 60 pixels one event `pulled` with `player: 0`, `puller` is 0. Player 1 then walks left alone, 40 pixels: `pulled` with `player: 1` and `laneOpens` in the same step, `closedLane` is `null`.
 3. Both walk the same way: `pulledDistances` stays `[0, 0]`. Both walk apart: the same.
 4. Nobody passes x = 553 while the lane is closed; 1,000 rounds with random keys give no `smash` before `laneOpens`.
 5. The first car of lane 1 reaches y = 470 at 4.0 seconds after `laneOpens`, within one step.
