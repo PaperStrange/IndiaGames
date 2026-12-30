@@ -32,10 +32,10 @@ export class TitleScene extends Phaser.Scene {
     const { calm, worried } = NEIGHBOURS;
     showLights([calm, worried].map(({ x, way, litCount }) => ({ x, way, litShare: litCount / TUNING.light.blocks, isFaced: true })));
     this.addNeighbours();
-    addGameName(this, width / 2, height * 0.3, 104, 'title');
+    addGameName(this, width / 2, height * 0.26, 104, 'title');
     // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么。
     // tagline 说出的每一条规则在一局里再说一次，tests/game.mjs 的 TAGLINE_RULES 写出在哪里
-    if (!__SESSION_BUILD__) addText(this, width / 2, height * 0.45, t('tagline'), 32).setOrigin(0.5);
+    if (!__SESSION_BUILD__) addText(this, width / 2, height * 0.41, t('tagline'), 32).setOrigin(0.5);
     const addSmallText = (x, y, content) => addText(this, x, y, content, SIZES.smallestText, 'quiet').setOrigin(0.5).setAlign('center');
     addSmallText(width - 24, height - 24, `v${__GAME_VERSION__}`).setOrigin(1, 1);
 
@@ -67,10 +67,10 @@ export class TitleScene extends Phaser.Scene {
   // 快要熄灭的光与一夜里的一样闪烁；玩家要求减少动态效果时，亮边一直显示
   addNeighbours() {
     const { y, calm, worried } = NEIGHBOURS;
-    addNeighbourFigure(this, calm.x, y, calm);
+    addNeighbourFigure(this, calm.x, y, calm).setLight({ ...calm, mood: 'waiting' });
     const figure = addNeighbourFigure(this, worried.x, y, worried);
     let isBlinking = false;
-    const show = () => figure.setLight(worried.way, worried.litCount, true, isBlinking);
+    const show = () => figure.setLight({ ...worried, mood: 'worried', isBlinking });
     show();
     if (prefersReducedMotion()) return;
     this.time.addEvent({
