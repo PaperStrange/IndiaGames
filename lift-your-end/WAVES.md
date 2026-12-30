@@ -128,4 +128,4 @@ Lead: `npm run check` once at 1:20 with no agent running, twice in a row from 1:
 
 At 86% of the week or 75% of the 5-hour window the rule of the stops comes before this table.
 
-Result:
+Result: every row ended with its exit test passed, and no cut was needed. Row 5 was drawn by the engineer of row 4, and the `art-director` looked at the pictures from 0:49 to 0:57: five changes, none of which would have stopped a newcomer. The cold play of row 7 ended at 1:07 with two findings that would stop a newcomer. The lead made the repairs of both in row 8 and committed them at 1:12 as `89b02aac`; `npm run check` passed twice in a row on that commit from 1:12 to 1:23. Usage, 5-hour window and week: 6% and 79% at 0:00, 13% and 81% at 0:19, 19% and 83% at 0:53, 22% and 84% at 1:17.
