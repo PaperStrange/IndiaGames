@@ -151,6 +151,8 @@ One row of blocks on the side of head and shoulder that faces the part takes the
 | Surfaces | flat, brick inside the light | slanted stripes and slats | flat and pale, houses as drawn lines |
 | Edges | navy, 4 | near-black, 4, with a shadow of 8 to the right | pale, 4, with rows of shade on the clothes |
 
+**The order is Loud Slant, Negative, House lights.** The game opens in Loud Slant (`LOOKS` and `GAME_LOOK_ID` in `src/looks/index.js`).
+
 All three share the places of street, seats, texts and people. One module draws all grounds and takes the colours and the shape of the light as parameters. The names of inks and steps are those of House lights in every look. They are slots: `navy` is the edge and the page, `cream` is text, eyes, knife and glow, `coral` is wild, `mint` is sealed, `slate` is a person without light, `wood` is the counter, `grey` is plates and frames.
 
 **Wild is warm and sealed is cool in every look**, and the shapes stay: round with a leaf, square with a label.
@@ -159,7 +161,7 @@ House lights keeps every colour of version 0.3.0. Its people and its motion chan
 
 ### L2. The key and its words [first]
 
-- **C** changes the look on the title, in the morning and in a night, in the order of the table above. The game gives this key no other use. The parameter `?look=<id>` chooses the first look.
+- **C** changes the look on the title, in the morning and in a night, in the order of L1: Loud Slant, Negative, House lights, and then Loud Slant again. The game gives this key no other use. The parameter `?look=<id>` chooses the first look.
 - **On the title**: "Look (C): House lights", ja "見た目 (C): 客席の明かり", zh-Hans "画面 (C)：剧场灯光". 28 pixels, role `gain`, right end x 1150, lower end y 696, on the line of the language words. The widest of nine measured widths is 319 and 28 for the plate.
 - **In a night and in the morning**: "C: House lights" and its translations. 28 pixels, role `quiet`, right end x 1272, y 668 to 712. The widest measured text takes 207, so it begins at x 1065. In `src/lessons.js` the constant `SIDE_MARGIN` goes from 200 to 240, so the line of lessons ends at x 1040 or before.
 - A tap on the words does the same. The touch area is 88 high on the title. In play it is x 1040 to 1280, y 632 to 720, and it takes no tap while answer plates are open.

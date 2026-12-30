@@ -2,14 +2,14 @@
 // 用第一种语言再读出画面上的每一个图形，每一种 texture 对底色的对比度，光对果子的对比度，以及 wild 与 sealed 的外形有多像。
 // bot 还玩完第一夜，得到的钱这样的文字从图形上面经过的时候也量。
 // 通过说明：读到的每一项都在 look-measures.mjs 的 FLOORS 以内。它证明不了一个 look 好看，也代替不了人在投影前面看。
-// 用法：node tests/look-browser.mjs [--short] [look 的 id ...]，没有写 id 时检查游戏使用的 look。
+// 用法：node tests/look-browser.mjs [--short] [look 的 id ...]，没有写 id 时检查全部 look。
 // --short 只检查第一种语言，用在修改一个 look 的途中；修改完成之后运行一次完整的检查。
 // 每个 look 的全部问题一起打印出来，有问题的时候以错误结束。
 import assert from 'node:assert/strict';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { LOCALES } from '../src/locales.js';
-import { GAME_LOOK_ID, LOOKS } from '../src/looks/index.js';
+import { LOOKS } from '../src/looks/index.js';
 import { PARTS, WAYS } from '../src/neighbours.js';
 import { LIGHTS, MOODS, PEOPLE, peopleIn, VIEWS } from '../src/people.js';
 import { MARK_TEXTURES, PLAYER_TEXTURES, SIGN_TEXTURES, THING_TEXTURES } from './game.mjs';
@@ -39,7 +39,7 @@ const PAGES_PER_LOCALE = 3;
 
 const startedAt = performance.now();
 const { values: options, positionals } = parseArgs({ options: { short: { type: 'boolean', default: false } }, allowPositionals: true });
-const lookIds = positionals.length > 0 ? positionals : [GAME_LOOK_ID];
+const lookIds = positionals.length > 0 ? positionals : LOOKS.map(({ id }) => id);
 const checkedLocales = options.short ? LOCALES.slice(0, 1) : LOCALES;
 // 逐一放在柜台前面量的 texture：刀的每一种样子、每一种身体、店里的每一件东西，以及每一种机器部分全部熄灭的样子
 const sheetTextures = [

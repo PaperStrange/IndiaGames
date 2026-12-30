@@ -14,7 +14,7 @@ npm run check:quick    # npm test, the build, and a night with a morning after i
 npm run check          # npm test, both builds, every browser suite side by side, and then the time of a frame
 npm run frame-time     # the time of a frame with three people for each look, after npm run build; run it alone
 npm run check:layout   # the place and the size of every text on every screen
-npm run check:look -- house-lights    # the contrast of every text, sign and figure; with --short in English alone
+npm run check:look -- loud-slant      # the contrast of every text, sign and figure; without an id for all three looks, with --short in English alone
 npm run build          # dist/index.html, the whole game in one file
 npm run build:session  # dist-session/index.html, the file for a session with people: key 0 saves the log
 node tests/light-browser.mjs          # the rules of LOOK.md for C1 to C9, read from the built game; names such as C4 C7 choose some
@@ -29,7 +29,7 @@ node tests/measure-second.mjs         # the three numbers of a second version
 
 Every call that starts a browser needs `TMPDIR` as `CLAUDE.md` describes it. A suite of `tests/` that reads a build stops when a file of the source is newer.
 
-URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable week, `?look=house-lights|loud-slant|negative` for the look at the start.
+URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable week, `?look=loud-slant|negative|house-lights` for the look at the start; without it the game opens in Loud Slant.
 
 ## Controls
 
@@ -42,7 +42,7 @@ URL switches: `?lang=en|ja|zh-Hans`, `?seed=7` for a repeatable week, `?look=hou
 | Pause | P | The control at the top | Menu or Options; A goes on |
 | Mute, volume | M, the two keys right of 0 | The control at the top mutes | |
 | Language, on the title screen | L | The language control | |
-| Look: House lights, Loud Slant, Negative; on the title, in the morning and in a night | C | The words with the name of the look | |
+| Look: Loud Slant, Negative, House lights; on the title, in the morning and in a night | C | The words with the name of the look | |
 
 ## Files
 

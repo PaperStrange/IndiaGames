@@ -1239,7 +1239,7 @@ async function usePageIn(browser, name, { reducedMotion = 'reduce', lang = 'en' 
   await watch(page, `${name} ${lang}`);
   await installLightReader(page);
   // 读取像素的函数自己画出画面，所以前进的时候画面只画第一步
-  const stepper = await openStepped(page, builtFileUrl('dist', { lang, seed: 1 }), Infinity);
+  const stepper = await openStepped(page, builtFileUrl('dist', { look: houseLights.id, lang, seed: 1 }), Infinity);
   await visit({ page, stepper, open: (screen) => openScreen(page, stepper, screen) });
   await context.close();
 }
