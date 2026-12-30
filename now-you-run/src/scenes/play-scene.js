@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { createComputer, PLANS } from '../bots.js';
-import { addGround, addPlayerMark, addText, PAD_TEXTURES, PLAYER_FIGURE, PLAYER_LOOKS, setTextRole, SIZES } from '../art.js';
+import { addGround, addPlayerMark, addText, PAD_TEXTURES, PALETTE, PLAYER_FIGURE, PLAYER_LOOKS, setTextRole, SIZES } from '../art.js';
 import {
   addMuteControl,
   addVolumeKeys,
@@ -29,14 +29,24 @@ const HUD_DEPTH = 10;
 const SIGN_DEPTH = 8;
 // 每个玩家那一组 HUD 的左边缘（world 像素）。玩家 2 的一组结束在静音控件的左边
 const HUD_LEFT_X = [24, 830];
-const GOAL_Y = 102;
-// 名字与说明在场地的中央，pad 之间
-const ROUND_NAME_Y = 405;
-const ROUND_LINE_Y = 475;
-// 动物的中心与它上面的字的中心之间的距离。动物的位置高于 SIGN_BELOW_Y 时，字换到它的下面，HUD 因此始终看得见
-const SIGN_DISTANCE = 84;
-const SIGN_BELOW_Y = 280;
-const RING_PULSE_MILLISECONDS = 420;
+const GOAL_Y = 108;
+// 名字在场地的中央，它的下面是三种动物的一行图，或者这一局的说明
+const ROUND_NAME_Y = 316;
+const ROUND_LINE_Y = 412;
+const CIRCLE_ROW_SCALE = 0.8;
+// 动物的中心与它上面的字的中心之间的距离，字在星形的外面。动物的位置高于 SIGN_BELOW_Y 时，字换到它的下面，HUD 因此始终看得见
+const SIGN_DISTANCE = 124;
+const SIGN_BELOW_Y = 300;
+const STAR_PULSE_MILLISECONDS = 420;
+// 追的玩家换了人的时候，星形从 STAR_POP_SCALE 倍缩小到原来的大小
+const STAR_POP_SCALE = 1.3;
+const STAR_POP_MILLISECONDS = 160;
+// pad 上的动物相对于玩家的动物的大小
+const PAD_FIGURE_SCALE = 0.66;
+// 场地上的 cheese 是能吃它的玩家的颜色：CHEESE_TEXTURES[能吃的玩家编号]，两个玩家都能吃的时候是 'cheese-both'
+const CHEESE_TEXTURES = ['cheese-one', 'cheese-two'];
+// 时钟下面的比分条：左边是玩家 1 的黑色，右边是玩家 2 的白色，分界线向落后的一侧移动，每领先一分移动 stepX
+const SCORE_BAR = { left: 490, right: 790, top: 80, bottom: 104, stepX: 10, farthestX: 130 };
 
 // 追的、跑的、谁也不追谁的动物上面写的字：文字的 role 与 locales.js 里的 key
 const SIGNS = {
@@ -88,24 +98,34 @@ export class PlayScene extends Phaser.Scene {
   }
 
   createField() {
+    // 追的玩家身后的星形，它的长齿指着被追的玩家；被追的玩家头上飞出的汗珠，在离开追的玩家的一侧
+    this.hunterStar = this.add.image(0, 0, 'star-hunter');
+    this.runnerDrops = this.add.image(0, 0, 'runner-drops');
+    this.drawnHunter = null;
+
     const { x, y } = this.tuning.pads[0];
+    // star 在能让追赶反过来的 pad 的后面。figure 是被追的玩家踩上去之后的样子，有人在追的时候它代替 image
     this.pads = this.tuning.pads.map((pad) => ({
       animal: pad.animal,
+      star: this.add.image(pad.x, pad.y, 'star-pad'),
       image: this.add.image(pad.x, pad.y, PAD_TEXTURES[pad.animal]),
-      ring: this.add.image(pad.x, pad.y, 'pad-ring'),
+      figure: this.add.image(pad.x, pad.y, PLAYER_LOOKS[0][pad.animal].normal).setScale(PAD_FIGURE_SCALE),
     }));
-    // 圆环慢慢地变大再变小；玩家要求减少动态效果时，它保持静止
+    // 星形慢慢地变大再变小；玩家要求减少动态效果时，它保持静止
     if (!this.reducedMotion) {
-      const rings = this.pads.map(({ ring }) => ring);
-      this.tweens.add({ targets: rings, scale: { from: 1, to: 1.12 }, duration: RING_PULSE_MILLISECONDS, yoyo: true, repeat: -1 });
+      const stars = this.pads.map(({ star }) => star);
+      this.tweens.add({ targets: stars, scale: { from: 1, to: 1.12 }, duration: STAR_PULSE_MILLISECONDS, yoyo: true, repeat: -1 });
     }
-    this.cheeseImages = this.state.cheeses.map(() => this.add.image(x, y, 'cheese'));
+    this.cheeseImages = this.state.cheeses.map(() => this.add.image(x, y, 'cheese-both'));
     const { nameKey, lineKey } = ROUNDS[this.roundName];
     const { width } = TUNING.view;
-    this.introTexts = [
-      addText(this, width / 2, ROUND_NAME_Y, t(nameKey), 44, 'title').setOrigin(0.5).setDepth(HUD_DEPTH),
-      addText(this, width / 2, ROUND_LINE_Y, t(lineKey), 30).setOrigin(0.5).setDepth(HUD_DEPTH),
-    ];
+    // 没有自己的说明的一局用一行图说明谁抓谁
+    this.introObjects = [
+      addText(this, width / 2, ROUND_NAME_Y, t(nameKey), 44, 'title').setOrigin(0.5),
+      lineKey === null
+        ? this.add.image(width / 2, ROUND_LINE_Y, 'circle-row').setScale(CIRCLE_ROW_SCALE)
+        : addText(this, width / 2, ROUND_LINE_Y, t(lineKey), 30).setOrigin(0.5),
+    ].map((object) => object.setDepth(HUD_DEPTH));
   }
 
   createPlayers() {
@@ -120,6 +140,8 @@ export class PlayScene extends Phaser.Scene {
 
   createHud() {
     this.timeText = addText(this, TUNING.view.width / 2, 12, '', 40).setOrigin(0.5, 0).setDepth(HUD_DEPTH);
+    this.scoreBar = this.add.graphics().setDepth(HUD_DEPTH);
+    this.drawnLead = null;
     this.scoreMarks = HUD_LEFT_X.map((left, index) => addPlayerMark(this, left + 20, 44, index).setDepth(HUD_DEPTH));
     this.scoreTexts = HUD_LEFT_X.map((left) => addText(this, left + 52, 14, '', 40).setDepth(HUD_DEPTH));
     // 点按这个控件也能暂停
@@ -194,13 +216,14 @@ export class PlayScene extends Phaser.Scene {
     this.separateSigns();
     this.lessons.follow(hunter);
 
-    const turning = turningAnimal(this.state);
-    for (const { animal, ring } of this.pads) ring.setVisible(animal === turning);
+    this.drawHunt(hunter);
+    this.drawScoreBar(players[0].score - players[1].score);
+    const cheeseTexture = hunter === null ? 'cheese-both' : CHEESE_TEXTURES[1 - hunter];
     this.cheeseImages.forEach((image, index) => {
       const { x, y, restSecondsLeft } = cheeses[index];
-      image.setPosition(x, y).setVisible(restSecondsLeft === 0);
+      image.setTexture(cheeseTexture).setPosition(x, y).setVisible(restSecondsLeft === 0);
     });
-    for (const text of this.introTexts) text.setVisible(introSecondsLeft > 0);
+    for (const object of this.introObjects) object.setVisible(introSecondsLeft > 0);
     this.timeText.setText(t('time', { seconds: Math.ceil(secondsLeft) }));
 
     this.updateGround({
@@ -210,6 +233,54 @@ export class PlayScene extends Phaser.Scene {
       secondsLeft,
       reducedMotion: this.reducedMotion,
     });
+  }
+
+  // 谁追谁：追的玩家身后的星形、被追的玩家的汗珠，以及能让追赶反过来的 pad
+  drawHunt(hunter) {
+    const { players } = this.state;
+    const isHunt = hunter !== null;
+    this.hunterStar.setVisible(isHunt);
+    this.runnerDrops.setVisible(isHunt);
+    if (isHunt) {
+      const [from, to] = [players[hunter], players[1 - hunter]];
+      const direction = Math.atan2(to.y - from.y, to.x - from.x);
+      this.hunterStar.setPosition(from.x, from.y).setRotation(direction);
+      this.runnerDrops.setPosition(to.x, to.y).setRotation(direction);
+      if (hunter !== this.drawnHunter && !this.reducedMotion) {
+        this.tweens.killTweensOf(this.hunterStar);
+        this.tweens.add({ targets: this.hunterStar, scale: { from: STAR_POP_SCALE, to: 1 }, duration: STAR_POP_MILLISECONDS });
+      }
+    }
+    this.drawnHunter = hunter;
+
+    const turning = turningAnimal(this.state);
+    for (const { animal, star, image, figure } of this.pads) {
+      const isLit = animal === turning;
+      star.setVisible(isLit);
+      image.setVisible(!isLit || !isHunt);
+      figure.setVisible(isLit && isHunt);
+      if (isLit && isHunt) figure.setTexture(PLAYER_LOOKS[1 - hunter][animal].normal);
+    }
+  }
+
+  // lead 是玩家 1 比玩家 2 多的分数
+  drawScoreBar(lead) {
+    if (lead === this.drawnLead) return;
+    this.drawnLead = lead;
+    const { left, right, top, bottom, stepX, farthestX } = SCORE_BAR;
+    const middleX = (left + right) / 2;
+    const borderX = middleX + Math.max(-farthestX, Math.min(farthestX, lead * stepX));
+    const { playerOne, playerTwo } = PALETTE;
+    this.scoreBar.clear();
+    const fill = (color, fromX, toX, growth) =>
+      this.scoreBar.fillStyle(color).fillRect(fromX - growth, top - growth, toX - fromX + growth * 2, bottom - top + growth * 2);
+    fill(playerOne, left, right, 6);
+    fill(playerTwo, left, right, 2);
+    fill(playerOne, left, borderX, 0);
+    fill(playerTwo, borderX, right, 0);
+    // 中间的刻度，看得出分界线离开了多远
+    this.scoreBar.fillStyle(playerTwo).fillRect(middleX - 4, bottom - 8, 8, 14);
+    this.scoreBar.fillStyle(playerOne).fillRect(middleX - 2, bottom - 6, 4, 12);
   }
 
   drawSign(index, sign) {

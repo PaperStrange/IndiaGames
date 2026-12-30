@@ -18,7 +18,7 @@ function readCommit() {
 
 // 同一份源码有两种 build，每一种的 index.html 都是完整的游戏，双击就能打开：
 //   vite build                 写到 dist/，公开的版本
-//   vite build --mode session  写到 dist-session/，有人在场游玩时使用：带有 src/session-log.js 的记录，标题画面不解释游戏
+//   vite build --mode session  写到 dist-session/，有人在场游玩时使用：带有 src/session-log.js 的记录，暂停与结算画面写出保存它的 0 键
 export default defineConfig(({ mode }) => {
   const isSessionBuild = mode === 'session';
   return {

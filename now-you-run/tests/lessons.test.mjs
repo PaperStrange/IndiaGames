@@ -15,7 +15,7 @@ test('each role has its own lesson first, and the pounce after it', () => {
   for (const isHunter of [true, false]) assert.equal(nextId(ids, isHunter), undefined);
 });
 
-test('the hunter never reads the lesson about the picture with the ring', () => {
+test('the hunter never reads the lesson about the picture with the star', () => {
   for (const learned of [[], ['catch'], ['pounce'], ['catch', 'pounce']]) assert.notEqual(nextId(learned, true), 'turn');
   assert.equal(new Set(ids).size, ids.length, 'every lesson has its own id');
 });

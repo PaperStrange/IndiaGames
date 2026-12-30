@@ -37,11 +37,20 @@ export const PLAYER_TEXTURES = ['player', 'player-two'].map((name) =>
 export const MARK_TEXTURES = ['refused'];
 
 // 场地上其余图形的 texture。FIELD_TEXTURES 是玩家什么也不做时也会出现的图形，burst 只在一个事件之后短暂出现
-export const FIELD_TEXTURES = ['cheese', ...ANIMALS.map((animal) => `pad-${animal}`), 'pad-ring'];
+export const FIELD_TEXTURES = [
+  'cheese-one',
+  'cheese-two',
+  'cheese-both',
+  ...ANIMALS.map((animal) => `pad-${animal}`),
+  'star-pad',
+  'star-hunter',
+  'runner-drops',
+];
 export const THING_TEXTURES = [...FIELD_TEXTURES, 'burst'];
 
-// 停在画面上的图标的 texture：静音控件的两个状态、结算画面停留时间里的圆点。每个玩家的标记也是图标，它使用这个玩家平时的 texture
-export const SIGN_TEXTURES = ['sound-on', 'sound-off', 'wait-dot'];
+// 停在画面上的图标的 texture：静音控件的两个状态、结算画面停留时间里的圆点、三种动物的一行图。
+// 每个玩家的标记也是图标，它使用这个玩家平时的 texture
+export const SIGN_TEXTURES = ['sound-on', 'sound-off', 'wait-dot', 'circle-row'];
 
 // 画面上写的按键名称，值是 locales.js 里的 key。LESSON_CONTROLS[mode][玩家编号] 的 key 是 LESSONS 里的 control
 export const ACT_KEY_NAMES = ['keySpace', 'keyEnter'];
@@ -53,10 +62,10 @@ export const LESSON_CONTROLS = {
   ],
 };
 
-// session build 的标题画面不显示 tagline，所以 tagline 说出的每一条规则都要在一局进行的时候再说一次。
-// 每一项的 key 是英文 tagline 的一部分，全部 key 用空格连起来就是整个 tagline。
+// tagline 说出的每一条规则都要在一局进行的时候再说一次。
+// 每一项的 key 是英文 tagline 的一部分，是它的一行，全部 key 按顺序就是整个 tagline。
 // 值是说出同一条规则的那一项教学（LESSONS 里的 id）；由目标的那一行说出时写 'goal'，这一部分没有说出规则时写 null
-export const TAGLINE_RULES = { 'Step on a picture and turn the chase round.': 'turn' };
+export const TAGLINE_RULES = { 'New: the one in the blue star hunts.': 'turn', 'The mouse runs slower.': null };
 
 // 代替每个玩家操作的 bot，按玩家编号排列。每个 bot 是 (round, index) => { x, y, act }，说明见 src/bots.js
 export const BOTS = [PLANS.runAndEat, PLANS.turnAndHunt];
@@ -81,15 +90,28 @@ export const cheesesOn = (round) => round.cheeses.filter(({ restSecondsLeft }) =
 //     sign             动物上面的字
 //     refusal          动作被拒绝时的标记：{ shows, x, y, scale }
 //     lesson           教学的那一行：{ text, left, right }，没有显示时 text 是 null。教学只属于人，由电脑操作的动物的 lesson 是 null
-//   ringed   外面有圆环的 pad 的动物
+//   hunt     画面怎样说明谁追谁，没有显示的一项是 null：
+//     star, drops   追的玩家身后的星形与被追的玩家的汗珠：{ x, y, rotation }
+//     lit           后面有星形的 pad：{ animal, texture }，texture 是 pad 上看得见的图形
+//     plain         其余的 pad 的动物
+//     cheese        看得见的 cheese 的 texture，每一种一次
 function describeRound() {
   const play = window.game.scene.getScene('play');
   const round = play.state;
   const isMoving = round.endReason === null && round.introSecondsLeft === 0 && round.pauseSecondsLeft === 0;
+  const describePlace = ({ visible, x, y, rotation }) => (visible ? { x, y, rotation } : null);
   const describeLesson = (text) => ({ text: text.visible ? text.text : null, left: text.getBounds().left, right: text.getBounds().right });
   return {
     ...round,
-    ringed: play.pads.filter(({ ring }) => ring.visible).map(({ animal }) => animal),
+    hunt: {
+      star: describePlace(play.hunterStar),
+      drops: describePlace(play.runnerDrops),
+      lit: play.pads
+        .filter(({ star }) => star.visible)
+        .map(({ animal, image, figure }) => ({ animal, texture: [image, figure].filter(({ visible }) => visible).map(({ texture }) => texture.key).join() })),
+      plain: play.pads.filter(({ star, image, figure }) => !star.visible && image.visible && !figure.visible).map(({ animal }) => animal),
+      cheese: [...new Set(play.cheeseImages.filter(({ visible }) => visible).map(({ texture }) => texture.key))],
+    },
     players: round.players.map((player, index) => {
       const sprite = play.playerSprites[index];
       const mark = play.refusalMarks[index];
@@ -147,7 +169,7 @@ function endRound(reason) {
 function listFigures() {
   const play = window.game.scene.getScene('play');
   const stillBursts = window.describeEffects().effects.filter(({ kind }) => kind === 'still burst');
-  const others = [...play.pads.flatMap(({ image, ring }) => [image, ring]), ...play.cheeseImages, ...stillBursts.map(({ object }) => object)];
+  const others = [play.hunterStar, play.runnerDrops, ...play.pads.flatMap(({ star, image, figure }) => [star, image, figure]), ...play.cheeseImages, ...stillBursts.map(({ object }) => object)];
   return {
     players: play.playerSprites,
     marks: play.refusalMarks.map((object, player) => ({ object, player, under: play.playerSprites[player] })).filter(({ object }) => object.visible),

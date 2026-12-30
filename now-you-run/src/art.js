@@ -99,8 +99,9 @@ export function addPlayerMark(scene, x, y, index) {
 
 // 画出一个画面的背景，sceneKey 是 'title'、'play'、'pause' 或 'over'。在这个 scene 的其他对象之前调用。
 // play 的返回值是每一帧调用的函数，说明见 src/look.js 的 grounds。背景里需要动物的 look 从 PLAYER_LOOKS 得到它们的 texture
-export function addGround(scene, sceneKey) {
-  return look.grounds[sceneKey](scene, INK_NUMBERS, PLAYER_LOOKS);
+// leader 只有结算画面使用：赢的玩家编号，平局时是 null
+export function addGround(scene, sceneKey, leader = null) {
+  return look.grounds[sceneKey](scene, INK_NUMBERS, PLAYER_LOOKS, leader);
 }
 
 // 新建一个 canvas texture，draw(context) 在里面画出图形
@@ -132,12 +133,23 @@ function fillCircle(context, ink, x, y, radius) {
 
 const PAD_EDGE_WIDTH = 5;
 const PAD_ANIMAL_SCALE = 0.66;
-// 圆环与 pad 之间留出一圈背景，两者始终分得开
-const PAD_RING_GAP = 8;
-// 圆环是黑色的，两边带 edge 颜色的边，在黑色的长板上也看得见
-const PAD_RING_WIDTH = 8;
 
-// pad 是一个圆，里面是踩上去就会成为的动物；'pad-ring' 是它外面的圆环
+// 追与跑的标记，都以动物或者 pad 的中心为中心。'star-hunter' 的长齿与 'runner-drops' 都指向 +x
+function createHuntTextures(scene) {
+  createCanvasTexture(scene, 'star-hunter', 300, 300, (context) => {
+    fillCircle(context, inkOf('hunt'), 150, 150, 90);
+    context.fillRect(150, 140, 140, 20);
+  });
+  createCanvasTexture(scene, 'star-pad', 164, 164, (context) => fillCircle(context, inkOf('hunt'), 82, 82, 78));
+  createCanvasTexture(scene, 'runner-drops', 220, 220, (context) => fillCircle(context, inkOf('playerTwo'), 190, 110, 14));
+  createCanvasTexture(scene, 'circle-row', 600, 116, (context) => {
+    context.fillStyle = inkOf('playerOne');
+    context.fillRect(0, 0, 600, 116);
+  });
+  createCanvasTexture(scene, 'crown', 72, 56, (context) => fillCircle(context, inkOf('playerTwo'), 36, 28, 26));
+}
+
+// pad 是一个圆，里面是踩上去就会成为的动物
 function createPadTextures(scene) {
   const radius = TUNING.pad.radius + PAD_EDGE_WIDTH;
   for (const [animal, key] of Object.entries(PAD_TEXTURES)) {
@@ -153,41 +165,49 @@ function createPadTextures(scene) {
       });
     });
   }
-
-  const ringRadius = radius + PAD_RING_GAP + PAD_RING_WIDTH / 2 + EDGE_WIDTH;
-  const centre = Math.ceil(ringRadius + PAD_RING_WIDTH / 2 + EDGE_WIDTH + 2);
-  createCanvasTexture(scene, 'pad-ring', centre * 2, centre * 2, (context) => {
-    for (const [role, width] of [['edge', PAD_RING_WIDTH + EDGE_WIDTH * 2], ['padRing', PAD_RING_WIDTH]]) {
-      context.strokeStyle = inkOf(role);
-      context.lineWidth = width;
-      context.beginPath();
-      context.arc(centre, centre, ringRadius, 0, Math.PI * 2);
-      context.stroke();
-    }
-  });
 }
 
-// 一块三角形的 cheese，上面有三个洞
+// 一块三角形的 cheese，上面有三个洞。它的颜色属于能吃它的玩家：黑色的 'cheese-one'，白色的 'cheese-two'，
+// 两个玩家都能吃的时候是 'cheese-both'，左半边与右半边各是一种
 const CHEESE_SIZE = 52;
-function createCheeseTexture(scene) {
-  createCanvasTexture(scene, 'cheese', CHEESE_SIZE, CHEESE_SIZE, (context) => {
-    context.lineJoin = 'round';
-    context.beginPath();
-    for (const [x, y] of [[6, 30], [44, 10], [46, 42], [8, 44]]) context.lineTo(x, y);
-    context.closePath();
-    context.strokeStyle = inkOf('edge');
-    context.lineWidth = EDGE_WIDTH * 2;
-    context.stroke();
-    context.fillStyle = inkOf('cheese');
-    context.fill();
-    for (const [x, y, radius] of [[19, 36, 4], [34, 23, 4.5], [36, 37, 3]]) fillCircle(context, inkOf('cheeseHole'), x, y, radius);
+const CHEESE_INKS = {
+  one: { fill: 'playerOne', edge: 'playerTwo', hole: 'cheeseHole' },
+  two: { fill: 'playerTwo', edge: 'playerOne', hole: 'playerOne' },
+};
+function drawCheese(context, { fill, edge, hole }) {
+  context.lineJoin = 'round';
+  context.beginPath();
+  for (const [x, y] of [[6, 30], [44, 10], [46, 42], [8, 44]]) context.lineTo(x, y);
+  context.closePath();
+  context.strokeStyle = inkOf(edge);
+  context.lineWidth = EDGE_WIDTH * 2;
+  context.stroke();
+  context.fillStyle = inkOf(fill);
+  context.fill();
+  for (const [x, y, radius] of [[19, 36, 4], [34, 23, 4.5], [36, 37, 3]]) fillCircle(context, inkOf(hole), x, y, radius);
+}
+
+function createCheeseTextures(scene) {
+  const create = (key, draw) => createCanvasTexture(scene, key, CHEESE_SIZE, CHEESE_SIZE, draw);
+  create('cheese-one', (context) => drawCheese(context, CHEESE_INKS.one));
+  create('cheese-two', (context) => drawCheese(context, CHEESE_INKS.two));
+  create('cheese-both', (context) => {
+    [CHEESE_INKS.one, CHEESE_INKS.two].forEach((inks, half) => {
+      context.save();
+      context.beginPath();
+      context.rect((half * CHEESE_SIZE) / 2, 0, CHEESE_SIZE / 2, CHEESE_SIZE);
+      context.clip();
+      drawCheese(context, inks);
+      context.restore();
+    });
   });
 }
 
 export function createTextures(scene) {
   createPlayerTextures(scene);
+  createHuntTextures(scene);
   createPadTextures(scene);
-  createCheeseTexture(scene);
+  createCheeseTextures(scene);
   const graphics = scene.make.graphics({ x: 0, y: 0 }, false);
 
   graphics.fillStyle(PALETTE.spark).fillCircle(4, 4, 4);

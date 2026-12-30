@@ -119,6 +119,14 @@ function copyRound(round) {
   };
 }
 
+// 玩家 index 此刻走路的速度：追的时候用 huntSpeed，别的时候用 speed，再加上他的动物被追的时候与追的时候各自的差值
+export function walkSpeed(round, index, { player }) {
+  const hunter = hunterIndex(round);
+  const { animal } = round.players[index];
+  if (hunter === index) return player.huntSpeed + player.huntChange[animal];
+  return player.speed + (hunter === null ? 0 : player.fleeChange[animal]);
+}
+
 function movePlayer(round, index, { x, y }, seconds, tuning) {
   const player = round.players[index];
   const length = Math.hypot(x, y);
@@ -129,7 +137,7 @@ function movePlayer(round, index, { x, y }, seconds, tuning) {
     player.velocityY = player.facing.y * tuning.pounce.speed;
   } else {
     if (length > 0) player.facing = { x: x / length, y: y / length };
-    const speed = hunterIndex(round) === index ? tuning.player.huntSpeed : tuning.player.speed;
+    const speed = walkSpeed(round, index, tuning);
     // 刚刚 pounce 完的玩家立刻回到走路的速度
     const current = Math.hypot(player.velocityX, player.velocityY);
     const scale = current > speed ? speed / current : 1;

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DEFAULT_MODE, MODE_PLAYER_COUNTS, OFFERED_MODES } from '../src/modes.js';
-import { ANIMALS, canPounce, createRoundState, HUNTER_OF, hunterIndex, PREY, roundResult, step, turningAnimal } from '../src/rules.js';
+import { ANIMALS, canPounce, createRoundState, HUNTER_OF, hunterIndex, PREY, roundResult, step, turningAnimal, walkSpeed } from '../src/rules.js';
 import { STEPS_PER_SECOND } from '../src/steps.js';
 import { roundNameOf, ROUNDS, SECOND_VERSIONS, tuneRound, TUNING } from '../src/tuning.js';
 
@@ -54,14 +54,28 @@ test('hunterIndex names the hunter for all nine pairs', () => {
   }
 });
 
-test('the ringed picture turns the chase round for the one who steps on it', () => {
+// 画面在这个 pad 上画出被追的玩家，所以谁踩上去都必须是他开始追
+test('the picture with the star gives the hunt to the one who runs, whoever steps on it, and between equal animals to the one who steps', () => {
   for (const one of ANIMALS) {
     for (const two of ANIMALS) {
       const round = { players: [{ animal: one }, { animal: two }] };
-      const runner = 1 - (hunterIndex(round) ?? 1);
-      const players = round.players.map((player, index) => (index === runner ? { animal: turningAnimal(round) } : player));
-      assert.equal(hunterIndex({ players }), runner, `${one} and ${two}`);
+      const hunter = hunterIndex(round);
+      for (const stepper of [0, 1]) {
+        const players = round.players.map((player, index) => (index === stepper ? { animal: turningAnimal(round) } : player));
+        assert.equal(hunterIndex({ players }), hunter === null ? stepper : 1 - hunter, `${one} and ${two}, player ${stepper + 1} steps`);
+      }
     }
+  }
+});
+
+test('each animal has its own speed as the hunter and as the one who runs, and no change of the evening makes a hunter slower than its prey', () => {
+  for (const id of [null, ...Object.keys(SECOND_VERSIONS)]) {
+    const tuning = tuneRound('plain', id);
+    for (const [hunter, prey] of Object.entries(PREY)) {
+      const round = { players: [{ animal: hunter }, { animal: prey }] };
+      assert.ok(walkSpeed(round, 0, tuning) >= walkSpeed(round, 1, tuning), `${id}: ${hunter} hunts ${prey}`);
+    }
+    for (const index of [0, 1]) assert.equal(walkSpeed({ players: [{ animal: 'cat' }, { animal: 'cat' }] }, index, tuning), tuning.player.speed);
   }
 });
 
@@ -94,11 +108,11 @@ test('while the name shows, the clock and the players stand still and a pounce i
 });
 
 test('the hunter walks a little faster than the one who runs', () => {
-  const round = openRound([{ animal: 'mouse', x: 100, y: 200 }, { animal: 'elephant', x: 100, y: 600 }]);
+  const round = openRound([{ animal: 'mouse', x: 100, y: 200 }, { animal: 'elephant', x: 100, y: 400 }]);
   const { round: after } = run(round, [{ x: 1, y: 0, act: false }, { x: 1, y: 0, act: false }], 1);
   const [hunted, ran] = after.players.map(({ x }) => x - 100);
   assert.ok(hunted > ran, `${hunted} and ${ran}`);
-  assert.ok(Math.abs(hunted - TUNING.player.huntSpeed) < 25);
+  assert.ok(Math.abs(hunted - walkSpeed(round, 0, TUNING)) < 25);
 });
 
 test('a player stays inside the field', () => {

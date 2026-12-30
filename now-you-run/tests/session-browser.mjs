@@ -68,11 +68,11 @@ async function saveSession(page) {
   return { file, session: JSON.parse(readFileSync(file, 'utf8')) };
 }
 
-// session build 的标题画面不显示 tagline，所以 tagline 的每一条规则由一局里的文字说出。
+// tagline 的每一条规则在一局里由文字再说一次。
 // shownLessons 是这一局里显示过的全部教学的文字，goal 是目标的那一行。返回每一部分与说出它的文字
 function readTaughtRules(shownLessons, goal) {
   const { tagline } = resources.en.translation;
-  assert.equal(Object.keys(TAGLINE_RULES).join(' '), tagline, 'the parts in TAGLINE_RULES of tests/game.mjs, one after the other, are the English tagline');
+  assert.equal(Object.keys(TAGLINE_RULES).join('\n'), tagline, 'the parts in TAGLINE_RULES of tests/game.mjs, one after the other, are the English tagline');
   const describeRule = ([part, source]) => {
     if (source === null) return `"${part}" states no rule`;
     if (source === 'goal') return `"${part}" by the goal "${goal}"`;
@@ -80,7 +80,7 @@ function readTaughtRules(shownLessons, goal) {
     assert.ok(lesson !== undefined, `TAGLINE_RULES: "${source}" is a lesson in LESSONS`);
     const words = CHECKED_KEYS.map((keys, index) => lessonWords(lesson, 'en', CHECKED_MODE, index));
     const shown = words.find((text) => shownLessons.has(text));
-    assert.ok(shown !== undefined, `the title of the session build leaves out "${part}", and its lesson "${words[0]}" never shows during a round`);
+    assert.ok(shown !== undefined, `the lesson "${words[0]}", which repeats "${part}" of the title, never shows during a round`);
     return `"${part}" by the lesson "${shown}"`;
   };
   return Object.entries(TAGLINE_RULES).map(describeRule);
@@ -140,14 +140,14 @@ try {
   await publicPage.close();
   passed(`dist/index.html opened from its file:// address plays a round with ${CHECKED_MODE} from start to restart with sound, and the key 0 does nothing`);
 
-  // ---------- session build：标题画面不解释游戏 ----------
+  // ---------- session build：标题画面说出什么是新的 ----------
   for (const lang of LOCALES) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
     await watch(page, `dist-session ${lang}`);
     const { stepUntil } = await openStepped(page, builtFileUrl('dist-session', { lang }));
     const texts = await readTitleTexts(page);
     assert.ok(texts.includes(resources[lang].translation.title), `${lang}: the title shows`);
-    assert.ok(!texts.includes(resources[lang].translation.tagline), `${lang}: the session build shows no tagline`);
+    assert.ok(texts.includes(resources[lang].translation.tagline), `${lang}: the title of the session build names what is new`);
     await assertAccessibleWords(page, lang, `dist-session ${lang}, title screen`);
 
     // 按 L 换成下一种语言，两种语言都在记录里
@@ -159,7 +159,7 @@ try {
     assert.deepEqual(languages.map(({ locale }) => locale), [lang, nextLang], `${lang}: the log holds the language at the start and the one chosen by L`);
     await page.close();
   }
-  passed(`the title screen of the session build shows the title and no tagline in ${LOCALES.join(', ')}, and the log holds the language at the start and after a press of L`);
+  passed(`the title screen of the session build shows the title and what is new in ${LOCALES.join(', ')}, and the log holds the language at the start and after a press of L`);
 
   // ---------- session build：目标写在每一局里与每一个结算画面上 ----------
   const goalOf = (lang, mode) => resources[lang].translation[MODE_GOAL_KEYS[mode]];
@@ -207,7 +207,7 @@ try {
   const acts = await playToEnd(page, stepAndReadGoal);
   assert.ok(FIELD_TEXTURES.every((texture) => seenTextures.has(texture)), `${FIELD_TEXTURES.join(' and ')} were on the field during the round`);
   passed(`the session build shows the goal under every figure at each of ${readingCount} readings during a round with ${CHECKED_MODE}`);
-  passed(`the round of the session build teaches what its title leaves out: ${readTaughtRules(shownLessons, goalOf('en', CHECKED_MODE)).join('; ')}`);
+  passed(`the round of the session build repeats what its title says: ${readTaughtRules(shownLessons, goalOf('en', CHECKED_MODE)).join('; ')}`);
   const { reason } = await readResult(page);
   await waitForLogFrame(page);
   await stepper.step(RESULT_HOLD_STEPS);

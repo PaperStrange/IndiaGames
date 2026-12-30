@@ -1,6 +1,6 @@
 {
   "name": "now-you-run",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -22,6 +22,7 @@
     "check:layout": "npm run build && node tests/layout-browser.mjs",
     "check:look": "npm run build && node tests/look-browser.mjs",
     "balance": "node tests/balance.mjs",
+    "balance:animals": "node tests/animals.mjs",
     "read:session": "node tests/read-session-log.mjs",
     "build:engine": "npm ci --prefix engine && npm run build --prefix engine"
   },

@@ -15,11 +15,14 @@ export class PauseScene extends Phaser.Scene {
   create(data) {
     const { width, height } = TUNING.view;
     addGround(this, 'pause');
-    addText(this, width / 2, height * 0.28, t('whoRuns'), 30).setOrigin(0.5);
+    this.add.image(width / 2, 92, 'circle-row').setScale(0.8);
+    addText(this, width / 2, 188, t('whoRuns'), 30).setOrigin(0.5);
     addText(this, width / 2, height * 0.42, t('paused'), 72, 'title').setOrigin(0.5);
     addText(this, width / 2, height * 0.58, t('resume'), 30).setOrigin(0.5);
     addText(this, width / 2, height * 0.69, t(MODE_LABEL_KEYS[data.mode]), SIZES.smallestText, 'quiet').setOrigin(0.5);
-    addText(this, width / 2, height * 0.8, t('soundKeys'), SIZES.smallestText, 'quiet').setOrigin(0.5);
+    addText(this, width / 2, height * 0.77, t('soundKeys'), SIZES.smallestText, 'quiet').setOrigin(0.5);
+    // 只有 session build 保存记录，见 src/session-log.js
+    if (__SESSION_BUILD__) addText(this, width / 2, height * 0.9, t('saveLog'), SIZES.smallestText).setOrigin(0.5);
 
     // play scene 在 paused 状态下接收不到输入，暂停画面自己提供静音控件、M 键与音量的按键
     this.muteControl = addMuteControl(this);

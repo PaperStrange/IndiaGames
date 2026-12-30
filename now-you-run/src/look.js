@@ -6,8 +6,10 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //   id       URL 开关 ?look=<id> 使用的名称，kebab-case
 //   inks     { 名称: '#rrggbb' }，这个 look 的全部颜色。其他部分只写颜色的名称
 //   roles    { role: ink 的名称 }，ROLES 里的每一项。cheese、pad、控件等图形由 art.js 按 role 上色。
-//            edge 是 cheese、refused 与 burst 四周一圈描边的颜色，让它们在明暗不同的背景上都看得出边缘；
-//            pad 是 pad 的底色，padSign 是 pad 的边与上面的动物，padRing 是能让追赶反过来的那些 pad 外面的圆环
+//            hunt 只用在「追」的意思上：追的玩家身后的星形、能让追赶反过来的 pad 后面的星形、三种动物那一行图里的箭头；
+//            playerOne 与 playerTwo 是两个玩家的颜色，cheese 与比分条用它们说明属于谁，图形的黑边与白边也是它们；
+//            edge 是 refused 与 burst 四周一圈描边的颜色，让它们在明暗不同的背景上都看得出边缘；
+//            pad 是 pad 的底色，padSign 是 pad 的边与上面的动物；cheeseHole 是黑色的 cheese 上的洞
 //   texts    { role: { ink, plate, fontStyle, angle } }，TEXT_ROLES 里的每一项。
 //            plate 是文字底板的 ink，PLATED_TEXT_ROLES 以外的 role 可以省略它；
 //            fontStyle 是 'bold'、'italic' 等，angle 是倾斜的角度，这两项都可以省略
@@ -18,10 +20,11 @@ import { GAME_LOOK_ID, LOOKS } from './looks/index.js';
 //            外形来自 src/animals.js；inks 是上面的 inks
 //   grounds  { title, play, pause, over }，每一项是 (scene, inks) => void，在画面的其他对象之前画出背景；
 //            这里的 inks 是 { 名称: 0xrrggbb }，Phaser 的对象使用这种写法。
+//            over 的第四个参数是赢的玩家编号，平局时是 null。
 //            play 返回一个函数，一局进行的时候每一帧用这一刻的情况调用它：
 //            { players: [{ x, y }], hunter, isDecided, secondsLeft, reducedMotion }，
 //            hunter 是正在追的玩家编号，谁也不追谁的时候是 null；isDecided 表示刚刚有人被抓到，两个玩家还在原地静止
-export const ROLES = ['ground', 'edge', 'cheese', 'cheeseHole', 'pad', 'padSign', 'padRing', 'spark', 'control'];
+export const ROLES = ['ground', 'edge', 'hunt', 'playerOne', 'playerTwo', 'cheeseHole', 'pad', 'padSign', 'spark', 'control'];
 
 // title 大标题；main 正文；quiet 次要的说明；gain 得到的分数、领先的玩家、追的动物上面的字与可以点按的文字；loss 跑的动物上面的字；
 // chosen 与 other 是可以选择的按钮：选中的一个与其余的。音量的那一行，以及谁也不追谁的时候动物上面的字也使用 other。

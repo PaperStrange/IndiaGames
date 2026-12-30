@@ -8,7 +8,7 @@ export const resources = {
   en: {
     translation: {
       title: 'Now YOU Run!',
-      tagline: 'Step on a picture and turn the chase round.',
+      tagline: 'New: the one in the blue star hunts.\nThe mouse runs slower.',
       startSolo: 'Press Space or tap to start',
       startDuo: 'Both players press to start',
       seatPress: 'Press {{key}} or tap here',
@@ -30,7 +30,7 @@ export const resources = {
       whoRuns: 'Elephant runs from mouse, mouse from cat, cat from elephant',
       roundCheeseParty: 'Cheese Party',
       roundCheesePartyLine: 'More cheese, and it comes back sooner',
-      lessonTurn: '{{control}}: step on the ring and hunt',
+      lessonTurn: '{{control}}: step on the blue star',
       lessonCatch: '{{control}}: run into the other one',
       lessonPounce: '{{control}}: pounce',
       keysSteerSolo: 'W A S D or arrows',
@@ -57,12 +57,13 @@ export const resources = {
       huntsNext: '{{name}} hunts first in the next round',
       again: 'Press Space or tap to play again',
       leave: 'Title: T   New guests, count from 0: N',
+      saveLog: 'Save the session log: key 0',
     },
   },
   ja: {
     translation: {
       title: 'こんどはキミが逃げろ！',
-      tagline: '絵を踏んで、追いかけっこをひっくり返そう。',
+      tagline: 'NEW: 青い星の中にいるほうが追いかける。\nネズミは前より遅い。',
       startSolo: 'スペースキーかタップでスタート',
       startDuo: '2人とも押すとスタート',
       seatPress: '{{key}} かここをタップ',
@@ -84,7 +85,7 @@ export const resources = {
       whoRuns: 'ゾウはネズミから、ネズミはネコから、ネコはゾウから逃げる',
       roundCheeseParty: 'チーズパーティー',
       roundCheesePartyLine: 'チーズが増えて、早く出てくる',
-      lessonTurn: '{{control}}: 輪の絵を踏んで追いかける',
+      lessonTurn: '{{control}}: 青い星を踏んで追いかける',
       lessonCatch: '{{control}}: 相手にぶつかる',
       lessonPounce: '{{control}}: とびつく',
       keysSteerSolo: 'W A S D か矢印キー',
@@ -111,12 +112,13 @@ export const resources = {
       huntsNext: '次は {{name}} が先に追いかける',
       again: 'スペースキーかタップでもう一度',
       leave: 'タイトルへ: T   新しい人が来たら 0 から: N',
+      saveLog: 'プレイ記録を保存: 数字の 0 キー',
     },
   },
   'zh-Hans': {
     translation: {
       title: '现在轮到你跑！',
-      tagline: '踩上图案，把追赶反过来。',
+      tagline: '新：在蓝星里的一方追。\n老鼠跑得比以前慢。',
       startSolo: '按空格键或点击屏幕开始',
       startDuo: '两个人都按下就开始',
       seatPress: '{{key}}或点击这里',
@@ -138,7 +140,7 @@ export const resources = {
       whoRuns: '大象怕老鼠，老鼠怕猫，猫怕大象',
       roundCheeseParty: '奶酪派对',
       roundCheesePartyLine: '奶酪更多，回来得更快',
-      lessonTurn: '{{control}}：踩上圆环，反过来追',
+      lessonTurn: '{{control}}：踩上蓝星，反过来追',
       lessonCatch: '{{control}}：撞上对方',
       lessonPounce: '{{control}}：扑过去',
       keysSteerSolo: 'W A S D 或方向键',
@@ -165,6 +167,7 @@ export const resources = {
       huntsNext: '下一局{{name}}先追',
       again: '按空格键或点击屏幕再来一局',
       leave: '回到标题：T   换人后从 0 开始数：N',
+      saveLog: '保存游玩记录：数字键 0',
     },
   },
 };

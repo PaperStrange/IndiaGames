@@ -4,6 +4,7 @@ import { createViewer, PLANS, REACTION_SECONDS } from '../src/bots.js';
 import { createRoundState } from '../src/rules.js';
 import { STEPS_PER_SECOND } from '../src/steps.js';
 import { TUNING } from '../src/tuning.js';
+import { countChases } from './animals.mjs';
 import { playDuel } from './duel.mjs';
 
 const ROUNDS_A_CELL = 40;
@@ -38,6 +39,12 @@ test('a bot sees the other player as they were REACTION_SECONDS ago, and itself 
   const seen = viewer.see(at(delaySteps + 5), 0);
   assert.equal(seen.players[0].x, delaySteps + 5);
   assert.equal(seen.players[1].x, 5);
+});
+
+// 一只动物被追多少秒之后被抓到一次。老鼠、猫与大象之间最多相差 1.5 倍，所以没有哪一只快得抓不到
+test('the three animals are equally hard to catch', () => {
+  const seconds = Object.values(countChases(TUNING, ROUNDS_A_CELL)).map((counts) => counts.seconds / counts.caught);
+  assert.ok(Math.max(...seconds) / Math.min(...seconds) < 1.5, seconds.map((value) => value.toFixed(1)).join(', '));
 });
 
 test('the three plans of round 1 make a circle, and one key alone loses to each of them', () => {

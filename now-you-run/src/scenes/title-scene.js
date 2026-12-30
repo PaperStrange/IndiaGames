@@ -11,6 +11,7 @@ import { TUNING } from '../tuning.js';
 import { addTally, listenForLeave } from './tally-line.js';
 
 const SEAT_MARK_GAP = 36;
+const CIRCLE_ROW_SCALE = 0.6;
 // 按钮按 OFFERED_MODES 的顺序排列，第 n 个按钮也可以用数字键 n 选择
 const CHOICE_KEYS = ['ONE', 'TWO'];
 const MODE_BUTTON_SPACING = 340;
@@ -31,17 +32,18 @@ export class TitleScene extends Phaser.Scene {
     this.seats = data.seats ?? emptySeats(this.mode);
 
     addGround(this, 'title');
-    addGameName(this, width / 2, height * 0.17, 116, 'title');
-    // 解释游戏或者说出主题的文字都写在这个条件里：session build 的玩家自己说出他们看到了什么。
+    addGameName(this, width / 2, 65, 64, 'title');
+    // 谁抓谁的一行图，与说出这个版本里什么是新的 tagline。两种 build 都显示它们：没有人在旁边向玩家解释。
     // 怎样才算赢写在一局进行的时候与结算画面上（modes.js 的 MODE_GOAL_KEYS）。
-    // tagline 说出的每一条规则由一项教学再说一次，tests/game.mjs 的 TAGLINE_RULES 写出是哪一项
-    if (!__SESSION_BUILD__) addText(this, width / 2, height * 0.33, t('tagline'), 30).setOrigin(0.5);
+    // tagline 说出的规则由一项教学再说一次，tests/game.mjs 的 TAGLINE_RULES 写出是哪一项
+    this.add.image(width / 2, 160, 'circle-row').setScale(CIRCLE_ROW_SCALE);
+    addText(this, width / 2, 246, t('tagline'), SIZES.smallestText).setOrigin(0.5).setAlign('center');
     this.addSmallText(width - 24, height - 24, `v${__GAME_VERSION__}`).setOrigin(1, 1);
 
     this.modeButtons = {};
     OFFERED_MODES.forEach((mode, position) => {
       const x = width / 2 + (position - (OFFERED_MODES.length - 1) / 2) * MODE_BUTTON_SPACING;
-      const button = addButton(this, x, height * 0.45, t(MODE_LABEL_KEYS[mode]), 30).setOrigin(0.5);
+      const button = addButton(this, x, height * 0.468, t(MODE_LABEL_KEYS[mode]), 30).setOrigin(0.5);
       makeTouchTarget(button).on('pointerup', () => this.chooseMode(mode));
       this.modeButtons[mode] = button;
       onKeyPress(this, CHOICE_KEYS[position], () => this.chooseMode(mode));
@@ -83,7 +85,7 @@ export class TitleScene extends Phaser.Scene {
   // 每个玩家的标记、pounce 键与操作说明在自己那一侧
   createDuoSeats() {
     const { width, height } = TUNING.view;
-    const parts = [addText(this, width / 2, height * 0.56, t('startDuo'), 30).setOrigin(0.5)];
+    const parts = [addText(this, width / 2, height * 0.571, t('startDuo'), 30).setOrigin(0.5)];
     const buttons = MODE_CONTROLS_KEYS.duo.map((controlsKey, index) => {
       const x = width * (0.25 + index * 0.5);
       const button = addButton(this, x, height * 0.67, t('seatPress', { key: t(KEY_LABEL_KEYS.duo[index].dash) }), 34).setOrigin(0.5);

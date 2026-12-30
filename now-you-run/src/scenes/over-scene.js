@@ -28,7 +28,7 @@ export class OverScene extends Phaser.Scene {
     this.tally = recordRound(readTally(this.registry, mode), leader);
     writeTally(this.registry, mode, this.tally);
 
-    addGround(this, 'over');
+    addGround(this, 'over', leader);
     const addLine = (heightFraction, content, size, role) =>
       addText(this, width / 2, height * heightFraction, content, size, role).setOrigin(0.5);
     addGameName(this, width / 2, height * 0.06, 40);
@@ -47,7 +47,9 @@ export class OverScene extends Phaser.Scene {
     const { firstHunter } = nextRoundOf(this.tally);
     if (firstHunter !== null) addLine(0.765, t('huntsNext', { name: fullNameOf(t, mode, firstHunter) }), SIZES.smallestText);
     this.againText = addLine(0.85, t('again'), 32).setVisible(false);
-    this.leaveText = addLine(0.94, t('leave'), SIZES.smallestText, 'quiet').setVisible(false);
+    // 只有 session build 保存记录，见 src/session-log.js
+    const leaveWords = __SESSION_BUILD__ ? `${t('leave')}   ${t('saveLog')}` : t('leave');
+    this.leaveText = addLine(0.94, leaveWords, SIZES.smallestText, 'quiet').setVisible(false);
     this.waitDots = Array.from({ length: WAIT_DOT_COUNT }, (unused, index) =>
       this.add.image(width / 2 + (index - (WAIT_DOT_COUNT - 1) / 2) * WAIT_DOT_SPACING, this.againText.y, 'wait-dot'),
     );

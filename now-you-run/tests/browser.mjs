@@ -1,5 +1,5 @@
 // 用真实的键盘、鼠标与触摸事件玩 build 出来的游戏（先运行 npm run build）。
-// 通过说明：两个玩家各用自己的键同时操作，动物上面的字与圆环始终符合规则，开始、暂停、继续、重新开始可以用键盘也可以用手指，
+// 通过说明：两个玩家各用自己的键同时操作，动物上面的字、星形与 cheese 的颜色始终符合规则，开始、暂停、继续、重新开始可以用键盘也可以用手指，
 // 减少动态效果时画面静止，同样的操作在浏览器里与在 Node 里得到同样的一局。它证明不了游戏好玩。
 // 时间几乎都由检查一步一步推进（page.mjs 的 takeOverTime），所以慢的机器得到同样的结果。最后两部分使用实际时间。
 // 计数、第三局、T 键与 N 键、单人的一局由 sitting-browser.mjs 检查，文字之间的距离由 layout-browser.mjs 检查。
@@ -120,7 +120,7 @@ const signWords = (round, index, lang = 'en') => {
   return keys.map((key) => resources[lang].translation[key]);
 };
 
-// 动物上面的字、圆环与动物的 texture 都符合规则。round 的形状见 describeRound
+// 动物上面的字、动物的 texture 与谁追谁的全部标记都符合规则。round 的形状见 describeRound
 function assertShownByRules(round, label) {
   round.players.forEach((player, index) => {
     const expectedWords = signWords(round, index);
@@ -128,9 +128,30 @@ function assertShownByRules(round, label) {
     const looks = Object.values(PLAYER_TEXTURES[index][player.animal]);
     assert.ok(looks.includes(player.texture), `${label}: player ${index + 1} is a ${player.animal} and looks like ${player.texture}`);
   });
-  const turning = turningAnimal(round);
-  const expected = TUNING.pads.filter(({ animal }) => animal === turning).map(({ animal }) => animal);
-  assert.deepEqual(round.ringed, expected, `${label}: the ring stands on every picture that turns the chase round and on no other`);
+  assertHuntShown(round, label);
+}
+
+// 星形在追的玩家身后，汗珠在被追的玩家身上，两者都朝着从追的玩家到被追的玩家的方向；
+// 能让追赶反过来的 pad 后面有星形，上面是被追的玩家踩上去之后的样子；cheese 是能吃它的玩家的颜色
+function assertHuntShown({ hunt, players, ...round }, label) {
+  const hunter = hunterIndex({ players });
+  const turning = turningAnimal({ ...round, players });
+  const animals = TUNING.pads.map(({ animal }) => animal);
+  assert.deepEqual(hunt.plain, animals.filter((animal) => animal !== turning), `${label}: every other picture is plain`);
+  const litTexture = hunter === null ? `pad-${turning}` : PLAYER_TEXTURES[1 - hunter][turning].usual;
+  const lit = animals.filter((animal) => animal === turning).map((animal) => ({ animal, texture: litTexture }));
+  assert.deepEqual(hunt.lit, lit, `${label}: the star lies under every picture that turns the chase round, with the runner as that animal on it`);
+  for (const texture of hunt.cheese) assert.equal(texture, hunter === null ? 'cheese-both' : ['cheese-two', 'cheese-one'][hunter], `${label}: the cheese has the colour of who may eat it`);
+  if (hunter === null) {
+    assert.deepEqual([hunt.star, hunt.drops], [null, null], `${label}: nobody hunts, and no animal wears a star or drops`);
+    return;
+  }
+  const [from, to] = [players[hunter], players[1 - hunter]];
+  for (const [name, place, owner] of [['star', hunt.star, from], ['drops', hunt.drops, to]]) {
+    assert.deepEqual([place.x, place.y], [owner.x, owner.y], `${label}: the ${name} stand on the right animal`);
+    const turnedBy = Math.abs(place.rotation - Math.atan2(to.y - from.y, to.x - from.x)) % (2 * Math.PI);
+    assert.ok(Math.min(turnedBy, 2 * Math.PI - turnedBy) < 1e-6, `${label}: the ${name} point from the hunter to the runner`);
+  }
 }
 
 // 从现在起在每一步之后记录正在进行的一局：describeRound 的内容，再加上这一步的效果
@@ -149,7 +170,7 @@ const startRecording = (page) =>
         particleCount,
         tweenCount: play.tweens.getTweens().length,
         isShaking: play.cameras.main.shakeEffect.isRunning,
-        ringScales: play.pads.map(({ ring }) => ring.scaleX),
+        starScales: [play.hunterStar, ...play.pads.map(({ star }) => star)].map(({ scaleX }) => scaleX),
         effects: effects.map(({ object, kind }) => {
           if (!effectIds.has(object)) effectIds.set(object, effectIds.size);
           const { left, right, top, bottom } = object.getBounds();
@@ -162,12 +183,12 @@ const startRecording = (page) =>
 
 const readFrames = (page) => page.evaluate(() => window.roundFrames);
 
-// 一局的每一步：字、圆环与 texture 符合规则，教学只跟随这个玩家自己做到的事，并且留在他那一侧
+// 一局的每一步：字、标记与 texture 符合规则，教学只跟随这个玩家自己做到的事，并且留在他那一侧
 function assertRecordedRound(frames, mode, label) {
   const personCount = MODE_PLAYER_COUNTS[mode];
   const didTurn = frames[0].players.map(() => false);
   const seenSigns = new Set();
-  const seenRings = new Set();
+  const seenLit = new Set();
   frames.forEach((frame, position) => {
     const at = `${label}, ${frame.elapsedSeconds.toFixed(2)} s`;
     assertShownByRules(frame, at);
@@ -188,12 +209,12 @@ function assertRecordedRound(frames, mode, label) {
       const sideWidth = WORLD.width / personCount;
       assert.ok(player.lesson.left >= index * sideWidth && player.lesson.right <= (index + 1) * sideWidth, `${at}: the lesson stays on the side of player ${index + 1}`);
     });
-    for (const animal of frame.ringed) seenRings.add(animal);
+    for (const { animal } of frame.hunt.lit) seenLit.add(animal);
     for (const { words, isInside } of frame.effects) assert.ok(words === null || isInside, `${at}: "${words}" stays inside the screen`);
   });
   const everySign = ['nowYouRun', 'signCalm', 'signHunts', 'signRuns'].map((key) => english[key]);
   assert.deepEqual([...seenSigns].sort(), everySign.sort(), `${label}: the round shows ${[...seenSigns].join(', ')}`);
-  assert.equal(seenRings.size, Object.keys(PREY).length, `${label}: the ring stands on each kind of picture (${[...seenRings].join(', ')})`);
+  assert.equal(seenLit.size, Object.keys(PREY).length, `${label}: the star lies under each kind of picture (${[...seenLit].join(', ')})`);
 }
 
 // ---------- 用真实的按键走到一个位置 ----------
@@ -253,7 +274,7 @@ async function openDuel(browser, label, { seed = 3, change = null } = {}) {
     return round;
   };
 
-  // 玩家 index 踩上有圆环的 pad，成为追的一方
+  // 玩家 index 踩上有星形的 pad，成为追的一方
   const becomeHunter = async (index) => {
     const before = await read();
     if (hunterIndex(before) === index) return;
@@ -261,7 +282,7 @@ async function openDuel(browser, label, { seed = 3, change = null } = {}) {
     const { x } = before.players[index];
     const [pad] = tuning.pads.filter((candidate) => candidate.animal === animal).sort((one, two) => Math.abs(one.x - x) - Math.abs(two.x - x));
     const after = await walkTo(index, pad);
-    assert.equal(hunterIndex(after), index, `${label}: player ${index + 1} steps on the ${animal} with the ring and hunts`);
+    assert.equal(hunterIndex(after), index, `${label}: player ${index + 1} steps on the ${animal} with the star and hunts`);
   };
 
   // 玩家 index 追到站着不动的对手，返回抓到之前与抓到那一步的 round
@@ -320,7 +341,8 @@ async function checkTitle(browser) {
   // 名字的时间：时钟静止，按键没有作用，拒绝的标记显示出来
   await step();
   const opening = await readTexts(page, 'play');
-  assert.ok([english.roundPlain, english.whoRuns].every((words) => opening.includes(words)), 'the round opens with its name and its line');
+  const showsCircle = () => page.evaluate(() => window.game.scene.getScene('play').children.list.some(({ texture, visible }) => visible && texture?.key === 'circle-row'));
+  assert.ok(opening.includes(english.roundPlain) && (await showsCircle()), 'the round opens with its name and the row of the three animals');
   await page.keyboard.down(DUO_KEYS[0].right);
   for (const { act } of DUO_KEYS) await page.keyboard.press(act);
   await step(2);
@@ -335,7 +357,7 @@ async function checkTitle(browser) {
   const opened = await readRound(page);
   assert.equal(opened.players[1 - hunterIndex(opened)].sign, english.nowYouRun, 'the start of the clock says who runs');
   await step();
-  assert.ok(!(await readTexts(page, 'play')).includes(english.whoRuns), 'the name is gone once the clock runs');
+  assert.ok(!(await readTexts(page, 'play')).includes(english.roundPlain) && !(await showsCircle()), 'the name and the row are gone once the clock runs');
   passed(`a round opens with ${OPENING_SECONDS} seconds of its name, in which a press shows the mark of a refusal and nobody moves`);
   await page.close();
 }
@@ -418,7 +440,7 @@ async function checkPictures(browser) {
     if (player.animal !== animal) changes.push(`${animal} against ${rival.animal}: ${after.players.map(({ sign }) => sign).join(' and ')}`);
   }
   assert.ok(changes.length >= 3, `three kinds of picture change the animal (${changes.join('; ')})`);
-  passed(`a step on each kind of picture changes the animal, the two words and the ring (${changes.join('; ')})`);
+  passed(`a step on each kind of picture changes the animal, the two words, the star and the cheese (${changes.join('; ')})`);
   await page.close();
 }
 
@@ -482,7 +504,7 @@ async function checkLessons(browser) {
   const [turn, catchOther, pounce] = LESSONS;
   const readLessons = async () => (await read()).players.map(({ lesson }) => lesson.text);
   const words = (lesson, index) => lessonWords(lesson, 'en', 'duo', index);
-  // 现在没有在追的玩家踩上有圆环的 pad
+  // 现在没有在追的玩家踩上有星形的 pad
   const learner = 1 - hunterIndex(await read());
   const other = 1 - learner;
   const expect = (ofLearner, ofOther) => PLAYER_INDEXES.map((index) => (index === learner ? ofLearner : ofOther));
@@ -620,12 +642,12 @@ async function checkSameRoundInNode(browser) {
   const frames = await readFrames(page);
   assertRecordedRound(frames, 'duo', 'duo, seed 1');
   passed(`seed 1 with two bots on real keys is the same round in Node at ${momentCount} moments, scores ${players.map(({ score }) => score).join(' and ')}`);
-  passed(`duo: at each of ${frames.length} steps the words, the ring and the lessons agree with the rules`);
+  passed(`duo: at each of ${frames.length} steps the words, the star, the drops, the pictures, the cheese and the lessons agree with the rules`);
 
   // 平时的画面有动态效果，checkReducedMotion 检查没有它们的画面
   assert.ok(frames.some(({ particleCount }) => particleCount > 0), 'by default the events send out particles');
   assert.ok(frames.some(({ isShaking }) => isShaking), 'by default a catch shakes the screen');
-  assert.ok(frames.every(({ tweenCount }) => tweenCount > 0), 'by default the ring pulses');
+  assert.ok(frames.every(({ tweenCount }) => tweenCount > 0), 'by default the star under a picture pulses');
 
   // 结算画面：每个玩家的成绩、赢的玩家、怎样才算赢
   const shown = await readTexts(page, 'over');
@@ -731,7 +753,7 @@ async function checkReducedMotion(browser, mode) {
   for (const frame of frames) {
     const at = `reduced motion, ${mode}, ${frame.elapsedSeconds.toFixed(2)} s`;
     assert.deepEqual({ particles: frame.particleCount, tweens: frame.tweenCount, isShaking: frame.isShaking }, { particles: 0, tweens: 0, isShaking: false }, at);
-    assert.ok([...frame.ringScales, ...frame.players.flatMap(({ scale, refusal }) => [scale, refusal.scale])].every((scale) => scale === 1), `${at}: every figure keeps its size`);
+    assert.ok([...frame.starScales,...frame.players.flatMap(({ scale, refusal }) => [scale, refusal.scale])].every((scale) => scale === 1), `${at}: every figure keeps its size`);
     for (const effect of frame.effects) {
       if (!firstSeen.has(effect.id)) firstSeen.set(effect.id, effect);
       assert.deepEqual(effect, firstSeen.get(effect.id), `${at}: a ${effect.kind} stays as it appeared`);
@@ -742,7 +764,7 @@ async function checkReducedMotion(browser, mode) {
   assert.ok(frames.some(({ players }) => players[0].refusal.shows), 'a refused press shows its mark');
   const actingTextures = PLAYER_TEXTURES.flatMap((looks) => Object.values(looks).map(({ acting }) => acting));
   assert.ok(frames.some(({ players }) => players.some(({ texture }) => actingTextures.includes(texture))), 'a pounce has its own still figure');
-  passed(`reduced motion, ${mode}: ${firstSeen.size} effects over ${frames.length} steps stand still, and the words, the ring and the lessons agree with the rules`);
+  passed(`reduced motion, ${mode}: ${firstSeen.size} effects over ${frames.length} steps stand still, and the words, the star, the drops, the pictures, the cheese and the lessons agree with the rules`);
   await page.close();
 }
 
