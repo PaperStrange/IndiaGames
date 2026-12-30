@@ -35,6 +35,7 @@ async function checkLevels(page) {
 
   const names = await page.evaluate(async () => (await import('/tests/sound-render.js')).soundNames);
   const music = await measureSounds(page, [], { withMusic: true, renderedSeconds: 5 });
+  assert.ok(Number.isFinite(music.loudness), `the measured music makes no sound: ${music.loudness} LKFS`);
   const measured = new Map();
   for (const name of names) {
     const players = [];
