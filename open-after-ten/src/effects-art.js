@@ -8,6 +8,8 @@ const BLOCK = 8;
 
 export const raysTexture = (way, stage) => `rays-${way}-${stage}`;
 export const shardTexture = (way) => `shard-${way}`;
+export const mothTexture = (wings) => `moth-${wings}`;
+const MOTH_SIZE = 8;
 
 // 一刀的光芒：RAY_COUNT 条从切口向外变宽的光，在一个 width × height 的椭圆里。
 // 每个 stage 写出光从哪里开始，到哪里结束，椭圆的边缘是 1：open 是刚刚打开，full 是最大，end 是离开的时候
@@ -71,6 +73,14 @@ export function drawEffectTextures(graphics, palette) {
     graphics.generateTexture(key, width, height);
     graphics.clear();
   };
+
+  // 飞蛾的两种翅膀：张开与合起
+  graphics.fillStyle(palette.spark).fillRect(0, 0, 2, 8).fillRect(6, 0, 2, 8).fillRect(2, 2, 4, 4);
+  keep(mothTexture(0), MOTH_SIZE, MOTH_SIZE);
+  graphics.fillStyle(palette.spark).fillRect(2, 0, 4, 8);
+  keep(mothTexture(1), MOTH_SIZE, MOTH_SIZE);
+  graphics.fillStyle(palette.edge).fillRect(2, 0, 8, 8).fillRect(0, 8, 12, 8);
+  keep('head-at-home', 12, 16);
 
   for (const way of WAYS) {
     for (const [stage, reach] of Object.entries(RAY_STAGES)) {

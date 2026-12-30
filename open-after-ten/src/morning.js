@@ -2,6 +2,7 @@ import { addPlate, addText, fitWidth, followLook, PALETTE, SIZES, toolTexture, w
 import { makeTouchTarget } from './controls.js';
 import { happen } from './feel.js';
 import { t } from './i18n.js';
+import { isSecondHalf, prefersReducedMotion } from './motion.js';
 import { WAYS } from './neighbours.js';
 import { nightById } from './nights.js';
 import { TUNING } from './tuning.js';
@@ -18,6 +19,7 @@ const SIGN_LABEL_Y = 342;
 // 消息与招牌的说明靠得近，每一行上下只留这么多空处
 const LINE_PADDING_Y = 2;
 const SIGN_Y = 418;
+const SIGN_RISE = { height: 4, seconds: 1 };
 const TOOL_Y = 520;
 const TOOL_SPACING = 150;
 const PRICE_OFFSET_X = 74;
@@ -126,8 +128,14 @@ export function openMorning(scene, week, labels, onOpen) {
     open: () => open(toolChoices[state.toolIndex]),
     advance(seconds) {
       state.secondsLeft = Math.max(0, state.secondsLeft - seconds);
-      if (state.secondsLeft === 0) open(null);
-      else refresh();
+      if (state.secondsLeft === 0) {
+        open(null);
+        return;
+      }
+      refresh();
+      // 选中的招牌升起再沉下；玩家要求减少动态效果时，它停着
+      if (prefersReducedMotion()) return;
+      for (const way of WAYS) signs[way].setY(way === state.sign && isSecondHalf(scene.clock.seconds, SIGN_RISE.seconds) ? SIGN_Y - SIGN_RISE.height : SIGN_Y);
     },
   };
 }

@@ -8,6 +8,7 @@ import { footlightPhaseAt, titleWindows, WALK_STEP_MILLISECONDS } from '../looks
 import { OFFERED_MODES } from '../modes.js';
 import { breathGrowth, breathSeconds, createClock, prefersReducedMotion, PULSE } from '../motion.js';
 import { startAudio } from '../sounds.js';
+import { addMoths, partCentre } from '../street-life.js';
 import { TUNING } from '../tuning.js';
 import { createLedger } from '../week.js';
 
@@ -17,6 +18,7 @@ const NEIGHBOURS = {
   calm: { x: 190, person: 'baker', part: 'hand', way: 'sealed', litCount: TUNING.light.blocks },
   worried: { x: 1080, person: 'reader', part: 'ear', way: 'wild', litCount: 2 },
 };
+const MOTH_COUNT = 4;
 const BLINK_MILLISECONDS = 250;
 // 名称在窗户与说明之间，说明在墙的上边缘的上面
 const NAME_Y = 168;
@@ -35,6 +37,7 @@ export class TitleScene extends Phaser.Scene {
 
     this.reducedMotion = prefersReducedMotion();
     this.showGround = addGround(this, 'title');
+    this.showMoths = addMoths(this, MOTH_COUNT);
     this.refreshGround();
     this.addNeighbours();
     addGameName(this, width / 2, NAME_Y, 104, 'title');
@@ -73,6 +76,14 @@ export class TitleScene extends Phaser.Scene {
   update(time, delta) {
     this.clock.advance(delta);
     this.refreshGround();
+    this.refreshPeople();
+  }
+
+  // 飞蛾都绕着光满的那个人的机器部分
+  refreshPeople() {
+    for (const { figure, gaze } of this.people) figure.setRest({ seconds: this.clock.seconds, gaze, isStill: this.reducedMotion });
+    const [{ figure }] = this.people;
+    this.showMoths(this.reducedMotion ? 0 : this.clock.seconds, Array.from({ length: MOTH_COUNT }, () => partCentre(figure)));
   }
 
   // 街道的窗户与前沿的灯一格一格地走，两个人的光在呼吸；玩家要求减少动态效果时，它们停着
@@ -92,8 +103,14 @@ export class TitleScene extends Phaser.Scene {
   // 快要熄灭的光与一夜里的一样闪烁；玩家要求减少动态效果时，亮边一直显示
   addNeighbours() {
     const { y, calm, worried } = NEIGHBOURS;
-    addNeighbourFigure(this, calm.x, y, calm).setLight({ ...calm, mood: 'waiting' });
+    const calmFigure = addNeighbourFigure(this, calm.x, y, calm).setLight({ ...calm, mood: 'waiting' });
     const figure = addNeighbourFigure(this, worried.x, y, worried);
+    // 两个人都看着中间的开始提示
+    this.people = [
+      { figure: calmFigure, gaze: 'right' },
+      { figure, gaze: 'left' },
+    ];
+    this.refreshPeople();
     let isBlinking = false;
     const show = () => figure.setLight({ ...worried, mood: 'worried', isBlinking });
     show();
