@@ -59,7 +59,7 @@ After the wave, in this order. The times are the latest ones that keep 22:15. Ea
 
 When the week reads 88% before step D, the lead packs the last commit that passed `npm run check`. When none has passed it yet, the lead packs the last commit that passed `npm run check:quick` and writes this into `CHECKPOINT.md`.
 
-Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): `npm run check` passed twice in a row on `a8c746c1`, 4 minutes 52 seconds each, with no agent running. From 18:00 to 18:45 the 5-hour figure went from 16% to 22% and the week from 82% to 84%, for the two briefs of the wave, the cold play, the second check of the `game-master` and the work of the lead. Minutes lost to usage, push and owner: none. Steps A to E are done: the file was pushed at 18:56.
+Result (the lead's `npm run check` after the last report, the commit, the readings before and after, percentage points per brief, minutes lost by cause: usage, check, push, owner): `npm run check` passed twice in a row on `a8c746c1`, 4 minutes 52 seconds each, with no agent running. From 18:00 to 18:45 the 5-hour figure went from 16% to 22% and the week from 82% to 84%, for the two briefs of the wave, the cold play, the second check of the `game-master` and the work of the lead. Minutes lost to usage, push and owner: none. Steps A to E are done: the file was pushed at 18:55.
 
 ## Night list
 
