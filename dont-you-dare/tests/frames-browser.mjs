@@ -13,10 +13,10 @@ assertBuildIsCurrent('dist');
 const startedAt = performance.now();
 // 第一个是比较的标准
 const SCREENS = [60, 15, 30, 75, 120];
-// bot 每 4 步决定一次操作：在每一块屏幕上，4 步的时间都是整数的帧
-const STEPS_PER_DECISION = 4;
+// bot 每 8 步决定一次操作：在每一块屏幕上，8 步的时间都是整数的帧
+const STEPS_PER_DECISION = 8;
 
-// 返回这一局的每一刻与它的结果，每一项是 { elapsedSeconds, ... }，形状见 game.mjs 的 describeRound
+// 返回这一局的每一刻与它的结果，每一刻的形状见 game.mjs 的 describeRound
 async function playOnScreen(browser, framesPerSecond) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await watch(page, `${framesPerSecond} frames a second`);
@@ -48,9 +48,10 @@ try {
     assert.equal(differsAt, -1, `at ${framesPerSecond} frames a second the round is another one than at ${SCREENS[0]}, ${secondsAt.toFixed(2)} seconds after its start`);
     assert.deepEqual(result, standard.result, `at ${framesPerSecond} frames a second the round ends as at ${SCREENS[0]}`);
   }
-  const scores = standard.result.players.map(({ score }) => score).join(' and ');
+  const { broken, saved, reason } = standard.result;
+  assert.ok(broken > 0 && saved > 0, `the compared round has china that breaks and china that is saved (${broken} and ${saved})`);
   console.log(
-    `ok   seed 1 with ${CHECKED_MODE} is the same round at ${SCREENS.toSorted((first, second) => first - second).join(', ')} frames a second: ${standard.moments.length} moments compared, scores ${scores} (${standard.result.reason})`,
+    `ok   seed 1 with ${CHECKED_MODE} is the same round at ${SCREENS.toSorted((first, second) => first - second).join(', ')} frames a second: ${standard.moments.length} moments compared, ${broken} broken and ${saved} saved (${reason})`,
   );
   console.log(`\nframe checks passed in ${((performance.now() - startedAt) / 1000).toFixed(1)} seconds`);
 } finally {

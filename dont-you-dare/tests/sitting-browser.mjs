@@ -1,16 +1,32 @@
-// 一次有很多局的游玩（先运行 npm run build）：计数、第三局、输的玩家先追、结算画面的停留时间、T 键与 N 键，以及一个人对电脑的一局。
-// 时间由检查一步一步推进。用法：node tests/sitting-browser.mjs
+// 一次有很多局的游玩（先运行 npm run build）：每一局之后交换角色、计数、第三局的垫子、输的玩家的跳跃、结算画面的停留时间、T 键与 N 键，
+// 以及一个人用两个角色对电脑的两局。时间由检查一步一步推进。用法：node tests/sitting-browser.mjs
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { resources } from '../src/locales.js';
-import { hunterIndex } from '../src/rules.js';
-import { TUNING } from '../src/tuning.js';
-import { readResult, readRound } from './game.mjs';
+import { MODE_PLAYER_COUNTS, ROLE_GOAL_KEYS } from '../src/modes.js';
+import { slotX } from '../src/rules.js';
+import { ROUNDS, tuneRound, TUNING } from '../src/tuning.js';
+import { PLAYER_KEYS, readResult, readRound } from './game.mjs';
 import { openStepped, watch } from './page.mjs';
-import { assertBuildIsCurrent, builtFileUrl, chooseMode, fillText, isSceneActive, playToEnd, startNextRound, startRound, stepToResult } from './play.mjs';
+import {
+  assertBuildIsCurrent,
+  builtFileUrl,
+  chooseMode,
+  fillText,
+  isSceneActive,
+  playToEnd,
+  startNextRound,
+  startRound,
+  stepToResult,
+  stepUntilAllCanAct,
+  stepUntilPrompt,
+} from './play.mjs';
 
-assertBuildIsCurrent('dist', 'npm run build');
+assertBuildIsCurrent('dist');
+const startedAt = performance.now();
+const DESKTOP = { width: 1280, height: 720 };
 const HOLD_STEPS = Math.ceil((TUNING.input.resultHoldSeconds + 0.1) * 60);
+const REST_STEPS = Math.ceil(TUNING.input.pressRestSeconds * 60);
 const texts = resources.en.translation;
 
 const shownTexts = (page, sceneKey) =>
@@ -18,98 +34,193 @@ const shownTexts = (page, sceneKey) =>
     (key) => window.game.scene.getScene(key).children.list.filter(({ type, visible }) => type === 'Text' && visible).map(({ text }) => text),
     sceneKey,
   );
-const tallyWords = (mode, [oneWins, twoWins], draws) =>
-  fillText(texts.tally, { one: 'P1', two: mode === 'solo' ? texts.computerShort : 'P2', oneWins, twoWins, draws });
+const isPerson = (mode, index) => index < MODE_PLAYER_COUNTS[mode];
+const shortName = (mode, index) => (isPerson(mode, index) ? fillText(texts.playerShort, { number: index + 1 }) : texts.computerShort);
+const fullName = (mode, index) => (isPerson(mode, index) ? fillText(texts.playerName, { number: index + 1 }) : texts.computerName);
+const goalWords = (role, count) => fillText(texts[ROLE_GOAL_KEYS[role]], { count });
+const tallyWords = (mode, [oneWins, twoWins]) => fillText(texts.tally, { one: shortName(mode, 0), two: shortName(mode, 1), oneWins, twoWins });
 
-// 正在进行的一局带着这两个得分走到结算画面
-async function endWith(page, stepper, scores) {
-  await page.evaluate((wanted) => {
-    window.endRound('timeUp');
-    const play = window.game.scene.getScene('play');
-    play.state = { ...play.state, players: play.state.players.map((player, index) => ({ ...player, score: wanted[index] })) };
-  }, scores);
-  await stepToResult(stepper);
+function assertShows(shown, words, label) {
+  assert.ok(shown.includes(words), `${label}: "${words}" shows (${shown.join(' | ')})`);
 }
 
-// tween 跟着真实的时钟走，这里的时间由检查推进，所以使用减少动态效果时的样子：跳起的动物直接换到高处
+// tween 跟着真实的时钟走，这里的时间由检查推进，所以使用减少动态效果时的样子：跳起的图形直接换到高处
 async function checkSitting(browser) {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' });
+  const page = await browser.newPage({ viewport: DESKTOP, reducedMotion: 'reduce' });
   await watch(page, 'the sitting');
-  const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed: 4 }));
-  const { step, waitForScene } = stepper;
-  const markY = (index) => page.evaluate((mark) => window.game.scene.getScene('over').marks[mark].y, index);
+  const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed: 4 }), Infinity);
+  const { step, stepUntil, waitForScene } = stepper;
+  const portraitY = (index) => page.evaluate((player) => window.game.scene.getScene('over').portraits[player].y, index);
+  const readField = () =>
+    page.evaluate(() => {
+      const { marks, cushions } = window.game.scene.getScene('play');
+      return { markCount: marks.length, cushionX: cushions.map(({ x }) => x) };
+    });
 
-  // 每一局：得分、这一局的名称、之后的计数。四局里两个人各赢一局、平局一局，再由玩家 2 赢一局
+  // 每一局：它的名称、每个玩家的角色、怎样结束、赢的玩家，以及之后的计数
   const rounds = [
-    { scores: [5, 2], nameKey: 'roundPlain', wins: [1, 0], draws: 0 },
-    { scores: [1, 4], nameKey: 'roundPlain', wins: [1, 1], draws: 0, hunter: 1 },
-    { scores: [3, 3], nameKey: 'roundCheeseParty', wins: [1, 1], draws: 1, hunter: 0 },
-    { scores: [0, 9], nameKey: 'roundPlain', wins: [1, 2], draws: 1 },
+    { name: 'plain', roles: ['cat', 'butler'], reason: 'allBroken', leader: 0, wins: [1, 0] },
+    { name: 'plain', roles: ['butler', 'cat'], reason: 'timeUp', leader: 0, wins: [2, 0] },
+    { name: 'cushions', roles: ['cat', 'butler'], reason: 'timeUp', leader: 1, wins: [2, 1] },
+    { name: 'plain', roles: ['butler', 'cat'], reason: 'allBroken', leader: 1, wins: [2, 2] },
   ];
-  for (const [position, { scores, nameKey, wins, draws, hunter }] of rounds.entries()) {
+  // 第五局只读出它的目标
+  const goalAfter = (position) => tuneRound(rounds[position + 1]?.name ?? 'plain').goalBroken;
+  for (const [position, { name, roles, reason, leader, wins }] of rounds.entries()) {
     const label = `round ${position + 1}`;
     if (position === 0) await startRound(page, stepper, 'duo');
     else await startNextRound(page, stepper, 'duo');
     await step();
-    assert.ok((await shownTexts(page, 'play')).includes(texts[nameKey]), `${label} opens with its name`);
-    if (hunter !== undefined) assert.equal(hunterIndex(await readRound(page)), hunter, `${label}: the loser of the round before hunts first`);
-    await endWith(page, stepper, scores);
-    const shown = await shownTexts(page, 'over');
-    assert.ok(shown.includes(tallyWords('duo', wins, draws)), `${label}: the count reads ${wins.join(' : ')} (${shown.join(' | ')})`);
+    const tuning = tuneRound(name);
+    const { nameKey, lineKey } = ROUNDS[name];
+    const opening = await shownTexts(page, 'play');
+    const round = await readRound(page);
+    assert.deepEqual(round.players.map(({ role }) => role), roles, `${label}: the roles of the two players`);
+    assert.deepEqual([round.broken, round.saved], [0, 0], `${label} starts with nothing broken or saved`);
+    assertShows(opening, texts[nameKey], label);
+    if (lineKey !== null) assertShows(opening, texts[lineKey], label);
+    else assert.ok(!opening.includes(texts.roundCushionsLine), `${label}: no line about cushions`);
+    roles.forEach((role, index) => assertShows(opening, `${shortName('duo', index)}  ${goalWords(role, tuning.goalBroken)}`, label));
+    assert.deepEqual(await readField(), { markCount: tuning.goalBroken, cushionX: tuning.cushionSlots.map((slot) => slotX(slot, tuning)) }, `${label}: the marks and the cushions`);
 
-    // 停留时间里，输的玩家的动物跳起来，结算画面保持不变
-    if (scores[0] !== scores[1]) {
-      const loser = scores[0] < scores[1] ? 0 : 1;
-      const before = await markY(loser);
-      await page.keyboard.press(loser === 0 ? 'Space' : 'Enter');
-      await step(4);
-      assert.ok((await markY(loser)) < before, `${label}: the animal of the loser hops`);
-      assert.ok(await isSceneActive(page, 'over'), `${label}: the result stays while it hops`);
+    if (name === 'cushions') {
+      const [cushionSlot] = tuning.cushionSlots;
+      assert.ok(cushionSlot !== undefined && tuning.goalBroken < TUNING.goalBroken, 'Soft Landing has a cushion and fewer marks');
+      // 猫走到垫子上方的瓷器旁边，它掉在垫子上
+      await stepUntilAllCanAct(stepper);
+      const cushionX = slotX(cushionSlot, tuning);
+      const towardCushion = PLAYER_KEYS.duo[0][round.cat.x < cushionX ? 'right' : 'left'];
+      const walkSeconds = Math.ceil((tuning.shelf.count * tuning.shelf.gap) / tuning.cat.speed);
+      await page.keyboard.down(towardCushion);
+      await stepUntil('the cat stands above the cushion', walkSeconds, ([x, reach]) => Math.abs(window.describeRound().cat.x - x) < reach / 2, [cushionX, tuning.cat.reach]);
+      await page.keyboard.up(towardCushion);
+      await page.keyboard.down(PLAYER_KEYS.duo[0].act);
+      const cushionSeconds = Math.ceil(tuning.push.fallSeconds + tuning.fallingSeconds) + 1;
+      await stepUntil('the piece lies on the cushion', cushionSeconds, (slot) => window.describeRound().china[slot].holder === 'cushion', cushionSlot);
+      await page.keyboard.up(PLAYER_KEYS.duo[0].act);
+      const softened = await readRound(page);
+      assert.deepEqual([softened.broken, softened.saved], [0, 0], 'a cushion breaks nothing and counts for nobody');
+      assertShows(await shownTexts(page, 'play'), texts.softLanding, label);
     }
+
+    await page.evaluate((endReason) => window.endRound(endReason), reason);
+    await stepToResult(stepper, label);
+    const winnerRole = roles[leader];
+    const shown = await shownTexts(page, 'over');
+    assertShows(shown, tallyWords('duo', wins), label);
+    assertShows(shown, winnerRole === 'cat' ? texts.catWins : texts.butlerWins, label);
+    assertShows(shown, fillText(texts.resultLeader, { name: fullName('duo', leader) }), label);
+    // 下一局的角色与目标
+    roles.forEach((role, index) => assertShows(shown, `${fullName('duo', index)}  ${goalWords(role === 'cat' ? 'butler' : 'cat', goalAfter(position))}`, `${label}, the next roles`));
+
+    // 停留时间里，只有输的玩家能让自己的图形跳起来，结算画面保持不变
+    const before = await Promise.all([0, 1].map(portraitY));
+    await page.keyboard.press(PLAYER_KEYS.duo[leader].act);
+    await step(4);
+    assert.deepEqual(await Promise.all([0, 1].map(portraitY)), before, `${label}: the key of the winner moves no figure`);
+    await page.keyboard.press(PLAYER_KEYS.duo[1 - leader].act);
+    await step(4);
+    assert.ok((await portraitY(1 - leader)) < before[1 - leader], `${label}: the figure of the loser hops`);
+    assert.equal(await portraitY(leader), before[leader], `${label}: the figure of the winner stands`);
+    assert.ok(await isSceneActive(page, 'over'), `${label}: the result stays while it hops`);
+
     // 一直连续按键的手留在结算画面上，停下 pressRestSeconds 之后的一次按下才开始下一局
     for (let stepsLeft = HOLD_STEPS + 60; stepsLeft > 0; stepsLeft -= 12) {
       await page.keyboard.press('Space');
       await step(12);
     }
     assert.ok(await isSceneActive(page, 'over'), `${label}: the result stays while a key is pressed all the time`);
-    await step(Math.ceil(TUNING.input.pressRestSeconds * 60));
+    await step(REST_STEPS);
   }
+  const { goalBroken, cushionSlots } = tuneRound('cushions');
+  console.log(`ok   four rounds: the roles change after each, the count reads right, the third is ${texts.roundCushions} with ${goalBroken} marks and ${cushionSlots.length} cushion, and the loser hops`);
 
+  // T 保留计数，下一局接着数
   await page.keyboard.press('KeyT');
   await waitForScene('title');
-  assert.ok((await shownTexts(page, 'title')).includes(tallyWords('duo', [1, 2], 1)), 'the title keeps the count');
+  assertShows(await shownTexts(page, 'title'), tallyWords('duo', [2, 2]), 'the title after T');
+  await startRound(page, stepper, 'duo');
+  assert.deepEqual((await readRound(page)).players.map(({ role }) => role), ['cat', 'butler'], 'after T the fifth round goes on with the change of roles');
+  await page.evaluate(() => window.endRound('timeUp'));
+  await stepToResult(stepper);
+  assertShows(await shownTexts(page, 'over'), tallyWords('duo', [2, 3]), 'the fifth round, after T');
+  await stepUntilPrompt(stepper);
+
+  // N 从 0 开始：标题画面上没有计数，下一局是第一局，玩家 1 做猫
   await page.keyboard.press('KeyN');
-  await step(2);
-  assert.ok(!(await shownTexts(page, 'title')).some((text) => text.startsWith('Rounds won')), 'N clears the count');
+  await waitForScene('title');
+  const cleared = await shownTexts(page, 'title');
+  const [beforeCount] = tallyWords('duo', ['#', '#']).split('#');
+  assert.ok(!cleared.some((words) => words.startsWith(beforeCount)), `N clears the count (${cleared.join(' | ')})`);
+  await startRound(page, stepper, 'duo');
+  const first = await readRound(page);
+  assert.deepEqual([first.roundName, first.catIndex], ['plain', 0], 'after N the first round starts with player 1 as the cat');
+  await page.evaluate(() => window.endRound('allBroken'));
+  await stepToResult(stepper);
+  assertShows(await shownTexts(page, 'over'), tallyWords('duo', [1, 0]), 'the first round after N');
   await page.close();
-  console.log('ok   four rounds, the count, the changed third round, the hop, T and N');
+  console.log('ok   T keeps the count and the order of the rounds, N starts both from the first round');
 }
 
-// 一个人只用自己的键玩完一局，电脑自己追、自己踩图案
+// 一个人对电脑玩两局：第一局他是猫，第二局他是管家。两组按键都操作他，电脑做自己的角色的事
 async function checkSolo(browser) {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  const page = await browser.newPage({ viewport: DESKTOP });
   await watch(page, 'alone');
-  const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed: 4 }));
+  const stepper = await openStepped(page, builtFileUrl('dist', { lang: 'en', seed: 4 }), Infinity);
   const { step, waitForScene } = stepper;
   await chooseMode(page, 'solo');
   await page.keyboard.press('Enter');
   await waitForScene('play');
-  await step(TUNING.introSeconds * 60 + 1);
-  const start = await readRound(page);
-  await page.keyboard.down('ArrowLeft');
-  await step(12);
-  await page.keyboard.up('ArrowLeft');
-  const moved = await readRound(page);
-  assert.ok(moved.players[0].x < start.players[0].x, 'the arrows move the one person');
-  await playToEnd(page, step, { mode: 'solo' });
-  const { players } = await readResult(page);
-  assert.ok(players[1].score > 0 && players[1].turns > 0, `the computer hunts and steps on pictures (${JSON.stringify(players[1])})`);
-  const shown = await shownTexts(page, 'over');
-  assert.ok(shown.some((text) => text.startsWith(texts.computerName)), `the result names the computer (${shown.join(' | ')})`);
+  const wins = [0, 0];
+  const lines = [];
+  for (const [position, roles] of [['cat', 'butler'], ['butler', 'cat']].entries()) {
+    const label = `alone, round ${position + 1}`;
+    if (position > 0) await startNextRound(page, stepper, 'solo');
+    await step();
+    const start = await readRound(page);
+    assert.deepEqual(start.players.map(({ role }) => role), roles, `${label}: the person is the ${roles[0]}`);
+    assertShows(await shownTexts(page, 'play'), `${texts.computerShort}  ${goalWords(roles[1], TUNING.goalBroken)}`, label);
+    await stepUntilAllCanAct(stepper);
+    for (const { left, right } of PLAYER_KEYS.duo) {
+      for (const [code, direction] of [[right, 1], [left, -1]]) {
+        const before = await readRound(page);
+        await page.keyboard.down(code);
+        await step(8);
+        await page.keyboard.up(code);
+        const after = await readRound(page);
+        assert.ok((after.players[0].x - before.players[0].x) * direction > 20, `${label}: ${code} moves the one person`);
+      }
+    }
+    // 猫站在第一件瓷器旁边，两组动作键都推它
+    if (roles[0] === 'cat') {
+      for (const { act } of PLAYER_KEYS.duo) {
+        await page.keyboard.down(act);
+        await step(6);
+        assert.equal((await readRound(page)).cat.slot, 0, `${label}: ${act} pushes`);
+        await page.keyboard.up(act);
+        await step(6);
+      }
+    }
+    await playToEnd(page, step, { mode: 'solo', stepsPerDecision: 5 });
+    const { broken, saved, leader, winnerRole } = await readResult(page);
+    if (roles[1] === 'butler') assert.ok(saved > 0, `${label}: the computer saves china`);
+    else assert.ok(broken > 0, `${label}: the computer breaks china`);
+    wins[leader] += 1;
+    const shown = await shownTexts(page, 'over');
+    assertShows(shown, tallyWords('solo', wins), label);
+    assertShows(shown, fillText(texts.resultLeader, { name: fullName('solo', leader) }), label);
+    assertShows(shown, `${texts.computerName}  ${goalWords(roles[0], tuneRound(position === 0 ? 'plain' : 'cushions').goalBroken)}`, `${label}, the next role of the computer`);
+    lines.push(`as the ${roles[0]} ${broken} broken and ${saved} saved, the ${winnerRole} wins`);
+    await stepUntilPrompt(stepper);
+  }
   await page.close();
-  console.log(`ok   one person against the computer, scores ${players.map(({ score }) => score).join('/')}`);
+  console.log(`ok   one person against the computer in both roles: ${lines.join('; ')}`);
 }
 
 const browser = await chromium.launch();
-await Promise.all([checkSitting(browser), checkSolo(browser)]);
-await browser.close();
+try {
+  await Promise.all([checkSitting(browser), checkSolo(browser)]);
+  console.log(`\nsitting checks passed in ${((performance.now() - startedAt) / 1000).toFixed(1)} seconds`);
+} finally {
+  await browser.close();
+}
